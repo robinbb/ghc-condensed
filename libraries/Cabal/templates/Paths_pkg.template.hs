@@ -11,9 +11,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 {% endif %}
 {% if supportsCpp %}
-#if __GLASGOW_HASKELL__ >= 810
 {-# OPTIONS_GHC -Wno-prepositive-qualified-module #-}
-#endif
 {% endif %}
 {-# OPTIONS_GHC -Wno-missing-import-lists #-}
 {-# OPTIONS_GHC -w #-}
@@ -57,11 +55,7 @@ import System.Environment (getExecutablePath)
 {% if supportsCpp %}
 #if defined(VERSION_base)
 
-#if MIN_VERSION_base(4,0,0)
 catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a
-#else
-catchIO :: IO a -> (Exception.Exception -> IO a) -> IO a
-#endif
 
 #else
 catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a

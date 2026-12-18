@@ -5,10 +5,6 @@ module Main (main) where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import System.IO (IO)
-#if !MIN_VERSION_bytestring(0,9,1)
-import Data.Char (ord)
-import Data.String
-#endif
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as BSL
 import OpenSSL.EVP.Base64
@@ -17,15 +13,6 @@ import TestUtils
 -- NOTE: bytestring-0.9.0.4 has these instances too, while
 -- bytestring-0.9.0.3 does not. If our bytestring is 0.9.0.4 we'll
 -- have duplicate instances, but that's not our fault, is it?
-#if !MIN_VERSION_bytestring(0,9,1)
-instance IsString BS.ByteString where
-  fromString = BS.pack . map (fromIntegral . ord)
-
--- Note that this instance packs each charactor as a separate lazy chunk.
--- This is to stress the lazy code - not because it's a good idea generally
-instance IsString BSL.ByteString where
-  fromString = BSL.fromChunks . map (BS.singleton . fromIntegral . ord)
-#endif
 
 encodeTests :: IO ()
 encodeTests =

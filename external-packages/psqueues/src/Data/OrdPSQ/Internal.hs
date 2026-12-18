@@ -73,11 +73,7 @@ import           Control.DeepSeq  (NFData (rnf))
 import qualified Data.List        as List
 import           Data.Maybe       (isJust, fromMaybe)
 import           Data.Traversable
-#if MIN_VERSION_base(4,11,0)
 import           Prelude          hiding (foldr, lookup, map, null, (<>))
-#else
-import           Prelude          hiding (foldr, lookup, map, null)
-#endif
 
 --------------------------------------------------------------------------------
 -- Types

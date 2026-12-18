@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP        #-}
 {-# LANGUAGE Safe       #-}
-#if __GLASGOW_HASKELL__ >= 706
-#endif
 
 {-| A monad morphism is a natural transformation:
 

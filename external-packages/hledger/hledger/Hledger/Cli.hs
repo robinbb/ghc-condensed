@@ -112,9 +112,7 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Prelude (seq)
 
-#if MIN_VERSION_base(4,20,0)
 import Control.Exception.Backtrace (setBacktraceMechanismState, BacktraceMechanism(..))
-#endif
 import Control.Monad (when, unless)
 import Data.Bifunctor (second)
 import Data.Char (isDigit)
@@ -216,7 +214,6 @@ confflagsmode = defMode{
 main :: IO ()
 main = handleExit $ withGhcDebug' $ do
 
-#if MIN_VERSION_base(4,20,0)
   -- Control ghc 9.10+'s stack traces.
   -- CostCentreBacktrace   - collect cost-centre stack backtraces (only available when built with profiling)
   -- HasCallStackBacktrace - collect HasCallStack backtraces
@@ -226,7 +223,6 @@ main = handleExit $ withGhcDebug' $ do
   setBacktraceMechanismState HasCallStackBacktrace True
 #else
   setBacktraceMechanismState HasCallStackBacktrace False
-#endif
 #endif
 
   -- 0. let's go!

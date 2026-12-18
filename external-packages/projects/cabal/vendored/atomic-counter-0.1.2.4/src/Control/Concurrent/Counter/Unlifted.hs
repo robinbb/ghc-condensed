@@ -22,9 +22,7 @@
 {-# LANGUAGE UnboxedTuples        #-}
 {-# LANGUAGE UnliftedFFITypes     #-}
 
-#if __GLASGOW_HASKELL__ >= 810
 {-# LANGUAGE UnliftedNewtypes #-}
-#endif
 
 module Control.Concurrent.Counter.Unlifted
   ( Counter
@@ -122,13 +120,8 @@ sameCounter (Counter x) (Counter y) =
 #if !(defined(USE_CMM) && SIZEOF_HSINT == 8)
 
 -- | Memory location that supports select few atomic operations.
-#if __GLASGOW_HASKELL__ >= 810
 newtype Counter s = Counter (MutableByteArray# s)
-#endif
 
-#if !(__GLASGOW_HASKELL__ >= 810)
-data Counter s = Counter (MutableByteArray# s)
-#endif
 
 {-# INLINE new #-}
 -- | Create new counter with initial value.

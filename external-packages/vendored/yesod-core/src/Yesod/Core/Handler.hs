@@ -437,15 +437,9 @@ handlerToIO =
           where
             oldReq    = handlerRequest oldHandlerData
             oldWaiReq = reqWaiRequest oldReq
-#if MIN_VERSION_wai(3,2,4)
             newWaiReq =
                 W.setRequestBodyChunks (return mempty) $
                     oldWaiReq { W.requestBodyLength = W.KnownLength 0 }
-#else
-            newWaiReq = oldWaiReq { W.requestBody = return mempty
-                                  , W.requestBodyLength = W.KnownLength 0
-                                  }
-#endif
         oldEnv = handlerEnv oldHandlerData
     newState <- liftIO $ do
       oldState <- I.readIORef (handlerState oldHandlerData)
@@ -1473,11 +1467,7 @@ rawRequestBody :: MonadHandler m => ConduitT i S.ByteString m ()
 rawRequestBody = do
     req <- lift waiRequest
     let loop = do
-#if MIN_VERSION_wai(3,2,2)
             bs <- liftIO $ W.getRequestBodyChunk req
-#else
-            bs <- liftIO $ W.requestBody req
-#endif
             unless (S.null bs) $ do
                 yield bs
                 loop

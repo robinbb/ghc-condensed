@@ -114,9 +114,6 @@ instance Fail.MonadFail Parser where
 
 instance Monad Parser where
   return x = Parser $ \st -> Right (st, x)
-#if !MIN_VERSION_base(4,13,0)
-  fail = Fail.fail
-#endif
   p >>= g = Parser $ \st ->
     case evalParser p st of
          Left e        -> Left e

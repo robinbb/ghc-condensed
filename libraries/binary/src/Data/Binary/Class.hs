@@ -3,21 +3,13 @@
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE Trustworthy #-}
 
-#if __GLASGOW_HASKELL__ >= 706
-#endif
 
-#if MIN_VERSION_base(4,16,0)
 #define HAS_TYPELITS_CHAR
-#endif
 
-#if MIN_VERSION_base(4,8,0)
 #define HAS_NATURAL
 #define HAS_VOID
-#endif
 
-#if MIN_VERSION_base(4,7,0)
 #define HAS_FIXED_CONSTRUCTOR
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -58,21 +50,10 @@ import Data.Void
 import Data.Binary.Put
 import Data.Binary.Get
 
-#if ! MIN_VERSION_base(4,8,0)
-import Control.Applicative
-import Data.Monoid (mempty)
-#endif
 import qualified Data.Monoid as Monoid
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
-#if MIN_VERSION_base(4,8,0)
 import Data.Functor.Identity (Identity (..))
-#endif
-#if MIN_VERSION_base(4,9,0)
 import qualified Data.List.NonEmpty as NE
 import qualified Data.Semigroup     as Semigroup
-#endif
 import Control.Monad
 
 import Data.ByteString.Lazy (ByteString)
@@ -82,16 +63,12 @@ import qualified Data.ByteString.Builder.Prim as Prim
 import Data.List    (unfoldr)
 
 -- And needed for the instances:
-#if MIN_VERSION_base(4,10,0)
 import Type.Reflection
 import Type.Reflection.Unsafe
 import Data.Kind (Type)
 import GHC.Exts (RuntimeRep(..), VecCount, VecElem)
-#endif
 import qualified Data.ByteString as B
-#if MIN_VERSION_bytestring(0,10,4)
 import qualified Data.ByteString.Short as BS
-#endif
 import qualified Data.Map        as Map
 import qualified Data.Set        as Set
 import qualified Data.IntMap     as IntMap
@@ -110,9 +87,7 @@ import Numeric.Natural
 
 import qualified Data.Fixed as Fixed
 
-#if __GLASGOW_HASKELL__ >= 901
 import GHC.Exts (Levity(Lifted,Unlifted))
-#endif
 
 --
 -- This isn't available in older Hugs or older GHC
@@ -579,11 +554,9 @@ instance (Binary a, Binary b, Binary c, Binary d, Binary e,
 ------------------------------------------------------------------------
 -- Container types
 
-#if MIN_VERSION_base(4,8,0)
 instance Binary a => Binary (Identity a) where
   put (Identity x) = put x
   get = Identity <$> get
-#endif
 
 instance Binary a => Binary [a] where
     put = putList
@@ -638,12 +611,10 @@ instance Binary ByteString where
     get    = get >>= getLazyByteString
 
 
-#if MIN_VERSION_bytestring(0,10,4)
 instance Binary BS.ShortByteString where
    put bs = put (BS.length bs)
             <> putShortByteString bs
    get = get >>= fmap BS.toShort . getByteString
-#endif
 
 ------------------------------------------------------------------------
 -- Maps and Sets
@@ -791,14 +762,11 @@ instance Binary a => Binary (Monoid.Last a) where
   get = fmap Monoid.Last get
   put = put . Monoid.getLast
 
-#if MIN_VERSION_base(4,8,0)
 -- | @since 0.8.4.0
 instance Binary (f a) => Binary (Monoid.Alt f a) where
   get = fmap Monoid.Alt get
   put = put . Monoid.getAlt
-#endif
 
-#if MIN_VERSION_base(4,9,0)
 ------------------------------------------------------------------------
 -- Data.Semigroup datatypes
 
@@ -822,12 +790,6 @@ instance Binary a => Binary (Semigroup.Last a) where
   get = fmap Semigroup.Last get
   put = put . Semigroup.getLast
 
-#if __GLASGOW_HASKELL__ < 901
--- | @since 0.8.4.0
-instance Binary a => Binary (Semigroup.Option a) where
-  get = fmap Semigroup.Option get
-  put = put . Semigroup.getOption
-#endif
 
 -- | @since 0.8.4.0
 instance Binary m => Binary (Semigroup.WrappedMonoid m) where
@@ -850,12 +812,10 @@ instance Binary a => Binary (NE.NonEmpty a) where
         [] -> fail "NonEmpty is empty!"
         x:xs -> pure (x NE.:| xs)
   put = put . NE.toList
-#endif
 
 ------------------------------------------------------------------------
 -- Typeable/Reflection
 
-#if MIN_VERSION_base(4,10,0)
 
 -- $typeable-instances
 --
@@ -891,13 +851,8 @@ instance Binary RuntimeRep where
     put (VecRep a b)    = putWord8 0 >> put a >> put b
     put (TupleRep reps) = putWord8 1 >> put reps
     put (SumRep reps)   = putWord8 2 >> put reps
-#if __GLASGOW_HASKELL__ >= 901
     put (BoxedRep Lifted)   = putWord8 3
     put (BoxedRep Unlifted) = putWord8 4
-#else
-    put LiftedRep       = putWord8 3
-    put UnliftedRep     = putWord8 4
-#endif
     put IntRep          = putWord8 5
     put WordRep         = putWord8 6
     put Int64Rep        = putWord8 7
@@ -905,16 +860,12 @@ instance Binary RuntimeRep where
     put AddrRep         = putWord8 9
     put FloatRep        = putWord8 10
     put DoubleRep       = putWord8 11
-#if __GLASGOW_HASKELL__ >= 807
     put Int8Rep         = putWord8 12
     put Word8Rep        = putWord8 13
     put Int16Rep        = putWord8 14
     put Word16Rep       = putWord8 15
-#if __GLASGOW_HASKELL__ >= 809
     put Int32Rep        = putWord8 16
     put Word32Rep       = putWord8 17
-#endif
-#endif
 
     get = do
         tag <- getWord8
@@ -922,13 +873,8 @@ instance Binary RuntimeRep where
           0  -> VecRep <$> get <*> get
           1  -> TupleRep <$> get
           2  -> SumRep <$> get
-#if __GLASGOW_HASKELL__ >= 901
           3  -> pure (BoxedRep Lifted)
           4  -> pure (BoxedRep Unlifted)
-#else
-          3  -> pure LiftedRep
-          4  -> pure UnliftedRep
-#endif
           5  -> pure IntRep
           6  -> pure WordRep
           7  -> pure Int64Rep
@@ -936,16 +882,12 @@ instance Binary RuntimeRep where
           9  -> pure AddrRep
           10 -> pure FloatRep
           11 -> pure DoubleRep
-#if __GLASGOW_HASKELL__ >= 807
           12 -> pure Int8Rep
           13 -> pure Word8Rep
           14 -> pure Int16Rep
           15 -> pure Word16Rep
-#if __GLASGOW_HASKELL__ >= 809
           16 -> pure Int32Rep
           17 -> pure Word32Rep
-#endif
-#endif
           _  -> fail "GHCi.TH.Binary.putRuntimeRep: invalid tag"
 
 -- | @since 0.8.5.0
@@ -964,14 +906,9 @@ instance Binary KindRep where
     put (KindRepVar bndr) = putWord8 1 >> put bndr
     put (KindRepApp a b) = putWord8 2 >> put a >> put b
     put (KindRepFun a b) = putWord8 3 >> put a >> put b
-#if __GLASGOW_HASKELL__ >= 1001
     put KindRepType       = putWord8 4
     put KindRepConstraint = putWord8 5
     put (KindRepTypeLit sort r) = putWord8 6 >> put sort >> put r
-#else
-    put (KindRepTYPE r) = putWord8 4 >> put r
-    put (KindRepTypeLit sort r) = putWord8 5 >> put sort >> put r
-#endif
 
     get = do
         tag <- getWord8
@@ -980,14 +917,9 @@ instance Binary KindRep where
           1 -> KindRepVar <$> get
           2 -> KindRepApp <$> get <*> get
           3 -> KindRepFun <$> get <*> get
-#if __GLASGOW_HASKELL__ >= 1001
           4 -> pure KindRepType
           5 -> pure KindRepConstraint
           6 -> KindRepTypeLit <$> get <*> get
-#else
-          4 -> KindRepTYPE <$> get
-          5 -> KindRepTypeLit <$> get <*> get
-#endif
           _ -> fail "GHCi.TH.Binary.putKindRep: invalid tag"
 
 -- | @since 0.8.5.0
@@ -1019,17 +951,6 @@ putTypeRep (App f x) = do
     put (2 :: Word8)
     putTypeRep f
     putTypeRep x
-#if __GLASGOW_HASKELL__ < 903
--- N.B. This pattern never matches,
--- even on versions of GHC older than 9.3:
--- a `Fun` typerep will match with the `App` pattern.
--- This match is kept solely for pattern-match warnings,
--- which are incorrect on GHC prior to 9.3.
-putTypeRep (Fun arg res) = do
-    put (3 :: Word8)
-    putTypeRep arg
-    putTypeRep res
-#endif
 
 getSomeTypeRep :: Get SomeTypeRep
 getSomeTypeRep = do
@@ -1079,4 +1000,3 @@ instance Typeable a => Binary (TypeRep (a :: k)) where
 instance Binary SomeTypeRep where
     put (SomeTypeRep rep) = putTypeRep rep
     get = getSomeTypeRep
-#endif

@@ -70,12 +70,8 @@ Library
                      Data.ByteArray.MemView
                      Data.ByteArray.View
 
-  if impl(ghc < 8.8)
-    -- https://github.com/haskell-infra/hackage-trustees/issues/422
-    build-depends:   base >= 4.13
-  else
-    build-depends:   base >= 4.13
-                   , ghc-prim
+  build-depends:   base >= 4.13
+                 , ghc-prim
   -- FIXME armel or mispel is also little endian.
   -- might be a good idea to also add a runtime autodetect mode.
   -- ARCH_ENDIAN_UNKNOWN

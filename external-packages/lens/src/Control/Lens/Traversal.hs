@@ -858,13 +858,11 @@ instance Monoid m => Applicative (Holes t m) where
      (qf, qv) = runHoles xs (xt . pv)
     in (pf `mappend` qf, pv qv)
 
-#if MIN_VERSION_base(4,10,0)
   liftA2 f xs ys = Holes $ \xt ->
     let
       (pf, pv) = runHoles xs (xt . flip f qv)
       (qf, qv) = runHoles ys (xt . f pv)
     in (pf `mappend` qf, f pv qv)
-#endif
 
 
 ------------------------------------------------------------------------------

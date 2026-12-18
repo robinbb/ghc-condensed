@@ -4,14 +4,6 @@
 {-# LANGUAGE MagicHash              #-}
 {-# LANGUAGE OverloadedStrings      #-}
 
-#if __GLASGOW_HASKELL__ < 900
--- Bump up from the default 1.5, otherwise our decoder fast path is no good.
--- We went over the threshold when we switched to using ST.
---
--- However, this flag is not supported on GHC 9.0 and later and eye-balling the
--- Core suggests that the new inlining heuristics don't require it.
-{-# OPTIONS_GHC -funfolding-keeness-factor=2.0 #-}
-#endif
 
 -- |
 -- Module      : Codec.CBOR.Read
@@ -36,9 +28,6 @@ module Codec.CBOR.Read
 
 #include "cbor.h"
 
-#if !MIN_VERSION_base(4,8,0)
-import           Control.Applicative
-#endif
 import           GHC.Int
 
 import           Control.DeepSeq
@@ -87,11 +76,9 @@ instance NFData DeserialiseFailure where
   rnf (DeserialiseFailure offset msg) = rnf offset `seq` rnf msg `seq` ()
 
 instance Exception DeserialiseFailure where
-#if MIN_VERSION_base(4,8,0)
     displayException (DeserialiseFailure off msg) =
       "Codec.CBOR: deserialising failed at offset "
            ++ show off ++ " : " ++ msg
-#endif
 
 -- | An Incremental decoder, used to represent the result of
 -- attempting to run a decoder over a given input, and return a value
@@ -1265,12 +1252,7 @@ go_slow da bs !offset = do
 
     SlowPeekByteOffset bs' k ->
       lift
-#if MIN_VERSION_base(4,17,0)
         (k (int64ToInt# off#))
-#else
-        (k off#)
-
-#endif
         >>= \daz -> go_slow daz bs' offset'
       where
         !offset'@(I64# off#) = offset + intToInt64 (BS.length bs - BS.length bs')
@@ -1375,11 +1357,7 @@ go_slow_overlapped da sz bs_cur bs_next !offset =
       SlowPeekByteOffset bs_empty k ->
         assert (BS.null bs_empty) $ do
         lift
-#if MIN_VERSION_base(4,17,0)
           (k (int64ToInt# off#))
-#else
-          (k off#)
-#endif
           >>= \daz -> go_slow daz bs' offset'
         where
           !(I64# off#) = offset'

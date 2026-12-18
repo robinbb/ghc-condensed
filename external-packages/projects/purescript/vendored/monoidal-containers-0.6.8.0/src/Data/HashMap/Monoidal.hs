@@ -39,20 +39,14 @@ import Prelude hiding (lookup, map)
 import Data.Maybe (fromMaybe)
 import Data.Data (Data)
 
-#if MIN_VERSION_base(4,7,0)
 import qualified GHC.Exts as Exts
-#endif
 
-#if MIN_VERSION_base(4,9,0)
 import Data.Functor.Classes (Eq1)
-#endif
 
 import Control.DeepSeq
 import qualified Data.HashMap.Strict as M
 import Data.Hashable (Hashable)
-#if MIN_VERSION_unordered_containers(0,2,8)
 import Data.Hashable.Lifted (Hashable1)
-#endif
 import Control.Lens
 import Control.Newtype
 import Data.Align
@@ -60,9 +54,7 @@ import Data.Align
 #if MIN_VERSION_semialign(1,4,0)
 import Data.Semialign (Unzip)
 #endif
-#if MIN_VERSION_semialign(1,1,0)
 import Data.Zip (Zip)
-#endif
 #endif
 import qualified Witherable
 
@@ -70,23 +62,15 @@ import qualified Witherable
 newtype MonoidalHashMap k a = MonoidalHashMap { getMonoidalHashMap :: M.HashMap k a }
     deriving ( Show, Read, Functor, Eq, NFData
              , Foldable, Traversable, Data, Hashable, Align
-#if MIN_VERSION_base(4,9,0)
              , Eq1
-#endif
-#if MIN_VERSION_unordered_containers(0,2,8)
              , Hashable1
-#endif
-#if 1
 #if MIN_VERSION_semialign(1,4,0)
              , Unzip
 #endif
              , Semialign
-#endif
 #ifdef MIN_VERSION_semialign
              , Unalign
-#if MIN_VERSION_semialign(1,1,0)
              , Zip
-#endif
 #endif
              , Witherable.Filterable
              )
@@ -134,10 +118,6 @@ instance (Eq k, Hashable k, Semigroup a) => Semigroup (MonoidalHashMap k a) wher
 instance (Eq k, Hashable k, Semigroup a) => Monoid (MonoidalHashMap k a) where
     mempty = MonoidalHashMap mempty
     {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-    mappend (MonoidalHashMap a) (MonoidalHashMap b) = MonoidalHashMap $ M.unionWith (<>) a b
-    {-# INLINE mappend #-}
-#endif
 
 instance Newtype (MonoidalHashMap k a) (M.HashMap k a) where
     pack = MonoidalHashMap
@@ -145,14 +125,12 @@ instance Newtype (MonoidalHashMap k a) (M.HashMap k a) where
     unpack (MonoidalHashMap a) = a
     {-# INLINE unpack #-}
 
-#if MIN_VERSION_base(4,7,0)
 instance (Eq k, Hashable k, Semigroup a) => Exts.IsList (MonoidalHashMap k a) where
     type Item (MonoidalHashMap k a) = (k, a)
     fromList = MonoidalHashMap . M.fromList
     {-# INLINE fromList #-}
     toList = M.toList . unpack
     {-# INLINE toList #-}
-#endif
 
 instance (Eq k, Hashable k) => Witherable.Witherable (MonoidalHashMap k)
 

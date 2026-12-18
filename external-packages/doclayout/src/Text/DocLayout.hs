@@ -124,10 +124,6 @@ import qualified Data.Text.Lazy.Builder as B
 import Text.DocLayout.HasChars
 import Text.DocLayout.ANSIFont
 import Text.DocLayout.Attributed
-#if MIN_VERSION_base(4,11,0)
-#else
-import Data.Semigroup
-#endif
 import Text.Emoji (baseEmojis)
 
 

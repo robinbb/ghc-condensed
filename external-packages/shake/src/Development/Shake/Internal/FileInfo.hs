@@ -51,10 +51,8 @@ import Data.Char
 
 #else
 
-#if MIN_VERSION_time(1,9,1)
 import Data.Time.Clock
 import Data.Fixed
-#endif
 
 import Development.Shake.Internal.Errors
 import GHC.IO.Exception
@@ -192,14 +190,6 @@ getFileInfo allowDir x = handleBool isDoesNotExistError' (const $ pure Nothing) 
             isDoesNotExistError e || ioeGetErrorType e == InappropriateType
 
 extractFileTime :: FileStatus -> Word32
-#if MIN_VERSION_unix(2,6,0)
-#if MIN_VERSION_time(1,9,1)
 extractFileTime = fromInteger . (\(MkFixed x) -> x) . nominalDiffTimeToSeconds . modificationTimeHiRes
-#else
-extractFileTime x = ceiling $ modificationTimeHiRes x * 1e4
-#endif
-#else
-extractFileTime x = fromIntegral $ fromEnum $ modificationTime x
-#endif
 
 #endif

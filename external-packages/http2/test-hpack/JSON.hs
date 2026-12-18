@@ -11,9 +11,6 @@ module JSON (
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.String (fromString)
 
-#if __GLASGOW_HASKELL__ < 709
-import Control.Applicative
-#endif
 import Control.Monad (mzero)
 import Data.Aeson
 import qualified Data.Aeson.Key as Key

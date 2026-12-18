@@ -24,17 +24,9 @@ import           Data.Aeson.Decoding.Tokens
 import           Data.Aeson.Internal.Prelude
 import           Data.Aeson.Internal.UnescapeFromText (unescapeFromText)
 
-#if MIN_VERSION_text(2,0,0)
 import qualified Data.Word8.Patterns as W
-#else
-import qualified Data.Word16.Patterns as W
-#endif
 
-#if MIN_VERSION_text(2,0,0)
 type Point = Word8
-#else
-type Point = Word16
-#endif
 
 
 -- | Lex (and parse) strict 'Text' into 'Tokens' stream.

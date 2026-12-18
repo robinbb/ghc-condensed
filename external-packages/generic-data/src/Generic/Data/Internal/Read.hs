@@ -220,12 +220,7 @@ coerceM1 = coerce
 -- not 'liftReadPrec'.
 liftReadPrecCompat :: Read1 f => (ReadPrec a, ReadPrec [a]) -> ReadPrec (f a)
 liftReadPrecCompat (readPrec', readList') =
-#if MIN_VERSION_base(4,10,0)
     liftReadPrec readPrec' readList'
-#else
-    readS_to_Prec (liftReadsPrec (readPrec_to_S readPrec')
-                                 (readPrec_to_S readList' 0))
-#endif
 
 data ReadPrecTree a where
   U1Leaf :: ReadPrecTree (U1 a)

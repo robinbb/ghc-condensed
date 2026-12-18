@@ -38,9 +38,6 @@ import GHC.Generics
 
 import Control.DeepSeq
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 import qualified Data.Text.Lazy as TL
 
 clipText :: TL.Text -> Int -> Int -> TL.Text
@@ -212,9 +209,6 @@ instance Semigroup Image where
 -- | Append in the 'Monoid' instance is equivalent to '<->'.
 instance Monoid Image where
     mempty = EmptyImage
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = (<>)
-#endif
 
 -- | combines two images side by side
 --

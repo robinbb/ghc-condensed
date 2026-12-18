@@ -90,9 +90,6 @@ import qualified Data.IntSet   as IntSet
 import           Data.List     (delete, groupBy, sort, sortBy, (\\))
 import           Data.Maybe    (fromMaybe, isJust)
 
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid (mappend)
-#endif
 
 -- | Unlabeled node
 type  Node   = Int

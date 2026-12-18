@@ -20,18 +20,12 @@ import Text.Show (Show(show))
 import System.IO (FilePath, IO)
 import Prelude (Num(abs, (*), (-)))
 
-#if __GLASGOW_HASKELL__ < 709
-import Control.Applicative ((<$>))
-#endif
 import Control.Concurrent (getNumCapabilities)
 import Control.Concurrent.Async (forConcurrently_)
 import Control.Exception (finally)
 import Control.Monad (forM_, when)
 import qualified Data.ByteString.Char8 as BS
 import Data.List (sort)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 import Data.String (IsString (fromString))
 import System.Directory (doesFileExist, removeFile)
 #if !defined(mingw32_HOST_OS)

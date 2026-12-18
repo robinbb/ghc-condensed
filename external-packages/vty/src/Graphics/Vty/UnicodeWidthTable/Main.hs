@@ -40,9 +40,6 @@ import Prelude (error)
 import qualified Control.Exception as E
 import Control.Monad (when)
 import Data.Maybe (fromMaybe)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup ((<>))
-#endif
 import System.Directory (createDirectoryIfMissing)
 import System.Environment (getArgs, getProgName)
 import System.FilePath (takeDirectory)

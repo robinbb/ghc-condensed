@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP
            , TupleSections #-}
 
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Safe #-}
-#endif
 
 {- |
 Module      :  Control.Concurrent.MVar.Lifted
@@ -31,19 +29,11 @@ module Control.Concurrent.MVar.Lifted
     , withMVar
     , modifyMVar_
     , modifyMVar
-#if MIN_VERSION_base(4,6,0)
     , modifyMVarMasked_
     , modifyMVarMasked
-#endif
-#if MIN_VERSION_base(4,6,0)
     , mkWeakMVar
-#else
-    , addMVarFinalizer
-#endif
-#if MIN_VERSION_base(4,7,0)
     , withMVarMasked
     , tryReadMVar
-#endif
     ) where
 
 
@@ -65,19 +55,10 @@ import System.IO     ( IO )
 import           Control.Concurrent.MVar  ( MVar )
 import qualified Control.Concurrent.MVar as MVar
 import Control.Exception ( onException
-#if MIN_VERSION_base(4,3,0)
                          , mask, mask_
-#else
-                         , block, unblock
-#endif
                          )
-#if MIN_VERSION_base(4,6,0)
 import System.Mem.Weak ( Weak )
-#endif
 
-#if __GLASGOW_HASKELL__ < 700
-import Control.Monad ( (>>=), (>>), fail )
-#endif
 
 -- from transformers-base:
 import Control.Monad.Base ( MonadBase, liftBase )
@@ -153,7 +134,6 @@ modifyMVar_ mv = modifyMVar mv . (fmap (, ()) .)
 -- | Generalized version of 'MVar.modifyMVar'.
 modifyMVar :: (MonadBaseControl IO m) => MVar a -> (a -> m (a, b)) -> m b
 
-#if MIN_VERSION_base(4,3,0)
 modifyMVar mv f = control $ \runInIO -> mask $ \restore -> do
     aborted <- newIORef True
     let f' x = do
@@ -167,24 +147,8 @@ modifyMVar mv f = control $ \runInIO -> mask $ \restore -> do
     abort <- readIORef aborted
     when abort $ MVar.putMVar mv x
     return stM
-#else
-modifyMVar mv f = control $ \runInIO -> block $ do
-    aborted <- newIORef True
-    let f' x = do
-        (x', a) <- f x
-        liftBase $ block $ do
-          writeIORef aborted False
-          MVar.putMVar mv x'
-        return a
-    x <- MVar.takeMVar mv
-    stM <- unblock (runInIO (f' x)) `onException` MVar.putMVar mv x
-    abort <- readIORef aborted
-    when abort $ MVar.putMVar mv x
-    return stM
-#endif
 {-# INLINABLE modifyMVar #-}
 
-#if MIN_VERSION_base(4,6,0)
 -- | Generalized version of 'MVar.modifyMVarMasked_'.
 modifyMVarMasked_ :: (MonadBaseControl IO m) => MVar a -> (a -> m a) -> m ()
 modifyMVarMasked_ mv = modifyMVarMasked mv . (fmap (, ()) .)
@@ -206,9 +170,7 @@ modifyMVarMasked mv f = control $ \runInIO -> mask_ $ do
     when abort $ MVar.putMVar mv x
     return stM
 {-# INLINABLE modifyMVarMasked #-}
-#endif
 
-#if MIN_VERSION_base(4,6,0)
 -- | Generalized version of 'MVar.mkWeakMVar'.
 --
 -- Note any monadic side effects in @m@ of the \"finalizer\" computation are
@@ -216,17 +178,7 @@ modifyMVarMasked mv f = control $ \runInIO -> mask_ $ do
 mkWeakMVar :: MonadBaseControl IO m => MVar a -> m () -> m (Weak (MVar a))
 mkWeakMVar = liftBaseDiscard . MVar.mkWeakMVar
 {-# INLINABLE mkWeakMVar #-}
-#else
--- | Generalized version of 'MVar.addMVarFinalizer'.
---
--- Note any monadic side effects in @m@ of the \"finalizer\" computation are
--- discarded.
-addMVarFinalizer :: MonadBaseControl IO m => MVar a -> m () -> m ()
-addMVarFinalizer = liftBaseDiscard . MVar.addMVarFinalizer
-{-# INLINABLE addMVarFinalizer #-}
-#endif
 
-#if MIN_VERSION_base (4,7,0)
 -- | Generalized version of 'MVar.withMVarMasked'.
 withMVarMasked :: MonadBaseControl IO m => MVar a -> (a -> m b) -> m b
 withMVarMasked = liftBaseOp . MVar.withMVarMasked
@@ -234,4 +186,3 @@ withMVarMasked = liftBaseOp . MVar.withMVarMasked
 -- | Generalized version of 'MVar.tryReadMVar'.
 tryReadMVar :: MonadBase IO m => MVar a -> m (Maybe a)
 tryReadMVar = liftBase . MVar.tryReadMVar
-#endif

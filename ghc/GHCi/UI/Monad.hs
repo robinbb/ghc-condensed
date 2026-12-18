@@ -211,12 +211,7 @@ data CommandResult
 cmdSuccess :: MonadThrow m => CommandResult -> m (Maybe Bool)
 cmdSuccess CommandComplete{ cmdResult = Left e } =
   {- Don't add a backtrace from ghci/ghc to the exception from the user program! -}
-#if MIN_VERSION_base(4,21,0)
   throwM (NoBacktrace e)
-#else
-  -- NoBacktrace is not available in older compilers
-  throwM e
-#endif
 cmdSuccess CommandComplete{ cmdResult = Right r } = return r
 cmdSuccess CommandIncomplete = return $ Just True
 

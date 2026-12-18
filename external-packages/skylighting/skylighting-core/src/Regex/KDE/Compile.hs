@@ -35,9 +35,6 @@ import Control.Applicative
 import Regex.KDE.Regex
 import Control.Monad
 import Control.Monad.State.Strict
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup ((<>))
-#endif
 
 -- I believe the Regex engine used in KatePart is Qt's.
 -- It is described here: https://doc.qt.io/qt-6/qregexp.html

@@ -37,9 +37,6 @@ import Data.Data
 import qualified Data.IntMap.Strict as M
 import qualified Data.Text as Text
 import qualified Data.Text.Encoding as TE
-#if !MIN_VERSION_base(4,13,0)
-import Control.Monad.Fail (MonadFail)
-#endif
 import Regex.KDE
 
 import Text.Read hiding (get)

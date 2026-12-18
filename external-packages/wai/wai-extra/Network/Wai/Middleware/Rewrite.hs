@@ -45,9 +45,6 @@ import Control.Applicative (Applicative(pure))
 import System.IO (IO)
 
 -- GHC ≤ 7.10 does not export Applicative functions from the prelude.
-#if __GLASGOW_HASKELL__ <= 710
-import Control.Applicative
-#endif
 import Control.Monad.IO.Class (liftIO)
 import Data.Functor.Identity (Identity (..))
 import Data.Text (Text)

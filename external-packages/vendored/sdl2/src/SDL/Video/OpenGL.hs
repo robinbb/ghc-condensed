@@ -55,9 +55,6 @@ import SDL.Internal.Numbered
 import SDL.Internal.Types
 import qualified SDL.Raw as Raw
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
 -- | A set of default options for 'OpenGLConfig'
 --

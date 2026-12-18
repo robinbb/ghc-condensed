@@ -50,8 +50,6 @@ library
   build-depends:
       base          >=4.12.0.0 && <4.23
 
-  if impl(ghc <7.6)
-    build-depends: ghc-prim
 
   if flag(tagged)
     build-depends: tagged >=0.8.6 && <0.9

@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PatternSynonyms #-}
 
-#if MIN_VERSION_base(4,11,0)
 {-# OPTIONS_GHC -Wno-missing-pattern-synonym-signatures #-}
-#endif
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 
 module SDL.Raw.Enum (

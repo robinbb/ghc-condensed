@@ -48,9 +48,6 @@ import GHC.IO.Exception
 import Data.ByteString as B
 import Data.ByteString.Char8 as BC
 import Prelude hiding (FilePath)
-#if !MIN_VERSION_base(4, 11, 0)
-import Data.Monoid ((<>))
-#endif
 
 -- | A literal POSIX file path
 type RawFilePath = ByteString

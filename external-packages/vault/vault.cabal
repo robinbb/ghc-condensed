@@ -75,12 +75,9 @@ library
     Data.Unique.Really.Any
     Data.Unique.Really.GHC
 
-  if (impl(ghc) && flag(useghc))
+  if (flag(useghc))
     cpp-options: -DUseGHC
 
-  if impl(mhs)
-    build-depends:
-      , unordered-containers >= 0.2.21
 
 test-suite test
   type:               exitcode-stdio-1.0

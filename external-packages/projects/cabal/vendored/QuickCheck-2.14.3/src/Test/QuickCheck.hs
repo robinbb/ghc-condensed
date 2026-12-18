@@ -33,9 +33,7 @@ details about how to do that.
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
 #endif
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE PatternSynonyms #-}
-#endif
 module Test.QuickCheck
   (
     -- * Running tests
@@ -166,11 +164,9 @@ module Test.QuickCheck
   , applyFun
   , applyFun2
   , applyFun3
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
   , data Fn
   , data Fn2
   , data Fn3
-#endif
   , Function (..)
   , functionMap
   , functionShow

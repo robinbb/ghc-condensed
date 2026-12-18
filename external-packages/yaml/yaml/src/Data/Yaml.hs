@@ -93,10 +93,6 @@ module Data.Yaml
     , decodeEither
     ) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
-#if !MIN_VERSION_base(4,8,0)
-
-import Control.Applicative((<$>))
-#endif
 import Control.Exception
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Monad.Trans.Resource (MonadThrow, throwM)
@@ -284,10 +280,6 @@ decodeAllFileThrow f = liftIO $ decodeAllFileEither f >>= either throwIO return
 array :: [Value] -> Value
 array = Array . V.fromList
 
-#if MIN_VERSION_base(4, 13, 0)
 parseMonad :: MonadFail m => (a -> Parser b) -> a -> m b
-#else
-parseMonad :: Monad m => (a -> Parser b) -> a -> m b
-#endif
 parseMonad p = either fail return . parseEither p
 {-# DEPRECATED parseMonad "With the MonadFail split, this function is going to be removed in the future. Please migrate to parseEither." #-}

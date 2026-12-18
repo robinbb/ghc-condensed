@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveGeneric #-}
-#if __GLASGOW_HASKELL__ >= 708
-#endif
 
 {-|
 An implementation of bidirectional maps between values of two
@@ -102,9 +100,7 @@ import           Data.List           (sort)
 import qualified Data.Map            as M
 import           Data.Maybe          (fromMaybe)
 
-#if __GLASGOW_HASKELL__ >= 708
 import qualified Data.BimapExt       as GHCExts
-#endif
 import           GHC.Generics        (Generic)
 
 import           Prelude             hiding (filter, lookup, null, pred)
@@ -132,12 +128,10 @@ instance (Ord a, Ord b) => Ord (Bimap a b) where
 
 instance (NFData a, NFData b) => NFData (Bimap a b)
 
-#if __GLASGOW_HASKELL__ >= 708
 instance (Ord a, Ord b) => GHCExts.IsList (Bimap a b) where
     type Item (Bimap a b) = (a, b)
     fromList = fromList
     toList = toList
-#endif
 
 {-|
 A 'Bimap' action failed.

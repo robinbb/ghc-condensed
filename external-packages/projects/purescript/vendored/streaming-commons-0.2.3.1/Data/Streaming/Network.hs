@@ -326,7 +326,7 @@ clientSettingsUnix path = ClientSettingsUnix
     , clientReadBufferSizeUnix = defaultReadBufferSize
     }
 
-#if defined(__GLASGOW_HASKELL__) && WINDOWS
+#if WINDOWS
 -- Socket recv and accept calls on Windows platform cannot be interrupted when compiled with -threaded.
 -- See https://ghc.haskell.org/trac/ghc/ticket/5797 for details.
 -- The following enables simple workaround

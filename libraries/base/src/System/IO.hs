@@ -195,9 +195,7 @@ import GHC.Internal.Num (fromInteger)
 
 import GHC.Internal.System.IO (putStrLn, print)
 
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 
 import GHC.Base (Bool (False, True), otherwise, failIO)
 import GHC.Err (errorWithoutStackTrace)
@@ -288,11 +286,7 @@ import GHC.IO.StdHandles
            stdout,
            stderr
        )
-#if __GLASGOW_HASKELL__ < 1000
-import GHC.Internal.System.IO (fixIO)
-#else
 import GHC.Internal.Control.Monad.Fix (fixIO)
-#endif
 import Control.Monad (return)
 import Control.Exception (ioError)
 import Data.Ord ((<))
@@ -911,7 +905,6 @@ rw_flags     = output_flags .|. o_RDWR
 -- > input^D
 -- output
 
-#if __GLASGOW_HASKELL__ >= 1001
 
 {-NOTE:
     The following instances are technically orphans, but practically they are
@@ -934,4 +927,3 @@ deriving instance Read Newline
 -- | @since base-4.3.0.0
 deriving instance Read NewlineMode
 
-#endif

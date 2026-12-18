@@ -511,9 +511,6 @@ instance Prelude.Num a => Semigroup (Sum a) where
 
 instance Prelude.Num a => Monoid (Sum a) where
   mempty = Sum 0
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-#endif
 
 preventFusion :: a -> a
 preventFusion = id

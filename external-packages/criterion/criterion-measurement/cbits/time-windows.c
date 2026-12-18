@@ -15,25 +15,6 @@
 
 #include <windows.h>
 
-#if 0
-
-void criterion_inittime(void)
-{
-}
-
-double criterion_gettime(void)
-{
-    FILETIME ft;
-    ULARGE_INTEGER li;
-
-    GetSystemTimeAsFileTime(&ft);
-    li.LowPart = ft.dwLowDateTime;
-    li.HighPart = ft.dwHighDateTime;
-
-    return (li.QuadPart - 130000000000000000ull) * 1e-7;
-}
-
-#else
 
 static double freq_recip;
 static LARGE_INTEGER firstClock;
@@ -58,7 +39,6 @@ double criterion_gettime(void)
     return ((double) (li.QuadPart - firstClock.QuadPart)) * freq_recip;
 }
 
-#endif
 
 static ULONGLONG to_quad_100ns(FILETIME ft)
 {

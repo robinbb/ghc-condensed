@@ -15,13 +15,7 @@ module Safe.Partial(Partial) where
 -- v1: GHC 7.10.2, base 4.8.1.0 = CallStack
 -- v2: GHC 8.0.1, base 4.9.0.0 = HasCallStack
 
-#if __GLASGOW_HASKELL__ >= 800
 #define OPTION 2
-#elif __GLASGOW_HASKELL__ >= 710 && MIN_VERSION_base(4,8,1)
-#define OPTION 1
-#else
-#define OPTION 0
-#endif
 
 
 #if OPTION == 0

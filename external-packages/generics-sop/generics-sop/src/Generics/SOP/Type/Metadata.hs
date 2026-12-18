@@ -34,9 +34,6 @@ module Generics.SOP.Type.Metadata
 
 import Prelude (Num(fromInteger))
 
-#if __GLASGOW_HASKELL__ <802
-import Data.Kind (Type)
-#endif
 import Data.Proxy (Proxy (..))
 import GHC.Generics
   ( Associativity(..)

@@ -172,9 +172,6 @@ import Data.Foldable (for_)
 import Data.Maybe (fromMaybe, isJust, fromJust)
 import qualified Data.Foldable as F
 import qualified Data.Text as T
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid
-#endif
 import Data.Int (Int64)
 import Data.List (sortBy, isSuffixOf, dropWhileEnd)
 import qualified Data.Set as Set

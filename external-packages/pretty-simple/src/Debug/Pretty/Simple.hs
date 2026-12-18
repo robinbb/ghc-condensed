@@ -93,11 +93,6 @@ import Text.Pretty.Simple
         defaultOutputOptionsNoColor, defaultOutputOptionsDarkBg)
 import Text.Pretty.Simple.Internal (hCheckTTY)
 
-#if __GLASGOW_HASKELL__ < 710
--- We don't need this import for GHC 7.10 as it exports all required functions
--- from Prelude
-import Control.Applicative
-#endif
 
 {-|
 The 'pTraceIO' function outputs the trace message from the IO monad.
@@ -184,11 +179,7 @@ and the message would only be printed once.  If your monad is in 'MonadIO',
 @since 2.0.1.0
 -}
 {-# WARNING pTraceM "'pTraceM' remains in code" #-}
-#if __GLASGOW_HASKELL__ < 800
-pTraceM :: (Monad f) => String -> f ()
-#else
 pTraceM :: (Applicative f) => String -> f ()
-#endif
 pTraceM = pTraceOptM CheckColorTty defaultOutputOptionsDarkBg
 {-|
 Like 'pTraceM', but uses 'show' on the argument to convert it to a 'String'.
@@ -202,11 +193,7 @@ Like 'pTraceM', but uses 'show' on the argument to convert it to a 'String'.
 @since 2.0.1.0
 -}
 {-# WARNING pTraceShowM "'pTraceShowM' remains in code" #-}
-#if __GLASGOW_HASKELL__ < 800
-pTraceShowM :: (Show a, Monad f) => a -> f ()
-#else
 pTraceShowM :: (Show a, Applicative f) => a -> f ()
-#endif
 pTraceShowM = pTraceShowOptM CheckColorTty defaultOutputOptionsDarkBg
 
 {-|
@@ -352,19 +339,11 @@ pTraceShowIdForceColor =
   pTraceShowIdOpt NoCheckColorTty defaultOutputOptionsDarkBg
 -- | Similar to 'pTraceM', but forcing color.
 {-# WARNING pTraceMForceColor "'pTraceMForceColor' remains in code" #-}
-#if __GLASGOW_HASKELL__ < 800
-pTraceMForceColor :: (Monad f) => String -> f ()
-#else
 pTraceMForceColor :: (Applicative f) => String -> f ()
-#endif
 pTraceMForceColor = pTraceOptM NoCheckColorTty defaultOutputOptionsDarkBg
 -- | Similar to 'pTraceShowM', but forcing color.
 {-# WARNING pTraceShowMForceColor "'pTraceShowMForceColor' remains in code" #-}
-#if __GLASGOW_HASKELL__ < 800
-pTraceShowMForceColor :: (Show a, Monad f) => a -> f ()
-#else
 pTraceShowMForceColor :: (Show a, Applicative f) => a -> f ()
-#endif
 pTraceShowMForceColor =
   pTraceShowOptM NoCheckColorTty defaultOutputOptionsDarkBg
 
@@ -472,11 +451,7 @@ pTraceShowIdNoColor =
 --
 -- @since 2.0.2.0
 {-# WARNING pTraceMNoColor "'pTraceMNoColor' remains in code" #-}
-#if __GLASGOW_HASKELL__ < 800
-pTraceMNoColor :: (Monad f) => String -> f ()
-#else
 pTraceMNoColor :: (Applicative f) => String -> f ()
-#endif
 pTraceMNoColor = pTraceOptM NoCheckColorTty defaultOutputOptionsNoColor
 -- | Similar to 'pTraceShowM', but without color.
 --
@@ -488,11 +463,7 @@ pTraceMNoColor = pTraceOptM NoCheckColorTty defaultOutputOptionsNoColor
 --
 -- @since 2.0.2.0
 {-# WARNING pTraceShowMNoColor "'pTraceShowMNoColor' remains in code" #-}
-#if __GLASGOW_HASKELL__ < 800
-pTraceShowMNoColor :: (Show a, Monad f) => a -> f ()
-#else
 pTraceShowMNoColor :: (Show a, Applicative f) => a -> f ()
-#endif
 pTraceShowMNoColor = pTraceShowOptM NoCheckColorTty defaultOutputOptionsNoColor
 
 -- | Similar to 'pTraceStack', but without color.
@@ -596,25 +567,16 @@ pTraceOptIO checkColorTty outputOptions =
 Like 'pTraceM' but takes OutputOptions.
 -}
 {-# WARNING pTraceOptM "'pTraceOptM' remains in code" #-}
-#if __GLASGOW_HASKELL__ < 800
-pTraceOptM :: (Monad f) => CheckColorTty -> OutputOptions -> String -> f ()
-#else
 pTraceOptM ::
      (Applicative f) => CheckColorTty -> OutputOptions -> String -> f ()
-#endif
 pTraceOptM checkColorTty outputOptions string =
   trace (unpack $ pStringTTYOpt checkColorTty outputOptions string) $ pure ()
 {-|
 Like 'pTraceShowM' but takes OutputOptions.
 -}
 {-# WARNING pTraceShowOptM "'pTraceShowOptM' remains in code" #-}
-#if __GLASGOW_HASKELL__ < 800
-pTraceShowOptM ::
-     (Show a, Monad f) => CheckColorTty -> OutputOptions -> a -> f ()
-#else
 pTraceShowOptM ::
      (Show a, Applicative f) => CheckColorTty -> OutputOptions -> a -> f ()
-#endif
 pTraceShowOptM checkColorTty outputOptions =
   traceM . unpack . pShowTTYOpt checkColorTty outputOptions
 

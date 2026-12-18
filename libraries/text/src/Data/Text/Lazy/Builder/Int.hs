@@ -27,9 +27,7 @@ import Data.Text.Array
 import Data.Word (Word, Word8, Word16, Word32, Word64)
 import GHC.Base (quotInt, remInt)
 import Control.Monad.ST
-#if MIN_VERSION_base(4,11,0)
 import Prelude hiding ((<>))
-#endif
 
 decimal :: Integral a => a -> Builder
 {-# RULES "decimal/Int8" decimal = boundedDecimal :: Int8 -> Builder #-}

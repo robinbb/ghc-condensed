@@ -355,11 +355,7 @@ defClause = do
         []
 
 conP :: Name -> [Pat] -> Pat
-#if MIN_VERSION_template_haskell(2,18,0)
 conP name = ConP name []
-#else
-conP = ConP
-#endif
 
 toCon :: MakeMessageOpts -> String -> SDef -> Con
 toCon (MkMakeMessageOpts {mmConPrefix = prefix, mmUseRecordCons = useRecord}) dt (SDef c vs _) =

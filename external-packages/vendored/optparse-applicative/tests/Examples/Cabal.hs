@@ -17,10 +17,6 @@ import Options.Applicative.Arrows
 
 import Data.Monoid
 
-#if __GLASGOW_HASKELL__ <= 702
-(<>) :: Monoid a => a -> a -> a
-(<>) = mappend
-#endif
 
 data Args = Args CommonOpts Command
   deriving Show

@@ -66,15 +66,9 @@ newtype Builder = Builder ShowS
 
 instance Monoid Builder where
   mempty = Builder id
-#if MIN_VERSION_base(4,11,0)
 instance Semigroup Builder where
-#endif
   Builder xs
-#if MIN_VERSION_base(4,11,0)
     <>
-#else
-    `mappend`
-#endif
     Builder ys = Builder (xs . ys)
 
 runBuilder :: Builder -> String

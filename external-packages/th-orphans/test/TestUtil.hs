@@ -15,7 +15,6 @@ import Data.Semigroup (Semigroup((<>)))
 import System.IO (IO)
 import Prelude (Num((*), (-)), fromIntegral)
 
-#if MIN_VERSION_template_haskell(2,16,0)
 
 import Language.Haskell.TH.Syntax
 import qualified Data.ByteString as BS
@@ -46,4 +45,3 @@ addrToBs addr len = do
   fp <- newForeignPtr_ (Ptr addr)
   return $ BS.fromForeignPtr fp 0 len
 
-#endif

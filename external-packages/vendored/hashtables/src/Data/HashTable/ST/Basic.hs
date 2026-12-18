@@ -97,9 +97,6 @@ module Data.HashTable.ST.Basic
 
 
 ------------------------------------------------------------------------------
-#if !MIN_VERSION_base(4,8,0)
-import           Control.Applicative
-#endif
 import           Control.Exception                 (assert)
 import           Control.Monad                     hiding (foldM, mapM_)
 import           Control.Monad.ST                  (ST)
@@ -108,9 +105,6 @@ import           Data.Hashable                     (Hashable)
 import qualified Data.Hashable                     as H
 import           Data.Maybe
 import           Data.Monoid
-#if MIN_VERSION_base(4,9,0) && !MIN_VERSION_base(4,11,0)
-import           Data.Semigroup
-#endif
 import qualified Data.Primitive.ByteArray          as A
 import           Data.STRef
 import           GHC.Exts
@@ -517,16 +511,11 @@ newtype Slot = Slot { _slot :: Int } deriving (Show)
 
 ------------------------------------------------------------------------------
 
-#if MIN_VERSION_base(4,9,0)
 instance Semigroup Slot where
   (<>) = slotMappend
-#endif
 
 instance Monoid Slot where
   mempty = Slot maxBound
-#if ! MIN_VERSION_base(4,11,0)
-  mappend = slotMappend
-#endif
 
 slotMappend :: Slot -> Slot -> Slot
 slotMappend (Slot x1) (Slot x2) =
@@ -731,12 +720,7 @@ recordIsFilled !el = tagToEnum# isFilled#
     !el# = U.elemToInt# el
     !deletedMarker# = U.elemToInt# deletedMarker
     !emptyMarker# = U.elemToInt# emptyMarker
-#if __GLASGOW_HASKELL__ >= 708
     !isFilled# = (el# /=# deletedMarker#) `andI#` (el# /=# emptyMarker#)
-#else
-    !delOrEmpty# = mask# el# deletedMarker# `orI#` mask# el# emptyMarker#
-    !isFilled# = 1# `andI#` notI# delOrEmpty#
-#endif
 
 
 ------------------------------------------------------------------------------

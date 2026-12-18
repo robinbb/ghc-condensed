@@ -29,9 +29,7 @@ import Data.Bool (Bool (..), (&&))
 import GHC.Internal.Data.Ord ((<), (>))
 import GHC.Internal.Float (RealFloat (..))
 import GHC.Internal.Real ((/))
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 
 pattern Infinity :: (RealFloat a) => a
 pattern Infinity <- ((\x -> isInfinite x && x > 0) -> True) where Infinity = 1/0

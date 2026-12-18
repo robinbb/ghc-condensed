@@ -12,13 +12,8 @@ import Data.String (String)
 import Text.Show (Show(show))
 
 --------------------------------------------------------------------------------
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.KeyMap             as KeyMap
 import qualified Data.Aeson.Key                as AK
-#else
-import qualified Data.HashMap.Strict           as KeyMap
-import qualified Data.Text                     as T
-#endif
 import qualified Data.Yaml                     as Yaml
 import           Hakyll.Core.Metadata
 import           Hakyll.Core.Provider.Metadata
@@ -57,11 +52,7 @@ testPage02 =
 meta :: Yaml.ToJSON a => [(String, a)] -> Metadata
 meta pairs = KeyMap.fromList [(keyFromString k, Yaml.toJSON v) | (k, v) <- pairs]
   where
-#if MIN_VERSION_aeson(2,0,0)
   keyFromString = AK.fromString
-#else
-  keyFromString = T.pack
-#endif
 
 
 --------------------------------------------------------------------------------

@@ -60,9 +60,7 @@ common name = do
     return Common {..}
   where
     conPCompat n pats = ConP n
-#if MIN_VERSION_template_haskell(2,18,0)
                              []
-#endif
                              pats
 
 liftE :: Exp -> Exp -> Exp
@@ -118,9 +116,7 @@ derivingUnbox name argsQ toRepQ fromRepQ = do
             , wrap 'M.basicUnsafeSlice      [i, n, mv]  (AppE mvCon)
             , wrap 'M.basicOverlaps         [mv, mv']   id
             , wrap 'M.basicUnsafeNew        [n]         (liftE mvCon)
-#if MIN_VERSION_vector(0,11,0)
             , wrap 'M.basicInitialize       [mv]        id
-#endif
             , wrap 'M.basicUnsafeReplicate  [n, a]      (liftE mvCon)
             , wrap 'M.basicUnsafeRead       [mv, i]     (liftE fromRep)
             , wrap 'M.basicUnsafeWrite      [mv, i, a]  id
@@ -150,11 +146,7 @@ derivingUnbox name argsQ toRepQ fromRepQ = do
 
 newtypeInstD' :: Name -> [Type] -> Con -> Dec
 newtypeInstD' name args con =
-#if MIN_VERSION_template_haskell(2,15,0)
     NewtypeInstD [] Nothing (foldl AppT (ConT name) args) Nothing con []
-#else
-    NewtypeInstD [] name args Nothing con []
-#endif
 
 {-$usage
 

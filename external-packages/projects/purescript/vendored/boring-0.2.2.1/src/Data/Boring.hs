@@ -82,10 +82,8 @@ import qualified Data.Type.Equality as Eq
 
 import qualified Type.Reflection as Typeable
 
-#if MIN_VERSION_base(4,18,0)
 import qualified GHC.TypeLits as TypeLits
 import qualified GHC.TypeNats as TypeNats
-#endif
 
 #ifdef MIN_VERSION_tagged
 import Data.Tagged (Tagged (..))
@@ -194,7 +192,6 @@ instance a Eq.~~ b => Boring (a Eq.:~~: b) where
 instance Typeable.Typeable a => Boring (Typeable.TypeRep a) where
     boring = Typeable.typeRep
 
-#if MIN_VERSION_base(4,18,0)
 instance TypeLits.KnownChar n => Boring (TypeLits.SChar n) where
     boring = TypeLits.charSing
 
@@ -203,7 +200,6 @@ instance TypeLits.KnownSymbol n => Boring (TypeLits.SSymbol n) where
 
 instance TypeNats.KnownNat n => Boring (TypeNats.SNat n) where
     boring = TypeNats.natSing
-#endif
 
 -------------------------------------------------------------------------------
 -- Generics

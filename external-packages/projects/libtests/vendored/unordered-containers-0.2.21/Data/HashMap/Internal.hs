@@ -193,11 +193,9 @@ data Leaf k v = L !k v
 instance (NFData k, NFData v) => NFData (Leaf k v) where
     rnf (L k v) = rnf k `seq` rnf v
 
-#if defined(__GLASGOW_HASKELL__)
 -- | @since 0.2.17.0
 instance (TH.Lift k, TH.Lift v) => TH.Lift (Leaf k v) where
   liftTyped (L k v) = [|| L k $! v ||]
-#endif
 
 -- | @since 0.2.14.0
 instance NFData k => NFData1 (Leaf k) where
@@ -704,11 +702,7 @@ lookupRecordCollision# h k m =
 -- this whole thing is always inlined, we don't have to worry about
 -- any extra CPS overhead.
 lookupCont ::
-#if defined(__GLASGOW_HASKELL__)
   forall rep (r :: TYPE rep) k v.
-#else
-  forall r k v.
-#endif
      Eq k
   => ((# #) -> r)    -- Absent continuation
   -> (v -> Int -> r) -- Present continuation
@@ -2722,11 +2716,7 @@ fromListWithKey f = List.foldl' (\ m (k, v) -> unsafeInsertWithKey (\k' a b -> (
 -- | \(O(n)\) Look up the value associated with the given key in an
 -- array.
 lookupInArrayCont ::
-#if defined(__GLASGOW_HASKELL__)
   forall rep (r :: TYPE rep) k v.
-#else
-  forall r k v.
-#endif
   Eq k => ((# #) -> r) -> (v -> Int -> r) -> k -> A.Array (Leaf k v) -> r
 lookupInArrayCont absent present k0 ary0 =
     lookupInArrayCont_ k0 ary0 0 (A.length ary0)
@@ -2980,11 +2970,9 @@ otherOfOneOrZero :: Int -> Int
 otherOfOneOrZero i = 1 - i
 {-# INLINE otherOfOneOrZero #-}
 
-#if defined(__GLASGOW_HASKELL__)
 ------------------------------------------------------------------------
 -- IsList instance
 instance Hashable k => Exts.IsList (HashMap k v) where
     type Item (HashMap k v) = (k, v)
     fromList = fromList
     toList   = toList
-#endif

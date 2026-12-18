@@ -104,9 +104,7 @@ import System.IO.Unsafe          ( unsafePerformIO )
 import Foreign
          ( finalizeForeignPtr )
 import Foreign.C
-#if MIN_VERSION_base(4,18,0)
 import Foreign.C.ConstPtr
-#endif
 import Data.ByteString.Internal (nullForeignPtr)
 import qualified Data.ByteString.Unsafe as B
 import Data.ByteString (ByteString)
@@ -358,9 +356,6 @@ instance Monad Stream where
 --  m >>= f = (m `thenZ` \a -> consistencyCheck `thenZ_` returnZ a) `thenZ` f
   (>>)   = (*>)
 
-#if !MIN_VERSION_base(4,13,0)
-  fail   = Fail.fail
-#endif
 
 instance Fail.MonadFail Stream where
   fail   = (finalise >>) . failZ
@@ -1007,13 +1002,8 @@ foreign import capi SAFTY "zlib.h deflate"
 foreign import capi unsafe "hs-zlib.h &_hs_zlib_deflateEnd"
   c_deflateEnd :: FinalizerPtr StreamState
 
-#if MIN_VERSION_base(4,18,0)
 foreign import capi unsafe "zlib.h zlibVersion"
   c_zlibVersion :: IO (ConstPtr CChar)
-#else
-foreign import ccall unsafe "zlib.h zlibVersion"
-  c_zlibVersion :: IO (Ptr CChar)
-#endif
 
 foreign import capi unsafe "zlib.h adler32"
   c_adler32 :: CULong

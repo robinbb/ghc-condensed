@@ -70,9 +70,6 @@ import Prelude (error, fromIntegral)
 
 import Network.Protocol.HTTP.DAV.TH
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative (Applicative)
-#endif
 import Control.Applicative (Alternative)
 import Control.Monad.Trans.Except (ExceptT(..), throwE, runExceptT)
 import Control.Lens ((^.), (.=), (%=), (.~))
@@ -95,11 +92,7 @@ import qualified Data.Map as Map
 
 import Data.Maybe (catMaybes, fromMaybe)
 
-#if MIN_VERSION_http_client(0,5,0)
 import Network.HTTP.Client (defaultRequest, HttpExceptionContent(StatusCodeException), parseUrlThrow, responseTimeoutMicro, responseTimeoutNone)
-#else
-import Network.HTTP.Client (parseUrl)
-#endif
 import Network.HTTP.Client (RequestBody(..), httpLbs, applyBasicAuth, Request(..), Response(..), newManager, HttpException(..), BodyReader, withResponse, path)
 import Network.HTTP.Client.TLS (tlsManagerSettings)
 import Network.HTTP.Types (hContentType, Method, Status, RequestHeaders, conflict409)
@@ -111,11 +104,7 @@ import Text.Hamlet.XML (xml)
 import Data.CaseInsensitive (mk)
 
 instance Default DAVContext where
-#if MIN_VERSION_http_client(0,5,0)
     def = DAVContext [] defaultRequest B.empty B.empty [] Nothing def Nothing "hDav-using application"
-#else
-    def = DAVContext [] def B.empty B.empty [] Nothing def Nothing "hDav-using application"
-#endif
 
 newtype DAVT m a = DAVT { runDAVT :: ExceptT String (StateT DAVContext m) a }
     deriving (Alternative, Applicative, Functor, Monad, MonadBase b, MonadError String, MonadFix, MonadIO, MonadPlus, MonadState DAVContext)
@@ -141,11 +130,7 @@ evalDAVT u f = do
 mkDAVContext :: MonadIO m => DAVURL -> m DAVContext
 mkDAVContext u = liftIO $ do
     mgr <- liftIO $ newManager tlsManagerSettings
-#if MIN_VERSION_http_client(0,5,0)
     req <- liftIO $ parseUrlThrow u
-#else
-    req <- liftIO $ parseUrl u
-#endif
     return $ def { _baseRequest = req, _httpManager = Just mgr }
 
 {-# DEPRECATED closeDAVContext "deprecated because http-client deprecated closeManager" #-}
@@ -168,11 +153,7 @@ setUserAgent :: MonadIO m => B.ByteString -> DAVT m ()
 setUserAgent ua = userAgent .= ua
 
 setResponseTimeout :: MonadIO m => Maybe Int -> DAVT m ()
-#if MIN_VERSION_http_client(0,5,0)
 setResponseTimeout rt = baseRequest %= \x -> x { responseTimeout = maybe responseTimeoutNone responseTimeoutMicro rt }
-#else
-setResponseTimeout rt = baseRequest %= \x -> x { responseTimeout = rt }
-#endif
 
 mkDavRequest :: MonadIO m => Method -> RequestHeaders -> RequestBody -> DAVT m Request
 mkDavRequest meth addlhdrs rbody = do
@@ -195,13 +176,8 @@ davRequest meth addlhdrs rbody = go =<< mkDavRequest meth addlhdrs rbody
       maybe (DAVT $ throwE "Can't perform request without manager") (liftIO . httpLbs req) (ctx ^. httpManager)
 
 matchStatusCodeException :: Status -> HttpException -> Maybe ()
-#if MIN_VERSION_http_client(0,5,0)
 matchStatusCodeException want (HttpExceptionRequest _ (StatusCodeException resp _))
     | responseStatus resp == want = Just ()
-#else
-matchStatusCodeException want (StatusCodeException s _ _)
-    | s == want = Just ()
-#endif
     | otherwise = Nothing
 matchStatusCodeException _ _ = Nothing
 

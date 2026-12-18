@@ -31,9 +31,7 @@ import Distribution.Utils.String (decodeStringUtf8, encodeStringUtf8)
 import Distribution.Utils.Structured (Structured (..), nominalStructure)
 
 #if defined(MIN_VERSION_bytestring)
-# if MIN_VERSION_bytestring(0,10,4)
 # define HAVE_SHORTBYTESTRING 1
-# endif
 #endif
 
 -- Hack for GHC bootstrapping
@@ -93,15 +91,9 @@ null :: ShortText -> Bool
 newtype ShortText = ST { unST :: BS.Short.ShortByteString }
                   deriving (Eq,Ord,Generic,Data)
 
-# if MIN_VERSION_binary(0,8,1)
 instance Binary ShortText where
     put = put . unST
     get = fmap ST get
-# else
-instance Binary ShortText where
-    put = put . BS.Short.fromShort . unST
-    get = fmap (ST . BS.Short.toShort) get
-# endif
 
 
 toShortText = ST . BS.Short.pack . encodeStringUtf8

@@ -30,10 +30,8 @@ module Data.FileEmbed
     , embedOneStringFileOf
       -- * Inject into an executable
       -- $inject
-#if MIN_VERSION_template_haskell(2,5,0)
     , dummySpace
     , dummySpaceWith
-#endif
     , inject
     , injectFile
     , injectWith
@@ -55,14 +53,10 @@ import Language.Haskell.TH.Syntax
     , Q
     , runIO
     , qLocation, loc_filename
-#if MIN_VERSION_template_haskell(2,7,0)
     , Quasi(qAddDependentFile)
-#endif
     )
-#if MIN_VERSION_template_haskell(2,16,0)
 import Language.Haskell.TH ( mkBytes, bytesPrimL )
 import qualified Data.ByteString.Internal as B
-#endif
 import System.Directory (doesDirectoryExist, doesFileExist,
                          getDirectoryContents, canonicalizePath)
 import Control.Exception (throw, tryJust, ErrorCall(..))
@@ -86,9 +80,7 @@ import Data.Ord (comparing)
 -- > myFile = $(embedFile "dirName/fileName")
 embedFile :: FilePath -> Q Exp
 embedFile fp =
-#if MIN_VERSION_template_haskell(2,7,0)
     qAddDependentFile fp >>
-#endif
   (runIO $ B.readFile fp) >>= bsToExp
 
 -- | Embed a single file in your source code.
@@ -114,9 +106,7 @@ embedFileIfExists fp = do
   case mbs of
     Nothing -> [| Nothing |]
     Just bs -> do
-#if MIN_VERSION_template_haskell(2,7,0)
       qAddDependentFile fp
-#endif
       [| Just $(bsToExp bs) |]
   where
     maybeFile :: IO (Maybe B.ByteString)
@@ -134,9 +124,7 @@ embedFileIfExists fp = do
 embedOneFileOf :: [FilePath] -> Q Exp
 embedOneFileOf ps =
   (runIO $ readExistingFile ps) >>= \ ( path, content ) -> do
-#if MIN_VERSION_template_haskell(2,7,0)
     qAddDependentFile path
-#endif
     bsToExp content
   where
     readExistingFile :: [FilePath] -> IO ( FilePath, B.ByteString )
@@ -178,37 +166,20 @@ getDir = fileList
 
 pairToExp :: FilePath -> (FilePath, B.ByteString) -> Q Exp
 pairToExp _root (path, bs) = do
-#if MIN_VERSION_template_haskell(2,7,0)
     qAddDependentFile $ _root ++ '/' : path
-#endif
     exp' <- bsToExp bs
     return $! TupE
-#if MIN_VERSION_template_haskell(2,16,0)
       $ map Just
-#endif
       [LitE $ StringL path, exp']
 
 bsToExp :: B.ByteString -> Q Exp
-#if MIN_VERSION_template_haskell(2, 5, 0)
 bsToExp bs =
     return $ VarE 'unsafePerformIO
       `AppE` (VarE 'unsafePackAddressLen
       `AppE` LitE (IntegerL $ fromIntegral $ B8.length bs)
-#if MIN_VERSION_template_haskell(2, 16, 0)
       `AppE` LitE (bytesPrimL (
                 let B.PS ptr off sz = bs
                 in  mkBytes ptr (fromIntegral off) (fromIntegral sz))))
-#elif MIN_VERSION_template_haskell(2, 8, 0)
-      `AppE` LitE (StringPrimL $ B.unpack bs))
-#else
-      `AppE` LitE (StringPrimL $ B8.unpack bs))
-#endif
-#else
-bsToExp bs = do
-    helper <- [| stringToBs |]
-    let chars = B8.unpack bs
-    return $! AppE helper $! LitE $! StringL chars
-#endif
 
 stringToBs :: String -> B.ByteString
 stringToBs = B8.pack
@@ -223,9 +194,7 @@ stringToBs = B8.pack
 -- Since 0.0.9
 embedStringFile :: FilePath -> Q Exp
 embedStringFile fp =
-#if MIN_VERSION_template_haskell(2,7,0)
     qAddDependentFile fp >>
-#endif
   (runIO $ P.readFile fp) >>= strToExp
 
 -- | Embed a single existing string file in your source code
@@ -235,9 +204,7 @@ embedStringFile fp =
 embedOneStringFileOf :: [FilePath] -> Q Exp
 embedOneStringFileOf ps =
   (runIO $ readExistingFile ps) >>= \ ( path, content ) -> do
-#if MIN_VERSION_template_haskell(2,7,0)
     qAddDependentFile path
-#endif
     strToExp content
   where
     readExistingFile :: [FilePath] -> IO ( FilePath, String )
@@ -248,15 +215,9 @@ embedOneStringFileOf ps =
         _ -> throw $ ErrorCall "Cannot find file to embed as resource"
 
 strToExp :: String -> Q Exp
-#if MIN_VERSION_template_haskell(2, 5, 0)
 strToExp s =
     return $ VarE 'fromString
       `AppE` LitE (StringL s)
-#else
-strToExp s = do
-    helper <- [| fromString |]
-    return $! AppE helper $! LitE $! StringL s
-#endif
 
 notHidden :: FilePath -> Bool
 notHidden ('.':_) = False
@@ -296,7 +257,6 @@ padSize i =
     let s = show i
      in replicate (sizeLen - length s) '0' ++ s
 
-#if MIN_VERSION_template_haskell(2,5,0)
 -- | Allocate the given number of bytes in the generate executable. That space
 -- can be filled up with the 'inject' and 'injectFile' functions.
 dummySpace :: Int -> Q Exp
@@ -316,12 +276,9 @@ dummySpaceWith postfix space = do
         magicLen = B8.length magic'
         len = magicLen + sizeLen + space
         chars = LitE $ StringPrimL $
-#if MIN_VERSION_template_haskell(2,6,0)
             map (toEnum . fromEnum) $
-#endif
             start ++ replicate space '0'
     [| getInner (B.drop magicLen (unsafePerformIO (unsafePackAddressLen len $(return chars)))) |]
-#endif
 
 -- | Inject some raw data inside a @ByteString@ containing empty, dummy space
 -- (allocated with @dummySpace@). Typically, the original @ByteString@ is an

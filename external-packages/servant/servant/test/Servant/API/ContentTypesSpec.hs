@@ -158,17 +158,10 @@ spec = describe "Servant.API.ContentTypes" $ do
         it "respects the Accept spec ordering" $ do
             let highest a b c = maybe (error "last: empty list") NE.last (NE.nonEmpty (sortBy (compare `on` snd)
 -- when qualities are same, http-media-0.8 picks first; 0.7 last.
-#if MIN_VERSION_http_media(0,8,0)
                         [ ("text/plain;charset=utf-8", c)
                         , ("application/json;charset=utf-8", b)
                         , ("application/octet-stream", a)
                         ]))
-#else
-                        [ ("application/octet-stream", a)
-                        , ("application/json;charset=utf-8", b)
-                        , ("text/plain;charset=utf-8", c)
-                        ]
-#endif
             let acceptH a b c = addToAccept (Proxy :: Proxy OctetStream) a $
                                 addToAccept (Proxy :: Proxy JSON)        b $
                                 addToAccept (Proxy :: Proxy PlainText )  c ""

@@ -24,9 +24,7 @@ import Prelude (Fractional(fromRational, recip, (/)),
 import Control.DeepSeq
 import Data.Data
 import Data.Fixed
-#ifdef __GLASGOW_HASKELL__
 import GHC.Read
-#endif
 import Data.Time.Clock.Internal.DiffTime
 import Language.Haskell.TH.Syntax qualified as TH
 import Text.ParserCombinators.ReadP

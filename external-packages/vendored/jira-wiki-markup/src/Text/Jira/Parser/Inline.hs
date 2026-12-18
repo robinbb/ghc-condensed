@@ -55,11 +55,7 @@ import Prelude (error)
 
 import Control.Monad (guard, void)
 import Data.Char (isAlphaNum, isAscii, isPunctuation, isSpace, ord)
-#if !MIN_VERSION_base(4,13,0)
-import Data.Monoid ((<>), All (..))
-#else
 import Data.Monoid (All (..))
-#endif
 import Data.Text (append, pack)
 import Text.Jira.Markup
 import Text.Jira.Parser.Core

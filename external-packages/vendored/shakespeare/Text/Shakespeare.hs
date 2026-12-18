@@ -59,9 +59,6 @@ import Language.Haskell.TH (appE)
 import Language.Haskell.TH.Lift () -- Import orphan Lift Name instance
 import Language.Haskell.TH.Syntax
 import Data.Text.Lazy.Builder (Builder, fromText)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid
-#endif
 import System.IO.Unsafe (unsafePerformIO)
 import qualified Data.Text as TS
 import Text.Shakespeare.Base
@@ -170,11 +167,7 @@ instance Lift ShakespeareSettings where
         liftExp _ = error "liftExp only supports VarE and ConE"
         liftMExp Nothing = [|Nothing|]
         liftMExp (Just e) = [|Just|] `appE` liftExp e
-#if MIN_VERSION_template_haskell(2,17,0)
     liftTyped = unsafeCodeCoerce . lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-    liftTyped = unsafeTExpCoerce . lift
-#endif
 
 type QueryParameters = [(TS.Text, TS.Text)]
 type RenderUrl url = (url -> QueryParameters -> TS.Text)
@@ -441,9 +434,7 @@ shakespeareFileReload settings fp = do
         d' <- lift d
         c' <- c vt
         return $ TupE
-#if MIN_VERSION_template_haskell(2,16,0)
           $ map Just
-#endif
           [d', c' `AppE` derefToExp [] d]
       where
         c :: VarType -> Q Exp

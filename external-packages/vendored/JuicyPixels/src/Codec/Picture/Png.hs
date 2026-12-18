@@ -47,17 +47,11 @@ import Data.Semigroup (Semigroup((<>)))
 import Prelude (Integral(div, divMod, quotRem), Num(abs, (*), (+), (-)),
                 error, fromIntegral, (^))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( (<$>) )
-#endif
 
 import Control.Arrow( first )
 import Control.Monad( forM_, foldM_, when, void )
 import Control.Monad.ST( ST, runST )
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid( (<>) )
-#endif
 
 import Data.Binary( Binary( get) )
 

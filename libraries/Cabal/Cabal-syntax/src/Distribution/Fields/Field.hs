@@ -35,9 +35,7 @@ import qualified Data.Char as Char
 import Distribution.Compat.Prelude
 import Distribution.Pretty (showTokenStr)
 import Distribution.Utils.Generic (fromUTF8BS)
-#if MIN_VERSION_base(4,18,0)
 import qualified Data.Foldable1 as F1
-#endif
 
 -------------------------------------------------------------------------------
 -- Cabal file
@@ -160,7 +158,6 @@ fieldLinesToString =
 -- Foldable1
 -------------------------------------------------------------------------------
 
-#if MIN_VERSION_base(4,18,0)
 
 -- | @since 3.12.0.0
 instance F1.Foldable1 Field where
@@ -181,4 +178,3 @@ instance F1.Foldable1 SectionArg where
 instance F1.Foldable1 Name where
   foldMap1 = (. nameAnn)
 
-#endif

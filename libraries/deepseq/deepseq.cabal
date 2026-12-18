@@ -54,8 +54,7 @@ library
     TypeOperators
 
   -- Solo lives in ghc-prim in GHC-9.0 (and maybe still in GHC-9.2)
-  if impl(ghc >=9.0)
-    build-depends: ghc-prim
+  build-depends: ghc-prim
 
   build-depends: base       >= 4.12 && < 4.24
   ghc-options: -Wall

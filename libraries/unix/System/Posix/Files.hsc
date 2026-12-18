@@ -180,9 +180,6 @@ import System.Posix.Files.Common
 import System.Posix.Error
 import System.Posix.Internals
 
-#if !MIN_VERSION_base(4, 11, 0)
-import Data.Monoid ((<>))
-#endif
 
 import Data.Time.Clock.POSIX (POSIXTime)
 

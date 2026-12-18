@@ -18,9 +18,6 @@ import Data.Int (Int)
 import Text.Show (Show(show))
 import Prelude (Num((+)))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<*>), (<$>), (<*), (*>))
-#endif
 import Data.Maybe (fromJust, isJust)
 import Data.Word (Word8)
 import QC.Common (Repack, parseBS, repackBS, toLazyBS)

@@ -90,8 +90,6 @@ flag generic-deriving
 library
   build-depends:
     base >= 4.3 && < 5
-  if !impl(ghc >= 8.0)
-    build-depends: fail == 4.9.*
 
   hs-source-dirs:
     src
@@ -133,16 +131,12 @@ library
   else
 
   -- other flags
-  if impl(ghc >= 7.2) || flag(generic-deriving)
-    hs-source-dirs: generics
+  hs-source-dirs: generics
 
   if flag(mtl)
     cpp-options: -DMTL
 
   if flag(generic-deriving)
-    if impl(ghc < 8.0) && flag(generic-deriving)
-      cpp-options: -DGENERIC_DERIVING
-      build-depends: generic-deriving >= 1.10 && < 2
 
   if !flag(mtl) && !flag(generic-deriving)
     cpp-options: -DHASKELL98
@@ -165,7 +159,6 @@ library
       Control.Monad.Trans.Accum
       Control.Monad.Trans.Select
 
-  if impl(ghc >= 7.2) || flag(generic-deriving)
-    exposed-modules:
-      Data.Functor.Classes.Generic
-      Data.Functor.Classes.Generic.Internal
+  exposed-modules:
+    Data.Functor.Classes.Generic
+    Data.Functor.Classes.Generic.Internal

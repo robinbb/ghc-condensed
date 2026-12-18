@@ -43,15 +43,8 @@ import Data.List (foldl1')
 import Data.Monoid as Mon (Monoid(..))
 import Data.Text ()
 import Data.Text.Internal (Text(..))
-#if MIN_VERSION_text(2,0,0)
 import Data.Text.Internal.Encoding.Utf8 (utf8LengthByLeader)
 import Data.Text.Unsafe (iterArray, lengthWord8)
-#else
-import Data.Bits (shiftR)
-import Data.Text.Internal.Encoding.Utf16 (chr2)
-import Data.Text.Internal.Unsafe.Char (unsafeChr)
-import Data.Text.Unsafe (lengthWord16)
-#endif
 import Data.Text.Unsafe (Iter(..))
 import Foreign.Storable (sizeOf)
 import GHC.Exts (Int(..), indexIntArray#, unsafeCoerce#, writeIntArray#)
@@ -106,11 +99,7 @@ pappend buf (Text arr off len) = append buf arr off len
 
 append :: Buffer -> A.Array -> Int -> Int -> Buffer
 append (Buf arr0 off0 len0 cap0 gen0) !arr1 !off1 !len1 = runST $ do
-#if MIN_VERSION_text(2,0,0)
   let woff    = sizeOf (0::Int)
-#else
-  let woff    = sizeOf (0::Int) `shiftR` 1
-#endif
       newlen  = len0 + len1
       !gen    = if gen0 == 0 then 0 else readGen arr0
   if gen == gen0 && newlen <= cap0
@@ -118,11 +107,7 @@ append (Buf arr0 off0 len0 cap0 gen0) !arr1 !off1 !len1 = runST $ do
       let newgen = gen + 1
       marr <- unsafeThaw arr0
       writeGen marr newgen
-#if MIN_VERSION_text(2,0,0)
       A.copyI len1 marr (off0+len0) arr1 off1
-#else
-      A.copyI marr (off0+len0) arr1 off1 (off0+newlen)
-#endif
       arr2 <- A.unsafeFreeze marr
       return (Buf arr2 off0 newlen cap0 newgen)
     else do
@@ -130,13 +115,8 @@ append (Buf arr0 off0 len0 cap0 gen0) !arr1 !off1 !len1 = runST $ do
           newgen = 1
       marr <- A.new (newcap + woff)
       writeGen marr newgen
-#if MIN_VERSION_text(2,0,0)
       A.copyI len0 marr woff arr0 off0
       A.copyI len1 marr (woff+len0) arr1 off1
-#else
-      A.copyI marr woff arr0 off0 (woff+len0)
-      A.copyI marr (woff+len0) arr1 off1 (woff+newlen)
-#endif
       arr2 <- A.unsafeFreeze marr
       return (Buf arr2 woff newlen newcap newgen)
 
@@ -151,7 +131,6 @@ substring s l (Buf arr off len _ _) =
   Text arr (off+s) l
 {-# INLINE substring #-}
 
-#if MIN_VERSION_text(2,0,0)
 
 lengthCodeUnits :: Text -> Int
 lengthCodeUnits = lengthWord8
@@ -187,48 +166,3 @@ writeGen (A.MutableByteArray a) (I# gen#) = ST $ \s0# ->
   case writeIntArray# a 0# gen# s0# of
     s1# -> (# s1#, () #)
 
-#else
-
-lengthCodeUnits :: Text -> Int
-lengthCodeUnits = lengthWord16
-
-dropCodeUnits :: Int -> Buffer -> Text
-dropCodeUnits s (Buf arr off len _ _) =
-  assert (s >= 0 && s <= len) $
-  Text arr (off+s) (len-s)
-{-# INLINE dropCodeUnits #-}
-
--- | /O(1)/ Iterate (unsafely) one step forwards through a UTF-16
--- array, returning the current character and the delta to add to give
--- the next offset to iterate at.
-iter :: Buffer -> Int -> Iter
-iter (Buf arr off _ _ _) i
-    | m < 0xD800 || m > 0xDBFF = Iter (unsafeChr m) 1
-    | otherwise                = Iter (chr2 m n) 2
-  where m = A.unsafeIndex arr j
-        n = A.unsafeIndex arr k
-        j = off + i
-        k = j + 1
-{-# INLINE iter #-}
-
--- | /O(1)/ Iterate one step through a UTF-16 array, returning the
--- delta to add to give the next offset to iterate at.
-iter_ :: Buffer -> Int -> Int
-iter_ (Buf arr off _ _ _) i | m < 0xD800 || m > 0xDBFF = 1
-                                | otherwise                = 2
-  where m = A.unsafeIndex arr (off+i)
-{-# INLINE iter_ #-}
-
-unsafeThaw :: A.Array -> ST s (A.MArray s)
-unsafeThaw A.Array{..} = ST $ \s# ->
-                          (# s#, A.MArray (unsafeCoerce# aBA) #)
-
-readGen :: A.Array -> Int
-readGen a = case indexIntArray# (A.aBA a) 0# of r# -> I# r#
-
-writeGen :: A.MArray s -> Int -> ST s ()
-writeGen a (I# gen#) = ST $ \s0# ->
-  case writeIntArray# (A.maBA a) 0# gen# s0# of
-    s1# -> (# s1#, () #)
-
-#endif

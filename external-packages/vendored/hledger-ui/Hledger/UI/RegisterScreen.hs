@@ -34,11 +34,7 @@ import Prelude (Integer, Integral(div), Num((*), (+), (-)), RealFrac(round),
 import Control.Monad
 import Control.Monad.IO.Class (liftIO)
 import Data.Bifunctor (bimap, Bifunctor (second))
-#if MIN_VERSION_base(4,19,0)
 import Data.List hiding ((!?))
-#else
-import Data.List
-#endif
 import Data.Maybe
 import Data.Text qualified as T
 import Data.Vector qualified as V

@@ -28,11 +28,6 @@ import Data.HashSet (HashSet)
 import qualified Data.HashSet as HashSet
 import System.IO (fixIO)
 
-#if defined(__MHS__)
-import Prelude hiding(mapM_)
-import Control.Monad hiding(mapM_)
-import Data.Foldable(mapM_)
-#else
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
@@ -42,7 +37,6 @@ import Text.Show (Show)
 import System.IO (IO)
 import Prelude (($!))
 import Control.Monad
-#endif
 
 -- | A 'Warden' is an owner of 'Async's which cancels them on 'shutdown'.
 --

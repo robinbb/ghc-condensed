@@ -36,9 +36,7 @@ import GHC.Internal.Data.Coerce
 import GHC.Internal.Data.Functor.Identity (Identity(..))
 import GHC.Internal.Data.Functor.Utils (StateL(..), StateR(..))
 import GHC.Generics (K1(..))
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 
 -- $setup
 -- >>> import Prelude

@@ -58,5 +58,3 @@ library
                      , unordered-containers >= 0.2.4  && < 0.3
   ghc-options:         -Wall
 
-  if !impl(ghc >= 8.0)
-    build-depends:     semigroups           >= 0.16.2 && < 1

@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
+#if !defined(__HADDOCK__)
 #include "MachDeps.h"
 #endif
 
@@ -20,9 +20,6 @@ import System.IO (IO)
 import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral, seq,
                 undefined, (^))
 
-#if ! MIN_VERSION_base(4,8,0)
-import Data.Monoid (Monoid(mappend, mempty))
-#endif
 
 import Control.DeepSeq
 import Control.Exception (evaluate)
@@ -203,9 +200,3 @@ putWord64N16Host = loop 0
 ------------------------------------------------------------------------
 -- Utilities
 
-#if !MIN_VERSION_base(4,11,0)
-infixr 6 <>
-
-(<>) :: Monoid m => m -> m -> m
-(<>) = mappend
-#endif

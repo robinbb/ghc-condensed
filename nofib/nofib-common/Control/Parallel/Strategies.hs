@@ -160,30 +160,17 @@ import Data.Ord (Ord((<=)))
 import System.IO (IO)
 import Prelude (Num((-)), seq)
 
-#if defined(__MHS__) || !MIN_VERSION_base(4,8,0)
-import Data.Traversable
-#endif
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 import Control.Parallel
 import Control.DeepSeq (NFData(rnf))
 import Control.Monad.Fix (MonadFix (..))
 
-#if defined(__GLASGOW_HASKELL__) && MIN_VERSION_base(4,4,0)
 import System.IO.Unsafe (unsafeDupablePerformIO)
 import Control.Exception (evaluate)
-#else
-import System.IO.Unsafe (unsafePerformIO)
-import Control.Monad
-#endif
 
 import qualified Control.Seq
 
-#ifdef __GLASGOW_HASKELL__
 import GHC.Exts
 import GHC.IO (IO (..))
-#endif
 
 infixr 9 `dot`     -- same as (.)
 infixl 0 `using`   -- lowest precedence and associate to the left
@@ -225,7 +212,6 @@ infixl 0 `usingIO` -- lowest precedence and associate to the left
 -- > evalPair f g (a,b) = pure (,) <$> f a <*> g b
 --
 
-#if __GLASGOW_HASKELL__ >= 702
 
 newtype Eval a = Eval {unEval_ :: IO a}
   deriving (Functor, Applicative, Monad)
@@ -235,11 +221,7 @@ newtype Eval a = Eval {unEval_ :: IO a}
 
 -- | Run the evaluation.
 runEval :: Eval a -> a
-#  if MIN_VERSION_base(4,4,0)
 runEval = unsafeDupablePerformIO . unEval_
-#  else
-runEval = unsafePerformIO . unEval_
-#  endif
 
 -- | Run the evaluation in the 'IO' monad. This allows sequencing of
 -- evaluations relative to 'IO' actions.
@@ -276,62 +258,6 @@ data Evret a = Evret (State# RealWorld) a
 liftEv :: Eval a -> State# RealWorld -> Evret a
 liftEv (Eval (IO m)) = \s -> case m s of (# s', r #) -> Evret s' r
 
-#else
-
-data Eval a = Done a
-
--- | Pull the result out of the monad.
-runEval :: Eval a -> a
-runEval (Done x) = x
-
--- | Run the evaluation in the 'IO' monad. This allows sequencing of
--- evaluations relative to 'IO' actions.
-runEvalIO :: Eval a -> IO a
-runEvalIO (Done x) = return x
-
-instance Functor Eval where
-  fmap = liftM
-
-instance Applicative Eval where
-  pure = Done
-  (<*>) = ap
-
-instance Monad Eval where
-  return = pure
-#  ifdef __GLASGOW_HASKELL__
-  Done x >>= k = lazy (k x)   -- Note: pattern 'Done x' makes '>>=' strict
-#  else
-  Done x >>= k = k x
-#  endif
-
-instance MonadFix Eval where
-  mfix f = let r = f (runEval r) in r
-
-{-# RULES "lazy Done" forall x . lazy (Done x) = Done x #-}
-
--- The Eval monad satisfies the monad laws.
---
--- (1) Left identity:
---     return x >>= f ==> Done x >>= f ==> f x
---
--- (2) Right identity:
---     (i)  m >>= return =*> Done u >>= return
---                       ==> return u
---                       ==> Done u <*= m
---     (ii) m >>= return =*> undefined >>= return
---                       ==> undefined <*= m
---
--- (3) Associativity:
---     (i)  (m >>= f) >>= g =*> (Done u >>= f) >>= g
---                          ==> f u >>= g <== (\x -> f x >>= g) u
---                                        <== Done u >>= (\x -> f x >>= g)
---                                        <*= m >>= (\x -> f x >>= g)
---     (ii) (m >>= f) >>= g =*> (undefined >>= f) >>= g
---                          ==> undefined >>= g
---                          ==> undefined <== undefined >>= (\x -> f x >>= g)
---                                        <*= m >>= (\x -> f x >>= g)
-
-#endif
 
 
 -- -----------------------------------------------------------------------------
@@ -450,11 +376,7 @@ r0 x = return x
 -- > rseq == evalSeq Control.Seq.rseq
 --
 rseq :: Strategy a
-#if __GLASGOW_HASKELL__ >= 702
 rseq x = Eval (evaluate x)
-#else
-rseq x = x `seq` return x
-#endif
 -- Staged NOINLINE so we can match on rseq in RULES
 {-# NOINLINE [1] rseq #-}
 
@@ -485,15 +407,7 @@ rdeepseq x = do rseq (rnf x); return x
 
 -- | 'rpar' sparks its argument (for evaluation in parallel).
 rpar :: Strategy a
-#ifdef __GLASGOW_HASKELL__
-#if __GLASGOW_HASKELL__ >= 702
 rpar x = Eval $ IO $ \s -> spark# x s
-#else
-rpar x = case (par# x) of _ -> Done x
-#endif
-#else
-rpar x = case par x () of () -> Done x
-#endif
 {-# INLINE rpar  #-}
 
 -- | Perform a computation in parallel using a strategy.

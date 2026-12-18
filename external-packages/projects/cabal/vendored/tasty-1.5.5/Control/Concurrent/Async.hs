@@ -72,20 +72,7 @@ import GHC.Conc (ThreadId(..))
 import GHC.Exts
 import GHC.IO hiding (onException)
 
-#if MIN_VERSION_base(4,21,0)
 import Control.Exception (ExceptionWithContext, tryWithContext, catchNoPropagate, rethrowIO)
-#else
-type ExceptionWithContext x = x
-
-catchNoPropagate :: IO a -> (ExceptionWithContext SomeException -> IO a) -> IO a
-catchNoPropagate = catchAll
-
-tryWithContext :: IO a -> IO (Either (ExceptionWithContext SomeException) a)
-tryWithContext = try
-
-rethrowIO :: ExceptionWithContext SomeException -> IO a
-rethrowIO = throwIO
-#endif
 
 -- | An asynchronous action spawned by 'async' or 'withAsync'.
 -- Asynchronous actions are executed in a separate thread, and

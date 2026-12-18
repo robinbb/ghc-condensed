@@ -9,10 +9,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE UnliftedFFITypes #-}
-#if __GLASGOW_HASKELL__ >= 800
 {-# LANGUAGE TypeFamilyDependencies #-}
-#else
-#endif
 {-# OPTIONS_HADDOCK hide, not-home #-}
 
 -- |
@@ -109,15 +106,9 @@ import System.IO.Unsafe (unsafePerformIO)
 import System.Random.GFinite (Cardinality(..), GFinite(..))
 import qualified System.Random.SplitMix as SM
 import qualified System.Random.SplitMix32 as SM32
-#if __GLASGOW_HASKELL__ >= 800
 import Data.Kind
-#endif
-#if __GLASGOW_HASKELL__ >= 802
 import Data.ByteString.Internal (ByteString(PS))
 import GHC.ForeignPtr
-#else
-import Data.ByteString (ByteString)
-#endif
 
 -- Needed for WORDS_BIGENDIAN
 #include "MachDeps.h"
@@ -316,11 +307,7 @@ class StatefulGen (MutableGen f m) m => FrozenGen f m where
   -- 'thawGen' and 'freezeGen'.
   --
   -- @since 1.2.0
-#if __GLASGOW_HASKELL__ >= 800
   type MutableGen f m = (g :: Type) | g -> f
-#else
-  type MutableGen f m :: *
-#endif
   -- | Saves the state of the pseudo-random number generator as a frozen seed.
   --
   -- @since 1.2.0
@@ -423,9 +410,6 @@ uniformByteStringM :: StatefulGen g m => Int -> g -> m ByteString
 uniformByteStringM n g = do
   ba <- uniformShortByteString n g
   pure $
-#if __GLASGOW_HASKELL__ < 802
-       fromShort ba
-#else
     let !(SBS ba#) = ba in
     if isTrue# (isByteArrayPinned# ba#)
       then pinnedByteArrayToByteString ba#
@@ -441,7 +425,6 @@ pinnedByteArrayToForeignPtr :: ByteArray# -> ForeignPtr a
 pinnedByteArrayToForeignPtr ba# =
   ForeignPtr (byteArrayContents# ba#) (PlainPtr (unsafeCoerce# ba#))
 {-# INLINE pinnedByteArrayToForeignPtr #-}
-#endif
 
 
 -- | Opaque data type that carries the type of a pure pseudo-random number
@@ -797,14 +780,12 @@ instance UniformRange Word64 where
   uniformRM = unsignedBitmaskWithRejectionRM
   {-# INLINE uniformRM #-}
 
-#if __GLASGOW_HASKELL__ >= 802
 instance Uniform CBool where
   uniformM = fmap CBool . uniformM
   {-# INLINE uniformM #-}
 instance UniformRange CBool where
   uniformRM (CBool b, CBool t) = fmap CBool . uniformRM (b, t)
   {-# INLINE uniformRM #-}
-#endif
 
 instance Uniform CChar where
   uniformM = fmap CChar . uniformM
@@ -957,19 +938,11 @@ instance UniformRange CDouble where
 -- `Char`, therefore it is totally fine to omit all the unnecessary checks involved in
 -- other paths of conversion.
 word32ToChar :: Word32 -> Char
-#if __GLASGOW_HASKELL__ < 902
-word32ToChar (W32# w#) = C# (chr# (word2Int# w#))
-#else
 word32ToChar (W32# w#) = C# (chr# (word2Int# (word32ToWord# w#)))
-#endif
 {-# INLINE word32ToChar #-}
 
 charToWord32 :: Char -> Word32
-#if __GLASGOW_HASKELL__ < 902
-charToWord32 (C# c#) = W32# (int2Word# (ord# c#))
-#else
 charToWord32 (C# c#) = W32# (wordToWord32# (int2Word# (ord# c#)))
-#endif
 {-# INLINE charToWord32 #-}
 
 instance Uniform Char where

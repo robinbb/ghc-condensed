@@ -40,9 +40,7 @@ import Control.Monad (when, unless)
 import Conduit
 import System.Directory (doesFileExist, createDirectoryIfMissing)
 import Language.Haskell.TH.Syntax
-#if MIN_VERSION_template_haskell(2,19,0)
     hiding (makeRelativeToProject)
-#endif
 import Text.Lucius (luciusFile, luciusFileReload)
 import Text.Julius (juliusFile, juliusFileReload)
 import Text.Cassius (cassiusFile, cassiusFileReload)
@@ -133,11 +131,7 @@ combine func file isReload tls = do
             , show file
             , ", but no templates were found."
             ]
-#if MIN_VERSION_template_haskell(2,17,0) && !MIN_VERSION_template_haskell(2,25,0)
-        exps -> return $ DoE Nothing $ map NoBindS exps
-#else
         exps -> return $ DoE $ map NoBindS exps
-#endif
   where
     qmexps :: Q [Maybe Exp]
     qmexps = mapM go tls

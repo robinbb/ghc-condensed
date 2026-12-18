@@ -121,18 +121,10 @@ import qualified Data.ByteString.Lazy.Internal as L
 import System.IO.Unsafe (unsafeDupablePerformIO)
 
 withBS :: S.ByteString -> (ForeignPtr Word8 -> Int -> Int -> a) -> a
-#if MIN_VERSION_bytestring(0,11,0)
 withBS (S.BS fptr len) f = f fptr 0 len
-#else
-withBS (S.PS fptr offset len) f = f fptr offset len
-#endif
 
 mkBS :: ForeignPtr Word8 -> Int -> S.ByteString
-#if MIN_VERSION_bytestring(0,11,0)
 mkBS fptr len = S.BS fptr len
-#else
-mkBS fptr len = S.PS fptr 0 len
-#endif
 
 -- | Pack the chunks of a lazy bytestring into a single strict bytestring.
 packChunks :: L.ByteString -> S.ByteString

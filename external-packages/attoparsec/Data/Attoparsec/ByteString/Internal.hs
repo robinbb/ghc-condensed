@@ -69,9 +69,6 @@ module Data.Attoparsec.ByteString.Internal
     ) where
 import Data.String (fromString)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 import Control.Applicative ((<|>))
 import Control.Monad (when)
 import Data.Attoparsec.ByteString.Buffer (Buffer, buffer)

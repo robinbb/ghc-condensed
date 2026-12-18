@@ -42,9 +42,6 @@ import           OpenSSL.BIO
 import           OpenSSL.BN
 import           OpenSSL.Utils
 
-#if !MIN_VERSION_time(1,5,0)
-import System.Locale
-#endif
 
 {- ASN1_OBJECT --------------------------------------------------------------- -}
 
@@ -148,11 +145,7 @@ peekASN1Time time
              _ASN1_TIME_print bioPtr time
                   >>= failIf_ (/= 1)
          timeStr <- bioRead bio
-#if MIN_VERSION_time(1,5,0)
          case parseTimeM True defaultTimeLocale "%b %e %H:%M:%S %Y %Z" timeStr of
-#else
-         case parseTime defaultTimeLocale "%b %e %H:%M:%S %Y %Z" timeStr of
-#endif
            Just utc -> return utc
            Nothing  -> fail ("peekASN1Time: failed to parse time string: " ++ timeStr)
 

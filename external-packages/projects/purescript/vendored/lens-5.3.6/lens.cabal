@@ -297,7 +297,7 @@ library
   other-modules:
     Control.Lens.Internal.Prelude
 
-  if flag(trustworthy) && impl(ghc)
+  if flag(trustworthy)
     other-extensions: Trustworthy
     cpp-options: -DTRUSTWORTHY=1
 

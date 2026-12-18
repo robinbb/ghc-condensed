@@ -1,10 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
-#ifdef __GLASGOW_HASKELL__
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 {-# OPTIONS_HADDOCK not-home #-}
 
@@ -218,23 +216,13 @@ import Data.IntSet.Internal.IntTreeCommons
   , Order(..)
   )
 
-#if __GLASGOW_HASKELL__
 import Data.Data (Data(..), Constr, mkConstr, constrIndex, DataType, mkDataType)
 import qualified Data.Data
 import Text.Read
 import Data.Coerce (coerce)
-#endif
 
-#if __GLASGOW_HASKELL__
 import qualified GHC.Exts
-#  if __GLASGOW_HASKELL__ >= 914
 import Language.Haskell.TH.Lift (Lift)
-#  else
-import Language.Haskell.TH.Syntax (Lift)
--- See Note [ Template Haskell Dependencies ]
-import Language.Haskell.TH ()
-#  endif
-#endif
 
 import qualified Data.Foldable as Foldable
 
@@ -336,18 +324,13 @@ type BitMap = Word
 -- 0b00000000001010000000000001001110
 -- 0b00000000001010000000000001010100
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.6.6
 deriving instance Lift IntSet
-#endif
 
 -- | @mempty@ = 'empty'
 instance Monoid IntSet where
     mempty  = empty
     mconcat = unions
-#if !MIN_VERSION_base(4,11,0)
-    mappend = (<>)
-#endif
 
 -- | @(<>)@ = 'union'
 --
@@ -356,7 +339,6 @@ instance Semigroup IntSet where
     (<>)    = union
     stimes  = stimesIdempotentMonoid
 
-#if __GLASGOW_HASKELL__
 
 {--------------------------------------------------------------------
   A Data instance
@@ -379,7 +361,6 @@ fromListConstr = mkConstr intSetDataType "fromList" [] Data.Data.Prefix
 intSetDataType :: DataType
 intSetDataType = mkDataType "Data.IntSet.Internal.IntSet" [fromListConstr]
 
-#endif
 
 {--------------------------------------------------------------------
   Query
@@ -657,13 +638,11 @@ alterF f k s = fmap choose (f member_)
     deleted = if member_ then delete k s else s
     choose True  = inserted
     choose False = deleted
-#ifdef __GLASGOW_HASKELL__
 {-# INLINE [2] alterF #-}
 
 {-# RULES
 "alterF/Const" forall k (f :: Bool -> Const a Bool) . alterF f k = \s -> Const . getConst . f $ member k s
  #-}
-#endif
 
 {--------------------------------------------------------------------
   Union
@@ -785,11 +764,7 @@ instance Semigroup Intersection where
   {-# INLINABLE stimes #-}
 
   sconcat =
-#ifdef __GLASGOW_HASKELL__
     coerce intersections
-#else
-    Intersection . intersections . fmap getIntersection
-#endif
 
 {--------------------------------------------------------------------
   Symmetric difference
@@ -1400,21 +1375,12 @@ foldMap :: Monoid a => (Key -> a) -> IntSet -> a
 foldMap f = \t ->  -- Use lambda t to be inlinable with one argument only.
   case t of
     Bin p l r
-#if MIN_VERSION_base(4,11,0)
       | signBranch p -> go r <> go l  -- handle negative numbers
       | otherwise -> go l <> go r
-#else
-      | signBranch p -> go r `mappend` go l  -- handle negative numbers
-      | otherwise -> go l `mappend` go r
-#endif
     Nil -> mempty
     _ -> go t
   where
-#if MIN_VERSION_base(4,11,0)
     go (Bin _ l r) = go l <> go r
-#else
-    go (Bin _ l r) = go l `mappend` go r
-#endif
     go (Tip kx bm) = foldMapBits kx f bm
     go Nil = error "foldMap.go: Nil"
 {-# INLINE foldMap #-}
@@ -1432,13 +1398,11 @@ elems
   Lists
 --------------------------------------------------------------------}
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.5.6.2
 instance GHC.Exts.IsList IntSet where
   type Item IntSet = Key
   fromList = fromList
   toList   = toList
-#endif
 
 -- | \(O(n)\). Convert the set to a list of elements. Subject to list fusion.
 toList :: IntSet -> [Key]
@@ -1456,7 +1420,6 @@ toDescList :: IntSet -> [Key]
 toDescList = foldl (flip (:)) []
 
 -- List fusion for the list generating functions.
-#if __GLASGOW_HASKELL__
 -- The foldrFB and foldlFB are foldr and foldl equivalents, used for list fusion.
 -- They are important to convert unfused to{Asc,Desc}List back, see mapFB in prelude.
 foldrFB :: (Key -> b -> b) -> b -> IntSet -> b
@@ -1482,7 +1445,6 @@ foldlFB = foldl
 {-# RULES "IntSet.toAscListBack" [1] foldrFB (:) [] = toAscList #-}
 {-# RULES "IntSet.toDescList" [~1] forall s . toDescList s = GHC.Exts.build (\c n -> foldlFB (\xs x -> c x xs) n s) #-}
 {-# RULES "IntSet.toDescListBack" [1] foldlFB (\xs x -> x : xs) [] = toDescList #-}
-#endif
 
 
 -- | \(O(n \min(n,W))\). Create a set from a list of integers.
@@ -1858,19 +1820,12 @@ instance Show IntSet where
   Read
 --------------------------------------------------------------------}
 instance Read IntSet where
-#ifdef __GLASGOW_HASKELL__
   readPrec = parens $ prec 10 $ do
     Ident "fromList" <- lexP
     xs <- readPrec
     return (fromList xs)
 
   readListPrec = readListPrecDefault
-#else
-  readsPrec p = readParen (p > 10) $ \ r -> do
-    ("fromList",s) <- lex r
-    (xs,t) <- reads s
-    return (fromList xs,t)
-#endif
 
 {--------------------------------------------------------------------
   NFData
@@ -2057,11 +2012,7 @@ foldlBits :: Int -> (a -> Int -> a) -> a -> Word -> a
 foldl'Bits :: Int -> (a -> Int -> a) -> a -> Word -> a
 foldrBits :: Int -> (Int -> a -> a) -> a -> Word -> a
 foldr'Bits :: Int -> (Int -> a -> a) -> a -> Word -> a
-#if MIN_VERSION_base(4,11,0)
 foldMapBits :: Semigroup a => Int -> (Int -> a) -> Word -> a
-#else
-foldMapBits :: Monoid a => Int -> (Int -> a) -> Word -> a
-#endif
 takeWhileAntitoneBits :: Int -> (Int -> Bool) -> Word -> Word
 
 {-# INLINE lowestBitSet #-}
@@ -2073,7 +2024,6 @@ takeWhileAntitoneBits :: Int -> (Int -> Bool) -> Word -> Word
 {-# INLINE foldMapBits #-}
 {-# INLINE takeWhileAntitoneBits #-}
 
-#if defined(__GLASGOW_HASKELL__)
 
 lowestBitSet x = countTrailingZeros x
 
@@ -2138,11 +2088,7 @@ foldMapBits prefix f bitmap = go bitmap
   where
     go !bm = if bm' == 0
              then f x
-#if MIN_VERSION_base(4,11,0)
              else f x <> go bm'
-#else
-             else f x `mappend` go bm'
-#endif
       where
         bi = countTrailingZeros bm
         !x = prefix .|. bi
@@ -2169,76 +2115,6 @@ takeWhileAntitoneBits prefix predicate bitmap =
           else ((1 `shiftLL` b) - 1)
   in bitmap .&. m
 
-#else
-{----------------------------------------------------------------------
-  In general case we use logarithmic implementation of
-  lowestBitSet and highestBitSet, which works up to bit sizes of 64.
-
-  Folds are linear scans.
-----------------------------------------------------------------------}
-
-lowestBitSet n0 =
-    let (n1,b1) = if n0 .&. 0xFFFFFFFF /= 0 then (n0,0)  else (n0 `shiftRL` 32, 32)
-        (n2,b2) = if n1 .&. 0xFFFF /= 0     then (n1,b1) else (n1 `shiftRL` 16, 16+b1)
-        (n3,b3) = if n2 .&. 0xFF /= 0       then (n2,b2) else (n2 `shiftRL` 8,  8+b2)
-        (n4,b4) = if n3 .&. 0xF /= 0        then (n3,b3) else (n3 `shiftRL` 4,  4+b3)
-        (n5,b5) = if n4 .&. 0x3 /= 0        then (n4,b4) else (n4 `shiftRL` 2,  2+b4)
-        b6      = if n5 .&. 0x1 /= 0        then     b5  else                   1+b5
-    in b6
-
-highestBitSet n0 =
-    let (n1,b1) = if n0 .&. 0xFFFFFFFF00000000 /= 0 then (n0 `shiftRL` 32, 32)    else (n0,0)
-        (n2,b2) = if n1 .&. 0xFFFF0000 /= 0         then (n1 `shiftRL` 16, 16+b1) else (n1,b1)
-        (n3,b3) = if n2 .&. 0xFF00 /= 0             then (n2 `shiftRL` 8,  8+b2)  else (n2,b2)
-        (n4,b4) = if n3 .&. 0xF0 /= 0               then (n3 `shiftRL` 4,  4+b3)  else (n3,b3)
-        (n5,b5) = if n4 .&. 0xC /= 0                then (n4 `shiftRL` 2,  2+b4)  else (n4,b4)
-        b6      = if n5 .&. 0x2 /= 0                then                   1+b5   else     b5
-    in b6
-
-foldlBits prefix f z bm = let lb = lowestBitSet bm
-                          in  go (prefix+lb) z (bm `shiftRL` lb)
-  where go !_ acc 0 = acc
-        go bi acc n | n `testBit` 0 = go (bi + 1) (f acc bi) (n `shiftRL` 1)
-                    | otherwise     = go (bi + 1)    acc     (n `shiftRL` 1)
-
-foldl'Bits prefix f z bm = let lb = lowestBitSet bm
-                           in  go (prefix+lb) z (bm `shiftRL` lb)
-  where go !_ !acc 0 = acc
-        go bi acc n | n `testBit` 0 = go (bi + 1) (f acc bi) (n `shiftRL` 1)
-                    | otherwise     = go (bi + 1)    acc     (n `shiftRL` 1)
-
-foldrBits prefix f z bm = let lb = lowestBitSet bm
-                          in  go (prefix+lb) (bm `shiftRL` lb)
-  where go !_ 0 = z
-        go bi n | n `testBit` 0 = f bi (go (bi + 1) (n `shiftRL` 1))
-                | otherwise     =       go (bi + 1) (n `shiftRL` 1)
-
-foldr'Bits prefix f z bm = let lb = lowestBitSet bm
-                           in  go (prefix+lb) (bm `shiftRL` lb)
-  where
-        go !_ 0 = z
-        go bi n | n `testBit` 0 = f bi $! go (bi + 1) (n `shiftRL` 1)
-                | otherwise     =         go (bi + 1) (n `shiftRL` 1)
-
-foldMapBits prefix f bm = go x0 (x0 + 1) ((bm `shiftRL` lb) `shiftRL` 1)
-  where
-    lb = lowestBitSet bm
-    x0 = prefix + lb
-    go !x !_ 0 = f x
-    go !x !bi n
-#if MIN_VERSION_base(4,11,0)
-      | n `testBit` 0 = f x <> go bi (bi + 1) (n `shiftRL` 1)
-#else
-      | n `testBit` 0 = f x `mappend` go bi (bi + 1) (n `shiftRL` 1)
-#endif
-      | otherwise = go x (bi + 1) (n `shiftRL` 1)
-
-takeWhileAntitoneBits prefix predicate = foldl'Bits prefix f 0 -- Does not use antitone property
-  where
-    f acc bi | predicate bi = acc .|. bitmapOf bi
-             | otherwise    = acc
-
-#endif
 
 
 {--------------------------------------------------------------------

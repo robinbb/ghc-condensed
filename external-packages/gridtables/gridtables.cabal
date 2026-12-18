@@ -41,13 +41,10 @@ common common-options
                        -Wpartial-fields
                        -Wredundant-constraints
                        -fhide-source-paths
-  if impl(ghc >= 8.8)
-    ghc-options:       -Wmissing-deriving-strategies
+  ghc-options:       -Wmissing-deriving-strategies
 
-  if impl(ghc >= 8.10)
-    ghc-options:       -Wunused-packages
+  ghc-options:       -Wunused-packages
 
-  if impl(ghc >= 9.0)
 
 library
   import:              common-options

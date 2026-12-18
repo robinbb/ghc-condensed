@@ -253,16 +253,9 @@ discoverLFSEndpoint tro h =
         case fmap fromProposedAccepted $ M.lookup apiUrlField (unparsedRemoteConfig (remoteConfigs h)) of
                 Just apiurl | not (null apiurl) -> case parseURIRelaxed apiurl of
                         Nothing -> unsupportedurischeme
-#if MIN_VERSION_git_lfs(1,2,5)
                         Just apiuri -> case LFS.mkEndpoint apiuri of
                                 Just endpoint -> checkhttpauth endpoint
                                 Nothing -> unsupportedurischeme
-#else
-#warning Building with old version of git-lfs, apiurl= will not be supported
-                        Just _ -> do
-                                warning $ "Unable to use configured apiurl because this git-annex is not built with version 1.2.5 of the haskell git-lfs library."
-                                return Nothing
-#endif
                 _
                         | Git.repoIsSsh r -> gossh
                         | Git.repoIsHttp r -> gohttp

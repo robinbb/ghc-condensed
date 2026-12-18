@@ -79,9 +79,6 @@ module Control.Exception.Safe
     , SomeAsyncException (..)
     , E.IOException
     , E.assert
-#if !MIN_VERSION_base(4,8,0)
-    , displayException
-#endif
     ) where
 
 import Control.Monad ((>>=))
@@ -108,14 +105,10 @@ import Control.Monad (liftM, void)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Typeable (Typeable, cast)
 
-#if MIN_VERSION_base(4,9,0)
 import GHC.Stack (prettySrcLoc)
 import GHC.Stack.Types (HasCallStack, CallStack, getCallStack)
-#endif
 
-#if MIN_VERSION_base(4,9,0) && MIN_VERSION_exceptions(0,10,6)
 import GHC.Stack (withFrozenCallStack)
-#endif
 
 -- The exceptions package that safe-exceptions is based on added HasCallStack
 -- to many of its functions in 0.10.6:
@@ -148,13 +141,7 @@ import GHC.Stack (withFrozenCallStack)
 -- enable. (See #91.) The CPP approach that we use now, while somewhat clunky,
 -- avoids these issues by not requiring any additional language extensions for
 -- downstream users.
-#if MIN_VERSION_base(4,9,0) && MIN_VERSION_exceptions(0,10,6)
 # define HAS_CALL_STACK HasCallStack
-#else
-# define HAS_CALL_STACK ()
-withFrozenCallStack :: a -> a
-withFrozenCallStack a = a
-#endif
 
 -- | Synchronously throw the given exception
 --
@@ -183,13 +170,8 @@ throwM = withFrozenCallStack throw
 -- stack.
 --
 -- @since 0.1.5.0
-#if MIN_VERSION_base(4,9,0)
 throwString :: (C.MonadThrow m, HasCallStack) => String -> m a
 throwString s = throwM (StringException s ?callStack)
-#else
-throwString :: C.MonadThrow m => String -> m a
-throwString s = throwM (StringException s ())
-#endif
 
 -- | Exception type thrown by 'throwString'.
 --
@@ -200,7 +182,6 @@ throwString s = throwM (StringException s ())
 -- pattern matching across GHC versions easier).
 --
 -- @since 0.1.5.0
-#if MIN_VERSION_base(4,9,0)
 data StringException = StringException String CallStack
 
 instance Show StringException where
@@ -217,12 +198,6 @@ instance Show StringException where
           , prettySrcLoc y
           , ")\n"
           ]
-#else
-data StringException = StringException String ()
-
-instance Show StringException where
-    show (StringException s _) = "Control.Exception.Safe.throwString called with:\n\n" ++ s
-#endif
 instance Exception StringException
 
 -- | Throw an asynchronous exception to another thread.
@@ -533,9 +508,7 @@ data SyncExceptionWrapper = forall e. Exception e => SyncExceptionWrapper e
 instance Show SyncExceptionWrapper where
     show (SyncExceptionWrapper e) = show e
 instance Exception SyncExceptionWrapper where
-#if MIN_VERSION_base(4,8,0)
     displayException (SyncExceptionWrapper e) = displayException e
-#endif
 
 -- | Convert an exception into a synchronous exception
 --
@@ -566,9 +539,7 @@ instance Exception AsyncExceptionWrapper where
     fromException se = do
         SomeAsyncException e <- fromException se
         cast e
-#if MIN_VERSION_base(4,8,0)
     displayException (AsyncExceptionWrapper e) = displayException e
-#endif
 
 -- | Convert an exception into an asynchronous exception
 --
@@ -601,15 +572,6 @@ isAsyncException :: Exception e => e -> Bool
 isAsyncException = not . isSyncException
 {-# INLINE isAsyncException #-}
 
-#if !MIN_VERSION_base(4,8,0)
--- | A synonym for 'show', specialized to 'Exception' instances.
---
--- Starting with base 4.8, the 'Exception' typeclass has a method @displayException@, used for user-friendly display of exceptions. This function provides backwards compatibility for users on base 4.7 and earlier, so that anyone importing this module can simply use @displayException@.
---
--- @since 0.1.1.0
-displayException :: Exception e => e -> String
-displayException = show
-#endif
 
 -- | Same as upstream 'C.catches', but will not catch asynchronous
 -- exceptions

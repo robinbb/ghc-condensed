@@ -25,17 +25,11 @@ import GHC.Base (build)
 -- seed of type @a@.
 --
 -- @since 0.3.1
-#if MIN_VERSION_base(4,12,0)
 data Unfold a b = forall s. Unfold
     (s -> Step s b)
     -- ^ /Step/ function: compute the next step from the current one.
     (a -> Step s b)
     -- ^ /Inject/ function: initialize the state with a seed value.
-#else
-data Unfold a b =
-    -- | @Unfold step inject@
-    forall s. Unfold (s -> Step s b) (a -> Step s b)
-#endif
 
 -- | A stream is a succession of 'Step's.
 --

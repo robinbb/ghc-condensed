@@ -32,11 +32,7 @@ import qualified Data.ByteString.Lazy.Internal as L8Internal
 import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Lazy.Char8 as L8
 import           Data.List
-#if MIN_VERSION_base(4,5,0)
 import           Foreign.C.Types (CUChar(..), CInt(..))
-#else
-import           Foreign.C.Types (CUChar, CInt)
-#endif
 import           Foreign.Ptr (Ptr, castPtr)
 import           System.IO.Unsafe (unsafePerformIO)
 

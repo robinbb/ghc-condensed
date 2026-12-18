@@ -50,11 +50,7 @@ import Text.Show (Show(show))
 import Prelude (Fractional((/)), Integer, Num((*), (+), (-)), fromIntegral,
                 (^))
 
-#if MIN_VERSION_base(4,20,0)
 import Data.List (intercalate, intersperse)
-#else
-import Data.List (intercalate, intersperse, foldl')
-#endif
 import Control.Monad
 import Data.Char (isDigit, isAscii, isLetter)
 import qualified Data.Map as M

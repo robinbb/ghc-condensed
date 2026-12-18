@@ -62,17 +62,7 @@ import           Control.Monad (unless)
 
 import           Test.Hspec.Expectations.Matcher
 
-#if MIN_VERSION_HUnit(1,4,0)
 import           Data.CallStack (HasCallStack)
-#else
-#if MIN_VERSION_base(4,8,1)
-import qualified GHC.Stack as GHC
-type HasCallStack = (?loc :: GHC.CallStack)
-#else
-import GHC.Exts (Constraint)
-type HasCallStack = (() :: Constraint)
-#endif
-#endif
 
 type Expectation = Test.HUnit.Assertion
 
@@ -187,11 +177,7 @@ anyErrorCall :: Selector ErrorCall
 anyErrorCall = const True
 
 errorCall :: String -> Selector ErrorCall
-#if MIN_VERSION_base(4,9,0)
 errorCall s (ErrorCallWithLocation msg _) = s == msg
-#else
-errorCall s (ErrorCall msg) = s == msg
-#endif
 
 anyIOException :: Selector IOException
 anyIOException = const True

@@ -12,9 +12,6 @@ import Data.Ord (Ord(min, (<), (<=), (>=)))
 import Data.Int (Int)
 import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral, (^))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( (<$>) )
-#endif
 
 import Data.Word( Word8 )
 import Control.Monad( when, unless )

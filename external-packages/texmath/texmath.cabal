@@ -107,10 +107,7 @@ Library
     Other-modules:       Text.TeXMath.Readers.TeX.Commands
                          Paths_texmath
     Autogen-modules:     Paths_texmath
-    if impl(ghc >= 6.12)
-      Ghc-Options:     -Wall
-    else
-      Ghc-Options:     -Wall
+    Ghc-Options:     -Wall
     Ghc-Prof-Options:  -fprof-auto-exported
     Default-Language:    Haskell2010
     Hs-Source-Dirs:    src

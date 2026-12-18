@@ -25,19 +25,12 @@ import qualified VLQ
 import           Control.Monad hiding (forM_)
 import           Control.Monad.ST
 import           Data.Aeson hiding ((.=))
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.KeyMap as Map
-#else
-import qualified Data.HashMap.Lazy as Map
-#endif
 import           Data.ByteString.Lazy (ByteString)
 import qualified Data.ByteString.Lazy as B
 import qualified Data.ByteString.Lazy.UTF8 as U
 import           Data.ByteString.Builder (Builder(), lazyByteString, toLazyByteString)
 import           Data.Foldable (forM_)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 import           Data.List
 import           Data.Maybe
 import           Data.STRef

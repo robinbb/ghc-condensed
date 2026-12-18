@@ -22,9 +22,6 @@ import Data.String (String)
 import System.IO (FilePath)
 import Prelude (Integral(div), Num((+), (-)))
 
-#if !MIN_VERSION_base(4,18,0)
-import Control.Applicative        (liftA2)
-#endif
 import Data.Bits                  (countLeadingZeros, finiteBitSize, shiftL, shiftR)
 import Data.Char                  (isAlphaNum, isDigit, toLower)
 import Data.List                  (intercalate, (\\))

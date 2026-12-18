@@ -63,12 +63,8 @@ import GHC.Exts
 import GHC.IO (IO(..))
 import GHC.ST (ST(..))
 import GHC.Word
-#if __GLASGOW_HASKELL__ >= 802
 import Data.ByteString.Internal (ByteString(PS))
 import GHC.ForeignPtr
-#else
-import Data.ByteString (ByteString)
-#endif
 
 -- Needed for WORDS_BIGENDIAN
 #include "MachDeps.h"
@@ -138,7 +134,7 @@ indexWord64LE ::
      ByteArray
   -> Int -- ^ Offset into immutable byte array in number of bytes
   -> Word64
-#if defined WORDS_BIGENDIAN || !(__GLASGOW_HASKELL__ >= 806)
+#if defined WORDS_BIGENDIAN
 indexWord64LE ba i = indexByteSliceWord64LE ba i (i + 8)
 #else
 indexWord64LE (ByteArray ba#) (I# i#)
@@ -174,7 +170,7 @@ writeWord64LE ::
   -> Int -- ^ Offset into mutable byte array in number of bytes
   -> Word64 -- ^ 8 bytes that will be written into the supplied array
   -> ST s ()
-#if defined WORDS_BIGENDIAN || !(__GLASGOW_HASKELL__ >= 806)
+#if defined WORDS_BIGENDIAN
 writeWord64LE mba i w64 =
   writeByteSliceWord64LE mba i (i + 8) w64
 #else
@@ -190,13 +186,9 @@ writeWord64LE (MutableByteArray mba#) (I# i#) w64@(W64# w64#)
 
 getSizeOfMutableByteArray :: MutableByteArray s -> ST s Int
 getSizeOfMutableByteArray (MutableByteArray mba#) =
-#if __GLASGOW_HASKELL__ >=802
   ST $ \s ->
     case getSizeofMutableByteArray# mba# s of
       (# s', n# #) -> (# s', I# n# #)
-#else
-  pure $! I# (sizeofMutableByteArray# mba#)
-#endif
 {-# INLINE getSizeOfMutableByteArray #-}
 
 shortByteStringToByteArray :: ShortByteString -> ByteArray
@@ -211,9 +203,6 @@ byteArrayToShortByteString (ByteArray ba#) = SBS ba#
 -- otherwise make a copy into a new pinned ByteString
 shortByteStringToByteString :: ShortByteString -> ByteString
 shortByteStringToByteString ba =
-#if __GLASGOW_HASKELL__ < 802
-  SBS.fromShort ba
-#else
   let !(SBS ba#) = ba in
   if isTrue# (isByteArrayPinned# ba#)
     then pinnedByteArrayToByteString ba#
@@ -229,7 +218,6 @@ pinnedByteArrayToForeignPtr :: ByteArray# -> ForeignPtr a
 pinnedByteArrayToForeignPtr ba# =
   ForeignPtr (byteArrayContents# ba#) (PlainPtr (unsafeCoerce# ba#))
 {-# INLINE pinnedByteArrayToForeignPtr #-}
-#endif
 
 -----------------
 -- Boxed Array --

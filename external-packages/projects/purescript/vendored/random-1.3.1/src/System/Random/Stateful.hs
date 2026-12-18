@@ -160,9 +160,7 @@ import Foreign.Storable
 import System.Random hiding (uniformShortByteString)
 import System.Random.Array (shuffleListM, shortByteStringToByteString)
 import System.Random.Internal
-#if __GLASGOW_HASKELL__ >= 808
 import GHC.IORef (atomicModifyIORef2Lazy)
-#endif
 
 
 -- $introduction
@@ -520,16 +518,10 @@ applyAtomicGen op (AtomicGenM gVar) =
 -- of the IORef, but not in the result produced.
 atomicModifyIORefHS :: IORef a -> (a -> (a, b)) -> IO b
 atomicModifyIORefHS ref f = do
-#if __GLASGOW_HASKELL__ >= 808
   (_old, (_new, res)) <- atomicModifyIORef2Lazy ref $ \old ->
     case f old of
       r@(!_new, _res) -> r
   pure res
-#else
-  atomicModifyIORef ref $ \old ->
-    case f old of
-      r@(!_new, _res) -> r
-#endif
 {-# INLINE atomicModifyIORefHS #-}
 
 -- | Wraps an 'IORef' that holds a pure pseudo-random number generator.

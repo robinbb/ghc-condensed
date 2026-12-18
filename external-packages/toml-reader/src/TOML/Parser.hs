@@ -43,9 +43,6 @@ import Data.Bifunctor (bimap)
 import Data.Char (chr, isDigit, isSpace, ord)
 import Data.Fixed (Fixed (..))
 import Data.Foldable (foldlM)
-#if !MIN_VERSION_base(4,20,0)
-import Data.Foldable (foldl')
-#endif
 import Data.Functor (($>))
 import Data.List.NonEmpty (NonEmpty)
 import Data.List.NonEmpty qualified as NonEmpty
@@ -834,16 +831,6 @@ space1 = void $ some parseSpace
 parseSpace :: Parser ()
 parseSpace = void (satisfy (\c -> isSpace c && c /= '\r')) <|> void (string "\r\n")
 
-#if !MIN_VERSION_megaparsec(9,0,0)
-hspace :: Parser ()
-hspace = void $ takeWhileP (Just "white space") isHSpace
-
-hspace1 :: Parser ()
-hspace1 = void $ takeWhile1P (Just "white space") isHSpace
-
-isHSpace :: Char -> Bool
-isHSpace x = isSpace x && x /= '\n' && x /= '\r'
-#endif
 
 optionalOr :: a -> Parser a -> Parser a
 optionalOr def = fmap (fromMaybe def) . optional

@@ -23,9 +23,6 @@ import           System.Exit
 
 import           GenericsBenchTypes                            ()
 
-#if ! MIN_VERSION_base(4,8,0)
-import           Control.Applicative                           ((<$>))
-#endif
 
 readPackageDescriptionCache :: Int -> IO [PackageDescription]
 readPackageDescriptionCache amount = do

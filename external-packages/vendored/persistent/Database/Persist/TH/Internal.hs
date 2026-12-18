@@ -91,9 +91,7 @@ import Data.Aeson
     , (.=)
     )
 import Data.Functor.Apply ((<.>))
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.Key as Key
-#endif
 import qualified Data.ByteString as BS
 import Data.Char (toLower, toUpper)
 import Data.Coerce
@@ -133,9 +131,7 @@ import Language.Haskell.TH.Lib
     , varP
     , varT
     )
-#if MIN_VERSION_template_haskell(2,21,0)
 import Language.Haskell.TH.Lib (defaultBndrFlag)
-#endif
 import Language.Haskell.TH.Quote
 import Language.Haskell.TH.Syntax
 import Web.HttpApiData (FromHttpApiData (..), ToHttpApiData (..))
@@ -157,13 +153,8 @@ import Database.Persist.EntityDef.Internal (EntityDef (..))
 import Database.Persist.ImplicitIdDef (autoIncrementingInteger)
 import Database.Persist.ImplicitIdDef.Internal
 
-#if MIN_VERSION_template_haskell(2,18,0)
 conp :: Name -> [Pat] -> Pat
 conp name pats = ConP name [] pats
-#else
-conp :: Name -> [Pat] -> Pat
-conp = ConP
-#endif
 
 -- | Converts a quasi-quoted syntax into a list of entity definitions, to be
 -- used as input to the template haskell generation code (mkPersist).
@@ -1429,7 +1420,6 @@ dataTypeDec mps entityMap entDef = do
             (sumConstrName mps entDef fieldDef)
             [(notStrict, maybeIdType mps entityMap fieldDef Nothing Nothing)]
 
-#if MIN_VERSION_template_haskell(2,18,0)
 conditionallyAddEntityHaddocks
     :: Foldable t
     => MkPersistSettings
@@ -1446,17 +1436,7 @@ conditionallyAddEntityHaddocks mps cols nameFinal entDef =
             Just doc -> do
                 addModFinalizer $ putDoc (DeclDoc nameFinal) (unpack doc)
             _ -> pure ()
-#else
-conditionallyAddEntityHaddocks
-    :: Foldable t
-    => MkPersistSettings
-    -> t ((Name, b, c), Maybe Text)
-    -> Name -> UnboundEntityDef -> Q ()
-conditionallyAddEntityHaddocks _ _ _ _ =
-    pure ()
-#endif
 
-#if MIN_VERSION_template_haskell(2,15,0)
 uniqueTypeDec :: MkPersistSettings -> EntityMap -> UnboundEntityDef -> Dec
 uniqueTypeDec mps entityMap entDef =
     DataInstD
@@ -1466,17 +1446,6 @@ uniqueTypeDec mps entityMap entDef =
         Nothing
         (fmap (mkUnique mps entityMap entDef) $ entityUniques (unboundEntityDef entDef))
         []
-#else
-uniqueTypeDec :: MkPersistSettings -> EntityMap -> UnboundEntityDef -> Dec
-uniqueTypeDec mps entityMap entDef =
-    DataInstD
-        []
-        ''Unique
-        [genericDataType mps (getUnboundEntityNameHS entDef) backendT]
-        Nothing
-        (fmap (mkUnique mps entityMap entDef) $ entityUniques (unboundEntityDef entDef))
-        []
-#endif
 
 mkUnique
     :: MkPersistSettings -> EntityMap -> UnboundEntityDef -> UniqueDef -> Con
@@ -2134,19 +2103,11 @@ mkKeyTypeDec mps entDef = do
     supplement :: [Name] -> [Name]
     supplement names = names <> (filter (`notElem` names) $ mpsDeriveInstances mps)
 
-#if MIN_VERSION_template_haskell(2,15,0)
 mkKeyDeclaration :: Bool -> Name -> Type -> Con -> [DerivClause] -> Dec
 mkKeyDeclaration useNewtype k recordType dec deriveClauses =
     if useNewtype
                then NewtypeInstD [] Nothing (AppT (ConT k) recordType) Nothing dec deriveClauses
                else DataInstD    [] Nothing (AppT (ConT k) recordType) Nothing [dec] deriveClauses
-#else
-mkKeyDeclaration :: Bool -> Name -> Type -> Con -> [DerivClause] -> Dec
-mkKeyDeclaration useNewtype k recordType dec deriveClauses =
-    if useNewtype
-               then NewtypeInstD [] k [recordType] Nothing dec deriveClauses
-               else DataInstD    [] k [recordType] Nothing [dec] deriveClauses
-#endif
 
 -- | Returns 'True' if the key definition has less than 2 fields.
 --
@@ -2573,7 +2534,6 @@ mkEntity embedEntityMap entityMap mps preDef = do
     entName =
         getUnboundEntityNameHS preDef
 
-#if MIN_VERSION_template_haskell(2,15,0)
 mkEntityFieldDataInstance :: Type -> [Con] -> Dec
 mkEntityFieldDataInstance genDataType allEntDefs =
         DataInstD
@@ -2583,21 +2543,7 @@ mkEntityFieldDataInstance genDataType allEntDefs =
             Nothing
             allEntDefs
             []
-#else
-mkEntityFieldDataInstance :: Type -> [Con] -> Dec
-mkEntityFieldDataInstance genDataType allEntDefs =
-        DataInstD
-            []
-            ''EntityField
-            [ genDataType
-            , VarT $ mkName "typ"
-            ]
-            Nothing
-            allEntDefs
-            []
-#endif
 
-#if MIN_VERSION_template_haskell(2,15,0)
 mkTySynInstanceForBackend :: MkPersistSettings -> Type -> Dec
 mkTySynInstanceForBackend mps genDataType  =
         TySynInstD
@@ -2605,15 +2551,6 @@ mkTySynInstanceForBackend mps genDataType  =
                Nothing
                (AppT (ConT ''PersistEntityBackend) genDataType)
                (backendDataType mps))
-#else
-mkTySynInstanceForBackend :: MkPersistSettings -> Type -> Dec
-mkTySynInstanceForBackend mps genDataType  =
-        TySynInstD
-            ''PersistEntityBackend
-            (TySynEqn
-               [genDataType]
-               (backendDataType mps))
-#endif
 
 data EntityFieldsTH = EntityFieldsTH
     { entityFieldsTHPrimary :: EntityFieldTH
@@ -2833,7 +2770,6 @@ mkLenses mps entityMap ent = fmap mconcat $ forM (getUnboundFieldDefs ent `zip` 
   where
     fieldNames = fieldDefToRecordName mps ent <$> getUnboundFieldDefs ent
 
-#if MIN_VERSION_template_haskell(2,21,0)
 mkPlainTV
     :: Name
     -> TyVarBndr BndrVis
@@ -2841,26 +2777,6 @@ mkPlainTV n = PlainTV n defaultBndrFlag
 
 mkForallTV :: Name -> TyVarBndr Specificity
 mkForallTV n = PlainTV n SpecifiedSpec
-#elif MIN_VERSION_template_haskell(2,17,0)
-mkPlainTV
-    :: Name
-    -> TyVarBndr ()
-mkPlainTV n = PlainTV n ()
-
-mkForallTV :: Name -> TyVarBndr Specificity
-mkForallTV n = PlainTV n SpecifiedSpec
-#else
-
-mkPlainTV
-    :: Name
-    -> TyVarBndr
-mkPlainTV = PlainTV
-
-mkForallTV
-    :: Name
-    -> TyVarBndr
-mkForallTV = mkPlainTV
-#endif
 
 mkForeignKeysComposite
     :: MkPersistSettings
@@ -3524,15 +3440,9 @@ mkJSON mps (fixEntityDef -> def) = do
                             |]
             return $ toJSONI : fromJSONI : entityJSONIs
 
-#if MIN_VERSION_aeson(2,0,0)
 aesonKeyFromString :: Exp
 aesonKeyFromString =
         VarE 'Key.fromString
-#else
-aesonKeyFromString :: Exp
-aesonKeyFromString =
-        VarE 'pack
-#endif
 
 mkClassP :: Name -> [Type] -> Pred
 mkClassP cla tys = List.foldl AppT (ConT cla) tys

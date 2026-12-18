@@ -99,7 +99,5 @@ library
     , uuid-types            >=1.0.6     && <1.1
     , vector                >=0.13.2.0  && <0.14
 
-  if impl(ghc <9.4)
-    build-depends: data-array-byte >=0.1.0.1 && <0.2
 
   ghc-options:        -Wall

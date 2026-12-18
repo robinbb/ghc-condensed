@@ -86,11 +86,7 @@ instance (Integral a, ToJSON a) => ToJSON (DecimalRaw a) where
   toEncoding = pairs . mconcat . decimalKV
 
 decimalKV :: (
-#if MIN_VERSION_aeson(2,2,0)
   KeyValue e kv,
-#else
-  KeyValue kv,
-#endif
   Integral a, ToJSON a) => DecimalRaw a -> [kv]
 decimalKV d = let d' = if decimalPlaces d <= 10 then d else roundTo 10 d in
     [ "decimalPlaces"   .= decimalPlaces d'
@@ -129,11 +125,7 @@ instance ToJSON Posting where
   toEncoding = pairs . mconcat . postingKV
 
 postingKV ::
-#if MIN_VERSION_aeson(2,2,0)
   KeyValue e kv
-#else
-  KeyValue kv
-#endif
   => Posting -> [kv]
 postingKV Posting{..} =
     [ "pdate"             .= pdate
@@ -184,11 +176,7 @@ instance ToJSON a => ToJSON (Account a) where
   toEncoding = pairs . mconcat . accountKV
 
 accountKV ::
-#if MIN_VERSION_aeson(2,2,0)
   (KeyValue e kv, ToJSON a)
-#else
-  (KeyValue kv, ToJSON a)
-#endif
   => Account a -> [kv]
 accountKV a =
     [ "aname"            .= aname a

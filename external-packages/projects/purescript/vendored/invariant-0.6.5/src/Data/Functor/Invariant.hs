@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
 
-#if !(MIN_VERSION_base(4,16,0)) || !(MIN_VERSION_transformers(0,6,0))
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 {-# LANGUAGE DefaultSignatures #-}
 
@@ -79,9 +76,6 @@ import           Data.Monoid (Alt(..))
 import           Data.Monoid (Dual(..), Endo(..))
 import           Data.Proxy (Proxy(..))
 import qualified Data.Semigroup as Semigroup (First(..), Last(..))
-#if !(MIN_VERSION_base(4,16,0))
-import qualified Data.Semigroup as Semigroup (Option(..))
-#endif
 import           Data.Semigroup (Min(..), Max(..), Arg(..))
 import qualified Data.Traversable as T (Traversable(..))
 import           GHC.Generics
@@ -157,10 +151,6 @@ import qualified Control.Monad.Trans.State.Lazy as Lazy (StateT(..))
 import qualified Control.Monad.Trans.State.Strict as Strict (StateT(..))
 import qualified Control.Monad.Trans.Writer.Lazy as Lazy (WriterT, mapWriterT)
 import qualified Control.Monad.Trans.Writer.Strict as Strict (WriterT, mapWriterT)
-#if !(MIN_VERSION_transformers(0,6,0))
-import           Control.Monad.Trans.Error (ErrorT(..))
-import           Control.Monad.Trans.List (ListT, mapListT)
-#endif
 import           Data.Functor.Constant (Constant(..))
 import           Data.Functor.Reverse (Reverse(..))
 
@@ -307,11 +297,6 @@ instance Invariant Semigroup.Last where
 -- | from "Data.Semigroup"
 instance Invariant (Arg a) where
   invmap = invmapFunctor
-#if !(MIN_VERSION_base(4,16,0))
--- | from "Data.Semigroup"
-instance Invariant Semigroup.Option where
-  invmap = invmapFunctor
-#endif
 
 -- | from "System.Console.GetOpt"
 instance Invariant ArgDescr where
@@ -548,14 +533,6 @@ instance Invariant (Constant a) where
 -- | from the @transformers@ package
 instance Invariant f => Invariant (Reverse f) where
   invmap f g (Reverse a) = Reverse (invmap f g a)
-#if !(MIN_VERSION_transformers(0,6,0))
--- | from the @transformers@ package
-instance Invariant m => Invariant (ErrorT e m) where
-  invmap f g = ErrorT . invmap (invmap f g) (invmap g f) . runErrorT
--- | from the @transformers@ package
-instance Invariant m => Invariant (ListT m) where
-  invmap f g = mapListT $ invmap (invmap f g) (invmap g f)
-#endif
 
 -- | from the @unordered-containers@ package
 instance Invariant (HashMap k) where
@@ -590,10 +567,6 @@ instance Alternative f => Alternative (WrappedFunctor f) where
 
 instance Monad m => Monad (WrappedFunctor m) where
   WrapFunctor x >>= f = WrapFunctor (x >>= unwrapFunctor . f)
-#if !(MIN_VERSION_base(4,11,0))
-  return = WrapFunctor . return
-  WrapFunctor a >> WrapFunctor b = WrapFunctor (a >> b)
-#endif
 
 instance MonadPlus m => MonadPlus (WrappedFunctor m) where
   mzero = WrapFunctor mzero
@@ -616,9 +589,7 @@ instance F.Foldable f => F.Foldable (WrappedFunctor f) where
   minimum    = F.minimum    . unwrapFunctor
   sum        = F.sum        . unwrapFunctor
   product    = F.product    . unwrapFunctor
-#if MIN_VERSION_base(4,13,0)
   foldMap' f = F.foldMap' f . unwrapFunctor
-#endif
 
 instance T.Traversable f => T.Traversable (WrappedFunctor f) where
   traverse f = fmap  WrapFunctor . T.traverse f . unwrapFunctor

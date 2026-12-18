@@ -71,9 +71,6 @@ import qualified SDL.Raw as Raw
 import qualified Data.Text.Encoding as Text
 import qualified Data.Vector as V
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
 type JoystickIndex = CInt
 

@@ -69,20 +69,13 @@ import Data.Ratio
 import Data.Sequence (Seq)
 import Data.Set (Set)
 import Data.Time
-#if MIN_VERSION_base(4,16,0)
 import Data.Tuple (Solo (..))
-#endif
 import Data.Void (Void)
 import Data.Word
 import GHC.Stack
 -- base-4.16 exports 'Natural' from 'GHC.TypeLits'
-#if !MIN_VERSION_base(4,16,0)
-import Numeric.Natural
-#endif
 
-#if MIN_VERSION_base(4,16,0)
 import GHC.InfoProv.Compat
-#endif
 
 import qualified Control.Concurrent.MVar       as MVar
 import qualified Control.Concurrent.STM.TVar   as TVar
@@ -113,9 +106,7 @@ import qualified Data.Vector.Primitive         as Vector.Primitive
 import qualified Data.Vector.Storable          as Vector.Storable
 import qualified Data.Vector.Unboxed           as Vector.Unboxed
 
-#if MIN_VERSION_vector(0,13,2)
 import qualified Data.Vector.Strict            as Vector.Boxed.Strict
-#endif
 #endif
 
 {-------------------------------------------------------------------------------
@@ -253,7 +244,6 @@ data ThunkInfo = ThunkInfo {
 -- `GHC` about `a` (see `whereFrom`).
 --
 mkThunkInfo :: Context -> a -> IO ThunkInfo
-#if MIN_VERSION_base(4,16,0)
 mkThunkInfo ctxt a = ThunkInfo ctxt . (>>= fmt) <$> whereFrom a
   where
     fmt :: InfoProv -> Maybe Info
@@ -284,9 +274,6 @@ mkThunkInfo ctxt a = ThunkInfo ctxt . (>>= fmt) <$> whereFrom a
       | otherwise
       = ""
 
-#else
-mkThunkInfo ctxt _ = return (ThunkInfo ctxt Nothing)
-#endif
 
 
 {-# NOINLINE unsafeNoThunks #-}
@@ -586,15 +573,9 @@ deriving via (f a :: Type) instance NoThunks (f a) => NoThunks (Monoid.Ap f a)
   Solo
 -------------------------------------------------------------------------------}
 
-#if MIN_VERSION_base(4,18,0)
 -- GHC-9.6 and newer
 instance NoThunks a => NoThunks (Solo a) where
     wNoThunks ctx (MkSolo a) = wNoThunks ("Solo" : ctx) a
-#elif MIN_VERSION_base(4,16,0)
--- GHC-9.2
-instance NoThunks a => NoThunks (Solo a) where
-    wNoThunks ctx (Solo a) = wNoThunks ("Solo" : ctx) a
-#endif
 
 {-------------------------------------------------------------------------------
   Mutable Vars
@@ -830,13 +811,11 @@ instance NoThunks (Vector.Storable.Vector a) where
   showTypeOf _  = "Storable.Vector"
   wNoThunks _ _ = return Nothing
 
-#if MIN_VERSION_vector(0,13,2)
 
 instance NoThunks a => NoThunks (Vector.Boxed.Strict.Vector a) where
   showTypeOf _   = "Boxed.Strict.Vector"
   wNoThunks ctxt = noThunksInValues ctxt . Vector.Boxed.Strict.toList
 
-#endif
 #endif
 
 {-------------------------------------------------------------------------------

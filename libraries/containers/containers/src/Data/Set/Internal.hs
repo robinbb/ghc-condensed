@@ -1,11 +1,9 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
-#ifdef __GLASGOW_HASKELL__
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE StandaloneDeriving #-}
-#endif
 
 {-# OPTIONS_HADDOCK not-home #-}
 
@@ -264,23 +262,13 @@ import Utils.Containers.Internal.Strict
 import Utils.Containers.Internal.PtrEquality
 import Utils.Containers.Internal.EqOrdUtil (EqM(..), OrdM(..))
 
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
 import Text.Read ( readPrec, Read (..), Lexeme (..), parens, prec
                  , lexP, readListPrecDefault )
-#endif
-#if __GLASGOW_HASKELL__
 import GHC.Exts ( build, lazy )
 import qualified GHC.Exts as GHCExts
 import Data.Data
-#  if __GLASGOW_HASKELL__ >= 914
 import Language.Haskell.TH.Lift (Lift)
-#  else
-import Language.Haskell.TH.Syntax (Lift)
--- See Note [ Template Haskell Dependencies ]
-import Language.Haskell.TH ()
-#  endif
 import Data.Coerce (coerce)
-#endif
 
 
 {--------------------------------------------------------------------
@@ -304,20 +292,15 @@ data Set a    = Bin {-# UNPACK #-} !Size !a !(Set a) !(Set a)
 
 type Size     = Int
 
-#ifdef __GLASGOW_HASKELL__
 type role Set nominal
 
 -- | @since 0.6.6
 deriving instance Lift a => Lift (Set a)
-#endif
 
 -- | @mempty@ = 'empty'
 instance Ord a => Monoid (Set a) where
     mempty  = empty
     mconcat = unions
-#if !MIN_VERSION_base(4,11,0)
-    mappend = (<>)
-#endif
 
 -- | @(<>)@ = 'union'
 --
@@ -365,7 +348,6 @@ instance Foldable.Foldable Set where
     product = foldl' (*) 1
     {-# INLINABLE product #-}
 
-#if __GLASGOW_HASKELL__
 
 {--------------------------------------------------------------------
   A Data instance
@@ -389,7 +371,6 @@ fromListConstr = mkConstr setDataType "fromList" [] Prefix
 setDataType :: DataType
 setDataType = mkDataType "Data.Set.Internal.Set" [fromListConstr]
 
-#endif
 
 {--------------------------------------------------------------------
   Query
@@ -530,10 +511,6 @@ insert x0 = go x0 x0
            | otherwise -> Bin sz (lazy orig) l r
 {-# INLINABLE insert #-}
 
-#ifndef __GLASGOW_HASKELL__
-lazy :: a -> a
-lazy a = a
-#endif
 
 -- Insert an element to the set only if it is not in the set.
 -- Used by `union`.
@@ -641,13 +618,11 @@ alterF f k s = fmap choose (f member_)
     deleted = if member_ then deleteAt i s else s
     choose True  = inserted
     choose False = deleted
-#ifdef __GLASGOW_HASKELL__
 {-# INLINE [2] alterF #-}
 
 {-# RULES
 "alterF/Const" forall k (f :: Bool -> Const a Bool) . alterF f k = \s -> Const . getConst . f $ member k s
  #-}
-#endif
 
 data MemberIndex = MemberIndex !Bool {-# UNPACK #-} !Int
 
@@ -934,11 +909,7 @@ instance (Ord a) => Semigroup (Intersection a) where
     {-# INLINABLE stimes #-}
 
     sconcat =
-#ifdef __GLASGOW_HASKELL__
       coerce intersections
-#else
-      Intersection . intersections . fmap getIntersection
-#endif
     {-# INLINABLE sconcat #-}
 
 {--------------------------------------------------------------------
@@ -1141,13 +1112,11 @@ elems = toAscList
   Lists
 --------------------------------------------------------------------}
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.5.6.2
 instance (Ord a) => GHCExts.IsList (Set a) where
   type Item (Set a) = a
   fromList = fromList
   toList   = toList
-#endif
 
 -- | \(O(n)\). Convert the set to a list of elements. Subject to list fusion.
 toList :: Set a -> [a]
@@ -1163,7 +1132,6 @@ toDescList :: Set a -> [a]
 toDescList = foldl (flip (:)) []
 
 -- List fusion for the list generating functions.
-#if __GLASGOW_HASKELL__
 -- The foldrFB and foldlFB are foldr and foldl equivalents, used for list fusion.
 -- They are important to convert unfused to{Asc,Desc}List back, see mapFB in prelude.
 foldrFB :: (a -> b -> b) -> b -> Set a -> b
@@ -1189,7 +1157,6 @@ foldlFB = foldl
 {-# RULES "Set.toAscListBack" [1] foldrFB (:) [] = toAscList #-}
 {-# RULES "Set.toDescList" [~1] forall s . toDescList s = build (\c n -> foldlFB (\xs x -> c x xs) n s) #-}
 {-# RULES "Set.toDescListBack" [1] foldlFB (\xs x -> x : xs) [] = toDescList #-}
-#endif
 
 -- | \(O(n \log n)\). Create a set from a list of elements.
 --
@@ -1404,19 +1371,12 @@ instance Show1 Set where
   Read
 --------------------------------------------------------------------}
 instance (Read a, Ord a) => Read (Set a) where
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
   readPrec = parens $ prec 10 $ do
     Ident "fromList" <- lexP
     xs <- readPrec
     return (fromList xs)
 
   readListPrec = readListPrecDefault
-#else
-  readsPrec p = readParen (p > 10) $ \ r -> do
-    ("fromList",s) <- lex r
-    (xs,t) <- reads s
-    return (fromList xs,t)
-#endif
 
 {--------------------------------------------------------------------
   NFData
@@ -2188,9 +2148,6 @@ instance Semigroup (MergeSet a) where
 
 instance Monoid (MergeSet a) where
   mempty = MergeSet empty
-#if !MIN_VERSION_base(4,11,0)
-  mappend = (<>)
-#endif
 
 -- | \(O(n+m)\). Calculate the disjoint union of two sets.
 --

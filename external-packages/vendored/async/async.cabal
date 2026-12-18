@@ -78,8 +78,7 @@ flag debug-auto-label
 library
     default-language:    Haskell2010
     other-extensions:    CPP, MagicHash, UnboxedTuples
-    if impl(ghc>=7.1)
-        other-extensions: Trustworthy
+    other-extensions: Trustworthy
     exposed-modules:     Control.Concurrent.Async
                          Control.Concurrent.Async.Internal
                          Control.Concurrent.Async.Warden

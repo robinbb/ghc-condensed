@@ -19,8 +19,4 @@ import Data.ByteString.Internal (ByteString (..))
 
 -- | Directly construct a 'ByteString', unsafely
 constructBS :: ForeignPtr Word8 -> Int -> ByteString
-#if MIN_VERSION_bytestring(0,11,0)
 constructBS = BS
-#else
-constructBS = \fp -> PS fp 0
-#endif

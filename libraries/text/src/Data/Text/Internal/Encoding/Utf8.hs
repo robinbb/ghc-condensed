@@ -62,10 +62,6 @@ import Data.Char (ord, chr)
 import GHC.Exts
 import GHC.Word (Word8(..))
 
-#if !MIN_VERSION_base(4,16,0)
--- harmless to import, except for warnings that it is unused.
-import Data.Text.Internal.PrimCompat (word8ToWord#)
-#endif
 
 default(Int)
 

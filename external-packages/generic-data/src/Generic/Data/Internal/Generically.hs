@@ -3,9 +3,7 @@
   UndecidableInstances,
   UndecidableSuperClasses #-}
 {-# OPTIONS_GHC -Wno-noncanonical-monoid-instances #-}
-#if __GLASGOW_HASKELL__ >= 904
 {-# OPTIONS_GHC -Wno-orphans #-}
-#endif
 
 -- | Newtypes with instances implemented using generic combinators.
 --
@@ -49,61 +47,11 @@ import Generic.Data.Internal.Read
 import Generic.Data.Internal.Show
 import Generic.Data.Internal.Traversable (GFoldable, GTraversable, gfoldMap, gtraverse, gsequenceA)
 
-#if __GLASGOW_HASKELL__ < 904
-import Control.Applicative
-import Data.Semigroup
-#endif
 
 -- $setup
 -- >>> :set -XDerivingVia -XDeriveGeneric
 -- >>> import GHC.Generics (Generic, Generic1)
 
-#if __GLASGOW_HASKELL__ < 904
--- | Type with instances derived via 'Generic'.
---
--- === Examples
---
--- ==== __Deriving 'Eq', 'Ord', 'Show', 'Read'__
---
--- >>> :{
--- data T = C Int Bool
---   deriving Generic
---   deriving (Eq, Ord, Show, Read) via (Generically T)
--- :}
---
--- ==== __Deriving 'Semigroup', 'Monoid'__
---
--- The type must have only one constructor.
---
--- >>> import Data.Monoid (Sum)
--- >>> :{
--- data U = D [Int] (Sum Int)
---   deriving Generic
---   deriving (Semigroup, Monoid) via (Generically U)
--- :}
---
--- ==== __Deriving 'Enum', 'Bounded'__
---
--- The type must have only nullary constructors.
--- To lift that restriction, see 'FiniteEnumeration'.
---
--- >>> :{
--- data V = X | Y | Z
---   deriving Generic
---   deriving (Eq, Ord, Enum, Bounded) via (Generically V)
--- :}
-newtype Generically a = Generically a
-
-instance (AssertNoSum Semigroup a, Generic a, Semigroup (Rep a ())) => Semigroup (Generically a) where
-  (<>) = gmappend
-
--- | This uses the 'Semigroup' instance of the wrapped type @a@ to define 'mappend'.
--- The purpose of this instance is to derive 'mempty', while remaining consistent
--- with possibly custom 'Semigroup' instances.
-instance (AssertNoSum Semigroup a, Semigroup a, Generic a, Monoid (Rep a ())) => Monoid (Generically a) where
-  mempty = gmempty
-  mappend (Generically x) (Generically y) = Generically (x <> y)
-#endif
 
 -- | This is a hack to implicitly wrap/unwrap in the instances of 'Generically'.
 instance Generic a => Generic (Generically a) where
@@ -174,84 +122,6 @@ instance (Generic a, GBounded (Rep a)) => Bounded (FiniteEnumeration a) where
   minBound = gminBound
   maxBound = gmaxBound
 
-#if __GLASGOW_HASKELL__ < 904
--- | Type with instances derived via 'Generic1'.
---
--- === Examples
---
--- ==== __Deriving 'Functor', 'Applicative', 'Alternative'__
---
--- 'Applicative' can be derived for types with only one
--- constructor, aka. products.
---
--- >>> :{
--- data F a = F1 a | F2 (Maybe a) | F3 [Either Bool a] (Int, a)
---   deriving Generic1
---   deriving Functor via (Generically1 F)
--- :}
---
--- >>> :{
--- data G a = G a (Maybe a) [a] (IO a)
---   deriving Generic1
---   deriving (Functor, Applicative) via (Generically1 G)
--- :}
---
--- >>> import Control.Applicative (Alternative)
--- >>> :{
--- data G' a = G' (Maybe a) [a]
---   deriving Generic1
---   deriving (Functor, Applicative, Alternative) via (Generically1 G')
--- :}
---
--- ==== __Deriving 'Foldable'__
---
--- >>> import Generic.Data.Orphans ()
--- >>> :{
--- data H a = H1 a | H2 (Maybe a)
---   deriving Generic1
---   deriving (Functor, Foldable) via (Generically1 H)
--- :}
---
--- Note: we can't use @DerivingVia@ for 'Traversable'.
--- One may implement 'Traversable' explicitly using 'gtraverse'.
---
--- ==== __Deriving 'Eq1', 'Ord1'__
---
--- >>> import Data.Functor.Classes (Eq1, Ord1)
--- >>> :{
--- data I a = I [a] (Maybe a)
---   deriving Generic1
---   deriving (Eq1, Ord1) via (Generically1 I)
--- :}
-newtype Generically1 f a = Generically1 (f a)
-
-instance (Generic1 f, Eq1 (Rep1 f)) => Eq1 (Generically1 f) where
-  liftEq = gliftEq
-
-instance (Generic1 f, Ord1 (Rep1 f)) => Ord1 (Generically1 f) where
-  liftCompare = gliftCompare
-
-instance (Generic1 f, Functor (Rep1 f)) => Functor (Generically1 f) where
-  fmap = gfmap
-  (<$) = gconstmap
-
-instance (Generic1 f, Applicative (Rep1 f)) => Applicative (Generically1 f) where
-  pure = gpure
-  (<*>) = gap
-#if MIN_VERSION_base(4,10,0)
-  liftA2 = gliftA2
-#endif
-
-instance (Generic1 f, Alternative (Rep1 f)) => Alternative (Generically1 f) where
-  empty = gempty
-  (<|>) = galt
-
-instance (Generic1 f, Eq1 (Rep1 f), Eq a) => Eq (Generically1 f a) where
-  (==) = eq1
-
-instance (Generic1 f, Ord1 (Rep1 f), Ord a) => Ord (Generically1 f a) where
-  compare = compare1
-#endif
 
 -- | This is a hack to implicitly wrap/unwrap in the instances of 'Generically1'.
 instance Generic (f a) => Generic (Generically1 f a) where
@@ -266,21 +136,12 @@ instance Generic1 f => Generic1 (Generically1 f) where
   from1 (Generically1 x) = from1 x
 
 instance (Generic1 f, GRead1 (Rep1 f)) => Read1 (Generically1 f) where
-#if MIN_VERSION_base(4,10,0)
   liftReadPrec = gliftReadPrec
   liftReadListPrec = liftReadListPrecDefault
-#else
-  liftReadsPrec rp rl = readPrec_to_S $
-    gliftReadPrec (readS_to_Prec rp) (readS_to_Prec (const rl))
-#endif
 
 instance (Generic1 f, GRead1 (Rep1 f), Read a) => Read (Generically1 f a) where
-#if MIN_VERSION_base(4,10,0)
   readPrec = readPrec1
   readListPrec = readListPrecDefault
-#else
-  readsPrec = readsPrec1
-#endif
 
 instance (Generic1 f, GShow1 (Rep1 f)) => Show1 (Generically1 f) where
   liftShowsPrec = gliftShowsPrec

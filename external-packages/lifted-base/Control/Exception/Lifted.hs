@@ -1,13 +1,9 @@
 {-# LANGUAGE CPP
  #-}
 
-#if MIN_VERSION_base(4,3,0)
  -- for mask
-#endif
 
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Safe #-}
-#endif
 
 {- |
 Module      :  Control.Exception.Lifted
@@ -45,20 +41,11 @@ module Control.Exception.Lifted
       -- ** Asynchronous exception control
       -- |The following functions allow a thread to control delivery of
       -- asynchronous exceptions during a critical region.
-#if MIN_VERSION_base(4,3,0)
     , mask, mask_
     , uninterruptibleMask, uninterruptibleMask_
     , getMaskingState
-#if MIN_VERSION_base(4,4,0)
     , allowInterrupt
-#endif
-#else
-    , block, unblock
-#endif
 
-#if !MIN_VERSION_base(4,4,0)
-    , blocked
-#endif
       -- * Brackets
     , bracket, bracket_, bracketOnError
 
@@ -81,9 +68,6 @@ import Control.Monad   ( (>>=), return, liftM )
 import System.IO.Error ( IOError )
 import System.IO       ( IO )
 
-#if __GLASGOW_HASKELL__ < 700
-import Control.Monad   ( fail )
-#endif
 
 import Control.Exception hiding
     ( throwIO, ioError, throwTo
@@ -91,19 +75,10 @@ import Control.Exception hiding
     , handle, handleJust
     , try, tryJust
     , evaluate
-#if MIN_VERSION_base(4,3,0)
     , mask, mask_
     , uninterruptibleMask, uninterruptibleMask_
     , getMaskingState
-#if MIN_VERSION_base(4,4,0)
     , allowInterrupt
-#endif
-#else
-    , block, unblock
-#endif
-#if !MIN_VERSION_base(4,4,0)
-    , blocked
-#endif
     , bracket, bracket_, bracketOnError
     , finally, onException
     )
@@ -111,9 +86,6 @@ import qualified Control.Exception  as E
 import qualified Control.Concurrent as C
 import           Control.Concurrent ( ThreadId )
 
-#if !MIN_VERSION_base(4,4,0)
-import Data.Bool ( Bool )
-#endif
 
 -- from transformers-base:
 import Control.Monad.Base ( MonadBase, liftBase )
@@ -260,7 +232,6 @@ evaluate = liftBase . E.evaluate
 -- ** Asynchronous exception control
 --------------------------------------------------------------------------------
 
-#if MIN_VERSION_base(4,3,0)
 -- |Generalized version of 'E.mask'.
 mask :: MonadBaseControl IO m => ((forall a. m a -> m a) -> m b) -> m b
 mask f = control $ \runInBase ->
@@ -291,32 +262,11 @@ getMaskingState :: MonadBase IO m => m MaskingState
 getMaskingState = liftBase E.getMaskingState
 {-# INLINABLE getMaskingState #-}
 
-#if MIN_VERSION_base(4,4,0)
 -- |Generalized version of 'E.allowInterrupt'.
 allowInterrupt :: MonadBase IO m => m ()
 allowInterrupt = liftBase E.allowInterrupt
 {-# INLINABLE allowInterrupt #-}
-#endif
-#else
--- |Generalized version of 'E.block'.
-block :: MonadBaseControl IO m => m a -> m a
-block = liftBaseOp_ E.block
-{-# INLINABLE block #-}
 
--- |Generalized version of 'E.unblock'.
-unblock :: MonadBaseControl IO m => m a -> m a
-unblock = liftBaseOp_ E.unblock
-{-# INLINABLE unblock #-}
-#endif
-
-#if !MIN_VERSION_base(4,4,0)
--- | Generalized version of 'E.blocked'.
--- returns @True@ if asynchronous exceptions are blocked in the
--- current thread.
-blocked :: MonadBase IO m => m Bool
-blocked = liftBase E.blocked
-{-# INLINABLE blocked #-}
-#endif
 
 
 --------------------------------------------------------------------------------

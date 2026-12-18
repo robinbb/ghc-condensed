@@ -9,9 +9,7 @@
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-} -- MonadBase
-#if __GLASGOW_HASKELL__ >= 806
 {-# LANGUAGE DerivingVia #-}
-#endif
 
 module Hedgehog.Internal.Gen (
   -- * Transformer
@@ -165,10 +163,6 @@ module Hedgehog.Internal.Gen (
   ) where
 
 
-#if !MIN_VERSION_base(4,18,0)
-
-import           Control.Applicative (liftA2)
-#endif
 import           Control.Applicative (Alternative(..))
 import           Control.Monad (MonadPlus(..), filterM, guard, replicateM, join)
 import           Control.Monad.Base (MonadBase(..))
@@ -228,12 +222,6 @@ import qualified Hedgehog.Internal.Tree as Tree
 import           Hedgehog.Range (Size, Range)
 import qualified Hedgehog.Range as Range
 
-#if __GLASGOW_HASKELL__ < 808
-import qualified Control.Monad.Fail as Fail
-#endif
-#if __GLASGOW_HASKELL__ < 806
-import           Data.Coerce (coerce)
-#endif
 
 ------------------------------------------------------------------------
 -- Generator transformer
@@ -471,13 +459,7 @@ instance (Monad m, Semigroup a) => Semigroup (GenT m a) where
 
 instance (
   Monad m, Monoid a
-#if !MIN_VERSION_base(4,11,0)
-  , Semigroup a
-#endif
          ) => Monoid (GenT m a) where
-#if !MIN_VERSION_base(4,11,0)
-  mappend = (Semigroup.<>)
-#endif
 
   mempty =
     return mempty
@@ -526,10 +508,6 @@ instance Monad m => Monad (GenT m) where
           runGenT size sk . k =<<
           runGenT size sm m
 
-#if __GLASGOW_HASKELL__ < 808
-  fail =
-    Fail.fail
-#endif
 
 instance Monad m => MonadFail (GenT m) where
   fail =
@@ -625,23 +603,8 @@ instance MonadBase b m => MonadBase b (GenT m) where
   liftBase =
     lift . liftBase
 
-#if __GLASGOW_HASKELL__ >= 806
 deriving via (ReaderT Size (ReaderT Seed (TreeT (MaybeT m))))
   instance MonadBaseControl b m => MonadBaseControl b (GenT m)
-#else
-instance MonadBaseControl b m => MonadBaseControl b (GenT m) where
-  type StM (GenT m) a = StM (GloopT m) a
-  liftBaseWith g = gloopToGen $ liftBaseWith $ \q -> g (\gen -> q (genToGloop gen))
-  restoreM = gloopToGen . restoreM
-
-type GloopT m = ReaderT Size (ReaderT Seed (TreeT (MaybeT m)))
-
-gloopToGen :: GloopT m a -> GenT m a
-gloopToGen = coerce
-
-genToGloop :: GenT m a -> GloopT m a
-genToGloop = coerce
-#endif
 
 instance MonadThrow m => MonadThrow (GenT m) where
   throwM =
@@ -1766,7 +1729,6 @@ shuffleSeq xs =
     pure Seq.empty
   else do
     n <- integral $ Range.constant 0 (length xs - 1)
-#if MIN_VERSION_containers(0,5,8)
     -- Data.Sequence should offer a version of deleteAt that returns the
     -- deleted element, but it does not currently do so. Lookup followed
     -- by deletion seems likely faster than splitting and then appending,
@@ -1777,15 +1739,6 @@ shuffleSeq xs =
         (y Seq.<|) <$> shuffleSeq (Seq.deleteAt n xs)
       Nothing ->
         error "Hedgehog.Gen.shuffleSeq: internal error, lookup in empty sequence"
-#else
-    case Seq.splitAt n xs of
-      (beginning, end) ->
-        case Seq.viewl end of
-          y Seq.:< end' ->
-            (y Seq.<|) <$> shuffleSeq (beginning Seq.>< end')
-          Seq.EmptyL ->
-            error "Hedgehog.Gen.shuffleSeq: internal error, lookup in empty sequence"
-#endif
 
 ------------------------------------------------------------------------
 -- Sampling

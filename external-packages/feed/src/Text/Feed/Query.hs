@@ -300,11 +300,7 @@ getItemPublishDate it = do
   return date
   where
 
-#if MIN_VERSION_time(1,5,0)
      parseTime = F.parseTimeM True
-#else
-     parseTime = F.parseTime
-#endif
 getItemPublishDateString :: ItemGetter DateString
 getItemPublishDateString it =
   case it of

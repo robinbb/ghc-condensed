@@ -23,9 +23,7 @@ module Data.Functor.Sum (
   ) where
 
 import Prelude
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 import Control.Applicative ((<|>))
 import GHC.Internal.Data.Data (Data)
 import Data.Functor.Classes

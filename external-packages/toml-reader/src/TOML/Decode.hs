@@ -61,9 +61,6 @@ import Prelude (Double, Float, Fractional, Integer, Integral(toInteger),
 
 import Control.Applicative (Alternative (..), Const (..))
 import Control.Monad (zipWithM)
-#if MIN_VERSION_base(4,9,0) && !MIN_VERSION_base(4,13,0)
-import qualified Control.Monad.Fail as MonadFail
-#endif
 import Data.Bifunctor (first)
 import Data.Fixed (Fixed, HasResolution)
 import Data.Functor.Identity (Identity (..))
@@ -147,19 +144,11 @@ instance Monad Decoder where
     a <- decodeA v
     let Decoder decodeB = f a
     decodeB v
-#if !MIN_VERSION_base(4,13,0)
-  fail msg = Decoder $ \_ -> decodeFail $ Text.pack msg
-#endif
 instance Alternative Decoder where
   empty = fail "Decoder.Alternative: empty"
   Decoder decode1 <|> Decoder decode2 = Decoder $ \v -> decode1 v <|> decode2 v
-#if MIN_VERSION_base(4,13,0)
 instance MonadFail Decoder where
   fail msg = Decoder $ \_ -> decodeFail $ Text.pack msg
-#elif MIN_VERSION_base(4,9,0)
-instance MonadFail.MonadFail Decoder where
-  fail msg = Decoder $ \_ -> decodeFail $ Text.pack msg
-#endif
 
 -- | Manually implement a 'Decoder' with the given function.
 makeDecoder :: (Value -> DecodeM a) -> Decoder a
@@ -181,22 +170,14 @@ instance Monad DecodeM where
     a <- decodeA ctx
     let DecodeM decodeB = f a
     decodeB ctx
-#if !MIN_VERSION_base(4,13,0)
-  fail = decodeFail . Text.pack
-#endif
 instance Alternative DecodeM where
   empty = decodeFail "DecodeM.Alternative: empty"
   DecodeM decode1 <|> DecodeM decode2 = DecodeM $ \ctx ->
     case decode1 ctx of
       Left _ -> decode2 ctx
       Right x -> Right x
-#if MIN_VERSION_base(4,13,0)
 instance MonadFail DecodeM where
   fail = decodeFail . Text.pack
-#elif MIN_VERSION_base(4,9,0)
-instance MonadFail.MonadFail DecodeM where
-  fail = decodeFail . Text.pack
-#endif
 
 -- |
 -- Run a 'Decoder' with the given 'Value'.
@@ -538,7 +519,6 @@ instance DecodeTOML Time.TimeOfDay where
     makeDecoder $ \case
       LocalTime t -> pure t
       v -> typeMismatch v
-#if MIN_VERSION_time(1,9,0)
 instance DecodeTOML Time.DayOfWeek where
   tomlDecoder = toDayOfWeek . Text.toLower =<< tomlDecoder
     where
@@ -551,13 +531,11 @@ instance DecodeTOML Time.DayOfWeek where
         "saturday" -> pure Time.Saturday
         "sunday" -> pure Time.Sunday
         _ -> makeDecoder $ invalidValue "Invalid day of week"
-#endif
 
 instance DecodeTOML Time.DiffTime where
   tomlDecoder = tomlDecoderInt <|> tomlDecoderFrac
 instance DecodeTOML Time.NominalDiffTime where
   tomlDecoder = tomlDecoderInt <|> tomlDecoderFrac
-#if MIN_VERSION_time(1,9,0)
 instance DecodeTOML Time.CalendarDiffTime where
   tomlDecoder =
     Time.CalendarDiffTime
@@ -568,7 +546,6 @@ instance DecodeTOML Time.CalendarDiffDays where
     Time.CalendarDiffDays
       <$> getField "months"
       <*> getField "days"
-#endif
 
 instance DecodeTOML Version where
   tomlDecoder = go . readP_to_S parseVersion =<< tomlDecoder

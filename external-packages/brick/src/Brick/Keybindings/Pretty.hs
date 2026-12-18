@@ -40,9 +40,6 @@ import Prelude (Num((-)))
 
 import Brick
 import Data.List (sort, intersperse)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid ((<>))
-#endif
 import qualified Data.Set as S
 import qualified Data.Text as T
 import qualified Graphics.Vty as Vty

@@ -192,9 +192,7 @@ instance MonadReader r m => MonadReader r (ConduitT i o m) where
 #endif
 
 instance MonadWriter w m => MonadWriter w (ConduitT i o m) where
-#if MIN_VERSION_mtl(2, 1, 0)
     writer = lift . writer
-#endif
     tell = lift . tell
 
     listen (ConduitT c0) = ConduitT $ \rest ->
@@ -222,9 +220,7 @@ instance MonadWriter w m => MonadWriter w (ConduitT i o m) where
 instance MonadState s m => MonadState s (ConduitT i o m) where
     get = lift get
     put = lift . put
-#if MIN_VERSION_mtl(2, 1, 0)
     state = lift . state
-#endif
 
 instance MonadRWS r w s m => MonadRWS r w s (ConduitT i o m)
 
@@ -255,10 +251,6 @@ instance Monad m => Semigroup (ConduitT i o m ()) where
 instance Monad m => Monoid (ConduitT i o m ()) where
     mempty = return ()
     {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = (<>)
-    {-# INLINE mappend #-}
-#endif
 
 instance PrimMonad m => PrimMonad (ConduitT i o m) where
   type PrimState (ConduitT i o m) = PrimState m

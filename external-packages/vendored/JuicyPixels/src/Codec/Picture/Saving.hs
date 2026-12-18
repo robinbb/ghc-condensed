@@ -21,9 +21,6 @@ import Data.Monoid (Monoid(mempty))
 import Prelude (Float, Fractional((/)), Num((*)), RealFrac(truncate),
                 fromIntegral, type (~))
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid( mempty )
-#endif
 
 import Data.Bits( unsafeShiftR )
 import Data.Word( Word8, Word16, Word32 )

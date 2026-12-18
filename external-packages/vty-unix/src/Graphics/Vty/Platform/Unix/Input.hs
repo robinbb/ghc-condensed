@@ -130,9 +130,6 @@ import Data.Monoid (Monoid(mappend))
 import System.IO (IO)
 
 import Control.Concurrent.STM
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 import qualified System.Console.Terminfo as Terminfo
 import System.Posix.Signals.Exts
 import System.Posix.Terminal

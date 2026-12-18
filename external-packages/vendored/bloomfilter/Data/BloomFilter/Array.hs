@@ -14,11 +14,7 @@ import Prelude (Num((-)), fromIntegral)
 import Control.Monad.ST (ST)
 import Control.Monad.ST.Unsafe (unsafeIOToST)
 import Data.Array.Base (MArray, STUArray(..), unsafeNewArray_)
-#if __GLASGOW_HASKELL__ >= 704
 import Foreign.C.Types (CInt(..), CSize(..))
-#else
-import Foreign.C.Types (CInt, CSize)
-#endif
 import Foreign.Ptr (Ptr)
 import GHC.Base (MutableByteArray#)
 

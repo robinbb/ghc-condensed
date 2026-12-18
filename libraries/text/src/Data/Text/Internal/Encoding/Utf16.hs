@@ -33,10 +33,6 @@ import Data.Ord (Ord((<), (<=), (>), (>=)))
 import GHC.Exts
 import GHC.Word (Word16(..))
 
-#if !MIN_VERSION_base(4,16,0)
--- harmless to import, except for warnings that it is unused.
-import Data.Text.Internal.PrimCompat ( word16ToWord# )
-#endif
 
 chr2 :: Word16 -> Word16 -> Char
 chr2 (W16# a#) (W16# b#) = C# (chr# (upper# +# lower# +# 0x10000#))

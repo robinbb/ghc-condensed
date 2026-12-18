@@ -26,9 +26,6 @@ import qualified Data.ByteString.Lazy as L
 import Data.String (IsString)
 import qualified Data.ByteString.Base64 as B64
 
-#if !MIN_VERSION_base(4, 8, 0)
-import Control.Applicative ((*>))
-#endif
 
 spec :: Spec
 spec = do

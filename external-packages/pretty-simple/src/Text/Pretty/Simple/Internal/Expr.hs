@@ -17,11 +17,6 @@ import Data.Eq (Eq)
 import Data.String (String)
 import Text.Show (Show)
 
-#if __GLASGOW_HASKELL__ < 710
--- We don't need this import for GHC 7.10 as it exports all required functions
--- from Prelude
-import Control.Applicative
-#endif
 
 import Data.Data (Data)
 import GHC.Generics (Generic)

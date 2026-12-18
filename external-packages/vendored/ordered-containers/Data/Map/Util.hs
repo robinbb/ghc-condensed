@@ -26,10 +26,6 @@ import Data.Data (Data)
 import Data.Map (Map)
 import qualified Data.Map as M
 
-#if !(MIN_VERSION_base(4,8,0))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-#endif
 
 -- | An internal index used to track ordering only -- its magnitude doesn't
 -- matter. If you manage to see this documentation, the library author has made

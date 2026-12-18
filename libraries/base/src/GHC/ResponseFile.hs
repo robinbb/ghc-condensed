@@ -20,13 +20,11 @@ module GHC.ResponseFile (
     expandResponse
   ) where
 
-#if __GLASGOW_HASKELL__ >= 1001
 
 import GHC.Internal.Classes ((==))
 import GHC.Internal.Control.Monad ((>>=), (>>))
 
 import qualified GHC.Essentials as Rebindable
-#endif
 
 import Control.Monad      (return, mapM)
 import Control.Exception  (IOException, catch)

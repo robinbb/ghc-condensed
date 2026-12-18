@@ -80,16 +80,11 @@ import           Foreign.Ptr                       (Ptr)
 import           Foreign.Storable                  (Storable)
 import           GHC.Base                          (MutableByteArray#)
 
-#if MIN_VERSION_text(2,0,0)
 import           Control.Exception                 (try, evaluate)
 import qualified Data.Text.Encoding                as TE
 import qualified Data.Text.Encoding.Error          as TE
 import           Data.Text.Internal.Unsafe.Char    (unsafeChr16)
 import           System.IO.Unsafe                  (unsafePerformIO)
-#else
-import           Data.Text.Internal.Unsafe.Char    (unsafeChr)
-unsafeChr16 = unsafeChr
-#endif
 
 data S = S0
        | S1 {-# UNPACK #-} !Word8
@@ -127,7 +122,6 @@ newtype DecoderState = DecoderState Word32 deriving (Eq, Show, Num, Storable)
 -- | /O(n)/ Convert a 'ByteString' into a 'Stream Char', using
 -- UTF-8 encoding.
 decodeUtf8 :: B.ByteString -> DecodeResult
-#if MIN_VERSION_text(2,0,0)
 decodeUtf8 = go mempty TE.streamDecodeUtf8
   where
     go :: B.ByteString -> (B.ByteString -> TE.Decoding) -> B.ByteString -> DecodeResult
@@ -140,58 +134,6 @@ decodeUtf8 = go mempty TE.streamDecodeUtf8
           -- becomes a failure.
           | B.null curr && not (B.null undecoded) -> DecodeResultFailure decoded undecoded
           | otherwise -> DecodeResultSuccess decoded (go undecoded cont)
-#else
-decodeUtf8 = decodeChunk B.empty 0 0
- where
-  decodeChunkCheck :: B.ByteString -> CodePoint -> DecoderState -> B.ByteString -> DecodeResult
-  decodeChunkCheck bsOld codepoint state bs
-    | B.null bs =
-        if B.null bsOld
-            then DecodeResultSuccess T.empty decodeUtf8
-            else DecodeResultFailure T.empty bsOld
-    | otherwise = decodeChunk bsOld codepoint state bs
-  -- We create a slightly larger than necessary buffer to accommodate a
-  -- potential surrogate pair started in the last buffer
-  decodeChunk :: B.ByteString -> CodePoint -> DecoderState -> B.ByteString -> DecodeResult
-  decodeChunk bsOld codepoint0 state0 bs@(PS fp off len) =
-    runST $ (unsafeIOToST . decodeChunkToBuffer) =<< A.new (len+1)
-   where
-    decodeChunkToBuffer :: A.MArray s -> IO DecodeResult
-    decodeChunkToBuffer dest = withForeignPtr fp $ \ptr ->
-      with (0::CSize) $ \destOffPtr ->
-      with codepoint0 $ \codepointPtr ->
-      with state0 $ \statePtr ->
-      with nullPtr $ \curPtrPtr ->
-        let end = ptr `plusPtr` (off + len)
-            loop curPtr = do
-              poke curPtrPtr curPtr
-              _ <- c_decode_utf8_with_state (A.maBA dest) destOffPtr
-                         curPtrPtr end codepointPtr statePtr
-              state <- peek statePtr
-              n <- peek destOffPtr
-              chunkText <- unsafeSTToIO $ do
-                  arr <- A.unsafeFreeze dest
-                  return $! text arr 0 (fromIntegral n)
-              lastPtr <- peek curPtrPtr
-              let left = lastPtr `minusPtr` curPtr
-                  -- The logic here is: if any text was generated, then the
-                  -- previous leftovers were completely consumed already.
-                  -- If no text was generated, then any leftovers from the
-                  -- previous step are still leftovers now.
-                  unused
-                    | not $ T.null chunkText = B.unsafeDrop left bs
-                    | B.null bsOld = bs
-                    | otherwise = B.append bsOld bs
-              case unused `seq` state of
-                UTF8_REJECT ->
-                  -- We encountered an encoding error
-                  return $! DecodeResultFailure chunkText unused
-                _ -> do
-                  codepoint <- peek codepointPtr
-                  return $! DecodeResultSuccess chunkText
-                         $! decodeChunkCheck unused codepoint state
-        in loop (ptr `plusPtr` off)
-#endif
 
 -- | /O(n)/ Convert a 'ByteString' into a 'Stream Char', using
 -- UTF-8 encoding.
@@ -206,13 +148,9 @@ decodeUtf8Pure =
             _  -> DecodeResultFailure T.empty $ toBS s
     beginChunk s0 ps = runST $ do
         let initLen = B.length ps
-#if MIN_VERSION_text(2,0,0)
         -- Worst-case scenario: the very first byte finishes a 4-byte sequence,
         -- so decoding results in 4 + (initLen - 1) bytes.
         marr <- A.new (initLen + 3)
-#else
-        marr <- A.new (initLen + 1)
-#endif
         let start !i !j
                 | i >= len = do
                     t <- getText j marr
@@ -277,13 +215,9 @@ decodeUtf16LE =
             _  -> DecodeResultFailure T.empty $ toBS s
     beginChunk s0 ps = runST $ do
         let initLen = B.length ps
-#if MIN_VERSION_text(2,0,0)
         -- Worst-case scenario: each Word16 in UTF16 gives three Word8 in UTF8
         -- and left-over from a previous chunk gives four Word8 in UTF8
         marr <- A.new ((initLen `div` 2) * 3 + 4) -- of Word8
-#else
-        marr <- A.new (initLen + 1) -- of Word16
-#endif
         let start !i !j
                 | i >= len = do
                     t <- getText j marr
@@ -352,13 +286,9 @@ decodeUtf16BE =
             _  -> DecodeResultFailure T.empty $ toBS s
     beginChunk s0 ps = runST $ do
         let initLen = B.length ps
-#if MIN_VERSION_text(2,0,0)
         -- Worst-case scenario: each Word16 in UTF16 gives three Word8 in UTF8
         -- and left-over from a previous chunk gives four Word8 in UTF8
         marr <- A.new ((initLen `div` 2) * 3 + 4) -- of Word8
-#else
-        marr <- A.new (initLen + 1) -- of Word16
-#endif
         let start !i !j
                 | i >= len = do
                     t <- getText j marr
@@ -427,14 +357,10 @@ decodeUtf32LE =
             _  -> DecodeResultFailure T.empty $ toBS s
     beginChunk s0 ps = runST $ do
         let initLen = B.length ps `div` 2
-#if MIN_VERSION_text(2,0,0)
         -- Worst-case scenario: the very first byte finishes a 4-byte UTF8 sequence,
         -- and other codepoints have 4-byte UTF8 representation as well.
         -- This gives 4 + (B.length ps - 1), or (for odd B.length) initLen * 2 + 4.
         marr <- A.new (initLen * 2 + 4) -- of Word8
-#else
-        marr <- A.new (initLen + 1) -- of Word16
-#endif
         let start !i !j
                 | i >= len = do
                     t <- getText j marr
@@ -500,14 +426,10 @@ decodeUtf32BE =
             _  -> DecodeResultFailure T.empty $ toBS s
     beginChunk s0 ps = runST $ do
         let initLen = B.length ps `div` 2
-#if MIN_VERSION_text(2,0,0)
         -- Worst-case scenario: the very first byte finishes a 4-byte UTF8 sequence,
         -- and other codepoints have 4-byte UTF8 representation as well.
         -- This gives 4 + (B.length ps - 1), or (for odd B.length) initLen * 2 + 4.
         marr <- A.new (initLen * 2 + 4) -- of Word8
-#else
-        marr <- A.new (initLen + 1) -- of Word16
-#endif
         let start !i !j
                 | i >= len = do
                     t <- getText j marr

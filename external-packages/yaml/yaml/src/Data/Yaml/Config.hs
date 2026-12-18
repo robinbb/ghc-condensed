@@ -41,20 +41,12 @@ import Data.Monoid (Monoid(mempty))
 import System.IO (FilePath, IO)
 import Prelude (error)
 
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative ((<$>))
-import Data.Monoid
-#endif
 import Data.Semigroup
 import Data.List.NonEmpty (nonEmpty)
 import Data.Aeson
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.Key as K
 import qualified Data.Aeson.KeyMap as H
 import Data.Aeson.KeyMap (KeyMap)
-#else
-import qualified Data.HashMap.Strict as H
-#endif
 import Data.Text (Text, pack)
 import System.Environment (getArgs, getEnvironment)
 import Control.Arrow ((***))
@@ -66,15 +58,8 @@ import qualified Data.Yaml.Include as YI
 import Data.Maybe (fromMaybe)
 import qualified Data.Text as T
 
-#if MIN_VERSION_aeson(2,0,0)
 fromText :: T.Text -> Key
 fromText = K.fromText
-#else
-fromText :: T.Text -> T.Text
-fromText = id
-
-type KeyMap a = H.HashMap T.Text a
-#endif
 
 newtype MergedValue = MergedValue { getMergedValue :: Value }
 

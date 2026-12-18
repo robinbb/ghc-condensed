@@ -61,9 +61,7 @@ module Codec.Archive.Tar.Entry (
   packFileEntry,
   packDirectoryEntry,
   packSymlinkEntry,
-#if __GLASGOW_HASKELL__ >= 908
   {-# DEPRECATED "The re-export will be removed in future releases of tar, use directory-ospath-streaming package directly " #-}
-#endif
   getDirectoryContentsRecursive,
 
   -- * TarPath type

@@ -120,9 +120,7 @@ import qualified Data.ByteString.UTF8     as BU
 import           Data.Char
 import           Data.Conduit             ((.|))
 import qualified Data.Conduit             as C
-#if MIN_VERSION_http_conduit(2,2,0)
 import qualified Data.Conduit.Binary      as CB
-#endif
 import qualified Data.Conduit.List        as CL
 import           Data.Kind
 import           Data.IORef
@@ -142,9 +140,6 @@ import qualified Network.HTTP.Types       as HTTP
 import           System.Directory
 import           System.Environment
 import           System.FilePath          ((</>))
-#if !MIN_VERSION_time(1,5,0)
-import           System.Locale
-#endif
 import qualified Text.XML                 as XML
 import qualified Text.XML.Cursor          as Cu
 import           Text.XML.Cursor          hiding (force, forceM)
@@ -509,11 +504,7 @@ queryToHttpRequest SignedQuery{..} =  do
               _         -> HTTP.RequestBodyBuilder 0 mempty
 
       , HTTP.decompress = HTTP.alwaysDecompress
-#if MIN_VERSION_http_conduit(2,2,0)
       , HTTP.checkResponse = \_ _ -> return ()
-#else
-      , HTTP.checkStatus = \_ _ _-> Nothing
-#endif
 
       , HTTP.redirectCount = 10
       }

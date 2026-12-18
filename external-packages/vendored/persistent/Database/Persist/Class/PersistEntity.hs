@@ -82,11 +82,7 @@ import Data.Attoparsec.ByteString (parseOnly)
 import Data.Functor.Identity
 import Web.PathPieces (PathMultiPiece (..), PathPiece (..))
 
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.KeyMap as AM
-#else
-import qualified Data.HashMap.Strict as AM
-#endif
 
 import Data.Kind (Type)
 import Data.List.NonEmpty (NonEmpty (..))

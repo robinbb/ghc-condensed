@@ -1,9 +1,7 @@
 {-# OPTIONS_GHC -Wno-deprecations #-}
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Safe #-}
-#endif
 
 {- |
 Module      :  Control.Concurrent.QSem.Lifted

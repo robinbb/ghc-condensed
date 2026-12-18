@@ -50,12 +50,8 @@ import qualified Data.Vector as V
 import Numeric (readHex, showHex)
 import Web.PathPieces (PathPiece (..))
 
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.Key as K
 import qualified Data.Aeson.KeyMap as AM
-#else
-import qualified Data.HashMap.Strict as AM
-#endif
 
 import Web.HttpApiData
     ( FromHttpApiData (..)
@@ -182,15 +178,9 @@ pattern PersistLiteral bs <- PersistLiteral_ _ bs
 
 keyToText :: Key -> Text
 keyFromText :: Text -> Key
-#if MIN_VERSION_aeson(2,0,0)
 type Key = K.Key
 keyToText = K.toText
 keyFromText = K.fromText
-#else
-type Key = Text
-keyToText = id
-keyFromText = id
-#endif
 
 instance ToHttpApiData PersistValue where
     toUrlPiece val =

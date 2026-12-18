@@ -63,9 +63,6 @@ import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
                 RealFrac(ceiling, floor, properFraction, round, truncate),
                 asTypeOf, error, undefined)
 
-#if !(MIN_VERSION_base(4,18,0))
-import Control.Applicative (liftA2)
-#endif
 import Data.Bits
 import Data.Foldable (Foldable(..))
 #ifdef MIN_VERSION_deepseq
@@ -76,21 +73,14 @@ import Data.Functor.Classes ( Eq1(..), Ord1(..), Read1(..), Show1(..)
                             )
 import Control.Monad (liftM)
 import Data.Bifunctor
-#if MIN_VERSION_base(4,10,0)
 import Data.Bifoldable (Bifoldable(..))
 import Data.Bitraversable (Bitraversable(..))
-#endif
-#if MIN_VERSION_base(4,18,0)
 import Data.Foldable1 (Foldable1(..))
 import Data.Bifoldable1 (Bifoldable1(..))
-#endif
 import Data.Data
 import Data.Ix (Ix(..))
 import Data.Semigroup (Semigroup(..))
 import Data.String (IsString(..))
-#ifdef __MHS__
-import Data.Traversable (Traversable(..))
-#endif
 import Foreign.Ptr (castPtr)
 import Foreign.Storable (Storable(..))
 import GHC.Generics (Generic, Generic1)
@@ -152,7 +142,6 @@ instance Bifunctor Tagged where
     bimap _ g (Tagged b) = Tagged (g b)
     {-# INLINE bimap #-}
 
-#if MIN_VERSION_base(4,10,0)
 -- these instances are provided by the bifunctors package for GHC<8.1
 instance Bifoldable Tagged where
     bifoldMap _ g (Tagged b) = g b
@@ -161,9 +150,7 @@ instance Bifoldable Tagged where
 instance Bitraversable Tagged where
     bitraverse _ g (Tagged b) = Tagged <$> g b
     {-# INLINE bitraverse #-}
-#endif
 
-#if MIN_VERSION_base(4,18,0)
 instance Foldable1 (Tagged a) where
   foldMap1 f (Tagged a) = f a
   {-# INLINE foldMap1 #-}
@@ -171,7 +158,6 @@ instance Foldable1 (Tagged a) where
 instance Bifoldable1 Tagged where
   bifoldMap1 _ g (Tagged b) = g b
   {-# INLINE bifoldMap1 #-}
-#endif
 
 #ifdef MIN_VERSION_deepseq
 instance NFData b => NFData (Tagged s b) where

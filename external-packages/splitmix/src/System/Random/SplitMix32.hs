@@ -58,13 +58,8 @@ import System.IO.Unsafe      (unsafePerformIO)
 
 import System.Random.SplitMix.Init
 
-#if defined(__HUGS__)
-import Data.Word (Word)
-#endif
 
-#ifndef __HUGS__
 import Control.DeepSeq (NFData (..))
-#endif
 
 -- $setup
 -- >>> import Text.Read (readMaybe)
@@ -79,10 +74,8 @@ import Control.DeepSeq (NFData (..))
 data SMGen = SMGen {-# UNPACK #-} !Word32 {-# UNPACK #-} !Word32 -- seed and gamma; gamma is odd
   deriving Show
 
-#ifndef __HUGS__
 instance NFData SMGen where
     rnf (SMGen _ _) = ()
-#endif
 
 -- |
 --

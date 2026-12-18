@@ -44,9 +44,6 @@ import Data.Type.Coercion (Coercion(..), coerceWith)
 import Data.Word
 import Language.Haskell.TH.Syntax
     ( Lift (..), lift )
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-#endif
 import GHC.Generics (Generic)
 
 import System.OsString.Encoding.Internal
@@ -75,18 +72,12 @@ instance Show WindowsString where
 pattern WS :: BS.ShortByteString -> WindowsString
 pattern WS { unWS } <- WindowsString unWS where
   WS a = WindowsString a
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE WS #-}
-#endif
 
 
 instance Lift WindowsString where
   lift (WindowsString bs) = TH.AppE (TH.ConE 'WindowsString) <$> (lift bs)
-#if MIN_VERSION_template_haskell(2,17,0)
   liftTyped = TH.unsafeCodeCoerce . TH.lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = TH.unsafeTExpCoerce . TH.lift
-#endif
 
 -- | Commonly used Posix string as uninterpreted @char[]@
 -- array.
@@ -101,17 +92,11 @@ instance Show PosixString where
 pattern PS :: BS.ShortByteString -> PosixString
 pattern PS { unPS } <- PosixString unPS where
   PS a = PosixString a
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE PS #-}
-#endif
 
 instance Lift PosixString where
   lift (PosixString bs) = TH.AppE (TH.ConE 'PosixString) <$> (lift bs)
-#if MIN_VERSION_template_haskell(2,17,0)
   liftTyped = TH.unsafeCodeCoerce . TH.lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = TH.unsafeTExpCoerce . TH.lift
-#endif
 
 
 #if defined(mingw32_HOST_OS) || defined(__MINGW32__)
@@ -136,17 +121,13 @@ instance Show PosixChar where
 pattern WW :: Word16 -> WindowsChar
 pattern WW { unWW } <- WindowsChar unWW where
   WW a = WindowsChar a
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE WW #-}
-#endif
 
 -- | Just a short bidirectional synonym for 'PosixChar' constructor.
 pattern PW :: Word8 -> PosixChar
 pattern PW { unPW } <- PosixChar unPW where
   PW a = PosixChar a
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE PW #-}
-#endif
 
 #if defined(mingw32_HOST_OS) || defined(__MINGW32__)
 type PlatformChar = WindowsChar
@@ -184,16 +165,10 @@ instance Ord OsString where
 -- as '(</>)'.
 instance Monoid OsString where
     mempty  = coerce BS.empty
-#if MIN_VERSION_base(4,11,0)
     mappend = (<>)
-#else
-    mappend = coerce (mappend :: BS.ShortByteString -> BS.ShortByteString -> BS.ShortByteString)
-#endif
 
-#if MIN_VERSION_base(4,11,0)
 instance Semigroup OsString where
     (<>) = coerce (mappend :: BS.ShortByteString -> BS.ShortByteString -> BS.ShortByteString)
-#endif
 
 
 instance Lift OsString where
@@ -202,11 +177,7 @@ instance Lift OsString where
       TH.AppE (TH.ConE 'OsString) <$> (lift $ coerceWith co xs)
     Right (_, co) -> do
       TH.AppE (TH.ConE 'OsString) <$> (lift $ coerceWith co xs)
-#if MIN_VERSION_template_haskell(2,17,0)
   liftTyped = TH.unsafeCodeCoerce . TH.lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = TH.unsafeTExpCoerce . TH.lift
-#endif
 
 
 -- | Newtype representing a code unit.

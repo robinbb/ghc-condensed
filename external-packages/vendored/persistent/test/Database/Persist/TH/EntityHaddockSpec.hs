@@ -14,7 +14,6 @@ import Data.String (String)
 
 import TemplateTestImports
 
-#if MIN_VERSION_template_haskell(2,18,0)
 import Database.Persist.TH.CommentSpec (CommentModel (..))
 import Language.Haskell.TH (DocLoc (DeclDoc), getDoc)
 import Language.Haskell.TH.Syntax (lift)
@@ -39,7 +38,3 @@ spec = describe "EntityHaddockSpec" $ do
                                , "Second line of comment on column."
                                ]
         commentFieldDoc `shouldBe` Just expected
-#else
-spec :: Spec
-spec = pure ()
-#endif

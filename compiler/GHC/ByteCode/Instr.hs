@@ -27,9 +27,7 @@ import GHC.Runtime.Heap.Layout ( StgWord )
 import Data.Int
 import Data.Word
 
-#if MIN_VERSION_rts(1,0,3)
 import Data.ByteString (ByteString)
-#endif
 
 
 import GHC.Stg.Syntax
@@ -328,11 +326,9 @@ data BCInstr
    | HPC_TICK         !FastString -- ^ Name of the tickbox array
                       !Word32     -- ^ Index into the tickbox array
 
-#if MIN_VERSION_rts(1,0,3)
    -- | A "meta"-instruction for recording the name of a BCO for debugging purposes.
    -- These are ignored by the interpreter but helpfully printed by the disassmbler.
    | BCO_NAME         !ByteString
-#endif
 
 
 {- Note [BCO_NAME]
@@ -529,9 +525,7 @@ instance Outputable BCInstr where
                                <+> ppr info_mod <+> ppr infox
                                <+> text "<cc>"
    ppr (HPC_TICK lbl ix)     = text "HPC_TICK" <+> ppr lbl <+> ppr ix
-#if MIN_VERSION_rts(1,0,3)
    ppr (BCO_NAME nm)         = text "BCO_NAME" <+> text (show nm)
-#endif
 
 
 
@@ -664,6 +658,4 @@ bciStackUse SLIDE{}               = 0
 bciStackUse MKAP{}                = 0
 bciStackUse MKPAP{}               = 0
 bciStackUse PACK{}                = 1 -- worst case is PACK 0 words
-#if MIN_VERSION_rts(1,0,3)
 bciStackUse BCO_NAME{}            = 0
-#endif

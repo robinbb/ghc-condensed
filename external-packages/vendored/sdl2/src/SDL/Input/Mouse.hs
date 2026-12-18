@@ -81,13 +81,7 @@ import qualified SDL.Raw.Enum as Raw
 import qualified SDL.Raw.Event as Raw
 import qualified SDL.Raw.Types as Raw
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 
 data LocationMode
   = AbsoluteLocation

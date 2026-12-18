@@ -106,17 +106,8 @@ import qualified SDL.Raw.Audio as Raw
 import qualified SDL.Raw.Enum as Raw
 import qualified SDL.Raw.Types as Raw
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-#endif
 
-#if MIN_VERSION_base(4,12,0)
 import Data.Kind (Type)
-#else
-# define Type *
-#endif
 
 {-
 

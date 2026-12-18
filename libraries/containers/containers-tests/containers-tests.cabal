@@ -37,9 +37,6 @@ common deps
   build-depends:
       base >= 4.10 && < 5
 
-  if impl(ghc >= 9.14)
-  elif impl(ghc)
-      build-depends: template-haskell
 
 common test-deps
   import: deps
@@ -48,9 +45,6 @@ common test-deps
     , tasty                       >= 1.5.4 && < 1.6
     , tasty-quickcheck            >= 0.11.1 && < 0.12
 
-  if impl(ghc < 9.8)
-    build-depends:
-        OneTuple >= 0.4.1 && < 0.5
 
 common benchmark-deps
   import: deps
@@ -58,13 +52,9 @@ common benchmark-deps
       containers-tests
     -- the bound is widened so that one tasty-bench serves the corpus
 
-  if impl(ghc < 9.8)
-    build-depends:
-        OneTuple >= 0.4.1 && < 0.5
 
   -- Flags recommended by tasty-bench
-  if impl(ghc >= 8.6)
-    ghc-options:    -fproc-alignment=64
+  ghc-options:    -fproc-alignment=64
 
 -- Copy of containers library,
 library
@@ -80,8 +70,7 @@ library
   hs-source-dirs:   ../containers/src
 
   ghc-options:      -O2 -Wall
-  if impl(ghc >= 8.6)
-    ghc-options:    -fproc-alignment=64
+  ghc-options:    -fproc-alignment=64
 
   other-extensions:
     BangPatterns
@@ -129,8 +118,7 @@ library
     Utils.Containers.Internal.Strict
     Utils.Containers.Internal.EqOrdUtil
 
-  if impl(ghc >= 8.6)
-    ghc-options: -Werror
+  ghc-options: -Werror
 
 -----------------------------
 -- B E N C H M A R K I N G --

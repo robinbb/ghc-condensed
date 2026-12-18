@@ -5,9 +5,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-#if __GLASGOW_HASKELL__ >= 810
 {-# LANGUAGE UnliftedNewtypes #-}
-#endif
 module Foo where
 
 import Data.Bool (Bool)
@@ -21,9 +19,7 @@ import Text.Show (Show)
 import GHC.Exts (Char#, Double#, Float#, Int#, Word#)
 
 import Language.Haskell.TH.Lift
-#if MIN_VERSION_template_haskell(2,16,0)
 import Language.Haskell.TH.Lift.Internal (unsafeSpliceCoerce)
-#endif
 
 data Foo a b = Foo a Char | Bar a
     deriving Show
@@ -60,18 +56,13 @@ $(deriveLift ''Empty)
 $(deriveLift ''Unboxed)
 instance Lift (f (Fix f)) => Lift (Fix f) where
   lift = $(makeLift ''Fix)
-#if MIN_VERSION_template_haskell(2,16,0)
   liftTyped = unsafeSpliceCoerce . lift
-#endif
 
 $(deriveLift 'FamPrefix1)
 instance (Eq a, Lift a) => Lift (Fam a Bool Bool) where
   lift = $(makeLift 'FamInstBool)
-#if MIN_VERSION_template_haskell(2,16,0)
   liftTyped = unsafeSpliceCoerce . lift
-#endif
 
-#if MIN_VERSION_template_haskell(2,16,0)
 -- One can also implement Lift instances (on template-haskell-2.16+) by only
 -- defining liftTyped and using the default definition of lift in terms of
 -- liftTyped.
@@ -96,10 +87,7 @@ instance Lift a => Lift (Fam2 a Int Char) where
   liftTyped = unsafeSpliceCoerce . $(makeLift 'Fam2Prefix1)
 instance (Eq a, Lift a) => Lift (Fam2 a Bool Bool) where
   liftTyped = unsafeSpliceCoerce . $(makeLift 'Fam2InstBool)
-#endif
 
-#if __GLASGOW_HASKELL__ >= 810
 -- Regression test for #43
 newtype T43 = MkT43 Int#
 $(deriveLift ''T43)
-#endif

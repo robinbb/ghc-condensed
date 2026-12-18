@@ -12,11 +12,7 @@
 {-# LANGUAGE TypeOperators #-}
 # ifdef MTL
 {-# LANGUAGE UndecidableInstances #-}
-#  if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-#  elif __GLASGOW_HASKELL__ >= 702
-{-# LANGUAGE Trustworthy #-}
-#  endif
 # endif
 #endif
 -----------------------------------------------------------------------------
@@ -73,9 +69,7 @@ import Control.Monad.Fix
 import Control.Monad.IO.Class
 import Control.Monad.Signatures
 import Control.Monad.Trans.Class
-#if MIN_VERSION_base(4,4,0)
 import Control.Monad.Zip (MonadZip(mzipWith))
-#endif
 
 #ifdef MTL
 import Control.Monad.Writer.Class
@@ -95,7 +89,7 @@ import Data.Traversable (Traversable(traverse))
 #ifndef HASKELL98
 # ifdef GENERIC_DERIVING
 import Generics.Deriving.Base
-# elif __GLASGOW_HASKELL__ >= 702
+#else
 import GHC.Generics
 # endif
 #endif
@@ -149,7 +143,6 @@ withExcept = withExceptT
 newtype ExceptT e m a = ExceptT { runExceptT :: m (Either e a) }
 
 #ifndef HASKELL98
-# if __GLASGOW_HASKELL__ >= 702 || defined(GENERIC_DERIVING)
 -- Generic(1) instances for ExceptT
 instance Generic (ExceptT e m a) where
   type Rep (ExceptT e m a) = D1 D1'ExceptT (C1 C1_0'ExceptT (S1 NoSelector (Rec0 (m (Either e a)))))
@@ -164,16 +157,13 @@ instance Functor m => Generic1 (ExceptT e m) where
 instance Datatype D1'ExceptT where
   datatypeName _ = "ExceptT"
   moduleName _ = "Control.Monad.Trans.Except"
-#  if MIN_VERSION_base(4,7,0)
   isNewtype _ = True
-#  endif
 
 instance Constructor C1_0'ExceptT where
   conName _ = "ExceptT"
 
 data D1'ExceptT
 data C1_0'ExceptT
-# endif
 #endif
 
 instance (Eq e, Eq1 m) => Eq1 (ExceptT e m) where
@@ -269,10 +259,6 @@ instance (Monad m) => Monad (ExceptT e m) where
             Left e -> return (Left e)
             Right x -> runExceptT (k x)
     {-# INLINE (>>=) #-}
-#if !(MIN_VERSION_base(4,13,0))
-    fail = ExceptT . fail
-    {-# INLINE fail #-}
-#endif
 
 instance (Fail.MonadFail m) => Fail.MonadFail (ExceptT e m) where
     fail = ExceptT . Fail.fail
@@ -301,11 +287,9 @@ instance (MonadIO m) => MonadIO (ExceptT e m) where
     liftIO = lift . liftIO
     {-# INLINE liftIO #-}
 
-#if MIN_VERSION_base(4,4,0)
 instance (MonadZip m) => MonadZip (ExceptT e m) where
     mzipWith f (ExceptT a) (ExceptT b) = ExceptT $ mzipWith (liftA2 f) a b
     {-# INLINE mzipWith #-}
-#endif
 
 -- | Signal an exception value @e@.
 --
@@ -391,23 +375,17 @@ instance MonadWriter w m => MonadWriter w (ExceptT e m) where
     tell   = lift . tell
     listen = liftListen listen
     pass   = liftPass pass
-#if MIN_VERSION_mtl(2,1,0)
     writer = lift . writer
-#endif
 
 instance MonadState s m => MonadState s (ExceptT e m) where
   get = lift get
   put = lift . put
-#if MIN_VERSION_mtl(2,1,0)
   state = lift . state
-#endif
 
 instance MonadReader r m => MonadReader r (ExceptT e m) where
   ask    = lift ask
   local  = mapExceptT . local
-#if MIN_VERSION_mtl(2,1,0)
   reader = lift . reader
-#endif
 
 instance MonadRWS r w s m => MonadRWS r w s (ExceptT e m)
 

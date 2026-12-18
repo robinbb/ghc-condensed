@@ -13,12 +13,10 @@
 -- The test check a miscellany of properties of the derived type classes.
 -- (Testing all the required properties is beyond the scope of this module.)
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ >= 806
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingVia #-}
 {-# LANGUAGE StandaloneDeriving #-}
-#endif
 
 module DefaultSpec where
 
@@ -38,7 +36,6 @@ import Text.Show (Show(showsPrec))
 
 import Test.Hspec
 
-#if __GLASGOW_HASKELL__ >= 806
 import Test.Hspec.QuickCheck
 
 import Data.Semigroup (First(..))
@@ -47,13 +44,11 @@ import Generics.Deriving hiding (universe)
 import Generics.Deriving.Default ()
 import Generics.Deriving.Foldable (GFoldable(..))
 import Generics.Deriving.Semigroup (GSemigroup(..))
-#endif
 
 spec :: Spec
 spec = do
   describe "DerivingVia Default" $ do
 
-#if __GLASGOW_HASKELL__ >= 806
     it "GEq is commutative for derivingVia (Default MyType)" . sequenceA_ $
       let commutative :: GEq a => a -> a -> Expectation
           commutative x y = x `geq` y `shouldBe` y `geq` x
@@ -124,10 +119,8 @@ spec = do
 
       in  functor_prop <$> universe
 
-#endif
     return ()
 
-#if __GLASGOW_HASKELL__ >= 806
 
 -- These types all implement instances using `DerivingVia`: most via
 -- `Default` (one uses `First`).
@@ -171,4 +164,3 @@ data MyType1 a = MyType1 a
 
 deriving via Default (MyType1 a) instance GShow a => GShow (MyType1 a)
 deriving via (Default1 MyType1) instance GFoldable MyType1
-#endif

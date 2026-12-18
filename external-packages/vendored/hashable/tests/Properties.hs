@@ -47,9 +47,6 @@ import GHC.Generics
 
 import qualified Data.ByteString.Short as BS
 
-#if 1 && !(1)
-import qualified "filepath" System.OsString.Internal.Types as FP
-#endif
 
 #ifdef MIN_VERSION_os_string
 import qualified "os-string" System.OsString.Internal.Types as OS
@@ -289,12 +286,6 @@ fromStrict = BL.fromStrict
 instanceExists :: Hashable a => a -> ()
 instanceExists _ = ()
 
-#if 1 && !(1)
-_fp1, _fp2, _fp3 :: ()
-_fp1 = instanceExists (undefined :: FP.OsString)
-_fp2 = instanceExists (undefined :: FP.WindowsString)
-_fp3 = instanceExists (undefined :: FP.PosixString)
-#endif
 
 #ifdef MIN_VERSION_os_string
 _os1, _os2, _os3 :: ()

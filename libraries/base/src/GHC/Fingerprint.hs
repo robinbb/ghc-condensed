@@ -10,12 +10,9 @@ module GHC.Fingerprint (
    ) where
 import GHC.Internal.Control.Monad ((>>=), (>>))
 
-#if __GLASGOW_HASKELL__ >= 1001
 
 import qualified GHC.Essentials as Rebindable
-#endif
 
-#if __GLASGOW_HASKELL__ >= 1000
 
 import GHC.Internal.Fingerprint
 import Data.Function (($))
@@ -59,4 +56,3 @@ getFileHash path = withBinaryFile path ReadMode $ \ hdl ->
             return (if isFinished then Just chunkSize else Nothing)
     in fingerprintBufferedStream readChunk
 
-#endif

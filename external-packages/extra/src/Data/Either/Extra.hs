@@ -23,25 +23,6 @@ import Data.Either
 import Partial
 
 
-#if __GLASGOW_HASKELL__ < 801
-
--- | Return the contents of a 'Left'-value or a default value otherwise.
---
--- > fromLeft 1 (Left 3) == 3
--- > fromLeft 1 (Right "foo") == 1
-fromLeft :: a -> Either a b -> a
-fromLeft _ (Left a) = a
-fromLeft a _        = a
-
--- | Return the contents of a 'Right'-value or a default value otherwise.
---
--- > fromRight 1 (Right 3) == 3
--- > fromRight 1 (Left "foo") == 1
-fromRight :: b -> Either a b -> b
-fromRight _ (Right b) = b
-fromRight b _         = b
-
-#endif
 
 
 -- | The 'fromLeft'' function extracts the element out of a 'Left' and

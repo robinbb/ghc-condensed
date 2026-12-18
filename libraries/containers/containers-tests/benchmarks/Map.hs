@@ -13,11 +13,7 @@ import qualified Data.Set as Set
 import Data.Map (alterF)
 import Data.Maybe (fromMaybe)
 import Data.Coerce
-#if __GLASGOW_HASKELL__ < 908
-import Data.Tuple.Solo
-#else
 import Data.Tuple
-#endif
   (Solo(MkSolo), getSolo)
 import System.Random (StdGen, mkStdGen, randoms)
 import Prelude hiding (lookup)

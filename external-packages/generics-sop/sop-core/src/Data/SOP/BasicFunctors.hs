@@ -56,18 +56,13 @@ import Data.Monoid (Monoid(mappend, mempty))
 import Text.Read (Read(readList, readsPrec))
 import Text.Show (Show(showList, showsPrec))
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
 import Data.Kind (Type)
 import qualified GHC.Generics as GHC
 
 import Data.Functor.Classes
 
 import Control.DeepSeq (NFData(..))
-#if MIN_VERSION_deepseq(1,4,3)
 import Control.DeepSeq (NFData1(..), NFData2(..))
-#endif
 
 import Data.Coerce (coerce)
 
@@ -125,9 +120,6 @@ instance Semigroup a => Semigroup (K a b) where
 -- | @since 0.4.0.0
 instance Monoid a => Monoid (K a b) where
   mempty              = K mempty
-#if !MIN_VERSION_base(4,11,0)
-  mappend (K x) (K y) = K (mappend x y)
-#endif
 
 instance Monoid a => Applicative (K a) where
   pure _      = K mempty
@@ -151,9 +143,6 @@ instance Semigroup a => Semigroup (I a) where
 -- | @since 0.4.0.0
 instance Monoid a => Monoid (I a) where
   mempty              = I mempty
-#if !MIN_VERSION_base(4,11,0)
-  mappend (I x) (I y) = I (mappend x y)
-#endif
 
 instance Applicative I where
   pure = I
@@ -203,9 +192,6 @@ instance (Semigroup (f (g x))) => Semigroup ((f :.: g) x) where
 -- | @since 0.4.0.0
 instance (Monoid (f (g x))) => Monoid ((f :.: g) x) where
   mempty                    = Comp mempty
-#if !MIN_VERSION_base(4,11,0)
-  mappend (Comp x) (Comp y) = Comp (mappend x y)
-#endif
 
 instance (Functor f, Functor g) => Functor (f :.: g) where
   fmap f (Comp x) = Comp (fmap (fmap f) x)
@@ -270,7 +256,6 @@ instance NFData a => NFData (K a b) where
 instance NFData (f (g a)) => NFData ((f :.: g)  a) where
     rnf (Comp x) = rnf x
 
-#if MIN_VERSION_deepseq(1,4,3)
 -- | @since 0.2.5.0
 instance NFData1 I where
     liftRnf r (I x) = r x
@@ -286,7 +271,6 @@ instance NFData2 K where
 -- | @since 0.2.5.0
 instance (NFData1 f, NFData1 g) => NFData1 (f :.: g) where
     liftRnf r (Comp x) = liftRnf (liftRnf r) x
-#endif
 
 -- | Extract the contents of a 'Comp' value.
 unComp :: (f :.: g) p -> f (g p)

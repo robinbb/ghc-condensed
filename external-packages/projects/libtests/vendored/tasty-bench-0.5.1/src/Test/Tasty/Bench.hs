@@ -727,11 +727,7 @@ import GHC.Conc
 import GHC.Generics (Generic)
 import GHC.IO.Encoding
 import GHC.Stats
-#if MIN_VERSION_base(4,15,0)
 import GHC.Exts (SPEC(..))
-#else
-import GHC.Types (SPEC(..))
-#endif
 import System.CPUTime
 import System.Exit
 import System.IO
@@ -756,11 +752,7 @@ import Test.Tasty.Providers
 import Test.Tasty.Runners
 #endif
 
-#if MIN_VERSION_base(4,11,0)
 import GHC.Clock (getMonotonicTime)
-#else
-import Data.Time.Clock.POSIX (getPOSIXTime)
-#endif
 
 #if defined(mingw32_HOST_OS)
 import Data.Word (Word32)
@@ -1125,42 +1117,22 @@ cpuTimePrecision' = cpuTimePrecision
 #endif
 
 hasGCStats :: Bool
-#if MIN_VERSION_base(4,10,0)
 hasGCStats = unsafePerformIO getRTSStatsEnabled
-#else
-hasGCStats = unsafePerformIO getGCStatsEnabled
-#endif
 {-# NOINLINE hasGCStats  #-}
 
 getAllocsAndCopied :: IO (Word64, Word64, Word64)
 getAllocsAndCopied = do
   if not hasGCStats then pure (0, 0, 0) else
-#if MIN_VERSION_base(4,10,0)
     (\s -> (allocated_bytes s, copied_bytes s, max_mem_in_use_bytes s)) <$> getRTSStats
-#else
-    (\s -> (int64ToWord64 $ bytesAllocated s, int64ToWord64 $ bytesCopied s, int64ToWord64 $ peakMegabytesAllocated s * 1024 * 1024)) <$> getGCStats
-#endif
 
 getWallTimeSecs :: IO Double
-#if MIN_VERSION_base(4,11,0)
 getWallTimeSecs = getMonotonicTime
-#else
-getWallTimeSecs = realToFrac <$> getPOSIXTime
-#endif
 
 getMutatorCpuTime :: IO Word64
-#if MIN_VERSION_base(4,10,0)
 getMutatorCpuTime = (1000 *) . fromIntegral . mutator_cpu_ns <$> getRTSStats
-#else
-getMutatorCpuTime = round . (1e12 *) . mutatorCpuSeconds <$> getGCStats
-#endif
 
 getMutatorWallTime :: IO Word64
-#if MIN_VERSION_base(4,10,0)
 getMutatorWallTime = (1000 *) . fromIntegral . mutator_elapsed_ns <$> getRTSStats
-#else
-getMutatorWallTime = round . (1e12 *) . mutatorWallSeconds <$> getGCStats
-#endif
 
 
 getTimePicoSecs :: TimeMode -> IO Word64
@@ -1344,23 +1316,6 @@ bgroup = testGroup
 benchCont :: String -> ContT () IO Benchmarkable -> Benchmark
 benchCont = singleTest
 
-#if !MIN_VERSION_tasty(1,5,4)
-instance IsTest (ContT () IO Benchmarkable) where
-  testOptions = pure benchOptions
-  run opts (ContT bracketedBenchmark) yieldProgress = do
-    rr <- newIORef Nothing
-    let run' :: Benchmarkable -> IO ()
-        run' b = do
-            r <- run opts b yieldProgress
-            join . atomicModifyIORef' rr $ \prev -> case prev of
-                Nothing -> (Just r, pure ())
-                p -> (p, error "Benchmarkable called multiple times")
-    bracketedBenchmark run'
-    maybeRes <- readIORef rr
-    pure $ case maybeRes of
-        Nothing -> testFailed "Provided ContT didn't run the passed Benchmarkable"
-        Just r -> r
-#endif
 
 -- | Compare benchmarks, reporting relative speed up or slow down.
 --
@@ -2326,10 +2281,6 @@ word64ToInt64 = fromIntegral
 word64ToDouble :: Word64 -> Double
 word64ToDouble = fromIntegral
 
-#if !MIN_VERSION_base(4,10,0)
-int64ToWord64 :: Int64 -> Word64
-int64ToWord64 = fromIntegral
-#endif
 
 
 #if defined(mingw32_HOST_OS)

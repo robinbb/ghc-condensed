@@ -59,9 +59,6 @@ import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
                 Num(abs, fromInteger, negate, signum, (*), (+), (-)), seq,
                 undefined)
 
-#if !MIN_VERSION_base(4,18,0)
-import Control.Applicative
-#endif
 import Control.DeepSeq (NFData(rnf))
 import Control.Monad (liftM)
 import Control.Monad.Fix
@@ -177,10 +174,6 @@ instance Bind Plucker where
   {-# INLINE (>>-) #-}
 
 instance Monad Plucker where
-#if !(MIN_VERSION_base(4,11,0))
-  return a = Plucker a a a a a a
-  {-# INLINE return #-}
-#endif
   Plucker a b c d e f >>= g = Plucker a' b' c' d' e' f' where
     Plucker a' _ _ _ _ _ = g a
     Plucker _ b' _ _ _ _ = g b
@@ -445,11 +438,6 @@ instance WithIndex.TraversableWithIndex (E Plucker) Plucker where
                                               <*> f e23 d <*> f e31 e <*> f e12 g
   {-# INLINE itraverse #-}
 
-#if !MIN_VERSION_lens(5,0,0)
-instance Lens.FunctorWithIndex     (E Plucker) Plucker where imap      = WithIndex.imap
-instance Lens.FoldableWithIndex    (E Plucker) Plucker where ifoldMap  = WithIndex.ifoldMap
-instance Lens.TraversableWithIndex (E Plucker) Plucker where itraverse = WithIndex.itraverse
-#endif
 
 type instance Index (Plucker _) = E Plucker
 type instance IxValue (Plucker a) = a
@@ -552,7 +540,6 @@ coincides' p1 p2 = Foldable.all nearZero ((s *^ p2) - p1) && s > 0
 -- synonym, which is an alias for Maybe on recent versions of base and an alias
 -- for Data.Semigroup.Option on older versions of base. We don't want to use
 -- Option on recent versions of base, as it is deprecated.
-#if MIN_VERSION_base(4,11,0)
 type OptionCompat = Maybe
 
 optionCompat :: Maybe a -> OptionCompat a
@@ -560,15 +547,6 @@ optionCompat = id
 
 getOptionCompat :: OptionCompat a -> Maybe a
 getOptionCompat = id
-#else
-type OptionCompat = Option
-
-optionCompat :: Maybe a -> OptionCompat a
-optionCompat = Option
-
-getOptionCompat :: OptionCompat a -> Maybe a
-getOptionCompat = getOption
-#endif
 
 -- | The minimum squared distance of a line from the origin.
 quadranceToOrigin :: Fractional a => Plucker a -> a
@@ -713,6 +691,3 @@ instance Semigroup a => Semigroup (Plucker a) where
 
 instance Monoid a => Monoid (Plucker a) where
   mempty = pure mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = liftA2 mappend
-#endif

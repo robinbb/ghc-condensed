@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP, MagicHash #-}
-#if __GLASGOW_HASKELL__ >= 703
 {-# LANGUAGE Unsafe #-}
-#endif
 -- |
 -- Copyright   : (c) 2010 Simon Meier
 --
@@ -38,7 +36,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Base
 import GHC.Word (Word32(..),Word16(..),Word64(..))
 
-#if WORD_SIZE_IN_BITS < 64 && __GLASGOW_HASKELL__ >= 608
+#if WORD_SIZE_IN_BITS < 64
 import GHC.Word (uncheckedShiftRL64#)
 #endif
 #else
@@ -97,11 +95,7 @@ caseWordSize_32_64 :: a -- Value to use for 32-bit 'Word's
                    -> a -- Value to use for 64-bit 'Word's
                    -> a
 caseWordSize_32_64 f32 f64 =
-#if MIN_VERSION_base(4,7,0)
   case finiteBitSize (undefined :: Word) of
-#else
-  case bitSize (undefined :: Word) of
-#endif
     32 -> f32
     64 -> f64
     s  -> error $ "caseWordSize_32_64: unsupported Word bit-size " ++ show s

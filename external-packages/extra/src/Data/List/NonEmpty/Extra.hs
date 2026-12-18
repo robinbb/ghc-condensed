@@ -28,9 +28,6 @@ import           Data.Function
 import qualified Data.List.Extra as List
 import           Data.List.NonEmpty
 
-#if __GLASGOW_HASKELL__ <= 802
-import Data.Semigroup ((<>))
-#endif
 
 infixl 5 |>, |:
 
@@ -74,13 +71,6 @@ appendl (x :| xs) l = x :| (xs ++ l)
 appendr :: [a] -> NonEmpty a -> NonEmpty a
 appendr l nel = foldr cons nel l
 
-#if __GLASGOW_HASKELL__ <= 908
--- | Sort by comparing the results of a function applied to each element.
---   The sort is stable, and the function is evaluated only once for
---   each element.
-sortOn :: Ord b => (a -> b) -> NonEmpty a -> NonEmpty a
-sortOn f = fromList . List.sortOn f . toList
-#endif
 
 -- | Return the union of two non-empty lists. Duplicates, and elements of the
 --   first list, are removed from the the second list, but if the first list
@@ -90,22 +80,7 @@ sortOn f = fromList . List.sortOn f . toList
 union :: Eq a => NonEmpty a -> NonEmpty a -> NonEmpty a
 union = unionBy (==)
 
-#if __GLASGOW_HASKELL__ <= 914
--- | @nubOrd@ for 'NonEmpty'. Behaves the same as 'Data.List.Extra.nubOrd'.
---
--- > Data.List.NonEmpty.Extra.nubOrd (1 :| [2, 3, 3, 4, 1, 2]) == 1 :| [2, 3, 4]
--- > \xs -> Data.List.NonEmpty.Extra.nubOrd xs == Data.List.NonEmpty.Extra.nub xs
-nubOrd :: Ord a => NonEmpty a -> NonEmpty a
-nubOrd = nubOrdBy compare
-#endif
 
-#if __GLASGOW_HASKELL__ <= 914
--- | @nubOrdBy@ for 'NonEmpty'. Behaves the same as 'Data.List.Extra.nubOrdBy'.
---
--- > Data.List.NonEmpty.Extra.nubOrdBy (compare `on` Data.List.length) ("a" :| ["test","of","this"]) == "a" :| ["test","of"]
-nubOrdBy :: (a -> a -> Ordering) -> NonEmpty a -> NonEmpty a
-nubOrdBy cmp = fromList . List.nubOrdBy cmp . toList
-#endif
 
 -- | @nubOrdOn@ for 'NonEmpty'. Behaves the same as 'Data.List.Extra.nubOrdOn'.
 --
@@ -153,34 +128,3 @@ repeatedly :: (NonEmpty a -> (b, [a])) -> NonEmpty a -> NonEmpty b
 repeatedly f (a :| as) = b :| List.repeatedlyNE f as'
     where (b, as') = f (a :| as)
 
-#if __GLASGOW_HASKELL__ <= 910
--- | Use 'compareLength' @xs@ @n@ as a safer and faster alternative
--- to 'compare' ('length' @xs@) @n@. Similarly, it's better
--- to write @compareLength xs 10 == LT@ instead of @length xs < 10@.
---
--- While 'length' would force and traverse
--- the entire spine of @xs@ (which could even diverge if @xs@ is infinite),
--- 'compareLength' traverses at most @n@ elements to determine its result.
---
--- >>> compareLength ('a' :| []) 1
--- EQ
--- >>> compareLength ('a' :| ['b']) 3
--- LT
--- >>> compareLength (0 :| [1..]) 100
--- GT
--- >>> compareLength undefined 0
--- GT
--- >>> compareLength ('a' :| 'b' : undefined) 1
--- GT
---
--- @since 4.21.0.0
---
-compareLength :: NonEmpty a -> Int -> Ordering
-compareLength xs n
-  | n < 1 = GT
-  | otherwise = foldr
-    (\_ f m -> if m > 0 then f (m - 1) else GT)
-    (\m -> if m > 0 then LT else EQ)
-    xs
-    n
-#endif

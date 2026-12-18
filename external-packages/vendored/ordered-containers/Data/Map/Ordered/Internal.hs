@@ -9,12 +9,6 @@ import Data.Function (on)
 import Data.Hashable (Hashable(..))
 import Data.Map (Map)
 import Data.Map.Util
-#if MIN_VERSION_base(4,9,0)
-#endif
-#if !(MIN_VERSION_base(4,8,0))
-import Control.Applicative ((<$>))
-import Data.Traversable
-#endif
 import Prelude hiding (filter, lookup, null)
 import qualified Data.Map as M
 import qualified GHC.Exts as Exts
@@ -63,7 +57,6 @@ instance Ord k => Exts.IsList (OMap k v) where
         fromList = fromList
         toList = assocs
 
-#if MIN_VERSION_base(4,9,0)
 -- | Uses the value-lazy variant of 'unionWithL'.
 --
 -- @since 0.2
@@ -74,7 +67,6 @@ instance (Ord k, Semigroup v) => Semigroup (Bias L (OMap k v)) where
 -- @since 0.2
 instance (Ord k, Semigroup v) => Semigroup (Bias R (OMap k v)) where
         Bias o <> Bias o' = Bias (unionWithR (const (<>)) o o')
-#endif
 
 -- | Empty maps and map union. When combining two sets that share elements, the
 -- indices of the left argument are preferred, and the values are combined with
@@ -85,9 +77,6 @@ instance (Ord k, Semigroup v) => Semigroup (Bias R (OMap k v)) where
 -- @since 0.2
 instance (Ord k, Monoid v) => Monoid (Bias L (OMap k v)) where
         mempty = Bias empty
-#if !MIN_VERSION_base(4,11,0)
-        mappend (Bias o) (Bias o') = Bias (unionWithL (const mappend) o o')
-#endif
 
 -- | Empty maps and map union. When combining two sets that share elements, the
 -- indices of the right argument are preferred, and the values are combined
@@ -98,9 +87,6 @@ instance (Ord k, Monoid v) => Monoid (Bias L (OMap k v)) where
 -- @since 0.2
 instance (Ord k, Monoid v) => Monoid (Bias R (OMap k v)) where
         mempty = Bias empty
-#if !MIN_VERSION_base(4,11,0)
-        mappend (Bias o) (Bias o') = Bias (unionWithR (const mappend) o o')
-#endif
 
 -- | Values are traversed in insertion order, not key order.
 --

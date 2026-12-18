@@ -62,16 +62,9 @@ import System.IO.Unsafe (unsafePerformIO)
 import System.Posix.Internals (c_getpid, o_EXCL)
 import Text.Printf (printf)
 
-#if MIN_VERSION_filepath(1, 5, 0)
 import System.OsString.Encoding
 import qualified "os-string" System.OsString.Data.ByteString.Short.Word16 as BC
 import "os-string" System.OsString.Internal.Types (WindowsString(..), WindowsChar(..))
-#else
-import Data.Coerce (coerce)
-import System.OsPath.Encoding
-import "filepath" System.OsString.Internal.Types (WindowsString(..), WindowsChar(..))
-import qualified "filepath" System.OsPath.Data.ByteString.Short.Word16 as BC
-#endif
 
 import System.IO.Error (modifyIOError, ioeSetFileName)
 import GHC.IO.Encoding.UTF16 (mkUTF16le)
@@ -205,7 +198,6 @@ findTempName (prefix, suffix) loc tmp_dir mode _cloExec = go
 #endif
       withTString label $ \c_template ->
         withTString suffix $ \c_suffix ->
-#if MIN_VERSION_base(4, 15, 0)
           with nullPtr $ \c_ptr -> do
             res <- c_createUUIDTempFileErrNo c_tmp_dir c_template c_suffix c_ptr
             if not res
@@ -216,31 +208,13 @@ findTempName (prefix, suffix) loc tmp_dir mode _cloExec = go
                        free c_p
                        let flags = fromIntegral mode .&. o_EXCL
                        handleResultsWinIO filename (flags == o_EXCL)
-#else
-            -- NOTE: revisit this when new I/O manager in place and use a UUID
-            --       based one when we are no longer MAX_PATH bound.
-            allocaBytes (sizeOf (undefined :: CWchar) * 260) $ \c_str -> do
-            res <- c_getTempFileNameErrorNo c_tmp_dir c_template c_suffix 0
-                                            c_str
-            if not res
-               then do errno <- getErrno
-                       ioError (errnoToIOError loc errno Nothing (Just $ lenientDecode tmp_dir))
-               else do filename <- peekTString c_str
-                       let flags = fromIntegral mode .&. o_EXCL
-                       handleResultsWinIO filename (flags == o_EXCL)
-#endif
 
   handleResultsWinIO filename excl = do
     h <- (if excl then openExistingFile else openFile) filename ReadWriteMode
     return (filename, h)
 
-#if MIN_VERSION_base(4, 15, 0)
 foreign import ccall "__createUUIDTempFileErrNo" c_createUUIDTempFileErrNo
   :: CWString -> CWString -> CWString -> Ptr CWString -> IO Bool
-#else
-foreign import ccall "getTempFileNameErrorNo" c_getTempFileNameErrorNo
-  :: CWString -> CWString -> CWString -> CUInt -> Ptr CWchar -> IO Bool
-#endif
 
 
 
@@ -280,12 +254,6 @@ toHandle fp iomode h = (`onException` Win32.closeHandle h) $ do
     pure h'
 #endif
 
-#if !MIN_VERSION_filepath(1, 5, 0)
-
-any_ :: (WindowsChar -> Bool) -> WindowsString -> Bool
-any_ = coerce BC.any
-
-#endif
 
 ioeSetWsPath :: IOError -> WindowsPath -> IOError
 ioeSetWsPath err =

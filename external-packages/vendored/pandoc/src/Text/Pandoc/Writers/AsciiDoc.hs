@@ -50,11 +50,7 @@ import Control.Monad (foldM)
 import Control.Monad.State.Strict
     ( StateT, MonadState(get), gets, modify, evalStateT )
 import Data.Char (isPunctuation, isSpace)
-#if MIN_VERSION_base(4,19,0)
 import Data.List (delete, intercalate, intersperse, mapAccumL, uncons, sortOn, unsnoc)
-#else
-import Data.List (delete, intercalate, intersperse, mapAccumL, uncons, sortOn)
-#endif
 import Data.List.NonEmpty (NonEmpty((:|)), (<|))
 import qualified Data.List.NonEmpty as NonEmpty
 import Data.Maybe (fromMaybe, isJust, catMaybes)
@@ -77,10 +73,6 @@ import Text.Pandoc.URI
 import Text.Pandoc.Writers.Shared
 import Text.Pandoc.Walk (walk)
 
-#if !MIN_VERSION_base(4,19,0)
-unsnoc :: [a] -> Maybe ([a], a)
-unsnoc = foldr (\x -> Just . maybe ([], x) (\(~(a, b)) -> (x : a, b))) Nothing
-#endif
 
 data WriterState = WriterState { defListMarker       :: Text
                                , orderedListLevel    :: Int

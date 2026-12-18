@@ -11,9 +11,6 @@ import Data.Monoid (Monoid(mconcat))
 
 import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy as L
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid (mconcat)
-#endif
 import Data.Text (Text)
 import Network.HTTP.Types (hLocation, status301)
 import Network.Wai (Application, pathInfo, rawQueryString, responseLBS)

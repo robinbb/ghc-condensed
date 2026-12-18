@@ -55,23 +55,15 @@ module Data.Aeson.Encode.Pretty (
 ) where
 import Data.String (fromString)
 
-#if MIN_VERSION_aeson(2,0,0)
 
 import qualified Data.Aeson.Key as AK
 import qualified Data.Aeson.KeyMap as AKM
-#endif
 import Data.Aeson (Value(..), ToJSON(..))
 import qualified Data.Aeson.Text as Aeson
 import Data.ByteString.Lazy (ByteString)
 import Data.Function (on)
-#if !MIN_VERSION_aeson(2,0,0)
-import qualified Data.HashMap.Strict as H (toList)
-#endif
 import Data.List (intersperse, sortBy, elemIndex)
 import Data.Maybe (fromMaybe)
-#if !MIN_VERSION_base(4,13,0)
-import Data.Semigroup ((<>))
-#endif
 import qualified Data.Scientific as S (Scientific, FPFormat(..))
 import Data.Ord (comparing)
 import Data.Text (Text)
@@ -185,11 +177,7 @@ fromValue st@PState{..} val = go val
     go (Number x) = fromNumber st x
     go v          = Aeson.encodeToTextBuilder v
 
-#if MIN_VERSION_aeson(2,0,0)
     toList' = fmap (\(k, v) -> (AK.toText k, v)) . AKM.toList
-#else
-    toList' = H.toList
-#endif
 
 fromCompound :: PState
              -> (Builder, Builder)

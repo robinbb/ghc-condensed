@@ -2,8 +2,6 @@
 {-# LANGUAGE UndecidableInstances      #-}
 
 {-# LANGUAGE CPP #-}
-# if __GLASGOW_HASKELL__ <= 708
-#endif
 
 module GetC (tests) where
 

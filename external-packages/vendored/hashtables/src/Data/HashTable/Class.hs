@@ -46,10 +46,6 @@ module Data.HashTable.Class
   , toList
   ) where
 
-#if !MIN_VERSION_base(4,8,0)
-import           Control.Applicative
-import           Data.Word           (Word)
-#endif
 import           Control.Monad.ST
 import           Data.Hashable
 import           Prelude             hiding (mapM_)

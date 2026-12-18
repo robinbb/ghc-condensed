@@ -114,10 +114,8 @@ import GHC.IO.Encoding.Failure
   ( CodingFailureMode (TransliterateCodingFailure)
   , recoverEncode
   )
-#if defined(mingw32_HOST_OS) || MIN_VERSION_directory(1,2,3)
 import qualified System.Directory as Dir
 import qualified System.IO.Error as IOError
-#endif
 import qualified Data.Set as Set
 import Distribution.Simple.PackageDescription (readGenericPackageDescription)
 import Distribution.Types.GenericPackageDescription (GenericPackageDescription)
@@ -333,12 +331,10 @@ byteStringToFilePath bs
 tryCanonicalizePath :: FilePath -> IO FilePath
 tryCanonicalizePath path = do
   ret <- canonicalizePath path
-#if defined(mingw32_HOST_OS) || MIN_VERSION_directory(1,2,3)
   exists <- liftM2 (||) (doesFileExist ret) (Dir.doesDirectoryExist ret)
   unless exists $
     IOError.ioError $ IOError.mkIOError IOError.doesNotExistErrorType "canonicalizePath"
                         Nothing (Just ret)
-#endif
   return ret
 {- FOURMOLU_ENABLE -}
 

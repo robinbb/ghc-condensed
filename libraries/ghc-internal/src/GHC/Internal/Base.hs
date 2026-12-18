@@ -505,23 +505,6 @@ impossible to inline or specialize when used in this module. We no longer have
 that problem because we only import classes and not implementations.
 -}
 
-#if 0
--- for use when compiling GHC.Internal.Base itself doesn't work
-data  Bool  =  False | True
-data Ordering = LT | EQ | GT
-data Char = C# Char#
-type  String = [Char]
-data Int = I# Int#
-data  ()  =  ()
-data [] a = MkNil
-
-not True = False
-(&&) True True = True
-otherwise = True
-
-build = errorWithoutStackTrace "urk"
-foldr = errorWithoutStackTrace "urk"
-#endif
 
 -- | Uninhabited data type
 --

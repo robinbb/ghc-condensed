@@ -93,9 +93,6 @@ child2 = trap $
        nullFd <- openFd
          "/dev/null"
          ReadWrite
-#if !MIN_VERSION_unix(2,8,0)
-         Nothing
-#endif
          defaultFileFlags
        mapM_ (dupTo nullFd) [stdInput, stdOutput, stdError]
        closeFd nullFd

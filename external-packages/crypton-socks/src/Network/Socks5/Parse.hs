@@ -78,9 +78,7 @@ instance Monad Parser where
   m >>= k = Parser $ \buf err ok ->
     runParser m buf err (\buf' a -> runParser (k a) buf' err ok)
 
-#if MIN_VERSION_base(4,13,0)
 instance MonadFail Parser where
-#endif
   fail errorMsg = Parser $ \buf err _ -> err buf ("failed: " ++ errorMsg)
 
 instance MonadPlus Parser where

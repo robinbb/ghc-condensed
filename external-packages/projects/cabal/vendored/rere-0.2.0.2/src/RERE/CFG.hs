@@ -29,9 +29,6 @@ import qualified Data.Vec.Lazy as V
 import RERE.Type
 import RERE.Var
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Traversable (Traversable (..))
-#endif
 import Prelude (error)
 
 -- $setup
@@ -82,9 +79,6 @@ baseCase :: Ord a => Vec N.Nat1 Name -> CFG N.Nat1 a -> RE a
 baseCase (name ::: VNil) (cfg ::: VNil) =
     fix' name (fmap (either (\case FZ -> B
                                    _ -> error "baseCase: unexpected value") F) cfg)
-#if __GLASGOW_HASKELL__  <711
-baseCase _ _ = error "silly GHC"
-#endif
 
 consCase
     :: forall a n. Ord a

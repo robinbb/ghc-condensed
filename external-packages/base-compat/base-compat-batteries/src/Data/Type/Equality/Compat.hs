@@ -22,6 +22,3 @@ module Data.Type.Equality.Compat (
 
 import "base" Data.Type.Equality
 
-#if !MIN_VERSION_base(4,10,0)
-import "type-equality" Data.Type.Equality.Hetero
-#endif

@@ -76,11 +76,7 @@ import           Network.HTTP.Types           (Header)
 import           Network.HTTP.Types           (renderSimpleQuery, status200)
 import           Numeric
 import           System.Random
-#if MIN_VERSION_base(4,7,0)
 import Data.Data hiding (Proxy (..))
-#else
-import Data.Data
-#endif
 import Codec.Crypto.RSA (rsassa_pkcs1_v1_5_sign, hashSHA1, hashSHA256, hashSHA512)
 
 
@@ -678,10 +674,7 @@ toBS (RequestBodyBS s) = return s
 toBS (RequestBodyBuilder _ b) = return $ toByteString b
 toBS (RequestBodyStream _ givesPopper) = toBS' givesPopper
 toBS (RequestBodyStreamChunked givesPopper) = toBS' givesPopper
-#if MIN_VERSION_http_client(0, 4, 28)
 toBS (RequestBodyIO op) = liftIO op >>= toBS
-#else
-#endif
 
 toBS' :: MonadIO m => GivesPopper () -> m BS.ByteString
 toBS' gp = liftIO $ do

@@ -15,21 +15,13 @@ import Data.Int (Int)
 import Data.Monoid (Monoid(mempty))
 import Prelude (Num((+), (-)), fromIntegral, (^))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( (<$>) )
-import Data.Monoid( mempty )
-#endif
 
 import Control.Monad.ST( runST )
 import qualified Data.ByteString.Lazy as L
 import Data.Maybe( fromMaybe )
 import Data.Word( Word8 )
 
-#if MIN_VERSION_containers(0,5,0)
 import qualified Data.IntMap.Strict as I
-#else
-import qualified Data.IntMap as I
-#endif
 import qualified Data.Vector.Storable as V
 
 import Codec.Picture.BitWriter

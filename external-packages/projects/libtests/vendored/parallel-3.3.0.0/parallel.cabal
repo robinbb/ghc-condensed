@@ -64,6 +64,5 @@ library
 
     ghc-options: -Wall
 
-    if impl(ghc >= 6.11)
-        -- To improve parallel performance:
-        ghc-options: -feager-blackholing
+    -- To improve parallel performance:
+    ghc-options: -feager-blackholing

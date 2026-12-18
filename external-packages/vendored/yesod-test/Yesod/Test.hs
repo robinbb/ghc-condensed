@@ -257,11 +257,7 @@ import qualified Data.ByteString.Lazy.Char8 as BSL8
 import qualified Test.HUnit as HUnit
 import qualified Network.HTTP.Types as H
 
-#if MIN_VERSION_network(3, 0, 0)
 import qualified Network.Socket as Sock
-#else
-import qualified Network.Socket.Internal as Sock
-#endif
 
 import Data.CaseInsensitive (CI)
 import qualified Data.CaseInsensitive as CI

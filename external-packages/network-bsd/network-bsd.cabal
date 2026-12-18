@@ -78,7 +78,7 @@ library
   build-tools: hsc2hs >= 0.67 && < 0.69
   ghc-options: -Wall
 
-  if os(windows) && impl(ghc >= 7.10)
+  if os(windows)
     -- See https://github.com/haskell/network/pull/362
     cpp-options: -D_WIN32_WINNT=0x0600
 

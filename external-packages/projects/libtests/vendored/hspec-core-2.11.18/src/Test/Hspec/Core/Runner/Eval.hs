@@ -98,9 +98,6 @@ formatResult path loc (duration, result) = do
           Reason _ -> err
           ExpectedButGot _ _ _ -> err
           ColorizedReason r -> Reason (stripAnsi r)
-#if __GLASGOW_HASKELL__ < 900
-          Error _ _ -> err
-#endif
 
 data EvalItem = EvalItem {
   evalItemDescription :: String

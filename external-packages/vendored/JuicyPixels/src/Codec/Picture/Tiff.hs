@@ -56,10 +56,6 @@ import System.IO (FilePath, IO)
 import Prelude (Float, Integral(div, divMod), Num(negate, (*), (+), (-)),
                 error, fromIntegral, undefined, type (~))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( (<$>), (<*>), pure )
-import Data.Monoid( mempty )
-#endif
 import Data.Kind (Type)
 
 import Control.Arrow( first )

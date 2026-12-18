@@ -89,12 +89,9 @@ library
     , deepseq     >=1.4.8.1  && <1.6
     , text        >=2.0.2    && <2.2
 
-  if impl(ghc <9.8)
-    build-depends: ghc-prim
 
   -- GHC 10.1's base no longer re-exports the ghc-bignum modules.
-  if impl(ghc >=9.13)
-    build-depends: ghc-bignum
+  build-depends: ghc-bignum
 
   -- depend on os-string on newer GHCs only.
   -- os-string has tight lower bound on bytestring, which prevents
@@ -105,7 +102,7 @@ library
   -- therefore there is else-branch with stricter upper bound.
   build-depends:    filepath >=1.4.200.1 && <1.6
 
-  if (flag(random-initial-seed) && impl(ghc))
+  if (flag(random-initial-seed))
     cpp-options: -DHASHABLE_RANDOM_SEED=1
 
     if os(windows)
@@ -131,10 +128,9 @@ library
     -- https://github.com/haskell/cabal/issues/9801
     ghc-options: -optc=-march=native -optc-mtune=native
 
-  if impl(ghc >=9.0)
-    -- these flags may abort compilation with GHC-8.10
-    -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
-    ghc-options: -Winferred-safe-imports -Wmissing-safe-haskell-mode
+  -- these flags may abort compilation with GHC-8.10
+  -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
+  ghc-options: -Winferred-safe-imports -Wmissing-safe-haskell-mode
 
 source-repository head
   type:     git

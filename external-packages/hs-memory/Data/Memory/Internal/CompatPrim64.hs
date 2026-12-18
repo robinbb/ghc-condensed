@@ -55,97 +55,11 @@ module Data.Memory.Internal.CompatPrim64
 
 import GHC.Prim hiding (Word64#, Int64#)
 
-#if __GLASGOW_HASKELL__ >= 708
 type OutBool = Int#
-#else
-type OutBool = Bool
-#endif
 
 type Word64# = Word#
 type Int64# = Int#
 
-#if __GLASGOW_HASKELL__ < 904
-eqWord64# :: Word64# -> Word64# -> OutBool
-eqWord64# = eqWord#
-
-neWord64# :: Word64# -> Word64# -> OutBool
-neWord64# = neWord#
-
-ltWord64# :: Word64# -> Word64# -> OutBool
-ltWord64# = ltWord#
-
-leWord64# :: Word64# -> Word64# -> OutBool
-leWord64# = leWord#
-
-gtWord64# :: Word64# -> Word64# -> OutBool
-gtWord64# = gtWord#
-
-geWord64# :: Word64# -> Word64# -> OutBool
-geWord64# = geWord#
-
-eqInt64# :: Int64# -> Int64# -> OutBool
-eqInt64# = (==#)
-
-neInt64# :: Int64# -> Int64# -> OutBool
-neInt64# = (/=#)
-
-ltInt64# :: Int64# -> Int64# -> OutBool
-ltInt64# = (<#)
-
-leInt64# :: Int64# -> Int64# -> OutBool
-leInt64# = (<=#)
-
-gtInt64# :: Int64# -> Int64# -> OutBool
-gtInt64# = (>#)
-
-geInt64# :: Int64# -> Int64# -> OutBool
-geInt64# = (<=#)
-
-quotInt64# :: Int64# -> Int64# -> Int64#
-quotInt64# = quotInt#
-
-remInt64# :: Int64# -> Int64# -> Int64#
-remInt64# = remInt#
-
-and64# :: Word64# -> Word64# -> Word64#
-and64# = and#
-
-or64# :: Word64# -> Word64# -> Word64#
-or64# = or#
-
-xor64# :: Word64# -> Word64# -> Word64#
-xor64# = xor#
-
-not64# :: Word64# -> Word64#
-not64# = not#
-
-uncheckedShiftL64# :: Word64# -> Int# -> Word64#
-uncheckedShiftL64# = uncheckedShiftL#
-
-uncheckedShiftRL64#  :: Word64# -> Int# -> Word64#
-uncheckedShiftRL64# = uncheckedShiftL#
-
-int64ToWord64# :: Int64# -> Word64#
-int64ToWord64# = int2Word#
-
-word64ToInt64# :: Word64# -> Int64#
-word64ToInt64# = word2Int#
-
-intToInt64# :: Int# -> Int64#
-intToInt64# w = w
-
-int64ToInt# :: Int64# -> Int#
-int64ToInt# w = w
-
-wordToWord64# :: Word# -> Word64#
-wordToWord64# w = w
-
-word64ToWord# :: Word64# -> Word#
-word64ToWord# w = w
-
-timesWord64# :: Word64# -> Word64# -> Word64#
-timesWord64# = timesWord#
-#endif
 
 w64# :: Word# -> Word# -> Word# -> Word64#
 w64# w _ _ = w

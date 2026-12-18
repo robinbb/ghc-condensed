@@ -24,9 +24,6 @@ import           Foreign.Ptr
 import           GHC.Exts                       (ByteArray#)
 import           System.IO.Unsafe               (unsafeDupablePerformIO)
 
-#if !MIN_VERSION_bytestring(0, 11, 1)
-import qualified Data.ByteString.Short.Internal as BSS
-#endif
 
 class CRC32C a where
   -- | Compute CRC32C checksum

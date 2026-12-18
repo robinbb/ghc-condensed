@@ -45,11 +45,6 @@ import GHC.IORef (atomicModifyIORef'_)
 import GHC.IO.Encoding (getLocaleEncoding)
 import Foreign.C (getErrno, eEXIST, errnoToIOError)
 
-#if !MIN_VERSION_filepath(1, 5, 0)
-import Data.Coerce (coerce)
-import "filepath" System.OsString.Internal.Types (PosixString(..), PosixChar(..))
-import qualified "filepath" System.OsPath.Data.ByteString.Short as BC
-#endif
 import System.CPUTime (cpuTimePrecision, getCPUTime)
 import Text.Printf (printf)
 
@@ -144,10 +139,4 @@ lenientDecode ps = let utf8' = PS.decodeWith utf8 ps
                         (_, Right s) -> s
                         (Left _, Left _) -> error "lenientDecode: failed to decode"
 
-#if !MIN_VERSION_filepath(1, 5, 0)
-
-any_ :: (PosixChar -> Bool) -> PosixString -> Bool
-any_ = coerce BC.any
-
-#endif
 

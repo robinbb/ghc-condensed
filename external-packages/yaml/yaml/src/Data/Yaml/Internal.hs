@@ -45,33 +45,17 @@ import Text.Show (Show(show))
 import System.IO (FilePath, IO)
 import Prelude (Num(fromInteger, (-)), fromIntegral)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>), Applicative(..))
-#endif
 import Control.Applicative ((<|>))
 import Control.Exception
 import Control.Monad (when, unless)
 import Control.Monad.Trans.Resource (ResourceT, runResourceT)
 import Control.Monad.State.Strict
 import Control.Monad.Reader
-#if MIN_VERSION_aeson(2,1,2)
 import Data.Aeson hiding (AesonException)
-#else
-import Data.Aeson
-#endif
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.Key as K
 import qualified Data.Aeson.KeyMap as M
 import Data.Aeson.KeyMap (KeyMap)
-#else
-import qualified Data.HashMap.Strict as M
-#endif
-#if MIN_VERSION_aeson(2,2,0)
 import Data.Aeson.Types hiding (AesonException, parse)
-#else
-import Data.Aeson.Types hiding (parse)
-import Data.Aeson.Internal (JSONPath, JSONPathElement(..), formatError)
-#endif
 import qualified Data.Attoparsec.Text as Atto
 import Data.Bits (shiftL, (.|.))
 import Data.ByteString (ByteString)
@@ -98,22 +82,11 @@ import Data.Void (Void)
 import qualified Text.Libyaml as Y
 import Text.Libyaml hiding (encode, decode, encodeFile, decodeFile)
 
-#if MIN_VERSION_aeson(2,0,0)
 fromText :: T.Text -> K.Key
 fromText = K.fromText
 
 toText :: K.Key -> T.Text
 toText = K.toText
-#else
-fromText :: T.Text -> T.Text
-fromText = id
-
-toText :: Key -> T.Text
-toText = id
-
-type KeyMap a = M.HashMap Text a
-type Key = Text
-#endif
 
 data ParseException = NonScalarKey
                     | UnknownAlias { _anchorName :: Y.AnchorName }
@@ -131,9 +104,7 @@ data ParseException = NonScalarKey
     deriving (Show)
 
 instance Exception ParseException where
-#if MIN_VERSION_base(4, 8, 0)
   displayException = prettyPrintParseException
-#endif
 
 -- | Alternative to 'show' to display a 'ParseException' on the screen.
 --   Instead of displaying the data constructors applied to their arguments,

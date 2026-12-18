@@ -46,9 +46,6 @@ import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
                 Num(abs, fromInteger, negate, signum, (*), (+), (-)), seq,
                 undefined)
 
-#if !MIN_VERSION_base(4,18,0)
-import Control.Applicative
-#endif
 import Control.DeepSeq (NFData(rnf))
 import Control.Monad (liftM)
 import Control.Monad.Fix
@@ -66,9 +63,6 @@ import Data.Functor.Rep
 import qualified Data.Functor.WithIndex as WithIndex
 import Data.Hashable
 import Data.Hashable.Lifted
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 import Data.Semigroup.Foldable
 import Data.Serialize as Cereal -- cereal
 import qualified Data.Traversable.WithIndex as WithIndex
@@ -116,10 +110,8 @@ instance Functor V3 where
 instance Foldable V3 where
   foldMap f (V3 a b c) = f a `mappend` f b `mappend` f c
   {-# INLINE foldMap #-}
-#if MIN_VERSION_base(4,13,0)
   foldMap' f (V3 a b c) = (f a `mappend` f b) `mappend` f c
   {-# INLINE foldMap' #-}
-#endif
   null _ = False
   length _ = 3
 
@@ -179,10 +171,6 @@ instance Bind V3 where
   {-# INLINE (>>-) #-}
 
 instance Monad V3 where
-#if !(MIN_VERSION_base(4,11,0))
-  return a = V3 a a a
-  {-# INLINE return #-}
-#endif
   V3 a b c >>= f = V3 a' b' c' where
     V3 a' _ _ = f a
     V3 _ b' _ = f b
@@ -394,11 +382,6 @@ instance WithIndex.TraversableWithIndex (E V3) V3 where
   itraverse f (V3 a b c) = V3 <$> f ex a <*> f ey b <*> f ez c
   {-# INLINE itraverse #-}
 
-#if !MIN_VERSION_lens(5,0,0)
-instance Lens.FunctorWithIndex     (E V3) V3 where imap      = WithIndex.imap
-instance Lens.FoldableWithIndex    (E V3) V3 where ifoldMap  = WithIndex.ifoldMap
-instance Lens.TraversableWithIndex (E V3) V3 where itraverse = WithIndex.itraverse
-#endif
 
 type instance Index (V3 _) = E V3
 type instance IxValue (V3 a) = a
@@ -520,7 +503,4 @@ instance Semigroup a => Semigroup (V3 a) where
 
 instance Monoid a => Monoid (V3 a) where
   mempty = pure mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = liftA2 mappend
-#endif
 

@@ -24,9 +24,6 @@ import Control.Exception (assert)
 import Data.Char         (isDigit, toLower, toUpper)
 import Data.List         (findIndex)
 import Data.Maybe        (fromMaybe, isJust)
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid       (mappend)
-#endif
 import System.FilePath   (isPathSeparator, isExtSeparator)
 
 import System.FilePath.Glob.Base  ( Pattern(..), Token(..)

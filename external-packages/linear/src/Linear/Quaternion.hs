@@ -52,9 +52,6 @@ import Data.Functor.Rep
 import qualified Data.Functor.WithIndex as WithIndex
 import Data.Hashable
 import Data.Hashable.Lifted
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 import Data.Serialize as Cereal
 import GHC.Arr (Ix(..))
 import qualified Data.Foldable as F
@@ -187,11 +184,6 @@ instance WithIndex.TraversableWithIndex (E Quaternion) Quaternion where
   itraverse f (Quaternion a (V3 b c d)) = Quaternion <$> f ee a <*> (V3 <$> f ei b <*> f ej c <*> f ek d)
   {-# INLINE itraverse #-}
 
-#if !MIN_VERSION_lens(5,0,0)
-instance Lens.FunctorWithIndex     (E Quaternion) Quaternion where imap      = WithIndex.imap
-instance Lens.FoldableWithIndex    (E Quaternion) Quaternion where ifoldMap  = WithIndex.ifoldMap
-instance Lens.TraversableWithIndex (E Quaternion) Quaternion where itraverse = WithIndex.itraverse
-#endif
 
 type instance Index (Quaternion _) = E Quaternion
 type instance IxValue (Quaternion a) = a
@@ -676,9 +668,6 @@ instance Semigroup a => Semigroup (Quaternion a) where
 
 instance Monoid a => Monoid (Quaternion a) where
   mempty = pure mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = liftA2 mappend
-#endif
 
 instance R1 Quaternion where
   _x f (Quaternion w (V3 x y z)) = f x <&> \x' -> Quaternion w (V3 x' y z)

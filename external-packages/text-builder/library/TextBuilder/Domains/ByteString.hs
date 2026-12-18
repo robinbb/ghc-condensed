@@ -8,9 +8,6 @@ import qualified Data.Text.Array as TextArray
 import TextBuilder.Prelude
 import TextBuilderCore
 
-#if !MIN_VERSION_text(2,0,0)
-import qualified Data.Text.Encoding as TextEncoding
-#endif
 
 -- | UTF-8 bytestring. You can use it for converting ASCII values as well.
 --
@@ -24,7 +21,6 @@ import qualified Data.Text.Encoding as TextEncoding
 -- True
 {-# INLINEABLE unsafeUtf8ByteString #-}
 unsafeUtf8ByteString :: ByteString -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 unsafeUtf8ByteString byteString =
   TextBuilder
     (ByteString.length byteString)
@@ -35,8 +31,3 @@ unsafeUtf8ByteString byteString =
               next (succ index')
          in ByteString.foldr step return byteString
     )
-#else
--- Using a suboptimal solution here since the older version of \"text\" is becoming less important with time.
-unsafeUtf8ByteString =
-  text . TextEncoding.decodeUtf8
-#endif

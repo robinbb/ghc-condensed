@@ -21,9 +21,7 @@ import           Test.Hspec.Core.Compat
 import           Data.Char
 import           GHC.IO.Exception
 
-#if MIN_VERSION_base(4,21,0)
 import           Control.Exception.Context
-#endif
 
 #ifdef mingw32_HOST_OS
 import           System.FilePath
@@ -37,18 +35,12 @@ data Location = Location {
 } deriving (Eq, Show, Read)
 
 extractLocation :: SomeException -> Maybe Location
-#ifdef __MHS__
-extractLocation _ = Nothing
-#else
 extractLocation e =
       locationFromErrorCall e
   <|> locationFromPatternMatchFail e
   <|> locationFromRecConError e
   <|> locationFromIOException e
   <|> locationFromNoMethodError e
-#if !MIN_VERSION_base(4,21,0)
-  <|> locationFromAssertionFailed e
-#else
   <|> locationFromSomeException e
 
 locationFromSomeException :: SomeException -> Maybe Location
@@ -56,7 +48,6 @@ locationFromSomeException = someExceptionContext >>> locationFromExceptionContex
 
 locationFromExceptionContext :: ExceptionContext -> Maybe Location
 locationFromExceptionContext = displayExceptionContext >>> parseBacktraces
-#endif
 
 _ignoreUnusedWarning = (parseBacktraces, locationFromAssertionFailed)
 
@@ -82,13 +73,7 @@ parseAssertionFailed loc = parseCallStack (lines loc) <|> parseSourceSpan loc
 
 locationFromErrorCall :: SomeException -> Maybe Location
 locationFromErrorCall e = case fromException e of
-#if MIN_VERSION_base(4,21,0)
   Just (ErrorCall _) -> Nothing
-#else
-  Just (ErrorCallWithLocation err loc) ->
-    parseCallStack (lines loc) <|>
-    fromPatternMatchFailureInDoExpression err
-#endif
   Nothing -> Nothing
 
 locationFromPatternMatchFail :: SomeException -> Maybe Location
@@ -109,11 +94,7 @@ locationFromIOException e = case fromException e of
 
 fromPatternMatchFailureInDoExpression :: String -> Maybe Location
 fromPatternMatchFailureInDoExpression input =
-#if MIN_VERSION_base(4,16,0)
   stripPrefix "Pattern match failure in 'do' block at " input >>= parseSourceSpan
-#else
-  stripPrefix "Pattern match failure in do expression at " input >>= parseSourceSpan
-#endif
 
 parseCallStack :: [String] -> Maybe Location
 parseCallStack input = case reverse input of
@@ -157,5 +138,4 @@ workaroundForIssue19236 =
   joinPath . splitDirectories
 #else
   id
-#endif
 #endif

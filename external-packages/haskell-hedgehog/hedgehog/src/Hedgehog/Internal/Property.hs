@@ -216,14 +216,7 @@ newtype PropertyT m a =
 deriving instance MonadResource m => MonadResource (PropertyT m)
 
 -- NOTE: Move this to the deriving list above when we drop 8.0
-#if __GLASGOW_HASKELL__ >= 802
 deriving instance MonadBaseControl b m => MonadBaseControl b (PropertyT m)
-#else
-instance MonadBaseControl b m => MonadBaseControl b (PropertyT m) where
-  type StM (PropertyT m) a = StM (TestT (GenT m)) a
-  liftBaseWith f = PropertyT $ liftBaseWith $ \rib -> f (rib . unPropertyT)
-  restoreM = PropertyT . restoreM
-#endif
 
 -- | A test monad allows the assertion of expectations.
 --

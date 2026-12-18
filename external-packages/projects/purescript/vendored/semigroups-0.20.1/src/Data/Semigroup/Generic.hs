@@ -31,9 +31,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import Prelude (error, seq)
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 import GHC.Generics
 
 -- | Generically generate a 'Semigroup' ('<>') operation for any type
@@ -113,6 +110,3 @@ instance (Generic a, GSemigroup (Rep a)) => Semigroup (GenericSemigroupMonoid a)
     GenericSemigroupMonoid (gmappend x y)
 instance (Generic a, GMonoid (Rep a)) => Monoid (GenericSemigroupMonoid a) where
   mempty = GenericSemigroupMonoid gmempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-#endif

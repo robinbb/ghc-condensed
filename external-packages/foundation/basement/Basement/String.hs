@@ -129,9 +129,7 @@ import           GHC.Prim
 import           GHC.ST
 import           GHC.Types
 import           GHC.Word
-#if MIN_VERSION_base(4,9,0)
 import           GHC.Char
-#endif
 
  -- temporary
 import qualified Data.List
@@ -488,11 +486,7 @@ breakEnd predicate s@(String arr)
          in if k'' == end then end else UTF8.nextSkip ptr k''
 {-# INLINE [2] breakEnd #-}
 
-#if MIN_VERSION_base(4,9,0)
 {-# RULES "break (== 'c')" [3] forall c . break (eqChar c) = breakElem c #-}
-#else
-{-# RULES "break (== 'c')" [3] forall c . break (== c) = breakElem c #-}
-#endif
 
 -- | Break a string into 2 strings at the first occurence of the character
 breakElem :: Char -> String -> (String, String)

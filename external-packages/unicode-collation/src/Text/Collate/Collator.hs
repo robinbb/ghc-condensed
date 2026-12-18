@@ -50,10 +50,6 @@ import Data.Char (ord)
 import Data.List (intercalate)
 import Text.Printf (printf)
 import Language.Haskell.TH.Quote (QuasiQuoter(..))
-#if MIN_VERSION_base(4,11,0)
-#else
-import Data.Semigroup (Semigroup(..))
-#endif
 
 -- | 'VariableWeighting' affects how punctuation is treated.
 -- See <http://www.unicode.org/reports/tr10/#Variable_Weighting>.

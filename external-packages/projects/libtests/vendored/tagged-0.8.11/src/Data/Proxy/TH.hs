@@ -4,11 +4,7 @@
 #define MIN_VERSION_template_haskell(x,y,z) 1
 #endif
 -- template-haskell is only safe since GHC-8.2
-#if __GLASGOW_HASKELL__ >= 802
 {-# LANGUAGE Safe #-}
-#else
-{-# LANGUAGE Trustworthy #-}
-#endif
 module Data.Proxy.TH
   ( pr
   , pr1

@@ -4,11 +4,7 @@
 
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 709
 {-# LANGUAGE Safe #-}
-#elif __GLASGOW_HASKELL__ >= 701
-{-# LANGUAGE Trustworthy #-}
-#endif
 
 -- #hide
 module Control.Sequential.STM (
@@ -16,14 +12,7 @@ module Control.Sequential.STM (
         TVar, newTVar, newTVarIO, readTVar, readTVarIO, writeTVar
     ) where
 
-#if __GLASGOW_HASKELL__ < 705
-import Prelude hiding (catch)
-#else
 import Prelude
-#endif
-#if __GLASGOW_HASKELL__ < 709
-import Control.Applicative (Applicative(pure, (<*>)))
-#endif
 import Control.Exception
 import Data.IORef
 

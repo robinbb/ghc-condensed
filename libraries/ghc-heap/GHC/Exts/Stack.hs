@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-#if MIN_TOOL_VERSION_ghc(9,13,0)
 {-# LANGUAGE RecordWildCards #-}
 
 module GHC.Exts.Stack
@@ -33,6 +32,3 @@ stackFrameSize (UnderflowFrame {}) = sizeStgClosure + 1
 stackFrameSize (AnnFrame {}) = sizeStgAnnFrame
 stackFrameSize _ = error "Unexpected stack frame type"
 
-#else
-module GHC.Exts.Stack where
-#endif

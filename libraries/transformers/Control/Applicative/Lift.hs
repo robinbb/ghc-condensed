@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE DeriveGeneric #-}
-#endif
-#if __GLASGOW_HASKELL__ >= 710 && __GLASGOW_HASKELL__ < 802
-#endif
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Applicative.Lift
@@ -43,30 +39,17 @@ import Data.Monoid (Monoid(mappend))
 import Text.Read (Read(readsPrec))
 import Text.Show (Show(showsPrec))
 
-#if MIN_VERSION_base(4,18,0)
 import Data.Foldable1 (Foldable1(foldMap1))
-#endif
 import Data.Functor.Classes
 
 import Control.Applicative
 import Data.Functor.Constant
-#if !(MIN_VERSION_base(4,8,0)) || defined(__MHS__)
-import Data.Foldable (Foldable(foldMap))
-import Data.Monoid (Monoid(..))
-import Data.Traversable (Traversable(traverse))
-#endif
-#if __GLASGOW_HASKELL__ >= 704
 import GHC.Generics
-#endif
 
 -- | Applicative functor formed by adding pure computations to a given
 -- applicative functor.
 data Lift f a = Pure a | Other (f a)
-#if __GLASGOW_HASKELL__ >= 710
     deriving (Generic, Generic1)
-#elif __GLASGOW_HASKELL__ >= 704
-    deriving (Generic)
-#endif
 
 instance (Eq1 f) => Eq1 (Lift f) where
     liftEq eq (Pure x1) (Pure x2) = eq x1 x2
@@ -129,12 +112,10 @@ instance (Alternative f) => Alternative (Lift f) where
     Other x <|> Other y = Other (x <|> y)
     {-# INLINE (<|>) #-}
 
-#if MIN_VERSION_base(4,18,0)
 instance (Foldable1 f) => Foldable1 (Lift f) where
     foldMap1 f (Pure x)  = f x
     foldMap1 f (Other y) = foldMap1 f y
     {-# INLINE foldMap1 #-}
-#endif
 
 -- | Projection to the other functor.
 unLift :: (Applicative f) => Lift f a -> f a

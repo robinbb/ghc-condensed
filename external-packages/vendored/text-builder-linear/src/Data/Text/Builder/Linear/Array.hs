@@ -27,20 +27,11 @@ import Prelude (Num((*), (+), (-)))
 import Data.Text.Array qualified as A
 import GHC.ST (ST (..))
 
-#if MIN_VERSION_base(4,20,0)
 import GHC.Exts (Int (..), isByteArrayPinned#, isTrue#, setByteArray#, sizeofByteArray#, unsafeThawByteArray#)
-#else
-import GHC.Exts (Int (..), isByteArrayPinned#, isTrue#, setByteArray#, sizeofByteArray#, unsafeCoerce#)
-#endif
 
 unsafeThaw ∷ A.Array → ST s (A.MArray s)
-#if MIN_VERSION_base(4,20,0)
 unsafeThaw (A.ByteArray a) = ST $ \s# → case unsafeThawByteArray# a s# of
   (# s'#, ma #) -> (# s'#, A.MutableByteArray ma #)
-#else
-unsafeThaw (A.ByteArray a) = ST $ \s# →
-  (# s#, A.MutableByteArray (unsafeCoerce# a) #)
-#endif
 
 sizeofByteArray ∷ A.Array → Int
 sizeofByteArray (A.ByteArray a) = I# (sizeofByteArray# a)

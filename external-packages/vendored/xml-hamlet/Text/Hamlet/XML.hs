@@ -21,11 +21,7 @@ import Text.Read (read)
 import System.IO (FilePath)
 import Prelude (error)
 
-#if MIN_VERSION_template_haskell(2,9,0)
 import Language.Haskell.TH.Syntax hiding (Module)
-#else
-import Language.Haskell.TH.Syntax
-#endif
 import Language.Haskell.TH.Quote
 import Data.Char (isDigit)
 import qualified Data.Text.Lazy as TL
@@ -43,11 +39,7 @@ import Control.Arrow (first, (***))
 import Data.List (intercalate)
 
 conP :: Name -> [Pat] -> Pat
-#if MIN_VERSION_template_haskell(2,18,0)
 conP name = ConP name []
-#else
-conP = ConP
-#endif
 
 -- | Convert some value to a list of attribute pairs.
 class ToAttributes a where
@@ -141,13 +133,8 @@ recordToFieldNames conStr = do
   -- use 'lookupValueName' instead of just using 'mkName' so we reify the
   -- data constructor and not the type constructor if their names match.
   Just conName                <- lookupValueName $ conToStr conStr
-#if MIN_VERSION_template_haskell(2,11,0)
   DataConI _ _ typeName         <- reify conName
   TyConI (DataD _ _ _ _ cons _) <- reify typeName
-#else
-  DataConI _ _ typeName _     <- reify conName
-  TyConI (DataD _ _ _ cons _) <- reify typeName
-#endif
   [fields] <- return [fields | RecC name fields <- cons, name == conName]
   return [fieldName | (fieldName, _, _) <- fields]
 

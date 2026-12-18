@@ -114,11 +114,6 @@ import Control.Applicative (Applicative(pure))
 import Data.String (String)
 import Text.Show (Show(show))
 
-#if __GLASGOW_HASKELL__ < 710
--- We don't need this import for GHC 7.10 as it exports all required functions
--- from Prelude
-import Control.Applicative
-#endif
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Text.Lazy (Text)

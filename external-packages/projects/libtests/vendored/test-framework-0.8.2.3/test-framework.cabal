@@ -81,8 +81,7 @@ Library
         Ghc-Options:            -Wno-deprecations
                                    -- This package is legacy and won't address deprecation warnings.
 
-        if impl(ghc)
-                Cpp-Options:    -DCOMPILER_GHC
+        Cpp-Options:    -DCOMPILER_GHC
 
 
 Source-Repository head

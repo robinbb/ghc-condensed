@@ -11,9 +11,6 @@ where
 
 import Data.Ord (Ord(max, min))
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid ((<>))
-#endif
 import Graphics.Vty
 
 -- Re-export clOffset for backwards compatibility.

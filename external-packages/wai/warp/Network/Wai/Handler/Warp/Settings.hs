@@ -484,15 +484,10 @@ exceptionResponseForDebug e =
 defaultFork :: ((forall a. IO a -> IO a) -> IO ()) -> IO ()
 defaultFork io =
     IO $ \s0 ->
-#if __GLASGOW_HASKELL__ >= 904
         case io unsafeUnmask of
             IO io' ->
                 case fork# io' s0 of
                     (# s1, _tid #) -> (# s1, () #)
-#else
-        case fork# (io unsafeUnmask) s0 of
-            (# s1, _tid #) -> (# s1, () #)
-#endif
 
 -- | Standard "accept" call for a listening socket.
 --

@@ -1,6 +1,3 @@
-#if __GLASGOW_HASKELL__ < 802
-{-# OPTIONS_GHC -Wno-redundant-constraints #-}
-#endif
 module System.Console.Haskeline.Vi (emptyViState, viKeyCommands) where
 
 import Prelude (fromInteger)

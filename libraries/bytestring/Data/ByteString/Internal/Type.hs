@@ -357,24 +357,13 @@ byteStringDataType = mkNoRepType "Data.ByteString.ByteString"
 
 -- | @since 0.11.2.0
 instance TH.Lift ByteString where
-#if MIN_VERSION_template_haskell(2,16,0)
 -- template-haskell-2.16 first ships with ghc-8.10
   lift (BS ptr len) = [| unsafePackLenLiteral |]
     `TH.appE` TH.litE (TH.integerL (fromIntegral len))
     `TH.appE` TH.litE (TH.BytesPrimL $ TH.Bytes ptr 0 (fromIntegral len))
-#else
-  lift bs@(BS _ len) = [| unsafePackLenLiteral |]
-    `TH.appE` TH.litE (TH.integerL (fromIntegral len))
-    `TH.appE` TH.litE (TH.StringPrimL $ unpackBytes bs)
-#endif
 
-#if MIN_VERSION_template_haskell(2,17,0)
 -- template-haskell-2.17 first ships with ghc-9.0
   liftTyped = TH.unsafeCodeCoerce . TH.lift
-#elif MIN_VERSION_template_haskell(2,16,0)
--- template-haskell-2.16 first ships with ghc-8.10
-  liftTyped = TH.unsafeTExpCoerce . TH.lift
-#endif
 
 ------------------------------------------------------------------------
 -- Internal indexing

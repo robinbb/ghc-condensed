@@ -14,9 +14,6 @@ import qualified Data.Text.Encoding as T
 import qualified Network.HTTP.Types as HTTP
 import qualified Network.HTTP.Conduit as HTTP
 import qualified Text.XML as XML
-#if !MIN_VERSION_time(1,5,0)
-import           System.Locale
-#endif
 import           Prelude
 
 data RestoreObject

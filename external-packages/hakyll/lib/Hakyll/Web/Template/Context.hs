@@ -55,9 +55,6 @@ module Hakyll.Web.Template.Context
 --------------------------------------------------------------------------------
 import           Control.Applicative                  (Alternative (..))
 import           Control.Monad                        (msum)
-#if !MIN_VERSION_base(4,13,0)
-import           Control.Monad.Fail                   (MonadFail)
-#endif
 import           Data.Functor.Contravariant           (Contravariant (..))
 import           Data.Functor.Contravariant.Divisible (Divisible (..), Decidable (..))
 import           Data.List                            (intercalate, tails)

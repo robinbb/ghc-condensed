@@ -20,20 +20,12 @@ import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
 import Prelude (fromIntegral)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( (<$>), (<*>), pure )
-import Data.Monoid( Monoid, mempty )
-import Data.Foldable( foldMap )
-#endif
 
 import Data.Maybe( fromMaybe )
 import Data.Binary( Binary( get, put ), encode )
 import Data.Binary.Get( getLazyByteStringNul, getWord8 )
 import Data.Binary.Put( putLazyByteString, putWord8 )
 import qualified Data.ByteString.Lazy.Char8 as L
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid( (<>) )
-#endif
 
 import qualified Codec.Compression.Zlib as Z
 
@@ -44,15 +36,8 @@ import Codec.Picture.Metadata ( Metadatas
                               , Elem( (:=>) ) )
 import Codec.Picture.Png.Internal.Type
 
-#if !MIN_VERSION_base(4,7,0)
-eitherFoldMap :: Monoid m => (a -> m) -> Either e a -> m
-eitherFoldMap f v = case v of
-  Left _ -> mempty
-  Right a -> f a
-#else
 eitherFoldMap :: Monoid m => (a -> m) -> Either e a -> m
 eitherFoldMap = foldMap
-#endif
 
 getGamma :: [L.ByteString] -> Metadatas
 getGamma [] = mempty

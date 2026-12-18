@@ -45,10 +45,6 @@ module Codec.Picture.Metadata( -- * Types
 
 import Prelude hiding (Foldable(..))
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid( Monoid, mempty, mappend )
-import Data.Word( Word )
-#endif
 
 
 import Control.DeepSeq( NFData( .. ) )
@@ -57,13 +53,8 @@ import qualified Data.Foldable as F
 
 import Codec.Picture.Metadata.Exif
 
-#if MIN_VERSION_base(4,7,0)
 import Data.Typeable( (:~:)( Refl ) )
 type Equiv = (:~:)
-#else
-data Equiv a b where
-    Refl :: Equiv a a
-#endif
 
 -- | Type describing the original file format of the file.
 data SourceFormat
@@ -212,12 +203,8 @@ newtype Metadatas = Metadatas
 
 instance Monoid Metadatas where
   mempty = empty
-#if !MIN_VERSION_base(4,11,0)
-  mappend = union
-#else
 instance Semigroup Metadatas where
   (<>) = union
-#endif
 
 -- | Right based union
 union :: Metadatas -> Metadatas -> Metadatas

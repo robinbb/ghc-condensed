@@ -17,7 +17,7 @@ import Prelude (ioError, undefined)
 
 #include "HsTimeConfig.h"
 
-#if !defined(mingw32_HOST_OS) && HAVE_CLOCK_GETTIME && !defined(__MHS__)
+#if !defined(mingw32_HOST_OS) && HAVE_CLOCK_GETTIME
 
 import Foreign
 import Foreign.C

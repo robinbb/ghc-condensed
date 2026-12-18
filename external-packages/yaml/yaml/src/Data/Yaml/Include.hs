@@ -16,10 +16,6 @@ import Data.Functor (Functor(fmap), (<$>))
 import Control.Monad (Monad(return, (>>=)))
 import System.IO (IO)
 
-#if !MIN_VERSION_directory(1, 2, 3)
-import Control.Exception (handleJust)
-import System.IO.Error (ioeGetFileName, ioeGetLocation, isDoesNotExistError)
-#endif
 
 import Control.Exception (throwIO)
 import Control.Monad (when)
@@ -57,16 +53,7 @@ eventsFromFile = go []
 
     irrelevantEvents = [EventStreamStart, EventDocumentStart, EventDocumentEnd, EventStreamEnd]
 
-#if !MIN_VERSION_directory(1, 2, 3)
-    handleNotFound = handleJust
-        (\e -> do
-            guard (isDoesNotExistError e)
-            guard (ioeGetLocation e == "canonicalizePath")
-            ioeGetFileName e)
-        (throwIO . YamlException . ("Yaml file not found: " ++))
-#else
     handleNotFound = id
-#endif
 
 -- | Like `Data.Yaml.decodeFile` but with support for relative and absolute
 -- includes.

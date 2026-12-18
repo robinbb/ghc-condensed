@@ -23,9 +23,6 @@ import qualified Control.Exception as E
 import GHC.Conc.Sync (withMVar)
 import Control.Concurrent.MVar (MVar, newMVar)
 import Data.Word (Word8, Word32)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup ((<>))
-#endif
 import System.IO.Unsafe (unsafePerformIO)
 
 import Graphics.Vty.UnicodeWidthTable.Types

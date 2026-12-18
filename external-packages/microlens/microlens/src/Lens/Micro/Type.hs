@@ -27,9 +27,6 @@ import Data.Monoid (Monoid)
 import Control.Applicative
 import Data.Functor.Identity
 
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid
-#endif
 
 
 {- |

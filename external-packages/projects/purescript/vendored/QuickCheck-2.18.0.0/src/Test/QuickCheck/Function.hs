@@ -2,9 +2,7 @@
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
 #endif
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
-#endif
 
 #ifndef NO_GENERICS
 {-# LANGUAGE DefaultSignatures #-}
@@ -53,11 +51,9 @@ module Test.QuickCheck.Function
   , functionMapWith
   , functionEitherWith
   , functionPairWith
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
   , data Fn
   , data Fn2
   , data Fn3
-#endif
   )
  where
 
@@ -116,10 +112,6 @@ import Data.Version
 import Data.Array.Byte
 import qualified GHC.Exts as Exts
 
-#if defined(__MHS__)
-import Data.ZipList
-import Control.WrappedMonad
-#endif
 
 #if defined(MIN_VERSION_base)
 #endif
@@ -169,14 +161,7 @@ showFunction p md =
 
 -- turning a concrete function into an abstract function (with a default result)
 abstract :: (a :-> c) -> c -> (a -> c)
-#if defined(__MHS__)
-{- This is a temporary fix for a deficiency in the MicroHs type checker. -}
-abstract (Pair p)    d xy    =
-  case xy of
-    (x,y) -> abstract (fmap (\q -> abstract q d y) p) d x
-#else
 abstract (Pair p)    d (x,y) = abstract (fmap (\q -> abstract q d y) p) d x
-#endif
 abstract (p :+: q)   d exy   = either (abstract p d) (abstract q d) exy
 abstract (Unit c)    _ _     = c
 abstract Nil         d _     = d
@@ -493,7 +478,6 @@ instance Function a => Function (Semigroup.WrappedMonoid a) where
 instance (Function a, Function b) => Function (Semigroup.Arg a b) where
   function = functionMap (\(Semigroup.Arg a b) -> (a, b)) (uncurry Semigroup.Arg)
 
-#if MIN_VERSION_base(4,16,0)
 instance Function a => Function (Bits.And a) where
   function = functionMap Bits.getAnd Bits.And
 
@@ -505,7 +489,6 @@ instance Function a => Function (Bits.Xor a) where
 
 instance Function a => Function (Bits.Iff a) where
   function = functionMap Bits.getIff Bits.Iff
-#endif
 
 instance Function FormatSign where
   function = functionMap (\x -> case x of SignPlus -> True; _ -> False) (\b -> if b then SignPlus else SignSpace)
@@ -561,23 +544,15 @@ instance Function Version where
     where to' (Version a b) = (a, b)
           from' (a, b) = Version a b
 
-#if !defined(__MHS__)
 instance Function ByteArray where
   function = functionMap Exts.toList Exts.fromList
-#endif
 
-#if MIN_VERSION_base(4,16,0)
 instance Function a => Function (Solo a) where
   function = functionMap getSolo mkSolo
-#endif
 
 instance Function a => Function (Down a) where
   function = functionMap getDown Down
 
-#if !MIN_VERSION_base(4,15,0)
-instance Function a => Function (Semigroup.Option a) where
-  function = functionMap Semigroup.getOption Semigroup.Option
-#endif
 
 -- poly instances
 
@@ -700,41 +675,27 @@ data Shrunk = Shrunk | NotShrunk deriving Eq
 instance Functor (Fun a) where
   fmap f (Fun (p, d, s) g) = Fun (fmap f p, f d, s) (f . g)
 
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
 -- | A modifier for testing functions.
 --
 -- > prop :: Fun String Integer -> Bool
 -- > prop (Fn f) = f "banana" == f "monkey"
 -- >            || f "banana" == f "elephant"
-#if __GLASGOW_HASKELL__ >= 800
 pattern Fn :: (a -> b) -> Fun a b
-#endif
 pattern Fn f <- (applyFun -> f)
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE Fn #-}
-#endif
 
 -- | A modifier for testing binary functions.
 --
 -- > prop_zipWith :: Fun (Int, Bool) Char -> [Int] -> [Bool] -> Bool
 -- > prop_zipWith (Fn2 f) xs ys = zipWith f xs ys == [ f x y | (x, y) <- zip xs ys]
-#if __GLASGOW_HASKELL__ >= 800
 pattern Fn2 :: (a -> b -> c) -> Fun (a, b) c
-#endif
 pattern Fn2 f <- (applyFun2 -> f)
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE Fn2 #-}
-#endif
 
 -- | A modifier for testing ternary functions.
-#if __GLASGOW_HASKELL__ >= 800
 pattern Fn3 :: (a -> b -> c -> d) -> Fun (a, b, c) d
-#endif
 pattern Fn3 f <- (applyFun3 -> f)
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE Fn3 #-}
-#endif
-#endif
 
 -- | Create a `Fun` from a function representation and a default value (in case the function
 -- is partial).

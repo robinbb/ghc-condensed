@@ -96,9 +96,6 @@ import Data.Char (toLower)
 import Data.List (intersperse)
 import Data.List.Extra (chunksOf, foldl1', uncons, unsnoc)
 import qualified Data.List.NonEmpty as NE
-#if !MIN_VERSION_base(4,20,0)
-import Data.List (foldl')
-#endif
 import Data.Set qualified as Set
 import Data.Text qualified as T (pack, unpack)
 import Data.Tree (foldTree, Tree (Node, subForest))

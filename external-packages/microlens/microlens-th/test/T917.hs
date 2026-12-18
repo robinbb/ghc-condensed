@@ -2,17 +2,12 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE TemplateHaskell #-}
 
-#if __GLASGOW_HASKELL__ >= 800 && __GLASGOW_HASKELL__ < 806
-#endif
 module T917 where
 
 import Lens.Micro.TH
 import Data.Proxy
 import Data.Kind (Type)
 
-#if __GLASGOW_HASKELL__ >= 800 && __GLASGOW_HASKELL__ < 806
-import Data.Kind
-#endif
 
 -- Like Data.Functor.Const, but redefined to ensure that it is poly-kinded
 -- across all versions of GHC, not just 8.0+
@@ -32,7 +27,6 @@ data T917TwoB a b = MkT917TwoB (T917TwoA a (Const b))
 $(makeClassyPrisms ''T917TwoB)
 -}
 
-#if __GLASGOW_HASKELL__ >= 800
 {-
 data T917GadtOne (a :: k) where
   MkT917GadtOne :: T917GadtOne (a :: Type)
@@ -42,4 +36,3 @@ data T917GadtTwo (a :: k) where
   MkT917GadtTwo :: T917GadtTwo (a :: Type)
 $(makePrisms ''T917GadtTwo)
 -}
-#endif

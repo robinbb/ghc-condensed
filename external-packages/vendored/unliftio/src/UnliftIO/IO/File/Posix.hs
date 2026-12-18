@@ -30,9 +30,6 @@ import Text.Show (Show(show))
 import System.IO (FilePath, IO)
 import Prelude (error)
 
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative
-#endif
 import Control.Monad (forM_, guard, unless, void, when)
 import Control.Monad.IO.Unlift
 import Data.Bits (Bits, (.|.))

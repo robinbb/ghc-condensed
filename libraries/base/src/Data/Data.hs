@@ -104,7 +104,6 @@ import GHC.Internal.Classes ((==))
 import GHC.Internal.Data.Data
 import Data.Typeable
 
-#if __GLASGOW_HASKELL__ >= 1001
 
 import qualified GHC.Essentials as Rebindable
 import GHC.Real (toRational)
@@ -141,4 +140,3 @@ readConstr dt str =
     ffloat :: Double -> Constr
     ffloat =  mkPrimCon dt str . FloatConstr . toRational
 
-#endif

@@ -28,30 +28,10 @@ import Text.Read (ReadS)
 
 import Data.Time.Orphans ()
 
-#if !(MIN_VERSION_time(1,9,0))
-import Data.Time.Format hiding (parseTimeM)
-#else
 import Data.Time.Format
-#endif
 
 -- parseTimeM has always Fail.MonadFail constraint
-#if !MIN_VERSION_time(1,9,0)
--- | Parses a time value given a format string.
---
--- This variant from @time-compat@ has always 'Fail.MonadFail' constraint.
---
--- Look at 'Data.Time.Format.parseTimeM' for documentation.
-parseTimeM
-    :: (Fail.MonadFail m, ParseTime t)
-    => Bool       -- ^ Accept leading and trailing whitespace?
-    -> TimeLocale -- ^ Time locale.
-    -> String     -- ^ Format string.
-    -> String     -- ^ Input string.
-    -> m t        -- ^ Return the time value, or fail if the in
-parseTimeM = Data.Time.Format.parseTimeM
-#endif
 
-#if MIN_VERSION_time(1,10,0)
 {-# DEPRECATED parseTime "use \"parseTimeM True\" instead" #-}
 parseTime :: ParseTime t =>
              TimeLocale -- ^ Time locale.
@@ -75,7 +55,6 @@ readsTime :: ParseTime t =>
           -> String     -- ^ Format string
           -> ReadS t
 readsTime = readSTime True
-#endif
 
 -- TODO:
 --

@@ -24,9 +24,7 @@ import Data.Function (($), (.))
 import Data.Ord (Ord((>)))
 import Data.String (String)
 
-#if MIN_VERSION_base64(1,0,0)
 import           Data.Base64.Types ( extractBase64 )
-#endif
 import           Data.ByteString ( ByteString )
 import qualified Data.ByteString as B
 import           Data.ByteString.Base64 ( encodeBase64' )
@@ -36,11 +34,7 @@ import           Data.PEM.Types ( PEM (..) )
 
 -- | A helper function while base64 < 1.0 is supported.
 encodeBase64 :: ByteString -> ByteString
-#if MIN_VERSION_base64(1,0,0)
 encodeBase64 = extractBase64 . encodeBase64'
-#else
-encodeBase64 = encodeBase64'
-#endif
 
 -- | Write a t'PEM' to a lazy 'Data.ByteString.Lazy.ByteString'.
 pemWrite :: PEM -> L.ByteString

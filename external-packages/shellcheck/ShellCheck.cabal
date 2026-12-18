@@ -41,9 +41,6 @@ source-repository head
 
 library
     hs-source-dirs: src
-    if impl(ghc < 8.0)
-      build-depends:
-        semigroups
     build-depends:
       -- The lower bounds are based on GHC 7.10.3
       -- The upper bounds are based on GHC 9.12.1
@@ -93,9 +90,6 @@ library
     default-language: Haskell98
 
 executable shellcheck
-    if impl(ghc < 8.0)
-      build-depends:
-        semigroups
     build-depends:
       base,
       containers,

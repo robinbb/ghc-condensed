@@ -12,9 +12,6 @@ module Test.QuickCheck.Exception where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-#if (!defined(__GLASGOW_HASKELL__) || (__GLASGOW_HASKELL__ < 700)) && !defined(__MHS__)
-#define OLD_EXCEPTIONS
-#endif
 
 #if defined(NO_EXCEPTIONS)
 #else

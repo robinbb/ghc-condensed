@@ -59,9 +59,7 @@ import Data.Functor.Compose
 import GHC.Internal.Data.Monoid (Alt(..), All(..))
 import GHC.Internal.Data.Proxy
 import GHC.Generics
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 
 
 -- | The class of contravariant functors.

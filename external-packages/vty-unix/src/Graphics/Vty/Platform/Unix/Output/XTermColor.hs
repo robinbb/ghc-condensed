@@ -50,9 +50,6 @@ import System.Posix.Env (getEnv)
 import Data.List (isInfixOf)
 import Data.Maybe (catMaybes)
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 
 -- | Write a 'ByteString' to an 'Fd'.
 fdWrite :: Fd -> ByteString -> IO ByteCount

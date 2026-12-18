@@ -21,9 +21,6 @@ import           Data.Functor.Sum     (Sum (..))
 import qualified GHC.TypeLits         as TL
 import qualified GHC.TypeNats         as TN
 
-#if !MIN_VERSION_base(4,19,0)
-import Data.Orphans ()
-#endif
 
 import qualified Type.Reflection as TR
 

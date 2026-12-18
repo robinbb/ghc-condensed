@@ -35,32 +35,10 @@ import GHC.ST                   (ST (..))
 
 import Data.Hashable.FFI
 
-#if MIN_VERSION_base(4,15,0)
 import GHC.ForeignPtr (unsafeWithForeignPtr)
-#else
-import Foreign (ForeignPtr, withForeignPtr)
-#endif
 
-#if MIN_VERSION_bytestring(0,11,0)
-#else
-import Foreign (ForeignPtr, plusForeignPtr)
-#endif
 
-#if !MIN_VERSION_base(4,15,0)
-unsafeWithForeignPtr :: ForeignPtr a -> (Ptr a -> IO b) -> IO b
-unsafeWithForeignPtr = withForeignPtr
-#endif
 
-#if MIN_VERSION_bytestring(0,11,0)
-#else
-pattern BS :: ForeignPtr Word8 -> Int -> ByteString
-pattern BS fptr len <- (matchBS -> (fptr,len))
-  where BS fptr len = PS fptr 0 len
-{-# COMPLETE BS #-}
-
-matchBS :: ByteString -> (ForeignPtr Word8, Int)
-matchBS (PS fptr off len) = (plusForeignPtr fptr off, len)
-#endif
 
 -------------------------------------------------------------------------------
 -- OneShot

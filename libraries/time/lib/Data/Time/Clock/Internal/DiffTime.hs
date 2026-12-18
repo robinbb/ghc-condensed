@@ -24,9 +24,7 @@ import Prelude (Fractional(fromRational, recip, (/)), Integer,
 import Control.DeepSeq
 import Data.Data
 import Data.Fixed
-#ifdef __GLASGOW_HASKELL__
 import GHC.Read
-#endif
 import Language.Haskell.TH.Syntax qualified as TH
 import Text.ParserCombinators.ReadP
 import Text.Read

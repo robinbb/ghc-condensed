@@ -27,9 +27,6 @@ import Data.Monoid (Monoid(mappend))
 
 import           Shelly.Base
 import           Control.Monad                  ( foldM )
-#if !MIN_VERSION_base(4,13,0)
-import           Data.Monoid                    ( mappend )
-#endif
 import           System.PosixCompat.Files       ( getSymbolicLinkStatus
                                                 , isSymbolicLink
                                                 )

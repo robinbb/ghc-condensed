@@ -74,24 +74,13 @@ import qualified Data.ByteString.Unsafe as B8
 import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Lazy.Char8 as L8
 import qualified Data.ByteString.Lazy.Internal as L8
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 import Control.Exception (mask, mask_, bracket, onException)
 import Foreign.C.Types (CChar, CUChar)
-#if MIN_VERSION_base(4,5,0)
 import Foreign.C.Types (CInt(..), CUInt(..), CSize(..))
-#else
-import Foreign.C.Types (CInt, CUInt, CSize)
-#endif
 import Foreign.Ptr (Ptr, castPtr, FunPtr)
 import Foreign.C.String (CString, peekCStringLen)
 import Foreign.ForeignPtr
-#if MIN_VERSION_base(4,4,0)
 import Foreign.ForeignPtr.Unsafe as Unsafe
-#else
-import Foreign.ForeignPtr as Unsafe
-#endif
 import Foreign.Storable (Storable(..))
 import Foreign.Marshal.Alloc (alloca)
 import Foreign.Marshal.Array (allocaArray)

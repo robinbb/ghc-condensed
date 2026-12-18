@@ -82,9 +82,6 @@ import Control.Monad (when)
 import Control.Concurrent.STM
 
 import Data.IORef
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup ((<>))
-#endif
 
 -- | A 'Vty' value represents a handle to the Vty library that the
 -- application must create in order to use Vty.

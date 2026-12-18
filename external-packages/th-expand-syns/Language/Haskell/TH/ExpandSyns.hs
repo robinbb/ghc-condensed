@@ -47,11 +47,6 @@ instance Monoid SynonymExpansionSettings where
       sesWarnTypeFamilies = True
     }
 
-#if !MIN_VERSION_base(4,11,0)
--- starting with base-4.11, mappend definitions are redundant;
--- at some point `mappend` will be removed from `Monoid`
-  mappend = (Sem.<>)
-#endif
 
 -- | Suppresses the warning that type families are unsupported.
 noWarnTypeFamilies :: SynonymExpansionSettings
@@ -72,9 +67,7 @@ warnIfNameIsTypeFamily n = do
     DataConI {} -> return ()
     VarI {} -> return ()
     TyVarI {} -> return ()
-#if MIN_VERSION_template_haskell(2,12,0)
     PatSynI {} -> return ()
-#endif
 
 warnIfDecIsTypeFamily :: Dec -> Q ()
 warnIfDecIsTypeFamily = go
@@ -101,26 +94,16 @@ warnIfDecIsTypeFamily = go
     go (StandaloneDerivD {}) = return ()
     go (DefaultSigD {}) = return ()
 
-#if MIN_VERSION_template_haskell(2,12,0)
     go (PatSynD {}) = return ()
     go (PatSynSigD {}) = return ()
-#endif
 
-#if MIN_VERSION_template_haskell(2,15,0)
     go (ImplicitParamBindD {}) = return ()
-#endif
 
-#if MIN_VERSION_template_haskell(2,16,0)
     go (KiSigD {}) = return ()
-#endif
 
-#if MIN_VERSION_template_haskell(2,19,0)
     go (DefaultD {}) = return ()
-#endif
 
-#if MIN_VERSION_template_haskell(2,20,0)
     go (TypeDataD {}) = return ()
-#endif
 
 warnTypeFamiliesInType :: Type -> Q ()
 warnTypeFamiliesInType = go
@@ -156,22 +139,13 @@ warnTypeFamiliesInType = go
       go t2
     go (ParensT t) = go t
     go WildCardT{} = return ()
-#if MIN_VERSION_template_haskell(2,12,0)
     go UnboxedSumT{} = return ()
-#endif
-#if MIN_VERSION_template_haskell(2,15,0)
     go (AppKindT t k)       = go t >> go k
     go (ImplicitParamT _ t) = go t
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
     go (ForallVisT tvbs body) = do
       mapM_ (go . tvKind) tvbs
       go body
-#endif
-#if MIN_VERSION_template_haskell(2,17,0)
     go MulArrowT{} = return ()
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
     go (PromotedInfixT t1 n t2) = do
       warnIfNameIsTypeFamily n
       go t1
@@ -180,7 +154,6 @@ warnTypeFamiliesInType = go
       warnIfNameIsTypeFamily n
       go t1
       go t2
-#endif
 
 maybeWarnTypeFamily :: Name -> Q ()
 maybeWarnTypeFamily name =

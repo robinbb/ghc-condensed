@@ -79,15 +79,9 @@ import System.IO.Unsafe (unsafePerformIO)
 import Text.Show (Show, showsPrec, showParen, showString, shows)
 import Text.Read (Read, readPrec, Lexeme (Ident), parens, lexP, prec, readListPrec, readListPrecDefault)
 
-#if MIN_VERSION_base(4,17,0)
 import GHC.IsList (IsList(..))
-#else
-import GHC.Exts (IsList(..))
-#endif
 
-#if MIN_VERSION_base(4,18,0)
 import qualified Data.Foldable1 as F1
-#endif
 
 import Control.Monad.Logic.Class
 
@@ -124,11 +118,7 @@ newtype LogicT m a =
 -- failing if there are no results at all.
 --
 -- @since 0.2
-#if !MIN_VERSION_base(4,13,0)
-observeT :: Monad m => LogicT m a -> m a
-#else
 observeT :: Fail.MonadFail m => LogicT m a -> m a
-#endif
 observeT lt = unLogicT lt (const . return) (fail "No answer.")
 
 -------------------------------------------------------------------------
@@ -419,9 +409,6 @@ instance Monad (LogicT m) where
     return = pure
     m >>= f = LogicT $ \sk fk -> unLogicT m (\a fk' -> unLogicT (f a) sk fk') fk
     (>>) = (*>)
-#if !MIN_VERSION_base(4,13,0)
-    fail = Fail.fail
-#endif
 
 -- | @since 0.6.0.3
 instance Fail.MonadFail (LogicT m) where
@@ -434,11 +421,7 @@ instance MonadPlus (LogicT m) where
 -- | @since 0.7.0.3
 instance Semigroup (LogicT m a) where
   (<>) = mplus
-#if MIN_VERSION_base(4,18,0)
   sconcat = F1.foldr1 mplus
-#else
-  sconcat = F.foldr1 mplus
-#endif
 
 -- | @since 0.7.0.3
 instance Monoid (LogicT m a) where

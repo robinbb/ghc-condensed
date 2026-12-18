@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if MIN_VERSION_base(4,9,0)
 {-# OPTIONS_GHC -Wno-redundant-constraints -O2 #-}
-#endif
 #define OVERLAPS {-# OVERLAPPING #-}
 {-
 Copyright (c) 2013-2023, John MacFarlane

@@ -7,40 +7,28 @@ module UnliftIO.Directory (
     -- * Actions on directories
     createDirectory
   , createDirectoryIfMissing
-#if MIN_VERSION_directory(1,3,1)
   , createFileLink
   , createDirectoryLink
   , removeDirectoryLink
   , getSymbolicLinkTarget
-#endif
   , removeDirectory
   , removeDirectoryRecursive
-#if MIN_VERSION_directory(1,2,7)
   , removePathForcibly
-#endif
   , renameDirectory
-#if MIN_VERSION_directory(1,2,5)
   , listDirectory
-#endif
   , getDirectoryContents
 
   -- ** Current working directory
   , getCurrentDirectory
   , setCurrentDirectory
-#if MIN_VERSION_directory(1,2,3)
   , withCurrentDirectory
-#endif
 
   -- * Pre-defined directories
   , getHomeDirectory
-#if MIN_VERSION_directory(1,2,3)
   , XdgDirectory(..)
   , getXdgDirectory
-#endif
-#if MIN_VERSION_directory(1,3,2)
   , XdgDirectoryList(..)
   , getXdgDirectoryList
-#endif
   , getAppUserDataDirectory
   , getUserDocumentsDirectory
   , getTemporaryDirectory
@@ -48,53 +36,29 @@ module UnliftIO.Directory (
   -- * Actions on files
   , removeFile
   , renameFile
-#if MIN_VERSION_directory(1,2,7)
   , renamePath
-#endif
   , copyFile
-#if MIN_VERSION_directory(1,2,6)
   , copyFileWithMetadata
-#endif
   , canonicalizePath
-#if MIN_VERSION_directory(1,2,2)
   , makeAbsolute
-#endif
   , makeRelativeToCurrentDirectory
   , findExecutable
-#if MIN_VERSION_directory(1,2,2)
   , findExecutables
-#endif
-#if MIN_VERSION_directory(1,2,4)
   , findExecutablesInDirectories
-#endif
   , findFile
-#if MIN_VERSION_directory(1,2,1)
   , findFiles
-#endif
-#if MIN_VERSION_directory(1,2,6)
   , findFileWith
-#endif
-#if MIN_VERSION_directory(1,2,1)
   , findFilesWith
-#endif
-#if MIN_VERSION_directory(1,2,4)
   , exeExtension
-#endif
-#if MIN_VERSION_directory(1,2,7)
   , getFileSize
-#endif
 
   -- * Existence tests
-#if MIN_VERSION_directory(1,2,7)
   , doesPathExist
-#endif
   , doesFileExist
   , doesDirectoryExist
 
-#if MIN_VERSION_directory(1,3,0)
   -- * Symbolic links
   , pathIsSymbolicLink
-#endif
 
   -- * Permissions
   , Permissions
@@ -112,14 +76,10 @@ module UnliftIO.Directory (
   , copyPermissions
 
   -- * Timestamps
-#if MIN_VERSION_directory(1,2,3)
   , getAccessTime
-#endif
   , getModificationTime
-#if MIN_VERSION_directory(1,2,3)
   , setAccessTime
   , setModificationTime
-#endif
   ) where
 
 import Data.Maybe (Maybe)
@@ -134,16 +94,10 @@ import Data.Time.Clock
 import qualified System.Directory as D
 import System.Directory
   ( Permissions
-#if MIN_VERSION_directory(1,2,3)
   , XdgDirectory(..)
-#endif
-#if MIN_VERSION_directory(1,3,2)
   , XdgDirectoryList(..)
-#endif
   , emptyPermissions
-#if MIN_VERSION_directory(1,2,4)
   , exeExtension
-#endif
   , executable
   , readable
   , searchable
@@ -169,7 +123,6 @@ createDirectoryIfMissing :: MonadIO m => Bool -> FilePath -> m ()
 createDirectoryIfMissing create_parents path0 =
   liftIO (D.createDirectoryIfMissing create_parents path0)
 
-#if MIN_VERSION_directory(1,3,1)
 -- | Lifted 'D.createFileLink'.
 -- directory package version should be >= 1.3.1.
 -- @since 0.2.16.0
@@ -202,7 +155,6 @@ removeDirectoryLink linkPath =
 getSymbolicLinkTarget :: MonadIO m => FilePath -> m FilePath
 getSymbolicLinkTarget linkPath =
   liftIO (D.getSymbolicLinkTarget linkPath)
-#endif
 
 -- | Lifted 'D.removeDirectory'.
 --
@@ -218,14 +170,12 @@ removeDirectory = liftIO . D.removeDirectory
 removeDirectoryRecursive :: MonadIO m => FilePath -> m ()
 removeDirectoryRecursive = liftIO . D.removeDirectoryRecursive
 
-#if MIN_VERSION_directory(1,2,7)
 -- | Lifted 'D.removePathForcibly'.
 --
 -- @since 0.2.6.0
 {-# INLINE removePathForcibly #-}
 removePathForcibly :: MonadIO m => FilePath -> m ()
 removePathForcibly = liftIO . D.removePathForcibly
-#endif
 
 -- | Lifted 'D.renameDirectory'.
 --
@@ -234,14 +184,12 @@ removePathForcibly = liftIO . D.removePathForcibly
 renameDirectory :: MonadIO m => FilePath -> FilePath -> m ()
 renameDirectory opath npath = liftIO (D.renameDirectory opath npath)
 
-#if MIN_VERSION_directory(1,2,5)
 -- | Lifted 'D.listDirectory'.
 --
 -- @since 0.2.6.0
 {-# INLINE listDirectory #-}
 listDirectory :: MonadIO m => FilePath -> m [FilePath]
 listDirectory = liftIO . D.listDirectory
-#endif
 
 -- | Lifted 'D.getDirectoryContents'.
 --
@@ -264,7 +212,6 @@ getCurrentDirectory = liftIO D.getCurrentDirectory
 setCurrentDirectory :: MonadIO m => FilePath -> m ()
 setCurrentDirectory = liftIO . D.setCurrentDirectory
 
-#if MIN_VERSION_directory(1,2,3)
 -- | Unlifted 'D.withCurrentDirectory'.
 --
 -- @since 0.2.6.0
@@ -272,7 +219,6 @@ setCurrentDirectory = liftIO . D.setCurrentDirectory
 withCurrentDirectory :: MonadUnliftIO m => FilePath -> m a -> m a
 withCurrentDirectory dir action =
   withRunInIO (\u -> D.withCurrentDirectory dir (u action))
-#endif
 
 -- | Lifted 'D.getHomeDirectory'.
 --
@@ -281,23 +227,19 @@ withCurrentDirectory dir action =
 getHomeDirectory :: MonadIO m => m FilePath
 getHomeDirectory = liftIO D.getHomeDirectory
 
-#if MIN_VERSION_directory(1,2,3)
 -- | Lifted 'D.getXdgDirectory'.
 --
 -- @since 0.2.6.0
 {-# INLINE getXdgDirectory #-}
 getXdgDirectory :: MonadIO m => XdgDirectory -> FilePath -> m FilePath
 getXdgDirectory xdgDir suffix = liftIO (D.getXdgDirectory xdgDir suffix)
-#endif
 
-#if MIN_VERSION_directory(1,3,2)
 -- | Lifted 'D.getXdgDirectoryList'.
 --
 -- @since 0.2.21.0
 getXdgDirectoryList :: MonadIO m => XdgDirectoryList -> m [FilePath]
 getXdgDirectoryList xdgDirectoryList =
   liftIO (D.getXdgDirectoryList xdgDirectoryList)
-#endif
 
 -- | Lifted 'D.getAppUserDataDirectory'.
 --
@@ -334,14 +276,12 @@ removeFile = liftIO . D.removeFile
 renameFile :: MonadIO m => FilePath -> FilePath -> m ()
 renameFile opath npath = liftIO (D.renameFile opath npath)
 
-#if MIN_VERSION_directory(1,2,7)
 -- | Lifted 'D.renamePath'.
 --
 -- @since 0.2.6.0
 {-# INLINE renamePath #-}
 renamePath :: MonadIO m => FilePath -> FilePath -> m ()
 renamePath opath npath = liftIO (D.renamePath opath npath)
-#endif
 
 -- | Lifted 'D.copyFile'.
 --
@@ -350,14 +290,12 @@ renamePath opath npath = liftIO (D.renamePath opath npath)
 copyFile :: MonadIO m => FilePath -> FilePath -> m ()
 copyFile fromFPath toFPath = liftIO (D.copyFile fromFPath toFPath)
 
-#if MIN_VERSION_directory(1,2,6)
 -- | Lifted 'D.copyFileWithMetadata'.
 --
 -- @since 0.2.6.0
 {-# INLINE copyFileWithMetadata #-}
 copyFileWithMetadata :: MonadIO m => FilePath -> FilePath -> m ()
 copyFileWithMetadata src dst = liftIO (D.copyFileWithMetadata src dst)
-#endif
 
 -- | Lifted 'D.canonicalizePath'.
 --
@@ -366,14 +304,12 @@ copyFileWithMetadata src dst = liftIO (D.copyFileWithMetadata src dst)
 canonicalizePath :: MonadIO m => FilePath -> m FilePath
 canonicalizePath = liftIO . D.canonicalizePath
 
-#if MIN_VERSION_directory(1,2,2)
 -- | Lifted 'D.makeAbsolute'.
 --
 -- @since 0.2.6.0
 {-# INLINE makeAbsolute #-}
 makeAbsolute :: MonadIO m => FilePath -> m FilePath
 makeAbsolute = liftIO . D.makeAbsolute
-#endif
 
 -- | Lifted 'D.makeRelativeToCurrentDirectory'.
 --
@@ -389,16 +325,13 @@ makeRelativeToCurrentDirectory = liftIO . D.makeRelativeToCurrentDirectory
 findExecutable :: MonadIO m => String -> m (Maybe FilePath)
 findExecutable = liftIO . D.findExecutable
 
-#if MIN_VERSION_directory(1,2,2)
 -- | Lifted 'D.findExecutables'.
 --
 -- @since 0.2.6.0
 {-# INLINE findExecutables #-}
 findExecutables :: MonadIO m => String -> m [FilePath]
 findExecutables = liftIO . D.findExecutables
-#endif
 
-#if MIN_VERSION_directory(1,2,4)
 -- | Lifted 'D.findExecutablesInDirectories'.
 --
 -- @since 0.2.6.0
@@ -407,7 +340,6 @@ findExecutablesInDirectories ::
      MonadIO m => [FilePath] -> String -> m [FilePath]
 findExecutablesInDirectories path binary =
   liftIO (D.findExecutablesInDirectories path binary)
-#endif
 
 -- | Lifted 'D.findFile'.
 --
@@ -416,16 +348,13 @@ findExecutablesInDirectories path binary =
 findFile :: MonadIO m => [FilePath] -> String -> m (Maybe FilePath)
 findFile ds name = liftIO (D.findFile ds name)
 
-#if MIN_VERSION_directory(1,2,1)
 -- | Lifted 'D.findFiles'.
 --
 -- @since 0.2.6.0
 {-# INLINE findFiles #-}
 findFiles :: MonadIO m => [FilePath] -> String -> m [FilePath]
 findFiles ds name = liftIO (D.findFiles ds name)
-#endif
 
-#if MIN_VERSION_directory(1,2,6)
 -- | Unlifted 'D.findFileWith'.
 --
 -- @since 0.2.6.0
@@ -437,9 +366,7 @@ findFileWith ::
   -> String
   -> m (Maybe FilePath)
 findFileWith f ds name = withRunInIO (\u -> D.findFileWith (u . f) ds name)
-#endif
 
-#if MIN_VERSION_directory(1,2,1)
 -- | Unlifted 'D.findFilesWith'.
 --
 -- @since 0.2.6.0
@@ -451,25 +378,20 @@ findFilesWith ::
   -> String
   -> m [FilePath]
 findFilesWith f ds name = withRunInIO (\u -> D.findFilesWith (u . f) ds name)
-#endif
 
-#if MIN_VERSION_directory(1,2,7)
 -- | Lifted 'D.getFileSize'.
 --
 -- @since 0.2.6.0
 {-# INLINE getFileSize #-}
 getFileSize :: MonadIO m => FilePath -> m Integer
 getFileSize = liftIO . D.getFileSize
-#endif
 
-#if MIN_VERSION_directory(1,2,7)
 -- | Lifted 'D.doesPathExist'.
 --
 -- @since 0.2.6.0
 {-# INLINE doesPathExist #-}
 doesPathExist :: MonadIO m => FilePath -> m Bool
 doesPathExist = liftIO . D.doesPathExist
-#endif
 
 -- | Lifted 'D.doesFileExist'.
 --
@@ -485,14 +407,12 @@ doesFileExist = liftIO . D.doesFileExist
 doesDirectoryExist :: MonadIO m => FilePath -> m Bool
 doesDirectoryExist = liftIO . D.doesDirectoryExist
 
-#if MIN_VERSION_directory(1,3,0)
 -- | Lifted 'D.pathIsSymbolicLink'.
 --
 -- @since 0.2.6.0
 {-# INLINE pathIsSymbolicLink #-}
 pathIsSymbolicLink :: MonadIO m => FilePath -> m Bool
 pathIsSymbolicLink = liftIO . D.pathIsSymbolicLink
-#endif
 
 -- | Lifted 'D.getPermissions'.
 --
@@ -515,14 +435,12 @@ setPermissions name p = liftIO (D.setPermissions name p)
 copyPermissions :: MonadIO m => FilePath -> FilePath -> m ()
 copyPermissions source dest = liftIO (D.copyPermissions source dest)
 
-#if MIN_VERSION_directory(1,2,3)
 -- | Lifted 'D.getAccessTime'.
 --
 -- @since 0.2.6.0
 {-# INLINE getAccessTime #-}
 getAccessTime :: MonadIO m => FilePath -> m UTCTime
 getAccessTime = liftIO . D.getAccessTime
-#endif
 
 -- | Lifted 'D.getModificationTime'.
 --
@@ -531,7 +449,6 @@ getAccessTime = liftIO . D.getAccessTime
 getModificationTime :: MonadIO m => FilePath -> m UTCTime
 getModificationTime = liftIO . D.getModificationTime
 
-#if MIN_VERSION_directory(1,2,3)
 -- | Lifted 'D.setAccessTime'.
 --
 -- @since 0.2.6.0
@@ -544,4 +461,3 @@ setAccessTime path atime = liftIO (D.setAccessTime path atime)
 -- @since 0.2.6.0
 setModificationTime :: MonadIO m => FilePath -> UTCTime -> m ()
 setModificationTime path mtime = liftIO (D.setModificationTime path mtime)
-#endif

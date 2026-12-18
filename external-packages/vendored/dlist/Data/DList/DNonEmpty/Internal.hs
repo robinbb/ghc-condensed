@@ -9,7 +9,6 @@
 {-# LANGUAGE CPP #-}
 
 -- CPP: GHC >= 7.8 for Safe Haskell
-#if __GLASGOW_HASKELL__ >= 708
 {-
 
 This module imports the unsafe module 'GHC.Exts' for 'IsList' but does not use
@@ -17,7 +16,6 @@ any unsafe features. Therefore, we mark the module as trustworthy.
 
 -}
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 -- For the IsList and IsString instances
 

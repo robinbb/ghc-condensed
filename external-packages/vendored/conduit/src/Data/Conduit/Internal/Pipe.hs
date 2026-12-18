@@ -147,10 +147,6 @@ instance Monad m => Semigroup (Pipe l i o u m ()) where
 instance Monad m => Monoid (Pipe l i o u m ()) where
     mempty = return ()
     {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = (<>)
-    {-# INLINE mappend #-}
-#endif
 
 instance PrimMonad m => PrimMonad (Pipe l i o u m) where
   type PrimState (Pipe l i o u m) = PrimState m
@@ -175,9 +171,7 @@ instance MonadReader r m => MonadReader r (Pipe l i o u m) where
 #endif
 
 instance MonadWriter w m => MonadWriter w (Pipe l i o u m) where
-#if MIN_VERSION_mtl(2, 1, 0)
     writer = lift . writer
-#endif
 
     tell = lift . tell
 
@@ -200,9 +194,7 @@ instance MonadWriter w m => MonadWriter w (Pipe l i o u m) where
 instance MonadState s m => MonadState s (Pipe l i o u m) where
     get = lift get
     put = lift . put
-#if MIN_VERSION_mtl(2, 1, 0)
     state = lift . state
-#endif
 
 instance MonadRWS r w s m => MonadRWS r w s (Pipe l i o u m)
 

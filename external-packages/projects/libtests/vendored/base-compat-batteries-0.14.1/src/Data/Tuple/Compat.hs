@@ -4,14 +4,7 @@
 -- versions of GHC.
 module Data.Tuple.Compat
   (
-#if 1
     Solo(MkSolo, Solo)
-#elif 1
-    Solo(Solo)
-  , data MkSolo
-#else
-    Solo(MkSolo, Solo)
-#endif
   , getSolo
   , fst
   , snd
@@ -21,16 +14,5 @@ module Data.Tuple.Compat
   ) where
 
 
-#if 1
 
 import "base-compat" Data.Tuple.Compat
-#elif 1
-import "base-compat" Data.Tuple.Compat
-import "OneTuple" Data.Tuple.Solo (data MkSolo)
-#elif 1
-import "base-compat" Data.Tuple.Compat
-import "OneTuple" Data.Tuple.Solo (data MkSolo, getSolo)
-#else
-import "base" Data.Tuple
-import "OneTuple" Data.Tuple.Solo
-#endif

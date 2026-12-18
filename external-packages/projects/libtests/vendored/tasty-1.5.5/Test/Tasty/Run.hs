@@ -50,9 +50,7 @@ import Control.Arrow
 import Data.Monoid (First(..))
 import GHC.Conc (labelThread)
 
-#if MIN_VERSION_base(4,18,0)
 import Data.Traversable (mapAccumM)
-#endif
 
 #ifdef MIN_VERSION_unbounded_delays
 import Control.Concurrent.Timeout (timeout)
@@ -303,19 +301,6 @@ isPatternDependency :: Dependency -> Bool
 isPatternDependency (Dependency _ (PatternDep {})) = True
 isPatternDependency _ = False
 
-#if !MIN_VERSION_base(4,18,0)
--- The mapAccumM function behaves like a combination of mapM and mapAccumL that
--- traverses the structure while evaluating the actions and passing an accumulating
--- parameter from left to right. It returns a final value of this accumulator
--- together with the new structure. The accumulator is often used for caching the
--- intermediate results of a computation.
-mapAccumM :: Monad m => (acc -> x -> m (acc, y)) -> acc -> [x] -> m (acc, [y])
-mapAccumM _ acc [] = return (acc, [])
-mapAccumM f acc (x:xs) = do
-  (acc', y) <- f acc x
-  (acc'', ys) <- mapAccumM f acc' xs
-  return (acc'', y:ys)
-#endif
 
 -- | An action with meta information
 data TestAction act = TestAction

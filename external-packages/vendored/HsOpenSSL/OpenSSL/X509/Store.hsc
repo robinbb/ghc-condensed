@@ -36,9 +36,6 @@ import Data.Eq (Eq((/=), (==)))
 import System.IO (IO)
 import Prelude (userError)
 #include "HsOpenSSL.h"
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 import Control.Exception (throwIO, mask_)
 import Foreign
 import Foreign.C

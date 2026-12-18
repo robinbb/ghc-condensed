@@ -22,11 +22,11 @@ import Prelude (fromInteger, negate)
 
 import Prelude (Integral, Num((+), (-)), fromIntegral)
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
+#if !defined(__HADDOCK__)
 #include "MachDeps.h"
 #endif
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
+#if !defined(__HADDOCK__)
 import GHC.Base
 import GHC.Word (Word32(..))
 #else
@@ -48,13 +48,9 @@ import qualified Blaze.ByteString.Builder.Char8 as Char8
 {-# INLINE shiftr_w32 #-}
 shiftr_w32 :: Word32 -> Int -> Word32
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
-#if MIN_VERSION_base(4,16,0)
+#if !defined(__HADDOCK__)
 -- base >= 4.16 proxy for GHC >= 9.2 which fixes ghc-prim >= 0.8
 shiftr_w32 (W32# w) (I# i) = W32# (wordToWord32# ((word32ToWord# w) `uncheckedShiftRL#` i))
-#else
-shiftr_w32 (W32# w) (I# i) = W32# (w `uncheckedShiftRL#`   i)
-#endif
 #else
 shiftr_w32 = shiftR
 #endif

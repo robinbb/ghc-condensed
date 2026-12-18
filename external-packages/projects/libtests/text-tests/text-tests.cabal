@@ -137,17 +137,11 @@ test-suite tests
     temporary,
     transformers,
     text
-  if impl(ghc < 9.4)
-    build-depends: data-array-byte >= 0.1 && < 0.2
-  if impl(ghc < 9.14)
-    build-depends: template-haskell
-  else
-    build-depends: template-haskell-lift
+  build-depends: template-haskell-lift
 
   -- Plugin infrastructure does not work properly in 8.6.1, and
   -- ghc-9.2.1 library depends on parsec, which causes a circular dependency.
-  if impl(ghc >= 8.2.1 && < 8.6 || >= 8.6.2 && < 9.2 || >= 9.2.2)
-    build-depends: tasty-inspection-testing
+  build-depends: tasty-inspection-testing
 
   -- https://github.com/haskellari/splitmix/issues/101
   if os(openbsd)
@@ -159,8 +153,7 @@ benchmark text-benchmarks
   type:           exitcode-stdio-1.0
 
   ghc-options:    -Wall -O2 -rtsopts "-with-rtsopts=-A32m"
-  if impl(ghc >= 8.6)
-    ghc-options:  -fproc-alignment=64
+  ghc-options:  -fproc-alignment=64
   if flag(ExtendedBenchmarks)
     cpp-options: -DExtendedBenchmarks
 

@@ -331,21 +331,9 @@ discoveryMode opts tyargs
 -- CPP-guarded too. Used to build the type-variable binders of generated
 -- subroute datatypes.
 plainTVCompat :: Name ->
-#if MIN_VERSION_template_haskell(2,21,0)
     TyVarBndr BndrVis
-#elif MIN_VERSION_template_haskell(2,17,0)
-    TyVarBndr ()
-#else
-    TyVarBndr
-#endif
 plainTVCompat =
-#if MIN_VERSION_template_haskell(2,21,0)
     (`PlainTV` BndrReq)
-#elif MIN_VERSION_template_haskell(2,17,0)
-    (`PlainTV` ())
-#else
-    PlainTV
-#endif
 
 -- | Build the data constructor for a route leaf: @LeafR ty… [multi] [Route Sub]@.
 -- Shared by the full-tree ('mkRouteConsOpts') and focused-nested
@@ -747,11 +735,7 @@ mkRenderRouteInstanceOpts opts cxt tyargs typ ress = do
             cls <- mkRenderRouteClauses opts tyargs ress
             (cons, decs) <- mkRouteConsOpts opts cxt tyargs typ ress
             let did = DataInstD []
-#if MIN_VERSION_template_haskell(2,15,0)
                     Nothing routeDataName
-#else
-                    ''Route [typ]
-#endif
                     Nothing cons inlineDerives
             -- ToParentRoute instances are only needed by the nested-discovery
             -- machinery; the backwards-compatible default emits none.

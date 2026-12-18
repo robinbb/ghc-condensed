@@ -299,7 +299,5 @@ parseWithStart p pos s = snd (runParser' p state)
             , pstateTabWidth = mkPos 1
             , pstateLinePrefix = ""
             }
-#if MIN_VERSION_megaparsec(8,0,0)
           , stateParseErrors = []
-#endif
           }

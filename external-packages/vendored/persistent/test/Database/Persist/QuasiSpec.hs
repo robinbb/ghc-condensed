@@ -50,7 +50,6 @@ defsWithWarnings ps t = case cpr of
 defsWithSettings :: PersistSettings -> T.Text -> [UnboundEntityDef]
 defsWithSettings ps t = snd $ defsWithWarnings ps t
 
-#if MIN_VERSION_megaparsec(9,5,0)
 warningSpecs :: Spec
 warningSpecs =
   describe "Quasi" $ do
@@ -76,10 +75,6 @@ warningSpecs =
           it "generates warnings" $ do
             Set.map parserWarningMessage warnings
               `shouldBe` ["Quoted field attributes are deprecated since 2.17.1.0, and will be removed in or after 2.18.0.0\n2:5:\n  |\n2 | Id \"Text\"\n  |     ^\nUnexpected quotation mark in field or directive attribute\n","Quoted field attributes are deprecated since 2.17.1.0, and will be removed in or after 2.18.0.0\n4:11:\n  |\n4 | deriving \"Eq\"\n  |           ^\nUnexpected quotation mark in field or directive attribute\n"]
-#else
-warningSpecs :: Spec
-warningSpecs = pure ()
-#endif
 
 spec :: Spec
 spec = describe "Quasi" $ do

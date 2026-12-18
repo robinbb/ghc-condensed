@@ -23,9 +23,6 @@ import           Text.XmlHtml.Common
 import           Data.Text (Text)
 import qualified Data.Text as T
 
-#if !MIN_VERSION_base(4,8,0)
-import           Data.Monoid
-#endif
 
 
 ------------------------------------------------------------------------------

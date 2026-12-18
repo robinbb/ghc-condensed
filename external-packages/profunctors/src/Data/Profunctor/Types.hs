@@ -42,9 +42,6 @@ import Data.Profunctor.Unsafe
 import Data.Traversable
 import Prelude hiding (id,(.))
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 
 infixr 0 :->
 
@@ -254,7 +251,3 @@ instance Semigroup r => Semigroup (Forget r a b) where
 instance Monoid r => Monoid (Forget r a b) where
   mempty = Forget mempty
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  mappend (Forget f) (Forget g) = Forget (mappend f g)
-  {-# INLINE mappend #-}
-#endif

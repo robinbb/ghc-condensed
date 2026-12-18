@@ -75,9 +75,7 @@ import Data.Ord (Ord(compare, (<), (<=)), Ordering(EQ, GT, LT))
 import Prelude (error, seq)
 
 import Data.List(sort,sortBy)
-#if  MIN_VERSION_base(4,7,1)
 import Data.List(sortOn)
-#endif
 
 -- |  The 'isSorted' predicate returns 'True' if the elements of a list occur
 -- in non-descending order,  equivalent to @'isSortedBy' ('<=')@.
@@ -366,12 +364,6 @@ sortBy :: (a -> a -> Ordering) -> [a] -> [a]
 sortBy cmp = foldt (mergeBy cmp) [] . map (\x -> [x])
 -}
 
-#if !MIN_VERSION_base(4,7,1)
--- |  The 'sortOn' function provides the decorate-sort-undecorate idiom,
--- also known as the \"Schwartzian transform\".
-sortOn :: Ord b => (a -> b) -> [a] -> [a]
-sortOn f  = map snd . sortOn' fst .  map (\x -> let y = f x in y `seq` (y, x))
-#endif
 
 -- |  This variant of 'sortOn' recomputes the sorting key every comparison.
 -- This can be better for functions that are cheap to compute.

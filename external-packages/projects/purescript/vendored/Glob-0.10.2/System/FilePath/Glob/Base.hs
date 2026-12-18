@@ -58,14 +58,7 @@ import Data.List                         (find, sortBy)
 import Data.List.NonEmpty                (toList)
 import Data.Maybe                        (fromMaybe)
 -- Monoid is re-exported from Prelude as of 4.8.0.0
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid                       (Monoid, mappend, mempty, mconcat)
-#endif
-#if MIN_VERSION_base(4,11,0)
 import Data.Semigroup                    (sconcat, stimes)
-#else
-import Data.Semigroup                    (Semigroup, (<>), sconcat, stimes)
-#endif
 import Data.String                       (IsString(fromString))
 import System.FilePath                   ( pathSeparator, extSeparator
                                          , isExtSeparator, isPathSeparator
@@ -77,9 +70,7 @@ import System.FilePath.Glob.Utils ( dropLeadingZeroes
                                   , addToRange, overlap
                                   )
 
-#if __GLASGOW_HASKELL__
 import Text.Read (readPrec, lexP, parens, prec, Lexeme(Ident))
-#endif
 
 data Token
    -- primitives
@@ -185,16 +176,9 @@ instance Show Pattern where
       showString "compile " . showsPrec (d+1) (decompile p)
 
 instance Read Pattern where
-#if __GLASGOW_HASKELL__
    readPrec = parens . prec 10 $ do
       Ident "compile" <- lexP
       fmap compile readPrec
-#else
-   readsPrec d = readParen (d > 10) $ \r -> do
-      ("compile",string) <- lex r
-      (xs,rest) <- readsPrec (d+1) string
-      [(compile xs, rest)]
-#endif
 
 instance Semigroup Pattern where
    Pattern a <> Pattern b = optimize $ Pattern (a <> b)

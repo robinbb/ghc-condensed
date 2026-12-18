@@ -35,9 +35,6 @@ import qualified Data.ByteString as BS
 import qualified Data.Text.Encoding as Text
 import qualified SDL.Raw as Raw
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
 getError :: MonadIO m => m Text
 getError = liftIO $ do

@@ -43,9 +43,6 @@ import Control.Monad (when)
 import qualified Data.ByteString as BS
 import Data.IORef
 import qualified Data.Vector as Vector
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 import qualified Data.Text.Encoding as T
 import qualified Data.Text.Lazy as TL
 

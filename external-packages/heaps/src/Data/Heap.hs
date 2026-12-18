@@ -91,9 +91,6 @@ import qualified Data.List as L
 import qualified Data.Traversable as T
 import Text.Read
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 
 -- $setup
 -- >>> let break     = Data.Heap.break
@@ -391,10 +388,6 @@ instance Semigroup (Heap a) where
 instance Monoid (Heap a) where
   mempty = empty
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = union
-  {-# INLINE mappend #-}
-#endif
 
 -- | /O(n)/. Returns the elements in the heap in some arbitrary, very likely unsorted, order.
 --

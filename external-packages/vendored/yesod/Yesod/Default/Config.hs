@@ -53,11 +53,7 @@ import System.Exit (exitFailure)
 import Data.Streaming.Network (HostPreference)
 import Data.String (fromString)
 
-#if MIN_VERSION_aeson(2, 0, 0)
 import qualified Data.Aeson.KeyMap as M
-#else
-import qualified Data.HashMap.Strict as M
-#endif
 
 -- | A yesod-provided @'AppEnv'@, allows for Development, Testing, and
 --   Production environments

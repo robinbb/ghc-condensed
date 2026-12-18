@@ -10,14 +10,7 @@ import Data.Binary
 
 import Control.Monad (replicateM)
 
-#if MIN_VERSION_base(4,18,0)
 import Data.Tuple (Solo (MkSolo))
-#elif MIN_VERSION_base(4,16,0)
-import Data.Tuple (Solo (Solo))
-#define MkSolo Solo
-#else
-import Data.Tuple.Solo (Solo (MkSolo))
-#endif
 
 import Data.Array.Byte (ByteArray (..), MutableByteArray (..))
 import GHC.Exts

@@ -1396,7 +1396,3 @@ maybeToEither = flip maybe Right . Left
 atomicModifyIORef_ :: IORef a -> (a -> a) -> IO ()
 atomicModifyIORef_ ref fn = atomicModifyIORef ref (fn &&& const ())
 
-#if !MIN_VERSION_base(4,6,0)
-atomicWriteIORef :: IORef a -> a -> IO ()
-atomicWriteIORef ref x = atomicModifyIORef ref $ const x &&& const ()
-#endif

@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP               #-}
 {-# LANGUAGE OverloadedStrings #-}
-#if MIN_VERSION_Cabal(3,14,0)
-#endif
 
 -- | See cabal-doctest README for full-fledged recipes & caveats.
 --
@@ -103,19 +101,11 @@ import qualified Data.Traversable as T
                  (traverse)
 import qualified System.FilePath ((</>))
 
-#if MIN_VERSION_base(4,11,0)
 import Data.Functor ((<&>))
-#endif
 
-#if MIN_VERSION_Cabal(1,25,0)
 import Distribution.Simple.BuildPaths
        (autogenComponentModulesDir)
-#else
-import Distribution.Simple.BuildPaths
-       (autogenModulesDir)
-#endif
 
-#if MIN_VERSION_Cabal(2,0,0)
 import Distribution.Types.MungedPackageId
        (MungedPackageId)
 import Distribution.Types.UnqualComponentName
@@ -129,45 +119,25 @@ import Distribution.Types.GenericPackageDescription
 
 import Distribution.Version
        (mkVersion)
-#else
-import Data.Version
-       (Version (..))
-import Distribution.Package
-       (PackageId)
-#endif
 
-#if MIN_VERSION_Cabal(3,0,0)
 import Distribution.Simple.Utils
        (findFileEx)
-#else
-import Distribution.Simple.Utils
-       (findFile)
-#endif
 
-#if MIN_VERSION_Cabal(3,0,0)
 import Distribution.Types.LibraryName
        (libraryNameString)
-#endif
 
-#if MIN_VERSION_Cabal(3,5,0)
 import Distribution.Utils.Path
        (getSymbolicPath)
-#endif
 
 #if MIN_VERSION_Cabal(3,17,0)
 import Distribution.Verbosity
        (mkVerbosity, defaultVerbosityHandles, VerbosityFlags)
 #endif
 
-#if MIN_VERSION_Cabal(2,4,0)
 import Distribution.Simple.Flag (Flag)
-#else
-import Distribution.Simple.Setup (Flag)
-#endif
 
 import Distribution.Verbosity (Verbosity)
 
-#if MIN_VERSION_Cabal(3,14,0)
 -- https://github.com/haskell/cabal/issues/10559
 import Distribution.Simple.Compiler
        (PackageDB, PackageDBX (GlobalPackageDB, UserPackageDB, SpecificPackageDB))
@@ -179,22 +149,9 @@ import Distribution.Utils.Path
        (FileOrDir(..), RelativePath, Source, SymbolicPath, interpretSymbolicPathAbsolute, makeRelativePathEx,
         makeSymbolicPath)
 import qualified Distribution.Utils.Path as SymPath ((</>))
-#else
-import Distribution.Simple.Compiler
-       (PackageDB (GlobalPackageDB, UserPackageDB, SpecificPackageDB))
-import Distribution.Simple.Setup
-       (HaddockFlags (haddockDistPref, haddockVerbosity))
-#endif
 
-#if MIN_VERSION_directory(1,2,2)
 import System.Directory
        (makeAbsolute)
-#else
-import System.Directory
-       (getCurrentDirectory)
-import System.FilePath
-       (isAbsolute)
-#endif
 
 {- HLINT ignore "Use fewer imports" -}
 
@@ -202,50 +159,21 @@ import System.FilePath
 -- Compat
 -------------------------------------------------------------------------------
 
-#if !MIN_VERSION_base(4,11,0)
-(<&>) :: Functor f => f a -> (a -> b) -> f b
-(<&>) = flip fmap
-infixl 1 <&>
-#endif
 
 class CompatSymPath p q where
   (</>) :: p -> FilePath -> q
 infixr 5 </>
 instance CompatSymPath FilePath FilePath where
   (</>) = (System.FilePath.</>)
-#if MIN_VERSION_Cabal(3,14,0)
 instance CompatSymPath (SymbolicPath allowAbs ('Dir loc1))
                        (SymbolicPath allowAbs ('Dir loc2)) where
   dir </> name = dir SymPath.</> makeRelativePathEx name
-#endif
 
-#if MIN_VERSION_Cabal(3,14,0)
 unsymbolizePath = getSymbolicPath
-#else
-makeSymbolicPath :: FilePath -> FilePath
-makeSymbolicPath = id
-unsymbolizePath :: FilePath -> FilePath
-unsymbolizePath = id
-#endif
 
 
-#if !MIN_VERSION_directory(1,2,2)
-makeAbsolute :: FilePath -> IO FilePath
-makeAbsolute p | isAbsolute p = return p
-               | otherwise    = do
-    cwd <- getCurrentDirectory
-    return $ cwd </> p
-#endif
 
-#if !MIN_VERSION_Cabal(3,0,0)
-findFileEx :: verbosity -> [FilePath] -> FilePath -> IO FilePath
-findFileEx _ = findFile
-#endif
 
-#if !MIN_VERSION_Cabal(2,0,0)
-mkVersion :: [Int] -> Version
-mkVersion ds = Version ds []
-#endif
 
 -- Taken from Cabal: https://github.com/haskell/cabal/blob/edb808a0b8be67885876f998a3e89c0cd5e1c3f4/changelog.d/pr-11077
 mkVerbosityCompat
@@ -330,15 +258,8 @@ addDoctestsUserHook testsuiteName uh = uh
 -- | Convert only flags used by 'generateBuildModule'.
 haddockToBuildFlags :: HaddockFlags -> BuildFlags
 haddockToBuildFlags f =
-#if MIN_VERSION_Cabal(3,14,0)
   emptyBuildFlags
     { buildCommonFlags = haddockCommonFlags f }
-#else
-   emptyBuildFlags
-    { buildVerbosity = haddockVerbosity f
-    , buildDistPref  = haddockDistPref f
-    }
-#endif
 
 data Name = NameLib (Maybe String) | NameExe String deriving (Eq, Show)
 
@@ -391,14 +312,8 @@ generateBuildModule testSuiteName flags pkg lbi = do
   withTestLBI pkg lbi $ \suite suitecfg -> when (testName suite == fromString testSuiteName) $ do
 
     -- Locate autogen dir, to put our output into.
-#if MIN_VERSION_Cabal(3,14,0)
     let testAutogenDir = interpretSymbolicPathLBI lbi
                        $ autogenComponentModulesDir lbi suitecfg
-#elif MIN_VERSION_Cabal(1,25,0)
-    let testAutogenDir = autogenComponentModulesDir lbi suitecfg
-#else
-    let testAutogenDir = autogenModulesDir lbi
-#endif
     createDirectoryIfMissingVerbose verbosity True testAutogenDir
 
     let buildDoctestsFile = testAutogenDir </> "Build_doctests.hs"
@@ -439,14 +354,9 @@ generateBuildModule testSuiteName flags pkg lbi = do
 
     -- Next, for each component (library or executable), we get to Build_doctests
     -- the sets of flags needed to run doctest on that component.
-#if MIN_VERSION_Cabal(3,14,0)
     let getBuildDoctests :: (PackageDescription -> LocalBuildInfo -> (t -> ComponentLocalBuildInfo -> IO ()) -> b)
                          -> (t -> Name) -> (t -> [ModuleName]) -> (t -> Maybe (RelativePath Source File))
                          -> (t -> BuildInfo) -> b
-#else
-    let getBuildDoctests :: (PackageDescription -> LocalBuildInfo -> (t -> ComponentLocalBuildInfo -> IO ()) -> b)
-                         -> (t -> Name) -> (t -> [ModuleName]) -> (t -> Maybe FilePath) -> (t -> BuildInfo) -> b
-#endif
         getBuildDoctests withCompLBI mbCompName compExposedModules compMainIs compBuildInfo =
          withCompLBI pkg lbi $ \comp compCfg -> do
            let compBI = compBuildInfo comp
@@ -457,35 +367,18 @@ generateBuildModule testSuiteName flags pkg lbi = do
            let module_sources = modules
 
            -- We need the directory with the component's cabal_macros.h!
-#if MIN_VERSION_Cabal(3,14,0)
            let compAutogenDir = interpretSymbolicPathLBI lbi
                               $ autogenComponentModulesDir lbi compCfg
-#elif MIN_VERSION_Cabal(1,25,0)
-           let compAutogenDir = autogenComponentModulesDir lbi compCfg
-#else
-           let compAutogenDir = autogenModulesDir lbi
-#endif
 
            -- Lib sources and includes
            let iArgsSymbolic =
                   makeSymbolicPath compAutogenDir -- autogen dir
                 -- preprocessed files (.hsc -> .hs); "build" is hardcoded in Cabal.
                 : (distPref </> "build")
-#if MIN_VERSION_Cabal(3,14,0)
                 : hsSourceDirs compBI
-#elif MIN_VERSION_Cabal(3,5,0)
-                : (hsSourceDirs compBI <&> getSymbolicPath)
-#else
-                : hsSourceDirs compBI
-#endif
-#if MIN_VERSION_Cabal(3,14,0)
            pkgWorkdir <- absoluteWorkingDirLBI lbi
            let iArgsNoPrefix = iArgsSymbolic <&> interpretSymbolicPathAbsolute pkgWorkdir
            let includeArgs = includeDirs compBI <&> ("-I"++) . interpretSymbolicPathAbsolute pkgWorkdir
-#else
-           iArgsNoPrefix <- mapM makeAbsolute iArgsSymbolic
-           includeArgs <- mapM (fmap ("-I"++) . makeAbsolute) $ includeDirs compBI
-#endif
            -- We clear all includes, so the CWD isn't used.
            let iArgs' = map ("-i"++) iArgsNoPrefix
                iArgs  = "-i" : iArgs'
@@ -634,40 +527,20 @@ generateBuildModule testSuiteName flags pkg lbi = do
        isSpecific _                     = False
 
     mbLibraryName :: Library -> Name
-#if MIN_VERSION_Cabal(3,0,0)
     mbLibraryName = NameLib . fmap unUnqualComponentName . libraryNameString . libName
-#elif MIN_VERSION_Cabal(2,0,0)
-    -- Cabal-2.0 introduced internal libraries, which are named.
-    mbLibraryName = NameLib . fmap unUnqualComponentName . libName
-#else
-    -- Before that, there was only ever at most one library per
-    -- .cabal file, which has no name.
-    mbLibraryName _ = NameLib Nothing
-#endif
 
     executableName :: Executable -> String
-#if MIN_VERSION_Cabal(2,0,0)
     executableName = unUnqualComponentName . exeName
-#else
-    executableName = exeName
-#endif
 
 -- | In compat settings it's better to omit the type-signature
 testDeps :: ComponentLocalBuildInfo -> ComponentLocalBuildInfo
-#if MIN_VERSION_Cabal(2,0,0)
          -> [(UnitId, MungedPackageId)]
-#else
-         -> [(UnitId, PackageId)]
-#endif
 testDeps xs ys = nub $ componentPackageDeps xs ++ componentPackageDeps ys
 
 amendGPD
     :: TestSuiteName
     -> GenericPackageDescription
     -> GenericPackageDescription
-#if !(MIN_VERSION_Cabal(2,0,0))
-amendGPD _ gpd = gpd
-#else
 amendGPD testSuiteName gpd = gpd
     { condTestSuites = map f (condTestSuites gpd)
     }
@@ -697,4 +570,3 @@ amendGPD testSuiteName gpd = gpd
         bi' = bi { otherModules = om', autogenModules = am' }
         testSuite' = testSuite { testBuildInfo = bi' }
         condTree' = condTree { condTreeData = testSuite' }
-#endif

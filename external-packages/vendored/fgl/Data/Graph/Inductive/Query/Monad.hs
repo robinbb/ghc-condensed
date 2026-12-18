@@ -40,9 +40,6 @@ import Control.Applicative (Applicative(pure, (<*>)))
 import Control.Monad (ap, liftM, liftM2)
 import Data.Tree
 
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative (Applicative (..))
-#endif
 
 import Data.Graph.Inductive.Graph
 import Data.Graph.Inductive.Monad

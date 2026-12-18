@@ -1,7 +1,4 @@
 {-# LANGUAGE CPP #-}
-#if !(MIN_VERSION_base(4,11,0))
-{-# LANGUAGE Trustworthy #-}
-#endif
 
 -- | This module was written based on
 --   <http://hackage.haskell.org/package/reinterpret-cast-0.1.0/docs/src/Data-ReinterpretCast-Internal-ImplArray.html>.
@@ -18,7 +15,6 @@ module Data.Binary.FloatCast
 
 import Prelude (Double, Float)
 
-#if MIN_VERSION_base(4,11,0)
 
 import Data.Word (Word32, Word64)
 import GHC.Float (castWord32ToFloat, castFloatToWord32, castWord64ToDouble, castDoubleToWord64)
@@ -39,30 +35,3 @@ wordToDouble :: Word64 -> Double
 wordToDouble = castWord64ToDouble
 {-# INLINE wordToDouble #-}
 
-#else
-import Data.Word (Word32, Word64)
-import Data.Array.ST (newArray, readArray, MArray, STUArray)
-import Data.Array.Unsafe (castSTUArray)
-import GHC.ST (runST, ST)
-
-floatToWord :: Float -> Word32
-floatToWord x = runST (cast x)
-{-# INLINE floatToWord #-}
-
-wordToFloat :: Word32 -> Float
-wordToFloat x = runST (cast x)
-{-# INLINE wordToFloat #-}
-
-doubleToWord :: Double -> Word64
-doubleToWord x = runST (cast x)
-{-# INLINE doubleToWord #-}
-
-wordToDouble :: Word64 -> Double
-wordToDouble x = runST (cast x)
-{-# INLINE wordToDouble #-}
-
-cast :: (MArray (STUArray s) a (ST s),
-         MArray (STUArray s) b (ST s)) => a -> ST s b
-cast x = newArray (0 :: Int, 0) x >>= castSTUArray >>= flip readArray 0
-{-# INLINE cast #-}
-#endif

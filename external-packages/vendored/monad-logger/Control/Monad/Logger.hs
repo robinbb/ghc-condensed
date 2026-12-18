@@ -135,9 +135,7 @@ import Control.Concurrent.STM.TBChan
 import Control.Exception.Lifted (onException, bracket)
 import Control.Monad (liftM, when, void, forever)
 import Control.Monad.Base (MonadBase (liftBase), liftBaseDefault)
-#if MIN_VERSION_base(4, 9, 0)
 import qualified Control.Monad.Fail as Fail
-#endif
 import Control.Monad.IO.Unlift
 import Control.Monad.Loops (untilM)
 import Control.Monad.Trans.Control (MonadBaseControl (..), MonadTransControl (..), ComposeSt, defaultLiftBaseWith, defaultRestoreM)
@@ -145,17 +143,11 @@ import qualified Control.Monad.Trans.Class as Trans
 
 import Control.Monad.Trans.Resource (MonadResource (liftResourceT))
 import Control.Monad.Catch (MonadThrow (..), MonadCatch (..), MonadMask (..)
-#if MIN_VERSION_exceptions(0, 10, 0)
     , ExitCase (..)
-#endif
                            )
 
 import Control.Monad.Trans.Identity ( IdentityT)
 import Control.Monad.Trans.Maybe    ( MaybeT   )
-#if !MIN_VERSION_transformers(0, 6, 0)
-import Control.Monad.Trans.List     ( ListT    )
-import Control.Monad.Trans.Error    ( ErrorT, Error)
-#endif
 import Control.Monad.Trans.Except   ( ExceptT  )
 
 import Control.Monad.Trans.Reader   ( ReaderT  )
@@ -183,9 +175,7 @@ import Control.Monad.RWS.Class    ( MonadRWS )
 import Control.Monad.Reader.Class ( MonadReader (..) )
 import Control.Monad.State.Class  ( MonadState (..) )
 import Control.Monad.Writer.Class ( MonadWriter (..) )
-#if MIN_VERSION_mtl(2, 3, 1)
 import Control.Monad.Accum        ( MonadAccum (..) )
-#endif
 
 #if WITH_CALLSTACK
 import GHC.Stack as GHC
@@ -268,10 +258,6 @@ instance MonadLogger (Lazy.ST s) where monadLoggerLog _ _ _ = return ()
 
 #define DEF monadLoggerLog a b c d = Trans.lift $ monadLoggerLog a b c d
 instance MonadLogger m => MonadLogger (IdentityT m) where DEF
-#if !MIN_VERSION_transformers(0, 6, 0)
-instance MonadLogger m => MonadLogger (ListT m) where DEF
-instance (MonadLogger m, Error e) => MonadLogger (ErrorT e m) where DEF
-#endif
 instance MonadLogger m => MonadLogger (MaybeT m) where DEF
 instance MonadLogger m => MonadLogger (ExceptT e m) where DEF
 instance MonadLogger m => MonadLogger (ReaderT r m) where DEF
@@ -288,10 +274,6 @@ instance (MonadLogger m, Monoid w) => MonadLogger (Strict.RWST r w s m) where DE
 #undef DEF
 
 instance MonadLoggerIO m => MonadLoggerIO (IdentityT m)
-#if !MIN_VERSION_transformers(0, 6, 0)
-instance MonadLoggerIO m => MonadLoggerIO (ListT m)
-instance (MonadLoggerIO m, Error e) => MonadLoggerIO (ErrorT e m)
-#endif
 instance MonadLoggerIO m => MonadLoggerIO (MaybeT m)
 instance MonadLoggerIO m => MonadLoggerIO (ExceptT e m)
 instance MonadLoggerIO m => MonadLoggerIO (ReaderT r m)
@@ -427,11 +409,9 @@ instance MonadTransControl NoLoggingT where
     {-# INLINE liftWith #-}
     {-# INLINE restoreT #-}
 
-#if MIN_VERSION_base(4, 9, 0)
 -- | @since 0.3.30
 instance (Fail.MonadFail m) => Fail.MonadFail (NoLoggingT m) where
   fail = Trans.lift . Fail.fail
-#endif
 
 instance MonadBaseControl b m => MonadBaseControl b (NoLoggingT m) where
      type StM (NoLoggingT m) a = StM m a
@@ -447,18 +427,11 @@ instance MonadIO m => MonadLoggerIO (NoLoggingT m) where
 
 -- | @since 0.3.26
 instance MonadUnliftIO m => MonadUnliftIO (NoLoggingT m) where
-#if MIN_VERSION_unliftio_core(0, 1, 1)
   {-# INLINE withRunInIO #-}
   withRunInIO inner =
     NoLoggingT $
     withRunInIO $ \run ->
     inner (run . runNoLoggingT)
-#else
-  askUnliftIO =
-    NoLoggingT $
-    withUnliftIO $ \u ->
-    return (UnliftIO (unliftIO u . runNoLoggingT))
-#endif
 
 instance (Applicative m, Semigroup a) => Semigroup (NoLoggingT m a) where
   (<>) = liftA2 (<>)
@@ -550,7 +523,6 @@ instance MonadMask m => MonadMask (WriterLoggingT m) where
   uninterruptibleMask a = WriterLoggingT $ uninterruptibleMask $ \u -> unWriterLoggingT (a $ q u)
     where q u b = WriterLoggingT $ u (unWriterLoggingT b)
 
-#if MIN_VERSION_exceptions(0, 10, 0)
   generalBracket acquire release use = WriterLoggingT $ do
     ((b, _w12), (c, w123)) <- generalBracket
       (unWriterLoggingT acquire)
@@ -570,20 +542,6 @@ instance MonadMask m => MonadMask (WriterLoggingT m) where
         (a, w2) <- unWriterLoggingT (use resource)
         return (a, appendDList w1 w2))
     return ((b, c), w123)
-#elif MIN_VERSION_exceptions(0, 9, 0)
-  generalBracket acquire release releaseEx use =
-    WriterLoggingT $ generalBracket
-      (unWriterLoggingT acquire)
-      (\(x, w1) -> do
-          (y, w2) <- unWriterLoggingT (release x)
-          return (y, appendDList w1 w2))
-      (\(x, w1) ex -> do
-          (y, w2) <- unWriterLoggingT (releaseEx x ex)
-          return (y, appendDList w1 w2))
-      (\(x, w1) -> do
-          (y, w2) <- unWriterLoggingT (use x)
-          return (y, appendDList w1 w2))
-#endif
 
 instance (Applicative m, Semigroup a) => Semigroup (WriterLoggingT m a) where
   (<>) = liftA2 (<>)
@@ -596,14 +554,6 @@ instance (Applicative m, Monoid a) => Monoid (WriterLoggingT m a) where
 -- @since 0.2.2
 newtype LoggingT m a = LoggingT { runLoggingT :: (Loc -> LogSource -> LogLevel -> LogStr -> IO ()) -> m a }
 
-#if __GLASGOW_HASKELL__ < 710
-instance Monad m => Functor (LoggingT m) where
-    fmap = liftM
-
-instance Monad m => Applicative (LoggingT m) where
-    pure = return
-    (<*>) = ap
-#else
 instance Functor m => Functor (LoggingT m) where
     fmap f logger = LoggingT $ \loggerFn -> fmap f $ (runLoggingT logger) loggerFn
     {-# INLINE fmap #-}
@@ -615,18 +565,15 @@ instance Applicative m => Applicative (LoggingT m) where
                                        (runLoggingT loggerF) loggerFn
                                        <*> (runLoggingT loggerA) loggerFn
     {-# INLINE (<*>) #-}
-#endif
 
 -- | @since 0.3.40
 instance (Alternative m) => Alternative (LoggingT m) where
   empty = LoggingT (const empty)
   LoggingT x <|> LoggingT y = LoggingT (\f -> x f <|> y f)
 
-#if MIN_VERSION_base(4, 9, 0)
 -- | @since 0.3.30
 instance (Fail.MonadFail m) => Fail.MonadFail (LoggingT m) where
   fail = Trans.lift . Fail.fail
-#endif
 
 instance Monad m => Monad (LoggingT m) where
     LoggingT ma >>= f = LoggingT $ \r -> do
@@ -648,20 +595,11 @@ instance MonadMask m => MonadMask (LoggingT m) where
   uninterruptibleMask a =
     LoggingT $ \e -> uninterruptibleMask $ \u -> runLoggingT (a $ q u) e
       where q u (LoggingT b) = LoggingT (u . b)
-#if MIN_VERSION_exceptions(0, 10, 0)
   generalBracket acquire release use =
     LoggingT $ \e -> generalBracket
       (runLoggingT acquire e)
       (\x ec -> runLoggingT (release x ec) e)
       (\x -> runLoggingT (use x) e)
-#elif MIN_VERSION_exceptions(0, 9, 0)
-  generalBracket acquire release releaseEx use =
-    LoggingT $ \e -> generalBracket
-      (runLoggingT acquire e)
-      (\x -> runLoggingT (release x) e)
-      (\x y -> runLoggingT (releaseEx x y) e)
-      (\x -> runLoggingT (use x) e)
-#endif
 
 instance MonadResource m => MonadResource (LoggingT m) where
     liftResourceT = Trans.lift . liftResourceT
@@ -693,18 +631,11 @@ instance MonadIO m => MonadLoggerIO (LoggingT m) where
 
 -- | @since 0.3.26
 instance MonadUnliftIO m => MonadUnliftIO (LoggingT m) where
-#if MIN_VERSION_unliftio_core(0, 1, 1)
   {-# INLINE withRunInIO #-}
   withRunInIO inner =
     LoggingT $ \r ->
     withRunInIO $ \run ->
     inner (run . flip runLoggingT r)
-#else
-  askUnliftIO =
-    LoggingT $ \f ->
-    withUnliftIO $ \u ->
-    return (UnliftIO (unliftIO u . flip runLoggingT f))
-#endif
 
 instance (Applicative m, Semigroup a) => Semigroup (LoggingT m a) where
   (<>) = liftA2 (<>)
@@ -917,7 +848,6 @@ instance MonadWriter w m => MonadWriter w (NoLoggingT m) where
     listen = mapNoLoggingT listen
     pass   = mapNoLoggingT pass
     
-#if MIN_VERSION_mtl(2, 3, 1)
 -- | @since 0.3.41
 instance MonadAccum w m => MonadAccum w (LoggingT m) where
   accum = Trans.lift . accum
@@ -925,7 +855,6 @@ instance MonadAccum w m => MonadAccum w (LoggingT m) where
 -- | @since 0.3.41
 instance MonadAccum w m => MonadAccum w (NoLoggingT m) where
   accum = Trans.lift . accum
-#endif
 
 -- | dummy location, used with 'logWithoutLoc'
 --

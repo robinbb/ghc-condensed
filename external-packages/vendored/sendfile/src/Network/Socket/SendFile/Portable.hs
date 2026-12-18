@@ -25,11 +25,7 @@ import Network.Socket.SendFile.Util (wrapSendFile')
 import Prelude hiding (length)
 import System.IO (Handle, IOMode(..), SeekMode(..), hFileSize, hFlush, hIsEOF, hSeek, withBinaryFile)
 import System.Posix.Types (Fd(..))
-#ifdef __GLASGOW_HASKELL__
-#if __GLASGOW_HASKELL__ >= 611
 import System.IO.Error
-#endif
-#endif 
 
 
 sendFileMode :: String
@@ -75,12 +71,8 @@ sendFileIterS socket   inh  blockSize {- off -} remaining mBuf =
                   else Nothing
        let cont = sendFileIterS socket inh blockSize {- (off + (fromIntegral nsent)) -} (remaining `safeMinus` (fromIntegral nsent)) leftOver
        if nsent < (length buf)
-#if MIN_VERSION_network(3,0,0)
           then do fd <- fdSocket socket
                   return (WouldBlock (fromIntegral nsent) (Fd fd) cont)
-#else
-          then return (WouldBlock (fromIntegral nsent) (Fd $ fdSocket socket) cont)
-#endif
           else return (Sent       (fromIntegral nsent)                        cont)
     where
    nextBlock =

@@ -1,4 +1,4 @@
-#if defined(__GLASGOW_HASKELL__) || defined(__HUGS__)
+#if defined(__GLASGOW_HASKELL__)
 /* 
  * (c) The University of Glasgow 2002
  *

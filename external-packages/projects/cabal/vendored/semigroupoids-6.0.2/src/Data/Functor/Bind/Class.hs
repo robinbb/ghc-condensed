@@ -51,11 +51,9 @@ import Control.Monad.Trans.Except
 import Control.Monad.Trans.Identity
 import Control.Monad.Trans.Maybe
 import Control.Monad.Trans.Reader
-#if MIN_VERSION_transformers(0,5,6)
 import qualified Control.Monad.Trans.RWS.CPS as CPS
 import qualified Control.Monad.Trans.Writer.CPS as CPS
 import Semigroupoids.Internal
-#endif
 import qualified Control.Monad.Trans.RWS.Lazy as Lazy
 import qualified Control.Monad.Trans.State.Lazy as Lazy
 import qualified Control.Monad.Trans.Writer.Lazy as Lazy
@@ -88,10 +86,6 @@ import GHC.Generics as Generics
 import Language.Haskell.TH (Q)
 import Prelude hiding (id, (.))
 
-#if !(MIN_VERSION_transformers(0,6,0))
-import Control.Monad.Trans.Error
-import Control.Monad.Trans.List
-#endif
 
 #ifdef MIN_VERSION_containers
 import qualified Data.IntMap as IntMap
@@ -253,12 +247,6 @@ instance Apply Maybe where
   (<. ) = (<* )
   ( .>) = ( *>)
 
-#if !(MIN_VERSION_base(4,16,0))
-instance Apply Option where
-  (<.>) = (<*>)
-  (<. ) = (<* )
-  ( .>) = ( *>)
-#endif
 
 instance Apply Identity where
   (<.>) = (<*>)
@@ -318,14 +306,6 @@ instance (Hashable k, Eq k) => Apply (HashMap k) where
 instance (Functor m, Monad m) => Apply (MaybeT m) where
   (<.>) = apDefault
 
-#if !(MIN_VERSION_transformers(0,6,0))
--- ErrorT e is _not_ the same as Compose f (Either e)
-instance (Functor m, Monad m) => Apply (ErrorT e m) where
-  (<.>) = apDefault
-
-instance Apply m => Apply (ListT m) where
-  ListT f <.> ListT a = ListT $ (<.>) <$> f <.> a
-#endif
 
 instance (Functor m, Monad m) => Apply (ExceptT e m) where
   (<.>) = apDefault
@@ -355,12 +335,10 @@ instance Apply (Lazy.ST s) where
   (.>) = (*>)
 
 
-#if MIN_VERSION_transformers(0,5,6)
 -- | @since 5.3.6
 instance (Bind m) => Apply (CPS.WriterT w m) where
   mf <.> mx = mkWriterT $ \w ->
     unWriterT mf w >>- \(f, w') -> unWriterT (f <$> mx) w'
-#endif
 
 instance Bind m => Apply (Strict.StateT s m) where
   (<.>) = apDefault
@@ -376,12 +354,10 @@ instance (Bind m, Semigroup w) => Apply (Strict.RWST r w s m) where
 instance (Bind m, Semigroup w) => Apply (Lazy.RWST r w s m) where
   (<.>) = apDefault
 
-#if MIN_VERSION_transformers(0,5,6)
 -- | @since 5.3.6
 instance (Bind m) => Apply (CPS.RWST r w s m) where
   mf <.> mx = mkRWST $ \ r s w ->
     unRWST mf r s w >>- \(f, s', w') -> unRWST (f <$> mx) r s' w'
-#endif
 
 instance Apply (ContT r m) where
   ContT f <.> ContT v = ContT $ \k -> f $ \g -> v (k . g)
@@ -596,10 +572,6 @@ instance Bind (Lazy.ST s) where
 instance Bind Maybe where
   (>>-) = (>>=)
 
-#if !(MIN_VERSION_base(4,16,0))
-instance Bind Option where
-  (>>-) = (>>=)
-#endif
 
 instance Bind Identity where
   (>>-) = (>>=)
@@ -616,17 +588,6 @@ instance Monad m => Bind (WrappedMonad m) where
 instance (Functor m, Monad m) => Bind (MaybeT m) where
   (>>-) = (>>=) -- distributive law requires Monad to inject @Nothing@
 
-#if !(MIN_VERSION_transformers(0,6,0))
-instance (Apply m, Monad m) => Bind (ListT m) where
-  (>>-) = (>>=) -- distributive law requires Monad to inject @[]@
-
-instance (Functor m, Monad m) => Bind (ErrorT e m) where
-  m >>- k = ErrorT $ do
-    a <- runErrorT m
-    case a of
-      Left l -> return (Left l)
-      Right r -> runErrorT (k r)
-#endif
 
 instance (Functor m, Monad m) => Bind (ExceptT e m) where
   m >>- k = ExceptT $ do
@@ -652,12 +613,10 @@ instance (Bind m, Semigroup w) => Bind (Strict.WriterT w m) where
     Strict.runWriterT (k a) `returning` \ (b, w') ->
       (b, w <> w')
 
-#if MIN_VERSION_transformers(0,5,6)
 -- | @since 5.3.6
 instance (Bind m) => Bind (CPS.WriterT w m) where
   m >>- k = mkWriterT $ \ w ->
     unWriterT m w >>- \(a, w') -> unWriterT (k a) w'
-#endif
 
 instance Bind m => Bind (Lazy.StateT s m) where
   m >>- k = Lazy.StateT $ \s ->
@@ -683,12 +642,10 @@ instance (Bind m, Semigroup w) => Bind (Strict.RWST r w s m) where
     Strict.runRWST (k a) r s' `returning` \ (b, s'', w') ->
       (b, s'', w <> w')
 
-#if MIN_VERSION_transformers(0,5,6)
 -- | @since 5.3.6
 instance (Bind m) => Bind (CPS.RWST r w s m) where
   m >>- k = mkRWST $ \ r s w ->
     unRWST m r s w >>- \(a, s', w') -> unRWST (k a) r s' w'
-#endif
 
 instance Bind (ContT r m) where
   m >>- k = ContT $ \c -> runContT m $ \a -> runContT (k a) c

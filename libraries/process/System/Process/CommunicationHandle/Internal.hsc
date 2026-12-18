@@ -58,17 +58,8 @@ import GHC.IO.FD
   ( mkFD, setNonBlockingMode )
 import GHC.IO.Handle
   ( noNewlineTranslation )
-#if MIN_VERSION_base(4,16,0)
 import GHC.IO.Handle.Internals
   ( mkFileHandleNoFinalizer )
-#else
-import GHC.IO.IOMode
-  ( IOMode(..) )
-import GHC.IO.Handle.Types
-  ( HandleType(..) )
-import GHC.IO.Handle.Internals
-  ( mkHandle )
-#endif
 import System.Posix
   ( Fd(..)
   , FdOption(..), setFdOption
@@ -227,20 +218,7 @@ getGhcHandle (Fd fdint) = do
   -- The following copies over 'mkHandleFromFDNoFinalizer'
   fd <- setNonBlockingMode fd0 True
   let fd_str = "<file descriptor: " ++ show fd ++ ">"
-#  if MIN_VERSION_base(4,16,0)
   mkFileHandleNoFinalizer fd fd_str iomode Nothing noNewlineTranslation
-#  else
-  mkHandle fd fd_str (ioModeToHandleType iomode) True Nothing noNewlineTranslation
-    Nothing Nothing
-
-ioModeToHandleType :: IOMode -> HandleType
-ioModeToHandleType mode =
-  case mode of
-    ReadMode      -> ReadHandle
-    WriteMode     -> WriteHandle
-    ReadWriteMode -> ReadWriteHandle
-    AppendMode    -> AppendHandle
-#  endif
 #endif
 
 --------------------------------------------------------------------------------

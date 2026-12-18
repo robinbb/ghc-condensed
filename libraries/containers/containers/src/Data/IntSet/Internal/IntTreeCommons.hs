@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
-#ifdef __GLASGOW_HASKELL__
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE StandaloneDeriving #-}
-#endif
 
 -- |
 -- = WARNING
@@ -53,15 +51,7 @@ import Prelude (Num(negate, (-)), fromIntegral)
 import Data.Bits (Bits(..), countLeadingZeros)
 import Utils.Containers.Internal.BitUtil (iShiftRL)
 
-#ifdef __GLASGOW_HASKELL__
-#  if __GLASGOW_HASKELL__ >= 914
 import Language.Haskell.TH.Lift (Lift)
-#  else
-import Language.Haskell.TH.Syntax (Lift)
--- See Note [ Template Haskell Dependencies ]
-import Language.Haskell.TH ()
-#  endif
-#endif
 
 
 type Key = Int
@@ -76,9 +66,7 @@ type Key = Int
 newtype Prefix = Prefix { unPrefix :: Int }
   deriving Eq
 
-#ifdef __GLASGOW_HASKELL__
 deriving instance Lift Prefix
-#endif
 
 -- | Whether the @Int@ does not start with the given @Prefix@.
 --

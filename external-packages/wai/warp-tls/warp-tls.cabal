@@ -35,8 +35,7 @@ Library
   ghc-options:       -Wall
   if os(windows)
       Cpp-Options:   -DWINDOWS
-  if impl(ghc >= 8)
-      Default-Extensions:  Strict StrictData
+  Default-Extensions:  Strict StrictData
   Default-Language:     Haskell2010
 
 

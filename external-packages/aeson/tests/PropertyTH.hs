@@ -5,17 +5,10 @@ module PropertyTH ( templateHaskellTests ) where
 
 import Prelude.Compat
 
-#if !MIN_VERSION_base(4,16,0)
-import Data.Semigroup (Option(..))
-#endif
 import Encoders
 import Instances ()
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.QuickCheck (testProperty)
-#if !MIN_VERSION_base(4,16,0)
-import Test.QuickCheck ( (===) )
-import Types
-#endif
 import PropUtils
 
 
@@ -79,13 +72,6 @@ templateHaskellTests =
           , testProperty "Tagged"  (toParseJSON thOneConstructorParseJSONTagged  thOneConstructorToJSONTagged)
           ]
         ]
-#if !MIN_VERSION_base(4,16,0)
-      , testGroup "OptionField" [
-          testProperty "like Maybe" $
-          \x -> thOptionFieldToJSON (OptionField (Option x)) === thMaybeFieldToJSON (MaybeField x)
-        , testProperty "roundTrip" (toParseJSON thOptionFieldParseJSON thOptionFieldToJSON)
-        ]
-#endif
       ]
     , testGroup "toEncoding" [
         testProperty "NullaryString" $
@@ -131,9 +117,5 @@ templateHaskellTests =
       , testProperty "OneConstructorTagged" $
         thOneConstructorToJSONTagged `sameAs` thOneConstructorToEncodingTagged
 
-#if !MIN_VERSION_base(4,16,0)
-      , testProperty "OptionField" $
-        thOptionFieldToJSON `sameAs` thOptionFieldToEncoding
-#endif
       ]
     ]

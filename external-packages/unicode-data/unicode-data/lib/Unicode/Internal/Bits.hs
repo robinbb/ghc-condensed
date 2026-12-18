@@ -35,20 +35,14 @@ import GHC.Exts
        (Addr#, Int(..), Int#, Word(..), Word#, indexWord8OffAddr#,
         indexWord16OffAddr#, indexWord32OffAddr#,
         and#, word2Int#, uncheckedShiftL#)
-#if MIN_VERSION_base(4,16,0)
 import GHC.Exts (word8ToWord#, word16ToWord#, word32ToWord#)
-#endif
 #ifdef WORDS_BIGENDIAN
 import GHC.Exts
        (narrow16Word#, narrow32Word#,
         byteSwap16#, byteSwap32#)
 #endif
 
-#if MIN_VERSION_base(4,15,0)
 import GHC.Exts (unpackCString#)
-#else
-import GHC.CString (unpackCString#)
-#endif
 
 -- TODO: remove?
 -- {- | @lookupBit addr index@ looks up the bit stored at bit index @index@ using
@@ -85,11 +79,7 @@ lookupBit :: Addr# -> Int -> Int -> Bool
 lookupBit addr# (I# byteIndex#) (I# bitIndex#) =
     W# (word## `and#` bitMask##) /= 0
   where
-#if MIN_VERSION_base(4,16,0)
     word## = word8ToWord# (indexWord8OffAddr# addr# byteIndex#)
-#else
-    word## = indexWord8OffAddr# addr# byteIndex#
-#endif
     bitMask## = 1## `uncheckedShiftL#` bitIndex#
 
 {-| @lookupWord8AsInt addr index@ looks up for the @index@-th @8@-bits word in
@@ -113,11 +103,7 @@ lookupWord8AsInt#
   -> Int#  -- ^ Resulting word as 'Int'
 lookupWord8AsInt# addr# index# = word2Int# word##
   where
-#if MIN_VERSION_base(4,16,0)
     word## = word8ToWord# (indexWord8OffAddr# addr# index#)
-#else
-    word## = indexWord8OffAddr# addr# index#
-#endif
 
 lookupWord16AsInt
   :: Addr# -- ^ Bitmap address
@@ -132,15 +118,9 @@ lookupWord16AsInt#
 lookupWord16AsInt# addr# k# = word2Int# word##
     where
 #ifdef WORDS_BIGENDIAN
-#if MIN_VERSION_base(4,16,0)
     word## = narrow16Word# (byteSwap16# (word16ToWord# (indexWord16OffAddr# addr# k#)))
 #else
-    word## = narrow16Word# (byteSwap16# (indexWord16OffAddr# addr# k#))
-#endif
-#elif MIN_VERSION_base(4,16,0)
     word## = word16ToWord# (indexWord16OffAddr# addr# k#)
-#else
-    word## = indexWord16OffAddr# addr# k#
 #endif
 
 {-| @lookupWord32# addr index@ looks up for the @index@-th 32-bits word in
@@ -158,13 +138,7 @@ lookupWord32#
   -> Word# -- ^ Resulting word
 lookupWord32#
 #ifdef WORDS_BIGENDIAN
-#if MIN_VERSION_base(4,16,0)
     addr# k# = narrow32Word# (byteSwap32# (word32ToWord# (indexWord32OffAddr# addr# k#)))
 #else
-    addr# k# = narrow32Word# (byteSwap32# (indexWord32OffAddr# addr# k#))
-#endif
-#elif MIN_VERSION_base(4,16,0)
     addr# k# = word32ToWord# (indexWord32OffAddr# addr# k#)
-#else
-    = indexWord32OffAddr#
 #endif

@@ -175,10 +175,8 @@ import GHC.Internal.Data.Maybe
 import GHC.Internal.Data.Traversable ( Traversable(..) )
 import GHC.Internal.Data.Tuple
 
-#if __GLASGOW_HASKELL__ >= 1000
 import GHC.Internal.Err
 import GHC.Internal.Prim (seq)
-#endif
 import GHC.Internal.Base hiding ( foldr, mapM, sequence )
 import Text.Read
 import GHC.Internal.Enum

@@ -22,9 +22,6 @@ module Data.IMap
     , unsafeToAscList
     ) where
 
-#if !MIN_VERSION_base(4,20,0)
-import Data.List (foldl')
-#endif
 import Data.Monoid
 import Data.IntMap.Strict (IntMap)
 import GHC.Generics

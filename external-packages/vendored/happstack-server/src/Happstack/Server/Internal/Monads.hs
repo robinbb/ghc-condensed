@@ -15,16 +15,11 @@ import Control.Monad                             ( MonadPlus(mzero, mplus), ap, 
                                                  )
 import Control.Monad.Base                        ( MonadBase, liftBase )
 import Control.Monad.Catch                       ( MonadCatch(..), MonadMask(..), MonadThrow(..) )
-#if !MIN_VERSION_transformers(0,6,0)
-import Control.Monad.Trans.Error                 ( ErrorT, Error, mapErrorT )
-#endif
 import Control.Monad.Except                      ( MonadError, throwError
                                                  , catchError
                                                  )
-#if MIN_VERSION_base(4,9,0)
 import Control.Monad.Fail                        (MonadFail)
 import qualified Control.Monad.Fail              as Fail
-#endif
 import Control.Monad.Reader                      ( ReaderT(ReaderT), runReaderT
                                                  , MonadReader, ask, local, mapReaderT
                                                  )
@@ -79,11 +74,7 @@ type ServerPart a = ServerPartT IO a
 --
 -- see also: 'simpleHTTP', 'ServerMonad', 'FilterMonad', 'WebMonad', and 'HasRqData'
 newtype ServerPartT m a = ServerPartT { unServerPartT :: ReaderT Request (WebT m) a }
-#if MIN_VERSION_base(4,9,0)
     deriving (Monad, MonadFail, MonadPlus, Functor)
-#else
-    deriving (Monad, MonadPlus, Functor)
-#endif
 
 instance MonadCatch m => MonadCatch (ServerPartT m) where
     catch action handle = ServerPartT $ catch (unServerPartT action) (unServerPartT . handle)
@@ -481,9 +472,7 @@ instance Monad m => Monad (WebT m) where
     m >>= f = WebT $ unWebT m >>= unWebT . f
     {-# INLINE (>>=) #-}
 
-#if MIN_VERSION_base(4,9,0)
 instance MonadFail m => MonadFail (WebT m) where
-#endif
 
     fail s = lift (Fail.fail s)
 
@@ -772,24 +761,6 @@ instance (WebMonad a m, Monoid w) => WebMonad a (Strict.RWST r w s m) where
 
 -- ErrorT
 
-#if !MIN_VERSION_transformers(0,6,0)
-instance (Error e, ServerMonad m) => ServerMonad (ErrorT e m) where
-    askRq     = lift askRq
-    localRq f = mapErrorT $ localRq f
-
-instance (Error e, FilterMonad a m) => FilterMonad a (ErrorT e m) where
-    setFilter f   = lift $ setFilter f
-    composeFilter = lift . composeFilter
-    getFilter m = mapErrorT (\m' ->
-                                 do (eb, f) <- getFilter m'
-                                    case eb of
-                                      (Left e)  -> return (Left e)
-                                      (Right b) -> return $ Right (b, f)
-                  ) m
-
-instance (Error e, WebMonad a m) => WebMonad a (ErrorT e m) where
-    finishWith    = lift . finishWith
-#endif
 
 -- ExceptT
 

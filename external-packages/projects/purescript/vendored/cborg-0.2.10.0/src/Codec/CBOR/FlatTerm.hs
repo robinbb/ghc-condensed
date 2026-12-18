@@ -54,9 +54,7 @@ import           GHC.Int   (Int64(I64#))
 import           GHC.Word  (Word64(W64#))
 import           GHC.Exts  (Word64#, Int64#)
 #endif
-#if 1
 import           GHC.Exts  (word8ToWord#)
-#endif
 import           GHC.Word  (Word(W#), Word8(W8#))
 import           GHC.Exts  (Int(I#), Int#, Word#, Float#, Double#)
 import           GHC.Float (Float(F#), Double(D#), float2Double)
@@ -180,11 +178,7 @@ decodePreEncoded bs0 =
 
     collectOutput :: Read.IDecode s TermToken -> ST.Lazy.ST s FlatTerm
     collectOutput (Read.Fail _ _ err) =
-#if MIN_VERSION_base(4,17,0)
                                         error
-#else
-                                        fail
-#endif
 
                                              $ "toFlatTerm: encodePreEncoded "
                                             ++ "used with invalid CBOR: "
@@ -731,11 +725,7 @@ unW# :: Word -> Word#
 unW#   (W#  w#) = w#
 
 unW8# :: Word8 -> Word#
-#if 1
 unW8#  (W8# w#) = word8ToWord# w#
-#else
-unW8#  (W8# w#) = w#
-#endif
 
 unF# :: Float -> Float#
 unF#   (F#   f#) = f#

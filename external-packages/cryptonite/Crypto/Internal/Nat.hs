@@ -26,14 +26,10 @@ integralNatVal = fromInteger . natVal
 
 type family IsLE (bitlen :: Nat) (n :: Nat) (c :: Bool) where
     IsLE _ _ 'True  = 'True
-#if MIN_VERSION_base(4,9,0)
     IsLE bitlen n 'False = TypeError
       (     ('Text "bitlen " ':<>: 'ShowType bitlen ':<>: 'Text " is greater than " ':<>: 'ShowType n)
       ':$$: ('Text "You have tried to use an invalid Digest size. Please, refer to the documentation.")
       )
-#else
-    IsLE bitlen n 'False = 'False
-#endif
 
 -- | ensure the given `bitlen` is lesser or equal to `n`
 --
@@ -41,14 +37,10 @@ type IsAtMost  (bitlen :: Nat) (n :: Nat) = IsLE bitlen n (bitlen <=? n) ~ 'True
 
 type family IsGE (bitlen :: Nat) (n :: Nat) (c :: Bool) where
     IsGE _ _ 'True  = 'True
-#if MIN_VERSION_base(4,9,0)
     IsGE bitlen n 'False = TypeError
       (     ('Text "bitlen " ':<>: 'ShowType bitlen ':<>: 'Text " is lesser than " ':<>: 'ShowType n)
       ':$$: ('Text "You have tried to use an invalid Digest size. Please, refer to the documentation.")
       )
-#else
-    IsGE bitlen n 'False = 'False
-#endif
 
 -- | ensure the given `bitlen` is greater or equal to `n`
 --
@@ -124,7 +116,6 @@ type family Div8 (bitLen :: Nat) where
 
 type family IsDiv8 (bitLen :: Nat) (n :: Nat) where
     IsDiv8 _ 0 = 'True
-#if MIN_VERSION_base(4,9,0)
     IsDiv8 bitLen 1 = TypeError ('Text "bitLen " ':<>: 'ShowType bitLen ':<>: 'Text " is not divisible by 8")
     IsDiv8 bitLen 2 = TypeError ('Text "bitLen " ':<>: 'ShowType bitLen ':<>: 'Text " is not divisible by 8")
     IsDiv8 bitLen 3 = TypeError ('Text "bitLen " ':<>: 'ShowType bitLen ':<>: 'Text " is not divisible by 8")
@@ -132,15 +123,6 @@ type family IsDiv8 (bitLen :: Nat) (n :: Nat) where
     IsDiv8 bitLen 5 = TypeError ('Text "bitLen " ':<>: 'ShowType bitLen ':<>: 'Text " is not divisible by 8")
     IsDiv8 bitLen 6 = TypeError ('Text "bitLen " ':<>: 'ShowType bitLen ':<>: 'Text " is not divisible by 8")
     IsDiv8 bitLen 7 = TypeError ('Text "bitLen " ':<>: 'ShowType bitLen ':<>: 'Text " is not divisible by 8")
-#else
-    IsDiv8 _ 1 = 'False
-    IsDiv8 _ 2 = 'False
-    IsDiv8 _ 3 = 'False
-    IsDiv8 _ 4 = 'False
-    IsDiv8 _ 5 = 'False
-    IsDiv8 _ 6 = 'False
-    IsDiv8 _ 7 = 'False
-#endif
     IsDiv8 _ n = IsDiv8 n (Mod8 n)
 
 type family Mod8 (n :: Nat) where

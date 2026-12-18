@@ -25,9 +25,6 @@ import qualified Data.Text as Text
 import Skylighting.Types
 import qualified Data.Map as M
 import Data.Maybe (fromMaybe)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-#endif
 
 -- | Formats tokens as Typst using custom commands inside
 -- @|@ characters. Assumes that @|@ is defined as a short verbatim

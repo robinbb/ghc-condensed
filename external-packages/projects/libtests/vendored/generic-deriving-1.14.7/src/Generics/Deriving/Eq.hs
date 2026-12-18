@@ -511,7 +511,6 @@ instance GEq m => GEq (WrappedMonoid m) where
 instance GEq a => GEq (ZipList a) where
   geq = geqdefault
 
-#if MIN_VERSION_base(4,10,0)
 instance GEq CBool where
   geq = (==)
 
@@ -554,4 +553,3 @@ instance GEq CKey where
 instance GEq CTimer where
   geq = (==)
 # endif
-#endif

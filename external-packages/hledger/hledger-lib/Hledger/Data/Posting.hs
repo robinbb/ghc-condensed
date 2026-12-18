@@ -111,9 +111,6 @@ import Data.Function ((&))
 import Data.Map qualified as M
 import Data.Maybe (fromMaybe, isJust, mapMaybe)
 import Data.List (sort, union)
-#if !MIN_VERSION_base(4,20,0)
-import Data.List (foldl')
-#endif
 import Data.Set qualified as S
 import Data.Text (Text)
 import Data.Text qualified as T

@@ -1,11 +1,9 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
-#if defined(__GLASGOW_HASKELL__)
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 {-# OPTIONS_HADDOCK not-home #-}
 
@@ -384,9 +382,6 @@ import Control.Applicative (liftA3)
 import Data.Functor.Classes
 import Data.Semigroup (stimesIdempotentMonoid)
 import Data.Semigroup (Arg(..), Semigroup(stimes))
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup((<>)))
-#endif
 import Control.Applicative (Const (..))
 import Control.DeepSeq (NFData(rnf),NFData1(liftRnf),NFData2(liftRnf2))
 import qualified Data.Foldable as Foldable
@@ -405,22 +400,12 @@ import Utils.Containers.Internal.EqOrdUtil (EqM(..), OrdM(..))
 import Utils.Containers.Internal.BitUtil (wordSize)
 #endif
 
-#if __GLASGOW_HASKELL__
 import GHC.Exts (build, lazy)
-#  if __GLASGOW_HASKELL__ >= 914
 import Language.Haskell.TH.Lift (Lift)
-#  else
-import Language.Haskell.TH.Syntax (Lift)
--- See Note [ Template Haskell Dependencies ]
-import Language.Haskell.TH ()
-#  endif
 import qualified GHC.Exts as GHCExts
 import Data.Data
 import Data.Coerce
-#endif
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
 import Text.Read hiding (lift)
-#endif
 import qualified Control.Category as Category
 
 {--------------------------------------------------------------------
@@ -468,22 +453,15 @@ data Map k a  = Bin {-# UNPACK #-} !Size !k a !(Map k a) !(Map k a)
 
 type Size     = Int
 
-#ifdef __GLASGOW_HASKELL__
 type role Map nominal representational
-#endif
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.6.6
 deriving instance (Lift k, Lift a) => Lift (Map k a)
-#endif
 
 -- | @mempty@ = 'empty'
 instance (Ord k) => Monoid (Map k v) where
     mempty  = empty
     mconcat = unions
-#if !MIN_VERSION_base(4,11,0)
-    mappend = (<>)
-#endif
 
 -- | @(<>)@ = 'union'
 --
@@ -492,7 +470,6 @@ instance (Ord k) => Semigroup (Map k v) where
     (<>)    = union
     stimes  = stimesIdempotentMonoid
 
-#if __GLASGOW_HASKELL__
 
 {--------------------------------------------------------------------
   A Data instance
@@ -516,7 +493,6 @@ fromListConstr = mkConstr mapDataType "fromList" [] Prefix
 mapDataType :: DataType
 mapDataType = mkDataType "Data.Map.Internal.Map" [fromListConstr]
 
-#endif
 
 {--------------------------------------------------------------------
   Query
@@ -760,10 +736,6 @@ insert kx0 = go kx0 kx0
                | otherwise -> Bin sz (lazy orig) x l r
 {-# INLINABLE insert #-}
 
-#ifndef __GLASGOW_HASKELL__
-lazy :: a -> a
-lazy a = a
-#endif
 
 -- [Note: Avoiding worker/wrapper]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -999,9 +971,7 @@ pop k0 t0 = case go k0 t0 of
 -- returns `(# (# (# #) | a #), Map k a #)`.
 
 data Popped k a = Popped
-#if __GLASGOW_HASKELL__ >= 906
   {-# UNPACK #-}
-#endif
   !(Maybe a)
   !(Map k a)
 
@@ -1203,7 +1173,6 @@ alterF :: (Functor f, Ord k)
        => (Maybe a -> f (Maybe a)) -> k -> Map k a -> f (Map k a)
 alterF f k m = atKeyImpl Lazy k f m
 
-#ifdef __GLASGOW_HASKELL__
 {-# INLINE [2] alterF #-}
 
 -- We can save a little time by recognizing the special case of
@@ -1217,7 +1186,6 @@ alterF f k m = atKeyImpl Lazy k f m
 {-# RULES
 "alterF/Identity" forall k f . alterF f k = atKeyIdentity k f
  #-}
-#endif
 
 atKeyImpl :: (Functor f, Ord k) =>
       AreWeStrict -> k -> (Maybe a -> f (Maybe a)) -> Map k a -> f (Map k a)
@@ -1260,9 +1228,7 @@ alterFCutoff = case wordSize of
 -- On GHC >=9.6 we can unpack sum types, so we unbox the Maybe to avoid the
 -- allocation.
 data TraceResult a = TraceResult
-#if __GLASGOW_HASKELL__ >= 906
   {-# UNPACK #-}
-#endif
   !(Maybe a)
   {-# UNPACK #-} !BitQueue
 
@@ -1309,11 +1275,9 @@ replaceAlong q  x (Bin sz ky y l r) =
         Just (True,tl) -> Bin sz ky y l (replaceAlong tl x r)
         Nothing -> Bin sz ky x l r
 
-#ifdef __GLASGOW_HASKELL__
 atKeyIdentity :: Ord k => k -> (Maybe a -> Identity (Maybe a)) -> Map k a -> Identity (Map k a)
 atKeyIdentity k f t = Identity (alter (coerce f) k t)
 {-# INLINABLE atKeyIdentity #-}
-#endif
 
 #ifdef DEFINE_ALTERF_FALLBACK
 -- When the map is too large to use a bit queue, we fall back to
@@ -3090,13 +3054,11 @@ map f = go where
 -- a big difference if someone uses `map (const x) m` instead
 -- of `x <$ m`; it doesn't seem to do any harm.
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] map #-}
 {-# RULES
 "map/map" forall f g xs . map f (map g xs) = map (f . g) xs
 "map/coerce" map coerce = coerce
  #-}
-#endif
 
 -- | \(O(n)\). Map a function over all values in the map.
 --
@@ -3107,7 +3069,6 @@ mapWithKey :: (k -> a -> b) -> Map k a -> Map k b
 mapWithKey _ Tip = Tip
 mapWithKey f (Bin sx kx x l r) = Bin sx kx (f kx x) (mapWithKey f l) (mapWithKey f r)
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] mapWithKey #-}
 {-# RULES
 "mapWithKey/mapWithKey" forall f g xs . mapWithKey f (mapWithKey g xs) =
@@ -3117,7 +3078,6 @@ mapWithKey f (Bin sx kx x l r) = Bin sx kx (f kx x) (mapWithKey f l) (mapWithKey
 "map/mapWithKey" forall f g xs . map f (mapWithKey g xs) =
   mapWithKey (\k a -> f (g k a)) xs
  #-}
-#endif
 
 -- | \(O(n)\).
 -- @'traverseWithKey' f m == 'fromList' \<$\> 'traverse' (\\(k, v) -> (,) k \<$\> f k v) ('toList' m)@
@@ -3440,14 +3400,10 @@ argSet (Bin sz kx x l r) = Set.Bin sz (Arg kx x) (argSet l) (argSet r)
 -- > fromSet (\k -> replicate k 'a') (Data.Set.fromList [3,5]) == fromList [(3,"aaa"), (5,"aaaaa")]
 
 fromSet :: (k -> a) -> Set k -> Map k a
-#ifdef __GLASGOW_HASKELL__
 fromSet =
   (coerce :: ((k -> Identity a) -> Set k -> Identity (Map k a))
           -> (k -> a) -> Set k -> Map k a)
     fromSetA
-#else
-fromSet f = runIdentity . fromSetA (pure . f)
-#endif
 
 -- | \(O(n)\). Build a map from a 'Set' of keys and a function which for each
 -- key computes its value in an 'Applicative' context.
@@ -3473,14 +3429,10 @@ fromSetA f (Set.Bin sz x l r) =
 --
 -- @since 0.8.1
 fromSetMaybe :: (k -> Maybe a) -> Set k -> Map k a
-#ifdef __GLASGOW_HASKELL__
 fromSetMaybe =
   (coerce :: ((k -> Identity (Maybe a)) -> Set k -> Identity (Map k a))
           -> (k -> Maybe a) -> Set k -> Map k a)
      fromSetMaybeA
-#else
-fromSetMaybe f s = runIdentity (fromSetMaybeA (Identity . f) s)
-#endif
 
 -- | \(O(n)\). Build a map from a 'Set' of keys and a function which for each
 -- key optionally computes its values in an 'Applicative' context.
@@ -3510,13 +3462,11 @@ fromArgSet (Set.Bin sz (Arg x v) l r) = Bin sz x v (fromArgSet l) (fromArgSet r)
   Lists
 --------------------------------------------------------------------}
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.5.6.2
 instance (Ord k) => GHCExts.IsList (Map k v) where
   type Item (Map k v) = (k,v)
   fromList = fromList
   toList   = toList
-#endif
 
 -- | \(O(n \log n)\). Build a map from a list of key\/value pairs.
 -- If the list contains more than one value for the same key, the last value
@@ -3640,7 +3590,6 @@ toDescList :: Map k a -> [(k,a)]
 toDescList = foldlWithKey (\xs k x -> (k,x):xs) []
 
 -- List fusion for the list generating functions.
-#if __GLASGOW_HASKELL__
 -- The foldrFB and foldlFB are fold{r,l}WithKey equivalents, used for list fusion.
 -- They are important to convert unfused methods back, see mapFB in prelude.
 foldrFB :: (k -> a -> b -> b) -> b -> Map k a -> b
@@ -3672,7 +3621,6 @@ foldlFB = foldlWithKey
 {-# RULES "Map.toAscListBack" [1] foldrFB (\k x xs -> (k, x) : xs) [] = toAscList #-}
 {-# RULES "Map.toDescList" [~1] forall m . toDescList m = build (\c n -> foldlFB (\xs k x -> c (k,x) xs) n m) #-}
 {-# RULES "Map.toDescListBack" [1] foldlFB (\xs k x -> (k, x) : xs) [] = toDescList #-}
-#endif
 
 {--------------------------------------------------------------------
   Building trees from ascending/descending lists can be done in linear time.
@@ -3938,9 +3886,7 @@ filterGt !b (Bin _ kx x l r) =
   case compare b kx of LT -> link kx x (filterGt b l) r
                        EQ -> r
                        GT -> filterGt b r
-#if __GLASGOW_HASKELL__
 {-# INLINABLE filterGt #-}
-#endif
 
 filterLt :: Ord k => k -> Map k v -> Map k v
 filterLt !_ Tip = Tip
@@ -3948,9 +3894,7 @@ filterLt !b (Bin _ kx x l r) =
   case compare kx b of LT -> link kx x l (filterLt b r)
                        EQ -> l
                        GT -> filterLt b l
-#if __GLASGOW_HASKELL__
 {-# INLINABLE filterLt #-}
-#endif
 -}
 
 {--------------------------------------------------------------------
@@ -4534,10 +4478,8 @@ instance (Ord k, Read k) => Read1 (Map k) where
 --------------------------------------------------------------------}
 instance Functor (Map k) where
   fmap f m  = map f m
-#ifdef __GLASGOW_HASKELL__
   _ <$ Tip = Tip
   a <$ (Bin sx kx _ l r) = Bin sx kx a (a <$ l) (a <$ r)
-#endif
 
 -- | Traverses in order of increasing key.
 instance Traversable (Map k) where
@@ -4636,19 +4578,12 @@ instance NFData2 Map where
   Read
 --------------------------------------------------------------------}
 instance (Ord k, Read k, Read e) => Read (Map k e) where
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
   readPrec = parens $ prec 10 $ do
     Ident "fromList" <- lexP
     xs <- readPrec
     return (fromList xs)
 
   readListPrec = readListPrecDefault
-#else
-  readsPrec p = readParen (p > 10) $ \ r -> do
-    ("fromList",s) <- lex r
-    (xs,t) <- reads s
-    return (fromList xs,t)
-#endif
 
 {--------------------------------------------------------------------
   Show

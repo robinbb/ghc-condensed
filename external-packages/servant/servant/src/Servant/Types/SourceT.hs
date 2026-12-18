@@ -149,17 +149,6 @@ instance (Applicative m, Show1 m) => Show1 (StepT m) where
 instance (Applicative m, Show1 m, Show a) => Show (StepT m a) where
     showsPrec = showsPrec1
 
-#if !MIN_VERSION_transformers(0,6,0)
--- Since transformers-0.6, MonadTrans only works on Monads.
--- StepT isn't necesssarily a monad. It doesn't have the Monad instance.
--- See https://gitlab.haskell.org/ghc/ghc/-/issues/19922
-
--- | >>> lift [1,2,3] :: StepT [] Int
--- Effect [Yield 1 Stop,Yield 2 Stop,Yield 3 Stop]
---
-instance MonadTrans StepT where
-    lift = Effect . fmap (`Yield` Stop)
-#endif
 
 instance MFunctor StepT where
     hoist f = go where

@@ -16,7 +16,7 @@ module System.PosixCompat.Temp (
 
 import System.Posix.Temp
 
-#elif defined(__GLASGOW_HASKELL__)
+#else
 -- Window/WASM w/ GHC, we have fdToHandle so we
 -- can use our own implementation of mkstemp.
 
@@ -38,16 +38,5 @@ mkstemp template = do
 
 foreign import ccall unsafe "unixcompat_mkstemp"
     c_mkstemp :: CString -> IO CInt
-
-#else
--- Windows w/o GHC, we don't have fdToHandle :(
-
-import System.IO (Handle)
-import System.IO.Error (mkIOError, illegalOperationErrorType)
-
-mkstemp :: String -> IO (FilePath, Handle)
-mkstemp _ = ioError $ mkIOError illegalOperationErrorType x Nothing Nothing
-  where
-    x = "System.PosixCompat.Temp.mkstemp: not supported"
 
 #endif

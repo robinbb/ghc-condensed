@@ -77,32 +77,15 @@ import Data.Foldable as F
 import Data.Functor.Identity
 import Data.Complex
 
-#if __GLASGOW_HASKELL__ >= 800
 import Data.List.NonEmpty (NonEmpty(..))
-#endif
 
-#if __GLASGOW_HASKELL__ < 710
-import Data.Traversable
-#endif
 
-#if __GLASGOW_HASKELL__ >= 708
 import Data.Coerce
-#else
-import Unsafe.Coerce
-#endif
 
 -- We don't depend on the call-stack package because building an extra
 -- package is likely slower than adding several lines of code here.
-#if MIN_VERSION_base(4,9,0)
 import Data.Kind (Type)
 import GHC.Stack (HasCallStack)
-#elif MIN_VERSION_base(4,8,1)
-import qualified GHC.Stack as GHC
-type HasCallStack = (?callStack :: GHC.CallStack)
-#else
-import GHC.Exts (Constraint)
-type HasCallStack = (() :: Constraint)
-#endif
 
 {- |
 'traversed' traverses any 'Traversable' container (list, vector, @Map@, 'Maybe', you name it):
@@ -235,31 +218,22 @@ instance (a~a', b~b') => Each (Either a a') (Either b b') a b where
   each f (Right a ) = Right <$> f a
   {-# INLINE each #-}
 
-#if __GLASGOW_HASKELL__ >= 800
 instance Each (NonEmpty a) (NonEmpty b) a b where
   each = traversed
   {-# INLINE each #-}
-#endif
 
 -- NOTE: when adding new instances of 'Each', update the docs for 'each'.
 
-#if MIN_VERSION_base(4,9,0)
 type family Index (s :: Type) :: Type
 type family IxValue (m :: Type) :: Type
-#else
-type family Index (s :: *) :: *
-type family IxValue (m :: *) :: *
-#endif
 
 type instance Index   (e -> _) = e
 type instance IxValue (_ -> a) = a
 type instance Index   [_] = Int
 type instance IxValue [a] = a
 
-#if __GLASGOW_HASKELL__ >= 800
 type instance Index   (NonEmpty _) = Int
 type instance IxValue (NonEmpty a) = a
-#endif
 
 class Ixed m where
   {- |
@@ -288,7 +262,6 @@ maximum0 = 'maximum' 'Lens.Micro.&' 'ix' [] 'Lens.Micro..~' 0
 
 The following instances are provided in this package:
 
-#if __GLASGOW_HASKELL__ >= 800
 @
 'ix' :: 'Int' -> 'Traversal'' [a] a
 
@@ -296,13 +269,6 @@ The following instances are provided in this package:
 
 'ix' :: ('Eq' e) => e -> 'Traversal'' (e -> a) a
 @
-#else
-@
-'ix' :: 'Int' -> 'Traversal'' [a] a
-
-'ix' :: ('Eq' e) => e -> 'Traversal'' (e -> a) a
-@
-#endif
 
 You can also use 'ix' with types from <http://hackage.haskell.org/package/array array>, <http://hackage.haskell.org/package/bytestring bytestring>, and <http://hackage.haskell.org/package/containers containers> by using <http://hackage.haskell.org/package/microlens-ghc microlens-ghc>, or additionally with types from <http://hackage.haskell.org/package/vector vector>, <http://hackage.haskell.org/package/text text>, and <http://hackage.haskell.org/package/unordered-containers unordered-containers> by using <http://hackage.haskell.org/package/microlens-platform microlens-platform>.
   -}
@@ -361,14 +327,12 @@ instance Ixed [a] where
     go (a:as) i = (a:) <$> (go as $! i - 1)
   {-# INLINE ix #-}
 
-#if __GLASGOW_HASKELL__ >= 800
 instance Ixed (NonEmpty a) where
   ix k f xs0 | k < 0 = pure xs0
              | otherwise = go xs0 k where
     go (a:|as) 0 = (:|as) <$> f a
     go (a:|as) i = (a:|) <$> ix (i - 1) f as
   {-# INLINE ix #-}
-#endif
 
 class Cons s t a b | s -> a, t -> b, s b -> t, t a -> s where
   _Cons :: Traversal s t (a,s) (b,t)
@@ -422,11 +386,6 @@ stripDiacritics = ...
 -- Coerce compatibility shim
 ----------------------------------------------------------------------------
 
-#if __GLASGOW_HASKELL__ < 708
-coerce :: a -> b
-coerce = unsafeCoerce
-{-# INLINE coerce #-}
-#endif
 
 ----------------------------------------------------------------------------
 -- Coerce-like composition
@@ -436,19 +395,11 @@ coerce = unsafeCoerce
 -- bug, but our version is restricted enough that we don't need it. See
 -- <https://github.com/ekmett/lens/commit/cde2fc39c0dba413d1a6f814b47bd14431a5e339>
 
-#if __GLASGOW_HASKELL__ >= 708
 ( #. ) :: Coercible c b => (b -> c) -> (a -> b) -> (a -> c)
 ( #. ) _ = coerce (\x -> x :: b) :: forall a b. Coercible b a => a -> b
 
 ( .# ) :: Coercible b a => (b -> c) -> (a -> b) -> (a -> c)
 ( .# ) pbc _ = coerce pbc
-#else
-( #. ) :: (b -> c) -> (a -> b) -> (a -> c)
-( #. ) _ = unsafeCoerce
-
-( .# ) :: (b -> c) -> (a -> b) -> (a -> c)
-( .# ) pbc _ = unsafeCoerce pbc
-#endif
 
 {-# INLINE ( #. ) #-}
 {-# INLINE ( .# ) #-}

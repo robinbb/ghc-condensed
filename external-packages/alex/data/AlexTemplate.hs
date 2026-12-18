@@ -12,15 +12,9 @@
 #  define IBOX(n) (I# (n))
 #  define FAST_INT Int#
 -- Do not remove this comment. Required to fix CPP parsing when using GCC and a clang-compiled alex.
-#  if __GLASGOW_HASKELL__ > 706
 #    define CMP_GEQ(n,m) (((n) >=# (m)) :: Int#)
 #    define CMP_EQ(n,m) (((n) ==# (m)) :: Int#)
 #    define CMP_MKBOOL(x) ((GHC.Exts.tagToEnum# (x)) :: Bool)
-#  else
-#    define CMP_GEQ(n,m) (((n) >= (m)) :: Bool)
-#    define CMP_EQ(n,m) (((n) == (m)) :: Bool)
-#    define CMP_MKBOOL(x) ((x) :: Bool)
-#  endif
 #  define GTE(n,m) CMP_MKBOOL(CMP_GEQ(n,m))
 #  define EQ(n,m) CMP_MKBOOL(CMP_EQ(n,m))
 #  define PLUS(n,m) (n +# m)
@@ -48,9 +42,7 @@ data AlexAddr = AlexA# Addr#
 {-# INLINE alexIndexInt16OffAddr #-}
 alexIndexInt16OffAddr :: AlexAddr -> Int# -> Int#
 alexIndexInt16OffAddr (AlexA# arr) off =
-#if __GLASGOW_HASKELL__ >= 901
   GHC.Exts.int16ToInt# -- qualified import because it doesn't exist on older GHC's
-#endif
 #ifdef WORDS_BIGENDIAN
   (GHC.Exts.word16ToInt16# (GHC.Exts.wordToWord16# (GHC.Exts.byteSwap16# (GHC.Exts.word16ToWord# (GHC.Exts.int16ToWord16#
 #endif
@@ -66,9 +58,7 @@ alexIndexInt16OffAddr = (Data.Array.!)
 {-# INLINE alexIndexInt32OffAddr #-}
 alexIndexInt32OffAddr :: AlexAddr -> Int# -> Int#
 alexIndexInt32OffAddr (AlexA# arr) off =
-#if __GLASGOW_HASKELL__ >= 901
   GHC.Exts.int32ToInt# -- qualified import because it doesn't exist on older GHC's
-#endif
 #ifdef WORDS_BIGENDIAN
   (GHC.Exts.word32ToInt32# (GHC.Exts.wordToWord32# (GHC.Exts.byteSwap32# (GHC.Exts.word32ToWord# (GHC.Exts.int32ToWord32#
 #endif

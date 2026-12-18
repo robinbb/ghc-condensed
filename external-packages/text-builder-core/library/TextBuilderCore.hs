@@ -32,11 +32,7 @@ import qualified Data.Text.Internal as TextInternal
 import qualified Data.Text.Lazy as TextLazy
 import TextBuilderCore.Prelude
 
-#if MIN_VERSION_text(2,0,0)
 import qualified TextBuilderCore.Utf8View as Utf8View
-#else
-import qualified TextBuilderCore.Utf16View as Utf16View
-#endif
 
 -- |
 -- Composable specification of how to efficiently construct strict 'Text'.
@@ -141,18 +137,10 @@ string string' =
 -- | Strict text.
 {-# INLINEABLE text #-}
 text :: Text -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 text (TextInternal.Text array offset length') =
   TextBuilder length' \builderArray builderOffset -> do
     TextArray.copyI length' builderArray builderOffset array offset
     return $ builderOffset + length'
-#else
-text (TextInternal.Text array offset length) =
-  TextBuilder length \builderArray builderOffset -> do
-    let builderOffsetAfter = builderOffset + length
-    TextArray.copyI builderArray builderOffset array offset builderOffsetAfter
-    return builderOffsetAfter
-#endif
 
 -- | Lazy text.
 {-# INLINE lazyText #-}
@@ -185,46 +173,28 @@ unicodeCodepoint = unsafeUnicodeCodepoint . project
 -- It must be in the range of 0x0000 to 0x10FFFF.
 {-# INLINE unsafeUnicodeCodepoint #-}
 unsafeUnicodeCodepoint :: Int -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 unsafeUnicodeCodepoint x =
   Utf8View.unicodeCodepoint x unsafeUtf8CodeUnits1 unsafeUtf8CodeUnits2 unsafeUtf8CodeUnits3 unsafeUtf8CodeUnits4
-#else
-unsafeUnicodeCodepoint x =
-  Utf16View.unicodeCodepoint x unsafeUtf16CodeUnits1 unsafeUtf16CodeUnits2
-#endif
 
 -- | Single code-unit UTF-8 character.
 unsafeUtf8CodeUnits1 :: Word8 -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 {-# INLINEABLE unsafeUtf8CodeUnits1 #-}
 unsafeUtf8CodeUnits1 unit1 =
   TextBuilder 1 \array offset ->
     TextArray.unsafeWrite array offset unit1
       $> succ offset
-#else
-{-# INLINE unsafeUtf8CodeUnits1 #-}
-unsafeUtf8CodeUnits1 unit1 =
-  Utf16View.utf8CodeUnits1 unit1 unsafeUtf16CodeUnits1 unsafeUtf16CodeUnits2
-#endif
 
 -- | Double code-unit UTF-8 character.
 unsafeUtf8CodeUnits2 :: Word8 -> Word8 -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 {-# INLINEABLE unsafeUtf8CodeUnits2 #-}
 unsafeUtf8CodeUnits2 unit1 unit2 =
   TextBuilder 2 \array offset -> do
     TextArray.unsafeWrite array offset unit1
     TextArray.unsafeWrite array (offset + 1) unit2
     return $ offset + 2
-#else
-{-# INLINE unsafeUtf8CodeUnits2 #-}
-unsafeUtf8CodeUnits2 unit1 unit2 =
-  Utf16View.utf8CodeUnits2 unit1 unit2 unsafeUtf16CodeUnits1 unsafeUtf16CodeUnits2
-#endif
 
 -- | Triple code-unit UTF-8 character.
 unsafeUtf8CodeUnits3 :: Word8 -> Word8 -> Word8 -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 {-# INLINEABLE unsafeUtf8CodeUnits3 #-}
 unsafeUtf8CodeUnits3 unit1 unit2 unit3 =
   TextBuilder 3 \array offset -> do
@@ -232,15 +202,9 @@ unsafeUtf8CodeUnits3 unit1 unit2 unit3 =
     TextArray.unsafeWrite array (offset + 1) unit2
     TextArray.unsafeWrite array (offset + 2) unit3
     return $ offset + 3
-#else
-{-# INLINE unsafeUtf8CodeUnits3 #-}
-unsafeUtf8CodeUnits3 unit1 unit2 unit3 =
-  Utf16View.utf8CodeUnits3 unit1 unit2 unit3 unsafeUtf16CodeUnits1 unsafeUtf16CodeUnits2
-#endif
 
 -- | UTF-8 character out of 4 code units.
 unsafeUtf8CodeUnits4 :: Word8 -> Word8 -> Word8 -> Word8 -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 {-# INLINEABLE unsafeUtf8CodeUnits4 #-}
 unsafeUtf8CodeUnits4 unit1 unit2 unit3 unit4 =
   TextBuilder 4 \array offset -> do
@@ -249,40 +213,18 @@ unsafeUtf8CodeUnits4 unit1 unit2 unit3 unit4 =
     TextArray.unsafeWrite array (offset + 2) unit3
     TextArray.unsafeWrite array (offset + 3) unit4
     return $ offset + 4
-#else
-{-# INLINE unsafeUtf8CodeUnits4 #-}
-unsafeUtf8CodeUnits4 unit1 unit2 unit3 unit4 =
-  Utf16View.utf8CodeUnits4 unit1 unit2 unit3 unit4 unsafeUtf16CodeUnits1 unsafeUtf16CodeUnits2
-#endif
 
 -- | Single code-unit UTF-16 character.
 unsafeUtf16CodeUnits1 :: Word16 -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 {-# INLINE unsafeUtf16CodeUnits1 #-}
 unsafeUtf16CodeUnits1 = unsafeUnicodeCodepoint . fromIntegral
-#else
-{-# INLINEABLE unsafeUtf16CodeUnits1 #-}
-unsafeUtf16CodeUnits1 unit =
-  TextBuilder 1 \array offset ->
-    TextArray.unsafeWrite array offset unit
-      $> succ offset
-#endif
 
 -- | Double code-unit UTF-16 character.
 unsafeUtf16CodeUnits2 :: Word16 -> Word16 -> TextBuilder
-#if MIN_VERSION_text(2,0,0)
 {-# INLINE unsafeUtf16CodeUnits2 #-}
 unsafeUtf16CodeUnits2 unit1 unit2 = unsafeUnicodeCodepoint cp
   where
     cp = (((fromIntegral unit1 .&. 0x3FF) `shiftL` 10) .|. (fromIntegral unit2 .&. 0x3FF)) + 0x10000
-#else
-{-# INLINEABLE unsafeUtf16CodeUnits2 #-}
-unsafeUtf16CodeUnits2 unit1 unit2 =
-  TextBuilder 2 \array offset -> do
-    TextArray.unsafeWrite array offset unit1
-    TextArray.unsafeWrite array (succ offset) unit2
-    return $ offset + 2
-#endif
 
 -- * Basic Unsafe Primitives
 
@@ -302,7 +244,6 @@ unsafeChars ::
   Int ->
   [Char] ->
   TextBuilder
-#if MIN_VERSION_text(2,0,0)
 unsafeChars maxChars chars =
   TextBuilder
     (maxChars * 4)
@@ -337,29 +278,6 @@ unsafeChars maxChars chars =
           return
           chars
     )
-#else
-unsafeChars maxChars chars =
-  TextBuilder
-    (maxChars * 2)
-    ( \array ->
-        foldr
-          ( \char next offset ->
-              Utf16View.unicodeCodepoint
-                (ord char)
-                ( \byte -> do
-                    TextArray.unsafeWrite array offset byte
-                    next (succ offset)
-                )
-                ( \byte1 byte2 -> do
-                    TextArray.unsafeWrite array offset byte1
-                    TextArray.unsafeWrite array (succ offset) byte2
-                    next (offset + 2)
-                )
-          )
-          return
-          chars
-    )
-#endif
 
 -- |
 -- Provides a unified way to deal with the byte array regardless of the version of the @text@ library.
@@ -391,7 +309,6 @@ unsafeSeptets ::
   -- To ensure of optimization kicking in it is advised to construct the list using 'GHC.List.build'.
   [Word8] ->
   TextBuilder
-#if MIN_VERSION_text(2,0,0)
 unsafeSeptets maxSize bytes =
   TextBuilder
     maxSize
@@ -404,20 +321,6 @@ unsafeSeptets maxSize bytes =
           return
           bytes
     )
-#else
-unsafeSeptets maxSize bytes =
-  TextBuilder
-    maxSize
-    ( \array ->
-        foldr
-          ( \byte next offset -> do
-              TextArray.unsafeWrite array offset (fromIntegral byte)
-              next (succ offset)
-          )
-          return
-          bytes
-    )
-#endif
 
 -- | Same as 'unsafeSeptets', but writes the bytes in reverse order and requires the size to be precise.
 --
@@ -440,7 +343,6 @@ unsafeReverseSeptets ::
   -- To ensure of optimization kicking in it is advised to construct the list using 'GHC.List.build'.
   [Word8] ->
   TextBuilder
-#if MIN_VERSION_text(2,0,0)
 unsafeReverseSeptets preciseSize bytes =
   TextBuilder
     preciseSize
@@ -455,19 +357,3 @@ unsafeReverseSeptets preciseSize bytes =
               bytes
               (pred endOffset)
     )
-#else
-unsafeReverseSeptets preciseSize bytes =
-  TextBuilder
-    preciseSize
-    ( \array startOffset ->
-        let endOffset = startOffset + preciseSize
-         in foldr
-              ( \byte next offset -> do
-                  TextArray.unsafeWrite array offset (fromIntegral byte)
-                  next (pred offset)
-              )
-              (\_ -> return endOffset)
-              bytes
-              (pred endOffset)
-    )
-#endif

@@ -80,7 +80,6 @@ fromRawFilePath bs = do
   enc <- getFileSystemEncoding
   BS.useAsCString bs (F.peekCString enc)
 
-#if MIN_VERSION_hinotify(0, 3, 10)
 fromHinotifyPath :: BS.ByteString -> IO FilePath
 fromHinotifyPath = fromRawFilePath
 
@@ -89,13 +88,3 @@ rawToHinotifyPath = return
 
 rawFromHinotifyPath :: BS.ByteString -> IO BS.ByteString
 rawFromHinotifyPath = return
-#else
-fromHinotifyPath :: FilePath -> IO FilePath
-fromHinotifyPath = return
-
-rawToHinotifyPath :: BS.ByteString -> IO FilePath
-rawToHinotifyPath = fromRawFilePath
-
-rawFromHinotifyPath :: FilePath -> IO BS.ByteString
-rawFromHinotifyPath = toRawFilePath
-#endif

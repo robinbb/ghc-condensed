@@ -16,9 +16,7 @@ import qualified Data.Map as Map
 
 newtype Annotations = Annotations (Map TypeRep Dynamic)
   deriving (
-#if MIN_VERSION_base(4,11,0)
   Semigroup,
-#endif
   Monoid)
 
 setValue :: Typeable value => value -> Annotations -> Annotations

@@ -54,7 +54,7 @@ import qualified GHC.Num.Natural as BN
 #endif
 
 import GHC.Integer.Logarithms.Compat
-#if MIN_VERSION_base(4,8,0) && defined(MIN_VERSION_integer_gmp)
+#if defined(MIN_VERSION_integer_gmp)
 import GHC.Integer.GMP.Internals (Integer (..))
 import GHC.Natural
 #endif
@@ -328,7 +328,7 @@ naturalLog2# :: Natural -> Int#
 #ifdef MIN_VERSION_ghc_bignum
 naturalLog2# n = word2Int# (BN.naturalLog2# n)
 #else
-#if MIN_VERSION_base(4,8,0) && defined(MIN_VERSION_integer_gmp)
+#if defined(MIN_VERSION_integer_gmp)
 naturalLog2# (NatS# b) = wordLog2# b
 naturalLog2# (NatJ# n) = integerLog2# (Jp# n)
 #else

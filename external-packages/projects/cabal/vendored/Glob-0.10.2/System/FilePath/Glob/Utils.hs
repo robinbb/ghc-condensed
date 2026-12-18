@@ -183,11 +183,7 @@ partitionDL p_ = DL.foldr (f p_) (DL.empty,DL.empty)
          else (ts, DL.cons x fs)
 
 tailDL :: DList a -> DList a
-#if MIN_VERSION_dlist(1,0,0)
 tailDL = DL.fromList . DL.tail
-#else
-tailDL = DL.tail
-#endif
 
 nubOrd :: Ord a => [a] -> [a]
 nubOrd = go Set.empty

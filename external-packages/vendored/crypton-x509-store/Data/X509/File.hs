@@ -30,7 +30,7 @@ import Data.Maybe
 import Data.PEM (PEM, pemContent, pemParseLBS)
 import qualified Data.X509 as X509
 import Data.X509.Memory (pemToKey)
-#if defined(MIN_VERSION_unix) && MIN_VERSION_unix(2,8,0)
+#if defined(MIN_VERSION_unix)
 import System.Posix.IO
 #endif
 
@@ -42,7 +42,7 @@ instance E.Exception PEMError where
 
 readPEMs :: FilePath -> IO [PEM]
 readPEMs filepath = do
-#if defined(MIN_VERSION_unix) && MIN_VERSION_unix(2,8,0)
+#if defined(MIN_VERSION_unix)
     fd <- openFd filepath ReadOnly defaultFileFlags{cloexec = True}
     h <- fdToHandle fd
     content <- L.hGetContents h

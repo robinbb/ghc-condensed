@@ -46,9 +46,7 @@ import qualified Data.Vector.Unboxed   as VU
 import qualified Data.Vector.Generic   as VG
 import qualified Data.Vector.Storable  as VS
 import qualified Data.Vector.Primitive as VP
-#if MIN_VERSION_vector(0,13,2)
 import qualified Data.Vector.Strict    as VV
-#endif
 import Statistics.Distribution (complCumulative)
 import Statistics.Distribution.FDistribution (fDistribution, FDistribution)
 import Statistics.Types      (mkPValue)
@@ -107,9 +105,7 @@ levenesTest center samples
 {-# SPECIALIZE levenesTest :: Center -> [VU.Vector Double] -> Either String (Test FDistribution) #-}
 {-# SPECIALIZE levenesTest :: Center -> [VS.Vector Double] -> Either String (Test FDistribution) #-}
 {-# SPECIALIZE levenesTest :: Center -> [VP.Vector Double] -> Either String (Test FDistribution) #-}
-#if MIN_VERSION_vector(0,13,2)
 {-# SPECIALIZE levenesTest :: Center -> [VV.Vector Double] -> Either String (Test FDistribution) #-}
-#endif
 
 ----------------------------------------------------------------
 -- Implementation

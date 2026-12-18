@@ -605,10 +605,8 @@ recoverQ r f = f `choiceQ` const (return r)
 --      Type extension for unary type constructors
 ------------------------------------------------------------------------------
 
-#if __GLASGOW_HASKELL__ >= 707
 #define Typeable1 Typeable
 #define Typeable2 Typeable
-#endif
 
 -- | Flexible type extension
 --

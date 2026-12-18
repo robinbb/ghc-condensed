@@ -11,8 +11,4 @@ module Hedgehog.Internal.Barbie (
 
 -- Hide CPP in here instead of the State.hs file.
 
-#if MIN_VERSION_barbies(2,0,0)
 import           Data.Functor.Barbie (FunctorB(..), TraversableB(..), Rec(..))
-#else
-import           Data.Barbie (FunctorB(..), TraversableB(..), Rec(..))
-#endif

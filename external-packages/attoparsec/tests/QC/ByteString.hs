@@ -2,9 +2,6 @@
 module QC.ByteString (tests) where
 import Data.String (fromString)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<*>), (<$>))
-#endif
 import Data.Char (chr, ord, toUpper)
 import Data.Int (Int64)
 import Data.Word (Word8)

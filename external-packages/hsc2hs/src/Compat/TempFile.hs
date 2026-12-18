@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-#endif
 
 -- This module backports `openTempFile` from GHC 8.10 to hsc2hs in order to get
 -- an atomic `openTempFile` implementation on Windows when using older GHC
@@ -19,12 +17,7 @@ module Compat.TempFile (
 import Data.String (String)
 import System.IO (FilePath, IO)
 
-#if !MIN_VERSION_base(4,14,0) && defined(mingw32_HOST_OS) \
-    && !defined(__IO_MANAGER_WINIO__)
-#define NEEDS_TEMP_WORKAROUND 1
-#else
 #define NEEDS_TEMP_WORKAROUND 0
-#endif
 
 #if NEEDS_TEMP_WORKAROUND
 import Data.Bits

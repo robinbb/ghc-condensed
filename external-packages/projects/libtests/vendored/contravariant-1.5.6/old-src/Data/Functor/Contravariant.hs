@@ -6,9 +6,6 @@
 #define MIN_VERSION_base(x,y,z) 1
 #endif
 
-#if !(MIN_VERSION_transformers(0,6,0))
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -79,10 +76,6 @@ import Data.Semigroup (Semigroup(..))
 
 import GHC.Generics
 
-#if !(MIN_VERSION_transformers(0,6,0))
-import Control.Monad.Trans.Error
-import Control.Monad.Trans.List
-#endif
 
 #ifdef MIN_VERSION_StateVar
 import Data.StateVar
@@ -251,13 +244,6 @@ instance Contravariant f => Contravariant (Reverse f) where
   contramap f = Reverse . contramap f . getReverse
   {-# INLINE contramap #-}
 
-#if !(MIN_VERSION_transformers(0,6,0))
-instance Contravariant m => Contravariant (ErrorT e m) where
-  contramap f = ErrorT . contramap (fmap f) . runErrorT
-
-instance Contravariant m => Contravariant (ListT m) where
-  contramap f = ListT . contramap (fmap f) . runListT
-#endif
 
 #ifdef MIN_VERSION_StateVar
 instance Contravariant SettableStateVar where

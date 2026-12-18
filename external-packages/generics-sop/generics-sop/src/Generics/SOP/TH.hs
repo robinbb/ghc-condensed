@@ -600,9 +600,7 @@ withDataDec (TH.DatatypeInfo { datatypeContext   = ctxt
 checkForTypeData :: DatatypeVariant -> Q a -> Q a
 checkForTypeData variant q = do
   case variant of
-#if MIN_VERSION_th_abstraction(0,5,0)
     TH.TypeData -> fail $ "`type data` declarations not supported"
-#endif
     _ -> return ()
   q
 
@@ -618,6 +616,4 @@ isNewtypeVariant Datatype        = False
 isNewtypeVariant DataInstance    = False
 isNewtypeVariant Newtype         = True
 isNewtypeVariant NewtypeInstance = True
-#if MIN_VERSION_th_abstraction(0,5,0)
 isNewtypeVariant TH.TypeData     = False
-#endif

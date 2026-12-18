@@ -39,12 +39,10 @@ module System.Process.Typed
     , setCloseFds
     , setCreateGroup
     , setDelegateCtlc
-#if MIN_VERSION_process(1, 3, 0)
     , setDetachConsole
     , setCreateNewConsole
     , setNewSession
-#endif
-#if MIN_VERSION_process(1, 4, 0) && !WINDOWS
+#if !WINDOWS
     , setChildGroup
     , setChildGroupInherit
     , setChildUser
@@ -160,13 +158,7 @@ import qualified Data.ByteString.Lazy as L
 import GHC.RTS.Flags (getConcFlags, ctxtSwitchTime)
 import Control.Monad.IO.Unlift
 
-#if !MIN_VERSION_base(4, 8, 0)
-import Control.Applicative (Applicative (..), (<$>), (<$))
-#endif
 
-#if !MIN_VERSION_process(1, 3, 0)
-import qualified System.Process.Internals as P (createProcess_)
-#endif
 
 -- | A running process. The three type parameters provide the type of
 -- the standard input, standard output, and standard error streams.
@@ -216,13 +208,11 @@ startProcess pConfig'@ProcessConfig {..} = liftIO $ do
                   , P.create_group = pcCreateGroup
                   , P.delegate_ctlc = pcDelegateCtlc
 
-#if MIN_VERSION_process(1, 3, 0)
                   , P.detach_console = pcDetachConsole
                   , P.create_new_console = pcCreateNewConsole
                   , P.new_session = pcNewSession
-#endif
 
-#if MIN_VERSION_process(1, 4, 0) && !WINDOWS
+#if !WINDOWS
                   , P.child_group = pcChildGroup
                   , P.child_user = pcChildUser
 #endif

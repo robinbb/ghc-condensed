@@ -25,10 +25,8 @@ import Data.Text.Lazy.Builder.Int (decimal)
 import Data.Text.Internal.Builder.RealFloat.Functions (roundTo)
 import Data.Text.Lazy.Builder hiding (fromString)  -- the class method is the literals' fromString
 import qualified Data.Text as T
-#if MIN_VERSION_base(4,11,0)
 import Prelude hiding ((<>))
 import qualified Data.List.NonEmpty as NE
-#endif
 
 -- | Control the rendering of floating point numbers.
 data FPFormat = Exponent

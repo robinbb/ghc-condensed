@@ -244,10 +244,7 @@ Library
                      Crypto.Internal.Nat
                      Crypto.Internal.Words
                      Crypto.Internal.WordArray
-  if impl(ghc < 8.8)
-    Buildable: False
-  else
-    Build-depends:   base
+  Build-depends:   base
 
   Build-depends:     bytestring
                    , memory >= 0.14.18
@@ -388,7 +385,7 @@ Library
   else
     Other-modules:  Crypto.Random.Entropy.Unix
 
-  if impl(ghc) && flag(integer-gmp)
+  if flag(integer-gmp)
     Build-depends:   integer-gmp
 
   if flag(support_deepseq)

@@ -1,16 +1,10 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 702
 # if defined(WINDOWS)
 {-# LANGUAGE Trustworthy #-}
 # else
-#  if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-#  else
-{-# LANGUAGE Trustworthy #-}
-#  endif
 # endif
-#endif
 
 {-|
 Module:      System.IO.Echo.Internal

@@ -47,9 +47,6 @@ instance Bind (Covector r) where
   Covector m >>- f = Covector $ \k -> m $ \a -> runCovector (f a) k
 
 instance Monad (Covector r) where
-#if !(MIN_VERSION_base(4,11,0))
-  return a = Covector $ \k -> k a
-#endif
   Covector m >>= f = Covector $ \k -> m $ \a -> runCovector (f a) k
 
 instance Num r => Alt (Covector r) where

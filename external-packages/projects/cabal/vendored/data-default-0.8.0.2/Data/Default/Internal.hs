@@ -59,16 +59,12 @@ import Data.Ratio
 import Data.Complex
 import Data.Fixed
 import Foreign.C.Types
-#if MIN_VERSION_base(4, 18, 0)
 import Foreign.C.ConstPtr
-#endif
 import Foreign.Ptr
 import Data.Proxy
 import Data.Functor.Identity
 import Control.Applicative (Const(..))
-#if MIN_VERSION_base(4, 16, 0)
 import Data.Tuple
-#endif
 import qualified Data.Set as S
 import qualified Data.Map as M
 import Data.IntMap (IntMap)
@@ -128,9 +124,7 @@ instance (Integral a) => Default (Ratio a)               where def = 0
 instance (Default a, RealFloat a) => Default (Complex a) where def = def :+ def
 instance (HasResolution a) => Default (Fixed a)          where def = 0
 
-#if MIN_VERSION_base(4, 10, 0)
 instance Default CBool      where def = 0
-#endif
 instance Default CShort     where def = 0
 instance Default CUShort    where def = 0
 instance Default CInt       where def = 0
@@ -157,9 +151,7 @@ instance Default (Ptr a)      where def = nullPtr
 instance Default (FunPtr a)   where def = nullFunPtr
 instance Default IntPtr       where def = ptrToIntPtr def
 instance Default WordPtr      where def = ptrToWordPtr def
-#if MIN_VERSION_base(4, 18, 0)
 instance Default (ConstPtr a) where def = ConstPtr def
-#endif
 
 instance Default (Maybe a) where def = Nothing
 instance (Default a) => Default (Identity a) where def = Identity def
@@ -176,9 +168,7 @@ instance (Num a) => Default (Sum a)     where def = mempty
 instance (Num a) => Default (Product a) where def = mempty
 instance Default (Endo a)               where def = mempty
 instance Default (Proxy a)              where def = mempty
-#if MIN_VERSION_base(4, 16, 0)
 instance (Default a) => Default (Solo a) where def = pure def
-#endif
 instance (Default a) => Default (Dual a) where def = Dual def
 
 instance Default (S.Set v)               where def = S.empty
@@ -230,7 +220,6 @@ instance (Default a1, Default a2, Default a3, Default a4, Default a5, Default a6
 instance (Default a1, Default a2, Default a3, Default a4, Default a5, Default a6, Default a7, Default a8, Default a9, Default a10, Default a11, Default a12, Default a13, Default a14, Default a15) => Default (a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15) where
     def = (def, def, def, def, def, def, def, def, def, def, def, def, def, def, def)
 
-#ifdef __GLASGOW_HASKELL__
 
 instance (Default a1, Default a2, Default a3, Default a4, Default a5, Default a6, Default a7, Default a8, Default a9, Default a10, Default a11, Default a12, Default a13, Default a14, Default a15, Default a16) => Default (a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16) where
     def = (def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def)
@@ -280,4 +269,3 @@ instance (Default a1, Default a2, Default a3, Default a4, Default a5, Default a6
 instance (Default a1, Default a2, Default a3, Default a4, Default a5, Default a6, Default a7, Default a8, Default a9, Default a10, Default a11, Default a12, Default a13, Default a14, Default a15, Default a16, Default a17, Default a18, Default a19, Default a20, Default a21, Default a22, Default a23, Default a24, Default a25, Default a26, Default a27, Default a28, Default a29, Default a30, Default a31) => Default (a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31) where
     def = (def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def, def)
 
-#endif

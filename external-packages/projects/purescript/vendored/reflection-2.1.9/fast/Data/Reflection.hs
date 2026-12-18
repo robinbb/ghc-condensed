@@ -116,15 +116,8 @@ import Foreign.Ptr
 import Foreign.StablePtr
 
 import GHC.TypeLits
-#if MIN_VERSION_base(4,10,0)
 import qualified Numeric.Natural as Numeric (Natural)
-#else
-import Control.Exception (ArithException(..), throw)
-#endif
 
-#ifdef __HUGS__
-import Hugs.IOExts
-#endif
 
 #ifdef MIN_VERSION_template_haskell
 import Language.Haskell.TH hiding (reify)
@@ -132,24 +125,16 @@ import Language.Haskell.TH hiding (reify)
 
 import System.IO.Unsafe
 
-#ifndef __HUGS__
 import Unsafe.Coerce
-#endif
 
-#if MIN_VERSION_base(4,18,0)
 import qualified GHC.TypeNats as TN
-#endif
 
 -- Due to https://gitlab.haskell.org/ghc/ghc/issues/16893, inlining
 -- unsafeCoerce too aggressively can cause optimization to become unsound on
 -- old versions of GHC. As a workaround, we mark unsafeCoerce-using definitions
 -- as NOINLINE where necessary.
 -- See https://github.com/ekmett/reflection/issues/47.
-#if __GLASGOW_HASKELL__ >= 811
 # define INLINE_UNSAFE_COERCE INLINE
-#else
-# define INLINE_UNSAFE_COERCE NOINLINE
-#endif
 
 ------------------------------------------------------------------------------
 -- Reifies
@@ -193,29 +178,11 @@ instance KnownSymbol n => Reifies n String where
 -- 4
 
 reifyNat :: forall r. Integer -> (forall (n :: Nat). KnownNat n => Proxy n -> r) -> r
-#if MIN_VERSION_base(4,18,0)
 -- With base-4.18 or later, we can use the API in GHC.TypeNats to define this
 -- function directly.
 reifyNat n k = TN.withSomeSNat (fromInteger n :: Numeric.Natural) $
                \(sn :: (SNat n)) -> TN.withKnownNat sn $ k (Proxy :: Proxy n)
 {-# INLINE reifyNat #-}
-#else
--- On older versions of base, we resort to unsafeCoerce.
-reifyNat n k = unsafeCoerce (MagicNat k :: MagicNat r)
-# if MIN_VERSION_base(4,10,0)
-                             -- Starting with base-4.10, the internal
-                             -- representation of KnownNat changed from Integer
-                             -- to Natural, so make sure to perform the same
-                             -- conversion before unsafeCoercing.
-                             (fromInteger n :: Numeric.Natural)
-# else
-                             (if n < 0 then throw Underflow else n)
-# endif
-                             Proxy
-{-# INLINE_UNSAFE_COERCE reifyNat #-}
-
-newtype MagicNat r = MagicNat (forall (n :: Nat). KnownNat n => Proxy n -> r)
-#endif
 
 --------------------------------------------------------------------------------
 -- KnownSymbol
@@ -233,18 +200,10 @@ newtype MagicNat r = MagicNat (forall (n :: Nat). KnownNat n => Proxy n -> r)
 -- >>> reifySymbol "hello" reflect
 -- "hello"
 reifySymbol :: forall r. String -> (forall (n :: Symbol). KnownSymbol n => Proxy n -> r) -> r
-#if MIN_VERSION_base(4,18,0)
 -- With base-4.18 or later, we can use the API in GHC.TypeNats to define this
 -- function directly.
 reifySymbol s k = withSomeSSymbol s $ \(ss :: SSymbol s) -> withKnownSymbol ss (k (Proxy :: Proxy s))
 {-# INLINE reifySymbol #-}
-#else
--- On older versions of base, we resort to unsafeCoerce.
-reifySymbol n k = unsafeCoerce (MagicSymbol k :: MagicSymbol r) n Proxy
-{-# INLINE_UNSAFE_COERCE reifySymbol #-}
-
-newtype MagicSymbol r = MagicSymbol (forall (n :: Symbol). KnownSymbol n => Proxy n -> r)
-#endif
 
 ------------------------------------------------------------------------------
 -- Given
@@ -563,9 +522,6 @@ instance Reifies s (ReifiedMonoid a) => Sem.Semigroup (ReflectedMonoid a s) wher
   ReflectedMonoid x <> ReflectedMonoid y = reflectResult (\m -> ReflectedMonoid (reifiedMappend m x y))
 
 instance Reifies s (ReifiedMonoid a) => Monoid (ReflectedMonoid a s) where
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-#endif
   mempty = reflectResult (\m -> ReflectedMonoid (reifiedMempty  m    ))
 
 reflectResult :: forall f s a. Reifies s a => (a -> f s) -> f s

@@ -26,9 +26,6 @@ import Data.Functor (Functor(fmap))
 import Data.Semigroup (Semigroup)
 
 import Control.Applicative
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 import Data.Semigroup.Traversable.Class
 import Data.Functor.Bind.Class
 import GHC.Generics

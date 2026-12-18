@@ -44,11 +44,7 @@ import qualified UnliftIO.Exception       as UE
 import qualified Control.Exception        as E
 import           GHC.Generics             (Generic)
 
-#if MIN_VERSION_base(4,9,0)
 import           Data.Semigroup
-#else
-import           Data.Monoid              hiding (Alt)
-#endif
 import           Data.Foldable            (toList)
 import           Data.Traversable         (for)
 
@@ -299,7 +295,6 @@ instance MonadUnliftIO m => Alternative (Concurrently m) where
     Concurrently $ liftM (either id id) (race as bs)
 
 --------------------------------------------------------------------------------
-#if MIN_VERSION_base(4,9,0)
 --------------------------------------------------------------------------------
 -- | Only defined by @async@ for @base >= 4.9@.
 --
@@ -312,14 +307,6 @@ instance (Semigroup a, Monoid a, MonadUnliftIO m) => Monoid (Concurrently m a) w
   mempty = pure mempty
   mappend = (<>)
 --------------------------------------------------------------------------------
-#else
---------------------------------------------------------------------------------
--- | @since 0.1.0.0
-instance (Monoid a, MonadUnliftIO m) => Monoid (Concurrently m a) where
-  mempty = pure mempty
-  mappend = liftA2 mappend
---------------------------------------------------------------------------------
-#endif
 --------------------------------------------------------------------------------
 
 -- | Similar to 'mapConcurrently' but with arguments flipped
@@ -339,10 +326,6 @@ forConcurrently_ = flip mapConcurrently_
 -- | Unlifted 'A.replicateConcurrently'.
 --
 -- @since 0.1.0.0
-#if MIN_VERSION_base(4,7,0)
-#else
-replicateConcurrently :: (Functor m, MonadUnliftIO m) => Int -> m a -> m [a]
-#endif
 replicateConcurrently cnt m =
   case compare cnt 1 of
     LT -> pure []
@@ -353,11 +336,7 @@ replicateConcurrently cnt m =
 -- | Unlifted 'A.replicateConcurrently_'.
 --
 -- @since 0.1.0.0
-#if MIN_VERSION_base(4,7,0)
 replicateConcurrently_ :: (Applicative m, MonadUnliftIO m) => Int -> m a -> m ()
-#else
-replicateConcurrently_ :: (MonadUnliftIO m) => Int -> m a -> m ()
-#endif
 replicateConcurrently_ cnt m =
   case compare cnt 1 of
     LT -> pure ()
@@ -368,7 +347,6 @@ replicateConcurrently_ cnt m =
 -- Conc uses GHC features that are not supported in versions <= to ghc-7.10
 -- so we are going to export/use it when we have a higher version only.
 --------------------------------------------------------------------------------
-#if MIN_VERSION_base(4,8,0)
 --------------------------------------------------------------------------------
 
 -- | Executes a 'Traversable' container of items concurrently, it uses the 'Flat'
@@ -497,10 +475,8 @@ instance MonadUnliftIO m => Applicative (Conc m) where
   {-# INLINE (<*>) #-}
   -- See comment above on Then
   -- (*>) = Then
-#if MIN_VERSION_base(4,11,0)
   liftA2 = LiftA2
   {-# INLINE liftA2 #-}
-#endif
 
   a *> b = LiftA2 (\_ x -> x) a b
   {-# INLINE (*>) #-}
@@ -512,21 +488,15 @@ instance MonadUnliftIO m => Alternative (Conc m) where
   (<|>) = Alt
   {-# INLINE (<|>) #-}
 
-#if MIN_VERSION_base(4, 11, 0)
 -- | @since 0.2.9.0
 instance (MonadUnliftIO m, Semigroup a) => Semigroup (Conc m a) where
   (<>) = liftA2 (<>)
   {-# INLINE (<>) #-}
-#endif
 
 -- | @since 0.2.9.0
 instance (Monoid a, MonadUnliftIO m) => Monoid (Conc m a) where
   mempty = pure mempty
   {-# INLINE mempty #-}
-#if !MIN_VERSION_base(4,11,0)
-  mappend = liftA2 mappend
-  {-# INLINE mappend #-}
-#endif
 
 -------------------------
 -- Conc implementation --
@@ -563,9 +533,7 @@ deriving instance Functor Flat
 instance Applicative Flat where
   pure = FlatApp . pure
   (<*>) f a = FlatApp (FlatLiftA2 id f a)
-#if MIN_VERSION_base(4,11,0)
   liftA2 f a b = FlatApp (FlatLiftA2 f a b)
-#endif
 
 -- | Flattened Applicative. No Alternative stuff directly in here, but may be in
 -- the children. Notice this type doesn't have a type parameter for monadic
@@ -583,9 +551,7 @@ deriving instance Functor FlatApp
 instance Applicative FlatApp where
   pure = FlatPure
   (<*>) mf ma = FlatApply (FlatApp mf) (FlatApp ma)
-#if MIN_VERSION_base(4,11,0)
   liftA2 f a b = FlatLiftA2 f (FlatApp a) (FlatApp b)
-#endif
 
 -- | Things that can go wrong in the structure of a 'Conc'. These are
 -- /programmer errors/.
@@ -828,25 +794,6 @@ runFlat f0 = E.uninterruptibleMask $ \restore -> do
 {-# INLINEABLE runFlat #-}
 
 --------------------------------------------------------------------------------
-#else
---------------------------------------------------------------------------------
-
--- | Unlifted 'A.mapConcurrently'.
---
--- @since 0.1.0.0
-mapConcurrently :: MonadUnliftIO m => Traversable t => (a -> m b) -> t a -> m (t b)
-mapConcurrently f t = withRunInIO $ \run -> A.mapConcurrently (run . f) t
-{-# INLINE mapConcurrently #-}
-
--- | Unlifted 'A.mapConcurrently_'.
---
--- @since 0.1.0.0
-mapConcurrently_ :: MonadUnliftIO m => Foldable f => (a -> m b) -> f a -> m ()
-mapConcurrently_ f t = withRunInIO $ \run -> A.mapConcurrently_ (run . f) t
-{-# INLINE mapConcurrently_ #-}
-
---------------------------------------------------------------------------------
-#endif
 --------------------------------------------------------------------------------
 
 -- | Like 'mapConcurrently' from async, but instead of one thread per

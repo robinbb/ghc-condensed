@@ -36,12 +36,6 @@ import System.IO (IO)
 
 -- We don't need these imports for later GHCs as all required functions
 -- are exported from Prelude
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative
-#endif
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#endif
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Monad (join)

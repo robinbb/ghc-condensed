@@ -54,10 +54,6 @@ import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (error, seq)
 
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative ((<$>))
-import Data.Monoid (mempty, mappend)
-#endif
 
 import Control.Monad (unless)
 import Control.Monad.IO.Class (liftIO)

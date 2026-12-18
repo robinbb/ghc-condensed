@@ -234,9 +234,6 @@ instance (Functor f, Monad m) => Monad (FreeT f m) where
     Pure a -> runFreeT (f a)
     Free w -> return (Free (fmap (>>= f) w))
 
-#if !MIN_VERSION_base(4,13,0)
-  fail e = FreeT (fail e)
-#endif
 
 instance (Functor f, Fail.MonadFail m) => Fail.MonadFail (FreeT f m) where
   fail e = FreeT (Fail.fail e)

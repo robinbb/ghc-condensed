@@ -35,11 +35,7 @@ import Data.Bits (FiniteBits)
 import Data.ByteString.Internal (ByteString (..))
 import Data.Text.Internal (Text (..))
 import GHC.Exts (Addr#, IsString (..))
-#if MIN_VERSION_base(4,17,0)
 import GHC.Exts (Multiplicity)
-#else
-import GHC.Base (Multiplicity)
-#endif
 
 import Data.Text.Builder.Linear.Buffer
 

@@ -105,10 +105,8 @@ instance NFData (Path b t) where
 instance ToJSON (Path b t) where
   toJSON = toJSON . toFilePath
   {-# INLINE toJSON #-}
-#if MIN_VERSION_aeson(0,10,0)
   toEncoding = toEncoding . toFilePath
   {-# INLINE toEncoding #-}
-#endif
 
 instance ToJSONKey (Path b t) where
   toJSONKey = toJSONKeyText $ T.pack . toFilePath
@@ -133,11 +131,7 @@ instance forall b t. (Typeable b, Typeable t) => TH.Lift (Path b t) where
         occ  = TH.OccName (tyConName tc)
         flav = TH.NameG TH.TcClsName (TH.PkgName (tyConPackage tc)) (TH.ModName (tyConModule tc))
 
-#if MIN_VERSION_template_haskell(2,17,0)
   liftTyped = TH.unsafeCodeCoerce . TH.lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = TH.unsafeTExpCoerce . TH.lift
-#endif
 
 isWindows :: Bool
 #if IS_WINDOWS

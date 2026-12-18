@@ -21,11 +21,7 @@ import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Lazy.Char8 as L8
 import qualified Data.ByteString.Unsafe as B8
 import Foreign.C.String (CString)
-#if MIN_VERSION_base(4,5,0)
 import Foreign.C.Types (CChar(..), CInt(..))
-#else
-import Foreign.C.Types (CChar, CInt)
-#endif
 import Foreign.Ptr (Ptr)
 import OpenSSL.EVP.Cipher hiding (cipher)
 import OpenSSL.EVP.PKey

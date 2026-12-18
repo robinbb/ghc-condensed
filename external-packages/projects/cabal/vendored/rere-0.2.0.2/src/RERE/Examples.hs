@@ -2,10 +2,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 #ifndef RERE_NO_CFG
 {-# LANGUAGE Trustworthy       #-}
-#elif __GLASGOW_HASKELL__ >=704
+#else
 {-# LANGUAGE Safe              #-}
-#elif __GLASGOW_HASKELL__ >=702
-{-# LANGUAGE Trustworthy       #-}
 #endif
 -- | Various examples of using @rere@,
 -- as used [in the blog post](#).
@@ -43,13 +41,7 @@ import qualified Data.Type.Nat as N
 import Data.Void (vacuous)
 #endif
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((*>))
-#endif
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
 
 -- $setup
 -- >>> import Test.QuickCheck.Random (mkQCGen)

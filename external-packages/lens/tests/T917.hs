@@ -3,8 +3,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeOperators #-}
 
-#if __GLASGOW_HASKELL__ < 806
-#endif
 module T917 where
 
 import Control.Lens

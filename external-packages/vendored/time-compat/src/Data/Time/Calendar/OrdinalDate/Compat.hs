@@ -20,19 +20,4 @@ import Data.Time.Orphans ()
 import Data.Time.Calendar.OrdinalDate hiding (fromSundayStartWeekValid)
 import Data.Time.Calendar.OrdinalDate (fromSundayStartWeekValid)
 
-#if !MIN_VERSION_time(1,11,0)
-import Data.Time.Calendar
-import Data.Time.Calendar.Types
-#endif
 
-#if !MIN_VERSION_time(1,11,0)
-
--- | Bidirectional abstract constructor for ISO 8601 Ordinal Date format.
--- Invalid day numbers will be clipped to the correct range (1 to 365 or 366).
-pattern YearDay :: Year -> DayOfYear -> Day
-pattern YearDay y d <- (toOrdinalDate -> (y,d)) where
-    YearDay y d = fromOrdinalDate y d
-
-{-# COMPLETE YearDay #-}
-
-#endif

@@ -49,10 +49,8 @@ main = defaultMain $ testGroup "witherable"
     , witherableLaws (Proxy @(Either String))
     , witherableLaws (Proxy @V.Vector)
     , witherableLaws (Proxy @Seq.Seq)
-#if MIN_VERSION_containers(0,6,3)
     -- traverse @IntMap is broken
     , witherableLaws (Proxy @IntMap.IntMap)
-#endif
     , witherableLaws (Proxy @(Map.Map K))
     , witherableLaws (Proxy @(HashMap.HashMap K))
     -- Wicked is not Witherable, see https://github.com/fumieval/witherable/issues/63#issuecomment-834631975

@@ -136,20 +136,12 @@ import Data.Maybe
 import Data.Tuple
 import qualified Data.Foldable as F
 
-#if MIN_VERSION_base(4,8,0)
 import Data.Function ((&))
-#else
-import Data.Traversable (traverse)
-#endif
 
-#if MIN_VERSION_base(4,11,0)
 import Data.Functor ((<&>))
-#endif
 
 -- This is for the reimplementation of State
-#if MIN_VERSION_base(4,9,0)
 import qualified Control.Monad.Fail as Fail
-#endif
 
 {- $setup
 -- >>> import Data.Char (toUpper)
@@ -157,15 +149,6 @@ import qualified Control.Monad.Fail as Fail
 -}
 
 
-#if !(MIN_VERSION_base(4,8,0))
-{- |
-'&' is a reverse application operator. This provides notational convenience. Its precedence is one higher than that of the forward application operator '$', which allows '&' to be nested in '$'.
--}
-(&) :: a -> (a -> b) -> b
-a & f = f a
-{-# INLINE (&) #-}
-infixl 1 &
-#endif
 
 {- $ampersand-note
 
@@ -191,16 +174,6 @@ or this:
 @
 -}
 
-#if !(MIN_VERSION_base(4,11,0))
-{- |
-Flipped version of '<$>'.
--}
-(<&>) :: Functor f => f a -> (a -> b) -> f b
-(<&>) x f = f <$> x
-{-# INLINE (<&>) #-}
-
-infixl 1 <&>
-#endif
 
 {- $reverse-fmap-note
 
@@ -1560,14 +1533,9 @@ newtype Traversed a f = Traversed { getTraversed :: f a }
 instance Applicative f => Monoid (Traversed a f) where
   mempty = Traversed (pure (error "Lens.Micro.Traversed: value used"))
   {-# INLINE mempty #-}
-#if !MIN_VERSION_base(4,11,0)
-  Traversed ma `mappend` Traversed mb = Traversed (ma *> mb)
-  {-# INLINE mappend #-}
-#else
 instance Applicative f => Semigroup (Traversed a f) where
   Traversed ma <> Traversed mb = Traversed (ma *> mb)
   {-# INLINE (<>) #-}
-#endif
 
 newtype Bazaar a b t = Bazaar (forall f. Applicative f => (a -> f b) -> f t)
 
@@ -1614,23 +1582,13 @@ instance (Functor m, Monad m) => Applicative (StateT s m) where
     {-# INLINE (<*>) #-}
 
 instance (Monad m) => Monad (StateT s m) where
-#if !(MIN_VERSION_base(4,8,0))
-    return a = StateT $ \ s -> return (a, s)
-    {-# INLINE return #-}
-#endif
     m >>= k  = StateT $ \ s -> do
         ~(a, s') <- runStateT m s
         runStateT (k a) s'
     {-# INLINE (>>=) #-}
-#if !MIN_VERSION_base(4,13,0)
-    fail str = StateT $ \ _ -> fail str
-    {-# INLINE fail #-}
-#endif
 
-#if MIN_VERSION_base(4,9,0)
 instance (Fail.MonadFail m) => Fail.MonadFail (StateT s m) where
     fail str = StateT $ \ _ -> Fail.fail str
-#endif
 
 
 -- class Field1 s t a b | s -> a, t -> b, s b -> t, t a -> s where

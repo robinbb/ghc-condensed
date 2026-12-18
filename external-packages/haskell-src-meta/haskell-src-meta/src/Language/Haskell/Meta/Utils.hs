@@ -50,13 +50,6 @@ decCons (DataD _ _ _ _ cons _)   = cons
 decCons (NewtypeD _ _ _ _ con _) = [con]
 decCons _                        = []
 
-#if !MIN_VERSION_template_haskell(2,21,0)
-#if __GLASGOW_HASKELL__ < 900
-type TyVarBndrVis = TyVarBndr_ ()
-#else
-type TyVarBndrVis = TyVarBndrUnit
-#endif
-#endif
 
 decTyVars :: Dec -> [TyVarBndrVis]
 decTyVars (DataD _ _ ns _ _ _)    = ns
@@ -331,11 +324,7 @@ fromDataConI (DataConI dConN ty _tyConN) =
   in replicateM n (newName "a")
       >>= \ns -> return (Just (LamE
                     [Compat.conP dConN (fmap VarP ns)]
-#if MIN_VERSION_template_haskell(2,16,0)
                     (TupE $ fmap (Just . VarE) ns)
-#else
-                    (TupE $ fmap VarE ns)
-#endif
                     ))
 fromDataConI _ = return Nothing
 

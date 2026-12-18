@@ -27,9 +27,7 @@ main = hspec $ do
     -- that all the connections to a server not supporting TLS1.2+EMS will fail.
     -- The badssl.com service does not yet support TLS1.2+EMS connections, so
     -- let's switch to the value `AllowEMS`, ie: TLS1.2 conenctions without EMS.
-#if MIN_VERSION_crypton_connection(0,4,0)
             {settingClientSupported = def {TLS.supportedExtendedMainSecret = TLS.AllowEMS}}
-#endif
           _ -> error "default TLSSettings is not TLSSettingsSimple"
 
     let tlsManagerSettings = mkManagerSettings tlsSettings Nothing

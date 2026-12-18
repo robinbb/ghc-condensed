@@ -1,8 +1,4 @@
 {-# LANGUAGE StandaloneDeriving #-}
-#if __GLASGOW_HASKELL__ < 806
--- Before GHC 8.6, TypeInType was required to explicitly quantify kind variables.
--- After GHC 8.6, this feature was incorporated into PolyKinds.
-#endif
 -- | Singleton types corresponding to type-level data structures.
 --
 -- The implementation is similar, but subtly different to that of the

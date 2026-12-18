@@ -76,9 +76,7 @@ import Data.Vector.Primitive (Prim)
 import qualified Data.Vector.Storable as Storable
 import qualified Data.Vector.Unboxed as Unboxed
 import Data.Vector.Unboxed (Unbox)
-#if MIN_VERSION_vector(0,13,2)
 import qualified Data.Vector.Strict as VectorStrict
-#endif
 import Data.Word
 import Foreign.Storable (Storable)
 
@@ -107,9 +105,7 @@ type instance Index (Vector.Vector _) = Int
 type instance Index (Prim.Vector _) = Int
 type instance Index (Storable.Vector _) = Int
 type instance Index (Unboxed.Vector _) = Int
-#if MIN_VERSION_vector(0,13,2)
 type instance Index (VectorStrict.Vector _) = Int
-#endif
 type instance Index (Complex _) = Int
 type instance Index (Identity _) = ()
 type instance Index (Maybe _) = ()
@@ -165,33 +161,11 @@ icontains i f = contains i (indexed f i)
 {-# INLINE icontains #-}
 
 instance Contains IntSet where
-#if MIN_VERSION_containers(0,6,3)
   contains k f = IntSet.alterF f k
-#else
-  -- This is a flipped copy of the implementation of `IntSet.alterF`.  Unlike a
-  -- `Set`, we don't have to worry about expensive comparisons from descending
-  -- multiple times into an `IntSet`. We are careful to share the results of
-  -- insertion or deletion across multiple positions in the `Functor`.
-  contains k f s = fmap choose (f member_)
-    where
-      member_ = IntSet.member k s
-
-      (inserted, deleted)
-        | member_   = (s, IntSet.delete k s)
-        | otherwise = (IntSet.insert k s, s)
-
-      choose True  = inserted
-      choose False = deleted
-#endif
   {-# INLINE contains #-}
 
 instance Ord a => Contains (Set a) where
-#if MIN_VERSION_containers(0,6,3)
   contains k f = Set.alterF f k
-#else
-  contains k f s = f (Set.member k s) <&> \b ->
-    if b then Set.insert k s else Set.delete k s
-#endif
   {-# INLINE contains #-}
 
 instance (Eq a, Hashable a) => Contains (HashSet a) where
@@ -393,14 +367,12 @@ instance Unbox a => Ixed (Unboxed.Vector a) where
     | otherwise                      = pure v
   {-# INLINE ix #-}
 
-#if MIN_VERSION_vector(0,13,2)
 type instance IxValue (VectorStrict.Vector a) = a
 instance Ixed (VectorStrict.Vector a) where
   ix i f v
     | 0 <= i && i < VectorStrict.length v = f (v VectorStrict.! i) <&> \a -> v VectorStrict.// [(i, a)]
     | otherwise                           = pure v
   {-# INLINE ix #-}
-#endif
 
 type instance IxValue StrictT.Text = Char
 instance Ixed StrictT.Text where
@@ -495,25 +467,11 @@ instance At (Maybe a) where
   {-# INLINE at #-}
 
 instance At (IntMap a) where
-#if MIN_VERSION_containers(0,5,8)
   at k f = IntMap.alterF f k
-#else
-  at k f m = f mv <&> \r -> case r of
-    Nothing -> maybe m (const (IntMap.delete k m)) mv
-    Just v' -> IntMap.insert k v' m
-    where mv = IntMap.lookup k m
-#endif
   {-# INLINE at #-}
 
 instance Ord k => At (Map k a) where
-#if MIN_VERSION_containers(0,5,8)
   at k f = Map.alterF f k
-#else
-  at k f m = f mv <&> \r -> case r of
-    Nothing -> maybe m (const (Map.delete k m)) mv
-    Just v' -> Map.insert k v' m
-    where mv = Map.lookup k m
-#endif
   {-# INLINE at #-}
 
 instance (Eq k, Hashable k) => At (HashMap k a) where
@@ -539,14 +497,7 @@ instance At IntSet where
   {-# INLINE at #-}
 
 instance Ord k => At (Set k) where
-#if MIN_VERSION_containers(0,6,3)
   at k f = Set.alterF (fmap isJust . f . guard) k
-#else
-  at k f m = f mv <&> \r -> case r of
-    Nothing -> maybe m (const (Set.delete k m)) mv
-    Just ~() -> maybe (Set.insert k m) (const m) mv
-    where mv = if Set.member k m then Just () else Nothing
-#endif
   {-# INLINE at #-}
 
 instance (Eq k, Hashable k) => At (HashSet k) where

@@ -79,9 +79,7 @@ import Data.Char
 import GHC.Unit.Module
 
 import Data.Coerce (coerce)
-#if MIN_VERSION_rts(1,0,3)
 import qualified Data.ByteString.Char8 as BS
-#endif
 import Data.IntMap (IntMap)
 import qualified Data.Map as Map
 import qualified Data.IntMap as IntMap
@@ -252,12 +250,10 @@ mkProtoBCO platform _add_bco_name nm instrs_ordlist origin arity bitmap_size bit
         protoBCOExpr = origin
       }
      where
-#if MIN_VERSION_rts(1,0,3)
         maybe_add_bco_name instrs
           | Just cur_mod <- _add_bco_name =
               let str = BS.pack $ showSDocOneLine defaultSDocContext (pprFullNameWithUnique cur_mod nm)
               in BCO_NAME str : instrs
-#endif
         maybe_add_bco_name instrs = instrs
 
         -- Overestimate the stack usage (in words) of this BCO,

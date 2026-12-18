@@ -101,28 +101,5 @@ checkGetentropy cc lbi = do
   where cArgs = ["-DHAVE_GETENTROPY"]
 
 myRawSystemExitCode :: Verbosity -> FilePath -> [String] -> IO ExitCode
-#if MIN_VERSION_Cabal(3,14,0)
 myRawSystemExitCode verbosity program arguments =
     rawSystemExitCode verbosity Nothing program arguments Nothing
-#elif __GLASGOW_HASKELL__ >= 704
--- We know for sure, that if GHC >= 7.4 implies Cabal >= 1.14
-myRawSystemExitCode = rawSystemExitCode
-#else
--- Legacy branch:
--- We implement our own 'rawSystemExitCode', this will even work if
--- the user happens to have Cabal >= 1.14 installed with GHC 7.0 or
--- 7.2
-myRawSystemExitCode verbosity path args = do
-    printRawCommandAndArgs verbosity path args
-    hFlush stdout
-    exitcode <- rawSystem path args
-    unless (exitcode == ExitSuccess) $ do
-        debug verbosity $ path ++ " returned " ++ show exitcode
-    return exitcode
-  where
-    printRawCommandAndArgs :: Verbosity -> FilePath -> [String] -> IO ()
-    printRawCommandAndArgs verbosity path args
-      | verbosity >= deafening = print (path, args)
-      | verbosity >= verbose = putStrLn $ unwords (path : args)
-      | otherwise = return ()
-#endif

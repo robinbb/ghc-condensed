@@ -21,9 +21,6 @@ import System.IO (IO, putStrLn)
 
 import Brick
 import Control.Monad (when)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid
-#endif
 import qualified Graphics.Vty as V
 import qualified Graphics.Vty.CrossPlatform.Testing as V
 import Brick.Widgets.Border (hBorder)

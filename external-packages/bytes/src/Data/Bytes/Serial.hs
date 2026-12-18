@@ -3,14 +3,8 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
-#if defined(__GLASGOW_HASKELL__)
-# if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Trustworthy #-}
-# endif
-# if __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE EmptyCase #-}
-# endif
-#endif
 #ifndef MIN_VERSION_base
 #define MIN_VERSION_base(x,y,z) 1
 #endif
@@ -300,12 +294,8 @@ store a = putByteString bs
 restore :: forall m a. (MonadGet m, Storable a) => m a
 restore = do
   let required = sizeOf (undefined :: a)
-#if MIN_VERSION_bytestring(0,11,0)
   let o = 0
   BS fp n
-#else
-  PS fp o n
-#endif
     <- getByteString required
   unless (n >= required) $ MonadFail.fail "restore: Required more bytes"
   return $ unsafePerformIO $ withForeignPtr fp $ \p -> peekByteOff p o

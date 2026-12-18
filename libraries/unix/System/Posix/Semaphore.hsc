@@ -54,12 +54,7 @@ import Foreign.Marshal
 import Foreign.Storable
 #endif
 
-#if __GLASGOW_HASKELL__ >= 902
 import System.Posix.Internals (hostIsThreaded)
-#else
-hostIsThreaded :: Bool
-hostIsThreaded = False
-#endif
 
 data OpenSemFlags = OpenSemFlags { semCreate :: Bool,
                                    -- ^ If true, create the semaphore if it

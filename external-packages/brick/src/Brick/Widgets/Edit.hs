@@ -59,9 +59,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid)
 import Text.Show (Show(show))
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid
-#endif
 import Lens.Micro
 import Graphics.Vty (Event(..), Key(..), Modifier(..))
 

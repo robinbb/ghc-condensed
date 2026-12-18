@@ -236,9 +236,6 @@ instance ArrowPlus p => Semigroup (Tambara p a b) where
 
 instance ArrowPlus p => Monoid (Tambara p a b) where
   mempty = zeroArrow
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-#endif
 
 -- |
 -- @

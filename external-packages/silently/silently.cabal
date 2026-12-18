@@ -57,6 +57,5 @@ Library
 
   ghc-options:
     -Wall
-  if impl(ghc >= 8)
-    ghc-options:
-      -Wcompat
+  ghc-options:
+    -Wcompat

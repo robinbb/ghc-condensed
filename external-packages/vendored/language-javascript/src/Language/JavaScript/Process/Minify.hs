@@ -12,9 +12,6 @@ import Data.Function (($), (.))
 import Data.Functor (Functor(fmap), (<$>))
 import Data.String (String)
 
-#if ! MIN_VERSION_base(4,13,0)
-import Control.Applicative ((<$>))
-#endif
 
 import Language.JavaScript.Parser.AST
 import Language.JavaScript.Parser.SrcLocation

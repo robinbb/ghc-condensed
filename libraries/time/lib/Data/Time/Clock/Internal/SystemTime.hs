@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if !defined(__MHS__)
 #include "HsTimeConfig.h"
-#endif
 
 #if defined(mingw32_HOST_OS) || !defined(HAVE_CLOCK_GETTIME)
 {-# LANGUAGE Safe #-}
@@ -40,7 +38,7 @@ import Language.Haskell.TH.Syntax qualified as TH
 
 #ifdef mingw32_HOST_OS
 import qualified System.Win32.Time as Win32
-#elif defined(HAVE_CLOCK_GETTIME) && !defined(__MHS__)
+#elif defined(HAVE_CLOCK_GETTIME)
 import Data.Time.Clock.Internal.CTimespec
 import Foreign.C.Types (CLong(..), CTime(..))
 #else
@@ -89,7 +87,7 @@ getSystemTime = do
 getTime_resolution = 100E-9 -- 100ns
 
 getTAISystemTime = Nothing
-#elif defined(HAVE_CLOCK_GETTIME) && !defined(__MHS__)
+#elif defined(HAVE_CLOCK_GETTIME)
 -- Use hi-res clock_gettime
 timespecToSystemTime :: CTimespec -> SystemTime
 timespecToSystemTime (MkCTimespec (CTime s) (CLong ns)) = (MkSystemTime s (fromIntegral ns))

@@ -42,9 +42,7 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
 import Control.Exception (bracket)
-#if MIN_VERSION_base(4,20,0)
 import Control.Exception.Backtrace (setBacktraceMechanismState, BacktraceMechanism(..))
-#endif
 import Control.Monad (when)
 import Data.String (fromString)
 import Data.Text qualified as T
@@ -81,7 +79,6 @@ hledgerWebMain :: IO ()
 hledgerWebMain = handleExit $ withGhcDebug' $ do
   when (ghcDebugMode == GDPauseAtStart) $ ghcDebugPause'
 
-#if MIN_VERSION_base(4,20,0)
   -- Control ghc 9.10+'s stack traces.
   -- CostCentreBacktrace   - collect cost-centre stack backtraces (only available when built with profiling)
   -- HasCallStackBacktrace - collect HasCallStack backtraces
@@ -91,7 +88,6 @@ hledgerWebMain = handleExit $ withGhcDebug' $ do
   setBacktraceMechanismState HasCallStackBacktrace True
 #else
   setBacktraceMechanismState HasCallStackBacktrace False
-#endif
 #endif
 
   wopts@WebOpts{cliopts_=copts@CliOpts{debug_, rawopts_}} <- getHledgerWebOpts

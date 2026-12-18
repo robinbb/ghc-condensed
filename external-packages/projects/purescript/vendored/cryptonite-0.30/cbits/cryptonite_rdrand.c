@@ -81,7 +81,6 @@ int cryptonite_cpu_has_rdrand()
 /* sadly many people are still using an old binutils,
  * leading to report that instruction is not recognized.
  */
-#if 1
 /* Returns 1 on success */
 static inline int cryptonite_rdrand_step(RDRAND_T *buffer)
 {
@@ -89,7 +88,6 @@ static inline int cryptonite_rdrand_step(RDRAND_T *buffer)
 	asm volatile ("rdrand %0; setc %1" : "=r" (*buffer), "=qm" (err));
 	return (int) err;
 }
-#endif
 
 /* Returns the number of bytes successfully generated */
 int cryptonite_get_rand_bytes(uint8_t *buffer, size_t len)

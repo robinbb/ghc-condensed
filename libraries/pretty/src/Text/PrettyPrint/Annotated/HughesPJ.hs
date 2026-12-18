@@ -4,10 +4,8 @@
 #ifndef TESTING
 {-# OPTIONS_HADDOCK not-home #-}
 {-# LANGUAGE BangPatterns #-}
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE DeriveGeneric #-}
-#endif
 #endif
 
 -----------------------------------------------------------------------------
@@ -89,14 +87,8 @@ module Text.PrettyPrint.Annotated.HughesPJ (
 
 import Control.DeepSeq ( NFData(rnf) )
 import Data.Function   ( on )
-#if __GLASGOW_HASKELL__ >= 803
 import Prelude         hiding ( (<>) )
-#endif
-#if __GLASGOW_HASKELL__ >= 800
 import qualified Data.Semigroup as Semi ( Semigroup((<>)) )
-#elif __GLASGOW_HASKELL__ < 709
-import Data.Monoid     ( Monoid(mempty, mappend)  )
-#endif
 import Data.String     ( IsString(fromString) )
 
 import GHC.Generics
@@ -197,9 +189,7 @@ data Doc a
   | NoDoc                                            -- ^ The empty set of documents.
   | Beside (Doc a) Bool (Doc a)                      -- ^ True <=> space between.
   | Above (Doc a) Bool (Doc a)                       -- ^ True <=> never overlap.
-#if __GLASGOW_HASKELL__ >= 701
   deriving (Generic)
-#endif
 
 {-
 Here are the invariants:
@@ -263,12 +253,9 @@ data TextDetails = Chr  {-# UNPACK #-} !Char -- ^ A single Char fragment
                  | PStr String -- ^ Used to represent a Fast String fragment
                                --   but now deprecated and identical to the
                                --   Str constructor.
-#if __GLASGOW_HASKELL__ >= 701
                  deriving (Show, Eq, Generic)
-#endif
 
 -- Combining @Doc@ values
-#if __GLASGOW_HASKELL__ >= 800
 instance Semi.Semigroup (Doc a) where
 #ifndef TESTING
     (<>) = (Text.PrettyPrint.Annotated.HughesPJ.<>)
@@ -279,11 +266,6 @@ instance Semi.Semigroup (Doc a) where
 instance Monoid (Doc a) where
     mempty  = empty
     mappend = (Semi.<>)
-#else
-instance Monoid (Doc a) where
-    mempty  = empty
-    mappend = (<>)
-#endif
 
 instance IsString (Doc a) where
     fromString = text
@@ -933,9 +915,7 @@ data Style
             -- 50 characters of ribbon to be displayed on a line, while
             -- allowing it to be indented up to 50 characters.
           }
-#if __GLASGOW_HASKELL__ >= 701
   deriving (Show, Eq, Generic)
-#endif
 
 -- | The default style (@mode=PageMode, lineLength=100, ribbonsPerLine=1.5@).
 style :: Style
@@ -954,9 +934,7 @@ data Mode = PageMode
           | OneLineMode 
             -- ^ All on one line, 'lineLength' ignored and explicit new lines
             -- (@$$@) are turned into spaces.
-#if __GLASGOW_HASKELL__ >= 701
           deriving (Show, Eq, Generic)
-#endif
 
 -- | Render the @Doc@ to a String using the default @Style@ (see 'style').
 render :: Doc a -> String

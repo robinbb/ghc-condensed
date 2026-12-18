@@ -36,7 +36,6 @@ main = hspec $ do
     it "Compares types correctly" $
         compare (AppT (ConT ''Maybe) (ConT ''Int)) (AppT (ConT ''Maybe) (ConT ''Char))
             `shouldBe` GT
-#if MIN_VERSION_template_haskell(2,16,0)
     it "Lifts bytes" $ do
         let addr = $(do
                 let result = $(do
@@ -48,4 +47,3 @@ main = hspec $ do
                 return result)
         bs <- addrToBs addr (BS.length testBytes)
         bs `shouldBe` testBytes
-#endif

@@ -37,18 +37,9 @@ import           Data.Bits                        hiding (shiftL)
 import           Data.HashTable.Internal.IntArray (Elem)
 import           Data.Vector                      (Vector)
 import qualified Data.Vector                      as V
-#if __GLASGOW_HASKELL__ >= 503
 import           GHC.Exts
-#else
-import qualified Data.Bits
-import           Data.Word
-#endif
 
-#if MIN_VERSION_base(4,4,0)
 import           Control.Monad.ST.Unsafe          (unsafeIOToST)
-#else
-import           Control.Monad.ST                 (unsafeIOToST)
-#endif
 
 ------------------------------------------------------------------------------
 wordSize :: Int
@@ -264,7 +255,6 @@ shiftL :: Word -> Int -> Word
 shiftRL :: Word -> Int -> Word
 iShiftL  :: Int -> Int -> Int
 iShiftRL  :: Int -> Int -> Int
-#if __GLASGOW_HASKELL__
 {--------------------------------------------------------------------
   GHC: use unboxing to get @shiftRL@ inlined.
 --------------------------------------------------------------------}
@@ -284,12 +274,6 @@ iShiftL (I# x) (I# i)
 iShiftRL (I# x) (I# i)
   = I# (iShiftRL# x i)
 
-#else
-shiftL x i    = Data.Bits.shiftL x i
-shiftRL x i   = shiftR x i
-iShiftL x i   = shiftL x i
-iShiftRL x i  = shiftRL x i
-#endif
 
 
 ------------------------------------------------------------------------------

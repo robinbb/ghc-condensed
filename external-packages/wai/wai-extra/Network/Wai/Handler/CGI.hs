@@ -41,9 +41,6 @@ import Data.Char (toLower)
 import Data.Function (fix)
 import Data.IORef (newIORef, readIORef, writeIORef)
 import Data.Maybe (fromMaybe)
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid (mconcat, mempty, mappend)
-#endif
 import qualified Data.Streaming.ByteString.Builder as Builder
 import qualified Data.String as String
 import Data.Word8 (_lf, _space)
@@ -147,10 +144,8 @@ runGeneric vars inputH outputH xsendfile app = do
                     , requestBodyLength = KnownLength $ fromIntegral contentLength
                     , requestHeaderHost = lookup "host" reqHeaders
                     , requestHeaderRange = lookup hRange reqHeaders
-#if MIN_VERSION_wai(3,2,0)
                     , requestHeaderReferer = lookup "referer" reqHeaders
                     , requestHeaderUserAgent = lookup "user-agent" reqHeaders
-#endif
                     }
     void $ app env $ \res ->
         case (xsendfile, res) of

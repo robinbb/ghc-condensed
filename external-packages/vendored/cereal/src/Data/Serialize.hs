@@ -88,13 +88,8 @@ import qualified Data.Sequence         as Seq
 
 import GHC.Generics
 
-#if !(MIN_VERSION_base(4,8,0))
-import Control.Applicative ((*>),(<*>),(<$>),pure)
-#endif
 
-#if MIN_VERSION_base(4,8,0)
 import Numeric.Natural
-#endif
 
 ------------------------------------------------------------------------
 
@@ -316,7 +311,6 @@ instance (Serialize a,Integral a) => Serialize (R.Ratio a) where
     put r = put (R.numerator r) >> put (R.denominator r)
     get = liftM2 (R.%) get get
 
-#if MIN_VERSION_base(4,8,0)
 -- Fixed-size type for a subset of Natural
 type NaturalWord = Word64
 
@@ -341,7 +335,6 @@ instance Serialize Natural where
             0 -> liftM fromIntegral (get :: Get NaturalWord)
             _ -> do bytes <- get
                     return $! roll bytes
-#endif
 
 ------------------------------------------------------------------------
 
@@ -672,11 +665,7 @@ instance (PutSum a, PutSum b) => PutSum (a :+: b) where
                              L1 x -> putSum code           sizeL x
                              R1 x -> putSum (code + sizeL) sizeR x
         where
-#if MIN_VERSION_base(4,5,0)
           sizeL = size `unsafeShiftR` 1
-#else
-          sizeL = size `shiftR` 1
-#endif
           sizeR = size - sizeL
     {-# INLINE putSum #-}
 
@@ -699,11 +688,7 @@ instance (GetSum a, GetSum b) => GetSum (a :+: b) where
     getSum !code !size | code < sizeL = L1 <$> getSum code           sizeL
                        | otherwise    = R1 <$> getSum (code - sizeL) sizeR
         where
-#if MIN_VERSION_base(4,5,0)
           sizeL = size `unsafeShiftR` 1
-#else
-          sizeL = size `shiftR` 1
-#endif
           sizeR = size - sizeL
     {-# INLINE getSum #-}
 

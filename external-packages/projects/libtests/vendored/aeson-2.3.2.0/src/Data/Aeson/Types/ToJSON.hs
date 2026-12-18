@@ -2149,10 +2149,6 @@ deriving via Bool instance ToJSON Semigroup.All
 -- | @since 2.2.3.0
 deriving via Bool instance ToJSON Semigroup.Any
 
-#if !MIN_VERSION_base(4,16,0)
-deriving via Maybe instance ToJSON1 Semigroup.Option
-deriving via Maybe a instance ToJSON a => ToJSON (Semigroup.Option a)
-#endif
 
 -------------------------------------------------------------------------------
 -- data-fix

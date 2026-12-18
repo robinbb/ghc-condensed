@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Safe #-}
-#endif
 --
 -- |
 -- Module      :  Codec.Binary.UTF8.String

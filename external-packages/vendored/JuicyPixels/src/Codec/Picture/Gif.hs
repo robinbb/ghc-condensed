@@ -48,9 +48,6 @@ import Text.Show (Show(show))
 import System.IO (FilePath, IO)
 import Prelude (Num((*), (+), (-)), error, fromIntegral, (^))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( pure, (<*>), (<$>) )
-#endif
 
 import Control.Arrow( first )
 import Control.Monad( replicateM, replicateM_, unless, when )

@@ -26,9 +26,7 @@ import Conduit (MonadThrow)
 import qualified Control.Monad.State.Class as MS
 import Yesod.Core
 import Data.IORef
-#if MIN_VERSION_base(4,13,0)
 import GHC.Stack (HasCallStack)
-#endif
 
 -- | State + IO
 --
@@ -36,12 +34,10 @@ import GHC.Stack (HasCallStack)
 newtype SIO s a = SIO (ReaderT (IORef s) IO a)
   deriving (Functor, Applicative, Monad, MonadIO, MonadThrow, MonadUnliftIO)
 
-#if MIN_VERSION_base(4,13,0)
 -- | @since 1.6.23
 instance MonadFail (SIO s) where
   fail :: HasCallStack => String -> SIO s a
   fail = error
-#endif
 
 instance MS.MonadState s (SIO s)
   where

@@ -70,7 +70,7 @@ library
     unordered-containers >= 0.2.3 && < 0.3,
     vector               >= 0.12.1.2 && < 0.14
 
-  if flag(template-haskell) && impl(ghc)
+  if flag(template-haskell)
     build-depends: template-haskell >= 2.11.1.0 && < 3.0
 
   if flag(herbie)

@@ -7,9 +7,7 @@
 {-# LANGUAGE CPP #-}
 
 -- CPP: GHC >= 7.8 for Safe Haskell
-#if __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE Safe #-}
-#endif
 {- ORMOLU_ENABLE -}
 
 --------------------------------------------------------------------------------
@@ -28,8 +26,6 @@ import System.IO (IO)
 --------------------------------------------------------------------------------
 
 -- CPP: GHC >= 8 for NonEmpty
-#if __GLASGOW_HASKELL__ >= 800
-#endif
 import Test.QuickCheck
 
 --------------------------------------------------------------------------------
@@ -48,7 +44,6 @@ quickCheckLabeledProperties = quickCheck . conjoin . map (uncurry label)
 --------------------------------------------------------------------------------
 
 -- CPP: GHC >= 8 for NonEmpty
-#if __GLASGOW_HASKELL__ >= 800
 
 {-
 
@@ -73,4 +68,3 @@ instance Arbitrary a => Arbitrary (NonEmpty a) where
   shrink = shrink1
 #endif
 
-#endif

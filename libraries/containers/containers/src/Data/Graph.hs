@@ -1,15 +1,10 @@
 {-# LANGUAGE CPP #-}
 #include "containers.h"
 {-# LANGUAGE BangPatterns #-}
-#if __GLASGOW_HASKELL__
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
-#if !MIN_VERSION_array(0,5,7)
-{-# LANGUAGE Trustworthy #-}
-#endif
-#endif
 #ifdef DEFINE_PATTERN_SYNONYMS
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
@@ -122,9 +117,7 @@ import qualified Data.Tree as Tree
 
 -- std interfaces
 import Data.Foldable as F
-#if MIN_VERSION_base(4,18,0)
 import qualified Data.Foldable1 as F1
-#endif
 import Control.DeepSeq (NFData(rnf),NFData1(liftRnf))
 import Data.Array
 #if USE_UNBOXED_ARRAYS
@@ -137,20 +130,9 @@ import qualified Data.List as L
 import Data.List.NonEmpty (NonEmpty(..))
 import qualified Data.List.NonEmpty as NE
 import Data.Functor.Classes
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
-#ifdef __GLASGOW_HASKELL__
 import GHC.Generics (Generic, Generic1)
 import Data.Data (Data)
-#  if __GLASGOW_HASKELL__ >= 914
 import Language.Haskell.TH.Lift (Lift)
-#  else
-import Language.Haskell.TH.Syntax (Lift(..))
--- See Note [ Template Haskell Dependencies ]
-import Language.Haskell.TH ()
-#  endif
-#endif
 
 -- Make sure we don't use Integer by mistake.
 default ()
@@ -184,7 +166,6 @@ pattern CyclicSCC xs <- NECyclicSCC (NE.toList -> xs) where
 {-# COMPLETE AcyclicSCC, CyclicSCC #-}
 #endif
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.5.9
 deriving instance Data vertex => Data (SCC vertex)
 
@@ -195,16 +176,9 @@ deriving instance Generic1 SCC
 deriving instance Generic (SCC vertex)
 
 -- There is no instance Lift (NonEmpty v) before template-haskell-2.15.
-#if __GLASGOW_HASKELL__ > 808
 -- | @since 0.6.6
 deriving instance Lift vertex => Lift (SCC vertex)
-#else
-instance Lift vertex => Lift (SCC vertex) where
-  lift (AcyclicSCC v) = [| AcyclicSCC v |]
-  lift (NECyclicSCC (v :| vs)) = [| NECyclicSCC (v :| vs) |]
-#endif
 
-#endif
 
 -- | @since 0.5.9
 instance Eq1 SCC where
@@ -220,9 +194,7 @@ instance Read1 SCC where
   liftReadsPrec rp rl = readsData $
     readsUnaryWith rp "AcyclicSCC" AcyclicSCC <>
     readsUnaryWith (liftReadsPrec rp rl) "NECyclicSCC" NECyclicSCC
-#ifdef __GLASGOW_HASKELL__
     <> readsUnaryWith (const rl) "CyclicSCC" CyclicSCC
-#endif
 
 -- | @since 0.5.9
 instance F.Foldable SCC where
@@ -231,7 +203,6 @@ instance F.Foldable SCC where
 
   toList = flattenSCC
 
-#if MIN_VERSION_base(4,18,0)
 -- | @since 0.7
 instance F1.Foldable1 SCC where
   foldMap1 f (AcyclicSCC v) = f v
@@ -240,7 +211,6 @@ instance F1.Foldable1 SCC where
   toNonEmpty = flattenSCC1
 
   -- TODO define more methods
-#endif
 
 -- | @since 0.5.9
 instance Traversable SCC where

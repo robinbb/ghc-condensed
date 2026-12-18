@@ -51,9 +51,6 @@ import Data.Hashable
 import Data.Monoid
 import Data.Orphans ()
 import Data.Proxy
-#if !MIN_VERSION_base(4,16,0)
-import Data.Semigroup (Option (..))
-#endif
 import Data.Traversable.WithIndex
 import Data.Void
 import Prelude hiding (filter)
@@ -183,22 +180,6 @@ instance Witherable Maybe where
   wither f (Just a) = f a
   {-# INLINABLE wither #-}
 
-#if !MIN_VERSION_base(4,16,0)
-
-instance Filterable Option where
-  mapMaybe f = (>>= Option . f)
-  drain _ = Option Nothing
-  {-# INLINE mapMaybe #-}
-
-instance Witherable Option where
-  wither f (Option x) = Option <$> wither f x
-  {-# INLINE wither #-}
-
--- Option doesn't have the necessary instances in Lens
---instance FilterableWithIndex () Option
---instance WitherableWithIndex () Option
-
-#endif
 
 instance Monoid e => Filterable (Either e) where
   mapMaybe _ (Left e) = Left e
@@ -259,9 +240,7 @@ instance Filterable (M.Map k) where
   drain _ = M.empty
 
 instance Witherable (M.Map k) where
-#if MIN_VERSION_containers(0,5,8)
   wither f = M.traverseMaybeWithKey (const f)
-#endif
 
 instance (Eq k, Hashable k) => Filterable (HM.HashMap k) where
   mapMaybe = HM.mapMaybe
@@ -540,9 +519,7 @@ instance FilterableWithIndex k (M.Map k) where
   ifilter = M.filterWithKey
 
 instance WitherableWithIndex k (M.Map k) where
-#if MIN_VERSION_containers(0,5,8)
   iwither = M.traverseMaybeWithKey
-#endif
 
 instance (Eq k, Hashable k) => FilterableWithIndex k (HM.HashMap k) where
   imapMaybe = HM.mapMaybeWithKey
@@ -667,18 +644,12 @@ ordNub = ordNubOn id
 ordNubOn :: (Witherable t, Ord b) => (a -> b) -> t a -> t a
 ordNubOn p t = evalState (witherM f t) Set.empty where
     f a = state $ \s ->
-#if MIN_VERSION_containers(0,6,3)
       -- insert in one go
       -- having if outside is important for performance,
       -- \x -> (if x ... , True)  -- is slower
       case Set.alterF (\x -> BoolPair x True) (p a) s of
         BoolPair True  s' -> (Nothing, s')
         BoolPair False s' -> (Just a,  s')
-#else
-      if Set.member (p a) s
-      then (Nothing, s)
-      else (Just a, Set.insert (p a) s)
-#endif
 {-# INLINE ordNubOn #-}
 
 -- | Removes duplicate elements from a list, keeping only the first

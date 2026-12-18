@@ -89,11 +89,7 @@ openHandle =
 openRandomFile :: IO Fd
 openRandomFile = do
   _ <- evaluate ensurePoolInitialized
-#if MIN_VERSION_unix(2,8,0)
   openFd source ReadOnly defaultFileFlags { creat = Nothing }
-#else
-  openFd source ReadOnly Nothing defaultFileFlags
-#endif
 
 -- |Close the `CryptHandle`
 closeHandle :: CryptHandle -> IO ()

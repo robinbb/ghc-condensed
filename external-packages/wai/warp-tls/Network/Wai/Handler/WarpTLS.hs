@@ -101,18 +101,11 @@ import Network.Socket (
     SockAddr,
     Socket,
     getSocketName,
-#if !MIN_VERSION_network(3,1,1) || !MIN_VERSION_warp(3,4,18)
-    close,
-#endif
-#if MIN_VERSION_network(3,1,1)
     gracefulClose,
-#endif
     unsafeClose,
     withSocketsDo,
  )
-#if MIN_VERSION_warp(3,4,21)
 import Network.Socket (unsafeGracefulClose)
-#endif
 import Network.Socket.BufferPool
 import Network.Socket.ByteString (recvWith, sendAll, sendAllWith)
 import qualified Network.TLS as TLS
@@ -284,48 +277,27 @@ getSessionManager TLSSettings{..} = case tlsSessionManagerConfig of
 --   specified 'Socket'.
 runTLSSocket :: TLSSettings -> Settings -> Socket -> Application -> IO ()
 runTLSSocket tlsset set sock app = do
-#if MIN_VERSION_warp(3,4,18)
     -- The accept loop is stopped by being told, not by having this socket
     -- closed under it; the socket is closed once the loop has ended.  See
     -- 'Network.Wai.Handler.Warp.Internal.Listener'.
     listener <- makeListener set sock
-#else
-    settingsInstallShutdownHandler set (close sock)
-#endif
     credentials <- loadCredentials tlsset
     mgr <- getSessionManager tlsset
-#if MIN_VERSION_warp(3,4,18)
     runTLSSocket' tlsset set listener credentials mgr sock app
-#else
-    runTLSSocket' tlsset set credentials mgr sock app
-#endif
 
 runTLSSocket'
     :: TLSSettings
     -> Settings
-#if MIN_VERSION_warp(3,4,18)
     -> Listener
-#endif
     -> TLS.Credentials
     -> TLS.SessionManager
     -> Socket
     -> Application
     -> IO ()
-#if MIN_VERSION_warp(3,4,18)
 runTLSSocket' tlsset@TLSSettings{..} set listener credentials mgr sock app = do
     (_, newSettings) <- makeServerState set
     let get = getter tlsset newSettings listener sock params
     runSettingsConnectionMakerSecureWith newSettings listener get app
-#elif MIN_VERSION_warp(3,4,13)
-runTLSSocket' tlsset@TLSSettings{..} set credentials mgr sock app = do
-    (_, newSettings) <- makeServerState set
-    let get = getter tlsset newSettings sock params
-    runSettingsConnectionMakerSecure newSettings get app
-#else
-runTLSSocket' tlsset@TLSSettings{..} set credentials mgr sock app = do
-    let get = getter tlsset set sock params
-    runSettingsConnectionMakerSecure set get app
-#endif
   where
     params =
         TLS.defaultParamsServer
@@ -335,9 +307,7 @@ runTLSSocket' tlsset@TLSSettings{..} set credentials mgr sock app = do
             , TLS.serverHooks = hooks
             , TLS.serverShared = shared
             , TLS.serverSupported = supported
-#if MIN_VERSION_tls(1,5,0)
             , TLS.serverEarlyDataSize = tlsEarlyDataSize
-#endif
             }
     -- Adding alpn to user's tlsServerHooks.
     hooks =
@@ -361,9 +331,7 @@ runTLSSocket' tlsset@TLSSettings{..} set credentials mgr sock app = do
             , TLS.supportedSession = True
             , TLS.supportedFallbackScsv = True
             , TLS.supportedHashSignatures = tlsSupportedHashSignatures
-#if MIN_VERSION_tls(1,5,0)
             , TLS.supportedGroups = [TLS.X25519,TLS.P256,TLS.P384]
-#endif
             }
 
 alpn :: [S.ByteString] -> IO S.ByteString
@@ -377,24 +345,15 @@ getter
     :: TLS.TLSParams params
     => TLSSettings
     -> Settings
-#if MIN_VERSION_warp(3,4,18)
     -> Listener
-#endif
     -> Socket
     -> params
     -> IO (IO (Connection, Transport), SockAddr)
-#if MIN_VERSION_warp(3,4,18)
 getter tlsset set listener _sock params = do
     macc <- acceptOrStop listener
     (s, sa) <- maybe (throwIO AcceptStopped) return macc
     setSocketCloseOnExec s
     return (mkConn tlsset set s params, sa)
-#else
-getter tlsset set@Settings{settingsAccept = accept'} sock params = do
-    (s, sa) <- accept' sock
-    setSocketCloseOnExec s
-    return (mkConn tlsset set s params, sa)
-#endif
 
 mkConn
     :: TLS.TLSParams params
@@ -453,13 +412,9 @@ httpOverTls TLSSettings{..} set s bs0 params =
   where
     makeConn = do
         pool <- newBufferPool 2048 16384
-#if MIN_VERSION_warp(3,4,13)
         appsInProgress <- newTVarIO 0
         (ss, _) <- makeServerState set
         let recv = makeGracefulRecv s pool ss appsInProgress
-#else
-        let recv = receive s pool
-#endif
         rawRecvN <- makeRecvN bs0 recv
         let recvN = wrappedRecvN rawRecvN
         ctx <- TLS.contextNew (backend recvN) params
@@ -468,11 +423,7 @@ httpOverTls TLSSettings{..} set s bs0 params =
         mconn <- timeout tm $ do
             TLS.handshake ctx
             mysa <- getSocketName s
-#if MIN_VERSION_warp(3,4,13)
             attachConnWith byeTimeout mysa ctx appsInProgress
-#else
-            attachConnWith byeTimeout mysa ctx
-#endif
         case mconn of
           Nothing -> throwIO IncompleteHeaders
           Just conn -> return conn
@@ -484,19 +435,13 @@ httpOverTls TLSSettings{..} set s bs0 params =
         | settingsTimeout set <= 0 = 1000000
         | otherwise = max 1 $ min 1000000 $ settingsTimeout set * 250000
     gracefulCloser
-#if MIN_VERSION_warp(3,4,21)
         | settingsUnsafeClose set = unsafeGracefulClose
-#endif
         | otherwise = gracefulClose
     backend recvN =
         TLS.Backend
             { TLS.backendFlush = return ()
-#if MIN_VERSION_network(3,1,1)
             , TLS.backendClose =
                 gracefulCloser s 5000 `E.catch` throughAsync (return ())
-#else
-            , TLS.backendClose = close s
-#endif
             , TLS.backendSend = sendAll' s
             , TLS.backendRecv = recvN
             }
@@ -517,11 +462,7 @@ httpOverTls TLSSettings{..} set s bs0 params =
 attachConn
     :: SockAddr
     -> TLS.Context
-#if MIN_VERSION_warp(3,4,13)
     -> TVar Int -> IO (Connection, Transport)
-#else
-    -> IO (Connection, Transport)
-#endif
 attachConn = attachConnWith 1000000
 
 -- | 'attachConn' giving close_notify the microseconds given.
@@ -529,13 +470,8 @@ attachConnWith
     :: Int
     -> SockAddr
     -> TLS.Context
-#if MIN_VERSION_warp(3,4,13)
     -> TVar Int -> IO (Connection, Transport)
 attachConnWith byeTimeout mysa ctx appsInProgress = do
-#else
-    -> IO (Connection, Transport)
-attachConnWith byeTimeout mysa ctx = do
-#endif
     h2 <- (== Just "h2") <$> TLS.getNegotiatedProtocol ctx
     isH2 <- I.newIORef h2
     writeBuffer <- createWriteBuffer 16384
@@ -555,9 +491,7 @@ attachConnWith byeTimeout mysa ctx = do
             , connWriteBuffer = writeBufferRef
             , connHTTP2 = isH2
             , connMySockAddr = mysa
-#if MIN_VERSION_warp(3,4,13)
             , connAppsInProgress = appsInProgress
-#endif
             }
       where
         sendall = afterCloseNotify . TLS.sendData ctx . L.fromChunks . return
@@ -570,11 +504,7 @@ attachConnWith byeTimeout mysa ctx = do
         recv = handle onEOF $ TLS.recvData ctx
           where
             onEOF e
-#if MIN_VERSION_tls(1,8,0)
                 | Just (TLS.PostHandshake TLS.Error_EOF) <- E.fromException e = return S.empty
-#else
-                | Just TLS.Error_EOF <- fromException e = return S.empty
-#endif
                 | Just ioe <- fromException e, isEOFError ioe = return S.empty
                 | otherwise = throwIO e
         sendfile fid offset len hook headers = do
@@ -582,12 +512,7 @@ attachConnWith byeTimeout mysa ctx = do
             readSendFile
 -- readSendFile takes the WriteBuffer itself from 3.5.0, not from 3.4.18:
 -- the Listener work went out as 3.4.18 and this did not.
-#if MIN_VERSION_warp(3,5,0)
                 writeBuffer
-#else
-                (bufBuffer writeBuffer)
-                (bufSize writeBuffer)
-#endif
                 sendall
                 fid
                 offset

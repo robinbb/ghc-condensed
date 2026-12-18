@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 1001
 {-# LANGUAGE Trustworthy #-}
-#else
-{-# LANGUAGE Safe #-}
-#endif
 
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE ImportQualifiedPost #-}
@@ -63,7 +59,6 @@ import Control.Monad (return)
 
 import GHC.Internal.Numeric
 
-#if __GLASGOW_HASKELL__ >= 1001
 
 import qualified GHC.Essentials as Rebindable
 import GHC.Types (Char (C#))
@@ -341,4 +336,3 @@ showOct = showIntAtBase 8  intToDigit
 showBin :: Integral a => a -> ShowS
 showBin = showIntAtBase 2  intToDigit
 
-#endif

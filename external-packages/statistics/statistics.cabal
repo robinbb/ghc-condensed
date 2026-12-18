@@ -145,9 +145,6 @@ library
                , data-default-class      >= 0.1.2
 
   -- Older GHC
-  if impl(ghc < 7.6)
-    build-depends:
-      ghc-prim
   ghc-options: -O2 -Wall -funbox-strict-fields
 
 -- We want to be able to build benchmarks using both tasty-bench and tasty-papi.

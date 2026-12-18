@@ -20,9 +20,6 @@ import qualified Data.Semigroup                 as Sem
 import           Control.Applicative            ((<|>))
 import           Data.Time
 import           Numeric                        (showHex)
-#if !MIN_VERSION_time(1,5,0)
-import           System.Locale
-#endif
 import           Text.XML.Cursor                (($/), (&|))
 import qualified Data.Attoparsec.ByteString     as Atto
 import qualified Blaze.ByteString.Builder       as Blaze

@@ -23,13 +23,9 @@ import qualified Data.IORef as I
 import qualified Control.Exception as E (catch)
 import qualified Network.Socket as NS
 import CookieTest (cookieTest)
-#if MIN_VERSION_conduit(1,1,0)
 import Data.Conduit.Network (runTCPServer, serverSettings, appSink, appSource, ServerSettings)
 import Data.Streaming.Network (bindPortTCP, setAfterBind)
 #define bindPort bindPortTCP
-#else
-import Data.Conduit.Network (runTCPServer, serverSettings, HostPreference (..), appSink, appSource, bindPort, serverAfterBind, ServerSettings)
-#endif
 import qualified Data.Conduit.Network
 import System.IO.Unsafe (unsafePerformIO)
 import Data.Conduit ((.|), yield, Flush (Chunk, Flush), await, runConduit)
@@ -501,13 +497,8 @@ withCApp app' f = do
     port <- getPort
     baton <- newEmptyMVar
     let start = putMVar baton ()
-#if MIN_VERSION_conduit(1,1,0)
         settings :: ServerSettings
         settings = setAfterBind (const start) (serverSettings port "*")
-#else
-        settings :: ServerSettings IO
-        settings = (serverSettings port "*" :: ServerSettings IO) { serverAfterBind = const start }
-#endif
     bracket
         (forkIO $ runTCPServer settings app' `onException` start)
         killThread

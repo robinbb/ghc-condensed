@@ -106,9 +106,6 @@ instance (Biapplicative bi, S.Semigroup a, S.Semigroup b) => S.Semigroup (Biap b
 
 instance (Biapplicative bi, Monoid a, Monoid b) => Monoid (Biap bi a b) where
   mempty = bipure mempty mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = biliftA2 mappend mappend
-#endif
 
 instance (Biapplicative bi, Bounded a, Bounded b) => Bounded (Biap bi a b) where
   minBound = bipure minBound minBound

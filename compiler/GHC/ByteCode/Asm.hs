@@ -979,10 +979,8 @@ assembleI platform i = case i of
         ix_lo = fromIntegral (ix .&. 0xffff)
     emit_ bci_HPC_TICK [Op p, SmallOp ix_hi, SmallOp ix_lo]
 
-#if MIN_VERSION_rts(1,0,3)
   BCO_NAME name            -> do np <- lit1 (BCONPtrStr name)
                                  emit_ bci_BCO_NAME [Op np]
-#endif
 
 
 

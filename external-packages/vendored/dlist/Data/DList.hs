@@ -2,12 +2,8 @@
 {-# LANGUAGE CPP #-}
 
 -- CPP: GHC >= 7.8 && <= 8 for 'pattern' required in the export list
-#if __GLASGOW_HASKELL__ >= 708 && __GLASGOW_HASKELL__ < 800
-{-# LANGUAGE PatternSynonyms #-}
-#endif
 
 -- CPP: GHC >= 7.8 for Safe Haskell
-#if __GLASGOW_HASKELL__ >= 708
 {-
 
 The 'Data.DList' module imports the unsafe module 'Data.DList.Internal' but
@@ -17,7 +13,6 @@ constructor 'UnsafeDList' or record label 'unsafeApplyDList'. Therefore, we mark
 
 -}
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 -----------------------------------------------------------------------------
 
@@ -43,19 +38,7 @@ module Data.DList
   ( -- * Difference List Type
 
 -- CPP: GHC >= 8 for pattern synonyms allowed in the constructor
-#if __GLASGOW_HASKELL__ >= 800
     DList (Nil, Cons),
-#else
-    DList,
-
--- CPP: GHC >= 7.8 && <= 8 for 'pattern' required in the export list
-#if __GLASGOW_HASKELL__ >= 708
-    -- ** Bundled Patterns
-    data Nil,
-    data Cons,
-#endif
-
-#endif
 
     -- * Conversion
     fromList,

@@ -5,10 +5,8 @@
 
 {-# LANGUAGE Safe #-}
 
-#if MIN_VERSION_transformers(0,4,0)
 -- Hide warnings for the deprecated ErrorT transformer:
 {-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 {- |
 Copyright   :  Bas van Dijk, Anders Kaseorg
@@ -120,10 +118,6 @@ import Control.Monad.Trans.Writer   ( WriterT  (WriterT),   runWriterT )
 import Control.Monad.Trans.RWS      ( RWST     (RWST),      runRWST )
 import Control.Monad.Trans.Except   ( ExceptT  (ExceptT),   runExceptT )
 
-#if !(MIN_VERSION_transformers(0,6,0))
-import Control.Monad.Trans.List     ( ListT    (ListT),     runListT )
-import Control.Monad.Trans.Error    ( ErrorT   (ErrorT),    runErrorT, Error )
-#endif
 
 import qualified Control.Monad.Trans.RWS.Strict    as Strict ( RWST   (RWST),    runRWST )
 import qualified Control.Monad.Trans.State.Strict  as Strict ( StateT (StateT),  runStateT )
@@ -416,21 +410,6 @@ instance MonadTransControl MaybeT where
     {-# INLINABLE liftWith #-}
     {-# INLINABLE restoreT #-}
 
-#if !(MIN_VERSION_transformers(0,6,0))
-instance MonadTransControl ListT where
-    type StT ListT a = [a]
-    liftWith f = ListT $ liftM return $ f $ runListT
-    restoreT = ListT
-    {-# INLINABLE liftWith #-}
-    {-# INLINABLE restoreT #-}
-
-instance Error e => MonadTransControl (ErrorT e) where
-    type StT (ErrorT e) a = Either e a
-    liftWith f = ErrorT $ liftM return $ f $ runErrorT
-    restoreT = ErrorT
-    {-# INLINABLE liftWith #-}
-    {-# INLINABLE restoreT #-}
-#endif
 
 instance MonadTransControl (ExceptT e) where
     type StT (ExceptT e) a = Either e a
@@ -724,10 +703,6 @@ TRANS_CTX(Monoid w,        WriterT w)
 TRANS_CTX(Monoid w, Strict.RWST r w s)
 TRANS_CTX(Monoid w,        RWST r w s)
 
-#if !(MIN_VERSION_transformers(0,6,0))
-TRANS(ListT)
-TRANS_CTX(Error e,         ErrorT e)
-#endif
 
 #undef BODY
 #undef TRANS

@@ -187,9 +187,6 @@ import Data.Decimal (DecimalRaw(..), decimalPlaces, normalizeDecimal, roundTo)
 import Data.Default (Default(..))
 import Data.Foldable (toList)
 import Data.List (find, intercalate, intersperse, mapAccumL, partition)
-#if !MIN_VERSION_base(4,20,0)
-import Data.List (foldl')
-#endif
 import Data.List.NonEmpty (NonEmpty(..), nonEmpty)
 import Data.Map.Strict qualified as M
 import Data.Set qualified as S

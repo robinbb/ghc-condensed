@@ -204,9 +204,7 @@ getSystemSearchPath = fmap nub $ do
 #endif
 
 #ifdef MIN_VERSION_directory
-#if MIN_VERSION_directory(1,2,1)
 #define HAVE_directory_121
-#endif
 #endif
 
 findExecutable :: FilePath -> IO (Maybe FilePath)

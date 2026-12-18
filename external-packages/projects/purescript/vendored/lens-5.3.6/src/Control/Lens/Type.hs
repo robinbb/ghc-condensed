@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
 
-#if __GLASGOW_HASKELL__ >= 806
-#else
-#endif
 -------------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Lens.Type

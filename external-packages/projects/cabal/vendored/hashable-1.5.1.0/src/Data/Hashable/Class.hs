@@ -139,18 +139,7 @@ import qualified Data.Tree                      as Tree
 
 import GHC.Generics
 
-#if MIN_VERSION_base(4,19,0)
 import GHC.Conc.Sync (fromThreadId)
-#else
-import GHC.Prim (ThreadId#)
-#if __GLASGOW_HASKELL__ >= 904
-import Foreign.C.Types (CULLong (..))
-#elif __GLASGOW_HASKELL__ >= 900
-import Foreign.C.Types (CLong (..))
-#else
-import Foreign.C.Types (CInt (..))
-#endif
-#endif
 
 import GHC.Exts        (Int (..), sizeofByteArray#)
 import GHC.Num.BigNat  (BigNat (..))
@@ -161,11 +150,7 @@ import GHC.Num.Natural (Natural (..))
 import GHC.Float (castDoubleToWord64, castFloatToWord32)
 
 -- filepath >=1.4.100 && <1.5 has System.OsString.Internal.Types module
-#if MIN_VERSION_filepath(1,4,100) && !(MIN_VERSION_filepath(1,5,0))
-#define HAS_OS_STRING_filepath 1
-#else
 #define HAS_OS_STRING_filepath 0
-#endif
 
 -- if we depend on os_string module, then it has System.OsString.Internal.Types
 -- module as well
@@ -635,7 +620,6 @@ deriving newtype instance Hashable FP.WindowsString
 deriving newtype instance Hashable FP.OsString
 #endif
 
-#if MIN_VERSION_text(2,0,0)
 
 instance Hashable T.Text where
     hash (T.Text (TA.ByteArray arr) off len) =
@@ -656,45 +640,7 @@ instance Hashable TL.Text where
             xxh3_64bit_update_ba s (ByteArray arr) off len
             next (acc + fromIntegral len)
 
-#else
 
-instance Hashable T.Text where
-    hash (T.Text arr off len) =
-        fromIntegral (xxh3_64bit_withSeed_ba (ByteArray (TA.aBA arr)) (unsafeShiftL off 1) (unsafeShiftL len 1) 0)
-    hashWithSalt salt (T.Text arr off len) =
-        fromIntegral (xxh3_64bit_withSeed_ba (ByteArray (TA.aBA arr)) (unsafeShiftL off 1) (unsafeShiftL len 1) (fromIntegral (hashWithSalt salt len)))
-
-instance Hashable TL.Text where
-    hashWithSalt salt lt = runST $ do
-        s <- xxh3_64bit_createState
-        xxh3_64bit_reset_withSeed s (fromIntegral salt)
-        len <- TL.foldrChunks (step s) return lt 0
-        xxh3_64bit_update_w64 s len
-        digest <- xxh3_64bit_digest s
-        return (fromIntegral digest)
-      where
-        step s (T.Text arr off len) next !acc = do
-            xxh3_64bit_update_ba s (ByteArray (TA.aBA arr)) (unsafeShiftL off 1) (unsafeShiftL len 1)
-            next (acc + fromIntegral len)
-
-#endif
-
-#if !MIN_VERSION_base(4,19,0)
-fromThreadId :: ThreadId -> Word64
-fromThreadId (ThreadId t) = fromIntegral (getThreadId t)
-
--- this cannot be capi, as GHC panics.
-foreign import ccall unsafe "rts_getThreadId" getThreadId
-#if __GLASGOW_HASKELL__ >= 904
-    -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/6163
-    :: ThreadId# -> CULLong
-#elif __GLASGOW_HASKELL__ >= 900
-    -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/1254
-    :: ThreadId# -> CLong
-#else
-    :: ThreadId# -> CInt
-#endif
-#endif
 
 instance Hashable ThreadId where
     hash = hash . fromThreadId
@@ -810,32 +756,9 @@ deriving newtype instance Hashable a => Hashable (Semi.First a)
 deriving newtype instance Hashable a => Hashable (Semi.Last a)
 deriving newtype instance Hashable a => Hashable (Semi.WrappedMonoid a)
 
-#if !MIN_VERSION_base(4,16,0)
-deriving newtype instance Hashable a => Hashable (Semi.Option a)
-#endif
 
 -- TODO: this instance is removed as there isn't Eq1 Min/Max, ...
 
-#if 0
--- | @since 1.3.1.0
--- instance Hashable1 Min where liftHashWithSalt h salt (Min a) = h salt a
-
--- | @since 1.3.1.0
--- instance Hashable1 Max where liftHashWithSalt h salt (Max a) = h salt a
-
--- | @since 1.3.1.0
--- instance Hashable1 First where liftHashWithSalt h salt (First a) = h salt a
-
--- | @since 1.3.1.0
--- instance Hashable1 Last where liftHashWithSalt h salt (Last a) = h salt a
-
-
--- | @since 1.3.1.0
--- instance Hashable1 WrappedMonoid where liftHashWithSalt h salt (WrapMonoid a) = h salt a
-
--- | @since 1.3.1.0
--- instance Hashable1 Option where liftHashWithSalt h salt (Option a) = liftHashWithSalt h salt a
-#endif
 
 instance (Hashable (f (g a))) => Hashable (Compose f g a) where
     hash (Compose x) = hash x

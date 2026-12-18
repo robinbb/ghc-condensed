@@ -115,12 +115,10 @@ foldableLawsInternal p = Laws "Foldable"
            in F.foldr1 f t == F.foldr f x xs
   , (,) "toList" $ property $ \(Apply (t :: f Integer)) ->
       eq1 (F.toList t) (F.foldr (:) [] t)
-#if MIN_VERSION_base(4,8,0)
   , (,) "null" $ property $ \(Apply (t :: f Integer)) ->
       null t == F.foldr (const (const False)) True t
   , (,) "length" $ property $ \(Apply (t :: f Integer)) ->
       F.length t == SG.getSum (F.foldMap (const (SG.Sum 1)) t)
-#endif
   ]
 
 unsnoc :: [a] -> Maybe ([a],a)

@@ -40,8 +40,6 @@ import Crypto.Types
 import Data.Word (Word8)
 import Data.List (genericLength)
 
-#if MIN_VERSION_tagged(0,2,0)
-#endif
 
 -- |Cipher block chaining message authentication
 cbcMac' :: BlockCipher k => k -> B.ByteString -> B.ByteString

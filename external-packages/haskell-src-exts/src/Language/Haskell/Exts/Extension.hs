@@ -58,11 +58,7 @@ import Text.Read (Read, lex, reads)
 import Text.Show (Show(show))
 import Prelude (error)
 
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative ((<$>), (<|>))
-#else
 import Control.Applicative ((<|>))
-#endif
 import Data.Array (Array, accumArray, bounds, Ix(inRange), (!))
 import Data.List (nub)
 import Data.Maybe (fromMaybe)

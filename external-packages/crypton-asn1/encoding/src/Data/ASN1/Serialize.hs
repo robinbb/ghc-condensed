@@ -40,11 +40,7 @@ import           Data.Word ( Word8 )
 
 -- | Helper function while base < 4.15.0.0 (GHC < 9.0.1) is supported.
 singletonNE :: a -> NonEmpty a
-#if MIN_VERSION_base(4,15,0)
 singletonNE = NE.singleton
-#else
-singletonNE a = a :| []
-#endif
 
 -- | Parse an ASN1 header.
 getHeader :: Get ASN1Header

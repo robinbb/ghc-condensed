@@ -59,9 +59,6 @@ import Text.URI.Types
   )
 import qualified Text.URI.Types as URI
 
-#if !MIN_VERSION_base(4,18,0)
-import Control.Applicative (liftA2)
-#endif
 
 -- | 'URI' scheme lens.
 uriScheme :: Lens' URI (Maybe (RText 'Scheme))

@@ -338,9 +338,7 @@ import Utils.Containers.Internal.Strict (StrictPair(..), toPair)
 import qualified Data.Foldable as Foldable
 import Data.Functor.Identity (Identity (..))
 
-#ifdef __GLASGOW_HASKELL__
 import Data.Coerce
-#endif
 
 {--------------------------------------------------------------------
   Construction
@@ -853,13 +851,11 @@ map f = go
     go (Tip k x)   = Tip k $! f x
     go Nil         = Nil
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] map #-}
 {-# RULES
 "map/map" forall f g xs . map f (map g xs) = map (\x -> f $! g x) xs
 "map/mapL" forall f g xs . map f (L.map g xs) = map (\x -> f (g x)) xs
  #-}
-#endif
 
 -- | \(O(n)\). Map a function over all values in the map.
 --
@@ -873,7 +869,6 @@ mapWithKey f t
       Tip k x   -> Tip k $! f k x
       Nil       -> Nil
 
-#ifdef __GLASGOW_HASKELL__
 -- Pay close attention to strictness here. We need to force the
 -- intermediate result for map f . map g, and we need to refrain
 -- from forcing it for map f . L.map g, etc.
@@ -901,7 +896,6 @@ mapWithKey f t
 "map/mapWithKeyL" forall f g xs . map f (L.mapWithKey g xs) =
   mapWithKey (\k a -> f (g k a)) xs
  #-}
-#endif
 
 -- | \(O(n)\).
 -- @'traverseWithKey' f s == 'fromList' <$> 'traverse' (\(k, v) -> (,) k <$> f k v) ('toList' m)@
@@ -1083,14 +1077,10 @@ mapEitherWithKey f0 t0 = toPair $ go f0 t0
 -- > fromSet (\k -> replicate k 'a') (Data.IntSet.fromList [3, 5]) == fromList [(5,"aaaaa"), (3,"aaa")]
 
 fromSet :: (Key -> a) -> IntSet -> IntMap a
-#ifdef __GLASGOW_HASKELL__
 fromSet =
   (coerce :: ((Key -> Identity a) -> IntSet -> Identity (IntMap a))
           -> (Key -> a) -> IntSet -> IntMap a)
     fromSetA
-#else
-fromSet f = runIdentity . fromSetA (pure . f)
-#endif
 
 -- | \(O(n)\). Build a map from an 'IntSet' of keys and a function which for
 -- each key computes its value, while within an 'Applicative' context.
@@ -1123,14 +1113,10 @@ fromSetA f (IntSet.Tip kx bm) =
 --
 -- @since 0.8.1
 fromSetMaybe :: (Key -> Maybe a) -> IntSet -> IntMap a
-#ifdef __GLASGOW_HASKELL__
 fromSetMaybe =
   (coerce :: ((Key -> Identity (Maybe a)) -> IntSet -> Identity (IntMap a))
           -> (Key -> Maybe a) -> IntSet -> IntMap a)
     fromSetMaybeA
-#else
-fromSetMaybe f s = runIdentity (fromSetMaybeA (Identity . f) s)
-#endif
 
 -- | \(O(n)\). Build a map from an 'IntSet' of keys and a function which for
 -- each key optionally computes its value in an 'Applicative' context.

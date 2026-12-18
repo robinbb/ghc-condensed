@@ -44,9 +44,6 @@ import qualified Data.ByteString.Lazy as LazyB
 import qualified Data.List as List
 import qualified Data.Map as Map
 import Data.Map (Map)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid
-#endif
 import Test.Tasty (defaultMain, testGroup)
 import Test.Tasty.HUnit ((@?=), testCase)
 import qualified Data.List.NonEmpty as NE

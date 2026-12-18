@@ -68,9 +68,6 @@ import Control.Applicative ((<|>))
 import Data.HashSet qualified as HS
 import Data.HashMap.Strict qualified as HM
 import Data.List (find, sortOn)
-#if !MIN_VERSION_base(4,20,0)
-import Data.List (foldl')
-#endif
 import Data.List.NonEmpty (NonEmpty(..), groupWith)
 import Data.Map qualified as M
 import Data.Maybe (fromMaybe)

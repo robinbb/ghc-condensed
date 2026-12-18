@@ -30,12 +30,6 @@ import qualified Data.ByteString.Char8 as S8
 import qualified Data.ByteString.Lazy as L
 import qualified Data.IORef as I
 import Data.Maybe (fromMaybe)
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid (mempty, mappend)
-#endif
-#endif
 import qualified Data.Text as TS
 import qualified Data.Text.Encoding as TE
 import qualified Data.Text.Lazy as T

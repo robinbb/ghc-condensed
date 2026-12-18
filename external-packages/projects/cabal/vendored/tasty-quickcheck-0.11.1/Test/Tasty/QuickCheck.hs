@@ -62,9 +62,7 @@ import Test.QuickCheck hiding -- for re-export
   , verboseCheckResult
   , verbose
   -- Template Haskell functions
-#if MIN_VERSION_QuickCheck(2,11,0)
   , allProperties
-#endif
   , forAllProperties
   , quickCheckAll
   , verboseCheckAll
@@ -77,9 +75,6 @@ import Text.Printf
 import Test.QuickCheck.Random (QCGen, mkQCGen)
 import Options.Applicative (metavar)
 import System.Random (getStdRandom, randomR)
-#if !MIN_VERSION_base(4,9,0)
-import Data.Monoid
-#endif
 
 newtype QC = QC QC.Property
 

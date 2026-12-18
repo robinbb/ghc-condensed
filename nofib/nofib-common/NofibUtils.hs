@@ -44,17 +44,6 @@ and the post-!5259 `foldl'`.
 
 -- | Using @salt xs@ on an loop-invariant @xs@ inside a loop prevents the
 -- compiler from floating out the input parameter.
-#ifdef __GLASGOW_HASKELL__
 salt :: a -> IO a
 salt = pure
 {-# NOINLINE salt #-}
-#else
-salt :: [a] -> IO [a]
--- this won't work with real/lift, but I can't think of another way
-salt xs = do
-  s <- length <$> getArgs
-  -- Invariant: There are less than 'maxBound' parameters passed to the
-  --            executable, otherwise this isn't really 'pure'
-  --            anymore.
-  pure (take (max (maxBound - 1) s) xs)
-#endif

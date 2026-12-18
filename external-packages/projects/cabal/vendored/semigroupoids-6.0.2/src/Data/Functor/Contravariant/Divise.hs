@@ -54,14 +54,7 @@ import Data.Monoid (Alt(..))
 import Data.Proxy
 import GHC.Generics
 
-#if !(MIN_VERSION_transformers(0,6,0))
-import Control.Monad.Trans.Error
-import Control.Monad.Trans.List
-#endif
 
-#if !MIN_VERSION_base(4,12,0)
-import Data.Semigroup (Semigroup(..))
-#endif
 
 #if defined(MIN_VERSION_contravariant)
 import Data.Functor.Contravariant.Divisible
@@ -228,15 +221,6 @@ instance (Apply f, Divise g) => Divise (f :.: g) where
 instance Divise f => Divise (Backwards f) where
   divise f (Backwards l) (Backwards r) = Backwards $ divise f l r
 
-#if !(MIN_VERSION_transformers(0,6,0))
--- | @since 5.3.6
-instance Divise m => Divise (ErrorT e m) where
-  divise f (ErrorT l) (ErrorT r) = ErrorT $ divise (funzip . fmap f) l r
-
--- | @since 5.3.6
-instance Divise m => Divise (ListT m) where
-  divise f (ListT l) (ListT r) = ListT $ divise (funzip . map f) l r
-#endif
 
 -- | @since 5.3.6
 instance Divise m => Divise (ExceptT e m) where

@@ -14,25 +14,14 @@ import Data.Monoid (Monoid(mappend, mempty))
 import Text.Read (Read)
 import Text.Show (Show)
 
-#ifdef __GLASGOW_HASKELL__
 import GHC.Base(unsafeChr)
-#else
-import Data.Char (chr)
-#endif
 import Data.Char as C(ord)
 import Data.List as L (map)
 import qualified Data.IntMap as M
-#if MIN_VERSION_containers(0,5,11)
 import qualified Data.IntMap.Internal.Debug as MD
-#else
-import qualified Data.IntMap as MD
-#endif
 import qualified Data.IntSet as S(IntSet)
 import Data.Semigroup as Sem
 
-#ifndef __GLASGOW_HASKELL__
-unsafeChr = chr
-#endif
 
 newtype CharMap a = CharMap {unCharMap :: M.IntMap a} deriving (Eq,Ord,Read,Show)
 

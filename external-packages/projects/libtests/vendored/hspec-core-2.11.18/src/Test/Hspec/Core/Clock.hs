@@ -10,9 +10,7 @@ module Test.Hspec.Core.Clock (
 , timeout
 ) where
 
-#if MIN_VERSION_base(4,11,0) && !defined(__MHS__)
 #define HAS_GET_MONOTONIC_TIME
-#endif
 
 import           Prelude ()
 import           Test.Hspec.Core.Compat

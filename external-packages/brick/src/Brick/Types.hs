@@ -106,9 +106,6 @@ import Control.Monad (Monad(return))
 import Lens.Micro (to, (^.))
 import Lens.Micro.Type (Getting)
 import Lens.Micro.Mtl (zoom)
-#if !MIN_VERSION_base(4,13,0)
-import Control.Monad.Fail (MonadFail)
-#endif
 import Control.Monad.State.Strict
 import Control.Monad.Reader
 import Graphics.Vty (Attr)

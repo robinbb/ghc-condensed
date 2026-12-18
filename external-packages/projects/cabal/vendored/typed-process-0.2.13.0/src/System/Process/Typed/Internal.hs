@@ -39,17 +39,11 @@ import qualified Data.Text.Encoding.Error as TEE
 import qualified Data.Text.Lazy as TL
 import qualified Data.Text.Lazy.Encoding as TLE
 
-#if MIN_VERSION_process(1, 4, 0) && !WINDOWS
+#if !WINDOWS
 import System.Posix.Types (GroupID, UserID)
 #endif
 
-#if !MIN_VERSION_base(4, 8, 0)
-import Control.Applicative (Applicative (..), (<$>), (<$))
-#endif
 
-#if !MIN_VERSION_process(1, 3, 0)
-import qualified System.Process.Internals as P (createProcess_)
-#endif
 
 -- | An abstract configuration for a process, which can then be
 -- launched into an actual running 'Process'. Takes three type
@@ -88,13 +82,11 @@ data ProcessConfig stdin stdout stderr = ProcessConfig
     , pcCreateGroup :: !Bool
     , pcDelegateCtlc :: !Bool
 
-#if MIN_VERSION_process(1, 3, 0)
     , pcDetachConsole :: !Bool
     , pcCreateNewConsole :: !Bool
     , pcNewSession :: !Bool
-#endif
 
-#if MIN_VERSION_process(1, 4, 0) && !WINDOWS
+#if !WINDOWS
     , pcChildGroup :: !(Maybe GroupID)
     , pcChildUser :: !(Maybe UserID)
 #endif
@@ -194,13 +186,11 @@ defaultProcessConfig = ProcessConfig
     , pcCreateGroup = False
     , pcDelegateCtlc = False
 
-#if MIN_VERSION_process(1, 3, 0)
     , pcDetachConsole = False
     , pcCreateNewConsole = False
     , pcNewSession = False
-#endif
 
-#if MIN_VERSION_process(1, 4, 0) && !WINDOWS
+#if !WINDOWS
     , pcChildGroup = Nothing
     , pcChildUser = Nothing
 #endif
@@ -349,7 +339,6 @@ setDelegateCtlc
     -> ProcessConfig stdin stdout stderr
 setDelegateCtlc x pc = pc { pcDelegateCtlc = x }
 
-#if MIN_VERSION_process(1, 3, 0)
 
 -- | Detach console on Windows, see 'P.detach_console'.
 --
@@ -390,9 +379,8 @@ setNewSession
     -- ^ 
     -> ProcessConfig stdin stdout stderr
 setNewSession x pc = pc { pcNewSession = x }
-#endif
 
-#if MIN_VERSION_process(1, 4, 0) && !WINDOWS
+#if !WINDOWS
 -- | Set the child process's group ID with the POSIX @setgid@ syscall,
 -- does nothing on non-POSIX. See 'P.child_group'.
 --
@@ -520,11 +508,7 @@ nullStream = mkManagedStreamSpec opener cleanup
 --
 -- @since 0.1.0.0
 closed :: StreamSpec anyStreamType ()
-#if MIN_VERSION_process(1, 4, 0)
 closed = mkStreamSpec P.NoStream (\_ _ -> pure ((), return ()))
-#else
-closed = mkPipeStreamSpec (\_ h -> ((), return ()) <$ hClose h)
-#endif
 
 -- | An input stream spec which sets the input to the given
 -- 'L.ByteString'. A separate thread will be forked to write the

@@ -227,9 +227,7 @@ instance Num Half where
 
 instance Lift Half where
   lift (Half (CUShort w)) = [| Half (CUShort w) |]
-#if MIN_VERSION_template_haskell(2,16,0)
   liftTyped (Half (CUShort w)) = [|| Half (CUShort w) ||]
-#endif
 
 -- Adapted from ghc/rts/StgPrimFloat.c
 --

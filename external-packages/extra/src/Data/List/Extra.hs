@@ -156,21 +156,6 @@ lastDef :: a -> [a] -> a
 lastDef d xs = foldl (\_ x -> x) d xs -- I know this looks weird, but apparently this is the fastest way to do this: https://hackage.haskell.org/package/base-4.12.0.0/docs/src/GHC.List.html#last
 {-# INLINE lastDef #-}
 
-#if __GLASGOW_HASKELL__ <= 906
--- | A total variant of the list index function `(!!)`.
---
--- > [2,3,4] !? 1    == Just 3
--- > [2,3,4] !? (-1) == Nothing
--- > []      !? 0    == Nothing
-(!?) :: [a] -> Int -> Maybe a
-xs !? n
-  | n < 0     = Nothing
-             -- Definition adapted from GHC.List
-  | otherwise = foldr (\x r k -> case k of
-                                   0 -> Just x
-                                   _ -> r (k-1)) (const Nothing) xs n
-{-# INLINABLE (!?) #-}
-#endif
 
 -- | A composition of 'not' and 'null'.
 --
@@ -189,18 +174,6 @@ list :: b -> (a -> [a] -> b) -> [a] -> b
 list nil _ [] = nil
 list _ cons' (x:xs) = cons' x xs
 
-#if __GLASGOW_HASKELL__ <= 906
--- | If the list is empty returns 'Nothing', otherwise returns the 'init' and the 'last'.
---
--- > unsnoc "test" == Just ("tes",'t')
--- > unsnoc ""     == Nothing
--- > \xs -> unsnoc xs == if null xs then Nothing else Just (init xs, last xs)
-unsnoc :: [a] -> Maybe ([a], a)
-unsnoc [] = Nothing
-unsnoc [x] = Just ([], x)
-unsnoc (x:xs) = Just (x:a, b)
-    where Just (a,b) = unsnoc xs
-#endif
 
 -- | Append an element to the start of a list, an alias for '(:)'.
 --
@@ -817,18 +790,6 @@ nubSortBy cmp = f . sortBy cmp
           f (x:xs) = x : f xs
           f [] = []
 
-#if __GLASGOW_HASKELL__ <= 914
--- | /O(n log n)/. The 'nubOrd' function removes duplicate elements from a list.
--- In particular, it keeps only the first occurrence of each element.
--- Unlike the standard 'nub' operator, this version requires an 'Ord' instance
--- and consequently runs asymptotically faster.
---
--- > nubOrd "this is a test" == "this ae"
--- > nubOrd (take 4 ("this" ++ undefined)) == "this"
--- > \xs -> nubOrd xs == nub xs
-nubOrd :: Ord a => [a] -> [a]
-nubOrd = nubOrdBy compare
-#endif
 
 -- | A version of 'nubOrd' which operates on a portion of the value.
 --
@@ -836,16 +797,6 @@ nubOrd = nubOrdBy compare
 nubOrdOn :: Ord b => (a -> b) -> [a] -> [a]
 nubOrdOn f = map snd . nubOrdBy (compare `on` fst) . map (f &&& id)
 
-#if __GLASGOW_HASKELL__ <= 914
--- | A version of 'nubOrd' with a custom predicate.
---
--- > nubOrdBy (compare `on` length) ["a","test","of","this"] == ["a","test","of"]
-nubOrdBy :: (a -> a -> Ordering) -> [a] -> [a]
-nubOrdBy cmp xs = f E xs
-    where f seen [] = []
-          f seen (x:xs) | memberRB cmp x seen = f seen xs
-                        | otherwise = x : f (insertRB cmp x seen) xs
-#endif
 
 ---------------------------------------------------------------------
 -- OKASAKI RED BLACK TREE
@@ -907,41 +858,6 @@ zipWithLongest f (x:xs) (y:ys) = f (Just x) (Just y) : zipWithLongest f xs ys
 zipWithLongest f [] ys = map (f Nothing . Just) ys
 zipWithLongest f xs [] = map ((`f` Nothing) . Just) xs
 
-#if __GLASGOW_HASKELL__ <= 910
--- | Use 'compareLength' @xs@ @n@ as a safer and faster alternative
--- to 'compare' ('length' @xs@) @n@. Similarly, it's better
--- to write @compareLength xs 10 == LT@ instead of @length xs < 10@.
---
--- While 'length' would force and traverse
--- the entire spine of @xs@ (which could even diverge if @xs@ is infinite),
--- 'compareLength' traverses at most @n@ elements to determine its result.
---
--- >>> compareLength [] 0
--- EQ
--- >>> compareLength [] 1
--- LT
--- >>> compareLength ['a'] 1
--- EQ
--- >>> compareLength ['a', 'b'] 1
--- GT
--- >>> compareLength [0..] 100
--- GT
--- >>> compareLength undefined (-1)
--- GT
--- >>> compareLength ('a' : undefined) 0
--- GT
---
--- @since 4.21.0.0
---
-compareLength :: [a] -> Int -> Ordering
-compareLength xs n
-  | n < 0 = GT
-  | otherwise = foldr
-    (\_ f m -> if m > 0 then f (m - 1) else GT)
-    (\m -> if m > 0 then LT else EQ)
-    xs
-    n
-#endif
 
 -- | Lazily compare the length of two 'Foldable's.
 -- > comparingLength [1,2,3] [False] == GT

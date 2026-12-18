@@ -26,9 +26,6 @@ import Language.Haskell.Exts.Comments
 
 import Control.Monad (when, liftM, ap, unless)
 import qualified Control.Monad.Fail as Fail
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative (Applicative(..))
-#endif
 import Control.Arrow ((***), (&&&))
 import Prelude hiding (exp)
 import Data.List (intersperse)

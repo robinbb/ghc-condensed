@@ -9,7 +9,3 @@ import Data.Time.Orphans ()
 import Data.Time
 import Data.Time.Clock.POSIX
 
-#if !MIN_VERSION_time(1,8,0)
-systemToPOSIXTime :: SystemTime -> POSIXTime
-systemToPOSIXTime (MkSystemTime s ns) = (fromIntegral s) + (fromIntegral ns) * 1E-9
-#endif

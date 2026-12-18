@@ -195,11 +195,7 @@ rpc_ socket req = rpc socket req >>= either throwIO return
 runGetDone :: Serialize a => Get a -> IO ByteString -> IO a
 runGetDone getter ioget = ioget >>= r . runGetPartial getter
  where
-#if MIN_VERSION_cereal(0,4,0)
   r (Fail s _) = error s
-#else
-  r (Fail s) = error s
-#endif
   r (Partial cont) = ioget >>= r . cont
   r (Done a b)
       | not $ B.null b = error "got too many bytes while receiving data"

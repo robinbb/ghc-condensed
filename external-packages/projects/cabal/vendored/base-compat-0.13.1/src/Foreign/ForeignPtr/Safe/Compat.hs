@@ -1,27 +1,19 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Safe #-}
-#endif
 module Foreign.ForeignPtr.Safe.Compat (
         -- * Finalised data pointers
           ForeignPtr
         , FinalizerPtr
-#if defined(__HUGS__) || defined(__GLASGOW_HASKELL__)
         , FinalizerEnvPtr
-#endif
         -- ** Basic operations
         , newForeignPtr
         , newForeignPtr_
         , addForeignPtrFinalizer
-#if defined(__HUGS__) || defined(__GLASGOW_HASKELL__)
         , newForeignPtrEnv
         , addForeignPtrFinalizerEnv
-#endif
         , withForeignPtr
 
-#ifdef __GLASGOW_HASKELL__
         , finalizeForeignPtr
-#endif
 
         -- ** Low-level operations
         , touchForeignPtr

@@ -55,9 +55,6 @@ import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
 import Prelude (Fractional((/)), Num(abs, (*), (+)))
 
-#if !MIN_VERSION_base(4,18,0)
-import Control.Applicative (liftA2)
-#endif
 import Data.Foldable (toList)
 import Data.HashSet qualified as HS
 import Data.List (sortOn)

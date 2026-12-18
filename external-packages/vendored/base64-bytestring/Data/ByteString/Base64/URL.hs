@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 -- |
 -- Module      : Data.ByteString.Base64.URL
@@ -86,11 +84,7 @@ alphabet = B.pack $ [65..90] ++ [97..122] ++ [48..57] ++ [45,95]
 {-# NOINLINE alphabet #-}
 
 decodeFP :: ForeignPtr Word8
-#if MIN_VERSION_bytestring(0,11,0)
 BS decodeFP _ =
-#else
-PS decodeFP _ _ =
-#endif
   B.pack $ replicate 45 x
     ++ [62,x,x]
     ++ [52..61]

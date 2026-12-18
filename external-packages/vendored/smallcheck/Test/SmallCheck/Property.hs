@@ -47,9 +47,7 @@ import Test.SmallCheck.Series
 import Test.SmallCheck.SeriesMonad
 import Text.Show (Show, show)
 
-#if MIN_VERSION_base(4,17,0)
 import Data.Type.Equality (type (~))
-#endif
 
 ------------------------------
 -- Property-related types

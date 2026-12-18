@@ -143,10 +143,6 @@ readMay s = case [x | (x,t) <- reads s, ("","") <- lex t] of
                 _ -> Nothing
 
 
-#if __GLASGOW_HASKELL__ < 800
-errorWithoutStackTrace :: String -> a
-errorWithoutStackTrace = error
-#endif
 
 -- | Process a list of flags (usually obtained from @'getArgs'@ and @'expandArgsAt'@) with a mode.
 --   Throws an error if the command line fails to parse, or returns

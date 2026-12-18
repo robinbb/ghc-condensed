@@ -23,9 +23,6 @@ import Lens.Micro
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
 
 class IsText t where

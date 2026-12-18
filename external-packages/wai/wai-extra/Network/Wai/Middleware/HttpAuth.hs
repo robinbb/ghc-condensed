@@ -30,9 +30,6 @@ import Control.Monad (Monad(return, (>>=)))
 import Data.Eq (Eq((==)))
 import System.IO (IO)
 
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative
-#endif
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as S
 import Data.ByteString.Base64 (decodeLenient)

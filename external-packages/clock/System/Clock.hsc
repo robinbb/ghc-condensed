@@ -61,9 +61,6 @@ import GHC.Generics (Generic)
 import System.Posix.Types
 #endif
 
-#if __GLASGOW_HASKELL__ < 800
-#  let alignment t = "%lu", (unsigned long)offsetof(struct {char x__; t (y__); }, y__)
-#endif
 
 -- | Clock types. A clock may be system-wide (that is, visible to all processes)
 --   or per-process (measuring time that is meaningful only within a process).
@@ -156,11 +153,7 @@ foreign import ccall unsafe hs_clock_win32_getres_realtime :: Ptr TimeSpec -> IO
 foreign import ccall unsafe hs_clock_win32_getres_processtime :: Ptr TimeSpec -> IO ()
 foreign import ccall unsafe hs_clock_win32_getres_threadtime :: Ptr TimeSpec -> IO ()
 #else
-#if MIN_VERSION_base(4,10,0)
 type ClockId = CClockId
-#else
-type ClockId = #{type clockid_t}
-#endif
 
 foreign import ccall unsafe clock_gettime :: ClockId -> Ptr TimeSpec -> IO CInt
 foreign import ccall unsafe clock_getres  :: ClockId -> Ptr TimeSpec -> IO CInt

@@ -16,9 +16,6 @@ import Data.Monoid (Monoid(mappend, mempty))
 import Text.Show (Show(show))
 
 import Data.Char
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup ((<>), Semigroup)
-#endif
 
 data Direction = Forward | Backward
   deriving (Show, Eq)

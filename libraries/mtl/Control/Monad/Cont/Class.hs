@@ -117,12 +117,7 @@ class Monad m => MonadCont (m :: Type -> Type) where
     {-# MINIMAL callCC #-}
 
 -- | @since 2.3.1
-#ifdef __MHS__
--- The ContT type is not polykinded with mhs.
-instance MonadCont (ContT r m) where
-#else
 instance forall k (r :: k) (m :: (k -> Type)) . MonadCont (ContT r m) where
-#endif
     callCC = ContT.callCC
 
 -- ---------------------------------------------------------------------------
@@ -215,9 +210,6 @@ label_ = callCC $ return . fix
 liftCallCC :: 
   forall (t :: (Type -> Type) -> Type -> Type) (m :: Type -> Type) (a :: Type) (b :: Type) . 
   (MonadTrans t, Monad m
-#if !MIN_VERSION_transformers(0,6,0) || defined(__MHS__)
-  , forall (m' :: Type -> Type) . Monad m' => Monad (t m')
-#endif
   ) =>
   CallCC m (t m a) b -> CallCC (t m) a b
 liftCallCC f g = join . lift . f $ \exit -> pure $ g (lift . exit . pure)

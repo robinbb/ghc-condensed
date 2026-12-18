@@ -86,11 +86,7 @@ module Control.Retry
 -------------------------------------------------------------------------------
 import           Control.Applicative
 import           Control.Concurrent
-#if MIN_VERSION_base(4, 7, 0)
 import           Control.Exception (AsyncException, SomeAsyncException)
-#else
-import           Control.Exception (AsyncException)
-#endif
 import           Control.Monad
 import           Control.Monad.Catch
 import           Control.Monad.Except
@@ -103,11 +99,7 @@ import           GHC.Generics
 import           GHC.Prim
 import           GHC.Types (Int(I#))
 import           System.Random
-# if MIN_VERSION_base(4, 9, 0)
 import           Data.Semigroup
-# else
-import           Data.Monoid
-# endif
 import           Prelude
 -------------------------------------------------------------------------------
 
@@ -165,7 +157,6 @@ retryPolicyDefault = constantDelay 50000 <> limitRetries 5
 -- Base 4.9.0 adds a Data.Semigroup module. This has fewer
 -- dependencies than the semigroups package, so we're using base's
 -- only if its available.
-# if MIN_VERSION_base(4, 9, 0)
 instance Monad m => Semigroup (RetryPolicyM m) where
   (RetryPolicyM a) <> (RetryPolicyM b) = RetryPolicyM $ \ n -> runMaybeT $ do
     a' <- MaybeT $ a n
@@ -176,14 +167,6 @@ instance Monad m => Semigroup (RetryPolicyM m) where
 instance Monad m => Monoid (RetryPolicyM m) where
     mempty = retryPolicy $ const (Just 0)
     mappend = (<>)
-# else
-instance Monad m => Monoid (RetryPolicyM m) where
-    mempty = retryPolicy $ const (Just 0)
-    (RetryPolicyM a) `mappend` (RetryPolicyM b) = RetryPolicyM $ \ n -> runMaybeT $ do
-      a' <- MaybeT $ a n
-      b' <- MaybeT $ b n
-      return $! max a' b'
-#endif
 
 
 -------------------------------------------------------------------------------
@@ -563,11 +546,7 @@ resumeRetryingDynamic retryStatus policy chk f = go retryStatus
 -- Running action
 -- *** Exception: this is an error
 recoverAll
-#if MIN_VERSION_exceptions(0, 6, 0)
          :: (MonadIO m, MonadMask m)
-#else
-         :: (MonadIO m, MonadCatch m)
-#endif
          => RetryPolicyM m
          -> (RetryStatus -> m a)
          -> m a
@@ -579,11 +558,7 @@ recoverAll = resumeRecoverAll defaultRetryStatus
 -- 'RetryStatus' so that a recovering operation may pick up where it left
 -- off in regards to its retry policy.
 resumeRecoverAll
-#if MIN_VERSION_exceptions(0, 6, 0)
          :: (MonadIO m, MonadMask m)
-#else
-         :: (MonadIO m, MonadCatch m)
-#endif
          => RetryStatus
          -> RetryPolicyM m
          -> (RetryStatus -> m a)
@@ -606,12 +581,8 @@ skipAsyncExceptions
 skipAsyncExceptions = handlers
   where
     asyncH _ = Handler $ \ (_ :: AsyncException) -> return False
-#if MIN_VERSION_base(4, 7, 0)
     someAsyncH _ = Handler $ \(_ :: SomeAsyncException) -> return False
     handlers = [asyncH, someAsyncH]
-#else
-    handlers = [asyncH]
-#endif
 
 
 -------------------------------------------------------------------------------
@@ -624,11 +595,7 @@ skipAsyncExceptions = handlers
 -- just plan on catching 'SomeException', you may as well use
 -- 'recoverAll'
 recovering
-#if MIN_VERSION_exceptions(0, 6, 0)
     :: (MonadIO m, MonadMask m)
-#else
-    :: (MonadIO m, MonadCatch m)
-#endif
     => RetryPolicyM m
     -- ^ Just use 'retryPolicyDefault' for default settings
     -> [RetryStatus -> Handler m Bool]
@@ -647,11 +614,7 @@ recovering = resumeRecovering defaultRetryStatus
 -- 'RetryStatus' so that a recovering operation may pick up where it left
 -- off in regards to its retry policy.
 resumeRecovering
-#if MIN_VERSION_exceptions(0, 6, 0)
     :: (MonadIO m, MonadMask m)
-#else
-    :: (MonadIO m, MonadCatch m)
-#endif
     => RetryStatus
     -> RetryPolicyM m
     -- ^ Just use 'retryPolicyDefault' for default settings
@@ -673,11 +636,7 @@ resumeRecovering retryStatus policy hs f =
 -- | The difference between this and 'recovering' is the same as
 --  the difference between 'retryingDynamic' and 'retrying'.
 recoveringDynamic
-#if MIN_VERSION_exceptions(0, 6, 0)
     :: (MonadIO m, MonadMask m)
-#else
-    :: (MonadIO m, MonadCatch m)
-#endif
     => RetryPolicyM m
     -- ^ Just use 'retryPolicyDefault' for default settings
     -> [RetryStatus -> Handler m RetryAction]
@@ -697,11 +656,7 @@ recoveringDynamic = resumeRecoveringDynamic defaultRetryStatus
 -- 'RetryStatus' so that a recovering operation may pick up where it left
 -- off in regards to its retry policy.
 resumeRecoveringDynamic
-#if MIN_VERSION_exceptions(0, 6, 0)
     :: (MonadIO m, MonadMask m)
-#else
-    :: (MonadIO m, MonadCatch m)
-#endif
     => RetryStatus
     -> RetryPolicyM m
     -- ^ Just use 'retryPolicyDefault' for default settings
@@ -747,11 +702,7 @@ resumeRecoveringDynamic retryStatus policy hs f = mask $ \restore -> go restore 
 -- and failure. Useful for implementing retry logic in distributed
 -- queues and similar external-interfacing systems.
 stepping
-#if MIN_VERSION_exceptions(0, 6, 0)
     :: (MonadIO m, MonadMask m)
-#else
-    :: (MonadIO m, MonadCatch m)
-#endif
     => RetryPolicyM m
     -- ^ Just use 'retryPolicyDefault' for default settings
     -> [RetryStatus -> Handler m Bool]

@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if defined(__GLASGOW_HASKELL__)
 {-# LANGUAGE Safe #-}
-#endif
 
 #include "lens-common.h"
 
@@ -61,9 +59,7 @@ module Language.Haskell.TH.Lens
   , fieldPatName
   , fieldPatPattern
   -- ** TySynEqn Lenses
-# if MIN_VERSION_template_haskell(2,15,0)
   , tySynEqnLHS
-# endif
   , tySynEqnPatterns
   , tySynEqnResult
   -- ** InjectivityAnn Lenses
@@ -77,11 +73,9 @@ module Language.Haskell.TH.Lens
   -- ** Bang Lenses
   , bangSourceUnpackedness
   , bangSourceStrictness
-#if MIN_VERSION_template_haskell(2,12,0)
   -- ** DerivClause Lenses
   , derivClauseStrategy
   , derivClauseCxt
-#endif
   -- * Prisms
   -- ** Info Prisms
   , _ClassI
@@ -92,9 +86,7 @@ module Language.Haskell.TH.Lens
   , _DataConI
   , _VarI
   , _TyVarI
-#if MIN_VERSION_template_haskell(2,12,0)
   , _PatSynI
-#endif
   -- ** Dec Prisms
   , _FunD
   , _ValD
@@ -116,20 +108,11 @@ module Language.Haskell.TH.Lens
   , _DefaultSigD
   , _DataFamilyD
   , _OpenTypeFamilyD
-#if MIN_VERSION_template_haskell(2,12,0)
   , _PatSynD
   , _PatSynSigD
-#endif
-#if MIN_VERSION_template_haskell(2,15,0)
   , _ImplicitParamBindD
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
   , _DefaultD
-#endif
-#if MIN_VERSION_template_haskell(2,20,0)
   , _TypeDataD
-#endif
-#if MIN_VERSION_template_haskell(2,12,0)
   -- ** PatSynDir Prisms
   , _Unidir
   , _ImplBidir
@@ -138,7 +121,6 @@ module Language.Haskell.TH.Lens
   , _PrefixPatSyn
   , _InfixPatSyn
   , _RecordPatSyn
-#endif
   -- ** Con Prisms
   , _NormalC
   , _RecC
@@ -146,12 +128,10 @@ module Language.Haskell.TH.Lens
   , _ForallC
   , _GadtC
   , _RecGadtC
-#if MIN_VERSION_template_haskell(2,22,0)
   -- ** NamespaceSpecifier Prisms
   , _NoNamespaceSpecifier
   , _TypeNamespaceSpecifier
   , _DataNamespaceSpecifier
-#endif
   -- ** Overlap Prisms
   ,_Overlappable
   ,_Overlapping
@@ -189,18 +169,10 @@ module Language.Haskell.TH.Lens
   , _RuleP
   , _AnnP
   , _LineP
-#if MIN_VERSION_template_haskell(2,12,0)
   , _CompleteP
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
   , _OpaqueP
-#endif
-#if MIN_VERSION_template_haskell(2,22,0)
   , _SCCP
-#endif
-#if MIN_VERSION_template_haskell(2,24,0)
   , _SpecialiseEP
-#endif
   -- ** Inline Prisms
   , _NoInline
   , _Inline
@@ -221,11 +193,6 @@ module Language.Haskell.TH.Lens
   , _ValueAnnotation
   -- ** FunDep Prisms TODO make a lens
   , _FunDep
-#if !(MIN_VERSION_template_haskell(2,13,0))
-  -- ** FamFlavour Prisms
-  , _TypeFam
-  , _DataFam
-#endif
   -- ** FixityDirection Prisms
   , _InfixL
   , _InfixR
@@ -235,9 +202,7 @@ module Language.Haskell.TH.Lens
   , _ConE
   , _LitE
   , _AppE
-#if MIN_VERSION_template_haskell(2,12,0)
   , _AppTypeE
-#endif
   , _InfixE
   , _UInfixE
   , _ParensE
@@ -245,9 +210,7 @@ module Language.Haskell.TH.Lens
   , _LamCaseE
   , _TupE
   , _UnboxedTupE
-#if MIN_VERSION_template_haskell(2,12,0)
   , _UnboxedSumE
-#endif
   , _CondE
   , _MultiIfE
   , _LetE
@@ -261,31 +224,17 @@ module Language.Haskell.TH.Lens
   , _RecUpdE
   , _StaticE
   , _UnboundVarE
-#if MIN_VERSION_template_haskell(2,13,0)
   , _LabelE
-#endif
-#if MIN_VERSION_template_haskell(2,15,0)
   , _ImplicitParamVarE
-#endif
-#if MIN_VERSION_template_haskell(2,18,0)
   , _GetFieldE
   , _ProjectionE
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
   , _LamCasesE
-#endif
-#if MIN_VERSION_template_haskell(2,21,0)
   , _TypedBracketE
   , _TypedSpliceE
-#endif
-#if MIN_VERSION_template_haskell(2,22,0)
   , _TypeE
-#endif
-#if MIN_VERSION_template_haskell(2,23,0)
   , _ForallE
   , _ForallVisE
   , _ConstrainedE
-#endif
   -- ** Body Prisms
   , _GuardedB
   , _NormalB
@@ -313,17 +262,13 @@ module Language.Haskell.TH.Lens
   , _DoublePrimL
   , _StringPrimL
   , _CharPrimL
-#if MIN_VERSION_template_haskell(2,16,0)
   , _BytesPrimL
-#endif
   -- ** Pat Prisms
   , _LitP
   , _VarP
   , _TupP
   , _UnboxedTupP
-#if MIN_VERSION_template_haskell(2,12,0)
   , _UnboxedSumP
-#endif
   , _ConP
   , _InfixP
   , _UInfixP
@@ -336,13 +281,9 @@ module Language.Haskell.TH.Lens
   , _ListP
   , _SigP
   , _ViewP
-#if MIN_VERSION_template_haskell(2,22,0)
   , _TypeP
   , _InvisP
-#endif
-#if MIN_VERSION_template_haskell(2,23,0)
   , _OrP
-#endif
   -- ** Type Prisms
   , _ForallT
   , _AppT
@@ -352,9 +293,7 @@ module Language.Haskell.TH.Lens
   , _PromotedT
   , _TupleT
   , _UnboxedTupleT
-#if MIN_VERSION_template_haskell(2,12,0)
   , _UnboxedSumT
-#endif
   , _ArrowT
   , _EqualityT
   , _ListT
@@ -368,30 +307,18 @@ module Language.Haskell.TH.Lens
   , _UInfixT
   , _ParensT
   , _WildCardT
-#if MIN_VERSION_template_haskell(2,15,0)
   , _AppKindT
   , _ImplicitParamT
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
   , _ForallVisT
-#endif
-#if MIN_VERSION_template_haskell(2,17,0)
   , _MulArrowT
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
   , _PromotedInfixT
   , _PromotedUInfixT
-#endif
-#if MIN_VERSION_template_haskell(2,17,0)
   -- ** Specificity Prisms
   , _SpecifiedSpec
   , _InferredSpec
-#endif
-#if MIN_VERSION_template_haskell(2,21,0)
   -- ** BndrVis Prisms
   , _BndrReq
   , _BndrInvis
-#endif
   -- ** TyVarBndr Prisms
   , _PlainTV
   , _KindedTV
@@ -402,20 +329,16 @@ module Language.Haskell.TH.Lens
   -- ** TyLit Prisms
   , _NumTyLit
   , _StrTyLit
-#if MIN_VERSION_template_haskell(2,18,0)
   , _CharTyLit
-#endif
   -- ** Role Prisms
   , _NominalR
   , _RepresentationalR
   , _PhantomR
   , _InferR
-#if MIN_VERSION_template_haskell(2,12,0)
   -- ** DerivStrategy Prisms
   , _StockStrategy
   , _AnyclassStrategy
   , _NewtypeStrategy
-#endif
   ) where
 
 import Control.Applicative
@@ -440,12 +363,8 @@ import Language.Haskell.TH
 import Language.Haskell.TH.Datatype.TyVarBndr
 import Language.Haskell.TH.Syntax
 import Data.Word
-#if MIN_VERSION_template_haskell(2,15,0)
 import Data.Foldable as F (foldl')
-#endif
-#if MIN_VERSION_template_haskell(2,18,0)
 import Data.List.NonEmpty (NonEmpty)
-#endif
 import Prelude
 
 -- | Has a 'Name'
@@ -520,16 +439,11 @@ instance HasTypes Foreign where
   types f (ExportF cc     str n t) = ExportF cc     str n <$> types f t
 
 instance HasTypes TySynEqn where
-#if MIN_VERSION_template_haskell(2,15,0)
   types f (TySynEqn mtvbs lhs rhs) = TySynEqn <$> traverse (traverse go) mtvbs
                                               <*> types f lhs
                                               <*> types f rhs
     where
       go = traverseTVKind f
-#else
-  types f (TySynEqn lhss rhs) = TySynEqn <$> traverse (types f) lhss
-                                         <*> types f rhs
-#endif
 
 instance HasTypes t => HasTypes [t] where
   types = traverse . types
@@ -579,29 +493,19 @@ instance HasTypeVars Type where
                                                 <*> typeVarsEx s f t2
   typeVarsEx s f (ParensT t)          = ParensT <$> typeVarsEx s f t
   typeVarsEx _ _ t@WildCardT{}        = pure t
-#if MIN_VERSION_template_haskell(2,12,0)
   typeVarsEx _ _ t@UnboxedSumT{}      = pure t
-#endif
-#if MIN_VERSION_template_haskell(2,15,0)
   typeVarsEx s f (AppKindT t k)       = AppKindT <$> typeVarsEx s f t
                                                  <*> typeVarsEx s f k
   typeVarsEx s f (ImplicitParamT n t) = ImplicitParamT n <$> typeVarsEx s f t
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
   typeVarsEx s f (ForallVisT bs ty)   = ForallVisT bs <$> typeVarsEx s' f ty
        where s' = s `Set.union` setOf typeVars bs
-#endif
-#if MIN_VERSION_template_haskell(2,17,0)
   typeVarsEx _ _ t@MulArrowT{}        = pure t
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
   typeVarsEx s f (PromotedInfixT  t1 n t2) = PromotedInfixT  <$> typeVarsEx s f t1
                                                              <*> pure n
                                                              <*> typeVarsEx s f t2
   typeVarsEx s f (PromotedUInfixT t1 n t2) = PromotedUInfixT <$> typeVarsEx s f t1
                                                              <*> pure n
                                                              <*> typeVarsEx s f t2
-#endif
 
 instance HasTypeVars Con where
   typeVarsEx s f (NormalC n ts) = NormalC n <$> traverseOf (traverse . _2) (typeVarsEx s f) ts
@@ -660,24 +564,14 @@ instance SubstType Type where
   substType m (UInfixT t1 n t2)    = UInfixT (substType m t1) n (substType m t2)
   substType m (ParensT t)          = ParensT (substType m t)
   substType _ t@WildCardT{}        = t
-#if MIN_VERSION_template_haskell(2,12,0)
   substType _ t@UnboxedSumT{}      = t
-#endif
-#if MIN_VERSION_template_haskell(2,15,0)
   substType m (AppKindT t k)       = AppKindT (substType m t) (substType m k)
   substType m (ImplicitParamT n t) = ImplicitParamT n (substType m t)
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
   substType m (ForallVisT bs ty)   = ForallVisT bs (substType m' ty)
     where m' = foldrOf typeVars Map.delete m bs
-#endif
-#if MIN_VERSION_template_haskell(2,17,0)
   substType _ t@MulArrowT{}        = t
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
   substType m (PromotedInfixT  t1 n t2) = PromotedInfixT  (substType m t1) n (substType m t2)
   substType m (PromotedUInfixT t1 n t2) = PromotedUInfixT (substType m t1) n (substType m t2)
-#endif
 
 instance SubstType t => SubstType [t] where
   substType = map . substType
@@ -829,7 +723,6 @@ bangSourceStrictness = lens g s where
   g (Bang _  su) = su
   s (Bang ss _ ) = Bang ss
 
-#if MIN_VERSION_template_haskell(2,12,0)
 derivClauseStrategy :: Lens' DerivClause (Maybe DerivStrategy)
 derivClauseStrategy = lens g s where
   g (DerivClause mds _)     = mds
@@ -839,7 +732,6 @@ derivClauseCxt :: Lens' DerivClause Cxt
 derivClauseCxt = lens g s where
   g (DerivClause _   c) = c
   s (DerivClause mds _) = DerivClause mds
-#endif
 
 _ClassI :: Prism' Info (Dec, [InstanceDec])
 _ClassI
@@ -905,7 +797,6 @@ _TyVarI
       remitter (TyVarI x y) = Just (x, y)
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _PatSynI :: Prism' Info (Name, PatSynType)
 _PatSynI
   = prism' reviewer remitter
@@ -913,7 +804,6 @@ _PatSynI
       reviewer (x, y) = PatSynI x y
       remitter (PatSynI x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
 _FunD :: Prism' Dec (Name, [Clause])
 _FunD
@@ -955,7 +845,6 @@ _InstanceD
       remitter (InstanceD x y z w) = Just (x, y, z, w)
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,22,0)
 _NoNamespaceSpecifier :: Prism' NamespaceSpecifier ()
 _NoNamespaceSpecifier
   = prism' reviewer remitter
@@ -979,7 +868,6 @@ _DataNamespaceSpecifier
       reviewer () = DataNamespaceSpecifier
       remitter DataNamespaceSpecifier = Just ()
       remitter _ = Nothing
-#endif
 
 _Overlappable  :: Prism' Overlap  ()
 _Overlappable  = prism' reviewer remitter
@@ -1030,7 +918,6 @@ _ForeignD
 -- _InfixD :: 'Prism'' 'Dec' ('Fixity', 'NamespaceSpecifier', 'Name') -- template-haskell-2.22+
 -- _InfixD :: 'Prism'' 'Dec' ('Fixity', 'Name')                     -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,22,0)
 _InfixD :: Prism' Dec (Fixity, NamespaceSpecifier, Name)
 _InfixD
   = prism' reviewer remitter
@@ -1038,15 +925,6 @@ _InfixD
       reviewer (x, y, z) = InfixD x y z
       remitter (InfixD x y z) = Just (x, y, z)
       remitter _ = Nothing
-#else
-_InfixD :: Prism' Dec (Fixity, Name)
-_InfixD
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = InfixD x y
-      remitter (InfixD x y) = Just (x, y)
-      remitter _ = Nothing
-#endif
 
 _PragmaD :: Prism' Dec Pragma
 _PragmaD
@@ -1062,7 +940,6 @@ _PragmaD
 -- _TySynInstD :: 'Prism'' 'Dec' ('Name', 'TySynEqn')     -- template-haskell-2.9 through 2.14
 -- _TySynInstD :: 'Prism'' 'Dec' ('Name', ['Type'], 'Type') -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,15,0)
 _TySynInstD :: Prism' Dec TySynEqn
 _TySynInstD
   = prism' reviewer remitter
@@ -1070,15 +947,6 @@ _TySynInstD
       reviewer = TySynInstD
       remitter (TySynInstD x) = Just x
       remitter _ = Nothing
-#else
-_TySynInstD :: Prism' Dec (Name, TySynEqn)
-_TySynInstD
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = TySynInstD x y
-      remitter (TySynInstD x y) = Just (x, y)
-      remitter _ = Nothing
-#endif
 
 _RoleAnnotD :: Prism' Dec (Name, [Role])
 _RoleAnnotD
@@ -1093,7 +961,6 @@ _RoleAnnotD
 -- _StandaloneDerivD :: 'Prism'' 'Dec' ('Maybe' 'DerivStrategy', 'Cxt', 'Type') -- template-haskell-2.12+
 -- _StandaloneDerivD :: 'Prism'' 'Dec'                      ('Cxt', 'Type') -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,12,0)
 _StandaloneDerivD :: Prism' Dec (Maybe DerivStrategy, Cxt, Type)
 _StandaloneDerivD
   = prism' reviewer remitter
@@ -1101,15 +968,6 @@ _StandaloneDerivD
       reviewer (x, y, z) = StandaloneDerivD x y z
       remitter (StandaloneDerivD x y z) = Just (x, y, z)
       remitter _ = Nothing
-#else
-_StandaloneDerivD :: Prism' Dec (Cxt, Type)
-_StandaloneDerivD
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = StandaloneDerivD x y
-      remitter (StandaloneDerivD x y) = Just (x, y)
-      remitter _ = Nothing
-#endif
 
 _DefaultSigD :: Prism' Dec (Name, Type)
 _DefaultSigD
@@ -1119,11 +977,7 @@ _DefaultSigD
       remitter (DefaultSigD x y) = Just (x, y)
       remitter _ = Nothing
 
-# if MIN_VERSION_template_haskell(2,12,0)
 type DataPrism' tys cons = Prism' Dec (Cxt, Name, tys, Maybe Kind, cons, [DerivClause])
-# else
-type DataPrism' tys cons = Prism' Dec (Cxt, Name, tys, Maybe Kind, cons, Cxt)
-# endif
 
 -- |
 -- @
@@ -1131,7 +985,6 @@ type DataPrism' tys cons = Prism' Dec (Cxt, Name, tys, Maybe Kind, cons, Cxt)
 -- _DataInstD :: 'Prism'' 'Dec' ('Cxt', 'Name', ['Type'],                'Maybe' 'Kind', ['Con'], ['DerivClause']) -- template-haskell-2.12 through 2.14
 -- _DataInstD :: 'Prism'' 'Dec' ('Cxt', 'Name', ['Type'],                'Maybe' 'Kind', ['Con'], 'Cxt')           -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,15,0)
 _DataInstD :: Prism' Dec (Cxt, Maybe [TyVarBndrUnit], Type, Maybe Kind, [Con], [DerivClause])
 _DataInstD
   = prism' reviewer remitter
@@ -1139,15 +992,6 @@ _DataInstD
       reviewer (x, y, z, w, u, v) = DataInstD x y z w u v
       remitter (DataInstD x y z w u v) = Just (x, y, z, w, u, v)
       remitter _ = Nothing
-#else
-_DataInstD :: DataPrism' [Type] [Con]
-_DataInstD
-  = prism' reviewer remitter
-  where
-      reviewer (x, y, z, w, u, v) = DataInstD x y z w u v
-      remitter (DataInstD x y z w u v) = Just (x, y, z, w, u, v)
-      remitter _ = Nothing
-#endif
 
 -- |
 -- @
@@ -1155,7 +999,6 @@ _DataInstD
 -- _NewtypeInstD :: 'Prism'' 'Dec' ('Cxt', 'Name', ['Type'],                'Maybe' 'Kind', 'Con', ['DerivClause']) -- template-haskell-2.12 through 2.14
 -- _NewtypeInstD :: 'Prism'' 'Dec' ('Cxt', 'Name', ['Type'],                'Maybe' 'Kind', 'Con', 'Cxt')           -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,15,0)
 _NewtypeInstD :: Prism' Dec (Cxt, Maybe [TyVarBndrUnit], Type, Maybe Kind, Con, [DerivClause])
 _NewtypeInstD
   = prism' reviewer remitter
@@ -1163,15 +1006,6 @@ _NewtypeInstD
       reviewer (x, y, z, w, u, v) = NewtypeInstD x y z w u v
       remitter (NewtypeInstD x y z w u v) = Just (x, y, z, w, u, v)
       remitter _ = Nothing
-#else
-_NewtypeInstD :: DataPrism' [Type] Con
-_NewtypeInstD
-  = prism' reviewer remitter
-  where
-      reviewer (x, y, z, w, u, v) = NewtypeInstD x y z w u v
-      remitter (NewtypeInstD x y z w u v) = Just (x, y, z, w, u, v)
-      remitter _ = Nothing
-#endif
 
 _ClosedTypeFamilyD :: Prism' Dec (TypeFamilyHead, [TySynEqn])
 _ClosedTypeFamilyD
@@ -1223,7 +1057,6 @@ _OpenTypeFamilyD
       remitter (OpenTypeFamilyD x) = Just x
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _PatSynD :: Prism' Dec (Name, PatSynArgs, PatSynDir, Pat)
 _PatSynD
   = prism' reviewer remitter
@@ -1239,9 +1072,7 @@ _PatSynSigD
       reviewer (x, y) = PatSynSigD x y
       remitter (PatSynSigD x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,15,0)
 _ImplicitParamBindD :: Prism' Dec (String, Exp)
 _ImplicitParamBindD
   = prism' reviewer remitter
@@ -1249,9 +1080,7 @@ _ImplicitParamBindD
       reviewer (x, y) = ImplicitParamBindD x y
       remitter (ImplicitParamBindD x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,19,0)
 _DefaultD :: Prism' Dec [Type]
 _DefaultD
   = prism' reviewer remitter
@@ -1259,9 +1088,7 @@ _DefaultD
       reviewer = DefaultD
       remitter (DefaultD x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,20,0)
 _TypeDataD :: Prism' Dec (Name, [TyVarBndrVis], Maybe Kind, [Con])
 _TypeDataD
   = prism' reviewer remitter
@@ -1269,9 +1096,7 @@ _TypeDataD
       reviewer (x, y, z, u) = TypeDataD x y z u
       remitter (TypeDataD x y z u) = Just (x, y, z, u)
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _Unidir :: Prism' PatSynDir ()
 _Unidir
   = prism' reviewer remitter
@@ -1319,7 +1144,6 @@ _RecordPatSyn
       reviewer = RecordPatSyn
       remitter (RecordPatSyn x) = Just x
       remitter _ = Nothing
-#endif
 
 _NormalC :: Prism' Con (Name, [BangType])
 _NormalC
@@ -1552,7 +1376,6 @@ _SpecialiseInstP
 -- _RuleP :: 'Prism'' 'Pragma' ('String', 'Maybe' ['TyVarBndrUnit'], ['RuleBndr'], 'Exp', 'Exp', 'Phases') -- template-haskell-2.15+
 -- _RuleP :: 'Prism'' 'Pragma' ('String',                        ['RuleBndr'], 'Exp', 'Exp', 'Phases') -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,15,0)
 _RuleP :: Prism' Pragma (String, Maybe [TyVarBndrUnit], [RuleBndr], Exp, Exp, Phases)
 _RuleP
   = prism' reviewer remitter
@@ -1560,15 +1383,6 @@ _RuleP
       reviewer (x, y, z, w, u, v) = RuleP x y z w u v
       remitter (RuleP x y z w u v) = Just (x, y, z, w, u, v)
       remitter _ = Nothing
-#else
-_RuleP :: Prism' Pragma (String, [RuleBndr], Exp, Exp, Phases)
-_RuleP
-  = prism' reviewer remitter
-  where
-      reviewer (x, y, z, w, u) = RuleP x y z w u
-      remitter (RuleP x y z w u) = Just (x, y, z, w, u)
-      remitter _ = Nothing
-#endif
 
 _AnnP :: Prism' Pragma (AnnTarget, Exp)
 _AnnP
@@ -1586,7 +1400,6 @@ _LineP
       remitter (LineP x y) = Just (x, y)
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _CompleteP :: Prism' Pragma ([Name], Maybe Name)
 _CompleteP
   = prism' reviewer remitter
@@ -1594,9 +1407,7 @@ _CompleteP
       reviewer (x, y) = CompleteP x y
       remitter (CompleteP x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,19,0)
 _OpaqueP :: Prism' Pragma Name
 _OpaqueP
   = prism' reviewer remitter
@@ -1604,9 +1415,7 @@ _OpaqueP
       reviewer = OpaqueP
       remitter (OpaqueP x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,22,0)
 _SCCP :: Prism' Pragma (Name, Maybe String)
 _SCCP
   = prism' reviewer remitter
@@ -1614,9 +1423,7 @@ _SCCP
       reviewer (x, y) = SCCP x y
       remitter (SCCP x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,24,0)
 _SpecialiseEP :: Prism' Pragma (Maybe [TyVarBndr ()], [RuleBndr], Exp, Maybe Inline, Phases)
 _SpecialiseEP
   = prism' reviewer remitter
@@ -1624,7 +1431,6 @@ _SpecialiseEP
     reviewer (x, y, z, w, u) = SpecialiseEP x y z w u
     remitter (SpecialiseEP x y z w u) = Just (x, y, z, w, u)
     remitter _ = Nothing
-#endif
 
 _NoInline :: Prism' Inline ()
 _NoInline
@@ -1737,25 +1543,7 @@ _FunDep
       reviewer (x, y) = FunDep x y
       remitter (FunDep x y) = (x, y)
 
-#if !(MIN_VERSION_template_haskell(2,13,0))
-_TypeFam :: Prism' FamFlavour ()
-_TypeFam
-  = prism' reviewer remitter
-  where
-      reviewer () = TypeFam
-      remitter TypeFam = Just ()
-      remitter _ = Nothing
 
-_DataFam :: Prism' FamFlavour ()
-_DataFam
-  = prism' reviewer remitter
-  where
-      reviewer () = DataFam
-      remitter DataFam = Just ()
-      remitter _ = Nothing
-#endif
-
-#if MIN_VERSION_template_haskell(2,15,0)
 tySynEqnLHS :: Lens' TySynEqn Type
 tySynEqnLHS = lens g s where
    g (TySynEqn _     lhs _)       = lhs
@@ -1772,17 +1560,6 @@ tySynEqnResult :: Lens' TySynEqn Type
 tySynEqnResult = lens g s where
    g (TySynEqn _     _   rhs) = rhs
    s (TySynEqn mtvbs lhs _)   = TySynEqn mtvbs lhs
-#else
-tySynEqnPatterns :: Lens' TySynEqn [Type]
-tySynEqnPatterns = lens g s where
-   g (TySynEqn xs _)    = xs
-   s (TySynEqn _  y) xs = TySynEqn xs y
-
-tySynEqnResult :: Lens' TySynEqn Type
-tySynEqnResult = lens g s where
-   g (TySynEqn _  x) = x
-   s (TySynEqn xs _) = TySynEqn xs
-#endif
 
 _InfixL :: Prism' FixityDirection ()
 _InfixL
@@ -1840,7 +1617,6 @@ _AppE
       remitter (AppE x y) = Just (x, y)
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _AppTypeE :: Prism' Exp (Exp, Type)
 _AppTypeE
   = prism' reviewer remitter
@@ -1848,7 +1624,6 @@ _AppTypeE
       reviewer (x, y) = AppTypeE x y
       remitter (AppTypeE x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
 _InfixE :: Prism' Exp (Maybe Exp, Exp, Maybe Exp)
 _InfixE
@@ -1895,11 +1670,7 @@ _LamCaseE
 -- _TupE :: 'Prism'' 'Exp' ['Maybe' 'Exp'] -- template-haskell-2.16+
 -- _TupE :: 'Prism'' 'Exp' ['Exp']       -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,16,0)
 _TupE :: Prism' Exp [Maybe Exp]
-#else
-_TupE :: Prism' Exp [Exp]
-#endif
 _TupE
   = prism' reviewer remitter
   where
@@ -1912,11 +1683,7 @@ _TupE
 -- _UnboxedTupE :: 'Prism'' 'Exp' ['Maybe' 'Exp'] -- template-haskell-2.16+
 -- _UnboxedTupE :: 'Prism'' 'Exp' ['Exp']       -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,16,0)
 _UnboxedTupE :: Prism' Exp [Maybe Exp]
-#else
-_UnboxedTupE :: Prism' Exp [Exp]
-#endif
 _UnboxedTupE
   = prism' reviewer remitter
   where
@@ -1924,7 +1691,6 @@ _UnboxedTupE
       remitter (UnboxedTupE x) = Just x
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _UnboxedSumE :: Prism' Exp (Exp, SumAlt, SumArity)
 _UnboxedSumE
   = prism' reviewer remitter
@@ -1932,7 +1698,6 @@ _UnboxedSumE
       reviewer (x, y, z) = UnboxedSumE x y z
       remitter (UnboxedSumE x y z) = Just (x, y, z)
       remitter _ = Nothing
-#endif
 
 _CondE :: Prism' Exp (Exp, Exp, Exp)
 _CondE
@@ -1971,15 +1736,6 @@ _CaseE
 -- _DoE :: 'Prism'' 'Exp' ('Maybe' 'ModName', ['Stmt']) -- template-haskell-2.17+
 -- _DoE :: 'Prism'' 'Exp' ['Stmt']                  -- Earlier versions
 -- @
-# if MIN_VERSION_template_haskell(2,17,0) && !MIN_VERSION_template_haskell(2,25,0)
-_DoE :: Prism' Exp (Maybe ModName, [Stmt])
-_DoE
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = DoE x y
-      remitter (DoE x y) = Just (x, y)
-      remitter _ = Nothing
-# else
 _DoE :: Prism' Exp [Stmt]
 _DoE
   = prism' reviewer remitter
@@ -1987,7 +1743,6 @@ _DoE
       reviewer = DoE
       remitter (DoE x) = Just x
       remitter _ = Nothing
-# endif
 
 _CompE :: Prism' Exp [Stmt]
 _CompE
@@ -2053,7 +1808,6 @@ _UnboundVarE
       remitter (UnboundVarE x) = Just x
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,13,0)
 _LabelE :: Prism' Exp String
 _LabelE
   = prism' reviewer remitter
@@ -2061,9 +1815,7 @@ _LabelE
       reviewer = LabelE
       remitter (LabelE x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,15,0)
 _ImplicitParamVarE :: Prism' Exp String
 _ImplicitParamVarE
   = prism' reviewer remitter
@@ -2071,9 +1823,7 @@ _ImplicitParamVarE
       reviewer = ImplicitParamVarE
       remitter (ImplicitParamVarE x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,18,0)
 _GetFieldE :: Prism' Exp (Exp, String)
 _GetFieldE
   = prism' reviewer remitter
@@ -2089,9 +1839,7 @@ _ProjectionE
       reviewer = ProjectionE
       remitter (ProjectionE x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,19,0)
 _LamCasesE :: Prism' Exp [Clause]
 _LamCasesE
   = prism' reviewer remitter
@@ -2099,9 +1847,7 @@ _LamCasesE
       reviewer = LamCasesE
       remitter (LamCasesE x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,21,0)
 _TypedBracketE :: Prism' Exp Exp
 _TypedBracketE
   = prism' reviewer remitter
@@ -2117,9 +1863,7 @@ _TypedSpliceE
       reviewer = TypedSpliceE
       remitter (TypedSpliceE x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,22,0)
 _TypeE :: Prism' Exp Type
 _TypeE
   = prism' reviewer remitter
@@ -2127,9 +1871,7 @@ _TypeE
       reviewer = TypeE
       remitter (TypeE x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,23,0)
 _ForallE :: Prism' Exp ([TyVarBndr Specificity], Exp)
 _ForallE
   = prism' reviewer remitter
@@ -2153,7 +1895,6 @@ _ConstrainedE
       reviewer (x, y) = ConstrainedE x y
       remitter (ConstrainedE x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
 _GuardedB :: Prism' Body [(Guard, Exp)]
 _GuardedB
@@ -2331,7 +2072,6 @@ _CharPrimL
       remitter (CharPrimL x) = Just x
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,16,0)
 _BytesPrimL :: Prism' Lit Bytes
 _BytesPrimL
   = prism' reviewer remitter
@@ -2339,7 +2079,6 @@ _BytesPrimL
       reviewer = BytesPrimL
       remitter (BytesPrimL x) = Just x
       remitter _ = Nothing
-#endif
 
 _LitP :: Prism' Pat Lit
 _LitP
@@ -2373,7 +2112,6 @@ _UnboxedTupP
       remitter (UnboxedTupP x) = Just x
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _UnboxedSumP :: Prism' Pat (Pat, SumAlt, SumArity)
 _UnboxedSumP
   = prism' reviewer remitter
@@ -2381,14 +2119,12 @@ _UnboxedSumP
       reviewer (x, y, z) = UnboxedSumP x y z
       remitter (UnboxedSumP x y z) = Just (x, y, z)
       remitter _ = Nothing
-#endif
 
 -- |
 -- @
 -- _ConP :: 'Prism'' 'Pat' ('Name', ['Type'], ['Pat']) -- template-haskell-2.18+
 -- _ConP :: 'Prism'' 'Pat' ('Name',         ['Pat']) -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,18,0)
 _ConP :: Prism' Pat (Name, [Type], [Pat])
 _ConP
   = prism' reviewer remitter
@@ -2396,15 +2132,6 @@ _ConP
       reviewer (x, y, z) = ConP x y z
       remitter (ConP x y z) = Just (x, y, z)
       remitter _ = Nothing
-#else
-_ConP :: Prism' Pat (Name, [Pat])
-_ConP
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = ConP x y
-      remitter (ConP x y) = Just (x, y)
-      remitter _ = Nothing
-#endif
 
 _InfixP :: Prism' Pat (Pat, Name, Pat)
 _InfixP
@@ -2494,7 +2221,6 @@ _ViewP
       remitter (ViewP x y) = Just (x, y)
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,22,0)
 _TypeP :: Prism' Pat Type
 _TypeP
   = prism' reviewer remitter
@@ -2510,9 +2236,7 @@ _InvisP
       reviewer = InvisP
       remitter (InvisP x) = Just x
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,23,0)
 _OrP :: Prism' Pat (NonEmpty Pat)
 _OrP
   = prism' reviewer remitter
@@ -2520,7 +2244,6 @@ _OrP
       reviewer = OrP
       remitter (OrP x) = Just x
       remitter _ = Nothing
-#endif
 
 _ForallT :: Prism' Type ([TyVarBndrSpec], Cxt, Type)
 _ForallT
@@ -2586,7 +2309,6 @@ _UnboxedTupleT
       remitter (UnboxedTupleT x) = Just x
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _UnboxedSumT :: Prism' Type SumArity
 _UnboxedSumT
   = prism' reviewer remitter
@@ -2594,7 +2316,6 @@ _UnboxedSumT
       reviewer = UnboxedSumT
       remitter (UnboxedSumT x) = Just x
       remitter _ = Nothing
-#endif
 
 _ArrowT :: Prism' Type ()
 _ArrowT
@@ -2700,7 +2421,6 @@ _WildCardT
       remitter WildCardT = Just ()
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,15,0)
 _AppKindT :: Prism' Type (Type, Kind)
 _AppKindT
   = prism' reviewer remitter
@@ -2716,9 +2436,7 @@ _ImplicitParamT
       reviewer (x, y) = ImplicitParamT x y
       remitter (ImplicitParamT x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,16,0)
 _ForallVisT :: Prism' Type ([TyVarBndrUnit], Type)
 _ForallVisT
   = prism' reviewer remitter
@@ -2726,9 +2444,7 @@ _ForallVisT
       reviewer (x, y) = ForallVisT x y
       remitter (ForallVisT x y) = Just (x, y)
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,17,0)
 _MulArrowT :: Prism' Type ()
 _MulArrowT
   = prism' reviewer remitter
@@ -2736,9 +2452,7 @@ _MulArrowT
       reviewer () = MulArrowT
       remitter MulArrowT = Just ()
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,19,0)
 _PromotedInfixT :: Prism' Type (Type, Name, Type)
 _PromotedInfixT
   = prism' reviewer remitter
@@ -2754,9 +2468,7 @@ _PromotedUInfixT
       reviewer (x, y, z) = PromotedUInfixT x y z
       remitter (PromotedUInfixT x y z) = Just (x, y, z)
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,17,0)
 _SpecifiedSpec :: Prism' Specificity ()
 _SpecifiedSpec
   = prism' reviewer remitter
@@ -2772,9 +2484,7 @@ _InferredSpec
       reviewer () = InferredSpec
       remitter InferredSpec = Just ()
       remitter _ = Nothing
-#endif
 
-#if MIN_VERSION_template_haskell(2,21,0)
 _BndrReq :: Prism' BndrVis ()
 _BndrReq
   = prism' reviewer remitter
@@ -2790,14 +2500,12 @@ _BndrInvis
       reviewer () = BndrInvis
       remitter BndrInvis = Just ()
       remitter _ = Nothing
-#endif
 
 -- |
 -- @
 -- _PlainTV :: 'Prism'' ('TyVarBndr' flag) ('Name', flag) -- template-haskell-2.17+
 -- _PlainTV :: 'Prism''  'TyVarBndr'        'Name'        -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,17,0)
 _PlainTV :: Prism' (TyVarBndr flag) (Name, flag)
 _PlainTV
   = prism' reviewer remitter
@@ -2805,22 +2513,12 @@ _PlainTV
       reviewer (x, y) = PlainTV x y
       remitter (PlainTV x y) = Just (x, y)
       remitter _ = Nothing
-#else
-_PlainTV :: Prism' TyVarBndr Name
-_PlainTV
-  = prism' reviewer remitter
-  where
-      reviewer = PlainTV
-      remitter (PlainTV x) = Just x
-      remitter _ = Nothing
-#endif
 
 -- |
 -- @
 -- _KindedTV :: 'Prism'' ('TyVarBndr' flag) ('Name', flag, 'Kind') -- template-haskell-2.17+
 -- _KindedTV :: 'Prism''  'TyVarBndr'       ('Name',       'Kind') -- Earlier versions
 -- @
-#if MIN_VERSION_template_haskell(2,17,0)
 _KindedTV :: Prism' (TyVarBndr flag) (Name, flag, Kind)
 _KindedTV
   = prism' reviewer remitter
@@ -2828,15 +2526,6 @@ _KindedTV
       reviewer (x, y, z) = KindedTV x y z
       remitter (KindedTV x y z) = Just (x, y, z)
       remitter _ = Nothing
-#else
-_KindedTV :: Prism' TyVarBndr (Name, Kind)
-_KindedTV
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = KindedTV x y
-      remitter (KindedTV x y) = Just (x, y)
-      remitter _ = Nothing
-#endif
 
 _NoSig :: Prism' FamilyResultSig ()
 _NoSig
@@ -2878,7 +2567,6 @@ _StrTyLit
       remitter (StrTyLit x) = Just x
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,18,0)
 _CharTyLit :: Prism' TyLit Char
 _CharTyLit
   = prism' reviewer remitter
@@ -2886,7 +2574,6 @@ _CharTyLit
       reviewer = CharTyLit
       remitter (CharTyLit x) = Just x
       remitter _ = Nothing
-#endif
 
 _NominalR :: Prism' Role ()
 _NominalR
@@ -2920,7 +2607,6 @@ _InferR
       remitter InferR = Just ()
       remitter _ = Nothing
 
-#if MIN_VERSION_template_haskell(2,12,0)
 _StockStrategy :: Prism' DerivStrategy ()
 _StockStrategy
   = prism' reviewer remitter
@@ -2944,4 +2630,3 @@ _NewtypeStrategy
       reviewer () = NewtypeStrategy
       remitter NewtypeStrategy = Just ()
       remitter _ = Nothing
-#endif

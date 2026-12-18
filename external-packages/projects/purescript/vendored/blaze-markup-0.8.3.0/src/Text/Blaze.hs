@@ -99,12 +99,8 @@ import Prelude (Double, Float, Integer)
 
 import           Data.Int               (Int32, Int64)
 import           Data.Word              (Word32, Word64)
-#if MIN_VERSION_base(4,8,0)
 import           Numeric.Natural        (Natural)
-#endif
-#if MIN_VERSION_base(4,9,0)
 import           Data.List.NonEmpty     (NonEmpty (..))
-#endif
 
 import           Data.Text              (Text)
 import qualified Data.Text.Lazy         as LT
@@ -169,11 +165,9 @@ instance ToMarkup Int64 where
     toMarkup = string . show
     {-# INLINE toMarkup #-}
 
-#if MIN_VERSION_base(4,8,0)
 instance ToMarkup Natural where
     toMarkup = string . show
     {-# INLINE toMarkup #-}
-#endif
 
 instance ToMarkup Char where
     toMarkup = string . return
@@ -293,11 +287,9 @@ instance ToValue Word64 where
     {-# INLINE toValue #-}
 
 -- Non-empty strings
-#if MIN_VERSION_base(4,9,0)
 instance ToMarkup (NonEmpty Char) where
     toMarkup           (x :| xs) = string           (x : xs)
     preEscapedToMarkup (x :| xs) = preEscapedString (x : xs)
 
 instance ToValue (NonEmpty Char) where
     toValue (x :| xs) = stringValue (x : xs)
-#endif

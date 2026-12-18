@@ -119,13 +119,6 @@ instance ByteSink PutME where
     pushWord64be w = PutME $ Right (putWord64be w,())
     pushWord64le w = PutME $ Right (putWord64le w,())
 
-#if MIN_VERSION_base(4,3,0)
-#else
-instance Monad (Either EncodingException) where
-    return x = Right x
-    Left err >>= g = Left err
-    Right x >>= g = g x
-#endif
 
 instance (Monad m,Throws EncodingException m) => ByteSink (StateT (Seq Char) m) where
     pushWord8 x = modify (|> (chr $ fromIntegral x))

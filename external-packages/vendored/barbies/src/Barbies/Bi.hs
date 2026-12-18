@@ -1,11 +1,9 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-#if __GLASGOW_HASKELL__ >= 806
 
 {-# LANGUAGE QuantifiedConstraints #-}
 
-#endif
 
 module Barbies.Bi
   ( -- * Functor
@@ -237,7 +235,6 @@ instance ApplicativeT b => ApplicativeB (Flip b f) where
   {-# INLINE bprod #-}
 
 
-#if __GLASGOW_HASKELL__ >= 806
 -- ** The following instances require QuantifiedConstraints ** --
 
 instance (forall f. FunctorB (b f)) => FunctorT (Flip b) where
@@ -263,4 +260,3 @@ instance (forall f. ApplicativeB (b f)) => ApplicativeT (Flip b) where
   tprod (Flip bxf) (Flip bxg)
     = Flip (bprod bxf bxg)
   {-# INLINE tprod #-}
-#endif

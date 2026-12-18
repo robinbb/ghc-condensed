@@ -106,9 +106,6 @@ instance Sem.Semigroup OptionSet where
     OptionSet $ Map.unionWith (flip const) a b
 instance Monoid OptionSet where
   mempty = OptionSet mempty
-#if !MIN_VERSION_base(4,11,0)
-  mappend = (Sem.<>)
-#endif
 
 -- | Set the option value.
 --

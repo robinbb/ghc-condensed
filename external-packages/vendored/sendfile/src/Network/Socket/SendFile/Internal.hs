@@ -29,30 +29,18 @@ import Network.Socket.SendFile.Portable (sendFileMode, sendFile'', sendFileIterW
 import Network.Socket (fdSocket)
 import Network.Socket.SendFile.Util
 import System.Posix.Types (Fd(..))
-#ifdef __GLASGOW_HASKELL__
-#if __GLASGOW_HASKELL__ >= 611
 import GHC.IO.Handle.Internals (withHandle_)
 import GHC.IO.Handle.Types (Handle__(..))
 import qualified GHC.IO.FD as FD
 -- import qualified GHC.IO.Handle.FD as FD
 import GHC.IO.Exception
 import Data.Typeable (cast)
-#else
-import GHC.IOBase
-import GHC.Handle hiding (fdToHandle)
-import qualified GHC.Handle
-#endif
-#endif
 #endif
 
 import Network.Socket (Socket)
 import Network.Socket.SendFile.Iter (Iter(..))
 import System.IO (Handle, IOMode(..), hFileSize, hFlush, withBinaryFile)
-#ifdef __GLASGOW_HASKELL__
-#if __GLASGOW_HASKELL__ >= 611
 import System.IO.Error
-#endif
-#endif 
 
 #if defined(WIN32_SENDFILE)
 import Network.Socket.SendFile.Win32 (_sendFile, sendFileIter)
@@ -87,22 +75,14 @@ sendFileMode = "DARWIN_SENDFILE"
 #else
 sendFile'' :: Socket -> Handle -> Integer -> Integer -> IO ()
 sendFile'' outs inh off count =
-#if MIN_VERSION_network(3,0,0)
     do out_fd <- fmap Fd (fdSocket outs)
-#else
-    do let out_fd = Fd (fdSocket outs)
-#endif
        withFd inh $ \in_fd ->
          wrapSendFile' (\out_fd_ in_fd_ _blockSize_ off_ count_ -> _sendFile out_fd_ in_fd_ off_ count_)
                        out_fd in_fd count off count
 
 sendFileIterWith'' :: (IO Iter -> IO a) -> Socket -> Handle -> Integer -> Integer -> Integer -> IO a
 sendFileIterWith'' stepper outs inp blockSize off count =
-#if MIN_VERSION_network(3,0,0)
     do out_fd <- fmap Fd (fdSocket outs)
-#else
-    do let out_fd = Fd (fdSocket outs)
-#endif
        withFd inp $ \in_fd ->
          stepper $ wrapSendFile' sendFileIter out_fd in_fd blockSize off count
 
@@ -127,20 +107,12 @@ unsafeSendFileIterWith'' stepper outp inp blockSize off count =
 -- Handler may be garbage collected and than will cause the finalizer
 -- to close the fd.
 withFd :: Handle -> (Fd -> IO a) -> IO a
-#ifdef __GLASGOW_HASKELL__
-#if __GLASGOW_HASKELL__ >= 611
 withFd h f = withHandle_ "withFd" h $ \ Handle__{..} -> do
   case cast haDevice of
     Nothing -> ioError (ioeSetErrorString (mkIOError IllegalOperation
                                            "withFd" (Just h) Nothing)
                         "handle is not a file descriptor")
     Just fd -> f (Fd (FD.fdFD fd))
-#else
-withFd h f =
-    withHandle_ "withFd" h $ \ h_ ->
-      f (Fd (fromIntegral (haFD h_)))
-#endif
-#endif
 
 
 #endif

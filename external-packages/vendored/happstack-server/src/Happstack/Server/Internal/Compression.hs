@@ -26,9 +26,6 @@ import Prelude (Double)
 import Happstack.Server.SimpleHTTP
 import Text.ParserCombinators.Parsec
 import Control.Monad
-#if !MIN_VERSION_base(4,13,0)
-import Control.Monad.Fail (MonadFail)
-#endif
 import Data.Maybe
 import Data.List
 import qualified Data.ByteString.Char8 as BS

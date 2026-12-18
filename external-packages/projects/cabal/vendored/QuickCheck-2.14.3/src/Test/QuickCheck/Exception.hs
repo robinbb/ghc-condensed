@@ -18,9 +18,6 @@ import Control.Monad (Monad(return, (>>=)))
 import Data.Eq (Eq((==)))
 import System.IO (IO)
 
-#if !defined(__GLASGOW_HASKELL__) || (__GLASGOW_HASKELL__ < 700)
-#define OLD_EXCEPTIONS
-#endif
 
 #if defined(NO_EXCEPTIONS)
 #else
@@ -71,17 +68,9 @@ tryEvaluateIO :: IO a -> IO (Either AnException a)
 tryEvaluateIO m = E.tryJust notAsync (m >>= E.evaluate)
   where
     notAsync :: AnException -> Maybe AnException
-#if MIN_VERSION_base(4,7,0)
     notAsync e = case E.fromException e of
         Just (E.SomeAsyncException _) -> Nothing
         Nothing                       -> Just e
-#elif !defined(OLD_EXCEPTIONS)
-    notAsync e = case E.fromException e :: Maybe E.AsyncException of
-        Just _  -> Nothing
-        Nothing -> Just e
-#else
-    notAsync e = Just e
-#endif
 
 --tryEvaluateIO m = Right `fmap` m
 

@@ -70,11 +70,6 @@ data MSampleVar a = MSampleVar { readQueue :: MVar ()
   deriving ( Eq
            )
 
-#if __GLASGOW_HASKELL__ < 707
-instance Typeable1 MSampleVar where
-  typeOf1 _ = mkTyConApp tc []
-    where tc = mkTyCon "MSampleVar"
-#endif
 
 
 -- | 'newEmptySV' allocates a new MSampleVar in an empty state.  No futher

@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP         #-}
-#if __GLASGOW_HASKELL__ >=710
 {-# LANGUAGE Safe        #-}
-#elif __GLASGOW_HASKELL__ >=702
-{-# LANGUAGE Trustworthy #-}
-#endif
 -- | Charactor classes.
 module RERE.CharClasses (
     CharClasses,
@@ -41,14 +37,9 @@ charClasses = charsetClasses . Set.toList . collect
 
 -- | Map char to the representer of a class.
 classOfChar :: CharClasses -> Char -> Char
-#if MIN_VERSION_containers(0,5,0)
 classOfChar cc c = case Set.lookupLE c cc of
     Just c' -> c'
     Nothing -> '\NUL'
-#else
--- old containers: slow path
-classOfChar _ c = c
-#endif
 
 collect :: RE a -> Set.Set CS.CharSet
 collect = go where

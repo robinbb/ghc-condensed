@@ -4,9 +4,6 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE Safe #-}
 
-#if !MIN_VERSION_transformers(0,6,0)
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 #include "lens-common.h"
 
@@ -40,17 +37,11 @@ import Control.Monad.Trans.Writer.Lazy as Lazy
 import Control.Monad.Trans.Writer.Strict as Strict
 import Control.Monad.Trans.RWS.Lazy as Lazy
 import Control.Monad.Trans.RWS.Strict as Strict
-#if MIN_VERSION_mtl(2,3,0)
 import Control.Monad.Trans.RWS.CPS as CPS
-#endif
 import Control.Monad.Trans.Except
 import Control.Monad.Trans.Identity
 import Control.Monad.Trans.Maybe
 import Control.Monad.Trans.Free
-#if !MIN_VERSION_transformers(0,6,0)
-import Control.Monad.Trans.Error
-import Control.Monad.Trans.List
-#endif
 import Data.Kind
 
 -- $setup
@@ -84,10 +75,6 @@ type instance Zoomed (Lazy.WriterT w m) = FocusingPlus w (Zoomed m)
 type instance Zoomed (MaybeT m) = FocusingMay (Zoomed m)
 type instance Zoomed (ExceptT e m) = FocusingErr e (Zoomed m)
 type instance Zoomed (FreeT f m) = FocusingFree f m (Zoomed m)
-#if !MIN_VERSION_transformers(0,6,0)
-type instance Zoomed (ErrorT e m) = FocusingErr e (Zoomed m)
-type instance Zoomed (ListT m) = FocusingOn [] (Zoomed m)
-#endif
 
 ------------------------------------------------------------------------------
 -- Magnified
@@ -99,9 +86,7 @@ type instance Magnified (ReaderT _ m) = Effect m
 type instance Magnified ((->)_) = Const
 type instance Magnified (Strict.RWST _ w s m) = EffectRWS w s m
 type instance Magnified (Lazy.RWST _ w s m) = EffectRWS w s m
-#if MIN_VERSION_mtl(2,3,0)
 type instance Magnified (CPS.RWST _ w s m) = EffectRWS w s m
-#endif
 type instance Magnified (IdentityT m) = Magnified m
 
 ------------------------------------------------------------------------------
@@ -193,15 +178,6 @@ instance Zoom m n s t => Zoom (ExceptT e m) (ExceptT e n) s t where
 instance (Functor f, Zoom m n s t) => Zoom (FreeT f m) (FreeT f n) s t where
   zoom l = FreeT . liftM (fmap (zoom l) . getFreed) . zoom (\afb -> unfocusingFree #. l (FocusingFree #. afb)) . liftM Freed . runFreeT
 
-#if !MIN_VERSION_transformers(0,6,0) && !MIN_VERSION_mtl(2,3,0)
-instance (Error e, Zoom m n s t) => Zoom (ErrorT e m) (ErrorT e n) s t where
-  zoom l = ErrorT . liftM getErr . zoom (\afb -> unfocusingErr #. l (FocusingErr #. afb)) . liftM Err . runErrorT
-  {-# INLINE zoom #-}
-
-instance Zoom m n s t => Zoom (ListT m) (ListT n) s t where
-  zoom l = ListT . zoom (\afb -> unfocusingOn . l (FocusingOn . afb)) . runListT
-  {-# INLINE zoom #-}
-#endif
 
 ------------------------------------------------------------------------------
 -- Magnify
@@ -274,11 +250,9 @@ instance (Monad m, Monoid w) => Magnify (Lazy.RWST b w s m) (Lazy.RWST a w s m) 
   magnify l (Lazy.RWST m) = Lazy.RWST $ getEffectRWS #. l (EffectRWS #. m)
   {-# INLINE magnify #-}
 
-#if MIN_VERSION_mtl(2,3,0)
 instance (Monad m, Monoid w, MonadReader b (CPS.RWST b w s m)) => Magnify (CPS.RWST b w s m) (CPS.RWST a w s m) b a where
   magnify l m = CPS.rwsT $ getEffectRWS #. l (EffectRWS #. CPS.runRWST m)
   {-# INLINE magnify #-}
-#endif
 
 instance Magnify m n b a => Magnify (IdentityT m) (IdentityT n) b a where
   magnify l (IdentityT m) = IdentityT (magnify l m)

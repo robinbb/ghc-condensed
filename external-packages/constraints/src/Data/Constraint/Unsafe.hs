@@ -22,12 +22,10 @@ module Data.Constraint.Unsafe
   , unsafeDerive
   , unsafeUnderive
 
-#if MIN_VERSION_base(4,18,0)
     -- * Unsafely creating @GHC.TypeLits@ singleton values
   , unsafeSChar
   , unsafeSNat
   , unsafeSSymbol
-#endif
   ) where
 
 import Data.Char (Char)
@@ -37,10 +35,8 @@ import Data.Coerce
 import Data.Constraint
 import Unsafe.Coerce
 
-#if MIN_VERSION_base(4,18,0)
 import GHC.TypeLits (SChar, SNat, SSymbol)
 import Numeric.Natural (Natural)
-#endif
 
 -- | Unsafely create a dictionary for any constraint.
 unsafeAxiom :: Dict c
@@ -58,7 +54,6 @@ unsafeDerive _ = unsafeCoerceConstraint
 unsafeUnderive :: Coercible n o => (o -> n) -> t n :- t o
 unsafeUnderive _ = unsafeCoerceConstraint
 
-#if MIN_VERSION_base(4,18,0)
 -- NB: if https://gitlab.haskell.org/ghc/ghc/-/issues/23478 were implemented,
 -- then we could avoid using 'unsafeCoerce' in the definitions below.
 
@@ -106,4 +101,3 @@ unsafeSNat = unsafeCoerce
 --   values, this could be disastrous.
 unsafeSSymbol :: String -> SSymbol s
 unsafeSSymbol = unsafeCoerce
-#endif

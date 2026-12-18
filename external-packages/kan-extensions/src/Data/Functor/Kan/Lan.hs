@@ -25,9 +25,6 @@ import Data.Tuple (fst, snd)
 import Data.Function (const, id, (.))
 import Control.Applicative (Applicative(liftA2, pure, (<*>)))
 
-#if !(MIN_VERSION_base(4,18,0))
-import Control.Applicative
-#endif
 import Data.Functor.Adjunction
 import Data.Functor.Apply
 import Data.Functor.Composition

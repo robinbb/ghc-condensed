@@ -50,11 +50,6 @@ import Data.Monoid (Alt(..))
 import Data.Proxy
 import GHC.Generics
 
-#if !(MIN_VERSION_transformers(0,6,0))
-import Control.Arrow
-import Control.Monad.Trans.List
-import Data.Either
-#endif
 
 #if defined(MIN_VERSION_contravariant)
 import Data.Functor.Contravariant.Divisible
@@ -207,11 +202,6 @@ instance Decide m => Decide (Strict.RWST r w s m) where
                                   (abc a))
            (rsmb r s) (rsmc r s)
 
-#if !(MIN_VERSION_transformers(0,6,0))
--- | @since 5.3.6
-instance Divise m => Decide (ListT m) where
-  decide f (ListT l) (ListT r) = ListT $ divise ((lefts &&& rights) . map f) l r
-#endif
 
 -- | @since 5.3.6
 instance Divise m => Decide (MaybeT m) where

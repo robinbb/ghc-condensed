@@ -30,20 +30,10 @@ library
       , text
 
     Build-depends: base >= 4 && < 5
-    if impl(ghc >= 8.0)
-        -- Enable warnings about potential future incompatibilities
-        ghc-options:
-          -Wcompat
-          -Wnoncanonical-monad-instances
-    else
-        -- This provides compatibility with versions prior to GHC 8.0 / base-4.9, when `Data.Semigroup`
-        -- still lived in `semigroups`.
-
-        -- Note: semigroups-0.8 is a reasonably early version depending only on base & containers,
-        --       and `xhtml` only needs to define the class instance
-        --       so we can easily support a wide range of major
-        --       versions of `semigroups`
-        Build-depends: semigroups >= 0.8 && < 0.19
+    -- Enable warnings about potential future incompatibilities
+    ghc-options:
+      -Wcompat
+      -Wnoncanonical-monad-instances
 
     Exposed-modules:
                     Text.XHtml,

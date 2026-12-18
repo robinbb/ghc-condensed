@@ -37,14 +37,9 @@ import Text.ParserCombinators.Parsec hiding (Line)
 data Result v = Error String | Ok v
     deriving (Show, Eq, Read, Data)
 instance Monad Result where
-#if !MIN_VERSION_base(4,8,0)
-    return = pure
-#endif
     Error s >>= _ = Error s
     Ok v >>= f = f v
-#if MIN_VERSION_base(4,13,0)
 instance MonadFail Result where
-#endif
     fail = Error
 instance Functor Result where
     fmap = liftM

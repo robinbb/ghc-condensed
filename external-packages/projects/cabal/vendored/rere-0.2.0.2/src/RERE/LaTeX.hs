@@ -2,10 +2,8 @@
 {-# LANGUAGE OverloadedStrings   #-}
 #ifndef RERE_NO_CFG
 {-# LANGUAGE Trustworthy       #-}
-#elif __GLASGOW_HASKELL__ >=704
+#else
 {-# LANGUAGE Safe                #-}
-#elif __GLASGOW_HASKELL__ >=702
-{-# LANGUAGE Trustworthy         #-}
 #endif
 -- | Pretty-print structures as LaTeX code.
 --
@@ -66,13 +64,7 @@ import           Data.Vec.Lazy (Vec (..))
 import qualified Data.Vec.Lazy as V
 #endif
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid (Monoid (..))
-#endif
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
 
 -------------------------------------------------------------------------------
 --
@@ -539,7 +531,4 @@ latexifyCfg names cfg =
 
         eq' :: Piece
         eq' = evalState eq Set.empty
-#if __GLASGOW_HASKELL__  <711
-    go _ _ = error "silly GHC"
-#endif
 #endif

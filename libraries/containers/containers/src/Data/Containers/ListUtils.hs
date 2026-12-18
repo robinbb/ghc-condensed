@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
-#ifdef __GLASGOW_HASKELL__
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -39,9 +37,7 @@ import Data.Set (Set)
 import qualified Data.Set as Set
 import qualified Data.IntSet as IntSet
 import Data.IntSet (IntSet)
-#ifdef __GLASGOW_HASKELL__
 import GHC.Exts (build, oneShot)
-#endif
 
 -- *** Ord-based nubbing ***
 
@@ -99,7 +95,6 @@ tryInsertSet :: Ord a => a -> Set a -> Maybe (Set a)
 tryInsertSet = Set.alterF (\found -> if found then Nothing else Just True)
 {-# INLINE tryInsertSet #-}
 
-#ifdef __GLASGOW_HASKELL__
 -- We want this inlinable to specialize to the necessary Ord instance.
 {-# INLINABLE [1] nubOrdOnExcluding #-}
 
@@ -133,7 +128,6 @@ nubOrdOnFB f c =  -- Inline with 2 args
 constNubOn :: a -> b -> a
 constNubOn x !_ = x
 {-# INLINE [0] constNubOn #-}
-#endif
 
 
 -- *** Int-based nubbing ***
@@ -184,7 +178,6 @@ nubIntOnExcluding f = go
           in x : go s' xs
       where !fx = f x
 
-#ifdef __GLASGOW_HASKELL__
 -- We don't mark this INLINABLE because it doesn't seem obviously useful
 -- to inline it anywhere; the elements the function operates on are actually
 -- pulled from a list and installed in a list; the situation is very different
@@ -212,7 +205,6 @@ nubIntOnFB f c =  -- Inline with 2 args
        else let !s' = IntSet.insert y s -- See Note [Eager set insertions]
             in x `c` r s')
 {-# INLINE [0] nubIntOnFB #-}
-#endif
 
 -- Note [Eager set insertions]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~

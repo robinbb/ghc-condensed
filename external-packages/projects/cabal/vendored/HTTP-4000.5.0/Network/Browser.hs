@@ -156,16 +156,10 @@ import Network.HTTP.Proxy
 
 import Network.Stream ( ConnError(..), Result )
 import Network.BufferType
-#if (MIN_VERSION_base(4,9,0)) && !(MIN_VERSION_base(4,13,0))
-import Control.Monad.Fail
-#endif
 
 import Data.Char (toLower)
 import Data.List (isPrefixOf)
 import Data.Maybe (fromMaybe, listToMaybe, catMaybes )
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative (Applicative (..), (<$>))
-#endif
 import Control.Monad (filterM, forM_, when)
 import Control.Monad.IO.Class
    ( MonadIO (..) )
@@ -445,9 +439,7 @@ newtype BrowserAction conn a
  = BA { unBA :: StateT (BrowserState conn) IO a }
  deriving
  ( Functor, Applicative, Monad, MonadIO, MonadState (BrowserState conn)
-#if MIN_VERSION_base(4,9,0)
  , MonadFail
-#endif
  )
 
 runBA :: BrowserState conn -> BrowserAction conn a -> IO a
@@ -1083,11 +1075,7 @@ supportedScheme u = uriScheme u == "http:"
 -- If the second argument is not sufficient context for determining
 -- a full URI then anarchy reins.
 uriDefaultTo :: URI -> URI -> URI
-#if MIN_VERSION_network(2,4,0)
 uriDefaultTo a b = a `relativeTo` b
-#else
-uriDefaultTo a b = maybe a id (a `relativeTo` b)
-#endif
 
 
 -- This form junk is completely untested...

@@ -16,14 +16,10 @@ package depends on this module ('Data.DList.Internal'), we don't perform the
 same check everywhere else.
 
 -}
-#if !defined(__GLASGOW_HASKELL__)
-#error "Your compiler is not GHC. Let us know if dlist can be made to work on it."
-#endif
 
 -- For the IsList and IsString instances
 
 -- CPP: GHC >= 7.8 for pattern synonyms, Safe Haskell, view patterns
-#if __GLASGOW_HASKELL__ >= 708
 {- ORMOLU_ENABLE -}
 {-# LANGUAGE PatternSynonyms #-}
 {-
@@ -36,7 +32,6 @@ explicitly mark 'Data.DList.Internal' as unsafe.
 {-# LANGUAGE Unsafe #-}
 {-# LANGUAGE ViewPatterns #-}
 {- ORMOLU_DISABLE -}
-#endif
 
 -----------------------------------------------------------------------------
 
@@ -64,23 +59,16 @@ import Control.DeepSeq (NFData (..))
 import qualified Control.Monad as Monad
 -- CPP: base >= 4.9 for MonadFail
 -- CPP: base >= 4.13 for MonadFail exported from Control.Monad
-#if MIN_VERSION_base(4,9,0) && !MIN_VERSION_base(4,13,0)
-import qualified Control.Monad.Fail as Monad
-#endif
 import qualified Data.Foldable as Foldable
 import Data.Function (on)
 import qualified Data.List as List
 import qualified Data.Monoid as Monoid
 -- CPP: base >= 4.9 for Semigroup
-#if MIN_VERSION_base(4,9,0)
 import qualified Data.Semigroup as Semigroup
-#endif
 import Data.String (IsString (..))
 import qualified Data.Traversable as Traversable
 -- CPP: GHC >= 7.8 for IsList
-#if __GLASGOW_HASKELL__ >= 708
 import qualified GHC.Exts as Exts
-#endif
 import qualified Text.Read as Read
 import Prelude hiding (concat, foldr, map, replicate)
 
@@ -159,7 +147,6 @@ toList :: DList a -> [a]
 toList = ($ []) . unsafeApplyDList
 
 -- CPP: GHC >= 7.8 for pattern synonyms
-#if __GLASGOW_HASKELL__ >= 708
 
 -- CPP: GHC >= 7.10 for pattern synonym signatures
 
@@ -171,9 +158,7 @@ A unidirectional pattern synonym for 'empty'. This is implemented with 'toList'.
 -}
 {- ORMOLU_ENABLE -}
 
-#if __GLASGOW_HASKELL__ >= 710
 pattern Nil :: DList a
-#endif
 pattern Nil <- (toList -> [])
 
 {- ORMOLU_DISABLE -}
@@ -184,12 +169,9 @@ A unidirectional pattern synonym for 'cons'. This is implemented with 'toList'.
 -}
 {- ORMOLU_ENABLE -}
 
-#if __GLASGOW_HASKELL__ >= 710
 pattern Cons :: a -> [a] -> DList a
-#endif
 pattern Cons x xs <- (toList -> x : xs)
 
-#endif
 
 {- ORMOLU_DISABLE -}
 {-|
@@ -519,20 +501,7 @@ instance Monoid.Monoid (DList a) where
   mempty = empty
 
 -- CPP: base >= 4.11 for Semigroup as a superclass of Monoid
-#if MIN_VERSION_base(4,11,0)
 
-#else
-
-  {-# INLINE mappend #-}
--- CPP: base >= 4.9 for Semigroup in base
-#if MIN_VERSION_base(4,9,0)
-  -- Canonical definition
-  mappend = (Semigroup.<>)
-#else
-  mappend = append
-#endif
-
-#endif
 
 instance Functor DList where
   {-# INLINE fmap #-}
@@ -566,17 +535,11 @@ instance Monad DList where
   return = Applicative.pure
 
 -- CPP: base < 4.13 for fail in Monad
-#if !MIN_VERSION_base(4,13,0)
-  {-# INLINE fail #-}
-  fail _ = empty
-#endif
 
 -- CPP: base >= 4.9 for MonadFail
-#if MIN_VERSION_base(4,9,0)
 instance Monad.MonadFail DList where
   {-# INLINE fail #-}
   fail _ = empty
-#endif
 
 instance Monad.MonadPlus DList where
   {-# INLINE mzero #-}
@@ -605,19 +568,15 @@ instance Foldable.Foldable DList where
   foldl1 f = List.foldl1 f . toList
 
 -- CPP: GHC >= 7.6 for foldl', foldr' in Foldable
-#if __GLASGOW_HASKELL__ >= 706
   {-# INLINE foldl' #-}
   foldl' f x = List.foldl' f x . toList
 
   {-# INLINE foldr' #-}
   foldr' f x = Foldable.foldr' f x . toList
-#endif
 
 -- CPP: base >= 4.8 for toList in Foldable
-#if MIN_VERSION_base(4,8,0)
   {-# INLINE toList #-}
   toList = Data.DList.Internal.toList
-#endif
 
 instance Traversable.Traversable DList where
   {-# INLINE traverse #-}
@@ -643,7 +602,6 @@ instance a ~ Char => IsString (DList a) where
   fromString = fromList
 
 -- CPP: GHC >= 7.8 for IsList
-#if __GLASGOW_HASKELL__ >= 708
 instance Exts.IsList (DList a) where
   type Item (DList a) = a
 
@@ -652,7 +610,6 @@ instance Exts.IsList (DList a) where
 
   {-# INLINE toList #-}
   toList = toList
-#endif
 
 {-
 
@@ -664,7 +621,6 @@ advantage. However, we prefer the error to be sourced here instead of
 -}
 
 -- CPP: base >= 4.9 for Semigroup
-#if MIN_VERSION_base(4,9,0)
 instance Semigroup.Semigroup (DList a) where
   {-# INLINE (<>) #-}
   (<>) = append
@@ -672,4 +628,3 @@ instance Semigroup.Semigroup (DList a) where
   stimes n = case compare n 0 of
     LT -> error "Data.DList.stimes: negative multiplier"
     _ -> Semigroup.stimesMonoid n
-#endif

@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveFunctor #-}
-#if __GLASGOW_HASKELL__ >= 908
-#endif
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Algorithm.Diff

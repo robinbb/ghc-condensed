@@ -189,11 +189,7 @@ runConfiguredParser ps acc parser fp s = (warnings, either)
             }
 
 reportWarnings :: Set ParserWarning -> Parser ()
-#if MIN_VERSION_megaparsec(9,5,0)
 reportWarnings = Parser . tell
-#else
-reportWarnings _pw = pure ()
-#endif
 
 -- | Renders a list of EntityParseErrors as a String using `errorBundlePretty`,
 -- separated by line breaks.

@@ -71,9 +71,7 @@ import Data.IORef (IORef, atomicModifyIORef', newIORef)
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as Map
 import Data.Word (Word64)
-#if __GLASGOW_HASKELL__ >= 908
 import GHC.Conc.Sync (fromThreadId)
-#endif
 import System.Mem.Weak (Weak, deRefWeak)
 import qualified System.TimeManager as T
 
@@ -504,7 +502,3 @@ labelMe l = do
     tid <- myThreadId
     labelThread tid l
 
-#if __GLASGOW_HASKELL__ < 908
-fromThreadId :: ThreadId -> Word64
-fromThreadId tid = read (drop 9 $ show tid)
-#endif

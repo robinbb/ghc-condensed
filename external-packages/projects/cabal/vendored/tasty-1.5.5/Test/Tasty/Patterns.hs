@@ -35,9 +35,6 @@ import Data.Coerce (coerce)
 import Data.List.NonEmpty (nonEmpty)
 import Data.Maybe (catMaybes)
 import Options.Applicative hiding (Success)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid
-#endif
 
 -- | @since 1.0
 newtype TestPattern =

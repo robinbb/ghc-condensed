@@ -9,9 +9,6 @@
 {-# LANGUAGE Trustworthy #-}
 #endif
 
-#if !(MIN_VERSION_base(4,16,0)) || !MIN_VERSION_transformers(0,6,0)
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 #include "lens-common.h"
 
@@ -105,10 +102,6 @@ import qualified Control.Monad.Trans.State.Lazy    as Lazy
 import qualified Control.Monad.Trans.State.Strict  as Strict
 import qualified Control.Monad.Trans.Writer.Lazy   as Lazy
 import qualified Control.Monad.Trans.Writer.Strict as Strict
-#if !MIN_VERSION_transformers(0,6,0)
-import           Control.Monad.Trans.Error
-import           Control.Monad.Trans.List
-#endif
 import           Data.Bifunctor.Biff
 import           Data.Bifunctor.Clown
 import           Data.Bifunctor.Fix
@@ -153,9 +146,7 @@ import qualified Data.Set as Set
 import           Data.Set (Set)
 import           Data.Tagged
 import qualified Data.Vector as Vector
-#if MIN_VERSION_vector(0,13,2)
 import qualified Data.Vector.Strict as VectorStrict
-#endif
 import qualified Data.Vector.Primitive as Prim
 import           Data.Vector.Primitive (Prim)
 import qualified Data.Vector.Unboxed as Unboxed
@@ -330,13 +321,11 @@ instance Wrapped (Monoid.Alt f a) where
   _Wrapped' = iso Monoid.getAlt Monoid.Alt
   {-# INLINE _Wrapped' #-}
 
-#if MIN_VERSION_base(4,12,0)
 instance (t ~ Monoid.Ap g b) => Rewrapped (Monoid.Ap f a) t
 instance Wrapped (Monoid.Ap f a) where
   type Unwrapped (Monoid.Ap f a) = f a
   _Wrapped' = iso Monoid.getAp Monoid.Ap
   {-# INLINE _Wrapped' #-}
-#endif
 
 instance t ~ ArrowMonad m' a' => Rewrapped (ArrowMonad m a) t
 instance Wrapped (ArrowMonad m a) where
@@ -454,19 +443,6 @@ instance Wrapped (Strict.WriterT w m a) where
   _Wrapped' = iso Strict.runWriterT Strict.WriterT
   {-# INLINE _Wrapped' #-}
 
-#if !MIN_VERSION_transformers(0,6,0)
-instance (t ~ ErrorT e' m' a') => Rewrapped (ErrorT e m a) t
-instance Wrapped (ErrorT e m a) where
-  type Unwrapped (ErrorT e m a) = m (Either e a)
-  _Wrapped' = iso runErrorT ErrorT
-  {-# INLINE _Wrapped' #-}
-
-instance (t ~ ListT n b) => Rewrapped (ListT m a) t
-instance Wrapped (ListT m a) where
-  type Unwrapped (ListT m a) = m [a]
-  _Wrapped' = iso runListT ListT
-  {-# INLINE _Wrapped' #-}
-#endif
 
 -- * bifunctors
 
@@ -682,13 +658,11 @@ instance Storable a => Wrapped (Storable.Vector a) where
   _Wrapped' = iso Storable.toList Storable.fromList
   {-# INLINE _Wrapped' #-}
 
-#if MIN_VERSION_vector(0,13,2)
 instance (t ~ Vector.Vector a') => Rewrapped (VectorStrict.Vector a) t
 instance Wrapped (VectorStrict.Vector a) where
   type Unwrapped (VectorStrict.Vector a) = [a]
   _Wrapped' = iso VectorStrict.toList VectorStrict.fromList
   {-# INLINE _Wrapped' #-}
-#endif
 
 -- * semigroupoids
 
@@ -760,13 +734,6 @@ instance Wrapped (S.WrappedMonoid a) where
   _Wrapped' = iso S.unwrapMonoid S.WrapMonoid
   {-# INLINE _Wrapped' #-}
 
-#if !(MIN_VERSION_base(4,16,0))
-instance (t ~ S.Option b) => Rewrapped (S.Option a) t
-instance Wrapped (S.Option a) where
-  type Unwrapped (S.Option a) = Maybe a
-  _Wrapped' = iso S.getOption S.Option
-  {-# INLINE _Wrapped' #-}
-#endif
 
 -- * contravariant
 
@@ -874,7 +841,6 @@ getTypeError :: TypeError -> String
 getTypeError (TypeError x) = x
 {-# INLINE getTypeError #-}
 
-#if MIN_VERSION_base(4,10,0)
 instance (t ~ CompactionFailed) => Rewrapped CompactionFailed t
 instance Wrapped CompactionFailed where
   type Unwrapped CompactionFailed = String
@@ -884,14 +850,9 @@ instance Wrapped CompactionFailed where
 getCompactionFailed :: CompactionFailed -> String
 getCompactionFailed (CompactionFailed x) = x
 {-# INLINE getCompactionFailed #-}
-#endif
 
 getErrorCall :: ErrorCall -> String
-#if MIN_VERSION_base(4,21,0)
 getErrorCall (ErrorCall x) = x
-#else
-getErrorCall (ErrorCallWithLocation x _) = x
-#endif
 {-# INLINE getErrorCall #-}
 
 getRecUpdError :: RecUpdError -> String
@@ -1219,7 +1180,6 @@ instance Wrapped Fd where
   _Wrapped' = iso (\(Fd x) -> x) Fd
   {-# INLINE _Wrapped' #-}
 
-#if MIN_VERSION_base(4,10,0)
 instance Rewrapped CBool t
 instance Wrapped CBool where
   type Unwrapped CBool = HTYPE_BOOL
@@ -1289,7 +1249,6 @@ instance Wrapped CTimer where
   _Wrapped' = iso (\(CTimer x) -> x) CTimer
   {-# INLINE _Wrapped' #-}
 # endif
-#endif
 
 -- | Given the constructor for a t'Wrapped' type, return a
 -- deconstructor that is its inverse.

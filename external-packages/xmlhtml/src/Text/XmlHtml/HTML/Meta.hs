@@ -20,9 +20,6 @@ import Data.Bool (Bool)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 
-#if !MIN_VERSION_base(4,8,0)
-import           Data.Monoid
-#endif
 import           Data.HashMap.Strict (HashMap)
 import qualified Data.HashMap.Strict as M
 import           Data.HashSet (HashSet)

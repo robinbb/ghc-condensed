@@ -118,17 +118,9 @@ import qualified Data.Monoid as MND
 import qualified Data.Semigroup as SG
 import qualified Data.Set as S
 
-#if MIN_VERSION_base(4,6,0)
 import Text.Read (readMaybe)
-#else
-import Text.ParserCombinators.ReadP (skipSpaces)
-import Text.ParserCombinators.ReadPrec (lift, minPrec, readPrec_to_S)
-import Text.Read (readPrec)
-#endif
 
-#if MIN_VERSION_base(4,7,0)
 import GHC.Exts (isTrue#)
-#endif
 
 #if defined(HAVE_UNARY_LAWS) || defined(HAVE_BINARY_LAWS)
 #endif
@@ -158,9 +150,7 @@ myForAllShrink :: (Arbitrary a, Show b, Eq b)
   -> (a -> b) -- the function that makes the RHS
   -> Property
 myForAllShrink displayRhs isValid showInputs name1 calc1 name2 calc2 =
-#if MIN_VERSION_QuickCheck(2,9,0)
   again $
-#endif
   MkProperty $
   arbitrary >>= \x ->
     unProperty $
@@ -245,11 +235,7 @@ tripleLiftEq p (Triple a1 b1 c1) (Triple a2 b2 c2) =
 
 #if HAVE_UNARY_LAWS
 instance Eq1 Triple where
-#if MIN_VERSION_base(4,9,0) || MIN_VERSION_transformers(0,5,0)
   liftEq = tripleLiftEq
-#else
-  eq1 = tripleLiftEq (==)
-#endif
 #endif
 
 tripleLiftShowsPrec :: (Int -> a -> ShowS) -> ([a] -> ShowS) -> Int -> Triple a -> ShowS
@@ -263,11 +249,7 @@ tripleLiftShowsPrec elemShowsPrec _ p (Triple a b c) = showParen (p > 10)
 
 #if HAVE_UNARY_LAWS
 instance Show1 Triple where
-#if MIN_VERSION_base(4,9,0) || MIN_VERSION_transformers(0,5,0)
   liftShowsPrec = tripleLiftShowsPrec
-#else
-  showsPrec1 = tripleLiftShowsPrec showsPrec showList
-#endif
 #endif
 
 #if HAVE_UNARY_LAWS
@@ -552,23 +534,7 @@ instance Arbitrary ShowReadPrecedence where
   shrink (ShowReadPrecedence p) =
     [ ShowReadPrecedence p' | p' <- showReadPrecedences, p' < p ]
 
-#if !MIN_VERSION_base(4,6,0)
-readMaybe :: Read a => String -> Maybe a
-readMaybe s =
-  case [ x | (x,"") <- readPrec_to_S read' minPrec s ] of
-    [x] -> Just x
-    _   -> Nothing
- where
-  read' =
-    do x <- readPrec
-       lift skipSpaces
-       return x
-#endif
 
-#if !MIN_VERSION_base(4,7,0)
-isTrue# :: Bool -> Bool
-isTrue# b = b
-#endif
 
 #if HAVE_UNARY_LAWS
 #if HAVE_QUANTIFIED_CONSTRAINTS

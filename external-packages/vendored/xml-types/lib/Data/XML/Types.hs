@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__
-#if MIN_VERSION_base(4,4,0)
 {-# LANGUAGE DeriveGeneric #-}
-#endif
-#endif
 
 -- |
 -- Module: Data.XML.Types
@@ -91,13 +87,9 @@ import           Data.Text (Text)
 import qualified Data.Text as T
 import           Control.DeepSeq (NFData(rnf))
 
-#if __GLASGOW_HASKELL__
 import           Data.Data (Data)
 
-#if MIN_VERSION_base(4,4,0)
 import           GHC.Generics (Generic)
-#endif
-#endif
 
 data Document = Document
         { documentPrologue :: Prologue
@@ -105,12 +97,8 @@ data Document = Document
         , documentEpilogue :: [Miscellaneous]
         }
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Document where
@@ -122,12 +110,8 @@ data Prologue = Prologue
         , prologueAfter :: [Miscellaneous]
         }
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Prologue where
@@ -138,12 +122,8 @@ data Instruction = Instruction
         , instructionData :: Text
         }
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Instruction where
@@ -153,12 +133,8 @@ data Miscellaneous
         = MiscInstruction Instruction
         | MiscComment Text
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Miscellaneous where
@@ -171,12 +147,8 @@ data Node
         | NodeContent Content
         | NodeComment Text
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Node where
@@ -194,12 +166,8 @@ data Element = Element
         , elementNodes :: [Node]
         }
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Element where
@@ -209,12 +177,8 @@ data Content
         = ContentText Text
         | ContentEntity Text -- ^ For pass-through parsing
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Content where
@@ -245,12 +209,8 @@ data Name = Name
         , namePrefix :: Maybe Text
         }
         deriving (Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance Eq Name where
@@ -280,12 +240,8 @@ data Doctype = Doctype
         , doctypeID :: Maybe ExternalID
         }
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Doctype where
@@ -295,12 +251,8 @@ data ExternalID
         = SystemID Text
         | PublicID Text Text
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData ExternalID where
@@ -331,12 +283,8 @@ data Event
         | EventComment Text
         | EventCDATA Text
         deriving (Eq, Ord, Show
-#if __GLASGOW_HASKELL__
         , Data
-#if MIN_VERSION_base(4,4,0)
         , Generic
-#endif
-#endif
         )
 
 instance NFData Event where

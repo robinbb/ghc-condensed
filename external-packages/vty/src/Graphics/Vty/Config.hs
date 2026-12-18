@@ -118,12 +118,6 @@ import Control.Exception (catch, IOException)
 import Control.Monad (liftM, guard, void)
 
 import qualified Data.ByteString as BS
-#if !(MIN_VERSION_base(4,8,0))
-import Data.Monoid (Monoid(..))
-#endif
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 import Text.Read (readMaybe)
 
 import Graphics.Vty.Attributes.Color (ColorMode(..))
@@ -203,9 +197,6 @@ instance Monoid VtyUserConfig where
                       , configAllowCustomUnicodeWidthTables = Nothing
                       , configPreferredColorMode = Nothing
                       }
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = (<>)
-#endif
 
 vtyDataDirectory :: IO FilePath
 vtyDataDirectory = getAppUserDataDirectory "vty"

@@ -50,9 +50,6 @@ import Debug.Trace
 import Skylighting.Regex
 import Skylighting.Types
 import Data.List.NonEmpty (NonEmpty((:|)), (<|), toList)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-#endif
 
 newtype Captures = Captures{ unCaptures :: IntMap.IntMap ByteString }
   deriving (Show)

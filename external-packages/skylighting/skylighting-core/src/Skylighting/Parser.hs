@@ -49,9 +49,7 @@ import qualified Control.Exception as E
 import Control.Monad.Trans.Except
 import Control.Monad.Error.Class
 import Control.Monad.Identity
-#if MIN_VERSION_mtl(2,3,0)
 import Control.Monad
-#endif
 
 -- | Adds a syntax definition to a syntax map,
 -- replacing any existing definition with the same name.

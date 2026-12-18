@@ -359,9 +359,6 @@ instance Semigroup CookieJar where
 -- | Since 1.9
 instance Data.Monoid.Monoid CookieJar where
   mempty = CJ []
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-#endif
 
 -- | Define a HTTP proxy, consisting of a hostname and port number.
 
@@ -407,9 +404,6 @@ instance IsString RequestBody where
     fromString str = RequestBodyBS (fromString str)
 instance Monoid RequestBody where
     mempty = RequestBodyBS S.empty
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = (<>)
-#endif
 
 instance Semigroup RequestBody where
     x0 <> y0 =

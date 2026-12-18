@@ -126,9 +126,6 @@ import Text.Read (Read, reads)
 import Text.Show (Show(show))
 
 import Control.Applicative
-#if __GLASGOW_HASKELL__ < 804
-import Data.Semigroup hiding (Option, option)
-#endif
 import Data.String (fromString, IsString)
 
 import Options.Applicative.Builder.Completer

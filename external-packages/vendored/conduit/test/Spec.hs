@@ -26,16 +26,7 @@ import Control.Monad (liftM)
 import Control.Monad.ST (runST)
 import Control.Monad.Trans.Writer
 import qualified System.IO as IO
-#if ! MIN_VERSION_base(4,8,0)
-import Data.Monoid (Monoid (..))
-import Control.Applicative ((<$>), (<*>))
-#endif
-#if MIN_VERSION_mono_traversable(1,0,0)
 import Data.Sequences (LazySequence (..), Utf8 (..))
-#else
-import Data.Sequences.Lazy
-import Data.Textual.Encoding
-#endif
 import qualified Data.NonNull as NN
 import GHC.IO.Handle (hDuplicateTo)
 import qualified Data.ByteString as S

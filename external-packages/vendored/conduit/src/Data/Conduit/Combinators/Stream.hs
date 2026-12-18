@@ -46,20 +46,13 @@ import           Data.Conduit.Internal.Fusion
 import           Data.Conduit.Internal.List.Stream (foldS)
 import           Data.Maybe (isNothing, isJust)
 import           Data.MonoTraversable
-#if ! MIN_VERSION_base(4,8,0)
-import           Data.Monoid (Monoid (..))
-#endif
 import qualified Data.NonNull as NonNull
 import qualified Data.Sequences as Seq
 import qualified Data.Vector.Generic as V
 import qualified Data.Vector.Generic.Mutable as VM
 import           Prelude
 
-#if MIN_VERSION_mono_traversable(1,0,0)
 import           Data.Sequences (LazySequence (..))
-#else
-import           Data.Sequences.Lazy
-#endif
 
 -- END IMPORTS
 

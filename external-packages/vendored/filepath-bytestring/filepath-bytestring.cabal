@@ -40,8 +40,7 @@ library
     other-extensions:
         CPP
         PatternGuards
-    if impl(GHC >= 7.2)
-        other-extensions: Safe
+    other-extensions: Safe
 
     exposed-modules:
         System.FilePath.ByteString

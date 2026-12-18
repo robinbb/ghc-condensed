@@ -3,8 +3,6 @@
 {-# LANGUAGE ConstraintKinds        #-}
 {-# LANGUAGE CPP                    #-}
 {-# LANGUAGE FunctionalDependencies #-}
-#if MIN_VERSION_base(4,12,0)
-#endif
 {-# LANGUAGE TypeApplications       #-}
 {-# LANGUAGE TypeOperators          #-}
 {-# LANGUAGE UndecidableInstances   #-}
@@ -189,7 +187,6 @@ instance ( Functor f, Position i s t a b, i ~ ParseNat name
 -- be used with OverloadedLabels since GHC 9.6. Therefore, it is fine that this
 -- code only compiles with GHC >=9.4 due to the use of newer GHC features (such
 -- as 'UnconsSymbol').
-#if MIN_VERSION_base(4,17,0)
 type ParseNat name = ParseNat' 0 (UnconsSymbol name)
 
 type family ParseNat' acc m where
@@ -201,7 +198,3 @@ type DigitToNat c =
   If ('0' <=? c && c <=? '9')
     (CharToNat c - CharToNat '0')
     (TypeError ('Text "Invalid position number"))
-#else
-type family ParseNat name where
-  ParseNat name = TypeError ('Text "Positional lenses not supported")
-#endif

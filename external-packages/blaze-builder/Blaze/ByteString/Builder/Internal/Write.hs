@@ -141,13 +141,6 @@ instance Monoid Poke where
   {-# INLINE mempty #-}
   mempty = Poke $ return
 
-#if !(MIN_VERSION_base(4,11,0))
-  {-# INLINE mappend #-}
-  mappend = (<>)
-
-  {-# INLINE mconcat #-}
-  mconcat = F.foldr mappend mempty
-#endif
 
 instance Semigroup Write where
   {-# INLINE (<>) #-}
@@ -161,13 +154,6 @@ instance Monoid Write where
   {-# INLINE mempty #-}
   mempty = Write 0 mempty
 
-#if !(MIN_VERSION_base(4,11,0))
-  {-# INLINE mappend #-}
-  mappend = (<>)
-
-  {-# INLINE mconcat #-}
-  mconcat = F.foldr mappend mempty
-#endif
 
 -- | @pokeN size io@ creates a write that denotes the writing of @size@ bytes
 -- to a buffer using the IO action @io@. Note that @io@ MUST write EXACTLY @size@

@@ -119,10 +119,6 @@ import Prelude hiding (id)
 
 import Data.Data
 import GHC.Generics (Generic)
-#if __GLASGOW_HASKELL__ < 710
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-#endif
 
 -- | The name of a Haskell module.
 data ModuleName l = ModuleName l String

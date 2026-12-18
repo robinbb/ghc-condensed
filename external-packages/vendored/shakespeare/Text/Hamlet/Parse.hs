@@ -56,10 +56,8 @@ instance Monad Result where
     return = Ok
     Error s >>= _ = Error s
     Ok v >>= f = f v
-#if MIN_VERSION_base(4,13,0)
 instance MonadFail Result where
     fail = Error
-#endif
 instance Functor Result where
     fmap = liftM
 instance Applicative Result where
@@ -659,11 +657,7 @@ data NewlineStyle = NoNewlines -- ^ never add newlines
 
 instance Lift (String -> CloseStyle) where
     lift _ = [|\s -> htmlCloseStyle s|]
-#if MIN_VERSION_template_haskell(2,17,0)
     liftTyped = unsafeCodeCoerce . lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-    liftTyped = unsafeTExpCoerce . lift
-#endif
 
 
 -- See the html specification for a list of all void elements:

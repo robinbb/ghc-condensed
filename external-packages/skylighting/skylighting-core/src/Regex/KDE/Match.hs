@@ -34,9 +34,6 @@ import Data.Bits (shiftL, (.|.))
 import Data.Word (Word8)
 import Regex.KDE.Regex
 import qualified Data.IntMap.Strict as M
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup ((<>))
-#endif
 
 -- Note that all matches are from the beginning of the string.
 -- The ^ anchor is implicit at the beginning of the regex.

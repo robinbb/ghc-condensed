@@ -137,10 +137,8 @@ instance Default CIntMax    where def = 0
 instance Default CUIntMax   where def = 0
 instance Default CClock     where def = 0
 instance Default CTime      where def = 0
-#if MIN_VERSION_base(4, 4, 0)
 instance Default CUSeconds  where def = 0
 instance Default CSUSeconds where def = 0
-#endif
 instance Default CFloat     where def = 0
 instance Default CDouble    where def = 0
 

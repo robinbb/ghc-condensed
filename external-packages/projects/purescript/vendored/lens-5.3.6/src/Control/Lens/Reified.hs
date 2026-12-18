@@ -41,9 +41,6 @@ import Data.Profunctor.Closed
 import Data.Profunctor
 import Data.Profunctor.Rep
 import Data.Profunctor.Sieve
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 
 -- $setup
 -- >>> import Control.Lens
@@ -419,10 +416,6 @@ instance Semigroup (ReifiedFold s a) where
 instance Monoid (ReifiedFold s a) where
   mempty = Fold ignored
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<|>)
-  {-# INLINE mappend #-}
-#endif
 
 instance Alt (ReifiedFold s) where
   (<!>) = (<|>)
@@ -445,10 +438,6 @@ instance Semigroup (ReifiedIndexedFold i s a) where
 instance Monoid (ReifiedIndexedFold i s a) where
   mempty = IndexedFold ignored
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<!>)
-  {-# INLINE mappend #-}
-#endif
 
 instance Alt (ReifiedIndexedFold i s) where
   IndexedFold ma <!> IndexedFold mb = IndexedFold $

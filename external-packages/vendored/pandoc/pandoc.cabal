@@ -494,7 +494,6 @@ common common-options
                     -Wmissing-export-lists
                     -Wunused-packages
 
-  if impl(ghc >= 9.12)
 
   if os(windows)
     cpp-options:      -D_WINDOWS

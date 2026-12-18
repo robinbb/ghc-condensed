@@ -2,8 +2,6 @@
 {-# LANGUAGE TypeOperators             #-}
 {-# LANGUAGE UndecidableInstances      #-}
 {-# LANGUAGE ConstraintKinds           #-}
-#if __GLASGOW_HASKELL__ >= 806
-#endif
 module Basement.Nat
     ( Nat
     , KnownNat
@@ -38,9 +36,7 @@ import           Basement.Types.Word128 (Word128)
 import           Basement.Types.Word256 (Word256)
 import qualified Prelude (fromIntegral)
 
-#if __GLASGOW_HASKELL__ >= 800
 import           Data.Type.Bool
-#endif
 
 natValNatural :: forall n proxy . KnownNat n => proxy n -> Natural
 natValNatural n = Prelude.fromIntegral (natVal n)
@@ -107,11 +103,7 @@ type family NatInBoundOf ty n where
 -- | Constraint to check if a natural is within a specific bounds of a type.
 --
 -- i.e. given a Nat `n`, is it possible to convert it to `ty` without losing information
-#if __GLASGOW_HASKELL__ >= 800
 type family NatWithinBound ty (n :: Nat) where
     NatWithinBound ty n = If (NatInBoundOf ty n)
         (() ~ ())
         (TypeError ('Text "Natural " ':<>: 'ShowType n ':<>: 'Text " is out of bounds for " ':<>: 'ShowType ty))
-#else
-type NatWithinBound ty n = NatInBoundOf ty n ~ 'True
-#endif

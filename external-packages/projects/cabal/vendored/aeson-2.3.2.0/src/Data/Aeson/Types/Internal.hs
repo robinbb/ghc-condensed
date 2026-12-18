@@ -177,10 +177,6 @@ instance Monad.Monad IResult where
     IError path err >>= _ = IError path err
     {-# INLINE (>>=) #-}
 
-#if !(MIN_VERSION_base(4,13,0))
-    fail = Fail.fail
-    {-# INLINE fail #-}
-#endif
 
 instance Fail.MonadFail IResult where
     fail err = IError [] err
@@ -194,10 +190,6 @@ instance Monad.Monad Result where
     Error err >>= _ = Error err
     {-# INLINE (>>=) #-}
 
-#if !(MIN_VERSION_base(4,13,0))
-    fail = Fail.fail
-    {-# INLINE fail #-}
-#endif
 
 instance Fail.MonadFail Result where
     fail err = Error err
@@ -312,10 +304,6 @@ instance Monad.Monad Parser where
     return = pure
     {-# INLINE return #-}
 
-#if !(MIN_VERSION_base(4,13,0))
-    fail = Fail.fail
-    {-# INLINE fail #-}
-#endif
 
 -- |
 --
@@ -566,11 +554,7 @@ instance TH.Lift Value where
       where a' = V.toList a
     lift (Object o) = [| Object o |]
 
-#if MIN_VERSION_template_haskell(2,17,0)
     liftTyped = TH.unsafeCodeCoerce . TH.lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-    liftTyped = TH.unsafeTExpCoerce . TH.lift
-#endif
 
 -- | The empty array.
 emptyArray :: Value

@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP, MagicHash, BangPatterns #-}
 {-# LANGUAGE Trustworthy #-}
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
+#if !defined(__HADDOCK__)
 #include "MachDeps.h"
 #endif
 
@@ -232,9 +232,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Double, Float, Num((+), (-)), error, fromIntegral,
                 undefined, ($!))
-#if ! MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
 import Foreign
 import qualified Data.ByteString as B

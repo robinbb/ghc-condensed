@@ -167,10 +167,6 @@ import qualified Data.Vector.Storable.Mutable as MSV
 import qualified Data.Vector.Unboxed.Base as UV
 import qualified SDL.Raw as Raw
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-import Data.Traversable
-#endif
 
 -- | Perform a fast surface copy to a destination surface.
 --
@@ -623,10 +619,8 @@ instance UV.Unbox a => GMV.MVector UV.MVector (Rectangle a) where
   basicUnsafeNew n = MV_Rectangle <$> GMV.basicUnsafeNew n
   basicUnsafeRead (MV_Rectangle v) i = uncurry Rectangle <$> GMV.basicUnsafeRead v i
   basicUnsafeWrite (MV_Rectangle v) i (Rectangle p e) = GMV.basicUnsafeWrite v i (p, e)
-#if MIN_VERSION_vector(0,11,0)
   {-# INLINE basicInitialize #-}
   basicInitialize (MV_Rectangle v) = GMV.basicInitialize v
-#endif
 
 instance UV.Unbox a => GV.Vector UV.Vector (Rectangle a) where
   {-# INLINE basicUnsafeFreeze #-}

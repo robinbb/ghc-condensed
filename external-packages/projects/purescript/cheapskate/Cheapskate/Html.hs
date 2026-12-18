@@ -19,9 +19,6 @@ import qualified Text.Blaze.Html5.Attributes as A
 import qualified Text.Blaze.Html.Renderer.Text as BT
 import Text.Blaze.Html hiding(contents)
 import Data.Monoid
-#if !(MIN_VERSION_base(4,8,0))
-import Data.Foldable (foldMap)
-#endif
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL
 import Data.List (intersperse)

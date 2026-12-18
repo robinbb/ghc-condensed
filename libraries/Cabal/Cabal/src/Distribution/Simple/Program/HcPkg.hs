@@ -325,13 +325,7 @@ parsePackages lbs0 =
             separators = ["\n---\n", "\r\n---\r\n", "\r---\r"]
 
 lbsStripPrefix :: LBS.ByteString -> LBS.ByteString -> Maybe LBS.ByteString
-#if MIN_VERSION_bytestring(0,10,8)
 lbsStripPrefix pfx lbs = LBS.stripPrefix pfx lbs
-#else
-lbsStripPrefix pfx lbs
-    | LBS.isPrefixOf pfx lbs = Just (LBS.drop (LBS.length pfx) lbs)
-    | otherwise              = Nothing
-#endif
 
 mungePackagePaths :: FilePath -> InstalledPackageInfo -> InstalledPackageInfo
 -- Perform path/URL variable substitution as per the Cabal ${pkgroot} spec

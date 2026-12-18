@@ -24,9 +24,7 @@ module Data.Functor.Compose (
   ) where
 
 import Prelude
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 import Data.Functor.Classes
 import Control.Applicative
 import GHC.Internal.Data.Coerce (coerce)

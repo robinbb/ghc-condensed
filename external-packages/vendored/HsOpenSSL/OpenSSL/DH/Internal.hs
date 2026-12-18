@@ -23,9 +23,6 @@ import Foreign.Ptr (Ptr)
 import Foreign.ForeignPtr (ForeignPtr, withForeignPtr)
 import qualified Foreign.Concurrent as FC
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 
 data {-# CTYPE "openssl/dh.h" "DH" #-} DH_
 newtype DHP = DHP (ForeignPtr DH_)

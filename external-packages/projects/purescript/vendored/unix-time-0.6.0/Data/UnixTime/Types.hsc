@@ -21,9 +21,7 @@ import Data.Word
 #endif
 import Foreign.C.Types
 import Foreign.Storable
-#if __GLASGOW_HASKELL__ >= 704
 import Data.Binary
-#endif
 import GHC.Generics
 
 #include <sys/time.h>
@@ -100,7 +98,6 @@ instance Storable UnixTime where
             (#poke struct timeval, tv_usec) ptr msec
 #endif
 
-#if __GLASGOW_HASKELL__ >= 704
 instance Binary UnixTime where
         -- Seconds are always encoded as Int64 to be portable.
         put (UnixTime (CTime sec) msec) = do
@@ -109,7 +106,6 @@ instance Binary UnixTime where
         get = do
             sec <- get :: Get Int64
             UnixTime (CTime sec) <$> get
-#endif
 
 -- |
 -- Format of the strptime()/strftime() style.

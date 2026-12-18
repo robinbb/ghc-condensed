@@ -30,11 +30,7 @@ import System.OsString.Internal.Types
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as BSL
 import System.Posix.Types (CMode)
-#if MIN_VERSION_filepath(1, 5, 0)
 import qualified System.OsString as OSS
-#else
-import Data.Coerce
-#endif
 
 -- | Like 'openFile', but open the file in binary mode.
 -- On Windows, reading a file in text mode (which is the default)
@@ -251,13 +247,7 @@ openTempFile' loc (OsString tmp_dir) template@(OsString tmpl) binary mode cloExe
     -- below filepath in the hierarchy here.
     (OsString prefix, OsString suffix) = OSP.splitExtension template
 
-#if MIN_VERSION_filepath(1, 5, 0)
 any_ :: (OsChar -> Bool) -> OsString -> Bool
 any_ = OSS.any
 
-#else
-any_ :: (OsChar -> Bool) -> OsString -> Bool
-any_ = coerce P.any_
-
-#endif
 

@@ -32,9 +32,6 @@ import Foreign.C
 import OpenSSL.Objects
 import OpenSSL.EVP.Internal
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid
-#endif
 
 foreign import capi unsafe "openssl/evp.h EVP_get_cipherbyname"
         _get_cipherbyname :: CString -> IO (Ptr EVP_CIPHER)

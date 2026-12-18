@@ -1,7 +1,5 @@
 {-# LANGUAGE BangPatterns, CPP #-}
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-} -- Imports internal modules
-#endif
 {-# OPTIONS_GHC -Wno-deprecations #-}
 
 -- |
@@ -149,10 +147,6 @@ import System.IO (IO, print)
 import Prelude (Double, Float, Fractional, Integer, Integral,
                 Num(negate, (*), (+), (-)), fromIntegral, realToFrac, (^))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative (pure, (*>), (<*), (<$>))
-import Data.Word (Word)
-#endif
 import Control.Applicative ((<|>))
 import Data.Attoparsec.Combinator
 import Data.Attoparsec.Number (Number(..))

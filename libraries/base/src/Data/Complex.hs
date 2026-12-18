@@ -44,9 +44,7 @@ import Foreign (Storable, castPtr, peek, poke, pokeElemOff, peekElemOff, sizeOf,
                 alignment)
 import GHC.Internal.Control.Monad.Fix (MonadFix(..))
 import Control.Monad.Zip (MonadZip(..))
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 
 infix  6  :+
 

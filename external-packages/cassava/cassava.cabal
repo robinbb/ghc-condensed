@@ -111,10 +111,7 @@ Library
     -Wcompat
     -Wnoncanonical-monad-instances
 
-  if impl(ghc >= 8.8)
-  else
 
-  if impl(ghc >= 8.2)
-    ghc-options: -Wcpp-undef
+  ghc-options: -Wcpp-undef
 
 ----------------------------------------------------------------------------

@@ -4,13 +4,7 @@
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeOperators #-}
-# if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
-# endif
-# if __GLASGOW_HASKELL__ >= 706
-# endif
-# if __GLASGOW_HASKELL__ >= 708
-# endif
 #endif
 -- |
 -- Module      :  Data.Functor.Sum
@@ -38,19 +32,16 @@ import Data.Traversable (Traversable(traverse))
 #ifndef HASKELL98
 # ifdef GENERIC_DERIVING
 import Generics.Deriving.Base
-# elif __GLASGOW_HASKELL__ >= 702
+#else
 import GHC.Generics
 # endif
-# if __GLASGOW_HASKELL__ >= 708
 import Data.Data
-# endif
 #endif
 
 -- | Lifted sum of functors.
 data Sum f g a = InL (f a) | InR (g a)
 
 #ifndef HASKELL98
-# if __GLASGOW_HASKELL__ >= 702 || defined(GENERIC_DERIVING)
 -- Generic(1) instances for Sum
 instance Generic (Sum f g a) where
     type Rep (Sum f g a) =
@@ -83,12 +74,9 @@ instance Constructor MCInL where
 
 instance Constructor MCInR where
     conName _ = "InR"
-# endif
 
-# if __GLASGOW_HASKELL__ >= 708
 deriving instance (Data (f a), Data (g a), Typeable f, Typeable g, Typeable a)
                => Data (Sum (f :: * -> *) (g :: * -> *) (a :: *))
-# endif
 #endif
 
 instance (Eq1 f, Eq1 g) => Eq1 (Sum f g) where

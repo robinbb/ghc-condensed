@@ -38,10 +38,6 @@ import Data.Binary (Binary(..))
 import Data.String
 import Language.Haskell.TH.Syntax (Lift(..))
 import Instances.TH.Lift ()
-#if MIN_VERSION_base(4,11,0)
-#else
-import Data.Semigroup (Semigroup(..))
-#endif
 
 -- | Represents a BCP 47 language tag (<https://tools.ietf.org/html/bcp47>).
 data Lang = Lang{ langLanguage   :: Text

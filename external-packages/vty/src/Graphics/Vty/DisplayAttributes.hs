@@ -25,9 +25,6 @@ import Graphics.Vty.Attributes
 
 import Data.Bits ((.&.))
 import Data.ByteString (ByteString)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 import Data.Text (Text)
 import Data.Text.Encoding (encodeUtf8)
 
@@ -78,9 +75,6 @@ instance Semigroup DisplayAttrDiff where
 
 instance Monoid DisplayAttrDiff where
     mempty = DisplayAttrDiff [] NoColorChange NoColorChange NoLinkChange
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = (<>)
-#endif
 
 -- | Used in the computation of a final style attribute change.
 simplifyStyleDiffs :: [StyleStateChange] -> [StyleStateChange] -> [StyleStateChange]

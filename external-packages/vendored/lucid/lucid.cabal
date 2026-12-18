@@ -41,8 +41,6 @@ library
                    , text                   >=1.2.0.2
 
   -- compat packages
-  if !impl(ghc >= 8.0)
-    build-depends:   semigroups            >=0.16.1
 
   -- other dependencies
   build-depends:     blaze-builder         >=0.4.0.0

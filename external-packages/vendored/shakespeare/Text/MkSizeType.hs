@@ -13,9 +13,6 @@ import Control.Monad (Monad(return))
 import Data.String (String)
 import qualified Prelude (Functor(fmap), Show(show))
 
-#if !MIN_VERSION_template_haskell(2,12,0)
-import Language.Haskell.TH (conT)
-#endif
 import Language.Haskell.TH.Syntax
 import Data.Text.Lazy.Builder (fromLazyText)
 import qualified Data.Text.Lazy as TL
@@ -32,12 +29,8 @@ mkSizeType name' unit = do
 
 dataDec :: Name -> Q Dec
 dataDec name =
-#if MIN_VERSION_template_haskell(2,12,0)
   return $
     DataD [] name [] Nothing [constructor] [DerivClause Nothing (map ConT derives)]
-#else
-  DataD [] name [] Nothing [constructor] <$> mapM conT derives
-#endif
   where constructor = NormalC name [(notStrict, ConT $ mkName "Rational")]
         derives = map mkName ["Eq", "Ord"]
 
@@ -103,8 +96,4 @@ instanceD :: Cxt -> Type -> [Dec] -> Dec
 instanceD = InstanceD Nothing
 
 conP :: Name -> [Pat] -> Pat
-#if MIN_VERSION_template_haskell(2,18,0)
 conP name = ConP name []
-#else
-conP = ConP
-#endif

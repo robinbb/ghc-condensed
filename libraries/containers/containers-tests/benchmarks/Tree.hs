@@ -27,10 +27,8 @@ import qualified Control.Monad.Trans.State.Strict as State
 import Data.Coerce (coerce)
 import qualified Data.Foldable as F
 import Data.Monoid (All(..))
-#if MIN_VERSION_base(4,18,0)
 import Data.Monoid (Sum(..))
 import qualified Data.Foldable1 as Foldable1
-#endif
 import qualified Data.IntSet as IntSet
 import Test.Tasty.Bench (Benchmark, Benchmarkable, bench, bgroup, defaultMain, whnf, nf)
 import qualified Data.Tree as T
@@ -53,7 +51,6 @@ main = do
       , bgroup "maximum" $ forTs ts $ whnf maximum
       , bgroup "sum" $ forTs ts $ whnf sum
       ]
-#if MIN_VERSION_base(4,18,0)
     , bgroup "Foldable1"
       [ bgroup "fold1" $ forTs tsBool $ whnf Foldable1.fold1 . (coerce :: T.Tree Bool -> T.Tree All)
       , bgroup "foldMap1" $ forTs tsBool $ whnf (Foldable1.foldMap1 All)
@@ -66,7 +63,6 @@ main = do
       , bgroup "foldlMap1'" $ forTs ts $ whnf (Foldable1.foldlMap1' id (+))
       , bgroup "foldlMap1" $ forTs tsBool $ whnf (Foldable1.foldlMap1 id (flip (&&)))
       ]
-#endif
     , bgroup "leaves" $ forTs ts $ nf T.leaves
     , bgroup "edges" $ forTs ts $ nf T.edges
     , bench "unfoldForestM" $ whnf unfoldForestM_sum 100
@@ -85,7 +81,6 @@ main = do
         , bgroup "maximum" $ forPostOrders ts $ whnf maximum
         , bgroup "sum" $ forPostOrders ts $ whnf sum
         ]
-#if MIN_VERSION_base(4,18,0)
       , bgroup "Foldable1"
         [ bgroup "fold1" $ forPostOrders tsBool $ whnf Foldable1.fold1 . (coerce :: T.PostOrder Bool -> T.PostOrder All)
         , bgroup "foldMap1" $ forPostOrders tsBool $ whnf (Foldable1.foldMap1 All)
@@ -97,7 +92,6 @@ main = do
         , bgroup "foldlMap1'" $ forPostOrders ts $ whnf (Foldable1.foldlMap1' id (+))
         , bgroup "foldlMap1" $ forTs tsBool $ whnf (Foldable1.foldlMap1 id (flip (&&)))
         ]
-#endif
       ]
     ]
   where

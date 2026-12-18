@@ -5,10 +5,6 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
 
-#if __GLASGOW_HASKELL__ >= 811 && __GLASGOW_HASKELL__ < 901
--- For the Option instance (https://gitlab.haskell.org/ghc/ghc/issues/15028)
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 -----------------------------------------------------------------------------
 
@@ -133,14 +129,10 @@ import System.Mem.StableName (StableName)
 import qualified Type.Reflection as Reflection
 
 #ifdef MIN_VERSION_ghc_prim
-#if MIN_VERSION_ghc_prim(0,7,0)
 import GHC.Tuple (Solo (..))
 #endif
-#endif
 
-#if MIN_VERSION_base(4,17,0)
 import Data.Array.Byte (ByteArray(..), MutableByteArray(..))
-#endif
 
 -- | Hidden internal type-class
 class GNFData arity f where
@@ -537,11 +529,7 @@ instance NFData1 Fixed where liftRnf _ = rwhnf
 --
 --  @since 1.3.0.0
 --  @deprecated 1.5.2.0
-#if __GLASGOW_HASKELL__ >= 910
 instance {-# DEPRECATED "NFData is not well-defined on function types. https://github.com/haskell/deepseq/issues/16" #-} NFData (a -> b) where rnf = rwhnf
-#else
-instance NFData (a -> b) where rnf = rwhnf
-#endif
 
 -- Rational and complex numbers.
 
@@ -951,13 +939,6 @@ instance NFData m => NFData (WrappedMonoid m) where rnf = rnf1
 instance NFData1 WrappedMonoid where
   liftRnf r (WrapMonoid a) = r a
 
-#if __GLASGOW_HASKELL__ < 901
--- |@since 1.4.2.0
-instance NFData a => NFData (Option a) where rnf = rnf1
--- |@since 1.4.3.0
-instance NFData1 Option where
-  liftRnf r (Option a) = liftRnf r a
-#endif
 
 ----------------------------------------------------------------------------
 -- GHC.Stack
@@ -977,22 +958,12 @@ instance NFData CallStack where
 -- Tuples
 
 #ifdef MIN_VERSION_ghc_prim
-#if MIN_VERSION_ghc_prim(0,7,0)
 -- |@since 1.4.6.0
 instance NFData a => NFData (Solo a) where
-#if MIN_VERSION_ghc_prim(0,10,0)
   rnf (MkSolo a) = rnf a
-#else
-  rnf (Solo a) = rnf a
-#endif
 -- |@since 1.4.6.0
 instance NFData1 Solo where
-#if MIN_VERSION_ghc_prim(0,10,0)
   liftRnf r (MkSolo a) = r a
-#else
-  liftRnf r (Solo a) = r a
-#endif
-#endif
 #endif
 
 instance (NFData a, NFData b) => NFData (a, b) where rnf = rnf2
@@ -1155,7 +1126,6 @@ instance
 ----------------------------------------------------------------------------
 -- ByteArray
 
-#if MIN_VERSION_base(4,17,0)
 -- |@since 1.4.7.0
 instance NFData ByteArray where
   rnf (ByteArray _) = ()
@@ -1163,4 +1133,3 @@ instance NFData ByteArray where
 -- |@since 1.4.8.0
 instance NFData (MutableByteArray s) where
   rnf (MutableByteArray _) = ()
-#endif

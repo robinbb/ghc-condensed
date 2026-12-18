@@ -70,16 +70,10 @@ import Foreign.Ptr
 import Foreign.Storable
 import GHC.TypeLits
 import GHC.Generics (Generic, Generic1)
-#if !(MIN_VERSION_reflection(1,3,0)) && defined(MIN_VERSION_template_haskell)
-import Language.Haskell.TH
-#endif
 import Linear.Epsilon
 import Linear.Metric
 import Linear.Vector
 import Prelude as P
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 import System.Random (Random(..))
 import System.Random.Stateful (Uniform(..), UniformRange(..))
 
@@ -173,9 +167,6 @@ instance (Dim n, Semigroup a) => Semigroup (V n a) where
 
 instance (Dim n, Monoid a) => Monoid (V n a) where
   mempty = pure mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = liftA2 mappend
-#endif
 
 instance Functor (V n) where
   fmap f (V as) = V (fmap f as)
@@ -231,11 +222,6 @@ instance WithIndex.TraversableWithIndex Int (V n) where
   itraverse f (V as) = V <$> itraverse f as
   {-# INLINE itraverse #-}
 
-#if !MIN_VERSION_lens(5,0,0)
-instance Lens.FunctorWithIndex     Int (V n) where imap      = WithIndex.imap
-instance Lens.FoldableWithIndex    Int (V n) where ifoldMap  = WithIndex.ifoldMap
-instance Lens.TraversableWithIndex Int (V n) where itraverse = WithIndex.itraverse
-#endif
 
 instance Apply (V n) where
   V as <.> V bs = V (V.zipWith id as bs)
@@ -254,10 +240,6 @@ instance Bind (V n) where
   {-# INLINE (>>-) #-}
 
 instance Dim n => Monad (V n) where
-#if !(MIN_VERSION_base(4,11,0))
-  return = V . V.replicate (reflectDim (Proxy :: Proxy n))
-  {-# INLINE return #-}
-#endif
   V as >>= f = V $ V.generate (reflectDim (Proxy :: Proxy n)) $ \i ->
     toVector (f (as `V.unsafeIndex` i)) `V.unsafeIndex` i
   {-# INLINE (>>=) #-}
@@ -375,52 +357,6 @@ fromVector v
   | V.length v == reflectDim (Proxy :: Proxy n) = Just (V v)
   | otherwise                                   = Nothing
 
-#if !(MIN_VERSION_reflection(1,3,0)) && defined(MIN_VERSION_template_haskell)
-data Z  -- 0
-data D  (n :: K.Type) -- 2n
-data SD (n :: K.Type) -- 2n+1
-data PD (n :: K.Type) -- 2n-1
-
-instance Reifies Z Int where
-  reflect _ = 0
-  {-# INLINE reflect #-}
-
-retagD :: (Proxy n -> a) -> proxy (D n) -> a
-retagD f _ = f Proxy
-{-# INLINE retagD #-}
-
-retagSD :: (Proxy n -> a) -> proxy (SD n) -> a
-retagSD f _ = f Proxy
-{-# INLINE retagSD #-}
-
-retagPD :: (Proxy n -> a) -> proxy (PD n) -> a
-retagPD f _ = f Proxy
-{-# INLINE retagPD #-}
-
-instance Reifies n Int => Reifies (D n) Int where
-  reflect = (\n -> n+n) <$> retagD reflect
-  {-# INLINE reflect #-}
-
-instance Reifies n Int => Reifies (SD n) Int where
-  reflect = (\n -> n+n+1) <$> retagSD reflect
-  {-# INLINE reflect #-}
-
-instance Reifies n Int => Reifies (PD n) Int where
-  reflect = (\n -> n+n-1) <$> retagPD reflect
-  {-# INLINE reflect #-}
-
--- | This can be used to generate a template haskell splice for a type level version of a given 'int'.
---
--- This does not use GHC TypeLits, instead it generates a numeric type by hand similar to the ones used
--- in the \"Functional Pearl: Implicit Dimurations\" paper by Oleg Kiselyov and Chung-Chieh Shan.
-int :: Int -> TypeQ
-int n = case quotRem n 2 of
-  (0, 0) -> conT ''Z
-  (q,-1) -> conT ''PD `appT` int q
-  (q, 0) -> conT ''D  `appT` int q
-  (q, 1) -> conT ''SD `appT` int q
-  _     -> error "ghc is bad at math"
-#endif
 
 instance Dim n => Representable (V n) where
   type Rep (V n) = Int

@@ -19,9 +19,6 @@ import Data.Monoid (Monoid(mappend, mconcat))
 import Text.Show (Show(show))
 
 import Data.ByteString.Builder
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid
-#endif
 import Data.Word8 (_colon, _lf)
 
 -- |

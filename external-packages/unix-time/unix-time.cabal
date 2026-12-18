@@ -47,12 +47,9 @@ library
         bytestring,
         binary
 
-    if impl(ghc >=7.8)
-        cc-options: -fPIC
+    cc-options: -fPIC
 
     if os(windows)
-        if ((impl(ghc >=9.4.5) && !impl(ghc >=9.4.6)) || (impl(ghc >=9.6.1) && !impl(ghc >=9.6.3)))
-            extra-libraries: mingwex
 
     if os(windows)
         c-sources:

@@ -4,9 +4,7 @@
 {-# LANGUAGE CPP #-}
 
 {-# OPTIONS_GHC -O2 -funbox-strict-fields #-}
-#if MIN_VERSION_GLASGOW_HASKELL(9,8,0,0)
 {-# OPTIONS_GHC -fno-unoptimized-core-for-interpreter #-}
-#endif
 -- We always optimise this, otherwise performance of a non-optimised
 -- compiler is severely affected
 --

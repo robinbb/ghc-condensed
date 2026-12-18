@@ -23,11 +23,7 @@ import Control.Exception
 import Text.Printf
 import Foreign.C (CInt)
 
-#if MIN_VERSION_base(4,11,0)
 import GHC.Clock (getMonotonicTime)
-#else
-import Data.Time.Clock.POSIX (getPOSIXTime)
-#endif
 
 #ifdef VERSION_unix
 #include "HsUnixConfig.h"
@@ -128,7 +124,6 @@ timed t = do
   end   <- getTime
   return (end-start, r)
 
-#if MIN_VERSION_base(4,11,0)
 -- | Get monotonic time.
 --
 -- Warning: This is not the system time, but a monotonically increasing time
@@ -137,10 +132,3 @@ timed t = do
 -- @since 1.2.2
 getTime :: IO Time
 getTime = getMonotonicTime
-#else
--- | Get system time.
---
--- @since 1.2.2
-getTime :: IO Time
-getTime = realToFrac <$> getPOSIXTime
-#endif

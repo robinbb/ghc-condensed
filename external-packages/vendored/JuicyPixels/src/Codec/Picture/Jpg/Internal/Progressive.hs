@@ -23,9 +23,6 @@ import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
 import Data.Int (Int)
 import Prelude (Integral(div), Num((*), (+), (-)), error, fromIntegral)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( pure, (<$>) )
-#endif
 
 import Control.Monad( when, unless, forM_ )
 import Control.Monad.ST( ST )

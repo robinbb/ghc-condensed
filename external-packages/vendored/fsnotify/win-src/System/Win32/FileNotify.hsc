@@ -1,7 +1,5 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE InterruptibleFFI #-}
-#endif
 
 
 
@@ -161,11 +159,7 @@ cbReadDirectoryChanges
 -}
 
 -- The interruptible qualifier will keep threads listening for events from hanging blocking when killed
-#if __GLASGOW_HASKELL__ >= 701
 foreign import stdcall interruptible "windows.h ReadDirectoryChangesW"
-#else
-foreign import stdcall safe "windows.h ReadDirectoryChangesW"
-#endif
   c_ReadDirectoryChangesW :: Handle -> LPVOID -> DWORD -> BOOL -> DWORD -> LPDWORD -> LPOVERLAPPED -> LPOVERLAPPED_COMPLETION_ROUTINE -> IO BOOL
 
 {-

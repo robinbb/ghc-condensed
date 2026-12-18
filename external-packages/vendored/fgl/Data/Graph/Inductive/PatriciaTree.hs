@@ -1,7 +1,5 @@
 {-# LANGUAGE BangPatterns, CPP #-}
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE DeriveGeneric #-}
-#endif
 
 -- |An efficient implementation of 'Data.Graph.Inductive.Graph.Graph'
 -- using big-endian patricia tree (i.e. "Data.IntMap").
@@ -50,34 +48,20 @@ import           Data.List           (sort)
 import           Data.Maybe          (fromMaybe)
 import           Data.Tuple          (swap)
 
-#if MIN_VERSION_containers (0,4,2)
 import Control.DeepSeq (NFData(..))
-#endif
 
-#if MIN_VERSION_containers(0,5,0)
 import qualified Data.IntMap.Strict as IMS
-#else
-import qualified Data.IntMap as IMS
-#endif
 
-#if __GLASGOW_HASKELL__ >= 702
 import GHC.Generics (Generic)
-#endif
 
-#if MIN_VERSION_base (4,8,0)
 import Data.Bifunctor
-#else
-import Control.Arrow (second)
-#endif
 
 ----------------------------------------------------------------------
 -- GRAPH REPRESENTATION
 ----------------------------------------------------------------------
 
 newtype Gr a b = Gr (GraphRep a b)
-#if __GLASGOW_HASKELL__ >= 702
   deriving (Generic)
-#endif
 
 type GraphRep a b = IntMap (Context' a b)
 type Context' a b = (IntMap [b], a, IntMap [b])
@@ -145,22 +129,18 @@ instance DynGraph Gr where
               !g3 = addPred g2 v ns succs
           in Gr g3
 
-#if MIN_VERSION_containers (0,4,2)
 instance (NFData a, NFData b) => NFData (Gr a b) where
   rnf (Gr g) = rnf g
-#endif
 
 instance Functor (Gr a) where
   fmap = fastEMap
 
-#if MIN_VERSION_base (4,8,0)
 instance Bifunctor Gr where
   bimap = fastNEMap
 
   first = fastNMap
 
   second = fastEMap
-#endif
 
 matchGr :: Node -> Gr a b -> Decomp Gr a b
 matchGr node (Gr g)
@@ -304,13 +284,7 @@ addSucc g v _ xs = IMS.differenceWith go g xs
 
 foldlWithKey' :: (a -> IM.Key -> b -> a) -> a -> IntMap b -> a
 foldlWithKey' =
-#if MIN_VERSION_containers (0,4,2)
   IM.foldlWithKey'
-#else
-  IM.foldWithKey . adjustFunc
-  where
-    adjustFunc f k b a = f a k b
-#endif
 
 addPred :: forall a b . GraphRep a b -> Node -> Int -> IM.IntMap [b] -> GraphRep a b
 addPred g0 v numAdd xs

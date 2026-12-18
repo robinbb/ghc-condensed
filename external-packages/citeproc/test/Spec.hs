@@ -50,9 +50,6 @@ import Data.Text.Encoding (decodeUtf8)
 import System.FilePath
 import Data.Maybe (fromMaybe, isJust)
 import Text.Printf (printf)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-#endif
 import Data.ByteString (StrictByteString)
 
 data CiteprocTest a =

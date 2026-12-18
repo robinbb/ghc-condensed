@@ -2,9 +2,7 @@
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
 #endif
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
-#endif
 
 #ifndef NO_GENERICS
 {-# LANGUAGE DefaultSignatures #-}
@@ -52,11 +50,9 @@ module Test.QuickCheck.Function
   , functionMapWith
   , functionEitherWith
   , functionPairWith
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
   , data Fn
   , data Fn2
   , data Fn3
-#endif
   )
  where
 
@@ -106,12 +102,10 @@ import Data.Functor.Identity
 import qualified Data.Monoid as Monoid
 
 #if defined(MIN_VERSION_base)
-#if MIN_VERSION_base(4,2,0)
 import System.IO
   ( Newline(..)
   , NewlineMode(..)
   )
-#endif
 #endif
 
 #ifndef NO_FIXED
@@ -405,7 +399,6 @@ instance Function Word64 where
   function = functionIntegral
 
 #if defined(MIN_VERSION_base)
-#if MIN_VERSION_base(4,2,0)
 instance Function Newline where
   function = functionMap g h
     where
@@ -420,7 +413,6 @@ instance Function NewlineMode where
     where
       g (NewlineMode inNL outNL) = (inNL,outNL)
       h (inNL,outNL) = NewlineMode inNL outNL
-#endif
 #endif
 
 -- instances for Data.Monoid newtypes
@@ -446,10 +438,8 @@ instance Function a => Function (Monoid.First a) where
 instance Function a => Function (Monoid.Last a) where
   function = functionMap Monoid.getLast Monoid.Last
 
-#if MIN_VERSION_base(4,8,0)
 instance Function (f a) => Function (Monoid.Alt f a) where
   function = functionMap Monoid.getAlt Monoid.Alt
-#endif
 
 -- poly instances
 
@@ -571,41 +561,27 @@ data Shrunk = Shrunk | NotShrunk deriving Eq
 instance Functor (Fun a) where
   fmap f (Fun (p, d, s) g) = Fun (fmap f p, f d, s) (f . g)
 
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ >= 708
 -- | A modifier for testing functions.
 --
 -- > prop :: Fun String Integer -> Bool
 -- > prop (Fn f) = f "banana" == f "monkey"
 -- >            || f "banana" == f "elephant"
-#if __GLASGOW_HASKELL__ >= 800
 pattern Fn :: (a -> b) -> Fun a b
-#endif
 pattern Fn f <- (applyFun -> f)
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE Fn #-}
-#endif
 
 -- | A modifier for testing binary functions.
 --
 -- > prop_zipWith :: Fun (Int, Bool) Char -> [Int] -> [Bool] -> Bool
 -- > prop_zipWith (Fn2 f) xs ys = zipWith f xs ys == [ f x y | (x, y) <- zip xs ys]
-#if __GLASGOW_HASKELL__ >= 800
 pattern Fn2 :: (a -> b -> c) -> Fun (a, b) c
-#endif
 pattern Fn2 f <- (applyFun2 -> f)
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE Fn2 #-}
-#endif
 
 -- | A modifier for testing ternary functions.
-#if __GLASGOW_HASKELL__ >= 800
 pattern Fn3 :: (a -> b -> c -> d) -> Fun (a, b, c) d
-#endif
 pattern Fn3 f <- (applyFun3 -> f)
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE Fn3 #-}
-#endif
-#endif
 
 mkFun :: (a :-> b) -> b -> Fun a b
 mkFun p d = Fun (p, d, NotShrunk) (abstract p d)

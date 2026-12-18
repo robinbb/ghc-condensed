@@ -118,22 +118,14 @@ makeFunc modules expands =
                                            (expandE m e)
                                            (fmap (expandE m) me2)
    expandE m (LamE pats e)        = LamE pats (expandE m e)
-#if MIN_VERSION_template_haskell(2,16,0)
    expandE m (TupE es)            = TupE (map (fmap $ expandE m) es)
-#else
-   expandE m (TupE es)            = TupE (map (expandE m) es)
-#endif
    expandE m (CondE e1 e2 e3)     = CondE (expandE m e1)
                                           (expandE m e2)
                                           (expandE m e3)
    expandE m (LetE decs e)        = LetE (map (expandDec m) decs) (expandE m e)
    expandE m (CaseE e matches)    = CaseE (expandE m e)
                                           (map (expandMatch m) matches)
-#if MIN_VERSION_template_haskell(2,17,0)
    expandE m (DoE mmn stmts)      = DoE mmn (map (expandStmt m) stmts)
-#else
-   expandE m (DoE stmts)          = DoE (map (expandStmt m) stmts)
-#endif
    expandE m (CompE stmts)        = CompE (map (expandStmt m) stmts)
    expandE m (SigE e t)           = SigE (expandE m e) (replaceTypes m t)
    expandE m (RecConE name fexps) = RecConE name (map (expandFieldExp m) fexps)

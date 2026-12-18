@@ -1,9 +1,5 @@
 {-# LANGUAGE CApiFFI #-}
-#if __GLASGOW_HASKELL__ >= 905
 {-# LANGUAGE Trustworthy #-}
-#else
-{-# LANGUAGE Safe #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -47,9 +43,7 @@ import Foreign.C
 import System.IO.Error ( ioeSetLocation )
 import GHC.IO.Exception ( unsupportedOperation )
 #endif
-#if __GLASGOW_HASKELL__ >= 905
 import GHC.Exts ( considerAccessible )
-#endif
 
 -- -----------------------------------------------------------------------------
 -- Resource limits
@@ -141,9 +135,7 @@ unpackRLimit other
 #if defined(RLIM_SAVED_CUR)
     | ((#const RLIM_SAVED_CUR) :: CRLim) /= (#const RLIM_INFINITY)
     , other == (#const RLIM_SAVED_CUR)
-#if __GLASGOW_HASKELL__ >= 905
     , considerAccessible
-#endif
     = ResourceLimitUnknown
     -- (*) This pattern match is redundant if RLIM_SAVED_MAX and RLIM_SAVED_CUR
     -- are both defined and are equal. This redundancy is only detected by GHC

@@ -16,12 +16,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 
 import Data.ByteString (ByteString)
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid (mempty)
-#endif
-#endif
 import Network.HTTP.Types (hLocation, methodGet, status301, status307)
 import Network.Wai (Middleware, Request (..), responseBuilder)
 

@@ -231,15 +231,9 @@ forceTag :: DeriveType -> Bool
 forceTag HappstackData = True
 forceTag _             = False
 
-#if MIN_VERSION_template_haskell(2,17,0)
 tyVarName :: TyVarBndr s -> Name
 tyVarName (PlainTV n _) = n
 tyVarName (KindedTV n _ _) = n
-#else
-tyVarName :: TyVarBndr -> Name
-tyVarName (PlainTV n) = n
-tyVarName (KindedTV n _) = n
-#endif
 
 internalDeriveSafeCopy :: DeriveType -> Version a -> Name -> Name -> Q [Dec]
 internalDeriveSafeCopy deriveType versionId kindName tyName = do
@@ -260,19 +254,11 @@ internalDeriveSafeCopy' deriveType versionId kindName tyName info = do
     FamilyI _ insts -> do
       decs <- forM insts $ \inst ->
         case inst of
-#if MIN_VERSION_template_haskell(2,15,0)
           DataInstD context _ nty _kind cons _derivs ->
               worker' (return nty) context [] (zip [0..] cons)
 
           NewtypeInstD context _ nty _kind con _derivs ->
               worker' (return nty) context [] [(0, con)]
-#else
-          DataInstD context _name ty _kind cons _derivs ->
-              worker' (foldl appT (conT tyName) (map return ty)) context [] (zip [0..] cons)
-
-          NewtypeInstD context _name ty _kind con _derivs ->
-              worker' (foldl appT (conT tyName) (map return ty)) context [] [(0, con)]
-#endif
           _ -> fail $ "Can't derive SafeCopy instance for: " ++ show (tyName, inst)
       return $ concat decs
     _ -> fail $ "Can't derive SafeCopy instance for: " ++ show (tyName, info)
@@ -302,27 +288,15 @@ internalDeriveSafeCopyIndexedType' deriveType versionId kindName tyName tyIndex'
     FamilyI _ insts -> do
       decs <- forM insts $ \inst ->
         case inst of
-#if MIN_VERSION_template_haskell(2,15,0)
           DataInstD context _ nty _kind cons _derivs
             | nty == foldl AppT (ConT tyName) tyIndex ->
               worker' (return nty) context [] (zip [0..] cons)
-#else
-          DataInstD context _name ty _kind cons _derivs
-            | ty == tyIndex ->
-              worker' (foldl appT (conT tyName) (map return ty)) context [] (zip [0..] cons)
-#endif
             | otherwise ->
               return []
 
-#if MIN_VERSION_template_haskell(2,15,0)
           NewtypeInstD context _ nty _kind con _derivs
             | nty == foldl AppT (ConT tyName) tyIndex ->
               worker' (return nty) context [] [(0, con)]
-#else
-          NewtypeInstD context _name ty _kind con _derivs
-            | ty == tyIndex ->
-              worker' (foldl appT (conT tyName) (map return ty)) context [] [(0, con)]
-#endif
             | otherwise ->
               return []
           _ -> fail $ "Can't derive SafeCopy instance for: " ++ show (tyName, inst)

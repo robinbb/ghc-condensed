@@ -5,9 +5,6 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-#if !MIN_VERSION_transformers(0,6,0)
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 --------------------------------------------------------------------
 -- |
 -- Copyright   :  (C) Edward Kmett 2013-2015, (c) Google Inc. 2012
@@ -86,22 +83,11 @@ import Control.Monad.Trans.Reader (ReaderT(..), runReaderT)
 
 import GHC.Stack (HasCallStack, withFrozenCallStack)
 
-#if defined(__MHS__)
-import Prelude hiding(foldr)
-import Data.Foldable
-#else
 import Prelude
 import Language.Haskell.TH.Syntax (Q)
-#endif
 
-#if MIN_VERSION_transformers(0,5,6)
 import Control.Monad.Trans.Accum (AccumT (..), runAccumT, evalAccumT)
-#endif
 
-#if !MIN_VERSION_transformers(0,6,0)
-import Control.Monad.Trans.Error (ErrorT(..), Error, runErrorT)
-import Control.Monad.Trans.List (ListT(..), runListT)
-#endif
 
 ------------------------------------------------------------------------------
 -- $mtl
@@ -126,7 +112,6 @@ class Monad m => MonadThrow m where
   -- > throwM e >> f = throwM e
   throwM :: (HasCallStack, Exception e) => e -> m a
 
-#if MIN_VERSION_base(4,21,0)
   -- | A utility to use when rethrowing exceptions, no new backtrace will be
   -- attached when rethrowing an exception but you must supply the existing
   -- context.
@@ -136,7 +121,6 @@ class Monad m => MonadThrow m where
   -- 9.12) or later.
   rethrowM :: Exception e => ControlException.ExceptionWithContext e -> m a
   rethrowM = throwM
-#endif
 
 -- | A class for monads which allow exceptions to be caught, in particular
 -- exceptions which were thrown by 'throwM'.
@@ -157,7 +141,6 @@ class MonadThrow m => MonadCatch m where
   -- constrain which exceptions are caught. See "Control.Exception"'s
   -- 'ControlException.catch'.
   catch :: (HasCallStack, Exception e) => m a -> (e -> m a) -> m a
-#if MIN_VERSION_base(4,21,0)
   -- | A variant of 'catch' which doesn't annotate the handler with the exception
   -- which was caught. This function should be used when you are implementing
   -- your own error handling functions which may rethrow the exceptions.
@@ -170,7 +153,6 @@ class MonadThrow m => MonadCatch m where
   -- (GHC 9.12) or later.
   catchNoPropagate :: Exception e => m a -> (ControlException.ExceptionWithContext e -> m a) -> m a
   catchNoPropagate = catch
-#endif
 
 -- | A class for monads which provide for the ability to account for
 -- all possible exit points from a computation, and to mask
@@ -332,27 +314,20 @@ instance MonadThrow [] where
   throwM _ = []
 instance MonadThrow Maybe where
   throwM _ = Nothing
-#if !defined(__MHS__)
 instance MonadThrow Q where
   throwM = fail . show
-#endif
 
 instance MonadThrow IO where
   throwM = ControlException.throwIO
-#if MIN_VERSION_base(4,21,0)
   rethrowM = ControlException.rethrowIO
-#endif
 instance MonadCatch IO where
   catch = ControlException.catch
-#if MIN_VERSION_base(4,21,0)
   catchNoPropagate = ControlException.catchNoPropagate
-#endif
 instance MonadMask IO where
   mask = ControlException.mask
   uninterruptibleMask = ControlException.uninterruptibleMask
 
 
-#if MIN_VERSION_base(4,21,0)
   generalBracket acquire release use = mask $ \unmasked -> do
     resource <- acquire
 
@@ -361,22 +336,10 @@ instance MonadMask IO where
       rethrowM @IO @SomeException e
     c <- release resource (ExitCaseSuccess b)
     return (b, c)
-#else
-  generalBracket acquire release use = mask $ \unmasked -> do
-    resource <- acquire
-
-    b <- unmasked (use resource) `catch` \e -> do
-      _ <- release resource (ExitCaseException e)
-      throwM e
-    c <- release resource (ExitCaseSuccess b)
-    return (b, c)
-#endif
 
 instance MonadThrow (ST s) where
   throwM = unsafeIOToST . ControlException.throwIO
-#if MIN_VERSION_base(4,21,0)
   rethrowM = unsafeIOToST . ControlException.rethrowIO
-#endif
 
 instance MonadThrow STM where
   throwM = STM.throwSTM
@@ -710,7 +673,6 @@ instance MonadThrow m => MonadThrow (ContT r m) where
 -- I don't believe any valid of MonadCatch exists for ContT.
 -- instance MonadCatch m => MonadCatch (ContT r m) where
 
-#if MIN_VERSION_transformers(0,5,6)
 instance (Monoid w, MonadThrow m) => MonadThrow (AccumT w m) where
   throwM = lift . throwM
 
@@ -721,51 +683,7 @@ instance (MonadMask m, Monoid w) => MonadMask (AccumT w m) where
   mask f = AccumT $ \w -> mask $ \g -> flip runAccumT w $ f $ \(AccumT m) -> AccumT $ \w' -> g $ m w'
   uninterruptibleMask f = AccumT $ \w -> uninterruptibleMask $ \g -> flip runAccumT w $ f $ \(AccumT m) -> AccumT $ \w' -> g $ m w'
   generalBracket m f g = AccumT $ \w -> (\(b, (c, w')) -> ((b, c), w')) <$> generalBracket (runAccumT m w) (\(a, w') exitCase -> runAccumT (f a exitCase) (w <> w')) (\(a, w') -> evalAccumT (g a) (w <> w'))
-#endif
 
-#if !MIN_VERSION_transformers(0,6,0)
--- | Throws exceptions into the base monad.
-instance (Error e, MonadThrow m) => MonadThrow (ErrorT e m) where
-  throwM = lift . throwM
--- | Catches exceptions from the base monad.
-instance (Error e, MonadCatch m) => MonadCatch (ErrorT e m) where
-  catch (ErrorT m) f = ErrorT $ catch m (runErrorT . f)
-instance (Error e, MonadMask m) => MonadMask (ErrorT e m) where
-  mask f = ErrorT $ mask $ \u -> runErrorT $ f (q u)
-    where
-      q :: (m (Either e a) -> m (Either e a))
-        -> ErrorT e m a -> ErrorT e m a
-      q u (ErrorT b) = ErrorT (u b)
-  uninterruptibleMask f = ErrorT $ uninterruptibleMask $ \u -> runErrorT $ f (q u)
-    where
-      q :: (m (Either e a) -> m (Either e a))
-        -> ErrorT e m a -> ErrorT e m a
-      q u (ErrorT b) = ErrorT (u b)
-
-  generalBracket acquire release use = ErrorT $ do
-    (eb, ec) <- generalBracket
-      (runErrorT acquire)
-      (\eresource exitCase -> case eresource of
-        Left e -> return (Left e) -- nothing to release, acquire didn't succeed
-        Right resource -> case exitCase of
-          ExitCaseSuccess (Right b) -> runErrorT (release resource (ExitCaseSuccess b))
-          ExitCaseException e       -> runErrorT (release resource (ExitCaseException e))
-          _                         -> runErrorT (release resource ExitCaseAbort))
-      (either (return . Left) (runErrorT . use))
-    return $ do
-      -- The order in which we perform those two 'Either' effects determines
-      -- which error will win if they are both 'Left's. We want the error from
-      -- 'release' to win.
-      c <- ec
-      b <- eb
-      return (b, c)
-
--- Transformers which are only instances of MonadThrow and MonadCatch, not MonadMask
-instance MonadThrow m => MonadThrow (ListT m) where
-  throwM = lift . throwM
-instance MonadCatch m => MonadCatch (ListT m) where
-  catch (ListT m) f = ListT $ catch m (runListT . f)
-#endif
 
 ------------------------------------------------------------------------------
 -- $utilities

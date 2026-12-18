@@ -171,7 +171,7 @@ import System.IO (IO)
 import Prelude (Double, Float, Integral(div, mod), Num((*), (+), (-)),
                 fromIntegral, type (~), ($!))
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
+#if !defined(__HADDOCK__)
 #include "MachDeps.h"
 #endif
 

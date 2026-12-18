@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP         #-}
-#if __GLASGOW_HASKELL__ >=704
 {-# LANGUAGE Safe        #-}
-#elif __GLASGOW_HASKELL__ >=702
-{-# LANGUAGE Trustworthy #-}
-#endif
 -- | Using 'RE' to generate example 'String's.
 module RERE.Gen (generate) where
 
@@ -31,9 +27,6 @@ import RERE.CharSet
 import RERE.Type
 import RERE.Var
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 
 -- $setup
 -- >>> import Test.QuickCheck.Random (mkQCGen)

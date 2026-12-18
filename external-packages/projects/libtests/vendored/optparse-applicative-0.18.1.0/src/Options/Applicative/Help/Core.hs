@@ -25,12 +25,6 @@ import Data.Function (on)
 import Data.List (sort, intersperse, groupBy)
 import Data.Foldable (any)
 import Data.Maybe (catMaybes, fromMaybe)
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid (mempty)
-#endif
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
 import Prelude hiding (any)
 
 import Options.Applicative.Common

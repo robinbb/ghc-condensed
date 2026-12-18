@@ -215,9 +215,7 @@ import Prelude (Num, error)
 import Control.Monad.Trans.State.Strict (State, modify, runState)
 import qualified Control.Monad.Trans.State.Strict as State
 import qualified Data.Foldable as F
-#if __GLASGOW_HASKELL__ >= 710
 import           Data.Function ((&))
-#endif
 
 import Data.Ini.Config.Raw
 import Data.Sequence (Seq, ViewL (..), ViewR (..), (<|))
@@ -261,15 +259,6 @@ rmv n = Seq.filter (\f -> fieldName f /= n)
 
 -- The & operator is really useful here, but it didn't show up in
 -- earlier versions, so it gets redefined here.
-#if __GLASGOW_HASKELL__ < 710
-{- | '&' is a reverse application operator. This provides notational
-     convenience. Its precedence is one higher than that of the
-     forward application operator '$', which allows '&' to be nested
-     in '$'. -}
-(&) :: a -> (a -> b) -> b
-a & f = f a
-infixl 1 &
-#endif
 
 -- * The 'Ini' type
 

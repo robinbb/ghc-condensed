@@ -62,9 +62,6 @@ library
   else
     build-depends:
         unix
-  if impl(ghc <= 7.10)
-    build-depends:
-        nats
   if os(darwin)
     other-modules:
         UnliftIO.IO.File.Posix

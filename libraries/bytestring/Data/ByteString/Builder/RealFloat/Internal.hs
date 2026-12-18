@@ -107,9 +107,6 @@ import qualified Foreign.Storable as S (poke)
 #include <ghcautoconf.h>
 #include "MachDeps.h"
 
-#if WORD_SIZE_IN_BITS < 64 && !MIN_VERSION_ghc_prim(0,8,0)
-import GHC.IntWord64
-#endif
 
 import Data.ByteString.Builder.Prim.Internal.Floating
   (castFloatToWord32, castDoubleToWord64)
@@ -460,13 +457,9 @@ timesWord2 a b =
   let ra = raw a
       rb = raw b
 #if WORD_SIZE_IN_BITS >= 64
-#if __GLASGOW_HASKELL__ < 903
-      !(# hi, lo #) = ra `timesWord2#` rb
-#else
       !(# hi_, lo_ #) = word64ToWord# ra `timesWord2#` word64ToWord# rb
       hi = wordToWord64# hi_
       lo = wordToWord64# lo_
-#endif
 #else
       !(# x_h, x_l #) = unpackWord64 ra
       !(# y_h, y_l #) = unpackWord64 rb
@@ -506,21 +499,13 @@ timesWord2 a b =
 
 -- | #ifdef for 64-bit word that seems to work on both 32- and 64-bit platforms
 type WORD64 =
-#if WORD_SIZE_IN_BITS < 64 || __GLASGOW_HASKELL__ >= 903
   Word64#
-#else
-  Word#
-#endif
 
 -- | Returns the number of times @w@ is divisible by @5@
 pow5_factor :: WORD64 -> Int# -> Int#
 pow5_factor w count =
   let !(W64# q, W64# r) = dquotRem5 (W64# w)
-#if WORD_SIZE_IN_BITS >= 64 && __GLASGOW_HASKELL__ < 903
-   in case r `eqWord#` 0## of
-#else
    in case r `eqWord64#` wordToWord64# 0## of
-#endif
         0# -> count
         _  -> pow5_factor q (count +# 1#)
 
@@ -548,16 +533,8 @@ class (FiniteBits a, Integral a) => Mantissa a where
   quotRem10000 :: a -> (a, a)
 
 instance Mantissa Word32 where
-#if __GLASGOW_HASKELL__ >= 902
   unsafeRaw (W32# w) = word32ToWord# w
-#else
-  unsafeRaw (W32# w) = w
-#endif
-#if WORD_SIZE_IN_BITS >= 64 && __GLASGOW_HASKELL__ < 903
-  raw = unsafeRaw
-#else
   raw w = wordToWord64# (unsafeRaw w)
-#endif
 
   decimalLength = decimalLength9
   boolToWord = boolToWord32
@@ -578,11 +555,7 @@ instance Mantissa Word32 where
   quotRem10000 = fquotRem10000
 
 instance Mantissa Word64 where
-#if WORD_SIZE_IN_BITS >= 64 && __GLASGOW_HASKELL__ < 903
-  unsafeRaw (W64# w) = w
-#else
   unsafeRaw (W64# w) = word64ToWord# w
-#endif
   raw (W64# w) = w
 
   decimalLength = decimalLength17
@@ -776,31 +749,19 @@ foreign import ccall "&hs_bytestring_digit_pairs_table"
 -- | Unsafe index a static array for the 16-bit word at the index
 unsafeAt :: Ptr Word16 -> Int# -> Word#
 unsafeAt (Ptr a) i =
-#if __GLASGOW_HASKELL__ >= 902
     word16ToWord# (indexWord16OffAddr# a i)
-#else
-    indexWord16OffAddr# a i
-#endif
 
 -- | Write a 16-bit word into the given address
 copyWord16 :: Word# -> Addr# -> State# RealWorld -> State# RealWorld
 copyWord16 w a s = let
-#if __GLASGOW_HASKELL__ >= 902
   w16 = wordToWord16# w
-#else
-  w16 = w
-#endif
   in  case unIO (unalignedWriteU16 (W16# w16) (Ptr a)) s of
   (# s', _ #) -> s'
 
 -- | Write an 8-bit word into the given address
 poke :: Addr# -> Word# -> State# d -> State# d
 poke a w s =
-#if __GLASGOW_HASKELL__ >= 902
     writeWord8OffAddr# a 0# (wordToWord8# w) s
-#else
-    writeWord8OffAddr# a 0# w s
-#endif
 
 -- | Write the mantissa into the given address. This function attempts to
 -- optimize this by writing pairs of digits simultaneously when the mantissa is

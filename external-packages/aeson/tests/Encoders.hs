@@ -273,25 +273,6 @@ gFooParseJSONRejectUnknownFieldsTagged = genericParseJSON optsRejectUnknownField
 -- Option fields
 --------------------------------------------------------------------------------
 
-#if !MIN_VERSION_base(4,16,0)
-thOptionFieldToJSON :: OptionField -> Value
-thOptionFieldToJSON = $(mkToJSON optsOptionField 'OptionField)
-
-thOptionFieldToEncoding :: OptionField -> Encoding
-thOptionFieldToEncoding = $(mkToEncoding optsOptionField 'OptionField)
-
-thOptionFieldParseJSON :: Value -> Parser OptionField
-thOptionFieldParseJSON = $(mkParseJSON optsOptionField 'OptionField)
-
-gOptionFieldToJSON :: OptionField -> Value
-gOptionFieldToJSON = genericToJSON optsOptionField
-
-gOptionFieldToEncoding :: OptionField -> Encoding
-gOptionFieldToEncoding = genericToEncoding optsOptionField
-
-gOptionFieldParseJSON :: Value -> Parser OptionField
-gOptionFieldParseJSON = genericParseJSON optsOptionField
-#endif
 
 thMaybeFieldToJSON :: MaybeField -> Value
 thMaybeFieldToJSON = $(mkToJSON optsOptionField 'MaybeField)

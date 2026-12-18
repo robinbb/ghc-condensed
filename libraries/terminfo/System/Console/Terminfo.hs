@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ >= 703
 {-# LANGUAGE Safe #-}
-#endif
 {- |
 Maintainer  : judah.jacobson@gmail.com
 Stability   : experimental

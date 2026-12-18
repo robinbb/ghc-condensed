@@ -39,10 +39,8 @@ import Data.Maybe (Maybe(..), maybe)
 import System.IO.Unsafe (unsafePerformIO)
 import Text.Show (Show)
 
-#if MIN_VERSION_mtl(2,3,0)
 import qualified Control.Monad.Writer.CPS as CpsW
 import Data.Monoid
-#endif
 
 -- | A backtracking, logic programming monad.
 --
@@ -397,7 +395,6 @@ instance MonadLogic m => MonadLogic (ReaderT e m) where
                                      Nothing -> pure Nothing
                                      Just (a, m) -> pure (Just (a, lift m))
 
-#if MIN_VERSION_mtl(2,3,0)
 -- | @since 0.8.1.0
 instance (Monoid w, MonadLogic m, MonadPlus m) => MonadLogic (CpsW.WriterT w m) where
     msplit wm = CpsW.writerT $ do
@@ -405,7 +402,6 @@ instance (Monoid w, MonadLogic m, MonadPlus m) => MonadLogic (CpsW.WriterT w m) 
       case r of
         Nothing -> pure (Nothing, mempty)
         Just ((a, w), m) -> pure (Just (a, CpsW.writerT m), w)
-#endif
 
 -- | See note on splitting above.
 instance (MonadLogic m, MonadPlus m) => MonadLogic (StrictST.StateT s m) where

@@ -52,9 +52,8 @@ library
     -Wno-missing-import-lists
     -Wno-missing-local-signatures
     -Wno-unsafe
-  if impl(ghc >= 8.10)
-    ghc-options:
-      -Wno-missing-safe-haskell-mode
-      -Wno-prepositive-qualified-module
+  ghc-options:
+    -Wno-missing-safe-haskell-mode
+    -Wno-prepositive-qualified-module
   hs-source-dirs:
     src

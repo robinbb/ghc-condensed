@@ -44,9 +44,7 @@ import System.IO (IO, putStrLn)
 import Control.Applicative ((<|>))
 import Control.Concurrent (threadDelay)
 import Control.Concurrent.Async (withAsync)
-#if MIN_VERSION_base(4,20,0)
 import Control.Exception.Backtrace (setBacktraceMechanismState, BacktraceMechanism(..))
-#endif
 import Control.Monad (forM_, void, when)
 import Data.Bifunctor (first)
 import Data.Function ((&))
@@ -95,7 +93,6 @@ hledgerUiMain :: IO ()
 hledgerUiMain = handleExit $ withGhcDebug' $ withProgName "hledger-ui.log" $ do  -- force Hledger.Utils.Debug.* to log to hledger-ui.log
   when (ghcDebugMode == GDPauseAtStart) $ ghcDebugPause'
 
-#if MIN_VERSION_base(4,20,0)
   -- Control ghc 9.10+'s stack traces.
   -- CostCentreBacktrace   - collect cost-centre stack backtraces (only available when built with profiling)
   -- HasCallStackBacktrace - collect HasCallStack backtraces
@@ -105,7 +102,6 @@ hledgerUiMain = handleExit $ withGhcDebug' $ withProgName "hledger-ui.log" $ do 
   setBacktraceMechanismState HasCallStackBacktrace True
 #else
   setBacktraceMechanismState HasCallStackBacktrace False
-#endif
 #endif
 
   dbg1MsgIO "\n\n\n\n==== hledger-ui start"

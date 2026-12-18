@@ -18,12 +18,10 @@ module Control.Parallel (
           par, pseq
     ) where
 
-#ifdef __GLASGOW_HASKELL__
 
 import qualified GHC.Conc       ( par, pseq )
 
 infixr 0 `par`, `pseq`
-#endif
 
 -- Maybe parIO and the like could be added here later.
 
@@ -44,12 +42,7 @@ infixr 0 `par`, `pseq`
 -- now).  On other implementations, @par a b = b@.
 --
 par :: a -> b -> b
-#ifdef __GLASGOW_HASKELL__
 par = GHC.Conc.par
-#else
--- For now, Hugs does not support par properly.
-par a b = b
-#endif
 
 -- | Semantically identical to 'seq', but with a subtle operational
 -- difference: 'seq' is strict in both its arguments, so the compiler
@@ -66,8 +59,4 @@ par a b = b
 -- ensures that the user can retain control of the evaluation order.
 --
 pseq :: a -> b -> b
-#ifdef __GLASGOW_HASKELL__
 pseq = GHC.Conc.pseq
-#else
-pseq = seq
-#endif

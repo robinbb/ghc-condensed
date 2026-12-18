@@ -235,11 +235,7 @@ splitBy p = loop where
     in if null rest then [chunk] else cont
 
 textSplitBy :: (Char -> Bool) -> T.Text -> [T.Text]
-#if MIN_VERSION_text(0,11,0)
 textSplitBy = T.split
-#else
-textSplitBy = T.splitBy
-#endif
 
 parseFilename :: Chunk -> (Maybe Basename, [Extension])
 parseFilename filename = parsed where

@@ -1,10 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -66,40 +64,24 @@ import Data.Sequence (Seq, empty, singleton, (<|), (|>), fromList,
             ViewL(..), ViewR(..), viewl, viewr)
 import Control.DeepSeq (NFData(rnf),NFData1(liftRnf))
 
-#ifdef __GLASGOW_HASKELL__
 import Data.Data (Data)
 import GHC.Generics (Generic, Generic1)
 import qualified GHC.Exts
-#  if __GLASGOW_HASKELL__ >= 914
 import Language.Haskell.TH.Lift (Lift)
-#  else
-import Language.Haskell.TH.Syntax (Lift)
--- See Note [ Template Haskell Dependencies ]
-import Language.Haskell.TH ()
-#  endif
-#endif
 
 import Control.Monad.Zip (MonadZip (..))
 
-#ifdef __GLASGOW_HASKELL__
 import Data.Coerce (coerce)
-#endif
 import Data.Functor.Classes
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
 
-#if MIN_VERSION_base(4,18,0)
 import qualified Data.Foldable1 as Foldable1
-#endif
 
 -- | Non-empty, possibly infinite, multi-way trees; also known as /rose trees/.
 data Tree a = Node {
         rootLabel :: a,         -- ^ label value
         subForest :: [Tree a]   -- ^ zero or more child trees
     }
-#ifdef __GLASGOW_HASKELL__
   deriving ( Eq
            , Ord -- ^ @since 0.6.5
            , Read
@@ -109,9 +91,6 @@ data Tree a = Node {
            , Generic1 -- ^ @since 0.5.8
            , Lift -- ^ @since 0.6.6
            )
-#else
-  deriving (Eq, Ord, Read, Show)
-#endif
 
 -- | This type synonym exists primarily for historical
 -- reasons.
@@ -159,12 +138,10 @@ instance Functor Tree where
 fmapTree :: (a -> b) -> Tree a -> Tree b
 fmapTree f (Node x ts) = Node (f x) (map (fmapTree f) ts)
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] fmapTree #-}
 {-# RULES
 "fmapTree/coerce" fmapTree coerce = coerce
  #-}
-#endif
 
 instance Applicative Tree where
     pure x = Node x []
@@ -249,7 +226,6 @@ foldrTreeList f = go
     go z (t:ts) = f t (go z ts)
 {-# INLINE foldrTreeList #-}
 
-#if MIN_VERSION_base(4,18,0)
 -- | Folds in pre-order.
 --
 -- @since 0.6.7
@@ -285,7 +261,6 @@ instance Foldable1.Foldable1 Tree where
   foldlMap1' = foldlMap1'
 
   foldlMap1 = foldlMap1
-#endif
 
 foldrMap1 :: (a -> b) -> (a -> b -> b) -> Tree a -> b
 foldrMap1 f g = go
@@ -579,18 +554,11 @@ unfoldForestQ f aQ = case viewl aQ of
 --
 -- @since 0.8
 leaves :: Tree a -> [a]
-#ifdef __GLASGOW_HASKELL__
 leaves t = GHC.Exts.build $ \cons nil ->
   let go (Node x []) z = cons x z
       go (Node _ ts) z = foldrTreeList go z ts
   in go t nil
 {-# INLINE leaves #-} -- Inline for list fusion
-#else
-leaves t =
-  let go (Node x []) z = x:z
-      go (Node _ ts) z = foldr go z ts
-  in go t []
-#endif
 
 -- | \(O(n)\). The edges of the tree as parent-child pairs in pre-order.
 --
@@ -616,17 +584,11 @@ leaves t =
 --
 -- @since 0.8
 edges :: Tree a -> [(a, a)]
-#ifdef __GLASGOW_HASKELL__
 edges (Node x0 ts0) = GHC.Exts.build $ \cons nil ->
   let go _ [] z = z
       go p (Node x ts : ts') z = cons (p, x) (go x ts (go p ts' z))
   in go x0 ts0 nil
 {-# INLINE edges #-} -- Inline for list fusion
-#else
-edges (Node x0 ts0) =
-  let go p = foldr (\(Node x ts) z -> (p, x) : go x z ts)
-  in go x0 [] ts0
-#endif
 
 -- | \(O(n)\). Labels on the paths from each node to the root.
 --
@@ -725,24 +687,15 @@ toNonEmptyBQ (BQ x0 _ f r) = case r of
 --
 -- @since 0.8
 newtype PostOrder a = PostOrder { unPostOrder :: Tree a }
-#ifdef __GLASGOW_HASKELL__
   deriving (Eq, Ord, Read, Show, Data, Generic, Generic1, Lift)
-#else
-  deriving (Eq, Ord, Read, Show)
-#endif
 
 instance Functor PostOrder where
-#ifdef __GLASGOW_HASKELL__
   fmap = (coerce :: ((a -> b) -> Tree a -> Tree b)
                  -> (a -> b) -> PostOrder a -> PostOrder b)
          fmapTree
   (<$) = (coerce :: (b -> Tree a -> Tree b)
                  -> b -> PostOrder a -> PostOrder b)
          (<$)
-#else
-  fmap f = PostOrder . fmapTree f . unPostOrder
-  (<$) x = PostOrder . (x <$) . unPostOrder
-#endif
 
 -- See Note [Implemented Foldable Tree functions]
 instance Foldable PostOrder where
@@ -808,7 +761,6 @@ instance Traversable PostOrder where
       go (Node x ts) = liftA2 (flip Node) (traverse go ts) (f x)
   {-# INLINE traverse #-}
 
-#if MIN_VERSION_base(4,18,0)
 -- See Note [Implemented Foldable1 Tree functions]
 instance Foldable1.Foldable1 PostOrder where
   foldMap1 f = \(PostOrder t) -> go t  -- Use a lambda to inline with one argument
@@ -846,7 +798,6 @@ instance Foldable1.Foldable1 PostOrder where
     \(PostOrder (Node x ts)) ->
       foldr (\t !z -> Foldable.foldr' g z (PostOrder t)) (f x) ts
   {-# INLINE foldrMap1' #-}
-#endif
 
 foldrMap1PostOrder :: (a -> b) -> (a -> b -> b) -> PostOrder a -> b
 foldrMap1PostOrder f g = \(PostOrder (Node x ts)) ->

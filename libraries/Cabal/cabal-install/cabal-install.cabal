@@ -278,9 +278,8 @@ library
         , lukko >= 0.1 && <0.2
 
     -- pull in process version with fixed waitForProcess error
-    if impl(ghc >=8.2)
-      build-depends:
-        , process >= 1.6.15.0
+    build-depends:
+      , process >= 1.6.15.0
 
     if flag(git-rev)
       build-depends: githash ^>= 0.1.7.0

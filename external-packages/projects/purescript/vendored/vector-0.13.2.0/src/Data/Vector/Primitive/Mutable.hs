@@ -77,9 +77,7 @@ import           Control.Monad.Primitive
 import           Control.Monad ( liftM )
 
 import Control.DeepSeq ( NFData(rnf)
-#if MIN_VERSION_deepseq(1,4,3)
                        , NFData1(liftRnf)
-#endif
                        )
 
 import Prelude
@@ -117,10 +115,8 @@ type STVector s = MVector s
 instance NFData (MVector s a) where
   rnf (MVector _ _ _) = ()
 
-#if MIN_VERSION_deepseq(1,4,3)
 instance NFData1 (MVector s) where
   liftRnf _ (MVector _ _ _) = ()
-#endif
 
 instance Prim a => G.MVector MVector a where
   basicLength (MVector _ n _) = n

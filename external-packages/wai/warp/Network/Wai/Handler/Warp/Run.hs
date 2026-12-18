@@ -55,9 +55,7 @@ import Network.Socket (
     setSocketOption,
     withSocketsDo,
  )
-#if MIN_VERSION_network(3,1,1)
 import Network.Socket (gracefulClose, unsafeGracefulClose)
-#endif
 import Network.Socket.BufferPool
 import qualified Network.Socket.ByteString as Sock
 import Network.Wai
@@ -99,7 +97,6 @@ socketConnection set s = do
             { connSendMany = Sock.sendMany s
             , connSendAll = sendall
             , connSendFile = sendfile writeBufferRef
-#if MIN_VERSION_network(3,1,1)
             , connClose = do
                 h2 <- readIORef isH2
                 let tm =
@@ -112,9 +109,6 @@ socketConnection set s = do
                 if tm <= 0
                     then closer s
                     else gracefulCloser s tm `E.catch` throughAsync (return ())
-#else
-            , connClose = close s
-#endif
             , connRecv = receive' bufferPool ss appsInProgress
             , connRecvBuf = \_ _ -> return True -- obsoleted
             , connWriteBuffer = writeBufferRef
@@ -640,11 +634,7 @@ setSocketCloseOnExec :: Socket -> IO ()
 setSocketCloseOnExec _ = return ()
 #else
 setSocketCloseOnExec socket = do
-#if MIN_VERSION_network(3,0,0)
     fd <- fdSocket socket
-#else
-    let fd = fdSocket socket
-#endif
     F.setFileCloseOnExec $ fromIntegral fd
 #endif
 

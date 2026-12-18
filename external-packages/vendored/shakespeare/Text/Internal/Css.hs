@@ -312,9 +312,7 @@ vtToExp (d, vt) = do
     d' <- lift d
     c' <- c vt
     return $ TupE
-#if MIN_VERSION_template_haskell(2,16,0)
       $ map Just
-#endif
       [d', c' `AppE` derefToExp [] d]
   where
     c :: VarType -> Q Exp
@@ -561,25 +559,13 @@ instance Lift (Attr a) where
   lift = \case
     AttrResolved k v -> [|AttrResolved $(liftBuilder k) $(liftBuilder v)|]
     AttrUnresolved k v -> [|AttrUnresolved k v|]
-#if MIN_VERSION_template_haskell(2,17,0)
   liftTyped = unsafeCodeCoerce . lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = unsafeTExpCoerce . lift
-#endif
 
-#if MIN_VERSION_template_haskell(2,17,0)
 liftBuilder :: Quote m => Builder -> m Exp
-#else
-liftBuilder :: Builder -> Q Exp
-#endif
 liftBuilder b = [|fromText $ pack $(lift $ TL.unpack $ toLazyText b)|]
 
 instance Lift (Block a) where
   lift = \case
     BlockResolved a b -> [|BlockResolved $(liftBuilder a) b|]
     BlockUnresolved a b c -> [|BlockUnresolved a b c|]
-#if MIN_VERSION_template_haskell(2,17,0)
   liftTyped = unsafeCodeCoerce . lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = unsafeTExpCoerce . lift
-#endif

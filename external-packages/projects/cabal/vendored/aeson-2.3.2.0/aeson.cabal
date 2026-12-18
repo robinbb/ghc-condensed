@@ -106,11 +106,7 @@ library
   build-depends:
     , time-compat  >=1.9.6 && <1.10
 
-  if !impl(ghc >=9.4)
-    build-depends: generically >=0.1 && <0.2
 
-  if !impl(ghc >=9.0)
-    build-depends: integer-gmp
 
   -- Other dependencies
   build-depends:

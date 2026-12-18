@@ -28,12 +28,7 @@ module Crypto.Internal.CompatPrim (
 import Data.Memory.Endian (getSystemEndianness, Endianness(..))
 #endif
 
-#if __GLASGOW_HASKELL__ >= 902
 import GHC.Exts
-#else
-import GHC.Exts hiding (Word32#)
-type Word32# = Word#
-#endif
 
 -- | Byteswap Word# to or from Big Endian
 --
@@ -62,11 +57,7 @@ le32Prim w = if getSystemEndianness == LittleEndian then w else byteswap32Prim w
 -- | Simple compatibility for byteswap the lower 32 bits of a Word#
 -- at the primitive level
 byteswap32Prim :: Word32# -> Word32#
-#if __GLASGOW_HASKELL__ >= 902
 byteswap32Prim w = wordToWord32# (byteSwap32# (word32ToWord# w))
-#else
-byteswap32Prim w = byteSwap32# w
-#endif
 
 -- | Combine 4 word8 [a,b,c,d] to a word32 representing [a,b,c,d]
 convert4To32
@@ -105,10 +96,5 @@ convert4To32 a b c d = or# (or# c1 c2) (or# c3 c4)
 -- | Simple wrapper to handle pre 7.8 and future, where
 -- most comparaison functions don't returns a boolean
 -- anymore.
-#if __GLASGOW_HASKELL__ >= 708
 booleanPrim :: Int# -> Bool
 booleanPrim v = tagToEnum# v
-#else
-booleanPrim :: Bool -> Bool
-booleanPrim b = b
-#endif

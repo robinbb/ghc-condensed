@@ -47,9 +47,6 @@ import Data.Void
 import GHC.Generics
 
 #if defined(MIN_VERSION_contravariant)
-# if !(MIN_VERSION_transformers(0,6,0))
-import Control.Monad.Trans.List
-# endif
 import Control.Monad.Trans.Maybe
 import Data.Functor.Contravariant.Divise
 import Data.Functor.Contravariant.Divisible
@@ -197,14 +194,6 @@ instance Conclude m => Conclude (Strict.RWST r w s m) where
   conclude f = Strict.RWST $ \_ _ -> contramap (\(a, _, _) -> a) (conclude f)
 
 #if defined(MIN_VERSION_contravariant)
-# if !(MIN_VERSION_transformers(0,6,0))
--- | This instance is only available if the @+contravariant@ @cabal@ flag is
--- enabled.
---
--- @since 5.3.6
-instance (Divisible m, Divise m) => Conclude (ListT m) where
-  conclude _ = ListT conquer
-# endif
 
 -- | This instance is only available if the @+contravariant@ @cabal@ flag is
 -- enabled.

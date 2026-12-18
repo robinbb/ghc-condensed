@@ -69,8 +69,6 @@ test-suite stm
   -- so we must use the .cabal file to detect if we're compiling with GHC 7.6.1
   -- in particular. See the comments in Stm065 for more information about why we
   -- must single out this version of GHC.
-  if impl(ghc==7.6.1)
-    cpp-options: "-DGHC_7_6_1"
 
   ghc-options: -Wall
   ghc-options: -threaded

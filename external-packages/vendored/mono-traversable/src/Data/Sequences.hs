@@ -28,11 +28,7 @@ import qualified Data.Sequence as Seq
 import qualified Data.Vector as V
 import qualified Data.Vector.Unboxed as U
 import qualified Data.Vector.Storable as VS
-#if MIN_VERSION_vector(0,13,2)
 import qualified Data.Vector.Strict as VSC
-#else
-{-# DependencyDeprecation "Support for vector < 0.13.2 will be removed when GHC 9.12 reaches Stackage nightly. Please upgrade to vector >= 0.13.2." #-}
-#endif
 import Data.String (IsString)
 import qualified Data.List.NonEmpty as NE
 import qualified Data.ByteString.Unsafe as SU
@@ -1099,7 +1095,6 @@ instance IsSequence (V.Vector a) where
     {-# INLINE indexEx #-}
     {-# INLINE unsafeIndex #-}
 
-#if MIN_VERSION_vector(0,13,2)
 -- | @since 1.0.21.0
 instance SemiSequence (VSC.Vector a) where
     type Index (VSC.Vector a) = Int
@@ -1175,7 +1170,6 @@ instance IsSequence (VSC.Vector a) where
     {-# INLINE index #-}
     {-# INLINE indexEx #-}
     {-# INLINE unsafeIndex #-}
-#endif
 
 instance U.Unbox a => SemiSequence (U.Vector a) where
     type Index (U.Vector a) = Int

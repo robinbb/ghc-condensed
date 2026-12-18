@@ -69,9 +69,6 @@ import Data.Proxy
 import Data.Bits
 import Data.Word
 
-#ifdef __HUGS__
-#define unsafeDupablePerformIO unsafePerformIO
-#endif
 
 class B s where
   reflectByte :: proxy s -> IntPtr

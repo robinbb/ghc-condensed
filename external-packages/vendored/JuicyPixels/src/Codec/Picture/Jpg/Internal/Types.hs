@@ -62,9 +62,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show(show))
 import Prelude (Integral(mod), Num((*), (+), (-)), fromIntegral, ($!))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( pure, (<*>), (<$>) )
-#endif
 
 import Control.DeepSeq( NFData(..) )
 import Control.Monad( when, replicateM, forM, forM_, unless )
@@ -74,9 +71,6 @@ import Data.List( partition )
 import Data.Maybe( maybeToList )
 import GHC.Generics( Generic )
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid( (<>) )
-#endif
 
 import Foreign.Storable ( Storable )
 import Data.Vector.Unboxed( (!) )

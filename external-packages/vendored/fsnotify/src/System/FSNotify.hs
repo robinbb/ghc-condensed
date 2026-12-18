@@ -81,9 +81,6 @@ import System.FilePath
 
 import System.FSNotify.Listener (ListenFn, StopListening)
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid
-#endif
 
 #if defined(linux_HOST_OS) || defined(freebsd_HOST_OS)
 import System.FSNotify.Linux

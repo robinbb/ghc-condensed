@@ -6,13 +6,9 @@
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-#if __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE EmptyCase #-}
-#endif
 
-#if __GLASGOW_HASKELL__ >= 806
 {-# LANGUAGE QuantifiedConstraints #-}
-#endif
 
 {-|
 Module:      Data.Functor.Classes.Generic
@@ -117,20 +113,10 @@ import GHC.Read (list)
 import Text.Show (showListWith)
 #endif
 
-#if MIN_VERSION_base(4,7,0)
 import GHC.Read (expectP)
-#else
-import GHC.Read (lexP)
-import Unsafe.Coerce (unsafeCoerce)
-#endif
 
-#if MIN_VERSION_base(4,7,0) || defined(GENERIC_DERIVING)
 import GHC.Exts
-#endif
 
-#if !(MIN_VERSION_base(4,8,0))
-import Data.Monoid
-#endif
 
 -------------------------------------------------------------------------------
 -- * Options
@@ -148,11 +134,7 @@ newtype Options = Options
 defaultOptions :: Options
 defaultOptions = Options
   {
-#if __GLASGOW_HASKELL__ >= 800
   ghc8ShowBehavior = True
-#else
-  ghc8ShowBehavior = False
-#endif
   }
 
 -- | Options that match the behavior of the most recent GHC release.
@@ -214,7 +196,6 @@ instance (Eq1 f, GEq (g p)) => GEq ((f :.: g) p) where
   geq (Comp1 m) (Comp1 n) = liftEq geq m n
 #endif
 
-#if MIN_VERSION_base(4,9,0) || defined(GENERIC_DERIVING)
 -- Unboxed types
 instance GEq (UAddr p) where
   geq = eqUAddr
@@ -233,7 +214,6 @@ instance GEq (UInt p) where
 
 instance GEq (UWord p) where
   geq = eqUWord
-#endif
 
 -------------------------------------------------------------------------------
 -- * Eq1
@@ -274,9 +254,7 @@ liftEqOptions _ f m n = gliftEq (NonV4Eq1Args f) (from1 m) (from1 n)
 -- | Class of generic representation types that can lift equality through unary
 -- type constructors.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Eq a => GEq (t a)) =>
-#endif
     GEq1 v t where
   gliftEq :: Eq1Args v a b -> t a -> t b -> Bool
 
@@ -321,7 +299,6 @@ instance (Eq1 f, GEq1 NonV4 g) => GEq1 NonV4 (f :.: g) where
     liftEq (gliftEq (NonV4Eq1Args f)) m n
 #endif
 
-#if MIN_VERSION_base(4,9,0) || defined(GENERIC_DERIVING)
 -- Unboxed types
 instance GEq1 v UAddr where
   gliftEq _ = eqUAddr
@@ -358,7 +335,6 @@ eqUInt (UInt i1) (UInt i2) = isTrue# (i1 ==# i2)
 
 eqUWord :: UWord p -> UWord q -> Bool
 eqUWord (UWord w1) (UWord w2) = isTrue# (eqWord# w1 w2)
-#endif
 
 -------------------------------------------------------------------------------
 -- * Ord
@@ -408,7 +384,6 @@ instance (Ord1 f, GOrd (g p)) => GOrd ((f :.: g) p) where
   gcompare (Comp1 m) (Comp1 n) = liftCompare gcompare m n
 #endif
 
-#if MIN_VERSION_base(4,9,0) || defined(GENERIC_DERIVING)
 -- Unboxed types
 instance GOrd (UAddr p) where
   gcompare = compareUAddr
@@ -427,7 +402,6 @@ instance GOrd (UInt p) where
 
 instance GOrd (UWord p) where
   gcompare = compareUWord
-#endif
 
 -------------------------------------------------------------------------------
 -- * Ord1
@@ -468,9 +442,7 @@ liftCompareOptions _ f m n = gliftCompare (NonV4Ord1Args f) (from1 m) (from1 n)
 -- | Class of generic representation types that can lift a total order through
 -- unary type constructors.
 class ( GEq1 v t
-#if __GLASGOW_HASKELL__ >= 806
       , forall a. Ord a => GOrd (t a)
-#endif
       ) => GOrd1 v t where
   gliftCompare :: Ord1Args v a b -> t a -> t b -> Ordering
 
@@ -518,7 +490,6 @@ instance (Ord1 f, GOrd1 NonV4 g) => GOrd1 NonV4 (f :.: g) where
     liftCompare (gliftCompare (NonV4Ord1Args f)) m n
 #endif
 
-#if MIN_VERSION_base(4,9,0) || defined(GENERIC_DERIVING)
 -- Unboxed types
 instance GOrd1 v UAddr where
   gliftCompare _ = compareUAddr
@@ -556,15 +527,10 @@ compareUInt (UInt i1) (UInt i2) = primCompare (i1 ==# i2) (i1 <=# i2)
 compareUWord :: UWord p -> UWord q -> Ordering
 compareUWord (UWord w1) (UWord w2) = primCompare (eqWord# w1 w2) (leWord# w1 w2)
 
-# if __GLASGOW_HASKELL__ >= 708
 primCompare :: Int# -> Int# -> Ordering
-# else
-primCompare :: Bool -> Bool -> Ordering
-# endif
 primCompare eq le = if isTrue# eq then EQ
                     else if isTrue# le then LT
                     else GT
-#endif
 
 -------------------------------------------------------------------------------
 -- * Read
@@ -674,15 +640,6 @@ liftReadsPrecOptions _ rp rl p =
                                       (readS_to_Prec (const rl)))) p
 #endif
 
-#if !(MIN_VERSION_base(4,7,0))
-coerce :: a -> b
-coerce = unsafeCoerce
-
-expectP :: Lexeme -> ReadPrec ()
-expectP lexeme = do
-  thing <- lexP
-  if thing == lexeme then return () else pfail
-#endif
 
 coerceM1 :: ReadPrec (f p) -> ReadPrec (M1 i c f p)
 coerceM1 = coerce
@@ -726,9 +683,7 @@ identHLexemes s | Just (ss, '#') <- snocView s = [Ident ss, Symbol "#"]
 -- | Class of generic representation types for unary type constructors that can
 -- be parsed from a 'String'.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Read a => GRead (f a)) =>
-#endif
     GRead1 v f where
   gliftReadPrec :: Read1Args v a -> ReadPrec (f a)
 
@@ -813,9 +768,7 @@ readSurround c1 r c2 = do
 -- can be parsed from a 'String', and for which the 'ConType' has been
 -- determined.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Read a => GReadCon (f a)) =>
-#endif
     GRead1Con v f where
   gliftReadPrecCon :: ConType -> Read1Args v a -> ReadPrec (f a)
 
@@ -967,7 +920,6 @@ instance (Show1 f, GShowCon (g p)) => GShowCon ((f :.: g) p) where
     in liftShowsPrec glspc (showListWith (glspc 0)) p x
 #endif
 
-#if MIN_VERSION_base(4,9,0) || defined(GENERIC_DERIVING)
 instance GShowCon (UChar p) where
   gshowsPrecCon opts _ = uCharShowsPrec opts
 
@@ -982,7 +934,6 @@ instance GShowCon (UInt p) where
 
 instance GShowCon (UWord p) where
   gshowsPrecCon opts _ = uWordShowsPrec opts
-#endif
 
 -------------------------------------------------------------------------------
 -- * Show1
@@ -1023,9 +974,7 @@ liftShowsPrecOptions opts sp sl p = gliftShowsPrec opts (NonV4Show1Args sp sl) p
 -- | Class of generic representation types for unary type constructors that can
 -- be converted to a 'String'.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Show a => GShow (f a)) =>
-#endif
     GShow1 v f where
   gliftShowsPrec :: Options -> Show1Args v a -> Int -> f a -> ShowS
 
@@ -1036,11 +985,7 @@ instance GShow1 v V1 where
   gliftShowsPrec _ _ = v1ShowsPrec
 
 v1ShowsPrec :: Int -> V1 p -> ShowS
-#if __GLASGOW_HASKELL__ >= 708
 v1ShowsPrec _ v _ = case v of {}
-#else
-v1ShowsPrec _ _ !_ = undefined
-#endif
 
 instance (GShow1 v f, GShow1 v g) => GShow1 v (f :+: g) where
   gliftShowsPrec opts sas p (L1 x) = gliftShowsPrec opts sas p x
@@ -1086,9 +1031,7 @@ showBraces (Inf _) b = b
 -- | Class of generic representation types for unary type constructors that can
 -- be converted to a 'String', and for which the 'ConType' has been determined.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Show a => GShowCon (f a)) =>
-#endif
     GShow1Con v f where
   gliftShowsPrecCon :: Options -> ConType -> Show1Args v a
                     -> Int -> f a -> ShowS
@@ -1173,7 +1116,6 @@ instance (Show1 f, GShow1Con NonV4 g) => GShow1Con NonV4 (f :.: g) where
     in liftShowsPrec glspc (showListWith (glspc 0)) p x
 #endif
 
-#if MIN_VERSION_base(4,9,0) || defined(GENERIC_DERIVING)
 instance GShow1Con v UChar where
   gliftShowsPrecCon opts _ _ = uCharShowsPrec opts
 
@@ -1214,7 +1156,6 @@ hashPrec         :: Options -> Int -> Int
 oneHash  opts = if ghc8ShowBehavior opts then showChar   '#'  else id
 twoHash  opts = if ghc8ShowBehavior opts then showString "##" else id
 hashPrec opts = if ghc8ShowBehavior opts then const 0         else id
-#endif
 
 -------------------------------------------------------------------------------
 -- * GenericFunctorClasses
@@ -1348,7 +1289,6 @@ instance IsNullaryCon (f :*: g) where
 instance IsNullaryCon (f :.: g) where
     isNullaryCon _ = False
 
-#if MIN_VERSION_base(4,9,0) || defined(GENERIC_DERIVING)
 instance IsNullaryCon UChar where
     isNullaryCon _ = False
 
@@ -1364,8 +1304,3 @@ instance IsNullaryCon UInt where
 instance IsNullaryCon UWord where
     isNullaryCon _ = False
 
-# if __GLASGOW_HASKELL__ < 708
-isTrue# :: Bool -> Bool
-isTrue# = id
-# endif
-#endif

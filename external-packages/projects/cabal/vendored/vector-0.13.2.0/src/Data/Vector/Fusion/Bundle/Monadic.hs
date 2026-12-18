@@ -1021,17 +1021,11 @@ enumFromTo_double n m = n `seq` m `seq` fromStream (Stream step ini) (Max (len n
 --
 --  ISSUE:  https://gitlab.haskell.org/ghc/ghc/issues/15081
 --  COMMIT: https://gitlab.haskell.org/ghc/ghc/commit/4ffaf4b67773af4c72d92bb8b6c87b1a7d34ac0f
-#if MIN_VERSION_base(4,12,0)
     ini = 0
     step x | x' <= lim = return $ Yield x' (x+1)
            | otherwise = return $ Done
            where
              x' = x + n
-#else
-    ini = n
-    step x | x <= lim  = return $ Yield x (x+1)
-           | otherwise = return $ Done
-#endif
 
 {-# RULES
 

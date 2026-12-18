@@ -71,8 +71,6 @@ library
                  primitive >= 0.6.2.0 && < 0.10,
                  bytestring >= 0.9 && < 1
 
-  if ! impl (ghc >= 7.8)
-    build-depends: tagged >= 0.4 && < 0.9
 
   exposed-modules:
     Data.Vector.Algorithms

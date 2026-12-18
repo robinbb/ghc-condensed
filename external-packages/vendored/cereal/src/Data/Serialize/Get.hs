@@ -17,7 +17,7 @@
 --
 -----------------------------------------------------------------------------
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
+#if !defined(__HADDOCK__)
 #include "MachDeps.h"
 #endif
 
@@ -131,7 +131,7 @@ import qualified Data.Sequence            as Seq
 import qualified Data.Set                 as Set
 import qualified Data.Tree                as T
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
+#if !defined(__HADDOCK__)
 import GHC.Base
 import GHC.Word
 #endif
@@ -235,10 +235,6 @@ instance Monad Get where
     (>>) = (A.*>)
     {-# INLINE (>>) #-}
 
-#if !(MIN_VERSION_base(4,13,0))
-    fail     = Fail.fail
-    {-# INLINE fail #-}
-#endif
 
 instance Fail.MonadFail Get where
     fail     = failDesc
@@ -731,30 +727,16 @@ shiftl_w16 :: Word16 -> Int -> Word16
 shiftl_w32 :: Word32 -> Int -> Word32
 shiftl_w64 :: Word64 -> Int -> Word64
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
-#if MIN_VERSION_base(4,16,0)
+#if !defined(__HADDOCK__)
 shiftl_w16 (W16# w) (I# i) = W16# (w `uncheckedShiftLWord16#` i)
 shiftl_w32 (W32# w) (I# i) = W32# (w `uncheckedShiftLWord32#` i)
-#else
-shiftl_w16 (W16# w) (I# i) = W16# (w `uncheckedShiftL#`   i)
-shiftl_w32 (W32# w) (I# i) = W32# (w `uncheckedShiftL#`   i)
-#endif
 
 #if WORD_SIZE_IN_BITS < 64
 shiftl_w64 (W64# w) (I# i) = W64# (w `uncheckedShiftL64#` i)
 
-#if __GLASGOW_HASKELL__ <= 606
--- Exported by GHC.Word in GHC 6.8 and higher
-foreign import ccall unsafe "stg_uncheckedShiftL64"
-    uncheckedShiftL64#     :: Word64# -> Int# -> Word64#
-#endif
 
 #else
-#if MIN_VERSION_base(4,17,0)
 shiftl_w64 (W64# w) (I# i) = W64# (w `uncheckedShiftL64#` i)
-#else
-shiftl_w64 (W64# w) (I# i) = W64# (w `uncheckedShiftL#` i)
-#endif
 #endif
 
 #else

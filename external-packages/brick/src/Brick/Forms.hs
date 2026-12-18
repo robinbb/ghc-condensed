@@ -107,9 +107,6 @@ import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
 
 import Graphics.Vty hiding (showCursor)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid
-#endif
 import Data.Maybe (fromJust, isJust, isNothing)
 import Data.List (elemIndex)
 import Data.Vector (Vector)

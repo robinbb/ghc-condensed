@@ -33,7 +33,5 @@ source-repository head
 library
   default-language: Haskell2010
   build-depends:    base >=4.9 && <4.18
-  if impl(ghc >= 9.4) && !impl(ghc >= 9.6)
-    build-depends:  base-orphans >=0.8.8 && <0.10
   hs-source-dirs:   src
   exposed-modules:  GHC.Generics.Generically

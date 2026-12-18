@@ -45,9 +45,6 @@ import Data.Int (Int)
 import Text.Show (Show(show))
 import Prelude (Num((*), (+), (-)), fromIntegral, odd)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( (<$>), (<*>), pure )
-#endif
 
 import Control.DeepSeq( NFData(..) )
 import Control.Monad( forM_, when, replicateM, )

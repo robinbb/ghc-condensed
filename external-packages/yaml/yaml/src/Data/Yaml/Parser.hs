@@ -31,12 +31,6 @@ import Data.ByteString (ByteString)
 import Data.Conduit
 import Data.Conduit.Lift (runWriterC)
 import qualified Data.Map as Map
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid (Monoid (..))
-#endif
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup(..))
-#endif
 import Data.Text (Text, pack, unpack)
 import Data.Text.Encoding (decodeUtf8)
 import Data.Text.Read (signed, decimal)
@@ -58,18 +52,13 @@ instance Semigroup (YamlParser a) where
     (<>) = mplus
 instance Monoid (YamlParser a) where
     mempty = fail "mempty"
-#if !MIN_VERSION_base(4,11,0)
-    mappend = (<>)
-#endif
 instance Monad YamlParser where
     return = pure
     YamlParser f >>= g = YamlParser $ \am ->
         case f am of
             Left t -> Left t
             Right x -> unYamlParser (g x) am
-#if MIN_VERSION_base(4,13,0)
 instance MonadFail YamlParser where
-#endif
     fail = YamlParser . const . Left . pack
 instance MonadPlus YamlParser where
     mzero = fail "mzero"

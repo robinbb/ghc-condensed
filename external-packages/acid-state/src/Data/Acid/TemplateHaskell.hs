@@ -26,16 +26,10 @@ import Data.List ((\\), nub, delete)
 import Data.SafeCopy
 import Data.Typeable
 import Data.Char
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 import Control.Monad
 import Control.Monad.State (MonadState)
 import Control.Monad.Reader (MonadReader)
 
-#if !MIN_VERSION_template_haskell(2,17,0)
-type TyVarBndrUnit = TyVarBndr
-#endif
 
 {-| Create the control structures required for acid states
     using Template Haskell.
@@ -99,25 +93,13 @@ makeAcidicWithSerialiser ss stateName eventNames
              ->case tycon of
 
                  DataD _cxt _name tyvars _kind constructors _derivs
-#if MIN_VERSION_template_haskell(2,21,0)
                    -> makeAcidic' ss eventNames stateName (map void tyvars) constructors
-#else
-                   -> makeAcidic' ss eventNames stateName tyvars constructors
-#endif
 
                  NewtypeD _cxt _name tyvars _kind constructor _derivs
-#if MIN_VERSION_template_haskell(2,21,0)
                    -> makeAcidic' ss eventNames stateName (map void tyvars) [constructor]
-#else
-                   -> makeAcidic' ss eventNames stateName tyvars [constructor]
-#endif
 
                  TySynD _name tyvars _ty
-#if MIN_VERSION_template_haskell(2,21,0)
                    -> makeAcidic' ss eventNames stateName (map void tyvars) []
-#else
-                   -> makeAcidic' ss eventNames stateName tyvars []
-#endif
 
                  _ -> error "Data.Acid.TemplateHaskell: Unsupported state type. Only 'data', 'newtype' and 'type' are supported."
            _ -> error "Data.Acid.TemplateHaskell: Given state is not a type."
@@ -243,15 +225,9 @@ eventCxts targetStateType targetTyVars eventName eventType =
       rename pred table (ForallT tyvarbndrs cxt'' typ) = -- this is probably wrong? I don't think acid-state can really handle this type anyway..
           ForallT (map renameTyVar tyvarbndrs) (map (unify table) cxt'') (rename pred table typ)
           where
-#if MIN_VERSION_template_haskell(2,17,0)
             renameTyVar :: TyVarBndr a -> TyVarBndr a
             renameTyVar (PlainTV name ann)    = PlainTV  (renameName pred table name) ann
             renameTyVar (KindedTV name k ann) = KindedTV (renameName pred table name) k ann
-#else
-            renameTyVar :: TyVarBndr -> TyVarBndr
-            renameTyVar (PlainTV name)    = PlainTV  (renameName pred table name)
-            renameTyVar (KindedTV name k) = KindedTV (renameName pred table name) k
-#endif
       rename pred table (VarT n)   = VarT $ renameName pred table n
       rename pred table (AppT a b) = AppT (rename pred table a) (rename pred table b)
       rename pred table (SigT a k) = SigT (rename pred table a) k
@@ -321,16 +297,8 @@ makeEventDataType eventName eventType
     = do let con = normalC eventStructName [ strictType notStrict (return arg) | arg <- args ]
              cxt' = []
          case args of
-#if MIN_VERSION_template_haskell(2,21,0)
           [_] -> newtypeD (return []) eventStructName (map (BndrReq <$) tyvars) Nothing con cxt'
           _   -> dataD (return []) eventStructName (map (BndrReq <$) tyvars) Nothing [con] cxt'
-#elif MIN_VERSION_template_haskell(2,11,0)
-          [_] -> newtypeD (return []) eventStructName tyvars Nothing con cxt
-          _   -> dataD (return []) eventStructName tyvars Nothing [con] cxt
-#else
-          [_] -> newtypeD (return []) eventStructName tyvars con cxt
-          _   -> dataD (return []) eventStructName tyvars [con] cxt
-#endif
     where TypeAnalysis { tyvars, argumentTypes = args } = analyseType eventName eventType
           eventStructName = toStructName eventName
 
@@ -387,16 +355,8 @@ makeMethodInstance eventName eventType = do
     instanceD
         instanceContext
         (return ty)
-#if MIN_VERSION_template_haskell(2,15,0)
         [ tySynInstD $ tySynEqn Nothing (conT ''MethodResult `appT` structType) (return resultType)
         , tySynInstD $ tySynEqn Nothing (conT ''MethodState `appT` structType) (return stateType)
-#elif __GLASGOW_HASKELL__ >= 707
-        [ tySynInstD ''MethodResult (tySynEqn [structType] (return resultType))
-        , tySynInstD ''MethodState  (tySynEqn [structType] (return stateType))
-#else
-        [ tySynInstD ''MethodResult [structType] (return resultType)
-        , tySynInstD ''MethodState  [structType] (return stateType)
-#endif
         ]
     where TypeAnalysis { tyvars, context, stateType, resultType } = analyseType eventName eventType
           eventStructName = toStructName eventName
@@ -455,11 +415,7 @@ analyseType eventName t = go [] [] [] t
                 }
     -- (...) => a
     go tyvars cxt3 args (ForallT tyvars2 cxt2 a)
-#if MIN_VERSION_template_haskell(2,17,0)
         = go (tyvars ++ fmap void tyvars2) (cxt3 ++ cxt2) args a
-#else
-        = go (tyvars ++ tyvars2)           (cxt ++ cxt2) args a
-#endif
     -- (MonadState state m) => ... -> m result
     -- (MonadReader state m) => ... -> m result
     go tyvars' cxt4 argumentTypes (AppT (VarT m) resultType)
@@ -493,21 +449,12 @@ findTyVars (SigT a _) = findTyVars a
 findTyVars _          = []
 
 -- | extract the 'Name' from a 'TyVarBndr'
-#if MIN_VERSION_template_haskell(2,17,0)
 tyVarBndrName :: TyVarBndr a -> Name
 tyVarBndrName (PlainTV n _)    = n
 tyVarBndrName (KindedTV n _ _) = n
 
 allTyVarBndrNames :: [TyVarBndr a] -> [Name]
 allTyVarBndrNames tyvars = map tyVarBndrName tyvars
-#else
-tyVarBndrName :: TyVarBndr -> Name
-tyVarBndrName (PlainTV n)    = n
-tyVarBndrName (KindedTV n _) = n
-
-allTyVarBndrNames :: [TyVarBndr] -> [Name]
-allTyVarBndrNames tyvars = map tyVarBndrName tyvars
-#endif
 
 -- | Convert the 'Name' of the event function into the name of the
 -- corresponding data constructor.

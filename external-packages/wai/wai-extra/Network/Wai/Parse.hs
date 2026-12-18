@@ -53,9 +53,6 @@ import Data.String (fromString)
 
 import Prelude hiding (lines)
 
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative ((<$>))
-#endif
 import Control.Exception (catchJust)
 import qualified Control.Exception as E
 import Control.Monad (guard, unless, when)

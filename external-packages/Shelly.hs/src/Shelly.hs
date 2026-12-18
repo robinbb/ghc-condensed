@@ -136,9 +136,6 @@ import Data.Char       ( toLower )
 import Data.Foldable   ( toList )
 import Data.IORef
 import Data.Maybe
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup  ( (<>) )
-#endif
 import Data.Sequence   ( Seq, (|>) )
 import Data.Time.Clock ( getCurrentTime, diffUTCTime  )
 import Data.Tree       ( Tree(..) )
@@ -359,9 +356,7 @@ shellyProcess reusedHandles st cmdSpec =  do
         , new_session = False
         , child_group = Nothing
         , child_user = Nothing
-#if MIN_VERSION_process(1,5,0)
         , use_process_jobs = False
-#endif
         }
     return ( just $ createdInH <|> toHandle mInH
            , just $ createdOutH <|> toHandle mOutH

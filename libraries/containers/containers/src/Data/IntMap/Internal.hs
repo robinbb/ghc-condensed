@@ -1,10 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
-#ifdef __GLASGOW_HASKELL__
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 {-# OPTIONS_HADDOCK not-home #-}
 
@@ -322,9 +320,6 @@ module Data.IntMap.Internal (
 
 import Data.Functor.Identity (Identity (..))
 import Data.Semigroup (Semigroup(stimes))
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup((<>)))
-#endif
 import Data.Semigroup (stimesIdempotentMonoid)
 import Data.Functor.Classes
 
@@ -355,24 +350,14 @@ import Utils.Containers.Internal.BitUtil (shiftLL, shiftRL, iShiftRL, wordSize)
 import Utils.Containers.Internal.Strict
   (StrictPair(..), StrictTriple(..), toPair)
 
-#ifdef __GLASGOW_HASKELL__
 import Data.Coerce
 import Data.Data (Data(..), Constr, mkConstr, constrIndex,
                   DataType, mkDataType, gcast1)
 import qualified Data.Data as Data
 import GHC.Exts (build)
 import qualified GHC.Exts as GHCExts
-#  if __GLASGOW_HASKELL__ >= 914
 import Language.Haskell.TH.Lift (Lift)
-#  else
-import Language.Haskell.TH.Syntax (Lift)
--- See Note [ Template Haskell Dependencies ]
-import Language.Haskell.TH ()
-#  endif
-#endif
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
 import Text.Read
-#endif
 import qualified Control.Category as Category
 
 
@@ -438,10 +423,8 @@ data IntMap a = Bin {-# UNPACK #-} !Prefix
 -- See Note [Okasaki-Gill] for how the implementation here relates to the one in
 -- Okasaki and Gill's paper.
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.6.6
 deriving instance Lift a => Lift (IntMap a)
-#endif
 
 {--------------------------------------------------------------------
   Operators
@@ -483,9 +466,6 @@ infixl 9 !?,\\{-This comment teaches CPP correct behaviour -}
 instance Monoid (IntMap a) where
     mempty  = empty
     mconcat = unions
-#if !MIN_VERSION_base(4,11,0)
-    mappend = (<>)
-#endif
 
 -- | @(<>)@ = 'union'
 --
@@ -564,7 +544,6 @@ instance NFData1 IntMap where
       go (Tip _ v)   = rnfx v
       go (Bin _ l r) = go l `seq` go r
 
-#if __GLASGOW_HASKELL__
 
 {--------------------------------------------------------------------
   A Data instance
@@ -588,7 +567,6 @@ fromListConstr = mkConstr intMapDataType "fromList" [] Data.Prefix
 intMapDataType :: DataType
 intMapDataType = mkDataType "Data.IntMap.Internal.IntMap" [fromListConstr]
 
-#endif
 
 {--------------------------------------------------------------------
   Query
@@ -1022,9 +1000,7 @@ pop k0 t0 = case go k0 t0 of
 
 -- See Note [Popped impl] in Data.Map.Internal
 data Popped k a = Popped
-#if __GLASGOW_HASKELL__ >= 906
   {-# UNPACK #-}
-#endif
   !(Maybe a)
   !(IntMap a)
 
@@ -2682,13 +2658,11 @@ map f = go
     go (Tip k x)   = Tip k (f x)
     go Nil         = Nil
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] map #-}
 {-# RULES
 "map/map" forall f g xs . map f (map g xs) = map (f . g) xs
 "map/coerce" map coerce = coerce
  #-}
-#endif
 
 -- | \(O(n)\). Map a function over all values in the map.
 --
@@ -2702,7 +2676,6 @@ mapWithKey f t
       Tip k x   -> Tip k (f k x)
       Nil       -> Nil
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] mapWithKey #-}
 {-# RULES
 "mapWithKey/mapWithKey" forall f g xs . mapWithKey f (mapWithKey g xs) =
@@ -2712,7 +2685,6 @@ mapWithKey f t
 "map/mapWithKey" forall f g xs . map f (mapWithKey g xs) =
   mapWithKey (\k a -> f (g k a)) xs
  #-}
-#endif
 
 -- | \(O(n)\).
 -- @'traverseWithKey' f s == 'fromList' <$> 'traverse' (\(k, v) -> (,) k <$> f k v) ('toList' m)@
@@ -3253,22 +3225,13 @@ foldMap f = \t -> -- Use lambda to be inlinable with two arguments.
   case t of
     Nil -> mempty
     Bin p l r
-#if MIN_VERSION_base(4,11,0)
       | signBranch p -> go r <> go l
       | otherwise -> go l <> go r
-#else
-      | signBranch p -> go r `mappend` go l
-      | otherwise -> go l `mappend` go r
-#endif
     _ -> go t
   where
     go Nil = error "foldMap.go: Nil"
     go (Tip _ x) = f x
-#if MIN_VERSION_base(4,11,0)
     go (Bin _ l r) = go l <> go r
-#else
-    go (Bin _ l r) = go l `mappend` go r
-#endif
 {-# INLINE foldMap #-}
 
 -- | \(O(n)\). Fold the keys and values in the map using the given right-associative
@@ -3375,22 +3338,13 @@ foldMapWithKey f = \t -> -- Use lambda to be inlinable with two arguments.
   case t of
     Nil -> mempty
     Bin p l r
-#if MIN_VERSION_base(4,11,0)
       | signBranch p -> go r <> go l
       | otherwise -> go l <> go r
-#else
-      | signBranch p -> go r `mappend` go l
-      | otherwise -> go l `mappend` go r
-#endif
     _ -> go t
   where
     go Nil = error "foldMap.go: Nil"
     go (Tip kx x) = f kx x
-#if MIN_VERSION_base(4,11,0)
     go (Bin _ l r) = go l <> go r
-#else
-    go (Bin _ l r) = go l `mappend` go r
-#endif
 {-# INLINE foldMapWithKey #-}
 
 {--------------------------------------------------------------------
@@ -3446,14 +3400,10 @@ keysSet (Bin p l r)
 --
 -- > fromSet (\k -> replicate k 'a') (Data.IntSet.fromList [3, 5]) == fromList [(5,"aaaaa"), (3,"aaa")]
 fromSet :: (Key -> a) -> IntSet -> IntMap a
-#ifdef __GLASGOW_HASKELL__
 fromSet =
   (coerce :: ((Key -> Identity a) -> IntSet -> Identity (IntMap a))
           -> (Key -> a) -> IntSet -> IntMap a)
     fromSetA
-#else
-fromSet f = runIdentity . fromSetA (pure . f)
-#endif
 
 -- | \(O(n)\). Build a map from an 'IntSet' of keys and a function which for
 -- each key computes its value, while within an 'Applicative' context.
@@ -3482,14 +3432,10 @@ fromSetA f (IntSet.Tip kx bm) =
 --
 -- @since 0.8.1
 fromSetMaybe :: (Key -> Maybe a) -> IntSet -> IntMap a
-#ifdef __GLASGOW_HASKELL__
 fromSetMaybe =
   (coerce :: ((Key -> Identity (Maybe a)) -> IntSet -> Identity (IntMap a))
           -> (Key -> Maybe a) -> IntSet -> IntMap a)
     fromSetMaybeA
-#else
-fromSetMaybe f s = runIdentity (fromSetMaybeA (Identity . f) s)
-#endif
 
 -- | \(O(n)\). Build a map from an 'IntSet' of keys and a function which for
 -- each key optionally computes its value in an 'Applicative' context.
@@ -3542,13 +3488,11 @@ treeFromIntSetTip tipf binf kx bm = buildTree kx bm (IntSet.suffixBitMask + 1)
   Lists
 --------------------------------------------------------------------}
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.5.6.2
 instance GHCExts.IsList (IntMap a) where
   type Item (IntMap a) = (Key,a)
   fromList = fromList
   toList   = toList
-#endif
 
 -- | \(O(n)\). Convert the map to a list of key\/value pairs. Subject to list
 -- fusion.
@@ -3576,7 +3520,6 @@ toDescList :: IntMap a -> [(Key,a)]
 toDescList = foldlWithKey (\xs k x -> (k,x):xs) []
 
 -- List fusion for the list generating functions.
-#if __GLASGOW_HASKELL__
 -- The foldrFB and foldlFB are fold{r,l}WithKey equivalents, used for list fusion.
 -- They are important to convert unfused methods back, see mapFB in prelude.
 foldrFB :: (Key -> a -> b -> b) -> b -> IntMap a -> b
@@ -3608,7 +3551,6 @@ foldlFB = foldlWithKey
 {-# RULES "IntMap.toAscListBack" [1] foldrFB (\k x xs -> (k, x) : xs) [] = toAscList #-}
 {-# RULES "IntMap.toDescList" [~1] forall m . toDescList m = build (\c n -> foldlFB (\xs k x -> c (k,x) xs) n m) #-}
 {-# RULES "IntMap.toDescListBack" [1] foldlFB (\xs k x -> (k, x) : xs) [] = toDescList #-}
-#endif
 
 
 -- | \(O(n \min(n,W))\). Create a map from a list of key\/value pairs.
@@ -4010,9 +3952,7 @@ upsertB f !ky b = case b of
 -- return (# (# (# #) | a #), BStack a #).
 data MoveResult a
   = MoveResult
-#if __GLASGOW_HASKELL__ >= 906
       {-# UNPACK #-}
-#endif
       !(Maybe a)
       !(BStack a)
 
@@ -4173,11 +4113,9 @@ splitSign Nil = (Nil, Nil)
 instance Functor IntMap where
     fmap = map
 
-#ifdef __GLASGOW_HASKELL__
     a <$ Bin p l r = Bin p (a <$ l) (a <$ r)
     a <$ Tip k _   = Tip k a
     _ <$ Nil       = Nil
-#endif
 
 {--------------------------------------------------------------------
   Show
@@ -4199,19 +4137,12 @@ instance Show1 IntMap where
   Read
 --------------------------------------------------------------------}
 instance (Read e) => Read (IntMap e) where
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
   readPrec = parens $ prec 10 $ do
     Ident "fromList" <- lexP
     xs <- readPrec
     return (fromList xs)
 
   readListPrec = readListPrecDefault
-#else
-  readsPrec p = readParen (p > 10) $ \ r -> do
-    ("fromList",s) <- lex r
-    (xs,t) <- reads s
-    return (fromList xs,t)
-#endif
 
 -- | @since 0.5.9
 instance Read1 IntMap where

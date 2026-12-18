@@ -2,13 +2,7 @@
 
 #ifndef HASKELL98
 {-# LANGUAGE TypeOperators #-}
-# if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-# elif __GLASGOW_HASKELL__ >= 702
-{-# LANGUAGE Trustworthy #-}
-# endif
-# if __GLASGOW_HASKELL__ >= 706
-# endif
 #endif
 -- |
 -- Module      :  Data.Functor.Reverse
@@ -33,9 +27,7 @@ import Data.Functor.Classes
 import Prelude hiding (foldr, foldr1, foldl, foldl1)
 import Control.Applicative
 import Control.Monad
-#if MIN_VERSION_base(4,9,0)
 import qualified Control.Monad.Fail as Fail
-#endif
 import Data.Foldable
 import Data.Traversable
 import Data.Monoid
@@ -43,7 +35,7 @@ import Data.Monoid
 #ifndef HASKELL98
 # ifdef GENERIC_DERIVING
 import Generics.Deriving.Base
-# elif __GLASGOW_HASKELL__ >= 702
+#else
 import GHC.Generics
 # endif
 #endif
@@ -53,7 +45,6 @@ import GHC.Generics
 newtype Reverse f a = Reverse { getReverse :: f a }
 
 #ifndef HASKELL98
-# if __GLASGOW_HASKELL__ >= 702 || defined(GENERIC_DERIVING)
 -- Generic(1) instances for Reverse
 instance Generic (Reverse f a) where
   type Rep (Reverse f a) = D1 D1'Reverse (C1 C1_0'Reverse (S1 S1_0_0'Reverse (Rec0 (f a))))
@@ -68,9 +59,7 @@ instance Generic1 (Reverse f) where
 instance Datatype D1'Reverse where
   datatypeName _ = "Reverse"
   moduleName _ = "Data.Functor.Reverse"
-#  if MIN_VERSION_base(4,7,0)
   isNewtype _ = True
-#  endif
 
 instance Constructor C1_0'Reverse where
   conName _ = "Reverse"
@@ -82,7 +71,6 @@ instance Selector S1_0_0'Reverse where
 data D1'Reverse
 data C1_0'Reverse
 data S1_0_0'Reverse
-# endif
 #endif
 
 instance (Eq1 f) => Eq1 (Reverse f) where
@@ -131,10 +119,6 @@ instance (Monad m) => Monad (Reverse m) where
     {-# INLINE return #-}
     m >>= f = Reverse (getReverse m >>= getReverse . f)
     {-# INLINE (>>=) #-}
-#if !(MIN_VERSION_base(4,13,0))
-    fail msg = Reverse (fail msg)
-    {-# INLINE fail #-}
-#endif
 
 -- | Derived instance.
 instance (MonadPlus m) => MonadPlus (Reverse m) where

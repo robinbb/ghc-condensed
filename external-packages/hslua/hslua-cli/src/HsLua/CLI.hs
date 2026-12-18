@@ -52,9 +52,6 @@ import qualified Lua.Primary as Lua
 import qualified HsLua.Core as Lua
 import qualified HsLua.Core.Utf8 as UTF8
 import qualified HsLua.Marshalling as Lua
-#if !MIN_VERSION_base(4,20,0)
-import Data.Foldable (foldl')
-#endif
 
 #ifndef _WINDOWS
 import System.Posix.IO (stdOutput)

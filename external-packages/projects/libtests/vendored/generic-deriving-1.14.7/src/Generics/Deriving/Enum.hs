@@ -480,7 +480,6 @@ instance GEnum m => GEnum (WrappedMonoid m) where
 instance GEnum a => GEnum (ZipList a) where
   genum = genumDefault
 
-#if MIN_VERSION_base(4,10,0)
 instance GEnum CBool where
   genum = coerce (genum :: [HTYPE_BOOL])
 
@@ -518,7 +517,6 @@ instance GEnum CId where
 instance GEnum CKey where
   genum = coerce (genum :: [HTYPE_KEY_T])
 # endif
-#endif
 
 --------------------------------------------------------------------------------
 -- Generic Ix
@@ -993,7 +991,6 @@ instance (GEq m, GEnum m, GIx m) => GIx (WrappedMonoid m) where
   index   = indexDefault
   inRange = inRangeDefault
 
-#if MIN_VERSION_base(4,10,0)
 instance GIx CBool where
   range   = rangeEnum
   index   = indexIntegral
@@ -1047,4 +1044,3 @@ instance GIx CKey where
   index   = indexIntegral
   inRange = inRangeOrd
 # endif
-#endif

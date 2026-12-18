@@ -28,9 +28,6 @@ import Graphics.Vty.Platform.Unix.Output.TerminfoBased as TerminfoBased
 
 import Data.List (isPrefixOf)
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 
 -- | Returns an 'Output' for the terminal specified in 'UnixSettings'.
 --

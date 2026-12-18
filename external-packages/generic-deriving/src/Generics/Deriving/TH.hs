@@ -777,11 +777,7 @@ repField gt dv dt ns typeSubst mbF ssi t =
     t', t'' :: Type
     t' = case gt of
               Gen1{gen1LastTvbKindVar = Just _kvName} ->
-#if MIN_VERSION_base(4,10,0)
                 t
-#else
-                substNameWithKind _kvName starK t
-#endif
               _ -> t
     t'' = applySubstitution typeSubst t'
 
@@ -796,9 +792,7 @@ repFieldArg (Gen1{gen1LastTvbName = name}) (dustOff -> t0) =
     -- Expects its argument to have been dusted.
     go :: Type -> Q (ArgRes Type)
     go ForallT{} = rankNError
-#if MIN_VERSION_template_haskell(2,16,0)
     go ForallVisT{} = rankNError
-#endif
     go (VarT t) | t == name = ArgRes True `fmap` conT par1TypeName
     go (AppT f x) = do
       when (not (f `ground` name)) outOfPlaceTyVarError
@@ -920,9 +914,7 @@ wC (dustOff -> t0) name =
     -- Expects its argument to have been dusted.
     go :: Type -> Q (ArgRes Exp)
     go ForallT{} = rankNError
-#if MIN_VERSION_template_haskell(2,16,0)
     go ForallVisT{} = rankNError
-#endif
     go (VarT t) | t == name = ArgRes True `fmap` conE par1DataName
     go (AppT f x) = do
       when (not (f `ground` name)) outOfPlaceTyVarError
@@ -981,9 +973,7 @@ unwC (dustOff -> t0) name =
     -- Expects its argument to have been dusted.
     go :: Type -> Q (ArgRes Exp)
     go ForallT{} = rankNError
-#if MIN_VERSION_template_haskell(2,16,0)
     go ForallVisT{} = rankNError
-#endif
     go (VarT t) | t == name = ArgRes True `fmap` varE unPar1ValName
     go (AppT f x) = do
       when (not (f `ground` name)) outOfPlaceTyVarError
@@ -1056,13 +1046,6 @@ buildTypeInstance gClass useKindSigs tyConName varTysOrig = do
     let remainingLength :: Int
         remainingLength = length varTysOrig - fromEnum gClass
 
-#if !(MIN_VERSION_base(4,10,0))
-        droppedTysExp :: [Type]
-        droppedTysExp = drop remainingLength varTysExp
-
-        droppedStarKindStati :: [StarKindStatus]
-        droppedStarKindStati = map canRealizeKindStar droppedTysExp
-#endif
 
     -- Check that:
     --
@@ -1073,36 +1056,19 @@ buildTypeInstance gClass useKindSigs tyConName varTysOrig = do
     --
     -- If either of these checks fail, throw an error.
     when (remainingLength < 0
-#if !(MIN_VERSION_base(4,10,0))
-           || any (== OtherKind) droppedStarKindStati
-#endif
          ) $
       derivingKindError tyConName
 
         -- Substitute kind * for any dropped kind variables
     let varTysExpSubst :: [Type]
 -- See Note [Generic1 is polykinded in base-4.10]
-#if MIN_VERSION_base(4,10,0)
         varTysExpSubst = varTysExp
-#else
-        varTysExpSubst = map (substNamesWithKindStar droppedKindVarNames) varTysExp
-
-        droppedKindVarNames :: [Name]
-        droppedKindVarNames = catKindVarNames droppedStarKindStati
-#endif
 
     let remainingTysExpSubst, droppedTysExpSubst :: [Type]
         (remainingTysExpSubst, droppedTysExpSubst) =
           splitAt remainingLength varTysExpSubst
 
 -- See Note [Generic1 is polykinded in base-4.10]
-#if !(MIN_VERSION_base(4,10,0))
-    -- If any of the dropped types were polykinded, ensure that there are of
-    -- kind * after substituting * for the dropped kind variables. If not,
-    -- throw an error.
-    unless (all hasKindStar droppedTysExpSubst) $
-      derivingKindError tyConName
-#endif
 
         -- We now substitute all of the specialized-to-* kind variable names
         -- with *, but in the original types, not the synonym-expanded types. The reason
@@ -1123,11 +1089,7 @@ buildTypeInstance gClass useKindSigs tyConName varTysOrig = do
     let varTysOrigSubst :: [Type]
         varTysOrigSubst =
 -- See Note [Generic1 is polykinded in base-4.10]
-#if MIN_VERSION_base(4,10,0)
           id
-#else
-          map (substNamesWithKindStar droppedKindVarNames)
-#endif
             $ varTysOrig
 
         remainingTysOrigSubst, droppedTysOrigSubst :: [Type]

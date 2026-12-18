@@ -70,9 +70,6 @@ import Control.Monad (Monad(return))
 import System.IO (IO)
 import Prelude (Integer)
 
-#if __GLASGOW_HASKELL__ < 709
-import Control.Applicative ((<$>))
-#endif
 import Control.Exception (bracket)
 import Control.Monad (void)
 import Data.ByteString (ByteString)

@@ -38,9 +38,6 @@ import System.Console.ANSI.Windows.Win32.Types
 #include <windows.h>
 #include "winternl_compat.h"
 
-#if __GLASGOW_HASKELL__ < 800
-#let alignment t = "%lu", (unsigned long)offsetof(struct {char x__; t (y__); }, y__)
-#endif
 
 type F_NtQueryObject =
      HANDLE

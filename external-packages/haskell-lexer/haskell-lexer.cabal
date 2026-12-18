@@ -39,9 +39,8 @@ Library
   GHC-options:
     -Wall
 
-  if impl(GHC >= 8.0)
-    GHC-options:
-      -Wcompat
+  GHC-options:
+    -Wcompat
 
   default-language: Haskell2010
 

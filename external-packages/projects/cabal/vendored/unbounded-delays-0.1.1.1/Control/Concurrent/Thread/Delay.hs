@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-#endif
 
 -- | Arbitrarily long thread delays.
 module Control.Concurrent.Thread.Delay ( delay ) where
@@ -24,9 +22,6 @@ import Data.Ord           ( min, (<=) )
 import Prelude            ( Integer, toInteger, fromInteger, maxBound, (-) )
 import System.IO          ( IO )
 
-#if __GLASGOW_HASKELL__ < 700
-import Control.Monad      ( (>>) )
-#endif
 
 
 -------------------------------------------------------------------------------

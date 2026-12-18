@@ -14,9 +14,6 @@ import Control.Applicative (Applicative)
 import System.IO (IO)
 
 import Control.Monad.Catch (MonadThrow, MonadCatch, MonadMask)
-#if !MIN_VERSION_base(4,13,0)
-import Control.Monad.Fail (MonadFail)
-#endif
 import Control.Monad.Reader
 import Control.Monad.State.Strict
 import Lens.Micro.Mtl
@@ -30,9 +27,6 @@ newtype EventM n s a =
            }
            deriving ( Functor, Applicative, Monad, MonadIO
                     , MonadThrow, MonadCatch, MonadMask
-#if !MIN_VERSION_base(4,13,0)
-                    , MonadFail
-#endif
                     )
 
 instance MonadState s (EventM n s) where

@@ -645,11 +645,7 @@ instance GHC.Exts.IsList (KeyMap v) where
 instance TH.Lift v => TH.Lift (KeyMap v) where
     lift m = [| fromList m' |] where m' = toList m
 
-#if MIN_VERSION_template_haskell(2,17,0)
     liftTyped = TH.unsafeCodeCoerce . TH.lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-    liftTyped = TH.unsafeTExpCoerce . TH.lift
-#endif
 
 -------------------------------------------------------------------------------
 -- hashable

@@ -39,9 +39,6 @@ import Foreign.Marshal.Alloc (alloca)
 import Foreign.Storable (peek, poke)
 import Foreign.Ptr (castPtr, Ptr)
 
-#if !(MIN_VERSION_base(4,8,0))
-import Control.Applicative ( (<$>) )
-#endif
 
 -- | Read a Float in little endian IEEE-754 format
 getFloat32le :: Get Float

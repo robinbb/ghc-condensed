@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP, TupleSections #-}
 
-#if __GLASGOW_HASKELL__ > 702
 {-# LANGUAGE DefaultSignatures, OverloadedStrings, TypeOperators #-}
-#endif
 
 module Web.Routes.PathInfo
     ( stripOverlap
@@ -21,10 +19,8 @@ module Web.Routes.PathInfo
     , fromPathInfoParams
     , mkSitePI
     , showParseError
-#if __GLASGOW_HASKELL__ > 702
     -- * Re-exported for convenience
     , Generic
-#endif
     ) where
 
 import Control.Monad ((>>=), (>>))
@@ -65,13 +61,11 @@ import Text.ParserCombinators.Parsec.Prim  ((<?>), GenParser, getInput, setInput
 import Web.Routes.Base (decodePathInfoParams, decodePathInfo, encodePathInfo)
 import Web.Routes.Site (Site(..))
 
-#if __GLASGOW_HASKELL__ > 702
 import Control.Applicative ((<|>))
 import Data.Char (toLower, isUpper)
 import Data.List (intercalate)
 import Data.List.Split (split, dropInitBlank, keepDelimsL, whenElt)
 import GHC.Generics
-#endif
 
 -- this is not very efficient. Among other things, we need only consider the last 'n' characters of x where n == length y.
 stripOverlap :: (Eq a) => [a] -> [a] -> [a]
@@ -187,7 +181,6 @@ p2u p =
       fixReply ss (Ok a (State s sPos sUser) e) = (Ok a (State (s:ss) sPos sUser) e)
 -}
 
-#if __GLASGOW_HASKELL__ > 702
 
 hyphenate :: String -> Text
 hyphenate =
@@ -230,7 +223,6 @@ instance PathInfo a => GPathInfo (K1 i a) where
   gtoPathSegments = toPathSegments . unK1
   gfromPathSegments = K1 <$> fromPathSegments
 
-#endif
 
 -- | Simple parsing and rendering for a type to and from URL path segments.
 --
@@ -262,12 +254,10 @@ class PathInfo url where
   toPathSegments :: url -> [Text]
   fromPathSegments :: URLParser url
 
-#if __GLASGOW_HASKELL__ > 702
   default toPathSegments :: (Generic url, GPathInfo (Rep url)) => url -> [Text]
   toPathSegments = gtoPathSegments . from
   default fromPathSegments :: (Generic url, GPathInfo (Rep url)) => URLParser url
   fromPathSegments = to <$> gfromPathSegments
-#endif
 
 -- |convert url into the path info portion of a URL
 toPathInfo :: (PathInfo url) => url -> Text

@@ -50,10 +50,9 @@ library
     , transformers-base
     , unliftio-core
   default-language: Haskell2010
-  if impl(ghc >=8.0.1)
-    exposed-modules:
-        Control.Monad.Logger.CallStack
-    cpp-options: -DWITH_CALLSTACK
+  exposed-modules:
+      Control.Monad.Logger.CallStack
+  cpp-options: -DWITH_CALLSTACK
   if flag(template_haskell)
     build-depends:
         template-haskell

@@ -30,11 +30,7 @@ import System.IO (FilePath, IO)
 import Data.Char (isDigit, isHexDigit)
 import Data.Either (rights)
 import Data.List (isPrefixOf)
-#if MIN_VERSION_base(4,9,0)
 import           Data.Semigroup
-#else
-import           Data.Monoid
-#endif
 import qualified Control.Exception as E
 import Control.Monad (filterM, mplus)
 import qualified Data.ByteString as B
@@ -59,16 +55,11 @@ isEmptyCertificateStore (CertificateStore m) = M.null m
 isEmptyCertificateStore (CertificateStores []) = True
 isEmptyCertificateStore _ = False
 
-#if MIN_VERSION_base(4,9,0)
 instance Semigroup CertificateStore where
     (<>) = append
-#endif
 
 instance Monoid CertificateStore where
     mempty = CertificateStore M.empty
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = append
-#endif
 
 append :: CertificateStore -> CertificateStore -> CertificateStore
 append s1@(CertificateStore _) s2@(CertificateStore _) = CertificateStores [s1, s2]

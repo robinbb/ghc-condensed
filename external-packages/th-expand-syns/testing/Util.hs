@@ -42,8 +42,4 @@ conT' = conT . mkName
 x --> y = (arrowT `appT` x) `appT` y
 infixr 5 -->
 
-#if !MIN_VERSION_template_haskell(2,8,0)
-reportWarning :: String -> Q ()
-reportWarning = report False
-#endif
 

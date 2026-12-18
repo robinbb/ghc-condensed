@@ -181,9 +181,6 @@ instance Semigroup Outliers where
 
 instance Monoid Outliers where
     mempty  = Outliers 0 0 0 0 0
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = addOutliers
-#endif
 
 addOutliers :: Outliers -> Outliers -> Outliers
 addOutliers (Outliers s a b c d) (Outliers t w x y z) =

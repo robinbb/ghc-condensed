@@ -45,11 +45,7 @@ import Data.Bits ((.&.), (.|.))
 import Foreign.Storable (peekByteOff, pokeByteOff)
 import Foreign.Marshal.Utils (fillBytes)
 import GHC.Exts ( Int(I#), Word#, iShiftRA#, shiftL#
-#if MIN_VERSION_base(4,16,0)
                 , Word8#, word8ToWord#, wordToWord8#
-#else
-                , narrow8Word#
-#endif
                 )
 import GHC.Word (Word8(W8#))
 import qualified Data.ByteString as B
@@ -92,16 +88,8 @@ member w (ByteSet t) = U.unsafeIndex t byte .&. bit /= 0
   where
     I byte bit = index (fromIntegral w)
 
-#if MIN_VERSION_base(4,16,0)
 word8ToWordCompat# :: Word8# -> Word#
 word8ToWordCompat# = word8ToWord#
 
 narrow8WordCompat# :: Word# -> Word8#
 narrow8WordCompat# = wordToWord8#
-#else
-word8ToWordCompat# :: Word# -> Word#
-word8ToWordCompat# x = x
-
-narrow8WordCompat# :: Word# -> Word#
-narrow8WordCompat# = narrow8Word#
-#endif

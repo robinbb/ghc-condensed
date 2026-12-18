@@ -40,11 +40,7 @@ import Data.Int (Int64)
 import Data.List (unfoldr)
 import Data.Word (Word64)
 import GHC.Generics (Generic)
-#if MIN_VERSION_base(4,10,0)
 import GHC.Stats (RTSStats(..), GCDetails(..))
-#else
-import GHC.Stats (GCStats(..))
-#endif
 import Prelude.Compat
 import System.Mem (performGC, performMinorGC)
 import Text.Printf (printf)
@@ -108,7 +104,6 @@ data GCStatistics = GCStatistics
 --
 -- If you need guaranteed up-to-date stats, call 'performGC' first.
 getGCStatistics :: IO (Maybe GCStatistics)
-#if MIN_VERSION_base(4,10,0)
 -- Use RTSStats/GCDetails to gather GC stats
 getGCStatistics = do
   stats <- Stats.getRTSStats
@@ -138,31 +133,6 @@ getGCStatistics = do
     }
  `Exc.catch`
   \(_::Exc.SomeException) -> return Nothing
-#else
--- Use the old GCStats type to gather GC stats
-getGCStatistics = do
-  stats <- Stats.getGCStats
-  return $ Just GCStatistics {
-      gcStatsBytesAllocated         = bytesAllocated stats
-    , gcStatsNumGcs                 = numGcs stats
-    , gcStatsMaxBytesUsed           = maxBytesUsed stats
-    , gcStatsNumByteUsageSamples    = numByteUsageSamples stats
-    , gcStatsCumulativeBytesUsed    = cumulativeBytesUsed stats
-    , gcStatsBytesCopied            = bytesCopied stats
-    , gcStatsCurrentBytesUsed       = currentBytesUsed stats
-    , gcStatsCurrentBytesSlop       = currentBytesSlop stats
-    , gcStatsMaxBytesSlop           = maxBytesSlop stats
-    , gcStatsPeakMegabytesAllocated = peakMegabytesAllocated stats
-    , gcStatsMutatorCpuSeconds      = mutatorCpuSeconds stats
-    , gcStatsMutatorWallSeconds     = mutatorWallSeconds stats
-    , gcStatsGcCpuSeconds           = gcCpuSeconds stats
-    , gcStatsGcWallSeconds          = gcWallSeconds stats
-    , gcStatsCpuSeconds             = cpuSeconds stats
-    , gcStatsWallSeconds            = wallSeconds stats
-    }
- `Exc.catch`
-  \(_::Exc.SomeException) -> return Nothing
-#endif
 
 -- | Measure the execution of a benchmark a given number of times.
 --

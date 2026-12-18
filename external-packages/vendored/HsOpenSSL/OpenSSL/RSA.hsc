@@ -38,15 +38,8 @@ import System.IO (IO)
 import Prelude (Integer, fromIntegral)
 #include "HsOpenSSL.h"
 import Control.Monad
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 
-#if MIN_VERSION_base(4,5,0)
 import Foreign.C.Types (CInt(..))
-#else
-import Foreign.C.Types (CInt)
-#endif
 import Foreign.ForeignPtr (ForeignPtr, finalizeForeignPtr, newForeignPtr, withForeignPtr)
 import Foreign.Ptr (FunPtr, Ptr, freeHaskellFunPtr, nullFunPtr, nullPtr)
 import Foreign.Storable (Storable(..))

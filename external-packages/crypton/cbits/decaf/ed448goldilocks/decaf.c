@@ -1168,9 +1168,7 @@ crypton_decaf_error_t API_NS(point_decode_like_eddsa_and_mul_by_ratio) (
     enc2[CRYPTON_DECAF_EDDSA_448_PRIVATE_BYTES-1] &= ~0x80;
     
     mask_t succ = crypton_gf_deserialize(p->y, enc2, 0);
-#if 0 == 0
     succ &= word_is_zero(enc2[CRYPTON_DECAF_EDDSA_448_PRIVATE_BYTES-1]);
-#endif
 
     crypton_gf_sqr(p->x,p->y);
     crypton_gf_sub(p->z,ONE,p->x); /* num = 1-y^2 */

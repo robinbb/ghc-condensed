@@ -32,9 +32,6 @@ import Prelude (Num((*)))
 import Control.Exception (catch, try)
 import qualified Data.ByteString.Lazy as BSL
 import qualified Data.ByteString.Lazy.Char8 as LS8
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#endif
 import Data.Word (Word64)
 import Network.HTTP.Types.Status (requestEntityTooLarge413)
 import Network.Wai

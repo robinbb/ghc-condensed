@@ -33,7 +33,5 @@ instance Groupoid Co.Coercion where
 instance Groupoid (Eq.:~:) where
   inv = Eq.sym
 
-#if MIN_VERSION_base(4,10,0)
 instance Groupoid (Eq.:~~:) where
   inv Eq.HRefl = Eq.HRefl
-#endif

@@ -77,11 +77,7 @@ import Prelude (Num((+)), fromIntegral)
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import Data.IORef
-#if MIN_VERSION_crypton(1,1,0)
 import qualified "ram" Data.ByteArray as BA
-#else
-import qualified "memory" Data.ByteArray as BA
-#endif
 import "crypton" Crypto.Hash
 
 import Utility.Hash.Types

@@ -144,9 +144,6 @@ import Prelude (Double, Fractional((/)), Integral(div),
                 Num(abs, (*), (+), (-)), Real(toRational), RealFrac(round),
                 error, fromIntegral, type (~), ($!))
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid ((<>))
-#endif
 
 import Lens.Micro ((^.), (.~), (&), (%~), to, _1, _2, to, Lens')
 import Lens.Micro.Mtl (use, (%=))

@@ -77,13 +77,7 @@ goldenTest01 =
 
     where
         goldenTest =
-#if 1
           "cites-meijer-pandoc-3.1.8plus.golden"
-#elif 1
-          "cites-meijer-pandoc-3.0.0plus.golden"
-#else
-          "cites-meijer-pandoc-2.0.0plus.golden"
-#endif
 
 goldenTest02 :: TestTree
 goldenTest02 =
@@ -119,13 +113,7 @@ goldenTest02 =
             return output)
     where
         goldenTest =
-#if 1
           "cites-meijer-pandoc-3.1.8plus.golden"
-#elif 1
-          "cites-meijer-pandoc-3.0.0plus.golden"
-#else
-          "cites-meijer-pandoc-2.0.0plus.golden"
-#endif
 
 goldenTest03 :: TestTree
 goldenTest03 =
@@ -163,10 +151,4 @@ goldenTest03 =
             return output)
     where
         goldenTest =
-#if 1
           "cites-multiple-pandoc-3.1.8plus.golden"
-#elif 1
-          "cites-multiple-pandoc-3.0.0plus.golden"
-#else
-          "cites-multiple-pandoc-2.0.0plus.golden"
-#endif

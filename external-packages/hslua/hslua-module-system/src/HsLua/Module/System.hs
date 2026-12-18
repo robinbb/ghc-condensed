@@ -642,9 +642,7 @@ peekXdgDirectory =
     "cache"       -> pure (Left Directory.XdgCache)
     "config"      -> pure (Left Directory.XdgConfig)
     "data"        -> pure (Left Directory.XdgData)
-#if MIN_VERSION_directory(1,3,7)
     "state"       -> pure (Left Directory.XdgState)
-#endif
     "datadirs"    -> pure (Right Directory.XdgDataDirs)
     "configdirs"  -> pure (Right Directory.XdgConfigDirs)
     s             -> failPeek $

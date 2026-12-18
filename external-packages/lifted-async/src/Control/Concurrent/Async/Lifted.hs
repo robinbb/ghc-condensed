@@ -83,9 +83,6 @@ import Control.Monad.Trans.Control
 import qualified Control.Concurrent.Async as A
 import qualified Control.Exception.Lifted as E
 
-#if !MIN_VERSION_base(4, 11, 0)
-import Data.Semigroup (Semigroup((<>)))
-#endif
 
 -- | Generalized version of 'A.async'.
 async :: MonadBaseControl IO m => m a -> m (Async (StM m a))

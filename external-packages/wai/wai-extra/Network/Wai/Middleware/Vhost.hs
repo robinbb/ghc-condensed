@@ -19,9 +19,6 @@ import Data.Monoid (Monoid(mappend))
 import System.IO (IO)
 
 import qualified Data.ByteString as BS
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid (mappend)
-#endif
 import Data.Text (Text)
 import qualified Data.Text.Encoding as TE
 import Network.HTTP.Types as H

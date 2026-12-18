@@ -9,9 +9,7 @@
 
 module Test.Framework (
         module Test.Framework,
-#if MIN_VERSION_tasty(1,5,4)
         inOrderTestGroup
-#endif
 ) where
 
 import Data.String (fromString)
@@ -964,7 +962,3 @@ ingredients opts =
         ++ [ rerunningTests [consoleTestReporter] ]
 
 -- Prior to tasty 1.5.4, testGroup ran in order.
-#if ! MIN_VERSION_tasty(1,5,4)
-inOrderTestGroup :: TestName -> [TestTree] -> TestTree
-inOrderTestGroup = testGroup
-#endif

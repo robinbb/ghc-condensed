@@ -43,9 +43,6 @@ import Prelude (Integer, Num((+), (-)), RealFloat(isNaN), error,
 import           Data.Bits
 import           Data.Int
 
-#if ! MIN_VERSION_base(4,11,0)
-import           Data.Monoid
-#endif
 
 import           Data.Word
 import           Foreign.Ptr
@@ -59,9 +56,7 @@ import qualified Data.ByteString.Builder.Prim.Internal as PI
 import qualified Data.ByteString.Lazy                  as L
 import qualified Data.Text                             as T
 import qualified Data.Text.Encoding                    as T
-#if MIN_VERSION_text(2,0,0)
 import qualified Data.Text.Foreign                     as T
-#endif
 
 import           Control.Exception.Base                (assert)
 import           GHC.Exts
@@ -78,9 +73,6 @@ import           GHC.Integer.GMP.Internals             (BigNat)
 #endif
 #endif
 
-#if __GLASGOW_HASKELL__ < 710
-import           GHC.Word
-#endif
 
 import qualified Codec.CBOR.ByteArray.Sliced           as BAS
 import           Codec.CBOR.Encoding
@@ -328,11 +320,7 @@ intMP =
       where
         sign :: Word     -- extend sign to whole length
         sign = fromIntegral (n `unsafeShiftR` intBits)
-#if MIN_VERSION_base(4,7,0)
         intBits = finiteBitSize (undefined :: Int) - 1
-#else
-        intBits = bitSize (undefined :: Int) - 1
-#endif
 
         mt   :: Word8    -- select major type
         mt   = fromIntegral (sign .&. 0x20)
@@ -366,11 +354,7 @@ int64MP =
       where
         sign :: Word64   -- extend sign to whole length
         sign = fromIntegral (n `unsafeShiftR` intBits)
-#if MIN_VERSION_base(4,7,0)
         intBits = finiteBitSize (undefined :: Int64) - 1
-#else
-        intBits = bitSize (undefined :: Int64) - 1
-#endif
 
         mt   :: Word8    -- select major type
         mt   = fromIntegral (sign .&. 0x20)
@@ -433,13 +417,7 @@ bytesBeginMP = constHeader 0x5f
 
 stringMP :: T.Text -> B.Builder
 stringMP t =
-#if MIN_VERSION_text(2,0,0)
     P.primBounded stringLenMP (fromIntegral $ T.lengthWord8 t) <> T.encodeUtf8Builder t
-#else
-    P.primBounded stringLenMP (fromIntegral $ S.length bs) <> B.byteString bs
-  where
-    bs  = T.encodeUtf8 t
-#endif
 
 stringLenMP :: P.BoundedPrim Word
 stringLenMP =
@@ -692,11 +670,7 @@ bigNatToBuilder = bigNatBuilder
     bigNatBuilder :: BigNat -> B.Builder
     bigNatBuilder bigNat =
         let sizeW = bigNatSizeInBytes bigNat
-#if MIN_VERSION_bytestring(0,10,12)
             bounded = PI.boundedPrim (fromIntegral sizeW) (dumpBigNat sizeW)
-#else
-            bounded = PI.boudedPrim (fromIntegral sizeW) (dumpBigNat sizeW)
-#endif
         in P.primBounded bytesLenMP sizeW <> P.primBounded bounded bigNat
 
     dumpBigNat :: Word -> BigNat -> Ptr a -> IO (Ptr a)

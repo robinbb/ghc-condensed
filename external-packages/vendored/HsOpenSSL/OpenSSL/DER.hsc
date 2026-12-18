@@ -19,9 +19,6 @@ import Data.Eq (Eq((==)))
 import System.IO (IO)
 import Prelude (fromIntegral)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 import           OpenSSL.RSA                (RSA, RSAKey, RSAKeyPair, RSAPubKey,
                                              absorbRSAPtr, withRSAPtr)
 

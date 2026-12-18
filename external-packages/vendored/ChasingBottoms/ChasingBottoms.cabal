@@ -154,8 +154,7 @@ library
 
     default-language: Haskell2010
 
-    if impl(ghc >= 7.4.1)
-      ghc-options: -fpedantic-bottoms
+    ghc-options: -fpedantic-bottoms
 
     build-depends: QuickCheck >= 2.10 && < 2.18,
                    mtl >= 2 && < 2.4,

@@ -1,8 +1,6 @@
 {-# OPTIONS_HADDOCK not-home #-}
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE DeriveGeneric #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -86,14 +84,8 @@ import qualified Text.PrettyPrint.Annotated.HughesPJ as Ann
 
 import Control.DeepSeq ( NFData(rnf) )
 import Data.Function   ( on )
-#if __GLASGOW_HASKELL__ >= 803
 import Prelude         hiding ( (<>) )
-#endif
-#if __GLASGOW_HASKELL__ >= 800
 import qualified Data.Semigroup as Semi ( Semigroup((<>)) )
-#elif __GLASGOW_HASKELL__ < 709
-import Data.Monoid     ( Monoid(mempty, mappend)  )
-#endif
 import Data.String     ( IsString(fromString) )
 
 import GHC.Generics
@@ -112,9 +104,7 @@ infixl 5 $$, $+$
 -- | The abstract type of documents. A Doc represents a /set/ of layouts. A
 -- Doc with no occurrences of Union or NoDoc represents just one layout.
 newtype Doc = Doc (Ann.Doc ())
-#if __GLASGOW_HASKELL__ >= 701
                     deriving (Generic)
-#endif
 
 liftList :: ([Ann.Doc ()] -> Ann.Doc ()) -> ([Doc] -> Doc)
 liftList f ds = Doc (f [ d | Doc d <- ds ])
@@ -130,18 +120,12 @@ liftBinary f (Doc a) (Doc b) = Doc (f a b)
 type RDoc = Doc
 
 -- Combining @Doc@ values
-#if __GLASGOW_HASKELL__ >= 800
 instance Semi.Semigroup Doc where
     (<>) = (Text.PrettyPrint.HughesPJ.<>)
 
 instance Monoid Doc where
     mempty  = empty
     mappend = (Semi.<>)
-#else
-instance Monoid Doc where
-    mempty  = empty
-    mappend = (<>)
-#endif
 
 instance IsString Doc where
     fromString = text

@@ -47,11 +47,7 @@ makeLenses ''Editor
 -- | Wrapper for 'E.editorText' specialized to 'Text'
 editorText :: n -> ([Text] -> Widget n)-> Maybe Int -> Text -> Editor n
 editorText name draw linum content =
-#if MIN_VERSION_brick(0,19,0)
   Editor (E.editorText name linum content) draw
-#else
-  Editor (E.editorText name draw linum content) draw
-#endif
 
 -- | Wrapper for 'E.getEditContents' specialized to 'Text'
 getEditContents :: Editor n -> [Text]
@@ -101,8 +97,4 @@ handleEditorEvent event = case event of
 -- | Wrapper for 'E.renderEditor' specialized to 'Text'
 renderEditor :: (Ord n, Show n) => Bool -> Editor n -> Widget n
 renderEditor focus edit =
-#if MIN_VERSION_brick(0,19,0)
   E.renderEditor (edit^.drawingFunction) focus (edit^.origEditor)
-#else
-  E.renderEditor focus (edit^.origEditor)
-#endif

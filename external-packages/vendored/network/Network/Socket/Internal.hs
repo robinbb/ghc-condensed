@@ -67,11 +67,7 @@ import GHC.Conc (threadWaitRead, threadWaitWrite)
 #if defined(mingw32_HOST_OS)
 import Control.Exception (evaluate)
 import System.IO.Unsafe (unsafePerformIO)
-# if __GLASGOW_HASKELL__ >= 707
 import GHC.IO.Exception (IOErrorType(..), IOException(..))
-# else
-import GHC.IOBase (IOErrorType(..), IOException(..))
-# endif
 import System.IO.Error (ioeSetErrorString, mkIOError)
 #else
 import Foreign.C.Error (throwErrno, throwErrnoIfMinus1Retry,

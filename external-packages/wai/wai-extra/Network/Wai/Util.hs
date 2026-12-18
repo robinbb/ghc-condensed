@@ -25,8 +25,4 @@ trimWS = dropWhileEnd (== _space) . S.dropWhile (== _space)
 
 -- | Dropping all 'Word8's from the end that satisfy the predicate.
 dropWhileEnd :: (Word8 -> Bool) -> S.ByteString -> S.ByteString
-#if MIN_VERSION_bytestring(0,10,12)
 dropWhileEnd = S.dropWhileEnd
-#else
-dropWhileEnd p = fst . S.spanEnd p
-#endif

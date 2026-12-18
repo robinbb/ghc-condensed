@@ -18,9 +18,6 @@ import Control.Monad (Monad(return, (>>=)))
 import Data.Eq (Eq((==)))
 import System.IO (IO)
 
-#if (!defined(__GLASGOW_HASKELL__) || (__GLASGOW_HASKELL__ < 700)) && !defined(__MHS__)
-#define OLD_EXCEPTIONS
-#endif
 
 #if defined(NO_EXCEPTIONS)
 #else

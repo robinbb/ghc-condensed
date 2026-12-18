@@ -2,11 +2,7 @@
 
 #ifndef HASKELL98
 {-# LANGUAGE TypeOperators #-}
-# if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-# elif __GLASGOW_HASKELL__ >= 702
-{-# LANGUAGE Trustworthy #-}
-# endif
 #endif
 -- |
 -- Module      :  Control.Applicative.Lift
@@ -48,7 +44,7 @@ import Data.Traversable (Traversable(traverse))
 #ifndef HASKELL98
 # ifdef GENERIC_DERIVING
 import Generics.Deriving.Base
-# elif __GLASGOW_HASKELL__ >= 702
+#else
 import GHC.Generics
 # endif
 #endif
@@ -58,7 +54,6 @@ import GHC.Generics
 data Lift f a = Pure a | Other (f a)
 
 #ifndef HASKELL98
-# if __GLASGOW_HASKELL__ >= 702 || defined(GENERIC_DERIVING)
 -- Generic(1) instances for Lift
 instance Generic (Lift f a) where
   type Rep (Lift f a) = D1 D1'Lift (C1 C1_0'Lift (S1 NoSelector (Rec0 a)) :+: C1 C1_1'Lift (S1 NoSelector (Rec0 (f a))))
@@ -87,7 +82,6 @@ instance Constructor C1_1'Lift where
 data D1'Lift
 data C1_0'Lift
 data C1_1'Lift
-# endif
 #endif
 
 instance (Eq1 f) => Eq1 (Lift f) where

@@ -1,7 +1,5 @@
 {-# LANGUAGE BangPatterns, CPP #-}
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-} -- Imports internal modules
-#endif
 {-# OPTIONS_GHC -Wno-orphans -Wno-deprecations #-}
 
 -- |
@@ -126,10 +124,6 @@ module Data.Attoparsec.ByteString.Char8
     , I.atEnd
     ) where
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative (pure, (*>), (<*), (<$>))
-import Data.Word (Word)
-#endif
 import Control.Applicative ((<|>))
 import Control.Monad (void, when)
 import Data.Attoparsec.ByteString.FastSet (charClass, memberChar)

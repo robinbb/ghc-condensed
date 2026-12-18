@@ -74,9 +74,6 @@ import Data.Scientific (Scientific)
 import Data.Text (Text)
 import Data.Vector (Vector)
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup ((<>))
-#endif
 
 import qualified Data.Aeson.Key as Key
 import qualified Data.Aeson.KeyMap as KM

@@ -32,9 +32,6 @@ import qualified Data.Text.Lazy.Builder            as B
 import qualified Data.Text.Lazy.Builder.Int        as B (decimal)
 import qualified Data.Time.LocalTime               as Local
 
-#if !MIN_VERSION_base(4,11,0)
-import           Data.Semigroup                    ((<>))
-#endif
 
 buildDay :: Day -> Builder
 buildDay dd = buildYear yr <> char7 '-' <> digits2 m <> char7 '-' <> digits2 d

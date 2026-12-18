@@ -7,11 +7,9 @@
 
 module Test.QuickCheck.Classes.Generic
   (
-#if MIN_VERSION_base(4,5,0)
     genericLaws
 #if HAVE_UNARY_LAWS
   , generic1Laws
-#endif
 #endif
   ) where
 
@@ -22,7 +20,6 @@ import Data.Eq (Eq((==)))
 import Text.Show (Show(showsPrec))
 import Prelude (Integer)
 
-#if MIN_VERSION_base(4,5,0)
 import Control.Applicative
 import Data.Semigroup as SG
 import Data.Monoid as MD
@@ -113,4 +110,3 @@ fromToInverse1 _ = property $ \(GApply (r :: Rep1 f Integer)) -> eq1 r (from1 ((
 
 #endif
 
-#endif

@@ -56,9 +56,6 @@ import Control.Exception (assert)
 #endif
 import Data.Bits ((.&.), shiftL, shiftR)
 import Data.ByteString (ByteString)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup(..))
-#endif
 import Data.Word (Word32, Word8)
 import Foreign.Storable (pokeElemOff)
 import Data.Text.Encoding.Error (OnDecodeError)
@@ -262,7 +259,6 @@ validateUtf8ChunkFrom ofs bs k
   -- B.isValidUtf8 is buggy before bytestring-0.11.5.3 / bytestring-0.12.1.0.
   -- MIN_VERSION_bytestring does not allow us to differentiate
   -- between 0.11.5.2 and 0.11.5.3 so no choice except demanding 0.12.1+.
-#if defined(SIMDUTF) || MIN_VERSION_bytestring(0,12,1)
   | guessUtf8Boundary > 0 &&
     -- the rest of the bytestring is valid utf-8 up to the boundary
     (
@@ -285,10 +281,6 @@ validateUtf8ChunkFrom ofs bs k
       | isBoundary 2 (0xe0 <=) = len - 2  -- pre-last char starts a three-or-four-byte code point
       | isBoundary 3 (0xf0 <=) = len - 3  -- third to last char starts a four-byte code point
       | otherwise = len
-#else
-  = slowValidateUtf8ChunkFrom ofs
-  where
-#endif
     -- A pure Haskell implementation of validateUtf8More.
     -- Ideally the primitives 'B.isValidUtf8' or 'c_is_valid_utf8' should give us
     -- indices to let us avoid this function.

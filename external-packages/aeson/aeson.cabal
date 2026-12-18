@@ -106,11 +106,7 @@ library
   build-depends:
     , time-compat  >=1.9.6 && <1.10
 
-  if !impl(ghc >=9.4)
-    build-depends: generically >=0.1 && <0.2
 
-  if !impl(ghc >=9.0)
-    build-depends: integer-gmp
 
   -- Other dependencies
   build-depends:
@@ -233,11 +229,7 @@ test-suite aeson-tests
     , uuid-types
     , vector
 
-  if !impl(ghc >=9.0)
-    build-depends: integer-gmp
 
-  if impl(ghc >=9.2 && <9.7)
-    build-depends: nothunks >=0.1.4 && <0.4
 
 source-repository head
   type:     git

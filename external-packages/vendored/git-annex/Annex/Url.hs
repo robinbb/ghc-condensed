@@ -63,10 +63,8 @@ import Network.HTTP.Client.Restricted
 import Network.Connection
 import Text.Read
 import qualified Data.Set as S
-#if MIN_VERSION_tls(2,0,0)
 import qualified Network.Connection as NC
 import qualified Network.TLS as TLS
-#endif
 import Network.Connection.Internal (ConnectionContext(..))
 import Data.X509.CertificateStore
 
@@ -163,11 +161,9 @@ getUrlOptions mgc = Annex.getState Annex.urloptions >>= \case
                 -- In tls-2.0, the default was changed from
                 -- TLS.AllowEMS to TLS.RequireEMS.
                 tlssettings
-#if MIN_VERSION_tls(2,0,0)
                         | annexAllowInsecureHttps gc = Just $
                                 NC.TLSSettingsSimple False False False
                                 def { TLS.supportedExtendedMainSecret = TLS.AllowEMS }
-#endif
                         | otherwise = Nothing
         
                 managersettings ctx = case tlssettings of

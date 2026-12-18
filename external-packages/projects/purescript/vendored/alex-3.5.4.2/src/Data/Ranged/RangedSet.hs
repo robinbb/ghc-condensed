@@ -41,9 +41,6 @@ import Text.Show (Show)
 
 import Data.Ranged.Boundaries
 import Data.Ranged.Ranges
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-#endif
 
 import qualified Data.List as List
 

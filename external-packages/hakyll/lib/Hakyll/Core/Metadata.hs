@@ -27,17 +27,10 @@ import Text.Show (Show(show))
 
 --------------------------------------------------------------------------------
 import           Control.Monad                  (forM)
-#if !MIN_VERSION_base(4,13,0)
-import           Control.Monad.Fail             (MonadFail)
-#endif
 import           Data.Binary                    (Binary (..), getWord8,
                                                  putWord8, Get)
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.KeyMap              as KeyMap
 import qualified Data.Aeson.Key                 as AK
-#else
-import qualified Data.HashMap.Strict            as KeyMap
-#endif
 import qualified Data.Set                       as S
 import qualified Data.Text                      as T
 import qualified Data.Vector                    as V
@@ -158,7 +151,6 @@ instance Binary BinaryYaml where
 
 
 --------------------------------------------------------------------------------
-#if MIN_VERSION_aeson(2,0,0)
 keyFromString :: String -> AK.Key
 keyFromString = AK.fromString
 
@@ -167,13 +159,3 @@ keyToText = AK.toText
 
 keyFromText :: T.Text -> AK.Key
 keyFromText = AK.fromText
-#else
-keyFromString :: String -> T.Text
-keyFromString = T.pack
-
-keyToText :: T.Text -> T.Text
-keyToText = id
-
-keyFromText :: T.Text -> T.Text
-keyFromText = id
-#endif

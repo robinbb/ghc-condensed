@@ -18,9 +18,6 @@ import System.IO (IO)
 
 import Control.Monad (forM_)
 import Data.ByteString (ByteString)
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#endif
 import Network.HTTP.Types (methodPost, status200, status301, status307)
 import Network.Wai
 import Test.Hspec

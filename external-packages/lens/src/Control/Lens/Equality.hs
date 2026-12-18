@@ -2,9 +2,6 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE Trustworthy #-}
 
-#if __GLASGOW_HASKELL__ >= 806
-#else
-#endif
 
 -----------------------------------------------------------------------------
 -- |

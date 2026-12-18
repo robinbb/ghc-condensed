@@ -2,8 +2,6 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE Trustworthy #-}
-#if !MIN_VERSION_base(4, 9, 0)
-#endif
 
 -- This is needed because ErrorT is deprecated.
 {-# OPTIONS_GHC -Wno-deprecations #-}
@@ -54,10 +52,7 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mappend, mempty))
 
 import Control.Applicative
-#if MIN_VERSION_mtl(2, 3, 0)
 import Control.Monad (liftM, liftM2)
-#else
-#endif
 import Control.Monad.Reader as Reader
 import Control.Monad.State as State
 import Control.Monad.Trans.State.Lazy as Lazy
@@ -66,10 +61,6 @@ import Control.Monad.Trans.Writer.Lazy as Lazy
 import Control.Monad.Trans.Writer.Strict as Strict
 import Control.Monad.Trans.RWS.Lazy as Lazy
 import Control.Monad.Trans.RWS.Strict as Strict
-#if !MIN_VERSION_transformers(0, 6, 0)
-import Control.Monad.Trans.Error
-import Control.Monad.Trans.List
-#endif
 import Control.Monad.Trans.Except
 import Control.Monad.Trans.Identity
 import Control.Monad.Trans.Maybe
@@ -77,13 +68,8 @@ import Control.Monad.Trans.Maybe
 import Lens.Micro
 import Lens.Micro.Internal
 
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid
-#endif
 
-#if MIN_VERSION_base(4,9,0)
 import Data.Kind (Type)
-#endif
 
 
 ------------------------------------------------------------------------------
@@ -91,11 +77,7 @@ import Data.Kind (Type)
 ------------------------------------------------------------------------------
 
 -- | This type family is used by 'Zoom' to describe the common effect type.
-#if MIN_VERSION_base(4,9,0)
 type family Zoomed (m :: Type -> Type) :: Type -> Type -> Type
-#else
-type family Zoomed (m :: * -> *) :: * -> * -> *
-#endif
 type instance Zoomed (Strict.StateT _ z) = Focusing z
 type instance Zoomed (Lazy.StateT _ z) = Focusing z
 type instance Zoomed (ReaderT _ m) = Zoomed m
@@ -104,10 +86,6 @@ type instance Zoomed (Strict.RWST _ w _ z) = FocusingWith w z
 type instance Zoomed (Lazy.RWST _ w _ z) = FocusingWith w z
 type instance Zoomed (Strict.WriterT w m) = FocusingPlus w (Zoomed m)
 type instance Zoomed (Lazy.WriterT w m) = FocusingPlus w (Zoomed m)
-#if !MIN_VERSION_transformers(0, 6, 0)
-type instance Zoomed (ListT m) = FocusingOn [] (Zoomed m)
-type instance Zoomed (ErrorT e m) = FocusingErr e (Zoomed m)
-#endif
 type instance Zoomed (MaybeT m) = FocusingMay (Zoomed m)
 type instance Zoomed (ExceptT e m) = FocusingErr e (Zoomed m)
 
@@ -199,18 +177,11 @@ newtype May a = May { getMay :: Maybe a }
 instance Monoid a => Monoid (May a) where
   mempty = May (Just mempty)
   {-# INLINE mempty #-}
-#if !MIN_VERSION_base(4,11,0)
-  May Nothing `mappend` _ = May Nothing
-  _ `mappend` May Nothing = May Nothing
-  May (Just a) `mappend` May (Just b) = May (Just (mappend a b))
-  {-# INLINE mappend #-}
-#else
 instance Semigroup a => Semigroup (May a) where
   May Nothing <> _ = May Nothing
   _ <> May Nothing = May Nothing
   May (Just a) <> May (Just b) = May (Just (a <> b))
   {-# INLINE (<>) #-}
-#endif
 
 ------------------------------------------------------------------------------
 -- FocusingMay
@@ -239,18 +210,11 @@ newtype Err e a = Err { getErr :: Either e a }
 instance Monoid a => Monoid (Err e a) where
   mempty = Err (Right mempty)
   {-# INLINE mempty #-}
-#if !MIN_VERSION_base(4,11,0)
-  Err (Left e) `mappend` _ = Err (Left e)
-  _ `mappend` Err (Left e) = Err (Left e)
-  Err (Right a) `mappend` Err (Right b) = Err (Right (mappend a b))
-  {-# INLINE mappend #-}
-#else
 instance Semigroup a => Semigroup (Err e a) where
   Err (Left e) <> _ = Err (Left e)
   _ <> Err (Left e) = Err (Left e)
   Err (Right a) <> Err (Right b) = Err (Right (a <> b))
   {-# INLINE (<>) #-}
-#endif
 
 ------------------------------------------------------------------------------
 -- FocusingErr
@@ -405,15 +369,6 @@ instance (Monoid w, Zoom m n s t) => Zoom (Lazy.WriterT w m) (Lazy.WriterT w n) 
   zoom l = Lazy.WriterT . zoom (\afb -> unfocusingPlus #. l (FocusingPlus #. afb)) . Lazy.runWriterT
   {-# INLINE zoom #-}
 
-#if !MIN_VERSION_mtl(2, 3, 0) && !MIN_VERSION_transformers(0, 6, 0)
-instance Zoom m n s t => Zoom (ListT m) (ListT n) s t where
-  zoom l = ListT . zoom (\afb -> unfocusingOn . l (FocusingOn . afb)) . runListT
-  {-# INLINE zoom #-}
-
-instance (Error e, Zoom m n s t) => Zoom (ErrorT e m) (ErrorT e n) s t where
-  zoom l = ErrorT . liftM getErr . zoom (\afb -> unfocusingErr #. l (FocusingErr #. afb)) . liftM Err . runErrorT
-  {-# INLINE zoom #-}
-#endif
 
 instance Zoom m n s t => Zoom (MaybeT m) (MaybeT n) s t where
   zoom l = MaybeT . liftM getMay . zoom (\afb -> unfocusingMay #. l (FocusingMay #. afb)) . liftM May . runMaybeT
@@ -430,11 +385,7 @@ instance Zoom m n s t => Zoom (ExceptT e m) (ExceptT e n) s t where
 ------------------------------------------------------------------------------
 
 -- | This type family is used by 'Magnify' to describe the common effect type.
-#if MIN_VERSION_base(4,9,0)
 type family Magnified (m :: Type -> Type) :: Type -> Type -> Type
-#else
-type family Magnified (m :: * -> *) :: * -> * -> *
-#endif
 type instance Magnified (ReaderT _ m) = Effect m
 type instance Magnified ((->)_) = Const
 type instance Magnified (Strict.RWST _ w s m) = EffectRWS w s m
@@ -542,14 +493,9 @@ instance Functor (Effect m r) where
 instance (Monad m, Monoid r) => Monoid (Effect m r a) where
   mempty = Effect (return mempty)
   {-# INLINE mempty #-}
-#if !MIN_VERSION_base(4,11,0)
-  Effect ma `mappend` Effect mb = Effect (liftM2 mappend ma mb)
-  {-# INLINE mappend #-}
-#else
 instance (Monad m, Semigroup r) => Semigroup (Effect m r a) where
   Effect ma <> Effect mb = Effect (liftM2 (<>) ma mb)
   {-# INLINE (<>) #-}
-#endif
 
 instance (Monad m, Monoid r) => Applicative (Effect m r) where
   pure _ = Effect (return mempty)

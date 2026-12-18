@@ -22,14 +22,8 @@ import Data.Int (Int)
 
 import Control.Concurrent.STM.TVar(TVar)
 
-#if __GLASGOW_HASKELL__ < 707
-#include "Typeable.h"
-#endif
 
 newtype SSem = SSem (TVar Int)
              deriving ( Eq
                       )
 
-#if __GLASGOW_HASKELL__ < 707
-INSTANCE_TYPEABLE0(SSem,semTc,"SSem")
-#endif

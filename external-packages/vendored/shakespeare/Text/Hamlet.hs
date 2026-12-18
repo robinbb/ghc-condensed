@@ -126,9 +126,6 @@ docsToExp env hr scope docs = do
         [] -> [|return ()|]
         [x] -> return x
         _ -> return $ DoE
-#if MIN_VERSION_template_haskell(2,17,0) && !MIN_VERSION_template_haskell(2,25,0)
-                Nothing
-#endif
                 $ map NoBindS exps
 
 unIdent :: Ident -> String
@@ -173,11 +170,7 @@ conToStr (DCUnqualified (Ident x)) = x
 conToStr (DCQualified (Module xs) (Ident x)) = intercalate "." $ xs ++ [x]
 
 conP :: Name -> [Pat] -> Pat
-#if MIN_VERSION_template_haskell(2,18,0)
 conP name = ConP name []
-#else
-conP = ConP
-#endif
 
 -- Wildcards bind all of the unbound fields to variables whose name
 -- matches the field name.
@@ -275,9 +268,7 @@ docToExp env hr scope (DocCond conds final) = do
         let d' = derefToExp ((specialOrIdent, VarE 'or):scope) d
         docs' <- docsToExp env hr scope docs
         return $ TupE
-#if MIN_VERSION_template_haskell(2,16,0)
           $ map Just
-#endif
           [d', docs']
 docToExp env hr scope (DocCase deref cases) = do
     let exp_ = derefToExp scope deref
@@ -589,9 +580,7 @@ hamletFileReloadWithSettings hrr settings fp = do
         d' <- lift d
         c' <- toExp vt
         return $ TupE
-#if MIN_VERSION_template_haskell(2,16,0)
           $ map Just
-#endif
           [d', c' `AppE` derefToExp [] d]
       where
         toExp = c

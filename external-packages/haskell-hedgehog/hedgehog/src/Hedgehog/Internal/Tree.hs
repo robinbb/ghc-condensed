@@ -4,8 +4,6 @@
 {-# LANGUAGE DoAndIfThenElse #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE UndecidableInstances #-} -- MonadBase
-#if __GLASGOW_HASKELL__ < 802
-#endif
 module Hedgehog.Internal.Tree (
     Tree
   , data Tree
@@ -41,9 +39,6 @@ module Hedgehog.Internal.Tree (
   , renderT
   ) where
 
-#if !MIN_VERSION_base(4,18,0)
-import           Control.Applicative (liftA2)
-#endif
 import           Control.Applicative (Alternative(..))
 import           Control.Exception.Safe (Exception)
 import           Control.Monad (MonadPlus(..), guard, join)
@@ -86,9 +81,7 @@ type Tree =
 pattern Tree :: NodeT Identity a -> Tree a
 pattern Tree node =
   TreeT (Identity node)
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE Tree #-}
-#endif
 
 -- | An effectful tree, each node in the tree can have an effect before it is
 --   produced.
@@ -107,9 +100,7 @@ instance MonadBaseControl b m => MonadBaseControl b (TreeT m) where
 --
 type Node =
   NodeT Identity
-#if __GLASGOW_HASKELL__ >= 802
 {-# COMPLETE Node #-}
-#endif
 
 -- | Pattern to ease construction / deconstruction of pure nodes.
 --

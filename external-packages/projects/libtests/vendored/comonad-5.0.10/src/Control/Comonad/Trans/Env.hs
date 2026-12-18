@@ -71,14 +71,7 @@ import Control.Comonad.Hoist.Class
 import Control.Comonad.Trans.Class
 import Data.Data
 import Data.Functor.Identity
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 
-#ifdef __MHS__
-import Data.Foldable
-import Data.Traversable
-#endif
 
 -- $setup
 -- >>> import Control.Comonad

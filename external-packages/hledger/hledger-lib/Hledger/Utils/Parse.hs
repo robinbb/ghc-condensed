@@ -379,11 +379,7 @@ reparseExcerpt (SourceExcerpt offset txt) p = do
 
   where
     offsetInitialState :: Int -> s ->
-#if MIN_VERSION_megaparsec(8,0,0)
       State s e
-#else
-      State s
-#endif
     offsetInitialState initialOffset s = State
       { stateInput  = s
       , stateOffset = initialOffset
@@ -394,9 +390,7 @@ reparseExcerpt (SourceExcerpt offset txt) p = do
         , pstateTabWidth = defaultTabWidth
         , pstateLinePrefix = ""
         }
-#if MIN_VERSION_megaparsec(8,0,0)
       , stateParseErrors = []
-#endif
       }
 
 --- * Pretty-printing custom parse errors

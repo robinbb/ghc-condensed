@@ -48,10 +48,6 @@ instance (Contravariant f, Applicative f) => Semigroup (Folding f a) where
 instance (Contravariant f, Applicative f) => Monoid (Folding f a) where
   mempty = Folding noEffect
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  Folding fr `mappend` Folding fs = Folding (fr *> fs)
-  {-# INLINE mappend #-}
-#endif
 
 ------------------------------------------------------------------------------
 -- Traversed
@@ -70,10 +66,6 @@ instance Applicative f => Semigroup (Traversed a f) where
 instance Applicative f => Monoid (Traversed a f) where
   mempty = Traversed (pure (error "Traversed: value used"))
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  Traversed ma `mappend` Traversed mb = Traversed (ma *> mb)
-  {-# INLINE mappend #-}
-#endif
 
 ------------------------------------------------------------------------------
 -- TraversedF
@@ -91,10 +83,6 @@ instance Apply f => Semigroup (TraversedF a f) where
 instance (Apply f, Applicative f) => Monoid (TraversedF a f) where
   mempty = TraversedF (pure (error "TraversedF: value used"))
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  TraversedF ma `mappend` TraversedF mb = TraversedF (ma *> mb)
-  {-# INLINE mappend #-}
-#endif
 
 ------------------------------------------------------------------------------
 -- Sequenced
@@ -114,10 +102,6 @@ instance Monad m => Semigroup (Sequenced a m) where
 instance Monad m => Monoid (Sequenced a m) where
   mempty = Sequenced (return (error "Sequenced: value used"))
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  Sequenced ma `mappend` Sequenced mb = Sequenced (ma >> mb)
-  {-# INLINE mappend #-}
-#endif
 
 ------------------------------------------------------------------------------
 -- NonEmptyDList
@@ -152,10 +136,6 @@ instance Semigroup (Leftmost a) where
 instance Monoid (Leftmost a) where
   mempty = LPure
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-  {-# INLINE mappend #-}
-#endif
 
 -- | Extract the 'Leftmost' element. This will fairly eagerly determine that it can return 'Just'
 -- the moment it sees any element at all.
@@ -183,10 +163,6 @@ instance Semigroup (Rightmost a) where
 instance Monoid (Rightmost a) where
   mempty = RPure
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-  {-# INLINE mappend #-}
-#endif
 
 -- | Extract the 'Rightmost' element. This will fairly eagerly determine that it can return 'Just'
 -- the moment it sees any element at all.

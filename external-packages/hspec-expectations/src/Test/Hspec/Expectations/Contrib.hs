@@ -17,20 +17,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Exception
 import Test.HUnit.Lang (HUnitFailure(..), FailureReason(..))
 
-#if MIN_VERSION_base(4,7,0)
 import Data.Either
-#else
-
-isLeft :: Either a b -> Bool
-{-# DEPRECATED isLeft "use Data.Either.Compat.isLeft from package base-compat instead" #-}
-isLeft (Left  _) = True
-isLeft (Right _) = False
-
-isRight :: Either a b -> Bool
-{-# DEPRECATED isRight "use Data.Either.Compat.isRight from package base-compat instead" #-}
-isRight (Left  _) = False
-isRight (Right _) = True
-#endif
 
 -- |
 -- If you have a test case that has multiple assertions, you can use the

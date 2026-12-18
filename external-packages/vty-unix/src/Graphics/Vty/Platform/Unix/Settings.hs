@@ -25,12 +25,6 @@ import System.IO (IO)
 
 import Control.Exception (Exception(..), throwIO)
 import Control.Monad (when, void)
-#if !(MIN_VERSION_base(4,8,0))
-import Data.Monoid (Monoid(..))
-#endif
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 import System.Environment (lookupEnv)
 import System.IO (Handle, BufferMode(..), hReady, hSetBuffering, hGetChar, stdin)
 import System.Posix.IO (stdInput, stdOutput)

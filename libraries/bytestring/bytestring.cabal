@@ -105,8 +105,6 @@ library
   import:          language
   build-depends:   base >= 4.11 && < 5, ghc-prim, deepseq, template-haskell
 
-  if impl(ghc < 9.4)
-    build-depends: data-array-byte >= 0.1 && < 0.2
 
   exposed-modules: Data.ByteString
                    Data.ByteString.Char8
@@ -176,8 +174,6 @@ library
 
     -- No need to link to libgcc on ghc-9.4 and later which uses a clang-based
     -- toolchain.
-    if os(windows) && impl(ghc < 9.3)
-      extra-libraries:  gcc
 
   if arch(aarch64)
     -- The libffi in Apple's darwin toolchain doesn't
@@ -236,8 +232,7 @@ benchmark bytestring-bench
   hs-source-dirs:   bench
 
   ghc-options:      -O2 "-with-rtsopts=-A32m"
-  if impl(ghc >= 8.6)
-    ghc-options:    -fproc-alignment=64
+  ghc-options:    -fproc-alignment=64
   build-depends:    base,
                     bytestring,
                     deepseq,

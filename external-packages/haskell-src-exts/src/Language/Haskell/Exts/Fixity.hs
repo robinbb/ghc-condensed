@@ -43,9 +43,6 @@ import qualified Control.Monad.Fail as Fail
 import Data.Traversable (mapM)
 import Data.Maybe (fromMaybe)
 import Data.Data hiding (Fixity)
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative ((<$))
-#endif
 import Prelude hiding (mapM)
 import qualified Data.List.NonEmpty as NE
 

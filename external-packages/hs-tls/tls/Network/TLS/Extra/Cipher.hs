@@ -590,13 +590,8 @@ sortOptimized = concatMap f
     -- against either version -- the names are pattern synonyms now -- so
     -- nothing but this guard says which one is right for which.
     f (SetAead gcm chacha ccm)
-#if MIN_VERSION_crypton(2,2,0)
         | not hasAESAcceleration = chacha ++ gcm ++ ccm
         | not hasGHASHAcceleration = ccm ++ chacha ++ gcm
-#else
-        | AESNI `notElem` processorOptions = chacha ++ gcm ++ ccm
-        | PCLMUL `notElem` processorOptions = ccm ++ chacha ++ gcm
-#endif
         | otherwise = gcm ++ ccm ++ chacha
     f (SetOther ciphers) = ciphers
 

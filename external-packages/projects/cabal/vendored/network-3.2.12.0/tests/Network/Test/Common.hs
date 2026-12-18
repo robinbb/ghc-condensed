@@ -27,9 +27,6 @@ module Network.Test.Common
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.String (fromString)
 
-#if __GLASGOW_HASKELL__ < 709
-import Control.Applicative ((<$>))
-#endif
 import Control.Concurrent (ThreadId, forkIO, myThreadId)
 import Control.Concurrent.MVar (MVar, newEmptyMVar, putMVar, takeMVar, readMVar)
 import qualified Control.Exception as E

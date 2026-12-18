@@ -204,10 +204,6 @@ spec = do
                 (sinkVectorNS n :: forall o. StreamConduitT Int o IO.IO (Vector Int))
                 (\xs -> runConduit $ yieldMany xs .| preventFusion (sinkVectorN n))
 
-#if !MIN_VERSION_QuickCheck(2,8,2)
-instance Arbitrary a => Arbitrary (Seq a) where
-    arbitrary = Seq.fromList <$> arbitrary
-#endif
 
 repeatML :: Monad m => m a -> m [a]
 repeatML = Prelude.sequence . Prelude.repeat
@@ -492,21 +488,3 @@ runM (M m) = runIdentity $ runStateT m 0
 --------------------------------------------------------------------------------
 -- Utilities from QuickCheck-2.7 (absent in earlier versions)
 
-#if !MIN_VERSION_QuickCheck(2,7,0)
-getBlind :: Blind a -> a
-getBlind (Blind x) = x
-
--- | @Small x@: generates values of @x@ drawn from a small range.
--- The opposite of 'Large'.
-newtype Small a = Small {getSmall :: a}
-    deriving (Prelude.Ord, Prelude.Eq, Prelude.Enum, Prelude.Show, Prelude.Num)
-
-instance Prelude.Integral a => Arbitrary (Small a) where
-    arbitrary = Prelude.fmap Small arbitrarySizedIntegral
-    shrink (Small x) = Prelude.map Small (shrinkIntegral x)
-
-(===) :: (Show a, Eq a) => a -> a -> Property
-x === y = whenFail
-    (Prelude.fail $ Prelude.show x Prelude.++ " should match " Prelude.++ Prelude.show y)
-    (x Prelude.== y)
-#endif

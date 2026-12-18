@@ -86,9 +86,6 @@ instance Applicative (Parser byteArray) where
     pure v    = Parser $ \buf _ ok -> ok buf v
     (<*>) d e = d >>= \b -> e >>= \a -> return (b a)
 instance Monad (Parser byteArray) where
-#if !(MIN_VERSION_base(4,13,0))
-    fail          = Fail.fail
-#endif
     return        = pure
     m >>= k       = Parser $ \buf err ok ->
          runParser m buf err (\buf' a -> runParser (k a) buf' err ok)

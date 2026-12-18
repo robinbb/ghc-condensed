@@ -17,9 +17,6 @@ import Data.Monoid (Monoid(mempty))
 import System.IO (IO)
 
 import Data.ByteString (ByteString)
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#endif
 import Network.HTTP.Types (Status, status200, status401, status500)
 import Network.Wai
 import Network.Wai.Middleware.Select

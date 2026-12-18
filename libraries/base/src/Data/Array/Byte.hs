@@ -21,9 +21,7 @@ module Data.Array.Byte (
 ) where
 
 import Prelude
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 import GHC.Internal.Data.Bits ((.&.), unsafeShiftR)
 import GHC.Internal.Data.Data (mkNoRepType, Data(..))
 import GHC.Internal.Data.Typeable (Typeable)
@@ -36,9 +34,7 @@ import GHC.Internal.Show (intToDigit)
 import GHC.Internal.ST (ST(..), runST)
 import GHC.Internal.Word (Word8(..))
 import GHC.Internal.TH.Syntax
-#if __GLASGOW_HASKELL__ >= 1000
 import GHC.Internal.TH.Monad (unsafeCodeCoerce)
-#endif
 import GHC.Internal.TH.Lift
 import GHC.Internal.ForeignPtr
 

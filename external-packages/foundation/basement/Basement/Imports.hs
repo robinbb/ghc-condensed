@@ -71,13 +71,8 @@ module Basement.Imports
     , Data.Data.DataType
     , Data.Typeable.Typeable
     , Data.Monoid.Monoid (..)
-#if MIN_VERSION_base(4,10,0)
     -- , (Basement.Compat.Semigroup.<>)
     , Basement.Compat.Semigroup.Semigroup(..)
-#else
-    , (Data.Monoid.<>)
-    , Basement.Compat.Semigroup.Semigroup
-#endif
     , Control.Exception.Exception
     , Control.Exception.throw
     , Control.Exception.throwIO

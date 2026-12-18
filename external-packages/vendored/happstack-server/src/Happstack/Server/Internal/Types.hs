@@ -41,9 +41,6 @@ import System.IO (FilePath, IO)
 import Prelude (Double, Float, Integer, Num, error)
 
 import Control.Exception (Exception)
-#if !MIN_VERSION_transformers(0,6,0)
-import Control.Monad.Trans.Error (Error(strMsg))
-#endif
 import Control.Monad.Trans (MonadIO(liftIO))
 import qualified Control.Concurrent.Thread.Group as TG
 import Control.Concurrent.MVar
@@ -265,13 +262,6 @@ instance Show Response where
 showRsValidator :: Maybe (Response -> IO Response) -> String
 showRsValidator = maybe "Nothing" (const "Just <function>")
 
-#if !MIN_VERSION_transformers(0,6,0)
--- what should the status code be ?
-instance Error Response where
-  strMsg str =
-      setHeader "Content-Type" "text/plain; charset=UTF-8" $
-       result 500 str
-#endif
 
 -- | an HTTP request
 data Request = Request

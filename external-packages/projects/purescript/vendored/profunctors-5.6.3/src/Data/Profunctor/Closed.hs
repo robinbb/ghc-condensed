@@ -163,9 +163,6 @@ instance (Profunctor p, Arrow p, Semigroup b) => Semigroup (Closure p a b) where
 
 instance (Profunctor p, Arrow p, Semigroup b, Monoid b) => Monoid (Closure p a b) where
   mempty = pure mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-#endif
 
 -- |
 -- @

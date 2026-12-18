@@ -5,14 +5,8 @@
 #endif
 
 #ifndef HASKELL98
-# if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-# elif __GLASGOW_HASKELL__ >= 702
-{-# LANGUAGE Trustworthy #-}
-# endif
-# if __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE StandaloneDeriving #-}
-# endif
 #endif
 -----------------------------------------------------------------------------
 -- |
@@ -79,9 +73,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (Const(Const))
 import Data.Functor.Identity (Identity(Identity))
 import Data.Monoid (mappend)
-#if MIN_VERSION_base(4,7,0)
 import Data.Proxy (Proxy(Proxy))
-#endif
 import Text.Show (showListWith)
 
 import Control.Monad.Trans.Error
@@ -95,17 +87,13 @@ import Data.Functor.Constant
 import Data.Functor.Product
 import Data.Complex (Complex (..))
 
-#if MIN_VERSION_transformers(0,3,0)
 import Control.Applicative.Lift
 import Control.Applicative.Backwards
 import Data.Functor.Reverse
-#endif
 
 
 #ifndef HASKELL98
-# if __GLASGOW_HASKELL__ >= 708
 import Data.Typeable
-# endif
 #endif
 
 -- | Lifting of the 'Eq' class to unary type constructors.
@@ -397,7 +385,6 @@ instance (Read a) => Read1 (Const a) where
 instance (Show a) => Show1 (Const a) where
     liftShowsPrec = liftShowsPrec2 showsPrec showList
 
-#if MIN_VERSION_base(4,7,0)
 instance Eq1 Proxy where
     liftEq _ _ _ = True
 
@@ -410,7 +397,6 @@ instance Show1 Proxy where
 instance Read1 Proxy where
     liftReadsPrec _ _ d =
         readParen (d > 10) (\r -> [(Proxy, s) | ("Proxy",s) <- lex r ])
-#endif
 
 -- Building blocks
 
@@ -753,7 +739,6 @@ instance Eq a   => Eq (Identity a) where
 instance Ord a  => Ord (Identity a) where
   compare (Identity a) (Identity b) = compare a b
 
-#if MIN_VERSION_transformers(0,3,0)
 instance (Eq1 f) => Eq1 (Lift f) where
     liftEq eq (Pure x1) (Pure x2) = eq x1 x2
     liftEq _ (Pure _) (Other _) = False
@@ -818,14 +803,10 @@ instance (Eq1 f, Eq a) => Eq (Reverse f a) where (==) = eq1
 instance (Ord1 f, Ord a) => Ord (Reverse f a) where compare = compare1
 instance (Read1 f, Read a) => Read (Reverse f a) where readsPrec = readsPrec1
 instance (Show1 f, Show a) => Show (Reverse f a) where showsPrec = showsPrec1
-#endif
 
 #ifndef HASKELL98
-# if __GLASGOW_HASKELL__ >= 708
-# endif
 #endif
 
-#if MIN_VERSION_base(4,4,0)
 instance Eq1 Complex where
     liftEq eq (x :+ y) (u :+ v) = eq x u && eq y v
 
@@ -843,7 +824,6 @@ instance Show1 Complex where
         sp (complexPrec+1) x . showString " :+ " . sp (complexPrec+1) y
       where
         complexPrec = 6
-#endif
 
 instance Eq a => Eq2 ((,,) a) where
     liftEq2 e1 e2 (u1, x1, y1) (v1, x2, y2) =

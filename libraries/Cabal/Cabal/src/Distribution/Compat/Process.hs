@@ -15,7 +15,7 @@ import System.IO (FilePath)
 import System.Process (CreateProcess)
 import qualified System.Process as Process
 
-#if defined(mingw32_HOST_OS) && MIN_VERSION_process(1,6,9)
+#if defined(mingw32_HOST_OS)
 import           System.IO.Unsafe (unsafePerformIO)
 import           System.Win32.Info.Version (dwMajorVersion, dwMinorVersion, getVersionEx)
 #endif
@@ -24,7 +24,7 @@ import           System.Win32.Info.Version (dwMajorVersion, dwMinorVersion, getV
 -- enableProcessJobs
 -------------------------------------------------------------------------------
 
-#if defined(mingw32_HOST_OS) && MIN_VERSION_process(1,6,9)
+#if defined(mingw32_HOST_OS)
 -- This exception, needed to support Windows 7, could be removed when
 -- the lowest GHC version cabal supports is a GHC that doesn’t support
 -- Windows 7 any more.
@@ -51,7 +51,7 @@ isWindows8OrLater = unsafePerformIO $ do
 -- new job J2 to C since it doesn’t have access J1. This fails on
 -- Windows 7 or before.
 enableProcessJobs :: CreateProcess -> CreateProcess
-#if defined(mingw32_HOST_OS) && MIN_VERSION_process(1,6,9)
+#if defined(mingw32_HOST_OS)
 enableProcessJobs cp = cp {Process.use_process_jobs = isWindows8OrLater}
 #else
 enableProcessJobs cp = cp

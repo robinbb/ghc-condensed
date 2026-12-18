@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE Trustworthy         #-}
-#if __GLASGOW_HASKELL__ < 709
-{-# OPTIONS_GHC -fcontext-stack=50 #-}
-#endif
 -- | JSON grammar example.
 module RERE.Examples.JSON where
 
@@ -20,9 +17,6 @@ import qualified Data.Vec.Lazy as V
 import           RERE
 import qualified RERE.CharSet as CS
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
 
 -- $setup
 -- >>> import RERE

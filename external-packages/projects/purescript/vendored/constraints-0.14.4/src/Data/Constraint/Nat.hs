@@ -51,16 +51,8 @@ import Data.Type.Bool
 import GHC.TypeNats
 import qualified Numeric.Natural as Nat
 
-#if MIN_VERSION_base(4,15,0)
 import GHC.Num.Natural (naturalLog2)
-#else
-import GHC.Exts (Int(..))
-import GHC.Integer.Logarithms (integerLog2#)
-#endif
 
-#if !MIN_VERSION_base(4,18,0)
-import Unsafe.Coerce
-#endif
 
 type family Min (m::Nat) (n::Nat) :: Nat where
     Min m n = If (n <=? m) n m
@@ -73,23 +65,12 @@ type family Lcm (m::Nat) (n::Nat) :: Nat where
 
 type Divides n m = n ~ Gcd n m
 
-#if !MIN_VERSION_base(4,18,0)
-newtype Magic n = Magic (KnownNat n => Dict (KnownNat n))
-#endif
 
 magicNNN :: forall n m o. (Nat.Natural -> Nat.Natural -> Nat.Natural) -> (KnownNat n, KnownNat m) :- KnownNat o
-#if MIN_VERSION_base(4,18,0)
 magicNNN f = Sub $ withKnownNat @o (unsafeSNat (natVal (Proxy @n) `f` natVal (Proxy @m))) Dict
-#else
-magicNNN f = Sub $ unsafeCoerce (Magic Dict) (natVal (Proxy @n) `f` natVal (Proxy @m))
-#endif
 
 magicNN :: forall n m. (Nat.Natural -> Nat.Natural) -> KnownNat n :- KnownNat m
-#if MIN_VERSION_base(4,18,0)
 magicNN f = Sub $ withKnownNat @m (unsafeSNat (f (natVal (Proxy @n)))) Dict
-#else
-magicNN f = Sub $ unsafeCoerce (Magic Dict) (f (natVal (Proxy :: Proxy n)))
-#endif
 
 axiomLe :: forall (a :: Nat) (b :: Nat). Dict (a <= b)
 axiomLe = unsafeAxiom
@@ -155,11 +136,7 @@ log2Nat :: forall n. (KnownNat n, 1 <= n) :- KnownNat (Log2 n)
 log2Nat = Sub $ case magicNN @n log2 of Sub r -> r
   where
     log2 :: Nat.Natural -> Nat.Natural
-#if MIN_VERSION_base(4,15,0)
     log2 n = fromIntegral (naturalLog2 n)
-#else
-    log2 n = fromIntegral (I# (integerLog2# (toInteger n)))
-#endif
 
 plusZero :: forall n. Dict ((n + 0) ~ n)
 plusZero = Dict
@@ -174,18 +151,10 @@ timesOne :: forall n. Dict ((n * 1) ~ n)
 timesOne = Dict
 
 minZero :: forall n. Dict (Min n 0 ~ 0)
-#if MIN_VERSION_base(4,16,0)
 minZero = unsafeAxiom
-#else
-minZero = Dict
-#endif
 
 maxZero :: forall n. Dict (Max n 0 ~ n)
-#if MIN_VERSION_base(4,16,0)
 maxZero = unsafeAxiom
-#else
-maxZero = Dict
-#endif
 
 powZero :: forall n. Dict ((n ^ 0) ~ 1)
 powZero = Dict
@@ -194,11 +163,7 @@ leZero :: forall a. (a <= 0) :- (a ~ 0)
 leZero = Sub unsafeAxiom
 
 zeroLe :: forall (a :: Nat). Dict (0 <= a)
-#if MIN_VERSION_base(4,16,0)
 zeroLe = unsafeAxiom
-#else
-zeroLe = Dict
-#endif
 
 plusMinusInverse1 :: forall n m. Dict (((m + n) - n) ~ m)
 plusMinusInverse1 = unsafeAxiom

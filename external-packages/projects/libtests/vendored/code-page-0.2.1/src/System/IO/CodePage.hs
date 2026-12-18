@@ -68,9 +68,7 @@ import System.IO ( TextEncoding, hGetEncoding, hPutStrLn, hSetEncoding
                  , stderr, stdin, stdout )
 import System.IO.CodePage.Internal
 
-#if MIN_VERSION_base(4,5,0)
 import GHC.IO.Encoding (getLocaleEncoding, setLocaleEncoding)
-#endif
 
 #ifdef WINDOWS
 import System.Win32.CodePage hiding (CodePage)
@@ -135,9 +133,7 @@ withCodePageOptions (Options{chatty, nonWindowsBehavior}) cp inner =
       mbOrigStdinEnc  <- hGetEncoding stdin
       mbOrigStdoutEnc <- hGetEncoding stdout
       mbOrigStderrEnc <- hGetEncoding stderr
-#if MIN_VERSION_base(4,5,0)
       origLocaleEnc   <- getLocaleEncoding
-#endif
 
       let expected     = codePageEncoding' fallback cp
           expectedName = textEncodingName expected
@@ -157,9 +153,7 @@ withCodePageOptions (Options{chatty, nonWindowsBehavior}) cp inner =
           setInput  = fmap textEncodingName mbOrigStdinEnc  /= Just expectedName
           setOutput = fmap textEncodingName mbOrigStdoutEnc /= Just expectedName
 #endif
-#if MIN_VERSION_base(4,5,0)
           setLocale = textEncodingName origLocaleEnc /= expectedName
-#endif
           fixInput
               | setInput = bracket_
                   (do
@@ -185,7 +179,6 @@ withCodePageOptions (Options{chatty, nonWindowsBehavior}) cp inner =
                       )
               | otherwise = id
           fixLocale
-#if MIN_VERSION_base(4,5,0)
               | setLocale
               = bracket_
                   (do when chatty $ hPutStrLn stderr $ unwords
@@ -195,7 +188,6 @@ withCodePageOptions (Options{chatty, nonWindowsBehavior}) cp inner =
                       setLocaleEncoding expected)
                   (setLocaleEncoding origLocaleEnc)
               | otherwise
-#endif
               = id
 
       case (setInput, setOutput) of

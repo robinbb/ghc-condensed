@@ -33,9 +33,6 @@ import Data.Int (Int)
 import Text.Show (Show)
 import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( pure, (<$>) )
-#endif
 
 import Control.Monad( when )
 import Control.Monad.ST( ST, runST )

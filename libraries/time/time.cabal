@@ -51,8 +51,7 @@ library
     build-depends:
         base >= 4.19 && < 5,
         deepseq >= 1.1,
-    if impl(ghc)
-        build-depends: template-haskell >= 2.17,
+    build-depends: template-haskell >= 2.17,
     if os(windows)
         build-depends: Win32
     exposed-modules:
@@ -103,9 +102,8 @@ library
         Data.Time.Format.Format.Instances,
         Data.Time.Format.Parse.Class,
         Data.Time.Format.Parse.Instances
-    if !impl(mhs)
-        other-modules:
-            Data.Time.Clock.Internal.CTimespec
+    other-modules:
+        Data.Time.Clock.Internal.CTimespec
     include-dirs: lib/include
     if os(windows)
         install-includes:

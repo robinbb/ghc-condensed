@@ -5,11 +5,7 @@
 {-# LANGUAGE CPP #-}
 #ifndef NO_GENERICS
 {-# LANGUAGE DefaultSignatures, TypeOperators #-}
-#if __GLASGOW_HASKELL__ >= 710
 #define OVERLAPPING_ {-# OVERLAPPING #-}
-#else
-#define OVERLAPPING_
-#endif
 #endif
 #ifndef NO_POLYKINDS
 #endif
@@ -117,12 +113,6 @@ import System.Random(Random)
 import Test.QuickCheck.Gen
 import Test.QuickCheck.Random
 import Test.QuickCheck.Gen.Unsafe
-#if defined(__MHS__)
--- These two are not exported by Control.Applicative.
--- Why should they be?  They are just bloat.
-import Data.ZipList
-import Control.WrappedMonad
-#endif
 
 import Data.Char
   ( ord
@@ -197,13 +187,8 @@ import GHC.Generics
 
 import qualified Data.Set as Set
 import qualified Data.IntSet as IntSet
-#if MIN_VERSION_containers(0,5,0)
 import qualified Data.Map.Strict as Map
 import qualified Data.IntMap.Strict as IntMap
-#else
-import qualified Data.Map as Map
-import qualified Data.IntMap as IntMap
-#endif
 import qualified Data.Sequence as Sequence
 import qualified Data.Tree as Tree
 
@@ -230,9 +215,7 @@ import Data.Functor.Contravariant
 import Data.Array.Byte
 import qualified GHC.Exts as Exts
 
-#if MIN_VERSION_base(4,16,0)
 import Data.Tuple
-#endif
 #endif
 
 import Data.Bits
@@ -1119,16 +1102,7 @@ instance Arbitrary a => Arbitrary (Semigroup.WrappedMonoid a) where
   arbitrary = Semigroup.WrapMonoid <$> arbitrary
   shrink = map Semigroup.WrapMonoid . shrink . Semigroup.unwrapMonoid
 
-#if !MIN_VERSION_base(4,15,0)
-instance Arbitrary a => Arbitrary (Semigroup.Option a) where
-  arbitrary = Semigroup.Option <$> arbitrary
-  shrink = map Semigroup.Option . shrink . Semigroup.getOption
 
-instance CoArbitrary a => CoArbitrary (Semigroup.Option a) where
-  coarbitrary = coarbitrary . Semigroup.getOption
-#endif
-
-#if MIN_VERSION_base(4,16,0)
 instance Arbitrary a => Arbitrary (Iff a) where
   arbitrary = Iff <$> arbitrary
   shrink = map Iff . shrink . getIff
@@ -1156,9 +1130,7 @@ instance CoArbitrary a => CoArbitrary (Ior a) where
 
 instance CoArbitrary a => CoArbitrary (Xor a) where
   coarbitrary = coarbitrary . getXor
-#endif
 
-#if !defined(__MHS__)
 instance Arbitrary ByteArray where
 #if MIN_VERSION_random(1,3,0)
   arbitrary = do
@@ -1174,9 +1146,7 @@ instance CoArbitrary ByteArray where
   coarbitrary = coarbitrary . Exts.toList
 
 -- MicroHs does not have Exts.fromList
-#endif /* !defined(__MHS__) */
 
-#if MIN_VERSION_base(4,16,0)
 
 instance Arbitrary a => Arbitrary (Solo a) where
   arbitrary = mkSolo <$> arbitrary
@@ -1185,7 +1155,6 @@ instance Arbitrary a => Arbitrary (Solo a) where
 instance CoArbitrary a => CoArbitrary (Solo a) where
   coarbitrary = coarbitrary . getSolo
 
-#endif
 
 instance Arbitrary a => Arbitrary (Down a) where
   arbitrary = fmap Down arbitrary
@@ -1196,7 +1165,6 @@ instance CoArbitrary a => CoArbitrary (Down a) where
 
 #endif
 
-#ifdef __GLASGOW_HASKELL__
 
 instance Arbitrary a => Arbitrary (ArgDescr a) where
   arbitrary = oneof [ NoArg <$> arbitrary
@@ -1254,7 +1222,6 @@ instance CoArbitrary a => Arbitrary (Comparison a) where
   arbitrary = do
     Comparison . comparing <$> (liftArbitrary arbitrary :: Gen (a -> Integer))
 
-#endif
 
 -- | Generates 'Version' with non-empty non-negative @versionBranch@, and empty @versionTags@
 instance Arbitrary Version where
@@ -1870,14 +1837,7 @@ instance CoArbitrary SeekMode where
   coarbitrary = coarbitrary . fromEnum
 
 instance CoArbitrary IOMode where
-#if !defined(__MHS__)
   coarbitrary = coarbitrary . fromEnum
-#else
-  coarbitrary ReadMode = variant 0
-  coarbitrary WriteMode = variant 1
-  coarbitrary AppendMode = variant 2
-  coarbitrary ReadWriteMode = variant 3
-#endif
 
 instance CoArbitrary FieldFormat where
   coarbitrary ff = coarbitrary (fmtWidth ff)
@@ -1912,10 +1872,8 @@ instance CoArbitrary ExitCode where
     where embed ExitSuccess = Nothing
           embed (ExitFailure i) = Just i
 
-#if !defined(__MHS__)
 instance CoArbitrary TextEncoding where
   coarbitrary = coarbitrary . show -- No other way as far as I can tell :(
-#endif
 
 instance CoArbitrary a => CoArbitrary (Semigroup.WrappedMonoid a) where
   coarbitrary = coarbitrary . Semigroup.unwrapMonoid

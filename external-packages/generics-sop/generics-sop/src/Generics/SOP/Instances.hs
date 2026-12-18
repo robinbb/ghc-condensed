@@ -46,9 +46,7 @@ import Data.Version
 import Data.Void -- new
 import Foreign.C.Error
 import Foreign.C.Types
-#if MIN_VERSION_base(4,11,0)
 import GHC.ByteOrder -- new
-#endif
 import GHC.Conc -- new
 import GHC.ExecutionStack -- new
 import GHC.Exts -- new
@@ -210,9 +208,6 @@ deriveGeneric ''Data.Semigroup.Max -- new
 deriveGeneric ''Data.Semigroup.First -- new
 deriveGeneric ''Data.Semigroup.Last -- new
 deriveGeneric ''Data.Semigroup.WrappedMonoid -- new
-#if !MIN_VERSION_base(4,16,0)
-deriveGeneric ''Data.Semigroup.Option -- new
-#endif
 deriveGeneric ''Data.Semigroup.Arg -- new
 
 -- From Data.Version:
@@ -251,10 +246,8 @@ deriveGeneric ''CSUSeconds
 deriveGeneric ''CFloat
 deriveGeneric ''CDouble
 
-#if MIN_VERSION_base(4,11,0)
 -- From GHC.ByteOrder:
 deriveGeneric ''ByteOrder -- new
-#endif
 
 -- From GHC.Conc:
 deriveGeneric ''ThreadStatus -- new
@@ -268,9 +261,6 @@ deriveGeneric ''SrcLoc -- new
 deriveGeneric ''RuntimeRep -- new
 deriveGeneric ''VecCount -- new
 deriveGeneric ''VecElem -- new
-#if !MIN_VERSION_base(4,15,0)
-deriveGeneric ''SpecConstrAnnotation -- new
-#endif
 
 -- From GHC.Generics:
 deriveGeneric ''GHC.Generics.K1 -- new
@@ -312,16 +302,12 @@ deriveGeneric ''Fingerprint -- new
 deriveGeneric ''FFFormat -- new
 
 -- From GHC.IO.Exception:
-#if MIN_VERSION_base(4,11,0)
 deriveGeneric ''FixIOException -- new
 deriveGeneric ''IOErrorType -- new
-#endif
 
 -- From GHC.IO.Handle:
 deriveGeneric ''HandlePosn -- new
-#if MIN_VERSION_base(4,10,0)
 deriveGeneric ''LockMode -- new
-#endif
 
 -- From GHC.RTS.Flags:
 deriveGeneric ''RTSFlags -- new
@@ -337,9 +323,7 @@ deriveGeneric ''ProfFlags -- new
 deriveGeneric ''DoTrace -- new
 deriveGeneric ''TraceFlags -- new
 deriveGeneric ''TickyFlags -- new
-#if MIN_VERSION_base(4,10,0)
 deriveGeneric ''ParFlags -- new
-#endif
 
 -- From GHC.Stack:
 deriveGeneric ''GHC.Stack.SrcLoc -- new
@@ -349,13 +333,8 @@ deriveGeneric ''GHC.Stack.CallStack -- new
 deriveGeneric ''StaticPtrInfo -- new
 
 -- From GHC.Stats:
-#if MIN_VERSION_base(4,10,0)
 deriveGeneric ''RTSStats -- new
 deriveGeneric ''GCDetails -- new
-#endif
-#if !MIN_VERSION_base(4,11,0)
-deriveGeneric ''GCStats -- new
-#endif
 
 -- From System.Console.GetOpt:
 

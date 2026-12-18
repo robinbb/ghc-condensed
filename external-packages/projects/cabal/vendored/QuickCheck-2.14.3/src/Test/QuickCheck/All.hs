@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ >= 800
 {-# LANGUAGE TemplateHaskellQuotes #-}
-#else
-{-# LANGUAGE TemplateHaskell #-}
-#endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -107,30 +103,15 @@ isVar = let isVar' (c:_) = not (isUpper c || c `elem` ":[")
         in isVar' . nameBase
 
 infoType :: Info -> Type
-#if MIN_VERSION_template_haskell(2,11,0)
 infoType (ClassOpI _ ty _) = ty
 infoType (DataConI _ ty _) = ty
 infoType (VarI _ ty _) = ty
-#else
-infoType (ClassOpI _ ty _ _) = ty
-infoType (DataConI _ ty _ _) = ty
-infoType (VarI _ ty _ _) = ty
-#endif
 infoType _ = error "infoType: unexpected argument"
 
 deconstructType :: Error -> Type -> Q ([Name], Cxt, Type)
 deconstructType err (ForallT xs ctx ty) = do
-#if MIN_VERSION_template_haskell(2,17,0)
   let plain (PlainTV nm _)        = return nm
       plain (KindedTV nm _ StarT) = return nm
-#else
-  let plain (PlainTV nm)          = return nm
-#  if MIN_VERSION_template_haskell(2,8,0)
-      plain (KindedTV nm StarT)   = return nm
-#  else
-      plain (KindedTV nm StarK)   = return nm
-#  endif
-#endif
       plain _                     = err "Higher-kinded type variables in type"
   xs' <- mapM plain xs
   return (xs', ctx, ty)
@@ -168,11 +149,7 @@ allProperties = do
   ls <- runIO (fmap lines (readUTF8File filename))
   let prefixes = map (takeWhile (\c -> isAlphaNum c || c == '_' || c == '\'') . dropWhile (\c -> isSpace c || c == '>')) ls
       idents = nubBy (\x y -> snd x == snd y) (filter (("prop_" `isPrefixOf`) . snd) (zip [1..] prefixes))
-#if MIN_VERSION_template_haskell(2,8,0)
       warning x = reportWarning ("Name " ++ x ++ " found in source file but was not in scope")
-#else
-      warning x = report False ("Name " ++ x ++ " found in source file but was not in scope")
-#endif
       quickCheckOne :: (Int, String) -> Q [Exp]
       quickCheckOne (l, x) = do
         exists <- (warning x >> return False) `recover` (reify (mkName x) >> return True)
@@ -192,12 +169,8 @@ readUTF8File name = S.openFile name S.ReadMode >>=
 
 -- Deal with UTF-8 input and output.
 set_utf8_io_enc :: S.Handle -> IO S.Handle
-#if __GLASGOW_HASKELL__ > 611
 -- possibly if MIN_VERSION_base(4,2,0)
 set_utf8_io_enc h = do S.hSetEncoding h S.utf8; return h
-#else
-set_utf8_io_enc h = return h
-#endif
 
 -- | Test all properties in the current module.
 -- The name of the property must begin with @prop_@.

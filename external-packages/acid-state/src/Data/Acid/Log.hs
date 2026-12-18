@@ -55,9 +55,6 @@ import qualified Data.ByteString as Strict
 import qualified Data.ByteString.Unsafe as Strict
 import Data.List                                 ( (\\), stripPrefix, sort )
 import Data.Maybe
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid                               ( (<>) )
-#endif
 import Text.Printf                               ( printf )
 
 import Paths_acid_state                          ( version )

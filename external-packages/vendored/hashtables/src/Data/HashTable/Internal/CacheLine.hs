@@ -258,11 +258,7 @@ firstBitSet# i# = word2Int# ((or# zeroCase# posw#))
                        27#
     !idx         = I# (word2Int# idxW#)
     !(I8# pos8#) = U.unsafeIndex deBruijnBitPositions idx
-#if __GLASGOW_HASKELL__ >= 900
     !posw#       = int2Word# (int8ToInt# pos8#)
-#else
-    !posw#       = int2Word# pos8#
-#endif
 #endif
 
 

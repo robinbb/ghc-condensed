@@ -33,9 +33,7 @@ module UnliftIO.STM
   , STM.takeTMVar
   , STM.putTMVar
   , STM.readTMVar
-#if MIN_VERSION_stm(2, 5, 1)
   , STM.writeTMVar
-#endif
   , STM.tryReadTMVar
   , STM.swapTMVar
   , STM.tryTakeTMVar
@@ -95,11 +93,7 @@ import Control.Concurrent.STM (STM, TVar, TMVar, TChan, TQueue, TBQueue)
 import qualified Control.Concurrent.STM as STM
 import Control.Monad.IO.Unlift
 import System.Mem.Weak (Weak)
-#if MIN_VERSION_base(4, 8, 0)
 import GHC.Natural (Natural)
-#else
-import Numeric.Natural (Natural)
-#endif
 
 -- | Lifted version of 'STM.atomically'
 --
@@ -182,9 +176,5 @@ newTQueueIO = liftIO STM.newTQueueIO
 -- | Lifted version of 'STM.newTBQueueIO'
 --
 -- @since 0.2.1.0
-#if MIN_VERSION_stm(2, 5, 0)
 newTBQueueIO :: MonadIO m => Natural -> m (TBQueue a)
-#else
-newTBQueueIO :: MonadIO m => Int -> m (TBQueue a)
-#endif
 newTBQueueIO = liftIO . STM.newTBQueueIO

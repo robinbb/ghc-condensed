@@ -20,11 +20,7 @@ import UnliftIO.Exception (SomeException, catchJust, tryJust)
 import Control.Applicative (Const(..))
 import Data.Monoid (First(..))
 
-#if __GLASGOW_HASKELL__ >= 708
 import Data.Coerce
-#else
-import Unsafe.Coerce
-#endif
 
 -- | 'Control.Exception.Lens.catching' using 'MonadUnliftIO'
 --
@@ -90,13 +86,8 @@ foldMapOf :: Getting r s a -> (a -> r) -> s -> r
 foldMapOf l f = getConst #. l (Const #. f)
 {-# INLINE foldMapOf #-}
 
-#if __GLASGOW_HASKELL__ >= 708
 ( #. ) :: Coercible c b => (b -> c) -> (a -> b) -> (a -> c)
 ( #. ) _ = coerce (\x -> x :: b) :: forall a b. Coercible b a => a -> b
-#else
-( #. ) :: (b -> c) -> (a -> b) -> (a -> c)
-( #. ) _ = unsafeCoerce
-#endif
 
 {-# INLINE ( #. ) #-}
 

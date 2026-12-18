@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#ifdef __GLASGOW_HASKELL__
 {-# LANGUAGE Safe #-}
-#endif
 
 -- | This module defines an API for writing functions that merge two sets. The key
 -- functions are 'merge' and 'mergeA'. Each of these can be used with several

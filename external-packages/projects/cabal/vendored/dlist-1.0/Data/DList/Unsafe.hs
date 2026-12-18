@@ -7,7 +7,6 @@
 {-# LANGUAGE CPP #-}
 
 -- CPP: GHC >= 7.8 for Safe Haskell
-#if __GLASGOW_HASKELL__ >= 708
 {-
 
 The 'Data.DList.Unsafe' module exports 'UnsafeDList' and 'unsafeApplyDList',
@@ -16,7 +15,6 @@ explicitly mark 'Data.DList.Unsafe' as unsafe.
 
 -}
 {-# LANGUAGE Unsafe #-}
-#endif
 
 -----------------------------------------------------------------------------
 

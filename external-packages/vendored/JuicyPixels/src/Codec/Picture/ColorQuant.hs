@@ -31,9 +31,6 @@ import Prelude (Double, Float, Floating(logBase), Fractional((/)),
                 Integral(div, mod), Num(negate, (*), (+), (-)),
                 RealFrac(floor, round), fromIntegral, undefined, (^))
 
-#if !MIN_VERSION_base(4,8,0)
-import           Control.Applicative (Applicative (..), (<$>))
-#endif
 
 import           Data.Bits           (unsafeShiftL, unsafeShiftR, (.&.), (.|.))
 import           Data.List           (elemIndex)

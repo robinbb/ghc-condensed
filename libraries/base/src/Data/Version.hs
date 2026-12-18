@@ -42,7 +42,6 @@ import GHC.Internal.Control.Monad ((>>=))
 
 import GHC.Internal.Data.Version
 
-#if __GLASGOW_HASKELL__ >= 1001
 
 import qualified GHC.Essentials as Rebindable
 import Control.Applicative (pure, (*>))
@@ -67,4 +66,3 @@ parseVersion = do branch <- sepBy1 (fmap read (munch1 isDigit)) (char '.')
                   tags   <- many (char '-' *> munch1 isAlphaNum)
                   pure (Version branch tags)
 
-#endif

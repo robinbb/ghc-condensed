@@ -36,9 +36,6 @@ import Data.Monoid (Monoid(mempty))
 import Text.Show (Show(show))
 
 import Data.Char (isAlphaNum)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 import Control.Monad ((<=<))
 import Control.Monad.Reader (Reader, runReader, asks, local)
 import Data.Text (Text)

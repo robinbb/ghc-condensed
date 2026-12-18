@@ -27,7 +27,6 @@ module GHC.ByteOrder
 
 import GHC.Internal.ByteOrder
 
-#if __GLASGOW_HASKELL__ >= 1001
 
 import qualified GHC.Essentials as Rebindable
 import Text.Read
@@ -41,4 +40,3 @@ import Text.Read
 -- | @since base-4.11.0.0
 deriving instance Read ByteOrder
 
-#endif

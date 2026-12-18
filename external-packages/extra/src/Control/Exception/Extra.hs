@@ -20,9 +20,7 @@ module Control.Exception.Extra(
     catchBool, handleBool, tryBool
     ) where
 
-#if __GLASGOW_HASKELL__ >= 800
 import GHC.Stack
-#endif
 
 import Control.Exception
 import Control.Monad
@@ -55,11 +53,6 @@ showException :: Show e => e -> IO String
 showException = stringException . show
 
 
-#if __GLASGOW_HASKELL__ < 800
--- | A variant of 'error' that does not produce a stack trace.
-errorWithoutStackTrace :: String -> a
-errorWithoutStackTrace = error
-#endif
 
 
 -- | Ignore any exceptions thrown by the action.
@@ -79,10 +72,6 @@ ignore = void . try_
 errorIO :: Partial => String -> IO a
 errorIO x = withFrozenCallStack $ evaluate $ error x
 
-#if __GLASGOW_HASKELL__ < 800
-withFrozenCallStack :: a -> a
-withFrozenCallStack = id
-#endif
 
 -- | An 'IO' action that when evaluated calls 'assert' in the 'IO' monad, which throws an 'AssertionFailed' exception if the argument is 'False'.
 --   With optimizations enabled (and @-fgnore-asserts@) this function ignores its argument and does nothing.

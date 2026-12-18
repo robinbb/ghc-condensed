@@ -35,9 +35,6 @@ import Data.Text (Text)
 import qualified Data.Text as Text
 import Skylighting.Types
 import qualified System.Console.ANSI.Codes as ANSI
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-#endif
 
 formatANSI :: FormatOptions -> Style -> [SourceLine] -> Text
 formatANSI opts sty = (beforeText <>)

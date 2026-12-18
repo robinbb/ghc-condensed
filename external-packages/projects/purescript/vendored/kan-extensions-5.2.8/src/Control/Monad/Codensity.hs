@@ -2,8 +2,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
-#if __GLASGOW_HASKELL__ < 806
-#endif
 
 -----------------------------------------------------------------------------
 -- |

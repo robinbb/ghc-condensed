@@ -101,5 +101,3 @@ library
         mtl >=2.2 && <2.4,
         transformers >=0.4 && <0.7,
         splitmix >=0.1 && <0.2
-    if impl(ghc < 9.4)
-      build-depends: data-array-byte

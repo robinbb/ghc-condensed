@@ -40,11 +40,7 @@ import Brick.Widgets.List
 import Brick.Widgets.Edit
 import Control.Monad
 import Control.Monad.IO.Class (liftIO)
-#if MIN_VERSION_base(4,19,0)
 import Data.List hiding (reverse, (!?))
-#else
-import Data.List hiding (reverse)
-#endif
 import Data.Maybe
 import Data.Text qualified as T
 import Data.Time.Calendar (Day)

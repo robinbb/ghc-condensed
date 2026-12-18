@@ -554,12 +554,4 @@ parseByteRanges bs1 = do
             ranges (front . (r :)) bs5
 
 stripPrefixB :: B.ByteString -> B.ByteString -> Maybe B.ByteString
-#if !MIN_VERSION_bytestring(0,10,8)
--- FIXME: Use 'stripPrefix' from the 'bytestring' package.
--- Might have to update the dependency constraints though.
-stripPrefixB x y
-    | x `B.isPrefixOf` y = Just (B.drop (B.length x) y)
-    | otherwise = Nothing
-#else
 stripPrefixB = B.stripPrefix
-#endif

@@ -13,9 +13,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mappend, mempty))
 import Text.Show (Show)
 
-#if !MIN_VERSION_base(4,18,0)
-import Control.Applicative (liftA2)
-#endif
 import           Data.Biapplicative
                  (Biapplicative (..))
 import           Data.Bifoldable

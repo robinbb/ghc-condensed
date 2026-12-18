@@ -7,9 +7,6 @@ module Utils.Fold
   ) where
 
 import Control.Monad.Trans.State.Strict
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup((<>)))
-#endif
 import Data.Monoid (Any(..))
 import Prelude hiding (Foldable(..))
 import Test.Tasty.Bench (Benchmark, bench, whnf)
@@ -121,9 +118,6 @@ instance Applicative f => Semigroup (Effect f) where
 
 instance Applicative f => Monoid (Effect f) where
   mempty = Effect (pure ())
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<>)
-#endif
 
 
 -- Note [Choice of benchmarks]

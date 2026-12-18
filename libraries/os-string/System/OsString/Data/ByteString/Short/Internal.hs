@@ -24,23 +24,6 @@ module System.OsString.Data.ByteString.Short.Internal where
 import Control.Monad.ST
 import Control.Exception (assert, throwIO)
 import Data.ByteString.Short.Internal (ShortByteString(..), length)
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-  ( Semigroup((<>)) )
-import Foreign.C.Types
-  ( CSize(..)
-  , CInt(..)
-  )
-import Data.ByteString.Internal
-  ( accursedUnutterablePerformIO
-  )
-#endif
-#if !MIN_VERSION_bytestring(0,10,9)
-import Foreign.Marshal.Alloc (allocaBytes)
-import Foreign.C.String ( CString, CStringLen )
-import Foreign.C.Types ( CSize(..) )
-import Foreign.Storable (pokeByteOff)
-#endif
 import Foreign.Marshal.Array (withArray0, peekArray0, newArray0, withArrayLen, peekArray)
 import GHC.Exts
 import GHC.Word
@@ -111,78 +94,6 @@ copyAddrToByteArray (Ptr src#) (MBA# dst#) (I# dst_off#) (I# len#) =
 
 
 -- this is a copy-paste from bytestring
-#if !MIN_VERSION_bytestring(0,10,9)
-------------------------------------------------------------------------
--- Primop replacements
-
--- ---------------------------------------------------------------------
---
--- Standard C functions
---
-
-foreign import ccall unsafe "string.h strlen" c_strlen
-    :: CString -> IO CSize
-
-
--- ---------------------------------------------------------------------
---
--- Uses our C code
---
-
--- | /O(n)./ Construct a new @ShortByteString@ from a @CString@. The
--- resulting @ShortByteString@ is an immutable copy of the original
--- @CString@, and is managed on the Haskell heap. The original
--- @CString@ must be null terminated.
---
--- @since 0.10.10.0
-packCString :: CString -> IO ShortByteString
-packCString cstr = do
-  len <- c_strlen cstr
-  packCStringLen (cstr, fromIntegral len)
-
--- | /O(n)./ Construct a new @ShortByteString@ from a @CStringLen@. The
--- resulting @ShortByteString@ is an immutable copy of the original @CStringLen@.
--- The @ShortByteString@ is a normal Haskell value and will be managed on the
--- Haskell heap.
---
--- @since 0.10.10.0
-packCStringLen :: CStringLen -> IO ShortByteString
-packCStringLen (cstr, len) | len >= 0 = BS.createFromPtr cstr len
-packCStringLen (_, len) =
-  moduleErrorIO "packCStringLen" ("negative length: " ++ show len)
-
--- | /O(n) construction./ Use a @ShortByteString@ with a function requiring a
--- null-terminated @CString@.  The @CString@ is a copy and will be freed
--- automatically; it must not be stored or used after the
--- subcomputation finishes.
---
--- @since 0.10.10.0
-useAsCString :: ShortByteString -> (CString -> IO a) -> IO a
-useAsCString bs action =
-  allocaBytes (l+1) $ \buf -> do
-      BS.copyToPtr bs 0 buf (fromIntegral l)
-      pokeByteOff buf l (0::Word8)
-      action buf
-  where l = length bs
-
--- | /O(n) construction./ Use a @ShortByteString@ with a function requiring a 'CStringLen'.
--- As for 'useAsCString' this function makes a copy of the original @ShortByteString@.
--- It must not be stored or used after the subcomputation finishes.
---
--- Beware that this function does not add a terminating @\NUL@ byte at the end of 'CStringLen'.
--- If you need to construct a pointer to a null-terminated sequence, use 'useAsCString'
--- (and measure length independently if desired).
---
--- @since 0.10.10.0
-useAsCStringLen :: ShortByteString -> (CStringLen -> IO a) -> IO a
-useAsCStringLen bs action =
-  allocaBytes l $ \buf -> do
-      BS.copyToPtr bs 0 buf (fromIntegral l)
-      action (buf, l)
-  where l = length bs
-
-
-#endif
 
 
 -- | /O(n)./ Construct a new @ShortByteString@ from a @CWString@. The
@@ -304,17 +215,9 @@ indexWord16Array :: BA
 indexWord16Array (BA# ba#) (I# i#) =
   W16# (word16FromLE# (indexWord8ArrayAsWord16# ba# i#))
 
-#if MIN_VERSION_base(4,16,0)
 word16ToLE#, word16FromLE# :: Word16# -> Word16#
-#else
-word16ToLE#, word16FromLE# :: Word# -> Word#
-#endif
 #ifdef WORDS_BIGENDIAN
-#if MIN_VERSION_base(4,16,0)
 word16ToLE# w = wordToWord16# (byteSwap16# (word16ToWord# w))
-#else
-word16ToLE# = byteSwap16#
-#endif
 #else
 word16ToLE# w# = w#
 #endif
@@ -439,22 +342,6 @@ compareByteArraysOff :: BA  -- ^ array 1
                      -> Int -- ^ offset for array 2
                      -> Int -- ^ length to compare
                      -> Int -- ^ like memcmp
-#if MIN_VERSION_base(4,11,0)
 compareByteArraysOff (BA# ba1#) (I# ba1off#) (BA# ba2#) (I# ba2off#) (I# len#) =
   I# (compareByteArrays#  ba1# ba1off# ba2# ba2off# len#)
-#else
-compareByteArraysOff (BA# ba1#) ba1off (BA# ba2#) ba2off len =
-  assert (ba1off + len <= (I# (sizeofByteArray# ba1#)))
-  $ assert (ba2off + len <= (I# (sizeofByteArray# ba2#)))
-  $ fromIntegral $ accursedUnutterablePerformIO $
-    c_memcmp_ByteArray ba1#
-                       ba1off
-                       ba2#
-                       ba2off
-                       (fromIntegral len)
-
-
-foreign import ccall unsafe "static sbs_memcmp_off"
-  c_memcmp_ByteArray :: ByteArray# -> Int -> ByteArray# -> Int -> CSize -> IO CInt
-#endif
 

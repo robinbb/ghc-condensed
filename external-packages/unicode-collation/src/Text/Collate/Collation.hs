@@ -52,10 +52,6 @@ import Instances.TH.Lift ()
 import qualified Text.Collate.Trie as Trie
 import Text.Collate.CanonicalCombiningClass (canonicalCombiningClass)
 import Text.Printf
-#if MIN_VERSION_base(4,11,0)
-#else
-import Data.Semigroup (Semigroup(..))
-#endif
 -- import Debug.Trace
 
 data CollationElement =

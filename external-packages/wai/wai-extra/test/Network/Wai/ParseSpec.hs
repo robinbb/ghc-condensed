@@ -16,9 +16,6 @@ import Data.Eq (Eq((==)))
 import Data.Semigroup (Semigroup((<>)))
 import System.IO (IO)
 
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid
-#endif
 import Control.Monad.Trans.Resource (runResourceT, withInternalState)
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Char8 as S8

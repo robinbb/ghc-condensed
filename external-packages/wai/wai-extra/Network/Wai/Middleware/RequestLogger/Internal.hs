@@ -13,10 +13,6 @@ import Control.Monad ((>>=))
 import Control.Monad (Monad(return))
 import System.IO (IO)
 
-#if !MIN_VERSION_wai_logger(2, 2, 0)
-import Control.Concurrent (forkIO, threadDelay)
-import Control.Monad (forever)
-#endif
 import Data.ByteString (ByteString)
 import Network.Wai.Logger (clockDateCacher)
 import System.Log.FastLogger (LogStr, fromLogStr)
@@ -28,15 +24,6 @@ getDateGetter
     :: IO ()
     -- ^ flusher
     -> IO (IO ByteString)
-#if !MIN_VERSION_wai_logger(2, 2, 0)
-getDateGetter flusher = do
-    (getter, updater) <- clockDateCacher
-    _ <- forkIO $ forever $ do
-        threadDelay 1000000
-        updater
-        flusher
-#else
 getDateGetter _ = do
     (getter, _) <- clockDateCacher
-#endif
     return getter

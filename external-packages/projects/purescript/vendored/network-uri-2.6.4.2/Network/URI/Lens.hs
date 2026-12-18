@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if __GLASGOW_HASKELL__ > 704
 {-# LANGUAGE Safe #-}
-#elif __GLASGOW_HASKELL__ > 702
-{-# LANGUAGE Trustworthy #-}
-#endif
 -- | Network uri lenses
 module Network.URI.Lens
   ( uriRegNameLens
@@ -20,9 +16,6 @@ import Data.Maybe (Maybe)
 import Data.Functor (Functor, (<$>))
 import Data.String (String)
 
-#if __GLASGOW_HASKELL__ < 710
-import           Control.Applicative
-#endif
 import           Network.URI
 
 type Lens' s a = Lens s s a a

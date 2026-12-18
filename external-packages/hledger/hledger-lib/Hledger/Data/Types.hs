@@ -27,9 +27,7 @@ For more detailed documentation on each type, see the corresponding modules.
 
 module Hledger.Data.Types (
   module Hledger.Data.Types,
-#if MIN_VERSION_time(1,11,0)
   Year
-#endif
 )
 where
 
@@ -81,11 +79,7 @@ import Hledger.Utils.Regex
 
 
 -- synonyms for various date-related scalars
-#if MIN_VERSION_time(1,11,0)
 import Data.Time.Calendar (Year)
-#else
-type Year = Integer
-#endif
 type Month = Int     -- 1-12
 type Quarter = Int   -- 1-4
 type YearWeek = Int  -- 1-52

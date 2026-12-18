@@ -41,18 +41,11 @@ import Text.RSS1.Import as RSS1
 import Control.Monad.Compat
 
 import qualified Text.XML as C
-#if MIN_VERSION_utf8_string(1,0,0)
 import Codec.Binary.UTF8.String (decodeString)
 import System.IO (IOMode(..), hGetContents, openBinaryFile)
 
 utf8readFile :: FilePath -> IO String
 utf8readFile fp = fmap decodeString (hGetContents =<< openBinaryFile fp ReadMode)
-#else
-import System.IO.UTF8 as UTF8 (readFile)
-
-utf8readFile :: FilePath -> IO String
-utf8readFile = UTF8.readFile
-#endif
 class FeedSource s where
   parseFeedSourceXML :: s -> Either SomeException C.Document
 

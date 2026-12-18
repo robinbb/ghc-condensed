@@ -30,9 +30,7 @@ import qualified Data.List.NonEmpty as NE
 -- | Compatibility helper to create (total) tuple expressions
 mkTupE :: [Exp] -> Exp
 mkTupE = TupE
-#if MIN_VERSION_template_haskell(2,16,0)
          . map Just
-#endif
 
 type ClientBusPathR a = ReaderT (Client, T.BusName, T.ObjectPath) IO a
 

@@ -40,9 +40,7 @@ import           Data.BEncode
 import qualified Data.ByteString.Lazy.Char8 as L
 import qualified Data.Map                   as Map
 
-#if MIN_VERSION_base(4,13,0)
 import qualified Control.Monad.Fail as Fail
-#endif
 
 data BParser a
     = BParser (BEncode -> Reply a)
@@ -74,9 +72,7 @@ instance Monad BParser where
                                           Ok a b' -> runB (f a) b'
                                           Error str -> Error str
     return val = BParser $ Ok val
-#if MIN_VERSION_base(4,13,0)
 instance Fail.MonadFail BParser where
-#endif
     fail str = BParser $ \_ -> Error str
 
 instance Functor BParser where

@@ -14,8 +14,6 @@
 {-# LANGUAGE CPP #-}
 
 -- Switch off partiality warning about 'head' and 'tail'
-#if __GLASGOW_HASKELL__ >= 908
-#endif
 
 module Scan (lexer, AlexPosn(..), Token(..), Tkn(..), tokPosn, multiplicity) where
 

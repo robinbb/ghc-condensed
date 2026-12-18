@@ -179,9 +179,6 @@ import qualified Data.Primitive.SmallArray as PM
 import qualified Data.Primitive.Types as PM
 import qualified Data.Primitive.PrimArray as PM
 
-#if __GLASGOW_HASKELL__ < 804
-import qualified Data.Type.Coercion
-#endif
 
 parseIndexedJSON :: (Value -> Parser a) -> Int -> Value -> Parser a
 parseIndexedJSON p idx value = p value <?> Index idx
@@ -2161,12 +2158,7 @@ instance FromJSONKey Key where
         Just Coercion -> FromJSONKeyCoerce
         Nothing       -> FromJSONKeyText Key.fromText
       where
-#if __GLASGOW_HASKELL__ < 804
-        -- for some reason GHC-8.0 and 8.2 cannot apply the sym without help
-        oldGHC = fmap Data.Type.Coercion.sym
-#else
         oldGHC = id
-#endif
 
 -- | @since 2.0.1.0
 instance FromJSON1 KM.KeyMap where
@@ -2374,10 +2366,6 @@ deriving via Bool instance FromJSON Semigroup.All
 -- | @since 2.2.3.0
 deriving via Bool instance FromJSON Semigroup.Any
 
-#if !MIN_VERSION_base(4,16,0)
-deriving via Maybe instance FromJSON1 Semigroup.Option
-deriving via Maybe a instance FromJSON a => FromJSON (Semigroup.Option a)
-#endif
 
 -------------------------------------------------------------------------------
 -- data-fix

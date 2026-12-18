@@ -68,17 +68,7 @@ import Control.Monad.Trans.Except
 import Control.Monad
 import Control.Monad.Fix
 
-#if defined(__GLASGOW_HASKELL__) && __GLASGOW_HASKELL__ < 707
-import Control.Monad.Instances ()
-#endif
 
-#if MIN_VERSION_mtl(2,2,0) && !(MIN_VERSION_mtl(2,2,1))
-import Control.Monad.Cont.Class   ()
-import Control.Monad.RWS.Class    ()
-import Control.Monad.Reader.Class ()
-import Control.Monad.State.Class  ()
-import Control.Monad.Writer.Class ()
-#endif
 
 {- $customErrorExample
 Here is an example that demonstrates the use of a custom error data type with

@@ -1,11 +1,7 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE ConstraintKinds #-}
 #define HasCallStack_ HasCallStack =>
-#else
-#define HasCallStack_
-#endif
 
 -- | Basic definitions for the HUnit library.
 --

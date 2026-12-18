@@ -44,9 +44,7 @@ import qualified Data.Vector.Unboxed   as VU
 import qualified Data.Vector.Generic   as VG
 import qualified Data.Vector.Storable  as VS
 import qualified Data.Vector.Primitive as VP
-#if MIN_VERSION_vector(0,13,2)
 import qualified Data.Vector.Strict    as VV
-#endif
 
 import Statistics.Distribution (complCumulative)
 import Statistics.Distribution.ChiSquared (chiSquared, ChiSquared(..))
@@ -94,9 +92,7 @@ bartlettTest groups
 {-# SPECIALIZE bartlettTest :: [VU.Vector Double] -> Either String (Test ChiSquared) #-}
 {-# SPECIALIZE bartlettTest :: [VS.Vector Double] -> Either String (Test ChiSquared) #-}
 {-# SPECIALIZE bartlettTest :: [VP.Vector Double] -> Either String (Test ChiSquared) #-}
-#if MIN_VERSION_vector(0,13,2)
 {-# SPECIALIZE bartlettTest :: [VV.Vector Double] -> Either String (Test ChiSquared) #-}
-#endif
 
 -- Estimate of variance
 data Var = Var

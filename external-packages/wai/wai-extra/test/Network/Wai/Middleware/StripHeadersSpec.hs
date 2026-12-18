@@ -21,9 +21,6 @@ import System.IO (IO)
 import Control.Arrow (first)
 import Data.ByteString (ByteString)
 import qualified Data.CaseInsensitive as CI
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#endif
 import Network.HTTP.Types (status200)
 import Network.Wai
 import Network.Wai.Test (SResponse (simpleHeaders), request, runSession)

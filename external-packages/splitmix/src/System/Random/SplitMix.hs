@@ -74,13 +74,8 @@ import System.IO.Unsafe      (unsafePerformIO)
 
 import System.Random.SplitMix.Init
 
-#if defined(__HUGS__)
-import Data.Word (Word)
-#endif
 
-#ifndef __HUGS__
 import Control.DeepSeq (NFData (..))
-#endif
 
 -- $setup
 -- >>> import Text.Read (readMaybe)
@@ -95,10 +90,8 @@ import Control.DeepSeq (NFData (..))
 data SMGen = SMGen !Word64 !Word64 -- seed and gamma; gamma is odd
   deriving Show
 
-#ifndef __HUGS__
 instance NFData SMGen where
     rnf (SMGen _ _) = ()
-#endif
 
 -- |
 --
@@ -139,11 +132,7 @@ nextWord64 (SMGen seed gamma) = (mix64 seed', SMGen seed' gamma)
 -- @since 0.0.3
 nextWord32 :: SMGen -> (Word32, SMGen)
 nextWord32 g =
-#ifdef __HUGS__
-    (fromIntegral $ w64 .&. 0xffffffff, g')
-#else
     (fromIntegral w64, g')
-#endif
   where
     (w64, g') = nextWord64 g
 
@@ -152,22 +141,14 @@ nextWord32 g =
 -- @since 0.0.3
 nextTwoWord32 :: SMGen -> (Word32, Word32, SMGen)
 nextTwoWord32 g =
-#ifdef __HUGS__
-    (fromIntegral $ w64 `shiftR` 32, fromIntegral $ w64 .&. 0xffffffff, g')
-#else
     (fromIntegral $ w64 `shiftR` 32, fromIntegral w64, g')
-#endif
   where
     (w64, g') = nextWord64 g
 
 -- | Generate an 'Int'.
 nextInt :: SMGen -> (Int, SMGen)
 nextInt g = case nextWord64 g of
-#ifdef __HUGS__
-    (w64, g') -> (fromIntegral $ w64 `shiftR` 32, g')
-#else
     (w64, g') -> (fromIntegral w64, g')
-#endif
 
 -- | Generate a 'Double' in @[0, 1)@ range.
 --
@@ -405,17 +386,5 @@ theSMGen = unsafePerformIO $ initSMGen >>= newIORef
 -------------------------------------------------------------------------------
 
 mult, plus :: Word64 -> Word64 -> Word64
-#ifndef __HUGS__
 mult = (*)
 plus = (+)
-#else
--- Hugs defines:
---
---    x * y         = fromInteger (toInteger x * toInteger y)
---    x + y         = fromInteger (toInteger x + toInteger y)
---
--- which obviously overflows in our use cases, as fromInteger doesn't truncate
---
-mult x y = fromInteger ((toInteger x * toInteger y) `mod` 18446744073709551616)
-plus x y = fromInteger ((toInteger x + toInteger y) `mod` 18446744073709551616)
-#endif

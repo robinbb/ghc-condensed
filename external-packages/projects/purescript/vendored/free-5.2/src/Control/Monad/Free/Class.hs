@@ -4,9 +4,6 @@
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
-#if !(MIN_VERSION_transformers(0,6,0))
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -45,10 +42,6 @@ import Control.Monad.Trans.Maybe
 import Control.Monad.Trans.Except
 import Control.Monad.Trans.Identity
 
-#if !(MIN_VERSION_transformers(0,6,0))
-import Control.Monad.Trans.Error
-import Control.Monad.Trans.List
-#endif
 
 -- |
 -- Monads provide substitution ('fmap') and renormalization ('Control.Monad.join'):
@@ -142,13 +135,6 @@ instance (Functor f, MonadFree f m) => MonadFree f (ExceptT e m) where
 -- instance (Functor f, MonadFree f m) => MonadFree f (EitherT e m) where
 --   wrap = EitherT . wrap . fmap runEitherT
 
-#if !(MIN_VERSION_transformers(0,6,0))
-instance (Functor f, MonadFree f m, Error e) => MonadFree f (ErrorT e m) where
-  wrap = ErrorT . wrap . fmap runErrorT
-
-instance (Functor f, MonadFree f m) => MonadFree f (ListT m) where
-  wrap = ListT . wrap . fmap runListT
-#endif
 
 -- | A version of lift that can be used with just a Functor for f.
 liftF :: (Functor f, MonadFree f m) => f a -> m a

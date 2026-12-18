@@ -53,12 +53,8 @@ initialize
   -> ByteString
   -> m Cha.State
 initialize nonce key = do
-#if MIN_VERSION_crypton(2,1,0)
   key' <- cf DecryptKeyException $ Cha.key key
   pure $ Cha.initialize key' nonce
-#else
-  cf EncryptKeyException $ Cha.initialize key nonce
-#endif
 
 encrypt
   :: MonadThrow m

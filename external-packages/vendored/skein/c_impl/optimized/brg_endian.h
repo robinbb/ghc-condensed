@@ -123,10 +123,6 @@
       defined( THINK_C ) || defined( __VMCMS__ )
 #  define PLATFORM_BYTE_ORDER IS_BIG_ENDIAN
 
-#elif 0     /* **** EDIT HERE IF NECESSARY **** */
-#  define PLATFORM_BYTE_ORDER IS_LITTLE_ENDIAN
-#elif 0     /* **** EDIT HERE IF NECESSARY **** */
-#  define PLATFORM_BYTE_ORDER IS_BIG_ENDIAN
 #else
 #  error Please edit lines 126 or 128 in brg_endian.h to set the platform byte order
 #endif

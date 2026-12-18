@@ -101,9 +101,7 @@ import GHC.Internal.Word
 import GHC.Internal.Numeric.Natural
 import Numeric
 import System.IO
-#if __GLASGOW_HASKELL__ >= 1001
 import qualified GHC.Essentials as Rebindable
-#endif
 
 -- $setup
 -- >>> import Prelude

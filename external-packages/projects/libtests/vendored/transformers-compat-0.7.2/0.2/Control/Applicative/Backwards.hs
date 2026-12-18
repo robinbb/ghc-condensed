@@ -2,13 +2,7 @@
 
 #ifndef HASKELL98
 {-# LANGUAGE TypeOperators #-}
-# if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-# elif __GLASGOW_HASKELL__ >= 702
-{-# LANGUAGE Trustworthy #-}
-# endif
-# if __GLASGOW_HASKELL__ >= 706
-# endif
 #endif
 -- |
 -- Module      :  Control.Applicative.Backwards
@@ -36,7 +30,7 @@ import Data.Traversable
 #ifndef HASKELL98
 # ifdef GENERIC_DERIVING
 import Generics.Deriving.Base
-# elif __GLASGOW_HASKELL__ >= 702
+#else
 import GHC.Generics
 # endif
 #endif
@@ -46,7 +40,6 @@ import GHC.Generics
 newtype Backwards f a = Backwards { forwards :: f a }
 
 #ifndef HASKELL98
-# if __GLASGOW_HASKELL__ >= 702 || defined(GENERIC_DERIVING)
 -- Generic(1) instances for Backwards
 instance Generic (Backwards f a) where
   type Rep (Backwards f a) = D1 D1'Backwards (C1 C1_0'Backwards (S1 S1_0_0'Backwards (Rec0 (f a))))
@@ -65,9 +58,7 @@ data S1_0_0'Backwards
 instance Datatype D1'Backwards where
   datatypeName _ = "Backwards"
   moduleName _ = "Control.Applicative.Backwards"
-#  if MIN_VERSION_base(4,7,0)
   isNewtype _ = True
-#  endif
 
 instance Constructor C1_0'Backwards where
   conName _ = "Backwards"
@@ -75,7 +66,6 @@ instance Constructor C1_0'Backwards where
 
 instance Selector S1_0_0'Backwards where
   selName _ = "forwards"
-# endif
 #endif
 
 instance (Eq1 f) => Eq1 (Backwards f) where
@@ -112,16 +102,12 @@ instance (Applicative f) => Applicative (Backwards f) where
     {-# INLINE pure #-}
     Backwards f <*> Backwards a = Backwards (a <**> f)
     {-# INLINE (<*>) #-}
-#if MIN_VERSION_base(4,10,0)
     liftA2 f (Backwards m) (Backwards n) = Backwards $ liftA2 (flip f) n m
     {-# INLINE liftA2 #-}
-#endif
-#if MIN_VERSION_base(4,2,0)
     Backwards xs *> Backwards ys = Backwards (ys <* xs)
     {-# INLINE (*>) #-}
     Backwards ys <* Backwards xs = Backwards (xs *> ys)
     {-# INLINE (<*) #-}
-#endif
 
 -- | Try alternatives in the same order as @f@.
 instance (Alternative f) => Alternative (Backwards f) where

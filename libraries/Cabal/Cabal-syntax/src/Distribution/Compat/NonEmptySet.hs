@@ -41,11 +41,7 @@ import qualified Data.Set as Set
 import Distribution.Compat.Binary (Binary (..))
 import Distribution.Utils.Structured
 
-#if MIN_VERSION_binary(0,6,0)
 import Control.Applicative (empty)
-#else
-import Control.Monad (fail)
-#endif
 
 -- | @since 3.4.0.0
 newtype NonEmptySet a = NES (Set.Set a)
@@ -67,11 +63,7 @@ instance Binary a => Binary (NonEmptySet a) where
   get = do
       xs <- get
       if Set.null xs
-#if MIN_VERSION_binary(0,6,0)
       then empty
-#else
-      then fail "NonEmptySet: empty"
-#endif
       else return (NES xs)
 {- FOURMOLU_ENABLE -}
 
@@ -152,9 +144,6 @@ member x (NES xs) = Set.member x xs
 {- FOURMOLU_DISABLE -}
 map
     :: ( Ord b
-#if !MIN_VERSION_containers(0,5,2)
-       , Ord a
-#endif
        )
     => (a -> b) -> NonEmptySet a -> NonEmptySet b
 map f (NES x) = NES (Set.map f x)

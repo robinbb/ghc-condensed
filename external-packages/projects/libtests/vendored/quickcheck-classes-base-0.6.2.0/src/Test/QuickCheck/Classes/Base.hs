@@ -17,17 +17,13 @@ module Test.QuickCheck.Classes.Base
   , lawsCheckOne
     -- * Properties
     -- ** Ground types
-#if MIN_VERSION_base(4,7,0)
   , bitsLaws
-#endif
   , eqLaws
   , substitutiveEqLaws
   , numLaws
   , integralLaws
   , ixLaws
-#if MIN_VERSION_base(4,7,0)
   , isListLaws
-#endif
   , monoidLaws
   , commutativeMonoidLaws
   , semigroupMonoidLaws
@@ -42,10 +38,8 @@ module Test.QuickCheck.Classes.Base
   , showLaws
   , showReadLaws
   , storableLaws
-#if MIN_VERSION_base(4,5,0)
   , genericLaws
   , generic1Laws
-#endif
 #if HAVE_UNARY_LAWS
     -- ** Unary type constructors
   , alternativeLaws
@@ -93,18 +87,14 @@ import Test.QuickCheck.Classes.Eq
 import Test.QuickCheck.Classes.Num
 import Test.QuickCheck.Classes.Integral
 import Test.QuickCheck.Classes.Ix
-#if MIN_VERSION_base(4,7,0)
 import Test.QuickCheck.Classes.Base.IsList
-#endif
 import Test.QuickCheck.Classes.Monoid
 import Test.QuickCheck.Classes.Ord
 import Test.QuickCheck.Classes.Semigroup
 import Test.QuickCheck.Classes.Show
 import Test.QuickCheck.Classes.ShowRead
 import Test.QuickCheck.Classes.Storable
-#if MIN_VERSION_base(4,5,0)
 import Test.QuickCheck.Classes.Generic
-#endif
 -- Unary type constructors
 #if HAVE_UNARY_LAWS
 import Test.QuickCheck.Classes.Alternative

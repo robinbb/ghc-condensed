@@ -304,9 +304,6 @@ import Data.Decimal (roundTo)
 import Data.Default (def)
 import Data.Function (on)
 import Data.List (find, transpose)
-#if !MIN_VERSION_base(4,20,0)
-import Data.List (foldl')
-#endif
 import Data.Map qualified as Map
 import Data.Set qualified as S
 import Data.Maybe (mapMaybe, fromMaybe)

@@ -20,7 +20,6 @@ import           Control.Concurrent.STM
 import           Data.Foldable
 
 main :: IO ()
-#if MIN_VERSION_stm(2,4,5)
 main = do
   -- New queue with capacity 5
   queue <- newTBQueueIO 5
@@ -43,7 +42,3 @@ main = do
   -- ... then observe that writing a 5th element will fail
   -- with "thread blocked indefinitely in an STM transaction"
   atomically (writeTBQueue queue 5)
-#else
--- test-case not applicable; `flushTBQueue` was only added in 2.4.5.0
-main = return ()
-#endif

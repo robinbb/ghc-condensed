@@ -72,20 +72,12 @@ toExtension e = case e of
   Exts.TypeOperators              -> Just TH.TypeOperators
   Exts.ParallelArrays             -> Nothing
   Exts.RecordWildCards            -> Just TH.RecordWildCards
-#if __GLASGOW_HASKELL__ >= 904
   Exts.RecordPuns                 -> Just TH.NamedFieldPuns
-#else
-  Exts.RecordPuns                 -> Just TH.RecordPuns
-#endif
   Exts.DisambiguateRecordFields   -> Nothing
   Exts.OverloadedStrings          -> Just TH.OverloadedStrings
   Exts.GADTs                      -> Nothing
   Exts.MonoPatBinds               ->
-#if !MIN_VERSION_template_haskell(2,18,0)
-    Just TH.MonoPatBinds
-#else
     Nothing
-#endif
   Exts.RelaxedPolyRec             -> Nothing
   Exts.ExtendedDefaultRules       -> Just TH.ExtendedDefaultRules
   Exts.UnboxedTuples              -> Just TH.UnboxedTuples
@@ -135,47 +127,21 @@ toExtension e = case e of
   Exts.OverloadedLabels           -> Just TH.OverloadedLabels
   Exts.DerivingStrategies         -> Just TH.DerivingStrategies
   Exts.UnboxedSums                -> Just TH.UnboxedSums
-#if MIN_VERSION_haskell_src_exts(1,21,0)
   Exts.TypeInType                 -> Nothing
-#endif
   Exts.Strict                     -> Just TH.Strict
   Exts.StrictData                 -> Just TH.StrictData
 
-#if MIN_VERSION_haskell_src_exts(1,21,0)
   Exts.DerivingVia                ->
-#if MIN_VERSION_template_haskell(2,14,0)
     Just TH.DerivingVia
-#else
-    Nothing
-#endif
-#endif
 
-#if MIN_VERSION_haskell_src_exts(1,22,0)
   Exts.QuantifiedConstraints      ->
-#if MIN_VERSION_template_haskell(2,14,0)
     Just TH.QuantifiedConstraints
-#else
-    Nothing
-#endif
-#endif
 
-#if MIN_VERSION_haskell_src_exts(1,23,0)
   Exts.BlockArguments             ->
-#if MIN_VERSION_template_haskell(2,14,0)
     Just TH.BlockArguments
-#else
-    Nothing
-#endif
-#endif
 
-#if MIN_VERSION_haskell_src_exts(1,24,0)
   Exts.ImportQualifiedPost        ->
-#if MIN_VERSION_template_haskell(2,16,0)
       Just TH.ImportQualifiedPost
-#else
-      Nothing
-#endif
-#endif
 
   Exts.ImpredicativeTypes         -> Nothing
 
@@ -192,9 +158,6 @@ fromExtension e = case e of
   TH.Cpp                               -> Just Exts.CPP
   TH.UndecidableInstances              -> Just Exts.UndecidableInstances
   TH.UndecidableSuperClasses           -> Nothing
-#if !MIN_VERSION_template_haskell(2,18,0)
-  TH.MonoPatBinds                      -> Just Exts.MonoPatBinds
-#endif
   TH.ExtendedDefaultRules              -> Just Exts.ExtendedDefaultRules
   TH.ForeignFunctionInterface          -> Just Exts.ForeignFunctionInterface
   TH.UnliftedFFITypes                  -> Just Exts.UnliftedFFITypes
@@ -214,7 +177,6 @@ fromExtension e = case e of
   TH.OverloadedStrings                 -> Just Exts.OverloadedStrings
   TH.OverloadedLists                   -> Nothing
   TH.RecordWildCards                   -> Just Exts.RecordWildCards
-#if __GLASGOW_HASKELL__ >= 904
   TH.NamedFieldPuns                    -> Just Exts.RecordPuns
   TH.UnliftedDatatypes -> Nothing
   TH.LinearTypes -> Nothing
@@ -222,9 +184,6 @@ fromExtension e = case e of
   TH.FieldSelectors -> Nothing
   TH.OverloadedRecordDot -> Nothing
   TH.OverloadedRecordUpdate -> Nothing
-#else
-  TH.RecordPuns                        -> Just Exts.RecordPuns
-#endif
   TH.ViewPatterns                      -> Just Exts.ViewPatterns
   TH.DoAndIfThenElse                   -> Just Exts.DoAndIfThenElse
   TH.ConstraintKinds                   -> Just Exts.ConstraintKinds
@@ -263,84 +222,49 @@ fromExtension e = case e of
   TH.TypeApplications                  -> Just Exts.TypeApplications
   TH.Strict                            -> Just Exts.Strict
   TH.StrictData                        -> Just Exts.StrictData
-#if !MIN_VERSION_template_haskell(2,18,0)
-  TH.MonadFailDesugaring               -> Nothing
-#endif
 
 -- 2.13.0 ----------------------------------------
-#if MIN_VERSION_template_haskell(2,13,0)
   TH.EmptyDataDeriving                 -> Nothing
-#endif
 
 -- 2.14.0 ----------------------------------------
-#if MIN_VERSION_template_haskell(2,14,0)
 
   TH.DerivingVia                       ->
-#if MIN_VERSION_haskell_src_exts(1,21,0)
     Just Exts.DerivingVia
-#else
-    Nothing
-#endif
 
   TH.QuantifiedConstraints             ->
-#if MIN_VERSION_haskell_src_exts(1,22,0)
     Just Exts.QuantifiedConstraints
-#else
-    Nothing
-#endif
 
   TH.BlockArguments                    ->
-#if MIN_VERSION_haskell_src_exts(1,23,0)
     Just Exts.BlockArguments
-#else
-    Nothing
-#endif
 
-#endif
 
 -- 2.16.0 ----------------------------------------
-#if MIN_VERSION_template_haskell(2,16,0)
   TH.UnliftedNewtypes                  -> Nothing
   TH.ImportQualifiedPost               ->
-#if MIN_VERSION_haskell_src_exts(1,24,0)
     Just Exts.ImportQualifiedPost
-#else
-    Nothing
-#endif
-#endif
 
 -- 2.20.0 ---------------------------------------
 
-#if MIN_VERSION_template_haskell(2,20,0)
   TH.TypeData                          -> Nothing
-#endif
 
 -- 2.21.0 ---------------------------------------
 
-#if MIN_VERSION_template_haskell(2,21,0)
   TH.TypeAbstractions                  -> Nothing
   TH.ExtendedLiterals                  -> Nothing
-#endif
 
 -- 2.22.0 ---------------------------------------
 
-#if MIN_VERSION_template_haskell(2,22,0)
   TH.RequiredTypeArguments             -> Nothing
-#endif
 
 -- 2.23.0 ---------------------------------------
 
-#if MIN_VERSION_template_haskell(2,23,0)
   TH.NamedDefaults                     -> Nothing
   TH.OrPatterns                        -> Nothing
-#endif
 
 -- 2.25.0 ---------------------------------------
 
-#if MIN_VERSION_template_haskell(2,25,0)
   TH.Modifiers                         -> Nothing
   TH.LazyFieldAnnotations              -> Nothing
-#endif
 
   -- NB: when adding a case here, you may also need to update `toExtension`
 

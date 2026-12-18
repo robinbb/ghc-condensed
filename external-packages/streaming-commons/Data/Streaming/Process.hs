@@ -56,23 +56,9 @@ import           System.IO                       (Handle, hClose)
 import           System.Process
 import Prelude (error)
 
-#if MIN_VERSION_process(1,2,0)
 import qualified System.Process.Internals        as PI
-#endif
 
-#if MIN_VERSION_stm(2,3,0)
 import           Control.Concurrent.STM          (tryReadTMVar)
-#else
-import           Control.Concurrent.STM          (tryTakeTMVar, putTMVar)
-
-tryReadTMVar :: TMVar a -> STM (Maybe a)
-tryReadTMVar var = do
-    mx <- tryTakeTMVar var
-    case mx of
-        Nothing -> return ()
-        Just x -> putTMVar var x
-    return mx
-#endif
 
 -- | Use the @Handle@ provided by the @CreateProcess@ value. This would allow
 -- you, for example, to open up a @Handle@ to a file, set it as @std_out@, and
@@ -170,11 +156,7 @@ streamingProcess cp = liftIO $ do
         getStderr :: Maybe Handle -> IO stderr
         (getStderr, stderrStream) = osStdStream
 
-#if MIN_VERSION_process(1,2,0)
     (stdinH, stdoutH, stderrH, ph) <- PI.createProcess_ "streamingProcess" cp
-#else
-    (stdinH, stdoutH, stderrH, ph) <- createProcess cp
-#endif
         { std_in = fromMaybe (std_in cp) stdinStream
         , std_out = fromMaybe (std_out cp) stdoutStream
         , std_err = fromMaybe (std_err cp) stderrStream

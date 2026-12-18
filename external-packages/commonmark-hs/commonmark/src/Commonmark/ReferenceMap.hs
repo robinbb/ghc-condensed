@@ -17,9 +17,6 @@ import qualified Data.Text as T
 import qualified Data.Map.Strict as M
 import Data.Dynamic
 import Commonmark.Types
-#if !MIN_VERSION_base(4,13,0)
-import Data.Typeable (Typeable)
-#endif
 
 -- | Lookup table for link references.
 newtype ReferenceMap = ReferenceMap { unReferenceMap :: M.Map Text [Dynamic] }

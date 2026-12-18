@@ -96,7 +96,7 @@ library
   else
 
   -- other flags
-  if impl(ghc) && flag(generic-deriving)
+  if flag(generic-deriving)
     hs-source-dirs: generics
     exposed-modules:
       Data.Functor.Classes.Generic

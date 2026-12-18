@@ -42,10 +42,8 @@ import Control.Monad.Trans.Resource
 import Control.Exception (throwIO)
 import Yesod.Core.Types (HandlerContents (HCError))
 import qualified Database.Persist.Sql as SQL
-#if MIN_VERSION_persistent(2,13,0)
 import Data.List.NonEmpty (toList)
 import qualified Database.Persist.SqlBackend.Internal as SQL
-#endif
 
 unSqlPersistT :: a -> a
 unSqlPersistT = id
@@ -114,11 +112,7 @@ defaultGetDBRunner getPool = do
     (relKey, (conn, local)) <- allocate
         (do
             (conn, local) <- takeResource pool
-#if MIN_VERSION_persistent(2,9,0)
             withPrep conn (\c f -> SQL.connBegin c f Nothing)
-#else
-            withPrep conn SQL.connBegin
-#endif
             return (conn, local)
             )
         (\(conn, local) -> do
@@ -182,9 +176,7 @@ insert400
     :: ( MonadIO m
        , PersistUniqueWrite backend
        , PersistRecordBackend val backend
-#if MIN_VERSION_persistent(2,14,0)
        , SafeToInsert val
-#endif
        )
     => val
     -> ReaderT backend m (Key val)
@@ -195,16 +187,8 @@ insert400 datum = do
             badRequest' $ map (getName . fst) $ mkList $ persistUniqueToFieldNames unique
         Nothing -> insert datum
   where
-#if MIN_VERSION_persistent(2,12,0)
     getName = unFieldNameHS
-#else
-    getName = unHaskellName
-#endif
-#if MIN_VERSION_persistent(2,13,0)
     mkList = toList
-#else
-    mkList = id
-#endif
 
 -- | Same as 'insert400', but doesn’t return a key.
 --
@@ -212,9 +196,7 @@ insert400 datum = do
 insert400_ :: ( MonadIO m
               , PersistUniqueWrite backend
               , PersistRecordBackend val backend
-#if MIN_VERSION_persistent(2,14,0)
               , SafeToInsert val
-#endif
               )
            => val
            -> ReaderT backend m ()

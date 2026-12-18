@@ -25,9 +25,7 @@
 module Control.Parallel (
           par, pseq
     ) where
-#ifdef __GLASGOW_HASKELL__
 import qualified GHC.Conc (par, pseq)
-#endif
 
 infixr 0 `par`, `pseq`
 
@@ -50,12 +48,7 @@ infixr 0 `par`, `pseq`
 -- implementations (GHC with the @-threaded@ option, for now).
 -- On other implementations, @par a b = b@.
 par :: a -> b -> b
-#ifdef __GLASGOW_HASKELL__
 par = GHC.Conc.par
-#else
--- For now, Hugs and MicroHs don't support par properly.
-par a b = b
-#endif
 
 -- | Like 'seq' but ensures that the first argument is evaluated before returning.
 --
@@ -76,8 +69,4 @@ par a b = b
 -- which restricts the transformations that the compiler can do, and
 -- ensures that the user can retain control of the evaluation order.
 pseq :: a -> b -> b
-#ifdef __GLASGOW_HASKELL__
 pseq = GHC.Conc.pseq
-#else
-pseq = seq
-#endif

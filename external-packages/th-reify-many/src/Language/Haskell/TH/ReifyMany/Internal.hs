@@ -13,9 +13,6 @@ import Control.Monad (Monad(return), MonadFail(fail), mapM)
 import Data.Eq (Eq((==)))
 import Text.Show (Show(show))
 
-#if !(MIN_VERSION_template_haskell(2,7,0))
-import Data.List (foldl')
-#endif
 import Data.Maybe (catMaybes)
 import Language.Haskell.TH
 import Language.Haskell.TH.ExpandSyns (expandSyns)
@@ -39,13 +36,8 @@ isNormalTyCon _ = False
 -- types of the fields.  In the case of a type synonyms, it just
 -- returns the body of the type synonym as a singleton list.
 decToFieldTypes :: Dec -> [[Type]]
-#if MIN_VERSION_template_haskell(2,11,0)
 decToFieldTypes (DataD _ _ _ _ cons _) = map conToFieldTypes cons
 decToFieldTypes (NewtypeD _ _ _ _ con _) = [conToFieldTypes con]
-#else
-decToFieldTypes (DataD _ _ _ cons _) = map conToFieldTypes cons
-decToFieldTypes (NewtypeD _ _ _ con _) = [conToFieldTypes con]
-#endif
 decToFieldTypes (TySynD _ _ ty) = [[ty]]
 decToFieldTypes _ = []
 
@@ -55,10 +47,8 @@ conToFieldTypes (NormalC _ xs) = map snd xs
 conToFieldTypes (RecC _ xs) = map (\(_, _, ty) -> ty) xs
 conToFieldTypes (InfixC (_, ty1) _ (_, ty2)) = [ty1, ty2]
 conToFieldTypes (ForallC _ _ con) = conToFieldTypes con
-#if MIN_VERSION_template_haskell(2,11,0)
 conToFieldTypes (GadtC _ xs _) = map snd xs
 conToFieldTypes (RecGadtC _ xs _) = map (\(_, _, ty) -> ty) xs
-#endif
 
 -- | Returns the names of all type constructors which aren't involved
 -- in constraints.
@@ -87,21 +77,10 @@ getInstances clz = do
         ClassI _ xs -> fmap catMaybes $ mapM convertDec xs
         _ -> fail $ "Error in getInstances: " ++ show clz ++ " isn't a class"
   where
-#if MIN_VERSION_template_haskell(2,7,0)
-#if MIN_VERSION_template_haskell(2,11,0)
     convertDec (InstanceD _ ctxt typ decs) = do
-#else
-    convertDec (InstanceD ctxt typ decs) = do
-#endif
         typ' <- expandSyns typ
         return $ Just (TypeclassInstance ctxt typ' decs)
     convertDec _ = return Nothing
-#else
-    convertDec (ClassInstance _ _ ctxt _ typs) = do
-        let typ = foldl' AppT (ConT clz) typs
-        typ' <- expandSyns typ
-        return $ Just (TypeclassInstance ctxt typ' [])
-#endif
 
 -- | Returns the first 'TypeclassInstance' where 'instanceMatches'
 -- returns true.

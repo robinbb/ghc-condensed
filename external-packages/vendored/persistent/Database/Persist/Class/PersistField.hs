@@ -414,13 +414,8 @@ utcTimeFromPersistText t =
     parse8601NoTimezone = parseTime' "%FT%T%Q"
     parsePrettyNoTimezone = parseTime' "%F %T%Q"
 
-#if MIN_VERSION_time(1,5,0)
 parseTime' :: String -> String -> Maybe UTCTime
 parseTime' = parseTimeM True defaultTimeLocale
-#else
-parseTime' :: String -> String -> Maybe UTCTime
-parseTime' = parseTime defaultTimeLocale
-#endif
 
 -- | Prior to @persistent-2.11.0@, we provided an instance of
 -- 'PersistField' for the 'Natural' type. This was in error, because

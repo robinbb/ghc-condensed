@@ -83,13 +83,8 @@ nonsense :: (Functor f, Show (f ())) => String -> String -> f e -> a
 nonsense fun inparticular thing = error . concat $ [moduleName, ".", fun,
   ": nonsensical: ", inparticular, ": ", show (fmap (const ()) thing)]
 
-#if MIN_VERSION_template_haskell(2,16,0)
 toTupEl :: ToExp a => a -> Maybe TH.Exp
 toTupEl = Just . toExp
-#else
-toTupEl :: ToExp a => a -> TH.Exp
-toTupEl = toExp
-#endif
 
 -----------------------------------------------------------------------------
 
@@ -175,11 +170,9 @@ instance ToName (Exts.QName l) where
   toName (Exts.UnQual _ n) = toName n
   toName (Exts.Special _ s) = toName s
 
-#if MIN_VERSION_haskell_src_exts(1,20,1)
 instance ToName (Exts.MaybePromotedName l) where
   toName (Exts.PromotedName   _ qn) = toName qn
   toName (Exts.UnpromotedName _ qn) = toName qn
-#endif
 
 instance ToName (Exts.Op l) where
   toName (Exts.VarOp _ n) = toName n
@@ -273,9 +266,7 @@ instance ToExp (Exts.Exp l) where
   toExp e@Exts.IPVar{}                 = noTH "toExp" e
   toExp (Exts.Con _ n)                 = TH.ConE (toName n)
   toExp (Exts.Lit _ l)                 = TH.LitE (toLit l)
-#if MIN_VERSION_template_haskell(2,13,0)
   toExp (Exts.OverloadedLabel _ s)     = TH.LabelE s
-#endif
   toExp (Exts.InfixApp _ e o f)        = TH.UInfixE (toExp e) (toExp o) (toExp f)
   toExp (Exts.App _ e (Exts.TypeApp _ t)) = TH.AppTypeE (toExp e) (toType t)
   toExp (Exts.App _ e f)               = TH.AppE (toExp e) (toExp f)
@@ -285,11 +276,7 @@ instance ToExp (Exts.Exp l) where
   toExp (Exts.If _ a b c)              = TH.CondE (toExp a) (toExp b) (toExp c)
   toExp (Exts.MultiIf _ ifs)           = TH.MultiIfE (map toGuard ifs)
   toExp (Exts.Case _ e alts)           = TH.CaseE (toExp e) (map toMatch alts)
-#if MIN_VERSION_template_haskell(2,17,0) && !MIN_VERSION_template_haskell(2,25,0)
-  toExp (Exts.Do _ ss)                 = TH.DoE Nothing (map toStmt ss)
-#else
   toExp (Exts.Do _ ss)                 = TH.DoE (map toStmt ss)
-#endif
   toExp e@Exts.MDo{}                   = noTH "toExp" e
   toExp (Exts.Tuple _ Exts.Boxed xs)   = TH.TupE (fmap toTupEl xs)
   toExp (Exts.Tuple _ Exts.Unboxed xs) = TH.UnboxedTupE (fmap toTupEl xs)
@@ -358,67 +345,27 @@ instance ToName TH.Name where
   toName = id
 
 instance ToName (Compat.TyVarBndr_ flag) where
-#if MIN_VERSION_template_haskell(2,17,0)
   toName (TH.PlainTV n _)    = n
   toName (TH.KindedTV n _ _) = n
-#else
-  toName (TH.PlainTV n)      = n
-  toName (TH.KindedTV n _)   = n
-#endif
 
-#if !MIN_VERSION_haskell_src_exts(1,21,0)
-instance ToType (Exts.Kind l) where
-  toType (Exts.KindStar _)     = TH.StarT
-  toType (Exts.KindFn _ k1 k2) = toType k1 .->. toType k2
-  toType (Exts.KindParen _ kp) = toType kp
-  toType (Exts.KindVar _ n)    = TH.VarT (toName n)
-  -- TODO LumiGuide:
-  -- toType (Hs.KindVar _ n)
-  --    | isCon (nameBase th_n) = ConT th_n
-  --    | otherwise             = VarT th_n
-  --  where
-  --    th_n = toName n
-  --
-  --    isCon :: String -> Bool
-  --    isCon (c:_) = isUpper c || c == ':'
-  --    isCon _ = nonsense "toType" "empty kind variable name" n
-  toType (Exts.KindApp _ k1 k2) = toType k1 `TH.AppT` toType k2
-  toType (Exts.KindTuple _ ks) = foldr (\k pt -> pt `TH.AppT` toType k) (TH.TupleT $ length ks) ks
-  toType (Exts.KindList _ k) = TH.ListT `TH.AppT` toType k
-#endif
 
 toKind :: Exts.Kind l -> TH.Kind
 toKind = toType
 
 toTyVar :: Exts.TyVarBind l -> TyVarBndr_ ()
-#if MIN_VERSION_template_haskell(2,17,0)
 toTyVar (Exts.KindedVar _ n k) = TH.KindedTV (toName n) () (toKind k)
 toTyVar (Exts.UnkindedVar _ n) = TH.PlainTV (toName n) ()
-#else
-toTyVar (Exts.KindedVar _ n k) = TH.KindedTV (toName n) (toKind k)
-toTyVar (Exts.UnkindedVar _ n) = TH.PlainTV (toName n)
-#endif
 
-#if MIN_VERSION_template_haskell(2,17,0)
 toTyVarSpec :: TyVarBndr_ () -> TH.TyVarBndrSpec
 toTyVarSpec (TH.KindedTV n () k) = TH.KindedTV n TH.SpecifiedSpec k
 toTyVarSpec (TH.PlainTV n ())    = TH.PlainTV n TH.SpecifiedSpec
-#else
-toTyVarSpec :: TyVarBndr_ flag -> TyVarBndr_ flag
-toTyVarSpec = id
-#endif
 
 -- TODO (int-index): Use MIN_VERSION_template_haskell(2,21,0)
-#if __GLASGOW_HASKELL__ >= 907
 toTyVarsVis :: ToTyVars a => a -> [TH.TyVarBndrVis]
 toTyVarsVis = map toTyVarVis . toTyVars
   where
     toTyVarVis (TH.KindedTV n () k) = TH.KindedTV n TH.BndrReq k
     toTyVarVis (TH.PlainTV n ())    = TH.PlainTV n TH.BndrReq
-#else
-toTyVarsVis :: ToTyVars a => a -> [TyVarBndr_ ()]
-toTyVarsVis = toTyVars
-#endif
 
 instance ToType (Exts.Type l) where
   toType (Exts.TyForall _ tvbM cxt t) = TH.ForallT (maybe [] (fmap (toTyVarSpec . toTyVar)) tvbM) (toCxt cxt) (toType t)
@@ -434,15 +381,10 @@ instance ToType (Exts.Type l) where
   toType (Exts.TyCon _ qn) = TH.ConT (toName qn)
   toType (Exts.TyParen _ t) = toType t
   -- XXX: need to wrap the name in parens!
-#if MIN_VERSION_haskell_src_exts(1,20,0)
   -- TODO: why does this branch exist?
   -- Why fail toType if this is a promoted name?
   toType (Exts.TyInfix _ a (Exts.UnpromotedName _ o) b) =
     TH.AppT (TH.AppT (TH.ConT (toName o)) (toType a)) (toType b)
-#else
-  toType (Exts.TyInfix _ a o b) =
-    TH.AppT (TH.AppT (TH.ConT (toName o)) (toType a)) (toType b)
-#endif
   toType (Exts.TyKind _ t k) = TH.SigT (toType t) (toKind k)
   toType (Exts.TyPromoted _ p) = case p of
     Exts.PromotedInteger _ i _ -> TH.LitT $ TH.NumTyLit i
@@ -477,15 +419,7 @@ toStrictType x = (TH.Bang TH.NoSourceUnpackedness TH.NoSourceStrictness, toType 
 a .->. b = TH.AppT (TH.AppT TH.ArrowT a) b
 
 instance ToPred (Exts.Asst l) where
-#if MIN_VERSION_haskell_src_exts(1,22,0)
     toPred (Exts.TypeA _ t) = toType t
-#else
-    toPred (Exts.ClassA _ n ts) = List.foldl' TH.AppT (TH.ConT (toName n)) (fmap toType ts)
-    toPred (Exts.InfixA _ t1 n t2) = List.foldl' TH.AppT (TH.ConT (toName n)) (fmap toType [t1,t2])
-    toPred (Exts.EqualP _ t1 t2) = List.foldl' TH.AppT TH.EqualityT (fmap toType [t1,t2])
-    toPred a@Exts.AppA{} = todo "toPred" a
-    toPred a@Exts.WildCardA{} = todo "toPred" a
-#endif
     toPred (Exts.ParenA _ asst) = toPred asst
     toPred a@Exts.IParam{} = noTH "toPred" a
     -- Pattern match is redundant.
@@ -494,11 +428,7 @@ instance ToPred (Exts.Asst l) where
     -- toPred p = todo "toPred" p
 
 instance ToDerivClauses (Exts.Deriving l) where
-#if MIN_VERSION_haskell_src_exts(1,20,0)
   toDerivClauses (Exts.Deriving _ strat irules) = [TH.DerivClause (fmap toDerivStrategy strat) (map toType irules)]
-#else
-  toDerivClauses (Exts.Deriving _ irules) = [TH.DerivClause Nothing (map toType irules)]
-#endif
 
 instance ToDerivClauses a => ToDerivClauses (Maybe a) where
   toDerivClauses Nothing  = []
@@ -512,11 +442,7 @@ toDerivStrategy :: (Exts.DerivStrategy l) -> TH.DerivStrategy
 toDerivStrategy (Exts.DerivStock _)    = TH.StockStrategy
 toDerivStrategy (Exts.DerivAnyclass _) = TH.AnyclassStrategy
 toDerivStrategy (Exts.DerivNewtype _)  = TH.NewtypeStrategy
-#if MIN_VERSION_haskell_src_exts(1,21,0) && MIN_VERSION_template_haskell(2,14,0)
 toDerivStrategy (Exts.DerivVia _ t)    = TH.ViaStrategy (toType t)
-#else
-toDerivStrategy d@Exts.DerivVia{}      = noTHyet "toDerivStrategy" "2.14" d
-#endif
 
 
 -- TODO LumiGuide
@@ -668,11 +594,7 @@ instance ToNames a => ToNames (Maybe a) where
   toNames (Just a) = toNames a
 
 instance ToNames (Exts.Deriving l) where
-#if MIN_VERSION_haskell_src_exts(1,20,0)
   toNames (Exts.Deriving _ _ irules) = concatMap toNames irules
-#else
-  toNames (Exts.Deriving _ irules)   = concatMap toNames irules
-#endif
 
 instance ToNames (Exts.InstRule l) where
   toNames (Exts.IParen _ irule)            = toNames irule
@@ -811,11 +733,7 @@ instance ToDecs (Exts.Decl l) where
   toDecs (Exts.InfixDecl l assoc Nothing ops) =
       toDecs (Exts.InfixDecl l assoc (Just 9) ops)
   toDecs (Exts.InfixDecl _ assoc (Just fixity) ops) =
-#if MIN_VERSION_template_haskell(2,22,0)
     map (\op -> TH.InfixD (TH.Fixity fixity dir) TH.NoNamespaceSpecifier (toName op)) ops
-#else
-    map (\op -> TH.InfixD (TH.Fixity fixity dir) (toName op)) ops
-#endif
    where
     dir = case assoc of
       Exts.AssocNone _  -> TH.InfixN

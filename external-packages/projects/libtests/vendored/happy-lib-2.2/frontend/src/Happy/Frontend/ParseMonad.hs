@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 800
 {-# OPTIONS_GHC -Wno-orphans #-}
-#else
-{-# OPTIONS_GHC -Wno-orphans #-}
-#endif
 
 module Happy.Frontend.ParseMonad where
 

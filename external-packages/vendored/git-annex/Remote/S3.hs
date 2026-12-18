@@ -10,9 +10,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 
-#if ! MIN_VERSION_aws(0,25,2)
-#warning Building with an old version of the aws library. Recommend updating to 0.25.2, which fixes bugs and is needed for some features.
-#endif
 
 module Remote.S3 (remote, iaHost, configIA, iaItemUrl) where
 
@@ -482,7 +479,6 @@ retrieveHelper' gc info h f p iv req = liftIO $ runResourceT $ do
   where
         needrestore st = restore info && statusCode st == 403
         handlerestore a = catchJust (Url.matchStatusCodeException needrestore) a $ \_ -> do
-#if MIN_VERSION_aws(0,25,2)
                 let tier = case remoteAnnexS3RestoreTier gc of
                         Just "bulk" -> S3.RestoreObjectTierBulk
                         Just "expedited" -> S3.RestoreObjectTierExpedited
@@ -502,10 +498,6 @@ retrieveHelper' gc info h f p iv req = liftIO $ runResourceT $ do
                         S3.RestoreObjectAccepted -> giveup "Restore initiated, try again later."
                         S3.RestoreObjectAlreadyInProgress -> giveup "Restore in progress, try again later."
                         S3.RestoreObjectAlreadyRestored -> a
-#else
-                case remoteAnnexS3RestoreTier gc of
-                        _ -> giveup "git-annex is built with too old a version of the aws library to support restore=yes"
-#endif
 
 remove :: S3HandleVar -> Remote -> S3Info -> Remover
 remove hv r info _proof k = withS3HandleOrFail (uuid r) hv $ \h -> do
@@ -1006,19 +998,13 @@ needS3Creds :: UUID -> String
 needS3Creds u = missingCredPairFor "S3" (AWS.creds u)
 
 s3Configuration :: Maybe UserAgent -> ParsedRemoteConfig -> S3.S3Configuration AWS.NormalQuery
-#if MIN_VERSION_aws(0,24,3)
 s3Configuration ua c = cfg
-#else
-s3Configuration _ua c = cfg
-#endif
         { S3.s3Port = port
         , S3.s3RequestStyle = case getRemoteConfigValue requeststyleField c of
                 Just "path" -> S3.PathStyle
                 Just s -> giveup $ "bad S3 requeststyle value: " ++ s
                 Nothing -> S3.s3RequestStyle cfg
-#if MIN_VERSION_aws(0,24,3)
         , S3.s3UserAgent = T.pack <$> ua
-#endif
         }
   where
         h = fromJust $ getRemoteConfigValue hostField c
@@ -1123,9 +1109,7 @@ putObject info file rbody = (S3.putObject (bucket info) file rbody)
         , S3.poMetadata = metaHeaders info
         , S3.poAutoMakeBucket = isIA info
         , S3.poAcl = acl info
-#if MIN_VERSION_aws(0,25,0)
         , S3.poTagging = tagging info
-#endif
         }
 
 acl :: S3Info -> Maybe S3.CannedAcl
@@ -1460,7 +1444,6 @@ enableBucketVersioning ss info c gc u = do
                 hdl <- mkS3HandleVar False c gc u
                 let setversioning = S3.putBucketVersioning b S3.VersioningEnabled
                 withS3HandleOrFail u hdl $ \h ->
-#if MIN_VERSION_aws(0,24,3)
                         liftIO $ runResourceT $
                                 tryS3 (sendS3Handle h setversioning) >>= \case
                                         Right _ -> return ()
@@ -1471,9 +1454,6 @@ enableBucketVersioning ss info c gc u = do
                                                         Just S3.VersioningEnabled -> return ()
                                                         _ -> giveup $ "This bucket does not have versioning enabled, and enabling it failed: "
                                                                 ++ T.unpack (S3.s3ErrorMessage err)
-#else
-                        void $ liftIO $ runResourceT $ sendS3Handle h setversioning
-#endif
 
         checkunchanged oldc = do
                 oldpc <- parsedRemoteConfig remote oldc

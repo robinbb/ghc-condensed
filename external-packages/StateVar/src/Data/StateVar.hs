@@ -4,11 +4,7 @@
 {-# LANGUAGE DefaultSignatures #-}
 #endif
 -- Foreign.ForeignPtr is unsafe before GHC-7.10
-#if __GLASGOW_HASKELL__ >= 704 && MIN_VERSION_base(4,8,0)
 {-# LANGUAGE Safe #-}
-#elif __GLASGOW_HASKELL__ >= 702
-{-# LANGUAGE Trustworthy #-}
-#endif
 --------------------------------------------------------------------------------
 -- |
 -- Module      :  Data.StateVar
@@ -92,9 +88,7 @@ import Data.IORef
 import Foreign.ForeignPtr
 import Foreign.Ptr
 import Foreign.Storable
-#if MIN_VERSION_base(4,12,0)
 import Data.Functor.Contravariant
-#endif
 
 --------------------------------------------------------------------
 -- * StateVar
@@ -126,11 +120,9 @@ import Data.Functor.Contravariant
 -- permit a very limited range of value assignments, and do not report failure.
 data StateVar a = StateVar (IO a) (a -> IO ())
 
-#if MIN_VERSION_base(4,12,0)
 instance Contravariant SettableStateVar where
   contramap f (SettableStateVar k) = SettableStateVar (k . f)
   {-# INLINE contramap #-}
-#endif
 
 -- | Construct a 'StateVar' from two IO actions, one for reading and one for
 --- writing.
@@ -248,13 +240,7 @@ instance Storable a => HasUpdate (Ptr a) a a where
 
 instance HasUpdate (IORef a) a a where
   r $~ f  = liftIO $ atomicModifyIORef r $ \a -> (f a,())
-#if MIN_VERSION_base(4,6,0)
   r $~! f = liftIO $ atomicModifyIORef' r $ \a -> (f a,())
-#else
-  r $~! f = liftIO $ do
-    s <- atomicModifyIORef r $ \a -> let s = f a in (s, s)
-    s `seq` return ()
-#endif
 
 instance HasUpdate (TVar a) a a where
   r $~ f = liftIO $ atomically $ do

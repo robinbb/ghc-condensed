@@ -29,9 +29,6 @@ import Skylighting.Types (SyntaxMap, Syntax)
 import Skylighting.Parser (addSyntaxDefinition, parseSyntaxDefinition,
                            resolveKeywords)
 import qualified Data.Map as M
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-#endif
 
 syntaxFileExtension :: String
 syntaxFileExtension = ".xml"

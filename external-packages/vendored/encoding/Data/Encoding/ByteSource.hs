@@ -111,20 +111,12 @@ instance Throws DecodingException Get where
 instance ByteSource Get where
     sourceEmpty = isEmpty
     fetchWord8 = getWord8
-#if MIN_VERSION_binary(0,6,0)
     fetchAhead act = (do
         res <- act
         case res of
             Nothing -> A.empty
             Just _  -> return res
         ) <|> return Nothing
-#else
-    fetchAhead act = do
-        res <- lookAhead act
-        case res of
-            Nothing -> return Nothing
-            Just a  -> act
-#endif
     fetchWord16be = getWord16be
     fetchWord16le = getWord16le
     fetchWord32be = getWord32be
@@ -149,13 +141,6 @@ instance ByteSource (StateT [Char] Identity) where
           return (fromIntegral $ ord c)
     fetchAhead = fetchAheadState
 
-#if MIN_VERSION_base(4,3,0)
-#else
-instance Monad (Either DecodingException) where
-    return = Right
-    (Left err) >>= g = Left err
-    (Right x) >>= g = g x
-#endif
 
 instance ByteSource (StateT [Char] (Either DecodingException)) where
     sourceEmpty = gets null

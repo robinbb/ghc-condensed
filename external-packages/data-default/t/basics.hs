@@ -32,15 +32,11 @@ import Data.Tree (Tree(..))
 import Data.Functor.Identity
 import Control.Applicative
 import Data.Proxy
-#if MIN_VERSION_base(4, 16, 0)
 import Data.Tuple
-#endif
 import GHC.Generics
 import Foreign.C.Types
 import Foreign.Ptr
-#if MIN_VERSION_base(4, 18, 0)
 import Foreign.C.ConstPtr
-#endif
 
 import Control.Monad (when, join)
 import Control.Monad.Reader
@@ -91,7 +87,6 @@ is    x y = ok (x == y) (show x ++ " == " ++ show y)
 -- diag s = liftIO $ do
 --     putStrLn $ "# " ++ s
 
-#ifdef __GLASGOW_HASKELL__
 data T0 a b
     = C0 a a
     | C1
@@ -99,16 +94,7 @@ data T0 a b
     deriving (Eq, Show, Generic)
 
 instance (Default a) => Default (T0 a b)
-#endif
 
-#ifdef __MHS__
--- MicroHs is missing these for some reason
-deriving instance (Eq a) => Eq (Last a)
-deriving instance (Show a) => Show (Last a)
-deriving instance (Eq a) => Eq (First a)
-deriving instance (Show a) => Show (First a)
-deriving instance (Eq a1, Eq a2, Eq a3, Eq a4, Eq a5, Eq a6, Eq a7) => Eq (a1, a2, a3, a4, a5, a6, a7)
-#endif
 
 main :: IO ()
 main = runTest $ do
@@ -131,9 +117,7 @@ main = runTest $ do
     is def (Identity ())
     is def (Const 0 :: Const Int Char)
     is def (Proxy :: Proxy Char)
-#if MIN_VERSION_base(4, 16, 0)
     is def (pure () :: Solo ())
-#endif
     is def False
     is def (0 :: Int)
     is def (0 :: Integer)
@@ -173,18 +157,12 @@ main = runTest $ do
     is def (0 :: CDouble)
     is def (0 :: IntPtr)
     is def (0 :: WordPtr)
-#if MIN_VERSION_base(4, 10, 0)
     is def (0 :: CBool)
-#endif
     is def nullPtr
     is def nullFunPtr
-#if MIN_VERSION_base(4, 18, 0)
     is def (ConstPtr nullPtr)
-#endif
     is def ((def, def) :: ((), Maybe ((), ())))
     is def ((def, def, def) :: ((), Maybe ((), ()), [Ordering]))
     is def ((def, def, def, def) :: ((), Maybe ((), ()), [Ordering], Float))
     is def ((def, def, def, def, def, def, def) :: ((), (), (), (), (), (), ()))
-#ifdef __GLASGOW_HASKELL__
     is def (C0 0 0 :: T0 Int Char)
-#endif

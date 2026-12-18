@@ -129,9 +129,7 @@ import Data.IntSet (IntSet)
 import Data.Foldable (Foldable)
 import Data.Data (Data)
 
-#if MIN_VERSION_base(4,7,0)
 import qualified GHC.Exts as IsList
-#endif
 
 import Control.DeepSeq
 import qualified Data.IntMap.Strict as M
@@ -144,9 +142,7 @@ import Data.Align
 #if MIN_VERSION_semialign(1,4,0)
 import Data.Semialign (Unzip)
 #endif
-#if MIN_VERSION_semialign(1,1,0)
 import Data.Zip (Zip)
-#endif
 #endif
 import qualified Witherable
 
@@ -156,17 +152,13 @@ newtype MonoidalIntMap a = MonoidalIntMap { getMonoidalIntMap :: M.IntMap a }
               Foldable, Traversable,
               FromJSON, ToJSON, FromJSON1, ToJSON1,
               Data, Align
-#if 1
 #if MIN_VERSION_semialign(1,4,0)
              , Unzip
 #endif
              , Semialign
-#endif
 #ifdef MIN_VERSION_semialign
              , Unalign
-#if MIN_VERSION_semialign(1,1,0)
              , Zip
-#endif
 #endif
              , Witherable.Filterable
              )
@@ -221,10 +213,6 @@ instance Semigroup a => Semigroup (MonoidalIntMap a) where
 instance Semigroup a => Monoid (MonoidalIntMap a) where
     mempty = MonoidalIntMap mempty
     {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-    mappend (MonoidalIntMap a) (MonoidalIntMap b) = MonoidalIntMap $ M.unionWith (<>) a b
-    {-# INLINE mappend #-}
-#endif
 
 instance Newtype (MonoidalIntMap a) (M.IntMap a) where
     pack = MonoidalIntMap
@@ -232,14 +220,12 @@ instance Newtype (MonoidalIntMap a) (M.IntMap a) where
     unpack (MonoidalIntMap a) = a
     {-# INLINE unpack #-}
 
-#if MIN_VERSION_base(4,7,0)
 instance Semigroup a => IsList.IsList (MonoidalIntMap a) where
     type Item (MonoidalIntMap a) = (Int, a)
     fromList = MonoidalIntMap . M.fromListWith (<>)
     {-# INLINE fromList #-}
     toList = M.toList . unpack
     {-# INLINE toList #-}
-#endif
 
 instance Witherable.Witherable MonoidalIntMap
 

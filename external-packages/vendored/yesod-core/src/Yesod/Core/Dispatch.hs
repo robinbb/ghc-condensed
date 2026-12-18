@@ -91,9 +91,6 @@ import Data.Bits ((.|.), finiteBitSize, shiftL)
 import Data.Text (Text)
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Char8 as S8
-#if !MIN_VERSION_wai_extra(3,1,14)
-import Data.Default (def)
-#endif
 import Yesod.Routes.Parse
 import Yesod.Routes.TH (TyArgs (..))
 import Yesod.Core.Types
@@ -111,9 +108,7 @@ import Network.Wai.Middleware.AcceptOverride
 import Network.Wai.Middleware.RequestLogger
 import Network.Wai.Middleware.Gzip (
     gzip,
-#if MIN_VERSION_wai_extra(3,1,14)
     defaultGzipSettings,
-#endif
  )
 import Network.Wai.Middleware.MethodOverride
 
@@ -290,11 +285,7 @@ serverValue = S8.pack $ concat
 mkDefaultMiddlewares :: Logger -> IO W.Middleware
 mkDefaultMiddlewares logger = do
     logWare <- mkRequestLogger
-#if MIN_VERSION_wai_extra(3,1,8)
         defaultRequestLoggerSettings
-#else
-        def
-#endif
         { destination = Network.Wai.Middleware.RequestLogger.Logger $ loggerSet logger
         , outputFormat = Apache FromSocket
         }
@@ -307,11 +298,7 @@ defaultMiddlewaresNoLogging :: W.Middleware
 defaultMiddlewaresNoLogging = acceptOverride . autohead . gzip gzipSettings . methodOverride
   where
     gzipSettings =
-#if MIN_VERSION_wai_extra(3,1,14)
         defaultGzipSettings
-#else
-        def
-#endif
 
 -- | Deprecated synonym for 'warp'.
 warpDebug :: YesodDispatch site => Int -> site -> IO ()

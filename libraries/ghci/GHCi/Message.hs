@@ -48,9 +48,7 @@ import GHC.Conc (pseq, par)
 import Control.Concurrent
 import Control.DeepSeq
 import Control.Exception
-#if MIN_VERSION_base(4,20,0)
 import Control.Exception.Context
-#endif
 import Data.Binary
 import Data.Binary.Get
 import Data.Binary.Put
@@ -480,14 +478,10 @@ toSerializableException ex
   | Just UserInterrupt <- fromException ex  = EUserInterrupt
   | Just (ec::ExitCode) <- fromException ex = (EExitCode ec)
   | otherwise = EOtherException $
-#if MIN_VERSION_base(4,20,0)
       -- Exception plus backtrace as seen in `displayExceptionWithInfo`
       case displayExceptionContext (someExceptionContext ex) of
         "" -> displayException (ex :: SomeException)
         cx -> displayException (ex :: SomeException) ++ "\n\n" ++ cx
-#else
-      show (ex :: SomeException)
-#endif
 
 fromSerializableException :: SerializableException -> SomeException
 fromSerializableException EUserInterrupt = toException UserInterrupt
@@ -532,11 +526,9 @@ instance Binary (FunPtr a) where
   put = put . castFunPtrToPtr
   get = castPtrToFunPtr <$> get
 
-#if MIN_VERSION_GLASGOW_HASKELL(9,12,2,20250919)
 instance Binary Heap.HalfWord where
   put x = put (fromIntegral x :: Word32)
   get = fromIntegral <$> (get :: Get Word32)
-#endif
 
 -- Binary instances to support the GetClosure message
 instance Binary Heap.StgTSOProfInfo
@@ -552,14 +544,9 @@ instance Binary Heap.ClosureType
 instance Binary Heap.PrimType
 instance Binary a => Binary (Heap.GenClosure a)
 instance Binary InfoProv where
-#if MIN_VERSION_base(4,20,0)
   get = InfoProv <$> get <*> get <*> get <*> get <*> get <*> get <*> get <*> get
   put (InfoProv x1 x2 x3 x4 x5 x6 x7 x8)
     = put x1 >> put x2 >> put x3 >> put x4 >> put x5 >> put x6 >> put x7 >> put x8
-#else
-  get = InfoProv <$> get <*> get <*> get <*> get <*> get <*> get <*> get
-  put (InfoProv x1 x2 x3 x4 x5 x6 x7) = put x1 >> put x2 >> put x3 >> put x4 >> put x5 >> put x6 >> put x7
-#endif
 
 data Msg = forall a . (Binary a, Show a) => Msg (Message a)
 

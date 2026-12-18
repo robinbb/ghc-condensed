@@ -20,18 +20,10 @@ import GHC.Prelude.Basic (Bool, Foldable(elem))
 import GHC.Types.Unique (Unique, Uniquable (getUnique))
 
 
-#if WORD_SIZE_IN_BITS == 32 && !MIN_VERSION_GLASGOW_HASKELL(9,9,0,0)
-{-# NOINLINE sameUnique #-}
-#else
 {-# INLINE sameUnique #-}
-#endif
 sameUnique :: Uniquable a => a -> a -> Bool
 sameUnique x y = getUnique x == getUnique y
 
-#if WORD_SIZE_IN_BITS == 32 && !MIN_VERSION_GLASGOW_HASKELL(9,9,0,0)
-{-# NOINLINE anyOfUnique #-}
-#else
 {-# INLINE anyOfUnique #-}
-#endif
 anyOfUnique :: Uniquable a => a -> [Unique] -> Bool
 anyOfUnique tc xs = getUnique tc `elem` xs

@@ -2,9 +2,6 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE Safe #-}
 
-#if !(MIN_VERSION_transformers(0,6,0))
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -70,11 +67,6 @@ import Data.Void
 
 import GHC.Generics
 
-#if !(MIN_VERSION_transformers(0,6,0))
-import Control.Monad.Trans.Error
-import Control.Monad.Trans.List
-import Data.Either
-#endif
 
 #ifdef MIN_VERSION_StateVar
 import Data.StateVar
@@ -477,19 +469,6 @@ instance Decidable m => Decidable (Strict.RWST r w s m) where
                                   (abc a))
            (rsmb r s) (rsmc r s)
 
-#if !(MIN_VERSION_transformers(0,6,0))
-instance Divisible m => Divisible (ErrorT e m) where
-  divide f (ErrorT l) (ErrorT r) = ErrorT $ divide (funzip . fmap f) l r
-  conquer = ErrorT conquer
-
-instance Divisible m => Divisible (ListT m) where
-  divide f (ListT l) (ListT r) = ListT $ divide (funzip . map f) l r
-  conquer = ListT conquer
-
-instance Divisible m => Decidable (ListT m) where
-  lose _ = ListT conquer
-  choose f (ListT l) (ListT r) = ListT $ divide ((lefts &&& rights) . map f) l r
-#endif
 
 instance Divisible m => Decidable (MaybeT m) where
   lose _ = MaybeT conquer

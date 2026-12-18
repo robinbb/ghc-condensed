@@ -100,18 +100,7 @@ library
 
   if flag(optimize-gmp)
     cpp-options:            -DOPTIMIZE_GMP
-    if impl(ghc >= 9.0)
-      cpp-options:          -DHAVE_GHC_BIGNUM
-      build-depends: ghc-bignum >= 1.0 && < 2.0
-    else
-      build-depends: integer-gmp >= 1.0 && < 2.0
+    cpp-options:          -DHAVE_GHC_BIGNUM
+    build-depends: ghc-bignum >= 1.0 && < 2.0
 
-  if impl(ghc >= 8.0)
-    ghc-options: -Wcompat -Wnoncanonical-monad-instances
-  else
-    build-depends:
-      -- provide/emulate `Control.Monad.Fail` and `Data.Semigroups` API for pre-GHC8
-      fail                    == 4.9.*,
-      semigroups              >= 0.18 && < 0.21,
-      -- the `PS` pattern synonym in bytestring 0.11 is unavailable with GHC < 8.0
-      bytestring              < 0.11
+  ghc-options: -Wcompat -Wnoncanonical-monad-instances

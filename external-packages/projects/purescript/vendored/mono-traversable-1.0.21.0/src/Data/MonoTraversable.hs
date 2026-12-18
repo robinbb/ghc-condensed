@@ -71,9 +71,6 @@ import qualified Data.Map.Strict as Map
 import Data.HashMap.Strict (HashMap)
 import Data.Vector (Vector)
 import Control.Monad.Trans.Maybe (MaybeT (..))
-#if !MIN_VERSION_transformers(0,6,0)
-import Control.Monad.Trans.List (ListT)
-#endif
 import Control.Monad.Trans.Writer (WriterT)
 import qualified Control.Monad.Trans.Writer.Strict as Strict (WriterT)
 import Control.Monad.Trans.State (StateT(..))
@@ -92,18 +89,11 @@ import Data.Hashable (Hashable)
 import qualified Data.Vector as V
 import qualified Data.Vector.Unboxed as U
 import qualified Data.Vector.Storable as VS
-#if MIN_VERSION_vector(0,13,2)
 import qualified Data.Vector.Strict as VSC
-#else
-{-# DependencyDeprecation "Support for vector < 0.13.2 will be removed when GHC 9.12 reaches Stackage nightly. Please upgrade to vector >= 0.13.2." #-}
-#endif
 import qualified Data.IntSet as IntSet
 import Data.Semigroup
   ( Semigroup
 -- Option has been removed in base-4.16 (GHC 9.2)
-#if !MIN_VERSION_base(4,16,0)
-  , Option (..)
-#endif
   , Arg
   )
 import qualified Data.ByteString.Unsafe as SU
@@ -130,9 +120,6 @@ type instance Element (ViewL a) = a
 type instance Element (ViewR a) = a
 type instance Element (IntMap a) = a
 type instance Element IntSet = Int
-#if !MIN_VERSION_base(4,16,0)
-type instance Element (Option a) = a
-#endif
 type instance Element (NonEmpty a) = a
 type instance Element (Identity a) = a
 type instance Element (_ -> a) = a
@@ -147,9 +134,6 @@ type instance Element (HashSet e) = e
 type instance Element (Vector a) = a
 type instance Element (WrappedArrow _ _ c) = c
 type instance Element (MaybeT _ a) = a
-#if !MIN_VERSION_transformers(0,6,0)
-type instance Element (ListT m a) = a
-#endif
 type instance Element (IdentityT _ a) = a
 type instance Element (WriterT _ _ a) = a
 type instance Element (Strict.WriterT _ _ a) = a
@@ -163,10 +147,8 @@ type instance Element (Compose _ _ a) = a
 type instance Element (Product _ _ a) = a
 type instance Element (U.Vector a) = a
 type instance Element (VS.Vector a) = a
-#if MIN_VERSION_vector(0,13,2)
 -- | @since 1.0.21.0
 type instance Element (VSC.Vector a) = a
-#endif
 type instance Element (Arg _ b) = b
 type instance Element ((_ :.: _) a) = a
 type instance Element ((_ :*: _) a) = a
@@ -210,9 +192,6 @@ instance MonoFunctor (Seq a)
 instance MonoFunctor (ViewL a)
 instance MonoFunctor (ViewR a)
 instance MonoFunctor (IntMap a)
-#if !MIN_VERSION_base(4,16,0)
-instance MonoFunctor (Option a)
-#endif
 instance MonoFunctor (NonEmpty a)
 instance MonoFunctor (Identity a)
 instance MonoFunctor (r -> a)
@@ -226,9 +205,6 @@ instance MonoFunctor (Vector a)
 instance MonoFunctor (Arg a b)
 instance Arrow a => MonoFunctor (WrappedArrow a b c)
 instance Functor m => MonoFunctor (MaybeT m a)
-#if !MIN_VERSION_transformers(0,6,0)
-instance Functor m => MonoFunctor (ListT m a)
-#endif
 instance Functor m => MonoFunctor (IdentityT m a)
 instance Functor m => MonoFunctor (WriterT w m a)
 instance Functor m => MonoFunctor (Strict.WriterT w m a)
@@ -266,10 +242,8 @@ instance U.Unbox a => MonoFunctor (U.Vector a) where
 instance VS.Storable a => MonoFunctor (VS.Vector a) where
     omap = VS.map
     {-# INLINE omap #-}
-#if MIN_VERSION_vector(0,13,2)
 -- | @since 1.0.21.0
 instance MonoFunctor (VSC.Vector a)
-#endif
 -- | @since 1.0.20.0
 instance MonoFunctor (f a) => MonoFunctor (Reverse f a) where
     omap f (Reverse t) = Reverse (omap f t)
@@ -511,11 +485,7 @@ instance MonoFoldable S.ByteString where
                     loop (ptr `plusPtr` 1)
         loop start
       where
-#if MIN_VERSION_bytestring(0,10,6)
         evil = Unsafe.accursedUnutterablePerformIO
-#else
-        evil = Unsafe.inlinePerformIO
-#endif
         {-# INLINE evil #-}
     ofoldr1Ex = S.foldr1
     ofoldl1Ex' = S.foldl1'
@@ -665,9 +635,6 @@ instance MonoFoldable (Seq a) where
 instance MonoFoldable (ViewL a)
 instance MonoFoldable (ViewR a)
 instance MonoFoldable (IntMap a)
-#if !MIN_VERSION_base(4,16,0)
-instance MonoFoldable (Option a)
-#endif
 instance MonoFoldable (NonEmpty a)
 instance MonoFoldable (Identity a)
 instance MonoFoldable (Map k v) where
@@ -777,7 +744,6 @@ instance VS.Storable a => MonoFoldable (VS.Vector a) where
     {-# INLINE unsafeHead #-}
     {-# INLINE maximumByEx #-}
     {-# INLINE minimumByEx #-}
-#if MIN_VERSION_vector(0,13,2)
 -- | @since 1.0.21.0
 instance MonoFoldable (VSC.Vector a) where
     ofoldr = VSC.foldr
@@ -809,7 +775,6 @@ instance MonoFoldable (VSC.Vector a) where
     {-# INLINE unsafeHead #-}
     {-# INLINE maximumByEx #-}
     {-# INLINE minimumByEx #-}
-#endif
 instance MonoFoldable (Either a b) where
     ofoldMap f = ofoldr (mappend . f) mempty
     ofoldr f b (Right a) = f a b
@@ -846,9 +811,6 @@ instance MonoFoldable (Either a b) where
 instance MonoFoldable (a, b)
 instance MonoFoldable (Const m (a :: Type))
 instance F.Foldable f => MonoFoldable (MaybeT f a)
-#if !MIN_VERSION_transformers(0,6,0)
-instance F.Foldable f => MonoFoldable (ListT f a)
-#endif
 instance F.Foldable f => MonoFoldable (IdentityT f a)
 instance F.Foldable f => MonoFoldable (WriterT w f a)
 instance F.Foldable f => MonoFoldable (Strict.WriterT w f a)
@@ -1086,9 +1048,6 @@ instance MonoTraversable (Seq a)
 instance MonoTraversable (ViewL a)
 instance MonoTraversable (ViewR a)
 instance MonoTraversable (IntMap a)
-#if !MIN_VERSION_base(4,16,0)
-instance MonoTraversable (Option a)
-#endif
 instance MonoTraversable (NonEmpty a)
 instance MonoTraversable (Identity a)
 instance MonoTraversable (Map k v)
@@ -1106,10 +1065,8 @@ instance VS.Storable a => MonoTraversable (VS.Vector a) where
     omapM = otraverse
     {-# INLINE otraverse #-}
     {-# INLINE omapM #-}
-#if MIN_VERSION_vector(0,13,2)
 -- | @since 1.0.21.0
 instance MonoTraversable (VSC.Vector a)
-#endif
 instance MonoTraversable (Either a b) where
     otraverse _ (Left a) = pure (Left a)
     otraverse f (Right b) = fmap Right (f b)
@@ -1120,9 +1077,6 @@ instance MonoTraversable (Either a b) where
 instance MonoTraversable (a, b)
 instance MonoTraversable (Const m (a :: Type))
 instance Traversable f => MonoTraversable (MaybeT f a)
-#if !MIN_VERSION_transformers(0,6,0)
-instance Traversable f => MonoTraversable (ListT f a)
-#endif
 instance Traversable f => MonoTraversable (IdentityT f a)
 instance Traversable f => MonoTraversable (WriterT w f a)
 instance Traversable f => MonoTraversable (Strict.WriterT w f a)
@@ -1229,9 +1183,6 @@ instance MonoPointed TB.Builder where
 -- Applicative
 instance MonoPointed [a]
 instance MonoPointed (Maybe a)
-#if !MIN_VERSION_base(4,16,0)
-instance MonoPointed (Option a)
-#endif
 instance MonoPointed (NonEmpty a)
 instance MonoPointed (Identity a)
 instance MonoPointed (Vector a)
@@ -1241,9 +1192,6 @@ instance MonoPointed (r -> a)
 instance Monoid a => MonoPointed (a, b)
 instance Monoid m => MonoPointed (Const m (a :: Type))
 instance Monad m => MonoPointed (WrappedMonad m a)
-#if !MIN_VERSION_transformers(0,6,0)
-instance Applicative m => MonoPointed (ListT m a)
-#endif
 instance Applicative m => MonoPointed (IdentityT m a)
 instance Arrow a => MonoPointed (WrappedArrow a b c)
 instance (Monoid w, Applicative m) => MonoPointed (WriterT w m a)
@@ -1277,10 +1225,8 @@ instance U.Unbox a => MonoPointed (U.Vector a) where
 instance VS.Storable a => MonoPointed (VS.Vector a) where
     opoint = VS.singleton
     {-# INLINE opoint #-}
-#if MIN_VERSION_vector(0,13,2)
 -- | @since 1.0.21.0
 instance MonoPointed (VSC.Vector a)
-#endif
 instance MonoPointed (Either a b) where
     opoint = Right
     {-# INLINE opoint #-}
@@ -1393,10 +1339,8 @@ instance GrowingAppend [a]
 instance GrowingAppend (V.Vector a)
 instance U.Unbox a => GrowingAppend (U.Vector a)
 instance VS.Storable a => GrowingAppend (VS.Vector a)
-#if MIN_VERSION_vector(0,13,2)
 -- | @since 1.0.21.0
 instance GrowingAppend (VSC.Vector a)
-#endif
 instance GrowingAppend S.ByteString
 instance GrowingAppend L.ByteString
 instance GrowingAppend T.Text

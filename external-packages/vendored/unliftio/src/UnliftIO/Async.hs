@@ -60,15 +60,11 @@ module UnliftIO.Async
     replicateConcurrently, replicateConcurrently_,
     Concurrently (..),
 
-#if MIN_VERSION_base(4,8,0)
     Conc, conc, runConc,
     ConcException (..),
-#endif
 
     -- * Re-exports
-#if MIN_VERSION_async(2,2,0)
     A.AsyncCancelled (..),
-#endif
   ) where
 
 import           Control.Concurrent.Async (Async)

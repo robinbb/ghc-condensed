@@ -30,9 +30,6 @@ import Data.ByteString.Lazy (toStrict)
 import Data.CaseInsensitive (original)
 import Data.IP (fromHostAddress, fromIPv4)
 import Data.Maybe (maybeToList)
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#endif
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Text.Encoding (decodeUtf8With)
@@ -171,10 +168,6 @@ sockToJSON (SockAddrInet6 pn _ ha _) =
         ]
 sockToJSON (SockAddrUnix sock) =
     object ["unix" .= sock]
-#if !MIN_VERSION_network(3,0,0)
-sockToJSON (SockAddrCan i) =
-  object [ "can" .= i ]
-#endif
 
 queryItemToJSON :: QueryItem -> Value
 queryItemToJSON (name, mValue) =

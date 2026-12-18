@@ -54,20 +54,15 @@ library
   exposed-modules:      Data.DList
                         Data.DList.Unsafe
   other-modules:        Data.DList.Internal
-  if impl(ghc >= 8.0)
-    exposed-modules:    Data.DList.DNonEmpty
-    other-modules:      Data.DList.DNonEmpty.Internal
+  exposed-modules:    Data.DList.DNonEmpty
+  other-modules:      Data.DList.DNonEmpty.Internal
   default-language:     Haskell2010
   ghc-options:          -Wall
-  if impl(ghc >= 8.0)
-    ghc-options:        -Wcompat
-                        -Wnoncanonical-monad-instances
-  if impl(ghc >= 8.2)
-    ghc-options:        -Wmissing-home-modules
-  if impl(ghc >= 8.4)
-    ghc-options:        -Wpartial-fields
-  if impl(ghc >= 8.10)
-    ghc-options:        -Wmissing-safe-haskell-mode
-                        -Wtrustworthy-safe
+  ghc-options:        -Wcompat
+                      -Wnoncanonical-monad-instances
+  ghc-options:        -Wmissing-home-modules
+  ghc-options:        -Wpartial-fields
+  ghc-options:        -Wmissing-safe-haskell-mode
+                      -Wtrustworthy-safe
   if flag(Werror)
     ghc-options:        -Werror

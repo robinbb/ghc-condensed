@@ -37,9 +37,6 @@ import SDL.Internal.Exception
 import SDL.Internal.Numbered
 import qualified SDL.Raw as Raw
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Foldable
-#endif
 
 data InitFlag
   = InitTimer

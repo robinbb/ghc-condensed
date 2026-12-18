@@ -25,15 +25,11 @@ import qualified Data.ByteString.Builder as B
 import qualified Data.ByteString.Char8 as S8
 import qualified Data.ByteString.Lazy as BL
 import qualified Data.ByteString.Short as SBS
-#if MIN_VERSION_base(4,9,0)
 import qualified Data.Semigroup as Semi (Semigroup(..))
-#endif
 import Data.String (IsString (..))
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as T
-#if MIN_VERSION_text(2,0,0)
 import qualified Data.Text.Foreign as T
-#endif
 import qualified Data.Text.Lazy as TL
 import qualified Data.Text.Lazy.Encoding as TL
 
@@ -45,29 +41,18 @@ toBuilder :: ByteString -> Builder
 toBuilder = B.byteString
 
 fromBuilder :: Builder -> ByteString
-#if MIN_VERSION_bytestring(0,10,0)
 fromBuilder = BL.toStrict . B.toLazyByteString
-#else
-fromBuilder = BS.concat . BL.toChunks . B.toLazyByteString
-#endif
 
 ----------------------------------------------------------------
 
 -- | Log message builder. Use ('<>') to append two LogStr in O(1).
 data LogStr = LogStr !Int Builder
 
-#if MIN_VERSION_base(4,9,0)
 instance Semi.Semigroup LogStr where
     {-# INLINE (<>) #-}
     LogStr s1 b1 <> LogStr s2 b2 = LogStr (s1 + s2) (b1 <> b2)
 instance Monoid LogStr where
     mempty = LogStr 0 (toBuilder BS.empty)
-#else
-instance Monoid LogStr where
-    mempty = LogStr 0 (toBuilder BS.empty)
-    {-# INLINE mappend #-}
-    LogStr s1 b1 `mappend` LogStr s2 b2 = LogStr (s1 + s2) (b1 <> b2)
-#endif
 
 instance IsString LogStr where
     {-# INLINE fromString #-}
@@ -101,18 +86,10 @@ instance ToLogStr String where
     toLogStr = toLogStr . TL.pack
 instance ToLogStr T.Text where
     {-# INLINE toLogStr #-}
-#if MIN_VERSION_text(2,0,0)
     toLogStr t = LogStr (T.lengthWord8 t) (T.encodeUtf8Builder t)
-#else
-    toLogStr = toLogStr . T.encodeUtf8
-#endif
 instance ToLogStr TL.Text where
     {-# INLINE toLogStr #-}
-#if MIN_VERSION_text(2,0,0)
     toLogStr t = LogStr (TL.foldlChunks (\n c -> T.lengthWord8 c + n) 0 t) (TL.encodeUtf8Builder t)
-#else
-    toLogStr = toLogStr . TL.encodeUtf8
-#endif
 -- | @since 2.4.14
 instance ToLogStr Int where
     {-# INLINE toLogStr #-}

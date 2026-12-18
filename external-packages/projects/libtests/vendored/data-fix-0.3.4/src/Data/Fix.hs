@@ -90,10 +90,8 @@ import Prelude (fromInteger)
 import Data.Traversable (Traversable (..))
 import Prelude (Eq (..), Functor (..), Monad (..), Ord (..), Read (..), Show (..), showParen, showString, ($), (.), (=<<))
 
-#ifdef __GLASGOW_HASKELL__
 #if !HAS_POLY_TYPEABLE
 import Prelude (const, error, undefined)
-#endif
 #endif
 
 import Control.Monad        (liftM)
@@ -105,9 +103,7 @@ import Data.Typeable        (Typeable)
 import GHC.Generics         (Generic)
 import Text.Read            (Lexeme (Ident), Read (..), lexP, parens, prec, readS_to_Prec, step)
 
-#if MIN_VERSION_deepseq(1,4,3)
 import Control.DeepSeq (NFData (..), NFData1)
-#endif
 
 #if HAS_POLY_TYPEABLE
 import Data.Data (Data)
@@ -221,12 +217,10 @@ instance Show1 f => Show (Fix f) where
             $ showString "Fix "
             . showsPrec1 11 a
 
-#ifdef __GLASGOW_HASKELL__
 instance Read1 f => Read (Fix f) where
     readPrec = parens $ prec 10 $ do
         Ident "Fix" <- lexP
         fmap Fix (step (readS_to_Prec readsPrec1))
-#endif
 
 -------------------------------------------------------------------------------
 -- hashable
@@ -244,20 +238,13 @@ instance Hashable1 f => Hashable (Fix f) where
 -- deepseq
 -------------------------------------------------------------------------------
 
-#if MIN_VERSION_deepseq(1,4,3)
 instance NFData1 f => NFData (Fix f) where
-#if MIN_VERSION_deepseq(1,5,0)
     rnf (Fix a) = rnf a 
-#else
-    rnf = rnf1 . unFix
-#endif
-#endif
 
 -------------------------------------------------------------------------------
 -- Typeable and Data
 -------------------------------------------------------------------------------
 
-#ifdef __GLASGOW_HASKELL__
 #if HAS_POLY_TYPEABLE
 deriving instance (Typeable f, Data (f (Fix f))) => Data (Fix f)
 #else
@@ -267,11 +254,7 @@ instance Typeable1 f => Typeable (Fix f) where
            asArgsTypeOf = const
 
 fixTyCon :: TyCon
-#if MIN_VERSION_base(4,4,0)
 fixTyCon = mkTyCon3 "recursion-schemes" "Data.Functor.Foldable" "Fix"
-#else
-fixTyCon = mkTyCon "Data.Functor.Foldable.Fix"
-#endif
 {-# NOINLINE fixTyCon #-}
 
 instance (Typeable1 f, Data (f (Fix f))) => Data (Fix f) where
@@ -287,7 +270,6 @@ fixConstr = mkConstr fixDataType "Fix" [] Prefix
 
 fixDataType :: DataType
 fixDataType = mkDataType "Data.Functor.Foldable.Fix" [fixConstr]
-#endif
 #endif
 
 -------------------------------------------------------------------------------
@@ -307,13 +289,11 @@ instance (Functor f, Show1 f) => Show (Mu f) where
     showsPrec d f = showParen (d > 10) $
         showString "unfoldMu unFix " . showsPrec 11 (foldMu Fix f)
 
-#ifdef __GLASGOW_HASKELL__
 instance (Functor f, Read1 f) => Read (Mu f) where
     readPrec = parens $ prec 10 $ do
         Ident "unfoldMu" <- lexP
         Ident "unFix" <- lexP
         fmap (unfoldMu unFix) (step readPrec)
-#endif
 
 -- | Change base functor in 'Mu'.
 hoistMu :: (forall a. f a -> g a) -> Mu f -> Mu g
@@ -373,13 +353,11 @@ instance (Functor f, Show1 f) => Show (Nu f) where
     showsPrec d f = showParen (d > 10) $
         showString "unfoldNu unFix " . showsPrec 11 (foldNu Fix f)
 
-#ifdef __GLASGOW_HASKELL__
 instance (Functor f, Read1 f) => Read (Nu f) where
     readPrec = parens $ prec 10 $ do
         Ident "unfoldNu" <- lexP
         Ident "unFix" <- lexP
         fmap (unfoldNu unFix) (step readPrec)
-#endif
 
 -- | Change base functor in 'Nu'.
 hoistNu :: (forall a. f a -> g a) -> Nu f -> Nu g

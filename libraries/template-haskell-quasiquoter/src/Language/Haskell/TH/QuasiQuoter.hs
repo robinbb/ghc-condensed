@@ -20,12 +20,9 @@ import Data.String (String)
 #if __GLASGOW_HASKELL__ >= 915
 import GHC.Internal.TH.Monad (QuasiQuoter(..), Q)
 import GHC.Internal.TH.Syntax (Exp, Pat, Type, Dec)
-#elif __GLASGOW_HASKELL__ >= 912
+#else
 import GHC.Internal.TH.Quote (QuasiQuoter(..))
 import GHC.Internal.TH.Syntax
-#else
-import Language.Haskell.TH.Quote (QuasiQuoter(..))
-import Language.Haskell.TH.Syntax (Exp, Q, Pat, Type, Dec)
 #endif
 
 -- | A t'QuasiQuoter' that fails with a helpful error message in every

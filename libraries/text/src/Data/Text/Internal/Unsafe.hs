@@ -27,11 +27,7 @@ import System.IO (IO)
 
 import Foreign.Ptr (Ptr)
 import Foreign.ForeignPtr (ForeignPtr)
-#if MIN_VERSION_base(4,15,0)
 import qualified GHC.ForeignPtr (unsafeWithForeignPtr)
-#else
-import qualified Foreign.ForeignPtr (withForeignPtr)
-#endif
 
 import GHC.ST (ST(..))
 import GHC.IO (IO(IO))
@@ -61,8 +57,4 @@ inlineInterleaveST (ST m) = ST $ \ s ->
 {-# INLINE inlineInterleaveST #-}
 
 unsafeWithForeignPtr :: ForeignPtr a -> (Ptr a -> IO b) -> IO b
-#if MIN_VERSION_base(4,15,0)
 unsafeWithForeignPtr = GHC.ForeignPtr.unsafeWithForeignPtr
-#else
-unsafeWithForeignPtr = Foreign.ForeignPtr.withForeignPtr
-#endif

@@ -5,11 +5,7 @@
 #endif
 
 -- Language.Haskell.TH was not marked as Safe before template-haskell-2.12.0
-#if MIN_VERSION_template_haskell(2,12,0)
 {-# LANGUAGE Safe #-}
-#else
-{-# LANGUAGE Trustworthy #-}
-#endif
 
 {- |
 Module      :  Lens.Micro.TH.Internal
@@ -75,10 +71,6 @@ import           Language.Haskell.TH.Datatype.TyVarBndr
 import qualified Language.Haskell.TH.Datatype as D
 import qualified Language.Haskell.TH.Datatype.TyVarBndr as D
 
-#if __GLASGOW_HASKELL__ < 710
-import           Control.Applicative
-import           Data.Traversable (traverse)
-#endif
 
 -- | Has a 'Name'
 class HasName t where
@@ -98,12 +90,10 @@ instance HasName Con where
   name f (RecC n tys)          = (`RecC` tys) <$> f n
   name f (InfixC l n r)        = (\n' -> InfixC l n' r) <$> f n
   name f (ForallC bds ctx con) = ForallC bds ctx <$> name f con
-#if MIN_VERSION_template_haskell(2,11,0)
   name f (GadtC ns argTys retTy) =
     (\n -> GadtC [n] argTys retTy) <$> f (maybe (error "head: empty list") NE.head (NE.nonEmpty ns))
   name f (RecGadtC ns argTys retTy) =
     (\n -> RecGadtC [n] argTys retTy) <$> f (maybe (error "head: empty list") NE.head (NE.nonEmpty ns))
-#endif
 
 -- | Generate many new names from a given base name.
 newNames :: String {- ^ base name -} -> Int {- ^ count -} -> Q [Name]
@@ -136,13 +126,8 @@ instance HasTypeVars Type where
   typeVarsEx _ _ t@ListT{}            = pure t
   typeVarsEx _ _ t@ArrowT{}           = pure t
   typeVarsEx _ _ t@UnboxedTupleT{}    = pure t
-#if MIN_VERSION_template_haskell(2,8,0)
   typeVarsEx s f (SigT t k)           = SigT <$> typeVarsEx s f t
                                              <*> typeVarsEx s f k
-#else
-  typeVarsEx s f (SigT t k)           = (`SigT` k) <$> typeVarsEx s f t
-#endif
-#if MIN_VERSION_template_haskell(2,8,0)
   typeVarsEx _ _ t@PromotedT{}        = pure t
   typeVarsEx _ _ t@PromotedTupleT{}   = pure t
   typeVarsEx _ _ t@PromotedNilT{}     = pure t
@@ -150,11 +135,7 @@ instance HasTypeVars Type where
   typeVarsEx _ _ t@StarT{}            = pure t
   typeVarsEx _ _ t@ConstraintT{}      = pure t
   typeVarsEx _ _ t@LitT{}             = pure t
-#endif
-#if MIN_VERSION_template_haskell(2,10,0)
   typeVarsEx _ _ t@EqualityT{}        = pure t
-#endif
-#if MIN_VERSION_template_haskell(2,11,0)
   typeVarsEx s f (InfixT  t1 n t2)    = InfixT  <$> typeVarsEx s f t1
                                                 <*> pure n
                                                 <*> typeVarsEx s f t2
@@ -163,36 +144,20 @@ instance HasTypeVars Type where
                                                 <*> typeVarsEx s f t2
   typeVarsEx s f (ParensT t)          = ParensT <$> typeVarsEx s f t
   typeVarsEx _ _ t@WildCardT{}        = pure t
-#endif
-#if MIN_VERSION_template_haskell(2,12,0)
   typeVarsEx _ _ t@UnboxedSumT{}      = pure t
-#endif
-#if MIN_VERSION_template_haskell(2,15,0)
   typeVarsEx s f (AppKindT t k)       = AppKindT <$> typeVarsEx s f t
                                                  <*> typeVarsEx s f k
   typeVarsEx s f (ImplicitParamT n t) = ImplicitParamT n <$> typeVarsEx s f t
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
   typeVarsEx s f (ForallVisT bs ty)   = ForallVisT bs <$> typeVarsEx s' f ty
        where s' = s `Set.union` setOf typeVars bs
-#endif
-#if MIN_VERSION_template_haskell(2,17,0)
   typeVarsEx _ _ t@MulArrowT{}        = pure t
-#endif
 
-#if !MIN_VERSION_template_haskell(2,10,0)
-instance HasTypeVars Pred where
-  typeVarsEx s f (ClassP n ts) = ClassP n <$> typeVarsEx s f ts
-  typeVarsEx s f (EqualP l r)  = EqualP <$> typeVarsEx s f l <*> typeVarsEx s f r
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
   typeVarsEx s f (PromotedInfixT  t1 n t2) = PromotedInfixT  <$> typeVarsEx s f t1
                                                              <*> pure n
                                                              <*> typeVarsEx s f t2
   typeVarsEx s f (PromotedUInfixT t1 n t2) = PromotedUInfixT <$> typeVarsEx s f t1
                                                              <*> pure n
                                                              <*> typeVarsEx s f t2
-#endif
 
 instance HasTypeVars Con where
   typeVarsEx s f (NormalC n ts) = NormalC n <$> (traverse . _2) (typeVarsEx s f) ts
@@ -201,14 +166,12 @@ instance HasTypeVars Con where
        where g (i, t) = (,) i <$> typeVarsEx s f t
   typeVarsEx s f (ForallC bs ctx c) = ForallC bs <$> typeVarsEx s' f ctx <*> typeVarsEx s' f c
        where s' = s `Set.union` Set.fromList (bs ^.. typeVars)
-#if MIN_VERSION_template_haskell(2,11,0)
   typeVarsEx s f (GadtC ns argTys retTy) =
     GadtC ns <$> (traverse . _2) (typeVarsEx s f) argTys
              <*> typeVarsEx s f retTy
   typeVarsEx s f (RecGadtC ns argTys retTy) =
     RecGadtC ns <$> (traverse . _3) (typeVarsEx s f) argTys
                 <*> typeVarsEx s f retTy
-#endif
 
 instance HasTypeVars t => HasTypeVars [t] where
   typeVarsEx s = traverse . typeVarsEx s
@@ -226,11 +189,7 @@ substTypeVars m = over typeVars $ \n -> fromMaybe n (Map.lookup n m)
 
 -- | Generate an INLINE pragma.
 inlinePragma :: Name -> [DecQ]
-#if MIN_VERSION_template_haskell(2,8,0)
 inlinePragma methodName = [pragInlD methodName Inline FunLike AllPhases]
-#else
-inlinePragma methodName = [pragInlD methodName (inlineSpecNoPhase True False)]
-#endif
 
 -- | Apply arguments to a type constructor.
 conAppsT :: Name -> [Type] -> Type
@@ -288,12 +247,7 @@ quantifyType' exclude c t = ForallT vs c t
      $ D.freeVariablesWellScoped (t:concatMap predTypes c) -- stable order
 
   predTypes :: Pred -> [Type]
-#if MIN_VERSION_template_haskell(2,10,0)
   predTypes p = [p]
-#else
-  predTypes (ClassP _ ts)  = ts
-  predTypes (EqualP t1 t2) = [t1, t2]
-#endif
 
 -- | Convert a 'TyVarBndr' into its corresponding 'Type'.
 tvbToType :: D.TyVarBndr_ flag -> Type
@@ -309,9 +263,7 @@ isDataFamily D.Datatype        = False
 isDataFamily D.Newtype         = False
 isDataFamily D.DataInstance    = True
 isDataFamily D.NewtypeInstance = True
-#if MIN_VERSION_th_abstraction(0,5,0)
 isDataFamily D.TypeData        = False
-#endif
 
 ----------------------------------------------------------------------------
 -- Lens functions which would've been in Lens.Micro if it wasn't “micro”

@@ -30,9 +30,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (error)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<*>), (<$>))
-#endif
 import Data.Char (isAlpha)
 import Test.QuickCheck
 import Test.QuickCheck.Unicode (shrinkChar, string)
@@ -43,15 +40,6 @@ import qualified Data.Text.Lazy as TL
 import qualified Data.Attoparsec.ByteString.Lazy as BL
 import qualified Data.Attoparsec.Text.Lazy as TL
 
-#if !MIN_VERSION_base(4,4,0)
--- This should really be a dependency on the random package :-(
-instance Random Word8 where
-  randomR = integralRandomR
-  random = randomR (minBound,maxBound)
-
-instance Arbitrary Word8 where
-    arbitrary = choose (minBound, maxBound)
-#endif
 
 parseBS :: BL.Parser r -> BL.ByteString -> Maybe r
 parseBS p = BL.maybeResult . BL.parse p

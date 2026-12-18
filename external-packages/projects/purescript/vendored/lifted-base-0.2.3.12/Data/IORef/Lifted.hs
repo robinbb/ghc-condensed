@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-#endif
 
 {- |
 Module      :  Data.IORef
@@ -22,14 +20,10 @@ module Data.IORef.Lifted
     , readIORef
     , writeIORef
     , modifyIORef
-#if MIN_VERSION_base(4,6,0)
     , modifyIORef'
-#endif
     , atomicModifyIORef
-#if MIN_VERSION_base(4,6,0)
     , atomicModifyIORef'
     , atomicWriteIORef
-#endif
     , mkWeakIORef
     ) where
 
@@ -82,7 +76,6 @@ atomicModifyIORef :: MonadBase IO m => IORef a -> (a -> (a, b)) -> m b
 atomicModifyIORef r = liftBase . R.atomicModifyIORef r
 {-# INLINABLE atomicModifyIORef #-}
 
-#if MIN_VERSION_base(4,6,0)
 -- | Generalized version of 'R.modifyIORef''.
 modifyIORef' :: MonadBase IO m => IORef a -> (a -> a) -> m ()
 modifyIORef' r = liftBase . R.modifyIORef' r
@@ -96,7 +89,6 @@ atomicModifyIORef' r = liftBase . R.atomicModifyIORef' r
 -- | Generalized version of 'R.atomicWriteIORef'.
 atomicWriteIORef :: MonadBase IO m => IORef a -> a -> m ()
 atomicWriteIORef r = liftBase . R.atomicWriteIORef r
-#endif
 
 -- | Generalized version of 'R.mkWeakIORef'.
 --

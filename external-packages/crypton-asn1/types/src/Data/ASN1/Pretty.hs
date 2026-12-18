@@ -32,20 +32,14 @@ import           Data.ASN1.Types
                    , ASN1ConstructionType (..), ASN1StringEncoding (..)
                    , ASN1TimeType (..)
                    )
-#if MIN_VERSION_base16(1,0,0)
 import           Data.Base16.Types ( extractBase16 )
-#endif
 import           Data.ByteString ( ByteString )
 import           Data.ByteString.Base16 ( encodeBase16' )
 import           Numeric ( showHex )
 
 -- | A helper function while base16 < 1.0 is supported.
 encodeBase16 :: ByteString -> ByteString
-#if MIN_VERSION_base16(1,0,0)
 encodeBase16 = extractBase16 . encodeBase16'
-#else
-encodeBase16 = encodeBase16'
-#endif
 
 -- | Type representing approaches to formatting.
 data PrettyType =

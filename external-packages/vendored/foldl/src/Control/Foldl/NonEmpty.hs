@@ -114,9 +114,7 @@ data Fold1 a b = Fold1 (a -> Fold a b)
 pattern Fold1_ :: forall a b. forall x. (a -> x) -> (x -> a -> x) -> (x -> b) -> Fold1 a b
 pattern Fold1_ begin step done <- (toFold_ -> (begin, step, done))
   where Fold1_ begin step done = Fold1 $ \a -> Fold step (begin a) done
-#if __GLASGOW_HASKELL__ >= 902
 {-# INLINABLE Fold1_ #-}
-#endif
 {-# COMPLETE Fold1_ :: Fold1 #-}
 
 toFold_ :: Fold1 a b -> (a -> Fold a b, Fold a b -> a -> Fold a b, Fold a b -> b)

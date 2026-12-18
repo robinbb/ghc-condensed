@@ -121,9 +121,6 @@ import qualified Data.ByteString.Char8 as BSC8
 import qualified Data.Text.Encoding as Text
 import qualified SDL.Raw as Raw
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
 -- | A single SDL event. This event occurred at 'eventTimestamp' and carries data under 'eventPayload'.
 data Event = Event

@@ -10,8 +10,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeApplications           #-}
 {-# LANGUAGE TypeOperators              #-}
-#if __GLASGOW_HASKELL__ >= 806
-#endif
 
 module Basement.Sized.Block
     ( BlockN

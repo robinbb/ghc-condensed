@@ -82,9 +82,6 @@ module OpenSSL.Session
 #include "HsOpenSSL.h"
 
 import Prelude hiding (
-#if !MIN_VERSION_base(4,6,0)
-  catch,
-#endif
   read, ioError, mapM, mapM_)
 import Control.Concurrent (threadWaitWrite, threadWaitRead, runInBoundThread)
 import Control.Concurrent.MVar
@@ -104,17 +101,8 @@ import qualified Data.ByteString.Lazy as L
 import qualified Data.ByteString.Lazy.Internal as L
 import System.IO.Unsafe
 import System.Posix.Types (Fd(..))
-#if MIN_VERSION_network(3,1,0)
 import Network.Socket (Socket, withFdSocket)
-#else
-import Network.Socket (Socket, fdSocket)
-#endif
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>), (<$))
-import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-#endif
 
 import OpenSSL.ERR
 import OpenSSL.EVP.PKey
@@ -154,11 +142,7 @@ context = mask_ $ do
   ctx   <- _ssl_method >>= _ssl_ctx_new >>= failIfNull
   cbRef <- newIORef Nothing
   mvar  <- newMVar ctx
-#if MIN_VERSION_base(4,6,0)
   _     <- mkWeakMVar mvar
-#else
-  _     <- addMVarFinalizer mvar
-#endif
            $ do _ssl_ctx_free ctx
                 readIORef cbRef >>= mapM_ freeHaskellFunPtr
   return $ SSLContext { ctxMVar = mvar, ctxVfCb = cbRef }
@@ -437,11 +421,7 @@ connection' context' fd@(Fd fdInt) sock = do
       _ssl_set_fd ssl fdInt
       return ssl
     mvar <- newMVar ssl
-#if MIN_VERSION_base(4,6,0)
     _    <- mkWeakMVar mvar $ _ssl_free ssl
-#else
-    _    <- addMVarFinalizer mvar $ _ssl_free ssl
-#endif
     return mvar
   return $ SSL { sslCtx    = context'
                , sslMVar   = mvar
@@ -455,16 +435,7 @@ connection' context' fd@(Fd fdInt) sock = do
 --   collector closing the file descriptor out from under you.
 connection :: SSLContext -> Socket -> IO SSL
 connection context' sock = do
-#if MIN_VERSION_network(3,1,0)
   withFdSocket sock $ \ fd -> connection' context' (Fd fd) (Just sock)
-#else
-#if MIN_VERSION_network(3,0,0)
-  fd <- fdSocket sock
-#else
-  let fd = fdSocket sock
-#endif
-  connection' context' (Fd fd) (Just sock)
-#endif
 
 -- | Wrap a socket Fd in an SSL connection.
 fdConnection :: SSLContext -> Fd -> IO SSL

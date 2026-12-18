@@ -21,10 +21,6 @@ import Prelude (Num((+), (-)))
 
 import Blaze.ByteString.Builder (Builder, toLazyByteString)
 import Data.List
-#if ! MIN_VERSION_base(4,13,0)
-import Data.Monoid (mempty)
-import Data.Semigroup ((<>))
-#endif
 import Data.Text.Lazy (Text)
 import Language.JavaScript.Parser.AST
 import Language.JavaScript.Parser.SrcLocation

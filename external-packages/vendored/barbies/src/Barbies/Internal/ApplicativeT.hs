@@ -1,11 +1,9 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-#if __GLASGOW_HASKELL__ >= 806
 
 {-# LANGUAGE QuantifiedConstraints #-}
 
-#endif
 
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Barbies.Internal.ApplicativeT

@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
-#if defined(__GLASGOW_HASKELL__)
 {-# LANGUAGE Trustworthy #-}
-#endif
 {-# OPTIONS_HADDOCK not-home #-}
 
 -----------------------------------------------------------------------------
@@ -422,9 +420,7 @@ import qualified Data.Set.Internal as Set
 import qualified Data.Map.Internal as L
 import Utils.Containers.Internal.Strict (StrictPair(..), toPair)
 
-#ifdef __GLASGOW_HASKELL__
 import Data.Coerce
-#endif
 
 import Data.Functor.Identity (Identity (..))
 
@@ -789,7 +785,6 @@ alterF :: (Functor f, Ord k)
        => (Maybe a -> f (Maybe a)) -> k -> Map k a -> f (Map k a)
 alterF f k m = atKeyImpl Strict k f m
 
-#ifdef __GLASGOW_HASKELL__
 {-# INLINE [2] alterF #-}
 
 -- We can save a little time by recognizing the special case of
@@ -802,7 +797,6 @@ alterF f k m = atKeyImpl Strict k f m
 atKeyIdentity :: Ord k => k -> (Maybe a -> Identity (Maybe a)) -> Map k a -> Identity (Map k a)
 atKeyIdentity k f t = Identity (alter (coerce f) k t)
 {-# INLINABLE atKeyIdentity #-}
-#endif
 
 {--------------------------------------------------------------------
   Indexing
@@ -1269,13 +1263,11 @@ map f = go
 -- We use `go` to let `map` inline. This is important if `f` is a constant
 -- function.
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] map #-}
 {-# RULES
 "map/map" forall f g xs . map f (map g xs) = map (\x -> f $! g x) xs
 "map/mapL" forall f g xs . map f (L.map g xs) = map (\x -> f (g x)) xs
  #-}
-#endif
 
 -- | \(O(n)\). Map a function over all values in the map.
 --
@@ -1288,7 +1280,6 @@ mapWithKey f (Bin sx kx x l r) =
   let x' = f kx x
   in x' `seq` Bin sx kx x' (mapWithKey f l) (mapWithKey f r)
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] mapWithKey #-}
 {-# RULES
 "mapWithKey/mapWithKey" forall f g xs . mapWithKey f (mapWithKey g xs) =
@@ -1304,7 +1295,6 @@ mapWithKey f (Bin sx kx x l r) =
 "map/mapWithKeyL" forall f g xs . map f (L.mapWithKey g xs) =
   mapWithKey (\k a -> f (g k a)) xs
  #-}
-#endif
 
 -- | \(O(n)\).
 -- @'traverseWithKey' f m == 'fromList' \<$\> 'traverse' (\\(k, v) -> (\v' -> v' \`seq\` (k,v')) \<$\> f k v) ('toList' m)@
@@ -1410,14 +1400,10 @@ mapAssocsMonotonic f = go
 -- > fromSet (\k -> replicate k 'a') (Data.Set.fromList [3, 5]) == fromList [(5,"aaaaa"), (3,"aaa")]
 
 fromSet :: (k -> a) -> Set k -> Map k a
-#ifdef __GLASGOW_HASKELL__
 fromSet =
   (coerce :: ((k -> Identity a) -> Set k -> Identity (Map k a))
           -> (k -> a) -> Set k -> Map k a)
     fromSetA
-#else
-fromSet f = runIdentity . fromSetA (pure . f)
-#endif
 
 -- | \(O(n)\). Build a map from a 'Set' of keys and a function which for each
 -- key computes its value in an 'Applicative' context.
@@ -1443,14 +1429,10 @@ fromSetA f (Set.Bin sz x l r) =
 --
 -- @since 0.8.1
 fromSetMaybe :: (k -> Maybe a) -> Set k -> Map k a
-#ifdef __GLASGOW_HASKELL__
 fromSetMaybe =
   (coerce :: ((k -> Identity (Maybe a)) -> Set k -> Identity (Map k a))
           -> (k -> Maybe a) -> Set k -> Map k a)
      fromSetMaybeA
-#else
-fromSetMaybe f s = runIdentity (fromSetMaybeA (Identity . f) s)
-#endif
 
 -- | \(O(n)\). Build a map from a 'Set' of keys and a function which for each
 -- key optionally computes its values in an 'Applicative' context.

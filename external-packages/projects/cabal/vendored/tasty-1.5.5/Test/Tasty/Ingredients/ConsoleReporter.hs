@@ -63,9 +63,6 @@ import Data.Typeable
 import Options.Applicative hiding (action, str, Success, Failure)
 import System.IO
 import System.Console.ANSI
-#if !MIN_VERSION_base(4,11,0)
-import Data.Foldable (foldMap)
-#endif
 import System.IO.Unsafe
 
 #if defined(MIN_VERSION_terminal_size)
@@ -113,9 +110,6 @@ instance Sem.Semigroup TestOutput where
   (<>) = Seq
 instance Monoid TestOutput where
   mempty = Skip
-#if !MIN_VERSION_base(4,11,0)
-  mappend = (Sem.<>)
-#endif
 
 applyHook :: ([TestName] -> Result -> IO Result) -> TestOutput -> TestOutput
 applyHook hook = go []
@@ -268,10 +262,8 @@ buildTestOutput opts tree =
     -- line will be cleared later or the test tree printing will
     -- itself wrap.
     withoutLineWrap :: IO () -> IO ()
-#if MIN_VERSION_ansi_terminal(1,1,2)
     withoutLineWrap m | getAnsiTricks =
       bracket_ disableLineWrap enableLineWrap m
-#endif
     withoutLineWrap m = m
 
 
@@ -429,9 +421,6 @@ instance Sem.Semigroup Statistics where
   Statistics t1 f1 <> Statistics t2 f2 = Statistics (t1 + t2) (f1 + f2)
 instance Monoid Statistics where
   mempty = Statistics 0 0
-#if !MIN_VERSION_base(4,11,0)
-  mappend = (Sem.<>)
-#endif
 
 -- | @computeStatistics@ computes a summary t'Statistics' for
 -- a given state of the 'StatusMap'.

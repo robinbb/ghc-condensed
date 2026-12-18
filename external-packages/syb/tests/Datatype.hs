@@ -21,7 +21,6 @@ myTerm     = undefined :: MyDataType Int
 myTypeRep  = typeOf myTerm            -- type representation in Typeable
 myDataType = dataTypeOf myTerm        -- datatype representation in Data
 
-#if MIN_VERSION_base(4,5,0)
 myTyCon    = typeRepTyCon myTypeRep   -- type constructor via Typeable
 myString1  = tyConName myTyCon        -- type constructor via Typeable
 myString2  = dataTypeName myDataType  -- type constructor via Data
@@ -36,25 +35,6 @@ tests =  show ( myTypeRep
             ))))))
        @?= output
 
-# if __GLASGOW_HASKELL__ >= 904
 -- In GHC 9.4 module name is included
 output = "(MyDataType Int,(DataType {tycon = \"Datatype.MyDataType\", datarep = AlgRep [MyDataType]},(\"\",(\"MyDataType\",(\"Datatype\",\"MyDataType\")))))"
-# elif __GLASGOW_HASKELL__ >= 709
--- In GHC 7.10 module name is stripped from DataType
-output = "(MyDataType Int,(DataType {tycon = \"MyDataType\", datarep = AlgRep [MyDataType]},(\"\",(\"MyDataType\",(\"\",\"MyDataType\")))))"
-# else
-output = "(MyDataType Int,(DataType {tycon = \"Datatype.MyDataType\", datarep = AlgRep [MyDataType]},(\"\",(\"MyDataType\",(\"Datatype\",\"MyDataType\")))))"
-# endif
 
-#else
-
-tests = show ( myTypeRep, myDataType )
-        @?= output
-
-# if __GLASGOW_HASKELL__ >= 701
-output = "(MyDataType Int,DataType {tycon = \"Datatype.MyDataType\", datarep = AlgRep [MyDataType]})"
-# else
-output = "(Datatype.MyDataType Int,DataType {tycon = \"Datatype.MyDataType\", datarep = AlgRep [MyDataType]})"
-# endif
-
-#endif

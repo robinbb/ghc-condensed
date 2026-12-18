@@ -89,10 +89,9 @@ library
   if flag(indexed-traversable)
     build-depends: indexed-traversable >= 0.1.1 && < 0.2
 
-  if impl(ghc >= 9.0)
-    -- these flags may abort compilation with GHC-8.10
-    -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
-    ghc-options: -Winferred-safe-imports -Wmissing-safe-haskell-mode
+  -- these flags may abort compilation with GHC-8.10
+  -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
+  ghc-options: -Winferred-safe-imports -Wmissing-safe-haskell-mode
 
   exposed-modules:
     Control.Comonad

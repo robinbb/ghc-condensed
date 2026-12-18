@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP         #-}
-#if __GLASGOW_HASKELL__ >=710
 {-# LANGUAGE Safe        #-}
-#elif __GLASGOW_HASKELL__ >=702
-{-# LANGUAGE Trustworthy #-}
-#endif
 -- | Regular expression with explicit sharing.
 --
 -- 'RR' is an opaque type, to maintain the invariants.
@@ -48,13 +44,7 @@ import qualified RERE.CharSet     as CS
 import qualified RERE.Type        as R
 import           RERE.Var
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$), (<$>), (<*>))
-#endif
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
 
 import Control.Monad.ST
 import Data.STRef

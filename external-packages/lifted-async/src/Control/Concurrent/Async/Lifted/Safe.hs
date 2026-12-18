@@ -100,9 +100,6 @@ import qualified Control.Concurrent.Async as A
 
 import qualified Control.Concurrent.Async.Lifted as Unsafe
 
-#if !MIN_VERSION_base(4, 11, 0)
-import Data.Semigroup (Semigroup((<>)))
-#endif
 
 -- | Generalized version of 'A.async'.
 async

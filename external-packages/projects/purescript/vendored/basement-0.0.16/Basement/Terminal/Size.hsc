@@ -25,9 +25,6 @@ import           Graphics.Win32.Misc (getStdHandle, sTD_OUTPUT_HANDLE, StdHandle
 
 #include <stdio.h>
 
-#if __GLASGOW_HASKELL__ < 800
-#let alignment t = "%lu", (unsigned long)offsetof(struct {char x__; t (y__); }, y__)
-#endif
 
 #ifdef FOUNDATION_SYSTEM_UNIX
 data Winsize = Winsize

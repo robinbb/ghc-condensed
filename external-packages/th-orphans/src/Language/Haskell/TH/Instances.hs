@@ -43,34 +43,9 @@ import Control.Monad.State (StateT(StateT), runStateT)
 import qualified Control.Monad.Trans as Trans (MonadTrans(lift))
 import Control.Monad.Writer (WriterT(WriterT), runWriterT)
 
-#if !(MIN_VERSION_template_haskell(2,15,0))
-import Language.Haskell.TH.LanguageExtensions (Extension(..))
-#endif
 
-#if MIN_VERSION_template_haskell(2,16,0) && !(MIN_VERSION_template_haskell(2,23,0))
-import GHC.Ptr (Ptr(Ptr))
-import GHC.ForeignPtr (newForeignPtr_)
-import Language.Haskell.TH.Syntax.Compat (liftTypedFromUntypedSplice)
-import System.IO.Unsafe (unsafePerformIO)
-#endif
 
-#if !MIN_VERSION_template_haskell(2,17,0)
-import Control.Applicative (liftA2)
-import Control.Concurrent.MVar (newEmptyMVar, putMVar, readMVar)
-import Control.Monad.Fix (MonadFix (..))
-import System.IO.Unsafe (unsafeInterleaveIO)
 
-import qualified Data.Semigroup as Semi
-
-# if MIN_VERSION_base(4,11,0)
-import Control.Exception (throwIO, catch)
-import GHC.IO.Exception (BlockedIndefinitelyOnMVar (..), FixIOException (..))
-# endif
-#endif
-
-#if !(MIN_VERSION_template_haskell(2,15,0))
-deriving instance Bounded Extension
-#endif
 
 instance Quote m => Quote (ReaderT r m) where
     newName = Trans.lift . newName
@@ -96,47 +71,7 @@ $(deriveQuasiTrans
     [t| forall r w s m. (Quasi m, Monoid w) => Quasi (RWST r w s m) |]
     [e| \m1 m2 -> RWST $ \ r s -> runRWST m1 r s `qRecover` runRWST m2 r s |])
 
-#if MIN_VERSION_template_haskell(2,16,0) && !(MIN_VERSION_template_haskell(2,23,0))
-instance Lift Bytes where
-  lift bytes =
-    [| Bytes
-      { bytesPtr = unsafePerformIO $ newForeignPtr_ (Ptr $(litE (BytesPrimL bytes)))
-      , bytesOffset = 0
-      , bytesSize = size
-      }
-    |]
-    where
-      size = bytesSize bytes
-  liftTyped = liftTypedFromUntypedSplice
-#endif
 
-#if !MIN_VERSION_template_haskell(2,17,0)
-instance Semi.Semigroup a => Semi.Semigroup (Q a) where
-  (<>) = liftA2 (Semi.<>)
-
-instance Monoid a => Monoid (Q a) where
-  mempty = return mempty
-#if !MIN_VERSION_base(4,11,0)
-  mappend = liftA2 mappend
-#endif
-
--- | If the function passed to 'mfix' inspects its argument,
--- the resulting action will throw a 'FixIOException'
--- (@base >=4.11@) or a 'BlockedIndefinitelyOnMVar'
--- with older @base@.
---
-instance MonadFix Q where
-  mfix k = do
-    m <- runIO newEmptyMVar
-    ans <- runIO (unsafeInterleaveIO (readMVar m
-#if MIN_VERSION_base(4,11,0)
-        `catch` \BlockedIndefinitelyOnMVar -> throwIO FixIOException
-#endif
-        ))
-    result <- k ans
-    runIO (putMVar m result)
-    return result
-#endif
 
 $(reifyManyWithoutInstances ''Lift [''Info, ''Loc] (const True) >>=
   deriveLiftMany)

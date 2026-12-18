@@ -1177,9 +1177,7 @@ cryptonite_decaf_error_t API_NS(point_decode_like_eddsa_and_ignore_cofactor) (
     enc2[CRYPTONITE_DECAF_EDDSA_448_PRIVATE_BYTES-1] &= ~0x80;
     
     mask_t succ = cryptonite_gf_deserialize(p->y, enc2, 1);
-#if 0 == 0
     succ &= word_is_zero(enc2[CRYPTONITE_DECAF_EDDSA_448_PRIVATE_BYTES-1]);
-#endif
 
     cryptonite_gf_sqr(p->x,p->y);
     cryptonite_gf_sub(p->z,ONE,p->x); /* num = 1-y^2 */

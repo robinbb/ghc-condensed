@@ -208,16 +208,10 @@ derefToExp _ (DerefRational r) = LitE $ RationalL r
 derefToExp _ (DerefString s) = LitE $ StringL s
 derefToExp s (DerefList ds) = ListE $ map (derefToExp s) ds
 derefToExp s (DerefTuple ds) = TupE $
-#if MIN_VERSION_template_haskell(2,16,0)
                                map Just $
-#endif
                                map (derefToExp s) ds
 derefToExp s (DerefGetField x f) =
-#if MIN_VERSION_template_haskell(2,18,0)
     GetFieldE (derefToExp s x) f
-#else
-    error "Your compiler doesn't support OverloadedRecordDot"
-#endif
 
 -- FIXME shouldn't we use something besides a list here?
 flattenDeref :: Deref -> Maybe [String]

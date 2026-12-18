@@ -133,12 +133,10 @@ module Control.Exception.Lens
   , AsTypeError(..)
   , data TypeError__
   , data TypeError_
-#if MIN_VERSION_base(4,10,0)
   -- ** Compaction Failed
   , AsCompactionFailed(..)
   , data CompactionFailed__
   , data CompactionFailed_
-#endif
   -- * Handling Exceptions
   , AsHandlingException(..)
   , data HandlingException__
@@ -168,9 +166,7 @@ $setup
 >>> import Control.Lens
 >>> import Control.Applicative
 >>> :m + Control.Exception Control.Monad Data.List Prelude
-#if MIN_VERSION_base(4,20,0)
 >>> :m + Control.Exception.Context
-#endif
 -}
 
 ------------------------------------------------------------------------------
@@ -682,13 +678,8 @@ class AsAssertionFailed t where
   '_AssertionFailed' :: 'Prism'' 'SomeException'   'String'
   @
 
-#if MIN_VERSION_base(4,20,0)
   >>> handling exception (\ (ExceptionWithContext ctxt (_ :: AssertionFailed)) -> "caught" <$ guard ("<interactive>" `isInfixOf` displayExceptionContext ctxt) ) $ assert False (return "uncaught")
   "caught"
-#else
-  -- >>> handling _AssertionFailed (\ xs -> "caught" <$ guard ("<interactive>" `isInfixOf` xs) ) $ assert False (return "uncaught")
-  -- "caught"
-#endif
   -}
   _AssertionFailed :: Prism' t String
   _AssertionFailed = __AssertionFailed . _AssertionFailed
@@ -1383,7 +1374,6 @@ pattern TypeError_ :: AsTypeError s => String -> s
 pattern TypeError_ e <- (preview _TypeError -> Just e) where
   TypeError_ e = review _TypeError e
 
-#if MIN_VERSION_base(4,10,0)
 ----------------------------------------------------------------------------
 -- CompactionFailed
 ----------------------------------------------------------------------------
@@ -1426,7 +1416,6 @@ pattern CompactionFailed__ e <- (preview __CompactionFailed -> Just e) where
 pattern CompactionFailed_ :: AsCompactionFailed s => String -> s
 pattern CompactionFailed_ e <- (preview _CompactionFailed -> Just e) where
   CompactionFailed_ e = review _CompactionFailed e
-#endif
 
 ------------------------------------------------------------------------------
 -- HandlingException

@@ -39,11 +39,6 @@ import Text.Show (Show(show))
 import Prelude (Integral(div, divMod, quot), Num(abs, (*), (+), (-)), error,
                 fromIntegral, undefined, type (~))
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Foldable( foldMap )
-import Data.Monoid( mempty )
-import Control.Applicative( pure, (<$>) )
-#endif
 
 import Control.Applicative( (<|>) )
 
@@ -53,9 +48,6 @@ import Control.Monad.Trans( lift )
 import Control.Monad.Trans.RWS.Strict( RWS, modify, tell, gets, execRWS )
 
 import Data.Bits( (.|.), unsafeShiftL )
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid( (<>) )
-#endif
 import Data.Int( Int16, Int32 )
 import Data.Word(Word8, Word32)
 import Data.Binary( Binary(..), encode )

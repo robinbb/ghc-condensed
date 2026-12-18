@@ -51,9 +51,6 @@ import WaiAppStatic.Types (
     ssIndices,
     toPiece,
  )
-#if __GLASGOW_HASKELL__ < 804
-import Data.Monoid ((<>))
-#endif
 
 data Args = Args
     { docroot :: FilePath
@@ -66,12 +63,8 @@ data Args = Args
     , host :: String
     }
 
-#if MIN_VERSION_optparse_applicative(0, 10, 0)
 option' :: Mod OptionFields Int -> Parser Int
 option' = option auto
-#else
-option' = option
-#endif
 
 args :: Parser Args
 args =
@@ -167,9 +160,5 @@ runCommandLine middleware = do
   where
     helperOption :: Parser (a -> a)
     helperOption =
-#if MIN_VERSION_optparse_applicative(0,16,0)
         abortOption (ShowHelpText Nothing) $
-#else
-        abortOption ShowHelpText $
-#endif
             mconcat [long "help", help "Show this help text", hidden]

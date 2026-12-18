@@ -78,20 +78,9 @@ module Text.PrettyPrint.Boxes
 
     , Para(..), ParaContent(..)) where
 
-#if MIN_VERSION_base(4,11,0)
 import Prelude hiding ( (<>), Word )
-#elif MIN_VERSION_base(4,8,0)
-import Prelude hiding (Word)
-#else
-import Data.Foldable (Foldable (foldr))
-import Prelude hiding (foldr)
-#endif
 import Data.Foldable (toList)
 
-#if MIN_VERSION_base(4,4,0)
-#else
-import Data.List (words, unwords)
-#endif
 
 #ifdef OVERLOADED_STRINGS
 import Data.String (IsString(..))

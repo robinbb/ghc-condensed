@@ -464,11 +464,7 @@ derivingKindError tyConName = fail
     . showString " ..."
     )
   . showString "‘\n\tClass Generic1 expects an argument of kind "
-#if MIN_VERSION_base(4,10,0)
   . showString "k -> *"
-#else
-  . showString "* -> *"
-#endif
   $ ""
 
 -- | The data type mentions the last type variable in a place other
@@ -526,9 +522,7 @@ reifyDataInfo name = do
          Newtype           -> return Newtype_
          DataInstance      -> return $ DataInstance_    $ headDataFamInstCon parentName cons
          NewtypeInstance   -> return $ NewtypeInstance_ $ headDataFamInstCon parentName cons
-#if MIN_VERSION_th_abstraction(0,5,0)
          Datatype.TypeData -> typeDataError parentName
-#endif
      checkDataContext parentName ctxt $ Right (parentName, tys, cons, variant_)
   where
     ns :: String
@@ -556,12 +550,6 @@ checkExistentialContext constrName vars ctxt =
   unless (null vars && null ctxt) $ fail $
     nameBase constrName ++ " must be a vanilla data constructor"
 
-#if !(MIN_VERSION_template_haskell(2,21,0)) && !(MIN_VERSION_th_abstraction(0,6,0))
-type TyVarBndrVis = TyVarBndrUnit
-
-bndrReq :: ()
-bndrReq = ()
-#endif
 
 -------------------------------------------------------------------------------
 -- Quoted names

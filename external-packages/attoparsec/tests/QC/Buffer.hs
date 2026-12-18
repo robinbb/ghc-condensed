@@ -15,10 +15,6 @@ import Data.Monoid (Monoid(mconcat))
 import Text.Show (Show)
 import Prelude (Num((-)), ($!))
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-import Data.Monoid (Monoid(mconcat))
-#endif
 import QC.Common ()
 import Test.Tasty (TestTree)
 import Test.Tasty.QuickCheck (testProperty)
@@ -102,11 +98,7 @@ t_dropCodeUnits (BP _ts t buf) = do
   i <- choose (0, BT.lengthCodeUnits t)
   return $ dropCodeUnits i t === BT.dropCodeUnits i buf
   where
-#if MIN_VERSION_text(2,0,0)
     dropCodeUnits = T.dropWord8
-#else
-    dropCodeUnits = T.dropWord16
-#endif
 
 tests :: [TestTree]
 tests = [

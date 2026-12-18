@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
-#endif
 
 -- | Wait arbitrarily long for an IO computation to finish.
 module Control.Concurrent.Timeout ( timeout, Timeout, timeoutWithPred ) where
@@ -29,10 +27,6 @@ import Prelude                  ( Integer )
 import System.IO                ( IO )
 import Text.Show                ( Show, show )
 
-#if __GLASGOW_HASKELL__ < 700
-import Prelude                  ( fromInteger )
-import Control.Monad            ( (>>=), fail )
-#endif
 
 #ifdef __HADDOCK_VERSION__
 import Data.Int                 ( Int )

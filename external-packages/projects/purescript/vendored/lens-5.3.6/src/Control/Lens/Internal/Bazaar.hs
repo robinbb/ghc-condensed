@@ -108,10 +108,8 @@ instance Applicative (Bazaar p a b) where
   {-# INLINE pure #-}
   Bazaar mf <*> Bazaar ma = Bazaar $ \ pafb -> mf pafb <*> ma pafb
   {-# INLINE (<*>) #-}
-#if MIN_VERSION_base(4,10,0)
   liftA2 f (Bazaar mx) (Bazaar my) = Bazaar $ \pafb -> liftA2 f (mx pafb) (my pafb)
   {-# INLINE liftA2 #-}
-#endif
   Bazaar mx *> Bazaar my = Bazaar $ \pafb -> mx pafb *> my pafb
   {-# INLINE (*>) #-}
   Bazaar mx <* Bazaar my = Bazaar $ \pafb -> mx pafb <* my pafb
@@ -187,10 +185,8 @@ instance Applicative (BazaarT p g a b) where
   {-# INLINE pure #-}
   BazaarT mf <*> BazaarT ma = BazaarT $ \ pafb -> mf pafb <*> ma pafb
   {-# INLINE (<*>) #-}
-#if MIN_VERSION_base(4,10,0)
   liftA2 f (BazaarT mx) (BazaarT my) = BazaarT $ \pafb -> liftA2 f (mx pafb) (my pafb)
   {-# INLINE liftA2 #-}
-#endif
   BazaarT mf *> BazaarT ma = BazaarT $ \ pafb -> mf pafb *> ma pafb
   {-# INLINE (*>) #-}
   BazaarT mf <* BazaarT ma = BazaarT $ \ pafb -> mf pafb <* ma pafb
@@ -221,10 +217,6 @@ instance Contravariant g => Semigroup (BazaarT p g a b t) where
 instance Contravariant g => Monoid (BazaarT p g a b t) where
   mempty = BazaarT $ \_ -> pure (error "mempty: BazaarT")
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  BazaarT a `mappend` BazaarT b = BazaarT $ \f -> a f <* b f
-  {-# INLINE mappend #-}
-#endif
 
 
 ------------------------------------------------------------------------------

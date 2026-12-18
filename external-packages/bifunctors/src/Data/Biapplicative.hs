@@ -167,9 +167,7 @@ smash p m = go m m
     go (Pure t) (Pure u) = bipure t u
     go (Map f x) (Map g y) = bimap f g (go x y)
     go (Ap fs xs) (Ap gs ys) = go fs gs <<*>> go xs ys
-#if MIN_VERSION_base(4,10,0)
     go (LiftA2 f xs ys) (LiftA2 g zs ws) = biliftA2 f g (go xs zs) (go ys ws)
-#endif
     go (One x) (One _) = p x
     go _ _ = impossibleError
 {-# INLINABLE smash #-}
@@ -205,9 +203,7 @@ data Mag a b t where
   Pure :: t -> Mag a b t
   Map :: (x -> t) -> Mag a b x -> Mag a b t
   Ap :: Mag a b (t -> u) -> Mag a b t -> Mag a b u
-#if MIN_VERSION_base(4,10,0)
   LiftA2 :: (t -> u -> v) -> Mag a b t -> Mag a b u -> Mag a b v
-#endif
   One :: a -> Mag a b b
 
 instance Functor (Mag a b) where
@@ -216,9 +212,7 @@ instance Functor (Mag a b) where
 instance Applicative (Mag a b) where
   pure = Pure
   (<*>) = Ap
-#if MIN_VERSION_base(4,10,0)
   liftA2 = LiftA2
-#endif
 
 -- Rewrite rules for traversing a few important types. These avoid the overhead
 -- of allocating and matching on a Mag.

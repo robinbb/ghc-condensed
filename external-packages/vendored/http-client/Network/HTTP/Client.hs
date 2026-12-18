@@ -145,9 +145,7 @@ module Network.HTTP.Client
     , setRequestIgnoreStatus
     , setRequestCheckStatus
     , setQueryString
-#if MIN_VERSION_http_types(0,12,1)
     , setQueryStringPartialEscape
-#endif
       -- ** Request type and fields
     , Request
     , method

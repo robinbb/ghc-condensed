@@ -5,9 +5,6 @@ module Case where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-#if __GLASGOW_HASKELL__ < 709
-import Control.Applicative ((<$>))
-#endif
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Base16 as B16
 

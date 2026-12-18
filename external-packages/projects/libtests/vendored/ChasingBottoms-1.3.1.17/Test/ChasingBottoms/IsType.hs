@@ -44,7 +44,6 @@ con = typeRepTyCon . typeOf
 -- tuple.
 isTuple :: Typeable a => a -> Bool
 isTuple x =
-#if MIN_VERSION_base(4,19,0)
   "Tuple" `isPrefixOf` c
     &&
   case reads (drop 5 c) of
@@ -52,16 +51,6 @@ isTuple x =
     _                    -> False
   where
   c = tyConName (con x)
-#else
-  isTuple' (tyConName (con x))
-  where
-  isTuple' ('(' : ',' : rest) = isTuple'' rest
-  isTuple' _                  = False
-
-  isTuple'' ")"          = True
-  isTuple'' (',' : rest) = isTuple'' rest
-  isTuple'' _            = False
-#endif
 
 isString :: Typeable a => a -> Bool
 isString x = isList x && typeRepArgs (typeOf x) == typeRepArgs (typeOf "")

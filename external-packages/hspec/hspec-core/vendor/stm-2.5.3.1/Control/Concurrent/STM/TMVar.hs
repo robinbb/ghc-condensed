@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP, MagicHash, UnboxedTuples #-}
 
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 
 -----------------------------------------------------------------------------
@@ -21,7 +19,6 @@
 -----------------------------------------------------------------------------
 
 module Control.Concurrent.STM.TMVar (
-#ifdef __GLASGOW_HASKELL__
         -- * TMVars
         TMVar,
         newTMVar,
@@ -38,12 +35,10 @@ module Control.Concurrent.STM.TMVar (
         tryPutTMVar,
         isEmptyTMVar,
         mkWeakTMVar
-#endif
   ) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-#ifdef __GLASGOW_HASKELL__
 import GHC.Base
 import GHC.Conc
 import GHC.Weak
@@ -173,4 +168,3 @@ isEmptyTMVar (TMVar t) = do
 mkWeakTMVar :: TMVar a -> IO () -> IO (Weak (TMVar a))
 mkWeakTMVar tmv@(TMVar (TVar t#)) (IO finalizer) = IO $ \s ->
     case mkWeak# t# tmv finalizer s of (# s1, w #) -> (# s1, Weak w #)
-#endif

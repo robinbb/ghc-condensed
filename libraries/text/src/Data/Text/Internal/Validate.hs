@@ -56,11 +56,7 @@ isValidUtf8ByteString bs = withBS bs $ \fp len -> unsafeDupablePerformIO $
 -- B.isValidUtf8 is buggy before bytestring-0.11.5.3 / bytestring-0.12.1.0.
 -- MIN_VERSION_bytestring does not allow us to differentiate
 -- between 0.11.5.2 and 0.11.5.3 so no choice except demanding 0.12.1+.
-#if MIN_VERSION_bytestring(0,12,1)
 isValidUtf8ByteString = B.isValidUtf8
-#else
-isValidUtf8ByteString = N.isValidUtf8ByteStringHaskell
-#endif
 #endif
 
 -- | For pinned byte arrays larger than 128KiB, this switches to the safe FFI

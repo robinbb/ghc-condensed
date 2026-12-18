@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#ifdef __GLASGOW_HASKELL__
 {-# LANGUAGE MagicHash #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -38,9 +36,7 @@ import Data.Int (Int)
 import Data.Word (Word)
 
 import Data.Bits (unsafeShiftL, unsafeShiftR, finiteBitSize)
-#ifdef __GLASGOW_HASKELL__
 import GHC.Exts (Int(..), uncheckedIShiftRL#)
-#endif
 
 -- Right and left logical shifts.
 --
@@ -57,8 +53,4 @@ wordSize = finiteBitSize (0 :: Word)
 --
 -- Precondition for defined behavior: 0 <= shift amount < wordSize
 iShiftRL :: Int -> Int -> Int
-#ifdef __GLASGOW_HASKELL__
 iShiftRL (I# x#) (I# sh#) = I# (uncheckedIShiftRL# x# sh#)
-#else
-iShiftRL x sh = fromIntegral (unsafeShiftR (fromIntegral x :: Word) sh)
-#endif

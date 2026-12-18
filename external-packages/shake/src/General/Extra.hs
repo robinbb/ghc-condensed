@@ -286,9 +286,6 @@ parseCallStack = reverse . map trimStart . drop1 . lines
 
 callStackFull = parseCallStack $ prettyCallStack $ popCallStack callStack
 
-#if __GLASGOW_HASKELL__ < 912
-callStackFromException e | Just (ErrorCallWithLocation msg loc) <- fromException e = (parseCallStack loc, toException $ ErrorCall msg)
-#endif
 callStackFromException e = ([], e)
 
 ---------------------------------------------------------------------

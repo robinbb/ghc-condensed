@@ -59,21 +59,11 @@ import Data.Monoid
 import Foreign.Storable
 import Foreign.Ptr
 import Data.Bits
-#if MIN_VERSION_base(4,8,0)
 import Foreign.ForeignPtr
-#else
-import Foreign.ForeignPtr.Safe
-#endif
 import GHC.ForeignPtr (mallocPlainForeignPtrBytes)
-#if !MIN_VERSION_bytestring(0,10,4)
-import Foreign.ForeignPtr.Unsafe (unsafeForeignPtrToPtr)
-#endif
 import GHC.IO (unsafeDupablePerformIO)
 import GHC.Base (unsafeChr)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
 
 class IsByteString t where
@@ -128,37 +118,11 @@ instance IsByteString BL.ByteString where
 -- unpacking
 
 unpackStrict :: B.ByteString -> [Word8]
-#if MIN_VERSION_bytestring(0,10,4)
 unpackStrict = B.unpack
-#else
-unpackStrict (BI.PS fp off len) =
-      let p = unsafeForeignPtrToPtr fp
-       in go (p `plusPtr` off) (p `plusPtr` (off+len))
-    where
-      go !p !q | p == q    = []
-               | otherwise = let !x = BI.inlinePerformIO $ do
-                                        x' <- peek p
-                                        touchForeignPtr fp
-                                        return x'
-                             in x : go (p `plusPtr` 1) q
-#endif
 {-# INLINE unpackStrict #-}
 
 unpackStrict8 :: B.ByteString -> String
-#if MIN_VERSION_bytestring(0,10,4)
 unpackStrict8 = B8.unpack
-#else
-unpackStrict8 (BI.PS fp off len) =
-      let p = unsafeForeignPtrToPtr fp
-       in go (p `plusPtr` off) (p `plusPtr` (off+len))
-    where
-      go !p !q | p == q    = []
-               | otherwise = let !x = BI.inlinePerformIO $ do
-                                        x' <- peek p
-                                        touchForeignPtr fp
-                                        return x'
-                             in w2c x : go (p `plusPtr` 1) q
-#endif
 {-# INLINE unpackStrict8 #-}
 
 unpackLazy :: BL.ByteString -> [Word8]
@@ -172,19 +136,11 @@ unpackLazy8 = BL8.unpack
 -- converting between strict and lazy
 
 fromStrict :: B.ByteString -> BL.ByteString
-#if MIN_VERSION_bytestring(0,10,0)
 fromStrict = BL.fromStrict
-#else
-fromStrict = \x -> BL.fromChunks [x]
-#endif
 {-# INLINE fromStrict #-}
 
 toStrict :: BL.ByteString -> B.ByteString
-#if MIN_VERSION_bytestring(0,10,0)
 toStrict = BL.toStrict
-#else
-toStrict = B.concat . BL.toChunks
-#endif
 {-# INLINE toStrict #-}
 
 -- traversing
@@ -289,11 +245,7 @@ create l f = do
 {-# INLINE create #-}
 
 foldrChunks :: (B.ByteString -> r -> r) -> r -> BL.ByteString -> r
-#if MIN_VERSION_bytestring(0,10,0)
 foldrChunks = BL.foldrChunks
-#else
-foldrChunks f z b = foldr f z (BL.toChunks b)
-#endif
 {-# INLINE foldrChunks #-}
 
 w2c :: Word8 -> Char

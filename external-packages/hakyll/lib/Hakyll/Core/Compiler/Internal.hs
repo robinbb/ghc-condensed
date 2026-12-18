@@ -188,10 +188,6 @@ instance Monad Compiler where
             CompilerError e       -> return $ CompilerError e
     {-# INLINE (>>=) #-}
 
-#if !(MIN_VERSION_base(4,13,0))
-    fail = Fail.fail
-    {-# INLINE fail #-}
-#endif
 
 instance Fail.MonadFail Compiler where
     fail = compilerThrow . return

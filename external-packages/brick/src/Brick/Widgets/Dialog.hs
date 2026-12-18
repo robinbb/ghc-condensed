@@ -55,9 +55,6 @@ import Data.Semigroup (Semigroup((<>)))
 
 import Lens.Micro
 import Lens.Micro.Mtl ((%=))
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid
-#endif
 import Data.List (intersperse, find)
 import Graphics.Vty.Input (Event(..), Key(..))
 

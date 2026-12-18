@@ -43,11 +43,7 @@ import Foreign.Storable (Storable(poke, peek))
 import GHC.Word (Word8(..))
 import GHC.Exts (Int(I#), Addr#, indexWord8OffAddr#)
 
-#if __GLASGOW_HASKELL__ >= 702
 import System.IO.Unsafe (unsafeDupablePerformIO)
-#else
-import GHC.IO (unsafeDupablePerformIO)
-#endif
 
 
 -- ------------------------------------------------------------------ --
@@ -179,19 +175,10 @@ c2w = fromIntegral . ord
 {-# INLINE c2w #-}
 
 mkBS :: ForeignPtr Word8 -> Int -> ByteString
-#if MIN_VERSION_bytestring(0,11,0)
 mkBS dfp n = BS dfp n
-#else
-mkBS dfp n = PS dfp 0 n
-#endif
 {-# INLINE mkBS #-}
 
 withBS :: ByteString -> (Ptr Word8 -> Int -> IO a) -> a
-#if MIN_VERSION_bytestring(0,11,0)
 withBS (BS !sfp !slen) f = unsafeDupablePerformIO $
   withForeignPtr sfp $ \p -> f p slen
-#else
-withBS (PS !sfp !soff !slen) f = unsafeDupablePerformIO $
-  withForeignPtr sfp $ \p -> f (plusPtr p soff) slen
-#endif
 {-# INLINE withBS #-}

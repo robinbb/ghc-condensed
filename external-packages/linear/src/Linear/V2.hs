@@ -125,10 +125,8 @@ instance Functor V2 where
 instance Foldable V2 where
   foldMap f (V2 a b) = f a `mappend` f b
   {-# INLINE foldMap #-}
-#if MIN_VERSION_base(4,13,0)
   foldMap' f (V2 a b) = f a `mappend` f b
   {-# INLINE foldMap' #-}
-#endif
   null _ = False
   length _ = 2
 
@@ -177,10 +175,6 @@ instance Bind V2 where
   {-# INLINE (>>-) #-}
 
 instance Monad V2 where
-#if !(MIN_VERSION_base(4,11,0))
-  return a = V2 a a
-  {-# INLINE return #-}
-#endif
   V2 a b >>= f = V2 a' b' where
     V2 a' _ = f a
     V2 _ b' = f b
@@ -349,11 +343,6 @@ instance WithIndex.TraversableWithIndex (E V2) V2 where
   itraverse f (V2 a b) = V2 <$> f ex a <*> f ey b
   {-# INLINE itraverse #-}
 
-#if !MIN_VERSION_lens(5,0,0)
-instance Lens.FunctorWithIndex     (E V2) V2 where imap      = WithIndex.imap
-instance Lens.FoldableWithIndex    (E V2) V2 where ifoldMap  = WithIndex.ifoldMap
-instance Lens.TraversableWithIndex (E V2) V2 where itraverse = WithIndex.itraverse
-#endif
 
 type instance Index (V2 _) = E V2
 type instance IxValue (V2 a) = a
@@ -479,6 +468,3 @@ instance Semigroup a => Semigroup (V2 a) where
 
 instance Monoid a => Monoid (V2 a) where
   mempty = pure mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = liftA2 mappend
-#endif

@@ -36,9 +36,6 @@ import Data.Int (Int64)
 import qualified Data.ByteString.Char8 as BS.Char8
 import qualified Data.ByteString.Lazy as BL
 import qualified Data.ByteString      as BS
-#if !MIN_VERSION_bytestring(0,11,0)
-import qualified Data.ByteString.Internal as BS
-#endif
 import System.IO
 
 main :: IO ()
@@ -159,11 +156,7 @@ prop_compress_nonzero_bs_offset original to_drop =
    to_drop > 0 &&
    BS.length original > to_drop ==>
    let input = BS.drop to_drop original
-#if MIN_VERSION_bytestring(0,11,0)
        dropped = to_drop
-#else
-       (BS.PS _ptr dropped _length) = input
-#endif
        input' = BL.pack $ BS.unpack input -- BL.fromStrict is only available since bytestring-0.10.4.0
        compressed = compress gzipFormat defaultCompressParams input'
        decompressed = decompress gzipFormat defaultDecompressParams compressed
@@ -313,11 +306,7 @@ test_compress_large_chunk =
       _ -> 0 -- ignore it
 
 toStrict :: BL.ByteString -> BS.ByteString
-#if MIN_VERSION_bytestring(0,10,0)
 toStrict = BL.toStrict
-#else
-toStrict = BS.concat . BL.toChunks
-#endif
 
 -----------------------
 -- Chunk boundary utils

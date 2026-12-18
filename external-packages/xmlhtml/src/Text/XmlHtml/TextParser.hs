@@ -31,9 +31,6 @@ import Data.Ord (Ord((<), (>)))
 import Data.String (String)
 import Text.Show (Show(show))
 
-#if !MIN_VERSION_base(4,8,0)
-import           Control.Applicative
-#endif
 import           Data.Char
 import           Data.Maybe
 import           Text.XmlHtml.Common

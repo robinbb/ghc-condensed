@@ -2,11 +2,7 @@
 {-# LANGUAGE CPP #-}
 
 -- CPP: GHC >= 7.8 for Safe Haskell
-#if __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE Safe #-}
-#else
-#error "Your GHC does not support Safe Haskell. That's okay!"
-#endif
 
 -----------------------------------------------------------------------------
 
@@ -32,9 +28,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 -----------------------------------------------------------------------------
 
 -- CPP: GHC >= 7.8 for Safe Haskell
-#if __GLASGOW_HASKELL__ >= 708
 import Data.DList.Unsafe ()
-#endif
 
 main :: IO ()
 main = putStrLn "You should not see this message because this module should fail to compile."

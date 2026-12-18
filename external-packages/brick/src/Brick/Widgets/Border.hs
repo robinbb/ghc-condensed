@@ -42,9 +42,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import Prelude (Num((+), (-)))
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid ((<>))
-#endif
 import Lens.Micro ((^.), (&), (.~), to)
 import Graphics.Vty (imageHeight, imageWidth)
 

@@ -78,9 +78,6 @@ module Data.HashTable.ST.Cuckoo
 
 
 ------------------------------------------------------------------------------
-#if !MIN_VERSION_base(4,8,0)
-import           Control.Applicative
-#endif
 import           Control.Monad                                      hiding
                                                                      (foldM,
                                                                      mapM_)

@@ -63,9 +63,6 @@ import qualified Control.Monad.Catch as MC
 import Control.Monad.IO.Class
 import Data.Bits -- no import list: we use different functions
                  -- depending on the base version
-#if !MIN_VERSION_base(4,8,0)
-import Data.Word (Word)
-#endif
 import System.Directory
 import System.IO (Handle, hClose, openTempFile, openBinaryTempFile,
        openBinaryTempFileWithDefaultPermissions, hPutStr)
@@ -202,11 +199,7 @@ createTempDirectory dir template = findTempName
 -- | Word size in bits
 wordSize :: Int
 wordSize =
-#if MIN_VERSION_base(4,7,0)
  finiteBitSize (undefined :: Word)
-#else
-  bitSize (undefined :: Word)
-#endif
 
 mkPrivateDir :: String -> IO ()
 #ifdef mingw32_HOST_OS

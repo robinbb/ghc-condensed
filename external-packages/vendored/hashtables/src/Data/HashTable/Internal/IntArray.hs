@@ -20,9 +20,6 @@ module Data.HashTable.Internal.IntArray
 import           Control.Monad.ST
 import           Data.Bits
 import qualified Data.Primitive.ByteArray as A
-#if !MIN_VERSION_primitive(0,7,0)
-import           Data.Primitive.Types     (Addr (..))
-#endif
 import           GHC.Exts
 import           GHC.Word
 import           Prelude                  hiding (length)
@@ -114,22 +111,10 @@ length (IA a) = (`div` wordSizeInBytes) <$> A.getSizeofMutableByteArray a
 toPtr :: IntArray s -> Ptr a
 toPtr (IA a) = Ptr a#
   where
-#if MIN_VERSION_primitive(0,7,0)
     !(Ptr !a#) = A.mutableByteArrayContents a
-#else
-    !(Addr !a#) = A.mutableByteArrayContents a
-#endif
 
-#if MIN_VERSION_base(4,16,0)
 word16ToWordCompat# :: Word16# -> Word#
 word16ToWordCompat# = word16ToWord#
 
 wordToWord16Compat# :: Word# -> Word16#
 wordToWord16Compat# = wordToWord16#
-#else
-word16ToWordCompat# :: Word# -> Word#
-word16ToWordCompat# x = x
-
-wordToWord16Compat# :: Word# -> Word#
-wordToWord16Compat# x = x
-#endif

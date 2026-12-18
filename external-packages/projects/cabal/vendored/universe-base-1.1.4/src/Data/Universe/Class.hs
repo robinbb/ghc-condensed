@@ -49,17 +49,7 @@ import qualified Data.Semigroup as Semi
 import qualified Data.Set as Set
 import qualified Data.Map as Map
 
-#if MIN_VERSION_base(4,18,0)
 import Data.Tuple (Solo (MkSolo))
-#elif MIN_VERSION_base(4,16,0)
-import Data.Tuple (Solo (Solo))
-#define MkSolo Solo
-#elif MIN_VERSION_base(4,15,0)
-import GHC.Tuple (Solo (Solo))
-#define MkSolo Solo
-#else
-import Data.Tuple.Solo (Solo (MkSolo))
-#endif
 
 -- $setup
 -- >>> import Data.List

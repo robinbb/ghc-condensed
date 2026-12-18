@@ -124,11 +124,9 @@ deriveLiftOne roles i = withInfo i liftInstance
       instanceD (ctxt dcx phtys tys)
                 (conT ''Lift `appT` typ n tys)
                 [ funD 'lift [clause [] (normalB (makeLiftOne n cons)) []]
-#if MIN_VERSION_template_haskell(2,16,0)
                 , let rhs = varE 'unsafeSpliceCoerce `appE`
                               (varE 'lift `appE` varE _x) in
                   funD 'liftTyped [clause [varP _x] (normalB rhs) []]
-#endif
                 ]
     typ n = foldl appT (conT n) . map unKind
     -- Only consider *-kinded type variables for now. Furthermore, filter out
@@ -226,50 +224,3 @@ typeDataError dataName = fail
   . showString "‘, which is a ‘type data‘ declaration"
   $ ""
 
-#if !MIN_VERSION_template_haskell(2,23,0)
-instance Lift Name where
-  lift (Name occName nameFlavour) = [| Name occName nameFlavour |]
-# if MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = unsafeSpliceCoerce . lift
-# endif
-
-instance Lift OccName where
-  lift n = [| mkOccName |] `appE` lift (occString n)
-# if MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = unsafeSpliceCoerce . lift
-# endif
-
-instance Lift PkgName where
-  lift n = [| mkPkgName |] `appE` lift (pkgString n)
-# if MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = unsafeSpliceCoerce . lift
-# endif
-
-instance Lift ModName where
-  lift n = [| mkModName |] `appE` lift (modString n)
-# if MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = unsafeSpliceCoerce . lift
-# endif
-
-instance Lift NameFlavour where
-  lift NameS = [| NameS |]
-  lift (NameQ modnam) = [| NameQ modnam |]
-  lift (NameU i) = [| NameU i |]
-  lift (NameL i) = [| NameL i |]
-  lift (NameG nameSpace' pkgName modnam)
-   = [| NameG nameSpace' pkgName modnam |]
-# if MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = unsafeSpliceCoerce . lift
-# endif
-
-instance Lift NameSpace where
-  lift VarName = [| VarName |]
-  lift DataName = [| DataName |]
-  lift TcClsName = [| TcClsName |]
-# if MIN_VERSION_template_haskell(2,21,0)
-  lift (FldName parent) = [| FldName parent |]
-# endif
-# if MIN_VERSION_template_haskell(2,16,0)
-  liftTyped = unsafeSpliceCoerce . lift
-# endif
-#endif

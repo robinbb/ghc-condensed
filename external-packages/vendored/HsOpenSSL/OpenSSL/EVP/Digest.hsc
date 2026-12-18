@@ -32,15 +32,8 @@ import Data.ByteString.Internal (create)
 import Data.ByteString.Unsafe (unsafeUseAsCStringLen)
 import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Lazy.Char8 as L8
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 import Foreign.C.String (CString, withCString)
-#if MIN_VERSION_base(4,5,0)
 import Foreign.C.Types (CChar(..), CInt(..), CSize(..), CUInt(..))
-#else
-import Foreign.C.Types (CChar, CInt, CSize, CUInt)
-#endif
 import Foreign.Marshal.Alloc (alloca)
 import Foreign.Marshal.Array (allocaArray)
 import Foreign.Ptr (Ptr, castPtr, nullPtr)

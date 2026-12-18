@@ -53,14 +53,10 @@ library
                    Data.Binary.Internal,
                    Data.Binary.Generic,
                    Data.Binary.FloatCast
-  if impl(ghc <= 7.6)
-    -- prior to ghc-7.4 generics lived in ghc-prim
-    build-depends: ghc-prim
 
   ghc-options:     -O2 -Wall -fliberate-case-threshold=1000
 
-  if impl(ghc >= 8.0)
-    ghc-options: -Wcompat -Wnoncanonical-monad-instances
+  ghc-options: -Wcompat -Wnoncanonical-monad-instances
   default-language: Haskell2010
 
 test-suite qc
@@ -81,9 +77,6 @@ test-suite qc
 
   -- build dependencies from using binary source rather than depending on the library
   ghc-options: -Wall -O2 -threaded
-  if impl(ghc <= 7.6)
-    -- prior to ghc-7.4 generics lived in ghc-prim
-    build-depends: ghc-prim
   default-language: Haskell2010
 
 
@@ -101,9 +94,6 @@ test-suite read-write-file
 
   -- build dependencies from using binary source rather than depending on the library
   ghc-options: -Wall
-  if impl(ghc <= 7.6)
-    -- prior to ghc-7.4 generics lived in ghc-prim
-    build-depends: ghc-prim
   default-language: Haskell2010
 
 
@@ -121,9 +111,6 @@ benchmark bench
   c-sources: benchmarks/CBenchmark.c
   include-dirs: benchmarks
   ghc-options: -O2
-  if impl(ghc <= 7.6)
-    -- prior to ghc-7.4 generics lived in ghc-prim
-    build-depends: ghc-prim
   default-language: Haskell2010
 
 
@@ -141,9 +128,6 @@ benchmark get
     deepseq
   -- build dependencies from using binary source rather than depending on the library
   ghc-options: -O2 -Wall
-  if impl(ghc <= 7.6)
-    -- prior to ghc-7.4 generics lived in ghc-prim
-    build-depends: ghc-prim
   default-language: Haskell2010
 
 
@@ -159,9 +143,6 @@ benchmark put
     deepseq
   -- build dependencies from using binary source rather than depending on the library
   ghc-options: -O2 -Wall
-  if impl(ghc <= 7.6)
-    -- prior to ghc-7.4 generics lived in ghc-prim
-    build-depends: ghc-prim
   default-language: Haskell2010
 
 benchmark generics-bench
@@ -187,9 +168,6 @@ benchmark generics-bench
   -- build dependencies from using binary source rather than depending on the library
   build-depends: containers
   ghc-options: -O2 -Wall
-  if impl(ghc <= 7.6)
-    -- prior to ghc-7.4 generics lived in ghc-prim
-    build-depends: ghc-prim
   default-language: Haskell2010
 
 benchmark builder
@@ -204,7 +182,4 @@ benchmark builder
     deepseq
   -- build dependencies from using binary source rather than depending on the library
   ghc-options: -O2
-  if impl(ghc <= 7.6)
-    -- prior to ghc-7.4 generics lived in ghc-prim
-    build-depends: ghc-prim
   default-language: Haskell2010

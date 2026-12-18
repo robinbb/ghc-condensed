@@ -35,9 +35,6 @@ import Prelude (Num((+), (-)))
 
 import Data.Functor.Identity
 import Data.List (sortOn)
-#if !MIN_VERSION_base(4,20,0)
-import Data.List (foldl')
-#endif
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.IO qualified as T

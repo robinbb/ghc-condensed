@@ -570,7 +570,6 @@ instance GShow m => GShow (WrappedMonoid m) where
 instance GShow a => GShow (ZipList a) where
   gshowsPrec = gshowsPrecdefault
 
-#if MIN_VERSION_base(4,10,0)
 instance GShow CBool where
   gshowsPrec = showsPrec
 
@@ -613,4 +612,3 @@ instance GShow CKey where
 instance GShow CTimer where
   gshowsPrec = showsPrec
 # endif
-#endif

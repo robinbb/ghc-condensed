@@ -148,9 +148,7 @@ import System.PosixCompat.Internal.Time (
       getClockTime, clockTimeToEpochTime
     )
 
-#ifdef __GLASGOW_HASKELL__
 import GHC.IO.Handle.FD (fdToHandle)
-#endif
 
 
 unsupported :: String -> IO a
@@ -511,13 +509,9 @@ setFileSize file off =
             (\h -> hSetFileSize h (fromIntegral off))
 
 setFdSize :: Fd -> FileOffset -> IO ()
-#ifdef __GLASGOW_HASKELL__
 setFdSize (Fd fd) off =
     do h <- fdToHandle (fromIntegral fd)
        hSetFileSize h (fromIntegral off)
-#else
-setFdSize fd off = unsupported "setFdSize"
-#endif
 
 -- -----------------------------------------------------------------------------
 -- pathconf()/fpathconf() support

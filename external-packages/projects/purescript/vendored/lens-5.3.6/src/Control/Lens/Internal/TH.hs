@@ -1,11 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 #ifdef TRUSTWORTHY
-# if MIN_VERSION_template_haskell(2,12,0)
 {-# LANGUAGE Safe #-}
-# else
-{-# LANGUAGE Trustworthy #-}
-# endif
 #endif
 
 #include "lens-common.h"
@@ -22,10 +18,8 @@
 ----------------------------------------------------------------------------
 module Control.Lens.Internal.TH
   ( module Control.Lens.Internal.TH
-#if MIN_VERSION_template_haskell(2,21,0) || MIN_VERSION_th_abstraction(0,6,0)
   , D.TyVarBndrVis
   , D.bndrReq
-#endif
   ) where
 
 import Prelude (fromInteger)
@@ -105,9 +99,7 @@ unfoldType = go []
     go acc (AppT ty1 ty2)   = go (ty2:acc) ty1
     go acc (SigT ty _)      = go acc ty
     go acc (ParensT ty)     = go acc ty
-#if MIN_VERSION_template_haskell(2,15,0)
     go acc (AppKindT ty _)  = go acc ty
-#endif
     go acc ty               = (ty, acc)
 
 -- Construct a 'Type' using the datatype's type constructor and type
@@ -173,16 +165,8 @@ isDataFamily D.Datatype        = False
 isDataFamily D.Newtype         = False
 isDataFamily D.DataInstance    = True
 isDataFamily D.NewtypeInstance = True
-#if MIN_VERSION_th_abstraction(0,5,0)
 isDataFamily D.TypeData        = False
-#endif
 
-#if !(MIN_VERSION_template_haskell(2,21,0)) && !(MIN_VERSION_th_abstraction(0,6,0))
-type TyVarBndrVis = D.TyVarBndr_ ()
-
-bndrReq :: ()
-bndrReq = ()
-#endif
 
 ------------------------------------------------------------------------
 -- TH-quoted names

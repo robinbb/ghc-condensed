@@ -106,9 +106,7 @@ module System.Time
 
      ) where
 
-#ifdef __GLASGOW_HASKELL__
 #include "HsTime.h"
-#endif
 
 import Prelude
 
@@ -117,11 +115,7 @@ import System.Locale
 import Foreign
 import System.IO.Unsafe (unsafePerformIO)
 
-#ifdef __HUGS__
-import Hugs.Time ( getClockTimePrim, toCalTimePrim, toClockTimePrim )
-#else
 import Foreign.C
-#endif
 
 -- One way to partition and give name to chunks of a year and a week:
 
@@ -229,12 +223,7 @@ realToInteger ct = round (realToFrac ct :: Double)
   -- so we must convert to Double before we can round it
 
 getClockTime :: IO ClockTime
-#ifdef __HUGS__
-getClockTime = do
-  (sec,usec) <- getClockTimePrim
-  return (TOD (fromIntegral sec) ((fromIntegral usec) * 1000000))
-
-#elif HAVE_GETTIMEOFDAY
+#if HAVE_GETTIMEOFDAY
 
 # if defined(mingw32_HOST_OS)
 type Timeval_tv_sec = CLong
@@ -356,7 +345,6 @@ normalizeTimeDiff td =
         , tdSec   = fromInteger diffSecs
         }
 
-#ifndef __HUGS__
 -- -----------------------------------------------------------------------------
 -- How do we deal with timezones on this architecture?
 
@@ -416,7 +404,6 @@ gmtoff x = do
   return (- (if dst then tz - 3600 else tz))
 # endif /* ! HAVE_DECL_ALTZONE */
 #endif  /* ! HAVE_TM_ZONE */
-#endif /* ! __HUGS__ */
 
 -- -----------------------------------------------------------------------------
 -- | converts an internal clock time to a local time, modified by the
@@ -425,9 +412,7 @@ gmtoff x = do
 -- 'toCalendarTime' is in the 'IO' monad.
 
 toCalendarTime :: ClockTime -> IO CalendarTime
-#ifdef __HUGS__
-toCalendarTime =  toCalTime False
-#elif HAVE_LOCALTIME_R
+#if HAVE_LOCALTIME_R
 toCalendarTime =  clockToCalendarTime_reentrant (_throwAwayReturnPointer localtime_r) False
 #else
 toCalendarTime =  clockToCalendarTime_static localtime False
@@ -437,38 +422,12 @@ toCalendarTime =  clockToCalendarTime_static localtime False
 -- UTC format.
 
 toUTCTime :: ClockTime -> CalendarTime
-#ifdef __HUGS__
-toUTCTime      =  unsafePerformIO . toCalTime True
-#elif HAVE_GMTIME_R
+#if HAVE_GMTIME_R
 toUTCTime      =  unsafePerformIO . clockToCalendarTime_reentrant (_throwAwayReturnPointer gmtime_r) True
 #else
 toUTCTime      =  unsafePerformIO . clockToCalendarTime_static gmtime True
 #endif
 
-#ifdef __HUGS__
-toCalTime :: Bool -> ClockTime -> IO CalendarTime
-toCalTime toUTC (TOD s psecs)
-  | (s > fromIntegral (maxBound :: Int)) ||
-    (s < fromIntegral (minBound :: Int))
-  = error ((if toUTC then "toUTCTime: " else "toCalendarTime: ") ++
-           "clock secs out of range")
-  | otherwise = do
-    (sec,min,hour,mday,mon,year,wday,yday,isdst,zone,off) <-
-                toCalTimePrim (if toUTC then 1 else 0) (fromIntegral s)
-    return (CalendarTime{ ctYear=1900+year
-                        , ctMonth=toEnum mon
-                        , ctDay=mday
-                        , ctHour=hour
-                        , ctMin=min
-                        , ctSec=sec
-                        , ctPicosec=psecs
-                        , ctWDay=toEnum wday
-                        , ctYDay=yday
-                        , ctTZName=(if toUTC then "UTC" else zone)
-                        , ctTZ=(if toUTC then 0 else off)
-                        , ctIsDST=not toUTC && (isdst/=0)
-                        })
-#else /* ! __HUGS__ */
 _throwAwayReturnPointer :: (Ptr CTime -> Ptr CTm -> IO (Ptr CTm))
                         -> (Ptr CTime -> Ptr CTm -> IO (       ))
 _throwAwayReturnPointer fun x y = fun x y >> return ()
@@ -524,20 +483,12 @@ clockToCalendarTime_aux is_utc p_tm psec = do
                 (if is_utc then "UTC" else tzname')
                 (if is_utc then 0     else fromIntegral tz)
                 (if is_utc then False else isdst /= 0))
-#endif /* ! __HUGS__ */
 
 -- | converts a 'CalendarTime' into the corresponding internal
 -- 'ClockTime', ignoring the contents of the  'ctWDay', 'ctYDay',
 -- 'ctTZName' and 'ctIsDST' fields.
 
 toClockTime :: CalendarTime -> ClockTime
-#ifdef __HUGS__
-toClockTime (CalendarTime yr mon mday hour min sec psec
-                          _wday _yday _tzname tz _isdst) =
-  unsafePerformIO $ do
-    s <- toClockTimePrim (yr-1900) (fromEnum mon) mday hour min sec tz
-    return (TOD (fromIntegral s) psec)
-#else /* ! __HUGS__ */
 toClockTime (CalendarTime year mon mday hour minute sec psec
                           _wday _yday _tzname tz _isdst) =
 
@@ -579,7 +530,6 @@ toClockTime (CalendarTime year mon mday hour minute sec psec
         gmtoffset <- gmtoff p_tm
         let res = realToInteger t - fromIntegral tz + fromIntegral gmtoffset
         return (TOD res psec)
-#endif /* ! __HUGS__ */
 
 -- -----------------------------------------------------------------------------
 -- Converting time values to strings.
@@ -733,7 +683,6 @@ formatTimeDiff l fmt (TimeDiff year month day hour minute sec _)
 
    addS v s = if abs v == 1 then fst s else snd s
 
-#ifndef __HUGS__
 -- -----------------------------------------------------------------------------
 -- Foreign time interface (POSIX)
 
@@ -771,4 +720,3 @@ foreign import capi unsafe "time.h ftime" ftime :: Ptr CTimeB -> IO ()
 #else
 foreign import capi unsafe "time.h time" time :: Ptr CTime -> IO CTime
 #endif
-#endif /* ! __HUGS__ */

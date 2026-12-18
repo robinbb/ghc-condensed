@@ -24,9 +24,6 @@ import System.IO (IO)
 
 import Data.ByteString.Lazy (toChunks)
 import Data.IORef (atomicModifyIORef', newIORef)
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid (mconcat, mempty)
-#endif
 import Network.HTTP.Types (hContentType, parseQuery)
 import Network.Wai
 

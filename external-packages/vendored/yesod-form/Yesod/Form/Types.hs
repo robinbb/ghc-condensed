@@ -177,7 +177,6 @@ instance Monad m => Applicative (AForm m) where
         (x, y, ints'', z) <- g mr env ints'
         return (a <*> x, b . y, ints'', c `mappend` z)
 
-#if MIN_VERSION_transformers(0,6,0)
 instance Monad m => Monad (AForm m) where
     (AForm f) >>= k = AForm $ \mr env ints -> do
         (a, b, ints', c) <- f mr env ints
@@ -187,7 +186,6 @@ instance Monad m => Monad (AForm m) where
             return (x, b . y, ints'', c `mappend` z)
           FormFailure err -> pure (FormFailure err, b, ints', c)
           FormMissing -> pure (FormMissing, b, ints', c)
-#endif
 instance (Monad m, Monoid a) => Monoid (AForm m a) where
     mempty = pure mempty
     mappend = (<>)

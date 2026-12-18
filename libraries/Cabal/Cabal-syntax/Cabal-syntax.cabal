@@ -50,8 +50,7 @@ library
     -fno-ignore-asserts
     -Wno-unticked-promoted-constructors
 
-  if impl(ghc >= 8.0)
-    ghc-options: -Wcompat -Wnoncanonical-monad-instances
+  ghc-options: -Wcompat -Wnoncanonical-monad-instances
 
   build-tool-depends: alex:alex
 

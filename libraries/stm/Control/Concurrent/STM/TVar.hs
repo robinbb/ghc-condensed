@@ -1,8 +1,6 @@
 {-# LANGUAGE BangPatterns, CPP, MagicHash, UnboxedTuples #-}
 
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -30,20 +28,14 @@ module Control.Concurrent.STM.TVar (
         modifyTVar',
         stateTVar,
         swapTVar,
-#ifdef __GLASGOW_HASKELL__
         registerDelay,
-#endif
         mkWeakTVar
   ) where
 
-#ifdef __GLASGOW_HASKELL__
 
 import GHC.Base
 import GHC.Conc
 import GHC.Weak
-#else
-import Control.Sequential.STM
-#endif
 
 -- Like 'modifyIORef' but for 'TVar'.
 -- | Mutate the contents of a 'TVar'. /N.B./, this version is

@@ -28,9 +28,6 @@ import Prelude (Float, Integral(div), Num((*), (-)), RealFrac(round))
 
 import Lens.Micro ((^.))
 import Data.Maybe (fromMaybe)
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Monoid
-#endif
 import Graphics.Vty (safeWcswidth)
 
 import Brick.Types

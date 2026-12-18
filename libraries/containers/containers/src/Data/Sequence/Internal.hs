@@ -1,14 +1,12 @@
 {-# LANGUAGE CPP #-}
 #include "containers.h"
 {-# LANGUAGE BangPatterns #-}
-#if __GLASGOW_HASKELL__
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
-#endif
 #ifdef DEFINE_PATTERN_SYNONYMS
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
@@ -180,9 +178,7 @@ module Data.Sequence.Internal (
 
 import Utils.Containers.Internal.Prelude hiding (
     Functor(..),
-#if MIN_VERSION_base(4,11,0)
     (<>),
-#endif
     (<$>), Monoid,
     null, length, lookup, take, drop, splitAt,
     scanl, scanl1, scanr, scanr1, replicate, zip, zipWith, zip3, zipWith3,
@@ -203,30 +199,18 @@ import Data.Functor.Classes
 import Data.Traversable
 
 -- GHC specific stuff
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
 import Text.Read (Lexeme(Ident), lexP, parens, prec,
     readPrec, readListPrec, readListPrecDefault)
-#endif
-#ifdef __GLASGOW_HASKELL__
 import GHC.Exts (build)
 import Data.Data
 import Data.String (IsString(..))
-#  if __GLASGOW_HASKELL__ >= 914
 import qualified Language.Haskell.TH.Lift as TH
-#  else
-import qualified Language.Haskell.TH.Syntax as TH
--- See Note [ Template Haskell Dependencies ]
-import Language.Haskell.TH ()
-#  endif
 import GHC.Generics (Generic, Generic1)
 
 -- Array stuff, with GHC.Arr on GHC
 import qualified GHC.Arr
 import Data.Coerce
 import qualified GHC.Exts
-#else
-import qualified Data.List
-#endif
 
 import Data.Array (Ix, Array)
 import qualified Data.Array
@@ -329,15 +313,10 @@ instance Sized (ForceBox a) where
 -- | General-purpose finite sequences.
 newtype Seq a = Seq (FingerTree (Elem a))
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.6.6
 instance TH.Lift a => TH.Lift (Seq a) where
 -- template-haskell >= 2.16
-#  if __GLASGOW_HASKELL__ >= 810
   liftTyped t = [|| coerceFT z ||]
-#  else
-  lift t = [| coerceFT z |]
-#  endif
     where
       -- We rebalance the sequence to use only 3-nodes before lifting its
       -- underlying finger tree. This should minimize the size and depth of the
@@ -363,26 +342,20 @@ instance TH.Lift a => TH.Lift (Seq a) where
 coerceFT :: FingerTree a -> Seq a
 coerceFT = coerce
 
-#endif
 
 instance Functor Seq where
     fmap = fmapSeq
-#ifdef __GLASGOW_HASKELL__
     x <$ s = replicate (length s) x
-#endif
 
 fmapSeq :: (a -> b) -> Seq a -> Seq b
 fmapSeq f (Seq xs) = Seq (fmap (fmap f) xs)
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] fmapSeq #-}
 {-# RULES
 "fmapSeq/fmapSeq" forall f g xs . fmapSeq f (fmapSeq g xs) = fmapSeq (f . g) xs
 "fmapSeq/coerce" fmapSeq coerce = coerce
  #-}
-#endif
 
 instance Foldable Seq where
-#ifdef __GLASGOW_HASKELL__
     foldMap :: forall m a. Monoid m => (a -> m) -> Seq a -> m
     foldMap = coerce (foldMap :: (Elem a -> m) -> FingerTree (Elem a) -> m)
 
@@ -403,23 +376,6 @@ instance Foldable Seq where
 
     foldl1 :: forall a. (a -> a -> a) -> Seq a -> a
     foldl1 = coerce (foldl1 :: (Elem a -> Elem a -> Elem a) -> FingerTree (Elem a) -> Elem a)
-#else
-    foldMap f (Seq xs) = foldMap (f . getElem) xs
-
-    foldr f z (Seq xs) = foldr (f . getElem) z xs
-
-    foldl f z (Seq xs) = foldl (\z' x -> f z' (getElem x)) z xs
-
-    foldr' f z (Seq xs) = foldr' (f . getElem) z xs
-
-    foldl' f z (Seq xs) = foldl' (\z' x -> f z' (getElem x)) z xs
-
-    foldr1 f (Seq xs) = getElem (foldr1 f' xs)
-      where f' (Elem x) (Elem y) = Elem (f x y)
-
-    foldl1 f (Seq xs) = getElem (foldl1 f' xs)
-      where f' (Elem x) (Elem y) = Elem (f x y)
-#endif
 
     length = length
     {-# INLINE length #-}
@@ -611,11 +567,7 @@ liftA2Seq f xs ys@(Seq ysFT) = case viewl xs of
              (fmap (fmap (f lastx)) (nodeToDigit sf))
   where
     lift_elem :: (a -> b -> c) -> a -> Elem b -> Elem c
-#ifdef __GLASGOW_HASKELL__
     lift_elem = coerce
-#else
-    lift_elem f x (Elem y) = Elem (f x y)
-#endif
 {-# NOINLINE [1] liftA2Seq #-}
 
 
@@ -978,19 +930,12 @@ liftCmpLists cmp = go
 {-# INLINE liftCmpLists #-}
 
 instance Read a => Read (Seq a) where
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
     readPrec = parens $ prec 10 $ do
         Ident "fromList" <- lexP
         xs <- readPrec
         return (fromList xs)
 
     readListPrec = readListPrecDefault
-#else
-    readsPrec p = readParen (p > 10) $ \ r -> do
-        ("fromList",s) <- lex r
-        (xs,t) <- reads s
-        return (fromList xs,t)
-#endif
 
 -- | @since 0.5.9
 instance Read1 Seq where
@@ -1002,9 +947,6 @@ instance Read1 Seq where
 -- | @mempty@ = 'empty'
 instance Monoid (Seq a) where
     mempty = empty
-#if !MIN_VERSION_base(4,11,0)
-    mappend = (Semigroup.<>)
-#endif
 
 -- | @(<>)@ = '(><)'
 --
@@ -1013,7 +955,6 @@ instance Semigroup.Semigroup (Seq a) where
     (<>)    = (><)
     stimes = cycleNTimes . fromIntegral
 
-#if __GLASGOW_HASKELL__
 instance Data a => Data (Seq a) where
     gfoldl f z s    = case viewl s of
         EmptyL  -> z empty
@@ -1038,7 +979,6 @@ consConstr  = mkConstr seqDataType "<|" [] Infix
 
 seqDataType :: DataType
 seqDataType = mkDataType "Data.Sequence.Seq" [emptyConstr, consConstr]
-#endif
 
 -- Finger trees
 
@@ -1050,7 +990,6 @@ data FingerTree a
     deriving Show
 #endif
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.6.1
 deriving instance Generic1 FingerTree
 
@@ -1059,7 +998,6 @@ deriving instance Generic (FingerTree a)
 
 -- | @since 0.6.6
 deriving instance TH.Lift a => TH.Lift (FingerTree a)
-#endif
 
 instance Sized a => Sized (FingerTree a) where
     {-# SPECIALIZE instance Sized (FingerTree (Elem a)) #-}
@@ -1248,7 +1186,6 @@ data Digit a
     deriving Show
 #endif
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.6.1
 deriving instance Generic1 Digit
 
@@ -1257,7 +1194,6 @@ deriving instance Generic (Digit a)
 
 -- | @since 0.6.6
 deriving instance TH.Lift a => TH.Lift (Digit a)
-#endif
 
 foldDigit :: (b -> b -> b) -> (a -> b) -> Digit a -> b
 foldDigit _     f (One a) = f a
@@ -1359,7 +1295,6 @@ data Node a
     deriving Show
 #endif
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.6.1
 deriving instance Generic1 Node
 
@@ -1368,7 +1303,6 @@ deriving instance Generic (Node a)
 
 -- | @since 0.6.6
 deriving instance TH.Lift a => TH.Lift (Node a)
-#endif
 
 foldNode :: (b -> b -> b) -> (a -> b) -> Node a -> b
 foldNode (<+>) f (Node2 _ a b) = f a <+> f b
@@ -1436,36 +1370,24 @@ newtype Elem a  =  Elem { getElem :: a }
     deriving Show
 #endif
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.6.1
 deriving instance Generic1 Elem
 
 -- | @since 0.6.1
 deriving instance Generic (Elem a)
-#endif
 
 instance Sized (Elem a) where
     size _ = 1
 
 instance Functor Elem where
-#ifdef __GLASGOW_HASKELL__
 -- This cuts the time for <*> by around a fifth.
     fmap = coerce
-#else
-    fmap f (Elem x) = Elem (f x)
-#endif
 
 instance Foldable Elem where
     foldr f z (Elem x) = f x z
-#ifdef __GLASGOW_HASKELL__
     foldMap = coerce
     foldl = coerce
     foldl' = coerce
-#else
-    foldMap f (Elem x) = f x
-    foldl f z (Elem x) = f z x
-    foldl' f z (Elem x) = f z x
-#endif
 
 instance Traversable Elem where
     traverse f (Elem x) = Elem <$> f x
@@ -2246,7 +2168,6 @@ data ViewL a
     | a :< Seq a    -- ^ leftmost element and the rest of the sequence
     deriving (Eq, Ord, Show, Read)
 
-#ifdef __GLASGOW_HASKELL__
 deriving instance Data a => Data (ViewL a)
 
 -- | @since 0.5.8
@@ -2257,7 +2178,6 @@ deriving instance Generic (ViewL a)
 
 -- | @since 0.6.6
 deriving instance TH.Lift a => TH.Lift (ViewL a)
-#endif
 
 instance Functor ViewL where
     {-# INLINE fmap #-}
@@ -2313,7 +2233,6 @@ data ViewR a
             -- and the rightmost element
     deriving (Eq, Ord, Show, Read)
 
-#ifdef __GLASGOW_HASKELL__
 deriving instance Data a => Data (ViewR a)
 
 -- | @since 0.5.8
@@ -2324,7 +2243,6 @@ deriving instance Generic (ViewR a)
 
 -- | @since 0.6.6
 deriving instance TH.Lift a => TH.Lift (ViewR a)
-#endif
 
 instance Functor ViewR where
     {-# INLINE fmap #-}
@@ -2635,22 +2553,11 @@ adjust f i (Seq xs)
 --
 -- @since 0.5.8
 adjust'          :: forall a . (a -> a) -> Int -> Seq a -> Seq a
-#ifdef __GLASGOW_HASKELL__
 adjust' f i xs
   -- See note on unsigned arithmetic in splitAt
   | fromIntegral i < (fromIntegral (length xs) :: Word) =
       coerce $ adjustTree (\ !_k (ForceBox a) -> ForceBox (f a)) i (coerce xs)
   | otherwise   = xs
-#else
--- This is inefficient, but fixing it would take a lot of fuss and bother
--- for little immediate gain. We can deal with that when we have another
--- Haskell implementation to worry about.
-adjust' f i xs =
-  case xs !? i of
-    Nothing -> xs
-    Just x -> let !x' = f x
-              in update i x' xs
-#endif
 
 {-# SPECIALIZE adjustTree :: (Int -> ForceBox a -> ForceBox a) -> Int -> FingerTree (ForceBox a) -> FingerTree (ForceBox a) #-}
 {-# SPECIALIZE adjustTree :: (Int -> Elem a -> Elem a) -> Int -> FingerTree (Elem a) -> FingerTree (Elem a) #-}
@@ -3195,7 +3102,6 @@ mapWithIndex f' (Seq xs') = Seq $ mapWithIndexTree (\s (Elem a) -> Elem (f' s a)
       !sPsa = s + size a
       !sPsab = sPsa + size b
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] mapWithIndex #-}
 {-# RULES
 "mapWithIndex/mapWithIndex" forall f g xs . mapWithIndex f (mapWithIndex g xs) =
@@ -3205,7 +3111,6 @@ mapWithIndex f' (Seq xs') = Seq $ mapWithIndexTree (\s (Elem a) -> Elem (f' s a)
 "fmapSeq/mapWithIndex" forall f g xs . fmapSeq f (mapWithIndex g xs) =
   mapWithIndex (\k a -> f (g k a)) xs
  #-}
-#endif
 
 {-# INLINE foldWithIndexDigit #-}
 foldWithIndexDigit :: Sized a => (b -> b -> b) -> (Int -> a -> b) -> Int -> Digit a -> b
@@ -3243,11 +3148,7 @@ foldMapWithIndex :: Monoid m => (Int -> a -> m) -> Seq a -> m
 foldMapWithIndex f' (Seq xs') = foldMapWithIndexTreeE (lift_elem f') 0 xs'
  where
   lift_elem :: (Int -> a -> m) -> (Int -> Elem a -> m)
-#ifdef __GLASGOW_HASKELL__
   lift_elem g = coerce g
-#else
-  lift_elem g = \s (Elem a) -> g s a
-#endif
   {-# INLINE lift_elem #-}
 -- We have to specialize these functions by hand, unfortunately, because
 -- GHC does not specialize until *all* instances are determined.
@@ -3366,7 +3267,6 @@ traverseWithIndex f' (Seq xs') = Seq <$> traverseWithIndexTreeE (\s (Elem a) -> 
       !sPsab = sPsa + size b
 
 
-#ifdef __GLASGOW_HASKELL__
 {-# INLINABLE [1] traverseWithIndex #-}
 
 {-# RULES
@@ -3375,7 +3275,6 @@ traverseWithIndex f' (Seq xs') = Seq <$> traverseWithIndexTreeE (\s (Elem a) -> 
 "travWithIndex/fmapSeq" forall f g xs . traverseWithIndex f (fmapSeq g xs) =
   traverseWithIndex (\k a -> f k (g a)) xs
  #-}
-#endif
 {-
 It might be nice to be able to rewrite
 
@@ -3438,11 +3337,7 @@ fromFunction len f | len < 0 = error "Data.Sequence.fromFunction called with neg
         {-# INLINE mb #-}
 
     lift_elem :: (Int -> a) -> (Int -> Elem a)
-#ifdef __GLASGOW_HASKELL__
     lift_elem g = coerce g
-#else
-    lift_elem g = Elem . g
-#endif
     {-# INLINE lift_elem #-}
 
 -- | \( O(n) \). Create a sequence consisting of the elements of an 'Array'.
@@ -3452,15 +3347,11 @@ fromFunction len f | len < 0 = error "Data.Sequence.fromFunction called with neg
 --
 -- @since 0.5.6.2
 fromArray :: Ix i => Array i a -> Seq a
-#ifdef __GLASGOW_HASKELL__
 fromArray a = fromFunction (GHC.Arr.numElements a) (GHC.Arr.unsafeAt a)
  where
   -- The following definition uses an (Ix i) constraint, which is needed for
   -- the other fromArray definition.
   _ = Data.Array.rangeSize (Data.Array.bounds a)
-#else
-fromArray a = fromList2 (Data.Array.rangeSize (Data.Array.bounds a)) (Data.Array.elems a)
-#endif
 
 -- Splitting
 
@@ -4273,25 +4164,15 @@ findIndexR p = listToMaybe' . findIndicesR p
 -- | @'findIndicesL' p@ finds all indices of elements that satisfy @p@,
 -- in ascending order.
 findIndicesL :: (a -> Bool) -> Seq a -> [Int]
-#if __GLASGOW_HASKELL__
 findIndicesL p xs = build (\ c n -> let g i x z = if p x then c i z else z in
                 foldrWithIndex g n xs)
-#else
-findIndicesL p xs = foldrWithIndex g [] xs
-  where g i x is = if p x then i:is else is
-#endif
 
 {-# INLINE findIndicesR #-}
 -- | @'findIndicesR' p@ finds all indices of elements that satisfy @p@,
 -- in descending order.
 findIndicesR :: (a -> Bool) -> Seq a -> [Int]
-#if __GLASGOW_HASKELL__
 findIndicesR p xs = build (\ c n ->
     let g z i x = if p x then c i z else z in foldlWithIndex g n xs)
-#else
-findIndicesR p xs = foldlWithIndex g [] xs
-  where g is i x = if p x then i:is else is
-#endif
 
 ------------------------------------------------------------------------
 -- Lists
@@ -4356,11 +4237,7 @@ fromList        :: [a] -> Seq a
 -- it gets a bit hard to read.
 fromList = Seq . mkTree . map_elem
   where
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
     mkTree :: forall a' . [Elem a'] -> FingerTree (Elem a')
-#else
-    mkTree :: [Elem a] -> FingerTree (Elem a)
-#endif
     mkTree [] = EmptyT
     mkTree [x1] = Single x1
     mkTree [x1, x2] = Deep 2 (One x1) EmptyT (One x2)
@@ -4404,9 +4281,7 @@ fromList = Seq . mkTree . map_elem
       where
         d2 = Three x1 x2 x3
         d1 = Three (Node3 3 x4 x5 x6) (Node3 3 x7 x8 x9) (Node3 3 y0 y1 y2)
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
         cont :: (Digit (Node (Elem a')), Digit (Elem a')) -> FingerTree (Node (Node (Elem a'))) -> FingerTree (Elem a')
-#endif
         cont (!r1, !r2) !sub =
           let !sub1 = Deep (9 + size r1 + size sub) d1 sub r1
           in Deep (3 + size r2 + size sub1) d2 sub1 r2
@@ -4431,9 +4306,7 @@ fromList = Seq . mkTree . map_elem
             !n10 = Node3 (3*s) n1 n2 n3
 
     mkTreeC ::
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
                forall a b c .
-#endif
                (b -> FingerTree (Node a) -> c)
             -> Int
             -> ListFinal (Node a) b
@@ -4473,9 +4346,7 @@ fromList = Seq . mkTree . map_elem
     mkTreeC cont s (LCons x1 (LCons x2 (LCons x3 (LCons x4 (LCons x5 (LCons x6 (LCons x7 (LCons x8 (LCons x9 (LCons y0 (LCons y1 (LCons y2 (LCons y3 (LCons y4 (LCons y5 (LCons y6 xs)))))))))))))))) =
       mkTreeC cont2 (9*s) (getNodesC (3*s) (Node3 (3*s) y3 y4 y5) y6 xs)
       where
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
         cont2 :: (b, Digit (Node (Node a)), Digit (Node a)) -> FingerTree (Node (Node (Node a))) -> c
-#endif
         cont2 (b, r1, r2) !sub =
           let d2 = Three x1 x2 x3
               d1 = Three (Node3 (3*s) x4 x5 x6) (Node3 (3*s) x7 x8 x9) (Node3 (3*s) y0 y1 y2)
@@ -4518,29 +4389,21 @@ fromList = Seq . mkTree . map_elem
             !n10 = Node3 (3*s) n1 n2 n3
 
     map_elem :: [a] -> [Elem a]
-#ifdef __GLASGOW_HASKELL__
     map_elem xs = coerce xs
-#else
-    map_elem xs = Data.List.map Elem xs
-#endif
     {-# INLINE map_elem #-}
 
 -- essentially: Free ((,) a) b.
 data ListFinal a cont = LFinal !cont | LCons !a (ListFinal a cont)
 
-#ifdef __GLASGOW_HASKELL__
 instance GHC.Exts.IsList (Seq a) where
     type Item (Seq a) = a
     fromList = fromList
     fromListN = fromList2
     toList = toList
-#endif
 
-#ifdef __GLASGOW_HASKELL__
 -- | @since 0.5.7
 instance a ~ Char => IsString (Seq a) where
     fromString = fromList
-#endif
 
 ------------------------------------------------------------------------
 -- Reverse
@@ -4550,7 +4413,6 @@ instance a ~ Char => IsString (Seq a) where
 reverse :: Seq a -> Seq a
 reverse (Seq xs) = Seq (fmapReverseTree id xs)
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] reverse #-}
 
 -- | \( O(n) \). Reverse a sequence while mapping over it. This is not
@@ -4559,11 +4421,7 @@ fmapReverse :: (a -> b) -> Seq a -> Seq b
 fmapReverse f (Seq xs) = Seq (fmapReverseTree (lift_elem f) xs)
   where
     lift_elem :: (a -> b) -> (Elem a -> Elem b)
-#ifdef __GLASGOW_HASKELL__
     lift_elem = coerce
-#else
-    lift_elem g (Elem a) = Elem (g a)
-#endif
 
 -- If we're mapping over a sequence, we can reverse it at the same time
 -- at no extra charge.
@@ -4571,7 +4429,6 @@ fmapReverse f (Seq xs) = Seq (fmapReverseTree (lift_elem f) xs)
 "fmapSeq/reverse" forall f xs . fmapSeq f (reverse xs) = fmapReverse f xs
 "reverse/fmapSeq" forall f xs . reverse (fmapSeq f xs) = fmapReverse f xs
  #-}
-#endif
 
 fmapReverseTree :: (a -> b) -> FingerTree a -> FingerTree b
 fmapReverseTree _ EmptyT = EmptyT
@@ -4665,7 +4522,6 @@ reverseNode f (Node3 s a b c) = Node3 s (f c) (f b) (f a)
 --
 -- > mapWithIndex :: (Int -> a -> b) -> Seq a -> Seq b
 -- > mapWithIndex f = splitMap (\n i -> (i, n+i)) f 0
-#ifdef __GLASGOW_HASKELL__
 -- We use scoped type variables to improve performance and make
 -- performance less sensitive to minor changes.
 
@@ -4720,59 +4576,6 @@ splitMap splt f0 s0 (Seq xs0) = Seq $ splitMapTreeE (\s' (Elem a) -> Elem (f0 s'
         (first, r) = splt (size a) s
         (second, third) = splt (size b) r
 
-#else
--- Implementation without scoped type variables--somewhat slower,
--- and much more sensitive to minor changes in various places.
-
-{-# INLINE splitMap #-}
-splitMap :: (Int -> s -> (s,s)) -> (s -> a -> b) -> s -> Seq a -> Seq b
-splitMap splt' f0 s0 (Seq xs0) = Seq $ splitMapTreeE splt' (\s' (Elem a) -> Elem (f0 s' a)) s0 xs0
-
-{-# INLINE splitMapTreeE #-}
-splitMapTreeE :: (Int -> s -> (s,s)) -> (s -> Elem y -> b) -> s -> FingerTree (Elem y) -> FingerTree b
-splitMapTreeE _    _ _ EmptyT = EmptyT
-splitMapTreeE _    f s (Single xs) = Single $ f s xs
-splitMapTreeE splt f s (Deep n pr m sf) = Deep n (splitMapDigit splt f prs pr) (splitMapTreeN splt (\eta1 eta2 -> splitMapNode splt f eta1 eta2) ms m) (splitMapDigit splt f sfs sf)
-      where
-        !spr = size pr
-        sm = n - spr - size sf
-        (prs, r) = splt spr s
-        (ms, sfs) = splt sm r
-
-splitMapTreeN :: (Int -> s -> (s,s)) -> (s -> Node a -> b) -> s -> FingerTree (Node a) -> FingerTree b
-splitMapTreeN _    _ _ EmptyT = EmptyT
-splitMapTreeN _    f s (Single xs) = Single $ f s xs
-splitMapTreeN splt f s (Deep n pr m sf) = Deep n (splitMapDigit splt f prs pr) (splitMapTreeN splt (\eta1 eta2 -> splitMapNode splt f eta1 eta2) ms m) (splitMapDigit splt f sfs sf)
-      where
-        (prs, r) = splt (size pr) s
-        (ms, sfs) = splt (size m) r
-
-{-# INLINE splitMapDigit #-}
-splitMapDigit :: Sized a => (Int -> s -> (s,s)) -> (s -> a -> b) -> s -> Digit a -> Digit b
-splitMapDigit _    f s (One a) = One (f s a)
-splitMapDigit splt f s (Two a b) = Two (f first a) (f second b)
-  where
-    (first, second) = splt (size a) s
-splitMapDigit splt f s (Three a b c) = Three (f first a) (f second b) (f third c)
-  where
-    (first, r) = splt (size a) s
-    (second, third) = splt (size b) r
-splitMapDigit splt f s (Four a b c d) = Four (f first a) (f second b) (f third c) (f fourth d)
-  where
-    (first, s') = splt (size a) s
-    (middle, fourth) = splt (size b + size c) s'
-    (second, third) = splt (size b) middle
-
-{-# INLINE splitMapNode #-}
-splitMapNode :: Sized a => (Int -> s -> (s,s)) -> (s -> a -> b) -> s -> Node a -> Node b
-splitMapNode splt f s (Node2 ns a b) = Node2 ns (f first a) (f second b)
-  where
-    (first, second) = splt (size a) s
-splitMapNode splt f s (Node3 ns a b c) = Node3 ns (f first a) (f second b) (f third c)
-  where
-    (first, r) = splt (size a) s
-    (second, third) = splt (size b) r
-#endif
 
 ------------------------------------------------------------------------
 -- Zipping
@@ -4865,7 +4668,6 @@ unzipWith f = unzipWith' (\x ->
 --
 -- so we pretty much have to be completely lazy in the elements.
 
-#ifdef __GLASGOW_HASKELL__
 {-# NOINLINE [1] unzipWith #-}
 
 -- We don't need a special rule for unzip:
@@ -4881,7 +4683,6 @@ unzipWith f = unzipWith' (\x ->
 "unzipWith/fmapSeq" forall f g xs. unzipWith f (fmapSeq g xs) =
                                      unzipWith (f . g) xs
  #-}
-#endif
 
 class UnzipWith f where
   unzipWith' :: (x -> (a, b)) -> f x -> (f a, f b)
@@ -4889,11 +4690,7 @@ class UnzipWith f where
 -- This instance is only used at the very top of the tree;
 -- the rest of the elements are handled by unzipWithNodeElem
 instance UnzipWith Elem where
-#ifdef __GLASGOW_HASKELL__
   unzipWith' = coerce
-#else
-  unzipWith' f (Elem a) = case f a of (x, y) -> (Elem x, Elem y)
-#endif
 
 -- We're very lazy here for the sake of efficiency. We want to be able to
 -- reach any element of either result in logarithmic time. If we pattern

@@ -28,9 +28,6 @@ import           Data.Vector.Unboxed           (Vector)
 import qualified Data.Vector.Unboxed           as V
 
 import           Data.Word                     (Word32, Word64)
-#if !MIN_VERSION_base(4,8,0)
-import           Data.Word                     (Word)
-#endif
 
 import           Data.HashTable.Internal.Utils
 

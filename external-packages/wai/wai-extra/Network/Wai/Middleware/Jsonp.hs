@@ -32,9 +32,6 @@ import Data.ByteString.Builder (char7)
 import Data.ByteString.Builder.Extra (byteStringCopy)
 import qualified Data.ByteString.Char8 as B8
 import Data.Maybe (fromMaybe)
-#if __GLASGOW_HASKELL__ < 710
-import Data.Monoid (mappend)
-#endif
 import Network.HTTP.Types (hAccept, hContentType)
 import Network.Wai
 import Network.Wai.Internal

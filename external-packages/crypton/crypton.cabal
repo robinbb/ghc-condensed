@@ -994,7 +994,7 @@ library
             Crypto.Random.Entropy.SysRandom
             Crypto.Random.Entropy.Unix
 
-    if (impl(ghc >=0) && flag(integer-gmp))
+    if (flag(integer-gmp))
         build-depends: integer-gmp <1.2
 
     if flag(support_deepseq)

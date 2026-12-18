@@ -86,15 +86,9 @@ data Summary = Summary {
 
 instance Monoid Summary where
   mempty = Summary 0 0
-#if MIN_VERSION_base(4,11,0)
 instance Semigroup Summary where
-#endif
   (Summary x1 x2)
-#if MIN_VERSION_base(4,11,0)
     <>
-#else
-    `mappend`
-#endif
     (Summary y1 y2) = Summary (x1 + y1) (x2 + y2)
 
 toSummary :: SpecResult -> Summary

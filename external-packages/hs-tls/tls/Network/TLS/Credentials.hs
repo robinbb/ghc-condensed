@@ -44,9 +44,6 @@ instance Semigroup Credentials where
 
 instance Monoid Credentials where
     mempty = Credentials []
-#if !(MIN_VERSION_base(4,11,0))
-    mappend (Credentials l1) (Credentials l2) = Credentials (l1 ++ l2)
-#endif
 
 -- | try to create a new credential object from a public certificate
 -- and the associated private key that are stored on the filesystem

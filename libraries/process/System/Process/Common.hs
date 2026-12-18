@@ -307,11 +307,7 @@ rawFdToHandle fd mode = do
                        False {-is_socket-}
                        False {-non-blocking-}
   fD' <- FD.setNonBlockingMode fD True -- see #3316
-#if __GLASGOW_HASKELL__ >= 704
   enc <- getLocaleEncoding
-#else
-  let enc = localeEncoding
-#endif
   mkHandleFromFD fD' fd_type filepath mode False {-is_socket-} (Just enc)
 
 #if defined(mingw32_HOST_OS) && !defined(__IO_MANAGER_WINIO__)

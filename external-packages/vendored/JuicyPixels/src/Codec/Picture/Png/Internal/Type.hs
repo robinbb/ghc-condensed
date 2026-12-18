@@ -52,9 +52,6 @@ import Text.Show (Show(show))
 import Prelude (Double, Fractional((/)), Integral(div, mod), Num((*)),
                 RealFrac(ceiling), fromIntegral)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( (<$>), (<*>), pure )
-#endif
 
 import Control.Monad( when, replicateM )
 import Data.Bits( xor, (.&.), unsafeShiftR )

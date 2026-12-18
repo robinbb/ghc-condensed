@@ -16,9 +16,7 @@ import Yesod.Routes.TH.Types
 
 conPCompat :: Name -> [Pat] -> Pat
 conPCompat n pats = ConP n
-#if MIN_VERSION_template_haskell(2,18,0)
                          []
-#endif
                          pats
 
 instanceD :: Cxt -> Type -> [Dec] -> Dec
@@ -27,9 +25,7 @@ instanceD = InstanceD Nothing
 mkTupE :: [Exp] -> Exp
 mkTupE =
     TupE
-#if MIN_VERSION_template_haskell(2,16,0)
         . fmap Just
-#endif
 
 -- | The expression form of a route's accumulated @ParentArgs@: @()@ when there
 -- are no dynamic pieces, the lone expression when there is one, and a tuple of

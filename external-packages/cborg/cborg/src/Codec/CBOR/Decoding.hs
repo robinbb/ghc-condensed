@@ -288,9 +288,6 @@ instance Monad (Decoder s) where
     {-# INLINE (>>) #-}
     (>>) = (*>)
 
-#if !MIN_VERSION_base(4,13,0)
-    fail = Fail.fail
-#endif
 
 -- | @since 0.2.0.0
 instance Fail.MonadFail (Decoder s) where
@@ -319,7 +316,6 @@ toWord8  :: Word# -> Word8
 toWord16 :: Word# -> Word16
 toWord32 :: Word# -> Word32
 toWord64 :: Word# -> Word64
-#if 1
 toInt8   n = I8#  (intToInt8# n)
 toInt16  n = I16# (intToInt16# n)
 toInt32  n = I32# (intToInt32# n)
@@ -327,26 +323,11 @@ toWord8  n = W8#  (wordToWord8# n)
 toWord16 n = W16# (wordToWord16# n)
 toWord32 n = W32# (wordToWord32# n)
 #if WORD_SIZE_IN_BITS == 64
-#if MIN_VERSION_base(4,17,0)
 toInt64  n = I64# (intToInt64# n)
 toWord64 n = W64# (wordToWord64# n)
 #else
-toInt64  n = I64# n
-toWord64 n = W64# n
-#endif
-#else
 toInt64  n = I64# (intToInt64# n)
 toWord64 n = W64# (wordToWord64# n)
-#endif
-#else
-toInt8   n = I8#  n
-toInt16  n = I16# n
-toInt32  n = I32# n
-toInt64  n = I64# n
-toWord8  n = W8#  n
-toWord16 n = W16# n
-toWord32 n = W32# n
-toWord64 n = W64# n
 #endif
 
 -- $canonical
@@ -753,11 +734,7 @@ decodeTag64 :: Decoder s Word64
 decodeTag64 =
 #if defined(ARCH_64bit)
   Decoder (\k -> return (ConsumeTag (\w# -> k (W64#
-#if MIN_VERSION_base(4,17,0)
     (wordToWord64# w#)
-#else
-    w#
-#endif
   ))))
 #else
   Decoder (\k -> return (ConsumeTag64 (\w64# -> k (W64# w64#))))
@@ -780,11 +757,7 @@ decodeTag64Canonical :: Decoder s Word64
 decodeTag64Canonical =
 #if defined(ARCH_64bit)
   Decoder (\k -> return (ConsumeTagCanonical (\w# -> k (W64#
-#if MIN_VERSION_base(4,17,0)
     (wordToWord64# w#)
-#else
-    w#
-#endif
   ))))
 #else
   Decoder (\k -> return (ConsumeTag64Canonical (\w64# -> k (W64# w64#))))
@@ -985,11 +958,7 @@ type ByteOffset = Int64
 -- @since 0.2.2.0
 peekByteOffset :: Decoder s ByteOffset
 peekByteOffset = Decoder (\k -> return (PeekByteOffset (\off# -> k (I64#
-#if MIN_VERSION_base(4,17,0)
         (intToInt64# off#)
-#else
-        off#
-#endif
     ))))
 {-# INLINE peekByteOffset #-}
 

@@ -145,12 +145,8 @@ import           Text.Printf                    (PrintfArg, formatArg,
 
 import qualified Language.Haskell.TH.Syntax     as TH
 
-#if MIN_VERSION_text(2,0,0)
 import qualified Data.Text.Internal             as TI
 import qualified Data.Text.Array                as TA
-#else
-import qualified Data.Text.Encoding             as T
-#endif
 
 import qualified PrimOps
 
@@ -247,11 +243,7 @@ instance TH.Lift ShortText where
     lift t = [| fromString s |]
       where s = toString t
 
-#if MIN_VERSION_template_haskell(2,17,0)
     liftTyped = TH.unsafeCodeCoerce . TH.lift
-#elif MIN_VERSION_template_haskell(2,16,0)
-    liftTyped = TH.unsafeTExpCoerce . TH.lift
-#endif
 
 -- | \(\mathcal{O}(1)\) Test whether a 'ShortText' is empty.
 --
@@ -651,11 +643,7 @@ foldr1 f st
 --
 -- @since 0.1
 toText :: ShortText -> T.Text
-#if MIN_VERSION_text(2,0,0)
 toText (ShortText (BSSI.SBS ba)) = TI.Text (TA.ByteArray ba) 0 (I# (GHC.Exts.sizeofByteArray# ba))
-#else
-toText = T.decodeUtf8 . toByteString
-#endif
 
 ----
 
@@ -689,7 +677,6 @@ fromString s = case s of
 --
 -- @since 0.1
 fromText :: T.Text -> ShortText
-#if MIN_VERSION_text(2,0,0)
 fromText (TI.Text (TA.ByteArray ba) off len) =
     ShortText (BSSI.SBS (case sliceByteArray (TA.ByteArray ba) off len of TA.ByteArray ba' -> ba'))
 
@@ -702,9 +689,6 @@ sliceByteArray ta off len = TA.run $ do
     TA.copyI len ma 0 ta off
     return ma
 
-#else
-fromText = fromByteStringUnsafe . T.encodeUtf8
-#endif
 
 -- | \(\mathcal{O}(n)\) Construct 'ShortText' from UTF-8 encoded 'ShortByteString'
 --
@@ -1305,11 +1289,7 @@ newByteArray (B (I# n#))
 writeWord8Array :: MBA s -> B -> Word -> ST s ()
 writeWord8Array (MBA# mba#) (B (I# i#)) (W# w#)
   = ST $ \s ->
-#if __GLASGOW_HASKELL__ >= 902
       case GHC.Exts.writeWord8Array# mba# i# (GHC.Exts.wordToWord8# w#) s of
-#else
-      case GHC.Exts.writeWord8Array# mba# i# w# s of
-#endif
                  s' -> (# s', () #)
 {- not needed yet
 {-# INLINE indexWord8Array #-}
@@ -1326,7 +1306,6 @@ copyAddrToByteArray (Ptr src#) (MBA# dst#) (B (I# dst_off#)) (B (I# len#))
 ----------------------------------------------------------------------------
 -- unsafeFreezeShrink
 
-#if __GLASGOW_HASKELL__ >= 710
 -- for GHC versions which have the 'shrinkMutableByteArray#' primop
 {-# INLINE unsafeFreezeShrink #-}
 unsafeFreezeShrink :: MBA s -> B -> ST s ShortText
@@ -1339,21 +1318,6 @@ shrink :: MBA s -> B -> ST s ()
 shrink (MBA# mba#) (B (I# i#))
   = ST $ \s -> case GHC.Exts.shrinkMutableByteArray# mba# i# s of
                  s' -> (# s', () #)
-#else
--- legacy code for GHC versions which lack `shrinkMutableByteArray#` primop
-{-# INLINE unsafeFreezeShrink #-}
-unsafeFreezeShrink :: MBA s -> B -> ST s ShortText
-unsafeFreezeShrink mba0 n = do
-  mba' <- newByteArray n
-  copyByteArray2 mba0 0 mba' 0 n
-  unsafeFreeze mba'
-
-{-# INLINE copyByteArray2 #-}
-copyByteArray2 :: MBA s -> B -> MBA s -> B -> B -> ST s ()
-copyByteArray2 (MBA# src#) (B (I# src_off#)) (MBA# dst#) (B (I# dst_off#)) (B( I# len#))
-  = ST $ \s -> case GHC.Exts.copyMutableByteArray# src# src_off# dst# dst_off# len# s of
-                 s' -> (# s', () #)
-#endif
 
 ----------------------------------------------------------------------------
 -- Helpers for encoding code points into UTF-8 code units

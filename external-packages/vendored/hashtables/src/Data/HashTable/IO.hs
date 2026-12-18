@@ -60,9 +60,6 @@ module Data.HashTable.IO
 
 
 ------------------------------------------------------------------------------
-#if !MIN_VERSION_base(4,8,0)
-import           Data.Word
-#endif
 import           Control.Monad.Primitive       (PrimState)
 import           Control.Monad.ST              (stToIO)
 import           Data.Hashable                 (Hashable)

@@ -5,9 +5,7 @@
 
 module Test.QuickCheck.Classes.Bits
   (
-#if MIN_VERSION_base(4,7,0)
   bitsLaws
-#endif
   ) where
 
 import Prelude (fromInteger)
@@ -67,7 +65,6 @@ import Test.QuickCheck.Classes.Internal (Laws(..), myForAllShrink)
 --
 -- /Note:/ This property test is only available when
 -- using @base-4.7@ or newer.
-#if MIN_VERSION_base(4,7,0)
 bitsLaws :: (FiniteBits a, Arbitrary a, Show a) => Proxy a -> Laws
 bitsLaws p = Laws "Bits"
   [ ("Conjunction Idempotence", bitsConjunctionIdempotence p)
@@ -82,14 +79,10 @@ bitsLaws p = Laws "Bits"
   , ("Pop Zero", bitsPopZero p)
   , ("Right Rotation", bitsRightRotation p)
   , ("Left Rotation", bitsLeftRotation p)
-#if MIN_VERSION_base(4,8,0)
   , ("Count Leading Zeros of Zero", bitsCountLeadingZeros p)
   , ("Count Trailing Zeros of Zero", bitsCountTrailingZeros p)
-#endif
   ]
-#endif
 
-#if MIN_VERSION_base(4,7,0)
 newtype BitIndex a = BitIndex Int
 
 instance FiniteBits a => Arbitrary (BitIndex a) where
@@ -199,9 +192,7 @@ bitsLeftRotation _ = myForAllShrink True
   (\(n,BitIndex i) -> rotateL n i)
   "shiftL n i .|. shiftR n (finiteBitSize ⊥ - i)"
   (\(n,BitIndex i) -> shiftL n i .|. shiftR n (finiteBitSize (undefined :: a) - i))
-#endif
 
-#if MIN_VERSION_base(4,8,0)
 bitsCountLeadingZeros :: forall a. (FiniteBits a, Arbitrary a, Show a) => Proxy a -> Property
 bitsCountLeadingZeros _ = myForAllShrink True (const True)
   (\() -> [])
@@ -217,4 +208,3 @@ bitsCountTrailingZeros _ = myForAllShrink True (const True)
   (\() -> countTrailingZeros (zeroBits :: a))
   "finiteBitSize undefined"
   (\() -> finiteBitSize (undefined :: a))
-#endif

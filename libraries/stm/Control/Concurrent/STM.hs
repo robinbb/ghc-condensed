@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 709
 {-# LANGUAGE Safe #-}
-#elif __GLASGOW_HASKELL__ >= 701
-{-# LANGUAGE Trustworthy #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -29,21 +25,17 @@
 module Control.Concurrent.STM (
         module Control.Monad.STM,
         module Control.Concurrent.STM.TVar,
-#ifdef __GLASGOW_HASKELL__
         module Control.Concurrent.STM.TMVar,
         module Control.Concurrent.STM.TChan,
         module Control.Concurrent.STM.TQueue,
         module Control.Concurrent.STM.TBQueue,
-#endif
         module Control.Concurrent.STM.TArray
   ) where
 
 import Control.Monad.STM
 import Control.Concurrent.STM.TVar
-#ifdef __GLASGOW_HASKELL__
 import Control.Concurrent.STM.TMVar
 import Control.Concurrent.STM.TChan
-#endif
 import Control.Concurrent.STM.TArray
 import Control.Concurrent.STM.TQueue
 import Control.Concurrent.STM.TBQueue

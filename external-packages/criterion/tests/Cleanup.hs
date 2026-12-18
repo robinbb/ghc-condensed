@@ -17,11 +17,7 @@ import System.Environment (withArgs)
 import System.IO ( Handle, IOMode(ReadWriteMode), SeekMode(AbsoluteSeek)
                  , hClose, hFileSize, hSeek, openFile)
 import Test.Tasty (TestTree, defaultMain)
-#if MIN_VERSION_tasty(1,5,4)
 import Test.Tasty (inOrderTestGroup)
-#else
-import Test.Tasty (TestName, testGroup)
-#endif
 import Test.Tasty.HUnit (testCase)
 import Test.HUnit (assertFailure)
 import qualified Criterion.Main as C
@@ -107,10 +103,6 @@ testFailure :: String -> BenchmarkWithFile -> TestTree
 testFailure = testCleanup True
 
 -- before 1.5.4, tasty would not execute tests in parallel without +RTS -N
-#if !MIN_VERSION_tasty(1,5,4)
-inOrderTestGroup :: TestName -> [TestTree] -> TestTree
-inOrderTestGroup = testGroup
-#endif
 
 main :: IO ()
 main = defaultMain $ inOrderTestGroup "cleanup"

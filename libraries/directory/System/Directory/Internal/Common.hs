@@ -263,9 +263,7 @@ openTempFile' :: String -> OsPath -> OsString -> Bool -> CMode -> Bool
               -> IO (OsPath, Handle)
 openTempFile' loc tmpDir template binary mode _cloExec =
   File.openTempFile' loc tmpDir template binary mode
-#if MIN_VERSION_file_io(0, 2, 0)
     _cloExec
-#endif
 
 -- | Copy data from one handle to another until end of file.
 copyHandleData :: Handle                -- ^ Source handle

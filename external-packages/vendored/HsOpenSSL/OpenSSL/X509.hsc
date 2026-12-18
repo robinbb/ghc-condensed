@@ -64,11 +64,7 @@ import Control.Monad
 import Data.Time.Clock
 import Data.Maybe
 import Foreign.ForeignPtr
-#if MIN_VERSION_base(4,4,0)
 import Foreign.ForeignPtr.Unsafe as Unsafe
-#else
-import Foreign.ForeignPtr as Unsafe
-#endif
 import Foreign.Ptr
 import Foreign.C
 import OpenSSL.ASN1

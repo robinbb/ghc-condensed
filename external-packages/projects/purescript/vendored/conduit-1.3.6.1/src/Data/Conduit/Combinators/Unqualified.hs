@@ -496,11 +496,7 @@ elemC = CC.elem
 -- Stops consuming as soon as a match is found.
 --
 -- @since 1.3.0
-#if MIN_VERSION_mono_traversable(1,0,0)
 elemCE :: (Monad m, Seq.IsSequence seq, Eq (Element seq))
-#else
-elemCE :: (Monad m, Seq.EqSequence seq)
-#endif
       => Element seq
       -> ConduitT seq o m Bool
 elemCE = CC.elemE
@@ -520,11 +516,7 @@ notElemC = CC.notElem
 -- Stops consuming as soon as a match is found.
 --
 -- @since 1.3.0
-#if MIN_VERSION_mono_traversable(1,0,0)
 notElemCE :: (Monad m, Seq.IsSequence seq, Eq (Element seq))
-#else
-notElemCE :: (Monad m, Seq.EqSequence seq)
-#endif
          => Element seq
          -> ConduitT seq o m Bool
 notElemCE = CC.notElemE
@@ -622,11 +614,7 @@ maximumC = CC.maximum
 -- | Get the largest element in the chunked stream, if present.
 --
 -- @since 1.3.0
-#if MIN_VERSION_mono_traversable(1,0,0)
 maximumCE :: (Monad m, Seq.IsSequence seq, Ord (Element seq)) => ConduitT seq o m (Maybe (Element seq))
-#else
-maximumCE :: (Monad m, Seq.OrdSequence seq) => ConduitT seq o m (Maybe (Element seq))
-#endif
 maximumCE = CC.maximumE
 {-# INLINE maximumCE #-}
 
@@ -640,11 +628,7 @@ minimumC = CC.minimum
 -- | Get the smallest element in the chunked stream, if present.
 --
 -- @since 1.3.0
-#if MIN_VERSION_mono_traversable(1,0,0)
 minimumCE :: (Monad m, Seq.IsSequence seq, Ord (Element seq)) => ConduitT seq o m (Maybe (Element seq))
-#else
-minimumCE :: (Monad m, Seq.OrdSequence seq) => ConduitT seq o m (Maybe (Element seq))
-#endif
 minimumCE = CC.minimumE
 {-# INLINE minimumCE #-}
 

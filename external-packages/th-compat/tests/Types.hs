@@ -2,9 +2,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE TemplateHaskell #-}
 
-#if MIN_VERSION_template_haskell(2,16,0)
 {-# LANGUAGE UnliftedNewtypes #-}
-#endif
 module Types (Foo(..)) where
 
 import Data.Eq (Eq)
@@ -12,10 +10,8 @@ import Text.Show (Show)
 
 import Language.Haskell.TH.Syntax hiding (newName)
 
-#if MIN_VERSION_template_haskell(2,16,0)
 import GHC.Exts (Int#)
 import Language.Haskell.TH.Syntax.Compat
-#endif
 
 data Foo = MkFoo deriving (Eq, Show)
 
@@ -26,11 +22,8 @@ data Foo = MkFoo deriving (Eq, Show)
 -- instances that cannot be derived.
 instance Lift Foo where
   lift MkFoo = [| MkFoo |]
-#if MIN_VERSION_template_haskell(2,16,0)
   liftTyped = liftTypedFromUntypedSplice
-#endif
 
-#if MIN_VERSION_template_haskell(2,16,0)
 newtype UN = MkUN Int#
 
 -- An example of how to use unsafeSpliceCoerce to manually define liftTyped
@@ -41,4 +34,3 @@ newtype UN = MkUN Int#
 instance Lift UN where
   lift (MkUN i#) = [| MkUN i# |]
   liftTyped x = unsafeSpliceCoerce (lift x)
-#endif

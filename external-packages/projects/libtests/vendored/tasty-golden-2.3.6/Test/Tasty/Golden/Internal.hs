@@ -29,9 +29,6 @@ import System.IO.Error (isDoesNotExistError)
 import Options.Applicative (metavar)
 import Test.Tasty.Providers
 import Test.Tasty.Options
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid ((<>))
-#endif
 
 -- | See 'goldenTest' for explanation of the fields
 data Golden =

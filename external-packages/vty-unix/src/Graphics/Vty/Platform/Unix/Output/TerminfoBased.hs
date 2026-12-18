@@ -51,9 +51,6 @@ import Data.IORef
 import Data.Maybe (isJust, isNothing, fromJust)
 import Data.Word
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Foldable (foldMap)
-#endif
 
 import Foreign.C.Types ( CInt(..), CLong(..) )
 import Foreign.ForeignPtr (withForeignPtr)

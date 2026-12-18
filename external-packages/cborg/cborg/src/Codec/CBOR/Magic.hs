@@ -100,9 +100,7 @@ import           GHC.ST (ST(ST))
 import           GHC.IO (IO(IO), unsafeDupablePerformIO)
 import           GHC.Word
 import           GHC.Int
-#if MIN_VERSION_base(4,11,0)
 import           GHC.Float (castWord32ToFloat, castWord64ToDouble)
-#endif
 import           Foreign.Ptr
 
 #if defined(OPTIMIZE_GMP)
@@ -167,19 +165,10 @@ grabWord8 (Ptr ip#) = W8# (indexWord8OffAddr# ip# 0#)
 -- On x86 machines with GHC 7.10, we have byteswap primitives
 -- available to make this conversion very fast.
 
-#if 1
 grabWord16 (Ptr ip#) = W16# (wordToWord16# (byteSwap16# (word16ToWord# (indexWord16OffAddr# ip# 0#))))
 grabWord32 (Ptr ip#) = W32# (wordToWord32# (byteSwap32# (word32ToWord# (indexWord32OffAddr# ip# 0#))))
-#else
-grabWord16 (Ptr ip#) = W16# (narrow16Word# (byteSwap16# (indexWord16OffAddr# ip# 0#)))
-grabWord32 (Ptr ip#) = W32# (narrow32Word# (byteSwap32# (indexWord32OffAddr# ip# 0#)))
-#endif
 #if defined(ARCH_64bit)
-#if MIN_VERSION_base(4,17,0)
 grabWord64 (Ptr ip#) = W64# (wordToWord64# (byteSwap# (word64ToWord# (indexWord64OffAddr# ip# 0#))))
-#else
-grabWord64 (Ptr ip#) = W64# (byteSwap# (indexWord64OffAddr# ip# 0#))
-#endif
 #else
 grabWord64 (Ptr ip#) = W64# (byteSwap64# (word64ToWord# (indexWord64OffAddr# ip# 0#)))
 #endif
@@ -206,11 +195,7 @@ grabWord16 (Ptr ip#) =
        w1# -> w16 w0# `unsafeShiftL` 8 .|.
               w16 w1#
   where
-#if 1
     w16 w# = W16# (wordToWord16# (word8ToWord# w#))
-#else
-    w16 w# = W16# w#
-#endif
 
 grabWord32 (Ptr ip#) =
     case indexWord8OffAddr# ip# 0# of
@@ -225,11 +210,7 @@ grabWord32 (Ptr ip#) =
                   w32 w2# `unsafeShiftL`  8 .|.
                   w32 w3#
   where
-#if 1
     w32 w# = W32# (wordToWord32# (word8ToWord# w#))
-#else
-    w32 w# = W32# w#
-#endif
 
 grabWord64 (Ptr ip#) =
     case indexWord8OffAddr# ip# 0# of
@@ -256,21 +237,12 @@ grabWord64 (Ptr ip#) =
                           w64 w6# `unsafeShiftL`  8 .|.
                           w64 w7#
   where
-#if 1
     toWord :: Word8# -> Word#
     toWord w# = word8ToWord# w#
-#else
-    toWord :: Word# -> Word#
-    toWord w# = w#
-#endif
 
 #if WORD_SIZE_IN_BITS == 64
-#if MIN_VERSION_base(4,17,0)
 -- case taken from Codec.CBOR.Decoding
     w64 w# = W64# (wordToWord64# (toWord w#))
-#else
-    w64 w# = W64# (toWord w#)
-#endif
 #else
     w64 w# = W64# (wordToWord64# (toWord w#))
 #endif
@@ -360,47 +332,11 @@ floatToWord16 = \x -> cast (Half.getHalf (Half.toHalf x))
 
 -- | Cast a 'Word32' to a 'Float'.
 wordToFloat32 :: Word32 -> Float
-#if MIN_VERSION_base(4,11,0)
 wordToFloat32 = GHC.Float.castWord32ToFloat
-#else
-wordToFloat32 (W32# w#) = F# (wordToFloat32# w#)
-{-# INLINE wordToFloat32 #-}
-
--- | Cast an unboxed word to an unboxed float.
-wordToFloat32# :: Word# -> Float#
-wordToFloat32# w# =
-    case newByteArray# 4# realWorld# of
-      (# s', mba# #) ->
-        case writeWord32Array# mba# 0# w# s' of
-          s'' ->
-            case readFloatArray# mba# 0# s'' of
-              (# _, f# #) -> f#
-{-# NOINLINE wordToFloat32# #-}
-#endif
 
 -- | Cast a 'Word64' to a 'Float'.
 wordToFloat64 :: Word64 -> Double
-#if MIN_VERSION_base(4,11,0)
 wordToFloat64 = GHC.Float.castWord64ToDouble
-#else
-wordToFloat64 (W64# w#) = D# (wordToFloat64# w#)
-{-# INLINE wordToFloat64 #-}
-
--- | Cast an unboxed word to an unboxed double.
-#if defined(ARCH_64bit)
-wordToFloat64# :: Word# -> Double#
-#else
-wordToFloat64# :: Word64# -> Double#
-#endif
-wordToFloat64# w# =
-    case newByteArray# 8# realWorld# of
-      (# s', mba# #) ->
-        case writeWord64Array# mba# 0# w# s' of
-          s'' ->
-            case readDoubleArray# mba# 0# s'' of
-              (# _, f# #) -> f#
-{-# NOINLINE wordToFloat64# #-}
-#endif
 
 --------------------------------------------------------------------------------
 -- Casting words and ints
@@ -450,34 +386,16 @@ int64ToWord64 :: Int64 -> Word64
 int64ToWord64 = fromIntegral
 {-# INLINE int64ToWord64 #-}
 
-#if 1
 word8ToWord  (W8#  w#) = W# (word8ToWord# w#)
 word16ToWord (W16# w#) = W# (word16ToWord# w#)
 word32ToWord (W32# w#) = W# (word32ToWord# w#)
 #if defined(ARCH_64bit)
-#if MIN_VERSION_base(4,17,0)
 word64ToWord (W64# w#) = W# (word64ToWord# w#)
 #else
-word64ToWord (W64# w#) = W# w#
-#endif
-#else
 word64ToWord (W64# w64#) =
   case isTrue# (w64# `leWord64#` wordToWord64# 0xffffffff##) of
     True  -> Just (W# (word64ToWord# w64#))
     False -> Nothing
-#endif
-#else
-word8ToWord  (W8#  w#) = W# w#
-word16ToWord (W16# w#) = W# w#
-word32ToWord (W32# w#) = W# w#
-#if defined(ARCH_64bit)
-word64ToWord (W64# w#) = W# w#
-#else
-word64ToWord (W64# w64#) =
-  case isTrue# (w64# `leWord64#` wordToWord64# 0xffffffff##) of
-    True  -> Just (W# (word64ToWord# w64#))
-    False -> Nothing
-#endif
 #endif
 
 {-# INLINE word8ToWord #-}
@@ -485,7 +403,6 @@ word64ToWord (W64# w64#) =
 {-# INLINE word32ToWord #-}
 {-# INLINE word64ToWord #-}
 
-#if 1
 word8ToInt  (W8#  w#) = I# (word2Int# (word8ToWord# w#))
 word16ToInt (W16# w#) = I# (word2Int# (word16ToWord# w#))
 #if defined(ARCH_64bit)
@@ -496,34 +413,13 @@ word32ToInt (W32# w#) =
     True  -> Just (I# (word2Int# (word32ToWord# w#)))
     False -> Nothing
 #endif
-#else
-word8ToInt  (W8#  w#) = I# (word2Int# w#)
-word16ToInt (W16# w#) = I# (word2Int# w#)
-
-#if defined(ARCH_64bit)
-word32ToInt (W32# w#) = I# (word2Int# w#)
-#else
-word32ToInt (W32# w#) =
-  case isTrue# (w# `ltWord#` 0x80000000##) of
-    True  -> Just (I# (word2Int# w#))
-    False -> Nothing
-#endif
-#endif
 
 #if defined(ARCH_64bit)
 word64ToInt (W64# w#) =
-#if MIN_VERSION_base(4,17,0)
   case isTrue# (word64ToWord# w# `ltWord#` 0x8000000000000000##) of
-#else
-  case isTrue# (w# `ltWord#` 0x8000000000000000##) of
-#endif
     True  ->
-#if MIN_VERSION_base(4,17,0)
         Just (I# (word2Int# (word64ToWord# w#)))
 
-#else
-        Just (I# (word2Int# w#))
-#endif
     False -> Nothing
 #else
 word64ToInt (W64# w#) =

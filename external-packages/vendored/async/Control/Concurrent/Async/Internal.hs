@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP, MagicHash, UnboxedTuples #-}
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
-#endif
-#if __GLASGOW_HASKELL__ < 710
-#endif
 {-# OPTIONS -Wall #-}
 
 -----------------------------------------------------------------------------
@@ -32,9 +28,6 @@ import Control.Concurrent.STM
 import Control.Exception
 import Control.Concurrent
 import qualified Data.Foldable as F
-#if !MIN_VERSION_base(4,6,0)
-import Prelude hiding (catch)
-#else
 import Data.List (foldr, map, replicate)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)
@@ -48,18 +41,9 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mappend, mempty))
 import Text.Show (Show(showsPrec), showParen, showString)
 import Prelude (Num((+)), subtract)
-#endif
 import Control.Monad
 import Control.Applicative
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid (Monoid(mempty,mappend))
-import Data.Traversable
-#endif
-#if MIN_VERSION_base(4,8,0)
 import Data.Bifunctor
-#endif
-#if MIN_VERSION_base(4,9,0)
-#endif
 import Data.Hashable (Hashable(hashWithSalt))
 
 import Data.IORef
@@ -68,9 +52,6 @@ import GHC.Exts
 import GHC.IO hiding (finally, onException)
 import GHC.Conc (ThreadId(..))
 
-#if defined(__MHS__)
-import Data.Traversable
-#endif
 
 #ifdef DEBUG_AUTO_LABEL
 import qualified GHC.Stack
@@ -326,10 +307,8 @@ data AsyncCancelled = AsyncCancelled
     )
 
 instance Exception AsyncCancelled where
-#if __GLASGOW_HASKELL__ >= 708
   fromException = asyncExceptionFromException
   toException = asyncExceptionToException
-#endif
 
 -- | Cancel an asynchronous action
 --
@@ -516,10 +495,8 @@ instance Show ExceptionInLinkedThread where
       showsPrec 11 e
 
 instance Exception ExceptionInLinkedThread where
-#if __GLASGOW_HASKELL__ >= 708
   fromException = asyncExceptionFromException
   toException = asyncExceptionToException
-#endif
 
 -- | Link the given @Async@ to the current thread, such that if the
 -- @Async@ raises an exception, that exception will be re-thrown in
@@ -863,7 +840,6 @@ instance Alternative Concurrently where
   Concurrently as <|> Concurrently bs =
     Concurrently $ either id id <$> race as bs
 
-#if MIN_VERSION_base(4,9,0)
 -- | Only defined by @async@ for @base >= 4.9@
 --
 -- @since 2.1.0
@@ -874,12 +850,6 @@ instance Semigroup a => Semigroup (Concurrently a) where
 instance (Semigroup a, Monoid a) => Monoid (Concurrently a) where
   mempty = pure mempty
   mappend = (<>)
-#else
--- | @since 2.1.0
-instance Monoid a => Monoid (Concurrently a) where
-  mempty = pure mempty
-  mappend = liftA2 mappend
-#endif
 
 -- | A value of type @ConcurrentlyE e a@ is an @IO@ operation that can be
 -- composed with other @ConcurrentlyE@ values, using the @Applicative@ instance.
@@ -895,17 +865,14 @@ newtype ConcurrentlyE e a = ConcurrentlyE { runConcurrentlyE :: IO (Either e a) 
 instance Functor (ConcurrentlyE e) where
   fmap f (ConcurrentlyE ea) = ConcurrentlyE $ fmap (fmap f) ea
 
-#if MIN_VERSION_base(4,8,0)
 instance Bifunctor ConcurrentlyE where
   bimap f g (ConcurrentlyE ea) = ConcurrentlyE $ fmap (bimap f g) ea
-#endif
 
 instance Applicative (ConcurrentlyE e) where
   pure = ConcurrentlyE . return . return
   ConcurrentlyE fs <*> ConcurrentlyE eas =
     ConcurrentlyE $ fmap (\(f, a) -> f a) <$> concurrentlyE fs eas
 
-#if MIN_VERSION_base(4,9,0)
 -- | Either the combination of the successful results, or the first failure.
 instance Semigroup a => Semigroup (ConcurrentlyE e a) where
   (<>) = liftA2 (<>)
@@ -913,7 +880,6 @@ instance Semigroup a => Semigroup (ConcurrentlyE e a) where
 instance (Semigroup a, Monoid a) => Monoid (ConcurrentlyE e a) where
   mempty = pure mempty
   mappend = (<>)
-#endif
 
 -- ----------------------------------------------------------------------------
 

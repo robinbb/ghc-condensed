@@ -53,9 +53,6 @@ library
                        filepath,
                        directory
 
-  if !impl(ghc >= 8.0)
-    build-depends:     semigroups >= 0.16,
-                       fail
 
   exposed-modules:     Graphics.Text.Width
                        Graphics.Vty

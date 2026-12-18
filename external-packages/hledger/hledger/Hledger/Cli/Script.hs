@@ -18,9 +18,7 @@ import Data.Char as M
 import Data.Either as M
 
 import Data.Functor as M
-#if MIN_VERSION_base(4,19,0)
   hiding (unzip)
-#endif
 -- import Data.Functor as M (Functor, fmap, (<$), ($>), (<$>), (<&>))  -- or without CPP ? redundant import warning
 
 import Data.List as M

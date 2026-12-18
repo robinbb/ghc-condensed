@@ -34,9 +34,6 @@ import SDL.Internal.Types (Window (Window))
 import SDL.Raw.Types (VkInstance, VkSurfaceKHR, VkGetInstanceProcAddrFunc)
 import qualified SDL.Raw as Raw
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 
 -- | Dynamically load a Vulkan loader library.
 --

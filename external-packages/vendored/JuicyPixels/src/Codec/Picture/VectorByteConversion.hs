@@ -12,11 +12,7 @@ import Data.Word( Word8 )
 import Data.Vector.Storable( Vector, unsafeToForeignPtr, unsafeFromForeignPtr0 )
 import Foreign.Storable( Storable, sizeOf )
 
-#if !MIN_VERSION_base(4,8,0)
-import Foreign.ForeignPtr.Safe( ForeignPtr, castForeignPtr )
-#else
 import Foreign.ForeignPtr( ForeignPtr, castForeignPtr )
-#endif
 
 
 import qualified Data.ByteString as B
@@ -25,11 +21,7 @@ import qualified Data.ByteString.Internal as S
 import Codec.Picture.Types
 
 mkBS :: ForeignPtr Word8 -> Int -> Int -> S.ByteString
-#if MIN_VERSION_bytestring(0,11,0)
 mkBS fptr off = S.BS (fptr `S.plusForeignPtr` off)
-#else
-mkBS = S.PS
-#endif
 
 blitVector :: Vector Word8 -> Int -> Int -> B.ByteString
 blitVector vec atIndex = mkBS ptr (offset + atIndex)

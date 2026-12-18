@@ -21,32 +21,17 @@ import Data.Char
 import Data.Constraint
 import Data.Proxy
 import GHC.TypeLits
-#if MIN_VERSION_base(4,18,0)
 import Data.Constraint.Unsafe
 import qualified GHC.TypeNats as TN
-#else
-import Unsafe.Coerce
-#endif
 
 -- implementation details
 
-#if !MIN_VERSION_base(4,18,0)
-newtype Magic c = Magic (KnownChar c => Dict (KnownChar c))
-#endif
 
 magicCN :: forall c n. (Char -> Int) -> KnownChar c :- KnownNat n
-#if MIN_VERSION_base(4,18,0)
 magicCN f = Sub $ TN.withKnownNat (unsafeSNat @n (fromIntegral (f (charVal (Proxy @c))))) Dict
-#else
-magicCN f = Sub $ unsafeCoerce (Magic Dict) (fromIntegral @Int @Natural (f (charVal (Proxy @c))))
-#endif
 
 magicNC :: forall n c. (Int -> Char) -> KnownNat n :- KnownChar c
-#if MIN_VERSION_base(4,18,0)
 magicNC f = Sub $ withKnownChar (unsafeSChar @c (f (fromIntegral (natVal (Proxy @n))))) Dict
-#else
-magicNC f = Sub $ unsafeCoerce (Magic Dict) (f (fromIntegral (natVal (Proxy @n))))
-#endif
 
 -- operations
 

@@ -136,13 +136,8 @@ data EncodeTable = ET !(ForeignPtr Word8) !(ForeignPtr Word16)
 -- stored in big-endian order, as the indices into the table are built in
 -- big-endian order.
 mkEncodeTable :: ByteString -> EncodeTable
-#if MIN_VERSION_bytestring(0,11,0)
 mkEncodeTable alphabet@(BS afp _) =
     case table of BS fp _ -> ET afp (castForeignPtr fp)
-#else
-mkEncodeTable alphabet@(PS afp _ _) =
-    case table of PS fp _ _ -> ET afp (castForeignPtr fp)
-#endif
   where
     ix    = B.index alphabet
     table = B.pack $ concat $ [ [ix j, ix k] | j <- [0..63], k <- [0..63] ]
@@ -441,11 +436,7 @@ mask_4bits = 15 -- (1 << 4) - 1
 -- bytestring from a foreign ptr and a length. Offset is 0.
 --
 mkBS :: ForeignPtr Word8 -> Int -> ByteString
-#if MIN_VERSION_bytestring(0,11,0)
 mkBS dfp n = BS dfp n
-#else
-mkBS dfp n = PS dfp 0 n
-#endif
 {-# INLINE mkBS #-}
 
 -- | Back-compat shim for bytestring >=0.11. Unwraps the foreign ptr of
@@ -455,11 +446,6 @@ mkBS dfp n = PS dfp 0 n
 -- Note: in `unsafePerformIO`.
 --
 withBS :: ByteString -> (Ptr Word8 -> Int -> IO a) -> a
-#if MIN_VERSION_bytestring(0,11,0)
 withBS (BS !sfp !slen) f = unsafePerformIO $
   withForeignPtr sfp $ \p -> f p slen
-#else
-withBS (PS !sfp !soff !slen) f = unsafePerformIO $
-  withForeignPtr sfp $ \p -> f (plusPtr p soff) slen
-#endif
 {-# INLINE withBS #-}

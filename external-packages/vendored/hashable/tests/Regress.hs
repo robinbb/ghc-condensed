@@ -78,11 +78,7 @@ regressions = [] ++
 #if WORD_SIZE_IN_BITS == 64
     , testCase "64 bit Text" $ do
         let expected = 
-#if MIN_VERSION_text(2,0,0)
               -3150353794653054837
-#else
-              660667291861873677
-#endif
         hash ("hello world" :: Text) @?= expected
 #endif
     , testGroup "concatenation"

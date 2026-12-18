@@ -16,22 +16,15 @@ import Foreign.C.Types
 import GHC.IO.FD (FD(FD, fdFD))
 import GHC.IO.Handle.Internals (withHandle_)
 import GHC.IO.Handle.Types (Handle, Handle__(Handle__, haDevice))
-#if defined(__GLASGOW_HASKELL__) && (__GLASGOW_HASKELL__ < 706)
-import Prelude hiding (catch)
-#else
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
 import System.IO (IO)
 import Prelude (IOError, Integral, fromIntegral)
-#endif
 import System.Posix.Types (Fd(Fd))
 
 #include <sys/ioctl.h>
 #include <unistd.h>
 
-#if defined(__GLASGOW_HASKELL__) && (__GLASGOW_HASKELL__ < 800)
-#let alignment t = "%lu", (unsigned long)offsetof(struct {char x__; t (y__); }, y__)
-#endif
 
 -- Interesting part of @struct winsize@
 data CWin = CWin CUShort CUShort

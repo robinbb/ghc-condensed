@@ -33,9 +33,6 @@ import Prelude (Num((+), (-)), seq, ($!))
 import Control.Monad ( liftM )
 import Control.DeepSeq
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 import Data.Word
 import qualified Data.Vector.Unboxed as Vector
 
@@ -380,6 +377,3 @@ instance Semigroup BuildResults where
 
 instance Monoid BuildResults where
     mempty = BuildResults 0 [] []
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = (<>)
-#endif

@@ -70,7 +70,5 @@ library
       assoc     >=1.1.1   && <1.2
     , hashable  >=1.4.4.0 && <1.6
 
-  if !impl(ghc >=9.6)
-    build-depends: foldable1-classes-compat >=0.1 && <0.2
 
   x-docspec-extra-packages: lens

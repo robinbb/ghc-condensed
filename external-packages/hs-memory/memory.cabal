@@ -68,11 +68,8 @@ Library
                      Data.ByteArray.Methods
                      Data.ByteArray.MemView
                      Data.ByteArray.View
-  if impl(ghc < 8.8)
-    buildable: False
-  else
-    build-depends:   base
-                   , ghc-prim
+  build-depends:   base
+                 , ghc-prim
   -- FIXME armel or mispel is also little endian.
   -- might be a good idea to also add a runtime autodetect mode.
   -- ARCH_ENDIAN_UNKNOWN

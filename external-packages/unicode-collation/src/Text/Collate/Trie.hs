@@ -40,10 +40,6 @@ import Data.Binary (Binary(..))
 import Language.Haskell.TH.Syntax (Lift(..))
 import Instances.TH.Lift ()
 import Data.Maybe (fromMaybe)
-#if MIN_VERSION_base(4,11,0)
-#else
-import Data.Semigroup (Semigroup(..))
-#endif
 
 data Trie a = Trie (Maybe a) (Maybe (M.IntMap (Trie a)))
   deriving (Show, Eq, Ord, Lift, Functor, Foldable, Traversable)

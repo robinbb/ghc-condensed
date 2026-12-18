@@ -90,9 +90,6 @@ module UnliftIO.Exception
   , EUnsafe.assert
   , EUnsafe.asyncExceptionToException
   , EUnsafe.asyncExceptionFromException
-#if !MIN_VERSION_base(4,8,0)
-  , displayException
-#endif
   ) where
 
 import Data.List (concat, foldr, map)
@@ -118,10 +115,8 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified Control.Exception.Safe as ESafe
 import Control.Exception.Safe (Handler(..))
 
-#if MIN_VERSION_base(4,9,0)
 import GHC.Stack (prettySrcLoc)
 import GHC.Stack.Types (HasCallStack, CallStack, getCallStack)
-#endif
 
 -- | Catch a synchronous (but not asynchronous) exception and recover from it.
 --
@@ -498,18 +493,6 @@ isAsyncException :: Exception e => e -> Bool
 isAsyncException = not . isSyncException
 {-# INLINE isAsyncException #-}
 
-#if !MIN_VERSION_base(4,8,0)
--- | A synonym for 'show', specialized to 'Exception' instances.
---
--- Starting with base 4.8, the 'Exception' typeclass has a method
--- @displayException@, used for user-friendly display of exceptions.
--- This function provides backwards compatibility for users on base 4.7 and earlier,
--- so that anyone importing this module can simply use @displayException@.
---
--- @since 0.1.0.0
-displayException :: Exception e => e -> String
-displayException = show
-#endif
 
 -- | Unlifted version of 'EUnsafe.mask'.
 --
@@ -546,25 +529,15 @@ uninterruptibleMask_ f = withRunInIO $ \run -> EUnsafe.uninterruptibleMask_ (run
 -- stack.
 --
 -- @since 0.1.0.0
-#if MIN_VERSION_base(4,9,0)
 throwString :: (MonadIO m, HasCallStack) => String -> m a
 throwString s = throwIO (StringException s ?callStack)
-#else
-throwString :: MonadIO m => String -> m a
-throwString s = throwIO (StringException s ())
-#endif
 
 -- | Smart constructor for a 'StringException' that deals with the
 -- call stack.
 --
 -- @since 0.1.0.0
-#if MIN_VERSION_base(4,9,0)
 stringException :: HasCallStack => String -> StringException
 stringException s = StringException s ?callStack
-#else
-stringException :: String -> StringException
-stringException s = StringException s ()
-#endif
 
 -- | Exception type thrown by 'throwString'.
 --
@@ -575,7 +548,6 @@ stringException s = StringException s ()
 -- pattern matching across GHC versions easier).
 --
 -- @since 0.1.0.0
-#if MIN_VERSION_base(4,9,0)
 data StringException = StringException String CallStack
 
 -- | @since 0.1.0.0
@@ -593,13 +565,6 @@ instance Show StringException where
           , prettySrcLoc y
           , ")\n"
           ]
-#else
-data StringException = StringException String ()
-
--- | @since 0.1.0.0
-instance Show StringException where
-    show (StringException s _) = "UnliftIO.Exception.throwString called with:\n\n" ++ s
-#endif
 
 -- | @since 0.2.19
 instance Eq StringException where

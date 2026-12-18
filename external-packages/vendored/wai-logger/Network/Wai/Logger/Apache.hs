@@ -44,11 +44,7 @@ import Data.Maybe (fromMaybe)
 import Data.Word (Word8)
 import Foreign.Ptr (Ptr)
 import Foreign.Storable (pokeByteOff)
-#if MIN_VERSION_base(4,5,0)
 import Data.Monoid (First (..))
-#else
-import Data.Monoid (mappend)
-#endif
 import Network.HTTP.Types (Status, statusCode)
 import Network.HTTP.Types.Header (HeaderName)
 import Network.Wai (Request (..))
@@ -121,16 +117,8 @@ apacheLogStr ipsrc userget tmstr req status msize =
         <> "\"\n"
   where
     path = rawPathInfo req <> rawQueryString req
-#if !MIN_VERSION_base(4,5,0)
-    (<>) = mappend
-#endif
-#if MIN_VERSION_wai(3,2,0)
     mr  = requestHeaderReferer req
     mua = requestHeaderUserAgent req
-#else
-    mr  = lookup "referer" $ requestHeaders req
-    mua = lookup "user-agent" $ requestHeaders req
-#endif
 
 -- | HTTP/2 Push log format in the Apache style.
 serverpushLogStr
@@ -159,14 +147,7 @@ serverpushLogStr ipsrc userget tmstr req path size =
         <> "\"\n"
   where
     ref = rawPathInfo req
-#if !MIN_VERSION_base(4,5,0)
-    (<>) = mappend
-#endif
-#if MIN_VERSION_wai(3,2,0)
     mua = requestHeaderUserAgent req
-#else
-    mua = lookup "user-agent" $ requestHeaders req
-#endif
 
 escapeUser :: ToLogStr user => user -> LogStr
 escapeUser = toLogStr . escapeLogItem . fromLogStr . toLogStr

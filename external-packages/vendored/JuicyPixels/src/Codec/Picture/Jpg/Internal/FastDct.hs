@@ -13,9 +13,6 @@ import Data.Int (Int)
 import Prelude (Float, Floating(cos, pi, sqrt), Fractional((/)),
                 Num((*), (+), (-)), RealFrac(truncate), fromIntegral)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative( (<$>) )
-#endif
 
 import Data.Int( Int16, Int32 )
 import Data.Bits( unsafeShiftR, unsafeShiftL )

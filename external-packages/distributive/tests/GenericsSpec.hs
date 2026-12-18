@@ -4,9 +4,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
 
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE DeriveGeneric #-}
-#endif
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  GenericSpec
@@ -24,24 +22,15 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 
-#if __GLASGOW_HASKELL__ >= 702
 import           Data.Distributive (Distributive(..))
 import           Data.Distributive.Generic (genericCollect, genericDistribute)
 
-# if __GLASGOW_HASKELL__ >= 706
 import           Generics.Deriving.Base hiding (Rep)
-# else
-import qualified Generics.Deriving.TH as Generics (deriveAll1)
-# endif
-#endif
 
 main :: IO ()
 main = hspec spec
 
 spec :: Spec
-#if __GLASGOW_HASKELL__ < 702
-spec = return ()
-#else
 spec = do
   describe "Id" $
     it "distribute idExample = idExample" $
@@ -80,13 +69,6 @@ instance Distributive PolyRec where
 polyRecExample :: Id (PolyRec Int)
 polyRecExample = Id $ let p = PolyRec (Id $ fmap (+1) p) 0 in p
 
-# if __GLASGOW_HASKELL__ >= 706
 deriving instance Generic1 Id
 deriving instance Generic1 Stream
 deriving instance Generic1 PolyRec
-# else
-$(Generics.deriveAll1 ''Id)
-$(Generics.deriveAll1 ''Stream)
-$(Generics.deriveAll1 ''PolyRec)
-# endif
-#endif

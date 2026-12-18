@@ -1,11 +1,9 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 
-#if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE DeriveGeneric #-}
-#endif
 
 -- |
 -- Module      : Crypto.Sign.Ed25519
@@ -120,9 +118,7 @@ import           Data.ByteString.Internal as SI
 import           Data.ByteString.Unsafe   as SU
 import           Data.Word
 
-#if __GLASGOW_HASKELL__ >= 702
 import           GHC.Generics             (Generic)
-#endif
 
 -- Doctest setup with some examples
 
@@ -178,10 +174,8 @@ newtype SecretKey = SecretKey { unSecretKey :: ByteString
                               }
         deriving (Eq, Show, Ord)
 
-#if __GLASGOW_HASKELL__ >= 702
 deriving instance Generic PublicKey
 deriving instance Generic SecretKey
-#endif
 
 -- | Randomly generate a @'SecretKey'@ and @'PublicKey'@ for doing
 -- authenticated signing and verification. This essentically calls
@@ -356,9 +350,7 @@ newtype Signature = Signature { unSignature :: ByteString
                               }
         deriving (Eq, Show, Ord)
 
-#if __GLASGOW_HASKELL__ >= 702
 deriving instance Generic Signature
-#endif
 
 -- | Sign a message with a particular @'SecretKey'@, only returning the
 -- @'Signature'@ without the message.

@@ -30,9 +30,6 @@ module Control.Lens.Internal.Prelude
   , Const (..)
   -- * Control.Applicative
   , Alternative (..), WrappedMonad (..)
-#if !MIN_VERSION_base(4,10,0)
-  , liftA2
-#endif
   -- * Data.Coerce
   , Coercible, coerce
   -- * Data.Contravariant
@@ -62,9 +59,7 @@ import Prelude hiding
     , Traversable (..)
     , Monoid (..)
     , (<$>), (<$)
-#if MIN_VERSION_base(4,13,0)
     , Semigroup (..)
-#endif
     , Word
     )
 
@@ -80,13 +75,8 @@ import Data.Word (Word)
 import Data.Function ((&))
 import Data.Foldable (length, null)
 
-#if !MIN_VERSION_base(4,10,0)
-import Control.Applicative (liftA2)
-#endif
 
-#if MIN_VERSION_base(4,11,0)
 import Data.Functor ((<&>))
-#endif
 
 import Control.Applicative (Alternative (..), Const (..), WrappedMonad (..), ZipList (..))
 import Data.Coerce (Coercible, coerce)
@@ -107,14 +97,3 @@ import Data.Void (Void, absurd)
 -- We import this here, so the instances propagate through all (most) of @lens@.
 import Data.Functor.WithIndex.Instances ()
 
-#if !(MIN_VERSION_base(4,11,0))
--- | Infix flipped 'fmap'.
---
--- @
--- ('<&>') = 'flip' 'fmap'
--- @
-(<&>) :: Functor f => f a -> (a -> b) -> f b
-as <&> f = f <$> as
-{-# INLINE (<&>) #-}
-infixl 1 <&>
-#endif

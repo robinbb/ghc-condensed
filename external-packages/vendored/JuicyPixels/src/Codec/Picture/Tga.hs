@@ -35,10 +35,6 @@ import Text.Show (Show(show))
 import System.IO (FilePath, IO)
 import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral, undefined)
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid( mempty )
-import Control.Applicative( (<*>), pure, (<$>) )
-#endif
 
 import Control.Arrow( first )
 import Control.Monad.ST( ST, runST )

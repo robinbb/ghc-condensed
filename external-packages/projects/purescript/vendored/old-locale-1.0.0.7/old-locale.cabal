@@ -25,9 +25,8 @@ source-repository head
 Library
     default-language: Haskell98
     other-extensions: CPP
-    if impl(ghc>=7.2)
-        -- && base>=4.4.1
-        other-extensions: Safe
+    -- && base>=4.4.1
+    other-extensions: Safe
 
     exposed-modules:
         System.Locale

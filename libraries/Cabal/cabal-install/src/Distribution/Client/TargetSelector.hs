@@ -97,11 +97,7 @@ import Control.Arrow ((&&&))
 import Control.Monad hiding
   ( mfilter
   )
-#if MIN_VERSION_base(4,20,0)
 import Data.Functor as UZ (unzip)
-#else
-import qualified Data.List.NonEmpty as UZ (unzip)
-#endif
 import Data.List
   ( stripPrefix
   )

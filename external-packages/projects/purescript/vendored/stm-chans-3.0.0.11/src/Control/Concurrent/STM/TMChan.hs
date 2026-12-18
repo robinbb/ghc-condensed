@@ -1,13 +1,8 @@
 {-# OPTIONS_GHC -Wall #-}
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ < 912
--- ghc-9.12: "all types now auto-derive Typeable"
-#endif
 
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Safe #-}
-#endif
 ----------------------------------------------------------------
 --                                                    2026-02-26
 -- |
@@ -56,9 +51,6 @@ import Data.Functor (Functor(fmap), (<$>))
 import Control.Monad (Monad(return))
 import System.IO (IO)
 
-#if __GLASGOW_HASKELL__ < 710
-import Control.Applicative ((<$>))
-#endif
 import Control.Monad.STM   (STM)
 import Control.Concurrent.STM.TVar
 import Control.Concurrent.STM.TChan -- N.B., GHC only

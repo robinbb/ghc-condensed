@@ -88,23 +88,19 @@ common ghc-options
     -Wno-type-defaults
     -Wno-unsafe
 
-  if impl(ghc >= 8.8)
-    ghc-options:
-      -Wno-missing-deriving-strategies
+  ghc-options:
+    -Wno-missing-deriving-strategies
 
-  if impl(ghc >= 8.10)
-    ghc-options:
-      -Wno-missing-safe-haskell-mode
-      -Wno-prepositive-qualified-module
+  ghc-options:
+    -Wno-missing-safe-haskell-mode
+    -Wno-prepositive-qualified-module
 
-  if impl(ghc >= 9.2)
-    ghc-options:
-      -Wno-missing-kind-signatures
+  ghc-options:
+    -Wno-missing-kind-signatures
 
-  if impl(ghc >= 9.8)
-    ghc-options:
-      -Wno-missing-role-annotations
-      -Wno-missing-poly-kind-signatures
+  ghc-options:
+    -Wno-missing-role-annotations
+    -Wno-missing-poly-kind-signatures
 
 library
   import: ghc-options
@@ -117,7 +113,7 @@ library
     src
   build-depends:
     , base >= 4.12 && < 5
-  if impl(ghc >= 9.4) && !arch(javascript) && !arch(i386) && !flag(no-cmm)
+  if !arch(javascript) && !arch(i386) && !flag(no-cmm)
     cmm-sources:
       Counter.cmm
     cpp-options:

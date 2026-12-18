@@ -63,17 +63,6 @@ library
   build-depends:
       base        >= 4.9 && < 5,
       base-compat == 0.14.1
-  if !impl(ghc >= 8.2)
-    build-depends:
-      bifunctor-classes-compat >= 0.1 && < 0.2,
-      type-equality            >= 1   && < 1.1
-  if !impl(ghc >= 8.6)
-    build-depends:
-      contravariant >= 1.5 && < 1.6
-  if !impl(ghc >= 9.6)
-    build-depends:
-      foldable1-classes-compat >= 0.1 && < 0.2,
-      OneTuple                 >= 0.4 && < 0.5
   ghc-options: -Wno-trustworthy-safe
 
   hs-source-dirs:

@@ -61,10 +61,8 @@ import Control.DeepSeq ( NFData, rnf, deepseq )
 -- from hashable:
 import Data.Hashable ( Hashable, hashWithSalt )
 
-#ifdef __GLASGOW_HASKELL__
 -- from template-haskell:
 import Language.Haskell.TH.Syntax ( Lift )
-#endif
 
 --------------------------------------------------------------------------------
 -- Case Insensitive Strings
@@ -89,9 +87,7 @@ data CI s = CI { original   :: !s -- ^ Retrieve the original string-like value.
                }
           deriving
             ( Data
-#ifdef __GLASGOW_HASKELL__
             , Lift
-#endif
             )
 
 -- | Make the given string-like value case insensitive.

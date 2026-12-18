@@ -7,9 +7,7 @@
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-#if __GLASGOW_HASKELL__ >= 806
 {-# LANGUAGE QuantifiedConstraints #-}
-#endif
 
 {-|
 Module:      Data.Functor.Classes.Generic
@@ -178,9 +176,7 @@ liftEqOptions _ f m n = gliftEq f (from1 m) (from1 n)
 -- | Class of generic representation types that can lift equality through unary
 -- type constructors.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Eq a => GEq (t a)) =>
-#endif
     GEq1 t where
   gliftEq :: (a -> b -> Bool) -> t a -> t b -> Bool
 
@@ -330,9 +326,7 @@ liftCompareOptions _ f m n = gliftCompare f (from1 m) (from1 n)
 -- | Class of generic representation types that can lift a total order through
 -- unary type constructors.
 class ( GEq1 t
-#if __GLASGOW_HASKELL__ >= 806
       , forall a. Ord a => GOrd (t a)
-#endif
       ) => GOrd1 t where
   gliftCompare :: (a -> b -> Ordering) -> t a -> t b -> Ordering
 
@@ -525,9 +519,7 @@ identHLexemes s | Just (ss, '#') <- snocView s = [Ident ss, Symbol "#"]
 -- | Class of generic representation types for unary type constructors that can
 -- be parsed from a 'String'.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Read a => GRead (f a)) =>
-#endif
     GRead1 f where
   gliftReadPrec :: ReadPrec a -> ReadPrec [a] -> ReadPrec (f a)
 
@@ -612,9 +604,7 @@ readSurround c1 r c2 = do
 -- can be parsed from a 'String', and for which the 'ConType' has been
 -- determined.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Read a => GReadCon (f a)) =>
-#endif
     GRead1Con f where
   gliftReadPrecCon :: ConType -> ReadPrec a -> ReadPrec [a] -> ReadPrec (f a)
 
@@ -776,9 +766,7 @@ liftShowsPrecOptions _ sp sl p = gliftShowsPrec sp sl p . from1
 -- | Class of generic representation types for unary type constructors that can
 -- be converted to a 'String'.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Show a => GShow (f a)) =>
-#endif
     GShow1 f where
   gliftShowsPrec :: (Int -> a -> ShowS) -> ([a] -> ShowS)
                  -> Int -> f a -> ShowS
@@ -836,9 +824,7 @@ showBraces (Inf _) b = b
 -- | Class of generic representation types for unary type constructors that can
 -- be converted to a 'String', and for which the 'ConType' has been determined.
 class
-#if __GLASGOW_HASKELL__ >= 806
     (forall a. Show a => GShowCon (f a)) =>
-#endif
     GShow1Con f where
   gliftShowsPrecCon :: ConType -> (Int -> a -> ShowS) -> ([a] -> ShowS)
                     -> Int -> f a -> ShowS

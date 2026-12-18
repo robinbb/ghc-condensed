@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP, FunctionalDependencies #-}
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Safe #-}
-#endif
 --
 -- |
 -- Module      :  Codec.Binary.UTF8.Generic

@@ -50,10 +50,8 @@ common common-options
                        -Wmissing-signatures
                        -fhide-source-paths
 
-  if impl(ghc >= 8.10)
-    ghc-options:         -Wunused-packages
+  ghc-options:         -Wunused-packages
 
-  if impl(ghc >= 9.0)
 
 library
   import:              common-options

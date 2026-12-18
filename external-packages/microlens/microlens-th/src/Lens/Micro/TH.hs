@@ -9,11 +9,7 @@
 #define MIN_VERSION_containers(x,y,z) 1
 #endif
 
-#if __GLASGOW_HASKELL__ >= 800
 {-# LANGUAGE TemplateHaskellQuotes #-}
-#else
-{-# LANGUAGE TemplateHaskell #-}
-#endif
 
 
 {- |
@@ -97,10 +93,6 @@ import           Language.Haskell.TH
 import qualified Language.Haskell.TH.Datatype as D
 import qualified Language.Haskell.TH.Datatype.TyVarBndr as D
 
-#if __GLASGOW_HASKELL__ < 710
-import           Control.Applicative
-import           Data.Traversable (traverse, sequenceA)
-#endif
 
 
 {- $errors-note
@@ -817,11 +809,7 @@ makeClassyClass className methodName s defs = do
       fd   | null vars = []
            | otherwise = [FunDep [c] varNames]
 
-#if MIN_VERSION_template_haskell(2,21,0)
   classD (cxt[]) className (D.plainTV c : D.changeTVFlags D.defaultBndrFlag vars) fd
-#else
-  classD (cxt[]) className (D.plainTV c:vars) fd
-#endif
     $ sigD methodName (return (''Lens' `conAppsT` [VarT c, s']))
     : concat
       [ [sigD defName (return ty)
@@ -1088,15 +1076,8 @@ makeFieldInstance defType className decs =
                    <$> reify nm
     go ty = or <$> traverse go (children ty)
 
-#if MIN_VERSION_template_haskell(2,11,0)
   isTypeFamily OpenTypeFamilyD{}       = True
   isTypeFamily ClosedTypeFamilyD{}     = True
-#elif MIN_VERSION_template_haskell(2,9,0)
-  isTypeFamily (FamilyD TypeFam _ _ _) = True
-  isTypeFamily ClosedTypeFamilyD{}     = True
-#else
-  isTypeFamily (FamilyD TypeFam _ _ _) = True
-#endif
   isTypeFamily _ = False
 
   pickInstanceDec hasFamilies

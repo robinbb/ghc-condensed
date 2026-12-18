@@ -19,9 +19,6 @@ import Text.Show (Show(show))
 import System.IO (IO, print, putStrLn, readFile)
 import Prelude (Num((*), (+), (-)), error, fromIntegral)
 
-#if __GLASGOW_HASKELL__ < 709
-import Control.Applicative ((<$>))
-#endif
 import qualified Control.Exception as E
 import Data.Bits
 import qualified Data.ByteString as BS

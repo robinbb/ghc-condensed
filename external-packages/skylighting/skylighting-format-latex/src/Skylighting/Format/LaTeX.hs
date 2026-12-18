@@ -29,9 +29,6 @@ import Data.Text (Text)
 import qualified Data.Text as Text
 import Skylighting.Types
 import Text.Printf
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup
-#endif
 
 formatLaTeX :: Bool -> [SourceLine] -> Text
 formatLaTeX inline = Text.intercalate (Text.singleton '\n')

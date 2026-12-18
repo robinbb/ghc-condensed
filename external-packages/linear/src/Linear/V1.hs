@@ -59,9 +59,6 @@ import Linear.Vector
 import Prelude hiding (sum)
 import System.Random (Random(..), Uniform)
 import System.Random.Stateful (UniformRange(..))
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 
 import qualified Data.Vector.Generic.Mutable as M
 import qualified Data.Vector.Generic as G
@@ -100,9 +97,7 @@ newtype V1 a = V1 a
 
 instance Foldable V1 where
   foldMap f (V1 a) = f a
-#if MIN_VERSION_base(4,13,0)
   foldMap' f (V1 a) = f a
-#endif
   null _ = False
   length _ = 1
 
@@ -142,10 +137,6 @@ instance Bind V1 where
   {-# INLINE (>>-) #-}
 
 instance Monad V1 where
-#if !(MIN_VERSION_base(4,11,0))
-  return = V1
-  {-# INLINE return #-}
-#endif
   V1 a >>= f = f a
   {-# INLINE (>>=) #-}
 
@@ -281,11 +272,6 @@ instance WithIndex.TraversableWithIndex (E V1) V1 where
   itraverse f (V1 a) = V1 <$> f ex a
   {-# INLINE itraverse #-}
 
-#if !MIN_VERSION_lens(5,0,0)
-instance Lens.FunctorWithIndex     (E V1) V1 where imap      = WithIndex.imap
-instance Lens.FoldableWithIndex    (E V1) V1 where ifoldMap  = WithIndex.ifoldMap
-instance Lens.TraversableWithIndex (E V1) V1 where itraverse = WithIndex.itraverse
-#endif
 
 type instance Index (V1 _) = E V1
 type instance IxValue (V1 a) = a
@@ -388,7 +374,4 @@ instance Semigroup a => Semigroup (V1 a) where
 
 instance Monoid a => Monoid (V1 a) where
   mempty = pure mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = liftA2 mappend
-#endif
 

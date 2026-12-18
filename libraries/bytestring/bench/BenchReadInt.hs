@@ -25,9 +25,6 @@ import qualified Data.ByteString.Char8                 as S
 import qualified Data.ByteString.Lazy.Char8            as L
 import Test.Tasty.Bench
 import Data.Word
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup((<>)))
-#endif
 
 ------------------------------------------------------------------------------
 -- Benchmark

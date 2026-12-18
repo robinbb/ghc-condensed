@@ -28,9 +28,6 @@ import           Prettyprinter                 (Pretty (..))
 import qualified Prettyprinter                 as New
 import qualified Prettyprinter.Render.Terminal as NewT
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 
 type Doc = New.Doc NewT.AnsiStyle
 type SimpleDoc = New.SimpleDocStream NewT.AnsiStyle

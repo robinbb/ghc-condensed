@@ -14,13 +14,7 @@ import qualified GHC.List as List
 
 -- | Compute the size of the list
 length :: [a] -> CountOf a
-#if MIN_VERSION_base(4,8,0)
 length = CountOf . List.foldl' (\c _ -> c+1) 0
-#else
-length = CountOf . loop 0
-  where loop !acc []     = acc
-        loop !acc (_:xs) = loop (1+acc) xs
-#endif
 
 null :: [a] -> Bool
 null []    = True

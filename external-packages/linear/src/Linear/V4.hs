@@ -53,9 +53,6 @@ import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
                 Num(abs, fromInteger, negate, signum, (*), (+), (-)), seq,
                 undefined)
 
-#if !MIN_VERSION_base(4,18,0)
-import Control.Applicative
-#endif
 import Control.DeepSeq (NFData(rnf))
 import Control.Monad (liftM)
 import Control.Monad.Fix
@@ -73,9 +70,6 @@ import Data.Functor.Rep
 import qualified Data.Functor.WithIndex as WithIndex
 import Data.Hashable
 import Data.Hashable.Lifted
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 import Data.Semigroup.Foldable
 import Data.Serialize as Cereal
 import qualified Data.Traversable.WithIndex as WithIndex
@@ -124,10 +118,8 @@ instance Functor V4 where
 instance Foldable V4 where
   foldMap f (V4 a b c d) = f a `mappend` f b `mappend` f c `mappend` f d
   {-# INLINE foldMap #-}
-#if MIN_VERSION_base(4,13,0)
   foldMap' f (V4 a b c d) = ((f a `mappend` f b) `mappend` f c) `mappend` f d
   {-# INLINE foldMap' #-}
-#endif
   null _ = False
   length _ = 4
 
@@ -191,10 +183,6 @@ instance Bind V4 where
   {-# INLINE (>>-) #-}
 
 instance Monad V4 where
-#if !(MIN_VERSION_base(4,11,0))
-  return a = V4 a a a a
-  {-# INLINE return #-}
-#endif
   V4 a b c d >>= f = V4 a' b' c' d' where
     V4 a' _ _ _ = f a
     V4 _ b' _ _ = f b
@@ -545,11 +533,6 @@ instance WithIndex.TraversableWithIndex (E V4) V4 where
   itraverse f (V4 a b c d) = V4 <$> f ex a <*> f ey b <*> f ez c <*> f ew d
   {-# INLINE itraverse #-}
 
-#if !MIN_VERSION_lens(5,0,0)
-instance Lens.FunctorWithIndex     (E V4) V4 where imap      = WithIndex.imap
-instance Lens.FoldableWithIndex    (E V4) V4 where ifoldMap  = WithIndex.ifoldMap
-instance Lens.TraversableWithIndex (E V4) V4 where itraverse = WithIndex.itraverse
-#endif
 
 type instance Index (V4 _) = E V4
 type instance IxValue (V4 a) = a
@@ -665,7 +648,4 @@ instance Semigroup a => Semigroup (V4 a) where
 
 instance Monoid a => Monoid (V4 a) where
   mempty = pure mempty
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = liftA2 mappend
-#endif
 

@@ -46,18 +46,11 @@ import Data.ByteString.Internal (c_strlen)
 import Control.Monad
 import Control.Exception
 import System.OsPath.Posix as PS
-#if MIN_VERSION_filepath(1, 5, 0)
 import "os-string" System.OsString.Data.ByteString.Short as BSS
-#else
-import "filepath" System.OsPath.Data.ByteString.Short as BSS
-#endif
 import Prelude hiding (FilePath)
 import System.OsString.Internal.Types (PosixString(..), data PS)
 import GHC.IO.Exception
 
-#if !MIN_VERSION_base(4, 11, 0)
-import Data.Monoid ((<>))
-#endif
 
 
 withFilePath :: PosixPath -> (CString -> IO a) -> IO a

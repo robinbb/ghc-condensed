@@ -97,13 +97,8 @@ compute vecList tag =
 
                            (# dx,dy,dz #) = (# x'-x, y'-y, z'-z #)
                            eps = 0.005
-#if 1
                            distanceSq = dx^2 + dy^2 + dz^2 + eps
                            factor = 1/sqrt(distanceSq ^ 3)
-#else
-                           distanceSq = dx*dx + dy*dy + dz*dz + eps
-                           factor = 1/sqrt(distanceSq * distanceSq * distanceSq)
-#endif
                            (# px,py,pz #) = (# factor * dx, factor * dy, factor *dz #)
 
                        in loop (i+1) (ax+px) (ay+py) (az+pz)

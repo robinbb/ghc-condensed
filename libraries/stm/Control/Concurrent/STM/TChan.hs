@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -20,7 +18,6 @@
 -----------------------------------------------------------------------------
 
 module Control.Concurrent.STM.TChan (
-#ifdef __GLASGOW_HASKELL__
         -- * TChans
         TChan,
 
@@ -40,7 +37,6 @@ module Control.Concurrent.STM.TChan (
         writeTChan,
         unGetTChan,
         isEmptyTChan
-#endif
   ) where
 
 import Control.Monad ((>>=), (>>))
@@ -52,7 +48,6 @@ import Data.Eq (Eq)
 import System.IO (IO)
 import Prelude (error)
 
-#ifdef __GLASGOW_HASKELL__
 import GHC.Conc
 
 
@@ -213,4 +208,3 @@ cloneTChan (TChan read write) = do
   readpos <- readTVar read
   new_read <- newTVar readpos
   return (TChan new_read write)
-#endif

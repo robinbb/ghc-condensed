@@ -52,9 +52,7 @@ import Data.Data
 import Data.Generics.Aliases
 import Data.Functor.Identity (Identity(..))
 
-#ifdef __GLASGOW_HASKELL__
 import Prelude hiding ( GT )
-#endif
 
 ------------------------------------------------------------------------------
 

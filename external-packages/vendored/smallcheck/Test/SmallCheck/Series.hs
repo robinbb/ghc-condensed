@@ -221,9 +221,7 @@ import Text.Show (Show, showsPrec, show)
 import Foreign.C.Types (CFloat(CFloat), CDouble(CDouble), CChar(CChar), CSChar(CSChar), CUChar(CUChar), CShort(CShort), CUShort(CUShort), CInt(CInt), CUInt(CUInt), CLong(CLong), CULong(CULong), CPtrdiff(CPtrdiff), CSize(CSize), CWchar(CWchar), CSigAtomic(CSigAtomic), CLLong(CLLong), CULLong(CULLong), CIntPtr(CIntPtr), CUIntPtr(CUIntPtr), CIntMax(CIntMax), CUIntMax(CUIntMax), CClock(CClock), CTime(CTime), CUSeconds(CUSeconds), CSUSeconds(CSUSeconds), CBool(CBool))
 import GHC.Generics (Generic, (:+:)(L1, R1), (:*:)((:*:)), C1, K1(K1), unK1, M1(M1), unM1, U1(U1), V1, Rep, to, from)
 
-#if MIN_VERSION_base(4,18,0)
 import Data.Tuple (Solo(MkSolo))
-#endif
 
 ------------------------------
 -- Main types and classes
@@ -1283,14 +1281,12 @@ instance (Monad m, Serial m a) => Serial m (Identity a) where
 instance (Monad m, CoSerial m a) => CoSerial m (Identity a) where
   coseries rs = newtypeAlts rs >>- \f -> return $ \(Identity x) -> f x
 
-#if MIN_VERSION_base(4,18,0)
 -- | @since 1.2.2
 instance (Monad m, Serial m a) => Serial m (Solo a) where
   series = newtypeCons MkSolo
 -- | @since 1.2.2
 instance (Monad m, CoSerial m a) => CoSerial m (Solo a) where
   coseries rs = newtypeAlts rs >>- \f -> return $ \(MkSolo x) -> f x
-#endif
 
 -- | @since 1.2.2
 instance (Monad m, Serial m a) => Serial m (ZipList a) where

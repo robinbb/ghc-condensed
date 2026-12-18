@@ -42,15 +42,10 @@ import Data.Bits ((.|.))
 import Foreign.C
 import Foreign.Ptr
 import Foreign.ForeignPtr
-#if MIN_VERSION_base(4,7,0)
 import Foreign.ForeignPtr.Unsafe
-#endif
 import Foreign.Marshal.Alloc
 import qualified System.Posix.Internals as Posix
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative
-#endif
 import Control.Exception (mask_, throwIO, Exception, finally)
 import Control.Monad
 import Control.Monad.IO.Class
@@ -63,7 +58,7 @@ import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Internal as B
 import qualified Data.ByteString.Unsafe as BU
 
-#if WINDOWS && __GLASGOW_HASKELL__ >= 806
+#if WINDOWS
 import System.Directory (removeFile)
 import qualified Control.Exception
 #endif
@@ -792,7 +787,7 @@ encodeFileWith opts filePath =
       when (res /= 0) $ throwIO $ YamlException $ "could not close file: " ++ filePath
 
     getFile = do
-#if WINDOWS && __GLASGOW_HASKELL__ >= 806
+#if WINDOWS
         -- See: https://github.com/snoyberg/yaml/issues/178#issuecomment-550180027
         removeFile filePath `Control.Exception.catch`
           (\(_ :: Control.Exception.IOException) -> pure ())

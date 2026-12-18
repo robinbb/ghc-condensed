@@ -52,8 +52,6 @@ library
     pretty         >= 1    &&  < 2,
     text
   ghc-options: -Wall -O2
-  if impl(ghc < 7.4)
-    cpp-options: -DNO_GENERICS
   build-tool-depends: happy:happy
   build-tools: happy
 

@@ -4,11 +4,7 @@
 {-# LANGUAGE DeriveFunctor     #-}
 {-# LANGUAGE DeriveTraversable #-}
 {-# LANGUAGE OverloadedStrings #-}
-#if __GLASGOW_HASKELL__ >=704
 {-# LANGUAGE Safe              #-}
-#elif __GLASGOW_HASKELL__ >=702
-{-# LANGUAGE Trustworthy       #-}
-#endif
 -- | Regular-expression with fixed points.
 module RERE.Type (
     -- * Regular expression type
@@ -64,15 +60,7 @@ import RERE.Absurd
 import RERE.Tuples
 import RERE.Var
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative (Applicative (..), (<$>))
-import Data.Foldable       (Foldable)
-import Data.Traversable    (Traversable (..))
-#endif
 
-#if !MIN_VERSION_base(4,11,0)
-import Data.Semigroup (Semigroup (..))
-#endif
 
 (<&>) :: Functor f => f a -> (a -> b) -> f b
 (<&>) = flip fmap

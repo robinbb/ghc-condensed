@@ -30,5 +30,4 @@ library
         serialise >= 0.2 && < 0.3,
         tls >= 2.4.13 && < 2.6
 
-    if impl(ghc >=8)
-        default-extensions: Strict StrictData
+    default-extensions: Strict StrictData

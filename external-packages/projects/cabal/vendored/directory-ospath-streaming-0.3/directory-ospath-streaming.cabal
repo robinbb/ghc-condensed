@@ -82,23 +82,19 @@ common ghc-options
     -Wno-safe
     -Wno-unsafe
 
-  if impl(ghc >= 8.8)
-    ghc-options:
-      -Wno-missing-deriving-strategies
+  ghc-options:
+    -Wno-missing-deriving-strategies
 
-  if impl(ghc >= 8.10)
-    ghc-options:
-      -Wno-missing-safe-haskell-mode
-      -Wno-prepositive-qualified-module
+  ghc-options:
+    -Wno-missing-safe-haskell-mode
+    -Wno-prepositive-qualified-module
 
-  if impl(ghc >= 9.2)
-    ghc-options:
-      -Wno-missing-kind-signatures
+  ghc-options:
+    -Wno-missing-kind-signatures
 
-  if impl(ghc >= 9.8)
-    ghc-options:
-      -Wno-missing-role-annotations
-      -Wno-missing-poly-kind-signatures
+  ghc-options:
+    -Wno-missing-role-annotations
+    -Wno-missing-poly-kind-signatures
 
 common depends-on-filepath
   if flag(os-string)

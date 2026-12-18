@@ -120,8 +120,6 @@ library
     if flag(x509)
         build-depends: crypton-x509
 
-    if impl(ghc <8)
-        build-depends: semigroups
 
     if flag(network-bytestring)
         build-depends:
@@ -147,8 +145,7 @@ library
         other-modules: Network.Wai.Handler.Warp.MultiMap
         build-depends: unix
 
-    if impl(ghc >=8)
-        default-extensions: Strict StrictData
+    default-extensions: Strict StrictData
 
     if flag(include-warp-version)
         cpp-options: -DINCLUDE_WARP_VERSION

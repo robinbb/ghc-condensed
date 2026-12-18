@@ -1,14 +1,10 @@
 {-# OPTIONS_GHC -Wno-type-defaults #-}
 {-# LANGUAGE CPP                   #-}
-#if __GLASGOW_HASKELL__ >= 904
 {-# LANGUAGE TypeOperators         #-}
-#endif
 {-# LANGUAGE TemplateHaskell       #-}
 {-# LANGUAGE TypeApplications      #-}
 
-#if 1
 {-# LANGUAGE QuantifiedConstraints #-}
-#endif
 
 -- | Tests stuff mostly by just compiling correctly
 import Control.Monad (fail, (>>=))
@@ -52,7 +48,6 @@ $(either error return $ Meta.parseDecsWithMode (Parser.defaultParseMode { Parser
    ["tenStr :: String"
    ,"tenStr = show @Int 10"])
 
-#if 1
 $(either error return $ Meta.parseDecsWithMode
   (Parser.defaultParseMode { Parser.extensions = [Extension.EnableExtension Extension.QuantifiedConstraints, Extension.EnableExtension Extension.ExplicitForAll] })
   $ unlines
@@ -61,11 +56,6 @@ $(either error return $ Meta.parseDecsWithMode
   ,"  eq1 = (==)"
   ,""
   ,"instance Eq1 []"])
-#else
-$(either error return $ Meta.parseDecs $ unlines
-  ["eq1 :: [Int] -> [Int] -> Bool"
-  ,"eq1 = (==)"])
-#endif
 
 $(either error return $ Meta.parseDecsWithMode
   (Parser.defaultParseMode { Parser.extensions = [Extension.EnableExtension Extension.GADTs] })

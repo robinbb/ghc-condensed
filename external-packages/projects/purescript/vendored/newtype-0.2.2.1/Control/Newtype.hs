@@ -211,14 +211,12 @@ instance Newtype (Compose f g a) (f (g a)) where
   pack = Compose
   unpack (Compose x) = x
 
-#if MIN_VERSION_base(4,12,0)
 -- | __NOTE__: Type & instance only available with @base ≥ 4.12.0@
 --
 -- @since 0.2.1.0
 instance Newtype (Ap f a) (f a) where
   pack = Ap
   unpack (Ap x) = x
-#endif
 
 -- TODO
 --  Data.Semigroup

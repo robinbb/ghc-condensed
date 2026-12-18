@@ -8,11 +8,11 @@
 /*
  * On GHC and MicroHs, include MachDeps.h to get WORD_SIZE_IN_BITS macro.
  */
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
+#if defined(__GLASGOW_HASKELL__)
 #include "MachDeps.h"
 #endif
 
-#if defined(__GLASGOW_HASKELL__) || defined(__MHS__)
+#if defined(__GLASGOW_HASKELL__)
 #define DEFINE_PATTERN_SYNONYMS 1
 #endif
 

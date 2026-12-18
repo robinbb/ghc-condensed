@@ -39,10 +39,6 @@ import Prelude (Float, Fractional((/)), Integral(div, mod),
                 Num(abs, (*), (+), (-)), RealFrac(round), fromIntegral, odd,
                 undefined, (^))
 
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid( mempty )
-import Control.Applicative( (<$>) )
-#endif
 
 import Control.Arrow( first )
 import Control.Monad( replicateM, when, foldM_, forM_, void )
@@ -537,11 +533,7 @@ makeBitfield mask = Bitfield mask shiftBits scale
 
 -- | Helper method to cast a 'B.ByteString' to a 'VS.Vector' of some type.
 castByteString :: VS.Storable a => B.ByteString -> VS.Vector a
-#if MIN_VERSION_bytestring(0,11,0)
 castByteString (BI.BS fp len) = VS.unsafeCast $ VS.unsafeFromForeignPtr fp 0 len
-#else
-castByteString (BI.PS fp offset len) = VS.unsafeCast $ VS.unsafeFromForeignPtr fp offset len
-#endif
 
 decodeImageRGBA8 :: RGBABmpFormat -> BmpV5Header -> B.ByteString -> Image PixelRGBA8
 decodeImageRGBA8 pixelFormat (BmpV5Header { width = w, height = h, bitPerPixel = bpp }) str = Image wi hi stArray where
@@ -908,11 +900,7 @@ decodeBitmapWithHeaders fileHdr hdr = do
       a          -> fail $ "Can't handle BMP file " ++ show a
 
 -- | Decode a bitfield. Will fail if the bitfield is empty.
-#if MIN_VERSION_base(4,13,0)
 getBitfield :: (FiniteBits t, Integral t, Num t, MonadFail m) => t -> m (Bitfield t)
-#else
-getBitfield :: (FiniteBits t, Integral t, Num t, Monad m) => t -> m (Bitfield t)
-#endif
 getBitfield 0 = fail $
   "Codec.Picture.Bitmap.getBitfield: bitfield cannot be 0"
 getBitfield w = return (makeBitfield w)

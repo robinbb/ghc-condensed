@@ -41,9 +41,6 @@ import Control.Monad.Error.Class
 import Data.Functor.Plus
 import qualified Data.Monoid as M
 
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup (Semigroup(..))
-#endif
 
 ------------------------------------------------------------------------------
 -- Catching
@@ -198,10 +195,6 @@ instance Monad m => Plus (Handler e m) where
 instance Monad m => M.Monoid (Handler e m a) where
   mempty = zero
   {-# INLINE mempty #-}
-#if !(MIN_VERSION_base(4,11,0))
-  mappend = (<!>)
-  {-# INLINE mappend #-}
-#endif
 
 instance Handleable e m (Handler e m) where
   handler = Handler . preview

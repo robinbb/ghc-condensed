@@ -44,12 +44,8 @@ import Network.CGI.Protocol (runCGIEnvFPS)
 
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy.Char8 as Lazy
-#if __GLASGOW_HASKELL__ >= 608
 import qualified Data.ByteString.Internal as BSB
 import qualified Data.ByteString.Unsafe   as BSB
-#else
-import qualified Data.ByteString.Base as BSB
-#endif
 
 -- For debugging
 import Control.Concurrent ( myThreadId )

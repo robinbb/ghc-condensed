@@ -13,12 +13,8 @@ module Partial(Partial) where
 -- We never support GHC 7.10.2 style because that requires users to pass the FlexibleContexts
 -- extension
 
-#if __GLASGOW_HASKELL__ >= 800
 
 import GHC.Stack
-#else
-import GHC.Exts
-#endif
 
 -- | A constraint which documents that a function is partial, and on GHC 8.0
 --   and above produces a stack trace on failure. For example:
@@ -32,8 +28,4 @@ import GHC.Exts
 --   When using 'Partial' with GHC 7.8 or below you need to enable the
 --   language feature @ConstraintKinds@, e.g. @{-\# LANGUAGE ConstraintKinds \#-}@
 --   at the top of the file.
-#if __GLASGOW_HASKELL__ >= 800
 type Partial = HasCallStack
-#else
-type Partial = (() :: Constraint)
-#endif

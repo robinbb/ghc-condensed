@@ -61,25 +61,6 @@ readFileBinary file = do
 
 -- Strict file reading
 
-#if __GLASGOW_HASKELL__ < 811
--- readFile' and hGetContents' were added in GHC 9.0
-
--- | A strict version of 'hGetContents'.
-hGetContents' :: Handle -> IO String
-hGetContents' h = do
-    s <- hGetContents h
-    void $ evaluate $ length s
-    pure s
-
--- | A strict version of 'readFile'. When the string is produced, the entire
---   file will have been read into memory and the file handle will have been closed.
---   Closing the file handle does not rely on the garbage collector.
---
--- > \(filter isHexDigit -> s) -> fmap (== s) $ withTempFile $ \file -> do writeFile file s; readFile' file
-readFile' :: FilePath -> IO String
-readFile' file = withFile file ReadMode hGetContents'
-
-#endif
 
 -- | A strict version of 'readFileEncoding', see 'readFile'' for details.
 readFileEncoding' :: TextEncoding -> FilePath -> IO String

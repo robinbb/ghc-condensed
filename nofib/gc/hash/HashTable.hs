@@ -36,17 +36,12 @@ module HashTable
         longestChain
  ) where
 
-#ifdef __GLASGOW_HASKELL__
 import GHC.Base hiding (mapM)
-#else
-import Prelude  hiding  ( lookup )
-#endif
 import Data.Tuple       ( fst )
 import Data.Bits
 import Data.List        ( maximumBy, length, concat, foldl', partition )
 import Data.Int         ( Int32 )
 
-#if defined(__GLASGOW_HASKELL__)
 import GHC.Num
 import GHC.Real         ( fromIntegral )
 import GHC.Show         ( Show(..) )
@@ -55,12 +50,6 @@ import GHC.Int          ( Int64 )
 import GHC.IO
 import GHC.IOArray
 import GHC.IORef
-#else
-import Data.Char        ( ord )
-import Data.IORef       ( IORef, newIORef, readIORef, writeIORef )
-import System.IO.Unsafe ( unsafePerformIO )
-import Data.Int         ( Int64 )
-#endif
 import Control.Monad    ( mapM, mapM_, sequence_ )
 
 
@@ -77,7 +66,7 @@ newMutArray   :: (Int32, Int32) -> a -> IO (MutArray a)
 newMutArray = newIOArray
 type MutArray a = IOArray Int32 a
 type HTArray a = MutArray a
-#if defined(DEBUG) || defined(__NHC__)
+#if defined(DEBUG)
 readHTArray  = readIOArray
 writeMutArray = writeIOArray
 #else

@@ -179,10 +179,6 @@ import GHC.Boot.TH.Lib hiding
 
   , conP
 
-#if __GLASGOW_HASKELL__ < 1001
-  , Role
-  , InjectivityAnn
-#endif
   )
 import qualified GHC.Boot.TH.Lib as Internal
 import Language.Haskell.TH.Syntax

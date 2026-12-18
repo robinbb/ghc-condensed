@@ -33,9 +33,7 @@ import System.IO (FilePath)
 import Prelude (Num((-)))
 
 import Control.Monad.State.Strict (evalStateT)
-#if MIN_VERSION_base64(1,0,0)
 import Data.Base64.Types (extractBase64)
-#endif
 import Data.Bifunctor (first)
 import Data.Foldable (toList)
 import Data.List (dropWhileEnd, unfoldr)
@@ -218,9 +216,7 @@ toBloodhoundJson ts =
   where
     -- decodeBase64EncodedText is defined in add-form.hamlet
     b64wrap = ("decodeBase64EncodedText(\""<>) . (<>"\")") .
-#if MIN_VERSION_base64(1,0,0)
       extractBase64 .
-#endif
       encodeBase64
 
 zipDefault :: a -> [a] -> [a] -> [(a, a)]

@@ -23,15 +23,7 @@ import Control.Monad.ST
 import Data.Array.ST
 import Data.Array.Base (unsafeRead, unsafeWrite)
 
-#ifdef __GLASGOW_HASKELL__
 import GHC.Arr (unsafeIndex)
-#else
-import Data.Ix (index)
-
-{-# INLINE unsafeIndex #-}
-unsafeIndex :: Ix i => (i, i) -> i -> Int
-unsafeIndex = index
-#endif
 
 
 {-# INLINE unsafeReadArray #-}

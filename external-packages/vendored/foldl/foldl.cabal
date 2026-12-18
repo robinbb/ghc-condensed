@@ -35,9 +35,6 @@ Library
         profunctors  >= 4.3.2    && < 5.7 ,
         semigroupoids >= 1.0     && < 6.1 ,
         comonad      >= 4.0      && < 6
-    if impl(ghc < 8.0)
-        Build-Depends:
-            semigroups   >= 0.17 && < 1.20
     Exposed-Modules:
         Control.Foldl,
         Control.Foldl.ByteString,

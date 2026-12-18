@@ -110,9 +110,7 @@ import qualified Data.ByteString.Short as BS
 
 import qualified Control.Applicative as A
 import Data.Array.Unboxed
-#if MIN_VERSION_base(4,9,0)
 import qualified Data.Semigroup as M
-#endif
 import qualified Data.Monoid as M
 import qualified Data.Foldable as F
 import Data.Word
@@ -126,19 +124,7 @@ import qualified Data.Sequence          as Seq
 import qualified Data.Set               as Set
 import qualified Data.Tree              as T
 
-#if !(MIN_VERSION_base(4,8,0))
-import Control.Applicative
-import Data.Foldable (foldMap)
-import Data.Monoid
-#endif
 
-#if !(MIN_VERSION_bytestring(0,10,0))
-import Foreign.ForeignPtr (withForeignPtr)
-import Foreign.Marshal.Utils (copyBytes)
-import Foreign.Ptr (plusPtr)
-import qualified Data.ByteString.Internal as S
-import qualified Data.ByteString.Lazy.Internal as L
-#endif
 
 ------------------------------------------------------------------------
 
@@ -191,20 +177,14 @@ instance Monad PutM where
     (>>) = (*>)
     {-# INLINE (>>) #-}
 
-#if MIN_VERSION_base(4,9,0)
 instance M.Semigroup (PutM ()) where
     (<>) = (*>)
     {-# INLINE (<>) #-}
-#endif
 
 instance Monoid (PutM ()) where
     mempty = pure ()
     {-# INLINE mempty #-}
 
-#if !(MIN_VERSION_base(4,11,0))
-    mappend = (*>)
-    {-# INLINE mappend #-}
-#endif
 
 tell :: Putter Builder
 tell b = Put $! PairS () b
@@ -477,20 +457,4 @@ putNested putLen putVal = do
 
 {-# INLINE lazyToStrictByteString #-}
 lazyToStrictByteString :: L.ByteString -> S.ByteString
-#if MIN_VERSION_bytestring(0,10,0)
 lazyToStrictByteString = L.toStrict
-#else
-lazyToStrictByteString = packChunks
-
--- packChunks is taken from the blaze-builder package.
-
--- | Pack the chunks of a lazy bytestring into a single strict bytestring.
-packChunks :: L.ByteString -> S.ByteString
-packChunks lbs = S.unsafeCreate (fromIntegral $ L.length lbs) (copyChunks lbs)
-  where
-    copyChunks !L.Empty                         !_pf = return ()
-    copyChunks !(L.Chunk (S.PS fpbuf o l) lbs') !pf  = do
-        withForeignPtr fpbuf $ \pbuf ->
-            copyBytes pf (pbuf `plusPtr` o) l
-        copyChunks lbs' (pf `plusPtr` l)
-#endif

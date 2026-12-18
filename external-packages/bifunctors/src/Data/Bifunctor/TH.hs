@@ -727,9 +727,7 @@ buildTypeInstance biClass tyConName dataCxt instTysOrig variant = do
         Newtype         -> return False
         DataInstance    -> return True
         NewtypeInstance -> return True
-#if MIN_VERSION_th_abstraction(0,5,0)
         Datatype.TypeData -> typeDataError tyConName
-#endif
 
     let remainingTysOrigSubst' :: [Type]
         -- See Note [Kind signatures in derived instances] for an explanation
@@ -1319,7 +1317,5 @@ mkSimpleTupleCase matchForCon tupSort insides x = do
 -- Adapt to the type of ConP changing in template-haskell-2.18.0.0.
 conPCompat :: Name -> [Pat] -> Pat
 conPCompat n pats = ConP n
-#if MIN_VERSION_template_haskell(2,18,0)
                          []
-#endif
                          pats

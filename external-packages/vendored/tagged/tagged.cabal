@@ -53,10 +53,9 @@ library
   exposed-modules:
     Data.Tagged
 
-  if impl(ghc >= 9.0)
-    -- these flags may abort compilation with GHC-8.10
-    -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
-    ghc-options: -Winferred-safe-imports -Wmissing-safe-haskell-mode
+  -- these flags may abort compilation with GHC-8.10
+  -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/3295
+  ghc-options: -Winferred-safe-imports -Wmissing-safe-haskell-mode
 
   if flag(deepseq)
     build-depends: deepseq >= 1.1 && < 1.6

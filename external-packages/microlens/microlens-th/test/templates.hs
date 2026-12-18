@@ -352,7 +352,6 @@ declareLenses [d|
 checkMochi :: Iso' (Associated Int) Double
 checkMochi = mochi
 
-#if __GLASGOW_HASKELL__ >= 706
 declareFields [d|
   data DeclaredFields f a
     = DeclaredField1 { declaredFieldsA0 :: f a    , declaredFieldsB0 :: Int }
@@ -377,7 +376,6 @@ checkB0' = b0
 
 checkC0' :: Traversal' (DeclaredFields f a) String
 checkC0' = c0
-#endif
 
 declareFields [d|
     data Aardvark = Aardvark { aardvarkAlbatross :: Int }

@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP, BangPatterns,
              ForeignFunctionInterface, MagicHash, UnboxedTuples,
              UnliftedFFITypes #-}
-#if __GLASGOW_HASKELL__ >= 703
 {-# LANGUAGE Unsafe #-}
-#endif
 {-# OPTIONS_HADDOCK hide #-}
 
 -- |
@@ -42,52 +40,30 @@ import Prelude (fromInteger, fromRational, negate)
 import Data.ByteString.Internal (ByteString(..), inlinePerformIO)
 
 import Data.Data        (Data(..), mkNoRepType)
-#if MIN_VERSION_base(4,9,0)
 import Data.Semigroup   (Semigroup((<>)))
-#endif
 import Data.Monoid      (Monoid(..))
 import Data.String      (IsString(..))
 import Control.DeepSeq  (NFData(..))
 import qualified Data.List as List (length)
-#if MIN_VERSION_base(4,7,0)
 import Foreign.C.Types  (CSize(..), CInt(..))
-#elif MIN_VERSION_base(4,4,0)
-import Foreign.C.Types  (CSize(..), CInt(..), CLong(..))
-#else
-import Foreign.C.Types  (CSize, CInt, CLong)
-#endif
 import Foreign.Ptr
 import Foreign.ForeignPtr (touchForeignPtr)
-#if MIN_VERSION_base(4,5,0)
 import Foreign.ForeignPtr.Unsafe (unsafeForeignPtrToPtr)
-#else
-import Foreign.ForeignPtr (unsafeForeignPtrToPtr)
-#endif
 
-#if MIN_VERSION_base(4,5,0)
 import qualified GHC.Exts
-#endif
 import GHC.Exts ( Int(I#), Int#, Ptr(Ptr), Addr#, Char(C#)
                 , State#, RealWorld
                 , ByteArray#, MutableByteArray#
                 , newByteArray#
-#if MIN_VERSION_base(4,6,0)
                 , newPinnedByteArray#
                 , byteArrayContents#
                 , unsafeCoerce#
-#endif
-#if MIN_VERSION_base(4,3,0)
                 , sizeofByteArray#
-#endif
                 , indexWord8Array#, indexCharArray#
                 , writeWord8Array#, writeCharArray#
                 , unsafeFreezeByteArray# )
 import GHC.IO
-#if MIN_VERSION_base(4,6,0)
 import GHC.ForeignPtr (ForeignPtr(ForeignPtr), ForeignPtrContents(PlainPtr))
-#else
-import GHC.ForeignPtr (mallocPlainForeignPtrBytes)
-#endif
 import GHC.ST         (ST(ST), runST)
 import GHC.Word
 
@@ -112,16 +88,8 @@ import Prelude ( Eq(..), Ord(..), Ordering(..), Read(..), Show(..)
 -- more flexible and it supports a wide range of operations.
 --
 data ShortByteString = SBS ByteArray#
-#if !(MIN_VERSION_base(4,3,0))
-           {-# UNPACK #-} !Int  -- ^ Prior to ghc-7.0.x, 'ByteArray#'s reported
-                                -- their length rounded up to the nearest word.
-                                -- This means we have to store the true length
-                                -- separately, wasting a word.
-#define LEN(x) (x)
-#else
 #define _len   /* empty */
 #define LEN(x) /* empty */
-#endif
 
 -- The ByteArray# representation is always word sized and aligned but with a
 -- known byte length. Our representation choice for ShortByteString is to leave
@@ -135,18 +103,12 @@ instance Eq ShortByteString where
 instance Ord ShortByteString where
     compare = compareBytes
 
-#if MIN_VERSION_base(4,9,0)
 instance Semigroup ShortByteString where
     (<>)    = append
-#endif
 
 instance Monoid ShortByteString where
     mempty  = empty
-#if MIN_VERSION_base(4,9,0)
     mappend = (<>)
-#else
-    mappend = append
-#endif
     mconcat = concat
 
 instance NFData ShortByteString where
@@ -176,11 +138,7 @@ empty = create 0 (\_ -> return ())
 
 -- | /O(1)/ The length of a 'ShortByteString'.
 length :: ShortByteString -> Int
-#if MIN_VERSION_base(4,3,0)
 length (SBS barr#) = I# (sizeofByteArray# barr#)
-#else
-length (SBS _ len) = len
-#endif
 
 -- | /O(1)/ Test whether a 'ShortByteString' is empty.
 null :: ShortByteString -> Bool
@@ -243,23 +201,12 @@ fromShort !sbs = unsafeDupablePerformIO (fromShortIO sbs)
 
 fromShortIO :: ShortByteString -> IO ByteString
 fromShortIO sbs = do
-#if MIN_VERSION_base(4,6,0)
     let len = length sbs
     mba@(MBA# mba#) <- stToIO (newPinnedByteArray len)
     stToIO (copyByteArray (asBA sbs) 0 mba 0 len)
     let fp = ForeignPtr (byteArrayContents# (unsafeCoerce# mba#))
                         (PlainPtr mba#)
     return (PS fp 0 len)
-#else
-    -- Before base 4.6 ForeignPtrContents is not exported from GHC.ForeignPtr
-    -- so we cannot get direct access to the mbarr#
-    let len = length sbs
-    fptr <- mallocPlainForeignPtrBytes len
-    let ptr = unsafeForeignPtrToPtr fptr
-    stToIO (copyByteArrayToAddr (asBA sbs) 0 ptr len)
-    touchForeignPtr fptr
-    return (PS fptr 0 len)
-#endif
 
 
 ------------------------------------------------------------------------
@@ -453,12 +400,10 @@ newByteArray (I# len#) =
     ST $ \s -> case newByteArray# len# s of
                  (# s, mba# #) -> (# s, MBA# mba# #)
 
-#if MIN_VERSION_base(4,6,0)
 newPinnedByteArray :: Int -> ST s (MBA s)
 newPinnedByteArray (I# len#) =
     ST $ \s -> case newPinnedByteArray# len# s of
                  (# s, mba# #) -> (# s, MBA# mba# #)
-#endif
 
 unsafeFreezeByteArray :: MBA s -> ST s BA
 unsafeFreezeByteArray (MBA# mba#) =
@@ -520,79 +465,12 @@ copyByteArray#       :: ByteArray# -> Int#
                      -> Int#
                      -> State# s -> State# s
 
-#if MIN_VERSION_base(4,7,0)
 
 -- These exist as real primops in ghc-7.8, and for before that we use
 -- FFI to C memcpy.
 copyAddrToByteArray# = GHC.Exts.copyAddrToByteArray#
 copyByteArrayToAddr# = GHC.Exts.copyByteArrayToAddr#
 
-#else
 
-copyAddrToByteArray# src dst dst_off len s =
-  unIO_ (memcpy_AddrToByteArray dst (clong dst_off) src 0 (csize len)) s
-
-copyAddrToByteArray0 :: Addr# -> MutableByteArray# s -> Int#
-                     -> State# RealWorld -> State# RealWorld
-copyAddrToByteArray0 src dst len s =
-  unIO_ (memcpy_AddrToByteArray0 dst src (csize len)) s
-
-{-# INLINE [0] copyAddrToByteArray# #-}
-{-# RULES "copyAddrToByteArray# dst_off=0"
-      forall src dst len s.
-          copyAddrToByteArray# src dst 0# len s
-        = copyAddrToByteArray0 src dst    len s  #-}
-
-foreign import ccall unsafe "fpstring.h bytestring_builder_memcpy_offsets"
-  memcpy_AddrToByteArray :: MutableByteArray# s -> CLong -> Addr# -> CLong -> CSize -> IO ()
-
-foreign import ccall unsafe "string.h memcpy"
-  memcpy_AddrToByteArray0 :: MutableByteArray# s -> Addr# -> CSize -> IO ()
-
-
-copyByteArrayToAddr# src src_off dst len s =
-  unIO_ (memcpy_ByteArrayToAddr dst 0 src (clong src_off) (csize len)) s
-
-copyByteArrayToAddr0 :: ByteArray# -> Addr# -> Int#
-                     -> State# RealWorld -> State# RealWorld
-copyByteArrayToAddr0 src dst len s =
-  unIO_ (memcpy_ByteArrayToAddr0 dst src (csize len)) s
-
-{-# INLINE [0] copyByteArrayToAddr# #-}
-{-# RULES "copyByteArrayToAddr# src_off=0"
-      forall src dst len s.
-          copyByteArrayToAddr# src 0# dst len s
-        = copyByteArrayToAddr0 src    dst len s  #-}
-
-foreign import ccall unsafe "fpstring.h bytestring_builder_memcpy_offsets"
-  memcpy_ByteArrayToAddr :: Addr# -> CLong -> ByteArray# -> CLong -> CSize -> IO ()
-
-foreign import ccall unsafe "string.h memcpy"
-  memcpy_ByteArrayToAddr0 :: Addr# -> ByteArray# -> CSize -> IO ()
-
-
-unIO_ :: IO () -> State# RealWorld -> State# RealWorld
-unIO_ io s = case unIO io s of (# s, _ #) -> s
-
-clong :: Int# -> CLong
-clong i# = fromIntegral (I# i#)
-
-csize :: Int# -> CSize
-csize i# = fromIntegral (I# i#)
-#endif
-
-#if MIN_VERSION_base(4,5,0)
 copyByteArray# = GHC.Exts.copyByteArray#
-#else
-copyByteArray# src src_off dst dst_off len s =
-    unST_ (unsafeIOToST
-      (memcpy_ByteArray dst (clong dst_off) src (clong src_off) (csize len))) s
-  where
-    unST (ST st) = st
-    unST_ st s = case unST st s of (# s, _ #) -> s
-
-foreign import ccall unsafe "fpstring.h bytestring_builder_memcpy_offsets"
-  memcpy_ByteArray :: MutableByteArray# s -> CLong
-                   -> ByteArray# -> CLong -> CSize -> IO ()
-#endif
 

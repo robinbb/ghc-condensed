@@ -77,4 +77,3 @@ library
     else
         ghc-options: -O2 -Wall
 
-    if impl(ghc >=9.8)

@@ -2,20 +2,13 @@
 {-# LANGUAGE CPP #-}
 
 -- CPP: GHC >= 7.8 for overloaded lists, Safe Haskell
-#if __GLASGOW_HASKELL__ >= 708
 -- For the IsList test
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE Safe #-}
-#endif
 
 -- CPP: GHC == 7.8 for using pattern synonyms
-#if __GLASGOW_HASKELL__ == 708
-{-# LANGUAGE PatternSynonyms #-}
-#endif
 {- ORMOLU_ENABLE -}
 
-#if __GLASGOW_HASKELL__ >= 708
-#endif
 
 --------------------------------------------------------------------------------
 
@@ -31,10 +24,8 @@ import qualified Control.Applicative as Applicative
 import Data.DList
 import qualified Data.List as List
 -- CPP: GHC >= 8 for NonEmpty, Semigroup
-#if __GLASGOW_HASKELL__ >= 800
 import Data.List.NonEmpty (NonEmpty)
 import qualified Data.Semigroup as Semigroup
-#endif
 import qualified Data.Traversable as Traversable
 import QuickCheckUtil
 import Test.QuickCheck
@@ -112,7 +103,6 @@ prop_Traversable_traverse xs =
     (fmap toList (Traversable.traverse Applicative.pure (fromList xs)))
 
 -- CPP: GHC >= 7.8 for overloaded lists
-#if __GLASGOW_HASKELL__ >= 708
 
 -- | Test that the IsList instance methods compile and work with simple lists
 prop_IsList :: Bool
@@ -130,10 +120,8 @@ prop_patterns xs = case fromList xs of
   Cons y ys -> xs == (y : ys)
   _ -> False
 
-#endif
 
 -- CPP: GHC >= 8 for NonEmpty, Semigroup
-#if __GLASGOW_HASKELL__ >= 800
 
 prop_Semigroup_append :: [Int] -> [Int] -> Bool
 prop_Semigroup_append xs ys =
@@ -147,7 +135,6 @@ prop_Semigroup_stimes :: Int -> [Int] -> Bool
 prop_Semigroup_stimes n xs =
   n < 0 || Semigroup.stimes n xs == toList (Semigroup.stimes n (fromList xs))
 
-#endif
 
 --------------------------------------------------------------------------------
 
@@ -173,18 +160,14 @@ properties =
     ("show . read", property prop_read_show),
     ("Traversable traverse", property prop_Traversable_traverse)
 -- CPP: GHC >= 7.8 for IsList, pattern synonyms
-#if __GLASGOW_HASKELL__ >= 708
     ,
     ("IsList", property prop_IsList),
     ("patterns", property prop_patterns)
-#endif
 -- CPP: GHC >= 8 for NonEmpty, Semigroup
-#if __GLASGOW_HASKELL__ >= 800
     ,
     ("Semigroup <>", property prop_Semigroup_append),
     ("Semigroup sconcat", property prop_Semigroup_sconcat),
     ("Semigroup stimes", property prop_Semigroup_stimes)
-#endif
   ]
 
 test :: IO ()

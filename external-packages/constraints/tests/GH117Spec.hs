@@ -11,7 +11,6 @@ import System.IO (IO)
 
 import Test.Hspec
 
-#if __GLASGOW_HASKELL__ >= 902
 import Data.Constraint
 import Data.Constraint.Char
 import Data.Proxy
@@ -28,10 +27,6 @@ spec =
       case natToChar @97 of
         Sub (Dict :: Dict (KnownChar c)) ->
           charVal (Proxy @c) `shouldBe` 'a'
-#else
-spec :: Spec
-spec = return ()
-#endif
 
 main :: IO ()
 main = hspec spec

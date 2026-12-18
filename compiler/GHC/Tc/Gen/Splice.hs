@@ -4,13 +4,6 @@
 
 {-# OPTIONS_GHC -Wno-orphans #-}
 
-#if __GLASGOW_HASKELL__ < 914
--- In GHC 9.14, GHC.Desugar will be removed from base in favour of
--- ghc-internal's GHC.Internal.Desugar. However, because of bootstrapping
--- concerns, we will only depend on ghc-internal when the boot compiler is
--- certain to have it.
-{-# OPTIONS_GHC -Wno-deprecations #-}
-#endif
 
 {-
 (c) The University of Glasgow 2006
@@ -140,11 +133,7 @@ import qualified GHC.Boot.TH.Ppr    as TH
 
 #if defined(HAVE_INTERNAL_INTERPRETER)
 import Unsafe.Coerce    ( unsafeCoerce )
-#if !MIN_VERSION_base(4,22,0)
-import GHC.Desugar ( AnnotationWrapper(..) )
-#else
 import GHC.Internal.Desugar ( AnnotationWrapper(..) )
-#endif
 import Control.DeepSeq
 #endif
 

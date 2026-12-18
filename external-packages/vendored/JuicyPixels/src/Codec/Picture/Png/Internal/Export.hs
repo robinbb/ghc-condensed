@@ -25,17 +25,11 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import System.IO (FilePath, IO)
 import Prelude (Num((*), (+), (-)), fromIntegral, undefined, type (~))
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid( mempty )
-#endif
 
 import Control.Monad( forM_ )
 import Control.Monad.ST( ST, runST )
 import Data.Bits( unsafeShiftR, (.&.) )
 import Data.Binary( encode )
-#if !MIN_VERSION_base(4,11,0)
-import Data.Monoid( (<>) )
-#endif
 import Data.Word(Word8, Word16)
 import qualified Codec.Compression.Zlib as Z
 import qualified Data.ByteString as B

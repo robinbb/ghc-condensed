@@ -175,15 +175,13 @@ library
             iphlpapi
             mswsock
 
-        if impl(ghc >=7.10)
-            cpp-options: -D_WIN32_WINNT=0x0600
-            cc-options:  -D_WIN32_WINNT=0x0600
+        cpp-options: -D_WIN32_WINNT=0x0600
+        cc-options:  -D_WIN32_WINNT=0x0600
 
         build-depends:
             Win32 >=2.12.0.1
 
-    if impl(ghc >=8)
-        default-extensions: Strict StrictData
+    default-extensions: Strict StrictData
 
 test-suite spec
     type:             exitcode-stdio-1.0
@@ -211,8 +209,7 @@ test-suite spec
     if flag(devel)
         cpp-options: -DDEVELOPMENT
 
-    if impl(ghc >=8)
-        default-extensions: Strict StrictData
+    default-extensions: Strict StrictData
 
     if os(windows)
         cpp-options: -D_WIN32

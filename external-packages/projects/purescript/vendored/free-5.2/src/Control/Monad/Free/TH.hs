@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-#if MIN_VERSION_template_haskell(2,12,0)
 {-# LANGUAGE Safe #-}
-#else
-{-# LANGUAGE Trustworthy #-}
-#endif
 
 -----------------------------------------------------------------------------
 -- |
@@ -144,9 +140,7 @@ mkArg (VarT n) t
     nonUnaryTupE :: [Exp] -> Exp
     nonUnaryTupE [e] = e
     nonUnaryTupE es  = TupE $
-#if MIN_VERSION_template_haskell(2,16,0)
                               map Just
-#endif
                               es
 
 mkArg n _ = fail $ unlines

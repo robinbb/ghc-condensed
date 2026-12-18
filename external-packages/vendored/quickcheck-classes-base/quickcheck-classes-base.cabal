@@ -84,20 +84,7 @@ library
     , QuickCheck >= 2.7
     , transformers >= 0.3 && < 0.7
     , containers >= 0.4.2.1
-  if impl(ghc < 8.6)
-    build-depends: contravariant
-  if impl(ghc < 8.2)
-    build-depends: bifunctors
-  if impl(ghc < 8.0)
-    build-depends:
-      , semigroups >= 0.17
-      , fail
-  if impl(ghc < 7.8)
-    build-depends: tagged
-  if impl(ghc > 7.4) && impl(ghc < 7.6)
-    build-depends: ghc-prim
-  if impl(ghc > 8.5)
-    cpp-options: -DHAVE_QUANTIFIED_CONSTRAINTS
+  cpp-options: -DHAVE_QUANTIFIED_CONSTRAINTS
   if flag(unary-laws)
     build-depends:
       , transformers >= 0.4.0

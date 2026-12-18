@@ -15,12 +15,7 @@ import Data.HashMap.Lazy   (HashMap)
 import Data.Tagged         (Tagged (..))
 import Data.Vector         (Vector)
 
-#if MIN_VERSION_OneTuple(0,4,0)
 import Data.Tuple.Solo     (Solo (MkSolo))
-#else
-import Data.Tuple.Solo     (Solo (Solo))
-#define MkSolo Solo
-#endif
 
 import qualified Data.HashMap.Lazy as HM
 import qualified Data.Vector       as V

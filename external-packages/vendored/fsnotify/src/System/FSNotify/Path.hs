@@ -26,11 +26,7 @@ getDirectoryContentsPath :: FilePath -> IO [FilePath]
 getDirectoryContentsPath path =
   ((map (path </>)) . filter (not . dots) <$> D.getDirectoryContents path) >>= filterM exists
   where
-#if MIN_VERSION_directory(1, 2, 7)
     exists x = D.doesPathExist x
-#else
-    exists x = (||) <$> D.doesFileExist x <*> D.doesDirectoryExist x
-#endif
     dots "."  = True
     dots ".." = True
     dots _    = False

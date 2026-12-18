@@ -18,10 +18,6 @@ import           Test.HUnit
 import           Data.CallStack (HasCallStack)
 import           Data.IORef
 
-#if !MIN_VERSION_base(4,6,0)
-atomicModifyIORef' :: IORef a -> (a -> (a, b)) -> IO b
-atomicModifyIORef' = atomicModifyIORef
-#endif
 
 -- | Create a [test stub](https://en.wikipedia.org/wiki/Test_stub) action.
 --

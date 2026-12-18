@@ -32,9 +32,7 @@ import Data.Semigroup (Semigroup(..), stimesIdempotent)
 import Prelude hiding (filter, foldl, foldl', foldr, map, null)
 import qualified Prelude
 
-#if __GLASGOW_HASKELL__
 import Text.Read (readPrec, lexP, parens, prec, Lexeme(Ident))
-#endif
 
 import qualified Data.ListTrie.Base.Map      as Map
 import qualified Data.ListTrie.Patricia.Base as Base
@@ -117,16 +115,9 @@ instance (Map map a, Show a) => Show (TrieSet map a) where
       showString "fromList " . shows (toList s)
 
 instance (Map map a, Read a) => Read (TrieSet map a) where
-#if __GLASGOW_HASKELL__
    readPrec = parens $ prec 10 $ do
       Ident "fromList" <- lexP
       fmap fromList readPrec
-#else
-   readsPrec p = readParen (p > 10) $ \r -> do
-      ("fromList", list) <- lex r
-      (xs, rest) <- readsPrec (p+1) list
-      [(fromList xs, rest)]
-#endif
 
 instance (Map map k, Binary k, Binary a) => Binary (TrieSetBase map k a) where
    put (Tr v k m) = put v >> put k >> (put . Map.serializeToList $ m)

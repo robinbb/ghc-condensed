@@ -62,9 +62,7 @@ import System.IO.Unsafe(unsafeInterleaveIO)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 
-#if MIN_VERSION_tagged(0,2,0)
 import Data.Proxy
-#endif
 
 -- |Generator failures should always return the appropriate GenError.
 -- Note 'GenError' in an instance of exception but wether or not an

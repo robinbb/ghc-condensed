@@ -49,40 +49,18 @@ import Data.Text qualified as T
 import Math.NumberTheory.Logarithms
 import Numeric
 
-#if !MIN_VERSION_text(2,1,4)
-import Data.Text.Internal qualified as T
-#endif
 
 -- | 'Data.Text.stripPrefix'. Before text 2.1.4, 'Data.Text.stripPrefix'
 -- compares the texts as streams of characters and allocates for each
 -- character. For these versions this is the code of text 2.1.4, which
 -- compares the UTF-8 bytes.
 textStripPrefix :: T.Text -> T.Text -> Maybe T.Text
-#if MIN_VERSION_text(2,1,4)
 textStripPrefix = T.stripPrefix
-#else
-textStripPrefix p@(T.Text _arr _off plen) t@(T.Text arr off len)
-  | textIsPrefixOf p t = Just $! T.text arr (off + plen) (len - plen)
-  | otherwise = Nothing
-#endif
 
 -- | 'Data.Text.isPrefixOf', with the code of text 2.1.4 as in
 -- 'textStripPrefix'.
 textIsPrefixOf :: T.Text -> T.Text -> Bool
-#if MIN_VERSION_text(2,1,4)
 textIsPrefixOf = T.isPrefixOf
-#else
-textIsPrefixOf a@(T.Text _aArr _aOff aLen) b@(T.Text bArr bOff bLen) =
-  d >= 0 && a == b'
-  where
-    d :: Int
-    d = bLen - aLen
-
-    b' :: T.Text
-    b'
-      | d == 0 = b
-      | otherwise = T.Text bArr bOff aLen
-#endif
 
 -- | The largest number of characters of an implicit key, from the YAML 1.2.2
 -- specification.

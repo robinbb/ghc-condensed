@@ -42,11 +42,7 @@ import Prelude (Integer, fromIntegral)
 import Control.Monad
 import qualified Data.ByteString as BS
 import Foreign.C.String (CString)
-#if MIN_VERSION_base(4,5,0)
 import Foreign.C.Types (CChar(..), CInt(..))
-#else
-import Foreign.C.Types (CChar, CInt)
-#endif
 import Foreign.ForeignPtr (ForeignPtr, newForeignPtr, withForeignPtr)
 import Foreign.Marshal.Alloc (alloca)
 import Foreign.Ptr (FunPtr, Ptr, nullPtr)

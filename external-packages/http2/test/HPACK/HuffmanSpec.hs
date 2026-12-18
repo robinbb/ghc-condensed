@@ -13,9 +13,6 @@ import Control.Monad (mapM_)
 import Data.Eq (Eq((==)))
 import System.IO (IO)
 
-#if __GLASGOW_HASKELL__ < 709
-import Control.Applicative ((<$>))
-#endif
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Base16 as B16
 import qualified Data.ByteString.Char8 as BS

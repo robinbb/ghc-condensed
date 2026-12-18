@@ -36,9 +36,6 @@ import qualified Data.Functor.WithIndex as WithIndex
 import Data.Hashable
 import Data.Hashable.Lifted
 import Data.Ix
-#if !(MIN_VERSION_base(4,11,0))
-import Data.Semigroup
-#endif
 import Data.Serialize -- cereal
 import qualified Data.Traversable.WithIndex as WithIndex
 import qualified Data.Vector as V
@@ -143,9 +140,6 @@ instance Semigroup (V0 a) where
 
 instance Monoid (V0 a) where
   mempty = V0
-#if !(MIN_VERSION_base(4,11,0))
-  mappend _ _ = V0
-#endif
 
 instance Additive V0 where
   zero = V0
@@ -160,10 +154,6 @@ instance Bind V0 where
   {-# INLINE (>>-) #-}
 
 instance Monad V0 where
-#if !(MIN_VERSION_base(4,11,0))
-  return _ = V0
-  {-# INLINE return #-}
-#endif
   V0 >>= _ = V0
   {-# INLINE (>>=) #-}
 
@@ -273,11 +263,6 @@ instance WithIndex.TraversableWithIndex (E V0) V0 where
   itraverse _ V0 = pure V0
   {-# INLINE itraverse #-}
 
-#if !MIN_VERSION_lens(5,0,0)
-instance Lens.FunctorWithIndex     (E V0) V0 where imap      = WithIndex.imap
-instance Lens.FoldableWithIndex    (E V0) V0 where ifoldMap  = WithIndex.ifoldMap
-instance Lens.TraversableWithIndex (E V0) V0 where itraverse = WithIndex.itraverse
-#endif
 
 instance Representable V0 where
   type Rep V0 = E V0

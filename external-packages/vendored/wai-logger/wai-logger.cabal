@@ -35,8 +35,7 @@ library
         network,
         wai >=2.0.0
 
-    if impl(ghc >=8)
-        default-extensions: Strict StrictData
+    default-extensions: Strict StrictData
 
 test-suite spec
     type:             exitcode-stdio-1.0

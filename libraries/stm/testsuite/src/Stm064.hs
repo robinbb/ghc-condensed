@@ -23,7 +23,7 @@ import           Control.Concurrent.STM
 import           Control.Monad          (unless)
 
 main :: IO ()
-#if __GLASGOW_HASKELL__ >= 706 && !defined(GHC_7_6_1)
+#if !defined(GHC_7_6_1)
 main = do
   x <- atomically $ do
          t <- newTVar (1 :: Integer)

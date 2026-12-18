@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP, OverloadedStrings, BangPatterns #-}
 
-#if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
+#if !defined(__HADDOCK__)
 #include "MachDeps.h"
 #endif
 
@@ -41,11 +41,6 @@ import qualified Data.Serialize.Get as Cereal
 import qualified Data.Attoparsec.ByteString as A
 import qualified Data.Attoparsec.ByteString.Lazy as AL
 
-#if !MIN_VERSION_bytestring(0,10,0)
-instance NFData S.ByteString
-instance NFData L.ByteString where
-  rnf = rnf . L.toChunks
-#endif
 
 main :: IO ()
 main = do

@@ -36,12 +36,7 @@ import Trace.Hpc.Tix
 import Trace.Hpc.Util
 import Trace.Hpc.Utils
 
-#if MIN_VERSION_base(4,19,0)
 import Data.List (unsnoc)
-#else
-unsnoc :: [a] -> Maybe ([a], a)
-unsnoc = foldr (\x -> Just . maybe ([], x) (\(~(a, b)) -> (x : a, b))) Nothing
-#endif
 
 ------------------------------------------------------------------------------
 

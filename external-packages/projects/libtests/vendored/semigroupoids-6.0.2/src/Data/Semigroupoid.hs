@@ -98,7 +98,5 @@ instance Semigroupoid Co.Coercion where
 instance Semigroupoid (Eq.:~:) where
   o = flip Eq.trans
 
-#if MIN_VERSION_base(4,10,0)
 instance Semigroupoid (Eq.:~~:) where
   o Eq.HRefl Eq.HRefl = Eq.HRefl
-#endif

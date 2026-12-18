@@ -53,11 +53,7 @@ import Data.Foldable(toList)
 import Language.Haskell.Lexer(rmSpace,lexerPass0,Token(..))
 import Paths_pretty_show (getDataDir)
 
-#if MIN_VERSION_base(4,11,0)
 import Prelude hiding ( (<>) )
-#else
-import Prelude
-#endif
 
 {-# DEPRECATED ppValue "Please use `valToDoc` instead." #-}
 ppValue :: Value -> Doc

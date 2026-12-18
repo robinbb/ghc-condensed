@@ -3,9 +3,7 @@
 module Data.Yaml.TH
   ( -- * Decoding
     yamlQQ
-#if MIN_VERSION_template_haskell(2,9,0)
   , decodeFile
-#endif
     -- * Re-exports from "Data.Yaml"
   , Value (..)
   , Parser

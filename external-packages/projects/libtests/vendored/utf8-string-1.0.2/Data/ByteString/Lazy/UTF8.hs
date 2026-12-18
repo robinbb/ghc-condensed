@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP, BangPatterns #-}
-#if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
-#endif
 --
 -- |
 -- Module      :  Data.ByteString.Lazy.UTF8
@@ -50,11 +48,7 @@ import Prelude hiding (take,drop,splitAt,span,break,foldr,foldl,length,lines)
 
 import Codec.Binary.UTF8.Generic (buncons)
 
-#if MIN_VERSION_base(4,4,0)
 import System.IO.Unsafe (unsafeDupablePerformIO)
-#else
-import GHC.IO (unsafeDupablePerformIO)
-#endif
 
 ---------------------------------------------------------------------
 -- ENCODING
@@ -288,10 +282,6 @@ createUptoN' :: Int -> (Ptr Word8 -> IO (Int, a)) -> IO (S.ByteString, a)
 createUptoN' l f = do
     fp <- S.mallocByteString l
     (l', res) <- withForeignPtr fp $ \p -> f p
-#if MIN_VERSION_bytestring(0,11,0)
     let bs = S.BS fp l'
-#else
-    let bs = S.PS fp 0 l'
-#endif
     assert (l' <= l) $ return (bs, res)
 {-# INLINE createUptoN' #-}

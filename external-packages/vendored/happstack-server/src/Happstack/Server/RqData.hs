@@ -86,9 +86,6 @@ import qualified Control.Monad.Writer.Lazy as Lazy     (WriterT, mapWriterT)
 import qualified Control.Monad.Writer.Strict as Strict (WriterT, mapWriterT)
 import qualified Control.Monad.RWS.Lazy as Lazy        (RWST, mapRWST)
 import qualified Control.Monad.RWS.Strict as Strict    (RWST, mapRWST)
-#if !MIN_VERSION_transformers(0,6,0)
-import qualified Control.Monad.Trans.Error as DeprecatedError
-#endif
 import Control.Monad.Trans                      (MonadIO(..), lift)
 import Control.Monad.Trans.Except               (ExceptT, mapExceptT)
 import qualified Data.ByteString.Lazy.Char8     as L
@@ -111,34 +108,18 @@ import Network.URI                              (unEscapeString)
 newtype ReaderError r e a = ReaderError { unReaderError :: ReaderT r (Either e) a }
     deriving (Functor, Monad)
 
-#if MIN_VERSION_transformers(0,6,0)
 deriving instance (Monoid e, MonadPlus (Either e)) => MonadPlus (ReaderError r e)
-#else
-deriving instance (Monoid e, DeprecatedError.Error e, MonadPlus (Either e)) => MonadPlus (ReaderError r e)
-#endif
 
-#if MIN_VERSION_transformers(0,6,0)
 instance (Monoid e) => MonadReader r (ReaderError r e) where
-#else
-instance (DeprecatedError.Error e, Monoid e) => MonadReader r (ReaderError r e) where
-#endif
     ask = ReaderError ask
     local f m = ReaderError $ local f (unReaderError m)
 
-#if MIN_VERSION_transformers(0,6,0)
 instance (Monoid e) => Applicative (ReaderError r e) where
-#else
-instance (Monoid e, DeprecatedError.Error e) => Applicative (ReaderError r e) where
-#endif
     pure a = ReaderError $ pure a
     (ReaderError (ReaderT f)) <*> (ReaderError (ReaderT a))
         = ReaderError $ ReaderT $ \env -> (f env) `apEither` (a env)
 
-#if MIN_VERSION_transformers(0,6,0)
 instance (MonadPlus (Either e), Monoid e) => Alternative (ReaderError r e) where
-#else
-instance (Monoid e, DeprecatedError.Error e) => Alternative (ReaderError r e) where
-#endif
     empty = unwrapMonad empty
     f <|> g = unwrapMonad $ (WrapMonad f) <|> (WrapMonad g)
 
@@ -160,7 +141,6 @@ instance Monoid (Errors a) where
     mappend = (SG.<>)
     mconcat errs = Errors $ concatMap unErrors errs
 
-#if MIN_VERSION_transformers(0,6,0)
 instance (Alternative (Either (Errors a))) => MonadPlus (Either (Errors a)) where
   mzero = Left (Errors [])
   (Left _) `mplus` n = n
@@ -170,13 +150,7 @@ instance Alternative (Either (Errors a)) where
   empty = Left (Errors [])
   (Left _) <|> n = n
   m        <|> _ = m
-#endif
 
-#if !MIN_VERSION_transformers(0,6,0)
-instance DeprecatedError.Error (Errors String) where
-    noMsg = Errors []
-    strMsg str = Errors [str]
-#endif
 
 strMsg :: a -> Errors a
 strMsg errMsg = Errors [errMsg]
@@ -258,12 +232,6 @@ instance (Monad m, HasRqData m, Monoid w) => HasRqData (Strict.RWST r w s m) whe
     localRqEnv f  = Strict.mapRWST (localRqEnv f)
     rqDataError e = lift (rqDataError e)
 
-#if !MIN_VERSION_transformers(0,6,0)
-instance (Monad m, DeprecatedError.Error e, HasRqData m) => HasRqData (DeprecatedError.ErrorT e m) where
-    askRqEnv      = lift askRqEnv
-    localRqEnv f  = DeprecatedError.mapErrorT (localRqEnv f)
-    rqDataError e = lift (rqDataError e)
-#endif
 
 instance (Monad m, HasRqData m) => HasRqData (ExceptT e m) where
     askRqEnv      = lift askRqEnv

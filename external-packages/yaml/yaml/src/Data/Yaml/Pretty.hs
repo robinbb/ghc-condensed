@@ -15,37 +15,20 @@ module Data.Yaml.Pretty
 
 import Prelude hiding (null)
 
-#if !MIN_VERSION_base(4,8,0)
-import Control.Applicative ((<$>))
-#endif
 import Data.Bifunctor (first)
-#if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.Key as K
 import qualified Data.Aeson.KeyMap as HM
-#else
-import qualified Data.HashMap.Strict as HM
-#endif
 import Data.Aeson.Types
 import Data.ByteString (ByteString)
 import Data.Function (on)
 import Data.List (sortBy)
-#if !MIN_VERSION_base(4,8,0)
-import Data.Monoid
-#endif
 import Data.Text (Text)
 import qualified Data.Vector as V
 
 import Data.Yaml.Builder
 
-#if MIN_VERSION_aeson(2,0,0)
 toText :: Key -> Text
 toText = K.toText
-#else
-toText :: Key -> Text
-toText = id
-
-type Key = Text
-#endif
 
 -- |
 -- @since 0.8.13
