@@ -17,3 +17,11 @@ T27287:
 	"$(TEST_HC)" $(TEST_HC_OPTS_INTERACTIVE) T27287.hs -v1 -fno-hide-source-paths -e ":q" -fwrite-if-simplified-core -fwrite-interface
 	# Second compilation starts from interface files, but still can print "a"
 	"$(TEST_HC)" $(TEST_HC_OPTS_INTERACTIVE) T27287.hs -v1 -fno-hide-source-paths -e ":break T27287 8" -e ":q" -fwrite-if-simplified-core -fwrite-interface
+
+# GHCi whose stderr is a pipe without a reader: reporting the error fails
+# with EPIPE, and GHCi must exit with status 1, not report each failed
+# write on the same stderr forever (it looped, growing without bound,
+# and ignored the timeout's SIGTERM until its SIGKILL: status 137).
+GhciBrokenStderr:
+	{ printf 'undefinedName\n:quit\n' | timeout -k 5 60 "$(TEST_HC)" $(TEST_HC_OPTS_INTERACTIVE) 2>&1 >/dev/null; echo $$? > GhciBrokenStderr.status; } | :
+	cat GhciBrokenStderr.status

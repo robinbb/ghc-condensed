@@ -172,6 +172,11 @@ module GhcWrap
       end
 
       HEALED = %w[66111 38856 93741 04924 53633 40910 04214].freeze
+      # A GHCi session (cabal-testsuite's servers, cabal repl) heals nothing,
+      # so the compiler replaces the wrapper: a wrapper between them dies of
+      # the SIGINT a harness sends the process group to stop a session, which
+      # GHCi swallows, and GHCi's stderr was then a pipe without a reader.
+      exec(#{real.inspect}, *ARGV) if ghc_args.include?('--interactive')
       5.times do
         status, err = run(#{real.inspect})
         exit(status.exitstatus || 1) if status.success?
