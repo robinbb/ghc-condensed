@@ -117,13 +117,13 @@ emitIpeBufferListNode this_mod ents dus0 = do
 
         ctx      = stgToCmmContext cfg
         platform = stgToCmmPlatform cfg
-        int n    = mkIntCLit platform (toTargetInt n)
+        int' n    = mkIntCLit platform (toTargetInt n)
 
         ((cg_ipes, unit_id, module_name), strtab) = flip runState emptyStringTable $ do
-          unit_id <- lookupStringTable $ ST.pack $ renderWithContext ctx (ppr $ moduleName this_mod)
-          module_name <- lookupStringTable $ ST.pack $ renderWithContext ctx (ppr $ moduleUnit this_mod)
-          cg_ipes <- mapM (toCgIPE platform ctx) ents
-          return (cg_ipes, unit_id, module_name)
+          unit_id'' <- lookupStringTable $ ST.pack $ renderWithContext ctx (ppr $ moduleName this_mod)
+          module_name'' <- lookupStringTable $ ST.pack $ renderWithContext ctx (ppr $ moduleUnit this_mod)
+          cg_ipes' <- mapM (toCgIPE platform ctx) ents
+          return (cg_ipes', unit_id'', module_name'')
 
         tables :: [CmmStatic]
         tables = map (CmmStaticLit . CmmLabel . ipeInfoTablePtr) cg_ipes
@@ -181,10 +181,10 @@ emitIpeBufferListNode this_mod ents dus0 = do
           , zeroCLit platform
 
             -- 'compressed' field
-          , int do_compress
+          , int' do_compress
 
             -- 'count' field
-          , int $ length cg_ipes
+          , int' $ length cg_ipes
 
             -- 'tables' field
           , CmmLabel tables_lbl
@@ -193,13 +193,13 @@ emitIpeBufferListNode this_mod ents dus0 = do
           , CmmLabel entries_lbl
 
             -- 'entries_size' field (decompressed size)
-          , int $ BS.length uncompressed_entries
+          , int' $ BS.length uncompressed_entries
 
             -- 'string_table' field
           , CmmLabel strings_lbl
 
             -- 'string_table_size' field (decompressed size)
-          , int $ BS.length uncompressed_strings
+          , int' $ BS.length uncompressed_strings
 
             -- 'module_name' field
           , CmmInt (fromIntegral module_name) W32
@@ -262,9 +262,9 @@ toCgIPE platform ctx ipe = do
     let (src_loc_file, src_loc_span) =
             case infoTableProv ipe of
               Nothing -> (mempty, "")
-              Just (span, _) ->
-                  let file = fastStringToShortText $ srcSpanFile span
-                      coords = renderWithContext ctx (pprUserRealSpan False span)
+              Just (span', _) ->
+                  let file = fastStringToShortText $ srcSpanFile span'
+                      coords = renderWithContext ctx (pprUserRealSpan False span')
                   in (file, coords)
     label    <- lookupStringTable $ ST.pack label_str
     src_file <- lookupStringTable src_loc_file

@@ -148,9 +148,9 @@ hscIsGHCiMonad hsc_env name
   = runHsc hsc_env $ ioMsgMaybe $ hoistTcRnMessage $ isGHCiMonad hsc_env name
 
 hscGetModuleInterface :: HscEnv -> Module -> IO ModIface
-hscGetModuleInterface hsc_env0 mod = runInteractiveHsc hsc_env0 $ do
+hscGetModuleInterface hsc_env0 mod' = runInteractiveHsc hsc_env0 $ do
   hsc_env <- getHscEnv
-  ioMsgMaybe $ hoistTcRnMessage $ getModuleInterface hsc_env mod
+  ioMsgMaybe $ hoistTcRnMessage $ getModuleInterface hsc_env mod'
 
 -- -----------------------------------------------------------------------------
 -- | Rename some import declarations
@@ -203,17 +203,17 @@ hscCheckSafe' m l = do
              | otherwise   -> return (Just $ toUnitId (moduleUnit m), pkgs)
   where
     isModSafe :: HomeUnit -> Module -> SrcSpan -> Hsc (Bool, Set UnitId)
-    isModSafe home_unit m l = do
+    isModSafe home_unit m' l' = do
         hsc_env <- getHscEnv
         dflags <- getDynFlags
-        iface <- lookup' m
+        iface <- lookup' m'
         sec <- getSourceErrorContext
         let diag_opts = initDiagOpts dflags
         case iface of
             -- can't load iface to check trust!
             Nothing -> throwOneError sec $
-                         mkPlainErrorMsgEnvelope l $
-                         GhcDriverMessage $ DriverCannotLoadInterfaceFile m
+                         mkPlainErrorMsgEnvelope l' $
+                         GhcDriverMessage $ DriverCannotLoadInterfaceFile m'
 
             -- got iface, check trust
             Just iface' ->
@@ -222,7 +222,7 @@ hscCheckSafe' m l = do
                     -- check module is trusted
                     safeM = trust `elem` [Sf_Safe, Sf_SafeInferred, Sf_Trustworthy]
                     -- check package is trusted
-                    safeP = packageTrusted dflags (hsc_units hsc_env) home_unit trust trust_own_pkg m
+                    safeP = packageTrusted dflags (hsc_units hsc_env) home_unit trust trust_own_pkg m'
                     -- pkg trust reqs
                     pkgRs = dep_trusted_pkgs $ mi_deps iface'
                     -- warn if Safe module imports Safe-Inferred module.
@@ -243,22 +243,22 @@ hscCheckSafe' m l = do
 
                 where
                     state = hsc_units hsc_env
-                    inferredImportWarn diag_opts = singleMessage
-                        $ mkMsgEnvelope diag_opts l (pkgQual state)
-                        $ GhcDriverMessage $ DriverInferredSafeImport m
+                    inferredImportWarn diag_opts' = singleMessage
+                        $ mkMsgEnvelope diag_opts' l' (pkgQual state)
+                        $ GhcDriverMessage $ DriverInferredSafeImport m'
                     pkgTrustErr = singleMessage
-                      $ mkErrorMsgEnvelope l (pkgQual state)
-                      $ GhcDriverMessage $ DriverCannotImportFromUntrustedPackage state m
+                      $ mkErrorMsgEnvelope l' (pkgQual state)
+                      $ GhcDriverMessage $ DriverCannotImportFromUntrustedPackage state m'
                     modTrustErr = singleMessage
-                      $ mkErrorMsgEnvelope l (pkgQual state)
-                      $ GhcDriverMessage $ DriverCannotImportUnsafeModule m
+                      $ mkErrorMsgEnvelope l' (pkgQual state)
+                      $ GhcDriverMessage $ DriverCannotImportUnsafeModule m'
 
     -- Check the package a module resides in is trusted. Safe compiled
     -- modules are trusted without requiring that their package is trusted. For
     -- trustworthy modules, modules in the home package are trusted but
     -- otherwise we check the package trust flag.
     packageTrusted :: DynFlags -> UnitState -> HomeUnit -> SafeHaskellMode -> Bool -> Module -> Bool
-    packageTrusted dflags unit_state home_unit safe_mode trust_own_pkg mod =
+    packageTrusted dflags unit_state home_unit safe_mode trust_own_pkg mod' =
         case safe_mode of
             Sf_None      -> False -- shouldn't hit these cases
             Sf_Ignore    -> False -- shouldn't hit these cases
@@ -266,19 +266,19 @@ hscCheckSafe' m l = do
             _ | not (packageTrustOn dflags)     -> True
             Sf_Safe | not trust_own_pkg         -> True
             Sf_SafeInferred | not trust_own_pkg -> True
-            _ | isHomeModule home_unit mod      -> True
+            _ | isHomeModule home_unit mod'      -> True
             _ -> isUnitTrusted unit_state (moduleUnit m)
 
     lookup' :: Module -> Hsc (Maybe ModIface)
-    lookup' m = do
+    lookup' m'' = do
         hsc_env <- getHscEnv
-        iface <- liftIO $ lookupIfaceByModuleHsc hsc_env m
+        iface <- liftIO $ lookupIfaceByModuleHsc hsc_env m''
         -- the 'lookupIfaceByModule' method will always fail when calling from GHCi
         -- as the compiler hasn't filled in the various module tables
         -- so we need to call 'getModuleInterface' to load from disk
         case iface of
             Just _  -> return iface
-            Nothing -> liftIO $ initIfaceLoad hsc_env (Just <$> loadSysInterface (text "checkSafeImports") m)
+            Nothing -> liftIO $ initIfaceLoad hsc_env (Just <$> loadSysInterface (text "checkSafeImports") m'')
 
 
 -- | Check the list of packages are trusted.
@@ -369,10 +369,10 @@ hscParsedStmt hsc_env stmt = runInteractiveHsc hsc_env $ do
 
 hscParseModuleWithLocation :: HscEnv -> String -> Int -> String -> IO (HsModule GhcPs)
 hscParseModuleWithLocation hsc_env source line_num str = do
-    L _ mod <-
+    L _ mod' <-
       runInteractiveHsc hsc_env $
         hscParseThingWithLocation source line_num parseModule str
-    return mod
+    return mod'
 
 hscParseDeclsWithLocation :: HscEnv -> String -> Int -> String -> IO [LHsDecl GhcPs]
 hscParseDeclsWithLocation hsc_env source line_num str = do
@@ -381,9 +381,9 @@ hscParseDeclsWithLocation hsc_env source line_num str = do
 
 hscParsedDecls :: HscEnv -> [LHsDecl GhcPs] -> IO ([TyThing], InteractiveContext)
 hscParsedDecls hsc_env decls = runInteractiveHsc hsc_env $ do
-    hsc_env <- getHscEnv
+    hsc_env' <- getHscEnv
     let
-      interp = hscInterp hsc_env
+      interp = hscInterp hsc_env'
       -- We use a basically null location for iNTERACTIVE
       iNTERACTIVELoc = OsPathModLocation
           { ml_hs_file_ospath   = Nothing,
@@ -396,7 +396,7 @@ hscParsedDecls hsc_env decls = runInteractiveHsc hsc_env $ do
             }
 
     {- Rename and typecheck it -}
-    tc_gblenv <- ioMsgMaybe $ hoistTcRnMessage $ tcRnDeclsi hsc_env decls
+    tc_gblenv <- ioMsgMaybe $ hoistTcRnMessage $ tcRnDeclsi hsc_env' decls
       -- NB: 'tcRnDeclsi' keeps 'TcM' plugins running, so that the desugarer can invoke them.
       -- See Note [Stop TcM plugins after desugaring].
 
@@ -408,10 +408,10 @@ hscParsedDecls hsc_env decls = runInteractiveHsc hsc_env $ do
     {- Simplify -}
     simpl_mg <- liftIO $ do
       plugins <- readIORef (tcg_th_coreplugins tc_gblenv)
-      hscSimplify hsc_env plugins ds_result
+      hscSimplify hsc_env' plugins ds_result
 
     {- Tidy -}
-    (tidy_cg, mod_details) <- liftIO $ hscTidy hsc_env simpl_mg
+    (tidy_cg, mod_details) <- liftIO $ hscTidy hsc_env' simpl_mg
 
     let !CgGuts{ cg_module    = this_mod,
                  cg_binds     = core_binds
@@ -422,20 +422,20 @@ hscParsedDecls hsc_env decls = runInteractiveHsc hsc_env $ do
             -- Get the *tidied* cls_insts and fam_insts
 
     {- Generate byte code & foreign stubs -}
-    linkable <- liftIO $ generateFreshByteCodeLinkable hsc_env
+    linkable <- liftIO $ generateFreshByteCodeLinkable hsc_env'
       (moduleName this_mod)
       (mkCgInteractiveGuts tidy_cg)
       iNTERACTIVELoc
 
     let src_span = srcLocSpan interactiveSrcLoc
-    _ <- liftIO $ loadDecls interp hsc_env src_span linkable
+    _ <- liftIO $ loadDecls interp hsc_env' src_span linkable
 
     let tcs = filterOut isImplicitTyCon (mg_tcs simpl_mg)
         patsyns = mg_patsyns simpl_mg
 
-        ext_ids = [ id | id <- bindersOfBinds core_binds
-                       , isExternalName (idName id)
-                       , not (isDFunId id || isImplicitId id) ]
+        ext_ids = [ id' | id' <- bindersOfBinds core_binds
+                       , isExternalName (idName id')
+                       , not (isDFunId id' || isImplicitId id') ]
             -- We only need to keep around the external bindings
             -- (as decided by GHC.Iface.Tidy), since those are the only ones
             -- that might later be looked up by name.  But we can exclude
@@ -444,7 +444,7 @@ hscParsedDecls hsc_env decls = runInteractiveHsc hsc_env $ do
             -- c.f. GHC.Tc.Module.runTcInteractive, which reconstructs the TypeEnv
 
         new_tythings = map AnId ext_ids ++ map ATyCon tcs ++ map (AConLike . PatSynCon) patsyns
-        ictxt        = hsc_IC hsc_env
+        ictxt        = hsc_IC hsc_env'
         -- See Note [Fixity declarations in GHCi]
         fix_env      = tcg_fix_env tc_gblenv
         defaults     = tcg_default tc_gblenv
@@ -512,7 +512,7 @@ hscParseExpr expr = do
   maybe_stmt <- hscParseStmt expr
   sec <- getSourceErrorContext
   case maybe_stmt of
-    Just (L _ (BodyStmt _ expr _ _)) -> return expr
+    Just (L _ (BodyStmt _ expr' _ _)) -> return expr'
     _ -> throwOneError sec $
            mkPlainErrorMsgEnvelope noSrcSpan $
            GhcPsMessage $ PsUnknownMessage

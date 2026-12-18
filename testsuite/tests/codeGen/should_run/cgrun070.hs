@@ -55,14 +55,14 @@ test_copyByteArray =
     let dst = runST $ do
             src <- newByteArray len
             fill src 0 len
-            src <- unsafeFreezeByteArray src
-            dst <- newByteArray len
+            src' <- unsafeFreezeByteArray src
+            dst' <- newByteArray len
             -- Markers to detect errors
-            writeWord8Array dst 0 255
-            writeWord8Array dst (len-1) 255
+            writeWord8Array dst' 0 255
+            writeWord8Array dst' (len-1) 255
             -- Leave the first and last element untouched
-            copyByteArray src 1 dst 1 copied
-            unsafeFreezeByteArray dst
+            copyByteArray src' 1 dst' 1 copied
+            unsafeFreezeByteArray dst'
     in shows (toList dst len) "\n"
 
 ------------------------------------------------------------------------
@@ -75,13 +75,13 @@ test_copyMutableByteArray =
     let dst = runST $ do
             src <- newByteArray len
             fill src 0 len
-            dst <- newByteArray len
+            dst' <- newByteArray len
             -- Markers to detect errors
-            writeWord8Array dst 0 255
-            writeWord8Array dst (len-1) 255
+            writeWord8Array dst' 0 255
+            writeWord8Array dst' (len-1) 255
             -- Leave the first and last element untouched
-            copyMutableByteArray src 1 dst 1 copied
-            unsafeFreezeByteArray dst
+            copyMutableByteArray src 1 dst' 1 copied
+            unsafeFreezeByteArray dst'
     in shows (toList dst len) "\n"
 
 -- Perform a copy where the source and destination part overlap.
@@ -116,13 +116,13 @@ test_copyByteArrayToAddr =
     let dst = runST $ do
             src <- newByteArray len
             fill src 0 len
-            src <- unsafeFreezeByteArray src
-            withNewPinnedByteArray len $ \dst dst_marr -> do
+            src' <- unsafeFreezeByteArray src
+            withNewPinnedByteArray len $ \dst' dst_marr -> do
               -- Markers to detect errors
               writeWord8Array dst_marr 0 255
               writeWord8Array dst_marr (len-1) 255
               -- Leave the first and last element untouched
-              copyByteArrayToAddr src 1 (dst `plusPtr` 1) copied
+              copyByteArrayToAddr src' 1 (dst' `plusPtr` 1) copied
               unsafeFreezeByteArray dst_marr
     in shows (toList dst len) "\n"
 
@@ -136,12 +136,12 @@ test_copyMutableByteArrayToAddr =
     let dst = runST $ do
             src <- newByteArray len
             fill src 0 len
-            withNewPinnedByteArray len $ \dst dst_marr -> do
+            withNewPinnedByteArray len $ \dst' dst_marr -> do
               -- Markers to detect errors
               writeWord8Array dst_marr 0 255
               writeWord8Array dst_marr (len-1) 255
               -- Leave the first and last element untouched
-              copyMutableByteArrayToAddr src 1 (dst `plusPtr` 1) copied
+              copyMutableByteArrayToAddr src 1 (dst' `plusPtr` 1) copied
               unsafeFreezeByteArray dst_marr
     in shows (toList dst len) "\n"
 
@@ -155,13 +155,13 @@ test_copyAddrToByteArray =
     let dst = runST $
             withNewPinnedByteArray len $ \src src_marr -> do
               fill src_marr 0 len
-              dst <- newByteArray len
+              dst' <- newByteArray len
               -- Markers to detect errors
-              writeWord8Array dst 0 255
-              writeWord8Array dst (len-1) 255
+              writeWord8Array dst' 0 255
+              writeWord8Array dst' (len-1) 255
               -- Leave the first and last element untouched
-              copyAddrToByteArray (src `plusPtr` 1) dst 1 copied
-              unsafeFreezeByteArray dst
+              copyAddrToByteArray (src `plusPtr` 1) dst' 1 copied
+              unsafeFreezeByteArray dst'
     in shows (toList dst len) "\n"
 
 ------------------------------------------------------------------------

@@ -160,25 +160,25 @@ ccFromThisModule cc m = cc_mod cc == m
 -- Building cost centres
 
 mkUserCC :: FastString -> Module -> SrcSpan -> CCFlavour -> CostCentre
-mkUserCC cc_name mod loc flavour
-  = NormalCC { cc_name = cc_name, cc_mod =  mod, cc_loc = loc,
+mkUserCC cc_name mod' loc flavour
+  = NormalCC { cc_name = cc_name, cc_mod =  mod', cc_loc = loc,
                cc_flavour = flavour
     }
 
 mkAutoCC :: Id -> Module -> CostCentre
-mkAutoCC id mod
-  = NormalCC { cc_name = str, cc_mod =  mod,
-               cc_loc = nameSrcSpan (getName id),
+mkAutoCC id' mod'
+  = NormalCC { cc_name = str, cc_mod =  mod',
+               cc_loc = nameSrcSpan (getName id'),
                cc_flavour = CafCC
     }
   where
-        name = getName id
+        name = getName id'
         -- beware: only external names are guaranteed to have unique
         -- Occnames.  If the name is not external, we must append its
         -- Unique.
         -- See bug #249, tests prof001, prof002,  also #2411
-        str | isExternalName name = occNameFS (getOccName id)
-            | otherwise           = concatFS [occNameFS (getOccName id),
+        str | isExternalName name = occNameFS (getOccName id')
+            | otherwise           = concatFS [occNameFS (getOccName id'),
                                               fsLit "_",
                                               mkFastString (show (getUnique name))]
 mkAllCafsCC :: Module -> SrcSpan -> CostCentre
@@ -336,7 +336,7 @@ ppIdxLblComponent :: IsLine doc => CostCentreIndex -> doc
 ppIdxLblComponent n =
   case unCostCentreIndex n of
     0 -> empty
-    n -> int n
+    n' -> int n'
 {-# SPECIALISE ppIdxLblComponent :: CostCentreIndex -> SDoc #-}
 {-# SPECIALISE ppIdxLblComponent :: CostCentreIndex -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
@@ -413,8 +413,8 @@ instance NFData IndexedCCFlavour where
 getAllCAFsCC :: Module -> (CostCentre, CostCentreStack)
 getAllCAFsCC this_mod =
     let
-      span = mkGeneralSrcSpan (mkFastString "<entire-module>") -- XXX do better
-      all_cafs_cc  = mkAllCafsCC this_mod span
+      span' = mkGeneralSrcSpan (mkFastString "<entire-module>") -- XXX do better
+      all_cafs_cc  = mkAllCafsCC this_mod span'
       all_cafs_ccs = mkSingletonCCS all_cafs_cc
     in
       (all_cafs_cc, all_cafs_ccs)

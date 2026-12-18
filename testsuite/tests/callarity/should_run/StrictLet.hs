@@ -23,12 +23,12 @@ cond x = trace ("cond called with " ++ show (I# x)) True
 
 
 bar (I# x) =
-    let go n = let x = thunk n
+    let go n = let x' = thunk n
                in case n of
-                    100# -> I# x
+                    100# -> I# x'
                     _    -> go (n +# 1#)
     in go x
-  where thunk = if cond x then \x -> (x +# 1#) else \x -> (x -# 1#)
+  where thunk = if cond x then \x'' -> (x'' +# 1#) else \x1 -> (x1 -# 1#)
 
 
 main = do

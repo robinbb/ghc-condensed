@@ -57,7 +57,7 @@
 >               else Bad mesg
 >         where
 >         th = parse_Thm sg ps str
->         mesg = case th of { TH_Err mesg -> mesg; _ -> error "unexpected: unexpected value" }
+>         mesg = case th of { TH_Err mesg' -> mesg'; _ -> error "unexpected: unexpected value" }
 
 > parse_Thm sg ps = parse_deriv (ps, sg) . parse_itm (ps, sg)
 
@@ -186,8 +186,8 @@ of `dc'--see paragraph above and `pst_extend' below.)
 >       = ( [ cond_tm ] , tkL4 )
 >         where
 >         cond_tm = cond' dc t_tm f_tm
->         (dc, tkL2) = case hyp sg [ Rvd "then" ] tkL of { (dc   , _ : tkL2) -> (dc, tkL2); _ -> error "term': unexpected value" }
->         (t_tm, tkL3) = case term sg2 [ Rvd "else" ] tkL2 of { (t_tm , _ : tkL3) -> (t_tm, tkL3); _ -> error "term': unexpected value" }
+>         (dc, tkL2) = case hyp sg [ Rvd "then" ] tkL of { (dc'   , _ : tkL2') -> (dc', tkL2'); _ -> error "term': unexpected value" }
+>         (t_tm, tkL3) = case term sg2 [ Rvd "else" ] tkL2 of { (t_tm' , _ : tkL3') -> (t_tm', tkL3'); _ -> error "term': unexpected value" }
 >         ( f_tm , tkL4 )     = term sg2 tmnL tkL3
 >         sg2 = pst_extend dc sg
 
@@ -213,8 +213,8 @@ are examined as `tm2' is the body of the lambda abstraction.
 > term' sg tmnL ( Rvd "let" : tkL )
 >       = ( [ let' dc tm1 tm2 ] , tkL4 )
 >         where
->         (dc, tkL2) = case abdec sg [ IfxOp "=" ] tkL of { (dc  , _ : tkL2) -> (dc, tkL2); _ -> error "term': unexpected value" }
->         (tm1, tkL3) = case term sg [ Rvd "in" ] tkL2 of { (tm1 , _ : tkL3) -> (tm1, tkL3); _ -> error "term': unexpected value" }
+>         (dc, tkL2) = case abdec sg [ IfxOp "=" ] tkL of { (dc'  , _ : tkL2') -> (dc', tkL2'); _ -> error "term': unexpected value" }
+>         (tm1, tkL3) = case term sg [ Rvd "in" ] tkL2 of { (tm1' , _ : tkL3') -> (tm1', tkL3'); _ -> error "term': unexpected value" }
 >         ( tm2 , tkL4 )     = term sg2 tmnL tkL3
 >         sg2 = pst_extend dc sg
 
@@ -274,7 +274,7 @@ subscript character.
 > term' sg tmnL ( Rvd "\185" : tkL )
 >       = ( app_op : argtm : tmL , tkL3 )
 >         where
->         (argtm, tkL2) = case term sg [ Rvd "\176" ] tkL of { (argtm , _ : tkL2) -> (argtm, tkL2); _ -> error "term': unexpected value" }
+>         (argtm, tkL2) = case term sg [ Rvd "\176" ] tkL of { (argtm' , _ : tkL2') -> (argtm', tkL2'); _ -> error "term': unexpected value" }
 >         ( tmL   , tkL3 )     = term' sg tmnL tkL2
 >         app_op = Opr ( Spl "" ) BinR 100
 
@@ -296,7 +296,7 @@ expression (tm).
 >       = ( [ bdr_tm ] , tkL3 )
 >         where
 >         bdr_tm = binder' nm dc tm
->         (dc, tkL2) = case bdec sg [ Rvd "." ] tkL of { (dc , _ : tkL2) -> (dc, tkL2); _ -> error "term': unexpected value" }
+>         (dc, tkL2) = case bdec sg [ Rvd "." ] tkL of { (dc' , _ : tkL2') -> (dc', tkL2'); _ -> error "term': unexpected value" }
 >         ( tm , tkL3 )     = term sg2 tmnL tkL2
 >         sg2 = pst_extend dc sg
 
@@ -385,8 +385,8 @@ Subtypes are treated as binders (binder') similarly to prefix binders.
 > term' sg tmnL  ( Rvd "{" : tkL )
 >       = ( binder' Subtype dc tm : tmL , tkL4 )
 >         where
->         (dc, tkL2) = case bdec sg [ Rvd "|" ] tkL of { (dc , _ : tkL2) -> (dc, tkL2); _ -> error "term': unexpected value" }
->         (tm, tkL3) = case term sg2 [ Rvd "}" ] tkL2 of { (tm , _ : tkL3) -> (tm, tkL3); _ -> error "term': unexpected value" }
+>         (dc, tkL2) = case bdec sg [ Rvd "|" ] tkL of { (dc' , _ : tkL2') -> (dc', tkL2'); _ -> error "term': unexpected value" }
+>         (tm, tkL3) = case term sg2 [ Rvd "}" ] tkL2 of { (tm' , _ : tkL3') -> (tm', tkL3'); _ -> error "term': unexpected value" }
 >         ( tmL , tkL4 )    = term' sg tmnL tkL3
 >         sg2 = pst_extend dc sg
 
@@ -408,7 +408,7 @@ on the extended signature (sg2).
 > term' sg tmnL ( Rvd "[" : tkL )
 >       = ( dc : tmL , tkL3 )
 >         where
->         (dc, tkL2) = case bdec sg [ Rvd "]" ] tkL of { (dc , _ : tkL2) -> (dc, tkL2); _ -> error "term': unexpected value" }
+>         (dc, tkL2) = case bdec sg [ Rvd "]" ] tkL of { (dc' , _ : tkL2') -> (dc', tkL2'); _ -> error "term': unexpected value" }
 >         ( tmL , tkL3 )    = term' sg2 tmnL tkL2
 >         sg2 = pst_extend dc sg
 
@@ -482,7 +482,7 @@ in `tmnL' occurs before the closing `)', an error has occured.
 > term' sg tmnL ( Rvd "(" : tkL )
 >       = ( tm : tmL , tkL3 )
 >         where
->         (tm, tkL2) = case term sg [ Rvd ")" ] tkL of { (tm , _ : tkL2) -> (tm, tkL2); _ -> error "term': unexpected value" }
+>         (tm, tkL2) = case term sg [ Rvd ")" ] tkL of { (tm' , _ : tkL2') -> (tm', tkL2'); _ -> error "term': unexpected value" }
 >         ( tmL , tkL3 ) = term' sg tmnL tkL2
 
 
@@ -505,9 +505,9 @@ Note that negative universes cannot occur as they require the character `-'
 which is not a digit.
 
 > term' sg tmnL ( Clr ( 'U' : arg@(_:_) ) : tkL ) | and ( map isDigit arg )
->       = ( universe : tmL , tkL2 )
+>       = ( universe' : tmL , tkL2 )
 >         where
->         universe = ( Opnd . Itrm ) ( Constant ( Univ i ) [] [] )
+>         universe' = ( Opnd . Itrm ) ( Constant ( Univ i ) [] [] )
 >         i        = read arg
 >         ( tmL , tkL2 ) = term' sg tmnL tkL
 
@@ -653,7 +653,7 @@ subtypes
 > aterm sg _ ( Rvd "{" : tkl )
 >       = ( binder' Subtype dc tm , tkl3 )
 >         where
->         (dc, tkl2) = case bdec sg [ Rvd "|" ] tkl of { (dc , _ : tkl2) -> (dc, tkl2); _ -> error "term': unexpected value" }
+>         (dc, tkl2) = case bdec sg [ Rvd "|" ] tkl of { (dc' , _ : tkl2') -> (dc', tkl2'); _ -> error "term': unexpected value" }
 >         ( tm , tkl3 ) = term sg2 [ Rvd "}" ] tkl2
 >         sg2 = pst_extend dc sg
 
@@ -661,9 +661,9 @@ universes
 (Note : ensure argument is non-empty list of digits)
 
 > aterm _ _ ( Clr ( 'U' : arg@(_:_) ) : tkl ) | and ( map isDigit arg )
->       = ( universe , tkl )
+>       = ( universe' , tkl )
 >         where
->         universe = ( Opnd . Itrm ) ( Constant ( Univ i ) [] [] )
+>         universe' = ( Opnd . Itrm ) ( Constant ( Univ i ) [] [] )
 >         i        = read arg
 
 constant symbols
@@ -682,7 +682,7 @@ parenthesised term
 > aterm sg _ ( Rvd "(" : tkl )
 >       = ( tm , tkl2 )
 >         where
->         (tm, tkl2) = case term sg [ Rvd ")" ] tkl of { (tm , _ : tkl2) -> (tm, tkl2); _ -> error "aterm: unexpected value" }
+>         (tm, tkl2) = case term sg [ Rvd ")" ] tkl of { (tm' , _ : tkl2') -> (tm', tkl2'); _ -> error "aterm: unexpected value" }
 
 symbol names
 
@@ -731,7 +731,7 @@ note if dec in [ ] then a terminator must immediately follow the ']'
 >                          mesg1 = "Unexpected token '"++ disp_tk nxt ++"'"
 >               _       -> ( Prs_Err mesg2 , dmy )
 >         where
->         (btm, tkL2) = case bdec sg [ Rvd "]" ] tkL of { (btm , _ : tkL2) -> (btm, tkL2); _ -> error "hyp: unexpected value" }
+>         (btm, tkL2) = case bdec sg [ Rvd "]" ] tkL of { (btm' , _ : tkL2') -> (btm', tkL2'); _ -> error "hyp: unexpected value" }
 >         mesg2 = "Unexpected end of file"
 
 
@@ -814,7 +814,7 @@ within the group generated by `bdec_name'.
 > bdec' sg _ ( Rvd "(" : tkL )
 >       = ( nxt_dc , tkL2 )
 >         where
->         (nxt_dc, tkL2) = case bdec sg [ Rvd ")" ] tkL of { (nxt_dc , _ : tkL2) -> (nxt_dc, tkL2); _ -> error "bdec': unexpected value" }
+>         (nxt_dc, tkL2) = case bdec sg [ Rvd ")" ] tkL of { (nxt_dc' , _ : tkL2') -> (nxt_dc', tkL2'); _ -> error "bdec': unexpected value" }
 
 > bdec' sg tmnL tkL
 >       = bdec_name sg ( Rvd ";" : tmnL ) [] tkL
@@ -863,8 +863,8 @@ no explicit sort was given for the group.
 >                 where
 >                 ( srt , tkL3 ) = term sg ( Rvd ";" : tmnL ) tkL2'
 
->         switch inm tkL
->               = ( make_dc ( reverse ( inm : nmL )) dft dec_untpe , tkL )
+>         switch inm tkL'
+>               = ( make_dc ( reverse ( inm : nmL )) dft dec_untpe , tkL' )
 
 >         dft = Opnd ( Itrm ( Constant ( Univ 0 ) [] [] )) --temporary default
 
@@ -897,8 +897,8 @@ to the component symbol declarations.)
 >               _  -> foldr1 ( decpair' [grp] ) dcL
 >         where
 >         dcL = make_dcL 0 nmL
->         make_dcL cnt ( nm : nmL )
->               = dc : ( make_dcL ( cnt + 1 ) nmL )
+>         make_dcL cnt ( nm : nmL' )
+>               = dc : ( make_dcL ( cnt + 1 ) nmL' )
 >                 where
 >                 dc = Opnd ( Idec ( Symbol_dec shft_srt [ sym_nm nm , tped ]))
 >                 shft_srt = shift_trm [] cnt srt
@@ -932,7 +932,7 @@ the name parse, the error is passed back unchanged (case nm).
 > abdec sg _ ( Rvd "(" : tkL )
 >       = ( nxt_dc , tkL2 )
 >         where
->         (nxt_dc, tkL2) = case bdec sg [ Rvd ")" ] tkL of { (nxt_dc , _ : tkL2) -> (nxt_dc, tkL2); _ -> error "abdec: unexpected value" }
+>         (nxt_dc, tkL2) = case bdec sg [ Rvd ")" ] tkL of { (nxt_dc' , _ : tkL2') -> (nxt_dc', tkL2'); _ -> error "abdec: unexpected value" }
 
 > abdec _ _ tkL
 >       = case nm of
@@ -1588,7 +1588,7 @@ list (dcL) is empty, the symbol is undefined and a False flag is returned
 > lookup_dc dc dcL nm  i j
 >       = if found then ( found , tm )
 >                  else case dcL of
->                               dc : dcL' -> lookup_dc dc dcL' nm i ( j + 1 )
+>                               dc' : dcL' -> lookup_dc dc' dcL' nm i ( j + 1 )
 >                               []        -> ( False , error "" )
 >         where
 >         ( found , tm ) = lookup_dc' dc dcL nm i j

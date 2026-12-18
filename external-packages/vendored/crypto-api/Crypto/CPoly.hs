@@ -33,8 +33,8 @@ data Poly = T Int
 cpoly :: (Integral a, Bits b) => a -> b -> b
 cpoly x = cpoly2 $ cpolys $ fromIntegral (x)
   where
-        cpoly2 (T a) = (\x -> (x `complementBit` a `complementBit` 0))
-        cpoly2 (Q a b c) = (\x -> (x `complementBit` a `complementBit` b `complementBit` c `complementBit` 0))
+        cpoly2 (T a) = (\x' -> (x' `complementBit` a `complementBit` 0))
+        cpoly2 (Q a b c) = (\x'' -> (x'' `complementBit` a `complementBit` b `complementBit` c `complementBit` 0))
 
 cpoly2list :: (Integral a, Integral b) => a -> [b]
 cpoly2list x = cpoly2 $ cpolys $ fromIntegral (x)

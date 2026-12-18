@@ -388,13 +388,13 @@ unscramble platform vertices = mapM_ do_component components
                 -- break the loop and try again with the rest.
         do_component (CyclicSCC ((_,first_stmt) : rest)) = do
             u <- newUnique
-            let (to_tmp, from_tmp) = split u first_stmt
+            let (to_tmp, from_tmp) = split' u first_stmt
             mk_graph to_tmp
             unscramble platform rest
             mk_graph from_tmp
 
-        split :: Unique -> Stmt -> (Stmt, Stmt)
-        split uniq (reg, rhs)
+        split' :: Unique -> Stmt -> (Stmt, Stmt)
+        split' uniq (reg, rhs)
           = ((tmp, rhs), (reg, CmmReg (CmmLocal tmp)))
           where
             rep = cmmExprType platform rhs
@@ -500,10 +500,10 @@ emitCmmLitSwitch scrut branches@(branch:_) mdeflt = do
     else do
       -- We find the necessary type information in the literals in the branches
       let (signed,range) = case branch of
-            (LitNumber nt _, _) -> (signed,range)
+            (LitNumber nt _, _) -> (signed',range')
               where
-                signed = litNumIsSigned nt
-                range  = case litNumRange platform nt of
+                signed' = litNumIsSigned nt
+                range'  = case litNumRange platform nt of
                           (Just mi, Just ma) -> (mi,ma)
                                                 -- unbounded literals (Natural and
                                                 -- Integer) must have been

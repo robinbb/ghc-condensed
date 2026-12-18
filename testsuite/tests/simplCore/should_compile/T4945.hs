@@ -25,15 +25,15 @@ main = do
    
     let spin :: STUArray s Int Int -> Int -> Int -> Int -> ST s ()
         spin _   _ i n | i > n = return ()
-        spin arr r i n = do x <- unsafeRead arr i
-                            unsafeWrite arr i $ x + r
-                            spin arr r (i + 1) n
+        spin a r i n = do x <- unsafeRead a i
+                          unsafeWrite a i $ x + r
+                          spin a r (i + 1) n
        
         loop :: STUArray s Int Int -> Int -> ST s ()
         loop _   r | r > nRounds = return ()
-        loop arr r = do
-            k <- getNumElements arr
-            spin arr r 0 (k - 1)
-            loop arr (r + 1)
+        loop a r = do
+            k <- getNumElements a
+            spin a r 0 (k - 1)
+            loop a (r + 1)
    
     loop arr 1

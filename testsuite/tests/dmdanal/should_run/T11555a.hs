@@ -28,14 +28,14 @@ run1 :: RAW ()-> IO ()
 run1 rs = do
     runRAW1 rs $ \x -> case x of
         Left _ -> putStrLn "CAUGHT"
-        Right x -> return x
+        Right x' -> return x'
 
 {-# NOINLINE run2 #-}
 run2 :: RAW ()-> IO ()
 run2 rs = do
     runRAW2 rs $ \x -> case x of
         Left _ -> putStrLn "CAUGHT"
-        Right x -> return x
+        Right x' -> return x'
 
 main :: IO ()
 main = do

@@ -870,7 +870,7 @@ primOpSig op
     (tyvars, arg_tys, res_ty)
       = case (primOpInfo op) of
         Compare   _occ ty                    -> ([],     [ty,ty], intPrimTy)
-        GenPrimOp _occ tyvars arg_tys res_ty -> (tyvars, arg_tys, res_ty   )
+        GenPrimOp _occ tyvars' arg_tys' res_ty' -> (tyvars', arg_tys', res_ty'   )
 
 data PrimOpResultInfo
   = ReturnsVoid

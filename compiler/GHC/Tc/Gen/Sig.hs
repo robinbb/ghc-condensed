@@ -180,11 +180,11 @@ tcTySigs hs_sigs
        ; return (poly_ids, lookupNameEnv env) }
 
 tcTySig :: LSig GhcRn -> TcM [TcSigInfo]
-tcTySig (L _ (XSig (IdSig id)))
-  = do { let ctxt = FunSigCtxt (idName id) NoRRC
+tcTySig (L _ (XSig (IdSig id')))
+  = do { let ctxt = FunSigCtxt (idName id') NoRRC
                     -- NoRRC: do not report redundant constraints
                     -- The user has no control over the signature!
-             sig = completeSigFromId ctxt id
+             sig = completeSigFromId ctxt id'
        ; return [TcIdSig (TcCompleteSig sig)] }
 
 tcTySig (L loc (TypeSig _ mods names sig_ty))
@@ -262,17 +262,17 @@ lhsSigWcTypeContextSpan (HsWC { hswc_body = sigType }) = lhsSigTypeContextSpan s
 lhsSigTypeContextSpan :: LHsSigType GhcRn -> ReportRedundantConstraints
 lhsSigTypeContextSpan (L _ HsSig { sig_body = sig_ty }) = go sig_ty
   where
-    go (L _ (HsQualTy { hst_ctxt = L span _ })) = WantRRC $ locA span -- Found it!
+    go (L _ (HsQualTy { hst_ctxt = L span' _ })) = WantRRC $ locA span' -- Found it!
     go (L _ (HsForAllTy { hst_body = hs_ty })) = go hs_ty  -- Look under foralls
     go (L _ (HsParTy _ hs_ty)) = go hs_ty  -- Look under parens
     go _ = NoRRC  -- Did not find it
 
 completeSigFromId :: UserTypeCtxt -> Id -> TcCompleteSig
 -- Used for instance methods and record selectors
-completeSigFromId ctxt id
-  = CSig { sig_bndr = id
+completeSigFromId ctxt id'
+  = CSig { sig_bndr = id'
          , sig_ctxt = ctxt
-         , sig_loc  = getSrcSpan id }
+         , sig_loc  = getSrcSpan id' }
 
 isCompleteHsSig :: LHsSigWcType GhcRn -> Bool
 -- ^ If there are no wildcards, return a LHsSigWcType
@@ -290,27 +290,27 @@ no_anon_wc_ty lty = go lty
     go (L _ ty) = case ty of
       HsWildCardTy _                 -> False
       HsAppTy _ ty1 ty2              -> go ty1 && go ty2
-      HsAppKindTy _ ty ki            -> go ty && go ki
+      HsAppKindTy _ ty' ki            -> go ty' && go ki
       HsFunTy _ w ty1 ty2            -> go ty1 && go ty2 && go_mult w
         where
           go_mult (HsModifiedFunArr _ mods _) = all go_mod mods
-          go_mod (L _ (HsModifier _ ty)) = go ty
-      HsListTy _ ty                  -> go ty
+          go_mod (L _ (HsModifier _ ty'')) = go ty''
+      HsListTy _ ty3                  -> go ty3
       HsTupleTy _ _ tys              -> gos tys
       HsSumTy _ tys                  -> gos tys
       HsOpTy _ ty1 tyop ty2          -> go tyop && go ty1 && go ty2
-      HsParTy _ ty                   -> go ty
-      HsIParamTy _ _ ty              -> go ty
-      HsKindSig _ ty kind            -> go ty && go kind
-      HsDocTy _ ty _                 -> go ty
+      HsParTy _ ty4                   -> go ty4
+      HsIParamTy _ _ ty5              -> go ty5
+      HsKindSig _ ty6 kind            -> go ty6 && go kind
+      HsDocTy _ ty7 _                 -> go ty7
       HsExplicitListTy _ _ tys       -> gos tys
       HsExplicitTupleTy _ _ tys      -> gos tys
       HsForAllTy { hst_tele = tele
-                 , hst_body = ty } -> no_anon_wc_tele tele
-                                        && go ty
+                 , hst_body = ty8 } -> no_anon_wc_tele tele
+                                        && go ty8
       HsQualTy { hst_ctxt = ctxt
-               , hst_body = ty }  -> gos (hsc_ctxt $ unLoc ctxt) && go ty
-      HsSpliceTy (HsUntypedSpliceTop _ ty) _ -> go ty
+               , hst_body = ty9 }  -> gos (hsc_ctxt $ unLoc ctxt) && go ty9
+      HsSpliceTy (HsUntypedSpliceTop _ ty10) _ -> go ty10
       HsSpliceTy (HsUntypedSpliceNested _) _ -> True
       HsTyLit{} -> True
       HsTyVar{} -> True
@@ -418,11 +418,11 @@ tcPatSynSig name sig_ty@(L _ (HsSig{sig_bndrs = hs_outer_bndrs, sig_body = hs_ty
        ; let implicit_tvs :: [TcTyVar]
              univ_bndrs   :: [TcInvisTVBinder]
              (implicit_tvs, univ_bndrs) = case outer_bndrs of
-               HsOuterImplicit{hso_ximplicit = implicit_tvs} -> (implicit_tvs, [])
-               HsOuterExplicit{hso_xexplicit = univ_bndrs}   -> ([], univ_bndrs)
+               HsOuterImplicit{hso_ximplicit = implicit_tvs'} -> (implicit_tvs', [])
+               HsOuterExplicit{hso_xexplicit = univ_bndrs'}   -> ([], univ_bndrs')
 
-       ; implicit_tvs <- zonkAndScopedSort implicit_tvs
-       ; let implicit_bndrs = mkTyVarBinders SpecifiedSpec implicit_tvs
+       ; implicit_tvs'' <- zonkAndScopedSort implicit_tvs
+       ; let implicit_bndrs = mkTyVarBinders SpecifiedSpec implicit_tvs''
 
        -- Kind generalisation
        ; let ungen_patsyn_ty = build_patsyn_type implicit_bndrs univ_bndrs
@@ -435,21 +435,21 @@ tcPatSynSig name sig_ty@(L _ (HsSig{sig_bndrs = hs_outer_bndrs, sig_body = hs_ty
        -- These are /signatures/ so we zonk to squeeze out any kind
        -- unification variables.  Do this after kindGeneralizeAll which may
        -- default kind variables to *.
-       ; (kv_bndrs, implicit_bndrs, univ_bndrs, ex_bndrs, req, prov, body_ty) <-
+       ; (kv_bndrs, implicit_bndrs', univ_bndrs'', ex_bndrs', req', prov', body_ty') <-
          initZonkEnv NoFlexi $
          runZonkBndrT (zonkTyVarBindersX (mkTyVarBinders InferredSpec kvs)) $ \ kv_bndrs ->
-         runZonkBndrT (zonkTyVarBindersX implicit_bndrs) $ \ implicit_bndrs  ->
-         runZonkBndrT (zonkTyVarBindersX univ_bndrs) $ \ univ_bndrs ->
-           do { req            <- zonkTcTypesToTypesX req
-              ; runZonkBndrT (zonkTyVarBindersX ex_bndrs) $ \ ex_bndrs ->
-           do { prov           <- zonkTcTypesToTypesX prov
-              ; body_ty        <- zonkTcTypeToTypeX   body_ty
-              ; return (kv_bndrs, implicit_bndrs, univ_bndrs, ex_bndrs,
-                         req, prov, body_ty) } }
+         runZonkBndrT (zonkTyVarBindersX implicit_bndrs) $ \ implicit_bndrs''  ->
+         runZonkBndrT (zonkTyVarBindersX univ_bndrs) $ \ univ_bndrs1 ->
+           do { req''            <- zonkTcTypesToTypesX req
+              ; runZonkBndrT (zonkTyVarBindersX ex_bndrs) $ \ ex_bndrs'' ->
+           do { prov''           <- zonkTcTypesToTypesX prov
+              ; body_ty''        <- zonkTcTypeToTypeX   body_ty
+              ; return (kv_bndrs, implicit_bndrs'', univ_bndrs1, ex_bndrs'',
+                         req'', prov'', body_ty'') } }
 
        -- Now do validity checking
        ; checkValidType ctxt $
-         build_patsyn_type implicit_bndrs univ_bndrs req ex_bndrs prov body_ty
+         build_patsyn_type implicit_bndrs' univ_bndrs'' req' ex_bndrs' prov' body_ty'
 
        -- Neither argument types nor the return type may be representation polymorphic.
        -- This is because, when creating a matcher:
@@ -459,7 +459,7 @@ tcPatSynSig name sig_ty@(L _ (HsSig{sig_bndrs = hs_outer_bndrs, sig_body = hs_ty
        -- Note that, in practice, reducible type family applications will have
        -- been reduced already, due to the logic described in
        -- Note [Prevent unification with type families] in GHC.Tc.Utils.Unify.
-       ; let (arg_tys, res_ty) = tcSplitFunTys body_ty
+       ; let (arg_tys, res_ty) = tcSplitFunTys body_ty'
        ; mapM_
            (\(Scaled _ arg_ty) -> checkTypeHasFixedRuntimeRep FixedRuntimeRepPatSynSigArg arg_ty)
            arg_tys
@@ -467,20 +467,20 @@ tcPatSynSig name sig_ty@(L _ (HsSig{sig_bndrs = hs_outer_bndrs, sig_body = hs_ty
 
        ; traceTc "tcTySig }" $
          vcat [ text "kvs"          <+> ppr_tvs (binderVars kv_bndrs)
-              , text "implicit_tvs" <+> ppr_tvs (binderVars implicit_bndrs)
-              , text "univ_tvs"     <+> ppr_tvs (binderVars univ_bndrs)
-              , text "req" <+> ppr req
-              , text "ex_tvs" <+> ppr_tvs (binderVars ex_bndrs)
-              , text "prov" <+> ppr prov
-              , text "body_ty" <+> ppr body_ty ]
+              , text "implicit_tvs" <+> ppr_tvs (binderVars implicit_bndrs')
+              , text "univ_tvs"     <+> ppr_tvs (binderVars univ_bndrs'')
+              , text "req" <+> ppr req'
+              , text "ex_tvs" <+> ppr_tvs (binderVars ex_bndrs')
+              , text "prov" <+> ppr prov'
+              , text "body_ty" <+> ppr body_ty' ]
        ; return $
          PatSig { patsig_name = name
-                , patsig_implicit_bndrs = kv_bndrs ++ implicit_bndrs
-                , patsig_univ_bndrs     = univ_bndrs
-                , patsig_req            = req
-                , patsig_ex_bndrs       = ex_bndrs
-                , patsig_prov           = prov
-                , patsig_body_ty        = body_ty } }
+                , patsig_implicit_bndrs = kv_bndrs ++ implicit_bndrs'
+                , patsig_univ_bndrs     = univ_bndrs''
+                , patsig_req            = req'
+                , patsig_ex_bndrs       = ex_bndrs'
+                , patsig_prov           = prov'
+                , patsig_body_ty        = body_ty' } }
   where
     ctxt = PatSynCtxt name
 
@@ -618,8 +618,8 @@ add_inl_arity ar prag@(InlinePragma { inl_inline = inl_spec })
   = prag
 
 lhsBindVisArity :: LHsBind GhcRn -> NameEnv Arity -> NameEnv Arity
-lhsBindVisArity (L _ (FunBind { fun_id = id, fun_matches = ms })) env
-  = extendNameEnv env (unLoc id) (matchGroupVisArity ms)
+lhsBindVisArity (L _ (FunBind { fun_id = id', fun_matches = ms })) env
+  = extendNameEnv env (unLoc id') (matchGroupVisArity ms)
 lhsBindVisArity _ env = env        -- PatBind/VarBind
 
 
@@ -1010,16 +1010,16 @@ tcSpecPrag poly_id (SpecSigE nm rule_bndrs spec_e inl)
 
          -- (2) Solve the resulting wanteds
        ; ev_binds_var <- newTcEvBinds
-       ; spec_e_wanted <- setTcLevel rhs_tclvl            $
+       ; spec_e_wanted' <- setTcLevel rhs_tclvl            $
                           runTcSWithEvBinds ev_binds_var  $
                           setTcSMode (vanillaTcSMode { tcsmFullySolveQCIs = True }) $
                                -- tcsmFullySolveQCIs: see (NFS1)
                           solveWanteds spec_e_wanted
-       ; spec_e_wanted <- liftZonkM $ zonkWC spec_e_wanted
+       ; spec_e_wanted'' <- liftZonkM $ zonkWC spec_e_wanted'
 
          -- (3) Compute which constraints to quantify over, by looking
          --     at the unsolved constraints from (2)
-       ; (quant_cands, residual_wc) <- getRuleQuantCts spec_e_wanted
+       ; (quant_cands, residual_wc) <- getRuleQuantCts spec_e_wanted''
 
          -- (4) Emit the residual constraints (i.e. ones that we have
          --     not solved in (2) nor quantified in (3)
@@ -1043,7 +1043,7 @@ tcSpecPrag poly_id (SpecSigE nm rule_bndrs spec_e inl)
               , text "qevs:" <+> ppr qevs
               , text "spec_e:" <+> ppr tc_spec_e
               , text "inl:" <+> ppr inl
-              , text "spec_e_wanted:" <+> ppr spec_e_wanted
+              , text "spec_e_wanted:" <+> ppr spec_e_wanted''
               , text "quant_cands:" <+> ppr quant_cands
               , text "residual_wc:" <+> ppr residual_wc
               , text (replicate 80 '-')
@@ -1104,10 +1104,10 @@ tcImpSpec :: Module -> Sig GhcRn -> TcM [TcSpecPrag]
 tcImpSpec this_mod prag
  | Just name <- is_spec_prag prag         -- It's a specialisation pragma
  , not (nameIsLocalOrFrom this_mod name)  -- The Id is imported
- = do { id <- tcLookupId name
-      ; if hasSomeUnfolding (realIdUnfolding id)
+ = do { id' <- tcLookupId name
+      ; if hasSomeUnfolding (realIdUnfolding id')
            -- See Note [SPECIALISE pragmas for imported Ids]
-        then tcSpecPrag id prag
+        then tcSpecPrag id' prag
         else do { let dia = TcRnSpecialiseNotVisible name
                 ; addDiagnosticTc dia
                 ; return [] } }
@@ -1272,7 +1272,7 @@ tcRule (HsRule { rd_ext  = ext
                                 , text "bndrs:" <+> ppr bndrs
                                 , text "qtkvs ++ tpl_ids:" <+> ppr (qtkvs ++ tpl_ids)
                                 , text "tpl_id info:" <+>
-                                  vcat [ ppr id <+> dcolon <+> ppr (idType id) | id <- tpl_ids ]
+                                  vcat [ ppr id' <+> dcolon <+> ppr (idType id') | id' <- tpl_ids ]
                   ])
 
        -- Reject a rule that quantifies over equality constraints GHC 9.12
@@ -1327,19 +1327,19 @@ tcRuleBndrs skol_info (RuleBndrs { rb_tyvs = mb_tv_bndrs, rb_tmvs = tm_bndrs })
                           ; return (binderVars bndrs1 ++ bndrs2, res) }
   where
     --------------
-    go_tvs tvs thing_inside = bindExplicitTKBndrs_Skol skol_info tvs thing_inside
+    go_tvs tvs thing_inside' = bindExplicitTKBndrs_Skol skol_info tvs thing_inside'
 
     --------------
-    go_tms [] thing_inside
-      = do { res <- thing_inside; return ([], res) }
-    go_tms (L _ (RuleBndr _ (L _ name)) : rule_bndrs) thing_inside
+    go_tms [] thing_inside''
+      = do { res <- thing_inside''; return ([], res) }
+    go_tms (L _ (RuleBndr _ (L _ name)) : rule_bndrs) thing_inside1
       = do  { ty <- newOpenFlexiTyVarTy
             ; let bndr_id = mkLocalId name ManyTy ty
             ; (bndrs, res) <- tcExtendIdEnv [bndr_id] $
-                              go_tms rule_bndrs thing_inside
+                              go_tms rule_bndrs thing_inside1
             ; return (bndr_id : bndrs, res) }
 
-    go_tms (L _ (RuleBndrSig _ (L _ name) rn_ty) : rule_bndrs) thing_inside
+    go_tms (L _ (RuleBndrSig _ (L _ name) rn_ty) : rule_bndrs) thing_inside2
       --  e.g         x :: a->a
       --  The tyvar 'a' is brought into scope first, just as if you'd written
       --              a::*, x :: a->a
@@ -1352,7 +1352,7 @@ tcRuleBndrs skol_info (RuleBndrs { rb_tyvs = mb_tv_bndrs, rb_tmvs = tm_bndrs })
                      -- The type variables scope over subsequent bindings; yuk
             ; (bndrs, res) <- tcExtendNameTyVarEnv tv_prs $
                               tcExtendIdEnv [bndr_id]     $
-                              go_tms rule_bndrs thing_inside
+                              go_tms rule_bndrs thing_inside2
             ; return (map snd tv_prs ++ bndr_id : bndrs, res) }
 
 
@@ -1552,15 +1552,15 @@ simplifyRule name tc_lvl lhs_wanted rhs_wanted
                   ; return dont_default }
 
        -- Note [The SimplifyRule Plan] step 2
-       ; lhs_wanted <- liftZonkM $ zonkWC lhs_wanted
+       ; lhs_wanted' <- liftZonkM $ zonkWC lhs_wanted
 
        -- Note [The SimplifyRule Plan] step 3
-       ; (quant_cts, residual_lhs_wanted) <- getRuleQuantCts lhs_wanted
+       ; (quant_cts, residual_lhs_wanted) <- getRuleQuantCts lhs_wanted'
        ; let quant_evs = map ctEvId (bagToList quant_cts)
 
        ; traceTc "simplifyRule" $
          vcat [ text "LHS of rule" <+> doubleQuotes (ftext name)
-              , text "lhs_wanted" <+> ppr lhs_wanted
+              , text "lhs_wanted" <+> ppr lhs_wanted'
               , text "rhs_wanted" <+> ppr rhs_wanted
               , text "quant_cts" <+> ppr quant_evs
               , text "residual_lhs_wanted" <+> ppr residual_lhs_wanted
@@ -1687,8 +1687,8 @@ allPreviouslyQuantifiableEqualities wc = go emptyVarSet wc
       = Nothing
 
     go_implic :: TyVarSet -> Implication -> Maybe [Ct]
-    go_implic skol_tvs (Implic { ic_skols = skols, ic_wanted = wc })
-      = fmap toList $ go (skol_tvs `extendVarSetList` skols) wc
+    go_implic skol_tvs (Implic { ic_skols = skols, ic_wanted = wc' })
+      = fmap toList $ go (skol_tvs `extendVarSetList` skols) wc'
 
     ok_eq t1 t2
        | t1 `tcEqType` t2 = False

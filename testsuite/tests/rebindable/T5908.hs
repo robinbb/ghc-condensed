@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 module T5908
        ( Writer
        , runWriter
@@ -36,28 +35,16 @@ execWriter m = snd (runWriter m)
 newtype WriterT w m e x a = WriterT { runWriterT :: m (a, w e x) }
 
 execWriterT :: Prelude.Monad m => WriterT w m e x a -> m (w e x)
-execWriterT m = do
-  ~(_, w) <- runWriterT m
-  return w
-  where
-    (>>=) = (Prelude.>>=)
-    return = Prelude.return
+execWriterT m = runWriterT m Prelude.>>= \ ~(_, w) -> Prelude.return w
 
 instance (Category w, Prelude.Monad m) => Monad (WriterT w m) where
-  return a = WriterT $ return (a, id)
-    where
-      return = Prelude.return
-  m >>= k = WriterT $ do
-    ~(a, w) <- runWriterT m
-    ~(b, w') <- runWriterT (k a)
-    return (b, w >>> w')
-    where
-      (>>=) = (Prelude.>>=)
-      return = Prelude.return
+  return a = WriterT $ Prelude.return (a, id)
+  m >>= k = WriterT $
+    runWriterT m Prelude.>>= \ ~(a, w) ->
+    runWriterT (k a) Prelude.>>= \ ~(b, w') ->
+    Prelude.return (b, w >>> w')
 
 tell :: (Category w, Prelude.Monad m) => w e x -> WriterT w m e x ()
-tell w = WriterT $ return ((), w)
-  where
-    return = Prelude.return
+tell w = WriterT $ Prelude.return ((), w)
 
 

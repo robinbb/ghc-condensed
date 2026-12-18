@@ -432,7 +432,7 @@ lookupTyVarX :: TcTyVar -> ZonkTcM TyVar
 lookupTyVarX tv
   = do { ZonkEnv { ze_tv_env = tv_env } <- getZonkEnv
        ; let !res = case lookupVarEnv tv_env tv of
-                      Just tv -> tv
+                      Just tv' -> tv'
                       Nothing -> pprPanic "lookupTyVarOcc" (ppr tv $$ ppr tv_env)
        ; return res }
 
@@ -510,7 +510,7 @@ zonk_tycomapper = TyCoMapper
     , tcm_hole       = zonkCoHole
     , tcm_tycobinder = \ tcv _vis k -> runZonkBndrT (zonkTyBndrX tcv) k
     , tcm_tcapp_ty   = \ ty      tc tys -> zonk_tcapp mkTyConApp          ty tc tys
-    , tcm_tcapp_co   = \ co role tc cos -> zonk_tcapp (mkTyConAppCo role) co tc cos }
+    , tcm_tcapp_co   = \ co role tc cos' -> zonk_tcapp (mkTyConAppCo role) co tc cos' }
   where
     {-# INLINE zonk_tcapp #-}  -- So that `mk` is a known function at each call site
     zonk_tcapp mk tyco tc tycos'
@@ -544,7 +544,7 @@ zonkScaledTcTypesToTypesX scaled_tys =
 
 zonkEnvIds :: ZonkEnv -> TypeEnv
 zonkEnvIds (ZonkEnv { ze_id_env = id_env })
-  = mkNameEnv [(getName id, AnId id) | id <- nonDetEltsUFM id_env]
+  = mkNameEnv [(getName id', AnId id') | id' <- nonDetEltsUFM id_env]
   -- It's OK to use nonDetEltsUFM here because we forget the ordering
   -- immediately by creating a TypeEnv
 
@@ -567,12 +567,12 @@ zonkIdOcc :: TcId -> ZonkTcM Id
 --
 -- Even without template splices, in module Main, the checking of
 -- 'main' is done as a separate chunk.
-zonkIdOcc id
-  | isLocalVar id =
+zonkIdOcc id'
+  | isLocalVar id' =
     do { ZonkEnv { ze_id_env = id_env } <- getZonkEnv
-       ; return $ lookupVarEnv id_env id `orElse` id }
+       ; return $ lookupVarEnv id_env id' `orElse` id' }
   | otherwise
-  = return id
+  = return id'
 
 zonkIdOccs :: [TcId] -> ZonkTcM [Id]
 zonkIdOccs ids = traverse zonkIdOcc ids
@@ -581,9 +581,9 @@ zonkIdOccs ids = traverse zonkIdOcc ids
 -- to its final form.  The TyVarEnv give
 zonkIdBndrX :: TcId -> ZonkBndrTcM Id
 zonkIdBndrX v
-  = do { id <- noBinders $ zonkIdBndr v
-       ; extendIdZonkEnv id
-       ; return id }
+  = do { id' <- noBinders $ zonkIdBndr v
+       ; extendIdZonkEnv id'
+       ; return id' }
 {-# INLINE zonkIdBndrX #-} -- See Note [Inlining ZonkBndrT computations]
 
 zonkIdBndr :: TcId -> ZonkTcM Id
@@ -742,7 +742,7 @@ zonk_bind bind@(FunBind { fun_id = L loc var
 zonk_bind (XHsBindsLR (AbsBinds { abs_tvs = tyvars, abs_ev_vars = evs
                                 , abs_ev_binds = ev_binds
                                 , abs_exports = exports
-                                , abs_binds = val_binds
+                                , abs_binds = val_binds'
                                 , abs_sig = has_sig }))
   = assert ( all isImmutableTyVar tyvars ) $
     runZonkBndrT (zonkTyBndrsX    tyvars  ) $ \ new_tyvars   ->
@@ -754,9 +754,9 @@ zonk_bind (XHsBindsLR (AbsBinds { abs_tvs = tyvars, abs_ev_vars = evs
        -- Tie the knot with the `abe_poly` binders too, since they
        -- may be mentioned in the `abe_prags` of the `exports`
        in runZonkBndrT (extendIdZonkEnvRec new_bndrs) $ \ _ ->
-       do { new_val_binds <- mapM zonk_val_bind val_binds
-          ; new_exports   <- mapM zonk_export exports
-          ; return (new_val_binds, new_exports)
+       do { new_val_binds' <- mapM zonk_val_bind val_binds'
+          ; new_exports'   <- mapM zonk_export exports
+          ; return (new_val_binds', new_exports')
           }
      ; return $ XHsBindsLR $
                 AbsBinds { abs_tvs = new_tyvars, abs_ev_vars = new_evs
@@ -795,11 +795,11 @@ zonk_bind (XHsBindsLR (AbsBinds { abs_tvs = tyvars, abs_ev_vars = evs
                         , abe_mono  = new_mono_id
                         , abe_prags = new_prags })
 
-zonk_bind (PatSynBind x bind@(PSB { psb_id   = L loc id
+zonk_bind (PatSynBind x bind@(PSB { psb_id   = L loc id''
                                   , psb_args = details
                                   , psb_def  = lpat
                                   , psb_dir  = dir }))
-  = do { id' <- zonkIdBndr id
+  = do { id' <- zonkIdBndr id''
        ; runZonkBndrT (zonkPat lpat) $ \ lpat' ->
     do { details' <- zonkPatSynDetails details
        ; dir'     <- zonkPatSynDir dir
@@ -837,9 +837,9 @@ zonkLTcSpecPrags :: [LTcSpecPrag] -> ZonkTcM [LTcSpecPrag]
 zonkLTcSpecPrags ps
   = mapM zonk_prag ps
   where
-    zonk_prag (L loc (SpecPrag id co_fn inl))
+    zonk_prag (L loc (SpecPrag id'' co_fn inl))
       = do { co_fn' <- don'tBind $ zonkCoFn co_fn
-           ; id' <- zonkIdOcc id
+           ; id' <- zonkIdOcc id''
            ; return (L loc (SpecPrag id' co_fn' inl)) }
     zonk_prag (L loc prag@(SpecPragE { spe_fn_id = poly_id
                                      , spe_bndrs = bndrs
@@ -921,9 +921,9 @@ zonkExpr   :: HsExpr GhcTc    -> ZonkTcM (HsExpr GhcTc)
 zonkLExprs exprs = mapM zonkLExpr exprs
 zonkLExpr  expr  = wrapLocZonkMA zonkExpr expr
 
-zonkExpr (HsVar x (L l id))
-  = assertPpr (isNothing (isDataConId_maybe id)) (ppr id) $
-  do { id' <- zonkIdOcc id
+zonkExpr (HsVar x (L l id''))
+  = assertPpr (isNothing (isDataConId_maybe id'')) (ppr id'') $
+  do { id' <- zonkIdOcc id''
      ; return (HsVar x (L l id')) }
 
 zonkExpr (HsHole (h, her))
@@ -993,8 +993,8 @@ zonkExpr (ExplicitTuple x tup_args boxed)
   = do { new_tup_args <- mapM zonk_tup_arg tup_args
        ; return (ExplicitTuple x new_tup_args boxed) }
   where
-    zonk_tup_arg (Present x e) = do { e' <- zonkLExpr e
-                                    ; return (Present x e') }
+    zonk_tup_arg (Present x' e) = do { e' <- zonkLExpr e
+                                    ; return (Present x' e') }
     zonk_tup_arg (Missing t) = do { t' <- zonkScaledTcTypeToTypeX t
                                   ; return (Missing t') }
 
@@ -1141,7 +1141,7 @@ zonkCoFn (WpFun w arg res t1 t2) =
   do { w' <- noBinders $
                case w of
                  EqMultCo co -> EqMultCo <$> zonkCoToCo co
-                 OneSubMult w -> OneSubMult <$> zonkTcTypeToTypeX w
+                 OneSubMult w'' -> OneSubMult <$> zonkTcTypeToTypeX w''
      ; arg' <- zonkCoFn arg
      ; res' <- zonkCoFn res
      ; t1' <- noBinders $ zonkTcTypeToTypeX t1
@@ -1171,9 +1171,9 @@ zonkBracket (HsBracketTc hsb_thing ty wrap bs)
        new_ty <- zonkTcTypeToTypeX ty
        return (HsBracketTc hsb_thing new_ty wrap' bs')
   where
-    zonkQuoteWrap (QuoteWrapper ev ty) = do
+    zonkQuoteWrap (QuoteWrapper ev ty'') = do
         ev' <- zonkIdOcc ev
-        ty' <- zonkTcTypeToTypeX ty
+        ty' <- zonkTcTypeToTypeX ty''
         return (QuoteWrapper ev' ty')
 
     zonk_b (PendingTcSplice n e) = do e' <- zonkLExpr e
@@ -1561,7 +1561,7 @@ zonkRule rule@(HsRule { rd_bndrs = bndrs
                             , rd_rhs   = new_rhs } } }
    where
      add_tvs :: [TyVar] -> RuleBndrs GhcTc -> RuleBndrs GhcTc
-     add_tvs tvs rbs@(RuleBndrs { rb_ext = bndrs }) = rbs { rb_ext = tvs ++ bndrs }
+     add_tvs tvs rbs@(RuleBndrs { rb_ext = bndrs' }) = rbs { rb_ext = tvs ++ bndrs' }
 
 
 zonkRuleBndrs :: RuleBndrs GhcTc -> (RuleBndrs GhcTc -> ZonkTcM a) -> ZonkTcM a
@@ -1782,8 +1782,8 @@ zonkTcMethInfoToMethInfoX (name, ty, gdm_spec)
              -> ZonkTcM (Maybe (DefMethSpec (SrcSpan, Type)))
     zonk_gdm Nothing = return Nothing
     zonk_gdm (Just VanillaDM) = return (Just VanillaDM)
-    zonk_gdm (Just (GenericDM (loc, ty)))
-      = do { ty' <- zonkTcTypeToTypeX ty
+    zonk_gdm (Just (GenericDM (loc, ty'')))
+      = do { ty' <- zonkTcTypeToTypeX ty''
            ; return (Just (GenericDM (loc, ty'))) }
 
 ---------------------------------------

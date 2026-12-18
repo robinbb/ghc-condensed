@@ -73,7 +73,7 @@ data Formula =
 -- separate positive and negative literals, eliminating duplicates
 clause p = clause' p ([] , [])
            where
-           clause' (Dis p q)       x   = clause' p (clause' q x)
+           clause' (Dis p' q)       x   = clause' p' (clause' q x)
            clause' (Sym s)       (c,a) = (insert s c , a)
            clause' (Not (Sym s)) (c,a) = (c , insert s a)
            clause' _ _ = error "clause': unexpected arguments"
@@ -147,14 +147,14 @@ opri '~' = 5
 opri _ = error "opri: unexpected argument"
 
 -- parsing a propositional formula
-parse t = f where f = case parse' t [] of { [Ast f] -> f; _ -> error "parse: unexpected value" }
+parse t = f where f = case parse' t [] of { [Ast f'] -> f'; _ -> error "parse: unexpected value" }
 
 parse' [] s = redstar s
 parse' (' ':t) s = parse' t s
 parse' ('(':t) s = parse' t (Lex '(' : s)
 parse' (')':t) s = parse' t (x:s')
                    where
-                   (x, s') = case redstar s of { x : Lex '(' : s' -> (x, s'); _ -> error "parse': unexpected value" }
+                   (x, s') = case redstar s of { x' : Lex '(' : s'' -> (x', s''); _ -> error "parse': unexpected value" }
 parse' (c:t) s = if inRange ('a','z') c then parse' t (Ast (Sym c) : s)
                  else if spri s > opri c then parse' (c:t) (red s)
                  else parse' t (Lex c : s)
@@ -178,8 +178,8 @@ spaces = repeat ' '
 -- split conjunctive proposition into a list of conjuncts
 split p = split' p []
           where
-          split' (Con p q) a = split' p (split' q a)
-          split' p a = p : a
+          split' (Con p' q) a = split' p' (split' q a)
+          split' p'' a = p'' : a
 
 -- priority of the parse stack
 spri (Ast _ : Lex c : _) = opri c

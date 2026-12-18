@@ -373,7 +373,7 @@ mkDictSelId name clas
   where
     tycon          = classTyCon clas
     sel_names      = map idName (classAllSelIds clas)
-    data_con = case tyConDataCons tycon of { [data_con] -> data_con; _ -> panic "mkDictSelId: unexpected value" }
+    data_con = case tyConDataCons tycon of { [data_con'] -> data_con'; _ -> panic "mkDictSelId: unexpected value" }
     tyvars         = dataConUserTyVarBinders data_con
     n_ty_args      = length tyvars
     arg_tys        = dataConRepArgTys data_con  -- Includes the dictionary superclasses
@@ -423,13 +423,13 @@ mkDictSelRhs clas val_index
   = mkLams tyvars (Lam dict_id rhs_body)
   where
     tycon      = classTyCon clas
-    data_con = case tyConDataCons tycon of { [data_con] -> data_con; _ -> panic "mkDictSelRhs: unexpected value" }
+    data_con = case tyConDataCons tycon of { [data_con'] -> data_con'; _ -> panic "mkDictSelRhs: unexpected value" }
     tyvars     = dataConUnivTyVars data_con
     arg_tys    = dataConRepArgTys data_con  -- Includes the dictionary superclasses
 
     the_arg_id = getNth arg_ids val_index
-    pred       = mkClassPred clas (mkTyVarTys tyvars)
-    dict_id    = mkTemplateLocal 1 pred
+    pred'       = mkClassPred clas (mkTyVarTys tyvars)
+    dict_id    = mkTemplateLocal 1 pred'
     arg_ids    = mkTemplateLocalsNum 2 (map scaledThing arg_tys)
 
     rhs_body | isUnaryClass clas   -- Just having one sel_id isn't enough!
@@ -460,10 +460,10 @@ dictSelRule name n_ty_args val_index
                                      occNameFS (getOccName name)
                        , ru_key   = nameUnique name
                        , ru_nargs = n_ty_args + 1
-                       , ru_try   = try }
+                       , ru_try   = try' }
 
-    try :: RuleFun
-    try _opts in_scope_env _fn args
+    try' :: RuleFun
+    try' _opts in_scope_env _fn args
       | (dict_arg : _) <- drop n_ty_args args
       , Just (_, floats, _, _, con_args) <- exprIsConApp_maybe in_scope_env dict_arg
       , let meth_e = getNth con_args val_index
@@ -906,20 +906,20 @@ mkDataConRep platform dc_bang_opts fam_envs wrap_name data_con
                        `mkCoApps`  map (mkReflCo Nominal . eqSpecType) eq_spec
 
     mk_boxer :: [Boxer] -> DataConBoxer
-    mk_boxer boxers = DCB (\ ty_args src_vars ->
+    mk_boxer boxers' = DCB (\ ty_args src_vars ->
                       do { let (ex_vars, term_vars) = splitAtList ex_tvs src_vars
                                subst1 = zipTvSubst univ_tvs ty_args
                                subst2 = foldl2 extendTvSubstWithClone subst1 ex_tvs ex_vars
-                         ; (rep_ids, binds) <- go subst2 boxers term_vars
+                         ; (rep_ids, binds) <- go subst2 boxers' term_vars
                          ; return (ex_vars ++ rep_ids, binds) } )
 
     go _ [] src_vars = assertPpr (null src_vars) (ppr data_con) $ return ([], [])
-    go subst (UnitBox : boxers) (src_var : src_vars)
-      = do { (rep_ids2, binds) <- go subst boxers src_vars
+    go subst (UnitBox : boxers'') (src_var : src_vars)
+      = do { (rep_ids2, binds) <- go subst boxers'' src_vars
            ; return (src_var : rep_ids2, binds) }
-    go subst (Boxer boxer : boxers) (src_var : src_vars)
+    go subst (Boxer boxer : boxers1) (src_var : src_vars)
       = do { (rep_ids1, arg)  <- boxer subst
-           ; (rep_ids2, binds) <- go subst boxers src_vars
+           ; (rep_ids2, binds) <- go subst boxers1 src_vars
            ; return (rep_ids1 ++ rep_ids2, NonRec src_var arg : binds) }
     go _ (_:_) [] = pprPanic "mk_boxer" (ppr data_con)
 
@@ -1175,7 +1175,7 @@ wrapCo co rep_ty (unbox_rep, box_rep)  -- co :: arg_ty ~ rep_ty
                          UnitBox -> do { rep_id <- newLocal (fsLit "cowrap_bx")
                                                        (linear $ TcType.substTy subst rep_ty)
                                        ; return ([rep_id], Var rep_id) }
-                         Boxer boxer -> boxer subst
+                         Boxer boxer' -> boxer' subst
                ; let sco = substCo subst co
                ; return (rep_ids, rep_expr `Cast` mkSymCo sco) }
 
@@ -1541,8 +1541,8 @@ shouldUnpackArgTy platform bang_opts prag fam_envs arg_ty
     -- Determine whether we ought to unpack a field,
     -- based on user annotations if present, and heuristics if not.
     should_unpack :: SrcUnpackedness -> Scaled Type -> [DataCon] -> Bool
-    should_unpack prag arg_ty data_cons =
-      case prag of
+    should_unpack prag' arg_ty' data_cons =
+      case prag' of
         SrcNoUnpack -> False -- {-# NOUNPACK #-}
         SrcUnpack   -> True  -- {-# UNPACK #-}
         NoSrcUnpack -- No explicit unpack pragma, so use heuristics
@@ -1554,7 +1554,7 @@ shouldUnpackArgTy platform bang_opts prag fam_envs arg_ty
              || (bang_opt_unbox_small bang_opts
                  && is_small_rep)  -- See Note [Unpack one-wide fields]
       where
-        (rep_tys, _) = dataConArgUnpack platform arg_ty
+        (rep_tys, _) = dataConArgUnpack platform arg_ty'
 
         -- Takes in the list of reps used to represent the dataCon after it's unpacked
         -- and tells us if they can fit into 8 bytes. See Note [Unpack one-wide fields]

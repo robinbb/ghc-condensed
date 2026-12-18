@@ -280,7 +280,7 @@ mapKeys f = fromList
 -- | /O(n)/ Filter this map by retaining only elements satisfying a
 -- predicate.
 filterWithKey :: (k -> v -> Bool) -> MonoidalHashMap k v -> MonoidalHashMap k v
-filterWithKey pred = pack . M.filterWithKey pred . unpack
+filterWithKey pred' = pack . M.filterWithKey pred' . unpack
 {-# INLINE filterWithKey #-}
 
 -- | /O(n)/ Transform this map by applying a function to every value.

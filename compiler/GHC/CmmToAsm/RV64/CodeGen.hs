@@ -88,7 +88,7 @@ basicBlockCodeGen ::
 basicBlockCodeGen block = do
   config <- getConfig
   let (_, nodes, tail) = blockSplit block
-      id = entryLabel block
+      id' = entryLabel block
       stmts = blockToList nodes
 
       header_comment_instr
@@ -118,25 +118,25 @@ basicBlockCodeGen block = do
       -- stream into basic blocks again. Also, we extract LDATAs here too.
       (top, other_blocks, statics) = foldrOL mkBlocks ([], [], []) instrs
 
-  return (BasicBlock id top : other_blocks, statics)
+  return (BasicBlock id' top : other_blocks, statics)
   where
     genLocInstrs :: NatM (OrdList Instr)
     genLocInstrs = do
       dbg <- getDebugBlock (entryLabel block)
       case dblSourceTick =<< dbg of
-        Just (SourceNote span name) ->
+        Just (SourceNote span' name) ->
           do
-            fileId <- getFileId (srcSpanFile span)
-            let line = srcSpanStartLine span; col = srcSpanStartCol span
-            pure $ unitOL $ LOCATION fileId line col name
+            fileId <- getFileId (srcSpanFile span')
+            let line' = srcSpanStartLine span'; col = srcSpanStartCol span'
+            pure $ unitOL $ LOCATION fileId line' col name
         _ -> pure nilOL
 
 mkBlocks ::
   Instr ->
   ([Instr], [GenBasicBlock Instr], [GenCmmDecl RawCmmStatics h g]) ->
   ([Instr], [GenBasicBlock Instr], [GenCmmDecl RawCmmStatics h g])
-mkBlocks (NEWBLOCK id) (instrs, blocks, statics) =
-  ([], BasicBlock id instrs : blocks, statics)
+mkBlocks (NEWBLOCK id') (instrs, blocks, statics) =
+  ([], BasicBlock id' instrs : blocks, statics)
 mkBlocks (LDATA sec dat) (instrs, blocks, statics) =
   (instrs, blocks, CmmData sec dat : statics)
 mkBlocks instr (instrs, blocks, statics) =
@@ -374,7 +374,7 @@ stmtToInstrs stmt = do
       where
         ty = cmmExprType platform src
         format = cmmTypeFormat ty
-    CmmBranch id -> genBranch id
+    CmmBranch id' -> genBranch id'
     -- We try to arrange blocks such that the likely branch is the fallthrough
     -- in GHC.Cmm.ContFlowOpt. So we can assume the condition is likely false here.
     CmmCondBranch arg true false _prediction ->
@@ -583,7 +583,7 @@ getRegister' config plat expr =
               op = litToImm' lit
           pure (Any (floatFormat w) (\dst -> unitOL $ annExpr expr (MOV (OpReg w dst) op)))
         CmmFloat f LitFloat -> do
-          let word = castFloatToWord32 (litFloatingToHostFloat f)
+          let word' = castFloatToWord32 (litFloatingToHostFloat f)
           intReg <- getNewRegNat (intFormat W32)
           return
             ( Any
@@ -591,13 +591,13 @@ getRegister' config plat expr =
                 ( \dst ->
                     toOL
                       [ annExpr expr
-                          $ MOV (OpReg W32 intReg) (OpImm (ImmInteger (fromIntegral word))),
+                          $ MOV (OpReg W32 intReg) (OpImm (ImmInteger (fromIntegral word'))),
                         MOV (OpReg W32 dst) (OpReg W32 intReg)
                       ]
                 )
             )
         CmmFloat f LitDouble -> do
-          let word = castDoubleToWord64 (litFloatingToHostDouble f)
+          let word'' = castDoubleToWord64 (litFloatingToHostDouble f)
           intReg <- getNewRegNat (intFormat W64)
           return
             ( Any
@@ -605,7 +605,7 @@ getRegister' config plat expr =
                 ( \dst ->
                     toOL
                       [ annExpr expr
-                          $ MOV (OpReg W64 intReg) (OpImm (ImmInteger (fromIntegral word))),
+                          $ MOV (OpReg W64 intReg) (OpImm (ImmInteger (fromIntegral word''))),
                         MOV (OpReg W64 dst) (OpReg W64 intReg)
                       ]
                 )
@@ -616,7 +616,7 @@ getRegister' config plat expr =
               rep = cmmLitType plat lit
               format = cmmTypeFormat rep
           return (Any format (\dst -> unitOL $ annExpr expr (LDR format (OpReg (formatToWidth format) dst) op)))
-        CmmLabelOff lbl off | isNbitEncodeable 12 (fromIntegral off) -> do
+        CmmLabelOff lbl off | isNbitEncodeable' 12 (fromIntegral off) -> do
           let op = OpImm (ImmIndex lbl off)
               rep = cmmLitType plat lit
               format = cmmTypeFormat rep
@@ -666,21 +666,21 @@ getRegister' config plat expr =
             (getRegisterReg plat reg)
             nilOL
         )
-    CmmRegOff reg off | isNbitEncodeable 12 (fromIntegral off) -> do
+    CmmRegOff reg off | isNbitEncodeable' 12 (fromIntegral off) -> do
       getRegister' config plat
         $ CmmMachOp (MO_Add width) [CmmReg reg, CmmLit (CmmInt (fromIntegral off) width)]
       where
         width = typeWidth (cmmRegType reg)
     CmmRegOff reg off -> do
       (off_r, _off_format, off_code) <- getSomeReg $ CmmLit (CmmInt (fromIntegral off) width)
-      (reg, _format, code) <- getSomeReg $ CmmReg reg
+      (reg'', _format, code) <- getSomeReg $ CmmReg reg
       return
         $ Any
           (intFormat width)
           ( \dst ->
               off_code
                 `appOL` code
-                `snocOL` ADD (OpReg width dst) (OpReg width reg) (OpReg width off_r)
+                `snocOL` ADD (OpReg width dst) (OpReg width reg'') (OpReg width off_r)
           )
       where
         width = typeWidth (cmmRegType reg)
@@ -797,9 +797,9 @@ getRegister' config plat expr =
                         `appOL` truncateReg from to dst
                   )
         MO_XX_Conv _from to -> swizzleRegisterRep (intFormat to) <$> getRegister e
-        MO_AlignmentCheck align wordWidth -> do
-          reg <- getRegister' config plat e
-          addAlignmentCheck align wordWidth reg
+        MO_AlignmentCheck align wordWidth' -> do
+          reg1 <- getRegister' config plat e
+          addAlignmentCheck align wordWidth' reg1
         x -> pprPanic ("getRegister' (monadic CmmMachOp): " ++ show x) (pdoc plat expr)
       where
         -- In the case of 16- or 8-bit values we need to sign-extend to 32-bits
@@ -826,9 +826,9 @@ getRegister' config plat expr =
                   `appOL` toOL
                     [ ann
                         (text "MO_SS_Conv: narrow register signed" <+> ppr reg <+> ppr from <> text "->" <> ppr to)
-                        (SLL (OpReg to dst) (OpReg from reg) (OpImm (ImmInt shift))),
+                        (SLL (OpReg to dst) (OpReg from reg) (OpImm (ImmInt shift'))),
                       -- signed right shift
-                      SRA (OpReg to dst) (OpReg to dst) (OpImm (ImmInt shift))
+                      SRA (OpReg to dst) (OpReg to dst) (OpImm (ImmInt shift'))
                     ]
                   `appOL` truncateReg from to dst
           | otherwise =
@@ -836,7 +836,7 @@ getRegister' config plat expr =
               pure $ Any (intFormat from) $ \dst ->
                 code `snocOL` MOV (OpReg from dst) (OpReg from reg)
           where
-            shift = 64 - (widthInBits from - widthInBits to)
+            shift' = 64 - (widthInBits from - widthInBits to)
 
     -- Dyadic machops:
     --
@@ -930,7 +930,7 @@ getRegister' config plat expr =
     -- Generic binary case.
     CmmMachOp op [x, y] -> do
       let -- A "plain" operation.
-          bitOp w op = do
+          bitOp w op' = do
             -- compute x<m> <- x
             -- compute x<o> <- y
             -- <OP> x<n>, x<m>, x<o>
@@ -943,14 +943,14 @@ getRegister' config plat expr =
                 ( \dst ->
                     code_x
                       `appOL` code_y
-                      `appOL` op (OpReg w dst) (OpReg w reg_x) (OpReg w reg_y)
+                      `appOL` op' (OpReg w dst) (OpReg w reg_x) (OpReg w reg_y)
                 )
 
           -- A (potentially signed) integer operation.
           -- In the case of 8- and 16-bit signed arithmetic we must first
           -- sign-extend both arguments to 32-bits.
           -- See Note [Signed arithmetic on RISCV64].
-          intOp is_signed w op = do
+          intOp is_signed w op'' = do
             -- compute x<m> <- x
             -- compute x<o> <- y
             -- <OP> x<n>, x<m>, x<o>
@@ -972,9 +972,9 @@ getRegister' config plat expr =
                 -- sign-extend both operands
                 code_x_sx
                 `appOL` code_y_sx
-                `appOL` op (OpReg w' dst) (OpReg w' reg_x_sx) (OpReg w' reg_y_sx)
+                `appOL` op'' (OpReg w' dst) (OpReg w' reg_x_sx) (OpReg w' reg_y_sx)
                 `appOL` truncateReg w' w dst -- truncate back to the operand's original width
-          floatOp w op = do
+          floatOp w op1 = do
             (reg_fx, format_x, code_fx) <- getFloatReg x
             (reg_fy, format_y, code_fy) <- getFloatReg y
             massertPpr (isFloatFormat format_x && isFloatFormat format_y) $ text "floatOp: non-float"
@@ -984,11 +984,11 @@ getRegister' config plat expr =
                 ( \dst ->
                     code_fx
                       `appOL` code_fy
-                      `appOL` op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy)
+                      `appOL` op1 (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy)
                 )
 
           -- need a special one for conditionals, as they return ints
-          floatCond w op = do
+          floatCond w op2 = do
             (reg_fx, format_x, code_fx) <- getFloatReg x
             (reg_fy, format_y, code_fy) <- getFloatReg y
             massertPpr (isFloatFormat format_x && isFloatFormat format_y) $ text "floatCond: non-float"
@@ -998,60 +998,60 @@ getRegister' config plat expr =
                 ( \dst ->
                     code_fx
                       `appOL` code_fy
-                      `appOL` op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy)
+                      `appOL` op2 (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy)
                 )
 
       case op of
         -- Integer operations
         -- Add/Sub should only be Integer Options.
-        MO_Add w -> intOp False w (\d x y -> unitOL $ annExpr expr (ADD d x y))
+        MO_Add w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (ADD d lhs rhs))
         -- TODO: Handle sub-word case
-        MO_Sub w -> intOp False w (\d x y -> unitOL $ annExpr expr (SUB d x y))
+        MO_Sub w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (SUB d lhs rhs))
         -- N.B. We needn't sign-extend sub-word size (in)equality comparisons
         -- since we don't care about ordering.
-        MO_Eq w -> bitOp w (\d x y -> unitOL $ annExpr expr (CSET d x y EQ))
-        MO_Ne w -> bitOp w (\d x y -> unitOL $ annExpr expr (CSET d x y NE))
+        MO_Eq w -> bitOp w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs EQ))
+        MO_Ne w -> bitOp w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs NE))
         -- Signed multiply/divide
-        MO_Mul w -> intOp True w (\d x y -> unitOL $ annExpr expr (MUL d x y))
+        MO_Mul w -> intOp True w (\d lhs rhs -> unitOL $ annExpr expr (MUL d lhs rhs))
         MO_S_MulMayOflo w -> do_mul_may_oflo w x y
-        MO_S_Quot w -> intOp True w (\d x y -> unitOL $ annExpr expr (DIV d x y))
-        MO_S_Rem w -> intOp True w (\d x y -> unitOL $ annExpr expr (REM d x y))
+        MO_S_Quot w -> intOp True w (\d lhs rhs -> unitOL $ annExpr expr (DIV d lhs rhs))
+        MO_S_Rem w -> intOp True w (\d lhs rhs -> unitOL $ annExpr expr (REM d lhs rhs))
         -- Unsigned multiply/divide
-        MO_U_Quot w -> intOp False w (\d x y -> unitOL $ annExpr expr (DIVU d x y))
-        MO_U_Rem w -> intOp False w (\d x y -> unitOL $ annExpr expr (REMU d x y))
+        MO_U_Quot w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (DIVU d lhs rhs))
+        MO_U_Rem w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (REMU d lhs rhs))
         -- Signed comparisons
-        MO_S_Ge w -> intOp True w (\d x y -> unitOL $ annExpr expr (CSET d x y SGE))
-        MO_S_Le w -> intOp True w (\d x y -> unitOL $ annExpr expr (CSET d x y SLE))
-        MO_S_Gt w -> intOp True w (\d x y -> unitOL $ annExpr expr (CSET d x y SGT))
-        MO_S_Lt w -> intOp True w (\d x y -> unitOL $ annExpr expr (CSET d x y SLT))
+        MO_S_Ge w -> intOp True w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs SGE))
+        MO_S_Le w -> intOp True w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs SLE))
+        MO_S_Gt w -> intOp True w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs SGT))
+        MO_S_Lt w -> intOp True w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs SLT))
         -- Unsigned comparisons
-        MO_U_Ge w -> intOp False w (\d x y -> unitOL $ annExpr expr (CSET d x y UGE))
-        MO_U_Le w -> intOp False w (\d x y -> unitOL $ annExpr expr (CSET d x y ULE))
-        MO_U_Gt w -> intOp False w (\d x y -> unitOL $ annExpr expr (CSET d x y UGT))
-        MO_U_Lt w -> intOp False w (\d x y -> unitOL $ annExpr expr (CSET d x y ULT))
+        MO_U_Ge w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs UGE))
+        MO_U_Le w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs ULE))
+        MO_U_Gt w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs UGT))
+        MO_U_Lt w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs ULT))
         -- Floating point arithmetic
-        MO_F_Add w -> floatOp w (\d x y -> unitOL $ annExpr expr (ADD d x y))
-        MO_F_Sub w -> floatOp w (\d x y -> unitOL $ annExpr expr (SUB d x y))
-        MO_F_Mul w -> floatOp w (\d x y -> unitOL $ annExpr expr (MUL d x y))
-        MO_F_Quot w -> floatOp w (\d x y -> unitOL $ annExpr expr (DIV d x y))
+        MO_F_Add w -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (ADD d lhs rhs))
+        MO_F_Sub w -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (SUB d lhs rhs))
+        MO_F_Mul w -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (MUL d lhs rhs))
+        MO_F_Quot w -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (DIV d lhs rhs))
         -- Floating point comparison
-        MO_F_Min w -> floatOp w (\d x y -> unitOL $ annExpr expr (FMIN d x y))
-        MO_F_Max w -> floatOp w (\d x y -> unitOL $ annExpr expr (FMAX d x y))
-        MO_F_Eq w -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET d x y EQ))
-        MO_F_Ne w -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET d x y NE))
-        MO_F_Ge w -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET d x y FGE))
-        MO_F_Le w -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET d x y FLE)) -- x <= y <=> y > x
-        MO_F_Gt w -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET d x y FGT))
-        MO_F_Lt w -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET d x y FLT)) -- x < y <=> y >= x
+        MO_F_Min w -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (FMIN d lhs rhs))
+        MO_F_Max w -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (FMAX d lhs rhs))
+        MO_F_Eq w -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs EQ))
+        MO_F_Ne w -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs NE))
+        MO_F_Ge w -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs FGE))
+        MO_F_Le w -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs FLE)) -- x <= y <=> y > x
+        MO_F_Gt w -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs FGT))
+        MO_F_Lt w -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET d lhs rhs FLT)) -- x < y <=> y >= x
 
         -- Bitwise operations
-        MO_And w -> bitOp w (\d x y -> unitOL $ annExpr expr (AND d x y))
-        MO_Or w -> bitOp w (\d x y -> unitOL $ annExpr expr (OR d x y))
-        MO_Xor w -> bitOp w (\d x y -> unitOL $ annExpr expr (XOR d x y))
-        MO_Shl w -> intOp False w (\d x y -> unitOL $ annExpr expr (SLL d x y))
-        MO_U_Shr w -> intOp False w (\d x y -> unitOL $ annExpr expr (SRL d x y))
-        MO_S_Shr w -> intOp True w (\d x y -> unitOL $ annExpr expr (SRA d x y))
-        op -> pprPanic "getRegister' (unhandled dyadic CmmMachOp): " $ pprMachOp op <+> text "in" <+> pdoc plat expr
+        MO_And w -> bitOp w (\d lhs rhs -> unitOL $ annExpr expr (AND d lhs rhs))
+        MO_Or w -> bitOp w (\d lhs rhs -> unitOL $ annExpr expr (OR d lhs rhs))
+        MO_Xor w -> bitOp w (\d lhs rhs -> unitOL $ annExpr expr (XOR d lhs rhs))
+        MO_Shl w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (SLL d lhs rhs))
+        MO_U_Shr w -> intOp False w (\d lhs rhs -> unitOL $ annExpr expr (SRL d lhs rhs))
+        MO_S_Shr w -> intOp True w (\d lhs rhs -> unitOL $ annExpr expr (SRA d lhs rhs))
+        op3 -> pprPanic "getRegister' (unhandled dyadic CmmMachOp): " $ pprMachOp op3 <+> text "in" <+> pdoc plat expr
 
     -- Generic ternary case.
     CmmMachOp op [x, y, z] ->
@@ -1077,7 +1077,7 @@ getRegister' config plat expr =
             <+> text "in"
             <+> pdoc plat expr
       where
-        float3Op w op = do
+        float3Op w op4 = do
           (reg_fx, format_x, code_fx) <- getFloatReg x
           (reg_fy, format_y, code_fy) <- getFloatReg y
           (reg_fz, format_z, code_fz) <- getFloatReg z
@@ -1089,12 +1089,12 @@ getRegister' config plat expr =
               code_fx
                 `appOL` code_fy
                 `appOL` code_fz
-                `appOL` op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy) (OpReg w reg_fz)
+                `appOL` op4 (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy) (OpReg w reg_fz)
     CmmMachOp _op _xs ->
       pprPanic "getRegister' (variadic CmmMachOp): " (pdoc plat expr)
   where
-    isNbitEncodeable :: Int -> Integer -> Bool
-    isNbitEncodeable n i = let shift = n - 1 in (-1 `shiftL` shift) <= i && i < (1 `shiftL` shift)
+    isNbitEncodeable' :: Int -> Integer -> Bool
+    isNbitEncodeable' n i = let shift'' = n - 1 in (-1 `shiftL` shift'') <= i && i < (1 `shiftL` shift'')
     -- N.B. MUL does not set the overflow flag.
     -- Return 0 when the operation cannot overflow, /= 0 otherwise
     do_mul_may_oflo :: Width -> CmmExpr -> CmmExpr -> NatM Register
@@ -1202,12 +1202,12 @@ signExtend w w' r r' =
   toOL
     [ ann
         (text "narrow register signed" <+> ppr r <> char ':' <> ppr w <> text "->" <> ppr r <> char ':' <> ppr w')
-        (SLL (OpReg w' r') (OpReg w r) (OpImm (ImmInt shift))),
+        (SLL (OpReg w' r') (OpReg w r) (OpImm (ImmInt shift'))),
       -- signed (arithmetic) right shift
-      SRA (OpReg w' r') (OpReg w' r') (OpImm (ImmInt shift))
+      SRA (OpReg w' r') (OpReg w' r') (OpImm (ImmInt shift'))
     ]
   where
-    shift = 64 - widthInBits w
+    shift' = 64 - widthInBits w
 
 -- | Sign extends to 64bit, if needed and reduces the precission to the target `Width` (@w'@)
 --
@@ -1229,22 +1229,22 @@ signExtendAdjustPrecission w w' r r'
       toOL
         [ ann
             (text "narrow register signed" <+> ppr r <> char ':' <> ppr w <> text "->" <> ppr r <> char ':' <> ppr w')
-            (SLL (OpReg w' r') (OpReg w r) (OpImm (ImmInt shift))),
+            (SLL (OpReg w' r') (OpReg w r) (OpImm (ImmInt shift'))),
           -- signed (arithmetic) right shift
-          SRA (OpReg w' r') (OpReg w' r') (OpImm (ImmInt shift))
+          SRA (OpReg w' r') (OpReg w' r') (OpImm (ImmInt shift'))
         ]
   where
-    shift = 64 - widthInBits w'
+    shift' = 64 - widthInBits w'
 signExtendAdjustPrecission w w' r r' =
   toOL
     [ ann
         (text "sign extend register" <+> ppr r <> char ':' <> ppr w <> text "->" <> ppr r <> char ':' <> ppr w')
-        (SLL (OpReg w' r') (OpReg w r) (OpImm (ImmInt shift))),
+        (SLL (OpReg w' r') (OpReg w r) (OpImm (ImmInt shift'))),
       -- signed (arithmetic) right shift
-      SRA (OpReg w' r') (OpReg w' r') (OpImm (ImmInt shift))
+      SRA (OpReg w' r') (OpReg w' r') (OpImm (ImmInt shift'))
     ]
   where
-    shift = 64 - widthInBits w
+    shift' = 64 - widthInBits w
 
 -- | Instructions to truncate the value in the given register from width @w@
 -- to width @w'@.
@@ -1259,33 +1259,33 @@ truncateReg w w' r =
   toOL
     [ ann
         (text "truncate register" <+> ppr r <+> ppr w <> text "->" <> ppr w')
-        (SLL (OpReg w' r) (OpReg w r) (OpImm (ImmInt shift))),
+        (SLL (OpReg w' r) (OpReg w r) (OpImm (ImmInt shift'))),
       -- SHL ignores signedness!
-      SRL (OpReg w' r) (OpReg w r) (OpImm (ImmInt shift))
+      SRL (OpReg w' r) (OpReg w r) (OpImm (ImmInt shift'))
     ]
   where
-    shift = 64 - widthInBits w'
+    shift' = 64 - widthInBits w'
 
 -- | Given a 'Register', produce a new 'Register' with an instruction block
 -- which will check the value for alignment. Used for @-falignment-sanitisation@.
 addAlignmentCheck :: Int -> Width -> Register -> NatM Register
-addAlignmentCheck align wordWidth reg = do
+addAlignmentCheck align wordWidth' reg = do
   jumpReg <- getNewRegNat II64
   cmpReg <- getNewRegNat II64
   okayLblId <- getBlockIdNat
 
   pure $ case reg of
-    Fixed fmt reg code -> Fixed fmt reg (code `appOL` check fmt jumpReg cmpReg okayLblId reg)
-    Any fmt f -> Any fmt (\reg -> f reg `appOL` check fmt jumpReg cmpReg okayLblId reg)
+    Fixed fmt reg' code -> Fixed fmt reg' (code `appOL` check fmt jumpReg cmpReg okayLblId reg')
+    Any fmt f -> Any fmt (\reg'' -> f reg'' `appOL` check fmt jumpReg cmpReg okayLblId reg'')
   where
     check :: Format -> Reg -> Reg -> BlockId -> Reg -> InstrBlock
-    check fmt jumpReg cmpReg okayLblId reg =
+    check fmt jumpReg cmpReg okayLblId reg1 =
       let width = formatToWidth fmt
        in assert (not $ isFloatFormat fmt)
             $ toOL
               [ ann
-                  (text "Alignment check - alignment: " <> int align <> text ", word width: " <> text (show wordWidth))
-                  (AND (OpReg width cmpReg) (OpReg width reg) (OpImm $ ImmInt $ align - 1)),
+                  (text "Alignment check - alignment: " <> int align <> text ", word width: " <> text (show wordWidth'))
+                  (AND (OpReg width cmpReg) (OpReg width reg1) (OpImm $ ImmInt $ align - 1)),
                 BCOND EQ (OpReg width cmpReg) zero (TBlock okayLblId),
                 COMMENT (text "Alignment check failed"),
                 LDR II64 (OpReg W64 jumpReg) (OpImm $ ImmCLbl mkBadAlignmentLabel),
@@ -1441,12 +1441,12 @@ genCondJump bid expr = do
             let x' = OpReg w reg_x
                 y' = OpReg w reg_y
             return $ case w of
-              w
-                | w == W8 || w == W16 ->
+              w'
+                | w' == W8 || w' == W16 ->
                     code_x
-                      `appOL` truncateReg (formatToWidth format_x) w reg_x
+                      `appOL` truncateReg (formatToWidth format_x) w' reg_x
                       `appOL` code_y
-                      `appOL` truncateReg (formatToWidth format_y) w reg_y
+                      `appOL` truncateReg (formatToWidth format_y) w' reg_y
                       `appOL` code_y
                       `snocOL` annExpr expr (BCOND cmp x' y' (TBlock bid))
               _ ->
@@ -1461,8 +1461,8 @@ genCondJump bid expr = do
             let x' = OpReg w reg_x
                 y' = OpReg w reg_y
             return $ case w of
-              w
-                | w `elem` [W8, W16, W32] ->
+              w''
+                | w'' `elem` [W8, W16, W32] ->
                     code_x
                       `appOL` signExtend (formatToWidth format_x) W64 reg_x reg_x
                       `appOL` code_y
@@ -1897,10 +1897,10 @@ genCCall (PrimTarget mop) dest_regs arg_regs = do
     MO_Xchg w -> mkCCall (xchgLabel w)
   where
     unsupported :: (Show a) => a -> b
-    unsupported mop =
+    unsupported mop' =
       panic
         ( "outOfLineCmmOp: "
-            ++ show mop
+            ++ show mop'
             ++ " not supported here"
         )
     mkCCall :: FastString -> NatM InstrBlock
@@ -2058,11 +2058,11 @@ makeFarBranches {- only used when debugging -} _platform statics basic_blocks = 
     replace_jump :: LabelMap Int -> Int -> Instr -> UniqDSM (Int, [Instr])
     replace_jump !m !pos instr = do
       case instr of
-        ANN ann instr -> do
-          replace_jump m pos instr >>= \case
+        ANN ann' instr'' -> do
+          replace_jump m pos instr'' >>= \case
             (_, []) -> error "RV64:replace_jump"
             (idx, instr' : instrs') ->
-              pure (idx, ANN ann instr' : instrs')
+              pure (idx, ANN ann' instr' : instrs')
         BCOND cond op1 op2 t ->
           case target_in_range m t pos of
             InRange -> pure (pos + instr_size instr, [instr])

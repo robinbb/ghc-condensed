@@ -51,7 +51,7 @@ perms m (n:ns) = map ((:) n) (perms (m-1) ns) ++ perms m ns
 awards scores =
         award ("Gold",70) ++ award ("Silver",60) ++ award ("Bronze",50)
         where sumscores = map (\ p -> (sum p, p)) (perms 3 scores)
-              atleast threshold = filter (\(sum,_) -> sum >= threshold) sumscores
+              atleast threshold = filter (\(total,_) -> total >= threshold) sumscores
               award (name,threshold) = map (\ ps -> (name,ps)) (sort (atleast threshold))
 
 -- Find all possible awards for a list of scores, counting each score once only
@@ -62,8 +62,8 @@ findawards scores | null theawards = []
 
 -- Find the awards for all competitors, each competitor is a pair of
 -- (Name, list of scores)
-findallawards competitors =
-        map (\ (name,scores) -> (name,findawards scores)) competitors
+findallawards cs =
+        map (\ (name,scores) -> (name,findawards scores)) cs
 
 
 competitors i =

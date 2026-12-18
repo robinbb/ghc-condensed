@@ -70,7 +70,7 @@ spillSlotToOffset _ slot
 -- RegUsage = RU [<read regs>] [<write regs>]
 
 instance Outputable RegUsage where
-    ppr (RU reads writes) = text "RegUsage(reads:" <+> ppr reads <> comma <+> text "writes:" <+> ppr writes <> char ')'
+    ppr (RU reads' writes) = text "RegUsage(reads:" <+> ppr reads' <> comma <+> text "writes:" <+> ppr writes <> char ')'
 
 regUsageOfInstr :: Platform -> Instr -> RegUsage
 regUsageOfInstr platform instr = case instr of
@@ -228,7 +228,7 @@ regUsageOfInstr platform instr = case instr of
         -- Is this register interesting for the register allocator?
         interesting :: Platform -> (Reg, Width) -> Bool
         interesting _        (RegVirtual _, _)              = True
-        interesting platform (RegReal (RealRegSingle i), _) = freeReg platform i
+        interesting platform' (RegReal (RealRegSingle i), _) = freeReg platform' i
 
 -- Note [AArch64 Register assignments]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -415,13 +415,13 @@ isJumpishInstr instr = case instr of
 -- register allocator needs to worry about.
 jumpDestsOfInstr :: Instr -> [BlockId]
 jumpDestsOfInstr (ANN _ i) = jumpDestsOfInstr i
-jumpDestsOfInstr (CBZ _ t) = [ id | TBlock id <- [t]]
-jumpDestsOfInstr (CBNZ _ t) = [ id | TBlock id <- [t]]
-jumpDestsOfInstr (J t) = [id | TBlock id <- [t]]
+jumpDestsOfInstr (CBZ _ t) = [ id' | TBlock id' <- [t]]
+jumpDestsOfInstr (CBNZ _ t) = [ id' | TBlock id' <- [t]]
+jumpDestsOfInstr (J t) = [id' | TBlock id' <- [t]]
 jumpDestsOfInstr (J_TBL ids _mbLbl _r) = catMaybes ids
-jumpDestsOfInstr (B t) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (BL t _) = [ id | TBlock id <- [t]]
-jumpDestsOfInstr (BCOND _ t) = [ id | TBlock id <- [t]]
+jumpDestsOfInstr (B t) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (BL t _) = [ id' | TBlock id' <- [t]]
+jumpDestsOfInstr (BCOND _ t) = [ id' | TBlock id' <- [t]]
 jumpDestsOfInstr _ = []
 
 canFallthroughTo :: Instr -> BlockId -> Bool
@@ -431,7 +431,7 @@ canFallthroughTo (J_TBL targets _ _) bid = all isTargetBid targets
   where
     isTargetBid target = case target of
       Nothing -> True
-      Just target -> target == bid
+      Just target' -> target' == bid
 canFallthroughTo (B (TBlock target)) bid = bid == target
 canFallthroughTo _ _ = False
 
@@ -600,7 +600,7 @@ takeRegRegMoveInstr _ = Nothing
 
 -- | Make an unconditional jump instruction.
 mkJumpInstr :: BlockId -> [Instr]
-mkJumpInstr id = [B (TBlock id)]
+mkJumpInstr id' = [B (TBlock id')]
 
 mkStackAllocInstr :: Platform -> Int -> [Instr]
 mkStackAllocInstr platform n
@@ -641,12 +641,12 @@ allocMoreStack platform slots proc@(CmmProc info lbl live (ListGraph code)) = do
       new_blockmap :: LabelMap BlockId
       new_blockmap = mapFromList retargetList
 
-      insert_stack_insn (BasicBlock id insns)
-        | Just new_blockid <- mapLookup id new_blockmap
-        = [ BasicBlock id $ alloc ++ [ B (TBlock new_blockid) ]
+      insert_stack_insn (BasicBlock id' insns)
+        | Just new_blockid <- mapLookup id' new_blockmap
+        = [ BasicBlock id' $ alloc ++ [ B (TBlock new_blockid) ]
           , BasicBlock new_blockid block' ]
         | otherwise
-        = [ BasicBlock id block' ]
+        = [ BasicBlock id' block' ]
         where
           block' = foldr insert_dealloc [] insns
 

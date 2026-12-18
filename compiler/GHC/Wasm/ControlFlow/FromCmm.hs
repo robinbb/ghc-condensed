@@ -188,15 +188,15 @@ structuredControl platform txExpr txBlock g' = do
      where xlabel = entryLabel x
 
            translationOfX :: Context -> m (WasmControl stmt expr '[] post)
-           translationOfX context =
+           translationOfX context'' =
              (WasmActions <$> txBlock xlabel (nodeBody x)) <<>>
              case flowLeaving platform x of
-               Unconditional l -> doBranch fty xlabel l context
+               Unconditional l -> doBranch fty xlabel l context''
                Conditional e t f ->
                  WasmIf fty
                         <$> txExpr xlabel e
-                        <*> doBranch fty xlabel t (IfThenElse maybeMarks `inside` context)
-                        <*> doBranch fty xlabel f (IfThenElse maybeMarks `inside` context)
+                        <*> doBranch fty xlabel t (IfThenElse maybeMarks `inside` context'')
+                        <*> doBranch fty xlabel f (IfThenElse maybeMarks `inside` context'')
                TailCall e -> WasmTailCall <$> txExpr xlabel e
                Switch e range targets default' ->
                    WasmBrTable <$>  txExpr xlabel e
@@ -205,7 +205,7 @@ structuredControl platform txExpr txBlock g' = do
                                <$~> switchIndex default'
             where switchIndex :: Maybe Label -> Int
                   switchIndex Nothing = 0 -- arbitrary; GHC won't go here
-                  switchIndex (Just lbl) = index lbl (enclosing context)
+                  switchIndex (Just lbl) = index lbl (enclosing context'')
 
    doBranch fty from to context
       | to `elem` fallthrough context && emptyPost fty = pure WasmFallthrough
@@ -254,7 +254,7 @@ structuredControl platform txExpr txBlock g' = do
 
    foldEdges :: forall a . (Label -> Label -> a -> a) -> a -> a
    foldEdges f a =
-     foldl (\a (from, to) -> f from to a)
+     foldl (\a' (from, to) -> f from to a')
            a
            [(entryLabel from, to) | from <- rpblocks, to <- successors from]
 
@@ -267,8 +267,8 @@ structuredControl platform txExpr txBlock g' = do
    subtreeAt label = findLabelIn label subtrees
    subtrees :: LabelMap (Tree.Tree CmmBlock)
    subtrees = addSubtree mapEmpty dominatorTree
-     where addSubtree map t@(Tree.Node root children) =
-               foldl addSubtree (mapInsert (entryLabel root) t map) children
+     where addSubtree map' t@(Tree.Node root children) =
+               foldl addSubtree (mapInsert (entryLabel root) t map') children
 
    mergeBlockLabels :: LabelSet
    -- N.B. A block is a merge node if it is where control flow merges.

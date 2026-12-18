@@ -1,10 +1,10 @@
-
-T1972.hs:16:3: warning: [GHC-63397] [-Wname-shadowing (in -Wall)]
+T1972.hs:15:3: error: [GHC-63397]
     This binding for ‘name’ shadows the existing binding
-      defined at T1972.hs:13:19
+      defined at T1972.hs:12:19
 
-T1972.hs:18:3: warning: [GHC-63397] [-Wname-shadowing (in -Wall)]
+T1972.hs:17:3: error: [GHC-63397]
     This binding for ‘mapAccumL’ shadows the existing bindings
-      imported from ‘Data.List’ at T1972.hs:11:19-27
+      imported from ‘Data.List’ at T1972.hs:10:19-27
       (and originally defined in ‘GHC.Internal.Data.Traversable’)
-      defined at T1972.hs:20:1
+      defined at T1972.hs:19:1
+

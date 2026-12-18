@@ -86,13 +86,13 @@ isGlob t = case t of
         let afterBracket = dropWhile (not . isHalfOpenRange) l
         in any isClosingRange afterBracket
 
-    isHalfOpenRange t =
-        case t of
+    isHalfOpenRange t' =
+        case t' of
             T_Literal _ "[" -> True
             _ -> False
 
-    isClosingRange t =
-        case t of
+    isClosingRange t'' =
+        case t'' of
             T_Literal _ str -> ']' `elem` str
             _ -> False
 
@@ -132,7 +132,7 @@ oversimplify token =
         (T_Pipeline _ _ [x]) -> oversimplify x
         (T_Literal _ x) -> [x]
         (T_ParamSubSpecialChar _ x) -> [x]
-        (T_SimpleCommand _ _ words) -> concatMap oversimplify words
+        (T_SimpleCommand _ _ words') -> concatMap oversimplify words'
         (T_Redirecting _ _ foo) -> oversimplify foo
         (T_DollarSingleQuoted _ s) -> [s]
         (T_Annotation _ _ s) -> oversimplify s
@@ -151,7 +151,7 @@ getFlagsUntil stopCondition (T_SimpleCommand _ _ (_:args)) =
         concatMap flag flagArgs ++ map (\(t, _) -> (t, "")) rest
   where
     flag (x, '-':'-':arg) = [ (x, takeWhile (/= '=') arg) ]
-    flag (x, '-':args) = map (\v -> (x, [v])) args
+    flag (x, '-':args') = map (\v -> (x, [v])) args'
     flag (x, _) = [ (x, "") ]
 getFlagsUntil _ _ = error $ pleaseReport "getFlags on non-command"
 
@@ -227,9 +227,9 @@ getOpts (gnu, arbitraryLongOpts) string longopts args = process args
                 if needsArg && null arg
                   then
                     case rest of
-                        (arg:rest2) -> do
+                        (arg':rest2) -> do
                             more <- process rest2
-                            return $ (name, (token, arg)) : more
+                            return $ (name, (token, arg')) : more
                         _ -> fail "Missing arg"
                   else do
                     more <- process rest
@@ -243,22 +243,22 @@ getOpts (gnu, arbitraryLongOpts) string longopts args = process args
                     return $ ("", (token, token)):more
                 else return $ listToArgs (token:rest)
 
-    shortToOpts opts token args =
+    shortToOpts opts token args' =
         case opts of
             c:rest -> do
                 needsArg <- Map.lookup [c] flagMap
                 case () of
                     _ | needsArg && null rest -> do
-                        (next:restArgs) <- return args
+                        (next:restArgs) <- return args'
                         more <- process restArgs
                         return $ ([c], (token, next)):more
                     _ | needsArg -> do
-                        more <- process args
+                        more <- process args'
                         return $ ([c], (token, token)):more
                     _ -> do
-                        more <- shortToOpts rest token args
+                        more <- shortToOpts rest token args'
                         return $ ([c], (token, token)):more
-            [] -> process args
+            [] -> process args'
 
     listToArgs = map (\x -> ("", (x, x)))
 
@@ -364,9 +364,9 @@ getTrailingUnquotedLiteral t =
             from (maybe (error "last: empty list") NE.last (NE.nonEmpty list))
         _ -> Nothing
   where
-    from t =
-        case t of
-            T_Literal {} -> return t
+    from t' =
+        case t' of
+            T_Literal {} -> return t'
             _ -> Nothing
 
 -- Get the leading, unquoted, literal string of a token (if any).
@@ -432,22 +432,22 @@ getLiteralStringExt more = g
             '\\' -> '\\' : rest
             'x' ->
                 case cs of
-                    (x:y:more) | isHexDigit x && isHexDigit y ->
-                        chr (16*(digitToInt x) + (digitToInt y)) : decodeEscapes more
-                    (x:more) | isHexDigit x ->
-                        chr (digitToInt x) : decodeEscapes more
-                    more -> '\\' : 'x' : decodeEscapes more
+                    (x:y:more') | isHexDigit x && isHexDigit y ->
+                        chr (16*(digitToInt x) + (digitToInt y)) : decodeEscapes more'
+                    (x:more'') | isHexDigit x ->
+                        chr (digitToInt x) : decodeEscapes more''
+                    more1 -> '\\' : 'x' : decodeEscapes more1
             _ | isOctDigit c ->
-                let (digits, more) = spanMax isOctDigit 3 (c:cs)
+                let (digits, more2) = spanMax isOctDigit 3 (c:cs)
                     num = (parseOct digits) `mod` 256
-                in (chr num) : decodeEscapes more
+                in (chr num) : decodeEscapes more2
             _ -> '\\' : c : rest
       where
         rest = decodeEscapes cs
         parseOct = f 0
           where
             f n "" = n
-            f n (c:rest) = f (n * 8 + digitToInt c) rest
+            f n (c':rest') = f (n * 8 + digitToInt c') rest'
         spanMax f n list =
             let (first, second) = span f list
                 (prefix, suffix) = splitAt n first
@@ -520,7 +520,7 @@ getCommand t =
     case t of
         T_Redirecting _ _ w -> getCommand w
         T_SimpleCommand _ _ (_:_) -> return t
-        T_Annotation _ _ t -> getCommand t
+        T_Annotation _ _ t' -> getCommand t'
         _ -> Nothing
 
 -- Maybe get the command name string of a token representing a command
@@ -564,8 +564,8 @@ getCommandNameAndToken direct t = fromMaybe (Nothing, t) $ do
                 "run" -> firstArg -- Used by bats
                 "exec" -> do
                     opts <- getBsdOpts "cla:" args
-                    (_, (t, _)) <- find (null . fst) opts
-                    return t
+                    (_, (t', _)) <- find (null . fst) opts
+                    return t'
                 _ -> fail ""
 
 -- If a command substitution is a single command, get its name.
@@ -627,7 +627,7 @@ getCommandSequences t =
         T_ForIn _ _ _ cmds -> [cmds]
         T_ForArithmetic _ _ _ _ cmds -> [cmds]
         T_IfExpression _ thens elses -> (concatMap (\(a,b) -> [a,b]) thens) ++ [elses]
-        T_Annotation _ _ t -> getCommandSequences t
+        T_Annotation _ _ t' -> getCommandSequences t'
 
         T_DollarExpansion _ cmds -> [cmds]
         T_DollarBraceCommandExpansion _ _ cmds -> [cmds]
@@ -639,19 +639,19 @@ getAssociativeArrays t =
     nub . execWriter $ doAnalysis f t
   where
     f :: Token -> Writer [String] ()
-    f t@T_SimpleCommand {} = sequence_ $ do
-        name <- getCommandName t
+    f t'@T_SimpleCommand {} = sequence_ $ do
+        name <- getCommandName t'
         let assocNames = ["declare","local","typeset"]
         guard $ name `elem` assocNames
-        let flags = getAllFlags t
+        let flags = getAllFlags t'
         guard $ "A" `elem` map snd flags
         let args = [arg | (arg, "") <- flags]
         let names = mapMaybe (getLiteralStringExt nameAssignments) args
         return $ tell names
     f _ = return ()
 
-    nameAssignments t =
-        case t of
+    nameAssignments t'' =
+        case t'' of
             T_Assignment _ _ name _ _ -> return name
             _ -> Nothing
 
@@ -676,14 +676,14 @@ wordToPseudoGlob' exact word =
     simplifyPseudoGlob <$> toGlob word
   where
     toGlob :: Token -> Maybe [PseudoGlob]
-    toGlob word =
-        case word of
+    toGlob word' =
+        case word' of
             T_NormalWord _ (T_Literal _ ('~':str):rest) -> do
                 guard $ not exact
                 let this = (PGMany : (map PGChar $ dropWhile (/= '/') str))
                 tail <- concat <$> (mapM f $ concatMap getWordParts rest)
                 return $ this ++ tail
-            _ -> concat <$> (mapM f $ getWordParts word)
+            _ -> concat <$> (mapM f $ getWordParts word')
 
     f x = case x of
         T_Literal _ s      -> return $ map PGChar s
@@ -705,8 +705,8 @@ simplifyPseudoGlob = f
         let (anys, rest) = span (\x -> x == PGMany || x == PGAny) list in
             order anys ++ f rest
 
-    order s = let (any, many) = partition (== PGAny) s in
-        any ++ take 1 many
+    order s = let (any', many) = partition (== PGAny) s in
+        any' ++ take 1 many
 
 -- Check whether the two patterns can ever overlap.
 pseudoGlobsCanOverlap :: [PseudoGlob] -> [PseudoGlob] -> Bool
@@ -795,18 +795,18 @@ executableFromShebang = shellFor
     shellFor sb =
         case words sb of
             [] -> ""
-            [x] -> basename x
-            (first:second:_) | basename first == "busybox" ->
-                case basename second of
+            [x] -> basename' x
+            (first:second:_) | basename' first == "busybox" ->
+                case basename' second of
                    "sh" -> "busybox sh"
                    "ash" -> "busybox ash"
                    x -> x
-            (first:args) | basename first == "env" ->
+            (first:args) | basename' first == "env" ->
                 fromEnvArgs args
-            (first:_) -> basename first
+            (first:_) -> basename' first
 
     fromEnvArgs args = fromMaybe "" $ find (notElem '=') $ skipFlags args
-    basename s = reverse . takeWhile (/= '/') . reverse $ s
+    basename' s = reverse . takeWhile (/= '/') . reverse $ s
     skipFlags = dropWhile ("-" `isPrefixOf`)
 
 
@@ -844,8 +844,8 @@ getBracedReference s = fromMaybe s $
     noPrefix = dropPrefix s
     dropPrefix (c:rest) | c `elem` "!#" = rest
     dropPrefix cs = cs
-    takeName s = do
-        let name = takeWhile isVariableChar s
+    takeName s' = do
+        let name = takeWhile isVariableChar s'
         guard . not $ null name
         return name
     getSpecial (c:_) | isSpecialVariableChar c = return [c]

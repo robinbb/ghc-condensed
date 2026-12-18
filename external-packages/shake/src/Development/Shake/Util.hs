@@ -69,7 +69,7 @@ neededMakefileDependencies file = neededBS . concatMap snd . BS.parseMakefile =<
 --
 --   Now you can pass @--distcc@ to use the @distcc@ compiler.
 shakeArgsAccumulate :: ShakeOptions -> [OptDescr (Either String (a -> a))] -> a -> (a -> [String] -> IO (Maybe (Rules ()))) -> IO ()
-shakeArgsAccumulate opts flags def f = shakeArgsWith opts flags $ \flags targets -> f (foldl' (flip ($)) def flags) targets
+shakeArgsAccumulate opts flags def f = shakeArgsWith opts flags $ \flags' targets -> f (foldl' (flip ($)) def flags') targets
 
 
 -- | Like 'shakeArgs' but also takes a pruning function. If @--prune@ is passed, then after the build has completed,
@@ -84,15 +84,15 @@ shakeArgsPruneWith :: ShakeOptions -> ([FilePath] -> IO ()) -> [OptDescr (Either
 shakeArgsPruneWith opts prune flags act = do
     let flags2 = Option "P" ["prune"] (NoArg $ Right Nothing) "Remove stale files" : map (fmapFmapOptDescr Just) flags
     pruning <- newIORef False
-    shakeArgsWith opts flags2 $ \opts args ->
-        case sequence opts of
+    shakeArgsWith opts flags2 $ \opts' args ->
+        case sequence opts' of
             Nothing -> do
                 writeIORef pruning True
                 pure Nothing
-            Just opts -> act opts args
+            Just opts'' -> act opts'' args
     whenM (readIORef pruning) $
         IO.withTempFile $ \file -> do
-            shakeArgsWith opts{shakeLiveFiles=file : shakeLiveFiles opts} flags2 $ \opts args ->
-                act (catMaybes opts) args
+            shakeArgsWith opts{shakeLiveFiles=file : shakeLiveFiles opts} flags2 $ \opts1 args ->
+                act (catMaybes opts1) args
             src <- lines <$> IO.readFile' file
             prune src

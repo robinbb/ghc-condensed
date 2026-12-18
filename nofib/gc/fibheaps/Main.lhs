@@ -120,7 +120,7 @@ is irrelevant.
 >
 >bagToList b = flatten b []
 >  where flatten EmptyBag xs = xs
->        flatten (ConsBag x b) xs = flatten b (x:xs)
+>        flatten (ConsBag x b') xs = flatten b' (x:xs)
 >        flatten (UnionBags b1 b2) xs = flatten b1 (flatten b2 xs)
 >
 >applyToAll :: (a -> ST s ()) -> Bag a -> ST s ()
@@ -242,8 +242,8 @@ the highest slot of the array.
 >    runST (newArray (0,d) Zero >>= \a ->
 >           applyToAll (ins a) f >>
 >           sequence (map (ins a) (getChildren tt)) >>
->           getMin a >>= \ (tt,f) ->
->           return (FH (n-1) tt f))
+>           getMin a >>= \ (tt',f') ->
+>           return (FH (n-1) tt' f'))
 
                          --------------------
 
@@ -261,17 +261,17 @@ functionally.
 >
 >    doLinks (ts:rest) = startup 0 ts rest
 >      where startup _ [] [] = []
->            startup i [] (ts:rest) = startup (i+1) ts rest
->            startup i ts [] = combine i ts [] []
->            startup i ts (next:rest) = combine i ts next rest
+>            startup i [] (ts':rest') = startup (i+1) ts' rest'
+>            startup i ts' [] = combine i ts' [] []
+>            startup i ts' (next:rest') = combine i ts' next rest'
 >
->            combine i [] next rest = startup (i+1) next rest
->            combine i [t] next rest = (i, t) : startup (i+1) next rest
->            combine i (t1:t2:ts) next rest =
->                combine i ts (link t1 t2 : next) rest
+>            combine i [] next rest' = startup (i+1) next rest'
+>            combine i [t] next rest' = (i, t) : startup (i+1) next rest'
+>            combine i (t1:t2:ts') next rest' =
+>                combine i ts' (link t1 t2 : next) rest'
 >    doLinks _ = error "doLinks: unexpected argument"
 >
->    getMin (tt:rest) = foldl chooseMin (tt,EmptyBag) rest
+>    getMin (tt':rest) = foldl chooseMin (tt',EmptyBag) rest
 >      where chooseMin (tt1,b) tt2 =
 >                if root' tt1 <= root' tt2 then
 >                    (tt1,ConsBag tt2 b)

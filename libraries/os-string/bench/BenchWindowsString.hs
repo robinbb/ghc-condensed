@@ -26,8 +26,8 @@ w :: Int -> WindowsChar
 w i = WindowsChar (fromIntegral i)
 
 hashWord8 :: WindowsChar -> WindowsChar
-hashWord8 (WindowsChar w) = WindowsChar . fromIntegral . hashInt . fromIntegral $ w
+hashWord8 (WindowsChar c) = WindowsChar . fromIntegral . hashInt . fromIntegral $ c
 
 iw :: WindowsChar -> Int
-iw (WindowsChar w) = fromIntegral w
+iw (WindowsChar c) = fromIntegral c
 

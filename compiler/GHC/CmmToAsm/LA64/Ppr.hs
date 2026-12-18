@@ -669,19 +669,19 @@ pprInstr platform instr = case instr of
     _ -> pprPanic "LA64.ppr: CSET error: " (pprCond cond <+> pprOp platform dst <> comma <+> (ppr (widthFromOpReg o1)) <+> pprOp platform o1 <+> (ppr (widthFromOpReg o2)) <+> pprOp platform o2)
 
     where
-      subFor o1 o2  | (OpReg W64 _) <- dst, (OpImm _) <- o2  =
-                        text "\taddi.d" <+> pprOp platform dst <> comma <+> pprOp platform o1 <> comma <+> pprOp platform (negOp o2)
-                    | (OpReg W64 _) <- dst, (OpReg W64 _) <- o2 =
-                        text "\tsub.d" <+> pprOp platform dst <> comma <+> pprOp platform o1 <> comma <+> pprOp platform o2
-                    | otherwise = pprPanic "LA64.ppr: unknown subFor format: " ((ppr (widthFromOpReg dst)) <+> pprOp platform dst <+> (ppr (widthFromOpReg o1)) <+> pprOp platform o1 <+> (ppr (widthFromOpReg o2)) <+> pprOp platform o2)
+      subFor o1' o2'  | (OpReg W64 _) <- dst, (OpImm _) <- o2'  =
+                        text "\taddi.d" <+> pprOp platform dst <> comma <+> pprOp platform o1' <> comma <+> pprOp platform (negOp o2')
+                    | (OpReg W64 _) <- dst, (OpReg W64 _) <- o2' =
+                        text "\tsub.d" <+> pprOp platform dst <> comma <+> pprOp platform o1' <> comma <+> pprOp platform o2'
+                    | otherwise = pprPanic "LA64.ppr: unknown subFor format: " ((ppr (widthFromOpReg dst)) <+> pprOp platform dst <+> (ppr (widthFromOpReg o1')) <+> pprOp platform o1' <+> (ppr (widthFromOpReg o2')) <+> pprOp platform o2')
 
-      sltFor o1 o2  | (OpReg W64 _) <- dst, (OpImm _) <- o2   = text "\tslti"
-                    | (OpReg W64 _) <- dst, (OpReg W64 _) <- o2 = text "\tslt"
-                    | otherwise = pprPanic "LA64.ppr: unknown sltFor format: " ((ppr (widthFromOpReg dst)) <+> pprOp platform dst <+> (ppr (widthFromOpReg o1)) <+> pprOp platform o1 <+> (ppr (widthFromOpReg o2)) <+> pprOp platform o2)
+      sltFor o1'' o2''  | (OpReg W64 _) <- dst, (OpImm _) <- o2''   = text "\tslti"
+                    | (OpReg W64 _) <- dst, (OpReg W64 _) <- o2'' = text "\tslt"
+                    | otherwise = pprPanic "LA64.ppr: unknown sltFor format: " ((ppr (widthFromOpReg dst)) <+> pprOp platform dst <+> (ppr (widthFromOpReg o1'')) <+> pprOp platform o1'' <+> (ppr (widthFromOpReg o2'')) <+> pprOp platform o2'')
 
-      sltuFor o1 o2 | (OpReg W64 _) <- dst, (OpImm _) <- o2   = text "\tsltui"
-                    | (OpReg W64 _) <- dst, (OpReg W64 _) <- o2 = text "\tsltu"
-                    | otherwise = pprPanic "LA64.ppr: unknown sltuFor format: " ((ppr (widthFromOpReg dst)) <+> pprOp platform dst <+> (ppr (widthFromOpReg o1)) <+> pprOp platform o1 <+> (ppr (widthFromOpReg o2)) <+> pprOp platform o2)
+      sltuFor o5 o6 | (OpReg W64 _) <- dst, (OpImm _) <- o6   = text "\tsltui"
+                    | (OpReg W64 _) <- dst, (OpReg W64 _) <- o6 = text "\tsltu"
+                    | otherwise = pprPanic "LA64.ppr: unknown sltuFor format: " ((ppr (widthFromOpReg dst)) <+> pprOp platform dst <+> (ppr (widthFromOpReg o5)) <+> pprOp platform o5 <+> (ppr (widthFromOpReg o6)) <+> pprOp platform o6)
 
     -- MUL.{W/D}, MULH, {W[U]/D[U]}, 'h' means high 32bit.
     -- MULW.D.W[U]
@@ -1134,7 +1134,7 @@ pprInstr platform instr = case instr of
                 FNMSub  -> text "\tfnmsub." <+> floatPrecission d
     in op4 fma d o1 o2 o3
 
-  instr -> panic $ "LA64.pprInstr - Unknown instruction: " ++ (instrCon instr)
+  instr' -> panic $ "LA64.pprInstr - Unknown instruction: " ++ (instrCon instr')
   where op2 op o1 o2        = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2
         op3 op o1 o2 o3     = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2 <> comma <+> pprOp platform o3
         op4 op o1 o2 o3 o4  = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2 <> comma <+> pprOp platform o3 <> comma <+> pprOp platform o4

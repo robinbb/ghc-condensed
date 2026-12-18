@@ -65,7 +65,7 @@ benchWith (str,bs,lbs) bench = do
     where
         row [a,b,c] = do
             let header = intercalate "," [g a "pos", g b "warn", g c "merge"]
-                g b x = (if b then ' ' else '!') : x
+                g b' x = (if b' then ' ' else '!') : x
                 f :: (NFData t, StringLike t) => (Integer -> t) -> IO [String]
                 f x = bench $ \i -> rnf $ parseTagsOptions parseOptions{optTagPosition=a,optTagWarning=b,optTagTextMerge=c} $ x i
             c1 <- f str
@@ -109,12 +109,12 @@ benchVariable op = cons "?" $ f 10 []
 
 
 benchStatic :: Integer -> (Integer -> ()) -> IO [String]
-benchStatic nsample op = cons "?" $ f []
+benchStatic nsample' op = cons "?" $ f []
     where
         f seen | length seen > 9 = cons ("  " ++ disp seen) $ return []
                | otherwise = unsafeInterleaveIO $ do
             now <- timer $ op $ genericLength seen
-            let cps = if now == 0 then 0 else fromInteger nsample / now
+            let cps = if now == 0 then 0 else fromInteger nsample' / now
             cons (show (9 - length seen) ++ " " ++ disp (cps:seen)) $ f (cps:seen)
 
 
@@ -159,7 +159,7 @@ grid xs = unlines $ map (concat . zipWith f cols) xs
 -- when all grids get to [] return []
 delay2 :: [[[String]]] -> [[[String]]]
 delay2 xs = map (map (maybe (error "head: empty list") NE.head . NE.nonEmpty)) xs : (if all (null . (maybe (error "tail: empty list") NE.tail . NE.nonEmpty)) (concat xs) then [] else delay2 $ map (map tl) xs)
-    where tl (x:xs) = if null xs then x:xs else xs
+    where tl (x:xs') = if null xs' then x:xs' else xs'
           tl _ = error "tl: unexpected argument"
 
 
@@ -179,9 +179,9 @@ instance NFData a => NFData (Tag a) where
 -- STATISTICS
 -- Provided by Emily Mitchell
 
-confNs = let (*) = (,) in
-    [0.95 * 1.96
-    ,0.90 * 1.644]
+confNs =
+    [(0.95, 1.96)
+    ,(0.90, 1.644)]
 
 size :: [Double] -> Double
 size = genericLength
@@ -197,5 +197,5 @@ stddev xs = sqrt $ sum [sqr (x - xbar) | x <- xs] / size xs
 -- given a sample, and a required confidence
 -- of the mean (i.e. 2.5% = 0.025)
 range ::Double -> [Double] -> Double
-range conf xs = conf2 * stddev xs / sqrt (size xs)
-    where conf2 = fromMaybe (error $ "Unknown confidence interval: " ++ show conf) $ lookup conf confNs
+range conf' xs = conf2 * stddev xs / sqrt (size xs)
+    where conf2 = fromMaybe (error $ "Unknown confidence interval: " ++ show conf') $ lookup conf' confNs

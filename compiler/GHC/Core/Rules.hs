@@ -348,12 +348,12 @@ addRuleInfo (RuleInfo rs1 fvs1) (RuleInfo rs2 fvs2)
   = RuleInfo (rs1 ++ rs2) (fvs1 `unionDVarSet` fvs2)
 
 addIdSpecialisations :: Id -> [CoreRule] -> Id
-addIdSpecialisations id rules
+addIdSpecialisations id' rules
   | null rules
-  = id
+  = id'
   | otherwise
-  = setIdSpecialisation id $
-    extendRuleInfo (idSpecialisation id) rules
+  = setIdSpecialisation id' $
+    extendRuleInfo (idSpecialisation id') rules
 
 addRulesToId :: RuleBase -> Id -> Id
 -- Add rules in the RuleBase to the rules in the Id
@@ -1417,22 +1417,22 @@ eta_reduce renv e@(Lam {})
   where
     go :: RuleMatchEnv -> FloatBinds -> [Var] -> CoreExpr
        -> Maybe (RuleMatchEnv, CoreExpr)
-    go renv bw vs (Let b e) = go renv (bw `snocOL` FloatLet b) vs e
+    go renv'' bw vs (Let b e') = go renv'' (bw `snocOL` FloatLet b) vs e'
 
-    go renv bw vs (Lam v e) = go renv' bw (v':vs) e
+    go renv1 bw vs (Lam v e'') = go renv' bw (v':vs) e''
       where
-         (rn_env', v') = rnBndrR (rv_lcl renv) v
-         renv' = renv { rv_lcl = rn_env' }
+         (rn_env', v') = rnBndrR (rv_lcl renv1) v
+         renv' = renv1 { rv_lcl = rn_env' }
 
-    go renv bw (v:vs) (App f arg)
-      | Var a <- arg, v == rnOccR (rv_lcl renv) a
-      = go renv bw vs f
+    go renv2 bw (v:vs) (App f arg)
+      | Var a <- arg, v == rnOccR (rv_lcl renv2) a
+      = go renv2 bw vs f
 
       | Type ty <- arg, Just tv <- getTyVar_maybe ty
-      , v == rnOccR (rv_lcl renv) tv
-      = go renv bw vs f
+      , v == rnOccR (rv_lcl renv2) tv
+      = go renv2 bw vs f
 
-    go renv bw []    e = Just (renv, wrapFloats bw e)
+    go renv3 bw []    e1 = Just (renv3, wrapFloats bw e1)
     go _    _  (_:_) _ = Nothing
 
 eta_reduce _ _ = Nothing
@@ -1518,7 +1518,7 @@ matchTemplateCast renv subst e1 co1 e2 mco
     -- See Note [Casts in the template]
     do { let co2 = case mco of
                      MRefl   -> mkRepReflCo (exprType e2)
-                     MCo co2 -> co2
+                     MCo co2' -> co2'
        ; subst1 <- match_co renv subst co1 co2
          -- If match_co succeeds, then (exprType e1) = (exprType e2)
          -- Hence the MRefl in the next line
@@ -1584,7 +1584,7 @@ match_alts renv subst (Alt c1 vs1 r1:alts1) (Alt c2 vs2 r2:alts2) mco
         ; match_alts renv subst1 alts1 alts2 mco }
   where
     renv' = foldl' mb renv (vs1 `zip` vs2)
-    mb renv (v1,v2) = rnMatchBndr2 renv v1 v2
+    mb renv'' (v1,v2) = rnMatchBndr2 renv'' v1 v2
 
 match_alts _ _ _ _ _
   = Nothing
@@ -1905,11 +1905,11 @@ ruleCheckProgram ropts curr_phase rule_pat rules binds
   = text "Rule check results: no rule application sites"
   | otherwise
   = vcat [text "Rule check results:",
-          line,
-          vcat [ p $$ line | p <- bagToList results ]
+          line',
+          vcat [ p $$ line' | p <- bagToList results ]
          ]
   where
-    line = text (replicate 20 '-')
+    line' = text (replicate 20 '-')
     is_active = isActiveInPhase curr_phase
     env = RuleCheckEnv { rc_is_active = is_active
                        , rc_id_unf    = whenActiveUnfoldingFun is_active
@@ -1921,8 +1921,8 @@ ruleCheckProgram ropts curr_phase rule_pat rules binds
     results = go env binds
 
     go _   []           = emptyBag
-    go env (bind:binds) = let (env', ds) = ruleCheckBind env bind
-                          in ds `unionBags` go env' binds
+    go env'' (bind:binds') = let (env', ds) = ruleCheckBind env'' bind
+                          in ds `unionBags` go env' binds'
 
 data RuleCheckEnv = RuleCheckEnv
     { rc_is_active :: ActivationGhc -> Bool
@@ -1976,8 +1976,8 @@ ruleCheckFun env fn args
   | null name_match_rules = emptyBag
   | otherwise             = unitBag (ruleAppCheck_help env fn args name_match_rules)
   where
-    name_match_rules = filter match (rc_rules env fn)
-    match rule = rc_pattern env `isPrefixOf` unpackFS (ruleName rule)
+    name_match_rules = filter match' (rc_rules env fn)
+    match' rule = rc_pattern env `isPrefixOf` unpackFS (ruleName rule)
 
 ruleAppCheck_help :: RuleCheckEnv -> Id -> [CoreExpr] -> [CoreRule] -> SDoc
 ruleAppCheck_help env fn args rules

@@ -121,7 +121,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = b64uEncodePart bs
-        final = case b64uEncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
+        final = case b64uEncodeFinal rest of { Just final' -> final'; _ -> error "encode: unexpected value" }
 
 decode :: BS.ByteString -> Either (BS.ByteString, BS.ByteString) BS.ByteString
 decode bs = either

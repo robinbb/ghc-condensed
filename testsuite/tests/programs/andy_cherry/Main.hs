@@ -82,8 +82,8 @@
        moreChangeFn [] = const False
        moreChangeFn (Comma:r) = changeFn r
        moreChangeFn _ = rangeError
-       parse xs@(n:_) 
-               | isDigit n = case span isDigit xs of
+       parse xs'@(n:_) 
+               | isDigit n = case span isDigit xs' of
                                (dig,rest) -> Digit (read dig) : parse rest
        parse ('-':r) = Line : parse r
        parse (',':r) = Comma : parse r

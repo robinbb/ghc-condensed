@@ -83,8 +83,8 @@ getLdiNablas = do
   nablas <- getPmNablas
   case nablas of
     NoPmc      -> pure NoPmc
-    Ldi nablas -> isInhabited nablas >>= \case
-                     True  -> pure (Ldi nablas)
+    Ldi nablas' -> isInhabited nablas' >>= \case
+                     True  -> pure (Ldi nablas')
                      False -> pure (Ldi initNablas)
 
 -- | We need to call the Hs desugarer to get the Core of a let-binding or where
@@ -192,12 +192,12 @@ pmcMatches origin ctxt vars matches = {-# SCC "pmcMatches" #-}
         tracePm "}: " (ppr (cr_uncov result))
         formatReportWarnings ReportEmptyCase ctxt vars result
         return []
-      Just matches -> do
-        matches <- {-# SCC "desugarMatches" #-}
-                   dontDoPmc $ desugarMatches vars matches
-        tracePm "desugared matches" (ppr matches)
+      Just matches' -> do
+        matches'' <- {-# SCC "desugarMatches" #-}
+                   dontDoPmc $ desugarMatches vars matches'
+        tracePm "desugared matches" (ppr matches'')
         result  <- {-# SCC "checkMatchGroup" #-}
-                   unCA (checkMatchGroup matches) missing
+                   unCA (checkMatchGroup matches'') missing
         tracePm "}: " (ppr (cr_uncov result))
         ({-# SCC "formatReportWarnings" #-}
           formatReportWarnings ReportMatchGroup ctxt vars result)
@@ -208,7 +208,7 @@ initNablasMatches ldi_nablas ms
   = map (\(L _ m) -> (ldi_nablas, initNablasGRHSs ldi_nablas (m_grhss m))) ms
   where
     initNablasGRHSs :: LdiNablas -> GRHSs GhcTc b -> NonEmpty LdiNablas
-    initNablasGRHSs ldi_nablas m = NE.map (const ldi_nablas) (grhssGRHSs m)
+    initNablasGRHSs ldi_nablas' m = NE.map (const ldi_nablas') (grhssGRHSs m)
 
 {-
 Note [Detecting incomplete record selectors]
@@ -464,8 +464,7 @@ data CIRB
   }
 
 instance Semigroup CIRB where
-  CIRB a b c d <> CIRB e f g h = CIRB (a <> e) (b <> f) (c <> g) (d <> h)
-    where (<>) = (Semi.<>)
+  CIRB a b c d <> CIRB e f g h = CIRB (a Semi.<> e) (b Semi.<> f) (c Semi.<> g) (d Semi.<> h)
 
 instance Monoid CIRB where
   mempty = CIRB mempty mempty mempty mempty
@@ -492,9 +491,9 @@ addRedundantBangs red_bangs  cirb =
 --    3. All source bangs whose 'Nablas' were empty, which means they are
 --       redundant.
 testRedSets :: RedSets -> DsM (Bool, Bool, OrdList SrcInfo)
-testRedSets RedSets { rs_cov = cov, rs_div = div, rs_bangs = bangs } = do
+testRedSets RedSets { rs_cov = cov, rs_div = div', rs_bangs = bangs } = do
   is_covered  <- isInhabited cov
-  may_diverge <- isInhabited div
+  may_diverge <- isInhabited div'
   red_bangs   <- flip mapMaybeM (fromOL bangs) $ \(nablas, bang) ->
     isInhabited nablas >>= \case
       True  -> pure Nothing
@@ -646,9 +645,9 @@ getNFirstUncovered mode vars n (MkNablas nablas) = go n (bagToList nablas)
   where
     go 0 _              = pure []
     go _ []             = pure []
-    go n (nabla:nablas) = do
-      front <- generateInhabitingPatterns mode vars n nabla
-      back <- go (n - length front) nablas
+    go n' (nabla:nablas') = do
+      front <- generateInhabitingPatterns mode vars n' nabla
+      back <- go (n' - length front) nablas'
       pure (front ++ back)
 
 --

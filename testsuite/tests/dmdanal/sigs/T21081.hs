@@ -28,18 +28,18 @@ g x = let y = let z = odd x in (z,z) in f y
 -- but there's T20040 which tests an even more complicated case).
 myfoldl :: (a -> b -> a) -> a -> [b] -> a
 myfoldl _f z [] = z
-myfoldl f !z (x:xs) = myfoldl (\a b -> f a b) (f z x) xs
+myfoldl f' !z (x:xs) = myfoldl (\a b -> f' a b) (f' z x) xs
 
 -- | Should put demand `LC(L,C(1,L))` on `f`
 blah :: (Int -> Int -> Int) -> Int -> Int
 blah _f 0 = 0
-blah f 1 = f `seq` 1
-blah f x = f (x+1) (x+2) + f (x+3) (x+4)
+blah f' 1 = f' `seq` 1
+blah f' x = f' (x+1) (x+2) + f' (x+3) (x+4)
 {-# NOINLINE blah #-}
 -- | It's not safe to eta-reduce the lambda here, because `do_blah undefined`
 -- would crash.
 do_blah :: (Int -> Int -> Int) -> Int
-do_blah f = blah (\a b -> f a b) 1
+do_blah f' = blah (\a b -> f' a b) 1
 
 -- | Should put demand `MP(ML,ML)` on `p`, not `MP(L,L)`.
 h :: (Int, Int) -> Int -> Int

@@ -91,10 +91,10 @@ unDelim = Delimiter . map apply
 main :: IO ()
 main = do
   results <- mapM (\(s, t) -> printf "%-40s" s >> t) tests
-  unless (all isSuccess results) $ fail "Not all tests passed!"
+  unless (all isSuccess' results) $ fail "Not all tests passed!"
  where
-  isSuccess (Success {}) = True
-  isSuccess _ = False
+  isSuccess' (Success {}) = True
+  isSuccess' _ = False
   qc x = quickCheckWithResult (stdArgs {maxSuccess = 200}) x
   tests =
     [ ("default/id", qc prop_default_id)

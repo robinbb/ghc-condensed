@@ -107,8 +107,8 @@ instance (Monad m, Functor s) => Applicative (Trampoline m s) where
 instance (Monad m, Functor s) => Monad (Trampoline m s) where
    return x = Trampoline (return (Done x))
    t >>= f = Trampoline (bounce t >>= apply f)
-      where apply f (Done x) = bounce (f x)
-            apply f (Suspend s) = return (Suspend (fmap (>>= f) s))
+      where apply g (Done x) = bounce (g x)
+            apply g (Suspend s) = return (Suspend (fmap (>>= g) s))
 
 instance (MonadFail m, Functor s) => MonadFail (Trampoline m s) where
    fail = error "Trampoline(fail)"
@@ -161,8 +161,8 @@ coupleNestedFinite :: (Functor s, Monad m) =>
 coupleNestedFinite t1 t2 =
    trace "bounce start" $
    liftBounce (liftM2 (,) (bounce t1) (bounce t2))
-   >>= \(s1, s2)-> trace "bounce end" $
-                   case (s1, s2)
+   >>= \(r1, r2)-> trace "bounce end" $
+                   case (r1, r2)
                    of (Done x, Done y) -> return (x, y)
                       (Done x, Suspend (RightF (Await c2))) -> coupleNestedFinite (return x) (c2 Nothing)
                       (Suspend (RightF (LeftF (Yield _ c1))), Done y) -> coupleNestedFinite c1 (return y)

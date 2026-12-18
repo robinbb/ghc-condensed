@@ -38,4 +38,4 @@ runA4 a = let A x = a in x
 
 runA5 :: (forall s. A s) -> ()
 runA5 a = go a
-  where go (A a) = a
+  where go (A a') = a'

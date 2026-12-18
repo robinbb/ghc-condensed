@@ -37,7 +37,7 @@ addPoolWait pri act = do
     rw <- Action getRW
     liftIO $ do
         fence <- newFence
-        let act2 = do offset <- liftIO offsetTime; res <- act; offset <- liftIO offset; pure (offset, res)
+        let act2 = do offset <- liftIO offsetTime; res <- act; offset' <- liftIO offset; pure (offset', res)
         addPool pri globalPool $ runAction ro rw act2 $ signalFence fence
         pure fence
 
@@ -59,8 +59,8 @@ actionFenceSteal fence = do
         Nothing -> Action $ captureRAW $ \continue -> do
             offset <- offsetTime
             waitFence fence $ \v -> do
-                offset <- offset
-                continue $ (offset,) <$> v
+                offset' <- offset
+                continue $ (offset',) <$> v
 
 
 actionFenceRequeue :: Fence IO (Either SomeException b) -> Action (Seconds, b)
@@ -78,8 +78,8 @@ actionFenceRequeueBy op fence = Action $ do
             captureRAW $ \continue -> waitFence fence $ \v -> do
                 let v2 = op v
                 addPool (priority v2) globalPool $ do
-                    offset <- offset
-                    continue $ (offset,) <$> v2
+                    offset' <- offset
+                    continue $ (offset',) <$> v2
 
 
 actionAlwaysRequeue :: Either SomeException a -> Action (Seconds, a)
@@ -91,5 +91,5 @@ actionAlwaysRequeuePriority pri res = Action $ do
     offset <- liftIO offsetTime
     captureRAW $ \continue ->
         addPool pri globalPool $ do
-            offset <- offset
-            continue $ (offset,) <$> res
+            offset' <- offset
+            continue $ (offset',) <$> res

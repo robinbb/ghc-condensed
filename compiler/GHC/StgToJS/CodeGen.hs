@@ -130,11 +130,11 @@ genUnits m ss tycons spt_entries foreign_stubs = do
          => Int                 -- the block we're generating (block 0 is the global unit for the module)
          -> [CgStgTopBinding]
          -> G [LinkableUnit]
-      go !n = \case
+      go !n' = \case
         []     -> pure []
         (x:xs) -> do
-          mlu <- generateBlock x n
-          lus <- go (n+1) xs
+          mlu <- generateBlock x n'
+          lus <- go (n'+1) xs
           return (maybe lus (:lus) mlu)
 
       --   Generate the global unit that all other blocks in the module depend on
@@ -240,12 +240,12 @@ genUnits m ss tycons spt_entries foreign_stubs = do
               pure (Just lu)
             _ -> panic "generateBlock: invalid size"
 
-        StgTopLifted decl -> do
-          tl  <- genToplevel decl
+        StgTopLifted decl' -> do
+          tl  <- genToplevel decl'
           unf <- State.gets gsUnfloated
-          let allDeps = collectIds unf decl
-              topDeps = collectTopIds decl
-          lu <- mkLinkableUnitFromGroup tl topDeps allDeps (hasExport decl)
+          let allDeps = collectIds unf decl'
+              topDeps = collectTopIds decl'
+          lu <- mkLinkableUnitFromGroup tl topDeps allDeps (hasExport decl')
           pure $! seqList topDeps `seq` seqList allDeps `seq` Just lu
 
 -- | Assemble a 'LinkableUnit' from the toplevel statements, closure infos,
@@ -359,11 +359,11 @@ genConInfoBlock con = do
 genToplevelRhs :: Id -> CgStgRhs -> G JStgStat
 -- general cases:
 genToplevelRhs i rhs = case rhs of
-  StgRhsCon cc con _mu _tys args _typ -> do
+  StgRhsCon cc con _mu _tys args' _typ -> do
     ii <- identForId i
-    allocConStatic ii cc con args
+    allocConStatic ii cc con args'
     return mempty
-  StgRhsClosure _ext cc _upd_flag {- srt -} args body typ -> do
+  StgRhsClosure _ext cc _upd_flag {- srt -} args'' body typ -> do
     {-
       algorithm:
        - collect all Id refs that are in the global id cache
@@ -373,8 +373,8 @@ genToplevelRhs i rhs = case rhs of
     -}
     eid  <- identForEntryId i
     idt  <- identFS <$> identForId i
-    body <- genBody (initExprCtx i) R2 args body typ
-    occs <- globalOccs body
+    body' <- genBody (initExprCtx i) R2 args'' body typ
+    occs <- globalOccs body'
     let lids = global_id <$> (sortBy cmp_cnt $ nonDetEltsUFM occs)
     -- Regenerate idents from lids to restore right order of representatives.
     -- Representatives have occurrence order which can be mixed.
@@ -384,7 +384,7 @@ genToplevelRhs i rhs = case rhs of
     CIStaticRefs sr0 <- genStaticRefsRhs rhs
     let sri = filter (`notElem` lidents') sr0
         sr   = CIStaticRefs sri
-    et <- genEntryType args
+    et <- genEntryType args''
     ll <- loadLiveFun lids
     (appK, regs, upd) <-
       if et == CIThunk
@@ -392,8 +392,8 @@ genToplevelRhs i rhs = case rhs of
           r <- updateThunk
           pure (SAKThunk, CIRegs 0 [PtrV], r)
         else
-          let regs = if null lidents then CIRegs 1 (concatMap idJSRep args)
-                                     else CIRegs 0 (PtrV : concatMap idJSRep args)
+          let regs = if null lidents then CIRegs 1 (concatMap idJSRep args'')
+                                     else CIRegs 0 (PtrV : concatMap idJSRep args'')
           in pure (SAKFun, regs, mempty)
     setcc <- ifProfiling $
                if et == CIThunk
@@ -409,7 +409,7 @@ genToplevelRhs i rhs = case rhs of
       }
     ccId <- costCentreStackLbl cc
     emitStatic idt (StaticApp appK eidt $ map StaticObjArg lidents') ccId
-    return $ (FuncStat eid [] (ll <> upd <> setcc <> body))
+    return $ (FuncStat eid [] (ll <> upd <> setcc <> body'))
     where
       cmp_cnt :: GlobalOcc -> GlobalOcc -> Ordering
       cmp_cnt g1 g2 = compare (global_count g1) (global_count g2)

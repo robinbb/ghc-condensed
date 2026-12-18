@@ -45,13 +45,13 @@ instance Parse Char where
 
 instance (Parse a) => Parse [a] where
         parseType more = (map parseLine (separatedBy ',' (l++",")),out)
-                       where    (l, out) = (\case { (l,']':out) -> (l, out); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (maybe (error "tail: empty list") NE.tail (NE.nonEmpty more))
+                       where    (l, out) = (\case { (l',']':out') -> (l', out'); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (maybe (error "tail: empty list") NE.tail (NE.nonEmpty more))
         forced = all forced
 
 separatedBy :: Char -> String -> [String]
 separatedBy _ [] = []
 separatedBy ch xs = twaddle ch (span' (\x->x/=ch) xs)
-               where    twaddle ch (l,_:r) = l:separatedBy ch r
+               where    twaddle ch' (l,_:r) = l:separatedBy ch' r
                         twaddle _ _ = error "twaddle: unexpected arguments"
 
 whiteSpace :: String -> String
@@ -59,7 +59,7 @@ whiteSpace = dropWhile isSpace
 
 span' :: (a->Bool) -> [a] -> ([a],[a])
 span' _ [] = ([],[])
-span' p (x:xs') | p x = fixLeak x (span' p xs') where fixLeak x (xs,ys) = (x:xs,ys)
+span' p (x:xs') | p x = fixLeak x (span' p xs') where fixLeak x' (xs,ys) = (x':xs,ys)
 span' _ xs = ([],xs)
 
 lines' :: [Char] -> [[Char]]
@@ -70,7 +70,7 @@ lines' s = plumb (span' ((/=) '\n') s)
 strToInt :: String -> Int
 strToInt x = strToInt' (length x-1) x
       where   strToInt' _ [] = 0
-              strToInt' x (a:l) = (charToInt a)*(10^x) + (strToInt' (x-1) l)
+              strToInt' x' (a:l) = (charToInt a)*(10^x') + (strToInt' (x'-1) l)
 
 charToInt :: Char -> Int
 charToInt x = (ord x - ord '0')

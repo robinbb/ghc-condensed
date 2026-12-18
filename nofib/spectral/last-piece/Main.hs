@@ -31,7 +31,7 @@ displayBoard bd
   where
     row n = hcat (map (sq n) [1..maxCol])
     sq n col = case check bd (n,col) of
-                  Just id -> char id
+                  Just id' -> char id'
                   Nothing -> char '.'
 
 
@@ -76,22 +76,22 @@ search sq sex bd ps
         [] -> Fail bd sq
         ss -> Choose ss
   where
-    choices = [(id, os, ps) | (P id ms fs, ps) <- pickOne ps,
+    choices = [(id', os, ps') | (P id' ms fs, ps') <- pickOne ps,
                               let oss = case sex of
                                           Male   -> ms
                                           Female -> fs,
                               os <- oss]
 
 try :: Square -> Sex -> Board -> (PieceId,[Offset],[Piece]) -> Maybe Solution
-try sq sex bd (id,os,ps)
-  = case (fit bd sq id os) of
+try sq sex bd (id',os,ps)
+  = case (fit bd sq id' os) of
         Just bd' -> Just (search (next sq) (flip sex) bd' ps)
         Nothing  -> Nothing
 
 fit :: Board -> Square -> PieceId -> [Offset] -> Maybe Board
-fit bd sq id []     = Just (extend bd sq id)
-fit bd sq id (o:os) = case extend_maybe bd (sq `add` o) id of
-                        Just bd' -> fit bd' sq id os
+fit bd sq id' []     = Just (extend bd sq id')
+fit bd sq id' (o:os) = case extend_maybe bd (sq `add` o) id' of
+                        Just bd' -> fit bd' sq id' os
                         Nothing  -> Nothing
 
 --------------------------
@@ -125,15 +125,15 @@ emptyBoard = Map.empty
 
 check bd sq = Map.lookup sq bd
 
-extend bd sq id = Map.insert sq id bd
+extend bd sq id' = Map.insert sq id' bd
 
-extend_maybe bd sq@(row,col) id
+extend_maybe bd sq@(row,col) id'
   | row > maxRow || col < 1 || col > maxCol
   = Nothing
   | otherwise
   = case check bd sq of
         Just _  -> Nothing
-        Nothing -> Just (extend bd sq id)
+        Nothing -> Just (extend bd sq id')
 
 
 --------------------------
@@ -143,15 +143,15 @@ pickOne :: [a] -> [(a,[a])]
 pickOne xs = go id xs
   where
     go _ [] = []
-    go f (x:xs) = (x, f xs) : go ((x :) . f) xs
+    go f (x:xs') = (x, f xs') : go ((x :) . f) xs'
 
 
 printDoc :: Doc -> IO ()
 printDoc d = fullRender ZigZagMode 200 1.5 put done d
          where
-            put (Chr c)  next = putChar c >> next
-            put (Str s)  next = putStr  s >> next
-            put (PStr s) next = putStr  s >> next
+            put (Chr c)  next' = putChar c >> next'
+            put (Str s)  next'' = putStr  s >> next''
+            put (PStr s) next1 = putStr  s >> next1
 
             done = putStr "\n"
 

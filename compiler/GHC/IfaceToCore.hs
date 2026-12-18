@@ -448,9 +448,9 @@ mergeIfaceDecls = plusOccEnv_C mergeIfaceDecl
 -- in a signature is considered implemented by a data type declaration
 -- which matches the reference of the type synonym.
 typecheckIfacesForMerging :: Module -> [ModIface] -> (KnotVars (IORef TypeEnv)) -> IfM lcl (TypeEnv, [ModDetails])
-typecheckIfacesForMerging mod ifaces tc_env_vars =
+typecheckIfacesForMerging mod' ifaces tc_env_vars =
   -- cannot be boot (False)
-  initIfaceLcl mod (text "typecheckIfacesForMerging") NotBoot $ do
+  initIfaceLcl mod' (text "typecheckIfacesForMerging") NotBoot $ do
     ignore_prags <- goptM Opt_IgnoreInterfacePragmas
     -- Build the initial environment
     -- NB: Don't include dfuns here, because we don't want to
@@ -470,7 +470,7 @@ typecheckIfacesForMerging mod ifaces tc_env_vars =
     names_w_things <- tcIfaceDecls ignore_prags (map (\x -> (fingerprint0, x))
                                                   (nonDetOccEnvElts decl_env))
     let global_type_env = mkNameEnv names_w_things
-    case lookupKnotVars tc_env_vars mod of
+    case lookupKnotVars tc_env_vars mod' of
       Just tc_env_var -> writeMutVar tc_env_var global_type_env
       Nothing -> return ()
 
@@ -589,11 +589,11 @@ tcHiBootIface :: HscSource -> Module -> TcRn SelfBootInfo
 -- Load the hi-boot iface for the module being compiled,
 -- if it indeed exists in the transitive closure of imports
 -- Return the ModDetails; Nothing if no hi-boot iface
-tcHiBootIface hsc_src mod
+tcHiBootIface hsc_src mod'
   | HsBootFile <- hsc_src            -- Already compiling a hs-boot file
   = return NoSelfBoot
   | otherwise
-  = do  { traceIf (text "loadHiBootInterface" <+> ppr mod)
+  = do  { traceIf (text "loadHiBootInterface" <+> ppr mod')
 
         ; mode <- getGhcMode
         ; if not (isOneShot mode)
@@ -609,7 +609,7 @@ tcHiBootIface hsc_src mod
                 -- it's been compiled once, and we don't need to check the boot iface
           then do { (_, hug) <- getEpsAndHug
                   ; liftIO $
-                    HUG.lookupHugByModule mod hug >>= pure . \case
+                    HUG.lookupHugByModule mod' hug >>= pure . \case
                       Just info | mi_boot (hm_iface info) == IsBoot
                                 -> SelfBoot { sb_mds = hm_details info }
                       _ -> NoSelfBoot }
@@ -621,7 +621,7 @@ tcHiBootIface hsc_src mod
         -- that an hi-boot is necessary due to a circular import.
         { hsc_env <- getTopEnv
         ; read_result <- liftIO $ findAndReadIface hsc_env need
-                                  (fst (getModuleInstantiation mod)) mod
+                                  (fst (getModuleInstantiation mod')) mod'
                                   IsBoot  -- Hi-boot file
 
         ; case read_result of {
@@ -638,22 +638,22 @@ tcHiBootIface hsc_src mod
         -- a SOURCE import) or that our hi-boot file has mysteriously
         -- disappeared.
     do  { eps <- getEps
-        ; case lookupInstalledModuleEnv (eps_is_boot eps) (toUnitId <$> mod) of
+        ; case lookupInstalledModuleEnv (eps_is_boot eps) (toUnitId <$> mod') of
             -- The typical case
             Nothing -> return NoSelfBoot
             -- error cases
             Just (GWIB { gwib_isBoot = is_boot }) -> case is_boot of
               IsBoot ->
                 let diag = Can'tFindInterface err
-                             (LookingForHiBoot mod)
+                             (LookingForHiBoot mod')
                 in failWithTc (TcRnInterfaceError diag)
               -- The hi-boot file has mysteriously disappeared.
-              NotBoot -> failWithTc (TcRnInterfaceError (CircularImport mod))
+              NotBoot -> failWithTc (TcRnInterfaceError (CircularImport mod'))
               -- Someone below us imported us!
               -- This is a loop with no hi-boot in the way
     }}}}
   where
-    need = text "Need the hi-boot interface for" <+> ppr mod
+    need = text "Need the hi-boot interface for" <+> ppr mod'
                  <+> text "to compare against the Real Thing"
 
 {-
@@ -719,9 +719,9 @@ tc_iface_decl :: Maybe Class  -- ^ For associated type/data family declarations
 tc_iface_decl _ ignore_prags (IfaceId {ifName = name, ifType = iface_type,
                                        ifIdDetails = details, ifIdInfo = info})
   = do  { ty <- tcIfaceType iface_type
-        ; details <- tcIdDetails name ty details
-        ; info <- tcIdInfo ignore_prags TopLevel name ty info
-        ; return (AnId (mkGlobalId details name ty info)) }
+        ; details' <- tcIdDetails name ty details
+        ; info' <- tcIdInfo ignore_prags TopLevel name ty info
+        ; return (AnId (mkGlobalId details' name ty info')) }
 
 tc_iface_decl _ _
   (IfaceData {ifName = tc_name,
@@ -747,8 +747,8 @@ tc_iface_decl _ _
        ; return (ATyCon tycon) }
   where
     tc_parent :: Name -> IfaceTyConParent -> IfL AlgTyConFlav
-    tc_parent tc_name IfNoParent
-      = do { tc_rep_name <- newTyConRepName tc_name
+    tc_parent tc_name' IfNoParent
+      = do { tc_rep_name <- newTyConRepName tc_name'
            ; return (VanillaAlgTyCon tc_rep_name) }
     tc_parent _ (IfDataInstance ax_name _ arg_tys)
       = do { ax <- tcIfaceUnbranchedAxiom ax_name
@@ -792,8 +792,8 @@ tc_iface_decl parent _ (IfaceFamily {ifName = tc_name,
      mk_doc n = text "Type synonym" <+> ppr n
 
      tc_fam_flav :: Name -> IfaceFamTyConFlav -> IfL FamTyConFlav
-     tc_fam_flav tc_name IfaceDataFamilyTyCon
-       = do { tc_rep_name <- newTyConRepName tc_name
+     tc_fam_flav tc_name' IfaceDataFamilyTyCon
+       = do { tc_rep_name <- newTyConRepName tc_name'
             ; return (DataFamilyTyCon tc_rep_name) }
      tc_fam_flav _ IfaceOpenTypeFamilyTyCon = return OpenTypeFamilyTyCon
      tc_fam_flav _ (IfaceClosedTypeFamilyTyCon ctf) = ClosedTypeFamilyTyCon <$>
@@ -845,7 +845,7 @@ tc_iface_decl _parent ignore_prags
                  ; buildClass tc_name kind' binders' roles fds ctxt ats sigs mindef unary }
        ; return (ATyCon (classTyCon cls)) } }
   where
-   tc_sc pred = forkM (mk_sc_doc pred) (tcIfaceType pred)
+   tc_sc pred' = forkM (mk_sc_doc pred') (tcIfaceType pred')
         -- The *length* of the superclasses is used by buildClass, and hence must
         -- not be inside the thunk.  But the *content* maybe recursive and hence
         -- must be lazy (via forkM).  Example:
@@ -893,7 +893,7 @@ tc_iface_decl _parent ignore_prags
    tc_boolean_formula (IfParens ibf) = BF.Parens noAnn      .     noLocA <$>          tc_boolean_formula ibf
    tc_boolean_formula (IfVar nm    ) = BF.Var    NoExtField .     noLocA <$> (lookupIfaceTop . mkVarOccFS . ifLclNameFS $ nm)
 
-   mk_sc_doc pred = text "Superclass" <+> ppr pred
+   mk_sc_doc pred'' = text "Superclass" <+> ppr pred''
    mk_at_doc tc = text "Associated type" <+> ppr tc
    mk_op_doc op_name op_ty = text "Class op" <+> sep [ppr op_name, ppr op_ty]
 
@@ -930,28 +930,28 @@ tc_iface_decl _ _ (IfacePatSyn{ ifName = name
        { patsyn <- forkM (mk_doc name) $
              do { prov_theta <- tcIfaceCtxt prov_ctxt
                 ; req_theta  <- tcIfaceCtxt req_ctxt
-                ; pat_ty     <- tcIfaceType pat_ty
+                ; pat_ty'     <- tcIfaceType pat_ty
                 ; arg_tys    <- mapM tcIfaceType args
                 ; return $ buildPatSyn name is_infix matcher builder
                                        (univ_tvs, req_theta)
                                        (ex_tvs, prov_theta)
-                                       arg_tys pat_ty field_labels }
+                                       arg_tys pat_ty' field_labels }
        ; return $ AConLike . PatSynCon $ patsyn }}}
   where
      mk_doc n = text "Pattern synonym" <+> ppr n
      tc_pr :: (IfExtName, Bool) -> IfL (Name, Type, Bool)
-     tc_pr (nm, b) = do { id <- forkM (ppr nm) (tcIfaceExtId nm)
-                        ; return (nm, idType id, b) }
+     tc_pr (nm, b) = do { id' <- forkM (ppr nm) (tcIfaceExtId nm)
+                        ; return (nm, idType id', b) }
 
 tcTopIfaceBindings :: IORef TypeEnv -> [IfaceBindingX IfaceMaybeRhs IfaceTopBndrInfo]
           -> IfL [CoreBind]
 tcTopIfaceBindings ty_var ver_decls
    = do
-      int <- mapM tcTopBinders ver_decls
-      let all_ids :: [Id] = concatMap toList int
+      int' <- mapM tcTopBinders ver_decls
+      let all_ids :: [Id] = concatMap toList int'
       liftIO $ modifyIORef ty_var (flip extendTypeEnvList (map AnId all_ids))
 
-      extendIfaceIdEnv all_ids $ mapM tc_iface_bindings int
+      extendIfaceIdEnv all_ids $ mapM tc_iface_bindings int'
 
 tcTopBinders :: IfaceBindingX a IfaceTopBndrInfo -> IfL (IfaceBindingX a Id)
 tcTopBinders = traverse mk_top_id
@@ -1002,8 +1002,8 @@ mk_top_id (IfLclTopBndr raw_name iface_type info details) = do
                    -> let con_fs = getOccFS $ recSelFirstConName parent
                       in mkRecFieldOccFS con_fs (ifLclNameFS raw_name)
                  _ -> mkVarOccFS (ifLclNameFS raw_name)
-       name <- newIfaceName occ
-       return (details', name)
+       name' <- newIfaceName occ
+       return (details', name')
    info' <- tcIdInfo False TopLevel name ty info
    let new_id = mkGlobalId details' name ty info'
    return new_id
@@ -1091,8 +1091,8 @@ tc_iface_decl_fingerprint ignore_prags (_version, decl)
         -- This mini-env and lookup function mediates between the
         --'Name's n and the map from 'OccName's to the implicit TyThings
         ; let mini_env = mkOccEnv [(getOccName t, t) | t <- implicitTyThings thing]
-              lookup n = case lookupOccEnv mini_env (getOccName n) of
-                           Just thing -> thing
+              lookup' n = case lookupOccEnv mini_env (getOccName n) of
+                           Just thing'' -> thing''
                            Nothing    ->
                              pprPanic "tc_iface_decl_fingerprint" (ppr main_name <+> ppr n $$ ppr (decl))
 
@@ -1102,7 +1102,7 @@ tc_iface_decl_fingerprint ignore_prags (_version, decl)
         ; return $ (main_name, thing) :
                       -- uses the invariant that implicit_names and
                       -- implicitTyThings are bijective
-                      [(n, lookup n) | n <- implicit_names]
+                      [(n, lookup' n) | n <- implicit_names]
         }
   where
     doc = text "Declaration for" <+> ppr (ifName decl)
@@ -1324,8 +1324,8 @@ This approach allows us to tie the knot properly without causing a loop.
 -- lazily, and returns a DefaultEnv.
 tcIfaceDefaults :: Module -> [IfaceDefault] -> IfL DefaultEnv
 tcIfaceDefaults this_mod defaults = do
-  defaults <- mapM do_one defaults
-  return $ mkDefaultEnv defaults
+  defaults' <- mapM do_one defaults
+  return $ mkDefaultEnv defaults'
   where
     do_one idf = do
       -- Invariant: (className class_default) == name
@@ -1478,8 +1478,8 @@ tcIfaceAnnotation (IfaceAnnotation target serialized) = do
 tcIfaceAnnTarget :: IfaceAnnTarget -> IfL (AnnTarget Name)
 tcIfaceAnnTarget (NamedTarget occ) =
     NamedTarget <$> lookupIfaceTop occ
-tcIfaceAnnTarget (ModuleTarget mod) =
-    return $ ModuleTarget mod
+tcIfaceAnnTarget (ModuleTarget mod') =
+    return $ ModuleTarget mod'
 
 {-
 ************************************************************************
@@ -1625,8 +1625,8 @@ tcIfaceCo = go
     go (IfaceLRCo lr c)          = LRCo lr  <$> go c
     go (IfaceKindCo c)           = KindCo   <$> go c
     go (IfaceSubCo c)            = SubCo    <$> go c
-    go (IfaceAxiomCo ax cos)     = AxiomCo <$> tcIfaceAxiomRule ax
-                                           <*> mapM go cos
+    go (IfaceAxiomCo ax cos')     = AxiomCo <$> tcIfaceAxiomRule ax
+                                           <*> mapM go cos'
     go (IfaceFreeCoVar c)        = pprPanic "tcIfaceCo:IfaceFreeCoVar" (ppr c)
     go (IfaceHoleCo c)           = pprPanic "tcIfaceCo:IfaceHoleCo"    (ppr c)
 
@@ -1691,10 +1691,10 @@ tcIfaceExpr (IfaceTuple sort args)
 
 tcIfaceExpr (IfaceLam (bndr, os) body)
   = bindIfaceBndr bndr $ \bndr' ->
-    Lam (tcIfaceOneShot os bndr') <$> tcIfaceExpr body
+    Lam (tcIfaceOneShot' os bndr') <$> tcIfaceExpr body
   where
-    tcIfaceOneShot IfaceOneShot b = setOneShotLambda b
-    tcIfaceOneShot _            b = b
+    tcIfaceOneShot' IfaceOneShot b = setOneShotLambda b
+    tcIfaceOneShot' _            b = b
 
 tcIfaceExpr (IfaceApp fun arg)
   = App <$> tcIfaceExpr fun <*> tcIfaceExpr arg
@@ -1729,11 +1729,11 @@ tcIfaceExpr (IfaceLet (IfaceNonRec (IfLetBndr fs ty info ji) rhs) body)
         ; ty'     <- tcIfaceType ty
         ; id_info <- tcIdInfo False {- Don't ignore prags; we are inside one! -}
                               NotTopLevel name ty' info
-        ; let id = mkLocalIdWithInfo name ManyTy ty' id_info
+        ; let id' = mkLocalIdWithInfo name ManyTy ty' id_info
                      `asJoinId_maybe` ji
         ; rhs' <- tcIfaceExpr rhs
-        ; body' <- extendIfaceIdEnv [id] (tcIfaceExpr body)
-        ; return (Let (NonRec id rhs') body') }
+        ; body' <- extendIfaceIdEnv [id'] (tcIfaceExpr body)
+        ; return (Let (NonRec id' rhs') body') }
 
 tcIfaceExpr (IfaceLet (IfaceRec pairs) body)
   = do { ids <- mapM tc_rec_bndr (map fst pairs)
@@ -1746,11 +1746,11 @@ tcIfaceExpr (IfaceLet (IfaceRec pairs) body)
      = do { name <- newIfaceName (mkVarOccFS (ifLclNameFS fs))
           ; ty'  <- tcIfaceType ty
           ; return (mkLocalId name ManyTy ty' `asJoinId_maybe` ji) }
-   tc_pair (IfLetBndr _ _ info _, rhs) id
+   tc_pair (IfLetBndr _ _ info _, rhs) id'
      = do { rhs' <- tcIfaceExpr rhs
           ; id_info <- tcIdInfo False {- Don't ignore prags; we are inside one! -}
-                                NotTopLevel (idName id) (idType id) info
-          ; return (setIdInfo id id_info, rhs') }
+                                NotTopLevel (idName id') (idType id') info
+          ; return (setIdInfo id' id_info, rhs') }
 
 tcIfaceExpr (IfaceTick tickish expr) = do
     expr' <- tcIfaceExpr expr
@@ -1867,23 +1867,23 @@ tcIdInfo ignore_prags toplvl name ty info = do
     need_prag _ = False
 
     tcPrag :: IdInfo -> IfaceInfoItem -> IfL IdInfo
-    tcPrag info HsNoCafRefs        = return (info `setCafInfo`   NoCafRefs)
-    tcPrag info (HsArity arity)    = return (info `setArityInfo` arity)
-    tcPrag info (HsDmdSig str)     = return (info `setDmdSigInfo` str)
-    tcPrag info (HsCprSig cpr)     = return (info `setCprSigInfo` cpr)
-    tcPrag info (HsInline prag)    = return (info `setInlinePragInfo` prag)
-    tcPrag info (HsLFInfo lf_info) = do
-      lf_info <- tcLFInfo lf_info
-      return (info `setLFInfo` lf_info)
+    tcPrag info' HsNoCafRefs        = return (info' `setCafInfo`   NoCafRefs)
+    tcPrag info'' (HsArity arity)    = return (info'' `setArityInfo` arity)
+    tcPrag info2 (HsDmdSig str)     = return (info2 `setDmdSigInfo` str)
+    tcPrag info3 (HsCprSig cpr)     = return (info3 `setCprSigInfo` cpr)
+    tcPrag info4 (HsInline prag)    = return (info4 `setInlinePragInfo` prag)
+    tcPrag info5 (HsLFInfo lf_info) = do
+      lf_info' <- tcLFInfo lf_info
+      return (info5 `setLFInfo` lf_info')
 
-    tcPrag info (HsTagSig sig) = do
-      return (info `setTagSig` sig)
+    tcPrag info6 (HsTagSig sig) = do
+      return (info6 `setTagSig` sig)
 
         -- The next two are lazy, so they don't transitively suck stuff in
-    tcPrag info (HsUnfold lb if_unf)
-      = do { unf <- tcUnfolding toplvl name ty info if_unf
-           ; let info1 | lb        = info `setOccInfo` strongLoopBreaker
-                       | otherwise = info
+    tcPrag info7 (HsUnfold lb if_unf)
+      = do { unf <- tcUnfolding toplvl name ty info7 if_unf
+           ; let info1 | lb        = info7 `setOccInfo` strongLoopBreaker
+                       | otherwise = info7
            ; return (info1 `setUnfoldingInfo` unf) }
 
 tcLFInfo :: IfaceLFInfo -> IfL LambdaFormInfo
@@ -2070,10 +2070,10 @@ tcIfaceGlobal name
   = do { ifCheckWiredInThing thing; return thing }
 
   | otherwise
-  = do { mod <- case nameModule_maybe name of
-                  Just mod -> return mod
+  = do { mod' <- case nameModule_maybe name of
+                  Just mod'' -> return mod''
                   Nothing  -> if_mod <$> getLclEnv
-       ; mb_thing <- loadGlobalName name mod
+       ; mb_thing <- loadGlobalName name mod'
        ; case mb_thing of
             Failed err      -> failIfM (ppr name <+> pprDiagnostic err)
             Succeeded thing -> return thing }
@@ -2118,7 +2118,7 @@ tcIfaceDataCon name = do { thing <- tcIfaceGlobal name
 tcIfaceExtId :: Name -> IfL Id
 tcIfaceExtId name = do { thing <- tcIfaceGlobal name
                        ; case thing of
-                          AnId id -> return id
+                          AnId id' -> return id'
                           _       -> pprPanic "tcIfaceExtId" (ppr name$$ ppr thing) }
 
 -- See Note [Resolving never-exported Names] in GHC.IfaceToCore
@@ -2145,9 +2145,9 @@ bindIfaceId (w, fs, ty) thing_inside
   = do  { name <- newIfaceName (mkVarOccFS (ifLclNameFS fs))
         ; ty' <- tcIfaceType ty
         ; w' <- tcIfaceType w
-        ; let id = mkLocalIdOrCoVar name w' ty'
+        ; let id' = mkLocalIdOrCoVar name w' ty'
           -- We should not have "OrCoVar" here, this is a bug (#17545)
-        ; extendIfaceIdEnv [id] (thing_inside id) }
+        ; extendIfaceIdEnv [id'] (thing_inside id') }
 
 bindIfaceIds :: [IfaceIdBndr] -> ([Id] -> IfL a) -> IfL a
 bindIfaceIds [] thing_inside = thing_inside []

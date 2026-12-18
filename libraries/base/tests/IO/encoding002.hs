@@ -57,13 +57,13 @@ main = do
   print (invalid_bytes == invalid_bytes')
   putStrLn ""
   
-  forM families $ \(invalid_bytes, enc_names) -> do
+  forM families $ \(invalid_bytes'', enc_names) -> do
     encs <- mapM mkTextEncoding enc_names
     let name = maybe (error "head: empty list") NE.head (NE.nonEmpty enc_names)
     
     -- How we deal with decoding errors in the various modes:
     putStrLn $ "== " ++ name ++ ": decoding"
-    forM_ encs $ \enc -> decode enc invalid_bytes >>= print
+    forM_ encs $ \enc -> decode enc invalid_bytes'' >>= print
     
     -- How about encoding errors, particularly those from embedded surrogates?
     putStrLn $ "== " ++ name ++ ": encoding"

@@ -182,11 +182,11 @@ emitPrimOp cfg primop =
       inlinePrimop0 $ doCopyArrayOp src src_off dst dst_off (fromInteger n)
     [src, src_off, dst, dst_off, n] ->
       outOfLinePrimop $ do
-        profile  <- getProfile
-        platform <- getPlatform
+        profile'  <- getProfile
+        platform' <- getPlatform
         whenCheckBounds $ ifNonZero n $ do
-          emitRangeBoundsCheck src_off n (ptrArraySize platform profile src)
-          emitRangeBoundsCheck dst_off n (ptrArraySize platform profile dst)
+          emitRangeBoundsCheck src_off n (ptrArraySize platform' profile' src)
+          emitRangeBoundsCheck dst_off n (ptrArraySize platform' profile' dst)
         callExternalPrimop CopyArrayOp [src, src_off, dst, dst_off, n]
     _ -> panic "CopyArrayOp"
 
@@ -195,11 +195,11 @@ emitPrimOp cfg primop =
       inlinePrimop0 $ doCopyMutableArrayOp src src_off dst dst_off (fromInteger n)
     [src, src_off, dst, dst_off, n] ->
       outOfLinePrimop $ do
-        profile  <- getProfile
-        platform <- getPlatform
+        profile''  <- getProfile
+        platform'' <- getPlatform
         whenCheckBounds $ ifNonZero n $ do
-          emitRangeBoundsCheck src_off n (ptrArraySize platform profile src)
-          emitRangeBoundsCheck dst_off n (ptrArraySize platform profile dst)
+          emitRangeBoundsCheck src_off n (ptrArraySize platform'' profile'' src)
+          emitRangeBoundsCheck dst_off n (ptrArraySize platform'' profile'' dst)
         callExternalPrimop CopyMutableArrayOp [src, src_off, dst, dst_off, n]
     _ -> panic "CopyMutableArrayOp"
 
@@ -243,11 +243,11 @@ emitPrimOp cfg primop =
       inlinePrimop0 $ doCopySmallArrayOp src src_off dst dst_off (fromInteger n)
     [src, src_off, dst, dst_off, n] ->
       outOfLinePrimop $ do
-        profile  <- getProfile
-        platform <- getPlatform
+        profile1  <- getProfile
+        platform1 <- getPlatform
         whenCheckBounds $ ifNonZero n $ do
-          emitRangeBoundsCheck src_off n (smallPtrArraySize platform profile src)
-          emitRangeBoundsCheck dst_off n (smallPtrArraySize platform profile dst)
+          emitRangeBoundsCheck src_off n (smallPtrArraySize platform1 profile1 src)
+          emitRangeBoundsCheck dst_off n (smallPtrArraySize platform1 profile1 dst)
         callExternalPrimop CopySmallArrayOp [src, src_off, dst, dst_off, n]
     _ -> panic "CopySmallArrayOp"
 
@@ -256,11 +256,11 @@ emitPrimOp cfg primop =
       inlinePrimop0 $ doCopySmallMutableArrayOp src src_off dst dst_off (fromInteger n)
     [src, src_off, dst, dst_off, n] ->
       outOfLinePrimop $ do
-        profile  <- getProfile
-        platform <- getPlatform
+        profile2  <- getProfile
+        platform2 <- getPlatform
         whenCheckBounds $ ifNonZero n $ do
-          emitRangeBoundsCheck src_off n (smallPtrArraySize platform profile src)
-          emitRangeBoundsCheck dst_off n (smallPtrArraySize platform profile dst)
+          emitRangeBoundsCheck src_off n (smallPtrArraySize platform2 profile2 src)
+          emitRangeBoundsCheck dst_off n (smallPtrArraySize platform2 profile2 dst)
         callExternalPrimop CopySmallMutableArrayOp [src, src_off, dst, dst_off, n]
     _ -> panic "CopySmallMutableArrayOp"
 
@@ -1007,138 +1007,138 @@ emitPrimOp cfg primop =
     emitPrimCall [res] (MO_Cmpxchg W64) [dst, expected, new]
 
 -- SIMD primops
-  (VecBroadcastOp vcat n w) -> args1 $ \e -> inlinePrimop1 $ \res -> do
-    checkVecCompatibility cfg vcat n w
+  (VecBroadcastOp vcat' n w) -> args1 $ \e -> inlinePrimop1 $ \res -> do
+    checkVecCompatibility cfg vcat' n w
     doVecBroadcastOp ty e res
    where
 
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat' n w
 
-  (VecPackOp vcat n w) -> \es -> inlinePrimop1 $ \res -> do
-    checkVecCompatibility cfg vcat n w
+  (VecPackOp vcat'' n w) -> \es -> inlinePrimop1 $ \res -> do
+    checkVecCompatibility cfg vcat'' n w
     when (es `lengthIsNot` n) $
         panic "emitPrimOp: VecPackOp has wrong number of arguments"
     doVecPackOp ty es res
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat'' n w
 
-  (VecUnpackOp vcat n w) -> args1 $ \arg -> inlinePrimop $ \res -> do
-    checkVecCompatibility cfg vcat n w
+  (VecUnpackOp vcat1 n w) -> args1 $ \arg -> inlinePrimop $ \res -> do
+    checkVecCompatibility cfg vcat1 n w
     when (res `lengthIsNot` n) $
         panic "emitPrimOp: VecUnpackOp has wrong number of results"
     doVecUnpackOp ty arg res
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat1 n w
 
-  (VecInsertOp vcat n w) -> args3 $ \v e i -> inlinePrimop1 $ \res -> do
-    checkVecCompatibility cfg vcat n w
+  (VecInsertOp vcat2 n w) -> args3 $ \v e i -> inlinePrimop1 $ \res -> do
+    checkVecCompatibility cfg vcat2 n w
     doVecInsertOp ty v e i res
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat2 n w
 
-  (VecIndexByteArrayOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecIndexByteArrayOp vcat3 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat3 n w
     doIndexByteArrayOp Nothing ty res0 args
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat3 n w
 
-  (VecReadByteArrayOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecReadByteArrayOp vcat4 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat4 n w
     doIndexByteArrayOp Nothing ty res0 args
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat4 n w
 
-  (VecWriteByteArrayOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecWriteByteArrayOp vcat5 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat5 n w
     doWriteByteArrayOp Nothing ty res0 args
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat5 n w
 
-  (VecIndexOffAddrOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecIndexOffAddrOp vcat6 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat6 n w
     doIndexOffAddrOp Nothing ty res0 args
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat6 n w
 
-  (VecReadOffAddrOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecReadOffAddrOp vcat7 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat7 n w
     doIndexOffAddrOp Nothing ty res0 args
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat7 n w
 
-  (VecWriteOffAddrOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecWriteOffAddrOp vcat8 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat8 n w
     doWriteOffAddrOp Nothing ty res0 args
    where
     ty :: CmmType
-    ty = vecCmmType vcat n w
+    ty = vecCmmType vcat8 n w
 
-  (VecIndexScalarByteArrayOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecIndexScalarByteArrayOp vcat9 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat9 n w
     doIndexByteArrayOpAs Nothing vecty ty res0 args
    where
     vecty :: CmmType
-    vecty = vecCmmType vcat n w
+    vecty = vecCmmType vcat9 n w
 
     ty :: CmmType
-    ty = vecCmmCat vcat w
+    ty = vecCmmCat vcat9 w
 
-  (VecReadScalarByteArrayOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecReadScalarByteArrayOp vcat10 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat10 n w
     doIndexByteArrayOpAs Nothing vecty ty res0 args
    where
     vecty :: CmmType
-    vecty = vecCmmType vcat n w
+    vecty = vecCmmType vcat10 n w
 
     ty :: CmmType
-    ty = vecCmmCat vcat w
+    ty = vecCmmCat vcat10 w
 
-  (VecWriteScalarByteArrayOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecWriteScalarByteArrayOp vcat11 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat11 n w
     doWriteByteArrayOp Nothing ty res0 args
    where
     ty :: CmmType
-    ty = vecCmmCat vcat w
+    ty = vecCmmCat vcat11 w
 
-  (VecIndexScalarOffAddrOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecIndexScalarOffAddrOp vcat12 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat12 n w
     doIndexOffAddrOpAs Nothing vecty ty res0 args
    where
     vecty :: CmmType
-    vecty = vecCmmType vcat n w
+    vecty = vecCmmType vcat12 n w
 
     ty :: CmmType
-    ty = vecCmmCat vcat w
+    ty = vecCmmCat vcat12 w
 
-  (VecReadScalarOffAddrOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecReadScalarOffAddrOp vcat13 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat13 n w
     doIndexOffAddrOpAs Nothing vecty ty res0 args
    where
     vecty :: CmmType
-    vecty = vecCmmType vcat n w
+    vecty = vecCmmType vcat13 n w
 
     ty :: CmmType
-    ty = vecCmmCat vcat w
+    ty = vecCmmCat vcat13 w
 
-  (VecWriteScalarOffAddrOp vcat n w) -> \args -> inlinePrimop $ \res0 -> do
-    checkVecCompatibility cfg vcat n w
+  (VecWriteScalarOffAddrOp vcat14 n w) -> \args -> inlinePrimop $ \res0 -> do
+    checkVecCompatibility cfg vcat14 n w
     doWriteOffAddrOp Nothing ty res0 args
    where
     ty :: CmmType
-    ty = vecCmmCat vcat w
+    ty = vecCmmCat vcat14 w
 
-  VecShuffleOp vcat n w -> \ args -> inlinePrimop1 $ \res -> do
-    checkVecCompatibility cfg vcat n w
-    doShuffleOp (vecCmmType vcat n w) args res
+  VecShuffleOp vcat15 n w -> \ args -> inlinePrimop1 $ \res -> do
+    checkVecCompatibility cfg vcat15 n w
+    doShuffleOp (vecCmmType vcat15 n w) args res
 
 -- Prefetch
   PrefetchByteArrayOp3         -> \args -> inlinePrimop0 $
@@ -1746,8 +1746,8 @@ emitPrimOp cfg primop =
     let amode = case args of { [a] -> a; _ -> badArgs args }
     let tycon = fromMaybe (pprPanic "tagToEnum#: Applied to non-concrete type" (ppr res_ty)) (tyConAppTyCon_maybe res_ty)
     massert (isEnumerationTyCon tycon)
-    platform <- getPlatform
-    emitReturn [tagToClosure platform tycon amode]
+    platform3 <- getPlatform
+    emitReturn [tagToClosure platform3 tycon amode]
 
 -- Out of line primops.
 -- TODO compiler need not know about these
@@ -2066,7 +2066,7 @@ genericWordQuotRem2Op platform [res_q, res_r] [arg_u1, arg_u0, arg_v]
   where   ty = cmmExprType platform arg_u1
           shl   x i = CmmMachOp (MO_Shl    (wordWidth platform)) [x, i]
           shr   x i = CmmMachOp (MO_U_Shr  (wordWidth platform)) [x, i]
-          or    x y = CmmMachOp (MO_Or     (wordWidth platform)) [x, y]
+          or'    x y = CmmMachOp (MO_Or     (wordWidth platform)) [x, y]
           ge    x y = CmmMachOp (MO_U_Ge   (wordWidth platform)) [x, y]
           le    x y = CmmMachOp (MO_U_Le   (wordWidth platform)) [x, y]
           eq    x y = CmmMachOp (MO_Eq     (wordWidth platform)) [x, y]
@@ -2074,14 +2074,14 @@ genericWordQuotRem2Op platform [res_q, res_r] [arg_u1, arg_u0, arg_v]
           minus x y = CmmMachOp (MO_Sub    (wordWidth platform)) [x, y]
           times x y = CmmMachOp (MO_Mul    (wordWidth platform)) [x, y]
           udiv  x y = CmmMachOp (MO_U_Quot (wordWidth platform)) [x, y]
-          and   x y = CmmMachOp (MO_And    (wordWidth platform)) [x, y]
+          and'   x y = CmmMachOp (MO_And    (wordWidth platform)) [x, y]
           lit i     = CmmLit (CmmInt i (wordWidth platform))
           one       = lit 1
           zero      = lit 0
           masklow   = lit ((1 `shiftL` (platformWordSizeInBits platform `div` 2)) - 1)
-          gotoIf pred target = emit =<< mkCmmIfGoto pred target
-          mkTmp ty = do
-            t <- newTemp ty
+          gotoIf pred' target = emit =<< mkCmmIfGoto pred' target
+          mkTmp ty' = do
+            t <- newTemp ty'
             pure (t, CmmReg (CmmLocal t))
           infixr 8 .=
           r .= e = emit $ mkAssign (CmmLocal r) e
@@ -2131,7 +2131,7 @@ genericWordQuotRem2Op platform [res_q, res_r] [arg_u1, arg_u0, arg_v]
               --   v = v << s;
               v .= shl v' s'
               --   un64 = (u1 << s) | (u0 >> (n_udword_bits - s));
-              un64 .= (u1 `shl` s') `or` (u0 `shr` (lit n_udword_bits `minus` s'))
+              un64 .= (u1 `shl` s') `or'` (u0 `shr` (lit n_udword_bits `minus` s'))
               --   un10 = u0 << s; // Shift dividend left
               un10 .= shl u0 s'
               emit $ mkBranch if_done
@@ -2151,13 +2151,13 @@ genericWordQuotRem2Op platform [res_q, res_r] [arg_u1, arg_u0, arg_v]
             -- vn1 = v >> (n_udword_bits / 2);
             vn1 .= v' `shr` lit (n_udword_bits `div` 2)
             -- vn0 = v & 0xFFFFFFFF;
-            vn0 .= v' `and` masklow
+            vn0 .= v' `and'` masklow
 
             -- // Break right half of dividend into two digits.
             -- un1 = un10 >> (n_udword_bits / 2);
             un1 .= un10' `shr`  lit (n_udword_bits `div` 2)
             -- un0 = un10 & 0xFFFFFFFF;
-            un0 .= un10' `and` masklow
+            un0 .= un10' `and'` masklow
 
             -- // Compute the first quotient digit, q1.
             -- q1 = un64 / vn1;
@@ -2237,7 +2237,7 @@ genericWordAdd2Op [res_h, res_l] [arg_x, arg_y]
            toTopHalf x = CmmMachOp (MO_Shl (wordWidth platform)) [x, hww]
            bottomHalf x = CmmMachOp (MO_And (wordWidth platform)) [x, hwm]
            add x y = CmmMachOp (MO_Add (wordWidth platform)) [x, y]
-           or x y = CmmMachOp (MO_Or (wordWidth platform)) [x, y]
+           or' x y = CmmMachOp (MO_Or (wordWidth platform)) [x, y]
            hww = CmmLit (CmmInt (fromIntegral (widthInBits (halfWordWidth platform)))
                                 (wordWidth platform))
            hwm = CmmLit (CmmInt (halfWordMask platform) (wordWidth platform))
@@ -2250,7 +2250,7 @@ genericWordAdd2Op [res_h, res_l] [arg_x, arg_y]
            mkAssign (CmmLocal res_h)
                (topHalf (CmmReg (CmmLocal r2))),
            mkAssign (CmmLocal res_l)
-               (or (toTopHalf (CmmReg (CmmLocal r2)))
+               (or' (toTopHalf (CmmReg (CmmLocal r2)))
                    (bottomHalf (CmmReg (CmmLocal r1))))]
 genericWordAdd2Op _ _ = panic "genericWordAdd2Op"
 
@@ -2389,9 +2389,9 @@ genericWordMul2Op [res_h, res_l] [arg_x, arg_y]
           toTopHalf x = CmmMachOp (MO_Shl (wordWidth platform)) [x, hww]
           bottomHalf x = CmmMachOp (MO_And (wordWidth platform)) [x, hwm]
           add x y = CmmMachOp (MO_Add (wordWidth platform)) [x, y]
-          sum = foldl1 add
+          sum' = foldl1 add
           mul x y = CmmMachOp (MO_Mul (wordWidth platform)) [x, y]
-          or x y = CmmMachOp (MO_Or (wordWidth platform)) [x, y]
+          or' x y = CmmMachOp (MO_Or (wordWidth platform)) [x, y]
           hww = CmmLit (CmmInt (fromIntegral (widthInBits (halfWordWidth platform)))
                                (wordWidth platform))
           hwm = CmmLit (CmmInt (halfWordMask platform) (wordWidth platform))
@@ -2403,16 +2403,16 @@ genericWordMul2Op [res_h, res_l] [arg_x, arg_y]
               mkAssign xhyl
                   (mul (topHalf arg_x) (bottomHalf arg_y)),
               mkAssign r
-                  (sum $
+                  (sum' $
                    topHalf    (CmmReg xlyl) :|
                    bottomHalf (CmmReg xhyl) :
                    bottomHalf (CmmReg xlyh) :
                    []),
               mkAssign (CmmLocal res_l)
-                  (or (bottomHalf (CmmReg xlyl))
+                  (or' (bottomHalf (CmmReg xlyl))
                       (toTopHalf (CmmReg r))),
               mkAssign (CmmLocal res_h)
-                  (sum $
+                  (sum' $
                    mul (topHalf arg_x) (topHalf arg_y) :|
                    topHalf (CmmReg xhyl) :
                    topHalf (CmmReg xlyh) :
@@ -2433,9 +2433,9 @@ genericIntMul2Op [res_c, res_h, res_l] both_args@[arg_x, arg_y]
       -- 2) correct the high bits of the unsigned result
       let carryFill x = CmmMachOp (MO_S_Shr ww) [x, wwm1]
           sub x y     = CmmMachOp (MO_Sub   ww) [x, y]
-          and x y     = CmmMachOp (MO_And   ww) [x, y]
+          and' x y     = CmmMachOp (MO_And   ww) [x, y]
           neq x y     = CmmMachOp (MO_Ne    ww) [x, y]
-          f   x y     = (carryFill x) `and` y
+          f   x y     = (carryFill x) `and'` y
           wwm1        = CmmLit (CmmInt (fromIntegral (widthInBits ww - 1)) ww)
           rl x        = CmmReg (CmmLocal x)
           ww          = wordWidth platform
@@ -2596,9 +2596,9 @@ mkBasicIndexedRead barrier alignment off mb_cast ty res base idx_ty idx
         result <-
           if barrier
           then do
-            res <- newTemp ty
-            emitPrimCall [res] (MO_AtomicRead (typeWidth ty) MemOrderAcquire) [addr]
-            return $ CmmReg (CmmLocal res)
+            res' <- newTemp ty
+            emitPrimCall [res'] (MO_AtomicRead (typeWidth ty) MemOrderAcquire) [addr]
+            return $ CmmReg (CmmLocal res')
           else
             return $ CmmLoad addr ty alignment
 
@@ -2719,9 +2719,9 @@ vecCmmCat FloatVec = cmmFloat
 
 
 checkVecCompatibility :: StgToCmmConfig -> PrimOpVecCat -> Length -> Width -> FCode ()
-checkVecCompatibility cfg vcat l w =
+checkVecCompatibility cfg vcat' l w =
   case stgToCmmVecInstrsErr cfg of
-    Nothing | isX86 -> checkX86 vecWidth vcat l w
+    Nothing | isX86 -> checkX86 vecWidth vcat' l w
             | platformArch platform == ArchAArch64 -> checkAArch64 vecWidth
             | otherwise -> sorry "SIMD vector instructions are not supported on this architecture."
     Just err -> sorry err  -- incompatible backend, do panic
@@ -2756,7 +2756,7 @@ checkVecCompatibility cfg vcat l w =
     checkAArch64 W512 = sorry $ "512-bit wide SIMD vector instructions are not supported."
     checkAArch64 _ = return ()
 
-    vecWidth = typeWidth (vecCmmType vcat l w)
+    vecWidth = typeWidth (vecCmmType vcat' l w)
 
 ------------------------------------------------------------------------------
 -- Helpers for translating vector packing and unpacking.
@@ -3151,9 +3151,9 @@ doCopyAddrToAddrNonOverlappingOp src_p dst_p bytes = do
 ifNonZero :: CmmExpr -> FCode () -> FCode ()
 ifNonZero e it = do
     platform <- getPlatform
-    let pred = cmmNeWord platform e (zeroExpr platform)
+    let pred' = cmmNeWord platform e (zeroExpr platform)
     code <- getCode it
-    emit =<< mkCmmIfThen' pred code (Just True)
+    emit =<< mkCmmIfThen' pred' code (Just True)
       -- This function is used for range operation bounds-checks;
       -- Most calls to those ops will not have range length zero.
 
@@ -3654,9 +3654,9 @@ emitCheckedMemcpyCall dst src n align = do
           emitCCallNeverReturns [] (mkLblExpr mkMemcpyRangeOverlapLabel) []
         emit =<< mkCmmIfThen' rangesOverlap overlapCheckFailed (Just False)
       where
-        rangesOverlap = (checkDiff dst src `or` checkDiff src dst) `ne` zero
+        rangesOverlap = (checkDiff dst src `or'` checkDiff src dst) `ne` zero
         checkDiff p q = (p `minus` q) `uLT` n
-        or = cmmOrWord platform
+        or' = cmmOrWord platform
         minus = cmmSubWord platform
         uLT  = cmmULtWord platform
         ne   = cmmNeWord platform
@@ -3794,9 +3794,9 @@ emitRangeBoundsCheck idx len arrSizeExpr = do
       rangeTooLarge = CmmReg (CmmLocal rangeTooLargeReg)
       lastSafeIndex = CmmReg (CmmLocal lastSafeIndexReg)
       badStartIndex = (idx `uGT` lastSafeIndex)
-      isOutOfBounds = (rangeTooLarge `or` badStartIndex) `neq` zero
+      isOutOfBounds = (rangeTooLarge `or'` badStartIndex) `neq` zero
       uGT = cmmUGtWord platform
-      or = cmmOrWord platform
+      or' = cmmOrWord platform
       neq = cmmNeWord platform
       zero = zeroExpr platform
     emit =<< mkCmmIfThen' isOutOfBounds boundsCheckFailed (Just False)

@@ -91,7 +91,7 @@ instance MonadCatch m => MonadCatch (ServerPartT m) where
 instance MonadMask m => MonadMask (ServerPartT m) where
     mask restore = ServerPartT $ mask $ \action -> unServerPartT $ restore (ServerPartT . action . unServerPartT)
     uninterruptibleMask restore = ServerPartT $ uninterruptibleMask $ \action -> unServerPartT $ restore (ServerPartT . action . unServerPartT)
-    generalBracket acquire release use = ServerPartT $ generalBracket (unServerPartT acquire) (\resource result -> unServerPartT $ release resource result) (unServerPartT . use)
+    generalBracket acquire release use = ServerPartT $ generalBracket (unServerPartT acquire) (\resource result' -> unServerPartT $ release resource result') (unServerPartT . use)
 
 instance MonadThrow m => MonadThrow (ServerPartT m) where
     throwM = ServerPartT . throwM
@@ -331,7 +331,7 @@ instance MonadCatch m => MonadCatch (FilterT a m) where
 instance MonadMask m => MonadMask (FilterT a m) where
     mask restore = FilterT $ mask $ \action -> unFilterT $ restore (FilterT . action . unFilterT)
     uninterruptibleMask restore = FilterT $ uninterruptibleMask $ \action -> unFilterT $ restore (FilterT . action . unFilterT)
-    generalBracket acquire release use = FilterT $ generalBracket (unFilterT acquire) (\resource result -> unFilterT $ release resource result) (unFilterT . use)
+    generalBracket acquire release use = FilterT $ generalBracket (unFilterT acquire) (\resource result' -> unFilterT $ release resource result') (unFilterT . use)
 
 instance MonadThrow m => MonadThrow (FilterT a m) where
     throwM = FilterT . throwM
@@ -395,7 +395,7 @@ instance MonadCatch m => MonadCatch (WebT m) where
 instance MonadMask m => MonadMask (WebT m) where
     mask restore = WebT $ mask $ \action -> unWebT $ restore (WebT . action . unWebT)
     uninterruptibleMask restore = WebT $ uninterruptibleMask $ \action -> unWebT $ restore (WebT . action . unWebT)
-    generalBracket acquire release use = WebT $ generalBracket (unWebT acquire) (\resource result -> unWebT $ release resource result) (unWebT . use)
+    generalBracket acquire release use = WebT $ generalBracket (unWebT acquire) (\resource result' -> unWebT $ release resource result') (unWebT . use)
 
 instance MonadThrow m => MonadThrow (WebT m) where
     throwM = WebT . throwM

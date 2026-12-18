@@ -26,5 +26,5 @@ g 0 = (# 1, 2.0, 3.0,
          1, 2.0, 3.0,
          1#, 2.0#, 3.0## #)
 g x = case g (x-1) of
-        (# a, b, c,  d, e, f,  g, h, i,  j, k, l #) ->
-          (# a+1, b, c,  d, e, f,  g, h, i,  j, k, l #)
+        (# a, b, c,  d, e, f,  g', h, i,  j, k, l #) ->
+          (# a+1, b, c,  d, e, f,  g', h, i,  j, k, l #)

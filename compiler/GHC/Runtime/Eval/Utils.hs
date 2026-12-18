@@ -42,7 +42,7 @@ splitIdent inp@(a : _)
 -- combineModIdent ""  "foo"  =  "foo"
 -- @
 combineModIdent :: String -> String -> String
-combineModIdent mod ident
-          | null mod   = ident
-          | null ident = mod
-          | otherwise  = mod ++ "." ++ ident
+combineModIdent mod' ident
+          | null mod'   = ident
+          | null ident = mod'
+          | otherwise  = mod' ++ "." ++ ident

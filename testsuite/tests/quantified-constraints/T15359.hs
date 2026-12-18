@@ -12,7 +12,7 @@ class C (a :: Type) (b :: Type)
 data Dict c where
   Dict :: c => Dict c
 
-foo :: (forall a b. C a b => a ~ b) => Dict (C a b) -> a -> b
+foo :: (forall a' b'. C a' b' => a' ~ b') => Dict (C a b) -> a -> b
 foo Dict x = x
 -- This is a terrible test.  If we are trying to solve
 --   [W] t1 ~ t2

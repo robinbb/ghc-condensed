@@ -44,5 +44,5 @@ instance Geom Edge where
 instance Geom Plate where
         plt1 ||| plt2 = n(plt1) ||| n(plt2)
         vertical plt = z( n(plt) ) == 0
-        v `rot` (Plt n ls)  = Plt n [v `rot` l| l<-ls]
-        proj (Plt n ls) = Plt n [proj l| l<-ls]
+        v `rot` (Plt n' ls)  = Plt n' [v `rot` l| l<-ls]
+        proj (Plt n'' ls) = Plt n'' [proj l| l<-ls]

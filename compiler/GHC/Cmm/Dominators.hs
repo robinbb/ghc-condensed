@@ -134,7 +134,7 @@ graphWithDominators g = GraphWithDominators (reachable rpblocks g) dmap rpmap
       where rpblocks = revPostorderFrom (graphMap g) (g_entry g)
             rplabels' = map entryLabel rpblocks
             rplabels :: Array Word64 Label
-            rplabels = listArray bounds rplabels'
+            rplabels = listArray bounds' rplabels'
 
             rpmap :: LabelMap RPNum
             rpmap = mapFromList $ zipWith kvpair rpblocks [0..]
@@ -146,8 +146,8 @@ graphWithDominators g = GraphWithDominators (reachable rpblocks g) dmap rpmap
                     imap = mapFromList $ zip rplabels' [0..]
             blockIndex = labelIndex . entryLabel
 
-            bounds :: (Word64, Word64)
-            bounds = (0, intToWord64 (length rpblocks - 1))
+            bounds' :: (Word64, Word64)
+            bounds' = (0, intToWord64 (length rpblocks - 1))
 
             ltGraph :: [Block node C C] -> LT.Graph
             ltGraph [] = WM.empty
@@ -158,12 +158,12 @@ graphWithDominators g = GraphWithDominators (reachable rpblocks g) dmap rpmap
                       (ltGraph blocks)
 
             idom_array :: Array Word64 LT.Node
-            idom_array = array bounds $ LT.idom (0, ltGraph rpblocks)
+            idom_array = array bounds' $ LT.idom (0, ltGraph rpblocks)
 
             domSet 0 = EntryNode
             domSet i = ImmediateDominator (rplabels ! d) (doms ! d)
                 where d = idom_array ! i
-            doms = tabulate bounds domSet
+            doms = tabulate bounds' domSet
 
             dmap = mapFromList $ zipWith (\lbl i -> (lbl, domSet i)) rplabels' [0..]
 

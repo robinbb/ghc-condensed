@@ -23,8 +23,8 @@ class MyReader r v | r -> v where
 data R v = R (IORef v)
 instance MyReader (R v) v where
   myRead (R v) =
-    do v <- readIORef v
-       return v
+    do v' <- readIORef v
+       return v'
 
 
 a :: IO ()

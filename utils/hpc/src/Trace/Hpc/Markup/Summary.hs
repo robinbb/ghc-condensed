@@ -73,7 +73,7 @@ showTotalSummary modSummary = L.tr_ [L.style_ "background: #e0e0e0"] content
     exp = showSummary (expTicked modSummary) (expTotal modSummary)
 
 showSummary :: Int -> Int -> L.Html ()
-showSummary ticked total = percentHtml <> tickedTotal <> last
+showSummary ticked total = percentHtml <> tickedTotal <> last'
   where
     percentHtml :: L.Html ()
     percentHtml = L.td_ [align_ "right"] (showP (percent ticked total))
@@ -85,8 +85,8 @@ showSummary ticked total = percentHtml <> tickedTotal <> last
     tickedTotal :: L.Html ()
     tickedTotal = L.td_ [] (L.toHtml (show ticked <> "/" <> show total))
 
-    last :: L.Html ()
-    last = L.td_ [L.width_ "100"] (case percent ticked total of Nothing -> "&nbsp;"; Just w -> bar w "bar")
+    last' :: L.Html ()
+    last' = L.td_ [L.width_ "100"] (case percent ticked total of Nothing -> "&nbsp;"; Just w -> bar w "bar")
 
     bar :: Int -> String -> L.Html ()
     bar 0 _ = bar 100 "invbar"

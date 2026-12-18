@@ -7,5 +7,5 @@ a = A { label = 'a' }
 
 b = B { label = 'b' }
 
-f (A { label = a }) (B { label = b }) = (a,b)
+f (A { label = a' }) (B { label = b' }) = (a',b')
 

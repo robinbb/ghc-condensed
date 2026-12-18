@@ -64,5 +64,5 @@ host b x =
         0# -> True
         _  -> go b (N (i -# 1#)) -- NB must at (a ~ b)
 
-      go d (C x xs) = (d == d) `seq` go d (C (x -# 1#) xs)
+      go d (C x' xs) = (d == d) `seq` go d (C (x' -# 1#) xs)
   in go (3 :: Int) x

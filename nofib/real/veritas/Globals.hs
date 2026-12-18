@@ -32,4 +32,4 @@ get_tag_table   ( _ , _    , tags ) = tags
 
 --different gst1 gst2 = gst1 /= gst2
 
-fetch_ps ( _ , _ , tgL ) = tgL
+fetch_ps ( _ , _ , tgL' ) = tgL'

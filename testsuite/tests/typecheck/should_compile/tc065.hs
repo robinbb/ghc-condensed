@@ -38,12 +38,12 @@ stronglyConnComp es vs
           then (y : (new_range xys w))
           else (new_range xys w)
 
-   span_tree _ (vs,ns) []   = (vs,ns)
-   span_tree r (vs,ns) (x:xs)
-        | x `elem` vs = span_tree r (vs,ns) xs
+   span_tree _ (vs'',ns) []   = (vs'',ns)
+   span_tree r (vs1,ns) (x:xs)
+        | x `elem` vs1 = span_tree r (vs1,ns) xs
         | otherwise = span_tree r (vs',(x:ns'):ns) xs
           where
-            (vs',ns') = dfs r (x:vs,[]) (r x)
+            (vs',ns') = dfs r (x:vs1,[]) (r x)
 
 dfs _ (vs,ns)   []   = (vs,ns)
 dfs r (vs,ns) (x:xs) | x `elem` vs = dfs r (vs,ns) xs
@@ -88,8 +88,8 @@ mkEdges _ flat_info
      target_vertex <- vertices_defining target_name flat_info
    ]
  where
-   vertices_defining name flat_info
-    = [ vertex |  (vertex, names_defined, _, _) <- flat_info,
+   vertices_defining name flat_info'
+    = [ vertex |  (vertex, names_defined, _, _) <- flat_info',
                 name `Set.member` names_defined
       ]
 

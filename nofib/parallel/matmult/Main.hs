@@ -73,25 +73,25 @@ type Matrix = [Vector]
 
 -- main computation, different versions:
 mult :: Int -> Matrix -> Matrix -> Int -> [[Maybe Matrix]]
-mult 0 m1 m2 _ =
+mult 0 m1' m2' _ =
 #ifdef OUTPUT
-        [[Just $ multMatricesTr m1 (transpose m2)]]
+        [[Just $ multMatricesTr m1' (transpose m2')]]
 #else
-        rnf (multMatricesTr m1 (transpose m2)) `seq` [[Nothing]]
+        rnf (multMatricesTr m1' (transpose m2')) `seq` [[Nothing]]
 #endif
-mult v m1 m2 c = results
+mult v m1' m2' c = results
  where results ::  [[Maybe Matrix]]
 #ifdef OUTPUT
        results = [[Just computed]]
 #else
        results = (rnf computed `seq` [[Nothing]])
 #endif
-       computed = multMatricesTr m1 m2Tr `using` (strats'!!v) c
+       computed = multMatricesTr m1' m2Tr `using` (strats'!!v) c
        strats' = strats ++ repeat undef
-       m2Tr = transpose m2
+       m2Tr = transpose m2'
 
 prMM' :: (Matrix,Matrix) -> Matrix
-prMM' (c,mt) = [[prVV f c | c <- mt]|f <-c]
+prMM' (c,mt) = [[prVV f c' | c' <- mt]|f <-c]
 prVV :: Vector -> Vector -> Int
 prVV f c = sum (zipWith (*) f c)
 
@@ -108,13 +108,13 @@ join xss = foldr join2 (repeat []) xss
 
 splitIntoClusters :: Int -> Matrix -> [[Matrix]]
 splitIntoClusters c m | c < 1 = splitIntoClusters 1 m
-splitIntoClusters c m1 = mss
-  where bh  = kPartition (length m1) c
+splitIntoClusters c m1' = mss
+  where bh  = kPartition (length m1') c
         bhsplit [] [] = []
         bhsplit [] _  = error "some elements left over"
         bhsplit (t:ts) xs = hs : (bhsplit ts rest)
                   where (hs,rest) = splitAt t xs
-        ms  = bhsplit bh m1 -- blocks of rows
+        ms  = bhsplit bh m1' -- blocks of rows
         mss = map (colsplit bh) ms
         colsplit [] _  = []
         colsplit (t:ts) rs
@@ -149,21 +149,21 @@ mult' nc nr ((sm1,sm2),sm1s,sm2s)
 
 
 addMatrices :: Matrix -> Matrix -> Matrix
-addMatrices m1 m2 = zipWith addVectors m1 m2
+addMatrices m1' m2' = zipWith addVectors m1' m2'
   where addVectors :: Vector -> Vector -> Vector
         addVectors v1 v2 = zipWith (+) v1 v2
 
 -- Assumes the second matrix has already been transposed
 multMatricesTr :: Matrix -> Matrix -> Matrix
-multMatricesTr m1 m2 = [[prodEscalar2 row col | col <- m2] | row <- m1]
+multMatricesTr m1' m2' = [[prodEscalar2 row col | col <- m2'] | row <- m1']
 
 -- JB 2008: a lot faster, directly consuming lists, and tail-recursive (optimised with -O2)
 prodEscalar2JB :: Vector -> Vector -> Int
-prodEscalar2JB v1 v2 = addProd v1 v2 0
-    where addProd :: Vector -> Vector -> Int -> Int
-          addProd (v:vs) (w:ws) acc = addProd vs ws (acc + v*w)
-          addProd [] [] n = n
-          addProd _  _  _ = error "addProd: length does not match"
+prodEscalar2JB v1 v2 = addProd' v1 v2 0
+    where addProd' :: Vector -> Vector -> Int -> Int
+          addProd' (v:vs) (w:ws) acc = addProd' vs ws (acc + v*w)
+          addProd' [] [] n = n
+          addProd' _  _  _ = error "addProd: length does not match"
 
 -- JB 2008: identical when using ghc-6.8.3, avoids bug in ghc-HEAD. Version suggested by SM
 prodEscalar2 :: Vector -> Vector -> Int

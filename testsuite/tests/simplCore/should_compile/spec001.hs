@@ -226,7 +226,7 @@ map f ps = packLen (length ps) (Prelude.map f (unpack ps))
 
 -- | The 'filter' function filters out the appropriate substring.
 filter :: (Char -> Bool) -> PackedString -> PackedString {-or String?-}
-filter pred ps = pack $ Prelude.filter pred $ unpack ps
+filter pred' ps = pack $ Prelude.filter pred' $ unpack ps
 
 -- | The 'foldl' function behaves like 'foldl' on 'PackedString's.
 foldl :: (a -> Char -> a) -> a -> PackedString -> a
@@ -250,11 +250,11 @@ splitAt  n ps  = (take n ps, drop n ps)
 
 -- | The 'takeWhile' function is analogous to the 'takeWhile' function.
 takeWhile :: (Char -> Bool) -> PackedString -> PackedString
-takeWhile pred ps = pack $ Prelude.takeWhile pred $ unpack ps
+takeWhile pred' ps = pack $ Prelude.takeWhile pred' $ unpack ps
 
 -- | The 'dropWhile' function is analogous to the 'dropWhile' function.
 dropWhile :: (Char -> Bool) -> PackedString -> PackedString
-dropWhile pred ps = pack $ Prelude.dropWhile pred $ unpack ps
+dropWhile pred' ps = pack $ Prelude.dropWhile pred' $ unpack ps
 
 -- | The 'elem' function returns True iff the given element is in the string.
 elem :: Char -> PackedString -> Bool
@@ -323,21 +323,21 @@ split c = splitWith (== c)
 
 splitWith :: (Char -> Bool) -> PackedString -> [PackedString]
 splitWith _ (PS _ 0 _) = []
-splitWith pred (PS off len fp) = splitWith' pred off len fp
+splitWith pred' (PS off len fp) = splitWith' pred' off len fp
 
-splitWith' pred off len fp =
-  withPackedString fp $ \p -> splitLoop pred p 0 off len fp
+splitWith' pred' off len fp =
+  withPackedString fp $ \p -> splitLoop pred' p 0 off len fp
 
 splitLoop _ p idx off _ fp
         | p `seq` idx `seq` off `seq` fp `seq` False = undefined
-splitLoop pred p idx off len fp
+splitLoop pred' p idx off len fp
         | idx >= len  = return [PS off idx fp]
         | otherwise = do
                 w <- peekElemOff p (off+idx)
-                if pred (w2c w)
+                if pred' (w2c w)
                    then return (PS off idx fp :
-                                  splitWith' pred (off+idx+1) (len-idx-1) fp)
-                   else splitLoop pred p (idx+1) off len fp
+                                  splitWith' pred' (off+idx+1) (len-idx-1) fp)
+                   else splitLoop pred' p (idx+1) off len fp
 
 -- -----------------------------------------------------------------------------
 -- Local utility functions
@@ -394,9 +394,9 @@ unpackList :: PackedString -> [Char]
 unpackList (PS off len fp) =
    withPackedString fp $ \p -> do
       let loop _ (-1) acc = return acc
-          loop p n acc = do
-             a <- peekElemOff p n
-             loop p (n-1) (w2c a : acc)
+          loop p' n acc = do
+             a <- peekElemOff p' n
+             loop p' (n-1) (w2c a : acc)
       loop (p `plusPtr` off) (len-1) []
 
 {-# INLINE [0] unpackFoldr #-}
@@ -404,9 +404,9 @@ unpackFoldr :: PackedString -> (Char -> a -> a) -> a -> a
 unpackFoldr (PS off len fp) f c =
    withPackedString fp $ \p -> do
       let loop _ (-1) acc = return acc
-          loop p n acc = do
-             a <- peekElemOff p n
-             loop p (n-1) (w2c a `f` acc)
+          loop p' n acc = do
+             a <- peekElemOff p' n
+             loop p' (n-1) (w2c a `f` acc)
       loop (p `plusPtr` off) (len-1) c
 
 -- -----------------------------------------------------------------------------

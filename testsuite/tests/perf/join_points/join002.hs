@@ -24,8 +24,8 @@ firstEvenIsPositive1 = maybe False (> 0) . find even
 
 firstEvenIsPositive2 :: [Int] -> Bool
 firstEvenIsPositive2 xs =
-  let go xs = case xs of x:xs' -> if even x then Just x else go xs'
-                         []    -> Nothing
+  let go xs'' = case xs'' of x:xs' -> if even x then Just x else go xs'
+                             []    -> Nothing
   in case go xs of Just n  -> n > 0
                    Nothing -> False
 
@@ -39,9 +39,9 @@ firstEvenIsPositive2 xs =
 
 firstEvenIsPositive3 :: [Int] -> Bool
 firstEvenIsPositive3 xs =
-  case let {-join-} go xs = case xs of x:xs' -> if even x then Just x
-                                                          else go xs'
-                                       []    -> Nothing
+  case let {-join-} go xs'' = case xs'' of x:xs' -> if even x then Just x
+                                                              else go xs'
+                                           []    -> Nothing
        in go xs of
     Just n  -> n > 0
     Nothing -> False
@@ -50,8 +50,8 @@ firstEvenIsPositive3 xs =
 
 firstEvenIsPositive4 :: [Int] -> Bool
 firstEvenIsPositive4 xs =
-  let {-join-} go xs = case xs of x:xs' -> if even x then x > 0 else go xs'
-                                  []    -> False
+  let {-join-} go xs'' = case xs'' of x:xs' -> if even x then x > 0 else go xs'
+                                      []    -> False
   in go xs
 
 -- This only worked because go was a join point so that the case gets moved

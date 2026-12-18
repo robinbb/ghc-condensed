@@ -46,8 +46,8 @@ profileBuildTag profile
     -- profiles using unregisterised convention are not binary compatible with
     -- those that don't. Make sure to make it apparent in the tag so that our
     -- interface files can't be mismatched by mistake.
-  | platformUnregisterised platform = 'u':wayTag
-  | otherwise                       =     wayTag
+  | platformUnregisterised platform = 'u':wayTag'
+  | otherwise                       =     wayTag'
   where
    platform = profilePlatform profile
-   wayTag   = waysBuildTag (profileWays profile)
+   wayTag'   = waysBuildTag (profileWays profile)

@@ -111,10 +111,10 @@ tcShowtExpr t
               concat (map (pretty' True) cl) ++ ")"
        lookup _ []
           = panic "tcShowtExpr: Type name lookup failed"
-       lookup tvname (t:ts) | t==tvname = 1
+       lookup tvname (t':ts) | t'==tvname = 1
                             | otherwise = 1 + (lookup tvname ts)
        tvdict = nub (tvdict' t)
-       tvdict' (TVar t) = [t]
+       tvdict' (TVar t'') = [t'']
        tvdict' (TCons _ ts) = concat (map tvdict' ts)
        tvdict' (TArr t1 t2) = tvdict' t1 ++ tvdict' t2
 
@@ -337,7 +337,7 @@ tcUnifyl :: Subst ->
 tcUnifyl phi eqns
    = foldr unify' (Ok phi) eqns
      where
-        unify' eqn (Ok phi) = tcUnify phi eqn
+        unify' eqn (Ok phi') = tcUnify phi' eqn
         unify' _ (Fail m) = Fail m
 
 
@@ -421,7 +421,7 @@ tcSub_scheme :: Subst ->
 tcSub_scheme phi (Scheme scvs t)
     = Scheme scvs (tcSub_type (tcExclude phi scvs) t)
       where
-         tcExclude phi scvs = [(n,e) | (n,e) <- phi,  not (n `elem` scvs)]
+         tcExclude phi' scvs' = [(n,e) | (n,e) <- phi',  not (n `elem` scvs')]
 
 
 

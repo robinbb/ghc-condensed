@@ -394,13 +394,13 @@ asmTellWasmControl ::
   WasmAsmM ()
 asmTellWasmControl ty_word c = case c of
   WasmPush _ (WasmExpr e) -> asmTellWasmInstr ty_word e
-  WasmBlock bt c -> do
+  WasmBlock bt c' -> do
     asmTellLine $ "block" <> asmFromWasmBlockType ty_word bt
-    asmWithTab $ asmTellWasmControl ty_word c
+    asmWithTab $ asmTellWasmControl ty_word c'
     asmTellLine "end_block"
-  WasmLoop bt c -> do
+  WasmLoop bt c'' -> do
     asmTellLine $ "loop" <> asmFromWasmBlockType ty_word bt
-    asmWithTab $ asmTellWasmControl ty_word c
+    asmWithTab $ asmTellWasmControl ty_word c''
     asmTellLine "end_loop"
   WasmIfTop bt t f -> do
     asmTellLine $ "if" <> asmFromWasmBlockType ty_word bt

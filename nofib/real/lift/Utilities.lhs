@@ -67,29 +67,29 @@ Now the basic combining functions.
 
 > setUnion (MkSet xs) (MkSet ys) =
 >   MkSet (merge xs ys) where
->       merge xs [] = xs
->       merge [] ys = ys
->       merge xs@(x:xs') ys@(y:ys') | x<y   = x : merge xs' ys
+>       merge xs' [] = xs'
+>       merge [] ys' = ys'
+>       merge xs''@(x:xs') ys''@(y:ys') | x<y   = x : merge xs' ys''
 >                                   | x==y  = x : merge xs' ys'
->                                   | x>y   = y : merge xs ys'
+>                                   | x>y   = y : merge xs'' ys'
 >       merge _ _ = error "merge: unexpected arguments"
 
 > setIntersect (MkSet xs) (MkSet ys) =
 >   MkSet (intersect xs ys) where
 >       intersect [] _ = []
 >       intersect _ [] = []
->       intersect xs@(x:xs') ys@(y:ys') | x<y   = intersect xs' ys
+>       intersect xs''@(x:xs') ys''@(y:ys') | x<y   = intersect xs' ys''
 >                                       | x==y  = x : intersect xs' ys'
->                                       | x>y   = intersect xs ys'
+>                                       | x>y   = intersect xs'' ys'
 >       intersect _ _ = error "intersect: unexpected arguments"
 
 > setDifference (MkSet xs) (MkSet ys) =
 >   MkSet (difference xs ys) where
 >       difference [] _ = []
->       difference xs [] = xs
->       difference xs@(x:xs') ys@(y:ys') | x<y   = x : difference xs' ys
+>       difference xs' [] = xs'
+>       difference xs''@(x:xs') ys''@(y:ys') | x<y   = x : difference xs' ys''
 >                                        | x==y  = difference xs' ys'
->                                        | x>y   = difference xs ys'
+>                                        | x>y   = difference xs'' ys'
 >       difference _ _ = error "difference: unexpected arguments"
 
 > setUnionList ss = foldr setUnion setEmpty ss

@@ -165,9 +165,9 @@ checkMode x = msum
     ,checkNames "flag names" $ concatMap flagNames $ modeFlags x]
     where
         checkGroup :: Group a -> Maybe String
-        checkGroup x = msum
-            [check "Empty group name" $ not $ any (null . fst) $ groupNamed x
-            ,check "Empty group contents" $ not $ any (null . snd) $ groupNamed x]
+        checkGroup x' = msum
+            [check "Empty group name" $ not $ any (null . fst) $ groupNamed x'
+            ,check "Empty group contents" $ not $ any (null . snd) $ groupNamed x']
 
         checkNames :: String -> [Name] -> Maybe String
         checkNames msg xs = check "Empty names" (not (any null xs)) `mplus` do

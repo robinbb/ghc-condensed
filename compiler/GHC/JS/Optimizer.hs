@@ -109,7 +109,7 @@ jsOptimizeStat s0 = go s0
     go (TryStat ths i c f)    = TryStat (p_opt ths) i (p_opt c) (p_opt f)
     go (LabelStat lbl s)      = LabelStat lbl (p_opt s)
     -- special case: drive the optimizer into expressions
-    go (AssignStat id op rhs) = AssignStat (e_opt id) op (e_opt rhs)
+    go (AssignStat id' op rhs) = AssignStat (e_opt id') op (e_opt rhs)
     go (DeclStat i (Just e))  = DeclStat i (Just $ e_opt e)
     go (ReturnStat e)         = ReturnStat (e_opt e)
     go (UOpStat op e)         = UOpStat op (e_opt e)
@@ -146,7 +146,7 @@ jExprOptimize (ValExpr val)       = ValExpr (jValOptimize val)
 -- recursive cases
 jExprOptimize (SelExpr obj field) = SelExpr (jExprOptimize obj) field
 jExprOptimize (IdxExpr obj ix)    = IdxExpr (jExprOptimize obj) (jExprOptimize ix)
-jExprOptimize (UOpExpr op exp)    = UOpExpr op (jExprOptimize exp)
+jExprOptimize (UOpExpr op exp')    = UOpExpr op (jExprOptimize exp')
 jExprOptimize (IfExpr c t e)      = IfExpr c (jExprOptimize t) (jExprOptimize e)
 jExprOptimize (ApplExpr f args )  = ApplExpr (jExprOptimize f) (jExprOptimize <$> args)
 jExprOptimize (InfixExpr op l r)  = InfixExpr op (jExprOptimize l) (jExprOptimize r)
@@ -180,7 +180,7 @@ newtype BlockOpt = BlockOpt (BlockTrans -> BlockTrans -> BlockTrans)
 -- capture the right-hand side in the continuation
 instance Semigroup BlockOpt where
   BlockOpt opt0 <> BlockOpt opt1 = BlockOpt
-    $ \loop next -> opt0 loop (opt1 loop next)
+    $ \loop' next -> opt0 loop' (opt1 loop' next)
 
 instance Monoid BlockOpt where
   -- don't loop, just finalize
@@ -196,12 +196,12 @@ runBlockTrans opts = foldl (.) id opts
 
 -- | Perform all the optimizations on the tail of a block.
 tailLoop :: BlockOpt
-tailLoop = BlockOpt $ \loop next -> \case
+tailLoop = BlockOpt $ \loop' next -> \case
     []     -> next []
     -- this call to jsOptimize is required or else the optimizer will not
     -- properly recur down JStat. See the 'deadCodeElim' test for examples which
     -- were failing before this change
-    (x:xs) -> next (jsOptimizeStat x : loop xs)
+    (x:xs) -> next (jsOptimizeStat x : loop' xs)
 
 {- |
    Catch modify and assign operators:
@@ -215,22 +215,22 @@ tailLoop = BlockOpt $ \loop next -> \case
         i = i - n; ==> i -= n;
 -}
 combineOps :: BlockOpt
-combineOps = BlockOpt $ \loop next ->
+combineOps = BlockOpt $ \loop' next ->
     -- find an op pattern, and rerun the optimizer on its result unless there is
     -- nothing to optimize, in which case call the next optimization
   \case
     -- var x = expr; return x; ==> return expr;
     (DeclStat i (Just e) : ReturnStat (ValExpr (JVar i')) : xs)
-      | i == i' -> loop $ ReturnStat e : xs
+      | i == i' -> loop' $ ReturnStat e : xs
 
     -- x = expr; return x; ==> return expr;
     (AssignStat (ValExpr (JVar i)) AssignOp e : ReturnStat (ValExpr (JVar i')) : xs)
-      | i == i' -> loop $ ReturnStat e : xs
+      | i == i' -> loop' $ ReturnStat e : xs
 
     -- h$sp -= 2; h$sp += 5; ==> h$sp += 3;
     (op1 : op2 : xs)
       | Just s1 <- isStackAdjust op1
-      , Just s2 <- isStackAdjust op2 -> loop $ mkStackAdjust (s1 + s2) ++ xs
+      , Just s2 <- isStackAdjust op2 -> loop' $ mkStackAdjust (s1 + s2) ++ xs
 
     -- x = x + 1; ==> ++x;
     -- x = x - 1; ==> --x;
@@ -241,10 +241,10 @@ combineOps = BlockOpt $ \loop next ->
                   AssignOp
                   (InfixExpr op (ValExpr (JVar i')) e)) : xs)
       | i == i' -> case (op, e) of
-                     (AddOp, (ValExpr (JInt 1))) -> loop $ UOpStat PreIncOp ident          : xs
-                     (SubOp, (ValExpr (JInt 1))) -> loop $ UOpStat PreDecOp ident          : xs
-                     (AddOp, e')                 -> loop $ AssignStat ident AddAssignOp e' : xs
-                     (SubOp, e')                 -> loop $ AssignStat ident SubAssignOp e' : xs
+                     (AddOp, (ValExpr (JInt 1))) -> loop' $ UOpStat PreIncOp ident          : xs
+                     (SubOp, (ValExpr (JInt 1))) -> loop' $ UOpStat PreDecOp ident          : xs
+                     (AddOp, e')                 -> loop' $ AssignStat ident AddAssignOp e' : xs
+                     (SubOp, e')                 -> loop' $ AssignStat ident SubAssignOp e' : xs
                      _                           -> next $ unchanged : xs
     -- commutative cases
     (unchanged@(AssignStat
@@ -252,8 +252,8 @@ combineOps = BlockOpt $ \loop next ->
                   AssignOp
                   (InfixExpr op e (ValExpr (JVar i')))) : xs)
       | i == i' -> case (op, e) of
-                     (AddOp, (ValExpr (JInt 1))) -> loop $ UOpStat PreIncOp ident          : xs
-                     (AddOp, e')                 -> loop $ AssignStat ident AddAssignOp e' : xs
+                     (AddOp, (ValExpr (JInt 1))) -> loop' $ UOpStat PreIncOp ident          : xs
+                     (AddOp, e')                 -> loop' $ AssignStat ident AddAssignOp e' : xs
                      _                           -> next $ unchanged : xs
     -- general case, we had nothing to optimize in this case so call the next
     -- optimization
@@ -263,11 +263,11 @@ combineOps = BlockOpt $ \loop next ->
 -- | Catch 'var i; i = q;' ==> 'var i = q;'
 declareAssign :: BlockOpt
 declareAssign = BlockOpt $
-  \loop next -> \case
+  \loop' next -> \case
     ( (DeclStat i Nothing)
       : (AssignStat (ValExpr (JVar i')) AssignOp v)
       : xs
-      )  | i == i' -> loop (DeclStat i (Just v) : xs)
+      )  | i == i' -> loop' (DeclStat i (Just v) : xs)
     xs -> next xs
 
 -- | Eliminate all code after a return statement. This is a special case

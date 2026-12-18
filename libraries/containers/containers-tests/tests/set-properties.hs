@@ -814,7 +814,7 @@ prop_merge miss1 miss2 match s1 s2 =
     s2Only = difference s2 s1
     s12Both = intersection s1 s2
 
-    toSimpleWhenMissing s = case s of
+    toSimpleWhenMissing s' = case s' of
       DropMissing -> dropMissing
       PreserveMissing -> preserveMissing
       FilterMissing f -> filterMissing (applyFun f)
@@ -849,7 +849,7 @@ prop_mergeA miss1 miss2 match s1 s2 =
     s2Only = difference s2 s1
     s12Both = intersection s1 s2
 
-    toWhenMissing s = case s of
+    toWhenMissing s' = case s' of
       DropMissing -> dropMissing
       PreserveMissing -> preserveMissing
       FilterMissing f -> filterAMissing (\x -> ([x], applyFun f x))

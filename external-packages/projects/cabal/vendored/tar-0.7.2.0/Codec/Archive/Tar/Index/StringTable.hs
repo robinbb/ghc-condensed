@@ -60,7 +60,7 @@ lookup :: Enum id => StringTable id -> BS.ByteString -> Maybe id
 lookup (StringTable bs offsets ids _ixs) str =
     binarySearch 0 (topBound-1) str
   where
-    topBound = case A.bounds offsets of { (0, topBound) -> topBound; _ -> error "lookup: unexpected value" }
+    topBound = case A.bounds offsets of { (0, topBound') -> topBound'; _ -> error "lookup: unexpected value" }
 
     binarySearch !a !b !key
       | a > b     = Nothing
@@ -135,7 +135,7 @@ unfinalise (StringTable strs offsets ids _) =
     smap   = Map.fromAscList
                [ (index' strs offsets ix, toEnum (fromIntegral (ids ! ix)))
                | ix <- [0..h] ]
-    h = case A.bounds ids of { (0,h) -> h; _ -> error "unfinalise: unexpected value" }
+    h = case A.bounds ids of { (0,h') -> h'; _ -> error "unfinalise: unexpected value" }
     nextid = fromIntegral (h+1)
 
 

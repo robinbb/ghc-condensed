@@ -93,7 +93,7 @@ topLevelBindsCCMG guts = do
 -- | Insert cost centres on top-level bindings in the module, depending on
 -- whether or not they satisfy the given predicate.
 topLevelBindsCC :: (CoreExpr -> Bool) -> CoreBind -> LateCCM s CoreBind
-topLevelBindsCC pred core_bind =
+topLevelBindsCC pred' core_bind =
     case core_bind of
       NonRec b rhs ->
         NonRec b <$> doBndr b rhs
@@ -109,7 +109,7 @@ topLevelBindsCC pred core_bind =
       -- Cost centres on constructor workers are pretty much useless so we don't emit them
       -- if we are looking at the rhs of a constructor binding.
       | isNothing (isDataConId_maybe bndr)
-      , pred rhs
+      , pred' rhs
       = addCC bndr rhs
       | otherwise = pure rhs
 

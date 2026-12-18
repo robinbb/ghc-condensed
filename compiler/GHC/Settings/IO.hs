@@ -143,7 +143,7 @@ initSettings top_dir = do
 
   baseUnitId <- getSetting_raw "base unit-id"
   ghcUnitId <- getSetting_raw "Project Unit Id"
-  ghcInternalUnitId <- getSetting_raw "ghc-internal Unit Id"
+  ghcInternalUnitId' <- getSetting_raw "ghc-internal Unit Id"
 
   -- LibDir is optional. If not set, derive it from topDir. This allows
   -- bindists to work without explicitly setting LibDir, but gives us the
@@ -177,7 +177,7 @@ initSettings top_dir = do
       {
         unitSettings_baseUnitId = stringToUnitId baseUnitId
       , unitSettings_ghcUnitId = stringToUnitId ghcUnitId
-      , unitSettings_ghcInternalUnitId = stringToUnitId ghcInternalUnitId
+      , unitSettings_ghcInternalUnitId = stringToUnitId ghcInternalUnitId'
       }
 
     , sToolSettings = ToolSettings

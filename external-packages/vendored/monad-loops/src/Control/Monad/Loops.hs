@@ -112,9 +112,9 @@ whileM' p f = go
             x <- p
             if x
                 then do
-                        x  <- f
+                        x'  <- f
                         xs <- go
-                        return (return x `mplus` xs)
+                        return (return x' `mplus` xs)
                 else return mzero
 
 -- |Execute an action repeatedly as long as the given boolean expression
@@ -205,10 +205,10 @@ whileJust' p f = go
             x <- p
             case x of
                 Nothing -> return mzero
-                Just x  -> do
-                        x  <- f x
+                Just x'  -> do
+                        x''  <- f x'
                         xs <- go
-                        return (return x `mplus` xs)
+                        return (return x'' `mplus` xs)
 
 -- |As long as the supplied "Maybe" expression returns "Just _", the loop
 -- body will be called and passed the value contained in the 'Just'.  Results
@@ -219,8 +219,8 @@ whileJust_ p f = go
             x <- p
             case x of
                 Nothing -> return ()
-                Just x  -> do
-                        void (f x)
+                Just x'  -> do
+                        void (f x')
                         go
 
 -- |Run the supplied "Maybe" computation repeatedly until it returns a
@@ -232,7 +232,7 @@ untilJust m = go
             x <- m
             case x of
                 Nothing -> go
-                Just x  -> return x
+                Just x'  -> return x'
 
 {-# SPECIALIZE unfoldM  :: IO (Maybe a) -> IO [a] #-}
 {-# SPECIALIZE unfoldM' :: (Monad m) => m (Maybe a) -> m [a] #-}
@@ -296,9 +296,9 @@ unfoldrM' f = go
             x <- f z
             case x of
                 Nothing         -> return mzero
-                Just (x, z')    -> do
+                Just (x', z')    -> do
                         xs <- go z'
-                        return (return x `mplus` xs)
+                        return (return x' `mplus` xs)
 
 {-# SPECIALIZE concatM :: [a -> IO a] -> (a -> IO a) #-}
 
@@ -396,8 +396,8 @@ dropWhileM p (x:xs) = do
 -- |like 'dropWhileM' but trims both ends of the list.
 trimM :: (Monad m) => (a -> m Bool) -> [a] -> m [a]
 trimM p xs = do
-        xs <- dropWhileM p xs
-        rxs <- dropWhileM p (reverse xs)
+        xs' <- dropWhileM p xs
+        rxs <- dropWhileM p (reverse xs')
         return (reverse rxs)
 
 -- |return the first value from a list, if any, satisfying the given predicate.
@@ -416,13 +416,13 @@ minimaOnByM f cmp (x:xs) = do
     fx<- f x
     loop (x:) fx xs
         where   loop ms _ []           = return (ms [])
-                loop ms fm (x:xs) = do
-                    fx  <- f x
+                loop ms fm (x':xs') = do
+                    fx  <- f x'
                     ord <- cmp fm fx
                     case ord of
-                        LT -> loop ms          fm xs
-                        EQ -> loop (ms . (x:)) fm xs
-                        GT -> loop (x:)        fx xs
+                        LT -> loop ms          fm xs'
+                        EQ -> loop (ms . (x':)) fm xs'
+                        GT -> loop (x':)        fx xs'
 
 {-# INLINE maximaOnByM #-}
 maximaOnByM :: Monad m => (a -> m b) -> (b -> b -> m Ordering) -> [a] -> m [a]
@@ -447,13 +447,13 @@ minimumOnByM f cmp (x:xs) = do
     fx <- f x
     loop x fx xs
         where   loop m _ []           = return (Just m)
-                loop m fm (x:xs) = do
-                    fx  <- f x
+                loop m fm (x':xs') = do
+                    fx  <- f x'
                     ord <- cmp fm fx
                     case ord of
-                        LT -> loop m fm xs
-                        EQ -> loop m fm xs
-                        GT -> loop x fx xs
+                        LT -> loop m fm xs'
+                        EQ -> loop m fm xs'
+                        GT -> loop x' fx xs'
 
 {-# INLINE maximumOnByM #-}
 maximumOnByM :: Monad m => (a -> m b) -> (b -> b -> m Ordering) -> [a] -> m (Maybe a)

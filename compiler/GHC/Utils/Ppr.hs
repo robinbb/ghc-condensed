@@ -1044,7 +1044,7 @@ easyDisplay nlSpaceText choose txt end
 display :: Mode -> Int -> Int -> (TextDetails -> a -> a) -> a -> Doc -> a
 display m !page_width !ribbon_width txt end doc
   = case page_width - ribbon_width of { gap_width ->
-    case gap_width `quot` 2 of { shift ->
+    case gap_width `quot` 2 of { shift' ->
     let
         lay k _            | k `seq` False = undefined
         lay k (Nest k1 p)  = lay (k + k1) p
@@ -1054,15 +1054,15 @@ display m !page_width !ribbon_width txt end doc
             = case m of
                     ZigZagMode |  k >= gap_width
                                -> nlText `txt` (
-                                  Str (replicate shift '/') `txt` (
+                                  Str (replicate shift' '/') `txt` (
                                   nlText `txt`
-                                  lay1 (k - shift) s sl p ))
+                                  lay1 (k - shift') s sl p ))
 
                                |  k < 0
                                -> nlText `txt` (
-                                  Str (replicate shift '\\') `txt` (
+                                  Str (replicate shift' '\\') `txt` (
                                   nlText `txt`
-                                  lay1 (k + shift) s sl p ))
+                                  lay1 (k + shift') s sl p ))
 
                     _ -> lay1 k s sl p
         lay _ (Above {})   = error "display lay Above"
@@ -1180,12 +1180,12 @@ layLeft b Empty              = bPutChar b '\n'
 layLeft b (NilAbove p)       = bPutChar b '\n' >> layLeft b p
 layLeft b (TextBeside s _ p) = put b s >> layLeft b p
  where
-    put !b (Chr c)   = bPutChar b c
-    put b (Str s)    = bPutStr  b s
-    put b (PStr s)   = bPutFS   b s
-    put b (ZStr s)   = bPutFZS  b s
-    put b (LStr s)   = bPutPtrString b s
-    put b (RStr n c) = bPutReplicate b n c
+    put !b' (Chr c)   = bPutChar b' c
+    put b'' (Str s')    = bPutStr  b'' s'
+    put b1 (PStr s'')   = bPutFS   b1 s''
+    put b2 (ZStr s1)   = bPutFZS  b2 s1
+    put b3 (LStr s2)   = bPutPtrString b3 s2
+    put b4 (RStr n c) = bPutReplicate b4 n c
 layLeft _ _                  = panic "layLeft: Unhandled case"
 
 -- Define error=panic, for easier comparison with libraries/pretty.

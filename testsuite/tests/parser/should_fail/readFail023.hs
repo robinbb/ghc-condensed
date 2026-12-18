@@ -1,6 +1,6 @@
 module ShouldFail where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude hiding ((**))  -- prelude-imports: no dump; list the names by hand; ** is local below
 
 -- !!! Section precedences
 

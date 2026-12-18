@@ -196,7 +196,7 @@ linkExecutable logger tmpfs opts unit_env o_files dep_units = do
               in ["-L" ++ l] ++ ["-Xlinker", "-rpath", "-Xlinker", libpath]
          | otherwise = ["-L" ++ l]
 
-    pkg_lib_path_opts <-
+    pkg_lib_path_opts' <-
       if leSingleLibFolder opts
       then do
         libs <- getLibs namever ways_ unit_env dep_units
@@ -318,7 +318,7 @@ linkExecutable logger tmpfs opts unit_env o_files dep_units = do
                  ++ map GHC.SysTools.Option (
                     rc_objs
                  ++ framework_opts
-                 ++ pkg_lib_path_opts
+                 ++ pkg_lib_path_opts'
                  ++ extraLinkObj
                  ++ noteLinkObjs
                  -- See Note [RTS/ghc-internal interface]

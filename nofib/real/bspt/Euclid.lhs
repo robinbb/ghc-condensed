@@ -69,17 +69,17 @@
 > getSegment (Fc segment _) = segment
 
 > getMyLine :: Face -> Line
-> getMyLine (Fc _ line) = line
+> getMyLine (Fc _ line') = line'
 
 	space : determines the halfspace of pt w.r.t. line
 		eqn returns a value representing the dot product of point/line
 		zerO,positive are GeomNum class methods.
 
 > space :: Line -> Point -> Halfspace
-> space line pt = if zerO val then Coin else
+> space line' pt = if zerO val then Coin else
 >                 if positive val then Fore
 >                 else Rear
->                       where val = eqn line pt
+>                       where val = eqn line' pt
 
 	eqn produces the dot product value of a point in a line equation.
 

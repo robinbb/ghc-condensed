@@ -42,7 +42,7 @@ instance (Show a) => Show (Status a) where
     showList (x:xs)
                 = showChar '[' . shows x . showl xs
                   where showl []     = showChar ']'
-                        showl (x:xs) = showChar ',' . shows x . showl xs
+                        showl (x':xs') = showChar ',' . shows x' . showl xs'
 
 type FeedBack = Status HashFun
 

@@ -422,7 +422,7 @@ extendTvSubstList :: Subst -> [(TyVar,Type)] -> Subst
 extendTvSubstList subst vrs
   = foldl' extend subst vrs
   where
-    extend subst (v, r) = extendTvSubst subst v r
+    extend subst' (v, r) = extendTvSubst subst' v r
 
 extendTCvSubstList :: Subst -> [Var] -> [Type] -> Subst
 extendTCvSubstList subst tvs tys
@@ -450,10 +450,10 @@ zipTvSubst tvs tys
 -- | Generates the in-scope set for the 'Subst' from the types in the incoming
 -- environment.  No TyVars, please!
 zipCvSubst :: HasDebugCallStack => [CoVar] -> [Coercion] -> Subst
-zipCvSubst cvs cos
-  = mkCvSubst (mkInScopeSet (tyCoVarsOfCos cos)) cenv
+zipCvSubst cvs cos'
+  = mkCvSubst (mkInScopeSet (tyCoVarsOfCos cos')) cenv
   where
-    cenv = zipCoEnv cvs cos
+    cenv = zipCoEnv cvs cos'
 
 
 zipTCvSubst :: HasDebugCallStack => [TyCoVar] -> [Type] -> Subst
@@ -461,8 +461,8 @@ zipTCvSubst tcvs tys
   = zip_tcvsubst tcvs tys $
     mkEmptySubst $ mkInScopeSet $ tyCoVarsOfTypes tys
   where zip_tcvsubst :: [TyCoVar] -> [Type] -> Subst -> Subst
-        zip_tcvsubst (tv:tvs) (ty:tys) subst
-          = zip_tcvsubst tvs tys (extendTCvSubst subst tv ty)
+        zip_tcvsubst (tv:tvs) (ty:tys') subst
+          = zip_tcvsubst tvs tys' (extendTCvSubst subst tv ty)
         zip_tcvsubst [] [] subst = subst -- empty case
         zip_tcvsubst _  _  _     = pprPanic "zipTCvSubst: length mismatch"
                                    (ppr tcvs <+> ppr tys)
@@ -504,12 +504,12 @@ zipTyEnv tyvars tys
         -- Simplest fix is to nuke the "optimisation"
 
 zipCoEnv :: HasDebugCallStack => [CoVar] -> [Coercion] -> CvSubstEnv
-zipCoEnv cvs cos
+zipCoEnv cvs cos'
   | debugIsOn
   , not (all isCoVar cvs)
-  = pprPanic "zipCoEnv" (ppr cvs <+> ppr cos)
+  = pprPanic "zipCoEnv" (ppr cvs <+> ppr cos')
   | otherwise
-  = mkVarEnv (zipEqual cvs cos)
+  = mkVarEnv (zipEqual cvs cos')
 
 -- Pretty printing, for debugging only
 
@@ -639,7 +639,7 @@ substCoWithInScope in_scope tvs tys co
 
 -- | Substitute covars within a type
 substTyWithCoVars :: [CoVar] -> [Coercion] -> Type -> Type
-substTyWithCoVars cvs cos = substTy (zipCvSubst cvs cos)
+substTyWithCoVars cvs cos' = substTy (zipCvSubst cvs cos')
 
 -- | Type substitution, see 'zipTvSubst'
 substTysWith :: HasDebugCallStack => [TyVar] -> [Type] -> [Type] -> [Type]
@@ -648,8 +648,8 @@ substTysWith tvs tys = assert (tvs `equalLength` tys )
 
 -- | Type substitution, see 'zipTvSubst'
 substTysWithCoVars :: HasDebugCallStack => [CoVar] -> [Coercion] -> [Type] -> [Type]
-substTysWithCoVars cvs cos = assert (cvs `equalLength` cos )
-                             substTys (zipCvSubst cvs cos)
+substTysWithCoVars cvs cos' = assert (cvs `equalLength` cos' )
+                             substTys (zipCvSubst cvs cos')
 
 -- | Substitute within a 'Type' after adding the free variables of the type
 -- to the in-scope set. This is useful for the case when the free variables
@@ -675,7 +675,7 @@ isValidTCvSubst (Subst in_scope _ tenv cenv) =
 -- | This checks if the substitution satisfies the invariant from
 -- Note [The substitution invariant].
 checkValidSubst :: HasDebugCallStack => Subst -> [Type] -> [Coercion] -> a -> a
-checkValidSubst subst@(Subst in_scope _ tenv cenv) tys cos a
+checkValidSubst subst@(Subst in_scope _ tenv cenv) tys cos' a
   = assertPpr (isValidTCvSubst subst)
               (text "in_scope" <+> ppr in_scope $$
                text "tenv" <+> ppr tenv $$
@@ -683,13 +683,13 @@ checkValidSubst subst@(Subst in_scope _ tenv cenv) tys cos a
                text "cenv" <+> ppr cenv $$
                text "cenvFVs" <+> ppr (tyCoVarsOfCoVarEnv cenv) $$
                text "tys" <+> ppr tys $$
-               text "cos" <+> ppr cos) $
+               text "cos" <+> ppr cos') $
     assertPpr tysCosFVsInScope
               (text "in_scope" <+> ppr in_scope $$
                text "tenv" <+> ppr tenv $$
                text "cenv" <+> ppr cenv $$
                text "tys" <+> ppr tys $$
-               text "cos" <+> ppr cos $$
+               text "cos" <+> ppr cos' $$
                text "needInScope" <+> ppr needInScope)
     a
   where
@@ -697,7 +697,7 @@ checkValidSubst subst@(Subst in_scope _ tenv cenv) tys cos a
     -- It's OK to use nonDetKeysUFM here, because we only use this list to
     -- remove some elements from a set
   needInScope = (tyCoVarsOfTypes tys `unionVarSet`
-                 tyCoVarsOfCos cos)
+                 tyCoVarsOfCos cos')
                 `delListFromUniqSet_Directly` substDomain
   tysCosFVsInScope = needInScope `varSetInScope` in_scope
 
@@ -856,9 +856,9 @@ substCo subst co
 -- The substitution has to satisfy the invariants described in
 -- Note [The substitution invariant].
 substCos :: HasDebugCallStack => Subst -> [Coercion] -> [Coercion]
-substCos subst cos
-  | isEmptyTCvSubst subst = cos
-  | otherwise = checkValidSubst subst [] cos $ map (subst_co subst) cos
+substCos subst cos'
+  | isEmptyTCvSubst subst = cos'
+  | otherwise = checkValidSubst subst [] cos' $ map (subst_co subst) cos'
 
 substCoHole :: Subst -> CoercionHole -> Coercion
 -- See Note [Substituting in a coercion hole]

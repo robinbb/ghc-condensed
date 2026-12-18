@@ -375,7 +375,7 @@ getInput = Lex $ \cont -> P $ \r -> runP (cont r) r
 
 discard :: Int -> Lex r ()
 discard n = Lex $ \cont -> P $ \r x y loc ch
-                        -> let (newCh, rest) = (\case { (newCh:rest) -> (newCh, rest); _ -> error "discard: unexpected value" }) $ if n > 0 then drop (n-1) r else (ch:r)
+                        -> let (newCh, rest) = (\case { (newCh':rest') -> (newCh', rest'); _ -> error "discard: unexpected value" }) $ if n > 0 then drop (n-1) r else (ch:r)
                            in runP (cont ()) rest (x+n) y loc newCh
 
 -- | Get the last discarded character.

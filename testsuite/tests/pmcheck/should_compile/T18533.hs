@@ -16,7 +16,7 @@ data T = T Bool
 
 f :: Fam b -> SBool b -> Bool
 f !t s = case s of
-    STrue -> a where a = case t of T a -> a
+    STrue -> a where a = case t of T a' -> a'
     _     -> False
 
 

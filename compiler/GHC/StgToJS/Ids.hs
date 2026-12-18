@@ -77,8 +77,8 @@ freshUnique = do
 freshIdent :: G Ident
 freshIdent = do
   i <- freshUnique
-  mod <- State.gets gsModule
-  let !sym_name = mkFreshJsSymbol mod i
+  mod' <- State.gets gsModule
+  let !sym_name = mkFreshJsSymbol mod' i
   return (name sym_name)
 
 -- | Generate unique Ident for the given ID (uncached!)
@@ -103,7 +103,7 @@ makeIdentForId i num id_type current_module = name ident
   where
     exported = isExportedId i
     name'    = getName i
-    mod
+    mod'
       | exported
       , Just m <- nameModule_maybe name'
       = m
@@ -111,7 +111,7 @@ makeIdentForId i num id_type current_module = name ident
       = current_module
 
     !ident   = mkFastStringByteString $ mconcat
-      [ mkJsSymbolBS exported mod (occNameMangledFS (nameOccName name'))
+      [ mkJsSymbolBS exported mod' (occNameMangledFS (nameOccName name'))
 
         -------------
         -- suffixes
@@ -147,8 +147,8 @@ cachedIdentForId i mi id_type = do
   ident <- case M.lookup key cache of
     Just ident -> pure ident
     Nothing -> do
-      mod <- State.gets gsModule
-      let !ident  = makeIdentForId i mi id_type mod
+      mod' <- State.gets gsModule
+      let !ident  = makeIdentForId i mi id_type mod'
       let !cache' = IdCache (M.insert key ident cache)
       State.modify (\s -> s { gsIdents = cache' })
       pure ident
@@ -175,7 +175,7 @@ identForId i = cachedIdentForId i Nothing IdPlain
 -- Some types, Word64, Addr#, unboxed tuple have more than one corresponding JS
 -- var, hence we use the sub index to identify each subpart / JS variable.
 identForIdN :: Id -> Int -> G Ident
-identForIdN i n = cachedIdentForId i (Just n) IdPlain
+identForIdN i n' = cachedIdentForId i (Just n') IdPlain
 
 -- | Retrieve all the idents for the given Id.
 identsForId :: Id -> G [Ident]
@@ -202,7 +202,7 @@ varForId i = toJExpr <$> identForId i
 
 -- | Retrieve default variable name for the given Id with sub index
 varForIdN :: Id -> Int -> G JStgExpr
-varForIdN i n = toJExpr <$> identForIdN i n
+varForIdN i n' = toJExpr <$> identForIdN i n'
 
 -- | Retrieve all the JS vars for the given Id
 varsForId :: Id -> G [JStgExpr]
@@ -234,4 +234,4 @@ declVarsForId :: Id -> G JStgStat
 declVarsForId  i = case typeSize (idType i) of
   0 -> return mempty
   1 -> decl <$> identForId i
-  s -> mconcat <$> mapM (\n -> decl <$> identForIdN i n) [1..s]
+  s -> mconcat <$> mapM (\n' -> decl <$> identForIdN i n') [1..s]

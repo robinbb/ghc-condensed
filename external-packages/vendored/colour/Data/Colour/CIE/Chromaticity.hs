@@ -71,8 +71,8 @@ instance (Fractional a, Show a) => Show (Chromaticity a) where
 
 instance (Fractional a, Read a) => Read (Chromaticity a) where
   readsPrec d r = readParen (d > app_prec)
-                  (\r -> [(mkChromaticity x y,t)
-                         |("mkChromaticity",s) <- lex r
+                  (\r' -> [(mkChromaticity x y,t)
+                         |("mkChromaticity",s) <- lex r'
                          ,(x,s0) <- readsPrec (app_prec+1) s
                          ,(y,t) <- readsPrec (app_prec+1) s0]) r
 

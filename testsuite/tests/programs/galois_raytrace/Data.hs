@@ -61,8 +61,8 @@ data GMLToken
 
 instance Show GMLToken where
    showsPrec _ (TOp op)     = shows op
-   showsPrec _ (TId id)     = showString id
-   showsPrec _ (TBind id)   = showString ('/' : id)
+   showsPrec _ (TId id')     = showString id'
+   showsPrec _ (TBind id'')   = showString ('/' : id'')
    showsPrec _ (TBool bool) = shows bool
    showsPrec _ (TInt i)     = shows i
    showsPrec _ (TReal d)    = shows d

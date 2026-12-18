@@ -32,6 +32,6 @@ prog rawinp =
   initialise ++ modeller (buildBSPT []) operations
  where  
   initialise = initialiseMouse ++ initialiseScreen
-  (lined, head) = case lines rawinp of { lined@(head:_) -> (lined, head); _ -> error "lined: unexpected value" }
+  (lined, head) = case lines rawinp of { lined'@(head':_) -> (lined', head'); _ -> error "lined: unexpected value" }
   operations =
     if (head=="batch") then operationsBatch else interpret lined

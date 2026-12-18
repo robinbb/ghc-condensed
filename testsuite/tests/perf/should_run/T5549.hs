@@ -20,11 +20,11 @@ lcs3 a b = fst $ aux (a, length a) (b, length b)
   where
     aux (_,0) _ = ([],0)
     aux _ (_,0) = ([],0)
-    aux (a@(ha:as),la) (b@(hb:bs), lb)
+    aux (a'@(ha:as),la) (b'@(hb:bs), lb)
       | ha == hb  = let (s,n) = aux (as,la-1) (bs,lb-1) in (ha : s, n+1)
       | otherwise =
-        let (sa,na) = aux (as,la-1) (b,lb)
-            (sb,nb) = aux (a,la) (bs,lb-1) in
+        let (sa,na) = aux (as,la-1) (b',lb)
+            (sb,nb) = aux (a',la) (bs,lb-1) in
         if na > nb then (sa,na) else (sb,nb)
     aux _ _ = error "aux: unexpected arguments"
 

@@ -79,18 +79,18 @@ decode sendInner _ streamingBody = do
     (blazeRecv, blazeFinish) <- newBuilderRecv defaultStrategy
     inflate <- Z.initInflate $ Z.WindowBits 31
     let send builder = blazeRecv builder >>= goBuilderPopper
-        goBuilderPopper popper = fix $ \loop -> do
+        goBuilderPopper popper = fix $ \loop' -> do
             bs <- popper
             unless (S.null bs) $ do
                 Z.feedInflate inflate bs >>= goZlibPopper
-                loop
-        goZlibPopper popper = fix $ \loop -> do
+                loop'
+        goZlibPopper popper = fix $ \loop'' -> do
             res <- popper
             case res of
                 Z.PRDone -> return ()
                 Z.PRNext bs -> do
                     sendInner $ byteString bs
-                    loop
+                    loop''
                 Z.PRError e -> throwIO e
     streamingBody send (send Builder.flush)
     mbs <- blazeFinish
@@ -126,12 +126,12 @@ addInsideHead sendInner _ streamingBody = do
     inner blazeRecv ref builder = do
         state0 <- readIORef ref
         popper <- blazeRecv builder
-        let loop state = do
+        let loop' state = do
                 bs <- popper
                 if S.null bs
                     then writeIORef ref state
-                    else push state bs >>= loop
-        loop state0
+                    else push state bs >>= loop'
+        loop' state0
 
     push Nothing x = sendInner (byteString x) >> return Nothing
     push (Just (held, atFront)) x

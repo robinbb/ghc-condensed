@@ -18,9 +18,9 @@ tardisManual :: [Int] -> [Int]
 tardisManual xs =
   let
     go []     !_ _ = ([], 0)
-    go (_:xs) !acc l =
-      let (xs', _) = go xs acc l
-      in (l:xs', 0)
+    go (_:xs'') !acc l' =
+      let (xs', _) = go xs'' acc l'
+      in (l':xs', 0)
     (r, l) = go xs True l
   in r
 {-# INLINE tardisManual #-}

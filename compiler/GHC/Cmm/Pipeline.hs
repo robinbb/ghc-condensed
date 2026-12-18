@@ -55,10 +55,10 @@ cmmPipeline logger cmm_config srtInfo prog dus0 = do
   withTimingSilent logger (text "Cmm pipeline") forceRes $ do
      (dus1, prog')  <- {-# SCC "tops" #-} mapAccumLM (cpsTop logger platform cmm_config) dus0 prog
      let (procs, data_) = partitionWith id prog'
-     (srtInfo, dus, cmms) <- {-# SCC "doSRTs" #-} doSRTs cmm_config srtInfo dus1 procs data_
+     (srtInfo', dus, cmms) <- {-# SCC "doSRTs" #-} doSRTs cmm_config srtInfo dus1 procs data_
      dumpWith logger Opt_D_dump_cmm_cps "Post CPS Cmm" FormatCMM (pdoc platform cmms)
 
-     return ((srtInfo, cmms), dus)
+     return ((srtInfo', cmms), dus)
 
 -- | The Cmm pipeline for a single 'CmmDecl'. Returns:
 --
@@ -87,7 +87,7 @@ cpsTop logger platform cfg dus proc =
                                          , do_layout = do_layout }} = h
 
       ----------- Eliminate common blocks -------------------------------------
-      g <- {-# SCC "elimCommonBlocks" #-}
+      g' <- {-# SCC "elimCommonBlocks" #-}
            condPass (cmmOptElimCommonBlks cfg) elimCommonBlocks l g
                          Opt_D_dump_cmm_cbe "Post common block elimination"
 
@@ -95,14 +95,14 @@ cpsTop logger platform cfg dus proc =
       -- elimCommonBlocks
 
       ----------- Implement switches ------------------------------------------
-      (g, dus) <- if cmmDoCmmSwitchPlans cfg
+      (g'', dus'') <- if cmmDoCmmSwitchPlans cfg
              then {-# SCC "createSwitchPlans" #-}
-                  pure $ runUniqueDSM dus $ cmmImplementSwitchPlans platform g
-             else pure (g, dus)
-      dump Opt_D_dump_cmm_switch "Post switch plan" l g
+                  pure $ runUniqueDSM dus $ cmmImplementSwitchPlans platform g'
+             else pure (g', dus)
+      dump Opt_D_dump_cmm_switch "Post switch plan" l g''
 
       ----------- ThreadSanitizer instrumentation -----------------------------
-      g <- {-# SCC "annotateTSAN" #-}
+      g1 <- {-# SCC "annotateTSAN" #-}
           if cmmOptThreadSanitizer cfg
           then do
              -- TODO(#25273): Use the deterministic UniqDSM (ie `runUniqueDSM`) instead
@@ -110,73 +110,73 @@ cpsTop logger platform cfg dus proc =
              -- when doing thread sanitization.
             us <- mkSplitUniqSupply TsanTag
             return $ initUs_ us $
-              annotateTSAN platform g
-          else return g
-      dump Opt_D_dump_cmm_thread_sanitizer "ThreadSanitizer instrumentation" l g
+              annotateTSAN platform g''
+          else return g''
+      dump Opt_D_dump_cmm_thread_sanitizer "ThreadSanitizer instrumentation" l g1
 
       ----------- Proc points -------------------------------------------------
       let
         call_pps :: ProcPointSet -- LabelMap
-        call_pps = {-# SCC "callProcPoints" #-} callProcPoints g
-      (proc_points, dus) <-
+        call_pps = {-# SCC "callProcPoints" #-} callProcPoints g1
+      (proc_points, dus1) <-
          if splitting_proc_points
             then do
-              let (pp, dus') = {-# SCC "minimalProcPointSet" #-} runUniqueDSM dus $
-                    minimalProcPointSet platform call_pps g
+              let (pp, dus') = {-# SCC "minimalProcPointSet" #-} runUniqueDSM dus'' $
+                    minimalProcPointSet platform call_pps g1
               dumpWith logger Opt_D_dump_cmm_proc "Proc points"
-                    FormatCMM (pdoc platform l $$ ppr pp $$ pdoc platform g)
+                    FormatCMM (pdoc platform l $$ ppr pp $$ pdoc platform g1)
               return (pp, dus')
             else
-              return (call_pps, dus)
+              return (call_pps, dus'')
 
       ----------- Layout the stack and manifest Sp ----------------------------
-      ((g, stackmaps), dus) <- pure $
+      ((g2, stackmaps), dus2) <- pure $
          {-# SCC "layoutStack" #-}
          if do_layout
-            then runUniqueDSM dus $ cmmLayoutStack cfg proc_points entry_off g
-            else ((g, mapEmpty), dus)
-      dump Opt_D_dump_cmm_sp "Layout Stack" l g
+            then runUniqueDSM dus1 $ cmmLayoutStack cfg proc_points entry_off g1
+            else ((g1, mapEmpty), dus1)
+      dump Opt_D_dump_cmm_sp "Layout Stack" l g2
 
       ----------- Sink and inline assignments  --------------------------------
-      g <- {-# SCC "sink" #-} -- See Note [Sinking after stack layout]
-           condPass (cmmOptSink cfg) (cmmSink platform) l g
+      g3 <- {-# SCC "sink" #-} -- See Note [Sinking after stack layout]
+           condPass (cmmOptSink cfg) (cmmSink platform) l g2
                     Opt_D_dump_cmm_sink "Sink assignments"
 
       ------------- CAF analysis ----------------------------------------------
-      let cafEnv = {-# SCC "cafAnal" #-} cafAnal platform call_pps l g
+      let cafEnv = {-# SCC "cafAnal" #-} cafAnal platform call_pps l g3
       dumpWith logger Opt_D_dump_cmm_caf "CAFEnv" FormatText (pdoc platform cafEnv)
 
-      (g, dus) <- if splitting_proc_points
+      (g4, dus3) <- if splitting_proc_points
            then do
              ------------- Split into separate procedures -----------------------
              let pp_map = {-# SCC "procPointAnalysis" #-}
-                          procPointAnalysis proc_points g
+                          procPointAnalysis proc_points g3
              dumpWith logger Opt_D_dump_cmm_procmap "procpoint map"
                 FormatCMM (ppr pp_map)
-             (g, dus) <- {-# SCC "splitAtProcPoints" #-} pure $ runUniqueDSM dus $
+             (g5, dus4) <- {-# SCC "splitAtProcPoints" #-} pure $ runUniqueDSM dus2 $
                   splitAtProcPoints platform l call_pps proc_points pp_map
-                                    (CmmProc h l v g)
-             dumps Opt_D_dump_cmm_split "Post splitting" g
-             return (g, dus)
+                                    (CmmProc h l v g3)
+             dumps Opt_D_dump_cmm_split "Post splitting" g5
+             return (g5, dus4)
            else
              -- attach info tables to return points
-             return ([attachContInfoTables call_pps (CmmProc h l v g)], dus)
+             return ([attachContInfoTables call_pps (CmmProc h l v g3)], dus2)
 
       ------------- Populate info tables with stack info -----------------
-      g <- {-# SCC "setInfoTableStackMap" #-}
-           return $ map (setInfoTableStackMap platform stackmaps) g
-      dumps Opt_D_dump_cmm_info "after setInfoTableStackMap" g
+      g6 <- {-# SCC "setInfoTableStackMap" #-}
+           return $ map (setInfoTableStackMap platform stackmaps) g4
+      dumps Opt_D_dump_cmm_info "after setInfoTableStackMap" g6
 
       ----------- Control-flow optimisations -----------------------------
-      g <- {-# SCC "cmmCfgOpts(2)" #-}
+      g7 <- {-# SCC "cmmCfgOpts(2)" #-}
            return $ if cmmOptControlFlow cfg
-                    then map (cmmCfgOptsProc splitting_proc_points) g
-                    else g
-      g <- return $ map (removeUnreachableBlocksProc platform) g
+                    then map (cmmCfgOptsProc splitting_proc_points) g6
+                    else g6
+      g8 <- return $ map (removeUnreachableBlocksProc platform) g7
            -- See Note [unreachable blocks]
-      dumps Opt_D_dump_cmm_cfg "Post control-flow optimisations (2)" g
+      dumps Opt_D_dump_cmm_cfg "Post control-flow optimisations (2)" g8
 
-      return (dus, Left (cafEnv, g))
+      return (dus3, Left (cafEnv, g8))
 
   where dump = dumpGraph logger platform (cmmDoLinting cfg)
 
@@ -186,9 +186,9 @@ cpsTop logger platform cfg dus proc =
         condPass do_opt pass lbl g dumpflag dumpname =
             if do_opt
                then do
-                    g <- return $ pass g
-                    dump dumpflag dumpname lbl g
-                    return g
+                    g9 <- return $ pass g
+                    dump dumpflag dumpname lbl g9
+                    return g9
                else return g
 
         -- we don't need to split proc points for the NCG, unless
@@ -366,7 +366,7 @@ dumpGraph logger platform do_linting flag name lbl g = do
   when do_linting $ do_lint g
   dumpWith logger flag name FormatCMM (pdoc platform lbl $$ pdoc platform g)
  where
-  do_lint g = case cmmLintGraph platform g of
+  do_lint g' = case cmmLintGraph platform g' of
                  Just err -> do { fatalErrorMsg logger err
                                 ; ghcExit logger 1
                                 }

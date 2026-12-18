@@ -64,7 +64,7 @@ dsListComp lquals res_ty = do
     dflags <- getDynFlags
     let quals = map unLoc lquals
         elt_ty = case tcTyConAppArgs res_ty of
-                   [elt_ty] -> elt_ty
+                   [elt_ty'] -> elt_ty'
                    _ -> pprPanic "dsListComp" (ppr res_ty $$ ppr lquals)
 
     if not (gopt Opt_EnableRewriteRules dflags) || gopt Opt_IgnoreInterfacePragmas dflags
@@ -502,8 +502,8 @@ dsMcStmt (BindStmt xbs pat rhs) stmts
 --
 --   [ .. | exp, stmts ]
 --
-dsMcStmt (BodyStmt _ exp then_exp guard_exp) stmts
-  = do { exp'       <- dsLExpr exp
+dsMcStmt (BodyStmt _ exp'' then_exp guard_exp) stmts
+  = do { exp'       <- dsLExpr exp''
        ; rest       <- dsMcStmts stmts
        ; guard_exp' <- dsSyntaxExpr guard_exp [exp']
        ; dsSyntaxExpr then_exp [guard_exp', rest] }
@@ -587,8 +587,8 @@ dsMcStmt (ParStmt bind_ty blocks mzip_op bind_op) stmts_rest
   where
     ds_inner :: ParStmtBlock GhcTc GhcTc -> DsM (CoreExpr, Type)
     ds_inner (ParStmtBlock _ stmts bndrs return_op)
-       = do { exp <- dsInnerMonadComp stmts bndrs return_op
-            ; return (exp, mkBigCoreVarTupTy bndrs) }
+       = do { exp' <- dsInnerMonadComp stmts bndrs return_op
+            ; return (exp', mkBigCoreVarTupTy bndrs) }
 
 matchTuple :: [Id] -> CoreExpr -> DsM CoreExpr
 -- (matchTuple [a,b,c] body)
@@ -610,12 +610,12 @@ dsMcBindStmt :: LPat GhcTc
              -> DsM CoreExpr
 dsMcBindStmt pat rhs' bind_op fail_op res1_ty stmts
   = do  { var   <- selectSimpleMatchVarL ManyTy pat
-        ; match <- matchSinglePatVar var Nothing (StmtCtxt (HsDoStmt DoExpr)) pat
+        ; match' <- matchSinglePatVar var Nothing (StmtCtxt (HsDoStmt DoExpr)) pat
                       res1_ty (MR_Infallible $ dsMcStmts stmts)
             -- NB: dsMcStmts needs to happen inside matchSinglePatVar, and not
             -- before it, so that long-distance information is properly threaded.
             -- See Note [Long-distance information in do notation] in GHC.HsToCore.Expr.
-        ; match_code <- dsHandleMonadicFailure MonadComp pat res1_ty match fail_op
+        ; match_code <- dsHandleMonadicFailure MonadComp pat res1_ty match' fail_op
         ; dsSyntaxExpr bind_op [rhs', Lam var match_code] }
 
 -- Desugar nested monad comprehensions, for example in `then..` constructs

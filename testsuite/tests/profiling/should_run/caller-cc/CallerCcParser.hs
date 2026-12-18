@@ -31,8 +31,8 @@ runTest filter exp = putStrLn $
     Right res ->
       case exp of
         Nothing -> "Unexpected parse: " ++ filter ++ " " ++ show res
-        Just exp | exp == res -> "Expected parse: " ++ filter ++ " " ++ show res
-                 | otherwise  -> "Unexpected parse: " ++ filter ++ show res ++ show exp
+        Just exp' | exp' == res -> "Expected parse: " ++ filter ++ " " ++ show res
+                 | otherwise  -> "Unexpected parse: " ++ filter ++ show res ++ show exp'
 
 mkPattern :: String -> NamePattern
 mkPattern s = foldr PChar PEnd s

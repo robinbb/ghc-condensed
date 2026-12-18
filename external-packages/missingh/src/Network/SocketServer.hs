@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 {- arch-tag: Generic Server Support
 Copyright (c) 2004-2011 John Goerzen <jgoerzen@complete.org>
@@ -185,12 +184,12 @@ loggingHandler :: String                -- ^ Name of logger to use
                -> System.Log.Logger.Priority -- ^ Priority of logged messages
                -> HandlerT              -- ^ Handler to call after logging
                -> HandlerT              -- ^ Resulting handler
-loggingHandler hname prio nexth socket r_sockaddr l_sockaddr =
+loggingHandler hname prio nexth socket' r_sockaddr l_sockaddr =
     do sockStr <- showSockAddr r_sockaddr
        System.Log.Logger.logM hname prio
                    ("Received connection from " ++ sockStr)
        System.Log.Logger.traplogging hname
-               System.Log.Logger.WARNING "" (nexth socket r_sockaddr
+               System.Log.Logger.WARNING "" (nexth socket' r_sockaddr
                                                    l_sockaddr)
        System.Log.Logger.logM hname prio
                    ("Connection " ++ sockStr ++ " disconnected")
@@ -200,8 +199,8 @@ loggingHandler hname prio nexth socket r_sockaddr l_sockaddr =
 -- make the server multi-tasking.
 threadedHandler :: HandlerT             -- ^ Handler to call in the new thread
                 -> HandlerT             -- ^ Resulting handler
-threadedHandler nexth socket r_sockaddr l_sockaddr = void $
-    forkIO (nexth socket r_sockaddr l_sockaddr)
+threadedHandler nexth socket' r_sockaddr l_sockaddr = void $
+    forkIO (nexth socket' r_sockaddr l_sockaddr)
 
 {- | Give your handler function a Handle instead of a Socket.
 
@@ -214,8 +213,8 @@ handler.
 -}
 handleHandler :: (Handle -> SockAddr -> SockAddr -> IO ())      -- ^ Handler to call
               -> HandlerT
-handleHandler func socket r_sockaddr l_sockaddr =
-    do h <- socketToHandle socket ReadWriteMode
+handleHandler func socket' r_sockaddr l_sockaddr =
+    do h <- socketToHandle socket' ReadWriteMode
        hSetBuffering h LineBuffering
        func h r_sockaddr l_sockaddr
        hClose h

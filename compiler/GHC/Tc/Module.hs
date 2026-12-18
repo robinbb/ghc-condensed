@@ -240,8 +240,8 @@ tcRnModule hsc_env mod_sum
               TcRnModMissingRealSrcSpan this_mod
 
     this_mod
-      | Just (L _ mod) <- hsmodName this_module
-      = mkHomeModule home_unit (hsModuleName mod)
+      | Just (L _ mod') <- hsmodName this_module
+      = mkHomeModule home_unit (hsModuleName mod')
 
       | otherwise   -- 'module M where' is omitted
       = mkHomeModule home_unit mAIN_NAME
@@ -297,7 +297,7 @@ tcRnModuleTcRnM hsc_env mod_sum
                   ++ withReason "is an extra sig import" (map mkImport raw_sig_imports)
                   ++ withReason "is an implicit req import" (map mkImport raw_req_imports) }
         ; -- OK now finally rename the imports
-          (defaultImportsByClass, tcg_env) <-
+          (defaultImportsByClass, tcg_env') <-
             {-# SCC "tcRnImports" #-} tcRnImports hsc_env all_imports
 
         -- Put a version of the header without identifier info into the tcg_env
@@ -306,50 +306,50 @@ tcRnModuleTcRnM hsc_env mod_sum
         -- 'getDoc'.
         -- We will rename it properly after renaming everything else so that
         -- haddock can link the identifiers
-        ; let noHdrIds (L loc (WithHsDocIdentifiers str _)) =
-                L loc (WithHsDocIdentifiers (rnHsDocString str) [])
-        ; tcg_env <- return (tcg_env
+        ; let noHdrIds (L loc' (WithHsDocIdentifiers str _)) =
+                L loc' (WithHsDocIdentifiers (rnHsDocString str) [])
+        ; tcg_env'' <- return (tcg_env'
                               { tcg_hdr_info = (noHdrIds <$> maybe_doc_hdr, maybe_mod) })
         ; -- If the whole module is warned about or deprecated
           -- (via mod_deprec) record that in tcg_warns. If we do thereby add
           -- a WarnAll, it will override any subsequent deprecations added to tcg_warns
         ; tcg_env1 <- case mod_deprec of
                              Just (L _ txt) -> do { txt' <- rnWarningTxt txt
-                                                  ; pure $ tcg_env {tcg_warns = WarnAll txt'}
+                                                  ; pure $ tcg_env'' {tcg_warns = WarnAll txt'}
                                                   }
-                             Nothing            -> pure tcg_env
+                             Nothing            -> pure tcg_env''
         ; setGblEnv tcg_env1
           $ do { -- Rename and type check the declarations
                  traceRn "rn1a" empty
-               ; tcg_env <-
+               ; tcg_env2 <-
                    case hsc_src of
                     -- See Note [Don't typecheck GHC.Internal.Prim]
                     _ | tcg_mod tcg_env1 == gHC_PRIM -> pure tcg_env1
 
                     HsBootOrSig boot_or_sig ->
-                      do { tcg_env <- tcRnHsBootDecls boot_or_sig local_decls
+                      do { tcg_env3 <- tcRnHsBootDecls boot_or_sig local_decls
                          ; traceRn "rn4a: before exports" empty
-                         ; tcg_env <- setGblEnv tcg_env $
+                         ; tcg_env4 <- setGblEnv tcg_env3 $
                                       rnExports explicit_mod_hdr export_ies
                          ; traceRn "rn4b: after exports" empty
-                         ; return tcg_env
+                         ; return tcg_env4
                          }
                     HsSrcFile ->
                       {-# SCC "tcRnSrcDecls" #-}
                         tcRnSrcDecls explicit_mod_hdr export_ies local_decls
 
                ; whenM (goptM Opt_DoCoreLinting) $
-                 lintGblEnv (hsc_logger hsc_env) (hsc_dflags hsc_env) tcg_env
+                 lintGblEnv (hsc_logger hsc_env) (hsc_dflags hsc_env) tcg_env2
 
                -- Sync the knot-tied type environment before checking
                -- the M.hi-boot interface, if any
-               ; syncTypeEnvKnotVars tcg_env
+               ; syncTypeEnvKnotVars tcg_env2
 
-               ; setGblEnv tcg_env
+               ; setGblEnv tcg_env2
                  $ do { -- Compare hi-boot iface (if any) with the real thing
                         -- Must be done after processing the exports
-                        tcg_env <- checkHiBootIface tcg_env boot_info
-                      ; checkWiredInOnlyModule tcg_env
+                        tcg_env5 <- checkHiBootIface tcg_env2 boot_info
+                      ; checkWiredInOnlyModule tcg_env5
                       ; -- The new type env is already available to stuff
                         -- slurped from interface files, via syncTypeEnvKnotVars,
                         -- itself called by tcRnSrcDecls. It's important that this
@@ -361,22 +361,22 @@ tcRnModuleTcRnM hsc_env mod_sum
                         -- Do this /after/ type inference, so that when reporting
                         -- a function with no type signature we can give the
                         -- inferred type
-                      ; reportUnusedNames tcg_env hsc_src
-                      ; reportClashingDefaultImports defaultImportsByClass (tcg_default tcg_env)
+                      ; reportUnusedNames tcg_env5 hsc_src
+                      ; reportClashingDefaultImports defaultImportsByClass (tcg_default tcg_env5)
 
                       -- Rename the module header properly after we have renamed everything else
-                      ; maybe_doc_hdr <- traverse rnLHsDoc maybe_doc_hdr;
-                      ; tcg_env <- return (tcg_env
-                                            { tcg_hdr_info = (maybe_doc_hdr, maybe_mod) })
+                      ; maybe_doc_hdr' <- traverse rnLHsDoc maybe_doc_hdr;
+                      ; tcg_env6 <- return (tcg_env5
+                                            { tcg_hdr_info = (maybe_doc_hdr', maybe_mod) })
 
                       ; -- add extra source files to tcg_dependent_files
                         addDependentFiles src_files
                         -- Ensure plugins run with the same tcg_env that we pass in
-                      ; setGblEnv tcg_env
-                        $ do { tcg_env <- runTypecheckerPlugin mod_sum tcg_env
+                      ; setGblEnv tcg_env6
+                        $ do { tcg_env7 <- runTypecheckerPlugin mod_sum tcg_env6
                              ; -- Dump output and return
-                               tcDump tcg_env
-                             ; return tcg_env
+                               tcDump tcg_env7
+                             ; return tcg_env7
                              }
                       }
                }
@@ -431,9 +431,9 @@ any particular class.
 -- | Warn about any imported default declaration that is not subsumed by either
 -- a local or an imported default declaration.
 reportClashingDefaultImports :: [NonEmpty ClassDefaults] -> DefaultEnv -> TcM ()
-reportClashingDefaultImports importsByClass local = mapM_ check importsByClass
+reportClashingDefaultImports importsByClass local = mapM_ check' importsByClass
   where
-    check cds@(ClassDefaults{cd_class = cls} :| _) = do
+    check' cds@(ClassDefaults{cd_class = cls} :| _) = do
       let cdLocal  = lookupDefaultEnv local (className cls)
       case cdLocal of
         Just ClassDefaults{cd_types = localTypes}
@@ -549,8 +549,8 @@ tcRnImports hsc_env import_decls
             $ checkFamInstConsistency dir_imp_mods
         ; traceRn "rn1: } checking family instance consistency" empty
 
-        ; gbl_env <- getGblEnv
-        ; return (tc_defaults, gbl_env) } }
+        ; gbl_env' <- getGblEnv
+        ; return (tc_defaults, gbl_env') } }
 
 {-
 ************************************************************************
@@ -579,14 +579,14 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
       --    and affects how names are rendered in error messages
       --  * the local env exposes the local Ids to simplifyTop,
       --    so that we get better error messages
-      ; tcg_env <- {-# SCC "simplifyTop" #-}
+      ; tcg_env'' <- {-# SCC "simplifyTop" #-}
                    restoreEnvs (tcg_env, tcl_env) $
                    do { lie_main <- checkMainType tcg_env
                       ; ev_binds <- simplifyTop (lie `andWC` lie_main)
                       ; return (tcg_env `addEvBinds` ev_binds) }
 
         -- Emit Typeable bindings
-      ; tcg_env <- restoreEnvs (tcg_env, tcl_env) $
+      ; tcg_env1 <- restoreEnvs (tcg_env'', tcl_env) $
                    mkTypeableBinds
 
       ; traceTc "Tc9" empty
@@ -598,7 +598,7 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
         -- Even simplifyTop may do some unification.
         -- This pass also warns about missing type signatures
       ; (id_env, ev_binds', binds', fords', imp_specs', rules', pat_syns')
-            <- zonkTcGblEnv tcg_env
+            <- zonkTcGblEnv tcg_env1
       ; traceTc "Tc10" empty
 
       --------- Run finalizers --------------
@@ -611,15 +611,15 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
             --     TcGblEnv.  They are now in ev_binds', binds', etc.
             --   * Add the zonked Ids from the value bindings to tcg_type_env
             --     Up to now these Ids are only in tcl_env's type-envt
-            init_tcg_env = tcg_env { tcg_binds     = []
+            init_tcg_env = tcg_env1 { tcg_binds     = []
                                    , tcg_ev_binds  = emptyBag
                                    , tcg_imp_specs = []
                                    , tcg_rules     = []
                                    , tcg_fords     = []
                                    , tcg_patsyns   = []
-                                   , tcg_type_env  = tcg_type_env tcg_env
+                                   , tcg_type_env  = tcg_type_env tcg_env1
                                                      `plusTypeEnv` id_env }
-      ; (tcg_env, tcl_env) <- setGblEnv init_tcg_env
+      ; (tcg_env2, tcl_env') <- setGblEnv init_tcg_env
                               run_th_modfinalizers
       ; finishTH
       ; traceTc "Tc11" empty
@@ -627,18 +627,18 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
       --------- Deal with the exports ----------
       -- Can't be done earlier, because the export list must "see"
       -- the declarations created by the finalizers
-      ; tcg_env <- restoreEnvs (tcg_env, tcl_env) $
+      ; tcg_env3 <- restoreEnvs (tcg_env2, tcl_env') $
                    rnExports explicit_mod_hdr export_ies
 
       --------- Emit the ':Main.main = runMainIO main' declaration ----------
       -- Do this /after/ rnExports, so that it can consult
       -- the tcg_exports created by rnExports
-      ; tcg_env
-           <- restoreEnvs (tcg_env, tcl_env) $
-              do { (tcg_env, lie) <- captureTopConstraints $
+      ; tcg_env4
+           <- restoreEnvs (tcg_env3, tcl_env') $
+              do { (tcg_env5, lie') <- captureTopConstraints $
                                      checkMain explicit_mod_hdr export_ies
-                 ; ev_binds <- simplifyTop lie
-                 ; return (tcg_env `addEvBinds` ev_binds) }
+                 ; ev_binds <- simplifyTop lie'
+                 ; return (tcg_env5 `addEvBinds` ev_binds) }
 
       ; failIfErrsM    -- Stop now if if there have been errors
                        -- Continuing is a waste of time; and we may get debug
@@ -649,15 +649,15 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
       -- and main. This won't give rise to any more finalisers as you
       -- can't nest finalisers inside finalisers.
       ; (id_env_mf, ev_binds_mf, binds_mf, fords_mf, imp_specs_mf, rules_mf, patsyns_mf)
-            <- zonkTcGblEnv tcg_env
+            <- zonkTcGblEnv tcg_env4
 
-      ; let { !final_type_env = tcg_type_env tcg_env
+      ; let { !final_type_env = tcg_type_env tcg_env4
                                 `plusTypeEnv` id_env_mf
               -- Add the zonked Ids from the value bindings (they were in tcl_env)
               -- Force !final_type_env, lest we retain an old reference
               -- to the previous tcg_env
 
-            ; tcg_env' = tcg_env
+            ; tcg_env' = tcg_env4
                           { tcg_type_env  = final_type_env
                           , tcg_binds     = binds'     ++ binds_mf
                           , tcg_ev_binds  = ev_binds' `unionBags` ev_binds_mf
@@ -734,7 +734,7 @@ tc_rn_src_decls ds
       ; th_ds <- readTcRef th_topdecls_var
       ; writeTcRef th_topdecls_var []
 
-      ; (tcg_env, rn_decls) <-
+      ; (tcg_env', rn_decls') <-
             if null th_ds
             then return (tcg_env, rn_decls)
             else do { (th_group, th_group_tail) <- findSplice th_ds
@@ -746,7 +746,7 @@ tc_rn_src_decls ds
                               AddTopDeclsUnexpectedDeclarationSplice
                         }
                       -- Rename TH-generated top-level declarations
-                    ; (tcg_env, th_rn_decls) <- setGblEnv tcg_env
+                    ; (tcg_env'', th_rn_decls) <- setGblEnv tcg_env
                        $ rnTopSrcDecls th_group
 
                       -- Dump generated top-level declarations
@@ -756,22 +756,22 @@ tc_rn_src_decls ds
                                      , spliceIsDecl    = True
                                      , spliceSource    = Nothing
                                      , spliceGenerated = ppr th_rn_decls }
-                    ; return (tcg_env, appendGroups rn_decls th_rn_decls)
+                    ; return (tcg_env'', appendGroups rn_decls th_rn_decls)
                     }
 
       -- Type check all declarations
       -- NB: set the env **before** captureTopConstraints so that error messages
       -- get reported w.r.t. the right GlobalRdrEnv. It is for this reason that
       -- the captureTopConstraints must go here, not in tcRnSrcDecls.
-      ; traceRn "about to typechecke decls" (ppr rn_decls)
-      ; ((tcg_env, tcl_env), lie1) <- setGblEnv tcg_env $
+      ; traceRn "about to typechecke decls" (ppr rn_decls')
+      ; ((tcg_env1, tcl_env), lie1) <- setGblEnv tcg_env' $
                                       captureTopConstraints $
-                                      tcTopSrcDecls rn_decls
+                                      tcTopSrcDecls rn_decls'
 
         -- If there is no splice, we're nearly done
-      ; restoreEnvs (tcg_env, tcl_env) $
+      ; restoreEnvs (tcg_env1, tcl_env) $
         case group_tail of
-          { Nothing -> return (tcg_env, tcl_env, lie1)
+          { Nothing -> return (tcg_env1, tcl_env, lie1)
 
             -- If there's a splice, we must carry on
           ; Just (SpliceDecl _ (L _ splice) _, rest_ds) ->
@@ -784,7 +784,7 @@ tc_rn_src_decls ds
                ; (spliced_decls, splice_fvs) <- rnTopSpliceDecls splice
 
                  -- Glue them on the front of the remaining decls and loop
-               ; setGblEnv (tcg_env `addTcgDUs` usesOnly splice_fvs) $
+               ; setGblEnv (tcg_env1 `addTcgDUs` usesOnly splice_fvs) $
                  addTopEvBinds ev_binds1                             $
                  tc_rn_src_decls (spliced_decls ++ rest_ds)
                }
@@ -811,7 +811,7 @@ tcRnHsBootDecls boot_or_sig decls
                             , hs_defds  = def_decls
                             , hs_ruleds = rule_decls
                             , hs_annds  = _
-                            , hs_valds  = XValBindsLR (HsVBG val_binds val_sigs) })
+                            , hs_valds  = XValBindsLR (HsVBG val_binds' val_sigs') })
               <- rnTopSrcDecls first_group
 
         ; (gbl_env, lie) <- setGblEnv tcg_env $ captureTopConstraints $ do {
@@ -828,17 +828,17 @@ tcRnHsBootDecls boot_or_sig decls
 
                 -- Typecheck type/class/instance decls
         ; traceTc "Tc2 (boot)" empty
-        ; (tcg_env, inst_infos, _deriv_binds, _th_bndrs)
-             <- tcTyClsInstDecls tycl_decls deriv_decls def_decls val_binds
-        ; setGblEnv tcg_env     $ do {
+        ; (tcg_env', inst_infos, _deriv_binds, _th_bndrs)
+             <- tcTyClsInstDecls tycl_decls deriv_decls def_decls val_binds'
+        ; setGblEnv tcg_env'     $ do {
 
         -- Emit (signatures for) Typeable bindings
-        ; tcg_env <- mkTypeableBinds
-        ; setGblEnv tcg_env $ do {
+        ; tcg_env'' <- mkTypeableBinds
+        ; setGblEnv tcg_env'' $ do {
 
                 -- Typecheck value declarations
         ; traceTc "Tc5" empty
-        ; val_ids <- tcHsBootSigs val_binds val_sigs
+        ; val_ids <- tcHsBootSigs val_binds' val_sigs'
 
                 -- Wrap up
                 -- No simplification or zonking to do
@@ -894,8 +894,8 @@ checkHiBootIface tcg_env boot_info
         -- to (a) the type envt, and (b) the top-level bindings
         ; let boot_impedance_bds = map fst imp_prs
               !type_env'         = extendTypeEnvWithIds local_type_env boot_impedance_bds
-              impedance_binds    =  [ mkVarBind boot_id (nlHsVar id)
-                                    | (boot_id, id) <- imp_prs ]
+              impedance_binds    =  [ mkVarBind boot_id (nlHsVar id')
+                                    | (boot_id, id') <- imp_prs ]
               tcg_env_w_binds
                 = tcg_env { tcg_type_env = type_env'
                           , tcg_binds = binds ++ impedance_binds }
@@ -1009,10 +1009,10 @@ checkHiBootIface'
   = do  { traceTc "checkHiBootIface" $ vcat
              [ ppr boot_type_env, ppr boot_exports ]
 
-        ; mod <- tcg_mod <$> getGblEnv
+        ; mod' <- tcg_mod <$> getGblEnv
 
         -- See Note [Don't typecheck GHC.Internal.Prim]
-        ; if mod == gHC_PRIM then pure [] else do {
+        ; if mod' == gHC_PRIM then pure [] else do {
 
         ; gre_env <- getGlobalRdrEnv
 
@@ -1061,8 +1061,8 @@ checkHiBootIface'
               = Nothing
               -- We locally define the field: create an impedance-matching
               -- binding for the variable.
-              | Just (AnId id) <- lookupTypeEnv local_type_env (greName gre)
-              = Just (gre, Just id)
+              | Just (AnId id') <- lookupTypeEnv local_type_env (greName gre)
+              = Just (gre, Just id')
               -- We are re-exporting the field but not the variable: not a problem,
               -- as per [Wrinkle: exports] in Note [Record field impedance matching].
               | otherwise
@@ -1188,7 +1188,7 @@ checkBootDeclM :: HsBootOrSig
                -> TcM ()
 checkBootDeclM boot_or_sig boot_thing real_thing
   = for_ boot_errs $ \ boot_err ->
-      addErrAt span $
+      addErrAt span' $
         TcRnBootMismatch boot_or_sig $
         BootMismatch boot_thing real_thing boot_err
   where
@@ -1196,10 +1196,10 @@ checkBootDeclM boot_or_sig boot_thing real_thing
 
     -- Here we use the span of the boot thing or, if it doesn't have a sensible
     -- span, that of the real thing,
-    span
-      | let span = nameSrcSpan (getName boot_thing)
-      , isGoodSrcSpan span
-      = span
+    span'
+      | let span'' = nameSrcSpan (getName boot_thing)
+      , isGoodSrcSpan span''
+      = span''
       | otherwise
       = nameSrcSpan (getName real_thing)
 
@@ -1691,19 +1691,19 @@ rnTopSrcDecls group
         traceRn "rn12" empty ;
         (tcg_env, rn_decls) <- checkNoErrs $ rnSrcDecls group ;
         traceRn "rn13" empty ;
-        (tcg_env, rn_decls) <- runRenamerPlugin tcg_env rn_decls ;
+        (tcg_env'', rn_decls') <- runRenamerPlugin tcg_env rn_decls ;
         traceRn "rn13-plugin" empty ;
 
         -- save the renamed syntax, if we want it
         let { tcg_env'
-                | Just grp <- tcg_rn_decls tcg_env
-                  = tcg_env{ tcg_rn_decls = Just (appendGroups grp rn_decls) }
+                | Just grp <- tcg_rn_decls tcg_env''
+                  = tcg_env''{ tcg_rn_decls = Just (appendGroups grp rn_decls') }
                 | otherwise
-                   = tcg_env };
+                   = tcg_env'' };
 
                 -- Dump trace of renaming part
-        rnDump rn_decls ;
-        return (tcg_env', rn_decls)
+        rnDump rn_decls' ;
+        return (tcg_env', rn_decls')
    }
 
 tcTopSrcDecls :: HsGroup GhcRn -> TcM (TcGblEnv, TcLclEnv)
@@ -1714,7 +1714,7 @@ tcTopSrcDecls (HsGroup { hs_tyclds = tycl_decls,
                          hs_annds  = annotation_decls,
                          hs_ruleds = rule_decls,
                          hs_valds  = hs_val_binds@(XValBindsLR
-                                              (HsVBG val_binds val_sigs)) })
+                                              (HsVBG val_binds' val_sigs')) })
  = do {         -- Type-check the type and class decls, and all imported decls
                 -- The latter come in via tycl_decls
         traceTc "Tc2 (src)" empty ;
@@ -1724,7 +1724,7 @@ tcTopSrcDecls (HsGroup { hs_tyclds = tycl_decls,
         traceTc "Tc3" empty ;
         (tcg_env, inst_infos, th_bndrs,
          XValBindsLR (HsVBG deriv_binds deriv_sigs))
-            <- tcTyClsInstDecls tycl_decls deriv_decls default_decls val_binds ;
+            <- tcTyClsInstDecls tycl_decls deriv_decls default_decls val_binds' ;
 
         updLclCtxt (\tcl_env -> tcl_env { tcl_th_bndrs = th_bndrs `plusNameEnv` tcl_th_bndrs tcl_env }) $
         setGblEnv tcg_env       $ do {
@@ -1740,15 +1740,15 @@ tcTopSrcDecls (HsGroup { hs_tyclds = tycl_decls,
                 -- may be defined in terms of the former. (For instance,
                 -- the bindings produced in a Data instance.)
         traceTc "Tc5" empty ;
-        tc_envs <- tcTopBinds val_binds val_sigs;
+        tc_envs <- tcTopBinds val_binds' val_sigs';
         restoreEnvs tc_envs $ do {
 
                 -- Now GHC-generated derived bindings, generics, and selectors
                 -- Do not generate warnings from compiler-generated code;
                 -- hence the use of discardWarnings
-        tc_envs@(tcg_env, tcl_env)
+        tc_envs'@(tcg_env'', tcl_env)
             <- discardWarnings (tcTopBinds deriv_binds deriv_sigs) ;
-        restoreEnvs tc_envs $ do {  -- Environment doesn't change now
+        restoreEnvs tc_envs' $ do {  -- Environment doesn't change now
 
                 -- Second pass over class and instance declarations,
                 -- now using the kind-checked decls
@@ -1774,18 +1774,18 @@ tcTopSrcDecls (HsGroup { hs_tyclds = tycl_decls,
                                 emptyFNs fo_gres
 
             ; sig_names = mkNameSet (collectHsValBinders CollNoDictBinders hs_val_binds)
-                          `minusNameSet` getTypeSigNames val_sigs
+                          `minusNameSet` getTypeSigNames val_sigs'
 
                 -- Extend the GblEnv with the (as yet un-zonked)
                 -- bindings, rules, foreign decls
-            ; tcg_env' = tcg_env { tcg_binds   = tcg_binds tcg_env ++ all_binds
-                                 , tcg_sigs    = tcg_sigs tcg_env `unionNameSet` sig_names
-                                 , tcg_rules   = tcg_rules tcg_env
+            ; tcg_env' = tcg_env'' { tcg_binds   = tcg_binds tcg_env'' ++ all_binds
+                                 , tcg_sigs    = tcg_sigs tcg_env'' `unionNameSet` sig_names
+                                 , tcg_rules   = tcg_rules tcg_env''
                                                       ++ flattenRuleDecls rules
-                                 , tcg_anns    = tcg_anns tcg_env ++ annotations
-                                 , tcg_ann_env = extendAnnEnvList (tcg_ann_env tcg_env) annotations
-                                 , tcg_fords   = tcg_fords tcg_env ++ foe_decls ++ fi_decls
-                                 , tcg_dus     = tcg_dus tcg_env `plusDU` usesOnly fo_fvs } } ;
+                                 , tcg_anns    = tcg_anns tcg_env'' ++ annotations
+                                 , tcg_ann_env = extendAnnEnvList (tcg_ann_env tcg_env'') annotations
+                                 , tcg_fords   = tcg_fords tcg_env'' ++ foe_decls ++ fi_decls
+                                 , tcg_dus     = tcg_dus tcg_env'' `plusDU` usesOnly fo_fvs } } ;
                                  -- tcg_dus: see Note [Newtype constructor usage in foreign declarations]
 
         -- See Note [Newtype constructor usage in foreign declarations]
@@ -1829,11 +1829,11 @@ tcTyClsInstDecls tycl_decls deriv_decls default_decls binds
           -- Careful to quit now in case there were instance errors, so that
           -- the deriving errors don't pile up as well.
           ; failIfErrsM
-          ; (tcg_env', inst_info', val_binds)
+          ; (tcg_env', inst_info', val_binds')
               <- tcInstDeclsDeriv deriv_info deriv_decls
           ; setGblEnv tcg_env' $ do {
                 failIfErrsM
-              ; pure ( tcg_env', inst_info' ++ inst_info, th_bndrs, val_binds )
+              ; pure ( tcg_env', inst_info' ++ inst_info, th_bndrs, val_binds' )
       }}}}
 
 {- *********************************************************************
@@ -2158,8 +2158,8 @@ runTcInteractive tcm_plugin_handling hsc_env thing_inside
        ; !orphs <- fmap (force . concat) . forM (ic_imports icxt) $ \i ->
             case i of                   -- force above: see #15111
                 IIModule n -> getOrphansForModule n
-                IIDecl i   -> getOrphansForModuleName (hsModuleName (unLoc (ideclName i)))
-                                         (renameRawPkgQual (hsc_unit_env hsc_env) (hsModuleName $ unLoc $ ideclName i) (ideclPkgQual i))
+                IIDecl i'   -> getOrphansForModuleName (hsModuleName (unLoc (ideclName i')))
+                                         (renameRawPkgQual (hsc_unit_env hsc_env) (hsModuleName $ unLoc $ ideclName i') (ideclPkgQual i'))
 
 
        ; (home_insts, home_fam_insts) <- liftIO $ UnitEnv.hugAllInstances (hsc_unit_env hsc_env)
@@ -2196,9 +2196,9 @@ runTcInteractive tcm_plugin_handling hsc_env thing_inside
     -- in the *local* type environment
     -- See Note [Initialising the type environment for GHCi]
     is_closed thing
-      | AnId id <- thing
-      , not (isTypeClosedLetBndr id)
-      = Left (idName id, ATcId { tct_id = id
+      | AnId id' <- thing
+      , not (isTypeClosedLetBndr id')
+      = Left (idName id', ATcId { tct_id = id'
                                , tct_info = NotLetBound })
       | otherwise
       = Right thing
@@ -2498,8 +2498,8 @@ tcUserStmt rdr_stmt@(L loc _)
        ; ghciStep   <- getGhciStepIO
        ; printName  <- rnLookupKnownOccName printIdOcc
        ; thenIOName <- rnLookupKnownOccName thenIOIdOcc
-       ; let gi_stmt | (L loc (BindStmt x pat expr)) <- rn_stmt
-                     = L loc $ BindStmt x pat (nlHsApp ghciStep expr)
+       ; let gi_stmt | (L loc' (BindStmt x pat expr)) <- rn_stmt
+                     = L loc' $ BindStmt x pat (nlHsApp ghciStep expr)
                      | otherwise
                      = rn_stmt
 
@@ -2601,14 +2601,14 @@ tcGhciStmts stmts
                        noLocA $ ExplicitList any_lifted $
                        map mk_item ids
 
-            mk_item id = unsafe_coerce_id `nlHsTyApp` [ getRuntimeRep (idType id)
+            mk_item id' = unsafe_coerce_id `nlHsTyApp` [ getRuntimeRep (idType id')
                                                       , getRuntimeRep any_lifted
-                                                      , idType id, any_lifted]
-                                          `nlHsApp` nlHsVar id
-            stmts = tc_stmts ++ [noLocA (mkLastStmt ret_expr)]
+                                                      , idType id', any_lifted]
+                                          `nlHsApp` nlHsVar id'
+            stmts' = tc_stmts ++ [noLocA (mkLastStmt ret_expr)]
 
       ; return (ids, mkHsDictLet (EvBinds const_binds) $
-                     noLocA (HsDo io_ret_ty GhciStmtCtxt (noLocA stmts)))
+                     noLocA (HsDo io_ret_ty GhciStmtCtxt (noLocA stmts')))
     }
 
 -- | Generate a typed ghciStepIO expression (ghciStep :: Ty a -> IO a)
@@ -2826,20 +2826,20 @@ tcRnType hsc_env flexi normalise rdr_type
        -- Do kind generalisation; see Note [Kind-generalise in tcRnType]
        ; kvs <- kindGeneralizeAll unkSkol kind
 
-       ; ty  <- initZonkEnv flexi $ zonkTcTypeToTypeX ty
+       ; ty''  <- initZonkEnv flexi $ zonkTcTypeToTypeX ty
 
        -- Do validity checking on type
-       ; checkValidType (GhciCtxt True) ty
+       ; checkValidType (GhciCtxt True) ty''
 
        -- Optionally (:k vs :k!) normalise the type. Does two things:
        --   normaliseType: expand type-family applications
        --   expandTypeSynonyms: expand type synonyms (#18828)
        ; fam_envs <- tcGetFamInstEnvs
        ; let ty' | normalise = expandTypeSynonyms $ reductionReducedType $
-                               normaliseType fam_envs Nominal ty
-                 | otherwise = ty
+                               normaliseType fam_envs Nominal ty''
+                 | otherwise = ty''
 
-       ; traceTc "tcRnExpr" (debugPprType ty $$ debugPprType ty')
+       ; traceTc "tcRnExpr" (debugPprType ty'' $$ debugPprType ty')
        ; return (ty', mkInfForAllTys kvs (typeKind ty')) }
 
 
@@ -2939,11 +2939,11 @@ tcRnDeclsi hsc_env local_decls
     tcRnSrcDecls False Nothing local_decls
 
 externaliseAndTidyId :: Module -> Id -> TcM Id
-externaliseAndTidyId this_mod id
-  = do { name' <- externaliseName this_mod (idName id)
-       ; return $ globaliseId id
+externaliseAndTidyId this_mod id'
+  = do { name' <- externaliseName this_mod (idName id')
+       ; return $ globaliseId id'
                      `setIdName` name'
-                     `setIdType` tidyTopType (idType id) }
+                     `setIdType` tidyTopType (idType id') }
 
 
 {-
@@ -2959,9 +2959,9 @@ externaliseAndTidyId this_mod id
 -- true, then the result will be an error indicating the interface
 -- could not be found.
 getModuleInterface :: HscEnv -> Module -> IO (Messages TcRnMessage, Maybe ModIface)
-getModuleInterface hsc_env mod
+getModuleInterface hsc_env mod'
   = runTcInteractive NoTcMPlugins hsc_env $
-    loadModuleInterface (text "getModuleInterface") mod
+    loadModuleInterface (text "getModuleInterface") mod'
 
 tcRnLookupRdrName :: HscEnv -> LocatedN RdrName
                   -> IO (Messages TcRnMessage, Maybe [Name])
@@ -2992,7 +2992,7 @@ tcRnLookupName' name = do
    tcthing <- tcLookup name
    case tcthing of
      AGlobal thing    -> return thing
-     ATcId{tct_id=id} -> return (AnId id)
+     ATcId{tct_id=id'} -> return (AnId id')
      _ -> panic "tcRnLookupName'"
 
 tcRnGetInfo :: HscEnv
@@ -3140,14 +3140,14 @@ ppr_rules rules
 
 ppr_types :: Bool -> TypeEnv -> SDoc
 ppr_types debug type_env
-  = ppr_things "TYPE SIGNATURES" ppr_sig
+  = ppr_things "TYPE SIGNATURES" ppr_sig'
              (sortBy (comparing getOccName) ids)
   where
-    ids = [id | id <- typeEnvIds type_env, want_sig id]
-    want_sig id
+    ids = [id' | id' <- typeEnvIds type_env, want_sig id']
+    want_sig id''
       | debug     = True
-      | otherwise = hasTopUserName id
-                    && case idDetails id of
+      | otherwise = hasTopUserName id''
+                    && case idDetails id'' of
                          VanillaId              -> True
                          WorkerLikeId {}        -> True
                          RecSelId {}            -> True
@@ -3158,7 +3158,7 @@ ppr_types debug type_env
              -- etc are suppressed (unless -dppr-debug),
              -- because they appear elsewhere
 
-    ppr_sig id = hang (pprPrefixOcc id <+> dcolon) 2 (ppr (tidyTopType (idType id)))
+    ppr_sig' id1 = hang (pprPrefixOcc id1 <+> dcolon) 2 (ppr (tidyTopType (idType id1)))
 
 ppr_tycons :: Bool -> [FamInst] -> TypeEnv -> SDoc
 ppr_tycons debug fam_insts type_env
@@ -3269,11 +3269,11 @@ getRenamedStuff tc_result
   where (doc_hdr, name_hdr) = tcg_hdr_info tc_result
 
 runTypecheckerPlugin :: ModSummary -> TcGblEnv -> TcM TcGblEnv
-runTypecheckerPlugin sum gbl_env = do
+runTypecheckerPlugin sum' gbl_env = do
     hsc_env <- getTopEnv
     withPlugins (hsc_plugins hsc_env)
       (\p opts env -> mark_plugin_unsafe (hsc_dflags hsc_env)
-                        >> typeCheckResultAction p opts sum env)
+                        >> typeCheckResultAction p opts sum' env)
       gbl_env
 
 mark_plugin_unsafe :: DynFlags -> TcM ()

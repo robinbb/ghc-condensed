@@ -28,7 +28,7 @@ id6 = [\ @_ x -> x, id1, id3, fst id5, snd id5, id8]
 id7 :: a -> a
 id7 @($(TH.varT (TH.mkName "t"))) x = x :: t
 
-id_r_N_t :: (forall a. Bool -> a -> a) -> a -> a
+id_r_N_t :: (forall a'. Bool -> a' -> a') -> a -> a
 id_r_N_t @t f = f @t False
 
 id8 = id_r_N_t (\ @t _ x -> x :: t)

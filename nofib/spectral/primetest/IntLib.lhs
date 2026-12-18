@@ -56,9 +56,9 @@ Haskell library.
 >  = f a' (b-1) a'
 >    where a' = a `mod` m
 >          f _ 0 c = c
->          f a b c = g a b where
->                    g a b | even b    = g ((a*a) `mod` m) (b `div` 2)
->                          | otherwise = f a (b-1) ((a*c) `mod` m)
+>          f a'' b' c = g a'' b' where
+>                    g a3 b3 | even b3    = g ((a3*a3) `mod` m) (b3 `div` 2)
+>                          | otherwise = f a3 (b3-1) ((a3*c) `mod` m)
 
 [This coding of al-Kash\^{\i}'s algorithm is due to Joe Fasel.]
 

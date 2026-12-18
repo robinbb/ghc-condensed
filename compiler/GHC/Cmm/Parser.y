@@ -1019,7 +1019,7 @@ getLit _ = panic "invalid literal" -- TODO messy failure
 nameToMachOp :: FastString -> PD (Width -> MachOp)
 nameToMachOp name =
   case lookupUFM machOps name of
-        Nothing -> failMsgPD $ \span -> mkPlainErrorMsgEnvelope span $ PsErrCmmParser (CmmUnknownPrimitive name)
+        Nothing -> failMsgPD $ \span' -> mkPlainErrorMsgEnvelope span' $ PsErrCmmParser (CmmUnknownPrimitive name)
         Just m  -> return m
 
 exprOp :: FastString -> [CmmParse CmmExpr] -> PD (CmmParse CmmExpr)
@@ -1269,13 +1269,13 @@ parseSafety :: String -> PD Safety
 parseSafety "safe"   = return PlaySafe
 parseSafety "unsafe" = return PlayRisky
 parseSafety "interruptible" = return PlayInterruptible
-parseSafety str      = failMsgPD $ \span -> mkPlainErrorMsgEnvelope span $
+parseSafety str      = failMsgPD $ \span' -> mkPlainErrorMsgEnvelope span' $
                                               PsErrCmmParser (CmmUnrecognisedSafety str)
 
 parseCmmHint :: String -> PD ForeignHint
 parseCmmHint "ptr"    = return AddrHint
 parseCmmHint "signed" = return SignedHint
-parseCmmHint str      = failMsgPD $ \span -> mkPlainErrorMsgEnvelope span $
+parseCmmHint str      = failMsgPD $ \span' -> mkPlainErrorMsgEnvelope span' $
                                                PsErrCmmParser (CmmUnrecognisedHint str)
 
 -- labels are always pointers, so we might as well infer the hint
@@ -1314,14 +1314,14 @@ happyError = PD $ \_ _ s -> unP srcParseFail s
 stmtMacro :: FastString -> [CmmParse CmmExpr] -> PD (CmmParse ())
 stmtMacro fun args_code = do
   case lookupUFM stmtMacros fun of
-    Nothing -> failMsgPD $ \span -> mkPlainErrorMsgEnvelope span $ PsErrCmmParser (CmmUnknownMacro fun)
+    Nothing -> failMsgPD $ \span' -> mkPlainErrorMsgEnvelope span' $ PsErrCmmParser (CmmUnknownMacro fun)
     Just fcode -> return $ do
         args <- sequence args_code
         code (fcode args)
 
 stmtMacros :: UniqFM FastString ([CmmExpr] -> FCode ())
 stmtMacros = listToUFM [
-  ( fsLit "CCS_ALLOC",             args2 $ \words ccs -> profAlloc words ccs ),
+  ( fsLit "CCS_ALLOC",             args2 $ \words' ccs -> profAlloc words' ccs ),
   ( fsLit "ENTER_CCS_THUNK",       args1 $ \e -> enterCostCentreThunk e ),
 
   ( fsLit "CLOSE_NURSERY",         args0 $ emitCloseNursery ),
@@ -1339,7 +1339,7 @@ stmtMacros = listToUFM [
                                       heapStackCheckGen (Just bytes) Nothing ),
 
   -- A stack check on entry to a thunk, where the argument is the thunk pointer.
-  ( fsLit "STK_CHK_NP"   ,         args1 $ \node -> entryHeapCheck' False node 0 [] (return ())),
+  ( fsLit "STK_CHK_NP"   ,         args1 $ \node' -> entryHeapCheck' False node' 0 [] (return ())),
 
   ( fsLit "LOAD_THREAD_STATE",     args0 $ emitLoadThreadState ),
   ( fsLit "SAVE_THREAD_STATE",     args0 $ emitSaveThreadState ),
@@ -1433,7 +1433,7 @@ foreignCall conv_string results_code expr_code args_code safety ret
   = do  conv <- case conv_string of
           "C"       -> return CCallConv
           "stdcall" -> return StdCallConv
-          _         -> failMsgPD $ \span -> mkPlainErrorMsgEnvelope span $
+          _         -> failMsgPD $ \span' -> mkPlainErrorMsgEnvelope span' $
                                               PsErrCmmParser (CmmUnknownCConv conv_string)
         return $ do
           results <- sequence results_code
@@ -1497,7 +1497,7 @@ primCall results_code name args_code
   = do
     platform <- PD.getPlatform
     case lookupUFM (callishMachOps platform) name of
-        Nothing -> failMsgPD $ \span -> mkPlainErrorMsgEnvelope span $ PsErrCmmParser (CmmUnknownPrimitive name)
+        Nothing -> failMsgPD $ \span' -> mkPlainErrorMsgEnvelope span' $ PsErrCmmParser (CmmUnknownPrimitive name)
         Just f  -> return $ do
                 results <- sequence results_code
                 args <- sequence args_code
@@ -1593,7 +1593,7 @@ withSourceNote :: Located a -> Located b -> CmmParse c -> CmmParse c
 withSourceNote a b parse = do
   name <- getName
   case combineSrcSpans (getLoc a) (getLoc b) of
-    RealSrcSpan span _ -> code (emitTick (SourceNote span $ LexicalFastString $ mkFastString name)) >> parse
+    RealSrcSpan span' _ -> code (emitTick (SourceNote span' $ LexicalFastString $ mkFastString name)) >> parse
     _other           -> parse
 
 -- -----------------------------------------------------------------------------
@@ -1631,8 +1631,8 @@ doSwitch mb_range scrut arms deflt
    where
         emitArm :: ([Integer],Either BlockId (CmmParse ())) -> CmmParse [(Integer,BlockId)]
         emitArm (ints,Left blockid) = return [ (i,blockid) | i <- ints ]
-        emitArm (ints,Right code) = do
-           blockid <- forkLabelledCode code
+        emitArm (ints,Right code') = do
+           blockid <- forkLabelledCode code'
            return [ (i,blockid) | i <- ints ]
 
 forkLabelledCode :: CmmParse () -> CmmParse BlockId
@@ -1673,14 +1673,14 @@ parseCmmFile cmmpConfig this_mod home_unit filename = do
     PFailed pst -> do
         let (warnings,errors) = getPsMessages pst
         return (warnings, errors, Nothing)
-    POk pst code -> do
+    POk pst code' -> do
         st <- initC
         let fstate = F.initFCodeState (profilePlatform $ pdProfile pdConfig)
         let fcode = do
-              ((), cmm) <- getCmm $ unEC code "global" (initEnv (pdProfile pdConfig)) [] >> return ()
+              ((), cmm1) <- getCmm $ unEC code' "global" (initEnv (pdProfile pdConfig)) [] >> return ()
               -- See Note [Mapping Info Tables to Source Positions] (IPE Maps)
               let used_info
-                    | do_ipe    = map (cmmInfoTableToInfoProvEnt this_mod) (mapMaybe topInfoTableD cmm)
+                    | do_ipe    = map (cmmInfoTableToInfoProvEnt this_mod) (mapMaybe topInfoTableD cmm1)
                     | otherwise = []
                     where
                       do_ipe = stgToCmmInfoTableMap $ cmmpStgToCmmConfig cmmpConfig
@@ -1691,7 +1691,7 @@ parseCmmFile cmmpConfig this_mod home_unit filename = do
               -- counter starting from zero for every Cmm file would cause
               -- conflicts when compiling more than one Cmm file together.
               (_, cmm2) <- getCmm $ emitIpeBufferListNode this_mod used_info (initDUniqSupply 'P' 0)
-              return (cmm ++ cmm2, used_info)
+              return (cmm1 ++ cmm2, used_info)
             (cmm, _) = runC (cmmpStgToCmmConfig cmmpConfig) fstate st fcode
             (warnings,errors) = getPsMessages pst
         if not (isEmptyMessages errors)

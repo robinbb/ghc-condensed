@@ -150,8 +150,8 @@ rnSrcDecls group@(HsGroup { hs_valds   = val_decls,
                     -- Excludes pattern-synonym binders
                     -- They are already in scope
    traceRn "rnSrcDecls" (ppr id_bndrs) ;
-   tc_envs <- extendGlobalRdrEnvRn (map (mkLocalVanillaGRE NoParent) id_bndrs) local_fix_env ;
-   restoreEnvs tc_envs $ do {
+   tc_envs' <- extendGlobalRdrEnvRn (map (mkLocalVanillaGRE NoParent) id_bndrs) local_fix_env ;
+   restoreEnvs tc_envs' $ do {
 
    --  Now everything is in scope, as the remaining renaming assumes.
 
@@ -172,7 +172,7 @@ rnSrcDecls group@(HsGroup { hs_valds   = val_decls,
    traceRn "Start rnmono" empty ;
    let { val_bndr_set = mkNameSet id_bndrs `unionNameSet` mkNameSet pat_syn_bndrs } ;
    let { new_lhs = makeRnValBinds noExtField binds' sigs' } ;
-   (rn_val_decls@(XValBindsLR (HsVBG _ sigs')), bind_dus) <- if is_boot
+   (rn_val_decls@(XValBindsLR (HsVBG _ sigs'')), bind_dus) <- if is_boot
     -- For an hs-boot, use tc_bndrs (which collects how we're renamed
     -- signatures), since val_bndr_set is empty (there are no x = ...
     -- bindings in an hs-boot.)
@@ -210,8 +210,8 @@ rnSrcDecls group@(HsGroup { hs_valds   = val_decls,
    last_tcg_env0 <- getGblEnv ;
    let { last_tcg_env =
             last_tcg_env0
-              { tcg_complete_matches = tcg_complete_matches last_tcg_env0 ++ localCompletePragmas sigs'
-                                      , tcg_complete_match_env = tcg_complete_match_env last_tcg_env0 ++ localCompletePragmas sigs'}
+              { tcg_complete_matches = tcg_complete_matches last_tcg_env0 ++ localCompletePragmas sigs''
+                                      , tcg_complete_match_env = tcg_complete_match_env last_tcg_env0 ++ localCompletePragmas sigs''}
        } ;
    -- (I) Compute the results and return
    let {rn_group = HsGroup { hs_ext     = noExtField,
@@ -276,7 +276,7 @@ rnSrcWarnDecls _ []
 
 rnSrcWarnDecls bndr_set decls'
   = do { -- check for duplicates
-       ; mapM_ (\ dups -> let (loc, rdr, lrdr') = case fmap snd dups of { (L loc rdr) :| (lrdr':_) -> (loc, rdr, lrdr'); _ -> panic "rnSrcWarnDecls: unexpected value" }
+       ; mapM_ (\ dups -> let (loc, rdr, lrdr') = case fmap snd dups of { (L loc' rdr') :| (lrdr'':_) -> (loc', rdr', lrdr''); _ -> panic "rnSrcWarnDecls: unexpected value" }
                           in addErrAt (locA loc) (TcRnDuplicateWarningDecls lrdr' rdr))
                warn_rdr_dups
        ; pairs_s <- mapM (addLocM rn_deprec) decls
@@ -308,10 +308,10 @@ rnWarningTxt :: WarningTxt GhcPs -> RnM (WarningTxt GhcRn)
 rnWarningTxt (WarningTxt st mb_cat wst) = do
   mb_cat' <- case mb_cat of
     Nothing -> pure Nothing
-    Just (L x (InWarningCategory y (L loc cat))) -> do
-      unless (validWarningCategory cat) $
-        addErrAt (locA loc) (TcRnInvalidWarningCategory cat)
-      pure . Just $ L x (InWarningCategory y (L loc cat))
+    Just (L x (InWarningCategory y (L loc cat'))) -> do
+      unless (validWarningCategory cat') $
+        addErrAt (locA loc) (TcRnInvalidWarningCategory cat')
+      pure . Just $ L x (InWarningCategory y (L loc cat'))
   wst' <- traverse (traverse rnHsDocIdentifiersOnly) wst
   pure . WarningTxt st mb_cat' $ fmap rnWithHsDocIdentifiers <$> wst'
 
@@ -610,8 +610,8 @@ rnClsInstDecl (ClsInstDecl { cid_ext = (inst_warn_ps, _)
              do { let ctxt = ClassInstanceCtx head_ty'
                 ; checkInferredVars ctxt inst_ty
                 ; (inst_ty', inst_fvs) <- rnHsSigType ctxt TypeLevel inst_ty
-                ; let (ktv_names, _, head_ty') = splitLHsInstDeclTy inst_ty'
-                ; return (ctxt, inst_ty', inst_fvs, ktv_names, head_ty') }
+                ; let (ktv_names, _, head_ty'') = splitLHsInstDeclTy inst_ty'
+                ; return (ctxt, inst_ty', inst_fvs, ktv_names, head_ty'') }
       ; env <- getGlobalRdrEnv
       ; let
           -- Check if there are any nested `forall`s or contexts, which are
@@ -850,7 +850,7 @@ rnFamEqn doc atfi
     inst_head_tvs = case atfi of
       NonAssocTyFamEqn _             -> []
       AssocTyFamDeflt _              -> []
-      AssocTyFamInst _ inst_head_tvs -> inst_head_tvs
+      AssocTyFamInst _ inst_head_tvs' -> inst_head_tvs'
 
     pat_kity_vars = extractHsTyArgRdrKiTyVars pats
              -- It is crucial that extractHsTyArgRdrKiTyVars return
@@ -1609,13 +1609,13 @@ rnTyClDecls tycl_ds
              -> TyClGroup GhcRn
     mk_group role_env kisig_env scc = group
       where
-        (tycl_ds, nodes_deps) = unzip (flattenSCC scc)
-        node_bndrs = map (tcdName . unLoc) tycl_ds
+        (tycl_ds', nodes_deps) = unzip (flattenSCC scc)
+        node_bndrs = map (tcdName . unLoc) tycl_ds'
         deps = delFNs node_bndrs (plusFNs nodes_deps)
           -- (delFNs node_bndrs) removes the self-references.
           -- See Note [Prepare TyClGroup FVs]
         group = TyClGroup { group_ext    = deps
-                          , group_tyclds = tycl_ds
+                          , group_tyclds = tycl_ds'
                           , group_kisigs = getKindSigs node_bndrs kisig_env
                           , group_roles  = getRoleAnnots node_bndrs role_env
                           , group_instds = [] }
@@ -1693,11 +1693,11 @@ depAnalTyClDecls rdr_env tc_names kisig_fv_env ds_w_fvs
 
 toParents :: GlobalRdrEnv -> NameSet -> NameSet
 toParents rdr_env ns
-  = nonDetStrictFoldUniqSet add emptyNameSet ns
+  = nonDetStrictFoldUniqSet add' emptyNameSet ns
   -- It's OK to use a non-deterministic fold because we immediately forget the
   -- ordering by creating a set
   where
-    add n s = extendNameSet s (getParent rdr_env n)
+    add' n s = extendNameSet s (getParent rdr_env n)
 
 getParent :: GlobalRdrEnv -> Name -> Name
 getParent rdr_env n
@@ -2266,19 +2266,19 @@ rnLHsDerivingClause :: HsDocContext -> LHsDerivingClause GhcPs
                     -> RnM (LHsDerivingClause GhcRn, FreeNames)
 rnLHsDerivingClause doc
                 (L loc (HsDerivingClause
-                              { deriv_clause_ext = noExtField
+                              { deriv_clause_ext = noExtField'
                               , deriv_clause_strategy = dcs
                               , deriv_clause_tys = dct }))
   = do { (dcs', dct', fvs)
            <- rnLDerivStrategy doc dcs $ rn_deriv_clause_tys dct
-       ; pure ( L loc (HsDerivingClause { deriv_clause_ext = noExtField
+       ; pure ( L loc (HsDerivingClause { deriv_clause_ext = noExtField'
                                         , deriv_clause_strategy = dcs'
                                         , deriv_clause_tys = dct' })
               , fvs ) }
   where
     rn_deriv_clause_tys :: LDerivClauseTys GhcPs
                         -> RnM (LDerivClauseTys GhcRn, FreeNames)
-    rn_deriv_clause_tys (L l dct) = case dct of
+    rn_deriv_clause_tys (L l dct'') = case dct'' of
       DctSingle x ty -> do
         (ty', fvs) <- rn_clause_pred ty
         pure (L l (DctSingle x ty'), fvs)

@@ -87,7 +87,7 @@ forCopy (Ids ref) f = do
     let go !i | i >= used = pure ()
               | otherwise = do
                 v <- readArray values i
-                whenJust v $ \v -> writeArray values2 i $ Just $ f v
+                whenJust v $ \v' -> writeArray values2 i $ Just $ f v'
                 go $ i+1
     go 0
     Ids <$> newIORef (S capacity used values2)
@@ -99,7 +99,7 @@ forMutate (Ids ref) f = do
     let go !i | i >= used = pure ()
               | otherwise = do
                 v <- readArray values i
-                whenJust v $ \v -> writeArray values i $! Just $! f v
+                whenJust v $ \v' -> writeArray values i $! Just $! f v'
                 go $ i+1
     go 0
 
@@ -112,8 +112,8 @@ toListUnsafe (Ids ref) = do
     -- see https://neilmitchell.blogspot.co.uk/2015/09/making-sequencemapm-for-io-take-o1-stack.html
     let index _ i | i >= used = []
         index r i | IO io <- readArray values i = case io r of
-            (# r, Nothing #) -> index r (i+1)
-            (# r, Just v  #) -> (Id $ fromIntegral i, v) : index r (i+1)
+            (# r', Nothing #) -> index r' (i+1)
+            (# r'', Just v  #) -> (Id $ fromIntegral i, v) : index r'' (i+1)
 
     IO $ \r -> (# r, index r 0 #)
 
@@ -121,7 +121,7 @@ toListUnsafe (Ids ref) = do
 toList :: Ids a -> IO [(Id, a)]
 toList ids = do
     xs <- toListUnsafe ids
-    let demand (_:xs) = demand xs
+    let demand (_:xs') = demand xs'
         demand [] = ()
     evaluate $ demand xs
     pure xs

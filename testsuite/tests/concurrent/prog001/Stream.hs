@@ -119,19 +119,19 @@ addFiniteStream xs ys = add' u v
 
 -- Utility function for addFinitieStream
 add' :: Stream -> Stream -> Stream
-add' u v = normalise (f u v)
-       where f [] [] = []
-             f (x:xs) (y:ys) = (x+y):f xs ys
-             f _ _ = error "f: unexpected arguments"
+add' u v = normalise (f' u v)
+       where f' [] [] = []
+             f' (x:xs) (y:ys) = (x+y):f' xs ys
+             f' _ _ = error "f: unexpected arguments"
 
 
 -- Normalise the sum
 normalise :: Stream -> Stream
-normalise = foldr f [0]
-            where f x (y:ys) = (u:v:ys)
+normalise = foldr f' [0]
+            where f' x (y:ys) = (u:v:ys)
                               where u = (x+y) `div` 2
                                     v = (x+y) `mod` 2
-                  f _ _ = error "f: unexpected arguments"
+                  f' _ _ = error "f: unexpected arguments"
 
 
 -- Negate a stream

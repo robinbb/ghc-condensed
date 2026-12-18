@@ -291,8 +291,8 @@ solveImplicationUsingUnsatGiven unsat_given
     go_wc :: WantedConstraints -> TcS WantedConstraints
     go_wc wc@(WC { wc_simple = wtds, wc_impl = impls })
       = do { mapBagM_ go_simple wtds
-           ; impls <- mapBagM (solveImplicationUsingUnsatGiven unsat_given) impls
-           ; return $ wc { wc_simple = emptyBag, wc_impl = impls } }
+           ; impls' <- mapBagM (solveImplicationUsingUnsatGiven unsat_given) impls
+           ; return $ wc { wc_simple = emptyBag, wc_impl = impls' } }
     go_simple :: Ct -> TcS ()
     go_simple ct = case ctEvidence ct of
       CtWanted (WantedCt { ctev_pred = pty, ctev_dest = dest })
@@ -306,12 +306,12 @@ solveImplicationUsingUnsatGiven unsat_given
 -- See Note [Evidence terms from Unsatisfiable Givens]
 unsatisfiableEvExpr :: (EvVar, ErrorMsgType) -> PredType -> TcS EvExpr
 unsatisfiableEvExpr (unsat_ev, given_msg) wtd_ty
-  = do { mod <- getModule
+  = do { mod' <- getModule
          -- If we're typechecking GHC.TypeError, return a bogus expression;
          -- it's only used for the ambiguity check, which throws the evidence away anyway.
          -- This avoids problems with circularity; where we are trying to look
          -- up the "unsatisfiable" Id while we are in the middle of typechecking it.
-       ; if mod == gHC_INTERNAL_TYPEERROR then return (Var unsat_ev) else
+       ; if mod' == gHC_INTERNAL_TYPEERROR then return (Var unsat_ev) else
     do { unsatisfiable_id <- tcLookupKnownKeyId unsatisfiableIdKey
 
          -- See Note [Evidence terms from Unsatisfiable Givens]
@@ -1017,7 +1017,7 @@ applyDefaultingRules :: WantedConstraints -> TcS Bool
 
 applyDefaultingRules wanteds
   = do { (default_env, extended_rules) <- getDefaultInfo
-       ; wanteds                       <- TcS.zonkWC wanteds
+       ; wanteds''                       <- TcS.zonkWC wanteds
 
        ; tcg_env <- TcS.getGblEnv
        ; tcm_plugins <- TcS.readTcRef (tcg_plugins tcg_env)
@@ -1027,17 +1027,17 @@ applyDefaultingRules wanteds
 
        -- Run any defaulting plugins
        -- See Note [Defaulting plugins] for an overview
-       ; (wanteds, plugin_defaulted) <- if null plugins then return (wanteds, []) else
+       ; (wanteds1, plugin_defaulted) <- if null plugins then return (wanteds'', []) else
            do {
-             ; traceTcS "defaultingPlugins {" (ppr wanteds)
-             ; (wanteds, defaultedGroups) <- mapAccumLM run_defaulting_plugin wanteds plugins
+             ; traceTcS "defaultingPlugins {" (ppr wanteds'')
+             ; (wanteds2, defaultedGroups) <- mapAccumLM run_defaulting_plugin wanteds'' plugins
              ; traceTcS "defaultingPlugins }" (ppr defaultedGroups)
-             ; return (wanteds, defaultedGroups)
+             ; return (wanteds2, defaultedGroups)
              }
 
       -- Extract from the WantedConstraints
       -- a bag of constraints we might default
-      ; let possibly_defaultable_cts = approximateWC True wanteds
+      ; let possibly_defaultable_cts = approximateWC True wanteds1
               -- True: for the purpose of defaulting we don't care
               --       about shape or enclosing equalities
               -- See (W3) in Note [ApproximateWC] in GHC.Tc.Types.Constraint
@@ -1047,35 +1047,35 @@ applyDefaultingRules wanteds
                                             possibly_defaultable_cts
 
        ; traceTcS "applyDefaultingRules {" $
-                  vcat [ text "wanteds =" <+> ppr wanteds
+                  vcat [ text "wanteds =" <+> ppr wanteds1
                        , text "groups  =" <+> ppr groups
                        , text "info    =" <+> ppr (default_tys, extended_rules) ]
 
        -- Try defaulting each group separately
-       ; something_happeneds <- mapM (disambigGroup wanteds default_tys) groups
+       ; something_happeneds <- mapM (disambigGroup wanteds1 default_tys) groups
 
        ; traceTcS "applyDefaultingRules }" (ppr something_happeneds)
 
        ; return $ or something_happeneds || or plugin_defaulted }
 
     where
-      run_defaulting_plugin wanteds p
-          = do { groups <- runTcPluginTcS (p wanteds)
+      run_defaulting_plugin wanteds3 p
+          = do { groups <- runTcPluginTcS (p wanteds3)
                ; defaultedGroups <-
                     filterM (\g -> disambigMultiGroup
-                                   wanteds
+                                   wanteds3
                                    (deProposalCts g)
                                    (ProposalSequence (Proposal <$> deProposals g)))
                     groups
                ; traceTcS "defaultingPlugin " $ ppr defaultedGroups
                ; case defaultedGroups of
-                 [] -> return (wanteds, False)
+                 [] -> return (wanteds3, False)
                  _  -> do
                      -- If a defaulting plugin solves any tyvars, some of the wanteds
                      -- will have filled-in metavars by now (see wrinkle DP2 of
                      -- Note [Defaulting plugins]). So we re-zonk to make sure later
                      -- defaulting doesn't try to solve the same metavars.
-                     wanteds' <- TcS.zonkWC wanteds
+                     wanteds' <- TcS.zonkWC wanteds3
                      return (wanteds', True) }
 
 findDefaultableGroups

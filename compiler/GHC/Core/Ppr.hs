@@ -158,10 +158,10 @@ sortCoreBindingsForDump = sortOn bindKey . map sortRecMembers
     bindKey (Rec [])           = panic "sortCoreBindingsForDump: empty Rec"
 
     elemKey :: CoreBndr -> CoreExpr -> DumpSortKey
-    elemKey b rhs = (bucket, line, col, dollar_rank, LexicalFastString nm, rhsKey rhs)
+    elemKey b rhs = (bucket, line', col, dollar_rank, LexicalFastString nm, rhsKey rhs)
       where
         nm = getOccFS b
-        (bucket, line, col) = case getSrcSpan b of
+        (bucket, line', col) = case getSrcSpan b of
           RealSrcSpan rs _ -> (0, srcSpanStartLine rs, srcSpanStartCol rs)
           _                -> (1, 0, 0)  -- noSrcSpan: sort last
         -- A '$' anywhere in a tidied top-level OccName marks a compiler-derived
@@ -241,7 +241,7 @@ pprTopBind _ (Rec [])
 pprTopBind ann (Rec (b:bs))
   = vcat [text "Rec {",
           ppr_binding ann b,
-          vcat [blankLine $$ ppr_binding ann b | b <- bs],
+          vcat [blankLine $$ ppr_binding ann b' | b' <- bs],
           text "end Rec }",
           blankLine]
 
@@ -303,11 +303,11 @@ pprOptCo co = sdocOption sdocSuppressCoercionTypes $ \case
     pp_co_type = ppr (coercionType co)
 
 ppr_id_occ :: (SDoc -> SDoc) -> Id -> SDoc
-ppr_id_occ add_par id
-  | isJoinId id = add_par ((text "jump") <+> pp_id)
+ppr_id_occ add_par id'
+  | isJoinId id' = add_par ((text "jump") <+> pp_id)
   | otherwise   = pp_id
   where
-    pp_id = ppr id  -- We could use pprPrefixOcc to print (+) etc, but this is
+    pp_id = ppr id'  -- We could use pprPrefixOcc to print (+) etc, but this is
                     -- Core where we don't print things infix anyway, so doing
                     -- so just adds extra redundant parens
 
@@ -315,7 +315,7 @@ ppr_expr :: OutputableBndr b => (SDoc -> SDoc) -> Expr b -> SDoc
         -- The function adds parens in context that need
         -- an atomic value (e.g. function args)
 
-ppr_expr add_par (Var id)      = ppr_id_occ add_par id
+ppr_expr add_par (Var id')      = ppr_id_occ add_par id'
 ppr_expr add_par (Type ty)     = add_par (text "TYPE:" <+> ppr ty)       -- Weird
 ppr_expr add_par (Coercion co) = add_par (text "CO:" <+> ppr co)
 ppr_expr add_par (Lit lit)     = pprLiteral add_par lit
@@ -341,7 +341,7 @@ ppr_expr add_par expr@(App {})
         args'
           | supp_ty_app = val_args
           | otherwise   = args
-        parens
+        parens'
           | null args' = id
           | otherwise  = add_par
     in
@@ -356,11 +356,11 @@ ppr_expr add_par expr@(App {})
                              tc        = dataConTyCon dc
                              saturated = val_args `lengthIs` idArity f
 
-                   _ -> parens (hang fun_doc 2 pp_args)
+                   _ -> parens' (hang fun_doc 2 pp_args)
                    where
                      fun_doc = ppr_id_occ noParens f
 
-        _ -> parens (hang (pprParendExpr fun) 2 pp_args)
+        _ -> parens' (hang (pprParendExpr fun) 2 pp_args)
     }
 
 ppr_expr add_par (Case expr _ ty []) -- Empty Case
@@ -431,13 +431,13 @@ ppr_expr add_par (Let bind@(NonRec val_bdr rhs) expr@(Let _ _))
 -- General case (recursive case, too)
 ppr_expr add_par (Let bind expr)
   = add_par $
-    sep [hang (keyword bind <+> char '{') 2 (ppr_bind noAnn bind <+> text "} in"),
+    sep [hang (keyword' bind <+> char '{') 2 (ppr_bind noAnn bind <+> text "} in"),
          pprCoreExpr expr]
   where
-    keyword (NonRec b _)
+    keyword' (NonRec b _)
      | isJoinPoint (bndrIsJoin_maybe b) = text "join"
      | otherwise                        = text "let"
-    keyword (Rec pairs)
+    keyword' (Rec pairs)
      | ((b,_):_) <- pairs
      , isJoinPoint (bndrIsJoin_maybe b) = text "joinrec"
      | otherwise                        = text "letrec"
@@ -608,7 +608,7 @@ pprIds xs = sep (map pprId xs)
 -- pprIdBndr does *not* print the type
 -- When printing any Id binder in debug mode, we print its inline pragma and one-shot-ness
 pprIdBndr :: Id -> SDoc
-pprIdBndr id = pprPrefixOcc id <+> pprIdBndrInfo (idInfo id)
+pprIdBndr id' = pprPrefixOcc id' <+> pprIdBndrInfo (idInfo id')
 
 pprIdBndrInfo :: IdInfo -> SDoc
 pprIdBndrInfo info
@@ -683,10 +683,10 @@ instance Outputable IdInfo where
 -}
 
 ppIdInfo :: Id -> IdInfo -> SDoc
-ppIdInfo id info
+ppIdInfo id' info
   = ppUnlessOption sdocSuppressIdInfo $
     showAttributes
-    [ (True, pp_scope <> ppr (idDetails id))
+    [ (True, pp_scope <> ppr (idDetails id'))
     , (has_arity,        text "Arity=" <> int arity)
     , (has_called_arity, text "CallArity=" <> int called_arity)
     , (has_caf_info,     text "Caf=" <> ppr caf_info)
@@ -698,8 +698,8 @@ ppIdInfo id info
         -- printed out with all binders (when debug is on);
         -- see GHC.Core.Ppr.pprIdBndr
   where
-    pp_scope | isGlobalId id   = text "GblId"
-             | isExportedId id = text "LclIdX"
+    pp_scope | isGlobalId id'   = text "GblId"
+             | isExportedId id' = text "LclIdX"
              | otherwise       = text "LclId"
 
     arity = arityInfo info
@@ -775,12 +775,12 @@ instance Outputable Unfolding where
 
 instance Outputable UnfoldingCache where
     ppr (UnfoldingCache { uf_is_value = hnf, uf_is_conlike = conlike
-                        , uf_is_work_free = wf, uf_expandable = exp })
+                        , uf_is_work_free = wf, uf_expandable = exp' })
         = fsep $ punctuate comma
           [ text "Value="      <> ppr hnf
           , text "ConLike="    <> ppr conlike
           , text "WorkFree="   <> ppr wf
-          , text "Expandable=" <> ppr exp ]
+          , text "Expandable=" <> ppr exp' ]
 
 {-
 -----------------------------------------------------
@@ -832,5 +832,5 @@ instance Outputable (XTickishId pass) => Outputable (GenTickish pass) where
          (True,True)  -> hcat [text "scctick<", ppr cc, char '>']
          (True,False) -> hcat [text "tick<",    ppr cc, char '>']
          _            -> hcat [text "scc<",     ppr cc, char '>']
-  ppr (SourceNote span _) =
-      hcat [ text "src<", pprUserRealSpan True span, char '>']
+  ppr (SourceNote span' _) =
+      hcat [ text "src<", pprUserRealSpan True span', char '>']

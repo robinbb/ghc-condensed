@@ -16,8 +16,8 @@ data Term t where
 
 reify :: Type t -> t -> Term t
 reify (TBase) v    = out v
-reify (TFun a b) v = Fun (\x -> reify b (v (reflect a x)))
+reify (TFun a b') v = Fun (\x -> reify b' (v (reflect a x)))
 
 reflect :: Type t -> Term t -> t
 reflect (TBase) e    = In e
-reflect (TFun a b) e = \x -> reflect b (App e (reify a x))
+reflect (TFun a b') e = \x -> reflect b' (App e (reify a x))

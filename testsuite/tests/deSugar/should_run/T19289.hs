@@ -29,7 +29,7 @@ addCallStack :: HasCallStack => a -> (CallStack, a)
 addCallStack x = (callStack, x)
 
 someAnnotatedValue :: (CallStack, Int)
-someAnnotatedValue = let annotated = case 10 of { Annotated annotated -> annotated; _ -> error "someAnnotatedValue: unexpected value" } in annotated
+someAnnotatedValue = let annotated = case 10 of { Annotated annotated' -> annotated'; _ -> error "someAnnotatedValue: unexpected value" } in annotated
 
 
 main :: IO ()

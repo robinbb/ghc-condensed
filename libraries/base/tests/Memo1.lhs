@@ -94,8 +94,8 @@ lazyMemoSized size f =
    let (table,weak) = unsafePerformIO (
                 do { tbl <- newArray (0,size) []
                    ; mvar <- newMVar (size,tbl)
-                   ; weak <- mkWeakMVar mvar (table_finalizer tbl size)
-                   ; return (mvar,weak)
+                   ; weak' <- mkWeakMVar mvar (table_finalizer tbl size)
+                   ; return (mvar,weak')
                    })
    in  memo' f table weak
 

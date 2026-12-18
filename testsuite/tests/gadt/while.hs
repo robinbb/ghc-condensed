@@ -37,26 +37,26 @@ data Com s where
 
 update :: (V s t) -> t -> s -> s
 update Z n (_,y) = (n,y)
-update (S v) n (x,y) = (x,update v n y)
+update (S v) n (x',y) = (x',update v n y)
 
 eval :: Exp s t -> s -> t
 eval (IntC n) _ = n
 eval (BoolC b) _ = b
-eval (Plus x y) s = (eval x s) + (eval y s)
-eval (Lteq x y) s = (eval x s) <= (eval y s)
-eval (Var Z) (x,_) = x
+eval (Plus x' y) s = (eval x' s) + (eval y s)
+eval (Lteq x' y) s = (eval x' s) <= (eval y s)
+eval (Var Z) (x',_) = x'
 eval (Var (S v)) (_,y) = eval (Var v) y
 
 
 exec :: (Com st) -> st -> st
 exec (Set v e) s = update v (eval e s) s
-exec (Seq x y) s = exec y (exec x s)
+exec (Seq x' y) s = exec y (exec x' s)
 exec (If test x1 x2) s =
   if (eval test s) then exec x1 s else exec x2 s
 exec (While test body) s = loop s
-  where loop s = if (eval test s)
-                    then loop (exec body s)
-                    else s
+  where loop s' = if (eval test s')
+                    then loop (exec body s')
+                    else s'
 exec (Declare e body) s = store
   where (_,store) = (exec body (eval e s,s))
 
@@ -107,8 +107,8 @@ data TJudgment = forall t . TJ (TypeR t)
 checkT :: TyAst -> TJudgment
 checkT I = TJ IntR
 checkT B = TJ BoolR
-checkT (P x y) =
-   case (checkT x,checkT y) of
+checkT (P x' y) =
+   case (checkT x',checkT y) of
      (TJ a, TJ b) -> TJ(PairR a b)
 
 ----------------------------------------------------
@@ -152,12 +152,12 @@ data EJudgment s = forall t . EJ (TypeR t) (Exp s t)
 checkE :: ExpAst -> TypeR s -> Maybe (EJudgment s)
 checkE (IntCA n) _ = succeed(EJ IntR (IntC n))
 checkE (BoolCA b) _ = succeed(EJ BoolR (BoolC b))
-checkE (PlusA x y) sr =
-  do { EJ t1 e1 <- checkE x sr
+checkE (PlusA x' y) sr =
+  do { EJ t1 e1' <- checkE x' sr
      ; EqProof <- match t1 IntR
-     ; EJ t2 e2 <- checkE y sr
+     ; EJ t2 e2' <- checkE y sr
      ; EqProof <- match t2 IntR
-     ; succeed(EJ IntR (Plus e1 e2))}
+     ; succeed(EJ IntR (Plus e1' e2'))}
 checkE (VarA n ty) sr =
   do { TJ t <- succeed(checkT ty)
      ; v <- checkV n t sr
@@ -178,30 +178,30 @@ checkC :: ComAst -> TypeR s -> Maybe(CJudgment s)
 checkC (SetA n ty e) sr =
   do { TJ t1 <- succeed(checkT ty)
      ; v <- checkV n t1 sr
-     ; EJ t2 e1 <- checkE e sr
+     ; EJ t2 e1' <- checkE e sr
      ; EqProof <- match t1 t2
-     ; return(EC (Set v e1))}
-checkC (SeqA x y) sr =
-  do { EC c1 <- checkC x sr
+     ; return(EC (Set v e1'))}
+checkC (SeqA x' y) sr =
+  do { EC c1 <- checkC x' sr
      ; EC c2 <- checkC y sr
      ; return(EC (Seq c1 c2)) }
-checkC (IfA e x y) sr =
-  do { EJ t1 e1 <- checkE e sr
+checkC (IfA e x' y) sr =
+  do { EJ t1 e1' <- checkE e sr
      ; EqProof <- match t1 BoolR
-     ; EC c1 <- checkC x sr
+     ; EC c1 <- checkC x' sr
      ; EC c2 <- checkC y sr
-     ; return(EC(If e1 c1 c2)) }
-checkC (WhileA e x) sr =
-  do { EJ t1 e1 <- checkE e sr
+     ; return(EC(If e1' c1 c2)) }
+checkC (WhileA e x') sr =
+  do { EJ t1 e1' <- checkE e sr
      ; EqProof <- match t1 BoolR
-     ; EC c1 <- checkC x sr
-     ; return(EC(While e1 c1)) }
+     ; EC c1 <- checkC x' sr
+     ; return(EC(While e1' c1)) }
 checkC (DeclareA ty e c) sr =
   do { TJ t1 <- succeed(checkT ty)
-     ; EJ t2 e2 <- checkE e sr
+     ; EJ t2 e2' <- checkE e sr
      ; EqProof <- match t1 t2
      ; EC c2 <- checkC c (PairR t1 sr)
-     ; return(EC(Declare e2 c2)) }
+     ; return(EC(Declare e2' c2)) }
 
 --------------------------------------------------------------
 

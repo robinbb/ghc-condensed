@@ -124,14 +124,14 @@ outputError file msg = hPutStrLn stderr $ file ++ ": " ++ msg
 
 collectResult ref cr sys = mapM_ f groups
   where
-    comments = crComments cr
-    groups = NE.groupWith sourceFile comments
+    comments'' = crComments cr
+    groups = NE.groupWith sourceFile comments''
     f :: NE.NonEmpty PositionedComment -> IO ()
     f group = do
         let filename = sourceFile (NE.head group)
         result <- siReadFile sys (Just True) filename
         let contents = either (const "") id result
-        let comments' = makeNonVirtual comments contents
+        let comments' = makeNonVirtual comments'' contents
         deepseq comments' $ modifyIORef ref (\x -> comments' ++ x)
 
 finish ref = do

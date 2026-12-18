@@ -168,8 +168,8 @@ loadPlugins hsc_env
     dflags  = hsc_dflags hsc_env
     to_load = reverse $ pluginModNames dflags
 
-    attachOptions mod_nm (plug, mod) =
-        LoadedPlugin (PluginWithArgs plug (reverse options)) mod
+    attachOptions mod_nm (plug, mod') =
+        LoadedPlugin (PluginWithArgs plug (reverse options)) mod'
       where
         options = [ option | (opt_mod_nm, option) <- pluginModNameOpts dflags
                             , opt_mod_nm == mod_nm ]
@@ -290,15 +290,15 @@ getHValueSafely interp hsc_env val_name expected_type = do
     mb_val_thing <- lookupType hsc_env val_name
     case mb_val_thing of
         Nothing -> throwCmdLineErrorS dflags $ missingTyThingError val_name
-        Just (AnId id) -> do
+        Just (AnId id') -> do
             -- Check the value type in the interface against the type recovered from the type constructor
             -- before finally casting the value to the type we assume corresponds to that constructor
-            if expected_type `eqType` idType id
+            if expected_type `eqType` idType id'
              then do
                 -- Link in the module that contains the value, if it has such a module
                 case nameModule_maybe val_name of
-                    Just mod -> do loadModule interp hsc_env mod
-                                   return ()
+                    Just mod' -> do loadModule interp hsc_env mod'
+                                    return ()
                     Nothing ->  return ()
                 -- Find the value that we just linked in and cast it given that we have proved it's type
                 hval <- do
@@ -306,7 +306,7 @@ getHValueSafely interp hsc_env val_name expected_type = do
                   hv <- wormhole interp v
                   return (hv, links, pkgs)
                 return (Right hval)
-             else return (Left (idType id))
+             else return (Left (idType id'))
         Just val_thing -> throwCmdLineErrorS dflags $ wrongTyThingError val_name val_thing
    where dflags = hsc_dflags hsc_env
 
@@ -347,15 +347,15 @@ lookupRdrNameInModuleForPlugins hsc_env mod_name rdr_name = do
     -- First find the unit the module resides in by searching exposed units and home modules
     found_module <- findPluginModule hsc_env mod_name
     case found_module of
-        Found _ mod -> do
+        Found _ mod' -> do
             -- Find the exports of the module
             (_, mb_iface) <- initTcInteractive NoTcMPlugins hsc_env $
                              initIfaceTcRn $
-                             loadPluginInterface doc mod
+                             loadPluginInterface doc mod'
             case mb_iface of
                 Just iface -> do
                     -- Try and find the required name in the exports
-                    let decl_spec = ImpDeclSpec { is_mod = mod, is_as = mod_name, is_pkg_qual = NoPkgQual
+                    let decl_spec = ImpDeclSpec { is_mod = mod', is_as = mod_name, is_pkg_qual = NoPkgQual
                                                 , is_qual = False, is_dloc = noSrcSpan, is_isboot = NotBoot }
                         imp_spec = ImpSpec decl_spec ImpAll
                         env = mkGlobalRdrEnv

@@ -252,7 +252,7 @@ isTrivial _ _          = False
 --
 annotate :: Platform -> LRegSet -> [CmmNode O O] -> [(LRegSet, CmmNode O O)]
 annotate platform live nodes = snd $ foldr ann (live,[]) nodes
-  where ann n (live,nodes) = (gen_killL platform n live, (live,n) : nodes)
+  where ann n (live',nodes') = (gen_killL platform n live', (live',n) : nodes')
 
 --
 -- Find the blocks that have multiple successors (join points)
@@ -312,9 +312,9 @@ walk :: Platform
 walk platform nodes assigs = go nodes emptyBlock assigs
  where
    go []               block as = (block, as)
-   go ((live,node):ns) block as
+   go ((live,node'):ns) block as
     -- discard nodes representing dead assignment
-    | shouldDiscard node live             = go ns block as
+    | shouldDiscard node' live             = go ns block as
     -- sometimes only after simplification we can tell we can discard the node.
     -- See Note [Discard simplified nodes]
     | noOpAssignment node2                = go ns block as
@@ -324,7 +324,7 @@ walk platform nodes assigs = go nodes emptyBlock assigs
     | otherwise                           = go ns block' as'
     where
       -- Simplify node
-      node1 = constantFoldNode platform node
+      node1 = constantFoldNode platform node'
 
       -- Inline assignments
       (node2, as1) = tryToInline platform live node1 as
@@ -395,8 +395,8 @@ shouldSink _ _other = Nothing
 -- after the instruction and choose not to inline r in the rhs.
 --
 shouldDiscard :: CmmNode e x -> LRegSet -> Bool
-shouldDiscard node live
-   = case node of
+shouldDiscard node' live
+   = case node' of
        -- r = r
        CmmAssign r (CmmReg r') | r == r' -> True
        -- r = e, r is dead after assignment
@@ -404,8 +404,8 @@ shouldDiscard node live
        _otherwise -> False
 
 noOpAssignment :: CmmNode e x -> Bool
-noOpAssignment node
-   = case node of
+noOpAssignment node'
+   = case node' of
        -- r = r
        CmmAssign r (CmmReg r') | r == r' -> True
        _otherwise -> False
@@ -425,15 +425,15 @@ dropAssignments platform should_drop state assigs
  where
    (dropped,kept) = go state assigs [] []
 
-   go _ []             dropped kept = (dropped, kept)
-   go state (assig : rest) dropped kept
+   go _ []             dropped' kept' = (dropped', kept')
+   go state'' (assig : rest) dropped'' kept''
       | conflict  =
-          let !node = toNode assig
-          in  go state' rest (node : dropped) kept
-      | otherwise = go state' rest dropped (assig:kept)
+          let !node' = toNode assig
+          in  go state' rest (node' : dropped'') kept''
+      | otherwise = go state' rest dropped'' (assig:kept'')
       where
-        (dropit, state') = should_drop assig state
-        conflict = dropit || any (conflicts platform assig) dropped
+        (dropit, state') = should_drop assig state''
+        conflict = dropit || any (conflicts platform assig) dropped''
 
 
 -- -----------------------------------------------------------------------------
@@ -454,18 +454,18 @@ tryToInline
       , Assignments             -- Remaining assignments
       )
 
-tryToInline platform liveAfter node assigs =
+tryToInline platform liveAfter node'' assigs =
   -- pprTrace "tryToInline assig length:" (ppr $ length assigs) $
-    go usages liveAfter node emptyLRegSet assigs
+    go usages liveAfter node'' emptyLRegSet assigs
  where
   usages :: UniqFM LocalReg Int -- Maps each LocalReg to a count of how often it is used
-  usages = foldLocalRegsUsed platform addUsage emptyUFM node
+  usages = foldLocalRegsUsed platform addUsage emptyUFM node''
 
   go :: UniqFM LocalReg Int -> LRegSet -> CmmNode O x -> LRegSet -> Assignments
      -> (CmmNode O x, Assignments)
-  go _usages _live node _skipped [] = (node, [])
+  go _usages _live node1 _skipped [] = (node1, [])
 
-  go usages live node skipped (a@(l,rhs,_) : rest)
+  go usages'' live node2 skipped (a@(l,rhs,_) : rest)
    | cannot_inline            = dont_inline
    | occurs_none              = discard  -- See Note [discard during inlining]
    | occurs_once              = inline_and_discard
@@ -473,16 +473,16 @@ tryToInline platform liveAfter node assigs =
    | otherwise                = dont_inline
    where
         inline_and_discard = go usages' live inl_node skipped rest
-          where usages' = foldLocalRegsUsed platform addUsage usages rhs
+          where usages' = foldLocalRegsUsed platform addUsage usages'' rhs
 
-        discard = go usages live node skipped rest
+        discard = go usages'' live node2 skipped rest
 
-        dont_inline        = keep node  -- don't inline the assignment, keep it
+        dont_inline        = keep node2  -- don't inline the assignment, keep it
         inline_and_keep    = keep inl_node -- inline the assignment, keep it
 
         keep :: CmmNode O x -> (CmmNode O x, Assignments)
         keep node' = (final_node, a : rest')
-          where (final_node, rest') = go usages live' node' (insertLRegSet l skipped) rest
+          where (final_node, rest') = go usages'' live' node' (insertLRegSet l skipped) rest
 
                 -- Avoid discarding of assignments to vars on the rhs.
                 -- See Note [Keeping assignments mentioned in skipped RHSs]
@@ -493,16 +493,16 @@ tryToInline platform liveAfter node assigs =
 
         cannot_inline = skipped `regsUsedIn` rhs -- See Note [dependent assignments]
                         || l `elemLRegSet` skipped
-                        || not (okToInline platform rhs node)
+                        || not (okToInline platform rhs node2)
 
         -- How often is l used in the current node.
-        l_usages = lookupUFM usages l
+        l_usages = lookupUFM usages'' l
         l_live   = l `elemLRegSet` live
 
         occurs_once = not l_live && l_usages == Just 1
         occurs_none = not l_live && l_usages == Nothing
 
-        inl_node = improveConditional (mapExpDeep inl_exp node)
+        inl_node = improveConditional (mapExpDeep inl_exp node2)
 
         inl_exp :: CmmExpr -> CmmExpr
         -- inl_exp is where the inlining actually takes place!
@@ -622,14 +622,14 @@ regsUsedIn :: LRegSet -> CmmExpr -> Bool
 regsUsedIn ls _ | nullLRegSet ls = False
 regsUsedIn ls e = go ls e False
   where use :: LRegSet -> CmmExpr -> Bool -> Bool
-        use ls (CmmReg (CmmLocal l))      _ | l `elemLRegSet` ls = True
-        use ls (CmmRegOff (CmmLocal l) _) _ | l `elemLRegSet` ls = True
+        use ls' (CmmReg (CmmLocal l))      _ | l `elemLRegSet` ls' = True
+        use ls'' (CmmRegOff (CmmLocal l) _) _ | l `elemLRegSet` ls'' = True
         use _ls _ z = z
 
         go :: LRegSet -> CmmExpr -> Bool -> Bool
-        go ls (CmmMachOp _ es)   z = foldr (go ls) z es
-        go ls (CmmLoad addr _ _) z = go ls addr z
-        go ls e                  z = use ls e z
+        go ls1 (CmmMachOp _ es)   z = foldr (go ls1) z es
+        go ls2 (CmmLoad addr _ _) z = go ls2 addr z
+        go ls3 e'                  z = use ls3 e' z
 
 -- we don't inline into CmmUnsafeForeignCall if the expression refers
 -- to global registers.  This is a HACK to avoid global registers
@@ -638,8 +638,8 @@ regsUsedIn ls e = go ls e False
 -- nor the NCG can do it.  See Note [Register parameter passing]
 -- See also GHC.StgToCmm.Foreign.load_args_into_temps.
 okToInline :: Platform -> CmmExpr -> CmmNode e x -> Bool
-okToInline platform expr node@(CmmUnsafeForeignCall{}) =
-    not (globalRegistersConflict platform expr node)
+okToInline platform expr node'@(CmmUnsafeForeignCall{}) =
+    not (globalRegistersConflict platform expr node')
 okToInline _ _ _ = True
 
 -- -----------------------------------------------------------------------------
@@ -692,41 +692,41 @@ Forgetting (C1a) led to bug #26550, in which we incorrectly commuted
 --
 -- See Note [When does an assignment conflict?].
 conflicts :: Platform -> Assignment -> CmmNode O x -> Bool
-conflicts platform assig@(r, rhs, addr) node
+conflicts platform assig@(r, rhs, addr) node'
 
   -- (C1) node defines registers that are either the assigned register or
   -- are used by the rhs of the assignment.
   -- This catches assignments and all three kinds of calls.
   -- See Note [Sinking and calls]
-  | globalRegistersConflict platform rhs   node                     = True
-  | localRegistersConflict  platform assig node                     = True
+  | globalRegistersConflict platform rhs   node'                     = True
+  | localRegistersConflict  platform assig node'                     = True
 
   -- (C2) node uses register defined by assignment
-  | foldRegsUsed platform (\b r' -> r == r' || b) False node        = True
+  | foldRegsUsed platform (\b r' -> r == r' || b) False node'        = True
 
   -- (C3) Node writes to memory that is read by the assignment.
 
   -- (a) a store to an address conflicts with a read of the same memory
-  | CmmStore addr' e _ <- node
+  | CmmStore addr' e _ <- node'
   , memConflicts addr (loadAddr platform addr' (cmmExprWidth platform e)) = True
 
   -- (b) an assignment to Hp/Sp conflicts with a heap/stack read respectively
-  | CmmAssign (CmmGlobal (GlobalRegUse Hp _)) _ <- node
+  | CmmAssign (CmmGlobal (GlobalRegUse Hp _)) _ <- node'
   , memConflicts addr HeapMem
   = True
-  | CmmAssign (CmmGlobal (GlobalRegUse Sp _)) _ <- node
+  | CmmAssign (CmmGlobal (GlobalRegUse Sp _)) _ <- node'
   , memConflicts addr StackMem
   = True
 
   -- (c) foreign calls clobber heap: see Note [Foreign calls clobber heap]
-  | CmmUnsafeForeignCall{} <- node, memConflicts addr AnyMem      = True
+  | CmmUnsafeForeignCall{} <- node', memConflicts addr AnyMem      = True
 
   -- (d) native calls clobber any memory
-  | CmmCall{} <- node, memConflicts addr AnyMem                   = True
+  | CmmCall{} <- node', memConflicts addr AnyMem                   = True
 
   -- (C1c) suspendThread clobbers every global register not backed by a real
   -- register. (It also clobbers heap and stack, but this is handled by (C3)(c) above.)
-  | CmmUnsafeForeignCall (PrimTarget MO_SuspendThread) _ _ <- node
+  | CmmUnsafeForeignCall (PrimTarget MO_SuspendThread) _ _ <- node'
   , foldRegsUsed platform (\b g -> globalRegMaybe platform g == Nothing || b) False rhs
   = True
 
@@ -749,10 +749,10 @@ For T3294 this improves allocation with -O by ~1%.
 --
 -- See (C1) in Note [When does an assignment conflict?].
 globalRegistersConflict :: Platform -> CmmExpr -> CmmNode e x -> Bool
-globalRegistersConflict platform expr node =
+globalRegistersConflict platform expr node' =
    -- See Note [Inlining foldRegsDefd]
    inline foldRegsDefd platform (\b r -> b || globalRegUsedIn platform (globalRegUse_reg r) expr)
-                False node
+                False node'
     -- NB: no need to worry about (C1a), as the LHS of an assignment is always
     -- a local register, never a global register.
 
@@ -761,7 +761,7 @@ globalRegistersConflict platform expr node =
 --
 -- See (C1) in Note [When does an assignment conflict?].
 localRegistersConflict :: Platform -> Assignment -> CmmNode e x -> Bool
-localRegistersConflict platform (r, expr, _) node =
+localRegistersConflict platform (r, expr, _) node' =
     -- See Note [Inlining foldRegsDefd]
     inline foldRegsDefd platform
       (\b r' ->
@@ -769,7 +769,7 @@ localRegistersConflict platform (r, expr, _) node =
         || r' == r -- (C1a)
         || regUsedIn platform (CmmLocal r') expr -- (C1b)
       )
-      False node
+      False node'
 
 {- Note [Sinking and calls]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~

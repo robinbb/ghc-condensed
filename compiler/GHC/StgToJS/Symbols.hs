@@ -37,10 +37,10 @@ word64BS = BSL.toStrict . BSB.toLazyByteString . BSB.word64Hex
 
 -- | Return z-encoded unit:module
 unitModuleStringZ :: Module -> ByteString
-unitModuleStringZ mod = mconcat
-  [ fastZStringToByteString (zEncodeFS (unitIdFS (moduleUnitId mod)))
+unitModuleStringZ mod' = mconcat
+  [ fastZStringToByteString (zEncodeFS (unitIdFS (moduleUnitId mod')))
   , BSC.pack "ZC" -- z-encoding for ":"
-  , fastZStringToByteString (zEncodeFS (moduleNameFS (moduleName mod)))
+  , fastZStringToByteString (zEncodeFS (moduleNameFS (moduleName mod')))
   ]
 
 -- | the global linkable unit of a module exports this symbol, depend on it to
@@ -62,9 +62,9 @@ moduleExportsSymbol m = mkFastStringByteString $ mconcat
 -- | Make JS symbol corresponding to the given Haskell symbol in the given
 -- module
 mkJsSymbolBS :: Bool -> Module -> FastString -> ByteString
-mkJsSymbolBS exported mod s = mconcat
+mkJsSymbolBS exported mod' s = mconcat
   [ if exported then hdB else hddB
-  , unitModuleStringZ mod
+  , unitModuleStringZ mod'
   , BSC.pack "zi" -- z-encoding of "."
   , fastZStringToByteString (zEncodeFS s)
   ]
@@ -72,13 +72,13 @@ mkJsSymbolBS exported mod s = mconcat
 -- | Make JS symbol corresponding to the given Haskell symbol in the given
 -- module
 mkJsSymbol :: Bool -> Module -> FastString -> FastString
-mkJsSymbol exported mod s = mkFastStringByteString (mkJsSymbolBS exported mod s)
+mkJsSymbol exported mod' s = mkFastStringByteString (mkJsSymbolBS exported mod' s)
 
 -- | Make JS symbol for given module and unique.
 mkFreshJsSymbol :: Module -> Int -> FastString
-mkFreshJsSymbol mod i = mkFastStringByteString $ mconcat
+mkFreshJsSymbol mod' i = mkFastStringByteString $ mconcat
   [ hddB
-  , unitModuleStringZ mod
+  , unitModuleStringZ mod'
   , BSC.pack "_"
   , intBS i
   ]
@@ -487,8 +487,8 @@ hdVtArr           = name "h$vt_arr"
 
 
 hdLoads :: Array Int Ident
-hdLoads = listArray (1,32) [ name . mkFastStringByteString $ hdlB <> BSC.pack (show n)
-                           | n <- [1..32::Int]
+hdLoads = listArray (1,32) [ name . mkFastStringByteString $ hdlB <> BSC.pack (show n')
+                           | n' <- [1..32::Int]
                            ]
 
 ----------------------------------------- Precompiled Aps ----------------------

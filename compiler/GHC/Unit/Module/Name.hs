@@ -36,10 +36,10 @@ stableModuleNameCmp :: ModuleName -> ModuleName -> Ordering
 stableModuleNameCmp n1 n2 = moduleNameFS n1 `lexicalCompareFS` moduleNameFS n2
 
 moduleNameFS :: ModuleName -> FastString
-moduleNameFS (ModuleName mod) = mod
+moduleNameFS (ModuleName mod') = mod'
 
 moduleNameString :: ModuleName -> String
-moduleNameString (ModuleName mod) = unpackFS mod
+moduleNameString (ModuleName mod') = unpackFS mod'
 
 mkModuleName :: String -> ModuleName
 mkModuleName s = ModuleName (mkFastString s)

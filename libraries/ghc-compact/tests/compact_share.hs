@@ -16,6 +16,6 @@ main = do
   c <- compact (m1,m2)
   print (length (show (getCompact c)))
   print =<< compactSize c
-  c <- compactWithSharing (m1,m2)
-  print (length (show (getCompact c)))
-  print =<< compactSize c
+  c' <- compactWithSharing (m1,m2)
+  print (length (show (getCompact c')))
+  print =<< compactSize c'

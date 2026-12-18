@@ -698,19 +698,19 @@ role is bizarre and a caller should have to ask for this behavior explicitly.
 -- | Apply a type constructor to a list of coercions. It is the
 -- caller's responsibility to get the roles correct on argument coercions.
 mkTyConAppCo :: HasDebugCallStack => Role -> TyCon -> [Coercion] -> Coercion
-mkTyConAppCo r tc cos
-  | Just co <- tyConAppFunCo_maybe r tc cos
+mkTyConAppCo r tc cos'
+  | Just co <- tyConAppFunCo_maybe r tc cos'
   = co
 
   -- Expand type synonyms
-  | ExpandsSyn tv_co_prs rhs_ty leftover_cos <- expandSynTyCon_maybe tc cos
+  | ExpandsSyn tv_co_prs rhs_ty leftover_cos <- expandSynTyCon_maybe tc cos'
   = mkAppCos (liftCoSubst r (mkLiftingContext tv_co_prs) rhs_ty) leftover_cos
 
-  | Just tys <- reflCos_maybe cos
+  | Just tys <- reflCos_maybe cos'
   = mkReflCo r $! mkTyConApp tc tys
   -- See Note [Refl invariant]
 
-  | otherwise = TyConAppCo r tc cos
+  | otherwise = TyConAppCo r tc cos'
 
 mkFunCoNoFTF :: HasDebugCallStack => Role -> CoercionN -> Coercion -> Coercion -> Coercion
 -- This version of mkFunCo takes no FunTyFlags; it works them out
@@ -758,7 +758,7 @@ mkAppCo co arg = AppCo co  arg
 mkAppCos :: Coercion
          -> [Coercion]
          -> Coercion
-mkAppCos co1 cos = foldl' mkAppCo co1 cos
+mkAppCos co1 cos' = foldl' mkAppCo co1 cos'
 
 assertGoodForAllCo :: HasDebugCallStack
                    => TyCoVar -> ForAllTyFlag -> ForAllTyFlag
@@ -779,7 +779,7 @@ assertGoodForAllCo tcv visL visR kind_co co
     tcv_type      = varType tcv
     tcv_kind_co_agree = case kind_co of
                           MRefl  -> True
-                          MCo co -> tcv_type `eqType` coercionLKind co
+                          MCo co' -> tcv_type `eqType` coercionLKind co'
 
     doc = vcat [ text "Var:" <+> ppr tcv <+> dcolon <+> ppr tcv_type
                , text "Vis:" <+> ppr visL <+> ppr visR
@@ -787,14 +787,14 @@ assertGoodForAllCo tcv visL visR kind_co co
                , text "body_co" <+> ppr co ]
     pp_kind_co = case kind_co of
                     MRefl -> text "MRefl"
-                    MCo co -> ppr co <+> dcolon <+> ppr (coercionKind co)
+                    MCo co'' -> ppr co'' <+> dcolon <+> ppr (coercionKind co'')
 
 mkAxInstRHS :: CoAxiom br -> BranchIndex -> [Type] -> [Coercion] -> Type
 -- Instantiate the axiom with specified types,
 -- returning the instantiated RHS
 -- A companion to mkAxInstCo:
 --    mkAxInstRhs ax index tys = snd (coercionKind (mkAxInstCo ax index tys))
-mkAxInstRHS ax index tys cos
+mkAxInstRHS ax index tys cos'
   = assert (tvs `equalLength` tys1) $
     mkAppTys rhs' tys2
   where
@@ -803,7 +803,7 @@ mkAxInstRHS ax index tys cos
     cvs          = coAxBranchCoVars branch
     (tys1, tys2) = splitAtList tvs tys
     rhs'         = substTyWith tvs tys1 $
-                   substTyWithCoVars cvs cos $
+                   substTyWithCoVars cvs cos' $
                    coAxBranchRHS branch
 
 mkUnbranchedAxInstRHS :: CoAxiom Unbranched -> [Type] -> [Coercion] -> Type
@@ -812,7 +812,7 @@ mkUnbranchedAxInstRHS ax = mkAxInstRHS ax 0
 -- | Return the left-hand type of the axiom, when the axiom is instantiated
 -- at the types given.
 mkAxInstLHS :: CoAxiom br -> BranchIndex -> [Type] -> [Coercion] -> Type
-mkAxInstLHS ax index tys cos
+mkAxInstLHS ax index tys cos'
   = assert (tvs `equalLength` tys1) $
     mkTyConApp fam_tc (lhs_tys `chkAppend` tys2)
   where
@@ -821,7 +821,7 @@ mkAxInstLHS ax index tys cos
     cvs          = coAxBranchCoVars branch
     (tys1, tys2) = splitAtList tvs tys
     lhs_tys      = substTysWith tvs tys1 $
-                   substTysWithCoVars cvs cos $
+                   substTysWithCoVars cvs cos' $
                    coAxBranchLHS branch
     fam_tc       = coAxiomTyCon ax
 
@@ -872,22 +872,22 @@ mkSelCo_maybe cs co
                   (vcat [ ppr tc, ppr arg_cos, ppr r0, ppr i, ppr r ]) $
         Just (arg_cos `getNth` i)
 
-    go cs (SymCo co)  -- Recurse, hoping to get to a TyConAppCo or FunCo
-      = do { co' <- go cs co; return (mkSymCo co') }
+    go cs' (SymCo co'')  -- Recurse, hoping to get to a TyConAppCo or FunCo
+      = do { co' <- go cs' co''; return (mkSymCo co') }
 
-    go cs co
-      | Just (ty, co_role) <- isReflCo_maybe co
-      = Just (mkReflCo (mkSelCoResRole cs co_role) (selectFromType cs ty))
+    go cs'' co1
+      | Just (ty, co_role) <- isReflCo_maybe co1
+      = Just (mkReflCo (mkSelCoResRole cs'' co_role) (selectFromType cs'' ty))
         -- mkSelCoreResRole: The role of the result may not be
         -- be equal to co_role, the role of co, per Note [SelCo].
         -- This was revealed by #23938.
 
-      | Pair ty1 ty2 <- coercionKind co
-      , let sty1    = selectFromType cs ty1
-            sty2    = selectFromType cs ty2
-            co_role = coercionRole co
+      | Pair ty1' ty2' <- coercionKind co1
+      , let sty1    = selectFromType cs'' ty1'
+            sty2    = selectFromType cs'' ty2'
+            co_role = coercionRole co1
       , sty1 `eqType` sty2
-      = Just (mkReflCo (mkSelCoResRole cs co_role) sty1)
+      = Just (mkReflCo (mkSelCoResRole cs'' co_role) sty1)
             -- Checking for fully reflexive-ness (by seeing if sty1=sty2)
             -- is worthwhile, because a non-Refl coercion `co` may well have a
             -- reflexive (SelCo cs co).
@@ -1000,29 +1000,29 @@ setNominalRole_maybe r co
   | r == Nominal = Just co
   | otherwise = setNominalRole_maybe_helper co
   where
-    setNominalRole_maybe_helper (SubCo co)  = Just co
-    setNominalRole_maybe_helper co@(Refl _) = Just co
-    setNominalRole_maybe_helper (GRefl _ ty co) = Just $ GRefl Nominal ty co
-    setNominalRole_maybe_helper (TyConAppCo Representational tc cos)
-      = do { cos' <- zipWithM setNominalRole_maybe (tyConRoleListX Representational tc) cos
+    setNominalRole_maybe_helper (SubCo co')  = Just co'
+    setNominalRole_maybe_helper co''@(Refl _) = Just co''
+    setNominalRole_maybe_helper (GRefl _ ty co3) = Just $ GRefl Nominal ty co3
+    setNominalRole_maybe_helper (TyConAppCo Representational tc cos'')
+      = do { cos' <- zipWithM setNominalRole_maybe (tyConRoleListX Representational tc) cos''
            ; return $ TyConAppCo Nominal tc cos' }
-    setNominalRole_maybe_helper co@(FunCo { fco_role = Representational
+    setNominalRole_maybe_helper co4@(FunCo { fco_role = Representational
                                           , fco_arg = co1, fco_res = co2 })
       = do { co1' <- setNominalRole_maybe Representational co1
            ; co2' <- setNominalRole_maybe Representational co2
-           ; return $ co { fco_role = Nominal, fco_arg = co1', fco_res = co2' }
+           ; return $ co4 { fco_role = Nominal, fco_arg = co1', fco_res = co2' }
            }
-    setNominalRole_maybe_helper (SymCo co)
-      = SymCo <$> setNominalRole_maybe_helper co
+    setNominalRole_maybe_helper (SymCo co5)
+      = SymCo <$> setNominalRole_maybe_helper co5
     setNominalRole_maybe_helper (TransCo co1 co2)
       = TransCo <$> setNominalRole_maybe_helper co1 <*> setNominalRole_maybe_helper co2
     setNominalRole_maybe_helper (AppCo co1 co2)
       = AppCo <$> setNominalRole_maybe_helper co1 <*> pure co2
-    setNominalRole_maybe_helper co@(ForAllCo { fco_visL = visL, fco_visR = visR, fco_body = body_co })
+    setNominalRole_maybe_helper co6@(ForAllCo { fco_visL = visL, fco_visR = visR, fco_body = body_co })
       | visL `eqForAllVis` visR -- See (FC3) in Note [ForAllCo] in GHC.Core.TyCo.Rep
       = do { body_co' <- setNominalRole_maybe_helper body_co
-           ; return (co { fco_body = body_co' }) }
-    setNominalRole_maybe_helper (SelCo cs co) =
+           ; return (co6 { fco_body = body_co' }) }
+    setNominalRole_maybe_helper (SelCo cs co7) =
       -- NB, this case recurses via setNominalRole_maybe, not
       -- setNominalRole_maybe_helper!
       case cs of
@@ -1030,14 +1030,14 @@ setNominalRole_maybe r co
           -- Remember to update the role in SelTyCon to nominal;
           -- not doing this caused #23362.
           -- See the typing rule in Note [SelCo] in GHC.Core.TyCo.Rep.
-          SelCo (SelTyCon n Nominal) <$> setNominalRole_maybe (coercionRole co) co
+          SelCo (SelTyCon n Nominal) <$> setNominalRole_maybe (coercionRole co7) co7
         SelFun fs ->
-          SelCo (SelFun fs) <$> setNominalRole_maybe (coercionRole co) co
+          SelCo (SelFun fs) <$> setNominalRole_maybe (coercionRole co7) co7
         SelForAll ->
-          pprPanic "setNominalRole_maybe: the coercion should already be nominal" (ppr co)
-    setNominalRole_maybe_helper (InstCo co arg)
-      = InstCo <$> setNominalRole_maybe_helper co <*> pure arg
-    setNominalRole_maybe_helper co@(UnivCo { uco_prov = prov })
+          pprPanic "setNominalRole_maybe: the coercion should already be nominal" (ppr co7)
+    setNominalRole_maybe_helper (InstCo co8 arg)
+      = InstCo <$> setNominalRole_maybe_helper co8 <*> pure arg
+    setNominalRole_maybe_helper co9@(UnivCo { uco_prov = prov })
       | case prov of PhantomProv {}    -> False  -- should always be phantom
                      ProofIrrelProv {} -> True   -- it's always safe
                      PluginProv {}     -> False  -- who knows? This choice is conservative.
@@ -1045,7 +1045,7 @@ setNominalRole_maybe r co
                      CanonicalProv {}  -> False  -- representational only; can't make nominal
                      ZappedProv {}     -> False  -- may have been produced by a
                                                  -- representational-only rewrite
-      = Just $ co { uco_role = Nominal }
+      = Just $ co9 { uco_role = Nominal }
     setNominalRole_maybe_helper _ = Nothing
 
 
@@ -1164,7 +1164,7 @@ promoteCoercion co = case co of
 
     GRefl _ _ MRefl -> mkNomReflCo ki1
 
-    GRefl _ _ (MCo co) -> co
+    GRefl _ _ (MCo co'') -> co''
 
     _ | ki1 `eqType` ki2
       -> mkNomReflCo (typeKind ty1)
@@ -1287,8 +1287,8 @@ instCoercions g ws
   where
     go :: (Pair Type, Coercion) -> (Pair Type, Coercion)
        -> Maybe (Pair Type, Coercion)
-    go (g_tys, g) (w_tys, w)
-      = do { g' <- instCoercion g_tys g w
+    go (g_tys, g'') (w_tys, w)
+      = do { g' <- instCoercion g_tys g'' w
            ; return (piResultTy <$> g_tys <*> w_tys, g') }
 
 -- | Creates a new coercion with both of its types casted by different casts
@@ -1351,11 +1351,11 @@ mkFunResCo :: Role -> Id -> Coercion -> Coercion
 -- Given res_co :: res1 ~ res2,
 --   mkFunResCo r m arg res_co :: (arg -> res1) ~r (arg -> res2)
 -- Reflexive in the multiplicity argument
-mkFunResCo role id res_co
+mkFunResCo role id' res_co
   = mkFunCoNoFTF role mult arg_co res_co
   where
-    arg_co = mkReflCo role (varType id)
-    mult   = multToCo (idMult id)
+    arg_co = mkReflCo role (varType id')
+    mult   = multToCo (idMult id')
 
 -- mkCoCast (c :: s1 ~?r t1) (g :: (s1 ~?r t1) ~#R (s2 ~?r t2)) :: s2 ~?r t2
 -- The first coercion might be lifted or unlifted; thus the ~? above
@@ -1491,15 +1491,15 @@ topNormaliseTypeX stepper plus ty
  | otherwise
  = Nothing
  where
-    go rec_nts ev ty
-      | Just (tc, tys) <- splitTyConApp_maybe ty
+    go rec_nts ev ty''
+      | Just (tc, tys) <- splitTyConApp_maybe ty''
       = case stepper rec_nts tc tys of
           NS_Step rec_nts' ty' ev' -> go rec_nts' (ev `plus` ev') ty'
-          NS_Done  -> Just (ev, ty)
+          NS_Done  -> Just (ev, ty'')
           NS_Abort -> Nothing
 
       | otherwise
-      = Just (ev, ty)
+      = Just (ev, ty'')
 
 topNormaliseNewType_maybe :: Type -> Maybe (Coercion, Type)
 -- ^ Sometimes we want to look through a @newtype@ and get its associated coercion.
@@ -1638,8 +1638,8 @@ liftCoSubstWithEx univs omegas exs rhos
     in (ty_co_subst psi Representational, substTys (lcSubstRight psi) (mkTyCoVarTys exs))
 
 liftCoSubstWith :: Role -> [TyCoVar] -> [Coercion] -> Type -> Coercion
-liftCoSubstWith r tvs cos ty
-  = liftCoSubst r (mkLiftingContext $ zipEqual tvs cos) ty
+liftCoSubstWith r tvs cos' ty
+  = liftCoSubst r (mkLiftingContext $ zipEqual tvs cos') ty
 
 -- | @liftCoSubst role lc ty@ produces a coercion (at role @role@)
 -- that coerces between @lc_left(ty)@ and @lc_right(ty)@, where
@@ -1759,17 +1759,17 @@ ty_co_subst !lc role ty
   = go role ty
   where
     go :: Role -> Type -> Coercion
-    go r ty                 | Just ty' <- coreView ty
+    go r ty''                 | Just ty' <- coreView ty''
                             = go r ty'
-    go Phantom ty           = lift_phantom ty
+    go Phantom ty3           = lift_phantom ty3
     go r (TyVarTy tv)       = expectJust $
                               liftCoSubstTyVar lc r tv
     go r (AppTy ty1 ty2)    = mkAppCo (go r ty1) (go Nominal ty2)
     go r (TyConApp tc tys)  = mkTyConAppCo r tc (zipWith go (tyConRoleListX r tc) tys)
     go r (FunTy af w t1 t2) = mkFunCo r af (go Nominal w) (go r t1) (go r t2)
-    go r t@(ForAllTy (Bndr v vis) ty)
+    go r t@(ForAllTy (Bndr v vis) ty4)
        = let (lc', v', k_co) = liftCoSubstVarBndr lc v
-             body_co = ty_co_subst lc' r ty
+             body_co = ty_co_subst lc' r ty4
              k_mco = kindCoToMKindCo k_co
          in if isTyVar v' || almostDevoidCoVarOfCo v' body_co
            -- Lifting a ForAllTy over a coercion variable could fail as ForAllCo
@@ -1780,17 +1780,17 @@ ty_co_subst !lc role ty
            -- panic than fall into it.
          then mkForAllCo v' vis vis k_mco body_co
          else pprPanic "ty_co_subst: covar is not almost devoid" (ppr t)
-    go r ty@(LitTy {})     = assert (r == Nominal) $
-                             mkNomReflCo ty
-    go r (CastTy ty co)    = castCoercionKind (go r ty) (substLeftCo lc co)
+    go r ty5@(LitTy {})     = assert (r == Nominal) $
+                             mkNomReflCo ty5
+    go r (CastTy ty6 co)    = castCoercionKind (go r ty6) (substLeftCo lc co)
                                                         (substRightCo lc co)
     go r (CoercionTy co)   = mkProofIrrelCo r kco (substLeftCo lc co)
                                                   (substRightCo lc co)
       where kco = go Nominal (coercionType co)
 
-    lift_phantom ty = mkPhantomCo (go Nominal (typeKind ty))
-                                  (substTy (lcSubstLeft  lc) ty)
-                                  (substTy (lcSubstRight lc) ty)
+    lift_phantom ty7 = mkPhantomCo (go Nominal (typeKind ty7))
+                                  (substTy (lcSubstLeft  lc) ty7)
+                                  (substTy (lcSubstRight lc) ty7)
 
 {-
 Note [liftCoSubstTyVar]
@@ -2063,7 +2063,7 @@ coercion_lr_kind which orig_co
     go (Refl ty)              = ty
     go (GRefl _ ty MRefl)     = ty
     go (GRefl _ ty (MCo co1)) = pickLR which (ty, mkCastTy ty co1)
-    go (TyConAppCo _ tc cos)  = mkTyConApp tc (map go cos)
+    go (TyConAppCo _ tc cos')  = mkTyConApp tc (map go cos')
     go (AppCo co1 co2)        = mkAppTy (go co1) (go co2)
     go (CoVarCo cv)           = go_covar cv
     go (HoleCo h)             = go_covar (coHoleCoVar h)
@@ -2074,7 +2074,7 @@ coercion_lr_kind which orig_co
     go (KindCo co)            = typeKind (go co)
     go (SubCo co)             = go co
     go (SelCo d co)           = selectFromType d (go co)
-    go (AxiomCo ax cos)       = go_ax ax cos
+    go (AxiomCo ax cos'')       = go_ax ax cos''
 
     go (UnivCo { uco_lty = lty, uco_rty = rty})
       = pickLR which (lty, rty)
@@ -2106,11 +2106,11 @@ coercion_lr_kind which orig_co
     go_app co              args = piResultTys (go co) args
 
     -------------
-    go_ax axr@(BuiltInFamRew  bif) cos  = check_bif_res axr (bifrw_proves  bif (map coercionKind cos))
+    go_ax axr@(BuiltInFamRew  bif) cos2  = check_bif_res axr (bifrw_proves  bif (map coercionKind cos2))
     go_ax axr@(BuiltInFamInj bif) [co]  = check_bif_res axr (bifinj_proves bif (coercionKind co))
     go_ax axr@(BuiltInFamInj {})  _     = crash axr
-    go_ax     (UnbranchedAxiom ax) cos  = go_branch ax (coAxiomSingleBranch ax) cos
-    go_ax     (BranchedAxiom ax i) cos  = go_branch ax (coAxiomNthBranch ax i)  cos
+    go_ax     (UnbranchedAxiom ax) cos3  = go_branch ax (coAxiomSingleBranch ax) cos3
+    go_ax     (BranchedAxiom ax i) cos4  = go_branch ax (coAxiomNthBranch ax i)  cos4
 
     -------------
     check_bif_res _   (Just (Pair lhs rhs)) = pickLR which (lhs,rhs)
@@ -2122,8 +2122,8 @@ coercion_lr_kind which orig_co
     -------------
     go_branch :: CoAxiom br -> CoAxBranch -> [Coercion] -> Type
     go_branch ax (CoAxBranch { cab_tvs = tvs, cab_cvs = cvs
-                             , cab_lhs = lhs_tys, cab_rhs = rhs_ty }) cos
-      = assert (cos `equalLength` tcvs) $
+                             , cab_lhs = lhs_tys, cab_rhs = rhs_ty }) cos5
+      = assert (cos5 `equalLength` tcvs) $
                   -- Invariant of AxiomRuleCo: cos should
                   -- exactly saturate the axiom branch
         let (tys1, cotys1) = splitAtList tvs tys
@@ -2139,7 +2139,7 @@ coercion_lr_kind which orig_co
        tc   = coAxiomTyCon ax
        tcvs | null cvs  = tvs  -- Very common case (currently always!)
             | otherwise = tvs ++ cvs
-       tys = map go cos
+       tys = map go cos5
 
     -------------
     go_forall_right subst (ForAllCo { fco_tcv = tv1, fco_visR = visR

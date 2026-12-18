@@ -198,7 +198,7 @@ stringToDfaViz = dfaToGraphViz . stringToDfa
 
 -- Dump a Control Flow Graph as GraphViz with extended information
 stringToDetailedCfgViz :: String -> String
-stringToDetailedCfgViz scriptString = cfgToGraphVizWith nodeLabel graph
+stringToDetailedCfgViz scriptString = cfgToGraphVizWith nodeLabel graph'
   where
     ast :: Token
     ast = stringToAst scriptString
@@ -206,8 +206,8 @@ stringToDetailedCfgViz scriptString = cfgToGraphVizWith nodeLabel graph
     cfgResult :: CFGResult
     cfgResult = astToCfgResult ast
 
-    graph :: CFGraph
-    graph = cfGraph cfgResult
+    graph' :: CFGraph
+    graph' = cfGraph cfgResult
 
     idToToken :: M.Map Id Token
     idToToken = M.fromList $ execWriter $ doAnalysis (\c -> tell [(getId c, c)]) ast
@@ -249,14 +249,14 @@ stringToDetailedCfgViz scriptString = cfgToGraphVizWith nodeLabel graph
 dfaToGraphViz :: CF.CFGAnalysis -> String
 dfaToGraphViz analysis = cfgToGraphVizWith label $ CF.graph analysis
   where
-    label (node, label) =
+    label (node, label') =
         let
-            desc = show node ++ ". " ++ show label
+            desc = show node ++ ". " ++ show label'
         in
             fromMaybe ("No DFA available\n\n" ++ desc) $ do
-                (pre, post) <- M.lookup node $ CF.nodeToData analysis
+                (pre'', post) <- M.lookup node $ CF.nodeToData analysis
                 return $ unlines [
-                    "Precondition: " ++ show pre,
+                    "Precondition: " ++ show pre'',
                     "",
                     desc,
                     "",
@@ -266,11 +266,11 @@ dfaToGraphViz analysis = cfgToGraphVizWith label $ CF.graph analysis
 
 -- Dump an Control Flow Graph to GraphViz with a given node formatter
 cfgToGraphVizWith :: (LNode CFNode -> String) -> CFGraph -> String
-cfgToGraphVizWith nodeLabel graph = concat [
+cfgToGraphVizWith nodeLabel graph' = concat [
     "digraph {\n",
-    concatMap dumpNode (labNodes graph),
-    concatMap dumpLink (labEdges graph),
-    tagVizEntries graph,
+    concatMap dumpNode (labNodes graph'),
+    concatMap dumpLink (labEdges graph'),
+    tagVizEntries graph',
     "}\n"
     ]
   where
@@ -317,9 +317,9 @@ astToGraphViz token = concat [
 
 -- For each entry point, set the rank so that they'll align in the graph
 tagVizEntries :: CFGraph -> String
-tagVizEntries graph = "{ rank=same " ++ rank ++ " }"
+tagVizEntries graph' = "{ rank=same " ++ rank ++ " }"
   where
-    entries = mapMaybe find $ labNodes graph
-    find (node, CFEntryPoint name) = return (node, name)
-    find _ = Nothing
+    entries = mapMaybe find' $ labNodes graph'
+    find' (node, CFEntryPoint name) = return (node, name)
+    find' _ = Nothing
     rank = unwords $ map (\(c, _) -> show c) entries

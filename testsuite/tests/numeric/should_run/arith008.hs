@@ -30,4 +30,4 @@ showL _ []     = showString "[]"
 showL showx (x:xs) = showChar '[' . showx x . showl xs
   where
     showl []     = showChar ']'
-    showl (x:xs) = showString ",\n" . showx x . showl xs
+    showl (x':xs') = showString ",\n" . showx x' . showl xs'

@@ -1065,7 +1065,7 @@ type
     f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
-            f_strict a_f a_x=miraseq a_x (a_f a_x)
+            f_strict a_f a_x'=miraseq a_x' (a_f a_x')
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
@@ -1085,7 +1085,7 @@ type
     f_index a_x=
         let {
             f_f _ []=[];
-            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f a_n (_:a_x'')=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x'')
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -1105,8 +1105,8 @@ type
     f_layn a_x=
         let {
             f_f _ []=[];
-            f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
-                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
+            f_f a_n (a_a:a_x1)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
+                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x1))))
          } in  f_f (1 :: Int) a_x;
     f_letter::Char -> Bool;
     f_letter a_c=

@@ -363,28 +363,28 @@ pprReg w r = case r of
 
   where
     ppr_reg_no :: Width -> Int -> doc
-    ppr_reg_no w 31
-         | w == W64 = text "sp"
-         | w == W32 = text "wsp"
+    ppr_reg_no w' 31
+         | w' == W64 = text "sp"
+         | w' == W32 = text "wsp"
 
     -- See Note [AArch64 Register assignments]
-    ppr_reg_no w i
-         | i < 0, w == W32 = text "wzr"
-         | i < 0, w == W64 = text "xzr"
-         | i < 0 = pprPanic "Invalid Zero Reg" (ppr w <+> int i)
+    ppr_reg_no w'' i
+         | i < 0, w'' == W32 = text "wzr"
+         | i < 0, w'' == W64 = text "xzr"
+         | i < 0 = pprPanic "Invalid Zero Reg" (ppr w'' <+> int i)
          -- General Purpose Registers
-         | i <= 31, w == W8  = text "w" <> int i      -- there are no byte or half
-         | i <= 31, w == W16 = text "w" <> int i      -- words... word will do.
-         | i <= 31, w == W32 = text "w" <> int i
-         | i <= 31, w == W64 = text "x" <> int i
-         | i <= 31 = pprPanic "Invalid Reg" (ppr w <+> int i)
+         | i <= 31, w'' == W8  = text "w" <> int i      -- there are no byte or half
+         | i <= 31, w'' == W16 = text "w" <> int i      -- words... word will do.
+         | i <= 31, w'' == W32 = text "w" <> int i
+         | i <= 31, w'' == W64 = text "x" <> int i
+         | i <= 31 = pprPanic "Invalid Reg" (ppr w'' <+> int i)
          -- Floating Point Registers
-         | i <= 63, w == W8  = text "b" <> int (i-32)
-         | i <= 63, w == W16 = text "h" <> int (i-32)
-         | i <= 63, w == W32 = text "s" <> int (i-32)
-         | i <= 63, w == W64 = text "d" <> int (i-32)
-         | i <= 63, w == W128= text "q" <> int (i-32)
-         | otherwise = text "very naughty AArch64 register" <+> parens (text (show w) <+> int i)
+         | i <= 63, w'' == W8  = text "b" <> int (i-32)
+         | i <= 63, w'' == W16 = text "h" <> int (i-32)
+         | i <= 63, w'' == W32 = text "s" <> int (i-32)
+         | i <= 63, w'' == W64 = text "d" <> int (i-32)
+         | i <= 63, w'' == W128= text "q" <> int (i-32)
+         | otherwise = text "very naughty AArch64 register" <+> parens (text (show w'') <+> int i)
 
 pprFormatOp :: IsLine doc => Platform -> Format -> Operand -> doc
 pprFormatOp plat fmt op = case op of
@@ -409,27 +409,27 @@ pprFormatReg fmt w r = case r of
 
   where
     ppr_reg_no :: Width -> Int -> doc
-    ppr_reg_no w 31
-         | w == W64 = text "sp"
-         | w == W32 = text "wsp"
+    ppr_reg_no w' 31
+         | w' == W64 = text "sp"
+         | w' == W32 = text "wsp"
 
     -- See Note [AArch64 Register assignments]
-    ppr_reg_no w i
-         | i < 0, w == W32 = text "wzr"
-         | i < 0, w == W64 = text "xzr"
-         | i < 0 = pprPanic "Invalid Zero Reg" (ppr w <+> int i)
+    ppr_reg_no w'' i
+         | i < 0, w'' == W32 = text "wzr"
+         | i < 0, w'' == W64 = text "xzr"
+         | i < 0 = pprPanic "Invalid Zero Reg" (ppr w'' <+> int i)
          -- General Purpose Registers
-         | i <= 31, w == W8  = text "w" <> int i      -- there are no byte or half
-         | i <= 31, w == W16 = text "w" <> int i      -- words... word will do.
-         | i <= 31, w == W32 = text "w" <> int i
-         | i <= 31, w == W64 = text "x" <> int i
-         | i <= 31 = pprPanic "Invalid Reg" (ppr w <+> int i)
+         | i <= 31, w'' == W8  = text "w" <> int i      -- there are no byte or half
+         | i <= 31, w'' == W16 = text "w" <> int i      -- words... word will do.
+         | i <= 31, w'' == W32 = text "w" <> int i
+         | i <= 31, w'' == W64 = text "x" <> int i
+         | i <= 31 = pprPanic "Invalid Reg" (ppr w'' <+> int i)
          -- Floating Point Registers
-         | i <= 63, w == W8  = text "b" <> int (i-32)
-         | i <= 63, w == W16 = text "h" <> int (i-32)
-         | i <= 63, w == W32 = text "s" <> int (i-32)
-         | i <= 63, w == W64 = text "d" <> int (i-32)
-         | i <= 63, w == W128 = case fmt of
+         | i <= 63, w'' == W8  = text "b" <> int (i-32)
+         | i <= 63, w'' == W16 = text "h" <> int (i-32)
+         | i <= 63, w'' == W32 = text "s" <> int (i-32)
+         | i <= 63, w'' == W64 = text "d" <> int (i-32)
+         | i <= 63, w'' == W128 = case fmt of
             VecFormat 16 FmtInt8 -> text "v" <> int (i-32) <> text ".16b"
             VecFormat 8 FmtInt16 -> text "v" <> int (i-32) <> text ".8h"
             VecFormat 4 FmtInt32 -> text "v" <> int (i-32) <> text ".4s"
@@ -437,7 +437,7 @@ pprFormatReg fmt w r = case r of
             VecFormat 4 FmtFloat -> text "v" <> int (i-32) <> text ".4s"
             VecFormat 2 FmtDouble -> text "v" <> int (i-32) <> text ".2d"
             _ -> text "q" <> int (i-32)
-         | otherwise = text "very naughty AArch64 register" <+> parens (text (show w) <+> int i)
+         | otherwise = text "very naughty AArch64 register" <+> parens (text (show w'') <+> int i)
 
 isFloatOp :: Operand -> Bool
 isFloatOp (OpReg w (RegReal (RealRegSingle i))) | i > 31, w /= W128 = True

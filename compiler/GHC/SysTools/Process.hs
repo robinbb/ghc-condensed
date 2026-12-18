@@ -62,9 +62,9 @@ enableProcessJobs opts = opts { use_process_jobs = True }
 readCreateProcessWithExitCode'
     :: CreateProcess
     -> IO (ExitCode, String)    -- ^ stdout
-readCreateProcessWithExitCode' proc = do
+readCreateProcessWithExitCode' proc' = do
     (_, Just outh, _, pid) <-
-        createProcess $ enableProcessJobs $ proc{ std_out = CreatePipe }
+        createProcess $ enableProcessJobs $ proc'{ std_out = CreatePipe }
 
     -- fork off a thread to start consuming the output
     outMVar <- newEmptyMVar
@@ -148,15 +148,15 @@ runSomethingResponseFile
 runSomethingResponseFile logger tmpfs tmp_dir filter_fn phase_name pgm args mb_env =
     runSomethingWith logger phase_name pgm args $ \real_args -> do
         fp <- getResponseFile real_args
-        let args = ['@':fp]
-        r <- builderMainLoop logger filter_fn pgm args Nothing mb_env
+        let args' = ['@':fp]
+        r <- builderMainLoop logger filter_fn pgm args' Nothing mb_env
         return (r,())
   where
-    getResponseFile args = do
+    getResponseFile args'' = do
       fp <- newTempName logger tmpfs tmp_dir TFL_CurrentModule "rsp"
       withFile fp WriteMode $ \h -> do
           hSetEncoding h utf8
-          hPutStr h $ unlines $ map escape args
+          hPutStr h $ unlines $ map escape args''
       return fp
 
     -- Note: Response files have backslash-escaping, double quoting, and are
@@ -204,8 +204,8 @@ runSomethingWith logger phase_name pgm args io = do
   traceCmd logger phase_name cmdLine $ handleProc pgm phase_name $ io real_args
 
 handleProc :: String -> String -> IO (ExitCode, r) -> IO r
-handleProc pgm phase_name proc = do
-    (rc, r) <- proc `catchIO` handler
+handleProc pgm phase_name proc' = do
+    (rc, r) <- proc' `catchIO` handler
     case rc of
       ExitSuccess{} -> return r
       ExitFailure n -> throwGhcExceptionIO (
@@ -287,13 +287,13 @@ builderMainLoop logger filter_fn pgm real_args mb_cwd mb_env = withPipe $ \ (rea
     processBuildMessage :: ExitCode -> BuildMessage -> IO ()
     processBuildMessage code msg = do
       case msg of
-        BuildMsg msg -> do
-          logInfo logger $ withPprStyle defaultUserStyle msg
-        BuildError loc msg -> do
+        BuildMsg msg' -> do
+          logInfo logger $ withPprStyle defaultUserStyle msg'
+        BuildError loc msg'' -> do
           let reason = case code of
                 ExitSuccess   -> WarningWithoutFlag
                 ExitFailure{} -> ErrorWithoutFlag
-          reportDiagnostic logger neverQualify emptyDiagOpts (mkSrcSpan loc loc) reason msg
+          reportDiagnostic logger neverQualify emptyDiagOpts (mkSrcSpan loc loc) reason msg''
 
 parseBuildMessages :: [String] -> [BuildMessage]
 parseBuildMessages str = loop str Nothing

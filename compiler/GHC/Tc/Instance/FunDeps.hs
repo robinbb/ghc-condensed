@@ -183,10 +183,10 @@ NOTA BENE:
 instFD :: FunDep TyVar -> [TyVar] -> [Type] -> FunDep Type
 -- (instFD fd tvs tys) returns fd instantiated with (tvs -> tys)
 instFD (ls,rs) tvs tys
-  = (map lookup ls, map lookup rs)
+  = (map lookup' ls, map lookup' rs)
   where
     env       = zipVarEnv tvs tys
-    lookup tv = lookupVarEnv_NF env tv
+    lookup' tv = lookupVarEnv_NF env tv
 
 zipAndComputeFDEqs :: (Type -> Type -> Bool) -- Discard this FDEq if true
                    -> [Type] -> [Type]
@@ -554,24 +554,24 @@ closeWrtFunDeps preds fixed_tvs
                 $ fixVarSet extend fixed_tvs
   where
 
-    extend fixed_tvs = foldl' add fixed_tvs tv_fds
+    extend fixed_tvs' = foldl' add fixed_tvs' tv_fds
        where
-          add fixed_tvs (ls,rs)
-            | ls `subVarSet` fixed_tvs = fixed_tvs `unionVarSet` closeOverKinds rs
-            | otherwise                = fixed_tvs
+          add fixed_tvs'' (ls,rs)
+            | ls `subVarSet` fixed_tvs'' = fixed_tvs'' `unionVarSet` closeOverKinds rs
+            | otherwise                = fixed_tvs''
             -- closeOverKinds: see Note [Closing over kinds in coverage]
 
     tv_fds  :: [(TyCoVarSet,TyCoVarSet)]
     tv_fds  = [ (tyCoVarsOfTypes ls, injectiveVarsOfTypes True rs)
                   -- See Note [Care with type functions]
-              | pred <- preds
-              , pred' <- pred : transSuperClasses pred
+              | pred'' <- preds
+              , pred' <- pred'' : transSuperClasses pred''
                    -- Look for fundeps in superclasses too
               , (ls, rs) <- determined pred' ]
 
     determined :: PredType -> [([Type],[Type])]
-    determined pred
-       = case classifyPredType pred of
+    determined pred1
+       = case classifyPredType pred1 of
             EqPred NomEq t1 t2 -> [([t1],[t2]), ([t2],[t1])]
                -- See Note [Equality superclasses]
 

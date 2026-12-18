@@ -63,7 +63,7 @@ testBuildArgs
     -> IO () -- ^ Sleep function, driven by passing @--sleep@
     -> IO ()
 testBuildArgs f opts g = shakenEx False opts f
-    (\os args -> if null args then g os else want args >> withoutActions (g os))
+    (\os' args -> if null args then g os' else want args >> withoutActions (g os'))
 
 testBuild
     :: (([String] -> IO ()) -> IO ()) -- ^ The test driver
@@ -91,7 +91,7 @@ shakenEx reenter options test rules sleeper = do
     name:args <- getArgs
     putStrLn $ "## BUILD " ++ unwords (name:args)
     let forward = "--forward" `elem` args
-    args <- pure $ delete "--forward" args
+    args3 <- pure $ delete "--forward" args
     let out = "output/" ++ name ++ "/"
     let change = if not reenter then withCurrentDirectory out else id
     let clean = do
@@ -102,44 +102,44 @@ shakenEx reenter options test rules sleeper = do
                 removePathForcibly now
                 createDirectoryRecursive now
     unless reenter $ createDirectoryRecursive out
-    case args of
+    case args3 of
         "test":_ -> do
             putStrLn $ "## TESTING " ++ name
-            change $ test (\args -> withArgs (name:args) $ shakenEx True options test rules sleeper)
+            change $ test (\args' -> withArgs (name:args') $ shakenEx True options test rules sleeper)
             putStrLn $ "## FINISHED TESTING " ++ name
 
-        "clean":args -> do
-            when (args /= []) $ fail "Unexpected additional arguments to 'clean'"
+        "clean":args'' -> do
+            when (args'' /= []) $ fail "Unexpected additional arguments to 'clean'"
             change clean
 
-        "perturb":args -> forever $ do
+        "perturb":args1 -> forever $ do
             del <- removeFilesRandom out
             threads <- randomRIO (1,4)
             putStrLn $ "## TESTING PERTURBATION (" ++ show del ++ " files, " ++ show threads ++ " threads)"
-            shake shakeOptions{shakeFiles=out, shakeThreads=threads, shakeVerbosity=Error} $ rules [] args
+            shake shakeOptions{shakeFiles=out, shakeThreads=threads, shakeVerbosity=Error} $ rules [] args1
 
-        args -> change $ do
+        args2 -> change $ do
             t <- tracker
             opts <- pure shakeOptions{shakeFiles = "."}
             cwd <- getCurrentDirectory
-            opts <- pure $ if forward then forwardOptions opts{shakeLintInside=[""]} else opts
+            opts' <- pure $ if forward then forwardOptions opts{shakeLintInside=[""]} else opts
                 {shakeLint = Just t
                 ,shakeLintInside = [cwd </> ".." </> ".."]
                 ,shakeLintIgnore = [".cabal-sandbox/**",".stack-work/**","../../.stack-work/**"]}
-            withArgs args $ do
+            withArgs args2 $ do
                 let optionsBuiltin = optionsEnumDesc
                         [(Clean, "Clean before building.")
                         ,(Sleep, "Pause before executing.")
                         ,(UsePredicate, "Use &?> in preference to &%>")]
-                shakeArgsOptionsWith opts (optionsBuiltin `mergeOptDescr` options) $ \so extra files -> do
+                shakeArgsOptionsWith opts' (optionsBuiltin `mergeOptDescr` options) $ \so extra files -> do
                     let (extra1, extra2) = partitionEithers extra
                     when (Clean `elem` extra1) clean
                     when (Sleep `elem` extra1) sleeper
-                    so <- pure $ if UsePredicate `notElem` extra1 then so else
+                    so' <- pure $ if UsePredicate `notElem` extra1 then so else
                         so{shakeExtra = addShakeExtra UsePredicateYes $ shakeExtra so}
                     if "clean" `elem` files then
                         clean >> pure Nothing
-                    else pure $ Just $ (,) so $ do
+                    else pure $ Just $ (,) so' $ do
                         -- if you have passed sleep, suppress the "no actions" warning
                         when (Sleep `elem` extra1) $ action $ pure ()
                         rules extra2 files
@@ -195,7 +195,7 @@ assertBool :: Bool -> String -> IO ()
 assertBool b msg = unless b $ assertFail msg
 
 assertBoolIO :: IO Bool -> String -> IO ()
-assertBoolIO b msg = do b <- b; assertBool b msg
+assertBoolIO b msg = do b' <- b; assertBool b' msg
 
 infix 4 ===
 
@@ -221,20 +221,20 @@ assertWithin n act = do
         Just v -> pure v
 
 assertContents :: FilePath -> String -> IO ()
-assertContents file want = do
+assertContents file want' = do
     got <- IO.readFile' file
-    assertBool (want == got) $ "File contents are wrong: " ++ file ++ "\nWANT: " ++ want ++ "\nGOT: " ++ got
+    assertBool (want' == got) $ "File contents are wrong: " ++ file ++ "\nWANT: " ++ want' ++ "\nGOT: " ++ got
 
 assertContentsInfix :: FilePath -> String -> IO ()
-assertContentsInfix file want = do
+assertContentsInfix file want' = do
     got <- IO.readFile' file
-    assertBool (want `isInfixOf` got) $ "File contents are wrong: " ++ file ++ "\nWANT (infix): " ++ want ++ "\nGOT: " ++ got
+    assertBool (want' `isInfixOf` got) $ "File contents are wrong: " ++ file ++ "\nWANT (infix): " ++ want' ++ "\nGOT: " ++ got
 
 assertContentsOn :: (String -> String) -> FilePath -> String -> IO ()
-assertContentsOn f file want = do
+assertContentsOn f file want' = do
     got <- IO.readFile' file
-    assertBool (f want == f got) $ "File contents are wrong: " ++ file ++ "\nWANT: " ++ want ++ "\nGOT: " ++ got ++
-                                   "\nWANT (transformed): " ++ f want ++ "\nGOT (transformed): " ++ f got
+    assertBool (f want' == f got) $ "File contents are wrong: " ++ file ++ "\nWANT: " ++ want' ++ "\nGOT: " ++ got ++
+                                   "\nWANT (transformed): " ++ f want' ++ "\nGOT (transformed): " ++ f got
 
 assertContentsWords :: FilePath -> String -> IO ()
 assertContentsWords = assertContentsOn (unwords . words)
@@ -258,10 +258,10 @@ assertTimings build expect = do
     build ["--report=report.json","--no-build"]
     src <- IO.readFile' "report.json"
     let f ('[':'\"':xs)
-            | (name,_:',':xs) <- break (== '\"') xs
-            , num <- takeWhile (`notElem` ",]") xs
-            , Just num <- readMaybe num
-            = (name, num :: Double)
+            | (name,_:',':xs') <- break (== '\"') xs
+            , num <- takeWhile (`notElem` ",]") xs'
+            , Just num' <- readMaybe num
+            = (name, num' :: Double)
         f x = error $ "Failed to parse JSON output in assertTimings, " ++ show x
     let got = [f x | x <- map drop1 $ lines src, x /= ""]
     forM_ expect $ \(name, val) ->
@@ -359,9 +359,9 @@ instance forall a . Typeable a => Binary (BinarySentinel a) where
     put (BinarySentinel ()) = put $ show (typeRep (Proxy :: Proxy a))
     get = do
         x <- get
-        let want = show (typeRep (Proxy :: Proxy a))
-        if x == want then pure $ BinarySentinel () else
-            error $ "BinarySentinel failed, got " ++ show x ++ " but wanted " ++ show want
+        let want' = show (typeRep (Proxy :: Proxy a))
+        if x == want' then pure $ BinarySentinel () else
+            error $ "BinarySentinel failed, got " ++ show x ++ " but wanted " ++ show want'
 
 newtype RandomType = RandomType (BinarySentinel ())
     deriving (Eq,Show,NFData,Hashable,Binary)

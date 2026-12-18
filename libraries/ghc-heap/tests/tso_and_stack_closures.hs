@@ -190,7 +190,7 @@ createAndUnpackTSOAndSTACKClosure = do
 
                                     pointersSize :: Int <- fromIntegral <$> peek ptrClosurePointersSize
                                     ptrPtrPointers :: Ptr (Ptr Any) <- peek ptrPtrPtrClosurePointers
-                                    ptrPtrPointers :: [Ptr Any] <- sequence
+                                    ptrPtrPointers' :: [Ptr Any] <- sequence
                                         [ peekElemOff ptrPtrPointers i
                                         | i <- [0..pointersSize-1]
                                         ]
@@ -198,7 +198,7 @@ createAndUnpackTSOAndSTACKClosure = do
                                     getClosureDataFromHeapRep
                                         heapRep
                                         ptrInfoTable
-                                        ptrPtrPointers
+                                        ptrPtrPointers'
 
                             tso <- fromHeapRep
                                 ptrPtrTsoInfoTable

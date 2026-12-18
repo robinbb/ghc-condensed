@@ -555,7 +555,7 @@ simpl_wrk _ []
    = []
 
 simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) O_rep [])) :
-              (Real _   _ (Insn (SomeAnns []) o_op [])) : lines)
+              (Real _   _ (Insn (SomeAnns []) o_op [])) : lines')
    | o_op `elem` [O_movsl, O_movsw, O_movsb,
                   O_stosl, O_stosw, O_stosb]
    = let (l1,l2)
@@ -567,11 +567,11 @@ simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) O_rep [])) :
             = Real ln cc (Insn DontAnnMe oc ops)
          mkInsnA oc ops
             = Real ln cc (Insn (SomeAnns []) oc ops)
-         mkLabelD ln
-            = Pseudo ln (mk_arch_label_def (labelName ln))
-         mkLabelU ln
+         mkLabelD ln'
+            = Pseudo ln' (mk_arch_label_def (labelName ln'))
+         mkLabelU ln''
             = OP_D (Const [Pos (UF_LABEL
-                               (mk_arch_label_use (labelName ln)))])
+                               (mk_arch_label_use (labelName ln'')))])
      in
          [mkInsn   O_pushfl  [],
           mkLabelD l1,
@@ -583,10 +583,10 @@ simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) O_rep [])) :
           mkLabelD l2,
           mkInsn   O_popfl   []
          ]
-         ++ simpl_wrk (lc+2) lines
+         ++ simpl_wrk (lc+2) lines'
 
 simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) o_reppy [])) :
-              (Real _   _ (Insn (SomeAnns []) o_op [])) : lines)
+              (Real _   _ (Insn (SomeAnns []) o_op [])) : lines')
    | o_reppy `elem` [O_repz, O_repnz]
      && o_op `elem` [O_cmpsb, O_scasb] -- also w and l sizes
    = let o_exit
@@ -607,11 +607,11 @@ simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) o_reppy [])) :
             = Real ln cc (Insn DontAnnMe oc ops)
          mkInsnA oc ops
             = Real ln cc (Insn (SomeAnns []) oc ops)
-         mkLabelD ln
-            = Pseudo ln (mk_arch_label_def (labelName ln))
-         mkLabelU ln
+         mkLabelD ln'
+            = Pseudo ln' (mk_arch_label_def (labelName ln'))
+         mkLabelU ln''
             = OP_D (Const [Pos (UF_LABEL
-                               (mk_arch_label_use (labelName ln)))])
+                               (mk_arch_label_use (labelName ln'')))])
 
 
      in
@@ -630,15 +630,15 @@ simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) o_reppy [])) :
           mkInsn   O_popfl  [],
           mkLabelD l3
          ]
-         ++ simpl_wrk (lc+3) lines
+         ++ simpl_wrk (lc+3) lines'
 
-simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) O_leave [])):lines)
+simpl_wrk lc ((Real ln cc (Insn (SomeAnns []) O_leave [])):lines')
    = [Real ln cc (Insn mkNoAnns O_movl [OP_REG EBP, OP_REG ESP]),
       Real ln cc (Insn mkNoAnns O_popl [OP_REG EBP])]
-     ++ simpl_wrk lc lines
+     ++ simpl_wrk lc lines'
 
-simpl_wrk lc (line:lines)
-   = line : simpl_wrk lc lines
+simpl_wrk lc (line:lines')
+   = line : simpl_wrk lc lines'
 
 
 {-----------------------------------------------------------}
@@ -705,18 +705,18 @@ use_bbs = concatMap use_bb
 use_bb :: BB -> [Line]
 use_bb (BB [])
    = internal "use_bb: empty bb"
-use_bb (BB lines)
+use_bb (BB lines')
    = let n_original_insns
-            = length (filter isOriginalInsn lines)
+            = length (filter isOriginalInsn lines')
          lineNo
-            = getLineNo (maybe (error "head: empty list") NE.head (NE.nonEmpty lines))
+            = getLineNo (maybe (error "head: empty list") NE.head (NE.nonEmpty lines'))
          synthd_insns
             = map (Real lineNo NoCC)
                   (incSequence n_original_insns "cacheprof_icount")
      in
          if   n_original_insns == 0
-         then lines
-         else synthd_insns ++ lines
+         then lines'
+         else synthd_insns ++ lines'
 
 -- Instructions haven't been annotated yet.
 -- So the way to detect an original insn (ie, one

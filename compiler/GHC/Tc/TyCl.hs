@@ -488,7 +488,7 @@ tcTyClGroup (TyClGroup { group_tyclds = tyclds
            -- Do it before Step 3 (adding implicit things) because the latter
            -- expects well-formed TyCons
        ; traceTc "Starting validity check" (ppr tyclss)
-       ; tyclss <- tcExtendTyConEnv tyclss $
+       ; tyclss' <- tcExtendTyConEnv tyclss $
            -- NB: put the TyCons in the environment for validity checking,
            -- as we might look them up in checkTyConConsistentWithBoot.
            -- See Note [TyCon boot consistency checking].
@@ -503,8 +503,8 @@ tcTyClGroup (TyClGroup { group_tyclds = tyclds
                  mapM_ (checkTyFamEqnValidityInfo tycls) ax_validity_infos
              ; checkValidTyCl tycls }
 
-       ; traceTc "Done validity check" (ppr tyclss)
-       ; mapM_ (recoverM (return ()) . checkValidRoleAnnots role_annots) tyclss
+       ; traceTc "Done validity check" (ppr tyclss')
+       ; mapM_ (recoverM (return ()) . checkValidRoleAnnots role_annots) tyclss'
            -- See Note [Check role annotations in a second pass]
 
        ; traceTc "---- end tcTyClGroup ---- }" empty
@@ -512,7 +512,7 @@ tcTyClGroup (TyClGroup { group_tyclds = tyclds
            -- Step 3: Add the implicit things;
            -- we want them in the environment because
            -- they may be mentioned in interface files
-       ; (gbl_env, th_bndrs) <- addTyConsToGblEnv tyclss
+       ; (gbl_env, th_bndrs) <- addTyConsToGblEnv tyclss'
 
            -- Step 4: check instance declarations
        ; (gbl_env', inst_info, datafam_deriv_info, th_bndrs') <-
@@ -1141,9 +1141,9 @@ kcTyClGroup :: KindSigEnv -> [LTyClDecl GhcRn] -> TcM ([PolyTcTyCon], NameSet)
 --
 -- The NameSet returned contains kindless tycon names, without a SAKS.
 kcTyClGroup kisig_env decls
-  = do  { mod <- getModule
+  = do  { mod' <- getModule
         ; traceTc "---- kcTyClGroup ---- {"
-                  (text "module" <+> ppr mod $$ vcat (map ppr decls))
+                  (text "module" <+> ppr mod' $$ vcat (map ppr decls))
 
           -- Kind checking;
           --    1. Bind kind variables for decls
@@ -1236,7 +1236,7 @@ generaliseTyClDecl inferred_tc_env (L _ decl)
        ; mapAndReportM generaliseTcTyCon swizzled_infos }
   where
     tycld_names :: TyClDecl GhcRn -> [Name]
-    tycld_names decl = tcdName decl : at_names decl
+    tycld_names decl' = tcdName decl' : at_names decl'
 
     at_names :: TyClDecl GhcRn -> [Name]
     at_names (ClassDecl { tcdCExt = (HsNestedGroup { ng_ats = ats }, _)}) = map (familyDeclName . unLoc) ats
@@ -1255,12 +1255,12 @@ generaliseTyClDecl inferred_tc_env (L _ decl)
                   -> ZonkM (TcTyCon, TcKind, SkolemInfo, ScopedPairs, TcKind)
     zonk_tc_tycon (tc, skol_info, scoped_prs)
       = do { kind <- zonkTcType (tyConKind tc)
-           ; scoped_prs <- mapSndM zonkTcTyVarToTcTyVar scoped_prs
+           ; scoped_prs' <- mapSndM zonkTcTyVarToTcTyVar scoped_prs
                            -- We really have to do this again, even though
                            -- we have just done zonkAndSkolemise, so that
                            -- occurrences in the /kinds/ get zonked to the skolem
            ; res_kind   <- zonkTcType (tyConResKind tc)
-           ; return (tc, kind, skol_info, scoped_prs, res_kind) }
+           ; return (tc, kind, skol_info, scoped_prs', res_kind) }
 
 swizzleTcTyConBndrs :: [(TcTyCon, TcKind, SkolemInfo, ScopedPairs, TcKind)]
                 -> TcM [(TcTyCon, TcKind, SkolemInfo, ScopedPairs, TcKind)]
@@ -1379,26 +1379,26 @@ generaliseTcTyCon (tc, tc_kind, skol_info, scoped_prs, tc_res_kind)
                  , text "inferred =" <+> pprTyVars inferred ])
 
        -- Step 3: Final zonk: quantifyTyVars may have done some defaulting
-       ; (inferred, sorted_spec_tvs, req_tvs, tc_kind, tc_res_kind) <- liftZonkM $
-          do { inferred        <- zonkTcTyVarsToTcTyVars inferred
-             ; sorted_spec_tvs <- zonkTcTyVarsToTcTyVars sorted_spec_tvs
-             ; req_tvs         <- zonkTcTyVarsToTcTyVars req_tvs
-             ; tc_kind         <- zonkTcType             tc_kind
-             ; tc_res_kind     <- zonkTcType             tc_res_kind
-             ; return (inferred, sorted_spec_tvs, req_tvs, tc_kind, tc_res_kind) }
+       ; (inferred'', sorted_spec_tvs', req_tvs', tc_kind', tc_res_kind') <- liftZonkM $
+          do { inferred1        <- zonkTcTyVarsToTcTyVars inferred
+             ; sorted_spec_tvs'' <- zonkTcTyVarsToTcTyVars sorted_spec_tvs
+             ; req_tvs''         <- zonkTcTyVarsToTcTyVars req_tvs
+             ; tc_kind''         <- zonkTcType             tc_kind
+             ; tc_res_kind''     <- zonkTcType             tc_res_kind
+             ; return (inferred1, sorted_spec_tvs'', req_tvs'', tc_kind'', tc_res_kind'') }
 
        ; traceTc "generaliseTcTyCon: post zonk" $
          vcat [ text "tycon =" <+> ppr tc
-              , text "inferred =" <+> pprTyVars inferred
+              , text "inferred =" <+> pprTyVars inferred''
               , text "spec_req_tvs =" <+> pprTyVars spec_req_tvs
-              , text "sorted_spec_tvs =" <+> pprTyVars sorted_spec_tvs
-              , text "req_tvs =" <+> ppr req_tvs ]
+              , text "sorted_spec_tvs =" <+> pprTyVars sorted_spec_tvs'
+              , text "req_tvs =" <+> ppr req_tvs' ]
 
        -- Step 4: Make the TyConBinders.
        ; let dep_fv_set     = candidateKindVars dvs1
-             inferred_tcbs  = mkNamedTyConBinders Inferred inferred
-             specified_tcbs = mkNamedTyConBinders Specified sorted_spec_tvs
-             required_tcbs  = map (mkRequiredTyConBinder dep_fv_set) req_tvs
+             inferred_tcbs  = mkNamedTyConBinders Inferred inferred''
+             specified_tcbs = mkNamedTyConBinders Specified sorted_spec_tvs'
+             required_tcbs  = map (mkRequiredTyConBinder dep_fv_set) req_tvs'
 
        -- Step 5: Assemble the final list.
              all_tcbs = concat [ inferred_tcbs
@@ -1408,25 +1408,25 @@ generaliseTcTyCon (tc, tc_kind, skol_info, scoped_prs, tc_res_kind)
 
              user_kind =
                generaliseTcTyConKind
-                 inferred sorted_spec_tvs required_tcbs
-                 tc_kind
+                 inferred'' sorted_spec_tvs' required_tcbs
+                 tc_kind'
 
        -- Eta expand
-       ; (eta_tcbs, tc_res_kind) <- maybeEtaExpandAlgTyCon flav skol_info all_tcbs tc_res_kind
+       ; (eta_tcbs, tc_res_kind1) <- maybeEtaExpandAlgTyCon flav skol_info all_tcbs tc_res_kind'
 
        -- Step 6: Make the result TcTyCon
        ; let final_tcbs = all_tcbs `chkAppend` eta_tcbs
              tycon = mkTcTyCon (tyConName tc) user_kind
-                               final_tcbs (length eta_tcbs) tc_res_kind
-                               (mkTyVarNamePairs (sorted_spec_tvs ++ req_tvs))
+                               final_tcbs (length eta_tcbs) tc_res_kind1
+                               (mkTyVarNamePairs (sorted_spec_tvs' ++ req_tvs'))
                                True {- it's generalised now -}
                                flav
 
        ; traceTc "generaliseTcTyCon done" $
          vcat [ text "tycon =" <+> ppr tc
               , text "user_kind =" <+> ppr user_kind
-              , text "naive user_kind =" <+> ppr (mkTyConKind final_tcbs tc_res_kind)
-              , text "tc_res_kind =" <+> ppr tc_res_kind
+              , text "naive user_kind =" <+> ppr (mkTyConKind final_tcbs tc_res_kind1)
+              , text "tc_res_kind =" <+> ppr tc_res_kind1
               , text "dep_fv_set =" <+> ppr dep_fv_set
               , text "inferred_tcbs =" <+> ppr inferred_tcbs
               , text "specified_tcbs =" <+> ppr specified_tcbs
@@ -2205,10 +2205,10 @@ kcConDecl new_or_data _tc_res_kind
        ; traceTc "kcConDecl:GADT }" (ppr names $$ ppr arg_exp_kind)
        ; return () }
   where
-    bind_con_tvbs outer_bndrs inner_bndrs thing_inside
+    bind_con_tvbs outer_bndrs' inner_bndrs' thing_inside
       -- Why "_Tv"? See Note [Using TyVarTvs for kind-checking GADTs]
-      = discardResult $ bindOuterSigTKBndrs_Tv outer_bndrs $
-                        bindExplicitTKBndrs_Tv (gadtTelescopeBndrs inner_bndrs) $
+      = discardResult $ bindOuterSigTKBndrs_Tv outer_bndrs' $
+                        bindExplicitTKBndrs_Tv (gadtTelescopeBndrs inner_bndrs') $
                         thing_inside
 
 {- Note [kcConDecls: kind-checking data type decls]
@@ -2998,8 +2998,8 @@ tcClassDecl1 roles_info class_name hs_ctxt meths fundeps sigs ats at_defs
        --   class (forall a. a b ~ a c) => C b c
        -- The kind of `a` is unconstrained.
        ; dvs <- candidateQTyVarsOfTypes ctxt
-       ; let err_ctx tidy_env = do { (tidy_env2, ctxt) <- zonkTidyTcTypes tidy_env ctxt
-                                   ; return (tidy_env2, UninfTyCtx_ClassContext ctxt) }
+       ; let err_ctx tidy_env = do { (tidy_env2, ctxt') <- zonkTidyTcTypes tidy_env ctxt
+                                   ; return (tidy_env2, UninfTyCtx_ClassContext ctxt') }
        ; doNotQuantifyTyVars dvs err_ctx
 
        -- The pushLevelAndSolveEqualities will report errors for any
@@ -3007,22 +3007,22 @@ tcClassDecl1 roles_info class_name hs_ctxt meths fundeps sigs ats at_defs
        -- any unfilled coercion variables unless there is such an error
        -- The zonk also squeeze out the TcTyCons, and converts
        -- Skolems to tyvars.
-       ; (kind, bndrs, ctxt, sig_stuff) <-
+       ; (kind', bndrs, ctxt'', sig_stuff') <-
            initZonkEnv NoFlexi $ do
-             kind <- zonkTcTypeToTypeX kind
+             kind'' <- zonkTcTypeToTypeX kind
              runZonkBndrT (zonkTyVarBindersX tc_bndrs) $ \ bndrs ->
-               do { ctxt        <- zonkTcTypesToTypesX ctxt
-                  ; sig_stuff   <- mapM zonkTcMethInfoToMethInfoX sig_stuff
+               do { ctxt1        <- zonkTcTypesToTypesX ctxt
+                  ; sig_stuff''   <- mapM zonkTcMethInfoToMethInfoX sig_stuff
                     -- ToDo: do we need to zonk at_stuff?
-                  ; return (kind, bndrs, ctxt, sig_stuff) }
+                  ; return (kind'', bndrs, ctxt1, sig_stuff'') }
 
        -- TODO: Allow us to distinguish between abstract class,
        -- and concrete class with no methods (maybe by
        -- specifying a trailing where or not
 
-       ; mindef  <- tcClassMinimalDef class_name sigs sig_stuff
+       ; mindef  <- tcClassMinimalDef class_name sigs sig_stuff'
        ; is_boot <- tcIsHsBootOrSig
-       ; let abstract_class = is_boot && isNothing hs_ctxt && null at_stuff && null sig_stuff
+       ; let abstract_class = is_boot && isNothing hs_ctxt && null at_stuff && null sig_stuff'
                   -- We use @isNothing hs_ctxt@ rather than @null ctxt@,
                   -- so that a declaration in an hs-boot file such as:
                   --
@@ -3032,7 +3032,7 @@ tcClassDecl1 roles_info class_name hs_ctxt meths fundeps sigs ats at_defs
                   -- to be able to declare such empty classes in hs-boot files.
                   -- See #20661.
 
-             unary_class = case ctxt ++ map sndOf3 sig_stuff of
+             unary_class = case ctxt'' ++ map sndOf3 sig_stuff' of
                               [ty] -> isBoxedType ty
                               _    -> False
                 -- Use a unary class if the data constructor
@@ -3040,13 +3040,13 @@ tcClassDecl1 roles_info class_name hs_ctxt meths fundeps sigs ats at_defs
                 -- i.e. exactly one operation or superclass taken together
                 -- See (UCM10) in Note [Unary class magic] in GHC.Core.TyCon
 
-       ; clas <- if abstract_class
-                 then buildAbstractClass class_name kind bndrs roles fds
-                 else buildClass class_name kind bndrs roles fds ctxt
-                                 at_stuff sig_stuff mindef unary_class
+       ; clas'' <- if abstract_class
+                 then buildAbstractClass class_name kind' bndrs roles fds
+                 else buildClass class_name kind' bndrs roles fds ctxt''
+                                 at_stuff sig_stuff' mindef unary_class
        ; traceTc "tcClassDecl" (ppr fundeps $$ ppr bndrs $$
                                 ppr fds)
-       ; return clas }
+       ; return clas'' }
   where
     skol_info = TyConSkol ClassFlavour class_name
 
@@ -3102,9 +3102,9 @@ tcClassATs class_name cls ats at_defs
 
     tc_at at = do { (fam_tc, val_infos) <- addLocM (tcFamDecl1 (Just cls)) at
                   ; mapM_ (checkTyFamEqnValidityInfo fam_tc) val_infos
-                  ; let at_defs = lookupNameEnv at_defs_map (at_fam_name at)
+                  ; let at_defs'' = lookupNameEnv at_defs_map (at_fam_name at)
                                   `orElse` []
-                  ; atd <- tcDefaultAssocDecl fam_tc at_defs
+                  ; atd <- tcDefaultAssocDecl fam_tc at_defs''
                   ; return (ATI fam_tc atd) }
 
 -------------------------
@@ -3310,12 +3310,12 @@ tcFamDecl1 parent (FamilyDecl { fdInfo = fam_info
   -- See also Note [Datatype return kinds]
   ; checkDataKindSig DataFamilySort res_kind
   ; tc_rep_name <- newTyConRepName tc_name
-  ; let inj   = Injective $ replicate (length tc_bndrs) True
+  ; let inj''   = Injective $ replicate (length tc_bndrs) True
         tycon = mkFamilyTyCon tc_name kind tc_bndrs nb_eta
                               res_kind
                               (resultVariableName sig)
                               (DataFamilyTyCon tc_rep_name)
-                              parent inj
+                              parent inj''
   ; return (tycon, []) }
 
   | OpenTypeFamily _ <- fam_info
@@ -3420,11 +3420,11 @@ tcInjectivity tcbs (Just (L loc (InjectivityAnn _ _ lInjNames)))
        ; checkTc (xopt LangExt.TypeFamilyDependencies dflags)
                  TcRnTyFamDepsDisabled
        ; inj_tvs <- mapM (tcLookupTyVar . unLoc) lInjNames
-       ; inj_tvs <- liftZonkM $ zonkTcTyVarsToTcTyVars inj_tvs -- zonk the kinds
+       ; inj_tvs' <- liftZonkM $ zonkTcTyVarsToTcTyVars inj_tvs -- zonk the kinds
        ; let inj_ktvs = filterVarSet isTyVar $  -- no injective coercion vars
-                        closeOverKinds (mkVarSet inj_tvs)
+                        closeOverKinds (mkVarSet inj_tvs')
        ; let inj_bools = map (`elemVarSet` inj_ktvs) tvs
-       ; traceTc "tcInjectivity" (vcat [ ppr tvs, ppr lInjNames, ppr inj_tvs
+       ; traceTc "tcInjectivity" (vcat [ ppr tvs, ppr lInjNames, ppr inj_tvs'
                                        , ppr inj_ktvs, ppr inj_bools ])
        ; return $ Injective inj_bools }
 
@@ -3442,17 +3442,17 @@ tcTySynRhs roles_info tc_name hs_ty
          --   type T = forall a. Proxy a
          -- The kind of `a` is unconstrained.
        ; dvs <- candidateQTyVarsOfType rhs_ty
-       ; let err_ctx tidy_env = do { (tidy_env2, rhs_ty) <- zonkTidyTcType tidy_env rhs_ty
-                                   ; return (tidy_env2, UninfTyCtx_TySynRhs rhs_ty) }
+       ; let err_ctx tidy_env = do { (tidy_env2, rhs_ty') <- zonkTidyTcType tidy_env rhs_ty
+                                   ; return (tidy_env2, UninfTyCtx_TySynRhs rhs_ty') }
        ; doNotQuantifyTyVars dvs err_ctx
 
-       ; (kind, bndrs, rhs_ty) <- initZonkEnv NoFlexi $ do
-         kind <- zonkTcTypeToTypeX kind
+       ; (kind', bndrs, rhs_ty'') <- initZonkEnv NoFlexi $ do
+         kind'' <- zonkTcTypeToTypeX kind
          runZonkBndrT (zonkTyVarBindersX tc_bndrs) $ \ bndrs ->
-           do { rhs_ty <- zonkTcTypeToTypeX rhs_ty
-              ; return (kind, bndrs, rhs_ty) }
+           do { rhs_ty1 <- zonkTcTypeToTypeX rhs_ty
+              ; return (kind'', bndrs, rhs_ty1) }
        ; let roles = roles_info tc_name
-       ; return (buildSynTyCon tc_name kind bndrs res_kind roles rhs_ty) }
+       ; return (buildSynTyCon tc_name kind' bndrs res_kind roles rhs_ty'') }
   where
     skol_info = TyConSkol TypeSynonymFlavour tc_name
 
@@ -3477,20 +3477,20 @@ tcDataDefn err_ctxt roles_info tc_name
        ; unless (mk_permissive_kind hsc_src cons) $
          checkDataKindSig (DataDeclSort (dataDefnConsNewOrData cons)) res_kind
 
-       ; (kind, bndrs, res_kind) <-
+       ; (kind', bndrs, res_kind') <-
             initZonkEnv NoFlexi $ do
-              kind <- zonkTcTypeToTypeX kind
+              kind'' <- zonkTcTypeToTypeX kind
               runZonkBndrT (zonkTyVarBindersX tc_bndrs) $ \ bndrs ->
-                do { res_kind       <- zonkTcTypeToTypeX   res_kind
-                   ; return (kind, bndrs, res_kind) }
+                do { res_kind''       <- zonkTcTypeToTypeX   res_kind
+                   ; return (kind'', bndrs, res_kind'') }
 
        ; tycon <- fixM $ \ rec_tycon -> do
-             { data_cons <- tcConDecls DDataType rec_tycon tc_bndrs res_kind cons
+             { data_cons <- tcConDecls DDataType rec_tycon tc_bndrs res_kind' cons
              ; tc_rhs    <- mk_tc_rhs hsc_src rec_tycon data_cons
              ; tc_rep_nm <- newTyConRepName tc_name
-             ; return (mkAlgTyCon tc_name kind
+             ; return (mkAlgTyCon tc_name kind'
                                   bndrs nb_eta
-                                  res_kind
+                                  res_kind'
                                   (roles_info tc_name)
                                   (fmap (typeCheckCType . unLoc) cType)
                                   tc_rhs
@@ -3525,11 +3525,11 @@ tcDataDefn err_ctxt roles_info tc_name
       = return AbstractTyCon
 
     mk_tc_rhs _ tycon data_cons = case data_cons of
-          DataTypeCons is_type_data data_cons -> return $
+          DataTypeCons is_type_data data_cons' -> return $
                         mkLevPolyDataTyConRhs
                           (isFixedRuntimeRepKind (tyConResKind tycon))
                           is_type_data
-                          data_cons
+                          data_cons'
           NewTypeCon data_con -> mkNewTyConRhs tc_name tycon data_con
 
 -------------------------
@@ -3708,8 +3708,8 @@ tcTyFamInstEqnGuts fam_tc mb_clsinfo outer_hs_bndrs hs_pats hs_rhs_ty
                      ; rhs_ty <- tcCheckLHsTypeInContext hs_rhs_ty (TheKind rhs_kind)
                      ; return (lhs_ty, rhs_ty) }
 
-       ; outer_bndrs <- scopedSortOuter outer_bndrs
-       ; let outer_tvs = outerTyVars outer_bndrs
+       ; outer_bndrs' <- scopedSortOuter outer_bndrs
+       ; let outer_tvs = outerTyVars outer_bndrs'
        ; checkFamTelescope tclvl outer_hs_bndrs outer_tvs
 
        ; traceTc "tcTyFamInstEqnGuts 1" (pprTyVars outer_tvs $$ ppr skol_info)
@@ -3737,27 +3737,27 @@ tcTyFamInstEqnGuts fam_tc mb_clsinfo outer_hs_bndrs hs_pats hs_rhs_ty
        -- Example: typecheck/should_fail/T17301
        ; dvs_rhs <- candidateQTyVarsOfType rhs_ty
        ; let err_ctx tidy_env
-               = do { (tidy_env2, rhs_ty) <- zonkTidyTcType tidy_env rhs_ty
-                    ; return (tidy_env2, UninfTyCtx_TyFamRhs rhs_ty) }
+               = do { (tidy_env2, rhs_ty') <- zonkTidyTcType tidy_env rhs_ty
+                    ; return (tidy_env2, UninfTyCtx_TyFamRhs rhs_ty') }
        ; doNotQuantifyTyVars dvs_rhs err_ctx
 
-       ; (final_tvs, non_user_tvs, lhs_ty, rhs_ty) <- initZonkEnv NoFlexi $
-         runZonkBndrT (zonkTyBndrsX final_tvs) $ \ final_tvs ->
-           do { lhs_ty       <- zonkTcTypeToTypeX lhs_ty
-              ; rhs_ty       <- zonkTcTypeToTypeX rhs_ty
+       ; (final_tvs', non_user_tvs, lhs_ty', rhs_ty'') <- initZonkEnv NoFlexi $
+         runZonkBndrT (zonkTyBndrsX final_tvs) $ \ final_tvs'' ->
+           do { lhs_ty''       <- zonkTcTypeToTypeX lhs_ty
+              ; rhs_ty1       <- zonkTcTypeToTypeX rhs_ty
               ; non_user_tvs <- traverse lookupTyVarX qtvs
-              ; return (final_tvs, non_user_tvs, lhs_ty, rhs_ty) }
+              ; return (final_tvs'', non_user_tvs, lhs_ty'', rhs_ty1) }
 
-       ; let pats = unravelFamInstPats lhs_ty
+       ; let pats = unravelFamInstPats lhs_ty'
              -- Note that we do this after solveEqualities
              -- so that any strange coercions inside lhs_ty
              -- have been solved before we attempt to unravel it
 
-       ; traceTc "tcTyFamInstEqnGuts }" (vcat [ ppr fam_tc, pprTyVars final_tvs ])
+       ; traceTc "tcTyFamInstEqnGuts }" (vcat [ ppr fam_tc, pprTyVars final_tvs' ])
                  -- Don't try to print 'pats' here, because lhs_ty involves
                  -- a knot-tied type constructor, so we get a black hole
 
-       ; return (final_tvs, mkVarSet non_user_tvs, pats, rhs_ty) }
+       ; return (final_tvs', mkVarSet non_user_tvs, pats, rhs_ty'') }
 
 checkFamTelescope :: TcLevel
                   -> HsOuterFamEqnTyVarBndrs GhcRn
@@ -4005,24 +4005,24 @@ tcConDecl new_or_data dd_info rep_tycon tc_bndrs res_kind tag_map
              -- See test dependent/should_fail/T13780a
 
        -- Zonk to Types
-       ; (tc_bndrs, kvs, exp_tvbndrs, arg_tys, ctxt) <- initZonkEnv NoFlexi $
-         runZonkBndrT (zonkTyVarBindersX tc_bndrs   ) $ \ tc_bndrs ->
-         runZonkBndrT (zonkTyBndrsX      kvs        ) $ \ kvs ->
-         runZonkBndrT (zonkTyVarBindersX exp_tvbndrs) $ \ exp_tvbndrs ->
-           do { arg_tys <- zonkScaledTcTypesToTypesX arg_tys
-              ; ctxt    <- zonkTcTypesToTypesX       ctxt
-              ; return (tc_bndrs, kvs, exp_tvbndrs, arg_tys, ctxt) }
+       ; (tc_bndrs', kvs', exp_tvbndrs', arg_tys', ctxt') <- initZonkEnv NoFlexi $
+         runZonkBndrT (zonkTyVarBindersX tc_bndrs   ) $ \ tc_bndrs'' ->
+         runZonkBndrT (zonkTyBndrsX      kvs        ) $ \ kvs'' ->
+         runZonkBndrT (zonkTyVarBindersX exp_tvbndrs) $ \ exp_tvbndrs'' ->
+           do { arg_tys'' <- zonkScaledTcTypesToTypesX arg_tys
+              ; ctxt''    <- zonkTcTypesToTypesX       ctxt
+              ; return (tc_bndrs'', kvs'', exp_tvbndrs'', arg_tys'', ctxt'') }
 
        -- Can't print univ_tvs, arg_tys etc, because we are inside the knot here
        ; traceTc "tcConDecl 2" (ppr name $$ ppr field_lbls)
-       ; let univ_tvbs = tyConInvisTVBinders tc_bndrs
-             ex_tvbs   = mkTyVarBinders InferredSpec kvs ++ exp_tvbndrs
+       ; let univ_tvbs = tyConInvisTVBinders tc_bndrs'
+             ex_tvbs   = mkTyVarBinders InferredSpec kvs' ++ exp_tvbndrs'
              ex_tvs    = binderVars ex_tvbs
                 -- For H98 datatypes, the user-written tyvar binders are precisely
                 -- the universals followed by the existentials.
                 -- See Note [DataCon user type variable binders] in GHC.Core.DataCon.
              user_tvbs = tyVarSpecToBinders $ univ_tvbs ++ ex_tvbs
-             user_res_ty = mkDDHeaderTy dd_info rep_tycon tc_bndrs
+             user_res_ty = mkDDHeaderTy dd_info rep_tycon tc_bndrs'
 
        ; traceTc "tcConDecl 2" (ppr name)
        ; is_infix <- tcConIsInfixH98 name hs_args
@@ -4033,7 +4033,7 @@ tcConDecl new_or_data dd_info rep_tycon tc_bndrs res_kind tag_map
        ; dc <- buildDataCon fam_envs bang_opts name is_infix rep_nm
                             stricts field_lbls
                             tc_tvs ex_tvs user_tvbs
-                            [{- no eq_preds -}] ctxt arg_tys
+                            [{- no eq_preds -}] ctxt' arg_tys'
                             user_res_ty rep_tycon tag_map
                   -- NB:  we put data_tc, the type constructor gotten from the
                   --      constructor type signature into the data constructor;
@@ -4093,34 +4093,34 @@ tcConDecl new_or_data dd_info rep_tycon tc_bndrs _res_kind tag_map
        ; let inf_bndrs = mkTyVarBinders Inferred inf_tkvs
 
        -- Zonk to Types
-       ; (inf_bndrs, tvbs, arg_tys, ctxt, res_ty) <- initZonkEnv NoFlexi $
-         runZonkBndrT (zonkTyVarBindersX inf_bndrs) $ \ inf_bndrs ->
-         runZonkBndrT (zonkTyVarBindersX tvbs) $ \ tvbs ->
-           do { arg_tys <- zonkScaledTcTypesToTypesX arg_tys
-              ; ctxt    <- zonkTcTypesToTypesX       ctxt
-              ; res_ty  <- zonkTcTypeToTypeX         res_ty
-              ; return (inf_bndrs, tvbs, arg_tys, ctxt, res_ty) }
+       ; (inf_bndrs', tvbs', arg_tys'', ctxt'', res_ty'') <- initZonkEnv NoFlexi $
+         runZonkBndrT (zonkTyVarBindersX inf_bndrs) $ \ inf_bndrs'' ->
+         runZonkBndrT (zonkTyVarBindersX tvbs) $ \ tvbs'' ->
+           do { arg_tys1 <- zonkScaledTcTypesToTypesX arg_tys
+              ; ctxt1    <- zonkTcTypesToTypesX       ctxt
+              ; res_ty1  <- zonkTcTypeToTypeX         res_ty
+              ; return (inf_bndrs'', tvbs'', arg_tys1, ctxt1, res_ty1) }
 
        ; let res_tmpl = mkDDHeaderTy dd_info rep_tycon tc_bndrs
              (univ_tvs, ex_tvs, tvbndrs', eq_preds, arg_subst)
-               = rejigConRes tc_bndrs res_tmpl inf_bndrs tvbs res_ty
+               = rejigConRes tc_bndrs res_tmpl inf_bndrs' tvbs' res_ty''
              -- See Note [rejigConRes]
 
-             ctxt'      = substTys arg_subst ctxt
-             arg_tys'   = substScaledTys arg_subst arg_tys
-             res_ty'    = substTy  arg_subst res_ty
+             ctxt'      = substTys arg_subst ctxt''
+             arg_tys'   = substScaledTys arg_subst arg_tys''
+             res_ty'    = substTy  arg_subst res_ty''
 
        -- Can't print univ_tvs, arg_tys etc, because we are inside the knot here
        ; traceTc "tcConDecl 2" (ppr names $$ ppr field_lbls)
        ; fam_envs <- tcGetFamInstEnvs
        ; dflags <- getDynFlags
        ; let
-           buildOneDataCon (L _ name) = do
-             { is_infix <- tcConIsInfixGADT name hs_args
-             ; rep_nm   <- newTyConRepName name
+           buildOneDataCon (L _ name') = do
+             { is_infix <- tcConIsInfixGADT name' hs_args
+             ; rep_nm   <- newTyConRepName name'
 
              ; let bang_opts = SrcBangOpts (initBangOpts dflags)
-             ; buildDataCon fam_envs bang_opts name is_infix
+             ; buildDataCon fam_envs bang_opts name' is_infix
                             rep_nm stricts field_lbls
                             univ_tvs ex_tvs tvbndrs' eq_preds
                             ctxt' arg_tys' res_ty' rep_tycon tag_map
@@ -4736,11 +4736,11 @@ checkValidTyCl tc
            ; return (map mk_fake_tc $
                      tc : child_tycons tc) }
 
-    mk_fake_tc tc
-      | isClassTyCon tc = tc   -- Ugh! Note [Recover from validity error]
-      | otherwise       = makeRecoveryTyCon tc
+    mk_fake_tc tc'
+      | isClassTyCon tc' = tc'   -- Ugh! Note [Recover from validity error]
+      | otherwise       = makeRecoveryTyCon tc'
 
-    child_tycons tc = tyConATs tc ++ map promoteDataCon (tyConDataCons tc)
+    child_tycons tc'' = tyConATs tc'' ++ map promoteDataCon (tyConDataCons tc'')
 
 {- Note [Recover from validity error]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -5696,8 +5696,8 @@ checkValidRoles tc
                         report_error role $ TyVarRoleMismatch tv role'
           Nothing    -> report_error role $ TyVarMissingInEnv tv
 
-    check_ty_roles env Representational (TyConApp tc tys)
-      = let roles' = tyConRoles tc in
+    check_ty_roles env Representational (TyConApp tc' tys)
+      = let roles' = tyConRoles tc' in
         zipWithM_ (maybe_check_ty_roles env) roles' tys
 
     check_ty_roles env Nominal (TyConApp _ tys)

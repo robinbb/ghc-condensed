@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**57 warning flags deleted.**
+**58 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -974,6 +974,25 @@ flag it gives:
 - Lines: as for `-Wambiguous-fields`.
 - Notes: T16179 is compile_fail; T15839a (its duplicate) and T15839b (the
   `-Wno-` form) went. No tree or corpus site.
+
+`-Wname-shadowing`
+
+- Deleted: 2026-12-17.
+- Now: Error, no flag. A local binding, a pattern variable, a type variable
+  of an explicit `forall` or a rule binder that has the name of an
+  enclosing local binding, a top-level definition or an unqualified import
+  stops the module. Exempt: an underscore name, a variable named like a
+  record field under NamedFieldPuns or RecordWildCards, a GHCi prompt
+  statement's own binders, derived code.
+- Codes: `TcRnShadowedName`: GHC-63397, an error.
+- Groups: `-Wall`.
+- Files: compiler 487, testsuite 460, nofib 211, libraries 140, tools 19,
+  utils 15, docs 4, ghc 2, hadrian 1, CLAUDE.md; corpus 628 (626 package
+  files of 121 manifest entries, `manifest.yaml`, `lib/strip.rb`).
+- Lines: +16,647 −15,516, net +1,131.
+- Notes: `tools/hie-rename/` renames from HIE files; HIE omits some
+  operands (backtick and left sections, record-update targets), which
+  `unrecorded.rb` lists. In a CPP file a lone prime stops macro expansion.
 
 ## Changed defaults
 

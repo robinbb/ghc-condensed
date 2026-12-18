@@ -123,10 +123,10 @@ fromListWithSparseness sparseness = go
     -- Discards entries with an empty key. Uses an array to sort the entries, unless the
     -- entries are too sparse.
     headBuckets :: Int -> [(String, a)] -> M.IntMap [(String, a)]
-    headBuckets sparseness kvs
+    headBuckets sparseness' kvs
         -- Entries are too sparse if they are too few or if they span too large a range
         -- of characters.
-      | null (drop sparseness kvs) || any non_ascii kvs
+      | null (drop sparseness' kvs) || any non_ascii kvs
       = M.fromListWith (++) [ (fromEnum c, [(cs, v)]) | (c:cs, v) <- kvs ]
       | otherwise
       = M.fromDistinctAscList

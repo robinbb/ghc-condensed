@@ -164,8 +164,8 @@ pprWordArray platform is_ro lbl ds
         f static             = pprPanic "pprWordArray: Unexpected literal"  (pprStatic platform static)
 
 pprAlignment :: Width -> SDoc
-pprAlignment words =
-     text "__attribute__((aligned(" <> int (widthInBytes words) <> text ")))"
+pprAlignment words' =
+     text "__attribute__((aligned(" <> int (widthInBytes words') <> text ")))"
 
 -- Note [StgWord alignment]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -347,12 +347,12 @@ pprSwitch platform e ids
     -- fall through case
     caseify (ix:|ixs, ident) = vcat (map do_fallthrough ixs) $$ final_branch ix
         where
-        do_fallthrough ix =
-                 hsep [ text "case" , pprHexVal platform ix rep <> colon ,
+        do_fallthrough ix' =
+                 hsep [ text "case" , pprHexVal platform ix' rep <> colon ,
                         text "/* fall through */" ]
 
-        final_branch ix =
-                hsep [ text "case" , pprHexVal platform ix rep <> colon ,
+        final_branch ix'' =
+                hsep [ text "case" , pprHexVal platform ix'' rep <> colon ,
                        text "goto" , (pprBlockId ident) <> semi ]
 
     def | Just l <- mbdef = text "default: goto" <+> pprBlockId l <> semi
@@ -375,7 +375,7 @@ pprSwitch platform e ids
 pprExpr :: Platform -> CmmExpr -> SDoc
 pprExpr platform e = case e of
     CmmLit lit         -> pprLit platform lit
-    CmmLoad e ty align -> pprLoad platform e ty align
+    CmmLoad e' ty align -> pprLoad platform e' ty align
     CmmReg reg         -> pprCastReg reg
     CmmRegOff reg 0    -> pprCastReg reg
 
@@ -532,16 +532,16 @@ pprMachOpApp' platform mop args
  = case args of
 
     -- ternary
-    args@[_,_,_] ->
+    args'@[_,_,_] ->
       let (_fixity, op) = pprMachOp_for_C platform mop
-      in op <> parens (pprWithCommas pprArg args)
+      in op <> parens (pprWithCommas pprArg args')
 
     -- dyadic
-    args@[x,y] ->
+    args''@[x,y] ->
       let (fixity, op) = pprMachOp_for_C platform mop
       in case fixity of
             Infix -> pprArg x <+> op <+> pprArg y
-            Prefix -> op <> parens (pprWithCommas pprArg args)
+            Prefix -> op <> parens (pprWithCommas pprArg args'')
 
     -- unary
     [x]   ->
@@ -564,7 +564,7 @@ pprMachOpApp' platform mop args
 
     needsFCasts (MO_F_Neg _)  = True
     needsFCasts (MO_F_Quot _) = True
-    needsFCasts mop  = floatComparison mop
+    needsFCasts mop'  = floatComparison mop'
 
     -- See Note [When in doubt, cast arguments as unsigned]
     needsUnsignedCast (MO_Mul    _) = True
@@ -1340,13 +1340,13 @@ pprExternDecl platform lbl
              -- , text "/* ", pprDebugCLabel lbl, text " */"
              ]
  where
-  label_type lbl | isBytesLabel lbl         = text "B_"
-                 | isForeignLabel lbl && isCFunctionLabel lbl
+  label_type lbl' | isBytesLabel lbl'         = text "B_"
+                 | isForeignLabel lbl' && isCFunctionLabel lbl'
                                             = text "FF_"
-                 | isCFunctionLabel lbl     = text "F_"
-                 | isStaticClosureLabel lbl = text "C_"
+                 | isCFunctionLabel lbl'     = text "F_"
+                 | isStaticClosureLabel lbl' = text "C_"
                  -- generic .rodata labels
-                 | isSomeRODataLabel lbl    = text "RO_"
+                 | isSomeRODataLabel lbl'    = text "RO_"
                  -- generic .data labels (common case)
                  | otherwise                = text "RW_"
 

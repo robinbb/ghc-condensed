@@ -72,19 +72,19 @@ newGlobalBinder :: HasDebugCallStack => Module -> OccName -> Maybe Unique
 -- because we may have seen an /occurrence/ before, but now is the
 -- moment when we know its Module and SrcLoc in their full glory
 
-newGlobalBinder mod occ mb_uniq loc
+newGlobalBinder mod' occ mb_uniq loc
   = do { hsc_env <- getTopEnv
-       ; name <- liftIO $ allocateGlobalBinder (hsc_NC hsc_env) mod occ mb_uniq loc
+       ; name <- liftIO $ allocateGlobalBinder (hsc_NC hsc_env) mod' occ mb_uniq loc
        ; traceIf (text "newGlobalBinder" <+>
-                  vcat [ ppr mod <+> ppr occ <+> ppr loc <+> ppr mb_uniq, ppr name, callStackDoc])
+                  vcat [ ppr mod' <+> ppr occ <+> ppr loc <+> ppr mb_uniq, ppr name, callStackDoc])
        ; return name }
 
 newInteractiveBinder :: HscEnv -> OccName -> SrcSpan -> IO Name
 -- Works in the IO monad, and gets the Module
 -- from the interactive context
 newInteractiveBinder hsc_env occ loc = do
-  let mod = icInteractiveModule (hsc_IC hsc_env)
-  allocateGlobalBinder (hsc_NC hsc_env) mod occ Nothing loc
+  let mod' = icInteractiveModule (hsc_IC hsc_env)
+  allocateGlobalBinder (hsc_NC hsc_env) mod' occ Nothing loc
 
 allocateGlobalBinder
   :: HasDebugCallStack
@@ -92,9 +92,9 @@ allocateGlobalBinder
   -> Module -> OccName -> Maybe Unique -> SrcSpan
   -> IO Name
 -- See Note [The Name Cache] in GHC.Types.Name.Cache
-allocateGlobalBinder nc mod occ mb_uniq loc
-  = updateNameCache nc mod occ $ \cache0 -> do
-      case lookupOrigNameCache cache0 mod occ of
+allocateGlobalBinder nc mod' occ mb_uniq loc
+  = updateNameCache nc mod' occ $ \cache0 -> do
+      case lookupOrigNameCache cache0 mod' occ of
         -- A hit in the cache!  We are at the binding site of the name.
         -- This is the moment when we know the SrcLoc
         -- of the Name, so we set this field in the Name we return.
@@ -122,7 +122,7 @@ allocateGlobalBinder nc mod occ mb_uniq loc
                     uniq      = nameUnique name
                     name'     = setNameLoc name loc
                                 -- name' is like name, but with the right SrcSpan
-                    new_cache = extendOrigNameCache cache0 mod occ name'
+                    new_cache = extendOrigNameCache cache0 mod' occ name'
                     wrong_unique = case mb_uniq of
                                      Nothing      -> False
                                      Just kn_uniq -> kn_uniq /= uniq
@@ -130,10 +130,10 @@ allocateGlobalBinder nc mod occ mb_uniq loc
         -- Miss in the cache!
         -- Build a completely new Name, and put it in the cache
         _ -> do { name <- case mb_uniq of
-                             Just uniq -> return (mkKnownKeyName uniq mod occ loc)
+                             Just uniq -> return (mkKnownKeyName uniq mod' occ loc)
                              Nothing -> do { uniq <- takeUniqFromNameCache nc
-                                           ; return (mkExternalName uniq mod occ loc) }
-                ; let new_cache = extendOrigNameCache cache0 mod occ name
+                                           ; return (mkExternalName uniq mod' occ loc) }
+                ; let new_cache = extendOrigNameCache cache0 mod' occ name
                 ; -- pprTrace "allocatedGlobalBinder" (ppr name) $
                   pure (new_cache, name) }
 
@@ -152,10 +152,10 @@ ifaceExportNames exports = return exports
 -- Consider alternatively using 'lookupIfaceTop' if you're in the 'IfL' monad
 -- and 'Module' is simply that of the 'ModIface' you are typechecking.
 lookupOrig :: Module -> OccName -> TcRnIf a b Name
-lookupOrig mod occ = do
+lookupOrig mod' occ = do
   hsc_env <- getTopEnv
-  traceIf (text "lookup_orig" <+> ppr mod <+> ppr occ)
-  liftIO $ lookupNameCache (hsc_NC hsc_env) mod occ
+  traceIf (text "lookup_orig" <+> ppr mod' <+> ppr occ)
+  liftIO $ lookupNameCache (hsc_NC hsc_env) mod' occ
 
 lookupNameCache :: HasDebugCallStack => NameCache -> Module -> OccName -> IO Name
 -- Lookup up the (Module,OccName) in the NameCache
@@ -164,28 +164,28 @@ lookupNameCache :: HasDebugCallStack => NameCache -> Module -> OccName -> IO Nam
 -- Reason: this may the first occurrence of (say) Foo.bar we have encountered.
 -- If we need to explore its value we will load Foo.hi; but meanwhile all we
 -- need is a Name for it.
-lookupNameCache nc mod occ = updateNameCache nc mod occ $ \cache0 ->
-  case lookupOrigNameCache cache0 mod occ of
+lookupNameCache nc mod' occ = updateNameCache nc mod' occ $ \cache0 ->
+  case lookupOrigNameCache cache0 mod' occ of
     Just name -> pure (cache0, name)
     Nothing   -> do
       uniq <- takeUniqFromNameCache nc
-      let name      = mkExternalName uniq mod occ noSrcSpan
-      let new_cache = extendOrigNameCache cache0 mod occ name
+      let name      = mkExternalName uniq mod' occ noSrcSpan
+      let new_cache = extendOrigNameCache cache0 mod' occ name
       -- pprTrace "lookupNameCache miss" (ppr name) $
       pure (new_cache, name)
 
 externaliseName :: Module -> Name -> TcRnIf m n Name
 -- Take an Internal Name and make it an External one,
 -- with the same unique
-externaliseName mod name
+externaliseName mod' name
   = do { let occ = nameOccName name
              loc = nameSrcSpan name
              uniq = nameUnique name
        ; occ `seq` return ()  -- c.f. seq in newGlobalBinder
        ; hsc_env <- getTopEnv
-       ; liftIO $ updateNameCache (hsc_NC hsc_env) mod occ $ \cache -> do
-         let name'  = mkExternalName uniq mod occ loc
-             cache' = extendOrigNameCache cache mod occ name'
+       ; liftIO $ updateNameCache (hsc_NC hsc_env) mod' occ $ \cache -> do
+         let name'  = mkExternalName uniq mod' occ loc
+             cache' = extendOrigNameCache cache mod' occ name'
          pure (cache', name') }
 
 -- | Set the 'Module' of a 'Name'.
@@ -217,7 +217,7 @@ extendIfaceIdEnv :: [Id] -> IfL a -> IfL a
 extendIfaceIdEnv ids
   = updLclEnv $ \env ->
     let { id_env' = extendFsEnvList (if_id_env env) pairs
-        ; pairs   = [(occNameFS (getOccName id), id) | id <- ids] }
+        ; pairs   = [(occNameFS (getOccName id'), id') | id' <- ids] }
     in env { if_id_env = id_env' }
 
 

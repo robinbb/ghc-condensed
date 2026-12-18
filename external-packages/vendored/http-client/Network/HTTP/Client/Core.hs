@@ -184,8 +184,8 @@ requestAction = unsafePerformIO (newIORef action)
                                     throwHttp ConnectionTimeout
                                 else return (Just remainingTime, mConn)
 
-        responseTimeout' req =
-            case responseTimeout req of
+        responseTimeout' req' =
+            case responseTimeout req' of
                 ResponseTimeoutDefault ->
                     case mResponseTimeout m of
                         ResponseTimeoutDefault -> Just 30000000

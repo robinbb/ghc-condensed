@@ -81,29 +81,29 @@ iteration n =
 
           putStrLn "T2"
           atomically ( elseTestB sv1 sv2 )
-          vs <- atomically ( snapshot sv1 sv2 )
-          print vs
+          vs'' <- atomically ( snapshot sv1 sv2 )
+          print vs''
 
           putStrLn "T3"
           atomically ( elseTestC sv1 sv2 )
-          vs <- atomically ( snapshot sv1 sv2 )
-          print vs
+          vs1 <- atomically ( snapshot sv1 sv2 )
+          print vs1
 
           putStrLn "T4"
           atomically ( elseTestD sv1 sv2 )
-          vs <- atomically ( snapshot sv1 sv2 )
-          print vs
+          vs2 <- atomically ( snapshot sv1 sv2 )
+          print vs2
 
           putStrLn "T5"
           atomically ( elseTestE sv1 sv2 )
-          vs <- atomically ( snapshot sv1 sv2 )
-          print vs
+          vs3 <- atomically ( snapshot sv1 sv2 )
+          print vs3
 
           putStrLn "T6"
           Control.Exception.catch (atomically ( elseTestZ sv1 sv2 ))
                  (\(e::SomeException) -> putStr ("Caught: " ++ (show e) ++ "\n"))
-          vs <- atomically ( snapshot sv1 sv2 )
-          print vs
+          vs' <- atomically ( snapshot sv1 sv2 )
+          print vs'
 
           putStrLn "T7"
           if (n == 0) then return () else iteration (n - 1)

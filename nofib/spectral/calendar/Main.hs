@@ -66,7 +66,7 @@ firstDays year    = take 12
 -- Producing the information necessary for one month:
 
 dates fd ml = map (date ml) [1-fd..42-fd]
-              where date ml d | d<1 || ml<d  = ["   "]
+              where date ml' d | d<1 || ml'<d  = ["   "]
                               | otherwise    = [rjustify 3 (show d)]
 
 -- The original B+W calendar:
@@ -85,9 +85,9 @@ cal year = unlines (banner year `above` body year)
                  table fd ml    = daynames `above` entries fd ml
                  daynames       = [" Su Mo Tu We Th Fr Sa"]
                  entries fd ml  = block 7 (dates fd ml)
-                 months year    = zip3 monthNames
-                                       (firstDays year)
-                                       (monthLengths year)
+                 months year'    = zip3 monthNames
+                                       (firstDays year')
+                                       (monthLengths year')
 
 -- For a standalone calendar program:
 

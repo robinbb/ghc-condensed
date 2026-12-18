@@ -28,15 +28,15 @@ main = do
     -- see #15350
     do
         let a = 2
-            b = 2^65 + 1
-        print $ gcdExtInteger a b
-        print $ gcdExtInteger a (-b)
-        print $ gcdExtInteger (-a) b
-        print $ gcdExtInteger (-a) (-b)
-        print $ gcdExtInteger b a
-        print $ gcdExtInteger b (-a)
-        print $ gcdExtInteger (-b) a
-        print $ gcdExtInteger (-b) (-a)
+            b' = 2^65 + 1
+        print $ gcdExtInteger a b'
+        print $ gcdExtInteger a (-b')
+        print $ gcdExtInteger (-a) b'
+        print $ gcdExtInteger (-a) (-b')
+        print $ gcdExtInteger b' a
+        print $ gcdExtInteger b' (-a)
+        print $ gcdExtInteger (-b') a
+        print $ gcdExtInteger (-b') (-a)
 
   where
     b = 2988348162058574136915891421498819466320163312926952423791023078876139

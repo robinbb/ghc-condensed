@@ -86,11 +86,11 @@ instance Semigroup TextBuilder where
     TextBuilder
       (maxSize * fromIntegral n)
       ( \array ->
-          let go n offset =
-                if n > 0
+          let go n' offset =
+                if n' > 0
                   then do
-                    offset <- write array offset
-                    go (pred n) offset
+                    offset' <- write array offset
+                    go (pred n') offset'
                   else return offset
            in go n
       )
@@ -135,17 +135,17 @@ isEmpty (TextBuilder maxSize _) = maxSize == 0
 -- | Construct from a list of characters.
 {-# INLINE string #-}
 string :: String -> TextBuilder
-string string =
-  unsafeChars (length string) string
+string string' =
+  unsafeChars (length string') string'
 
 -- | Strict text.
 {-# INLINEABLE text #-}
 text :: Text -> TextBuilder
 #if MIN_VERSION_text(2,0,0)
-text (TextInternal.Text array offset length) =
-  TextBuilder length \builderArray builderOffset -> do
-    TextArray.copyI length builderArray builderOffset array offset
-    return $ builderOffset + length
+text (TextInternal.Text array offset length') =
+  TextBuilder length' \builderArray builderOffset -> do
+    TextArray.copyI length' builderArray builderOffset array offset
+    return $ builderOffset + length'
 #else
 text (TextInternal.Text array offset length) =
   TextBuilder length \builderArray builderOffset -> do
@@ -308,9 +308,9 @@ unsafeChars maxChars chars =
     (maxChars * 4)
     ( \array ->
         foldr
-          ( \char next offset ->
+          ( \char' next offset ->
               Utf8View.unicodeCodepoint
-                (ord char)
+                (ord char')
                 ( \byte -> do
                     TextArray.unsafeWrite array offset byte
                     next (succ offset)

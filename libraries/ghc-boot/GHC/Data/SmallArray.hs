@@ -1,7 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE BlockArguments #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- | Small-array
 module GHC.Data.SmallArray
@@ -218,9 +217,9 @@ listToArray :: Int -> (e -> Int) -> (e -> a) -> [e] -> SmallArray a
 listToArray (I# size) index_of value_of xs = runST $ ST \s ->
   let
     index_of' e = case index_of e of I# i -> i
-    write_elems ma es s = case es of
-      []    -> s
-      e:es' -> case writeSmallArray# ma (index_of' e) (value_of e) s of
+    write_elems ma es s1 = case es of
+      []    -> s1
+      e:es' -> case writeSmallArray# ma (index_of' e) (value_of e) s1 of
                  s' -> write_elems ma es' s'
   in
   case newSmallArray# size undefined s of
@@ -237,9 +236,9 @@ smallArrayFromList :: [a] -> SmallArray a
 smallArrayFromList vs = runST $ ST $ \s0 ->
   case newSmallArray (length vs) undefined s0 of
     (# s1, ma #) ->
-      case foldlM (\i v -> ST $ \s0 ->
-        case writeSmallArray ma i v s0 of
-          s1 -> (# s1, succ i #)) 0 vs of
+      case foldlM (\i v -> ST $ \s0' ->
+        case writeSmallArray ma i v s0' of
+          s1' -> (# s1', succ i #)) 0 vs of
             ST m -> case m s1 of
               (# s2, _ #) -> unsafeFreezeSmallArray ma s2
 

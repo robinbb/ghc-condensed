@@ -110,24 +110,24 @@ chl_factor init_L = foldl f init_L (range (s_bounds init_L))
                 ass_res =
                         gen_assocs (sparse_assocs old_off_diag)
                         ([sqrt (old_diag!^l)],[l=:(l+1,[])])
-                gen_assocs ((i,(j,vs)):rest)
+                gen_assocs ((i,(j',vs)):rest)
                                                                 (t_diag,t_off_diag) =
                         if i <= u
                         then
                                 gen_assocs rest
-                                (t_diag++[new_diag],t_off_diag++[i=:(j,new_off_diag)])
+                                (t_diag++[new_diag],t_off_diag++[i=:(j',new_off_diag)])
                         else
                                 gen_assocs rest
-                                (t_diag,t_off_diag++[i=:(j,new_off_diag)])
+                                (t_diag,t_off_diag++[i=:(j',new_off_diag)])
                         where
                         new_diag =
                                 sqrt
                                 ( (old_diag!^i) -
                                         list_inner_prod new_off_diag new_off_diag)
                         new_off_diag =
-                                do_recur vs (drop (j-l) t_diag,drop (j-l) t_off_diag) []
+                                do_recur vs (drop (j'-l) t_diag,drop (j'-l) t_off_diag) []
                         do_recur (o_v:o_v_r) ((d:d_r),(off:off_r)) res =
                                 do_recur o_v_r (d_r,off_r)
-                                ( res ++ [ (cal_one_elem (j,res) off o_v)/d ] )
+                                ( res ++ [ (cal_one_elem (j',res) off o_v)/d ] )
                         do_recur _ _ res = res
                 gen_assocs _ res = res

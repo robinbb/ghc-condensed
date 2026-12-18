@@ -108,7 +108,7 @@ at_ :: [a] -> Int -> Either String a
 at_ xs o | o < 0 = Left $ "index must not be negative, index=" ++ show o
          | otherwise = f o xs
     where f 0 (x:_) = Right x
-          f i (_:xs) = f (i-1) xs
+          f i (_:xs') = f (i-1) xs'
           f i [] = Left $ "index too large, index=" ++ show o ++ ", length=" ++ show (o-i)
 
 

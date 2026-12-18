@@ -1,5 +1,3 @@
-{-# OPTIONS -Wname-shadowing #-}
-
 -- #3262: report shadowing in g but not f
  
 module T3262 where

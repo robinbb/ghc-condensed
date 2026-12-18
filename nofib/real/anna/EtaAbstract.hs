@@ -48,11 +48,11 @@ eaEtaAbstract (tau, ALet rf defs body)
             | length vs == length argTs  = sc
             | length vs >  length argTs  = panic "eaEtaAbstract"
             | length vs <  length argTs  = eaMain sc argTs resT
-         fixOne sc@(n, (tau, non_lam_b)) (argTs, resT)
+         fixOne sc@(n, (tau', non_lam_b)) (argTs, resT)
             | null argTs  = sc
-            | otherwise   = eaMain (n, (tau, ALam [] (tau, non_lam_b))) argTs resT
-         mergeLams (tau, ALam vs (_, ALam vs2 e))
-            = mergeLams (tau, ALam (vs++vs2) e)
+            | otherwise   = eaMain (n, (tau', ALam [] (tau', non_lam_b))) argTs resT
+         mergeLams (tau'', ALam vs (_, ALam vs2 e))
+            = mergeLams (tau'', ALam (vs++vs2) e)
          mergeLams anyThingElse = anyThingElse
      in (tau, ALet rf fixedDefs (eaEtaAbstract body))
 
@@ -97,7 +97,7 @@ eaMakeNewArgs n vs
    = let leadingvs = filter (not . null) (map (takeWhile (== 'v')) vs)
          root = maybe (error "last: empty list") NE.last (NE.nonEmpty (sort ("":leadingvs))) ++ "v"
          newNames = map f (1 `myIntsFromTo` n)
-         f n = root ++ show (n :: Int)
+         f n' = root ++ show (n' :: Int)
      in newNames
 
 

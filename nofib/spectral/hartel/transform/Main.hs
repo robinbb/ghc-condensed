@@ -104,14 +104,14 @@ type
             (F_Caf ((:) r_w []) a_e));
     f_t2 (F_Caf (a_v:[]) (F_Map a_p a_f a_es))=
         let {
-            r_vs=[f_expr_test a_p a_e|(a_p,a_e)<-f_zip2 [a_p..((-) :: (Int -> Int -> Int)) (((+) :: (Int -> Int -> Int)) a_p (length a_es)) (1 :: Int)] a_es]
+            r_vs=[f_expr_test a_p' a_e|(a_p',a_e)<-f_zip2 [a_p..((-) :: (Int -> Int -> Int)) (((+) :: (Int -> Int -> Int)) a_p (length a_es)) (1 :: Int)] a_es]
          } in  (:) (F_Caf ((:) a_v []) (F_Map a_p a_f (f_map F_Var r_vs))) (f_concat [
-            f_t2 (F_Caf ((:) a_v []) a_e)|(a_v,a_e)<-f_zip2 r_vs a_es]);
+            f_t2 (F_Caf ((:) a_v' []) a_e)|(a_v',a_e)<-f_zip2 r_vs a_es]);
     f_t2 (F_Caf (a_v:[]) (F_Maps a_p a_f a_g a_s a_es))=
         let {
-            r_vs=[f_expr_test a_p a_e|(a_p,a_e)<-f_zip2 [a_p..((-) :: (Int -> Int -> Int)) (((+) :: (Int -> Int -> Int)) a_p (length a_es)) (1 :: Int)] a_es]
+            r_vs=[f_expr_test a_p'' a_e|(a_p'',a_e)<-f_zip2 [a_p..((-) :: (Int -> Int -> Int)) (((+) :: (Int -> Int -> Int)) a_p (length a_es)) (1 :: Int)] a_es]
          } in  (:) (F_Caf ((:) a_v []) (F_Maps a_p a_f a_g a_s (f_map F_Var r_vs))) (f_concat [
-            f_t2 (F_Caf ((:) a_v []) a_e)|(a_v,a_e)<-f_zip2 r_vs a_es]);
+            f_t2 (F_Caf ((:) a_v'' []) a_e)|(a_v'',a_e)<-f_zip2 r_vs a_es]);
     f_t2 (F_Caf (a_v:[]) (F_Var a_w))=
         if (((==) :: (Int -> Int -> Bool)) (f_cmp_var a_v a_w) c_cmp_equal)
         then []
@@ -243,7 +243,7 @@ type
     f_sumcode a_xs=
         let {
             f_sumcode' [] a_sum a_n=(++) (strict_show_i (((+) :: (Int -> Int -> Int)) a_sum a_n)) ((:) '/' (strict_show_i a_n));
-            f_sumcode' (a_x:a_xs) a_sum a_n=f_sumcode' a_xs (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
+            f_sumcode' (a_x:a_xs') a_sum a_n=f_sumcode' a_xs' (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
          } in  f_sumcode' a_xs (0 :: Int) (0 :: Int);
 type
     T_pattern t1 t2=[t2] -> [(t1,[t2])];
@@ -456,11 +456,11 @@ data
     f_remove_cmp a_cmp a_xs (a_y:a_ys)=
         let {
             f_remove' _ []=[];
-            f_remove' a_y (a_x:a_xs)=
-                if (((==) :: (Int -> Int -> Bool)) (a_cmp a_x a_y) c_cmp_equal)
-                then a_xs
+            f_remove' a_y' (a_x:a_xs')=
+                if (((==) :: (Int -> Int -> Bool)) (a_cmp a_x a_y') c_cmp_equal)
+                then a_xs'
                 else
-                    ((:) a_x (f_remove' a_y a_xs))
+                    ((:) a_x (f_remove' a_y' a_xs'))
          } in  f_remove_cmp a_cmp (f_remove' a_y a_xs) a_ys;
     f_cmp_combine::[Int] -> Int;
     f_cmp_combine []=c_cmp_equal;
@@ -520,7 +520,7 @@ type
     f_prmexprlist a_es=f_pr_list f_prmexpr " " a_es;
     f_pr_list::(t1 -> [Char]) -> [Char] -> [t1] -> [Char];
     f_pr_list _ _ []=[];
-    f_pr_list a_fun a_sep (a_x:a_xs)=(++) (a_fun a_x) (f_concat [(++) a_sep (a_fun a_x)|a_x<-a_xs]);
+    f_pr_list a_fun a_sep (a_x:a_xs)=(++) (a_fun a_x) (f_concat [(++) a_sep (a_fun a_x')|a_x'<-a_xs]);
     f_indent::[Char] -> [Char];
     f_indent []=[];
     f_indent "\n"="\n";
@@ -881,9 +881,9 @@ type
          } in  f_patapp f_cns (f_patseqs ((:) c_p_cons ((:) c_p_simp ((:) c_p_expr []))));
     c_p_map_expr=
         let {
-            f_map (_:(F_Var a_f):(F_Tuple a_es):[])=F_Map (1 :: Int) a_f a_es;
-            f_map _ = error "f_map: unexpected argument";
-         } in  f_patapp f_map (f_patseqs ((:) c_p_map ((:) c_p_ident ((:) c_p_simp_list []))));
+            f_map' (_:(F_Var a_f):(F_Tuple a_es):[])=F_Map (1 :: Int) a_f a_es;
+            f_map' _ = error "f_map: unexpected argument";
+         } in  f_patapp f_map' (f_patseqs ((:) c_p_map ((:) c_p_ident ((:) c_p_simp_list []))));
     c_p_maps_expr=
         let {
             f_maps (_:(F_Var a_f):(F_Var a_g):a_s:(F_Tuple a_es):[])=F_Maps (1 :: Int) a_f a_g a_s a_es;
@@ -968,7 +968,7 @@ type
     f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
-            f_strict a_f a_x=miraseq a_x (a_f a_x)
+            f_strict a_f a_x''=miraseq a_x'' (a_f a_x'')
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
@@ -988,7 +988,7 @@ type
     f_index a_x=
         let {
             f_f _ []=[];
-            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f a_n (_:a_x1)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x1)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -1008,8 +1008,8 @@ type
     f_layn a_x=
         let {
             f_f _ []=[];
-            f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
-                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
+            f_f a_n (a_a:a_x')=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
+                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x'))))
          } in  f_f (1 :: Int) a_x;
     f_letter::Char -> Bool;
     f_letter a_c=

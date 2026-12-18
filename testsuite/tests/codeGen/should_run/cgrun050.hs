@@ -22,7 +22,7 @@ newtype F = F (Int -> Val)      -- NB: F and Val are
 data Val = VFn !F |  VInt !Int  -- mutually recursive
 
 f :: Val -> Val
-f (VFn (F f)) = f 4
+f (VFn (F f')) = f' 4
 f _ = error "f: unexpected argument"
 
 main = print (f (VFn (F $ (\x -> VInt (x+3)))))

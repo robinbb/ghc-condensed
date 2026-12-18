@@ -126,9 +126,9 @@ bfs x = map concat . List.transpose . map levels . bfsForest x
 dfsForestFromImpl :: Ord a => AdjacencyMap a -> [a] -> Forest a
 dfsForestFromImpl g vs = evalState (explore vs) Set.empty
   where
-    explore (v:vs) = discovered v >>= \case
-      True -> (:) <$> walk v <*> explore vs
-      False -> explore vs
+    explore (v:vs') = discovered v >>= \case
+      True -> (:) <$> walk v <*> explore vs'
+      False -> explore vs'
     explore [] = return []
     walk v = Node v <$> explore (adjacent v)
     adjacent v = Set.toList (postSet v g)
@@ -246,17 +246,17 @@ data S a = S { parent :: Map.Map a a
 
 topSortImpl :: Ord a => AdjacencyMap a -> StateT (S a) (Cont (Result a)) (Result a)
 topSortImpl g = liftCallCC' callCC $ \cyclic ->
-  do let vertices = map fst $ Map.toDescList $ adjacencyMap g
+  do let vertices'' = map fst $ Map.toDescList $ adjacencyMap g
          adjacent = Set.toDescList . flip postSet g
          dfsRoot x = nodeState x >>= \case
-           Nothing -> enterRoot x >> dfs x >> exit x
+           Nothing -> enterRoot x >> dfs' x >> exit x
            _       -> return ()
-         dfs x = forM_ (adjacent x) $ \y ->
+         dfs' x = forM_ (adjacent x) $ \y ->
                    nodeState y >>= \case
-                     Nothing      -> enter x y >> dfs y >> exit y
+                     Nothing      -> enter x y >> dfs' y >> exit y
                      Just Exited  -> return ()
                      Just Entered -> cyclic . Left . retrace x y =<< gets parent
-     forM_ vertices dfsRoot
+     forM_ vertices'' dfsRoot
      Right <$> gets order
   where
     nodeState v = gets (Map.lookup v . entry)
@@ -268,10 +268,10 @@ topSortImpl g = liftCallCC' callCC $ \cyclic ->
       where leave = \case
               Entered -> Exited
               Exited  -> error "Internal error: dfs search order violated"
-    retrace curr head parent = aux (curr :| []) where
-      aux xs@(curr :| _)
-        | head == curr = xs
-        | otherwise = aux (parent Map.! curr <| xs)
+    retrace curr head parent' = aux (curr :| []) where
+      aux xs@(curr' :| _)
+        | head == curr' = xs
+        | otherwise = aux (parent' Map.! curr' <| xs)
 
 -- | Compute a topological sort of a graph or discover a cycle.
 --
@@ -357,44 +357,44 @@ data StateSCC a
 
 gabowSCC :: Ord a => AdjacencyMap a -> State (StateSCC a) ()
 gabowSCC g =
-  do let dfs u = do p_u <- enter u
-                    for_ (postSet u g) $ \v -> do
-                      preorderId v >>= \case
-                        Nothing  -> do
-                          updated <- dfs v
-                          if updated then outedge (u,v) else inedge (p_u,(u,v))
-                        Just p_v -> do
-                          scc_v <- hasComponent v
-                          if scc_v
-                            then outedge (u,v)
-                            else popBoundary p_v >> inedge (p_u,(u,v))
-                    exit u
+  do let dfs' u = do p_u <- enter u
+                     for_ (postSet u g) $ \v -> do
+                       preorderId v >>= \case
+                         Nothing  -> do
+                           updated <- dfs' v
+                           if updated then outedge (u,v) else inedge (p_u,(u,v))
+                         Just p_v -> do
+                           scc_v <- hasComponent v
+                           if scc_v
+                             then outedge (u,v)
+                             else popBoundary p_v >> inedge (p_u,(u,v))
+                     exit u
      forM_ (vertexList g) $ \v -> do
        assigned <- hasPreorderId v
-       unless assigned $ void $ dfs v
+       unless assigned $ void $ dfs' v
   where
     -- called when visiting vertex v. assigns preorder number to v,
     -- adds the (id, v) pair to the boundary stack b, and adds v to
     -- the path stack s.
-    enter v = do SCC pre scc bnd pth pres sccs gs es_i es_o <- get
+    enter v = do SCC pre scc'' bnd pth pres sccs gs es_i es_o <- get
                  let pre' = pre+1
                      bnd' = (pre,v):bnd
                      pth' = v:pth
                      pres' = Map.insert v pre pres
-                 put $! SCC pre' scc bnd' pth' pres' sccs gs es_i es_o
+                 put $! SCC pre' scc'' bnd' pth' pres' sccs gs es_i es_o
                  return pre
 
     -- called on back edges. pops the boundary stack while the top
     -- vertex has a larger preorder number than p_v.
     popBoundary p_v = modify'
-      (\(SCC pre scc bnd pth pres sccs gs es_i es_o) ->
-         SCC pre scc (dropWhile ((>p_v) . fst) bnd) pth pres sccs gs es_i es_o)
+      (\(SCC pre scc1 bnd pth pres sccs gs es_i es_o) ->
+         SCC pre scc1 (dropWhile ((>p_v) . fst) bnd) pth pres sccs gs es_i es_o)
 
     -- called when exiting vertex v. if v is the bottom of a scc
     -- boundary, we add a new SCC, otherwise v is part of a larger scc
     -- being constructed and we continue.
-    exit v = do boundaryStack <- gets boundaryStack
-                case boundaryStack of
+    exit v = do boundaryStack' <- gets boundaryStack
+                case boundaryStack' of
                     (p_top, top) : newBoundaryStack | v == top -> do
                        insertComponent p_top top newBoundaryStack
                        return True
@@ -402,24 +402,24 @@ gabowSCC g =
                     _ -> return False
 
     insertComponent p_v v newBoundaryStack = modify'
-      (\(SCC pre scc _oldBoundaryStack pth pres sccs gs es_i es_o) ->
+      (\(SCC pre scc2 _oldBoundaryStack pth pres sccs gs es_i es_o) ->
          let (curr,v_pth') = span (/=v) pth
              pth' = drop 1 v_pth' -- Here we know that v_pth' starts with v
              (es,es_i') = span ((>=p_v) . fst) es_i
              g_i | null es = vertex v
                  | otherwise = edges (snd <$> es)
-             scc' = scc + 1
-             sccs' = List.foldl' (\sccs x -> Map.insert x scc sccs) sccs (v:curr)
+             scc' = scc2 + 1
+             sccs' = List.foldl' (\sccs'' x -> Map.insert x scc2 sccs'') sccs (v:curr)
              gs' = g_i:gs
           in SCC pre scc' newBoundaryStack pth' pres sccs' gs' es_i' es_o)
 
     inedge uv = modify'
-      (\(SCC pre scc bnd pth pres sccs gs es_i es_o) ->
-         SCC pre scc bnd pth pres sccs gs (uv:es_i) es_o)
+      (\(SCC pre scc3 bnd pth pres sccs gs es_i es_o) ->
+         SCC pre scc3 bnd pth pres sccs gs (uv:es_i) es_o)
 
     outedge uv = modify'
-      (\(SCC pre scc bnd pth pres sccs gs es_i es_o) ->
-         SCC pre scc bnd pth pres sccs gs es_i (uv:es_o))
+      (\(SCC pre scc4 bnd pth pres sccs gs es_i es_o) ->
+         SCC pre scc4 bnd pth pres sccs gs es_i (uv:es_o))
 
     hasPreorderId v = gets (Map.member v . preorders)
     preorderId    v = gets (Map.lookup v . preorders)

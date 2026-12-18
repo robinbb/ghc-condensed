@@ -71,7 +71,7 @@ data RunState = RunState
 
 
 open :: Cleanup -> ShakeOptions -> Rules () -> IO RunState
-open cleanup opts rs = withInit opts $ \opts@ShakeOptions{..} diagnostic _ -> do
+open cleanup opts0 rs = withInit opts0 $ \opts@ShakeOptions{..} diagnostic _ -> do
     diagnostic $ pure "Starting run"
     SRules{actions, builtinRules, userRules} <- runRules opts rs
 
@@ -101,7 +101,7 @@ reset RunState{..} = runLocked database $
 
 run :: RunState -> Bool -> [Action ()] -> IO [IO ()]
 run RunState{..} oneshot actions2 =
-    withInit opts $ \opts@ShakeOptions{..} diagnostic output -> do
+    withInit opts $ \opts'@ShakeOptions{..} diagnostic output -> do
 
         -- timings are a bit delicate, we want to make sure we clear them before we leave (so each run is fresh)
         -- but we also want to only print them if there is no exception, and have to caputre them before we clear them
@@ -120,14 +120,14 @@ run RunState{..} oneshot actions2 =
             let raiseError err
                     | not shakeStaunch = throwIO err
                     | otherwise = do
-                        let named = shakeAbbreviationsApply opts . shakeExceptionTarget
+                        let named = shakeAbbreviationsApply opts' . shakeExceptionTarget
                         atomicModifyIORef except $ \v -> (Just $ fromMaybe (named err, err) v, ())
                         -- no need to print exceptions here, they get printed when they are wrapped
 
             after <- newIORef []
             absent <- newIORef []
             step <- incrementStep database
-            getProgress <- usingProgress cleanup opts database step getFailure
+            getProgress' <- usingProgress cleanup opts' database step getFailure
             lintCurrentDirectory curdir "When running"
 
             watch <- lintWatch shakeLintWatch
@@ -141,41 +141,41 @@ run RunState{..} oneshot actions2 =
             addTiming "Running rules"
             locals <- newIORef []
             runPool (shakeThreads == 1) shakeThreads $ \pool -> do
-                let global = Global applyKeyValue database pool cleanup start builtinRules output opts diagnostic ruleFinished after absent getProgress userRules shared cloud step oneshot
+                let global = Global applyKeyValue database pool cleanup start builtinRules output opts' diagnostic ruleFinished after absent getProgress' userRules shared cloud step oneshot
                 -- give each action a stack to start with!
                 forM_ (actions ++ map (emptyStack,) actions2) $ \(stack, act) -> do
                     let local = newLocal stack shakeVerbosity
                     addPool PoolStart pool $ runAction global local (act >> getLocal) $ \case
                         Left e -> raiseError =<< shakeException global stack e
-                        Right local -> atomicModifyIORef_ locals (local:)
+                        Right local' -> atomicModifyIORef_ locals (local':)
 
             whenJustM (readIORef except) (throwIO . snd)
             assertFinishedDatabase database
-            let putWhen lvl msg = when (shakeVerbosity >= lvl) $ output lvl msg
+            let putWhen' lvl msg = when (shakeVerbosity >= lvl) $ output lvl msg
 
-            locals <- readIORef locals
+            locals' <- readIORef locals
             end <- start
             if null actions && null actions2 then
-                putWhen Info "Warning: No want/action statements, nothing to do"
+                putWhen' Info "Warning: No want/action statements, nothing to do"
              else
-                recordRoot step locals end database
+                recordRoot step locals' end database
 
             when (isJust shakeLint) $ do
                 addTiming "Lint checking"
                 lintCurrentDirectory curdir "After completion"
                 checkValid diagnostic database (runLint builtinRules) =<< readIORef absent
-                putWhen Verbose "Lint checking succeeded"
+                putWhen' Verbose "Lint checking succeeded"
             when (shakeReport /= []) $ do
                 addTiming "Profile report"
                 forM_ shakeReport $ \file -> do
-                    putWhen Info $ "Writing report to " ++ file
+                    putWhen' Info $ "Writing report to " ++ file
                     writeProfile file database
             when (shakeLiveFiles /= []) $ do
                 addTiming "Listing live"
                 diagnostic $ pure "Listing live keys"
                 xs <- liveFiles database
                 forM_ shakeLiveFiles $ \file -> do
-                    putWhen Info $ "Writing live list to " ++ file
+                    putWhen' Info $ "Writing live list to " ++ file
                     (if file == "-" then putStr else writeFile file) $ unlines xs
 
             res <- readIORef after
@@ -203,17 +203,17 @@ shakeRunAfter opts after = withInit opts $ \ShakeOptions{..} diagnostic _ -> do
 withInit :: ShakeOptions -> (ShakeOptions -> (IO String -> IO ()) -> (Verbosity -> String -> IO ()) -> IO a) -> IO a
 withInit opts act =
     withCleanup $ \cleanup -> do
-        opts <- usingShakeOptions cleanup opts
-        (diagnostic, output) <- outputFunctions opts <$> newLock
-        act opts diagnostic output
+        opts' <- usingShakeOptions cleanup opts
+        (diagnostic, output) <- outputFunctions opts' <$> newLock
+        act opts' diagnostic output
 
 
 usingShakeOptions :: Cleanup -> ShakeOptions -> IO ShakeOptions
 usingShakeOptions cleanup opts = do
-    opts@ShakeOptions{..} <- if shakeThreads opts /= 0 then pure opts else do p <- getProcessorCount; pure opts{shakeThreads=p}
+    opts'@ShakeOptions{..} <- if shakeThreads opts /= 0 then pure opts else do p <- getProcessorCount; pure opts{shakeThreads=p}
     when shakeLineBuffering $ usingLineBuffering cleanup
     usingNumCapabilities cleanup shakeThreads
-    pure opts
+    pure opts'
 
 outputFunctions :: ShakeOptions -> Lock -> (IO String -> IO (), Verbosity -> String -> IO ())
 outputFunctions opts@ShakeOptions{..} outputLock = (diagnostic, output)
@@ -227,12 +227,12 @@ outputFunctions opts@ShakeOptions{..} outputLock = (diagnostic, output)
 
 usingProgress :: Cleanup -> ShakeOptions -> Database -> Step -> IO (Maybe String) -> IO (IO Progress)
 usingProgress cleanup ShakeOptions{..} database step getFailure = do
-    let getProgress = do
+    let getProgress' = do
             failure <- getFailure
             stats <- progress database step
             pure stats{isFailure=failure}
-    allocateThread cleanup $ shakeProgress getProgress
-    pure getProgress
+    allocateThread cleanup $ shakeProgress getProgress'
+    pure getProgress'
 
 checkShakeExtra :: Map.HashMap TypeRep Dynamic -> IO ()
 checkShakeExtra mp = do
@@ -300,12 +300,12 @@ checkValid diagnostic db check absent = do
 
     -- TEST 2: Is anything from lintTrackWrite which promised not to exist actually been created
     exists <- getIdFromKey db
-    bad <- pure [(parent,key) | (parent, key) <- Set.toList $ Set.fromList absent, isJust $ exists key]
-    unless (null bad) $ do
-        let n = length bad
+    bad' <- pure [(parent,key) | (parent, key) <- Set.toList $ Set.fromList absent, isJust $ exists key]
+    unless (null bad') $ do
+        let n = length bad'
         throwM $ errorStructured
             ("Lint checking error - " ++ (if n == 1 then "value" else show n ++ " values") ++ " did not have " ++ (if n == 1 then "its" else "their") ++ " creation tracked")
-            (intercalate [("",Just "")] [ [("Rule", Just $ show parent), ("Created", Just $ show key)] | (parent,key) <- bad])
+            (intercalate [("",Just "")] [ [("Rule", Just $ show parent), ("Created", Just $ show key)] | (parent,key) <- bad'])
             ""
 
     diagnostic $ pure "Validity/lint check passed"
@@ -322,8 +322,8 @@ usingDatabase cleanup opts diagnostic owitness = do
         [ (QTypeRep t, (version, BinaryOp (putDatabase putOp) (getDatabase getOp)))
         | (t,(version, BinaryOp{..})) <- step : root : Map.toList (Map.map (\BuiltinRule{..} -> (builtinVersion, builtinKey)) owitness)]
     (status, journal) <- usingStorage cleanup opts diagnostic witness
-    journal<- pure $ \i k v -> journal (QTypeRep $ typeKey k) i (k, v)
-    createDatabase status journal Missing
+    journal'<- pure $ \i k v -> journal (QTypeRep $ typeKey k) i (k, v)
+    createDatabase status journal' Missing
 
 
 incrementStep :: Database -> IO Step
@@ -386,8 +386,8 @@ putDatabase _ (_, x) = throwImpure $ errorInternal $ "putWith, Cannot write Stat
 
 getDatabase :: (BS.ByteString -> Key) -> BS.ByteString -> (Key, Status)
 getDatabase getKey bs
-    | (key, bs) <- getExN bs
-    , (x1, bs) <- getExN bs
-    , (x2, x3, x5, bs) <- binarySplit3 bs
-    , (x4, x6) <- getExN bs
+    | (key, bs') <- getExN bs
+    , (x1, bs'') <- getExN bs'
+    , (x2, x3, x5, bs1) <- binarySplit3 bs''
+    , (x4, x6) <- getExN bs1
     = (getKey key, Loaded (Result x1 x2 x3 (getEx x4) x5 (getEx x6)))

@@ -39,7 +39,7 @@ data FreeCat :: Cat k -> Cat k where
   Cons :: f a b -> FreeCat f b c -> FreeCat f a c
 
 liftCat :: f a b -> FreeCat f a b
-liftCat x = Cons x Nil
+liftCat x' = Cons x' Nil
 
 data Node = Unit | N
 

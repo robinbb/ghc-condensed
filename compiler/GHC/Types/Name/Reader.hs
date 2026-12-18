@@ -309,10 +309,10 @@ mkRdrUnqual :: OccName -> RdrName
 mkRdrUnqual occ = Unqual occ
 
 mkRdrQual :: ModuleName -> OccName -> RdrName
-mkRdrQual mod occ = Qual mod occ
+mkRdrQual mod' occ = Qual mod' occ
 
 mkOrig :: Module -> OccName -> RdrName
-mkOrig mod occ = Orig mod occ
+mkOrig mod' occ = Orig mod' occ
 
 ---------------
         -- These two are used when parsing source files
@@ -396,8 +396,8 @@ rdrNameKnownOcc_maybe _                      = Nothing
 instance Outputable RdrName where
     ppr (Exact exact)  = ppr exact
     ppr (Unqual occ)   = ppr occ
-    ppr (Qual mod occ) = ppr mod <> dot <> ppr occ
-    ppr (Orig mod occ) = getPprStyle (\sty -> pprModulePrefix sty mod Nothing occ <> ppr occ)
+    ppr (Qual mod' occ) = ppr mod' <> dot <> ppr occ
+    ppr (Orig mod'' occ) = getPprStyle (\sty -> pprModulePrefix sty mod'' Nothing occ <> ppr occ)
 
 instance Outputable ExactRdrName where
     ppr (ExactName name) = ppr name
@@ -889,7 +889,7 @@ greQualModName :: Outputable info => GlobalRdrEltX info -> ModuleName
 -- (used in mkPrintUnqualified)
 -- Precondition: the gre_name is always External
 greQualModName gre@(GRE { gre_lcl = lcl, gre_imp = iss })
- | lcl, Just mod <- greDefinitionModule gre = moduleName mod
+ | lcl, Just mod' <- greDefinitionModule gre = moduleName mod'
  | Just is <- headMaybe iss                 = is_as (is_decl is)
  | otherwise                                = pprPanic "greQualModName" (ppr gre)
 
@@ -972,10 +972,10 @@ gresToAvailInfo gres
 
         comb :: GlobalRdrEltX info -> AvailInfo -> AvailInfo
         comb _   (Avail n) = Avail n -- Duplicated name, should not happen
-        comb gre (AvailTC m ns)
-          = case gre_par gre of
-              NoParent    -> AvailTC m (greName gre:ns) -- Not sure this ever happens
-              ParentIs {} -> AvailTC m (insertChildIntoChildren m ns (greName gre))
+        comb gre' (AvailTC m ns)
+          = case gre_par gre' of
+              NoParent    -> AvailTC m (greName gre':ns) -- Not sure this ever happens
+              ParentIs {} -> AvailTC m (insertChildIntoChildren m ns (greName gre'))
 
 availFromGRE :: GlobalRdrEltX info -> AvailInfo
 availFromGRE (GRE { gre_name = child, gre_par = parent })
@@ -1613,7 +1613,7 @@ pickGREs :: RdrName -> [GlobalRdrEltX info] -> [GlobalRdrEltX info]
 -- how it is in scope qualified or unqualified respectively.
 -- See Note [GRE filtering]
 pickGREs (Unqual {})  gres = pickUnqualGREs   gres
-pickGREs (Qual mod _) gres = pickQualGREs mod gres
+pickGREs (Qual mod' _) gres = pickQualGREs mod' gres
 pickGREs _            _    = []  -- I don't think this actually happens
 
 pickUnqualGREs :: [GlobalRdrEltX info] -> [GlobalRdrEltX info]
@@ -1627,19 +1627,19 @@ pickUnqualGRE gre@(GRE { gre_lcl = lcl, gre_imp = iss })
     iss' = filterBag unQualSpecOK iss
 
 pickQualGREs :: ModuleName -> [GlobalRdrEltX info] -> [GlobalRdrEltX info]
-pickQualGREs mod gres = mapMaybe (pickQualGRE mod) gres
+pickQualGREs mod' gres = mapMaybe (pickQualGRE mod') gres
 
 pickQualGRE :: ModuleName -> GlobalRdrEltX info -> Maybe (GlobalRdrEltX info)
-pickQualGRE mod gre@(GRE { gre_lcl = lcl, gre_imp = iss })
+pickQualGRE mod' gre@(GRE { gre_lcl = lcl, gre_imp = iss })
   | not lcl', null iss' = Nothing
   | otherwise           = Just (gre { gre_lcl = lcl', gre_imp = iss' })
   where
-    iss' = filterBag (qualSpecOK mod) iss
-    lcl' = lcl && name_is_from mod
+    iss' = filterBag (qualSpecOK mod') iss
+    lcl' = lcl && name_is_from mod'
 
     name_is_from :: ModuleName -> Bool
-    name_is_from mod = case greDefinitionModule gre of
-                         Just n_mod -> moduleName n_mod == mod
+    name_is_from mod'' = case greDefinitionModule gre of
+                         Just n_mod -> moduleName n_mod == mod''
                          Nothing    -> False
 
 pickGREsModExp :: ModuleName -> [GlobalRdrEltX info] -> [(GlobalRdrEltX info,GlobalRdrEltX info)]
@@ -1651,7 +1651,7 @@ pickGREsModExp :: ModuleName -> [GlobalRdrEltX info] -> [(GlobalRdrEltX info,Glo
 --
 -- Used only for the 'module M' item in export list;
 --   see 'GHC.Tc.Gen.Export.exports_from_avail'
-pickGREsModExp mod gres = mapMaybe (pickBothGRE mod) gres
+pickGREsModExp mod' gres = mapMaybe (pickBothGRE mod') gres
 
 -- | isBuiltInSyntax filter out names for built-in syntax They
 -- just clutter up the environment (esp tuples), and the
@@ -1659,10 +1659,10 @@ pickGREsModExp mod gres = mapMaybe (pickBothGRE mod) gres
 -- cluttered envt is no use.  Really, it's only useful for
 -- GHC.Base and GHC.Tuple.
 pickBothGRE :: ModuleName -> GlobalRdrEltX info -> Maybe (GlobalRdrEltX info, GlobalRdrEltX info)
-pickBothGRE mod gre
+pickBothGRE mod' gre
   | isBuiltInSyntax (greName gre)
   = Nothing
-  | Just gre1 <- pickQualGRE mod gre
+  | Just gre1 <- pickQualGRE mod' gre
   , Just gre2 <- pickUnqualGRE   gre
   = Just (gre1, gre2)
   | otherwise
@@ -2039,20 +2039,20 @@ instance NFData ImpDeclSpec where
 
 
 instance Binary ImpDeclSpec where
-  put_ bh (ImpDeclSpec mod as pkg_qual qual _dloc isboot) = do
-    put_ bh mod
+  put_ bh (ImpDeclSpec mod' as pkg_qual qual _dloc isboot) = do
+    put_ bh mod'
     put_ bh as
     put_ bh pkg_qual
     put_ bh qual
     put_ bh isboot
 
   get bh = do
-    mod <- get bh
+    mod'' <- get bh
     as <- get bh
     pkg_qual <- get bh
     qual <- get bh
     isboot <- get bh
-    return (ImpDeclSpec mod as pkg_qual qual noSrcSpan isboot)
+    return (ImpDeclSpec mod'' as pkg_qual qual noSrcSpan isboot)
 
 -- | Import Item Specification
 --
@@ -2175,7 +2175,7 @@ unQualSpecOK is = not (is_qual (is_decl is))
 
 qualSpecOK :: ModuleName -> ImportSpec -> Bool
 -- ^ Is in scope qualified with the given module?
-qualSpecOK mod is = mod == is_as (is_decl is)
+qualSpecOK mod' is = mod' == is_as (is_decl is)
 
 importSpecLoc :: ImportSpec -> SrcSpan
 importSpecLoc (ImpSpec decl ImpAll) = is_dloc decl
@@ -2186,7 +2186,7 @@ importSpecModule = moduleName . is_mod . is_decl
 
 isExplicitItem :: ImpItemSpec -> Bool
 isExplicitItem ImpAll                        = False
-isExplicitItem (ImpSome {is_explicit = exp}) = exp
+isExplicitItem (ImpSome {is_explicit = exp'}) = exp'
 
 pprNameProvenance :: GlobalRdrEltX info -> SDoc
 -- ^ Print out one place where the name was define/imported

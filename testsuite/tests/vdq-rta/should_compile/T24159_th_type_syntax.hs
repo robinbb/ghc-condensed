@@ -38,7 +38,7 @@ idVis _ x = x
   f7 = idVis (forall a -> a -> a) idVis
 
   f8 :: x -> b -> b
-  f8 a = const (idVis (forall a. a -> a) id) a -- check shadowing
+  f8 a = const (idVis (forall c. c -> c) id) a
 
   f9 :: () => Int -> Int
   f9 = idVis (() => Int -> Int) id
@@ -57,6 +57,6 @@ idVis _ x = x
   |]
 
 h1 :: x -> y
-h1 a = const (idVis $(let a = mkName "a" in {- forall a. a -}
-               forallE [plainInvisTV a specifiedSpec] (varE a)) undefined) a
+h1 b = const (idVis $(let a' = mkName "a" in {- forall a. a -}
+               forallE [plainInvisTV a' specifiedSpec] (varE a')) undefined) b
               -- check TH code path shadowing

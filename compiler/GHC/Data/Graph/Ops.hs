@@ -108,11 +108,11 @@ delNode :: (Uniquable k)
 delNode k graph
         | Just node     <- lookupNode graph k
         = let   -- delete conflict edges from other nodes to this one.
-                graph1  = foldl' (\g k1 -> let g' = case delConflict k1 k g of { Just g' -> g'; _ -> panic "graph1: unexpected value" } in g') graph
+                graph1  = foldl' (\g k1 -> let g' = case delConflict k1 k g of { Just g'' -> g''; _ -> panic "graph1: unexpected value" } in g') graph
                         $ nonDetEltsUniqSet (nodeConflicts node)
 
                 -- delete coalesce edge from other nodes to this one.
-                graph2  = foldl' (\g k1 -> let g' = case delCoalesce k1 k g of { Just g' -> g'; _ -> panic "graph2: unexpected value" } in g') graph1
+                graph2  = foldl' (\g k1 -> let g' = case delCoalesce k1 k g of { Just g''' -> g'''; _ -> panic "graph2: unexpected value" } in g') graph1
                         $ nonDetEltsUniqSet (nodeCoalesce node)
                         -- See Note [Unique Determinism and code generation]
 
@@ -137,7 +137,7 @@ modNode f k graph
         Just Node{}
          -> Just
          $  graphMapModify
-                 (\fm   -> let  node = case lookupUFM fm k of { Just node -> node; _ -> panic "modNode: unexpected value" }
+                 (\fm   -> let  node = case lookupUFM fm k of { Just node'' -> node''; _ -> panic "modNode: unexpected value" }
                                 node'           = f node
                            in   addToUFM fm k node')
                 graph
@@ -259,15 +259,15 @@ addCoalesce
         -> Graph k cls color -> Graph k cls color
 
 addCoalesce (u1, c1) (u2, c2)
- = let  addCoalesce u c u'
+ = let  addCoalesce' u c u'
          =      adjustWithDefaultUFM
                         (\node -> node { nodeCoalesce = addOneToUniqSet (nodeCoalesce node) u' })
                         (newNode u c)  { nodeCoalesce = unitUniqSet u' }
                         u
 
    in   graphMapModify
-        ( addCoalesce u1 c1 u2
-        . addCoalesce u2 c2 u1)
+        ( addCoalesce' u1 c1 u2
+        . addCoalesce' u2 c2 u1)
 
 
 -- | Delete a coalescence edge (k1 -> k2) from the graph.
@@ -456,8 +456,8 @@ coalesceNodes_check aggressive triv graph kMin kMax node
 
         | otherwise
         = let -- delete the old nodes from the graph and add the new one
-                graph1 = case delNode kMax graph of { Just graph1 -> graph1; _ -> panic "cList: unexpected value" }
-                graph2 = case delNode kMin graph1 of { Just graph2 -> graph2; _ -> panic "cList: unexpected value" }
+                graph1 = case delNode kMax graph of { Just graph1' -> graph1'; _ -> panic "cList: unexpected value" }
+                graph2 = case delNode kMin graph1 of { Just graph2' -> graph2'; _ -> panic "cList: unexpected value" }
                 graph3          = addNode kMin node graph2
 
           in    (graph3, Just (kMax, kMin))
@@ -479,17 +479,17 @@ freezeNode k
   = graphMapModify
   $ \fm ->
     let -- freeze all the edges in the node to be frozen
-        node = case lookupUFM fm k of { Just node -> node; _ -> panic "addConflictSet1: unexpected value" }
+        node = case lookupUFM fm k of { Just node'' -> node''; _ -> panic "addConflictSet1: unexpected value" }
         node'   = node
                 { nodeCoalesce          = emptyUniqSet }
 
         fm1     = addToUFM fm k node'
 
         -- update back edges pointing to this node
-        freezeEdge k node
-         = if elementOfUniqSet k (nodeCoalesce node)
-                then node { nodeCoalesce = delOneFromUniqSet (nodeCoalesce node) k }
-                else node       -- panic "GHC.Data.Graph.Ops.freezeNode: edge to freeze wasn't in the coalesce set"
+        freezeEdge k' node1
+         = if elementOfUniqSet k' (nodeCoalesce node1)
+                then node1 { nodeCoalesce = delOneFromUniqSet (nodeCoalesce node1) k' }
+                else node1       -- panic "GHC.Data.Graph.Ops.freezeNode: edge to freeze wasn't in the coalesce set"
                                 -- If the edge isn't actually in the coalesce set then just ignore it.
 
         fm2     = nonDetStrictFoldUniqSet (adjustUFM_C (freezeEdge k)) fm1
@@ -678,10 +678,10 @@ adjustWithDefaultUFM
         => (a -> a) -> a -> k
         -> UniqFM k a -> UniqFM k a
 
-adjustWithDefaultUFM f def k map
+adjustWithDefaultUFM f def k map'
         = addToUFM_C
                 (\old _ -> f old)
-                map
+                map'
                 k def
 
 -- Argument order different from UniqFM's adjustUFM
@@ -691,8 +691,8 @@ adjustUFM_C
         => (a -> a)
         -> k -> UniqFM k a -> UniqFM k a
 
-adjustUFM_C f k map
- = case lookupUFM map k of
-        Nothing -> map
-        Just a  -> addToUFM map k (f a)
+adjustUFM_C f k map'
+ = case lookupUFM map' k of
+        Nothing -> map'
+        Just a  -> addToUFM map' k (f a)
 

@@ -42,15 +42,15 @@ main = do
     when (failed ok) $ error "Couldn't load A.hs in nothing mode"
     prn "target nothing: ok"
 
-    dflags <- getSessionDynFlags
-    setSessionDynFlags $ dflags { backend = bytecodeBackend }
-    ok <- load LoadAllTargets
-    when (failed ok) $ error "Couldn't load A.hs in interpreted mode"
+    dflags' <- getSessionDynFlags
+    setSessionDynFlags $ dflags' { backend = bytecodeBackend }
+    ok' <- load LoadAllTargets
+    when (failed ok') $ error "Couldn't load A.hs in interpreted mode"
     prn "target interpreted: ok"
 
     -- set context to module "A"
     mg <- getModuleGraph
-    let mod = (\case { [mod] -> mod; _ -> error "setSessionDynFlags: unexpected value" }) $ [ ms_mod m
+    let mod = (\case { [mod'] -> mod'; _ -> error "setSessionDynFlags: unexpected value" }) $ [ ms_mod m
                                                                                             | m <- mgModSummaries mg
                                                                                             , moduleNameString (ms_mod_name m) == "A" ]
     setContext [IIModule mod]

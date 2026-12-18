@@ -20,7 +20,7 @@ mapId = myMap id
 mapIdApp x = myMap id x
 
 mapLamId = myMap (\x -> x)
-mapLamIdApp x = myMap (\x -> x) x
+mapLamIdApp x = myMap (\x' -> x') x
 
 
 same :: a -> a -> IO ()

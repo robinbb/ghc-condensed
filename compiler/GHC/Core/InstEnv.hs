@@ -121,7 +121,7 @@ fuzzyClsInstCmp x y =
     cmp (RM_WildCard,  RM_WildCard)   = EQ
     cmp (RM_WildCard,  RM_KnownTc _) = LT
     cmp (RM_KnownTc _, RM_WildCard)   = GT
-    cmp (RM_KnownTc x, RM_KnownTc y) = stableNameCmp x y
+    cmp (RM_KnownTc x', RM_KnownTc y') = stableNameCmp x' y'
 
 isOverlappable, isOverlapping, isIncoherent, isNonCanonical :: ClsInst -> Bool
 isOverlappable i = hasOverlappableFlag (overlapMode (is_flag i))
@@ -315,7 +315,7 @@ mkLocalClsInst dfun oflag tvs cls tys warn
     -- that is not in the "determined" arguments
     mb_ns = case nonEmpty fds of
         Nothing -> NE.singleton (choose_one arg_names)
-        Just fds -> fmap do_one fds
+        Just fds' -> fmap do_one fds'
     do_one (_ltvs, rtvs) = choose_one [ns | (tv,ns) <- cls_tvs `zip` arg_names
                                             , not (tv `elem` rtvs)]
 
@@ -483,8 +483,8 @@ instIsVisible vis_mods ispec
   -- as a GHCi session progresses.
   = case nameModule_maybe (is_dfun_name ispec) of
       Nothing -> True
-      Just mod | isInteractiveModule mod     -> True
-               | IsOrphan <- is_orphan ispec -> mod `elemModuleSet` vis_mods
+      Just mod' | isInteractiveModule mod'     -> True
+               | IsOrphan <- is_orphan ispec -> mod' `elemModuleSet` vis_mods
                | otherwise                   -> True
 
 classInstances :: InstEnvs -> Class -> [ClsInst]
@@ -518,12 +518,12 @@ extendInstEnv (InstEnv rm) ins_item@(ClsInst { is_tcs = tcs })
   = InstEnv $ insertRM tcs ins_item rm
 
 filterInstEnv :: (ClsInst -> Bool) -> InstEnv -> InstEnv
-filterInstEnv pred (InstEnv rm)
-  = InstEnv $ filterRM pred rm
+filterInstEnv pred' (InstEnv rm)
+  = InstEnv $ filterRM pred' rm
 
 anyInstEnv :: (ClsInst -> Bool) -> InstEnv -> Bool
-anyInstEnv pred (InstEnv rm)
-  = foldRM (\x rest -> pred x || rest) False rm
+anyInstEnv pred' (InstEnv rm)
+  = foldRM (\x rest -> pred' x || rest) False rm
 
 mapInstEnv :: (ClsInst -> ClsInst) -> InstEnv -> InstEnv
 mapInstEnv f (InstEnv rm) = InstEnv (f <$> rm)
@@ -1545,7 +1545,7 @@ insert_overlapping
     insert_overlapping_new_item :: [InstMatch] -> InstMatches
     insert_overlapping_new_item []
       = InstMatches { instMatches = [new_item], instGuards = guards }
-    insert_overlapping_new_item all_old_items@(old_item@(old_inst,_) : old_items)
+    insert_overlapping_new_item all_old_items@(old_item@(old_inst,_) : old_items')
 
       -- New strictly overrides old: throw out the old from the list of matches,
       -- but potentially keep it around as a guard if it can still be used
@@ -1553,7 +1553,7 @@ insert_overlapping
       | new_inst `overrides` old_inst
       , InstMatches { instMatches = final_matches
                     , instGuards  = prev_guards }
-                    <- insert_overlapping_new_item old_items
+                    <- insert_overlapping_new_item old_items'
       = if isOverlapping new_inst || not (isOverlapping old_inst)
         -- We're adding "new_inst" as a match.
         -- If "new_inst" is not overlapping but "old_inst" is, we should
@@ -1584,7 +1584,7 @@ insert_overlapping
                   -- See Note [Instance overlap and guards], (B2)
                 { instMatches =
                     filter
-                      (\(old_inst,_) -> not (new_inst `overrides` old_inst))
+                      (\(old_inst',_) -> not (new_inst `overrides` old_inst'))
                       all_old_items
 
                 -- See Note [Instance overlap and guards], (C)
@@ -1592,7 +1592,7 @@ insert_overlapping
 
       -- Discard incoherent instances; see Note [Incoherent instances]
       | isIncoherent old_inst -- Old is incoherent; discard it
-      = insert_overlapping_new_item old_items
+      = insert_overlapping_new_item old_items'
       | isIncoherent new_inst -- New is incoherent; discard it
       = InstMatches { instMatches = all_old_items
                     , instGuards  = guards }
@@ -1601,7 +1601,7 @@ insert_overlapping
       | otherwise
       , InstMatches { instMatches = final_matches
                     , instGuards  = final_guards }
-                    <- insert_overlapping_new_item old_items
+                    <- insert_overlapping_new_item old_items'
       = InstMatches { instMatches = old_item : final_matches
                     , instGuards  = final_guards }
 

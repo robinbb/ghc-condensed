@@ -269,7 +269,7 @@ include following as optimisation?
 >               Bad mesg -> Prs_Err mesg
 >         where
 >         ctrs = ctr' [] [] ctr_defs
->         clear ( Opnd ( Idec dc ) : dcl ) = dc : clear dcl
+>         clear ( Opnd ( Idec dc ) : dcl' ) = dc : clear dcl'
 >         clear [] = []
 >         clear _ = error "clear: unexpected argument"
 
@@ -356,7 +356,7 @@ include following as optimisation?
 >               Ok itml  -> Opnd ( Itrm ( Recurse itml srt [] [rcrs_stl] ))
 >               Bad mesg -> Prs_Err mesg
 >         where
->         clr itml (( Opnd ( Itrm tm )) : tml ) = clr ( tm : itml ) tml
+>         clr itml (( Opnd ( Itrm tm )) : tml' ) = clr ( tm : itml ) tml'
 >         clr itml [] = Ok itml
 >         clr _ ( Prs_Err mesg : _ ) = Bad mesg
 >         clr _ _ = error "clr: unexpected arguments"

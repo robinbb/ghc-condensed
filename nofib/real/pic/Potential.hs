@@ -73,8 +73,8 @@ residual :: Phi -> Rho -> Indx -> Rho
 residual mesh mesh' n =
         applyOpToMesh (residualOp mesh') mesh n
         where
-            residualOp mesh' mesh [iLo, i, iHi, jLo, j, jHi] =
-                mesh'!(i,j) - laplacianOp mesh [iLo, i, iHi, jLo, j, jHi]
+            residualOp mesh'' mesh1 [iLo, i, iHi, jLo, j, jHi] =
+                mesh''!(i,j) - laplacianOp mesh1 [iLo, i, iHi, jLo, j, jHi]
             residualOp _ _ _ = error "residualOp: unexpected arguments"
 
 
@@ -82,9 +82,9 @@ relax :: Phi -> Rho -> Indx -> Phi
 relax mesh mesh' n =
         applyOpToMesh (relaxOp mesh') mesh n
         where
-            relaxOp mesh' mesh [iLo, i, iHi, jLo, j, jHi] =
-                0.25 * mesh'!(i,j) +
-                0.25 * (mesh!(iLo,j)+mesh!(i,jLo)+mesh!(i,jHi)+mesh!(iHi,j))
+            relaxOp mesh'' mesh1 [iLo, i, iHi, jLo, j, jHi] =
+                0.25 * mesh''!(i,j) +
+                0.25 * (mesh1!(iLo,j)+mesh1!(i,jLo)+mesh1!(i,jHi)+mesh1!(iHi,j))
             relaxOp _ _ _ = error "relaxOp: unexpected arguments"
 
 correct :: Phi -> Mesh -> Indx -> Indx -> Phi

@@ -124,7 +124,7 @@ getStackDepth = State.gets (ggsStackDepth . gsGroup)
 
 -- | Modify stack depth
 modifyStackDepth :: (Int -> Int) -> G ()
-modifyStackDepth f = modifyGroup (\s -> s { ggsStackDepth = f (ggsStackDepth s) })
+modifyStackDepth f' = modifyGroup (\s -> s { ggsStackDepth = f' (ggsStackDepth s) })
 
 -- | overwrite our stack knowledge
 setSlots :: [StackSlot] -> G ()
@@ -136,11 +136,11 @@ getSlots = State.gets (ggsStack . gsGroup)
 
 -- | Modify stack slots
 modifySlots :: ([StackSlot] -> [StackSlot]) -> G ()
-modifySlots f = modifyGroup (\g -> g { ggsStack = f (ggsStack g)})
+modifySlots f' = modifyGroup (\g -> g { ggsStack = f' (ggsStack g)})
 
 -- | add `n` unknown slots to our stack knowledge
 addUnknownSlots :: Int -> G ()
-addUnknownSlots n = addSlots (replicate n SlotUnknown)
+addUnknownSlots n' = addSlots (replicate n' SlotUnknown)
 
 -- | add knowledge about the stack slots
 addSlots :: [StackSlot] -> G ()
@@ -150,7 +150,7 @@ addSlots xs = do
 
 -- | drop 'n' slots from our stack knowledge
 dropSlots :: Int -> G ()
-dropSlots n = modifySlots (drop n)
+dropSlots n' = modifySlots (drop n')
 
 push :: [JStgExpr] -> G JStgStat
 push xs = do
@@ -164,42 +164,42 @@ push' cs xs
    | csInlinePush cs || l > 32 || l < 2 = adjSp' l <> mconcat items
    | otherwise                          = ApplStat (toJExpr $ pushN ! l) xs
   where
-    items = zipWith f [(1::Int)..] xs
+    items = zipWith f' [(1::Int)..] xs
     offset i | i == l    = sp
              | otherwise = InfixExpr SubOp sp (toJExpr (l - i))
     l = length xs
-    f i e = AssignStat ((IdxExpr stack) (toJExpr (offset i))) AssignOp (toJExpr e)
+    f' i e = AssignStat ((IdxExpr stack) (toJExpr (offset i))) AssignOp (toJExpr e)
 
 
 -- | Grow the stack pointer by 'n' without modifying the stack depth. The stack
 -- is just a JS array so we add to grow (instead of the traditional subtract)
 adjSp' :: Int -> JStgStat
 adjSp' 0 = mempty
-adjSp' n = sp |= InfixExpr AddOp sp (toJExpr n)
+adjSp' n'' = sp |= InfixExpr AddOp sp (toJExpr n'')
 
 -- | Shrink the stack pointer by 'n'. The stack grows downward so substract
 adjSpN' :: Int -> JStgStat
 adjSpN' 0 = mempty
-adjSpN' n = sp |= InfixExpr SubOp sp (toJExpr n)
+adjSpN' n' = sp |= InfixExpr SubOp sp (toJExpr n')
 
 -- | Wrapper which adjusts the stack pointer /and/ modifies the stack depth
 -- tracked in 'G'. See also 'adjSp'' which actually does the stack pointer
 -- manipulation.
 adjSp :: Int -> G JStgStat
 adjSp 0 = return mempty
-adjSp n = do
+adjSp n'' = do
   -- grow depth by n
-  modifyStackDepth (+n)
-  return (adjSp' n)
+  modifyStackDepth (+n'')
+  return (adjSp' n'')
 
 -- | Shrink the stack and stack pointer. NB: This function is unsafe when the
 -- input 'n', is negative. This function wraps around 'adjSpN' which actually
 -- performs the work.
 adjSpN :: Int -> G JStgStat
 adjSpN 0 = return mempty
-adjSpN n = do
-  modifyStackDepth (\x -> x - n)
-  return (adjSpN' n)
+adjSpN n' = do
+  modifyStackDepth (\x -> x - n')
+  return (adjSpN' n')
 
 -- | A constant array that holds global function symbols which do N pushes onto
 -- the stack. For example:
@@ -248,11 +248,11 @@ pushNN' = fmap (ValExpr . JVar) pushNN
 pushOptimized' :: [(Id,Int)] -> G JStgStat
 pushOptimized' xs = do
   slots  <- getSlots
-  pushOptimized =<< (zipWithM f xs (slots++repeat SlotUnknown))
+  pushOptimized =<< (zipWithM f' xs (slots++repeat SlotUnknown))
   where
-    f (i1,n1) xs2 = do
-      xs <- varsForId i1
-      let !id_n1 = xs !! (n1-1)
+    f' (i1,n1) xs2 = do
+      xs' <- varsForId i1
+      let !id_n1 = xs' !! (n1-1)
 
       case xs2 of
         SlotId i2 n2 -> pure (id_n1,i1==i2&&n1==n2)
@@ -296,8 +296,8 @@ popSkip :: Int      -- ^ number of slots to skip
          -> [JStgExpr] -- ^ assign stack slot values to these
          -> JStgStat
 popSkip 0 []  = mempty
-popSkip n []  = adjSpN' n
-popSkip n tgt = loadSkip n tgt <> adjSpN' (length tgt + n)
+popSkip n' []  = adjSpN' n'
+popSkip n' tgt = loadSkip n' tgt <> adjSpN' (length tgt + n')
 
 -- | Load 'length (xs :: [JStgExpr])' things from the stack at offset 'n :: Int'.
 -- This function does no stack pointer manipulation, it merely indexes into the
@@ -306,46 +306,46 @@ loadSkip :: Int -> [JStgExpr] -> JStgStat
 loadSkip = loadSkipFrom sp
   where
     loadSkipFrom :: JStgExpr -> Int -> [JStgExpr] -> JStgStat
-    loadSkipFrom fr n xs = mconcat items
+    loadSkipFrom fr n' xs = mconcat items
       where
-        items = reverse $ zipWith f [(0::Int)..] (reverse xs)
+        items = reverse $ zipWith f' [(0::Int)..] (reverse xs)
         -- helper to generate sp - n offset to index with
         offset 0 = fr
-        offset n = InfixExpr SubOp fr  (toJExpr n)
+        offset n'' = InfixExpr SubOp fr  (toJExpr n'')
         -- helper to load stack .! i into ex, e.g., ex = stack[i]
-        f i ex   = ex |= IdxExpr stack (toJExpr (offset (i+n)))
+        f' i ex   = ex |= IdxExpr stack (toJExpr (offset (i+n')))
 
 
 -- | Pop but preserve the first N slots
 popSkipI :: Int -> [(Ident,StackSlot)] -> G JStgStat
 popSkipI 0 [] = pure mempty
-popSkipI n [] = popN n
-popSkipI n xs = do
+popSkipI n' [] = popN n'
+popSkipI n' xs = do
   -- add N unknown slots
-  addUnknownSlots n
+  addUnknownSlots n'
   -- now add the slots from xs, after this line the stack should look like
   -- [xs] ++ [Unknown...] ++ old_stack
   addSlots (map snd xs)
   -- move stack pointer into the stack by (length xs + n), basically resetting
   -- the stack pointer
-  a <- adjSpN (length xs + n)
+  a <- adjSpN (length xs + n')
   -- now load skipping first N slots
-  return (loadSkipI n (map fst xs) <> a)
+  return (loadSkipI n' (map fst xs) <> a)
 
 -- | Just like 'loadSkip' but operate on 'Ident's rather than 'JStgExpr'
 loadSkipI :: Int -> [Ident] -> JStgStat
 loadSkipI = loadSkipIFrom sp
   where loadSkipIFrom :: JStgExpr -> Int -> [Ident] -> JStgStat
-        loadSkipIFrom fr n xs = mconcat items
+        loadSkipIFrom fr n' xs = mconcat items
           where
-            items = reverse $ zipWith f [(0::Int)..] (reverse xs)
+            items = reverse $ zipWith f' [(0::Int)..] (reverse xs)
             offset 0 = fr
-            offset n = InfixExpr SubOp fr (toJExpr n)
-            f i ex   = ex ||= IdxExpr stack (toJExpr (offset (i+n)))
+            offset n'' = InfixExpr SubOp fr (toJExpr n'')
+            f' i ex   = ex ||= IdxExpr stack (toJExpr (offset (i+n')))
 
 -- | Blindly pop N slots
 popN :: Int -> G JStgStat
-popN n = addUnknownSlots n >> adjSpN n
+popN n' = addUnknownSlots n' >> adjSpN n'
 
 -- | Generate statements to update the current node with a blackhole
 bhStats :: StgToJSConfig -> Bool -> JStgStat
@@ -363,8 +363,8 @@ updateThunk = do
   settings <- getSettings
   -- update frame size
   let adjPushStack :: Int -> G ()
-      adjPushStack n = do modifyStackDepth (+n)
-                          dropSlots n
+      adjPushStack n' = do modifyStackDepth (+n')
+                           dropSlots n'
   adjPushStack 2
   return $ updateThunk' settings
 

@@ -116,7 +116,7 @@ complete_thm gst sg _ (SOME [dv]) (ThmSpec itm)
           where
           ps = fetch_ps gst
           th = parse_Thm sg ps dv
-          mesg = case th of { TH_Err mesg -> mesg; _ -> error "complete_tac: unexpected value" }
+          mesg = case th of { TH_Err mesg' -> mesg'; _ -> error "complete_tac: unexpected value" }
           ( th_itm , _ )  = internal_Thm th
 
 complete_thm _ _ _ _ _ = Bad "Goal is not a theorem"
@@ -261,7 +261,7 @@ disj_subgoal gst sg _ (SOME args) (ThmSpec tm)
                     where
                     ps = fetch_ps gst
                     th = parse_Thm sg ps dv
-                    mesg = case th of { TH_Err mesg -> mesg; _ -> error "disj_tac: unexpected value" }
+                    mesg = case th of { TH_Err mesg' -> mesg'; _ -> error "disj_tac: unexpected value" }
 
               ["Specification",tm_rep]
                  -> parse_trm sg ps tm_rep |||
@@ -432,11 +432,11 @@ ind_subgoal _ sg _ _ (ThmSpec (Binder Forall dc tm _ _))
         = Ok ( gL , ind_valid ind_thm pL )
           where
           tm1 = Binder Lambda dc tm [] attL
-          (st, attL) = case dc of { Symbol_dec st attL -> (st, attL); _ -> error "reflex_valid: unexpected value" }
+          (st, attL) = case dc of { Symbol_dec st' attL' -> (st', attL'); _ -> error "reflex_valid: unexpected value" }
           (i,j,spec,_,_) = get_datatype_info (internal_Sgn sg) st
           specL = map (trm_to_Trm sg) spec
           ind_thm = foldl specialise (induction (constructor sg i j 0)) specL
-          (dec, tm2) = case internal_Thm ind_thm of { (Binder _ dec tm2 _ _ , _) -> (dec, tm2); _ -> error "reflex_valid: unexpected value" }
+          (dec, tm2) = case internal_Thm ind_thm of { (Binder _ dec' tm2' _ _ , _) -> (dec', tm2'); _ -> error "reflex_valid: unexpected value" }
           (spec_thm,pL) = find_betas (subst_trm dec tm2 tm1)
           gL = map ThmSpec (reduce_ind spec_thm) ++ [TrmSpec tm1]
 
@@ -458,9 +458,9 @@ ind_valid th pL dnL
           where
           i = length dnL - 1
           dnL1 = take i dnL
-          tm = case maybe (error "head: empty list") NE.head (NE.nonEmpty (drop i dnL)) of { SOME (TrmDone tm) -> tm; _ -> error "reduce_ind: unexpected value" }
+          tm = case maybe (error "head: empty list") NE.head (NE.nonEmpty (drop i dnL)) of { SOME (TrmDone tm') -> tm'; _ -> error "reduce_ind: unexpected value" }
           th1 = rep_beta (specialise th tm) pL
-          mp th1 (SOME (ThmDone th2)) = modus_ponens th1 th2
+          mp th1' (SOME (ThmDone th2)) = modus_ponens th1' th2
           mp _ _ = error "mp: unexpected arguments"
 
 
@@ -488,15 +488,15 @@ axiom_arg_fn _ _ _ = error "axiom_arg_fn: unexpected arguments"
 
 
 
-axiom_subgoal _ sg _ (SOME [name]) _
-        = case lookup_name sg name of
+axiom_subgoal _ sg _ (SOME [name']) _
+        = case lookup_name sg name' of
               SOME (Sym i j _ _)
                    -> if ( is_valid_Thm app_axiom )
                           then Ok ([], axiom_valid app_axiom )
                           else Bad ("Axiom: " ++ show i ++ " " ++ show j)
                       where             
                       app_axiom = axiom sg i j
-              _    -> Bad ("No Such Axiom Name: " ++ name)
+              _    -> Bad ("No Such Axiom Name: " ++ name')
 
 axiom_subgoal _ _ _ _ _
         = Bad "Hmm: it's failed, no name supplied perhaps?"
@@ -810,7 +810,7 @@ taut_subgoal _ sg _ _ (ThmSpec tm)
                 else Bad mesg
           where
           th = taut (trm_to_Trm sg tm)
-          mesg = case th of { TH_Err mesg -> mesg; _ -> error "taut_tac: unexpected value" }
+          mesg = case th of { TH_Err mesg' -> mesg'; _ -> error "taut_tac: unexpected value" }
 
 taut_subgoal _ _ _ _ _ = Bad "goal is not a theorem specification"
 
@@ -841,7 +841,7 @@ exists_elim_subgoal gst sg _ (SOME [s1,"Derivation"]) (ThmSpec tm)
           ps = fetch_ps gst
           exp th = Ok ( [ ThmSpec tm''' ] , exists_elim_valid th )
                    where
-                   (dc, tm') = case internal_Thm th of { (Binder Exists dc tm' _ _ ,_) -> (dc, tm'); _ -> error "exp: unexpected value" }
+                   (dc, tm') = case internal_Thm th of { (Binder Exists dc' tm1 _ _ ,_) -> (dc', tm1); _ -> error "exp: unexpected value" }
                    tm'' = Binder Imp (Axiom_dec tm' [])(shift_trm [] 2 tm) [] []
                    tm''' = Binder Forall dc tm'' [] []
 

@@ -25,7 +25,6 @@ main = do
         , "{-# LANGUAGE ViewPatterns #-}"
 #endif
         , "{-# LANGUAGE CPP #-}"
-        , "{-# OPTIONS_GHC -Wno-name-shadowing #-}"
         , "{-# OPTIONS_GHC -Wno-orphans #-}"
         ,"module TestGen(tests) where"
         ,"import TestUtil"

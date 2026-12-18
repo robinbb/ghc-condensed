@@ -109,11 +109,11 @@ basicBlocksCodeGen live cmmBlocks
 basicBlockCodeGen :: UnreachableBlockId -> CmmBlock -> LlvmM ( LlvmBasicBlock, [LlvmCmmDecl] )
 basicBlockCodeGen ubid block
   = do let (_, nodes, tail)  = blockSplit block
-           id = entryLabel block
+           id' = entryLabel block
        (mid_instrs, top) <- stmtsToInstrs ubid $ blockToList nodes
        (tail_instrs, top')  <- stmtToInstrs ubid tail
        let instrs = fromOL (mid_instrs `appOL` tail_instrs)
-       return (BasicBlock id instrs, top' ++ top)
+       return (BasicBlock id' instrs, top' ++ top)
 
 -- -----------------------------------------------------------------------------
 -- * CmmNode code generation
@@ -144,7 +144,7 @@ stmtToInstrs ubid stmt = case stmt of
     CmmStore addr src align
                          -> genStore addr src align
 
-    CmmBranch id         -> genBranch id
+    CmmBranch id'         -> genBranch id'
     CmmCondBranch arg true false likely
                          -> genCondBranch arg true false likely
     CmmSwitch arg ids    -> genSwitch ubid arg ids
@@ -762,9 +762,9 @@ castVarsW :: Signage
           -> [(LlvmVar, LlvmType)]
           -> WriterT LlvmAccum LlvmM [LlvmVar]
 castVarsW signage vars = do
-    (vars, stmts) <- lift $ castVars signage vars
+    (vars', stmts) <- lift $ castVars signage vars
     tell $ LlvmAccum stmts mempty
-    return vars
+    return vars'
 
 -- | Cast a collection of LLVM variables to specific types.
 castVars :: Signage -> [(LlvmVar, LlvmType)]
@@ -1210,8 +1210,8 @@ genStore_fast addr r n val alignment
   = do platform <- getPlatform
        (gv, grt, s1) <- getCmmRegVal (CmmGlobal r)
        meta          <- getTBAARegMeta (globalRegUse_reg r)
-       let (ix,rem) = n `divMod` ((llvmWidthInBits platform . pLower) grt  `div` 8)
-       case isPointer grt && rem == 0 of
+       let (ix,rem') = n `divMod` ((llvmWidthInBits platform . pLower) grt  `div` 8)
+       case isPointer grt && rem' == 0 of
             True -> do
                 (vval,  stmts, top) <- exprToVar val
                 (ptr, s2) <- doExpr grt $ GetElemPtr True gv [toI32 ix]
@@ -1283,8 +1283,8 @@ mkStore vval vptr alignment metas =
 
 -- | Unconditional branch
 genBranch :: BlockId -> LlvmM StmtData
-genBranch id =
-    let label = blockIdToLlvm id
+genBranch id' =
+    let label = blockIdToLlvm id'
     in return (unitOL $ Branch label, [])
 
 
@@ -1656,8 +1656,8 @@ genMachOp _ op [x] = case op of
 
         sameConv from ty reduce expand = do
             x'@(vx, stmts, top) <- exprToVar x
-            let sameConv' op = do
-                    (v1, s1) <- doExpr ty $ Cast op vx ty
+            let sameConv' op' = do
+                    (v1, s1) <- doExpr ty $ Cast op' vx ty
                     return (v1, stmts `snocOL` s1, top)
             platform <- getPlatform
             let toWidth = llvmWidthInBits platform ty
@@ -1690,8 +1690,8 @@ genMachOp_fast :: EOption -> MachOp -> GlobalRegUse -> Int -> [CmmExpr]
 genMachOp_fast opt op r n e
   = do (gv, grt, s1) <- getCmmRegVal (CmmGlobal r)
        platform <- getPlatform
-       let (ix,rem) = n `divMod` ((llvmWidthInBits platform . pLower) grt  `div` 8)
-       case isPointer grt && rem == 0 of
+       let (ix,rem') = n `divMod` ((llvmWidthInBits platform . pLower) grt  `div` 8)
+       case isPointer grt && rem' == 0 of
             True -> do
                 (ptr, s2) <- doExpr grt $ GetElemPtr True gv [toI32 ix]
                 (var, s3) <- doExpr (llvmWord platform) $ Cast LM_Ptrtoint ptr (llvmWord platform)
@@ -1885,11 +1885,11 @@ genMachOp_slow opt op [x, y] = case op of
         -- Need to use EOption here as Cmm expects word size results from
         -- comparisons while LLVM return i1. Need to extend to llvmWord type
         -- if expected. See Note [Literals and branch conditions].
-        genBinComp opt cmp = do
+        genBinComp opt' cmp = do
             ed@(v1, stmts, top) <- binLlvmOp (const i1) (Compare cmp) False
             platform <- getPlatform
             if getVarType v1 == i1
-                then case i1Expected opt of
+                then case i1Expected opt' of
                     True  -> return ed
                     False -> do
                         let w_ = llvmWord platform
@@ -1899,15 +1899,15 @@ genMachOp_slow opt op [x, y] = case op of
                     pprPanic "genBinComp: Compare returned type other then i1! "
                                (ppr $ getVarType v1)
 
-        genBinMach op = binLlvmOp getVarType (LlvmOp op) False
+        genBinMach op' = binLlvmOp getVarType (LlvmOp op') False
 
-        genBinCastYMach op = binLlvmOp getVarType (LlvmOp op) True
+        genBinCastYMach op'' = binLlvmOp getVarType (LlvmOp op'') True
 
-        genCastBinMach ty op = binCastLlvmOp ty (LlvmOp op)
+        genCastBinMach ty op1 = binCastLlvmOp ty (LlvmOp op1)
 
-        genMinMaxOp intrin x y = runExprData $ do
-            vx <- exprToVarW x
-            vy <- exprToVarW y
+        genMinMaxOp intrin x' y' = runExprData $ do
+            vx <- exprToVarW x'
+            vy <- exprToVarW y'
             let tx = getVarType vx
                 ty = getVarType vy
                 fname = "llvm." ++ intrin ++ "." ++ ppLlvmTypeShort ty
@@ -1923,32 +1923,32 @@ genMachOp_slow opt op [x, y] = case op of
         -- implementation. Its much longer due to type information/safety.
         -- This should actually compile to only about 3 asm instructions.
         isSMulOK :: Width -> CmmExpr -> CmmExpr -> LlvmM ExprData
-        isSMulOK _ x y = do
+        isSMulOK _ x'' y'' = do
           platform <- getPlatform
           runExprData $ do
-            vx <- exprToVarW x
-            vy <- exprToVarW y
+            vx <- exprToVarW x''
+            vy <- exprToVarW y''
 
-            let word  = getVarType vx
+            let word'  = getVarType vx
             let word2 = LMInt $ 2 * llvmWidthInBits platform (getVarType vx)
-            let shift = llvmWidthInBits platform word
-            let shift1 = toIWord platform (shift - 1)
-            let shift2 = toIWord platform shift
+            let shift' = llvmWidthInBits platform word'
+            let shift1 = toIWord platform (shift' - 1)
+            let shift2 = toIWord platform shift'
 
-            if isInt word
+            if isInt word'
                 then do
                     x1     <- doExprW word2 $ Cast LM_Sext vx word2
                     y1     <- doExprW word2 $ Cast LM_Sext vy word2
                     r1     <- doExprW word2 $ LlvmOp LM_MO_Mul x1 y1
-                    rlow1  <- doExprW word $ Cast LM_Trunc r1 word
-                    rlow2  <- doExprW word $ LlvmOp LM_MO_AShr rlow1 shift1
+                    rlow1  <- doExprW word' $ Cast LM_Trunc r1 word'
+                    rlow2  <- doExprW word' $ LlvmOp LM_MO_AShr rlow1 shift1
                     rhigh1 <- doExprW word2 $ LlvmOp LM_MO_AShr r1 shift2
-                    rhigh2 <- doExprW word $ Cast LM_Trunc rhigh1 word
-                    doExprW word $ LlvmOp LM_MO_Sub rlow2 rhigh2
+                    rhigh2 <- doExprW word' $ Cast LM_Trunc rhigh1 word'
+                    doExprW word' $ LlvmOp LM_MO_Sub rlow2 rhigh2
 
                 else
                     pprPanic "isSMulOK: Not bit type! " $
-                        lparen <> ppr word <> rparen
+                        lparen <> ppr word' <> rparen
 
         panicOp = panic $ "LLVM.CodeGen.genMachOp_slow: non-binary op encountered "
                        ++ "with two arguments! (" ++ show op ++ ")"
@@ -1968,11 +1968,11 @@ genMachOp_slow _opt op [x, y, z] = do
         FNMAdd  -> genFmaOp (neg x) y z
         FNMSub  -> genFmaOp (neg x) y (neg z)
       where
-        neg x
+        neg x'
           | lg == 1
-          = CmmMachOp (MO_F_Neg width) [x]
+          = CmmMachOp (MO_F_Neg width) [x']
           | otherwise
-          = CmmMachOp (MO_VF_Neg lg width) [x]
+          = CmmMachOp (MO_VF_Neg lg width) [x']
     _ -> panicOp
 
 -- More than three expressions, invalid!
@@ -2070,8 +2070,8 @@ genLoad_fast atomic e r n ty align = do
     (gv, grt, s1) <- getCmmRegVal (CmmGlobal r)
     meta          <- getTBAARegMeta (globalRegUse_reg r)
     let ty'      = cmmToLlvmType ty
-        (ix,rem) = n `divMod` ((llvmWidthInBits platform . pLower) grt  `div` 8)
-    case isPointer grt && rem == 0 of
+        (ix,rem') = n `divMod` ((llvmWidthInBits platform . pLower) grt  `div` 8)
+    case isPointer grt && rem' == 0 of
             True  -> do
                 (ptr, s2) <- doExpr grt $ GetElemPtr True gv [toI32 ix]
                 -- We might need a different pointer type, so check
@@ -2320,7 +2320,7 @@ funPrologue live cmmBlocks = do
       mbLive r     =
         lookupRegUse r (alwaysLive platform) <|> lookupRegUse r live
 
-  platform <- getPlatform
+  platform' <- getPlatform
   stmtss <- forM assignedRegs $ \reg ->
     case reg of
       CmmLocal (LocalReg un _) -> do
@@ -2328,14 +2328,14 @@ funPrologue live cmmBlocks = do
         varInsert un (pLower $ getVarType newv)
         return stmts
       CmmGlobal ru@(GlobalRegUse r ty0) -> do
-        let reg   = lmGlobalRegVar platform ru
-            ty    = (pLower . getVarType) reg
+        let reg'   = lmGlobalRegVar platform' ru
+            ty    = (pLower . getVarType) reg'
             trash = LMLitVar $ LMUndefLit ty
             rval  = case mbLive r of
               Just (GlobalRegUse _ ty') ->
-                lmGlobalRegArg platform (GlobalRegUse r ty')
+                lmGlobalRegArg platform' (GlobalRegUse r ty')
               _ -> trash
-            alloc = Assignment reg $ Alloca (pLower $ getVarType reg) 1
+            alloc = Assignment reg' $ Alloca (pLower $ getVarType reg') 1
         markStackReg ru
         case mbLive r of
           Just (GlobalRegUse _ ty')
@@ -2345,11 +2345,11 @@ funPrologue live cmmBlocks = do
             -> do castV <- mkLocalVar (pLift llvm_ty')
                   return $
                     toOL [ alloc
-                         , Assignment castV $ Cast LM_Bitcast reg (pLift llvm_ty')
+                         , Assignment castV $ Cast LM_Bitcast reg' (pLift llvm_ty')
                          , Store rval castV Nothing []
                          ]
           _ ->
-            return $ toOL [alloc, Store rval reg Nothing []]
+            return $ toOL [alloc, Store rval reg' Nothing []]
 
   return (concatOL stmtss `snocOL` jumpToEntry, [])
   where

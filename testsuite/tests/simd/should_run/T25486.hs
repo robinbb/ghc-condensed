@@ -49,6 +49,6 @@ main = do
   writeFloatX4 ma 1 v
   print =<< getElems ma
 
-  ma <- newListArray (0, 9) ([0..9] :: [Float])
-  writeAsFloatX4 ma 1 v
-  print =<< getElems ma
+  ma' <- newListArray (0, 9) ([0..9] :: [Float])
+  writeAsFloatX4 ma' 1 v
+  print =<< getElems ma'

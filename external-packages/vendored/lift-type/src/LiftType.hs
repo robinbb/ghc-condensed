@@ -135,7 +135,7 @@ tyConToName tyCon =
         tryTicked =
             case tcName of
                 '\'' : dcName ->
-                    let nameBase =
+                    let nameBase' =
                             mkOccName dcName
 
                         flavor =
@@ -145,7 +145,7 @@ tyConToName tyCon =
                                 (mkModName $ tyConModule tyCon)
                         name =
                             Name
-                                nameBase
+                                nameBase'
                                 flavor
                     in
                         Just (PromotedDataName name)
@@ -153,7 +153,7 @@ tyConToName tyCon =
                     Nothing
         plainType =
             let
-                nameBase =
+                nameBase'' =
                     mkOccName tcName
                 flavor =
                     NameG
@@ -162,7 +162,7 @@ tyConToName tyCon =
                         (mkModName $ tyConModule tyCon)
                 name =
                     Name
-                        nameBase
+                        nameBase''
                         flavor
             in
                 TypeName name

@@ -235,7 +235,7 @@ tyCoVarsOfMCo MRefl    = emptyVarSet
 tyCoVarsOfMCo (MCo co) = tyCoVarsOfCo co
 
 tyCoVarsOfCos :: [Coercion] -> TyCoVarSet
-tyCoVarsOfCos cos = runTyCoVars (deepCosFV cos)
+tyCoVarsOfCos cos' = runTyCoVars (deepCosFV cos')
 
 tyCoVarsOfThings :: Foldable t => (a -> Type) -> t a -> TyCoVarSet
 -- Works over a collection of things from which we can extract a type
@@ -253,7 +253,7 @@ tyCoVarsOfTyVarEnv tys = tyCoVarsOfTypes (nonDetEltsUFM tys)
   -- forget the ordering by returning a set
 
 tyCoVarsOfCoVarEnv :: CoVarEnv Coercion -> TyCoVarSet
-tyCoVarsOfCoVarEnv cos = tyCoVarsOfCos (nonDetEltsUFM cos)
+tyCoVarsOfCoVarEnv cos' = tyCoVarsOfCos (nonDetEltsUFM cos')
   -- It's OK to use nonDetEltsUFM here because we immediately
   -- forget the ordering by returning a set
 
@@ -330,7 +330,7 @@ shallowTyCoVarsOfCo :: Coercion -> TyCoVarSet
 shallowTyCoVarsOfCo co = runTyCoVars (shallowCoFV co)
 
 shallowTyCoVarsOfCos :: [Coercion] -> TyCoVarSet
-shallowTyCoVarsOfCos cos = runTyCoVars (shallowCosFV cos)
+shallowTyCoVarsOfCos cos' = runTyCoVars (shallowCosFV cos')
 
 shallowTypeFV  :: Type       -> TyCoFV
 shallowTypesFV :: [Type]     -> TyCoFV
@@ -411,11 +411,11 @@ emptyUnivCoDeps = NoUnivCoDeps
 -- | Build a 'UnivCoDeps' out of its two sets, maintaining the invariant
 -- that 'UnivCoDeps' is used only for a non-empty set of dependencies.
 mkUnivCoDepsSets :: DCoVarSet -> UniqDSet CoercionHole -> UnivCoDeps
-mkUnivCoDepsSets cvs holes
-  | isEmptyDVarSet cvs && isEmptyUniqDSet holes
+mkUnivCoDepsSets cvs holes'
+  | isEmptyDVarSet cvs && isEmptyUniqDSet holes'
   = NoUnivCoDeps
   | otherwise
-  = UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes }
+  = UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes' }
 
 -- | Are there no dependent coercions?
 isEmptyUnivCoDeps :: UnivCoDeps -> Bool
@@ -430,7 +430,7 @@ univCoDepsCoVars (UnivCoDeps { ucd_cvs = cvs }) = dVarSetElems cvs
 -- | The coercion holes a 'UnivCo' depends on, in deterministic order.
 univCoDepsHoles :: UnivCoDeps -> [CoercionHole]
 univCoDepsHoles NoUnivCoDeps                       = []
-univCoDepsHoles (UnivCoDeps { ucd_holes = holes }) = uniqDSetToList holes
+univCoDepsHoles (UnivCoDeps { ucd_holes = holes' }) = uniqDSetToList holes'
 
 -- | The coercions a 'UnivCo' depends on, in deterministic order.
 univCoDepsCoercions :: UnivCoDeps -> [Coercion]
@@ -441,17 +441,17 @@ univCoDepsCoercions deps
 -- | The number of dependent coercions.
 univCoDepsSize :: UnivCoDeps -> Int
 univCoDepsSize NoUnivCoDeps = 0
-univCoDepsSize (UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes })
-  = sizeDVarSet cvs + sizeUniqDSet holes
+univCoDepsSize (UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes' })
+  = sizeDVarSet cvs + sizeUniqDSet holes'
 
 -- | Does the given coercion variable occur in these dependent coercions?
 --
 -- The 'CoVar' of a dependent 'CoercionHole' counts as an occurrence.
 elemUnivCoDeps :: CoVar -> UnivCoDeps -> Bool
 elemUnivCoDeps _ NoUnivCoDeps = False
-elemUnivCoDeps cv (UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes })
+elemUnivCoDeps cv (UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes' })
   =  cv `elemDVarSet` cvs
-  || anyUniqDSet ((== cv) . coHoleCoVar) holes
+  || anyUniqDSet ((== cv) . coHoleCoVar) holes'
 
 -- | Build the dependencies of a 'UnivCo': all its coercion variables and
 -- coercion holes, in deterministic order.
@@ -489,10 +489,10 @@ addUnivCoDepCoVar cv deps@(UnivCoDeps { ucd_cvs = cvs })
 -- See Note [UnivCoDeps] in GHC.Core.TyCo.Rep
 addUnivCoDepHole :: CoercionHole -> UnivCoDeps -> UnivCoDeps
 addUnivCoDepHole hole NoUnivCoDeps = unitUnivCoDepHole hole
-addUnivCoDepHole hole deps@(UnivCoDeps { ucd_holes = holes })
+addUnivCoDepHole hole deps@(UnivCoDeps { ucd_holes = holes' })
   -- The membership test allows us to preserve sharing.
-  | hole `elementOfUniqDSet` holes = deps
-  | otherwise                      = deps { ucd_holes = holes `addOneToUniqDSet` hole }
+  | hole `elementOfUniqDSet` holes' = deps
+  | otherwise                      = deps { ucd_holes = holes' `addOneToUniqDSet` hole }
 
 -- | Add a list of coercions to a 'UnivCoDeps'.
 --
@@ -522,8 +522,8 @@ addUnivCoDep deps co =
 -- including deeply (looking into kinds)?
 univCoDepsHasHoles :: UnivCoDeps -> Bool
 univCoDepsHasHoles NoUnivCoDeps = False
-univCoDepsHasHoles (UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes }) =
-  not (isEmptyUniqDSet holes) || anyDVarSet coVarKindHasHole cvs
+univCoDepsHasHoles (UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes' }) =
+  not (isEmptyUniqDSet holes') || anyDVarSet coVarKindHasHole cvs
 
 -- | Map a function over 'UnivCoDeps', e.g. substitution.
 mapUnivCoDeps
@@ -716,7 +716,7 @@ coVarsOfCos   :: [Coercion] -> CoVarSet
 coVarsOfType  ty  = runTyCoVars (deepCoVarTypeFV ty)
 coVarsOfTypes tys = runTyCoVars (deepCoVarTypesFV tys)
 coVarsOfCo    co  = runTyCoVars (deepCoVarCoFV co)
-coVarsOfCos   cos = runTyCoVars (deepCoVarCosFV cos)
+coVarsOfCos   cos' = runTyCoVars (deepCoVarCosFV cos')
 
 type CoVarFV  = FV BoundVars (EndoOS CoVarSet)
 
@@ -876,8 +876,8 @@ almost_devoid_co_var_of_co :: Coercion -> CoVar -> Bool
 almost_devoid_co_var_of_co (Refl {}) _ = True   -- covar is allowed in Refl and
 almost_devoid_co_var_of_co (GRefl {}) _ = True  -- GRefl, so we don't look into
                                                 -- the coercions
-almost_devoid_co_var_of_co (TyConAppCo _ _ cos) cv
-  = almost_devoid_co_var_of_cos cos cv
+almost_devoid_co_var_of_co (TyConAppCo _ _ cos') cv
+  = almost_devoid_co_var_of_cos cos' cv
 almost_devoid_co_var_of_co (AppCo co arg) cv
   = almost_devoid_co_var_of_co co cv
   && almost_devoid_co_var_of_co arg cv
@@ -915,9 +915,9 @@ almost_devoid_co_var_of_co (SubCo co) cv
 
 almost_devoid_co_var_of_cos :: [Coercion] -> CoVar -> Bool
 almost_devoid_co_var_of_cos [] _ = True
-almost_devoid_co_var_of_cos (co:cos) cv
+almost_devoid_co_var_of_cos (co:cos') cv
   = almost_devoid_co_var_of_co co cv
-  && almost_devoid_co_var_of_cos cos cv
+  && almost_devoid_co_var_of_cos cos' cv
 
 almost_devoid_co_var_of_type :: Type -> CoVar -> Bool
 almost_devoid_co_var_of_type (TyVarTy _) _ = True
@@ -999,15 +999,15 @@ isInjectiveInType :: TyVar -> Type -> Bool
 isInjectiveInType tv ty
   = go ty
   where
-    go ty | Just ty' <- rewriterView ty = go ty'
+    go ty'' | Just ty' <- rewriterView ty'' = go ty'
     go (TyVarTy tv')                    = tv' == tv
     go (AppTy f a)                      = go f || go a
     go (FunTy _ w ty1 ty2)              = go w || go ty1 || go ty2
     go (TyConApp tc tys)                = go_tc tc tys
-    go (ForAllTy (Bndr tv' _) ty)       = go (tyVarKind tv')
-                                          || (tv /= tv' && go ty)
+    go (ForAllTy (Bndr tv' _) ty3)       = go (tyVarKind tv')
+                                          || (tv /= tv' && go ty3)
     go LitTy{}                          = False
-    go (CastTy ty _)                    = go ty
+    go (CastTy ty4 _)                    = go ty4
     go CoercionTy{}                     = False
 
     go_tc tc tys | isTypeFamilyTyCon tc = False
@@ -1237,7 +1237,7 @@ tyConsOfType ty
   = go ty
   where
      go :: Type -> UniqSet TyCon  -- The UniqSet does duplicate elim
-     go ty | Just ty' <- coreView ty = go ty'
+     go ty'' | Just ty' <- coreView ty'' = go ty'
      go (TyVarTy {})                = emptyUniqSet
      go (LitTy {})                  = emptyUniqSet
      go (TyConApp tc tys)           = go_tc tc `unionUniqSets` tyConsOfTypes tys
@@ -1245,12 +1245,12 @@ tyConsOfType ty
      go (FunTy af w a b)            = go w `unionUniqSets`
                                       go a `unionUniqSets` go b
                                       `unionUniqSets` go_tc (funTyFlagTyCon af)
-     go (ForAllTy (Bndr tv _) ty)   = go ty `unionUniqSets` go (varType tv)
-     go (CastTy ty co)              = go ty `unionUniqSets` go_co co
+     go (ForAllTy (Bndr tv _) ty1)   = go ty1 `unionUniqSets` go (varType tv)
+     go (CastTy ty2 co)              = go ty2 `unionUniqSets` go_co co
      go (CoercionTy co)             = go_co co
 
-     go_co (Refl ty)               = go ty
-     go_co (GRefl _ ty mco)        = go ty `unionUniqSets` go_mco mco
+     go_co (Refl ty3)               = go ty3
+     go_co (GRefl _ ty4 mco)        = go ty4 `unionUniqSets` go_mco mco
      go_co (TyConAppCo _ tc args)  = go_tc tc `unionUniqSets` go_cos args
      go_co (AppCo co arg)          = go_co co `unionUniqSets` go_co arg
      go_co (ForAllCo { fco_kind = kind_co, fco_body = co })
@@ -1275,7 +1275,7 @@ tyConsOfType ty
      go_mco MRefl    = emptyUniqSet
      go_mco (MCo co) = go_co co
 
-     go_cos cos   = foldr (unionUniqSets . go_co)  emptyUniqSet cos
+     go_cos cos'   = foldr (unionUniqSets . go_co)  emptyUniqSet cos'
 
      go_tc tc = unitUniqSet tc
 
@@ -1374,20 +1374,20 @@ occCheckExpand vs_to_avoid ty
           -- The VarSet is the set of variables we are trying to avoid
           -- The VarEnv carries mappings necessary
           -- because of kind expansion
-    go (as, env) ty@(TyVarTy tv)
+    go (as, env) ty''@(TyVarTy tv)
       | Just tv' <- lookupVarEnv env tv = return (mkTyVarTy tv')
       | bad_var_occ as tv               = Nothing
-      | otherwise                       = return ty
+      | otherwise                       = return ty''
 
-    go _   ty@(LitTy {}) = return ty
+    go _   ty3@(LitTy {}) = return ty3
     go cxt (AppTy ty1 ty2) = do { ty1' <- go cxt ty1
                                 ; ty2' <- go cxt ty2
                                 ; return (AppTy ty1' ty2') }
-    go cxt ty@(FunTy _ w ty1 ty2)
+    go cxt ty4@(FunTy _ w ty1 ty2)
        = do { w'   <- go cxt w
             ; ty1' <- go cxt ty1
             ; ty2' <- go cxt ty2
-            ; return (ty { ft_mult = w', ft_arg = ty1', ft_res = ty2' }) }
+            ; return (ty4 { ft_mult = w', ft_arg = ty1', ft_res = ty2' }) }
     go cxt@(as, env) (ForAllTy (Bndr tv vis) body_ty)
        = do { ki' <- go cxt (varType tv)
             ; let tv'  = setVarType tv ki'
@@ -1400,14 +1400,14 @@ occCheckExpand vs_to_avoid ty
     -- offending variable from the arguments.  If that doesn't work, next
     -- see if the type constructor is a type synonym, and if so, expand
     -- it and try again.
-    go cxt ty@(TyConApp tc tys)
+    go cxt ty5@(TyConApp tc tys)
       = case mapM (go cxt) tys of
           Just tys' -> return (TyConApp tc tys')
-          Nothing | Just ty' <- coreView ty -> go cxt ty'
+          Nothing | Just ty' <- coreView ty5 -> go cxt ty'
                   | otherwise               -> Nothing
                       -- Failing that, try to expand a synonym
 
-    go cxt (CastTy ty co) =  do { ty' <- go cxt ty
+    go cxt (CastTy ty6 co) =  do { ty' <- go cxt ty6
                                 ; co' <- go_co cxt co
                                 ; return (CastTy ty' co') }
     go cxt (CoercionTy co) = do { co' <- go_co cxt co
@@ -1417,19 +1417,19 @@ occCheckExpand vs_to_avoid ty
     bad_var_occ :: VarSet -> Var -> Bool
     -- Works for TyVar and CoVar
     -- See Note [Occurrence checking: look inside kinds]
-    bad_var_occ vs_to_avoid v
-       =  v                          `elemVarSet`       vs_to_avoid
-       || tyCoVarsOfType (varType v) `intersectsVarSet` vs_to_avoid
+    bad_var_occ vs_to_avoid' v
+       =  v                          `elemVarSet`       vs_to_avoid'
+       || tyCoVarsOfType (varType v) `intersectsVarSet` vs_to_avoid'
 
     ------------------
     go_mco _   MRefl = return MRefl
     go_mco ctx (MCo co) = MCo <$> go_co ctx co
 
     ------------------
-    go_co cxt (Refl ty)                 = do { ty' <- go cxt ty
+    go_co cxt (Refl ty7)                 = do { ty' <- go cxt ty7
                                              ; return (Refl ty') }
-    go_co cxt (GRefl r ty mco)          = do { mco' <- go_mco cxt mco
-                                             ; ty' <- go cxt ty
+    go_co cxt (GRefl r ty8 mco)          = do { mco' <- go_mco cxt mco
+                                             ; ty' <- go cxt ty8
                                              ; return (GRefl r ty' mco') }
       -- Note: Coercions do not contain type synonyms
     go_co cxt (TyConAppCo r tc args)    = do { args' <- mapM (go_co cxt) args
@@ -1485,10 +1485,10 @@ occCheckExpand vs_to_avoid ty
     ------------------
     go_deps :: (VarSet, VarEnv TyCoVar) -> UnivCoDeps -> Maybe UnivCoDeps
     go_deps _ NoUnivCoDeps = return NoUnivCoDeps
-    go_deps cxt deps@(UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes })
+    go_deps cxt deps@(UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes' })
       = do { cvs' <- mapMUniqDSet (go_cv cxt) cvs
                        -- go_cv preserves uniques, as mapMUniqDSet requires
-           ; mapM_ (go_hole cxt) (uniqDSetToList holes)
+           ; mapM_ (go_hole cxt) (uniqDSetToList holes')
            ; return (deps { ucd_cvs = cvs' }) }
                        -- mapMUniqDSet preserves size, so this stays non-empty
 

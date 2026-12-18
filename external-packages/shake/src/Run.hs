@@ -36,15 +36,15 @@ main = do
         ,"Shakefile.hs","Shakefile.lhs"]
     case hsExe of
         Just file -> do
-            (prog,args)<- pure $
+            (prog,args')<- pure $
                 if takeExtension file `elem` [".hs",".lhs"] then ("runhaskell", file:args) else (toNative file, args)
-            e <- rawSystem prog args
+            e <- rawSystem prog args'
             when (e /= ExitSuccess) $ exitWith e
         Nothing -> do
             let opts = shakeOptions{shakeThreads=0,shakeCreationCheck=False,shakeNeedDirectory=True}
-            let go = shakeArgsWith opts flags $ \opts targets -> do
-                        let tool = listToMaybe [x | Tool x <- opts]
-                        makefile <- case reverse [x | UseMakefile x <- opts] of
+            let go = shakeArgsWith opts flags $ \opts' targets -> do
+                        let tool = listToMaybe [x | Tool x <- opts']
+                        makefile <- case reverse [x | UseMakefile x <- opts'] of
                             x:_ -> pure x
                             _ -> do
                                 res <- findFile ["build.ninja"]

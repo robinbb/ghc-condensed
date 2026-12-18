@@ -295,21 +295,21 @@ flagLoop :: (PrimMonad m, MVector v e)
 flagLoop cmp stop radix count pile v = go 0 v
  where
 
- go pass v = do e <- unsafeRead v 0
-                unless (stop e $ pass - 1) $ go' pass v
+ go pass v' = do e <- unsafeRead v' 0
+                 unless (stop e $ pass - 1) $ go' pass v'
 
- go' pass v
-   | len < threshold = I.sortByBounds cmp v 0 len
+ go' pass v''
+   | len < threshold = I.sortByBounds cmp v'' 0 len
    | otherwise       = do accumulate count pile
-                          permute (radix pass) count pile v
+                          permute (radix pass) count pile v''
                           recurse 0
   where
-  len = length v
+  len = length v''
   ppass = pass + 1
 
   recurse i
-    | i < len   = do j <- countStripe (radix ppass) (radix pass) count v i
-                     go ppass (unsafeSlice i (j - i) v)
+    | i < len   = do j <- countStripe (radix ppass) (radix pass) count v'' i
+                     go ppass (unsafeSlice i (j - i) v'')
                      recurse j
     | otherwise = return ()
 {-# INLINE flagLoop #-}

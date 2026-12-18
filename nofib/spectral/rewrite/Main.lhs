@@ -155,7 +155,7 @@ EXPRESSIONS
 > cost (a, b) = size a + size b
 >  where
 >   size = expr_fold f (const 0)
->        where f _ a = sum a + 1
+>        where f _ a' = sum a' + 1
 
 > expr_fold :: (FUNC -> [a] -> a) -> (VAR -> a) -> EXPR -> a
 > expr_fold _ vv (Var v) = vv v
@@ -177,8 +177,8 @@ PARSING
 > unString _ = error "unString: unexpected argument"
 
 > parse                 = unExpr . fst . the . p_expr
-> parse_eqn s = (lhs, rhs)
->               where (lhs, rhs) = case fst (the (p_eqn s)) of { List [Expr lhs, Expr rhs] -> (lhs, rhs); _ -> error "parse_eqn: unexpected value" }
+> parse_eqn s = (lhs', rhs')
+>               where (lhs', rhs') = case fst (the (p_eqn s)) of { List [Expr lhs1, Expr rhs1] -> (lhs1, rhs1); _ -> error "parse_eqn: unexpected value" }
 
 Some parsing tools:
 
@@ -220,7 +220,7 @@ Some parsing tools:
 The parser itself:
 
 > p_eqn = seQ q_eqn [p_expr, look_for '=', p_expr]
-> q_eqn [lhs, _, rhs] = List [lhs, rhs]
+> q_eqn [lhs', _, rhs'] = List [lhs', rhs']
 > q_eqn _ = error "q_eqn: unexpected argument"
 
 > p_expr = seQ q_op [p_term, p_op, p_term] ## p_term
@@ -277,8 +277,8 @@ SUBSTITUTIONS
 >                where f v = Var (v ++ suffix)
 
 > stand_eqn :: String -> EQUATION -> EQUATION
-> stand_eqn suffix (Eqn n (lhs, rhs)) = Eqn n (stand suffix lhs,
->                                              stand suffix rhs)
+> stand_eqn suffix (Eqn n (lhs', rhs')) = Eqn n (stand suffix lhs',
+>                                              stand suffix rhs')
 
 
 SUBTERMS and REPLACEMENT
@@ -464,7 +464,7 @@ RECURSIVE PATH ORDERING
 >                    else Equal
 
 > rank_order :: (a -> NUM) -> ORDERING a
-> rank_order rank (x, y) = num_order (rank x, rank y)
+> rank_order rank' (x, y) = num_order (rank' x, rank' y)
 
 > quant :: (PRED a -> PRED [a]) -> RELATION a b -> RELATION b [a]
 > quant q rel y xs = q p xs
@@ -472,14 +472,14 @@ RECURSIVE PATH ORDERING
 
 > delete :: RELATION a b -> a -> [b] -> Maybe [b]
 > delete _ _ [] = croak
-> delete eq x (y:ys) = if eq x y then succeed ys
->                      else lift (y:) (delete eq x ys)
+> delete eq' x (y:ys) = if eq' x y then succeed ys
+>                      else lift (y:) (delete eq' x ys)
 
 > rem_eq :: RELATION a b -> ([a], [b]) -> ([a], [b])
 > rem_eq _ ([], ys) = ([], ys)
-> rem_eq eq (x:xs, ys)
->       = lift (rem_eq eq . pair xs) (delete eq x ys)
->         ?? add_x (rem_eq eq (xs, ys))
+> rem_eq eq' (x:xs, ys)
+>       = lift (rem_eq eq' . pair xs) (delete eq' x ys)
+>         ?? add_x (rem_eq eq' (xs, ys))
 >         where add_x (xs', ys') = (x:xs', ys')
 
 > dominates :: ORDERING a -> RELATION [a] [a]
@@ -551,7 +551,7 @@ AGENDA
 > addby f xs ys
 >       = foldr insert ys xs
 >         where insert x []     = [x]
->               insert x (y:ys) = if f x <= f y then x:y:ys else y:insert x ys
+>               insert x (y:ys') = if f x <= f y then x:y:ys' else y:insert x ys'
 
 > add_agenda :: (EXPR_PAIR -> NUM) -> [CRIT_PAIR] -> AGENDA -> AGENDA
 > add_agenda cfun eqns = addby item_cost (map (mk_item cfun) eqns)
@@ -601,20 +601,20 @@ KNUTH-BENDIX COMPLETION
 >       = process1 datums n thy net todo (preprocess net eqn)
 
 > preprocess :: DNET -> CRIT_PAIR -> CRIT_PAIR
-> preprocess net (lhs, rhs)
->       = (simplify (super_reduce net) lhs,
->          simplify (super_reduce net) rhs)
+> preprocess net (lhs', rhs')
+>       = (simplify (super_reduce net) lhs',
+>          simplify (super_reduce net) rhs')
 
 > process1 :: KB_DATA -> NUM -> [EQUATION] -> DNET -> AGENDA
 >                                               -> CRIT_PAIR -> DNET
-> process1 datums n thy net todo (lhs, rhs)
+> process1 datums n thy net todo (lhs', rhs')
 >       = case o of
->           Unrelated -> process datums n thy net (add_agenda (const 1000) [(lhs, rhs)] todo)
+>           Unrelated -> process datums n thy net (add_agenda (const 1000) [(lhs', rhs')] todo)
 >           Equal ->     process datums n thy net todo
 >           _ ->         process2 datums (n+1) thy net todo eqn
->         where o = (fst datums) (lhs, rhs)
->               eqn = case o of Greater -> Eqn n (lhs, rhs)
->                               Less    -> Eqn n (rhs, lhs)
+>         where o = (fst datums) (lhs', rhs')
+>               eqn = case o of Greater -> Eqn n (lhs', rhs')
+>                               Less    -> Eqn n (rhs', lhs')
 >                               _ ->  error "eqn:not Greater or Less\n"
 
 > process2 :: KB_DATA -> NUM -> [EQUATION] -> DNET -> AGENDA
@@ -637,7 +637,7 @@ KNUTH-BENDIX COMPLETION
 >               rhs' = simplify tac (snd pr)
 
 > reducible :: TACTIC -> EQUATION -> Bool
-> reducible tac (Eqn _ (lhs, rhs)) = exists (tac lhs) || exists (tac rhs)
+> reducible tac (Eqn _ (lhs', rhs')) = exists (tac lhs') || exists (tac rhs')
 
 > some = any
 

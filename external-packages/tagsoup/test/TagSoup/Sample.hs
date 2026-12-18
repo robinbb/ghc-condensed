@@ -64,8 +64,8 @@ haskellLastModifiedDateTime = do
 googleTechNews :: IO ()
 googleTechNews = do
         tags <- fmap parseTags $ openItem "http://news.google.com/?ned=us&topic=t"
-        let links = [ ascii name ++ " <" ++ maybe "unknown" shortUrl (lookup "href" atts) ++ ">"
-                    | TagOpen "h2" [("class","title")]:TagText _:TagOpen "a" atts:TagText name:_ <- tails tags]
+        let links = [ ascii name' ++ " <" ++ maybe "unknown" shortUrl (lookup "href" atts) ++ ">"
+                    | TagOpen "h2" [("class","title")]:TagText _:TagOpen "a" atts:TagText name':_ <- tails tags]
         putStr $ unlines links
     where
         shortUrl x | "http://" `isPrefixOf` x = shortUrl $ drop 7 x

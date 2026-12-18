@@ -32,7 +32,7 @@ process = processMode
 
 processMode :: Mode a -> [String] -> Either String a
 processMode m args =
-    case find of
+    case find' of
         Ambiguous xs -> Left $ ambiguous "mode" a xs
         Found x -> processMode x as
         NotFound
@@ -41,7 +41,7 @@ processMode m args =
                 -> Left $ missing "mode" $ concatMap modeNames $ modeModes m
             | otherwise -> modeCheck m =<< processFlags m (modeValue m) args
     where
-        (find,a,as) = case args of
+        (find',a,as) = case args of
             [] -> (NotFound,"",[])
             x:xs -> (lookupName (map (modeNames &&& id) $ modeModes m) x, x, xs)
 
@@ -54,12 +54,12 @@ data S a = S
     }
 
 stop :: Mode a -> S a -> Maybe (Either String a)
-stop mode S{..}
+stop mode' S{..}
     | not $ null errs = Just $ Left $ maybe (error "last: empty list") NE.last (NE.nonEmpty errs)
     | null args = Just $ if argsCount >= mn then Right val else
         Left $ "Expected " ++ (if Just mn == mx then "exactly" else "at least") ++ show mn ++ " unnamed arguments, but got only " ++ show argsCount
     | otherwise = Nothing
-    where (mn, mx) = argsRange mode
+    where (mn, mx) = argsRange mode'
 
 err :: S a -> String -> S a
 err s x = s{errs=x:errs s}
@@ -71,16 +71,16 @@ upd s f = case f $ val s of
 
 
 processFlags :: Mode a -> a -> [String] -> Either String a
-processFlags mode val_ args_ = f $ S val_ args_ 0 []
-    where f s = fromMaybe (f $ processFlag mode s) $ stop mode s
+processFlags mode' val_ args_ = f $ S val_ args_ 0 []
+    where f s = fromMaybe (f $ processFlag mode' s) $ stop mode' s
 
 
-pickFlags long mode = [(filter (\x -> (length x > 1) == long) $ flagNames flag,(flagInfo flag,flag)) | flag <- modeFlags mode]
+pickFlags long mode' = [(filter (\x -> (length x > 1) == long) $ flagNames flag,(flagInfo flag,flag)) | flag <- modeFlags mode']
 
 
 processFlag :: Mode a -> S a -> S a
-processFlag mode s_@S{args=('-':'-':xs):ys} | xs /= "" =
-    case lookupName (pickFlags True mode) a of
+processFlag mode' s_@S{args=('-':'-':xs):ys} | xs /= "" =
+    case lookupName (pickFlags True mode') a of
         Ambiguous poss -> err s $ ambiguous "flag" ("--" ++ a) poss
         NotFound -> err s $ "Unknown flag: --" ++ a
         Found (arg,flag) -> case arg of
@@ -96,8 +96,8 @@ processFlag mode s_@S{args=('-':'-':xs):ys} | xs /= "" =
         (a,b) = break (== '=') xs
 
 
-processFlag mode s_@S{args=('-':x:xs):ys} | x /= '-' =
-    case lookupName (pickFlags False mode) [x] of
+processFlag mode' s_@S{args=('-':x:xs):ys} | x /= '-' =
+    case lookupName (pickFlags False mode') [x] of
         Ambiguous poss -> err s $ ambiguous "flag" ['-',x] poss
         NotFound -> err s $ "Unknown flag: -" ++ [x]
         Found (arg,flag) -> case arg of
@@ -106,21 +106,21 @@ processFlag mode s_@S{args=('-':x:xs):ys} | x /= '-' =
             FlagReq | null xs && null ys -> err s $ "Flag requires argument: -" ++ [x]
                     | null xs -> upd s_{args=maybe (error "tail: empty list") NE.tail (NE.nonEmpty ys)} $ flagValue flag $ maybe (error "head: empty list") NE.head (NE.nonEmpty ys)
                     | otherwise -> upd s_{args=ys} $ flagValue flag $ if "=" `isPrefixOf` xs then maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs) else xs
-            FlagOpt x | null xs -> upd s_{args=ys} $ flagValue flag x
+            FlagOpt x' | null xs -> upd s_{args=ys} $ flagValue flag x'
                       | otherwise -> upd s_{args=ys} $ flagValue flag $ if "=" `isPrefixOf` xs then maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs) else xs
-            FlagOptRare x | "=" `isPrefixOf` xs -> upd s_{args=ys} $ flagValue flag $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
-                          | otherwise -> upd s_{args=['-':xs|xs/=""] ++ ys} $ flagValue flag x
+            FlagOptRare x'' | "=" `isPrefixOf` xs -> upd s_{args=ys} $ flagValue flag $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
+                          | otherwise -> upd s_{args=['-':xs|xs/=""] ++ ys} $ flagValue flag x''
     where
         s = s_{args=ys}
 
 
-processFlag mode s_@S{args="--":ys} = f s_{args=ys}
-    where f s | isJust $ stop mode s = s
-              | otherwise = f $ processArg mode s
+processFlag mode' s_@S{args="--":ys} = f s_{args=ys}
+    where f s | isJust $ stop mode' s = s
+              | otherwise = f $ processArg mode' s
 
-processFlag mode s = processArg mode s
+processFlag mode' s = processArg mode' s
 
-processArg mode s_@S{args=x:ys, argsCount=count} = case argsPick mode count of
+processArg mode' s_@S{args=x:ys, argsCount=count} = case argsPick mode' count of
     Nothing -> err s $ "Unhandled argument, " ++ str ++ " expected: " ++ x
         where str = if count == 0 then "none" else "at most " ++ show count
     Just arg -> case argValue arg x (val s) of

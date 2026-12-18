@@ -276,9 +276,9 @@ mkLocalFamInst flavor axiom tvs cvs lhs rhs
             , fi_axiom    = axiom
             , fi_orphan   = chooseOrphanAnchor orph_names }
   where
-    mod = assert (isExternalName (coAxiomName axiom)) $
+    mod' = assert (isExternalName (coAxiomName axiom)) $
           nameModule (coAxiomName axiom)
-    is_local name = nameIsLocalOrFrom mod name
+    is_local name = nameIsLocalOrFrom mod' name
 
     orph_names = filterNameSet is_local $
                  orphNamesOfAxiomLHS axiom `extendNameSet` fam_tc_name
@@ -683,12 +683,12 @@ computeAxiomIncomps branches
          get_cab :: [CoAxBranch] -> [CoAxBranch]   -- Accumulators
                  -> [CoAxBranch]
                  -> ([CoAxBranch], [CoAxBranch])
-         get_cab overlaps incomps [] = (overlaps,incomps)
-         get_cab overlaps incomps (br:brs)
+         get_cab overlaps' incomps' [] = (overlaps',incomps')
+         get_cab overlaps'' incomps'' (br:brs)
             = case compareBranches cur_br br of
-                BC_Apart    -> get_cab overlaps      incomps      brs
-                BC_Compat   -> get_cab (br:overlaps) incomps      brs
-                BC_Incompat -> get_cab (br:overlaps) (br:incomps) brs
+                BC_Apart    -> get_cab overlaps''      incomps''      brs
+                BC_Compat   -> get_cab (br:overlaps'') incomps''      brs
+                BC_Incompat -> get_cab (br:overlaps'') (br:incomps'') brs
 
 noAxiomIncomps :: CoAxBranch -> CoAxBranch
 -- Overwrite the placeholders for `cab_incomps` and `cab_overlaps`
@@ -886,8 +886,8 @@ data FamInstMatch = FamInstMatch { fim_instance :: FamInst
 instance Outputable FamInstMatch where
   ppr (FamInstMatch { fim_instance = inst
                     , fim_tys      = tys
-                    , fim_cos      = cos })
-    = text "match with" <+> parens (ppr inst) <+> ppr tys <+> ppr cos
+                    , fim_cos      = cos' })
+    = text "match with" <+> parens (ppr inst) <+> ppr tys <+> ppr cos'
 
 lookupFamInstEnvByTyCon :: FamInstEnvs -> TyCon -> [FamInst]
 lookupFamInstEnvByTyCon (pkg_ie, home_ie) fam_tc
@@ -1102,7 +1102,7 @@ lookup_fam_inst_env lookup_mode envs fam match_tys
     unify_fun orig_fam_inst item@(FamInst { fi_axiom = old_axiom, fi_tys = tpl_tys, fi_tvs = tpl_tvs })
 
        = assertPpr (tyCoVarsOfTypes tys `disjointVarSet` mkVarSet tpl_tvs)
-                   ((ppr fam <+> ppr tys) $$
+                   ((ppr fam' <+> ppr tys) $$
                     (ppr tpl_tvs <+> ppr tpl_tys)) $
                 -- Unification will break badly if the variables overlap
                 -- They shouldn't because we allocate separate uniques for them
@@ -1112,7 +1112,7 @@ lookup_fam_inst_env lookup_mode envs fam match_tys
       -- See Note [Family instance overlap conflicts]
       where
         new_branch = coAxiomSingleBranch (famInstAxiom orig_fam_inst)
-        (fam, tys) = famInstSplitLHS orig_fam_inst
+        (fam', tys) = famInstSplitLHS orig_fam_inst
 
     -- Function used for checking matches
     match_fun item@(FamInst { fi_tvs = tpl_tvs, fi_cvs = tpl_cvs
@@ -1545,9 +1545,9 @@ normalise_type ty
   where
     go :: Type -> NormM Reduction
     go (TyConApp tc tys) = normalise_tc_app tc tys
-    go ty@(LitTy {})
+    go ty'@(LitTy {})
       = do { r <- getRole
-           ; return $ mkReflRedn r ty }
+           ; return $ mkReflRedn r ty' }
     go (AppTy ty1 ty2) = go_app_tys ty1 [ty2]
 
     go (FunTy { ft_af = vis, ft_mult = w, ft_arg = ty1, ft_res = ty2 })
@@ -1556,16 +1556,16 @@ normalise_type ty
            ; w_redn <- withRole Nominal $ go w
            ; r <- getRole
            ; return $ mkFunRedn r vis w_redn arg_redn res_redn }
-    go (ForAllTy (Bndr tcvar vis) ty)
+    go (ForAllTy (Bndr tcvar vis) ty'')
       = do { (lc', tv', k_redn) <- normalise_var_bndr tcvar
-           ; redn <- withLC lc' $ normalise_type ty
+           ; redn <- withLC lc' $ normalise_type ty''
            ; return $ mkForAllRedn vis tv' k_redn redn }
     go (TyVarTy tv)    = normalise_tyvar tv
-    go (CastTy ty co)
-      = do { redn <- go ty
+    go (CastTy ty3 co)
+      = do { redn <- go ty3
            ; lc <- getLC
            ; let co' = substRightCo lc co
-           ; return $ mkCastRedn2 Nominal ty co redn co'
+           ; return $ mkCastRedn2 Nominal ty3 co redn co'
              --       ^^^^^^^^^^^ uses castCoercionKind2
            }
     go (CoercionTy co)

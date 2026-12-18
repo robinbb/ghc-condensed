@@ -53,7 +53,7 @@
                               | otherwise = collect p as k
  span' :: (a->Bool) -> [a] -> ([a],[a])
  span' _ [] = ([],[])
- span' p (x:xs') | p x = fixLeak x (span' p xs') where fixLeak x (xs,ys) = (x:xs,ys)
+ span' p (x:xs') | p x = fixLeak x (span' p xs') where fixLeak x' (xs,ys) = (x':xs,ys)
  span' _ xs = ([],xs)
  lines' :: [Char] -> [[Char]]
  lines' "" = []
@@ -62,6 +62,6 @@
  strToInt :: String -> Int
  strToInt x = strToInt' (length x-1) x
        where   strToInt' _ [] = 0
-               strToInt' x (a:l) = (charToInt a)*(10^x) + (strToInt' (x-1) l)
+               strToInt' x'' (a:l) = (charToInt a)*(10^x'') + (strToInt' (x''-1) l)
  charToInt :: Char -> Int
  charToInt x = (fromEnum x - fromEnum '0')

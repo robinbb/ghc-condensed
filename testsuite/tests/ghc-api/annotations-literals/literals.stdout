@@ -96,7 +96,7 @@
 
 (LiteralsTest.hs:19:6,ITequal,[=]),
 
-(LiteralsTest.hs:19:8,ITvarid "x",[x]),
+(LiteralsTest.hs:19:8-9,ITvarid "x'",[x']),
 
 (LiteralsTest.hs:20:3-7,ITwhere,[where]),
 
@@ -142,11 +142,11 @@
 
 (LiteralsTest.hs:26:5,ITsemi,[]),
 
-(LiteralsTest.hs:26:5,ITvarid "x",[x]),
+(LiteralsTest.hs:26:5-6,ITvarid "x'",[x']),
 
-(LiteralsTest.hs:26:7,ITequal,[=]),
+(LiteralsTest.hs:26:8,ITequal,[=]),
 
-(LiteralsTest.hs:26:9,ITinteger SourceText "1" False 1,[1]),
+(LiteralsTest.hs:26:10,ITinteger SourceText "1" False 1,[1]),
 
 (LiteralsTest.hs:27:1,ITvccurly,[]),
 

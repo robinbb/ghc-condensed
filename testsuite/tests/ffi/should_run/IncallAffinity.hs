@@ -22,10 +22,10 @@ import System.Exit
 foreign export ccall "capTest" capTest :: IO Int
 
 capTest :: IO Int
-capTest = catch go handle
+capTest = catch go handle'
   where
-    handle :: SomeException -> IO Int
-    handle e = do
+    handle' :: SomeException -> IO Int
+    handle' e = do
       putStrLn $ "Failed " ++ (show e)
       return (-1)
     getCap = fmap fst $ threadCapability =<< myThreadId

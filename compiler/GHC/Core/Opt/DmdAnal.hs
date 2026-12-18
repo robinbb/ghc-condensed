@@ -120,8 +120,8 @@ dmdAnalProgram opts fam_envs rules binds
 
 demandRoot :: AnalEnv -> Id -> DmdEnv
 -- See Note [Absence analysis for stable unfoldings and RULES]
-demandRoot env id = assertPpr (isId id) (ppr id) $
-                    fst (dmdAnalStar env topDmd (Var id))
+demandRoot env id' = assertPpr (isId id') (ppr id') $
+                    fst (dmdAnalStar env topDmd (Var id'))
 
 demandRootSet :: AnalEnv -> VarSet -> DmdEnv
 -- See Note [Absence analysis for stable unfoldings and RULES]
@@ -148,7 +148,7 @@ isInterestingTopLevelFn :: Id -> Bool
 -- If there was a gain, that regression might be acceptable.
 -- Plus, we could use LetUp for thunks and share some code with local let
 -- bindings.
-isInterestingTopLevelFn id = typeArity (idType id) > 0
+isInterestingTopLevelFn id' = typeArity (idType id') > 0
 
 {- Note [Stamp out space leaks in demand analysis]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -302,9 +302,9 @@ dmdAnalBind
                                --   where the binding is in scope
   -> WithDmdType (DmdResult CoreBind a)
 dmdAnalBind top_lvl env dmd bind anal_body = case bind of
-  NonRec id rhs
-    | useLetUp top_lvl id
-    -> dmdAnalBindLetUp   top_lvl env_rhs     id rhs anal_body
+  NonRec id' rhs
+    | useLetUp top_lvl id'
+    -> dmdAnalBindLetUp   top_lvl env_rhs     id' rhs anal_body
   _ -> dmdAnalBindLetDown top_lvl env_rhs dmd bind   anal_body
   where
     env_rhs = enterDFun bind env
@@ -312,8 +312,8 @@ dmdAnalBind top_lvl env dmd bind anal_body = case bind of
 -- | Annotates uninteresting top level functions ('isInterestingTopLevelFn')
 -- with 'topDmd', the rest with the given demand.
 setBindIdDemandInfo :: TopLevelFlag -> Id -> Demand -> Id
-setBindIdDemandInfo top_lvl id dmd = setIdDemandInfo id $ case top_lvl of
-  TopLevel | not (isInterestingTopLevelFn id) -> topDmd
+setBindIdDemandInfo top_lvl id' dmd = setIdDemandInfo id' $ case top_lvl of
+  TopLevel | not (isInterestingTopLevelFn id') -> topDmd
   _                                           -> dmd
 
 -- | Update the demand signature, but be careful not to change boxity info if
@@ -321,10 +321,10 @@ setBindIdDemandInfo top_lvl id dmd = setIdDemandInfo id $ case top_lvl of
 -- See Note [Don't change boxity without worker/wrapper]
 -- and Note [Boxity for bottoming functions].
 setIdDmdAndBoxSig :: DmdAnalOpts -> Id -> DmdSig -> Id
-setIdDmdAndBoxSig opts id sig = setIdDmdSig id $
+setIdDmdAndBoxSig opts id' sig = setIdDmdSig id' $
   if dmd_do_boxity opts || isBottomingSig sig
     then sig
-    else transferArgBoxityDmdSig (idDmdSig id) sig
+    else transferArgBoxityDmdSig (idDmdSig id') sig
 
 -- | Let bindings can be processed in two ways:
 -- Down (RHS before body) or Up (body before RHS).
@@ -345,19 +345,19 @@ dmdAnalBindLetUp :: TopLevelFlag
                  -> CoreExpr
                  -> (AnalEnv -> WithDmdType a)
                  -> WithDmdType (DmdResult CoreBind a)
-dmdAnalBindLetUp top_lvl env id rhs anal_body = WithDmdType final_ty (R (NonRec id' rhs') (body'))
+dmdAnalBindLetUp top_lvl env id'' rhs anal_body = WithDmdType final_ty (R (NonRec id' rhs') (body'))
   where
-    WithDmdType body_ty body'   = anal_body (addInScopeAnalEnv env id)
+    WithDmdType body_ty body'   = anal_body (addInScopeAnalEnv env id'')
     -- See Note [Bringing a new variable into scope]
-    WithDmdType body_ty' id_dmd = findBndrDmd env body_ty id
+    WithDmdType body_ty' id_dmd = findBndrDmd env body_ty id''
     -- See Note [Finalising boxity for demand signatures]
 
-    id_dmd'            = finaliseLetBoxity env (idType id) id_dmd
-    !id'               = setBindIdDemandInfo top_lvl id id_dmd'
+    id_dmd'            = finaliseLetBoxity env (idType id'') id_dmd
+    !id'               = setBindIdDemandInfo top_lvl id'' id_dmd'
     (rhs_ty, rhs')     = dmdAnalStar env id_dmd' rhs
 
     -- See Note [Absence analysis for stable unfoldings and RULES]
-    rule_fvs           = bndrRuleAndUnfoldingVars id
+    rule_fvs           = bndrRuleAndUnfoldingVars id''
     final_ty           = body_ty' `plusDmdType` rhs_ty `plusDmdType` demandRootSet env rule_fvs
 
 -- | Let bindings can be processed in two ways:
@@ -374,9 +374,9 @@ dmdAnalBindLetUp top_lvl env id rhs anal_body = WithDmdType final_ty (R (NonRec 
 -- This is the LetDown rule in the paper “Higher-Order Cardinality Analysis”.
 dmdAnalBindLetDown :: TopLevelFlag -> AnalEnv -> SubDemand -> CoreBind -> (AnalEnv -> WithDmdType a) -> WithDmdType (DmdResult CoreBind a)
 dmdAnalBindLetDown top_lvl env dmd bind anal_body = case bind of
-  NonRec id rhs
+  NonRec id'' rhs
     | (env', weak_fv, id1, rhs1) <-
-        dmdAnalRhsSig top_lvl NonRecursive env dmd id rhs
+        dmdAnalRhsSig top_lvl NonRecursive env dmd id'' rhs
     -> do_rest env' weak_fv [(id1, rhs1)] (uncurry NonRec . only)
   Rec pairs
     | (env', weak_fv, pairs') <- dmdFix top_lvl env dmd pairs
@@ -390,7 +390,7 @@ dmdAnalBindLetDown top_lvl env dmd bind anal_body = case bind of
         WithDmdType final_ty id_dmds    = findBndrsDmds env' dmd_ty (strictMap fst pairs1)
         -- Important to force this as build_bind might not force it.
         !pairs2                         = strictZipWith do_one pairs1 id_dmds
-        do_one (id', rhs') dmd          = ((,) $! setBindIdDemandInfo top_lvl id' dmd) $! rhs'
+        do_one (id', rhs') dmd'          = ((,) $! setBindIdDemandInfo top_lvl id' dmd') $! rhs'
         -- If the actual demand is better than the vanilla call
         -- demand, you might think that we might do better to re-analyse
         -- the RHS with the stronger demand.
@@ -529,11 +529,11 @@ dmdAnal' env dmd (Case scrut case_bndr ty [Alt alt_con bndrs rhs])
         !(!bndrs', !scrut_sd)
           | DataAlt _ <- alt_con
           -- See Note [Demand on the scrutinee of a product case]
-          , let !scrut_sd = scrutSubDmd case_bndr_sd fld_dmds
+          , let !scrut_sd' = scrutSubDmd case_bndr_sd fld_dmds
           -- See Note [Demand on case-alternative binders]
-          , let !fld_dmds' = fieldBndrDmds scrut_sd (length fld_dmds)
-          , let !bndrs' = setBndrsDemandInfo bndrs fld_dmds'
-          = (bndrs', scrut_sd)
+          , let !fld_dmds' = fieldBndrDmds scrut_sd' (length fld_dmds)
+          , let !bndrs'' = setBndrsDemandInfo bndrs fld_dmds'
+          = (bndrs'', scrut_sd')
           | otherwise
           -- DEFAULT alts. Simply add demands and discard the evaluation
           -- cardinality, as we evaluate the scrutinee exactly once.
@@ -1092,20 +1092,20 @@ dmdAnalRhsSig
 -- Process the RHS of the binding, add the strictness signature
 -- to the Id, and augment the environment with the signature as well.
 -- See Note [NOINLINE and strictness]
-dmdAnalRhsSig top_lvl rec_flag env let_sd id rhs
+dmdAnalRhsSig top_lvl rec_flag env let_sd id' rhs
   = -- pprTrace "dmdAnalRhsSig" (ppr id $$ ppr let_dmd $$ ppr rhs_dmds $$ ppr sig $$ ppr weak_fvs) $
     (final_env, weak_fvs, final_id, final_rhs)
   where
-    ww_arity = workWrapArity id rhs
+    ww_arity = workWrapArity id' rhs
       -- See Note [Worker/wrapper arity and join points] point (1)
 
-    body_sd | isJoinId id = let_sd
+    body_sd | isJoinId id' = let_sd
             | otherwise   = topSubDmd
       -- See Note [Demand analysis for join points]
       -- See Note [Invariants on join points] invariant 2b, in GHC.Core
       --     ww_arity matches the join arity of the join point
 
-    adjusted_body_sd = unboxedWhenSmall env rec_flag (resultType_maybe id) body_sd
+    adjusted_body_sd = unboxedWhenSmall env rec_flag (resultType_maybe id') body_sd
       -- See Note [Unboxed demand on function bodies returning small products]
 
     rhs_sd = mkCalledOnceDmds ww_arity adjusted_body_sd
@@ -1113,10 +1113,10 @@ dmdAnalRhsSig top_lvl rec_flag env let_sd id rhs
     WithDmdType rhs_dmd_ty rhs' = dmdAnal env rhs_sd rhs
 
     -- See Note [Absence analysis for stable unfoldings and RULES], Wrinkle (W3)
-    full_dmd_ty = addUnfoldingDemands env rhs_sd id rhs_dmd_ty
+    full_dmd_ty = addUnfoldingDemands env rhs_sd id' rhs_dmd_ty
     DmdType full_rhs_env combined_rhs_dmds = full_dmd_ty
 
-    final_rhs_dmds = finaliseArgBoxities env id ww_arity
+    final_rhs_dmds = finaliseArgBoxities env id' ww_arity
                                          combined_rhs_dmds (de_div full_rhs_env) rhs'
 
     -- Attach the final demands to the lambda binders of the RHS.
@@ -1134,7 +1134,7 @@ dmdAnalRhsSig top_lvl rec_flag env let_sd id rhs
           -- See Note [mkDmdSigForArity]
 
     opts       = ae_opts env
-    final_id   = setIdDmdAndBoxSig opts id sig
+    final_id   = setIdDmdAndBoxSig opts id' sig
     !final_env = extendAnalEnv top_lvl env final_id sig
 
     -- See Note [Aggregated demand for cardinality]
@@ -1156,7 +1156,7 @@ dmdAnalRhsSig top_lvl rec_flag env let_sd id rhs
     -- See Note [Absence analysis for stable unfoldings and RULES]
     -- The unfolding FVs are already included in full_rhs_env via addUnfoldingDemands.
     -- Here we only need demandRoots for RULES.
-    rhs_env2 = rhs_env1 `plusDmdEnv` demandRootSet env (idRuleVars id)
+    rhs_env2 = rhs_env1 `plusDmdEnv` demandRootSet env (idRuleVars id')
 
     -- See Note [Lazy and unleashable free variables]
     !(!sig_env, !weak_fvs) = splitWeakDmds rhs_env2
@@ -1175,7 +1175,7 @@ setLamDmds _ e = e
    -- non-empty, e.g., when looking at a PAP. Hence don't panic (#22997).
 
 splitWeakDmds :: DmdEnv -> (DmdEnv, WeakDmds)
-splitWeakDmds (DE fvs div) = (DE sig_fvs div, weak_fvs)
+splitWeakDmds (DE fvs div') = (DE sig_fvs div', weak_fvs)
   where (!weak_fvs, !sig_fvs) = partitionVarEnv isWeakDmd fvs
 
 -- | If there is a stable unfolding, combine argument demands and free variable
@@ -1183,7 +1183,7 @@ splitWeakDmds (DE fvs div) = (DE sig_fvs div, weak_fvs)
 -- See Note [Absence analysis for stable unfoldings and RULES], Wrinkle (W3).
 -- See Note [Combining demands for stable unfoldings] in GHC.Types.Demand.
 addUnfoldingDemands :: AnalEnv -> SubDemand -> Id -> DmdType -> DmdType
-addUnfoldingDemands env rhs_sd id rhs_dmd_ty
+addUnfoldingDemands env rhs_sd id' rhs_dmd_ty
   | isStableUnfolding unf
   , Just unf_body <- maybeUnfoldingTemplate unf
   , let WithDmdType unf_dmd_ty _ = dmdAnal env rhs_sd unf_body
@@ -1193,14 +1193,14 @@ addUnfoldingDemands env rhs_sd id rhs_dmd_ty
   | otherwise
   = rhs_dmd_ty  -- No stable unfolding, nothing to do
   where
-    unf = realIdUnfolding id
+    unf = realIdUnfolding id'
 
 -- | The result type after applying 'idArity' many arguments. Returns 'Nothing'
 -- when the type doesn't have exactly 'idArity' many arrows.
 resultType_maybe :: Id -> Maybe Type
-resultType_maybe id
-  | (pis,ret_ty) <- splitPiTys (idType id)
-  , count isAnonPiTyBinder pis == idArity id
+resultType_maybe id'
+  | (pis,ret_ty) <- splitPiTys (idType id')
+  , count isAnonPiTyBinder pis == idArity id'
   = Just $! ret_ty
   | otherwise
   = Nothing
@@ -1215,24 +1215,24 @@ unboxedWhenSmall env rec_flag (Just ret_ty) sd = go 1 ret_ty sd
     max_depth | isRec rec_flag = 3 -- So we get at most something as deep as !P(L!P(L!L))
               | otherwise      = 1 -- Otherwise be unbox too deep in T18109, T18174 and others and get a bunch of stack overflows
     go :: Int -> Type -> SubDemand -> SubDemand
-    go depth ty sd
+    go depth ty sd'
       | depth <= max_depth
       , Just (tc, tc_args, _co) <- normSplitTyConApp_maybe (ae_fam_envs env) ty
       , Just [dc] <- canUnboxTyCon tc   -- tc is not a newtype
       , null (dataConExTyCoVars dc)     -- Can't unbox results with existentials
       , dataConRepArity dc <= dmd_unbox_width (ae_opts env)
-      , Just (_, ds) <- viewProd (dataConRepArity dc) sd
+      , Just (_, ds) <- viewProd (dataConRepArity dc) sd'
       , arg_tys <- map scaledThing $ dataConInstArgTys dc tc_args
       , equalLength ds arg_tys
       = mkProd Unboxed $! strictZipWith (go_dmd (depth+1)) arg_tys ds
       | otherwise
-      = sd
+      = sd'
 
     go_dmd :: Int -> Type -> Demand -> Demand
     go_dmd depth ty dmd = case dmd of
       AbsDmd  -> AbsDmd
       BotDmd  -> BotDmd
-      n :* sd -> n :* go depth ty sd
+      n :* sd'' -> n :* go depth ty sd''
 
 -- | If given the (local, non-recursive) let-bound 'Id', 'useLetUp' determines
 -- whether we should process the binding up (body before rhs) or down (rhs
@@ -2087,7 +2087,7 @@ finaliseArgBoxities :: AnalEnv -> Id -> Arity
 --     dmds' is the same as dmds (including length), except for boxity info
 -- NB: For join points, length dmds might be greater than ww_arity
 -- NB: rhs is needed only to count visible binders.
-finaliseArgBoxities env fn ww_arity arg_dmds div rhs
+finaliseArgBoxities env fn ww_arity arg_dmds div' rhs
 
   -- Check for an OPAQUE function: see Note [OPAQUE pragma]
   -- In that case, trim off all boxity info from argument demands
@@ -2147,7 +2147,7 @@ finaliseArgBoxities env fn ww_arity arg_dmds div rhs
       | otherwise = dmd                --     case (B)
 
     -- is_bot_fn:  see Note [Boxity for bottoming functions]
-    is_bot_fn = div == botDiv
+    is_bot_fn = div' == botDiv
 
     go_args :: Budgets -> [(Type,StrictnessMark,Demand)] -> (Budgets, [Demand])
     go_args bg triples = mapAccumL go_arg bg triples
@@ -2172,8 +2172,8 @@ finaliseArgBoxities env fn ww_arity arg_dmds div rhs
 
           DoUnbox triples
             | isUnboxedTupleType ty
-            , (bg', dmds') <- go_args bg triples
-            -> (bg', n :* (mkProd Unboxed $! dmds'))
+            , (bg', dmds'') <- go_args bg triples
+            -> (bg', n :* (mkProd Unboxed $! dmds''))
                      -- See Note [Worker argument budget]
                      -- unboxed tuples are always unboxed, deeply
                      -- NB: Recurse with bg, *not* bg_inner! The unboxed fields
@@ -2214,10 +2214,10 @@ finaliseLetBoxity env ty dmd
   = go (ty, NotMarkedStrict, dmd)
   where
     go :: (Type,StrictnessMark,Demand) -> Demand
-    go (ty, str, dmd@(n :* _)) =
-      case wantToUnboxArg env ty str dmd of
-        DropAbsent      -> dmd
-        DontUnbox       -> trimBoxity dmd
+    go (ty', str, dmd'@(n :* _)) =
+      case wantToUnboxArg env ty' str dmd' of
+        DropAbsent      -> dmd'
+        DontUnbox       -> trimBoxity dmd'
         DoUnbox triples -> n :* (mkProd Unboxed $! map go triples)
 
 wantToUnboxArg :: AnalEnv -> Type -> StrictnessMark -> Demand
@@ -2262,18 +2262,18 @@ dmdFix top_lvl env let_dmd orig_pairs
   where
     opts = ae_opts env
     -- See Note [Initialising strictness]
-    initial_pairs | ae_virgin env = [(setIdDmdAndBoxSig opts id botSig, rhs) | (id, rhs) <- orig_pairs ]
+    initial_pairs | ae_virgin env = [(setIdDmdAndBoxSig opts id'' botSig, rhs) | (id'', rhs) <- orig_pairs ]
                   | otherwise     = orig_pairs
 
     -- If fixed-point iteration does not yield a result we use this instead
     -- See Note [Safe abortion in the fixed-point iteration]
     abort :: (AnalEnv, WeakDmds, [(Id,CoreExpr)])
     abort = (env, weak_fv', zapped_pairs)
-      where (weak_fv, pairs') = step True (zapIdDmdSig orig_pairs)
+      where (weak_fv, pairs') = step True (zapIdDmdSig' orig_pairs)
             -- Note [Lazy and unleashable free variables]
             weak_fvs = plusVarEnvList $ map (de_fvs . dmdSigDmdEnv . idDmdSig . fst) pairs'
             weak_fv'     = plusVarEnv_C plusDmd weak_fv $ mapVarEnv (const topDmd) weak_fvs
-            zapped_pairs = zapIdDmdSig pairs'
+            zapped_pairs = zapIdDmdSig' pairs'
 
     -- The fixed-point varies the idDmdSig field of the binders, and terminates if that
     -- annotation does not change any more.
@@ -2306,15 +2306,15 @@ dmdFix top_lvl env let_dmd orig_pairs
                 -- The occurrence analyser has arranged them in a good order
                 -- so this can significantly reduce the number of iterations needed
 
-        my_downRhs (env, weak_fv) (id,rhs)
+        my_downRhs (env'', weak_fv'') (id1,rhs)
           = -- pprTrace "my_downRhs" (ppr id $$ ppr (idDmdSig id) $$ ppr sig) $
             ((env', weak_fv'), (id', rhs'))
           where
-            !(!env', !weak_fv1, !id', !rhs') = dmdAnalRhsSig top_lvl Recursive env let_dmd id rhs
-            !weak_fv'                    = plusVarEnv_C plusDmd weak_fv weak_fv1
+            !(!env', !weak_fv1, !id', !rhs') = dmdAnalRhsSig top_lvl Recursive env'' let_dmd id1 rhs
+            !weak_fv'                    = plusVarEnv_C plusDmd weak_fv'' weak_fv1
 
-    zapIdDmdSig :: [(Id, CoreExpr)] -> [(Id, CoreExpr)]
-    zapIdDmdSig pairs = [(setIdDmdSig id nopSig, rhs) | (id, rhs) <- pairs ]
+    zapIdDmdSig' :: [(Id, CoreExpr)] -> [(Id, CoreExpr)]
+    zapIdDmdSig' pairs = [(setIdDmdSig id2 nopSig, rhs) | (id2, rhs) <- pairs ]
 
 {- Note [Safe abortion in the fixed-point iteration]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2392,8 +2392,8 @@ coercionDmdEnv :: Coercion -> DmdEnv
 coercionDmdEnv co = coercionsDmdEnv [co]
 
 coercionsDmdEnv :: [Coercion] -> DmdEnv
-coercionsDmdEnv cos
-  = mkTermDmdEnv $ mapVarEnv (const topDmd) $ getUniqSet $ coVarsOfCos cos
+coercionsDmdEnv cos'
+  = mkTermDmdEnv $ mapVarEnv (const topDmd) $ getUniqSet $ coVarsOfCos cos'
   -- The VarSet from coVarsOfCos is really a VarEnv Var
 
 addVarDmd :: DmdType -> Var -> Demand -> DmdType
@@ -2443,16 +2443,16 @@ annotateLamIdBndr :: AnalEnv
                   -> WithDmdType Id  -- Demand type of lambda
                                      -- and binder annotated with demand
 
-annotateLamIdBndr env dmd_ty id
+annotateLamIdBndr env dmd_ty id'
 -- For lambdas we add the demand to the argument demands
 -- Only called for Ids
-  = assert (isId id) $
+  = assert (isId id') $
     -- pprTrace "annLamBndr" (vcat [ppr id, ppr dmd_ty, ppr final_ty]) $
     WithDmdType main_ty new_id
   where
-    new_id  = setIdDemandInfo id dmd
+    new_id  = setIdDemandInfo id' dmd
     main_ty = addDemand dmd dmd_ty'
-    WithDmdType dmd_ty' dmd = findBndrDmd env dmd_ty id
+    WithDmdType dmd_ty' dmd = findBndrDmd env dmd_ty id'
 
 {- Note [NOINLINE and strictness]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2595,10 +2595,10 @@ extendSigEnv :: TopLevelFlag -> SigEnv -> Id -> DmdSig -> SigEnv
 extendSigEnv top_lvl sigs var sig = extendVarEnv sigs var (sig, top_lvl)
 
 lookupSigEnv :: AnalEnv -> Id -> Maybe (DmdSig, TopLevelFlag)
-lookupSigEnv env id = lookupVarEnv (ae_sigs env) id
+lookupSigEnv env id' = lookupVarEnv (ae_sigs env) id'
 
 addInScopeAnalEnv :: AnalEnv -> Var -> AnalEnv
-addInScopeAnalEnv env id = env { ae_sigs = delVarEnv (ae_sigs env) id }
+addInScopeAnalEnv env id' = env { ae_sigs = delVarEnv (ae_sigs env) id' }
 
 addInScopeAnalEnvs :: AnalEnv -> [Var] -> AnalEnv
 addInScopeAnalEnvs env ids = env { ae_sigs = delVarEnvList (ae_sigs env) ids }
@@ -2611,25 +2611,25 @@ findBndrsDmds :: AnalEnv -> DmdType -> [Var] -> WithDmdType [Demand]
 findBndrsDmds env dmd_ty bndrs
   = go dmd_ty bndrs
   where
-    go dmd_ty []  = WithDmdType dmd_ty []
-    go dmd_ty (b:bs)
-      | isId b    = let WithDmdType dmd_ty1 dmds = go dmd_ty bs
+    go dmd_ty' []  = WithDmdType dmd_ty' []
+    go dmd_ty'' (b:bs)
+      | isId b    = let WithDmdType dmd_ty1 dmds = go dmd_ty'' bs
                         WithDmdType dmd_ty2 dmd  = findBndrDmd env dmd_ty1 b
                     in WithDmdType dmd_ty2  (dmd : dmds)
-      | otherwise = go dmd_ty bs
+      | otherwise = go dmd_ty'' bs
 
 findBndrDmd :: AnalEnv -> DmdType -> Id -> WithDmdType Demand
 -- See Note [Trimming a demand to a type]
-findBndrDmd env dmd_ty id
+findBndrDmd env dmd_ty id'
   = -- pprTrace "findBndrDmd" (ppr id $$ ppr dmd_ty $$ ppr starting_dmd $$ ppr dmd') $
     WithDmdType dmd_ty' dmd'
   where
     dmd' = strictify $
            trimToType starting_dmd (findTypeShape fam_envs id_ty)
 
-    (dmd_ty', starting_dmd) = peelFV dmd_ty id
+    (dmd_ty', starting_dmd) = peelFV dmd_ty id'
 
-    id_ty = idType id
+    id_ty = idType id'
 
     strictify dmd
       -- See Note [Making dictionary parameters strict]

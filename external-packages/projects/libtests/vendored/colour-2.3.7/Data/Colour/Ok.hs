@@ -51,13 +51,13 @@ import Data.Colour.Matrix
 -- A white point is not specified because Oklab assumes
 -- a standard 'd65' daylight illuminant.
 okLabView :: Floating a => Colour a -> (a,a,a)
-okLabView colour = (l,a,b)
+okLabView colour = (l,a'',b')
  where
   (x,y,z) = cieXYZView colour
   lms = mult okM1 [x,y,z]
   cbrt v = signum v * (abs v)**(1/3)
   lms' = map cbrt lms
-  (l, a, b) = case mult (inverse okM2inv) lms' of { [l,a,b] -> (l, a, b); _ -> error "okLabView: unexpected value" }
+  (l, a'', b') = case mult (inverse okM2inv) lms' of { [l',a',b''] -> (l', a', b''); _ -> error "okLabView: unexpected value" }
 
 -- |Returns the colour for given Oklab coordinates, which
 -- is a perceptually uniform colour space inspired by
@@ -69,22 +69,22 @@ okLab :: Floating a => a -- ^L* coordinate (lightness)
                     -> a -- ^a* coordinate
                     -> a -- ^b* coordinate
                     -> Colour a
-okLab l a b = cieXYZ x y z
+okLab l a' b' = cieXYZ x y z
  where
-  lms' = mult okM2inv [l, a, b]
+  lms' = mult okM2inv [l, a', b']
   lms = map (**3) lms'
-  (x, y, z) = case mult (inverse okM1) lms of { [x,y,z] -> (x, y, z); _ -> error "okLab: unexpected value" }
+  (x, y, z) = case mult (inverse okM1) lms of { [x',y',z'] -> (x', y', z'); _ -> error "okLab: unexpected value" }
 
 -- |Returns the Oklab LCh coordinates of a colour. The
 -- lightness coordinate is the same as in Oklab, while
 -- the chroma C and hue h are the (a,b)-coordinates
 -- expressed in polar form.
 okLChView :: RealFloat a => Colour a -> (a,a,a)
-okLChView colour = (l,c, h `mod'` 360)
+okLChView colour = (l,c', h `mod'` 360)
  where
-  (l,a,b) = okLabView colour
-  z = a :+ b
-  c = magnitude z
+  (l,a',b') = okLabView colour
+  z = a' :+ b'
+  c' = magnitude z
   h = phase z * 180 / pi
 
 -- |Constructs a colour from a lightness, chroma, and
@@ -94,9 +94,9 @@ okLCh :: Floating a => a -- ^L* coordinate (lightness)
                     -> a -- ^C* coordinate (chroma)
                     -> a -- ^h* coordinate (hue)
                     -> Colour a
-okLCh l c h = okLab l a b
+okLCh l c' h = okLab l a' b'
  where
-  (a :+ b) = mkPolar c (h * pi / 180)
+  (a' :+ b') = mkPolar c' (h * pi / 180)
 
 --------------------------------------------------------------------------
 {- not for export -}

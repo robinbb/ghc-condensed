@@ -18,10 +18,10 @@ $(return [])
 
 test :: String
 test = $(do
-        test <- [d|
+        test' <- [d|
                 type family T :: (Type -> (Type -> Type -> Type))
                               -> (Type -> Type) -> Type |]
         blah <- reify ''S
-        return (LitE (StringL (pprint test ++ "\n" ++ pprint blah))))
+        return (LitE (StringL (pprint test' ++ "\n" ++ pprint blah))))
 
 main = putStrLn test

@@ -871,26 +871,26 @@ tcUntypedSplice q splice_name (XUntypedSplice ils)
 
 tcPendingSpliceTyped :: QuoteWrapper -> SplicePointName -> HsTypedSplice GhcRn -> ExpRhoType -> TcM PendingTcSplice
 tcPendingSpliceTyped q@(QuoteWrapper _ m_var) splice_name (HsTypedSpliceExpr _ expr) res_ty
-  = do { res_ty <- expTypeToType res_ty
-       ; let rep = getRuntimeRep res_ty
-       ; meta_exp_ty <- tcCodeTy m_var res_ty
+  = do { res_ty' <- expTypeToType res_ty
+       ; let rep = getRuntimeRep res_ty'
+       ; meta_exp_ty <- tcCodeTy m_var res_ty'
        ; expr' <- tcCheckMonoExpr expr meta_exp_ty
        ; untype_code <- tcLookupKnownOccId unTypeCodeOcc
        ; let expr'' = mkHsApp
                          (mkLHsWrap (applyQuoteWrapper q)
-                           (nlHsTyApp untype_code [rep, res_ty])) expr'
+                           (nlHsTyApp untype_code [rep, res_ty'])) expr'
        ; return (PendingTcSplice splice_name expr'') }
 tcPendingSpliceTyped q splice_name (XTypedSplice ils) res_ty
   = do { let id_name = implicit_lift_lid ils
-       ; res_ty <- expTypeToType res_ty
-       ; let rep = getRuntimeRep res_ty
+       ; res_ty' <- expTypeToType res_ty
+       ; let rep = getRuntimeRep res_ty'
        ; let v_expr = noLocA (HsVar noExtField id_name)
-       ; v_expr' <- tcCheckMonoExpr v_expr res_ty
+       ; v_expr' <- tcCheckMonoExpr v_expr res_ty'
        -- lift :: Quote m' => a -> m' Exp
        ; lift <- setSrcSpan (getLocA id_name) $
                   newKnownOccMethod (ImplicitLiftOrigin ils)
                                     GHC.Builtin.TH.liftIdOcc
-                                    [rep, res_ty]
+                                    [rep, res_ty']
        ; let res = nlHsApp (mkLHsWrap (applyQuoteWrapper q) (noLocA lift)) v_expr'
        ; return (PendingTcSplice splice_name res) }
 
@@ -951,8 +951,8 @@ tcTypedSplice (HsTypedSpliceNested sp) expr res_ty
         _ -> panic "tcTypedSplice: invalid level"
   where
     loc = case expr of
-            HsTypedSpliceExpr _ expr -> getLocA expr
-            XTypedSplice (HsImplicitLiftSplice _ _ _ expr) -> getLocA expr
+            HsTypedSpliceExpr _ expr' -> getLocA expr'
+            XTypedSplice (HsImplicitLiftSplice _ _ _ expr'') -> getLocA expr''
 tcTypedSplice _ _ _ = panic "tcTypedSplice: invalid splice"
 
 
@@ -971,15 +971,15 @@ tcTopSplice :: LHsExpr GhcRn -> ExpRhoType -> TcM (HsExpr GhcTc)
 tcTopSplice expr res_ty
   = do { -- Typecheck the expression,
          -- making sure it has type Q (T res_ty)
-         res_ty <- expTypeToType res_ty
+         res_ty' <- expTypeToType res_ty
        ; q_type <- tcMetaKnownOccTy qTyConOcc
        -- Top level splices must still be of type Q (TExp a)
-       ; meta_exp_ty <- tcCodeTy q_type res_ty
+       ; meta_exp_ty <- tcCodeTy q_type res_ty'
        ; q_expr <- tcTopSpliceExpr Typed $
                    tcCheckMonoExpr expr meta_exp_ty
        ; lcl_env <- getLclEnv
        ; let delayed_splice
-              = DelayedSplice lcl_env expr res_ty q_expr
+              = DelayedSplice lcl_env expr res_ty' q_expr
        ; return (HsTypedSplice delayed_splice (HsTypedSpliceExpr noExtField q_expr))
 
        }
@@ -1925,7 +1925,7 @@ wrapTHResult :: TcM a -> TcM (THResult a)
 wrapTHResult tcm = do
   e <- tryM tcm   -- only catch 'fail', treat everything else as catastrophic
   case e of
-    Left e -> return (THException (show e))
+    Left e' -> return (THException (show e'))
     Right a -> return (THComplete a)
 
 handleTHMessage :: THMessage a -> TcM a
@@ -1938,8 +1938,8 @@ handleTHMessage msg = case msg of
   ReifyType n -> wrapTHResult $ runQinTcM $ TH.reifyType n
   ReifyInstances n ts -> wrapTHResult $ runQinTcM $ TH.reifyInstances n ts
   ReifyRoles n -> wrapTHResult $ runQinTcM $ TH.reifyRoles n
-  ReifyAnnotations lookup tyrep ->
-    wrapTHResult $ (map B.pack <$> getAnnotationsByTypeRep lookup tyrep)
+  ReifyAnnotations lookup' tyrep ->
+    wrapTHResult $ (map B.pack <$> getAnnotationsByTypeRep lookup' tyrep)
   ReifyModule m -> wrapTHResult $ runQinTcM $ TH.reifyModule m
   ReifyConStrictness nm -> wrapTHResult $ runQinTcM $ TH.reifyConStrictness nm
   GetPackageRoot -> wrapTHResult $ runQinTcM $ TH.getPackageRoot
@@ -2014,18 +2014,18 @@ reifyInstances' th_nm th_tys
                bindImplicitTKBndrs_Skol skol_info tv_names              $
                tcInferLHsType rn_ty
 
-        ; tvs <- zonkAndScopedSort tvs
+        ; tvs' <- zonkAndScopedSort tvs
 
         -- Avoid error cascade if there are unsolved
-        ; reportUnsolvedEqualities skol_info tvs tclvl wanted
+        ; reportUnsolvedEqualities skol_info tvs' tclvl wanted
 
-        ; ty <- zonkTcTypeToType ty
+        ; ty' <- zonkTcTypeToType ty
                 -- Substitute out the meta type variables
                 -- In particular, the type might have kind
                 -- variables inside it (#7477)
 
-        ; traceTc "reifyInstances'" (ppr ty $$ ppr (typeKind ty))
-        ; case splitTyConApp_maybe ty of   -- This expands any type synonyms
+        ; traceTc "reifyInstances'" (ppr ty' $$ ppr (typeKind ty'))
+        ; case splitTyConApp_maybe ty' of   -- This expands any type synonyms
             Just (tc, tys)                 -- See #7910
                | Just cls <- tyConClass_maybe tc
                -> do { inst_envs <- tcGetInstEnvs
@@ -2037,7 +2037,7 @@ reifyInstances' th_nm th_tys
                      ; let matches = lookupFamInstEnv inst_envs tc tys
                      ; traceTc "reifyInstances'2" (ppr matches)
                      ; return $ Right (tc, map fim_instance matches) }
-            _  -> bale_out $ TcRnTHError $ THReifyError $ CannotReifyInstance ty }
+            _  -> bale_out $ TcRnTHError $ THReifyError $ CannotReifyInstance ty' }
   where
     doc = ReifyInstancesCtx
     bale_out msg = failWithTc msg
@@ -2084,7 +2084,7 @@ lookupName is_type_name s
 
     rdr_name = case TH.nameModule th_name of
                  Nothing  -> mkRdrUnqual occ
-                 Just mod -> mkRdrQual (mkModuleName mod) occ
+                 Just mod' -> mkRdrQual (mkModuleName mod') occ
 
 -- | We only want to produce warnings for TH-splices if the user requests so.
 -- See Note [Warnings for TH splices].
@@ -2185,10 +2185,10 @@ reifyThing :: TcTyThing -> TcM TH.Info
 -- which in turn is mainly for the case when TH can't express
 -- some random GHC extension
 
-reifyThing (AGlobal (AnId id))
-  = do  { ty <- reifyType (idType id)
-        ; let v = reifyName id
-        ; case idDetails id of
+reifyThing (AGlobal (AnId id'))
+  = do  { ty <- reifyType (idType id')
+        ; let v = reifyName id'
+        ; case idDetails id' of
             ClassOpId cls _ -> return (TH.ClassOpI v ty (reifyName cls))
             _               -> return (TH.VarI     v ty Nothing)
     }
@@ -2202,11 +2202,11 @@ reifyThing (AGlobal (AConLike (PatSynCon ps)))
        ; ty <- reifyPatSynType (patSynSigBndr ps)
        ; return (TH.PatSynI name ty) }
 
-reifyThing (ATcId {tct_id = id})
-  = do  { ty1 <- liftZonkM $ zonkTcType (idType id) -- Make use of all the info we have, even
+reifyThing (ATcId {tct_id = id'})
+  = do  { ty1 <- liftZonkM $ zonkTcType (idType id') -- Make use of all the info we have, even
                                         -- though it may be incomplete
         ; ty2 <- reifyType ty1
-        ; return (TH.VarI (reifyName id) ty2 Nothing) }
+        ; return (TH.VarI (reifyName id') ty2 Nothing) }
 
 reifyThing (ATyVar tv tv1)
   = do { ty1 <- liftZonkM $ zonkTcTyVar tv1
@@ -2368,8 +2368,8 @@ reifyDataCon isGadtDataCon tys dc
                 -- See Note [Infix GADT constructors] in GHC.Tc.TyCl.
               | dataConIsInfix dc && not isGadtDataCon ->
                   assert (r_arg_tys `lengthIs` 2) $ do
-                  { let (r_a1, r_a2) = case r_arg_tys of { [r_a1, r_a2] -> (r_a1, r_a2); _ -> panic "g_res_ty: unexpected value" }
-                        (s1, s2) = case dcdBangs of { [s1,   s2] -> (s1, s2); _ -> panic "g_res_ty: unexpected value" }
+                  { let (r_a1, r_a2) = case r_arg_tys of { [r_a1', r_a2'] -> (r_a1', r_a2'); _ -> panic "g_res_ty: unexpected value" }
+                        (s1, s2) = case dcdBangs of { [s1',   s2'] -> (s1', s2'); _ -> panic "g_res_ty: unexpected value" }
                   ; return $ TH.InfixC (s1,r_a1) name (s2,r_a2) }
               | isGadtDataCon -> do
                   { res_ty <- reifyType g_res_ty
@@ -2902,16 +2902,16 @@ reifyName thing
         -- have free variables, we may need to generate NameL's for them.
   where
     name    = getName thing
-    mod     = assert (isExternalName name) $ nameModule name
-    pkg_str = unitString (moduleUnit mod)
-    mod_str = moduleNameString (moduleName mod)
+    mod'     = assert (isExternalName name) $ nameModule name
+    pkg_str = unitString (moduleUnit mod')
+    mod_str = moduleNameString (moduleName mod')
     occ_str = occNameString occ
     occ     = nameOccName name
     mk_varg | OccName.isDataOcc occ = TH.mkNameG_d
             | OccName.isVarOcc  occ = TH.mkNameG_v
             | OccName.isTcOcc   occ = TH.mkNameG_tc
             | Just con_fs <- OccName.fieldOcc_maybe occ
-            = \ pkg mod occ -> TH.mkNameG_fld pkg mod (unpackFS con_fs) occ
+            = \ pkg mod'' occ' -> TH.mkNameG_fld pkg mod'' (unpackFS con_fs) occ'
             | otherwise             = pprPanic "reifyName" (ppr name)
 
 reifyFieldLabel :: FieldLabel -> TH.Name
@@ -2951,13 +2951,13 @@ reifyTypeOfThing :: TH.Name -> TcM TH.Type
 reifyTypeOfThing th_name = do
   thing <- getThing th_name
   case thing of
-    AGlobal (AnId id) -> reifyType (idType id)
+    AGlobal (AnId id') -> reifyType (idType id')
     AGlobal (ATyCon tc) -> reifyKind (tyConKind tc)
     AGlobal (AConLike (RealDataCon dc)) ->
       reifyType (idType (dataConWrapId dc))
     AGlobal (AConLike (PatSynCon ps)) ->
       reifyPatSynType (patSynSigBndr ps)
-    ATcId{tct_id = id} -> liftZonkM (zonkTcType (idType id)) >>= reifyType
+    ATcId{tct_id = id''} -> liftZonkM (zonkTcType (idType id'')) >>= reifyType
     ATyVar _ tctv -> liftZonkM (zonkTcTyVar tctv) >>= reifyType
     -- Impossible cases, supposedly:
     AGlobal (ACoAxiom _) -> panic "reifyTypeOfThing: ACoAxiom"

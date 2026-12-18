@@ -192,11 +192,11 @@ tick_it :: Bool -> ModLocation -> Name -> CoreExpr -> CoreExpr
 -- worker. This is useful, especially for heap profiling.
 tick_it generate_debug_info mod_loc name
   | not generate_debug_info               = id
-  | RealSrcSpan span _ <- nameSrcSpan name = tick span
+  | RealSrcSpan span' _ <- nameSrcSpan name = tick span'
   | Just file <- ml_hs_file mod_loc       = tick (span1 file)
   | otherwise                             = tick (span1 "???")
   where
-    tick span  = Tick $ SourceNote span $
+    tick span''  = Tick $ SourceNote span'' $
                  LexicalFastString $ mkFastString $
                  renderWithContext defaultSDocContext $ ppr name
     span1 file = realSrcLocSpan $ mkRealSrcLoc (mkFastString file) 1 1

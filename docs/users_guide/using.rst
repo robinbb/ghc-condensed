@@ -165,13 +165,13 @@ Command-line options in source files
 
 Sometimes it is useful to make the connection between a source file and
 the command-line options it requires quite tight. For instance, if a
-Haskell source file deliberately uses name shadowing, it should be
-compiled with the ``-Wno-name-shadowing`` option. Rather than
+Haskell source file deliberately defines orphan instances, it should be
+compiled with the ``-Wno-orphans`` option. Rather than
 maintaining the list of per-file options in a ``Makefile``, it is
 possible to do this directly in the source file using the
 ``OPTIONS_GHC`` :ref:`pragma <options-pragma>` ::
 
-    {-# OPTIONS_GHC -Wno-name-shadowing #-}
+    {-# OPTIONS_GHC -Wno-orphans #-}
     module X where
     ...
 

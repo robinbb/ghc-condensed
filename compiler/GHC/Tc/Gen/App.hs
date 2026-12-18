@@ -373,13 +373,13 @@ tcApp rn_expr rn_fun rn_args exp_res_ty
 
          -- Step 5: zonk to expose the polymorphism hidden under
          --         QuickLook instantiation variables in `app_res_rho`
-       ; app_res_rho <- liftZonkM $ zonkTcType app_res_rho
+       ; app_res_rho' <- liftZonkM $ zonkTcType app_res_rho
 
          -- Step 6: subsumption check against the expected type
        ; res_wrap <- checkResultTy rn_expr tc_head inst_args
-                                   app_res_rho exp_res_ty
+                                   app_res_rho' exp_res_ty
          -- Step 7: wrap up
-       ; finishApp tc_fun tc_args app_res_rho res_wrap }
+       ; finishApp tc_fun tc_args app_res_rho' res_wrap }
 
 quickLookResultType :: TcRhoType -> ExpRhoType -> TcM ()
 -- This function implements the shaded bit of rule APP-Downarrow in
@@ -436,9 +436,9 @@ tcValArgs :: (HsExpr GhcRn, SrcSpan) -- Head of the application chain (used only
 tcValArgs rn_head args = go 0 args
   where
     go _ [] = return []
-    go pos (arg : args)
+    go pos (arg : args'')
       = do { arg'  <- tcValArg pos' rn_head arg
-           ; args' <- go pos' args
+           ; args' <- go pos' args''
            ; return (arg' : args') }
       where
         -- Increment position if the argument is user-written type or value argument
@@ -531,10 +531,10 @@ tcValArg pos rn_fun_head (EValArgQL {
                     qlUnify app_res_rho exp_arg_rho         -- the qlUnify
 
                   ; tc_args <- tcValArgs (rn_arg_head, arg_head_loc) inst_args
-                  ; app_res_rho <- liftZonkM $ zonkTcType app_res_rho
+                  ; app_res_rho' <- liftZonkM $ zonkTcType app_res_rho
                   ; res_wrap <- checkResultTy rn_expr tc_arg_head inst_args
-                                              app_res_rho (mkCheckExpType exp_arg_rho)
-                  ; finishApp tc_fun tc_args app_res_rho res_wrap }
+                                              app_res_rho' (mkCheckExpType exp_arg_rho)
+                  ; finishApp tc_fun tc_args app_res_rho' res_wrap }
 
        ; traceTc "tcEValArgQL }" $
            vcat [ text "app_res_rho:" <+> ppr app_res_rho ]
@@ -585,8 +585,8 @@ tcInstFun inst_final rn_head@(_, fun_lspan) tc_fun fun_sigma rn_args
     -- See Note [Error contexts in generated code]
     mk_origin :: (HsExpr GhcRn, SrcSpan)  -- The head of the application chain and its location
               -> TcM CtOrigin
-    mk_origin (rn_fun, fun_lspan)
-     | not (isGeneratedSrcSpan fun_lspan)
+    mk_origin (rn_fun, fun_lspan')
+     | not (isGeneratedSrcSpan fun_lspan')
      = return $ exprCtOrigin rn_fun
 
      | otherwise -- If the location is generated, the best we can do is to
@@ -803,10 +803,10 @@ tcInstFun inst_final rn_head@(_, fun_lspan) tc_fun fun_sigma rn_args
            ; return (mkScaled mult_ty arg_nu) }
 
     mk_herald :: CtOrigin -> HsExpr GhcTc -> HsExpr GhcRn -> ExpectedFunTyCtxt
-    mk_herald fun_orig tc_fun arg
+    mk_herald fun_orig tc_fun' arg
       = case fun_orig of
-           DoStmtOrigin -> ExpectedFunTySyntaxOp DoStmtOrigin tc_fun
-           _ -> ExpectedFunTyArg (HsExprTcThing tc_fun) arg
+           DoStmtOrigin -> ExpectedFunTySyntaxOp DoStmtOrigin tc_fun'
+           _ -> ExpectedFunTyArg (HsExprTcThing tc_fun') arg
 
 
 -- Is the argument supposed to instantiate a forall?
@@ -1018,8 +1018,8 @@ tcVTA conc_tvs fun_ty hs_ty
   = do { tc_inst_forall_arg conc_tvs (tvb, inner_ty) hs_ty }
 
   | otherwise
-  = do { (_, fun_ty) <- liftZonkM $ zonkTidyTcType emptyTidyEnv fun_ty
-       ; failWith $ TcRnInvalidTypeApplication fun_ty hs_ty }
+  = do { (_, fun_ty') <- liftZonkM $ zonkTidyTcType emptyTidyEnv fun_ty
+       ; failWith $ TcRnInvalidTypeApplication fun_ty' hs_ty }
 
 -- See Note [Visible type application and abstraction]
 tcVDQ :: ConcreteTyVars              -- See Note [Representation-polymorphism checking built-ins]
@@ -1064,7 +1064,7 @@ expr_to_type earg =
             let HsModifiedFunArr _ mods arr = mult
             mods' <- mapM go_modifier mods
             pure $ HsModifiedFunArr noExtField mods' arr
-          go_modifier (L l (HsModifier x ty)) = L l <$> HsModifier x <$> go ty
+          go_modifier (L l' (HsModifier x ty)) = L l' <$> HsModifier x <$> go ty
     go (L l (HsForAll _ tele expr)) =
       do { ty <- go expr
          ; return (L l (HsForAllTy noExtField tele ty))}
@@ -1114,8 +1114,8 @@ expr_to_type earg =
         unwrap_sig (L _ (HsSig _ HsOuterImplicit{hso_ximplicit=bndrs} body))
           | null bndrs = return body
           | otherwise  = illegal_implicit_tvs bndrs
-        unwrap_sig (L l (HsSig _ HsOuterExplicit{hso_bndrs=bndrs} body)) =
-          return $ L l (HsForAllTy noExtField (HsForAllInvis noAnn bndrs) body)
+        unwrap_sig (L l'' (HsSig _ HsOuterExplicit{hso_bndrs=bndrs} body)) =
+          return $ L l'' (HsForAllTy noExtField (HsForAllInvis noAnn bndrs) body)
     go (L l (HsPar _ e)) =
       do { t <- go e
          ; return (L l (HsParTy noAnn t)) }
@@ -1967,7 +1967,7 @@ qlMonoTcType ty
        ; traceZonk "monomorphiseQLInstVars }" empty }
   where
     go_ty :: TcType -> ZonkM ()
-    go_ty ty = unTcMUnit (foldQLInstVars go_tv ty)
+    go_ty ty' = unTcMUnit (foldQLInstVars go_tv ty')
 
     go_tv :: TcTyVar -> TcMUnit
     -- Precondition: tv is a QL instantiation variable
@@ -1980,7 +1980,7 @@ qlMonoTcType ty
         TCMU $ do { traceZonk "qlMonoTcType" (ppr tv)
                   ; flex <- readTcRef ref
                   ; case flex of {
-                      Indirect ty -> go_ty ty ;
+                      Indirect ty'' -> go_ty ty'' ;
                       Flexi       ->
                do { let kind = tyVarKind tv
                   ; go_ty kind  -- See (MIV1) in Note [Monomorphise instantiation variables]
@@ -2022,7 +2022,7 @@ anyFreeKappa ty = unTcMBool (foldQLInstVars go_tv ty)
   where
     go_tv tv = TCMB $ do { info <- readMetaTyVar tv
                          ; case info of
-                             Indirect ty -> anyFreeKappa ty
+                             Indirect ty' -> anyFreeKappa ty'
                              Flexi       -> return True }
 
 newtype TcMBool = TCMB { unTcMBool :: TcM Bool }
@@ -2104,11 +2104,11 @@ qlUnify ty1 ty2
     go' _ (FunTy { ft_mult = OneTy }) = return ()
 
     -- Type variables; see (UQL6) in Note [QuickLook unification]
-    go' (TyVarTy tv) ty2 | isMetaTyVar tv = go_meta tv ty2
-    go' ty1 (TyVarTy tv) | isMetaTyVar tv = go_meta tv ty1
+    go' (TyVarTy tv) ty2'' | isMetaTyVar tv = go_meta tv ty2''
+    go' ty1' (TyVarTy tv) | isMetaTyVar tv = go_meta tv ty1'
 
-    go' (CastTy ty1 _) ty2 = go ty1 ty2
-    go' ty1 (CastTy ty2 _) = go ty1 ty2
+    go' (CastTy ty1'' _) ty3 = go ty1'' ty3
+    go' ty4 (CastTy ty5 _) = go ty4 ty5
 
     go' (TyConApp tc1 []) (TyConApp tc2 [])
       | tc1 == tc2 -- See GHC.Tc.Utils.Unify
@@ -2116,8 +2116,8 @@ qlUnify ty1 ty2
 
     -- Now, and only now, expand synonyms
     go' rho1 rho2
-      | Just rho1 <- coreView rho1 = go rho1 rho2
-      | Just rho2 <- coreView rho2 = go rho1 rho2
+      | Just rho1' <- coreView rho1 = go rho1' rho2
+      | Just rho2' <- coreView rho2 = go rho1 rho2'
 
     go' (TyConApp tc1 tys1) (TyConApp tc2 tys2)
       | tc1 == tc2
@@ -2127,66 +2127,66 @@ qlUnify ty1 ty2
 
     -- Don't allow unifying (a => b) with the AppTy 'arr[tau] a b'.
     -- To ensure this, use 'tcSplitAppTyNoView_maybe' which does not split (=>).
-    go' (AppTy t1a t1b) ty2
-      | Just (t2a, t2b) <- tcSplitAppTyNoView_maybe ty2
+    go' (AppTy t1a t1b) ty6
+      | Just (t2a, t2b) <- tcSplitAppTyNoView_maybe ty6
       = do { go t1a t2a; go t1b t2b }
-    go' ty1 (AppTy t2a t2b)
-      | Just (t1a, t1b) <- tcSplitAppTyNoView_maybe ty1
+    go' ty7 (AppTy t2a t2b)
+      | Just (t1a, t1b) <- tcSplitAppTyNoView_maybe ty7
       = do { go t1a t2a; go t1b t2b }
 
     -- Type families have a monomorphic result, so if we see (say)
     --     Maybe kappa ~ F ty
     -- we know that kappa must be a monotype
-    go' (TyConApp tc1 _) ty2 | isTypeFamilyTyCon tc1 = monomorphise ty2
-    go' ty1 (TyConApp tc2 _) | isTypeFamilyTyCon tc2 = monomorphise ty1
+    go' (TyConApp tc1 _) ty8 | isTypeFamilyTyCon tc1 = monomorphise ty8
+    go' ty9 (TyConApp tc2 _) | isTypeFamilyTyCon tc2 = monomorphise ty9
 
     go' _ _ = return ()
        -- Don't look under foralls; see (UQL4) of Note [QuickLook unification]
 
     ----------------
-    go_meta tv1 ty2
+    go_meta tv1 ty10
       = assertPpr (isMetaTyVar tv1) (ppr tv1) $
         do { info <- readMetaTyVar tv1
            ; case info of  -- See (UQL9)
-               Indirect ty1 -> go ty1 ty2
-               Flexi        -> do { ty2 <- liftZonkM $ zonkTcType ty2
-                                  ; go_flexi tv1 ty2 } }
+               Indirect ty11 -> go ty11 ty10
+               Flexi        -> do { ty12 <- liftZonkM $ zonkTcType ty10
+                                  ; go_flexi tv1 ty12 } }
 
     ----------------
     -- Both tv1 and ty2 are zonked; tv1 is a unfilled meta-tyvar
     -- Zonking ty2 makes the occurs-check easier
-    go_flexi tv1 ty2
-      | TyVarTy tv2 <- ty2
+    go_flexi tv1 ty13
+      | TyVarTy tv2 <- ty13
       , lhsPriority tv2 > lhsPriority tv1
       = go_flexi1 tv2 (TyVarTy tv1)
       | otherwise
-      = go_flexi1 tv1 ty2
+      = go_flexi1 tv1 ty13
 
     -- Both tv1 and ty2 are zonked; tv1 is a unfilled meta-tyvar
-    go_flexi1 tv1 ty2
-      | isQLInstTyVar tv1 = go_kappa tv1 ty2
-      | otherwise         = monomorphise ty2
+    go_flexi1 tv1 ty14
+      | isQLInstTyVar tv1 = go_kappa tv1 ty14
+      | otherwise         = monomorphise ty14
 
-    go_kappa kappa ty2
+    go_kappa kappa ty15
       | isConcreteTyVar kappa  -- See (UQL7) in Note [QuickLook unification]
       = return ()
-      | anyFreeVarsOfType (== kappa) ty2
+      | anyFreeVarsOfType (== kappa) ty15
       = return ()  -- Occurs check.  See (UQL10) in Note [QuickLook unification]
-      | not (isFamFreeTy ty2), isTauTy ty2, not (is_fam_app ty2)
+      | not (isFamFreeTy ty15), isTauTy ty15, not (is_fam_app ty15)
       = return ()  -- A monotype with a type family application inside it is
                    -- left to the solver.  See (UQL11) in Note [QuickLook unification]
       | otherwise
-      = do { co <- unifyKind (Just (TypeThing ty2)) ty2_kind kappa_kind
+      = do { co <- unifyKind (Just (TypeThing ty15)) ty2_kind kappa_kind
                    -- unifyKind: see (UQL2) in Note [QuickLook unification]
                    --            and (MIV2) in Note [Monomorphise instantiation variables]
-           ; let ty2' = mkCastTy ty2 co
+           ; let ty2' = mkCastTy ty15 co
            ; traceTc "qlUnify:update" $
-             ppr kappa <+> text ":=" <+> ppr ty2
+             ppr kappa <+> text ":=" <+> ppr ty15
            ; liftZonkM $ writeMetaTyVar kappa ty2'
            ; return () }
       where
         kappa_kind = tyVarKind kappa
-        ty2_kind   = typeKind ty2
+        ty2_kind   = typeKind ty15
         is_fam_app ty = case tcSplitTyConApp_maybe ty of
                           Just (tc, _) -> isTypeFamilyTyCon tc
                           Nothing      -> False
@@ -2399,23 +2399,23 @@ tcTagToEnum tc_fun tc_args res_ty
       -- filter, not dropWhile: Quick Look typechecks a parenthesised
       -- argument (tagToEnum# x) as an application in its own right,
       -- so an EPar wrapper may follow the value argument
-  = do { res_ty <- liftZonkM $ zonkTcType res_ty
+  = do { res_ty' <- liftZonkM $ zonkTcType res_ty
 
        -- Check that the type is algebraic
-       ; case tcSplitTyConApp_maybe res_ty of {
-           Nothing -> do { addErrTc (TcRnTagToEnumUnspecifiedResTy res_ty)
+       ; case tcSplitTyConApp_maybe res_ty' of {
+           Nothing -> do { addErrTc (TcRnTagToEnumUnspecifiedResTy res_ty')
                          ; vanilla_result } ;
-           Just (tc, tc_args) ->
+           Just (tc, tc_args') ->
 
     do { -- Look through any type family
        ; fam_envs <- tcGetFamInstEnvs
-       ; case tcLookupDataFamInst_maybe fam_envs tc tc_args of {
-           Nothing -> do { check_enumeration res_ty tc
+       ; case tcLookupDataFamInst_maybe fam_envs tc tc_args' of {
+           Nothing -> do { check_enumeration res_ty' tc
                          ; vanilla_result } ;
            Just (rep_tc, rep_args, coi) ->
 
     do { -- coi :: tc tc_args ~R rep_tc rep_args
-         check_enumeration res_ty rep_tc
+         check_enumeration res_ty' rep_tc
        ; let rep_ty  = mkTyConApp rep_tc rep_args
              tc_fun' = mkHsWrap (WpTyApp rep_ty) tc_fun
              df_wrap = mkWpCastR (mkSymCo coi)

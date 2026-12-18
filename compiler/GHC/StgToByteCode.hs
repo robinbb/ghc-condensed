@@ -121,7 +121,7 @@ byteCodeGen hsc_env this_mod binds tycs mb_modBreaks spt_entries hpc_info
         let (strings, lifted_binds) = partitionEithers $ do  -- list monad
                 bnd <- binds
                 case bnd of
-                  StgTopLifted bnd      -> [Right bnd]
+                  StgTopLifted bnd'      -> [Right bnd']
                   StgTopStringLit b str -> [Left (getName b, str)]
             flattenBind (StgNonRec b e) = [(b,e)]
             flattenBind (StgRec bs)     = bs
@@ -306,7 +306,7 @@ argBits platform (rep : args)
 -- Compile code for the right-hand side of a top-level binding
 
 schemeTopBind :: (Id, CgStgRhs) -> BcM ProtoBCO
-schemeTopBind (id, rhs@(StgRhsCon _ dc _ _ args _))
+schemeTopBind (id', rhs@(StgRhsCon _ dc _ _ args _))
   = do
     profile <- getProfile
     let
@@ -322,7 +322,7 @@ schemeTopBind (id, rhs@(StgRhsCon _ dc _ _ args _))
           litsWithPaddingToLits nv_args_w_offsets
 
     return ProtoStaticCon
-      { protoStaticConName = getName id
+      { protoStaticConName = getName id'
       , protoStaticCon     = dc
       , protoStaticConData = [ case a of StgLitArg l -> Left l
                                          StgVarArg i -> Right i
@@ -330,8 +330,8 @@ schemeTopBind (id, rhs@(StgRhsCon _ dc _ _ args _))
       , protoStaticConNonPtrsSize = tot_wds - ptr_wds
       , protoStaticConExpr = rhs
       }
-schemeTopBind (id, rhs)
-  | Just data_con <- isDataConWorkId_maybe id,
+schemeTopBind (id', rhs)
+  | Just data_con <- isDataConWorkId_maybe id',
     isNullaryRepDataCon data_con = do
     platform <- profilePlatform <$> getProfile
     add_bco_name <- shouldAddBcoName
@@ -344,11 +344,11 @@ schemeTopBind (id, rhs)
         -- for the worker itself, we must allocate it directly.
     -- liftIO (putStrLn $ "top level BCO")
     pure (mkProtoBCO platform add_bco_name
-                       (getName id) (toOL [PACK data_con 0, RETURN P])
+                       (getName id') (toOL [PACK data_con 0, RETURN P])
                        (Right rhs) 0 0 [{-no bitmap-}] False{-not alts-})
 
   | otherwise
-  = schemeR [{- No free variables -}] (getName id, rhs)
+  = schemeR [{- No free variables -}] (getName id', rhs)
 
 -- -----------------------------------------------------------------------------
 -- schemeR
@@ -449,11 +449,11 @@ schemeER_wrk d p rhs = schemeE d 0 p rhs
 getVarOffSets :: Platform -> StackDepth -> BCEnv -> [Id] -> [Maybe (Id, WordOff)]
 getVarOffSets platform depth env = map getOffSet
   where
-    getOffSet id = case lookupBCEnv_maybe id env of
+    getOffSet id' = case lookupBCEnv_maybe id' env of
       Nothing     -> Nothing
       Just offset ->
           let !var_depth_ws = bytesToWords platform (depth - offset)
-          in Just (id, var_depth_ws)
+          in Just (id', var_depth_ws)
 
 fvsToEnv :: BCEnv -> CgStgRhs -> [Id]
 -- Takes the free variables of a right-hand side, and
@@ -574,9 +574,9 @@ schemeE d s p (StgLet _ext binds body) = do
          sizes = map (\rhs_fvs -> sum (map size_w rhs_fvs)) fvss
 
          -- the arity of each rhs
-         stgRhsArity (StgRhsClosure _ _ _ args _ _) = strictGenericLength args
-         stgRhsArity StgRhsCon{}                    = 0
-         arities = map stgRhsArity rhss
+         stgRhsArity' (StgRhsClosure _ _ _ args _ _) = strictGenericLength args
+         stgRhsArity' StgRhsCon{}                    = 0
+         arities = map stgRhsArity' rhss
 
          -- This p', d' defn is safe because all the items being pushed
          -- are ptrs, so all have size 1 word.  d' and p' reflect the stack
@@ -613,12 +613,12 @@ schemeE d s p (StgLet _ext binds body) = do
                  mkAlloc sz arity = ALLOC_PAP arity (fromIntegral sz)
 
          is_tick = case binds of
-                     StgNonRec id _ -> occNameFS (getOccName id) == tickFS
+                     StgNonRec id' _ -> occNameFS (getOccName id') == tickFS
                      _other -> False
 
-         compile_bind d' fvs x (rhs::CgStgRhs) size arity off = do
+         compile_bind d'' fvs x (rhs::CgStgRhs) size arity off = do
                 bco <- schemeR fvs (getName x,rhs)
-                build_thunk d' fvs size bco off arity
+                build_thunk d'' fvs size bco off arity
 
          compile_binds =
             [ compile_bind d' fvs x rhs size arity n
@@ -633,10 +633,10 @@ schemeE _d _s _p (StgTick (Breakpoint _ bp_id _) _rhs)
    = pprPanic "schemeE: Breakpoint without let binding:"
         (ppr bp_id <+> text "forgot to run bcPrep?")
 
-schemeE d s p (StgTick (HpcTick mod ix) rhs) = do
+schemeE d s p (StgTick (HpcTick mod' ix) rhs) = do
    platform <- profilePlatform <$> getProfile
    rhs_code <- schemeE d s p rhs
-   pure (unitOL (HPC_TICK (mkHpcTickBoxesLabell platform mod) (fromIntegral ix)) `appOL` rhs_code)
+   pure (unitOL (HPC_TICK (mkHpcTickBoxesLabell platform mod') (fromIntegral ix)) `appOL` rhs_code)
 
 -- ignore other kinds of tick
 schemeE d s p (StgTick _ rhs) = schemeE d s p rhs
@@ -747,11 +747,11 @@ mkConAppCode orig_d _ p con args = app_code
             (_, _, args_offsets) =
                 mkVirtHeapOffsetsWithPadding profile StdHeader non_voids
 
-            do_pushery !d (arg : args) = do
+            do_pushery !d (arg : args') = do
                 (push, arg_bytes) <- case arg of
                     (Padding l _) -> return $! pushPadding (ByteOff l)
                     (FieldOff a _) -> pushConstrAtom d p (fromNonVoid a)
-                more_push_code <- do_pushery (d + arg_bytes) args
+                more_push_code <- do_pushery (d + arg_bytes) args'
                 return (push `appOL` more_push_code)
             do_pushery !d [] = do
                 let !n_arg_words = bytesToWords platform (d - orig_d)
@@ -793,9 +793,9 @@ doTailCall init_d s p fn args = do
               assert (sz == wordSize platform) return ()
               let slide = mkSlideB platform (d - init_d + wordSize platform) (init_d - s)
               return (push_fn `appOL` (slide `appOL` unitOL ENTER))
-  do_pushes !d args reps = do
+  do_pushes !d args' reps = do
       let (push_apply, n, rest_of_reps) = findPushSeq reps
-          (these_args, rest_of_args) = splitAt n args
+          (these_args, rest_of_args) = splitAt n args'
       (next_d, push_code) <- push_seq d these_args
       platform <- profilePlatform <$> getProfile
       instrs <- do_pushes (next_d + wordSize platform) rest_of_args rest_of_reps
@@ -803,9 +803,9 @@ doTailCall init_d s p fn args = do
       return (push_code `appOL` (push_apply `consOL` instrs))
 
   push_seq d [] = return (d, nilOL)
-  push_seq d (arg:args) = do
+  push_seq d (arg:args'') = do
     (push_code, sz) <- pushAtom d p arg
-    (final_d, more_push_code) <- push_seq (d + sz) args
+    (final_d, more_push_code) <- push_seq (d + sz) args''
     return (final_d, push_code `appOL` more_push_code)
 
 doPrimOp  :: Platform
@@ -1092,9 +1092,9 @@ mkPrimOpCode orig_d _ p op_inst args = app_code
         let _platform = profilePlatform profile
 
             do_pushery :: StackDepth -> [StgArg] -> BcM BCInstrList
-            do_pushery !d (arg : args) = do
+            do_pushery !d (arg : args') = do
                 (push,arg_bytes) <- pushAtom d p arg
-                more_push_code <- do_pushery (d + arg_bytes) args
+                more_push_code <- do_pushery (d + arg_bytes) args'
                 return (push `appOL` more_push_code)
             do_pushery !_d [] = do
                 return (unitOL op_inst)
@@ -1208,11 +1208,11 @@ doCase d s p scrut bndr alts
         (bndr_size, call_info, args_offsets)
            | ubx_tuple_frame =
                let bndr_reps = typePrimRep (idType bndr)
-                   (call_info, args_offsets) =
+                   (call_info', args_offsets') =
                        layoutNativeCall profile NativeTupleReturn 0 id bndr_reps
-               in ( nativeCallSize call_info
-                  , call_info
-                  , args_offsets
+               in ( nativeCallSize call_info'
+                  , call_info'
+                  , args_offsets'
                   )
            | otherwise = ( idSizeW platform bndr
                          , voidTupleReturnInfo
@@ -1243,28 +1243,28 @@ doCase d s p scrut bndr alts
                 rhs_code <- schemeE d_bndr s p_alts rhs
                 return (my_discr alt, rhs_code)
            | isUnboxedTupleType bndr_ty || isUnboxedSumType bndr_ty =
-             let bndr_ty = idPrimRepU . fromNonVoid
+             let bndr_ty' = idPrimRepU . fromNonVoid
                  tuple_start = d_bndr
-                 (call_info, args_offsets) =
+                 (call_info'', args_offsets'') =
                    layoutNativeCall profile
                                     NativeTupleReturn
                                     0
-                                    bndr_ty
+                                    bndr_ty'
                                     (assertNonVoidIds bndrs)
 
                  stack_bot = d_bndr
 
                  p' = UniqMap.addListToUniqMap p_alts
                         [ (arg, tuple_start -
-                                wordsToBytes platform (nativeCallSize call_info) +
+                                wordsToBytes platform (nativeCallSize call_info'') +
                                 offset)
-                        | (NonVoid arg, offset) <- args_offsets]
+                        | (NonVoid arg, offset) <- args_offsets'']
              in do
                rhs_code <- schemeE stack_bot s p' rhs
                return (NoDiscr, rhs_code)
            -- algebraic alt with some binders
            | otherwise =
-             let (tot_wds, _ptrs_wds, args_offsets) =
+             let (tot_wds, _ptrs_wds, args_offsets1) =
                      mkVirtHeapOffsets profile NoHeader
                          (addIdReps (assertNonVoidIds real_bndrs))
                  size = WordOff tot_wds
@@ -1274,7 +1274,7 @@ doCase d s p scrut bndr alts
                  -- convert offsets from Sp into offsets into the virtual stack
                  p' = UniqMap.addListToUniqMap p_alts
                         [ (arg, stack_bot - ByteOff offset)
-                        | (NonVoid arg, offset) <- args_offsets ]
+                        | (NonVoid arg, offset) <- args_offsets1 ]
 
              in do
              massert isAlgCase
@@ -1954,9 +1954,9 @@ generatePrimCall d s p target _result_ty args
           -}
          szb = wordsToBytes platform (nativeCallSize args_info + 3)
          go _   pushes [] = return (reverse pushes)
-         go !dd pushes ((a, off):cs) = do (push, szb) <- pushAtom dd p a
-                                          massert (off == dd + szb)
-                                          go (dd + szb) (push:pushes) cs
+         go !dd pushes ((a, off):cs) = do (push, szb') <- pushAtom dd p a
+                                          massert (off == dd + szb')
+                                          go (dd + szb') (push:pushes) cs
      push_args <- go d [] shifted_args_offsets
      let args_bco = primCallBCO platform args_info prim_args_offsets
      return $ mconcat push_args `appOL`
@@ -2094,8 +2094,8 @@ generateCCall d0 s p (CCallSpec target _ safety) result_ty args
                  DynamicTarget{} -> Nothing
                  StaticTarget _ _ ForeignValue ->
                    panic "generateCCall: unexpected FFI value import"
-                 StaticTarget _ target ForeignFunction ->
-                   Just (LitLabel (mkFastStringShortText target) IsFunction)
+                 StaticTarget _ target' ForeignFunction ->
+                   Just (LitLabel (mkFastStringShortText target') IsFunction)
 
      let
          is_static = isJust maybe_static_target
@@ -2476,13 +2476,13 @@ pushConstrAtom d p expr = pushAtom d p expr
 pushPadding :: ByteOff -> (BCInstrList, ByteOff)
 pushPadding (ByteOff n) = go n (nilOL, 0)
   where
-    go n acc@(!instrs, !off) = case n of
+    go n' acc@(!instrs, !off) = case n' of
         0 -> acc
         1 -> (instrs `mappend` unitOL PUSH_PAD8, off + 1)
         2 -> (instrs `mappend` unitOL PUSH_PAD16, off + 2)
         3 -> go 1 (go 2 acc)
         4 -> (instrs `mappend` unitOL PUSH_PAD32, off + 4)
-        _ -> go (n - 4) (go 4 acc)
+        _ -> go (n' - 4) (go 4 acc)
 
 -- -----------------------------------------------------------------------------
 -- Given a bunch of alts code and their discrs, do the donkey work
@@ -2813,8 +2813,8 @@ tickFS :: FastString
 tickFS = fsLit "ticked"
 
 mkHpcTickBoxesLabell :: Platform -> Module -> FastString
-mkHpcTickBoxesLabell platform mod =
-  fsLit (Coverage.mkHpcTickBoxesLabell platform mod)
+mkHpcTickBoxesLabell platform mod' =
+  fsLit (Coverage.mkHpcTickBoxesLabell platform mod')
 
 -- Dehydrating CgBreakInfo
 

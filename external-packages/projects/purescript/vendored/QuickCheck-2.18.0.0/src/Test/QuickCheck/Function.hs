@@ -250,7 +250,7 @@ functionMap = functionMapWith function
 
 -- | @since 2.13.3
 functionMapWith :: ((b->c) -> (b:->c)) -> (a->b) -> (b->a) -> (a->c) -> (a:->c)
-functionMapWith function g h f = Map g h (function (\b -> f (h b)))
+functionMapWith function' g h f = Map g h (function' (\b -> f (h b)))
 
 instance Function () where
   function f = Unit (f ())
@@ -514,20 +514,20 @@ instance Function FormatAdjustment where
   function = functionMap (\x -> case x of LeftAdjust -> True; _ -> False) (\b -> if b then LeftAdjust else ZeroPad)
 
 instance Function FormatParse where
-  function = functionMap to from
-    where to fp = (fpModifiers fp, fpChar fp, fpRest fp)
-          from (a, b, c) = FormatParse a b c
+  function = functionMap to' from'
+    where to' fp = (fpModifiers fp, fpChar fp, fpRest fp)
+          from' (a, b, c) = FormatParse a b c
 
 instance Function FieldFormat where
-  function = functionMap to from
-    where to ff = ( fmtWidth ff
+  function = functionMap to' from'
+    where to' ff = ( fmtWidth ff
                   , fmtPrecision ff
                   , fmtAdjust ff
                   , fmtSign ff
                   , fmtAlternate ff
                   , fmtModifiers ff
                   , fmtChar ff)
-          from (a, b, c, d, e, f, g) = FieldFormat a b c d e f g
+          from' (a, b, c, d, e, f, g) = FieldFormat a b c d e f g
 
 instance Function GeneralCategory where
   function = functionBoundedEnum
@@ -539,27 +539,27 @@ instance Function IOMode where
   function = functionElements [ReadMode, WriteMode, AppendMode, ReadWriteMode]
 
 instance Function BufferMode where
-  function = functionMap to from
-    where to NoBuffering = Left True
-          to LineBuffering = Left False
-          to (BlockBuffering m) = Right m
+  function = functionMap to' from'
+    where to' NoBuffering = Left True
+          to' LineBuffering = Left False
+          to' (BlockBuffering m) = Right m
 
-          from (Left True) = NoBuffering
-          from (Left False) = LineBuffering
-          from (Right m)    = BlockBuffering m
+          from' (Left True) = NoBuffering
+          from' (Left False) = LineBuffering
+          from' (Right m)    = BlockBuffering m
 
 instance Function ExitCode where
-  function = functionMap to from
-    where to ExitSuccess = Nothing
-          to (ExitFailure c) = Just c
+  function = functionMap to' from'
+    where to' ExitSuccess = Nothing
+          to' (ExitFailure c) = Just c
 
-          from Nothing = ExitSuccess
-          from (Just c) = ExitFailure c
+          from' Nothing = ExitSuccess
+          from' (Just c) = ExitFailure c
 
 instance Function Version where
-  function = functionMap to from
-    where to (Version a b) = (a, b)
-          from (a, b) = Version a b
+  function = functionMap to' from'
+    where to' (Version a b) = (a, b)
+          from' (a, b) = Version a b
 
 #if !defined(__MHS__)
 instance Function ByteArray where
@@ -648,7 +648,7 @@ shrinkFun shr (Pair p) =
   [ pair p' | p' <- shrinkFun (\q -> shrinkFun shr q) p ]
  where
   pair Nil = Nil
-  pair p   = Pair p
+  pair p''   = Pair p''
 
 shrinkFun shr (p :+: q) =
   [ p .+. Nil | not (isNil q) ] ++
@@ -661,20 +661,20 @@ shrinkFun shr (p :+: q) =
   isNil _   = False
 
   Nil .+. Nil = Nil
-  p   .+. q   = p :+: q
+  p''   .+. q''   = p'' :+: q''
 
 shrinkFun shr (Unit c) =
   [ Nil ] ++
   [ Unit c' | c' <- shr c ]
 
 shrinkFun shr (Table xys) =
-  [ table xys' | xys' <- shrinkList shrXy xys ]
+  [ table' xys' | xys' <- shrinkList shrXy xys ]
  where
   shrXy (x,y) = [(x,y') | y' <- shr y]
 
-  table :: Eq aa => [(aa,cc)] -> (aa :-> cc) -- MicroHs needs this
-  table []  = Nil
-  table xys = Table xys
+  table' :: Eq aa => [(aa,cc)] -> (aa :-> cc) -- MicroHs needs this
+  table' []  = Nil
+  table' xys'' = Table xys''
 
 shrinkFun _ Nil =
   []
@@ -683,7 +683,7 @@ shrinkFun shr (Map g h p) =
   [ mapp g h p' | p' <- shrinkFun shr p ]
  where
   mapp _ _ Nil = Nil
-  mapp g h p   = Map g h p
+  mapp g' h' p''   = Map g' h' p''
 
 --------------------------------------------------------------------------
 -- the Fun modifier

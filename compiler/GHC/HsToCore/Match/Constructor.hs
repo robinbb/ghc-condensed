@@ -213,13 +213,13 @@ matchOneConLike vars ty mult (eqn1 :| eqns)   -- All eqns for a single construct
                           -> DsM (MatchResult CoreExpr)
               -- All members of the group have compatible ConArgPats
               match_group arg_vars arg_eqn_prs
-                = do { (wraps, eqns') <- liftM NE.unzip (mapM shift arg_eqn_prs)
+                = do { (wraps, eqns') <- liftM NE.unzip (mapM shift' arg_eqn_prs)
                      ; let group_arg_vars = select_arg_vars arg_vars arg_eqn_prs
                      ; match_result <- match (map mkMatchId group_arg_vars ++ vars) ty (NE.toList eqns')
                      ; return $ foldr1 (.) wraps <$> match_result
                      }
 
-              shift (_, EqnMatch {
+              shift' (_, EqnMatch {
                       eqn_pat = L _ (ConPat
                                     { pat_args = args
                                     , pat_con_ext = ConPatTc
@@ -233,7 +233,7 @@ matchOneConLike vars ty mult (eqn1 :| eqns)   -- All eqns for a single construct
                               . mkCoreLets ds_bind
                               , prependPats (conArgPats val_arg_tys args) rest
                               )
-              shift (_, eqn) = pprPanic "matchOneCon/shift" (ppr eqn)
+              shift' (_, eqn) = pprPanic "matchOneCon/shift" (ppr eqn)
         ; let scaled_arg_tys = map (scaleScaled mult) val_arg_tys
             -- The 'val_arg_tys' are taken from the data type definition, they
             -- do not take into account the context multiplicity, therefore we

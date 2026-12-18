@@ -150,12 +150,12 @@ closureConstructors s = do
     -- special case handler, the key difference is a call to @jFunction@ instead
     -- of @jFunctionSized@
     singleton_closure_con nm = jFunction nm $
-      \(MkSolo f) -> do
+      \(MkSolo f'') -> do
         chk_c <- checkC
         jVar $ \x ->
           return $ mconcat $
           [ chk_c
-          , x |= newClosure (mkClosure f mempty 0 ccVal)
+          , x |= newClosure (mkClosure f'' mempty 0 ccVal)
           , notifyAlloc x
           , traceAlloc x
           , returnS x
@@ -169,28 +169,28 @@ closureConstructors s = do
     -- the rest h$c1 .. h$c24. Note that h$c1 takes 2 arguments, one for the
     -- entry function 'f' and another for the data field 'd1'. Thus the 1 in
     -- h$c1 means 1 data field argument, not just one argument
-    mkClosureCon (Just n) = jFunctionSized funName (n + 1) funBod
+    mkClosureCon (Just n') = jFunctionSized funName (n' + 1) funBod
       where
-        funName = name $ clsName n
+        funName = name $ clsName n'
 
         funBod [] = pure mempty -- impossible
-        funBod (f:vars') = do
+        funBod (f1:vars') = do
           let vars = addCCArg' vars'
           chk_c <- checkC
           jVar $ \x ->
             return $ mconcat $
             [ chk_c
-            , x |= newClosure (mkClosure f vars 0 ccVal)
+            , x |= newClosure (mkClosure f1 vars 0 ccVal)
             , notifyAlloc x
             , traceAlloc x
             , returnS x
             ]
 
     mkDataFill :: Int -> JSM JStgStat
-    mkDataFill n = jFunctionSized funName n body
+    mkDataFill n'' = jFunctionSized funName n'' body
       where
-        funName    = name $ dataName n
-        ds         = map dataFieldName [1..n]
+        funName    = name $ dataName n''
+        ds         = map dataFieldName [1..n'']
         extra_args as = ValExpr . JHash
                         . listToUniqMap
                         $ zip ds as
@@ -207,12 +207,12 @@ stackManip = do
   return $ mconcat $ pushes ++ ppushes
   where
     mkPush :: Int -> JSM JStgStat
-    mkPush n = let funName = pushN ! n
-                   body as = return $
-                     ((sp |= sp + toJExpr n)
-                       <> mconcat (zipWith (\i a -> stack .! (sp - toJExpr (n-i)) |= a)
-                                            [1..] as))
-               in jFunctionSized funName n body
+    mkPush n' = let funName = pushN ! n'
+                    body as = return $
+                      ((sp |= sp + toJExpr n')
+                        <> mconcat (zipWith (\i a -> stack .! (sp - toJExpr (n'-i)) |= a)
+                                             [1..] as))
+               in jFunctionSized funName n' body
 
     -- partial pushes, based on bitmap, increases Sp by highest bit
     mkPpush :: Integer -> JSM JStgStat
@@ -220,15 +220,15 @@ stackManip = do
     mkPpush sig = let funName = pushNN ! sig
                       bits    = bitsIdx sig
                       h       = NE.last (expectNonEmpty bits)
-                      body args = return $
+                      body args' = return $
                         mconcat [ sp |= sp + toJExpr (h+1)
-                                , mconcat (zipWith (\b a -> stack .! (sp - toJExpr (h-b)) |= a) bits args)
+                                , mconcat (zipWith (\b a -> stack .! (sp - toJExpr (h-b)) |= a) bits args')
                                 ]
                    in jFunctionSized funName (length bits) body
 
 bitsIdx :: Integer -> [Int]
-bitsIdx n | n < 0 = error "bitsIdx: negative"
-          | otherwise = go n 0
+bitsIdx n' | n' < 0 = error "bitsIdx: negative"
+          | otherwise = go n' 0
   where
     go 0 _ = []
     go m b | Bits.testBit m b = b : go (Bits.clearBit m b) (b+1)
@@ -267,26 +267,26 @@ declRegs = do
 -- | JS payload to define getters and setters on the registers.
 regGettersSetters :: JSM JStgStat
 regGettersSetters =
-  do getters <- jFunction (name hdGetRegStr) (\(MkSolo n) -> return $ SwitchStat n getRegCases (defaultGetRegCase n))
-     setters <- jFunction (name hdSetRegStr) (\(n,v)      -> return $ SwitchStat n (setRegCases v) (defaultSetRegCase n v))
+  do getters <- jFunction (name hdGetRegStr) (\(MkSolo n') -> return $ SwitchStat n' getRegCases (defaultGetRegCase n'))
+     setters <- jFunction (name hdSetRegStr) (\(n'',v)      -> return $ SwitchStat n'' (setRegCases v) (defaultSetRegCase n'' v))
      return $ setters <> getters
   where
     getRegCases         = map (\r -> (toJExpr (regNumber r) , returnS (toJExpr r))) lowRegs
-    defaultGetRegCase n = returnS (highReg_expr n)
+    defaultGetRegCase n1 = returnS (highReg_expr n1)
 
     setRegCases v         = map (\r -> (toJExpr (regNumber r), (toJExpr r |= v) <> BreakStat Nothing)) lowRegs
-    defaultSetRegCase n v = highReg_expr n |= v
+    defaultSetRegCase n2 v = highReg_expr n2 |= v
 
 -- | JS payload that defines the functions to load each register
 loadRegs :: JSM JStgStat
 loadRegs = mconcat <$> mapM mkLoad [1..32]
   where
     mkLoad :: Int -> JSM JStgStat
-    mkLoad n = let body  = \args -> return $ mconcat $
-                           zipWith (\a r -> toJExpr r |= a)
-                           args (reverse $ take n regsFromR1)
-                   fname = hdLoads ! n
-               in jFunctionSized fname n body
+    mkLoad n' = let body  = \args' -> return $ mconcat $
+                            zipWith (\a r -> toJExpr r |= a)
+                            args' (reverse $ take n' regsFromR1)
+                    fname = hdLoads ! n'
+               in jFunctionSized fname n' body
 
 -- | Assign registers R1 ... Rn in descending order, that is assign Rn first.
 -- This function uses the 'hdLoads' array to construct functions which set
@@ -418,39 +418,39 @@ rts_gen s = do
                                       ]
              -- function application to one argument
              , closure (ClosureInfo hdAp1EntryStr (CIRegs 0 [PtrV]) "apply1" (CILayoutFixed 2 [PtrV, PtrV]) CIThunk mempty)
-                  (jVars \(d1, d2) -> return $
-                                mconcat [ d1 |= closureField1 r1
-                                        , d2 |= closureField2 r1
+                  (jVars \(d1', d2') -> return $
+                                mconcat [ d1' |= closureField1 r1
+                                        , d2' |= closureField2 r1
                                         , appS hdBhStr []
                                         , profStat s enterCostCentreThunk
-                                        , r1 |= d1
-                                        , r2 |= d2
+                                        , r1 |= d1'
+                                        , r2 |= d2'
                                         , returnS (app hdAp11Fast [])
                                         ])
              -- function application to two arguments
              , closure (ClosureInfo hdAp2EntryStr (CIRegs 0 [PtrV]) "apply2" (CILayoutFixed 3 [PtrV, PtrV, PtrV]) CIThunk mempty)
-                  (jVars \(d1, d2, d3) -> return $
-                                    mconcat [ d1 |= closureField1 r1
-                                            , d2 |= closureField2 r1 .^ d1Str
-                                            , d3 |= closureField2 r1 .^ d2Str
+                  (jVars \(d1'', d2'', d3') -> return $
+                                    mconcat [ d1'' |= closureField1 r1
+                                            , d2'' |= closureField2 r1 .^ d1Str
+                                            , d3' |= closureField2 r1 .^ d2Str
                                             , appS hdBhStr []
                                             , profStat s enterCostCentreThunk
-                                            , r1 |= d1
-                                            , r2 |= d2
-                                            , r3 |= d3
+                                            , r1 |= d1''
+                                            , r2 |= d2''
+                                            , r3 |= d3'
                                             , returnS (app hdAp22FastStr [])
                                             ])
              -- function application to three arguments
              , closure (ClosureInfo hdAp3EntryStr (CIRegs 0 [PtrV]) "apply3" (CILayoutFixed 4 [PtrV, PtrV, PtrV, PtrV]) CIThunk mempty)
-                  (jVars \(d1, d2, d3, d4) -> return $
-                                        mconcat [ d1 |= closureField1 r1
-                                                , d2 |= closureField2 r1 .^ d1Str
-                                                , d3 |= closureField2 r1 .^ d2Str
+                  (jVars \(d5, d6, d3'', d4) -> return $
+                                        mconcat [ d5 |= closureField1 r1
+                                                , d6 |= closureField2 r1 .^ d1Str
+                                                , d3'' |= closureField2 r1 .^ d2Str
                                                 , d4 |= closureField2 r1 .^ d3Str
                                                 , appS hdBhStr []
-                                                , r1 |= d1
-                                                , r2 |= d2
-                                                , r3 |= d3
+                                                , r1 |= d5
+                                                , r2 |= d6
+                                                , r3 |= d3''
                                                 , r4 |= d4
                                                 , returnS (app hdAp33FastStr [])
                                                 ])
@@ -548,15 +548,15 @@ rts_gen s = do
              -- the scheduler pushes this frame when suspending a thread that
              -- has not called h$reschedule explicitly
              , closure (ClosureInfo hdRestoreThreadStr (CIRegs 0 []) "restoreThread" CILayoutVariable CIStackFrame mempty)
-               (jVars \(f,frameSize,nregs) ->
+               (jVars \(f',frameSize,nregs) ->
                       do set_regs <- loop 1 (.<=. nregs)
                                      (\i -> return $ appS hdSetRegStr [i, stack .! (sp - 2 - i)] <> postIncrS i)
-                         return $ mconcat [f |= stack .! (sp - 2)
+                         return $ mconcat [f' |= stack .! (sp - 2)
                                           , frameSize |= stack .! (sp - 1)
                                           , nregs |= frameSize - 3
                                           , set_regs
                                           , sp |= sp - frameSize
-                                          , returnS f
+                                          , returnS f'
                                           ])
              -- return a closure in the stack frame to the next thing on the stack
              , closure (ClosureInfo hdReturnStr (CIRegs 0 []) "return" (CILayoutFixed 1 [PtrV]) CIStackFrame mempty)

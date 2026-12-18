@@ -153,12 +153,12 @@ completeNearDate dir current (IDate (i_year,i_month,i_day)) =
   let
     sign = if dir == Past then -1 else 1
     (currentYear, _, _) = toGregorian current
-    singleton a = [a]
+    singleton' a = [a]
     withDefaultRange :: Maybe a -> [a] -> [a]
     withDefaultRange maybe_value range =
       fromMaybe
         (if dir == Past then reverse range else range)
-        (singleton <$> maybe_value)
+        (singleton' <$> maybe_value)
   in listToMaybe $ do
     -- every date occours at least once in 8 years
     -- That is because the years divisible by 100 but not by 400 are no leap

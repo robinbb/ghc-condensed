@@ -204,8 +204,8 @@ getIfaceWithExtFields name_cache bh = do
 -- Names or FastStrings.
 getWithUserData :: Binary a => NameCache -> ReadBinHandle -> IO a
 getWithUserData name_cache bh = do
-  bh <- getTables name_cache bh
-  get bh
+  bh' <- getTables name_cache bh
+  get bh'
 
 -- | Setup a BinHandle to read something written using putWithTables
 --
@@ -335,7 +335,7 @@ putWithTables compressionLevel bh' put_payload = do
           --
           -- See Note [Binary UserData]
           $ addWriterToUserData
-            (mkWriter $ \bh name -> putEntry nameWriter bh $ getBindingName name)
+            (mkWriter $ \bh'' name -> putEntry nameWriter bh'' $ getBindingName name)
           $ addWriterToUserData ifaceTypeWriter bh'
 
   ([fs_count, name_count, ifacetype_count] , r) <-
@@ -674,8 +674,8 @@ putSymbolTable :: WriteBinHandle -> Int -> ModuleEnv [(Int, Name)] -> IO ()
 putSymbolTable bh name_count symtab = do
     put_ bh name_count
     put_ bh (sizeModuleEnv symtab)
-    forM_ (moduleEnvToList symtab) $ \(mod,names) -> do
-      put_ bh mod
+    forM_ (moduleEnvToList symtab) $ \(mod',names) -> do
+      put_ bh mod'
       put_ bh (length names)
       forM_ names $ \(table_ix, name) -> do
         let occ = assertPpr (isExternalName name) (ppr name) (nameOccName name)
@@ -692,8 +692,8 @@ getSymbolTable bh name_cache = do
       mut_arr <- newArray_ (0, sz-1) :: IO (IOArray Int Name)
       mods_sz <- get bh :: IO Int
       cache <-
-        foldGet' (fromIntegral mods_sz) bh cache0 $ \_mod_ix (mod,mod_nms_sz) cache1 ->
-          foldGet' (fromIntegral (mod_nms_sz::Int)) bh cache1 (deserialise_one mut_arr mod)
+        foldGet' (fromIntegral mods_sz) bh cache0 $ \_mod_ix (mod',mod_nms_sz) cache1 ->
+          foldGet' (fromIntegral (mod_nms_sz::Int)) bh cache1 (deserialise_one mut_arr mod')
       arr <- unsafeFreeze mut_arr
       return (cache, arr)
   where
@@ -701,8 +701,8 @@ getSymbolTable bh name_cache = do
                     -> Module
                     -> Word -> (Int, OccName, Bool)
                     -> OrigNameCache -> IO OrigNameCache
-    deserialise_one mut_arr mod _mod_nms_ix (table_ix, occ, is_known_key) cache2 = do
-      case lookupOrigNameCache cache2 mod occ of
+    deserialise_one mut_arr mod'' _mod_nms_ix (table_ix, occ, is_known_key) cache2 = do
+      case lookupOrigNameCache cache2 mod'' occ of
         Just name -> do
           writeArray mut_arr table_ix name
           return cache2
@@ -710,13 +710,13 @@ getSymbolTable bh name_cache = do
           | is_known_key -> do
               let uniq = lookupOccEnv knownKeyOccMap occ `orElse`
                            pprPanic "getSymbolTable" (ppr occ)
-              extend_cache_with (mkKnownKeyName uniq mod occ noSrcSpan)
+              extend_cache_with (mkKnownKeyName uniq mod'' occ noSrcSpan)
           | otherwise -> do
               uniq <- takeUniqFromNameCache name_cache
-              extend_cache_with (mkExternalName uniq mod occ noSrcSpan)
+              extend_cache_with (mkExternalName uniq mod'' occ noSrcSpan)
       where
         extend_cache_with name = do
-          let cache3 = extendOrigNameCache cache2 mod occ name
+          let cache3 = extendOrigNameCache cache2 mod'' occ name
           writeArray mut_arr table_ix name
           return cache3
 
@@ -822,11 +822,11 @@ putName BinSymbolTable{
          Just off -> put_ bh (fromIntegral off :: Word32)
          Nothing -> do
           off <- freshIndex
-          let mod = nameModule name
-          let mod_nms = fromMaybe [] (lookupModuleEnv symtab_tbl mod)
+          let mod' = nameModule name
+          let mod_nms = fromMaybe [] (lookupModuleEnv symtab_tbl mod')
 
           let !symtab_map' = extendNameEnv symtab_map name off
-          let !symtab_tbl' = extendModuleEnv symtab_tbl mod ((off,name):mod_nms)
+          let !symtab_tbl' = extendModuleEnv symtab_tbl mod' ((off,name):mod_nms)
           writeIORef symtab_map_ref $! ( symtab_map',  symtab_tbl' )
 
           put_ bh (fromIntegral off :: Word32)

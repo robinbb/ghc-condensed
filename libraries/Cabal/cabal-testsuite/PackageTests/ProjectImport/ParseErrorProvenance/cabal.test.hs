@@ -20,9 +20,9 @@ main = cabalTest . recordMode RecordMarked $ do
   assertOutputContains (normalizeWindowsOutput "Error parsing project file dir-elif/elif.config:4") outElif
   assertOutputContains "imported by:" outElif
 
-  outElse <- fails $ cabal' "v2-build" [ "all", "--dry-run", "--project-file=else.project" ]
-  assertOutputContains "Warnings found while parsing the project file, else.project:" outElse
-  assertOutputContains (normalizeWindowsOutput "- dir-else/else.config: Unrecognized section '_' on line 3") outElse
-  assertOutputContains "When using configuration from:" outElse
+  outElse' <- fails $ cabal' "v2-build" [ "all", "--dry-run", "--project-file=else.project" ]
+  assertOutputContains "Warnings found while parsing the project file, else.project:" outElse'
+  assertOutputContains (normalizeWindowsOutput "- dir-else/else.config: Unrecognized section '_' on line 3") outElse'
+  assertOutputContains "When using configuration from:" outElse'
 
   return ()

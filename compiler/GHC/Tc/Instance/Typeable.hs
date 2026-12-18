@@ -340,23 +340,23 @@ mkTypeableBinds
        { -- Create a binding for $trModule.
          -- Do this before processing any data type declarations,
          -- which need tcg_tr_module to be initialised
-       ; (tcg_env, mod_id) <- mkModIdBindings this_mod "$trModule"
+       ; (tcg_env', mod_id) <- mkModIdBindings this_mod "$trModule"
 
          -- Now we can generate the TyCon representations...
          -- First we handle the primitive TyCons if we are compiling GHC.Types
-       ; (tcg_env, prim_todos) <- setGblEnv tcg_env $
+       ; (tcg_env'', prim_todos) <- setGblEnv tcg_env' $
                                   mkPrimTypeableTodos this_mod mod_id
 
          -- Then we produce bindings for the user-defined types in this module.
-       ; setGblEnv tcg_env $
+       ; setGblEnv tcg_env'' $
     do { traceTc "mkTypeableBinds" (ppr tycons_that_need)
        ; this_mod_todos <- todoForTyCons this_mod mod_id tycons_that_need
        ; mkTypeRepTodoBinds (this_mod_todos : prim_todos)
        } } }
   where
-    no_typeable_binds_needed dflags mod tycons_that_need
+    no_typeable_binds_needed dflags mod' tycons_that_need
       | gopt Opt_NoTypeableBinds dflags = True
-      | mod == gHC_TYPES                = False
+      | mod' == gHC_TYPES                = False
       | otherwise                       = null tycons_that_need
 
     tc_needs_typeable :: TyCon -> Bool
@@ -379,10 +379,10 @@ mkModIdBindings :: Module -> String -> TcM (TcGblEnv, Id)
 -- The String is typically "$trModule"
 -- The returned Id is for $trModule :: Module
 -- A binding giving a runtime representation for the name of the module
-mkModIdBindings mod occ_str
-  = do { mod_rhs <- mkModIdRHS mod
+mkModIdBindings mod' occ_str
+  = do { mod_rhs <- mkModIdRHS mod'
        ; loc    <- getSrcSpanM
-       ; mod_nm <- newGlobalBinder mod (mkVarOcc occ_str) Nothing loc
+       ; mod_nm <- newGlobalBinder mod' (mkVarOcc occ_str) Nothing loc
        ; trModuleTyCon <- tcLookupKnownOccTyCon trModuleTyConOcc
 
        ; let mod_id = mkExportedVanillaId mod_nm (mkTyConTy trModuleTyCon)
@@ -395,12 +395,12 @@ mkModIdBindings mod occ_str
        ; return (tcg_env', mod_id) }
 
 mkModIdRHS :: Module -> TcM (LHsExpr GhcTc)
-mkModIdRHS mod
+mkModIdRHS mod'
   = do { trModuleDataCon <- tcLookupKnownOccDataCon trModuleDataConOcc
        ; trNameLit <- mkTrNameLit
        ; return $ nlHsDataCon trModuleDataCon
-                  `nlHsApp` trNameLit (unitFS (moduleUnit mod))
-                  `nlHsApp` trNameLit (moduleNameFS (moduleName mod))
+                  `nlHsApp` trNameLit (unitFS (moduleUnit mod'))
+                  `nlHsApp` trNameLit (moduleNameFS (moduleName mod'))
        }
 
 
@@ -432,7 +432,7 @@ data TyConTodo
            }
 
 todoForTyCons :: Module -> Id -> [TyCon] -> TcM TypeRepTodo
-todoForTyCons mod mod_id tycons = do
+todoForTyCons mod' mod_id tycons = do
     trTyConTy <- mkTyConTy <$> tcLookupKnownKeyTyCon trTyConTyConKey
     let mk_rep_id :: TyConRepName -> Id
         mk_rep_id rep_name = mkExportedVanillaId rep_name trTyConTy
@@ -461,8 +461,8 @@ todoForTyCons mod mod_id tycons = do
                   , mod_fingerprint = mod_fpr
                   , todo_tycons     = typeable_tycons }
   where
-    mod_fpr = fingerprintString $ moduleNameString $ moduleName mod
-    pkg_fpr = fingerprintString $ unitString $ moduleUnit mod
+    mod_fpr = fingerprintString $ moduleNameString $ moduleName mod'
+    pkg_fpr = fingerprintString $ unitString $ moduleUnit mod'
 
 -- | Generate TyCon bindings for a set of type constructors
 mkTypeRepTodoBinds :: [TypeRepTodo] -> TcM TcGblEnv
@@ -486,13 +486,13 @@ mkTypeRepTodoBinds todos
              mk_binds (TyConTodo (todo@(TCTD { todo_tycons = tcs }))) =
                  mapM (mkTyConRepBinds stuff todo) tcs
 
-       ; (gbl_env, binds) <- setGblEnv gbl_env $
+       ; (gbl_env', binds) <- setGblEnv gbl_env $
                              runKindRepM (mapM mk_binds todos)
 
        -- All the binders in `binds` are already in the `gbl_env`
        -- via the earlier call to tcExtendGlobalValEnv, so we
        -- just add `binds` to the global bindings
-       ; return $ gbl_env `addTypecheckedBinds` concat binds }
+       ; return $ gbl_env' `addTypecheckedBinds` concat binds }
 
 -- | Generate bindings for the type representation of a wired-in 'TyCon's
 -- defined by the virtual "GHC.Prim" module. This is where we inject the
@@ -500,8 +500,8 @@ mkTypeRepTodoBinds todos
 --
 -- See Note [Grand plan for Typeable] in this module.
 mkPrimTypeableTodos :: Module -> Id -> TcM (TcGblEnv, [TypeRepTodo])
-mkPrimTypeableTodos mod this_mod_id
-  | mod == gHC_TYPES
+mkPrimTypeableTodos mod' this_mod_id
+  | mod' == gHC_TYPES
   = do { -- Build TypeRepTodos for types in GHC.Prim. Their representations
          -- name GHC.Types as their module (T22510), so their fingerprints
          -- are computed from GHC.Types too: a TyCon rebuilt from its names,
@@ -665,8 +665,8 @@ initialKindRepEnv :: TcRn KindRepEnv
 initialKindRepEnv = foldlM add_kind_rep emptyTypeMap builtInKindReps
   where
     add_kind_rep acc (k,occ) = do
-        id <- tcLookupKnownOccId occ
-        return $! extendTypeMap acc k (id, Nothing)
+        id' <- tcLookupKnownOccId occ
+        return $! extendTypeMap acc k (id', Nothing)
         -- The TypeMap looks through type synonyms
 
 addKindRepBind :: CmEnv -> Kind -> Id -> LHsExpr GhcTc -> KindRepM ()
@@ -710,8 +710,8 @@ getKindRep stuff@(Stuff {..}) in_scope = go
     go' k env
         -- We've already generated the needed KindRep
         -- This lookup looks through synonyms
-      | Just (id, _) <- lookupTypeMapWithScope env in_scope k
-      = return (nlHsVar id, env)
+      | Just (id', _) <- lookupTypeMapWithScope env in_scope k
+      = return (nlHsVar id', env)
 
         -- We need to construct a new KindRep binding
       | otherwise
@@ -936,7 +936,7 @@ mkList ty = foldr consApp (nilExpr ty)
     consApp x xs = cons `nlHsApp` x `nlHsApp` xs
 
     nilExpr :: Type -> LHsExpr GhcTc
-    nilExpr ty = mkLHsWrap (mkWpTyApps [ty]) (nlHsDataCon nilDataCon)
+    nilExpr ty' = mkLHsWrap (mkWpTyApps [ty']) (nlHsDataCon nilDataCon)
 
     consExpr :: Type -> LHsExpr GhcTc
-    consExpr ty = mkLHsWrap (mkWpTyApps [ty]) (nlHsDataCon consDataCon)
+    consExpr ty'' = mkLHsWrap (mkWpTyApps [ty'']) (nlHsDataCon consDataCon)

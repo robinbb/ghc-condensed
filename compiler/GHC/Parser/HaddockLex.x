@@ -143,9 +143,9 @@ lexStringLiteral identParser (L l sl)
 
     plausibleIdents :: [(SrcSpan,ByteString)]
     plausibleIdents = case l of
-      RealSrcSpan span _ -> [(RealSrcSpan span' Strict.Nothing, tok) | (span', tok) <- alexScanTokens (realSrcSpanStart span) bs]
+      RealSrcSpan span'' _ -> [(RealSrcSpan span' Strict.Nothing, tok) | (span', tok) <- alexScanTokens (realSrcSpanStart span'') bs]
       UnhelpfulSpan reason -> [(UnhelpfulSpan reason, tok) | (_, tok) <- alexScanTokens fakeLoc bs]
-      GeneratedSrcSpan span -> [(GeneratedSrcSpan span, tok) | (_, tok) <- alexScanTokens fakeLoc bs]
+      GeneratedSrcSpan span1 -> [(GeneratedSrcSpan span1, tok) | (_, tok) <- alexScanTokens fakeLoc bs]
 
     fakeLoc = mkRealSrcLoc nilFS 0 0
 
@@ -157,18 +157,18 @@ lexHsDoc identParser doc =
     WithHsDocIdentifiers doc idents
   where
     docStrings = docStringChunks doc
-    idents = concat [mapMaybe maybeDocIdentifier (plausibleIdents doc) | doc <- docStrings]
+    idents = concat [mapMaybe maybeDocIdentifier (plausibleIdents doc') | doc' <- docStrings]
 
     maybeDocIdentifier :: (SrcSpan, ByteString) -> Maybe (LIdP GhcPs)
     maybeDocIdentifier = uncurry (validateIdentWith identParser)
 
     plausibleIdents :: LHsDocStringChunk GhcPs -> [(SrcSpan,ByteString)]
-    plausibleIdents (L (RealSrcSpan span _) (HsDocStringChunk bs))
-      = [(RealSrcSpan span' Strict.Nothing, tok) | (span', tok) <- alexScanTokens (realSrcSpanStart span) bs]
+    plausibleIdents (L (RealSrcSpan span'' _) (HsDocStringChunk bs))
+      = [(RealSrcSpan span' Strict.Nothing, tok) | (span', tok) <- alexScanTokens (realSrcSpanStart span'') bs]
     plausibleIdents (L (UnhelpfulSpan reason) (HsDocStringChunk bs))
       = [(UnhelpfulSpan reason, tok) | (_, tok) <- alexScanTokens fakeLoc bs] -- preserve the original reason
-    plausibleIdents (L (GeneratedSrcSpan span) (HsDocStringChunk bs))
-      = [(GeneratedSrcSpan span, tok) | (_, tok) <- alexScanTokens fakeLoc bs] -- preserve the original reason
+    plausibleIdents (L (GeneratedSrcSpan span1) (HsDocStringChunk bs))
+      = [(GeneratedSrcSpan span1, tok) | (_, tok) <- alexScanTokens fakeLoc bs] -- preserve the original reason
 
     fakeLoc = mkRealSrcLoc nilFS 0 0
 

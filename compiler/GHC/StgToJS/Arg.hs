@@ -130,12 +130,12 @@ genStaticArg a = case a of
 
        unfloated :: CgStgExpr -> G [StaticArg]
        unfloated (StgLit l) = map StaticLitArg <$> genStaticLit l
-       unfloated (StgConApp dc _n args _)
+       unfloated (StgConApp dc _n args' _)
          | isBoolDataCon dc || isUnboxableCon dc =
-             (:[]) . allocUnboxedConStatic dc . concat <$> mapM genStaticArg args -- fixme what is allocunboxedcon?
-         | null args = (\(identFS -> t) -> [StaticObjArg t]) <$> identForId (dataConWorkId dc)
+             (:[]) . allocUnboxedConStatic dc . concat <$> mapM genStaticArg args' -- fixme what is allocunboxedcon?
+         | null args' = (\(identFS -> t) -> [StaticObjArg t]) <$> identForId (dataConWorkId dc)
          | otherwise = do
-             as       <- concat <$> mapM genStaticArg args
+             as       <- concat <$> mapM genStaticArg args'
              e <- identFS <$> identForDataConWorker dc
              return [StaticConArg e as]
        unfloated x = pprPanic "genArg: unexpected unfloated expression" (pprStgExpr panicStgPprOpts x)
@@ -163,12 +163,12 @@ genArg a = case a of
      unfloated :: HasDebugCallStack => CgStgExpr -> G [JStgExpr]
      unfloated = \case
       StgLit l -> genLit l
-      StgConApp dc _n args _
+      StgConApp dc _n args' _
        | isBoolDataCon dc || isUnboxableCon dc
-       -> (:[]) . allocUnboxedCon dc . concat <$> mapM genArg args
-       | null args -> (:[]) <$> varForId (dataConWorkId dc)
+       -> (:[]) . allocUnboxedCon dc . concat <$> mapM genArg args'
+       | null args' -> (:[]) <$> varForId (dataConWorkId dc)
        | otherwise -> do
-           as <- concat <$> mapM genArg args
+           as <- concat <$> mapM genArg args'
            e  <- varForDataConWorker dc
            inl_alloc <- csInlineAlloc <$> getSettings
            return [allocDynamicE inl_alloc e as Nothing]
@@ -196,8 +196,8 @@ genIdStackArgI i = zipWith f [1..] <$> genIdArgI i
 
 -- | Allocate Static Constructors
 allocConStatic :: HasDebugCallStack => Ident -> CostCentreStack -> DataCon -> [StgArg] -> G ()
-allocConStatic (identFS -> to) cc con args = do
-  as <- mapM genStaticArg args
+allocConStatic (identFS -> to) cc con args' = do
+  as <- mapM genStaticArg args'
   cc' <- costCentreStackLbl cc
   allocConStatic' cc' (concat as)
   where
@@ -225,7 +225,7 @@ allocConStatic (identFS -> to) cc con args = do
             pprPanic "allocConStatic: invalid unboxed literal" (ppr x)
     allocConStatic' cc' xs =
            if con == consDataCon
-              then case args of
+              then case args' of
                 (a0:a1:_) -> flip (emitStatic to) cc' =<< allocateStaticList [a0] a1
                 _         -> panic "allocConStatic: invalid args for consDataCon"
               else do
@@ -257,16 +257,16 @@ allocateStaticList xs a@(StgVarArg i)
         _ -> listAlloc xs (Just a)
   where
     listAlloc :: [StgArg] -> Maybe StgArg -> G StaticVal
-    listAlloc xs Nothing  = do
-      as <- concat . reverse <$> mapM genStaticArg xs
+    listAlloc xs' Nothing  = do
+      as <- concat . reverse <$> mapM genStaticArg xs'
       return (StaticList as Nothing)
-    listAlloc xs (Just r) = do
-      as <- concat . reverse <$> mapM genStaticArg xs
+    listAlloc xs'' (Just r) = do
+      as <- concat . reverse <$> mapM genStaticArg xs''
       r' <- genStaticArg r
       case r' of
         [StaticObjArg ri] -> return (StaticList as (Just ri))
         _                 ->
-          pprPanic "allocateStaticList: invalid argument (tail)" (ppr (xs, r))
+          pprPanic "allocateStaticList: invalid argument (tail)" (ppr (xs'', r))
 allocateStaticList _ _ = panic "allocateStaticList: unexpected literal in list"
 
 -- | Generate JS code corresponding to a static arg
@@ -274,8 +274,8 @@ jsStaticArg :: StaticArg -> JStgExpr
 jsStaticArg = \case
   StaticLitArg l      -> toJExpr l
   StaticObjArg t      -> global t
-  StaticConArg c args ->
-    allocDynamicE False (global c) (map jsStaticArg args) Nothing
+  StaticConArg c args' ->
+    allocDynamicE False (global c) (map jsStaticArg args') Nothing
 
 -- | Generate JS code corresponding to a list of static args
 jsStaticArgs :: [StaticArg] -> JStgExpr

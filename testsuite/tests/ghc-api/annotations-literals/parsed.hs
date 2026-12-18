@@ -77,7 +77,7 @@ testOneFile libdir fileName = do
      doOverLit (HsIntegral  (IL (SourceText src) _ c))
        = ["HsIntegral [" ++ unpackFS src ++ "] " ++ show c]
      doOverLit (HsIsString c)
-       = let src = case stringLitSourceText c of { SourceText src -> src; _ -> error "doOverLit: unexpected value" }
+       = let src = case stringLitSourceText c of { SourceText src' -> src'; _ -> error "doOverLit: unexpected value" }
          in  ["HsIsString [" ++ unpackFS src ++ "] " ++ show c]
      doOverLit _ = []
 

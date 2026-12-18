@@ -48,8 +48,8 @@ addBind e k v = addEnv e k =<< askExpr e v
 
 addBinds :: Env Str Str -> [(Str, Expr)] -> IO ()
 addBinds e bs = do
-    bs <- mapM (\(a,b) -> (a,) <$> askExpr e b) bs
-    mapM_ (uncurry $ addEnv e) bs
+    bs' <- mapM (\(a,b) -> (a,) <$> askExpr e b) bs
+    mapM_ (uncurry $ addEnv e) bs'
 
 
 ---------------------------------------------------------------------

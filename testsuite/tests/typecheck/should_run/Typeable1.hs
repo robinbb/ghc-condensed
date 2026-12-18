@@ -16,14 +16,14 @@ main = do
     let x :: ComposeK Maybe Maybe Int
         x = undefined
 
-    App x y <- pure $ typeOf x
-    print (x, y)
+    App x1 y1 <- pure $ typeOf x
+    print (x1, y1)
 
-    App x y <- pure x
-    print (x, y)
+    App x2 y2 <- pure x1
+    print (x2, y2)
 
-    App x y <- pure x
-    print (x, y)
+    App x3 y3 <- pure x2
+    print (x3, y3)
 
-    App x y <- pure x   -- This makes GHC panic
-    print (x, y)
+    App x4 y4 <- pure x3   -- This makes GHC panic
+    print (x4, y4)

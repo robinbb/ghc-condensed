@@ -20,10 +20,10 @@ stoList (Cons x xs) = x:stoList xs
 stoList Nil         = []
 
 sfromList2 :: [a] -> SList a
-sfromList2 xs = foldl (\acc x xs -> acc (Cons x xs)) (\x -> x) xs Nil
+sfromList2 xs = foldl (\acc x xs' -> acc (Cons x xs')) (\x -> x) xs Nil
 
 sfromList3 :: [a] -> SList a
-sfromList3 xs = foldr (\x acc xs -> Cons x (acc xs)) (\x -> x) xs Nil
+sfromList3 xs = foldr (\x acc xs' -> Cons x (acc xs')) (\x -> x) xs Nil
 
 sreverse :: SList a -> SList a
 sreverse = go Nil

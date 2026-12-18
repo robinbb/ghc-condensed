@@ -27,8 +27,8 @@ removeParsedBinding :: String -> Located (HsModule GhcPs)
                          -> Located (HsModule GhcPs)
 removeParsedBinding name (L l m)
   = (L l (m { hsmodDecls = filter (notNamedAs name) (hsmodDecls m) } ))
-  where notNamedAs name (L _ (ValD _ (FunBind { fun_id = L _ fid })))
-          = occNameString (rdrNameOcc fid) /= name
+  where notNamedAs name' (L _ (ValD _ (FunBind { fun_id = L _ fid })))
+          = occNameString (rdrNameOcc fid) /= name'
         notNamedAs _ _ = True
 
 typecheckPlugin :: [CommandLineOption] -> ModSummary -> TcGblEnv -> TcM TcGblEnv
@@ -36,16 +36,16 @@ typecheckPlugin [name, "typecheck"] _ tc
   = return $ tc { tcg_exports = filter (availNotNamedAs name) (tcg_exports tc)
                 , tcg_binds = filter (notNamedAs name) (tcg_binds tc)
                 }
-  where notNamedAs name (L _ FunBind { fun_id = L _ fid })
-          = occNameString (getOccName fid) /= name
-        notNamedAs name (L _ (XHsBindsLR (AbsBinds { abs_binds = bnds })))
-          = all (notNamedAs name) bnds
+  where notNamedAs name' (L _ FunBind { fun_id = L _ fid })
+          = occNameString (getOccName fid) /= name'
+        notNamedAs name'' (L _ (XHsBindsLR (AbsBinds { abs_binds = bnds })))
+          = all (notNamedAs name'') bnds
         notNamedAs _ (L _ _) = True
 typecheckPlugin _ _ tc = return tc
 
 metaPlugin' :: [CommandLineOption] -> LHsExpr GhcTc -> TcM (LHsExpr GhcTc)
-metaPlugin' [name, "meta"] (L l (XExpr (WrapExpr w (HsPar _ (L _ (HsApp _ (L _ (HsVar _ (L _ id))) e))))))
-  | occNameString (getOccName id) == name
+metaPlugin' [name, "meta"] (L l (XExpr (WrapExpr w (HsPar _ (L _ (HsApp _ (L _ (HsVar _ (L _ id'))) e))))))
+  | occNameString (getOccName id') == name
   = return (L l (XExpr (WrapExpr w (unLoc e))))
 -- The test should always match this first case. If the desugaring changes
 -- again in the future then the panic is more useful than the previous

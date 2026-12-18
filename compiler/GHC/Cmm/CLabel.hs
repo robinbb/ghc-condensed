@@ -844,7 +844,7 @@ mkCCSLabel :: CostCentreStack -> CLabel
 mkIPELabel :: Module          -> CLabel
 mkCCLabel           cc          = CC_Label cc
 mkCCSLabel          ccs         = CCS_Label ccs
-mkIPELabel          mod         = ModuleLabel mod MLK_IPEBuffer
+mkIPELabel          mod'         = ModuleLabel mod' MLK_IPEBuffer
 
 mkRtsApFastLabel :: FastString -> CLabel
 mkRtsApFastLabel str = RtsLabel (RtsApFast (NonDetFastString str))
@@ -883,17 +883,17 @@ mkStringLitLabel :: Unique -> CLabel
 mkStringLitLabel                = StringLitLabel
 
 mkInitializerStubLabel :: Module -> FastString -> CLabel
-mkInitializerStubLabel mod s    = ModuleLabel mod (MLK_Initializer (LexicalFastString s))
+mkInitializerStubLabel mod' s    = ModuleLabel mod' (MLK_Initializer (LexicalFastString s))
 
 mkInitializerArrayLabel :: Module -> CLabel
-mkInitializerArrayLabel mod     = ModuleLabel mod MLK_InitializerArray
+mkInitializerArrayLabel mod'     = ModuleLabel mod' MLK_InitializerArray
 
 
 mkFinalizerStubLabel :: Module -> FastString -> CLabel
-mkFinalizerStubLabel mod s      = ModuleLabel mod (MLK_Finalizer (LexicalFastString s))
+mkFinalizerStubLabel mod' s      = ModuleLabel mod' (MLK_Finalizer (LexicalFastString s))
 
 mkFinalizerArrayLabel :: Module -> CLabel
-mkFinalizerArrayLabel mod       = ModuleLabel mod MLK_FinalizerArray
+mkFinalizerArrayLabel mod'       = ModuleLabel mod' MLK_FinalizerArray
 
 mkAsmTempLabel :: Uniquable a => a -> CLabel
 mkAsmTempLabel a                = AsmTempLabel (getUnique a)
@@ -1493,21 +1493,21 @@ pprCLabelStyle !platform !sty lbl = -- see Note [Bangs in CLabel]
          -- ".L") twice, so we must explicitely handle these cases.
       -> let skipTempPrefix = \case
                 AsmTempLabel u            -> pprUniqueAlways u
-                AsmTempDerivedLabel l suf -> skipTempPrefix l <> ftext suf
+                AsmTempDerivedLabel l' suf' -> skipTempPrefix l' <> ftext suf'
                 LocalBlockLabel u         -> pprUniqueAlways u
-                lbl                       -> pprAsmLabel platform lbl
+                lbl'                       -> pprAsmLabel platform lbl'
          in
          asmTempLabelPrefix platform
          <> skipTempPrefix l
          <> ftext suf
 
-   DynamicLinkerLabel info lbl
-      -> pprDynamicLinkerAsmLabel platform info (pprAsmLabel platform lbl)
+   DynamicLinkerLabel info lbl''
+      -> pprDynamicLinkerAsmLabel platform info (pprAsmLabel platform lbl'')
 
    PicBaseLabel
       -> text "1b"
 
-   DeadStripPreventer lbl
+   DeadStripPreventer lbl1
       ->
       {-
          `lbl` can be temp one but we need to ensure that dsp label will stay
@@ -1515,7 +1515,7 @@ pprCLabelStyle !platform !sty lbl = -- see Note [Bangs in CLabel]
          optional `_` (underscore) because this is how you mark non-temp symbols
          on some platforms (Darwin)
       -}
-      maybe_underscore $ text "dsp_" <> pprCLabelStyle platform sty lbl <> text "_dsp"
+      maybe_underscore $ text "dsp_" <> pprCLabelStyle platform sty lbl1 <> text "_dsp"
 
    StringLitLabel u
       -> maybe_underscore $ pprUniqueAlways u <> text "_str"
@@ -1585,13 +1585,13 @@ pprCLabelStyle !platform !sty lbl = -- see Note [Bangs in CLabel]
                             -- until that gets resolved we'll just force them to start
                             -- with a letter so the label will be legal assembly code.
 
-   HpcTicksLabel mod
-      -> maybe_underscore $ text "_hpc_tickboxes_"  <> pprModule mod <> text "_hpc"
+   HpcTicksLabel mod'
+      -> maybe_underscore $ text "_hpc_tickboxes_"  <> pprModule mod' <> text "_hpc"
 
    CC_Label cc   -> maybe_underscore $ pprCostCentre cc
    CCS_Label ccs -> maybe_underscore $ pprCostCentreStack ccs
    IPE_Label (InfoProvEnt l _ _ m _) -> maybe_underscore $ (pprCLabel platform l <> text "_" <> pprModule m <> text "_ipe")
-   ModuleLabel mod kind        -> maybe_underscore $ pprModule mod <> text "_" <> pprModuleLabelKind kind
+   ModuleLabel mod'' kind        -> maybe_underscore $ pprModule mod'' <> text "_" <> pprModuleLabelKind kind
 
    CmmLabel _ _ fs CmmCode     -> maybe_underscore $ ftext fs
    CmmLabel _ _ fs CmmData     -> maybe_underscore $ ftext fs
@@ -1774,10 +1774,10 @@ mayRedirectTo symbol target
  | Just nam <- haskellName
  , staticClosureLabel
  , isExternalName nam
- , Just mod <- nameModule_maybe nam
+ , Just mod' <- nameModule_maybe nam
  , Just anam <- hasHaskellName symbol
  , Just amod <- nameModule_maybe anam
- = amod == mod
+ = amod == mod'
 
  | Just nam <- haskellName
  , staticClosureLabel
@@ -1934,8 +1934,8 @@ fromCStubLabel (CStubLabel {csl_is_initializer, csl_module, csl_name}) =
 mapInternalNonDetUniques :: Applicative m => (Unique -> m Unique) -> CLabel -> m CLabel
 -- todo: Can we do less work here, e.g., do we really need to rename AsmTempLabel, LocalBlockLabel?
 mapInternalNonDetUniques f x = case x of
-  IdLabel name cafInfo idLabelInfo
-    | not (isExternalName name) -> IdLabel . setNameUnique name <$> f (nameUnique name) <*> pure cafInfo <*> pure idLabelInfo
+  IdLabel name cafInfo' idLabelInfo
+    | not (isExternalName name) -> IdLabel . setNameUnique name <$> f (nameUnique name) <*> pure cafInfo' <*> pure idLabelInfo
     | otherwise -> pure x
   cl@CmmLabel{} -> pure cl
   RtsLabel rtsLblInfo -> pure $ RtsLabel rtsLblInfo
@@ -1952,7 +1952,7 @@ mapInternalNonDetUniques f x = case x of
   DynamicLinkerLabel dlli clbl -> DynamicLinkerLabel dlli <$> mapInternalNonDetUniques f clbl
   PicBaseLabel -> pure PicBaseLabel
   DeadStripPreventer clbl -> DeadStripPreventer <$> mapInternalNonDetUniques f clbl
-  HpcTicksLabel mod -> pure $ HpcTicksLabel mod
+  HpcTicksLabel mod' -> pure $ HpcTicksLabel mod'
   SRTLabel unique -> SRTLabel <$> f unique
   LargeBitmapLabel unique -> LargeBitmapLabel <$> f unique
 -- This is called *a lot* if renaming Cmm uniques, and won't specialise without this pragma:

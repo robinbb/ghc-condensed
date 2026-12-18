@@ -815,17 +815,17 @@ check_syn_tc_app (ve@ValidityEnv{ ve_ctxt = ctxt, ve_expand = expand })
     tc_arity  = tyConArity tc
 
     check_arg :: ExpandMode -> KindOrType -> TcM ()
-    check_arg expand =
-      check_arg_type (isTypeSynonymTyCon tc) (ve{ve_expand = expand})
+    check_arg expand' =
+      check_arg_type (isTypeSynonymTyCon tc) (ve{ve_expand = expand'})
 
     check_args_only, check_expansion_only :: ExpandMode -> TcM ()
-    check_args_only expand = mapM_ (check_arg expand) tys
+    check_args_only expand'' = mapM_ (check_arg expand'') tys
 
-    check_expansion_only expand
+    check_expansion_only expand1
       = assertPpr (isTypeSynonymTyCon tc) (ppr tc) $
         case coreView ty of
          Just ty' -> addErrCtxt (TySynErrCtxt tc) $
-                     check_type (ve{ve_expand = expand}) ty'
+                     check_type (ve{ve_expand = expand1}) ty'
          Nothing  -> pprPanic "check_syn_tc_app" (ppr ty)
 
 {-
@@ -1079,9 +1079,9 @@ check_pred_ty :: TidyEnv -> DynFlags -> UserTypeCtxt -> ExpandMode
               -> PredType -> TcM ()
 -- Check the validity of a predicate in a signature
 -- See Note [Validity checking for constraints]
-check_pred_ty env dflags ctxt expand pred
-  = do { check_type ve pred
-       ; check_pred_help False env dflags ctxt pred }
+check_pred_ty env dflags ctxt expand pred'
+  = do { check_type ve pred'
+       ; check_pred_help False env dflags ctxt pred' }
   where
     rank | xopt LangExt.QuantifiedConstraints dflags
          = ArbitraryRank
@@ -1098,19 +1098,19 @@ check_pred_help :: Bool    -- True <=> under a type synonym
                 -> TidyEnv
                 -> DynFlags -> UserTypeCtxt
                 -> PredType -> TcM ()
-check_pred_help under_syn env dflags ctxt pred
-  | Just pred' <- coreView pred  -- Switch on under_syn when going under a
+check_pred_help under_syn env dflags ctxt pred''
+  | Just pred' <- coreView pred''  -- Switch on under_syn when going under a
                                  -- synonym (#9838, yuk)
   = check_pred_help True env dflags ctxt pred'
 
   | otherwise  -- A bit like classifyPredType, but not the same
                -- E.g. we treat (~) like (~#); and we look inside tuples
-  = case classifyPredType pred of
+  = case classifyPredType pred'' of
       ClassPred cls tys
-        | isCTupleClass cls   -> check_tuple_pred under_syn env dflags ctxt pred tys
-        | otherwise           -> check_class_pred env ctxt pred cls tys
+        | isCTupleClass cls   -> check_tuple_pred under_syn env dflags ctxt pred'' tys
+        | otherwise           -> check_class_pred env ctxt pred'' cls tys
 
-      EqPred _ _ _      -> pprPanic "check_pred_help" (ppr pred)
+      EqPred _ _ _      -> pprPanic "check_pred_help" (ppr pred'')
               -- EqPreds, such as (t1 ~# t2) or (t1 ~R# t2), don't even have kind Constraint
               -- and should never appear before the '=>' of a type.  Thus
               --     f :: (a ~# b) => blah
@@ -1119,13 +1119,13 @@ check_pred_help under_syn env dflags ctxt pred
               -- to box such constraints in GHC.Tc.Utils.TcType.pickQuantifiablePreds, as described
               -- in Note [Lift equality constraints when quantifying] in GHC.Tc.Solver
 
-      ForAllPred _ theta head -> check_quant_pred env dflags ctxt pred theta head
+      ForAllPred _ theta head -> check_quant_pred env dflags ctxt pred'' theta head
       _                       -> return ()
 
 check_quant_pred :: TidyEnv -> DynFlags -> UserTypeCtxt
                  -> PredType -> ThetaType -> PredType -> TcM ()
-check_quant_pred env dflags ctxt pred theta head_pred
-  = addErrCtxt (QuantifiedCtCtxt pred) $
+check_quant_pred env dflags ctxt pred' theta head_pred
+  = addErrCtxt (QuantifiedCtCtxt pred') $
     do { -- Check the instance head
          case classifyPredType head_pred of
                                  -- SigmaCtxt tells checkValidInstHead that
@@ -1138,7 +1138,7 @@ check_quant_pred env dflags ctxt pred theta head_pred
                                -- in check_pred_ty
             IrredPred {}      | hasTyVarHead head_pred
                               -> return ()
-            _                 -> failWithTcM (env, TcRnBadQuantPredHead (tidyType env pred))
+            _                 -> failWithTcM (env, TcRnBadQuantPredHead (tidyType env pred'))
 
          -- Check for termination
        ; unless (xopt LangExt.UndecidableInstances dflags) $
@@ -1146,10 +1146,10 @@ check_quant_pred env dflags ctxt pred theta head_pred
     }
 
 check_tuple_pred :: Bool -> TidyEnv -> DynFlags -> UserTypeCtxt -> PredType -> [PredType] -> TcM ()
-check_tuple_pred under_syn env dflags ctxt pred ts
+check_tuple_pred under_syn env dflags ctxt pred' ts
   = do { -- See Note [ConstraintKinds in predicates]
          checkTcM (under_syn || xopt LangExt.ConstraintKinds dflags)
-                  (env, TcRnIllegalTupleConstraint (tidyType env pred))
+                  (env, TcRnIllegalTupleConstraint (tidyType env pred'))
        ; mapM_ (check_pred_help under_syn env dflags ctxt) ts }
     -- This case will not normally be executed because without
     -- -XConstraintKinds tuple types are only kind-checked as *
@@ -1168,7 +1168,7 @@ e.g.   module A where
 -------------------------
 check_class_pred :: TidyEnv -> UserTypeCtxt
                  -> PredType -> Class -> [TcType] -> TcM ()
-check_class_pred env ctxt pred cls tys
+check_class_pred env ctxt pred' cls tys
   | isEqualityClass cls  -- (~) and (~~) and Coercible are classified as classes,
                          -- but here we want to treat them as equalities
   = -- Equational constraints are valid in all contexts, so just do nothing
@@ -1178,7 +1178,7 @@ check_class_pred env ctxt pred cls tys
 
   | isIPClass cls
   = do { check_arity
-       ; checkTcM (okIPCtxt ctxt) (env, TcRnIllegalImplicitParam (tidyType env pred)) }
+       ; checkTcM (okIPCtxt ctxt) (env, TcRnIllegalImplicitParam (tidyType env pred')) }
 
   | otherwise     -- Includes Coercible
   = check_arity
@@ -1649,8 +1649,8 @@ instances only in the defining module.
 
 validDerivPred :: PatersonSize -> PredType -> Bool
 -- See Note [Valid 'deriving' predicate]
-validDerivPred head_size pred
-  = case classifyPredType pred of
+validDerivPred head_size pred'
+  = case classifyPredType pred' of
             EqPred {}     -> False  -- Reject equality constraints (VD2)
             ForAllPred {} -> False  -- Rejects quantified predicates (VD2)
 
@@ -1660,8 +1660,8 @@ validDerivPred head_size pred
                   -- See the wrinkle about visible arguments in (VD2)
                   visible_tys = filterOutInvisibleTypes (classTyCon cls) tys
 
-            IrredPred {} -> check_size (pSizeType pred)        -- (VD1)
-                         && isEmptyUniqSet (tyConsOfType pred) -- (VD2)
+            IrredPred {} -> check_size (pSizeType pred')        -- (VD1)
+                         && isEmptyUniqSet (tyConsOfType pred') -- (VD2)
 
   where
     check_size pred_size = isNothing (pred_size `ltPatersonSize` head_size)
@@ -1813,8 +1813,8 @@ splitInstTyForValidity = split_context [] . drop_foralls
     -- This is like 'tcSplitPhiTy', except that it does not look through type
     -- synonyms.
     split_context :: ThetaType -> Type -> (ThetaType, Type)
-    split_context preds (FunTy { ft_af = af, ft_arg = pred, ft_res = tau })
-      | isInvisibleFunArg af = split_context (pred:preds) tau
+    split_context preds (FunTy { ft_af = af, ft_arg = pred', ft_res = tau })
+      | isInvisibleFunArg af = split_context (pred':preds) tau
     split_context preds ty = (reverse preds, ty)
 
 checkInstTermination :: ThetaType -> TcPredType -> TcM ()
@@ -1834,10 +1834,10 @@ checkInstTermination theta head_pred
    check_preds foralld_tvs preds = mapM_ (check foralld_tvs) preds
 
    check :: VarSet -> PredType -> TcM ()
-   check foralld_tvs pred
-     = case classifyPredType pred of
+   check foralld_tvs pred'
+     = case classifyPredType pred' of
          EqPred {}      -> return ()  -- See #4200.
-         IrredPred {}   -> check2 (pSizeTypeX foralld_tvs pred)
+         IrredPred {}   -> check2 (pSizeTypeX foralld_tvs pred')
 
          ClassPred cls tys
            | isCTupleClass cls  -- See Note [Tuples in checkInstTermination]
@@ -1854,7 +1854,7 @@ checkInstTermination theta head_pred
       where
         check2 pred_size
           = case pred_size `ltPatersonSize` head_size of
-              Just pc_failure -> failWithTc $ TcRnPatersonCondFailure pc_failure InInstanceDecl pred head_pred
+              Just pc_failure -> failWithTc $ TcRnPatersonCondFailure pc_failure InInstanceDecl pred' head_pred
               Nothing         -> return ()
 
 {- Note [Instances and constraint synonyms]
@@ -2721,9 +2721,9 @@ checkTyConTelescope tc
     (_, bad_scope) = foldl add_one (emptyVarSet, False) tcbs
 
     add_one :: TelescopeAcc -> TyConBinder -> TelescopeAcc
-    add_one (bound, bad_scope) tcb
+    add_one (bound, bad_scope') tcb
       = ( bound `extendVarSet` tv
-        , bad_scope || not (isEmptyVarSet (fkvs `minusVarSet` bound)) )
+        , bad_scope' || not (isEmptyVarSet (fkvs `minusVarSet` bound)) )
       where
         tv = binderVar tcb
         fkvs = tyCoVarsOfType (tyVarKind tv)

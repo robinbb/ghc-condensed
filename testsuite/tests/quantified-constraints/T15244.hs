@@ -12,7 +12,7 @@ foo a b = a == b
 -- Works
 
 -- Two quantified instances fail with double ambiguity check errors
-bar :: (forall t . Eq (a t), forall t . Eq (b t), a ~ b) => a t -> b t -> Bool
+bar :: (forall t' . Eq (a t'), forall t'' . Eq (b t''), a ~ b) => a t -> b t -> Bool
 bar a b = a == b
 -- Minimal.hs:11:8: error:
 --     • Could not deduce (Eq (b t1))

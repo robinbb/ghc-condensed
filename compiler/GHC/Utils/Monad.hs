@@ -185,11 +185,11 @@ mapAccumLM_List
 {-# INLINE mapAccumLM_List #-}
 mapAccumLM_List f s = go s
   where
-    go s (x:xs) = do
-      (s1, x')  <- f s x
+    go s' (x:xs) = do
+      (s1, x')  <- f s' x
       (s2, xs') <- go s1 xs
       return    (s2, x' : xs')
-    go s [] = return (s, [])
+    go s'' [] = return (s'', [])
 
 mapAccumLM_NonEmpty
  :: Monad m

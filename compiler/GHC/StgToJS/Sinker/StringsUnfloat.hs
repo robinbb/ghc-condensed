@@ -52,7 +52,7 @@ unfloatStringLits' stringLits allBindings = (binderWithoutChanges ++ binderWithU
           (i, rhs) <- bnds
           pure $ case processStgRhs rhs of
             Nothing -> Left (i, rhs)
-            Just (rhs', names) -> Right ((i, rhs'), names)
+            Just (rhs', names'') -> Right ((i, rhs'), names'')
     substituteStringLit x@(StgNonRec binder rhs)
       = maybe (Left x)
         (\(body', names) -> Right (StgNonRec binder body', names))
@@ -98,7 +98,7 @@ unfloatStringLits' stringLits allBindings = (binderWithoutChanges ++ binderWithU
         splitAlts alt@(GenStgAlt con bndrs rhs) =
           case processStgExpr rhs of
             Nothing -> Left alt
-            Just (alt', names) -> Right (GenStgAlt con bndrs alt', names)
+            Just (alt', names1) -> Right (GenStgAlt con bndrs alt', names1)
 
     -- No args
     processStgExpr (StgApp _ []) = Nothing
@@ -151,5 +151,5 @@ selectStringLitsForUnfloat usedOnceStringLits stringLits = alwaysUnfloat `plusUF
     alwaysUnfloatStringLits = filterUFM $ \b -> BS.length b < STRING_LIT_MAX_LENGTH
 
     selectUsedOnceStringLits :: UniqSet Name -> UniqFM Name ByteString -> UniqFM Name ByteString
-    selectUsedOnceStringLits usedOnceStringLits stringLits =
-      stringLits `intersectUFM` getUniqSet usedOnceStringLits
+    selectUsedOnceStringLits usedOnceStringLits' stringLits' =
+      stringLits' `intersectUFM` getUniqSet usedOnceStringLits'

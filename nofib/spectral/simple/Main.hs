@@ -427,7 +427,7 @@ make_viscosity p (u', w') (r', z') alpha' rho' =
        } in strictArrays_2 (q', d)
 
 polynomial ::  (Array (Int, Int) (DblArray)) -> Int -> (Array Int Double) -> (Array Int Double) -> Double -> Double -> Double
-polynomial g degree rho_table theta_table rho_value theta_value =
+polynomial g degree rho_table' theta_table' rho_value theta_value =
 
    let {
        table_search table value =
@@ -438,8 +438,8 @@ polynomial g degree rho_table theta_table rho_value theta_value =
               } in if value > (table!high) then
                      high + 1 else if value <= (table!low) then
                                      low else search_down high ;
-       rho_index = table_search rho_table rho_value ;
-       theta_index = table_search theta_table theta_value ;
+       rho_index = table_search rho_table' rho_value ;
+       theta_index = table_search theta_table' theta_value ;
        a = g!(rho_index, theta_index)
        } in sum_list [ ((a!(i, j)) * rho_value ^ (i::Int))
                        * theta_value ^ j | i <- [0..degree],j <-
@@ -448,15 +448,15 @@ polynomial g degree rho_table theta_table rho_value theta_value =
 zonal_pressure :: Double -> Double -> Double
 zonal_pressure rho_value theta_value =
    let {
-       (g, degree, rho_table, theta_table) = extract_pressure_tables_from_constants
-       } in polynomial g degree rho_table theta_table
+       (g, degree, rho_table', theta_table') = extract_pressure_tables_from_constants
+       } in polynomial g degree rho_table' theta_table'
                rho_value theta_value
 
 zonal_energy :: Double -> Double -> Double
 zonal_energy rho_value theta_value =
    let {
-       (g, degree, rho_table, theta_table) = extract_energy_tables_from_constants
-       } in polynomial g degree rho_table theta_table
+       (g, degree, rho_table', theta_table') = extract_energy_tables_from_constants
+       } in polynomial g degree rho_table' theta_table'
                rho_value theta_value
 
 dx :: Double
@@ -563,9 +563,9 @@ make_gamma (r', z') cc succeeding adjacent =
               z2 = z'!zone_corner_southeast (adjacent zone) ;
               cross_section = ((0.5::Double) * (r1 + r2)) * ((r1 - r2) ^ (2::Int)
                               + (z1 - z2) ^ (2::Int)) ;
-              (c1, c2) = (cc!zone, cc!succeeding zone) ;
+              (c1', c2) = (cc!zone, cc!succeeding zone) ;
               specific_conductivity =
-                 (((2.0::Double) * c1) * c2) / (c1 + c2)
+                 (((2.0::Double) * c1') * c2) / (c1' + c2)
               } in cross_section * specific_conductivity
        } in strictArray (array (pHbounds dimension_all_zones)
              ([zone=: interior_gamma zone
@@ -709,13 +709,13 @@ compute_energy_error (u', w') (r', z') p' q' epsilon' theta' rho' alpha' gamma_k
               (r1, r2) = (r'!node1, r'!node2) ;
               (z1, z2) = (z'!node1, z'!node2) ;
               (u1, u2) = (p'!node1, p'!node2) ;
-              (w1, w2) = (z'!node1, z'!node2) ;
+              (w1', w2') = (z'!node1, z'!node2) ;
               (p1, p2) = (p'!node1, p'!node2) ;
               (q1, q2) = (q'!node1, q'!node2) ;
               force = (0.5::Double) * (((p1 + p2) + q1) + q2) ;
               radius = (0.5::Double) * (r1 + r2) ;
               area = (0.5::Double) * ((r1 - r2) * (u1 - u2)
-                     - (z1 - z2) * (w1 - w2))
+                     - (z1 - z2) * (w1' - w2'))
               } in ((force * radius) * area) * deltat ;
        north_line = [ ((i, j), (k, l)) | k <- [kmin],l <- [lmin + 1..lmax],
                                          (i, j) <- [west (k, l)] ] ;

@@ -264,7 +264,7 @@ prop_monadFix_ls val ta ti =
   where
     fact :: Int -> (Int -> Int) -> Int -> Int
     fact x _ 0 = x + 1
-    fact x f n = x + n * f ((n - 1) `mod` 23)
+    fact x f' n = x + n * f' ((n - 1) `mod` 23)
 
     f :: (Int -> Int) -> Int -> Tree (Int -> Int)
     f q y = let t = apply ti y
@@ -343,7 +343,7 @@ prop_last_path t = Foldable1.last (replace t) === Foldable1.last t
     replace (Node x ts) = Node x (replaces ts)
     replaces :: [Tree a] -> [Tree a]
     replaces [] = []
-    replaces [t] = [replace t]
+    replaces [t'] = [replace t']
     replaces (_:ts) = error "error tree" : replaces ts
 
 prop_foldrMap1 :: Tree A -> Property
@@ -402,7 +402,7 @@ prop_unfoldForestM ts =
   xs === concatMap toList ts'
   where
     (xs, ts') = T.unfoldForestM f ts
-    f (Node x ts) = ([x], (x, ts))
+    f (Node x ts'') = ([x], (x, ts''))
 
 prop_unfoldTreeM_BF :: Tree A -> Property
 prop_unfoldTreeM_BF t =

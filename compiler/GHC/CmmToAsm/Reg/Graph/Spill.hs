@@ -146,11 +146,11 @@ regSpill_top platform regSlotMap cmm
         patchLiveSlot
                 :: BlockMap IntSet -> BlockId -> Regs -> BlockMap IntSet
 
-        patchLiveSlot slotMap blockId regsLive
+        patchLiveSlot slotMap blockId' regsLive
          = let
                 -- Slots that are already recorded as being live.
                 curSlotsLive    = fromMaybe IntSet.empty
-                                $ mapLookup blockId slotMap
+                                $ mapLookup blockId' slotMap
 
                 moreSlotsLive   = IntSet.fromList
                                 $ mapMaybe (lookupUFM regSlotMap . regWithFormat_reg)
@@ -159,7 +159,7 @@ regSpill_top platform regSlotMap cmm
                     -- See Note [Unique Determinism and code generation]
 
                 slotMap'
-                 = mapInsert blockId (IntSet.union curSlotsLive moreSlotsLive)
+                 = mapInsert blockId' (IntSet.union curSlotsLive moreSlotsLive)
                              slotMap
 
            in   slotMap'

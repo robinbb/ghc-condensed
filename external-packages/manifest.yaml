@@ -73,6 +73,8 @@ packages:
     ErrorMessages that are used at more than one type, or passed where a
     polymorphic argument is expected, take signatures, with a forall on the
     enclosing signature where theirs mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler
+    and -Wno-name-shadowing is gone with the flag, so 2 files drop it.
 
 - name: algebraic-graphs
   version: '0.8'
@@ -93,6 +95,9 @@ packages:
     Later hunk: this compiler's base has no head, tail, init or last, so
     their uses are written with Data.List.NonEmpty through nonEmpty, the
     error written out, and the flags go with the category.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 10 modules rename their inner bindings; -Wno-name-shadowing is gone
+    with the flag, so 1 file drops it.
 - name: ansi-terminal
   version: 1.1.5
   tier: 1
@@ -214,6 +219,8 @@ packages:
     compiler, so the two `string` statements of the test suite's
     QC.IPv6.Internal discard their results with `_ <-`, the package's style;
     the cabal, libtests and purescript copies carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: base-compat
   version: 0.15.0
@@ -316,6 +323,10 @@ packages:
     fmap equations; the three project copies carry the same edit.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; -Wno-name-shadowing is gone with
+    the flag, so 1 file drops it; the cabal, libtests, purescript copies
+    carry the same edit.
 
 - name: binary-tests
   version: 0.8.9.3
@@ -504,6 +515,9 @@ packages:
     argument is expected, take signatures, with a forall on the enclosing
     signature where theirs mention its type variables; the libtests copy
     carries the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 3 modules rename their inner bindings; the libtests copy carries the
+    same edit.
 
 - name: clock
   version: 0.8.4
@@ -526,6 +540,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type; the cabal, purescript copies carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
   reason: >-
     the property Seconds truncate is Nano truncate is falsified by -1.000000000,
     a boundary case of the test itself; nothing in it touches what this compiler
@@ -561,6 +577,9 @@ packages:
     error in this compiler, so the 2 dead definitions of Data/Colour/CIE.hs
     join the export list; the copies under projects/*/vendored/ carry the
     same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 8 modules rename their inner bindings; the cabal, libtests,
+    purescript copies carry the same edit.
 
 - name: comonad
   version: 5.0.10
@@ -672,6 +691,9 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the 1 dead definition of
     src/Data/Algorithm/DiffContext.hs joins the export list.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings; the cabal copy carries the
+    same edit.
 
 - name: directory-tests
   version: 1.3.10.1
@@ -783,6 +805,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 7 modules rename their inner bindings.
 - name: fgl
   version: 5.8.3.1
   tier: 1
@@ -856,6 +880,8 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     ListBy, Step, Wildcard write the pattern variables nothing uses as
     wildcards
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 6 modules rename their inner bindings.
 - name: free
   version: '5.2'
   tier: 1
@@ -958,6 +984,9 @@ packages:
     examples/generic-random-examples.cabal goes.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the libtests copy carries the
+    same edit.
 
 - name: generically
   version: 0.1.1
@@ -1021,6 +1050,8 @@ packages:
     deliberate exception to the no-modification rule: an unexported
     top-level definition that nothing uses is an error in this compiler, so
     8 dead definitions of Happstack/Lite.hs join the export list and its toResponse, a re-export of the server's under the same name, goes.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: happstack-server
   version: 7.9.5
@@ -1057,6 +1088,8 @@ packages:
     and the flags go with the category.
     Later hunk: an unused pattern variable is an error in this compiler, so
     Monads writes the pattern variables nothing uses as wildcards
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 3 modules rename their inner bindings.
 - name: happstack-static-routing
   version: 0.7.0.1
   tier: 1
@@ -1166,6 +1199,9 @@ packages:
     tabs in 2 modules are spaces up to the next tab stop, as the lexer read
     them; tabs in comments and strings stay; the purescript copy carries the
     same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 6 modules rename their inner bindings; the cabal, libtests,
+    purescript copies carry the same edit.
 
 - name: hashable
   version: 1.5.1.0
@@ -1233,6 +1269,10 @@ packages:
     Later hunk: a tab character in code is an error in this compiler, so 1
     tab in 1 module is spaces up to the next tab stop, as the lexer read it;
     tabs in comments and strings stay.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; -Wno-name-shadowing is gone with
+    the flag, so 1 file drops it; the cabal, libtests copies carry the same
+    edit.
 
 - name: haskell-src-exts
   version: 1.24.0
@@ -1279,6 +1319,8 @@ packages:
     passed where a polymorphic argument is expected, take signatures, with a
     forall on the enclosing signature where theirs mention its type
     variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 4 modules rename their inner bindings.
 - name: haskell-src-meta
   version: 0.8.16
   tier: 1
@@ -1332,6 +1374,8 @@ packages:
     Later hunk: nor `GADTs`, `GADTSyntax` or `ExistentialQuantification`,
     so Extensions.hs maps haskell-src-exts's `GADTs` and
     `ExistentialQuantification` to `Nothing` and drops the reverse mappings.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 3 modules rename their inner bindings.
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -1637,6 +1681,9 @@ packages:
     the same edit.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; -Wno-name-shadowing is gone with
+    the flag, so 1 file drops it; the libtests copy carries the same edit.
 - name: hspec-discover
   version: 2.11.18
   tier: 1
@@ -1662,6 +1709,9 @@ packages:
     Later hunk: the -fno-warn- spelling and the alias -Wwarnings-deprecations
     are gone from this compiler, so the Spec header Run.hs writes says
     -Wno-deprecations, in both copies.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the libtests copy carries the
+    same edit.
 - name: hspec-expectations
   version: 0.8.4
   tier: 1
@@ -1704,6 +1754,8 @@ packages:
     and the flags go with the category.
     Later hunk: an unused pattern variable is an error in this compiler, so
     Html writes the pattern variables nothing uses as wildcards
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: HUnit
   version: 1.6.2.0
   tier: 1
@@ -1787,6 +1839,9 @@ packages:
     PureScript's 0.6.5 copy carries the same edit.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; -Wno-name-shadowing is gone with
+    the flag, so 1 file drops it; the purescript copy carries the same edit.
 
 - name: js-dgtable
   version: 0.5.2
@@ -2098,6 +2153,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type; the cabal, libtests, purescript copies carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: nothunks
   version: 0.3.2
   tier: 1
@@ -2194,6 +2251,8 @@ packages:
     passed where a polymorphic argument is expected, take signatures, with a
     forall on the enclosing signature where theirs mention its type
     variables; the cabal, libtests, purescript copies carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: os-string-tests
   version: 2.0.8
   tier: 1
@@ -2223,6 +2282,9 @@ packages:
     deliberate exception to the no-modification rule: Control.Parallel.Strategies.parListChunk
     ties its knot with mfix rather than mdo, since this compiler has no recursive
     do-notation
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the cabal, libtests copies carry
+    the same edit.
 - name: parsec-tests
   version: 3.1.18.0
   tier: 1
@@ -2271,6 +2333,9 @@ packages:
     error in this compiler, so the 1 dead definition of Text/Show/Html.hs
     joins the export list; the copies under projects/*/vendored/ carry the
     same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the cabal copy carries the same
+    edit.
 
 - name: pretty-tests
   version: 1.1.3.6
@@ -2436,6 +2501,9 @@ packages:
     a polymorphic argument is expected, take signatures, with a forall on
     the enclosing signature where theirs mention its type variables; the
     cabal, libtests, purescript copies carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 8 modules rename their inner bindings; the cabal, libtests,
+    purescript copies carry the same edit.
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -2454,6 +2522,9 @@ packages:
     error in this compiler, so the 1 dead definition of
     src/Test/QuickCheck/Classes/Eq.hs joins the export list; the copies
     under projects/*/vendored/ carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the libtests copy carries the
+    same edit.
 
 - name: quickcheck-instances
   version: '0.4'
@@ -2542,6 +2613,9 @@ packages:
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Text/Regex/Base/Context.hs get an error
     alternative; the cabal, libtests, PureScript copies carry the same edit
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the cabal, libtests, purescript
+    copies carry the same edit.
 - name: regex-posix
   version: 0.96.0.2
   tier: 1
@@ -2599,6 +2673,9 @@ packages:
     argument is expected, take signatures, with a forall on the enclosing
     signature where theirs mention its type variables; the cabal, purescript
     copies carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings; the cabal, purescript copies
+    carry the same edit.
 - name: safe
   version: 0.3.21
   tier: 1
@@ -2620,6 +2697,9 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     Safe writes the pattern variables nothing uses as wildcards; the
     purescript copy carries the same edit
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 - name: scientific
   version: 0.3.10.0
   tier: 1
@@ -2809,6 +2889,8 @@ packages:
     Development.Ninja.All that are used at more than one type, or passed
     where a polymorphic argument is expected, take signatures, with a forall
     on the enclosing signature where theirs mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 76 modules rename their inner bindings.
 
 - name: shakespeare
   version: 2.2.0
@@ -2868,6 +2950,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 5 modules rename their inner bindings.
 
 - name: ShellCheck
   version: 0.11.0
@@ -2950,6 +3034,8 @@ packages:
     mention its type variables; Formatter.Diff's `fromIntegral` on the array
     bound, an identity once the local array is monomorphic, is dropped with
     its import item.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 20 modules rename their inner bindings.
 
 - name: shelly
   version: 1.12.1.1
@@ -2999,6 +3085,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings.
 - name: splitmix
   version: 0.1.3.2
   tier: 1
@@ -3102,6 +3190,9 @@ packages:
     take signatures, with a forall on the enclosing signature where theirs
     mention its type variables; the libtests, purescript copies carry the
     same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 10 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 
 - name: system-filepath
   version: 0.4.14.1
@@ -3149,6 +3240,9 @@ packages:
     get an error alternative; the cabal file loses
     -Wincomplete-uni-patterns, a flag this compiler lacks; the cabal,
     libtests, PureScript copies carry the same edit
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the cabal, libtests copies carry
+    the same edit.
 - name: tasty-bench
   version: 0.5.1
   tier: 1
@@ -3233,6 +3327,8 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests copies
     carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: tasty-smallcheck
   version: 0.8.2
   tier: 1
@@ -3381,6 +3477,9 @@ packages:
     edit.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 4 modules rename their inner bindings; the cabal, libtests,
+    purescript copies carry the same edit.
 
 - name: th-compat
   version: 0.1.7
@@ -3731,6 +3830,9 @@ packages:
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its; the cabal, purescript
     copies carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 8 modules rename their inner bindings; the cabal, libtests,
+    purescript copies carry the same edit.
   tests: false
   reason: >-
     test suite vector-doctest, vector-inspection needs doctest, tasty-inspection-testing
@@ -3784,6 +3886,8 @@ packages:
     `data` instead.
     Later hunk: the TypesUnused expectation carries the positions its
     fixture's declarations moved to when the TypeFamilies pragma went.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: wherefrom-compat
   version: 0.2.0.0
@@ -3887,6 +3991,9 @@ packages:
     explicitly, 7 under void, 2 bound to a wildcard (_ <- e), the imports
     adjusted; the cabal file loses -Wno-unused-do-bind, a flag this compiler
     lacks.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 7 modules rename their inner bindings; -Wno-name-shadowing is gone
+    with the flag, so 1 file drops it.
 - name: aeson-pretty
   version: 0.8.11
   tier: 2
@@ -3968,6 +4075,9 @@ packages:
     1582 tabs in 57 modules are spaces up to the next tab stop, as the lexer
     read them; tabs in comments and strings stay; the purescript copy
     carries the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the purescript copy carries the
+    same edit.
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -4032,6 +4142,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: asn1-parse
   version: 0.9.5
   tier: 2
@@ -4243,6 +4355,9 @@ packages:
     Later hunk: a strictness flag on an unlifted field is an error in this
     compiler, so Basement.UTF8.Table's `unTable` loses its bang; the
     purescript copy carries the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 6 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 
 - name: bimap
   version: 0.5.0
@@ -4409,6 +4524,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler
+    and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 - name: cabal-benchmarks
   version: '3'
   tier: 2
@@ -4852,6 +4969,8 @@ packages:
     used at more than one type, or passed where a polymorphic argument is
     expected, take signatures, with a forall on the enclosing signature
     where theirs mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 17 modules rename their inner bindings.
 
 - name: commonmark
   version: 0.3.1
@@ -4986,6 +5105,9 @@ packages:
     polymorphic argument is expected, take signatures, with a forall on the
     enclosing signature where theirs mention its type variables; the
     purescript copy carries the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the purescript copy carries the
+    same edit.
 - name: conduit-extra
   version: 1.3.8
   tier: 2
@@ -5024,6 +5146,8 @@ packages:
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings.
 - name: config-ini
   version: 0.2.7.0
   tier: 2
@@ -5042,6 +5166,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: control-monad-free
   version: 0.6.2
   tier: 2
@@ -5059,6 +5185,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: convertible
   version: 1.1.1.1
   tier: 2
@@ -5131,6 +5259,8 @@ packages:
     error in this compiler, so the 2 dead definitions of
     src/Codec/Encryption/DESAux.hs, src/Codec/Encryption/RSA/NumberTheory.hs
     join the export lists.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: crypto-api
   version: 0.13.3
@@ -5175,6 +5305,8 @@ packages:
     (MonoLocalBinds is hard-coded on), so the `fromIntegral` of
     Crypto.Classes and Crypto.Modes that a now-monomorphic local makes an
     identity, an error here, is dropped.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 5 modules rename their inner bindings.
 
 - name: crypto-pubkey-types
   version: 0.4.3
@@ -5203,6 +5335,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: cryptohash-md5
   version: 0.11.101.0
@@ -5259,6 +5393,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 2
     modules lose their fromIntegral, realToFrac, toInteger or toRational
     calls at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings.
 
 - name: crypton-asn1-encoding
   version: 0.10.0
@@ -5373,6 +5509,8 @@ packages:
     Data.X509.PrivateKey that are used at more than one type, or passed
     where a polymorphic argument is expected, take signatures, with a forall
     on the enclosing signature where theirs mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: crypton-x509-store
   version: 1.10.0
   tier: 2
@@ -5463,6 +5601,9 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type; the purescript copy carries the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 3 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 
 - name: cryptostore
   version: 0.6.0.0
@@ -5514,6 +5655,8 @@ packages:
     a pattern binding or a lambda whose pattern can fail is an error in this
     compiler, so the matches of src/Data/CircularList/Internal.hs get an
     error alternative
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: data-default
   version: 0.8.0.2
   tier: 2
@@ -5669,6 +5812,8 @@ packages:
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 17 such statements in 2 modules discard the result
     explicitly, 17 bound to a wildcard (_ <- e), the imports adjusted.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 3 modules rename their inner bindings.
 - name: doctemplates
   version: 0.11.1
   tier: 2
@@ -5804,6 +5949,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 41
     modules lose their fromIntegral, realToFrac, toInteger or toRational
     calls at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings.
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -5951,6 +6098,8 @@ packages:
     at one type.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 5 modules have wildcards for theirs.
+    Later hunk: a binding that shadows another is an error in this compiler
+    and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 
 - name: generics-sop
   version: 0.5.1.4
@@ -5982,6 +6131,9 @@ packages:
     sdist: ghc-hs-meta-0.1.5.0
   note: no tag for 0.1.5.0 in https://github.com/zacwood9/ghc-hs-meta.git
   tests: false
+  patched: >-
+    A binding that shadows another is an error in this compiler and
+    -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 - name: ghc-paths
   version: 0.1.0.12
   tier: 2
@@ -6095,6 +6247,8 @@ packages:
     no head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: hakyll
   version: 4.17.0.0
   tier: 2
@@ -6175,6 +6329,8 @@ packages:
     Later hunk: a tab character in code is an error in this compiler, so 1
     tab in 1 module is spaces up to the next tab stop, as the lexer read it;
     tabs in comments and strings stay.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: happstack-hamlet
   version: 7.0.4
@@ -6416,6 +6572,8 @@ packages:
     passed where a polymorphic argument is expected, take signatures, with a
     forall on the enclosing signature where theirs mention its type
     variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 5 modules rename their inner bindings.
 
 - name: hledger-flow
   version: 0.18.0
@@ -6462,6 +6620,8 @@ packages:
     head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 5 modules rename their inner bindings.
 - name: hledger-interest
   version: 1.6.7
   tier: 2
@@ -6527,6 +6687,8 @@ packages:
     are used at more than one type, or passed where a polymorphic argument
     is expected, take signatures, with a forall on the enclosing signature
     where theirs mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 5 modules rename their inner bindings.
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -6577,6 +6739,8 @@ packages:
     compiler, so 8 such statements in 1 module discard the result
     explicitly, 8 under void, the imports adjusted; the cabal file loses
     -Wno-unused-do-bind, a flag this compiler lacks.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: hledger-web
   version: 1.52.4
   tier: 2
@@ -6649,6 +6813,8 @@ packages:
     Later hunk: a tab character in code is an error in this compiler, so 33
     tabs in 6 modules are spaces up to the next tab stop, as the lexer read
     them; tabs in comments and strings stay.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: hslua-cli
   version: 1.4.4
   tier: 2
@@ -6806,6 +6972,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: HStringTemplate
   version: 0.8.8
   tier: 2
@@ -6841,6 +7009,8 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the 4 dead definitions of
     src/Text/HTML/TagStream.hs join the export list.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: HTTP
   version: 4000.5.0
@@ -6934,6 +7104,8 @@ packages:
     passed where a polymorphic argument is expected, take signatures, with a
     forall on the enclosing signature where theirs mention its type
     variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 7 modules rename their inner bindings.
 - name: http-client-tls
   version: 0.4.0
   tier: 2
@@ -7144,6 +7316,8 @@ packages:
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 3 such statements in 1 module discard the result
     explicitly, 3 bound to a wildcard (_ <- e), the imports adjusted.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: ixset-typed
   version: '0.6'
@@ -7214,6 +7388,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings.
 
 - name: json
   version: '0.11'
@@ -7271,6 +7447,8 @@ packages:
     with a forall on the enclosing signature where theirs mention its type
     variables; a `fromIntegral` that a now-monomorphic local makes an
     identity, an error here, is dropped too.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: jwt
   version: 0.12.0
   tier: 2
@@ -7284,6 +7462,8 @@ packages:
   patched: >-
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: a binding that shadows another is an error in this compiler
+    and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 - name: libyaml
   version: 0.1.4
   tier: 2
@@ -7318,6 +7498,9 @@ packages:
     sdist: lift-type-0.1.2.0
   note: no tag for 0.1.2.0 in https://github.com/parsonsmatt/lift-type.git
   tests: false
+  patched: >-
+    A binding that shadows another is an error in this compiler, so 1 module
+    renames its inner bindings.
 - name: linear
   version: 1.23.3
   tier: 2
@@ -7379,6 +7562,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: lucid
   version: 2.11.20260427
   tier: 2
@@ -7402,6 +7587,8 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
     Later hunk: 1 module loses the -Wno-unused-do-bind pragma.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: managed
   version: 1.0.11
   tier: 2
@@ -7452,6 +7639,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests copies
+    carry the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings; the cabal, libtests copies
     carry the same edit.
 
 - name: memory
@@ -7627,6 +7817,8 @@ packages:
     error in this compiler, so the 4 dead definitions of
     testsrc/Globtest.hs, testsrc/Listtest.hs, testsrc/Timetest.hs join the
     export lists.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 8 modules rename their inner bindings.
 
 - name: mmorph
   version: 1.2.2
@@ -7687,6 +7879,9 @@ packages:
     explicitly, 12 under void, the imports adjusted; the cabal files lose
     -Wno-unused-do-bind, a flag this compiler lacks; the purescript copy
     carries the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 - name: monad-peel
   version: '0.3'
   tier: 2
@@ -7992,6 +8187,8 @@ packages:
     mention its type variables.
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -8129,6 +8326,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler
+    and -Wno-name-shadowing is gone with the flag, so 2 files drop it.
 - name: path-io
   version: 1.8.2
   tier: 2
@@ -8161,6 +8360,8 @@ packages:
     hunk: a pattern binding or a lambda whose pattern can fail is an error
     in this compiler, so the matches of Web/PathPieces.hs get an error
     alternative
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: pem
   version: 0.2.4
   tier: 2
@@ -8258,6 +8459,9 @@ packages:
     longer requires the extension.
     Later hunk: nor `GADTs` or `ExistentialQuantification`, which this
     compiler always accepts, so mkPersistWith no longer requires either.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 10 modules rename their inner bindings; -Wno-name-shadowing is gone
+    with the flag, so 2 files drop it.
 
 - name: persistent-template
   version: 2.12.0.0
@@ -8344,6 +8548,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: raw-strings-qq
   version: '1.1'
   tier: 2
@@ -8402,6 +8608,9 @@ packages:
     git: https://github.com/haskell-hvr/regex-compat.git
     tag: v0.95.2.2
   tests: false
+  patched: >-
+    A binding that shadows another is an error in this compiler, so 1 module
+    renames its inner bindings.
 - name: replace-megaparsec
   version: 1.5.0.1
   tier: 2
@@ -8512,6 +8721,8 @@ packages:
     on the enclosing signature where theirs mention its type variables; a
     `fromIntegral` that a now-monomorphic local makes an identity, an error
     here, is dropped too.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: safe-exceptions
   version: 0.1.7.4
   tier: 2
@@ -8578,6 +8789,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: semigroups
   version: 0.20.1
   tier: 2
@@ -8621,6 +8834,9 @@ packages:
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the purescript copy carries the
+    same edit.
 
 - name: servant
   version: 0.20.3.0
@@ -8932,6 +9148,8 @@ packages:
     error written out, and the flags go with the category.
     Later hunk: an unused pattern variable is an error in this compiler, so
     Properties writes the pattern variables nothing uses as wildcards
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: stm-chans
   version: 3.0.0.11
   tier: 2
@@ -8999,6 +9217,8 @@ packages:
     Later hunk: a tab character in code is an error in this compiler, so 7
     tabs in 1 module are spaces up to the next tab stop, as the lexer read
     them; tabs in comments and strings stay.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: string-qq
   version: 0.0.6
   tier: 2
@@ -9024,6 +9244,9 @@ packages:
     compiler, so the matches of Data/ByteString/Lazy/Search/DFA.hs,
     Data/ByteString/Lazy/Search/Internal/BoyerMoore.hs get an error
     alternative; the PureScript copy carries the same edit
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 - name: swagger2
   version: 2.9.1
   tier: 2
@@ -9077,6 +9300,8 @@ packages:
     and cells2 and the zipWith import.
     Later hunk: an unused pattern variable is an error in this compiler, so
     Tabular writes the pattern variables nothing uses as wildcards
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 3 modules rename their inner bindings.
 - name: tagsoup
   version: 0.14.8
   tier: 2
@@ -9115,6 +9340,9 @@ packages:
     TagSoup.Benchmark that are used at more than one type, or passed where a
     polymorphic argument is expected, take signatures, with a forall on the
     enclosing signature where theirs mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 6 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 - name: tar
   version: 0.7.2.0
   tier: 2
@@ -9140,6 +9368,9 @@ packages:
     excepted, which is what the flag hid here, so 4 modules lose
     -Wno-unrecognised-pragmas, a flag this compiler lacks; the cabal copy
     carries the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the cabal copy carries the same
+    edit.
 - name: tasty-hedgehog
   version: 1.4.0.2
   tier: 2
@@ -9206,6 +9437,8 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 4 modules rename their inner bindings.
 - name: text-builder-core
   version: 0.1.1.3
   tier: 2
@@ -9221,6 +9454,8 @@ packages:
     top-level definition that nothing uses is an error in this compiler, so
     the 2 dead definitions of library/TextBuilderCore.hs join the export
     list.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: text-builder-linear
   version: 0.1.4
@@ -9328,6 +9563,8 @@ packages:
     are used at more than one type, or passed where a polymorphic argument
     is expected, take signatures, with a forall on the enclosing signature
     where theirs mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: timeit
   version: '2.0'
   tier: 2
@@ -9378,6 +9615,8 @@ packages:
     one type, or passed where a polymorphic argument is expected, take
     signatures, with a forall on the enclosing signature where theirs
     mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 3 modules rename their inner bindings.
 - name: toml-parser
   version: 2.0.2.0
   tier: 2
@@ -9426,6 +9665,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler
+    and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 - name: typst
   version: 0.12.1
   tier: 2
@@ -9576,6 +9817,9 @@ packages:
     expected, take signatures, with a forall on the enclosing signature
     where theirs mention its type variables; the purescript copy carries the
     same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 14 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 
 - name: universe-base
   version: 1.1.4
@@ -9599,6 +9843,9 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     Helpers writes the pattern variables nothing uses as wildcards; the
     cabal copy carries the same edit
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the cabal copy carries the same
+    edit.
 - name: unix-time
   version: 0.6.0
   tier: 2
@@ -9669,6 +9916,8 @@ packages:
     error alternative Later hunk: this compiler's base has no head, tail,
     init or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: vault
   version: 0.3.2.0
   tier: 2
@@ -9709,6 +9958,9 @@ packages:
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the 1 dead definition of
     tests/properties/Tests.hs joins the export list.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 6 modules rename their inner bindings; the cabal, libtests,
+    purescript copies carry the same edit.
 
 - name: vector-th-unbox
   version: 0.2.2
@@ -9847,6 +10099,8 @@ packages:
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports.
     Later hunk: an unused pattern variable is an error in this compiler, so
     Launch writes the pattern variables nothing uses as wildcards
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: wai-logger
   version: 2.5.1
   tier: 2
@@ -9894,6 +10148,8 @@ packages:
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, utf8-string, which no module of it imports.
     Later hunk: an unused pattern variable is an error in this compiler, so
     PathInfo writes the pattern variables nothing uses as wildcards
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: web-routes-boomerang
   version: 0.28.4.5
   tier: 2
@@ -9986,6 +10242,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: wl-pprint-annotated
   version: 0.1.0.2
   tier: 2
@@ -10106,6 +10364,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: xml-types
   version: 0.3.8
   tier: 2
@@ -10150,6 +10410,8 @@ packages:
     and the flags go with the category.
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings.
 - name: xss-sanitize
   version: 0.3.7.2
   tier: 2
@@ -10198,6 +10460,8 @@ packages:
     `data` instead.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: a binding that shadows another is an error in this compiler
+    and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 - name: yamlet-aeson
   version: 1.0.0.1
   tier: 2
@@ -10208,6 +10472,9 @@ packages:
     git: https://github.com/arybczak/yamlet.git
     tag: yamlet-1.0.0.1
   tests: false
+  patched: >-
+    A binding that shadows another is an error in this compiler and
+    -Wno-name-shadowing is gone with the flag, so 1 file drops it.
 - name: yesod
   version: 1.6.2.3
   tier: 2
@@ -10377,6 +10644,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     49 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: bencode
   version: 0.6.1.1
   tier: 3
@@ -10581,6 +10850,8 @@ packages:
     DBus.Generation that are used at more than one type, or passed where a
     polymorphic argument is expected, take signatures, with a forall on the
     enclosing signature where theirs mention its type variables.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 13 modules rename their inner bindings.
 - name: dense-linear-algebra
   version: 0.1.0.0
   tier: 3
@@ -10596,6 +10867,9 @@ packages:
     compiler, so the matches of src/Statistics/Matrix.hs get an error
     alternative; the cabal, libtests copies carry the same edit.
     Later hunk: an unused package is an error in this compiler, so the library loses primitive, vector-algorithms, vector-binary-instances, vector-th-unbox, which no module of it imports; the cabal, libtests copies carry the same edit
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings; the cabal, libtests copies carry
+    the same edit.
 - name: disk-free-space
   version: 0.1.0.1
   tier: 3
@@ -10655,6 +10929,8 @@ packages:
     Later hunk: a tab character in code is an error in this compiler, so 3
     tabs in 1 module are spaces up to the next tab stop, as the lexer read
     them; tabs in comments and strings stay.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 
 - name: feed
   version: 1.3.2.1
@@ -10923,6 +11199,8 @@ packages:
     a pattern match that can fail is an error in this compiler, so
     Network.Info's map2 gets a catch-all equation
     Later hunk: an instance that leaves out a method is an error in this compiler, so Storable NetworkInterface gets poke as an error call
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 1 module renames its inner bindings.
 - name: persistent-sqlite
   version: 2.13.3.1
   tier: 3
@@ -11084,6 +11362,9 @@ packages:
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 5 modules have wildcards for theirs; the purescript
     copy carries the same edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 3 modules rename their inner bindings; the purescript copy carries
+    the same edit.
 
 - name: SafeSemaphore
   version: 0.10.1
@@ -11119,6 +11400,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 7 modules rename their inner bindings.
 - name: servant-client
   version: 0.20.3.0
   tier: 3
@@ -11134,6 +11417,8 @@ packages:
     lacks
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: a binding that shadows another is an error in this compiler
+    and -Wno-name-shadowing is gone with the flag, so 12 files drop it.
 - name: servant-client-core
   version: 0.20.3.0
   tier: 3
@@ -11217,6 +11502,9 @@ packages:
     Statistics.Test.Bartlett that a now-monomorphic local makes an identity,
     an error here, is dropped; the cabal, libtests copies carry the same
     edit.
+    Later hunk: a binding that shadows another is an error in this compiler,
+    so 2 modules rename their inner bindings; the cabal, libtests copies
+    carry the same edit.
 - name: tasty-rerun
   version: 1.1.20
   tier: 3

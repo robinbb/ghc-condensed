@@ -475,7 +475,7 @@ callArityAnal _     _   e@(Coercion _)
 callArityAnal arity int (Tick t e)
     = second (Tick t) $ callArityAnal arity int e
 callArityAnal arity int (Cast e co)
-    = second (\e -> Cast e co) $ callArityAnal arity int e
+    = second (\e' -> Cast e' co) $ callArityAnal arity int e
 
 -- The interesting case: Variables, Lambdas, Lets, Applications, Cases
 callArityAnal arity int e@(Var v)
@@ -504,7 +504,7 @@ callArityAnal arity int (Lam v e)
 -- Application. Increase arity for the called expression, nothing to know about
 -- the second
 callArityAnal arity int (App e (Type t))
-    = second (\e -> App e (Type t)) $ callArityAnal arity int e
+    = second (\e' -> App e' (Type t)) $ callArityAnal arity int e
 callArityAnal arity int (App e1 e2)
     = (final_ae, App e1' e2')
   where
@@ -621,7 +621,7 @@ callArityBind boring_vars ae_body int b@(Rec binds)
         | otherwise
         = (ae, map (\(i, _, e) -> (i, e)) ann_binds')
       where
-        aes_old = [ (i,ae) | (i, Just (_,_,ae), _) <- ann_binds ]
+        aes_old = [ (i,ae') | (i, Just (_,_,ae'), _) <- ann_binds ]
         ae = callArityRecEnv any_boring aes_old ae_body
 
         rerun (i, mbLastRun, rhs)
@@ -645,11 +645,11 @@ callArityBind boring_vars ae_body int b@(Rec binds)
                   -- See Note [Trimming arity]
                   trimmed_arity = trimArity i safe_arity
 
-                  (ae_rhs, rhs') = callArityAnal trimmed_arity int_body rhs
+                  (ae_rhs'', rhs') = callArityAnal trimmed_arity int_body rhs
 
-                  ae_rhs' | called_once     = ae_rhs
-                          | safe_arity == 0 = ae_rhs -- If it is not a function, its body is evaluated only once
-                          | otherwise       = calledMultipleTimes ae_rhs
+                  ae_rhs' | called_once     = ae_rhs''
+                          | safe_arity == 0 = ae_rhs'' -- If it is not a function, its body is evaluated only once
+                          | otherwise       = calledMultipleTimes ae_rhs''
 
                   i' = -- (if trimmed_arity == new_arity then id else
                        --    pprTrace "trimming"

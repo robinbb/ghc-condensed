@@ -762,7 +762,7 @@ disambiguateTargetSelectors matcher matchInput exactMatch matchResults =
             ( originalMatch
             , [ (forgetFileStatus rendering, matches)
               | rendering <- matchRenderings
-              , let (m, matches) = (\case { Match m _ matches -> (m, matches); _ -> error "results: unexpected value" }) $
+              , let (m, matches) = (\case { Match m' _ matches' -> (m', matches'); _ -> error "results: unexpected value" }) $
                       memoisedMatches Map.! rendering
               , m /= Inexact
               ]

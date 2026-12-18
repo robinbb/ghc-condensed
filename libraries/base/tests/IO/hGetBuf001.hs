@@ -87,9 +87,9 @@ readProc m1 m2 finished h = do
   r <- hGetBuf h buf read_size -- EOF, should get short read
   s <- peekCStringLen (buf,r)
   putStrLn ("got " ++ show r ++  ": " ++ s)
-  r <- hGetBuf h buf read_size -- EOF, should get zero-length read
-  s <- peekCStringLen (buf,r)
-  putStrLn ("got " ++ show r ++  ": " ++ s)
+  r' <- hGetBuf h buf read_size -- EOF, should get zero-length read
+  s' <- peekCStringLen (buf,r')
+  putStrLn ("got " ++ show r' ++  ": " ++ s')
   hClose h
   putMVar finished ()
 
@@ -142,22 +142,22 @@ readProcNB m1 m2 finished h = do
   let
     loop 0 = return ()
     loop n = do putMVar m2 (); takeMVar m1
-                r <- hGetBufNonBlocking h buf read_size
-                if (r /= msg_length)
-                        then do hPutStr stderr ("error: " ++ show r)
+                r' <- hGetBufNonBlocking h buf read_size
+                if (r' /= msg_length)
+                        then do hPutStr stderr ("error: " ++ show r')
                                 exitFailure
-                        else do _ <- peekCStringLen (buf,r)
+                        else do _ <- peekCStringLen (buf,r')
                                 hPutStr stdout (show n ++ " ")
                                 loop (n-1)
   loop 100
   hPutStr stdout "\n"
   putMVar m2 (); takeMVar m1
-  r <- hGetBufNonBlocking h buf read_size -- EOF, should get short read
-  s <- peekCStringLen (buf,r)
-  putStrLn ("got " ++ show r ++  ": " ++ s)
-  r <- hGetBufNonBlocking h buf read_size -- EOF, should get zero-length read
-  s <- peekCStringLen (buf,r)
-  putStrLn ("got " ++ show r ++  ": " ++ s)
+  r'' <- hGetBufNonBlocking h buf read_size -- EOF, should get short read
+  s' <- peekCStringLen (buf,r'')
+  putStrLn ("got " ++ show r'' ++  ": " ++ s')
+  r1 <- hGetBufNonBlocking h buf read_size -- EOF, should get zero-length read
+  s'' <- peekCStringLen (buf,r1)
+  putStrLn ("got " ++ show r1 ++  ": " ++ s'')
   hClose h
   putMVar finished ()
 
@@ -219,8 +219,8 @@ readProcSome m1 m2 finished h = do
   r <- hGetBufSome h buf read_size -- EOF, should get short read
   s <- peekCStringLen (buf,r)
   putStrLn ("got " ++ show r ++  ": " ++ s)
-  r <- hGetBufSome h buf read_size -- EOF, should get zero-length read
-  s <- peekCStringLen (buf,r)
-  putStrLn ("got " ++ show r ++  ": " ++ s)
+  r' <- hGetBufSome h buf read_size -- EOF, should get zero-length read
+  s' <- peekCStringLen (buf,r')
+  putStrLn ("got " ++ show r' ++  ": " ++ s')
   hClose h
   putMVar finished ()

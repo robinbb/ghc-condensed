@@ -380,14 +380,14 @@ takePA :: Alignment -> a -> Int -> [a] -> [a]
 takePA c b n = glue . (takeP b (numRev c n) *** takeP b (numFwd c n)) . split
   where split t = first reverse . splitAt (numRev c (length t)) $ t
         glue    = uncurry (++) . first reverse
-        numFwd AlignFirst    n = n
+        numFwd AlignFirst    n' = n'
         numFwd AlignLast     _ = 0
-        numFwd AlignCenter1  n = n `div` 2
-        numFwd AlignCenter2  n = (n+1) `div` 2
+        numFwd AlignCenter1  n'' = n'' `div` 2
+        numFwd AlignCenter2  n1 = (n1+1) `div` 2
         numRev AlignFirst    _ = 0
-        numRev AlignLast     n = n
-        numRev AlignCenter1  n = (n+1) `div` 2
-        numRev AlignCenter2  n = n `div` 2
+        numRev AlignLast     n2 = n2
+        numRev AlignCenter1  n3 = (n3+1) `div` 2
+        numRev AlignCenter2  n4 = n4 `div` 2
 
 -- | Generate a string of spaces.
 blanks :: Int -> String

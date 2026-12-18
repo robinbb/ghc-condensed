@@ -970,8 +970,8 @@ eq_disp pw fmts =
  (dispf (set_fmts_render pw fmts))
 eq_set_error_msg apars bpars =
  (((("<Error: incorrect choice expression. #pars left "++(lrc_INTtoSTR apars))++" /= #pars right ")++(lrc_INTtoSTR bpars))++">")
-eq_set_fmts_apply error msg fmts =
- (set_fmts_apply error (C_AFormat_1 (text_fmts msg)) fmts)
+eq_set_fmts_apply error' msg fmts =
+ (set_fmts_apply error' (C_AFormat_1 (text_fmts msg)) fmts)
 eq_set_fmts_fill fmts =
  (C_AFormat_1 fmts)
 error_beside _ _ =
@@ -1087,18 +1087,18 @@ set_error_msg numpars len =
  (((("<Error: incorrect apply expression. #pars "++(lrc_INTtoSTR numpars))++" /= #args ")++(lrc_INTtoSTR len))++">")
 set_fmts_ab_above fs gs uh lh etxt =
  case fs of { (C_AFormat_1 ffmts) -> case gs of { (C_AFormat_1 gfmts) -> (C_C_Pair_T_Formats_1 (C_AFormat_1 (set_fmts_abovea ffmts gfmts uh lh)) False) ; (C_TFormats_1 a bs ae be) -> (C_C_Pair_T_Formats_1 (C_TFormats_1 (set_fmts_abovea ffmts a uh lh) (set_fmts_abovea ffmts bs uh lh) ae be) False) } ; (C_TFormats_1 a bs ae be) -> case gs of { (C_AFormat_1 gfmts) -> (C_C_Pair_T_Formats_1 (C_TFormats_1 (set_fmts_abovea a gfmts uh lh) (set_fmts_abovea bs gfmts uh lh) ae be) False) ; _ -> (C_C_Pair_T_Formats_1 (afmt_txt etxt) True) } }
-set_fmts_ab_beside fs gs uh lh frame error etxt =
- case fs of { (C_AFormat_1 ffmts) -> case gs of { (C_AFormat_1 gfmts) -> (C_C_Pair_T_Formats_1 (C_AFormat_1 (set_fmts_besidea ffmts gfmts uh lh frame error)) False) ; (C_TFormats_1 a bs ae be) -> (C_C_Pair_T_Formats_1 (C_TFormats_1 (set_fmts_besidea ffmts a uh lh frame error) (set_fmts_besidea ffmts bs uh lh frame error) ae be) False) } ; (C_TFormats_1 a bs ae be) -> case gs of { (C_AFormat_1 gfmts) -> (C_C_Pair_T_Formats_1 (C_TFormats_1 (set_fmts_besidea a gfmts uh lh frame error) (set_fmts_besidea bs gfmts uh lh frame error) ae be) False) ; _ -> (C_C_Pair_T_Formats_1 (afmt_txt etxt) True) } }
+set_fmts_ab_beside fs gs uh lh frame error' etxt =
+ case fs of { (C_AFormat_1 ffmts) -> case gs of { (C_AFormat_1 gfmts) -> (C_C_Pair_T_Formats_1 (C_AFormat_1 (set_fmts_besidea ffmts gfmts uh lh frame error')) False) ; (C_TFormats_1 a bs ae be) -> (C_C_Pair_T_Formats_1 (C_TFormats_1 (set_fmts_besidea ffmts a uh lh frame error') (set_fmts_besidea ffmts bs uh lh frame error') ae be) False) } ; (C_TFormats_1 a bs ae be) -> case gs of { (C_AFormat_1 gfmts) -> (C_C_Pair_T_Formats_1 (C_TFormats_1 (set_fmts_besidea a gfmts uh lh frame error') (set_fmts_besidea bs gfmts uh lh frame error') ae be) False) ; _ -> (C_C_Pair_T_Formats_1 (afmt_txt etxt) True) } }
 set_fmts_above us ls uh lh =
  (set_fmts_ab_above us ls uh lh "<Error: can\'t above two pairs")
 set_fmts_abovea a bs uh lh =
  (if (uh==0) then bs else (if (lh==0) then a else (above_fmts a bs)) )
-set_fmts_apply error msg fmts =
- (if error then msg else fmts)
-set_fmts_beside ls rs lh rh frame error =
- (set_fmts_ab_beside ls rs lh rh frame error "<Error: can\'t beside two pairs")
-set_fmts_besidea ls rs lh rh frame error =
- (if (lh==0) then rs else (if (rh==0) then ls else (if error then (error_beside ls rs) else (beside_fmts frame ls rs)) ) )
+set_fmts_apply error' msg fmts =
+ (if error' then msg else fmts)
+set_fmts_beside ls rs lh rh frame error' =
+ (set_fmts_ab_beside ls rs lh rh frame error' "<Error: can\'t beside two pairs")
+set_fmts_besidea ls rs lh rh frame error' =
+ (if (lh==0) then rs else (if (rh==0) then ls else (if error' then (error_beside ls rs) else (beside_fmts frame ls rs)) ) )
 set_fmts_empty =
  (C_AFormat_1 (empty_fmts ))
 set_fmts_fillblock i fmts w =
@@ -1107,8 +1107,8 @@ set_fmts_filllist af bf ah bh f avail =
  case bf of { (C_AFormat_1 ns) -> (if (ah==0) then (C_C_Pair_Formats_1 ns False) else (if (bh==0) then (C_C_Pair_Formats_1 af False) else (if (bh<=1) then (C_C_Pair_Formats_1 (choose_ab_beside_fmts avail af ns f) False) else (C_C_Pair_Formats_1 (choose_ab_error_beside avail af (text_fmts "<Error: element in fill higher than 1>") f) True)) ) ) ; _ -> (C_C_Pair_Formats_1 (set_fmts_filllista (text_fmts "<Error: element in fill list is a pair>") af ah bh avail f) True) }
 set_fmts_filllista fs afmts ah nh avail f =
  (if (ah==0) then afmts else (if (nh==0) then fs else (choose_ab_error_beside avail fs afmts f)) )
-set_fmts_indent i f pw minw frame error =
- (if (i<0) then (afmt_txt "<Error: negative indentation>") else (if (i>pw) then (afmt_txt (asts minw)) else (if error then (set_fmts_indent_error_indent i f) else (set_fmts_indent_indent_fmts i f frame)) ) )
+set_fmts_indent i f pw minw frame error' =
+ (if (i<0) then (afmt_txt "<Error: negative indentation>") else (if (i>pw) then (afmt_txt (asts minw)) else (if error' then (set_fmts_indent_error_indent i f) else (set_fmts_indent_indent_fmts i f frame)) ) )
 set_fmts_indent_error_indent i fmts =
  case fmts of { (C_AFormat_1 fs) -> (C_AFormat_1 (error_indent i fs)) ; (C_TFormats_1 a bs ae be) -> (C_TFormats_1 (error_indent i a) (error_indent i bs) ae be) }
 set_fmts_indent_indent_fmts i fmts frame =
@@ -1117,10 +1117,10 @@ set_fmts_join fs err =
  case fs of { (C_AFormat_1 _) -> (if err then (C_C_Pair_T_Formats_1 fs err) else (C_C_Pair_T_Formats_1 (afmt_txt "<Error: can\'t join a single result>") True)) ; (C_TFormats_1 a bs ae be) -> let { (aa) = (if be then (if (nullFormats a) then bs else a) else (if ae then (if (nullFormats bs) then a else bs) else (merge a bs)) ) } in (C_C_Pair_T_Formats_1 (C_AFormat_1 aa) False) }
 set_fmts_render pw fmts =
  (if (pw<0) then (text_fmts "<Error: negative page width >") else case fmts of { (C_AFormat_1 fmt) -> fmt ; _ -> (text_fmts "<Error: can\'t render a pair>") } )
-set_fmts_text string minw error =
- (afmt_txt (if error then (asts minw) else string) )
-set_var_apply error lem min =
- (if error then lem else min)
+set_fmts_text string minw error' =
+ (afmt_txt (if error' then (asts minw) else string) )
+set_var_apply error' lem min' =
+ (if error' then lem else min')
 snd_Pair_Formats f =
  case f of { (C_C_Pair_Formats_1 _ b) -> b }
 snd_Pair_Lst_T_Errs t =

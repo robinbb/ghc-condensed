@@ -74,7 +74,7 @@ sendAnyValue i m = ensureLocked i >> writeInterpProcess (instProcess i) (put m)
 
 -- | Expect a value to be received (requires locked interpreter)
 receiveAnyValue :: ExtInterpInstance d -> Get a -> IO a
-receiveAnyValue i get = ensureLocked i >> readInterpProcess (instProcess i) get
+receiveAnyValue i get' = ensureLocked i >> readInterpProcess (instProcess i) get'
 
 -- | Wait for a Template Haskell message (requires locked interpreter)
 receiveTHMessage :: ExtInterpInstance d -> IO THMsg
@@ -109,14 +109,14 @@ callInterpProcess i msg =
 
 -- | Read a value from the interpreter process
 readInterpProcess :: InterpProcess -> Get a -> IO a
-readInterpProcess i get =
-  readPipe (interpPipe i) get
+readInterpProcess i get' =
+  readPipe (interpPipe i) get'
     `catchException` \(e :: SomeException) -> handleInterpProcessFailure i e
 
 -- | Send a value to the interpreter process
 writeInterpProcess :: InterpProcess -> Put -> IO ()
-writeInterpProcess i put =
-  writePipe (interpPipe i) put
+writeInterpProcess i put' =
+  writePipe (interpPipe i) put'
     `catchException` \(e :: SomeException) -> handleInterpProcessFailure i e
 
 handleInterpProcessFailure :: InterpProcess -> SomeException -> IO a

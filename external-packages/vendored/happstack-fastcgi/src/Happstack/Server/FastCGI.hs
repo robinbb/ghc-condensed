@@ -236,8 +236,8 @@ responseMessage x   = (show x ++ "\r\n")
 split :: Char -> String -> [String]
 split c cs = filter (not . null) $ worker [] cs
     where worker acc [] = [reverse acc]
-          worker acc (c':cs) | c==c' = reverse acc:worker [] cs
-          worker acc (c':cs) = worker (c':acc) cs
+          worker acc (c':cs') | c==c' = reverse acc:worker [] cs'
+          worker acc (c':cs'') = worker (c':acc) cs''
 
 -- A selector of a field that a file response lacks is an error in this
 -- compiler: the body of an in-memory response, written out.

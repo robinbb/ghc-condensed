@@ -14,9 +14,9 @@ main = do
   hPutStr h "hello world\n"
   hClose h
 
-  h <- openFile file ReadMode
+  h' <- openFile file ReadMode
   let loop = do
-        b <- hIsEOF h
-        if b then return ()
-             else do c <- hGetChar h; putChar c; loop
+        b' <- hIsEOF h'
+        if b' then return ()
+             else do c <- hGetChar h'; putChar c; loop
   loop

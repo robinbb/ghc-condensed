@@ -78,11 +78,11 @@ testCast b n =
         SFalse -> NF (juliet 1)
         STrue  -> NT (juliet 2)
     ) :: N b of
-      n | SFalse <- b
-        , NF f <- n
+      n' | SFalse <- b
+        , NF f <- n'
         -> f 100
         | STrue <- b
-        , NT g <- n
+        , NT g <- n'
         -> g 200
 
 
@@ -106,11 +106,11 @@ testCastTick b n =
         SFalse -> {-# SCC "ticked" #-} NF ( coerce @M @( Int -> Int -> Int ) k 1 )
         STrue  -> NT ( coerce @M @( Int -> Int -> Int ) k 2 )
     ) :: N b of
-      n | SFalse <- b
-        , NF f <- n
+      n' | SFalse <- b
+        , NF f <- n'
         -> f 100
         | STrue <- b
-        , NT g <- n
+        , NT g <- n'
         -> g 200
 
 ------------------------------------------

@@ -350,12 +350,12 @@ enrichHie :: TypecheckedSource -> RenamedSource -> Bag EvBind -> [ClsInst] -> [T
   -> (HieASTs Type, NameEntityInfo)
 enrichHie ts (hsGrp, imports, exports, docs, modName) ev_bs insts tcs tte =
   second entity_infos $ runIdentity $ flip runStateT initState{type_env=tte} $ flip runReaderT SourceInfo $ do
-    modName <- toHie (IEC Export <$> modName)
+    modName' <- toHie (IEC Export <$> modName)
     tasts <- toHie $ fmap (BC RegularBind ModuleScope) ts
     rasts <- processGrp hsGrp
     imps <- toHie $ filter (not . isGeneratedImport . ideclOrigin . ideclExt . unLoc) imports
     exps <- toHie $ fmap (map $ IEC Export . fst) exports
-    docs <- toHie docs
+    docs' <- toHie docs
     -- Add Instance bindings
     forM_ insts $ \i ->
       addUnlocatedEvBind (is_dfun i) (EvidenceVarBind (EvInstBind False (is_cls_nm i)) ModuleScope Nothing)
@@ -367,17 +367,17 @@ enrichHie ts (hsGrp, imports, exports, docs, modName) ev_bs insts tcs tte =
           addUnlocatedEvBind v (EvidenceVarBind (EvInstBind True (className c)) ModuleScope Nothing)
     let spanFile file children = case nonEmpty children of
           Nothing -> realSrcLocSpan (mkRealSrcLoc file 1 1)
-          Just children -> mkRealSrcSpan
-              (realSrcSpanStart $ nodeSpan (NE.head children))
-              (realSrcSpanEnd   $ nodeSpan (NE.last children))
+          Just children' -> mkRealSrcSpan
+              (realSrcSpanStart $ nodeSpan (NE.head children'))
+              (realSrcSpanEnd   $ nodeSpan (NE.last children'))
 
         flat_asts = concat
-          [ modName
+          [ modName'
           , tasts
           , rasts
           , imps
           , exps
-          , docs
+          , docs'
           ]
 
         modulify (HiePath file) xs' = do
@@ -392,18 +392,18 @@ enrichHie ts (hsGrp, imports, exports, docs, modName) ev_bs insts tcs tte =
           (uloc_evs,more_ev_asts) <- getUnlocatedEvBinds file
 
           let xs = mergeSortAsts $ xs' ++ top_ev_asts ++ more_ev_asts
-              span = spanFile file xs
+              span' = spanFile file xs
 
               moduleInfo = SourcedNodeInfo
                              $ M.singleton SourceInfo
                                $ (simpleNodeInfo "Module" "Module")
                                   {nodeIdentifiers = uloc_evs}
 
-              moduleNode = Node moduleInfo span []
+              moduleNode = Node moduleInfo span' []
 
           case mergeSortAsts $ moduleNode : xs of
             [x] -> return x
-            xs -> panicDoc "enrichHie: mergeSortAsts retur:ed more than one result" (ppr $ map nodeSpan xs)
+            xs'' -> panicDoc "enrichHie: mergeSortAsts retur:ed more than one result" (ppr $ map nodeSpan xs'')
 
     asts' <- sequence
           $ M.mapWithKey modulify
@@ -448,7 +448,7 @@ bindingsOnly (C c n : xs) = do
   rest <- bindingsOnly xs
   lookupAndInsertEntityName n
   pure $ case nameSrcSpan n of
-    RealSrcSpan span _ -> Node (mkSourcedNodeInfo org nodeinfo) span [] : rest
+    RealSrcSpan span' _ -> Node (mkSourcedNodeInfo org nodeinfo) span' [] : rest
       where nodeinfo = NodeInfo S.empty [] (M.singleton (Right n) info)
             info = mempty{identInfo = S.singleton c}
     _ -> rest
@@ -609,9 +609,9 @@ instance (ToHie a) => ToHie (Maybe a) where
   toHie = maybe (pure []) toHie
 
 instance ToHie (IEContext (LocatedA HsModuleName)) where
-  toHie (IEC c (L (EpAnn (EpaSpan (RealSrcSpan span _)) _ _) mname)) = do
+  toHie (IEC c (L (EpAnn (EpaSpan (RealSrcSpan span' _)) _ _) mname)) = do
       org <- ask
-      pure [Node (mkSourcedNodeInfo org $ NodeInfo S.empty [] idents) span []]
+      pure [Node (mkSourcedNodeInfo org $ NodeInfo S.empty [] idents) span' []]
     where details = mempty{identInfo = S.singleton (IEThing c)}
           idents = M.singleton (Left mname) details
   toHie _ = pure []
@@ -623,7 +623,7 @@ instance ToHie (Context (Located a)) => ToHie (Context (LocatedA a)) where
   toHie (C c (L l a)) = toHie (C c (L (locA l) a))
 
 toHieCtxLocVar :: ContextInfo -> RealSrcSpan -> Var -> HieM [HieAST Type]
-toHieCtxLocVar context span name'
+toHieCtxLocVar context span' name'
   | varUnique name' == mkBuiltinUnique 1 = pure []
   -- `mkOneRecordSelector` makes a field var using this unique, which we ignore
   | otherwise = do
@@ -642,13 +642,13 @@ toHieCtxLocVar context span name'
                    M.singleton (Right $ varName name)
                             (IdentifierDetails (Just ty)
                                                (S.singleton context)))
-                 span
+                 span'
                  []]
 
 instance ToHie (Context (Located Var)) where
   toHie c = case c of
-      C context (L (RealSrcSpan span _) name') -> toHieCtxLocVar context span name'
-      C context (L (GeneratedSrcSpan (OrigSpan span)) name') -> toHieCtxLocVar context span name'
+      C context (L (RealSrcSpan span' _) name') -> toHieCtxLocVar context span' name'
+      C context (L (GeneratedSrcSpan (OrigSpan span'')) name') -> toHieCtxLocVar context span'' name'
       C (EvidenceVarBind i _ sp)  (L _ name) -> do
         addUnlocatedEvBind name (EvidenceVarBind i ModuleScope sp)
         pure []
@@ -657,7 +657,7 @@ instance ToHie (Context (Located Var)) where
 
 instance ToHie (Context (Located Name)) where
   toHie c = case c of
-      C context (L (RealSrcSpan span _) name')
+      C context (L (RealSrcSpan span' _) name')
         | nameUnique name' == mkBuiltinUnique 1 -> pure []
           -- `mkOneRecordSelector` makes a field var using this unique, which we ignore
         | otherwise -> do
@@ -675,7 +675,7 @@ instance ToHie (Context (Located Name)) where
                 M.singleton (Right name)
                             (IdentifierDetails Nothing
                                                (S.singleton context)))
-              span
+              span'
               []]
       _ -> pure []
 
@@ -687,16 +687,16 @@ hieEvIdsOfTerm :: EvTerm -> [EvId]
 hieEvIdsOfTerm = runFVSelectiveList isEvId . evTermFVs
 
 instance ToHie (EvBindContext (LocatedA TcEvBinds)) where
-  toHie (EvBindContext sc sp (L span (EvBinds bs)))
+  toHie (EvBindContext sc sp (L span' (EvBinds bs)))
     = concatMapM go $ bagToList bs
     where
       go evbind = do
           let evDeps = hieEvIdsOfTerm $ eb_rhs evbind
               depNames = EvBindDeps $ map varName evDeps
           concatM $
-            [ toHie (C (EvidenceVarBind (EvLetBind depNames) (combineScopes sc (mkScope span)) sp)
-                                        (L span $ eb_lhs evbind))
-            , toHie $ map (C EvidenceVarUse . L span) $ evDeps
+            [ toHie (C (EvidenceVarBind (EvLetBind depNames) (combineScopes sc (mkScope span')) sp)
+                                        (L span' $ eb_lhs evbind))
+            , toHie $ map (C EvidenceVarUse . L span') $ evDeps
             ]
   toHie _ = pure []
 
@@ -753,27 +753,27 @@ instance HiePass p => HasType (LocatedA (HsExpr (GhcPass p))) where
       --
       -- See Note [Computing the type of every node in the tree]
       computeType :: HsExpr GhcTc -> Maybe Type
-      computeType e = case e of
+      computeType e' = case e' of
         HsApp{} -> Nothing
         HsAppType{} -> Nothing
         NegApp{} -> Nothing
-        HsPar _ e -> computeLType e
+        HsPar _ e'' -> computeLType e''
         ExplicitTuple{} -> Nothing
         HsIf _ _ t f -> computeLType t <|> computeLType f
         HsLet _ _ body -> computeLType body
         RecordCon con_expr _ _ -> computeType con_expr
-        ExprWithTySig _ e _ -> computeLType e
-        HsPragE _ _ e -> computeLType e
-        XExpr (ExpandedThingTc (HSE thing e))
+        ExprWithTySig _ e1 _ -> computeLType e1
+        HsPragE _ _ e2 -> computeLType e2
+        XExpr (ExpandedThingTc (HSE thing e3))
           | ExprCtxt (HsGetField{}) <- thing -- for record-dot-syntax
-          -> Just (lhsExprType e)
-          | otherwise -> computeLType e
-        XExpr (HsTick _ e) -> computeLType e
-        XExpr (HsBinTick _ _ e) -> computeLType e
-        e -> Just (hsExprType e)
+          -> Just (lhsExprType e3)
+          | otherwise -> computeLType e3
+        XExpr (HsTick _ e4) -> computeLType e4
+        XExpr (HsBinTick _ _ e5) -> computeLType e5
+        e6 -> Just (hsExprType e6)
 
       computeLType :: LHsExpr GhcTc -> Maybe Type
-      computeLType (L _ e) = computeType e
+      computeLType (L _ e7) = computeType e7
 
 {- Note [Computing the type of every node in the tree]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -856,17 +856,17 @@ type AnnoBody p body
     )
 
 instance HiePass p => ToHie (BindContext (LocatedA (HsBind (GhcPass p)))) where
-  toHie (BC context scope b@(L span bind)) =
+  toHie (BC context scope b@(L span' bind)) =
     concatM $ getTypeNode b : case bind of
       FunBind{fun_id = name, fun_matches = matches, fun_ext = ext} ->
-        [ toHie $ C (ValBind context scope $ getRealSpanA span) name
+        [ toHie $ C (ValBind context scope $ getRealSpanA span') name
         , toHie matches
         , case hiePass @p of
-            HieTc | (wrap, _) <- ext -> toHie $ L span wrap
+            HieTc | (wrap, _) <- ext -> toHie $ L span' wrap
             _ -> pure []
         ]
       PatBind{pat_lhs = lhs, pat_rhs = rhs} ->
-        [ toHie $ PS (getRealSpan (locA span)) scope NoScope lhs
+        [ toHie $ PS (getRealSpan (locA span')) scope NoScope lhs
         , toHie rhs
         ]
       VarBind{var_rhs = expr} ->
@@ -880,18 +880,18 @@ instance HiePass p => ToHie (BindContext (LocatedA (HsBind (GhcPass p)))) where
           ->
             [  lift (modify (modifyState xs)) >> -- Note [Name Remapping]
                     (toHie $ fmap (BC context scope) binds)
-            , toHie $ map (L span . abe_wrap) xs
+            , toHie $ map (L span' . abe_wrap) xs
             , toHie $
-                map (EvBindContext (mkScope span) (getRealSpanA span)
-                    . L span) ev_binds
+                map (EvBindContext (mkScope span') (getRealSpanA span')
+                    . L span') ev_binds
             , toHie $
                 map (C (EvidenceVarBind EvSigBind
-                                        (mkScope span)
-                                        (getRealSpanA span))
-                    . L span) ev_vars
+                                        (mkScope span')
+                                        (getRealSpanA span'))
+                    . L span') ev_vars
             ]
       PatSynBind _ psb ->
-        [ toHie $ L (locA span) psb -- PatSynBinds only occur at the top level
+        [ toHie $ L (locA span') psb -- PatSynBinds only occur at the top level
         ]
 
 instance ( HiePass p
@@ -899,9 +899,9 @@ instance ( HiePass p
          , ToHie (LocatedA (body (GhcPass p)))
          ) => ToHie (MatchGroup (GhcPass p) (LocatedA (body (GhcPass p)))) where
   toHie mg = case mg of
-    MG{ mg_alts = (L span alts) } ->
+    MG{ mg_alts = (L span' alts) } ->
       local (setOrigin origin) $ concatM
-        [ locOnly (locA span)
+        [ locOnly (locA span')
         , toHie alts
         ]
     where origin = case hiePass @p of
@@ -953,7 +953,7 @@ instance ( HiePass p
          , AnnoBody p body
          , ToHie (LocatedA (body (GhcPass p)))
          ) => ToHie (LocatedA (Match (GhcPass p) (LocatedA (body (GhcPass p))))) where
-  toHie (L span m ) = concatM $ makeNodeA m span : case m of
+  toHie (L span' m ) = concatM $ makeNodeA m span' : case m of
     Match{m_ctxt=mctx, m_pats = L _ pats, m_grhss = grhss } ->
       [ toHieHsMatchContext @p mctx
       , let rhsScope = mkScope $ grhss_span grhss
@@ -1090,8 +1090,8 @@ instance (Data (HsModifier (GhcPass p)), HiePass p) => ToHie (PScoped (LocatedA 
         where
           go :: RScoped (LocatedA (HsFieldBind id a1))
                       -> LocatedA (HsFieldBind id (PScoped a1)) -- AZ
-          go (RS fscope (L spn (HsFieldBind x lbl pat pun))) =
-            L spn $ HsFieldBind x lbl (PS rsp scope fscope pat) pun
+          go (RS fscope (L spn (HsFieldBind x' lbl pat pun))) =
+            L spn $ HsFieldBind x' lbl (PS rsp scope fscope pat) pun
           scoped_fds = listScopes pscope fds
 
 toHieSyntax :: forall p. HiePass p => LocatedA (SyntaxExpr (GhcPass p)) -> HieM [HieAST Type]
@@ -1112,15 +1112,15 @@ instance ToHie (LocatedA SyntaxExprTc) where
   toHie (L _ NoSyntaxExprTc) = pure []
 
 instance ToHie (TScoped (HsPatSigType GhcRn)) where
-  toHie (TS sc (HsPS (HsPSRn wcs tvs) body@(L span _))) = concatM $
-      [ bindingsOnly $ map (C $ TyVarBind (mkScope span) sc) (wcs++tvs)
+  toHie (TS sc (HsPS (HsPSRn wcs tvs) body@(L span' _))) = concatM $
+      [ bindingsOnly $ map (C $ TyVarBind (mkScope span') sc) (wcs++tvs)
       , toHie body
       ]
   -- See Note [Scoping Rules for SigPat]
 
 instance ToHie (TScoped (HsTyPat GhcRn)) where
-  toHie (TS sc (HsTP (HsTPRn wcs imp_tvs exp_tvs) body@(L span _))) = concatM $
-      [ bindingsOnly $ map (C $ TyVarBind (mkScope span) sc) (wcs ++ imp_tvs ++ exp_tvs)
+  toHie (TS sc (HsTP (HsTPRn wcs imp_tvs exp_tvs) body@(L span' _))) = concatM $
+      [ bindingsOnly $ map (C $ TyVarBind (mkScope span') sc) (wcs ++ imp_tvs ++ exp_tvs)
       , toHie body
       ]
 
@@ -1138,7 +1138,7 @@ instance ( ToHie (LocatedA (body (GhcPass p)))
          , HiePass p
          , AnnoBody p body
          ) => ToHie (LocatedAn NoEpAnns (GRHS (GhcPass p) (LocatedA (body (GhcPass p))))) where
-  toHie (L span g) = concatM $ makeNodeA g span : case g of
+  toHie (L span' g) = concatM $ makeNodeA g span' : case g of
     GRHS _ guards body ->
       [ toHie $ listScopes (mkScope body) guards
       , toHie body
@@ -1182,9 +1182,9 @@ whenPostTcGen :: forall p. HiePass p => ((p ~ 'Typechecked) => HieM [HieAST Type
 whenPostTcGen a = local (const GeneratedInfo) $ whenPostTc @p a
 
 instance HiePass p => ToHie (LocatedA (HsOverLit (GhcPass p))) where
-  toHie (L span (OverLit x _)) = whenPostTcGen @p $ concatM $ case x of
+  toHie (L span' (OverLit x _)) = whenPostTcGen @p $ concatM $ case x of
       OverLitTc _ witness _ ->
-        [ toHie (L span witness)
+        [ toHie (L span' witness)
         ]
       -- See Note [Source locations for implicit function calls]
 
@@ -1343,8 +1343,8 @@ instance HiePass p => ToHie (LocatedA (HsExpr (GhcPass p))) where
           WrapExpr w a
             -> [ toHie $ L mspan a
                , toHie (L mspan w) ]
-          ExpandedThingTc (HSE _ e)
-            -> [ toHie e ]
+          ExpandedThingTc (HSE _ e')
+            -> [ toHie e' ]
           ConLikeTc con
             -> [ toHie $ C Use $ L mspan $ conLikeName con ]
           HsTick _ expr
@@ -1374,7 +1374,7 @@ instance ( ToHie (LocatedA (body (GhcPass p)))
          , AnnoBody p body
          , HiePass p
          ) => ToHie (RScoped (LocatedA (Stmt (GhcPass p) (LocatedA (body (GhcPass p)))))) where
-  toHie (RS scope (L span stmt)) = concatM $ node : case stmt of
+  toHie (RS scope (L span' stmt)) = concatM $ node : case stmt of
       LastStmt _ body _ ->
         [ toHie body
         ]
@@ -1382,12 +1382,12 @@ instance ( ToHie (LocatedA (body (GhcPass p)))
         [ toHie $ PS (getRealSpan $ getLocA body) scope NoScope pat
         , toHie body
         , whenPostTcGen @p $
-            toHieSyntax $ L span (xbstc_bindOp monad)
+            toHieSyntax $ L span' (xbstc_bindOp monad)
         ]
       BodyStmt _ body monad alternative ->
         [ toHie body
         , whenPostTc @p $
-            concatMapM (toHieSyntax . L span) [monad, alternative]
+            concatMapM (toHieSyntax . L span') [monad, alternative]
         ]
       LetStmt _ binds ->
         [ toHie $ RS scope binds
@@ -1404,8 +1404,8 @@ instance ( ToHie (LocatedA (body (GhcPass p)))
         ]
     where
       node = case hiePass @p of
-        HieTc -> makeNodeA stmt span
-        HieRn -> makeNodeA stmt span
+        HieTc -> makeNodeA stmt span'
+        HieRn -> makeNodeA stmt span'
 
 instance HiePass p => ToHie (RScoped (HsLocalBinds (GhcPass p))) where
   toHie (RS scope binds) = concatM $ makeNode binds (spanHsLocaLBinds binds) : case binds of
@@ -1476,7 +1476,7 @@ instance ( ToHie (RFContext label)
          , ToHie arg, HasLoc arg, Data arg
          , Data label
          ) => ToHie (RContext (LocatedA (HsFieldBind label arg))) where
-  toHie (RC c (L span recfld)) = concatM $ makeNode recfld (locA span) : case recfld of
+  toHie (RC c (L span' recfld)) = concatM $ makeNode recfld (locA span') : case recfld of
     HsFieldBind _ label expr _ ->
       [ toHie $ RFC c (getRealSpan $ getHasLoc expr) label
       , toHie expr
@@ -1517,17 +1517,17 @@ instance ToHie (TyClGroup GhcRn) where
     ]
 
 instance ToHie (LocatedA (TyClDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       FamDecl {tcdFam = fdecl} ->
-        [ toHie ((L span fdecl) :: LFamilyDecl GhcRn)
+        [ toHie ((L span' fdecl) :: LFamilyDecl GhcRn)
         ]
       SynDecl {tcdLName = name, tcdTyVars = vars, tcdRhs = typ} ->
-        [ toHie $ C (Decl SynDec $ getRealSpanA span) name
+        [ toHie $ C (Decl SynDec $ getRealSpanA span') name
         , toHie $ TS (ResolvedScopes [mkScope $ getLocA typ]) vars
         , toHie typ
         ]
       DataDecl {tcdLName = name, tcdTyVars = vars, tcdDataDefn = defn} ->
-        [ toHie $ C (Decl DataDec $ getRealSpanA span) name
+        [ toHie $ C (Decl DataDec $ getRealSpanA span') name
         , toHie $ TS (ResolvedScopes [quant_scope, rhs_scope]) vars
         , toHie defn
         ]
@@ -1547,11 +1547,11 @@ instance ToHie (LocatedA (TyClDecl GhcRn)) where
                  , ng_ats = typs
                  , ng_tyfam_insts = deftyps }, _)
                 } ->
-        [ toHie $ C (Decl ClassDec $ getRealSpanA span) name
+        [ toHie $ C (Decl ClassDec $ getRealSpanA span') name
         , toHie context
         , toHie $ TS (ResolvedScopes [context_scope, rhs_scope]) vars
         , toHie deps
-        , toHie $ map (SC $ SI ClassSig $ getRealSpanA span) sigs
+        , toHie $ map (SC $ SI ClassSig $ getRealSpanA span') sigs
         , toHie $ fmap (BC InstanceBind ModuleScope) meths
         , toHie typs
         , concatMapM (locOnly . getLocA) deftyps
@@ -1563,9 +1563,9 @@ instance ToHie (LocatedA (TyClDecl GhcRn)) where
             ( getHasLocList deps :| getHasLocList sigs : getHasLocList meths : getHasLocList typs : getHasLocList deftyps : [])
 
 instance ToHie (LocatedA (FamilyDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       FamilyDecl _ info _ name vars _ sig inj ->
-        [ toHie $ C (Decl FamDec $ getRealSpanA span) name
+        [ toHie $ C (Decl FamDec $ getRealSpanA span') name
         , toHie $ TS (ResolvedScopes [rhsSpan]) vars
         , toHie info
         , toHie $ RS injSpan sig
@@ -1586,7 +1586,7 @@ instance ToHie (FamilyInfo GhcRn) where
   toHie _ = pure []
 
 instance ToHie (RScoped (LocatedAn NoEpAnns (FamilyResultSig GhcRn))) where
-  toHie (RS sc (L span sig)) = concatM $ makeNodeA sig span : case sig of
+  toHie (RS sc (L span' sig)) = concatM $ makeNodeA sig span' : case sig of
       NoSig _ ->
         []
       KindSig _ k ->
@@ -1597,8 +1597,8 @@ instance ToHie (RScoped (LocatedAn NoEpAnns (FamilyResultSig GhcRn))) where
         ]
 
 instance ToHie (LocatedA (FunDep GhcRn)) where
-  toHie (L span fd@(FunDep _ lhs rhs)) = concatM $
-    [ makeNode fd (locA span)
+  toHie (L span' fd@(FunDep _ lhs rhs)) = concatM $
+    [ makeNode fd (locA span')
     , toHie $ map (C Use) lhs
     , toHie $ map (C Use) rhs
     ]
@@ -1623,7 +1623,7 @@ instance (ToHie rhs, HasLoc rhs)
           rhsScope = mkScope (getHasLoc rhs)
 
 instance ToHie (LocatedAn NoEpAnns (InjectivityAnn GhcRn)) where
-  toHie (L span ann) = concatM $ makeNodeA ann span : case ann of
+  toHie (L span' ann) = concatM $ makeNodeA ann span' : case ann of
       InjectivityAnn _ lhs rhs ->
         [ toHie $ C Use lhs
         , toHie $ map (C Use) rhs
@@ -1637,35 +1637,35 @@ instance ToHie (HsDataDefn GhcRn) where
     ]
 
 instance ToHie (Located [LocatedAn NoEpAnns (HsDerivingClause GhcRn)]) where
-  toHie (L span clauses) = concatM
-    [ locOnly span
+  toHie (L span' clauses) = concatM
+    [ locOnly span'
     , toHie clauses
     ]
 
 instance ToHie (LocatedAn NoEpAnns (HsDerivingClause GhcRn)) where
-  toHie (L span cl) = concatM $ makeNodeA cl span : case cl of
+  toHie (L span' cl) = concatM $ makeNodeA cl span' : case cl of
       HsDerivingClause _ strat dct ->
         [ toHie (RS (mkScope dct) <$> strat)
         , toHie dct
         ]
 
 instance ToHie (LocatedA (DerivClauseTys GhcRn)) where
-  toHie (L span dct) = concatM $ makeNodeA dct span : case dct of
+  toHie (L span' dct) = concatM $ makeNodeA dct span' : case dct of
       DctSingle _ ty -> [ toHie $ TS (ResolvedScopes []) ty ]
       DctMulti _ tys -> [ toHie $ map (TS (ResolvedScopes [])) tys ]
 
 instance ToHie (RScoped (LocatedAn NoEpAnns (DerivStrategy GhcRn))) where
-  toHie (RS sc (L span strat)) = concatM $ makeNodeA strat span : case strat of
+  toHie (RS sc (L span' strat)) = concatM $ makeNodeA strat span' : case strat of
       StockStrategy _ -> []
       AnyclassStrategy _ -> []
       NewtypeStrategy _ -> []
       ViaStrategy s -> [ toHie (TS (ResolvedScopes [sc]) s) ]
 
 instance ToHie (LocatedA (OverlapMode GhcRn)) where
-  toHie (L span _) = locOnly (locA span)
+  toHie (L span' _) = locOnly (locA span')
 
 instance ToHie (LocatedA (ConDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNode decl (locA span) : case decl of
+  toHie (L span' decl) = concatM $ makeNode decl (locA span') : case decl of
       ConDeclGADT { con_names = names
                   , con_outer_bndrs = L outer_bndrs_loc outer_bndrs
                   , con_inner_bndrs = inner_bndrs
@@ -1673,7 +1673,7 @@ instance ToHie (LocatedA (ConDecl GhcRn)) where
                   , con_g_args = args
                   , con_res_ty = typ
                   , con_doc = doc} ->
-        [ toHie $ C (Decl ConDec $ getRealSpanA span) <$> names
+        [ toHie $ C (Decl ConDec $ getRealSpanA span') <$> names
         , bindingsOnly $  -- implicit forall
             map (C $ TyVarBind (mkScope outer_bndrs_loc) (ResolvedScopes [sigmaScope]))
                 imp_vars
@@ -1693,7 +1693,7 @@ instance ToHie (LocatedA (ConDecl GhcRn)) where
           phiScope = combineScopes ctxScope rhsScope
           sigmaScope = foldr combineScopes phiScope (map (mkScope . getLoc) exp_bndrs)
           imp_vars = case outer_bndrs of
-            HsOuterImplicit{hso_ximplicit = imp_vars} -> imp_vars
+            HsOuterImplicit{hso_ximplicit = imp_vars'} -> imp_vars'
             HsOuterExplicit{} -> []
           exp_bndrs =
             [ L l (updateHsTyVarBndrFlag Invisible b) | L l b <- hsOuterExplicitBndrs outer_bndrs ]
@@ -1701,7 +1701,7 @@ instance ToHie (LocatedA (ConDecl GhcRn)) where
       ConDeclH98 { con_name = name, con_ex_tvs = qvars
                  , con_mb_cxt = ctx, con_args = dets
                  , con_doc = doc} ->
-        [ toHie $ C (Decl ConDec $ getRealSpan (locA span)) name
+        [ toHie $ C (Decl ConDec $ getRealSpan (locA span')) name
         , toHie $ tvScopes (ResolvedScopes []) rhsScope qvars
         , toHie ctx
         , toHie dets
@@ -1718,8 +1718,8 @@ instance ToHie (LocatedA (ConDecl GhcRn)) where
           scaled_args_scope = foldr combineScopes NoScope . map (mkScope . cdf_type)
 
 instance ToHie (LocatedA [LocatedA (HsConDeclRecField GhcRn)]) where
-  toHie (L span decls) = concatM $
-    [ locOnly (locA span)
+  toHie (L span' decls) = concatM $
+    [ locOnly (locA span')
     , toHie decls
     ]
 
@@ -1732,17 +1732,17 @@ instance ToHie (HsConDeclField GhcRn) where
 
 instance ToHie (TScoped (HsWildCardBndrs GhcRn (LocatedA (HsSigType GhcRn)))) where
   toHie (TS sc (HsWC names a)) = concatM $
-      [ bindingsOnly $ map (C $ TyVarBind (mkScope span) sc) names
+      [ bindingsOnly $ map (C $ TyVarBind (mkScope span') sc) names
       , toHie $ TS sc a
       ]
-    where span = getHasLoc a
+    where span' = getHasLoc a
 
 instance ToHie (TScoped (HsWildCardBndrs GhcRn (LocatedA (HsType GhcRn)))) where
   toHie (TS sc (HsWC names a)) = concatM $
-      [ bindingsOnly $ map (C $ TyVarBind (mkScope span) sc) names
+      [ bindingsOnly $ map (C $ TyVarBind (mkScope span') sc) names
       , toHie a
       ]
-    where span = getHasLoc a
+    where span' = getHasLoc a
 
 instance ToHie (LocatedA (StandaloneKindSig GhcRn)) where
   toHie (L sp sig) = concatM [makeNodeA sig sp, toHie sig]
@@ -1805,8 +1805,8 @@ instance HiePass p => ToHie (SigContext (LocatedA (Sig (GhcPass p)))) where
         XSig _ -> []
 
 instance ToHie (TScoped (LocatedA (HsSigType GhcRn))) where
-  toHie (TS tsc (L span t@HsSig{sig_bndrs=bndrs,sig_body=body})) = concatM $ makeNodeA t span :
-      [ toHie (TVS tsc (mkScope span) bndrs)
+  toHie (TS tsc (L span' t@HsSig{sig_bndrs=bndrs,sig_body=body})) = concatM $ makeNodeA t span' :
+      [ toHie (TVS tsc (mkScope span') bndrs)
       , toHie body
       ]
 
@@ -1823,7 +1823,7 @@ toHieForAllTele (HsForAllInvis { hsf_invis_bndrs = bndrs }) loc =
   toHie $ tvScopes (ResolvedScopes []) (mkScope loc) bndrs
 
 instance ToHie (LocatedA (HsType GhcRn)) where
-  toHie (L span t) = concatM $ makeNode t (locA span) : case t of
+  toHie (L span' t) = concatM $ makeNode t (locA span') : case t of
       HsForAllTy _ tele body ->
         [ toHieForAllTele tele (getLocA body)
         , toHie body
@@ -1874,7 +1874,7 @@ instance ToHie (LocatedA (HsType GhcRn)) where
         , toHie b
         ]
       HsSpliceTy _ a ->
-        [ toHie $ L span a
+        [ toHie $ L span' a
         ]
       HsDocTy _ a doc ->
         [ toHie a
@@ -1891,7 +1891,7 @@ instance ToHie (LocatedA (HsType GhcRn)) where
       XHsType _ -> []
 
 instance (Data (HsModifierOf ty (GhcPass p)), ToHie ty) => ToHie (LocatedA (HsModifierOf ty (GhcPass p))) where
-  toHie (L span m@(HsModifier _ ty)) = concatM $ makeNodeA m span : [ toHie ty ]
+  toHie (L span' m@(HsModifier _ ty)) = concatM $ makeNodeA m span' : [ toHie ty ]
 
 instance ToHie ty => ToHie (HsModifierOf ty pass) where
   toHie (HsModifier _ ty) = toHie ty
@@ -1905,8 +1905,8 @@ instance (ToHie tm, ToHie ty) => ToHie (HsArg (GhcPass p) tm ty) where
   toHie (HsArgPar sp) = locOnly sp
 
 instance Data flag => ToHie (TVScoped (LocatedA (HsTyVarBndr flag GhcRn))) where
-  toHie (TVS tsc sc (L span bndr)) =
-    concatM $ makeNodeA bndr span : (name' ++ kind')
+  toHie (TVS tsc sc (L span' bndr)) =
+    concatM $ makeNodeA bndr span' : (name' ++ kind')
     where
       name' = case hsBndrVar bndr of
         HsBndrWildCard _ -> []
@@ -1925,19 +1925,19 @@ instance ToHie (TScoped (LHsQTyVars GhcRn)) where
       bindings = map (C $ TyVarBind (mkScope varLoc) sc) implicits
 
 instance ToHie (LocatedA (HsContextDetails (GhcPass p) (LocatedA (HsType GhcRn)))) where
-  toHie (L span (HsContext _ tys)) = concatM $
-    [ locOnly (locA span)
+  toHie (L span' (HsContext _ tys)) = concatM $
+    [ locOnly (locA span')
     , toHie tys
     ]
 
 instance HiePass p => ToHie (LocatedA (HsContextDetails (GhcPass p) (LocatedA (HsExpr (GhcPass p))))) where
-  toHie (L span (HsContext _ exprs)) = concatM $
-    [ locOnly (locA span)
+  toHie (L span' (HsContext _ exprs)) = concatM $
+    [ locOnly (locA span')
     , toHie exprs
     ]
 
 instance ToHie (LocatedA (HsConDeclRecField GhcRn)) where
-  toHie (L span field) = concatM $ makeNode field (locA span) : case field of
+  toHie (L span' field) = concatM $ makeNode field (locA span') : case field of
       HsConDeclRecField _ fields typ ->
         [ toHie $ map (RFC RecFieldDecl (getRealSpan $ getHasLoc $ cdf_type typ)) fields
         , toHie typ
@@ -1960,7 +1960,7 @@ instance ToHie (LHsExpr a) => ToHie (ArithSeqInfo a) where
     ]
 
 instance ToHie (LocatedA (SpliceDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       SpliceDecl _ splice _ ->
         [ toHie splice
         ]
@@ -1989,7 +1989,7 @@ instance ToHie PendingRnSplice where
 
 instance (HiePass p, Data (IdGhcP p))
   => ToHie (GenLocated SrcSpanAnnA (BooleanFormula (GhcPass p))) where
-    toHie (L span form) =  concatM $ makeNode form (locA span) : case form of
+    toHie (L span' form) =  concatM $ makeNode form (locA span') : case form of
       Var _ a ->
         [ toHie $ C Use a
         ]
@@ -2004,10 +2004,10 @@ instance (HiePass p, Data (IdGhcP p))
         ]
 
 instance ToHie (LocatedAn NoEpAnns HsIPName) where
-  toHie (L span e) = makeNodeA e span
+  toHie (L span' e) = makeNodeA e span'
 
 instance (HiePass p) => ToHie (LocatedA (HsUntypedSplice (GhcPass p))) where
-  toHie (L span sp) = concatM $ makeNodeA sp span : case sp of
+  toHie (L span' sp) = concatM $ makeNodeA sp span' : case sp of
       HsUntypedSpliceExpr _ expr ->
         [ toHie expr
         ]
@@ -2022,7 +2022,7 @@ instance (HiePass p) => ToHie (LocatedA (HsUntypedSplice (GhcPass p))) where
               ]
 
 instance HiePass p => ToHie (LocatedA (HsTypedSplice (GhcPass p))) where
-  toHie (L span sp) =  concatM $ makeNodeA sp span : case sp of
+  toHie (L span' sp) =  concatM $ makeNodeA sp span' : case sp of
       HsTypedSpliceExpr _ expr ->
         [ toHie expr
         ]
@@ -2037,29 +2037,29 @@ instance HiePass p => ToHie (LocatedA (HsTypedSplice (GhcPass p))) where
 
 
 instance ToHie (LocatedA (RoleAnnotDecl GhcRn)) where
-  toHie (L span annot) = concatM $ makeNodeA annot span : case annot of
+  toHie (L span' annot) = concatM $ makeNodeA annot span' : case annot of
       RoleAnnotDecl _ var roles ->
         [ toHie $ C Use var
         , concatMapM (locOnly . getLocA) roles
         ]
 
 instance ToHie (LocatedA (InstDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       ClsInstD _ d ->
-        [ toHie $ L span d
+        [ toHie $ L span' d
         ]
       DataFamInstD _ d ->
-        [ toHie $ L span d
+        [ toHie $ L span' d
         ]
       TyFamInstD _ d ->
-        [ toHie $ L span d
+        [ toHie $ L span' d
         ]
 
 instance ToHie (LocatedA (ClsInstDecl GhcRn)) where
-  toHie (L span decl@ClsInstDecl { cid_ext = (_, decls)}) = concatM
-    [ toHie $ TS (ResolvedScopes [mkScope span]) $ cid_poly_ty decl
+  toHie (L span' decl@ClsInstDecl { cid_ext = (_, decls)}) = concatM
+    [ toHie $ TS (ResolvedScopes [mkScope span']) $ cid_poly_ty decl
     , toHie $ fmap (BC InstanceBind ModuleScope) $ ng_meths decls
-    , toHie $ map (SC $ SI InstSig $ getRealSpanA span) $ ng_sigs decls
+    , toHie $ map (SC $ SI InstSig $ getRealSpanA span') $ ng_sigs decls
     , concatMapM (locOnly . getLocA) $ ng_tyfam_insts decls
     , toHie $ ng_tyfam_insts decls
     , concatMapM (locOnly . getLocA) $ ng_datafam_insts decls
@@ -2084,21 +2084,21 @@ instance HiePass p => ToHie (PatSynFieldContext (RecordPatSynField (GhcPass p)))
     ]
 
 instance ToHie (LocatedA (DerivDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       DerivDecl _ typ strat overlap ->
         [ toHie $ TS (ResolvedScopes []) typ
-        , toHie $ (RS (mkScope span) <$> strat)
+        , toHie $ (RS (mkScope span') <$> strat)
         , toHie overlap
         ]
 
 instance ToHie (LocatedA (FixitySig GhcRn)) where
-  toHie (L span sig) = concatM $ makeNodeA sig span : case sig of
+  toHie (L span' sig) = concatM $ makeNodeA sig span' : case sig of
       FixitySig _ _ vars _ ->
         [ toHie $ map (C Use) vars
         ]
 
 instance ToHie (LocatedA (DefaultDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       DefaultDecl _ mods cl typs ->
         [ maybe (pure []) (toHie . C Use) cl
         , toHie typs
@@ -2106,9 +2106,9 @@ instance ToHie (LocatedA (DefaultDecl GhcRn)) where
           ++ (toHie <$> mods)
 
 instance ToHie (LocatedA (ForeignDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       ForeignImport {fd_name = name, fd_sig_ty = sig, fd_fi = fi} ->
-        [ toHie $ C (ValBind RegularBind ModuleScope $ getRealSpanA span) name
+        [ toHie $ C (ValBind RegularBind ModuleScope $ getRealSpanA span') name
         , toHie $ TS (ResolvedScopes []) sig
         , toHie fi
         ]
@@ -2132,19 +2132,19 @@ instance ToHie (ForeignExport GhcRn) where
     ]
 
 instance ToHie (LocatedA (WarnDecls GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       Warnings _ warnings ->
         [ toHie warnings
         ]
 
 instance ToHie (LocatedA (WarnDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNode decl (locA span) : case decl of
+  toHie (L span' decl) = concatM $ makeNode decl (locA span') : case decl of
       Warning _ _ vars _ ->
         [ toHie $ map (C Use) vars
         ]
 
 instance ToHie (LocatedA (AnnDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       HsAnnotation _ prov expr ->
         [ toHie prov
         , toHie expr
@@ -2156,18 +2156,18 @@ instance ToHie (AnnProvenance GhcRn) where
   toHie ModuleAnnProvenance = pure []
 
 instance ToHie (LocatedA (RuleDecls GhcRn)) where
-  toHie (L span decl) = concatM $ makeNodeA decl span : case decl of
+  toHie (L span' decl) = concatM $ makeNodeA decl span' : case decl of
       HsRules _ rules ->
         [ toHie rules
         ]
 
 instance ToHie (LocatedA (RuleDecl GhcRn)) where
-  toHie (L span r@(HsRule { rd_name = rname, rd_bndrs = bndrs
+  toHie (L span' r@(HsRule { rd_name = rname, rd_bndrs = bndrs
                           , rd_lhs = exprA, rd_rhs = exprB }))
     = concatM
-        [ makeNodeA r span
+        [ makeNodeA r span'
         , locOnly $ getLocA rname
-        , toHieRuleBndrs (locA span) scope bndrs
+        , toHieRuleBndrs (locA span') scope bndrs
         , toHie exprA
         , toHie exprB
         ]
@@ -2175,15 +2175,15 @@ instance ToHie (LocatedA (RuleDecl GhcRn)) where
       scope = mkScope exprA `combineScopes` mkScope exprB
 
 toHieRuleBndrs :: SrcSpan -> Scope -> RuleBndrs GhcRn -> HieM [HieAST Type]
-toHieRuleBndrs span body_sc (RuleBndrs { rb_tyvs = tybndrs, rb_tmvs = bndrs })
+toHieRuleBndrs span' body_sc (RuleBndrs { rb_tyvs = tybndrs, rb_tmvs = bndrs })
     = concatM [ toHie $ fmap (tvScopes (ResolvedScopes []) full_sc) tybndrs
-              , toHie $ map (RS $ mkScope (locA span)) bndrs ]
+              , toHie $ map (RS $ mkScope (locA span')) bndrs ]
     where
       full_sc = bndrs_sc `combineScopes` body_sc
       bndrs_sc = maybe NoScope mkScope (listToMaybe bndrs)
 
 instance ToHie (RScoped (LocatedAn NoEpAnns (RuleBndr GhcRn))) where
-  toHie (RS sc (L span bndr)) = concatM $ makeNodeA bndr span : case bndr of
+  toHie (RS sc (L span' bndr)) = concatM $ makeNodeA bndr span' : case bndr of
       RuleBndr _ var ->
         [ toHie $ C (ValBind RegularBind sc Nothing) var
         ]
@@ -2193,7 +2193,7 @@ instance ToHie (RScoped (LocatedAn NoEpAnns (RuleBndr GhcRn))) where
         ]
 
 instance ToHie (LocatedA (ImportDecl GhcRn)) where
-  toHie (L span decl) = concatM $ makeNode decl (locA span) : case decl of
+  toHie (L span' decl) = concatM $ makeNode decl (locA span') : case decl of
       ImportDecl { ideclName = name, ideclAs = as, ideclImportList = hidden } ->
         [ toHie $ IEC Import name
         , toHie $ fmap (IEC ImportAs) as
@@ -2213,7 +2213,7 @@ instance ToHie (LocatedA (ImportDecl GhcRn)) where
 
 
 instance ToHie (IEContext (LocatedA (IE GhcRn))) where
-  toHie (IEC c (L span ie)) = concatM $ makeNode ie (locA span) : case ie of
+  toHie (IEC c (L span' ie)) = concatM $ makeNode ie (locA span') : case ie of
       IEVar _ n _ ->
         [ toHie $ IEC c n
         ]
@@ -2236,7 +2236,7 @@ instance ToHie (IEContext (LocatedA (IE GhcRn))) where
       IEDocNamed _ _ -> []
 
 instance ToHie (IEContext (LocatedA (IEWrappedName GhcRn))) where
-  toHie (IEC c (L span iewn)) = concatM $ makeNodeA iewn span : case iewn of
+  toHie (IEC c (L span' iewn)) = concatM $ makeNodeA iewn span' : case iewn of
       IEDefault _ (L l p) ->
         [ toHie $ C (IEThing c) (L l p)
         ]
@@ -2251,18 +2251,18 @@ instance ToHie (IEContext (LocatedA (IEWrappedName GhcRn))) where
         ]
 
 instance ToHie (IEContext (Located RecFieldInfo)) where
-  toHie (IEC c (L span info)) = concatM
-      [ makeNode info span
-      , toHie $ C (IEThing c) $ L span (flSelector $ recFieldLabel info)
+  toHie (IEC c (L span' info)) = concatM
+      [ makeNode info span'
+      , toHie $ C (IEThing c) $ L span' (flSelector $ recFieldLabel info)
       ]
 
 instance ToHie (LocatedA (DocDecl GhcRn)) where
-  toHie (L span d) = concatM $ makeNodeA d span : case d of
-    DocCommentNext d -> [ toHie d ]
-    DocCommentPrev d -> [ toHie d ]
-    DocCommentNamed _ d -> [ toHie d ]
-    DocGroup _ d -> [ toHie d ]
+  toHie (L span' d) = concatM $ makeNodeA d span' : case d of
+    DocCommentNext d' -> [ toHie d' ]
+    DocCommentPrev d'' -> [ toHie d'' ]
+    DocCommentNamed _ d1 -> [ toHie d1 ]
+    DocGroup _ d2 -> [ toHie d2 ]
 
 instance ToHie (Located (HsDoc GhcRn)) where
-  toHie (L span d@(WithHsDocIdentifiers _ ids)) =
-    concatM $ makeNode d span : [toHie $ map (C Use) ids]
+  toHie (L span' d@(WithHsDocIdentifiers _ ids)) =
+    concatM $ makeNode d span' : [toHie $ map (C Use) ids]

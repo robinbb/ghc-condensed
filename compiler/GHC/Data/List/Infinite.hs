@@ -81,7 +81,7 @@ infixr 5 ++
 (++) = flip (F.foldr Inf)
 
 unfoldr :: (b -> (a, b)) -> b -> Infinite a
-unfoldr f b = build \ c -> let go b = case f b of (a, b') -> a `c` go b' in go b
+unfoldr f b = build \ c -> let go b'' = case f b'' of (a, b') -> a `c` go b' in go b
 {-# INLINE unfoldr #-}
 
 (!!) :: Infinite a -> Int -> a
@@ -116,7 +116,7 @@ iterate f = go where go a = Inf a (go (f a))
 
 iterateFB :: (a -> b -> b) -> (a -> a) -> a -> b
 iterateFB c f a = go a
-  where go a = a `c` go (f a)
+  where go a' = a' `c` go (f a')
 {-# INLINE [0] iterateFB #-}
 
 concatMap :: Foldable f => (a -> f b) -> Infinite a -> Infinite b

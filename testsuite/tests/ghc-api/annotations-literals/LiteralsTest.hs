@@ -16,11 +16,11 @@ c = '\x20'
 d :: Double
 d = 0.00
 
-blah = x
+blah = x'
   where
     _charH = '\x41'#
     _intH = 0004#
     _wordH = 005##
     _floatH = 3.20#
     _doubleH = 04.16##
-    x = 1
+    x' = 1

@@ -87,7 +87,7 @@ data Graph' s block (n :: Extensibility -> Extensibility -> Type) e x where
 -- Mapping over graphs
 
 -- | Maps over all nodes in a graph.
-mapGraph :: (forall e x. n e x -> n' e x) -> Graph n e x -> Graph n' e x
+mapGraph :: (forall e' x'. n e' x' -> n' e' x') -> Graph n e x -> Graph n' e x
 mapGraph f = mapGraphBlocks mapMap (mapBlock f)
 
 -- | Function 'mapGraphBlocks' enables a change of representation of blocks,
@@ -96,14 +96,14 @@ mapGraph f = mapGraphBlocks mapMap (mapBlock f)
 -- function should be provided for blocks.
 mapGraphBlocks :: forall s block n block' n' e x .
                   (forall a b . (a -> b) -> s a -> s b)
-               -> (forall e x . block n e x -> block' n' e x)
+               -> (forall e' x' . block n e' x' -> block' n' e' x')
                -> (Graph' s block n e x -> Graph' s block' n' e x)
 
-mapGraphBlocks f g = map
-  where map :: Graph' s block n e x -> Graph' s block' n' e x
-        map GNil = GNil
-        map (GUnit b) = GUnit (g b)
-        map (GMany e b x) = GMany (fmap g e) (f g b) (fmap g x)
+mapGraphBlocks f g = map'
+  where map' :: Graph' s block n e x -> Graph' s block' n' e x
+        map' GNil = GNil
+        map' (GUnit b) = GUnit (g b)
+        map' (GMany e b x) = GMany (fmap g e) (f g b) (fmap g x)
 
 -- -----------------------------------------------------------------------------
 -- Extracting Labels from graphs

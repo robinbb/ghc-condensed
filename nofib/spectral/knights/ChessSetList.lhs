@@ -123,9 +123,9 @@ pieceAtTile x (Board _ _ _ ts)
    = find x ts
      where
         find _ [] = error "Tile not used"
-        find x (y:xs)
-           | x == y    = 1 + length xs
-           | otherwise = find x xs
+        find x' (y:xs)
+           | x' == y    = 1 + length xs
+           | otherwise = find x' xs
 
 isSquareFree::Tile -> ChessSet -> Bool
 isSquareFree x (Board _ _ _ ts) = x `notElem` ts

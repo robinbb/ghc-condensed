@@ -754,15 +754,15 @@ T16804b.hs:(15,9)-(15,17)
 % executing: ":uses T16804c.hs 7 1 7 1"
 % file snippet:
 > 
-> a :: Test
+> t :: Test
 % ^
-> a = A
+> t = A
 % output:
 
 % executing: ":uses T16804c.hs 8 1 8 1"
 % file snippet:
-> a :: Test
-> a = A
+> t :: Test
+> t = A
 % ^
 > 
 % output:
@@ -772,7 +772,7 @@ T16804c.hs:(8,1)-(8,1)
 % executing: ":uses T16804c.hs 11 12 11 14"
 % file snippet:
 > localScope :: Test -> Bool
-> localScope arg = testFunction a arg
+> localScope arg = testFunction t arg
 %            ^~^
 > 
 % output:
@@ -783,7 +783,7 @@ T16804c.hs:(11,33)-(11,35)
 % executing: ":uses T16804c.hs 11 31 11 31"
 % file snippet:
 > localScope :: Test -> Bool
-> localScope arg = testFunction a arg
+> localScope arg = testFunction t arg
 %                               ^
 > 
 % output:
@@ -793,7 +793,7 @@ T16804c.hs:(11,31)-(11,31)
 % executing: ":uses T16804c.hs 11 33 11 35"
 % file snippet:
 > localScope :: Test -> Bool
-> localScope arg = testFunction a arg
+> localScope arg = testFunction t arg
 %                                 ^~^
 > 
 % output:

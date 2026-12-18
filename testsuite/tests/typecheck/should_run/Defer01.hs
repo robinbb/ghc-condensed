@@ -44,7 +44,7 @@ h x = (x,'c')
 data T a where
   K  :: a -> T a
 
-i a = seq (not (K a)) ()
+i a' = seq (not (K a')) ()
 
 class MyClass a where myOp :: a -> String
 

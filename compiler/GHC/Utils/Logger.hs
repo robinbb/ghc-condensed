@@ -346,7 +346,7 @@ makeThreadSafe logger = do
         with_lock :: forall a. IO a -> IO a
         with_lock act = withMVar lock (const act)
 
-        log action logflags msg_class loc doc =
+        log' action logflags msg_class loc doc =
             with_lock (action logflags msg_class loc doc)
 
         dmp action logflags sty opts str fmt doc =
@@ -356,7 +356,7 @@ makeThreadSafe logger = do
         trc action logflags str doc v =
             unsafePerformIO (with_lock (return $! action logflags str doc v))
 
-    return $ pushLogHook log
+    return $ pushLogHook log'
            $ pushDumpHook dmp
            $ pushTraceHook trc
            $ logger
@@ -609,11 +609,11 @@ logDumpMsg logger hdr doc = logMsg logger MCDump noSrcSpan
 mkDumpDoc :: String -> SDoc -> SDoc
 mkDumpDoc hdr doc
    = vcat [blankLine,
-           line <+> text hdr <+> line,
+           line' <+> text hdr <+> line',
            doc,
            blankLine]
      where
-        line = text "===================="
+        line' = text "===================="
 
 
 -- | Dump if the given DumpFlag is set

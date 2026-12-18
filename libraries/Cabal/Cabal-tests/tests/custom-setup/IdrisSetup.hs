@@ -366,8 +366,8 @@ idrisInstall verbosity copy pkg local
          notice verbosity $ unwords ["Copying man page to", mandest]
          installOrdinaryFiles verbosity mandest [("man", "idris.1")]
 
-      makeInstall src target =
-         make verbosity src [ "install", "TARGET=" ++ target, "IDRIS=" ++ idrisCmd local]
+      makeInstall src target'' =
+         make verbosity src [ "install", "TARGET=" ++ target'', "IDRIS=" ++ idrisCmd local]
 
 -- -----------------------------------------------------------------------------
 -- Test

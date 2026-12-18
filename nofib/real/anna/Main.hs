@@ -149,8 +149,8 @@ maStrictAn table flagsInit fileName
             = f (tcCheck maBaseTypes ([1],[0]) prog)
          f (_, (Fail _))
             = panic "maStrictAn: Typecheck failed -- cannot proceed."
-         f (words, Ok (rootTree, fullEnv))
-            = (words, rootTree, fullEnv)
+         f (words, Ok (rootTree, fullEnv'))
+            = (words, rootTree, fullEnv')
 
          -- augment type definitions to cover built-in type bool
          tdsAug = [("bool", [], [("True", []), ("False", [])])] ++ tds

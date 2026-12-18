@@ -13,8 +13,8 @@ main = do
   r <- newIORef 0
   _ <- mfix $ \ ~(_, t2) -> do
     t1 <- mask $ \restore -> forkIO (thread restore r t2)
-    t2 <- mask $ \restore -> forkIO (thread restore r t1)
-    return (t1, t2)
+    t2' <- mask $ \restore -> forkIO (thread restore r t1)
+    return (t1, t2')
   threadDelay 1000000
   readIORef r >>= print . (/= 0)
 

@@ -255,8 +255,8 @@ toIfaceTyCon tc
         case tyConTuple_maybe tc' of
           Just UnboxedTuple -> let arity = tyConArity tc' `div` 2
                                in Just $ IfaceTupleTyCon arity UnboxedTuple
-          Just sort         -> let arity = tyConArity tc'
-                               in Just $ IfaceTupleTyCon arity sort
+          Just sort'         -> let arity = tyConArity tc'
+                               in Just $ IfaceTupleTyCon arity sort'
           Nothing           -> Nothing
 
     sort
@@ -294,7 +294,7 @@ toIfaceCoercionX fr co
   = go co
   where
     go_mco MRefl     = IfaceMRefl
-    go_mco (MCo co)  = IfaceMCo $ go co
+    go_mco (MCo co')  = IfaceMCo $ go co'
 
     go (Refl ty)            = IfaceReflCo (toIfaceTypeX fr ty)
     go (GRefl r ty mco)     = IfaceGReflCo r (toIfaceTypeX fr ty) (go_mco mco)
@@ -305,31 +305,31 @@ toIfaceCoercionX fr co
     go (HoleCo h)          = IfaceHoleCo  (coHoleCoVar h)
 
     go (AppCo co1 co2)     = IfaceAppCo  (go co1) (go co2)
-    go (SymCo co)          = IfaceSymCo (go co)
+    go (SymCo co'')          = IfaceSymCo (go co'')
     go (TransCo co1 co2)   = IfaceTransCo (go co1) (go co2)
-    go (SelCo d co)        = IfaceSelCo d (go co)
-    go (LRCo lr co)        = IfaceLRCo lr (go co)
-    go (InstCo co arg)     = IfaceInstCo (go co) (go arg)
+    go (SelCo d co3)        = IfaceSelCo d (go co3)
+    go (LRCo lr co4)        = IfaceLRCo lr (go co4)
+    go (InstCo co5 arg)     = IfaceInstCo (go co5) (go arg)
     go (KindCo c)          = IfaceKindCo (go c)
-    go (SubCo co)          = IfaceSubCo (go co)
+    go (SubCo co6)          = IfaceSubCo (go co6)
     go (AxiomCo ax cs)     = IfaceAxiomCo (toIfaceAxiomRule ax) (map go cs)
     go (UnivCo { uco_prov = p, uco_role = r, uco_lty = t1, uco_rty = t2, uco_deps = deps })
         = IfaceUnivCo p r (toIfaceTypeX fr t1) (toIfaceTypeX fr t2)
                       (go_deps deps)
 
-    go co@(TyConAppCo r tc cos)
-      =  assertPpr (isNothing (tyConAppFunCo_maybe r tc cos)) (ppr co) $
-         IfaceTyConAppCo r (toIfaceTyCon tc) (map go cos)
+    go co7@(TyConAppCo r tc cos')
+      =  assertPpr (isNothing (tyConAppFunCo_maybe r tc cos')) (ppr co7) $
+         IfaceTyConAppCo r (toIfaceTyCon tc) (map go cos')
 
     go (FunCo { fco_role = r, fco_mult = w, fco_arg = co1, fco_res = co2 })
       = IfaceFunCo r (go w) (go co1) (go co2)
 
-    go (ForAllCo tv visL visR k co)
+    go (ForAllCo tv visL visR k co8)
       = IfaceForAllCo (toIfaceBndr tv)
                       (IfaceForAllTyFlag visL)
                       (IfaceForAllTyFlag visR)
                       (go_mco k)
-                      (toIfaceCoercionX fr' co)
+                      (toIfaceCoercionX fr' co8)
                           where
                             fr' = fr `delVarSet` tv
 
@@ -461,21 +461,21 @@ toIfaceSrcBang :: HsSrcBang -> IfaceSrcBang
 toIfaceSrcBang (HsSrcBang _ unpk bang) = IfSrcBang unpk bang
 
 toIfaceLetBndr :: Id -> IfaceLetBndr
-toIfaceLetBndr id  = IfLetBndr (mkIfLclName (occNameFS (getOccName id)))
-                               (toIfaceType (idType id))
-                               (toIfaceIdInfo (idInfo id))
-                               (idJoinPointHood id)
+toIfaceLetBndr id'  = IfLetBndr (mkIfLclName (occNameFS (getOccName id')))
+                               (toIfaceType (idType id'))
+                               (toIfaceIdInfo (idInfo id'))
+                               (idJoinPointHood id')
   -- Put into the interface file any IdInfo that GHC.Core.Tidy.tidyLetBndr
   -- has left on the Id.  See Note [IdInfo on nested let-bindings] in GHC.Iface.Syntax
 
 toIfaceTopBndr :: Id -> IfaceTopBndrInfo
-toIfaceTopBndr id
+toIfaceTopBndr id'
   = if isExternalName name
       then IfGblTopBndr name
-      else IfLclTopBndr (mkIfLclName (occNameFS (getOccName id))) (toIfaceType (idType id))
-                        (toIfaceIdInfo (idInfo id)) (toIfaceIdDetails name (idDetails id))
+      else IfLclTopBndr (mkIfLclName (occNameFS (getOccName id'))) (toIfaceType (idType id'))
+                        (toIfaceIdInfo (idInfo id')) (toIfaceIdDetails name (idDetails id'))
   where
-    name = getName id
+    name = getName id'
 
 toIfaceIdDetails :: Name   -- ^ for trace/panic messages only
                  -> IdDetails -> IfaceIdDetails
@@ -617,8 +617,8 @@ toIfaceExpr (Cast e co)     = IfaceCast (toIfaceExpr e) (toIfaceCoercion co)
 toIfaceExpr (Tick t e)      = IfaceTick (toIfaceTickish t) (toIfaceExpr e)
 
 toIfaceOneShot :: Id -> IfaceOneShot
-toIfaceOneShot id | isId id
-                  , OneShotLam <- oneShotInfo (idInfo id)
+toIfaceOneShot id' | isId id'
+                  , OneShotLam <- oneShotInfo (idInfo id')
                   = IfaceOneShot
                   | otherwise
                   = IfaceNoOneShot
@@ -640,15 +640,15 @@ toIfaceBind (Rec prs)    = IfaceRec [(toIfaceLetBndr b, toIfaceExpr r) | (b,r) <
 toIfaceTopBind :: Bind Id -> IfaceBindingX IfaceMaybeRhs IfaceTopBndrInfo
 toIfaceTopBind b =
   case b of
-    NonRec b r -> uncurry IfaceNonRec (do_one (b, r))
+    NonRec b' r -> uncurry IfaceNonRec (do_one (b', r))
     Rec prs -> IfaceRec (map do_one prs)
   where
-        do_one (b, rhs) =
-          let top_bndr = toIfaceTopBndr b
+        do_one (b'', rhs) =
+          let top_bndr = toIfaceTopBndr b''
               rhs' = case top_bndr of
                       -- Use the existing unfolding for a global binder if we store that anyway.
                       -- See Note [Interface File with Core: Sharing RHSs]
-                      IfGblTopBndr {} -> if already_has_unfolding b then IfUseUnfoldingRhs else IfRhs (toIfaceExpr rhs)
+                      IfGblTopBndr {} -> if already_has_unfolding b'' then IfUseUnfoldingRhs else IfRhs (toIfaceExpr rhs)
                       -- Local binders will have had unfoldings trimmed so have
                       -- to serialise the whole RHS.
                       IfLclTopBndr {} -> IfRhs (toIfaceExpr rhs)
@@ -658,11 +658,11 @@ toIfaceTopBind b =
         -- finished #20056 to be re-enabled.
         disabledDueTo22807 = True
 
-        already_has_unfolding b = not disabledDueTo22807
+        already_has_unfolding b1 = not disabledDueTo22807
                                 && -- The identifier has an unfolding, which we are going to serialise anyway
-                                hasCoreUnfolding (realIdUnfolding b)
+                                hasCoreUnfolding (realIdUnfolding b1)
                                 -- But not a stable unfolding, we want the optimised unfoldings.
-                                && not (isStableUnfolding (realIdUnfolding b))
+                                && not (isStableUnfolding (realIdUnfolding b1))
 
 ---------------------
 toIfaceAlt :: CoreAlt -> IfaceAlt
@@ -696,7 +696,7 @@ toIfaceApp (Var v) as
 toIfaceApp e as = mkIfaceApps (toIfaceExpr e) as
 
 mkIfaceApps :: IfaceExpr -> [CoreExpr] -> IfaceExpr
-mkIfaceApps f as = foldl' (\f a -> IfaceApp f (toIfaceExpr a)) f as
+mkIfaceApps f as = foldl' (\f' a -> IfaceApp f' (toIfaceExpr a)) f as
 
 ---------------------
 toIfaceVar :: Id -> IfaceExpr

@@ -132,24 +132,24 @@ import Control.Monad
 -- the native calling convention instead.
 
 cmmCfgOpts :: Bool -> CmmGraph -> CmmGraph
-cmmCfgOpts split g = fst (blockConcat split g)
+cmmCfgOpts split' g = fst (blockConcat split' g)
 
 cmmCfgOptsProc :: Bool -> CmmDecl -> CmmDecl
-cmmCfgOptsProc split (CmmProc info lbl live g) = CmmProc info' lbl live g'
-    where (g', env) = blockConcat split g
+cmmCfgOptsProc split' (CmmProc info lbl live g) = CmmProc info' lbl live g'
+    where (g', env) = blockConcat split' g
           info' = info{ info_tbls = new_info_tbls }
           new_info_tbls = mapFromList (map upd_info (mapToList (info_tbls info)))
 
           -- If we changed any labels, then we have to update the info tables
           -- too, except for the top-level info table because that might be
           -- referred to by other procs.
-          upd_info (k,info)
+          upd_info (k,info'')
              | Just k' <- mapLookup k env
              = (k', if k' == g_entry g'
-                       then info
-                       else info{ cit_lbl = infoTblLbl k' })
+                       then info''
+                       else info''{ cit_lbl = infoTblLbl k' })
              | otherwise
-             = (k,info)
+             = (k,info'')
 cmmCfgOptsProc _ top = top
 
 
@@ -189,7 +189,7 @@ blockConcat splitting_procs g@CmmGraph { g_entry = entry_id }
      maybe_concat :: CmmBlock
                   -> (LabelMap CmmBlock, LabelMap BlockId, LabelMap Int)
                   -> (LabelMap CmmBlock, LabelMap BlockId, LabelMap Int)
-     maybe_concat block (!blocks, !shortcut_map, !backEdges)
+     maybe_concat block (!blocks', !shortcut_map'', !backEdges)
         -- If:
         --   (1) current block ends with unconditional branch to b' and
         --   (2) it has exactly one predecessor (namely, current block)
@@ -206,10 +206,10 @@ blockConcat splitting_procs g@CmmGraph { g_entry = entry_id }
         -- we can ignore the contents of shortcut_map
         | CmmBranch b' <- last
         , hasOnePredecessor b'
-        , Just blk' <- mapLookup b' blocks
+        , Just blk' <- mapLookup b' blocks'
         = let bid' = entryLabel blk'
-          in ( mapDelete bid' $ mapInsert bid (splice head blk') blocks
-             , shortcut_map
+          in ( mapDelete bid' $ mapInsert bid (splice head blk') blocks'
+             , shortcut_map''
              , mapDelete b' backEdges )
 
         -- If:
@@ -228,10 +228,10 @@ blockConcat splitting_procs g@CmmGraph { g_entry = entry_id }
         -- with dest.
         | splitting_procs
         , Just b'   <- callContinuation_maybe last
-        , Just blk' <- mapLookup b' blocks
+        , Just blk' <- mapLookup b' blocks'
         , Just dest <- canShortcut blk'
-        = ( mapInsert bid (blockJoinTail head (update_cont dest)) blocks
-          , mapInsert b' dest shortcut_map
+        = ( mapInsert bid (blockJoinTail head (update_cont dest)) blocks'
+          , mapInsert b' dest shortcut_map''
           , decPreds b' $ incPreds dest backEdges )
 
         -- If:
@@ -248,15 +248,15 @@ blockConcat splitting_procs g@CmmGraph { g_entry = entry_id }
         | Nothing <- callContinuation_maybe last
         = let oldSuccs = successors last
               newSuccs = successors rewrite_last
-          in ( mapInsert bid (blockJoinTail head rewrite_last) blocks
-             , shortcut_map
+          in ( mapInsert bid (blockJoinTail head rewrite_last) blocks'
+             , shortcut_map''
              , if oldSuccs == newSuccs
                then backEdges
                else foldr incPreds (foldr decPreds backEdges oldSuccs) newSuccs )
 
         -- Otherwise don't do anything
         | otherwise
-        = ( blocks, shortcut_map, backEdges )
+        = ( blocks', shortcut_map'', backEdges )
         where
           (head, last) = blockSplitTail block
           bid = entryLabel block
@@ -272,7 +272,7 @@ blockConcat splitting_procs g@CmmGraph { g_entry = entry_id }
           shortcut_last = mapSuccessors shortcut last
             where
               shortcut l =
-                 case mapLookup l blocks of
+                 case mapLookup l blocks' of
                    Just b | Just dest <- canShortcut b -> dest
                    _otherwise -> l
 
@@ -306,7 +306,7 @@ blockConcat splitting_procs g@CmmGraph { g_entry = entry_id }
           invertLikeliness         = fmap not
 
           -- Number of predecessors for a block
-          numPreds bid = mapLookup bid backEdges `orElse` 0
+          numPreds bid'' = mapLookup bid'' backEdges `orElse` 0
 
           hasOnePredecessor b = numPreds b == 1
 
@@ -388,25 +388,25 @@ replaceLabels env g
   | mapNull env = g
   | otherwise   = replace_eid $ mapGraphNodes1 txnode g
    where
-     replace_eid g = g {g_entry = lookup (g_entry g)}
-     lookup id = mapLookup id env `orElse` id
+     replace_eid g' = g' {g_entry = lookup' (g_entry g')}
+     lookup' id' = mapLookup id' env `orElse` id'
 
      txnode :: CmmNode e x -> CmmNode e x
-     txnode (CmmBranch bid) = CmmBranch (lookup bid)
+     txnode (CmmBranch bid) = CmmBranch (lookup' bid)
      txnode (CmmCondBranch p t f l) =
-       mkCmmCondBranch (exp p) (lookup t) (lookup f) l
+       mkCmmCondBranch (exp' p) (lookup' t) (lookup' f) l
      txnode (CmmSwitch e ids) =
-       CmmSwitch (exp e) (mapSwitchTargets lookup ids)
+       CmmSwitch (exp' e) (mapSwitchTargets lookup' ids)
      txnode (CmmCall t k rg a res r) =
-       CmmCall (exp t) (liftM lookup k) rg a res r
+       CmmCall (exp' t) (liftM lookup' k) rg a res r
      txnode fc@CmmForeignCall{} =
-       fc{ args = map exp (args fc), succ = lookup (succ fc) }
-     txnode other = mapExpDeep exp other
+       fc{ args = map exp' (args fc), succ = lookup' (succ fc) }
+     txnode other = mapExpDeep exp' other
 
-     exp :: CmmExpr -> CmmExpr
-     exp (CmmLit (CmmBlock bid))                = CmmLit (CmmBlock (lookup bid))
-     exp (CmmStackSlot (Young id) i) = CmmStackSlot (Young (lookup id)) i
-     exp e                                      = e
+     exp' :: CmmExpr -> CmmExpr
+     exp' (CmmLit (CmmBlock bid))                = CmmLit (CmmBlock (lookup' bid))
+     exp' (CmmStackSlot (Young id'') i) = CmmStackSlot (Young (lookup' id'')) i
+     exp' e                                      = e
 
 mkCmmCondBranch :: CmmExpr -> Label -> Label -> Maybe Bool -> CmmNode O C
 mkCmmCondBranch p t f l =
@@ -417,7 +417,7 @@ predMap :: [CmmBlock] -> LabelMap Int
 predMap blocks = foldr add_preds mapEmpty blocks
   where
     add_preds block env = foldr add env (successors block)
-      where add lbl env = mapInsertWith (+) lbl 1 env
+      where add lbl env' = mapInsertWith (+) lbl 1 env'
 
 -- Remove unreachable blocks from procs
 removeUnreachableBlocksProc :: Platform -> CmmDecl -> CmmDecl

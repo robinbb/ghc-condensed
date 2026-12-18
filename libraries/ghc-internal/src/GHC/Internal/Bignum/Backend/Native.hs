@@ -4,7 +4,6 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE NegativeLiterals #-}
 {-# LANGUAGE MultiWayIf #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 module GHC.Internal.Bignum.Backend.Native where
 
@@ -229,18 +228,18 @@ bignat_mul mwa wa wb s1 =
       !ctzB = word2Int# (bigNatCtzWord# wb)
 
       -- multiply a single bj Word# to the whole wa WordArray
-      mul mwa wa bj j i carry s
-         | isTrue# (i ==# wordArraySize# wa)
+      mul mwa' wa' bj j i carry s
+         | isTrue# (i ==# wordArraySize# wa')
          -- write the carry
-         = mwaAddInplaceWord# mwa (i +# j) carry s
+         = mwaAddInplaceWord# mwa' (i +# j) carry s
 
          | True = let
-                     ai           = indexWordArray# wa i
+                     ai           = indexWordArray# wa' i
                      !(# c',r' #) = timesWord2# ai bj
                      !(# c'',r #) = plusWord2# r' carry
                      carry'       = plusWord# c' c''
-                  in case mwaAddInplaceWord# mwa (i +# j) r s of
-                        s' -> mul mwa wa bj j (i +# 1#) carry' s'
+                  in case mwaAddInplaceWord# mwa' (i +# j) r s of
+                        s' -> mul mwa' wa' bj j (i +# 1#) carry' s'
 
       -- for each bj in wb, call `mul bj wa`
       mulEachB i s
@@ -514,8 +513,8 @@ bignat_quotrem mwq mwr uwa uwb s0 =
 
    -- normalized A in mnwa
    let normalizeA s = case mwaWrite# mnwa (wordArraySize# uwa) 0## s of -- init potential carry
-                         s -> case bignat_shiftl mnwa uwa clzb s of     -- left shift
-                            s -> mwaTrimZeroes# mnwa s                  -- remove null carry if any
+                         s' -> case bignat_shiftl mnwa uwa clzb s' of     -- left shift
+                            s'' -> mwaTrimZeroes# mnwa s''                  -- remove null carry if any
    in case normalizeA s1 of { s2 ->
 
    -- normalize B. We don't do it in a MutableWordArray because it will remain
@@ -528,10 +527,10 @@ bignat_quotrem mwq mwr uwa uwb s0 =
    -- denormalize the remainder now stored in mnwa. We just have to right shift
    -- of "clzb" bits. We copy the result into "mwr" array.
    let denormalizeR s = case mwaTrimZeroes# mnwa s of
-                         s -> case unsafeFreezeByteArray# mnwa s of
-                            (# s, wr #) -> case mwaSetSize# mwr (wordArraySize# wr) s of
-                               s -> case bignat_shiftr mwr wr clzb s of
-                                 s -> mwaTrimZeroes# mwr s
+                         s4 -> case unsafeFreezeByteArray# mnwa s4 of
+                            (# s5, wr #) -> case mwaSetSize# mwr (wordArraySize# wr) s5 of
+                               s6 -> case bignat_shiftr mwr wr clzb s6 of
+                                 s7 -> mwaTrimZeroes# mwr s7
    in denormalizeR s3
    }}}
 
@@ -553,7 +552,7 @@ bignat_quot
 bignat_quot mwq wa wb s =
    -- allocate a temporary array for the remainder and call quotrem
    case newWordArray# (wordArraySize# wb) s of
-      (# s, mwr #) -> bignat_quotrem mwq mwr wa wb s
+      (# s', mwr #) -> bignat_quotrem mwq mwr wa wb s'
 
 -- | Remainder of two non-zero BigNat
 --
@@ -573,7 +572,7 @@ bignat_rem mwr wa wb s =
    -- (we could avoid allocating it as it is not used to compute the result but
    -- it would require non trivial modification of bignat_quotrem)
    case newWordArray# szQ s of
-      (# s, mwq #) -> bignat_quotrem mwq mwr wa wb s
+      (# s', mwq #) -> bignat_quotrem mwq mwr wa wb s'
    where
    szA = wordArraySize# wa
    szB = wordArraySize# wb
@@ -622,17 +621,17 @@ bignat_quotrem_normalized mwq mwa b s0 =
    --    else Qm = 0
    --         A unchanged
    let computeQm s = case mwaTrimCompare m mwa b s of
-         (# s, LT #) -> (# s, 0## #)
-         (# s, _  #) -> (# s, 1## #)
+         (# s', LT #) -> (# s', 0## #)
+         (# s'', _  #) -> (# s'', 1## #)
 
        updateQj j qj qjb s = case mwaWrite# mwq j qj s of -- write Qj
-               s | 0## <- qj -> s
-                 | True      -> case mwaSubInplaceArray mwa j qjb s of -- subtract (qjB << j words)
-                                 (# s, _ #) -> s
+               s3 | 0## <- qj -> s3
+                 | True      -> case mwaSubInplaceArray mwa j qjb s3 of -- subtract (qjB << j words)
+                                 (# s4, _ #) -> s4
 
        -- update the highest word of Q
        updateQm s = case computeQm s of
-         (# s, qm #) -> updateQj m qm b s
+         (# s5, qm #) -> updateQj m qm b s5
 
        -- the size of Q is szA+szB+1 BEFORE normalization. Normalization may add
        -- an additional higher word to A.
@@ -647,8 +646,8 @@ bignat_quotrem_normalized mwq mwa b s0 =
        --
        -- We detect if A has an additional limb by comparing the size of Q with m
        updateQmMaybe s = case mwaSize# mwq s of
-         (# s, szQ #) | isTrue# (m <# szQ) -> updateQm s
-                      | True               -> s
+         (# s6, szQ #) | isTrue# (m <# szQ) -> updateQm s6
+                      | True               -> s6
 
    in case updateQmMaybe s1 of { s2 ->
 
@@ -668,26 +667,26 @@ bignat_quotrem_normalized mwq mwa b s0 =
 
        estimateQj j s =
          case mwaRead# mwa (n +# j) s of
-           (# s, a1 #) -> case mwaRead# mwa (n +# j -# 1#) s of
-             (# s, a0 #) -> case quotRemWord3# (# a1, a0 #) bmsw of
-               (# (# 0##, qj #), _ #) -> (# s,              qj #)
-               (# (#   _,  _ #), _ #) -> (# s, WORD_MAXBOUND## #)
+           (# s7, a1 #) -> case mwaRead# mwa (n +# j -# 1#) s7 of
+             (# s8, a0 #) -> case quotRemWord3# (# a1, a0 #) bmsw of
+               (# (# 0##, qj #), _ #) -> (# s8,              qj #)
+               (# (#   _,  _ #), _ #) -> (# s8, WORD_MAXBOUND## #)
 
        -- we perform the qj*B multiplication once and then we subtract B from
        -- qj*B as much as needed until (qj'*B << j words) <= A
        findRealQj j qj s = findRealQj' j qj (bigNatMulWord# b qj) s
 
        findRealQj' j qj qjB s = case mwaTrimCompare j mwa qjB s of
-         (# s, LT #) -> findRealQj' j (qj `minusWord#` 1##) (bigNatSubUnsafe qjB b) s
+         (# s9, LT #) -> findRealQj' j (qj `minusWord#` 1##) (bigNatSubUnsafe qjB b) s9
                                                             -- TODO: we could do the sub inplace to
                                                             -- reduce allocations
-         (# s, _  #) -> (# s, qj, qjB #)
+         (# s10, _  #) -> (# s10, qj, qjB #)
 
        loop j s = case estimateQj j s of
-         (# s, qj #) -> case findRealQj j qj s of
-            (# s, qj, qjB #) -> case updateQj j qj qjB s of
-               s | 0# <- j -> s
-                 | True    -> loop (j -# 1#) s
+         (# s11, qj #) -> case findRealQj j qj s11 of
+            (# s12, qj'', qjB #) -> case updateQj j qj'' qjB s12 of
+               s13 | 0# <- j -> s13
+                 | True    -> loop (j -# 1#) s13
 
 
    in if | 0# <- m -> s2
@@ -712,13 +711,13 @@ bignat_quotrem_word
 bignat_quotrem_word mwq wa b s = go (sz -# 1#) 0## s
    where
       sz = wordArraySize# wa
-      go i r s
-         | isTrue# (i <# 0#) = (# s, r #)
+      go i r s''
+         | isTrue# (i <# 0#) = (# s'', r #)
          | True =
             let
                ai          = indexWordArray# wa i
                !(# q,r' #) = quotRemWord2# r ai b
-            in case mwaWrite# mwq i q s of
+            in case mwaWrite# mwq i q s'' of
                   s' -> go (i -# 1#) r' s'
 
 -- | Quot of a non-zero BigNat and a non-zero Word
@@ -737,13 +736,13 @@ bignat_quot_word
 bignat_quot_word mwq wa b s = go (sz -# 1#) 0## s
    where
       sz = wordArraySize# wa
-      go i r s
-         | isTrue# (i <# 0#) = s
+      go i r s''
+         | isTrue# (i <# 0#) = s''
          | True =
             let
                ai          = indexWordArray# wa i
                !(# q,r' #) = quotRemWord2# r ai b
-            in case mwaWrite# mwq i q s of
+            in case mwaWrite# mwq i q s'' of
                   s' -> go (i -# 1#) r' s'
 
 -- | Remainder of a non-zero BigNat and a non-zero Word
@@ -877,15 +876,15 @@ bignat_powmod r b0 e0 m s = mwaInitCopyShrink# r r' s
                (naturalFromBigNat# e0)
                (naturalFromWord# 1##)
 
-      go !b e !r
+      go !b e !r''
         | isTrue# (e `naturalTestBit#` 0##)
-        = go b' e' ((r `naturalMul` b) `naturalRem` m')
+        = go b' e' ((r'' `naturalMul` b) `naturalRem` m')
 
         | naturalIsZero e
-        = naturalToBigNat# r
+        = naturalToBigNat# r''
 
         | True
-        = go b' e' r
+        = go b' e' r''
         where
           b' = (b `naturalMul` b) `naturalRem` m'
           m' = naturalFromBigNat# m

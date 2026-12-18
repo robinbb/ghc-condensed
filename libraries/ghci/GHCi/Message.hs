@@ -1,7 +1,7 @@
 {-# LANGUAGE DeriveGeneric, StandaloneDeriving,
     GeneralizedNewtypeDeriving, RecordWildCards,
     CPP, NamedFieldPuns #-}
-{-# OPTIONS_GHC -Wno-name-shadowing -Wno-orphans #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 -- |
 -- Remote GHCi message types and serialization.
@@ -641,7 +641,7 @@ putMessage m = case m of
   EvalString val              -> putWord8 22 >> put val
   EvalStringToString str val  -> putWord8 23 >> put str >> put val
   EvalIO val                  -> putWord8 24 >> put val
-  MkCostCentres mod ccs       -> putWord8 25 >> put mod >> put ccs
+  MkCostCentres mod' ccs       -> putWord8 25 >> put mod' >> put ccs
   CostCentreStackInfo ptr     -> putWord8 26 >> put ptr
   NewBreakArray sz            -> putWord8 27 >> put sz
   SetupBreakpoint arr ix cnt  -> putWord8 28 >> put arr >> put ix >> put cnt
@@ -657,7 +657,7 @@ putMessage m = case m of
   ResumeSeq a                 -> putWord8 38 >> put a
   LookupSymbolInDLL dll str   -> putWord8 39 >> put dll >> put str
   WhereFrom a                 -> putWord8 40 >> put a
-  AddHpcModule m n h ticks    -> putWord8 41 >> put m >> put n >> put h >> put ticks
+  AddHpcModule m' n h ticks    -> putWord8 41 >> put m' >> put n >> put h >> put ticks
   CustomMessage tag payload   -> putWord8 42 >> put tag >> put payload
 
 {-
@@ -720,7 +720,7 @@ remoteCall pipe msg = do
   readPipe pipe get
 
 writePipe :: Pipe -> Put -> IO ()
-writePipe Pipe{..} put = putAll $ execPut put
+writePipe Pipe{..} put' = putAll $ execPut put'
 
 remoteTHCall :: Binary a => Pipe -> THMessage a -> IO a
 remoteTHCall pipe msg = do
@@ -728,9 +728,9 @@ remoteTHCall pipe msg = do
   readPipe pipe get
 
 readPipe :: Pipe -> Get a -> IO a
-readPipe Pipe{..} get = do
+readPipe Pipe{..} get' = do
   leftovers <- readIORef pipeLeftovers
-  m <- getBin getSome get leftovers
+  m <- getBin getSome get' leftovers
   case m of
     Nothing -> throw $
       mkIOError eofErrorType "GHCi.Message.readPipe" Nothing Nothing
@@ -742,13 +742,13 @@ getBin
   :: (IO ByteString) -> Get a -> Maybe ByteString
   -> IO (Maybe (a, Maybe ByteString))
 
-getBin getsome get leftover = go leftover (runGetIncremental get)
+getBin getsome get' leftover = go leftover (runGetIncremental get')
  where
-   go Nothing (Done leftover _ msg) =
-     return (Just (msg, if B.null leftover then Nothing else Just leftover))
+   go Nothing (Done leftover' _ msg) =
+     return (Just (msg, if B.null leftover' then Nothing else Just leftover'))
    go _ Done{} = throwIO (ErrorCall "getBin: Done with leftovers")
-   go (Just leftover) (Partial fun) = do
-     go Nothing (fun (Just leftover))
+   go (Just leftover'') (Partial fun) = do
+     go Nothing (fun (Just leftover''))
    go Nothing (Partial fun) = do
      -- putStrLn "before hGetSome"
      b <- getsome

@@ -892,10 +892,10 @@ instance Outputable IfaceDecl where
 
 instance (Outputable r, Outputable b) => Outputable (IfaceBindingX r b) where
   ppr b = case b of
-            (IfaceNonRec b r) -> ppr_bind (b, r)
-            (IfaceRec pairs) -> sep [text "rec {", nest 2 (sep (map ppr_bind pairs)),text "}"]
+            (IfaceNonRec b' r) -> ppr_bind' (b', r)
+            (IfaceRec pairs) -> sep [text "rec {", nest 2 (sep (map ppr_bind' pairs)),text "}"]
     where
-      ppr_bind (b, r) = ppr b <+> equals <+> ppr r
+      ppr_bind' (b'', r) = ppr b'' <+> equals <+> ppr r
 
 instance Outputable IfaceTopBndrInfo where
     ppr (IfLclTopBndr lcl_name _ _ _) = ppr lcl_name
@@ -1143,7 +1143,7 @@ iface_at_mentioned_vars (IfaceAT decl _)
 
     suppress_arity = not (iface_decl_generative decl)
 
-    suppress_vars binders =
+    suppress_vars binders' =
       suppressIfaceInvisibles
         -- We need to count trailing invisible binders for type families
         (MkPrintArityInvisibles suppress_arity)
@@ -1151,7 +1151,7 @@ iface_at_mentioned_vars (IfaceAT decl _)
         (PrintExplicitKinds False)
         -- ...and associated types can't have a RHS
         mempty
-        binders binders
+        binders' binders'
 
 -- See Note [Print invisible binders in interface declarations]
 -- in particular, the parts about collecting visible occurrences
@@ -1331,10 +1331,10 @@ pprIfaceDecl ss decl@(IfaceClass { ifName  = clas
         | otherwise     = Nothing
 
       pprMinDef :: BooleanFormula GhcRn -> SDoc
-      pprMinDef minDef = ppUnless (isTrue minDef) $ -- hide empty definitions
+      pprMinDef minDef' = ppUnless (isTrue minDef') $ -- hide empty definitions
         text "{-# MINIMAL" <+>
         pprBooleanFormula
-          (\_ def -> let fs = getOccFS def in cparen (isLexSym fs) (ppr fs)) 0 minDef <+>
+          (\_ def -> let fs = getOccFS def in cparen (isLexSym fs) (ppr fs)) 0 minDef' <+>
         text "#-}"
 
       fromIfaceBooleanFormula :: IfaceBooleanFormula -> BooleanFormula GhcRn
@@ -1400,12 +1400,12 @@ pprIfaceDecl ss decl@(IfaceFamily { ifName = tycon
       = empty
 
     pp_inj Nothing    _   = empty
-    pp_inj (Just res) inj
-       | Injective injectivity <- inj = hsep [ equals, ppr res
+    pp_inj (Just res) inj'
+       | Injective injectivity <- inj' = hsep [ equals, ppr res
                                              , pp_inj_cond res injectivity]
        | otherwise = hsep [ equals, ppr res ]
 
-    pp_inj_cond res inj = case filterByList inj binders of
+    pp_inj_cond res inj'' = case filterByList inj'' binders of
        []  -> empty
        tvs -> hsep [vbar, ppr res, arrow, interppSP (map ifTyConBinderName tvs)]
 
@@ -1523,10 +1523,10 @@ pprIfaceClassOp ss (IfaceClassOp n ty dm)
               =  text "default" <+> pp_sig n dm_ty
               | otherwise
               = empty
-   pp_sig n ty
-     = pprPrefixIfDeclBndr (ss_how_much ss) (occName n)
+   pp_sig n' ty'
+     = pprPrefixIfDeclBndr (ss_how_much ss) (occName n')
      <+> dcolon
-     <+> pprIfaceSigmaType ShowForAllWhen ty
+     <+> pprIfaceSigmaType ShowForAllWhen ty'
 
 instance Outputable IfaceAT where
    ppr = pprIfaceAT showToIface
@@ -1692,13 +1692,13 @@ pprIfaceConDecl ss gadt_style tycon tc_binders parent
 
     mk_user_con_res_ty :: IfaceEqSpec -> SDoc
     -- See Note [Result type of a data family GADT]
-    mk_user_con_res_ty eq_spec
+    mk_user_con_res_ty eq_spec'
       | IfDataInstance _ tc tys <- parent
       = pprIfaceType (IfaceTyConApp tc (substIfaceAppArgs gadt_subst tys))
       | otherwise
       = ppr_tc_app gadt_subst
       where
-        gadt_subst = mkIfaceTySubst eq_spec
+        gadt_subst = mkIfaceTySubst eq_spec'
 
     -- When pretty-printing a GADT return type, we:
     --
@@ -2111,8 +2111,8 @@ freeNamesIfCoercion (IfaceGReflCo _ t mco)
   = freeNamesIfType t &&& freeNamesIfMCoercion mco
 freeNamesIfCoercion (IfaceFunCo _ c_mult c1 c2)
   = freeNamesIfCoercion c_mult &&& freeNamesIfCoercion c1 &&& freeNamesIfCoercion c2
-freeNamesIfCoercion (IfaceTyConAppCo _ tc cos)
-  = freeNamesIfTc tc &&& fnList freeNamesIfCoercion cos
+freeNamesIfCoercion (IfaceTyConAppCo _ tc cos')
+  = freeNamesIfTc tc &&& fnList freeNamesIfCoercion cos'
 freeNamesIfCoercion (IfaceAppCo c1 c2)
   = freeNamesIfCoercion c1 &&& freeNamesIfCoercion c2
 freeNamesIfCoercion (IfaceForAllCo _tcv _visL _visR kind_co co)
@@ -2138,8 +2138,8 @@ freeNamesIfCoercion (IfaceKindCo c)
   = freeNamesIfCoercion c
 freeNamesIfCoercion (IfaceSubCo co)
   = freeNamesIfCoercion co
-freeNamesIfCoercion (IfaceAxiomCo ax cos)
-  = fnAxRule ax &&& fnList freeNamesIfCoercion cos
+freeNamesIfCoercion (IfaceAxiomCo ax cos')
+  = fnAxRule ax &&& fnList freeNamesIfCoercion cos'
 
 fnAxRule :: IfaceAxiomRule -> NameSet
 fnAxRule (IfaceAR_X _)   = emptyNameSet -- the axiom is just a string, so we don't count it as a name.
@@ -2830,8 +2830,8 @@ instance Binary IfGuidance where
 
 putUnfoldingCache :: WriteBinHandle -> IfUnfoldingCache -> IO ()
 putUnfoldingCache bh (UnfoldingCache { uf_is_value = hnf, uf_is_conlike = conlike
-                                     , uf_is_work_free = wf, uf_expandable = exp }) = do
-    let b = zeroBits .<<|. hnf .<<|. conlike .<<|. wf .<<|. exp
+                                     , uf_is_work_free = wf, uf_expandable = exp' }) = do
+    let b = zeroBits .<<|. hnf .<<|. conlike .<<|. wf .<<|. exp'
     putByte bh b
 
 getUnfoldingCache :: ReadBinHandle -> IO IfUnfoldingCache
@@ -2840,13 +2840,13 @@ getUnfoldingCache bh = do
     let hnf     = testBit b 3
         conlike = testBit b 2
         wf      = testBit b 1
-        exp     = testBit b 0
+        exp'     = testBit b 0
     return (UnfoldingCache { uf_is_value = hnf, uf_is_conlike = conlike
-                           , uf_is_work_free = wf, uf_expandable = exp })
+                           , uf_is_work_free = wf, uf_expandable = exp' })
 
 seqUnfoldingCache :: IfUnfoldingCache -> ()
-seqUnfoldingCache (UnfoldingCache hnf conlike wf exp) =
-    rnf hnf `seq` rnf conlike `seq` rnf wf `seq` rnf exp `seq` ()
+seqUnfoldingCache (UnfoldingCache hnf conlike wf exp') =
+    rnf hnf `seq` rnf conlike `seq` rnf wf `seq` rnf exp' `seq` ()
 
 infixl 9 .<<|.
 (.<<|.) :: (Num a, Bits a) => a -> Bool -> a
@@ -2900,9 +2900,9 @@ instance Binary IfaceExpr where
         putByte bh 8
         put_ bh an
         put_ bh ao
-    put_ bh (IfaceLit ap) = do
+    put_ bh (IfaceLit ap') = do
         putByte bh 9
-        put_ bh ap
+        put_ bh ap'
     put_ bh (IfaceFCall as at) = do
         putByte bh 10
         put_ bh as
@@ -2951,8 +2951,8 @@ instance Binary IfaceExpr where
             8 -> do an <- get bh
                     ao <- get bh
                     return (IfaceTick an ao)
-            9 -> do ap <- get bh
-                    return (IfaceLit ap)
+            9 -> do ap'' <- get bh
+                    return (IfaceLit ap'')
             10 -> do as <- get bh
                      at <- get bh
                      return (IfaceFCall as at)

@@ -3,7 +3,6 @@
     TypeApplications,
     TypeOperators #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- Example using one-liner and generic-lens
 -- on a synthetic type obtained by surgery.

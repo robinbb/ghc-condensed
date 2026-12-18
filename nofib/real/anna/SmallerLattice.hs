@@ -126,7 +126,7 @@ slReduce (Func dss dt)
          variants     = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (myCartesianProduct
                              (myZipWith2 (:) originals reduced_all)))
      in
-         [Func dss dt | (dt:dss) <- variants]
+         [Func dss' dt' | (dt':dss') <- variants]
          ++
          [Two]
 

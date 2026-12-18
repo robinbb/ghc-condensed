@@ -406,7 +406,7 @@ isHoleName = isHoleModule . nameModule
 -- | Will the 'Name' come from a dynamically linked package?
 isDynLinkName :: Platform -> Module -> Name -> Bool
 isDynLinkName platform this_mod name
-  | Just mod <- nameModule_maybe name
+  | Just mod' <- nameModule_maybe name
     -- Issue #8696 - when GHC is dynamically linked, it will attempt
     -- to load the dynamic dependencies of object files at compile
     -- time for things like QuasiQuotes or
@@ -428,10 +428,10 @@ isDynLinkName platform this_mod name
         -- I much rather have dynamic TH not supported than the entire Dynamic linking
         -- not due to a hack.
         -- Also not sure this would break on Windows anyway.
-        OSMinGW32 -> moduleUnit mod /= moduleUnit this_mod
+        OSMinGW32 -> moduleUnit mod' /= moduleUnit this_mod
 
         -- For the other platforms, still perform the hack
-        _         -> mod /= this_mod
+        _         -> mod' /= this_mod
 
   | otherwise = False  -- no, it is not even an external name
 
@@ -441,13 +441,13 @@ nameModule name =
   pprPanic "nameModule" (ppr (n_sort name) <+> ppr name)
 
 nameModule_maybe :: Name -> Maybe Module
-nameModule_maybe (Name { n_sort = External mod})    = Just mod
-nameModule_maybe (Name { n_sort = KnownKey mod})    = Just mod
-nameModule_maybe (Name { n_sort = WiredIn mod _ _}) = Just mod
+nameModule_maybe (Name { n_sort = External mod'})    = Just mod'
+nameModule_maybe (Name { n_sort = KnownKey mod'})    = Just mod'
+nameModule_maybe (Name { n_sort = WiredIn mod' _ _}) = Just mod'
 nameModule_maybe _                                  = Nothing
 
 is_interactive_or_from :: Module -> Module -> Bool
-is_interactive_or_from from mod = from == mod || isInteractiveModule mod
+is_interactive_or_from from mod' = from == mod' || isInteractiveModule mod'
 
 -- Return the pun for a name if available.
 -- Used for pretty-printing list and tuple types in their bracket syntax.
@@ -501,14 +501,14 @@ nameIsLocalOrFrom :: Module -> Name -> Bool
 -- See Note [The interactive package] in "GHC.Runtime.Context"
 
 nameIsLocalOrFrom from name
-  | Just mod <- nameModule_maybe name = is_interactive_or_from from mod
+  | Just mod' <- nameModule_maybe name = is_interactive_or_from from mod'
   | otherwise                         = True
 
 nameIsExternalOrFrom :: Module -> Name -> Bool
 -- ^ Returns True if the name is external or from the 'interactive' package
 -- See documentation of `nameIsLocalOrFrom` function
 nameIsExternalOrFrom from name
-  | Just mod <- nameModule_maybe name = is_interactive_or_from from mod
+  | Just mod' <- nameModule_maybe name = is_interactive_or_from from mod'
   | otherwise                         = False
 
 nameIsHomePackage :: Module -> Name -> Bool
@@ -538,9 +538,9 @@ nameIsHomePackageImport this_mod
 -- package nor the interactive package.
 nameIsFromExternalPackage :: HomeUnit -> Name -> Bool
 nameIsFromExternalPackage home_unit name
-  | Just mod <- nameModule_maybe name
-  , notHomeModule home_unit mod   -- Not the current unit
-  , not (isInteractiveModule mod) -- Not the 'interactive' package
+  | Just mod' <- nameModule_maybe name
+  , notHomeModule home_unit mod'   -- Not the current unit
+  , not (isInteractiveModule mod') -- Not the 'interactive' package
   = True
   | otherwise
   = False
@@ -606,22 +606,22 @@ mkExternalName :: Unique -> Module -> OccName -> SrcSpan -> Name
 -- WATCH OUT! External Names should be in the Name Cache
 -- (see Note [The Name Cache] in GHC.Iface.Env), so don't just call mkExternalName
 -- with some fresh unique without populating the Name Cache
-mkExternalName uniq mod occ loc
-  = Name { n_uniq = uniq, n_sort = External mod,
+mkExternalName uniq mod' occ loc
+  = Name { n_uniq = uniq, n_sort = External mod',
            n_occ = occ, n_loc = loc }
 
 mkKnownKeyName :: Unique -> Module -> OccName -> SrcSpan -> Name
 {-# INLINE mkKnownKeyName #-}
-mkKnownKeyName uniq mod occ loc
-  = Name { n_uniq = uniq, n_sort = KnownKey mod,
+mkKnownKeyName uniq mod' occ loc
+  = Name { n_uniq = uniq, n_sort = KnownKey mod',
            n_occ = occ, n_loc = loc }
 
 -- | Create a name which is actually defined by the compiler itself
 mkWiredInName :: Module -> OccName -> Unique -> TyThing -> BuiltInSyntax -> Name
 {-# INLINE mkWiredInName #-}
-mkWiredInName mod occ uniq thing built_in
+mkWiredInName mod' occ uniq thing built_in
   = Name { n_uniq = uniq,
-           n_sort = WiredIn mod thing built_in,
+           n_sort = WiredIn mod' thing built_in,
            n_occ = occ, n_loc = wiredInSrcSpan }
 
 -- | Create a name brought into being by the compiler
@@ -789,12 +789,12 @@ pprName_userQual user_qual name@(Name {n_sort = sort, n_uniq = uniq, n_occ = occ
   = docWithStyle codeDoc normalDoc
   where
    codeDoc = case sort of
-               WiredIn mod _ _ -> pprModule mod <> char '_' <> z_occ
-               External mod    -> pprModule mod <> char '_' <> z_occ
+               WiredIn mod' _ _ -> pprModule mod' <> char '_' <> z_occ
+               External mod''    -> pprModule mod'' <> char '_' <> z_occ
                                   -- In code style, always qualify
                                   -- ToDo: maybe we could print all wired-in things unqualified
                                   --       in code style, to reduce symbol table bloat?
-               KnownKey mod    -> pprModule mod <> char '_' <> z_occ -- TODO: is this right
+               KnownKey mod1    -> pprModule mod1 <> char '_' <> z_occ -- TODO: is this right
                System          -> pprUniqueAlways uniq
                Internal        -> pprUniqueAlways uniq
    z_occ = ztext $ zEncodeFS $ occNameMangledFS occ
@@ -803,9 +803,9 @@ pprName_userQual user_qual name@(Name {n_sort = sort, n_uniq = uniq, n_occ = occ
      getPprDebug $ \debug ->
        handlePuns (namePun_maybe name) $
        case sort of
-         WiredIn mod _ bi -> pprExternal debug sty uniq mod user_qual occ (text "(w)") bi
-         External mod     -> pprExternal debug sty uniq mod user_qual occ (text "(x)") UserSyntax
-         KnownKey mod     -> pprExternal debug sty uniq mod user_qual occ (text "(k)") UserSyntax
+         WiredIn mod2 _ bi -> pprExternal debug sty uniq mod2 user_qual occ (text "(w)") bi
+         External mod3     -> pprExternal debug sty uniq mod3 user_qual occ (text "(x)") UserSyntax
+         KnownKey mod4     -> pprExternal debug sty uniq mod4 user_qual occ (text "(k)") UserSyntax
          System           -> pprSystem   debug sty uniq occ
          Internal         -> pprInternal debug sty uniq occ
 
@@ -818,27 +818,27 @@ pprName_userQual user_qual name@(Name {n_sort = sort, n_uniq = uniq, n_occ = occ
 -- | Print fully qualified name (with unit-id and module, but no unique)
 pprFullName :: Module -> Name -> SDoc
 pprFullName this_mod Name{n_sort = sort, n_occ = occ} =
-  let mod = case sort of
+  let mod' = case sort of
         WiredIn  m _ _ -> m
         KnownKey m     -> m
         External m     -> m
         System         -> this_mod
         Internal       -> this_mod
-      in ftext (unitIdFS (moduleUnitId mod))
-         <> colon    <> ftext (moduleNameFS $ moduleName mod)
+      in ftext (unitIdFS (moduleUnitId mod'))
+         <> colon    <> ftext (moduleNameFS $ moduleName mod')
          <> dot      <> ftext (occNameFS occ)
 
 -- | Print fully qualified name (with unit-id and module, with the unique)
 pprFullNameWithUnique :: Module -> Name -> SDoc
 pprFullNameWithUnique this_mod Name{n_sort = sort, n_uniq = u, n_occ = occ} =
-  let mod = case sort of
+  let mod' = case sort of
         WiredIn  m _ _ -> m
         KnownKey m     -> m
         External m     -> m
         System         -> this_mod
         Internal       -> this_mod
-      in ftext (unitIdFS (moduleUnitId mod))
-         <> colon    <> ftext (moduleNameFS $ moduleName mod)
+      in ftext (unitIdFS (moduleUnitId mod'))
+         <> colon    <> ftext (moduleNameFS $ moduleName mod')
          <> dot      <> ftext (occNameFS occ) <> text "_" <> pprUniqueAlways u
 
 -- | Print a ticky ticky styled name
@@ -863,21 +863,21 @@ pprExternal :: Bool -> PprStyle -> Unique
             -> SDoc   -- wired-in, known-key or empty
             -> BuiltInSyntax
             -> SDoc
-pprExternal debug sty uniq mod user_qual occ pp_sort is_builtin
+pprExternal debug sty uniq mod' user_qual occ pp_sort is_builtin
   | debug         = pp_mod <> ppr_occ_name occ
                      <> braces (hsep [pp_sort,
                                       pprNameSpaceBrief (occNameSpace occ),
                                       pprUnique uniq])
   | BuiltInSyntax <- is_builtin = ppr_occ_name occ  -- Never qualify builtin syntax
   | otherwise                   =
-        if isHoleModule mod
-            then case qualName sty mod user_qual occ of
+        if isHoleModule mod'
+            then case qualName sty mod' user_qual occ of
                     NameUnqual -> ppr_occ_name occ
-                    _ -> braces (pprModuleName (moduleName mod) <> dot <> ppr_occ_name occ)
-            else pprModulePrefix sty mod user_qual occ <> ppr_occ_name occ
+                    _ -> braces (pprModuleName (moduleName mod') <> dot <> ppr_occ_name occ)
+            else pprModulePrefix sty mod' user_qual occ <> ppr_occ_name occ
   where
     pp_mod = ppUnlessOption sdocSuppressModulePrefixes
-               (pprModule mod <> dot)
+               (pprModule mod' <> dot)
 
 pprInternal :: Bool -> PprStyle -> Unique -> OccName -> SDoc
 pprInternal debug sty uniq occ
@@ -902,12 +902,12 @@ pprSystem debug _sty uniq occ
 pprModulePrefix :: PprStyle -> Module -> Maybe ModuleName -> OccName -> SDoc
 -- Print the "M." part of a name, based on whether it's in scope or not
 -- See Note [Printing original names] in GHC.Types.Name.Ppr
-pprModulePrefix sty mod user_qual occ = ppUnlessOption sdocSuppressModulePrefixes $
-    case qualName sty mod user_qual occ of              -- See Outputable.QualifyName:
+pprModulePrefix sty mod' user_qual occ = ppUnlessOption sdocSuppressModulePrefixes $
+    case qualName sty mod' user_qual occ of              -- See Outputable.QualifyName:
       NameQual modname -> pprModuleName modname <> dot       -- Name is in scope
-      NameNotInScope1  -> pprModule mod <> dot               -- Not in scope
-      NameNotInScope2  -> pprUnit (moduleUnit mod) <> colon           -- Module not in
-                          <> pprModuleName (moduleName mod) <> dot    -- scope either
+      NameNotInScope1  -> pprModule mod' <> dot               -- Not in scope
+      NameNotInScope2  -> pprUnit (moduleUnit mod') <> colon           -- Module not in
+                          <> pprModuleName (moduleName mod') <> dot    -- scope either
       NameUnqual       -> empty                   -- In scope unqualified
 
 pprUnique :: Unique -> SDoc
@@ -960,9 +960,9 @@ nameStableString Name{..} =
 nameSortStableString :: NameSort -> String
 nameSortStableString System = "$_sys"
 nameSortStableString Internal = "$_in"
-nameSortStableString (External mod) = moduleStableString mod
-nameSortStableString (WiredIn mod _ _) = moduleStableString mod
-nameSortStableString (KnownKey mod)    = moduleStableString mod
+nameSortStableString (External mod') = moduleStableString mod'
+nameSortStableString (WiredIn mod' _ _) = moduleStableString mod'
+nameSortStableString (KnownKey mod')    = moduleStableString mod'
 
 {-
 ************************************************************************

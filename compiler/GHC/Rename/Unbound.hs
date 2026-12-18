@@ -168,14 +168,14 @@ unboundNameOrTermInType if_term_in_type looking_for rdr_name hints
 
       err = notInScopeErr (lf_where looking_for) name_to_search
 
-      make_error imp_errs hints =
+      make_error imp_errs hints' =
         case if_term_in_type of
           TermInTypes demoted_name ->
             unknownNameSuggestionsMessage (TcRnTermNameInType demoted_name)
               [] -- no import errors
-              hints
+              hints'
           _ -> unknownNameSuggestionsMessage (TcRnNotInScope err name_to_search)
-                 imp_errs hints
+                 imp_errs hints'
 
 unknownNameSuggestionsMessage :: TcRnMessage -> [ImportError] -> [GhcHint] -> RnM TcRnMessage
 unknownNameSuggestionsMessage msg imp_errs hints
@@ -281,17 +281,17 @@ similarNameSuggestions looking_for@(LF what_look where_look) dflags global_env
                         ]
 
     global_possibilities :: GlobalRdrEnv -> [(RdrName, SimilarName)]
-    global_possibilities global_env
+    global_possibilities global_env'
       | tried_is_qual = [ (rdr_qual, SimilarRdrName rdr_qual (Just gre) (Just how))
-                        | gre <- globalRdrEnvElts global_env
+                        | gre <- globalRdrEnvElts global_env'
                         , isGreOk looking_for gre
                         , let occ = greOccName gre
                         , is_relevant occ
-                        , (mod, how) <- qualsInScope gre
-                        , let rdr_qual = mkRdrQual mod occ ]
+                        , (mod', how) <- qualsInScope gre
+                        , let rdr_qual = mkRdrQual mod' occ ]
 
       | otherwise = [ (rdr_unqual, sim)
-                    | gre <- globalRdrEnvElts global_env
+                    | gre <- globalRdrEnvElts global_env'
                     , isGreOk looking_for gre
                     , let occ = greOccName gre
                           rdr_unqual = mkRdrUnqual occ
@@ -368,8 +368,8 @@ sameQualImportSuggestions looking_for ic currMod imports rdr_name
   = ([MissingModule rdr_mod_name], [])
   | is_qualified
   , null import_suggs
-  , (mod : mods) <- map fst interesting_imports
-  = ([ModulesDoNotExport (mod :| mods) (lf_which looking_for) occ_name], [])
+  , (mod' : mods) <- map fst interesting_imports
+  = ([ModulesDoNotExport (mod' :| mods) (lf_which looking_for) occ_name], [])
   | otherwise
   = ([], import_suggs)
   where
@@ -382,8 +382,8 @@ sameQualImportSuggestions looking_for ic currMod imports rdr_name
 
   is_qualified = isQual rdr_name
   (mb_rdr_mod_name, occ_name) = case rdr_name of
-    Unqual occ_name        -> (Nothing, occ_name)
-    Qual mod_name occ_name -> (Just mod_name, occ_name)
+    Unqual occ_name'        -> (Nothing, occ_name')
+    Qual mod_name occ_name'' -> (Just mod_name, occ_name'')
     _                      -> panic "sameQualImportSuggestions: dead code"
 
   -- See Note [When to show/hide the module-not-imported line]
@@ -418,8 +418,8 @@ sameQualImportSuggestions looking_for ic currMod imports rdr_name
 --   - If we are looking for an unqualified name, which imports are themselves unqualified.
 interestingImports :: ImportAvails -> (ImportedModsVal -> Bool) -> [(Module, ImportedModsVal)]
 interestingImports imports ok_mod_name =
-  [ (mod, imp)
-    | (mod, mod_imports) <- M.toList (imp_mods imports)
+  [ (mod', imp)
+    | (mod', mod_imports) <- M.toList (imp_mods imports)
     , Just imp <- return $ pick (importedByUser mod_imports)
     ]
 
@@ -439,10 +439,10 @@ importSuggestions_
 importSuggestions_ looking_for interesting_imports lookup_gre
   | WL_LocalOnly <- lf_where looking_for       = []
   | WL_LocalTop  <- lf_where looking_for       = []
-  | mod : mods <- helpful_imports_non_hiding
-  = [CouldImportFrom (mod :| mods)]
-  | mod : mods <- helpful_imports_hiding
-  = [CouldUnhideFrom (mod :| mods)]
+  | mod' : mods <- helpful_imports_non_hiding
+  = [CouldImportFrom (mod' :| mods)]
+  | mod'' : mods <- helpful_imports_hiding
+  = [CouldUnhideFrom (mod'' :| mods)]
   | otherwise
   = []
  where
@@ -466,9 +466,9 @@ importSuggestions_ looking_for interesting_imports lookup_gre
 -- an existing imported module with a hiding list)?
 exactNameImportSuggestions :: ImportAvails -> Name -> [ImportSuggestion]
 exactNameImportSuggestions imports wanted_nm =
-  [ CouldImportFrom (mod :| mods) | (mod : mods) <- [ helpful_imports_non_hiding ] ]
+  [ CouldImportFrom (mod' :| mods) | (mod' : mods) <- [ helpful_imports_non_hiding ] ]
   ++
-  [ CouldUnhideFrom (mod :| mods) | (mod : mods) <- [ helpful_imports_hiding ] ]
+  [ CouldUnhideFrom (mod'' :| mods) | (mod'' : mods) <- [ helpful_imports_hiding ] ]
   where
 
     has_name :: (Module, ImportedModsVal) -> Bool
@@ -478,8 +478,8 @@ exactNameImportSuggestions imports wanted_nm =
     (helpful_imports_hiding, helpful_imports_non_hiding)
       = partition (imv_is_hiding . snd)
       $ filter has_name
-          [ (mod, imp)
-          | (mod, mod_imports) <- M.toList (imp_mods imports)
+          [ (mod1, imp)
+          | (mod1, mod_imports) <- M.toList (imp_mods imports)
           , imp <- importedByUser mod_imports
           ]
 

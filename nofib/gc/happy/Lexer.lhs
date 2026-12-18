@@ -102,12 +102,12 @@ ToDo: proper text instance here, for use in parser error messages.
 >       '\''    -> lexChar cont
 >       '"'{-"-}-> lexString cont
 >       '{'     -> lexCode cont
->       c       
->         | isSpace c -> runP (lexer cont)
->         |  c >= 'a' && c <= 'z'
->            || c >= 'A' && c <= 'Z' -> lexId cont c
->         | isDigit c -> lexNum cont c
->       c       -> lexError ("lexical error before `" ++ c : "'")
+>       c'       
+>         | isSpace c' -> runP (lexer cont)
+>         |  c' >= 'a' && c' <= 'z'
+>            || c' >= 'A' && c' <= 'Z' -> lexId cont c'
+>         | isDigit c' -> lexNum cont c'
+>       c'       -> lexError ("lexical error before `" ++ c' : "'")
 
 Percents come in two forms, in pairs, or
 followed by a special identifier.
@@ -164,7 +164,7 @@ followed by a special identifier.
 > lexNum cont c rest =
 >        readNum rest (\ num rest' ->
 >                         returnToken cont (TokenNum (stringToInt (c:num)) TokNum) rest')
->  where stringToInt = foldl (\n c -> digitToInt c + 10*n) 0
+>  where stringToInt = foldl (\n c' -> digitToInt c' + 10*n) 0
 
 > cleanupCode s =
 >    dropWhile isSpace (reverse (dropWhile isSpace (reverse s)))
@@ -229,9 +229,9 @@ Utilities that read the rest of a token.
 
 > lexNestedComment l cont r =
 >   case r of
->       '-':'}':r -> cont r
->       '{':'-':r -> \line -> lexNestedComment line
->                       (\r -> lexNestedComment l cont r) r line
->       '\n':r    -> \line -> lexNestedComment l cont r (line+1)
->       _:r       -> lexNestedComment l cont r
+>       '-':'}':r' -> cont r'
+>       '{':'-':r' -> \line -> lexNestedComment line
+>                       (\r'' -> lexNestedComment l cont r'') r' line
+>       '\n':r'    -> \line -> lexNestedComment l cont r' (line+1)
+>       _:r'       -> lexNestedComment l cont r'
 >       ""        -> \_ -> lexError "unterminated comment" r l

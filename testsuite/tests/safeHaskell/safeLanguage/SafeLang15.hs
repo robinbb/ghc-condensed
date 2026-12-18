@@ -26,12 +26,12 @@ data G = G Int deriving (Show)
 
 
 main = do
-    let h = H "Hello World"
+    let h'' = H "Hello World"
         g = G 1
 --        Just h' = (cast h) :: Maybe G
-        p' = case (cast p) :: Maybe G of { Just p' -> p'; _ -> error "main: unexpected value" }
-        px = case (cast $ incrG p') :: Maybe P of { Just px -> px; _ -> error "main: unexpected value" }
-    putStrLn $ show h
+        p' = case (cast p) :: Maybe G of { Just p'' -> p''; _ -> error "main: unexpected value" }
+        px = case (cast $ incrG p') :: Maybe P of { Just px' -> px'; _ -> error "main: unexpected value" }
+    putStrLn $ show h''
     putStrLn $ show g
 --    putStrLn $ show h'
     putStrLn $ showP p

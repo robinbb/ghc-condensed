@@ -96,7 +96,6 @@ Library
   GHC-Options:         -Wall
                        -Wcompat
                        -Wno-missing-signatures
-                       -Wno-name-shadowing
 
 executable acid-state-repair
   hs-source-dirs: repair

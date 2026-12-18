@@ -29,7 +29,7 @@ import Prelude (error)
 
 -- | Create a zipper, focused on the top-left value.
 zipper :: Uniplate to => to -> Zipper to to
-zipper = fromJust . toZipper (\x -> (One x, \case (One x) -> x
+zipper = fromJust . toZipper (\x -> (One x, \case (One x') -> x'
                                                   _ -> error "zipper: unexpected value"))
 
 
@@ -53,8 +53,8 @@ instance (Eq from, Eq to) => Eq (Zipper from to) where
 
 
 toZipper :: Uniplate to => (from -> (Str to, Str to -> from)) -> from -> Maybe (Zipper from to)
-toZipper biplate x = fmap (Zipper gen) $ zipN cs
-    where (cs,gen) = biplate x
+toZipper biplate' x = fmap (Zipper gen) $ zipN cs
+    where (cs,gen) = biplate' x
 
 
 -- | From a zipper take the whole structure, including any modifications.
@@ -145,16 +145,16 @@ right1 = move1 False
 move1 :: Bool -> Zip1 a -> Maybe (Zip1 a)
 move1 leftward (Zip1 p x) = f p $ One x
     where
-        f p x = msum $
-            [insert1 False (TwoRight x:ps) l | TwoLeft  l:ps <- [p], leftward] ++
-            [insert1 True  (TwoLeft  x:ps) r | TwoRight r:ps <- [p], not leftward] ++
-            [f ps (x `undiff1` p) | p:ps <- [p]]
+        f p' x' = msum $
+            [insert1 False (TwoRight x':ps) l | TwoLeft  l:ps <- [p'], leftward] ++
+            [insert1 True  (TwoLeft  x':ps) r | TwoRight r:ps <- [p'], not leftward] ++
+            [f ps (x' `undiff1` p'') | p'':ps <- [p']]
 
 top1 :: Zip1 a -> Str a
 top1 (Zip1 p x) = f p (One x)
     where f :: [Diff1 a] -> Str a -> Str a
-          f [] x = x
-          f (p:ps) x = f ps (x `undiff1` p)
+          f [] x' = x'
+          f (p':ps) x'' = f ps (x'' `undiff1` p')
 
 hole1 :: Zip1 a -> a
 hole1 (Zip1 _ x) = x

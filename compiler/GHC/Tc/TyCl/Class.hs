@@ -210,8 +210,8 @@ tcClassDecl2 (L _ (ClassDecl {tcdLName = class_name,
               (_skol_subst, clas_tyvars) = tcSuperSkolTyVars tc_lvl skol_info tyvars
                     -- This make skolemTcTyVars, but does not clone,
                     -- so we can put them in scope with tcExtendTyVarEnv
-              pred = mkClassPred clas (mkTyVarTys clas_tyvars)
-        ; this_dict <- newEvVar pred
+              pred' = mkClassPred clas (mkTyVarTys clas_tyvars)
+        ; this_dict <- newEvVar pred'
 
         ; let tc_item = tcDefMeth clas clas_tyvars this_dict
                                   default_binds sig_fn prag_fn
@@ -252,13 +252,13 @@ tcDefMeth clas tyvars this_dict binds_in hs_sig_fn prag_fn
          --    $gm x y = x==y
 
          global_dm_id  <- tcLookupId dm_name
-       ; global_dm_id  <- addInlinePrags global_dm_id prags
+       ; global_dm_id'  <- addInlinePrags global_dm_id prags
        ; local_dm_name <- newNameAt (getOccName sel_name) bndr_loc
             -- Base the local_dm_name on the selector name, because
             -- type errors from tcInstanceMethodBody come from here
 
        ; spec_prags <- discardConstraints $
-                       tcSpecPrags global_dm_id prags
+                       tcSpecPrags global_dm_id' prags
        ; let dia = TcRnIgnoreSpecialisePragmaOnDefMethod sel_name
 
        ; diagnosticTc (not (null spec_prags)) dia
@@ -275,7 +275,7 @@ tcDefMeth clas tyvars this_dict binds_in hs_sig_fn prag_fn
              -- The "local_dm_ty" is precisely the type in the above
              -- type signatures, ie with no "forall a. C a =>" prefix
 
-             local_dm_ty = instantiateMethod clas global_dm_id (mkTyVarTys tyvars)
+             local_dm_ty = instantiateMethod clas global_dm_id' (mkTyVarTys tyvars)
 
              lm_bind     = case dm_bind of
                FunBind {} -> dm_bind { fun_id = L (l2l bind_loc) local_dm_name }
@@ -303,7 +303,7 @@ tcDefMeth clas tyvars this_dict binds_in hs_sig_fn prag_fn
                   tcPolyCheck no_prag_fn local_dm_sig
                               (L bind_loc lm_bind)
 
-       ; let export = ABE { abe_poly  = global_dm_id
+       ; let export = ABE { abe_poly  = global_dm_id'
                           , abe_mono  = local_dm_id
                           , abe_wrap  = idHsWrapper
                           , abe_prags = IsDefaultMethod }

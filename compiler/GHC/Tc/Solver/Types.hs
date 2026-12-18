@@ -234,10 +234,10 @@ distinctPairs (x:xs) = concatMap (\y -> [(x,y),(y,x)]) xs ++ distinctPairs xs
 
 -- returns Nothing when the new list is empty, to keep the environments smaller
 filterEqualCtList :: (EqCt -> Bool) -> EqualCtList -> Maybe EqualCtList
-filterEqualCtList pred cts
+filterEqualCtList pred' cts
   | null new_list
   = Nothing
   | otherwise
   = Just new_list
   where
-    new_list = filter pred cts
+    new_list = filter pred' cts

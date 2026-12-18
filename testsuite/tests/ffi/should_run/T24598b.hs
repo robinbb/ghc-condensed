@@ -24,5 +24,5 @@ main = hello 21 >>= print
 
 hello :: Int -> IO Int
 hello (I# n#) = IO $ \s ->
-  case hello# n# s of (# s', n# #) -> (# s', I# n# #)
+  case hello# n# s of (# s', n'# #) -> (# s', I# n'# #)
 

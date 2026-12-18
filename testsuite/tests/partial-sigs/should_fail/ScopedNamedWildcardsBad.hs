@@ -13,5 +13,5 @@ import Data.Bool (not)
 foo :: _a -> _
 foo x = let _v = not x
             g :: _a -> _a
-            g x = x
+            g y = y
         in (g 'x')

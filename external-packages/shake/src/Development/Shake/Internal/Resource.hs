@@ -58,8 +58,8 @@ withResource r i act = do
     liftIO $ globalDiagnostic $ pure $ show r ++ " waiting to acquire " ++ show i
 
     fence <- liftIO $ acquireResource r globalPool i
-    whenJust fence $ \fence -> do
-        (offset, ()) <- actionFenceRequeueBy Right fence
+    whenJust fence $ \fence' -> do
+        (offset, ()) <- actionFenceRequeueBy Right fence'
         Action $ modifyRW $ addDiscount offset
 
     liftIO $ globalDiagnostic $ pure $ show r ++ " running with " ++ show i
@@ -137,10 +137,10 @@ newResourceIO name mx = do
         release :: Var Finite -> Pool -> Int -> IO ()
         release var _ i = join $ modifyVar var $ \x -> pure $ f x{finiteAvailable = finiteAvailable x + i}
             where
-                f (Finite i (uncons -> Just ((wi,wa),ws)))
-                    | wi <= i = second (signalFence wa () >>) $ f $ Finite (i-wi) ws
-                    | otherwise = first (add (wi,wa)) $ f $ Finite i ws
-                f (Finite i _) = (Finite i mempty, pure ())
+                f (Finite i' (uncons -> Just ((wi,wa),ws)))
+                    | wi <= i' = second (signalFence wa () >>) $ f $ Finite (i'-wi) ws
+                    | otherwise = first (add (wi,wa)) $ f $ Finite i' ws
+                f (Finite i'' _) = (Finite i'' mempty, pure ())
                 add a s = s{finiteWaiting = a `cons` finiteWaiting s}
 
 

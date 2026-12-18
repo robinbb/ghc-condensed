@@ -13,15 +13,15 @@ main = do
    flg <- hIsEOF hdl
    print flg
    hSeek hdl SeekFromEnd 0
-   flg <- hIsEOF hdl
-   print flg
+   flg' <- hIsEOF hdl
+   print flg'
    hSeek hdl SeekFromEnd (-1)
-   flg <- hIsEOF hdl
-   print flg
+   flg'' <- hIsEOF hdl
+   print flg''
    _ <- hGetChar hdl
-   flg <- hIsEOF hdl
-   print flg
+   flg1 <- hIsEOF hdl
+   print flg1
    hSeek hdl SeekFromEnd (-1)
-   flg <- hIsEOF hdl
-   print flg
+   flg2 <- hIsEOF hdl
+   print flg2
    hClose hdl

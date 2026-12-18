@@ -114,7 +114,7 @@ instance Diagnostic DsMessage where
       -> mkSimpleDecorated $
           hang (text "A lazy (~) pattern cannot bind variables of unlifted type." $$
                 text "Unlifted variables:")
-             2 (vcat (map (\id -> ppr id <+> dcolon <+> ppr (idType id)) unlifted_bndrs))
+             2 (vcat (map (\id' -> ppr id' <+> dcolon <+> ppr (idType id')) unlifted_bndrs))
     DsNotYetHandledByTH reason
       -> case reason of
              ThAmbiguousRecordUpdates fld
@@ -300,12 +300,12 @@ pprEqn ctx q txt = pprContext True ctx (text txt) $ \f ->
   f (q <+> matchSeparator ctx <+> ellipsis)
 
 pprContext :: Bool -> HsMatchContextRn -> SDoc -> ((SDoc -> SDoc) -> SDoc) -> SDoc
-pprContext singular kind msg rest_of_msg_fun
+pprContext singular' kind msg rest_of_msg_fun
   = vcat [text txt <+> msg,
           sep [ text "In" <+> ppr_match <> char ':'
               , nest 4 (rest_of_msg_fun pref)]]
   where
-    txt | singular  = "Pattern match"
+    txt | singular'  = "Pattern match"
         | otherwise = "Pattern match(es)"
 
     (ppr_match, pref)

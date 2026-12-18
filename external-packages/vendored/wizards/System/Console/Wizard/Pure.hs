@@ -57,17 +57,17 @@ getPureChar = do crashIfNull
                     return '\n'
                  else do
                     r <- (maybe (error "head: empty list") NE.head . NE.nonEmpty) . (maybe (error "head: empty list") NE.head . NE.nonEmpty) . fst <$> get
-                    modify (first (\case (x : r) -> maybe (error "tail: empty list") NE.tail (NE.nonEmpty x) : r
+                    modify (first (\case (x' : r') -> maybe (error "tail: empty list") NE.tail (NE.nonEmpty x') : r'
                                          _ -> error "getPureChar: unexpected value"))
                     return r
                     
 outputPure :: String -> State PureState ()                    
 outputPure s = modify (second (>< fromList s))
-            >> modify (\s -> s `seq` s)
+            >> modify (\s' -> s' `seq` s')
 
 outputLnPure :: String -> State PureState ()                    
 outputLnPure s = modify (second $ (|> '\n') . (>< fromList s))
-              >> modify (\s -> s `seq` s)
+              >> modify (\s' -> s' `seq` s')
 
 
 instance Run (State PureState) Output    where runAlgebra (Output s w)        = outputPure s   >> w

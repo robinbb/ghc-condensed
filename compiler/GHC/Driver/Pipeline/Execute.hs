@@ -697,14 +697,14 @@ runHscPhase pipe_env hsc_env0 input_fn src_flavour = do
   bytecode_date <- modificationTimeIfExists (ml_bytecode_file_ospath location)
 
   -- Tell the finder cache about this module
-  mod <- do
+  mod' <- do
     let home_unit = hsc_home_unit hsc_env
     let fc        = hsc_FC hsc_env
     addHomeModuleToFinder fc home_unit mod_name location src_flavour
 
   -- Make the ModSummary to hand to hscMain
   let
-    mod_summary = ModSummary {  ms_mod       = mod,
+    mod_summary = ModSummary {  ms_mod       = mod',
                                 ms_hsc_src   = src_flavour,
                                 ms_hspp_file = input_fn,
                                 ms_hspp_opts = dflags,
@@ -722,7 +722,7 @@ runHscPhase pipe_env hsc_env0 input_fn src_flavour = do
 
   -- run the compiler!
   let msg :: Messager
-      msg hsc_env _ what _ = oneShotMsg (hsc_logger hsc_env) what
+      msg hsc_env'' _ what _ = oneShotMsg (hsc_logger hsc_env'') what
 
   -- A lazy module graph thunk, don't force it unless you need it!
   mg <- downsweepThunk hsc_env mod_summary
@@ -733,7 +733,7 @@ runHscPhase pipe_env hsc_env0 input_fn src_flavour = do
   type_env_var <- newIORef emptyNameEnv
   let hsc_env' =
         setModuleGraph mg
-          hsc_env { hsc_type_env_vars = knotVarsFromModuleEnv (mkModuleEnv [(mod, type_env_var)]) }
+          hsc_env { hsc_type_env_vars = knotVarsFromModuleEnv (mkModuleEnv [(mod', type_env_var)]) }
 
 
 
@@ -880,10 +880,10 @@ getOutputFilename logger tmpfs stop_phase output basename dflags next_phase mayb
  | otherwise                             = newTempName logger tmpfs (tmpDir dflags) TFL_CurrentModule
    suffix
     where
-          getOutputFile_ dflags =
-            case outputFile_ dflags of
-              Nothing -> pprPanic "SpecificFile: No filename" (ppr (dynamicNow dflags) $$
-                                                               text (fromMaybe "-" (dynOutputFile_ dflags)))
+          getOutputFile_ dflags' =
+            case outputFile_ dflags' of
+              Nothing -> pprPanic "SpecificFile: No filename" (ppr (dynamicNow dflags') $$
+                                                               text (fromMaybe "-" (dynOutputFile_ dflags')))
               Just fn -> fn
 
           hcsuf      = hcSuf dflags

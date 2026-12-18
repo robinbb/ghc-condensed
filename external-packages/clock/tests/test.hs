@@ -19,9 +19,9 @@ import System.Clock.Seconds as S
 
 instance Arbitrary TimeSpec where
   arbitrary = do
-    sec <- arbitrarySizedIntegral
+    sec' <- arbitrarySizedIntegral
     nan <- arbitrarySizedIntegral
-    return $ TimeSpec sec nan
+    return $ TimeSpec sec' nan
 
 deriving instance Arbitrary Seconds
 

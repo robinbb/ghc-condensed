@@ -57,14 +57,14 @@ matA :: MatrixA s -> VectorA s -> VectorA s -> ST s (VectorA s)
 (m  `matA` v) tmp = m `seq` v `seq` tmp `seq` l 1 1 0
   where l !i !_ !_ | i>n = return tmp
         l  i  j  s | j>n = mywriteArray tmp i s >> l (i+1) 1 0
-        l  i  j  s       = do a<-myreadArray m (i,j)
+        l  i  j  s       = do a'<-myreadArray m (i,j)
                               b<-myreadArray v j
-                              l i (j+1) (s+a*b)
+                              l i (j+1) (s+a'*b)
 
-loopA _ _ q n | n==0 = return q
-loopA a p q n        = do
-  _ <- (a `matA` p) q
-  loopA a p q (n-1)
+loopA _ _ q n' | n'==0 = return q
+loopA a' p' q n'        = do
+  _ <- (a' `matA` p') q
+  loopA a' p' q (n'-1)
 
 testA c = runSTUArray (do
   aA <- newListArray ((1,1),(n,n)) (concat a)

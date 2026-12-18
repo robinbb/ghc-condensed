@@ -76,14 +76,14 @@ ruleLint opts k v = do
     now <- filesStoredValue opts k
     pure $ case now of
         Nothing -> Just "<missing>"
-        Just now | filesEqualValue opts v now == EqualCheap -> Nothing
-                 | otherwise -> Just $ show now
+        Just now' | filesEqualValue opts v now' == EqualCheap -> Nothing
+                 | otherwise -> Just $ show now'
 
 ruleIdentity :: ShakeOptions -> BuiltinIdentity FilesQ FilesA
 ruleIdentity opts | shakeChange opts == ChangeModtime = throwImpure $ errorStructured
     "Cannot use shakeChange=ChangeModTime with shakeShare" [] ""
 ruleIdentity _ = \_ (FilesA files) ->
-    Just $ runBuilder $ putExList [putExStorable size <> putExStorable hash | FileA _ size hash <- files]
+    Just $ runBuilder $ putExList [putExStorable size <> putExStorable hash' | FileA _ size hash' <- files]
 
 
 
@@ -111,16 +111,16 @@ ruleRun opts rebuildFlags k o@(fmap getEx -> (old :: Maybe Result)) mode = do
                 now <- liftIO $ filesStoredValue opts k
                 case now of
                     Nothing -> rebuild
-                    Just now -> do alwaysRerun; pure $ RunResult ChangedStore (runBuilder $ putEx $ Result (Ver 0) now) now
-        Just (Result ver old) | mode == RunDependenciesSame, verEq ver -> do
+                    Just now' -> do alwaysRerun; pure $ RunResult ChangedStore (runBuilder $ putEx $ Result (Ver 0) now') now'
+        Just (Result ver old') | mode == RunDependenciesSame, verEq ver -> do
             v <- liftIO $ filesStoredValue opts k
             case v of
-                Just v -> case filesEqualValue opts old v of
+                Just v' -> case filesEqualValue opts old' v' of
                     NotEqual -> rebuild
                     -- See #810, important we pass old (which can be cheaply evaluated)
                     -- and not v, which might have some lazily-evaluated file hashes in
-                    EqualCheap -> pure $ RunResult ChangedNothing (fromJust o) old
-                    EqualExpensive -> pure $ RunResult ChangedStore (runBuilder $ putEx $ Result ver v) v
+                    EqualCheap -> pure $ RunResult ChangedNothing (fromJust o) old'
+                    EqualExpensive -> pure $ RunResult ChangedStore (runBuilder $ putEx $ Result ver v') v'
                 Nothing -> rebuild
         _ -> rebuild
     where
@@ -129,15 +129,15 @@ ruleRun opts rebuildFlags k o@(fmap getEx -> (old :: Maybe Result)) mode = do
             v <- case cache of
                 Just res ->
                     fmap FilesA $ forM (zipExact (getExList res) (fromFilesQ k)) $ \(bin, file) -> do
-                        Just (FileA mod size _) <- liftIO $ fileStoredValue opts file
-                        pure $ FileA mod size $ getExStorable bin
+                        Just (FileA mod' size _) <- liftIO $ fileStoredValue opts file
+                        pure $ FileA mod' size $ getExStorable bin
                 Nothing -> do
                     FilesA v <- act
                     producesUnchecked $ map (fileNameToString . fromFileQ) $ fromFilesQ k
                     historySave ver $ runBuilder $ putExList
-                        [if isNoFileHash hash then throwImpure errorNoHash else putExStorable hash | FileA _ _ hash <- v]
+                        [if isNoFileHash hash' then throwImpure errorNoHash else putExStorable hash' | FileA _ _ hash' <- v]
                     pure $ FilesA v
-            let c | Just (Result _ old) <- old, filesEqualValue opts old v /= NotEqual = ChangedRecomputeSame
+            let c | Just (Result _ old'') <- old, filesEqualValue opts old'' v /= NotEqual = ChangedRecomputeSame
                   | otherwise = ChangedRecomputeDiff
             pure $ RunResult c (runBuilder $ putEx $ Result (Ver ver) v) v
 
@@ -222,7 +222,7 @@ ps &%> act
             FilesA res <- apply1 $ FilesQ $ map (FileQ . fileNameFromString) ys
             pure $ if null res then Nothing else Just $ res !! fromJust (elemIndex x ys)
 
-    addUserRule $ FilesRule ("&?> " ++ callStackTop) $ \(FilesQ xs_) -> let (xs, x) = case map (fileNameToString . fromFileQ) xs_ of { xs@(x:_) -> (xs, x); _ -> error "addUserRule: unexpected value" } in
+    addUserRule $ FilesRule ("&?> " ++ callStackTop) $ \(FilesQ xs_) -> let (xs, x) = case map (fileNameToString . fromFileQ) xs_ of { xs'@(x':_) -> (xs', x'); _ -> error "addUserRule: unexpected value" } in
         case checkedTest x of
             Just ys | ys == xs -> Just $ do
                 liftIO $ mapM_ createDirectoryRecursive $ nubOrd $ map takeDirectory xs
@@ -238,7 +238,7 @@ getFileTimes name xs = do
     let opts2 = if shakeChange opts == ChangeModtimeAndDigestInput then opts{shakeChange=ChangeModtime} else opts
     ys <- liftIO $ mapM (fileStoredValue opts2) xs
     case sequence ys of
-        Just ys -> pure $ FilesA ys
+        Just ys' -> pure $ FilesA ys'
         Nothing | not $ shakeCreationCheck opts -> pure $ FilesA []
         Nothing -> do
             let missing = length $ filter isNothing ys

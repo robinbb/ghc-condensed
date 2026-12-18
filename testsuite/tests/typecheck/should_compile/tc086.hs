@@ -54,10 +54,10 @@ class (Group a) => Ring a where
   (*) :: a -> a -> a
   (*) a b = multiply a b
           where multiply :: Group b => b -> b -> b
-                multiply a b
-                  = case (compare a zero) of
+                multiply a' b'
+                  = case (compare a' zero) of
                       EQ -> zero
-                      LT -> zero - (multiply (zero - a) b)
-                      GT -> case compare a one of
-                              EQ -> b
-                              _  -> b + (multiply (a - one) b)
+                      LT -> zero - (multiply (zero - a') b')
+                      GT -> case compare a' one of
+                              EQ -> b'
+                              _  -> b' + (multiply (a' - one) b')

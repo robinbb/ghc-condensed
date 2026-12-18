@@ -19,10 +19,10 @@ listRank n = pointer_jump xs val
     val = V.zipWith (\i j -> if i == j then 0 else 1)
                     xs (V.enumFromTo 0 (n-1))
 
-    pointer_jump pt val
-      | npt == pt = val
+    pointer_jump pt val'
+      | npt == pt = val'
       | otherwise = pointer_jump npt nval
       where
         npt  = V.backpermute pt pt
-        nval = V.zipWith (+) val (V.backpermute val pt)
+        nval = V.zipWith (+) val' (V.backpermute val' pt)
 

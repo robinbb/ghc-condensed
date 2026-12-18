@@ -49,8 +49,8 @@ newCleanup = do
     -- e.g. see https://github.com/digital-asset/ghcide/issues/381
     -- note that packages like safe-exceptions also use uninterruptibleMask_
     let clean = uninterruptibleMask_ $ do
-            items <- atomicModifyIORef' ref $ \s -> (s{items=Map.empty}, items s)
-            mapM_ snd $ sortOn (negate . fst) $ Map.toList items
+            items' <- atomicModifyIORef' ref $ \s -> (s{items=Map.empty}, items s)
+            mapM_ snd $ sortOn (negate . fst) $ Map.toList items'
     pure (Cleanup ref, clean)
 
 
@@ -67,8 +67,8 @@ release (ReleaseKey ref i) = uninterruptibleMask_ $ do
     fromMaybe (pure ()) undo
 
 allocate :: Cleanup -> IO a -> (a -> IO ()) -> IO a
-allocate cleanup acquire release =
+allocate cleanup acquire release' =
     mask_ $ do
         v <- acquire
-        void $ register cleanup $ release v
+        void $ register cleanup $ release' v
         pure v

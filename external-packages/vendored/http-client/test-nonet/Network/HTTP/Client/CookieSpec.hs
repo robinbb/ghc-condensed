@@ -47,7 +47,7 @@ spec = describe "CookieSpec" $ do
           make = do
             now <- DT.getCurrentTime
             req <- parseRequest "http://www.example.com/path"
-            let cky = case generateCookie (WC.parseSetCookie raw) req now True of { Just cky -> cky; _ -> error "make: unexpected value" }
+            let cky = case generateCookie (WC.parseSetCookie raw) req now True of { Just cky' -> cky'; _ -> error "make: unexpected value" }
                 raw = "somename=somevalue.v=1.k=1.d=1590419679.t=u.l=s.u=8b2734ae-9dd1-11ea-bd7f-3bcf5b8d5d2a.r=795e71b5; " <>
                       "Path=/access; Domain=example.com; HttpOnly; Secure"
             return cky

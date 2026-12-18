@@ -25,7 +25,7 @@ doubleOrInt True  f = wrap [Num, Show] @Double 4.15 \ @_ -> f -- hack to convert
 doubleOrInt False f = f @Int 14 -- but you can simply use `f`
 
 -- This function without RequiredTypeArguments would have ambiguous type
-wrap :: forall c -> forall a. Constraints c a => a -> (forall a. Constraints c a => a -> r) -> r
+wrap :: forall c -> forall a. Constraints c a => a -> (forall a'. Constraints c a' => a' -> r) -> r
 wrap _ a f = f a
 
 type Constraints :: [Type -> Constraint] -> Type -> Constraint

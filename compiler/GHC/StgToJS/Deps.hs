@@ -67,11 +67,11 @@ genDependencyData
   => Module
   -> [LinkableUnit]
   -> G BlockInfo
-genDependencyData mod units = do
+genDependencyData mod' units = do
     ds <- evalStateT (mapM (uncurry oneDep) blocks)
                      (DDC WM.empty WM.empty M.empty)
     return $ BlockInfo
-      { bi_module     = mod
+      { bi_module     = mod'
       , bi_must_link  = IS.fromList [ n | (n, _, True, _) <- ds ]
       , bi_exports    = M.fromList $ (\(n,_,_,es) -> map (,n) es) =<< ds
       , bi_block_deps = listArray (0, length blocks-1) (map (\(_,deps,_,_) -> deps) ds)
@@ -86,7 +86,7 @@ genDependencyData mod units = do
       unitOtherExports :: Map OtherSymb Int
       unitOtherExports = M.fromList $
                          concatMap (\(u,n) -> map (,n)
-                                                  (map (OtherSymb mod)
+                                                  (map (OtherSymb mod')
                                                        (luOtherExports u)))
                                    blocks
 
@@ -112,7 +112,7 @@ genDependencyData mod units = do
 
       idModule :: Id -> Maybe Module
       idModule i = nameModule_maybe (getName i) >>= \m ->
-                   guard (m /= mod) >> return m
+                   guard (m /= mod') >> return m
 
       lookupPseudoIdFun :: Int -> Unique
                         -> StateT DependencyDataCache G (Either ExportedFun Int)
@@ -139,7 +139,7 @@ genDependencyData mod units = do
                 addEntry = do
                   idTxt <- identFS <$> lift (identForId i)
                   lookupExternalFun (Just k) (OtherSymb m idTxt)
-            in  if m == mod
+            in  if m == mod'
                    then pprPanic "local id not found" (ppr m)
                     else Left <$> do
                             mr <- gets (WM.lookup k . ddcId)
@@ -151,17 +151,17 @@ genDependencyData mod units = do
       lookupOtherFun od@(OtherSymb m idTxt) =
         case M.lookup od unitOtherExports of
           Just n  -> return (Right n)
-          Nothing | m == mod -> pprPanic "genDependencyData.lookupOtherFun: unknown local other id:" (ftext idTxt)
+          Nothing | m == mod' -> pprPanic "genDependencyData.lookupOtherFun: unknown local other id:" (ftext idTxt)
           Nothing ->  Left <$> (maybe (lookupExternalFun Nothing od) return =<<
                         gets (M.lookup od . ddcOther))
 
       lookupExportedId :: Id -> StateT DependencyDataCache G ExportedFun
       lookupExportedId i = do
         idTxt <- identFS <$> lift (identForId i)
-        lookupExternalFun (Just . getKey . getUnique $ i) (OtherSymb mod idTxt)
+        lookupExternalFun (Just . getKey . getUnique $ i) (OtherSymb mod' idTxt)
 
       lookupExportedOther :: FastString -> StateT DependencyDataCache G ExportedFun
-      lookupExportedOther = lookupExternalFun Nothing . OtherSymb mod
+      lookupExportedOther = lookupExternalFun Nothing . OtherSymb mod'
 
       -- lookup a dependency to another module, add to the id cache if there's
       -- an id key, otherwise add to other cache

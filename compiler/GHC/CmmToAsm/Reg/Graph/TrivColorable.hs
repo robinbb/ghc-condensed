@@ -61,9 +61,9 @@ accSqueeze
 
 accSqueeze count maxCount squeeze us = acc count (nonDetEltsUniqSet us)
   -- See Note [Unique Determinism and code generation]
-  where acc count [] = count
-        acc count _ | count >= maxCount = count
-        acc count (r:rs) = acc (count + squeeze r) rs
+  where acc count' [] = count'
+        acc count'' _ | count'' >= maxCount = count''
+        acc count1 (r:rs) = acc (count1 + squeeze r) rs
 
 {- Note [accSqueeze]
 ~~~~~~~~~~~~~~~~~~~~

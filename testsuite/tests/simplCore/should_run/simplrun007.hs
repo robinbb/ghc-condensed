@@ -17,7 +17,7 @@ main = do phex (I# (uncheckedIShiftL#  (negateInt# 5#) 2#))
           phex (W# (uncheckedShiftL#   (int2Word# (negateInt# 5#)) 2#))
           phex (W# (uncheckedShiftRL#  (int2Word# (negateInt# 5#)) 1#))
 
-phex x = putStrLn (showSigned (\x -> ("0x"++) . showHex x) 0 x "")
+phex x = putStrLn (showSigned (\x' -> ("0x"++) . showHex x') 0 x "")
 
 {- Too wordsize-dependent
 phex x = putStrLn (hex x)

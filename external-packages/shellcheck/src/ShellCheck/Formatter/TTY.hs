@@ -98,10 +98,10 @@ rankError err = (ranking, cSeverity $ pcComment err, cCode $ pcComment err)
         1089  -- Parsing stopped here (keyword)
         ]
 
-appendComments errRef comments max = do
+appendComments errRef comments max' = do
     previous <- readIORef errRef
     let current = map (\x -> (rankError x, cCode $ pcComment x, cMessage $ pcComment x)) comments
-    writeIORef errRef $! force . take max . nubBy equal . sort $ previous ++ current
+    writeIORef errRef $! force . take max' . nubBy equal . sort $ previous ++ current
   where
     fst3 (x,_,_) = x
     equal x y = fst3 x == fst3 y
@@ -113,8 +113,8 @@ outputWiki errRef = do
         putStrLn "For more information:"
         mapM_ showErr issues
   where
-    showErr (_, code, msg) =
-        putStrLn $ "  " ++ wikiLink ++ "SC" ++ show code ++ " -- " ++ shorten msg
+    showErr (_, code', msg) =
+        putStrLn $ "  " ++ wikiLink ++ "SC" ++ show code' ++ " -- " ++ shorten msg
     limit = 36
     shorten msg =
         if length msg < limit
@@ -155,8 +155,8 @@ outputForFile color sys comments = do
 
 -- Pick out only the lines necessary to show a fix in action
 sliceFile :: Fix -> Array Int String -> (Fix, Array Int String)
-sliceFile fix lines =
-    (mapPositions adjust fix, sliceLines lines)
+sliceFile fix lines' =
+    (mapPositions adjust fix, sliceLines lines')
   where
     minLine, maxLine :: Int
     (minLine, maxLine) =

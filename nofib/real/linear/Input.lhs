@@ -126,17 +126,17 @@ readmtx rtype _
                         if (rtype == 2) then maybe (error "init: empty list") NE.init (NE.nonEmpty (lines ("abc")))
                         else  lines ("abc")
 
-               f y   = [take 15 (drop 1  y ) ,
-                        take 15 (drop 16 y ) ,
-                        take 15 (drop 31 y ) ,
-                        take 15 (drop 46 y ) ]
+               f y'   = [take 15 (drop 1  y' ) ,
+                        take 15 (drop 16 y' ) ,
+                        take 15 (drop 31 y' ) ,
+                        take 15 (drop 46 y' ) ]
 readsoln _
       = map (map numval) (map f y)
         where  y = lines ("abc")
-               f y   = [take 15 (drop 8  y ) ,
-                        take 15 (drop 24 y ) ,
-                        take 15 (drop 40 y ) ,
-                        take 15 (drop 56 y ) ]
+               f y'   = [take 15 (drop 8  y' ) ,
+                        take 15 (drop 24 y' ) ,
+                        take 15 (drop 40 y' ) ,
+                        take 15 (drop 56 y' ) ]
 
 
 myreadmtx rtype x
@@ -145,10 +145,10 @@ myreadmtx rtype x
                    else
                         if (rtype == 2) then maybe (error "init: empty list") NE.init (NE.nonEmpty (lines (myread x)))
                         else lines (myread x)
-               f y   = [take 15 (drop 1  y ) ,
-                        take 15 (drop 16 y ) ,
-                        take 15 (drop 31 y ) ,
-                        take 15 (drop 46 y ) ]
+               f y'   = [take 15 (drop 1  y' ) ,
+                        take 15 (drop 16 y' ) ,
+                        take 15 (drop 31 y' ) ,
+                        take 15 (drop 46 y' ) ]
 
 myread _
    = "abc"
@@ -159,7 +159,7 @@ readsolnvect _
     = collect_by4 (concat z)
       where z = map (map numval) (map f y)
             y = lines ("abc")
-            f y   = [take 21 (drop 11 y )]
+            f y'   = [take 21 (drop 11 y' )]
 
 collect_by4 [] = []
 collect_by4 (a:b:c:d:xs)
@@ -330,17 +330,17 @@ make_lmat lower ldiag mdiag udiag  upper
    row i = combine i lower ldiag mdiag udiag  upper
    combine i low ld md ud up =
                   if (i==1) then (take 1 md) ++ (take 1 ud) ++ (take 1 up)
-                  else if (i <=resn) then  diag3 ++ upper
-                        else if (i >(resnm - resn)) then lower ++ diag3
+                  else if (i <=resn) then  diag3 ++ upper'
+                        else if (i >(resnm - resn)) then lower' ++ diag3
                               else if (i == resnm) then
                                    [maybe (error "last: empty list") NE.last (NE.nonEmpty low)] ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty ld)] ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty md)]
-                                    else lower ++ diag3 ++ upper
+                                    else lower' ++ diag3 ++ upper'
      where
          diag3 = (take 1 (drop (i-2) ld ))  ++
                   (take 1 (drop (i-1) md ))  ++
                   (take 1 (drop (i-1) ud ))
-         upper = take 1(drop(i-1) up)
-         lower = take 1(drop (i-resn-1) low)
+         upper' = take 1(drop(i-1) up)
+         lower' = take 1(drop (i-resn-1) low)
 \end{code}
 
   ===========================================================

@@ -98,8 +98,8 @@ showDuration x
     | x >= 60 = f x "m" "s"
     | otherwise = showDP 2 x ++ "s"
     where
-        f x m s = show ms ++ m ++ ['0' | ss < 10] ++ show ss ++ s
-            where (ms,ss) = round x `divMod` 60
+        f x' m s = show ms ++ m ++ ['0' | ss < 10] ++ show ss ++ s
+            where (ms,ss) = round x' `divMod` 60
 
 
 -- | Call once to start, then call repeatedly to get the elapsed time since the first call.
@@ -127,5 +127,5 @@ duration :: MonadIO m => m a -> m (Seconds, a)
 duration act = do
     time <- liftIO offsetTime
     res <- act
-    time <- liftIO time
-    pure (time, res)
+    time' <- liftIO time
+    pure (time', res)

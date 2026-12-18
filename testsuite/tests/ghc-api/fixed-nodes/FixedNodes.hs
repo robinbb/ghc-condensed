@@ -126,22 +126,22 @@ main = do
       -- Test 2: All fixed nodes
       let
           test2 x = convertToFixed (test1 x)
-          customGraph = mkModuleGraph (mgNodes test2)
-      loadModuleGraph customGraph [modNameA, modNameB, modNameC]
+          customGraph' = mkModuleGraph (mgNodes test2)
+      loadModuleGraph customGraph' [modNameA, modNameB, modNameC]
 
       -- Test 3: Fixed, and then source
       let
           test3 C = ModuleNodeCompile msC
           test3 x = convertToFixed (test1 x)
-          customGraph = mkModuleGraph (mgNodes test3)
-      loadModuleGraph customGraph [modNameA, modNameB, modNameC]
+          customGraph'' = mkModuleGraph (mgNodes test3)
+      loadModuleGraph customGraph'' [modNameA, modNameB, modNameC]
 
       -- Test 4: Fixed depends on source, invariants fail.
       let
           test4 A = ModuleNodeCompile msA
           test4 x = convertToFixed (test1 x)
-          customGraph = mkModuleGraph (mgNodes test4)
-      loadModuleGraph customGraph [modNameA, modNameB, modNameC]
+          customGraph1 = mkModuleGraph (mgNodes test4)
+      loadModuleGraph customGraph1 [modNameA, modNameB, modNameC]
 
 
       -- You can now create and load different module graphs

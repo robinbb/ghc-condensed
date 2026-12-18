@@ -72,9 +72,9 @@ noLiveOnEntry bid in_fact x =
 gen_kill
     :: (DefinerOfRegs r n, UserOfRegs r n)
     => Platform -> n -> CmmLive r -> CmmLive r
-gen_kill platform node set =
-    let !afterKill = foldRegsDefd platform deleteFromRegSet set node
-    in foldRegsUsed platform extendRegSet afterKill node
+gen_kill platform node' set =
+    let !afterKill = foldRegsDefd platform deleteFromRegSet set node'
+    in foldRegsUsed platform extendRegSet afterKill node'
 {-# INLINE gen_kill #-}
 
 xferLive
@@ -136,9 +136,9 @@ noLiveOnEntryL bid in_fact x =
 gen_killL
     :: (DefinerOfRegs LocalReg n, UserOfRegs LocalReg n)
     => Platform -> n -> LRegSet -> LRegSet
-gen_killL platform node set =
-    let !afterKill = foldRegsDefd platform deleteFromLRegSet set node
-    in foldRegsUsed platform (flip insertLRegSet) afterKill node
+gen_killL platform node' set =
+    let !afterKill = foldRegsDefd platform deleteFromLRegSet set node'
+    in foldRegsUsed platform (flip insertLRegSet) afterKill node'
 {-# INLINE gen_killL #-}
 
 xferLiveL

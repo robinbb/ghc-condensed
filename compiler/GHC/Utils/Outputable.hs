@@ -582,9 +582,9 @@ updSDocContext upd doc
   = SDoc $ \ctx -> runSDoc doc (upd ctx)
 
 qualName :: PprStyle -> QueryQualifyName
-qualName (PprUser q _ _) mod user_qual occ = queryQualifyName q mod user_qual occ
-qualName (PprDump q)     mod user_qual occ = queryQualifyName q mod user_qual occ
-qualName _other          mod _ _           = NameQual (moduleName mod)
+qualName (PprUser q _ _) mod' user_qual occ = queryQualifyName q mod' user_qual occ
+qualName (PprDump q)     mod' user_qual occ = queryQualifyName q mod' user_qual occ
+qualName _other          mod' _ _           = NameQual (moduleName mod')
 
 qualModule :: PprStyle -> QueryQualifyModule
 qualModule (PprUser q _ _)  m = queryQualifyModule q m
@@ -638,18 +638,18 @@ whenPprDebug d = ifPprDebug d empty
 --   terminal doesn't get screwed up by the ANSI color codes if an exception
 --   is thrown during pretty-printing.
 printSDoc :: SDocContext -> Mode -> Handle -> SDoc -> IO ()
-printSDoc ctx mode handle doc =
-  Pretty.printDoc_ mode cols handle (runSDoc doc ctx)
+printSDoc ctx mode handle' doc =
+  Pretty.printDoc_ mode cols handle' (runSDoc doc ctx)
     `finally`
-      Pretty.printDoc_ mode cols handle
+      Pretty.printDoc_ mode cols handle'
         (runSDoc (coloured Col.colReset empty) ctx)
   where
     cols = sdocLineLength ctx
 
 -- | Like 'printSDoc' but appends an extra newline.
 printSDocLn :: SDocContext -> Mode -> Handle -> SDoc -> IO ()
-printSDocLn ctx mode handle doc =
-  printSDoc ctx mode handle (doc $$ text "")
+printSDocLn ctx mode handle' doc =
+  printSDoc ctx mode handle' (doc $$ text "")
 
 -- | An efficient variant of 'printSDoc' specialized for 'LeftMode' that
 -- outputs to a 'BufHandle'.
@@ -803,16 +803,16 @@ bullet :: SDoc
 bullet = unicode (char '•') (char '*')
 
 unicodeSyntax :: SDoc -> SDoc -> SDoc
-unicodeSyntax unicode plain =
+unicodeSyntax unicode' plain =
    sdocOption sdocCanUseUnicode $ \can_use_unicode ->
    sdocOption sdocPrintUnicodeSyntax $ \print_unicode_syntax ->
     if can_use_unicode && print_unicode_syntax
-    then unicode
+    then unicode'
     else plain
 
 unicode :: SDoc -> SDoc -> SDoc
-unicode unicode plain = sdocOption sdocCanUseUnicode $ \case
-   True  -> unicode
+unicode unicode' plain = sdocOption sdocCanUseUnicode $ \case
+   True  -> unicode'
    False -> plain
 
 nest :: Int -> SDoc -> SDoc
@@ -861,8 +861,8 @@ punctuate :: IsLine doc
 punctuate _ []     = []
 punctuate p (d:ds) = go d ds
                    where
-                     go d [] = [d]
-                     go d (e:es) = (d <> p) : go e es
+                     go d' [] = [d']
+                     go d'' (e:es) = (d'' <> p) : go e es
 
 -- | Punctuate a list, e.g. with commas and dots.
 --
@@ -876,8 +876,8 @@ punctuateFinal :: IsLine doc
 punctuateFinal _ _ []     = []
 punctuateFinal p q (d:ds) = go d ds
   where
-    go d [] = [d <> q]
-    go d (e:es) = (d <> p) : go e es
+    go d' [] = [d' <> q]
+    go d'' (e:es) = (d'' <> p) : go e es
 
 ppWhen, ppUnless :: IsOutput doc => Bool -> doc -> doc
 {-# INLINE CONLIKE ppWhen #-}

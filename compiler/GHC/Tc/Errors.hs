@@ -231,12 +231,12 @@ report_unsolved type_errors expr_holes
               , text "scope holes:" <+> ppr out_of_scope_holes ]
        ; traceTc "reportUnsolved (before zonking and tidying)" (ppr wanted)
 
-       ; wanted <- liftZonkM $ zonkWC wanted   -- Zonk to reveal all information
+       ; wanted' <- liftZonkM $ zonkWC wanted   -- Zonk to reveal all information
 
        ; let tidy_env = tidyAvoiding bound_occs tidyFreeTyCoVars free_tvs
                         -- See Note [tidyAvoiding] in GHC.Core.TyCo.Tidy
              free_tvs = filterOut isCoVar $
-                        tyCoVarsOfWCList wanted
+                        tyCoVarsOfWCList wanted'
                         -- tyCoVarsOfWC returns free coercion *holes*, even though
                         -- they are "bound" by other wanted constraints. They in
                         -- turn may mention variables bound further in, which makes
@@ -244,13 +244,13 @@ report_unsolved type_errors expr_holes
                         -- for now we just filter them out.
 
              bound_occs :: [OccName]
-             bound_occs = boundOccNamesOfWC wanted
+             bound_occs = boundOccNamesOfWC wanted'
 
        ; traceTc "reportUnsolved (after zonking):" $
          vcat [ text "Free tyvars:" <+> pprTyVars free_tvs
               , text "Bound occs:" <+> ppr bound_occs
               , text "Tidy env:" <+> ppr tidy_env
-              , text "Wanted:" <+> ppr wanted ]
+              , text "Wanted:" <+> ppr wanted' ]
 
        ; warn_redundant <- woptM Opt_WarnRedundantConstraints
        ; exp_syns <- goptM Opt_PrintExpandedSynonyms
@@ -266,7 +266,7 @@ report_unsolved type_errors expr_holes
                             , cec_binds              = binds_var }
 
        ; tc_lvl <- getTcLevel
-       ; reportWanteds err_ctxt tc_lvl wanted
+       ; reportWanteds err_ctxt tc_lvl wanted'
        ; traceTc "reportUnsolved }" empty }
 
 --------------------------------------------
@@ -745,16 +745,16 @@ reportWanteds ctxt tc_lvl wc@(WC { wc_simple = simples, wc_impl = implics
     partition_errors :: [DelayedError] -> ([Hole], [Hole], [NotConcreteError], [(TcCoercion, CtLoc)])
     partition_errors []
       = ([], [], [], [])
-    partition_errors (err:errs)
-      | (es1, es2, es3, es4) <- partition_errors errs
+    partition_errors (err:errs')
+      | (es1, es2, es3, es4) <- partition_errors errs'
       = case err of
           DE_Hole hole
             | isOutOfScopeHole hole
             -> (hole : es1, es2, es3, es4)
             | otherwise
             -> (es1, hole : es2, es3, es4)
-          DE_NotConcrete err
-            -> (es1, es2, err : es3, es4)
+          DE_NotConcrete err'
+            -> (es1, es2, err' : es3, es4)
           DE_Multiplicity mult_co loc
             -> (es1, es2, es3, (mult_co, loc):es4)
 
@@ -814,9 +814,9 @@ reportWanteds ctxt tc_lvl wc@(WC { wc_simple = simples, wc_impl = implics
     -- rigid_nom_eq, rigid_nom_tv_eq,
     is_dict, is_equality, is_FRR, is_irred :: ErrorItem -> Pred -> Bool
 
-    is_given_eq item pred
+    is_given_eq item pred'
        | Given <- ei_flavour item
-       , EqPred {} <- pred = True
+       , EqPred {} <- pred' = True
        | otherwise         = False
        -- I think all given residuals are equalities
 
@@ -1043,9 +1043,9 @@ mkSkolReporter ctxt items
   = mapM_ (reportGroup (mkEqErr ctxt) ctxt) (group (toList items))
   where
      group [] = []
-     group (item:items) = (item :| yeses) : group noes
+     group (item:items') = (item :| yeses) : group noes
         where
-          (yeses, noes) = partition (group_with item) items
+          (yeses, noes) = partition (group_with item) items'
 
      group_with item1 item2
        | EQ <- cmp_loc item1 item2 = True
@@ -1057,11 +1057,11 @@ reportHoles :: SolverReportErrCtxt
             -> [Hole]       -- Holes to report
             -> TcM ()
 -- Ignores cec_error_reported
-reportHoles ctxt tidy_items holes
+reportHoles ctxt tidy_items holes''
   = do
       diag_opts <- initDiagOpts <$> getDynFlags
       let severity = diagReasonSeverity diag_opts (cec_type_holes ctxt)
-          holes'   = filter (keepThisHole severity) holes
+          holes'   = filter (keepThisHole severity) holes''
       -- Zonk and tidy all the TcLclEnvs before calling `mkHoleError`
       -- because otherwise types will be zonked and tidied many times over.
       (tidy_env', lcl_name_cache) <- liftZonkM $
@@ -1092,7 +1092,7 @@ zonkTidyTcLclEnvs tidy_env lcls = foldM go (tidy_env, emptyNameEnv) (concatMap c
   where
     go envs tc_bndr = case tc_bndr of
           TcTvBndr {} -> return envs
-          TcIdBndr id _top_lvl -> go_one (idName id) (idType id) envs
+          TcIdBndr id' _top_lvl -> go_one (idName id') (idType id') envs
           TcIdBndr_ExpType name et _top_lvl ->
             do { mb_ty <- liftIO $ readExpType_maybe et
                    -- et really should be filled in by now. But there's a chance
@@ -1104,11 +1104,11 @@ zonkTidyTcLclEnvs tidy_env lcls = foldM go (tidy_env, emptyNameEnv) (concatMap c
                    Just ty -> go_one name ty envs
                    Nothing -> return envs
                }
-    go_one name ty (tidy_env, name_env) = do
+    go_one name ty (tidy_env'', name_env) = do
             if name `elemNameEnv` name_env
-              then return (tidy_env, name_env)
+              then return (tidy_env'', name_env)
               else do
-                (tidy_env', tidy_ty) <- zonkTidyTcType tidy_env ty
+                (tidy_env', tidy_ty) <- zonkTidyTcType tidy_env'' ty
                 return (tidy_env',  extendNameEnv name_env name tidy_ty)
 
 reportNotConcreteErrs :: SolverReportErrCtxt -> [NotConcreteError] -> TcM ()
@@ -1130,8 +1130,8 @@ reportNotConcreteErrs ctxt errs@(err0:_)
     acc_errors = go []
       where
         go frr_errs [] = frr_errs
-        go frr_errs (err:errs)
-          | frr_errs <- go frr_errs errs
+        go frr_errs (err:errs')
+          | frr_errs' <- go frr_errs errs'
           = case err of
               NCE_FRR
                 { nce_frr_origin = frr_orig } ->
@@ -1139,7 +1139,7 @@ reportNotConcreteErrs ctxt errs@(err0:_)
                   { frr_info_origin       = frr_orig
                   , frr_info_not_concrete = Nothing
                   , frr_info_other_origin = Nothing }
-                : frr_errs
+                : frr_errs'
 
 reportMultiplicityCoercionErrs :: SolverReportErrCtxt -> [(TcCoercion, CtLoc)] -> TcM ()
 reportMultiplicityCoercionErrs ctxt errs = mapM_ reportOne errs
@@ -1219,19 +1219,19 @@ mkGivenErrorReporter :: Reporter
 mkGivenErrorReporter ctxt items@(item:|_)
   | (innermost_implic : _) <- enclosing_implics
   , any has_gadt_match enclosing_implics
-  = do { (ctxt, relevant_binds, item) <- relevantBindings True ctxt item
-       ; let loc'  = setCtLocEnv (ei_loc item) (ic_env innermost_implic)
-             item' = item { ei_loc = loc' }
+  = do { (ctxt', relevant_binds, item'') <- relevantBindings True ctxt item
+       ; let loc'  = setCtLocEnv (ei_loc item'') (ic_env innermost_implic)
+             item' = item'' { ei_loc = loc' }
                    -- For given constraints we overwrite the env (and hence src-loc)
                    -- with one from the immediately-enclosing implication.
                    -- See Note [Inaccessible code]
 
-       ; eq_err_msg <- mkEqErr_help ctxt item' ty1 ty2
+       ; eq_err_msg <- mkEqErr_help ctxt' item' ty1 ty2
        ; let msg = TcRnInaccessibleCode innermost_implic
-                         (SolverReportWithCtxt ctxt eq_err_msg)
-       ; msg <- mkErrorReport (ctLocEnv loc') msg (Just ctxt)
+                         (SolverReportWithCtxt ctxt' eq_err_msg)
+       ; msg' <- mkErrorReport (ctLocEnv loc') msg (Just ctxt')
                       [SupplementaryBindings relevant_binds] []
-       ; reportDiagnostic msg }
+       ; reportDiagnostic msg' }
 
   | otherwise  -- Discard Given errors that don't come from
                -- a pattern match; maybe we should warn instead?
@@ -1338,7 +1338,7 @@ nonDeferrableOrigin _                       = False
 maybeReportError :: SolverReportErrCtxt
                  -> NonEmpty ErrorItem     -- items covered by the Report
                  -> SolverReport -> TcM ()
-maybeReportError ctxt items@(item1:|_) (SolverReport { sr_important_msg = important
+maybeReportError ctxt items@(item1:|_) (SolverReport { sr_important_msg = important'
                                                      , sr_supplementary = supp
                                                      , sr_hints         = hints })
   | suppress_group
@@ -1354,7 +1354,7 @@ maybeReportError ctxt items@(item1:|_) (SolverReport { sr_important_msg = import
     reason | any (nonDeferrableOrigin . errorItemOrigin) items = ErrorWithoutFlag
            | otherwise                                         = cec_defer_type_errors ctxt
            -- See Note [No deferring for multiplicity errors]
-    diag    = TcRnSolverReport important reason
+    diag    = TcRnSolverReport important' reason
     loc_env = ctLocEnv (errorItemCtLoc item1)
 
     suppress_group
@@ -1383,8 +1383,8 @@ addSolverDeferredBinding err item =
   let ctxt = reportContext . sr_important_msg $ err
       supp = sr_supplementary err
       hints = sr_hints err
-      important = sr_important_msg err
-  in addDeferredBinding ctxt supp hints (TcRnSolverReport important ErrorWithoutFlag) item
+      important' = sr_important_msg err
+  in addDeferredBinding ctxt supp hints (TcRnSolverReport important' ErrorWithoutFlag) item
 
 
 addDeferredBinding :: SolverReportErrCtxt -> [SupplementaryInfo] -> [GhcHint] -> TcRnMessage -> ErrorItem -> TcM ()
@@ -1420,7 +1420,7 @@ mkErrorTerm :: CtLoc -> Type  -- of the error term
             -> SolverReportErrCtxt -> TcRnMessage
             -> [SupplementaryInfo] -> [GhcHint] -> TcM EvTerm
 mkErrorTerm ct_loc ty ctxt msg supp hints
-  = do { msg <- mkErrorReport
+  = do { msg' <- mkErrorReport
                   (ctLocEnv ct_loc)
                   msg
                   (Just $ ctxt)
@@ -1428,7 +1428,7 @@ mkErrorTerm ct_loc ty ctxt msg supp hints
                   hints
          -- This will be reported at runtime, so we always want "error:" in the report, never "warning:"
        ; dflags <- getDynFlags
-       ; let err_msg = deferredTypeErrorMessage (initTcMessageOpts dflags) msg
+       ; let err_msg = deferredTypeErrorMessage (initTcMessageOpts dflags) msg'
              err_str = showSDoc dflags err_msg
 
        ; return $ evDelayedError ty err_str }
@@ -1447,8 +1447,8 @@ tryReporters ctxt reporters items
   where
     -- Use `suppress` to set the `cec_error_reported` flag for these items
     go :: [ReporterSpec] -> ([ErrorItem], Bool) -> TcM ([ErrorItem], Bool)
-    go []     items = return items
-    go (r:rs) items = do { items' <- tryReporter ctxt r items
+    go []     items'' = return items''
+    go (r:rs) items1 = do { items' <- tryReporter ctxt r items1
                          ; go rs items' }
                       -- Carry on with the rest, because we must make
                       -- deferred bindings for them if we have -fdefer-type-errors
@@ -1458,9 +1458,9 @@ tryReporter :: SolverReportErrCtxt -> ReporterSpec
 tryReporter ctxt (str, keep_me, reporter) (items, suppress)
   = case nonEmpty yeses of
       Nothing    -> return (items, suppress)
-      Just yeses -> do
-         { traceTc "tryReporter{ " (text str <+> ppr yeses)
-         ; (_, errs_found) <- askErrsFound (reporter ctxt_w_supp yeses)
+      Just yeses' -> do
+         { traceTc "tryReporter{ " (text str <+> ppr yeses')
+         ; (_, errs_found) <- askErrsFound (reporter ctxt_w_supp yeses')
          ; traceTc "tryReporter end }" empty
          ; return (nos, suppress || errs_found) }
   where
@@ -1546,9 +1546,9 @@ coercion.
 
 mkIrredErr :: SolverReportErrCtxt -> NonEmpty ErrorItem -> TcM SolverReport
 mkIrredErr ctxt items
-  = do { (ctxt, binds, item1) <- relevantBindings True ctxt item1
-       ; couldNotDeduceErr <- mkCouldNotDeduceErr useful_givens (item1 :| others) Nothing
-       ; let msg = important ctxt $ mkPlainMismatchMsg couldNotDeduceErr
+  = do { (ctxt', binds, item1') <- relevantBindings True ctxt item1
+       ; couldNotDeduceErr <- mkCouldNotDeduceErr useful_givens (item1' :| others) Nothing
+       ; let msg = important ctxt' $ mkPlainMismatchMsg couldNotDeduceErr
        ; return $ add_relevant_bindings binds msg  }
   where
     item1:|others = tryFilter (not . ei_suppress) items
@@ -1591,7 +1591,7 @@ See also 'reportUnsolved'.
 ----------------
 -- | Constructs a new hole error, unless this is deferred. See Note [Constructing Hole Errors].
 mkHoleError :: NameEnv Type -> [ErrorItem] -> SolverReportErrCtxt -> Hole -> TcM (MsgEnvelope TcRnMessage)
-mkHoleError _ _tidy_simples ctxt hole@(Hole { hole_sort = sort, hole_occ = occ, hole_loc = ct_loc })
+mkHoleError _ _tidy_simples ctxt hole@(Hole { hole_sort = sort', hole_occ = occ, hole_loc = ct_loc })
   | isOutOfScopeHole hole
   = do { (imp_errs, hints)
            <- unknownNameSuggestions (ctl_rdr lcl_env) what_look occ
@@ -1609,7 +1609,7 @@ mkHoleError _ _tidy_simples ctxt hole@(Hole { hole_sort = sort, hole_occ = occ, 
              -- to include the context here.
        }
   where
-    what_look = case sort of
+    what_look = case sort' of
       ExprHole {} -> WL_Term
       TypeHole {} -> WL_Type
       ConstraintHole {} -> WL_Type
@@ -1618,7 +1618,7 @@ mkHoleError _ _tidy_simples ctxt hole@(Hole { hole_sort = sort, hole_occ = occ, 
  -- general case: not an out-of-scope error
 mkHoleError lcl_name_cache tidy_simples ctxt
   hole@(Hole { hole_ty = hole_ty
-             , hole_sort = sort
+             , hole_sort = sort'
              , hole_loc = ct_loc })
   = do { rel_binds
            <- relevant_bindings False lcl_env lcl_name_cache (tyCoVarsOfType hole_ty)
@@ -1626,28 +1626,28 @@ mkHoleError lcl_name_cache tidy_simples ctxt
 
        ; show_hole_constraints <- goptM Opt_ShowHoleConstraints
        ; let relevant_cts
-               | ExprHole _ <- sort, show_hole_constraints
+               | ExprHole _ <- sort', show_hole_constraints
                = givenConstraints ctxt
                | otherwise
                = []
 
        ; show_valid_hole_fits <- goptM Opt_ShowValidHoleFits
-       ; (ctxt, hole_fits) <- if show_valid_hole_fits
+       ; (ctxt', hole_fits) <- if show_valid_hole_fits
                               then validHoleFits ctxt tidy_simples hole
                               else return (ctxt, noValidHoleFits)
        ; (grouped_skvs, other_tvs) <- liftZonkM $ zonkAndGroupSkolTvs hole_ty
-       ; let reason | ExprHole _ <- sort = cec_expr_holes ctxt
-                    | otherwise          = cec_type_holes ctxt
-             err  = SolverReportWithCtxt ctxt
+       ; let reason | ExprHole _ <- sort' = cec_expr_holes ctxt'
+                    | otherwise          = cec_type_holes ctxt'
+             err  = SolverReportWithCtxt ctxt'
                   $ ReportHoleError hole
-                  $ HoleError sort other_tvs grouped_skvs
+                  $ HoleError sort' other_tvs grouped_skvs
              supp =    [ SupplementaryBindings rel_binds ]
                     ++ [ SupplementaryCts      cts | cts <- maybeToList (NE.nonEmpty relevant_cts) ]
                     ++ [ SupplementaryHoleFits hole_fits ]
 
        ; maybeAddDeferredBindings hole (SolverReport err supp noHints)
        ; let msg = TcRnSolverReport err reason
-       ; mkErrorReport lcl_env msg (Just ctxt) supp noHints
+       ; mkErrorReport lcl_env msg (Just ctxt') supp noHints
        }
 
   where
@@ -1661,8 +1661,8 @@ zonkAndGroupSkolTvs hole_ty = do
   return (zonked_info, other_tvs)
   where
     zonk_skolem_info (sk, tv) =
-      do { sk <- zonkSkolemInfoAnon $ getSkolemInfo sk
-         ; return (sk, fst <$> tv) }
+      do { sk' <- zonkSkolemInfoAnon $ getSkolemInfo sk
+         ; return (sk', fst <$> tv) }
     tvs = tyCoVarsOfTypeList hole_ty
     (skol_tvs, other_tvs) = partition (isTcTyVar <&&> isSkolemTyVar) tvs
 
@@ -1720,10 +1720,10 @@ validHoleFits ctxt@(CEC { cec_encl = implics
        ; return (ctxt {cec_tidy = tidy_env}, fits) }
   where
     mk_wanted :: ErrorItem -> Maybe CtEvidence
-    mk_wanted (EI { ei_pred = pred, ei_evdest = m_dest, ei_loc = loc })
+    mk_wanted (EI { ei_pred = pred', ei_evdest = m_dest, ei_loc = loc })
       | Just dest <- m_dest
       = Just $ CtWanted $
-          WantedCt { ctev_pred      = pred
+          WantedCt { ctev_pred      = pred'
                    , ctev_dest      = dest
                    , ctev_loc       = loc
                    , ctev_rewriters = emptyCoHoleSet }
@@ -1849,12 +1849,12 @@ mkEqErr ctxt items
 mkEqErr1 :: SolverReportErrCtxt -> ErrorItem -> TcM SolverReport
 mkEqErr1 ctxt item   -- Wanted only
                      -- givens handled in mkGivenErrorReporter
-  = do { (ctxt, binds, item) <- relevantBindings True ctxt item
-       ; traceTc "mkEqErr1" (ppr item $$ pprCtOrigin (errorItemOrigin item))
-       ; err_msg <- mkEqErr_help ctxt item ty1 ty2
+  = do { (ctxt', binds, item') <- relevantBindings True ctxt item
+       ; traceTc "mkEqErr1" (ppr item' $$ pprCtOrigin (errorItemOrigin item'))
+       ; err_msg <- mkEqErr_help ctxt' item' ty1 ty2
        ; let
            report = add_relevant_bindings binds
-                  $ important ctxt err_msg
+                  $ important ctxt' err_msg
        ; return report }
   where
     (ty1, ty2) = getEqPredTys (errorItemPred item)
@@ -2426,8 +2426,8 @@ mkDictErr :: HasDebugCallStack => SolverReportErrCtxt -> NonEmpty ErrorItem -> T
 mkDictErr ctxt orig_items@(item1 :| others)
   | ClassPred cls _ <- classifyPredType (errorItemPred item1)
   , isIPClass cls   -- Implicit parameters; no need to look in global instance envts
-  = do { (ctxt, binds, item1) <- relevantBindings True ctxt item1
-       ; let msg = important ctxt $ UnboundImplicitParams (item1 :| others)
+  = do { (ctxt', binds, item1') <- relevantBindings True ctxt item1
+       ; let msg = important ctxt' $ UnboundImplicitParams (item1' :| others)
        ; return $ add_relevant_bindings binds msg }
 
   | otherwise
@@ -2482,10 +2482,10 @@ mk_dict_err :: HasCallStack => SolverReportErrCtxt -> (ErrorItem, ClsInstLookupR
 mk_dict_err ctxt (item, (matches, pot_unifiers, unsafe_overlapped))
   = case (NE.nonEmpty matches, NE.nonEmpty unsafe_overlapped) of
   (Nothing, _)  -> do -- No matches but perhaps several unifiers
-    { (_, rel_binds, item) <- relevantBindings True ctxt item
+    { (_, rel_binds, item') <- relevantBindings True ctxt item
     ; candidate_insts <- get_candidate_instances
-    ; mb_noBuiltinInst_msg <- getNoBuiltinInstMsg item
-    ; return $ CannotResolveInstance item unifiers candidate_insts rel_binds
+    ; mb_noBuiltinInst_msg <- getNoBuiltinInstMsg item'
+    ; return $ CannotResolveInstance item' unifiers candidate_insts rel_binds
                                      mb_noBuiltinInst_msg
     }
 
@@ -2495,14 +2495,14 @@ mk_dict_err ctxt (item, (matches, pot_unifiers, unsafe_overlapped))
 
   (Just (match :| []), Just unsafe_overlappedNE) -> return $
     UnsafeOverlap item (fst match) (NE.map fst unsafe_overlappedNE)
-  (Just matches@(_ :| _), Just overlaps) ->
+  (Just matches'@(_ :| _), Just overlaps) ->
     pprPanic "mk_dict_err: multiple matches with overlap" $
-      vcat [ text "matches:" <+> ppr matches
+      vcat [ text "matches:" <+> ppr matches'
            , text "overlaps:" <+> ppr overlaps
            ]
   where
-    pred        = errorItemPred item
-    (clas, tys) = getClassPredTys pred
+    pred'        = errorItemPred item
+    (clas, tys) = getClassPredTys pred'
     unifiers    = getCoherentUnifiers pot_unifiers
 
     get_candidate_instances :: TcM [ClsInst]
@@ -2635,8 +2635,8 @@ typeableInfo_maybe item
 
 -- | Is this constraint definitely a 'Typeable' constraint?
 typeable_maybe :: PredType -> Maybe Type
-typeable_maybe pred =
-  case classifyPredType pred of
+typeable_maybe pred' =
+  case classifyPredType pred' of
     ClassPred cls tys
       | className cls `hasKnownKey` typeableClassKey
       , [_k, ty] <- tys
@@ -2766,8 +2766,8 @@ hasFieldInfo_maybe rdr_env fam_inst_envs item
               LookupExactName
                 { lookupExactName = flSelector fl
                 , lookInAllNameSpaces = False }
-        imp_suggs <- anyQualImportSuggestions looking_for_field lookup_gre
-        return $ Just $ OutOfScopeField rec_tc fl imp_suggs
+        imp_suggs' <- anyQualImportSuggestions looking_for_field lookup_gre
+        return $ Just $ OutOfScopeField rec_tc fl imp_suggs'
     ; Just gre ->
       let con1_nm =
             case nonDetEltsUniqSet $ recFieldCons $ fieldGREInfo gre of
@@ -2857,8 +2857,8 @@ hasFieldInfo_maybe rdr_env fam_inst_envs item
 
 -- | Is this constraint definitely a 'HasField' constraint?
 hasField_maybe :: PredType -> Maybe (Type, Type, Type)
-hasField_maybe pred =
-  case classifyPredType pred of
+hasField_maybe pred' =
+  case classifyPredType pred' of
     ClassPred cls tys
       | className cls `hasKnownKey` hasFieldClassKey
       , [ _k, _rec_rep, _fld_rep, x_ty, rec_ty, fld_ty ] <- tys
@@ -2915,10 +2915,10 @@ relevant_bindings want_filtering lcl_env lcl_name_env ct_tvs
   = do { dflags <- getDynFlags
        ; traceTc "relevant_bindings" $
            vcat [ ppr ct_tvs
-                , pprWithCommas id [ ppr id <+> dcolon <+> ppr (idType id)
-                                   | TcIdBndr id _ <- ctl_bndrs lcl_env ]
+                , pprWithCommas id [ ppr id' <+> dcolon <+> ppr (idType id')
+                                   | TcIdBndr id' _ <- ctl_bndrs lcl_env ]
                 , pprWithCommas id
-                    [ ppr id | TcIdBndr_ExpType id _ _ <- ctl_bndrs lcl_env ] ]
+                    [ ppr id'' | TcIdBndr_ExpType id'' _ _ <- ctl_bndrs lcl_env ] ]
 
        ; go dflags (maxRelevantBinds dflags)
                     emptyVarSet (RelevantBindings [] False)
@@ -2944,7 +2944,7 @@ relevant_bindings want_filtering lcl_env lcl_name_env ct_tvs
     go dflags n_left tvs_seen rels@(RelevantBindings bds discards) (tc_bndr : tc_bndrs)
       = case tc_bndr of
           TcTvBndr {} -> discard_it
-          TcIdBndr id top_lvl -> go2 (idName id) top_lvl
+          TcIdBndr id1 top_lvl -> go2 (idName id1) top_lvl
           TcIdBndr_ExpType name et top_lvl ->
             do { mb_ty <- liftIO $ readExpType_maybe et
                    -- et really should be filled in by now. But there's a chance

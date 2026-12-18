@@ -921,7 +921,7 @@ prop_help_contexts :: Property
 prop_help_contexts = once $
   let
     grabHelpMessage (Failure failure) =
-      let msg = case renderFailure failure "<text>" of { (msg, ExitSuccess) -> msg; _ -> error "grabHelpMessage: unexpected value" }
+      let msg = case renderFailure failure "<text>" of { (msg', ExitSuccess) -> msg'; _ -> error "grabHelpMessage: unexpected value" }
       in msg
     grabHelpMessage _ = error "Parse did not render help text"
 
@@ -934,7 +934,7 @@ prop_help_unknown_context :: Property
 prop_help_unknown_context = once $
   let
     grabHelpMessage (Failure failure) =
-      let msg = case renderFailure failure "<text>" of { (msg, ExitSuccess) -> msg; _ -> error "grabHelpMessage: unexpected value" }
+      let msg = case renderFailure failure "<text>" of { (msg', ExitSuccess) -> msg'; _ -> error "grabHelpMessage: unexpected value" }
       in msg
     grabHelpMessage _ = error "Parse did not render help text"
 

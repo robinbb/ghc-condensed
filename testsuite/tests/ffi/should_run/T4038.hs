@@ -30,8 +30,8 @@ n = 300
 
 f :: Int -> IO Int
 f 0 = return 42
-f n = do 
+f n' = do 
   f' <- wrap_f_io f
-  f_io f' (n-1)
+  f_io f' (n'-1)
 
 main = f n >>= print

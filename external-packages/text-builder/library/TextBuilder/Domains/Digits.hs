@@ -33,11 +33,11 @@ customFixedNumeralSystem ::
 customFixedNumeralSystem bitsPerDigit digitCodepoint val =
   let size = div (finiteBitSize val + bitsPerDigit - 1) bitsPerDigit
    in TextBuilder size \array arrayStartIndex ->
-        let go val arrayIndex =
+        let go val' arrayIndex =
               if arrayIndex >= arrayStartIndex
                 then do
-                  TextArray.unsafeWrite array arrayIndex (fromIntegral (digitCodepoint val))
-                  go (unsafeShiftR val bitsPerDigit) (pred arrayIndex)
+                  TextArray.unsafeWrite array arrayIndex (fromIntegral (digitCodepoint val'))
+                  go (unsafeShiftR val' bitsPerDigit) (pred arrayIndex)
                 else return indexAfter
             indexAfter =
               arrayStartIndex + size
@@ -71,11 +71,11 @@ binary :: (FiniteBits a) => a -> TextBuilder
 binary val =
   let size = finiteBitSize val
    in TextBuilder size \array arrayStartIndex ->
-        let go val arrayIndex =
+        let go val' arrayIndex =
               if arrayIndex >= arrayStartIndex
                 then do
-                  TextArray.unsafeWrite array arrayIndex if testBit val 0 then 49 else 48
-                  go (unsafeShiftR val 1) (pred arrayIndex)
+                  TextArray.unsafeWrite array arrayIndex if testBit val' 0 then 49 else 48
+                  go (unsafeShiftR val' 1) (pred arrayIndex)
                 else return indexAfter
             indexAfter =
               arrayStartIndex + size
@@ -148,7 +148,7 @@ prefixedHexadecimal = mappend "0x" . hexadecimal
 -- * Signed Numbers
 
 {-# INLINE signed #-}
-signed :: (Integral a) => (forall a. (Integral a) => a -> TextBuilder) -> a -> TextBuilder
+signed :: (Integral a) => (forall a'. (Integral a') => a' -> TextBuilder) -> a -> TextBuilder
 signed onUnsigned a =
   if a >= 0
     then onUnsigned a
@@ -202,13 +202,13 @@ digitsByRadix radix digitCodepoint =
       where
         action :: TextArray.MArray s -> Int -> ST s Int
         action array =
-          go digits
+          go' digits
           where
-            go digits offset = case digits of
+            go' digits' offset = case digits' of
               [] -> return offset
-              (digit : digits) -> do
+              (digit : digits'') -> do
                 TextArray.unsafeWrite array offset (fromIntegral (digitCodepoint digit))
-                go digits (succ offset)
+                go' digits'' (succ offset)
 
 -- | Unsigned octal representation of a non-negative integral value.
 --
@@ -284,14 +284,14 @@ fixedLengthDecimal :: (Integral a) => Int -> a -> TextBuilder
 fixedLengthDecimal (max 0 -> size) (abs -> val) =
   TextBuilder size $ \array startOffset ->
     let offsetAfter = startOffset + size
-        writeValue val offset =
+        writeValue val' offset =
           if offset >= startOffset
             then
-              if val /= 0
-                then case divMod val 10 of
-                  (val, digit) -> do
+              if val' /= 0
+                then case divMod val' 10 of
+                  (val'', digit) -> do
                     TextArray.unsafeWrite array offset $ 48 + fromIntegral digit
-                    writeValue val (pred offset)
+                    writeValue val'' (pred offset)
                 else writePadding offset
             else return offsetAfter
         writePadding offset =
@@ -333,21 +333,21 @@ unsignedThousandSeparatedDecimal separatorChar =
   where
     processRightmostDigit value =
       case divMod value 10 of
-        (value, digit) ->
-          processAnotherDigit [decimalDigit digit] (1 :: Int) value
-    processAnotherDigit builders index value =
+        (value', digit) ->
+          processAnotherDigit [decimalDigit digit] (1 :: Int) value'
+    processAnotherDigit builders index' value =
       if value == 0
         then mconcat builders
         else case divMod value 10 of
-          (value, digit) ->
-            if mod index 3 == 0
+          (value'', digit) ->
+            if mod index' 3 == 0
               then
                 processAnotherDigit
                   (decimalDigit digit : char separatorChar : builders)
-                  (succ index)
-                  value
+                  (succ index')
+                  value''
               else
                 processAnotherDigit
                   (decimalDigit digit : builders)
-                  (succ index)
-                  value
+                  (succ index')
+                  value''

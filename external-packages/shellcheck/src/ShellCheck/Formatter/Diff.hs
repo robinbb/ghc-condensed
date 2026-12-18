@@ -84,8 +84,8 @@ reportFailure color file msg = printErr color $ file ++ ": " ++ msg
 
 checkFooter foundIssues reportedIssues color = do
     found <- readIORef foundIssues
-    output <- readIORef reportedIssues
-    when (found && not output) $
+    output' <- readIORef reportedIssues
+    when (found && not output') $
             printErr color "Issues were detected, but none were auto-fixable. Use another format to see them."
 
 type ColorFunc = (Int -> String -> String)
@@ -99,9 +99,9 @@ reportResult foundIssues reportedIssues color result sys = do
     unless (null comments) $ writeIORef foundIssues True
     let suggestedFixes = mapMaybe pcFix comments
     let fixmap = buildFixMap suggestedFixes
-    mapM_ output $ M.toList fixmap
+    mapM_ output' $ M.toList fixmap
   where
-    output (name, fix) = do
+    output' (name, fix) = do
         file <- siReadFile sys (Just True) name
         case file of
             Right contents -> do
@@ -132,13 +132,13 @@ makeDiff name contents fix = do
 computeDiff :: String -> Fix -> [Diff String]
 computeDiff contents fix =
     let old = lines contents
-        array = listArray (1, length old) old
-        new = applyFix fix array
+        array' = listArray (1, length old) old
+        new = applyFix fix array'
     in getDiff old new
 
 -- Group changes into hunks
 groupDiff :: [Diff a] -> [(Bool, [Diff a])]
-groupDiff = filter (\(_, l) -> not (null l)) . hunt []
+groupDiff = filter (\(_, l') -> not (null l')) . hunt []
   where
     -- Churn through 'Both's until we find a difference
     hunt current [] = [(False, reverse current)]
@@ -164,11 +164,11 @@ findRegions :: [(Bool, [Diff String])] -> [DiffRegion String]
 findRegions = find' 1 1
   where
     find' _ _ [] = []
-    find' left right ((output, run):rest) =
+    find' left right ((output', run):rest) =
         let (dl, dr) = countDelta run
             remainder = find' (left+dl) (right+dr) rest
         in
-            if output
+            if output'
             then DiffRegion (left, dl) (right, dr) run : remainder
             else remainder
 
@@ -185,22 +185,22 @@ countDelta = count' 0 0
 
 formatRegion :: ColorFunc -> LFStatus -> DiffRegion String -> String
 formatRegion color lf (DiffRegion left right diffs) =
-    let header = color cyan ("@@ -" ++ (tup left) ++ " +" ++ (tup right) ++" @@")
+    let header' = color cyan ("@@ -" ++ (tup left) ++ " +" ++ (tup right) ++" @@")
     in
-        unlines $ header : reverse (getStrings lf (reverse diffs))
+        unlines $ header' : reverse (getStrings lf (reverse diffs))
   where
     noLF = "\\ No newline at end of file"
 
-    getStrings LinefeedOk list = map format list
-    getStrings LinefeedMissing list@((Both _ _):_) = noLF : map format list
-    getStrings LinefeedMissing list@((First _):_) = noLF : map format list
-    getStrings LinefeedMissing (last:rest) = format last : getStrings LinefeedMissing rest
+    getStrings LinefeedOk list = map format' list
+    getStrings LinefeedMissing list@((Both _ _):_) = noLF : map format' list
+    getStrings LinefeedMissing list@((First _):_) = noLF : map format' list
+    getStrings LinefeedMissing (last:rest) = format' last : getStrings LinefeedMissing rest
     getStrings _ _ = error "getStrings: unexpected arguments"
 
-    tup (a,b) = (show a) ++ "," ++ (show b)
-    format (Both x _) = ' ':x
-    format (First x) = color red $ '-':x
-    format (Second x) = color green $ '+':x
+    tup (a,b') = (show a) ++ "," ++ (show b')
+    format' (Both x _) = ' ':x
+    format' (First x) = color red $ '-':x
+    format' (Second x) = color green $ '+':x
 
 splitLast [] = ([], [])
 splitLast x =

@@ -433,7 +433,7 @@ setVarName var new_name
           varName = new_name }
 
 setVarType :: Var -> Type -> Var
-setVarType id ty = id { varType = ty }
+setVarType id' ty = id' { varType = ty }
 
 -- | Update a 'Var's type. Does not update the /multiplicity/
 -- stored in an 'Id', if any. Because of the possibility for
@@ -1247,40 +1247,40 @@ mk_id name !w ty scope details info
 -------------------
 -- Each setter matches Id: see the comment on setTcTyVarDetails.
 lazySetIdInfo :: Id -> IdInfo -> Var
-lazySetIdInfo id@(Id {}) info = id { id_info = info }
-lazySetIdInfo id _ = pprPanic "lazySetIdInfo" (ppr id)
+lazySetIdInfo id'@(Id {}) info = id' { id_info = info }
+lazySetIdInfo id' _ = pprPanic "lazySetIdInfo" (ppr id')
 
 setIdDetails :: Id -> IdDetails -> Id
-setIdDetails id@(Id {}) details = id { id_details = details }
-setIdDetails id _ = pprPanic "setIdDetails" (ppr id)
+setIdDetails id'@(Id {}) details = id' { id_details = details }
+setIdDetails id' _ = pprPanic "setIdDetails" (ppr id')
 
 globaliseId :: Id -> Id
 -- ^ If it's a local, make it global
-globaliseId id@(Id {}) = id { idScope = GlobalId }
-globaliseId id = pprPanic "globaliseId" (ppr id)
+globaliseId id'@(Id {}) = id' { idScope = GlobalId }
+globaliseId id' = pprPanic "globaliseId" (ppr id')
 
 setIdExported :: Id -> Id
 -- ^ Exports the given local 'Id'. Can also be called on global 'Id's, such as data constructors
 -- and class operations, which are born as global 'Id's and automatically exported
-setIdExported id@(Id { idScope = LocalId {} }) = id { idScope = LocalId Exported }
-setIdExported id@(Id { idScope = GlobalId })   = id
+setIdExported id'@(Id { idScope = LocalId {} }) = id' { idScope = LocalId Exported }
+setIdExported id'@(Id { idScope = GlobalId })   = id'
 setIdExported tv                               = pprPanic "setIdExported" (ppr tv)
 
 setIdNotExported :: Id -> Id
 -- ^ We can only do this to LocalIds
-setIdNotExported id@(Id {}) = assert (isLocalId id) $
-                              id { idScope = LocalId NotExported }
-setIdNotExported id = pprPanic "setIdNotExported" (ppr id)
+setIdNotExported id'@(Id {}) = assert (isLocalId id') $
+                              id' { idScope = LocalId NotExported }
+setIdNotExported id' = pprPanic "setIdNotExported" (ppr id')
 
 -----------------------
 updateIdTypeButNotMult :: (Type -> Type) -> Id -> Id
-updateIdTypeButNotMult f id = id { varType = f (varType id) }
+updateIdTypeButNotMult f id' = id' { varType = f (varType id') }
 
 
 updateIdTypeAndMult :: (Type -> Type) -> Id -> Id
-updateIdTypeAndMult f id@(Id { varType = ty
+updateIdTypeAndMult f id'@(Id { varType = ty
                              , varMult = mult })
-  = id { varType = ty'
+  = id' { varType = ty'
        , varMult = mult' }
   where
     !ty'   = f ty
@@ -1288,16 +1288,16 @@ updateIdTypeAndMult f id@(Id { varType = ty
 updateIdTypeAndMult _ other = pprPanic "updateIdTypeAndMult" (ppr other)
 
 updateIdTypeAndMultM :: Monad m => (Type -> m Type) -> Id -> m Id
-updateIdTypeAndMultM f id@(Id { varType = ty
+updateIdTypeAndMultM f id'@(Id { varType = ty
                               , varMult = mult })
   = do { !ty' <- f ty
        ; !mult' <- f mult
-       ; return (id { varType = ty', varMult = mult' }) }
+       ; return (id' { varType = ty', varMult = mult' }) }
 updateIdTypeAndMultM _ other = pprPanic "updateIdTypeAndMultM" (ppr other)
 
 setIdMult :: Id -> Mult -> Id
-setIdMult id@(Id {}) !r = id { varMult = r }
-setIdMult id r          = pprPanic "setIdMult" (ppr id <+> ppr r)
+setIdMult id'@(Id {}) !r = id' { varMult = r }
+setIdMult id' r          = pprPanic "setIdMult" (ppr id' <+> ppr r)
 
 {-
 ************************************************************************

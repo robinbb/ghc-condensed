@@ -7,5 +7,5 @@ f (x, y) = (MkT x, y)
 
 bar x =
     let y = f (x,x) in
-    let z = case y of (MkT x,y) -> (x,y) in
+    let z = case y of (MkT x',y') -> (x',y') in
     (z,z)

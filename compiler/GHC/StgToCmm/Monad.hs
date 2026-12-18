@@ -130,8 +130,8 @@ newtype FCode a = FCode' { doFCode :: StgToCmmConfig -> FCodeState -> CgState ->
 -- See Note [The one-shot state monad trick] in GHC.Utils.Monad
 instance Functor FCode where
   fmap f (FCode m) =
-    FCode $ \cfg fst state ->
-      case m cfg fst state of
+    FCode $ \cfg fst' state ->
+      case m cfg fst' state of
         (x, state') -> (f x, state')
 
 -- This pattern synonym makes the simplifier monad eta-expand,
@@ -175,7 +175,7 @@ initC  = do { uniqs <- mkSplitUniqSupply CmmTag
             ; return (initCgState uniqs) }
 
 runC :: StgToCmmConfig -> FCodeState -> CgState -> FCode a -> (a, CgState)
-runC cfg fst st fcode = doFCode fcode cfg fst st
+runC cfg fst' st fcode = doFCode fcode cfg fst' st
 
 fixC :: (a -> FCode a) -> FCode a
 fixC fcode = FCode $
@@ -198,8 +198,8 @@ data CgIdInfo
         }
 
 instance OutputableP Platform CgIdInfo where
-  pdoc env (CgIdInfo { cg_id = id, cg_loc = loc })
-    = ppr id <+> text "-->" <+> pdoc env loc
+  pdoc env (CgIdInfo { cg_id = id', cg_loc = loc })
+    = ppr id' <+> text "-->" <+> pdoc env loc
 
 -- See Note [sharing continuations] below
 data ReturnKind
@@ -469,7 +469,7 @@ getFCodeState = FCode $ \_ fstate state -> (fstate,state)
 
 -- basically local for the reader monad
 withFCodeState :: FCode a -> FCodeState -> FCode a
-withFCodeState (FCode fcode) fst = FCode $ \cfg _ state -> fcode cfg fst state
+withFCodeState (FCode fcode) fst' = FCode $ \cfg _ state -> fcode cfg fst' state
 
 getSelfLoop :: FCode (Maybe SelfLoopInfo)
 getSelfLoop = fcs_selfloop <$> getFCodeState
@@ -630,10 +630,10 @@ forkAlts branch_fcodes
         ; us    <- newUniqSupply
         ; state <- getState
         ; fstate <- getFCodeState
-        ; let compile us branch
+        ; let compile us' branch
                 = (us2, doFCode branch cfg fstate branch_state)
                 where
-                  (us1,us2) = splitUniqSupply us
+                  (us1,us2) = splitUniqSupply us'
                   branch_state = (initCgState us1) {
                                         cgs_binds  = cgs_binds state
                                       , cgs_hp_usg = cgs_hp_usg state }
@@ -708,8 +708,8 @@ emitCgStmt stmt
         }
 
 emitLabel :: BlockId -> FCode ()
-emitLabel id = do tscope <- getTickScope
-                  emitCgStmt (CgLabel id tscope)
+emitLabel id' = do tscope <- getTickScope
+                   emitCgStmt (CgLabel id' tscope)
 
 emitComment :: FastString -> FCode ()
 emitComment s

@@ -17,7 +17,7 @@ import Development.Shake.FilePath
 import Development.Shake
 import qualified System.FilePath as Native
 import Test.Type
-import Test.QuickCheck
+import Test.QuickCheck hiding ((===))
 import Control.Monad
 import Data.List.Extra
 import qualified Data.ByteString.Char8 as BS
@@ -37,9 +37,6 @@ instance Arbitrary File where
 
 
 main = testSimple $ do
-    let infix 1 ===
-        a === b = a Test.Type.=== b -- duplicate definition in QuickCheck 2.7 and above
-
     let norm x =
             let s = toStandard $ normaliseEx x
                 b = BS.unpack (BS.filepathNormalise $ BS.pack x)
@@ -86,7 +83,7 @@ main = testSimple $ do
                  ,not $ "/./" `isInfixOf` y
                  ,not isWindows || '\\' `notElem` y
                  ,not $ "//" `isInfixOf` noDrive y
-                 ,".." `notElem` dropWhile (== "..") (dropWhile (\x -> all isPathSeparator x || isDrive x) $ splitDirectories y)
+                 ,".." `notElem` dropWhile (== "..") (dropWhile (\x' -> all isPathSeparator x' || isDrive x') $ splitDirectories y)
                  ,norm y == y]
         in if and ps then True else error (show (x, y, ps))
 

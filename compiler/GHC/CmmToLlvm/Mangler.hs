@@ -45,7 +45,7 @@ type Rewrite = Platform -> B.ByteString -> Maybe B.ByteString
 -- | Rewrite a line of assembly source with the given rewrites,
 -- taking the first rewrite that applies.
 rewriteLine :: Platform -> [Rewrite] -> B.ByteString -> B.ByteString
-rewriteLine platform rewrites l
+rewriteLine platform rewrites' l
   -- We disable .subsections_via_symbols on darwin and ios, as the llvm code
   -- gen uses prefix data for the info table.  This however does not prevent
   -- llvm from generating .subsections_via_symbols, which in turn with
@@ -53,7 +53,7 @@ rewriteLine platform rewrites l
   | isSubsectionsViaSymbols l =
     (B.pack "## no .subsection_via_symbols for ghc. We need our info tables!")
   | otherwise =
-    case firstJust $ map (\rewrite -> rewrite platform rest) rewrites of
+    case firstJust $ map (\rewrite -> rewrite platform rest) rewrites' of
       Nothing        -> l
       Just rewritten -> B.concat $ [symbol, B.pack "\t", rewritten]
   where
@@ -64,7 +64,7 @@ rewriteLine platform rewrites l
     firstJust :: [Maybe a] -> Maybe a
     firstJust (Just x:_) = Just x
     firstJust []         = Nothing
-    firstJust (_:rest)   = firstJust rest
+    firstJust (_:rest')   = firstJust rest'
 
 -- | This rewrites @.type@ annotations of function symbols to @%object@.
 -- This is done as the linker can relocate @%functions@ through the
@@ -99,9 +99,9 @@ rewriteCall platform l
     isCall = B.isPrefixOf (B.pack "call\t")
     isTail = B.isPrefixOf (B.pack "tail\t")
 
-    replaceCall call jump reg l =
+    replaceCall call jump reg l' =
         appendInsn (jump ++ "\t" ++ reg) $ removePlt $
-        replaceOnce (B.pack call) (B.pack ("la\t" ++ reg ++ ",")) l
+        replaceOnce (B.pack call) (B.pack ("la\t" ++ reg ++ ",")) l'
       where
         removePlt = replaceOnce (B.pack "@plt") (B.pack "")
         appendInsn i = (`B.append` B.pack ("\n\t" ++ i))
@@ -122,9 +122,9 @@ rewriteJump platform l
     isBL = B.isPrefixOf (B.pack "bl\t")
     isB = B.isPrefixOf (B.pack "b\t")
 
-    replaceJump jump rd rj l =
+    replaceJump jump rd rj l' =
         appendInsn ("jirl" ++ "\t" ++ rd ++ ", " ++ rj ++ ", 0") $ removeBracket $
-        replaceOnce (B.pack (jump ++ "\t%plt(")) (B.pack ("la\t" ++ rj ++ ", ")) l
+        replaceOnce (B.pack (jump ++ "\t%plt(")) (B.pack ("la\t" ++ rj ++ ", ")) l'
       where
         removeBracket = replaceOnce (B.pack ")") (B.pack "")
         appendInsn i = (`B.append` B.pack ("\n\t" ++ i))

@@ -167,8 +167,8 @@ lookupGlobal hsc_env name
             Succeeded thing -> return thing
             Failed err      ->
               let msg = case err of
-                          Left name -> text "Could not find local name:" <+> ppr name
-                          Right err -> pprDiagnostic err
+                          Left name' -> text "Could not find local name:" <+> ppr name'
+                          Right err' -> pprDiagnostic err'
               in pprPanic "lookupGlobal" msg
         }
 
@@ -178,9 +178,9 @@ lookupGlobal_maybe :: HscEnv -> Name -> IO (MaybeErr (Either Name IfaceMessage) 
 -- to the ExternalPackageTable.
 lookupGlobal_maybe hsc_env name
   = do  {    -- Try local envt
-          let mod = icInteractiveModule (hsc_IC hsc_env)
+          let mod' = icInteractiveModule (hsc_IC hsc_env)
               mhome_unit = hsc_home_unit_maybe hsc_env
-              tcg_semantic_mod = homeModuleInstantiation mhome_unit mod
+              tcg_semantic_mod = homeModuleInstantiation mhome_unit mod'
 
         ; if nameIsLocalOrFrom tcg_semantic_mod name
           then return $ Failed $ Left name
@@ -368,15 +368,15 @@ tcLookupLocatedTyCon = addLocM tcLookupTyCon
 tcLookupInstance :: Class -> [Type] -> TcM ClsInst
 tcLookupInstance cls tys
   = do { instEnv <- tcGetInstEnvs
-       ; let inst = lookupUniqueInstEnv instEnv cls tys >>= \ (inst, tys) ->
-                    if uniqueTyVars tys then Right inst else Left LookupInstErrNotExact
+       ; let inst = lookupUniqueInstEnv instEnv cls tys >>= \ (inst', tys') ->
+                    if uniqueTyVars tys' then Right inst' else Left LookupInstErrNotExact
         ; case inst of
           Right i -> return i
           Left err -> failWithTc (TcRnLookupInstance cls tys err)
        }
   where
-    uniqueTyVars tys = all isTyVarTy tys
-                    && hasNoDups (map getTyVar tys)
+    uniqueTyVars tys'' = all isTyVarTy tys''
+                    && hasNoDups (map getTyVar tys'')
 
 -- | Get the default types for classes
 -- explicitly not combined to be use for `reportClashingDefaultImports`
@@ -387,10 +387,10 @@ tcGetClsDefaults mods = do
   liftIO $ mapMaybeM (lookupClsDefault hug module_env_defaults) mods
 
 lookupClsDefault :: HomeUnitGraph -> ModuleEnv DefaultEnv -> Module -> IO (Maybe DefaultEnv)
-lookupClsDefault hug module_env_defaults mod =
-  lookupHugByModule mod hug >>= \case
+lookupClsDefault hug module_env_defaults mod' =
+  lookupHugByModule mod' hug >>= \case
              Just hm -> pure $ Just $ md_defaults $ hm_details hm
-             Nothing -> pure $ lookupModuleEnv module_env_defaults mod
+             Nothing -> pure $ lookupModuleEnv module_env_defaults mod'
 
 tcGetInstEnvs :: TcM InstEnvs
 -- Gets both the external-package inst-env
@@ -622,7 +622,7 @@ get_id :: TcRn TyThing -> TcRn Id
 get_id do_the_lookup
   = do { thing <- do_the_lookup
        ; case thing of
-           AnId id -> return id
+           AnId id' -> return id'
            _  -> wrongThingErr WrongThingClass (AGlobal thing) (getName thing) }
 
 {- *********************************************************************
@@ -700,7 +700,7 @@ tcTyThBinders implicit_things = do
 tcExtendGlobalValEnv :: [Id] -> TcM a -> TcM a
   -- Same deal as tcExtendGlobalEnv, but for Ids
 tcExtendGlobalValEnv ids thing_inside
-  = tcExtendGlobalEnvImplicit [AnId id | id <- ids] thing_inside
+  = tcExtendGlobalEnvImplicit [AnId id' | id' <- ids] thing_inside
 
 tcExtendRecEnv :: [(Name,TyThing)] -> TcM r -> TcM r
 -- Extend the global environments for the type/class knot tying game
@@ -754,15 +754,15 @@ tcLookupId :: Name -> TcM Id
 tcLookupId name = do
     thing <- tcLookupIdMaybe name
     case thing of
-        Just id -> return id
+        Just id' -> return id'
         _       -> pprPanic "tcLookupId" (ppr name)
 
 tcLookupIdMaybe :: Name -> TcM (Maybe Id)
 tcLookupIdMaybe name
   = do { thing <- tcLookup name
        ; case thing of
-           ATcId { tct_id = id} -> return $ Just id
-           AGlobal (AnId id)    -> return $ Just id
+           ATcId { tct_id = id'} -> return $ Just id'
+           AGlobal (AnId id'')    -> return $ Just id''
            _                    -> return Nothing }
 
 tcLookupLocalIds :: [Name] -> TcM [TcId]
@@ -770,11 +770,11 @@ tcLookupLocalIds :: [Name] -> TcM [TcId]
 -- the same level as the lookup.  Only used in one place...
 tcLookupLocalIds ns
   = do { env <- getLclEnv
-       ; return (map (lookup (getLclEnvTypeEnv env)) ns) }
+       ; return (map (lookup' (getLclEnvTypeEnv env)) ns) }
   where
-    lookup lenv name
+    lookup' lenv name
         = case lookupNameEnv lenv name of
-                Just (ATcId { tct_id = id }) ->  id
+                Just (ATcId { tct_id = id' }) ->  id'
                 _ -> pprPanic "tcLookupLocalIds" (ppr name)
 
 -- inferInitialKind has made a suitably-shaped kind for the type or class
@@ -832,8 +832,8 @@ tcExtendNameTyVarEnv binds thing_inside
 
 isTypeClosedLetBndr :: Id -> Bool
 -- See Note [Bindings with closed types: ClosedTypeId] in GHC.Tc.Types
-isTypeClosedLetBndr id
-   = noFreeVarsOfType (idType id)
+isTypeClosedLetBndr id'
+   = noFreeVarsOfType (idType id')
 
 tcExtendRecIds :: [(Name, TcId)] -> TcM a -> TcM a
 -- Used for binding the recursive uses of Ids in a binding
@@ -854,10 +854,10 @@ tcExtendSigIds :: TopLevelFlag -> [TcId] -> TcM a -> TcM a
 -- Does not extend the TcBinderStack
 tcExtendSigIds top_lvl sig_ids thing_inside
   = tc_extend_local_env top_lvl
-          [ (idName id, ATcId { tct_id   = id
+          [ (idName id', ATcId { tct_id   = id'
                               , tct_info = info })
-          | id <- sig_ids
-          , let closed = isTypeClosedLetBndr id
+          | id' <- sig_ids
+          , let closed = isTypeClosedLetBndr id'
                 info   = LetBound closed ]
      thing_inside
 
@@ -873,37 +873,37 @@ tcExtendLetEnv :: TopLevelFlag -> TcSigFun -> ClosedTypeId
 --    those Ids, we want closed-ness to be driven entirely by the signature,
 --    and not by the free vars (which are embodied in `closed`.
 tcExtendLetEnv top_lvl sig_fn closed ids thing_inside
-  = tcExtendBinderStack [TcIdBndr id top_lvl | Scaled _ id <- ids] $
+  = tcExtendBinderStack [TcIdBndr id' top_lvl | Scaled _ id' <- ids] $
     tc_extend_local_env top_lvl
-          [ (id_nm, ATcId { tct_id = id, tct_info = LetBound closed })
-          | Scaled _ id <- ids
-          , let id_nm = idName id
+          [ (id_nm, ATcId { tct_id = id'', tct_info = LetBound closed })
+          | Scaled _ id'' <- ids
+          , let id_nm = idName id''
           , not (hasCompleteSig sig_fn id_nm)  -- See (ELE) above
           ] $
     foldr check_one_usg thing_inside ids
   where
-    check_one_usg (Scaled mult id) thing_inside
-      = tcCheckUsage (idName id) mult thing_inside
+    check_one_usg (Scaled mult id1) thing_inside'
+      = tcCheckUsage (idName id1) mult thing_inside'
 
 tcExtendIdEnv :: [TcId] -> TcM a -> TcM a
 -- For lambda-bound and case-bound Ids
 -- Extends the TcBinderStack as well
 tcExtendIdEnv ids thing_inside
-  = tcExtendIdEnv2 [(idName id, id) | id <- ids] thing_inside
+  = tcExtendIdEnv2 [(idName id', id') | id' <- ids] thing_inside
 
 tcExtendIdEnv1 :: Name -> TcId -> TcM a -> TcM a
 -- Exactly like tcExtendIdEnv2, but for a single (name,id) pair
-tcExtendIdEnv1 name id thing_inside
-  = tcExtendIdEnv2 [(name,id)] thing_inside
+tcExtendIdEnv1 name id' thing_inside
+  = tcExtendIdEnv2 [(name,id')] thing_inside
 
 tcExtendIdEnv2 :: [(Name,TcId)] -> TcM a -> TcM a
 tcExtendIdEnv2 names_w_ids thing_inside
   = tcExtendBinderStack [ TcIdBndr mono_id NotTopLevel
                         | (_,mono_id) <- names_w_ids ] $
     tc_extend_local_env NotTopLevel
-            [ (name, ATcId { tct_id = id
+            [ (name, ATcId { tct_id = id'
                            , tct_info    = NotLetBound })
-            | (name,id) <- names_w_ids]
+            | (name,id') <- names_w_ids]
     thing_inside
 
 tc_extend_local_env :: TopLevelFlag -> [(Name, TcTyThing)] -> TcM a -> TcM a
@@ -1141,11 +1141,11 @@ tcGetDefaultTys
               { extDef <- if extended_defaults
                           then do { foldableClass <- tcLookupKnownKeyClass foldableClassKey
                                   ; showClass     <- tcLookupKnownKeyClass showClassKey
-                                  ; eqClass       <- tcLookupKnownKeyClass eqClassKey
+                                  ; eqClass'       <- tcLookupKnownKeyClass eqClassKey
                                   ; pure $ defaultEnv
                                     [ builtinDefaults foldableClass [mkTyConTy listTyCon]
                                     , builtinDefaults showClass [unitTy, integerTy, doubleTy]
-                                    , builtinDefaults eqClass [unitTy, integerTy, doubleTy]
+                                    , builtinDefaults eqClass' [unitTy, integerTy, doubleTy]
                                     ]
                                   }
                                   -- Note [Extended defaults]
@@ -1271,11 +1271,11 @@ simpleInstInfoTyCon inst = tcTyConAppTyCon (simpleInstInfoTy inst)
 newDFunName :: Class -> [Type] -> SrcSpan -> TcM Name
 newDFunName clas tys loc
   = do  { is_boot <- tcIsHsBootOrSig
-        ; mod     <- getModule
+        ; mod'     <- getModule
         ; let info_string = occNameString (getOccName clas) ++
                             concatMap (occNameString . getDFunTyKey) tys
         ; dfun_occ <- chooseUniqueOccTc (mkDFunOcc info_string is_boot)
-        ; newGlobalBinder mod dfun_occ Nothing loc }
+        ; newGlobalBinder mod' dfun_occ Nothing loc }
 
 newFamInstTyConName :: LocatedN Name -> [Type] -> TcM Name
 newFamInstTyConName (L loc name) tys = mk_fam_inst_name id (locA loc) name [tys]
@@ -1286,11 +1286,11 @@ newFamInstAxiomName (L loc name) branches
 
 mk_fam_inst_name :: (OccName -> OccName) -> SrcSpan -> Name -> [[Type]] -> TcM Name
 mk_fam_inst_name adaptOcc loc tc_name tyss
-  = do  { mod   <- getModule
+  = do  { mod'   <- getModule
         ; let info_string = occNameString (getOccName tc_name) ++
                             intercalate "|" ty_strings
         ; occ   <- chooseUniqueOccTc (mkInstTyTcOcc info_string)
-        ; newGlobalBinder mod (adaptOcc occ) Nothing loc }
+        ; newGlobalBinder mod' (adaptOcc occ) Nothing loc }
   where
     ty_strings = map (concatMap (occNameString . getDFunTyKey)) tyss
 
@@ -1306,13 +1306,13 @@ append a Unique to the string right here.
 mkStableIdFromString :: String -> Type -> SrcSpan -> (OccName -> OccName) -> TcM TcId
 mkStableIdFromString str sig_ty loc occ_wrapper = do
     uniq <- newUnique
-    mod <- getModule
+    mod' <- getModule
     nextWrapperNum <- tcg_next_wrapper_num <$> getGblEnv
     name <- mkWrapperName nextWrapperNum "stable" str
     let occ = mkVarOccFS name :: OccName
-        gnm = mkExternalName uniq mod (occ_wrapper occ) loc :: Name
-        id  = mkExportedVanillaId gnm sig_ty :: Id
-    return id
+        gnm = mkExternalName uniq mod' (occ_wrapper occ) loc :: Name
+        id'  = mkExportedVanillaId gnm sig_ty :: Id
+    return id'
 
 mkStableIdFromName :: Name -> Type -> SrcSpan -> (OccName -> OccName) -> TcM TcId
 mkStableIdFromName nm = mkStableIdFromString (getOccString nm)
@@ -1325,12 +1325,12 @@ mkWrapperName :: (MonadIO m, HasModule m)
 mkWrapperName wrapperRef what nameBase
     = do thisMod <- getModule
          let pkg = unitString  (moduleUnit thisMod)
-             mod = moduleNameString (moduleName      thisMod)
+             mod' = moduleNameString (moduleName      thisMod)
          wrapperNum <- liftIO $ atomicModifyIORef' wrapperRef $ \mod_env ->
              let num = lookupWithDefaultModuleEnv mod_env 0 thisMod
                  mod_env' = extendModuleEnv mod_env thisMod (num+1)
              in (mod_env', num)
-         let components = [what, show wrapperNum, pkg, mod, nameBase]
+         let components = [what, show wrapperNum, pkg, mod', nameBase]
          return $ mkFastString $ zEncodeString $ intercalate ":" components
 
 {-

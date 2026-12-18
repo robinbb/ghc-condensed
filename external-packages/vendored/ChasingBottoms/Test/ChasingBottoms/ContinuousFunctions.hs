@@ -169,8 +169,8 @@ import qualified Data.List as L
 -- then generating a result.
 
 function :: MakePM a -> MakeResult b -> Gen (a -> b)
-function makePM makeResult =
-   promote $ \a -> run makeResult (singleton $ makePM a)
+function makePM makeResult' =
+   promote $ \a -> run makeResult' (singleton $ makePM a)
 
 -- | 'functionTo' specialises 'function':
 --
@@ -225,31 +225,31 @@ data Tree a
      deriving (Show, Data)
 
 matchTree :: MakePM a -> MakePM (Tree a)
-matchTree match t = PatternMatch { apply = toVariant t, more = moreT t }
+matchTree match' t = PatternMatch { apply = toVariant t, more = moreT t }
   where
   toVariant (Branch {}) = variant 1
   toVariant (Leaf {})   = variant 0
 
-  moreT (Branch l r) = fromList [matchTree match l, matchTree match r]
-  moreT (Leaf x)     = singleton (match x)
+  moreT (Branch l r) = fromList [matchTree match' l, matchTree match' r]
+  moreT (Leaf x)     = singleton (match' x)
 
 -- | Generic implementation of 'PatternMatch' construction.
 
 match :: forall a. Data a => MakePM a
 match x = PatternMatch
             { apply = toVariant x
-            , more  = more x
+            , more  = more' x
             }
   where
-  toVariant :: forall a b. Data a => a -> Gen b -> Gen b
-  toVariant x = case constrRep (toConstr x) of
+  toVariant :: forall a' b. Data a' => a' -> Gen b -> Gen b
+  toVariant x' = case constrRep (toConstr x') of
     AlgConstr n   -> variant (n - 1)  -- n >= 1.
     IntConstr i   -> coarbitrary i
     FloatConstr d -> coarbitrary d
     CharConstr _  -> nonBottomError "match: Encountered CharConstr."
 
-  more :: forall a. Data a => a -> Seq PatternMatch
-  more = gmapQr (<|) Seq.empty match
+  more' :: forall a''. Data a'' => a'' -> Seq PatternMatch
+  more' = gmapQr (<|) Seq.empty match
 
 ------------------------------------------------------------------------
 -- MakeResult monad
@@ -295,9 +295,9 @@ withPMs f = do
 -- the generated value. See 'MakeResult'.
 
 transform :: MakeResult a -> MakeResult a
-transform makeResult = withPMs $ \pms -> do
+transform makeResult' = withPMs $ \pms -> do
   (GenT trans, keep) <- getMatches pms
-  trans (run makeResult keep)
+  trans (run makeResult' keep)
 
 -- | Extracts some pattern matches to trigger right away. These
 -- triggered pattern matches may result in new pattern matches which
@@ -309,14 +309,14 @@ getMatches pms = do
   (_, pms') <- partition' 9 pms
   -- Use pattern matches with probability 0.33.
   (use, keep) <- partition' 2 pms'
-  let transform :: Gen a -> Gen a
-      transform = compose $ fmap (\pm -> apply pm) use
+  let transform'' :: Gen a -> Gen a
+      transform'' = compose $ fmap (\pm -> apply pm) use
       further = concat $ fmap more use
   if Seq.null further then
-    return (GenT transform, keep)
+    return (GenT transform'', keep)
    else do
     (GenT transform', keep') <- getMatches further
-    return (GenT (transform . transform'), keep >< keep')
+    return (GenT (transform'' . transform'), keep >< keep')
 
 ------------------------------------------------------------------------
 -- Sequence helpers
@@ -399,14 +399,14 @@ flat = transform $
 -- | This 'MakeResult' yields finite partial lists.
 
 finiteListOf :: MakeResult a -> MakeResult [a]
-finiteListOf makeResult = sized' list
+finiteListOf makeResult' = sized' list
     where
     list size = transform $
       if size == 0 then
         baseCase
        else
         frequency' [ (1, baseCase)
-                   , (9, liftM2 (:) makeResult (list (size - 1)))
+                   , (9, liftM2 (:) makeResult' (list (size - 1)))
                    ]
 
     baseCase =
@@ -415,16 +415,16 @@ finiteListOf makeResult = sized' list
 -- | This 'MakeResult' yields infinite partial lists.
 
 infiniteListOf :: MakeResult a -> MakeResult [a]
-infiniteListOf makeResult = transform $
-  liftM2 (:) makeResult (infiniteListOf makeResult)
+infiniteListOf makeResult' = transform $
+  liftM2 (:) makeResult' (infiniteListOf makeResult')
 
 -- | This 'MakeResult' yields finite or infinite partial lists.
 
 listOf :: MakeResult a -> MakeResult [a]
                     -- Not really necessary to have a transform here...
-listOf makeResult = transform $
-   oneof' [ finiteListOf makeResult
-          , infiniteListOf makeResult
+listOf makeResult' = transform $
+   oneof' [ finiteListOf makeResult'
+          , infiniteListOf makeResult'
           ]
 
 ------------------------------------------------------------------------
@@ -442,8 +442,8 @@ makeResult :: forall a. Data a => MakeResult a
 makeResult = transform (frequency' $ (1, return bottom) : others)
   where
   others = case dataTypeRep (dataTypeOf (undefined :: a)) of
-             AlgRep constrs ->
-               map (handle (L.genericLength constrs)) constrs
+             AlgRep constrs' ->
+               map (handle (L.genericLength constrs')) constrs'
              IntRep         -> [(9, cast' (arbitrary' :: MakeResult Integer))]
              FloatRep       -> [(9, cast' (arbitrary' :: MakeResult Double))]
              CharRep        -> nonBottomError "makeResult: CharRep."

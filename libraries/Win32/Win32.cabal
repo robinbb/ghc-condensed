@@ -50,7 +50,7 @@ Library
 
     -- Black list hsc2hs 0.68.6 which is horribly broken.
     build-tool-depends: hsc2hs:hsc2hs > 0 && < 0.68.6 || > 0.68.6
-    ghc-options:        -Wall -Wno-name-shadowing
+    ghc-options:        -Wall
     cc-options:         -fno-strict-aliasing
     exposed-modules:
         Graphics.Win32.GDI

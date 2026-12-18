@@ -58,7 +58,7 @@ calc (Object (Sphere a b c r)) rgb xyz
       where
        (ans,_,_,_) = calc newc rgb xyz
        newc = Func f
-       f rgb zyx = (sphere zyx,no,rgb,False)
+       f rgb' zyx = (sphere zyx,no,rgb',False)
        sphere :: (R3 BI) -> BI
        sphere (x,y,z) = sqr (x-a') + sqr (y-b') + sqr (z-c') - sqr r'
        a' = realToFrac a ; b' = realToFrac b ; c' = realToFrac c

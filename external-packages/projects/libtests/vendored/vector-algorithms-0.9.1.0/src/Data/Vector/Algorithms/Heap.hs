@@ -128,14 +128,14 @@ selectByBounds cmp a k l u
   | l + k <= u = heapify cmp a l (l + k) >> go l (l + k) (u - 1)
   | otherwise  = return ()
  where
- go l m u
-   | u < m      = return ()
-   | otherwise  = do el <- unsafeRead a l
-                     eu <- unsafeRead a u
+ go l' m u'
+   | u' < m      = return ()
+   | otherwise  = do el <- unsafeRead a l'
+                     eu <- unsafeRead a u'
                      case cmp eu el of
-                       LT -> popTo cmp a l m u
+                       LT -> popTo cmp a l' m u'
                        _  -> return ()
-                     go l m (u - 1)
+                     go l' m (u' - 1)
 {-# INLINE selectByBounds #-}
 
 -- | Moves the lowest k elements to the front of the array, sorted.
@@ -278,9 +278,9 @@ heapInsert cmp v l u e = sift (u - l)
  where
  sift k
    | k <= 0    = unsafeWrite v l e
-   | otherwise = let pi = shiftR (k-1) 2
-                  in unsafeRead v (l + pi) >>= \p -> case cmp p e of
-                       LT -> unsafeWrite v (l + k) p >> sift pi
+   | otherwise = let pi' = shiftR (k-1) 2
+                  in unsafeRead v (l + pi') >>= \p -> case cmp p e of
+                       LT -> unsafeWrite v (l + k) p >> sift pi'
                        _  -> unsafeWrite v (l + k) e
 {-# INLINE heapInsert #-}
 
@@ -291,12 +291,12 @@ siftByOffset :: (PrimMonad m, MVector v e)
              => Comparison e -> v (PrimState m) e -> e -> Int -> Int -> Int -> m ()
 siftByOffset cmp a val off start len = sift val start len
  where
- sift val root len
-   | child < len = do (child', ac) <- maximumChild cmp a off child len
-                      case cmp val ac of
-                        LT -> unsafeWrite a (root + off) ac >> sift val child' len
-                        _  -> unsafeWrite a (root + off) val
-   | otherwise = unsafeWrite a (root + off) val
+ sift val' root len'
+   | child < len' = do (child', ac) <- maximumChild cmp a off child len'
+                       case cmp val' ac of
+                         LT -> unsafeWrite a (root + off) ac >> sift val' child' len'
+                         _  -> unsafeWrite a (root + off) val'
+   | otherwise = unsafeWrite a (root + off) val'
   where child = root `shiftL` 2 + 1
 {-# INLINE siftByOffset #-}
 

@@ -556,7 +556,7 @@ boxSumTyCon :: TyCon
 boxSumTyCon = tc
   where
     bndrs = mkTemplateAnonTyConBinders [mkListTy runtimeRepTy]  -- rs :: [RuntimeRep]
-    rs = case binderVars bndrs of { [rs] -> rs; _ -> panic "boxSumTyCon: unexpected value" }
+    rs = case binderVars bndrs of { [rs'] -> rs'; _ -> panic "boxSumTyCon: unexpected value" }
     rs_ty = mkTyVarTy rs
 
     tc = mkAlgTyCon boxSumTyConName

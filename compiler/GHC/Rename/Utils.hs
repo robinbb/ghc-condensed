@@ -166,14 +166,15 @@ checkShadowedOccs :: (GlobalRdrEnv, LocalRdrEnv)
                   -> (a -> (SrcSpan, OccName))
                   -> [a] -> RnM ()
 checkShadowedOccs (global_env,local_env) get_loc_occ ns
-  = whenWOptM Opt_WarnNameShadowing $
-    do  { traceRn "checkShadowedOccs:shadow" (ppr (map get_loc_occ ns))
-        ; mapM_ check_shadow ns }
+  = do  { traceRn "checkShadowedOccs:shadow" (ppr (map get_loc_occ ns))
+          -- the code of a derived instance binds names of its own choosing
+        ; derived <- lclEnvInDerivedCode <$> getLclEnv
+        ; unless derived $ mapM_ check_shadow ns }
   where
     check_shadow n
         | startsWithUnderscore occ = return ()  -- Do not report shadowing for "_x"
                                                 -- See #3262
-        | Just n <- mb_local = complain (ShadowedNameProvenanceLocal (nameSrcLoc n))
+        | Just n' <- mb_local = complain (ShadowedNameProvenanceLocal (nameSrcLoc n'))
         | otherwise = do { gres' <- filterM is_shadowed_gre gres
                          ; when (not . null $ gres') $ complain (ShadowedNameProvenanceGlobal gres') }
         where
@@ -557,10 +558,10 @@ warnIfExportDeprecated gre@(GRE { gre_imp = iss })
     doc = text "The name" <+> quotes (ppr occ) <+> text "is mentioned explicitly"
     process_import_spec :: ImportSpec -> RnM (Maybe (ModuleName, WarningTxt GhcRn))
     process_import_spec is = do
-      let mod = is_mod $ is_decl is
-      iface <- loadInterfaceForModule doc mod
+      let mod' = is_mod $ is_decl is
+      iface <- loadInterfaceForModule doc mod'
       let mb_warn_txt = mi_export_warn_fn iface name
-      return $ (moduleName mod, ) <$> mb_warn_txt
+      return $ (moduleName mod', ) <$> mb_warn_txt
 
 -------------------------
 --      Helpers
@@ -578,8 +579,8 @@ warnUnused1 prov child child_occ
     warn_unused_name prov (nameSrcSpan child) child_occ
 
 warn_unused_name :: UnusedNameProv -> SrcSpan -> OccName -> RnM ()
-warn_unused_name prov span child_occ =
-  addDiagnosticAt span (TcRnUnusedName child_occ prov)
+warn_unused_name prov span' child_occ =
+  addDiagnosticAt span' (TcRnUnusedName child_occ prov)
 
 -- Only local GREs reach here (reportUnusedNames filters on isLocalGRE).
 warnUnusedGRE :: GlobalRdrElt -> RnM ()
@@ -692,7 +693,7 @@ wrapGenSpan x = L (noAnnSrcSpan generatedSrcSpan) x
 
 wrapGenSpan' :: (HasAnnotation an) => SrcSpan -> a -> GenLocated an a
 wrapGenSpan' s x = case s of
-  RealSrcSpan s _ -> L (noAnnSrcSpan $ GeneratedSrcSpan (OrigSpan s)) x
+  RealSrcSpan s' _ -> L (noAnnSrcSpan $ GeneratedSrcSpan (OrigSpan s')) x
   GeneratedSrcSpan{} -> wrapGenSpan x
   UnhelpfulSpan{} -> wrapGenSpan x
 

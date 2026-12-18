@@ -266,21 +266,21 @@ addNodeBetweenNat from between to
     -- A -> A' keeps the old edge info while
     -- A' -> B gets the info for an unconditional
     -- jump.
-    updateCfg weight from between old m
-        | Just info <- getEdgeInfo from old m
-        = addEdge from between info .
-          addWeightEdge between old weight .
-          delEdge from old $ m
+    updateCfg weight from' between' old m
+        | Just info <- getEdgeInfo from' old m
+        = addEdge from' between' info .
+          addWeightEdge between' old weight .
+          delEdge from' old $ m
         | otherwise
-        = pprPanic "Failed to update cfg: Untracked edge" (ppr (from,to))
+        = pprPanic "Failed to update cfg: Untracked edge" (ppr (from',to))
 
 
 -- | Place `succ` after `block` and change any edges
 --   block -> X to `succ` -> X
 addImmediateSuccessorNat :: BlockId -> BlockId -> NatM ()
-addImmediateSuccessorNat block succ = do
+addImmediateSuccessorNat block succ' = do
    weights <- getCfgWeights
-   updateCfgNat (addImmediateSuccessor weights block succ)
+   updateCfgNat (addImmediateSuccessor weights block succ')
 
 getBlockIdNat :: NatM BlockId
 getBlockIdNat
@@ -334,7 +334,7 @@ localReg64 (LocalReg vu ty)
 
 getPicBaseMaybeNat :: NatM (Maybe Reg)
 getPicBaseMaybeNat
-        = NatM (\state -> (natm_pic state, state))
+        = NatM (\state' -> (natm_pic state', state'))
 
 
 getPicBaseNat :: Format -> NatM Reg
@@ -345,7 +345,7 @@ getPicBaseNat rep
                 Nothing
                  -> do
                         reg <- getNewRegNat rep
-                        NatM (\state -> (reg, state { natm_pic = Just reg }))
+                        NatM (\state' -> (reg, state' { natm_pic = Just reg }))
 
 -- | Get native code generator configuration
 getConfig :: NatM NCGConfig

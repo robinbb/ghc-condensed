@@ -27,10 +27,10 @@ list :: Rep a -> Rep [a]
 list x = Rdata (Rsum (Rcon "[]" Runit) (Rcon ":" (Rpair x (list x)))) h g
   where 
     h [] = Left ()
-    h (x:xs) = Right (x,xs)
+    h (x':xs) = Right (x',xs)
 
     g (Left ()) = []
-    g (Right (x,xs)) = x:xs
+    g (Right (x'',xs)) = x'':xs
 
 
 addUp :: Rep a -> a -> Int

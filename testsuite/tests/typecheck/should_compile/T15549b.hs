@@ -22,5 +22,5 @@ und = und
 
 f :: forall (a :: Type) (x :: Identity a).  Sing x
 f = g
-    where g :: forall (a :: Type) (f :: Type -> Type) (x :: f a). Sing x
-          g = seq (und :: Sing (From1 x)) und
+    where g :: forall (a' :: Type) (f :: Type -> Type) (x' :: f a'). Sing x'
+          g = seq (und :: Sing (From1 x')) und

@@ -28,8 +28,8 @@ pos8head coords =  header ++ pamcat (map newf [1 .. 8]) coords
                    topos _ = error "topos: unexpected argument"
                    pamcat (f:fs) a = f a ++ pamcat fs a
                    pamcat [] _ = []
-                   fpat h f coords = h ++
-                                     (concat . map topos . f) coords ++
+                   fpat h f coords' = h ++
+                                     (concat . map topos . f) coords' ++
                                      "stroke} def\n"
                    newf n = fpat ("/print" ++ show n ++ "\n{") (orient psmax n)
 

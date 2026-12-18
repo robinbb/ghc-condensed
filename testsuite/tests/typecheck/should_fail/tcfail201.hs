@@ -13,7 +13,7 @@ data HsDoc id
   = DocEmpty
   | DocParagraph (HsDoc id)
 
-gfoldl' :: (forall a b . c (a -> b) -> a -> c b) -> (forall g . g -> c g) -> a -> c a
+gfoldl' :: (forall d b . c (d -> b) -> d -> c b) -> (forall g . g -> c g) -> a -> c a
 gfoldl' _ z hsDoc = case hsDoc of
                           DocEmpty                  -> z DocEmpty
 --                        (DocParagraph hsDoc)      -> z DocParagraph `k` hsDoc

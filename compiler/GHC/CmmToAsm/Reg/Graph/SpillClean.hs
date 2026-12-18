@@ -126,16 +126,16 @@ cleanBlockForward
         -> LiveBasicBlock instr
         -> CleanM (LiveBasicBlock instr)
 
-cleanBlockForward config (BasicBlock blockId instrs)
+cleanBlockForward config (BasicBlock blockId' instrs)
  = do
         -- See if we have a valid association for the entry to this block.
         jumpValid       <- gets sJumpValid
-        let assoc       = case lookupUFM jumpValid blockId of
-                                Just assoc      -> assoc
+        let assoc       = case lookupUFM jumpValid blockId' of
+                                Just assoc'      -> assoc'
                                 Nothing         -> emptyAssoc
 
-        instrs_reload   <- cleanForward config blockId assoc [] instrs
-        return  $ BasicBlock blockId instrs_reload
+        instrs_reload   <- cleanForward config blockId' assoc [] instrs
+        return  $ BasicBlock blockId' instrs_reload
 
 
 
@@ -160,23 +160,23 @@ cleanForward _ _ _ acc []
 
 -- Rewrite live range joins via spill slots to just a spill and a reg-reg move
 -- hopefully the spill will be also be cleaned in the next pass
-cleanForward config blockId assoc acc (li1 : li2 : instrs)
+cleanForward config blockId' assoc acc (li1 : li2 : instrs)
         | LiveInstr (SPILL  reg1  slot1) _ <- li1
         , LiveInstr (RELOAD slot2 reg2)  _ <- li2
         , slot1 == slot2
         = do
                 modify $ \s -> s { sCleanedReloadsAcc = sCleanedReloadsAcc s + 1 }
-                cleanForward config blockId assoc acc
+                cleanForward config blockId' assoc acc
                  $ li1 : LiveInstr (mkRegRegMoveInstr config (regWithFormat_format reg2) (regWithFormat_reg reg1) (regWithFormat_reg reg2)) Nothing
                        : instrs
 
-cleanForward config blockId assoc acc (li@(LiveInstr i1 _) : instrs)
+cleanForward config blockId' assoc acc (li@(LiveInstr i1 _) : instrs)
         | Just (r1, r2) <- takeRegRegMoveInstr (ncgPlatform config) i1
         = if r1 == r2
                 -- Erase any left over nop reg reg moves while we're here
                 -- this will also catch any nop moves that the previous case
                 -- happens to add.
-                then cleanForward config blockId assoc acc instrs
+                then cleanForward config blockId' assoc acc instrs
 
                 -- If r1 has the same value as some slots and we copy r1 to r2,
                 --      then r2 is now associated with those slots instead
@@ -184,26 +184,26 @@ cleanForward config blockId assoc acc (li@(LiveInstr i1 _) : instrs)
                                         $ delAssoc (SReg r2)
                                         $ assoc
 
-                        cleanForward config blockId assoc' (li : acc) instrs
+                        cleanForward config blockId' assoc' (li : acc) instrs
 
 
-cleanForward config blockId assoc acc (li : instrs)
+cleanForward config blockId' assoc acc (li : instrs)
 
         -- Update association due to the spill.
         | LiveInstr (SPILL reg slot) _  <- li
         = let   assoc'  = addAssoc (SReg $ regWithFormat_reg reg)  (SSlot slot)
                         $ delAssoc (SSlot slot)
                         $ assoc
-          in    cleanForward config blockId assoc' (li : acc) instrs
+          in    cleanForward config blockId' assoc' (li : acc) instrs
 
         -- Clean a reload instr.
         | LiveInstr (RELOAD{}) _        <- li
-        = do    (assoc', mli)   <- cleanReload config blockId assoc li
+        = do    (assoc', mli)   <- cleanReload config blockId' assoc li
                 case mli of
-                 Nothing        -> cleanForward config blockId assoc' acc
+                 Nothing        -> cleanForward config blockId' assoc' acc
                                                 instrs
 
-                 Just li'       -> cleanForward config blockId assoc' (li' : acc)
+                 Just li'       -> cleanForward config blockId' assoc' (li' : acc)
                                                 instrs
 
         -- Remember the association over a jump.
@@ -211,13 +211,13 @@ cleanForward config blockId assoc acc (li : instrs)
         , targets               <- jumpDestsOfInstr instr
         , not $ null targets
         = do    mapM_ (accJumpValid assoc) targets
-                cleanForward config blockId assoc (li : acc) instrs
+                cleanForward config blockId' assoc (li : acc) instrs
 
         -- Writing to a reg changes its value.
         | LiveInstr instr _     <- li
         , RU _ written          <- regUsageOfInstr (ncgPlatform config) instr
         = let assoc'    = foldr delAssoc assoc (map SReg $ nub $ map regWithFormat_reg written)
-          in  cleanForward config blockId assoc' (li : acc) instrs
+          in  cleanForward config blockId' assoc' (li : acc) instrs
 
 
 
@@ -230,7 +230,7 @@ cleanReload
         -> LiveInstr instr
         -> CleanM (Assoc Store, Maybe (LiveInstr instr))
 
-cleanReload config blockId assoc li@(LiveInstr (RELOAD slot (RegWithFormat reg fmt)) _)
+cleanReload config blockId' assoc li@(LiveInstr (RELOAD slot (RegWithFormat reg fmt)) _)
 
         -- If the reg we're reloading already has the same value as the slot
         --      then we can erase the instruction outright.
@@ -261,7 +261,7 @@ cleanReload config blockId assoc li@(LiveInstr (RELOAD slot (RegWithFormat reg f
                         $ assoc
 
                 -- Remember that this block reloads from this slot.
-                accBlockReloadsSlot blockId slot
+                accBlockReloadsSlot blockId' slot
 
                 return  (assoc', Just li)
 
@@ -322,9 +322,9 @@ cleanBlockBackward
         -> LiveBasicBlock instr
         -> CleanM (LiveBasicBlock instr)
 
-cleanBlockBackward liveSlotsOnEntry (BasicBlock blockId instrs)
+cleanBlockBackward liveSlotsOnEntry (BasicBlock blockId' instrs)
  = do   instrs_spill    <- cleanBackward liveSlotsOnEntry  emptyUniqSet  [] instrs
-        return  $ BasicBlock blockId instrs_spill
+        return  $ BasicBlock blockId' instrs_spill
 
 
 
@@ -480,12 +480,12 @@ accJumpValid assocs target
 
 
 accBlockReloadsSlot :: BlockId -> Slot -> CleanM ()
-accBlockReloadsSlot blockId slot
+accBlockReloadsSlot blockId' slot
  = modify $ \s -> s {
         sReloadedBy = addToUFM_C (++)
                                 (sReloadedBy s)
                                 (SSlot slot)
-                                [blockId] }
+                                [blockId'] }
 
 
 -------------------------------------------------------------------------------
@@ -550,7 +550,7 @@ delAssoc :: Store -> Assoc Store -> Assoc Store
 delAssoc a m
         | Just aSet     <- lookupUFM  m a
         , m1            <- delFromUFM m a
-        = nonDetStrictFoldUniqSet (\x m -> delAssoc1 x a m) m1 aSet
+        = nonDetStrictFoldUniqSet (\x m' -> delAssoc1 x a m') m1 aSet
           -- It's OK to use a non-deterministic fold here because deletion is
           -- commutative
 
@@ -578,7 +578,7 @@ closeAssoc :: Store -> Assoc Store -> UniqSet Store
 closeAssoc a assoc
  =      closeAssoc' assoc emptyUniqSet (unitUniqSet a)
  where
-        closeAssoc' assoc visited toVisit
+        closeAssoc' assoc' visited toVisit
          = case nonDetEltsUniqSet toVisit of
              -- See Note [Unique Determinism and code generation]
 
@@ -588,17 +588,17 @@ closeAssoc a assoc
                 (x:_)
                  -- we've already seen this node
                  |  elementOfUniqSet x visited
-                 -> closeAssoc' assoc visited (delOneFromUniqSet toVisit x)
+                 -> closeAssoc' assoc' visited (delOneFromUniqSet toVisit x)
 
                  -- haven't seen this node before,
                  --     remember to visit all its neighbors
                  |  otherwise
                  -> let neighbors
-                         = case lookupUFM assoc x of
+                         = case lookupUFM assoc' x of
                                 Nothing         -> emptyUniqSet
                                 Just set        -> set
 
-                   in closeAssoc' assoc
+                   in closeAssoc' assoc'
                         (addOneToUniqSet visited x)
                         (unionUniqSets   toVisit neighbors)
 

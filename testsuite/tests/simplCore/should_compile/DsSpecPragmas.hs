@@ -81,7 +81,7 @@ f4 = return
 -- in this case 'Monad (ST s)'.
 {-# SPECIALISE f4 :: forall s b. Eq b => b -> ST s b #-}
 
-f4_qc :: (Eq a, forall m. Monad m => Monad (t m)) => t m a -> ()
+f4_qc :: (Eq a, forall m'. Monad m' => Monad (t m')) => t m a -> ()
 f4_qc _ = ()
 
 -- Like 'f4' but with a quantified constraint.

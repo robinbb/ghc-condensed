@@ -42,15 +42,15 @@ data Wildcard a = Wildcard a [a] a -- ^ prefix [mid-parts] suffix
 wildcardMatch :: (a -> b -> Maybe c) -> Wildcard [a] -> [b] -> Maybe [Either [c] [b]]
 wildcardMatch eq (Literal mid) x = (:[]) . Left <$> eqListBy eq mid x
 wildcardMatch eq (Wildcard pre mid post) x = do
-    (pre, x) <- stripPrefixBy eq pre x
-    (x, post) <- stripSuffixBy eq post x
-    mid <- stripInfixes mid x
-    pure $ [Left pre] ++ mid ++ [Left post]
+    (pre', x') <- stripPrefixBy eq pre x
+    (x'', post') <- stripSuffixBy eq post x'
+    mid' <- stripInfixes mid x''
+    pure $ [Left pre'] ++ mid' ++ [Left post']
     where
-        stripInfixes [] x = Just [Right x]
+        stripInfixes [] x1 = Just [Right x1]
         stripInfixes (m:ms) y = do
-            (a,b,x) <- stripInfixBy eq m y
-            (\c -> Right a:Left b:c) <$> stripInfixes ms x
+            (a,b,x2) <- stripInfixBy eq m y
+            (\c -> Right a:Left b:c) <$> stripInfixes ms x2
 
 
 wildcardSubst :: Applicative m => m b -> (a -> m b) -> Wildcard a -> m [b]

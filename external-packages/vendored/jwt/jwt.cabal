@@ -66,7 +66,6 @@ library
   ghc-options:        -Wall
                       --Werror
                       -Wno-orphans
-                      -Wno-name-shadowing
 
 test-suite testsuite
   default-language:    Haskell2010

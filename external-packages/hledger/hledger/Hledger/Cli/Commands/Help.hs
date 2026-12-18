@@ -62,7 +62,7 @@ help' opts _ = do
   let
     args = take 1 $ listofstringopt "args" $ rawopts_ opts
     mtopic = headMay args
-    (info, man, pager, cat) = (\case { [info, man, pager, cat] -> (info, man, pager, cat); _ -> error "help': unexpected value" }) $
+    (info, man, pager, cat) = (\case { [info', man', pager', cat'] -> (info', man', pager', cat'); _ -> error "help': unexpected value" }) $
       [runInfoForTopic, runManForTopic, runPagerForTopic, printHelpForTopic]
     viewer
       | boolopt "help-i" $ rawopts_ opts = info

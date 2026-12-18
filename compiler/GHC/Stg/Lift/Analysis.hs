@@ -357,7 +357,7 @@ goodToLift cfg top_lvl rec_flag expander pairs scope = decide
       --
       -- We can abuse the results of arity analysis for this:
       -- idArity f > 0 ==> known
-      known_fun id = idArity id > 0
+      known_fun id' = idArity id' > 0
       abstracts_known_local_fun
         = not (c_liftLamsKnown cfg) && any known_fun (dVarSetElems abs_ids)
 
@@ -402,11 +402,11 @@ rhsLambdaBndrs (StgRhsClosure _ _ _ bndrs _ _) = map binderInfoBndr bndrs
 -- | The size in words of a function closure closing over the given 'Id's,
 -- including the header.
 closureSize :: Profile -> [Id] -> WordOff
-closureSize profile ids = words + pc_STD_HDR_SIZE (platformConstants (profilePlatform profile))
+closureSize profile ids = words' + pc_STD_HDR_SIZE (platformConstants (profilePlatform profile))
   -- We go through sTD_HDR_SIZE rather than fixedHdrSizeW so that we don't
   -- optimise differently when profiling is enabled.
   where
-    (words, _, _)
+    (words', _, _)
       -- Functions have a StdHeader (as opposed to ThunkHeader).
       = StgToCmm.Layout.mkVirtHeapOffsets profile StgToCmm.Layout.StdHeader
       . StgToCmm.Closure.addIdReps
@@ -461,7 +461,7 @@ closureGrowth expander sizer group abs_ids = go
         -- we lift @f@
         newbies = abs_ids `minusDVarSet` clo_fvs'
         -- Lifting @f@ removes @f@ from the closure but adds all @newbies@
-        cost = nonDetStrictFoldDVarSet (\id size -> sizer id + size) 0 newbies - n_occs
+        cost = nonDetStrictFoldDVarSet (\id' size -> sizer id' + size) 0 newbies - n_occs
         -- Using a non-deterministic fold is OK here because addition is commutative.
     go (RhsSk n body)
       -- The conservative assumption would be that

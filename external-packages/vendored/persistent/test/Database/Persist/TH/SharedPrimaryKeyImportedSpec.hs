@@ -61,7 +61,7 @@ spec = describe "Shared Primary Keys Imported" $ do
         it "should have a foreign reference" $ do
             pendingWith "issue #1289"
             let
-                fd = (\case { Just fd -> fd; _ -> error "spec: unexpected value" }) $
+                fd = (\case { Just fd' -> fd'; _ -> error "spec: unexpected value" }) $
                     getEntityIdField (entityDef (Proxy @ProfileX))
             fieldReference fd
                 `shouldBe` ForeignRef (EntityNameHS "User")

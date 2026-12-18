@@ -29,11 +29,11 @@ foo n = n `seq` go (Just n) (Just (6::Int))
       = x `seq`
         case u of
           Nothing -> go (Just 10) (Just m)
-          Just n
-                 | n <= 0    -> 0
-                 | n < 100   -> go (Just (n-2)) (Just x)
-                 | n < 500   -> go (Just (n-3)) (Just m)
-                 | otherwise -> go (Just (n-1)) (Just (m+m))
+          Just n'
+                 | n' <= 0    -> 0
+                 | n' < 100   -> go (Just (n'-2)) (Just x)
+                 | n' < 500   -> go (Just (n'-3)) (Just m)
+                 | otherwise -> go (Just (n'-1)) (Just (m+m))
       where
         m = x+x+x+x+x+x+x
     go _ _ = error "go: unexpected arguments"

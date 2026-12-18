@@ -7,14 +7,14 @@ mkResult :: String -> Result
 mkResult = Result ExitSuccess "run"
 
 main = cabalTest . recordMode RecordMarked $ do
-  let log = recordHeader . pure
+  let say = recordHeader . pure
 
   msg <- readFileVerbatim "msg.expect.txt"
   let out = mkResult msg
   let msgSingle = lineBreaksToSpaces msg
 
-  log "Multiline string marking:"
-  mapM_ log (lines . delimitLines $ encodeLf msg)
+  say "Multiline string marking:"
+  mapM_ say (lines . delimitLines $ encodeLf msg)
   assertOn isInfixOf multilineNeedleHaystack msg out
   assertOutputContains msg out
 
@@ -32,8 +32,8 @@ main = cabalTest . recordMode RecordMarked $ do
   assertOutputMatches "[[:space:]]+errors[[:space:]]+" out
   assertOutputDoesNotMatch "[[:space:]]+error[[:space:]]+" out
 
-  log "Pseudo multiline string marking:"
-  mapM_ log (lines . delimitLines $ encodeLf msgSingle)
+  say "Pseudo multiline string marking:"
+  mapM_ say (lines . delimitLines $ encodeLf msgSingle)
   assertOn isInfixOf multilineNeedleHaystack{expectNeedleInHaystack = False} msgSingle out
   assertOutputDoesNotContain msgSingle out
 

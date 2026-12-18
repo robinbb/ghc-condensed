@@ -71,12 +71,12 @@ sortByBounds cmp a l u
 -- that [l,m) is already sorted.
 sortByBounds' :: (PrimMonad m, MVector v e)
               => Comparison e -> v (PrimState m) e -> Int -> Int -> Int -> m ()
-sortByBounds' cmp a l m u = sort m
+sortByBounds' cmp a l m u = sort' m
  where
- sort i
+ sort' i
    | i < u     = do v <- unsafeRead a i
                     insert cmp a l v i
-                    sort (i+1)
+                    sort' (i+1)
    | otherwise = return ()
 {-# INLINE sortByBounds' #-}
 

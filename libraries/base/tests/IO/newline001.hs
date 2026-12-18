@@ -52,40 +52,40 @@ testinput b = do
   check "in1" b str content
   hClose h
 
-  h <- openFile filename ReadMode
-  hSetBuffering h b
-  hSetNewlineMode h noNewlineTranslation
-  str <- read_chars h
-  check "in2" b str content
-  hClose h
+  h' <- openFile filename ReadMode
+  hSetBuffering h' b
+  hSetNewlineMode h' noNewlineTranslation
+  str' <- read_chars h'
+  check "in2" b str' content
+  hClose h'
 
-  h <- openFile filename ReadMode
-  hSetBuffering h b
-  hSetNewlineMode h noNewlineTranslation
-  str <- read_lines h
-  check "in3" b str content
-  hClose h
+  h'' <- openFile filename ReadMode
+  hSetBuffering h'' b
+  hSetNewlineMode h'' noNewlineTranslation
+  str'' <- read_lines h''
+  check "in3" b str'' content
+  hClose h''
 
-  h <- openFile filename ReadMode
-  hSetBuffering h b
-  hSetNewlineMode h NewlineMode{ inputNL=CRLF, outputNL=LF }
-  str <- hGetContents h
-  check "in4" b str (fromCRLF content)
-  hClose h
+  h1 <- openFile filename ReadMode
+  hSetBuffering h1 b
+  hSetNewlineMode h1 NewlineMode{ inputNL=CRLF, outputNL=LF }
+  str1 <- hGetContents h1
+  check "in4" b str1 (fromCRLF content)
+  hClose h1
 
-  h <- openFile filename ReadMode
-  hSetBuffering h b
-  hSetNewlineMode h NewlineMode{ inputNL=CRLF, outputNL=LF }
-  str <- read_chars  h
-  check "in5" b str (fromCRLF content)
-  hClose h
+  h2 <- openFile filename ReadMode
+  hSetBuffering h2 b
+  hSetNewlineMode h2 NewlineMode{ inputNL=CRLF, outputNL=LF }
+  str2 <- read_chars  h2
+  check "in5" b str2 (fromCRLF content)
+  hClose h2
 
-  h <- openFile filename ReadMode
-  hSetBuffering h b
-  hSetNewlineMode h NewlineMode{ inputNL=CRLF, outputNL=LF }
-  str <- read_lines  h
-  check "in6" b str (fromCRLF content)
-  hClose h
+  h3 <- openFile filename ReadMode
+  hSetBuffering h3 b
+  hSetNewlineMode h3 NewlineMode{ inputNL=CRLF, outputNL=LF }
+  str3 <- read_lines  h3
+  check "in6" b str3 (fromCRLF content)
+  hClose h3
 
 testoutput b = do
   h <- openFile filename WriteMode
@@ -93,40 +93,40 @@ testoutput b = do
   hSetNewlineMode h NewlineMode{ inputNL=LF, outputNL=CRLF }
   hPutStr h content
   hClose h
-  h <- openBinaryFile filename ReadMode
-  str <- hGetContents h
+  h1 <- openBinaryFile filename ReadMode
+  str <- hGetContents h1
   check "out1" b (toCRLF content) str
-  hClose h
+  hClose h1
 
-  h <- openFile filename WriteMode
-  hSetBuffering h b
-  hSetNewlineMode h NewlineMode{ inputNL=LF, outputNL=CRLF }
-  mapM_ (hPutChar h) content
-  hClose h
-  h <- openBinaryFile filename ReadMode
-  str <- hGetContents h
-  check "out2" b (toCRLF content) str
-  hClose h
+  h' <- openFile filename WriteMode
+  hSetBuffering h' b
+  hSetNewlineMode h' NewlineMode{ inputNL=LF, outputNL=CRLF }
+  mapM_ (hPutChar h') content
+  hClose h'
+  h'' <- openBinaryFile filename ReadMode
+  str' <- hGetContents h''
+  check "out2" b (toCRLF content) str'
+  hClose h''
 
 check s b str1 str2 =
   when (str1 /= str2) $ error ("failed: " ++ s ++ ", " ++ show b ++ '\n':show str1 ++ '\n':show str2)
 
 read_chars :: Handle -> IO String
 read_chars h = loop h ""
-  where loop h acc = do
-          b <- hIsEOF h
+  where loop h' acc = do
+          b <- hIsEOF h'
           if b
           then return (reverse acc)
           else do
-              c <- hGetChar h
-              loop h (c:acc)
+              c <- hGetChar h'
+              loop h' (c:acc)
 
 read_lines :: Handle -> IO String
 read_lines h = loop h []
-  where loop h acc = do
-          b <- hIsEOF h
+  where loop h' acc = do
+          b <- hIsEOF h'
           if b
           then return (intercalate "\n" (reverse acc))
           else do
-              l <- hGetLine h
-              loop h (l : acc)
+              l <- hGetLine h'
+              loop h' (l : acc)

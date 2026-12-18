@@ -62,13 +62,13 @@ increment !p !ct = do
         pokeElemOff p 1 =<< peekElemOff p 0
         pokeElemOff p 0 first
 
-        let go !i !first = do
+        let go !i !first' = do
                 ci <- peekElemOff ct i
                 if fromIntegral ci < i then pokeElemOff ct i (ci+1) else do
                         pokeElemOff ct i 0
                         let !i' = i + 1
                         moveArray p (incPtr p) i'
-                        pokeElemOff p i' first
+                        pokeElemOff p i' first'
                         go i' =<< peekElemOff p 0
         go 1 first
 
@@ -92,9 +92,9 @@ unrank :: Int -> Int -> (Ptr Word8 -> Ptr Word8 -> IO a) -> IO a
 unrank !idx !n f = allocaArray n $ \ p -> allocaArray n $ \ count ->
   allocaArray n $ \ pp -> do
         mapM_ (\ i -> pokeElemOff p i (fromIntegral i)) [0..n-1]
-        let go i !idx = when (i >= 0) $ do
+        let go i !idx' = when (i >= 0) $ do
                 let fi = facts !! i
-                let (q, r) = idx `quotRem` fi
+                let (q, r) = idx' `quotRem` fi
                 pokeElemOff count i (fromIntegral q)
                 copyArray pp p (i+1)
                 let go' j = when (j <= i) $ do

@@ -103,7 +103,7 @@ bwd_sbs chl_fac y =
                         (s_listArray block_bounds [y!^i|i<-range block_bounds])
                         ( concat
                                 [
-                                        zipWith (\l v->l=:v) (range (j,u))
+                                        zipWith (\l' v->l'=:v) (range (j,u))
                                         (map ((*) (x_res!^k)) vs)
                                         | (k,(j,vs)) <- lower_part u off_diag
                                 ]
@@ -113,13 +113,13 @@ bwd_sbs chl_fac y =
                         if i<l
                         then x_res1
                         else
-                                gen_block_x (i-1) new_b1 (x_res1//^[i=:new_x])
+                                gen_block_x (i-1) new_b1 (x_res1//^[i=:new_x'])
                         where
-                        new_x = (b!^i) / (diag!^i)
+                        new_x' = (b!^i) / (diag!^i)
                         (j,vs) = off_diag!^i
                         new_b1 =
                                 s_accum (-) b
-                                (zipWith (\l v->l=:v) (range (j,i-1)) (map ((*) new_x) vs))
+                                (zipWith (\l'' v->l''=:v) (range (j,i-1)) (map ((*) new_x') vs))
 
 -----------------------------------------------------------
 -- The driving function for the Choleski method.         --

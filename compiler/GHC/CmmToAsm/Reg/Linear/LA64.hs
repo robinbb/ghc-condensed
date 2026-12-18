@@ -33,7 +33,7 @@ instance Outputable FreeRegs where
       pad_int i | i < 10 = char ' ' <> int i
       pad_int i = int i
       -- remember bit = 1 means it's available.
-      show_bit bits bit | testBit bits bit = text "  "
+      show_bit bits bit' | testBit bits bit' = text "  "
       show_bit _ _ = text " x"
 
 -- | Set bits of all allocatable registers to 1

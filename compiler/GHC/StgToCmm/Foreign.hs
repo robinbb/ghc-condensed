@@ -723,13 +723,13 @@ getFCallArgs args typ
   = do  { mb_cmms <- mapM get (zipEqual args (collectStgFArgTypes typ))
         ; return (catMaybes mb_cmms) }
   where
-    get (arg,typ)
+    get (arg,typ')
       | null arg_reps
       = return Nothing
       | otherwise
       = do { cmm <- getArgAmode (NonVoid arg)
            ; profile <- getProfile
-           ; return (Just (add_shim profile typ cmm, hint)) }
+           ; return (Just (add_shim profile typ' cmm, hint)) }
       where
         arg_ty   = stgArgType arg
         arg_reps = typePrimRep arg_ty

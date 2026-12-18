@@ -772,10 +772,10 @@ regUsageOfInstr platform instr
     use_EA (ImmAddr _ _) tl = tl
     use_EA (AddrBaseIndex base index _) tl =
         use_base base $! use_index index tl
-        where use_base (EABaseReg r)  tl = mk addrFmt r : tl
-              use_base _              tl = tl
-              use_index EAIndexNone   tl = tl
-              use_index (EAIndex i _) tl = mk addrFmt i : tl
+        where use_base (EABaseReg r)  tl' = mk addrFmt r : tl'
+              use_base _              tl'' = tl''
+              use_index EAIndexNone   tl1 = tl1
+              use_index (EAIndex i _) tl2 = mk addrFmt i : tl2
 
     mkRUR :: [RegWithFormat] -> RegUsage
     mkRUR src = mkRU src []
@@ -1063,7 +1063,7 @@ canFallthroughTo insn bid
   where
     isTargetBid target = case target of
       Nothing                      -> True
-      Just (DestBlockId target) -> target == bid
+      Just (DestBlockId target') -> target' == bid
       _                  -> False
 
 jumpDestsOfInstr
@@ -1072,8 +1072,8 @@ jumpDestsOfInstr
 
 jumpDestsOfInstr insn
   = case insn of
-        JXX _ id            -> [id]
-        JMP_TBL _ ids _ _ _ -> [id | Just (DestBlockId id) <- ids]
+        JXX _ id'            -> [id']
+        JMP_TBL _ ids _ _ _ -> [id'' | Just (DestBlockId id'') <- ids]
         _                   -> []
 
 
@@ -1082,12 +1082,12 @@ patchJumpInstr
 
 patchJumpInstr insn patchF
   = case insn of
-        JXX cc id       -> JXX cc (patchF id)
+        JXX cc id'       -> JXX cc (patchF id')
         JMP_TBL op ids section table_lbl rel_lbl
           -> JMP_TBL op (map (fmap (patchJumpDest patchF)) ids) section table_lbl rel_lbl
         _               -> insn
     where
-        patchJumpDest f (DestBlockId id) = DestBlockId (f id)
+        patchJumpDest f (DestBlockId id'') = DestBlockId (f id'')
         patchJumpDest _ dest             = dest
 
 
@@ -1335,8 +1335,8 @@ mkJumpInstr
         :: BlockId
         -> [Instr]
 
-mkJumpInstr id
-        = [JXX ALWAYS id]
+mkJumpInstr id'
+        = [JXX ALWAYS id']
 
 -- Note [Windows stack layout]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1495,12 +1495,12 @@ allocMoreStack platform slots proc@(CmmProc info lbl live (ListGraph code)) = do
       new_blockmap :: LabelMap BlockId
       new_blockmap = mapFromList retargetList
 
-      insert_stack_insns (BasicBlock id insns)
-         | Just new_blockid <- mapLookup id new_blockmap
-         = [ BasicBlock id $ alloc ++ [JXX ALWAYS new_blockid]
+      insert_stack_insns (BasicBlock id' insns)
+         | Just new_blockid <- mapLookup id' new_blockmap
+         = [ BasicBlock id' $ alloc ++ [JXX ALWAYS new_blockid]
            , BasicBlock new_blockid block' ]
          | otherwise
-         = [ BasicBlock id block' ]
+         = [ BasicBlock id' block' ]
          where
            block' = foldr insert_dealloc [] insns
 
@@ -1528,7 +1528,7 @@ getJumpDestBlockId (DestBlockId bid) = Just bid
 getJumpDestBlockId _                 = Nothing
 
 canShortcut :: Instr -> Maybe JumpDest
-canShortcut (JXX ALWAYS id)      = Just (DestBlockId id)
+canShortcut (JXX ALWAYS id')      = Just (DestBlockId id')
 canShortcut (JMP (OpImm imm) _)  = Just (DestImm imm)
 canShortcut _                    = Nothing
 
@@ -1538,16 +1538,16 @@ shortcutJump :: (BlockId -> Maybe JumpDest) -> Instr -> Instr
 shortcutJump fn insn = shortcutJump' fn (setEmpty :: LabelSet) insn
   where
     shortcutJump' :: (BlockId -> Maybe JumpDest) -> LabelSet -> Instr -> Instr
-    shortcutJump' fn seen insn@(JXX cc id) =
-        if setMember id seen then insn
-        else case fn id of
-            Nothing                -> insn
-            Just (DestBlockId id') -> shortcutJump' fn seen' (JXX cc id')
-            Just (DestImm imm)     -> shortcutJump' fn seen' (JXX_GBL cc imm)
-        where seen' = setInsert id seen
-    shortcutJump' fn _ (JMP_TBL addr blocks section table_lbl rel_lbl) =
+    shortcutJump' fn' seen insn'@(JXX cc id'') =
+        if setMember id'' seen then insn'
+        else case fn' id'' of
+            Nothing                -> insn'
+            Just (DestBlockId id') -> shortcutJump' fn' seen' (JXX cc id')
+            Just (DestImm imm)     -> shortcutJump' fn' seen' (JXX_GBL cc imm)
+        where seen' = setInsert id'' seen
+    shortcutJump' fn'' _ (JMP_TBL addr blocks section table_lbl rel_lbl) =
         let updateBlock (Just (DestBlockId bid))  =
-                case fn bid of
+                case fn'' bid of
                     Nothing   -> Just (DestBlockId bid )
                     Just dest -> Just dest
             updateBlock dest = dest

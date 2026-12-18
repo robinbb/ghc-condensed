@@ -727,10 +727,10 @@ A common paradigm occurs in the case for let(rec):
 >   (ns1, bodySCs, body') = collectSCs_e ns body
 >   ((ns2, scs), defns') = mapAccuml collectSCs_d (ns1, bodySCs) defns
 >
->   collectSCs_d (ns, scs) (name, rhs) =
->     ((ns1, bagUnion scs scs'), (name, rhs'))
+>   collectSCs_d (ns', scs'') (name, rhs) =
+>     ((ns1', bagUnion scs'' scs'), (name, rhs'))
 >     where
->     (ns1, scs', rhs') = collectSCs_e ns rhs
+>     (ns1', scs', rhs') = collectSCs_e ns' rhs
 
 When processing a list of definitions, we need to generate a new list
 of definitions, threading the name supply through each.
@@ -1425,7 +1425,7 @@ We begin with the function @abstract@.
 >   sc = ELam (fvList ++ args) (abstract body)
 
 > abstract (_, ALet isRec defns body) =
->   ELet isRec [(name, abstract body) | (name, body) <- defns] (abstract body)
+>   ELet isRec [(name, abstract body') | (name, body') <- defns] (abstract body)
 
 \subsection{@separateLams@}
 Next comes the code for @separateLams@.
@@ -1436,7 +1436,7 @@ Next comes the code for @separateLams@.
 > separateLams (EAp e1 e2) = EAp (separateLams e1) (separateLams e2)
 > separateLams (ELam args body) = foldr mkLam (separateLams body) args
 >                                 where
->                                 mkLam arg body = ELam [arg] body
+>                                 mkLam arg body' = ELam [arg] body'
 > separateLams (ELet isRec defns body) =
 >   ELet isRec [(name, separateLams rhs) | (name,rhs) <- defns]
 >              (separateLams body)
@@ -1548,7 +1548,7 @@ in a nested set of let(rec)s containing the specified definitions.
 > install defnGroups e =
 >   foldr installGroup e defnGroups
 >   where
->   installGroup (_, isRec, defns) e = ELet isRec defns e
+>   installGroup (_, isRec, defns) e' = ELet isRec defns e'
 
 We can now proceed to a definition of @float_e@.  The cases for
 variables, constants and applications are straightforward.

@@ -209,8 +209,8 @@
 
 > rubout :: BSPT -> (Face,Status) -> Faces
 > rubout tree (face,x) = segments (erase x) tree face
->       where erase x y face | x==y = []
->                             | otherwise = [face]
+>       where erase x' y face' | x'==y = []
+>                             | otherwise = [face']
 
 
 	segments : Higher order generalised function.
@@ -320,7 +320,7 @@
 > classifyPoint pt = foldBSPT status (deter pt)
 >                       where
 >                       status s _ _ = s
->                       deter pt (Fc _ part) _ = deter' (space part pt)
+>                       deter pt' (Fc _ part) _ = deter' (space part pt')
 >                             where
 >                             deter' Fore _ x = x
 >                             deter' Rear x _ = x

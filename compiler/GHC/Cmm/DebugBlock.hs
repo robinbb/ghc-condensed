@@ -120,8 +120,8 @@ cmmDebugGen modLoc decls = map (blocksForScope Nothing) topScopes
         where -- Note that we only following the left parent of
               -- combined scopes. This loses us ticks, which we will
               -- recover by copying ticks below.
-              scp' | SubScope _ scp' <- scp      = scp'
-                   | CombinedScope scp' _ <- scp = scp'
+              scp' | SubScope _ scp'' <- scp      = scp''
+                   | CombinedScope scp''' _ <- scp = scp'''
 
       scopeMap = foldl' (\ acc (k, (k', a'), _) -> insertMulti k (k', a') acc) Map.empty childScopes
 
@@ -138,11 +138,11 @@ cmmDebugGen modLoc decls = map (blocksForScope Nothing) topScopes
       -- have to construct blockCtxsU in the first place.
       ticksToCopy :: CmmTickScope -> [CmmTickish]
       ticksToCopy (CombinedScope scp s) = go s
-        where go s | scp `isTickSubScope` s   = [] -- done
-                   | SubScope _ s' <- s       = ticks ++ go s'
-                   | CombinedScope s1 s2 <- s = ticks ++ go s1 ++ go s2
+        where go s'' | scp `isTickSubScope` s''   = [] -- done
+                   | SubScope _ s' <- s''       = ticks ++ go s'
+                   | CombinedScope s1 s2 <- s'' = ticks ++ go s1 ++ go s2
                    | otherwise                = panic "ticksToCopy impossible"
-                where ticks = bCtxsTicks $ maybe [] toList $ Map.lookup s blockCtxs
+                where ticks = bCtxsTicks $ maybe [] toList $ Map.lookup s'' blockCtxs
       ticksToCopy _ = []
       bCtxsTicks = concatMap (blockTicks . fst)
 
@@ -177,7 +177,7 @@ cmmDebugGen modLoc decls = map (blocksForScope Nothing) topScopes
                              , dblUnwind       = []
                              }
                 where (infos, graph) = case prc of
-                          CmmProc infos _ _ graph -> (infos, graph)
+                          CmmProc infos' _ _ graph' -> (infos', graph')
                           CmmData _ v -> case v of
                       label = entryLabel block
                       info = mapLookup label infos

@@ -63,11 +63,11 @@ test_copyArray =
     let dst = runST $ do
             src <- newArray len 0
             fill src 0 len
-            src <- unsafeFreezeArray src
-            dst <- newArray len (-1)
+            src' <- unsafeFreezeArray src
+            dst' <- newArray len (-1)
             -- Leave the first and last element untouched
-            copyArray src 1 dst 1 copied
-            unsafeFreezeArray dst
+            copyArray src' 1 dst' 1 copied
+            unsafeFreezeArray dst'
     in shows (toList dst len) "\n"
 
 ------------------------------------------------------------------------
@@ -80,10 +80,10 @@ test_copyMutableArray =
     let dst = runST $ do
             src <- newArray len 0
             fill src 0 len
-            dst <- newArray len (-1)
+            dst' <- newArray len (-1)
             -- Leave the first and last element untouched
-            copyMutableArray src 1 dst 1 copied
-            unsafeFreezeArray dst
+            copyMutableArray src 1 dst' 1 copied
+            unsafeFreezeArray dst'
     in shows (toList dst len) "\n"
 
 -- Perform a copy where the source and destination part overlap.
@@ -118,9 +118,9 @@ test_cloneArray =
     let dst = runST $ do
             src <- newArray len 0
             fill src 0 len
-            src <- unsafeFreezeArray src
+            src' <- unsafeFreezeArray src
             -- Don't include the first and last element.
-            return $! cloneArray src 1 copied
+            return $! cloneArray src' 1 copied
     in shows (toList dst copied) "\n"
 
 --  Check that the static-size optimization works.
@@ -129,9 +129,9 @@ test_cloneArrayStatic =
     let dst = runST $ do
             src <- newArray len 0
             fill src 0 len
-            src <- unsafeFreezeArray src
+            src' <- unsafeFreezeArray src
             -- Don't include the first and last element.
-            return $! cloneArray src 1 copiedStatic
+            return $! cloneArray src' 1 copiedStatic
     in shows (toList dst copiedStatic) "\n"
 
 ------------------------------------------------------------------------
@@ -145,8 +145,8 @@ test_cloneMutableArray =
             src <- newArray len 0
             fill src 0 len
             -- Don't include the first and last element.
-            dst <- cloneMutableArray src 1 copied
-            unsafeFreezeArray dst
+            dst' <- cloneMutableArray src 1 copied
+            unsafeFreezeArray dst'
     in shows (toList dst copied) "\n"
 
 -- Check that zero-length clones work.
@@ -154,8 +154,8 @@ test_cloneMutableArrayEmpty :: String
 test_cloneMutableArrayEmpty =
     let dst = runST $ do
             src <- newArray len 0
-            dst <- cloneMutableArray src 0 0
-            unsafeFreezeArray dst
+            dst' <- cloneMutableArray src 0 0
+            unsafeFreezeArray dst'
     in shows (toList dst 0) "\n"
 
 --  Check that the static-size optimization works.
@@ -165,8 +165,8 @@ test_cloneMutableArrayStatic =
             src <- newArray len 0
             fill src 0 len
             -- Don't include the first and last element.
-            dst <- cloneMutableArray src 1 copiedStatic
-            unsafeFreezeArray dst
+            dst' <- cloneMutableArray src 1 copiedStatic
+            unsafeFreezeArray dst'
     in shows (toList dst copiedStatic) "\n"
 
 ------------------------------------------------------------------------
@@ -203,10 +203,10 @@ test_thawArray =
     let dst = runST $ do
             src <- newArray len 0
             fill src 0 len
-            src <- unsafeFreezeArray src
+            src' <- unsafeFreezeArray src
             -- Don't include the first and last element.
-            dst <- thawArray src 1 copied
-            unsafeFreezeArray dst
+            dst' <- thawArray src' 1 copied
+            unsafeFreezeArray dst'
     in shows (toList dst copied) "\n"
 
 --  Check that the static-size optimization works.
@@ -215,10 +215,10 @@ test_thawArrayStatic =
     let dst = runST $ do
             src <- newArray len 0
             fill src 0 len
-            src <- unsafeFreezeArray src
+            src' <- unsafeFreezeArray src
             -- Don't include the first and last element.
-            dst <- thawArray src 1 copiedStatic
-            unsafeFreezeArray dst
+            dst' <- thawArray src' 1 copiedStatic
+            unsafeFreezeArray dst'
     in shows (toList dst copiedStatic) "\n"
 
 ------------------------------------------------------------------------
@@ -256,20 +256,20 @@ newArray (I# n#) a = ST $ \s# -> case newSmallArray# n# a s# of
 
 indexArray :: Array a -> Int -> a
 indexArray arr i@(I# i#)
-  | i < 0 || i >= len =
-      error $ "bounds error, offset " ++ show i ++ ", length " ++ show len
+  | i < 0 || i >= len' =
+      error $ "bounds error, offset " ++ show i ++ ", length " ++ show len'
   | otherwise = case indexSmallArray# (unArray arr) i# of
       (# a #) -> a
-  where len = lengthArray arr
+  where len' = lengthArray arr
 
 writeArray :: MArray s a -> Int -> a -> ST s ()
 writeArray marr i@(I# i#) a
-  | i < 0 || i >= len =
-      error $ "bounds error, offset " ++ show i ++ ", length " ++ show len
+  | i < 0 || i >= len' =
+      error $ "bounds error, offset " ++ show i ++ ", length " ++ show len'
   | otherwise = ST $ \ s# ->
     case writeSmallArray# (unMArray marr) i# a s# of
         s2# -> (# s2#, () #)
-  where len = lengthMArray marr
+  where len' = lengthMArray marr
 
 lengthArray :: Array a -> Int
 lengthArray arr = I# (sizeofSmallArray# (unArray arr))

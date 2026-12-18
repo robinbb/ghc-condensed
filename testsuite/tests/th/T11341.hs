@@ -28,10 +28,10 @@ $( do  -- test reification
   { TyConI dec <- runQ $ reify (mkName "T1")
   ; runIO $ putStrLn (pprint dec) >> hFlush stdout
 
-  ; TyConI dec <- runQ $ reify (mkName "T2")
-  ; runIO $ putStrLn (pprint dec) >> hFlush stdout
+  ; TyConI dec2 <- runQ $ reify (mkName "T2")
+  ; runIO $ putStrLn (pprint dec2) >> hFlush stdout
 
-  ; TyConI dec <- runQ $ reify (mkName "T3")
-  ; runIO $ putStrLn (pprint dec) >> hFlush stdout
+  ; TyConI dec3 <- runQ $ reify (mkName "T3")
+  ; runIO $ putStrLn (pprint dec3) >> hFlush stdout
 
   ; return [] } )

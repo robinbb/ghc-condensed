@@ -53,7 +53,7 @@ selectPoint' hf loc =
 main = do
   (df, hf) <- readTestHie "T20341.hie"
   let asts = getAsts $ hie_asts hf
-      ast = case M.elems asts of { [ast] -> ast; _ -> error "main: unexpected value" }
+      ast = case M.elems asts of { [ast'] -> ast'; _ -> error "main: unexpected value" }
       refmap = generateReferencesMap $ asts
       expandType = text . renderHieType df .
         flip recoverFullType (hie_types hf)
@@ -70,7 +70,7 @@ main = do
   print loc
 
   -- Find the ast of the definition of $fToJSONT
-  let fToJSONTAst = case selectLargestContainedBy loc ast of { Just fToJSONTAst -> fToJSONTAst; _ -> error "main: unexpected value" }
+  let fToJSONTAst = case selectLargestContainedBy loc ast of { Just fToJSONTAst' -> fToJSONTAst'; _ -> error "main: unexpected value" }
 
   -- Print the evidence tree at point' - it should include $fShowT
   let trees' = getEvidenceTreesAtPoint hf refmap point'

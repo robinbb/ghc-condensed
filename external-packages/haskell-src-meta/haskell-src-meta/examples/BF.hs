@@ -1,5 +1,4 @@
 -- TODO: knock out these warnings
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# LANGUAGE BangPatterns    #-}
 {-# LANGUAGE CPP             #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -72,7 +71,7 @@ bfPatQ s = do
               . parse) s
   case p of
     Left e  -> fail e
-    Right p -> return p
+    Right p' -> return p'
 
 instance Lift Bf where
   lift Inp        = [|Inp|]
@@ -141,7 +140,7 @@ exec is = go (run 0 initMem is)
         go (R cont) = go . cont . ord =<< getChar
 
 run :: Ptr -> Mem -> [Bf] -> Status
-run dp m is = step dp m is (\dp m -> D dp m)
+run dp m is = step dp m is (\dp' m' -> D dp' m')
 
 step :: Ptr -> Mem -> [Bf] -> (Ptr -> Mem -> Status) -> Status
 step dp m   []          k = k dp m
@@ -151,9 +150,9 @@ step dp m (MovL:is)     k = step (dp-1) m is k
 step dp m (MovR:is)     k = step (dp+1) m is k
 step dp m (Inp:is)      k = R (\c -> step dp (wr m dp c) is k)
 step dp m (Out:is)      k = W (rd m dp) (step dp m is k)
-step dp m (While xs:is) k = let go dp m = if rd m dp == 0
-                                            then step dp m is k
-                                            else step dp m xs go
+step dp m (While xs:is) k = let go dp' m' = if rd m' dp' == 0
+                                            then step dp' m' is k
+                                            else step dp' m' xs go
                             in go dp m
 
 initMem :: Mem
@@ -181,8 +180,8 @@ parse s = go 0 [] s (\_ xs _ -> xs)
         go !n acc ('-':cs) k = go (n+1) (Dec:acc) cs k
         go !n acc ('<':cs) k = go (n+1) (MovL:acc) cs k
         go !n acc ('>':cs) k = go (n+1) (MovR:acc) cs k
-        go !n acc ('[':cs) k = go (n+1) [] cs (\n xs cs ->
-                                go n (While xs:acc) cs k)
+        go !n acc ('[':cs) k = go (n+1) [] cs (\n' xs cs' ->
+                                go n' (While xs:acc) cs' k)
         go !n acc (']':cs) k = k (n+1) (reverse acc) cs
         go !n acc (_  :cs) k = go n acc cs k
 

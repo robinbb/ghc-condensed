@@ -89,7 +89,7 @@ balanceReport rspec j = (rows, total)
 
 -- tests
 
-samplejournal2 = (\case { Right samplejournal2 -> samplejournal2; _ -> error "samplejournal2: unexpected value" }) $
+samplejournal2 = (\case { Right samplejournal2' -> samplejournal2'; _ -> error "samplejournal2: unexpected value" }) $
   journalBalanceTransactions defbalancingopts
     nulljournal{
       jtxns = [

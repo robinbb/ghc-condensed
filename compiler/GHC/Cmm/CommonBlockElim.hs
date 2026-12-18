@@ -126,10 +126,10 @@ mergeBlocks subst existing new = go new
 mergeBlockList :: Subst -> NonEmpty DistinctBlocks -> (Subst, DistinctBlocks)
 mergeBlockList subst (b:|bs) = go mapEmpty b bs
   where
-    go !new_subst1 b [] = (new_subst1, b)
-    go !new_subst1 b1 (b2:bs) = go new_subst b bs
+    go !new_subst1 b' [] = (new_subst1, b')
+    go !new_subst1 b1 (b2:bs') = go new_subst b'' bs'
       where
-        (new_subst2, b) =  mergeBlocks subst b1 b2
+        (new_subst2, b'') =  mergeBlocks subst b1 b2
         new_subst = new_subst1 `mapUnion` new_subst2
 
 
@@ -220,7 +220,7 @@ eqBid :: LabelMap BlockId -> BlockId -> BlockId -> Bool
 eqBid subst bid bid' = lookupBid subst bid == lookupBid subst bid'
 lookupBid :: LabelMap BlockId -> BlockId -> BlockId
 lookupBid subst bid = case mapLookup bid subst of
-                        Just bid  -> lookupBid subst bid
+                        Just bid'  -> lookupBid subst bid'
                         Nothing -> bid
 
 -- Middle nodes and expressions can contain BlockIds, in particular in
@@ -229,18 +229,18 @@ lookupBid subst bid = case mapLookup bid subst of
 --
 eqMiddleWith :: (BlockId -> BlockId -> Bool)
              -> CmmNode O O -> CmmNode O O -> Bool
-eqMiddleWith eqBid (CmmAssign r1 e1) (CmmAssign r2 e2)
-  = r1 == r2 && eqExprWith eqBid e1 e2
-eqMiddleWith eqBid (CmmStore l1 r1 _) (CmmStore l2 r2 _)
-  = eqExprWith eqBid l1 l2 && eqExprWith eqBid r1 r2
-eqMiddleWith eqBid (CmmUnsafeForeignCall t1 r1 a1)
+eqMiddleWith eqBid' (CmmAssign r1 e1) (CmmAssign r2 e2)
+  = r1 == r2 && eqExprWith eqBid' e1 e2
+eqMiddleWith eqBid' (CmmStore l1 r1 _) (CmmStore l2 r2 _)
+  = eqExprWith eqBid' l1 l2 && eqExprWith eqBid' r1 r2
+eqMiddleWith eqBid' (CmmUnsafeForeignCall t1 r1 a1)
                    (CmmUnsafeForeignCall t2 r2 a2)
-  = t1 == t2 && r1 == r2 && liftEq (eqExprWith eqBid) a1 a2
+  = t1 == t2 && r1 == r2 && liftEq (eqExprWith eqBid') a1 a2
 eqMiddleWith _ _ _ = False
 
 eqExprWith :: (BlockId -> BlockId -> Bool)
            -> CmmExpr -> CmmExpr -> Bool
-eqExprWith eqBid = eq
+eqExprWith eqBid' = eq
  where
   CmmLit l1          `eq` CmmLit l2          = eqLit l1 l2
   CmmLoad e1 t1 a1   `eq` CmmLoad e2 t2 a2   = t1 `cmmEqType` t2 && e1 `eq` e2 && a1==a2
@@ -250,17 +250,17 @@ eqExprWith eqBid = eq
   CmmStackSlot a1 i1 `eq` CmmStackSlot a2 i2 = eqArea a1 a2 && i1==i2
   _e1                `eq` _e2                = False
 
-  eqLit (CmmBlock id1) (CmmBlock id2) = eqBid id1 id2
+  eqLit (CmmBlock id1) (CmmBlock id2) = eqBid' id1 id2
   eqLit l1 l2 = l1 == l2
 
   eqArea Old Old = True
-  eqArea (Young id1) (Young id2) = eqBid id1 id2
+  eqArea (Young id1) (Young id2) = eqBid' id1 id2
   eqArea _ _ = False
 
 -- Equality on the body of a block, modulo a function mapping block
 -- IDs to block IDs.
 eqBlockBodyWith :: (BlockId -> BlockId -> Bool) -> CmmBlock -> CmmBlock -> Bool
-eqBlockBodyWith eqBid block block'
+eqBlockBodyWith eqBid' block block'
   {-
   | equal     = pprTrace "equal" (vcat [ppr block, ppr block']) True
   | otherwise = pprTrace "not equal" (vcat [ppr block, ppr block']) False
@@ -271,18 +271,18 @@ eqBlockBodyWith eqBid block block'
         (_,m',l') = blockSplit block'
         nodes'    = filter (not . dont_care) (blockToList m')
 
-        equal = liftEq (eqMiddleWith eqBid) nodes nodes' &&
-                eqLastWith eqBid l l'
+        equal = liftEq (eqMiddleWith eqBid') nodes nodes' &&
+                eqLastWith eqBid' l l'
 
 
 eqLastWith :: (BlockId -> BlockId -> Bool) -> CmmNode O C -> CmmNode O C -> Bool
-eqLastWith eqBid (CmmBranch bid1) (CmmBranch bid2) = eqBid bid1 bid2
-eqLastWith eqBid (CmmCondBranch c1 t1 f1 l1) (CmmCondBranch c2 t2 f2 l2) =
-  c1 == c2 && l1 == l2 && eqBid t1 t2 && eqBid f1 f2
-eqLastWith eqBid (CmmCall t1 c1 g1 a1 r1 u1) (CmmCall t2 c2 g2 a2 r2 u2) =
-  t1 == t2 && liftEq eqBid c1 c2 && a1 == a2 && r1 == r2 && u1 == u2 && g1 == g2
-eqLastWith eqBid (CmmSwitch e1 ids1) (CmmSwitch e2 ids2) =
-  e1 == e2 && eqSwitchTargetWith eqBid ids1 ids2
+eqLastWith eqBid' (CmmBranch bid1) (CmmBranch bid2) = eqBid' bid1 bid2
+eqLastWith eqBid' (CmmCondBranch c1 t1 f1 l1) (CmmCondBranch c2 t2 f2 l2) =
+  c1 == c2 && l1 == l2 && eqBid' t1 t2 && eqBid' f1 f2
+eqLastWith eqBid' (CmmCall t1 c1 g1 a1 r1 u1) (CmmCall t2 c2 g2 a2 r2 u2) =
+  t1 == t2 && liftEq eqBid' c1 c2 && a1 == a2 && r1 == r2 && u1 == u2 && g1 == g2
+eqLastWith eqBid' (CmmSwitch e1 ids1) (CmmSwitch e2 ids2) =
+  e1 == e2 && eqSwitchTargetWith eqBid' ids1 ids2
 eqLastWith _ _ _ = False
 
 -- | Given a block map, ensure that all "target" blocks are covered by

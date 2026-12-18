@@ -55,11 +55,11 @@ outputResults cr sys =
   where
     comments = crComments cr
     fileGroups = NE.groupWith sourceFile comments
-    outputGroup group = do
-        let filename = sourceFile (NE.head group)
+    outputGroup group' = do
+        let filename = sourceFile (NE.head group')
         result <- siReadFile sys (Just True) filename
         let contents = either (const "") id result
-        outputFile filename contents (NE.toList group)
+        outputFile filename contents (NE.toList group')
 
 outputFile filename contents warnings = do
     let comments = makeNonVirtual warnings contents

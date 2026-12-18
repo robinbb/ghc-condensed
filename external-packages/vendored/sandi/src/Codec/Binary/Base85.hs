@@ -168,7 +168,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = b85EncodePart bs
-        final = case b85EncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
+        final = case b85EncodeFinal rest of { Just final' -> final'; _ -> error "encode: unexpected value" }
 
 -- | Convenience function that combines 'b85_decode_part' and
 -- 'b85_decode_final' to decode a complete string.

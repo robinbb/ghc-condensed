@@ -85,7 +85,7 @@ setObjInfoL debug obj rs layout t n a
           CILayoutFixed sz _ -> sz
         field_types = case layout of
           CILayoutVariable     -> []
-          CILayoutUnknown size -> to_type_list (replicate size ObjV)
+          CILayoutUnknown size' -> to_type_list (replicate size' ObjV)
           CILayoutFixed _ fs   -> to_type_list fs
         to_type_list = concatMap (\x -> replicate (varSize x) (fromEnum x))
 
@@ -99,10 +99,10 @@ setObjInfo :: Bool        -- ^ debug: output all symbol names
            -> CIRegs      -- ^ things in registers
            -> CIStatic    -- ^ static refs
            -> JStgStat
-setObjInfo debug obj t name fields a size regs static
+setObjInfo debug obj t name' fields a size regs static
    | debug     = appS "h$setObjInfo" [ toJExpr obj
                                      , toJExpr t
-                                     , toJExpr name
+                                     , toJExpr name'
                                      , toJExpr fields
                                      , toJExpr a
                                      , toJExpr size
@@ -131,12 +131,12 @@ closure ci body = do
   return $ f `mappend` closureInfoStat False ci
 
 conClosure :: Ident -> FastString -> CILayout -> Int -> JSM JStgStat
-conClosure symbol name layout constr = closure ci body
+conClosure symbol name' layout constr = closure ci body
   where
     ci = ClosureInfo
           { ciVar = symbol
           , ciRegs = CIRegs 0 [PtrV]
-          , ciName = name
+          , ciName = name'
           , ciLayout = layout
           , ciType = CICon constr
           , ciStatic = mempty

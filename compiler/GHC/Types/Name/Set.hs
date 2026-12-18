@@ -206,16 +206,16 @@ findUses :: DefUses -> Uses -> Uses
 findUses dus uses
   = foldr get uses dus
   where
-    get (Nothing, rhs_uses) uses
-        = rhs_uses `unionNameSet` uses
-    get (Just defs, rhs_uses) uses
-        | defs `intersectsNameSet` uses         -- Used
+    get (Nothing, rhs_uses) uses'
+        = rhs_uses `unionNameSet` uses'
+    get (Just defs, rhs_uses) uses''
+        | defs `intersectsNameSet` uses''         -- Used
         || nameSetAny (startsWithUnderscore . nameOccName) defs
                 -- At least one starts with an "_",
                 -- so treat the group as used
-        = rhs_uses `unionNameSet` uses
+        = rhs_uses `unionNameSet` uses''
         | otherwise     -- No def is used
-        = uses
+        = uses''
 
 -- | 'Id's which have no CAF references. This is a result of analysis of C--.
 -- It is always safe to use an empty 'NonCaffySet'. TODO Refer to Note.

@@ -31,8 +31,8 @@ main = do
   print (x2 - x1)
   hPutStr h "filler"
   hClose h
-  h <- openFile "tst-seek" ReadMode
-  hSetEncoding h utf8
-  str <- hGetContents h
+  h' <- openFile "tst-seek" ReadMode
+  hSetEncoding h' utf8
+  str <- hGetContents h'
   putStrLn str
   removeFile "tst-seek"

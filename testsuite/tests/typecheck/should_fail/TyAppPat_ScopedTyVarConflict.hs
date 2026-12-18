@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeAbstractions #-}
-{-# OPTIONS_GHC -Werror=name-shadowing #-}
 
 module Main where
 

@@ -210,12 +210,12 @@ testFunction s f = Property $ reader $ \env ->
       where
         failure = do
           x <- s
-          failure <- searchCounterExamples $ unProp env $ test $ f x
+          failure' <- searchCounterExamples $ unProp env $ test $ f x
           let arg = show x
           return $
-            case failure of
+            case failure' of
               CounterExample args etc -> CounterExample (arg:args) etc
-              _ -> CounterExample [arg] failure
+              _ -> CounterExample [arg] failure'
 
         success = PropertyTrue Nothing <$ lnot failure
       -- }}}
@@ -225,13 +225,13 @@ testFunction s f = Property $ reader $ \env ->
       where
         success = do
           x <- s
-          s <- searchExamples $ unProp env $ test $ f x
+          s' <- searchExamples $ unProp env $ test $ f x
           let arg = show x
 
           return $
-            case s of
+            case s' of
               Exist args etc -> Exist (arg:args) etc
-              _ -> Exist [arg] s
+              _ -> Exist [arg] s'
 
         failure = NotExist <$ lnot success
       -- }}}
@@ -248,7 +248,7 @@ testFunction s f = Property $ reader $ \env ->
           search >>=
             \examples ->
               case examples of
-                [(x,s)] -> return $ ExistUnique x s
+                [(x,s'')] -> return $ ExistUnique x s''
                 _ -> mzero
 
         failure =

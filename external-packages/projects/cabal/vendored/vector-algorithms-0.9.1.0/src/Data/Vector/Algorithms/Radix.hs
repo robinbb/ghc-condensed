@@ -70,7 +70,7 @@ instance Radix Int where
   radix i e
     | i == passes e - 1 = radix' (e `xor` minBound)
     | otherwise         = radix' e
-   where radix' e = (e `shiftR` (i `shiftL` 3)) .&. 255
+   where radix' e' = (e' `shiftR` (i `shiftL` 3)) .&. 255
   {-# INLINE radix #-}
 
 instance Radix Int8 where
@@ -204,10 +204,10 @@ sortBy :: (PrimMonad m, MVector v e)
        -> (Int -> e -> Int) -- ^ the radix function
        -> v (PrimState m) e -- ^ the array to be sorted
        -> m ()
-sortBy passes size rdx arr = do
+sortBy passes' size' rdx arr = do
   tmp    <- new (length arr)
-  count  <- new size
-  radixLoop passes rdx arr tmp count
+  count  <- new size'
+  radixLoop passes' rdx arr tmp count
 {-# INLINE sortBy #-}
 
 radixLoop :: (PrimMonad m, MVector v e)
@@ -217,13 +217,13 @@ radixLoop :: (PrimMonad m, MVector v e)
           -> v (PrimState m) e            -- temporary array
           -> PV.MVector (PrimState m) Int -- radix count array
           -> m ()
-radixLoop passes rdx src dst count = go False 0
+radixLoop passes' rdx src dst count = go False 0
  where
- go swap k
-   | k < passes = if swap
-                    then body rdx dst src count k >> go (not swap) (k+1)
-                    else body rdx src dst count k >> go (not swap) (k+1)
-   | otherwise  = when swap (unsafeCopy src dst)
+ go swap' k
+   | k < passes' = if swap'
+                    then body rdx dst src count k >> go (not swap') (k+1)
+                    else body rdx src dst count k >> go (not swap') (k+1)
+   | otherwise  = when swap' (unsafeCopy src dst)
 {-# INLINE radixLoop #-}
 
 body :: (PrimMonad m, MVector v e)

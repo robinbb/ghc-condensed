@@ -140,8 +140,8 @@ internalToExternal s =
         stateIsReachable = fromMaybe True $ sIsReachable s
     }
   where
-    censor s = s {
-        variableValue = (variableValue s) {
+    censor s' = s' {
+        variableValue = (variableValue s') {
             literalValue = Nothing
         }
     }
@@ -169,9 +169,9 @@ doesPostDominate analysis target base = fromMaybe False $ do
 
 -- See if any execution path results in the variable containing a state
 variableMayHaveState :: ProgramState -> String -> CFVariableProp -> Maybe Bool
-variableMayHaveState state var property = do
+variableMayHaveState state var property' = do
     value <- M.lookup var $ variablesInScope state
-    return $ any (S.member property) $ variableProperties value
+    return $ any (S.member property') $ variableProperties value
 
 -- See if any execution path declares the variable an integer (declare -i).
 variableMayBeDeclaredInteger state var = variableMayHaveState state var CFVPInteger
@@ -292,10 +292,10 @@ type FunctionValue = S.Set FunctionDefinition
 
 -- Create an InternalState that fulfills the given dependencies
 depsToState :: S.Set StateDependency -> InternalState
-depsToState set = foldl insert newInternalState $ S.toList set
+depsToState set = foldl insert' newInternalState $ S.toList set
   where
-    insert :: InternalState -> StateDependency -> InternalState
-    insert state dep =
+    insert' :: InternalState -> StateDependency -> InternalState
+    insert' state dep =
         case dep of
             DepFunction name val -> insertFunction name val state
             DepState scope name val -> insertIn True scope name val state
@@ -516,28 +516,28 @@ mergeState ctx a b = do
 
   where
 
-    merge a b =
+    merge a' b' =
         case () of
-            _ | sIsReachable a == Just True && sIsReachable b == Just False
-                    || sIsReachable a == Just False && sIsReachable b == Just True ->
+            _ | sIsReachable a' == Just True && sIsReachable b' == Just False
+                    || sIsReachable a' == Just False && sIsReachable b' == Just True ->
                 error $ pleaseReport "Unexpected merge of reachable and unreachable state"
-            _ | sIsReachable a == Just False && sIsReachable b == Just False ->
+            _ | sIsReachable a' == Just False && sIsReachable b' == Just False ->
                 return unreachableState
-            _ | sVersion a >= 0 && sVersion b >= 0 && sVersion a == sVersion b -> return a
+            _ | sVersion a' >= 0 && sVersion b' >= 0 && sVersion a' == sVersion b' -> return a'
             _ -> do
-                globals <- mergeMaps ctx mergeVariableState readGlobal (sGlobalValues a) (sGlobalValues b)
-                locals <- mergeMaps ctx mergeVariableState readVariable (sLocalValues a) (sLocalValues b)
-                prefix <- mergeMaps ctx mergeVariableState readVariable (sPrefixValues a) (sPrefixValues b)
-                funcs <- mergeMaps ctx S.union readFunction (sFunctionTargets a) (sFunctionTargets b)
-                exitCodes <- mergeMaybes ctx S.union readExitCodes (sExitCodes a) (sExitCodes b)
+                globals <- mergeMaps ctx mergeVariableState readGlobal (sGlobalValues a') (sGlobalValues b')
+                locals <- mergeMaps ctx mergeVariableState readVariable (sLocalValues a') (sLocalValues b')
+                prefix <- mergeMaps ctx mergeVariableState readVariable (sPrefixValues a') (sPrefixValues b')
+                funcs <- mergeMaps ctx S.union readFunction (sFunctionTargets a') (sFunctionTargets b')
+                exitCodes' <- mergeMaybes ctx S.union readExitCodes (sExitCodes a') (sExitCodes b')
                 return $ InternalState {
                     sVersion = -1,
                     sGlobalValues = globals,
                     sLocalValues = locals,
                     sPrefixValues = prefix,
                     sFunctionTargets = funcs,
-                    sExitCodes = exitCodes,
-                    sIsReachable = liftM2 (&&) (sIsReachable a) (sIsReachable b)
+                    sExitCodes = exitCodes',
+                    sIsReachable = liftM2 (&&) (sIsReachable a') (sIsReachable b')
                 }
 
 -- Merge a number of states, or return a default if there are no states
@@ -565,7 +565,7 @@ mergeMaps ctx merger reader a b =
         vmFromMap ctx new
   where
     f l [] [] = return l
-    f l [] b = f l b []
+    f l [] b' = f l b' []
     f l ((k,v):rest1) [] = do
         other <- reader ctx k
         f ((k, merger v other):l) rest1 []
@@ -592,18 +592,18 @@ mergeMaybes ctx merger reader a b =
         result <- merger val <$> reader ctx
         return $ Just result
 
-vmFromMap _ map = return $ VersionedMap {
+vmFromMap _ map' = return $ VersionedMap {
     mapVersion = -1,
-    mapStorage = map
+    mapStorage = map'
 }
 
 -- Give a VersionedMap a version if it does not already have one.
-versionMap ctx map =
-    if mapVersion map >= 0
-    then return map
+versionMap ctx map' =
+    if mapVersion map' >= 0
+    then return map'
     else do
         v <- nextVersion ctx
-        return map {
+        return map' {
             mapVersion = v
         }
 
@@ -668,12 +668,12 @@ vmNull :: VersionedMap k v -> Bool
 vmNull m = mapVersion m == 0 || (M.null $ mapStorage m)
 
 -- Map.lookup for VersionedMaps
-vmLookup name map = M.lookup name $ mapStorage map
+vmLookup name map' = M.lookup name $ mapStorage map'
 
 -- Map.insert for VersionedMaps
-vmInsert key val map = VersionedMap {
+vmInsert key val map' = VersionedMap {
     mapVersion = -1,
-    mapStorage = M.insert key val $ mapStorage map
+    mapStorage = M.insert key val $ mapStorage map'
 }
 
 -- Overwrite all keys in the first map with values from the second
@@ -768,14 +768,14 @@ readVariableProperties ctx name = fst <$> readVariablePropertiesWithScope ctx na
 readGlobal ctx name = lookupStack get dep def ctx name
   where
     def = unknownVariableState -- could come from the environment
-    get s name = vmLookup name $ sGlobalValues s
+    get s name' = vmLookup name' $ sGlobalValues s
     dep k v = DepState GlobalScope k v
 
 
 readGlobalProperties ctx name = lookupStack get dep def ctx name
   where
     def = defaultProperties
-    get s name = variableProperties <$> (vmLookup name $ sGlobalValues s)
+    get s name' = variableProperties <$> (vmLookup name' $ sGlobalValues s)
     -- This dependency will fail to match if it's shadowed by a local variable,
     -- such as in  x=1; f() { local -i x; declare -ag x; } because we'll look at
     -- x and find it to be local and not global. FIXME?
@@ -784,7 +784,7 @@ readGlobalProperties ctx name = lookupStack get dep def ctx name
 readLocal ctx name = lookupStackUntilFunction get dep def ctx name
   where
     def = unsetVariableState -- can't come from the environment
-    get s name = vmLookup name $ sLocalValues s
+    get s name' = vmLookup name' $ sLocalValues s
     dep k v = DepState LocalScope k v
 
 -- We only want to look up the local properties of the current function,
@@ -796,13 +796,13 @@ readLocalProperties ctx name = fst <$> lookupStackUntilFunction get dep def ctx 
         val <- variableProperties <$> f
         return (val, tag)
 
-    get s name = (with LocalScope $ vmLookup name $ sLocalValues s) `mplus` (with PrefixScope $ vmLookup name $ sPrefixValues s)
+    get s name' = (with LocalScope $ vmLookup name' $ sLocalValues s) `mplus` (with PrefixScope $ vmLookup name' $ sPrefixValues s)
     dep k (val, scope) = DepProperties scope k val
 
 readFunction ctx name = lookupStack get dep def ctx name
   where
     def = unknownFunctionValue
-    get s name = vmLookup name $ sFunctionTargets s
+    get s name' = vmLookup name' $ sFunctionTargets s
     dep k v = DepFunction k v
 
 writeFunction ctx name val = do
@@ -895,7 +895,7 @@ fulfillsDependencies ctx entry deps =
 newCtx g = do
     c <- newSTRef 1
     input <- newSTRef undefined
-    output <- newSTRef undefined
+    output' <- newSTRef undefined
     node <- newSTRef undefined
     cache <- newSTRef M.empty
     enableCache <- newSTRef True
@@ -903,7 +903,7 @@ newCtx g = do
     return $ Ctx {
         cCounter = c,
         cInput = input,
-        cOutput = output,
+        cOutput = output',
         cNode = node,
         cCache = cache,
         cEnableCache = enableCache,
@@ -938,13 +938,13 @@ withNewStackFrame ctx node isCall f = do
     newInput <- newSTRef newInternalState
     newOutput <- newSTRef newInternalState
     newNode <- newSTRef node
-    let newCtx = ctx {
+    let newCtx' = ctx {
         cInput = newInput,
         cOutput = newOutput,
         cNode = newNode,
         cStack = newEntry : cStack ctx
     }
-    x <- f newCtx
+    x <- f newCtx'
 
     {-
     deps <- readSTRef $ dependencies newEntry
@@ -968,16 +968,16 @@ wouldBeRecursive ctx node = f (cStack ctx)
         return res
 
 -- The main DFA 'transfer' function, applying the effects of a node to the output state
-transfer ctx label =
+transfer ctx label' =
   --traceShow ("Transferring", label) $
-    case label of
+    case label' of
         CFStructuralNode -> return ()
         CFEntryPoint _ -> return ()
         CFImpliedExit -> return ()
         CFResolvedExit {} -> return ()
 
         CFExecuteCommand cmd -> transferCommand ctx cmd
-        CFExecuteSubshell reason entry exit -> transferSubshell ctx reason entry exit
+        CFExecuteSubshell reason' entry exit -> transferSubshell ctx reason' entry exit
         CFApplyEffects effects -> mapM_ (\(IdTagged _ f) -> transferEffect ctx f) effects
         CFSetExitCode id -> transferExitCode ctx id
 
@@ -1004,11 +1004,11 @@ transferSubshell ctx _ entry exit = do
         sExitCodes = sExitCodes res
     }
   where
-    f entry exit ctx = do
-        (states, frame) <- withNewStackFrame ctx entry False (flip dataflow $ entry)
-        let (_, res) = fromMaybe (error $ pleaseReport "Subshell has no exit") $ M.lookup exit states
+    f entry' exit' ctx' = do
+        (states, frame) <- withNewStackFrame ctx' entry' False (flip dataflow $ entry')
+        let (_, res) = fromMaybe (error $ pleaseReport "Subshell has no exit") $ M.lookup exit' states
         deps <- readSTRef $ dependencies frame
-        registerFlowResult ctx entry states deps
+        registerFlowResult ctx' entry' states deps
         return (deps, res)
 
 -- Transfer the effects of executing a command, i.e. the merged union of all possible function definitions.
@@ -1021,17 +1021,17 @@ transferCommand ctx (Just name) = do
 -- Transfer a set of function definitions and merge the output states.
 transferMultiple ctx funcs = do
     logVerbose ("Transferring set of ", length funcs)
-    original <- readSTRef out
+    original <- readSTRef out''
     branches <- mapM (apply ctx original) funcs
     merged <- mergeStates ctx original branches
     let patched = patchState original merged
-    writeSTRef out patched
+    writeSTRef out'' patched
   where
-    out = cOutput ctx
-    apply ctx original f = do
-        writeSTRef out original
-        void (f ctx)
-        readSTRef out
+    out'' = cOutput ctx
+    apply ctx' original f = do
+        writeSTRef out'' original
+        void (f ctx')
+        readSTRef out''
 
 -- Transfer the effects of a single function definition.
 transferFunctionValue ctx funcVal =
@@ -1043,18 +1043,18 @@ transferFunctionValue ctx funcVal =
                 then return () -- TODO: Find a better strategy for recursion
                 else runCached ctx entry (f name entry exit)
   where
-    f _ entry exit ctx = do
-        (states, frame) <- withNewStackFrame ctx entry True (flip dataflow $ entry)
+    f _ entry exit ctx' = do
+        (states, frame) <- withNewStackFrame ctx' entry True (flip dataflow $ entry)
         deps <- readSTRef $ dependencies frame
         let res =
                 case M.lookup exit states of
-                    Just (_, output) -> do
+                    Just (_, output') -> do
                         -- Discard local variables. TODO: track&retain variables declared local in previous scopes?
-                        modified output { sLocalValues = vmEmpty }
+                        modified output' { sLocalValues = vmEmpty }
                     Nothing -> do
                         -- e.g. f() { exit; }
                         unreachableState
-        registerFlowResult ctx entry states deps
+        registerFlowResult ctx' entry states deps
         return (deps, res)
 
 transferExitCode ctx id = do
@@ -1105,8 +1105,8 @@ getCache ctx node = do
   where
     f [] = return Nothing
     f ((deps, value):rest) = do
-        match <- fulfillsDependencies ctx node deps
-        if match
+        match' <- fulfillsDependencies ctx node deps
+        if match'
             then return $ Just value
             else f rest
 
@@ -1191,9 +1191,9 @@ cfValueToVariableValue ctx val =
         CFValueUninitialized -> return emptyVariableValue
 --        _ -> error $ "Unknown value: " ++ show val
   where
-    f val part = do
+    f val' part = do
         next <- computeValue ctx part
-        return $ val `appendVariableValue` next
+        return $ val' `appendVariableValue` next
 
 -- A value can be computed from 0 or more parts, such as x="literal$y$z"
 computeValue ctx part =
@@ -1247,12 +1247,12 @@ literalToVariableValue str = unknownVariableValue {
 
 withoutChanges ctx f = do
     let inp = cInput ctx
-    let out = cOutput ctx
+    let out'' = cOutput ctx
     prevInput <- readSTRef inp
-    prevOutput <- readSTRef out
+    prevOutput <- readSTRef out''
     res <- f
     writeSTRef inp prevInput
-    writeSTRef out prevOutput
+    writeSTRef out'' prevOutput
     return res
 
 -- Get the SpaceStatus for a literal string, i.e. if it needs quoting
@@ -1283,7 +1283,7 @@ dataflow ctx entry = do
         f iterationCount pending states
     readSTRef states
   where
-    graph = cGraph ctx
+    graph' = cGraph ctx
     f 0 _ _ = error $ pleaseReport "DFA did not reach fix point"
     f n pending states = do
         ps <- readSTRef pending
@@ -1315,7 +1315,7 @@ dataflow ctx entry = do
         writeSTRef (cInput ctx) $ input
         writeSTRef (cOutput ctx) $ input
         writeSTRef (cNode ctx) $ node
-        transfer ctx label
+        transfer ctx label'
         newOutput <- readSTRef $ cOutput ctx
         result <-
             if is2plus outgoing
@@ -1331,7 +1331,7 @@ dataflow ctx entry = do
                 then return []
                 else return outgoing
       where
-        (incomingL, _, label, outgoingL) = context graph $ node
+        (incomingL, _, label', outgoingL) = context graph' $ node
         incoming = map snd $ filter isRegular $ incomingL
         outgoing = map snd outgoingL
         isRegular = ((== CFEFlow) . fst)
@@ -1381,21 +1381,21 @@ analyzeControlFlow params t =
 
         -- Now round up all the states from all data flows
         -- (FIXME: this excludes functions that were defined in straggling functions)
-        invocations <- readSTRef $ cInvocations ctx
-        invokedStates <- flattenByNode ctx $ groupByNode $ M.map addDeps invocations
+        invocations' <- readSTRef $ cInvocations ctx
+        invokedStates <- flattenByNode ctx $ groupByNode $ M.map addDeps invocations'
 
         -- Fill in the map with unreachable states for anything we didn't get to
         let baseStates = M.fromDistinctAscList $ map (\c -> (c, (unreachableState, unreachableState))) $ uncurry enumFromTo $ nodeRange $ cfGraph cfg
         let allStates = M.union invokedStates baseStates
 
         -- Convert to external states
-        let nodeToData = M.map (\(a,b) -> (internalToExternal a, internalToExternal b)) allStates
+        let nodeToData' = M.map (\(a,b) -> (internalToExternal a, internalToExternal b)) allStates
 
-        return $ nodeToData `deepseq` CFGAnalysis {
+        return $ nodeToData' `deepseq` CFGAnalysis {
             graph = cfGraph cfg,
             tokenToRange = cfIdToRange cfg,
             tokenToNodes = cfIdToNodes cfg,
-            nodeToData = nodeToData,
+            nodeToData = nodeToData',
             postDominators = cfPostDominators cfg
         }
 
@@ -1415,9 +1415,9 @@ analyzeControlFlow params t =
         let
             (pres, posts) = unzip pairs
         in do
-            pre <- mergeStates ctx (error $ pleaseReport "Null node states") pres
+            pre'' <- mergeStates ctx (error $ pleaseReport "Null node states") pres
             post <- mergeStates ctx (error $ pleaseReport "Null node states") posts
-            return (pre, post)
+            return (pre'', post)
 
     mergePair ctx (node, list) = do
         merged <- mergeAllStates ctx list

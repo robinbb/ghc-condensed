@@ -38,7 +38,6 @@ These checks are a necessary evil/stopgap; long term, automate/replace/remove th
 -- {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TemplateHaskell #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE RecordWildCards #-}
 -- 
@@ -139,8 +138,8 @@ setup _opts@CliOpts{rawopts_=_rawopts, reportspec_=_rspec} _ignoredj = do
   -- This command is not given a journal and should not use _ignoredj;
   -- instead read it ourselves when we are ready.
   putStrLn "Checking your hledger setup.."
-  color <- useColorOnStdout
-  when color $ 
+  color' <- useColorOnStdout
+  when color' $ 
     putStrLn $ "Legend: " <> intercalate ", " [
        good    "good"
       ,neutral "neutral"
@@ -251,10 +250,10 @@ setupHledger = do
 
   pdesc "has a local config file ?"
   let
-    (ok, msg) = case mlf of
+    (ok', msg') = case mlf of
       Just f  -> (Y, f)
       Nothing -> (N, "")
-  i ok msg
+  i ok' msg'
 
   if (isJust muf || isJust mlf) then do
     pdesc "the config file is readable ?"
@@ -333,8 +332,8 @@ setupTerminal meconf = do
 
           when (map toLower (takeBaseName pager) == "more") $ do
             pdesc "the MORE variable is defined ?"
-            mv <- lookupEnv "MORE"
-            case mv of
+            mv' <- lookupEnv "MORE"
+            case mv' of
               Nothing -> i N ""
               Just v  -> i Y v
 
@@ -503,16 +502,16 @@ setupJournal meconf = do
       else p N (concatMap show typesnotfound <> " accounts not found; some reports may not work")
 
       pdesc "commodities/accounts are being checked ?"
-      let strict = isJust $ conflookup (\a -> any (==a) ["-s", "--strict"])
-      if strict
+      let strict' = isJust $ conflookup (\a -> any (==a) ["-s", "--strict"])
+      if strict'
       then i Y "commodities and accounts must be declared"
       else i N "you can use -s to check them"
 
       pdesc "balance assertions are being checked ?"
       let ignoreassertions = isJust $ conflookup (\a -> any (==a) ["-I", "--ignore-assertions"])
       if 
-        | ignoreassertions && not strict -> i N "you can use -s to check them"
-        | not strict -> i Y "you can use -I to ignore them"
+        | ignoreassertions && not strict' -> i N "you can use -s to check them"
+        | not strict' -> i Y "you can use -I to ignore them"
         | otherwise -> i Y "can't ignore assertions (-s in config file)"
 
 ------------------------------------------------------------------------------

@@ -41,19 +41,19 @@ optExprs s = go s
     go (ReturnStat e) = ReturnStat (opt e)
     go (BlockStat ss) = BlockStat (map go ss)
     go (IfStat e s1 s2) = IfStat (optCond e) (go s1) (go s2)
-    go (WhileStat b e s) = WhileStat b (optCond e) (go s)
+    go (WhileStat b e s') = WhileStat b (optCond e) (go s')
     go (ForStat s1 e s2 s3) = ForStat (go s1) (optCond e) (go s2) (go s3)
-    go (ForInStat b v e s) = ForInStat b v (opt e) (go s)
-    go (SwitchStat e cases s) = SwitchStat (opt e)
+    go (ForInStat b v e s'') = ForInStat b v (opt e) (go s'')
+    go (SwitchStat e cases s4) = SwitchStat (opt e)
                                            (map (second go) cases)
-                                           (go s)
+                                           (go s4)
     go (TryStat s1 v s2 s3) = TryStat (go s1) v (go s2) (go s3)
     go (ApplStat e es) = ApplStat (opt e) (map opt es)
     go (UOpStat op e) = UOpStat op (opt e)
-    go (LabelStat lbl s) = LabelStat lbl (go s)
-    go s@(BreakStat{}) = s
-    go s@(ContinueStat{}) = s
-    go (FuncStat n vs s) = FuncStat n vs (go s)
+    go (LabelStat lbl s5) = LabelStat lbl (go s5)
+    go s6@(BreakStat{}) = s6
+    go s7@(ContinueStat{}) = s7
+    go (FuncStat n vs s8) = FuncStat n vs (go s8)
 
  -- remove double negation if we're using the expression in a loop/if condition
 optCond :: JExpr -> JExpr

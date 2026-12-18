@@ -211,9 +211,9 @@ The moving parts are here:
 
 -- | See Note [FractionalLit representation]
 dsFractionalLitToRational :: FractionalLit GhcTc -> Type -> DsM CoreExpr
-dsFractionalLitToRational fl@FL{ fl_signi = signi, fl_exp = exp, fl_exp_base = base } ty
+dsFractionalLitToRational fl@FL{ fl_signi = signi, fl_exp = exp', fl_exp_base = base } ty
   -- We compute "small" rationals here and now
-  | abs exp <= 100
+  | abs exp' <= 100
   = do
     platform <- targetPlatform <$> getDynFlags
     let !val   = rationalFromFractionalLit fl
@@ -234,7 +234,7 @@ dsFractionalLitToRational fl@FL{ fl_signi = signi, fl_exp = exp, fl_exp_base = b
       mkRational <- dsLookupKnownOccId mk_rat_key
       litR <- dsRational signi
       platform <- targetPlatform <$> getDynFlags
-      let litE = mkIntegerExpr platform exp
+      let litE = mkIntegerExpr platform exp'
       return (mkCoreApps (Var mkRational) [litR, litE])
 
 -- | The @Float#@\/@Double#@ Core 'Literal' for a source 'FractionalLit'.
@@ -386,8 +386,8 @@ warnAboutEmptyEnumerations fam_envs fromExpr mThnExpr toExpr
             enumeration = case mThn of
               Nothing  -> [from      .. to]
               Just thn -> [from, thn .. to]
-            wrap :: forall a. (Integral a, Num a) => Integer -> Integer
-            wrap i = toInteger (fromIntegral i :: a)
+            wrap :: forall a'. (Integral a', Num a') => Integer -> Integer
+            wrap i = toInteger (fromIntegral i :: a')
             from = wrap @a from'
             to   = wrap @a to'
             mThn = fmap (wrap @a . fst) mThn'
@@ -433,16 +433,16 @@ getLHsIntegralLit :: LHsExpr GhcTc -> Maybe (Integer, Type)
 -- ^ See if the expression is an 'Integral' literal.
 getLHsIntegralLit (L _ e) = go e
   where
-    go (HsPar _ e)            = getLHsIntegralLit e
+    go (HsPar _ e')            = getLHsIntegralLit e'
     go (HsOverLit _ over_lit) = getIntegralLit over_lit
     go (HsLit _ lit)          = getSimpleIntegralLit lit
 
     -- Remember to look through automatically-added tick-boxes! (#8384)
-    go (XExpr (HsTick _ e))       = getLHsIntegralLit e
-    go (XExpr (HsBinTick _ _ e))  = getLHsIntegralLit e
+    go (XExpr (HsTick _ e''))       = getLHsIntegralLit e''
+    go (XExpr (HsBinTick _ _ e1))  = getLHsIntegralLit e1
 
     -- The literal might be wrapped in a case with -XOverloadedLists
-    go (XExpr (WrapExpr _ e)) = go e
+    go (XExpr (WrapExpr _ e2)) = go e2
     go _ = Nothing
 
 -- | If 'Integral', extract the value and type of the overloaded literal.
@@ -494,9 +494,9 @@ getNormalisedTyconName fam_envs (i,ty)
     | otherwise = Nothing
   where
     normaliseNominal :: FamInstEnvs -> Type -> Type
-    normaliseNominal fam_envs ty
+    normaliseNominal fam_envs' ty'
       = reductionReducedType
-      $ normaliseType fam_envs Nominal ty
+      $ normaliseType fam_envs' Nominal ty'
 
 -- | Convert a pair (Integer, Type) to (Integer, Name) without normalising
 -- the type
@@ -640,8 +640,8 @@ matchLiterals (var :| vars) ty sub_groups
                let s'  = mkFastStringByteString s
              ; mks <- getMkStringIds dsLookupKnownKeyId
              ; let lit  = mkStringExprFSWith mks s'
-             ; let pred = mkApps (Var eq_str) [matchIdExpr var, lit]
-             ; return (mkGuardedMatchResult pred mr) }
+             ; let pred' = mkApps (Var eq_str) [matchIdExpr var, lit]
+             ; return (mkGuardedMatchResult pred' mr) }
     wrap_str_guard _ (l, _) = pprPanic "matchLiterals/wrap_str_guard" (ppr l)
 
 
@@ -684,7 +684,7 @@ hsLitKey _        l                   = pprPanic "hsLitKey" (ppr l)
 
 matchNPats :: NonEmpty MatchId -> Type -> NonEmpty EquationInfoNE -> DsM (MatchResult CoreExpr)
 matchNPats (var :| vars) ty (eqn1 :| eqns)    -- All for the same literal
-  = do  { let (lit, mb_neg, eq_chk) = case firstPat eqn1 of { NPat _ (L _ lit) mb_neg eq_chk -> (lit, mb_neg, eq_chk); _ -> panic "matchNPats: unexpected value" }
+  = do  { let (lit, mb_neg, eq_chk) = case firstPat eqn1 of { NPat _ (L _ lit') mb_neg' eq_chk' -> (lit', mb_neg', eq_chk'); _ -> panic "matchNPats: unexpected value" }
         ; lit_expr <- dsOverLit lit
         ; neg_lit <- case mb_neg of
                             Nothing  -> return lit_expr

@@ -200,10 +200,10 @@ instance Outputable CCallSpec where
           let pCallType = case isFun of
                 ForeignValue    -> text "__ffi_static_ccall_value"
                 ForeignFunction -> text "__ffi_static_ccall"
-              pprUnit ext = case staticTargetUnit ext of
+              pprUnit' ext' = case staticTargetUnit ext' of
                 TargetIsInThisUnit  -> empty
                 TargetIsInThat unit -> ppr unit
-              (srcTxt, pPkgId) = (staticTargetLabel ext, pprUnit ext)
+              (srcTxt, pPkgId) = (staticTargetLabel ext, pprUnit' ext)
           in pCallType
                <> gc_suf
                <+> pPkgId

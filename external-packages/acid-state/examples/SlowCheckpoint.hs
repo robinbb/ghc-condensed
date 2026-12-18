@@ -43,17 +43,17 @@ $(deriveSafeCopy 0 'base ''SlowCheckpoint)
 -- Computing 'last [0..100000000]' takes roughly 2 seconds
 -- on my machine.       XXX Lemmih, 2011-04-26
 setComputationallyHeavyData :: Update SlowCheckpoint ()
-setComputationallyHeavyData = do SlowCheckpoint _slow tick <- get
-                                 put $ SlowCheckpoint (maybe (error "last: empty list") NE.last (NE.nonEmpty [0..100000000])) tick
+setComputationallyHeavyData = do SlowCheckpoint _slow tick' <- get
+                                 put $ SlowCheckpoint (maybe (error "last: empty list") NE.last (NE.nonEmpty [0..100000000])) tick'
 
 tick :: Update SlowCheckpoint Int
-tick = do SlowCheckpoint slow tick <- get
-          put $ SlowCheckpoint slow (tick+1)
-          return tick
+tick = do SlowCheckpoint slow tick' <- get
+          put $ SlowCheckpoint slow (tick'+1)
+          return tick'
 
 askTick :: Query SlowCheckpoint Int
-askTick = do SlowCheckpoint _ tick <- ask
-             return tick
+askTick = do SlowCheckpoint _ tick' <- ask
+             return tick'
 
 $(makeAcidic ''SlowCheckpoint ['setComputationallyHeavyData, 'tick, 'askTick])
 
@@ -89,8 +89,8 @@ main = do putStrLn "SlowCheckpoint test"
     threshold = 5
 
 doTick acid
-    = do tick <- update acid Tick
-         putStrLn $ "Tick: " ++ show tick
+    = do tick' <- update acid Tick
+         putStrLn $ "Tick: " ++ show tick'
 
 timeIt action
     = do t1 <- getCurrentTime

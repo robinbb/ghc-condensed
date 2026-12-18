@@ -426,10 +426,10 @@ gen_Generic_fam_inst gk get_fixity loc
      ; repTy <- tc_mkRepTy gk get_fixity dit arg_ki
 
        -- `rep_name` is a name we generate for the synonym
-     ; mod <- getModule
+     ; mod' <- getModule
      ; let tc_occ  = nameOccName (tyConName tycon)
            rep_occ = case gk of Gen0 -> mkGenR tc_occ; Gen1 -> mkGen1R tc_occ
-     ; rep_name <- newGlobalBinder mod rep_occ Nothing loc
+     ; rep_name <- newGlobalBinder mod' rep_occ Nothing loc
 
      ; let tcv      = tyCoVarsOfTypeList inst_ty
            (tv, cv) = partition isTyVar tcv
@@ -484,7 +484,7 @@ data ArgTyAlg a = ArgTyAlg
 argTyFold :: forall a. TyVar -> ArgTyAlg a -> Type -> a
 argTyFold argVar (ArgTyAlg {ata_rec0 = mkRec0,
                             ata_par1 = mkPar1, ata_rec1 = mkRec1,
-                            ata_comp = mkComp}) =
+                            ata_comp = mkComp'}) =
   -- mkRec0 is the default; use it if there is no interesting structure
   -- (e.g. occurrences of parameters or recursive occurrences)
   \t -> maybe (mkRec0 t) id $ go t where
@@ -506,7 +506,7 @@ argTyFold argVar (ArgTyAlg {ata_rec0 = mkRec0,
       if not interesting then Nothing
         else -- Is the argument the parameter? Special case for mkRec1.
           if Just argVar == getTyVar_maybe beta then Just $ mkRec1 phi
-            else mkComp phi `fmap` go beta -- It must be a composition.
+            else mkComp' phi `fmap` go beta -- It must be a composition.
 
 
 tc_mkRepTy ::  -- Gen0 or Gen1, for Rep or Rep1
@@ -680,8 +680,8 @@ mkComp comp k f g
     --    Reason for k2=*: see Note [Handling kinds in a Rep instance]
     -- But we need to know which way round!
     k1_first = k_first == p_kind_var
-    (k_first, p) = case tyConTyVars comp of { [k_first,_,_,_,p] -> (k_first, p); _ -> panic "mkComp: unexpected value" }
-    p_kind_var = case getTyVar_maybe (tyVarKind p) of { Just p_kind_var -> p_kind_var; _ -> panic "mkComp: unexpected value" }
+    (k_first, p) = case tyConTyVars comp of { [k_first',_,_,_,p'] -> (k_first', p'); _ -> panic "mkComp: unexpected value" }
+    p_kind_var = case getTyVar_maybe (tyVarKind p) of { Just p_kind_var' -> p_kind_var'; _ -> panic "mkComp: unexpected value" }
 
 -- Given the TyCons for each URec-related type synonym, check to see if the
 -- given type is an unlifted type that generics understands. If so, return

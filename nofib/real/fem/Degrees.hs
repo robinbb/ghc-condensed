@@ -38,11 +38,11 @@ ndgrs s =
 getndgr s node =
         [u,v,theta]
         where
-                u = dgrsn_s ! index
-                v = dgrsn_s ! (index + 1)
-                theta = dgrsn_s ! (index + 2)
+                u = dgrsn_s ! index'
+                v = dgrsn_s ! (index' + 1)
+                theta = dgrsn_s ! (index' + 2)
                 dgrsn_s = dgrsn s
-                index = (node-1) * 3 + 1
+                index' = (node-1) * 3 + 1
 
 dgrsn :: (Array Int Int, Array Int Float) -> Array Int Int
 
@@ -88,6 +88,6 @@ a_node s node =
         "   bc = " ++ ( showrj 3 bc) ++ "\n"
         where
         bc    = getnbc s node
-        (u, v, theta) = case getndgr s node of { [u,v,theta] -> (u, v, theta); _ -> error "a_node: unexpected value" }
+        (u, v, theta) = case getndgr s node of { [u',v',theta'] -> (u', v', theta'); _ -> error "a_node: unexpected value" }
 
 

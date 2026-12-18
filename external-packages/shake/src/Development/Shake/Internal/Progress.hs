@@ -96,34 +96,34 @@ newtype Mealy i a = Mealy {runMealy :: i -> (a, Mealy i a)}
 
 instance Functor (Mealy i) where
     fmap f (Mealy m) = Mealy $ \i -> case m i of
-        (x, m) -> (f x, fmap f m)
+        (x, m') -> (f x, fmap f m')
 
 instance Applicative (Mealy i) where
     pure x = let r = Mealy (const (x, r)) in r
     Mealy mf <*> Mealy mx = Mealy $ \i -> case mf i of
-        (f, mf) -> case mx i of
-            (x, mx) -> (f x, mf <*> mx)
+        (f, mf') -> case mx i of
+            (x, mx') -> (f x, mf' <*> mx')
 
 echoMealy :: Mealy i i
 echoMealy = Mealy (,echoMealy)
 
 scanMealy :: (a -> b -> a) -> a -> Mealy i b -> Mealy i a
 scanMealy f z (Mealy m) = Mealy $ \i -> case m i of
-    (x, m) -> let z2 = f z x in (z2, scanMealy f z2 m)
+    (x, m') -> let z2 = f z x in (z2, scanMealy f z2 m')
 
 
 ---------------------------------------------------------------------
 -- MEALY UTILITIES
 
 oldMealy :: a -> Mealy i a -> Mealy i (a,a)
-oldMealy old = scanMealy (\(_,old) new -> (old,new)) (old,old)
+oldMealy old = scanMealy (\(_,old') new -> (old',new)) (old,old)
 
 latch :: Mealy i (Bool, a) -> Mealy i a
 latch s = fromJust <$> scanMealy f Nothing s
     where f old (b,v) = Just $ if b then fromMaybe v old else v
 
 iff :: Mealy i Bool -> Mealy i a -> Mealy i a -> Mealy i a
-iff c t f = (\c t f -> if c then t else f) <$> c <*> t <*> f
+iff c t f = (\c' t' f' -> if c' then t' else f') <$> c <*> t <*> f
 
 -- decay'd division, compute a/b, with a decay of f
 -- r' is the new result, r is the last result
@@ -136,7 +136,7 @@ iff c t f = (\c t f -> if c then t else f) <$> c <*> t <*> f
 -- both streams must only ever increase
 decay :: Double -> Mealy i Double -> Mealy i Double -> Mealy i Double
 decay f a b = scanMealy step 0 $ (,) <$> oldMealy 0 a <*> oldMealy 0 b
-    where step r ((a,a'),(b,b')) = if isNaN r then a' / b' else ((r*b) + f*(a'-a)) / (b + f*(b'-b))
+    where step r ((a'',a'),(b'',b')) = if isNaN r then a' / b' else ((r*b'') + f*(a'-a'')) / (b'' + f*(b'-b''))
 
 
 ---------------------------------------------------------------------
@@ -159,19 +159,19 @@ liftA2' a b f = liftA2 f a b
 message :: Mealy (Double, Progress) (Double, Progress) -> Mealy (Double, Progress) (Double, Double, String)
 message input = liftA3 (,,) time perc debug
     where
-        progress = snd <$> input
+        progress' = snd <$> input
         secs = fst <$> input
-        debug = (\donePerSec ruleTime (todoKnown,todoUnknown) ->
+        debug = (\donePerSec' ruleTime' (todoKnown,todoUnknown) ->
             "Progress: " ++
                 "((known=" ++ showDP 2 todoKnown ++ "s) + " ++
-                "(unknown=" ++ show todoUnknown ++ " * time=" ++ showDP 2 ruleTime ++ "s)) " ++
-                "(rate=" ++ showDP 2 donePerSec ++ "))")
-            <$> donePerSec <*> ruleTime <*> (timeTodo <$> progress)
+                "(unknown=" ++ show todoUnknown ++ " * time=" ++ showDP 2 ruleTime' ++ "s)) " ++
+                "(rate=" ++ showDP 2 donePerSec' ++ "))")
+            <$> donePerSec <*> ruleTime <*> (timeTodo <$> progress')
 
         -- Number of seconds work completed in this build run
         -- Ignores timeSkipped which would be more truthful, but it makes the % drop sharply
         -- which isn't what users want
-        done = timeBuilt <$> progress
+        done = timeBuilt <$> progress'
 
         -- Work done per second, don't divide by 0 and don't update if 'done' doesn't change
         donePerSec = iff ((==) 0 <$> done) (pure 1) perSecStable
@@ -191,16 +191,16 @@ message input = liftA3 (,,) time perc debug
                     | otherwise = ((w1 *. x1) + (w2 *. x2)) / intToDouble (w1+w2)
                     where i *. d = if i == 0 then 0 else intToDouble i * d -- since d might be NaN
 
-                f divide time count = let xs = count <$> progress in liftA2 (,) xs $ divide (time <$> progress) (intToDouble <$> xs)
+                f divide time' count = let xs = count <$> progress' in liftA2 (,) xs $ divide (time' <$> progress') (intToDouble <$> xs)
 
         -- Number of seconds work remaining, ignoring multiple threads
-        todo = f <$> progress <*> ruleTime
-            where f Progress{..} ruleTime = fst timeTodo + (fromIntegral (snd timeTodo) * ruleTime)
+        todo = f <$> progress' <*> ruleTime
+            where f Progress{..} ruleTime'' = fst timeTodo + (fromIntegral (snd timeTodo) * ruleTime'')
 
         -- Display information
         time = liftA2 (/) todo donePerSec
         perc = iff ((==) 0 <$> done) (pure 0) $
-            liftA2' done todo $ \done todo -> 100 * done / (done + todo)
+            liftA2' done todo $ \done'' todo' -> 100 * done'' / (done'' + todo')
 
 
 ---------------------------------------------------------------------
@@ -226,15 +226,15 @@ progressDisplay sample disp prog = do
     disp "Starting..." -- no useful info at this stage
     time <- offsetTime
     catchJust (\x -> if x == ThreadKilled then Just () else Nothing)
-        (loop time $ message echoMealy)
+        (loop' time $ message echoMealy)
         (const $ do t <- time; disp $ "Finished in " ++ showDuration t)
     where
-        loop :: IO Double -> Mealy (Double, Progress) (Double, Double, String) -> IO ()
-        loop time mealy = do
+        loop' :: IO Double -> Mealy (Double, Progress) (Double, Double, String) -> IO ()
+        loop' time mealy = do
             sleep sample
             p <- prog
             t <- time
-            ((secs,perc,_debug), mealy)<- pure $ runMealy mealy (t, p)
+            ((secs,perc,_debug), mealy')<- pure $ runMealy mealy (t, p)
             -- putStrLn _debug
             let done = countSkipped p + countBuilt p
             let todo = done + countUnknown p + countTodo p
@@ -242,7 +242,7 @@ progressDisplay sample disp prog = do
                 "Running for " ++ showDurationSecs t ++ " [" ++ show done ++ "/" ++ show todo ++ "]" ++
                 ", predicted " ++ formatMessage secs perc ++
                 maybe "" (", Failure! " ++) (isFailure p)
-            loop time mealy
+            loop' time mealy'
 
 
 data ProgressEntry = ProgressEntry
@@ -275,13 +275,13 @@ writeProgressReport out (map (second progressReplay) -> xs)
 
 
 generateSummary :: [(FilePath, [ProgressEntry])] -> [String]
-generateSummary xs = flip concatMap xs $ \(file,xs) ->
-    ["# " ++ file, f xs "Seconds" idealSecs actualSecs, f xs "Percent" idealPerc actualPerc]
+generateSummary xs = flip concatMap xs $ \(file,xs') ->
+    ["# " ++ file, f xs' "Seconds" idealSecs actualSecs, f xs' "Percent" idealPerc actualPerc]
     where
         levels = [100,90,80,50]
-        f xs lbl ideal actual = lbl ++ ": " ++ intercalate ", "
-            [show l ++ "% within " ++ show (ceiling $ maximum $ 0 : take ((length xs * l) `div` 100) diff) | l <- levels]
-            where diff = sort [abs $ ideal x - actual x | x <- xs]
+        f xs'' lbl ideal actual = lbl ++ ": " ++ intercalate ", "
+            [show l ++ "% within " ++ show (ceiling $ maximum $ 0 : take ((length xs'' * l) `div` 100) diff) | l <- levels]
+            where diff = sort [abs $ ideal x - actual x | x <- xs'']
 
 
 generateHTML :: [(FilePath, [ProgressEntry])] -> IO LBS.ByteString
@@ -342,7 +342,7 @@ progressProgram = do
     exe <- findExecutable "shake-progress"
     case exe of
         Nothing -> pure $ const $ pure ()
-        Just exe -> do
+        Just exe' -> do
             lastArgs <- newIORef Nothing -- the arguments we passed to shake-progress last time
             pure $ \msg -> do
                 let failure = " Failure! " `isInfixOf` msg
@@ -353,7 +353,7 @@ progressProgram = do
                           | otherwise = "Normal"
                 let args = ["--title=" ++ msg, "--state=" ++ state] ++ ["--value=" ++ perc | perc /= ""]
                 same <- atomicModifyIORef lastArgs $ \old -> (Just args, old == Just args)
-                unless same $ void $ rawSystem exe args
+                unless same $ void $ rawSystem exe' args
 
 
 -- | A simple method for displaying progress messages, suitable for using as 'Development.Shake.shakeProgress'.

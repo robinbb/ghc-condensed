@@ -38,7 +38,6 @@ Library
 
   GHC-options:
     -Wall
-    -Wno-name-shadowing
 
   if impl(GHC >= 8.0)
     GHC-options:

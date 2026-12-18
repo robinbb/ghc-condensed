@@ -201,8 +201,8 @@ floatBind (Rec pairs)
       | otherwise         -- Note [Floating out of Rec rhss]
       = case (floatRhs name rhs) of { (fs, rhs_floats, rhs') ->
         case (partitionByLevel dest_lvl rhs_floats) of { (rhs_floats', heres) ->
-        case (splitRecFloats heres) of { (ul_pairs, pairs, case_heres) ->
-        let pairs' = (name, installUnderLambdas case_heres rhs') : pairs in
+        case (splitRecFloats heres) of { (ul_pairs, pairs'', case_heres) ->
+        let pairs' = (name, installUnderLambdas case_heres rhs') : pairs'' in
         (fs, rhs_floats', (ul_pairs, pairs')) }}}
       where
         dest_lvl = floatSpecLevel spec
@@ -216,16 +216,16 @@ splitRecFloats :: Bag FloatBind
 splitRecFloats fs
   = go [] [] (bagToList fs)
   where
-    go ul_prs prs (FloatLet (NonRec b r) : fs) | isUnliftedType (idType b)
+    go ul_prs prs (FloatLet (NonRec b r) : fs') | isUnliftedType (idType b)
                                                -- NB: isUnliftedType is OK here as binders always
                                                -- have a fixed RuntimeRep.
                                                , not (isJoinId b)
-                                               = go ((b,r):ul_prs) prs fs
+                                               = go ((b,r):ul_prs) prs fs'
                                                | otherwise
-                                               = go ul_prs ((b,r):prs) fs
-    go ul_prs prs (FloatLet (Rec prs')   : fs) = go ul_prs (prs' ++ prs) fs
-    go ul_prs prs fs                           = (reverse ul_prs, prs,
-                                                  listToBag fs)
+                                               = go ul_prs ((b,r):prs) fs'
+    go ul_prs prs (FloatLet (Rec prs')   : fs'') = go ul_prs (prs' ++ prs) fs''
+    go ul_prs prs fs1                           = (reverse ul_prs, prs,
+                                                  listToBag fs1)
                                                    -- Order only matters for
                                                    -- non-rec
 
@@ -235,8 +235,8 @@ installUnderLambdas floats e
   | isEmptyBag floats = e
   | otherwise         = go e
   where
-    go (Lam b e)                 = Lam b (go e)
-    go e                         = install floats e
+    go (Lam b e')                 = Lam b (go e')
+    go e''                         = install floats e''
 
 ---------------
 floatList :: (a -> (FloatStats, FloatLets, b)) -> [a] -> (FloatStats, FloatLets, [b])
@@ -453,10 +453,10 @@ floatExpr (Case scrut (TB case_bndr case_spec) ty alts)
         -> case floatExpr scrut of { (fse, fde, scrut') ->
            case floatExpr rhs   of { (fsb, fdb, rhs') ->
            let
-             float = unitCaseFloat dest_lvl scrut'
+             float' = unitCaseFloat dest_lvl scrut'
                           case_bndr con [b | TB b _ <- bndrs]
            in
-           (add_stats fse fsb, fde `plusFloats` float `plusFloats` fdb, rhs') }}
+           (add_stats fse fsb, fde `plusFloats` float' `plusFloats` fdb, rhs') }}
         | otherwise
         -> pprPanic "Floating multi-case" (ppr alts)
 
@@ -613,7 +613,7 @@ addTopFloatPairs :: Bag CoreBind -> [(Id,CoreExpr)] -> [(Id,CoreExpr)]
 addTopFloatPairs float_bag prs
   = foldr add prs float_bag
   where
-    add (NonRec b r) prs  = (b,r):prs
+    add (NonRec b r) prs'  = (b,r):prs'
     add (Rec prs1)   prs2 = prs1 ++ prs2
 
 flattenMajor :: MajorEnv -> Bag FloatBind
@@ -705,7 +705,7 @@ wrapTick t (FB tops defns)
 
     wrap_one (FloatLet bind)      = FloatLet (wrap_bind bind)
     wrap_one (FloatCase e b c bs) = FloatCase (maybe_tick e) b c bs
-    wrap_one (FloatTick t)        = FloatTick t  -- Doesn't happen in this pass
+    wrap_one (FloatTick t')        = FloatTick t'  -- Doesn't happen in this pass
 
     maybe_tick
       -- We don't need to wrap an SCC tick around HNFs that we floated out of

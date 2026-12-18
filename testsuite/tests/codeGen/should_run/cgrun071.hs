@@ -47,8 +47,8 @@ slowPopcnt :: Word -> Word
 slowPopcnt x = count' (bitSize x) x 0
   where
     count' 0 _ !acc = acc
-    count' n x acc  = count' (n-1) (x `shiftR` 1)
-                      (acc + if x .&. 1 == 1 then 1 else 0)
+    count' n x' acc  = count' (n-1) (x' `shiftR` 1)
+                      (acc + if x' .&. 1 == 1 then 1 else 0)
 
 test_popCnt = test popcnt slowPopcnt
 test_popCnt8 = test popcnt8 (slowPopcnt . (mask 8 .&.))

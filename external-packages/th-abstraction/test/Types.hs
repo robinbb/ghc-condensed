@@ -190,8 +190,8 @@ gadtRecVanillaCI =
     , constructorVariant    = RecordConstructor ['gadtrec1a, 'gadtrec1b] }
   where
     a             = VarT (mkName "a")
-    (names, v1, v2) = case map mkName ["v1","v2"] of { names@[v1,v2] -> (names, v1, v2); _ -> error "names: unexpected value" }
-    (v1K, v2K) = (\case { [v1K,v2K] -> (v1K, v2K); _ -> error "gadtRecVanillaCI: unexpected value" }) $ map (\n -> kindedTV n starK) names
+    (names, v1, v2) = case map mkName ["v1","v2"] of { names'@[v1',v2'] -> (names', v1', v2'); _ -> error "names: unexpected value" }
+    (v1K, v2K) = (\case { [v1K',v2K'] -> (v1K', v2K'); _ -> error "gadtRecVanillaCI: unexpected value" }) $ map (\n -> kindedTV n starK) names
 
 gadtRecFamCI :: ConstructorInfo
 gadtRecFamCI =
@@ -205,4 +205,4 @@ gadtRecFamCI =
     , constructorStrictness = [notStrictAnnot, notStrictAnnot]
     , constructorVariant    = RecordConstructor ['famRec1, 'famRec2] }
   where
-    (cTy, dTy) = case map (VarT . mkName) ["c", "d"] of { [cTy,dTy] -> (cTy, dTy); _ -> error "gadtRecFamCI: unexpected value" }
+    (cTy, dTy) = case map (VarT . mkName) ["c", "d"] of { [cTy',dTy'] -> (cTy', dTy'); _ -> error "gadtRecFamCI: unexpected value" }

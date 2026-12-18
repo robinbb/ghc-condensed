@@ -667,5 +667,5 @@ bestSourceNote accept_outside_loc this_file ticks
       = partition ((this_file ==) . srcSpanFile . fst)
       $ mapMaybe source_location ticks
 
-    source_location (SourceNote span name) = Just (span, name)
+    source_location (SourceNote span' name) = Just (span', name)
     source_location _                      = Nothing

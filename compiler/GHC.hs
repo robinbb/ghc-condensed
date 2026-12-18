@@ -773,11 +773,11 @@ setProgramDynFlags_ invalidate_needed dflags = do
         old_unit_env <- ue_setFlags dflags0 . hsc_unit_env <$> getSession
 
         home_unit_graph <- forM (ue_home_unit_graph old_unit_env) $ \homeUnitEnv -> do
-          let dflags = homeUnitEnv_dflags homeUnitEnv
+          let dflags' = homeUnitEnv_dflags homeUnitEnv
               old_hpt = homeUnitEnv_hpt homeUnitEnv
               home_units = HUG.allUnits (ue_home_unit_graph old_unit_env)
 
-          (unit_state,home_unit,mconstants) <- liftIO $ initUnits logger dflags (ue_uic old_unit_env) home_units
+          (unit_state,home_unit,mconstants) <- liftIO $ initUnits logger dflags' (ue_uic old_unit_env) home_units
 
           updated_dflags <- liftIO $ updatePlatformConstants dflags0 mconstants
           pure HomeUnitEnv
@@ -1143,9 +1143,9 @@ addTarget target
 -- | Remove a target
 removeTarget :: GhcMonad m => TargetId -> m ()
 removeTarget target_id
-  = modifySession (\h -> h{ hsc_targets = filter (hsc_targets h) })
+  = modifySession (\h -> h{ hsc_targets = filter' (hsc_targets h) })
   where
-   filter targets = [ t | t@Target { targetId = id } <- targets, id /= target_id ]
+   filter' targets = [ t | t@Target { targetId = id' } <- targets, id' /= target_id ]
 
 -- | Attempts to guess what 'Target' a string refers to.  This function
 -- implements the @--make@/GHCi command-line syntax for filenames:
@@ -1196,8 +1196,8 @@ guessTargetId str
         if exists
            then pure (TargetFile hs_file Nothing)
            else do
-          exists <- liftIO $ doesFileExist lhs_file
-          if exists
+          exists' <- liftIO $ doesFileExist lhs_file
+          if exists'
              then pure (TargetFile lhs_file Nothing)
              else do
             if looksLikeModuleName file
@@ -1336,10 +1336,10 @@ type TypecheckedSource = LHsBinds GhcTc
 -- This function ignores boot modules and requires that there is only one
 -- non-boot module with the given name.
 getModSummary :: GhcMonad m => Module -> m ModSummary
-getModSummary mod = do
+getModSummary mod' = do
    mg <- liftM hsc_mod_graph getSession
    let mods_by_name = [ ms | ms <- mgModSummaries mg
-                      , ms_mod ms == mod
+                      , ms_mod ms == mod'
                       , isBootSummary ms == NotBoot ]
    case mods_by_name of
      [] -> do dflags <- getDynFlags
@@ -1464,12 +1464,12 @@ compileCore simplify fn = do
    -- Then find dependencies
    modGraph <- depanal [] True
    case find ((== fn) . msHsFilePath) (mgModSummaries modGraph) of
-     Just modSummary -> do
+     Just modSummary' -> do
        -- Now we have the module name;
        -- parse, typecheck and desugar the module
        (tcg, mod_guts) <- -- TODO: space leaky: call hsc* directly?
          MC.mask $ \ restore ->
-           do pm <- restore $ parseModule modSummary
+           do pm <- restore $ parseModule modSummary'
               tm <- restore $ typecheckModule StartAndKeepRunningTcMPlugins pm
               let tcg = fst (tm_internals tm)
               (,) tcg . coreModule <$> restore (desugarModule tm)
@@ -1510,7 +1510,7 @@ compileCore simplify fn = do
          }
 
 isDictonaryId :: Id -> Bool
-isDictonaryId id = isDictTy (idType id)
+isDictonaryId id' = isDictTy (idType id')
 
 -- | Looks up a global name: that is, any top-level name in any
 -- visible module.  Unlike 'lookupName', lookupGlobalName does not use
@@ -1617,8 +1617,8 @@ getModuleSourceAndFlags m = do
 -- your session is fully initialised.
 -- Throws a 'GHC.Driver.Env.SourceError' on parse error.
 getTokenStream :: ModSummary -> IO [Located Token]
-getTokenStream mod = do
-  (sourceFile, source, dflags) <- getModuleSourceAndFlags mod
+getTokenStream mod' = do
+  (sourceFile, source, dflags) <- getModuleSourceAndFlags mod'
   let startLoc = mkRealSrcLoc (mkFastString sourceFile) 1 1
   case lexTokenStream (initParserOpts dflags) source startLoc of
     POk _ ts    -> return ts
@@ -1628,8 +1628,8 @@ getTokenStream mod = do
 -- This function allows reconstructing the source completely with
 -- 'showRichTokenStream'.
 getRichTokenStream :: ModSummary -> IO [(Located Token, String)]
-getRichTokenStream mod = do
-  (sourceFile, source, dflags) <- getModuleSourceAndFlags mod
+getRichTokenStream mod' = do
+  (sourceFile, source, dflags) <- getModuleSourceAndFlags mod'
   let startLoc = mkRealSrcLoc (mkFastString sourceFile) 1 1
   case lexTokenStream (initParserOpts dflags) source startLoc of
     POk _ ts    -> return $ addSourceToTokens startLoc source ts
@@ -1641,8 +1641,8 @@ getRichTokenStream mod = do
 addSourceToTokens :: RealSrcLoc -> StringBuffer -> [Located Token]
                   -> [(Located Token, String)]
 addSourceToTokens _ _ [] = []
-addSourceToTokens loc buf (t@(L span _) : ts)
-    = case span of
+addSourceToTokens loc buf (t@(L span' _) : ts)
+    = case span' of
       UnhelpfulSpan _ -> (t,"") : addSourceToTokens loc buf ts
       GeneratedSrcSpan _ -> (t,"") : addSourceToTokens loc buf ts
       RealSrcSpan s _ -> (t,str) : addSourceToTokens newLoc newBuf ts
@@ -1650,11 +1650,11 @@ addSourceToTokens loc buf (t@(L span _) : ts)
           (newLoc, newBuf, str) = go "" loc buf
           start = realSrcSpanStart s
           end = realSrcSpanEnd s
-          go acc loc buf | loc < start = go acc nLoc nBuf
-                         | start <= loc && loc < end = go (ch:acc) nLoc nBuf
-                         | otherwise = (loc, buf, reverse acc)
-              where (ch, nBuf) = nextChar buf
-                    nLoc = advanceSrcLoc loc ch
+          go acc loc' buf' | loc' < start = go acc nLoc nBuf
+                         | start <= loc' && loc' < end = go (ch:acc) nLoc nBuf
+                         | otherwise = (loc', buf', reverse acc)
+              where (ch, nBuf) = nextChar buf'
+                    nLoc = advanceSrcLoc loc' ch
 
 
 -- | Take a rich token stream such as produced from 'getRichTokenStream' and
@@ -1669,18 +1669,18 @@ showRichTokenStream ts = go startLoc ts ""
           getFile (RealSrcSpan s _ : _) = srcSpanFile s
           startLoc = mkRealSrcLoc sourceFile 1 1
           go _ [] = id
-          go loc ((L span _, str):ts)
-              = case span of
-                UnhelpfulSpan _ -> go loc ts
-                GeneratedSrcSpan _ -> go loc ts
+          go loc ((L span' _, str):ts')
+              = case span' of
+                UnhelpfulSpan _ -> go loc ts'
+                GeneratedSrcSpan _ -> go loc ts'
                 RealSrcSpan s _
                  | locLine == tokLine -> ((replicate (tokCol - locCol) ' ') ++)
                                        . (str ++)
-                                       . go tokEnd ts
+                                       . go tokEnd ts'
                  | otherwise -> ((replicate (tokLine - locLine) '\n') ++)
                                . ((replicate (tokCol - 1) ' ') ++)
                               . (str ++)
-                              . go tokEnd ts
+                              . go tokEnd ts'
                   where (locLine, locCol) = (srcLocLine loc, srcLocCol loc)
                         (tokLine, tokCol) = (srcSpanStartLine s, srcSpanStartCol s)
                         tokEnd = realSrcSpanEnd s
@@ -1857,8 +1857,8 @@ obtainTermFromId :: GhcMonad m
                  -> Bool -- ^ Whether to force the expression
                  -> Id
                  -> m Term
-obtainTermFromId bound force id = withSession $ \hsc_env ->
-    liftIO $ GHC.Runtime.Eval.obtainTermFromId hsc_env bound force id
+obtainTermFromId bound force id' = withSession $ \hsc_env ->
+    liftIO $ GHC.Runtime.Eval.obtainTermFromId hsc_env bound force id'
 
 
 -- | Returns the 'TyThing' for a 'Name'.  The 'Name' may refer to any
@@ -1928,7 +1928,7 @@ interpretPackageEnv logger dflags = do
                        probeNullEnv env
                      , probeEnvFile env
                      , probeEnvName env
-                     , cmdLineError env
+                     , cmdLineError' env
                      ]
                  , getEnvVar >>= \env -> msum [
                        probeNullEnv env
@@ -2020,8 +2020,8 @@ interpretPackageEnv logger dflags = do
 
     -- Error reporting
 
-    cmdLineError :: String -> MaybeT IO a
-    cmdLineError env = liftMaybeT . throwGhcExceptionIO . CmdLineError $
+    cmdLineError' :: String -> MaybeT IO a
+    cmdLineError' env = liftMaybeT . throwGhcExceptionIO . CmdLineError $
       "Package environment " ++ show env ++ " not found"
 
     envError :: String -> MaybeT IO a

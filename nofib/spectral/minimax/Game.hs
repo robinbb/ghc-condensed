@@ -39,9 +39,9 @@ opposite _ = error "opposite: unexpected argument"
 best :: Player -> [Board] -> [Evaluation] -> Move
 best f (b:bs) (s:ss) = best' b s bs ss
         where
-        best' b s [] [] = (b,s)
-        best' b s (b':bs) (s':ss) | s==(f s s') = best' b s bs ss
-                                  | otherwise       = best' b' s' bs ss
+        best' b'' s'' [] [] = (b'',s'')
+        best' b1 s1 (b':bs') (s':ss') | s1==(f s1 s') = best' b1 s1 bs' ss'
+                                  | otherwise       = best' b' s' bs' ss'
         best' _ _ _ _ = error "best': unexpected arguments"
 best _ _ _ = error "best: unexpected arguments"
 

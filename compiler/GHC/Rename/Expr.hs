@@ -399,11 +399,11 @@ rnExpr (NegApp _ e _)
 
 rnExpr (HsGetField _ e f)
  = do { (getField, fv_getField) <- lookupSyntaxName getFieldClassOpOcc
-      ; (e, fv_e) <- rnLExpr e
+      ; (e', fv_e) <- rnLExpr e
       ; let f' = rnDotFieldOcc <$> f
       ; return ( mkExpandedExpr
-                   (HsGetField noExtField e f')
-                   (mkGetField getField e (fmap (unLoc . dfoLabel) f'))
+                   (HsGetField noExtField e' f')
+                   (mkGetField getField e' (fmap (unLoc . dfoLabel) f'))
                , fv_e `plusFN` fv_getField ) }
 
 rnExpr (HsProjection _ fs)
@@ -449,7 +449,7 @@ rnExpr (HsPragE x prag expr)
        ; return (HsPragE x (rn_prag prag) expr', fvs_expr) }
   where
     rn_prag :: HsPragE GhcPs -> HsPragE GhcRn
-    rn_prag (HsPragSCC x ann) = HsPragSCC x $ rnStringLit ann
+    rn_prag (HsPragSCC x' ann) = HsPragSCC x' $ rnStringLit ann
 
 rnExpr (HsLam x lam_variant matches)
   = do { (matches', fvs_ms) <- rnMatchGroup (LamAlt lam_variant) rnLExpr matches
@@ -461,7 +461,7 @@ rnExpr (HsCase _ expr matches)
        ; return (HsCase CaseAlt new_expr new_matches, e_fvs `plusFN` ms_fvs) }
 
 rnExpr (HsLet _ binds expr)
-  = rnLocalBindsAndThen binds $ \binds' _ -> do
+  = rnLocalBindsAndThen True binds $ \binds' _ -> do
       { (expr',fvExpr) <- rnLExpr expr
       ; return (HsLet noExtField binds' expr', fvExpr) }
 
@@ -523,11 +523,11 @@ rnExpr (RecordUpd { rupd_expr = L l expr, rupd_flds = rbinds })
       -- 'OverloadedRecordUpdate' is not in effect. Regular record update.
       RegularRecUpdFields { recUpdFields = flds } ->
         do  { (e, fv_e) <- rnExpr expr
-            ; (parents, flds, fv_flds) <- rnHsRecUpdFields flds
+            ; (parents, flds', fv_flds) <- rnHsRecUpdFields flds
             ; let upd_flds =
                     RegularRecUpdFields
                     { xRecUpdFields = parents
-                    , recUpdFields  = flds }
+                    , recUpdFields  = flds' }
             ; return ( RecordUpd noExtField (L l e) upd_flds
                      , fv_e `plusFN` fv_flds ) }
 
@@ -565,9 +565,9 @@ rnExpr (HsMultiIf _ alts)
   = do { (alts', fvs) <- mapFvRn (rnGRHS IfAlt rnLExpr) alts
        ; return (HsMultiIf noExtField alts', fvs) }
 
-rnExpr (ArithSeq _ _ seq)
+rnExpr (ArithSeq _ _ seq')
   = do { opt_OverloadedLists <- xoptM LangExt.OverloadedLists
-       ; (new_seq, fvs) <- rnArithSeq seq
+       ; (new_seq, fvs) <- rnArithSeq seq'
        ; if opt_OverloadedLists
            then do {
             ; (from_list_name, fvs') <- lookupSyntax fromListClassOpOcc
@@ -1006,11 +1006,16 @@ rnStmt ctxt rnBody (L loc (BindStmt _ pat (L lb body))) thing_inside
        -- fv_expr shouldn't really be filtered by the rnPatsAndThen
         -- but it does not matter because the names are unique
 
-rnStmt _ _ (L loc (LetStmt _ binds)) thing_inside
-  =     rnLocalBindsAndThen binds $ \binds' _ -> do
+rnStmt ctxt _ (L loc (LetStmt _ binds)) thing_inside
+  =     rnLocalBindsAndThen check_shadow binds $ \binds' _ -> do
         { (thing, fvs) <- thing_inside (collectLocalBinders CollNoDictBinders binds')
         ; return ( ([L loc (LetStmt noAnn binds')], thing)
                  , fvs) }
+  where
+    -- See Note [Shadowing at the GHCi prompt] in GHC.Rename.Bind
+    check_shadow = case ctxt of
+                     HsDoStmt GhciStmtCtxt -> False
+                     _                     -> True
 
 rnStmt ctxt _ (L loc (ParStmt _ segs _ _)) thing_inside
   = do  { -- A parallel list comprehension zips with the standard mzip: list
@@ -1081,11 +1086,11 @@ rnParallelStmts ctxt return_op segs thing_inside
             -> LocalRdrEnv
             -> [Name] -> NonEmpty (ParStmtBlock GhcPs GhcPs)
             -> RnM ((parStmtBlocks, thing), FreeNames)
-    rn_segs cons env bndrs_so_far (ParStmtBlock x stmts _ _ :| segs)
+    rn_segs cons env bndrs_so_far (ParStmtBlock x stmts _ _ :| segs'')
       = do { ((stmts', (used_bndrs, segs', thing)), fvs)
                     <- rnStmts ctxt rnExpr stmts $ \ bndrs ->
                        setLocalRdrEnv env       $ do
-                       { ((segs', thing), fvs) <- rn_segs1 env (bndrs ++ bndrs_so_far) segs
+                       { ((segs', thing), fvs) <- rn_segs1 env (bndrs ++ bndrs_so_far) segs''
                        ; let used_bndrs = filter (`elemNameSet` fvs) bndrs
                        ; return ((used_bndrs, segs', thing), fvs) }
 
@@ -1232,9 +1237,9 @@ okStmt, okDoStmt, okCompStmt, okParStmt
 okStmt dflags ctxt stmt
   = case ctxt of
       PatGuard {}        -> okPatGuardStmt stmt
-      ParStmtCtxt ctxt   -> okParStmt  dflags ctxt stmt
+      ParStmtCtxt ctxt'   -> okParStmt  dflags ctxt' stmt
       HsDoStmt flavour   -> okDoFlavourStmt dflags flavour ctxt stmt
-      TransStmtCtxt ctxt -> okStmt dflags ctxt stmt
+      TransStmtCtxt ctxt'' -> okStmt dflags ctxt'' stmt
 
 okDoFlavourStmt
   :: DynFlags -> HsDoFlavour -> HsStmtContextRn
@@ -1346,8 +1351,8 @@ getMonadFailOp :: HsStmtContextRn -> RnM (FailOperator GhcRn, FreeNames) -- Synt
 getMonadFailOp ctxt
  = do { xOverloadedStrings <- fmap (xopt LangExt.OverloadedStrings) getDynFlags
       ; xStdNames <- fmap (gopt Opt_StandardSyntaxNames) getDynFlags
-      ; (fail, fvs) <- reallyGetMonadFailOp (not xStdNames) xOverloadedStrings
-      ; return (Just fail, fvs)
+      ; (fail', fvs) <- reallyGetMonadFailOp (not xStdNames) xOverloadedStrings
+      ; return (Just fail', fvs)
       }
   where
     reallyGetMonadFailOp rebindableSyntax overloadedStrings
@@ -1427,10 +1432,10 @@ mkProjection :: Name -> Name -> NonEmpty FieldLabelString -> HsExpr GhcRn
 mkProjection getFieldName circName (field :| fields) = foldl' f (proj field) fields
   where
     f :: HsExpr GhcRn -> FieldLabelString -> HsExpr GhcRn
-    f acc field = genHsApps circName $ map wrapGenSpan [proj field, acc]
+    f acc field' = genHsApps circName $ map wrapGenSpan [proj field', acc]
 
     proj :: FieldLabelString -> HsExpr GhcRn
-    proj (FieldLabelString f) = genHsVar getFieldName `genAppType` genHsTyLit f
+    proj (FieldLabelString f') = genHsVar getFieldName `genAppType` genHsTyLit f'
 
 -- mkProjUpdateSetField calculates functions representing dot notation record updates.
 -- e.g. Suppose an update like foo.bar = 1.
@@ -1450,7 +1455,7 @@ mkProjUpdateSetField get_field set_field (L _ (HsFieldBind { hfbLHS = (L _ (Fiel
           -- setField@"foo" (a) (setField@"bar" (getField @"foo" (a))(setField@"baz" (getField @"bar" (getField @"foo" (a)))(setField@"quux" (getField @"baz" (getField @"bar" (getField @"foo" (a))))(quux))))
 
 mkRecordDotUpd :: Name -> Name -> LHsExpr GhcRn -> [LHsRecUpdProj GhcRn] -> HsExpr GhcRn
-mkRecordDotUpd get_field set_field exp updates = foldl' fieldUpdate (unLoc exp) updates
+mkRecordDotUpd get_field set_field exp' updates = foldl' fieldUpdate (unLoc exp') updates
   where
     fieldUpdate :: HsExpr GhcRn -> LHsRecUpdProj GhcRn -> HsExpr GhcRn
     fieldUpdate acc lpu =  unLoc $ (mkProjUpdateSetField get_field set_field lpu) (wrapGenSpan acc)
@@ -1462,10 +1467,10 @@ rnHsUpdProjs us = do
   where
     rnRecUpdProj :: LHsRecUpdProj GhcPs -> RnM (LHsRecUpdProj GhcRn, FreeNames)
     rnRecUpdProj (L l (HsFieldBind _ fs arg pun))
-      = do { (arg, fv) <- rnLExpr arg
+      = do { (arg', fv) <- rnLExpr arg
            ; return $
                (L l (HsFieldBind {
                          hfbAnn = noAnn
                        , hfbLHS = fmap rnFieldLabelStrings fs
-                       , hfbRHS = arg
+                       , hfbRHS = arg'
                        , hfbPun = pun }), fv ) }

@@ -48,10 +48,10 @@ actually float any bindings downwards from the top-level.
 floatInwards :: Platform -> CoreProgram -> CoreProgram
 floatInwards platform binds = map (fi_top_bind platform) binds
   where
-    fi_top_bind platform (NonRec binder rhs)
-      = NonRec binder (fiExpr platform [] (freeVars rhs))
-    fi_top_bind platform (Rec pairs)
-      = Rec [ (b, fiExpr platform [] (freeVars rhs)) | (b, rhs) <- pairs ]
+    fi_top_bind platform' (NonRec binder rhs)
+      = NonRec binder (fiExpr platform' [] (freeVars rhs))
+    fi_top_bind platform'' (Rec pairs)
+      = Rec [ (b, fiExpr platform'' [] (freeVars rhs)) | (b, rhs) <- pairs ]
 
 
 {-
@@ -161,7 +161,7 @@ fiExpr platform to_drop (_, AnnCast expr (co_ann, co))
     (drop_here, e_drop)
       = case sepBindsByDropPoint platform False to_drop
                (freeVarsOfAnn co_ann) [freeVarsOf expr] of
-          (here, [drop]) -> (here, drop)
+          (here, [drop']) -> (here, drop')
           _ -> panic "fiExpr: Cast"
 
 {-
@@ -203,9 +203,9 @@ fiExpr platform to_drop ann_expr@(_,AnnApp {})
 
     add_arg :: FreeVarSet -> CoreExprWithFVs -> (FreeVarSet,FreeVarSet)
     -- We can't float into some arguments, so put them into the here_fvs
-    add_arg here_fvs (arg_fvs, arg)
-      | noFloatIntoArg arg = (here_fvs `unionDVarSet` arg_fvs, emptyDVarSet)
-      | otherwise          = (here_fvs, arg_fvs)
+    add_arg here_fvs' (arg_fvs', arg)
+      | noFloatIntoArg arg = (here_fvs' `unionDVarSet` arg_fvs', emptyDVarSet)
+      | otherwise          = (here_fvs', arg_fvs')
 
 {- Note [Dead bindings]
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -367,7 +367,7 @@ fiExpr platform to_drop lam@(_, AnnLam _ _)
 
     -- Why sepBindsByDropPoint? Because of potential capture
     -- See Note [Shadowing and name capture]
-    (drop_here, body_drop) = (\case { (drop_here, [body_drop]) -> (drop_here, body_drop); _ -> panic "fiExpr: unexpected value" }) $ sepBindsByDropPoint platform False to_drop
+    (drop_here, body_drop) = (\case { (drop_here', [body_drop']) -> (drop_here', body_drop'); _ -> panic "fiExpr: unexpected value" }) $ sepBindsByDropPoint platform False to_drop
                                   (mkDVarSet bndrs) [body_fvs]
 
 {-
@@ -542,7 +542,7 @@ fiExpr platform to_drop (_, AnnCase scrut case_bndr _ [AnnAlt con alt_bndrs rhs]
     (shared_binds, scrut_binds, rhs_binds)
        = case sepBindsByDropPoint platform False to_drop
                           all_bndrs [scrut_fvs, rhs_fvs] of
-           (shared, [scrut, rhs]) -> (shared, scrut, rhs)
+           (shared, [scrut'', rhs']) -> (shared, scrut'', rhs')
            _ -> panic "fiExpr: Case of one alternative"
 
 fiExpr platform to_drop (_, AnnCase scrut case_bndr ty alts)
@@ -557,7 +557,7 @@ fiExpr platform to_drop (_, AnnCase scrut case_bndr ty alts)
        = case sepBindsByDropPoint platform False to_drop
                   all_alt_bndrs [scrut_fvs, all_alt_fvs] of
              -- all_alt_bndrs: see Note [Shadowing and name capture]
-           (here, [scrut, alts]) -> (here, scrut, alts)
+           (here, [scrut', alts']) -> (here, scrut', alts')
            _ -> panic "fiExpr: Case"
 
         -- Float into the alts with the is_case flag set
@@ -577,7 +577,7 @@ fiExpr platform to_drop (_, AnnCase scrut case_bndr ty alts)
     all_alt_fvs :: DVarSet
     all_alt_fvs = foldr unionDVarSet (unitDVarSet case_bndr) alts_fvs
 
-    fi_alt to_drop (AnnAlt con args rhs) = Alt con args (fiExpr platform to_drop rhs)
+    fi_alt to_drop' (AnnAlt con args rhs) = Alt con args (fiExpr platform to_drop' rhs)
 
 ------------------
 fiBind :: Platform
@@ -589,18 +589,18 @@ fiBind :: Platform
           , FloatInBind      -- The binding itself
           , RevFloatInBinds) -- Land these after
 
-fiBind platform to_drop (AnnNonRec id ann_rhs@(rhs_fvs, rhs)) body_fvs
+fiBind platform to_drop (AnnNonRec id' ann_rhs@(rhs_fvs, rhs)) body_fvs
   = ( shared_binds          -- Land these before
                             -- See Note [extra_fvs (1)] and Note [extra_fvs (2)]
-    , FB (unitDVarSet id) rhs_fvs'         -- The new binding itself
-          (FloatLet (NonRec id rhs'))
+    , FB (unitDVarSet id') rhs_fvs'         -- The new binding itself
+          (FloatLet (NonRec id' rhs'))
     , body_binds )                         -- Land these after
 
   where
-    body_fvs2 = body_fvs `delDVarSet` id
+    body_fvs2 = body_fvs `delDVarSet` id'
 
-    rule_fvs = bndrRuleAndUnfoldingVarsDSet id        -- See Note [extra_fvs (2)]
-    extra_fvs | noFloatIntoRhs NonRecursive id rhs
+    rule_fvs = bndrRuleAndUnfoldingVarsDSet id'        -- See Note [extra_fvs (2)]
+    extra_fvs | noFloatIntoRhs NonRecursive id' rhs
               = rule_fvs `unionDVarSet` rhs_fvs
               | otherwise
               = rule_fvs
@@ -612,11 +612,11 @@ fiBind platform to_drop (AnnNonRec id ann_rhs@(rhs_fvs, rhs)) body_fvs
     (shared_binds, rhs_binds, body_binds)
         = case sepBindsByDropPoint platform False to_drop
                            extra_fvs [rhs_fvs, body_fvs2] of
-            (shared, [rhs, body]) -> (shared, rhs, body)
+            (shared, [rhs'', body]) -> (shared, rhs'', body)
             _ -> panic "fiBind: NonRec"
 
         -- Push rhs_binds into the right hand side of the binding
-    rhs'     = fiRhs platform rhs_binds id ann_rhs
+    rhs'     = fiRhs platform rhs_binds id' ann_rhs
     rhs_fvs' = rhs_fvs `unionDVarSet` floatedBindsFVs rhs_binds `unionDVarSet` rule_fvs
                         -- Don't forget the rule_fvs; the binding mentions them!
 
@@ -638,7 +638,7 @@ fiBind platform to_drop (AnnRec bindings) body_fvs
     (shared_binds, body_binds, rhss_binds)
         = case sepBindsByDropPoint platform False to_drop
                             extra_fvs (body_fvs:rhss_fvs) of
-            (shared, body : rhss) -> (shared, body, rhss)
+            (shared, body : rhss') -> (shared, body, rhss')
             _ -> panic "fiBind: Rec"
 
     rhs_fvs' = unionDVarSets rhss_fvs `unionDVarSet`
@@ -651,8 +651,8 @@ fiBind platform to_drop (AnnRec bindings) body_fvs
             -> [(Id, CoreExpr)]
 
     fi_bind to_drops pairs
-      = [ (binder, fiRhs platform to_drop binder rhs)
-        | ((binder, rhs), to_drop) <- zipEqual pairs to_drops ]
+      = [ (binder, fiRhs platform to_drop' binder rhs)
+        | ((binder, rhs), to_drop') <- zipEqual pairs to_drops ]
 
 ------------------
 fiRhs :: Platform -> RevFloatInBinds -> CoreBndr -> CoreExprWithFVs -> CoreExpr

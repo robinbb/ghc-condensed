@@ -881,7 +881,7 @@ zapLamInfo info@(IdInfo {occInfo = occ, demandInfo = demand})
   where
         -- The "unsafe" occ info is the ones that say I'm not in a lambda
         -- because that might not be true for an unsaturated lambda
-    is_safe_occ occ | isAlwaysTailCalled occ           = False
+    is_safe_occ occ' | isAlwaysTailCalled occ'           = False
     is_safe_occ (OneOcc { occ_in_lam = NotInsideLam }) = False
     is_safe_occ _other                                 = True
 

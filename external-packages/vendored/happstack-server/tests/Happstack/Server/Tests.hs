@@ -177,7 +177,7 @@ cookieHeaderOrderTest =
   "cookie header order test" ~:
     do req <- mkRequest GET "/" [] Map.empty L.empty
        res <- simpleHTTP'' cookieHeaderOrderTestHandler req
-       let pair = case (Map.lookup (B.pack "set-cookie") (rsHeaders res)) of { Just pair -> pair; _ -> error "cookieHeaderOrderTest: unexpected value" }
+       let pair = case (Map.lookup (B.pack "set-cookie") (rsHeaders res)) of { Just pair' -> pair'; _ -> error "cookieHeaderOrderTest: unexpected value" }
        assertEqual "Add cookie wins" False $ B.isInfixOf (B.pack "Max-Age=0")
                                                          (maybe (error "last: empty list") NE.last (NE.nonEmpty (hValue pair)))
 

@@ -352,14 +352,14 @@ removeUnits :: [UnitId] -> RevIndex
                -> (UnitInfoMap, [UnitInfo])
 removeUnits uids index m = go uids (m,[])
   where
-    go [] (m,pkgs) = (m,pkgs)
-    go (uid:uids) (m,pkgs)
-        | Just pkg <- lookupUniqMap m uid
+    go [] (m',pkgs) = (m',pkgs)
+    go (uid:uids') (m'',pkgs)
+        | Just pkg <- lookupUniqMap m'' uid
         = case lookupUniqMap index uid of
-            Nothing    -> go uids (delFromUniqMap m uid, pkg:pkgs)
-            Just rdeps -> go (rdeps ++ uids) (delFromUniqMap m uid, pkg:pkgs)
+            Nothing    -> go uids' (delFromUniqMap m'' uid, pkg:pkgs)
+            Just rdeps -> go (rdeps ++ uids') (delFromUniqMap m'' uid, pkg:pkgs)
         | otherwise
-        = go uids (m,pkgs)
+        = go uids' (m'',pkgs)
 
 -- | Given a 'UnitInfo' from some 'UnitInfoMap', return all entries in 'depends'
 -- which correspond to units that do not exist in the index.

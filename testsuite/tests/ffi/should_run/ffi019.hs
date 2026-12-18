@@ -30,5 +30,5 @@ foreign import ccall "dynamic" call_i :: FunPtr ICall -> ICall
 main = do
   fp <- mkICall f
   call_i fp 3 >>= print
-  fp <- mkWCall g
-  call_w fp 4 >>= print
+  fp' <- mkWCall g
+  call_w fp' 4 >>= print

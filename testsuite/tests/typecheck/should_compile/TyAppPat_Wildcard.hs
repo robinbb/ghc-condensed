@@ -11,7 +11,7 @@ import Data.Int (Int)
 import System.IO (print)
 
 f :: Maybe Int -> Int
-f (Just @_ x) = x
+f (Just @_ x') = x'
 f Nothing = 0
 
 Just @_ x = Just "hello"

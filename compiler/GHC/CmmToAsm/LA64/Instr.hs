@@ -57,7 +57,7 @@ spillSlotToOffset slot
    = stackFrameHeaderSize + spillSlotSize * slot
 
 instance Outputable RegUsage where
-    ppr (RU reads writes) = text "RegUsage(reads:" <+> ppr reads <> comma <+> text "writes:" <+> ppr writes <> char ')'
+    ppr (RU reads' writes) = text "RegUsage(reads:" <+> ppr reads' <> comma <+> text "writes:" <+> ppr writes <> char ')'
 
 -- | Get the registers that are being used by this instruction.
 -- regUsage doesn't need to do any trickery for jumps and such.
@@ -238,7 +238,7 @@ regUsageOfInstr platform instr = case instr of
         -- Is this register interesting for the register allocator?
         interesting :: Platform -> Reg -> Bool
         interesting _        (RegVirtual _)                 = True
-        interesting platform (RegReal (RealRegSingle i))    = freeReg platform i
+        interesting platform' (RegReal (RealRegSingle i))    = freeReg platform' i
 
 -- | Caller-saved registers (according to calling convention)
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -425,17 +425,17 @@ isJumpishInstr instr = case instr of
 -- | Get the `BlockId`s of the jump destinations (if any)
 jumpDestsOfInstr :: Instr -> [BlockId]
 jumpDestsOfInstr (ANN _ i) = jumpDestsOfInstr i
-jumpDestsOfInstr (J t) = [id | TBlock id <- [t]]
+jumpDestsOfInstr (J t) = [id' | TBlock id' <- [t]]
 jumpDestsOfInstr (J_TBL ids _mbLbl _r) = catMaybes ids
-jumpDestsOfInstr (B t) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (BL t _) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (CALL t _) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (CALL36 t) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (TAIL36 _ t) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (BCOND1 _ _ _ t) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (BCOND _ _ _ t) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (BEQZ _ t) = [id | TBlock id <- [t]]
-jumpDestsOfInstr (BNEZ _ t) = [id | TBlock id <- [t]]
+jumpDestsOfInstr (B t) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (BL t _) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (CALL t _) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (CALL36 t) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (TAIL36 _ t) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (BCOND1 _ _ _ t) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (BCOND _ _ _ t) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (BEQZ _ t) = [id' | TBlock id' <- [t]]
+jumpDestsOfInstr (BNEZ _ t) = [id' | TBlock id' <- [t]]
 jumpDestsOfInstr _ = []
 
 -- | Change the destination of this (potential) jump instruction.
@@ -546,7 +546,7 @@ canFallthroughTo insn bid =
   where
     isTargetBid target = case target of
       Nothing -> True
-      Just target -> target == bid
+      Just target' -> target' == bid
 
 -- | Copy the value in a register to another one.
 -- Must work for all register classes.
@@ -566,7 +566,7 @@ takeRegRegMoveInstr _ = Nothing
 
 -- | Make an unconditional jump instruction.
 mkJumpInstr :: BlockId -> [Instr]
-mkJumpInstr id = [TAIL36 (OpReg W64 tmpReg) (TBlock (id))]
+mkJumpInstr id' = [TAIL36 (OpReg W64 tmpReg) (TBlock (id'))]
 
 -- | Decrement @sp@ to allocate stack space.
 mkStackAllocInstr :: Platform -> Int -> [Instr]
@@ -616,12 +616,12 @@ allocMoreStack platform slots proc@(CmmProc info lbl live (ListGraph code)) = do
     new_blockmap :: LabelMap BlockId
     new_blockmap = mapFromList retargetList
 
-    insert_stack_insn (BasicBlock id insns)
-      | Just new_blockid <- mapLookup id new_blockmap =
-        [ BasicBlock id $ alloc ++ [ B (TBlock new_blockid) ],
+    insert_stack_insn (BasicBlock id' insns)
+      | Just new_blockid <- mapLookup id' new_blockmap =
+        [ BasicBlock id' $ alloc ++ [ B (TBlock new_blockid) ],
           BasicBlock new_blockid block' ]
       | otherwise =
-        [ BasicBlock id block' ]
+        [ BasicBlock id' block' ]
       where
         block' = foldr insert_dealloc [] insns
 
@@ -1014,7 +1014,7 @@ isUnsignOp :: Int -> Bool
 isUnsignOp i = (i >= 0)
 
 isNbitEncodeable :: Int -> Integer -> Bool
-isNbitEncodeable n i = let shift = n - 1 in (-1 `shiftL` shift) <= i && i < (1 `shiftL` shift)
+isNbitEncodeable n i = let shift' = n - 1 in (-1 `shiftL` shift') <= i && i < (1 `shiftL` shift')
 
 isEncodeableInWidth :: Width -> Integer -> Bool
 isEncodeableInWidth = isNbitEncodeable . widthInBits

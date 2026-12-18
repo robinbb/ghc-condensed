@@ -116,7 +116,7 @@ ctxSetTop i ctx = ctx { ctxTop = i }
 
 -- | Set source location
 ctxSetSrcSpan :: RealSrcSpan -> ExprCtx -> ExprCtx
-ctxSetSrcSpan span ctx = ctx { ctxSrcSpan = Just span }
+ctxSetSrcSpan span' ctx = ctx { ctxSrcSpan = Just span' }
 
 -- | Update let-no-escape frame
 ctxUpdateLneFrame :: [(Id,Int)] -> [Id] -> ExprCtx -> ExprCtx

@@ -410,13 +410,13 @@ mkCoreTup cs  = mkCoreBoxedTuple cs   -- non-1-tuples are uniform
 --
 -- Alternative number ("alt") starts from 1.
 mkCoreUnboxedSum :: Int -> Int -> [Type] -> CoreExpr -> CoreExpr
-mkCoreUnboxedSum arity alt tys exp
+mkCoreUnboxedSum arity alt tys exp'
   = assert (length tys == arity) $
     assert (alt <= arity) $
     mkCoreConApps (sumDataCon alt arity)
                   (map (Type . getRuntimeRep) tys
                    ++ map Type tys
-                   ++ [exp])
+                   ++ [exp'])
 
 -- | Pattern match on a tuple built by @'mkChunkified' 'mkCoreTup'@, binding the
 -- given variables in the body. Strict in the entire chunked tuple:
@@ -603,7 +603,7 @@ nonExhaustiveGuardsErrorName = err_nm "nonExhaustiveGuardsError"
                                   nonExhaustiveGuardsErrorIdKey nON_EXHAUSTIVE_GUARDS_ERROR_ID
 
 err_nm :: String -> Unique -> Id -> Name
-err_nm str uniq id = mkWiredInIdName gHC_INTERNAL_CONTROL_EXCEPTION_BASE (fsLit str) uniq id
+err_nm str uniq id' = mkWiredInIdName gHC_INTERNAL_CONTROL_EXCEPTION_BASE (fsLit str) uniq id'
 
 rEC_SEL_ERROR_ID, rEC_CON_ERROR_ID :: Id
 pAT_ERROR_ID, nO_METHOD_BINDING_ERROR_ID, nON_EXHAUSTIVE_GUARDS_ERROR_ID :: Id

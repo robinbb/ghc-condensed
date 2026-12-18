@@ -337,7 +337,7 @@ entryHeapCheck :: ClosureInfo
 entryHeapCheck cl_info nodeSet arity args code = do
   platform <- getPlatform
   let
-    node = case nodeSet of
+    node' = case nodeSet of
               Just r  -> CmmReg (CmmLocal r)
               Nothing -> CmmLit (CmmLabel $ staticClosureLabel platform cl_info)
 
@@ -345,7 +345,7 @@ entryHeapCheck cl_info nodeSet arity args code = do
                  Just (_, ArgGen _) -> False
                  _otherwise         -> True
 
-  entryHeapCheck' is_fastf node arity args code
+  entryHeapCheck' is_fastf node' arity args code
 
 -- | lower-level version for "GHC.Cmm.Parser"
 entryHeapCheck' :: Bool           -- is a known function pattern
@@ -354,7 +354,7 @@ entryHeapCheck' :: Bool           -- is a known function pattern
                 -> [LocalReg]     -- Non-void args (empty for thunk)
                 -> FCode ()
                 -> FCode ()
-entryHeapCheck' is_fastf node arity args code
+entryHeapCheck' is_fastf node' arity args code
   = do profile <- getProfile
        let platform = profilePlatform profile
            is_thunk = arity == 0
@@ -371,13 +371,13 @@ entryHeapCheck' is_fastf node arity args code
            -}
            gc_call upd
                | is_thunk
-                 = mkJump profile NativeNodeCall stg_gc_enter1 [node] upd
+                 = mkJump profile NativeNodeCall stg_gc_enter1 [node'] upd
 
                | is_fastf
-                 = mkJump profile NativeNodeCall stg_gc_fun (node : args') upd
+                 = mkJump profile NativeNodeCall stg_gc_fun (node' : args') upd
 
                | otherwise
-                 = mkJump profile Slow stg_gc_fun (node : args') upd
+                 = mkJump profile Slow stg_gc_fun (node' : args') upd
 
        updfr_sz <- getUpdFrameOff
 

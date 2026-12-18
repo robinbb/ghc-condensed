@@ -593,7 +593,7 @@ restrictVarEnv env vs = filterUFM_Directly keep env
     keep u _ = u `elemVarSetByKey` vs
 
 zipVarEnv tyvars tys   = mkVarEnv (zipEqual tyvars tys)
-lookupVarEnv_NF env id = case lookupVarEnv env id of
+lookupVarEnv_NF env id' = case lookupVarEnv env id' of
                          Just xx -> xx
                          Nothing -> panic "lookupVarEnv_NF: Nothing"
 

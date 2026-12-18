@@ -736,9 +736,9 @@ clearPluginModuleNames d =
       }
 
 addPluginModuleNameOption :: String -> DynFlags -> DynFlags
-addPluginModuleNameOption optflag d = d { pluginModNameOpts = (mkModuleName m, option) : (pluginModNameOpts d) }
+addPluginModuleNameOption optflag d = d { pluginModNameOpts = (mkModuleName m, option') : (pluginModNameOpts d) }
   where (m, rest) = break (== ':') optflag
-        option = case rest of
+        option' = case rest of
           [] -> "" -- should probably signal an error
           (_:plug_opt) -> plug_opt -- ignore the ':' from break
 
@@ -831,20 +831,20 @@ updOptLevelChanged n dfs
    extra_gopts  = [ f | (ns,f) <- optLevelFlags, final_n `elem` ns ]
    remove_gopts = [ f | (ns,f) <- optLevelFlags, final_n `notElem` ns ]
 
-   set f (dfs, changed)
-     | gopt f dfs = (dfs, changed)
-     | otherwise = (gopt_set dfs f, True)
+   set f (dfs', changed)
+     | gopt f dfs' = (dfs', changed)
+     | otherwise = (gopt_set dfs' f, True)
 
-   unset f (dfs, changed)
-     | not (gopt f dfs) = (dfs, changed)
-     | otherwise = (gopt_unset dfs f, True)
+   unset f (dfs'', changed)
+     | not (gopt f dfs'') = (dfs'', changed)
+     | otherwise = (gopt_unset dfs'' f, True)
 
    -- Use -O3 for llc/opt when we are compiling with -O2
    llvm_n = if final_n == 2 then 3 else final_n
 
-   setLlvmOptLevel dfs
-     | llvmOptLevel dfs /= llvm_n = (dfs{ llvmOptLevel = llvm_n }, True)
-     | otherwise = (dfs, False)
+   setLlvmOptLevel dfs4
+     | llvmOptLevel dfs4 /= llvm_n = (dfs4{ llvmOptLevel = llvm_n }, True)
+     | otherwise = (dfs4, False)
 
 updOptLevel :: Int -> DynFlags -> DynFlags
 -- ^ Sets the 'DynFlags' to be appropriate to the optimisation level
@@ -950,9 +950,9 @@ safeFlagCheck _ dflags | safeLanguageOn dflags = (dflagsUnset, warns)
     -- Handle illegal flags under safe language.
     (dflagsUnset, warns) = foldl' check_method (dflags, mempty) unsafeFlags
 
-    check_method (df, warns) (ext,loc,test,fix)
-        | test df   = (fix df, safeFailure (loc df) ext :  warns)
-        | otherwise = (df, warns)
+    check_method (df, warns') (ext,loc,test,fix)
+        | test df   = (fix df, safeFailure (loc df) ext :  warns')
+        | otherwise = (df, warns')
 
     safeFailure loc ext
        = L loc $ DriverSafeHaskellIgnoredExtension ext
@@ -1091,8 +1091,8 @@ dynamic_flags_deps = [
 
   , make_ord_flag defGhcFlag "j"     (OptIntSuffix
         (\n -> case n of
-                 Just n
-                     | n > 0     -> upd (\d -> d { parMakeCount = Just (ParMakeThisMany n) })
+                 Just n'
+                     | n' > 0     -> upd (\d -> d { parMakeCount = Just (ParMakeThisMany n') })
                      | otherwise -> addErr "Syntax: -j[n] where n > 0"
                  Nothing -> upd (\d -> d { parMakeCount = Just ParMakeNumProcessors })))
                  -- When the number of parallel builds
@@ -2104,12 +2104,12 @@ customOrUnrecognisedWarning prefix custom =
 
 customOrUnrecognisedWarningAction :: String -> (WarningCategory -> DynP ()) -> String -> DynP ()
 customOrUnrecognisedWarningAction prefix custom flag
-      | validWarningCategory cat = custom cat
+      | validWarningCategory cat' = custom cat'
       | otherwise = unrecognised flag
   where
-    cat = mkWarningCategory (packHText flag)
+    cat' = mkWarningCategory (packHText flag)
 
-    unrecognised flag = addFlagWarn (DriverUnrecognisedFlag (prefix ++ flag))
+    unrecognised flag' = addFlagWarn (DriverUnrecognisedFlag (prefix ++ flag'))
 
 -- See Note [Supporting CLI completion]
 package_flags_deps :: [(Deprecation, Flag (CmdLineP DynFlags))]
@@ -2324,7 +2324,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnMissingKindSignatures -> warnSpec x
   Opt_WarnMissingPolyKindSignatures -> warnSpec x
   Opt_WarnMissingExportedSignatures -> warnSpec x
-  Opt_WarnNameShadowing -> warnSpec x
   Opt_WarnNonCanonicalMonadInstances -> warnSpec x
   Opt_WarnNonCanonicalMonoidInstances -> warnSpec x
   Opt_WarnOrphans -> warnSpec x
@@ -3224,8 +3223,8 @@ setMainIs arg = parse parse_main_f arg
 
     parse_main_f (Unqual occ)
       | isVarOcc occ = upd $ \d -> d { mainFunIs = main_f occ }
-    parse_main_f (Qual (ModuleName mod) occ)
-      | isVarOcc occ = upd $ \d -> d { mainModuleNameIs = mkModuleNameFS mod
+    parse_main_f (Qual (ModuleName mod') occ)
+      | isVarOcc occ = upd $ \d -> d { mainModuleNameIs = mkModuleNameFS mod'
                                      , mainFunIs = main_f occ }
     -- append dummy "function" to parse A.B as the module A.B
     -- and not the Data constructor B from the module A
@@ -3233,7 +3232,7 @@ setMainIs arg = parse parse_main_f arg
 
     main_f = Just . occNameString
 
-    parse_mod (Qual (ModuleName mod) _) = upd $ \d -> d { mainModuleNameIs = mkModuleNameFS mod }
+    parse_mod (Qual (ModuleName mod'') _) = upd $ \d -> d { mainModuleNameIs = mkModuleNameFS mod'' }
     -- we appended ".m" and any parse error was caught. We are Qual or something went very wrong
     parse_mod _ = error "unreachable"
 
@@ -3583,9 +3582,9 @@ compilerInfo dflags
 -- | Query if the target RTS has the given 'Ways'. It's computed from
 -- the @"RTS ways"@ field in the settings file.
 targetHasRTSWays :: DynFlags -> Ways -> Bool
-targetHasRTSWays dflags ways
+targetHasRTSWays dflags ways'
   | Just ws <- lookup "RTS ways" $ compilerInfo dflags =
-      waysTag ways
+      waysTag ways'
         `elem` words ws
   | otherwise = panic "RTS ways not found in settings"
 
@@ -3894,9 +3893,9 @@ decodeSize str
   | c == "M" || c == "m" = truncate (n * 1000 * 1000)
   | c == "G" || c == "g" = truncate (n * 1000 * 1000 * 1000)
   | otherwise            = throwGhcException (CmdLineError ("can't decode size: " ++ str))
-  where (m, c) = span pred str
+  where (m, c) = span pred' str
         n      = readRational m
-        pred c = isDigit c || c == '.'
+        pred' c' = isDigit c' || c' == '.'
 
 foreign import ccall unsafe "setHeapSize"       setHeapSize       :: Int -> IO ()
 foreign import ccall unsafe "enableTimingStats" enableTimingStats :: IO ()

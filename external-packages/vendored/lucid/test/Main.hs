@@ -233,9 +233,9 @@ testSelfClosing =
 testCommuteHtmlT :: Spec
 testCommuteHtmlT =
   do it "makes using inner monads easy"
-        (example == renderText expected)
+        (example' == renderText expected)
   where
-    example = renderText $ evalState (commuteHtmlT exampleHtml) 1
+    example' = renderText $ evalState (commuteHtmlT exampleHtml) 1
 
     exampleHtml :: (Applicative m, MonadState Int m) => HtmlT m ()
     exampleHtml = ul_ $ replicateM_ 5 $ do
@@ -253,14 +253,14 @@ testCommuteHtmlT =
 
 testMonadFix :: Spec
 testMonadFix =
-  do it "mfix" (renderText example == renderText expected)
+  do it "mfix" (renderText example' == renderText expected)
   where
    toSectionId i = T.pack $ "section_" ++ show i
 
    toSectionTitle i = T.pack $ "Section " ++ show i
 
-   example :: Html ()
-   example = do
+   example' :: Html ()
+   example' = do
      _ <- mfix $ \sections -> do
        forM_ sections $ \(sectionName, sectionId) ->
          a_ [href_ sectionId] $ toHtml sectionName

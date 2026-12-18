@@ -40,7 +40,7 @@ groupBy' :: (a -> a -> Bool) -> [a] -> [[a]]
 groupBy' _ [] = []
 groupBy' eq (x : xs) = go [x] xs
     where
-      go (x : xs) (y : zs) | eq x y = go (y : x : xs) zs
+      go (x' : xs') (y : zs) | eq x' y = go (y : x' : xs') zs
       go g (y : zs) = reverse g : go [y] zs
       go g [] = [reverse g]
 
@@ -84,7 +84,7 @@ getContextDiffNew ::
   -> [a]
   -> ContextDiff a
 getContextDiffNew context a b =
-    groupBy' (\a b -> not (isBoth a && isBoth b)) $ doPrefix $ getGroupedDiff a b
+    groupBy' (\a' b' -> not (isBoth a' && isBoth b')) $ doPrefix $ getGroupedDiff a b
     where
       isBoth (Both {}) = True
       isBoth _ = False

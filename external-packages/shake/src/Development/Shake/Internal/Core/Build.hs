@@ -94,8 +94,8 @@ lookupOne global stack database i = do
             Failed e _ -> Now $ Left e
             Running{} | Left e <- addStack i k stack -> Now $ Left e
             _ -> Later $ \continue -> do
-                Just (_, s) <- liftIO $ getKeyValueFromId database i
-                case s of
+                Just (_, s') <- liftIO $ getKeyValueFromId database i
+                case s' of
                     Ready r -> continue $ Right r
                     Failed e _ -> continue $ Left e
                     Running (NoShow w) r -> do
@@ -111,19 +111,19 @@ buildOne global@Global{..} stack database i k r = case addStack i k stack of
     Left e -> do
         quickly $ setIdKeyStatus global database i k $ mkError e
         pure $ Left e
-    Right stack -> Later $ \continue -> do
+    Right stack' -> Later $ \continue -> do
         setIdKeyStatus global database i k (Running (NoShow continue) r)
-        let go = buildRunMode global stack database r
+        let go = buildRunMode global stack' database r
         fromLater go $ \mode -> liftIO $ addPool PoolStart globalPool $
-            runKey global stack k r mode $ \res -> do
+            runKey global stack' k r mode $ \res -> do
                 runLocked database $ do
                     let val = fmap runValue res
-                    res <- liftIO $ getKeyValueFromId database i
-                    w <- case res of
+                    res' <- liftIO $ getKeyValueFromId database i
+                    w <- case res' of
                         Just (_, Running (NoShow w) _) -> pure w
                         -- We used to be able to hit here, but we fixed it by ensuring the thread pool workers are all
                         -- dead _before_ any exception bubbles up
-                        _ -> throwM $ errorInternal $ "expected Waiting but got " ++ maybe "nothing" (statusType . snd) res ++ ", key " ++ show k
+                        _ -> throwM $ errorInternal $ "expected Waiting but got " ++ maybe "nothing" (statusType . snd) res' ++ ", key " ++ show k
                     setIdKeyStatus global database i k $ either mkError Ready val
                     w val
                 case res of
@@ -138,7 +138,7 @@ buildRunMode :: Global -> Stack -> Database -> Maybe (Result a) -> Wait Locked R
 buildRunMode global stack database me = do
     changed <- case me of
         Nothing -> pure True
-        Just me -> buildRunDependenciesChanged global stack database me
+        Just me' -> buildRunDependenciesChanged global stack database me'
     pure $ if changed then RunDependenciesChanged else RunDependenciesSame
 
 
@@ -186,8 +186,8 @@ applyKeyValue callStack ks = do
             vs <- Action $ captureRAW $ \continue ->
                 runLocked globalDatabase $ fromLater wait $ \x ->
                     liftIO $ addPool (if isLeft x then PoolException else PoolResume) globalPool $ continue x
-            offset <- liftIO offset
-            Action $ modifyRW $ addDiscount offset
+            offset' <- liftIO offset
+            Action $ modifyRW $ addDiscount offset'
             pure vs
 
 
@@ -203,7 +203,7 @@ runKey global@Global{globalOptions=ShakeOptions{..},..} stack k r mode continue 
     let tk = typeKey k
     BuiltinRule{..} <- case Map.lookup tk globalRules of
         Nothing -> throwM $ errorNoRuleToBuildType tk (Just $ show k) Nothing
-        Just r -> pure r
+        Just r' -> pure r'
 
     let s = (newLocal stack shakeVerbosity){localBuiltinVersion = builtinVersion}
     time <- offsetTime
@@ -221,11 +221,11 @@ runKey global@Global{globalOptions=ShakeOptions{..},..} stack k r mode continue 
             Left e ->
                 continue . Left . toException =<< shakeException global stack e
             Right (RunResult{..}, Local{..})
-                | runChanged == ChangedNothing || runChanged == ChangedStore, Just r <- r ->
-                    continue $ Right $ RunResult runChanged runStore (r{result = mkResult runValue runStore})
+                | runChanged == ChangedNothing || runChanged == ChangedStore, Just r'' <- r ->
+                    continue $ Right $ RunResult runChanged runStore (r''{result = mkResult runValue runStore})
                 | otherwise -> do
                     dur <- time
-                    let (cr, c) | Just r <- r, runChanged == ChangedRecomputeSame = (ChangedRecomputeSame, changed r)
+                    let (cr, c) | Just r1 <- r, runChanged == ChangedRecomputeSame = (ChangedRecomputeSame, changed r1)
                                 | otherwise = (ChangedRecomputeDiff, globalStep)
                     continue $ Right $ RunResult cr runStore Result
                         {result = mkResult runValue runStore
@@ -281,32 +281,32 @@ historyLoad (Ver -> ver) = do
             x <- case globalShared of
                 Nothing -> pure Nothing
                 Just shared -> lookupShared shared ask key localBuiltinVersion ver
-            x <- case x of
+            x' <- case x of
                 Just res -> pure $ Just res
                 Nothing -> case globalCloud of
                     Nothing -> pure Nothing
                     Just cloud -> lookupCloud cloud ask key localBuiltinVersion ver
-            case x of
+            case x' of
                 Nothing -> pure Nothing
                 Just (a,b,c) -> quickly $ Just . (a,,c) <$> mapM (mapM $ mkId database) b
         -- FIXME: If running with cloud and shared, and you got a hit in cloud, should also add it to shared
-        res <- case res of
+        res' <- case res of
             Now x -> pure x
             _ -> do
                 offset <- liftIO offsetTime
-                res <- Action $ captureRAW $ \continue ->
+                res'' <- Action $ captureRAW $ \continue ->
                     runLocked globalDatabase $ fromLater res $ \x ->
                         liftIO $ addPool PoolResume globalPool $ continue $ Right x
-                offset <- liftIO offset
-                Action $ modifyRW $ addDiscount offset
-                pure res
-        case res of
+                offset' <- liftIO offset
+                Action $ modifyRW $ addDiscount offset'
+                pure res''
+        case res' of
             Nothing -> pure Nothing
-            Just (res, deps, restore) -> do
+            Just (res1, deps, restore) -> do
                 liftIO $ globalDiagnostic $ pure $ "History hit for " ++ show key
                 liftIO restore
                 Action $ modifyRW $ \s -> s{localDepends = newDepends $ map Depends deps}
-                pure (Just res)
+                pure (Just res1)
 
 
 -- | Is the history enabled, returns 'True' if you have a 'shakeShare' or 'shakeCloud',
@@ -344,9 +344,9 @@ historySave (Ver -> ver) store = whenM historyIsEnabled $ Action $ do
         let k = topStack localStack
         case deps of
             Nothing -> liftIO $ globalDiagnostic $ pure $ "Dependency with no identity for " ++ show k
-            Just deps -> do
-                whenJust globalShared $ \shared -> addShared shared key localBuiltinVersion ver deps store produced
-                whenJust globalCloud  $ \cloud  -> addCloud  cloud  key localBuiltinVersion ver deps store produced
+            Just deps' -> do
+                whenJust globalShared $ \shared -> addShared shared key localBuiltinVersion ver deps' store produced
+                whenJust globalCloud  $ \cloud  -> addCloud  cloud  key localBuiltinVersion ver deps' store produced
                 liftIO $ globalDiagnostic $ pure $ "History saved for " ++ show k
 
 

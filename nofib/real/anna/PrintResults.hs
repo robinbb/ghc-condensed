@@ -64,7 +64,7 @@ prAllPoints d
         f _ = error "f: unexpected argument"
 
         -- g normalises the numbers in a domain so the lowest is zero
-        g d = map (map (mySubtract (minimum (concat d)))) d
+        g d' = map (map (mySubtract (minimum (concat d')))) d'
 
         -- h converts a domain of numbers into one of characters
         h x = map (map k) (g x)

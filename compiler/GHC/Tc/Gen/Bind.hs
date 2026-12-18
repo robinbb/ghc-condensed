@@ -388,29 +388,29 @@ tc_rec_group top_lvl sig_fn prag_fn binds thing_inside
         ; return ((Recursive, binds1), thing) }
                 -- Rec them all together
   where
-    mbFirstPatSyn = find (isPatSyn . unLoc) binds
-    isPatSyn PatSynBind{} = True
-    isPatSyn _ = False
+    mbFirstPatSyn = find (isPatSyn' . unLoc) binds
+    isPatSyn' PatSynBind{} = True
+    isPatSyn' _ = False
 
     sccs :: [SCC (LHsBind GhcRn)]
     sccs = stronglyConnCompFromEdgedVerticesUniq (mkEdges sig_fn binds)
 
     go :: ClosedTypeId -> [SCC (LHsBind GhcRn)] -> TcM (LHsBinds GhcTc, thing)
-    go closed (scc:sccs)
+    go closed (scc:sccs')
             = do  { (binds1, ids1) <- tc_scc closed scc
                    -- recursive bindings must be unrestricted
                    -- (the ids added to the environment here are
                    --  the name of the recursive definitions)
                   ; (binds2, thing) <- tcExtendLetEnv top_lvl sig_fn closed ids1 $
-                                       go closed sccs
+                                       go closed sccs'
                   ; return (binds1 ++ binds2, thing) }
     go _ [] = do  { thing <- thing_inside; return ([], thing) }
 
     tc_scc closed (AcyclicSCC bind) = tc_sub_group NonRecursive closed [bind]
-    tc_scc closed (CyclicSCC binds) = tc_sub_group Recursive    closed binds
+    tc_scc closed (CyclicSCC binds') = tc_sub_group Recursive    closed binds'
 
-    tc_sub_group rec_tc closed binds
-      = tcPolyBinds top_lvl sig_fn prag_fn Recursive rec_tc closed binds
+    tc_sub_group rec_tc closed binds''
+      = tcPolyBinds top_lvl sig_fn prag_fn Recursive rec_tc closed binds''
 
 recursivePatSynErr
   :: SrcSpan -- ^ The location of the first pattern synonym binding
@@ -427,8 +427,8 @@ type BKey = Int -- Just number off the bindings
 mkEdges :: TcSigFun -> LHsBinds GhcRn -> [Node BKey (LHsBind GhcRn)]
 -- See Note [Polymorphic recursion] in "GHC.Hs.Binds".
 mkEdges sig_fn binds
-  = [ DigraphNode bind key [key | n <- nonDetEltsUniqSet (lHsBindFreeVars bind)
-                                , Just key <- [lookupNameEnv key_map n]
+  = [ DigraphNode bind key [key' | n <- nonDetEltsUniqSet (lHsBindFreeVars bind)
+                                , Just key' <- [lookupNameEnv key_map n]
                                 , no_sig n ]
     | (bind, key) <- keyd_binds
     ]
@@ -486,7 +486,7 @@ tcPolyBinds top_lvl sig_fn prag_fn rec_group rec_tc closed bind_list
         poly_ids
 
     ; traceTc "} End of bindings for" (vcat [ ppr binder_names, ppr rec_group
-                                            , vcat [ppr id <+> ppr (idType id) | id <- poly_ids]
+                                            , vcat [ppr id' <+> ppr (idType id') | id' <- poly_ids]
                                           ])
 
     ; return result }
@@ -598,17 +598,17 @@ tcPolyCheck prag_fn
        ; let prag_sigs = lookupPragEnv prag_fn name
              poly_id2  = mkLocalId mono_name (idMult poly_id) (idType poly_id)
        ; spec_prags <- tcSpecPrags    poly_id prag_sigs
-       ; poly_id    <- addInlinePrags poly_id prag_sigs
+       ; poly_id'    <- addInlinePrags poly_id prag_sigs
 
-       ; mod <- getModule
-       ; tick <- funBindTicks (locA nm_loc) poly_id mod prag_sigs
+       ; mod' <- getModule
+       ; tick <- funBindTicks (locA nm_loc) poly_id' mod' prag_sigs
 
        ; let bind' = FunBind { fun_id      = L nm_loc poly_id2
                              , fun_matches = matches'
                              , fun_ext     = (wrap_gen <.> wrap_res, tick) }
 
              export = ABE { abe_wrap  = idHsWrapper
-                          , abe_poly  = poly_id
+                          , abe_poly  = poly_id'
                           , abe_mono  = poly_id2
                           , abe_prags = SpecPrags spec_prags }
 
@@ -620,26 +620,26 @@ tcPolyCheck prag_fn
                                  , abs_binds    = [L bind_loc bind']
                                  , abs_sig      = True }
 
-       ; return ([abs_bind], [Scaled mult poly_id]) }
+       ; return ([abs_bind], [Scaled mult poly_id']) }
 
 tcPolyCheck _prag_fn sig bind
   = pprPanic "tcPolyCheck" (ppr sig $$ ppr bind)
 
 funBindTicks :: SrcSpan -> TcId -> Module -> [LSig GhcRn]
              -> TcM [CoreTickish]
-funBindTicks loc fun_id mod sigs
+funBindTicks loc fun_id mod' sigs
   | (mb_cc_str : _) <- [ cc_name | L _ (SCCFunSig _ _ cc_name) <- sigs ]
       -- this can only be a singleton list, as duplicate pragmas are rejected
       -- by the renamer
   , let cc_str
-          | Just cc_str <- mb_cc_str
-          = mkFastStringShortText $ sl_fs $ unLoc cc_str
+          | Just cc_str' <- mb_cc_str
+          = mkFastStringShortText $ sl_fs $ unLoc cc_str'
           | otherwise
           = getOccFS (Var.varName fun_id)
-        cc_name = concatFS [moduleNameFS (moduleName mod), fsLit ".", cc_str]
+        cc_name = concatFS [moduleNameFS (moduleName mod'), fsLit ".", cc_str]
   = do
       flavour <- mkDeclCCFlavour <$> getCCIndexTcM cc_name
-      let cc = mkUserCC cc_name mod loc flavour
+      let cc = mkUserCC cc_name mod' loc flavour
       return [ProfNote cc True True]
   | otherwise
   = return []
@@ -852,37 +852,37 @@ mkExport prag_fn residual insoluble qtvs theta
         ; poly_id <- mkInferredPolyId residual insoluble qtvs theta poly_name mb_sig mono_ty
 
         -- NB: poly_id has a zonked type
-        ; poly_id    <- addInlinePrags poly_id prag_sigs
-        ; spec_prags <- tcExtendIdEnv1 poly_name poly_id $
-                        tcSpecPrags poly_id prag_sigs
+        ; poly_id'    <- addInlinePrags poly_id prag_sigs
+        ; spec_prags <- tcExtendIdEnv1 poly_name poly_id' $
+                        tcSpecPrags poly_id' prag_sigs
                         -- tcSpecPrags requires a zonked poly_id.  It also needs poly_id to
                         -- be in the type env (so we can typecheck the SPECIALISE expression)
 
         -- See Note [Impedance matching]
         -- NB: we have already done checkValidType, including an ambiguity check,
         --     on the type; either when we checked the sig or in mkInferredPolyId
-        ; let poly_ty     = idType poly_id
+        ; let poly_ty     = idType poly_id'
               sel_poly_ty = mkInfSigmaTy qtvs theta mono_ty
                 -- This type is just going into tcSubType,
                 -- so Inferred vs. Specified doesn't matter
 
-        ; traceTc "mkExport" (vcat [ ppr poly_id <+> dcolon <+> ppr poly_ty
+        ; traceTc "mkExport" (vcat [ ppr poly_id' <+> dcolon <+> ppr poly_ty
                                    , ppr sel_poly_ty ])
 
         ; wrap <- if sel_poly_ty `eqType` poly_ty  -- NB: eqType ignores visibility
                   then return idHsWrapper  -- Fast path; also avoids complaint when we infer
                                            -- an ambiguous type and have AllowAmbiguousType
                                            -- e..g infer  x :: forall a. F a -> Int
-                  else tcSubTypeSigma (ImpedanceMatching poly_id)
+                  else tcSubTypeSigma (ImpedanceMatching poly_id')
                                       sig_ctxt sel_poly_ty poly_ty
                        -- See Note [Impedance matching]
 
-        ; localSigWarn poly_id mb_sig
+        ; localSigWarn poly_id' mb_sig
 
         ; return (Scaled mono_mult $
                   ABE { abe_wrap = wrap
                         -- abe_wrap :: (forall qtvs. theta => mono_ty) ~ idType poly_id
-                      , abe_poly  = poly_id
+                      , abe_poly  = poly_id'
                       , abe_mono  = mono_id
                       , abe_prags = SpecPrags spec_prags }) }
   where
@@ -961,12 +961,12 @@ chooseInferredQuantifiers residual inferred_theta tau_tvs qtvs
   | TcPartialSig (PSig { psig_name = fn_name, psig_hs_ty = hs_ty }) <- sig
   = -- Choose quantifiers for a partial type signature
     do { let (psig_qtv_nms, psig_qtv_bndrs) = unzip annotated_tvs
-       ; psig_qtv_bndrs <- liftZonkM $ mapM zonkInvisTVBinder psig_qtv_bndrs
-       ; let psig_qtvs    = map binderVar psig_qtv_bndrs
+       ; psig_qtv_bndrs' <- liftZonkM $ mapM zonkInvisTVBinder psig_qtv_bndrs
+       ; let psig_qtvs    = map binderVar psig_qtv_bndrs'
              psig_qtv_set = mkVarSet psig_qtvs
              psig_qtv_prs = psig_qtv_nms `zip` psig_qtvs
              psig_bndr_map :: TyVarEnv InvisTVBinder
-             psig_bndr_map = mkVarEnv [ (binderVar tvb, tvb) | tvb <- psig_qtv_bndrs ]
+             psig_bndr_map = mkVarEnv [ (binderVar tvb, tvb) | tvb <- psig_qtv_bndrs' ]
 
             -- Check whether the quantified variables of the
             -- partial signature have been unified together
@@ -981,8 +981,8 @@ chooseInferredQuantifiers residual inferred_theta tau_tvs qtvs
        ; mapM_ (report_mono_sig_tv_err fn_name hs_ty)
          [ pr | pr@(_,tv) <- psig_qtv_prs, not (tv `elem` qtvs) ]
 
-       ; annotated_theta      <- liftZonkM $ zonkTcTypes annotated_theta
-       ; (free_tvs, my_theta) <- choose_psig_context psig_qtv_set annotated_theta wcx
+       ; annotated_theta'      <- liftZonkM $ zonkTcTypes annotated_theta
+       ; (free_tvs, my_theta) <- choose_psig_context psig_qtv_set annotated_theta' wcx
                                  -- NB: free_tvs includes tau_tvs
 
        ; let (_,final_qtvs) = foldr (choose_qtv psig_bndr_map) (free_tvs, []) qtvs
@@ -991,7 +991,7 @@ chooseInferredQuantifiers residual inferred_theta tau_tvs qtvs
 
        ; traceTc "chooseInferredQuantifiers" $
          vcat [ text "qtvs" <+> pprTyVars qtvs
-              , text "psig_qtv_bndrs" <+> ppr psig_qtv_bndrs
+              , text "psig_qtv_bndrs" <+> ppr psig_qtv_bndrs'
               , text "free_tvs" <+> ppr free_tvs
               , text "final_tvs" <+> ppr final_qtvs ]
 
@@ -1003,29 +1003,29 @@ chooseInferredQuantifiers residual inferred_theta tau_tvs qtvs
     -- Keep it if (a) it is mentioned in the body of the type (free_tvs)
     --            (b) it is a forall'd variable of the partial signature (psig_qtv_bndrs)
     --            (c) it is mentioned in the kind of a retained qtv (#22065)
-    choose_qtv psig_bndr_map tv (free_tvs, qtvs)
+    choose_qtv psig_bndr_map tv (free_tvs, qtvs')
        | Just psig_bndr <- lookupVarEnv psig_bndr_map tv
-       = (free_tvs', psig_bndr : qtvs)
+       = (free_tvs', psig_bndr : qtvs')
        | tv `elemVarSet` free_tvs
-       = (free_tvs', mkTyVarBinder InferredSpec tv : qtvs)
+       = (free_tvs', mkTyVarBinder InferredSpec tv : qtvs')
        | otherwise  -- Do not pick it
-       = (free_tvs, qtvs)
+       = (free_tvs, qtvs')
        where
          free_tvs' = free_tvs `unionVarSet` tyCoVarsOfType (tyVarKind tv)
 
     choose_psig_context :: VarSet -> TcThetaType -> Maybe TcType
                         -> TcM (VarSet, TcThetaType)
-    choose_psig_context _ annotated_theta Nothing
-      = do { let free_tvs = closeOverKinds (tyCoVarsOfTypes annotated_theta
+    choose_psig_context _ annotated_theta'' Nothing
+      = do { let free_tvs = closeOverKinds (tyCoVarsOfTypes annotated_theta''
                                             `unionVarSet` tau_tvs)
-           ; return (free_tvs, annotated_theta) }
+           ; return (free_tvs, annotated_theta'') }
 
-    choose_psig_context psig_qtvs annotated_theta (Just wc_var_ty)
+    choose_psig_context psig_qtvs annotated_theta1 (Just wc_var_ty)
       = do { let free_tvs = closeOverKinds (growThetaTyVars inferred_theta seed_tvs)
                             -- growThetaTyVars just like the no-type-sig case
                             -- See Note [growThetaTyVars vs closeWrtFunDeps] in GHC.Tc.Solver
                             -- Omitting this caused #12844
-                 seed_tvs = tyCoVarsOfTypes annotated_theta  -- These are put there
+                 seed_tvs = tyCoVarsOfTypes annotated_theta1  -- These are put there
                             `unionVarSet` tau_tvs            --       by the user
 
            ; let keep_me  = psig_qtvs `unionVarSet` free_tvs
@@ -1035,7 +1035,7 @@ chooseInferredQuantifiers residual inferred_theta tau_tvs qtvs
            -- so that the Hole constraint we have already emitted
            -- (in tcHsPartialSigType) can report what filled it in.
            -- NB: my_theta already includes all the annotated constraints
-           ; diff_theta <- findInferredDiff annotated_theta my_theta
+           ; diff_theta <- findInferredDiff annotated_theta1 my_theta
 
            ; case getCastedTyVar_maybe wc_var_ty of
                -- We know that wc_co must have type kind(wc_var) ~ Constraint, as it
@@ -1048,11 +1048,11 @@ chooseInferredQuantifiers residual inferred_theta tau_tvs qtvs
 
            ; traceTc "completeTheta" $
                 vcat [ ppr sig
-                     , text "annotated_theta:" <+> ppr annotated_theta
+                     , text "annotated_theta:" <+> ppr annotated_theta1
                      , text "inferred_theta:" <+> ppr inferred_theta
                      , text "my_theta:" <+> ppr my_theta
                      , text "diff_theta:" <+> ppr diff_theta ]
-           ; return (free_tvs, annotated_theta ++ diff_theta) }
+           ; return (free_tvs, annotated_theta1 ++ diff_theta) }
              -- Return (annotated_theta ++ diff_theta)
              -- See Note [Extra-constraints wildcards]
 
@@ -1077,16 +1077,16 @@ chooseInferredQuantifiers _ _ _ _ (Just sig)
 
 -- | Warn the user about polymorphic local binders that lack type signatures.
 localSigWarn :: Id -> Maybe TcIdSigInst -> TcM ()
-localSigWarn id mb_sig
+localSigWarn id' mb_sig
   | Just _ <- mb_sig               = return ()
-  | not (isSigmaTy (idType id))    = return ()
-  | otherwise                      = warnMissingSignatures id
+  | not (isSigmaTy (idType id'))    = return ()
+  | otherwise                      = warnMissingSignatures id'
 
 warnMissingSignatures :: Id -> TcM ()
-warnMissingSignatures id
+warnMissingSignatures id'
   = do  { env0 <- liftZonkM $ tcInitTidyEnv
-        ; let (env1, tidy_ty) = tidyOpenTypeX env0 (idType id)
-        ; let dia = TcRnPolymorphicBinderMissingSig (idName id) tidy_ty
+        ; let (env1, tidy_ty) = tidyOpenTypeX env0 (idType id')
+        ; let dia = TcRnPolymorphicBinderMissingSig (idName id') tidy_ty
         ; addDiagnosticTcM (env1, dia) }
 
 {- Note [Partial type signatures and generalisation]
@@ -1341,8 +1341,8 @@ tcMonoBinds _ sig_fn no_gen binds
                 -- A monomorphic binding for each term variable that lacks
                 -- a complete type sig.  (Ones with a sig are already in scope.)
 
-        ; traceTc "tcMonoBinds" $ vcat [ ppr n <+> ppr id <+> ppr (idType id)
-                                       | (n,id) <- rhs_id_env]
+        ; traceTc "tcMonoBinds" $ vcat [ ppr n <+> ppr id' <+> ppr (idType id')
+                                       | (n,id') <- rhs_id_env]
         ; binds' <- tcExtendRecIds rhs_id_env $
                     mapM (wrapLocMA tcRhs) tc_binds
 
@@ -1470,8 +1470,8 @@ tcLhs sig_fn no_gen (PatBind { pat_lhs = pat, pat_rhs = grhss, pat_mods = mods }
 
         ; let mbis = sig_mbis ++ nosig_mbis
 
-        ; traceTc "tcLhs" (vcat [ ppr id <+> dcolon <+> ppr (idType id)
-                                | mbi <- mbis, let id = mbi_mono_id mbi ]
+        ; traceTc "tcLhs" (vcat [ ppr id' <+> dcolon <+> ppr (idType id')
+                                | mbi <- mbis, let id' = mbi_mono_id mbi ]
                            $$ ppr no_gen)
 
         ; return (TcPatBind mbis pat' mult mods grhss pat_ty) }

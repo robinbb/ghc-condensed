@@ -19,12 +19,12 @@ import Control.DeepSeq
 
 main = do
   [n,q,t] <- fmap (fmap read) getArgs
-  t <- forkIO $ do
+  t' <- forkIO $ do
     forM_ (cycle ([n,n-1..1] ++ [2..n-1])) $ \m -> do
       setNumCapabilities m
       threadDelay t
   printf "%d\n" (nqueens q)
-  killThread t
+  killThread t'
       -- If we don't kill the child thread, it might be about to
       -- call setNumCapabilities() in C when the main thread exits,
       -- and chaos can ensue.  See #12038

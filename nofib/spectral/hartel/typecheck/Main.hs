@@ -227,7 +227,7 @@ type
     f_unifyl::T_subst -> [(T_type_exp,T_type_exp)] -> T_reply T_subst;
     f_unifyl a_phi a_eqns=
         let {
-            f_unify' a_eqn (F_OK a_phi)=f_unify a_phi a_eqn;
+            f_unify' a_eqn (F_OK a_phi')=f_unify a_phi' a_eqn;
             f_unify' _ C_FAILURE=C_FAILURE
          } in  f_foldr f_unify' (F_OK a_phi) a_eqns;
 data
@@ -377,11 +377,11 @@ type
     f_nodups a_xs=
         let {
             f_f a_acc []=a_acc;
-            f_f a_acc (a_x:a_xs)=
+            f_f a_acc (a_x:a_xs')=
                 if (f_in a_x a_acc)
-                then (f_f a_acc a_xs)
+                then (f_f a_acc a_xs')
                 else
-                    (f_f ((:) a_x a_acc) a_xs)
+                    (f_f ((:) a_x a_acc) a_xs')
          } in  f_f [] a_xs;
     f_tcletrec::T_type_env -> T_name_supply -> [T_tvname] -> [T_vexp] -> T_vexp -> T_reply (T_subst,T_type_exp);
     f_tcletrec a_gamma a_ns a_xs a_es a_e=
@@ -426,7 +426,7 @@ type
     f_sumcode a_xs=
         let {
             f_sumcode' [] a_sum a_n=(++) (strict_show_i (((+) :: (Int -> Int -> Int)) a_sum a_n)) ((:) '/' (strict_show_i a_n));
-            f_sumcode' (a_x:a_xs) a_sum a_n=f_sumcode' a_xs (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
+            f_sumcode' (a_x:a_xs'') a_sum a_n=f_sumcode' a_xs'' (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
          } in  f_sumcode' a_xs (0 :: Int) (0 :: Int);
     f_abs::Double -> Double;
     f_abs a_x=
@@ -472,7 +472,7 @@ type
     f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
-            f_strict a_f a_x=miraseq a_x (a_f a_x)
+            f_strict a_f a_x'=miraseq a_x' (a_f a_x')
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
@@ -492,7 +492,7 @@ type
     f_index a_x=
         let {
             f_f _ []=[];
-            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f a_n (_:a_x'')=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x'')
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -512,8 +512,8 @@ type
     f_layn a_x=
         let {
             f_f _ []=[];
-            f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
-                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
+            f_f a_n (a_a:a_x1)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
+                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x1))))
          } in  f_f (1 :: Int) a_x;
     f_letter::Char -> Bool;
     f_letter a_c=

@@ -346,8 +346,8 @@ mkWiredInDataConName built_in modu fs unique datacon
                   built_in
 
 mkWiredInIdName :: Module -> FastString -> Unique -> Id -> Name
-mkWiredInIdName mod fs uniq id
- = mkWiredInName mod (mkOccNameFS Name.varName fs) uniq (AnId id) UserSyntax
+mkWiredInIdName mod' fs uniq id'
+ = mkWiredInName mod' (mkOccNameFS Name.varName fs) uniq (AnId id') UserSyntax
 
 -- See Note [Kind-changing of (~) and Coercible]
 -- in libraries/ghc-prim/GHC/Types.hs
@@ -558,7 +558,7 @@ anyTyCon = mkFamilyTyCon anyTyConName kind binders 0 res_kind Nothing
                          Nothing
                          NotInjective
   where
-    (binders, kv) = case mkTemplateKindTyConBinders [liftedTypeKind] of { binders@[kv] -> (binders, kv); _ -> panic "binders: unexpected value" }
+    (binders, kv) = case mkTemplateKindTyConBinders [liftedTypeKind] of { binders'@[kv'] -> (binders', kv'); _ -> panic "binders: unexpected value" }
     res_kind = mkTyVarTy (binderVar kv)
     kind = mkTyConKind binders res_kind
 
@@ -581,7 +581,7 @@ unusedTypeTyCon = mkFamilyTyCon unusedTypeTyConName kind bndrs 0 res_kind
                          Nothing
                          NotInjective
   where
-    (kv, sym_kv) = case mkTemplateKindVars [liftedTypeKind, typeSymbolKind] of { [kv,sym_kv] -> (kv, sym_kv); _ -> panic "unusedTypeTyCon: unexpected value" }
+    (kv, sym_kv) = case mkTemplateKindVars [liftedTypeKind, typeSymbolKind] of { [kv',sym_kv'] -> (kv', sym_kv'); _ -> panic "unusedTypeTyCon: unexpected value" }
     bndrs = [ mkNamedTyConBinder Specified kv
             , mkAnonTyConBinder sym_kv ]
     res_kind = mkTyVarTy kv
@@ -598,7 +598,7 @@ makeRecoveryTyCon tc
               flavour          -- Keep old flavour
   where
     flavour = tyConFlavour tc
-    kv = case mkTemplateKindVars [liftedTypeKind] of { [kv] -> kv; _ -> panic "makeRecoveryTyCon: unexpected value" }
+    kv = case mkTemplateKindVars [liftedTypeKind] of { [kv'] -> kv'; _ -> panic "makeRecoveryTyCon: unexpected value" }
     (bndrs, res_kind)
        = case flavour of
            PromotedDataConFlavour -> ([mkNamedTyConBinder Inferred kv], mkTyVarTy kv)
@@ -975,18 +975,18 @@ isBuiltInOcc = isJust . isBuiltInOcc_maybe
 -- Match on original names of infinite families (tuples and sums).
 -- See Note [Infinite families of known-key names] in GHC.Builtin.KnownKeys
 isInfiniteFamilyOrigName_maybe :: Module -> OccName -> Maybe Name
-isInfiniteFamilyOrigName_maybe mod occ =
+isInfiniteFamilyOrigName_maybe mod' occ =
 
   -- Tuples, boxed and unboxed
-  isTupleTyOrigName_maybe mod occ
-  <|> isTupleDataOrigName_maybe mod occ
+  isTupleTyOrigName_maybe mod' occ
+  <|> isTupleDataOrigName_maybe mod' occ
 
   -- Constraint tuples
-  <|> isCTupleOrigName_maybe mod occ
+  <|> isCTupleOrigName_maybe mod' occ
 
   -- Unboxed sums
-  <|> isSumTyOrigName_maybe mod occ
-  <|> isSumDataOrigName_maybe mod occ
+  <|> isSumTyOrigName_maybe mod' occ
+  <|> isSumDataOrigName_maybe mod' occ
 
 -- Check if the string has form "()", "(,)", "(,,)", etc,
 -- and return the corresponding tuple arity.
@@ -1179,9 +1179,9 @@ sbs_arity_boxity !sbs !i =
 -- Also non-examples: "Tuple0", "Tuple0#", "Tuple1", and "Tuple1#".
 -- These are merely type synonyms for "Unit", "Unit#", "Solo", and "Solo#".
 isTupleTyOrigName_maybe :: Module -> OccName -> Maybe Name
-isTupleTyOrigName_maybe mod occ
-  | mod == gHC_INTERNAL_TUPLE = match_occ_boxed
-  | mod == gHC_TYPES          = match_occ_unboxed
+isTupleTyOrigName_maybe mod' occ
+  | mod' == gHC_INTERNAL_TUPLE = match_occ_boxed
+  | mod' == gHC_TYPES          = match_occ_unboxed
   where
     fs  = occNameFS occ
     ns  = occNameSpace occ
@@ -1216,9 +1216,9 @@ isTupleTyOrigName_maybe _ _ = Nothing
 --
 -- Non-examples: Tuple<n> or Tuple<n>#, as this is the name format of tuple /type/ constructors.
 isTupleDataOrigName_maybe :: Module -> OccName -> Maybe Name
-isTupleDataOrigName_maybe mod occ
-  | mod == gHC_INTERNAL_TUPLE = match_occ_boxed
-  | mod == gHC_TYPES          = match_occ_unboxed
+isTupleDataOrigName_maybe mod' occ
+  | mod' == gHC_INTERNAL_TUPLE = match_occ_boxed
+  | mod' == gHC_TYPES          = match_occ_unboxed
   where
     match_occ_boxed
       | occ == occName soloDataConName = Just soloDataConName
@@ -1249,8 +1249,8 @@ isTupleDataOrigName_maybe _ _ = Nothing
 -- Also non-examples: "CTuple0" and "CTuple1".
 -- These are merely type synonyms for "CUnit" and "CSolo".
 isCTupleOrigName_maybe :: Module -> OccName -> Maybe Name
-isCTupleOrigName_maybe mod occ
-  | mod == gHC_CLASSES
+isCTupleOrigName_maybe mod' occ
+  | mod' == gHC_CLASSES
   = match_occ
   where
     fs  = occNameFS occ
@@ -1277,8 +1277,8 @@ isCTupleOrigName_maybe _ _ = Nothing
 -- Non-examples: "(#|#)", "(#||#)", "(#|||#)", etc. These are not valid syntax.
 -- Also non-examples: "Sum0#", "Sum1#". These do not exist.
 isSumTyOrigName_maybe :: Module -> OccName -> Maybe Name
-isSumTyOrigName_maybe mod occ
-  | mod == gHC_TYPES
+isSumTyOrigName_maybe mod' occ
+  | mod' == gHC_TYPES
   , isTcClsNameSpace ns
   , Just n <- sbs_Sum sbs
   , n >= 2
@@ -1300,8 +1300,8 @@ isSumTyOrigName_maybe _ _ = Nothing
 --
 -- Non-examples: Sum<n>#, as this is the name format of unboxed sum /type/ constructors.
 isSumDataOrigName_maybe :: Module -> OccName -> Maybe Name
-isSumDataOrigName_maybe mod occ
-  | mod == gHC_TYPES
+isSumDataOrigName_maybe mod' occ
+  | mod' == gHC_TYPES
   , isDataConNameSpace ns
   , Just (k,n) <- (is_unboxed_sum_data_syntax fs)
   = Just (unboxedSumDataConName k n)
@@ -1764,7 +1764,7 @@ eqSCSelId, heqSCSelId, coercibleSCSelId :: Id
 
     -- Kind: forall k. k -> k -> Constraint
     binders   = mkTemplateTyConBinders [liftedTypeKind]
-                  (\case { [k] -> [k,k]; _ -> panic "mkTemplateTyConBinders: one kind" })
+                  (\case { [k'] -> [k',k']; _ -> panic "mkTemplateTyConBinders: one kind" })
     kind      = mkTyConKind binders constraintKind
     roles     = [Nominal, Nominal, Nominal]
     rhs       = mkDataTyConRhs [datacon]
@@ -1772,7 +1772,7 @@ eqSCSelId, heqSCSelId, coercibleSCSelId :: Id
                 --      field, but it has unboxed type (a ~# b),
                 --      so the class must provide the box.
 
-    (tvs, k, a, b) = case binderVars binders of { tvs@[k,a,b] -> (tvs, k, a, b); _ -> panic "tvs: unexpected value" }
+    (tvs, k, a, b) = case binderVars binders of { tvs'@[k'',a',b'] -> (tvs', k'', a', b'); _ -> panic "tvs: unexpected value" }
     sc_pred     = mkTyConApp eqPrimTyCon (mkTyVarTys [k,k,a,b])
     sc_sel_id   = mkDictSelId eqSCSelIdName klass
 
@@ -1806,12 +1806,12 @@ eqSCSelId, heqSCSelId, coercibleSCSelId :: Id
 
     -- Kind: forall k. k -> k -> Constraint
     binders   = mkTemplateTyConBinders [liftedTypeKind]
-                  (\case { [k] -> [k,k]; _ -> panic "mkTemplateTyConBinders: one kind" })
+                  (\case { [k'] -> [k',k']; _ -> panic "mkTemplateTyConBinders: one kind" })
     kind      = mkTyConKind binders constraintKind
     roles     = [Nominal, Representational, Representational]
     rhs       = mkDataTyConRhs [datacon]
 
-    (tvs, k, a, b) = case binderVars binders of { tvs@[k,a,b] -> (tvs, k, a, b); _ -> panic "tvs: unexpected value" }
+    (tvs, k, a, b) = case binderVars binders of { tvs'@[k'',a',b'] -> (tvs', k'', a', b'); _ -> panic "tvs: unexpected value" }
     sc_pred     = mkTyConApp eqReprPrimTyCon (mkTyVarTys [k, k, a, b])
     sc_sel_id   = mkDictSelId coercibleSCSelIdName klass
 
@@ -2237,9 +2237,9 @@ vecRepDataCon = pcSpecialDataCon vecRepDataConName [ mkTyConTy vecCountTyCon
                                  (RuntimeRep prim_rep_fun)
   where
     -- See Note [Getting from RuntimeRep to PrimRep] in GHC.Types.RepType
-    prim_rep_fun [count, elem]
-      | VecCount n <- tyConPromDataConInfo (tyConAppTyCon count)
-      , VecElem  e <- tyConPromDataConInfo (tyConAppTyCon elem)
+    prim_rep_fun [count', elem']
+      | VecCount n <- tyConPromDataConInfo (tyConAppTyCon count')
+      , VecElem  e <- tyConPromDataConInfo (tyConAppTyCon elem')
       = [VecRep n e]
     prim_rep_fun args
       = pprPanic "vecRepDataCon" (ppr args)
@@ -2600,7 +2600,7 @@ mkChunkified small_tuple as = mk_big_tuple (chunkify as)
   -- construction to be big.
   where
         -- Each sub-list is short enough to fit in a tuple
-    mk_big_tuple [as] = small_tuple as
+    mk_big_tuple [as'] = small_tuple as'
     mk_big_tuple as_s = mk_big_tuple (chunkify (map small_tuple as_s))
 
 chunkify :: [a] -> [[a]]
@@ -2609,12 +2609,12 @@ chunkify :: [a] -> [[a]]
 -- But there may be more than 'mAX_TUPLE_SIZE' sub-lists
 chunkify xs
   | n_xs <= mAX_TUPLE_SIZE = [xs]
-  | otherwise              = split xs
+  | otherwise              = split' xs
   where
     n_xs     = length xs
-    split [] = []
-    split xs = let (as, bs) = splitAt mAX_TUPLE_SIZE xs
-               in as : split bs
+    split' [] = []
+    split' xs' = let (as, bs) = splitAt mAX_TUPLE_SIZE xs'
+               in as : split' bs
 
 unitTy :: Type
 unitTy = mkTupleTy Boxed []

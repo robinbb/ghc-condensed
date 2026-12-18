@@ -150,7 +150,7 @@ other_typ _ = error "other_typ: unexpected argument"
 typ_of_trm sg tm
         = case other_typ tm of
               []     -> typ_of_trm' sg tm
-              (tm:_) -> tm
+              (tm':_) -> tm'
 
 
 
@@ -202,15 +202,15 @@ typ_of_bnd sg Pi dc tm
         = Constant (Univ (max i j)) [] []
           where
           sg1 = Extend dc sg []
-          i = case typ_of_trm sg1 tm of { Constant (Univ i) _ _ -> i; _ -> error "other_typ: unexpected value" }
-          j = case typ_of_trm sg (typ_of_dec dc) of { Constant (Univ j) _ _ -> j; _ -> error "other_typ: unexpected value" }
+          i = case typ_of_trm sg1 tm of { Constant (Univ i') _ _ -> i'; _ -> error "other_typ: unexpected value" }
+          j = case typ_of_trm sg (typ_of_dec dc) of { Constant (Univ j') _ _ -> j'; _ -> error "other_typ: unexpected value" }
 
 typ_of_bnd sg Sigma dc tm
         = Constant (Univ (max i j)) [] []
           where
           sg1 = Extend dc sg []
-          i = case typ_of_trm sg1 tm of { Constant (Univ i) _ _ -> i; _ -> error "other_typ: unexpected value" }
-          j = case typ_of_trm sg (typ_of_dec dc) of { Constant (Univ j) _ _ -> j; _ -> error "other_typ: unexpected value" }
+          i = case typ_of_trm sg1 tm of { Constant (Univ i') _ _ -> i'; _ -> error "other_typ: unexpected value" }
+          j = case typ_of_trm sg (typ_of_dec dc) of { Constant (Univ j') _ _ -> j'; _ -> error "other_typ: unexpected value" }
 
 typ_of_bnd _ Subtype _ _
         = Constant (Univ 0) [] []
@@ -406,11 +406,11 @@ set_trm_att tm iL att
           set (Pair tm1 tm2 tm3 tmL _) = Pair tm1 tm2 tm3 tmL att
           set (Constant c tmL _)       = Constant c tmL att
           set (Binder c tm1 tm2 tmL _) = Binder c tm1 tm2 tmL att
-          set (Unary c tm tmL _)       = Unary c tm tmL att
-          set (Binary' c dc tm tmL _)  = Binary' c dc tm tmL att
+          set (Unary c tm' tmL _)       = Unary c tm' tmL att
+          set (Binary' c dc tm'' tmL _)  = Binary' c dc tm'' tmL att
           set (Cond dc tm1 tm2 tmL _)  = Cond dc tm1 tm2 tmL att
           set (Const i j k tmL _)      = Const i j k tmL att
-          set (Recurse tmL tm tyL _)   = Recurse tmL tm tyL att
+          set (Recurse tmL tm4 tyL _)   = Recurse tmL tm4 tyL att
           set _ = error "set: unexpected argument"
 
           (subtm,_) = select_trm tm iL

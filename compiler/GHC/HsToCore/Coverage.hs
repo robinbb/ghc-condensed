@@ -44,16 +44,16 @@ import qualified Data.ByteString as BS
 
 writeMixEntries
   :: FilePath -> Module -> SizedSeq Tick -> FilePath -> IO Int
-writeMixEntries hpc_dir mod extendedMixEntries filename
+writeMixEntries hpc_dir mod' extendedMixEntries filename
   = do
-        let count = fromIntegral $ sizeSS extendedMixEntries
+        let count' = fromIntegral $ sizeSS extendedMixEntries
             entries = ssElts extendedMixEntries
 
-            mod_name = moduleNameString (moduleName mod)
+            mod_name = moduleNameString (moduleName mod')
 
             hpc_mod_dir
-              | moduleUnit mod == mainUnit  = hpc_dir
-              | otherwise = hpc_dir ++ "/" ++ unitString (moduleUnit mod)
+              | moduleUnit mod' == mainUnit  = hpc_dir
+              | otherwise = hpc_dir ++ "/" ++ unitString (moduleUnit mod')
 
             tabStop = 8 -- <tab> counts as a normal char in GHC's
                         -- location ranges.
@@ -62,7 +62,7 @@ writeMixEntries hpc_dir mod extendedMixEntries filename
         modTime <- getModificationUTCTime filename
         let entries' = [ (hpcPos, tick_label t)
                        | t <- entries, hpcPos <- [mkHpcPos $ tick_loc t] ]
-        when (entries' `lengthIsNot` count) $
+        when (entries' `lengthIsNot` count') $
           panic "the number of .mix entries are inconsistent"
         let hashNo = mixHash filename modTime tabStop entries'
         mixCreate hpc_mod_dir mod_name
@@ -153,9 +153,9 @@ hpcTickBoxes :: Platform -> Module -> SDoc
 hpcTickBoxes platform this_mod = pprCLabel platform (mkHpcTicksLabel this_mod)
 
 mkHpcTickBoxesLabell :: Platform -> Module -> String
-mkHpcTickBoxesLabell platform mod =
-  showSDocOneLine defaultSDocContext (pprCode $ hpcTickBoxes platform mod)
+mkHpcTickBoxesLabell platform mod' =
+  showSDocOneLine defaultSDocContext (pprCode $ hpcTickBoxes platform mod')
 
 mkHpcModuleLabel :: Module -> String
-mkHpcModuleLabel mod =
-  showSDocOneLine defaultSDocContext (pprCode $ hpcModuleName mod)
+mkHpcModuleLabel mod' =
+  showSDocOneLine defaultSDocContext (pprCode $ hpcModuleName mod')

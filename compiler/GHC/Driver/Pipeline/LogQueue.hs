@@ -117,6 +117,6 @@ logThread logger stopped lqq_var = do
           return (printLogs logger lq *> print_logs)
         Nothing -> do
           -- No log to print, check if we are finished.
-          stopped <- readTVar stopped
-          if not stopped then retry
+          stopped' <- readTVar stopped
+          if not stopped' then retry
                          else return (finish (allLogQueues lqq))

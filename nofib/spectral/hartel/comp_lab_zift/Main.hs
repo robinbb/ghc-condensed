@@ -246,7 +246,7 @@ where {
     f_sumcode a_xs=
         let {
             f_sumcode' [] a_sum a_n=(++) (strict_show_i (((+) :: (Int -> Int -> Int)) a_sum a_n)) ((:) '/' (strict_show_i a_n));
-            f_sumcode' (a_x:a_xs) a_sum a_n=f_sumcode' a_xs (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
+            f_sumcode' (a_x:a_xs') a_sum a_n=f_sumcode' a_xs' (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
          } in  f_sumcode' a_xs (0 :: Int) (0 :: Int);
 data
     T_sandwarg t1=F_SANDWARG t1 Int;
@@ -545,11 +545,11 @@ type
     f_remove_cmp a_cmp a_xs (a_y:a_ys)=
         let {
             f_remove' _ []=[];
-            f_remove' a_y (a_x:a_xs)=
-                if (((==) :: (Int -> Int -> Bool)) (a_cmp a_x a_y) c_cmp_equal)
-                then a_xs
+            f_remove' a_y' (a_x:a_xs')=
+                if (((==) :: (Int -> Int -> Bool)) (a_cmp a_x a_y') c_cmp_equal)
+                then a_xs'
                 else
-                    ((:) a_x (f_remove' a_y a_xs))
+                    ((:) a_x (f_remove' a_y' a_xs'))
          } in  f_remove_cmp a_cmp (f_remove' a_y a_xs) a_ys;
     f_cmp_combine::[Int] -> Int;
     f_cmp_combine []=c_cmp_equal;
@@ -714,7 +714,7 @@ data
     f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
-            f_strict a_f a_x=miraseq a_x (a_f a_x)
+            f_strict a_f a_x'=miraseq a_x' (a_f a_x')
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
@@ -734,7 +734,7 @@ data
     f_index a_x=
         let {
             f_f _ []=[];
-            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f a_n (_:a_x'')=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x'')
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -754,8 +754,8 @@ data
     f_layn a_x=
         let {
             f_f _ []=[];
-            f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
-                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
+            f_f a_n (a_a:a_x1)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
+                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x1))))
          } in  f_f (1 :: Int) a_x;
     f_letter::Char -> Bool;
     f_letter a_c=

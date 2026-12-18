@@ -235,7 +235,7 @@ getConfig = LiftM $ e_config <$> RWS.ask
 
 -- | Writes a plain 'StgTopStringLit' to the output.
 addTopStringLit :: OutId -> ByteString -> LiftM ()
-addTopStringLit id = LiftM . RWS.tell . unitOL . PlainTopBinding . StgTopStringLit id
+addTopStringLit id' = LiftM . RWS.tell . unitOL . PlainTopBinding . StgTopStringLit id'
 
 -- | Starts a recursive binding group. See "GHC.Stg.Lift.Monad#floats" and 'collectFloats'.
 startBindingGroup :: LiftM ()
@@ -294,7 +294,7 @@ withLiftedBndrs abs_ids = runContT . traverse (ContT . withLiftedBndr abs_ids)
 -- | Substitutes a binder /occurrence/, which was brought in scope earlier by
 -- 'withSubstBndr' \/ 'withLiftedBndr'.
 substOcc :: Id -> LiftM Id
-substOcc id = LiftM (RWS.asks (lookupIdSubst id . e_subst))
+substOcc id' = LiftM (RWS.asks (lookupIdSubst id' . e_subst))
 
 -- | Whether the given binding was decided to be lambda lifted.
 isLifted :: InId -> LiftM Bool

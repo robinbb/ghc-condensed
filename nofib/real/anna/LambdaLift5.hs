@@ -63,7 +63,7 @@ llName (ECase sw alts)
 llName (ELet rf defs e)
    = ELet rf (map fix defs) (llName e)
      where
-        fix (n, ELam vs e) = (n, ELam vs (llName e))
+        fix (n, ELam vs e') = (n, ELam vs (llName e'))
         fix (n, non_lam_e) = (n, llName non_lam_e)
 
 
@@ -87,8 +87,8 @@ llUnique ns dict (EAp e1 e2)
 llUnique ns dict (ECase sw alts)
    = let (ns_new1, sw_new) = llUnique ns dict sw
          (ns_new2, alts_new) = mapAccuml fixAlt ns_new1 alts
-         fixAlt ns (n, (ps, rhs))
-            = let (new_ns, new_params) = utGetNames ns (llCheckUnique ps)
+         fixAlt ns' (n, (ps, rhs))
+            = let (new_ns, new_params) = utGetNames ns' (llCheckUnique ps)
                   new_dict = zip ps new_params ++ dict
                   (final_ns, final_rhs) = llUnique new_ns new_dict rhs
               in (final_ns, (n, (new_params, final_rhs)))
@@ -175,10 +175,10 @@ llFreeVars (ELet isRec defns body)
 llFreeVars (ECase e alts)
    = let (eFree,_) = e'
          e' = llFreeVars e
-         alts' = [(con,(args,llFreeVars e)) | (con,(args,e)) <- alts]
+         alts' = [(con,(args,llFreeVars e'')) | (con,(args,e'')) <- alts]
          free = utSetUnionList (map f alts')
-         f (_,(args,(free,_))) =
-            utSetSubtraction free (utSetFromList args)
+         f (_,(args,(free',_))) =
+            utSetSubtraction free' (utSetFromList args)
      in (utSetUnion eFree free, ACase e' alts')
 
 
@@ -292,7 +292,7 @@ llFlatten (ELet _ dl rhs)
         (rhsb, rhsf) = llFlatten rhs
 
         dlFixed = map fixDef dl
-        fixDef (name, rhs) = (name, llFlatten rhs)
+        fixDef (name, rhs') = (name, llFlatten rhs')
 
         dlFlattened = dsHere ++ concat dsInside
         dsHere = map here dlFixed
@@ -390,9 +390,9 @@ llSolveIteratively eqns
    = loop eqns initSets
      where
         initSets = [(n, utSetEmpty) | EqnNVC n _ _ <- eqns]
-        loop eqns aSet
-           = let newSet = map (sub_eqn aSet) eqns
-             in if newSet == aSet then newSet else loop eqns newSet
+        loop eqns' aSet
+           = let newSet = map (sub_eqn aSet) eqns'
+             in if newSet == aSet then newSet else loop eqns' newSet
         sub_eqn subst (EqnNVC n v c)
            = let allVars = utSetToList v ++ utSetToList c
                  allSub  = utSetUnionList (map sub allVars)

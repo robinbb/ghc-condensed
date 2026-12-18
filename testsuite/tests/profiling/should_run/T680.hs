@@ -6,11 +6,11 @@ import System.IO (print)
 import Prelude (undefined)
 import qualified Data.List.NonEmpty as NE
 foo :: (() -> () -> [()] -> [()]) -> () -> [()] -> [()]
-foo k =
+foo k1 =
   \_ xs -> concatMap ($ [maybe (error "head: empty list") NE.head (NE.nonEmpty xs)]) [bar]
  where
   bar =
-    let k' = k undefined undefined
+    let k' = k1 undefined undefined
     in  \xs ->
           let k'' = [k' xs]
           in  (() : (foldr1 (>>) k''))

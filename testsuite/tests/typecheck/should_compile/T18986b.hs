@@ -22,21 +22,21 @@ type family Id a where
 
 k1 :: forall (f :: forall k. k -> Type). T f Int Maybe -> T f Either True -> f :~: f
 k1
-  (MkT @(f :: forall k . k -> Type) (_ :: f Int) (_ :: f Maybe))
-  (MkT @(g :: forall k . k -> Type) (_ :: f Either) (_ :: g True))
-  = Refl :: f :~: g
+  (MkT @(f' :: forall k . k -> Type) (_ :: f' Int) (_ :: f' Maybe))
+  (MkT @(g :: forall k . k -> Type) (_ :: f' Either) (_ :: g True))
+  = Refl :: f' :~: g
 
 k2 :: forall (f :: forall k. k -> Type). T f Int Maybe -> T f Either True -> f :~: f
 k2
-  (MkT @f (_ :: f Int) (_ :: f Maybe))
-  (MkT @g (_ :: f Either) (_ :: g True))
-  = Refl :: f :~: g
+  (MkT @f' (_ :: f' Int) (_ :: f' Maybe))
+  (MkT @g (_ :: f' Either) (_ :: g True))
+  = Refl :: f' :~: g
 
 k3 :: forall (f :: forall k. k -> Type). T f Int Maybe -> T f Either True -> f :~: f
 k3
-  (MkT @(f :: forall k . k -> Type) (_ :: Id f (Id Int)) (_ :: Id f (Id Maybe)))
-  (MkT @g (_ :: Id f (Id Either)) (_ :: Id g (Id True)))
-  = Refl :: Id f :~: Id g
+  (MkT @(f' :: forall k . k -> Type) (_ :: Id f' (Id Int)) (_ :: Id f' (Id Maybe)))
+  (MkT @g (_ :: Id f' (Id Either)) (_ :: Id g (Id True)))
+  = Refl :: Id f' :~: Id g
 
 k4 :: T Proxy Int Maybe -> T Proxy Either True -> Proxy :~: Proxy
 k4

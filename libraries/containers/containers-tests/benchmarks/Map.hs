@@ -202,67 +202,67 @@ elemAtMany :: M.Map k a -> ()
 elemAtMany !m = foldl' (\_ i -> M.elemAt i m `seq` ()) () [0,2 .. M.size m - 1]
 
 ins :: [(Int, Int)] -> M.Map Int Int -> M.Map Int Int
-ins xs m = foldl' (\m (k, v) -> M.insert k v m) m xs
+ins xs m = foldl' (\m' (k, v) -> M.insert k v m') m xs
 
 atIns :: [(Int, Int)] -> M.Map Int Int -> M.Map Int Int
-atIns xs m = foldl' (\m (k, v) -> runIdentity (alterF (\_ -> Identity (Just v)) k m)) m xs
+atIns xs m = foldl' (\m' (k, v) -> runIdentity (alterF (\_ -> Identity (Just v)) k m')) m xs
 
 newtype Ident a = Ident { runIdent :: a }
 instance Functor Ident where
   fmap = coerce
 
 atInsNoRules :: [(Int, Int)] -> M.Map Int Int -> M.Map Int Int
-atInsNoRules xs m = foldl' (\m (k, v) -> runIdent (alterF (\_ -> Ident (Just v)) k m)) m xs
+atInsNoRules xs m = foldl' (\m' (k, v) -> runIdent (alterF (\_ -> Ident (Just v)) k m')) m xs
 
 insWith :: [(Int, Int)] -> M.Map Int Int -> M.Map Int Int
-insWith xs m = foldl' (\m (k, v) -> M.insertWith (+) k v m) m xs
+insWith xs m = foldl' (\m' (k, v) -> M.insertWith (+) k v m') m xs
 
 insWithKey :: [(Int, Int)] -> M.Map Int Int -> M.Map Int Int
-insWithKey xs m = foldl' (\m (k, v) -> M.insertWithKey add3 k v m) m xs
+insWithKey xs m = foldl' (\m' (k, v) -> M.insertWithKey add3 k v m') m xs
 
 insWith' :: [(Int, Int)] -> M.Map Int Int -> M.Map Int Int
-insWith' xs m = foldl' (\m (k, v) -> MS.insertWith (+) k v m) m xs
+insWith' xs m = foldl' (\m' (k, v) -> MS.insertWith (+) k v m') m xs
 
 insWithKey' :: [(Int, Int)] -> M.Map Int Int -> M.Map Int Int
-insWithKey' xs m = foldl' (\m (k, v) -> MS.insertWithKey add3 k v m) m xs
+insWithKey' xs m = foldl' (\m' (k, v) -> MS.insertWithKey add3 k v m') m xs
 
 data PairS a b = PS !a !b
 
 insLookupWithKey :: [(Int, Int)] -> M.Map Int Int -> (Int, M.Map Int Int)
 insLookupWithKey xs m = let !(PS a b) = foldl' f (PS 0 m) xs in (a, b)
   where
-    f (PS n m) (k, v) = let !(n', m') = M.insertLookupWithKey add3 k v m
+    f (PS n m'') (k, v) = let !(n', m') = M.insertLookupWithKey add3 k v m''
                         in PS (fromMaybe 0 n' + n) m'
 
 insLookupWithKey' :: [(Int, Int)] -> M.Map Int Int -> (Int, M.Map Int Int)
 insLookupWithKey' xs m = let !(PS a b) = foldl' f (PS 0 m) xs in (a, b)
   where
-    f (PS n m) (k, v) = let !(n', m') = MS.insertLookupWithKey add3 k v m
+    f (PS n m'') (k, v) = let !(n', m') = MS.insertLookupWithKey add3 k v m''
                         in PS (fromMaybe 0 n' + n) m'
 
 del :: [Int] -> M.Map Int Int -> M.Map Int Int
-del xs m = foldl' (\m k -> M.delete k m) m xs
+del xs m = foldl' (\m' k -> M.delete k m') m xs
 
 atDel :: [Int] -> M.Map Int Int -> M.Map Int Int
-atDel xs m = foldl' (\m k -> runIdentity (alterF (\_ -> Identity Nothing) k m)) m xs
+atDel xs m = foldl' (\m' k -> runIdentity (alterF (\_ -> Identity Nothing) k m')) m xs
 
 atDelNoRules :: [Int] -> M.Map Int Int -> M.Map Int Int
-atDelNoRules xs m = foldl' (\m k -> runIdent (alterF (\_ -> Ident Nothing) k m)) m xs
+atDelNoRules xs m = foldl' (\m' k -> runIdent (alterF (\_ -> Ident Nothing) k m')) m xs
 
 upd :: (Int -> Maybe Int) -> [Int] -> M.Map Int Int -> M.Map Int Int
-upd f xs m = foldl' (\m k -> M.update f k m) m xs
+upd f xs m = foldl' (\m' k -> M.update f k m') m xs
 
 upd' :: (Int -> Maybe Int) -> [Int] -> M.Map Int Int -> M.Map Int Int
-upd' f xs m = foldl' (\m k -> snd $ M.updateLookupWithKey (\_ a -> f a) k m) m xs
+upd' f xs m = foldl' (\m' k -> snd $ M.updateLookupWithKey (\_ a -> f a) k m') m xs
 
 alt :: (Maybe Int -> Maybe Int) -> [Int] -> M.Map Int Int -> M.Map Int Int
-alt f xs m = foldl' (\m k -> M.alter f k m) m xs
+alt f xs m = foldl' (\m' k -> M.alter f k m') m xs
 
 atAlt :: (Maybe Int -> Maybe Int) -> [Int] -> M.Map Int Int -> M.Map Int Int
-atAlt f xs m = foldl' (\m k -> runIdentity (alterF (Identity . f) k m)) m xs
+atAlt f xs m = foldl' (\m' k -> runIdentity (alterF (Identity . f) k m')) m xs
 
 atAltNoRules :: (Maybe Int -> Maybe Int) -> [Int] -> M.Map Int Int -> M.Map Int Int
-atAltNoRules f xs m = foldl' (\m k -> runIdent (alterF (Ident . f) k m)) m xs
+atAltNoRules f xs m = foldl' (\m' k -> runIdent (alterF (Ident . f) k m')) m xs
 
 maybeDel :: Int -> Maybe Int
 maybeDel n | n `mod` 3 == 0 = Nothing

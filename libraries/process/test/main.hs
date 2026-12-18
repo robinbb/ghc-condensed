@@ -288,7 +288,7 @@ testKillDoubleWait = unless isWindows $ do
 -- Test that createProcess doesn't segfault on Mac with a cwd of Nothing
 testCreateProcess :: IO ()
 testCreateProcess = run "createProcess with cwd = Nothing" $ do
-    let env = CreateProcess
+    let env' = CreateProcess
             { child_group = Nothing
             , child_user = Nothing
             , close_fds = False
@@ -305,7 +305,7 @@ testCreateProcess = run "createProcess with cwd = Nothing" $ do
             , std_out = Inherit
             , use_process_jobs = False
             }
-    (_, _, _, p) <- createProcess env
+    (_, _, _, p) <- createProcess env'
     res <- try $ waitForProcess p
     case res of
         Left e -> error $ "waitForProcess threw: " ++ show (e :: SomeException)

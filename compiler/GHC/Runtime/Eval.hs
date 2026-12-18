@@ -232,8 +232,8 @@ execStmt' stmt stmt_text ExecOptions{..} = do
             let eval_opts = initEvalOpts idflags' (enableGhcStepMode execSingleStep)
             evalStmt interp eval_opts (execWrap hval)
 
-        let ic = hsc_IC hsc_env
-            bindings = (ic_tythings ic, ic_gre_cache ic)
+        let ic' = hsc_IC hsc_env
+            bindings = (ic_tythings ic', ic_gre_cache ic')
 
             size = ghciHistSize idflags'
 
@@ -260,8 +260,8 @@ runParsedDecls decls = do
     (tyThings, ic) <- liftIO (hscParsedDecls hsc_env decls)
 
     setSession $ hsc_env { hsc_IC = ic }
-    hsc_env <- getSession
-    hsc_env' <- liftIO $ rttiEnvironment hsc_env
+    hsc_env'' <- getSession
+    hsc_env' <- liftIO $ rttiEnvironment hsc_env''
     setSession hsc_env'
     return $ filter (not . isDerivedOccName . nameOccName)
              -- For this filter, see Note [What to show to users]
@@ -321,9 +321,9 @@ handleRunStatus step expr bindings final_ids status history0 = do
     EvalBreak apStack_ref Nothing resume_ctxt ccs -> do
       resume_ctxt_fhv <- liftIO $ mkFinalizedHValue interp resume_ctxt
       apStack_fhv     <- liftIO $ mkFinalizedHValue interp apStack_ref
-      let span = mkGeneralSrcSpan (fsLit "<unknown>")
+      let span' = mkGeneralSrcSpan (fsLit "<unknown>")
       (hsc_env1, names) <- liftIO $
-        bindLocalsAtBreakpoint hsc_env apStack_fhv span Nothing
+        bindLocalsAtBreakpoint hsc_env apStack_fhv span' Nothing
       let
         resume = Resume
           { resumeStmt = expr
@@ -332,7 +332,7 @@ handleRunStatus step expr bindings final_ids status history0 = do
           , resumeFinalIds = final_ids
           , resumeApStack = apStack_fhv
           , resumeBreakpointId = Nothing
-          , resumeSpan = span
+          , resumeSpan = span'
           , resumeHistory = toListBL history0
           , resumeDecl = "<exception thrown>"
           , resumeCCS = ccs
@@ -352,7 +352,7 @@ handleRunStatus step expr bindings final_ids status history0 = do
       let ibi = evalBreakpointToId eval_break
       let hug = hsc_HUG hsc_env
       info_brks  <- liftIO $ readIModBreaks hug ibi
-      span <- liftIO $ getBreakLoc (readIModModBreaks hug) ibi info_brks
+      span'' <- liftIO $ getBreakLoc (readIModModBreaks hug) ibi info_brks
       decl <- liftIO $ intercalate "." <$> getBreakDecls (readIModModBreaks hug) ibi info_brks
 
       -- Was this breakpoint explicitly enabled (ie. in @BreakArray@)?
@@ -365,12 +365,12 @@ handleRunStatus step expr bindings final_ids status history0 = do
 
       -- This breakpoint is enabled or we mean to break here;
       -- we want to stop instead of just logging it.
-      if breakHere bactive step span then do
+      if breakHere bactive step span'' then do
         -- This function only returns control to ghci with 'ExecBreak' when it is really meant to break.
         -- Specifically, for :steplocal or :stepmodule, don't return control
         -- and simply resume execution from here until we hit a breakpoint we do want to stop at.
         (hsc_env1, names) <- liftIO $
-          bindLocalsAtBreakpoint hsc_env apStack_fhv span (Just ibi)
+          bindLocalsAtBreakpoint hsc_env apStack_fhv span'' (Just ibi)
         let
           resume = Resume
             { resumeStmt = expr
@@ -379,7 +379,7 @@ handleRunStatus step expr bindings final_ids status history0 = do
             , resumeFinalIds = final_ids
             , resumeApStack = apStack_fhv
             , resumeBreakpointId = Just ibi
-            , resumeSpan = span
+            , resumeSpan = span''
             , resumeHistory = toListBL history0
             , resumeDecl = decl
             , resumeCCS = ccs
@@ -391,13 +391,13 @@ handleRunStatus step expr bindings final_ids status history0 = do
       else do
         -- resume with the same step type
         let eval_opts = initEvalOpts dflags (enableGhcStepMode step)
-        status <- liftIO $ GHCi.resumeStmt interp eval_opts resume_ctxt_fhv
+        status' <- liftIO $ GHCi.resumeStmt interp eval_opts resume_ctxt_fhv
         history <- if not tracing then pure history0 else do
           history1 <- liftIO $ mkHistory hug apStack_fhv ibi
           let !history' = history1 `consBL` history0
                 -- history is strict, otherwise our BoundedList is pointless.
           return history'
-        handleRunStatus step expr bindings final_ids status history
+        handleRunStatus step expr bindings final_ids status' history
  where
   tracing | RunAndLogSteps <- step = True
           | otherwise              = False
@@ -440,7 +440,7 @@ resumeExec step mbCnt
                  , resumeFinalIds = final_ids
                  , resumeApStack = apStack
                  , resumeBreakpointId = mb_brkpt
-                 , resumeSpan = span
+                 , resumeSpan = span'
                  , resumeHistory = hist } ->
                do
                 -- When the user specified a break ignore count, set it
@@ -456,7 +456,7 @@ resumeExec step mbCnt
                     hist' = case mb_brkpt of
                        Nothing -> pure prevHistoryLst
                        Just bi
-                         | breakHere False step span -> do
+                         | breakHere False step span' -> do
                             hist1 <- liftIO (mkHistory hug apStack bi)
                             return $ hist1 `consBL` fromListBL 50 hist
                          | otherwise -> pure prevHistoryLst
@@ -514,21 +514,21 @@ moveHist fn = do
 
         let
           update_ic apStack mb_info = do
-            span <- case mb_info of
+            span' <- case mb_info of
                       Nothing  -> return $ mkGeneralSrcSpan (fsLit "<unknown>")
                       Just ibi -> liftIO $ do
                         let hug = hsc_HUG hsc_env
                         brks <- readIModBreaks hug ibi
                         getBreakLoc (readIModModBreaks hug) ibi brks
             (hsc_env1, names) <-
-              liftIO $ bindLocalsAtBreakpoint hsc_env apStack span mb_info
+              liftIO $ bindLocalsAtBreakpoint hsc_env apStack span' mb_info
             let ic = hsc_IC hsc_env1
                 r' = r { resumeHistoryIx = new_ix }
                 ic' = ic { ic_resume = r':rs }
 
             setSession hsc_env1{ hsc_IC = ic' }
 
-            return (names, new_ix, span)
+            return (names, new_ix, span')
 
         -- careful: we want apStack to be the AP_STACK itself, not a thunk
         -- around it, hence the cases are carefully constructed below to
@@ -560,12 +560,12 @@ bindLocalsAtBreakpoint
 -- breakpoint.  We have no location information or local variables to
 -- bind, all we can do is bind a local variable to the exception
 -- value.
-bindLocalsAtBreakpoint hsc_env apStack span Nothing = do
+bindLocalsAtBreakpoint hsc_env apStack span' Nothing = do
    let exn_occ = mkVarOccFS (fsLit "_exception")
-   exn_name <- newInteractiveBinder hsc_env exn_occ span
+   exn_name <- newInteractiveBinder hsc_env exn_occ span'
 
    let e_fs    = fsLit "e"
-       e_name  = mkInternalName (getUnique e_fs) (mkTyVarOccFS e_fs) span
+       e_name  = mkInternalName (getUnique e_fs) (mkTyVarOccFS e_fs) span'
        e_tyvar = mkRuntimeUnkTyVar e_name liftedTypeKind
        exn_id  = Id.mkVanillaGlobal exn_name (mkTyVarTy e_tyvar)
 
@@ -578,7 +578,7 @@ bindLocalsAtBreakpoint hsc_env apStack span Nothing = do
 
 -- Just case: we stopped at a breakpoint, we have information about the location
 -- of the breakpoint and the free variables of the expression.
-bindLocalsAtBreakpoint hsc_env apStack_fhv span (Just ibi) = do
+bindLocalsAtBreakpoint hsc_env apStack_fhv span' (Just ibi) = do
    let hug = hsc_HUG hsc_env
    info_brks <- readIModBreaks hug ibi
    let info   = getInternalBreak ibi info_brks
@@ -614,12 +614,12 @@ bindLocalsAtBreakpoint hsc_env apStack_fhv span (Just ibi) = do
    us <- mkSplitUniqSupply BcoTag -- Dodgy; will give the same uniques every time
    let tv_subst     = newTyVars us free_tvs
        (filtered_ids, occs'') = unzip         -- again, sync the occ-names
-          [ (id, occ) | (id, Just _hv, occ) <- zip3 ids mb_hValues occs' ]
+          [ (id', occ) | (id', Just _hv, occ) <- zip3 ids mb_hValues occs' ]
        tidy_tys = tidyOpenTypes emptyTidyEnv $
                   map (substTy tv_subst . idType) filtered_ids
 
    new_ids     <- zipWith3M mkNewId occs'' tidy_tys filtered_ids
-   result_name <- newInteractiveBinder hsc_env (mkVarOccFS result_fs) span
+   result_name <- newInteractiveBinder hsc_env (mkVarOccFS result_fs) span'
 
    let result_id = Id.mkVanillaGlobal result_name
                      (substTy tv_subst result_ty)
@@ -652,18 +652,18 @@ bindLocalsAtBreakpoint hsc_env apStack_fhv span (Just ibi) = do
      -- Similarly, clone the type variables mentioned in the types
      -- we have here, *and* make them all RuntimeUnk tyvars
    newTyVars us tvs = foldl' new_tv emptySubst (tvs `zip` uniqsFromSupply us)
-   new_tv subst (tv,uniq) = extendTCvSubstWithClone subst tv new_tv
+   new_tv subst (tv,uniq) = extendTCvSubstWithClone subst tv new_tv'
     where
-     new_tv = mkRuntimeUnkTyVar (setNameUnique (tyVarName tv) uniq)
+     new_tv' = mkRuntimeUnkTyVar (setNameUnique (tyVarName tv) uniq)
                                 (substTy subst (tyVarKind tv))
 
-   isPointer id | [rep] <- typePrimRep (idType id)
+   isPointer id'' | [rep] <- typePrimRep (idType id'')
                 , isGcPtrRep rep                   = True
                 | otherwise                        = False
 
    -- Convert unboxed Id's to Nothings
-   nullUnboxed (Just (fv@(id, _)))
-     | isPointer id          = Just fv
+   nullUnboxed (Just (fv@(id1, _)))
+     | isPointer id1          = Just fv
      | otherwise             = Nothing
    nullUnboxed Nothing       = Nothing
 
@@ -677,41 +677,41 @@ bindLocalsAtBreakpoint hsc_env apStack_fhv span (Just ibi) = do
 
 rttiEnvironment :: HscEnv -> IO HscEnv
 rttiEnvironment hsc_env@HscEnv{hsc_IC=ic} = do
-   let tmp_ids = [id | AnId id <- ic_tythings ic]
+   let tmp_ids = [id' | AnId id' <- ic_tythings ic]
        incompletelyTypedIds =
-           [id | id <- tmp_ids
-               , not $ noSkolems id
-               , (occNameFS . nameOccName . idName) id /= result_fs]
+           [id'' | id'' <- tmp_ids
+               , not $ noSkolems id''
+               , (occNameFS . nameOccName . idName) id'' /= result_fs]
    foldM improveTypes hsc_env (map idName incompletelyTypedIds)
     where
      noSkolems = noFreeVarsOfType . idType
-     improveTypes hsc_env@HscEnv{hsc_IC=ic} name = do
-      let tmp_ids = [id | AnId id <- ic_tythings ic]
-          id = expectJust $ find (\i -> idName i == name) tmp_ids
-      if noSkolems id
-         then return hsc_env
+     improveTypes hsc_env'@HscEnv{hsc_IC=ic''} name = do
+      let tmp_ids = [id1 | AnId id1 <- ic_tythings ic'']
+          id2 = expectJust $ find (\i -> idName i == name) tmp_ids
+      if noSkolems id2
+         then return hsc_env'
          else do
-           mb_new_ty <- reconstructType hsc_env 10 id
-           let old_ty = idType id
+           mb_new_ty <- reconstructType hsc_env' 10 id2
+           let old_ty = idType id2
            case mb_new_ty of
-             Nothing -> return hsc_env
+             Nothing -> return hsc_env'
              Just new_ty -> do
-              case improveRTTIType hsc_env old_ty new_ty of
+              case improveRTTIType hsc_env' old_ty new_ty of
                Nothing -> warnPprTrace True (":print failed to calculate the "
                                              ++ "improvement for a type")
-                              (vcat [ text "id" <+> ppr id
+                              (vcat [ text "id" <+> ppr id2
                                     , text "old_ty" <+> debugPprType old_ty
                                     , text "new_ty" <+> debugPprType new_ty ]) $
-                          return hsc_env
+                          return hsc_env'
                Just subst -> do
-                 let logger = hsc_logger hsc_env
+                 let logger = hsc_logger hsc_env'
                  putDumpFileMaybe logger Opt_D_dump_rtti "RTTI"
                    FormatText
-                   (fsep [text "RTTI Improvement for", ppr id, equals,
+                   (fsep [text "RTTI Improvement for", ppr id2, equals,
                           ppr subst])
 
-                 let ic' = substInteractiveContext ic subst
-                 return hsc_env{hsc_IC=ic'}
+                 let ic' = substInteractiveContext ic'' subst
+                 return hsc_env'{hsc_IC=ic'}
 
 pushResume :: HscEnv -> Resume -> HscEnv
 pushResume hsc_env resume = hsc_env { hsc_IC = ictxt1 }
@@ -819,8 +819,8 @@ setContext imports
        ; let dflags = hsc_dflags hsc_env
        ; all_env_err <- liftIO $ findGlobalRdrEnv hsc_env imports
        ; case all_env_err of
-           Left (mod, err) ->
-               liftIO $ throwGhcExceptionIO (formatError dflags mod err)
+           Left (mod', err) ->
+               liftIO $ throwGhcExceptionIO (formatError dflags mod' err)
            Right all_env -> do {
        ; let old_ic         = hsc_IC hsc_env
              !final_gre_cache = ic_gre_cache old_ic `replaceImportEnv` all_env
@@ -828,8 +828,8 @@ setContext imports
          hsc_env{ hsc_IC = old_ic { ic_imports   = imports
                                   , ic_gre_cache = final_gre_cache }}}}
   where
-    formatError dflags mod err = ProgramError . showSDoc dflags $
-      text "Cannot add module" <+> ppr mod <+>
+    formatError dflags mod'' err = ProgramError . showSDoc dflags $
+      text "Cannot add module" <+> ppr mod'' <+>
       text "to context:" <+> text err
 
 findGlobalRdrEnv :: HscEnv -> [InteractiveImport]
@@ -849,9 +849,9 @@ findGlobalRdrEnv hsc_env imports
     imods :: [Module]
     imods = [m | IIModule m <- imports]
 
-    mkEnv mod = do
-      mkTopLevEnv hsc_env mod >>= \case
-        Left err -> pure $ Left (mod, err)
+    mkEnv mod' = do
+      mkTopLevEnv hsc_env mod' >>= \case
+        Left err -> pure $ Left (mod', err)
         Right env -> pure $ Right env
 
 mkTopLevEnv :: HscEnv -> Module -> IO (Either String GlobalRdrEnv)
@@ -875,9 +875,9 @@ mkTopLevImportedEnv hsc_env details = do
   $ ioMsgMaybe $ hoistTcRnMessage $ runTcInteractive NoTcMPlugins hsc_env
   $ fmap (foldr plusGlobalRdrEnv emptyGlobalRdrEnv)
   $ forM imports $ \iface_import -> do
-    let ImpUserSpec spec details = tcIfaceImport iface_import
+    let ImpUserSpec spec details' = tcIfaceImport iface_import
     iface <- loadInterfaceForModule (text "imported by GHCi") (is_mod spec)
-    pure $ case details of
+    pure $ case details' of
       ImpUserAll -> importsFromIface hsc_env iface spec Nothing
       ImpUserEverythingBut ns -> importsFromIface hsc_env iface spec (Just ns)
       ImpUserDependOnly -> emptyGlobalRdrEnv
@@ -973,13 +973,13 @@ getDocs name =
   withSession $ \hsc_env -> do
      case nameModule_maybe name of
        Nothing -> pure (Left (NameHasNoModule name))
-       Just mod -> do
-         if isInteractiveModule mod
+       Just mod' -> do
+         if isInteractiveModule mod'
            then pure (Left InteractiveName)
            else do
-             iface <- liftIO $ hscGetModuleInterface hsc_env mod
+             iface <- liftIO $ hscGetModuleInterface hsc_env mod'
              case mi_docs iface of
-               Nothing -> pure (Left (NoDocsInIface mod compiled))
+               Nothing -> pure (Left (NoDocsInIface mod' compiled))
                Just Docs { docs_decls = decls
                          , docs_args = args
                          } ->
@@ -1010,8 +1010,8 @@ data GetDocsFailure
 instance Outputable GetDocsFailure where
   ppr (NameHasNoModule name) =
     quotes (ppr name) <+> text "has no module where we could look for docs."
-  ppr (NoDocsInIface mod compiled) = vcat
-    [ text "Can't find any documentation for" <+> ppr mod <> char '.'
+  ppr (NoDocsInIface mod' compiled) = vcat
+    [ text "Can't find any documentation for" <+> ppr mod' <> char '.'
     , if compiled
         then text "Try re-compiling with '-haddock'."
         else text "Try running ':set -haddock' and :load the file again."
@@ -1190,7 +1190,7 @@ checkForExistence clsInst mb_inst_tys = do
 
   where
   allowedSimple :: PredType -> Bool
-  allowedSimple pred = isSatisfiablePred pred
+  allowedSimple pred' = isSatisfiablePred pred'
 
   solvedImplics :: Bag Implication -> Bool
   solvedImplics impls = allBag (isSolvedStatus . ic_status) impls
@@ -1305,8 +1305,8 @@ showModule mni = do
         return (showSDoc dflags $ showModMsg dflags (ModuleNode [] mni))
 
 moduleIsBootOrNotObjectLinkable :: GhcMonad m => Module -> m Bool
-moduleIsBootOrNotObjectLinkable mod = withSession $ \hsc_env -> liftIO $
-  HUG.lookupHug (hsc_HUG hsc_env) (moduleUnitId mod) (moduleName mod) >>= pure . \case
+moduleIsBootOrNotObjectLinkable mod' = withSession $ \hsc_env -> liftIO $
+  HUG.lookupHug (hsc_HUG hsc_env) (moduleUnitId mod') (moduleName mod') >>= pure . \case
     Nothing       -> panic "missing linkable"
     Just mod_info -> isNothing $ homeModInfoByteCode mod_info
 
@@ -1326,15 +1326,15 @@ obtainTermFromVal hsc_env _bound _force _ty _x = case interpInstance interp of
     interp = hscInterp hsc_env
 
 obtainTermFromId :: HscEnv -> Int -> Bool -> Id -> IO Term
-obtainTermFromId hsc_env bound force id =  do
-  (hv, _, _) <- Loader.loadName (hscInterp hsc_env) hsc_env (varName id)
-  cvObtainTerm hsc_env bound force (idType id) hv
+obtainTermFromId hsc_env bound force id' =  do
+  (hv, _, _) <- Loader.loadName (hscInterp hsc_env) hsc_env (varName id')
+  cvObtainTerm hsc_env bound force (idType id') hv
 
 -- Uses RTTI to reconstruct the type of an Id, making it less polymorphic
 reconstructType :: HscEnv -> Int -> Id -> IO (Maybe Type)
-reconstructType hsc_env bound id = do
-  (hv, _, _) <- Loader.loadName (hscInterp hsc_env) hsc_env (varName id)
-  cvReconstructType hsc_env bound (idType id) hv
+reconstructType hsc_env bound id' = do
+  (hv, _, _) <- Loader.loadName (hscInterp hsc_env) hsc_env (varName id')
+  cvReconstructType hsc_env bound (idType id') hv
 
 mkRuntimeUnkTyVar :: Name -> Kind -> TyVar
 mkRuntimeUnkTyVar name kind = mkTcTyVar name kind RuntimeUnk

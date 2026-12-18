@@ -20,15 +20,15 @@ main = do
     restore $ stat 4 Unmasked
     restore $ restore $ stat 5 Unmasked
     stat 6 MaskedInterruptible
-    uninterruptibleMask $ \restore -> do
+    uninterruptibleMask $ \restore' -> do
       stat 7 MaskedUninterruptible
-      restore $ stat 8 MaskedInterruptible
-      restore $ restore $ stat 9 MaskedInterruptible
+      restore' $ stat 8 MaskedInterruptible
+      restore' $ restore' $ stat 9 MaskedInterruptible
       stat 10 MaskedUninterruptible
-      mask $ \restore -> do
+      mask $ \restore'' -> do
         stat 11 MaskedUninterruptible
-        restore $ stat 12 MaskedUninterruptible
-        restore $ restore $ stat 13 MaskedUninterruptible
+        restore'' $ stat 12 MaskedUninterruptible
+        restore'' $ restore'' $ stat 13 MaskedUninterruptible
         stat 14 MaskedUninterruptible
       stat 15 MaskedUninterruptible
     stat 16 MaskedInterruptible
@@ -39,15 +39,15 @@ main = do
     restore $ stat 21 Unmasked
     restore $ restore $ stat 22 Unmasked
     stat 23 MaskedUninterruptible
-    mask $ \restore -> do
+    mask $ \restore2 -> do
       stat 24 MaskedUninterruptible
-      restore $ stat 25 MaskedUninterruptible
-      restore $ restore $ stat 26 MaskedUninterruptible
+      restore2 $ stat 25 MaskedUninterruptible
+      restore2 $ restore2 $ stat 26 MaskedUninterruptible
       stat 27 MaskedUninterruptible
-      uninterruptibleMask $ \restore -> do
+      uninterruptibleMask $ \restore3 -> do
         stat 28 MaskedUninterruptible
-        restore $ stat 29 MaskedUninterruptible
-        restore $ restore $ stat 30 MaskedUninterruptible
+        restore3 $ stat 29 MaskedUninterruptible
+        restore3 $ restore3 $ stat 30 MaskedUninterruptible
         stat 31 MaskedUninterruptible
       stat 32 MaskedUninterruptible
     stat 33 MaskedUninterruptible

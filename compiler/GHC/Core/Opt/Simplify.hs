@@ -227,7 +227,7 @@ simplifyPgm logger unit_env name_ppr_ctx opts
                  -> [CoreRule]   -- Local rules for imported Ids
                  -> IO (String, Int, SimplCount, ModGuts)
 
-    do_iteration iteration_no counts_so_far binds local_rules
+    do_iteration iteration_no counts_so_far binds' local_rules'
         -- iteration_no is the number of the iteration we are
         -- about to begin, with '1' for the first
       | iteration_no > max_iterations   -- Stop if we've run out of iterations
@@ -237,17 +237,17 @@ simplifyPgm logger unit_env name_ppr_ctx opts
                     <+> int max_iterations <+> text "iterations"
                     <+> (brackets $ hsep $ punctuate comma $
                          map (int . simplCountN) (reverse counts_so_far)))
-                 2 (text "Size =" <+> ppr (coreBindsStats binds))) $
+                 2 (text "Size =" <+> ppr (coreBindsStats binds'))) $
 
                 -- Subtract 1 from iteration_no to get the
                 -- number of iterations we actually completed
         return ( "Simplifier bailed out", iteration_no - 1
                , totalise counts_so_far
-               , guts_no_binds { mg_binds = binds, mg_rules = local_rules } )
+               , guts_no_binds { mg_binds = binds', mg_rules = local_rules' } )
 
       -- Try and force thunks off the binds; significantly reduces
       -- space usage, especially with -O.  JRS, 000620.
-      | let sz = coreBindsSize binds
+      | let sz = coreBindsSize binds'
       , () <- sz `seq` ()     -- Force it
       = do {
                 -- Occurrence analysis
@@ -259,8 +259,8 @@ simplifyPgm logger unit_env name_ppr_ctx opts
                          , oa_active_rule = active_rule
                          , oa_can_drop = const True
                          }
-                       local_rules
-                       binds
+                       local_rules'
+                       binds'
                } ;
            Logger.putDumpFileMaybe logger Opt_D_dump_occur_anal "Occurrence analysis"
                      FormatCore
@@ -280,7 +280,7 @@ simplifyPgm logger unit_env name_ppr_ctx opts
                   --    (b) local rules (substituted) from `local_rules` arg to do_iteration
                   -- Forcing base_rule_env to avoid unnecessary allocations.
                   -- Not doing so results in +25.6% allocations of LargeRecord.
-                ; !base_rule_env = updLocalRules hpt_rule_env local_rules
+                ; !base_rule_env = updLocalRules hpt_rule_env local_rules'
 
                 ; read_eps_rules :: IO PackageRuleBase
                 ; read_eps_rules = eps_rule_base <$> ueEPS unit_env
@@ -301,7 +301,7 @@ simplifyPgm logger unit_env name_ppr_ctx opts
                       -- for imported Ids.  Eg  RULE map my_f = blah
                       -- If we have a substitution my_f :-> other_f, we'd better
                       -- apply it to the rule to, or it'll never match
-                  ; rules1 <- simplImpRules env1 local_rules
+                  ; rules1 <- simplImpRules env1 local_rules'
 
                   ; return (getTopFloatBinds floats, rules1) } ;
 
@@ -560,12 +560,12 @@ hasShortableIdInfo :: Id -> Bool
 -- True if there is no user-attached IdInfo on exported_id,
 -- so we can safely discard it
 -- See Note [Messing up the exported Id's RULES]
-hasShortableIdInfo id
+hasShortableIdInfo id'
   =  isEmptyRuleInfo (ruleInfo info)
   && isDefaultInlinePragma (inlinePragInfo info)
   && not (isStableUnfolding (realUnfoldingInfo info))
   where
-     info = idInfo id
+     info = idInfo id'
 
 {- Note [Transferring IdInfo]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

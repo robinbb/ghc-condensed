@@ -9,16 +9,16 @@ import System.Process ()
 
 main = do
   -- timestamped logging to aid with #8416
-  let log msg = do
+  let say msg = do
         ts <- Time.getCurrentTime
         let tsfmt = Time.formatTime Time.defaultTimeLocale "%H:%M:%S.%q" ts
         putStrLn $ tsfmt <> " [exe       ] " <> msg
   mainThreadId <- myThreadId
   _ <- Signal.installHandler Signal.sigTERM (Signal.Catch $ killThread mainThreadId) Nothing
   (do
-    log "about to write file"
+    say "about to write file"
     writeFile "exe.run" "up and running"
-    log "about to sleep"
+    say "about to sleep"
     threadDelay 10000000 -- 10s
-    log "done sleeping")
-    `finally` log "exiting"
+    say "done sleeping")
+    `finally` say "exiting"

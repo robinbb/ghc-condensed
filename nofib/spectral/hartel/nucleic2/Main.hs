@@ -925,6 +925,6 @@ mainPrimIO =
 main = do
         [n] <- getArgs
         replicateM_ (read n) $ do
-                [n] <- getArgs
-                most_distant_atom (pseudoknot n) `seq` return ()
+                [n'] <- getArgs
+                most_distant_atom (pseudoknot n') `seq` return ()
 #endif

@@ -107,7 +107,7 @@ findImportedModule mod_name mb_pkg = do
     tcPluginIO $ Finder.findImportedModule hsc_env Finder.LookupUser mod_name mb_pkg
 
 lookupOrig :: Module -> OccName -> TcPluginM Name
-lookupOrig mod = unsafeTcPluginTcM . IfaceEnv.lookupOrig mod
+lookupOrig mod' = unsafeTcPluginTcM . IfaceEnv.lookupOrig mod'
 
 -- | Resolve a @template-haskell@ 'TH.Name' to a GHC 'Name'.
 --

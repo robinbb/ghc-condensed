@@ -54,13 +54,13 @@ nullstate = ((0,0,0),0,0,0)
 type Object = [Point]
 
 outlineGraphs :: [Trace] -> ([Point],[Point])
-outlineGraphs traces = aux traces
+outlineGraphs traces = aux'' traces
         where
-                aux [] = ([],[])
-                aux (T n [p,u,l]:ts) = (Pt t p:Pt t l:Pt t' l:pas,
+                aux'' [] = ([],[])
+                aux'' (T n [p,u,l]:ts) = (Pt t p:Pt t l:Pt t' l:pas,
                                         Pt t u:Pt t' l:pbs)
                         where
-                        (pas,pbs) = aux ts
+                        (pas,pbs) = aux'' ts
                         t = n*2
                         t' = n*2+1
-                aux _ = error "aux: unexpected argument"
+                aux'' _ = error "aux: unexpected argument"

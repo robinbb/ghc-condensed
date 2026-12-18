@@ -17,13 +17,13 @@ main = do
   _ <- rawSystem "./process007_fd" [show fd]
   closeFd fd
 
-  fd <- handleToFd =<< openFile tmpfile ReadMode
+  fd' <- handleToFd =<< openFile tmpfile ReadMode
   nul <- openFile "/dev/null" WriteMode
-  (_,_,_,p) <- createProcess (shell ("./process007_fd " ++ show fd))
+  (_,_,_,p) <- createProcess (shell ("./process007_fd " ++ show fd'))
                                { close_fds = True,
                                  std_err = UseHandle nul }
   e <- waitForProcess p
   case e of
        ExitSuccess -> putStrLn "eek!"
        _ -> putStrLn "failed, as expected"
-  closeFd fd
+  closeFd fd'

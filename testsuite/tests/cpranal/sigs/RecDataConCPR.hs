@@ -24,7 +24,7 @@ import {-# SOURCE #-} RecDataConCPRa
 
 replicateOne :: Int -> [Int]
 replicateOne 1 = [1]
-replicateOne n = 1 : replicateOne (n-1)
+replicateOne n' = 1 : replicateOne (n'-1)
 
 data T = T (Int, (Bool, Char)) -- NonRec
 t :: Char -> Bool -> Int -> T
@@ -66,7 +66,7 @@ newtype Fix f = Fix (f (Fix f)) -- Rec
 
 fixx :: Int -> Fix Maybe
 fixx 0 = Fix Nothing
-fixx n = Fix (Just (fixx (n-1)))
+fixx n' = Fix (Just (fixx (n'-1)))
 
 data N = N (Fix (Either Int)) -- NonRec
 data M = M (Fix (Either M)) -- Rec
@@ -75,30 +75,30 @@ n :: Int -> N
 n = N . go
   where
     go 0 = Fix (Left 42)
-    go n = Fix (Right (go (n-1)))
+    go n' = Fix (Right (go (n'-1)))
 
 m :: Int -> M
 m = M . go
   where
     go 0 = Fix (Left (m 42))
-    go n = Fix (Right (go (n-1)))
+    go n' = Fix (Right (go (n'-1)))
 
 data F = F (F -> Int) -- NonRec
 f :: Int -> F
-f n = F (const n)
+f n' = F (const n')
 
 data G = G (Int -> G) -- NonRec
 g :: Int -> G
-g n = G (\m -> g (n+m))
+g n' = G (\m' -> g (n'+m'))
 
 newtype MyM s a = MyM (StateT Int (ST s) a) -- NonRec
 myM :: Int -> MyM s Int
 myM 0 = MyM $ pure 42
-myM n = myM (n-1)
+myM n' = myM (n'-1)
 
 type S = (Int, Bool) -- NonRec
 s :: Int -> S
-s n = (n, True)
+s n' = (n', True)
 
 type family E a
 type instance E Int = Char
@@ -109,13 +109,13 @@ data Blub = Blub (E (Char, Int))       -- Rec
 data Blub2 = Blub2 (E (Bool, Int))     -- Unsure, because stuck
 
 blah :: Int -> Blah
-blah n = Blah (chr n, (chr (n+1), chr (n+2)))
+blah n' = Blah (chr n', (chr (n'+1), chr (n'+2)))
 
 blub :: Int -> Blub
-blub n = Blub (blub (n-1), chr n)
+blub n' = Blub (blub (n'-1), chr n')
 
 blub2 :: Int -> Blub2
-blub2 n = Blub2 (undefined :: E Bool, chr n)
+blub2 n' = Blub2 (undefined :: E Bool, chr n')
 
 -- Now for abstract TyCons, point (7) of the Note:
 data BootNonRec1 = BootNonRec1 BootNonRec2 -- in RecDataConCPRa.hs-boot

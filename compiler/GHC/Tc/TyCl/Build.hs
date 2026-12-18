@@ -230,8 +230,8 @@ buildPatSyn src_name declared_infix matcher@(_, matcher_ty,_) builder
              arg_tys pat_ty
              matcher builder field_labels
   where
-    (univ_tvs1, req_theta1, tau) = case tcSplitSigmaTy $ matcher_ty of { ((_:_:univ_tvs1), req_theta1, tau) -> (univ_tvs1, req_theta1, tau); _ -> panic "buildPatSyn: unexpected value" }
-    (pat_ty1, cont_sigma) = case tcSplitFunTys tau of { ([pat_ty1, cont_sigma, _], _) -> (pat_ty1, cont_sigma); _ -> panic "buildPatSyn: unexpected value" }
+    (univ_tvs1, req_theta1, tau) = case tcSplitSigmaTy $ matcher_ty of { ((_:_:univ_tvs1'), req_theta1', tau') -> (univ_tvs1', req_theta1', tau'); _ -> panic "buildPatSyn: unexpected value" }
+    (pat_ty1, cont_sigma) = case tcSplitFunTys tau of { ([pat_ty1', cont_sigma', _], _) -> (pat_ty1', cont_sigma'); _ -> panic "buildPatSyn: unexpected value" }
     (ex_tvs1, prov_theta1, cont_tau)   = tcSplitSigmaTy (scaledThing cont_sigma)
     (arg_tys1, _) = (tcSplitFunTys cont_tau)
     twiddle = char '~'
@@ -243,7 +243,7 @@ buildPatSyn src_name declared_infix matcher@(_, matcher_ty,_) builder
     -- See #12746
     compareArgTys :: [Type] -> [Type] -> Bool
     compareArgTys [] [x] = x `eqType` unboxedUnitTy
-    compareArgTys arg_tys matcher_arg_tys = arg_tys `eqTypes` matcher_arg_tys
+    compareArgTys arg_tys' matcher_arg_tys = arg_tys' `eqTypes` matcher_arg_tys
 
 
 ------------------------------------------------------
@@ -406,8 +406,8 @@ newImplicitBinderLoc :: Name                       -- Base name
                      -> TcRnIf m n Name            -- Implicit name
 -- Just the same, but lets you specify the SrcSpan
 newImplicitBinderLoc base_name mk_sys_occ loc
-  | Just mod <- nameModule_maybe base_name
-  = newGlobalBinder mod occ Nothing loc
+  | Just mod' <- nameModule_maybe base_name
+  = newGlobalBinder mod' occ Nothing loc
   | otherwise           -- When typechecking a [d| decl bracket |],
                         -- TH generates types, classes etc with Internal names,
                         -- so we follow suit for the implicit binders
@@ -419,8 +419,8 @@ newImplicitBinderLoc base_name mk_sys_occ loc
 -- | Make the 'TyConRepName' for this 'TyCon'
 newTyConRepName :: Name -> TcRnIf gbl lcl TyConRepName
 newTyConRepName tc_name
-  | Just mod <- nameModule_maybe tc_name
-  , (mod, occ) <- tyConRepModOcc mod (nameOccName tc_name)
-  = newGlobalBinder mod occ Nothing noSrcSpan
+  | Just mod' <- nameModule_maybe tc_name
+  , (mod'', occ) <- tyConRepModOcc mod' (nameOccName tc_name)
+  = newGlobalBinder mod'' occ Nothing noSrcSpan
   | otherwise
   = newImplicitBinder tc_name mkTyConRepOcc

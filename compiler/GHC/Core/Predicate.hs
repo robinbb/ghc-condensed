@@ -154,9 +154,9 @@ classifyPredType ev_ty
         -> ClassPred clas tys
 
       _ | (tvs, rho) <- splitForAllTyCoVars ev_ty
-        , (theta, pred) <- splitFunTys rho
+        , (theta, pred') <- splitFunTys rho
         , not (null tvs && null theta)
-        -> ForAllPred tvs (map scaledThing theta) pred
+        -> ForAllPred tvs (map scaledThing theta) pred'
 
         | otherwise
         -> IrredPred ev_ty
@@ -393,14 +393,14 @@ predTypeEqRel ty
 
 pprPredType :: PredType -> SDoc
 -- Special case for (t1 ~# t2) and (t1 ~R# t2)
-pprPredType pred
-  = case classifyPredType pred of
+pprPredType pred'
+  = case classifyPredType pred' of
       EqPred eq_rel t1 t2 -> sep [ ppr t1, ppr (getOccName eq_tc) <+> ppr t2 ]
          where
            eq_tc = case eq_rel of
                      NomEq  -> eqPrimTyCon
                      ReprEq -> eqReprPrimTyCon
-      _ -> ppr pred
+      _ -> ppr pred'
 
 {- *********************************************************************
 *                                                                      *
@@ -499,8 +499,8 @@ isCallStackTy ty
 couldBeIPLike :: Type -> Bool
 -- Is `pred`, or any of its superclasses, an implicit parameter?
 -- See Note [Local implicit parameters]
-couldBeIPLike pred
-  = might_mention_ip1 initIPRecTc (const True) (const True) pred
+couldBeIPLike pred'
+  = might_mention_ip1 initIPRecTc (const True) (const True) pred'
 
 mightMentionIP :: (Type -> Bool) -- ^ predicate on the string
                -> (Type -> Bool) -- ^ predicate on the type
@@ -640,7 +640,7 @@ isEvId :: Var -> Bool
 isEvId var = isPredTy (varType var)
 
 isDictId :: Id -> Bool
-isDictId id = isDictTy (varType id)
+isDictId id' = isDictTy (varType id')
 
 
 {- *********************************************************************

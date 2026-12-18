@@ -82,7 +82,7 @@ eqDiff a b
   | otherwise = [hsep [ppr a, "and", ppr b, "do not match"]]
 
 validAst :: HieAST a -> Either SDoc ()
-validAst (Node _ span children) = do
+validAst (Node _ span' children) = do
   checkContainment children
   checkSorted children
   mapM_ validAst children
@@ -98,9 +98,9 @@ validAst (Node _ span children) = do
           ]
     checkContainment [] = return ()
     checkContainment (x:xs)
-      | span `containsSpan` (nodeSpan x) = checkContainment xs
+      | span' `containsSpan` (nodeSpan x) = checkContainment xs
       | otherwise = Left $ hsep
-          [ ppr $ span
+          [ ppr $ span'
           , "does not contain"
           , ppr $ nodeSpan x
           ]
@@ -108,7 +108,7 @@ validAst (Node _ span children) = do
 -- | Look for any identifiers which occur outside of their supposed scopes.
 -- Returns a list of error messages.
 validateScopes :: Module -> M.Map HiePath (HieAST a) -> [SDoc]
-validateScopes mod asts = validScopes ++ validEvs
+validateScopes mod' asts = validScopes ++ validEvs
   where
     refMap = generateReferencesMap asts
     -- We use a refmap for most of the computation
@@ -121,7 +121,7 @@ validateScopes mod asts = validScopes ++ validEvs
       case M.lookup i refMap of
         Nothing -> ["Impossible, ev"<+> ppr ev <+> "not found in refmap" ]
         Just refs
-          | nameIsLocalOrFrom mod ev
+          | nameIsLocalOrFrom mod' ev
           , not (any isEvidenceBind . concatMap (S.toList . identInfo . snd) $ refs)
           -> ["Evidence var" <+> ppr ev <+> "not bound in refmap"]
           | otherwise -> []
@@ -141,7 +141,7 @@ validateScopes mod asts = validScopes ++ validEvs
           -- We validate scopes for names which are defined locally, and occur
           -- in this span, or are evidence variables
             = case scopes of
-              [] | nameIsLocalOrFrom mod n
+              [] | nameIsLocalOrFrom mod' n
                   , (  not (isDerivedOccName $ nameOccName n)
                     || any isEvidenceContext (identInfo dets))
                    -- If we don't get any scopes for a local name or

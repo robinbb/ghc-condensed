@@ -3,7 +3,7 @@ module GHC.Cmm.LayoutStack (
        cmmLayoutStack, setInfoTableStackMap
   ) where
 
-import GHC.Prelude hiding ((<*>))
+import GHC.Prelude hiding ((<*>), succ)
 
 import GHC.Platform
 import GHC.Platform.Profile
@@ -401,8 +401,8 @@ collectContInfo blocks
 -- want to just leave them where they are on the stack.
 --
 procMiddle :: LabelMap StackMap -> CmmNode e x -> StackMap -> StackMap
-procMiddle stackmaps node sm
-  = case node of
+procMiddle stackmaps node' sm
+  = case node' of
      CmmAssign (CmmLocal r) (CmmLoad (CmmStackSlot area off) _ _)
        -> sm { sm_regs = addToUFM (sm_regs sm) r (r,loc) }
         where loc = getStackLoc area off stackmaps
@@ -751,36 +751,36 @@ allocate platform ret_off live stackmap@StackMap{ sm_sp = sp0
    -- Pass over the stack: find slots to save all the new live variables,
    -- choosing the oldest slots first (hence a foldr).
    let
-       save slot ([], stack, n, assigs, regs) -- no more regs to save
-          = ([], slot:stack, plusW platform n 1, assigs, regs)
-       save slot (to_save, stack, n, assigs, regs)
+       save slot ([], stack'', n'', assigs, regs) -- no more regs to save
+          = ([], slot:stack'', plusW platform n'' 1, assigs, regs)
+       save slot (to_save'', stack1, n1, assigs, regs)
           = case slot of
-               Occupied ->  (to_save, Occupied:stack, plusW platform n 1, assigs, regs)
+               Occupied ->  (to_save'', Occupied:stack1, plusW platform n1 1, assigs, regs)
                Empty
                  | Just (stack', r, to_save') <-
-                       select_save to_save (slot:stack)
+                       select_save to_save'' (slot:stack1)
                  -> let assig = CmmStore (CmmStackSlot Old n')
                                          (CmmReg (CmmLocal r))
                                          NaturallyAligned
-                        n' = plusW platform n 1
+                        n' = plusW platform n1 1
                    in
                         (to_save', stack', n', assig : assigs, (r,(r,n')):regs)
 
                  | otherwise
-                 -> (to_save, slot:stack, plusW platform n 1, assigs, regs)
+                 -> (to_save'', slot:stack1, plusW platform n1 1, assigs, regs)
 
        -- we should do better here: right now we'll fit the smallest first,
        -- but it would make more sense to fit the biggest first.
        select_save :: [LocalReg] -> [StackSlot]
                    -> Maybe ([StackSlot], LocalReg, [LocalReg])
-       select_save regs stack = go regs []
+       select_save regs stack2 = go regs []
          where go []     _no_fit = Nothing
                go (r:rs) no_fit
-                 | Just rest <- dropEmpty words stack
-                 = Just (replicate words Occupied ++ rest, r, rs++no_fit)
+                 | Just rest <- dropEmpty words' stack2
+                 = Just (replicate words' Occupied ++ rest, r, rs++no_fit)
                  | otherwise
                  = go rs (r:no_fit)
-                 where words = localRegWords platform r
+                 where words' = localRegWords platform r
 
        -- fill in empty slots as much as possible
        (still_to_save, save_stack, n, save_assigs, save_regs)
@@ -790,10 +790,10 @@ allocate platform ret_off live stackmap@StackMap{ sm_sp = sp0
        (push_sp, push_assigs, push_regs)
           = foldr push (n, [], []) still_to_save
           where
-              push r (n, assigs, regs)
+              push r (n2, assigs, regs)
                 = (n', assig : assigs, (r,(r,n')) : regs)
                 where
-                  n' = n + localRegBytes platform r
+                  n' = n2 + localRegBytes platform r
                   assig = CmmStore (CmmStackSlot Old n')
                                    (CmmReg (CmmLocal r))
                                    NaturallyAligned
@@ -881,27 +881,27 @@ maybeAddSpAdj cfg sp0 sp_off block =
   where
     platform             = cmmPlatform            cfg
     do_stk_unwinding_gen = cmmGenStackUnwindInstr cfg
-    adj block
+    adj block'
       | sp_off /= 0
-      = block `blockSnoc` CmmAssign (spReg platform) (cmmOffset platform (spExpr platform) sp_off)
-      | otherwise = block
+      = block' `blockSnoc` CmmAssign (spReg platform) (cmmOffset platform (spExpr platform) sp_off)
+      | otherwise = block'
     -- Add unwind pseudo-instruction at the beginning of each block to
     -- document Sp level for debugging
-    add_initial_unwind block
+    add_initial_unwind block''
       | do_stk_unwinding_gen
-      = CmmUnwind [(Sp, Just sp_unwind)] `blockCons` block
+      = CmmUnwind [(Sp, Just sp_unwind)] `blockCons` block''
       | otherwise
-      = block
+      = block''
       where sp_unwind = CmmRegOff (spReg platform) (sp0 - platformWordSizeInBytes platform)
 
     -- Add unwind pseudo-instruction right after the Sp adjustment
     -- if there is one.
-    add_adj_unwind block
+    add_adj_unwind block1
       | do_stk_unwinding_gen
       , sp_off /= 0
-      = block `blockSnoc` CmmUnwind [(Sp, Just sp_unwind)]
+      = block1 `blockSnoc` CmmUnwind [(Sp, Just sp_unwind)]
       | otherwise
-      = block
+      = block1
       where sp_unwind = CmmRegOff (spReg platform) (sp0 - platformWordSizeInBytes platform - sp_off)
 
 {- Note [SP old/young offsets]
@@ -1004,14 +1004,14 @@ elimStackStores stackmap stackmaps area_off nodes
   = go stackmap nodes
   where
     go _stackmap [] = []
-    go stackmap (n:ns)
+    go stackmap' (n:ns)
      = case n of
          CmmStore (CmmStackSlot area m) (CmmReg (CmmLocal r)) _
-            | Just (_,off) <- lookupUFM (sm_regs stackmap) r
+            | Just (_,off) <- lookupUFM (sm_regs stackmap') r
             , area_off area + m == off
-            -> go stackmap ns
+            -> go stackmap' ns
          _otherwise
-            -> n : go (procMiddle stackmaps n stackmap) ns
+            -> n : go (procMiddle stackmaps n stackmap') ns
 
 
 -- -----------------------------------------------------------------------------
@@ -1149,16 +1149,16 @@ lowerSafeForeignCall profile block
     let platform = profilePlatform profile
     -- Both 'id' and 'new_base' are KindNonPtr because they're
     -- RTS-only objects and are not subject to garbage collection
-    id <- newTemp (bWord platform)
+    id'' <- newTemp (bWord platform)
     new_base <- newTemp (cmmRegType $ baseReg platform)
     let (caller_save, caller_load) = callerSaveVolatileRegs platform
     save_state_code <- saveThreadState profile
     load_state_code <- loadThreadState profile
     let suspend = save_state_code  <*>
                   caller_save <*>
-                  mkMiddle (callSuspendThread platform id intrbl)
+                  mkMiddle (callSuspendThread platform id'' intrbl)
         midCall = mkUnsafeCall tgt res args
-        resume  = mkMiddle (callResumeThread new_base id) <*>
+        resume  = mkMiddle (callResumeThread new_base id'') <*>
                   -- Assign the result to BaseReg: we
                   -- might now have a different Capability!
                   mkAssign (baseReg platform) (CmmReg (CmmLocal new_base)) <*>
@@ -1199,14 +1199,14 @@ lowerSafeForeignCall profile block
 
 
 callSuspendThread :: Platform -> LocalReg -> Bool -> CmmNode O O
-callSuspendThread platform id intrbl =
+callSuspendThread platform id' intrbl =
   CmmUnsafeForeignCall (PrimTarget MO_SuspendThread)
-       [id] [baseExpr platform, mkIntExpr platform (toTargetInt (fromEnum intrbl))]
+       [id'] [baseExpr platform, mkIntExpr platform (toTargetInt (fromEnum intrbl))]
 
 callResumeThread :: LocalReg -> LocalReg -> CmmNode O O
-callResumeThread new_base id =
+callResumeThread new_base id' =
   CmmUnsafeForeignCall (PrimTarget MO_ResumeThread)
-       [new_base] [CmmReg (CmmLocal id)]
+       [new_base] [CmmReg (CmmLocal id')]
 
 -- -----------------------------------------------------------------------------
 

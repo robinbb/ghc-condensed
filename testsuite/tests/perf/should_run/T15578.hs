@@ -76,7 +76,7 @@ runTokenParser = \grammar stream -> case grammar of
     Many (Tokens _ tst) -> let
         (!consumed, !rest) = Text.span tst stream
         in Success rest consumed
-    X !grammar -> runTokenParser grammar stream
+    X !grammar' -> runTokenParser grammar' stream
     _ -> error "runTokenParser: unexpected value"
 
 testGrammar1 :: Grammar Char

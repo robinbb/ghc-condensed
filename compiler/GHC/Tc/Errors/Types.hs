@@ -543,22 +543,21 @@ data TcRnMessage where
   -}
   TcRnIdNotExportedFromLocalSig :: Name -> TcRnMessage
 
-  {-| TcRnShadowedName is a warning (controlled by -Wname-shadowing) that occurs whenever
-      an inner-scope value has the same name as an outer-scope value, i.e. the inner
-      value shadows the outer one. This can catch typographical errors that turn into
-      hard-to-find bugs. The warning is suppressed for names beginning with an underscore.
+  {-| TcRnShadowedName is an error that occurs whenever an inner-scope value has
+      the same name as an outer-scope value, i.e. the inner value shadows the
+      outer one: an enclosing local binding, a top-level definition or a name
+      imported unqualified. Names beginning with an underscore are exempt, and
+      so are the binders of a statement at the GHCi prompt and derived code.
 
       Examples(s):
         f = ... let f = id in ... f ...  -- NOT OK, 'f' is shadowed
-        f x = do { _ignore <- this; _ignore <- that; return (the other) } -- suppressed via underscore
+        f x = do { _ignore <- this; _ignore <- that; return (the other) } -- OK: underscore
 
-     Test cases: typecheck/should_compile/T10971a
-                 rename/should_compile/rn039
+     Test cases: rename/should_compile/rn039
                  rename/should_compile/rn064
                  rename/should_compile/T1972
                  rename/should_fail/T2723
                  rename/should_compile/T3262
-                 driver/werror
                  rename/should_fail/T22478d
                  typecheck/should_fail/TyAppPat_ScopedTyVarConflict
   -}
@@ -5109,11 +5108,11 @@ data ErrorItem
        }
 
 instance Outputable ErrorItem where
-  ppr (EI { ei_pred     = pred
+  ppr (EI { ei_pred     = pred'
           , ei_evdest   = m_evdest
           , ei_flavour  = flav
           , ei_suppress = supp })
-    = pp_supp <+> ppr flav <+> pp_dest m_evdest <+> ppr pred
+    = pp_supp <+> ppr flav <+> pp_dest m_evdest <+> ppr pred'
     where
       pp_dest Nothing   = empty
       pp_dest (Just ev) = ppr ev <+> dcolon

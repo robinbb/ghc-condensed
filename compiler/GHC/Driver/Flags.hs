@@ -854,7 +854,6 @@ data WarningFlag =
    | Opt_WarnMissingImportList
    | Opt_WarnMissingSignatures
    | Opt_WarnMissingLocalSignatures
-   | Opt_WarnNameShadowing
    | Opt_WarnTypeDefaults
    | Opt_WarnRedundantBangPatterns
    | Opt_WarnDeprecatedFlags
@@ -935,7 +934,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnMissingKindSignatures                   -> "missing-kind-signatures" :| []
   Opt_WarnMissingPolyKindSignatures               -> "missing-poly-kind-signatures" :| []
   Opt_WarnMissingExportedSignatures               -> "missing-exported-signatures" :| []
-  Opt_WarnNameShadowing                           -> "name-shadowing" :| []
   Opt_WarnNonCanonicalMonadInstances              -> "noncanonical-monad-instances" :| []
   Opt_WarnNonCanonicalMonoidInstances             -> "noncanonical-monoid-instances" :| []
   Opt_WarnOrphans                                 -> "orphans" :| []
@@ -1120,7 +1118,6 @@ minusWallOpts :: [WarningFlag]
 minusWallOpts
     = minusWOpts ++
       [ Opt_WarnTypeDefaults,
-        Opt_WarnNameShadowing,
         Opt_WarnMissingSignatures,
         Opt_WarnOrphans,
         Opt_WarnMissingPatternSynonymSignatures,

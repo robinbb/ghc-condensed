@@ -26,10 +26,10 @@ baz = undefined
 baz' :: forall a b. a -> (a -> [a -> a] -> b) -> b
 baz' = undefined
 
-quux :: a -> (forall a. a -> a) -> a
+quux :: a -> (forall a'. a' -> a') -> a
 quux x f = f x
 
-quux' :: forall a. a -> (forall a. a -> a) -> a
+quux' :: forall a. a -> (forall a'. a' -> a') -> a
 quux' x f = f x
 
 
@@ -52,10 +52,10 @@ mon' :: forall m a. Monad m => (a -> m a) -> m a
 mon' = undefined
 
 
-norf :: a -> (forall a. Ord a => a -> a) -> a
+norf :: a -> (forall a'. Ord a' => a' -> a') -> a
 norf x _ = x
 
-norf' :: forall a. a -> (forall a. Ord a => a -> a) -> a
+norf' :: forall a. a -> (forall a'. Ord a' => a' -> a') -> a
 norf' x _ = x
 
 

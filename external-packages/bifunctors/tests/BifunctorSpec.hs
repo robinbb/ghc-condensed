@@ -12,7 +12,6 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 {-|
 Module:      BifunctorSpec
@@ -126,18 +125,18 @@ instance (Bitraversable (f Int), Traversable g) =>
     ComplexConstraint `fmap` bitraverse pure (\(ga,a,b) -> (ga,a,) `fmap` f b) x
 
 data Universal a b
-    = Universal  (forall b. (b,[a]))
+    = Universal  (forall b'. (b',[a]))
     | Universal2 (forall f. Bifunctor f => f a b)
-    | Universal3 (forall a. Maybe a) -- reuse a
+    | Universal3 (forall a'. Maybe a') -- reuse a
 instance Functor (Universal a) where
   fmap _ (Universal  x)         = Universal x
   fmap f (Universal2 x)         = Universal2 (bimap id f x)
   fmap _ (Universal3 x)         = Universal3 x
 
 data Existential a b
-    = forall a. ExistentialList [a]
+    = forall a'. ExistentialList [a']
     | forall f. Bitraversable f => ExistentialFunctor (f a b)
-    | forall b. SneakyUseSameName (Maybe b)
+    | forall b'. SneakyUseSameName (Maybe b')
 instance Functor (Existential a) where
   fmap _ (ExistentialList x)    = ExistentialList x
   fmap f (ExistentialFunctor x) = ExistentialFunctor (bimap id f x)
@@ -252,9 +251,9 @@ instance (Bitraversable (f Int), Traversable g) =>
 
 data family   UniversalFam x y
 data instance UniversalFam a b
-    = UniversalFam  (forall b. (b,[a]))
+    = UniversalFam  (forall b'. (b',[a]))
     | Universal2Fam (forall f. Bifunctor f => f a b)
-    | Universal3Fam (forall a. Maybe a) -- reuse a
+    | Universal3Fam (forall a'. Maybe a') -- reuse a
 instance Functor (UniversalFam a) where
   fmap _ (UniversalFam  x)         = UniversalFam x
   fmap f (Universal2Fam x)         = Universal2Fam (bimap id f x)
@@ -262,9 +261,9 @@ instance Functor (UniversalFam a) where
 
 data family   ExistentialFam x y
 data instance ExistentialFam a b
-    = forall a. ExistentialListFam [a]
+    = forall a'. ExistentialListFam [a']
     | forall f. Bitraversable f => ExistentialFunctorFam (f a b)
-    | forall b. SneakyUseSameNameFam (Maybe b)
+    | forall b'. SneakyUseSameNameFam (Maybe b')
 instance Functor (ExistentialFam a) where
   fmap _ (ExistentialListFam x)    = ExistentialListFam x
   fmap f (ExistentialFunctorFam x) = ExistentialFunctorFam (bimap id f x)

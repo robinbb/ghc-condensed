@@ -49,6 +49,6 @@ Hence ix0 := ix
 collect :: HFunctor (PF s) => s ix -> r ix -> Writer [AnyF s] (r ix)
 collect = error "collect"
 
-hmapM :: (forall ix. phi ix -> r ix -> m (r' ix))
+hmapM :: (forall ix'. phi ix' -> r ix' -> m (r' ix'))
       -> phi ix -> f r ix -> m (f r' ix)
 hmapM _ = error "hmapM"

@@ -11,7 +11,7 @@ infixr  ->!,=\
 
 -- auxiliary functions -----------------------------------------------------
 
-g u v w (x:y:z) = i(v x y)(u x y (w z) z)(x:w(y:z))
+g u v w (x:y:z') = i(v x y)(u x y (w z') z')(x:w(y:z'))
 g _ _ _ [x]     = [x,512]
 g _ _ _ _ = error "g: unexpected arguments"
 q u v w _     = u : 95 : z v : w
@@ -27,17 +27,17 @@ notTooBig   = (<)96
 veryBig     = (>)123
 goodSize x  =foldr(&&)
   otherwise =\($ x)->![notTooBig,veryBig]
-f y z       =fairlySmall(z)&&goodSize(y)&&notTooSmall(z)
+f y z'       =fairlySmall(z')&&goodSize(y)&&notTooSmall(z')
 i cond th el=if(cond)then(th)else(el)
 toBeIsToDoAndToDoIsToBeSaidConFuTse
 
 -- main functions ----------------------------------------------------------
 
-  g  =  interact$map
-            toEnum . g . map
+  g'  =  interact$map
+            toEnum . g' . map
             fromEnum
 main =
- toBeIsToDoAndToDoIsToBeSaidConFuTse(let h=a;t=x where x x=i(long x)x(h t x)
+ toBeIsToDoAndToDoIsToBeSaidConFuTse(let h=a;t=x where x x'=i(long x')x'(h t x')
                                      in t)
 
 -- rittri@cs.chalmers.se ---------------------------------------------------

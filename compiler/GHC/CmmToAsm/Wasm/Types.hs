@@ -508,9 +508,9 @@ defaultWasmAsmConfig WasmCodeGenState {..} =
     mk_rel_syms :: SymMap a -> SymSet
     mk_rel_syms =
       nonDetFoldUniqMap
-        ( \(sym, _) acc ->
-            if getUnique sym `memberUniqueSet` defaultSyms
+        ( \(sym', _) acc ->
+            if getUnique sym' `memberUniqueSet` defaultSyms
               then acc
-              else insertUniqueSet (getUnique sym) acc
+              else insertUniqueSet (getUnique sym') acc
         )
         emptyUniqueSet

@@ -202,9 +202,9 @@ parseOption (Pure _) ass =
   Left $ mkCustomError (assignmentPosition ass) (UnknownOption (assignmentKey ass))
 parseOption (Ap opt rest) ass
   | optName opt == assignmentKey ass =
-    let content = (valueContent $ assignmentValue ass)
+    let content' = (valueContent $ assignmentValue ass)
         pos = (valuePosition $ assignmentValue ass)
-    in case parseWithStart (optParser opt <* eof) pos content of
+    in case parseWithStart (optParser opt <* eof) pos content' of
          Left e -> Left $ addCustomError e $ TypeError (optType opt) (assignmentKey ass)
          Right res -> Right $ fmap ($ res) rest
   | otherwise = fmap (Ap opt) $ parseOption rest ass

@@ -48,10 +48,10 @@ foo = unMkN n @Bool   -- Fails without parens! Not anymore!
 _ && _ = False
 
 (*@&) :: a -> a -> (a, a)
-x *@& y = (x, y)
+x' *@& y = (x', y)
 
 (@&) :: a -> a -> (a, a)
-x @& y = (x, y)
+x' @& y = (x', y)
 
 main :: IO ()
 main = do

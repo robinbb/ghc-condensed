@@ -36,21 +36,21 @@ doLateCostCenters
   -> CoreProgram
   -- ^ Bindings to consider
   -> (CoreProgram, LateCCState s)
-doLateCostCenters env state method binds =
-    runLateCC env state $ mapM method binds
+doLateCostCenters env state' method binds =
+    runLateCC env state' $ mapM method binds
 
 -- | Evaluate late cost centre insertion
 runLateCC :: LateCCEnv -> LateCCState s -> LateCCM s a -> (a, LateCCState s)
-runLateCC env state = (`runState` state) . (`runReaderT` env)
+runLateCC env state' = (`runState` state') . (`runReaderT` env)
 
 -- | Given the name of a cost centre, get its flavour
 getCCFlavour :: FastString -> LateCCM s CCFlavour
 getCCFlavour name = mkLateCCFlavour <$> getCCIndex' name
   where
     getCCIndex' :: FastString -> LateCCM s CostCentreIndex
-    getCCIndex' name = do
+    getCCIndex' name' = do
       cc_state <- lift $ gets lateCCState_ccState
-      let (index, cc_state') = getCCIndex name cc_state
+      let (index, cc_state') = getCCIndex name' cc_state
       lift . modify $ \s -> s { lateCCState_ccState = cc_state'}
       return index
 

@@ -92,9 +92,9 @@ genMkTup profiling n = mconcat
   where
     xs = take n $ map (("x" <>) . Char8.pack . show) ([1..] :: [Int])
     sn = Char8.pack $ show n
-    symbol = identFS $ makeIdentForId (dataConWorkId $ tupleDataCon Boxed n) Nothing IdConEntry mod
-    name = tupleDataConName Boxed n
-    mod = case nameModule_maybe name of
+    symbol = identFS $ makeIdentForId (dataConWorkId $ tupleDataCon Boxed n) Nothing IdConEntry mod'
+    name' = tupleDataConName Boxed n
+    mod' = case nameModule_maybe name' of
       Just m -> m
       Nothing -> error "Tuple constructor is missing a module"
 

@@ -6,7 +6,7 @@ import Text.Show (Show(show))
 
 data F a = F a
 instance Show a => Show (F a) where
-    show :: forall a. Show a => F a -> String
+    show :: forall a'. Show a' => F a' -> String
     show (F x) = show x
 
 {- Previously emitted error:

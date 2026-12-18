@@ -41,20 +41,20 @@ escapeByte !(W8# b) = Base16Escape (r tableHi b) (r tableLo b)
 
 -- | hex word16
 hexWord16 :: Word16 -> (Char, Char, Char, Char)
-hexWord16 (W16# w) = (toChar w1,toChar w2,toChar w3,toChar w4)
+hexWord16 (W16# w) = (toChar' w1,toChar' w2,toChar' w3,toChar' w4)
   where
-    toChar :: Word8# -> Char
-    toChar c = C# (chr# (word2Int# (word8ToWord# c)))
+    toChar' :: Word8# -> Char
+    toChar' c = C# (chr# (word2Int# (word8ToWord# c)))
     !(# w1, w2 #) = unsafeConvertByte (word16ToWord8# (uncheckedShiftRLWord16# w 8#))
     !(# w3, w4 #) = unsafeConvertByte (word16ToWord8# w)
 
 -- | hex word32
 hexWord32 :: Word32 -> (Char, Char, Char, Char, Char, Char, Char, Char)
-hexWord32 (W32# w) = (toChar w1,toChar w2,toChar w3,toChar w4
-                     ,toChar w5,toChar w6,toChar w7,toChar w8)
+hexWord32 (W32# w) = (toChar' w1,toChar' w2,toChar' w3,toChar' w4
+                     ,toChar' w5,toChar' w6,toChar' w7,toChar' w8)
   where
-    toChar :: Word8# -> Char
-    toChar c = C# (chr# (word2Int# (word8ToWord# c)))
+    toChar' :: Word8# -> Char
+    toChar' c = C# (chr# (word2Int# (word8ToWord# c)))
     !(# w1, w2 #) = unsafeConvertByte (word32ToWord8# (uncheckedShiftRLWord32# w 24#))
     !(# w3, w4 #) = unsafeConvertByte (word32ToWord8# (uncheckedShiftRLWord32# w 16#))
     !(# w5, w6 #) = unsafeConvertByte (word32ToWord8# (uncheckedShiftRLWord32# w 8#))

@@ -18,10 +18,10 @@ import GHC.Utils.Outputable
 import GHC.Utils.Logger
 
 reportError :: Logger -> NamePprCtx -> DiagOpts -> SrcSpan -> SDoc -> IO ()
-reportError logger nameContext opts span doc = do
+reportError logger nameContext opts span' doc = do
   let
     message :: MsgEnvelope DiagnosticMessage
-    message = mkErrorMsgEnvelope span nameContext DiagnosticMessage {
+    message = mkErrorMsgEnvelope span' nameContext DiagnosticMessage {
         diagMessage = mkDecorated [doc]
       , diagReason = ErrorWithoutFlag
       , diagHints = []
@@ -29,10 +29,10 @@ reportError logger nameContext opts span doc = do
   printMessage logger NoDiagnosticOpts opts message
 
 reportDiagnostic :: Logger -> NamePprCtx -> DiagOpts -> SrcSpan -> DiagnosticReason -> SDoc -> IO ()
-reportDiagnostic logger nameContext opts span reason doc = do
+reportDiagnostic logger nameContext opts span' reason doc = do
   let
     message :: MsgEnvelope DiagnosticMessage
-    message = mkMsgEnvelope opts span nameContext DiagnosticMessage {
+    message = mkMsgEnvelope opts span' nameContext DiagnosticMessage {
         diagMessage = mkDecorated [doc]
       , diagReason = reason
       , diagHints = []

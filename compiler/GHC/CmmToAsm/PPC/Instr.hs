@@ -127,13 +127,13 @@ allocMoreStack platform slots (CmmProc info lbl live (ListGraph code)) = do
         new_blockmap :: LabelMap BlockId
         new_blockmap = mapFromList retargetList
 
-        insert_stack_insns (BasicBlock id insns)
-            | Just new_blockid <- mapLookup id new_blockmap
-                = [ BasicBlock id $ alloc ++ [BCC ALWAYS new_blockid Nothing]
+        insert_stack_insns (BasicBlock id' insns)
+            | Just new_blockid <- mapLookup id' new_blockmap
+                = [ BasicBlock id' $ alloc ++ [BCC ALWAYS new_blockid Nothing]
                   , BasicBlock new_blockid block'
                   ]
             | otherwise
-                = [ BasicBlock id block' ]
+                = [ BasicBlock id' block' ]
             where
               block' = foldr insert_dealloc [] insns
 
@@ -370,10 +370,10 @@ regUsageOfInstr platform instr
     CLRLI   _ reg1 reg2 _   -> usage ([reg2], [reg1])
     CLRRI   _ reg1 reg2 _   -> usage ([reg2], [reg1])
 
-    FADD    _ r1 r2 r3      -> usage ([r2,r3], [r1])
-    FSUB    _ r1 r2 r3      -> usage ([r2,r3], [r1])
-    FMUL    _ r1 r2 r3      -> usage ([r2,r3], [r1])
-    FDIV    _ r1 r2 r3      -> usage ([r2,r3], [r1])
+    FADD    _ r1 r2 r3'      -> usage ([r2,r3'], [r1])
+    FSUB    _ r1 r2 r3''      -> usage ([r2,r3''], [r1])
+    FMUL    _ r1 r2 r4'     -> usage ([r2,r4'], [r1])
+    FDIV    _ r1 r2 r5      -> usage ([r2,r5], [r1])
     FABS    r1 r2           -> usage ([r2], [r1])
     FNEG    r1 r2           -> usage ([r2], [r1])
     FCMP    r1 r2           -> usage ([r1,r2], [])
@@ -430,8 +430,8 @@ patchRegsOfInstr instr env
     JMP     l regs          -> JMP l regs -- global regs will not be remapped
     MTCTR   reg             -> MTCTR (env reg)
     BCTR    targets lbl rs  -> BCTR targets lbl rs
-    BL      imm argRegs     -> BL imm argRegs    -- argument regs
-    BCTRL   argRegs         -> BCTRL argRegs     -- cannot be remapped
+    BL      imm argRegs'     -> BL imm argRegs'    -- argument regs
+    BCTRL   argRegs''         -> BCTRL argRegs''     -- cannot be remapped
     ADD     reg1 reg2 ri    -> ADD (env reg1) (env reg2) (fixRI ri)
     ADDO    reg1 reg2 reg3  -> ADDO (env reg1) (env reg2) (env reg3)
     ADDC    reg1 reg2 reg3  -> ADDC (env reg1) (env reg2) (env reg3)
@@ -473,14 +473,14 @@ patchRegsOfInstr instr env
                             -> RLWINM (env reg1) (env reg2) sh mb me
     CLRLI   fmt reg1 reg2 n -> CLRLI fmt (env reg1) (env reg2) n
     CLRRI   fmt reg1 reg2 n -> CLRRI fmt (env reg1) (env reg2) n
-    FADD    fmt r1 r2 r3    -> FADD fmt (env r1) (env r2) (env r3)
-    FSUB    fmt r1 r2 r3    -> FSUB fmt (env r1) (env r2) (env r3)
-    FMUL    fmt r1 r2 r3    -> FMUL fmt (env r1) (env r2) (env r3)
-    FDIV    fmt r1 r2 r3    -> FDIV fmt (env r1) (env r2) (env r3)
+    FADD    fmt r1 r2 r3'    -> FADD fmt (env r1) (env r2) (env r3')
+    FSUB    fmt r1 r2 r3''    -> FSUB fmt (env r1) (env r2) (env r3'')
+    FMUL    fmt r1 r2 r5    -> FMUL fmt (env r1) (env r2) (env r5)
+    FDIV    fmt r1 r2 r6    -> FDIV fmt (env r1) (env r2) (env r6)
     FABS    r1 r2           -> FABS (env r1) (env r2)
     FNEG    r1 r2           -> FNEG (env r1) (env r2)
-    FMADD   sgn fmt r1 r2 r3 r4
-                            -> FMADD sgn fmt (env r1) (env r2) (env r3) (env r4)
+    FMADD   sgn fmt r1 r2 r7 r4'
+                            -> FMADD sgn fmt (env r1) (env r2) (env r7) (env r4')
     FCMP    r1 r2           -> FCMP (env r1) (env r2)
     FCTIWZ  r1 r2           -> FCTIWZ (env r1) (env r2)
     FCTIDZ  r1 r2           -> FCTIDZ (env r1) (env r2)
@@ -527,9 +527,9 @@ canFallthroughTo instr bid
 jumpDestsOfInstr :: Instr -> [BlockId]
 jumpDestsOfInstr insn
   = case insn of
-        BCC _ id _       -> [id]
-        BCCFAR _ id _    -> [id]
-        BCTR targets _ _ -> [id | Just id <- targets]
+        BCC _ id' _       -> [id']
+        BCCFAR _ id'' _    -> [id'']
+        BCTR targets _ _ -> [id1 | Just id1 <- targets]
         _                -> []
 
 
@@ -539,8 +539,8 @@ jumpDestsOfInstr insn
 patchJumpInstr :: Instr -> (BlockId -> BlockId) -> Instr
 patchJumpInstr insn patchF
   = case insn of
-        BCC cc id p     -> BCC cc (patchF id) p
-        BCCFAR cc id p  -> BCCFAR cc (patchF id) p
+        BCC cc id' p     -> BCC cc (patchF id') p
+        BCCFAR cc id'' p  -> BCCFAR cc (patchF id'') p
         BCTR ids lbl rs -> BCTR (map (fmap patchF) ids) lbl rs
         _               -> insn
 
@@ -681,8 +681,8 @@ mkJumpInstr
     :: BlockId
     -> [Instr]
 
-mkJumpInstr id
-    = [BCC ALWAYS id Nothing]
+mkJumpInstr id'
+    = [BCC ALWAYS id' Nothing]
 
 
 -- | Take the source and destination from this reg -> reg move instruction
@@ -710,8 +710,8 @@ makeFarBranches _platform info_env blocks
         blockAddressList = toList blockAddresses
         blockLen (BasicBlock _ instrs) = length instrs
 
-        handleBlock addr (BasicBlock id instrs)
-                = BasicBlock id (zipWith makeFar [addr..] instrs)
+        handleBlock addr (BasicBlock id' instrs)
+                = BasicBlock id' (zipWith makeFar [addr..] instrs)
 
         makeFar _ (BCC ALWAYS tgt _) = BCC ALWAYS tgt Nothing
         makeFar addr (BCC cond tgt p)

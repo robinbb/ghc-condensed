@@ -656,9 +656,9 @@ pgAlts ps env toks
    = let
         useAlts [] bestErrTok
            = PFail bestErrTok
-        useAlts (p:ps) bestErrTok
+        useAlts (p:ps') bestErrTok
            = case p env toks of
-                PFail someErrTok -> useAlts ps (further someErrTok bestErrTok)
+                PFail someErrTok -> useAlts ps' (further someErrTok bestErrTok)
                 successful_parse -> successful_parse
         further x1@(l1, n1, _, _) x2@(l2, n2, _, _)
            =      if l2 > l1 then x2
@@ -980,7 +980,7 @@ paAlt
 
 paGalt
    = pgThen4
-        (\_ guard _ expr -> (guard, expr))
+        (\_ guard' _ expr -> (guard', expr))
         (pgItem Lbar)
         paExpr
         (pgItem Larrow)
@@ -1043,7 +1043,7 @@ paWhereClause
    = pgThen2 (\_ y -> y) (pgItem Lwhere) paValdefs
 paGrhs
    = pgThen4
-        (\_ guard _ expr -> (guard, expr))
+        (\_ guard' _ expr -> (guard', expr))
         (pgItem Lbar)
         paExpr
         (pgItem Lequals)
@@ -1054,7 +1054,7 @@ paAPat
    = pgAlts
      [
         pgApply PatVar paVar,
-        pgApply (\id -> PatCon id []) paCon,
+        pgApply (\id' -> PatCon id' []) paCon,
         pgApply (const PatWild) (pgItem Lunder),
         pgApply PatTuple
                 (pgThen3 (\_ es _ -> es)
@@ -1078,7 +1078,7 @@ paPat
         pgThen2 (\c ps -> PatCon c ps)
                 paCon
                 (pgOneOrMore paAPat),
-        pgThen3 (\ap c pa -> PatCon c [ap,pa])
+        pgThen3 (\ap' c pa -> PatCon c [ap',pa])
                 paAPat
                 paConop
                 paPat,
@@ -1277,8 +1277,8 @@ hsDoExpr stack env toks =
         = case hsAExprOrOp env toks of
              POk _ toks1 item1
                 -> (True, toks1, item1, panic "hsDoExpr(1)")
-             PFail err
-                -> (False, panic "hsDoExpr(2)", panic "hsDoExpr(3)", err)
+             PFail err'
+                -> (False, panic "hsDoExpr(2)", panic "hsDoExpr(3)", err')
      (opIn, _, nameIn)
         = parseIn
      (assocIn, priorIn)
@@ -1381,7 +1381,7 @@ layn x =   f 1 x
            where
            f :: Int -> [[Char]] -> [Char]
            f _ [] = []
-           f n (a:x) = rjustify 4 (show n) ++") "++a++"\n"++f (n+1) x
+           f n (a:x') = rjustify 4 (show n) ++") "++a++"\n"++f (n+1) x'
 
 
 

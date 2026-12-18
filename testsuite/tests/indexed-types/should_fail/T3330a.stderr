@@ -1,7 +1,7 @@
 T3330a.hs:25:34: error: [GHC-25897]
     • Couldn't match type ‘ix’
-                     with ‘r ix1 -> Writer [AnyF s] (r'0 ix1)’
-      Expected: (s0 ix0 -> ix1) -> r ix1 -> Writer [AnyF s] (r'0 ix1)
+                     with ‘r ix' -> Writer [AnyF s] (r'0 ix')’
+      Expected: (s0 ix0 -> ix') -> r ix' -> Writer [AnyF s] (r'0 ix')
         Actual: s ix
       ‘ix’ is a rigid type variable bound by
         the type signature for:

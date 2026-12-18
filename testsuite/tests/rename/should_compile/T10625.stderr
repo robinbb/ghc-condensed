@@ -1,0 +1,4 @@
+T10625.hs:5:20: error: [GHC-63397]
+    This binding for ‘a’ shadows the existing binding
+      bound at T10625.hs:5:9
+

@@ -566,7 +566,7 @@ mi_fix iface name = mi_fix_fn iface name `orElse` defaultFixity
 mi_mod_info_semantic_module :: IfaceModInfo -> Module
 mi_mod_info_semantic_module iface = case mi_mod_info_sig_of iface of
                             Nothing -> mi_mod_info_module iface
-                            Just mod -> mod
+                            Just mod' -> mod'
 
 mi_semantic_module :: ModIface_ a -> Module
 mi_semantic_module iface = mi_mod_info_semantic_module (mi_mod_info iface)
@@ -595,7 +595,7 @@ renameFreeHoles fhs insts =
   where
     hmap = listToUFM insts
     lookup_impl mod_name
-        | Just mod <- lookupUFM hmap mod_name = moduleFreeHoles mod
+        | Just mod' <- lookupUFM hmap mod_name = moduleFreeHoles mod'
         -- It wasn't actually a hole
         | otherwise                           = emptyUniqDSet
 
@@ -658,19 +658,19 @@ instance Binary ModIface where
                  })
 
 instance Binary IfaceModInfo where
-  put_ bh (IfaceModInfo { mi_mod_info_module = mod
+  put_ bh (IfaceModInfo { mi_mod_info_module = mod'
                         , mi_mod_info_sig_of = sig_of
                         , mi_mod_info_hsc_src = hsc_src
                         }) = do
-    put_ bh mod
+    put_ bh mod'
     put_ bh sig_of
     put_ bh hsc_src
 
   get bh = do
-    mod <- get bh
+    mod'' <- get bh
     sig_of <- get bh
     hsc_src <- get bh
-    return (IfaceModInfo { mi_mod_info_module = mod
+    return (IfaceModInfo { mi_mod_info_module = mod''
                          , mi_mod_info_sig_of = sig_of
                          , mi_mod_info_hsc_src = hsc_src
                          })
@@ -765,9 +765,9 @@ instance Binary IfaceSimplifiedCore where
     return (IfaceSimplifiedCore eds mbs fs)
 
 emptyPartialModIface :: Module -> PartialModIface
-emptyPartialModIface mod
+emptyPartialModIface mod'
   = PrivateModIface
-      { mi_mod_info_    = emptyIfaceModInfo mod,
+      { mi_mod_info_    = emptyIfaceModInfo mod',
         mi_iface_hash_  = fingerprint0,
         mi_hi_bytes_    = PartialIfaceBinHandle,
         mi_deps_        = noDependencies,
@@ -781,8 +781,8 @@ emptyPartialModIface mod
       }
 
 emptyIfaceModInfo :: Module -> IfaceModInfo
-emptyIfaceModInfo mod = IfaceModInfo
-  { mi_mod_info_module = mod
+emptyIfaceModInfo mod' = IfaceModInfo
+  { mi_mod_info_module = mod'
   , mi_mod_info_sig_of = Nothing
   , mi_mod_info_hsc_src = HsSrcFile
   }
@@ -825,8 +825,8 @@ emptyIfaceBackend = IfaceAbiHashes
         }
 
 emptyFullModIface :: Module -> ModIface
-emptyFullModIface mod =
-    (emptyPartialModIface mod)
+emptyFullModIface mod' =
+    (emptyPartialModIface mod')
       { mi_public_ = emptyPublicModIface emptyIfaceBackend
       , mi_hi_bytes_ = FullIfaceBinHandle Strict.Nothing
       }
@@ -841,7 +841,7 @@ mkIfaceHashCache pairs
     env = foldl' add_decl emptyOccEnv pairs
     add_decl env0 (v,d) = foldl' add env0 (ifaceDeclFingerprints v d)
       where
-        add env0 (occ,hash) = extendOccEnv env0 occ (occ,hash)
+        add env0' (occ,hash) = extendOccEnv env0' occ (occ,hash)
 
 emptyIfaceHashCache :: OccName -> Maybe (OccName, Fingerprint)
 emptyIfaceHashCache _occ = Nothing

@@ -112,13 +112,13 @@ minSolutions (history : next)
   = reverse (minAcc (totalTime history) [history] next)
       where
         minAcc _ mins [ ] = mins
-        minAcc minSoFar mins (history : next)
+        minAcc minSoFar mins (history' : next')
           = case compare minSoFar total of
-              LT -> minAcc minSoFar mins next
-              EQ -> minAcc minSoFar (history : mins) next
-              GT -> minAcc total [history] next
+              LT -> minAcc minSoFar mins next'
+              EQ -> minAcc minSoFar (history' : mins) next'
+              GT -> minAcc total [history'] next'
             where
-              total = totalTime history
+              total = totalTime history'
 
 writeSolutions :: Solutions -> Int -> ShowS
 writeSolutions [ ] _ = id

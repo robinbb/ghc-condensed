@@ -171,7 +171,7 @@ minmax (a:as)  = case True of
                   True | (a < f) -> a :#: s
                   _      -> f :#: s
                  where
-                     (f, s) = case minmax as of { f :#: s -> (f, s); _ -> error "minmax: unexpected value" }
+                     (f, s) = case minmax as of { f' :#: s' -> (f', s'); _ -> error "minmax: unexpected value" }
 minmax _ = error "minmax: unexpected argument"
 
 ivAbs (Pt a)    = Pt (abs a)

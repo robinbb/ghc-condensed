@@ -35,7 +35,7 @@ data MBA = MBA { unMBA :: MutableByteArray# RealWorld }
 data BA  = BA  { unBA  :: ByteArray# }
 
 newByteArray :: Word# -> IO MBA
-newByteArray sz = IO $ \s -> case newPinnedByteArray# (word2Int# sz) s of (# s, arr #) -> (# s, MBA arr #)
+newByteArray sz = IO $ \s -> case newPinnedByteArray# (word2Int# sz) s of (# s', arr #) -> (# s', MBA arr #)
 
 indexByteArray :: ByteArray# -> Word# -> Word8
 indexByteArray a# n# = W8# (indexWord8Array# a# (word2Int# n#))
@@ -44,7 +44,7 @@ indexByteArray a# n# = W8# (indexWord8Array# a# (word2Int# n#))
 -- indexMutableByteArray a# n# = IO $ \s -> case readWord8Array# a# (word2Int# n#) s of (# s', v #) -> (# s', W# v #)
 
 writeByteArray :: MutableByteArray# RealWorld -> Int# -> Word8 -> IO ()
-writeByteArray arr i (W8# w) = IO $ \s -> case writeWord8Array# arr i w s of s -> (# s, () #)
+writeByteArray arr i (W8# w) = IO $ \s -> case writeWord8Array# arr i w s of s' -> (# s', () #)
 
 lengthByteArray :: ByteArray# -> Word
 lengthByteArray ba = W# (int2Word# (sizeofByteArray# ba))
@@ -56,14 +56,14 @@ unpackByteArray ba | n == 0    = []
     n = lengthByteArray ba
 
 freezeByteArray :: MutableByteArray# RealWorld -> IO BA
-freezeByteArray arr = IO $ \s -> case unsafeFreezeByteArray# arr s of (# s, arr #) -> (# s, BA arr #)
+freezeByteArray arr = IO $ \s -> case unsafeFreezeByteArray# arr s of (# s', arr' #) -> (# s', BA arr' #)
 
 ----------------------------------------------------------------------------
 main :: IO ()
 main = do
     -- import/export primitives
-    print $ [ W# (I.integerSizeInBase# 2## x)   | x <- [b1024,b*e,b,e,m,x,y,-1,0,1] ]
-    print $ [ W# (I.integerSizeInBase# 256## x) | x <- [b1024,b*e,b,e,m,x,y,-1,0,1] ]
+    print $ [ W# (I.integerSizeInBase# 2## x')   | x' <- [b1024,b*e,b,e,m,x,y,-1,0,1] ]
+    print $ [ W# (I.integerSizeInBase# 256## x'') | x'' <- [b1024,b*e,b,e,m,x,y,-1,0,1] ]
 
     BA ba <- do
         MBA mba <- newByteArray 128##
@@ -121,4 +121,4 @@ main = do
     b1024 = roll (map fromIntegral (take 128 [0x80::Int .. ]))
 
     roll :: [Word8] -> Integer
-    roll = GHC.Base.foldr (\b a -> a `shiftL` 8 .|. fromIntegral b) 0
+    roll = GHC.Base.foldr (\b' a -> a `shiftL` 8 .|. fromIntegral b') 0

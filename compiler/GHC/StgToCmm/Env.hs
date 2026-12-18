@@ -52,31 +52,31 @@ import GHC.Builtin.KnownKeys (getUnique)
 -------------------------------------
 
 mkCgIdInfo :: Id -> LambdaFormInfo -> CmmExpr -> CgIdInfo
-mkCgIdInfo id lf expr
-  = CgIdInfo { cg_id = id, cg_lf = lf
+mkCgIdInfo id' lf expr
+  = CgIdInfo { cg_id = id', cg_lf = lf
              , cg_loc = CmmLoc expr }
 
 litIdInfo :: Platform -> Id -> LambdaFormInfo -> CmmLit -> CgIdInfo
-litIdInfo platform id lf lit
-  = CgIdInfo { cg_id = id, cg_lf = lf
+litIdInfo platform id' lf lit
+  = CgIdInfo { cg_id = id', cg_lf = lf
              , cg_loc = CmmLoc (addDynTag platform (CmmLit lit) tag) }
   where
     tag = lfDynTag platform lf
 
 lneIdInfo :: Platform -> Id -> [NonVoid Id] -> CgIdInfo
-lneIdInfo platform id regs
-  = CgIdInfo { cg_id = id, cg_lf = lf
+lneIdInfo platform id' regs
+  = CgIdInfo { cg_id = id', cg_lf = lf
              , cg_loc = LneLoc blk_id (map (idToReg platform) regs) }
   where
     lf     = mkLFLetNoEscape
-    blk_id = mkBlockId (idUnique id)
+    blk_id = mkBlockId (idUnique id')
 
 
 rhsIdInfo :: Id -> LambdaFormInfo -> FCode (CgIdInfo, LocalReg)
-rhsIdInfo id lf_info
+rhsIdInfo id' lf_info
   = do platform <- getPlatform
        reg <- newTemp (gcWord platform)
-       return (mkCgIdInfo id lf_info (CmmReg (CmmLocal reg)), reg)
+       return (mkCgIdInfo id' lf_info (CmmReg (CmmLocal reg)), reg)
 
 mkRhsInit :: Platform -> LocalReg -> LambdaFormInfo -> CmmExpr -> CmmAGraph
 mkRhsInit platform reg lf_info expr
@@ -113,7 +113,7 @@ addBindC stuff_to_bind = do
 addBindsC :: [CgIdInfo] -> FCode ()
 addBindsC new_bindings = do
         binds <- getBinds
-        let new_binds = foldl' (\ binds info -> extendVarEnv binds (cg_id info) info)
+        let new_binds = foldl' (\ binds' info -> extendVarEnv binds' (cg_id info) info)
                                binds
                                new_bindings
         setBinds new_binds
@@ -126,31 +126,31 @@ addBindsC new_bindings = do
 -- Sadly it's not. See #16937
 
 getCgIdInfo :: Id -> FCode CgIdInfo
-getCgIdInfo id
+getCgIdInfo id'
   = do  { platform <- getPlatform
         ; local_binds <- getBinds -- Try local bindings first
-        ; case lookupVarEnv local_binds id of {
+        ; case lookupVarEnv local_binds id' of {
             Just info -> -- pprTrace "getCgIdInfoLocal" (ppr id) $
               return info ;
             Nothing   -> do {
 
                 -- Should be imported; make up a CgIdInfo for it
-          let name = idName id
+          let name = idName id'
         ; if isExternalName name then
               let ext_lbl
-                      | isBoxedType (idType id)
-                      = mkClosureLabel name $ idCafInfo id
-                      | isUnliftedType (idType id)
+                      | isBoxedType (idType id')
+                      = mkClosureLabel name $ idCafInfo id'
+                      | isUnliftedType (idType id')
                           -- An unlifted external Id must refer to a top-level
                           -- string literal. See Note [Bytes label] in "GHC.Cmm.CLabel".
-                      = assert (idType id `eqType` addrPrimTy) $
+                      = assert (idType id' `eqType` addrPrimTy) $
                         mkBytesLabel name
                       | otherwise
-                      = pprPanic "GHC.StgToCmm.Env: label not found" (ppr id <+> dcolon <+> ppr (idType id))
+                      = pprPanic "GHC.StgToCmm.Env: label not found" (ppr id' <+> dcolon <+> ppr (idType id'))
               in return $
-                  litIdInfo platform id (importedIdLFInfo id) (CmmLabel ext_lbl)
+                  litIdInfo platform id' (importedIdLFInfo id') (CmmLabel ext_lbl)
           else
-              cgLookupPanic id -- Bug, id is neither in local binds nor is external
+              cgLookupPanic id' -- Bug, id is neither in local binds nor is external
         }}}
 
 -- | Retrieve cg info for a name if it already exists.
@@ -160,10 +160,10 @@ getCgInfo_maybe name
         ; return $ lookupVarEnv_Directly local_binds (getUnique name) }
 
 cgLookupPanic :: Id -> FCode a
-cgLookupPanic id
+cgLookupPanic id'
   = do  local_binds <- getBinds
         pprPanic "GHC.StgToCmm.Env: variable not found"
-                (vcat [ppr id,
+                (vcat [ppr id',
                 text "local binds for:",
                 pprUFM local_binds $ \infos ->
                   vcat [ ppr (cg_id info) | info <- infos ]
@@ -176,21 +176,21 @@ cgLookupPanic id
 
 bindToReg :: NonVoid Id -> LambdaFormInfo -> FCode LocalReg
 -- Bind an Id to a fresh LocalReg
-bindToReg nvid@(NonVoid id) lf_info
+bindToReg nvid@(NonVoid id') lf_info
   = do platform <- getPlatform
        let reg = idToReg platform nvid
-       addBindC (mkCgIdInfo id lf_info (CmmReg (CmmLocal reg)))
+       addBindC (mkCgIdInfo id' lf_info (CmmReg (CmmLocal reg)))
        return reg
 
 rebindToReg :: NonVoid Id -> FCode LocalReg
 -- Like bindToReg, but the Id is already in scope, so
 -- get its LF info from the envt
-rebindToReg nvid@(NonVoid id)
-  = do  { info <- getCgIdInfo id
+rebindToReg nvid@(NonVoid id')
+  = do  { info <- getCgIdInfo id'
         ; bindToReg nvid (cg_lf info) }
 
 bindArgToReg :: NonVoid Id -> FCode LocalReg
-bindArgToReg nvid@(NonVoid id) = bindToReg nvid (mkLFArgument id)
+bindArgToReg nvid@(NonVoid id') = bindToReg nvid (mkLFArgument id')
 
 bindArgsToRegs :: [NonVoid Id] -> FCode [LocalReg]
 bindArgsToRegs = mapM bindArgToReg
@@ -203,6 +203,6 @@ idToReg :: Platform -> NonVoid Id -> LocalReg
 --
 -- By now the Ids should be uniquely named; else one would worry
 -- about accidental collision
-idToReg platform (NonVoid id)
-             = LocalReg (idUnique id)
-                        (primRepCmmType platform (idPrimRepU id))
+idToReg platform (NonVoid id')
+             = LocalReg (idUnique id')
+                        (primRepCmmType platform (idPrimRepU id'))

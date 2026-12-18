@@ -40,12 +40,12 @@ class LiftingMonad2  ((trans :: Type)) where
   proof :: trans -> Int
 ;
 f :: ((Eq a, Ord a)) => a -> a
-f x = x
+f x' = x'
 ;
      ;;x=let{;;;;;y=2;;_z=3;;;;}in y;
 ;
-fot x =
-  case x of
+fot x' =
+  case x' of
    { ;;; -- leading
      0 -> 'a';  -- case 0
      1 -> 'b'   -- case 1

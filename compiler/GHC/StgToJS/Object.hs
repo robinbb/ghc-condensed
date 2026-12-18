@@ -445,8 +445,8 @@ instance Binary BlockDeps where
   get bh = BlockDeps <$> get bh <*> get bh
 
 instance Binary ForeignJSRef where
-  put_ bh (ForeignJSRef span pat safety cconv arg_tys res_ty) =
-    put_ bh span >> put_ bh pat >> putEnum bh safety >> putEnum bh cconv >> put_ bh arg_tys >> put_ bh res_ty
+  put_ bh (ForeignJSRef span' pat safety cconv arg_tys res_ty) =
+    put_ bh span' >> put_ bh pat >> putEnum bh safety >> putEnum bh cconv >> put_ bh arg_tys >> put_ bh res_ty
   get bh = ForeignJSRef <$> get bh <*> get bh <*> getEnum bh <*> getEnum bh <*> get bh <*> get bh
 
 instance Binary ExpFun where
@@ -536,8 +536,8 @@ instance Binary Ident where
   get  bh                 = name <$> get bh
 
 instance Binary ClosureInfo where
-  put_ bh (ClosureInfo v regs name layo typ static) = do
-    put_ bh v >> put_ bh regs >> put_ bh name >> put_ bh layo >> put_ bh typ >> put_ bh static
+  put_ bh (ClosureInfo v regs name' layo typ static) = do
+    put_ bh v >> put_ bh regs >> put_ bh name' >> put_ bh layo >> put_ bh typ >> put_ bh static
   get bh = ClosureInfo <$> get bh <*> get bh <*> get bh <*> get bh <*> get bh <*> get bh
 
 instance Binary JSFFIType where

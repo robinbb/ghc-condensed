@@ -10,6 +10,6 @@ main = do
   print size
   hClose h
  
-  h <- openFile "openFile006.out" WriteMode
-  size <- hFileSize h
-  print size
+  h' <- openFile "openFile006.out" WriteMode
+  size' <- hFileSize h'
+  print size'

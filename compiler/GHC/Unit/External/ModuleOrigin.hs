@@ -98,8 +98,8 @@ instance Semigroup ModuleOrigin where
                 | b == b'   = Just b
                 | otherwise = pprPanic "ModOrigin: package both exposed/hidden" $
                     text "x: " <> ppr x $$ text "y: " <> ppr y
-            g Nothing x = x
-            g x Nothing = x
+            g Nothing x' = x'
+            g x'' Nothing = x''
 
     x <> y = pprPanic "ModOrigin: module origin mismatch" $
                  text "x: " <> ppr x $$ text "y: " <> ppr y

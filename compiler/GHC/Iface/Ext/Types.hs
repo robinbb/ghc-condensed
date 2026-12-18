@@ -400,10 +400,10 @@ instance Outputable a => Outputable (NodeInfo a) where
 pprNodeIdents :: Outputable a => NodeIdentifiers a -> SDoc
 pprNodeIdents ni = braces $ fsep $ punctuate ", " $ map go $ M.toList ni
   where
-    go (i,id) = parens $ hsep $ punctuate ", " [pprIdentifier i, ppr id]
+    go (i,id') = parens $ hsep $ punctuate ", " [pprIdentifier i, ppr id']
 
 pprIdentifier :: Identifier -> SDoc
-pprIdentifier (Left mod) = text "module" <+> ppr mod
+pprIdentifier (Left mod') = text "module" <+> ppr mod'
 pprIdentifier (Right name) = text "name" <+> ppr name
 
 type Identifier = Either HsModuleName Name
@@ -723,9 +723,9 @@ instance Outputable Scope where
 
 instance Binary Scope where
   put_ bh NoScope = putByte bh 0
-  put_ bh (LocalScope span) = do
+  put_ bh (LocalScope span') = do
     putByte bh 1
-    put_ bh $ BinSpan span
+    put_ bh $ BinSpan span'
   put_ bh ModuleScope = putByte bh 2
 
   get bh = do
@@ -776,10 +776,10 @@ instance Binary TyVarScope where
   put_ bh (ResolvedScopes xs) = do
     putByte bh 0
     put_ bh xs
-  put_ bh (UnresolvedScope ns span) = do
+  put_ bh (UnresolvedScope ns span') = do
     putByte bh 1
     put_ bh ns
-    put_ bh (BinSpan <$> span)
+    put_ bh (BinSpan <$> span')
 
   get bh = do
     (t :: Word8) <- get bh
@@ -815,14 +815,14 @@ hieNameOcc (LocalName occ _) = occ
 toHieName :: Name -> HieName
 toHieName name =
   case nameModule_maybe name of
-    Nothing -> LocalName occName span
-    Just m -> ExternalName m occName span
+    Nothing -> LocalName occName' span'
+    Just m -> ExternalName m occName' span'
   where
-    occName :: OccName
-    occName = nameOccName name
+    occName' :: OccName
+    occName' = nameOccName name
 
-    span :: SrcSpan
-    span = removeBufSpan $ nameSrcSpan name
+    span' :: SrcSpan
+    span' = removeBufSpan $ nameSrcSpan name
 
 
 {- Note [Capture Entity Information]

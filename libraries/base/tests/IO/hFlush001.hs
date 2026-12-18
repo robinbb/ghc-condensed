@@ -16,17 +16,17 @@ main = do
   hFlush hdl `catchIOError` \ _ -> putStrLn "No can do - flushing read-only handles isn't legal"
   hClose hdl
   remove
-  hdl <- openFile "hFlush001.out" WriteMode
-  hFlush hdl
-  hClose hdl
+  hdl' <- openFile "hFlush001.out" WriteMode
+  hFlush hdl'
+  hClose hdl'
   remove
-  hdl <- openFile "hFlush001.out" AppendMode
-  hFlush hdl
-  hClose hdl
+  hdl'' <- openFile "hFlush001.out" AppendMode
+  hFlush hdl''
+  hClose hdl''
   remove
-  hdl <- openFile "hFlush001.out" ReadWriteMode
-  hFlush hdl
-  hClose hdl
+  hdl1 <- openFile "hFlush001.out" ReadWriteMode
+  hFlush hdl1
+  hClose hdl1
  where remove = do
          f <- doesFileExist "hFlush001.out"
          when f (removeFile "hFlush001.out")

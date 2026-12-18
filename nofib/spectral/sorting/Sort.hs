@@ -36,9 +36,9 @@ quickerSort []      = []
 quickerSort [x]     = [x]
 quickerSort (x:xs)  = split x [] [] xs
   where
-    split x lo hi []     = quickerSort lo ++ (x : quickerSort hi)
-    split x lo hi (y:ys) | y <= x  = split x (y:lo) hi ys
-                         | True    = split x lo (y:hi) ys
+    split x' lo hi []     = quickerSort lo ++ (x' : quickerSort hi)
+    split x'' lo hi (y:ys) | y <= x''  = split x'' (y:lo) hi ys
+                         | True    = split x'' lo (y:hi) ys
 
 -------------------------------------------------------------
 -- as per Meira thesis
@@ -49,9 +49,9 @@ insertSort (x:xs)   = trins [] [x] xs
     trins :: Ord a => [a] -> [a] -> [a] -> [a]
 
     trins rev []     (y:ys)         = trins [] ((reverse rev) ++ [y]) ys
-    trins rev xs     []             = (reverse rev) ++ xs
-    trins rev (x:xs) (y:ys) | x < y = trins (x:rev) xs (y:ys)
-                            | True  = trins [] (reverse rev ++ (y:x:xs)) ys
+    trins rev xs'     []             = (reverse rev) ++ xs'
+    trins rev (x':xs'') (y:ys) | x' < y = trins (x':rev) xs'' (y:ys)
+                            | True  = trins [] (reverse rev ++ (y:x':xs'')) ys
 
 -------------------------------------------------------------
 -- again, as per Meira thesis
@@ -100,7 +100,7 @@ heapSort xs = clear (heap (0::Int) xs)
   where
     heap :: Ord a => Int -> [a] -> Tree a
     heap _ [] = Tip
-    heap k (x:xs) = to_heap k x (heap (k+(1::Int)) xs)
+    heap k (x:xs') = to_heap k x (heap (k+(1::Int)) xs')
 
     to_heap :: Ord a => Int -> a -> Tree a -> Tree a
     to_heap _ x Tip                              = Branch x Tip Tip

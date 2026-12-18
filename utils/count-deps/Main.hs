@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# LANGUAGE ImportQualifiedPost #-}
 
 module Main where
@@ -64,9 +63,9 @@ calcDeps modName libdir =
     runGhcWithSignalHandlers (Just libdir) $ do
         df <- getSessionDynFlags
         logger <- getLogger
-        (df, _, _) <- parseDynamicFlags logger df [noLoc "-package=ghc"]
-        setSessionDynFlags df
-        case lookup "Project Unit Id" (compilerInfo df) of
+        (df', _, _) <- parseDynamicFlags logger df [noLoc "-package=ghc"]
+        setSessionDynFlags df'
+        case lookup "Project Unit Id" (compilerInfo df') of
           Nothing -> fail "failed to find ghc's unit-id in the compiler info"
           Just ghcUnitId -> do
             env <- getSession
@@ -80,14 +79,14 @@ calcDeps modName libdir =
       if m `Map.member` modules
         then loop ghcUnitId env modules ms
         else do
-          mi <- liftIO $ hscGetModuleInterface env (mkModule ghcUnitId m)
+          mi <- liftIO $ hscGetModuleInterface env (mkModule' ghcUnitId m)
           let deps = modDeps mi
-          modules <- return $ Map.insert m [] modules
-          loop ghcUnitId env (Map.insert m deps modules) $ ms ++ filter (not . (`Map.member` modules)) deps
+          modules' <- return $ Map.insert m [] modules
+          loop ghcUnitId env (Map.insert m deps modules') $ ms ++ filter (not . (`Map.member` modules')) deps
     loop _ _ modules [] = return modules
 
-    mkModule :: String -> ModuleName -> Module
-    mkModule ghcUnitId = Module (stringToUnit ghcUnitId)
+    mkModule' :: String -> ModuleName -> Module
+    mkModule' ghcUnitId = Module (stringToUnit ghcUnitId)
 
     modDeps :: ModIface -> [ModuleName]
     modDeps mi = map (gwib_mod . snd) $ Set.toList $ dep_direct_mods (mi_deps mi)

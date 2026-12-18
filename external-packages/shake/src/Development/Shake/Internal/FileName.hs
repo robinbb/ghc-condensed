@@ -57,7 +57,7 @@ fileNameFromByteString = FileName . filepathNormalise
 -- | Equivalent to @toStandard . normaliseEx@ from "Development.Shake.FilePath".
 filepathNormalise :: BS.ByteString -> BS.ByteString
 filepathNormalise xs
-    | isWindows, Just (a,xs) <- BS.uncons xs, sep a, Just (b,_) <- BS.uncons xs, sep b = '/' `BS.cons` f xs
+    | isWindows, Just (a,xs') <- BS.uncons xs, sep a, Just (b,_) <- BS.uncons xs', sep b = '/' `BS.cons` f xs'
     | otherwise = f xs
     where
         sep = Native.isPathSeparator
@@ -74,11 +74,11 @@ filepathNormalise xs
                   pos = not (BS.null o) && sep (BS.last o)
 
         g i [] = replicate i dotDot
-        g i (x:xs) | BS.null x = g i xs
-        g i (x:xs) | x == dotDot = g (i+1) xs
-        g i (x:xs) | x == dot = g i xs
-        g 0 (x:xs) = x : g 0 xs
-        g i (_:xs) = g (i-1) xs -- equivalent to eliminating ../x
+        g i (x:xs'') | BS.null x = g i xs''
+        g i (x:xs1) | x == dotDot = g (i+1) xs1
+        g i (x:xs2) | x == dot = g i xs2
+        g 0 (x:xs3) = x : g 0 xs3
+        g i (_:xs4) = g (i-1) xs4 -- equivalent to eliminating ../x
 
         split = BS.splitWith sep
 

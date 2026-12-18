@@ -40,12 +40,12 @@ instance forall t. IsTest t => IsTest (WrappedTest t) where
       -- and exceptions as *expected* failures.
       let (pre,post) = case tmout of
                          NoTimeout -> (fmap Just, fromJust)
-                         Timeout t s -> (timeout t, fromMaybe (timeoutResult t s))
-          timeoutResult t s =
-            Result { resultOutcome = Failure $ TestTimedOut t
+                         Timeout t' s -> (timeout t', fromMaybe (timeoutResult t' s))
+          timeoutResult t'' s =
+            Result { resultOutcome = Failure $ TestTimedOut t''
                    , resultDescription = "Timed out after " <> s
                    , resultShortDescription = "TIMEOUT"
-                   , resultTime = fromIntegral t
+                   , resultTime = fromIntegral t''
 #if MIN_VERSION_tasty(1,3,1)
                    , resultDetailsPrinter = ResultDetailsPrinter . const . const $ return ()
 #endif

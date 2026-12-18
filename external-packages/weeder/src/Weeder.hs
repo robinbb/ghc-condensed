@@ -769,16 +769,16 @@ populateEvidenceTreeWith ::
 populateEvidenceTreeWith refmap evSrcFilter var = go [var]
   where
     go [] = pure ()
-    go vars@(var:_) = do
+    go vars@(var':_) = do
       seenMap <- get
-      if var `elemUFM` seenMap
+      if var' `elemUFM` seenMap
       then do
         forM_ vars $ \v -> do
           -- we just checked that var exists, so fromJust is safe
-          modify' (\m -> addToUFM_C mappend m v (fromJust $ lookupUFM m var))
+          modify' (\m -> addToUFM_C mappend m v (fromJust $ lookupUFM m var'))
         pure ()
       else do
-        let mxs = Map.lookup (Right var) refmap
+        let mxs = Map.lookup (Right var') refmap
         case mxs of
           Just xs -> do
             case find (any isEvidenceBind . identInfo . snd) xs of
@@ -789,17 +789,17 @@ populateEvidenceTreeWith refmap evSrcFilter var = go [var]
                   Just typ -> do
                     void $ flip anyM (Set.toList $ identInfo dets) $ \det -> do
                        case det of
-                         EvidenceVarBind src@(EvLetBind (getEvBindDeps -> xs)) scp spn -> do
+                         EvidenceVarBind src@(EvLetBind (getEvBindDeps -> xs')) scp spn -> do
                            forM_ vars $ \v -> do
-                             let evInfo = EvidenceInfo var sp typ (Just (src, scp, spn))
+                             let evInfo = EvidenceInfo var' sp typ (Just (src, scp, spn))
                              modify' (\m -> addToUFM_C mappend m v (Set.singleton evInfo))
-                           mapM_ (\v -> go (v:vars)) xs
+                           mapM_ (\v -> go (v:vars)) xs'
                            pure True
                          EvidenceVarBind src scp spn ->
                            if evSrcFilter (src, scp)
                            then do
                              forM_ vars $ \v -> do
-                               let evInfo = EvidenceInfo var sp typ (Just (src,scp,spn))
+                               let evInfo = EvidenceInfo var' sp typ (Just (src,scp,spn))
                                modify' (\m -> addToUFM_C mappend m v (Set.singleton evInfo))
                              pure True
                            else pure False

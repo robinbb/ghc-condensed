@@ -5,10 +5,12 @@ module Werror03 where
 import Prelude (fromInteger)
 
 import Data.Int (Int)
+import Data.String (String)
+import Text.Show (show)
 
--- a shadowing binding: a -Wall warning, still a warning
-sInt :: Int -> Int
-sInt two = two
+-- a defaulted literal: a -Wall warning, still a warning
+s :: String
+s = show 2
 
 -- missing signature: a -Wall warning, fatal under -Werror=missing-signatures
 two = 2 :: Int

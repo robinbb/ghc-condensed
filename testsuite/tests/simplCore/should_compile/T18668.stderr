@@ -15,8 +15,8 @@ Rule fired
     Module: (T18668)
     Full arity: 1
     Before: GHC.Internal.Prim.># 1# 0#
-    After: (\ (x [Occ=Once1] :: GHC.Internal.Prim.Int#) ->
-              GHC.Internal.Prim.<# x)
+    After: (\ (x' [Occ=Once1] :: GHC.Internal.Prim.Int#) ->
+              GHC.Internal.Prim.<# x')
              1#
 Rule fired
     Rule: <#

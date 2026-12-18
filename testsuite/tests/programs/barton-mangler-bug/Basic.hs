@@ -143,10 +143,10 @@ sine mag omeg phase = FunctionRep (\x -> toPhysical (realmul (fromPhysical mag) 
 waveform:: (Physical a, Physical b) => a -> [b] -> SignalRep a b
 waveform samp ampls =
   let stepSlope y y' = realdiv ((fromPhysical y') - (fromPhysical y)) (fromPhysical samp)
-      makeWin (v,v') = Window LocalZero (TimeEvent (fromPhysical samp))
+      makeWin' (v,v') = Window LocalZero (TimeEvent (fromPhysical samp))
                        (linear (stepSlope v v') v)
       points = cycle ampls
-  in PieceContRep (Windows (map makeWin (zip points (maybe (error "tail: empty list") NE.tail (NE.nonEmpty points)))))
+  in PieceContRep (Windows (map makeWin' (zip points (maybe (error "tail: empty list") NE.tail (NE.nonEmpty points)))))
 random:: (Physical a, Physical b) =>
          Integer -> a -> SignalRep a b
 random i s = waveform s (map toPhysical (rand i))

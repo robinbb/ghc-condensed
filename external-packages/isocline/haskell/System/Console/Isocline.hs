@@ -378,13 +378,13 @@ data Completion = Completion {
 
 -- | Create a completion with just a replacement
 completion :: String -> Completion
-completion replacement
-  = Completion replacement "" ""
+completion replacement'
+  = Completion replacement' "" ""
 
 -- | @completionFull replacement display help@: Create a completion with a separate display and help string.
 completionFull :: String -> String -> String -> Completion
-completionFull replacement display help
-  = Completion  replacement display help 
+completionFull replacement' display' help'
+  = Completion  replacement' display' help' 
 
 
 -- | Is the given input a prefix of the completion replacement?
@@ -404,7 +404,7 @@ completionsFor input rs
 -- For example: @'readlineEx' \"myprompt\" (Just ('wordCompleter' completer)) Nothing@.
 wordCompleter :: [String] -> (CompletionEnv -> String -> IO ()) 
 wordCompleter completions
-  = (\cenv input -> completeWord cenv input Nothing (\input -> completionsFor input completions))
+  = (\cenv input -> completeWord cenv input Nothing (\input' -> completionsFor input' completions))
 
 -- | @setDefaultCompleter completer@: Set a new tab-completion function @completer@ 
 -- that is called by Isocline automatically. 
@@ -437,12 +437,12 @@ makeCCompleter (Just completer)
 -- but if it returns 'False' an effort should be made to return from the completer
 -- callback without adding more completions.
 addCompletion :: CompletionEnv -> Completion -> IO Bool
-addCompletion (CompletionEnv rpc) (Completion replacement display help)
-  = withUTF8String replacement $ \crepl ->
-    withUTF8String0 display $ \cdisplay ->
-    withUTF8String0 help $ \chelp ->    
-    do cbool <- ic_add_completion_ex rpc crepl cdisplay chelp
-       return (fromEnum cbool /= 0)
+addCompletion (CompletionEnv rpc) (Completion replacement' display' help')
+  = withUTF8String replacement' $ \crepl ->
+    withUTF8String0 display' $ \cdisplay ->
+    withUTF8String0 help' $ \chelp ->    
+    do cbool' <- ic_add_completion_ex rpc crepl cdisplay chelp
+       return (fromEnum cbool' /= 0)
 
 -- | @addCompletionPrim compl completion deleteBefore deleteAfter@: 
 -- Primitive add completion, use with care and call only directly inside a completer callback.
@@ -450,12 +450,12 @@ addCompletion (CompletionEnv rpc) (Completion replacement display help)
 -- but if it returns 'False' an effort should be made to return from the completer
 -- callback without adding more completions.
 addCompletionPrim :: CompletionEnv -> Completion -> Int -> Int -> IO Bool
-addCompletionPrim (CompletionEnv rpc) (Completion replacement display help) deleteBefore deleteAfter
-  = withUTF8String replacement $ \crepl ->
-    withUTF8String0 display $ \cdisplay ->
-    withUTF8String0 help $ \chelp ->
-    do cbool <- ic_add_completion_prim rpc crepl cdisplay chelp (toEnum deleteBefore) (toEnum deleteAfter)
-       return (fromEnum cbool /= 0)
+addCompletionPrim (CompletionEnv rpc) (Completion replacement' display' help') deleteBefore deleteAfter
+  = withUTF8String replacement' $ \crepl ->
+    withUTF8String0 display' $ \cdisplay ->
+    withUTF8String0 help' $ \chelp ->
+    do cbool' <- ic_add_completion_prim rpc crepl cdisplay chelp (toEnum deleteBefore) (toEnum deleteAfter)
+       return (fromEnum cbool' /= 0)
 
     
 -- | @addCompletions compl completions@: add multiple completions at once.
@@ -503,8 +503,8 @@ completeWord :: CompletionEnv -> String -> Maybe (Char -> Bool) -> (String -> [C
 completeWord cenv input isWordChar completer 
   = completeWordPrim cenv input isWordChar cenvCompleter
   where
-    cenvCompleter cenv input
-      = do _ <- addCompletions cenv (completer input)
+    cenvCompleter cenv' input'
+      = do _ <- addCompletions cenv' (completer input')
            return ()
 
 -- | @completeQuotedWord compl input isWordChar completer@: 
@@ -528,8 +528,8 @@ completeQuotedWord :: CompletionEnv -> String -> Maybe (Char -> Bool) -> (String
 completeQuotedWord cenv input isWordChar completer 
   = completeWordPrim cenv input isWordChar cenvCompleter
   where
-    cenvCompleter cenv input
-      = do _ <- addCompletions cenv (completer input)
+    cenvCompleter cenv' input'
+      = do _ <- addCompletions cenv' (completer input')
            return ()
   
 -- | @completeQuotedWordEx compl input isWordChar escapeChar quoteChars completer@: 
@@ -544,8 +544,8 @@ completeQuotedWordEx :: CompletionEnv -> String -> Maybe (Char -> Bool) -> Maybe
 completeQuotedWordEx cenv input isWordChar escapeChar quoteChars completer 
   = completeQuotedWordPrimEx cenv input isWordChar escapeChar quoteChars cenvCompleter 
   where
-    cenvCompleter cenv input 
-      = do _ <- addCompletions cenv (completer input)
+    cenvCompleter cenv' input' 
+      = do _ <- addCompletions cenv' (completer input')
            return ()
 
 
@@ -672,8 +672,8 @@ makeCHighlighter (Just highlighter)
 -- | @highlight henv pos len style@: Set the style of @len@ characters
 -- starting at position @pos@ in the input 
 highlight :: HighlightEnv -> Int -> Int -> String -> IO ()
-highlight (HighlightEnv henv) pos len style
-  = withUTF8String0 style $ \cstyle ->
+highlight (HighlightEnv henv) pos len style'
+  = withUTF8String0 style' $ \cstyle ->
     do ic_highlight henv (clong (-pos)) (clong (-len)) cstyle
 
 
@@ -688,9 +688,9 @@ type Fmt   = String
 
 -- | Use an rich text formatted highlighter from inside a highlighter callback.
 highlightFmt :: (String -> Fmt) -> (HighlightEnv -> String -> IO ())
-highlightFmt highlight (HighlightEnv henv) input 
+highlightFmt highlight' (HighlightEnv henv) input 
   = withUTF8String0 input $ \cinput ->
-    withUTF8String0 (highlight input) $ \cfmt ->
+    withUTF8String0 (highlight' input) $ \cfmt ->
     do ic_highlight_formatted henv cinput cfmt
 
 
@@ -714,8 +714,8 @@ pre st s
 -- formatted string (using 'style', 'plain' etc). See 'highlightFmt' for more information.
 -- There can only be one highlight function, setting it again disables the previous one.
 setDefaultFmtHighlighter :: (String -> Fmt) -> IO ()
-setDefaultFmtHighlighter highlight 
-  = setDefaultHighlighter (highlightFmt highlight)
+setDefaultFmtHighlighter highlight' 
+  = setDefaultHighlighter (highlightFmt highlight')
 
 
 
@@ -752,15 +752,15 @@ putFmtLn s
 -- This can be very useful for theming your application with semantic styles.
 -- See also [formatted output](https://github.com/daanx/isocline#formatted-output)
 styleDef :: String -> Style -> IO ()
-styleDef name style
+styleDef name style'
   = withUTF8String0 name $ \cname ->
-    withUTF8String0 style $ \cstyle ->
+    withUTF8String0 style' $ \cstyle ->
     do ic_style_def cname cstyle
 
 -- | Open a style that is active for all 'putFmt' and 'putFmtLn' until it is closed again (`styleClose`).
 styleOpen :: Style -> IO ()
-styleOpen style
-  = withUTF8String0 style $ \cstyle ->
+styleOpen style'
+  = withUTF8String0 style' $ \cstyle ->
     do ic_style_open cstyle        
 
 -- | Close a previously opened style.
@@ -770,8 +770,8 @@ styleClose
 
 -- | Use a style over an action.
 withStyle :: Style -> IO a -> IO a
-withStyle style action
-  = bracket (styleOpen style) (\() -> styleClose) (\() -> action) 
+withStyle style' action
+  = bracket (styleOpen style') (\() -> styleClose) (\() -> action) 
 
 
 ----------------------------------------------------------------------------
@@ -851,8 +851,8 @@ termBgColorAnsi color
 
 -- | Set the terminal attributes from a style
 termStyle :: Style -> IO ()
-termStyle style
-  = withUTF8String0 style $ \cstyle ->
+termStyle style'
+  = withUTF8String0 style' $ \cstyle ->
     do ic_term_style cstyle
 
 -- | Set the terminal text underline mode.

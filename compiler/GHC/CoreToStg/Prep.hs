@@ -267,13 +267,13 @@ corePrepTopBinds initialCorePrepEnv binds
   = go initialCorePrepEnv binds
   where
     go _   []             = return emptyFloats
-    go env (bind : binds) = do (env', floats, maybe_new_bind)
-                                 <- cpeBind TopLevel env bind
-                               massert (isNothing maybe_new_bind)
-                                 -- Only join points get returned this way by
-                                 -- cpeBind, and no join point may float to top
-                               floatss <- go env' binds
-                               return (floats `zipFloats` floatss)
+    go env (bind : binds') = do (env', floats, maybe_new_bind)
+                                  <- cpeBind TopLevel env bind
+                                massert (isNothing maybe_new_bind)
+                                  -- Only join points get returned this way by
+                                  -- cpeBind, and no join point may float to top
+                                floatss <- go env' binds'
+                                return (floats `zipFloats` floatss)
 
 {- *********************************************************************
 *                                                                      *
@@ -575,11 +575,11 @@ cpeBind top_lvl env (NonRec bndr rhs)
   -- A join point.
   -- NB: use 'joinPointBinding_maybe' instead of 'isJoinId' as per the plan
   -- described in (JCT3) in Note [Join points, casts, and ticks].
-  | Just (bndr, rhs) <- joinPointBinding_maybe bndr rhs
+  | Just (bndr', rhs') <- joinPointBinding_maybe bndr rhs
   = assert (not (isTopLevel top_lvl)) $ -- can't have top-level join point; see Note [Join points and floating]
-    do { (_, bndr1) <- cpCloneBndr env bndr
-       ; (bndr2, rhs1) <- cpeJoinPair env bndr1 rhs
-       ; return (extendCorePrepEnv env bndr bndr2,
+    do { (_, bndr1) <- cpCloneBndr env bndr'
+       ; (bndr2, rhs1) <- cpeJoinPair env bndr1 rhs'
+       ; return (extendCorePrepEnv env bndr' bndr2,
                  emptyFloats,
                  Just (NonRec bndr2 rhs1)) }
 
@@ -606,21 +606,21 @@ cpeBind top_lvl env (Rec pairs)
   -- A recursive join point.
   -- NB: use 'joinPointBindings_maybe' instead of 'isJoinId' as per the plan
   -- described in (JCT3) in Note [Join points, casts, and ticks].
-  | Just pairs <- joinPointBindings_maybe pairs
-  , let (bndrs, rhss) = unzip pairs
-  = do { (env, bndrs1) <- cpCloneBndrs env bndrs
-       ; let env' = enterRecGroupRHSs env bndrs1
+  | Just pairs' <- joinPointBindings_maybe pairs
+  , let (bndrs, rhss) = unzip pairs'
+  = do { (env'', bndrs1) <- cpCloneBndrs env bndrs
+       ; let env' = enterRecGroupRHSs env'' bndrs1
        ; pairs1 <- zipWithM (cpeJoinPair env') bndrs1 rhss
 
        ; let bndrs2 = map fst pairs1
        -- use env below, so that we reset cpe_rec_ids
-       ; return (extendCorePrepEnvList env (bndrs `zip` bndrs2),
+       ; return (extendCorePrepEnvList env'' (bndrs `zip` bndrs2),
                  emptyFloats,
                  Just (Rec pairs1)) }
   | otherwise
   , let (bndrs, rhss) = unzip pairs
-  = do { (env, bndrs1) <- cpCloneBndrs env bndrs
-       ; let env' = enterRecGroupRHSs env bndrs1
+  = do { (env1, bndrs1) <- cpCloneBndrs env bndrs
+       ; let env' = enterRecGroupRHSs env1 bndrs1
        ; stuff <- zipWithM (cpePair top_lvl Recursive topDmd Lifted env')
                            bndrs1 rhss
 
@@ -636,7 +636,7 @@ cpeBind top_lvl env (Rec pairs)
              floats'   = floats { fs_binds = top }
              all_pairs = foldrOL add_float (bndrs1 `zip` rhss1) (getFloats floats')
        -- use env below, so that we reset cpe_rec_ids
-       ; return (extendCorePrepEnvList env (bndrs `zip` bndrs1),
+       ; return (extendCorePrepEnvList env1 (bndrs `zip` bndrs1),
                  snocFloat (emptyFloats { fs_binds = string_floats })
                            (Float (Rec all_pairs) LetBound TopLvlFloatable),
                  Nothing) }
@@ -679,8 +679,8 @@ cpePair top_lvl is_rec dmd lev env0 bndr rhs
                else warnPprTrace True "CorePrep: silly extra arguments:" (ppr bndr) $
                                -- Note [Silly extra arguments]
                     (do { v <- newVar env (idType bndr)
-                        ; let (float, v') = mkNonRecFloat env Lifted v rhs2
-                        ; return ( snocFloat floats2 float
+                        ; let (float', v') = mkNonRecFloat env Lifted v rhs2
+                        ; return ( snocFloat floats2 float'
                                  , cpeEtaExpand arity (Var v')) })
 
         -- Wrap floating ticks
@@ -692,9 +692,9 @@ cpePair top_lvl is_rec dmd lev env0 bndr rhs
 
     arity = idArity bndr        -- We must match this arity
 
-    want_float_from_rhs floats rhs
+    want_float_from_rhs floats rhs'
       | isTopLevel top_lvl = wantFloatTop floats
-      | otherwise          = wantFloatLocal is_rec dmd lev floats rhs
+      | otherwise          = wantFloatLocal is_rec dmd lev floats rhs'
 
 {- Note [Silly extra arguments]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -719,7 +719,7 @@ cpeJoinPair :: CorePrepEnv -> JoinId -> CoreExpr
 cpeJoinPair env bndr rhs
   = assert (isJoinId bndr) $
     do { let join_arity = case idJoinPointHood bndr of
-                 JoinPoint join_arity -> join_arity
+                 JoinPoint join_arity' -> join_arity'
                  _ -> panic "cpeJoinPair"
              (bndrs, body)        = collectNBinders join_arity rhs
 
@@ -836,25 +836,25 @@ cpeBodyF env (Case scrut bndr _ alts@[Alt con [covar] _])
   -- Note that `x` is a value here. This is visible in the GHCi debugger tests
   -- (such as `print003`).
   | Just rhs <- isUnsafeEqualityCase scrut bndr alts
-  = do { (floats_scrut, scrut) <- cpeBodyF env scrut
+  = do { (floats_scrut, scrut') <- cpeBodyF env scrut
 
-       ; (env, bndr')  <- cpCloneBndr env bndr
-       ; (env, covar') <- cpCloneCoVarBndr env covar
+       ; (env', bndr')  <- cpCloneBndr env bndr
+       ; (env'', covar') <- cpCloneCoVarBndr env' covar
                           -- Important: here we clone the CoVar
                           -- See Note [Cloning CoVars and TyVars]
 
          -- Up until here this should do exactly the same as the regular code
          -- path of `cpeBodyF Case{}`.
-       ; (floats_rhs, rhs) <- cpeBodyF env rhs
+       ; (floats_rhs, rhs'') <- cpeBodyF env'' rhs
          -- ... but we want to float `floats_rhs` as in (U3) so that rhs' might
          -- become a value
-       ; let case_float = UnsafeEqualityCase scrut bndr' con [covar']
+       ; let case_float = UnsafeEqualityCase scrut' bndr' con [covar']
          -- NB: It is OK to "evaluate" the proof eagerly.
          --     Usually there's the danger that we float the unsafeCoerce out of
          --     a branching Case alt. Not so here, because the regular code path
          --     for `cpeBodyF Case{}` will not float out of alts.
              floats = snocFloat floats_scrut case_float `appFloats` floats_rhs
-       ; return (floats, rhs) }
+       ; return (floats, rhs'') }
 
 cpeBodyF env (Case scrut bndr _ [Alt (DataAlt dc) [token_out, res] rhs])
   -- See item (SEQ4) of Note [seq# magic]. We want to match
@@ -898,12 +898,12 @@ cpeBodyF env (Case scrut bndr ty alts)
 
        ; case alts'' of
            [Alt DEFAULT _ rhs] -- See Note [Flatten case-binds]
-             | let float = mkCaseFloat bndr3 scrut'
-             -> return (snocFloat floats float, rhs)
+             | let float' = mkCaseFloat bndr3 scrut'
+             -> return (snocFloat floats float', rhs)
            _ -> return (floats, Case scrut' bndr3 (cpSubstTy env ty) alts'') }
   where
-    sat_alt env (Alt con bs rhs)
-       = do { (env2, bs') <- cpCloneBndrs env bs
+    sat_alt env'' (Alt con bs rhs)
+       = do { (env2, bs') <- cpCloneBndrs env'' bs
             ; rhs' <- cpeBody env2 rhs
             ; return (Alt con bs' rhs') }
 
@@ -1113,9 +1113,9 @@ cpeApp top_env expr
              -- TODO: What about casts?
         where
           has_value_arg [] = False
-          has_value_arg (AIApp arg:_rest)
-            | not (isTyCoArg arg) = True
-          has_value_arg (_:rest) = has_value_arg rest
+          has_value_arg (AIApp arg'':_rest)
+            | not (isTyCoArg arg'') = True
+          has_value_arg (_:rest') = has_value_arg rest'
 
     -- See Note [seq# magic]. This is the step for CorePrep
     cpe_app env (Var f) [AIApp (Type ty), AIApp _st_ty@Type{}, AIApp thing, AIApp token]
@@ -1124,12 +1124,12 @@ cpeApp top_env expr
         --    ==>   case token of s   { __DEFAULT ->
         --          case thing of res { __DEFAULT -> (# token, res#) } },
         -- allocating CaseBound Floats for token and thing as needed
-        = do { (floats1, token) <- cpeArg env topDmd token
-             ; (floats2, thing) <- cpeBodyF env thing
+        = do { (floats1, token') <- cpeArg env topDmd token
+             ; (floats2, thing') <- cpeBodyF env thing
              ; case_bndr <- (`setIdUnfolding` evaldUnfolding) <$> newVar env ty
-             ; let tup = mkCoreUnboxedTuple [token, Var case_bndr]
-             ; let float = mkCaseFloat case_bndr thing
-             ; return (floats1 `appFloats` floats2 `snocFloat` float, tup) }
+             ; let tup = mkCoreUnboxedTuple [token', Var case_bndr]
+             ; let float' = mkCaseFloat case_bndr thing'
+             ; return (floats1 `appFloats` floats2 `snocFloat` float', tup) }
 
     cpe_app env (Var v) args
       = do { v1 <- fiddleCCall v
@@ -1247,8 +1247,8 @@ cpeApp top_env expr
       AIApp arg -> do
         let (ss1, ss_rest)  -- See Note [lazyId magic] in GHC.Types.Id.Make
                = case (ss, isLazyExpr arg) of
-                   (_   : ss_rest, True)  -> (topDmd, ss_rest)
-                   (ss1 : ss_rest, False) -> (ss1,    ss_rest)
+                   (_   : ss_rest', True)  -> (topDmd, ss_rest')
+                   (ss1' : ss_rest'', False) -> (ss1',    ss_rest'')
                    ([],            _)     -> (topDmd, [])
         (fs, arg') <- cpeArg env ss1 arg
         rebuild_app' env as (App fun' arg') (fs `zipFloats` floats) ss_rest rt_ticks (req_depth-1)
@@ -2364,17 +2364,17 @@ wrapBinds floats body
     foldrOL mk_bind body (getFloats floats)
   where
     -- See Note [BindInfo and FloatInfo] on whether we pick Case or Let here
-    mk_bind f@(Float bind CaseBound _) body
+    mk_bind f@(Float bind CaseBound _) body'
       | NonRec bndr rhs <- bind
-      = mkDefaultCase rhs bndr body
+      = mkDefaultCase rhs bndr body'
       | otherwise
       = pprPanic "wrapBinds" (ppr f)
-    mk_bind (Float bind _ _) body
-      = Let bind body
-    mk_bind (UnsafeEqualityCase scrut b con bs) body
-      = mkSingleAltCase scrut b con bs body
-    mk_bind (FloatTick tickish) body
-      = mkTickCpe tickish body
+    mk_bind (Float bind _ _) body''
+      = Let bind body''
+    mk_bind (UnsafeEqualityCase scrut b con bs) body1
+      = mkSingleAltCase scrut b con bs body1
+    mk_bind (FloatTick tickish) body2
+      = mkTickCpe tickish body2
 
 -- | Put floats at top-level
 deFloatTop :: Floats -> [CoreBind]
@@ -2618,28 +2618,28 @@ mkInitialCorePrepEnv cfg = CPE
       }
 
 extendCorePrepEnv :: CorePrepEnv -> Id -> Id -> CorePrepEnv
-extendCorePrepEnv cpe@(CPE { cpe_subst = subst }) id id'
+extendCorePrepEnv cpe@(CPE { cpe_subst = subst }) id'' id'
     = cpe { cpe_subst = subst2 }
     where
       subst1 = extendSubstInScope subst id'
-      subst2 = extendIdSubst subst1 id (Var id')
+      subst2 = extendIdSubst subst1 id'' (Var id')
 
 extendCorePrepEnvList :: CorePrepEnv -> [(Id,Id)] -> CorePrepEnv
 extendCorePrepEnvList cpe@(CPE { cpe_subst = subst }) prs
     = cpe { cpe_subst = subst2 }
     where
       subst1 = extendSubstInScopeList subst (map snd prs)
-      subst2 = extendIdSubstList subst1 [(id, Var id') | (id,id') <- prs]
+      subst2 = extendIdSubstList subst1 [(id'', Var id') | (id'',id') <- prs]
 
 extendCorePrepEnvExpr :: CorePrepEnv -> Id -> CoreExpr -> CorePrepEnv
-extendCorePrepEnvExpr cpe id expr
-    = cpe { cpe_subst = extendIdSubst (cpe_subst cpe) id expr }
+extendCorePrepEnvExpr cpe id' expr
+    = cpe { cpe_subst = extendIdSubst (cpe_subst cpe) id' expr }
 
 lookupCorePrepEnv :: CorePrepEnv -> Id -> CoreExpr
-lookupCorePrepEnv cpe id
-  = case lookupIdSubst_maybe (cpe_subst cpe) id of
+lookupCorePrepEnv cpe id'
+  = case lookupIdSubst_maybe (cpe_subst cpe) id' of
        Just e -> e
-       Nothing -> Var id
+       Nothing -> Var id'
     -- Do not use GHC.Core.Subs.lookupIdSubst because that is a no-op on GblIds;
     -- and Tidy has made top-level externally-visible Ids into GblIds
 
@@ -2709,14 +2709,14 @@ cpCloneBndr env@(CPE { cpe_subst = subst }) bndr
 
        ; return (extendCorePrepEnv env bndr bndr3, bndr3) }
   where
-    clone_it bndr
-      | isLocalId bndr
+    clone_it bndr'
+      | isLocalId bndr'
       = do { uniq <- getUniqueM
-           ; return (setVarUnique bndr uniq) }
+           ; return (setVarUnique bndr' uniq) }
 
       | otherwise   -- Top level things, which we don't want
                     -- to clone, have become GlobalIds by now
-      = return bndr
+      = return bndr'
 
 {- Note [Drop unfoldings and rules]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2743,9 +2743,9 @@ see Note [Preserve evaluatedness] in GHC.Core.Tidy.
 -- ---------------------------------------------------------------------------
 
 fiddleCCall :: Id -> UniqSM Id
-fiddleCCall id
-  | isFCallId id = (id `setVarUnique`) <$> getUniqueM
-  | otherwise    = return id
+fiddleCCall id'
+  | isFCallId id' = (id' `setVarUnique`) <$> getUniqueM
+  | otherwise    = return id'
 
 ------------------------------------------------------------------------------
 -- Generating new binders
@@ -2803,9 +2803,9 @@ wrapTicks :: Floats -> CoreExpr -> (Floats, CoreExpr)
 wrapTicks floats expr
   | (floats1, ticks1) <- fold_fun go floats
   = (floats1, foldrOL mkTickCpe expr ticks1)
-  where fold_fun f floats =
-           let (binds, ticks) = foldlOL f (nilOL,nilOL) (fs_binds floats)
-           in (floats { fs_binds = binds }, ticks)
+  where fold_fun f floats' =
+           let (binds, ticks) = foldlOL f (nilOL,nilOL) (fs_binds floats')
+           in (floats' { fs_binds = binds }, ticks)
         -- Deeply nested constructors will produce long lists of
         -- redundant source note floats here. We need to eliminate
         -- those early, as relying on mkTick to spot it after the fact
@@ -2854,8 +2854,8 @@ cpeBigNatLit env i = assert (i >= 0) $ do
               in Just (low, high)
         bits = platformWordSizeInBits platform
 
-    words :: BS.ByteString
-    words = case (platformWordSize platform, platformByteOrder platform) of
+    words' :: BS.ByteString
+    words' = case (platformWordSize platform, platformByteOrder platform) of
       (PW4, LittleEndian) -> encodeBigNat word32LE
       (PW4, BigEndian   ) -> encodeBigNat word32BE
       (PW8, LittleEndian) -> encodeBigNat word64LE
@@ -2894,11 +2894,11 @@ cpeBigNatLit env i = assert (i >= 0) $ do
   byteArrayId <- mkSysLocalM (fsLit "ba") ManyTy byteArrayPrimTy
 
   let
-    litAddrRhs = Lit (LitString words)
+    litAddrRhs = Lit (LitString words')
       -- not "mkLitString"; that does UTF-8 encoding, which we don't want here
     (litAddrFloat, litAddrId') = mkNonRecFloat env Unlifted litAddrId litAddrRhs
 
-    contentsLength = mkIntLit platform (toInteger (BS.length words))
+    contentsLength = mkIntLit platform (toInteger (BS.length words'))
 
     newByteArrayCall =
       Var (primOpId NewByteArrayOp_Char)

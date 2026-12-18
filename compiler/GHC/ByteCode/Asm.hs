@@ -98,7 +98,7 @@ bcoFreeNames bco
         = unionManyUniqDSets (
              mkUniqDSet [ n | BCOPtrName n <- elemsFlatBag unlinkedBCOPtrs ] :
              mkUniqDSet [ n | BCONPtrItbl n <- elemsFlatBag unlinkedBCOLits ] :
-             map bco_refs [ bco | BCOPtrBCO bco <- elemsFlatBag unlinkedBCOPtrs ]
+             map bco_refs [ bco' | BCOPtrBCO bco' <- elemsFlatBag unlinkedBCOPtrs ]
           ) `uniqDSetMinusUniqSet` mkNameSet [unlinkedBCOName]
     bco_refs UnlinkedStaticCon{ unlinkedStaticConName, unlinkedStaticConDataConName
                               , unlinkedStaticConLits, unlinkedStaticConPtrs }
@@ -106,7 +106,7 @@ bcoFreeNames bco
              mkUniqDSet [ unlinkedStaticConDataConName ] :
              mkUniqDSet [ n | BCOPtrName n <- elemsFlatBag unlinkedStaticConPtrs ] :
              mkUniqDSet [ n | BCONPtrItbl n <- elemsFlatBag unlinkedStaticConLits ] :
-             map bco_refs [ bco | BCOPtrBCO bco <- elemsFlatBag unlinkedStaticConPtrs ]
+             map bco_refs [ bco'' | BCOPtrBCO bco'' <- elemsFlatBag unlinkedStaticConPtrs ]
           )
           `uniqDSetMinusUniqSet` mkNameSet [ unlinkedStaticConName ]
 
@@ -308,7 +308,7 @@ packSubwordArgs platform = map packWord . groupWords
     -- Assumes packed sub-words are always ordered from largest to smallest literal
     packWord :: Either [Literal] Id -> Either (OneOrTwo BCONPtr) Id
     packWord (Right v)    = Right v -- already word size
-    packWord (Left [lit]) = Left $ literal platform lit -- single >=word_size literal
+    packWord (Left [lit']) = Left $ literal platform lit' -- single >=word_size literal
     packWord (Left lits)  = Left $ OnlyOne (BCONPtrWord packedWord)
       where
         packedWord = go 0 lits
@@ -617,7 +617,7 @@ instance MonadAssembler InspectAsm where
     put_ (s { litCount = n + oneTwoLength ls })
     return n
 
-  label lbl = modify_ (\s -> let !count = instrCount s in let !env' = addToUFM (lblEnv s) lbl count in s { lblEnv = env' })
+  label lbl = modify_ (\s -> let !count'' = instrCount s in let !env' = addToUFM (lblEnv s) lbl count'' in s { lblEnv = env' })
 
   emit pwordsize _ ops = do
     InspectEnv long_jumps <- ask_
@@ -762,30 +762,30 @@ assembleI platform i = case i of
   PACK      dcon sz        -> do itbl_no <- lit1 (BCONPtrItbl (getName dcon))
                                  emit_ bci_PACK [Op itbl_no, wOp sz]
   LABEL     lbl            -> label lbl
-  TESTLT_I  i l            -> do np <- lit $ int i
-                                 emit_ bci_TESTLT_I [Op np, LabelOp l]
-  TESTEQ_I  i l            -> do np <- lit $ int i
-                                 emit_ bci_TESTEQ_I [Op np, LabelOp l]
+  TESTLT_I  i' l            -> do np <- lit $ int i'
+                                  emit_ bci_TESTLT_I [Op np, LabelOp l]
+  TESTEQ_I  i'' l            -> do np <- lit $ int i''
+                                   emit_ bci_TESTEQ_I [Op np, LabelOp l]
   TESTLT_W  w l            -> do np <- lit $ word w
                                  emit_ bci_TESTLT_W [Op np, LabelOp l]
   TESTEQ_W  w l            -> do np <- lit $ word w
                                  emit_ bci_TESTEQ_W [Op np, LabelOp l]
-  TESTLT_I64  i l          -> do np <- lit $ word64 platform (fromIntegral i)
-                                 emit_ bci_TESTLT_I64 [Op np, LabelOp l]
-  TESTEQ_I64  i l          -> do np <- lit $ word64 platform (fromIntegral i)
-                                 emit_ bci_TESTEQ_I64 [Op np, LabelOp l]
-  TESTLT_I32  i l          -> do np <- lit $ word (fromIntegral i)
-                                 emit_ bci_TESTLT_I32 [Op np, LabelOp l]
-  TESTEQ_I32 i l           -> do np <- lit $ word (fromIntegral i)
-                                 emit_ bci_TESTEQ_I32 [Op np, LabelOp l]
-  TESTLT_I16  i l          -> do np <- lit $ word (fromIntegral i)
-                                 emit_ bci_TESTLT_I16 [Op np, LabelOp l]
-  TESTEQ_I16 i l           -> do np <- lit $ word (fromIntegral i)
-                                 emit_ bci_TESTEQ_I16 [Op np, LabelOp l]
-  TESTLT_I8  i l           -> do np <- lit $ word (fromIntegral i)
-                                 emit_ bci_TESTLT_I8 [Op np, LabelOp l]
-  TESTEQ_I8 i l            -> do np <- lit $ word (fromIntegral i)
-                                 emit_ bci_TESTEQ_I8 [Op np, LabelOp l]
+  TESTLT_I64  i1 l          -> do np <- lit $ word64 platform (fromIntegral i1)
+                                  emit_ bci_TESTLT_I64 [Op np, LabelOp l]
+  TESTEQ_I64  i2 l          -> do np <- lit $ word64 platform (fromIntegral i2)
+                                  emit_ bci_TESTEQ_I64 [Op np, LabelOp l]
+  TESTLT_I32  i3 l          -> do np <- lit $ word (fromIntegral i3)
+                                  emit_ bci_TESTLT_I32 [Op np, LabelOp l]
+  TESTEQ_I32 i4 l           -> do np <- lit $ word (fromIntegral i4)
+                                  emit_ bci_TESTEQ_I32 [Op np, LabelOp l]
+  TESTLT_I16  i5 l          -> do np <- lit $ word (fromIntegral i5)
+                                  emit_ bci_TESTLT_I16 [Op np, LabelOp l]
+  TESTEQ_I16 i6 l           -> do np <- lit $ word (fromIntegral i6)
+                                  emit_ bci_TESTEQ_I16 [Op np, LabelOp l]
+  TESTLT_I8  i7 l           -> do np <- lit $ word (fromIntegral i7)
+                                  emit_ bci_TESTLT_I8 [Op np, LabelOp l]
+  TESTEQ_I8 i8 l            -> do np <- lit $ word (fromIntegral i8)
+                                  emit_ bci_TESTEQ_I8 [Op np, LabelOp l]
   TESTLT_W64  w l          -> do np <- lit $ word64 platform w
                                  emit_ bci_TESTLT_W64 [Op np, LabelOp l]
   TESTEQ_W64  w l          -> do np <- lit $ word64 platform w
@@ -810,16 +810,16 @@ assembleI platform i = case i of
                                  emit_ bci_TESTLT_D [Op np, LabelOp l]
   TESTEQ_D  d l            -> do np <- lit $ double platform d
                                  emit_ bci_TESTEQ_D [Op np, LabelOp l]
-  TESTLT_P  i l            -> emit_ bci_TESTLT_P [SmallOp i, LabelOp l]
-  TESTEQ_P  i l            -> emit_ bci_TESTEQ_P [SmallOp i, LabelOp l]
+  TESTLT_P  j l            -> emit_ bci_TESTLT_P [SmallOp j, LabelOp l]
+  TESTEQ_P  j l            -> emit_ bci_TESTEQ_P [SmallOp j, LabelOp l]
   CASEFAIL                 -> emit_ bci_CASEFAIL []
   SWIZZLE   stkoff n       -> emit_ bci_SWIZZLE [wOp stkoff, IOp n]
   JMP       l              -> emit_ bci_JMP [LabelOp l]
   ENTER                    -> emit_ bci_ENTER []
   RETURN rep               -> emit_ (return_non_tuple rep) []
   RETURN_TUPLE             -> emit_ bci_RETURN_T []
-  CCALL off ffi i          -> do np <- lit1 $ BCONPtrFFIInfo ffi
-                                 emit_ bci_CCALL [wOp off, Op np, SmallOp i]
+  CCALL off ffi i'         -> do np <- lit1 $ BCONPtrFFIInfo ffi
+                                 emit_ bci_CCALL [wOp off, Op np, SmallOp i']
   PRIMCALL                 -> emit_ bci_PRIMCALL []
 
   OP_ADD w -> case w of

@@ -81,7 +81,7 @@ mkNamePprCtx ptc unit_env env
 
 mkQualName :: Outputable info => GlobalRdrEnvX info -> QueryQualifyName
 mkQualName env = qual_name where
-  qual_name mod user_qual occ
+  qual_name mod' user_qual occ
 
     -- Use the user-written qualification, if that's unambiguous.
     | Just qual <- user_qual
@@ -107,7 +107,7 @@ mkQualName env = qual_name where
 
     | null qual_gres
     = if null $ lookupGRE env $
-           LookupRdrName (mkRdrQual (moduleName mod) occ) SameNameSpace
+           LookupRdrName (mkRdrQual (moduleName mod') occ) SameNameSpace
       then NameNotInScope1
       else NameNotInScope2
 
@@ -117,7 +117,7 @@ mkQualName env = qual_name where
     where
       is_name :: Name -> Bool
       is_name name = assertPpr (isExternalName name) (ppr name) $
-                     nameModule name == mod && nameOccName name == occ
+                     nameModule name == mod' && nameOccName name == occ
 
       -- See Note [pretendNameIsInScopeForPpr]
       pretendNameIsInScopeForPpr :: Bool
@@ -134,10 +134,10 @@ mkQualName env = qual_name where
           , listTyConName
           , manyDataConName
           , soloDataConName ]
-        || isJust (isTupleTyOrigName_maybe mod occ)
-        || isJust (isSumTyOrigName_maybe mod occ)
+        || isJust (isTupleTyOrigName_maybe mod' occ)
+        || isJust (isSumTyOrigName_maybe mod' occ)
 
-      right_name gre = greDefinitionModule gre == Just mod
+      right_name gre = greDefinitionModule gre == Just mod'
       unqual_gres = lookupGRE env (LookupRdrName (mkRdrUnqual occ) SameNameSpace)
       qual_gres   = filter right_name (lookupGRE env (LookupOccName occ SameNameSpace))
 
@@ -215,20 +215,20 @@ Side note (int-index):
 -- (1) if the module is the current module, don't qualify, and (2) if there
 -- is only one exposed package which exports this module, don't qualify.
 mkQualModule :: UnitState -> UnitEnv -> QueryQualifyModule
-mkQualModule unit_state unitEnv mod
+mkQualModule unit_state unitEnv mod''
        -- Check whether the unit of the module is in the HomeUnitGraph.
        -- If it is, then we consider this 'mod' to be "local" and don't
        -- want to qualify it.
-     | HUG.memberHugUnit (moduleUnit mod) (ue_home_unit_graph unitEnv) = False
+     | HUG.memberHugUnit (moduleUnit mod'') (ue_home_unit_graph unitEnv) = False
 
-     | [(_, pkgconfig)] <- lookup,
-       mkUnit pkgconfig == moduleUnit mod
+     | [(_, pkgconfig)] <- lookup',
+       mkUnit pkgconfig == moduleUnit mod''
         -- this says: we are given a module P:M, is there just one exposed package
         -- that exposes a module M, and is it package P?
      = False
 
      | otherwise = True
-     where lookup = lookupModuleInAllUnits unit_state (moduleName mod)
+     where lookup' = lookupModuleInAllUnits unit_state (moduleName mod'')
 
 -- | Creates a function for formatting packages based on two heuristics:
 -- (1) don't qualify if the package in question is "main", and (2) only qualify

@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE BangPatterns, RecordWildCards #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 module GHC.Internal.Event.IntTable
     (
@@ -89,9 +88,9 @@ insertWith f k v inttable@(IntTable ref) = do
       go seen bkt@Bucket{..}
         | bucketKey == k = do
           let !v' = f v bucketValue
-              !next = seen <> bucketNext
-              Empty        <> bs = bs
-              b@Bucket{..} <> bs = b { bucketNext = bucketNext <> bs }
+              !next = seen `append` bucketNext
+              append Empty               bs = bs
+              append (Bucket bk bv bn) bs = Bucket bk bv (bn `append` bs)
           Arr.write tabArr idx (Bucket k v' next)
           return (Just bucketValue)
         | otherwise = go bkt { bucketNext = seen } bucketNext

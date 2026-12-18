@@ -102,7 +102,7 @@ data
     f_te::T_expr -> T_var -> T_expr;
     f_te (F_Apl a_h a_es) a_f=F_Apl a_h [f_te a_e a_f|a_e<-a_es];
     f_te (F_Cmp a_e a_qs) a_f=f_tq (F_Cmp a_e a_qs) (F_Cns "[]") a_f;
-    f_te (F_Let a_ds a_e) a_f=F_Let [F_Def a_d a_bs (f_te a_e a_f)|(F_Def a_d a_bs a_e)<-a_ds] (f_te a_e a_f);
+    f_te (F_Let a_ds a_e) a_f=F_Let [F_Def a_d a_bs (f_te a_e' a_f)|(F_Def a_d a_bs a_e')<-a_ds] (f_te a_e a_f);
     f_te (F_Cns a_c) _=F_Cns a_c;
     f_te (F_Var a_v) _=F_Var a_v;
     f_tq::T_expr -> T_expr -> T_var -> T_expr;
@@ -138,15 +138,15 @@ data
         let {
             (r_p,r_e')=f_le a_e a_gs;
             r_ds'=f_concat [f_ld a_d a_gs|a_d<-a_ds];
-            r_cafs=[F_Def a_c [] a_e|(F_Def a_c [] a_e)<-r_ds'];
+            r_cafs=[F_Def a_c [] a_e''|(F_Def a_c [] a_e'')<-r_ds'];
             r_funs=f_def_list_remove r_ds' r_cafs;
             r_names=[a_f|(F_Def a_f _ _)<-r_funs];
             r_frees=[f_ud a_d a_gs|a_d<-r_funs];
             r_calls=[f_ud a_d r_names|a_d<-r_funs];
             r_xtras=[(a_n,f_map F_Var a_xs)|(a_n,a_xs)<-f_zip2 r_names r_args];
             r_args=[f_usort ((++) a_fs (f_concat [a_fs'|(a_n',a_fs')<-f_zip2 r_names r_frees,a_c<-a_cs,f_var_equal a_c a_n']))|(a_fs,a_cs)<-f_zip2 r_frees r_calls];
-            r_cafs'=[F_Def a_c [] (f_xe a_e r_xtras)|(F_Def a_c [] a_e)<-r_cafs];
-            r_funs'=[F_Def a_f ((++) a_as a_bs) (f_xe a_e r_xtras)|(a_as,(F_Def a_f a_bs a_e))<-f_zip2 r_args r_funs]
+            r_cafs'=[F_Def a_c [] (f_xe a_e1 r_xtras)|(F_Def a_c [] a_e1)<-r_cafs];
+            r_funs'=[F_Def a_f ((++) a_as a_bs) (f_xe a_e2 r_xtras)|(a_as,(F_Def a_f a_bs a_e2))<-f_zip2 r_args r_funs]
          } in  ((++) r_p r_funs',F_Let r_cafs' (f_xe r_e' r_xtras));
     f_le (F_Cns a_c) _=([],F_Cns a_c);
     f_le (F_Var a_v) _=([],F_Var a_v);
@@ -154,14 +154,14 @@ data
     f_xe (F_Apl a_h a_es) a_xs=
         let {
             f_extend []=[];
-            f_extend ((a_f,a_xs):a_xtra)=
+            f_extend ((a_f,a_xs'):a_xtra)=
                 if (f_var_equal a_h a_f)
-                then a_xs
+                then a_xs'
                 else
                     (f_extend a_xtra)
          } in  F_Apl a_h ((++) (f_extend a_xs) [f_xe a_e a_xs|a_e<-a_es]);
     f_xe (F_Cmp a_e a_qs) _=F_Cmp a_e a_qs;
-    f_xe (F_Let a_ds a_e) a_xs=F_Let [F_Def a_d a_bs (f_xe a_e a_xs)|(F_Def a_d a_bs a_e)<-a_ds] (f_xe a_e a_xs);
+    f_xe (F_Let a_ds a_e) a_xs=F_Let [F_Def a_d a_bs (f_xe a_e3 a_xs)|(F_Def a_d a_bs a_e3)<-a_ds] (f_xe a_e a_xs);
     f_xe (F_Cns a_c) _=F_Cns a_c;
     f_xe (F_Var a_v) _=F_Var a_v;
     f_up::[T_def] -> [T_var] -> [T_var];
@@ -280,11 +280,11 @@ data
     f_remove_cmp a_cmp a_xs (a_y:a_ys)=
         let {
             f_remove' _ []=[];
-            f_remove' a_y (a_x:a_xs)=
-                if (((==) :: (Int -> Int -> Bool)) (a_cmp a_x a_y) c_cmp_equal)
-                then a_xs
+            f_remove' a_y' (a_x:a_xs'')=
+                if (((==) :: (Int -> Int -> Bool)) (a_cmp a_x a_y') c_cmp_equal)
+                then a_xs''
                 else
-                    ((:) a_x (f_remove' a_y a_xs))
+                    ((:) a_x (f_remove' a_y' a_xs''))
          } in  f_remove_cmp a_cmp (f_remove' a_y a_xs) a_ys;
     f_cmp_combine::[Int] -> Int;
     f_cmp_combine []=c_cmp_equal;
@@ -337,7 +337,7 @@ data
     f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
-            f_strict a_f a_x=miraseq a_x (a_f a_x)
+            f_strict a_f a_x'=miraseq a_x' (a_f a_x')
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
@@ -357,7 +357,7 @@ data
     f_index a_x=
         let {
             f_f _ []=[];
-            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f a_n (_:a_x'')=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x'')
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -377,8 +377,8 @@ data
     f_layn a_x=
         let {
             f_f _ []=[];
-            f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
-                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
+            f_f a_n (a_a:a_x1)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
+                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x1))))
          } in  f_f (1 :: Int) a_x;
     f_letter::Char -> Bool;
     f_letter a_c=

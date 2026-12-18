@@ -42,7 +42,7 @@ unCONST (CONST x) = x
 
 
 -- A variation on the gmapQ combinator using CONST and not Q
-gmapQ' :: forall u a. Data a => (forall a. Data a => a -> u) -> a -> [u]
+gmapQ' :: forall u a. Data a => (forall a'. Data a' => a' -> u) -> a -> [u]
 gmapQ' f = unCONST . gfoldl f' z
   where
     f' :: Data p => CONST [u] y1 -> p -> CONST [u] y2

@@ -16,7 +16,7 @@ where {
     f_glue::[t1] -> [[t1]] -> [t1];
     f_glue a_sep a_lst=
         let {
-            f_insert a_sep a_s1 a_s2=(++) a_s1 ((++) a_sep a_s2)
+            f_insert a_sep' a_s1 a_s2=(++) a_s1 ((++) a_sep' a_s2)
          } in  f_foldr1 (f_insert a_sep) a_lst;
     f_parts::Int -> [t1] -> [[t1]];
     f_parts _ []=[];
@@ -177,11 +177,11 @@ type
     f_rev_bits::Int -> Int -> Int;
     f_rev_bits a_wid a_x=
         let {
-            f_rev_bits' a_w a_x a_a=
+            f_rev_bits' a_w a_x' a_a=
                 if (((==) :: (Int -> Int -> Bool)) a_w (0 :: Int))
                 then a_a
                 else
-                    (f_rev_bits' (((-) :: (Int -> Int -> Int)) a_w (1 :: Int)) (rshift_i a_x (1 :: Int)) (lor_i (lshift_i a_a (1 :: Int)) (land_i a_x (1 :: Int))))
+                    (f_rev_bits' (((-) :: (Int -> Int -> Int)) a_w (1 :: Int)) (rshift_i a_x' (1 :: Int)) (lor_i (lshift_i a_a (1 :: Int)) (land_i a_x' (1 :: Int))))
          } in  f_rev_bits' a_wid a_x (0 :: Int);
     f_reorderindex::Int -> Array_type Int;
     f_reorderindex a_size=tabulate (f_rev_bits (f_log2 a_size)) (descr (0 :: Int) (((-) :: (Int -> Int -> Int)) a_size (1 :: Int)));
@@ -269,7 +269,7 @@ type
     f_sumcode a_xs=
         let {
             f_sumcode' [] a_sum a_n=(++) (strict_show_i (((+) :: (Int -> Int -> Int)) a_sum a_n)) ((:) '/' (strict_show_i a_n));
-            f_sumcode' (a_x:a_xs) a_sum a_n=f_sumcode' a_xs (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
+            f_sumcode' (a_x:a_xs') a_sum a_n=f_sumcode' a_xs' (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
          } in  f_sumcode' a_xs (0 :: Int) (0 :: Int);
     f_abs::Double -> Double;
     f_abs a_x=
@@ -315,7 +315,7 @@ type
     f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
-            f_strict a_f a_x=miraseq a_x (a_f a_x)
+            f_strict a_f a_x''=miraseq a_x'' (a_f a_x'')
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
@@ -335,7 +335,7 @@ type
     f_index a_x=
         let {
             f_f _ []=[];
-            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f a_n (_:a_x1)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x1)
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -355,8 +355,8 @@ type
     f_layn a_x=
         let {
             f_f _ []=[];
-            f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
-                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
+            f_f a_n (a_a:a_x2)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
+                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x2))))
          } in  f_f (1 :: Int) a_x;
     f_letter::Char -> Bool;
     f_letter a_c=

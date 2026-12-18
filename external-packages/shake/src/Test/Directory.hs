@@ -42,7 +42,7 @@ main = testBuild test $ do
         writeFileLines out =<< getDirectoryDirs (readEsc $ dropExtension out)
     "*.files" %> \out -> do
         let pats = readEsc $ dropExtension out
-        let (x, xs) = case ["" | " " `isPrefixOf` pats] ++ words pats of { (x:xs) -> (x, xs); _ -> error "main: unexpected value" }
+        let (x, xs) = case ["" | " " `isPrefixOf` pats] ++ words pats of { (x':xs') -> (x', xs'); _ -> error "main: unexpected value" }
         writeFileLines out . map toStandard =<< getDirectoryFiles x xs
 
     "*.exist" %> \out -> do
@@ -90,19 +90,19 @@ test build = do
     build ["dots","--no-lint"]
     assertContents "dots" $ unlines $ words "True True True True True"
 
-    let removeTest pat del keep =
+    let removeTest pat' del keep =
             IO.withTempDir $ \dir -> do
                 forM_ (del ++ keep) $ \s -> do
                     createDirectoryRecursive $ dir </> takeDirectory s
                     unless (hasTrailingPathSeparator s) $
                         writeFile (dir </> s) ""
-                removeFiles dir pat
+                removeFiles dir pat'
                 createDirectoryRecursive dir
                 forM_ (map (False,) del ++ map (True,) keep) $ \(b,s) -> do
                     b2 <- (if hasTrailingPathSeparator s then IO.doesDirectoryExist else IO.doesFileExist) $ dir </> s
                     when (b /= b2) $ do
-                        let f b = if b then "present" else "missing"
-                        error $ "removeFiles mismatch: with pattern " ++ show pat ++ ", " ++ s ++
+                        let f b' = if b' then "present" else "missing"
+                        error $ "removeFiles mismatch: with pattern " ++ show pat' ++ ", " ++ s ++
                                 " should be " ++ f b ++ " but is " ++ f b2
 
     removeTest ["//bob"] ["test/bob","more/bob"] ["extra/obo"]

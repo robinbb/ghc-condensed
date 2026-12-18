@@ -702,11 +702,11 @@ mesh1 :: NonEmpty a -> NonEmpty b -> Graph (a, b)
 mesh1 (x :| []) ys        = (x, ) <$> path1 ys
 mesh1 xs        (y :| []) = (, y) <$> path1 xs
 mesh1 xs@(x1 :| x2 : xt) ys@(y1 :| y2 : yt) =
-    let star i j o = (vertex i `overlay` vertex j) `connect` vertex o
+    let star' i j o = (vertex i `overlay` vertex j) `connect` vertex o
         innerStars = overlays1 $ do
-                (x1, x2) <- NonEmpty.zip xs (x2 :| xt)
-                (y1, y2) <- NonEmpty.zip ys (y2 :| yt)
-                return $ star (x1, y2) (x2, y1) (x2, y2)
+                (x1', x2') <- NonEmpty.zip xs (x2 :| xt)
+                (y1', y2') <- NonEmpty.zip ys (y2 :| yt)
+                return $ star' (x1', y2') (x2', y1') (x2', y2')
     in
     ((x1, ) <$> path1 ys) `overlay` ((, y1) <$> path1 xs) `overlay` innerStars
 
@@ -730,11 +730,11 @@ torus1 xs ys = stars1 $ do
   where
     -- Turn a non-empty list into a cycle and return pairs of neighbours
     pairs1 :: NonEmpty a -> NonEmpty (a, a)
-    pairs1 as@(x :| xs) = NonEmpty.zip as $
-        maybe (x :| []) (`append1` [x]) (NonEmpty.nonEmpty xs)
+    pairs1 as@(x :| xs') = NonEmpty.zip as $
+        maybe (x :| []) (`append1` [x]) (NonEmpty.nonEmpty xs')
     -- Append a list to a non-empty one
     append1 :: NonEmpty a -> [a] -> NonEmpty a
-    append1 (x :| xs) ys = x :| (xs ++ ys)
+    append1 (x :| xs'') ys' = x :| (xs'' ++ ys')
 
 -- | Remove a vertex from a given graph. Returns @Nothing@ if the resulting
 -- graph is empty.
@@ -769,8 +769,8 @@ removeEdge s t = filterContext s (/=s) (/=t)
 filterContext :: Eq a => a -> (a -> Bool) -> (a -> Bool) -> Graph a -> Graph a
 filterContext s i o g = maybe g go $ G.context (==s) (T.toGraph g)
   where
-    go (G.Context is os) = G.induce (/=s) (T.toGraph g)     `overlay1`
-                           transpose (star s (filter i is)) `overlay` star s (filter o os)
+    go (G.Context is' os') = G.induce (/=s) (T.toGraph g)     `overlay1`
+                           transpose (star s (filter i is')) `overlay` star s (filter o os')
 {-# SPECIALISE filterContext :: Int -> (Int -> Bool) -> (Int -> Bool) -> Graph Int -> Graph Int #-}
 
 -- | The function 'replaceVertex' @x y@ replaces vertex @x@ with vertex @y@ in a

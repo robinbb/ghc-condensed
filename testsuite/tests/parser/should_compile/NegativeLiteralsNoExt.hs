@@ -6,9 +6,18 @@ module NegativeLiteralsNoExt where
 
 import Prelude (fromRational)
 
-import Prelude (Num((-)))
+import qualified Prelude as P
 
 import GHC.Exts
+
+-- The subtraction at each type below: a class, so that the unboxed cases
+-- need no where clause rebinding (-), which would shadow it.
+class Minus (a :: TYPE r) where
+  (-) :: a -> a -> a
+instance Minus Double where (-) = (P.-)
+instance Minus Int# where (-) = (-#)
+instance Minus Float# where (-) = minusFloat#
+instance Minus Double# where (-) = (-##)
 
 ------------------------------------
 -- Prefix occurrence of the minus --
@@ -29,15 +38,12 @@ p5 = D# -0.01##  -- parsed as:  D# (-0.01##)
 
 ti2 :: Int# -> Int#
 ti2 x = x-1#      -- parsed as:  (-) x 1#
-  where (-) = (-#)
 
 ti3 :: Double -> Double
 ti3 x = x-2.4     -- parsed as:  (-) x 2.4
 
 ti4 :: Float# -> Float#
 ti4 x = x-0.1#    -- parsed as:  (-) x 0.1#
-  where (-) = minusFloat#
 
 ti5 :: Double# -> Double#
 ti5 x = x-0.1##   -- parsed as:  (-) x 0.1##
-  where (-) = (-##)

@@ -138,9 +138,9 @@ optionalCheckMap = M.fromList $ map (\(desc, check) -> (cdName desc, check)) opt
 
 prop_verifyOptionalExamples = all check optionalCommandChecks
   where
-    check (desc, check) =
-      verify check (cdPositive desc)
-      && verifyNot check (cdNegative desc)
+    check (desc, check') =
+      verify check' (cdPositive desc)
+      && verifyNot check' (cdNegative desc)
 
 -- Run a check against the getopt parser. If it fails, the lists are empty.
 checkGetOpts str flags args f =
@@ -186,35 +186,35 @@ prop_checkGenericOptsT2 = checkGetOpts "-xy --" ["x", "y"] [] $ return . getGene
 buildCommandMap :: [CommandCheck] -> M.Map CommandName (Token -> Analysis)
 buildCommandMap = foldl' addCheck M.empty
   where
-    addCheck map (CommandCheck name function) =
-        M.insertWith composeAnalyzers name function map
+    addCheck map' (CommandCheck name function) =
+        M.insertWith composeAnalyzers name function map'
 
 
 checkCommand :: M.Map CommandName (Token -> Analysis) -> Token -> Analysis
-checkCommand map t@(T_SimpleCommand id cmdPrefix (cmd:rest)) = sequence_ $ do
+checkCommand map' t@(T_SimpleCommand id cmdPrefix (cmd:rest)) = sequence_ $ do
     name <- getLiteralString cmd
     return $
         if | '/' `elem` name ->
-               M.findWithDefault nullCheck (Basename $ basename name) map t
+               M.findWithDefault nullCheck (Basename $ basename' name) map' t
            | name == "builtin", (h:_) <- rest ->
                let t' = T_SimpleCommand id cmdPrefix rest
                    selectedBuiltin = onlyLiteralString h
-               in M.findWithDefault nullCheck (Exactly selectedBuiltin) map t'
+               in M.findWithDefault nullCheck (Exactly selectedBuiltin) map' t'
            | otherwise -> do
-               M.findWithDefault nullCheck (Exactly name) map t
-               M.findWithDefault nullCheck (Basename name) map t
+               M.findWithDefault nullCheck (Exactly name) map' t
+               M.findWithDefault nullCheck (Basename name) map' t
 
   where
-    basename = reverse . takeWhile (/= '/') . reverse
+    basename' = reverse . takeWhile (/= '/') . reverse
 checkCommand _ _ = return ()
 
 getChecker :: [CommandCheck] -> Checker
 getChecker list = Checker {
     perScript = const $ return (),
-    perToken = checkCommand map
+    perToken = checkCommand map'
     }
   where
-    map = buildCommandMap list
+    map' = buildCommandMap list
 
 
 checker :: AnalysisSpec -> Parameters -> Checker
@@ -290,7 +290,7 @@ prop_checkExpr14 = verify checkExpr "# shellcheck disable=SC2003\nexpr \"$x\" >=
 
 checkExpr = CommandCheck (Basename "expr") f where
     f t = do
-        when (all (`notElem` exceptions) (words $ arguments t)) $
+        when (all (`notElem` exceptions) (words' $ arguments t)) $
             style (getId $ getCommandTokenOrThis t) 2003
                 "expr is antiquated. Consider rewriting this using $((..)), ${} or [[ ]]."
 
@@ -319,9 +319,9 @@ checkExpr = CommandCheck (Basename "expr") f where
 
             (first:rest) -> do
                 checkOp first
-                forM_ rest $ \t ->
+                forM_ rest $ \t' ->
                     -- We already find 95%+ of multiplication and regex earlier, so don't bother classifying this further.
-                    when (isGlob t) $ warn (getId t) 2306 "Escape glob characters in arguments to expr to avoid pathname expansion."
+                    when (isGlob t') $ warn (getId t') 2306 "Escape glob characters in arguments to expr to avoid pathname expansion."
 
             _ -> return ()
 
@@ -329,7 +329,7 @@ checkExpr = CommandCheck (Basename "expr") f where
     exceptions = [ ":", "<", ">", "<=", ">=",
         -- We can offer better suggestions for these
         "match", "length", "substr", "index"]
-    words = mapMaybe getLiteralString
+    words' = mapMaybe getLiteralString
 
     checkOp side =
         case getLiteralString side of
@@ -613,7 +613,7 @@ checkNonportableSignals = CommandCheck (Exactly "trap") (f . arguments)
     check param = sequence_ $ do
         str <- getLiteralString param
         let id = getId param
-        return $ sequence_ $ mapMaybe (\f -> f id str) [
+        return $ sequence_ $ mapMaybe (\f' -> f' id str) [
             checkNumeric,
             checkUntrappable
             ]
@@ -727,8 +727,8 @@ checkPrintfVar = CommandCheck (Exactly "printf") (f . arguments) where
           info (getId format) 2059
               "Don't use variables in the printf format string. Use printf '..%s..' \"$foo\"."
       where
-        onlyTrailingTs format argCount =
-            all (== 'T') $ drop argCount format
+        onlyTrailingTs format' argCount =
+            all (== 'T') $ drop argCount format'
 
 
 prop_checkGetPrintfFormats1 = getPrintfFormats "%s" == "s"
@@ -759,10 +759,10 @@ getPrintfFormats = getFormats
 
     regexBasedGetFormats rest =
         case matchRegex re rest of
-            Just [width, precision, _, typ, rest, _] ->
+            Just [width, precision, _, typ, rest', _] ->
                 (if width == "*" then "*" else "") ++
                 (if precision == "*" then "*" else "") ++
-                typ ++ getFormats rest
+                typ ++ getFormats rest'
             Nothing -> take 1 rest ++ getFormats rest
             _ -> error "regexBasedGetFormats: unexpected value"
       where
@@ -796,12 +796,12 @@ prop_checkSetAssignment6 = verifyNot checkSetAssignment "set"
 checkSetAssignment = CommandCheck (Exactly "set") (f . arguments)
   where
     f (var:rest)
-        | (not (null rest) && isVariableName str) || isAssignment str =
+        | (not (null rest) && isVariableName str) || isAssignment' str =
             warn (getId var) 2121 "To assign a variable, use just 'var=value', no 'set ..'."
       where str = literal var
     f _ = return ()
 
-    isAssignment str = '=' `elem` str
+    isAssignment' str = '=' `elem` str
     literal (T_NormalWord _ l) = concatMap literal l
     literal (T_Literal _ str) = str
     literal _ = "*"
@@ -960,12 +960,12 @@ checkTimedCommand = CommandCheck (Exactly "time") f where
         case cmd of
             T_Pipeline _ _ (_:_:_) -> True
             _ -> False
-    getCommand cmd =
+    getCommand' cmd =
         case cmd of
             T_Pipeline _ _ (T_Redirecting _ _ a : _) -> return a
             _ -> fail ""
     isSimple cmd = do
-        innerCommand <- getCommand cmd
+        innerCommand <- getCommand' cmd
         case innerCommand of
             T_SimpleCommand {} -> return True
             _ -> return False
@@ -1455,11 +1455,11 @@ checkBackreferencingDeclaration cmd = CommandCheck (Exactly cmd) check
 
     perArg cfga leftArgs t =
         case t of
-            T_Assignment id _ name idx t -> do
-                void $ warnIfBackreferencing cfga leftArgs $ t:idx
+            T_Assignment id _ name idx t' -> do
+                void $ warnIfBackreferencing cfga leftArgs $ t':idx
                 return $ M.insert name id leftArgs
-            t -> do
-                void (warnIfBackreferencing cfga leftArgs [t])
+            t'' -> do
+                void (warnIfBackreferencing cfga leftArgs [t''])
                 return leftArgs
 
     warnIfBackreferencing cfga backrefs l = do

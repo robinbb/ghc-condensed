@@ -273,7 +273,7 @@ outputForeignStubs
     -> ForeignStubs
     -> IO (Bool,         -- Header file created
            Maybe FilePath) -- C file created
-outputForeignStubs logger tmpfs dflags unit_state mod location stubs
+outputForeignStubs logger tmpfs dflags unit_state mod' location stubs
  = do
    stub_c <- newTempName logger tmpfs (tmpDir dflags) TFL_CurrentModule "c"
 
@@ -326,7 +326,7 @@ outputForeignStubs logger tmpfs dflags unit_state mod location stubs
         -- In any case, if a stub dir was specified explicitly by the user, it
         -- would be used nonetheless.
         stub_h_file_exists <-
-          case mkStubPaths (initFinderOpts dflags) (moduleName mod) location of
+          case mkStubPaths (initFinderOpts dflags) (moduleName mod') location of
             Nothing -> pure False
             Just stub_h -> do
               OsPath.createDirectoryIfMissing True (OsPath.takeDirectory stub_h)

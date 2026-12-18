@@ -33,8 +33,8 @@ compileInGhc targets handlerOutput = do
     flags0 <- getSessionDynFlags
     let flags = flags0 {verbosity = 1 }
     setSessionDynFlags flags
-    let collectSrcError handlerOutput _flags MCOutput _srcspan msg
-          = handlerOutput $ GHC.showSDocForUser flags emptyUnitState alwaysQualify msg
+    let collectSrcError handlerOutput' _flags MCOutput _srcspan msg
+          = handlerOutput' $ GHC.showSDocForUser flags emptyUnitState alwaysQualify msg
         collectSrcError _ _ _ _ _
           = return ()
     pushLogHookM (const (collectSrcError handlerOutput))

@@ -386,21 +386,21 @@ mkFlatSwitchPlan signed  Nothing _ (m:ms)
 
 -- If we have a default, we have to interleave segments that jump
 -- to the default between the maps
-mkFlatSwitchPlan signed (Just l) r ms = let (p1, ps) = case go r ms of { (_,p1):ps -> (p1, ps); _ -> panic "mkFlatSwitchPlan: unexpected value" } in (p1, ps)
+mkFlatSwitchPlan signed (Just l) r ms = let (p1, ps) = case go r ms of { (_,p1'):ps' -> (p1', ps'); _ -> panic "mkFlatSwitchPlan: unexpected value" } in (p1, ps)
   where
     go (lo,hi) []
         | lo > hi = []
         | otherwise = [(lo, Unconditionally l)]
-    go (lo,hi) (m:ms)
-        | lo < min
-        = (lo, Unconditionally l) : go (min,hi) (m:ms)
-        | lo == min
-        = (lo, mkLeafPlan signed (Just l) m) : go (max+1,hi) ms
+    go (lo,hi) (m:ms')
+        | lo < min'
+        = (lo, Unconditionally l) : go (min',hi) (m:ms')
+        | lo == min'
+        = (lo, mkLeafPlan signed (Just l) m) : go (max'+1,hi) ms'
         | otherwise
-        = pprPanic "mkFlatSwitchPlan" (integer lo <+> integer min)
+        = pprPanic "mkFlatSwitchPlan" (integer lo <+> integer min')
       where
-        min = fst (M.findMin m)
-        max = fst (M.findMax m)
+        min' = fst (M.findMin m)
+        max' = fst (M.findMax m)
 
 
 mkLeafPlan :: Bool -> Maybe Label -> M.Map Integer Label -> SwitchPlan
@@ -408,10 +408,10 @@ mkLeafPlan signed mbdef m
     | [(_,l)] <- M.toList m -- singleton map
     = Unconditionally l
     | otherwise
-    = JumpTable $ mkSwitchTargets signed (min,max) mbdef m
+    = JumpTable $ mkSwitchTargets signed (min',max') mbdef m
   where
-    min = fst (M.findMin m)
-    max = fst (M.findMax m)
+    min' = fst (M.findMin m)
+    max' = fst (M.findMax m)
 
 ---
 ---  Step 4: Reduce the number of branches using ==
@@ -455,7 +455,7 @@ divideSL :: SeparatedList b a -> (SeparatedList b a, b, SeparatedList b a)
 divideSL (_,[]) = error "divideSL: Singleton SeparatedList"
 divideSL (p,xs) = ((p, xs1), m, (p', xs2))
   where
-    (xs1, m, p', xs2) = case splitAt (length xs `div` 2) xs of { (xs1, (m,p'):xs2) -> (xs1, m, p', xs2); _ -> panic "divideSL: unexpected value" }
+    (xs1, m, p', xs2) = case splitAt (length xs `div` 2) xs of { (xs1', (m',p''):xs2') -> (xs1', m', p'', xs2'); _ -> panic "divideSL: unexpected value" }
 
 --
 -- Other Utilities

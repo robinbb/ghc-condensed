@@ -87,8 +87,8 @@ transcl_nested r xs = {- (nub . concat) -}  zss
                           zss = xs:(build 1 zss)
                           -- build :: Int -> [[a]] -> [[a]]
                           build _ []       = []
-                          build j (xs:xss) = zss' ++ build (j+length zss') xss
-                                             where zss' = [ filter (not . (`elem` (concat (take j zss)))) xs' | x <- xs, let xs' = r x ]
+                          build j (xs'':xss) = zss' ++ build (j+length zss') xss
+                                             where zss' = [ filter (not . (`elem` (concat (take j zss)))) xs' | x <- xs'', let xs' = r x ]
                                              -- where zss' = [ filter (not . or . (map (`elem` (take j zss)))) xs' | x <- xs, let xs' = r x ]
 
 -- main circular version (seq)
@@ -123,7 +123,7 @@ transcl_set r xs = foldl Data.Set.union Data.Set.empty xs'
                                        ys0 = take n xs'
 
                                        is_new ([]) _                              = True
-                                       is_new (xs:xss) y | y `Data.Set.member` xs = False
+                                       is_new (xs'':xss) y | y `Data.Set.member` xs'' = False
                                                          | otherwise              = is_new xss y
 
 
@@ -139,7 +139,7 @@ transcl_dbg r xs = xs'
                      build m n = if List.null ys'
                                   then []
                                   else ys' ++ build n (n + length ys')
-                                 where ys' = filter (not . (`elem` (take (n-1) xs'))) $ foldl union [] [ ys | (y,_,_) <- take (n-m) (drop m xs'), let ys = [ (y,m,n) | y <- r y ] ]
+                                 where ys' = filter (not . (`elem` (take (n-1) xs'))) $ foldl union [] [ ys | (y,_,_) <- take (n-m) (drop m xs'), let ys = [ (y',m,n) | y' <- r y ] ]
 
 r1 b n | n<b       = [n+1]
        | otherwise = []

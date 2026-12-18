@@ -164,8 +164,8 @@ dsBracket :: HsBracketTc -> DsM CoreExpr
 -- The quoted thing is parameterised over Name, even though it has
 -- been type checked.  We don't want all those type decorations!
 
-dsBracket (HsBracketTc { hsb_wrap = mb_wrap, hsb_splices = splices, hsb_quote = quote })
-  = case quote of
+dsBracket (HsBracketTc { hsb_wrap = mb_wrap, hsb_splices = splices, hsb_quote = quote' })
+  = case quote' of
       VarBr _ _ n -> do { MkC e1  <- lookupOccDsM (unLoc n) ; return e1 }
       ExpBr _ e   -> runOverloaded $ do { MkC e1  <- repLE e     ; return e1 }
       PatBr _ p   -> runOverloaded $ do { MkC p1  <- repTopP p   ; return p1 }
@@ -342,7 +342,7 @@ hsScopedTvBinders binds
   where
     sigs = case binds of
              ValBinds           _ bs    -> val_sigs bs
-             XValBindsLR (HsVBG _ sigs) -> sigs
+             XValBindsLR (HsVBG _ sigs') -> sigs'
 
 get_scoped_tvs :: LSig GhcRn -> [Name]
 get_scoped_tvs (L _ signature)
@@ -526,8 +526,8 @@ repDataDefn tc opts
                                    ; ksig' <- repMaybeLTy ksig
                                    ; repNewtype cxt1 tc opts ksig' con'
                                                 derivs1 }
-           DataTypeCons type_data cons -> do { ksig' <- repMaybeLTy ksig
-                               ; consL <- mapM repC cons
+           DataTypeCons type_data cons' -> do { ksig' <- repMaybeLTy ksig
+                               ; consL <- mapM repC cons'
                                ; cons1 <- coreListM conTyConOcc consL
                                ; repData type_data cxt1 tc opts ksig' cons1
                                          derivs1 }
@@ -697,7 +697,7 @@ repTyFamEqn (FamEqn { feqn_tycon = tc_name
             ; rhs1 <- repLTy rhs
             ; repTySynEqn mb_exp_bndrs tys1 rhs1 } }
      where checkTys :: [LHsTypeArg GhcRn] -> MetaM [LHsTypeArg GhcRn]
-           checkTys tys@(HsValArg _ _:HsValArg _ _:_) = return tys
+           checkTys tys'@(HsValArg _ _:HsValArg _ _:_) = return tys'
            checkTys _ = panic "repTyFamEqn:checkTys"
 
 repTyArgs :: MetaM (Core (M TH.Type)) -> [LHsTypeArg GhcRn] -> MetaM (Core (M TH.Type))
@@ -728,7 +728,7 @@ repDataFamInstD (DataFamInstDecl { dfid_eqn =
             ; repDataDefn tc (Right (mb_exp_bndrs, tys1)) defn } }
 
       where checkTys :: [LHsTypeArg GhcRn] -> MetaM [LHsTypeArg GhcRn]
-            checkTys tys@(HsValArg _ _: HsValArg _ _: _) = return tys
+            checkTys tys'@(HsValArg _ _: HsValArg _ _: _) = return tys'
             checkTys _ = panic "repDataFamInstD:checkTys"
 
 repForD :: LForeignDecl GhcRn -> MetaM (SrcSpan, Core (M TH.Dec))
@@ -849,9 +849,9 @@ repRuleBndr (L _ (RuleBndrSig _ n sig))
        ; rep2 typedRuleVarName [n', ty'] }
 
 repAnnD :: LAnnDecl GhcRn -> MetaM (SrcSpan, Core (M TH.Dec))
-repAnnD (L loc (HsAnnotation _ ann_prov (L _ exp)))
+repAnnD (L loc (HsAnnotation _ ann_prov (L _ exp'')))
   = do { target <- repAnnProv ann_prov
-       ; exp'   <- repE exp
+       ; exp'   <- repE exp''
        ; dec    <- repPragAnn target exp'
        ; return (locA loc, dec) }
 
@@ -974,7 +974,7 @@ repDerivClause (L _ (HsDerivingClause
        rep2 derivClauseName [dcs',dct']
   where
     rep_deriv_clause_tys :: LDerivClauseTys GhcRn -> MetaM (Core [M TH.Type])
-    rep_deriv_clause_tys (L _ dct) = case dct of
+    rep_deriv_clause_tys (L _ dct'') = case dct'' of
       DctSingle _ ty -> rep_deriv_tys [ty]
       DctMulti _ tys -> rep_deriv_tys tys
 
@@ -1125,12 +1125,12 @@ rep_inline nm ispec loc
 rep_inline_phases :: InlinePragma GhcRn -> MetaM (Maybe (Core TH.Inline), Core TH.Phases)
 rep_inline_phases (InlinePragma { inl_act = act, inl_inline = inl })
   = do { phases <- repPhases act
-       ; inl <- if noUserInlineSpec inl
+       ; inl' <- if noUserInlineSpec inl
                 -- SPECIALISE
                 then return Nothing
                 -- SPECIALISE INLINE
                 else Just <$> repInline inl
-       ; return (inl, phases) }
+       ; return (inl', phases) }
 
 rep_specialise :: LocatedN Name -> LHsSigType GhcRn -> InlinePragma GhcRn
                -> SrcSpan
@@ -1150,8 +1150,8 @@ rep_specialiseE bndrs e ispec
   -- New form SPECIALISE pragmas
   = repRuleBinders bndrs $ \ ty_bndrs tm_bndrs ->
       do { (inl, phases) <- rep_inline_phases ispec
-         ; exp <- repLE e
-         ; repPragSpecE ty_bndrs tm_bndrs exp inl phases
+         ; exp' <- repLE e
+         ; repPragSpecE ty_bndrs tm_bndrs exp' inl phases
          }
 
 rep_specialiseInst :: LHsSigType GhcRn -> SrcSpan
@@ -1474,9 +1474,9 @@ repTy (HsFunTy _ w f a) = do
     getSingleMult (HsModifiedFunArr _ mods arr) mk_var = case (arr, mods) of
       (HsStandardArr _, []) -> pure Nothing
       (HsStandardArr _, [L _ (HsModifier _ m)]) -> pure $ Just m
-      (HsStandardArr _, mods) -> notHandled $ ThUnexpectedModifier mods
+      (HsStandardArr _, mods') -> notHandled $ ThUnexpectedModifier mods'
       (HsLinearArr _, []) -> pure $ Just $ noLocA $ mk_var $ noLocA $ noUserRdr oneDataConName
-      (HsLinearArr _, mods) -> notHandled $ ThUnexpectedModifier mods
+      (HsLinearArr _, mods'') -> notHandled $ ThUnexpectedModifier mods''
 repTy (HsListTy _ t)        = do
                                 t1   <- repLTy t
                                 tcon <- repListTyCon
@@ -1748,8 +1748,8 @@ repE (HsFunArr _ mult arg res) = do
   res' <- repLE res
   repApps fun [arg', res']
 repE e@(XExpr (ExpandedThingRn (HSE o _)))
-  | ExprCtxt e <- o
-  = repE e   -- See Note [Quotation and rebindable syntax]
+  | ExprCtxt e' <- o
+  = repE e'   -- See Note [Quotation and rebindable syntax]
   | otherwise
   = notHandled (ThExpressionForm e)
 repE (XExpr (HsRecSelRn (FieldOcc _ (L _ x)))) = repE (mkHsVar (noLocA x))
@@ -1764,12 +1764,12 @@ repFunArrMult (HsModifiedFunArr _ mods arr) = case (arr, mods) of
     fun <- repConName fUNTyConName
     mult' <- repLE m
     repApp fun mult'
-  (HsStandardArr _, mods) -> notHandled $ ThUnexpectedModifierExpr mods
+  (HsStandardArr _, mods') -> notHandled $ ThUnexpectedModifierExpr mods'
   (HsLinearArr _, []) -> do
     fun <- repConName fUNTyConName
     mult' <- repLE $ noLocA $ HsVar noExtField $ noLocA $ noUserRdr oneDataConName
     repApp fun mult'
-  (HsLinearArr _, mods) -> notHandled $ ThUnexpectedModifierExpr mods
+  (HsLinearArr _, mods'') -> notHandled $ ThUnexpectedModifierExpr mods''
 
 repConName :: Name -> MetaM (Core (M TH.Exp))
 repConName n = do
@@ -2057,7 +2057,7 @@ rep_bind (L loc (PatSynBind _ (PSB { psb_id   = syn
     -- their pattern-only bound right hand sides have different names,
     -- we want to treat them the same in TH. This is the reason why we
     -- need an adjusted mkGenArgSyms in the `RecCon` case below.
-    mkGenArgSyms (PrefixCon _ args)     = mkGenSyms (map unLoc args)
+    mkGenArgSyms (PrefixCon _ args'')     = mkGenSyms (map unLoc args'')
     mkGenArgSyms (InfixCon _ arg1 arg2) = mkGenSyms [unLoc arg1, unLoc arg2]
     mkGenArgSyms (RecCon _ fields)
       = do { let pats = map (unLoc . recordPatSynPatVar) fields
@@ -2066,7 +2066,7 @@ rep_bind (L loc (PatSynBind _ (PSB { psb_id   = syn
            ; return $ replaceNames (zip sels pats) ss }
 
     replaceNames selsPats genSyms
-      = [ (pat, id) | (sel, id) <- genSyms, (sel', pat) <- selsPats
+      = [ (pat'', id') | (sel, id') <- genSyms, (sel', pat'') <- selsPats
                     , sel == sel' ]
 
     wrapGenArgSyms :: HsPatSynDetails GhcRn
@@ -2266,7 +2266,7 @@ addBinds :: [GenSymBind] -> MetaM a -> MetaM a
 -- Add a list of fresh names for locally bound entities to the
 -- meta environment (which is part of the state carried around
 -- by the desugarer monad)
-addBinds bs m = mapReaderT (dsExtendMetaEnv (mkNameEnv [(n,DsBound id) | (n,id) <- bs])) m
+addBinds bs m = mapReaderT (dsExtendMetaEnv (mkNameEnv [(n,DsBound id') | (n,id') <- bs])) m
 
 -- Look up a locally bound name
 --
@@ -2327,25 +2327,25 @@ globalVarLocal unique name
         ; rep2_nwDsM mkNameLOcc [occ,uni] }
 
 globalVarExternal :: Module -> OccName -> DsM (Core TH.Name)
-globalVarExternal mod name_occ
-  = do  { MkC mod <- coreStringLit name_mod
+globalVarExternal mod' name_occ
+  = do  { MkC mod'' <- coreStringLit name_mod
         ; MkC pkg <- coreStringLit name_pkg
         ; MkC occ <- occNameLit name_occ
         ; if | isDataOcc name_occ
-             -> rep2_nwDsM mkNameG_dOcc [pkg,mod,occ]
+             -> rep2_nwDsM mkNameG_dOcc [pkg,mod'',occ]
              | isVarOcc  name_occ
-             -> rep2_nwDsM mkNameG_vOcc [pkg,mod,occ]
+             -> rep2_nwDsM mkNameG_vOcc [pkg,mod'',occ]
              | isTcOcc   name_occ
-             -> rep2_nwDsM mkNameG_tcOcc [pkg,mod,occ]
+             -> rep2_nwDsM mkNameG_tcOcc [pkg,mod'',occ]
              | Just con_fs <- fieldOcc_maybe name_occ
              -> do { MkC con <- coreStringLit con_fs
-                   ; rep2_nwDsM mkNameG_fldOcc [pkg,mod,con,occ] }
+                   ; rep2_nwDsM mkNameG_fldOcc [pkg,mod'',con,occ] }
              | otherwise
              -> pprPanic "GHC.HsToCore.Quote.globalVar" (ppr name_occ)
         }
   where
-    name_mod = moduleNameFS (moduleName mod)
-    name_pkg = unitFS (moduleUnit mod)
+    name_mod = moduleNameFS (moduleName mod')
+    name_pkg = unitFS (moduleUnit mod')
 
 lookupType :: KnownOcc    -- Name of type constructor (e.g. (M TH.Exp))
            -> MetaM Type  -- The type
@@ -2377,12 +2377,12 @@ wrapGenSyms binds body@(MkC b)
         -- See #17839 for when this went wrong with the type `WriterT () m a`
 
     go _ [] = return body
-    go var_ty ((name,id) : binds)
-      = do { MkC body'  <- go var_ty binds
+    go var_ty ((name,id') : binds')
+      = do { MkC body'  <- go var_ty binds'
            ; lit_str    <- lift $ occNameLit (occName name)
            ; gensym_app <- repGensym lit_str
            ; repBindM var_ty elt_ty
-                      gensym_app (MkC (Lam id body')) }
+                      gensym_app (MkC (Lam id' body')) }
 
 occNameLit :: OccName -> DsM (Core String)
 occNameLit name = coreStringLit (occNameFS name)
@@ -2446,8 +2446,8 @@ krep2X lift_dsm get_wrap n xs = do
 
 
 dataCon' :: KnownOcc -> [CoreExpr] -> MetaM (Core a)
-dataCon' n args = do { id <- lift $ dsLookupKnownOccDataCon n
-                     ; return $ MkC $ mkCoreConApps id args }
+dataCon' n args = do { id' <- lift $ dsLookupKnownOccDataCon n
+                     ; return $ MkC $ mkCoreConApps id' args }
 
 dataCon :: KnownOcc -> MetaM (Core a)
 dataCon n = dataCon' n []
@@ -2920,9 +2920,9 @@ verifyLinearFields isPrefixConGADT ps = do
       (HsStandardArr _, []) -> pure linear
       (HsStandardArr _, [L _ (HsModifier ModifierPrintsAs1 _)]) -> pure True
       (HsStandardArr _, [_]) -> pure False
-      (HsStandardArr _, mods) -> notHandled $ ThUnexpectedModifier mods
+      (HsStandardArr _, mods') -> notHandled $ ThUnexpectedModifier mods'
       (HsLinearArr _, []) -> pure True
-      (HsLinearArr _, mods) -> notHandled $ ThUnexpectedModifier mods
+      (HsLinearArr _, mods'') -> notHandled $ ThUnexpectedModifier mods''
 
 -- Desugar the arguments in a data constructor declared with prefix syntax.
 repPrefixConArgs :: IsPrefixConGADT -> [HsConDeclField GhcRn] -> MetaM (Core [M TH.BangType])
@@ -3132,9 +3132,9 @@ repRdrName rdr_name = do
     Unqual occ -> repNameS =<< lift (occNameLit occ)
     Qual mn occ -> do
       let name_mod = moduleNameFS mn
-      mod <- lift $ coreStringLit name_mod
-      occ <- lift $ occNameLit occ
-      repNameQ mod occ
+      mod' <- lift $ coreStringLit name_mod
+      occ' <- lift $ occNameLit occ
+      repNameQ mod' occ'
     Orig m n -> lift $ globalVarExternal m n
     Exact (ExactName n)  -> lift $ globalVar n
 
@@ -3171,9 +3171,9 @@ repOverLabel fs = do
                     krep2 labelEOcc [s]
 
 repGetField :: Core (M TH.Exp) -> FastString -> MetaM (Core (M TH.Exp))
-repGetField (MkC exp) fs = do
+repGetField (MkC exp') fs = do
   MkC s <- lift $ coreStringLit fs
-  krep2 getFieldEOcc [exp,s]
+  krep2 getFieldEOcc [exp',s]
 
 repProjection :: NonEmpty FastString -> MetaM (Core (M TH.Exp))
 repProjection fs = do
@@ -3298,7 +3298,7 @@ coreIntLit i = do platform <- getPlatform
                   return (MkC (mkIntExprInt platform i))
 
 coreVar :: Id -> Core TH.Name   -- The Id has type Name
-coreVar id = MkC (Var id)
+coreVar id' = MkC (Var id')
 
 ----------------- Failure -----------------------
 notHandledL :: SrcSpan -> ThRejectionReason -> MetaM a

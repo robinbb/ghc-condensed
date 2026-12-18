@@ -140,36 +140,36 @@ select_trm tm iL
           where
           sel_trm :: [ Int] -> ITrm -> [ IDec ] -> ( ITrm , [ IDec ] )
 
-          sel_trm (i:iL) (App tm1 tm2 _ _) dcL
-                = sel_trm iL ([tm1,tm2]!!i) dcL
+          sel_trm (i:iL') (App tm1 tm2 _ _) dcL
+                = sel_trm iL' ([tm1,tm2]!!i) dcL
 
-          sel_trm (i:iL) (Pair tm1 tm2 _ _ _) dcL
-                = sel_trm iL ([tm1,tm2]!!i) dcL
+          sel_trm (i:iL'') (Pair tm1 tm2 _ _ _) dcL
+                = sel_trm iL'' ([tm1,tm2]!!i) dcL
 
-          sel_trm (i:iL) (Binder _ dc tm _ _) dcL
-                | i==0 = sel_dec iL dc dcL
-                | i==1 = sel_trm iL tm (dc:dcL)
+          sel_trm (i:iL1) (Binder _ dc tm' _ _) dcL
+                | i==0 = sel_dec iL1 dc dcL
+                | i==1 = sel_trm iL1 tm' (dc:dcL)
 
-          sel_trm (0:iL) (Unary _ tm _ _) dcL
-                = sel_trm iL tm dcL
+          sel_trm (0:iL2) (Unary _ tm'' _ _) dcL
+                = sel_trm iL2 tm'' dcL
 
-          sel_trm (i:iL) (Binary' _ tm1 tm2 _ _) dcL
-                = sel_trm iL ([tm1,tm2]!!i) dcL
+          sel_trm (i:iL3) (Binary' _ tm1 tm2 _ _) dcL
+                = sel_trm iL3 ([tm1,tm2]!!i) dcL
 
-          sel_trm (i:iL) (Cond (dc@(Axiom_dec tm inf)) tm1 tm2 _ _) dcL
-                | i==0 = sel_dec iL dc dcL
-                | i/=0 = sel_trm iL ([tm1,tm2]!!(i-1)) (dc1:dcL)
+          sel_trm (i:iL4) (Cond (dc@(Axiom_dec tm3 inf)) tm1 tm2 _ _) dcL
+                | i==0 = sel_dec iL4 dc dcL
+                | i/=0 = sel_trm iL4 ([tm1,tm2]!!(i-1)) (dc1:dcL)
                          where
                          dc1 = if i==1
                                 then dc
                                 else if i==2
-                                       then Axiom_dec (Unary Not tm [] inf) []
+                                       then Axiom_dec (Unary Not tm3 [] inf) []
                                        else error "sel_trm"
 
-          sel_trm (i:iL) (Recurse tmL _ _ _) dcL
-                = sel_trm iL (tmL!!i) dcL
+          sel_trm (i:iL5) (Recurse tmL _ _ _) dcL
+                = sel_trm iL5 (tmL!!i) dcL
 
-          sel_trm [] tm dcL = (tm,dcL)
+          sel_trm [] tm4 dcL = (tm4,dcL)
           sel_trm _ _ _ = error "sel_trm: unexpected arguments"
 
 --          sel_trm _ _ _ = error "Subterm"  -- ** exn
@@ -177,15 +177,15 @@ select_trm tm iL
 
           sel_dec :: [ Int ] -> IDec -> [ IDec ] -> ( ITrm , [ IDec ] )
 
-          sel_dec (0:iL) (Symbol_dec tm _) dcL
-                = sel_trm iL tm dcL
+          sel_dec (0:iL6) (Symbol_dec tm5 _) dcL
+                = sel_trm iL6 tm5 dcL
 
-          sel_dec (0:iL) (Axiom_dec tm _) dcL
-                = sel_trm iL tm dcL
+          sel_dec (0:iL7) (Axiom_dec tm6 _) dcL
+                = sel_trm iL7 tm6 dcL
 
-          sel_dec (i:iL) (Decpair dc1 dc2 _) dcL
-                | i==0 = sel_dec iL dc1 dcL
-                | i==1 = sel_dec iL dc2 (dc1:dcL)
+          sel_dec (i:iL8) (Decpair dc1 dc2 _) dcL
+                | i==0 = sel_dec iL8 dc1 dcL
+                | i==1 = sel_dec iL8 dc2 (dc1:dcL)
           sel_dec _ _ _ = error "sel_dec: unexpected arguments"
 
 --	  sel_dec _ _ _ = error "Subterm" -- ** exn
@@ -218,50 +218,50 @@ replace_trm tm1 tm2 iL
 
           rep_trm :: [Int] -> ITrm -> ITrm
 
-          rep_trm (i:iL) (App tm1 tm2 tyL inf)
-                | i==0 = App (rep_trm iL tm1) tm2 tyL inf
-                | i==1 = App tm1 (rep_trm iL tm2) tyL inf
+          rep_trm (i:iL') (App tm1' tm2' tyL inf)
+                | i==0 = App (rep_trm iL' tm1') tm2' tyL inf
+                | i==1 = App tm1' (rep_trm iL' tm2') tyL inf
 
-          rep_trm (i:iL) (Pair tm1 tm2 tm3 tyL inf)
-                | i==0 = Pair (rep_trm iL tm1) tm2 tm3 tyL inf
-                | i==1 = Pair tm1 (rep_trm iL tm2) tm3 tyL inf
+          rep_trm (i:iL'') (Pair tm1'' tm2'' tm3 tyL inf)
+                | i==0 = Pair (rep_trm iL'' tm1'') tm2'' tm3 tyL inf
+                | i==1 = Pair tm1'' (rep_trm iL'' tm2'') tm3 tyL inf
 
-          rep_trm (i:iL) (Binder q dc tm tyL inf)
-                | i==0 = Binder q (rep_dec iL dc) tm tyL inf
-                | i==1 = Binder q dc (rep_trm iL tm) tyL inf
+          rep_trm (i:iL1) (Binder q dc tm tyL inf)
+                | i==0 = Binder q (rep_dec iL1 dc) tm tyL inf
+                | i==1 = Binder q dc (rep_trm iL1 tm) tyL inf
 
-          rep_trm (i:iL) (Unary c tm tyL inf)
-                | i==0 = Unary c (rep_trm iL tm) tyL inf
+          rep_trm (i:iL2) (Unary c tm tyL inf)
+                | i==0 = Unary c (rep_trm iL2 tm) tyL inf
 
-          rep_trm (i:iL) (Binary' c tm1 tm2 tyL inf)
-                | i==0 = Binary' c (rep_trm iL tm1) tm2 tyL inf
-                | i==1 = Binary' c tm1 (rep_trm iL tm2) tyL inf
+          rep_trm (i:iL3) (Binary' c tm4 tm5 tyL inf)
+                | i==0 = Binary' c (rep_trm iL3 tm4) tm5 tyL inf
+                | i==1 = Binary' c tm4 (rep_trm iL3 tm5) tyL inf
 
-          rep_trm (i:iL) (Cond dc tm1 tm2 tyL inf)
-                | i==0 = Cond (rep_dec iL dc) tm1 tm2 tyL inf
-                | i==1 = Cond dc (rep_trm iL tm1) tm2 tyL inf
-                | i==2 = Cond dc tm1 (rep_trm iL tm2) tyL inf
+          rep_trm (i:iL4) (Cond dc tm6 tm7 tyL inf)
+                | i==0 = Cond (rep_dec iL4 dc) tm6 tm7 tyL inf
+                | i==1 = Cond dc (rep_trm iL4 tm6) tm7 tyL inf
+                | i==2 = Cond dc tm6 (rep_trm iL4 tm7) tyL inf
 
-          rep_trm (i:iL) (Recurse tmL tm tyL inf)
+          rep_trm (i:iL5) (Recurse tmL tm tyL inf)
                 = Recurse tmL1 tm tyL inf
                   where
-                  tmL1 = swap i tmL (rep_trm iL (tmL!!i))
+                  tmL1 = swap i tmL (rep_trm iL5 (tmL!!i))
 
           rep_trm [] _ = tm2
 
-          rep_trm iL _ = error ( "iL(len):" ++ show ( length iL) ++ "\niL:" ++  concat ( map show iL ) ++ "|" ) --"Subterm" -- ** exn
+          rep_trm iL6 _ = error ( "iL(len):" ++ show ( length iL6) ++ "\niL:" ++  concat ( map show iL6 ) ++ "|" ) --"Subterm" -- ** exn
 
 
 
-          rep_dec (0:iL) (Symbol_dec tm inf)
-                = Symbol_dec (rep_trm iL tm) inf
+          rep_dec (0:iL7) (Symbol_dec tm inf)
+                = Symbol_dec (rep_trm iL7 tm) inf
                 
-          rep_dec (0:iL) (Axiom_dec tm inf)
-                = Axiom_dec (rep_trm iL tm) inf
+          rep_dec (0:iL8) (Axiom_dec tm inf)
+                = Axiom_dec (rep_trm iL8 tm) inf
 
-          rep_dec (i:iL) (Decpair dc1 dc2 inf)
-                | i==0 = Decpair (rep_dec iL dc1) dc2 inf
-                | i==1 = Decpair dc1 (rep_dec iL dc2) inf
+          rep_dec (i:iL9) (Decpair dc1 dc2 inf)
+                | i==0 = Decpair (rep_dec iL9 dc1) dc2 inf
+                | i==1 = Decpair dc1 (rep_dec iL9 dc2) inf
           rep_dec _ _ = error "rep_dec: unexpected arguments"
 
 --	  rep_dec _ _ = error "Subterm" -- ** exn

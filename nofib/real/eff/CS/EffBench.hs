@@ -12,7 +12,7 @@ import Prelude hiding (length, or, foldr, maximum, concat, foldl, foldr1, foldl1
 times :: Monad m => Int -> m a -> m ()
 times n ma = go n where
   go 0 = pure ()
-  go n = ma >> go (n - 1)
+  go n' = ma >> go (n' - 1)
 {-# inline times #-}
 
 
@@ -32,30 +32,30 @@ newtype CS s a = CS {runCS ::
 
 instance Functor (CS s) where
 
-  fmap f (CS g) = CS $ \pure get put -> g (pure . f) get put
+  fmap f (CS g) = CS $ \pure' get put -> g (pure' . f) get put
   {-# inline fmap #-}
 
 instance Applicative (CS s) where
-  pure a = CS $ \pure _ _ -> pure a
+  pure a = CS $ \pure' _ _ -> pure' a
   {-# inline pure #-}
-  CS mf <*> CS ma = CS $ \pure get put ->
-    mf (\f -> ma (pure . f) get put) get put
+  CS mf <*> CS ma = CS $ \pure'' get put ->
+    mf (\f -> ma (pure'' . f) get put) get put
   {-# inline (<*>) #-}
 
 instance Monad (CS s) where
-  return a = CS $ \pure _ _ -> pure a
+  return a = CS $ \pure' _ _ -> pure' a
   {-# inline return #-}
-  CS ma >>= f = CS $ \pure get put ->
-    ma (\a -> runCS (f a) pure get put) get put
+  CS ma >>= f = CS $ \pure'' get put ->
+    ma (\a -> runCS (f a) pure'' get put) get put
   {-# inline (>>=) #-}
-  CS ma >> CS mb = CS $ \pure get put -> ma (\_ -> mb pure get put) get put
+  CS ma >> CS mb = CS $ \pure1 get put -> ma (\_ -> mb pure1 get put) get put
   {-# inline (>>) #-}
 
 cmodify :: (s -> s) -> CS s ()
-cmodify f = CS $ \pure get put ->
+cmodify f = CS $ \pure' get put ->
   get $ \s -> let !s' = f s in
   put s' $
-  pure ()
+  pure' ()
 {-# inline cmodify #-}
 
 crunState :: CS s a -> s -> (a, s)

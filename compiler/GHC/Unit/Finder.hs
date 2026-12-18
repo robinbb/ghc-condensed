@@ -128,7 +128,7 @@ initFinderCache = do
         atomicModifyIORef' file_cache $ \_ -> (M.empty, ())
         atomicModifyIORef' dir_cache  $ \_ -> (M.empty, ())
        where
-        is_ext mod _ = not (isUnitEnvInstalledModule ue mod)
+        is_ext mod' _ = not (isUnitEnvInstalledModule ue mod')
 
       addToFinderCache :: InstalledModule -> InstalledFindResult -> IO ()
       addToFinderCache key val =
@@ -150,7 +150,7 @@ initFinderCache = do
          case M.lookup key c of
            Nothing -> do
              hash <- getFileHash key
-             atomicModifyIORef' file_cache $ \c -> (M.insert key hash c, ())
+             atomicModifyIORef' file_cache $ \c' -> (M.insert key hash c', ())
              return hash
            Just fp -> return fp
       lookupDirCache :: FilePath -> IO Fingerprint
@@ -159,7 +159,7 @@ initFinderCache = do
          case M.lookup key c of
            Nothing -> do
              hash <- getDirHash key
-             atomicModifyIORef' dir_cache $ \c -> (M.insert key hash c, ())
+             atomicModifyIORef' dir_cache $ \c'' -> (M.insert key hash c'', ())
              return hash
            Just fp -> return fp
   return FinderCache{..}
@@ -195,7 +195,7 @@ resolveImport hsc_env imp =
     find_normal = do
       res <- findImportedModule hsc_env scope mod_name (ui_pkg_qual imp)
       case (res, ui_boot imp) of
-        (Found loc mod, IsBoot) -> return (Found (addBootSuffixLocn loc) mod)
+        (Found loc mod', IsBoot) -> return (Found (addBootSuffixLocn loc) mod')
         _ -> return res
 
 -- | Resolve a 'ModuleName' into a 'Module'.
@@ -208,7 +208,7 @@ findImportedModule
   -> PkgQual
      -- ^ Optional PackageImports package name
   -> IO FindResult
-findImportedModule hsc_env scope mod pkg_qual =
+findImportedModule hsc_env scope mod' pkg_qual =
   let fc           = hsc_FC hsc_env
       mb_home_unit = hsc_home_unit_maybe hsc_env
       dflags       = hsc_dflags hsc_env
@@ -222,7 +222,7 @@ findImportedModule hsc_env scope mod pkg_qual =
       providers
       mb_home_unit
       scope
-      mod
+      mod'
       pkg_qual
 
 findImportedModuleNoHsc
@@ -239,7 +239,7 @@ findImportedModuleNoHsc fc fopts ue home_module_name_providers_map mb_home_unit 
   case mb_pkg of
     NoPkgQual  -> unqual_import
     ThisPkg uid | (homeUnitId <$> mb_home_unit) == Just uid -> home_import
-                | Just os <- lookup uid other_fopts -> home_pkg_import (uid, os)
+                | Just os' <- lookup uid other_fopts -> home_pkg_import (uid, os')
                 | otherwise -> pprPanic "findImportModule" (ppr mod_name $$ ppr mb_pkg $$ ppr (homeUnitId <$> mb_home_unit) $$ ppr uid $$ ppr (map fst all_opts))
     OtherPkg _ -> pkg_import
   where
@@ -447,14 +447,14 @@ findHomeOrRegularPackageModule fc fopts ue home_module_name_providers_map mb_hom
 -- | A version of findExactModule which takes the exact parts of the HscEnv it needs
 -- directly.
 findExactModuleNoHsc :: FinderCache -> FinderOpts -> UnitEnvGraph FinderOpts -> UnitState -> Maybe HomeUnit -> InstalledModule -> IsBootInterface -> IO InstalledFindResult
-findExactModuleNoHsc fc fopts other_fopts unit_state mb_home_unit mod is_boot = do
+findExactModuleNoHsc fc fopts other_fopts unit_state mb_home_unit mod' is_boot = do
   res <- case mb_home_unit of
     Just home_unit
-     | isHomeInstalledModule home_unit mod
-        -> findInstalledHomeModule fc fopts (homeUnitId home_unit) (moduleName mod)
-     | Just home_fopts <- HUG.unitEnv_lookup_maybe (moduleUnit mod) other_fopts
-        -> findInstalledHomeModule fc home_fopts (moduleUnit mod) (moduleName mod)
-    _ -> findPackageModule fc unit_state fopts mod
+     | isHomeInstalledModule home_unit mod'
+        -> findInstalledHomeModule fc fopts (homeUnitId home_unit) (moduleName mod')
+     | Just home_fopts <- HUG.unitEnv_lookup_maybe (moduleUnit mod') other_fopts
+        -> findInstalledHomeModule fc home_fopts (moduleUnit mod') (moduleName mod')
+    _ -> findPackageModule fc unit_state fopts mod'
   case (res, is_boot) of
     (InstalledFound loc, IsBoot) -> return (InstalledFound (addBootSuffixLocn loc))
     _ -> return res
@@ -466,13 +466,13 @@ findExactModuleNoHsc fc fopts other_fopts unit_state mb_home_unit mod is_boot = 
 -- reading the interface for a module mentioned by another interface,
 -- for example (a "system import").
 findExactModule :: HscEnv -> InstalledModule -> IsBootInterface -> IO InstalledFindResult
-findExactModule hsc_env mod is_boot = do
+findExactModule hsc_env mod' is_boot = do
   let dflags = hsc_dflags hsc_env
   let fc = hsc_FC hsc_env
   let unit_state = hsc_units hsc_env
   let home_unit = hsc_home_unit_maybe hsc_env
   let other_fopts = initFinderOpts . homeUnitEnv_dflags <$> (hsc_HUG hsc_env)
-  findExactModuleNoHsc fc (initFinderOpts dflags) other_fopts unit_state home_unit mod is_boot
+  findExactModuleNoHsc fc (initFinderOpts dflags) other_fopts unit_state home_unit mod' is_boot
 
 
 -- -----------------------------------------------------------------------------
@@ -510,8 +510,8 @@ orIfNotFound this or_this = do
 -- was successful.)
 homeSearchCache :: FinderCache -> UnitId -> ModuleName -> IO InstalledFindResult -> IO InstalledFindResult
 homeSearchCache fc home_unit mod_name do_this = do
-  let mod = mkModule home_unit mod_name
-  modLocationCache fc mod do_this
+  let mod' = mkModule home_unit mod_name
+  modLocationCache fc mod' do_this
 
 findExposedPackageModule :: FinderCache -> FinderOpts -> UnitState -> ModuleLookupScope -> ModuleName -> PkgQual -> IO FindResult
 findExposedPackageModule fc fopts units scope mod_name mb_pkg =
@@ -550,9 +550,9 @@ findLookupResult fc fopts r = case r of
                        , fr_suggestions = [] })
      LookupUnusable unusable ->
        let unusables' = map get_unusable unusable
-           get_unusable (_, ModUnusable r) = r
-           get_unusable (_, r)             =
-             pprPanic "findLookupResult: unexpected origin" (ppr r)
+           get_unusable (_, ModUnusable r'') = r''
+           get_unusable (_, r1)             =
+             pprPanic "findLookupResult: unexpected origin" (ppr r1)
        in return (NotFound{ fr_paths = [], fr_pkg = Nothing
                           , fr_pkgs_hidden = []
                           , fr_mods_hidden = []
@@ -569,27 +569,27 @@ findLookupResult fc fopts r = case r of
                        , fr_suggestions = suggest' })
 
 modLocationCache :: FinderCache -> InstalledModule -> IO InstalledFindResult -> IO InstalledFindResult
-modLocationCache fc mod do_this = do
-  m <- lookupFinderCache fc mod
+modLocationCache fc mod' do_this = do
+  m <- lookupFinderCache fc mod'
   case m of
     Just result -> return result
     Nothing     -> do
         result <- do_this
-        addToFinderCache fc mod result
+        addToFinderCache fc mod' result
         return result
 
 addModuleToFinder :: FinderCache -> Module -> ModLocation -> HscSource -> IO ()
-addModuleToFinder fc mod loc src_flavour = do
-  let imod = toUnitId <$> mod
+addModuleToFinder fc mod' loc src_flavour = do
+  let imod = toUnitId <$> mod'
   unless (src_flavour == HsBootFile) $
     addToFinderCache fc imod (InstalledFound loc)
 
 -- This returns a module because it's more convenient for users
 addHomeModuleToFinder :: FinderCache -> HomeUnit -> ModuleName -> ModLocation -> HscSource -> IO Module
 addHomeModuleToFinder fc home_unit mod_name loc src_flavour = do
-  let mod = mkHomeInstalledModule home_unit mod_name
+  let mod' = mkHomeInstalledModule home_unit mod_name
   unless (src_flavour == HsBootFile) $
-    addToFinderCache fc mod (InstalledFound loc)
+    addToFinderCache fc mod' (InstalledFound loc)
   return (mkHomeModule home_unit mod_name)
 
 -- -----------------------------------------------------------------------------
@@ -668,7 +668,7 @@ findInstalledHomeModule fc fopts home_unit mod_name = do
           Just fp -> [fp </> hiDir]
         Nothing -> home_path
      hisuf = finder_hiSuf fopts
-     mod = mkModule home_unit mod_name
+     mod' = mkModule home_unit mod_name
 
      source_exts =
       [ (os "hs",    mkHomeModLocationSearched fopts mod_name $ os "hs")
@@ -689,7 +689,7 @@ findInstalledHomeModule fc fopts home_unit mod_name = do
      (search_dirs, exts)
           | finder_lookupHomeInterfaces fopts = (hi_dir_path, hi_exts)
           | otherwise                         = (home_path, source_exts)
-   in searchPathExts search_dirs mod exts
+   in searchPathExts search_dirs mod' exts
 
 -- | Prepend the working directory to the search path.
 augmentImports :: OsPath -> [OsPath] -> [OsPath]
@@ -700,11 +700,11 @@ augmentImports work_dir (fp:fps)
 
 -- | Search for a module in external packages only.
 findPackageModule :: FinderCache -> UnitState -> FinderOpts -> InstalledModule -> IO InstalledFindResult
-findPackageModule fc unit_state fopts mod = do
-  let pkg_id = moduleUnit mod
+findPackageModule fc unit_state fopts mod' = do
+  let pkg_id = moduleUnit mod'
   case lookupUnitId unit_state pkg_id of
      Nothing -> return (InstalledNoPackage pkg_id)
-     Just u  -> findPackageModule_ fc fopts mod u
+     Just u  -> findPackageModule_ fc fopts mod' u
 
 -- | Look up the interface file associated with module @mod@.  This function
 -- requires a few invariants to be upheld: (1) the 'Module' in question must
@@ -714,10 +714,10 @@ findPackageModule fc unit_state fopts mod = do
 -- The redundancy is to avoid an extra lookup in the package state
 -- for the appropriate config.
 findPackageModule_ :: FinderCache -> FinderOpts -> InstalledModule -> UnitInfo -> IO InstalledFindResult
-findPackageModule_ fc fopts mod pkg_conf = do
-  massertPpr (moduleUnit mod == unitId pkg_conf)
-             (ppr (moduleUnit mod) <+> ppr (unitId pkg_conf))
-  modLocationCache fc mod $
+findPackageModule_ fc fopts mod' pkg_conf = do
+  massertPpr (moduleUnit mod' == unitId pkg_conf)
+             (ppr (moduleUnit mod') <+> ppr (unitId pkg_conf))
+  modLocationCache fc mod' $
     let
        tag = waysBuildTag (finder_ways fopts)
 
@@ -737,11 +737,11 @@ findPackageModule_ fc fopts mod pkg_conf = do
       [one] | finder_bypassHiFileCheck fopts ->
             -- there's only one place that this .hi file can be, so
             -- don't bother looking for it.
-            let basename = unsafeEncodeUtf $ moduleNameSlashes (moduleName mod)
+            let basename = unsafeEncodeUtf $ moduleNameSlashes (moduleName mod')
                 loc = mk_hi_loc one basename
             in return $ InstalledFound loc
       _otherwise ->
-            searchPathExts import_dirs mod [(package_hisuf, mk_hi_loc)]
+            searchPathExts import_dirs mod' [(package_hisuf, mk_hi_loc)]
 
 -- -----------------------------------------------------------------------------
 -- General path searching
@@ -755,9 +755,9 @@ searchPathExts :: [OsPath]        -- paths to search
                   ]
                -> IO InstalledFindResult
 
-searchPathExts paths mod exts = search to_search
+searchPathExts paths mod' exts = search to_search
   where
-    basename = unsafeEncodeUtf $ moduleNameSlashes (moduleName mod)
+    basename = unsafeEncodeUtf $ moduleNameSlashes (moduleName mod')
 
     to_search :: [(OsPath, ModLocation)]
     to_search = [ (file, fn path basename)
@@ -768,7 +768,7 @@ searchPathExts paths mod exts = search to_search
                       file = base <.> ext
                 ]
 
-    search [] = return (InstalledNotFound (map fst to_search) (Just (moduleUnit mod)))
+    search [] = return (InstalledNotFound (map fst to_search) (Just (moduleUnit mod')))
 
     search ((file, loc) : rest) = do
       b <- doesFileExist file
@@ -778,8 +778,8 @@ searchPathExts paths mod exts = search to_search
 
 mkHomeModLocationSearched :: FinderOpts -> ModuleName -> FileExt
                           -> OsPath -> BaseName -> ModLocation
-mkHomeModLocationSearched fopts mod suff path basename =
-  mkHomeModLocation2 fopts mod (path </> basename) suff
+mkHomeModLocationSearched fopts mod' suff path basename =
+  mkHomeModLocation2 fopts mod' (path </> basename) suff
 
 
 -- -----------------------------------------------------------------------------
@@ -816,8 +816,8 @@ mkHomeModLocationSearched fopts mod suff path basename =
 --      The filename extension of the source file (usually "hs" or "lhs").
 
 mkHomeModLocation :: FinderOpts -> ModuleName -> OsPath -> FileExt -> HscSource -> ModLocation
-mkHomeModLocation dflags mod src_basename ext hsc_src =
-   let loc = mkHomeModLocation2 dflags mod src_basename ext
+mkHomeModLocation dflags mod' src_basename ext hsc_src =
+   let loc = mkHomeModLocation2 dflags mod' src_basename ext
    in case hsc_src of
      HsBootFile -> addBootSuffixLocnOut loc
      _ -> loc
@@ -827,8 +827,8 @@ mkHomeModLocation2 :: FinderOpts
                    -> OsPath  -- Of source module, without suffix
                    -> FileExt    -- Suffix
                    -> ModLocation
-mkHomeModLocation2 fopts mod src_basename ext =
-   let mod_basename = unsafeEncodeUtf $ moduleNameSlashes mod
+mkHomeModLocation2 fopts mod' src_basename ext =
+   let mod_basename = unsafeEncodeUtf $ moduleNameSlashes mod'
 
        obj_fn = mkObjPath  fopts src_basename mod_basename
        dyn_obj_fn = mkDynObjPath  fopts src_basename mod_basename
@@ -850,8 +850,8 @@ mkHomeModHiOnlyLocation :: FinderOpts
                         -> OsPath
                         -> BaseName
                         -> ModLocation
-mkHomeModHiOnlyLocation fopts mod path basename =
-   let loc = mkHomeModLocation2 fopts mod (path </> basename) mempty
+mkHomeModHiOnlyLocation fopts mod' path basename =
+   let loc = mkHomeModLocation2 fopts mod' (path </> basename) mempty
    in loc { ml_hs_file_ospath = Nothing }
 
 -- This function is used to make a ModLocation for a package module. Hence why
@@ -988,13 +988,13 @@ mkStubPaths
   -> ModuleName
   -> ModLocation
   -> Maybe OsPath
-mkStubPaths fopts mod location = do
+mkStubPaths fopts mod' location = do
   stub_basename <- in_stub_dir <|> src_basename
   pure (stub_basename `mappend` os "_stub" <.> os "h")
   where
     in_stub_dir = (</> mod_basename) <$> (finder_stubDir fopts)
 
-    mod_basename = unsafeEncodeUtf $ moduleNameSlashes mod
+    mod_basename = unsafeEncodeUtf $ moduleNameSlashes mod'
     src_basename = OsPath.dropExtension <$> ml_hs_file_ospath location
 
 -- -----------------------------------------------------------------------------
@@ -1002,17 +1002,17 @@ mkStubPaths fopts mod location = do
 -- but there's no other obvious place for it
 
 findObjectLinkableMaybe :: Module -> ModLocation -> IO (Maybe Linkable)
-findObjectLinkableMaybe mod locn
+findObjectLinkableMaybe mod' locn
    = do let obj_fn = ml_obj_file locn
         maybe_obj_time <- modificationTimeIfExists (ml_obj_file_ospath locn)
         case maybe_obj_time of
           Nothing -> return Nothing
-          Just obj_time -> liftM Just (findObjectLinkable mod obj_fn obj_time)
+          Just obj_time -> liftM Just (findObjectLinkable mod' obj_fn obj_time)
 
 -- Make an object linkable when we know the object file exists, and we know
 -- its modification time.
 findObjectLinkable :: Module -> FilePath -> UTCTime -> IO Linkable
-findObjectLinkable mod obj_fn obj_time =
-  pure (Linkable obj_time mod (NE.singleton (DotO obj_fn ModuleObject)))
+findObjectLinkable mod' obj_fn obj_time =
+  pure (Linkable obj_time mod' (NE.singleton (DotO obj_fn ModuleObject)))
   -- We used to look for _stub.o files here, but that was a bug (#706)
   -- Now GHC merges the stub.o into the main .o (#3687)

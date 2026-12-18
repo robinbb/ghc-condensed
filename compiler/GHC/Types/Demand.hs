@@ -1019,11 +1019,11 @@ isWeakDmd dmd@(n :* _) = not (isStrict n) && is_plus_idem_dmd dmd
     -- is_plus_idem_dmd dmd = plusDmd dmd dmd == dmd
     is_plus_idem_dmd AbsDmd    = True
     is_plus_idem_dmd BotDmd    = True
-    is_plus_idem_dmd (n :* sd) = is_plus_idem_card n && is_plus_idem_sub_dmd sd
+    is_plus_idem_dmd (n' :* sd) = is_plus_idem_card n' && is_plus_idem_sub_dmd sd
     -- is_plus_idem_sub_dmd sd = plusSubDmd sd sd == sd
-    is_plus_idem_sub_dmd (Poly _ n)  = assert (isCardNonOnce n) True
+    is_plus_idem_sub_dmd (Poly _ n'')  = assert (isCardNonOnce n'') True
     is_plus_idem_sub_dmd (Prod _ ds) = all is_plus_idem_dmd ds
-    is_plus_idem_sub_dmd (Call n _)  = is_plus_idem_card n
+    is_plus_idem_sub_dmd (Call n1 _)  = is_plus_idem_card n1
 
 evalDmd :: Demand
 evalDmd = C_1N :* topSubDmd
@@ -1103,15 +1103,15 @@ peelCallDmd sd = viewCall sd `orElse` (topCard, topSubDmd)
 peelManyCalls :: Arity -> SubDemand -> (Card, SubDemand)
 peelManyCalls k sd = go k C_11 sd
   where
-    go 0 !n !sd                        = (n, sd)
-    go k !n (viewCall -> Just (m, sd)) = go (k-1) (n `multCard` m) sd
+    go 0 !n !sd'                        = (n, sd')
+    go k' !n (viewCall -> Just (m, sd'')) = go (k'-1) (n `multCard` m) sd''
     go _ _  _                          = (topCard, topSubDmd)
 {-# INLINE peelManyCalls #-} -- so that the pair cancels away in a `fst _` context
 
 strictCallArity :: SubDemand -> Arity
 strictCallArity sd = go 0 sd
   where
-    go n (Call card sd) | isStrict card = go (n+1) sd
+    go n (Call card sd') | isStrict card = go (n+1) sd'
     go n _                              = n
 
 -- | Extract the 'SubDemand' of a 'Demand'.
@@ -1124,7 +1124,7 @@ subDemandIfEvaluated (_ :* sd) = sd
 mkWorkerDemand :: Int -> Demand
 mkWorkerDemand n = C_01 :* go n
   where go 0 = topSubDmd
-        go n = mkCall C_01 $ go (n-1)
+        go n' = mkCall C_01 $ go (n'-1)
 
 argsOneShots :: DmdSig -> Arity -> [[OneShotInfo]]
 -- ^ See Note [Computing one-shot info]
@@ -1135,7 +1135,7 @@ argsOneShots (DmdSig (DmdType _ arg_ds)) n_val_args
     unsaturated_call = arg_ds `lengthExceeds` n_val_args
 
     go []               = []
-    go (arg_d : arg_ds) = argOneShots arg_d `cons` go arg_ds
+    go (arg_d : arg_ds') = argOneShots arg_d `cons` go arg_ds'
 
     -- Avoid list tail like [ [], [], [] ]
     cons [] [] = []
@@ -1519,8 +1519,8 @@ data Divergence
   deriving Eq
 
 lubDivergence :: Divergence -> Divergence -> Divergence
-lubDivergence Diverges div      = div
-lubDivergence div      Diverges = div
+lubDivergence Diverges div'      = div'
+lubDivergence div'      Diverges = div'
 lubDivergence ExnOrDiv ExnOrDiv = ExnOrDiv
 lubDivergence _        _        = Dunno
 -- This needs to commute with defaultFvDmd, i.e.
@@ -1833,10 +1833,10 @@ instance Eq DmdEnv where
   DE fv1 div1 == DE fv2 div2
     = div1 == div2 && canonicalise div1 fv1 == canonicalise div2 fv2
     where
-      canonicalise div fv = filterUFM (/= defaultFvDmd div) fv
+      canonicalise div' fv = filterUFM (/= defaultFvDmd div') fv
 
 mkEmptyDmdEnv :: Divergence -> DmdEnv
-mkEmptyDmdEnv div = DE emptyVarEnv div
+mkEmptyDmdEnv div' = DE emptyVarEnv div'
 
 -- | Build a potentially terminating 'DmdEnv' from a finite map that says what
 -- has been evaluated so far
@@ -1862,8 +1862,8 @@ lubDmdEnv :: DmdEnv -> DmdEnv -> DmdEnv
 lubDmdEnv = combineDmdEnv lubDmd
 
 addVarDmdEnv :: DmdEnv -> Id -> Demand -> DmdEnv
-addVarDmdEnv env@(DE fvs div) id dmd
-  = DE (extendVarEnv fvs id (dmd `plusDmd` lookupDmdEnv env id)) div
+addVarDmdEnv env@(DE fvs div') id' dmd
+  = DE (extendVarEnv fvs id' (dmd `plusDmd` lookupDmdEnv env id')) div'
 
 plusDmdEnv :: DmdEnv -> DmdEnv -> DmdEnv
 plusDmdEnv (DE fv1 d1) (DE fv2 d2)
@@ -1883,17 +1883,17 @@ plusDmdEnvs = foldl1WithDefault' nopDmdEnv plusDmdEnv
 multDmdEnv :: Card -> DmdEnv -> DmdEnv
 multDmdEnv C_11 env          = env
 multDmdEnv C_00 _            = nopDmdEnv
-multDmdEnv n    (DE fvs div) = DE (mapVarEnv (multDmd n) fvs) (multDivergence n div)
+multDmdEnv n    (DE fvs div') = DE (mapVarEnv (multDmd n) fvs) (multDivergence n div')
 
 reuseEnv :: DmdEnv -> DmdEnv
 reuseEnv = multDmdEnv C_1N
 
 lookupDmdEnv :: DmdEnv -> Id -> Demand
 -- See Note [Default demand on free variables and arguments]
-lookupDmdEnv (DE fv div) id = lookupVarEnv fv id `orElse` defaultFvDmd div
+lookupDmdEnv (DE fv div') id' = lookupVarEnv fv id' `orElse` defaultFvDmd div'
 
 delDmdEnv :: DmdEnv -> Id -> DmdEnv
-delDmdEnv (DE fv div) id = DE (fv `delVarEnv` id) div
+delDmdEnv (DE fv div') id' = DE (fv `delVarEnv` id') div'
 
 -- | Characterises how an expression
 --
@@ -2003,18 +2003,18 @@ multDmdType n    (DmdType fv args)
             (strictMap (multDmd n) args)
 
 peelFV :: DmdType -> Var -> (DmdType, Demand)
-peelFV (DmdType fv ds) id = -- pprTrace "rfv" (ppr id <+> ppr dmd $$ ppr fv)
+peelFV (DmdType fv ds) id' = -- pprTrace "rfv" (ppr id <+> ppr dmd $$ ppr fv)
                             (DmdType fv' ds, dmd)
   where
   -- Force these arguments so that old `Env` is not retained.
-  !fv' = fv `delDmdEnv` id
-  !dmd = lookupDmdEnv fv id
+  !fv' = fv `delDmdEnv` id'
+  !dmd = lookupDmdEnv fv id'
 
 addDemand :: Demand -> DmdType -> DmdType
 addDemand dmd (DmdType fv ds) = DmdType fv (dmd:ds)
 
 findIdDemand :: DmdType -> Var -> Demand
-findIdDemand (DmdType fv _) id = lookupDmdEnv fv id
+findIdDemand (DmdType fv _) id' = lookupDmdEnv fv id'
 
 -- | When e is evaluated after executing an IO action that may throw a precise
 -- exception, we act as if there is an additional control flow path that is
@@ -2329,10 +2329,10 @@ mkDmdSigForArity threshold_arity dmd_ty@(DmdType fvs args)
   = DmdSig (etaExpandDmdType threshold_arity dmd_ty)
 
 mkClosedDmdSig :: [Demand] -> Divergence -> DmdSig
-mkClosedDmdSig ds div = mkDmdSigForArity (length ds) (DmdType (mkEmptyDmdEnv div) ds)
+mkClosedDmdSig ds div' = mkDmdSigForArity (length ds) (DmdType (mkEmptyDmdEnv div') ds)
 
 mkVanillaDmdSig :: Arity -> Divergence -> DmdSig
-mkVanillaDmdSig ar div = mkClosedDmdSig (replicate ar topDmd) div
+mkVanillaDmdSig ar div' = mkClosedDmdSig (replicate ar topDmd) div'
 
 splitDmdSig :: DmdSig -> ([Demand], Divergence)
 splitDmdSig (DmdSig (DmdType env dmds)) = (dmds, de_div env)
@@ -2390,7 +2390,7 @@ isDeadEndAppSig (DmdSig (DmdType env ds)) n
   = isDeadEndDiv (de_div env) && not (lengthExceeds ds n)
 
 trimBoxityDmdEnv :: DmdEnv -> DmdEnv
-trimBoxityDmdEnv (DE fvs div) = DE (mapVarEnv trimBoxity fvs) div
+trimBoxityDmdEnv (DE fvs div') = DE (mapVarEnv trimBoxity fvs) div'
 
 trimBoxityDmdType :: DmdType -> DmdType
 trimBoxityDmdType (DmdType env ds) =
@@ -2494,9 +2494,9 @@ dmdTransformDataConSig str_marks sd = case viewProd arity body_sd of
   where
     arity = length str_marks
     (n, body_sd) = peelManyCalls arity sd
-    mk_body_ty n dmds = DmdType nopDmdEnv (zipWith (bump n) str_marks dmds)
-    bump n str dmd | isMarkedStrict str = multDmd n (plusDmd str_field_dmd dmd)
-                   | otherwise          = multDmd n dmd
+    mk_body_ty n' dmds = DmdType nopDmdEnv (zipWith (bump n') str_marks dmds)
+    bump n'' str dmd | isMarkedStrict str = multDmd n'' (plusDmd str_field_dmd dmd)
+                   | otherwise          = multDmd n'' dmd
     str_field_dmd = seqDmd -- See the bit about strict fields
                            -- in Note [Demand transformer for data constructors]
 
@@ -2568,7 +2568,7 @@ not need special handling here. See Note [Unary class magic] in GHC.Core.TyCon.
 -}
 
 zapDmdEnv :: DmdEnv -> DmdEnv
-zapDmdEnv (DE _ div) = mkEmptyDmdEnv div
+zapDmdEnv (DE _ div') = mkEmptyDmdEnv div'
 
 -- | Remove the demand environment from the signature.
 zapDmdEnvSig :: DmdSig -> DmdSig
@@ -2643,8 +2643,8 @@ trimToType (n :* sd) ts
   where
     go (Prod b ds) (TsProd tss)
       | equalLength ds tss    = mkProd b (zipWith trimToType ds tss)
-    go (Call n sd) (TsFun ts) = mkCall n (go sd ts)
-    go sd@Poly{}   _          = sd
+    go (Call n' sd') (TsFun ts') = mkCall n' (go sd' ts')
+    go sd''@Poly{}   _          = sd''
     go _           _          = topSubDmd
 
 -- | Drop all boxity
@@ -2653,9 +2653,9 @@ trimBoxity AbsDmd    = AbsDmd
 trimBoxity BotDmd    = BotDmd
 trimBoxity (n :* sd) = n :* go sd
   where
-    go (Poly _ n)  = Poly Boxed n
+    go (Poly _ n')  = Poly Boxed n'
     go (Prod _ ds) = mkProd Boxed (map trimBoxity ds)
-    go (Call n sd) = mkCall n $ go sd
+    go (Call n'' sd') = mkCall n'' $ go sd'
 
 {-
 ************************************************************************
@@ -2826,8 +2826,8 @@ instance Outputable Divergence where
   ppr Dunno    = empty
 
 instance Outputable DmdEnv where
-  ppr (DE fvs div)
-    = ppr div <> if null fv_elts then empty
+  ppr (DE fvs div')
+    = ppr div' <> if null fv_elts then empty
                  else braces (fsep (map pp_elt fv_elts))
     where
       pp_elt (uniq, dmd) =

@@ -24,9 +24,9 @@ main = do
          putStrLn $ "   -> g = " ++ show g
          putStrLn $ "   -> x = " ++ show x
          putStrLn $ "   -> y = " ++ show y
-         let sign a | a >= 0    = 1
+         let sign a' | a' >= 0    = 1
                     | otherwise = -1
-         let assert text cond term
+         let assert' text cond term
                | not cond  = return ()
                | term      = return ()
                | otherwise = do
@@ -41,45 +41,45 @@ main = do
                   exitFailure
 
          -- check properties
-         assert "g >= 0"            True (g >= 0)
-         assert "a*x + b*y = g"     True (a*x + b*y == g)
-         assert "g = abs (gcd a b)" True (g == abs (integerGcd a b))
+         assert' "g >= 0"            True (g >= 0)
+         assert' "a*x + b*y = g"     True (a*x + b*y == g)
+         assert' "g = abs (gcd a b)" True (g == abs (integerGcd a b))
 
          if -- special cases
             | a == 0 && b == 0 -> do
-               assert "a == 0 && b ==0 ==> g == 0" (a == 0 && b == 0) (g == 0)
+               assert' "a == 0 && b ==0 ==> g == 0" (a == 0 && b == 0) (g == 0)
 
             | abs a == abs b -> do
-               assert "abs a == abs b ==> x == 0 && y == sign b && g == abs a"
+               assert' "abs a == abs b ==> x == 0 && y == sign b && g == abs a"
                   (abs a == abs b) (x == 0 && y == sign b && g == abs a)
 
             -- non special cases
             | otherwise -> do
-               assert "b == 0 ==> x=sign a"
+               assert' "b == 0 ==> x=sign a"
                   (b == 0)
                   (x == sign a)
 
-               assert "abs b == 2g ==> x=sign a"
+               assert' "abs b == 2g ==> x=sign a"
                   (abs b == 2*g)
                   (x == sign a)
 
-               assert "b /= 0 ==> abs x <= abs b / 2*g"
+               assert' "b /= 0 ==> abs x <= abs b / 2*g"
                   (b /= 0)
                   (abs x <= abs b `div` 2 * g)
 
-               assert "a /= 0 ==> abs y <= abs a / 2*g"
+               assert' "a /= 0 ==> abs y <= abs a / 2*g"
                   (a /= 0)
                   (abs y <= abs a `div` 2 * g)
 
-               assert "a == 0 ==> y=sign b"
+               assert' "a == 0 ==> y=sign b"
                   (a == 0)
                   (y == sign b)
 
-               assert "abs a == 2g ==> y==sign b"
+               assert' "abs a == 2g ==> y==sign b"
                   (abs a == 2*g)
                   (y == sign b)
 
-               assert "x == 0 ==> g == abs b"
+               assert' "x == 0 ==> g == abs b"
                   (x == 0)
                   (g == abs b)
 

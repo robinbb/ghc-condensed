@@ -169,7 +169,7 @@ instance Outputable GhcHint where
       -> let header = text "Try adding it to the export list of"
          in case mb_mod of
               Nothing -> header <+> text "the hsig file."
-              Just mod -> header <+> ppr (moduleName mod) <> text "'s hsig file."
+              Just mod' -> header <+> ppr (moduleName mod') <> text "'s hsig file."
     SuggestFixOrphanInst { isFamilyInstance = mbFamFlavor }
       -> vcat [ text "Move the instance declaration to the module of the" <+> what <+> text "or of the type, or"
               , text "wrap the type with a newtype and declare the instance on the new type."
@@ -256,10 +256,10 @@ instance Outputable GhcHint where
     SuggestPatternMatchingSyntax
       -> text "Use pattern-matching syntax instead"
     SuggestSpecialiseVisibilityHints name
-      -> text "Make sure" <+> ppr mod <+> text "is compiled with -O and that"
+      -> text "Make sure" <+> ppr mod'' <+> text "is compiled with -O and that"
            <+> quotes (ppr name) <+> text "has an INLINABLE pragma"
          where
-           mod = nameModule name
+           mod'' = nameModule name
     SuggestRenameTypeVariable
       -> text "Consider renaming the type variable."
     SuggestExplicitBidiPatSyn name pat args
@@ -357,13 +357,13 @@ perhapsAsPat = text "Perhaps you meant an as-pattern, which must not be surround
 -- | Pretty-print an 'ImportSuggestion'.
 pprImportSuggestion :: OccName -> ImportSuggestion -> SDoc
 pprImportSuggestion occ_name (CouldImportFrom mods)
-  | (mod, imv) NE.:| [] <- mods
+  | (mod', imv) NE.:| [] <- mods
   = fsep
       [ text "Add"
       , quotes (ppr occ_name)
       , text "to the import list"
       , text "in the import of"
-      , quotes (ppr mod)
+      , quotes (ppr mod')
       , parens (text "at" <+> ppr (imv_span imv)) <> dot
       ]
   | otherwise
@@ -374,17 +374,17 @@ pprImportSuggestion occ_name (CouldImportFrom mods)
       ]
     $$
     nest 2 (vcat
-        [ quotes (ppr mod) <+> parens (text "at" <+> ppr (imv_span imv))
-        | (mod,imv) <- NE.toList mods
+        [ quotes (ppr mod'') <+> parens (text "at" <+> ppr (imv_span imv))
+        | (mod'',imv) <- NE.toList mods
         ])
 pprImportSuggestion occ_name (CouldUnhideFrom mods)
-  | (mod, imv) NE.:| [] <- mods
+  | (mod', imv) NE.:| [] <- mods
   = fsep
       [ text "Remove"
       , quotes (ppr occ_name)
       , text "from the explicit hiding list"
       , text "in the import of"
-      , quotes (ppr mod)
+      , quotes (ppr mod')
       , parens (text "at" <+> ppr (imv_span imv)) <> dot
       ]
   | otherwise
@@ -396,10 +396,10 @@ pprImportSuggestion occ_name (CouldUnhideFrom mods)
       ]
     $$
     nest 2 (vcat
-        [ quotes (ppr mod) <+> parens (text "at" <+> ppr (imv_span imv))
-        | (mod,imv) <- NE.toList mods
+        [ quotes (ppr mod'') <+> parens (text "at" <+> ppr (imv_span imv))
+        | (mod'',imv) <- NE.toList mods
         ])
-pprImportSuggestion occ_name (CouldChangeImportItem mod kw)
+pprImportSuggestion occ_name (CouldChangeImportItem mod' kw)
   = case kw of
       ImportItemRemoveType    -> remove "type"
       ImportItemRemoveData    -> remove "data"
@@ -408,23 +408,23 @@ pprImportSuggestion occ_name (CouldChangeImportItem mod kw)
       ImportItemAddType       -> add "type"
   where
     parens_sp d = parens (space <> d <> space)
-    remove kw =
-      vcat [ text "Remove the" <+> quotes (text kw)
+    remove kw' =
+      vcat [ text "Remove the" <+> quotes (text kw')
               <+> text "keyword from the import statement:"
-          , nest 2 $ text "import" <+> ppr mod <+> import_list ]
+          , nest 2 $ text "import" <+> ppr mod' <+> import_list ]
       where
         import_list = parens_sp (pprPrefixOcc occ_name)
-    add kw =
-      vcat [ text "Add the" <+> quotes (text kw)
+    add kw'' =
+      vcat [ text "Add the" <+> quotes (text kw'')
               <+> text "keyword to the import statement:"
-          , nest 2 $ text "import" <+> ppr mod <+> import_list ]
+          , nest 2 $ text "import" <+> ppr mod' <+> import_list ]
       where
-        import_list = parens_sp (text kw <+> pprPrefixOcc occ_name)
-    remove_subordinate kw sub_occs =
-      vcat [ text "Remove the" <+> quotes (text kw)
+        import_list = parens_sp (text kw'' <+> pprPrefixOcc occ_name)
+    remove_subordinate kw1 sub_occs =
+      vcat [ text "Remove the" <+> quotes (text kw1)
               <+> text "keyword" <> plural sub_occs
               <+> text "from the subordinate import item" <> plural sub_occs <> colon
-          , nest 2 $ text "import" <+> ppr mod <+> import_list ]
+          , nest 2 $ text "import" <+> ppr mod' <+> import_list ]
       where
         parent_item
           | isSymOcc occ_name = text "type" <+> pprPrefixOcc occ_name
@@ -435,7 +435,7 @@ pprImportSuggestion dc_occ (ImportDataCon { ies_suggest_import_from = Nothing
                                           , ies_parent = parent_occ} )
   = text "Import the data constructor" <+> quotes (ppr dc_occ) <+>
     text "of" <+> quotes (ppr parent_occ)
-pprImportSuggestion dc_occ (ImportDataCon { ies_suggest_import_from = Just mod
+pprImportSuggestion dc_occ (ImportDataCon { ies_suggest_import_from = Just mod'
                                           , ies_parent = parent_occ })
   = vcat
       [ text "Use"
@@ -446,7 +446,7 @@ pprImportSuggestion dc_occ (ImportDataCon { ies_suggest_import_from = Just mod
       , nest 2 $ import_stmt (text "data" <+> pprPrefixOcc dc_occ)
       ]
   where
-    import_stmt sub = text "import" <+> ppr mod <+> parens_sp sub
+    import_stmt sub = text "import" <+> ppr mod' <+> parens_sp sub
     parens_sp d = parens (space <> d <> space)
 
 -- | Pretty-print a 'SimilarName'.
@@ -459,8 +459,8 @@ pprSimilarName mb_tried_ns (SimilarRdrName rdr_name _gre_info how_in_scope)
     loc = case how_in_scope of
       Nothing -> empty
       Just scope -> case scope of
-        LocallyBoundAt loc ->
-          case loc of
+        LocallyBoundAt loc' ->
+          case loc' of
             UnhelpfulSpan l -> parens (ppr l)
             GeneratedSrcSpan{} -> parens (pprGeneratedSrcSpanDetails)
             RealSrcSpan l _ -> parens (text "line" <+> int (srcSpanStartLine l))

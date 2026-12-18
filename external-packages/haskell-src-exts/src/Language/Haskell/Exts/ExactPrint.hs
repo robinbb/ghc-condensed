@@ -378,7 +378,7 @@ instance ExactP ImportSpecList where
   exactP (ImportSpecList l hid ispecs) = do
     let pts = srcInfoPoints l
     pts1 <- if hid then do
-             let (x, pts') = case pts of { (x:pts') -> (x, pts'); _ -> error "exactP: unexpected value" }
+             let (x, pts') = case pts of { (x':pts'') -> (x', pts''); _ -> error "exactP: unexpected value" }
              printStringAt (pos x) "hiding"
              return pts'
             else return pts
@@ -728,7 +728,7 @@ instance ExactP Decl where
             maybeEP exactPC movlp
             exactPC ih
             maybeEP (\ids -> do
-                let (p, pts') = case pts of { (p:pts') -> (p, pts'); _ -> error "exactP: unexpected value" }
+                let (p, pts') = case pts of { (p'':pts'') -> (p'', pts''); _ -> error "exactP: unexpected value" }
                 printStringAt (pos p) "where"
                 layoutList pts' $ sepInstFunBinds ids
                 ) mids
@@ -768,7 +768,7 @@ instance ExactP Decl where
         printInterleaved' (zip pts (replicate (length pts - 1) "," ++ ["::"])) ns
         exactPC t
     PatSynSig l ns dh c1 _ c2 t -> do
-        let (pat, pts) = case srcInfoPoints l of { (pat:pts) -> (pat, pts); _ -> error "exactP: unexpected value" }
+        let (pat, pts) = case srcInfoPoints l of { (pat':pts3) -> (pat', pts3); _ -> error "exactP: unexpected value" }
         printStringAt (pos pat) "pattern"
         printInterleaved' (zip pts (replicate (length ns - 1) "," ++ ["::"])) ns
         case dh of
@@ -1774,7 +1774,7 @@ instance ExactP Exp where
 
 unboxedSumEP :: ExactP e => SrcSpanInfo -> Int -> Int -> e SrcSpanInfo -> EP ()
 unboxedSumEP l b _a es = do
-        let (opt, pts) = case srcInfoPoints l of { (opt:pts) -> (opt, pts); _ -> error "unboxedSumEP: unexpected value" }
+        let (opt, pts) = case srcInfoPoints l of { (opt':pts') -> (opt', pts'); _ -> error "unboxedSumEP: unexpected value" }
             (o, e) = ("(#", "#)")
             bars = zip (map pos (maybe (error "init: empty list") NE.init (NE.nonEmpty pts))) (map printString (repeat "|"))
             open = (pos opt, printString o)

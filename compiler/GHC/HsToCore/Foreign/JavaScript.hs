@@ -100,7 +100,7 @@ dsJsFExport fn_id co ext_name cconv isDyn = do
        -- If it's plain t, return      (t, False)
        (res_ty, is_IO_res_ty) = case tcSplitIOType_maybe orig_res_ty of
                                 -- The function already returns IO t
-                                Just (_ioTyCon, res_ty) -> (res_ty, True)
+                                Just (_ioTyCon, res_ty') -> (res_ty', True)
                                 -- The function returns t
                                 Nothing                 -> (orig_res_ty, False)
     platform <- targetPlatform <$> getDynFlags
@@ -193,9 +193,9 @@ mkFExportJSBits platform c_nm maybe_target arg_htys res_hty is_IO_res_ty _cconv
   expr_to_run
      = foldl appArg the_cfun arg_info
        where
-          appArg acc (arg_cname, _, arg_hty, _)
+          appArg acc (arg_cname', _, arg_hty, _)
              = text "h$rts_apply"
-               <> parens (acc <> comma <> mkHObj arg_hty <> parens arg_cname)
+               <> parens (acc <> comma <> mkHObj arg_hty <> parens arg_cname')
 
   -- finally, the whole darn thing
   js_bits = CStub { getCStub        = js_sdoc
@@ -236,7 +236,7 @@ dsJsImport
   -> Safety
   -> Maybe (Header GhcTc)
   -> DsM ([Binding], CHeader, CStub)
-dsJsImport id co (CLabel cid) _ _ _ = do
+dsJsImport id' co (CLabel cid) _ _ _ = do
    let ty = coercionLKind co
        fod = case tyConAppTyCon_maybe (dropForAlls ty) of
              Just tycon
@@ -248,14 +248,14 @@ dsJsImport id co (CLabel cid) _ _ _ = do
    let rhs = foRhs (Lit (LitLabel (mkFastStringShortText cid) fod))
        rhs' = Cast rhs co
 
-   return ([(id, rhs')], mempty, mempty)
+   return ([(id', rhs')], mempty, mempty)
 
-dsJsImport id co (CFunction target) cconv@PrimCallConv safety _
-  = dsPrimCall id co (CCall (CCallSpec target cconv safety))
-dsJsImport id co (CFunction target) cconv safety mHeader
-  = dsJsCall id co (CCall (CCallSpec target cconv safety)) mHeader
-dsJsImport id co CWrapper cconv _ _
-  = dsJsFExportDynamic id co cconv
+dsJsImport id' co (CFunction target) cconv@PrimCallConv safety _
+  = dsPrimCall id' co (CCall (CCallSpec target cconv safety))
+dsJsImport id' co (CFunction target) cconv safety mHeader
+  = dsJsCall id' co (CCall (CCallSpec target cconv safety)) mHeader
+dsJsImport id' co CWrapper cconv _ _
+  = dsJsFExportDynamic id' co cconv
 
 -- fixme work in progress
 -- FIXME (Sylvain 2022-03): possibility of code sharing with dsFExportDynamic?
@@ -264,18 +264,18 @@ dsJsFExportDynamic :: Id
                  -> Coercion
                  -> CCallConv
                  -> DsM ([Binding], CHeader, CStub)
-dsJsFExportDynamic id co0 cconv = do
+dsJsFExportDynamic id' co0 cconv = do
     let
       ty                            = coercionLKind co0
       (tvs,sans_foralls)            = tcSplitForAllTyVars ty
-      (scaled_arg_ty, fn_res_ty) = case tcSplitFunTys sans_foralls of { ([scaled_arg_ty], fn_res_ty) -> (scaled_arg_ty, fn_res_ty); _ -> panic "dsJsFExportDynamic: unexpected value" }
+      (scaled_arg_ty, fn_res_ty) = case tcSplitFunTys sans_foralls of { ([scaled_arg_ty'], fn_res_ty') -> (scaled_arg_ty', fn_res_ty'); _ -> panic "dsJsFExportDynamic: unexpected value" }
       arg_ty                        = scaledThing scaled_arg_ty
       (io_tc, res_ty)               = expectJust
                                         -- Must have an IO type; hence Just
                                         $ tcSplitIOType_maybe fn_res_ty
-    mod <- getModule
+    mod' <- getModule
     let fe_nm = packHText $ zEncodeString
-            ("h$" ++ moduleStableString mod ++ "$" ++ toJsName id)
+            ("h$" ++ moduleStableString mod' ++ "$" ++ toJsName id')
         -- Construct the label based on the passed id, don't use names
         -- depending on Unique. See #13807 and Note [Unique Determinism].
     cback <- newSysLocalDs scaled_arg_ty
@@ -286,7 +286,7 @@ dsJsFExportDynamic id co0 cconv = do
         export_ty     = mkVisFunTyMany stable_ptr_ty arg_ty
     bindIOId <- dsLookupKnownOccId bindIOIdOcc
     stbl_value <- newSysLocalMDs stable_ptr_ty
-    (h_code, c_code, typestring) <- dsJsFExport id (mkRepReflCo export_ty) fe_nm cconv ExportIsDynamic
+    (h_code, c_code, typestring) <- dsJsFExport id' (mkRepReflCo export_ty) fe_nm cconv ExportIsDynamic
     let
          {-
           The arguments to the external function which will
@@ -315,7 +315,7 @@ dsJsFExportDynamic id co0 cconv = do
                         , Lam stbl_value ccall_adj
                         ]
 
-        fed = (id `setInlineActivation` NeverActive, Cast io_app co0)
+        fed = (id' `setInlineActivation` NeverActive, Cast io_app co0)
                -- Never inline the f.e.d. function, because the litlit
                -- might not be in scope in other modules.
 
@@ -448,11 +448,11 @@ unboxJsArg arg
     arg_ty                                      = exprType arg
     maybe_product_type                          = splitDataProductType_maybe arg_ty
     is_product_type                             = isJust maybe_product_type
-    (data_con, data_con_arg_tys) = case maybe_product_type of { Just (_, _, data_con, data_con_arg_tys) -> (data_con, data_con_arg_tys); _ -> panic "unboxJsArg: unexpected value" }
+    (data_con, data_con_arg_tys) = case maybe_product_type of { Just (_, _, data_con', data_con_arg_tys') -> (data_con', data_con_arg_tys'); _ -> panic "unboxJsArg: unexpected value" }
     data_con_arity                              = dataConSourceArity data_con
-    data_con_arg_ty1 = case data_con_arg_tys of { data_con_arg_ty1 : _ -> data_con_arg_ty1; _ -> panic "unboxJsArg: unexpected value" }
+    data_con_arg_ty1 = case data_con_arg_tys of { data_con_arg_ty1' : _ -> data_con_arg_ty1'; _ -> panic "unboxJsArg: unexpected value" }
 
-    data_con_arg_ty3 = case data_con_arg_tys of { _ : _ : data_con_arg_ty3 : _ -> data_con_arg_ty3; _ -> panic "unboxJsArg: unexpected value" }
+    data_con_arg_ty3 = case data_con_arg_tys of { _ : _ : data_con_arg_ty3' : _ -> data_con_arg_ty3'; _ -> panic "unboxJsArg: unexpected value" }
     maybe_arg3_tycon               = tyConAppTyCon_maybe (scaledThing data_con_arg_ty3)
 
 
@@ -636,7 +636,7 @@ jsResultWrapper result_ty
   -- This includes types like Ptr and ForeignPtr
   | Just (_tycon, tycon_arg_tys, data_con, data_con_arg_tys) <- splitDataProductType_maybe result_ty,
     dataConSourceArity data_con == 1
-  = do let unwrapped_res_ty = case data_con_arg_tys of { unwrapped_res_ty : _ -> unwrapped_res_ty; _ -> panic "resWrap: unexpected value" }
+  = do let unwrapped_res_ty = case data_con_arg_tys of { unwrapped_res_ty' : _ -> unwrapped_res_ty'; _ -> panic "resWrap: unexpected value" }
        (maybe_ty, wrapper) <- jsResultWrapper (scaledThing unwrapped_res_ty)
        return
          (maybe_ty, \e -> mkApps (Var (dataConWrapId data_con))

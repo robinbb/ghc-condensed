@@ -62,11 +62,11 @@ instance Storable NetworkInterface where
     alignment _ = #const offsetof(struct {char x__; struct network_interface (y__); }, y__)
     sizeOf _    = #size struct network_interface
     peek ptr    = do
-        name <- peekCWString $ (#ptr struct network_interface, name) ptr
-        ipv4 <- (#peek struct network_interface, ip_address) ptr
-        ipv6 <- (#peek struct network_interface, ip6_address) ptr
-        mac  <- (#peek struct network_interface, mac_address) ptr
-        return $ NetworkInterface name ipv4 ipv6 mac
+        name' <- peekCWString $ (#ptr struct network_interface, name) ptr
+        ipv4' <- (#peek struct network_interface, ip_address) ptr
+        ipv6' <- (#peek struct network_interface, ip6_address) ptr
+        mac'  <- (#peek struct network_interface, mac_address) ptr
+        return $ NetworkInterface name' ipv4' ipv6' mac'
     poke = error "poke: not implemented"
 
 

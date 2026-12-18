@@ -8,7 +8,6 @@
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
     -- Defines lots of functions that have BuiltinRules
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- | Multi-precision natural
 module GHC.Internal.Bignum.BigNat where
@@ -1271,7 +1270,7 @@ bigNatToAddrLE# a addr s0
       , off <- i `uncheckedIShiftL#` WORD_SIZE_BYTES_SHIFT#
       , w <- indexWordArray# a i
       = case wordWriteAddrLE# w (addr `plusAddr#` off) s of
-         s -> go (i +# 1#) s
+         s' -> go (i +# 1#) s'
 
       | True
       = s
@@ -1350,28 +1349,28 @@ bigNatFromAddrLE# sz  addr s =
       !nw = sz `uncheckedShiftRL#` WORD_SIZE_BYTES_SHIFT#
       !nb = sz `and#` WORD_SIZE_BYTES_MASK##
 
-      readMSB mwa s
+      readMSB mwa s'
          | 0## <- nb
-         = s
+         = s'
 
          | off <- word2Int# (nw `uncheckedShiftL#` WORD_SIZE_BYTES_SHIFT#)
-         = case wordFromAddrLE# nb (addr `plusAddr#` off) s of
-            (# s, w #) -> mwaWrite# mwa (word2Int# nw) w s
+         = case wordFromAddrLE# nb (addr `plusAddr#` off) s' of
+            (# s'', w #) -> mwaWrite# mwa (word2Int# nw) w s''
 
-      go mwa i s
+      go mwa i s0
          | isTrue# (i ==# word2Int# nw)
-         = s
+         = s0
 
          | off <- i `uncheckedIShiftL#` WORD_SIZE_BYTES_SHIFT#
-         = case wordFromAddrLE# WORD_SIZE_IN_BYTES## (addr `plusAddr#` off) s of
-            (# s, w #) -> case mwaWrite# mwa i w s of
-               s -> go mwa (i +# 1#) s
+         = case wordFromAddrLE# WORD_SIZE_IN_BYTES## (addr `plusAddr#` off) s0 of
+            (# s1, w #) -> case mwaWrite# mwa i w s1 of
+               s2 -> go mwa (i +# 1#) s2
 
    in case newWordArray# (word2Int# nw +# (word2Int# nb /=# 0#)) s of
-         (# s, mwa #) -> case readMSB mwa s of
-            s -> case go mwa 0# s of
-               s -> case mwaTrimZeroes# mwa s of
-                  s -> unsafeFreezeByteArray# mwa s
+         (# s3, mwa #) -> case readMSB mwa s3 of
+            s4 -> case go mwa 0# s4 of
+               s5 -> case mwaTrimZeroes# mwa s5 of
+                  s6 -> unsafeFreezeByteArray# mwa s6
 
 -- | Read a BigNat in base-256 big-endian representation from an Addr#.
 --
@@ -1386,29 +1385,29 @@ bigNatFromAddrBE# sz  addr s =
       !nw = word2Int# (sz `uncheckedShiftRL#` WORD_SIZE_BYTES_SHIFT#)
       !nb = sz `and#` WORD_SIZE_BYTES_MASK##
 
-      goMSB mwa s
+      goMSB mwa s'
          | 0## <- nb
-         = s
+         = s'
 
          | True
-         = case wordFromAddrBE# nb addr s of
-            (# s, w #) -> mwaWrite# mwa nw w s
+         = case wordFromAddrBE# nb addr s' of
+            (# s'', w #) -> mwaWrite# mwa nw w s''
 
-      go mwa i s
+      go mwa i s0
          | isTrue# (i ==# nw)
-         = s
+         = s0
 
          | k <- nw -# 1# -# i
          , off <- (k `uncheckedIShiftL#` WORD_SIZE_BYTES_SHIFT#) +# word2Int# nb
-         = case wordFromAddrBE# WORD_SIZE_IN_BYTES## (addr `plusAddr#` off) s of
-            (# s, w #) -> case mwaWrite# mwa i w s of
-               s -> go mwa (i +# 1#) s
+         = case wordFromAddrBE# WORD_SIZE_IN_BYTES## (addr `plusAddr#` off) s0 of
+            (# s1, w #) -> case mwaWrite# mwa i w s1 of
+               s2 -> go mwa (i +# 1#) s2
 
    in case newWordArray# (nw +# (word2Int# nb /=# 0#)) s of
-         (# s, mwa #) -> case goMSB mwa s of
-            s -> case go mwa 0# s of
-               s -> case mwaTrimZeroes# mwa s of
-                  s -> unsafeFreezeByteArray# mwa s
+         (# s3, mwa #) -> case goMSB mwa s3 of
+            s4 -> case go mwa 0# s4 of
+               s5 -> case mwaTrimZeroes# mwa s5 of
+                  s6 -> unsafeFreezeByteArray# mwa s6
 
 -- | Read a BigNat in base-256 representation from an Addr#.
 --
@@ -1452,7 +1451,7 @@ bigNatToMutableByteArrayLE# a mba moff s0
       , off <- int2Word# i `uncheckedShiftL#` WORD_SIZE_BYTES_SHIFT#
       , w <- indexWordArray# a i
       = case wordWriteMutableByteArrayLE# w mba (moff `plusWord#` off) s of
-         s -> go (i +# 1#) s
+         s' -> go (i +# 1#) s'
 
       | True
       = s
@@ -1515,28 +1514,28 @@ bigNatFromByteArrayLE# sz  ba moff s =
       !nw = sz `uncheckedShiftRL#` WORD_SIZE_BYTES_SHIFT#
       !nb = sz `and#` WORD_SIZE_BYTES_MASK##
 
-      readMSB mwa s
+      readMSB mwa s'
          | 0## <- nb
-         = s
+         = s'
 
          | off <- nw `uncheckedShiftL#` WORD_SIZE_BYTES_SHIFT#
          = case wordFromByteArrayLE# nb ba (moff `plusWord#` off) of
-               w -> mwaWrite# mwa (word2Int# nw) w s
+               w -> mwaWrite# mwa (word2Int# nw) w s'
 
-      go mwa i s
+      go mwa i s''
          | isTrue# (i `eqWord#` nw)
-         = s
+         = s''
 
          | off <- i `uncheckedShiftL#` WORD_SIZE_BYTES_SHIFT#
          = case wordFromByteArrayLE# WORD_SIZE_IN_BYTES## ba (moff `plusWord#` off) of
-               w -> case mwaWrite# mwa (word2Int# i) w s of
-                  s -> go mwa (i `plusWord#` 1##) s
+               w -> case mwaWrite# mwa (word2Int# i) w s'' of
+                  s1 -> go mwa (i `plusWord#` 1##) s1
 
    in case newWordArray# (word2Int# nw +# (word2Int# nb /=# 0#)) s of
-         (# s, mwa #) -> case readMSB mwa s of
-            s -> case go mwa 0## s of
-               s -> case mwaTrimZeroes# mwa s of
-                  s -> unsafeFreezeByteArray# mwa s
+         (# s2, mwa #) -> case readMSB mwa s2 of
+            s3 -> case go mwa 0## s3 of
+               s4 -> case mwaTrimZeroes# mwa s4 of
+                  s5 -> unsafeFreezeByteArray# mwa s5
 
 -- | Read a BigNat in base-256 big-endian representation from a ByteArray#.
 --
@@ -1551,29 +1550,29 @@ bigNatFromByteArrayBE# sz  ba moff s =
       !nw = sz `uncheckedShiftRL#` WORD_SIZE_BYTES_SHIFT#
       !nb = sz `and#` WORD_SIZE_BYTES_MASK##
 
-      goMSB mwa s
+      goMSB mwa s'
          | 0## <- nb
-         = s
+         = s'
 
          | True
          = case wordFromByteArrayBE# nb ba moff of
-            w -> mwaWrite# mwa (word2Int# nw) w s
+            w -> mwaWrite# mwa (word2Int# nw) w s'
 
-      go mwa i s
+      go mwa i s''
          | isTrue# (i `eqWord#` nw)
-         = s
+         = s''
 
          | k <- nw `minusWord#` 1## `minusWord#` i
          , off <- (k `uncheckedShiftL#` WORD_SIZE_BYTES_SHIFT#) `plusWord#` nb
          = case wordFromByteArrayBE# WORD_SIZE_IN_BYTES## ba (moff `plusWord#` off) of
-            w -> case mwaWrite# mwa (word2Int# i) w s of
-               s -> go mwa (i `plusWord#` 1##) s
+            w -> case mwaWrite# mwa (word2Int# i) w s'' of
+               s1 -> go mwa (i `plusWord#` 1##) s1
 
    in case newWordArray# (word2Int# nw +# (word2Int# nb /=# 0#)) s of
-         (# s, mwa #) -> case goMSB mwa s of
-            s -> case go mwa 0## s of
-               s -> case mwaTrimZeroes# mwa s of
-                  s -> unsafeFreezeByteArray# mwa s
+         (# s2, mwa #) -> case goMSB mwa s2 of
+            s3 -> case go mwa 0## s3 of
+               s4 -> case mwaTrimZeroes# mwa s4 of
+                  s5 -> unsafeFreezeByteArray# mwa s5
 
 -- | Read a BigNat in base-256 representation from a ByteArray#.
 --

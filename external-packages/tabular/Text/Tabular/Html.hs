@@ -13,15 +13,15 @@ render :: (rh -> Html)
        -> (ch -> Html)
        -> (a -> Html) -> Table rh ch a -> Html
 render fr fc f (Table rh ch cells) =
- table $ header +++ body
+ table $ header' +++ body'
  where
-  header = tr (myTh noHtml +++ headerCore)
+  header' = tr (myTh noHtml +++ headerCore)
   headerCore = concatHtml $ squish applyVAttr myTh (fmap fc ch)
   --
-  body = concatHtml $ squish applyHAttr tr
+  body' = concatHtml $ squish applyHAttr tr
        $ fmap fst
-       $ zipHeader noHtml rows rh
-  rows = zipWith (\h cs -> myTh h +++ doRow cs)
+       $ zipHeader noHtml rows' rh
+  rows' = zipWith (\h cs -> myTh h +++ doRow cs)
            rhStrings cells
   doRow cs = concatHtml $ squish applyVAttr myTd $
                fmap fst $ zipHeader noHtml (map f cs) (fmap fc ch)
@@ -29,8 +29,8 @@ render fr fc f (Table rh ch cells) =
   myTh  = th
   myTd  = td
   rhStrings = map fr $ headerContents rh
-  applyVAttr p x = x ! vAttr p
-  applyHAttr p x = x ! hAttr p
+  applyVAttr p' x = x ! vAttr p'
+  applyHAttr p'' x = x ! hAttr p''
 
 vAttr :: Properties -> [HtmlAttr]
 vAttr DoubleLine = [theclass "thickright"]

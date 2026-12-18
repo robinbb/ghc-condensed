@@ -261,8 +261,8 @@ get_tree dset thy styp spec errmesg
 --                                   "Dec" -> mkspec DecSpec parse_dec sp
 --                                   "Sgn" -> mkspec SgnSpec parse_sgn sp
 --                                   _     -> return_err "Bad Type"
-                  mkspec ctr p_fn sp
-                        = case p_fn sg ps sp of
+                  mkspec ctr p_fn sp'
+                        = case p_fn sg ps sp' of
                                 Ok res   -> reTurn ( ctr res )
                                 Bad mesg -> return_err mesg
                           where

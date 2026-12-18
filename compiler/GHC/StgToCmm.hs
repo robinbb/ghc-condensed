@@ -214,8 +214,8 @@ variable. -}
 
 cgTopBinding :: Logger -> TmpFs -> StgToCmmConfig -> CgStgTopBinding -> FCode ()
 cgTopBinding logger tmpfs cfg = \case
-    StgTopLifted (StgNonRec id rhs) -> do
-        let (info, fcode) = cgTopRhs cfg NonRecursive id rhs
+    StgTopLifted (StgNonRec id' rhs) -> do
+        let (info, fcode) = cgTopRhs cfg NonRecursive id' rhs
         fcode
         addBindC info
 
@@ -227,8 +227,8 @@ cgTopBinding logger tmpfs cfg = \case
         addBindsC infos
         sequence_ fcodes
 
-    StgTopStringLit id str -> do
-        let label = mkBytesLabel (idName id)
+    StgTopStringLit id'' str -> do
+        let label = mkBytesLabel (idName id'')
         -- emit either a CmmString literal or dump the string in a file and emit a
         -- CmmFileEmbed literal.  If binary blobs aren't supported,
         -- the threshold in `cfg` will be 0.
@@ -244,7 +244,7 @@ cgTopBinding logger tmpfs cfg = \case
                      BS.writeFile bFile str
                      return $ mkFileEmbedLit label bFile (BS.length str)
         emitDecl decl
-        addBindC (litIdInfo (stgToCmmPlatform cfg) id mkLFStringLit lit)
+        addBindC (litIdInfo (stgToCmmPlatform cfg) id'' mkLFStringLit lit)
 
 
 cgTopRhs :: StgToCmmConfig -> RecFlag -> Id -> CgStgRhs -> (CgIdInfo, FCode ())
@@ -339,10 +339,10 @@ cgDataCon mn data_con
             -- return it.
             -- NB 2: We don't set CC when entering data (WDP 94/06)
             do { tickyEnterDynCon
-               ; let node = CmmReg $ nodeReg platform
-               ; ldvEnter node
+               ; let node' = CmmReg $ nodeReg platform
+               ; ldvEnter node'
                ; tickyReturnOldCon (length arg_reps)
-               ; void $ emitReturn [cmmOffsetB platform node (fromDynTag (tagForCon platform data_con))]
+               ; void $ emitReturn [cmmOffsetB platform node' (fromDynTag (tagForCon platform data_con))]
                }
                     -- The case continuation code expects a tagged pointer
         }

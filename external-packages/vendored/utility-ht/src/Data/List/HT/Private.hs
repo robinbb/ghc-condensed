@@ -858,7 +858,7 @@ unzipConsSkew =
 
 shear' :: [[a]] -> [[a]]
 shear' xs@(_:_) =
-   let (y, ys, zs) = case unzip (map (splitAt 1) xs) of { (y:ys,zs) -> (y, ys, zs); _ -> error "shear': unexpected value" }
+   let (y, ys, zs) = case unzip (map (splitAt 1) xs) of { (y':ys',zs') -> (y', ys', zs'); _ -> error "shear': unexpected value" }
        zipConc (a:as) (b:bs) = (a++b) : zipConc as bs
        zipConc [] bs = bs
        zipConc as [] = as

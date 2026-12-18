@@ -60,11 +60,11 @@ dsWasmJSImport ::
   CImportSpec GhcTc ->
   Safety ->
   DsM ([Binding], CHeader, CStub, [Id])
-dsWasmJSImport id co (CFunction (StaticTarget stExt (unpackHText -> js_src) _)) safety
-  | js_src == "wrapper" = dsWasmJSDynamicExport Async id co unitId
-  | js_src == "wrapper sync" = dsWasmJSDynamicExport Sync id co unitId
+dsWasmJSImport id' co (CFunction (StaticTarget stExt (unpackHText -> js_src) _)) safety
+  | js_src == "wrapper" = dsWasmJSDynamicExport Async id' co unitId
+  | js_src == "wrapper sync" = dsWasmJSDynamicExport Sync id' co unitId
   | otherwise = do
-      (bs, h, c) <- dsWasmJSStaticImport id co js_src unitId sync
+      (bs, h, c) <- dsWasmJSStaticImport id' co js_src unitId sync
       pure (bs, h, c, [])
   where
     unitId = staticTargetUnit stExt
@@ -142,7 +142,7 @@ dsWasmJSDynamicExport sync fn_id co unitId = do
   sp_tycon <- dsLookupKnownKeyTyCon stablePtrTyConKey
   let ty = coercionLKind co
       (tv_bndrs, fun_ty) = tcSplitForAllTyVarBinders ty
-      (arg_ty, io_jsval_ty) = case tcSplitFunTys fun_ty of { ([Scaled ManyTy arg_ty], io_jsval_ty) -> (arg_ty, io_jsval_ty); _ -> panic "dsWasmJSDynamicExport: unexpected value" }
+      (arg_ty, io_jsval_ty) = case tcSplitFunTys fun_ty of { ([Scaled ManyTy arg_ty'], io_jsval_ty') -> (arg_ty', io_jsval_ty'); _ -> panic "dsWasmJSDynamicExport: unexpected value" }
       sp_ty = mkTyConApp sp_tycon [arg_ty]
   sp_id <- newSysLocalMDs sp_ty
   work_export_name <- unpackFS <$> uniqueCFunName
@@ -322,7 +322,7 @@ dsWasmJSStaticImport fn_id co js_src' unitId sync = do
       (tvs, fun_ty) = tcSplitForAllInvisTyVars ty
       (arg_tys, orig_res_ty) = tcSplitFunTys fun_ty
       (res_ty, is_io) = case tcSplitIOType_maybe orig_res_ty of
-        Just (_, res_ty) -> (res_ty, True)
+        Just (_, res_ty') -> (res_ty', True)
         Nothing -> (orig_res_ty, False)
       js_src
         -- Just desugar it to a JSFFI import with source text "$1($2,
@@ -639,8 +639,8 @@ dsWasmJSExport ::
 dsWasmJSExport fn_id co str = dsWasmJSExport' sync (Just fn_id) co ext_name
   where
     (sync, ext_name) = case words $ unpackHText str of
-      [ext_name] -> (Async, ext_name)
-      [ext_name, "sync"] -> (Sync, ext_name)
+      [ext_name'] -> (Async, ext_name')
+      [ext_name'', "sync"] -> (Sync, ext_name'')
       _ -> panic "dsWasmJSExport: unrecognized label string"
 
 dsWasmJSExport' ::
@@ -654,7 +654,7 @@ dsWasmJSExport' sync m_fn_id co ext_name = do
       (_, fun_ty) = tcSplitForAllInvisTyVars ty
       (arg_tys, orig_res_ty) = tcSplitFunTys fun_ty
       (res_ty, is_io) = case tcSplitIOType_maybe orig_res_ty of
-        Just (_, res_ty) -> (res_ty, True)
+        Just (_, res_ty') -> (res_ty', True)
         Nothing -> (orig_res_ty, False)
       res_ty_str = ffiType res_ty
       top_handler_mod = case sync of

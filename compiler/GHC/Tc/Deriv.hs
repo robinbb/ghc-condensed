@@ -301,7 +301,7 @@ renameDeriv inst_infos bagBinds
         -- Importantly, we use rnLocalValBindsLHS, not rnTopBindsLHS, to rename
         -- auxiliary bindings as if they were defined locally.
         -- See Note [Auxiliary binders] in GHC.Tc.Deriv.Generate.
-        ; (bndrs, (binds', sigs')) <- rnLocalValBindsLHS emptyMiniFixityEnv aux_val_binds
+        ; (bndrs, (binds', sigs')) <- rnLocalValBindsLHS True emptyMiniFixityEnv aux_val_binds
         ; bindLocalNames bndrs $
     do  { (rn_aux, dus_aux) <- rnLocalValBindsRHS (mkNameSet bndrs) (makeRnValBinds noExtField binds' sigs')
         ; (rn_inst_infos, fvs_insts) <- mapAndUnzipM rn_inst_info inst_infos
@@ -700,13 +700,13 @@ deriveStandalone (L loc (DerivDecl (warn, _) deriv_ty mb_lderiv_strat overlap_mo
        ; let ctxt = GHC.Tc.Types.ErrCtxt.InstDeclCtxt True
        ; traceTc "Deriving strategy (standalone deriving)" $
            vcat [ppr mb_lderiv_strat, ppr deriv_ty]
-       ; (mb_lderiv_strat, via_tvs) <- tcDerivStrategy mb_lderiv_strat
+       ; (mb_lderiv_strat', via_tvs) <- tcDerivStrategy mb_lderiv_strat
        ; traceTc "Deriving strategy (standalone deriving) 2" $
-           vcat [ppr mb_lderiv_strat, ppr via_tvs]
+           vcat [ppr mb_lderiv_strat', ppr via_tvs]
        ; (cls_tvs, deriv_ctxt, cls, inst_tys)
            <- tcExtendTyVarEnv via_tvs $
               tcStandaloneDerivInstType ctxt deriv_ty
-       ; let mb_deriv_strat = fmap unLoc mb_lderiv_strat
+       ; let mb_deriv_strat = fmap unLoc mb_lderiv_strat'
              tvs            = via_tvs ++ cls_tvs
          -- See Note [Unify kinds in deriving]
        ; (tvs', deriv_ctxt', inst_tys', mb_deriv_strat') <-
@@ -770,7 +770,7 @@ deriveStandalone (L loc (DerivDecl (warn, _) deriv_ty mb_lderiv_strat overlap_mo
                              deriv_ctxt' mb_deriv_strat'
                              (fmap unLoc warn)
                  warnNoStandaloneDerivingStrategy
-                   mb_lderiv_strat
+                   mb_lderiv_strat'
                    deriv_ty
                    early_deriv_spec
                  pure (Just early_deriv_spec) }
@@ -877,15 +877,15 @@ deriveTyData tc tc_args mb_deriv_strat deriv_tvs cls cls_tys cls_arg_kind
               deriv_strat_tys :: Maybe (DerivStrategy GhcTc) -> [Type]
               deriv_strat_tys = foldMap (foldDerivStrategy [] (:[]))
 
-              propagate_subst kind_subst tkvs' cls_tys' tc_args' mb_deriv_strat'
+              propagate_subst kind_subst' tkvs' cls_tys' tc_args' mb_deriv_strat'
                 = (final_tkvs, final_cls_tys, final_tc_args, final_mb_deriv_strat)
                 where
-                  ki_subst_range  = getSubstRangeTyCoFVs kind_subst
+                  ki_subst_range  = getSubstRangeTyCoFVs kind_subst'
                   -- See Note [Unification of two kind variables in deriving]
-                  unmapped_tkvs   = filter (\v -> v `notElemSubst` kind_subst
+                  unmapped_tkvs   = filter (\v -> v `notElemSubst` kind_subst'
                                          && not (v `elemVarSet` ki_subst_range))
                                            tkvs'
-                  (subst, _)           = substTyVarBndrs kind_subst unmapped_tkvs
+                  (subst, _)           = substTyVarBndrs kind_subst' unmapped_tkvs
                   final_tc_args        = substTys subst tc_args'
                   final_cls_tys        = substTys subst cls_tys'
                   final_mb_deriv_strat = fmap (mapDerivStrategy (substTy subst))
@@ -909,13 +909,13 @@ deriveTyData tc tc_args mb_deriv_strat deriv_tvs cls cls_tys cls_arg_kind
               -- type and the result of the previous kind unification.
               Just (ViaStrategy via_ty) -> do
                 let via_kind = typeKind via_ty
-                    inst_ty_kind
+                    inst_ty_kind'
                               = typeKind (mkTyConApp tc tc_args')
-                    via_match = tcUnifyTy inst_ty_kind via_kind
+                    via_match = tcUnifyTy inst_ty_kind' via_kind
 
                 via_subst <- checkJustTc
                   ( TcRnCannotDeriveInstance cls mempty Nothing NoGeneralizedNewtypeDeriving $
-                    DerivErrDerivingViaWrongKind inst_ty_kind via_ty via_kind )
+                    DerivErrDerivingViaWrongKind inst_ty_kind' via_ty via_kind )
                     via_match
 
                 pure $ propagate_subst via_subst tkvs' cls_tys'
@@ -1250,8 +1250,8 @@ mkEqnHelp overlap_mode tvs cls cls_args deriv_ctxt deriv_strat warn = do
   is_boot <- tcIsHsBootOrSig
   when is_boot $ bale_out DerivErrBootFileFound
 
-  let pred = mkClassPred cls cls_args
-  skol_info <- mkSkolemInfo (DerivSkol pred)
+  let pred' = mkClassPred cls cls_args
+  skol_info <- mkSkolemInfo (DerivSkol pred')
   (tvs', cls_args', deriv_strat') <-
     skolemise_when_inferring_context skol_info deriv_ctxt
   let deriv_env = DerivEnv
@@ -1268,8 +1268,8 @@ mkEqnHelp overlap_mode tvs cls cls_args deriv_ctxt deriv_strat warn = do
     skolemise_when_inferring_context ::
          SkolemInfo -> DerivContext
       -> TcM ([TcTyVar], [TcType], Maybe (DerivStrategy GhcTc))
-    skolemise_when_inferring_context skol_info deriv_ctxt =
-      case deriv_ctxt of
+    skolemise_when_inferring_context skol_info deriv_ctxt' =
+      case deriv_ctxt' of
         -- In order to infer an instance context, we must later make use of
         -- the constraint solving machinery, which expects TcTyVars rather
         -- than TyVars. We skolemise the type variables with non-overlappable
@@ -1290,22 +1290,22 @@ mkEqnHelp overlap_mode tvs cls cls_args deriv_ctxt deriv_strat warn = do
 
     mk_eqn :: DerivM EarlyDerivSpec
     mk_eqn = do
-      DerivEnv { denv_inst_tys = cls_args
+      DerivEnv { denv_inst_tys = cls_args''
                , denv_strat    = mb_strat } <- ask
       case mb_strat of
         Just (StockStrategy _) -> do
-          (cls_tys, inst_ty) <- expectNonNullaryClsArgs cls_args
+          (cls_tys, inst_ty) <- expectNonNullaryClsArgs cls_args''
           dit                <- expectAlgTyConApp cls_tys inst_ty
           mk_eqn_stock dit
 
         Just (AnyclassStrategy _) -> mk_eqn_anyclass
 
         Just (ViaStrategy via_ty) -> do
-          (cls_tys, inst_ty) <- expectNonNullaryClsArgs cls_args
+          (cls_tys, inst_ty) <- expectNonNullaryClsArgs cls_args''
           mk_eqn_via cls_tys inst_ty via_ty
 
         Just (NewtypeStrategy _) -> do
-          (cls_tys, inst_ty) <- expectNonNullaryClsArgs cls_args
+          (cls_tys, inst_ty) <- expectNonNullaryClsArgs cls_args''
           dit                <- expectAlgTyConApp cls_tys inst_ty
           unless (isNewTyCon (dit_rep_tc dit)) $
             derivingThingFailWith NoGeneralizedNewtypeDeriving DerivErrGNDUsedOnData
@@ -1358,10 +1358,10 @@ expectNonDataFamTyCon (DerivInstTys { dit_tc      = tc
 mk_deriv_inst_tys_maybe :: FamInstEnvs
                         -> [Type] -> Type -> Maybe DerivInstTys
 mk_deriv_inst_tys_maybe fam_envs cls_tys inst_ty =
-  fmap lookup $ tcSplitTyConApp_maybe inst_ty
+  fmap lookup' $ tcSplitTyConApp_maybe inst_ty
   where
-    lookup :: (TyCon, [Type]) -> DerivInstTys
-    lookup (tc, tc_args) =
+    lookup' :: (TyCon, [Type]) -> DerivInstTys
+    lookup' (tc, tc_args) =
       -- Find the instance of a data family
       -- Note [Looking up family instances for deriving]
       let (rep_tc, rep_tc_args, _co) = tcLookupDataFamInst fam_envs tc tc_args
@@ -2179,7 +2179,7 @@ doDerivInstErrorChecks2 clas clas_inst theta wildcard mechanism
          -- is enabled.
        ; case wildcard of
            Nothing -> pure ()
-           Just span -> setSrcSpan span $ do
+           Just span' -> setSrcSpan span' $ do
              let suggParSigs = suggestPartialTypeSignatures xpartial_sigs
              let dia = TcRnPartialTypeSignatures suggParSigs theta
              checkTc xpartial_sigs dia

@@ -109,6 +109,6 @@
 
 > agLexAttribute :: (AgToken -> Pfunc a) -> (String -> AgToken) -> Pfunc a
 > agLexAttribute cont k ('.':x:xs)
->        | isLower x = let (id,rest) = span (\x -> isAlphaNum x || x == '\'') xs in cont (k (x:id)) rest
+>        | isLower x = let (id,rest) = span (\x' -> isAlphaNum x' || x' == '\'') xs in cont (k (x:id)) rest
 >        | otherwise = \_ -> FailP "bad attribute identifier"
 > agLexAttribute cont k rest = cont (k "") rest

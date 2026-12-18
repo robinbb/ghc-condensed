@@ -52,16 +52,16 @@ import Data.Maybe
 
 -- | Generate a data constructor. Special handling for unboxed tuples
 genCon :: ExprCtx -> DataCon -> [JStgExpr] -> G JStgStat
-genCon ctx con args
+genCon ctx con args'
   | isUnboxedTupleDataCon con
-  = return $ assignToExprCtx ctx args
+  = return $ assignToExprCtx ctx args'
 
   | [Var ctxi] <- concatMap (typex_expr) (ctxTarget ctx)
-  = allocCon ctxi con currentCCS args
+  = allocCon ctxi con currentCCS args'
 
   | xs <- concatMap typex_expr (ctxTarget ctx)
   = pprPanic "genCon: unhandled DataCon" (ppr (con
-                                              , map jStgExprToJS args
+                                              , map jStgExprToJS args'
                                               , map jStgExprToJS xs
                                               ))
 

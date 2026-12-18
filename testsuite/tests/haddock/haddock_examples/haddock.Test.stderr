@@ -181,7 +181,7 @@ data Ex a
   = forall b. C b => Ex1 b |
     forall b. Ex2 b |
     forall b. C a => Ex3 b |
-    Ex4 (forall a. a -> a)
+    Ex4 (forall a'. a' -> a')
 <document comment>
 k ::
   -- | This argument has type 'T'

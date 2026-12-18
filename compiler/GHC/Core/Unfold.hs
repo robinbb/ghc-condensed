@@ -302,8 +302,8 @@ inlineBoringOk e
 
     go :: Int -> CoreExpr -> Bool
     -- credit = #(value lambdas) = #(value args)
-    go credit (Lam x e) | isRuntimeVar x  = go (credit+1) e
-                        | otherwise       = go credit e      -- See (IB3)
+    go credit (Lam x e') | isRuntimeVar x  = go (credit+1) e'
+                        | otherwise       = go credit e'      -- See (IB3)
 
     go credit (App f (Type {}))           = go credit f      -- See (IB3)
     go credit (App f (Coercion {}))
@@ -311,14 +311,14 @@ inlineBoringOk e
       | otherwise                         = go (credit-1) f  -- See (IB4)
     go credit (App f a) | exprIsTrivial a = go (credit-1) f
 
-    go credit (Case e b _ alts)
+    go credit (Case e'' b _ alts)
       | null alts
-      = go credit e   -- EmptyCase is like e
-      | Just rhs <- isUnsafeEqualityCase e b alts
+      = go credit e''   -- EmptyCase is like e
+      | Just rhs <- isUnsafeEqualityCase e'' b alts
       = go credit rhs -- See Note [Inline unsafeCoerce]
 
-    go credit (Tick _ e) = go credit e      -- dubious
-    go credit (Cast e _) = go credit e      -- See (IB3)
+    go credit (Tick _ e1) = go credit e1      -- dubious
+    go credit (Cast e2 _) = go credit e2      -- See (IB3)
 
     -- Lit: we assume credit >= 0; literals aren't functions
     go _      (Lit l)    = litIsTrivial l && boringCxtOk
@@ -602,18 +602,18 @@ sizeExpr opts !bOMB_OUT_SIZE top_args expr
 
     size_up (Case e _ _ alts) = case nonEmpty alts of
       Nothing -> size_up e    -- case e of {} never returns, so take size of scrutinee
-      Just alts
+      Just alts'
         | Just v <- is_top_arg e -> -- We are scrutinising an argument variable
           let
-            alt_sizes = NE.map size_up_alt alts
+            alt_sizes = NE.map size_up_alt alts'
 
                   -- alts_size tries to compute a good discount for
                   -- the case when we are scrutinising an argument variable
             alts_size (SizeIs tot tot_disc tot_scrut)
                           -- Size of all alternatives
-                      (SizeIs max _        _)
+                      (SizeIs max'' _        _)
                           -- Size of biggest alternative
-                  = SizeIs tot (unitBag (v, 20 + tot - max)
+                  = SizeIs tot (unitBag (v, 20 + tot - max'')
                       `unionBags` tot_disc) tot_scrut
                           -- If the variable is known, we produce a
                           -- discount that will take us back to 'max',
@@ -634,12 +634,12 @@ sizeExpr opts !bOMB_OUT_SIZE top_args expr
                 -- And it eliminates the case itself
 
         | otherwise -> size_up e  `addSizeNSD`
-                                foldr (addAltSize . size_up_alt) case_size alts
+                                foldr (addAltSize . size_up_alt) case_size alts'
 
         where
           is_top_arg (Var v) | v `elem` top_args = Just v
-          is_top_arg (Cast e _) = is_top_arg e
-          is_top_arg (Tick _t e) = is_top_arg e
+          is_top_arg (Cast e' _) = is_top_arg e'
+          is_top_arg (Tick _t e'') = is_top_arg e''
           is_top_arg _ = Nothing
 
       where
@@ -694,8 +694,8 @@ sizeExpr opts !bOMB_OUT_SIZE top_args expr
         | otherwise                      = size_up arg  `addSizeNSD`
                                            size_up_app fun (arg:args) voids
     size_up_app (Var fun)     args voids = size_up_call fun args voids
-    size_up_app (Tick _ expr) args voids = size_up_app expr args voids
-    size_up_app (Cast expr _) args voids = size_up_app expr args voids
+    size_up_app (Tick _ expr') args voids = size_up_app expr' args voids
+    size_up_app (Cast expr'' _) args voids = size_up_app expr'' args voids
     size_up_app other         args voids = size_up other `addSizeN`
                                            callSize (length args) voids
        -- if the lhs is not an App or a Var, or an invisible thing like a
@@ -759,9 +759,9 @@ sizeExpr opts !bOMB_OUT_SIZE top_args expr
     -- don't count expressions such as State# RealWorld
     -- exclude join points, because they can be rep-polymorphic
     -- and typePrimRep will crash
-    isZeroBitId id = not (isJoinId id) && isZeroBitTy (idType id)
+    isZeroBitId id' = not (isJoinId id') && isZeroBitTy (idType id')
 
-    isZeroBitExpr (Var id)   = isZeroBitId id
+    isZeroBitExpr (Var id'')   = isZeroBitId id''
     isZeroBitExpr (Tick _ e) = isZeroBitExpr e
     isZeroBitExpr _          = False
 
@@ -1074,7 +1074,7 @@ instance Outputable ExprSize where
 --      x = case tup of ...
 --
 mkSizeIs :: Int -> Int -> Bag (Id, Int) -> Int -> ExprSize
-mkSizeIs max n xs d | (n - d) > max = TooBig
+mkSizeIs max' n xs d | (n - d) > max' = TooBig
                     | otherwise     = SizeIs n xs d
 
 maxSize :: ExprSize -> ExprSize -> ExprSize

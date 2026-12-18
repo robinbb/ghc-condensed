@@ -318,7 +318,7 @@ instance (RegexLike a b) => RegexContext a b (MatchResult b) where
   match r s = maybe (MR {mrBefore = s,mrMatch = empty,mrAfter = empty
                         ,mrSubs = nullArray,mrSubList = []}) id (matchM r s)
   matchM = actOn (\(pre,ma,post) ->
-     let (whole, subs) = case elems ma of { ((whole,_):subs) -> (whole, subs); _ -> error "matchM: unexpected value" }
+     let (whole, subs) = case elems ma of { ((whole',_):subs') -> (whole', subs'); _ -> error "matchM: unexpected value" }
      in MR { mrBefore = pre
            , mrMatch = whole
            , mrAfter = post
@@ -331,12 +331,12 @@ instance (RegexLike a b) => RegexContext a b (b,MatchText b,b) where
 
 instance (RegexLike a b) => RegexContext a b (b,b,b) where
   match r s = maybe (s,empty,empty) id (matchM r s)
-  matchM = actOn (\(pre,ma,post) -> let whole = case elems ma of { ((whole,_):_) -> whole; _ -> error "matchM: unexpected value" }
+  matchM = actOn (\(pre,ma,post) -> let whole = case elems ma of { ((whole',_):_) -> whole'; _ -> error "matchM: unexpected value" }
                                     in (pre,whole,post))
 
 instance (RegexLike a b) => RegexContext a b (b,b,b,[b]) where
   match r s = maybe (s,empty,empty,[]) id (matchM r s)
-  matchM = actOn (\(pre,ma,post) -> let (whole, subs) = case elems ma of { ((whole,_):subs) -> (whole, subs); _ -> error "matchM: unexpected value" }
+  matchM = actOn (\(pre,ma,post) -> let (whole, subs) = case elems ma of { ((whole',_):subs') -> (whole', subs'); _ -> error "matchM: unexpected value" }
                                     in (pre,whole,post,map fst subs))
 
 -- now AllSubmatches wrapper

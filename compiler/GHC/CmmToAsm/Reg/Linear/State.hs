@@ -100,16 +100,16 @@ runR config block_assig freeregs assig stack us thing =
                 , ra_config     = config
                 , ra_fixups     = [] })
    of
-        RA_Result state returned_thing
-         ->  (ra_blockassig state, ra_stack state, makeRAStats state, returned_thing, ra_us state)
+        RA_Result state' returned_thing
+         ->  (ra_blockassig state', ra_stack state', makeRAStats state', returned_thing, ra_us state')
 
 
 -- | Make register allocator stats from its final state.
 makeRAStats :: RA_State freeRegs -> RegAllocStats
-makeRAStats state
+makeRAStats state'
         = RegAllocStats
-        { ra_spillInstrs        = binSpillReasons (ra_spills state)
-        , ra_fixupList          = ra_fixups state }
+        { ra_spillInstrs        = binSpillReasons (ra_spills state')
+        , ra_fixupList          = ra_fixups state' }
 
 
 spillR :: Instruction instr

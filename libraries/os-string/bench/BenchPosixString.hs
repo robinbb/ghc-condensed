@@ -26,8 +26,8 @@ w :: Int -> PosixChar
 w i = PosixChar (fromIntegral i)
 
 hashWord8 :: PosixChar -> PosixChar
-hashWord8 (PosixChar w) = PosixChar . fromIntegral . hashInt . fromIntegral $ w
+hashWord8 (PosixChar c) = PosixChar . fromIntegral . hashInt . fromIntegral $ c
 
 iw :: PosixChar -> Int
-iw (PosixChar w) = fromIntegral w
+iw (PosixChar c) = fromIntegral c
 

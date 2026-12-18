@@ -127,17 +127,17 @@ mapPositions f = adjustFix
 
 -- Rewrite a Ranged from a tabstop of 8 to 1
 removeTabStops :: Ranged a => a -> Array Int String -> a
-removeTabStops range ls =
-    let startColumn = realignColumn lineNo colNo range
-        endColumn = realignColumn endLineNo endColNo range
-        startPosition = (start range) { posColumn = startColumn }
-        endPosition = (end range) { posColumn = endColumn } in
-    setRange (startPosition, endPosition) range
+removeTabStops range' ls =
+    let startColumn = realignColumn lineNo colNo range'
+        endColumn = realignColumn endLineNo endColNo range'
+        startPosition = (start range') { posColumn = startColumn }
+        endPosition = (end range') { posColumn = endColumn } in
+    setRange (startPosition, endPosition) range'
   where
-    realignColumn lineNo colNo c =
-      if lineNo c > 0 && lineNo c <= fromIntegral (length ls)
-      then real (ls ! fromIntegral (lineNo c)) 0 0 (colNo c)
-      else colNo c
+    realignColumn lineNo' colNo' c =
+      if lineNo' c > 0 && lineNo' c <= fromIntegral (length ls)
+      then real (ls ! fromIntegral (lineNo' c)) 0 0 (colNo' c)
+      else colNo' c
     real _ r v target | target <= v = r
     -- hit this case at the end of line, and if we don't hit the target
     -- return real + (target - v)
@@ -170,15 +170,15 @@ removeTabStops range ls =
 -- 2. end column of the replacement
 -- 3. number of '\n' by `unlines`
 multiToSingleLine :: [Fix] -> Array Int String -> ([Fix], String)
-multiToSingleLine fixes lines =
-    (map (mapPositions adjust) fixes, unlines $ elems lines)
+multiToSingleLine fixes lines' =
+    (map (mapPositions adjust) fixes, unlines $ elems lines')
   where
     -- A prefix sum tree from line number to column shift.
     -- FIXME: The tree will be totally unbalanced.
     shiftTree :: PSTree Int
     shiftTree =
         foldl (\t (n,s) -> addPSValue (n+1) (length s + 1) t) newPSTree $
-            assocs lines
+            assocs lines'
     adjust pos =
         pos {
             posLine = 1,
@@ -209,9 +209,9 @@ prop_doReplace3 = doReplace 1 2 "1234" "A" == "A234"
 prop_doReplace4 = doReplace 3 3 "1234" "A" == "12A34"
 prop_doReplace5 = doReplace 4 4 "1234" "A" == "123A4"
 prop_doReplace6 = doReplace 5 5 "1234" "A" == "1234A"
-doReplace start end o r =
-    let si = fromIntegral (start-1)
-        ei = fromIntegral (end-1)
+doReplace start' end' o r =
+    let si = fromIntegral (start'-1)
+        ei = fromIntegral (end'-1)
         (x, xs) = splitAt si o
         z = drop (ei - si) xs
     in
@@ -284,12 +284,12 @@ newPSTree = PSLeaf
 getPrefixSum :: (Ord n, Num n) => n -> PSTree n -> n
 getPrefixSum = f 0
   where
-    f sum _ PSLeaf = sum
-    f sum target (PSBranch pivot left right cumulative) =
+    f sum' _ PSLeaf = sum'
+    f sum'' target (PSBranch pivot left right cumulative) =
         case target `compare` pivot of
-            LT -> f sum target left
-            GT -> f (sum+cumulative) target right
-            EQ -> sum+cumulative
+            LT -> f sum'' target left
+            GT -> f (sum''+cumulative) target right
+            EQ -> sum''+cumulative
 
 -- Add a value to the Prefix Sum tree at the given index.
 -- Values accumulate: addPSValue 42 2 . addPSValue 42 3 == addPSValue 42 5
@@ -297,24 +297,24 @@ addPSValue :: (Ord n, Num n) => n -> n -> PSTree n -> PSTree n
 addPSValue key value tree = if value == 0 then tree else f tree
   where
     f PSLeaf = PSBranch key PSLeaf PSLeaf value
-    f (PSBranch pivot left right sum) =
+    f (PSBranch pivot left right sum') =
         case key `compare` pivot of
-            LT -> PSBranch pivot (f left) right (sum + value)
-            GT -> PSBranch pivot left (f right) sum
-            EQ -> PSBranch pivot left right (sum + value)
+            LT -> PSBranch pivot (f left) right (sum' + value)
+            GT -> PSBranch pivot left (f right) sum'
+            EQ -> PSBranch pivot left right (sum' + value)
 
 prop_pstreeSumsCorrectly kvs targets =
   let
     -- Trivial O(n * m) implementation
     dumbPrefixSums :: [(Int, Int)] -> [Int] -> [Int]
-    dumbPrefixSums kvs targets =
-        let prefixSum target = sum [v | (k,v) <- kvs, k <= target]
-        in map prefixSum targets
+    dumbPrefixSums kvs' targets' =
+        let prefixSum target = sum [v | (k,v) <- kvs', k <= target]
+        in map prefixSum targets'
     -- PSTree O(n * log m) implementation
     smartPrefixSums :: [(Int, Int)] -> [Int] -> [Int]
-    smartPrefixSums kvs targets =
-        let tree = foldl (\tree (pos, shift) -> addPSValue pos shift tree) PSLeaf kvs
-        in map (\x -> getPrefixSum x tree) targets
+    smartPrefixSums kvs'' targets'' =
+        let tree = foldl (\tree' (pos, shift) -> addPSValue pos shift tree') PSLeaf kvs''
+        in map (\x -> getPrefixSum x tree) targets''
   in smartPrefixSums kvs targets == dumbPrefixSums kvs targets
 
 
@@ -325,23 +325,23 @@ testFix list = newFix {
     }
 
 tFromStart :: Int -> Int -> String -> Int -> Replacement
-tFromStart start end repl order =
+tFromStart start' end' repl order =
     newReplacement {
         repStartPos = newPosition {
             posLine = 1,
-            posColumn = fromIntegral start
+            posColumn = fromIntegral start'
         },
         repEndPos = newPosition {
             posLine = 1,
-            posColumn = fromIntegral end
+            posColumn = fromIntegral end'
         },
         repString = repl,
         repPrecedence = order,
         repInsertionPoint = InsertAfter
     }
 
-tFromEnd start end repl order =
-    (tFromStart start end repl order) {
+tFromEnd start' end' repl order =
+    (tFromStart start' end' repl order) {
         repInsertionPoint = InsertBefore
     }
 

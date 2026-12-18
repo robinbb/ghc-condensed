@@ -141,8 +141,8 @@ reportRedundantConstraints NoRRC        = False
 reportRedundantConstraints (WantRRC {}) = True
 
 redundantConstraintsSpan :: UserTypeCtxt -> SrcSpan
-redundantConstraintsSpan (FunSigCtxt _ (WantRRC span)) = span
-redundantConstraintsSpan (ExprSigCtxt (WantRRC span))  = span
+redundantConstraintsSpan (FunSigCtxt _ (WantRRC span')) = span'
+redundantConstraintsSpan (ExprSigCtxt (WantRRC span'))  = span'
 redundantConstraintsSpan _ = noSrcSpan
 
 {-

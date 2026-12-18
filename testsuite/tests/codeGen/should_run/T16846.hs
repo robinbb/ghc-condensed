@@ -37,8 +37,8 @@ go (Pure _)           = pure $ pure ()
 
 runWidget :: Free SuspendF a -> IO a
 runWidget w = case w of
-  Free (StepIO io) -> do
-    _ <- io
+  Free (StepIO io') -> do
+    _ <- io'
     undefined
   _ -> error "runWidget: unexpected value"
 

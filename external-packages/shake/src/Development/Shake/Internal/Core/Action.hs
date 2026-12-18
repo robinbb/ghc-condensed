@@ -92,12 +92,12 @@ actionThenUndoLocal f m = Action $ do
 --   then do nothing with it.
 shakeException :: Global -> Stack -> SomeException -> IO ShakeException
 shakeException Global{globalOptions=ShakeOptions{..},..} stk e = case fromException e of
-    Just (e :: ShakeException) -> pure e
+    Just (e' :: ShakeException) -> pure e'
     Nothing -> do
-        e<- pure $ exceptionStack stk e
+        e''<- pure $ exceptionStack stk e
         when (shakeStaunch && shakeVerbosity >= Error) $
-            globalOutput Error $ show e ++ "Continuing due to staunch mode"
-        pure e
+            globalOutput Error $ show e'' ++ "Continuing due to staunch mode"
+        pure e''
 
 
 actionBracketEx :: Bool -> IO a -> (a -> IO b) -> (a -> Action c) -> Action c
@@ -139,8 +139,8 @@ actionCatch act hdl = Action $ catchRAW (fromAction act) $ \e ->
     case () of
         _ | not $ isAsyncException e
           , Nothing <- fromException e :: Maybe ShakeException
-          , Just e <- fromException e
-          -> fromAction $ hdl e
+          , Just e' <- fromException e
+          -> fromAction $ hdl e'
         _ -> throwRAW e
 
 
@@ -348,18 +348,18 @@ lintTrackFinished = do
                 ""
 
         -- check Read 4b
-        bad <- flip filterM (Set.toList used) $ \k -> not . null <$> lookupDependencies globalDatabase k
-        unless (null bad) $ do
-            let n = length bad
+        bad' <- flip filterM (Set.toList used) $ \k -> not . null <$> lookupDependencies globalDatabase k
+        unless (null bad') $ do
+            let n = length bad'
             throwM $ errorStructured
                 ("Lint checking error - " ++ (if n == 1 then "value was" else show n ++ " values were") ++ " depended upon after being used")
-                [("Used", Just $ show x) | x <- bad]
+                [("Used", Just $ show x) | x <- bad']
                 ""
 
         -- check Write 3
-        bad<- pure $ filter (not . ignore) $ Set.toList $ Set.fromList localTrackWrite
-        unless (null bad) $
-            liftIO $ atomicModifyIORef_ globalTrackAbsent ([(fromMaybe k top, k) | k <- bad] ++)
+        bad''<- pure $ filter (not . ignore) $ Set.toList $ Set.fromList localTrackWrite
+        unless (null bad'') $
+            liftIO $ atomicModifyIORef_ globalTrackAbsent ([(fromMaybe k top, k) | k <- bad''] ++)
 
 
 -- | Allow any matching key recorded with 'lintTrackRead' or 'lintTrackWrite' in this action,
@@ -497,9 +497,9 @@ unsafeExtraThread act = do
     res <- Action $ tryRAW $ fromAction $ blockApply "Within unsafeExtraThread" act
     liftIO stop
     -- we start a new thread, giving up ours, to ensure the thread count goes down
-    (wait, res) <- actionAlwaysRequeue res
+    (wait, res') <- actionAlwaysRequeue res
     Action $ modifyRW $ addDiscount wait
-    pure res
+    pure res'
 
 
 -- | Execute a list of actions in parallel. In most cases 'need' will be more appropriate to benefit from parallelism.
@@ -522,8 +522,8 @@ parallel acts = do
             pure (old, res)
     (wait, res) <- actionFenceSteal =<< liftIO (exceptFence waits)
     liftIO $ atomicWriteIORef done True
-    let (waits, locals, results) = unzip3 $ map (\(a,(b,c)) -> (a,b,c)) res
-    Action $ modifyRW $ \root -> addDiscount (wait - sum waits) $ localMergeMutable root locals
+    let (waits', locals, results) = unzip3 $ map (\(a,(b,c)) -> (a,b,c)) res
+    Action $ modifyRW $ \root -> addDiscount (wait - sum waits') $ localMergeMutable root locals
     pure results
 
 

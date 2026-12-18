@@ -26,9 +26,9 @@ akkumulate f st (a:as) = (b:bs,st'')
         (bs,st'') = akkumulate f st' as
 
 getParameters :: [Line] -> ([PElement],Int,[Line])
-getParameters lines = (pe,ticks,lines')
+getParameters lines = (pe,ticks,lines'')
         where
-        (pe,ticks,lines') = f [] 0 lines
+        (pe,ticks,lines'') = f [] 0 lines
         f l m [] = ([],m,l)
         f l m (l'@(Ln _ (Act _ _ _ _ _ t) _):more) = f (insert l' l) (max m t) more
         f l m (PEs x:more) = (x:xs,t,l')        where (xs,t,l') = f l m more
@@ -80,21 +80,21 @@ data Line =  Ln PElement Activities Sparks | PEs PElement | BucketFull Int | Nul
 
 instance Parse Line where
         parseType ('B':string) =
-                ((Ln pe (Act bucket idle redn gc (flush+read) (idle+redn+gc+flush+read+io))
-                                (Sp bucket sprkd sused resum lost)),more)
+                ((Ln pe (Act bucket idle' redn gc' (flush'+read) (idle'+redn+gc'+flush'+read+io))
+                                (Sp bucket sprkd sused resum lost')),more)
                         where
-                        (pe, p) = case parse string of { (pe,':':p) -> (pe, p); _ -> error "parseType: unexpected value" }
-                        (bucket, a) = case parse p of { (bucket,':':a) -> (bucket, a); _ -> error "parseType: unexpected value" }
-                        (idle,b) = parse a
+                        (pe, p) = case parse string of { (pe',':':p') -> (pe', p'); _ -> error "parseType: unexpected value" }
+                        (bucket, a) = case parse p of { (bucket',':':a') -> (bucket', a'); _ -> error "parseType: unexpected value" }
+                        (idle',b) = parse a
                         (redn,c) = parse b
-                        (gc,d) = parse c
-                        (flush,e) = parse d
+                        (gc',d) = parse c
+                        (flush',e) = parse d
                         (read,k) = parse e
                         (_,f) = span ((/=) ' ') (whiteSpace k)
                         (sprkd,g) = parse f
                         (sused,h) = parse g
                         (resum,i) = parse h
-                        (lost,j) = parse i
+                        (lost',j) = parse i
                         (io,more) = parse j
         parseType ('P':'S':string) = (PEs pe,more)
                 where
@@ -115,6 +115,6 @@ data PElement = PE String Int deriving (Eq,Show{-was:Text-})
 instance Parse PElement where
         parseType string = (PE name no,more)
                 where
-                (name, a) = case span ((/=) '.') string of { (name,'.':a) -> (name, a); _ -> error "parseType: unexpected value" }
+                (name, a) = case span ((/=) '.') string of { (name','.':a') -> (name', a'); _ -> error "parseType: unexpected value" }
                 (no,more) = parse a
 

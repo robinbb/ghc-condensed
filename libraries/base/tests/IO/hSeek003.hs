@@ -40,16 +40,16 @@ testPositioning hdl = do
   putStrLn ls
     -- go to the end
   hSeek hdl SeekFromEnd 0  
-  ls   <- sequence (map (\ p -> hSetPosn p >> hGetChar hdl) ps)
+  ls'   <- sequence (map (\ p -> hSetPosn p >> hGetChar hdl) ps)
   putStr "First ten chars: "
-  putStrLn ls
+  putStrLn ls'
 
     -- position ourselves in the middle.
   sz <- hFileSize hdl
   hSeek hdl AbsoluteSeek (sz `div` 2)
-  ls   <- sequence (map (\ p -> hSetPosn p >> hGetChar hdl) ps)
+  ls''   <- sequence (map (\ p -> hSetPosn p >> hGetChar hdl) ps)
   putStr "First ten chars: "
-  putStrLn ls
+  putStrLn ls''
 
 hGetChars :: Int -> Handle -> IO String
 hGetChars n h = sequence (replicate n (hGetChar h))

@@ -63,7 +63,7 @@ printTour::[[Char]] -> [Char]
 printTour ss
    = pp (take number (depthSearch (root size) grow isFinished))
      where
-        (size, number) = case map (strToInt 0) ss of { [size,number] -> (size, number); _ -> error "printTour: unexpected value" }
+        (size, number) = case map (strToInt 0) ss of { [size',number'] -> (size', number'); _ -> error "printTour: unexpected value" }
         strToInt y []     = y
         strToInt y (x:xs) = strToInt (10*y+(fromEnum x - fromEnum '0')) xs
         pp []             = []

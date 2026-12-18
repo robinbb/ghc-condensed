@@ -22,7 +22,7 @@ runWait (Lift x) = runWait =<< x
 runWait x = pure x
 
 fromLater :: Monad m => Wait m a -> (a -> m ()) -> m ()
-fromLater (Lift x) f = do x <- x; fromLater x f
+fromLater (Lift x) f = do x' <- x; fromLater x' f
 fromLater (Now x) f = f x
 fromLater (Later x) f = x f
 
@@ -38,21 +38,21 @@ instance (Monad m, Applicative m) => Applicative (Wait m) where
     pure = Now
     Now x <*> y = x <$> y
     Lift x <*> y = Lift $ (<*> y) <$> x
-    Later x <*> Now y = Later $ \c -> x $ \x -> c $ x y
+    Later x <*> Now y = Later $ \c -> x $ \x' -> c $ x' y
     -- Note: We pull the Lift from the right BEFORE the Later, to enable parallelism
-    Later x <*> Lift y = Lift $ do y <- y; pure $ Later x <*> y
-    Later x <*> Later y = Later $ \c -> x $ \x -> y $ \y -> c $ x y
+    Later x <*> Lift y = Lift $ do y' <- y; pure $ Later x <*> y'
+    Later x <*> Later y = Later $ \c -> x $ \x'' -> y $ \y'' -> c $ x'' y''
 
 instance (Monad m, Applicative m) => Monad (Wait m) where
     return = pure
     (>>) = (*>)
     Now x >>= f = f x
-    Lift x >>= f = Lift $ do x <- x; pure $ x >>= f
-    Later x >>= f = Later $ \c -> x $ \x -> do
-        x <- runWait $ f x
-        case x of
-            Now x -> c x
-            _ -> fromLater x c
+    Lift x >>= f = Lift $ do x' <- x; pure $ x' >>= f
+    Later x >>= f = Later $ \c -> x $ \x'' -> do
+        x1 <- runWait $ f x''
+        case x1 of
+            Now x2 -> c x2
+            _ -> fromLater x1 c
 
 instance (MonadIO m,  Applicative m) => MonadIO (Wait m) where
     liftIO = Lift . liftIO . fmap Now
@@ -69,9 +69,9 @@ firstJustWaitUnordered f = go 0 [] . map f
             Now (Just a) -> Now $ Just a
             Now Nothing -> go nlater later xs
             Later l -> go (succ nlater) (l:later) xs
-            Lift x -> Lift $ do
-                x <- x
-                pure $ go nlater later (x:xs)
+            Lift x' -> Lift $ do
+                x'' <- x'
+                pure $ go nlater later (x'':xs)
         go _ [] [] = Now Nothing
         go _ [l] [] = Later l
         go nls ls [] = Later $ \callback -> do
@@ -98,15 +98,15 @@ firstLeftWaitUnordered f xs = do
     where
         -- keep a list of those things we might visit later, and ask for each we see in turn
         go :: MonadIO m => MutableArray RealWorld b -> [(Int, (Either e b -> m ()) -> m ())] -> [(Int, Wait m (Either e b))] -> Wait m (Maybe e)
-        go mut later ((i,x):xs) = case x of
+        go mut later ((i,x):xs') = case x of
             Now (Left e) -> Now $ Just e
             Now (Right b) -> do
                 liftIO $ writeArray mut i b
-                go mut later xs
-            Later l -> go mut ((i,l):later) xs
-            Lift x -> Lift $ do
-                x <- x
-                pure $ go mut later ((i,x):xs)
+                go mut later xs'
+            Later l -> go mut ((i,l):later) xs'
+            Lift x' -> Lift $ do
+                x'' <- x'
+                pure $ go mut later ((i,x''):xs')
         go _ [] [] = Now Nothing
         go mut ls [] = Later $ \callback -> do
             ref <- liftIO $ newIORef $ length ls

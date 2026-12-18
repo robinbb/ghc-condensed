@@ -49,10 +49,10 @@ cachedUsingList f = f'
 nubSorted [] = []
 nubSorted (x:xs) = nubSorted' x xs
     where
-        nubSorted' x [] = [x]
-        nubSorted' x (y:ys)
-            | x == y  = nubSorted' x ys
-            | otherwise  = x : nubSorted' y ys
+        nubSorted' x' [] = [x']
+        nubSorted' x'' (y:ys)
+            | x'' == y  = nubSorted' x'' ys
+            | otherwise  = x'' : nubSorted' y ys
 
 ---
 ---

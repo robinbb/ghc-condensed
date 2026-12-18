@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 module Tests.Writers.Markdown (tests) where
 
 import Data.String (fromString)
@@ -213,17 +212,17 @@ noteTests = testGroup "note and reference location"
 
 shortcutLinkRefsTests :: TestTree
 shortcutLinkRefsTests =
-  let infix 4 =:
-      (=:) :: (ToString a, ToPandoc a, HasCallStack)
+  let infix 4 =:.
+      (=:.) :: (ToString a, ToPandoc a, HasCallStack)
 
         => String -> (a, String) -> TestTree
-      (=:) = test (purely (writeMarkdown defopts{writerReferenceLinks = True}) . toPandoc)
+      (=:.) = test (purely (writeMarkdown defopts{writerReferenceLinks = True}) . toPandoc)
   in testGroup "Shortcut reference links"
      [ "Simple link (shortcutable)"
-           =: para (link "/url" "title" "foo")
+           =:. para (link "/url" "title" "foo")
            =?> "[foo]\n\n  [foo]: /url \"title\""
      , "Followed by another link (unshortcutable)"
-           =: para (link "/url1" "title1" "first"
+           =:. para (link "/url1" "title1" "first"
                   <> link "/url2" "title2" "second")
            =?> unlines [ "[first][][second]"
                        , ""
@@ -231,7 +230,7 @@ shortcutLinkRefsTests =
                        , "  [second]: /url2 \"title2\""
                        ]
      , "Followed by space and another link (unshortcutable)"
-           =: para (link "/url1" "title1" "first" <> " "
+           =:. para (link "/url1" "title1" "first" <> " "
                   <> link "/url2" "title2" "second")
            =?> unlines [ "[first][] [second]"
                        , ""
@@ -239,7 +238,7 @@ shortcutLinkRefsTests =
                        , "  [second]: /url2 \"title2\""
                        ]
      , "Reference link is used multiple times (unshortcutable)"
-           =: para (link "/url1" "" "foo" <> link "/url2" "" "foo"
+           =:. para (link "/url1" "" "foo" <> link "/url2" "" "foo"
                                              <> link "/url3" "" "foo")
            =?> unlines [ "[foo][][foo][1][foo][2]"
                        , ""
@@ -248,7 +247,7 @@ shortcutLinkRefsTests =
                        , "  [2]: /url3"
                        ]
      , "Reference link is used multiple times (unshortcutable)"
-           =: para (link "/url1" "" "foo" <> " " <> link "/url2" "" "foo"
+           =:. para (link "/url1" "" "foo" <> " " <> link "/url2" "" "foo"
                                              <> " " <> link "/url3" "" "foo")
            =?> unlines [ "[foo][] [foo][1] [foo][2]"
                        , ""
@@ -257,49 +256,49 @@ shortcutLinkRefsTests =
                        , "  [2]: /url3"
                        ]
      , "Reference link destination with space"
-           =: para (link "my file.pdf" "" "link")
+           =:. para (link "my file.pdf" "" "link")
            =?> unlines [ "[link]"
                        , ""
                        , "  [link]: <my file.pdf>"
                        ]
      , "Reference link is followed by text in brackets"
-          =:  para (link "/url" "" "link" <> "[text in brackets]")
+          =:.  para (link "/url" "" "link" <> "[text in brackets]")
           =?> unlines [ "[link][]\\[text in brackets\\]"
                       , ""
                       , "  [link]: /url"
                       ]
      , "Reference link is followed by space and text in brackets"
-          =:  para (link "/url" "" "link" <> " [text in brackets]")
+          =:.  para (link "/url" "" "link" <> " [text in brackets]")
           =?> unlines [ "[link][] \\[text in brackets\\]"
                       , ""
                       , "  [link]: /url"
                       ]
      , "Reference link is followed by RawInline"
-          =: para (link "/url" "" "link" <> rawInline "markdown" "[rawText]")
+          =:. para (link "/url" "" "link" <> rawInline "markdown" "[rawText]")
           =?> unlines [ "[link][][rawText]"
                       , ""
                       , "  [link]: /url"
                       ]
      , "Reference link is followed by space and RawInline"
-          =: para (link "/url" "" "link" <> space <> rawInline "markdown" "[rawText]")
+          =:. para (link "/url" "" "link" <> space <> rawInline "markdown" "[rawText]")
           =?> unlines [ "[link][] [rawText]"
                       , ""
                       , "  [link]: /url"
                       ]
      , "Reference link is followed by RawInline with space"
-          =: para (link "/url" "" "link" <> rawInline "markdown" " [rawText]")
+          =:. para (link "/url" "" "link" <> rawInline "markdown" " [rawText]")
           =?> unlines [ "[link][] [rawText]"
                       , ""
                       , "  [link]: /url"
                       ]
      , "Reference link is followed by citation"
-          =: para (link "/url" "" "link" <> cite [Citation "author" [] [] NormalCitation 0 0] (str "[@author]"))
+          =:. para (link "/url" "" "link" <> cite [Citation "author" [] [] NormalCitation 0 0] (str "[@author]"))
           =?> unlines [ "[link][][@author]"
                       , ""
                       , "  [link]: /url"
                       ]
      , "Reference link is followed by space and citation"
-          =: para (link "/url" "" "link" <> space <> cite [Citation "author" [] [] NormalCitation 0 0] (str "[@author]"))
+          =:. para (link "/url" "" "link" <> space <> cite [Citation "author" [] [] NormalCitation 0 0] (str "[@author]"))
           =?> unlines [ "[link][] [@author]"
                       , ""
                       , "  [link]: /url"

@@ -219,7 +219,7 @@ pprSkolInfo (SigTypeSkol cx)  = pprUserTypeCtxt cx
 pprSkolInfo (ForAllSkol tvs)  = text "an explicit forall" <+> ppr tvs
 pprSkolInfo (IPSkol ips)      = text "the implicit-parameter binding" <> plural ips <+> text "for"
                                  <+> pprWithCommas ppr ips
-pprSkolInfo (DerivSkol pred)  = text "the deriving clause for" <+> quotes (ppr pred)
+pprSkolInfo (DerivSkol pred')  = text "the deriving clause for" <+> quotes (ppr pred')
 pprSkolInfo (InstSkol IsClsInst sz) = vcat [ text "the instance declaration"
                                            , whenPprDebug (braces (ppr sz)) ]
 pprSkolInfo (InstSkol (IsQC {}) sz) = vcat [ text "a quantified constraint"
@@ -726,10 +726,10 @@ pprCtOrigin (ProvCtxtOrigin PSB{ psb_id = (L _ name) })
   = hang (ctoHerald <+> text "the \"provided\" constraints claimed by")
        2 (text "the signature of" <+> quotes (ppr name))
 
-pprCtOrigin (InstProvidedOrigin mod cls_inst)
+pprCtOrigin (InstProvidedOrigin mod' cls_inst)
   = vcat [ ctoHerald <+> text "attempting to show that"
          , ppr cls_inst
-         , text "is provided by" <+> quotes (ppr mod)]
+         , text "is provided by" <+> quotes (ppr mod')]
 
 pprCtOrigin (ImpedanceMatching x)
   = vcat [ ctoHerald <+> text "matching required constraints"
@@ -758,8 +758,8 @@ pprCtOrigin (ScOrigin IsClsInst nkd)
   = vcat [ ctoHerald <+> text "the superclasses of an instance declaration"
          , whenPprDebug (braces (text "sc-origin:" <> ppr nkd)) ]
 
-pprCtOrigin (ScOrigin (IsQC pred orig) nkd)
-  = vcat [ whenPprDebug (text "IsQC" <> braces (text "sc-origin:" <> ppr nkd) <+> ppr pred)
+pprCtOrigin (ScOrigin (IsQC pred' orig) nkd)
+  = vcat [ whenPprDebug (text "IsQC" <> braces (text "sc-origin:" <> ppr nkd) <+> ppr pred')
          , hang (text "arising (via a quantified constraint) from")
               2 (pprCtOriginBriefly orig) ]
            -- Print `orig` briefly with pprCtOriginBriefly.  We'll print it more
@@ -790,7 +790,7 @@ ppr_br PatSigOrigin          = text "a pattern type signature"
 ppr_br PatOrigin             = text "a pattern"
 ppr_br ViewPatOrigin         = text "a view pattern"
 ppr_br (LiteralOrigin lit)   = hsep [text "the literal", quotes (ppr lit)]
-ppr_br (ArithSeqOrigin seq)  = hsep [text "the arithmetic sequence", quotes (ppr seq)]
+ppr_br (ArithSeqOrigin seq')  = hsep [text "the arithmetic sequence", quotes (ppr seq')]
 ppr_br SectionOrigin         = text "an operator section"
 ppr_br (RecordFieldProjectionOrigin p) = text "the record selector" <+> quotes (ppr p)
 ppr_br (GetFieldOrigin f)    = hsep [text "selecting the field", quotes (ppr f)]
@@ -1225,8 +1225,8 @@ pprFixedRuntimeRepContext (FRRRecordUpdate lbl _)
 pprFixedRuntimeRepContext (FRRBinder binder)
   = sep [ text "The binder"
         , quotes (ppr binder) ]
-pprFixedRuntimeRepContext (FRRRepPolyId nm id pos)
-  = text "The" <+> ppr pos <+> text "of" <+> pprRepPolyId id nm
+pprFixedRuntimeRepContext (FRRRepPolyId nm id' pos)
+  = text "The" <+> ppr pos <+> text "of" <+> pprRepPolyId id' nm
 pprFixedRuntimeRepContext FRRPatBind
   = text "The pattern binding"
 pprFixedRuntimeRepContext FRRPatSynArg
@@ -1415,9 +1415,9 @@ mkArgPos i = go
     go (Argument p) = Argument $ go p
 
 pprRepPolyId :: RepPolyId -> Name -> SDoc
-pprRepPolyId id nm = id_desc <+> quotes (ppr nm)
+pprRepPolyId id' nm = id_desc <+> quotes (ppr nm)
   where
-    id_desc = case id of
+    id_desc = case id' of
       RepPolyPrimOp   {} -> text "the primop"
       RepPolySum      {} -> text "the unboxed sum constructor"
       RepPolyTuple    {} -> text "the unboxed tuple constructor"

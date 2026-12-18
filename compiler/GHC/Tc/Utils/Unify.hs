@@ -171,12 +171,12 @@ matchActualFunTy herald mb_thing err_info fun_ty
 
     go (FunTy { ft_af = af, ft_mult = w, ft_arg = arg_ty, ft_res = res_ty })
       = assert (isVisibleFunArg af) $
-      do { (arg_co, arg_ty) <- hasFixedRuntimeRep (FRRExpectedFunTy herald 1) arg_ty
+      do { (arg_co, arg_ty') <- hasFixedRuntimeRep (FRRExpectedFunTy herald 1) arg_ty
          ; let fun_co = mkFunCo Nominal af
                           (mkReflCo Nominal w)
                           arg_co
                           (mkReflCo Nominal res_ty)
-         ; return (fun_co, Scaled w arg_ty, res_ty) }
+         ; return (fun_co, Scaled w arg_ty', res_ty) }
 
     go ty@(TyVarTy tv)
       | isMetaTyVar tv
@@ -203,11 +203,11 @@ matchActualFunTy herald mb_thing err_info fun_ty
     go ty = addErrCtxt (mk_ctxt ty) (defer ty)
 
     ------------
-    defer fun_ty
+    defer fun_ty'
       = do { arg_ty <- new_check_arg_ty herald 1
            ; res_ty <- newOpenFlexiTyVarTy
            ; let unif_fun_ty = mkScaledFunTys [arg_ty] res_ty
-           ; co <- unifyType mb_thing fun_ty unif_fun_ty
+           ; co <- unifyType mb_thing fun_ty' unif_fun_ty
            ; return (co, arg_ty, res_ty) }
 
     ------------
@@ -429,8 +429,8 @@ tcSkolemiseGeneral ctxt top_ty expected_ty thing_inside
            <- fixM $ \ ~(_, _, _, _, _, skol_info) ->
               do { (wrap, tv_prs, given, rho_ty) <- topSkolemise skol_info expected_ty
                  ; let sig_skol = SigSkol ctxt top_ty (map (fmap binderVar) tv_prs)
-                 ; skol_info <- mkSkolemInfo sig_skol
-                 ; return (wrap, tv_prs, given, rho_ty, sig_skol, skol_info) }
+                 ; skol_info' <- mkSkolemInfo sig_skol
+                 ; return (wrap, tv_prs, given, rho_ty, sig_skol, skol_info') }
 
        ; let skol_tvs = map (binderVar . snd) tv_prs
        ; traceTc "tcSkolemiseGeneral {" (pprUserTypeCtxt ctxt <+> ppr skol_tvs <+> ppr given)
@@ -802,15 +802,15 @@ matchExpectedFunTys herald _ctxt arity (Infer inf_res) thing_inside
   = do { arg_tys <- mapM (new_infer_arg_ty herald) [1 .. arity]
        ; res_ty  <- newInferExpType (ir_inst inf_res)
        ; result  <- thing_inside (map ExpFunPatTy arg_tys) res_ty
-       ; arg_tys <- mapM (\(Scaled m t) -> Scaled m <$> readExpType t) arg_tys
-       ; res_ty  <- readExpType res_ty
+       ; arg_tys' <- mapM (\(Scaled m t) -> Scaled m <$> readExpType t) arg_tys
+       ; res_ty'  <- readExpType res_ty
          -- Remarks:
          --  1. use tcMkScaledFunTys rather than mkScaledFunTys, as we might
          --     have res_ty :: kappa[tau] for a meta ty-var kappa, in which case
          --     mkScaledFunTys would crash. See #26277.
          --  2. tcMkScaledFunTys arg_tys res_ty does not contain any foralls
          --     (even nested ones), so no need to instantiate.
-       ; co <- fillInferResultNoInst (tcMkScaledFunTys arg_tys res_ty) inf_res
+       ; co <- fillInferResultNoInst (tcMkScaledFunTys arg_tys' res_ty') inf_res
        ; return (mkWpCastN co, result) }
 
 matchExpectedFunTys herald ctx arity (Check top_ty) thing_inside
@@ -834,8 +834,8 @@ matchExpectedFunTys herald ctx arity (Check top_ty) thing_inside
                   do { (n_req', wrap_gen, tv_nms, bndrs, given, inner_ty) <- skolemiseRequired skol_info n_req ty
                      ; let sig_skol = SigSkol ctx top_ty (tv_nms `zip` skol_tvs)
                            skol_tvs = binderVars bndrs
-                     ; skol_info <- mkSkolemInfo sig_skol
-                     ; return (n_req', wrap_gen, bndrs, given, inner_ty, skol_tvs, skol_info) }
+                     ; skol_info' <- mkSkolemInfo sig_skol
+                     ; return (n_req', wrap_gen, bndrs, given, inner_ty, skol_tvs, skol_info') }
            ; (ev_binds, (wrap_res, result))
                   <- checkConstraints (getSkolemInfo skol_info) skol_tvs given $
                      check n_req'
@@ -1137,19 +1137,19 @@ fillInferResultNoInst act_res_ty (IR { ir_uniq = u
 
                      -- Enforce the level invariant: ensure the TcLevel of
                      -- the type we are writing to 'ref' matches 'ir_lvl'.
-                     ; (prom_co, act_res_ty) <- promoteTcType res_lvl act_res_ty
+                     ; (prom_co, act_res_ty') <- promoteTcType res_lvl act_res_ty
 
                      -- Enforce the FRR invariant: ensure the type has a syntactically
                      -- fixed RuntimeRep (if necessary, i.e. 'mb_frr' is not 'Nothing').
-                     ; (frr_co, act_res_ty) <-
+                     ; (frr_co, act_res_ty'') <-
                          case mb_frr of
-                           IFRR_Any            -> return (mkNomReflCo act_res_ty, act_res_ty)
-                           IFRR_Check frr_orig -> hasFixedRuntimeRep frr_orig act_res_ty
+                           IFRR_Any            -> return (mkNomReflCo act_res_ty', act_res_ty')
+                           IFRR_Check frr_orig -> hasFixedRuntimeRep frr_orig act_res_ty'
 
                      -- Compose the two coercions.
                      ; let final_co = prom_co `mkTransCo` frr_co
 
-                     ; writeTcRef ref (Just act_res_ty)
+                     ; writeTcRef ref (Just act_res_ty'')
 
                      ; return final_co } }
 
@@ -1395,7 +1395,7 @@ tcSubTypeMono rn_expr act_ty exp_ty
             , text "rn_expr:" <+> ppr rn_expr]) $
     case exp_ty of
       Infer inf_res -> fillInferResultNoInst act_ty inf_res
-      Check exp_ty  -> unifyType (Just $ HsExprRnThing rn_expr) act_ty exp_ty
+      Check exp_ty'  -> unifyType (Just $ HsExprRnThing rn_expr) act_ty exp_ty'
 
 ------------------------
 tcSubTypePat :: CtOrigin -> UserTypeCtxt
@@ -1519,8 +1519,8 @@ addSubTypeCtxt ty_actual ty_expected thing_inside
  , isRhoExpTy ty_expected   -- TypeEqOrigin stuff (added by the _NC functions)
  = thing_inside             -- gives enough context by itself
  | otherwise
- = do ty_expected  <- readExpType ty_expected
-      addErrCtxt (SubTypeCtxt ty_expected ty_actual) $
+ = do ty_expected'  <- readExpType ty_expected
+      addErrCtxt (SubTypeCtxt ty_expected' ty_actual) $
         thing_inside
 
 ---------------
@@ -2219,30 +2219,30 @@ deeplyInstantiate orig ty
   where
     init_subst = mkEmptySubst (mkInScopeSet (tyCoVarsOfType ty))
 
-    go subst ty
-      | Just (arg_tys, bndrs, theta, rho) <- tcDeepSplitSigmaTy_maybe ty
+    go subst ty''
+      | Just (arg_tys, bndrs, theta, rho) <- tcDeepSplitSigmaTy_maybe ty''
       = do { let tvs = binderVars bndrs
               -- As per Note [Multiplicity in deep subsumption],
               -- we treat (a %1 -> b) as if it were forall m. a %m -> b.
-           ; arg_tys <- traverse oneToMeta arg_tys
+           ; arg_tys'' <- traverse oneToMeta arg_tys
            ; (subst', tvs') <- newMetaTyVarsX subst tvs
-           ; let arg_tys' = substScaledTys   subst' arg_tys
+           ; let arg_tys' = substScaledTys   subst' arg_tys''
                  theta'   = substTheta subst' theta
            ; ids1  <- newSysLocalIds (fsLit "di") arg_tys'
            ; wrap1 <- instCall orig (mkTyVarTys tvs') theta'
            ; (wrap2, rho2) <- go subst' rho
-           ; return (mkWpEta ty ids1 (wrap2 <.> wrap1),
+           ; return (mkWpEta ty'' ids1 (wrap2 <.> wrap1),
                      mkScaledFunTys arg_tys' rho2) }
 
       | otherwise
-      = do { let ty' = substTy subst ty
+      = do { let ty' = substTy subst ty''
            ; return (idHsWrapper, ty') }
 
     oneToMeta :: Scaled TcType -> TcM (Scaled TcType)
-    oneToMeta (Scaled OneTy ty)
+    oneToMeta (Scaled OneTy ty1)
       = do { mu <- newMultiplicityVar
-           ; return $ Scaled mu ty }
-    oneToMeta ty = return ty
+           ; return $ Scaled mu ty1 }
+    oneToMeta ty2 = return ty2
 
 
 tcDeepSplitSigmaTy_maybe
@@ -2254,18 +2254,18 @@ tcDeepSplitSigmaTy_maybe ty
   where
   -- As per Note [Multiplicity in deep subsumption],
   -- we treat (a %1 -> b) as if it were forall m. a %m -> b.
-  go ty | Just (arg_ty@(Scaled OneTy _), res_ty) <- tcSplitFunTy_maybe ty
+  go ty' | Just (arg_ty@(Scaled OneTy _), res_ty) <- tcSplitFunTy_maybe ty'
         = case go res_ty of
             Nothing ->
               Just ([arg_ty], [], [], res_ty)
             Just (arg_tys, tvs, theta, rho) ->
               Just (arg_ty:arg_tys, tvs, theta, rho)
 
-        | Just (arg_ty, res_ty) <- tcSplitFunTy_maybe ty
+        | Just (arg_ty, res_ty) <- tcSplitFunTy_maybe ty'
         , Just (arg_tys, tvs, theta, rho) <- go res_ty
         = Just (arg_ty:arg_tys, tvs, theta, rho)
 
-        | (tvs, theta, rho) <- tcSplitSigmaTyBndrs ty
+        | (tvs, theta, rho) <- tcSplitSigmaTyBndrs ty'
         , not (null tvs && null theta)
         = Just ([], tvs, theta, rho)
 
@@ -2695,12 +2695,12 @@ uType env@(UE { u_role = role }) orig_ty1 orig_ty2
       , isInjectiveTyCon tc1 role -- don't look under newtypes at Rep equality
       = assertPpr (isGenerativeTyCon tc1 role) (ppr tc1) $
         do { traceTc "go-tycon" (ppr tc1 $$ ppr tys1 $$ ppr tys2 $$ ppr (take 10 (tyConRoleListX role tc1)))
-           ; cos <- zipWith5M (u_tc_arg tc1)
+           ; cos' <- zipWith5M (u_tc_arg tc1)
                         (tyConVisibilities tc1)   -- Infinite
                         (tyConRoleListX role tc1) -- Infinite
                         [1..]
                         tys1 tys2
-           ; return $ mkTyConAppCo role tc1 cos }
+           ; return $ mkTyConAppCo role tc1 cos' }
 
     go (LitTy m) ty@(LitTy n)
       | m == n
@@ -2875,11 +2875,11 @@ uUnfilledVar, uUnfilledVar1
 --            It might be a skolem, or untouchable, or meta
 uUnfilledVar env swapped tv1 ty2
   | Nominal <- u_role env
-  = do { ty2 <- liftZonkM $ zonkTcType ty2
+  = do { ty2' <- liftZonkM $ zonkTcType ty2
                   -- Zonk to expose things to the occurs check, and so
                   -- that if ty2 looks like a type variable then it
                   -- /is/ a type variable
-       ; uUnfilledVar1 env swapped tv1 ty2 }
+       ; uUnfilledVar1 env swapped tv1 ty2' }
 
   | otherwise  -- See Note [Do not unify representational equalities]
                -- in GHC.Tc.Solver.Equality
@@ -2904,12 +2904,12 @@ uUnfilledVar1 env       -- Precondition: u_role==Nominal
 
            | swapOverTyVars False tv1 tv2   -- Distinct type variables
                -- Swap meta tyvar to the left if poss
-           = do { tv1 <- liftZonkM $ zonkTyCoVarKind tv1
+           = do { tv1' <- liftZonkM $ zonkTyCoVarKind tv1
                      -- We must zonk tv1's kind because that might
                      -- not have happened yet, and it's an invariant of
                      -- uUnfilledTyVar2 that ty2 is fully zonked
                      -- Omitting this caused #16902
-                ; uUnfilledVar2 env (flipSwap swapped) tv2 (mkTyVarTy tv1) }
+                ; uUnfilledVar2 env (flipSwap swapped) tv2 (mkTyVarTy tv1') }
 
            | otherwise
            = uUnfilledVar2 env swapped tv1 ty2
@@ -3344,35 +3344,35 @@ matchExpectedFunKind
 
 matchExpectedFunKind hs_ty n k = go n k
   where
-    go 0 k = return (mkNomReflCo k)
+    go 0 k'' = return (mkNomReflCo k'')
 
-    go n k | Just k' <- coreView k = go n k'
+    go n' k1 | Just k' <- coreView k1 = go n' k'
 
-    go n k@(TyVarTy kvar)
+    go n'' k2@(TyVarTy kvar)
       | isMetaTyVar kvar
       = do { maybe_kind <- readMetaTyVar kvar
            ; case maybe_kind of
-                Indirect fun_kind -> go n fun_kind
-                Flexi ->             defer n k }
+                Indirect fun_kind -> go n'' fun_kind
+                Flexi ->             defer n'' k2 }
 
-    go n (FunTy { ft_af = af, ft_mult = w, ft_arg = arg, ft_res = res })
+    go n1 (FunTy { ft_af = af, ft_mult = w, ft_arg = arg, ft_res = res })
       | isVisibleFunArg af
-      = do { co <- go (n-1) res
+      = do { co <- go (n1-1) res
            ; return (mkNakedFunCo Nominal af (mkNomReflCo w) (mkNomReflCo arg) co) }
 
-    go n other
-     = defer n other
+    go n2 other
+     = defer n2 other
 
-    defer n k
-      = do { arg_kinds <- newMetaKindVars n
+    defer n3 k3
+      = do { arg_kinds <- newMetaKindVars n3
            ; res_kind  <- newMetaKindVar
            ; let new_fun = mkVisFunTysMany arg_kinds res_kind
-                 origin  = TypeEqOrigin { uo_actual    = k
+                 origin  = TypeEqOrigin { uo_actual    = k3
                                         , uo_expected  = new_fun
                                         , uo_thing     = Just hs_ty
                                         , uo_invisible = Nothing
                                         }
-           ; unifyTypeAndEmit KindLevel origin k new_fun }
+           ; unifyTypeAndEmit KindLevel origin k3 new_fun }
 
 {- *********************************************************************
 *                                                                      *
@@ -4123,9 +4123,9 @@ check_ty_eq_rhs flags ty
                           ; arg_res <- check_ty_eq_rhs flags arg
                           ; return (mkAppRedn <$> fun_res <*> arg_res) }
 
-      CastTy ty co  -> do { ty_res <- check_ty_eq_rhs flags ty
+      CastTy ty' co  -> do { ty_res <- check_ty_eq_rhs flags ty'
                           ; co_res <- checkCo flags co
-                          ; return (mkCastRedn1 Nominal ty <$> co_res <*> ty_res) }
+                          ; return (mkCastRedn1 Nominal ty' <$> co_res <*> ty_res) }
 
       CoercionTy co -> do { co_res <- checkCo flags co
                           ; return (mkReflCoRedn Nominal <$> co_res) }
@@ -4474,7 +4474,7 @@ checkTyVar flags occ_tv
     -- occ_tv is definitely a MetaTyVar; we need to promote it/make it concrete
     promote :: TyEqFlags TcM a -> Maybe TcLevel -> Maybe ConcreteTvOrigin
             -> TcM (PuResult a Reduction)
-    promote flags mb_lhs_tv_lvl mb_conc
+    promote flags' mb_lhs_tv_lvl mb_conc
       | MetaTv { mtv_info = info_occ, mtv_tclvl = lvl_occ } <- tcTyVarDetails occ_tv
       = do { let new_info | Just conc <- mb_conc = ConcreteTv conc
                           | otherwise            = info_occ
@@ -4495,7 +4495,7 @@ checkTyVar flags occ_tv
            --     unfilled meta-tyvar, we need to ensure that the kind of
            --     'occ_tv' is concrete.   Test cases: T23051, T23176.
            ; let occ_kind = tyVarKind occ_tv
-           ; kind_result <- check_ty_eq_rhs flags occ_kind
+           ; kind_result <- check_ty_eq_rhs flags' occ_kind
            ; for kind_result $ \ kind_redn ->
         do { let kind_co  = reductionCoercion kind_redn
                  new_kind = reductionReducedType kind_redn
@@ -4530,7 +4530,7 @@ simpleOccursCheck lhs_tv occ_tcv
     -- anyFreeVarsOfType looks at the /deep/ free vars of the type
   where
     is_bad :: TyCoVar -> Bool
-    is_bad occ_tcv = lhs_tv == tyVarName occ_tcv
+    is_bad occ_tcv' = lhs_tv == tyVarName occ_tcv'
 
 -------------------------
 tyVarLevelCheck :: LevelCheck m -> TcTyVar -> TyVarCheckResult m
@@ -4760,7 +4760,7 @@ makeTypeConcrete occ_fs conc_orig ty =
      }
   where
 
-    _ppr_ty ty = ppr ty <+> dcolon <+> ppr (typeKind ty)
+    _ppr_ty ty'' = ppr ty'' <+> dcolon <+> ppr (typeKind ty'')
     _ppr_co co = ppr co <+> dcolon <+> parens (_ppr_ty (coercionLKind co)) <+> text "~#" <+> parens (_ppr_ty (coercionRKind co))
 
     orig :: CtOrigin

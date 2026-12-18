@@ -74,8 +74,8 @@ convert help flags = mode "program" ([],[]) help args (map f flags)
     where
         args = flagArg (\x (a,b) -> Right (a,b++[x])) "ARG"
 
-        f (Option short long x help) = case x of
-            NoArg x -> flagNone names (\(a,b) -> (a++[x],b)) help
-            ReqArg op x -> flagReq names (\x (a,b) -> Right (a++[op x],b)) x help
-            OptArg op x -> flagOpt "" names (\x (a,b) -> Right (a++[op $ if null x then Nothing else Just x],b)) x help
+        f (Option short long x help') = case x of
+            NoArg x' -> flagNone names (\(a,b) -> (a++[x'],b)) help'
+            ReqArg op x'' -> flagReq names (\x1 (a,b) -> Right (a++[op x1],b)) x'' help'
+            OptArg op x2 -> flagOpt "" names (\x3 (a,b) -> Right (a++[op $ if null x3 then Nothing else Just x3],b)) x2 help'
             where names = map return short ++ long

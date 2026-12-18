@@ -59,11 +59,11 @@ complete
 -- If your prefix looks like a flag, look for legitimate flags
 -- Otherwise give a file/dir if they are arguments to this mode, and all flags
 -- If you haven't seen any args/flags then also autocomplete to any child modes
-complete mode_ args_ (i,_) = nub $ followArgs mode args now
+complete mode_ args_ (i,_) = nub $ followArgs mode' args now
     where
         (seen,next) = splitAt i args_
         now = maybe (error "head: empty list") NE.head (NE.nonEmpty (next ++ [""]))
-        (mode,args) = followModes mode_ seen
+        (mode',args) = followModes mode_ seen
 
 
 -- | Given a mode and some arguments, try and drill down into the mode
@@ -111,8 +111,8 @@ followArgs m = first
 
 
 expectArgFlagMode :: [Mode a] -> Maybe (Arg a) -> [Flag a] -> String -> [Complete]
-expectArgFlagMode mode arg flag x =
-    (if "-" `isPrefixOf` x then [] else expectMode mode x) ++
+expectArgFlagMode mode' arg flag x =
+    (if "-" `isPrefixOf` x then [] else expectMode mode' x) ++
     expectArgFlag arg flag x
 
 expectArgFlag :: Maybe (Arg a) -> [Flag a] -> String -> [Complete]
@@ -121,7 +121,7 @@ expectArgFlag arg flag x
     | otherwise = expectArg arg x ++ expectFlag flag x
 
 expectMode :: [Mode a] -> String -> [Complete]
-expectMode mode = expectStrings (map modeNames mode)
+expectMode mode' = expectStrings (map modeNames mode')
 
 expectArg :: Maybe (Arg a) -> String -> [Complete]
 expectArg Nothing _ = []
@@ -133,7 +133,7 @@ expectFlag flag x
         Nothing -> []
         Just flg -> map (prepend (a ++ "=")) $ expectVal flg b
     | otherwise = expectStrings (map (map f . flagNames) flag) x
-    where f x = "-" ++ ['-' | length x > 1] ++ x
+    where f x' = "-" ++ ['-' | length x' > 1] ++ x'
 
 expectVal :: Flag a -> String -> [Complete]
 expectVal flg = expectFlagHelp (flagType flg)

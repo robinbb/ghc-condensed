@@ -51,14 +51,14 @@ joinToTargets
                                                 -- patched to jump
                                                 -- to a fixup block first.
 
-joinToTargets block_live id instr
+joinToTargets block_live id' instr
 
         -- we only need to worry about jump instructions.
         | not $ isJumpishInstr instr
         = return ([], instr)
 
         | otherwise
-        = joinToTargets' block_live [] id instr (jumpDestsOfInstr instr)
+        = joinToTargets' block_live [] id' instr (jumpDestsOfInstr instr)
 
 -----
 joinToTargets'

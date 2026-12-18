@@ -84,6 +84,34 @@ or a named default declaration twice. The same entity exported by two
 class and as its associated type (``C(..), T(..)``), is accepted: see
 ``Note [Exporting duplicate declarations]`` in ``GHC.Tc.Gen.Export``.
 
+Scope
+=====
+
+.. _name-shadowing:
+
+.. index::
+   single: shadowing
+   single: names, shadowed
+
+A binding that hides another binding of the same name is an error. A
+let- or where-bound function or variable, a variable bound by a pattern (of
+a function equation, a lambda, a case alternative, a ``do`` bind), a type
+variable of an explicit ``forall`` and a variable of a rewrite rule may not
+have the name of a variable already in scope: an enclosing local binding, a
+top-level definition of the module, or a name imported unqualified. For
+example: ::
+
+    f = ... let f = id in ... f ...   -- the inner f hides the outer one
+    g map = length map                -- map hides Prelude's map
+
+both stop the module; the fix is another name for the inner binding (``f'``,
+``xs``). A name beginning with an underscore is never reported, and neither
+is a variable named like a record field when :extension:`NamedFieldPuns` or
+:extension:`RecordWildCards` is on, since a pun binds exactly such a
+variable. A statement at the GHCi prompt may rebind an earlier binding or an
+imported name, as a top-level definition may; the bindings inside it are
+checked. The code of a derived instance is not checked.
+
 Unused code
 ===========
 

@@ -70,7 +70,7 @@ lookupVar _ Nil = error "Variable not found"
 lookupVar v (Cons s ty e)
   | v==s      = Typed ty ZVar
   | otherwise = case lookupVar v e of
-                   Typed ty v -> Typed ty (SVar v)
+                   Typed ty' v' -> Typed ty' (SVar v')
 
 -- Comparing types
 newtype C1 c a2 d = C1 { unC1 :: c (d -> a2) }
@@ -98,7 +98,7 @@ cmpTy _ _ = error "cmpTy: unexpected arguments"
 -- Typechecking terms
 tc :: UTerm -> TyEnv g -> Typed (Term g)
 tc (UVar v) env = case lookupVar v env of
-                    Typed ty v -> Typed ty (Var v)
+                    Typed ty v' -> Typed ty (Var v')
 tc (UConBool b) _
   = Typed Bool (ConBool b)
 tc (ULam s ty body) env

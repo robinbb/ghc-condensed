@@ -51,71 +51,71 @@ main = do
     --
     -- negateInt16#
     --
-    let input = allInt16
-        expected = [ toInt16 (negate a) | a <- input ]
-        actual = [ apply1 negateInt16# a | a <- input ]
-    checkResults "negateInt16#" input expected actual
+    let input'' = allInt16
+        expected1 = [ toInt16 (negate a) | a <- input'' ]
+        actual1 = [ apply1 negateInt16# a | a <- input'' ]
+    checkResults "negateInt16#" input'' expected1 actual1
 
     --
     -- plusInt16#
     --
-    let input = [ (a, b) | a <- allInt16, b <- allInt16 ]
-        expected = [ toInt16 (a + b) | (a, b) <- input ]
-        actual = [ apply2 plusInt16# a b | (a, b) <- input ]
-    checkResults "plusInt16#" input expected actual
+    let input1 = [ (a, b) | a <- allInt16, b <- allInt16 ]
+        expected2 = [ toInt16 (a + b) | (a, b) <- input1 ]
+        actual2 = [ apply2 plusInt16# a b | (a, b) <- input1 ]
+    checkResults "plusInt16#" input1 expected2 actual2
 
     -- --
     -- -- subInt16#
     -- --
-    let input = [ (a, b) | a <- allInt16, b <- allInt16 ]
-        expected = [ toInt16 (a - b) | (a, b) <- input ]
-        actual = [ apply2 subInt16# a b | (a, b) <- input ]
-    checkResults "subInt16#" input expected actual
+    let input2 = [ (a, b) | a <- allInt16, b <- allInt16 ]
+        expected3 = [ toInt16 (a - b) | (a, b) <- input2 ]
+        actual3 = [ apply2 subInt16# a b | (a, b) <- input2 ]
+    checkResults "subInt16#" input2 expected3 actual3
 
     --
     -- timesInt16#
     --
-    let input = [ (a, b) | a <- allInt16, b <- allInt16 ]
-        expected = [ toInt16 (a * b) | (a, b) <- input ]
-        actual = [ apply2 timesInt16# a b | (a, b) <- input ]
-    checkResults "timesInt16#" input expected actual
+    let input3 = [ (a, b) | a <- allInt16, b <- allInt16 ]
+        expected4 = [ toInt16 (a * b) | (a, b) <- input3 ]
+        actual4 = [ apply2 timesInt16# a b | (a, b) <- input3 ]
+    checkResults "timesInt16#" input3 expected4 actual4
 
     --
     -- remInt16#
     --
-    let input =
+    let input4 =
             [ (a, b) | a <- allInt16, b <- allInt16
             -- Don't divide by 0 or cause overflow
             , b /= 0, not (a == -32768 && b == -1)
             ]
-        expected = [ toInt16 (a `rem` b) | (a, b) <- input ]
-        actual = [ apply2 remInt16# a b | (a, b) <- input ]
-    checkResults "remInt16#" input expected actual
+        expected5 = [ toInt16 (a `rem` b) | (a, b) <- input4 ]
+        actual5 = [ apply2 remInt16# a b | (a, b) <- input4 ]
+    checkResults "remInt16#" input4 expected5 actual5
 
     --
     -- quotInt16#
     --
-    let input =
+    let input5 =
             [ (a, b) | a <- allInt16, b <- allInt16
             , b /= 0, not (a == -32768 && b == -1)
             ]
-        expected = [ toInt16 (a `quot` b) | (a, b) <- input ]
-        actual = [ apply2 quotInt16# a b | (a, b) <- input ]
-    checkResults "quotInt16#" input expected actual
+        expected' = [ toInt16 (a `quot` b) | (a, b) <- input5 ]
+        actual' = [ apply2 quotInt16# a b | (a, b) <- input5 ]
+    checkResults "quotInt16#" input5 expected' actual'
 
     --
     -- quotRemInt16#
     --
-    let input =
+    let input' =
             [ (a, b) | a <- allInt16, b <- allInt16
             , b /= 0, not (a == -32768 && b == -1)
             ]
-        expected =
-            [ (toInt16 q, toInt16 r)  | (a, b) <- input
+        expected'' =
+            [ (toInt16 q, toInt16 r)  | (a, b) <- input'
             , let (q, r) = a `quotRem` b
             ]
-        actual = [ apply3 quotRemInt16# a b | (a, b) <- input ]
-    checkResults "quotRemInt16#" input expected actual
+        actual'' = [ apply3 quotRemInt16# a b | (a, b) <- input' ]
+    checkResults "quotRemInt16#" input' expected'' actual''
 
 
 checkResults

@@ -583,8 +583,8 @@ expandBin (WriteBinMem _ _ sz_r arr_r) !off = do
    arr <- readIORef arr_r
    arr' <- mallocForeignPtrBytes sz'
    withForeignPtr arr $ \old ->
-     withForeignPtr arr' $ \new ->
-       copyBytes new old sz
+     withForeignPtr arr' $ \new' ->
+       copyBytes new' old sz
    writeFastMutInt sz_r sz'
    writeIORef arr_r arr'
    where
@@ -764,14 +764,14 @@ putULEB128 bh w =
     go w
   where
     go :: a -> IO ()
-    go w
-      | w <= (127 :: a)
-      = putByte bh (fromIntegral w :: Word8)
+    go w'
+      | w' <= (127 :: a)
+      = putByte bh (fromIntegral w' :: Word8)
       | otherwise = do
         -- bit 7 (8th bit) indicates more to come.
-        let !byte = setBit (fromIntegral w) 7 :: Word8
+        let !byte = setBit (fromIntegral w') 7 :: Word8
         putByte bh byte
-        go (w `unsafeShiftR` 7)
+        go (w' `unsafeShiftR` 7)
 
 {-# SPECIALISE getULEB128 :: ReadBinHandle -> IO Word #-}
 {-# SPECIALISE getULEB128 :: ReadBinHandle -> IO Word64 #-}
@@ -786,13 +786,13 @@ getULEB128 bh =
     go 0 0
   where
     go :: Int -> a -> IO a
-    go shift w = do
+    go shift' w = do
         b <- getByte bh
         let !hasMore = testBit b 7
-        let !val = w .|. ((clearBit (fromIntegral b) 7) `unsafeShiftL` shift) :: a
+        let !val = w .|. ((clearBit (fromIntegral b) 7) `unsafeShiftL` shift') :: a
         if hasMore
             then do
-                go (shift+7) val
+                go (shift'+7) val
             else
                 return $! val
 
@@ -835,18 +835,18 @@ putSLEB128 bh initial = go initial
 {-# SPECIALISE getSLEB128 :: ReadBinHandle -> IO Int16 #-}
 getSLEB128 :: forall a. (Show a, Integral a, FiniteBits a) => ReadBinHandle -> IO a
 getSLEB128 bh = do
-    (val,shift,signed) <- go 0 0
-    if signed && (shift < finiteBitSize val )
-        then return $! ((complement 0 `unsafeShiftL` shift) .|. val)
+    (val,shift'',signed) <- go 0 0
+    if signed && (shift'' < finiteBitSize val )
+        then return $! ((complement 0 `unsafeShiftL` shift'') .|. val)
         else return val
     where
         go :: Int -> a -> IO (a,Int,Bool)
-        go shift val = do
+        go shift1 val = do
             byte <- getByte bh
             let !byteVal = fromIntegral (clearBit byte 7) :: a
-            let !val' = val .|. (byteVal `unsafeShiftL` shift)
+            let !val' = val .|. (byteVal `unsafeShiftL` shift1)
             let !more = testBit byte 7
-            let !shift' = shift+7
+            let !shift' = shift1+7
             if more
                 then go (shift') val'
                 else do
@@ -1681,21 +1681,21 @@ initGenericSymbolTable = do
 putGenericSymbolTable :: forall m. (TrieMap m) => GenericSymbolTable m -> (WriteBinHandle -> Key m -> IO ()) -> WriteBinHandle -> IO Int
 {-# INLINE putGenericSymbolTable #-}
 putGenericSymbolTable gen_sym_tab serialiser bh = do
-  putGenericSymbolTable bh
+  putGenericSymbolTable' bh
   where
     symtab_next = gen_symtab_next gen_sym_tab
     symtab_to_write = gen_symtab_to_write gen_sym_tab
-    putGenericSymbolTable :: WriteBinHandle -> IO Int
-    putGenericSymbolTable bh  = do
+    putGenericSymbolTable' :: WriteBinHandle -> IO Int
+    putGenericSymbolTable' bh'  = do
       let loop = do
             vs <- atomicModifyIORef' symtab_to_write (\a -> ([], a))
             case vs of
               [] -> readFastMutInt symtab_next
               todo -> do
-                mapM_ (\n -> serialiser bh n) (reverse todo)
+                mapM_ (\n -> serialiser bh' n) (reverse todo)
                 loop
       snd <$>
-        (forwardPutRel bh (const $ readFastMutInt symtab_next >>= put_ bh) $
+        (forwardPutRel bh' (const $ readFastMutInt symtab_next >>= put_ bh') $
           loop)
 
 -- | Read the elements of a 'GenericSymbolTable' from disk into a 'SymbolTable'.

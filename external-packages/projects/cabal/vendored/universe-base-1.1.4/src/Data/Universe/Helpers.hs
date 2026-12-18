@@ -121,7 +121,7 @@ retagWith _ (Tagged n) = Tagged n
 unfairCartesianProduct :: (a -> b -> c) -> [a] -> [b] -> [c]
 unfairCartesianProduct _ _  [] = [] -- special case: don't want to walk down xs forever hoping one of them will produce a nonempty thing
 unfairCartesianProduct f xs ys = go xs ys where
-  go (x:xs) ys = map (f x) ys +++ go xs ys
+  go (x:xs') ys' = map (f x) ys' +++ go xs' ys'
   go []     _ = []
 
 -- | Very unfair n-way Cartesian product: same guarantee as the slightly unfair

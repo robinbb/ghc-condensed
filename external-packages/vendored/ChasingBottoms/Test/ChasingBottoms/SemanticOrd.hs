@@ -128,10 +128,10 @@ instance Data a => SemanticEq a where
 instance Data a => SemanticOrd a where
   semanticCompare tweak = liftAppr tweak semanticCompare'
     where
-    semanticCompare' tweak x y =
-      case ( semanticEq' tweak x y
-           , semanticLE' tweak x y
-           , semanticLE' tweak y x ) of
+    semanticCompare' tweak' x y =
+      case ( semanticEq' tweak' x y
+           , semanticLE' tweak' x y
+           , semanticLE' tweak' y x ) of
         (True,  _,    _)    -> Just EQ
         (_,     True, _)    -> Just LT
         (_,     _,    True) -> Just Prelude.GT
@@ -181,7 +181,7 @@ a =^= b = toConstr a == toConstr b
 
 -- Check children.
 childrenOK :: Rel -> Rel
-childrenOK op x y = and (gzipWithQ (\x y -> op x y) x y)
+childrenOK op x y = and (gzipWithQ (\x' y' -> op x' y') x y)
 
 ------------------------------------------------------------------------
 

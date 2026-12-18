@@ -59,13 +59,13 @@ labelTree t  = label t `startingWith` 0
 
 ltGraph                :: GenTree (Label,a) -> LabGraph a
 ltGraph (Node (n,x) xs) = (n, x, map labelOf xs) : concat (map ltGraph xs)
-                          where labelOf (Node (n,_) _) = n
+                          where labelOf (Node (n',_) _) = n'
 
 -- Build tree from labelled graph: -------------------------------------------
 
 unGraph              :: LabGraph a -> GenTree a
 unGraph ((_,x,cs):ts) = Node x (map (unGraph . find) cs)
-                        where find c = dropWhile (\(d,_,_) -> c/=d) ts
+                        where find c' = dropWhile (\(d',_,_) -> c'/=d') ts
 unGraph _ = error "unGraph: unexpected argument"
 
 
@@ -75,9 +75,9 @@ unGraph'     :: LabGraph String -> GenTree (Int,String)
 unGraph' lg   = ung lg `startingWith` []
  where ung ((n,x,cs):ts) = mif (visited n)
                                  (retURN (Node (n,"<>") []))
-                                 (mmapl (ung . find) cs `bind` \ts ->
-                                  retURN (Node (n,x) ts))
-                           where find c = dropWhile (\(d,_,_) -> c/=d) ts
+                                 (mmapl (ung . find) cs `bind` \ts' ->
+                                  retURN (Node (n,x) ts'))
+                           where find c' = dropWhile (\(d',_,_) -> c'/=d') ts
        ung _ = error "ung: unexpected argument"
 
 visited      :: Label -> SM [Label] Bool
@@ -123,7 +123,7 @@ instance Show a => Show (GenTree a) where
         | null ts   = shows x
         | otherwise = showChar '(' . shows x
                                    . showChar ' '
-                                   . (foldr1 (\x y -> x . showChar ' ' . y)
+                                   . (foldr1 (\x' y -> x' . showChar ' ' . y)
                                              (map shows ts))
                                    . showChar ')'
 
@@ -136,10 +136,10 @@ drawTree         = unlines . draw
 draw (Node x ts) = grp (s1 ++ pad width x ++ "]") (space (width+3)) (stLoop ts)
  where stLoop []     = [""]
        stLoop [t]    = grp s2 "  " (draw t)
-       stLoop (t:ts) = grp s3 s4 (draw t) ++ [s4] ++ rsLoop ts
+       stLoop (t:ts') = grp s3 s4 (draw t) ++ [s4] ++ rsLoop ts'
 
        rsLoop [t]    = grp s5 "  " (draw t)
-       rsLoop (t:ts) = grp s6 s4 (draw t) ++ [s4] ++ rsLoop ts
+       rsLoop (t:ts'') = grp s6 s4 (draw t) ++ [s4] ++ rsLoop ts''
        rsLoop _ = error "rsLoop: unexpected argument"
 
        grp fst rst   = zipWith (++) (fst:repeat rst)
@@ -150,7 +150,7 @@ draw (Node x ts) = grp (s1 ++ pad width x ++ "]") (space (width+3)) (stLoop ts)
                            | otherwise  = ("-[",    "--",       "-+",
                                            " |",    " `",       " +")
 
-       pad n x    = take n (x ++ repeat ' ')
+       pad n x'    = take n (x' ++ repeat ' ')
        width      = 4
        pcGraphics = False
 
@@ -158,7 +158,7 @@ showGraph   :: Show a => LabGraph a -> String
 showGraph [] = "[]\n"
 showGraph xs = "[" ++ loop (map show xs)
                where loop [x]    = x ++ "]\n"
-                     loop (x:xs) = x ++ ",\n " ++ loop xs
+                     loop (x:xs') = x ++ ",\n " ++ loop xs'
                      loop _ = error "loop: unexpected argument"
 
 -- Examples: -----------------------------------------------------------------
@@ -184,16 +184,16 @@ class NFData a where
   rnf :: a -> ()
 
 instance NFData a => NFData [a] where
-  rnf = foldr (\a b -> rnf a `seq` b) ()
+  rnf = foldr (\a' b' -> rnf a' `seq` b') ()
 
 instance (NFData a, NFData b, NFData c) => NFData (a, b, c) where
-  rnf (a, b, c) = rnf a `seq` rnf b `seq` rnf c
+  rnf (a', b', c') = rnf a' `seq` rnf b' `seq` rnf c'
 
 instance NFData Int where
   rnf n = n `seq` ()
 
 instance NFData Char where
-  rnf c = c `seq` ()
+  rnf c' = c' `seq` ()
 
 main = do
   (n:_) <- getArgs

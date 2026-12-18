@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 {- arch-tag: HVFS utilities main file
 Copyright (c) 2004-2011 John Goerzen <jgoerzen@complete.org>
@@ -143,7 +142,7 @@ lsl fs fp =
                 (if i otherReadMode then 'r' else '-') :
                 (if i otherWriteMode then 'w' else '-') :
                 (if i otherExecuteMode then 'x' else '-') : []
-        showentry origdir fh (state, fp) =
+        showentry origdir fh (state, fp') =
             case state of
               HVFSStatEncap se ->
                let typechar =
@@ -161,7 +160,7 @@ lsl fs fp =
                           linkstr <- case vIsSymbolicLink se of
                                        False -> return ""
                                        True -> do sl <- vReadSymbolicLink fh
-                                                           (origdir </> fp)
+                                                           (origdir </> fp')
                                                   return $ " -> " ++ sl
                           return $ printf "%c%s  1 %-8d %-8d %-9d %s %s%s"
                                      typechar
@@ -170,7 +169,7 @@ lsl fs fp =
                                      (toInteger $ vFileGroup se)
                                      (toInteger $ vFileSize se)
                                      (datestr c)
-                                     fp
+                                     fp'
                                      linkstr
         in do c <- vGetDirectoryContents fs fp
               pairs <- mapM (\x -> do ss <- vGetSymbolicLinkStatus fs (fp </> x)

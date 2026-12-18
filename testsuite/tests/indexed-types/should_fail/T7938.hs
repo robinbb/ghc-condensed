@@ -11,4 +11,4 @@ class Foo (a :: k1) (b :: k2) where
   type Bar a
 
 instance Foo (a :: k1) (b :: k2) where
-  type forall k2 . Bar a = (KP :: KProxy k2)
+  type forall k3 . Bar a = (KP :: KProxy k3)

@@ -146,8 +146,8 @@ fixpointAnalysis direction lattice do_block entry blockmap = loop start
         :: IntHeap     -- Worklist, i.e., blocks to process
         -> FactBase f  -- Current result (increases monotonically)
         -> FactBase f
-    loop todo !fbase1 | Just (index, todo1) <- IntSet.minView todo =
-        let block = block_arr ! index
+    loop todo !fbase1 | Just (index', todo1) <- IntSet.minView todo =
+        let block = block_arr ! index'
             out_facts = {-# SCC "do_block" #-} do_block block fbase1
             -- For each of the outgoing edges, we join it with the current
             -- information in fbase1 and (if something changed) we update it
@@ -215,13 +215,13 @@ fixpointRewrite dir lattice do_block entry blockmap = loop start blockmap
         -> FactBase f                 -- Current facts.
         -> UniqDSM (LabelMap (Block node C C), FactBase f)
     loop todo !blocks1 !fbase1
-      | Just (index, todo1) <- IntSet.minView todo = do
+      | Just (index', todo1) <- IntSet.minView todo = do
         -- Note that we use the *original* block here. This is important.
         -- We're optimistically rewriting blocks even before reaching the fixed
         -- point, which means that the rewrite might be incorrect. So if the
         -- facts change, we need to rewrite the original block again (taking
         -- into account the new facts).
-        let block = block_arr ! index
+        let block = block_arr ! index'
         (new_block, out_facts) <- {-# SCC "do_block_rewrite" #-}
             do_block block fbase1
         let blocks2 = mapInsert (entryLabel new_block) new_block blocks1
@@ -428,7 +428,7 @@ foldRewriteNodesBwdOO rewriteOO initBlock initFacts = go initBlock initFacts
     go (BCons node1 block1) !fact1 = (rewriteOO node1 `comp` go block1) fact1
     go (BSnoc block1 node1) !fact1 = (go block1 `comp` rewriteOO node1) fact1
     go (BCat blockA1 blockB1) !fact1 = (go blockA1 `comp` go blockB1) fact1
-    go (BMiddle node) !fact1 = rewriteOO node fact1
+    go (BMiddle node') !fact1 = rewriteOO node' fact1
     go BNil !fact = return (BNil, fact)
 
     comp rew1 rew2 = \f1 -> do

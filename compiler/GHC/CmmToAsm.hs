@@ -297,16 +297,16 @@ cmmNativeGenStream logger config modLoc ncgImpl h cmm_stream ngs
     loop :: Stream.StreamS (UniqDSMT IO) RawCmmGroup a
          -> NativeGenAcc statics instr
          -> UniqDSMT IO (NativeGenAcc statics instr, a)
-    loop s ngs =
+    loop s ngs1 =
       case s of
         Stream.Done a ->
-          return (ngs { ngs_imports = reverse $ ngs_imports ngs
-                      , ngs_natives = reverse $ ngs_natives ngs
-                      , ngs_colorStats = reverse $ ngs_colorStats ngs
-                      , ngs_linearStats = reverse $ ngs_linearStats ngs
+          return (ngs1 { ngs_imports = reverse $ ngs_imports ngs1
+                      , ngs_natives = reverse $ ngs_natives ngs1
+                      , ngs_colorStats = reverse $ ngs_colorStats ngs1
+                      , ngs_linearStats = reverse $ ngs_linearStats ngs1
                       },
                   a)
-        Stream.Effect m -> m >>= \cmm_stream' -> loop cmm_stream' ngs
+        Stream.Effect m -> m >>= \cmm_stream' -> loop cmm_stream' ngs1
         Stream.Yield cmms cmm_stream' -> do
           ngs'' <-
             withTimingSilent logger ncglabel (`seq` ()) $ do
@@ -317,7 +317,7 @@ cmmNativeGenStream logger config modLoc ncgImpl h cmm_stream ngs
 
               -- Generate native code
               ngs' <- withDUS $ cmmNativeGens logger config ncgImpl h
-                                  dbgMap cmms ngs 0
+                                  dbgMap cmms ngs1 0
 
               -- Link native code information into debug blocks
               -- See Note [What is this unwinding business?] in "GHC.Cmm.DebugBlock".
@@ -358,12 +358,12 @@ cmmNativeGens logger config ncgImpl h dbgMap = go
     go [] ngs !_ !us =
         return (ngs, us)
 
-    go (cmm : cmms) ngs count us = do
+    go (cmm : cmms) ngs count' us = do
         let fileIds = ngs_dwarfFiles ngs
         (us', fileIds', native, imports, colorStats, linearStats, unwinds, mcfg)
           <- {-# SCC "cmmNativeGen" #-}
              cmmNativeGen logger ncgImpl us fileIds dbgMap
-                          cmm count
+                          cmm count'
 
         -- Generate .file directives for every new file that has been
         -- used. Note that it is important that we generate these in
@@ -407,7 +407,7 @@ cmmNativeGens logger config ncgImpl h dbgMap = go
                       , ngs_dwarfFiles  = fileIds'
                       , ngs_unwinds     = ngs_unwinds ngs `mapUnion` unwinds
                       }
-        go cmms ngs' (count + 1) us'
+        go cmms ngs' (count' + 1) us'
 
 
 -- see Note [pprNatCmmDeclS and pprNatCmmDeclH] in GHC.CmmToAsm.Monad
@@ -443,7 +443,7 @@ cmmNativeGen
                 , Maybe CFG                                 -- final CFG
                 )
 
-cmmNativeGen logger ncgImpl us fileIds dbgMap cmm count
+cmmNativeGen logger ncgImpl us fileIds dbgMap cmm count'
  = do
         let config   = ncgConfig ncgImpl
         let platform = ncgPlatform config
@@ -527,9 +527,9 @@ cmmNativeGen logger ncgImpl us fileIds dbgMap cmm count
                             case maybe_more_stack of
                             Nothing     -> return (alloced, [])
                             Just amount -> do
-                                (alloced',stack_updt_blks) <- unzip <$>
+                                (alloced'',stack_updt_blks') <- unzip <$>
                                             (mapM ((ncgAllocMoreStack ncgImpl) amount) alloced)
-                                return (alloced', concat stack_updt_blks )
+                                return (alloced'', concat stack_updt_blks' )
 
 
                 -- dump out what happened during register allocation
@@ -543,7 +543,7 @@ cmmNativeGen logger ncgImpl us fileIds dbgMap cmm count
                         FormatText
                         (vcat   $ map (\(stage, stats)
                                         -> text "# --------------------------"
-                                        $$ text "#  cmm " <> int count <> text " Stage " <> int stage
+                                        $$ text "#  cmm " <> int count' <> text " Stage " <> int stage
                                         $$ ppr (fmap (pprInstr platform) stats))
                                 $ zip [0..] regAllocStats)
 
@@ -795,9 +795,9 @@ generateJumpTables
         :: NcgImpl statics instr jumpDest
         -> [NatCmmDecl statics instr] -> [NatCmmDecl statics instr]
 generateJumpTables ncgImpl xs = concatMap f xs
-    where f p@(CmmProc _ _ _ (ListGraph xs)) = p : concatMap g xs
+    where f p@(CmmProc _ _ _ (ListGraph xs')) = p : concatMap g xs'
           f p = [p]
-          g (BasicBlock _ xs) = mapMaybe (generateJumpTableForInstr ncgImpl) xs
+          g (BasicBlock _ xs'') = mapMaybe (generateJumpTableForInstr ncgImpl) xs''
 
 -- -----------------------------------------------------------------------------
 -- Shortcut branches
@@ -844,8 +844,8 @@ build_mapping :: forall instr t d statics jumpDest.
 build_mapping _ top@(CmmData _ _) = (top, mapEmpty)
 build_mapping _ (CmmProc info lbl live (ListGraph []))
   = (CmmProc info lbl live (ListGraph []), mapEmpty)
-build_mapping ncgImpl (CmmProc info lbl live (ListGraph (head:blocks)))
-  = (CmmProc info lbl live (ListGraph (head:others)), mapping)
+build_mapping ncgImpl (CmmProc info lbl live (ListGraph (head':blocks)))
+  = (CmmProc info lbl live (ListGraph (head':others)), mapping)
         -- drop the shorted blocks, but don't ever drop the first one,
         -- because it is pointed to by a global label.
   where
@@ -854,18 +854,18 @@ build_mapping ncgImpl (CmmProc info lbl live (ListGraph (head:blocks)))
     -- Don't completely eliminate loops here -- that can leave a dangling jump!
     shortcut_blocks :: [(BlockId, jumpDest)]
     (_, shortcut_blocks, others) =
-        foldl' split (setEmpty :: LabelSet, [], []) blocks
-    split (s, shortcut_blocks, others) b@(BasicBlock id [insn])
+        foldl' split' (setEmpty :: LabelSet, [], []) blocks
+    split' (s, shortcut_blocks', others') b@(BasicBlock id' [insn])
         | Just jd <- canShortcut ncgImpl insn
         , Just dest <- getJumpDestBlockId ncgImpl jd
-        , not (has_info id)
-        , (setMember dest s) || dest == id -- loop checks
-        = (s, shortcut_blocks, b : others)
-    split (s, shortcut_blocks, others) (BasicBlock id [insn])
+        , not (has_info id')
+        , (setMember dest s) || dest == id' -- loop checks
+        = (s, shortcut_blocks', b : others')
+    split' (s, shortcut_blocks'', others'') (BasicBlock id'' [insn])
         | Just dest <- canShortcut ncgImpl insn
-        , not (has_info id)
-        = (setInsert id s, (id,dest) : shortcut_blocks, others)
-    split (s, shortcut_blocks, others) other = (s, shortcut_blocks, other : others)
+        , not (has_info id'')
+        = (setInsert id'' s, (id'',dest) : shortcut_blocks'', others'')
+    split' (s, shortcut_blocks1, others1) other = (s, shortcut_blocks1, other : others1)
 
     -- do not eliminate blocks that have an info table
     has_info l = mapMember l info
@@ -882,7 +882,7 @@ apply_mapping ncgImpl ufm (CmmData sec statics)
 apply_mapping ncgImpl ufm (CmmProc info lbl live (ListGraph blocks))
   = CmmProc info lbl live (ListGraph $ map short_bb blocks)
   where
-    short_bb (BasicBlock id insns) = BasicBlock id $! map short_insn insns
+    short_bb (BasicBlock id' insns) = BasicBlock id' $! map short_insn insns
     short_insn i = shortcutJump ncgImpl (\bid -> mapLookup bid ufm) i
                  -- shortcutJump should apply the mapping repeatedly,
                  -- just in case we can short multiple branches.

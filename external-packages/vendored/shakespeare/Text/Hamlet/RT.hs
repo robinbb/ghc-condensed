@@ -111,7 +111,7 @@ parseHamletRT set s =
       where
         -- | See the comments in Text.Hamlet.Parse.testIncludeClazzes. The conditional
         -- added there doesn't work for runtime Hamlet, so we remove it here.
-        go (DerefBranch (DerefIdent x) _, docs') | x == specialOrIdent = do
+        go (DerefBranch (DerefIdent x') _, docs') | x' == specialOrIdent = do
             docs'' <- mapM convert docs'
             return (["True"], docs'')
         go (deref, docs') = do

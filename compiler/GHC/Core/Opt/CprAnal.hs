@@ -192,10 +192,10 @@ cprAnalProgram logger fam_envs binds = do
 cprAnalTopBind :: AnalEnv
                -> CoreBind
                -> (AnalEnv, CoreBind)
-cprAnalTopBind env (NonRec id rhs)
+cprAnalTopBind env (NonRec id'' rhs)
   = (env', NonRec id' rhs')
   where
-    (id', rhs', env') = cprAnalBind env id rhs
+    (id', rhs', env') = cprAnalBind env id'' rhs
 
 cprAnalTopBind env (Rec pairs)
   = (env', Rec pairs')
@@ -241,8 +241,8 @@ cprAnal' env e@(App{})
 
 cprAnal' env (Lam var body)
   | isTyVar var
-  , (body_ty, body') <- cprAnal env body
-  = (body_ty, Lam var body')
+  , (body_ty', body'') <- cprAnal env body
+  = (body_ty', Lam var body'')
   | otherwise
   = (lam_ty, Lam var body')
   where
@@ -259,10 +259,10 @@ cprAnal' env (Case scrut case_bndr ty alts)
     (alt_tys, alts')   = mapAndUnzip (cprAnalAlt env' scrut_ty) alts
     res_ty             = foldl' lubCprType botCprType alt_tys
 
-cprAnal' env (Let (NonRec id rhs) body)
+cprAnal' env (Let (NonRec id'' rhs) body)
   = (body_ty, Let (NonRec id' rhs') body')
   where
-    (id', rhs', env') = cprAnalBind env id rhs
+    (id', rhs', env') = cprAnalBind env id'' rhs
     (body_ty, body')  = cprAnal env' body
 
 cprAnal' env (Let (Rec pairs) body)
@@ -320,55 +320,55 @@ cprAnalApp :: AnalEnv -> CoreExpr -> [(CprType, CoreArg)] -> (CprType, CoreExpr)
 -- Main function that takes care of /nested/ CPR. See Note [Nested CPR]
 cprAnalApp env e arg_infos = go e arg_infos []
   where
-    go e arg_infos args'
+    go e'' arg_infos' args'
       -- Collect CprTypes for (value) args (inlined collectArgs):
-      | App fn arg <- e, isTypeArg arg -- Don't analyse Type args
-      = go fn arg_infos (arg:args')
-      | App fn arg <- e
+      | App fn arg <- e'', isTypeArg arg -- Don't analyse Type args
+      = go fn arg_infos' (arg:args')
+      | App fn arg <- e''
       , arg_info@(_arg_ty, arg') <- cprAnal env arg
       -- See Note [Nested CPR] on the need for termination analysis
-      = go fn (arg_info:arg_infos) (arg':args')
+      = go fn (arg_info:arg_infos') (arg':args')
 
-      | Var fn <- e
-      = (cprTransform env fn arg_infos, mkApps e args')
+      | Var fn <- e''
+      = (cprTransform env fn arg_infos', mkApps e'' args')
 
-      | (e_ty, e') <- cprAnal env e -- e is not an App and not a Var
-      = (applyCprTy e_ty (length arg_infos), mkApps e' args')
+      | (e_ty, e') <- cprAnal env e'' -- e is not an App and not a Var
+      = (applyCprTy e_ty (length arg_infos'), mkApps e' args')
 
 cprTransform :: AnalEnv               -- ^ The analysis environment
              -> Id                    -- ^ The function
              -> [(CprType, CoreArg)]  -- ^ info about incoming /value/ arguments
              -> CprType               -- ^ The demand type of the application
-cprTransform env id args
+cprTransform env id' args
   -- Any local binding, except for data structure bindings
   -- See Note [Efficient Top sigs in SigEnv]
-  | Just sig <- lookupSigEnv env id
+  | Just sig <- lookupSigEnv env id'
   = applyCprTy (getCprSig sig) (length args)
   -- See Note [CPR for data structures]
-  | Just rhs <- cprDataStructureUnfolding_maybe id
+  | Just rhs <- cprDataStructureUnfolding_maybe id'
   = fst $ cprAnal env rhs
   -- Some (mostly global, known-key) Ids have bespoke CPR transformers
-  | Just cpr_ty <- cprTransformBespoke id args
+  | Just cpr_ty <- cprTransformBespoke id' args
   = cpr_ty
   -- Other local Ids that respond True to 'isDataStructure' but don't have an
   -- expandable unfolding, such as NOINLINE bindings. They all get a top sig
-  | isLocalId id
-  = assertPpr (isDataStructure id) (ppr id) topCprType
+  | isLocalId id'
+  = assertPpr (isDataStructure id') (ppr id') topCprType
   -- See Note [CPR for DataCon wrappers]
-  | Just rhs <- dataConWrapUnfolding_maybe id
+  | Just rhs <- dataConWrapUnfolding_maybe id'
   = fst $ cprAnalApp env rhs args
   -- DataCon worker
-  | Just con <- isDataConWorkId_maybe id
+  | Just con <- isDataConWorkId_maybe id'
   = cprTransformDataConWork env con args
   -- Imported function
   | otherwise
-  = applyCprTy (getCprSig (idCprSig id)) (length args)
+  = applyCprTy (getCprSig (idCprSig id')) (length args)
 
 -- | Precise, hand-written CPR transformers for select Ids
 cprTransformBespoke :: Id -> [(CprType, CoreArg)] -> Maybe CprType
-cprTransformBespoke id args
+cprTransformBespoke id' args
   -- See Note [Simplification of runRW#] in GHC.CoreToStg.Prep
-  | idUnique id == runRWKey    -- `runRW (\s -> e)`
+  | idUnique id' == runRWKey    -- `runRW (\s -> e)`
   , [(arg_ty, _arg)] <- args   -- `\s -> e` has CPR type `arg` (e.g. `. -> 2`)
   = Just $ applyCprTy arg_ty 1 -- `e` has CPR type `2`
   | otherwise
@@ -426,22 +426,22 @@ cprFix :: AnalEnv                    -- Does not include bindings for this bindi
 cprFix orig_env orig_pairs
   = loop 1 init_env init_pairs
   where
-    init_sig id
+    init_sig id''
       -- See Note [CPR for data structures]
       -- Don't set the sig to bottom in this case, because cprAnalBind won't
       -- update it to something reasonable. Result: Assertion error in WW
-      | isDataStructure id || isDFunId id = topCprSig
+      | isDataStructure id'' || isDFunId id'' = topCprSig
       | otherwise                         = mkCprSig 0 botCpr
     -- See Note [Initialising strictness] in GHC.Core.Opt.DmdAnal
     orig_virgin = ae_virgin orig_env
-    init_pairs | orig_virgin  = [(setIdCprSig id (init_sig id), rhs) | (id, rhs) <- orig_pairs ]
+    init_pairs | orig_virgin  = [(setIdCprSig id1 (init_sig id1), rhs) | (id1, rhs) <- orig_pairs ]
                | otherwise    = orig_pairs
     init_env = extendSigEnvFromIds orig_env (map fst init_pairs)
 
     -- If fixed-point iteration does not yield a result we use this instead
     -- See Note [Safe abortion in the fixed-point iteration]
     abort :: (AnalEnv, [(Id,CoreExpr)])
-    abort = step (nonVirgin orig_env) [(setIdCprSig id topCprSig, rhs) | (id, rhs) <- orig_pairs ]
+    abort = step (nonVirgin orig_env) [(setIdCprSig id2 topCprSig, rhs) | (id2, rhs) <- orig_pairs ]
 
     -- The fixed-point varies the idCprSig field of the binders and and their
     -- entries in the AnalEnv, and terminates if that annotation does not change
@@ -462,9 +462,9 @@ cprFix orig_env orig_pairs
     step :: AnalEnv -> [(Id, CoreExpr)] -> (AnalEnv, [(Id, CoreExpr)])
     step env pairs = mapAccumL go env pairs
       where
-        go env (id, rhs) = (env', (id', rhs'))
+        go env'' (id3, rhs) = (env', (id', rhs'))
           where
-            (id', rhs', env') = cprAnalBind env id rhs
+            (id', rhs', env') = cprAnalBind env'' id3 rhs
 
 {-
 Note [Dead code may contain type confusions]
@@ -535,15 +535,15 @@ cprAnalBind
   -> Id
   -> CoreExpr
   -> (Id, CoreExpr, AnalEnv)
-cprAnalBind env id rhs
-  | isDFunId id -- Never give DFuns the CPR property; we'll never save allocs.
-  = (id,  rhs,  extendSigEnv env id topCprSig)
+cprAnalBind env id' rhs
+  | isDFunId id' -- Never give DFuns the CPR property; we'll never save allocs.
+  = (id',  rhs,  extendSigEnv env id' topCprSig)
   -- See Note [CPR for data structures]
-  | isDataStructure id -- Data structure => no code => no need to analyse rhs
-  = (id,  rhs,  env)
+  | isDataStructure id' -- Data structure => no code => no need to analyse rhs
+  = (id',  rhs,  env)
   | otherwise
   = -- pprTrace "cprAnalBind" (ppr id <+> ppr sig <+> ppr sig')
-    (id `setIdCprSig` sig',       rhs', env')
+    (id' `setIdCprSig` sig',       rhs', env')
   where
     (rhs_ty, rhs')  = cprAnal env rhs
     -- possibly trim thunk CPR info
@@ -553,32 +553,32 @@ cprAnalBind env id rhs
       | stays_thunk          = trimCprTy rhs_ty
       | otherwise            = rhs_ty
     -- See Note [Arity trimming for CPR signatures]
-    sig  = mkCprSigForArity (idArity id) rhs_ty'
+    sig  = mkCprSigForArity (idArity id') rhs_ty'
     -- See Note [OPAQUE pragma]
     -- See Note [The OPAQUE pragma and avoiding the reboxing of results]
-    sig' | isOpaquePragma (idInlinePragma id) = topCprSig
+    sig' | isOpaquePragma (idInlinePragma id') = topCprSig
          | otherwise                          = sig
-    env' = extendSigEnv env id sig'
+    env' = extendSigEnv env id' sig'
 
     -- See Note [CPR for thunks]
     stays_thunk = is_thunk && not_strict
-    is_thunk    = not (exprIsHNF rhs) && not (isJoinId id)
-    not_strict  = not (isStrUsedDmd (idDemandInfo id))
+    is_thunk    = not (exprIsHNF rhs) && not (isJoinId id')
+    not_strict  = not (isStrUsedDmd (idDemandInfo id'))
 
 isDataStructure :: Id -> Bool
 -- See Note [CPR for data structures]
-isDataStructure id =
-  not (isJoinId id) && idArity id == 0 && isEvaldUnfolding (idUnfolding id)
+isDataStructure id' =
+  not (isJoinId id') && idArity id' == 0 && isEvaldUnfolding (idUnfolding id')
 
 -- | Returns an expandable unfolding
 -- (See Note [exprIsExpandable] in "GHC.Core.Utils") that has
 -- So effectively is a constructor application.
 cprDataStructureUnfolding_maybe :: Id -> Maybe CoreExpr
-cprDataStructureUnfolding_maybe id
+cprDataStructureUnfolding_maybe id'
   -- There are only FinalPhase Simplifier runs after CPR analysis
-  | activeInFinalPhase (idInlineActivation id)
-  , isDataStructure id
-  = expandUnfolding_maybe (idUnfolding id)
+  | activeInFinalPhase (idInlineActivation id')
+  , isDataStructure id'
+  = expandUnfolding_maybe (idUnfolding id')
   | otherwise
   = Nothing
 
@@ -713,32 +713,32 @@ modifySigEnv f env = env { ae_sigs = f (ae_sigs env) }
 
 lookupSigEnv :: AnalEnv -> Id -> Maybe CprSig
 -- See Note [Efficient Top sigs in SigEnv]
-lookupSigEnv AE{ae_sigs = SE tops sigs} id
-  | id `elemUnVarSet` tops = Just topCprSig
-  | otherwise              = lookupVarEnv sigs id
+lookupSigEnv AE{ae_sigs = SE tops sigs} id'
+  | id' `elemUnVarSet` tops = Just topCprSig
+  | otherwise              = lookupVarEnv sigs id'
 
 extendSigEnv :: AnalEnv -> Id -> CprSig -> AnalEnv
 -- See Note [Efficient Top sigs in SigEnv]
-extendSigEnv env id sig
+extendSigEnv env id' sig
   | isTopCprSig sig
-  = modifySigEnv (\se -> se{se_tops = extendUnVarSet id (se_tops se)}) env
+  = modifySigEnv (\se -> se{se_tops = extendUnVarSet id' (se_tops se)}) env
   | otherwise
-  = modifySigEnv (\se -> se{se_sigs = extendVarEnv (se_sigs se) id sig}) env
+  = modifySigEnv (\se -> se{se_sigs = extendVarEnv (se_sigs se) id' sig}) env
 
 -- | Extend an environment with the (Id, CPR sig) pairs
 extendSigEnvList :: AnalEnv -> [(Id, CprSig)] -> AnalEnv
 extendSigEnvList env ids_cprs
-  = foldl' (\env (id, sig) -> extendSigEnv env id sig) env ids_cprs
+  = foldl' (\env' (id', sig) -> extendSigEnv env' id' sig) env ids_cprs
 
 -- | Extend an environment with the CPR sigs attached to the ids
 extendSigEnvFromIds :: AnalEnv -> [Id] -> AnalEnv
 extendSigEnvFromIds env ids
-  = foldl' (\env id -> extendSigEnv env id (idCprSig id)) env ids
+  = foldl' (\env' id' -> extendSigEnv env' id' (idCprSig id')) env ids
 
 -- | Extend an environment with the same CPR sig for all ids
 extendSigEnvAllSame :: AnalEnv -> [Id] -> CprSig -> AnalEnv
 extendSigEnvAllSame env ids sig
-  = foldl' (\env id -> extendSigEnv env id sig) env ids
+  = foldl' (\env' id' -> extendSigEnv env' id' sig) env ids
 
 nonVirgin :: AnalEnv -> AnalEnv
 nonVirgin env = env { ae_virgin = False }
@@ -749,8 +749,8 @@ nonVirgin env = env { ae_virgin = False }
 -- anticipating the unboxing done by worker/wrapper.
 -- See Note [CPR for binders that will be unboxed].
 extendSigEnvForArg :: AnalEnv -> Id -> AnalEnv
-extendSigEnvForArg env id
-  = extendSigEnv env id (CprSig (argCprType (idDemandInfo id)))
+extendSigEnvForArg env id'
+  = extendSigEnv env id' (CprSig (argCprType (idDemandInfo id')))
 
 -- | Produces a 'CprType' according to how a strict argument will be unboxed.
 -- Examples:

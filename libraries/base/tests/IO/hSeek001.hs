@@ -18,8 +18,8 @@ main = do
     w <- hGetChar h
     putStr (w:"\n")
     hSeek h RelativeSeek 2
-    z <- hGetChar h
-    putStr (z:"\n")
+    z' <- hGetChar h
+    putStr (z':"\n")
     hSeek h AbsoluteSeek (0)
     a <- hGetChar h
     putStr (a:"\n")
@@ -27,6 +27,6 @@ main = do
     k <- hGetChar h
     putStr (k:"\n")
     hSeek h AbsoluteSeek (25)
-    z <- hGetChar h
-    putStr (z:"\n")
+    z'' <- hGetChar h
+    putStr (z'':"\n")
     hClose h

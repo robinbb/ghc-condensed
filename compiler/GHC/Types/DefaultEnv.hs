@@ -93,7 +93,7 @@ data DefaultProvenance
 instance Outputable DefaultProvenance where
   ppr (DP_Local loc h98) = ppr loc <> (if h98 then text " (H98)" else empty)
   ppr DP_Builtin         = text "built-in"
-  ppr (DP_Imported mod)  = ppr mod
+  ppr (DP_Imported mod')  = ppr mod'
 
 isHaskell2010Default :: DefaultProvenance -> Bool
 isHaskell2010Default = \case

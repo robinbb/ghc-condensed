@@ -602,8 +602,8 @@ property_lazy_decode_error =
                     (\_ -> (B.pack [1], SignatureALG HashSHA256 PubKeyALG_RSA, ()))
                     cert
     -- replace the first character of the first UTCTime with a non-ASCII byte
-    (before, after) = B.breakSubstring (B.pack [0x17, 0x0d]) encoded
-    corrupted = before <> B.pack [0x17, 0x0d, 0xff] <> B.drop 3 after
+    (before, after') = B.breakSubstring (B.pack [0x17, 0x0d]) encoded
+    corrupted = before <> B.pack [0x17, 0x0d, 0xff] <> B.drop 3 after'
 
 property_extension_id :: (Show e, Eq e, Extension e) => e -> Bool
 property_extension_id e = case extDecode (extEncode e) of

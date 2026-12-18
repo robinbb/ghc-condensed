@@ -66,8 +66,8 @@ main' instr
         = rqts
           where
           ( _ , _ , rqts ) = edits
-          edits = proof_edit default_ds ( split '\n' args ) (instr , rsps , [1..])
-          default_ds = "" --home ++ "/VTS"
+          edits = proof_edit default_ds' ( split '\n' args ) (instr , rsps , [1..])
+          default_ds' = "" --home ++ "/VTS"
           args = "" -- temp test
           rsps = [0..] -- dummy response list
 
@@ -102,12 +102,12 @@ goto_next tr@(TreeSt t _ _)
         = tree_top tr /./
           (\ tr' -> case tree_search incomplete_tree False t of
                         ((iL,_):_) -> reTurn ( tree_goto iL tr )
-                        _          -> case search_tree of
+                        _          -> case search_tree' of
                                           ((iL,_):_) -> reTurn(tree_goto iL tr')
                                           _          -> reTurn tr
                                       where
                                       (TreeSt t' _ _) = tr'
-                                      search_tree = tree_search
+                                      search_tree' = tree_search
                                                       incomplete_tree False t' )
 
 
@@ -195,7 +195,7 @@ triv_tac = triv auto_tac
 edit = editor tree_cmdL initialize update_state my_quit finish
 
 
-proof_edit default_ds argL
+proof_edit default_ds' argL
 --	= getops "d:s:t:" argL
         = exp ( [] , [] ) --('t',SOME "Trm")], ["hello"]) --temp arg parse
           where
@@ -204,4 +204,4 @@ proof_edit default_ds argL
                   `handle`
                   err_handler
           err_handler mesg = x_error mesg /./
-                             ( \ _ -> proof_edit default_ds argL )
+                             ( \ _ -> proof_edit default_ds' argL )

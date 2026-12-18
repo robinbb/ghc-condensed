@@ -373,9 +373,9 @@ data RoughMap a
   deriving (Functor)
 
 instance Outputable a => Outputable (RoughMap a) where
-  ppr (RM empty known unknown) =
+  ppr (RM empty' known unknown) =
       vcat [text "RM"
-           , nest 2 (vcat [ text "Empty:" <+> ppr empty
+           , nest 2 (vcat [ text "Empty:" <+> ppr empty'
                           , text "Known:" <+> ppr known
                           , text "Unknown:" <+> ppr unknown])]
   ppr RMEmpty = text "{}"
@@ -426,9 +426,9 @@ lookupRM' (RML_WildCard : tcs)    rm  =
      , bagToList (rm_empty rm) ++ u_u ++ u )
   where
      add_one :: RoughMap a -> (Bag a, [a]) -> (Bag a, [a])
-     add_one rm ~(m2, u2) = (m1 `unionBags` m2, u1 ++ u2)
+     add_one rm' ~(m2, u2) = (m1 `unionBags` m2, u1 ++ u2)
                           where
-                            (m1,u1) = lookupRM' tcs rm
+                            (m1,u1) = lookupRM' tcs rm'
 
 unionRM :: RoughMap a -> RoughMap a -> RoughMap a
 unionRM RMEmpty a = a
@@ -459,19 +459,19 @@ insertRM (RM_WildCard : ks) v rm@(RM {}) =
 
 filterRM :: (a -> Bool) -> RoughMap a -> RoughMap a
 filterRM _ RMEmpty = RMEmpty
-filterRM pred rm =
+filterRM pred' rm =
     normalise $ RM {
-      rm_empty = filterBag pred (rm_empty rm),
-      rm_known = mapDNameEnv (filterRM pred) (rm_known rm),
-      rm_wild = filterRM pred (rm_wild rm)
+      rm_empty = filterBag pred' (rm_empty rm),
+      rm_known = mapDNameEnv (filterRM pred') (rm_known rm),
+      rm_wild = filterRM pred' (rm_wild rm)
     }
 
 -- | Place a 'RoughMap' in normal form, turning all empty 'RM's into
 -- 'RMEmpty's. Necessary after removing items.
 normalise :: RoughMap a -> RoughMap a
 normalise RMEmpty = RMEmpty
-normalise (RM empty known RMEmpty)
-  | isEmptyBag empty
+normalise (RM empty' known RMEmpty)
+  | isEmptyBag empty'
   , isEmptyDNameEnv known = RMEmpty
 normalise rm = rm
 
@@ -479,18 +479,18 @@ normalise rm = rm
 -- predicate.
 filterMatchingRM :: (a -> Bool) -> [RoughMatchTc] -> RoughMap a -> RoughMap a
 filterMatchingRM _    _  RMEmpty = RMEmpty
-filterMatchingRM pred [] rm      = filterRM pred rm
-filterMatchingRM pred (RM_KnownTc tc : tcs) rm =
+filterMatchingRM pred' [] rm      = filterRM pred' rm
+filterMatchingRM pred' (RM_KnownTc tc : tcs) rm =
     normalise $ RM {
-      rm_empty = filterBag pred (rm_empty rm),
-      rm_known = alterDNameEnv (join . fmap (dropEmpty . filterMatchingRM pred tcs)) (rm_known rm) tc,
-      rm_wild = filterMatchingRM pred tcs (rm_wild rm)
+      rm_empty = filterBag pred' (rm_empty rm),
+      rm_known = alterDNameEnv (join . fmap (dropEmpty . filterMatchingRM pred' tcs)) (rm_known rm) tc,
+      rm_wild = filterMatchingRM pred' tcs (rm_wild rm)
     }
-filterMatchingRM pred (RM_WildCard : tcs) rm =
+filterMatchingRM pred' (RM_WildCard : tcs) rm =
     normalise $ RM {
-      rm_empty = filterBag pred (rm_empty rm),
-      rm_known = mapDNameEnv (filterMatchingRM pred tcs) (rm_known rm),
-      rm_wild = filterMatchingRM pred tcs (rm_wild rm)
+      rm_empty = filterBag pred' (rm_empty rm),
+      rm_known = mapDNameEnv (filterMatchingRM pred' tcs) (rm_known rm),
+      rm_wild = filterMatchingRM pred' tcs (rm_wild rm)
     }
 
 dropEmpty :: RoughMap a -> Maybe (RoughMap a)
@@ -506,7 +506,7 @@ foldRM f = go
     -- N.B. local worker ensures that the loop can be specialised to the fold
     -- function.
     go z RMEmpty = z
-    go z (RM{ rm_wild = unk, rm_known = known, rm_empty = empty}) =
+    go z (RM{ rm_wild = unk, rm_known = known, rm_empty = empty'}) =
       foldr
         f
         (foldDNameEnv
@@ -514,7 +514,7 @@ foldRM f = go
            (go z unk)
            known
         )
-        empty
+        empty'
 
 nonDetStrictFoldRM :: (b -> a -> b) -> b -> RoughMap a -> b
 nonDetStrictFoldRM f = go

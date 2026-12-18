@@ -73,7 +73,7 @@ readField :: Binary a => FieldName -> ExtensibleFields -> IO (Maybe a)
 readField name = readFieldWith name get
 
 readFieldWith :: FieldName -> (ReadBinHandle -> IO a) -> ExtensibleFields -> IO (Maybe a)
-readFieldWith name read fields = sequence $ ((read =<<) . dataHandle) <$>
+readFieldWith name read' fields = sequence $ ((read' =<<) . dataHandle) <$>
   Map.lookup name (getExtensibleFields fields)
 
 --------------------------------------------------------------------------------

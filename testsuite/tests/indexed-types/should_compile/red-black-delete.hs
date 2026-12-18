@@ -104,8 +104,8 @@ member :: (Ord a) => a -> RBSet a -> Bool
 member x (Root t) = aux x t where
   aux :: Ord a => a -> CT n c a -> Bool
   aux _ E = False
-  aux x (T _ l y r) | x < y     = aux x l
-                    | x > y     = aux x r
+  aux x' (T _ l y r) | x' < y     = aux x' l
+                    | x' > y     = aux x' r
                     | otherwise = True
 
 elements :: Ord a => RBSet a -> [a]
@@ -119,14 +119,14 @@ elements (Root t) = aux t [] where
 insert :: (Ord a) => a -> RBSet a -> RBSet a
 insert x (Root s) = blacken (ins x s)
  where ins :: Ord a => a -> CT n c a -> IR n a
-       ins x E = IN R E x E
-       ins x (T color a y b) | x < y     = balanceL color (ins x a) y b
-                               | x > y     = balanceR color a y (ins x b)
+       ins x' E = IN R E x' E
+       ins x'' (T color a y b) | x'' < y     = balanceL color (ins x'' a) y b
+                               | x'' > y     = balanceR color a y (ins x'' b)
                                | otherwise = (IN color a y b)
 
 
        blacken :: IR n a -> RBSet a
-       blacken (IN _ a x b) = Root (T B a x b)
+       blacken (IN _ a x1 b) = Root (T B a x1 b)
 
 -- an intermediate data structure that temporarily violates the
 -- red-black tree invariants during insertion. (IR stands for infra-red).
@@ -165,21 +165,21 @@ balanceR _ _ _ _ = error "balanceR: unexpected arguments"
 delete :: (Ord a) => a -> RBSet a -> RBSet a
 delete x (Root s) = blacken (del x s)
  where blacken :: DT n a -> RBSet a
-       blacken (DT B a x b)  = Root (T B a x b)
-       blacken (DT BB a x b) = Root (T B a x b)
+       blacken (DT B a x' b)  = Root (T B a x' b)
+       blacken (DT BB a x'' b) = Root (T B a x'' b)
        blacken DE  = Root E
        blacken DEE = Root E
        -- note: del always produces a black or
        -- double black tree. These last two cases are unreachable
        -- but it may be difficult to prove it.
-       blacken (DT R a x b) = Root (T B a x b)
-       blacken (DT NB a x b) = Root (T B a x b)
+       blacken (DT R a x1 b) = Root (T B a x1 b)
+       blacken (DT NB a x2 b) = Root (T B a x2 b)
 
        del :: Ord a => a -> CT n c a -> DT n a
        del _ E = DE
-       del x s@(T color a y b) | x < y     = bubbleL color (del x a) y b
-                               | x > y     = bubbleR color a y (del x b)
-                               | otherwise = remove s
+       del x3 s'@(T color a y b) | x3 < y     = bubbleL color (del x3 a) y b
+                               | x3 > y     = bubbleR color a y (del x3 b)
+                               | otherwise = remove s'
 
 
 -- deletion tree, the result of del

@@ -44,39 +44,39 @@ annotateBlock :: Env -> Block CmmNode e x -> Block CmmNode e x
 annotateBlock env = mapBlockList (annotateNode env)
 
 annotateNode :: Env -> CmmNode e x -> Block CmmNode e x
-annotateNode env node =
-    case node of
-      CmmEntry{}              -> BlockCO node BNil
-      CmmComment{}            -> BMiddle node
-      CmmTick{}               -> BMiddle node
-      CmmUnwind{}             -> BMiddle node
-      CmmAssign{}             -> annotateNodeOO env node
+annotateNode env node'' =
+    case node'' of
+      CmmEntry{}              -> BlockCO node'' BNil
+      CmmComment{}            -> BMiddle node''
+      CmmTick{}               -> BMiddle node''
+      CmmUnwind{}             -> BMiddle node''
+      CmmAssign{}             -> annotateNodeOO env node''
       -- TODO: Track unaligned stores
-      CmmStore _ _ Unaligned  -> annotateNodeOO env node
+      CmmStore _ _ Unaligned  -> annotateNodeOO env node''
       CmmStore lhs rhs NaturallyAligned  ->
           let ty = cmmExprType (platform env) rhs
               rhs_nodes = annotateLoads env (collectExprLoads rhs)
               lhs_nodes = annotateLoads env (collectExprLoads lhs)
               st        = tsanStore env ty lhs
-          in rhs_nodes `blockAppend` lhs_nodes `blockAppend` st `blockSnoc` node
+          in rhs_nodes `blockAppend` lhs_nodes `blockAppend` st `blockSnoc` node''
       CmmUnsafeForeignCall (PrimTarget op) formals args ->
-          let node' = fromMaybe (BMiddle node) (annotatePrim env op formals args)
+          let node' = fromMaybe (BMiddle node'') (annotatePrim env op formals args)
               arg_nodes = blockConcat $ map (annotateExpr env) args
           in arg_nodes `blockAppend` node'
-      CmmUnsafeForeignCall{}  -> annotateNodeOO env node
-      CmmBranch{}             -> annotateNodeOC env node
-      CmmCondBranch{}         -> annotateNodeOC env node
-      CmmSwitch{}             -> annotateNodeOC env node
-      CmmCall{}               -> annotateNodeOC env node
-      CmmForeignCall{}        -> annotateNodeOC env node
+      CmmUnsafeForeignCall{}  -> annotateNodeOO env node''
+      CmmBranch{}             -> annotateNodeOC env node''
+      CmmCondBranch{}         -> annotateNodeOC env node''
+      CmmSwitch{}             -> annotateNodeOC env node''
+      CmmCall{}               -> annotateNodeOC env node''
+      CmmForeignCall{}        -> annotateNodeOC env node''
 
 annotateNodeOO :: Env -> CmmNode O O -> Block CmmNode O O
-annotateNodeOO env node =
-    annotateLoads env (collectLoadsNode node) `blockSnoc` node
+annotateNodeOO env node' =
+    annotateLoads env (collectLoadsNode node') `blockSnoc` node'
 
 annotateNodeOC :: Env -> CmmNode O C -> Block CmmNode O C
-annotateNodeOC env node =
-    annotateLoads env (collectLoadsNode node) `blockJoinTail` node
+annotateNodeOC env node' =
+    annotateLoads env (collectLoadsNode node') `blockJoinTail` node'
 
 annotateExpr :: Env -> CmmExpr -> Block CmmNode O O
 annotateExpr env expr =
@@ -93,8 +93,8 @@ annotateLoads env loads =
     ]
 
 collectLoadsNode :: CmmNode e x -> [Load]
-collectLoadsNode node =
-    foldExp (\exp rest -> collectExprLoads exp ++ rest) node []
+collectLoadsNode node' =
+    foldExp (\exp' rest -> collectExprLoads exp' ++ rest) node' []
 
 -- | Collect all of the memory locations loaded from by a 'CmmExpr'.
 collectExprLoads :: CmmExpr -> [Load]
@@ -173,9 +173,9 @@ saveRestoreCallerRegs us platform =
             let ty = globalRegSpillType platform reg
                 greg = CmmGlobal (GlobalRegUse reg ty)
                 lreg = CmmLocal (LocalReg u ty)
-                save = CmmAssign lreg (CmmReg greg)
-                restore = CmmAssign greg (CmmReg lreg)
-            in (save, restore)
+                save' = CmmAssign lreg (CmmReg greg)
+                restore' = CmmAssign greg (CmmReg lreg)
+            in (save', restore')
 
     (save_nodes, restore_nodes) = unzip nodes
     save = blockFromList save_nodes

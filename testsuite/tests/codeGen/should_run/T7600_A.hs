@@ -53,8 +53,8 @@ doubleToWord64 d
    = runST (do
         arr <- newArray_ ((0::Int),0)
         writeArray arr 0 d
-        arr <- castDoubleToWord64Array arr
-        readArray arr 0
+        arr' <- castDoubleToWord64Array arr
+        readArray arr' 0
      )
 
 castFloatToWord64Array :: STUArray s Int Float -> ST s (STUArray s Int Word64)

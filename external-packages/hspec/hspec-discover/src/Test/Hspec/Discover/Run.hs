@@ -88,7 +88,7 @@ pathToModule :: FilePath -> String
 pathToModule f = toUpper m:ms
   where
     fileName = maybe (error "last: empty list") NE.last (NE.nonEmpty (splitDirectories f))
-    (m, ms) = case takeWhile (/= '.') fileName of { m:ms -> (m, ms); _ -> error "m: unexpected value" }
+    (m, ms) = case takeWhile (/= '.') fileName of { m':ms' -> (m', ms'); _ -> error "m: unexpected value" }
 
 driverWithFormatter :: String -> ShowS
 driverWithFormatter f =

@@ -99,7 +99,7 @@ emptyBlock = BNil
 
 blockCons :: n O O -> Block n O x -> Block n O x
 blockCons n b = case b of
-  BlockOC b l  -> (BlockOC $! (n `blockCons` b)) l
+  BlockOC b' l  -> (BlockOC $! (n `blockCons` b')) l
   BNil{}    -> BMiddle n
   BMiddle{} -> n `BCons` b
   BCat{}    -> n `BCons` b
@@ -108,7 +108,7 @@ blockCons n b = case b of
 
 blockSnoc :: Block n e O -> n O O -> Block n e O
 blockSnoc b n = case b of
-  BlockCO f b -> BlockCO f $! (b `blockSnoc` n)
+  BlockCO f b' -> BlockCO f $! (b' `blockSnoc` n)
   BNil{}      -> BMiddle n
   BMiddle{}   -> b `BSnoc` n
   BCat{}      -> b `BSnoc` n
@@ -230,7 +230,7 @@ cat x y = case x of
 -- Mapping
 
 -- | map a function over the nodes of a 'Block'
-mapBlock :: (forall e x. n e x -> n' e x) -> Block n e x -> Block n' e x
+mapBlock :: (forall e' x'. n e' x' -> n' e' x') -> Block n e x -> Block n' e x
 mapBlock f (BlockCO n b  ) = BlockCO (f n) (mapBlock f b)
 mapBlock f (BlockOC   b n) = BlockOC       (mapBlock f b) (f n)
 mapBlock f (BlockCC n b m) = BlockCC (f n) (mapBlock f b) (f m)
@@ -241,7 +241,7 @@ mapBlock f (BSnoc b n)     = BSnoc   (mapBlock f b)  (f n)
 mapBlock f (BCons n b)     = BCons   (f n)  (mapBlock f b)
 
 -- | A strict 'mapBlock'
-mapBlock' :: (forall e x. n e x -> n' e x) -> (Block n e x -> Block n' e x)
+mapBlock' :: (forall e' x'. n e' x' -> n' e' x') -> (Block n e x -> Block n' e x)
 mapBlock' f = mapBlock3' (f, f, f)
 
 -- | map over a block, with different functions to apply to first nodes,
@@ -253,10 +253,10 @@ mapBlock3' :: forall n n' e x .
                n O C -> n' O C)
           -> Block n e x -> Block n' e x
 mapBlock3' (f, m, l) b = go b
-  where go :: forall e x . Block n e x -> Block n' e x
-        go (BlockOC b y)   = (BlockOC $! go b) $! l y
-        go (BlockCO x b)   = (BlockCO $! f x) $! (go b)
-        go (BlockCC x b y) = ((BlockCC $! f x) $! go b) $! (l y)
+  where go :: forall e' x' . Block n e' x' -> Block n' e' x'
+        go (BlockOC b' y)   = (BlockOC $! go b') $! l y
+        go (BlockCO x b'')   = (BlockCO $! f x) $! (go b'')
+        go (BlockCC x b1 y) = ((BlockCC $! f x) $! go b1) $! (l y)
         go BNil            = BNil
         go (BMiddle n)     = BMiddle $! m n
         go (BCat x y)      = (BCat $! go x) $! (go y)
@@ -288,31 +288,31 @@ foldBlockNodesB  :: forall n a .
 
 foldBlockNodesF3 (ff, fm, fl) = block
   where block :: forall e x . Block n e x -> IndexedCO e a b -> IndexedCO x c b
-        block (BlockCO f b  )   = ff f `cat` block b
-        block (BlockCC f b l)   = ff f `cat` block b `cat` fl l
-        block (BlockOC   b l)   =            block b `cat` fl l
+        block (BlockCO f b  )   = ff f `cat'` block b
+        block (BlockCC f b l)   = ff f `cat'` block b `cat'` fl l
+        block (BlockOC   b l)   =            block b `cat'` fl l
         block BNil              = id
         block (BMiddle node)    = fm node
-        block (b1 `BCat`    b2) = block b1 `cat` block b2
-        block (b1 `BSnoc` n)    = block b1 `cat` fm n
-        block (n `BCons` b2)    = fm n `cat` block b2
-        cat :: forall a b c. (a -> b) -> (b -> c) -> a -> c
-        cat f f' = f' . f
+        block (b1 `BCat`    b2) = block b1 `cat'` block b2
+        block (b1 `BSnoc` n)    = block b1 `cat'` fm n
+        block (n `BCons` b2)    = fm n `cat'` block b2
+        cat' :: forall a' b' c'. (a' -> b') -> (b' -> c') -> a' -> c'
+        cat' f f' = f' . f
 
 foldBlockNodesF f = foldBlockNodesF3 (f, f, f)
 
 foldBlockNodesB3 (ff, fm, fl) = block
   where block :: forall e x . Block n e x -> IndexedCO x a b -> IndexedCO e c b
-        block (BlockCO f b  )   = ff f `cat` block b
-        block (BlockCC f b l)   = ff f `cat` block b `cat` fl l
-        block (BlockOC   b l)   =            block b `cat` fl l
+        block (BlockCO f b  )   = ff f `cat'` block b
+        block (BlockCC f b l)   = ff f `cat'` block b `cat'` fl l
+        block (BlockOC   b l)   =            block b `cat'` fl l
         block BNil              = id
         block (BMiddle node)    = fm node
-        block (b1 `BCat`    b2) = block b1 `cat` block b2
-        block (b1 `BSnoc` n)    = block b1 `cat` fm n
-        block (n `BCons` b2)    = fm n `cat` block b2
-        cat :: forall a b c. (b -> c) -> (a -> b) -> a -> c
-        cat f f' = f . f'
+        block (b1 `BCat`    b2) = block b1 `cat'` block b2
+        block (b1 `BSnoc` n)    = block b1 `cat'` fm n
+        block (n `BCons` b2)    = fm n `cat'` block b2
+        cat' :: forall a' b' c'. (b' -> c') -> (a' -> b') -> a' -> c'
+        cat' f f' = f . f'
 
 foldBlockNodesB f = foldBlockNodesB3 (f, f, f)
 

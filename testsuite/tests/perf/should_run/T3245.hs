@@ -47,9 +47,9 @@ main = do
   doTime $ count1 x
   putStrLn ""
   putStrLn "count2"
-  let x = map (Any . (:[])) list
-  doTime $ count1 x
-  doTime $ count1 x
-  doTime $ count1 x
+  let x' = map (Any . (:[])) list
+  doTime $ count1 x'
+  doTime $ count1 x'
+  doTime $ count1 x'
 
 data T = MkT

@@ -121,10 +121,10 @@ cMacStar' k s = go (lcmac (B.replicate bSize 0)) s
   where
        bSize = blockSizeBytes `for` k
        lcmac = cMacWithSubK' k (cMacSubk k)
-       go s [] = s
-       go s [x] | (B.length x) >= bSize = lcmac $ zwp' x $ fst $ B.unfoldrN (B.length x) (xorend bSize) (B.length x,B.unpack s)
-                | otherwise = lcmac $ zwp' (dblB s) (fst $ B.unfoldrN bSize cMacPad (B.unpack x,True,bSize))
-       go s (x:xs) = go (zwp' (dblB s) (lcmac x)) xs 
+       go s' [] = s'
+       go s'' [x] | (B.length x) >= bSize = lcmac $ zwp' x $ fst $ B.unfoldrN (B.length x) (xorend bSize) (B.length x,B.unpack s'')
+                | otherwise = lcmac $ zwp' (dblB s'') (fst $ B.unfoldrN bSize cMacPad (B.unpack x,True,bSize))
+       go s1 (x:xs) = go (zwp' (dblB s1) (lcmac x)) xs 
 
 -- |Generate the xor stream for the last step of the CMAC* algorithm
 xorend  :: Int -> (Int,[Word8]) -> Maybe (Word8,(Int,[Word8]))
@@ -137,12 +137,12 @@ xorend _ _ = error "xorend: unexpected arguments"
 dblw :: Bool -> (Int,[Int],Bool) -> Word8 -> ((Int,[Int],Bool), Word8)
 dblw hb (i,xs,b) w = dblw' hb
   where
-       slw True w = (setBit (shift w 1) 0)
-       slw False w = (clearBit (shift w 1) 0)
-       cpolyw i [] w = ((i+8,[]),w)
-       cpolyw i (x:xs) w
-         | x < i +8 = (\(a,b) -> (a,complementBit b (x-i))) $ cpolyw i xs w
-         |otherwise = ((i+8,(x:xs)),w)
+       slw True w1 = (setBit (shift w1 1) 0)
+       slw False w2 = (clearBit (shift w2 1) 0)
+       cpolyw i'' [] w3 = ((i''+8,[]),w3)
+       cpolyw i1 (x:xs'') w4
+         | x < i1 +8 = (\(a,b'') -> (a,complementBit b'' (x-i1))) $ cpolyw i1 xs'' w4
+         |otherwise = ((i1+8,(x:xs'')),w4)
        b' = testBit w 7
        w' = slw b w
        ((i',xs'),w'') = cpolyw i xs w'
@@ -174,11 +174,11 @@ encodeB :: (Ord a,Num a) => a -> Integer -> B.ByteString
 encodeB k n = B.pack $ if lr > k then takel (lr - k) r else pad (k - lr) r
   where
        go 0 xs = xs 
-       go n xs = go (shift n (-8)) (fromInteger (n .&. 255) : xs)
+       go n' xs = go (shift n' (-8)) (fromInteger (n' .&. 255) : xs)
        pad 0 xs = xs
-       pad n xs = 0 : pad (n-1) xs
+       pad n'' xs = 0 : pad (n''-1) xs
        takel 0 xs = xs
-       takel n (_:xs) = takel (n-1) xs
+       takel n1 (_:xs) = takel (n1-1) xs
        takel _ _ = error "takel: unexpected arguments"
        r = go n []
        lr = genericLength r
@@ -193,11 +193,11 @@ decodeL = L.foldl' (\acc w -> (shift acc 8) + toInteger(w)) 0
 encodeL :: (Ord a,Num a) => a -> Integer -> L.ByteString
 encodeL k n = L.pack $ if lr > k then takel (lr - k) r else pad (k - lr) r
   where go 0 xs = xs 
-        go n xs = go (shift n (-8)) (fromInteger (n .&. 255) : xs)
+        go n' xs = go (shift n' (-8)) (fromInteger (n' .&. 255) : xs)
         pad 0 xs = xs
-        pad n xs = 0 : pad (n-1) xs
+        pad n'' xs = 0 : pad (n''-1) xs
         takel 0 xs = xs
-        takel n (_:xs) = takel (n-1) xs
+        takel n1 (_:xs) = takel (n1-1) xs
         takel _ _ = error "takel: unexpected arguments"
         r = go n []
         lr = genericLength r

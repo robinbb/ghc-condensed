@@ -78,7 +78,7 @@ zipHeader e ss h = evalState (helper h) ss
    do cells  <- get
       string <- case cells of
                   []     -> return (e,x)
-                  (s:ss) -> put ss >> return (s,x)
+                  (s:ss') -> put ss' >> return (s,x)
       return $ Header string
   helper (Group s hs) =
    Group s `fmap` mapM helper hs

@@ -25,7 +25,7 @@ octalDigit a = a .&. 7 + 48
 {-# INLINE hexDigit #-}
 hexDigit :: (Bits a, Num a, Ord a) => a -> a
 hexDigit a = case a .&. 15 of
-  a ->
-    if a < 10
-      then a + 48
-      else a + 87
+  a' ->
+    if a' < 10
+      then a' + 48
+      else a' + 87

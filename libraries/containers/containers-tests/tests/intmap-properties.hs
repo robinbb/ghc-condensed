@@ -1414,12 +1414,12 @@ prop_mergeWithKeyModel xs ys
               where keep False _ = empty
                     keep True  m = m
 
-                    emulateMergeWithKey f keep_x keep_y
+                    emulateMergeWithKey f' keep_x' keep_y'
                       = Maybe.mapMaybe combine (sort $ List.union (List.map fst xs') (List.map fst ys'))
                         where combine k = case (List.lookup k xs', List.lookup k ys') of
-                                            (Nothing, Just y) -> if keep_y then Just (k, y) else Nothing
-                                            (Just x, Nothing) -> if keep_x then Just (k, x) else Nothing
-                                            (Just x, Just y) -> (\v -> (k, v)) `fmap` f k x y
+                                            (Nothing, Just y) -> if keep_y' then Just (k, y) else Nothing
+                                            (Just x, Nothing) -> if keep_x' then Just (k, x) else Nothing
+                                            (Just x, Just y) -> (\v -> (k, v)) `fmap` f' k x y
                                             (Nothing, Nothing) -> error "impossible"
 
           -- We prevent inlining testMergeWithKey to disable the SpecConstr
@@ -1441,8 +1441,8 @@ prop_merge miss1 miss2 match m1 m2 =
      mapMaybeWithKey (\k x -> runIdentity (runWhenMissing miss2' k x)) m2Only `union`
      mapMaybeWithKey (\k (x,y) -> runIdentity (runWhenMatched match' k x y)) m12Both)
   where
-    miss1' = whenMissing miss1
-    miss2' = whenMissing miss2
+    miss1' = whenMissing' miss1
+    miss2' = whenMissing' miss2
     match' = whenMatched match
 
     m = merge miss1' miss2' match' m1 m2
@@ -1451,7 +1451,7 @@ prop_merge miss1 miss2 match m1 m2 =
     m2Only = difference m2 m1
     m12Both = intersectionWith (,) m1 m2
 
-    whenMissing spec = case spec of
+    whenMissing' spec = case spec of
       DropMissing -> dropMissing
       PreserveMissing -> preserveMissing
       FilterMissing f -> filterMissing (applyFun2 f)
@@ -1485,8 +1485,8 @@ prop_mergeA miss1 miss2 match m1 m2 =
           fmap (\(k,x) -> fst (runWhenMissing miss2' k x)) (toList m2Only) ++
           fmap (\(k,(x,y)) -> fst (runWhenMatched match' k x y)) (toList m12Both)))
   where
-    miss1' = whenMissing miss1
-    miss2' = whenMissing miss2
+    miss1' = whenMissing' miss1
+    miss2' = whenMissing' miss2
     match' = whenMatched match
 
     (ks, m) = mergeA miss1' miss2' match' m1 m2
@@ -1495,7 +1495,7 @@ prop_mergeA miss1 miss2 match m1 m2 =
     m2Only = difference m2 m1
     m12Both = intersectionWith (,) m1 m2
 
-    whenMissing spec = case spec of
+    whenMissing' spec = case spec of
       DropMissing -> dropMissing
       PreserveMissing -> preserveMissing
       FilterMissing f -> filterAMissing (\k x -> ([k], applyFun2 f k x))
@@ -1766,7 +1766,7 @@ prop_foldr n ys = length ys > 0 ==>
       foldr (:) [] m == List.map snd (List.sort xs) &&
       foldrWithKey (\_ a b -> a + b) n m == List.foldr (+) n (List.map snd xs) &&
       foldrWithKey (\k _ b -> k + b) n m == List.foldr (+) n (List.map fst xs) &&
-      foldrWithKey (\k x xs -> (k,x):xs) [] m == List.sort xs
+      foldrWithKey (\k x xs' -> (k,x):xs') [] m == List.sort xs
 
 
 prop_foldr' :: Int -> [(Int, Int)] -> Property
@@ -1777,7 +1777,7 @@ prop_foldr' n ys = length ys > 0 ==>
       foldr' (:) [] m == List.map snd (List.sort xs) &&
       foldrWithKey' (\_ a b -> a + b) n m == List.foldr (+) n (List.map snd xs) &&
       foldrWithKey' (\k _ b -> k + b) n m == List.foldr (+) n (List.map fst xs) &&
-      foldrWithKey' (\k x xs -> (k,x):xs) [] m == List.sort xs
+      foldrWithKey' (\k x xs' -> (k,x):xs') [] m == List.sort xs
 
 prop_foldl :: Int -> [(Int, Int)] -> Property
 prop_foldl n ys = length ys > 0 ==>
@@ -1787,7 +1787,7 @@ prop_foldl n ys = length ys > 0 ==>
       foldl (flip (:)) [] m == reverse (List.map snd (List.sort xs)) &&
       foldlWithKey (\b _ a -> a + b) n m == List.foldr (+) n (List.map snd xs) &&
       foldlWithKey (\b k _ -> k + b) n m == List.foldr (+) n (List.map fst xs) &&
-      foldlWithKey (\xs k x -> (k,x):xs) [] m == reverse (List.sort xs)
+      foldlWithKey (\xs' k x -> (k,x):xs') [] m == reverse (List.sort xs)
 
 prop_foldl' :: Int -> [(Int, Int)] -> Property
 prop_foldl' n ys = length ys > 0 ==>
@@ -1797,7 +1797,7 @@ prop_foldl' n ys = length ys > 0 ==>
       foldl' (flip (:)) [] m == reverse (List.map snd (List.sort xs)) &&
       foldlWithKey' (\b _ a -> a + b) n m == List.foldr (+) n (List.map snd xs) &&
       foldlWithKey' (\b k _ -> k + b) n m == List.foldr (+) n (List.map fst xs) &&
-      foldlWithKey' (\xs k x -> (k,x):xs) [] m == reverse (List.sort xs)
+      foldlWithKey' (\xs' k x -> (k,x):xs') [] m == reverse (List.sort xs)
 
 prop_foldrEqFoldMap :: IntMap Int -> Property
 prop_foldrEqFoldMap m =
@@ -1812,46 +1812,46 @@ prop_FoldableTraversableCompat fun m = foldMap f m === foldMapDefault f m
   where f = apply fun
 
 prop_keysSet :: [Int] -> Property
-prop_keysSet keys =
-  keysSet (fromList (fmap (, ()) keys)) === IntSet.fromList keys
+prop_keysSet keys' =
+  keysSet (fromList (fmap (, ()) keys')) === IntSet.fromList keys'
 
 prop_fromSet :: IntSet -> Fun Int A -> Property
-prop_fromSet keys funF =
+prop_fromSet keys' funF =
   let f = apply funF
-      m = fromSet f keys
+      m = fromSet f keys'
   in
     valid m .&&.
-    toList m === fmap (id &&& f) (IntSet.toList keys)
+    toList m === fmap (id &&& f) (IntSet.toList keys')
 
 prop_fromSetA :: IntSet -> Fun Int A -> Property
-prop_fromSetA keys funF =
-  let setList = IntSet.toList keys
+prop_fromSetA keys' funF =
+  let setList = IntSet.toList keys'
       f = apply funF
       action = \k ->
         let v = f k
         in tell [v] $> v
-      (writtenMap, writtenOutput) = runWriter (fromSetA action keys)
+      (writtenMap, writtenOutput) = runWriter (fromSetA action keys')
   in
     valid writtenMap .&&.
     writtenOutput === List.map f setList .&&.
     toList writtenMap === fmap (id &&& f) setList
 
 prop_fromSetMaybe :: IntSet -> Fun Int (Maybe A) -> Property
-prop_fromSetMaybe keys f =
+prop_fromSetMaybe keys' f =
   valid m .&&.
   toList m ===
-    Maybe.mapMaybe (\k -> (,) k <$> applyFun f k) (IntSet.toList keys)
+    Maybe.mapMaybe (\k -> (,) k <$> applyFun f k) (IntSet.toList keys')
   where
-    m = fromSetMaybe (applyFun f) keys
+    m = fromSetMaybe (applyFun f) keys'
 
 prop_fromSetMaybeA :: IntSet -> Fun Int (Maybe A) -> Property
-prop_fromSetMaybeA keys f =
+prop_fromSetMaybeA keys' f =
   valid m .&&.
-  ks === IntSet.toList keys .&&.
+  ks === IntSet.toList keys' .&&.
   toList m ===
-    Maybe.mapMaybe (\k -> (,) k <$> applyFun f k) (IntSet.toList keys)
+    Maybe.mapMaybe (\k -> (,) k <$> applyFun f k) (IntSet.toList keys')
   where
-    (ks, m) = fromSetMaybeA (\k -> ([k], applyFun f k)) keys
+    (ks, m) = fromSetMaybeA (\k -> ([k], applyFun f k)) keys'
 
 newtype Identity a = Identity a
     deriving (Eq, Show)

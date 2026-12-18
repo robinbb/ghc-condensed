@@ -49,7 +49,7 @@ type RunInBase m b = forall a. m a -> b (StM m a)
 
 instance MonadBaseControl IO IO where
     type StM IO a = a
-    liftBaseWith f = f id
+    liftBaseWith k = k id
     {-# INLINABLE liftBaseWith #-}
 
 class    (StM m a ~ a) => IdenticalBase m a

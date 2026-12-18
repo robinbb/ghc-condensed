@@ -60,7 +60,7 @@ import Data.Colour.Matrix
 cieXYZ :: (Fractional a) => a -> a -> a -> Colour a
 cieXYZ x y z = rgb r g b
  where
-  (r, g, b) = case mult matrix [x,y,z] of { [r,g,b] -> (r, g, b); _ -> error "cieXYZ: unexpected value" }
+  (r, g, b) = case mult matrix [x,y,z] of { [r',g',b'] -> (r', g', b'); _ -> error "cieXYZ: unexpected value" }
   matrix = map (map fromRational) xyz2rgb709
 
 -- |Returns the XYZ colour coordinates for the 2&#176; standard
@@ -69,7 +69,7 @@ cieXYZView :: (Fractional a) => Colour a -> (a,a,a)
 cieXYZView c = (x,y,z)
  where
   RGB r g b = toRGB c
-  (x, y, z) = case mult matrix [r,g,b] of { [x,y,z] -> (x, y, z); _ -> error "cieXYZView: unexpected value" }
+  (x, y, z) = case mult matrix [r,g,b] of { [x',y',z'] -> (x', y', z'); _ -> error "cieXYZView: unexpected value" }
   matrix = map (map fromRational) rgb7092xyz
 
 {-# DEPRECATED toCIEXYZ "`toCIEXYZ' has been renamed `cieXYZView'" #-}
@@ -126,8 +126,8 @@ cieLABView white_ch c = (lightness white_ch c, a, b)
   (fx, fy, fz) = (f (x/xn), f (y/yn), f (z/zn))
   a = 500*(fx - fy)
   b = 200*(fy - fz)
-  f x | (6/29)^3 < x = x**(1/3)
-      | otherwise = 841/108*x + 4/29
+  f x' | (6/29)^3 < x' = x'**(1/3)
+      | otherwise = 841/108*x' + 4/29
 
 -- |Returns the colour for given CIELAB coordinates, which is a
 -- perceptually uniform colour space.

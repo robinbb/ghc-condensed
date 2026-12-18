@@ -215,14 +215,14 @@ data MatchResult a
 instance Applicative MatchResult where
   pure v = MR_Infallible (pure v)
   MR_Infallible f <*> MR_Infallible x = MR_Infallible (f <*> x)
-  f <*> x = MR_Fallible $ \fail -> runMatchResult fail f <*> runMatchResult fail x
+  f <*> x = MR_Fallible $ \fail' -> runMatchResult fail' f <*> runMatchResult fail' x
 
 -- Given a fail expression to use, and a MatchResult CoreExpr, compute the filled CoreExpr whether
 -- the MatchResult CoreExpr was failable or not.
 runMatchResult :: CoreExpr -> MatchResult a -> DsM a
-runMatchResult fail = \case
+runMatchResult fail' = \case
   MR_Infallible body -> body
-  MR_Fallible body_fn -> body_fn fail
+  MR_Fallible body_fn -> body_fn fail'
 
 {-
 ************************************************************************
@@ -474,7 +474,7 @@ initDsWithModGuts hsc_env (ModGuts { mg_module = this_mod, mg_binds = binds
              type_env = typeEnvFromEntities ids tycons patsyns fam_insts
              ptc = initPromotionTickContext (hsc_dflags hsc_env)
              bindsToIds (NonRec v _)   = [v]
-             bindsToIds (Rec    binds) = map fst binds
+             bindsToIds (Rec    binds') = map fst binds'
              ids = concatMap bindsToIds binds
        ; ds_complete_matches <- traverse (lookupCompleteMatch type_env hsc_env) =<<
             localAndImportedCompleteMatches local_complete_matches eps
@@ -507,7 +507,7 @@ initTcDsForSolver thing_inside
          --
          --  - ds_fam_inst_env tells it how to reduce type families,
          --  - ds_gbl_rdr_env  tells it which newtypes it can unwrap.
-       ; let DsGblEnv { ds_mod          = mod
+       ; let DsGblEnv { ds_mod          = mod'
                       , ds_type_env     = type_env
                       , ds_fam_inst_env = fam_inst_env
                       , ds_gbl_rdr_env  = rdr_env
@@ -526,7 +526,7 @@ initTcDsForSolver thing_inside
                  emptyTcMPluginsShutdown
 
        ; tcm_plugins_ref <- liftIO $ newIORef running_tcm_plugins
-       ; (msgs, mb_ret) <- liftIO $ initTc UseRunningTcMPlugins hsc_env HsSrcFile False mod loc $
+       ; (msgs, mb_ret) <- liftIO $ initTc UseRunningTcMPlugins hsc_env HsSrcFile False mod' loc $
          updGblEnv (\tc_gbl -> tc_gbl { tcg_fam_inst_env = fam_inst_env
                                       , tcg_rdr_env      = rdr_env
                                       , tcg_type_env     = type_env
@@ -547,11 +547,11 @@ mkDsEnvs :: UnitEnv -> Module -> GlobalRdrEnv -> TypeEnv -> FamInstEnv
          -> IORef (Maybe KnownKeyNameMaps)
          -> DsCompleteMatches
          -> (DsGblEnv, DsLclEnv)
-mkDsEnvs unit_env mod rdr_env type_env fam_inst_env tcm_plugins ptc msg_var
+mkDsEnvs unit_env mod' rdr_env type_env fam_inst_env tcm_plugins ptc msg_var
          cc_st_var statics_var next_wrapper_num known_key_maps_var
          complete_matches
   = let if_genv = IfGblEnv { if_doc       = text "mkDsEnvs"
-                           , if_rec_types = KnotVars [mod] knot_var_fun }
+                           , if_rec_types = KnotVars [mod'] knot_var_fun }
                   -- Failing tests here are `ghci` and `T11985` if you get this wrong.
                   -- This is very very "at a distance" because the reason for this check
                   -- is that the type_env in interactive mode is the smushed together
@@ -560,14 +560,14 @@ mkDsEnvs unit_env mod rdr_env type_env fam_inst_env tcm_plugins ptc msg_var
 
         knot_var_fun :: Module -> Maybe (IfG TypeEnv)
         knot_var_fun that_mod
-          | that_mod == mod || isInteractiveModule mod = Just (return type_env)
+          | that_mod == mod' || isInteractiveModule mod' = Just (return type_env)
           | otherwise                                  = Nothing
 
-        if_lenv = mkIfLclEnv mod (text "GHC error in desugarer lookup in" <+> ppr mod)
+        if_lenv = mkIfLclEnv mod' (text "GHC error in desugarer lookup in" <+> ppr mod')
                              NotBoot
-        real_span = realSrcLocSpan (mkRealSrcLoc (moduleNameFS (moduleName mod)) 1 1)
+        real_span = realSrcLocSpan (mkRealSrcLoc (moduleNameFS (moduleName mod')) 1 1)
 
-        gbl_env = DsGblEnv { ds_mod          = mod
+        gbl_env = DsGblEnv { ds_mod          = mod'
                            , ds_fam_inst_env = fam_inst_env
                            , ds_type_env     = type_env
                            , ds_gbl_rdr_env  = rdr_env
@@ -612,7 +612,7 @@ it easier to read debugging output.
 
 -- Make a new Id with the same print name, but different type, and new unique
 newUniqueId :: Id -> Mult -> Type -> DsM Id
-newUniqueId id = mkSysLocalOrCoVarM (occNameFS (nameOccName (idName id)))
+newUniqueId id' = mkSysLocalOrCoVarM (occNameFS (nameOccName (idName id')))
 
 newStaticId :: Type -> DsM Id
 -- See Note [Grand plan for static forms] in GHC.Iface.Tidy.StaticPtrTable

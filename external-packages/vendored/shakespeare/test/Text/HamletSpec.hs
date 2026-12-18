@@ -249,19 +249,19 @@ $forall x <- set
 
 
     it "non-poly Hamlet" $ do
-      let embed = [hamlet|<p>EMBEDDED|]
+      let embedded = [hamlet|<p>EMBEDDED|]
       helper "<h1>url</h1>\n<p>EMBEDDED</p>\n" [hamlet|
   <h1>@{Home}
-  ^{embed}
+  ^{embedded}
   |]
       helper "<h1>url</h1>\n" $(hamletFile "test/hamlets/nonpolyhamlet.hamlet")
       helper "<h1>url</h1>\n" $(hamletFileReload "test/hamlets/nonpolyhamlet.hamlet")
 
     it "non-poly IHamlet" $ do
-      let embed = [ihamlet|<p>EMBEDDED|]
+      let embedded = [ihamlet|<p>EMBEDDED|]
       ihelper "<h1>Adios</h1>\n<p>EMBEDDED</p>\n" [ihamlet|
   <h1>_{Goodbye}
-  ^{embed}
+  ^{embedded}
   |]
       ihelper "<h1>Hola</h1>\n" $(ihamletFile "test/hamlets/nonpolyihamlet.hamlet")
       ihelper "<h1>Hola</h1>\n" $(ihamletFileReload "test/hamlets/nonpolyihamlet.hamlet")
@@ -301,12 +301,12 @@ $newline never
         <li>#{show num}
 |]
     it "pattern-match list: maybe" $ do
-      let example :: [Int]
-          example = [1, 2, 3]
+      let numbers :: [Int]
+          numbers = [1, 2, 3]
       helper "<ul><li>1</li><li>2</li><li>3</li></ul>" [hamlet|
 $newline never
 <ul>
-    $case example
+    $case numbers
         $of (:) x xs
             <li>#{x}
             $forall y <- xs
@@ -323,11 +323,11 @@ $doctype strict
 |]
 
     it "case on Maybe" $
-      let nothing  = Nothing
+      let nothingVal = Nothing
           justTrue = Just True
       in helper "<br><br><br><br>" [hamlet|
 $newline never
-$case nothing
+$case nothingVal
     $of Just _val
     $of Nothing
         <br>
@@ -877,8 +877,8 @@ caseConstructor :: Assertion
 caseConstructor = do
     helper "url" [hamlet|@{Home}|]
     helper "suburl" [hamlet|@{Sub SubUrl}|]
-    let text = "<raw text>"
-    helper "<raw text>" [hamlet|#{preEscapedString text}|]
+    let rawText = "<raw text>"
+    helper "<raw text>" [hamlet|#{preEscapedString rawText}|]
 
 caseUrlParams :: Assertion
 caseUrlParams = do

@@ -39,15 +39,15 @@ f a = (maybe (maybe (maybe others
 
   -- do something with ints
   int :: Int -> String
-  int a =  "got an int, incremented: " ++ show (a + 1)
+  int a' =  "got an int, incremented: " ++ show (a' + 1)
 
   -- do something with floats
   float :: Double -> String
-  float a = "got a float, multiplied by .42: " ++ show (a * 0.42)
+  float a'' = "got a float, multiplied by .42: " ++ show (a'' * 0.42)
 
   -- do something with my typeables
   mytys :: MyTypeable -> String
-  mytys a = "got a term: " ++ show a
+  mytys a1 = "got a term: " ++ show a1
 
   -- do something with all other typeables
   others = "got something else: " ++ show a

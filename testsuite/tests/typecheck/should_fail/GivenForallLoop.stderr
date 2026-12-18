@@ -1,16 +1,16 @@
 GivenForallLoop.hs:13:11: error: [GHC-25897]
     • Could not deduce ‘a ~ b’
-      from the context: a ~ (forall b1. F a b1)
+      from the context: a ~ (forall c. F a c)
         bound by the type signature for:
-                   loopy :: forall a b. (a ~ (forall b1. F a b1)) => a -> b
+                   loopy :: forall a b. (a ~ (forall c. F a c)) => a -> b
         at GivenForallLoop.hs:12:1-42
       ‘a’ is a rigid type variable bound by
         the type signature for:
-          loopy :: forall a b. (a ~ (forall b1. F a b1)) => a -> b
+          loopy :: forall a b. (a ~ (forall c. F a c)) => a -> b
         at GivenForallLoop.hs:12:1-42
       ‘b’ is a rigid type variable bound by
         the type signature for:
-          loopy :: forall a b. (a ~ (forall b1. F a b1)) => a -> b
+          loopy :: forall a b. (a ~ (forall c. F a c)) => a -> b
         at GivenForallLoop.hs:12:1-42
     • In the expression: x
       In an equation for ‘loopy’: loopy x = x

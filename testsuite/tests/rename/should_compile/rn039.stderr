@@ -1,0 +1,5 @@
+rn039.hs:12:20: error: [GHC-63397]
+    This binding for ‘-’ shadows the existing binding
+      imported from ‘Prelude’ at rn039.hs:8:17-24
+      (and originally defined in ‘GHC.Internal.Num’)
+

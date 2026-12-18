@@ -164,15 +164,15 @@ instance OutputableP Platform (CmmNode e x) where
     pdoc = pprNode
 
 pprNode :: Platform -> CmmNode e x -> SDoc
-pprNode platform node = pp_node <+> pp_debug
+pprNode platform node' = pp_node <+> pp_debug
   where
     pp_node :: SDoc
-    pp_node = case node of
+    pp_node = case node' of
       -- label:
-      CmmEntry id tscope ->
+      CmmEntry id' tscope ->
          (sdocOption sdocSuppressUniques $ \case
             True  -> text "_lbl_"
-            False -> ppr id
+            False -> ppr id'
          )
          <> colon
          <+> ppUnlessOption sdocSuppressTicks (text "//" <+> ppr tscope)
@@ -279,7 +279,7 @@ pprNode platform node = pp_node <+> pp_debug
     pp_debug :: SDoc
     pp_debug =
       if not debugIsOn then empty
-      else case node of
+      else case node' of
              CmmEntry {}             -> empty -- Looks terrible with text "  // CmmEntry"
              CmmComment {}           -> empty -- Looks also terrible with text "  // CmmComment"
              CmmTick {}              -> empty
@@ -521,8 +521,8 @@ foreignTargetHints target
     (res_hints, arg_hints) =
        case target of
           PrimTarget op -> callishMachOpHints op
-          ForeignTarget _ (ForeignConvention _ arg_hints res_hints _) ->
-             (res_hints, arg_hints)
+          ForeignTarget _ (ForeignConvention _ arg_hints' res_hints' _) ->
+             (res_hints', arg_hints')
 
 --------------------------------------------------
 -- Instances of register and slot users / definers
@@ -540,7 +540,7 @@ instance UserOfRegs LocalReg (CmmNode e x) where
     _ -> z
     where fold :: forall a b. UserOfRegs LocalReg a
                => (b -> LocalReg -> b) -> b -> a -> b
-          fold f z n = foldRegsUsed platform f z n
+          fold f' z' n' = foldRegsUsed platform f' z' n'
 
 instance UserOfRegs GlobalRegUse (CmmNode e x) where
   {-# INLINEABLE foldRegsUsed #-}
@@ -555,7 +555,7 @@ instance UserOfRegs GlobalRegUse (CmmNode e x) where
     _ -> z
     where fold :: forall a b.  UserOfRegs GlobalRegUse a
                => (b -> GlobalRegUse -> b) -> b -> a -> b
-          fold f z n = foldRegsUsed platform f z n
+          fold f' z' n' = foldRegsUsed platform f' z' n'
 instance (Ord r, UserOfRegs r CmmReg) => UserOfRegs r ForeignTarget where
   -- The (Ord r) in the context is necessary here
   -- See Note [Recursive superclasses] in GHC.Tc.TyCl.Instance
@@ -572,7 +572,7 @@ instance DefinerOfRegs LocalReg (CmmNode e x) where
     _ -> z
     where fold :: forall a b. DefinerOfRegs LocalReg a
                => (b -> LocalReg -> b) -> b -> a -> b
-          fold f z n = foldRegsDefd platform f z n
+          fold f' z' n' = foldRegsDefd platform f' z' n'
 
 instance DefinerOfRegs GlobalRegUse (CmmNode e x) where
   {-# INLINEABLE foldRegsDefd #-}
@@ -585,7 +585,7 @@ instance DefinerOfRegs GlobalRegUse (CmmNode e x) where
     _ -> z
     where fold :: forall a b. DefinerOfRegs GlobalRegUse a
                => (b -> GlobalRegUse -> b) -> b -> a -> b
-          fold f z n = foldRegsDefd platform f z n
+          fold f' z' n' = foldRegsDefd platform f' z' n'
 
           activeRegs :: [GlobalRegUse]
           activeRegs = map (\ r -> GlobalRegUse r (globalRegSpillType platform r)) $ activeStgRegs platform
@@ -666,7 +666,7 @@ instance DefinerOfRegs GlobalRegUse (CmmNode e x) where
 -- mapping Expr in GHC.Cmm.Node
 
 mapForeignTarget :: (CmmExpr -> CmmExpr) -> ForeignTarget -> ForeignTarget
-mapForeignTarget exp   (ForeignTarget e c) = ForeignTarget (exp e) c
+mapForeignTarget exp'   (ForeignTarget e c) = ForeignTarget (exp' e) c
 mapForeignTarget _   m@(PrimTarget _)      = m
 
 wrapRecExp :: (CmmExpr -> CmmExpr) -> CmmExpr -> CmmExpr
@@ -750,7 +750,7 @@ mapExpDeepM f = mapExpM $ wrapRecExpM f
 -- folding Expr in GHC.Cmm.Node
 
 foldExpForeignTarget :: (CmmExpr -> z -> z) -> ForeignTarget -> z -> z
-foldExpForeignTarget exp (ForeignTarget e _) z = exp e z
+foldExpForeignTarget exp' (ForeignTarget e _) z = exp' e z
 foldExpForeignTarget _   (PrimTarget _)      z = z
 
 -- Take a folder on expressions and apply it recursively.

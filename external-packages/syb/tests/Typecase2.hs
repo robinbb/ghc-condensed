@@ -40,15 +40,15 @@ f a = (maybe (maybe (maybe others
 
   -- do something with ints
   int :: Int -> String
-  int a =  "got an int, incremented: " ++ show (a + 1)
+  int a' =  "got an int, incremented: " ++ show (a' + 1)
 
   -- do something with floats
   float :: Double -> String
-  float a = "got a float, multiplied by .42: " ++ show (a * 0.42)
+  float a'' = "got a float, multiplied by .42: " ++ show (a'' * 0.42)
 
   -- do something with my data
   mytys :: MyData -> String
-  mytys a = "got my data: " ++ gshow a
+  mytys a1 = "got my data: " ++ gshow a1
 
   -- do something with all other data
   others = "got something else: " ++ gshow a

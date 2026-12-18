@@ -51,7 +51,7 @@ y :: GF 5
 y = GF 4
 
 foo :: (KnownNat m, KnownNat n) => GF m -> GF n -> GF (Lcm m n)
-foo m@(GF x) n@(GF y) = GF $ (x*y) `mod` (lcm (natVal m) (natVal n))
+foo m@(GF p) n@(GF q) = GF $ (p*q) `mod` (lcm (natVal m) (natVal n))
 
 bar :: (KnownNat m)  => GF m -> GF m -> GF m
-bar (x :: GF m) y = foo x y - foo y x \\ lcmNat @m @m \\ Sub @() (lcmIsIdempotent @m)
+bar (u :: GF m) v = foo u v - foo v u \\ lcmNat @m @m \\ Sub @() (lcmIsIdempotent @m)

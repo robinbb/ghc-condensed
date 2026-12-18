@@ -46,8 +46,8 @@ warnAnns anns@(L loc _ : _)
 tcAnnotation :: LAnnDecl GhcRn -> TcM Annotation
 tcAnnotation (L loc ann@(HsAnnotation _ provenance expr)) = do
     -- Work out what the full target of this annotation was
-    mod <- getModule
-    let target = annProvenanceToTarget mod provenance
+    mod' <- getModule
+    let target = annProvenanceToTarget mod' provenance
 
     -- Run that annotation and construct the full Annotation data structure
     setSrcSpanA loc $ addErrCtxt (AnnCtxt ann) $ do
@@ -60,5 +60,5 @@ annProvenanceToTarget :: Module -> AnnProvenance GhcRn
                       -> AnnTarget Name
 annProvenanceToTarget _   (ValueAnnProvenance (L _ name)) = NamedTarget name
 annProvenanceToTarget _   (TypeAnnProvenance (L _ name))  = NamedTarget name
-annProvenanceToTarget mod ModuleAnnProvenance             = ModuleTarget mod
+annProvenanceToTarget mod' ModuleAnnProvenance             = ModuleTarget mod'
 

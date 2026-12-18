@@ -1,6 +1,5 @@
 {-# LANGUAGE StandaloneDeriving, DeriveGeneric,
     TupleSections, RecordWildCards, CPP #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- |
 -- Running TH splices
@@ -168,16 +167,16 @@ instance MonadIO GHCiQ where
   -- TypeRep of the thing we're looking for, to avoid needing to
   -- serialize irrelevant annotations.
 reifyAnnotations :: forall a . Data a => TH.AnnLookup -> GHCiQ [a]
-reifyAnnotations lookup =
+reifyAnnotations lookup' =
     map (deserializeWithData . B.unpack) <$>
-      ghcCmd (ReifyAnnotations lookup typerep)
+      ghcCmd (ReifyAnnotations lookup' typerep)
     where typerep = typeOf (undefined :: a)
 
 runQinGHCiQ :: TH.Q a -> GHCiQ a
 runQinGHCiQ (TH.Q m) = GHCiQ $ \sRef -> m (metaHandlersGHCiQ (runInIO sRef))
   where
     runInIO :: IORef QState -> GHCiQ a -> IO a
-    runInIO sRef (GHCiQ m) = m sRef
+    runInIO sRef (GHCiQ m') = m' sRef
 
 metaHandlersGHCiQ :: (forall x. GHCiQ x -> IO x) -> TH.MetaHandlers
 metaHandlersGHCiQ runInIO = TH.MetaHandlers {
@@ -218,9 +217,9 @@ metaHandlersGHCiQ runInIO = TH.MetaHandlers {
   , mAddCorePlugin = \str -> runInIO $ ghcCmd (AddCorePlugin str)
   , mGetQ = runInIO $ do
     s <- getState
-    let lookup :: forall a. Typeable a => Map TypeRep Dynamic -> Maybe a
-        lookup m = fromDynamic =<< M.lookup (typeOf (undefined::a)) m
-    return $ lookup (qsMap s)
+    let lookup' :: forall a. Typeable a => Map TypeRep Dynamic -> Maybe a
+        lookup' m = fromDynamic =<< M.lookup (typeOf (undefined::a)) m
+    return $ lookup' (qsMap s)
   , mPutQ = \k -> runInIO $ GHCiQ $ \sRef ->
       modifyIORef' sRef (\s -> s { qsMap = M.insert (typeOf k) (toDyn k) (qsMap s) })
   , mIsExtEnabled = \x -> runInIO $ ghcCmd (IsExtEnabled x)
@@ -272,8 +271,8 @@ runTH pipe rstate rhv ty mb_loc = do
     THType -> runTHQ pipe rstate mb_loc (unsafeCoerce hv :: TH.Q TH.Type)
     THDec -> runTHQ pipe rstate mb_loc (unsafeCoerce hv :: TH.Q [TH.Dec])
     THAnnWrapper -> do
-      hv <- unsafeCoerce <$> localRef rhv
-      case hv :: AnnotationWrapper of
+      hv' <- unsafeCoerce <$> localRef rhv
+      case hv' :: AnnotationWrapper of
         AnnotationWrapper thing -> return $!
           LB.toStrict (runPut (put (toSerialized serializeWithData thing)))
 

@@ -35,16 +35,16 @@ import Prelude hiding (readFile)
 
 import Test.QuickCheck.All
 
-tokenToPosition startMap t = fromMaybe fail $ do
-    span <- Map.lookup (tcId t) startMap
+tokenToPosition startMap t = fromMaybe fail' $ do
+    span' <- Map.lookup (tcId t) startMap
     return $ newPositionedComment {
-        pcStartPos = fst span,
-        pcEndPos = snd span,
+        pcStartPos = fst span',
+        pcEndPos = snd span',
         pcComment = tcComment t,
         pcFix = tcFix t
     }
   where
-    fail = error "Internal shellcheck error: id doesn't exist. Please report!"
+    fail' = error "Internal shellcheck error: id doesn't exist. Please report!"
 
 shellFromFilename filename = listToMaybe candidates
   where
@@ -59,13 +59,13 @@ shellFromFilename filename = listToMaybe candidates
 
 checkScript :: Monad m => SystemInterface m -> CheckSpec -> m CheckResult
 checkScript sys spec = do
-    results <- checkScript (csScript spec)
+    results <- checkScript' (csScript spec)
     return emptyCheckResult {
         crFilename = csFilename spec,
         crComments = results
     }
   where
-    checkScript contents = do
+    checkScript' contents = do
         result <- parseScript sys newParseSpec {
             psFilename = csFilename spec,
             psScript = contents,

@@ -1,5 +1,5 @@
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples #-}
-{-# OPTIONS_GHC -O2 -Wno-name-shadowing #-}
+{-# OPTIONS_GHC -O2 #-}
 
 -- |
 -- Module      :  GHC.Internal.Encoding.UTF8
@@ -273,22 +273,22 @@ utf8EncodeChar write# c =
     {-# INLINE write #-}
     write (I# off#) (W# c#) = ST $ \s ->
       case write# off# (wordToWord8# c#) s of
-        s -> (# s, () #)
+        s' -> (# s', () #)
 
 utf8EncodePtr :: Ptr Word8 -> String -> IO ()
 utf8EncodePtr (Ptr a#) str = go a# str
   where go !_   []   = return ()
-        go a# (c:cs) = do
-          I# off# <- stToIO $ utf8EncodeChar (writeWord8OffAddr# a#) c
-          go (a# `plusAddr#` off#) cs
+        go a'# (c:cs) = do
+          I# off# <- stToIO $ utf8EncodeChar (writeWord8OffAddr# a'#) c
+          go (a'# `plusAddr#` off#) cs
 
 utf8EncodeByteArray# :: String -> ByteArray#
 utf8EncodeByteArray# str = runRW# $ \s ->
   case utf8EncodedLength str         of { I# len# ->
-  case newByteArray# len# s          of { (# s, mba# #) ->
+  case newByteArray# len# s          of { (# s', mba# #) ->
   case go mba# 0# str                of { ST f_go ->
-  case f_go s                        of { (# s, () #) ->
-  case unsafeFreezeByteArray# mba# s of { (# _, ba# #) ->
+  case f_go s'                        of { (# s'', () #) ->
+  case unsafeFreezeByteArray# mba# s'' of { (# _, ba# #) ->
   ba# }}}}}
   where
     go _ _ [] = return ()

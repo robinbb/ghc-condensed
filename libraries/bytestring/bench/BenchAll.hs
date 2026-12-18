@@ -184,15 +184,15 @@ benchBE name e =
 benchIntEncodingB :: Int              -- ^ Maximal 'Int' to write
                   -> BoundedPrim Int  -- ^ 'BoundedPrim' to execute
                   -> IO ()            -- ^ 'IO' action to benchmark
-benchIntEncodingB n0 w
+benchIntEncodingB n0 w'
   | n0 <= 0   = return ()
   | otherwise = do
-      fpbuf <- mallocForeignPtrBytes (n0 * PI.sizeBound w)
+      fpbuf <- mallocForeignPtrBytes (n0 * PI.sizeBound w')
       withForeignPtr fpbuf (loop n0) >> return ()
   where
     loop !n !op
       | n <= 0    = return op
-      | otherwise = PI.runB w n op >>= loop (n - 1)
+      | otherwise = PI.runB w' n op >>= loop (n - 1)
 
 hashInt :: Int -> Int
 hashInt x = iterate step x !! 10

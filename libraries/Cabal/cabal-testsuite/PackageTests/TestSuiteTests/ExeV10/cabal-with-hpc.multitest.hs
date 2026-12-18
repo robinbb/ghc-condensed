@@ -30,11 +30,11 @@ main = do
           args = "test-Short" : "--enable-coverage" : opts
         recordMode DoNotRecord $ do
           let
-            skip =
+            skipped =
                 not hpcOk
                 || (not hasShared && (exeDyn || shared))
                 || (not hasProfiled && (libProf || exeProf))
-          unless skip $ cabal "v2-test" args
+          unless skipped $ cabal "v2-test" args
   where
     choose4 :: [a] -> [(a, a, a, a)]
     choose4 xs = liftM4 (,,,) xs xs xs xs

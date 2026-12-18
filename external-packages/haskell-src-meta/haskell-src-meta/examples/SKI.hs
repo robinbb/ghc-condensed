@@ -1,5 +1,4 @@
 -- TODO: knock out these warnings
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# OPTIONS_GHC -Wno-type-defaults #-}
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 
@@ -123,8 +122,8 @@ skiPatQ s = do
             . pprint
               . cleanNames) e
   case p of
-    Left e  -> fail e
-    Right p -> return p
+    Left e'  -> fail e'
+    Right p' -> return p'
 
 -- ghci> parse "S(SS)IK(SK)"
 -- ([(((S :$ (S :$ S)) :$ I) :$ K) :$ (S :$ K)],"")
@@ -147,16 +146,16 @@ oneP = nestedP parensP
 
 spliceP :: String -> ReadP SKI
 spliceP s
-  | '[':s <- s = skip 1 >> go 1 [] s
+  | '[':s' <- s = skip 1 >> go 1 [] s'
   | otherwise  = pfail
   where go _ _   []         = pfail
         go 1 acc (']':_) = do skip (1 + length acc)
                               either (const pfail)
                                      (return . E)
                                      (parseExp (reverse acc))
-        go n acc ('[':s)     = go (n+1) ('[':acc) s
-        go n acc (']':s)     = go (n-1) (']':acc) s
-        go n acc (c:s)       = go n (c:acc) s
+        go n acc ('[':s'')     = go (n+1) ('[':acc) s''
+        go n acc (']':s1)     = go (n-1) (']':acc) s1
+        go n acc (c:s2)       = go n (c:acc) s2
 
 
 

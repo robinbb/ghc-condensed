@@ -14,19 +14,19 @@ main = do
   h <- openFile filename WriteMode
   hPutStrLn h s
   hClose h
-  s <- readFile filename
+  s' <- readFile filename
 
   -- This open should fail, because the readFile hasn't been forced
   -- and the file is therefore still locked.
   tryIOError (openFile filename WriteMode) >>= print
 
-  putStrLn s
+  putStrLn s'
 
   -- should be able to open it for writing now, because we've forced the
   -- whole file.
-  h <- openFile filename WriteMode
+  h' <- openFile filename WriteMode
 
-  print h
+  print h'
 
 
 {handle: readFile001.out}

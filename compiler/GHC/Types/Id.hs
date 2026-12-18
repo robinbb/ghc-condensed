@@ -211,17 +211,17 @@ idType   :: Id -> Kind
 idType    = Var.varType
 
 idScaledType :: Id -> Scaled Type
-idScaledType id = Scaled (idMult id) (idType id)
+idScaledType id' = Scaled (idMult id') (idType id')
 
 scaleIdBy :: Mult -> Id -> Id
-scaleIdBy m id = setIdMult id (m `mkMultMul` idMult id)
+scaleIdBy m id' = setIdMult id' (m `mkMultMul` idMult id')
 
 -- | Like 'scaleIdBy', but skips non-Ids. Useful for scaling
 -- a mixed list of ids and tyvars.
 scaleVarBy :: Mult -> Var -> Var
-scaleVarBy m id
-  | isId id   = scaleIdBy m id
-  | otherwise = id
+scaleVarBy m id'
+  | isId id'   = scaleIdBy m id'
+  | otherwise = id'
 
 setIdName :: Id -> Name -> Id
 setIdName = Var.setVarName
@@ -232,7 +232,7 @@ setIdUnique = Var.setVarUnique
 -- | Not only does this set the 'Id' 'Type', it also evaluates the type to try and
 -- reduce space usage
 setIdType :: Id -> Type -> Id
-setIdType id ty = seqType ty `seq` Var.setVarType id ty
+setIdType id' ty = seqType ty `seq` Var.setVarType id' ty
 
 setIdExported :: Id -> Id
 setIdExported = Var.setIdExported
@@ -243,33 +243,33 @@ setIdNotExported = Var.setIdNotExported
 localiseId :: Id -> Id
 -- Make an Id with the same unique and type as the
 -- incoming Id, but with an *Internal* Name and *LocalId* flavour
-localiseId id
-  | assert (isId id) $ isLocalId id && isInternalName name
-  = id
+localiseId id'
+  | assert (isId id') $ isLocalId id' && isInternalName name
+  = id'
   | otherwise
-  = Var.mkLocalVar (idDetails id) (localiseName name) (Var.idMult id) (idType id) (idInfo id)
+  = Var.mkLocalVar (idDetails id') (localiseName name) (Var.idMult id') (idType id') (idInfo id')
   where
-    name = idName id
+    name = idName id'
 
 lazySetIdInfo :: Id -> IdInfo -> Id
 lazySetIdInfo = Var.lazySetIdInfo
 
 setIdInfo :: Id -> IdInfo -> Id
-setIdInfo id info = info `seq` (lazySetIdInfo id info)
+setIdInfo id' info = info `seq` (lazySetIdInfo id' info)
         -- Try to avoid space leaks by seq'ing
 
 modifyIdInfo :: HasDebugCallStack => (IdInfo -> IdInfo) -> Id -> Id
-modifyIdInfo fn id = setIdInfo id (fn (idInfo id))
+modifyIdInfo fn id' = setIdInfo id' (fn (idInfo id'))
 
 -- maybeModifyIdInfo tries to avoid unnecessary thrashing
 maybeModifyIdInfo :: Maybe IdInfo -> Id -> Id
-maybeModifyIdInfo (Just new_info) id = lazySetIdInfo id new_info
-maybeModifyIdInfo Nothing         id = id
+maybeModifyIdInfo (Just new_info) id' = lazySetIdInfo id' new_info
+maybeModifyIdInfo Nothing         id' = id'
 
 -- maybeModifyIdInfo tries to avoid unnecessary thrashing
 maybeModifyIdDetails :: Maybe IdDetails  -> Id -> Id
-maybeModifyIdDetails (Just new_details) id = setIdDetails id new_details
-maybeModifyIdDetails Nothing         id = id
+maybeModifyIdDetails (Just new_details) id' = setIdDetails id' new_details
+maybeModifyIdDetails Nothing         id' = id'
 
 {-
 ************************************************************************
@@ -453,14 +453,14 @@ That is what is happening in, say tidy_insts in GHC.Iface.Tidy.
 
 -- | If the 'Id' is that for a record selector, extract the 'sel_tycon'. Panic otherwise.
 recordSelectorTyCon :: Id -> RecSelParent
-recordSelectorTyCon id
-  = case recordSelectorTyCon_maybe id of
+recordSelectorTyCon id'
+  = case recordSelectorTyCon_maybe id' of
         Just parent -> parent
         _ -> panic "recordSelectorTyCon"
 
 recordSelectorTyCon_maybe :: Id -> Maybe RecSelParent
-recordSelectorTyCon_maybe id
-  = case Var.idDetails id of
+recordSelectorTyCon_maybe id'
+  = case Var.idDetails id' of
         RecSelId { sel_tycon = parent } -> Just parent
         _ -> Nothing
 
@@ -481,82 +481,82 @@ isFCallId_maybe         :: Id -> Maybe ForeignCall
 isDataConWorkId_maybe   :: Id -> Maybe DataCon
 isDataConWrapId_maybe   :: Id -> Maybe DataCon
 
-isRecordSelector id = case Var.idDetails id of
+isRecordSelector id' = case Var.idDetails id' of
                         RecSelId {}     -> True
                         _               -> False
 
-isDataConRecordSelector id = case Var.idDetails id of
+isDataConRecordSelector id' = case Var.idDetails id' of
                         RecSelId {sel_tycon = RecSelData _} -> True
                         _                                   -> False
 
-isPatSynRecordSelector id = case Var.idDetails id of
+isPatSynRecordSelector id' = case Var.idDetails id' of
                         RecSelId {sel_tycon = RecSelPatSyn _} -> True
                         _                                     -> False
 
-isNaughtyRecordSelector id = case Var.idDetails id of
+isNaughtyRecordSelector id' = case Var.idDetails id' of
                         RecSelId { sel_naughty = n } -> n
                         _                            -> False
 
-isClassOpId id = case Var.idDetails id of
+isClassOpId id' = case Var.idDetails id' of
                         ClassOpId {} -> True
                         _other       -> False
 
-isClassOpId_maybe id = case Var.idDetails id of
+isClassOpId_maybe id' = case Var.idDetails id' of
                         ClassOpId cls _ -> Just cls
                         _other          -> Nothing
 
-isPrimOpId id = case Var.idDetails id of
+isPrimOpId id' = case Var.idDetails id' of
                         PrimOpId {} -> True
                         _           -> False
 
-isDFunId id = case Var.idDetails id of
+isDFunId id' = case Var.idDetails id' of
                         DFunId {} -> True
                         _         -> False
 
-isPrimOpId_maybe id = case Var.idDetails id of
+isPrimOpId_maybe id' = case Var.idDetails id' of
                         PrimOpId op _ -> Just op
                         _             -> Nothing
 
-isFCallId id = case Var.idDetails id of
+isFCallId id' = case Var.idDetails id' of
                         FCallId _ -> True
                         _         -> False
 
-isFCallId_maybe id = case Var.idDetails id of
+isFCallId_maybe id' = case Var.idDetails id' of
                         FCallId call -> Just call
                         _            -> Nothing
 
-isDataConWorkId id = case Var.idDetails id of
+isDataConWorkId id' = case Var.idDetails id' of
                         DataConWorkId _ -> True
                         _               -> False
 
-isDataConWorkId_maybe id = case Var.idDetails id of
+isDataConWorkId_maybe id' = case Var.idDetails id' of
                         DataConWorkId con -> Just con
                         _                 -> Nothing
 
-isDataConWrapId id = case Var.idDetails id of
+isDataConWrapId id' = case Var.idDetails id' of
                         DataConWrapId _ -> True
                         _               -> False
 
-isDataConWrapId_maybe id = case Var.idDetails id of
+isDataConWrapId_maybe id' = case Var.idDetails id' of
                         DataConWrapId con -> Just con
                         _                 -> Nothing
 
 dataConWrapUnfolding_maybe :: Id -> Maybe CoreExpr
-dataConWrapUnfolding_maybe id
-  | DataConWrapId {} <- idDetails id
-  , CoreUnfolding { uf_tmpl = unf } <- realIdUnfolding id
+dataConWrapUnfolding_maybe id'
+  | DataConWrapId {} <- idDetails id'
+  , CoreUnfolding { uf_tmpl = unf } <- realIdUnfolding id'
   = Just unf
   | otherwise
   = Nothing
 
 isDataConId_maybe :: Id -> Maybe DataCon
-isDataConId_maybe id = case Var.idDetails id of
+isDataConId_maybe id' = case Var.idDetails id' of
                          DataConWorkId con -> Just con
                          DataConWrapId con -> Just con
                          _                 -> Nothing
 
 isDataConId :: Id -> Bool
-isDataConId id = case Var.idDetails id of
+isDataConId id' = case Var.idDetails id' of
                          DataConWorkId {} -> True
                          DataConWrapId {} -> True
                          _                 -> False
@@ -565,7 +565,7 @@ isDataConId id = case Var.idDetails id of
 --
 -- See Note [CBV Function Ids: overview]
 isWorkerLikeId :: Id -> Bool
-isWorkerLikeId id = case Var.idDetails id of
+isWorkerLikeId id' = case Var.idDetails id' of
   WorkerLikeId _  -> True
   JoinId _ Just{}   -> True
   _                 -> False
@@ -574,16 +574,16 @@ isJoinId :: Var -> Bool
 -- It is convenient in GHC.Core.Opt.SetLevels.lvlMFE to apply isJoinId
 -- to the free vars of an expression, so it's convenient
 -- if it returns False for type variables
-isJoinId id
-  | isId id = case Var.idDetails id of
+isJoinId id'
+  | isId id' = case Var.idDetails id' of
                 JoinId {} -> True
                 _         -> False
   | otherwise = False
 
 -- | Doesn't return strictness marks
 idJoinPointHood :: Var -> JoinPointHood
-idJoinPointHood id
- | isId id  = case Var.idDetails id of
+idJoinPointHood id'
+ | isId id'  = case Var.idDetails id' of
                 JoinId arity _marks -> JoinPoint arity
                 _                   -> NotJoinPoint
  | otherwise = NotJoinPoint
@@ -592,7 +592,7 @@ idDataCon :: Id -> DataCon
 -- ^ Get from either the worker or the wrapper 'Id' to the 'DataCon'. Currently used only in the desugarer.
 --
 -- INVARIANT: @idDataCon (dataConWrapId d) = d@: remember, 'dataConWrapId' can return either the wrapper or the worker
-idDataCon id = isDataConId_maybe id `orElse` pprPanic "idDataCon" (ppr id)
+idDataCon id' = isDataConId_maybe id' `orElse` pprPanic "idDataCon" (ppr id')
 
 hasNoBinding :: Id -> Bool
 -- ^ Returns @True@ of an 'Id' which may not have a
@@ -602,8 +602,8 @@ hasNoBinding :: Id -> Bool
 -- more.  Instead, we inject a binding for them at the CorePrep stage. The
 -- exception to this is unboxed tuples and sums datacons, which definitely have
 -- no binding
-hasNoBinding id =
-  case Var.idDetails id of
+hasNoBinding id' =
+  case Var.idDetails id' of
 
     -- TEMPORARILY make all primops hasNoBinding, to avoid #20155
     -- The goal is to understand #20155 and revert to the commented out version
@@ -613,7 +613,7 @@ hasNoBinding id =
     FCallId _        -> True
     RepPolyId {}     -> True -- e.g. seq, coerce, unsafeCoerce, box/unbox...
     DataConWorkId dc -> dataConHasNoBinding dc
-    _                -> isCompulsoryUnfolding (realIdUnfolding id)
+    _                -> isCompulsoryUnfolding (realIdUnfolding id')
   -- Note: this function must be very careful not to force
   -- any of the fields that aren't the 'uf_src' field of
   -- the 'Unfolding' of the 'Id'. This is because these fields are computed
@@ -632,8 +632,8 @@ isImplicitId :: Id -> Bool
 -- ^ 'isImplicitId' tells whether an 'Id's info is implied by other
 -- declarations, so we don't need to put its signature in an interface
 -- file, even if it's mentioned in some other interface unfolding.
-isImplicitId id
-  = case Var.idDetails id of
+isImplicitId id'
+  = case Var.idDetails id' of
         FCallId {}       -> True
         ClassOpId {}     -> True
         PrimOpId {}      -> True
@@ -646,7 +646,7 @@ isImplicitId id
         _               -> False
 
 idIsFrom :: Module -> Id -> Bool
-idIsFrom mod id = nameIsLocalOrFrom mod (idName id)
+idIsFrom mod' id' = nameIsLocalOrFrom mod' (idName id')
 
 isDeadBinder :: Id -> Bool
 isDeadBinder bndr | isId bndr = isDeadOcc (idOccInfo bndr)
@@ -661,22 +661,22 @@ isDeadBinder bndr | isId bndr = isDeadOcc (idOccInfo bndr)
 -}
 
 idJoinArity :: JoinId -> JoinArity
-idJoinArity id = case idJoinPointHood id of
+idJoinArity id' = case idJoinPointHood id' of
                    JoinPoint ar -> ar
-                   NotJoinPoint -> pprPanic "idJoinArity" (ppr id)
+                   NotJoinPoint -> pprPanic "idJoinArity" (ppr id')
 
 asJoinId :: Id -> JoinArity -> JoinId
-asJoinId id arity
-  = warnPprTrace (not (isLocalId id))
-      "global id being marked as join var"  (ppr id) $
-    id `setIdDetails` JoinId arity cbv_info
+asJoinId id' arity
+  = warnPprTrace (not (isLocalId id'))
+      "global id being marked as join var"  (ppr id') $
+    id' `setIdDetails` JoinId arity cbv_info
   where
-   cbv_info = case Var.idDetails id of
+   cbv_info = case Var.idDetails id' of
                  VanillaId          -> Nothing
                  WorkerLikeId marks -> Just marks
                  JoinId _ mb_marks  -> mb_marks
                  _ -> pprTraceDebug "asJoinId"
-                         (ppr id <+> pprIdDetails (idDetails id)) $
+                         (ppr id' <+> pprIdDetails (idDetails id')) $
                       Nothing
    -- Can workers become join ids? Yes!
    -- See Note [CBV Function Ids: overview] in GHC.Types.Id.Info
@@ -697,8 +697,8 @@ zapJoinId jid | isJoinId jid = zapIdTailCallInfo (newIdDetails `seq` jid `setIdD
 
 
 asJoinId_maybe :: Id -> JoinPointHood -> Id
-asJoinId_maybe id (JoinPoint arity) = asJoinId id arity
-asJoinId_maybe id NotJoinPoint      = zapJoinId id
+asJoinId_maybe id' (JoinPoint arity) = asJoinId id' arity
+asJoinId_maybe id' NotJoinPoint      = zapJoinId id'
 
 {-
 ************************************************************************
@@ -711,16 +711,16 @@ asJoinId_maybe id NotJoinPoint      = zapJoinId id
         ---------------------------------
         -- ARITY
 idArity :: Id -> Arity
-idArity id = arityInfo (idInfo id)
+idArity id' = arityInfo (idInfo id')
 
 setIdArity :: Id -> Arity -> Id
-setIdArity id arity = modifyIdInfo (`setArityInfo` arity) id
+setIdArity id' arity = modifyIdInfo (`setArityInfo` arity) id'
 
 idCallArity :: Id -> Arity
-idCallArity id = callArityInfo (idInfo id)
+idCallArity id' = callArityInfo (idInfo id')
 
 setIdCallArity :: Id -> Arity -> Id
-setIdCallArity id arity = modifyIdInfo (`setCallArityInfo` arity) id
+setIdCallArity id' arity = modifyIdInfo (`setCallArityInfo` arity) id'
 
 -- | This function counts all arguments post-unarisation, which includes
 -- arguments with no runtime representation -- see Note [Unarisation and arity]
@@ -736,19 +736,19 @@ isDeadEndId v
 
 -- | Accesses the 'Id''s 'dmdSigInfo'.
 idDmdSig :: Id -> DmdSig
-idDmdSig id = dmdSigInfo (idInfo id)
+idDmdSig id' = dmdSigInfo (idInfo id')
 
 setIdDmdSig :: Id -> DmdSig -> Id
-setIdDmdSig id sig = modifyIdInfo (`setDmdSigInfo` sig) id
+setIdDmdSig id' sig = modifyIdInfo (`setDmdSigInfo` sig) id'
 
 idCprSig :: Id -> CprSig
-idCprSig id = cprSigInfo (idInfo id)
+idCprSig id' = cprSigInfo (idInfo id')
 
 setIdCprSig :: Id -> CprSig -> Id
-setIdCprSig id sig = modifyIdInfo (\info -> setCprSigInfo info sig) id
+setIdCprSig id' sig = modifyIdInfo (\info -> setCprSigInfo info sig) id'
 
 zapIdDmdSig :: Id -> Id
-zapIdDmdSig id = modifyIdInfo (`setDmdSigInfo` nopSig) id
+zapIdDmdSig id' = modifyIdInfo (`setDmdSigInfo` nopSig) id'
 
 -- | `isStrictId` says whether either
 --   (a) the 'Id' has a strict demand placed on it or
@@ -759,11 +759,11 @@ zapIdDmdSig id = modifyIdInfo (`setDmdSigInfo` nopSig) id
 -- type, we still want `isStrictId id` to be `True`.
 -- Returns False if the type is levity polymorphic; False is always safe.
 isStrictId :: Id -> Bool
-isStrictId id
-  | assertPpr (isId id) (text "isStrictId: not an id: " <+> ppr id) $
-    isJoinId id = False
-  | otherwise   = isStrictType (idType id) ||
-                  isStrUsedDmd (idDemandInfo id)
+isStrictId id'
+  | assertPpr (isId id') (text "isStrictId: not an id: " <+> ppr id') $
+    isJoinId id' = False
+  | otherwise   = isStrictType (idType id') ||
+                  isStrUsedDmd (idDemandInfo id')
                   -- Take the best of both strictnesses - old and new
 
 idTagSig_maybe :: Id -> Maybe TagSig
@@ -777,7 +777,7 @@ idTagSig_maybe = tagSig . idInfo
 --
 -- If you really want the unfolding of a strong loopbreaker, call 'realIdUnfolding'.
 idUnfolding :: IdUnfoldingFun
-idUnfolding id = unfoldingInfo (idInfo id)
+idUnfolding id' = unfoldingInfo (idInfo id')
 
 noUnfoldingFun :: IdUnfoldingFun
 noUnfoldingFun _id = noUnfolding
@@ -786,52 +786,52 @@ noUnfoldingFun _id = noUnfolding
 --   (a) not a strong loop breaker and
 --   (b) always active
 alwaysActiveUnfoldingFun :: IdUnfoldingFun
-alwaysActiveUnfoldingFun id
-  | isAlwaysActive (idInlineActivation id) = idUnfolding id
+alwaysActiveUnfoldingFun id'
+  | isAlwaysActive (idInlineActivation id') = idUnfolding id'
   | otherwise                              = noUnfolding
 
 -- | Returns an unfolding only if
 --   (a) not a strong loop breaker and
 --   (b) active in according to is_active
 whenActiveUnfoldingFun :: (ActivationGhc -> Bool) -> IdUnfoldingFun
-whenActiveUnfoldingFun is_active id
-  | is_active (idInlineActivation id) = idUnfolding id
+whenActiveUnfoldingFun is_active id'
+  | is_active (idInlineActivation id') = idUnfolding id'
   | otherwise                         = NoUnfolding
 
 realIdUnfolding :: Id -> Unfolding
 -- ^ Expose the unfolding if there is one, including for loop breakers
-realIdUnfolding id = realUnfoldingInfo (idInfo id)
+realIdUnfolding id' = realUnfoldingInfo (idInfo id')
 
 setIdUnfolding :: Id -> Unfolding -> Id
-setIdUnfolding id unfolding = modifyIdInfo (`setUnfoldingInfo` unfolding) id
+setIdUnfolding id' unfolding = modifyIdInfo (`setUnfoldingInfo` unfolding) id'
 
 idDemandInfo       :: Id -> Demand
-idDemandInfo       id = demandInfo (idInfo id)
+idDemandInfo       id' = demandInfo (idInfo id')
 
 setIdDemandInfo :: Id -> Demand -> Id
-setIdDemandInfo id dmd = modifyIdInfo (`setDemandInfo` dmd) id
+setIdDemandInfo id' dmd = modifyIdInfo (`setDemandInfo` dmd) id'
 
 setIdTagSig :: Id -> TagSig -> Id
-setIdTagSig id sig = modifyIdInfo (`setTagSig` sig) id
+setIdTagSig id' sig = modifyIdInfo (`setTagSig` sig) id'
 
 -- | If all marks are NotMarkedStrict we just set nothing.
 setIdCbvMarks :: Id -> [CbvMark] -> Id
-setIdCbvMarks id marks
-  | not (any isMarkedCbv marks) = id
+setIdCbvMarks id' marks
+  | not (any isMarkedCbv marks) = id'
   | otherwise =
       -- pprTrace "setMarks:" (ppr id <> text ":" <> ppr marks) $
-      case idDetails id of
+      case idDetails id' of
         -- good ol (likely worker) function
-        VanillaId ->      id `setIdDetails` (WorkerLikeId trimmedMarks)
-        JoinId arity _ -> id `setIdDetails` (JoinId arity (Just trimmedMarks))
+        VanillaId ->      id' `setIdDetails` (WorkerLikeId trimmedMarks)
+        JoinId arity _ -> id' `setIdDetails` (JoinId arity (Just trimmedMarks))
         -- Updating an existing call by value function.
-        WorkerLikeId _ -> id `setIdDetails` (WorkerLikeId trimmedMarks)
+        WorkerLikeId _ -> id' `setIdDetails` (WorkerLikeId trimmedMarks)
         -- Do nothing for these
-        RecSelId{} -> id
-        DFunId{} -> id
-        _ -> pprTrace "setIdCbvMarks: Unable to set cbv marks for" (ppr id $$
+        RecSelId{} -> id'
+        DFunId{} -> id'
+        _ -> pprTrace "setIdCbvMarks: Unable to set cbv marks for" (ppr id' $$
               text "marks:" <> ppr marks $$
-              text "idDetails:" <> ppr (idDetails id)) id
+              text "idDetails:" <> ppr (idDetails id')) id'
 
     where
       -- (Currently) no point in passing args beyond the arity unlifted.
@@ -841,10 +841,10 @@ setIdCbvMarks id marks
       -- This way the length of the list is always exactly number of arguments
       -- that must be visible to CodeGen. See Note [CBV Function Ids: overview]
       -- for more details.
-      trimmedMarks = dropWhileEndLE (not . isMarkedCbv) $ take (idArity id) marks
+      trimmedMarks = dropWhileEndLE (not . isMarkedCbv) $ take (idArity id') marks
 
 idCbvMarks_maybe :: Id -> Maybe [CbvMark]
-idCbvMarks_maybe id = case idDetails id of
+idCbvMarks_maybe id' = case idDetails id' of
   WorkerLikeId marks -> Just marks
   JoinId _arity marks  -> marks
   _                    -> Nothing
@@ -857,33 +857,33 @@ idCbvMarkArity fn = maybe 0 length (idCbvMarks_maybe fn)
 -- | Make this Id into a candidate for CBV treatment, if possible.
 -- See Note [CBV Function Ids: overview] in GHC.Types.Id.Info
 setCbvCandidate :: Id -> Id
-setCbvCandidate id =
-  let details = case idDetails id of
+setCbvCandidate id' =
+  let details = case idDetails id' of
         WorkerLikeId{}        -> Nothing
         JoinId _arity Just{}  -> Nothing
         JoinId arity Nothing  -> Just (JoinId arity (Just []))
         VanillaId             -> Just $ WorkerLikeId []
         _                     -> Nothing
-  in maybeModifyIdDetails details id
+  in maybeModifyIdDetails details id'
 
 -- | Remove any CBV-candidate info from a given Id.
 -- See Note [CBV Function Ids: overview] in GHC.Types.Id.Info
 removeCbvCandidate :: Id -> Id
-removeCbvCandidate id =
-  let details = case idDetails id of
+removeCbvCandidate id' =
+  let details = case idDetails id' of
         WorkerLikeId{}      -> Just $ VanillaId
         JoinId arity Just{} -> Just $ JoinId arity Nothing
         _                   -> Nothing
-  in maybeModifyIdDetails details id
+  in maybeModifyIdDetails details id'
 
 setCaseBndrEvald :: StrictnessMark -> Id -> Id
 -- Used for variables bound by a case expressions, both the case-binder
 -- itself, and any pattern-bound variables that are argument of a
 -- strict constructor.  It just marks the variable as already-evaluated,
 -- so that (for example) a subsequent 'seq' can be dropped
-setCaseBndrEvald str id
-  | isMarkedStrict str = id `setIdUnfolding` evaldUnfolding
-  | otherwise          = id
+setCaseBndrEvald str id'
+  | isMarkedStrict str = id' `setIdUnfolding` evaldUnfolding
+  | otherwise          = id'
 
 -- | Similar to trimUnfolding, but also removes evaldness info.
 zapIdUnfolding :: Id -> Id
@@ -897,24 +897,24 @@ zapIdUnfolding v
 -- See Note [Specialisations and RULES in IdInfo] in GHC.Types.Id.Info
 
 idSpecialisation :: Id -> RuleInfo
-idSpecialisation id = ruleInfo (idInfo id)
+idSpecialisation id' = ruleInfo (idInfo id')
 
 idCoreRules :: Id -> [CoreRule]
-idCoreRules id = ruleInfoRules (idSpecialisation id)
+idCoreRules id' = ruleInfoRules (idSpecialisation id')
 
 idHasRules :: Id -> Bool
-idHasRules id = not (isEmptyRuleInfo (idSpecialisation id))
+idHasRules id' = not (isEmptyRuleInfo (idSpecialisation id'))
 
 setIdSpecialisation :: Id -> RuleInfo -> Id
-setIdSpecialisation id spec_info = modifyIdInfo (`setRuleInfo` spec_info) id
+setIdSpecialisation id' spec_info = modifyIdInfo (`setRuleInfo` spec_info) id'
 
         ---------------------------------
         -- CAF INFO
 idCafInfo :: Id -> CafInfo
-idCafInfo id = cafInfo (idInfo id)
+idCafInfo id' = cafInfo (idInfo id')
 
 setIdCafInfo :: Id -> CafInfo -> Id
-setIdCafInfo id caf_info = modifyIdInfo (`setCafInfo` caf_info) id
+setIdCafInfo id' caf_info = modifyIdInfo (`setCafInfo` caf_info) id'
 
         ---------------------------------
         -- Lambda form info
@@ -923,15 +923,15 @@ idLFInfo_maybe :: Id -> Maybe LambdaFormInfo
 idLFInfo_maybe = lfInfo . idInfo
 
 setIdLFInfo :: Id -> LambdaFormInfo -> Id
-setIdLFInfo id lf = modifyIdInfo (`setLFInfo` lf) id
+setIdLFInfo id' lf = modifyIdInfo (`setLFInfo` lf) id'
 
         ---------------------------------
         -- Occurrence INFO
 idOccInfo :: Id -> OccInfo
-idOccInfo id = occInfo (idInfo id)
+idOccInfo id' = occInfo (idInfo id')
 
 setIdOccInfo :: Id -> OccInfo -> Id
-setIdOccInfo id occ_info = modifyIdInfo (`setOccInfo` occ_info) id
+setIdOccInfo id' occ_info = modifyIdInfo (`setOccInfo` occ_info) id'
 
 zapIdOccInfo :: Id -> Id
 zapIdOccInfo b = b `setIdOccInfo` noOccInfo
@@ -944,25 +944,25 @@ OK not to if optimisation is switched off.
 -}
 
 idInlinePragma :: Id -> InlinePragmaInfo
-idInlinePragma id = inlinePragInfo (idInfo id)
+idInlinePragma id' = inlinePragInfo (idInfo id')
 
 setInlinePragma :: Id -> InlinePragmaInfo -> Id
-setInlinePragma id prag = modifyIdInfo (`setInlinePragInfo` prag) id
+setInlinePragma id' prag = modifyIdInfo (`setInlinePragInfo` prag) id'
 
 modifyInlinePragma :: Id -> (InlinePragmaInfo -> InlinePragmaInfo) -> Id
-modifyInlinePragma id fn = modifyIdInfo (\info -> info `setInlinePragInfo` (fn (inlinePragInfo info))) id
+modifyInlinePragma id' fn = modifyIdInfo (\info -> info `setInlinePragInfo` (fn (inlinePragInfo info))) id'
 
 idInlineActivation :: Id -> ActivationGhc
-idInlineActivation id = inlinePragmaActivation (idInlinePragma id)
+idInlineActivation id' = inlinePragmaActivation (idInlinePragma id')
 
 setInlineActivation :: Id -> ActivationGhc -> Id
-setInlineActivation id act = modifyInlinePragma id (\prag -> setInlinePragmaActivation prag act)
+setInlineActivation id' act = modifyInlinePragma id' (\prag -> setInlinePragmaActivation prag act)
 
 idRuleMatchInfo :: Id -> RuleMatchInfo
-idRuleMatchInfo id = inlinePragmaRuleMatchInfo (idInlinePragma id)
+idRuleMatchInfo id' = inlinePragmaRuleMatchInfo (idInlinePragma id')
 
 isConLikeId :: Id -> Bool
-isConLikeId id = isConLike (idRuleMatchInfo id)
+isConLikeId id' = isConLike (idRuleMatchInfo id')
 
 {-
         ---------------------------------
@@ -970,25 +970,25 @@ isConLikeId id = isConLike (idRuleMatchInfo id)
 -}
 
 idOneShotInfo :: Id -> OneShotInfo
-idOneShotInfo id = oneShotInfo (idInfo id)
+idOneShotInfo id' = oneShotInfo (idInfo id')
 
 setOneShotLambda :: Id -> Id
-setOneShotLambda id = modifyIdInfo (`setOneShotInfo` OneShotLam) id
+setOneShotLambda id' = modifyIdInfo (`setOneShotInfo` OneShotLam) id'
 
 clearOneShotLambda :: Id -> Id
-clearOneShotLambda id = modifyIdInfo (`setOneShotInfo` NoOneShotInfo) id
+clearOneShotLambda id' = modifyIdInfo (`setOneShotInfo` NoOneShotInfo) id'
 
 setIdOneShotInfo :: Id -> OneShotInfo -> Id
-setIdOneShotInfo id one_shot = modifyIdInfo (`setOneShotInfo` one_shot) id
+setIdOneShotInfo id' one_shot = modifyIdInfo (`setOneShotInfo` one_shot) id'
 
 updOneShotInfo :: Id -> OneShotInfo -> Id
 -- Combine the info in the Id with new info
-updOneShotInfo id one_shot
+updOneShotInfo id' one_shot
   | OneShotLam <- one_shot
-  , NoOneShotInfo <- idOneShotInfo id
-  = setIdOneShotInfo id OneShotLam
+  , NoOneShotInfo <- idOneShotInfo id'
+  = setIdOneShotInfo id' OneShotLam
   | otherwise
-  = id
+  = id'
 
 -- The OneShotLambda functions simply fiddle with the IdInfo flag
 -- But watch out: this may change the type of something else
@@ -997,7 +997,7 @@ updOneShotInfo id one_shot
 
 -- Replaces the id info if the zapper returns @Just idinfo@
 zapInfo :: (IdInfo -> Maybe IdInfo) -> Id -> Id
-zapInfo zapper id = maybeModifyIdInfo (zapper (idInfo id)) id
+zapInfo zapper id' = maybeModifyIdInfo (zapper (idInfo id')) id'
 
 zapLamIdInfo :: Id -> Id
 zapLamIdInfo = zapInfo zapLamInfo
@@ -1022,9 +1022,9 @@ zapIdTailCallInfo :: Id -> Id
 zapIdTailCallInfo = zapInfo zapTailCallInfo
 
 zapStableUnfolding :: Id -> Id
-zapStableUnfolding id
- | isStableUnfolding (realIdUnfolding id) = setIdUnfolding id NoUnfolding
- | otherwise                              = id
+zapStableUnfolding id'
+ | isStableUnfolding (realIdUnfolding id') = setIdUnfolding id' NoUnfolding
+ | otherwise                              = id'
 
 {-
 Note [transferPolyIdInfo]

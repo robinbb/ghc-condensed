@@ -254,7 +254,7 @@ test_ptrs
              fill_in  arr_in# (first + 1) last
 
     lookup_range :: Array Int (Ratio Int) -> Int -> Int -> [Ratio Int]
-    lookup_range array from too
+    lookup_range array' from too
       = if (from > too)
         then []
-        else (array ! from) : (lookup_range array (from + 1) too)
+        else (array' ! from) : (lookup_range array' (from + 1) too)

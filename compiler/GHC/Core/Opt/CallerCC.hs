@@ -69,10 +69,10 @@ doExpr env e@(Var v)
         ccName = mkFastString $ renderWithContext defaultSDocContext nameDoc
     ccIdx <- getCCIndex' ccName
     let count = countEntries env
-        span = case revParents env of
+        span' = case revParents env of
           top:_ -> nameSrcSpan $ varName top
           _     -> noSrcSpan
-        cc = NormalCC (mkExprCCFlavour ccIdx) ccName (thisModule env) span
+        cc = NormalCC (mkExprCCFlavour ccIdx) ccName (thisModule env) span'
         tick :: CoreTickish
         tick = ProfNote cc count True
     pure $ Tick tick e

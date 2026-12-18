@@ -152,8 +152,8 @@ exprBotStrictness_maybe e = arityTypeBotSigs_maybe (cheapArityType e)
 
 arityTypeBotSigs_maybe :: ArityType ->  Maybe (Arity, DmdSig, CprSig)
 -- Arity of a divergent function
-arityTypeBotSigs_maybe (AT lams div)
-  | isDeadEndDiv div = Just ( arity
+arityTypeBotSigs_maybe (AT lams div')
+  | isDeadEndDiv div' = Just ( arity
                             , mkVanillaDmdSig arity botDiv
                             , mkCprSig arity botCpr)
   | otherwise        = Nothing
@@ -199,16 +199,16 @@ typeOneShots :: Type -> [OneShotInfo]
 typeOneShots ty
   = go initRecTc ty
   where
-    go rec_nts ty
-      | Just (tcv, ty')  <- splitForAllTyCoVar_maybe ty
+    go rec_nts ty''
+      | Just (tcv, ty')  <- splitForAllTyCoVar_maybe ty''
       = if isCoVar tcv
         then idOneShotInfo tcv : go rec_nts ty'
         else go rec_nts ty'
 
-      | Just (_,_,arg,res) <- splitFunTy_maybe ty
+      | Just (_,_,arg,res) <- splitFunTy_maybe ty''
       = typeOneShot arg : go rec_nts res
 
-      | Just (tc,tys) <- splitTyConApp_maybe ty
+      | Just (tc,tys) <- splitTyConApp_maybe ty''
       , Just (ty', _) <- instNewTyCon_maybe tc tys
       , Just rec_nts' <- checkRecTc rec_nts tc  -- See Note [Expanding newtypes and products]
                                                 -- in GHC.Core.TyCon
@@ -234,9 +234,9 @@ typeOneShot ty
 -- | Like 'idOneShotInfo', but taking the Horrible State Hack in to account
 -- See Note [The state-transformer hack] in "GHC.Core.Opt.Arity"
 idStateHackOneShotInfo :: Id -> OneShotInfo
-idStateHackOneShotInfo id
-    | isStateHackType (idType id) = OneShotLam
-    | otherwise                   = idOneShotInfo id
+idStateHackOneShotInfo id'
+    | isStateHackType (idType id') = OneShotLam
+    | otherwise                   = idOneShotInfo id'
 
 -- | Returns whether the lambda associated with the 'Id' is
 --   certainly applied at most once
@@ -800,9 +800,9 @@ addCost _       _       = IsExpensive
 -- More concretely, @AT [NOI,OS,OS] topDiv@ is formatted as @\?11.T@.
 -- If the one-shot info is empty, we omit the leading @\.@.
 instance Outputable ArityType where
-  ppr (AT oss div)
-    | null oss  = pp_div div
-    | otherwise = char '\\' <> hcat (map pp_os oss) <> dot <> pp_div div
+  ppr (AT oss div')
+    | null oss  = pp_div div'
+    | otherwise = char '\\' <> hcat (map pp_os oss) <> dot <> pp_div div'
     where
       pp_div Diverges = char '⊥'
       pp_div ExnOrDiv = char 'x'
@@ -840,10 +840,10 @@ safeArityType at@(AT lams _)
  where
    go :: Arity -> Cost -> [(Cost,OneShotInfo)] -> Maybe Arity
    go _ _ [] = Nothing
-   go ar ch1 ((ch2,os):lams)
+   go ar ch1 ((ch2,os):lams')
       = case (ch1 `addCost` ch2, os) of
           (IsExpensive, NoOneShotInfo) -> Just ar
-          (ch,          _)             -> go (ar+1) ch lams
+          (ch,          _)             -> go (ar+1) ch lams'
 
 infixl 2 `trimArityType`
 
@@ -944,8 +944,8 @@ findRhsArity opts is_rec bndr rhs
     -- decrease.  Result: the common case is that there is just one
     -- iteration
     go :: Int -> SafeArityType -> SafeArityType
-    go !n cur_at@(AT lams div)
-      | not (isDeadEndDiv div)           -- the "stop right away" case
+    go !n cur_at@(AT lams div')
+      | not (isDeadEndDiv div')           -- the "stop right away" case
       , length lams <= old_arity = cur_at -- from above
       | next_at == cur_at        = cur_at
       | otherwise
@@ -959,9 +959,9 @@ findRhsArity opts is_rec bndr rhs
 
 combineWithCallCards :: ArityEnv -> ArityType -> [Card] -> ArityType
 -- See Note [Combining arity type with demand info]
-combineWithCallCards env at@(AT lams div) cards
+combineWithCallCards env at@(AT lams div') cards
   | null lams = at
-  | otherwise = AT (zip_lams lams oss) div
+  | otherwise = AT (zip_lams lams oss) div'
   where
     oss = map card_to_oneshot cards
     card_to_oneshot n
@@ -976,12 +976,12 @@ combineWithCallCards env at@(AT lams div) cards
       | otherwise
       = NoOneShotInfo
     zip_lams :: [ATLamInfo] -> [OneShotInfo] -> [ATLamInfo]
-    zip_lams lams []  = lams
-    zip_lams []   oss | isDeadEndDiv div = []
+    zip_lams lams' []  = lams'
+    zip_lams []   oss' | isDeadEndDiv div' = []
                       | otherwise        = [ (IsExpensive,OneShotLam)
-                                           | _ <- takeWhile isOneShotInfo oss]
-    zip_lams ((ch,os1):lams) (os2:oss)
-      = (ch, os1 `bestOneShot` os2) : zip_lams lams oss
+                                           | _ <- takeWhile isOneShotInfo oss']
+    zip_lams ((ch,os1):lams'') (os2:oss'')
+      = (ch, os1 `bestOneShot` os2) : zip_lams lams'' oss''
 
 useSiteCallCards :: Id -> [Card]
 useSiteCallCards bndr
@@ -1260,11 +1260,11 @@ in the main arityType function.)
 ********************************************************************* -}
 
 arityLam :: Id -> ArityType -> ArityType
-arityLam id (AT oss div)
-  = AT ((IsCheap, one_shot) : oss) div
+arityLam id' (AT oss div')
+  = AT ((IsCheap, one_shot) : oss) div'
   where
-    one_shot | isDeadEndDiv div = OneShotLam
-             | otherwise        = idStateHackOneShotInfo id
+    one_shot | isDeadEndDiv div' = OneShotLam
+             | otherwise        = idStateHackOneShotInfo id'
     -- If the body diverges, treat it as one-shot: no point
     -- in floating out, and no penalty for floating in
     -- See Wrinkle [Bottoming functions] in Note [ArityType]
@@ -1275,18 +1275,18 @@ floatIn :: Cost -> ArityType -> ArityType
 -- NB: be as lazy as possible in the Cost-of-E argument;
 --     we can often get away without ever looking at it
 --     See Note [Care with nested expressions]
-floatIn ch at@(AT lams div)
+floatIn ch at@(AT lams div')
   = case lams of
       []                 -> at
       (IsExpensive,_):_  -> at
-      (_,os):lams        -> AT ((ch,os):lams) div
+      (_,os):lams'        -> AT ((ch,os):lams') div'
 
 addWork :: ArityType -> ArityType
 -- Add work to the outermost level of the arity type
-addWork at@(AT lams div)
+addWork at@(AT lams div')
   = case lams of
       []      -> at
-      lam:lams' -> AT (add_work lam : lams') div
+      lam:lams' -> AT (add_work lam : lams') div'
 
 add_work :: ATLamInfo -> ATLamInfo
 add_work (_,os) = (IsExpensive,os)
@@ -1294,7 +1294,7 @@ add_work (_,os) = (IsExpensive,os)
 arityApp :: ArityType -> Cost -> ArityType
 -- Processing (fun arg) where at is the ArityType of fun,
 -- Knock off an argument and behave like 'let'
-arityApp (AT ((ch1,_):oss) div) ch2 = floatIn (ch1 `addCost` ch2) (AT oss div)
+arityApp (AT ((ch1,_):oss) div') ch2 = floatIn (ch1 `addCost` ch2) (AT oss div')
 arityApp at                     _   = at
 
 -- | Least upper bound in the 'ArityType' lattice.
@@ -1488,7 +1488,7 @@ modifySigEnv f env@(AE { am_sigs = sigs }) = env { am_sigs = f sigs }
 {-# INLINE modifySigEnv #-}
 
 del_sig_env :: Id -> ArityEnv -> ArityEnv -- internal!
-del_sig_env id = modifySigEnv (\sigs -> delVarEnv sigs id)
+del_sig_env id' = modifySigEnv (\sigs -> delVarEnv sigs id')
 {-# INLINE del_sig_env #-}
 
 del_sig_env_list :: [Id] -> ArityEnv -> ArityEnv -- internal!
@@ -1498,18 +1498,18 @@ del_sig_env_list ids = modifySigEnv (\sigs -> delVarEnvList sigs ids)
 -- end of internal deletion functions
 
 extendSigEnv :: ArityEnv -> Id -> SafeArityType -> ArityEnv
-extendSigEnv env id ar_ty
-  = modifySigEnv (\sigs -> extendVarEnv sigs id ar_ty) $
+extendSigEnv env id' ar_ty
+  = modifySigEnv (\sigs -> extendVarEnv sigs id' ar_ty) $
     env
 
 delInScope :: ArityEnv -> Id -> ArityEnv
-delInScope env id = del_sig_env id env
+delInScope env id' = del_sig_env id' env
 
 delInScopeList :: ArityEnv -> [Id] -> ArityEnv
 delInScopeList env ids = del_sig_env_list ids env
 
 lookupSigEnv :: ArityEnv -> Id -> Maybe SafeArityType
-lookupSigEnv (AE { am_sigs = sigs }) id = lookupVarEnv sigs id
+lookupSigEnv (AE { am_sigs = sigs }) id' = lookupVarEnv sigs id'
 
 -- | Whether the analysis should be pedantic about bottoms.
 -- 'exprBotStrictness_maybe' always is.
@@ -1535,7 +1535,7 @@ myExprIsCheap (AE { am_opts = opts, am_sigs = sigs }) e mb_ty
         -- See Note [Eta expanding through dictionaries]
         -- See Note [Eta expanding through CallStacks]
 
-    cheap_fun e = exprIsCheapX (myIsCheapApp sigs) False e
+    cheap_fun e' = exprIsCheapX (myIsCheapApp sigs) False e'
 
 -- | A version of 'isCheapApp' that considers results from arity analysis.
 -- See Note [Arity analysis] for what's in the signature environment and why
@@ -1551,8 +1551,8 @@ myIsCheapApp sigs fn n_val_args = case lookupVarEnv sigs fn of
   -- NB the SafeArityType bit: that means we can ignore the cost flags
   --    in 'lams', and just consider the length
   -- Roughly approximate what 'isCheapApp' is doing.
-  Just (AT lams div)
-    | isDeadEndDiv div -> True -- See Note [isCheapApp: bottoming functions] in GHC.Core.Utils
+  Just (AT lams div')
+    | isDeadEndDiv div' -> True -- See Note [isCheapApp: bottoming functions] in GHC.Core.Utils
     | n_val_args == 0          -> True -- Essentially
     | n_val_args < length lams -> True -- isWorkFreeApp
     | otherwise                -> False
@@ -1629,10 +1629,10 @@ arityType env (Let (Rec prs) e)
   = -- See Note [arityType for recursive let-bindings]
     floatIn (allCosts bind_cost prs) (arityType env' e)
   where
-    bind_cost (b,e) = exprCost env' e (Just (idType b))
+    bind_cost (b,e') = exprCost env' e' (Just (idType b))
     env'            = foldl extend_rec env prs
     extend_rec :: ArityEnv -> (Id,CoreExpr) -> ArityEnv
-    extend_rec env (b,_) = extendSigEnv env b  $
+    extend_rec env'' (b,_) = extendSigEnv env'' b  $
                            idArityType b
       -- See Note [arityType for recursive let-bindings]
 
@@ -1645,9 +1645,9 @@ arityType _ _ = topArityType
 idArityType :: Id -> ArityType
 idArityType v
   | strict_sig <- idDmdSig v
-  , (ds, div) <- splitDmdSig strict_sig
-  , isDeadEndDiv div
-  = AT (takeList ds one_shots) div
+  , (ds, div') <- splitDmdSig strict_sig
+  , isDeadEndDiv div'
+  = AT (takeList ds one_shots) div'
 
   | isEmptyTy id_ty
   = botArityType
@@ -1675,13 +1675,13 @@ cheapArityType :: HasDebugCallStack => CoreExpr -> ArityType
 cheapArityType e = go e
   where
     go (Var v)                  = idArityType v
-    go (Cast e _)               = go e
-    go (Lam x e)  | isId x      = arityLam x (go e)
-                  | otherwise   = go e
-    go (App e a)  | isTypeArg a = go e
-                  | otherwise   = arity_app a (go e)
+    go (Cast e' _)               = go e'
+    go (Lam x e'')  | isId x      = arityLam x (go e'')
+                  | otherwise   = go e''
+    go (App e1 a)  | isTypeArg a = go e1
+                  | otherwise   = arity_app a (go e1)
 
-    go (Tick t e) | not (tickishIsCode t) = go e
+    go (Tick t e2) | not (tickishIsCode t) = go e2
 
     -- Null alts: see Note [Empty case alternatives] in GHC.Core
     go (Case _ _ _ alts) | null alts = botArityType
@@ -1696,9 +1696,9 @@ cheapArityType e = go e
     --     (2) we use the super-cheap exprIsTrivial rather than the
     --         more complicated and expensive exprIsCheap
     arity_app _ at@(AT [] _) = at
-    arity_app arg at@(AT ((cost,_):lams) div)
+    arity_app arg at@(AT ((cost,_):lams) div')
        | assertPpr (cost == IsCheap) (ppr at $$ ppr arg) $
-         isDeadEndDiv div  = AT lams div
+         isDeadEndDiv div'  = AT lams div'
        | exprIsTrivial arg = AT lams topDiv
        | otherwise         = topArityType
 
@@ -1716,11 +1716,11 @@ exprArity :: CoreExpr -> Arity
 exprArity e = go e
   where
     go (Var v)                     = idArity v
-    go (Lam x e) | isId x          = go e + 1
-                 | otherwise       = go e
-    go (Tick t e) | not (tickishIsCode t) = go e
-    go (Cast e _)                  = go e
-    go (App e (Type _))            = go e
+    go (Lam x e') | isId x          = go e' + 1
+                 | otherwise       = go e'
+    go (Tick t e'') | not (tickishIsCode t) = go e''
+    go (Cast e1 _)                  = go e1
+    go (App e2 (Type _))            = go e2
     go (App f a) | exprIsTrivial a = (go f - 1) `max` 0
         -- See Note [exprArity for applications]
         -- NB: coercions count as a value argument
@@ -1743,12 +1743,12 @@ exprIsDeadEnd e
     go _ (Lit {})                = False
     go _ (Type {})               = False
     go _ (Coercion {})           = False
-    go n (App e a) | isTypeArg a = go n e
-                   | otherwise   = go (n+1) e
-    go n (Tick _ e)              = go n e
-    go n (Cast e _)              = go n e
-    go n (Let _ e)               = go n e
-    go n (Lam v e) | isTyVar v   = go n e
+    go n (App e' a) | isTypeArg a = go n e'
+                   | otherwise   = go (n+1) e'
+    go n (Tick _ e'')              = go n e''
+    go n (Cast e1 _)              = go n e1
+    go n (Let _ e2)               = go n e2
+    go n (Lam v e3) | isTyVar v   = go n e3
                    | otherwise   = False
 
     go _ (Case _ _ _ alts)       = null alts
@@ -2058,18 +2058,18 @@ eta_expand in_scope one_shots orig_expr
       -- Note [Eta expansion and SCCs]
     go _ [] _ _ = orig_expr  -- Already has the specified arity; no-op
 
-    go in_scope oss@(_:oss1) vs (Lam v body)
-      | isTyVar v = go (in_scope `extendInScopeSet` v) oss  (v:vs) body
-      | otherwise = go (in_scope `extendInScopeSet` v) oss1 (v:vs) body
+    go in_scope'' oss@(_:oss1) vs (Lam v body)
+      | isTyVar v = go (in_scope'' `extendInScopeSet` v) oss  (v:vs) body
+      | otherwise = go (in_scope'' `extendInScopeSet` v) oss1 (v:vs) body
 
-    go in_scope oss rev_vs expr
+    go in_scope1 oss rev_vs expr
       = -- pprTrace "ee" (vcat [ppr in_scope', ppr top_bndrs, ppr eis]) $
         retick $
         etaInfoAbs top_eis $
         etaInfoApp in_scope' sexpr eis
       where
           (in_scope', eis@(EI eta_bndrs mco))
-                    = mkEtaWW oss (ppr orig_expr) in_scope (exprType expr)
+                    = mkEtaWW oss (ppr orig_expr) in_scope1 (exprType expr)
           top_bndrs = reverse rev_vs
           top_eis   = EI (top_bndrs ++ eta_bndrs) (mkPiMCos top_bndrs mco)
 
@@ -2079,7 +2079,7 @@ eta_expand in_scope one_shots orig_expr
           (expr', args) = collectArgs expr
           (ticks, expr'') = stripTicksTop tickishFloatable expr'
           sexpr = mkApps expr'' args
-          retick expr = foldr mkTickCpe expr ticks
+          retick expr1 = foldr mkTickCpe expr1 ticks
             -- Defensive programming: use 'mkTickCpe' instead of 'mkTick',
             -- as this code can be called by Core Prep.
             --
@@ -2221,8 +2221,8 @@ etaInfoApp in_scope expr eis
     -- 'go' pushed down the eta-infos into the branch of a case
     -- and the body of a let; and does beta-reduction if possible
     --   go subst fun co [b1,..,bn]  returns  (subst(fun) |> co) b1 .. bn
-    go subst (Tick t e) eis
-      = Tick (substTickish subst t) (go subst e eis)
+    go subst (Tick t e) eis'
+      = Tick (substTickish subst t) (go subst e eis')
 
     go subst (Cast e co) (EI bs mco)
       = go subst e (EI bs mco')
@@ -2230,19 +2230,19 @@ etaInfoApp in_scope expr eis
         mco' = checkReflexiveMCo (Core.substCo subst co `mkTransMCoR` mco)
                -- See Note [Check for reflexive casts in eta expansion]
 
-    go subst (Case e b ty alts) eis
+    go subst (Case e b ty alts) eis''
       = Case (Core.substExprSC subst e) b1 ty' alts'
       where
         (subst1, b1) = Core.substBndr subst b
         alts' = map subst_alt alts
-        ty'   = etaInfoAppTy (substTyUnchecked subst ty) eis
-        subst_alt (Alt con bs rhs) = Alt con bs' (go subst2 rhs eis)
+        ty'   = etaInfoAppTy (substTyUnchecked subst ty) eis''
+        subst_alt (Alt con bs rhs) = Alt con bs' (go subst2 rhs eis'')
                  where
                   (subst2,bs') = Core.substBndrs subst1 bs
 
-    go subst (Let b e) eis
+    go subst (Let b e) eis1
       | not (isJoinBind b) -- See Note [Eta expansion for join points]
-      = Let b' (go subst' e eis)
+      = Let b' (go subst' e eis1)
       where
         (subst', b') = Core.substBindSC subst b
 
@@ -2319,8 +2319,8 @@ mkEtaWW orig_oss ppr_orig_expr in_scope orig_ty
                   | otherwise   = oss1
          -- A forall can bind a CoVar, in which case
          -- we consume one of the [OneShotInfo]
-       , (in_scope, EI bs mco) <- go n oss' subst' ty'
-       = (in_scope, EI (tcv' : bs) (mkEtaForAllMCo (Bndr tcv' vis) ty' mco))
+       , (in_scope', EI bs mco) <- go n oss' subst' ty'
+       = (in_scope', EI (tcv' : bs) (mkEtaForAllMCo (Bndr tcv' vis) ty' mco))
 
        ----------- Function types  (t1 -> t2)
        | Just (_af, mult, arg_ty, res_ty) <- splitFunTy_maybe ty
@@ -2332,8 +2332,8 @@ mkEtaWW orig_oss ppr_orig_expr in_scope orig_ty
           -- Avoid free vars of the original expression
 
        , let eta_id' = eta_id `setIdOneShotInfo` one_shot
-       , (in_scope, EI bs mco) <- go (n+1) oss1 subst' res_ty
-       = (in_scope, EI (eta_id' : bs) (mkFunResMCo eta_id' mco))
+       , (in_scope'', EI bs mco) <- go (n+1) oss1 subst' res_ty
+       = (in_scope'', EI (eta_id' : bs) (mkFunResMCo eta_id' mco))
 
        ----------- Newtypes
        -- Given this:
@@ -2348,9 +2348,9 @@ mkEtaWW orig_oss ppr_orig_expr in_scope orig_ty
              -- Remember to apply the substitution to co (#16979)
              -- (or we could have applied to ty, but then
              --  we'd have had to zap it for the recursive call)
-       , (in_scope, EI bs mco) <- go n oss subst ty'
+       , (in_scope1, EI bs mco) <- go n oss subst ty'
          -- mco :: subst(ty') ~ b1_ty -> ... -> bn_ty -> tr
-       = (in_scope, EI bs (mkTransMCoR co' mco))
+       = (in_scope1, EI bs (mkTransMCoR co' mco))
 
        | otherwise       -- We have an expression of arity > 0,
                          -- but its type isn't a function, or a binder
@@ -3114,28 +3114,28 @@ collectBindersPushingCo e
     -- Peel off lambdas until we hit a cast.
     go :: [Var] -> CoreExpr -> ([Var], CoreExpr)
     -- The accumulator is in reverse order
-    go bs (Lam b e)   = go (b:bs) e
-    go bs (Cast e co) = go_c bs e co
-    go bs e           = (reverse bs, e)
+    go bs (Lam b e')   = go (b:bs) e'
+    go bs (Cast e'' co) = go_c bs e'' co
+    go bs e1           = (reverse bs, e1)
 
     -- We are in a cast; peel off casts until we hit a lambda.
     go_c :: [Var] -> CoreExpr -> CoercionR -> ([Var], CoreExpr)
     -- (go_c bs e c) is same as (go bs e (e |> c))
-    go_c bs (Cast e co1) co2 = go_c bs e (co1 `mkTransCo` co2)
-    go_c bs (Lam b e)    co  = go_lam bs b e co
-    go_c bs e            co  = (reverse bs, mkCast e co)
+    go_c bs (Cast e2 co1) co2 = go_c bs e2 (co1 `mkTransCo` co2)
+    go_c bs (Lam b e3)    co  = go_lam bs b e3 co
+    go_c bs e4            co  = (reverse bs, mkCast e4 co)
 
     -- We are in a lambda under a cast; peel off lambdas and build a
     -- new coercion for the body.
     go_lam :: [Var] -> Var -> CoreExpr -> CoercionR -> ([Var], CoreExpr)
     -- (go_lam bs b e c) is same as (go_c bs (\b.e) c)
-    go_lam bs b e co
+    go_lam bs b e5 co
       | isTyVar b
       , let Pair tyL tyR = coercionKind co
       , assert (isForAllTy_ty tyL) $
         isForAllTy_ty tyR
       , isReflCo (mkSelCo SelForAll co)  -- See Note [collectBindersPushingCo]
-      = go_c (b:bs) e (mkInstCo co (mkNomReflCo (mkTyVarTy b)))
+      = go_c (b:bs) e5 (mkInstCo co (mkNomReflCo (mkTyVarTy b)))
 
       | isCoVar b
       , let Pair tyL tyR = coercionKind co
@@ -3143,7 +3143,7 @@ collectBindersPushingCo e
         isForAllTy_co tyR
       , isReflCo (mkSelCo SelForAll co)  -- See Note [collectBindersPushingCo]
       , let cov = mkCoVarCo b
-      = go_c (b:bs) e (mkInstCo co (mkNomReflCo (mkCoercionTy cov)))
+      = go_c (b:bs) e5 (mkInstCo co (mkNomReflCo (mkCoercionTy cov)))
 
       | isId b
       , let Pair tyL tyR = coercionKind co
@@ -3151,9 +3151,9 @@ collectBindersPushingCo e
       , (co_mult, co_arg, co_res) <- decomposeFunCo co
       , isReflCo co_mult -- See Note [collectBindersPushingCo]
       , isReflCo co_arg  -- See Note [collectBindersPushingCo]
-      = go_c (b:bs) e co_res
+      = go_c (b:bs) e5 co_res
 
-      | otherwise = (reverse bs, mkCast (Lam b e) co)
+      | otherwise = (reverse bs, mkCast (Lam b e5) co)
 
 {- Note [collectBindersPushingCo]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

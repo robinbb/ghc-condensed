@@ -41,28 +41,28 @@ tests = do
           ["F(b,4)", "F(a,12)"]
           ["F(b,8)", "F(a,16)", "P(4,20)"]
 
-      (_, _, off) <- runTest [("a", FloatRep), ("b", FloatRep)]
-      assert_32_64 (map fmt off)
+      (_, _, off') <- runTest [("a", FloatRep), ("b", FloatRep)]
+      assert_32_64 (map fmt off')
           ["F(a,4)", "F(b,8)"]
           ["F(a,8)", "F(b,12)"]
 
-      (_, _, off) <- runTest [("a", FloatRep), ("b", FloatRep), ("c", FloatRep)]
-      assert_32_64 (map fmt off)
+      (_, _, off'') <- runTest [("a", FloatRep), ("b", FloatRep), ("c", FloatRep)]
+      assert_32_64 (map fmt off'')
           ["F(a,4)", "F(b,8)", "F(c,12)"]
           ["F(a,8)", "F(b,12)", "F(c,16)", "P(4,20)"]
 
-      (_, _, off) <- runTest [("a", FloatRep), ("b", FloatRep), ("c", Int64Rep)]
-      assert_32_64 (map fmt off)
+      (_, _, off1) <- runTest [("a", FloatRep), ("b", FloatRep), ("c", Int64Rep)]
+      assert_32_64 (map fmt off1)
           ["F(c,4)", "F(a,12)", "F(b,16)"]
           ["F(c,8)", "F(a,16)", "F(b,20)"]
 
-      (_, _, off) <- runTest [("a", Int64Rep), ("b", FloatRep), ("c", FloatRep)]
-      assert_32_64 (map fmt off)
+      (_, _, off2) <- runTest [("a", Int64Rep), ("b", FloatRep), ("c", FloatRep)]
+      assert_32_64 (map fmt off2)
           ["F(a,4)", "F(b,12)", "F(c,16)"]
           ["F(a,8)", "F(b,16)", "F(c,20)"]
 
-      (_, _, off) <- runTest [("a", Int64Rep), ("b", FloatRep), ("c", Int64Rep)]
-      assert_32_64 (map fmt off)
+      (_, _, off3) <- runTest [("a", Int64Rep), ("b", FloatRep), ("c", Int64Rep)]
+      assert_32_64 (map fmt off3)
           ["F(a,4)", "F(c,12)", "F(b,20)"]
           ["F(a,8)", "F(c,16)", "F(b,24)", "P(4,28)"]
 

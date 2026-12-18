@@ -3,7 +3,7 @@ tcfail201.hs:18:27: error: [GHC-25897]
       ‘a’ is a rigid type variable bound by
         the type signature for:
           gfoldl' :: forall (c :: Type -> Type) a.
-                     (forall a1 b. c (a1 -> b) -> a1 -> c b)
+                     (forall d b. c (d -> b) -> d -> c b)
                      -> (forall g. g -> c g) -> a -> c a
         at tcfail201.hs:16:1-85
     • In the pattern: DocEmpty
@@ -11,7 +11,7 @@ tcfail201.hs:18:27: error: [GHC-25897]
       In the expression: case hsDoc of DocEmpty -> z DocEmpty
     • Relevant bindings include
         hsDoc :: a (bound at tcfail201.hs:17:13)
-        gfoldl' :: (forall a1 b. c (a1 -> b) -> a1 -> c b)
+        gfoldl' :: (forall d b. c (d -> b) -> d -> c b)
                    -> (forall g. g -> c g) -> a -> c a
           (bound at tcfail201.hs:17:1)
 

@@ -59,7 +59,7 @@ spec = describe "ImplicitIdColSpec" $ do
 
     describe "getEntityId" $ do
         let
-            idField = (\case { EntityIdField idField -> idField; _ -> error "spec: unexpected value" }) $
+            idField = (\case { EntityIdField idField' -> idField'; _ -> error "spec: unexpected value" }) $
                 getEntityId (entityDef (Nothing @User))
         it "has SqlString SqlType" $ asIO $ do
             fieldSqlType idField `shouldBe` SqlString

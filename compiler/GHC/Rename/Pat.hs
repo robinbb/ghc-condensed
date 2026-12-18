@@ -432,9 +432,13 @@ rn_pats_general ctxt pats thing_inside = do
     --    complain *twice* about duplicates e.g. f (x,x) = ...
     --
     -- See Note [Don't report shadowing for pattern synonyms]
+    -- and Note [Shadowing at the GHCi prompt] in GHC.Rename.Bind
     let bndrs = collectPatsBinders CollVarTyVarBinders (toList pats')
+        ghci_stmt = case ctxt of
+                      StmtCtxt (HsDoStmt GhciStmtCtxt) -> True
+                      _                                -> False
     addErrCtxt (MatchCtxt ctxt) $
-      if isPatSynCtxt ctxt
+      if isPatSynCtxt ctxt || ghci_stmt
          then checkDupNames bndrs
          else checkDupAndShadowedNames envs_before bndrs
     thing_inside pats'
@@ -550,7 +554,7 @@ rnPatAndThen mk (SigPat _ pat sig)
        ; return (SigPat noExtField pat' sig' ) }
   where
     rnHsPatSigTypeAndThen :: HsPatSigType GhcPs -> CpsRn (HsPatSigType GhcRn)
-    rnHsPatSigTypeAndThen sig = liftCpsWithCont (rnHsPatSigType AlwaysBind PatCtx sig)
+    rnHsPatSigTypeAndThen sig'' = liftCpsWithCont (rnHsPatSigType AlwaysBind PatCtx sig'')
 
 rnPatAndThen mk (LitPat x lit)
   | HsString src s <- lit
@@ -566,7 +570,7 @@ rnPatAndThen mk (LitPat x lit)
 
 rnPatAndThen _ (NPat x (L l lit) mb_neg _eq)
   = do { (lit', mb_neg') <- liftCpsFV $ rnOverLit lit
-       ; mb_neg' -- See Note [Negative zero]
+       ; mb_neg'' -- See Note [Negative zero]
            <- let negative = do { (neg, fvs) <- lookupSyntax negateClassOpOcc
                                 ; return (Just neg, fvs) }
                   positive = return (Nothing, emptyFNs)
@@ -576,7 +580,7 @@ rnPatAndThen _ (NPat x (L l lit) mb_neg _eq)
                                   (Nothing, Nothing) -> positive
                                   (Just _ , Just _ ) -> positive
        ; eq' <- liftCpsFV $ lookupSyntax eqClassOpOcc
-       ; return (NPat x (L l lit') mb_neg' eq') }
+       ; return (NPat x (L l lit') mb_neg'' eq') }
 
 rnPatAndThen mk (AsPat _ rdr pat)
   = do { new_name <- newPatLName mk rdr
@@ -640,8 +644,8 @@ rnPatAndThen mk (OrPat _ pats)
        ; return (OrPat noExtField pats') }
 
 rnPatAndThen mk (SumPat _ pat alt arity)
-  = do { pat <- rnLPatAndThen mk pat
-       ; return (SumPat noExtField pat alt arity)
+  = do { pat' <- rnLPatAndThen mk pat
+       ; return (SumPat noExtField pat' alt arity)
        }
 
 rnPatAndThen mk (SplicePat _ splice)
@@ -736,8 +740,8 @@ rnHsRecPatsAndThen mk (L _ con)
                               LamMk{} -> checkUnusedRecordWildcardCps loc
 
         -- Suppress unused-match reporting for fields introduced by ".."
-    nested_mk Nothing  mk                    _  = mk
-    nested_mk (Just _) mk@(LetMk {})         _  = mk
+    nested_mk Nothing  mk'                    _  = mk'
+    nested_mk (Just _) mk''@(LetMk {})         _  = mk''
     nested_mk (Just (unLoc -> n)) (LamMk report_unused) n'
       = LamMk (report_unused && (n' <= n))
 
@@ -830,12 +834,12 @@ rnHsRecFields ctxt mk_arg (HsRecFields { rec_flds = flds, rec_dotdot = dotdot })
               -> WithUserRdr Name                   -- The constructor
               -> [LHsRecField GhcRn (LocatedA arg)] -- Explicit fields
               -> RnM [LHsRecField GhcRn (LocatedA arg)]   -- Field Labels we need to fill in
-    rn_dotdot (Just (L loc_e (RecFieldsDotDot n))) qcon@(WithUserRdr _ con) flds -- ".." on record construction / pat match
+    rn_dotdot (Just (L loc_e (RecFieldsDotDot n))) qcon@(WithUserRdr _ con) flds' -- ".." on record construction / pat match
       | not (isUnboundName con) -- This test is because if the constructor
                                 -- isn't in scope the constructor lookup will add
                                 -- an error but still return an unbound name. We
                                 -- don't want that to screw up the dot-dot fill-in stuff.
-      = assert (flds `lengthIs` n) $
+      = assert (flds' `lengthIs` n) $
         do { dd_flag <- xoptM LangExt.RecordWildCards
            ; checkErr dd_flag (needFlagDotDot ctxt)
            ; (rdr_env, lcl_env) <- getRdrEnvs
@@ -844,7 +848,7 @@ rnHsRecFields ctxt mk_arg (HsRecFields { rec_flds = flds, rec_dotdot = dotdot })
                ConHasPositionalArgs nbArgs ->
                  addErr $ TcRnIllegalWildcardsInConstructor (toRecordFieldPart ctxt) con nbArgs
                _ -> return ()
-           ; let present_flds = mkOccSet $ map rdrNameOcc (getFieldRdrs flds)
+           ; let present_flds = mkOccSet $ map rdrNameOcc (getFieldRdrs flds')
 
                    -- For constructor uses (but not patterns)
                    -- the arg should be in scope locally;
@@ -961,7 +965,7 @@ rnHsRecUpdFields flds
       rn_flds pun_ok mb_unambig_lbls
               ((L l (HsFieldBind { hfbLHS = L loc (FieldOcc _ f)
                                  , hfbRHS = arg
-                                 , hfbPun = pun })):flds)
+                                 , hfbPun = pun })):flds'')
         = do { let lbl = unLoc f
              ; (arg' :: LHsExpr GhcPs) <- if pun
                        then do { setSrcSpanA loc $
@@ -985,7 +989,7 @@ rnHsRecUpdFields flds
                                            , hfbLHS = L (l2l loc) lbl'
                                            , hfbRHS = arg''
                                            , hfbPun = pun })
-             ; (flds', fvs') <- rn_flds pun_ok ((NE.tail . expectNonEmpty) <$> mb_unambig_lbls) flds
+             ; (flds', fvs') <- rn_flds pun_ok ((NE.tail . expectNonEmpty) <$> mb_unambig_lbls) flds''
              ; return (fld' : flds', fvs `plusFN` fvs') }
 
 getFieldIds :: [LHsRecField GhcRn arg] -> [Name]

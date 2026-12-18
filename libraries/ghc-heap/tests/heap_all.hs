@@ -250,8 +250,8 @@ main = do
         assertClosuresEq exMVarClosure
 
     -- MutVar
-    (IORef (STRef v)) <- newIORef 1
-    getClosureData v >>=
+    (IORef (STRef v')) <- newIORef 1
+    getClosureData v' >>=
         assertClosuresEq exMutVarClosure
 
     -- Blocking queue
@@ -268,13 +268,13 @@ main = do
     -- Unboxed unlifted types
 
     -- Primitive Int
-    let (I# v) = 42
-    getClosureData v >>=
+    let (I# v'') = 42
+    getClosureData v'' >>=
         assertClosuresEq exIntClosure
 
     -- Primitive Word
-    let (W# v) = 42
-    getClosureData v >>=
+    let (W# v1) = 42
+    getClosureData v1 >>=
         assertClosuresEq exWordClosure
 
     -- Primitive Int64
@@ -290,18 +290,18 @@ main = do
     --     assertClosuresEq exWord64Closure
 
     -- Primitive Addr
-    let (Ptr v) = nullPtr `plusPtr` 42
-    getClosureData v >>=
+    let (Ptr v2) = nullPtr `plusPtr` 42
+    getClosureData v2 >>=
         assertClosuresEq exAddrClosure
 
     -- Primitive Float
-    let (F# v) = 42.0
-    getClosureData v >>=
+    let (F# v3) = 42.0
+    getClosureData v3 >>=
         assertClosuresEq exFloatClosure
 
     -- Primitive Double
-    let (D# v) = 42.0
-    getClosureData v >>=
+    let (D# v4) = 42.0
+    getClosureData v4 >>=
         assertClosuresEq exDoubleClosure
 
     ------------------------------------------------------

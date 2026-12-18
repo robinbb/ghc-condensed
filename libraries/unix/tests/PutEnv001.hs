@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -O0 -Wno-name-shadowing #-}
+{-# OPTIONS_GHC -O0 #-}
 
 module Main (main) where
 
@@ -27,12 +27,12 @@ test = testCase "putEnv" $ do
   env <- System.Posix.Env.ByteString.getEnv (fromString "foo")
   performMinorGC
   print env
-  env <- System.Posix.Env.ByteString.getEnv (fromString "foo")
+  env' <- System.Posix.Env.ByteString.getEnv (fromString "foo")
   performMinorGC
-  print env
-  env <- System.Posix.Env.ByteString.getEnv (fromString "foo")
+  print env'
+  env'' <- System.Posix.Env.ByteString.getEnv (fromString "foo")
   performMinorGC
-  print env
-  env <- System.Posix.Env.ByteString.getEnv (fromString "foo")
-  print env
-  env @?= Just (fromString "bar")
+  print env''
+  env1 <- System.Posix.Env.ByteString.getEnv (fromString "foo")
+  print env1
+  env1 @?= Just (fromString "bar")

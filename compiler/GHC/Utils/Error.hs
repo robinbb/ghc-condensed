@@ -164,7 +164,7 @@ diag_reason_severity opts reason = fmap ResolvedDiagnosticReason $ case reason o
     -> (SevError, reason)
 
 mkLintWarning :: DiagOpts -> SrcSpan -> SDoc -> SDoc
-mkLintWarning opts span = formatDiagnostic True span severity reason Nothing
+mkLintWarning opts span' = formatDiagnostic True span' severity reason Nothing
   where
     (severity, reason) = diag_reason_severity opts WarningWithoutFlag
 

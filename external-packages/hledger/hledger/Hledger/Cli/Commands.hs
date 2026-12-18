@@ -330,7 +330,7 @@ commandsListExtractCommands addonsonly l =
   , prefixchar `elem` '+':[' '|not addonsonly]
   , isAlphaNum firstchar
   , not $ "https://" `isInfixOf` line
-  , let cmdname = case words line of { cmdname:_ -> cmdname; _ -> error "commandsListExtractCommands: unexpected value" }
+  , let cmdname = case words line of { cmdname':_ -> cmdname'; _ -> error "commandsListExtractCommands: unexpected value" }
   ]
   -- Keep synced with commandsList.
 

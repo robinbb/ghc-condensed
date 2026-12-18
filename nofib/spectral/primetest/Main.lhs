@@ -71,7 +71,7 @@ passes along the @state@.
 
 > doInput :: State -> [String] -> [String]
 > doInput _ []     = []
-> doInput state (l:ls) = doLine l (\state -> doInput state ls) state
+> doInput state (l:ls) = doLine l (\state' -> doInput state' ls) state
 
 The @doLine@ function processes an individual line.
 

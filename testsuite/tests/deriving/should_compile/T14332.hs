@@ -8,6 +8,6 @@ import Data.Kind
 class C a b
 
 data D a = D
-  deriving ( forall a. C a
+  deriving ( forall a'. C a'
            , Show :: Type -> Constraint
            )

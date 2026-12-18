@@ -15,24 +15,24 @@ main = do
   hClose h
 
   putStrLn "write and an append (should fail)"
-  h <- openFile file1 WriteMode
+  h' <- openFile file1 WriteMode
   tryIOError (openFile file1 AppendMode) >>= print
-  hClose h
+  hClose h'
 
   putStrLn "read/write and a write (should fail)"
-  h <- openFile file1 ReadWriteMode
+  h'' <- openFile file1 ReadWriteMode
   tryIOError (openFile file1 WriteMode) >>= print
-  hClose h
+  hClose h''
 
   putStrLn "read and a read/write (should fail)"
-  h <- openFile file1 ReadMode
+  h3 <- openFile file1 ReadMode
   tryIOError (openFile file1 ReadWriteMode) >>= print
-  hClose h
+  hClose h3
 
   putStrLn "write and a read (should fail)"
-  h <- openFile file1 WriteMode
+  h4 <- openFile file1 WriteMode
   tryIOError (openFile file1 ReadMode) >>= print
-  hClose h
+  hClose h4
 
   putStrLn "two writes, different files (silly, but should succeed)"
   h1 <- openFile file1 WriteMode
@@ -41,7 +41,7 @@ main = do
   hClose h2
 
   putStrLn "two reads, should succeed"
-  h1 <- openFile file1 ReadMode
-  h2 <- openFile file1 ReadMode
-  hClose h1
-  hClose h2
+  h1' <- openFile file1 ReadMode
+  h2' <- openFile file1 ReadMode
+  hClose h1'
+  hClose h2'

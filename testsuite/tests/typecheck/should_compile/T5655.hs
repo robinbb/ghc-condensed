@@ -23,7 +23,7 @@ class E e where
 
 instance E ETwice where
     type C ETwice = Twice
-    ap f (ETwice a) = f a
+    ap f' (ETwice a) = f' a
 
 f :: (E e, C e ~ Twice) => e -> ETwice
 f = ap (ETwice . twice)

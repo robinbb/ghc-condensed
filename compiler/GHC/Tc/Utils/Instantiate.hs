@@ -108,23 +108,23 @@ newKnownOccMethod
 -- 'newMethodFromKnownKey' is supposed to instantiate just the outer
 -- type variable and constraint
 newKnownOccMethod origin occ ty_args
-  = do { id <- tcLookupKnownOccId occ
-       ; finish_nkko origin id ty_args }
+  = do { id' <- tcLookupKnownOccId occ
+       ; finish_nkko origin id' ty_args }
 
 newKnownKeyMethod  -- Same as newKnownOccMethod, but with a KnownKey
   :: HasDebugCallStack => CtOrigin -> KnownKey -> [TcRhoType]-> TcM (HsExpr GhcTc)
 newKnownKeyMethod origin key ty_args
-  = do { id <- tcLookupKnownKeyId key
-       ; finish_nkko origin id ty_args }
+  = do { id' <- tcLookupKnownKeyId key
+       ; finish_nkko origin id' ty_args }
 
 finish_nkko :: HasDebugCallStack => CtOrigin -> Id -> [TcRhoType] -> TcM (HsExpr GhcTc)
-finish_nkko origin id ty_args
-  = do { let ty = piResultTys (idType id) ty_args
+finish_nkko origin id' ty_args
+  = do { let ty = piResultTys (idType id') ty_args
              (theta, _caller_knows_this) = tcSplitPhiTy ty
        ; wrap <- assertPpr (not (isForAllTy ty) && isSingleton theta)
-                   (ppr id <+> dcolon <+> ppr (idType id) $$ ppr ty_args) $
+                   (ppr id' <+> dcolon <+> ppr (idType id') $$ ppr ty_args) $
                  instCall origin ty_args theta
-       ; return (mkHsWrap wrap (mkHsVar (noLocA id))) }
+       ; return (mkHsWrap wrap (mkHsVar (noLocA id'))) }
 
 {-
 ************************************************************************
@@ -201,8 +201,8 @@ topSkolemise skolem_info ty
     init_subst = mkEmptySubst (mkInScopeSet (tyCoVarsOfType ty))
 
     -- Why recursive?  See Note [Skolemisation en-bloc]
-    go subst wrap tv_prs ev_vars ty
-      | (bndrs, theta, inner_ty) <- tcSplitSigmaTyBndrs ty
+    go subst wrap tv_prs ev_vars ty'
+      | (bndrs, theta, inner_ty) <- tcSplitSigmaTyBndrs ty'
       , let tvs = binderVars bndrs
       , not (null tvs && null theta)
       = do { (subst', bndrs1) <- tcInstSkolTyVarBndrsX skolem_info subst bndrs
@@ -217,7 +217,7 @@ topSkolemise skolem_info ty
                 inner_ty }
 
       | otherwise
-      = return (wrap, tv_prs, ev_vars, substTy subst ty)
+      = return (wrap, tv_prs, ev_vars, substTy subst ty')
         -- substTy is a quick no-op on an empty substitution
 
 skolemiseRequired :: SkolemInfo -> VisArity -> TcSigmaType
@@ -233,14 +233,14 @@ skolemiseRequired skolem_info n_req sigma
     init_subst = mkEmptySubst (mkInScopeSet (tyCoVarsOfType sigma))
 
     -- Why recursive?  See Note [Skolemisation en-bloc]
-    go n_req subst wrap acc_nms acc_bndrs ev_vars ty
-      | (n_req', bndrs, inner_ty) <- tcSplitForAllTyVarsReqTVBindersN n_req ty
+    go n_req'' subst wrap acc_nms acc_bndrs ev_vars ty
+      | (n_req', bndrs, inner_ty) <- tcSplitForAllTyVarsReqTVBindersN n_req'' ty
       , not (null bndrs)
       = do { (subst', bndrs1) <- tcInstSkolTyVarBndrsX skolem_info subst bndrs
            ; let tvs1 = binderVars bndrs1
                  -- fix_up_vis: see Note [Required foralls in Core]
                  --             in GHC.Core.TyCo.Rep
-                 fix_up_vis | n_req == n_req'
+                 fix_up_vis | n_req'' == n_req'
                             = idHsWrapper
                             | otherwise
                             = mkWpForAllCast bndrs1 (substTy subst' inner_ty)
@@ -254,7 +254,7 @@ skolemiseRequired skolem_info n_req sigma
       | (theta, inner_ty) <- tcSplitPhiTy ty
       , not (null theta)
       = do { ev_vars1 <- newEvVars (substTheta subst theta)
-           ; go n_req subst
+           ; go n_req'' subst
                 (wrap <.> mkWpEvLams ev_vars1)
                 acc_nms
                 acc_bndrs
@@ -262,7 +262,7 @@ skolemiseRequired skolem_info n_req sigma
                 inner_ty }
 
       | otherwise
-      = return (n_req, wrap, acc_nms, acc_bndrs, ev_vars, substTy subst ty)
+      = return (n_req'', wrap, acc_nms, acc_bndrs, ev_vars, substTy subst ty)
         -- substTy is a quick no-op on an empty substitution
 
 topInstantiate :: CtOrigin -> TcSigmaType -> TcM (HsWrapper, TcRhoType)
@@ -317,12 +317,12 @@ instTyVarsWith orig tvs tys
   where
     go subst [] []
       = return subst
-    go subst (tv:tvs) (ty:tys)
+    go subst (tv:tvs') (ty:tys')
       | tv_kind `tcEqType` ty_kind
-      = go (extendTvSubstAndInScope subst tv ty) tvs tys
+      = go (extendTvSubstAndInScope subst tv ty) tvs' tys'
       | otherwise
       = do { co <- emitWantedEq orig KindLevel Nominal ty_kind tv_kind
-           ; go (extendTvSubstAndInScope subst tv (ty `mkCastTy` co)) tvs tys }
+           ; go (extendTvSubstAndInScope subst tv (ty `mkCastTy` co)) tvs' tys' }
       where
         tv_kind = substTy subst (tyVarKind tv)
         ty_kind = typeKind ty
@@ -462,12 +462,12 @@ tcInstInvisibleTyBindersN n ty
   where
     empty_subst = mkEmptySubst (mkInScopeSet (tyCoVarsOfType ty))
 
-    go n subst kind
-      | n > 0
+    go n' subst kind
+      | n' > 0
       , Just (bndr, body) <- tcSplitForAllTyVarBinder_maybe kind
       , isInvisibleForAllTyFlag (binderFlag bndr)
       = do { (subst', arg) <- tcInstInvisibleTyBinder subst (binderVar bndr)
-           ; (args, inner_ty) <- go (n-1) subst' body
+           ; (args, inner_ty) <- go (n'-1) subst' body
            ; return (arg:args, inner_ty) }
       | otherwise
       = return ([], substTy subst kind)
@@ -490,7 +490,7 @@ tcInstType :: ([TyVar] -> TcM (Subst, [TcTyVar]))
            -> Id                                           -- ^ Type to instantiate
            -> TcM ([(Name, TcTyVar)], TcThetaType, TcType) -- ^ Result
                 -- (type vars, preds (incl equalities), rho)
-tcInstType inst_tyvars id
+tcInstType inst_tyvars id'
   | null tyvars   -- There may be overloading despite no type variables;
                   --      (?x :: Int) => Int -> Int
   = return ([], theta, tau)
@@ -500,7 +500,7 @@ tcInstType inst_tyvars id
              subst'  = extendSubstInScopeSet subst (tyCoVarsOfType rho)
        ; return (tv_prs, substTheta subst' theta, substTy subst' tau) }
   where
-    (tyvars, rho) = tcSplitForAllInvisTyVars (idType id)
+    (tyvars, rho) = tcSplitForAllInvisTyVars (idType id')
     (theta, tau)  = tcSplitPhiTy rho
 
 tcInstTypeBndrs :: Type -> TcM ([(Name, InvisTVBinder)], TcThetaType, TcType)
@@ -542,10 +542,10 @@ tcSkolDFunType dfun_ty
                          -- See Note [Subtle interaction of recursion and overlap]
                          -- and Note [Super skolems: binding when looking up instances]
                  ; let inst_tys       = substTys subst tys
-                       skol_info_anon = InstSkol IsClsInst (pSizeClassPred cls inst_tys)
+                       skol_info_anon' = InstSkol IsClsInst (pSizeClassPred cls inst_tys)
                          -- We need to take the size of `inst_tys` (not `tys`) because
                          -- Paterson sizes mention the free type variables
-                 ; return (subst, inst_tvs, inst_tys, skol_info_anon) }
+                 ; return (subst, inst_tvs, inst_tys, skol_info_anon') }
 
        ; let inst_theta = substTheta subst theta
        ; return (skol_info_anon, inst_tvs, inst_theta, cls, inst_tys) }
@@ -625,8 +625,8 @@ tcSkolemiseInvisibleBndrs :: SkolemInfoAnon -> Type -> TcM ([TcTyVar], TcType)
 tcSkolemiseInvisibleBndrs skol_info ty
   = do { let (tvs, body_ty) = tcSplitForAllInvisTyVars ty
        ; lvl           <- getTcLevel
-       ; skol_info     <- mkSkolemInfo skol_info
-       ; let details = SkolemTv skol_info lvl False
+       ; skol_info'     <- mkSkolemInfo skol_info
+       ; let details = SkolemTv skol_info' lvl False
              mk_skol_tv name kind = return (mkTcTyVar name kind details)  -- No freshening
        ; (subst, tvs') <- instantiateTyVarsX mk_skol_tv emptySubst tvs
        ; return (tvs', substTy subst body_ty) }
@@ -638,10 +638,10 @@ instantiateTyVarsX :: (Name -> Kind -> TcM TcTyVar)
 instantiateTyVarsX mk_tv subst tvs
   = case tvs of
       []       -> return (subst, [])
-      (tv:tvs) -> do { let kind1 = substTyUnchecked subst (tyVarKind tv)
+      (tv:tvs'') -> do { let kind1 = substTyUnchecked subst (tyVarKind tv)
                      ; tv' <- mk_tv (tyVarName tv) kind1
                      ; let subst1 = extendTCvSubstWithClone subst tv tv'
-                     ; (subst', tvs') <- instantiateTyVarsX mk_tv subst1 tvs
+                     ; (subst', tvs') <- instantiateTyVarsX mk_tv subst1 tvs''
                      ; return (subst', tv':tvs') }
 
 ------------------
@@ -768,12 +768,12 @@ newNonTrivialOverloadedLit
                                       [synKnownType lit_ty] res_ty $
                       \_ _ -> return ()
         ; let L _ witness = mkHsSyntaxApps (l2l loc) fi' [nlHsLit hs_lit]
-        ; res_ty <- readExpType res_ty
+        ; res_ty' <- readExpType res_ty
         ; return (OverLit
             { ol_ext = OverLitTc
                 { ol_rebindable = rebindable
                 , ol_witness = witness
-                , ol_type = res_ty
+                , ol_type = res_ty'
                 }
             , ol_val = tcOverLitVal val
             })
@@ -1001,9 +1001,9 @@ newFamInst flavor axiom
                , cab_rhs = rhs } <- coAxiomSingleBranch axiom
   = do { -- Freshen the type variables
          (subst, tvs') <- freshenTyVarBndrs tvs
-       ; (subst, cvs') <- freshenCoVarBndrsX subst cvs
-       ; let lhs'     = substTys subst lhs
-             rhs'     = substTy  subst rhs
+       ; (subst', cvs') <- freshenCoVarBndrsX subst cvs
+       ; let lhs'     = substTys subst' lhs
+             rhs'     = substTy  subst' rhs
 
        ; let fam_inst = mkLocalFamInst flavor axiom tvs' cvs' lhs' rhs'
        ; when (isOrphan (fi_orphan fam_inst)) $

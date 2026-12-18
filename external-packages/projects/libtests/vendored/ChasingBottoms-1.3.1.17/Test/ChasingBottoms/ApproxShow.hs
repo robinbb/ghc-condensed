@@ -92,9 +92,9 @@ gShowsPrec insideList n p (a :: a)
                               if isBottom c then showString "_|_"
                               else showChar c)
                        `extQ`
-                       (\(a :: String) -> if n == 1 then id else
-                         if isBottom a then showString "_|_"
-                         else gShowsPrec True (pred n) minPrec a
+                       (\(a'' :: String) -> if n == 1 then id else
+                         if isBottom a'' then showString "_|_"
+                         else gShowsPrec True (pred n) minPrec a''
                        )
                      ) a
   | isList a && isAtom a = when' (not insideList) (showString "[") $
@@ -103,18 +103,18 @@ gShowsPrec insideList n p (a :: a)
                     gmapQr (.) id
                      ( gShowsPrec False (pred n) minPrec
                       `extQ`
-                       (\(a :: a) ->
+                       (\(a' :: a) ->
                          if n == 1 then id
-                         else if isBottom a then showString "_|_"
-                         else (if not (isAtom a) then showString ", "
+                         else if isBottom a' then showString "_|_"
+                         else (if not (isAtom a') then showString ", "
                                                  else id) .
-                              gShowsPrec True (pred n) minPrec a
+                              gShowsPrec True (pred n) minPrec a'
                        )
                      ) a
   | isInfix a    = showParen (not (isAtom a) && p > appPrec) $
                        -- We know that we have at least two args,
                        -- because otherwise we would have a function.
-                   let (arg1, arg2, rest) = (\case { (arg1:arg2:rest) -> (arg1, arg2, rest); _ -> error "gShowsPrec: unexpected value" }) $
+                   let (arg1, arg2, rest) = (\case { (arg1':arg2':rest') -> (arg1', arg2', rest'); _ -> error "gShowsPrec: unexpected value" }) $
                           continueR (:) [] (succ appPrec) a
                    in (showParen (not (null rest)) $
                        arg1 .^. showCon a .^. arg2
@@ -124,8 +124,8 @@ gShowsPrec insideList n p (a :: a)
                    continueL (.^.) nil (succ appPrec) a
 
     where
-    continueL f x p = gmapQl f x (gShowsPrec False (pred n) p)
-    continueR f x p = gmapQr f x (gShowsPrec False (pred n) p)
+    continueL f x p' = gmapQl f x (gShowsPrec False (pred n) p')
+    continueR f x p'' = gmapQr f x (gShowsPrec False (pred n) p'')
 
 drive          = foldr (.) id
 nil            = showString ""

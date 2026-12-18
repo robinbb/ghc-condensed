@@ -304,9 +304,9 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >               adjusted_nt | target == TargetArrayBased = nt - first_nonterm
 >                           | otherwise                  = nt
 >
->               mkReductionHdr lt s =
+>               mkReductionHdr lt' s =
 >                       mkReduceFun i . str " = "
->                       . str s . strspace . lt . strspace . showInt adjusted_nt
+>                       . str s . strspace . lt' . strspace . showInt adjusted_nt
 >                       . strspace . reductionFun . nl
 >                       . reductionFun . strspace
 >
@@ -330,11 +330,11 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >                                  . mkHappyTerminalVar n t
 >                                  . char ')'
 >
->               tokLets code
+>               tokLets code1
 >                  | coerce && not (null cases)
 >                       = interleave "\n\t" cases
->                       . code . str (take (length cases) (repeat '}'))
->                  | otherwise = code
+>                       . code1 . str (take (length cases) (repeat '}'))
+>                  | otherwise = code1
 >
 >               cases = [ str "case " . extract t . strspace . mkDummyVar n
 >                       . str " of { " . tokPattern n t . str " -> "
@@ -367,15 +367,15 @@ The token conversion function.
 >       . str "}\n\n"
 >       . str "happyError_ tk tks = happyError' (tk:tks)\n";
 
->       Just (lexer,eof) ->
+>       Just (lexer',eof') ->
 >         str "happyNewToken action sts stk\n\t= "
->       . str lexer
+>       . str lexer'
 >       . str "(\\tk -> "
 >       . str "\n\tlet cont i = "
 >       . doAction
 >       . str " sts stk in\n\t"
 >       . str "case tk of {\n\t"
->       . str (eof ++ " -> ")
+>       . str (eof' ++ " -> ")
 >       . eofAction "tk" . str ";\n\t"
 >       . interleave ";\n\t" (map doToken token_rep)
 >       . str "_ -> happyError' tk\n\t"
@@ -418,7 +418,7 @@ the left hand side of '@'.
 >     where
 >         tok_str_fn = case lookup t token_rep of
 >                     Nothing -> Nothing
->                     Just str -> mapDollarDollar str
+>                     Just str' -> mapDollarDollar str'
 >         pat = mkHappyVar i
 
 >    tokIndex
@@ -484,7 +484,7 @@ machinery to discard states in the parser...
 >       . str "happy_n_terms = " . shows n_terminals . str " :: Int\n"
 >       . str "happy_n_nonterms = " . shows n_nonterminals . str " :: Int\n\n"
 
->    produceStateFunction goto (state, acts)
+>    produceStateFunction goto' (state, acts)
 >       = foldr (.) id (map produceActions assocs_acts)
 >       . foldr (.) id (map produceGotos   (assocs gotos))
 >       . mkActionName state
@@ -494,16 +494,16 @@ machinery to discard states in the parser...
 >       . mkAction default_act
 >       . str "\n\n"
 >
->       where gotos = goto ! state
+>       where gotos = goto' ! state
 >
 >             produceActions (_, LR'Fail{-'-}) = id
->             produceActions (t, action@(LR'Reduce{-'-} _ _))
->                | action == default_act = id
+>             produceActions (t, action'@(LR'Reduce{-'-} _ _))
+>                | action' == default_act = id
 >                | otherwise = actionFunction t
->                            . mkAction action . str "\n"
->             produceActions (t, action)
+>                            . mkAction action' . str "\n"
+>             produceActions (t, action')
 >               = actionFunction t
->               . mkAction action . str "\n"
+>               . mkAction action' . str "\n"
 >
 >             produceGotos (t, Goto i)
 >               = actionFunction t
@@ -763,8 +763,8 @@ compatibility) is not passed the current token.
 >       unmonad | use_monad = ""
 >                 | otherwise = "happyRunIdentity "
 
->    produceAttrEntries starts
->       = interleave "\n\n" (map f starts)
+>    produceAttrEntries starts'
+>       = interleave "\n\n" (map f starts')
 >     where
 >       f = case (use_monad,lexer) of
 >             (True,Just _)  -> \(name,_,_,_) -> monadAndLexerAE name
@@ -805,9 +805,9 @@ compatibility) is not passed the current token.
 >     . str "happyEmptyAttrs = HappyAttributes {" . attrsErrors . str "}" . nl
 
 >   where attributes  = foldl1 (\x y -> x . str ", " . y) $ map formatAttribute attrs
->         formatAttribute (id,typ) = str id . str " :: " . str typ
+>         formatAttribute (id',typ) = str id' . str " :: " . str typ
 >         attrsErrors = foldl1 (\x y -> x . str ", " . y) $ map attrError attrs
->         attrError (id,_) = str id . str " = error \"invalid reference to attribute '" . str id . str "'\""
+>         attrError (id',_) = str id' . str " = error \"invalid reference to attribute '" . str id' . str "'\""
 >         attrHeader =
 >             case attributeType of
 >             [] -> str "HappyAttributes"
@@ -952,7 +952,7 @@ See notes under "Action Tables" above for some subtleties in this function.
 >                   length acts'',
 >                   acts'')
 >                | (state, acts) <- assocs action,
->                  let (err, _dummy, vec) = case assocs acts of { err:_dummy:vec -> (err, _dummy, vec); _ -> error "actions: unexpected value" }
+>                  let (err, _dummy, vec) = case assocs acts of { err1:_dummy:vec1 -> (err1, _dummy, vec1); _ -> error "actions: unexpected value" }
 >                      vec' = drop (n_starts+n_nonterminals) vec
 >                      acts' = filter (notFail) (err:vec')
 >                      default_act = getDefault acts'
@@ -964,9 +964,9 @@ See notes under "Action Tables" above for some subtleties in this function.
 >        adjust token | token == errorTok = 0
 >                     | otherwise         = token - fst_term + 1
 >
->        mkActVals assocs default_act =
+>        mkActVals assocs' default_act =
 >                [ (adjust token, actionVal act)
->                | (token, act) <- assocs
+>                | (token, act) <- assocs'
 >                , act /= default_act ]
 >
 >        gotos :: [TableEntry]
@@ -983,8 +983,8 @@ See notes under "Action Tables" above for some subtleties in this function.
 >
 >        -- adjust nonterminals by -first_nonterm, so they start at zero
 >        --  (see ARRAY_NOTES)
->        mkGotoVals assocs =
->                [ (token-first_nonterm, i) | (token, Goto i) <- assocs ]
+>        mkGotoVals assocs' =
+>                [ (token-first_nonterm, i) | (token, Goto i) <- assocs' ]
 >
 >        sorted_actions = reverse (sortBy cmp_state (actions++gotos))
 >        cmp_state (_,_,_,width1,tally1,_) (_,_,_,width2,tally2,_)

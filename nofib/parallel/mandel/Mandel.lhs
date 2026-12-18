@@ -227,21 +227,21 @@ append l r    = Append l r
 toList :: AList a -> [a]
 toList a = go a []
  where go ANil         rest = rest
-       go (ASing a)    rest = a : rest
+       go (ASing a')    rest = a' : rest
        go (Append l r) rest = go l $! go r rest
        go (AList xs)   rest = xs ++ rest
 
 parListTreeLike :: Integer -> Integer -> (Integer -> a) -> AList a
-parListTreeLike min max fn
- | max - min <= threshold = runEval $ do
-      l <- rseq (let l = map fn [min..max] in Mandel.seqList l `pseq` l)
+parListTreeLike min max' fn
+ | max' - min <= threshold = runEval $ do
+      l <- rseq (let l = map fn [min..max'] in Mandel.seqList l `pseq` l)
       return (AList l)
  | otherwise  =
       rght `par` (left `pseq` (left `append` rght))
     where
-      mid  = min + ((max - min) `quot` 2)
+      mid  = min + ((max' - min) `quot` 2)
       left = parListTreeLike min mid fn
-      rght = parListTreeLike (mid+1) max fn
+      rght = parListTreeLike (mid+1) max' fn
 
 threshold = 1
 

@@ -30,16 +30,16 @@ opts = Option "" ["arg"] (ReqArg Right "") ""
 --   On Windows doesn't work because echo foo > 1 isn't supported
 real_ninja = False
 
-main = testBuildArgs test [opts] $ \opts -> do
-    let real = "real" `elem` opts
+main = testBuildArgs test [opts] $ \opts' -> do
+    let real = "real" `elem` opts'
     action $ if real || real_ninja
-        then cmd "ninja" opts
-        else liftIO $ withArgs ("--lint":"--report=report.html":opts) Run.main
+        then cmd "ninja" opts'
+        else liftIO $ withArgs ("--lint":"--report=report.html":opts') Run.main
 
 
 test :: ([String] -> IO ()) -> IO ()
 test build = do
-    let runEx ninja shake = build $ "--exception" : "--no-report" : map ("--arg=" ++) (words ninja) ++ words shake
+    let runEx ninja shake' = build $ "--exception" : "--no-report" : map ("--arg=" ++) (words ninja) ++ words shake'
     let run ninja = runEx ninja []
     let runFail ninja bad = assertException [bad] $ runEx ninja "--quiet"
 
@@ -90,11 +90,11 @@ test build = do
     runFail "-f../../src/Test/Ninja/lint.ninja bad --lint" "not a pre-dependency"
 
     res <- fmap (drop1 . lines . fst) $ captureOutput $ runEx "-f../../src/Test/Ninja/compdb.ninja -t compdb cxx" "--quiet"
-    want <- lines <$> readFile "../../src/Test/Ninja/compdb.output"
+    want' <- lines <$> readFile "../../src/Test/Ninja/compdb.output"
     let eq a b | (a1,'*':a2) <- break (== '*') a = unless (a1 `isPrefixOf` b && a2 `isSuffixOf` b) $ a === b
                | otherwise = a === b
-    length want === length res
-    zipWithM_ eq want res
+    length want' === length res
+    zipWithM_ eq want' res
 
     -- Test initial variable bindings and variables in include/subninja statements
     let test6 = "test6"

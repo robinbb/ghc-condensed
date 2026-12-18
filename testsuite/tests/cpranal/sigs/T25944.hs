@@ -28,10 +28,10 @@ foo a b = go a
     -- The outer loop arranges it so that the base case `go as` of `go2` is
     -- bottom on the first iteration of the loop.
     go (Fix Nil) = Fix Nil
-    go (Fix (a :- as)) = Fix (a :- go2 b)
+    go (Fix (a' :- as)) = Fix (a' :- go2 b)
       where
         go2 (Fix Nil) = go as
-        go2 (Fix (b :- bs)) = Fix (b :- go2 bs)
+        go2 (Fix (b' :- bs)) = Fix (b' :- go2 bs)
 
 bar :: Int -> (Fix (ListCons Int), Int)
 bar n = (foo (Fix Nil) (Fix Nil), n) -- should still have CPR property
@@ -50,7 +50,7 @@ instance Functor m => Functor (ListT m) where
   fmap f (ListT m) = ListT (go <$> m)
      where
        go Nil = Nil
-       go (a :- m) = f a :- (f <$> m)
+       go (a :- m') = f a :- (f <$> m')
 
 foldListT :: ((ListCons a (ListT m a) -> c) -> m (ListCons a (ListT m a)) -> b)
           -> (a -> b -> c)
@@ -116,8 +116,8 @@ popMinOneT = go mempty [] . runHeapT
     go :: w -> [(w, HeapT w m a)] -> ListT m (Node w a (HeapT w m a)) -> m (Maybe ((a, w), HeapT w m a))
     go w a (ListT xs) = xs >>= \case
       Nil -> go' w (undefined)
-      Leaf x :- xs -> pure (Just ((x, w), undefined >> HeapT (foldl (\ys (yw,y) -> ListT (pure ((yw :< y) :- ys))) xs a)))
-      (u :< x) :- xs -> go w ((u,x) : a) xs
+      Leaf x :- xs' -> pure (Just ((x, w), undefined >> HeapT (foldl (\ys (yw,y) -> ListT (pure ((yw :< y) :- ys))) xs' a)))
+      (u :< x) :- xs'' -> go w ((u,x) : a) xs''
 {-# INLINE popMinOneT #-}
 
 popMinOne :: Monoid w => Heap w a -> Maybe ((a, w), Heap w a)

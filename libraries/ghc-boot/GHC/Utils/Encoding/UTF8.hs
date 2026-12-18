@@ -1,5 +1,5 @@
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples, MultiWayIf #-}
-{-# OPTIONS_GHC -O2 -Wno-name-shadowing #-}
+{-# OPTIONS_GHC -O2 #-}
 -- We always optimise this, otherwise performance of a non-optimised
 -- compiler is severely affected. This module used to live in the `ghc`
 -- package but has been moved to `ghc-boot` because the definition
@@ -59,10 +59,10 @@ utf8PrevChar p = utf8CharStart (p `plusPtr` (-1))
 -- there is no previous valid codepoint.
 utf8CharStart :: Ptr Word8 -> IO (Ptr Word8)
 utf8CharStart p = go p
- where go p = do w <- peek p
-                 if w >= 0x80 && w < 0xC0
-                        then go (p `plusPtr` (-1))
-                        else return p
+ where go p' = do w <- peek p'
+                  if w >= 0x80 && w < 0xC0
+                         then go (p' `plusPtr` (-1))
+                         else return p'
 
 utf8CountCharsShortByteString :: ShortByteString -> Int
 utf8CountCharsShortByteString (SBS ba) = utf8CountCharsByteArray# ba

@@ -7,12 +7,12 @@ import Foreign
 main = do
     wprint <- wrap8 print
     call8 wprint
-    wprint <- wrap16 print
-    call16 wprint
-    wprint <- wrap32 print
-    call32 wprint
-    wprint <- wrap64 print
-    call64 wprint
+    wprint' <- wrap16 print
+    call16 wprint'
+    wprint'' <- wrap32 print
+    call32 wprint''
+    wprint1 <- wrap64 print
+    call64 wprint1
 
 foreign import ccall "wrapper"
     wrap8 :: (Int8 -> IO ()) -> IO (FunPtr (Int8 -> IO ()))

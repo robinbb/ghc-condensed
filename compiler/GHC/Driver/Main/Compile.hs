@@ -439,7 +439,7 @@ hscMaybeWriteIface logger dflags is_simple iface old_iface mod_location = do
     let force_write_interface = gopt Opt_WriteInterface dflags
         write_interface = backendWritesFiles (backend dflags)
 
-        write_iface dflags' iface =
+        write_iface dflags' iface' =
           let !iface_name = if dynamicNow dflags' then ml_dyn_hi_file mod_location else ml_hi_file mod_location
               profile     = targetProfile dflags'
           in
@@ -447,7 +447,7 @@ hscMaybeWriteIface logger dflags is_simple iface old_iface mod_location = do
           withTiming logger
               (text "WriteIface"<+>brackets (text iface_name))
               (const ())
-              (writeIface logger profile (flagsToIfCompression dflags) iface_name iface)
+              (writeIface logger profile (flagsToIfCompression dflags) iface_name iface')
 
     if (write_interface || force_write_interface) then do
 
@@ -717,11 +717,11 @@ hscGenHardCode hsc_env cgguts mod_loc output_filename = do
                                      `appendStubC` prof_init
                                      `appendStubC` cgIPEStub st
 
-              (output_filename, (_stub_h_exists, stub_c_exists), foreign_fps, cmm_cg_infos)
+              (output_filename', (_stub_h_exists, stub_c_exists), foreign_fps, cmm_cg_infos)
                   <- {-# SCC "codeOutput" #-}
                     codeOutput logger tmpfs llvm_config dflags (hsc_units hsc_env) this_mod output_filename mod_loc
                     foreign_stubs foreign_files dependencies (initDUniqSupply 'n' 0) rawcmms1
-              return  ( output_filename, stub_c_exists, foreign_fps
+              return  ( output_filename', stub_c_exists, foreign_fps
                       , Just stg_cg_infos, Just cmm_cg_infos)
             Nothing -> panic $ "backendCodeOutput: " ++ show (backend dflags) ++ " doesn't support code output"
 
@@ -848,10 +848,10 @@ generateAndWriteByteCodeLinkable hsc_env cgguts mod_location = do
   return $ mkOnlyModuleByteCodeLinkable bco_time bco_object
 
 mkModuleByteCode :: HscEnv -> Module -> ModLocation -> CgInteractiveGuts -> IO ModuleByteCode
-mkModuleByteCode hsc_env mod mod_location cgguts = do
+mkModuleByteCode hsc_env mod' mod_location cgguts = do
   bcos <- hscGenerateByteCode hsc_env cgguts mod_location
-  objs <- outputAndCompileForeign hsc_env mod mod_location (cgi_foreign_files cgguts) (cgi_foreign cgguts)
-  ByteCode.mkModuleByteCode mod bcos objs
+  objs <- outputAndCompileForeign hsc_env mod' mod_location (cgi_foreign_files cgguts) (cgi_foreign cgguts)
+  ByteCode.mkModuleByteCode mod' bcos objs
 
 -- | Generate a fresh 'ModuleByteCode' for a given module but do not write it to disk.
 generateFreshByteCodeLinkable :: HscEnv
@@ -900,8 +900,8 @@ hscCompileCmmFile hsc_env original_filename filename output_filename = runHsc hs
         -- in C we must declare before use, but SRT algorithm is free to
         -- re-order [A, B] (B refers to A) when A is not CAFFY and return [B, A]
         ((_,dus1), cmmgroup) <- second concat <$>
-          mapAccumLM (\(msrt0, dus0) cmm -> do
-            ((msrt1, cmm'), dus1) <- cmmPipeline logger cmm_config msrt0 [cmm] dus0
+          mapAccumLM (\(msrt0, dus0) cmm'' -> do
+            ((msrt1, cmm'), dus1) <- cmmPipeline logger cmm_config msrt0 [cmm''] dus0
             return ((msrt1, dus1), cmm')) (emptySRT cmm_mod, initDUniqSupply 'u' 0) cmm
 
         unless (null cmmgroup) $
@@ -976,9 +976,9 @@ doCodeGen hsc_env this_mod mod_loc denv tycons
     putDumpFileMaybe logger Opt_D_dump_stg_final "Final STG:" FormatSTG
         (pprGenStgTopBindings stg_ppr_opts stg_binds_w_fvs)
 
-    let stg_to_cmm dflags mod a b c d = case stgToCmmHook hooks of
-          Nothing -> StgToCmm.codeGen logger tmpfs (initStgToCmmConfig dflags mod) a b c d
-          Just h  -> (,emptyDetUFM) <$> h          (initStgToCmmConfig dflags mod) a b c d
+    let stg_to_cmm dflags' mod' a b c d = case stgToCmmHook hooks of
+          Nothing -> StgToCmm.codeGen logger tmpfs (initStgToCmmConfig dflags' mod') a b c d
+          Just h  -> (,emptyDetUFM) <$> h          (initStgToCmmConfig dflags' mod') a b c d
 
     let cmm_stream :: CgStream CmmGroup (ModuleLFInfos, DetUniqFM)
         -- See Note [Forcing of stg_binds]
@@ -1025,8 +1025,8 @@ doCodeGen hsc_env this_mod mod_loc denv tycons
           -> (ModuleSRTInfo, Map CmmInfoTable (Maybe IpeSourceLocation), IPEStats)
           -> CmmGroup
           -> UniqDSMT IO ((ModuleSRTInfo, Map CmmInfoTable (Maybe IpeSourceLocation), IPEStats), CmmGroupSRTs)
-        pipeline_action logger cmm_config (mod_srt_info, ipes, stats) cmm_group = do
-          (mod_srt_info', cmm_srts) <- withDUS $ cmmPipeline logger cmm_config mod_srt_info cmm_group
+        pipeline_action logger' cmm_config' (mod_srt_info, ipes, stats) cmm_group = do
+          (mod_srt_info', cmm_srts) <- withDUS $ cmmPipeline logger' cmm_config' mod_srt_info cmm_group
 
           -- If -finfo-table-map is enabled, we precompute a map from info
           -- tables to source locations. See Note [Mapping Info Tables to Source

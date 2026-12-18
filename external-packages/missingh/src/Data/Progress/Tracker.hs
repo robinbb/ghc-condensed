@@ -1,5 +1,4 @@
 {-# LANGUAGE Safe #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-
 Copyright (c) 2006-2011 John Goerzen <jgoerzen@complete.org>
 
@@ -319,12 +318,12 @@ that it can take either a 'Progress' or a 'ProgressStatus' object, and returns
 a number that is valid as any Fractional type, such as a Double, Float, or
 Rational. -}
 getSpeed :: (ProgressStatuses a (IO b), Fractional b) => a -> IO b
-getSpeed po = withStatus po $ \status ->
-                do t <- timeSource status
-                   let elapsed = t - (startTime status)
+getSpeed po = withStatus po $ \status' ->
+                do t <- timeSource status'
+                   let elapsed = t - (startTime status')
                    return $ if elapsed == 0
                        then fromRational 0
-                       else fromRational ((completedUnits status) % elapsed)
+                       else fromRational ((completedUnits status') % elapsed)
 
 {- | Returns the estimated time remaining, in standard time units.
 
@@ -341,8 +340,8 @@ getETR po =
           else
               -- FIXME: potential for a race condition here, but it should
               -- be negligible
-              withStatus po $ \status ->
-                  do let remaining = totalUnits status - completedUnits status
+              withStatus po $ \status' ->
+                  do let remaining = totalUnits status' - completedUnits status'
                      return $ round $ (toRational remaining) / speed
 
 {- | Returns the estimated system clock time of completion, in standard
@@ -355,8 +354,8 @@ getETA :: (ProgressStatuses a (IO Integer),
 getETA po =
     do etr <- getETR po
        -- FIXME: similar race potential here
-       withStatus po $ \status ->
-           do timenow <- timeSource status
+       withStatus po $ \status' ->
+           do timenow <- timeSource status'
               return $ timenow + etr
 
 ----------------------------------------------------------------------

@@ -890,7 +890,7 @@ lintCoreExpr (Cast expr co)
 
 lintCoreExpr (Tick tickish expr)
   = do { case tickish of
-           Breakpoint _ _ ids -> forM_ ids $ \id -> lintIdOcc id 0
+           Breakpoint _ _ ids -> forM_ ids $ \id' -> lintIdOcc id' 0
            _                  -> return ()
        ; markAllJoinsUnderTick tickish $ lintCoreExpr expr }
 
@@ -937,15 +937,15 @@ lintCoreExpr e@(Let (Rec pairs) body)
     bndrs = map fst pairs
 
 lintCoreExpr e@(App _ _)
-  | Var fun <- fun
-  , fun `hasKey` runRWKey
+  | Var fun' <- fun
+  , fun' `hasKey` runRWKey
     -- See Note [Linting of runRW#]
     -- N.B. we may have an over-saturated application of the form:
     --   runRW (\s -> \x -> ...) y
   , ty_arg1 : ty_arg2 : cont_arg : rest <- args
   = do { let lint_rw_cont :: CoreArg -> Mult -> UsageEnv -> LintM (Type, UsageEnv)
              lint_rw_cont expr@(Lam _ _) mult fun_ue
-                = do { (arg_ty, arg_ue) <- lintJoinLams 1 (Just fun) expr
+                = do { (arg_ty, arg_ue) <- lintJoinLams 1 (Just fun') expr
                      ; let app_ue = addUE fun_ue (scaleUE mult arg_ue)
                      ; return (arg_ty, app_ue) }
 
@@ -955,7 +955,7 @@ lintCoreExpr e@(App _ _)
 
        ; runrw_pr <- lintApp (text "runRW# expression")
                                lintTyArg lint_rw_cont
-                               (idType fun) [ty_arg1,ty_arg2,cont_arg] zeroUE
+                               (idType fun') [ty_arg1,ty_arg2,cont_arg] zeroUE
        ; lintCoreArgs runrw_pr rest }
 
   | otherwise
@@ -999,41 +999,41 @@ lintCoreExpr (Coercion co)
 ----------------------
 lintIdOcc :: Id -> Int -- Number of arguments (type or value) being passed
           -> LintM (Type, UsageEnv) -- returns type of the *variable*
-lintIdOcc id nargs
-  = addLoc (OccOf id) $
-    do  { checkL (isNonCoVarId id)
-                 (text "Non term variable" <+> ppr id)
+lintIdOcc id' nargs
+  = addLoc (OccOf id') $
+    do  { checkL (isNonCoVarId id')
+                 (text "Non term variable" <+> ppr id')
                  -- See GHC.Core Note [Variable occurrences in Core]
 
-        ; lintVarOcc id
+        ; lintVarOcc id'
 
           -- Check for a nested occurrence of the StaticPtr constructor.
           -- See Note [Checking StaticPtrs].
         ; when (nargs /= 0) $
-          checkL (not (id `hasKnownKey` makeStaticKey)) $
+          checkL (not (id' `hasKnownKey` makeStaticKey)) $
           text "Found makeStatic nested in an expression"
 
           -- box/unbox must have been desugared away; they have no binding.
           -- See Note [Desugaring box & unbox] in GHC.Core.Make.Box.
-        ; checkL (not (id `hasKey` boxIdKey || id `hasKey` unboxIdKey)) $
-          text "Undesugared occurrence of" <+> ppr id
+        ; checkL (not (id' `hasKey` boxIdKey || id' `hasKey` unboxIdKey)) $
+          text "Undesugared occurrence of" <+> ppr id'
 
         -- Occurrences of an Id should never be dead....
         -- except in a couple of special cases
         -- See Note [Dead occurrences]
         ; flags <- getLintFlags
-        ; checkL (not (isDeadOcc (idOccInfo id))
+        ; checkL (not (isDeadOcc (idOccInfo id'))
                   || lf_allow_dead_occs flags)
-                 (text "Occurrence of a dead Id" <+> ppr id)
+                 (text "Occurrence of a dead Id" <+> ppr id')
 
-        ; case isDataConId_maybe id of
+        ; case isDataConId_maybe id' of
              Nothing -> return ()
              Just dc -> checkTypeDataConOcc "expression" dc
 
-        ; checkJoinOcc id nargs
-        ; usage <- varCallSiteUsage id
+        ; checkJoinOcc id' nargs
+        ; usage <- varCallSiteUsage id'
 
-        ; return (idType id, usage) }
+        ; return (idType id', usage) }
 
 {- Note [Dead occurrences]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1812,57 +1812,57 @@ lintIdBndrs top_lvl ids thing_inside
   = go ids thing_inside
   where
     go :: [Id] -> LintM a -> LintM a
-    go []       thing_inside = thing_inside
-    go (id:ids) thing_inside = lintIdBndr top_lvl LetBind id  $
-                               go ids                         $
-                               thing_inside
+    go []       thing_inside' = thing_inside'
+    go (id':ids') thing_inside'' = lintIdBndr top_lvl LetBind id'  $
+                               go ids'                         $
+                               thing_inside''
 
 lintIdBndr :: TopLevelFlag -> BindingSite
            -> Var -> LintM a -> LintM a
 -- ToDo: lint its rules
-lintIdBndr top_lvl bind_site id thing_inside
-  = assertPpr (isId id) (ppr id) $
+lintIdBndr top_lvl bind_site id' thing_inside
+  = assertPpr (isId id') (ppr id') $
     do { flags <- getLintFlags
-       ; checkL (not (lf_check_global_ids flags) || isLocalId id)
-                (text "Non-local Id binder" <+> ppr id)
+       ; checkL (not (lf_check_global_ids flags) || isLocalId id')
+                (text "Non-local Id binder" <+> ppr id')
                 -- See Note [Checking for global Ids]
 
        -- Check that if the binder is nested, it is not marked as exported
-       ; checkL (not (isExportedId id) || is_top_lvl)
-           (mkNonTopExportedMsg id)
+       ; checkL (not (isExportedId id') || is_top_lvl)
+           (mkNonTopExportedMsg id')
 
        -- Check that if the binder is nested, it does not have an external name
-       ; checkL (not (isExternalName (Var.varName id)) || is_top_lvl)
-           (mkNonTopExternalNameMsg id)
+       ; checkL (not (isExternalName (Var.varName id')) || is_top_lvl)
+           (mkNonTopExternalNameMsg id')
 
           -- See Note [Representation polymorphism invariants] in GHC.Core
-       ; lintL (isJoinId id || not (lf_check_fixed_rep flags)
+       ; lintL (isJoinId id' || not (lf_check_fixed_rep flags)
                 || typeHasFixedRuntimeRep id_ty) $
-         text "Binder does not have a fixed runtime representation:" <+> ppr id <+> dcolon <+>
+         text "Binder does not have a fixed runtime representation:" <+> ppr id' <+> dcolon <+>
             parens (ppr id_ty <+> dcolon <+> ppr (typeKind id_ty))
 
        -- Check that a join-id is a not-top-level let-binding
-       ; when (isJoinId id) $
+       ; when (isJoinId id') $
          checkL (not is_top_lvl && is_let_bind) $
-         mkBadJoinBindMsg id
+         mkBadJoinBindMsg id'
 
        -- Check that the Id does not have type (t1 ~# t2) or (t1 ~R# t2);
        -- if so, it should be a CoVar, and checked by lintCoVarBndr
        ; lintL (not (isCoVarType id_ty))
-               (text "Non-CoVar has coercion type" <+> ppr id <+> dcolon <+> ppr id_ty)
+               (text "Non-CoVar has coercion type" <+> ppr id' <+> dcolon <+> ppr id_ty)
 
        -- Check that lambda-bound Ids have no unfolding; not even OtherCon
        -- See #21496
-       ; let unf = idUnfolding id
+       ; let unf = idUnfolding id'
        ; checkL (not (bind_site == LambdaBind && hasSomeUnfolding unf)) $
-         hang (text "Lambda binder" <+> quotes (ppr id) <+> text "has an unfolding")
+         hang (text "Lambda binder" <+> quotes (ppr id') <+> text "has an unfolding")
             2 (ppr unf)
 
-       ; addLoc (IdTy id) (lintValueType id_ty)
+       ; addLoc (IdTy id') (lintValueType id_ty)
 
-       ; addInScopeId id thing_inside }
+       ; addInScopeId id' thing_inside }
   where
-    id_ty = idType id
+    id_ty = idType id'
 
     is_top_lvl = isTopLevel top_lvl
     is_let_bind = case bind_site of
@@ -1969,9 +1969,9 @@ lintType ty@(ForAllTy {})
   where
     go :: [OutTyCoVar] -> Type -> LintM ()
     -- Loop, collecting the forall-binders
-    go tcvs ty@(ForAllTy (Bndr tcv _) body_ty)
+    go tcvs ty'@(ForAllTy (Bndr tcv _) body_ty)
       | not (isTyCoVar tcv)
-      = failWithL (text "Non-TyVar or Non-CoVar bound in type:" <+> ppr ty)
+      = failWithL (text "Non-TyVar or Non-CoVar bound in type:" <+> ppr ty')
 
       | otherwise
       = lintTyCoBndr tcv $
@@ -2132,10 +2132,10 @@ lintApp msg lint_forall_arg lint_arrow_arg !orig_fun_ty all_args acc
                      -- The Subst applies (only) to the fun_ty
                      -- c.f. GHC.Core.Type.piResultTys, which has a similar loop
 
-               go subst fun_ty acc []
-                 = return (substTy subst fun_ty, acc)
+               go subst fun_ty acc'' []
+                 = return (substTy subst fun_ty, acc'')
 
-               go subst (ForAllTy (Bndr tv _vis) body_ty) acc (arg:args)
+               go subst (ForAllTy (Bndr tv _vis) body_ty) acc1 (arg:args)
                  = do { arg' <- lint_forall_arg arg
                       ; let tv_kind = substTy subst (varType tv)
                             karg'   = typeKind arg'
@@ -2144,10 +2144,10 @@ lintApp msg lint_forall_arg lint_arrow_arg !orig_fun_ty all_args acc
                         lint_app_fail_msg msg orig_fun_ty all_args
                             (hang (text "Forall:" <+> (ppr tv $$ ppr tv_kind))
                                 2 (ppr arg' <+> dcolon <+> ppr karg'))
-                      ; go subst' body_ty acc args }
+                      ; go subst' body_ty acc1 args }
 
-               go subst fun_ty@(FunTy _ mult exp_arg_ty res_ty) acc (arg:args)
-                 = do { (arg_ty, acc') <- lint_arrow_arg arg (substTy subst mult) acc
+               go subst fun_ty@(FunTy _ mult exp_arg_ty res_ty) acc2 (arg:args)
+                 = do { (arg_ty, acc') <- lint_arrow_arg arg (substTy subst mult) acc2
                       ; ensureEqTys (substTy subst exp_arg_ty) arg_ty $
                         lint_app_fail_msg msg orig_fun_ty all_args
                             (hang (text "Fun:" <+> ppr fun_ty)
@@ -2155,12 +2155,12 @@ lintApp msg lint_forall_arg lint_arrow_arg !orig_fun_ty all_args acc
                                         , text "arg:" <+> ppr arg <+> dcolon <+> ppr arg_ty ]))
                       ; go subst res_ty acc' args }
 
-               go subst fun_ty acc args
+               go subst fun_ty acc3 args
                  | Just fun_ty' <- coreView fun_ty
-                 = go subst fun_ty' acc args
+                 = go subst fun_ty' acc3 args
 
                  | not (isEmptyTCvSubst subst)  -- See Note [Care with kind instantiation]
-                 = go init_subst (substTy subst fun_ty) acc args
+                 = go init_subst (substTy subst fun_ty) acc3 args
 
                  | otherwise
                  = failWithL (lint_app_fail_msg msg orig_fun_ty all_args
@@ -2334,8 +2334,8 @@ lintCoercion (GRefl _r ty (MCo co))
             2 (vcat [ppr ty, ppr tk, ppr tl])
        ; lintRole co Nominal (coercionRole co) }
 
-lintCoercion co@(TyConAppCo r tc cos)
-  | Just {} <- tyConAppFunCo_maybe r tc cos
+lintCoercion co@(TyConAppCo r tc cos')
+  | Just {} <- tyConAppFunCo_maybe r tc cos'
   = failWithL (hang (text "Saturated application of" <+> quotes (ppr tc))
                   2 (ppr co))
     -- All saturated TyConAppCos should be FunCos
@@ -2345,11 +2345,11 @@ lintCoercion co@(TyConAppCo r tc cos)
 
   | otherwise
   = do { checkTyCon tc
-       ; mapM_ lintCoercion cos
+       ; mapM_ lintCoercion cos'
        ; let tc_kind = tyConKind tc
-       ; lint_co_app co tc_kind (map coercionLKind cos)
-       ; lint_co_app co tc_kind (map coercionRKind cos)
-       ; zipWithM_ (lintRole co) (tyConRoleListX r tc) (map coercionRole cos) }
+       ; lint_co_app co tc_kind (map coercionLKind cos')
+       ; lint_co_app co tc_kind (map coercionRKind cos')
+       ; zipWithM_ (lintRole co) (tyConRoleListX r tc) (map coercionRole cos') }
 
 
 lintCoercion co@(AppCo co1 co2)
@@ -2380,10 +2380,10 @@ lintCoercion co@(ForAllCo {})
   where
     go :: [OutTyCoVar]   -- Binders in reverse order
        -> Coercion -> LintM Role
-    go tcvs co@(ForAllCo { fco_tcv = tcv, fco_visL = visL, fco_visR = visR
+    go tcvs co'@(ForAllCo { fco_tcv = tcv, fco_visL = visL, fco_visR = visR
                          , fco_kind = kind_mco, fco_body = body_co })
       | not (isTyCoVar tcv)
-      = failWithL (text "Non tyco binder in ForAllCo:" <+> ppr co)
+      = failWithL (text "Non tyco binder in ForAllCo:" <+> ppr co')
 
       | otherwise
       = do { mb_lk <- case kind_mco of
@@ -2393,24 +2393,24 @@ lintCoercion co@(ForAllCo {})
         do { case mb_lk of
                 Nothing -> return ()
                 Just lk -> ensureEqTys (varType tcv) lk $
-                           text "Kind mis-match in ForallCo" <+> ppr co
+                           text "Kind mis-match in ForallCo" <+> ppr co'
 
            -- I'm not very sure about this part, because it traverses body_co
            -- but at least it's on a cold path (a ForallCo for a CoVar)
            -- Also it works on InTyCoVar and Coercion, which is suspect
            ; when (isCoVar tcv) $
              do { lintL (isCoreTyLamForAllTyFlag visL && isCoreTyLamForAllTyFlag visR) $
-                  text "Invalid visibility flags in CoVar ForAllCo" <+> ppr co
+                  text "Invalid visibility flags in CoVar ForAllCo" <+> ppr co'
                   -- See (FC7) in Note [ForAllCo] in GHC.Core.TyCo.Rep
                 ; lintL (almostDevoidCoVarOfCo tcv body_co) $
-                  text "Covar can only appear in Refl and GRefl: " <+> ppr co }
+                  text "Covar can only appear in Refl and GRefl: " <+> ppr co' }
                   -- See (FC6) in Note [ForAllCo] in GHC.Core.TyCo.Rep
 
            ; role <- go (tcv:tcvs) body_co
 
            ; when (role == Nominal) $
              lintL (visL `eqForAllVis` visR) $
-             text "Nominal ForAllCo has mismatched visibilities: " <+> ppr co
+             text "Nominal ForAllCo has mismatched visibilities: " <+> ppr co'
 
            ; return role } }
 
@@ -2582,9 +2582,9 @@ lintCoercion the_co@(LRCo _lr co)
 lintCoercion orig_co@(InstCo co arg)
   = go co [arg]
   where
-    go (InstCo co arg) args = do { lintCoercion arg; go co (arg:args) }
-    go co              args = do { lintCoercion co
-                                 ; let Pair lty rty = coercionKind co
+    go (InstCo co' arg') args = do { lintCoercion arg'; go co' (arg':args) }
+    go co''              args = do { lintCoercion co''
+                                 ; let Pair lty rty = coercionKind co''
                                  ; in_scope <- getInScope
                                  ; let subst = mkEmptySubst in_scope
                                  ; go_args (subst, lty) (subst,rty) args }
@@ -2594,16 +2594,16 @@ lintCoercion orig_co@(InstCo co arg)
            -> LintM ()
     go_args _ _ []
       = return ()
-    go_args lty rty (arg:args)
-      = do { (lty1, rty1)  <- go_arg lty rty arg
+    go_args lty rty (arg'':args)
+      = do { (lty1, rty1)  <- go_arg lty rty arg''
            ; go_args lty1 rty1 args }
 
     -------------
     go_arg :: (Subst, Type) -> (Subst,Type) -> Coercion
            -> LintM ((Subst,Type), (Subst,Type))
-    go_arg (lsubst,lty) (rsubst,rty) arg
-      = do { lintRole arg Nominal (coercionRole arg)
-           ; let Pair arg_lty arg_rty = coercionKind arg
+    go_arg (lsubst,lty) (rsubst,rty) arg1
+      = do { lintRole arg1 Nominal (coercionRole arg1)
+           ; let Pair arg_lty arg_rty = coercionKind arg1
 
            ; case (splitForAllTyCoVar_maybe lty, splitForAllTyCoVar_maybe rty) of
               -- forall over tvar
@@ -2614,7 +2614,7 @@ lintCoercion orig_co@(InstCo co arg)
                             , (extendTCvSubst rsubst rtv arg_rty, rty1) )
                   | otherwise
                   -> failWithL (hang (text "Kind mis-match in inst coercion")
-                                   2 (vcat [ text "arg"  <+> ppr arg
+                                   2 (vcat [ text "arg"  <+> ppr arg1
                                            , text "lty"  <+> ppr lty <+> dcolon <+> ppr (typeKind lty)
                                            , text "rty"  <+> ppr rty <+> dcolon <+> ppr (typeKind rty)
                                            , text "arg_lty" <+> ppr arg_lty <+> dcolon <+> ppr (typeKind arg_lty)
@@ -2624,10 +2624,10 @@ lintCoercion orig_co@(InstCo co arg)
 
                 _ -> failWithL (text "Bad argument of inst" <+> ppr orig_co) }
 
-lintCoercion this_co@(AxiomCo ax cos)
-  = do { mapM_ lintCoercion cos
-       ; lint_roles 0 (coAxiomRuleArgRoles ax) cos
-       ; let prs = map coercionKind cos
+lintCoercion this_co@(AxiomCo ax cos')
+  = do { mapM_ lintCoercion cos'
+       ; lint_roles 0 (coAxiomRuleArgRoles ax) cos'
+       ; let prs = map coercionKind cos'
        ; lint_ax ax prs }
 
   where
@@ -2639,12 +2639,12 @@ lintCoercion this_co@(AxiomCo ax cos)
                   [pr] -> isJust (bifinj_proves bif pr)
                   _    -> False)
                bad_bif
-    lint_ax (UnbranchedAxiom ax) prs
-      = lintBranch this_co (coAxiomTyCon ax) (coAxiomSingleBranch ax) prs
-    lint_ax (BranchedAxiom ax ind) prs
-      = do { checkL (0 <= ind && ind < numBranches (coAxiomBranches ax))
+    lint_ax (UnbranchedAxiom ax') prs
+      = lintBranch this_co (coAxiomTyCon ax') (coAxiomSingleBranch ax') prs
+    lint_ax (BranchedAxiom ax'' ind) prs
+      = do { checkL (0 <= ind && ind < numBranches (coAxiomBranches ax''))
                     (bad_ax this_co (text "index out of range"))
-           ; lintBranch this_co (coAxiomTyCon ax) (coAxiomNthBranch ax ind) prs }
+           ; lintBranch this_co (coAxiomTyCon ax'') (coAxiomNthBranch ax'' ind) prs }
 
     bad_bif = bad_ax this_co (text "Proves returns Nothing")
 
@@ -2652,9 +2652,9 @@ lintCoercion this_co@(AxiomCo ax cos)
     err m xs  = failWithL $
                 hang (text m) 2 $ vcat (text "Rule:" <+> ppr ax : xs)
 
-    lint_roles n (e : es) (co:cos)
+    lint_roles n (e : es) (co:cos'')
       | e == coercionRole co
-      = lint_roles (n+1) es cos
+      = lint_roles (n+1) es cos''
       | otherwise = err "Argument roles mismatch"
                         [ text "In argument:" <+> int (n+1)
                         , text "Expected:" <+> ppr e
@@ -2765,14 +2765,14 @@ lintBranch :: Coercion -> TyCon-> CoAxBranch -> [Pair Type] -> LintM ()
 -- If you edit this function, you may need to update the GHC formalism
 -- See Note [GHC Formalism] in GHC.Core.Lint
 lintBranch this_co fam_tc branch arg_kinds
-  | CoAxBranch { cab_tvs = ktvs, cab_cvs = cvs } <- branch
-  = do { checkL (arg_kinds `equalLength` (ktvs ++ cvs)) $
+  | CoAxBranch { cab_tvs = ktvs, cab_cvs = cvs' } <- branch
+  = do { checkL (arg_kinds `equalLength` (ktvs ++ cvs')) $
                 (bad_ax this_co (text "lengths"))
 
        ; in_scope <- getInScope
        ; let empty_subst = mkEmptySubst in_scope
        ; _ <- foldlM check_ki (empty_subst, empty_subst)
-                              (zip (ktvs ++ cvs) arg_kinds)
+                              (zip (ktvs ++ cvs') arg_kinds)
 
        ; case check_no_conflict target incomps of
             Nothing -> return ()
@@ -3432,14 +3432,14 @@ addMsg show_context env msgs msg
      -- Print voluminous info for Lint errors
      -- but not for warnings
 
-   msg_span = case [ span | (loc,_) <- loc_msgs
-                          , let span = srcLocSpan loc
-                          , isGoodSrcSpan span ] of
+   msg_span = case [ span' | (loc,_) <- loc_msgs
+                          , let span' = srcLocSpan loc
+                          , isGoodSrcSpan span' ] of
                []    -> noSrcSpan
                (s:_) -> s
    !diag_opts = le_diagOpts env
-   mk_msg msg = mkLintWarning diag_opts msg_span
-                             (msg $$ context)
+   mk_msg msg' = mkLintWarning diag_opts msg_span
+                             (msg' $$ context)
 
 addLoc :: LintLocInfo -> LintM a -> LintM a
 addLoc extra_loc m
@@ -3448,28 +3448,28 @@ addLoc extra_loc m
 
 addInScopeId :: Id -> LintM a -> LintM a
 -- Unlike addInScopeTyCoVar, this function does no cloning; Ids never get cloned
-addInScopeId id thing_inside
+addInScopeId id' thing_inside
   = LintM $ \ env errs ->
     unLintM thing_inside (add env) errs
   where
     add env@(LE { le_level = level, le_vars = id_vars, le_joins = valid_joins
                 , le_ue_aliases = aliases, le_in_scope = in_scope })
       = env { le_level = level1, le_vars = in_vars'
-            , le_in_scope = in_scope `extendInScopeSet` id
+            , le_in_scope = in_scope `extendInScopeSet` id'
             , le_joins = valid_joins', le_ue_aliases = aliases' }
       where
         level1 = level + 1
 
-        in_vars' = extendVarEnv id_vars id (id, level1)
-        aliases' = delFromNameEnv aliases (idName id)
+        in_vars' = extendVarEnv id_vars id' (id', level1)
+        aliases' = delFromNameEnv aliases (idName id')
            -- aliases': when shadowing an alias, we need to make sure the
            -- Id is no longer classified as such. E.g.
            --   let x = <e1> in case x of x { _DEFAULT -> <e2> }
            -- Occurrences of 'x' in e2 shouldn't count as occurrences of e1.
 
         valid_joins'
-          | isJoinId id = addToUniqMap   valid_joins id NormalJoinOcc -- Overwrite with new arity
-          | otherwise   = delFromUniqMap valid_joins id -- Remove any existing binding
+          | isJoinId id' = addToUniqMap   valid_joins id' NormalJoinOcc -- Overwrite with new arity
+          | otherwise   = delFromUniqMap valid_joins id' -- Remove any existing binding
 
 addInScopeTyCoVar :: TyCoVar -> LintM a -> LintM a
 -- This function clones to avoid shadowing of TyCoVars
@@ -3598,24 +3598,24 @@ lintVarOcc v_occ
 lookupJoinId :: Id -> LintM (Maybe (JoinArity, JoinOcc))
 -- Look up an Id which should be a join point, valid here
 -- If so, return its arity, if not return Nothing
-lookupJoinId id
+lookupJoinId id'
   = do { valid_joins <- getValidJoins
-       ; case lookupUniqMap valid_joins id of
-            Just join_occ -> return $ Just (idJoinArity id, join_occ)
+       ; case lookupUniqMap valid_joins id' of
+            Just join_occ -> return $ Just (idJoinArity id', join_occ)
             Nothing       -> return Nothing }
 
 addAliasUE :: Id -> UsageEnv -> LintM a -> LintM a
-addAliasUE id ue thing_inside = LintM $ \ env errs ->
+addAliasUE id' ue thing_inside = LintM $ \ env errs ->
   let new_ue_aliases =
-        extendNameEnv (le_ue_aliases env) (getName id) ue
+        extendNameEnv (le_ue_aliases env) (getName id') ue
   in
     unLintM thing_inside (env { le_ue_aliases = new_ue_aliases }) errs
 
 varCallSiteUsage :: Id -> LintM UsageEnv
-varCallSiteUsage id =
+varCallSiteUsage id' =
   do m <- getUEAliases
-     return $ case lookupNameEnv m (getName id) of
-         Nothing    -> singleUsageUE id
+     return $ case lookupNameEnv m (getName id') of
+         Nothing    -> singleUsageUE id'
          Just id_ue -> id_ue
 
 ensureEqTys :: Type -> Type -> SDoc -> LintM ()

@@ -20,8 +20,8 @@ main = do
   m <- newEmptyMVar
   _ <- forkIO $ do
             Control.Exception.catch (do
-                m <- newMVar ()
-                putMVar m ()
+                m' <- newMVar ()
+                putMVar m' ()
              )
              (\e -> putMVar m (e::SomeException))
   takeMVar m >>= print

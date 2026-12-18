@@ -69,13 +69,13 @@ main = testSimple $ do
         ts <- forM results $ \result -> forkFinally (void $ shakeRunDatabase db [need ["sleep"]]) $ \r -> mask_ $ do
             print $ "Failed with " ++ show r
             signalBarrier result r
-            threads <- waitBarrier threads
+            threads' <- waitBarrier threads
             me <- myThreadId
-            forM_ threads $ \t -> when (t /= me) $ throwTo t $ ErrorCall "ab123c"
+            forM_ threads' $ \t -> when (t /= me) $ throwTo t $ ErrorCall "ab123c"
         signalBarrier threads ts
-        results <- show <$> mapM waitBarrier results
-        assertBool ("ab123c" `isInfixOf` results) "Contains ab123c"
-        assertBool ("currently running" `isInfixOf` results) "Contains 'currently using'"
+        results' <- show <$> mapM waitBarrier results
+        assertBool ("ab123c" `isInfixOf` results') "Contains ab123c"
+        assertBool ("currently running" `isInfixOf` results') "Contains 'currently using'"
 
     close
     assertException ["already closed"] $ shakeRunDatabase db []
@@ -83,28 +83,28 @@ main = testSimple $ do
     shakeRunAfter opts after
     assertBoolIO (not <$> IO.doesFileExist "log.txt") "Log must be deleted"
 
-    errs <- shakeWithDatabase opts{shakeStaunch=True, shakeVerbosity=Silent} rules $ \db -> do
-        assertException ["Error when running"] $ shakeRunDatabase db [need ["foo.err","bar.err"]]
-        shakeErrorsDatabase db
+    errs <- shakeWithDatabase opts{shakeStaunch=True, shakeVerbosity=Silent} rules $ \db' -> do
+        assertException ["Error when running"] $ shakeRunDatabase db' [need ["foo.err","bar.err"]]
+        shakeErrorsDatabase db'
     sort (map fst errs) === ["bar.err","foo.err"]
 
     -- check the progress thread gets killed properly on normal cleanup
     ref <- newIORef 0
-    opts <- pure opts{shakeProgress = const $ bracket_ (modifyIORef ref succ) (modifyIORef ref succ) $ sleep 100}
-    (open, _) <- shakeOpenDatabase opts rules
-    db <- open
-    ([12], _) <- shakeRunDatabase db [need ["a.out"] >> liftIO (modifyIORef ref succ) >> pure 12]
+    opts' <- pure opts{shakeProgress = const $ bracket_ (modifyIORef ref succ) (modifyIORef ref succ) $ sleep 100}
+    (open', _) <- shakeOpenDatabase opts' rules
+    db'' <- open'
+    ([12], _) <- shakeRunDatabase db'' [need ["a.out"] >> liftIO (modifyIORef ref succ) >> pure 12]
     (=== 3) =<< readIORef ref -- success if it all shuts down cleanly
 
     -- and on an exception
     writeIORef ref 0
-    assertException ["terminate"] $ shakeRunDatabase db [liftIO (modifyIORef ref succ) >> fail "terminate"]
+    assertException ["terminate"] $ shakeRunDatabase db'' [liftIO (modifyIORef ref succ) >> fail "terminate"]
     (=== 3) =<< readIORef ref
 
     -- and on an external exception
     writeIORef ref 0
     bar <- newBarrier; bar2 <- newBarrier
-    t <- flip forkFinally (signalBarrier bar2)  $ void $ shakeRunDatabase db $ pure $ do
+    t <- flip forkFinally (signalBarrier bar2)  $ void $ shakeRunDatabase db'' $ pure $ do
         liftIO $ modifyIORef ref succ
         liftIO $ signalBarrier bar ()
         need ["sleep"]

@@ -181,5 +181,5 @@ writeMod :: [String] -> IO ()
 writeMod src =
     writeFile (mod++".hs") $ unlines src
   where
-    modline = case find ("module" `isPrefixOf`) src of { Just modline -> modline; _ -> error "writeMod: unexpected value" }
+    modline = case find ("module" `isPrefixOf`) src of { Just modline' -> modline'; _ -> error "writeMod: unexpected value" }
     mod = case stripPrefix "module " modline of { Just (takeWhile (/=' ') -> m) -> m; _ -> error "writeMod: unexpected value" }

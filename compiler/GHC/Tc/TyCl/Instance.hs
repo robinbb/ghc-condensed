@@ -754,7 +754,7 @@ tcDataFamInstDecl mb_clsinfo tv_skol_env
        --     we did it before the "extra" tvs from etaExpandAlgTyCon
        --     would always be eta-reduced
        --
-       ; (extra_tcbs, tc_res_kind) <- etaExpandAlgTyCon skol_info full_tcbs tc_res_kind
+       ; (extra_tcbs, tc_res_kind') <- etaExpandAlgTyCon skol_info full_tcbs tc_res_kind
 
        -- Check the result kind; it may come from a user-written signature.
        -- See Note [Datatype return kinds] in GHC.Tc.TyCl point 4(a)
@@ -770,41 +770,41 @@ tcDataFamInstDecl mb_clsinfo tv_skol_env
               , text "all_pats:" <+> ppr all_pats
               , text "tc_ty_binders" <+> ppr tc_ty_binders
               , text "fam_tc_binders:" <+> ppr (tyConBinders fam_tc)
-              , text "tc_res_kind:" <+> ppr tc_res_kind
+              , text "tc_res_kind:" <+> ppr tc_res_kind'
               , text "eta_pats" <+> ppr eta_pats
               , text "eta_tcbs" <+> ppr eta_tcbs ]
 
        -- Zonk the patterns etc into the Type world
-       ; (ty_binders, res_kind, all_pats, eta_pats,
+       ; (ty_binders, res_kind, all_pats', eta_pats',
            zonked_post_eta_qtvs, zonked_eta_tvs) <-
          initZonkEnv NoFlexi $
          runZonkBndrT (zonkTyVarBindersX tc_ty_binders) $ \ ty_binders ->
-           do { res_kind             <- zonkTcTypeToTypeX   tc_res_kind
-              ; all_pats             <- zonkTcTypesToTypesX all_pats
-              ; eta_pats             <- zonkTcTypesToTypesX eta_pats
+           do { res_kind             <- zonkTcTypeToTypeX   tc_res_kind'
+              ; all_pats''             <- zonkTcTypesToTypesX all_pats
+              ; eta_pats''             <- zonkTcTypesToTypesX eta_pats
               ; zonked_post_eta_qtvs <- mapM lookupTyVarX   post_eta_qtvs
               ; zonked_eta_tvs       <- mapM lookupTyVarX   eta_tvs
                     -- All these qtvs are in ty_binders, and hence will be in
                     -- the ZonkEnv, ze.  We need the zonked (TyVar) versions to
                     -- put in the CoAxiom that we are about to build.
-              ; return (ty_binders, res_kind, all_pats, eta_pats,
+              ; return (ty_binders, res_kind, all_pats'', eta_pats'',
                          zonked_post_eta_qtvs, zonked_eta_tvs) }
 
        ; traceTc "tcDataFamInstDecl" $
          vcat [ text "Fam tycon:" <+> ppr fam_tc
               , text "Pats:" <+> ppr pats
               , text "visibilities:" <+> ppr (tcbVisibilities fam_tc pats)
-              , text "all_pats:" <+> ppr all_pats
+              , text "all_pats:" <+> ppr all_pats'
               , text "ty_binders" <+> ppr ty_binders
               , text "fam_tc_binders:" <+> ppr (tyConBinders fam_tc)
               , text "res_kind:" <+> ppr res_kind
-              , text "eta_pats" <+> ppr eta_pats
+              , text "eta_pats" <+> ppr eta_pats'
               , text "eta_tcbs" <+> ppr eta_tcbs ]
        ; (rep_tc, (axiom, ax_rhs)) <- fixM $ \ ~(rec_rep_tc, _) ->
            do { data_cons <- tcExtendTyVarEnv (binderVars tc_ty_binders) $
                   -- For H98 decls, the tyvars scope
                   -- over the data constructors
-                  tcConDecls (DDataInstance orig_res_ty) rec_rep_tc tc_ty_binders tc_res_kind
+                  tcConDecls (DDataInstance orig_res_ty) rec_rep_tc tc_ty_binders tc_res_kind'
                       hs_cons
 
               -- Generate fresh names for the representation TyCon and CoAxiom
@@ -813,18 +813,18 @@ tcDataFamInstDecl mb_clsinfo tv_skol_env
               ; axiom_name  <- newFamInstAxiomName lfam_name [pats]
 
               ; tc_rhs <- case data_cons of
-                     DataTypeCons type_data data_cons -> return $
+                     DataTypeCons type_data data_cons' -> return $
                         mkLevPolyDataTyConRhs
                           (isFixedRuntimeRepKind res_kind)
                           type_data
-                          data_cons
+                          data_cons'
                      NewTypeCon data_con -> mkNewTyConRhs rep_tc_name rec_rep_tc data_con
 
               ; let ax_rhs = mkTyConApp rep_tc (mkTyVarTys zonked_post_eta_qtvs)
                     axiom  = mkSingleCoAxiom Representational axiom_name
                                  zonked_post_eta_qtvs zonked_eta_tvs
-                                 [] fam_tc eta_pats ax_rhs
-                    parent = DataFamInstTyCon axiom fam_tc all_pats
+                                 [] fam_tc eta_pats' ax_rhs
+                    parent = DataFamInstTyCon axiom fam_tc all_pats'
 
                       -- NB: Use the full ty_binders from the pats. See bullet toward
                       -- the end of Note [Data type families] in GHC.Core.TyCon
@@ -848,7 +848,7 @@ tcDataFamInstDecl mb_clsinfo tv_skol_env
        -- consistent instantiations, etc)
        ; let ax_branch = coAxiomSingleBranch axiom
        ; checkConsistentFamInst mb_clsinfo fam_tc ax_branch
-       ; checkFamPatBinders fam_tc zonked_post_eta_qtvs non_user_tvs eta_pats ax_rhs
+       ; checkFamPatBinders fam_tc zonked_post_eta_qtvs non_user_tvs eta_pats' ax_rhs
        ; checkValidCoAxBranch fam_tc ax_branch
        ; checkValidTyCon rep_tc
 
@@ -977,8 +977,8 @@ tcDataFamInstHeader mb_clsinfo skol_info fam_tc hs_outer_bndrs fixity
                            , lhs_applied_kind
                            , res_kind ) }
 
-       ; outer_bndrs <- scopedSortOuter outer_bndrs
-       ; let outer_tvs = outerTyVars outer_bndrs
+       ; outer_bndrs' <- scopedSortOuter outer_bndrs
+       ; let outer_tvs = outerTyVars outer_bndrs'
        ; checkFamTelescope tclvl hs_outer_bndrs outer_tvs
 
        -- This code (and the stuff immediately above) is very similar
@@ -995,26 +995,26 @@ tcDataFamInstHeader mb_clsinfo skol_info fam_tc hs_outer_bndrs fixity
              -- the outer_tvs.  See Note [Generalising in tcTyFamInstEqnGuts]
        ; reportUnsolvedEqualities skol_info final_tvs tclvl wanted
 
-       ; (final_tvs, non_user_tvs, lhs_ty, master_res_kind, instance_res_kind) <-
+       ; (final_tvs', non_user_tvs, lhs_ty', master_res_kind', instance_res_kind') <-
           liftZonkM $ do
-            { final_tvs         <- mapM zonkTcTyVarToTcTyVar final_tvs
+            { final_tvs''         <- mapM zonkTcTyVarToTcTyVar final_tvs
             ; non_user_tvs      <- mapM zonkTcTyVarToTcTyVar qtvs
-            ; lhs_ty            <- zonkTcType                lhs_ty
-            ; master_res_kind   <- zonkTcType                master_res_kind
-            ; instance_res_kind <- zonkTcType                instance_res_kind
-            ; return (final_tvs, non_user_tvs, lhs_ty, master_res_kind, instance_res_kind) }
+            ; lhs_ty''            <- zonkTcType                lhs_ty
+            ; master_res_kind''   <- zonkTcType                master_res_kind
+            ; instance_res_kind'' <- zonkTcType                instance_res_kind
+            ; return (final_tvs'', non_user_tvs, lhs_ty'', master_res_kind'', instance_res_kind'') }
 
        -- Check that res_kind is OK with checkDataKindSig.  We need to
        -- check that it's ok because res_kind can come from a user-written
        -- kind signature.  See Note [Datatype return kinds], point (4a)
-       ; checkDataKindSig (DataInstanceSort new_or_data) master_res_kind
-       ; checkDataKindSig (DataInstanceSort new_or_data) instance_res_kind
+       ; checkDataKindSig (DataInstanceSort new_or_data) master_res_kind'
+       ; checkDataKindSig (DataInstanceSort new_or_data) instance_res_kind'
 
        -- Split up the LHS type to get the type patterns
        -- For the scopedSort see Note [Generalising in tcTyFamInstEqnGuts]
-       ; let pats      = unravelFamInstPats lhs_ty
+       ; let pats      = unravelFamInstPats lhs_ty'
 
-       ; return (final_tvs, mkVarSet non_user_tvs, pats, master_res_kind) }
+       ; return (final_tvs', mkVarSet non_user_tvs, pats, master_res_kind') }
   where
     fam_name  = tyConName fam_tc
     data_ctxt = DataKindCtxt fam_name
@@ -1431,7 +1431,7 @@ addDFunPrags dfun_id sc_meth_ids
            -- NB: mkDFunUnfolding takes care of unary classes
  where
    dict_args  = map Type inst_tys ++
-                [mkVarApps (Var id) dfun_bndrs | id <- sc_meth_ids]
+                [mkVarApps (Var id') dfun_bndrs | id' <- sc_meth_ids]
 
    (dfun_tvs, dfun_theta, clas, inst_tys) = tcSplitDFunTy (idType dfun_id)
    ev_ids      = mkTemplateLocalsNum 1                    dfun_theta
@@ -1440,7 +1440,7 @@ addDFunPrags dfun_id sc_meth_ids
    dict_con    = tyConSingleDataCon clas_tc
 
 wrapId :: HsWrapper -> Id -> HsExpr GhcTc
-wrapId wrapper id = mkHsWrap wrapper (mkHsVar (noLocA id))
+wrapId wrapper id' = mkHsWrap wrapper (mkHsVar (noLocA id'))
 
 {- Note [Typechecking plan for instance declarations]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1827,10 +1827,10 @@ tcMethods _skol_info dfun_id clas tyvars dfun_ev_vars inst_tys
     do { traceTc "tcInstMeth" (ppr sigs $$ ppr binds)
        ; checkMinimalDefinition
        ; checkMethBindMembership
-       ; (ids, binds, mb_implics) <- set_exts exts $
+       ; (ids, binds', mb_implics) <- set_exts exts $
                                      unset_warnings_deriving $
                                      mapAndUnzip3M tc_item op_items
-       ; return (ids, binds, listToBag (catMaybes mb_implics)) }
+       ; return (ids, binds', listToBag (catMaybes mb_implics)) }
   where
     set_exts :: [LangExt.Extension] -> TcM a -> TcM a
     set_exts es thing = foldr setXOptM thing es
@@ -1845,7 +1845,7 @@ tcMethods _skol_info dfun_id clas tyvars dfun_ev_vars inst_tys
     inst_loc  = getSrcSpan dfun_id
 
     unsat_thetas =
-      mapMaybe (\ id -> (id,) <$> isUnsatisfiableCt_maybe (idType id)) dfun_ev_vars
+      mapMaybe (\ id' -> (id',) <$> isUnsatisfiableCt_maybe (idType id')) dfun_ev_vars
     type_error_ctxt = any (isJust . userTypeError_maybe False . idType) dfun_ev_vars
 
     ----------------------
@@ -2062,8 +2062,8 @@ tcMethodBody is_vanilla_dm dfun_id clas tyvars dfun_ev_vars inst_tys
              <- checkInstConstraints skol_info $
                 tcMethodBodyHelp sig_fn sel_id local_meth_id (L bind_loc lm_bind)
 
-       ; global_meth_id <- addInlinePrags global_meth_id prags
-       ; spec_prags     <- tcExtendIdEnv1 meth_name global_meth_id $
+       ; global_meth_id' <- addInlinePrags global_meth_id prags
+       ; spec_prags     <- tcExtendIdEnv1 meth_name global_meth_id' $
                            -- tcExtendIdEnv1: tricky point: a SPECIALISE pragma in prags
                            -- mentions sel_name but the pragma is really for global_meth_id.
                            -- So we bind sel_name to global_meth_id, just in the pragmas.
@@ -2073,10 +2073,10 @@ tcMethodBody is_vanilla_dm dfun_id clas tyvars dfun_ev_vars inst_tys
                            --       {-# SPECIALISE op @Int #-}
                            -- The specialisation is for the `op` for this instance decl, not
                            -- for the global selector-id, of course.
-                           tcSpecPrags global_meth_id prags
+                           tcSpecPrags global_meth_id' prags
 
-        ; let specs  = mk_meth_spec_prags global_meth_id spec_inst_prags spec_prags
-              export = ABE { abe_poly  = global_meth_id
+        ; let specs  = mk_meth_spec_prags global_meth_id' spec_inst_prags spec_prags
+              export = ABE { abe_poly  = global_meth_id'
                            , abe_mono  = local_meth_id
                            , abe_wrap  = idHsWrapper
                            , abe_prags = specs }
@@ -2090,7 +2090,7 @@ tcMethodBody is_vanilla_dm dfun_id clas tyvars dfun_ev_vars inst_tys
                                    , abs_binds    = tc_bind
                                    , abs_sig      = True }
 
-        ; return (global_meth_id, L bind_loc full_bind, Just meth_implic) }
+        ; return (global_meth_id', L bind_loc full_bind, Just meth_implic) }
   where
     meth_name = idName sel_id
 
@@ -2355,8 +2355,8 @@ reportUnsatisfiedMinimalDefinition mindef
 -- unusable: an Unsatisfiable or a TypeError constraint.
 -- See Note [Instances that cannot be used].
 unusableCtxtPred :: PredType -> Bool
-unusableCtxtPred pred
-  = isJust (isUnsatisfiableCt_maybe pred) || isJust (userTypeError_maybe False pred)
+unusableCtxtPred pred'
+  = isJust (isUnsatisfiableCt_maybe pred') || isJust (userTypeError_maybe False pred')
 
 {-
 Note [Instances that cannot be used]

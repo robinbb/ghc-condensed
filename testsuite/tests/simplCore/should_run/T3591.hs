@@ -101,8 +101,8 @@ instance (Monad m, Functor s) => Applicative (Trampoline m s) where
 
 instance (Monad m, Functor s) => Monad (Trampoline m s) where
    t >>= f = Trampoline (bounce t >>= apply f)
-      where apply f (Done x) = bounce (f x)
-            apply f (Suspend s) = return (Suspend (fmap (>>= f) s))
+      where apply f' (Done x) = bounce (f' x)
+            apply f'' (Suspend s) = return (Suspend (fmap (>>= f'') s))
 
 instance (Monad m, Functor s) => MonadFail (Trampoline m s) where
   fail = error
@@ -161,13 +161,13 @@ coupleNestedFinite t1 t2 =
                       (Done x, Suspend (RightF (Await c2))) -> coupleNestedFinite (return x) (c2 Nothing)
                       (Suspend (RightF (LeftF (Yield _ c1))), Done y) -> coupleNestedFinite c1 (return y)
                       (Suspend (RightF (LeftF (Yield x c1))), Suspend (RightF (Await c2))) -> coupleNestedFinite c1 (c2 $ Just x)
-                      (Suspend (RightF (RightF (Await c1))), Suspend s2@(RightF Await{})) -> coupleNestedFinite (c1 True) (suspend s2)
+                      (Suspend (RightF (RightF (Await c1))), Suspend s2'@(RightF Await{})) -> coupleNestedFinite (c1 True) (suspend s2')
                       (Suspend (RightF (RightF (Await c1))), Done y) -> coupleNestedFinite (c1 False) (return y)
                       (Suspend (LeftF s), Done y) -> suspend (fmap (flip coupleNestedFinite (return y)) s)
                       (Done x, Suspend (LeftF s)) -> suspend (fmap (coupleNestedFinite (return x)) s)
-                      (Suspend (LeftF s1), Suspend (LeftF s2)) -> suspend (fmap (coupleNestedFinite $ suspend $ LeftF s1) s2)
-                      (Suspend (LeftF s1), Suspend (RightF s2)) -> suspend (fmap (flip coupleNestedFinite (suspend $ RightF s2)) s1)
-                      (Suspend (RightF s1), Suspend (LeftF s2)) -> suspend (fmap (coupleNestedFinite (suspend $ RightF s1)) s2)
+                      (Suspend (LeftF s1'), Suspend (LeftF s2'')) -> suspend (fmap (coupleNestedFinite $ suspend $ LeftF s1') s2'')
+                      (Suspend (LeftF s1''), Suspend (RightF s3)) -> suspend (fmap (flip coupleNestedFinite (suspend $ RightF s3)) s1'')
+                      (Suspend (RightF s4), Suspend (LeftF s5)) -> suspend (fmap (coupleNestedFinite (suspend $ RightF s4)) s5)
 
 local :: forall m l r x. (Monad m, Functor r) => Trampoline m r x -> Trampoline m (EitherFunctor l r) x
 local (Trampoline mr) = Trampoline (liftM inject mr)

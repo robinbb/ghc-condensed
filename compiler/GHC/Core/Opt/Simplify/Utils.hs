@@ -555,10 +555,10 @@ contHoleScaling :: SimplCont -> Mult
 contHoleScaling (Stop _ _ _) = OneTy
 contHoleScaling (CastIt { sc_cont = k })
   = contHoleScaling k
-contHoleScaling (StrictBind { sc_bndr = id, sc_cont = k })
-  = idMult id `mkMultMul` contHoleScaling k
-contHoleScaling (Select { sc_bndr = id, sc_cont = k })
-  = idMult id `mkMultMul` contHoleScaling k
+contHoleScaling (StrictBind { sc_bndr = id', sc_cont = k })
+  = idMult id' `mkMultMul` contHoleScaling k
+contHoleScaling (Select { sc_bndr = id', sc_cont = k })
+  = idMult id' `mkMultMul` contHoleScaling k
 contHoleScaling (StrictArg { sc_fun_ty = fun_ty, sc_cont = k })
   = w `mkMultMul` contHoleScaling k
   where
@@ -616,13 +616,13 @@ contOutArgs env cont
   where
     in_scope = seInScope env
 
-    go (ApplyToTy { sc_arg_ty = ty, sc_cont = cont })
-      = Type ty : go cont
+    go (ApplyToTy { sc_arg_ty = ty, sc_cont = cont' })
+      = Type ty : go cont'
 
-    go (ApplyToVal { sc_arg = arg, sc_env = se, sc_cont = cont })
+    go (ApplyToVal { sc_arg = arg, sc_env = se, sc_cont = cont'' })
       = case se of
-          Simplified {}    -> arg : go cont
-          UnSimplified env -> GHC.Core.Subst.substExpr (getFullSubst in_scope env) arg : go cont
+          Simplified {}    -> arg : go cont''
+          UnSimplified env' -> GHC.Core.Subst.substExpr (getFullSubst in_scope env') arg : go cont''
         -- Make sure we apply the static environment `sc_env` as a substitution
         --   to get an OutExpr.  See (BF1) in Note [tryRules: plan (BEFORE)]
         --   in GHC.Core.Opt.Simplify.Iteration
@@ -1047,9 +1047,9 @@ contHasRules :: SimplCont -> Bool
 contHasRules cont
   = go cont
   where
-    go (ApplyToVal { sc_cont = cont }) = go cont
-    go (ApplyToTy  { sc_cont = cont }) = go cont
-    go (CastIt { sc_cont = cont })     = go cont
+    go (ApplyToVal { sc_cont = cont' }) = go cont'
+    go (ApplyToTy  { sc_cont = cont'' }) = go cont''
+    go (CastIt { sc_cont = cont1 })     = go cont1
     go (StrictArg { sc_fun = fun })    = ai_encl fun
     go (Stop _ RuleArgCtxt _)          = True
     go (TickIt _ c)                    = go c
@@ -1139,31 +1139,31 @@ interestingArg env se e
       UnSimplified static_env -> go (static_env `setInScopeFromE` env) 0 e
   where
     -- n is # value args to which the expression is applied
-    go env n (Var v)
-       = case substId env v of
+    go env'' n (Var v)
+       = case substId env'' v of
            DoneId v'            -> go_var n v'
-           DoneEx e _           -> go (zapSubstEnv env)          n e
-           ContEx se e _mco     -> go (se `setInScopeFromE` env) n e
+           DoneEx e' _           -> go (zapSubstEnv env'')          n e'
+           ContEx se' e'' _mco     -> go (se' `setInScopeFromE` env'') n e''
 
     go _   _ (Lit l)
        | isLitRubbish l        = NonTrivArg -- See (IA3) in Note [Interesting arguments]
        | otherwise             = ValueArg
     go _   _ (Type _)          = TrivArg
     go _   _ (Coercion _)      = TrivArg
-    go env n (App fn (Type _)) = go env n fn
-    go env n (App fn _)        = go env (n+1) fn
-    go env n (Tick _ a)        = go env n a
-    go env n (Cast e _)        = go env n e
-    go env n (Lam v e)
-       | isTyVar v             = go env n e
+    go env1 n (App fn (Type _)) = go env1 n fn
+    go env2 n (App fn _)        = go env2 (n+1) fn
+    go env3 n (Tick _ a)        = go env3 n a
+    go env4 n (Cast e1 _)        = go env4 n e1
+    go env5 n (Lam v e2)
+       | isTyVar v             = go env5 n e2
        | n>0                   = NonTrivArg     -- (\x.b) e   is NonTriv
        | otherwise             = ValueArg
     go _ _ (Case {})           = NonTrivArg
-    go env n (Let b e)         = case go env' n e of
+    go env6 n (Let b e3)         = case go env' n e3 of
                                    ValueArg -> ValueArg
                                    _        -> NonTrivArg
                                where
-                                 env' = env `addNewInScopeIds` bindersOf b
+                                 env' = env6 `addNewInScopeIds` bindersOf b
 
     go_var n v
        | isConLikeId v = ValueArg   -- Experimenting with 'conlike' rather that
@@ -2023,51 +2023,51 @@ rebuildLam env bndrs@(bndr:_) body cont
     eval_sd = contEvalContext bndrs cont
 
     try_eta :: [OutBndr] -> OutExpr -> SimplM OutExpr
-    try_eta bndrs body
+    try_eta bndrs'' body''
       | -- Try eta reduction
         seDoEtaReduction env
-      , Just etad_lam <- tryEtaReduce rec_ids bndrs body eval_sd
+      , Just etad_lam <- tryEtaReduce rec_ids bndrs'' body'' eval_sd
       = do { tick (EtaReduction bndr)
            ; return etad_lam }
 
       | -- Try eta expansion
         Nothing <- mb_rhs  -- See Note [Eta expanding lambdas]
       , seEtaExpand env
-      , any isRuntimeVar bndrs  -- Only when there is at least one value lambda already
-      , Just body_arity <- exprEtaExpandArity (seArityOpts env) body
+      , any isRuntimeVar bndrs''  -- Only when there is at least one value lambda already
+      , Just body_arity <- exprEtaExpandArity (seArityOpts env) body''
       = do { tick (EtaExpansion bndr)
-           ; let body' = etaExpandAT in_scope body_arity body
-           ; traceSmpl "eta expand" (vcat [text "before" <+> ppr body
+           ; let body' = etaExpandAT in_scope body_arity body''
+           ; traceSmpl "eta expand" (vcat [text "before" <+> ppr body''
                                           , text "after" <+> ppr body'])
            -- NB: body' might have an outer Cast, but if so
            --     mk_lams will pull it further out, past 'bndrs' to the top
-           ; return (mk_lams bndrs body') }
+           ; return (mk_lams bndrs'' body') }
 
       | otherwise
-      = return (mk_lams bndrs body)
+      = return (mk_lams bndrs'' body'')
 
     mk_lams :: [OutBndr] -> OutExpr -> OutExpr
     -- mk_lams pulls casts and ticks to the top
-    mk_lams bndrs body@(Lam {})
-      = mk_lams (bndrs ++ bndrs1) body1
+    mk_lams bndrs2 body2@(Lam {})
+      = mk_lams (bndrs2 ++ bndrs1) body1
       where
-        (bndrs1, body1) = collectBinders body
+        (bndrs1, body1) = collectBinders body2
 
-    mk_lams bndrs (Tick t expr)
+    mk_lams bndrs3 (Tick t expr)
       | tickishFloatable t
-      = mkTick t (mk_lams bndrs expr)
+      = mkTick t (mk_lams bndrs3 expr)
 
-    mk_lams bndrs (Cast body co)
+    mk_lams bndrs4 (Cast body3 co)
       | -- Note [Casts and lambdas]
         seCastSwizzle env
-      , not (any bad bndrs)
-      = mkCast (mk_lams bndrs body) (mkPiCos Representational bndrs co)
+      , not (any bad bndrs4)
+      = mkCast (mk_lams bndrs4 body3) (mkPiCos Representational bndrs4 co)
       where
         co_vars  = tyCoVarsOfCo co
-        bad bndr = isCoVar bndr && bndr `elemVarSet` co_vars
+        bad bndr' = isCoVar bndr' && bndr' `elemVarSet` co_vars
 
-    mk_lams bndrs body
-      = mkLams bndrs body
+    mk_lams bndrs5 body4
+      = mkLams bndrs5 body4
 
 {-
 Note [Eta expanding lambdas]
@@ -2432,19 +2432,19 @@ abstractFloats uf_opts top_lvl main_tvs floats body
     -- See wrinkle (AB5) in Note [Which type variables to abstract over]
     -- for why we need to re-do dependency analysis
     to_sccs :: OutBind -> [SCC (Id, CoreExpr, VarSet)]
-    to_sccs (NonRec id e) = [AcyclicSCC (id, e, emptyVarSet)] -- emptyVarSet: abstract doesn't need it
+    to_sccs (NonRec id' e) = [AcyclicSCC (id', e, emptyVarSet)] -- emptyVarSet: abstract doesn't need it
     to_sccs (Rec prs)     = sccs
       where
         (ids,rhss) = unzip prs
-        sccs = depAnal (\(id,_rhs,_fvs) -> [getName id])
+        sccs = depAnal (\(id'',_rhs,_fvs) -> [getName id''])
                        (\(_id,_rhs,fvs) -> nonDetStrictFoldVarSet ((:) . getName) [] fvs) -- Wrinkle (AB3)
                        (zip3 ids rhss (map exprFreeVars rhss))
 
     abstract :: GHC.Core.Subst.Subst -> SCC (Id, CoreExpr, VarSet) -> SimplM (GHC.Core.Subst.Subst, OutBind)
-    abstract subst (AcyclicSCC (id, rhs, _empty_var_set))
-      = do { (poly_id1, poly_app) <- mk_poly1 tvs_here id
+    abstract subst (AcyclicSCC (id1, rhs, _empty_var_set))
+      = do { (poly_id1, poly_app) <- mk_poly1 tvs_here id1
            ; let (poly_id2, poly_rhs) = mk_poly2 poly_id1 tvs_here rhs'
-                 !subst' = GHC.Core.Subst.extendIdSubst subst id poly_app
+                 !subst' = GHC.Core.Subst.extendIdSubst subst id1 poly_app
            ; return (subst', NonRec poly_id2 poly_rhs) }
       where
         rhs' = GHC.Core.Subst.substExpr subst rhs
@@ -2466,7 +2466,7 @@ abstractFloats uf_opts top_lvl main_tvs floats body
         tvs_here = choose_tvs (mapUnionVarSet get_bind_fvs trpls)
 
         -- See wrinkle (AB4) in Note [Which type variables to abstract over]
-        get_bind_fvs (id,_rhs,rhs_fvs) = tyCoVarsOfType (idType id) `unionVarSet` get_rec_rhs_tvs rhs_fvs
+        get_bind_fvs (id2,_rhs,rhs_fvs) = tyCoVarsOfType (idType id2) `unionVarSet` get_rec_rhs_tvs rhs_fvs
         get_rec_rhs_tvs rhs_fvs        = nonDetStrictFoldVarSet get_tvs emptyVarSet rhs_fvs
                                   -- nonDet is safe because of wrinkle (AB3)
 
@@ -2919,7 +2919,7 @@ mkCase1 _mode scrut case_bndr _ (alt1 : alts)      -- Identity case
            ; wrap <- check_eq alt_con args e
            ; return (Tick t . wrap) }
     check_eq alt_con args e
-      | is_id alt_con args e = Just (\e -> e)
+      | is_id alt_con args e = Just (\e' -> e')
       | otherwise            = Nothing
 
     is_id :: AltCon -> [Var] -> CoreExpr -> Bool
@@ -3005,12 +3005,12 @@ mkCase2 mode scrut bndr alts_ty alts
     re_sort :: [CoreAlt] -> [CoreAlt]
     -- Sort the alternatives to re-establish
     -- GHC.Core Note [Case expression invariants]
-    re_sort alts = sortBy cmpAlt alts
+    re_sort alts'' = sortBy cmpAlt alts''
 
     add_default :: [CoreAlt] -> [CoreAlt]
     -- See Note [Literal cases]
-    add_default (Alt (LitAlt {}) bs rhs : alts) = Alt DEFAULT bs rhs : alts
-    add_default alts                            = alts
+    add_default (Alt (LitAlt {}) bs rhs : alts1) = Alt DEFAULT bs rhs : alts1
+    add_default alts2                            = alts2
 
 {- Note [Literal cases]
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -3048,9 +3048,9 @@ mkCase3 _mode scrut bndr alts_ty alts
 -- InIds, so it's crucial that isExitJoinId is only called on freshly
 -- occ-analysed code. It's not a generic function you can call anywhere.
 isExitJoinId :: Var -> Bool
-isExitJoinId id
-  = isJoinId id
-  && case idOccInfo id of
+isExitJoinId id'
+  = isJoinId id'
+  && case idOccInfo id' of
         OneOcc { occ_in_lam = IsInsideLam } -> True
         _                                   -> False
 

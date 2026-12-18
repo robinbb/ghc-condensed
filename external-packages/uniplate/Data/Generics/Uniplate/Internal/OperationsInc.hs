@@ -96,8 +96,8 @@ universe x = builder f
         f cons nil = g cons nil (One x) nil
         g :: Uniplate t1 => (t1 -> t2 -> t2) -> t3 -> Str t1 -> t2 -> t2
         g _ _ Zero res = res
-        g cons nil (One x) res = x `cons` g cons nil (fst $ uniplate x) res
-        g cons nil (Two x y) res = g cons nil x (g cons nil y res)
+        g cons nil (One x'') res = x'' `cons` g cons nil (fst $ uniplate x'') res
+        g cons nil (Two x' y) res = g cons nil x' (g cons nil y res)
 
 
 
@@ -108,8 +108,8 @@ children x = builder f
         f :: (on -> t -> t) -> t -> t
         f cons nil = g cons nil (fst $ uniplate x) nil
         g _ _ Zero res = res
-        g cons _ (One x) res = x `cons` res
-        g cons nil (Two x y) res = g cons nil x (g cons nil y res)
+        g cons _ (One x') res = x' `cons` res
+        g cons nil (Two x'' y) res = g cons nil x'' (g cons nil y res)
 
 
 -- ** Transformations
@@ -195,8 +195,8 @@ universeBi x = builder f
         f cons nil = g cons nil (fst $ biplate x) nil
         g :: Uniplate t1 => (t1 -> t2 -> t2) -> t3 -> Str t1 -> t2 -> t2
         g _ _ Zero res = res
-        g cons nil (One x) res = x `cons` g cons nil (fst $ uniplate x) res
-        g cons nil (Two x y) res = g cons nil x (g cons nil y res)
+        g cons nil (One x') res = x' `cons` g cons nil (fst $ uniplate x') res
+        g cons nil (Two x'' y) res = g cons nil x'' (g cons nil y res)
 
 
 -- | Return the children of a type. If @to == from@ then it returns the
@@ -207,8 +207,8 @@ childrenBi x = builder f
         f :: Biplate from t1 => (t1 -> t2 -> t2) -> t2 -> t2
         f cons nil = g cons nil (fst $ biplate x) nil
         g _ _ Zero res = res
-        g cons _ (One x) res = x `cons` res
-        g cons nil (Two x y) res = g cons nil x (g cons nil y res)
+        g cons _ (One x') res = x' `cons` res
+        g cons nil (Two x'' y) res = g cons nil x'' (g cons nil y res)
 
 
 -- ** Transformations

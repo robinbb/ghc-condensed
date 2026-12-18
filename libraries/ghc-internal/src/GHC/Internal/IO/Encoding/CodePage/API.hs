@@ -3,7 +3,6 @@
              RecordWildCards,
              UnboxedTuples #-}
 {-# LANGUAGE MagicHash #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 module GHC.Internal.IO.Encoding.CodePage.API (
     mkCodePageEncoding

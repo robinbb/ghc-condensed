@@ -26,9 +26,9 @@ opts = [Option "" ["depth"  ] (ReqArg (fmap Depth   . readEither) "INT") ""
        ,Option "" ["breadth"] (ReqArg (fmap Breadth . readEither) "INT") ""]
 
 -- | Given a breadth and depth come up with a set of build files
-main = testBuildArgs test opts $ \opts -> do
-    let depth   = lastDef 75 [x | Depth   x <- opts]
-    let breadth = lastDef 75 [x | Breadth x <- opts]
+main = testBuildArgs test opts $ \opts' -> do
+    let depth   = lastDef 75 [x | Depth   x <- opts']
+    let breadth = lastDef 75 [x | Breadth x <- opts']
 
     want ["0." ++ show i | i <- [1..breadth]]
     "*" %> \out -> do

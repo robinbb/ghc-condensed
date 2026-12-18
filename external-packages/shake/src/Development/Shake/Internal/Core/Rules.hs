@@ -61,8 +61,8 @@ getShakeOptionsRules = Rules $ asks fst
 getUserRuleInternal :: forall key a b . (ShakeValue key, Typeable a) => key -> (a -> Maybe String) -> (a -> Maybe b) -> Action (Maybe Ver, [(Int, b)], SomeException)
 getUserRuleInternal key disp test = do
     Global{..} <- Action getRO
-    let UserRuleVersioned versioned rules = fromMaybe mempty $ TMap.lookup globalUserRules
-    let ver = if versioned then Nothing else Just $ Ver 0
+    let UserRuleVersioned versioned'' rules = fromMaybe mempty $ TMap.lookup globalUserRules
+    let ver = if versioned'' then Nothing else Just $ Ver 0
     let items = headDef [] $ map snd $ reverse $ groupSort $ f (Ver 0) Nothing rules
     let err = errorMultipleRulesMatch (typeOf key) (show key) (map snd3 items)
     pure (ver, map (\(Ver v,_,x) -> (v,x)) items, err)
@@ -254,9 +254,9 @@ addBuiltinRuleInternal
     => BinaryOp key -> BuiltinLint key value -> BuiltinIdentity key value -> BuiltinRun key value -> Rules ()
 addBuiltinRuleInternal binary lint check (run :: BuiltinRun key value) = do
     let k = Proxy :: Proxy key
-    let lint_ k v = lint (fromKey k) (fromValue v)
-    let check_ k v = check (fromKey k) (fromValue v)
-    let run_ k v b = fmap newValue <$> run (fromKey k) v b
+    let lint_ k' v = lint (fromKey k') (fromValue v)
+    let check_ k'' v = check (fromKey k'') (fromValue v)
+    let run_ k1 v b = fmap newValue <$> run (fromKey k1) v b
     let binary_ = BinaryOp (putOp binary . fromKey) (newKey . getOp binary)
     newRules mempty{builtinRules = Map.singleton (typeRep k) $ BuiltinRule lint_ check_ run_ binary_ (Ver 0) callStackTop}
 

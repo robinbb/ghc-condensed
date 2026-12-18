@@ -12,9 +12,9 @@ RnFail055.hs-boot:13:1: error: [GHC-15843]
     • Type constructor ‘S2’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type S2 :: forall {k}. k -> Type -> Type
-                   type S2 a b = forall a1. (a1, b)
+                   type S2 a b = forall c. (c, b)
         Boot file: type S2 :: forall {k}. Type -> k -> Type
-                   type S2 a b = forall b1. (a, b1)
+                   type S2 a b = forall c. (a, c)
       The types have different kinds.
     • In the type synonym declaration for ‘S2’
 
@@ -75,7 +75,7 @@ RnFail055.hs-boot:30:1: error: [GHC-15843]
       and its hs-boot file.
       Main module: type role T7 phantom
                    type T7 :: forall {k}. k -> Type
-                   data T7 a = forall a2. T7 a2
+                   data T7 a = forall b. T7 b
         Boot file: type T7 :: Type -> Type
                    data T7 a = T7 a
       The types have different kinds.

@@ -20,8 +20,8 @@ foo :: FooT Int -> Int -> Int
 foo t n = t `seq` bar n
    where
      bar 0 = 0
-     bar n | even n = bar (n `div` 2)
-     bar n          = bar (n - int t)
+     bar n' | even n' = bar (n' `div` 2)
+     bar n''          = bar (n'' - int t)
 
 
 

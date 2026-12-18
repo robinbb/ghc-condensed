@@ -173,22 +173,22 @@ depanalE diag_wrapper msg excluded_mods allow_dup_roots = do
     (errs, mod_graph) <- depanalPartial diag_wrapper msg excluded_mods allow_dup_roots
     if isEmptyMessages errs
       then do
-        hsc_env <- getSession
+        hsc_env' <- getSession
         let one_unit_messages get_mod_errs k hue = do
-              errs <- get_mod_errs
-              unknown_module_err <- warnUnknownModules (hscSetActiveUnitId k hsc_env) (homeUnitEnv_dflags hue) mod_graph
+              errs' <- get_mod_errs
+              unknown_module_err <- warnUnknownModules (hscSetActiveUnitId k hsc_env') (homeUnitEnv_dflags hue) mod_graph
 
-              let unused_home_mod_err = warnMissingHomeModules (homeUnitEnv_dflags hue) (hsc_targets hsc_env) mod_graph
+              let unused_home_mod_err = warnMissingHomeModules (homeUnitEnv_dflags hue) (hsc_targets hsc_env') mod_graph
                   unused_pkg_err = warnUnusedPackages (homeUnitEnv_units hue) (homeUnitEnv_dflags hue) mod_graph
 
 
-              return $ errs `unionMessages` unused_home_mod_err
+              return $ errs' `unionMessages` unused_home_mod_err
                           `unionMessages` unused_pkg_err
                           `unionMessages` unknown_module_err
 
-        all_errs <- liftIO $ HUG.unitEnv_foldWithKey one_unit_messages (return emptyMessages) (hsc_HUG hsc_env)
+        all_errs <- liftIO $ HUG.unitEnv_foldWithKey one_unit_messages (return emptyMessages) (hsc_HUG hsc_env')
         logDiagnostics (GhcDriverMessage <$> all_errs)
-        setSession (setModuleGraph mod_graph hsc_env)
+        setSession (setModuleGraph mod_graph hsc_env')
         pure (emptyMessages, mod_graph)
       else do
         -- We don't have a complete module dependency graph,
@@ -268,12 +268,12 @@ warnMissingHomeModules dflags targets mod_graph =
     -- `ghc --make -isrc-exe Main` are supposed to be equivalent.
     -- Note also that we can't always infer the associated module name
     -- directly from the filename argument.  See #13727.
-    is_known_module mod =
-      is_module_target mod
+    is_known_module mod' =
+      is_module_target mod'
       ||
-      maybe False is_file_target (ml_hs_file (ms_location mod))
+      maybe False is_file_target (ml_hs_file (ms_location mod'))
 
-    is_module_target mod = (moduleName (ms_mod mod), ms_unitid mod) `Set.member` mod_targets
+    is_module_target mod'' = (moduleName (ms_mod mod''), ms_unitid mod'') `Set.member` mod_targets
 
     is_file_target file = Set.member (withoutExt file) file_targets
 
@@ -332,10 +332,10 @@ warnUnknownModules hsc_env dflags mod_graph = do
     warn diagnostic = singleMessage $ mkPlainMsgEnvelope diag_opts noSrcSpan
                          $ diagnostic
 
-    final_msgs hidden_warns reexported_warns
+    final_msgs hidden_warns' reexported_warns
           =
         unionManyMessages $
-          [warn (DriverUnknownHiddenModules (homeUnitId_ dflags) (sort $ nonDetEltsUniqSet hidden_warns)) | not (isEmptyUniqSet hidden_warns)]
+          [warn (DriverUnknownHiddenModules (homeUnitId_ dflags) (sort $ nonDetEltsUniqSet hidden_warns')) | not (isEmptyUniqSet hidden_warns')]
           ++ [warn (DriverUnknownReexportedModules (homeUnitId_ dflags) reexported_warns) | not (null reexported_warns)]
 
 -- | Describes which modules of the module graph need to be loaded.
@@ -727,29 +727,29 @@ load' mhmi_cache how_much diag_wrapper mHscMessage mod_graph = do
       hug' <- traverse pruneHomeUnitEnv (ue_home_unit_graph $ hsc_unit_env hsc_env)
       let ue' = (hsc_unit_env hsc_env){ ue_home_unit_graph = hug' }
       setSession $ discardIC hsc_env{hsc_unit_env = ue' }
-      hsc_env <- getSession
+      hsc_env' <- getSession
       -- From here on refer only to this session: a closure holding the
       -- session bound above would keep the old home package table alive
       -- through the whole upsweep.
-      let interp = hscInterp hsc_env
-          logger = hsc_logger hsc_env
-          dflags = hsc_dflags hsc_env
+      let interp = hscInterp hsc_env'
+          logger = hsc_logger hsc_env'
+          dflags' = hsc_dflags hsc_env'
 
       -- Unload everything
-      liftIO $ unload interp hsc_env
+      liftIO $ unload interp hsc_env'
 
       liftIO $ debugTraceMsg logger 2 (hang (text "Ready for upsweep")
                                       2 (ppr build_plan))
 
-      worker_limit <- liftIO $ mkWorkerLimit dflags
+      worker_limit <- liftIO $ mkWorkerLimit dflags'
 
       (upsweep_ok, new_deps) <- withDeferredDiagnostics $ do
-        hsc_env <- getSession
-        liftIO $ upsweep worker_limit hsc_env mhmi_cache diag_wrapper mHscMessage (toCache pruned_cache) build_plan
+        hsc_env'' <- getSession
+        liftIO $ upsweep worker_limit hsc_env'' mhmi_cache diag_wrapper mHscMessage (toCache pruned_cache) build_plan
 
       -- At this point, all the HPT variables will be populated, but we don't want
       -- to leak the contents of a failed session.
-      liftIO $ restrictDepsHscEnv new_deps hsc_env
+      liftIO $ restrictDepsHscEnv new_deps hsc_env'
       case upsweep_ok of
         Failed -> loadFinish upsweep_ok
         Succeeded -> do
@@ -1068,21 +1068,21 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
     -- Build the abstract pipeline which we can execute
     -- Building finished
     buildLoop []           = return (Nothing, [])
-    buildLoop (plan:plans) =
-      case plan of
+    buildLoop (plan':plans) =
+      case plan' of
         -- If there was no cycle, then typecheckLoop is not necessary
         SingleModule m -> do
           one_plan <- buildSingleModule Nothing NoLoop m
-          (cycle, all_plans) <- buildLoop plans
-          return (cycle, one_plan : all_plans)
+          (cycle', all_plans) <- buildLoop plans
+          return (cycle', one_plan : all_plans)
 
         -- For a resolved cycle, depend on everything in the loop, then update
         -- the cache to point to this node rather than directly to the module build
         -- nodes
         ResolvedCycle ms -> do
           pipes <- buildModuleLoop ms
-          (cycle, graph) <- buildLoop plans
-          return (cycle, pipes ++ graph)
+          (cycle'', graph) <- buildLoop plans
+          return (cycle'', pipes ++ graph)
 
         -- Can't continue past this point as the cycle is unresolved.
         UnresolvedCycle ns -> return (Just ns, [])
@@ -1091,19 +1091,19 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
                       -> ResultOrigin
                       -> ModuleGraphNode          -- The node we are compiling
                       -> BuildM MakeAction
-    buildSingleModule rehydrate_nodes origin mod = do
+    buildSingleModule rehydrate_nodes origin mod' = do
       !build_map <- getBuildMap
       -- 1. Get the direct dependencies of this module
-      let direct_deps = mgNodeDependencies False mod
+      let direct_deps = mgNodeDependencies False mod'
           -- It's really important to force build_deps, or the whole buildMap is retained,
           -- which would retain all the result variables, preventing us from collecting them
           -- after they are no longer used.
           !build_deps = getDependencies direct_deps build_map
       !build_action <-
-            case mod of
+            case mod' of
               InstantiationNode uid iu -> do
                 mod_idx <- nodeId
-                return $ withCurrentUnit (mgNodeUnitId mod) $ do
+                return $ withCurrentUnit (mgNodeUnitId mod') $ do
                   !_ <- wait_deps build_deps
                   executeInstantiationNode mod_idx n_mods hug uid iu
                   return Nothing
@@ -1111,7 +1111,7 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
                 let !old_hmi = M.lookup (mnKey ms) old_hpt
                     rehydrate_mods = mapMaybe nodeKeyModName <$> rehydrate_nodes
                 mod_idx <- nodeId
-                return $ withCurrentUnit (mgNodeUnitId mod) $ do
+                return $ withCurrentUnit (mgNodeUnitId mod') $ do
                      !_ <- wait_deps build_deps
                      hmi <- executeCompileNode mod_idx n_mods old_hmi hug rehydrate_mods ms
                      -- Write the HMI to an external cache (if one exists)
@@ -1122,7 +1122,7 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
                      return (Just hmi)
               LinkNode _nks uid -> do
                   mod_idx <- nodeId
-                  return $ withCurrentUnit (mgNodeUnitId mod) $ do
+                  return $ withCurrentUnit (mgNodeUnitId mod') $ do
                     !_ <- wait_deps build_deps
                     executeLinkNode hug (mod_idx, n_mods) uid direct_deps
                     return Nothing
@@ -1131,7 +1131,7 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
 
       res_var <- liftIO newEmptyMVar
       let result_var = mkResultVar res_var
-      setModulePipeline (mkNodeKey mod) (mkBuildResult origin result_var)
+      setModulePipeline (mkNodeKey mod') (mkBuildResult origin result_var)
       return $! (MakeAction build_action res_var)
 
 
@@ -1220,7 +1220,7 @@ upsweep
     -> [BuildPlan]
     -> IO (SuccessFlag, [HomeModInfo])
 upsweep n_jobs hsc_env hmi_cache diag_wrapper mHscMessage old_hpt build_plan = do
-    (cycle, pipelines, collect_result) <- interpretBuildPlan (hsc_HUG hsc_env) hmi_cache old_hpt build_plan
+    (cycle', pipelines, collect_result) <- interpretBuildPlan (hsc_HUG hsc_env) hmi_cache old_hpt build_plan
     runPipelines n_jobs hsc_env diag_wrapper mHscMessage pipelines
     res <- collect_result
     let sec = initSourceErrorContext (hsc_dflags hsc_env)
@@ -1229,7 +1229,7 @@ upsweep n_jobs hsc_env hmi_cache diag_wrapper mHscMessage old_hpt build_plan = d
 
     -- Handle any cycle in the original compilation graph and return the result
     -- of the upsweep.
-    case cycle of
+    case cycle' of
         Just mss -> do
           throwOneError sec $ cyclicModuleErr mss
         Nothing  -> do
@@ -1436,8 +1436,8 @@ warnUnnecessarySourceImports sccs = do
          ]
 
       warn :: Located ModuleName -> MsgEnvelope GhcMessage
-      warn (L loc mod) = GhcDriverMessage <$> mkPlainMsgEnvelope diag_opts
-                                                loc (DriverUnnecessarySourceImports mod)
+      warn (L loc mod') = GhcDriverMessage <$> mkPlainMsgEnvelope diag_opts
+                                                loc (DriverUnnecessarySourceImports mod')
   logDiagnostics (mkMessages $ listToBag (concatMap (check . flattenSCC) sccs))
 
 
@@ -1612,10 +1612,10 @@ executeCompileNode :: Int
 executeCompileNode k n !old_hmi hug mrehydrate_mods mni = do
   me@MakeEnv{..} <- ask
   -- Rehydrate any dependencies if this module had a boot file or is a signature file.
-  lift $ MaybeT (withAbstractSem compile_sem $ withLoggerHsc k me $ \hsc_env -> do
-     hsc_env' <- liftIO $ maybeRehydrateBefore (setHUG hug hsc_env) mni fixed_mrehydrate_mods
+  lift $ MaybeT (withAbstractSem compile_sem $ withLoggerHsc k me $ \hsc_env'' -> do
+     hsc_env' <- liftIO $ maybeRehydrateBefore (setHUG hug hsc_env'') mni fixed_mrehydrate_mods
      case mni of
-       ModuleNodeCompile mod -> executeCompileNodeWithSource hsc_env' me  mod
+       ModuleNodeCompile mod' -> executeCompileNodeWithSource hsc_env' me  mod'
        ModuleNodeFixed key loc -> executeCompileNodeFixed hsc_env' me key loc
     )
 
@@ -1629,14 +1629,14 @@ executeCompileNode k n !old_hmi hug mrehydrate_mods mni = do
         _        -> mrehydrate_mods
 
     executeCompileNodeFixed :: HscEnv -> MakeEnv -> ModNodeKeyWithUid -> ModLocation -> IO (Maybe HomeModInfo)
-    executeCompileNodeFixed hsc_env MakeEnv{diag_wrapper, env_messager} mod loc =
+    executeCompileNodeFixed hsc_env MakeEnv{diag_wrapper, env_messager} mod'' loc =
       wrapAction diag_wrapper hsc_env $ do
-        forM_ env_messager $ \hscMessage -> hscMessage hsc_env (k, n) UpToDate (ModuleNode [] (ModuleNodeFixed mod loc))
-        read_result <- readIface (hsc_hooks hsc_env) (hsc_logger hsc_env) (hsc_dflags hsc_env) (hsc_NC hsc_env) (mnkToModule mod) (ml_hi_file loc)
+        forM_ env_messager $ \hscMessage -> hscMessage hsc_env (k, n) UpToDate (ModuleNode [] (ModuleNodeFixed mod'' loc))
+        read_result <- readIface (hsc_hooks hsc_env) (hsc_logger hsc_env) (hsc_dflags hsc_env) (hsc_NC hsc_env) (mnkToModule mod'') (ml_hi_file loc)
         let sec = initSourceErrorContext (hsc_dflags hsc_env)
         case read_result of
           M.Failed interface_err ->
-            let mn = mnkModuleName mod
+            let mn = mnkModuleName mod''
                 err = Can'tFindInterface (BadIfaceFile interface_err) (LookingForModule (gwib_mod mn) (gwib_isBoot mn))
             in throwErrors sec $ singleMessage $ mkPlainErrorMsgEnvelope noSrcSpan (GhcDriverMessage (DriverInterfaceError err))
           M.Succeeded iface -> do
@@ -1647,9 +1647,9 @@ executeCompileNode k n !old_hmi hug mrehydrate_mods mni = do
             return (HomeModInfo iface details hm_linkable)
 
     executeCompileNodeWithSource :: HscEnv -> MakeEnv -> ModSummary -> IO (Maybe HomeModInfo)
-    executeCompileNodeWithSource hsc_env MakeEnv{diag_wrapper, env_messager} mod = do
+    executeCompileNodeWithSource hsc_env MakeEnv{diag_wrapper, env_messager} mod1 = do
      let -- Use the cached DynFlags which includes OPTIONS_GHC pragmas
-         lcl_dynflags = ms_hspp_opts mod
+         lcl_dynflags = ms_hspp_opts mod1
      let lcl_hsc_env =
              -- Localise the hsc_env to use the cached flags
              hscSetFlags lcl_dynflags $
@@ -1657,7 +1657,7 @@ executeCompileNode k n !old_hmi hug mrehydrate_mods mni = do
      -- Compile the module, locking with a semaphore to avoid too many modules
      -- being compiled at the same time leading to high memory usage.
      wrapAction diag_wrapper lcl_hsc_env $ do
-      res <- upsweep_mod lcl_hsc_env env_messager old_hmi mod k n
+      res <- upsweep_mod lcl_hsc_env env_messager old_hmi mod1 k n
       cleanCurrentModuleTempFilesMaybe (hsc_logger hsc_env) (hsc_tmpfs hsc_env) lcl_dynflags
       return res
 
@@ -1699,8 +1699,8 @@ maybeRehydrateBefore hsc_env mni (Just mns) = do
   return hsc_env'
 
   where
-   initialise_knot_var hsc_env = liftIO $
-    let mod_name = homeModuleInstantiation (hsc_home_unit_maybe hsc_env) (moduleNodeInfoModule mni)
+   initialise_knot_var hsc_env'' = liftIO $
+    let mod_name = homeModuleInstantiation (hsc_home_unit_maybe hsc_env'') (moduleNodeInfoModule mni)
     in mkModuleEnv . (:[]) . (mod_name,) <$> newIORef emptyTypeEnv
 
 rehydrateAfter :: HscEnv

@@ -2,7 +2,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# OPTIONS_GHC -Wno-redundant-constraints -Wno-name-shadowing #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -154,10 +154,10 @@ data Compact a = Compact Compact# a !(MVar ())
 mkCompact
   :: Compact# -> a -> State# RealWorld -> (# State# RealWorld, Compact a #)
 mkCompact compact# a s =
-  case unIO (newMVar ()) s of { (# s1, lock #) ->
+  case unIO' (newMVar ()) s of { (# s1, lock #) ->
   (# s1, Compact compact# a lock #) }
  where
-  unIO (IO a) = a
+  unIO' (IO a') = a'
 
 -- | Transfer @a@ into a new compact region, with a preallocated size (in
 -- bytes), possibly preserving sharing or not.  If you know how big the data

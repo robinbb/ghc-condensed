@@ -89,8 +89,8 @@ printEnv :: Env -> Env -> String
 printEnv [] _ = ""
 printEnv (e:es) env = pEnv e env ++ (printEnv es env)
         where
-                pEnv (str, bexp) env =
-                        str++"\t"++(printBasicExp bexp env)++"\n"
+                pEnv (str, bexp) env' =
+                        str++"\t"++(printBasicExp bexp env')++"\n"
 
 mybasicNumber2str :: BasicNumber -> Integer -> String
 mybasicNumber2str (BasRationalC x) p =

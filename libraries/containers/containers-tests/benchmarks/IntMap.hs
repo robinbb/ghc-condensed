@@ -87,7 +87,7 @@ main = do
         , bench "fromAscList" $ whnf M.fromAscList elems_asc
         , bench "fromAscList:fusion" $
             whnf (\n -> M.fromAscList (unitValues [1..n])) bound
-        , bench "minView" $ whnf (maybe 0 (\((k,v), m) -> k+v+M.size m) . M.minViewWithKey)
+        , bench "minView" $ whnf (maybe 0 (\((k,v), m3) -> k+v+M.size m3) . M.minViewWithKey)
                     (M.fromList $ zip [1..10] [1..10])
         , bench "fromSet" $ whnf (M.fromSet pred) s_random2
         , bench "Lazy.fromSetA outer" $ whnf (M.fromSetA (MkSolo . pred)) s_random2
@@ -97,8 +97,8 @@ main = do
         , bench "spanAntitone" $ whnf (M.spanAntitone (<key_mid)) m
         , bench "split" $ whnf (M.split key_mid) m
         , bench "splitLookup" $ whnf (M.splitLookup key_mid) m
-        , bench "eq" $ whnf (\m' -> m' == m') m -- worst case, compares everything
-        , bench "compare" $ whnf (\m' -> compare m' m') m -- worst case, compares everything
+        , bench "eq" $ whnf (\m1 -> m1 == m1) m -- worst case, compares everything
+        , bench "compare" $ whnf (\m2 -> compare m2 m2) m -- worst case, compares everything
         , bench "withoutKeys" $ -- dense, equal keys
             whnf (uncurry M.withoutKeys) (m, s)
         , bench "restrictKeys" $ -- dense, equal keys
@@ -161,39 +161,39 @@ indexMany :: [Int] -> M.IntMap a -> ()
 indexMany xs !m = foldl' (\_ k -> m M.! k `seq` ()) () xs
 
 ins :: [(Int, Int)] -> M.IntMap Int -> M.IntMap Int
-ins xs m = foldl' (\m (k, v) -> M.insert k v m) m xs
+ins xs m = foldl' (\m' (k, v) -> M.insert k v m') m xs
 
 insWith :: [(Int, Int)] -> M.IntMap Int -> M.IntMap Int
-insWith xs m = foldl' (\m (k, v) -> M.insertWith (+) k v m) m xs
+insWith xs m = foldl' (\m' (k, v) -> M.insertWith (+) k v m') m xs
 
 insWithKey :: [(Int, Int)] -> M.IntMap Int -> M.IntMap Int
-insWithKey xs m = foldl' (\m (k, v) -> M.insertWithKey add3 k v m) m xs
+insWithKey xs m = foldl' (\m' (k, v) -> M.insertWithKey add3 k v m') m xs
 
 insWith' :: [(Int, Int)] -> M.IntMap Int -> M.IntMap Int
-insWith' xs m = foldl' (\m (k, v) -> MS.insertWith (+) k v m) m xs
+insWith' xs m = foldl' (\m' (k, v) -> MS.insertWith (+) k v m') m xs
 
 insWithKey' :: [(Int, Int)] -> M.IntMap Int -> M.IntMap Int
-insWithKey' xs m = foldl' (\m (k, v) -> MS.insertWithKey add3 k v m) m xs
+insWithKey' xs m = foldl' (\m' (k, v) -> MS.insertWithKey add3 k v m') m xs
 
 data PairS a b = PS !a !b
 
 insLookupWithKey :: [(Int, Int)] -> M.IntMap Int -> (Int, M.IntMap Int)
 insLookupWithKey xs m = let !(PS a b) = foldl' f (PS 0 m) xs in (a, b)
   where
-    f (PS n m) (k, v) = let !(n', m') = M.insertLookupWithKey add3 k v m
+    f (PS n m'') (k, v) = let !(n', m') = M.insertLookupWithKey add3 k v m''
                         in PS (fromMaybe 0 n' + n) m'
 
 del :: [Int] -> M.IntMap Int -> M.IntMap Int
-del xs m = foldl' (\m k -> M.delete k m) m xs
+del xs m = foldl' (\m' k -> M.delete k m') m xs
 
 upd :: [Int] -> M.IntMap Int -> M.IntMap Int
-upd xs m = foldl' (\m k -> M.update Just k m) m xs
+upd xs m = foldl' (\m' k -> M.update Just k m') m xs
 
 upd' :: [Int] -> M.IntMap Int -> M.IntMap Int
-upd' xs m = foldl' (\m k -> snd $ M.updateLookupWithKey (\_ a -> Just a) k m) m xs
+upd' xs m = foldl' (\m' k -> snd $ M.updateLookupWithKey (\_ a -> Just a) k m') m xs
 
 alt :: [Int] -> M.IntMap Int -> M.IntMap Int
-alt xs m = foldl' (\m k -> M.alter id k m) m xs
+alt xs m = foldl' (\m' k -> M.alter id k m') m xs
 
 maybeDel :: Int -> Maybe Int
 maybeDel n | n `mod` 3 == 0 = Nothing

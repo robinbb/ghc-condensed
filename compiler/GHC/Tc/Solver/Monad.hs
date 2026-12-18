@@ -397,16 +397,16 @@ deleteGivenIPs (DictCt { di_cls = cls, di_ev = ev, di_tys = tys })
     -- keep_solved: same as keep_can, but for /all/ constraints not just Givens
     --
     -- Why two functions?  See (SIP3) in Note [Shadowing of implicit parameters]
-    keep_can str (DictCt { di_ev = ev, di_cls = cls, di_tys = tys })
-      = not (isGiven ev                -- (1)
-          && mentions_ip str cls tys)  -- (2)
-    keep_solved str (DictCt { di_cls = cls, di_tys = tys })
-      = not (mentions_ip str cls tys)
+    keep_can str (DictCt { di_ev = ev', di_cls = cls', di_tys = tys' })
+      = not (isGiven ev'                -- (1)
+          && mentions_ip str cls' tys')  -- (2)
+    keep_solved str (DictCt { di_cls = cls'', di_tys = tys'' })
+      = not (mentions_ip str cls'' tys'')
 
     -- mentions_ip: the inert constraint might provide evidence
     -- for an implicit parameter (?str :: ty) for the given 'str'
-    mentions_ip str cls tys
-      = mightMentionIP (not . typesAreApart str) (const True) cls tys
+    mentions_ip str cls1 tys1
+      = mightMentionIP (not . typesAreApart str) (const True) cls1 tys1
 
 updInertIrreds :: IrredCt -> TcS ()
 updInertIrreds irred
@@ -780,17 +780,17 @@ get_sc_pending this_lvl ic@(IC { inert_dicts = dicts, inert_qcis = insts })
     (sc_pend_insts, insts') = mapAccumL get_pending_inst [] insts
 
     exhaustAndAdd :: DictCt -> DictMap DictCt -> DictMap DictCt
-    exhaustAndAdd ct dicts = addDict (ct {di_pend_sc = doNotExpand}) dicts
+    exhaustAndAdd ct dicts'' = addDict (ct {di_pend_sc = doNotExpand}) dicts''
     -- Exhaust the fuel for this constraint before adding it as
     -- we don't want to expand these constraints again
 
     get_pending :: DictCt -> [DictCt] -> [DictCt]  -- Get dicts with cc_pend_sc > 0
-    get_pending dict dicts
+    get_pending dict dicts1
         | isPendingScDictCt dict
         , belongs_to_this_level (dictCtEvidence dict)
-        = dict : dicts
+        = dict : dicts1
         | otherwise
-        = dicts
+        = dicts1
 
     get_pending_inst :: [Ct] -> QCInst -> ([Ct], QCInst)
     get_pending_inst cts qci@(QCI { qci_ev = ev })
@@ -1216,9 +1216,9 @@ runTcSWithEvBinds' mode ev_binds_var thing_inside
              -- Run the computation
        ; res <- unTcS thing_inside env
 
-       ; count <- TcM.readTcRef step_count
-       ; when (count > 0) $
-         csTraceTcM $ return (text "Constraint solver steps =" <+> int count)
+       ; count' <- TcM.readTcRef step_count
+       ; when (count' > 0) $
+         csTraceTcM $ return (text "Constraint solver steps =" <+> int count')
 
        -- Restore tyvar cycles: see Note [Type equality cycles] in
        --                       GHC.Tc.Solver.Equality
@@ -1418,8 +1418,8 @@ tryShortCutTcS (TcS thing_inside)
               wc_impl residual
 
             -- Update the existing inert set
-            ; new_inerts <- TcM.readTcRef new_inert_var
-            ; TcM.updTcRef inerts_var (`updateInertsWith` new_inerts) }
+            ; new_inerts' <- TcM.readTcRef new_inert_var
+            ; TcM.updTcRef inerts_var (`updateInertsWith` new_inerts') }
 
 
        ; return solved
@@ -1564,14 +1564,14 @@ checkWellLevelledDFun :: CtLoc -> InstanceWhat -> PredType -> TcS ()
 --    f x = $( ... (\(p::T) -> p == p)... )
 -- Here we can't use the equality function from the instance in the splice
 
-checkWellLevelledDFun loc what pred
+checkWellLevelledDFun loc what pred'
   = do
       mbind_lvl <- checkWellLevelledInstanceWhat what
       case mbind_lvl of
         Just bind_lvls ->
           wrapTcS $ TcM.setCtLocM loc $ do
               { use_lvl <- thLevelIndex <$> TcM.getThLevel
-              ; checkCrossLevelClsInst (LevelCheckInstance what pred) bind_lvls use_lvl }
+              ; checkCrossLevelClsInst (LevelCheckInstance what pred') bind_lvls use_lvl }
         -- If no level information is returned for an InstanceWhat, then it's safe to use
         -- at any level.
         Nothing -> return ()
@@ -2009,7 +2009,7 @@ newNoTcEvBinds :: TcS EvBindsVar
 newNoTcEvBinds = wrapTcS TcM.newNoTcEvBinds
 
 newEvVar :: TcPredType -> TcS EvVar
-newEvVar pred = wrapTcS (TcM.newEvVar pred)
+newEvVar pred' = wrapTcS (TcM.newEvVar pred')
 
 newGivenEv :: CtLoc -> (TcPredType, EvTerm) -> TcS GivenCtEvidence
 -- Make a new variable of the given PredType,
@@ -2018,15 +2018,15 @@ newGivenEv :: CtLoc -> (TcPredType, EvTerm) -> TcS GivenCtEvidence
 --
 -- The `pred` can be an /equality predicate/ t1 ~# t2;
 --   see (EQC1) in Note [Solving equality classes] in GHC.Tc.Solver.Dict
-newGivenEv loc (pred, rhs)
-  = do { new_ev <- newBoundEvVarId pred rhs
-       ; return $ GivenCt { ctev_pred = pred, ctev_evar = new_ev, ctev_loc = loc } }
+newGivenEv loc (pred', rhs)
+  = do { new_ev <- newBoundEvVarId pred' rhs
+       ; return $ GivenCt { ctev_pred = pred', ctev_evar = new_ev, ctev_loc = loc } }
 
 -- | Make a new 'Id' of the given type, bound (in the monad's EvBinds) to the
 -- given term
 newBoundEvVarId :: TcPredType -> EvTerm -> TcS EvVar
-newBoundEvVarId pred rhs
-  = do { new_ev <- newEvVar pred
+newBoundEvVarId pred' rhs
+  = do { new_ev <- newEvVar pred'
        ; setEvBind (mkGivenEvBind new_ev rhs)
        ; return new_ev }
 
@@ -2168,11 +2168,11 @@ matchFamTcM tycon args
 solverDepthError :: CtLoc -> TcType -> TcM a
 solverDepthError loc ty
   = TcM.setCtLocM loc $
-    do { (ty, env0) <- TcM.liftZonkM $
-           do { ty   <- TcM.zonkTcType ty
+    do { (ty', env0) <- TcM.liftZonkM $
+           do { ty''   <- TcM.zonkTcType ty
               ; env0 <- TcM.tcInitTidyEnv
-              ; return (ty, env0) }
-       ; let (tidy_env, tidy_ty)  = tidyOpenTypeX env0 ty
+              ; return (ty'', env0) }
+       ; let (tidy_env, tidy_ty)  = tidyOpenTypeX env0 ty'
              msg = TcRnSolverDepthError tidy_ty depth
        ; TcM.failWithTcM (tidy_env, msg) }
   where

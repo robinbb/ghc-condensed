@@ -3,14 +3,14 @@ import Test.Cabal.Prelude
 import Data.List (isInfixOf)
 
 main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
-  let log = recordHeader . pure
+  let say = recordHeader . pure
 
   cabal "v2-run" [ "some-exe" ]
 
   -- +-- cyclical-0-self.project (imports cyclical-0-self.project)
   -- +-- cyclical-0-self.project (already processed)
   -- +-- etc
-  log "checking cyclical loopback of a project importing itself"
+  say "checking cyclical loopback of a project importing itself"
   cyclical0 <- fails $ cabal' "v2-build" [ "--project-file=cyclical-0-self.project" ]
   assertOutputContains "cyclical import of cyclical-0-self.project" cyclical0
 
@@ -18,7 +18,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --  +-- cyclical-1-out-back.config (imports cyclical-1-out-back.project)
   -- +-- cyclical-1-out-back.project (already processed)
   --  +-- etc
-  log "checking cyclical with hops; out and back"
+  say "checking cyclical with hops; out and back"
   cyclical1a <- fails $ cabal' "v2-build" [ "--project-file=cyclical-1-out-back.project" ]
   assertOutputContains "cyclical import of cyclical-1-out-back.project" cyclical1a
 
@@ -26,7 +26,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --  +-- cyclical-1-out-self.config (imports cyclical-1-out-self.config)
   --  +-- cyclical-1-out-self.config (already processed)
   --  +-- etc
-  log "checking cyclical with hops; out to a config that imports itself"
+  say "checking cyclical with hops; out to a config that imports itself"
   cyclical1b <- fails $ cabal' "v2-build" [ "--project-file=cyclical-1-out-self.project" ]
   assertOutputContains "cyclical import of cyclical-1-out-self.config" cyclical1b
 
@@ -35,7 +35,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --   +-- cyclical-2-out-out-backback-b.config (imports cyclical-2-out-out-backback.project)
   -- +-- cyclical-2-out-out-backback.project (already processed)
   --  +-- etc
-  log "checking cyclical with hops; out, out, twice back"
+  say "checking cyclical with hops; out, out, twice back"
   cyclical2a <- fails $ cabal' "v2-build" [ "--project-file=cyclical-2-out-out-backback.project" ]
   assertOutputContains "cyclical import of cyclical-2-out-out-backback.project" cyclical2a
 
@@ -44,7 +44,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --   +-- cyclical-2-out-out-back-b.config (imports cyclical-2-out-out-back-a.config)
   --  +-- cyclical-2-out-out-back-a.config (already processed)
   --   +-- etc
-  log "checking cyclical with hops; out, out, once back"
+  say "checking cyclical with hops; out, out, once back"
   cyclical2b <- fails $ cabal' "v2-build" [ "--project-file=cyclical-2-out-out-back.project" ]
   assertOutputContains "cyclical import of cyclical-2-out-out-back-a.config" cyclical2b
 
@@ -53,21 +53,21 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --   +-- cyclical-2-out-out-self-b.config (imports cyclical-2-out-out-self-b.config)
   --   +-- cyclical-2-out-out-self-b.config (already processed)
   --   +-- etc
-  log "checking cyclical with hops; out, out to a config that imports itself"
+  say "checking cyclical with hops; out, out to a config that imports itself"
   cyclical2c <- fails $ cabal' "v2-build" [ "--project-file=cyclical-2-out-out-self.project" ]
   assertOutputContains "cyclical import of cyclical-2-out-out-self-b.config" cyclical2c
 
   -- +-- noncyclical-same-filename-a.project
   --  +-- noncyclical-same-filename-a.config
   --    +-- same-filename/noncyclical-same-filename-a.config (no further imports so not cyclical)
-  log "checking that cyclical check doesn't false-positive on same file names in different folders; hoping within a folder and then into a subfolder"
+  say "checking that cyclical check doesn't false-positive on same file names in different folders; hoping within a folder and then into a subfolder"
   cyclical3b <- cabal' "v2-build" [ "--project-file=noncyclical-same-filename-a.project" ]
   assertOutputDoesNotContain "cyclical import of" cyclical3b
 
   -- +-- noncyclical-same-filename-b.project
   --  +-- same-filename/noncyclical-same-filename-b.config
   --    +-- noncyclical-same-filename-b.config (no further imports so not cyclical)
-  log "checking that cyclical check doesn't false-positive on same file names in different folders; hoping into a subfolder and then back out again"
+  say "checking that cyclical check doesn't false-positive on same file names in different folders; hoping into a subfolder and then back out again"
   cyclical3c <- cabal' "v2-build" [ "--project-file=noncyclical-same-filename-b.project" ]
   assertOutputDoesNotContain "cyclical import of" cyclical3c
 
@@ -76,7 +76,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --    +-- same-filename/cyclical-same-filename-out-out-self.config
   --    +-- same-filename/cyclical-same-filename-out-out-self.config (already processed)
   --    +-- etc
-  log "checking that cyclical check catches a same file name that imports itself"
+  say "checking that cyclical check catches a same file name that imports itself"
   cyclical4a <- fails $ cabal' "v2-build" [ "--project-file=cyclical-same-filename-out-out-self.project" ]
   assertOutputContains (normalizePathSeparators "cyclical import of same-filename/cyclical-same-filename-out-out-self.config") cyclical4a
 
@@ -85,7 +85,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --    +-- same-filename/cyclical-same-filename-out-out-backback.config
   -- +-- cyclical-same-filename-out-out-backback.project (already processed)
   -- +-- etc
-  log "checking that cyclical check catches importing its importer (with the same file name)"
+  say "checking that cyclical check catches importing its importer (with the same file name)"
   cyclical4b <- fails $ cabal' "v2-build" [ "--project-file=cyclical-same-filename-out-out-backback.project" ]
   assertOutputContains "cyclical import of cyclical-same-filename-out-out-backback.project" cyclical4b
 
@@ -94,7 +94,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --    +-- same-filename/cyclical-same-filename-out-out-back.config
   --  +-- cyclical-same-filename-out-out-back.config (already processed)
   --  +-- etc
-  log "checking that cyclical check catches importing its importer's importer (hopping over same file names)"
+  say "checking that cyclical check catches importing its importer's importer (hopping over same file names)"
   cyclical4c <- fails $ cabal' "v2-build" [ "--project-file=cyclical-same-filename-out-out-back.project" ]
   assertOutputContains "cyclical import of cyclical-same-filename-out-out-back.config" cyclical4c
 
@@ -108,7 +108,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --        +-- hops/hops-7.config
   --         +-- hops-8.config
   --          +-- hops/hops-9.config (no further imports so not cyclical)
-  log "checking that imports work skipping into a subfolder and then back out again and again"
+  say "checking that imports work skipping into a subfolder and then back out again and again"
   hopping <- cabal' "v2-build" [ "--project-file=hops-0.project" ]
 
   readFileVerbatim "hops.expect.txt" >>=
@@ -125,7 +125,7 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --        +-- oops/oops-7.config
   --         +-- oops-8.config
   --          +-- oops/oops-9.config (has conflicting constraints)
-  log "checking conflicting constraints skipping into a subfolder and then back out again and again"
+  say "checking conflicting constraints skipping into a subfolder and then back out again and again"
   oopsing <- fails $ cabal' "v2-build" [ "all", "--project-file=oops-0.project" ]
 
   readFileVerbatim "oops.expect.txt"
@@ -161,14 +161,14 @@ main = cabalTest . withRepo "repo" . recordMode RecordMarked $ do
   --
   -- We don't check and don't error or warn on the same config being imported
   -- via many different paths.
-  log "checking if we detect when the same config is imported via many different paths (we don't)"
+  say "checking if we detect when the same config is imported via many different paths (we don't)"
   _yopping <- cabal' "v2-build" [ "--project-file=yops-0.project" ]
 
-  log "checking bad conditional"
+  say "checking bad conditional"
   badIf <- fails $ cabal' "v2-build" [ "--project-file=bad-conditional.project" ]
   assertOutputContains "Cannot set compiler in a conditional clause of a cabal project file" badIf
 
-  log "checking that missing package message lists configuration provenance"
+  say "checking that missing package message lists configuration provenance"
   missing <- fails $ cabal' "v2-build" [ "--project-file=cabal-missing-package.project" ]
 
   readFileVerbatim "cabal-missing-package.expect.txt"

@@ -116,40 +116,40 @@ stg2stg logger extra_vars opts this_mod binds
 
     -------------------------------------------
     do_stg_pass :: Module -> [StgTopBinding] -> StgToDo -> StgM [StgTopBinding]
-    do_stg_pass this_mod binds to_do
+    do_stg_pass this_mod' binds'' to_do
       = case to_do of
           StgDoNothing ->
-            return binds
+            return binds''
 
           StgStats ->
-            logTraceMsg logger "STG stats" (text (showStgStats binds)) (return binds)
+            logTraceMsg logger "STG stats" (text (showStgStats binds'')) (return binds'')
 
           StgCSE -> do
-            let binds' = {-# SCC "StgCse" #-} stgCse binds
+            let binds' = {-# SCC "StgCse" #-} stgCse binds''
             end_pass "StgCse" binds'
 
           StgLiftLams cfg -> do
             us <- getUniqueSupplyM
             --
-            let binds' = {-# SCC "StgLiftLams" #-} stgLiftLams this_mod cfg us binds
+            let binds' = {-# SCC "StgLiftLams" #-} stgLiftLams this_mod' cfg us binds''
             end_pass "StgLiftLams" binds'
 
           StgBcPrep -> do
             us <- getUniqueSupplyM
-            let binds' = {-# SCC "StgBcPrep" #-} bcPrep us binds
+            let binds' = {-# SCC "StgBcPrep" #-} bcPrep us binds''
             end_pass "StgBcPrep" binds'
 
           StgUnarise -> do
             us <- getUniqueSupplyM
-            liftIO (stg_linter False "Pre-unarise" binds)
-            let binds' = {-# SCC "StgUnarise" #-} unarise (stgPlatform opts) us (stgPipeline_allowTopLevelConApp opts this_mod) binds
+            liftIO (stg_linter False "Pre-unarise" binds'')
+            let binds' = {-# SCC "StgUnarise" #-} unarise (stgPlatform opts) us (stgPipeline_allowTopLevelConApp opts this_mod') binds''
             liftIO (dump_when Opt_D_dump_stg_unarised "Unarised STG:" binds')
             liftIO (stg_linter True "Unarise" binds')
             return binds'
 
     ppr_opts = stgPipeline_pprOpts opts
-    dump_when flag header binds
-      = putDumpFileMaybe logger flag header FormatSTG (pprStgTopBindings ppr_opts binds)
+    dump_when flag header binds1
+      = putDumpFileMaybe logger flag header FormatSTG (pprStgTopBindings ppr_opts binds1)
 
     end_pass what binds2
       = liftIO $ do -- report verbosely, if required

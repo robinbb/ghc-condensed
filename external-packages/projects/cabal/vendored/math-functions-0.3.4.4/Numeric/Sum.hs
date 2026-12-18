@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 -- |
 -- Module    : Numeric.Sum
 -- Copyright : (c) 2014 Bryan O'Sullivan
@@ -170,14 +169,14 @@ instance Semigroup KahanSum where
   s <> KahanSum s' _ = add s s'
 
 kahanAdd :: KahanSum -> Double -> KahanSum
-kahanAdd (KahanSum sum c) x = KahanSum sum' c'
-  where sum' = sum + y
-        c'   = (sum' - sum) - y
+kahanAdd (KahanSum total c) x = KahanSum sum' c'
+  where sum' = total + y
+        c'   = (sum' - total) - y
         y    = x - c
 
 -- | Return the result of a Kahan sum.
 kahan :: KahanSum -> Double
-kahan (KahanSum sum _) = sum
+kahan (KahanSum total _) = total
 
 -- | Kahan-Babuška-Neumaier summation. This is a little more
 -- computationally costly than plain Kahan summation, but is /always/
@@ -251,14 +250,14 @@ instance Semigroup KBNSum where
   
 
 kbnAdd :: KBNSum -> Double -> KBNSum
-kbnAdd (KBNSum sum c) x = KBNSum sum' c'
-  where c' | abs sum >= abs x = c + ((sum - sum') + x)
-           | otherwise        = c + ((x - sum') + sum)
-        sum'                  = sum + x
+kbnAdd (KBNSum total c) x = KBNSum sum' c'
+  where c' | abs total >= abs x = c + ((total - sum') + x)
+           | otherwise        = c + ((x - sum') + total)
+        sum'                  = total + x
 
 -- | Return the result of a Kahan-Babuška-Neumaier sum.
 kbn :: KBNSum -> Double
-kbn (KBNSum sum c) = sum + c
+kbn (KBNSum total c) = total + c
 
 -- | Second-order Kahan-Babuška summation.  This is more
 -- computationally costly than Kahan-Babuška-Neumaier summation,
@@ -338,17 +337,17 @@ instance Semigroup KB2Sum where
 
 
 kb2Add :: KB2Sum -> Double -> KB2Sum
-kb2Add (KB2Sum sum c cc) x = KB2Sum sum' c' cc'
-  where sum'                 = sum + x
+kb2Add (KB2Sum total c cc) x = KB2Sum sum' c' cc'
+  where sum'                 = total + x
         c'                   = c + k
         cc' | abs c >= abs k = cc + ((c - c') + k)
             | otherwise      = cc + ((k - c') + c)
-        k | abs sum >= abs x = (sum - sum') + x
-          | otherwise        = (x - sum') + sum
+        k | abs total >= abs x = (total - sum') + x
+          | otherwise        = (x - sum') + total
 
 -- | Return the result of an order-2 Kahan-Babuška sum.
 kb2 :: KB2Sum -> Double
-kb2 (KB2Sum sum c cc) = sum + c + cc
+kb2 (KB2Sum total c cc) = total + c + cc
 
 -- | /O(n)/ Sum a vector of values.
 sumVector :: (Vector v Double, Summation s) =>

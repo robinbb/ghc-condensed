@@ -32,9 +32,9 @@ filterS p (Stream next s0) = Stream fnext s0
     fnext s = seek s
       where
         -- should be a join point!
-        seek s = case next s of Done                   -> Done
-                                Yield a s' | p a       -> Yield a s'
-                                           | otherwise -> seek s'
+        seek s'' = case next s'' of Done                   -> Done
+                                    Yield a s' | p a       -> Yield a s'
+                                               | otherwise -> seek s'
 
 {-# INLINE enumFromToS #-}
 enumFromToS :: Int -> Int -> Stream Int

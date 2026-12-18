@@ -393,7 +393,7 @@ transactionTagCostsAndEquityAndMaybeInferCosts verbosetags1 addcosts conversiona
           dbg7With (label "matched costless postings" . show . length) $
           if addcosts'
           then mapMaybe (mapM $ addCostIfMatchesOneAmount ca1 ca2) otherps
-          else [(n,(p, a)) | (n,p) <- otherps, let a = case postingSingleAmount p of { Just a -> a; _ -> error "matchingCostlessPs: unexpected value" }]
+          else [(n,(p, a)) | (n,p) <- otherps, let a = case postingSingleAmount p of { Just a' -> a'; _ -> error "matchingCostlessPs: unexpected value" }]
 
         -- A function that adds a cost and/or tag to a numbered posting if appropriate.
         postingAddCostAndOrTag np costp (n,p) =

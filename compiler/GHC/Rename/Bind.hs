@@ -220,8 +220,8 @@ rnTopBindsBoot :: NameSet -> HsValBindsLR GhcRn GhcPs
                -> RnM (HsValBinds GhcRn, DefUses)
 -- A hs-boot file has no bindings.
 -- Return a single HsBindGroup with empty binds and renamed signatures
-rnTopBindsBoot bound_names (ValBinds _ val_binds)
-  = do  { (sigs', fvs) <- renameSigs (HsBootCtxt bound_names) (val_sigs val_binds)
+rnTopBindsBoot bound_names (ValBinds _ val_binds')
+  = do  { (sigs', fvs) <- renameSigs (HsBootCtxt bound_names) (val_sigs val_binds')
         ; return (XValBindsLR (HsVBG [] sigs'), usesOnly fvs) }
 rnTopBindsBoot _ b = pprPanic "rnTopBindsBoot" (ppr b)
 
@@ -233,20 +233,22 @@ rnTopBindsBoot _ b = pprPanic "rnTopBindsBoot" (ppr b)
 *********************************************************
 -}
 
-rnLocalBindsAndThen :: HsLocalBinds GhcPs
+rnLocalBindsAndThen :: Bool   -- ^ check the binders for shadowing: see
+                              -- Note [Shadowing at the GHCi prompt]
+                   -> HsLocalBinds GhcPs
                    -> (HsLocalBinds GhcRn -> FreeNames -> RnM (result, FreeNames))
                    -> RnM (result, FreeNames)
 -- This version (a) assumes that the binding vars are *not* already in scope
 --               (b) removes the binders from the free vars of the thing inside
 -- The parser doesn't produce ThenBinds
-rnLocalBindsAndThen (EmptyLocalBinds x) thing_inside =
+rnLocalBindsAndThen _ (EmptyLocalBinds x) thing_inside =
   thing_inside (EmptyLocalBinds x) emptyNameSet
 
-rnLocalBindsAndThen (HsValBinds x val_binds) thing_inside
-  = rnLocalValBindsAndThen val_binds $ \ val_binds' ->
+rnLocalBindsAndThen check_shadow (HsValBinds x val_binds'') thing_inside
+  = rnLocalValBindsAndThen check_shadow val_binds'' $ \ val_binds' ->
       thing_inside (HsValBinds x val_binds')
 
-rnLocalBindsAndThen (HsIPBinds x binds) thing_inside = do
+rnLocalBindsAndThen _ (HsIPBinds x binds) thing_inside = do
     (binds',fv_binds) <- rnIPBinds binds
     (thing, fvs_thing) <- thing_inside (HsIPBinds x binds') fv_binds
     return (thing, fvs_thing `plusFN` fv_binds)
@@ -269,12 +271,25 @@ rnIPBind (IPBind _ n expr) = do
 ************************************************************************
 -}
 
+{- Note [Shadowing at the GHCi prompt]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A binding that shadows another is an error (TcRnShadowedName), but the
+binders of a statement typed at the GHCi prompt, `let x = e` or `x <- e`,
+are not checked: they are the prompt's top-level definitions, which may
+rebind an earlier prompt binding or an imported name, as a top-level
+definition of a module may take the name of an import. The
+bindings inside such a statement are checked as anywhere else. The
+`let` reaches rnLocalBindsAndThen with False from rnStmt, and the bind
+statement's pattern skips the check in rn_pats_general (GHC.Rename.Pat).
+-}
+
 -- Renaming local binding groups
 -- Does duplicate/shadow check
-rnLocalValBindsLHS :: MiniFixityEnv
+rnLocalValBindsLHS :: Bool    -- ^ check the binders for shadowing
+                   -> MiniFixityEnv
                    -> HsValBinds GhcPs
                    -> RnM ([Name], ([LHsBindLR GhcRn GhcPs], [LSig GhcPs]))
-rnLocalValBindsLHS fix_env binds
+rnLocalValBindsLHS check_shadow fix_env binds
   = do { (binds',sigs) <- rnValBindsLHS (localRecNameMaker fix_env) binds
 
          -- Check for duplicates and shadowing
@@ -300,7 +315,8 @@ rnLocalValBindsLHS fix_env binds
              -- pattern synonyms, we'll collect them anyway, so that
              -- we don't generate subsequent out-of-scope messages
        ; envs <- getRdrEnvs
-       ; checkDupAndShadowedNames envs bound_names
+       ; if check_shadow then checkDupAndShadowedNames envs bound_names
+                         else checkDupNames bound_names
 
        ; return (bound_names, (binds', sigs)) }
 
@@ -377,17 +393,18 @@ rnLocalValBindsRHS bound_names binds
 -- here there are no local fixity decls passed in;
 -- the local fixity decls come from the ValBinds sigs
 rnLocalValBindsAndThen
-  :: HsValBinds GhcPs
+  :: Bool
+  -> HsValBinds GhcPs
   -> (HsValBinds GhcRn -> FreeNames -> RnM (result, FreeNames))
   -> RnM (result, FreeNames)
-rnLocalValBindsAndThen binds@(ValBinds _ vbinds) thing_inside
+rnLocalValBindsAndThen check_shadow binds@(ValBinds _ vbinds) thing_inside
  = do   { let sigs = val_sigs vbinds
              -- (A) Create the local fixity environment
         ; new_fixities <- makeMiniFixityEnv [ L loc sig
                                             | L loc (FixSig _ sig) <- sigs]
 
               -- (B) Rename the LHSes
-        ; (bound_names, (binds',sigs')) <- rnLocalValBindsLHS new_fixities binds
+        ; (bound_names, (binds',sigs')) <- rnLocalValBindsLHS check_shadow new_fixities binds
 
               --     ...and bring them (and their fixities) into scope
         ; bindLocalNamesFV bound_names              $
@@ -395,8 +412,8 @@ rnLocalValBindsAndThen binds@(ValBinds _ vbinds) thing_inside
 
         {      -- (C) Do the RHS and thing inside
           let new_lhs :: HsValBindsLR GhcRn GhcPs = ValBinds noExtField (map VbBind binds' ++ map VbSig sigs')
-        ; (binds', dus) <- rnLocalValBindsRHS (mkNameSet bound_names) new_lhs
-        ; (result, result_fvs) <- thing_inside binds' (allUses dus)
+        ; (binds'', dus) <- rnLocalValBindsRHS (mkNameSet bound_names) new_lhs
+        ; (result, result_fvs) <- thing_inside binds'' (allUses dus)
 
                 -- Report unused bindings based on the (accurate)
                 -- findUses.  E.g.
@@ -405,7 +422,7 @@ rnLocalValBindsAndThen binds@(ValBinds _ vbinds) thing_inside
         ; let real_uses = findUses dus result_fvs
               -- Insert fake uses for variables introduced implicitly by
               -- wildcards (#4404)
-              rec_uses = hsValBindsImplicits binds'
+              rec_uses = hsValBindsImplicits binds''
               implicit_uses = mkNameSet $ concatMap (concatMap implFlBndr_binders . snd)
                                         $ rec_uses
         ; mapM_ (\(loc, ns) ->
@@ -437,7 +454,7 @@ rnLocalValBindsAndThen binds@(ValBinds _ vbinds) thing_inside
                 -- The bound names are pruned out of all_uses
                 -- by the bindLocalNamesFV call above
 
-rnLocalValBindsAndThen bs _ = pprPanic "rnLocalValBindsAndThen" (ppr bs)
+rnLocalValBindsAndThen _ bs _ = pprPanic "rnLocalValBindsAndThen" (ppr bs)
 
 
 ---------------------
@@ -502,12 +519,12 @@ rnBind _ bind@(PatBind { pat_lhs = pat
                                    -- pat fvs were stored in bind_fvs
                                    -- after processing the LHS
                        , pat_ext = pat_fvs })
-  = do  { mod <- getModule
+  = do  { mod' <- getModule
         ; (grhss', rhs_fvs) <- rnGRHSs PatBindRhs rnLExpr grhss
 
                 -- No scoped type variables for pattern bindings
         ; let all_fvs = pat_fvs `plusFN` rhs_fvs
-              fvs'    = filterNameSet (nameIsLocalOrFrom mod) all_fvs
+              fvs'    = filterNameSet (nameIsLocalOrFrom mod') all_fvs
                 -- Keep locally-defined Names
                 -- As well as dependency analysis, we need these for the
                 -- closed-binding test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
@@ -536,8 +553,8 @@ rnBind sig_fn bind@(FunBind { fun_id = name
         ; let is_infix = isInfixFunBind bind
         ; when is_infix $ checkPrecMatch plain_name matches'
 
-        ; mod <- getModule
-        ; let fvs' = filterNameSet (nameIsLocalOrFrom mod) rhs_fvs
+        ; mod' <- getModule
+        ; let fvs' = filterNameSet (nameIsLocalOrFrom mod') rhs_fvs
                 -- Keep locally-defined Names
                 -- As well as dependency analysis, we need these for the
                 -- closed-binding test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
@@ -578,7 +595,7 @@ isOkNoBindPattern strict (L _ pat) =
       patternContainsSplice p =
         case p of
           -- A top-level splice has been evaluated by this point, so we know the pattern it is evaluated to
-          SplicePat (HsUntypedSpliceTop _ p) _ -> patternContainsSplice p
+          SplicePat (HsUntypedSpliceTop _ p') _ -> patternContainsSplice p'
           -- A nested splice isn't evaluated so we can't guess what it will expand to
           SplicePat (HsUntypedSpliceNested {}) _ -> True
           -- The base cases
@@ -670,13 +687,13 @@ depAnalBinds binds_w_dus
                    binds_w_dus
 
     get_binds (AcyclicSCC (bind, _, _)) = (NonRecursive, [bind])
-    get_binds (CyclicSCC  binds_w_dus)  = (Recursive, [b | (b,_,_) <- binds_w_dus])
+    get_binds (CyclicSCC  binds_w_dus')  = (Recursive, [b | (b,_,_) <- binds_w_dus'])
 
     get_du (AcyclicSCC (_, bndrs, uses)) = (Just (mkNameSet bndrs), uses)
-    get_du (CyclicSCC  binds_w_dus)      = (Just defs, uses)
+    get_du (CyclicSCC  binds_w_dus'')      = (Just defs, uses)
         where
-          defs = mkNameSet [b | (_,bs,_) <- binds_w_dus, b <- bs]
-          uses = unionNameSets [u | (_,_,u) <- binds_w_dus]
+          defs = mkNameSet [b | (_,bs,_) <- binds_w_dus'', b <- bs]
+          uses = unionNameSets [u | (_,_,u) <- binds_w_dus'']
 
 ---------------------
 -- Bind the top-level forall'd type variables in the sigs.
@@ -822,9 +839,9 @@ rnPatSynBind sig_fn bind@(PSB { psb_id = L l name
                                                 rnLExpr mg
                    ; return (ExplicitBidirectional mg', fvs) }
 
-        ; mod <- getModule
+        ; mod' <- getModule
         ; let fvs = fvs1 `plusFN` fvs2
-              fvs' = filterNameSet (nameIsLocalOrFrom mod) fvs
+              fvs' = filterNameSet (nameIsLocalOrFrom mod') fvs
                 -- Keep locally-defined Names
                 -- As well as dependency analysis, we need these for the
                 -- closed-binding test in GHC.Tc.Gen.Bind.decideGeneralisationPlan
@@ -1125,9 +1142,9 @@ renameSig ctxt sig@(SpecSig _ v tys inl)
         ; (new_ty, fvs) <- foldM do_one ([],emptyFNs) tys
         ; return (SpecSig noAnn new_v new_ty (inl `setInlinePragmaSaturation` AnySaturation), fvs) }
   where
-    do_one (tys,fvs) ty
+    do_one (tys',fvs) ty
       = do { (new_ty, fvs_ty) <- rnHsSigType (SpecialiseSigCtx v) TypeLevel ty
-           ; return ( new_ty:tys, fvs_ty `plusFN` fvs) }
+           ; return ( new_ty:tys', fvs_ty `plusFN` fvs) }
 
 renameSig _ctxt (SpecSigE _ bndrs spec_e inl)
   = do { fn_rdr  <- checkSpecESigShape spec_e
@@ -1231,8 +1248,8 @@ okHsSig ctxt (L _ sig)
      (InlineSig {}, HsBootCtxt {}) -> False
      (InlineSig {}, _)             -> True
 
-     (SpecSig {},  ctxt) -> ok_spec_ctxt ctxt
-     (SpecSigE {}, ctxt) -> ok_spec_ctxt ctxt
+     (SpecSig {},  ctxt') -> ok_spec_ctxt ctxt'
+     (SpecSigE {}, ctxt'') -> ok_spec_ctxt ctxt''
 
      (SpecInstSig {}, InstDeclCtxt {}) -> True
      (SpecInstSig {}, _)               -> False
@@ -1333,18 +1350,18 @@ bindRuleTmVars doc tyvs vars names thing_inside
   = go vars names $ \ vars' ->
     bindLocalNamesFV names (thing_inside vars')
   where
-    go ((L l (RuleBndr _ (L loc _))) : vars) (n : ns) thing_inside
-      = go vars ns $ \ vars' ->
-        thing_inside (L l (RuleBndr noAnn (L loc n)) : vars')
+    go ((L l (RuleBndr _ (L loc _))) : vars'') (n : ns) thing_inside'
+      = go vars'' ns $ \ vars' ->
+        thing_inside' (L l (RuleBndr noAnn (L loc n)) : vars')
 
-    go ((L l (RuleBndrSig _ (L loc _) bsig)) : vars)
-       (n : ns) thing_inside
+    go ((L l (RuleBndrSig _ (L loc _) bsig)) : vars1)
+       (n : ns) thing_inside''
       = rnHsPatSigType bind_free_tvs doc bsig $ \ bsig' ->
-        go vars ns $ \ vars' ->
-        thing_inside (L l (RuleBndrSig noAnn (L loc n) bsig') : vars')
+        go vars1 ns $ \ vars' ->
+        thing_inside'' (L l (RuleBndrSig noAnn (L loc n) bsig') : vars')
 
-    go [] [] thing_inside = thing_inside []
-    go vars names _ = pprPanic "bindRuleVars" (ppr vars $$ ppr names)
+    go [] [] thing_inside1 = thing_inside1 []
+    go vars2 names' _ = pprPanic "bindRuleVars" (ppr vars2 $$ ppr names')
 
     bind_free_tvs = case tyvs of Nothing -> AlwaysBind
                                  Just _  -> NeverBind
@@ -1469,7 +1486,7 @@ rnGRHSs :: AnnoBody body
         -> GRHSs GhcPs (LocatedA (body GhcPs))
         -> RnM (GRHSs GhcRn (LocatedA (body GhcRn)), FreeNames)
 rnGRHSs ctxt rnBody (GRHSs _ grhss binds)
-  = rnLocalBindsAndThen binds   $ \ binds' _ -> do
+  = rnLocalBindsAndThen True binds $ \ binds' _ -> do
     (grhss', fvGRHSs) <- mapFvRn (rnGRHS ctxt rnBody) grhss
     return (GRHSs emptyComments grhss' binds', fvGRHSs)
 

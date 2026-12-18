@@ -90,9 +90,9 @@ neilTagEnd typ S{..}
 
 -- Inside a <script> tag, only break on </script
 neilScriptBody o@S{..}
-    | hd == '<', S{..} <- tl
-    , hd == '/', S{..} <- tl
-    , isScript s
+    | hd == '<', S{hd = hd1, tl = tl1} <- tl
+    , hd1 == '/', S{s = s2} <- tl1
+    , isScript s2
     = dat o
     | eof = []
     | otherwise =  pos $ hd & neilScriptBody tl
@@ -233,9 +233,9 @@ bogusComment1 S{..} = pos $ case hd of
 
 -- 8.2.4.17 Markup declaration open state
 markupDeclOpen S{..} = case hd of
-    _ | Just s <- next "--" -> Comment & commentStart s
+    _ | Just s' <- next "--" -> Comment & commentStart s'
     _ | isAlpha hd -> Tag & '!' & hd & tagName TypeDecl tl -- NEIL
-    _ | Just s <- next "[CDATA[" -> cdataSection s
+    _ | Just s'' <- next "[CDATA[" -> cdataSection s''
     _ -> errWant "tag name" & bogusComment s
 
 
@@ -298,7 +298,7 @@ commentEndSpace S{..} = pos $ case hd of
 
 -- 8.2.4.38 CDATA section state
 cdataSection S{..} = pos $ case hd of
-    _ | Just s <- next "]]>" -> dat s
+    _ | Just s' <- next "]]>" -> dat s'
     _ | eof -> dat s
     _ | otherwise -> hd & cdataSection tl
 

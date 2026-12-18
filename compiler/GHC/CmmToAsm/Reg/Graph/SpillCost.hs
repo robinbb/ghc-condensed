@@ -96,11 +96,11 @@ slurpSpillCostInfo platform cfg cmm
 
         -- Lookup the regs that are live on entry to this block in
         --      the info table from the CmmProc.
-        countBlock info freqMap (BasicBlock blockId instrs)
+        countBlock info freqMap (BasicBlock blockId' instrs)
                 | LiveInfo _ _ blockLive _ <- info
-                , Just rsLiveEntry  <- mapLookup blockId blockLive
+                , Just rsLiveEntry  <- mapLookup blockId' blockLive
                 , rsLiveEntry_virt  <- takeVirtualRegs $ getRegs rsLiveEntry
-                = countLIs (ceiling $ blockFreq freqMap blockId) rsLiveEntry_virt instrs
+                = countLIs (ceiling $ blockFreq freqMap blockId') rsLiveEntry_virt instrs
 
                 | otherwise
                 = error "RegAlloc.SpillCost.slurpSpillCostInfo: bad block"
@@ -128,8 +128,8 @@ slurpSpillCostInfo platform cfg cmm
                     -- See Note [Unique Determinism and code generation]
 
                 -- Increment counts for what regs were read/written from.
-                let (RU read written)   = regUsageOfInstr platform instr
-                mapM_ (incUses scale) $ nub $ mapMaybe (takeVirtualReg . regWithFormat_reg) read
+                let (RU read' written)   = regUsageOfInstr platform instr
+                mapM_ (incUses scale) $ nub $ mapMaybe (takeVirtualReg . regWithFormat_reg) read'
                 mapM_ (incDefs scale) $ nub $ mapMaybe (takeVirtualReg . regWithFormat_reg) written
 
                 -- Compute liveness for entry to next instruction.
@@ -146,8 +146,8 @@ slurpSpillCostInfo platform cfg cmm
 
                 countLIs scale rsLiveNext lis
 
-        incDefs     count reg = modify $ \s -> addToUFM_C plusSpillCostRecord s reg (reg, count, 0, 0)
-        incUses     count reg = modify $ \s -> addToUFM_C plusSpillCostRecord s reg (reg, 0, count, 0)
+        incDefs     count' reg = modify $ \s -> addToUFM_C plusSpillCostRecord s reg (reg, count', 0, 0)
+        incUses     count'' reg = modify $ \s -> addToUFM_C plusSpillCostRecord s reg (reg, 0, count'', 0)
         incLifetime       reg = modify $ \s -> addToUFM_C plusSpillCostRecord s reg (reg, 0, 0, 1)
 
         blockFreq :: Maybe (LabelMap Double) -> Label -> Double
@@ -165,11 +165,11 @@ chooseSpill
 
 chooseSpill info graph
  = let  cost    = spillCost_length info graph
-        node    = minimumBy (\n1 n2 -> compare (cost $ nodeId n1) (cost $ nodeId n2))
+        node'    = minimumBy (\n1 n2 -> compare (cost $ nodeId n1) (cost $ nodeId n2))
                 $ expectNonEmpty $ nonDetEltsUFM $ graphMap graph
                 -- See Note [Unique Determinism and code generation]
 
-   in   nodeId node
+   in   nodeId node'
 
 
 -------------------------------------------------------------------------------
@@ -275,17 +275,17 @@ nodeDegree
         -> VirtualReg
         -> Int
 
-nodeDegree classOfVirtualReg graph reg
-        | Just node     <- lookupUFM (graphMap graph) reg
+nodeDegree classOfVirtualReg' graph reg
+        | Just node'     <- lookupUFM (graphMap graph) reg
 
         , virtConflicts
            <- length
-           $ filter (\r -> classOfVirtualReg r == classOfVirtualReg reg)
+           $ filter (\r -> classOfVirtualReg' r == classOfVirtualReg' reg)
            $ nonDetEltsUniqSet
            -- See Note [Unique Determinism and code generation]
-           $ nodeConflicts node
+           $ nodeConflicts node'
 
-        = virtConflicts + sizeUniqSet (nodeExclusions node)
+        = virtConflicts + sizeUniqSet (nodeExclusions node')
 
         | otherwise
         = 0

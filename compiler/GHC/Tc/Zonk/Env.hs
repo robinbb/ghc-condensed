@@ -290,7 +290,7 @@ extendIdZonkEnvRec ids =
     \ ze@(ZonkEnv { ze_id_env = id_env }) ->
     -- NB: Don't look at the var to decide which env't to put it in. That
     -- would end up knot-tying all the env'ts.
-      ze { ze_id_env = extendVarEnvList id_env [(id,id) | id <- ids] }
+      ze { ze_id_env = extendVarEnvList id_env [(id',id') | id' <- ids] }
   -- Given coercion variables will actually end up here. That's OK though:
   -- coercion variables are never looked up in the knot-tied env't, so zonking
   -- them simply doesn't get optimised. No one gets hurt. An improvement (?)
@@ -303,15 +303,15 @@ extendZonkEnv vars =
   nestZonkEnv $
     \ ze@(ZonkEnv { ze_tv_env = tyco_env, ze_id_env = id_env }) ->
       ze { ze_tv_env = extendVarEnvList tyco_env [(tv,tv) | tv <- tycovars]
-         , ze_id_env = extendVarEnvList id_env   [(id,id) | id <- ids] }
+         , ze_id_env = extendVarEnvList id_env   [(id',id') | id' <- ids] }
   where
     (tycovars, ids) = partition isTyCoVar vars
 
 extendIdZonkEnv :: Var -> ZonkBndrT m ()
-extendIdZonkEnv id =
+extendIdZonkEnv id' =
   nestZonkEnv $
     \ ze@(ZonkEnv { ze_id_env = id_env }) ->
-      ze { ze_id_env = extendVarEnv id_env id id }
+      ze { ze_id_env = extendVarEnv id_env id' id' }
 
 extendTyZonkEnv :: TyVar -> ZonkBndrT m ()
 extendTyZonkEnv tv =

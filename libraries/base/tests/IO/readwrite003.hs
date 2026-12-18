@@ -10,6 +10,6 @@ main = do
   _ <- hGetLine h
   hPutStrLn h "yz"
   hClose h
-  h <- openBinaryFile file ReadMode
+  h' <- openBinaryFile file ReadMode
   hSetNewlineMode stdout noNewlineTranslation
-  hGetContents h >>= putStr
+  hGetContents h' >>= putStr

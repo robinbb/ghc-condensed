@@ -1,6 +1,6 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -funbox-strict-fields -Wno-name-shadowing #-}
+{-# OPTIONS_GHC -funbox-strict-fields #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -269,12 +269,12 @@ new
 new cmpr hash = do
   recordNew
   -- make a new hash table with a single, empty, segment
-  let mask = tABLE_MIN-1
-  bkts <- newMutArray (0,mask) []
+  let mask' = tABLE_MIN-1
+  bkts <- newMutArray (0,mask') []
 
   let
     kcnt = 0
-    ht = HT {  buckets=bkts, kcount=kcnt, bmask=mask }
+    ht = HT {  buckets=bkts, kcount=kcnt, bmask=mask' }
 
   table <- newIORef ht
   return (HashTable { tab=table, hash_fn=hash, cmp=cmpr })
@@ -318,12 +318,12 @@ newHint
 newHint cmpr hash minSize = do
   recordNew
   -- make a new hash table with a single, empty, segment
-  let mask = powerOver $ fromIntegral minSize
-  bkts <- newMutArray (0,mask) []
+  let mask' = powerOver $ fromIntegral minSize
+  bkts <- newMutArray (0,mask') []
 
   let
     kcnt = 0
-    ht = HT {  buckets=bkts, kcount=kcnt, bmask=mask }
+    ht = HT {  buckets=bkts, kcount=kcnt, bmask=mask' }
 
   table <- newIORef ht
   return (HashTable { tab=table, hash_fn=hash, cmp=cmpr })
@@ -354,7 +354,7 @@ tooBig k b = k-hYSTERESIS > hLOAD * b
 
 -- index of bucket within table.
 bucketIndex :: Int32 -> Int32 -> Int32
-bucketIndex mask h = h .&. mask
+bucketIndex mask' h = h .&. mask'
 
 -- find the bucket in which the key belongs.
 -- returns (key equality, bucket index, bucket)
@@ -413,10 +413,10 @@ updatingBucket canEnlarge bucketFn
   return result
 
 expandHashTable :: (key -> Int32) -> HT key val -> IO (HT key val)
-expandHashTable hash table@HT{ buckets=bkts, bmask=mask } = do
+expandHashTable hash table@HT{ buckets=bkts, bmask=mask' } = do
    let
-      oldsize = mask + 1
-      newmask = mask + mask + 1
+      oldsize = mask' + 1
+      newmask = mask' + mask' + 1
    recordResize oldsize (newmask+1)
    --
    if newmask > tABLE_MAX-1
@@ -432,7 +432,7 @@ expandHashTable hash table@HT{ buckets=bkts, bmask=mask } = do
               partition ((oldindex==). bucketIndex newmask . hash . fst) bucket
        writeMutArray newbkts oldindex oldb
        writeMutArray newbkts (oldindex + oldsize) newb
-    mapM_ splitBucket [0..mask]
+    mapM_ splitBucket [0..mask']
 
     return ( table{ buckets=newbkts, bmask=newmask } )
 

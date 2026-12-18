@@ -745,11 +745,11 @@ unconsM :: Monad m
 unconsM (SealedConduitT p) = go p
   where
     -- This function is the same as @Pipe.unconsM@ but it ignores leftovers.
-    go (HaveOutput p o) = pure $ Just (o, SealedConduitT p)
+    go (HaveOutput p' o) = pure $ Just (o, SealedConduitT p')
     go (NeedInput _ c) = go $ c ()
     go (Done ()) = pure Nothing
     go (PipeM mp) = mp >>= go
-    go (Leftover p ()) = go p
+    go (Leftover p'' ()) = go p''
 
 -- | Split a conduit into head and tail or return its result if it is done.
 --
@@ -762,11 +762,11 @@ unconsEitherM :: Monad m
 unconsEitherM (SealedConduitT p) = go p
   where
     -- This function is the same as @Pipe.unconsEitherM@ but it ignores leftovers.
-    go (HaveOutput p o) = pure $ Right (o, SealedConduitT p)
+    go (HaveOutput p' o) = pure $ Right (o, SealedConduitT p')
     go (NeedInput _ c) = go $ c ()
     go (Done r) = pure $ Left r
     go (PipeM mp) = mp >>= go
-    go (Leftover p ()) = go p
+    go (Leftover p'' ()) = go p''
 
 -- | Named function synonym for '.|'
 --

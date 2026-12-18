@@ -145,7 +145,7 @@ instance (Outputable a) => Outputable (NonVoid a) where
   ppr (NonVoid a) = ppr a
 
 nonVoidIds :: [Id] -> [NonVoid Id]
-nonVoidIds ids = [NonVoid id | id <- ids, not (isZeroBitTy (idType id))]
+nonVoidIds ids = [NonVoid id' | id' <- ids, not (isZeroBitTy (idType id'))]
 
 -- | Used in places where some invariant ensures that all these Ids are
 -- non-void; e.g. constructor field binders in case expressions.
@@ -176,15 +176,15 @@ assertNonVoidStgArgs args = assert (not (any (null . stgArgRep) args)) $
 -- See Note [Post-unarisation invariants] in GHC.Stg.Unarise.
 -- See Note [VoidRep] in GHC.Types.RepType.
 idPrimRep1 :: Id -> PrimOrVoidRep
-idPrimRep1 id = typePrimRep1 (idType id)
+idPrimRep1 id' = typePrimRep1 (idType id')
 
 idPrimRepU :: Id -> PrimRep
-idPrimRepU id = typePrimRepU (idType id)
+idPrimRepU id' = typePrimRepU (idType id')
 
 -- | Assumes that Ids have one PrimRep, which holds after unarisation.
 -- See Note [Post-unarisation invariants] in GHC.Stg.Unarise.
 addIdReps :: [NonVoid Id] -> [NonVoid (PrimRep, Id)]
-addIdReps = map (\id -> let id' = fromNonVoid id
+addIdReps = map (\id'' -> let id' = fromNonVoid id''
                          in NonVoid (idPrimRepU id', id'))
 
 -- | Assumes that arguments have one PrimRep, which holds after unarisation.
@@ -198,12 +198,12 @@ addArgReps = map (\arg -> let arg' = fromNonVoid arg
 ------------------------------------------------------
 
 mkLFArgument :: Id -> LambdaFormInfo
-mkLFArgument id
+mkLFArgument id'
   | isUnliftedType ty      = LFUnlifted
   | mightBeFunTy ty = LFUnknown True
   | otherwise              = LFUnknown False
   where
-    ty = idType id
+    ty = idType id'
 
 -------------
 mkLFLetNoEscape :: LambdaFormInfo
@@ -236,24 +236,24 @@ mkConLFInfo con = LFCon con
 
 -------------
 mkSelectorLFInfo :: Id -> Int -> Bool -> LambdaFormInfo
-mkSelectorLFInfo id offset updatable
+mkSelectorLFInfo id' offset updatable
   = LFThunk NotTopLevel False updatable (SelectorThunk offset)
-        (mightBeFunTy (idType id))
+        (mightBeFunTy (idType id'))
 
 -------------
 mkApLFInfo :: Id -> UpdateFlag -> Arity -> LambdaFormInfo
-mkApLFInfo id upd_flag arity
+mkApLFInfo id' upd_flag arity
   = LFThunk NotTopLevel (arity == 0) (isUpdatable upd_flag) (ApThunk arity)
-        (mightBeFunTy (idType id))
+        (mightBeFunTy (idType id'))
 
 -------------
 -- | The 'LambdaFormInfo' of an imported Id.
 --   See Note [The LFInfo of Imported Ids]
 importedIdLFInfo :: Id -> LambdaFormInfo
-importedIdLFInfo id =
+importedIdLFInfo id' =
     -- See Note [Conveying CAF-info and LFInfo between modules] in
     -- GHC.StgToCmm.Types
-    case idLFInfo_maybe id of
+    case idLFInfo_maybe id' of
       Just lf_info ->
         -- Use the existing LambdaFormInfo
         lf_info
@@ -265,10 +265,10 @@ importedIdLFInfo id =
         -- We can't be sure of the LambdaFormInfo of this imported Id,
         -- so make a conservative one from the type.
         | otherwise
-        -> assert (isNothing (isDataConId_maybe id)) $ -- See Note [LFInfo of DataCon workers and wrappers] in GHC.Types.Id.Make
-           mkLFArgument id -- Not sure of exact arity
+        -> assert (isNothing (isDataConId_maybe id')) $ -- See Note [LFInfo of DataCon workers and wrappers] in GHC.Types.Id.Make
+           mkLFArgument id' -- Not sure of exact arity
   where
-    arity = idFunRepArity id
+    arity = idFunRepArity id'
 
 {-
 Note [The LFInfo of Imported Ids]
@@ -519,13 +519,13 @@ getCallMethod :: StgToCmmConfig
               -> Maybe SelfLoopInfo -- can we perform a self-recursive tail-call
               -> CallMethod
 
-getCallMethod cfg _ id _  n_args _cg_loc (Just self_loop)
+getCallMethod cfg _ id' _  n_args _cg_loc (Just self_loop)
   | stgToCmmLoopification cfg
   , MkSelfLoopInfo
     { sli_id = loop_id, sli_arity = arity
     , sli_header_block = blk_id, sli_registers = arg_regs
     } <- self_loop
-  , id == loop_id
+  , id' == loop_id
   , n_args == arity
   -- If these patterns match then we know that:
   --   * loopification optimisation is turned on
@@ -534,13 +534,13 @@ getCallMethod cfg _ id _  n_args _cg_loc (Just self_loop)
   -- See Note [Self-recursive tail calls] in GHC.StgToCmm.Expr for more details
   = JumpToIt blk_id arg_regs
 
-getCallMethod cfg name id (LFReEntrant _ arity _ _) n_args _cg_loc _self_loop_info
+getCallMethod cfg name id' (LFReEntrant _ arity _ _) n_args _cg_loc _self_loop_info
   | n_args == 0 -- No args at all
   && not (profileIsProfiling (stgToCmmProfile cfg))
      -- See Note [Evaluating functions with profiling] in rts/Apply.cmm
   = assert (arity /= 0) ReturnIt
   | n_args < arity = SlowCall        -- Not enough args
-  | otherwise      = DirectEntry (enterIdLabel (stgToCmmPlatform cfg) name (idCafInfo id)) arity
+  | otherwise      = DirectEntry (enterIdLabel (stgToCmmPlatform cfg) name (idCafInfo id')) arity
 
 getCallMethod _ _name _ LFUnlifted n_args _cg_loc _self_loop_info
   = assert (n_args == 0) ReturnIt
@@ -550,10 +550,10 @@ getCallMethod _ _name _ (LFCon _) n_args _cg_loc _self_loop_info
     -- n_args=0 because it'd be ill-typed to apply a saturated
     --          constructor application to anything
 
-getCallMethod cfg name id (LFThunk _ _ updatable std_form_info is_fun)
+getCallMethod cfg name id' (LFThunk _ _ updatable std_form_info is_fun)
               n_args _cg_loc _self_loop_info
 
-  | Just sig <- idTagSig_maybe id
+  | Just sig <- idTagSig_maybe id'
   , isTaggedSig sig -- Infered to be already evaluated by EPT analysis
   , n_args == 0     -- See Note [EPT enforcement]
   = InferedReturnIt
@@ -585,13 +585,13 @@ getCallMethod cfg name id (LFThunk _ _ updatable std_form_info is_fun)
 
   | otherwise        -- Jump direct to code for single-entry thunks
   = assert (n_args == 0) $
-    DirectEntry (thunkEntryLabel (stgToCmmPlatform cfg) name (idCafInfo id) std_form_info
+    DirectEntry (thunkEntryLabel (stgToCmmPlatform cfg) name (idCafInfo id') std_form_info
                 updatable) 0
 
 -- Imported(Unknown) Ids
-getCallMethod cfg name id (LFUnknown might_be_a_function) n_args _cg_locs _self_loop_info
+getCallMethod cfg name id' (LFUnknown might_be_a_function) n_args _cg_locs _self_loop_info
   | n_args == 0
-  , Just sig <- idTagSig_maybe id
+  , Just sig <- idTagSig_maybe id'
   , isTaggedSig sig -- This `id` is evaluated and properly tagged; no need to enter it
                     -- See (EPT-codegen) in Note [EPT enforcement] in GHC.Stg.EnforceEpt
 
@@ -657,13 +657,13 @@ data ClosureInfo
 
 -- | Convert from 'ClosureInfo' to 'CmmInfoTable'.
 mkCmmInfo :: ClosureInfo -> Id -> CostCentreStack -> CmmInfoTable
-mkCmmInfo ClosureInfo {..} id ccs
+mkCmmInfo ClosureInfo {..} id' ccs
   = CmmInfoTable { cit_lbl  = closureInfoLabel
                  , cit_rep  = closureSMRep
                  , cit_prof = closureProf
                  , cit_srt  = Nothing
                  , cit_clo  = if isStaticRep closureSMRep
-                                then Just (id,ccs)
+                                then Just (id',ccs)
                                 else Nothing }
 
 --------------------------------------
@@ -677,18 +677,18 @@ mkClosureInfo :: Profile
               -> Int -> Int        -- Total and pointer words
               -> String         -- String descriptor
               -> ClosureInfo
-mkClosureInfo profile is_static id lf_info tot_wds ptr_wds val_descr
-  = ClosureInfo { closureName      = id
+mkClosureInfo profile is_static id' lf_info tot_wds ptr_wds val_descr
+  = ClosureInfo { closureName      = id'
                 , closureLFInfo    = lf_info
                 , closureInfoLabel = info_lbl   -- These three fields are
                 , closureSMRep     = sm_rep     -- (almost) an info table
                 , closureProf      = prof }     -- (we don't have an SRT yet)
   where
     sm_rep     = mkHeapRep profile is_static ptr_wds nonptr_wds (lfClosureType lf_info)
-    prof       = mkProfilingInfo profile id val_descr
+    prof       = mkProfilingInfo profile id' val_descr
     nonptr_wds = tot_wds - ptr_wds
 
-    info_lbl = mkClosureInfoTableLabel (profilePlatform profile) id lf_info
+    info_lbl = mkClosureInfoTableLabel (profilePlatform profile) id' lf_info
 
 --------------------------------------
 --   Other functions over ClosureInfo
@@ -839,7 +839,7 @@ closureLocalEntryLabel platform
 
 -- | Get the info table label for a *thunk*.
 mkClosureInfoTableLabel :: Platform -> Id -> LambdaFormInfo -> CLabel
-mkClosureInfoTableLabel platform id lf_info
+mkClosureInfoTableLabel platform id' lf_info
   = case lf_info of
         LFThunk _ _ upd_flag (SelectorThunk offset) _
                       -> mkSelectorInfoLabel platform upd_flag offset
@@ -852,9 +852,9 @@ mkClosureInfoTableLabel platform id lf_info
         _other        -> panic "closureInfoTableLabel"
 
   where
-    name = idName id
+    name = idName id'
 
-    cafs     = idCafInfo id
+    cafs     = idCafInfo id'
 
 -- | thunkEntryLabel is a local help function, not exported.  It's used from
 -- getCallMethod.
@@ -875,9 +875,9 @@ enterSelectorLabel platform upd_flag offset
   | otherwise                         = mkSelectorEntryLabel platform upd_flag offset
 
 enterIdLabel :: Platform -> Name -> CafInfo -> CLabel
-enterIdLabel platform id c
-  | platformTablesNextToCode platform = mkInfoTableLabel id c
-  | otherwise                         = mkEntryLabel id c
+enterIdLabel platform id' c
+  | platformTablesNextToCode platform = mkInfoTableLabel id' c
+  | otherwise                         = mkEntryLabel id' c
 
 
 --------------------------------------
@@ -894,11 +894,11 @@ enterIdLabel platform id c
 -- in the closure info using @closureTypeDescr@.
 
 mkProfilingInfo :: Profile -> Id -> String -> ProfilingInfo
-mkProfilingInfo profile id val_descr
+mkProfilingInfo profile id' val_descr
   | not (profileIsProfiling profile) = NoProfilingInfo
   | otherwise                        = ProfilingInfo ty_descr_w8 (BS8.pack val_descr)
   where
-    ty_descr_w8  = BS8.pack (getTyDescription (idType id))
+    ty_descr_w8  = BS8.pack (getTyDescription (idType id'))
 
 getTyDescription :: Type -> String
 getTyDescription ty
@@ -908,9 +908,9 @@ getTyDescription ty
       AppTy fun _            -> getTyDescription fun
       TyConApp tycon _       -> getOccString tycon
       FunTy {}              -> '-' : fun_result tau_ty
-      ForAllTy _  ty         -> getTyDescription ty
+      ForAllTy _  ty'         -> getTyDescription ty'
       LitTy n                -> getTyLitDescription n
-      CastTy ty _            -> getTyDescription ty
+      CastTy ty'' _            -> getTyDescription ty''
       CoercionTy co          -> pprPanic "getTyDescription" (ppr co)
     }
   where

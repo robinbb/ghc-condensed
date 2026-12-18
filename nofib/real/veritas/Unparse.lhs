@@ -206,9 +206,9 @@ N.B. Implies needs extended sg
 >         sg2 = Extend tp_dcl ( extend_sg sg ( reverse dcl )) []
 >         tp_dcl = Symbol_dec u0 [ sym_nm nm ]
 >         u0 = Constant ( Univ 0 ) [] []
->         extend_sg sg' ( dc : dcl ) = extend_sg ( Extend dc sg' []) dcl
+>         extend_sg sg' ( dc : dcl' ) = extend_sg ( Extend dc sg' []) dcl'
 >         extend_sg sg' [] = sg'
->         (nm, nmL) = (\case { nm : nmL -> (nm, nmL); _ -> error "nm: unexpected value" }) $ case attval Name_Style attL of
+>         (nm, nmL) = (\case { nm' : nmL' -> (nm', nmL'); _ -> error "nm: unexpected value" }) $ case attval Name_Style attL of
 >                        Symbol_Name _    -> [ Name " Unexpected Symbol " ]
 >                        Datatype_Name nmL' -> nmL'
 >                        _ -> error "nm: unexpected value"

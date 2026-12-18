@@ -19,10 +19,10 @@ import GHC.Unit.Module
 import GHC.Utils.Outputable
 
 initStgToCmmConfig :: DynFlags -> Module -> StgToCmmConfig
-initStgToCmmConfig dflags mod = StgToCmmConfig
+initStgToCmmConfig dflags mod' = StgToCmmConfig
   -- settings
   { stgToCmmProfile       = profile
-  , stgToCmmThisModule    = mod
+  , stgToCmmThisModule    = mod'
   , stgToCmmTmpDir        = tmpDir          dflags
   , stgToCmmContext       = initSDocContext dflags defaultDumpStyle
   , stgToCmmEmitDebugInfo = debugLevel      dflags > 0

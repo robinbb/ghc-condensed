@@ -121,12 +121,12 @@ resetChunksCompact Chunks{..} act = mask $ \restore -> do
     flip onException (putMVar chunksHandle h) $ restore $ do
         hClose h
         copyFile chunksFileName $ backup chunksFileName
-    h <- openFile chunksFileName ReadWriteMode
-    flip finally (putMVar chunksHandle h) $ restore $ do
-        hSetFileSize h 0
-        hSeek h AbsoluteSeek 0
-        res <- act $ writeChunkDirect h
-        hFlush h
+    h' <- openFile chunksFileName ReadWriteMode
+    flip finally (putMVar chunksHandle h') $ restore $ do
+        hSetFileSize h' 0
+        hSeek h' AbsoluteSeek 0
+        res <- act $ writeChunkDirect h'
+        hFlush h'
         removeFile $ backup chunksFileName
         pure res
 
@@ -135,13 +135,13 @@ resetChunksCompact Chunks{..} act = mask $ \restore -> do
 resetChunksCorrupt :: Maybe FilePath -> Chunks -> IO ()
 resetChunksCorrupt copy Chunks{..} = mask $ \restore -> do
     h <- takeMVar chunksHandle
-    h <- case copy of
+    h' <- case copy of
         Nothing -> pure h
-        Just copy -> do
+        Just copy' -> do
             flip onException (putMVar chunksHandle h) $ restore $ do
                 hClose h
-                copyFile chunksFileName copy
+                copyFile chunksFileName copy'
             openFile chunksFileName ReadWriteMode
-    flip finally (putMVar chunksHandle h) $ do
-        hSetFileSize h 0
-        hSeek h AbsoluteSeek 0
+    flip finally (putMVar chunksHandle h') $ do
+        hSetFileSize h' 0
+        hSeek h' AbsoluteSeek 0

@@ -100,8 +100,8 @@ instance (ADDATTRS b) => ADDATTRS (a -> b) where
 instance ADDATTRS Html where
       (Html htmls) ! attr = Html (map addAttrs htmls)
         where
-              addAttrs (html@(HtmlTag { markupAttrs = markupAttrs }) )
-                              = html { markupAttrs = markupAttrs ++ attr }
+              addAttrs (html@(HtmlTag { markupAttrs = markupAttrs' }) )
+                              = html { markupAttrs = markupAttrs' ++ attr }
               addAttrs html = html
 
 
@@ -880,19 +880,19 @@ debugHtml obj = table ! [border 0] <<
       debug (HtmlString str) = HtmlLeaf (spaceHtml +++
                                               linesToHtml (lines str))
       debug (HtmlTag {
-              markupTag = markupTag,
-              markupContent = markupContent,
-              markupAttrs  = markupAttrs
+              markupTag = markupTag',
+              markupContent = markupContent',
+              markupAttrs  = markupAttrs'
               }) =
-              case markupContent of
+              case markupContent' of
                 Html [] -> HtmlNode hd [] noHtml
                 Html xs -> HtmlNode hd (map debug xs) tl
         where
-              args = if null markupAttrs
+              args = if null markupAttrs'
                      then ""
-                     else "  " ++ unwords (map show markupAttrs) 
-              hd = font ! [size "1"] << ("<" ++ markupTag ++ args ++ ">")
-              tl = font ! [size "1"] << ("</" ++ markupTag ++ ">")
+                     else "  " ++ unwords (map show markupAttrs') 
+              hd = font ! [size "1"] << ("<" ++ markupTag' ++ args ++ ">")
+              tl = font ! [size "1"] << ("</" ++ markupTag' ++ ">")
 
 -- ---------------------------------------------------------------------------
 -- Hotlink datatype
@@ -931,7 +931,7 @@ defList items
 
 
 widget :: String -> String -> [HtmlAttr] -> Html
-widget w n markupAttrs = input ! ([thetype w,name n] ++ markupAttrs)
+widget w n markupAttrs' = input ! ([thetype w,name n] ++ markupAttrs')
 
 checkbox :: String -> String -> Html
 hidden   :: String -> String -> Html
@@ -993,28 +993,28 @@ prettyHtml theHtml =
 renderHtml' :: Int -> HtmlElement -> ShowS
 renderHtml' _ (HtmlString str) = (++) str
 renderHtml' n (HtmlTag
-              { markupTag = name,
+              { markupTag = name',
                 markupContent = html,
-                markupAttrs = markupAttrs })
-      = if isNoHtml html && elem name validHtmlITags
-        then renderTag True name markupAttrs n
-        else (renderTag True name markupAttrs n
+                markupAttrs = markupAttrs' })
+      = if isNoHtml html && elem name' validHtmlITags
+        then renderTag True name' markupAttrs' n
+        else (renderTag True name' markupAttrs' n
              . foldr (.) id (map (renderHtml' (n+2)) (getHtmlElements html))
-             . renderTag False name [] n)
+             . renderTag False name' [] n)
 
 prettyHtml' :: HtmlElement -> [String]
 prettyHtml' (HtmlString str) = [str]
 prettyHtml' (HtmlTag
-              { markupTag = name,
+              { markupTag = name',
                 markupContent = html,
-                markupAttrs = markupAttrs })
-      = if isNoHtml html && elem name validHtmlITags
+                markupAttrs = markupAttrs' })
+      = if isNoHtml html && elem name' validHtmlITags
         then 
-         [rmNL (renderTag True name markupAttrs 0 "")]
+         [rmNL (renderTag True name' markupAttrs' 0 "")]
         else
-         [rmNL (renderTag True name markupAttrs 0 "")] ++ 
+         [rmNL (renderTag True name' markupAttrs' 0 "")] ++ 
           shift (concat (map prettyHtml' (getHtmlElements html))) ++
-         [rmNL (renderTag False name [] 0 "")]
+         [rmNL (renderTag False name' [] 0 "")]
   where
       shift = map (\x -> "   " ++ x)
 rmNL = filter (/= '\n')
@@ -1023,8 +1023,8 @@ rmNL = filter (/= '\n')
 -- actually space dependant.
 
 renderTag :: Bool -> String -> [HtmlAttr] -> Int -> ShowS
-renderTag x name markupAttrs n r
-      = open ++ name ++ rest markupAttrs ++ ">" ++ r
+renderTag x name' markupAttrs' n r
+      = open ++ name' ++ rest markupAttrs' ++ ">" ++ r
   where
       open = if x then "<" else "</"
       
@@ -1035,6 +1035,6 @@ renderTag x name markupAttrs n r
       rest attr = " " ++ unwords (map showPair attr) ++ nl
 
       showPair :: HtmlAttr -> String
-      showPair (HtmlAttr tag val)
-              = tag ++ " = \"" ++ val  ++ "\""
+      showPair (HtmlAttr tag' val)
+              = tag' ++ " = \"" ++ val  ++ "\""
 

@@ -32,9 +32,9 @@ bfEnc a b = aux a b 0
       where newl = l `xor` (p ! i)
             newr = r `xor` (f newl)
             f   :: Word32 -> Word32
-            f t  = ((s0!a + s1!b) `xor` (s2 ! c)) + (s3 ! d)
-              where a =  (t `shiftR` 24)
-                    b =  ((t `shiftL` 8) `shiftR` 24)
+            f t  = ((s0!a' + s1!b') `xor` (s2 ! c)) + (s3 ! d)
+              where a' =  (t `shiftR` 24)
+                    b' =  ((t `shiftL` 8) `shiftR` 24)
                     c =  ((t `shiftL` 16) `shiftR` 24)
                     d =  ((t `shiftL` 24) `shiftR` 24)
     aux _ _ _ = error "aux: unexpected arguments"
@@ -55,9 +55,9 @@ string2Pbox k = array (0,17) [(fromIntegral i,xtext!!i) | i <- [0..17]]
                         (compress4 (doShift (makeTo72 (charsToWord32s k) 0) 0))
                         [iPbox ! (fromIntegral i) | i <- [0..17]]
         charsToWord32s []     = []
-        charsToWord32s (k:ks) = (fromIntegral $ fromEnum k) : charsToWord32s ks
+        charsToWord32s (k':ks) = (fromIntegral $ fromEnum k') : charsToWord32s ks
         makeTo72 _ 72 = []
-        makeTo72 k  i = k!!(i `mod` (length k)) : makeTo72 k (i+1)
+        makeTo72 k''  i = k''!!(i `mod` (length k'')) : makeTo72 k'' (i+1)
         doShift [] _     = []
         doShift (w:ws) i = w `shiftL` (8*(3 - (i `mod` 4))) : doShift ws (i+1)
         compress4 []            = []
@@ -67,7 +67,7 @@ string2Pbox k = array (0,17) [(fromIntegral i,xtext!!i) | i <- [0..17]]
 procKey :: [Word32] -> BF -> Word32 -> BF
 procKey (_:_:[]) tpbf@(BF _ _ _ _ _) 1042 = tpbf
 procKey (l:r:[]) tpbf@(BF p s0 s1 s2 s3)    i = procKey [nl,nr] (newbf i) (i+2)
-  where (nl, nr) = case bfEnc tpbf [l,r] of { [nl,nr] -> (nl, nr); _ -> error "procKey: unexpected value" }
+  where (nl, nr) = case bfEnc tpbf [l,r] of { [nl',nr'] -> (nl', nr'); _ -> error "procKey: unexpected value" }
         newbf x | x <   18 = (BF (p//[(x,nl),(x+1,nr)]) s0 s1 s2 s3)
                 | x <  274 = (BF p (s0//[(x-18,nl),(x-17,nr)]) s1 s2 s3)
                 | x <  530 = (BF p s0 (s1//[(x-274,nl),(x-273,nr)]) s2 s3)

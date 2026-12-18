@@ -6,7 +6,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 module THSpec (main, spec) where
 
 import Control.Monad ((>>))

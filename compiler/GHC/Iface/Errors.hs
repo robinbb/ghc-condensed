@@ -83,11 +83,11 @@ cannotFindModule hsc_env = cannotFindModule'
 
 cannotFindModule' :: UnitEnv -> Profile -> ModuleName -> FindResult
                   -> MissingInterfaceError
-cannotFindModule' unit_env profile mod res =
+cannotFindModule' unit_env profile mod' res =
   CantFindErr (ue_homeUnitState unit_env) FindingModule $
   cantFindErr unit_env
               profile
-              mod
+              mod'
               res
 
 cantFindErr

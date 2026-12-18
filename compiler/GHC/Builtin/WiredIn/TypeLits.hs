@@ -203,7 +203,7 @@ mkUnaryConstFoldAxiom fam_tc str isReqTy f
       , bifrw_axr    = BuiltInFamRew bif
       , bifrw_fam_tc = fam_tc
       , bifrw_arity  = 1
-      , bifrw_match  = \ts -> do { [t1] <- return ts
+      , bifrw_match  = \ts' -> do { [t1] <- return ts'
                                  ; t1' <- isReqTy t1
                                  ; res <- f t1'
                                  ; return ([t1], res) }
@@ -228,7 +228,7 @@ mkBinConstFoldAxiom fam_tc str isReqTy1 isReqTy2 f
       , bifrw_axr    = BuiltInFamRew bif
       , bifrw_fam_tc = fam_tc
       , bifrw_arity  = 2
-      , bifrw_match  = \ts -> do { [t1,t2] <- return ts
+      , bifrw_match  = \ts' -> do { [t1,t2] <- return ts'
                                  ; t1' <- isReqTy1 t1
                                  ; t2' <- isReqTy2 t2
                                  ; res <- f t1' t2'
@@ -352,8 +352,8 @@ noGuard :: Type -> Bool
 noGuard _ = True
 
 numGuard :: (Integer -> Bool) -> Type -> Bool
-numGuard pred ty = case isNumLitTy ty of
-                      Just n  -> pred n
+numGuard pred' ty = case isNumLitTy ty of
+                      Just n  -> pred' n
                       Nothing -> False
 
 data WhichArg = ArgX | ArgY
@@ -415,7 +415,7 @@ typeNatAddTyCon = mkTypeNatFunTyCon2 name
 
 
 sn,tn :: TyVar  -- Of kind Natural
-(sn, tn) = case mkTemplateTyVars (repeat typeSymbolKind) of { sn: tn: _ -> (sn, tn); _ -> panic "sn: unexpected value" }
+(sn, tn) = case mkTemplateTyVars (repeat typeSymbolKind) of { sn': tn': _ -> (sn', tn'); _ -> panic "sn: unexpected value" }
 
 axAddRewrites :: [BuiltInFamRewrite]
 axAddRewrites
@@ -720,7 +720,7 @@ typeSymbolCmpTyCon =
   bndrs = mkTemplateAnonTyConBinders [typeSymbolKind, typeSymbolKind]
 
 ss,ts :: TyVar  -- Of kind Symbol
-(ss, ts) = case mkTemplateTyVars (repeat typeSymbolKind) of { ss: ts: _ -> (ss, ts); _ -> panic "ss: unexpected value" }
+(ss, ts) = case mkTemplateTyVars (repeat typeSymbolKind) of { ss': ts': _ -> (ss', ts'); _ -> panic "ss: unexpected value" }
 
 axSymbolCmpRewrites :: [BuiltInFamRewrite]
 axSymbolCmpRewrites
@@ -969,7 +969,7 @@ typeCharCmpTyCon =
   bndrs = mkTemplateAnonTyConBinders [ charTy, charTy ]
 
 sc :: TyVar  -- Of kind Char
-sc = case mkTemplateTyVars (repeat charTy) of { sc: _ -> sc; _ -> panic "sc: unexpected value" }
+sc = case mkTemplateTyVars (repeat charTy) of { sc': _ -> sc'; _ -> panic "sc: unexpected value" }
 
 axCharCmpRewrites :: [BuiltInFamRewrite]
 axCharCmpRewrites

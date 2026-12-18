@@ -487,10 +487,10 @@ resolvePackageImport unit_st mn pn = do
 
     -- Get the UnitId from which a visible identifier is from
     to_uid :: (Module, ModuleOrigin) -> [UnitId]
-    to_uid (mod, ModOrigin mo re_exps _ _) =
+    to_uid (mod', ModOrigin mo re_exps _ _) =
       case mo of
         -- Available directly, but also potentially from re-exports
-        Just True ->  (toUnitId (moduleUnit mod)) : map unitId re_exps
+        Just True ->  (toUnitId (moduleUnit mod')) : map unitId re_exps
         -- Just available from these re-exports
         _ -> map unitId re_exps
     to_uid _ = []
@@ -656,12 +656,12 @@ applyPackageFlag prec_map pkg_map unusable no_hide_others pkgs vm flag =
              RealUnit {}    -> emptyUniqMap -- definite units don't have holes
              VirtUnit indef ->
                   let local = [ unitUniqMap
-                                  (moduleName mod)
+                                  (moduleName mod')
                                   (Set.singleton $ Module indef mod_name)
-                              | (mod_name, mod) <- instUnitInsts indef
-                              , isHoleModule mod ]
-                      recurse = [ collectHoles (moduleUnit mod)
-                                | (_, mod) <- instUnitInsts indef ]
+                              | (mod_name, mod') <- instUnitInsts indef
+                              , isHoleModule mod' ]
+                      recurse = [ collectHoles (moduleUnit mod'')
+                                | (_, mod'') <- instUnitInsts indef ]
                   in plusUniqMapListWith Set.union $ local ++ recurse
 
            uv = UnitVisibility
@@ -696,8 +696,8 @@ applyPackageFlag prec_map pkg_map unusable no_hide_others pkgs vm flag =
                       -- NB: renamings never clear
                       | (_:_) <- rns = vm
                       | otherwise = filterWithKeyUniqMap
-                            (\k uv -> k == mkUnit p
-                                   || First (Just n) /= uv_package_name uv) vm
+                            (\k uv' -> k == mkUnit p
+                                   || First (Just n) /= uv_package_name uv') vm
          _ -> panic "applyPackageFlag"
 
     HidePackage str ->
@@ -1015,7 +1015,7 @@ lookupModuleInAllUnits pkgs m
   = case lookupModuleWithSuggestions pkgs LookupUser m NoPkgQual of
       LookupFound a b -> [(a,fst b)]
       LookupMultiple rs -> map f rs
-        where f (m,_) = (m, expectJust (lookupUnit pkgs (moduleUnit m)))
+        where f (m',_) = (m', expectJust (lookupUnit pkgs (moduleUnit m')))
       _ -> []
 
 -- | The result of performing a lookup
@@ -1172,9 +1172,9 @@ lookupModuleWithSuggestions' pkgs mod_map scope name mb_pn
         | (m, e) <- nonDetUniqMapToList (moduleNameProvidersMap pkgs)
         , suggestion <- map (getSuggestion m) (nonDetUniqMapToList e)
         ]
-    getSuggestion name (mod, origin) =
+    getSuggestion name' (mod', origin) =
         (if originVisible origin then SuggestVisible else SuggestHidden)
-            name mod origin
+            name' mod' origin
 
 listVisibleModuleNames :: UnitState -> [ModuleName]
 listVisibleModuleNames state =

@@ -199,10 +199,10 @@ firstPat (EqnDone {}) = error "firstPat: no patterns"
 
 shiftEqns :: Functor f => f EquationInfoNE -> f EquationInfo
 -- Drop the first pattern in each equation
-shiftEqns = fmap shift
+shiftEqns = fmap shift'
   where
-    shift (EqnMatch { eqn_rest = rest }) = rest
-    shift eqn@(EqnDone {}) = pprPanic "shiftEqns" (ppr eqn)
+    shift' (EqnMatch { eqn_rest = rest }) = rest
+    shift' eqn@(EqnDone {}) = pprPanic "shiftEqns" (ppr eqn)
 
 combineEqnRhss :: NonEmpty EquationInfo -> DsM (MatchResult CoreExpr)
 combineEqnRhss = pure . foldr1 combineMatchResults . fmap eqnMatchResult
@@ -214,7 +214,7 @@ matchCanFail (MR_Fallible {})  = True
 matchCanFail (MR_Infallible {}) = False
 
 alwaysFailMatchResult :: MatchResult CoreExpr
-alwaysFailMatchResult = MR_Fallible $ \fail -> return fail
+alwaysFailMatchResult = MR_Fallible $ \fail' -> return fail'
 
 cantFailMatchResult :: CoreExpr -> MatchResult CoreExpr
 cantFailMatchResult expr = MR_Infallible $ return expr
@@ -241,8 +241,8 @@ adjustMatchResultDs :: (a -> DsM b) -> MatchResult a -> MatchResult b
 adjustMatchResultDs encl_fn = \case
   MR_Infallible body_fn -> MR_Infallible $
     encl_fn =<< body_fn
-  MR_Fallible body_fn -> MR_Fallible $ \fail ->
-    encl_fn =<< body_fn fail
+  MR_Fallible body_fn -> MR_Fallible $ \fail' ->
+    encl_fn =<< body_fn fail'
 
 wrapBinds :: [(Var,Var)] -> CoreExpr -> CoreExpr
 wrapBinds [] e = e
@@ -279,9 +279,9 @@ mkEvalMatchResult var ty = fmap $ \e ->
   Case (Var var) var ty [Alt DEFAULT [] e]
 
 mkGuardedMatchResult :: CoreExpr -> MatchResult CoreExpr -> MatchResult CoreExpr
-mkGuardedMatchResult pred_expr mr = MR_Fallible $ \fail -> do
-  body <- runMatchResult fail mr
-  return (mkIfThenElse pred_expr body fail)
+mkGuardedMatchResult pred_expr mr = MR_Fallible $ \fail' -> do
+  body <- runMatchResult fail' mr
+  return (mkIfThenElse pred_expr body fail')
 
 mkCoPrimCaseMatchResult
   :: HasDebugCallStack
@@ -297,15 +297,15 @@ mkCoPrimCaseMatchResult var ty match_alts
   where
     _scrut_ty = matchIdType var
 
-    mk_case fail = do
-      alts <- mapM (mk_alt fail) sorted_alts
+    mk_case fail' = do
+      alts <- mapM (mk_alt fail') sorted_alts
       return (mkWildCase (matchIdExpr var) (matchIdScaledType var) ty
-                         (Alt DEFAULT [] fail : alts))
+                         (Alt DEFAULT [] fail' : alts))
 
     sorted_alts = sortWith fst match_alts       -- Right order for a Case
-    mk_alt fail (lit, mr)
+    mk_alt fail'' (lit, mr)
        = assert (not (litIsLifted lit)) $
-         do body <- runMatchResult fail mr
+         do body <- runMatchResult fail'' mr
             return (Alt (LitAlt lit) [] body)
 
 data CaseAlt a = MkCaseAlt{ alt_pat :: a,
@@ -317,12 +317,12 @@ mkCoSynCaseMatchResult :: MatchId -> Type -> CaseAlt PatSyn -> MatchResult CoreE
 mkCoSynCaseMatchResult var ty alt = MR_Fallible $ mkPatSynCase var ty alt
 
 mkPatSynCase :: MatchId -> Type -> CaseAlt PatSyn -> CoreExpr -> DsM CoreExpr
-mkPatSynCase var ty alt fail = do
+mkPatSynCase var ty alt fail' = do
     matcher_id <- dsLookupGlobalId matcher_name
     matcher <- dsLExpr $ mkLHsWrap wrapper $
                          nlHsTyApp matcher_id [getRuntimeRep ty, ty]
-    cont <- mkCoreLams bndrs <$> runMatchResult fail match_result
-    return $ mkCoreApps matcher [matchIdExpr var, ensure_unstrict cont, Lam voidArgId fail]
+    cont <- mkCoreLams bndrs <$> runMatchResult fail' match_result
+    return $ mkCoreApps matcher [matchIdExpr var, ensure_unstrict cont, Lam voidArgId fail']
   where
     MkCaseAlt{ alt_pat = psyn,
                alt_bndrs = bndrs,
@@ -352,8 +352,8 @@ mkDataConCase var ty alts@(alt1 :| _)
                                           -- (not that splitTyConApp does, these days)
 
     mk_case :: Maybe CoreAlt -> [CoreAlt] -> CoreExpr
-    mk_case def alts = mkWildCase (matchIdExpr var) (matchIdScaledType var) ty $
-      maybeToList def ++ alts
+    mk_case def alts' = mkWildCase (matchIdExpr var) (matchIdScaledType var) ty $
+      maybeToList def ++ alts'
 
     mk_alts :: MatchResult [CoreAlt]
     mk_alts = traverse mk_alt sorted_alts
@@ -377,7 +377,7 @@ mkDataConCase var ty alts@(alt1 :| _)
     mk_default :: MatchResult (Maybe CoreAlt)
     mk_default
       | exhaustive_case = MR_Infallible $ return Nothing
-      | otherwise       = MR_Fallible $ \fail -> return $ Just (Alt DEFAULT [] fail)
+      | otherwise       = MR_Fallible $ \fail' -> return $ Just (Alt DEFAULT [] fail')
 
     mentioned_constructors = mkUniqSet $ map alt_pat sorted_alts
     un_mentioned_constructors
@@ -1029,7 +1029,7 @@ decideBangHood dflags lpat
   where
     go lp@(L l p)
       = case p of
-           ParPat x p -> L l (ParPat x (go p))
+           ParPat x p' -> L l (ParPat x (go p'))
            LazyPat _ lp' -> lp'
            BangPat _ _   -> lp
            _             -> L l (BangPat noExtField lp)
@@ -1057,9 +1057,9 @@ isTrueLHsExpr (L _ (XExpr (HsTick tickish e)))
    -- which is specifically what isTrueLHsExpr is trying to find out.
 isTrueLHsExpr (L _ (XExpr (HsBinTick ixT _ e)))
     | Just ticks <- isTrueLHsExpr e
-    = Just (\x -> do e <- ticks x
+    = Just (\x -> do e' <- ticks x
                      this_mod <- getModule
-                     return (Tick (HpcTick this_mod ixT) e))
+                     return (Tick (HpcTick this_mod ixT) e'))
 
 isTrueLHsExpr (L _ (HsPar _ e)) = isTrueLHsExpr e
 isTrueLHsExpr _                 = Nothing

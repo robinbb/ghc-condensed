@@ -239,11 +239,11 @@ tcMatches ctxt tc_body pat_tys exp_ty (MG { mg_alts = L l matches
                               tcMatch tc_body pat_tys exp_ty' match
        ; (usages, matches') <- mapAndUnzipM tc_match matches
        ; tcEmitBindingUsage $ supUEs usages
-       ; pat_tys  <- mapM readScaledExpType (filter_out_forall_pat_tys pat_tys)
+       ; pat_tys'  <- mapM readScaledExpType (filter_out_forall_pat_tys pat_tys)
        ; rhs_ty   <- readExpType exp_ty
-       ; traceTc "tcMatches" (ppr matches' $$ ppr pat_tys $$ ppr rhs_ty)
+       ; traceTc "tcMatches" (ppr matches' $$ ppr pat_tys' $$ ppr rhs_ty)
        ; return (MG { mg_alts   = L l matches'
-                    , mg_ext    = MatchGroupTc pat_tys rhs_ty origin
+                    , mg_ext    = MatchGroupTc pat_tys' rhs_ty origin
                     }) }
   where
     -- We filter out foralls because we have no use for them in HsToCore.
@@ -302,11 +302,11 @@ tcMatch tc_body pat_tys rhs_ty match
   = do { (L loc r) <- wrapLocMA (tc_match pat_tys rhs_ty) match
        ; return (L loc r) }
   where
-    tc_match pat_tys rhs_ty
-             match@(Match { m_ctxt = ctxt, m_pats = L l pats, m_grhss = grhss })
+    tc_match pat_tys' rhs_ty'
+             match'@(Match { m_ctxt = ctxt, m_pats = L l pats, m_grhss = grhss })
       = add_match_ctxt $
-        do { (pats', (grhss')) <- tcMatchPats ctxt pats pat_tys $
-                                  tcGRHSs ctxt tc_body grhss rhs_ty
+        do { (pats', (grhss')) <- tcMatchPats ctxt pats pat_tys' $
+                                  tcGRHSs ctxt tc_body grhss rhs_ty'
              -- NB: pats' are just the /value/ patterns
              -- See Note [tcMatchPats] in GHC.Tc.Gen.Pat
 
@@ -323,7 +323,7 @@ tcMatch tc_body pat_tys rhs_ty match
             LamAlt LamSingle -> thing_inside
             StmtCtxt (HsDoStmt{}) -> thing_inside -- this is an expanded do stmt
             RecUpd -> thing_inside -- record update is Expanded out so ignore it
-            _          -> addErrCtxt (MatchInCtxt match) thing_inside
+            _          -> addErrCtxt (MatchInCtxt match') thing_inside
 
 -------------
 tcGRHSs :: AnnoBody body
@@ -375,8 +375,8 @@ tcDoStmts :: HsDoFlavour
           -> ExpRhoType
           -> TcM (HsExpr GhcTc)          -- Returns a HsDo
 tcDoStmts ListComp (L l stmts) res_ty
-  = do  { res_ty <- expTypeToType res_ty
-        ; (co, elt_ty) <- matchExpectedListTy res_ty
+  = do  { res_ty' <- expTypeToType res_ty
+        ; (co, elt_ty) <- matchExpectedListTy res_ty'
         ; let list_ty = mkListTy elt_ty
         ; stmts' <- tcStmts (HsDoStmt ListComp) (tcLcStmt listTyCon) stmts
                             (mkCheckExpType elt_ty)
@@ -384,8 +384,8 @@ tcDoStmts ListComp (L l stmts) res_ty
 
 tcDoStmts MonadComp (L l stmts) res_ty
   = do  { stmts' <- tcStmts (HsDoStmt MonadComp) tcMcStmt stmts res_ty
-        ; res_ty <- readExpType res_ty
-        ; return (HsDo res_ty MonadComp (L l stmts')) }
+        ; res_ty' <- readExpType res_ty
+        ; return (HsDo res_ty' MonadComp (L l stmts')) }
 
 -- NB: do blocks are expanded in GHC.Tc.Gen.Expr and GHCi statements are
 -- typechecked by GHC.Tc.Module.tcGhciStmts, so neither should arrive here
@@ -461,8 +461,8 @@ tcStmtsAndThen ctxt stmt_chk (L loc stmt : stmts) res_ty thing_inside
 ---------------------------------------------------
 
 tcGuardStmt :: TcExprStmtChecker
-tcGuardStmt _ (BodyStmt _ guard _ _) res_ty thing_inside
-  = do  { guard' <- tcScalingUsage ManyTy $ tcCheckMonoExpr guard boolTy
+tcGuardStmt _ (BodyStmt _ guard'' _ _) res_ty thing_inside
+  = do  { guard' <- tcScalingUsage ManyTy $ tcCheckMonoExpr guard'' boolTy
           -- Scale the guard to Many (see #19120 and #19193)
         ; thing  <- thing_inside res_ty
         ; return (BodyStmt boolTy guard' noSyntaxExpr noSyntaxExpr, thing) }
@@ -716,8 +716,8 @@ tcMcStmt ctxt (BindStmt xbsrn pat rhs) res_ty thing_inside
         ; hasFixedRuntimeRep_syntactic (FRRBindStmt MonadComprehension) rhs_ty
 
         -- If (but only if) the pattern can fail, typecheck the 'fail' operator
-        ; fail_op' <- fmap join . forM (xbsrn_failOp xbsrn) $ \fail ->
-            tcMonadFailOp (MCompPatOrigin pat) pat' fail new_res_ty
+        ; fail_op' <- fmap join . forM (xbsrn_failOp xbsrn) $ \fail'' ->
+            tcMonadFailOp (MCompPatOrigin pat) pat' fail'' new_res_ty
 
         ; let xbstc = XBindStmtTc
                 { xbstc_bindOp = bind_op'
@@ -991,8 +991,8 @@ tcDoStmt ctxt (BindStmt xbsrn pat rhs) res_ty thing_inside
         ; hasFixedRuntimeRep_syntactic (FRRBindStmt DoNotation) rhs_ty
 
         -- If (but only if) the pattern can fail, typecheck the 'fail' operator
-        ; fail_op' <- fmap join . forM (xbsrn_failOp xbsrn) $ \fail ->
-            tcMonadFailOp (DoPatOrigin pat) pat' fail new_res_ty
+        ; fail_op' <- fmap join . forM (xbsrn_failOp xbsrn) $ \fail'' ->
+            tcMonadFailOp (DoPatOrigin pat) pat' fail'' new_res_ty
         ; let xbstc = XBindStmtTc
                 { xbstc_bindOp = bind_op'
                 , xbstc_boundResultType = new_res_ty

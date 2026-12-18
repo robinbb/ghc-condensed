@@ -205,7 +205,7 @@ the driver and data strs (large template).
 >     . table_text
 
 >   lib_content imps opts lib_text
->    = let (pre, post) = case break (== "fakeimport DATA") $ lines lib_text of { (pre,_:post) -> (pre, post); _ -> error "header_parts: unexpected value" }
+>    = let (pre, post) = case break (== "fakeimport DATA") $ lines lib_text of { (pre',_:post') -> (pre', post'); _ -> error "header_parts: unexpected value" }
 >      in
 >      unlines [ "{-# OPTIONS " ++ opts ++ " #-}\n"
 >              , comment "driver" ++ "\n"
@@ -552,7 +552,7 @@ Creates the appropriate semantic values.
 >    , let mcode = case monad_info of
 >                    Nothing -> code
 >                    Just (_,_,rtn) -> case code of
->                                        '%':code -> "\n" ++ indent code
+>                                        '%':code' -> "\n" ++ indent code'
 >                                        _    -> rtn ++ " (" ++ code ++ ")"
 >    , let sem = foldr (\v t -> mk_lambda pats (v + 1) "" ++ t) mcode mask
 >    , let pat | null mask = ""

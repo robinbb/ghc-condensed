@@ -46,8 +46,8 @@ main = do
     r <- withPathString objPath loadObj
     when (r /= 1) $ error "loadObj failed"
 
-    r <- resolveObjs
-    when (r /= 1) $ error "resolveObj failed"
+    r' <- resolveObjs
+    when (r' /= 1) $ error "resolveObj failed"
 
     ptr <- withCString (withUnderscore "hello") lookupSymbol
     when (nullFunPtr == ptr) $ error "lookupSymbol failed"
@@ -56,7 +56,7 @@ main = do
     hello
 
     void (withPathString objPath unloadObj)
-    when (r /= 1) $ error "unloadObj failed"
+    when (r' /= 1) $ error "unloadObj failed"
 
     -- Perform a major GC to ensure that the object can be unloaded.
     performMajorGC

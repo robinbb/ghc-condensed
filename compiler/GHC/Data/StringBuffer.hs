@@ -410,11 +410,11 @@ decodePrevNChars n (StringBuffer buf _ cur) =
       go p0 n "" (p0 `plusPtr` (cur - 1))
   where
     go :: Ptr Word8 -> Int -> String -> Ptr Word8 -> IO String
-    go buf0 n acc p | n == 0 || buf0 >= p = return acc
-    go buf0 n acc p = do
+    go buf0 n' acc p | n' == 0 || buf0 >= p = return acc
+    go buf0 n'' acc p = do
         p' <- utf8PrevChar p
         let (c,_) = utf8DecodeCharPtr p'
-        go buf0 (n - 1) (c:acc) p'
+        go buf0 (n'' - 1) (c:acc) p'
 
 -- -----------------------------------------------------------------------------
 -- Parsing integer strings in various bases

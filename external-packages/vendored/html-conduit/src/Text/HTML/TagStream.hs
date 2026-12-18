@@ -197,8 +197,8 @@ tokens = do
     TagOpen "script" _ False -> tillScriptEnd t
     Text text0 -> do
       let parseText = do
-            Text text <- token
-            pure text
+            Text text' <- token
+            pure text'
       texts <- many parseText
       pure [Text $ decodeString $ T.concat $ text0 : texts]
     _ -> pure [t]
@@ -242,7 +242,7 @@ tokenStream =
 splitAccum :: [Token] -> (Text, [Token])
 splitAccum [] = (mempty, [])
 splitAccum (reverse -> (Incomplete s : xs)) = (s, reverse xs)
-splitAccum tokens = (mempty, tokens)
+splitAccum tokens' = (mempty, tokens')
 
 -- Entities
 

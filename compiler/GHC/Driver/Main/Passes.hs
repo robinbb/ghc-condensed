@@ -221,9 +221,9 @@ hscParse' mod_summary
         case checkBidirectionFormatChars (PsLoc loc (BufPos 0)) buf of
           Nothing -> pure ()
           Just chars@((eloc,chr,_) :| _) ->
-            let span = mkSrcSpanPs $ mkPsSpan eloc (advancePsLoc eloc chr)
+            let span' = mkSrcSpanPs $ mkPsSpan eloc (advancePsLoc eloc chr)
             in logDiagnostics $ singleMessage $
-                 mkPlainMsgEnvelope diag_opts span $
+                 mkPlainMsgEnvelope diag_opts span' $
                  GhcPsMessage $ PsWarnBidirectionalFormatChars chars
 
       let parseMod | HsigFile == ms_hsc_src mod_summary
@@ -294,22 +294,22 @@ checkBidirectionFormatChars start_loc sb
   | otherwise = Nothing
   where
     go :: PsLoc -> StringBuffer -> NonEmpty (PsLoc, Char, String)
-    go loc sb
-      | atEnd sb = panic "checkBidirectionFormatChars: no char found"
-      | otherwise = case nextChar sb of
-          (chr, sb)
+    go loc sb'
+      | atEnd sb' = panic "checkBidirectionFormatChars: no char found"
+      | otherwise = case nextChar sb' of
+          (chr, sb'')
             | Just desc <- lookup chr bidirectionalFormatChars ->
-                (loc, chr, desc) :| go1 (advancePsLoc loc chr) sb
-            | otherwise -> go (advancePsLoc loc chr) sb
+                (loc, chr, desc) :| go1 (advancePsLoc loc chr) sb''
+            | otherwise -> go (advancePsLoc loc chr) sb''
 
     go1 :: PsLoc -> StringBuffer -> [(PsLoc, Char, String)]
-    go1 loc sb
-      | atEnd sb = []
-      | otherwise = case nextChar sb of
-          (chr, sb)
+    go1 loc sb1
+      | atEnd sb1 = []
+      | otherwise = case nextChar sb1 of
+          (chr, sb2)
             | Just desc <- lookup chr bidirectionalFormatChars ->
-                (loc, chr, desc) : go1 (advancePsLoc loc chr) sb
-            | otherwise -> go1 (advancePsLoc loc chr) sb
+                (loc, chr, desc) : go1 (advancePsLoc loc chr) sb2
+            | otherwise -> go1 (advancePsLoc loc chr) sb2
 
 
 -- -----------------------------------------------------------------------------
@@ -441,7 +441,7 @@ tcRnModule' :: ModSummary
             -> TcRnModuleOptions
             -> HsParsedModule
             -> Hsc TcGblEnv
-tcRnModule' sum tc_rn_opts mod = do
+tcRnModule' sum' tc_rn_opts mod' = do
     hsc_env <- getHscEnv
     dflags  <- getDynFlags
 
@@ -450,12 +450,12 @@ tcRnModule' sum tc_rn_opts mod = do
     when (not (safeHaskellModeEnabled dflags)
           && wopt Opt_WarnMissingSafeHaskellMode dflags) $
         logDiagnostics $ singleMessage $
-        mkPlainMsgEnvelope diag_opts (getLoc (hpm_module mod)) $
-        GhcDriverMessage $ DriverMissingSafeHaskellMode (ms_mod sum)
+        mkPlainMsgEnvelope diag_opts (getLoc (hpm_module mod')) $
+        GhcDriverMessage $ DriverMissingSafeHaskellMode (ms_mod sum')
 
     tcg_res <- {-# SCC "Typecheck-Rename" #-}
                ioMsgMaybe $ hoistTcRnMessage $
-                   tcRnModule hsc_env sum tc_rn_opts mod
+                   tcRnModule hsc_env sum' tc_rn_opts mod'
 
 
     -- See Note [Safe Haskell Overlapping Instances Implementation]
@@ -743,13 +743,13 @@ checkByteCodeFromObject hsc_env mod_sum = do
     obj_date = ms_bytecode_date mod_sum
     if_date = ms_iface_date mod_sum
   case (,) <$> obj_date <*> if_date of
-    Just (obj_date, if_date)
-      | obj_date >= if_date -> do
+    Just (obj_date', if_date')
+      | obj_date' >= if_date' -> do
           -- Don't force this if we reuse the linkable already loaded into memory, but we have to check
           -- that the one we have on disk would be suitable as well.
           linkable <- unsafeInterleaveIO $ do
             bco <- ByteCode.readBinByteCode hsc_env obj_fn
-            return $ mkOnlyModuleByteCodeLinkable obj_date bco
+            return $ mkOnlyModuleByteCodeLinkable obj_date' bco
           return $ UpToDateItem linkable
     _ -> return $ outOfDateItemBecause MissingBytecode Nothing
 
@@ -1006,7 +1006,7 @@ hscMaybeWriteIface logger dflags is_simple iface old_iface mod_location = do
     let force_write_interface = gopt Opt_WriteInterface dflags
         write_interface = backendWritesFiles (backend dflags)
 
-        write_iface dflags' iface =
+        write_iface dflags' iface' =
           let !iface_name = if dynamicNow dflags' then ml_dyn_hi_file mod_location else ml_hi_file mod_location
               profile     = targetProfile dflags'
           in
@@ -1014,7 +1014,7 @@ hscMaybeWriteIface logger dflags is_simple iface old_iface mod_location = do
           withTiming logger
               (text "WriteIface"<+>brackets (text iface_name))
               (const ())
-              (writeIface logger profile (flagsToIfCompression dflags) iface_name iface)
+              (writeIface logger profile (flagsToIfCompression dflags) iface_name iface')
 
     if (write_interface || force_write_interface) then do
 
@@ -1273,17 +1273,17 @@ hscCheckSafe' m l = do
              | otherwise   -> return (Just $ toUnitId (moduleUnit m), pkgs)
   where
     isModSafe :: HomeUnit -> Module -> SrcSpan -> Hsc (Bool, Set UnitId)
-    isModSafe home_unit m l = do
+    isModSafe home_unit m' l' = do
         hsc_env <- getHscEnv
         dflags <- getDynFlags
-        iface <- lookup' m
+        iface <- lookup' m'
         sec <- getSourceErrorContext
         let diag_opts = initDiagOpts dflags
         case iface of
             -- can't load iface to check trust!
             Nothing -> throwOneError sec $
-                         mkPlainErrorMsgEnvelope l $
-                         GhcDriverMessage $ DriverCannotLoadInterfaceFile m
+                         mkPlainErrorMsgEnvelope l' $
+                         GhcDriverMessage $ DriverCannotLoadInterfaceFile m'
 
             -- got iface, check trust
             Just iface' ->
@@ -1292,7 +1292,7 @@ hscCheckSafe' m l = do
                     -- check module is trusted
                     safeM = trust `elem` [Sf_Safe, Sf_SafeInferred, Sf_Trustworthy]
                     -- check package is trusted
-                    safeP = packageTrusted dflags (hsc_units hsc_env) home_unit trust trust_own_pkg m
+                    safeP = packageTrusted dflags (hsc_units hsc_env) home_unit trust trust_own_pkg m'
                     -- pkg trust reqs
                     pkgRs = dep_trusted_pkgs $ mi_deps iface'
                     -- warn if Safe module imports Safe-Inferred module.
@@ -1313,22 +1313,22 @@ hscCheckSafe' m l = do
 
                 where
                     state = hsc_units hsc_env
-                    inferredImportWarn diag_opts = singleMessage
-                        $ mkMsgEnvelope diag_opts l (pkgQual state)
-                        $ GhcDriverMessage $ DriverInferredSafeImport m
+                    inferredImportWarn diag_opts' = singleMessage
+                        $ mkMsgEnvelope diag_opts' l' (pkgQual state)
+                        $ GhcDriverMessage $ DriverInferredSafeImport m'
                     pkgTrustErr = singleMessage
-                      $ mkErrorMsgEnvelope l (pkgQual state)
-                      $ GhcDriverMessage $ DriverCannotImportFromUntrustedPackage state m
+                      $ mkErrorMsgEnvelope l' (pkgQual state)
+                      $ GhcDriverMessage $ DriverCannotImportFromUntrustedPackage state m'
                     modTrustErr = singleMessage
-                      $ mkErrorMsgEnvelope l (pkgQual state)
-                      $ GhcDriverMessage $ DriverCannotImportUnsafeModule m
+                      $ mkErrorMsgEnvelope l' (pkgQual state)
+                      $ GhcDriverMessage $ DriverCannotImportUnsafeModule m'
 
     -- Check the package a module resides in is trusted. Safe compiled
     -- modules are trusted without requiring that their package is trusted. For
     -- trustworthy modules, modules in the home package are trusted but
     -- otherwise we check the package trust flag.
     packageTrusted :: DynFlags -> UnitState -> HomeUnit -> SafeHaskellMode -> Bool -> Module -> Bool
-    packageTrusted dflags unit_state home_unit safe_mode trust_own_pkg mod =
+    packageTrusted dflags unit_state home_unit safe_mode trust_own_pkg mod' =
         case safe_mode of
             Sf_None      -> False -- shouldn't hit these cases
             Sf_Ignore    -> False -- shouldn't hit these cases
@@ -1336,19 +1336,19 @@ hscCheckSafe' m l = do
             _ | not (packageTrustOn dflags)     -> True
             Sf_Safe | not trust_own_pkg         -> True
             Sf_SafeInferred | not trust_own_pkg -> True
-            _ | isHomeModule home_unit mod      -> True
+            _ | isHomeModule home_unit mod'      -> True
             _ -> isUnitTrusted unit_state (moduleUnit m)
 
     lookup' :: Module -> Hsc (Maybe ModIface)
-    lookup' m = do
+    lookup' m'' = do
         hsc_env <- getHscEnv
-        iface <- liftIO $ lookupIfaceByModuleHsc hsc_env m
+        iface <- liftIO $ lookupIfaceByModuleHsc hsc_env m''
         -- the 'lookupIfaceByModule' method will always fail when calling from GHCi
         -- as the compiler hasn't filled in the various module tables
         -- so we need to call 'getModuleInterface' to load from disk
         case iface of
             Just _  -> return iface
-            Nothing -> liftIO $ initIfaceLoad hsc_env (Just <$> loadSysInterface (text "checkSafeImports") m)
+            Nothing -> liftIO $ initIfaceLoad hsc_env (Just <$> loadSysInterface (text "checkSafeImports") m'')
 
 
 -- | Check the list of packages are trusted.

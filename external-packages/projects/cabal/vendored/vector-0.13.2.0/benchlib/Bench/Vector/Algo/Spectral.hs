@@ -18,6 +18,6 @@ spectral us = us `seq` V.map row (V.enumFromTo 0 (n-1))
         where
           r = u + (i+1)
           u = t `shiftR` 1
-          t = n * (n+1)
-          n = i+j
+          t = n' * (n'+1)
+          n' = i+j
 

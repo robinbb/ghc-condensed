@@ -2,7 +2,6 @@
 {-# LANGUAGE RecordWildCards
            , BangPatterns
   #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 -----------------------------------------------------------------------------
@@ -263,10 +262,10 @@ checkWritableHandle act h_@Handle__{..}
         when (not (isWriteBuffer buf)) $ do
            flushCharReadBuffer h_
            flushByteReadBuffer h_
-           buf <- readIORef haCharBuffer
-           writeIORef haCharBuffer buf{ bufState = WriteBuffer }
-           buf <- readIORef haByteBuffer
-           buf' <- Buffered.emptyWriteBuffer haDevice buf
+           buf'' <- readIORef haCharBuffer
+           writeIORef haCharBuffer buf''{ bufState = WriteBuffer }
+           buf1 <- readIORef haByteBuffer
+           buf' <- Buffered.emptyWriteBuffer haDevice buf1
            writeIORef haByteBuffer buf'
         act h_
       AppendHandle         -> act h_
@@ -308,8 +307,8 @@ checkReadableHandle act h_@Handle__{..} =
              when (not (isEmptyBuffer bbuf)) $ flushByteWriteBuffer h_
              cbuf' <- readIORef haCharBuffer
              writeIORef haCharBuffer cbuf'{ bufState = ReadBuffer }
-             bbuf <- readIORef haByteBuffer
-             writeIORef haByteBuffer bbuf{ bufState = ReadBuffer }
+             bbuf' <- readIORef haByteBuffer
+             writeIORef haByteBuffer bbuf'{ bufState = ReadBuffer }
           act h_
       _other               -> act h_
 
@@ -397,19 +396,19 @@ streamEncode codec from to = fmap (\(_, from', to') -> (from', to')) $ recoverin
 recoveringEncode :: BufferCodec from to state -> CodeBuffer from to
 recoveringEncode codec from to = go from to
   where
-    go from to = do
-      (why, from', to') <- encode codec from to
+    go from'' to'' = do
+      (why, from', to') <- encode codec from'' to''
       -- When we are dealing with Handles, we don't care about input/output
       -- underflow particularly, and we want to delay errors about invalid
       -- sequences as far as possible.
       case why of
-        InvalidSequence | bufL from == bufL from' -> do
+        InvalidSequence | bufL from'' == bufL from' -> do
           -- NB: it is OK to call recover here. Because we saw InvalidSequence, by the invariants
           -- on "encode" it must be the case that there is at least one elements available in the output
           -- buffer. Furthermore, clearly there is at least one element in the input buffer since we found
           -- something invalid there!
-          (from', to') <- recover codec from' to'
-          go from' to'
+          (from''', to''') <- recover codec from' to'
+          go from''' to'''
         _ -> return (why, from', to')
 
 -- -----------------------------------------------------------------------------
@@ -1045,7 +1044,7 @@ readTextDevice' h_@Handle__{..} bbuf0 cbuf0 = do
 
   -- readTextDevice only calls us if we got some bytes but not some characters.
   -- This can't occur if haDecoder is Nothing because latin1_decode accepts all bytes.
-  let decoder = case haDecoder of { Just decoder -> decoder; _ -> errorWithoutStackTrace "readTextDevice': unexpected value" }
+  let decoder = case haDecoder of { Just decoder' -> decoder'; _ -> errorWithoutStackTrace "readTextDevice': unexpected value" }
 
   (r,bbuf2) <- Buffered.fillReadBuffer haDevice bbuf1
   if r == 0

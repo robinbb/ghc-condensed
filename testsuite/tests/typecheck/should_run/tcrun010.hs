@@ -32,15 +32,15 @@ instance MonadErr BP Error where
    acatch  k try handler = BP $ \s  -> let BP try'     = try  k
                                            (r,s1)      = try' s
                                            (BP c2, s2) = case r of
-                                                           EOK r -> (areturn r, s1)
-                                                           ERR r -> (handler r, s)
+                                                           EOK r' -> (areturn r', s1)
+                                                           ERR r'' -> (handler r'', s)
                                        in  c2 s2
    a >>> b =  a >>>= \_ -> b
 
    (BP c1) >>>= fc2      = BP $ \s0 -> let (r,s1) = c1 s0
                                            BP c2 = case r of
-                                                     EOK r -> fc2 r
-                                                     ERR r -> BP (\s -> (ERR r, s))
+                                                     EOK r1 -> fc2 r1
+                                                     ERR r2 -> BP (\s -> (ERR r2, s))
                                        in c2 s1
 
 run_BP :: Int -> BP a -> (ERR a Error, Int)

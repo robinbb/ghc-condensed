@@ -233,11 +233,11 @@ instance (Ord a, Ord b, Show a, Show b) => Show (AdjacencyMap a b) where
         used  = map Left aUsed ++ map Right bUsed
         vShow [a] []  = showString "leftVertex "  . showsPrec 11 a
         vShow []  [b] = showString "rightVertex " . showsPrec 11 b
-        vShow as  bs  = showString "vertices "    . showsPrec 11 as
-                      . showString " " . showsPrec 11 bs
+        vShow as'  bs'  = showString "vertices "    . showsPrec 11 as'
+                      . showString " " . showsPrec 11 bs'
         eShow [(a, b)] = showString "edge " . showsPrec 11 a
                        . showString " " . showsPrec 11 b
-        eShow es       = showString "edges " . showsPrec 11 es
+        eShow es'       = showString "edges " . showsPrec 11 es'
         veShow xs      = vShow (lefts xs) (rights xs)
 
 -- | Defined via 'overlay'.
@@ -779,15 +779,15 @@ oddList a = Cons a . evenList
 path :: (Ord a, Ord b) => List a b -> AdjacencyMap a b
 path Nil          = empty
 path (Cons a Nil) = leftVertex a
-path abs          = edges (zip as bs ++ zip (drop 1 as) bs)
+path abs'          = edges (zip as bs ++ zip (drop 1 as) bs)
   where
-    (as, bs) = split abs
+    (as, bs) = split abs'
 
     split :: List a b -> ([a], [b])
     split xs = case xs of
         Nil                 -> ([], [])
         Cons a Nil          -> ([a], [])
-        Cons a (Cons b abs) -> (a : as, b : bs) where (as, bs) = split abs
+        Cons a (Cons b abs'') -> (a : as', b : bs') where (as', bs') = split abs''
 
 -- | The /circuit/ on a list of pairs of vertices.
 -- Complexity: /O(L * log(L))/ time, where L is the length of the given list.
@@ -982,6 +982,6 @@ boxWith ac bd ad bc x y = toBipartite (AM.gmap combine ambox)
 -- consistent ('biclique' x y)  == True
 -- @
 consistent :: (Ord a, Ord b) => AdjacencyMap a b -> Bool
-consistent (BAM lr rl) = edgeList lr == sort (map Data.Tuple.swap $ edgeList rl)
+consistent (BAM lr rl) = edgeList' lr == sort (map Data.Tuple.swap $ edgeList' rl)
   where
-    edgeList lr = [ (u, v) | (u, vs) <- Map.toAscList lr, v <- Set.toAscList vs ]
+    edgeList' lr' = [ (u, v) | (u, vs) <- Map.toAscList lr', v <- Set.toAscList vs ]

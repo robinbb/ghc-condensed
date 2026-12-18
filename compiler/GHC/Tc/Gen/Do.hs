@@ -44,9 +44,9 @@ import qualified GHC.LanguageExtensions as LangExt
 --   and Note [Handling overloaded and rebindable constructs] for high level commentary
 expandDoStmts :: HsDoFlavour -> XRec GhcRn [ExprLStmt GhcRn] -> TcM (HsExpansion GhcRn)
 expandDoStmts doFlav lstmts@(L _ stmts)
-  = do { exp <- expand_do_stmts doFlav stmts
+  = do { exp' <- expand_do_stmts doFlav stmts
        ; return $ HSE { hse_ctxt = ExprCtxt (HsDo noExtField doFlav lstmts)
-                      , hse_exp  = exp } }
+                      , hse_exp  = exp' } }
 
 -- | The main work horse for expanding do block statements into applications of binds and thens
 --   See Note [Expanding HsDo with XXExprGhcRn]
@@ -156,18 +156,18 @@ mk_fail_block doFlav pat e (Just (SyntaxExprRn fail_op)) =
                              ])
         where
           fail_alt_case :: DynFlags -> LPat GhcRn -> HsExpr GhcRn -> LMatch GhcRn (LHsExpr GhcRn)
-          fail_alt_case dflags pat fail_op = genHsCaseAltDoExp doFlav genWildPat $
-                                                  fail_op_expr dflags pat fail_op
+          fail_alt_case dflags pat' fail_op' = genHsCaseAltDoExp doFlav genWildPat $
+                                                  fail_op_expr dflags pat' fail_op'
 
           fail_op_expr :: DynFlags -> LPat GhcRn -> HsExpr GhcRn -> LHsExpr GhcRn
-          fail_op_expr dflags pat@(L pat_lspan _) fail_op
-            = L pat_lspan $ mkExpandedPatRn pat $ genHsApp fail_op (mk_fail_msg_expr dflags pat)
+          fail_op_expr dflags pat''@(L pat_lspan _) fail_op''
+            = L pat_lspan $ mkExpandedPatRn pat'' $ genHsApp fail_op'' (mk_fail_msg_expr dflags pat'')
 
           mk_fail_msg_expr :: DynFlags -> LPat GhcRn -> LHsExpr GhcRn
-          mk_fail_msg_expr dflags pat
+          mk_fail_msg_expr dflags pat1
             = nlHsLit $ mkHsString $ showPpr dflags $
               text "Pattern match failure in" <+> pprHsDoFlavour doFlav
-                   <+> text "at" <+> ppr (getLocA pat)
+                   <+> text "at" <+> ppr (getLocA pat1)
 
 mk_fail_block _ _ _ _ = pprPanic "mk_fail_block: impossible happened" empty
 

@@ -39,15 +39,15 @@ mkEmptySubst in_scope = Subst in_scope emptyVarEnv
 -- that avoids shadowing the 'InScopeSet', returning the result and an updated
 -- 'Subst' that should be used by subsequent substitutions.
 substBndr :: Id -> Subst -> (Id, Subst)
-substBndr id (Subst in_scope env)
+substBndr id' (Subst in_scope env)
   = (new_id, Subst new_in_scope new_env)
   where
-    new_id = uniqAway in_scope id
-    no_change = new_id == id -- in case nothing shadowed
+    new_id = uniqAway in_scope id'
+    no_change = new_id == id' -- in case nothing shadowed
     new_in_scope = in_scope `extendInScopeSet` new_id
     new_env
-      | no_change = delVarEnv env id
-      | otherwise = extendVarEnv env id new_id
+      | no_change = delVarEnv env id'
+      | otherwise = extendVarEnv env id' new_id
 
 -- | @substBndrs = runState . traverse (state . substBndr)@
 substBndrs :: Traversable f => f Id -> Subst -> (f Id, Subst)
@@ -56,31 +56,31 @@ substBndrs = runState . traverse (state . substBndr)
 -- | Substitutes an occurrence of an identifier for its counterpart recorded
 -- in the 'Subst'.
 lookupIdSubst :: HasDebugCallStack => Id -> Subst -> Id
-lookupIdSubst id (Subst in_scope env)
-  | not (isLocalId id) = id
-  | Just id' <- lookupVarEnv env id = id'
-  | Just id' <- lookupInScope in_scope id = id'
-  | otherwise = warnPprTrace True "StgSubst.lookupIdSubst" (ppr id $$ ppr in_scope) id
+lookupIdSubst id'' (Subst in_scope env)
+  | not (isLocalId id'') = id''
+  | Just id' <- lookupVarEnv env id'' = id'
+  | Just id' <- lookupInScope in_scope id'' = id'
+  | otherwise = warnPprTrace True "StgSubst.lookupIdSubst" (ppr id'' $$ ppr in_scope) id''
 
 -- | Substitutes an occurrence of an identifier for its counterpart recorded
 -- in the 'Subst'. Does not generate a debug warning if the identifier to
 -- to substitute wasn't in scope.
 noWarnLookupIdSubst :: HasDebugCallStack => Id -> Subst -> Id
-noWarnLookupIdSubst id (Subst in_scope env)
-  | not (isLocalId id) = id
-  | Just id' <- lookupVarEnv env id = id'
-  | Just id' <- lookupInScope in_scope id = id'
-  | otherwise = id
+noWarnLookupIdSubst id'' (Subst in_scope env)
+  | not (isLocalId id'') = id''
+  | Just id' <- lookupVarEnv env id'' = id'
+  | Just id' <- lookupInScope in_scope id'' = id'
+  | otherwise = id''
 
 -- | Add the 'Id' to the in-scope set and remove any existing substitutions for
 -- it.
 extendInScope :: Id -> Subst -> Subst
-extendInScope id (Subst in_scope env) = Subst (in_scope `extendInScopeSet` id) env
+extendInScope id' (Subst in_scope env) = Subst (in_scope `extendInScopeSet` id') env
 
 -- | Add a substitution for an 'Id' to the 'Subst': you must ensure that the
 -- in-scope set is such that TyCoSubst Note [The substitution invariant]
 -- holds after extending the substitution like this.
 extendSubst :: Id -> Id -> Subst -> Subst
-extendSubst id new_id (Subst in_scope env)
-  = assertPpr (new_id `elemInScopeSet` in_scope) (ppr id <+> ppr new_id $$ ppr in_scope) $
-    Subst in_scope (extendVarEnv env id new_id)
+extendSubst id' new_id (Subst in_scope env)
+  = assertPpr (new_id `elemInScopeSet` in_scope) (ppr id' <+> ppr new_id $$ ppr in_scope) $
+    Subst in_scope (extendVarEnv env id' new_id)

@@ -80,7 +80,7 @@ renderTagsOptions opts = strConcat . tags
         att ("", y) = [" \"",txt y,"\""]
         att (x , y) = [" ",x,"=\"",txt y,"\""]
 
-        com xs | Just ('-',xs) <- uncons xs, Just ('-',xs) <- uncons xs, Just ('>',xs) <- uncons xs = "-- >" : com xs
+        com xs | Just ('-',xs') <- uncons xs, Just ('-',xs'') <- uncons xs', Just ('>',xs1) <- uncons xs'' = "-- >" : com xs1
         com xs = case uncons xs of
             Nothing -> []
-            Just (x,xs) -> fromChar x : com xs
+            Just (x,xs2) -> fromChar x : com xs2

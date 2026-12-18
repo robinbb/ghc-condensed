@@ -41,7 +41,7 @@ buildOptParser delim (pattern, infomap) =
         updateState $ updateParsedArgs $ updateFn opt optInfo val
 
       updateSt_saveOccurrence opt val = updateOptWith saveOccurrence opt val
-      updateSt_assertPresent opt = updateOptWith (\opt info _ -> assertPresent opt info) opt ""
+      updateSt_assertPresent opt = updateOptWith (\opt' info _ -> assertPresent opt' info) opt ""
 
       updateSt_inShortOptStack = updateState . updateInShortOptStack
 
@@ -52,7 +52,7 @@ buildOptParser delim (pattern, infomap) =
               st <- getState
               if inTopLevelSequence st
                 then do
-                  updateState $ \st -> st {inTopLevelSequence = False}
+                  updateState $ \st' -> st' {inTopLevelSequence = False}
                   p <* eof
                 else p
             inner_pats = (\pat -> (pat, infomap)) `map` pats
@@ -76,9 +76,9 @@ buildOptParser delim (pattern, infomap) =
           Unordered ps -> case ps of
             p:[] -> makeParser $ Optional p
             _  -> optional $ choice $ (parseThisThenRest ps) `map` ps
-                  where parseThisThenRest list pat = try $ do
-                          makeParser pat
-                          let rest = list \\ [pat]
+                  where parseThisThenRest list pat' = try $ do
+                          makeParser pat'
+                          let rest = list \\ [pat']
                           argDelimIfNotInShortOptStack
                           makeParser $ Optional $ Unordered rest
           _ -> optional $ try $ makeParser pat
@@ -158,10 +158,10 @@ saveOccurrence opt info newval argmap = M.alter updateCurrentVal opt argmap
     where updateCurrentVal m_oldval = case m_oldval of
             Nothing     -> (newval `updateFrom`) =<< (optInitialValue info opt)
             Just oldval -> newval `updateFrom` oldval
-          updateFrom newval oldval = Just $ case oldval of
-            MultiValue vs -> MultiValue $ newval : vs
-            Value _v      -> Value newval
-            NoValue       -> Value newval
+          updateFrom newval' oldval = Just $ case oldval of
+            MultiValue vs -> MultiValue $ newval' : vs
+            Value _v      -> Value newval'
+            NoValue       -> Value newval'
             Counted n     -> Counted (n+1)
             Present       -> Present
             NotPresent    -> Present
@@ -178,9 +178,9 @@ withEachSynonym opt savefn st =
       args = parsedArgs st
       syns = synonyms $ M.findWithDefault (fromSynList []) opt infomap
       -- give the savefn each opt's info, as well
-      foldsavefn = \args opt ->
-                    let info = M.findWithDefault (fromSynList []) opt infomap
-                    in savefn args opt info
+      foldsavefn = \args' opt' ->
+                    let info = M.findWithDefault (fromSynList []) opt' infomap
+                    in savefn args' opt' info
   in st {parsedArgs = foldl foldsavefn args syns}
 
 

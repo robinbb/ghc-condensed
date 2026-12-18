@@ -351,7 +351,7 @@ mkIface_ hsc_env
                       -- See Note [Identity versus semantic module]
 
         fixities    = sortBy (comparing fst)
-          [(occ,fix) | FixItem occ fix <- nonDetNameEnvElts fix_env]
+          [(occ,fix') | FixItem occ fix' <- nonDetNameEnvElts fix_env]
           -- The order of fixities returned from nonDetNameEnvElts is not
           -- deterministic, so we sort by OccName to canonicalize it.
           -- See Note [Deterministic UniqFM] in GHC.Types.Unique.DFM for more details.
@@ -413,10 +413,10 @@ mkIface_ hsc_env
      -- by GHCi to decide whether the module has its full top-level
      -- scope available. (#5534)
      mkIfaceTopEnv :: GlobalRdrEnv -> IfaceTopEnv
-     mkIfaceTopEnv rdr_env
-        = let !exports = sortAvails $ gresToAvailInfo $ globalRdrEnvElts $ globalRdrEnvLocal rdr_env
+     mkIfaceTopEnv rdr_env'
+        = let !exports' = sortAvails $ gresToAvailInfo $ globalRdrEnvElts $ globalRdrEnvLocal rdr_env'
               !imports = mkIfaceImports import_decls
-           in IfaceTopEnv exports imports
+           in IfaceTopEnv exports' imports
 
      ifFamInstTcName = ifFamInstFam
 

@@ -97,17 +97,17 @@ spacing = do
     continuation = do
         void (try (string "\\\n"))
         -- The line was continued. Warn if this next line is a comment with a trailing \
-        whitespace <- many linewhitespace
+        whitespace' <- many linewhitespace
         optional $ do
             x <- readComment
             when ("\\" `isSuffixOf` x) $
                 parseProblem ErrorC 1143 "This backslash is part of a comment and does not continue the line."
-        return whitespace
+        return whitespace'
 
 spacing1 = do
-    spacing <- spacing
-    when (null spacing) $ fail "Expected whitespace"
-    return spacing
+    spacing' <- spacing
+    when (null spacing') $ fail "Expected whitespace"
+    return spacing'
 
 prop_allspacing = isOk allspacing "#foo"
 prop_allspacing2 = isOk allspacing " #foo\n # bar\n#baz\n"
@@ -129,9 +129,9 @@ allspacingOrFail = do
 readUnicodeQuote = do
     start <- startSpan
     c <- oneOf (unicodeSingleQuotes ++ unicodeDoubleQuotes)
-    id <- endSpan start
-    parseProblemAtId id WarningC 1110 "This is a unicode quote. Delete and retype it (or quote to make literal)."
-    return $ T_Literal id [c]
+    id' <- endSpan start
+    parseProblemAtId id' WarningC 1110 "This is a unicode quote. Delete and retype it (or quote to make literal)."
+    return $ T_Literal id' [c]
 
 carriageReturn = do
     pos <- getPosition
@@ -202,13 +202,13 @@ getNextIdSpanningTokenList list =
 
 -- Get the span covered by an id
 getSpanForId :: Monad m => Id -> SCParser m (SourcePos, SourcePos)
-getSpanForId id =
-    Map.findWithDefault (error $ pleaseReport "no parser span for id") id <$>
+getSpanForId id' =
+    Map.findWithDefault (error $ pleaseReport "no parser span for id") id' <$>
         getMap
 
 -- Create a new id with the same span as an existing one
 getNewIdFor :: Monad m => Id -> SCParser m Id
-getNewIdFor id = getSpanForId id >>= uncurry getNextIdBetween
+getNewIdFor id' = getSpanForId id' >>= uncurry getNextIdBetween
 
 data IncompleteInterval = IncompleteInterval SourcePos
 
@@ -224,19 +224,19 @@ getSpanPositionsFor m = do
     end <- getPosition
     return (start, end)
 
-addToHereDocMap id list = do
+addToHereDocMap id' list = do
     state <- getState
-    let map = hereDocMap state
+    let map' = hereDocMap state
     putState $ state {
-        hereDocMap = Map.insert id list map
+        hereDocMap = Map.insert id' list map'
     }
 
-addPendingHereDoc id d q str = do
+addPendingHereDoc id' d q str = do
     state <- getState
     context <- getCurrentContexts
     let docs = pendingHereDocs state
     putState $ state {
-        pendingHereDocs = HereDocPending id d q str context : docs
+        pendingHereDocs = HereDocPending id' d q str context : docs
     }
 
 popPendingHereDocs = do
@@ -263,17 +263,17 @@ ignoreProblemsOf p = do
 
 shouldIgnoreCode code = do
     context <- getCurrentContexts
-    checkSourced <- Mr.asks checkSourced
-    return $ any (contextItemDisablesCode checkSourced code) context
+    checkSourced' <- Mr.asks checkSourced
+    return $ any (contextItemDisablesCode checkSourced' code) context
 
 -- Does this item on the context stack disable warnings for 'code'?
 contextItemDisablesCode :: Bool -> Integer -> Context -> Bool
 contextItemDisablesCode alsoCheckSourced code = disabling alsoCheckSourced
   where
-    disabling checkSourced item =
+    disabling checkSourced' item =
         case item of
             ContextAnnotation list -> any disabling' list
-            ContextSource _ -> not $ checkSourced
+            ContextSource _ -> not $ checkSourced'
             _ -> False
     disabling' (DisableComment n m) = code >= n && code < m
     disabling' _ = False
@@ -372,8 +372,8 @@ addParseProblem note =
 parseProblemAt pos = parseProblemAtWithEnd pos pos
 
 parseProblemAtId :: Monad m => Id -> Severity -> Integer -> String -> SCParser m ()
-parseProblemAtId id level code msg = do
-    (start, end) <- getSpanForId id
+parseProblemAtId id' level code msg = do
+    (start, end) <- getSpanForId id'
     parseProblemAtWithEnd start end level code msg
 
 -- Store non-parse problems inside
@@ -383,8 +383,8 @@ parseNote c l a = do
     parseNoteAt pos c l a
 
 parseNoteAt pos c l a = addParseNote $ ParseNote pos pos c l a
-parseNoteAtId id c l a = do
-    (start, end) <- getSpanForId id
+parseNoteAtId id' c l a = do
+    (start, end) <- getSpanForId id'
     addParseNote $ ParseNote start end c l a
 
 parseNoteAtWithEnd start end c l a = addParseNote $ ParseNote start end c l a
@@ -422,8 +422,8 @@ orFail parser errorAction =
 withParser node parser = do
     start <- startSpan
     contents <- parser
-    id <- endSpan start
-    return $ node id contents
+    id' <- endSpan start
+    return $ node id' contents
 
 wasIncluded p = option False (p >> return True)
 
@@ -464,12 +464,12 @@ readConditionContents single =
     spacingOrLf = condSpacing True
     condSpacing required = do
         pos <- getPosition
-        space <- allspacing
-        when (required && null space) $
+        space' <- allspacing
+        when (required && null space') $
             parseProblemAt pos ErrorC 1035 "You are missing a required space here."
-        when (single && '\n' `elem` space) $
+        when (single && '\n' `elem` space') $
             parseProblemAt pos ErrorC 1080 "When breaking lines in [ ], you need \\ before the linefeed."
-        return space
+        return space'
 
     typ = if single then SingleBracket else DoubleBracket
     readCondBinaryOp = try $ do
@@ -483,8 +483,8 @@ readConditionContents single =
         getOp = do
             start <- startSpan
             op <- readRegularOrEscaped anyOp
-            id <- endSpan start
-            return $ TC_Binary id typ op
+            id' <- endSpan start
+            return $ TC_Binary id' typ op
 
         anyOp = flagOp <|> flaglessOp <|> fail
                     "Expected comparison operator (don't wrap commands in []/[[]])"
@@ -528,9 +528,9 @@ readConditionContents single =
     readCondUnaryOp = try $ do
         start <- startSpan
         s <- readOp
-        id <- endSpan start
+        id'' <- endSpan start
         void spacingOrLf
-        return $ TC_Unary id typ s
+        return $ TC_Unary id'' typ s
 
     readOp = try $ do
         void (char '-' <|> weirdDash)
@@ -559,7 +559,7 @@ readConditionContents single =
         void spacing
         return x
       where endedWith str (T_NormalWord _ s@(_:_)) =
-                case maybe (error "last: empty list") NE.last (NE.nonEmpty s) of T_Literal _ s -> str `isSuffixOf` s
+                case maybe (error "last: empty list") NE.last (NE.nonEmpty s) of T_Literal _ s' -> str `isSuffixOf` s'
                                                                                  _ -> False
             endedWith _ _ = False
             notArrayIndex (T_NormalWord _ (_:T_Literal _ t:_)) = t /= "["
@@ -576,9 +576,9 @@ readConditionContents single =
         optional $ lookAhead weirdDash
         start <- startSpan
         x <- try $ string op
-        id <- endSpan start
+        id1 <- endSpan start
         void (condSpacing requiresSpacing)
-        return $ node id typ x
+        return $ node id1 typ x
 
     readCondNullaryOrBinary = do
       start <- startSpan
@@ -589,7 +589,7 @@ readConditionContents single =
                   then "If grouping expressions inside [..], use \\( ..\\)."
                   else "If grouping expressions inside [[..]], use ( .. )."
             )
-      id <- endSpan start
+      id2 <- endSpan start
       (do
             pos <- getPosition
             isRegex <- regexOperatorAhead
@@ -600,13 +600,13 @@ readConditionContents single =
             return (x `op` y)
           ) <|> ( do
             checkTrailingOp x
-            return $ TC_Nullary id typ x
+            return $ TC_Nullary id2 typ x
           )
 
     checkTrailingOp x = sequence_ $ do
-        (T_Literal id str) <- getTrailingUnquotedLiteral x
+        (T_Literal id3 str) <- getTrailingUnquotedLiteral x
         trailingOp <- find (`isSuffixOf` str) binaryTestOps
-        return $ parseProblemAtId id ErrorC 1108 $
+        return $ parseProblemAtId id3 ErrorC 1108 $
             "You need a space before and after the " ++ trailingOp ++ " ."
 
     readCondGroup = do
@@ -621,13 +621,13 @@ readConditionContents single =
         x <- readCondContents
         cpos <- getPosition
         rparen <- readRegularOrEscaped (string ")")
-        id <- endSpan start
+        id4 <- endSpan start
         void (condSpacing single)
         when (single && rparen == ")") $
             singleWarning cpos
         when (not single && rparen == "\\)") $
             doubleWarning cpos
-        return $ TC_Group id typ x
+        return $ TC_Group id4 typ x
 
       where
         singleWarning pos =
@@ -644,9 +644,9 @@ readConditionContents single =
     readRegex = called "regex" $ do
         start <- startSpan
         parts <- many1 readPart
-        id <- endSpan start
+        id5 <- endSpan start
         void spacing
-        return $ T_NormalWord id parts
+        return $ T_NormalWord id5 parts
       where
         readPart = choice [
             readGroup,
@@ -660,25 +660,25 @@ readConditionContents single =
         readGlobLiteral = do
             start <- startSpan
             s <- extglobStart <|> oneOf "{}[]$"
-            id <- endSpan start
-            return $ T_Literal id [s]
+            id6 <- endSpan start
+            return $ T_Literal id6 [s]
         readGroup = called "regex grouping" $ do
             start <- startSpan
             p1 <- readLiteralString "("
             parts <- many (readPart <|> readRegexLiteral)
             p2 <- readLiteralString ")"
-            id <- endSpan start
-            return $ T_NormalWord id (p1:(parts ++ [p2]))
+            id7 <- endSpan start
+            return $ T_NormalWord id7 (p1:(parts ++ [p2]))
         readRegexLiteral = do
             start <- startSpan
             str <- readGenericLiteral1 (singleQuote <|> doubleQuotable <|> oneOf "()")
-            id <- endSpan start
-            return $ T_Literal id str
+            id8 <- endSpan start
+            return $ T_Literal id8 str
         readLiteralString s = do
             start <- startSpan
             str <- string s
-            id <- endSpan start
-            return $ T_Literal id str
+            id9 <- endSpan start
+            return $ T_Literal id9 str
 
     readCondTerm = do
         term <- readCondNot <|> readCondExpr
@@ -688,10 +688,10 @@ readConditionContents single =
     readCondNot = do
         start <- startSpan
         void (char '!')
-        id <- endSpan start
+        id10 <- endSpan start
         void spacingOrLf
         expr <- readCondExpr
-        return $ TC_Unary id typ "!" expr
+        return $ TC_Unary id10 typ "!" expr
 
     readCondExpr =
       readCondGroup <|> readCondUnaryExp <|> readCondNullaryOrBinary
@@ -728,22 +728,22 @@ readArithmeticContents :: Monad m => SCParser m Token
 readArithmeticContents =
     readSequence
   where
-    spacing =
+    spacing' =
         let lf = try (string "\\\n") >> return '\n'
         in many (whitespace <|> lf)
 
     splitBy x ops = chainl1 x (readBinary ops)
     readBinary ops = readComboOp ops TA_Binary
-    readComboOp op token = do
+    readComboOp op token' = do
         start <- startSpan
-        op <- choice (map (\x -> try $ do
+        op' <- choice (map (\x -> try $ do
                                         s <- string x
                                         failIfIncompleteOp
                                         return s
                             ) op)
-        id <- endSpan start
-        void spacing
-        return $ token id op
+        id' <- endSpan start
+        void spacing'
+        return $ token' id' op'
 
     failIfIncompleteOp = notFollowedBy2 $ oneOf "&|<>="
 
@@ -764,37 +764,37 @@ readArithmeticContents =
                 ("ne", "!=")
               ]
             parseProblemAt pos ErrorC 1106 $ "In arithmetic contexts, use " ++ alt ++ " instead of -" ++ str
-        id <- endSpan start
-        void spacing
-        return $ TA_Binary id "-"
+        id'' <- endSpan start
+        void spacing'
+        return $ TA_Binary id'' "-"
       where
         tryOp (str, alt) = try $ do
             void (string str)
             void spacing1
             return (str, alt)
 
-    readArrayIndex = do
+    readArrayIndex' = do
         start <- startSpan
         void (char '[')
         pos <- getPosition
         middle <- readStringForParser readArithmeticContents
         void (char ']')
-        id <- endSpan start
-        return $ T_UnparsedIndex id pos middle
+        id1 <- endSpan start
+        return $ T_UnparsedIndex id1 pos middle
 
     literal s = do
         start <- startSpan
         void (string s)
-        id <- endSpan start
-        return $ T_Literal id s
+        id2 <- endSpan start
+        return $ T_Literal id2 s
 
     readVariable = do
         start <- startSpan
         name <- readVariableName
-        indices <- many readArrayIndex
-        id <- endSpan start
-        void spacing
-        return $ TA_Variable id name indices
+        indices <- many readArrayIndex'
+        id3 <- endSpan start
+        void spacing'
+        return $ TA_Variable id3 name indices
 
     readExpansion = do
         start <- startSpan
@@ -807,27 +807,27 @@ readArithmeticContents =
             literal "#",
             readNormalLiteral "+-*/=%^,]?:"
             ]
-        id <- endSpan start
-        void spacing
-        return $ TA_Expansion id pieces
+        id4 <- endSpan start
+        void spacing'
+        return $ TA_Expansion id4 pieces
 
     readGroup = do
         start <- startSpan
         void (char '(')
         s <- readSequence
         void (char ')')
-        id <- endSpan start
-        void spacing
-        return $ TA_Parenthesis id s
+        id5 <- endSpan start
+        void spacing'
+        return $ TA_Parenthesis id5 s
 
     readArithTerm = readGroup <|> readVariable <|> readExpansion
 
     readSequence = do
-        void spacing
+        void spacing'
         start <- startSpan
-        l <- readAssignment `sepBy` (char ',' >> spacing)
-        id <- endSpan start
-        return $ TA_Sequence id l
+        l <- readAssignment `sepBy` (char ',' >> spacing')
+        id6 <- endSpan start
+        return $ TA_Sequence id6 l
 
     readAssignment = chainr1 readTrinary readAssignmentOp
     readAssignmentOp = readComboOp ["=", "*=", "/=", "%=", "+=", "-=", "<<=", ">>=", "&=", "^=", "|="] TA_Assignment
@@ -837,13 +837,13 @@ readArithmeticContents =
         do
             start <- startSpan
             void (string "?")
-            void spacing
+            void spacing'
             y <- readTrinary
             void (string ":")
-            void spacing
+            void spacing'
             z <- readTrinary
-            id <- endSpan start
-            return $ TA_Trinary id x y z
+            id7 <- endSpan start
+            return $ TA_Trinary id7 x y z
          <|>
           return x
 
@@ -863,44 +863,44 @@ readArithmeticContents =
     readNegated = do
         start <- startSpan
         op <- oneOf "!~"
-        id <- endSpan start
-        void spacing
+        id8 <- endSpan start
+        void spacing'
         x <- readAnyNegated
-        return $ TA_Unary id [op] x
+        return $ TA_Unary id8 [op] x
 
     readAnySigned = readSigned <|> readAnycremented
     readSigned = do
         start <- startSpan
         op <- choice (map readSignOp "+-")
-        id <- endSpan start
-        void spacing
+        id9 <- endSpan start
+        void spacing'
         x <- readAnycremented
-        return $ TA_Unary id [op] x
+        return $ TA_Unary id9 [op] x
      where
         readSignOp c = try $ do
             void (char c)
             notFollowedBy2 $ char c
-            void spacing
+            void spacing'
             return c
 
     readAnycremented = readNormalOrPostfixIncremented <|> readPrefixIncremented
     readPrefixIncremented = do
         start <- startSpan
         op <- try $ string "++" <|> string "--"
-        id <- endSpan start
-        void spacing
+        id10 <- endSpan start
+        void spacing'
         x <- readArithTerm
-        return $ TA_Unary id (op ++ "|") x
+        return $ TA_Unary id10 (op ++ "|") x
 
     readNormalOrPostfixIncremented = do
         x <- readArithTerm
-        void spacing
+        void spacing'
         do
             start <- startSpan
             op <- try $ string "++" <|> string "--"
-            id <- endSpan start
-            void spacing
-            return $ TA_Unary id ('|':op) x
+            id11 <- endSpan start
+            void spacing'
+            return $ TA_Unary id11 ('|':op) x
          <|>
             return x
 
@@ -947,28 +947,28 @@ readCondition = called "test expression" $ do
     let typ = if single then SingleBracket else DoubleBracket
 
     pos <- getPosition
-    space <- allspacing
-    when (null space) $
+    space' <- allspacing
+    when (null space') $
         parseProblemAtWithEnd opos pos ErrorC 1035 $ "You need a space after the " ++
             if single
                 then "[ and before the ]."
                 else "[[ and before the ]]."
-    when (single && '\n' `elem` space) $
+    when (single && '\n' `elem` space') $
         parseProblemAt pos ErrorC 1080 "You need \\ before line feeds to break lines in [ ]."
 
     condition <- readConditionContents single <|> do
-        guard . not . null $ space
+        guard . not . null $ space'
         void $ lookAhead $ string "]"
-        id <- endSpan start
-        return $ TC_Empty id typ
+        id' <- endSpan start
+        return $ TC_Empty id' typ
 
     cpos <- getPosition
     close <- try (string "]]") <|> string "]" <|> fail "Expected test to end here (don't wrap commands in []/[[]])"
-    id <- endSpan start
+    id'' <- endSpan start
     when (open == "[[" && close /= "]]") $ parseProblemAt cpos ErrorC 1033 "Test expression was opened with double [[ but closed with single ]. Make sure they match."
     when (open == "[" && close /= "]" ) $ parseProblemAt opos ErrorC 1034 "Test expression was opened with single [ but closed with double ]]. Make sure they match."
     void spacing
-    return $ T_Condition id typ condition
+    return $ T_Condition id'' typ condition
 
 readAnnotationPrefix = do
     void (char '#')
@@ -1115,26 +1115,26 @@ readNormalishWord end terms = do
     start <- startSpan
     pos <- getPosition
     x <- many1 (readNormalWordPart end)
-    id <- endSpan start
+    id' <- endSpan start
     checkPossibleTermination pos x terms
-    return $ T_NormalWord id x
+    return $ T_NormalWord id' x
 
 readIndexSpan = do
     start <- startSpan
     x <- many (readNormalWordPart "]" <|> someSpace <|> otherLiteral)
-    id <- endSpan start
-    return $ T_NormalWord id x
+    id' <- endSpan start
+    return $ T_NormalWord id' x
   where
     someSpace = do
         start <- startSpan
         str <- spacing1
-        id <- endSpan start
-        return $ T_Literal id str
+        id'' <- endSpan start
+        return $ T_Literal id'' str
     otherLiteral = do
         start <- startSpan
         str <- many1 $ oneOf quotableChars
-        id <- endSpan start
-        return $ T_Literal id str
+        id1 <- endSpan start
+        return $ T_Literal id1 str
 
 checkPossibleTermination pos [T_Literal _ x] terminators =
     when (x `elem` terminators) $
@@ -1166,8 +1166,8 @@ readNormalWordPart end = do
     readLiteralCurlyBraces = do
         start <- startSpan
         str <- findParam <|> literalBraces
-        id <- endSpan start
-        return $ T_Literal id str
+        id' <- endSpan start
+        return $ T_Literal id' str
 
     findParam = try $ string "{}"
     literalBraces = do
@@ -1181,14 +1181,14 @@ readNormalWordPart end = do
 readSpacePart = do
     start <- startSpan
     x <- many1 whitespace
-    id <- endSpan start
-    return $ T_Literal id x
+    id' <- endSpan start
+    return $ T_Literal id' x
 
 readDollarBracedWord = do
     start <- startSpan
     list <- many readDollarBracedPart
-    id <- endSpan start
-    return $ T_NormalWord id list
+    id' <- endSpan start
+    return $ T_NormalWord id' list
 
 readDollarBracedPart = readSingleQuoted <|> readDoubleQuoted <|>
                        readParamSubSpecialChar <|> readExtglob <|> readNormalDollar <|>
@@ -1197,14 +1197,14 @@ readDollarBracedPart = readSingleQuoted <|> readDoubleQuoted <|>
 readDollarBracedLiteral = do
     start <- startSpan
     vars <- (readBraceEscaped <|> ((\x -> [x]) <$> anyChar)) `reluctantlyTill1` bracedQuotable
-    id <- endSpan start
-    return $ T_Literal id $ concat vars
+    id' <- endSpan start
+    return $ T_Literal id' $ concat vars
 
 readParamSubSpecialChar = do
     start <- startSpan
     x <- many1 paramSubSpecialChars
-    id <- endSpan start
-    return $ T_ParamSubSpecialChar id x
+    id' <- endSpan start
+    return $ T_ParamSubSpecialChar id' x
 
 prop_readProcSub1 = isOk readProcSub "<(echo test | wc -l)"
 prop_readProcSub2 = isOk readProcSub "<(  if true; then true; fi )"
@@ -1218,8 +1218,8 @@ readProcSub = called "process substitution" $ do
     list <- readCompoundListOrEmpty
     void allspacing
     void (char ')')
-    id <- endSpan start
-    return $ T_ProcSub id dir list
+    id' <- endSpan start
+    return $ T_ProcSub id' dir list
 
 prop_readSingleQuoted = isOk readSingleQuoted "'foo bar'"
 prop_readSingleQuoted2 = isWarning readSingleQuoted "'foo bar\\'"
@@ -1233,22 +1233,22 @@ readSingleQuoted = called "single quoted string" $ do
     startPos <- getPosition
     void singleQuote
     s <- many readSingleQuotedPart
-    let string = concat s
+    let string'' = concat s
     endPos <- getPosition
     void (singleQuote <|> fail "Expected end of single quoted string")
 
     optional $ do
         c <- try . lookAhead $ suspectCharAfterQuotes <|> oneOf "'"
-        if not (null string) && isAlpha c && isAlpha (maybe (error "last: empty list") NE.last (NE.nonEmpty string))
+        if not (null string'') && isAlpha c && isAlpha (maybe (error "last: empty list") NE.last (NE.nonEmpty string''))
           then
             parseProblemAt endPos WarningC 1011
                 "This apostrophe terminated the single quoted string!"
           else
-            when ('\n' `elem` string && not ("\n" `isPrefixOf` string)) $
+            when ('\n' `elem` string'' && not ("\n" `isPrefixOf` string'')) $
                 suggestForgotClosingQuote startPos endPos "single quoted string"
 
-    id <- endSpan start
-    return (T_SingleQuoted id string)
+    id' <- endSpan start
+    return (T_SingleQuoted id' string'')
 
 readSingleQuotedLiteral = do
     void singleQuote
@@ -1259,9 +1259,9 @@ readSingleQuotedLiteral = do
 readSingleQuotedPart =
     readSingleEscaped
     <|> many1 (noneOf $ "'\\" ++ unicodeSingleQuotes)
-    <|> readUnicodeQuote
+    <|> readUnicodeQuote'
    where
-    readUnicodeQuote = do
+    readUnicodeQuote' = do
         pos <- getPosition
         x <- oneOf unicodeSingleQuotes
         parseProblemAt pos WarningC 1112
@@ -1287,7 +1287,7 @@ readBackTicked quoted = called "backtick expansion" $ do
     subString <- readGenericLiteral "`´"
     endPos <- getPosition
     backtick
-    id <- endSpan start
+    id' <- endSpan start
 
     optional $ do
         _ <- try . lookAhead $ suspectCharAfterQuotes
@@ -1296,7 +1296,7 @@ readBackTicked quoted = called "backtick expansion" $ do
 
     -- Result positions may be off due to escapes
     result <- subParse subStart (tryWithErrors subParser <|> return []) (unEscape subString)
-    return $ T_Backticked id result
+    return $ T_Backticked id' result
   where
     unEscape [] = []
     unEscape ('\\':'"':rest) | quoted = '"' : unEscape rest
@@ -1358,12 +1358,12 @@ readDoubleQuoted = called "double quoted string" $ do
     x <- many doubleQuotedPart
     endPos <- getPosition
     void (doubleQuote <|> fail "Expected end of double quoted string")
-    id <- endSpan start
+    id' <- endSpan start
     optional $ do
         void (try . lookAhead $ suspectCharAfterQuotes <|> oneOf "$\"")
         when (any hasLineFeed x && not (startsWithLineFeed x)) $
             suggestForgotClosingQuote startPos endPos "double quoted string"
-    return $ T_DoubleQuoted id x
+    return $ T_DoubleQuoted id' x
   where
     startsWithLineFeed (T_Literal _ ('\n':_):_) = True
     startsWithLineFeed _ = False
@@ -1376,22 +1376,22 @@ suggestForgotClosingQuote startPos endPos name = do
     parseProblemAt endPos InfoC 1079
         "This is actually an end quote, but due to next char it looks suspect."
 
-doubleQuotedPart = readDoubleLiteral <|> readDoubleQuotedDollar <|> readQuotedBackTicked <|> readUnicodeQuote
+doubleQuotedPart = readDoubleLiteral <|> readDoubleQuotedDollar <|> readQuotedBackTicked <|> readUnicodeQuote'
   where
-    readUnicodeQuote = do
+    readUnicodeQuote' = do
         pos <- getPosition
         start <- startSpan
         c <- oneOf unicodeDoubleQuotes
-        id <- endSpan start
+        id' <- endSpan start
         parseProblemAt pos WarningC 1111
             "This is a unicode quote. Delete and retype it (or ignore/singlequote for literal)."
-        return $ T_Literal id [c]
+        return $ T_Literal id' [c]
 
 readDoubleLiteral = do
     start <- startSpan
     s <- many1 readDoubleLiteralPart
-    id <- endSpan start
-    return $ T_Literal id (concat s)
+    id' <- endSpan start
+    return $ T_Literal id' (concat s)
 
 readDoubleLiteralPart = do
     x <- many1 (readDoubleEscaped <|> many1 (noneOf (doubleQuotableChars ++ unicodeDoubleQuotes)))
@@ -1400,8 +1400,8 @@ readDoubleLiteralPart = do
 readNormalLiteral end = do
     start <- startSpan
     s <- many1 (readNormalLiteralPart end)
-    id <- endSpan start
-    return $ T_Literal id (concat s)
+    id' <- endSpan start
+    return $ T_Literal id' (concat s)
 
 prop_readGlob1 = isOk readGlob "*"
 prop_readGlob2 = isOk readGlob "[^0-9]"
@@ -1418,8 +1418,8 @@ readGlob = readExtglob <|> readSimple <|> readClass <|> readGlobbyLiteral
         readSimple = do
             start <- startSpan
             c <- oneOf "*?"
-            id <- endSpan start
-            return $ T_Glob id [c]
+            id' <- endSpan start
+            return $ T_Glob id' [c]
         readClass = try $ do
             start <- startSpan
             void (char '[')
@@ -1428,8 +1428,8 @@ readGlob = readExtglob <|> readSimple <|> readClass <|> readGlobbyLiteral
             s <- many (predefined <|> readNormalLiteralPart "]" <|> globchars)
             guard $ not (null leadingBracket) || not (null s)
             void (char ']')
-            id <- endSpan start
-            return $ T_Glob id $ "[" ++ concat (negation:leadingBracket:s) ++ "]"
+            id'' <- endSpan start
+            return $ T_Glob id'' $ "[" ++ concat (negation:leadingBracket:s) ++ "]"
           where
            globchars = charToString $ oneOf $ "![" ++ extglobStartChars
            predefined = do
@@ -1442,8 +1442,8 @@ readGlob = readExtglob <|> readSimple <|> readClass <|> readGlobbyLiteral
         readGlobbyLiteral = do
             start <- startSpan
             c <- extglobStart <|> char '['
-            id <- endSpan start
-            return $ T_Literal id [c]
+            id1 <- endSpan start
+            return $ T_Literal id1 [c]
 
 readNormalLiteralPart customEnd =
     readNormalEscaped <|>
@@ -1500,27 +1500,27 @@ readExtglob = called "extglob" $ do
             return f
     contents <- readExtglobPart `sepBy` char '|'
     void (char ')')
-    id <- endSpan start
-    return $ T_Extglob id [c] contents
+    id' <- endSpan start
+    return $ T_Extglob id' [c] contents
 
 readExtglobPart = do
     start <- startSpan
     x <- many (readExtglobGroup <|> readNormalWordPart "" <|> readSpacePart <|> readExtglobLiteral)
-    id <- endSpan start
-    return $ T_NormalWord id x
+    id' <- endSpan start
+    return $ T_NormalWord id' x
   where
     readExtglobGroup = do
         void (char '(')
         start <- startSpan
         contents <- readExtglobPart `sepBy` char '|'
-        id <- endSpan start
+        id'' <- endSpan start
         void (char ')')
-        return $ T_Extglob id "" contents
+        return $ T_Extglob id'' "" contents
     readExtglobLiteral = do
         start <- startSpan
         str <- many1 (oneOf "<>#;&")
-        id <- endSpan start
-        return $ T_Literal id str
+        id1 <- endSpan start
+        return $ T_Literal id1 str
 
 
 readSingleEscaped = do
@@ -1632,8 +1632,8 @@ readDollarSingleQuote = called "$'..' expression" $ do
     void $ try $ string "$'"
     str <- readGenericLiteral "'"
     void (char '\'')
-    id <- endSpan start
-    return $ T_DollarSingleQuoted id str
+    id' <- endSpan start
+    return $ T_DollarSingleQuoted id' str
 
 prop_readDollarDoubleQuote = isOk readDollarDoubleQuote "$\"hello\""
 readDollarDoubleQuote = do
@@ -1643,8 +1643,8 @@ readDollarDoubleQuote = do
     void doubleQuote
     x <- many doubleQuotedPart
     void (doubleQuote <|> fail "Expected end of translated double quoted string")
-    id <- endSpan start
-    return $ T_DollarDoubleQuoted id x
+    id' <- endSpan start
+    return $ T_DollarDoubleQuoted id' x
 
 prop_readDollarArithmetic = isOk readDollarArithmetic "$(( 3 * 4 +5))"
 prop_readDollarArithmetic2 = isOk readDollarArithmetic "$(((3*4)+(1*2+(3-1))))"
@@ -1655,16 +1655,16 @@ readDollarArithmetic = called "$((..)) expression" $ do
     _ <- getPosition
     void (char ')')
     void (char ')' <|> fail "Expected a double )) to end the $((..))")
-    id <- endSpan start
-    return (T_DollarArithmetic id c)
+    id' <- endSpan start
+    return (T_DollarArithmetic id' c)
 
 readDollarBracket = called "$[..] expression" $ do
     start <- startSpan
     void (try (string "$["))
     c <- readArithmeticContents
     void (string "]")
-    id <- endSpan start
-    return (T_DollarBracket id c)
+    id' <- endSpan start
+    return (T_DollarBracket id' c)
 
 prop_readArithmeticExpression = isOk readArithmeticExpression "((a?b:c))"
 readArithmeticExpression = called "((..)) command" $ do
@@ -1672,9 +1672,9 @@ readArithmeticExpression = called "((..)) command" $ do
     void (try (string "(("))
     c <- readArithmeticContents
     void (string "))")
-    id <- endSpan start
+    id' <- endSpan start
     void spacing
-    return (T_Arithmetic id c)
+    return (T_Arithmetic id' c)
 
 -- If the next characters match prefix, try two different parsers and warn if the alternate parser had to be used
 readAmbiguous :: Monad m => String -> SCParser m p -> SCParser m p -> (SourcePos -> SCParser m ()) -> SCParser m p
@@ -1701,8 +1701,8 @@ readDollarBraceCommandExpansion = called "ksh-style ${ ..; } command expansion" 
     void allspacing
     term <- readTerm
     void (char '}' <|> fail "Expected } to end the ksh-style ${ ..; } command expansion")
-    id <- endSpan start
-    return $ T_DollarBraceCommandExpansion id (if c == '|' then Piped else Unpiped) term
+    id' <- endSpan start
+    return $ T_DollarBraceCommandExpansion id' (if c == '|' then Piped else Unpiped) term
 
 prop_readDollarBraced1 = isOk readDollarBraced "${foo//bar/baz}"
 prop_readDollarBraced2 = isOk readDollarBraced "${foo/'{cow}'}"
@@ -1713,8 +1713,8 @@ readDollarBraced = called "parameter expansion" $ do
     void (try (string "${"))
     word <- readDollarBracedWord
     void (char '}')
-    id <- endSpan start
-    return $ T_DollarBraced id True word
+    id' <- endSpan start
+    return $ T_DollarBraced id' True word
 
 prop_readDollarExpansion1 = isOk readDollarExpansion "$(echo foo; ls\n)"
 prop_readDollarExpansion2 = isOk readDollarExpansion "$(  )"
@@ -1724,8 +1724,8 @@ readDollarExpansion = called "command expansion" $ do
     void (try (string "$("))
     cmds <- readCompoundListOrEmpty
     void (char ')' <|> fail "Expected end of $(..) expression")
-    id <- endSpan start
-    return $ T_DollarExpansion id cmds
+    id' <- endSpan start
+    return $ T_DollarExpansion id' cmds
 
 prop_readDollarVariable = isOk readDollarVariable "$@"
 prop_readDollarVariable2 = isOk (readDollarVariable >> anyChar) "$?!"
@@ -1740,8 +1740,8 @@ readDollarVariable = do
 
     let singleCharred p = do
           value <- wrapString ((:[]) <$> p)
-          id <- endSpan start
-          return $ (T_DollarBraced id False value)
+          id' <- endSpan start
+          return $ (T_DollarBraced id' False value)
 
     let positional = do
           value <- singleCharred digit
@@ -1753,8 +1753,8 @@ readDollarVariable = do
 
     let regular = do
           value <- wrapString readVariableName
-          id <- endSpan start
-          return (T_DollarBraced id False value) `attempting` do
+          id'' <- endSpan start
+          return (T_DollarBraced id'' False value) `attempting` do
               void $ lookAhead $ char '['
               parseNoteAt pos ErrorC 1087 "Use braces when expanding arrays, e.g. ${array[idx]} (or ${var}[.. to quiet)."
 
@@ -1783,13 +1783,13 @@ prop_readDollarLonely5 = isOk readNormalWord "$\"str\""
 readDollarLonely quoted = do
     start <- startSpan
     void (char '$')
-    id <- endSpan start
+    id' <- endSpan start
     when quoted $ do
         isHack <- quoteForEscape
         when isHack $
-            parseProblemAtId id StyleC 1135
+            parseProblemAtId id' StyleC 1135
                 "Prefer escape over ending quote to make $ literal. Instead of \"It costs $\"5, use \"It costs \\$5\"."
-    return $ T_Literal id "$"
+    return $ T_Literal id' "$"
   where
     quoteForEscape = option False $ try . lookAhead $ do
         void (char '"')
@@ -1859,19 +1859,19 @@ readPendingHereDocs = do
     docs <- popPendingHereDocs
     mapM_ readDoc docs
   where
-    readDoc (HereDocPending id dashed quoted endToken ctx) =
+    readDoc (HereDocPending id' dashed quoted endToken ctx) =
       swapContext ctx $
       do
         docStartPos <- getPosition
-        (terminated, wasWarned, lines) <- readDocLines dashed endToken
+        (terminated, wasWarned, lines') <- readDocLines dashed endToken
         docEndPos <- getPosition
-        let hereData = unlines lines
+        let hereData = unlines lines'
         unless terminated $ do
             unless wasWarned $
-                debugHereDoc id endToken hereData
+                debugHereDoc id' endToken hereData
             fail "Here document was not correctly terminated"
         list <- parseHereData quoted (docStartPos, docEndPos) hereData
-        addToHereDocMap id list
+        addToHereDocMap id' list
 
     -- Read the lines making up the here doc. Returns (IsTerminated, Lines)
     readDocLines :: Monad m => Dashed -> String -> SCParser m (Bool, Bool, [String])
@@ -1951,8 +1951,8 @@ readPendingHereDocs = do
         return c
 
     parseHereData Quoted (start,end) hereData = do
-        id <- getNextIdBetween start end
-        return [T_Literal id hereData]
+        id'' <- getNextIdBetween start end
+        return [T_Literal id'' hereData]
 
     parseHereData Unquoted (startPos, _) hereData =
         subParse startPos readHereData hereData
@@ -1962,8 +1962,8 @@ readPendingHereDocs = do
     readHereLiteral = do
         start <- startSpan
         chars <- many1 $ noneOf "`$\\"
-        id <- endSpan start
-        return $ T_Literal id chars
+        id1 <- endSpan start
+        return $ T_Literal id1 chars
 
     debugHereDoc tokenId endToken doc
         | endToken `isInfixOf` doc =
@@ -1985,8 +1985,8 @@ readIoDuplicate = try $ do
     start <- startSpan
     op <- g_GREATAND <|> g_LESSAND
     target <- readIoVariable <|> digitsAndOrDash
-    id <- endSpan start
-    return $ T_IoDuplicate id op target
+    id' <- endSpan start
+    return $ T_IoDuplicate id' op target
   where
     -- either digits with optional dash, or a required dash
     digitsAndOrDash = do
@@ -2001,8 +2001,8 @@ readIoFile = called "redirection" $ do
     op <- readIoFileOp
     void spacing
     file <- readFilename
-    id <- endSpan start
-    return $ T_IoFile id op file
+    id' <- endSpan start
+    return $ T_IoFile id' op file
 
 readIoVariable = try $ do
     void (char '{')
@@ -2026,19 +2026,19 @@ readIoRedirect = do
     start <- startSpan
     n <- readIoSource
     redir <- readHereString <|> readHereDoc <|> readIoDuplicate <|> readIoFile
-    id <- endSpan start
+    id' <- endSpan start
     skipAnnotationAndWarn
     void spacing
-    return $ T_FdRedirect id n redir
+    return $ T_FdRedirect id' n redir
 
 prop_readHereString = isOk readHereString "<<< \"Hello $world\""
 readHereString = called "here string" $ do
     start <- startSpan
     void $ try $ string "<<<"
-    id <- endSpan start
+    id' <- endSpan start
     void spacing
     word <- readNormalWord
-    return $ T_HereString id word
+    return $ T_HereString id' word
 
 prop_readNewlineList1 = isOk readScript "&> /dev/null echo foo"
 readNewlineList =
@@ -2076,11 +2076,11 @@ readSeparatorOp = do
                       ]
 
                     void spacing
-                    pos <- getPosition
+                    pos' <- getPosition
                     void (char ';')
                     -- In case statements we might have foo & ;;
                     notFollowedBy2 $ char ';'
-                    parseProblemAt pos ErrorC 1045 "It's not 'foo &; bar', just 'foo & bar'."
+                    parseProblemAt pos' ErrorC 1045 "It's not 'foo &; bar', just 'foo & bar'."
                     return '&'
             ) <|> char ';' <|> char '&'
     end <- getPosition
@@ -2128,26 +2128,26 @@ readSimpleCommand = called "simple command" $ do
         id2 <- getNewIdFor id1
         return $ makeSimpleCommand id1 id2 prefix [] []
 
-      Just cmd -> do
-            validateCommand cmd
+      Just cmd' -> do
+            validateCommand cmd'
             -- We have to ignore possible parsing problems from the lookAhead parser
             firstArgument <- ignoreProblemsOf . optionMaybe . try . lookAhead $ readCmdWord
             suffix <- option [] $ getParser readCmdSuffix
                     -- If `export` or other modifier commands are called with `builtin` we have to look at the first argument
-                    (if isCommand ["builtin"] cmd then fromMaybe cmd firstArgument else cmd) [
+                    (if isCommand ["builtin"] cmd' then fromMaybe cmd' firstArgument else cmd') [
                         (["declare", "export", "local", "readonly", "typeset"], readModifierSuffix),
                         (["time"], readTimeSuffix),
                         (["let"], readLetSuffix),
                         (["eval"], readEvalSuffix)
                     ]
 
-            id1 <- getNextIdSpanningTokenList (prefix ++ (cmd:suffix))
+            id1 <- getNextIdSpanningTokenList (prefix ++ (cmd':suffix))
             id2 <- getNewIdFor id1
 
-            let result = makeSimpleCommand id1 id2 prefix [cmd] suffix
+            let result = makeSimpleCommand id1 id2 prefix [cmd'] suffix
             case () of
-                _ | isCommand ["source", "."] cmd -> readSource result
-                _ | isCommand ["trap"] cmd -> do
+                _ | isCommand ["source", "."] cmd' -> readSource result
+                _ | isCommand ["trap"] cmd' -> do
                         syntaxCheckTrap result
                         return result
                 _ -> return result
@@ -2181,8 +2181,8 @@ readSimpleCommand = called "simple command" $ do
             (start,_) <- getSpanForId (getId arg)
             subParse start (tryWithErrors (readCompoundListOrEmpty >> verifyEof) <|> return ()) str
 
-    commentWarning id =
-        parseProblemAtId id ErrorC 1127 "Was this intended as a comment? Use # in sh."
+    commentWarning id' =
+        parseProblemAtId id' ErrorC 1127 "Was this intended as a comment? Use # in sh."
 
     makeSimpleCommand id1 id2 prefix cmd suffix =
         let
@@ -2266,13 +2266,13 @@ readSource t@(T_Redirecting _ _ (T_SimpleCommand cmdId _ (cmd:args'))) = do
             _ -> return first
     getFile _ = Nothing
 
-    getSourcePath t =
-        case t of
+    getSourcePath t' =
+        case t' of
             SourcePath x -> Just x
             _ -> Nothing
 
-    getExternalSources t =
-        case t of
+    getExternalSources t'' =
+        case t'' of
             ExternalSources b -> Just b
             _ -> Nothing
 
@@ -2280,7 +2280,7 @@ readSource t@(T_Redirecting _ _ (T_SimpleCommand cmdId _ (cmd:args'))) = do
     -- This affects `$foo/bar` but not `${foo}-dir/bar` or `/foo/$file`
     stripDynamicPrefix word =
         case getWordParts word of
-            exp : rest | isStringExpansion exp -> do
+            exp' : rest | isStringExpansion exp' -> do
                 str <- getLiteralString (T_NormalWord (Id 0) rest)
                 guard $ "/" `isPrefixOf` str
                 return $ "." ++ str
@@ -2309,9 +2309,9 @@ readPipeline = do
 
 readBanged parser = do
     _ <- getPosition
-    (T_Bang id) <- g_Bang
+    (T_Bang id') <- g_Bang
     next <- readBanged parser
-    return $ T_Banged id next
+    return $ T_Banged id' next
  <|> parser
 
 prop_readAndOr = isOk readAndOr "grep -i lol foo || exit 1"
@@ -2331,8 +2331,8 @@ readAndOr = do
         chainl1 readPipeline $ do
             op <- g_AND_IF <|> g_OR_IF
             readLineBreak
-            return $ case op of T_AND_IF id -> T_AndIf id
-                                T_OR_IF  id -> T_OrIf id
+            return $ case op of T_AND_IF id' -> T_AndIf id'
+                                T_OR_IF  id'' -> T_OrIf id''
                                 _ -> error "readAndOr: unexpected value"
 
     return $ if null annotations
@@ -2354,12 +2354,12 @@ readTerm = do
     readTerm' current =
         do
             (sep, (start, end)) <- readSeparator
-            id <- getNextIdBetween start end
-            more <- option (T_EOF id) readAndOr
-            case more of (T_EOF _) -> return [transformWithSeparator id sep current]
+            id' <- getNextIdBetween start end
+            more <- option (T_EOF id') readAndOr
+            case more of (T_EOF _) -> return [transformWithSeparator id' sep current]
                          _         -> do
                                     list <- readTerm' more
-                                    return (transformWithSeparator id sep current : list)
+                                    return (transformWithSeparator id' sep current : list)
           <|>
             return [current]
       where
@@ -2371,9 +2371,9 @@ readPipeSequence = do
     start <- startSpan
     (cmds, pipes) <- sepBy1WithSeparators (readBanged readCommand)
                         (readPipe `thenSkip` (spacing >> readLineBreak))
-    id <- endSpan start
+    id' <- endSpan start
     void spacing
-    return $ T_Pipeline id pipes cmds
+    return $ T_Pipeline id' pipes cmds
   where
     sepBy1WithSeparators p s = do
         let elems = (\x -> ([x], [])) <$> p
@@ -2387,9 +2387,9 @@ readPipe = do
     start <- startSpan
     void (char '|')
     qualifier <- string "&" <|> return ""
-    id <- endSpan start
+    id' <- endSpan start
     void spacing
-    return $ T_Pipe id ('|':qualifier)
+    return $ T_Pipe id' ('|':qualifier)
 
 readCommand = choice [
     readCompoundCommand,
@@ -2438,9 +2438,9 @@ readIfClause = called "if expression" $ do
                parseProblemAt pos ErrorC 1046 "Couldn't find 'fi' for this 'if'."
                parseProblem ErrorC 1047 "Expected 'fi' matching previously mentioned 'if'."
                return "Expected 'fi'"
-    id <- endSpan start
+    id' <- endSpan start
 
-    return $ T_IfExpression id ((condition, action):elifs) elses
+    return $ T_IfExpression id' ((condition, action):elifs) elses
 
 
 verifyNotEmptyIf s =
@@ -2509,9 +2509,9 @@ readSubshell = called "explicit subshell" $ do
     list <- readCompoundList
     void allspacing
     void (char ')' <|> fail "Expected ) closing the subshell")
-    id <- endSpan start
+    id' <- endSpan start
     void spacing
-    return $ T_Subshell id list
+    return $ T_Subshell id' list
 
 prop_readBraceGroup = isOk readBraceGroup "{ a; b | c | d; e; }"
 prop_readBraceGroup2 = isWarning readBraceGroup "{foo;}"
@@ -2530,9 +2530,9 @@ readBraceGroup = called "brace group" $ do
     void $ char '}' <|> do
                parseProblem ErrorC 1056 "Expected a '}'. If you have one, try a ; or \\n in front of it."
                fail "Missing '}'"
-    id <- endSpan start
+    id' <- endSpan start
     void spacing
-    return $ T_BraceGroup id list
+    return $ T_BraceGroup id' list
 
 prop_readBatsTest1 = isOk readBatsTest "@test 'can parse' {\n  true\n}"
 prop_readBatsTest2 = isOk readBatsTest "@test random text !(@*$Y&! {\n  true\n}"
@@ -2545,8 +2545,8 @@ readBatsTest = called "bats @test" $ do
     name <- readBatsName
     void spacing
     test <- readBraceGroup
-    id <- endSpan start
-    return $ T_BatsTest id name test
+    id' <- endSpan start
+    return $ T_BatsTest id' name test
   where
     readBatsName = do
         line <- try . lookAhead $ many1 $ noneOf "\n"
@@ -2564,8 +2564,8 @@ readWhileClause = called "while loop" $ do
     kwId <- getId <$> g_While
     condition <- readTerm
     statements <- readDoGroup kwId
-    id <- endSpan start
-    return $ T_WhileExpression id condition statements
+    id' <- endSpan start
+    return $ T_WhileExpression id' condition statements
 
 prop_readUntilClause = isOk readUntilClause "until kill -0 $PID; do sleep 1; done"
 readUntilClause = called "until loop" $ do
@@ -2573,8 +2573,8 @@ readUntilClause = called "until loop" $ do
     kwId <- getId <$> g_Until
     condition <- readTerm
     statements <- readDoGroup kwId
-    id <- endSpan start
-    return $ T_UntilExpression id condition statements
+    id' <- endSpan start
+    return $ T_UntilExpression id' condition statements
 
 readDoGroup kwId = do
     optional (do
@@ -2619,11 +2619,11 @@ prop_readForClause12 = isWarning readForClause "for $a in *; do echo \"$a\"; don
 prop_readForClause13 = isOk readForClause "for foo\nin\\\n  bar\\\n  baz\ndo true; done"
 readForClause = called "for loop" $ do
     _ <- getPosition
-    (T_For id) <- g_For
+    (T_For id') <- g_For
     void spacing
-    readArithmetic id <|> readRegular id
+    readArithmetic id' <|> readRegular id'
   where
-    readArithmetic id = called "arithmetic for condition" $ do
+    readArithmetic id'' = called "arithmetic for condition" $ do
         readArithmeticDelimiter '(' "Missing second '(' to start arithmetic for ((;;)) loop"
         x <- readArithmeticContents
         void (char ';' >> spacing)
@@ -2634,8 +2634,8 @@ readForClause = called "for loop" $ do
         readArithmeticDelimiter ')' "Missing second ')' to terminate 'for ((;;))' loop condition"
         void spacing
         optional $ readSequentialSep >> spacing
-        group <- readBraced <|> readDoGroup id
-        return $ T_ForArithmetic id x y z group
+        group <- readBraced' <|> readDoGroup id''
+        return $ T_ForArithmetic id'' x y z group
 
     -- For c='(' read "((" and be lenient about spaces
     readArithmeticDelimiter c msg = do
@@ -2649,32 +2649,32 @@ readForClause = called "for loop" $ do
         unless (null sp) $
             parseProblemAtWithEnd startPos endPos ErrorC 1138 $ "Remove spaces between " ++ [c,c] ++ " in arithmetic for loop."
 
-    readBraced = do
+    readBraced' = do
         (T_BraceGroup _ list) <- readBraceGroup
         return list
 
-    readRegular id = do
+    readRegular id1 = do
         acceptButWarn (char '$') ErrorC 1086
             "Don't use $ on the iterator name in for loops."
         name <- readVariableName `thenSkip` allspacing
         values <- readInClause <|> (optional readSequentialSep >> return [])
-        group <- readBraced <|> readDoGroup id
-        return $ T_ForIn id name values group
+        group <- readBraced' <|> readDoGroup id1
+        return $ T_ForIn id1 name values group
 
 prop_readSelectClause1 = isOk readSelectClause "select foo in *; do echo $foo; done"
 prop_readSelectClause2 = isOk readSelectClause "select foo; do echo $foo; done"
 readSelectClause = called "select loop" $ do
-    (T_Select id) <- g_Select
+    (T_Select id') <- g_Select
     void spacing
     typ <- readRegular
-    group <- readDoGroup id
-    typ id group
+    group <- readDoGroup id'
+    typ id' group
   where
     readRegular = do
         name <- readVariableName
         void spacing
         values <- readInClause <|> (readSequentialSep >> return [])
-        return $ \id group -> (return $ T_SelectIn id name values group)
+        return $ \id'' group -> (return $ T_SelectIn id'' name values group)
 
 readInClause = do
     void g_In
@@ -2706,8 +2706,8 @@ readCaseClause = called "case expression" $ do
     readLineBreak
     list <- readCaseList
     void (g_Esac <|> fail "Expected 'esac' to close the case statement")
-    id <- endSpan start
-    return $ T_CaseExpression id word list
+    id' <- endSpan start
+    return $ T_CaseExpression id' word list
 
 readCaseList = many readCaseItem
 
@@ -2760,8 +2760,8 @@ readFunctionDefinition = called "function" $ do
     void allspacing
     void (lookAhead $ oneOf "{(") <|> parseProblem ErrorC 1064 "Expected a { to open the function definition."
     group <- readBraceGroup <|> readSubshell
-    id <- endSpan start
-    return $ functionSignature id group
+    id' <- endSpan start
+    return $ functionSignature id' group
   where
     readFunctionSignature =
         readWithFunction <|> readWithoutFunction
@@ -2772,19 +2772,19 @@ readFunctionDefinition = called "function" $ do
                        whitespace
             void spacing
             name <- (:) <$> extendedFunctionStartChars <*> many extendedFunctionChars
-            spaces <- spacing
+            spaces' <- spacing
             hasParens <- wasIncluded readParens
-            when (not hasParens && null spaces) $
+            when (not hasParens && null spaces') $
                 acceptButWarn (lookAhead (oneOf "{("))
                     ErrorC 1095 "You need a space or linefeed between the function name and body."
-            return $ \id -> T_Function id (FunctionKeyword True) (FunctionParentheses hasParens) name
+            return $ \id'' -> T_Function id'' (FunctionKeyword True) (FunctionParentheses hasParens) name
 
         readWithoutFunction = try $ do
             name <- (:) <$> functionStartChars <*> many functionChars
             guard $ name /= "time"  -- Interferes with time ( foo )
             void spacing
             readParens
-            return $ \id -> T_Function id (FunctionKeyword False) (FunctionParentheses True) name
+            return $ \id1 -> T_Function id1 (FunctionKeyword False) (FunctionParentheses True) name
 
         readParens = do
             void g_Lparen
@@ -2821,17 +2821,17 @@ readCoProc = called "coproc" $ do
                 body <- readBody readCompoundCommand
                 return (Just var, body)
             ]
-        id <- endSpan start
-        return $ T_CoProc id var body
+        id' <- endSpan start
+        return $ T_CoProc id' var body
     readSimpleCoProc start = do
         body <- readBody readSimpleCommand
-        id <- endSpan start
-        return $ T_CoProc id Nothing body
+        id'' <- endSpan start
+        return $ T_CoProc id'' Nothing body
     readBody parser = do
         start <- startSpan
         body <- parser
-        id <- endSpan start
-        return $ T_CoProcBody id body
+        id1 <- endSpan start
+        return $ T_CoProcBody id1 body
 
 readPattern = (readPatternWord `thenSkip` spacing) `sepBy1` (char '|' `thenSkip` spacing)
 
@@ -2839,7 +2839,7 @@ prop_readConditionCommand = isOk readConditionCommand "[[ x ]] > foo 2>&1"
 readConditionCommand = do
     cmd <- readCondition
     redirs <- many readIoRedirect
-    id <- getNextIdSpanningTokenList (cmd:redirs)
+    id' <- getNextIdSpanningTokenList (cmd:redirs)
 
     pos <- getPosition
     hasDashAo <- isFollowedBy $ do
@@ -2857,7 +2857,7 @@ readConditionCommand = do
         posEnd <- getPosition
         parseProblemAtWithEnd pos posEnd ErrorC 1140 "Unexpected parameters after condition. Missing &&/||, or bad expression?"
 
-    return $ T_Redirecting id redirs cmd
+    return $ T_Redirecting id' redirs cmd
   where
     alt "or" = "||"
     alt "-o" = "||"
@@ -2882,14 +2882,14 @@ readCompoundCommand = do
         readFunctionDefinition
         ]
     redirs <- many readIoRedirect
-    id <- getNextIdSpanningTokenList (cmd:redirs)
+    id' <- getNextIdSpanningTokenList (cmd:redirs)
     optional . lookAhead $ do
         notFollowedBy2 $ choice [readKeyword, g_Lbrace]
         pos <- getPosition
         skipMany1 readNormalWord
         posEnd <- getPosition
         parseProblemAtWithEnd pos posEnd ErrorC 1141 "Unexpected tokens after compound command. Bad redirection or missing ;/&&/||/|?"
-    return $ T_Redirecting id redirs cmd
+    return $ T_Redirecting id' redirs cmd
 
 
 readCompoundList = readTerm
@@ -2918,8 +2918,8 @@ readLetSuffix = many1 (readIoRedirect <|> try readLetExpression <|> readCmdWord)
     readLetExpression = do
         startPos <- getPosition
         expression <- readStringForParser readCmdWord
-        let (unQuoted, newPos) = kludgeAwayQuotes expression startPos
-        subParse newPos (readArithmeticContents <* eof) unQuoted
+        let (unQuoted, newPos') = kludgeAwayQuotes expression startPos
+        subParse newPos' (readArithmeticContents <* eof) unQuoted
 
     kludgeAwayQuotes :: String -> SourcePos -> (String, SourcePos)
     kludgeAwayQuotes s p =
@@ -2954,8 +2954,8 @@ readStringForParser parser = do
 readLiteralForParser parser = do
     start <- startSpan
     str <- readStringForParser parser
-    id <- endSpan start
-    return $ T_Literal id str
+    id' <- endSpan start
+    return $ T_Literal id' str
 
 prop_readAssignmentWord = isOk readAssignmentWord "a=42"
 prop_readAssignmentWord2 = isOk readAssignmentWord "b=(1 2 3)"
@@ -2975,7 +2975,7 @@ readAssignmentWord = readAssignmentWordExt True
 readWellFormedAssignment = readAssignmentWordExt False
 readAssignmentWordExt lenient = called "variable assignment" $ do
     -- Parse up to and including the = in a 'try'
-    (id, variable, op, indices) <- try $ do
+    (id', variable, op, indices) <- try $ do
         start <- startSpan
         _ <- getPosition
         -- Check for a leading $ at parse time, to warn for $foo=(bar) which
@@ -2988,7 +2988,7 @@ readAssignmentWordExt lenient = called "variable assignment" $ do
         indices <- many readArrayIndex
         hasLeftSpace <- fmap (not . null) spacing
         _ <- getPosition
-        id <- endSpan start
+        id'' <- endSpan start
         op <- readAssignmentOp
         _ <- getPosition
 
@@ -3002,7 +3002,7 @@ readAssignmentWordExt lenient = called "variable assignment" $ do
             -- Fail so that this is not parsed as an assignment.
             fail ""
         -- At this point we know for sure.
-        return (id, variable, op, indices)
+        return (id'', variable, op, indices)
 
     rightPosStart <- getPosition
     hasRightSpace <- fmap (not . null) spacing
@@ -3015,7 +3015,7 @@ readAssignmentWordExt lenient = called "variable assignment" $ do
             parseProblemAtWithEnd rightPosStart rightPosEnd WarningC 1007
                 "Remove space after = if trying to assign a value (for empty string, use var='' ... )."
         value <- readEmptyLiteral
-        return $ T_Assignment id op variable indices value
+        return $ T_Assignment id' op variable indices value
       else do
         optional $ do
             void $ lookAhead $ char '='
@@ -3023,7 +3023,7 @@ readAssignmentWordExt lenient = called "variable assignment" $ do
 
         value <- readArray <|> readNormalWord
         void spacing
-        return $ T_Assignment id op variable indices value
+        return $ T_Assignment id' op variable indices value
   where
     readAssignmentOp = do
         -- This is probably some kind of ascii art border
@@ -3035,8 +3035,8 @@ readAssignmentWordExt lenient = called "variable assignment" $ do
 
 readEmptyLiteral = do
     start <- startSpan
-    id <- endSpan start
-    return $ T_Literal id ""
+    id' <- endSpan start
+    return $ T_Literal id' ""
 
 readArrayIndex = do
     start <- startSpan
@@ -3044,8 +3044,8 @@ readArrayIndex = do
     pos <- getPosition
     str <- readStringForParser readIndexSpan
     void (char ']')
-    id <- endSpan start
-    return $ T_UnparsedIndex id pos str
+    id' <- endSpan start
+    return $ T_UnparsedIndex id' pos str
 
 readArray :: Monad m => SCParser m Token
 readArray = called "array assignment" $ do
@@ -3056,10 +3056,10 @@ readArray = called "array assignment" $ do
         void $ lookAhead $ char '('
         parseProblemAt opening ErrorC 1116 "Missing $ on a $((..)) expression? (or use ( ( for arrays)."
     void allspacing
-    words <- readElement `reluctantlyTill` char ')'
+    words' <- readElement `reluctantlyTill` char ')'
     void (char ')' <|> fail "Expected ) to close array assignment")
-    id <- endSpan start
-    return $ T_Array id words
+    id' <- endSpan start
+    return $ T_Array id' words'
   where
     readElement = (readIndexed <|> readRegular) `thenSkip` allspacing
     readIndexed = do
@@ -3069,35 +3069,35 @@ readArray = called "array assignment" $ do
             void (char '=')
             return x
         value <- readRegular <|> nothing
-        id <- endSpan start
-        return $ T_IndexedElement id index value
+        id'' <- endSpan start
+        return $ T_IndexedElement id'' index value
     readRegular = readArray <|> readNormalWord
 
     nothing = do
         start <- startSpan
-        id <- endSpan start
-        return $ T_Literal id ""
+        id1 <- endSpan start
+        return $ T_Literal id1 ""
 
 tryToken s t = try $ do
     start <- startSpan
     void (string s)
-    id <- endSpan start
+    id' <- endSpan start
     void spacing
-    return $ t id
+    return $ t id'
 
 redirToken c t = try $ do
     start <- startSpan
     void (char c)
-    id <- endSpan start
+    id' <- endSpan start
     notFollowedBy2 $ char '('
-    return $ t id
+    return $ t id'
 
 tryWordToken s t = tryParseWordToken s t `thenSkip` spacing
 tryParseWordToken keyword t = try $ do
     pos <- getPosition
     start <- startSpan
     str <- anycaseString keyword
-    id <- endSpan start
+    id' <- endSpan start
 
     optional $ do
         c <- try . lookAhead $ anyChar
@@ -3114,7 +3114,7 @@ tryParseWordToken keyword t = try $ do
         parseProblemAt pos ErrorC 1081 $
             "Scripts are case sensitive. Use '" ++ keyword ++ "', not '" ++ str ++ "' (or quote if literal)."
         fail ""
-    return $ t id
+    return $ t id'
 
 anycaseString =
     mapM anycaseChar
@@ -3151,20 +3151,20 @@ g_Lbrace = tryWordToken "{" T_Lbrace
 g_Rbrace = do -- handled specially due to ksh echo "${ foo; }bar"
     start <- startSpan
     void (char '}')
-    id <- endSpan start
-    return $ T_Rbrace id
+    id' <- endSpan start
+    return $ T_Rbrace id'
 
 g_Lparen = tryToken "(" T_Lparen
 g_Rparen = tryToken ")" T_Rparen
 g_Bang = do
     start <- startSpan
     void (char '!')
-    id <- endSpan start
+    id' <- endSpan start
     void spacing1 <|> do
         pos <- getPosition
         parseProblemAt pos ErrorC 1035
             "You are missing a required space after the !."
-    return $ T_Bang id
+    return $ T_Bang id'
 
 g_Semi = do
     notFollowedBy2 g_DSEMI
@@ -3190,10 +3190,10 @@ readShebang = do
     anyShebang <|> try readMissingBang <|> withHeader
     skipMany linewhitespace
     str <- many $ noneOf "\r\n"
-    id <- endSpan start
+    id' <- endSpan start
     optional carriageReturn
     optional linefeed
-    return $ T_Literal id str
+    return $ T_Literal id' str
   where
     anyShebang = choice $ map try [
         readCorrect,
@@ -3206,8 +3206,8 @@ readShebang = do
     readSwapped = do
         start <- startSpan
         void (string "!#")
-        id <- endSpan start
-        parseProblemAtId id ErrorC 1084
+        id'' <- endSpan start
+        parseProblemAtId id'' ErrorC 1084
             "Use #!, not !#, for the shebang."
 
     skipSpaces = fmap (not . null) $ many linewhitespace
@@ -3275,28 +3275,28 @@ readConfigFile filename = do
     shouldIgnore <- Mr.asks ignoreRC
     if shouldIgnore then return [] else read' filename
   where
-    read' filename = do
+    read' filename' = do
         sys <- Mr.asks systemInterface
-        contents <- system $ siGetConfig sys filename
+        contents <- system $ siGetConfig sys filename'
         case contents of
             Nothing -> return []
             Just (file, str) -> readConfig file str
 
-    readConfig filename contents = do
-        result <- lift $ runParserT readConfigKVs initialUserState filename contents
+    readConfig filename'' contents = do
+        result <- lift $ runParserT readConfigKVs initialUserState filename'' contents
         case result of
-            Right result ->
-                return result
+            Right result' ->
+                return result'
 
             Left err -> do
-                parseProblem ErrorC 1134 $ errorFor filename err
+                parseProblem ErrorC 1134 $ errorFor filename'' err
                 return []
 
-    errorFor filename err =
+    errorFor filename1 err =
         let line = "line " ++ (show . sourceLine $ errorPos err)
             suggestion = getStringFromParsec $ errorMessages err
         in
-            "Failed to process " ++ (e4m filename) ++ ", " ++ line ++ ": "
+            "Failed to process " ++ (e4m filename1) ++ ", " ++ line ++ ": "
                 ++ suggestion
 
 prop_readConfigKVs1 = isOk readConfigKVs "disable=1234"
@@ -3332,7 +3332,7 @@ readScriptFile sourced = do
     withAnnotations rcAnnotations $ do
         hasBom <- wasIncluded readUtf8Bom
         shebang <- readShebang <|> readEmptyLiteral
-        let shebangString = case shebang of { (T_Literal _ shebangString) -> shebangString; _ -> error "readScriptFile: unexpected value" }
+        let shebangString = case shebang of { (T_Literal _ shebangString') -> shebangString'; _ -> error "readScriptFile: unexpected value" }
         void allspacing
         annotationStart <- startSpan
         fileAnnotations <- readAnnotations
@@ -3354,17 +3354,17 @@ readScriptFile sourced = do
             if ignoreShebang || isValidShell (executableFromShebang shebangString) /= Just False
               then do
                     commands <- readCompoundListOrEmpty
-                    id <- endSpan start
+                    id' <- endSpan start
                     readPendingHereDocs
                     verifyEof
                     let script = T_Annotation annotationId annotations $
-                                    T_Script id shebang commands
+                                    T_Script id' shebang commands
                     userstate <- getState
                     reparseIndices $ reattachHereDocs script (hereDocMap userstate)
                 else do
                     skipMany anyChar
-                    id <- endSpan start
-                    return $ T_Script id shebang []
+                    id'' <- endSpan start
+                    return $ T_Script id'' shebang []
 
   where
     verifyShebang pos s = do
@@ -3412,13 +3412,13 @@ readScript = readScriptFile False
 
 -- Interactively run a specific parser in ghci:
 -- debugParse readSimpleCommand "echo 'hello world'"
-debugParse p string = runIdentity $ do
-    (res, _) <- runParser testEnvironment p "-" string
+debugParse p string'' = runIdentity $ do
+    (res, _) <- runParser testEnvironment p "-" string''
     return res
 
 -- Interactively run the complete parser in ghci:
 -- debugParseScript "#!/bin/bash\necho 'Hello World'\n"
-debugParseScript string =
+debugParseScript string'' =
     result {
         -- Remove the noisiest parts
         prTokenPositions = Map.fromList [
@@ -3436,7 +3436,7 @@ debugParseScript string =
     result = runIdentity $
         parseScript (mockedSystemInterface []) $ newParseSpec {
             psFilename = "debug",
-            psScript = string
+            psScript = string''
         }
 
 testEnvironment =
@@ -3455,9 +3455,9 @@ isNotOk p s =   parsesCleanly p s == Nothing     -- The string does not parse
 
 -- If the parser matches the string, return Right [ParseNotes+ParseProblems]
 -- If it does not match the string,  return Left  [ParseProblems]
-getParseOutput parser string = runIdentity $ do
+getParseOutput parser string'' = runIdentity $ do
     (res, systemState) <- runParser testEnvironment
-                            (parser >> eof >> getState) "-" string
+                            (parser >> eof >> getState) "-" string''
     return $ case res of
         Right userState ->
             Right $ parseNotes userState ++ parseProblems systemState
@@ -3465,8 +3465,8 @@ getParseOutput parser string = runIdentity $ do
 
 -- If the parser matches the string, return Just whether it was clean (without emitting suggestions)
 -- Otherwise, Nothing
-parsesCleanly parser string =
-    case getParseOutput parser string of
+parsesCleanly parser string'' =
+    case getParseOutput parser string'' of
         Right list -> Just $ null list
         Left _ -> Nothing
 
@@ -3550,24 +3550,24 @@ reparseIndices root = process root
     process = analyze blank blank f
     associative = getAssociativeArrays root
     isAssociative s = s `elem` associative
-    f (T_Assignment id mode name indices value) = do
+    f (T_Assignment id' mode name indices value) = do
         newIndices <- mapM (fixAssignmentIndex name) indices
         newValue <- case value of
-            (T_Array id2 words) -> do
-                newWords <- mapM (fixIndexElement name) words
+            (T_Array id2 words') -> do
+                newWords <- mapM (fixIndexElement name) words'
                 return $ T_Array id2 newWords
             x -> return x
-        return $ T_Assignment id mode name newIndices newValue
-    f (TA_Variable id name indices) = do
+        return $ T_Assignment id' mode name newIndices newValue
+    f (TA_Variable id'' name indices) = do
         newIndices <- mapM (fixAssignmentIndex name) indices
-        return $ TA_Variable id name newIndices
+        return $ TA_Variable id'' name newIndices
     f t = return t
 
     fixIndexElement name word =
         case word of
-            T_IndexedElement id indices value -> do
+            T_IndexedElement id1 indices value -> do
                 new <- mapM (fixAssignmentIndex name) indices
-                return $ T_IndexedElement id new value
+                return $ T_IndexedElement id1 new value
             _ -> return word
 
     fixAssignmentIndex name word =
@@ -3582,12 +3582,12 @@ reparseIndices root = process root
         then subParse pos (called "associative array index" $ readIndexSpan) src
         else subParse pos (called "arithmetic array index expression" $ optional space >> readArithmeticContents) src
 
-reattachHereDocs root map =
+reattachHereDocs root map' =
     doTransform f root
   where
-    f t@(T_HereDoc id dash quote string []) = fromMaybe t $ do
-        list <- Map.lookup id map
-        return $ T_HereDoc id dash quote string list
+    f t@(T_HereDoc id' dash quote string'' []) = fromMaybe t $ do
+        list <- Map.lookup id' map'
+        return $ T_HereDoc id' dash quote string'' list
     f t = t
 
 toPositionedComment :: ParseNote -> PositionedComment
@@ -3635,13 +3635,13 @@ tryWithErrors parser = do
     pos <- getPosition
     result <- lift $ runParserT (setPosition pos >> getResult parser) userstate (sourceName pos) input
     case result of
-        Right (result, endPos, endInput, endState) -> do
+        Right (result', endPos, endInput, endState) -> do
             -- 'many' objects if we don't consume anything at all, so read a dummy value
             void anyChar <|> eof
             putState endState
             setPosition endPos
             setInput endInput
-            return result
+            return result'
 
         Left err -> do
             newContext <- getCurrentContexts

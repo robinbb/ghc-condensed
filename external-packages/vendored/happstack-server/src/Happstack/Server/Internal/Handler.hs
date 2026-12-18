@@ -185,7 +185,7 @@ consumeChunksImpl str
       getTrailer s = L.splitAt index s
           where index | crlfLC `L.isPrefixOf` s = 2
                       | otherwise = let iscrlf = L.zipWith (\a b -> a == '\r' && b == '\n') s . L.tail $ s
-                                        i = case elemIndex True $ zipWith (&&) iscrlf (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty iscrlf)))) of { Just i -> i; _ -> error "getTrailer: unexpected value" }
+                                        i = case elemIndex True $ zipWith (&&) iscrlf (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty iscrlf)))) of { Just i' -> i'; _ -> error "getTrailer: unexpected value" }
                                     in fromIntegral $ i+4
 
 crlfLC :: L.ByteString

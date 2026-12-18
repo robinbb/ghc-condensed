@@ -16,7 +16,7 @@ main = do
         --let n = (read arg) - 1 
         let n = 80
         let init = listArray (0,n) (repeat 1.0)
-        let (v, u) = case drop 19 $ iterate (eval_AtA_times_u n) init of { v:u:_ -> (v, u); _ -> error "main: unexpected value" }
+        let (v, u) = case drop 19 $ iterate (eval_AtA_times_u n) init of { v':u':_ -> (v', u'); _ -> error "main: unexpected value" }
         let vBv = sum [(u!i)*(v!i) |i<-[0..n]]
         let vv  = sum [(v!i)*(v!i) |i<-[0..n]]
         print $ sqrt (vBv/vv)

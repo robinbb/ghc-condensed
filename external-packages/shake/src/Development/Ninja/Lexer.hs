@@ -133,12 +133,12 @@ lexerLoop c_x | (c,x) <- list0 c_x = case c of
     '\n' -> lexerLoop x
     ' ' -> lexBind $ dropSpace x
     '#' -> lexerLoop $ dropWhile0 (/= '\n') x
-    'b' | Just x <- strip "uild " x -> lexBuild x
-    'r' | Just x <- strip "ule " x -> lexRule x
-    'd' | Just x <- strip "efault " x -> lexDefault x
-    'p' | Just x <- strip "ool " x -> lexPool x
-    'i' | Just x <- strip "nclude " x -> lexInclude x
-    's' | Just x <- strip "ubninja " x -> lexSubninja x
+    'b' | Just x' <- strip "uild " x -> lexBuild x'
+    'r' | Just x'' <- strip "ule " x -> lexRule x''
+    'd' | Just x1 <- strip "efault " x -> lexDefault x1
+    'p' | Just x2 <- strip "ool " x -> lexPool x2
+    'i' | Just x3 <- strip "nclude " x -> lexInclude x3
+    's' | Just x4 <- strip "ubninja " x -> lexSubninja x4
     '\0' -> []
     _ -> lexDefine c_x
     where
@@ -155,15 +155,15 @@ lexBind c_x | (c,x) <- list0 c_x = case c of
 
 lexBuild :: Str0 -> [Lexeme]
 lexBuild x
-    | (outputs,x) <- lexxExprs True x
-    , (rule,x) <- span0 isVarDot $ jumpCont $ dropSpace x
-    , (deps,x) <- lexxExprs False $ dropSpace x
-    = LexBuild outputs rule deps : lexerLoop x
+    | (outputs,x') <- lexxExprs True x
+    , (rule,x'') <- span0 isVarDot $ jumpCont $ dropSpace x'
+    , (deps,x1) <- lexxExprs False $ dropSpace x''
+    = LexBuild outputs rule deps : lexerLoop x1
 
 lexDefault :: Str0 -> [Lexeme]
 lexDefault x
-    | (files,x) <- lexxExprs False x
-    = LexDefault files : lexerLoop x
+    | (files,x') <- lexxExprs False x
+    = LexDefault files : lexerLoop x'
 
 lexRule, lexPool, lexInclude, lexSubninja, lexDefine :: Str0 -> [Lexeme]
 lexRule = lexxName LexRule
@@ -174,10 +174,10 @@ lexDefine = lexxBind LexDefine
 
 lexxBind :: (Str -> Expr -> Lexeme) -> Str0 -> [Lexeme]
 lexxBind ctor x
-    | (var,x) <- span0 isVarDot x
-    , ('=',x) <- list0 $ jumpCont $ dropSpace x
-    , (exp,x) <- lexxExpr False False $ jumpCont $ dropSpace x
-    = ctor var exp : lexerLoop x
+    | (var,x') <- span0 isVarDot x
+    , ('=',x'') <- list0 $ jumpCont $ dropSpace x'
+    , (exp,x1) <- lexxExpr False False $ jumpCont $ dropSpace x''
+    = ctor var exp : lexerLoop x1
 lexxBind _ x = error $ "Ninja parse failed when parsing binding, " ++ show (take0 100 x)
 
 lexxFile :: (Expr -> Lexeme) -> Str0 -> [Lexeme]
@@ -193,18 +193,18 @@ lexxName ctor x
 
 lexxExprs :: Bool -> Str0 -> ([Expr], Str0)
 lexxExprs stopColon x = case lexxExpr stopColon True x of
-    (a,c_x) | c <- head0 c_x, x <- tail0 c_x -> case c of
-        ' ' -> add a $ lexxExprs stopColon $ dropSpace x
-        ':' | stopColon -> new a x
+    (a,c_x) | c <- head0 c_x, x' <- tail0 c_x -> case c of
+        ' ' -> add a $ lexxExprs stopColon $ dropSpace x'
+        ':' | stopColon -> new a x'
         _ | stopColon -> error "Ninja parsing, expected a colon"
-        '\r' -> new a $ dropN x
-        '\n' -> new a x
+        '\r' -> new a $ dropN x'
+        '\n' -> new a x'
         '\0' -> new a c_x
         _ -> error "Ninja parsing, unexpected expression"
     where
-        new a x = add a ([], x)
-        add (Exprs []) x = x
-        add a (as,x) = (a:as,x)
+        new a x'' = add a ([], x'')
+        add (Exprs []) x1 = x1
+        add a (as,x2) = (a:as,x2)
 
 
 {-# NOINLINE lexxExpr #-}
@@ -219,19 +219,19 @@ lexxExpr stopColon stopSpace = first exprs . f
             (True , False) -> \x -> x <= ':' && (x == ':'             || x == '$' || x == '\r' || x == '\n' || x == '\0')
             (False, True ) -> \x -> x <= '$' && (            x == ' ' || x == '$' || x == '\r' || x == '\n' || x == '\0')
             (False, False) -> \x -> x <= '$' && (                        x == '$' || x == '\r' || x == '\n' || x == '\0')
-        f x = case break00 special x of (a,x) -> if BS.null a then g x else Lit a $: g x
+        f x = case break00 special x of (a,x') -> if BS.null a then g x' else Lit a $: g x'
 
         x $: (xs,y) = (x:xs,y)
 
         g x | head0 x /= '$' = ([], x)
-        g x | c_x <- tail0 x, (c,x) <- list0 c_x = case c of
-            '$' -> Lit (BS.singleton '$') $: f x
-            ' ' -> Lit (BS.singleton ' ') $: f x
-            ':' -> Lit (BS.singleton ':') $: f x
-            '\n' -> f $ dropSpace x
-            '\r' -> f $ dropSpace $ dropN x
-            '{' | (name,x) <- span0 isVarDot x, not $ BS.null name, ('}',x) <- list0 x -> Var name $: f x
-            _ | (name,x) <- span0 isVar c_x, not $ BS.null name -> Var name $: f x
+        g x | c_x <- tail0 x, (c,x'') <- list0 c_x = case c of
+            '$' -> Lit (BS.singleton '$') $: f x''
+            ' ' -> Lit (BS.singleton ' ') $: f x''
+            ':' -> Lit (BS.singleton ':') $: f x''
+            '\n' -> f $ dropSpace x''
+            '\r' -> f $ dropSpace $ dropN x''
+            '{' | (name,x1) <- span0 isVarDot x'', not $ BS.null name, ('}',x2) <- list0 x1 -> Var name $: f x2
+            _ | (name,x3) <- span0 isVar c_x, not $ BS.null name -> Var name $: f x3
             _ -> error "Ninja parsing, unexpect $ followed by unexpected stuff"
 
 jumpCont :: Str0 -> Str0
@@ -247,8 +247,8 @@ jumpCont o
 splitLineCont :: Str0 -> (Str, Str0)
 splitLineCont x = first BS.concat $ f x
     where
-        f x = if not $ endsDollar a then ([a], b) else let (c,d) = f $ dropSpace b in (BS.init a : c, d)
-            where (a,b) = splitLineCR x
+        f x' = if not $ endsDollar a then ([a], b) else let (c,d) = f $ dropSpace b in (BS.init a : c, d)
+            where (a,b) = splitLineCR x'
 
 splitLineCR :: Str0 -> (Str, Str0)
 splitLineCR x = if BS.singleton '\r' `BS.isSuffixOf` a then (BS.init a, dropN b) else (a, dropN b)

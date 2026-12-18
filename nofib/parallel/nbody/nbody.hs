@@ -85,7 +85,7 @@ compute vecList tag =
              (strt,end) = Array.bounds vecList
 
              accel :: Float3D -> (Array.Array Int Float3D) -> Float3D
-             accel vector vecList =
+             accel vector vecList' =
 
              -- Manually inlining to see if the tuples unbox:
                 let (# sx,sy,sz #) = loop strt 0 0 0
@@ -93,7 +93,7 @@ compute vecList tag =
                       | i == end = (# ax,ay,az #)
                       | otherwise =
                        let ( x,y,z )    = vector
-                           ( x',y',z' ) = vecList Array.! i
+                           ( x',y',z' ) = vecList' Array.! i
 
                            (# dx,dy,dz #) = (# x'-x, y'-y, z'-z #)
                            eps = 0.005

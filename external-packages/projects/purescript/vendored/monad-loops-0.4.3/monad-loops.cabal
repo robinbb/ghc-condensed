@@ -32,7 +32,7 @@ Flag base4
 Library
   hs-source-dirs:       src
   if impl(ghc >= 7)
-    ghc-options:        -Wall -Wno-name-shadowing
+    ghc-options:        -Wall
   exposed-modules:      Control.Monad.Loops
   if flag(base4)
     cpp-options:        -Dbase4

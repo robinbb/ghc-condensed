@@ -455,7 +455,7 @@ cvtDec (TH.PatSynD nm args dir pat)
        ; returnJustLA $ Hs.ValD noExtField $ PatSynBind noExtField $
            PSB noAnn nm' args' pat' dir' }
   where
-    cvtArgs (TH.PrefixPatSyn args) = Hs.PrefixCon noExtField <$> mapM vNameN args
+    cvtArgs (TH.PrefixPatSyn args'') = Hs.PrefixCon noExtField <$> mapM vNameN args''
     cvtArgs (TH.InfixPatSyn a1 a2) = Hs.InfixCon noExtField <$> vNameN a1 <*> vNameN a2
     cvtArgs (TH.RecordPatSyn sels)
       = do { let mk_fld = fldNameN (nameBase nm)
@@ -709,10 +709,10 @@ cvtConstr parent_con do_con_name (ForallC tvs ctxt con)
     -- but it doesn't seem to matter.
     add_forall :: [LHsTyVarBndr Hs.Specificity GhcPs] -> LHsContext GhcPs
                -> ConDecl GhcPs -> ConDecl GhcPs
-    add_forall tvs' cxt' con@(ConDeclGADT { con_outer_bndrs = L l outer_bndrs
+    add_forall tvs' cxt' con''@(ConDeclGADT { con_outer_bndrs = L l outer_bndrs
                                           , con_inner_bndrs = inner_bndrs
                                           , con_mb_cxt = cxt })
-      = con { con_outer_bndrs = L l outer_bndrs'
+      = con'' { con_outer_bndrs = L l outer_bndrs'
             , con_inner_bndrs = inner_bndrs
             , con_mb_cxt = add_cxt cxt' cxt }
       where
@@ -724,8 +724,8 @@ cvtConstr parent_con do_con_name (ForallC tvs ctxt con)
 
         outer_exp_tvs = hsOuterExplicitBndrs outer_bndrs
 
-    add_forall tvs' cxt' con@(ConDeclH98 { con_ex_tvs = ex_tvs, con_mb_cxt = cxt })
-      = con { con_forall = not (null all_tvs)
+    add_forall tvs' cxt' con1@(ConDeclH98 { con_ex_tvs = ex_tvs, con_mb_cxt = cxt })
+      = con1 { con_forall = not (null all_tvs)
             , con_ex_tvs = all_tvs
             , con_mb_cxt = add_cxt cxt' cxt }
       where
@@ -733,16 +733,16 @@ cvtConstr parent_con do_con_name (ForallC tvs ctxt con)
 
 cvtConstr _ do_con_name (GadtC c strtys ty) = case nonEmpty c of
     Nothing -> failWith GadtNoCons
-    Just c -> do
-        { c'      <- mapM do_con_name c
+    Just c'' -> do
+        { c'      <- mapM do_con_name c''
         ; args    <- mapM cvt_arg strtys
         ; ty'     <- cvtType ty
         ; mk_gadt_decl c' (PrefixConGADT noExtField args) ty'}
 
 cvtConstr parent_con do_con_name (RecGadtC c varstrtys ty) = case nonEmpty c of
     Nothing -> failWith RecGadtNoCons
-    Just c -> do
-        { c'       <- mapM do_con_name c
+    Just c'' -> do
+        { c'       <- mapM do_con_name c''
         ; ty'      <- cvtType ty
         ; rec_flds <- mapM (cvt_id_arg parent_con) varstrtys
         ; lrec_flds <- returnLA rec_flds
@@ -906,11 +906,11 @@ cvtPragmaD (SpecialiseInstP ty)
        ; returnJustLA $ Hs.SigD noExtField $
          SpecInstSig (noAnn, (SourceText $ fsLit "{-# SPECIALISE")) ty' }
 
-cvtPragmaD (SpecialiseEP ty_bndrs tm_bndrs exp inline phases)
+cvtPragmaD (SpecialiseEP ty_bndrs tm_bndrs exp'' inline phases)
   = do { ty_bndrs' <- traverse cvtTvs ty_bndrs
        ; tm_bndrs' <- mapM cvtRuleBndr tm_bndrs
        ; let ip = cvtInlinePhases inline phases
-       ; exp'      <- cvtl exp
+       ; exp'      <- cvtl exp''
        ; let bndrs' = RuleBndrs { rb_ext = noAnn, rb_tyvs = ty_bndrs', rb_tmvs = tm_bndrs' }
        ; returnJustLA $ Hs.SigD noExtField $
            SpecSigE noAnn bndrs' exp' ip
@@ -937,8 +937,8 @@ cvtPragmaD (RuleP nm ty_bndrs tm_bndrs lhs rhs phases)
 
           }
 
-cvtPragmaD (AnnP target exp)
-  = do { exp' <- cvtl exp
+cvtPragmaD (AnnP target exp'')
+  = do { exp' <- cvtl exp''
        ; target' <- case target of
          ModuleAnnotation  -> return ModuleAnnProvenance
          TypeAnnotation n  -> do
@@ -1078,15 +1078,15 @@ cvtl e = wrapLA (cvt e)
     cvt (AppE e1 e2)   = do { e1' <- parenthesizeHsExpr opPrec <$> cvtl e1
                             ; e2' <- parenthesizeHsExpr appPrec <$> cvtl e2
                             ; return $ HsApp noExtField e1' e2' }
-    cvt (AppTypeE e t) = do { e' <- parenthesizeHsExpr opPrec <$> cvtl e
+    cvt (AppTypeE e'' t) = do { e' <- parenthesizeHsExpr opPrec <$> cvtl e''
                             ; t' <- parenthesizeHsType appPrec <$> cvtType t
                             ; return $ HsAppType noAnn e'
                                      $ mkHsWildCardBndrs t' }
-    cvt (LamE [] e)    = cvt e -- Degenerate case. We convert the body as its
+    cvt (LamE [] e3)    = cvt e3 -- Degenerate case. We convert the body as its
                                -- own expression to avoid pretty-printing
                                -- oddities that can result from zero-argument
                                -- lambda expressions. See #13856.
-    cvt (LamE ps e)    = do { ps' <- cvtPats ps; e' <- cvtl e
+    cvt (LamE ps e4)    = do { ps' <- cvtPats ps; e' <- cvtl e4
                             ; let pats = map (parenthesizePat appPrec) ps'
                             ; th_origin <- getOrigin
                             ; wrapParLA (HsLam noAnn LamSingle . mkMatchGroup th_origin noAnn)
@@ -1103,17 +1103,17 @@ cvtl e = wrapLA (cvt e)
                        }
     cvt (TupE es)        = cvt_tup es Boxed
     cvt (UnboxedTupE es) = cvt_tup es Unboxed
-    cvt (UnboxedSumE e alt arity) = do { e' <- cvtl e
+    cvt (UnboxedSumE e5 alt arity) = do { e' <- cvtl e5
                                        ; unboxedSumChecks alt arity
                                        ; return $ ExplicitSum noAnn alt arity e'}
     cvt (CondE x y z)  = do { x' <- cvtl x; y' <- cvtl y; z' <- cvtl z;
                             ; return $ mkHsIf x' y' z' noAnn }
     cvt (MultiIfE alts) = case nonEmpty alts of
         Nothing -> failWith MultiWayIfWithoutAlts
-        Just alts -> HsMultiIf noAnn <$> traverse cvtpair alts
-    cvt (LetE ds e)    = do { ds' <- cvtLocalDecs LetExpression ds
-                            ; e' <- cvtl e; return $ HsLet noAnn  ds' e'}
-    cvt (CaseE e ms)   = do { e' <- cvtl e; ms' <- mapM (cvtMatch CaseAlt) ms
+        Just alts' -> HsMultiIf noAnn <$> traverse cvtpair alts'
+    cvt (LetE ds e6)    = do { ds' <- cvtLocalDecs LetExpression ds
+                            ; e' <- cvtl e6; return $ HsLet noAnn  ds' e'}
+    cvt (CaseE e7 ms)   = do { e' <- cvtl e7; ms' <- mapM (cvtMatch CaseAlt) ms
                             ; th_origin <- getOrigin
                             ; wrapParLA (HsCase noAnn e' . mkMatchGroup th_origin noAnn) ms' }
     cvt (DoE ss)       = cvtHsDo DoExpr ss
@@ -1164,14 +1164,14 @@ cvtl e = wrapLA (cvt e)
                                             _ -> mkLHsPar x'
                               ; cvtOpApp x'' s y } --  Note [Converting UInfix]
 
-    cvt (ParensE e)      = do { e' <- cvtl e; return $ gHsPar e' }
-    cvt (SigE e t)       = do { e' <- cvtl e; t' <- cvtSigType t
+    cvt (ParensE e8)      = do { e' <- cvtl e8; return $ gHsPar e' }
+    cvt (SigE e9 t)       = do { e' <- cvtl e9; t' <- cvtSigType t
                               ; let pe = parenthesizeHsExpr sigPrec e'
                               ; return $ ExprWithTySig noAnn pe (mkHsWildCardBndrs t') }
     cvt (RecConE c flds) = do { c' <- cNameN c
                               ; flds' <- mapM (cvtFld (wrapParLA mkFieldOcc)) flds
                               ; return $ mkRdrRecordCon c' (HsRecFields noAnn flds' Nothing)}
-    cvt (RecUpdE e flds) = do { e' <- cvtl e
+    cvt (RecUpdE e10 flds) = do { e' <- cvtl e10
                               ; flds'
                                   <- mapM (cvtFld (wrapParLA mkFieldOcc))
                                            flds
@@ -1179,7 +1179,7 @@ cvtl e = wrapLA (cvt e)
                                          RegularRecUpdFields
                                            { xRecUpdFields = noExtField
                                            , recUpdFields  = flds' } }
-    cvt (StaticE e)      = fmap (HsStatic noAnn) $ cvtl e
+    cvt (StaticE e11)      = fmap (HsStatic noAnn) $ cvtl e11
     cvt (UnboundVarE s)  = do -- Use of 'vcName' here instead of 'vName' is
                               -- important, because UnboundVarE may contain
                               -- constructor names - see #14627.
@@ -1187,14 +1187,14 @@ cvtl e = wrapLA (cvt e)
                               ; wrapParLA mkHsVar s' }
     cvt (LabelE s)       = return $ HsOverLabel NoSourceText (packHText s)
     cvt (ImplicitParamVarE n) = do { n' <- ipName n; return $ HsIPVar noExtField n' }
-    cvt (GetFieldE exp f) = do { e' <- cvtl exp
+    cvt (GetFieldE exp' f) = do { e' <- cvtl exp'
                                ; return $ HsGetField noExtField e'
                                          (L noSrcSpanA (DotFieldOcc noAnn (L noSrcSpanA (FieldLabelString (packHText f))))) }
     cvt (ProjectionE xs) = return $ HsProjection noAnn $ fmap
                                          (DotFieldOcc noAnn . L noSrcSpanA . FieldLabelString  . packHText) xs
-    cvt (TypedSpliceE e) = do { e' <- parenthesizeHsExpr appPrec <$> cvtl e
+    cvt (TypedSpliceE e12) = do { e' <- parenthesizeHsExpr appPrec <$> cvtl e12
                               ; return $ HsTypedSplice noExtField (HsTypedSpliceExpr noAnn e') }
-    cvt (TypedBracketE e) = do { e' <- cvtl e
+    cvt (TypedBracketE e13) = do { e' <- cvtl e13
                                ; return $ HsTypedBracket noAnn e' }
     cvt (TypeE t) = do { t' <- cvtType t
                        ; return $ HsEmbTy noAnn (mkHsWildCardBndrs t') }
@@ -1343,8 +1343,8 @@ cvtOpApp x op y
 cvtHsDo :: HsDoFlavour -> [TH.Stmt] -> CvtM (HsExpr GhcPs)
 cvtHsDo do_or_lc stmts = case nonEmpty stmts of
     Nothing -> failWith EmptyStmtListInDoBlock
-    Just stmts -> do
-        { stmts' <- traverse cvtStmt stmts
+    Just stmts1 -> do
+        { stmts' <- traverse cvtStmt stmts1
         ; let stmts'' = NE.init stmts'
               last' = NE.last stmts'
 
@@ -1367,8 +1367,8 @@ cvtStmt (TH.LetS ds)   = do { ds' <- cvtLocalDecs LetBinding ds
                             ; returnLA $ LetStmt noAnn ds' }
 cvtStmt (TH.ParS dss)  = case nonEmpty dss of
     Nothing -> failWith EmptyParStmt
-    Just dss -> do
-      { dss' <- mapM cvt_one dss
+    Just dss'' -> do
+      { dss' <- mapM cvt_one dss''
       ; returnLA $ ParStmt noExtField dss' noExpr noSyntaxExpr }
   where
     cvt_one ds = do { ds' <- cvtStmts ds
@@ -1387,7 +1387,7 @@ cvtMatch ctxt (TH.Match p body decs)
 cvtGuard :: TH.Body -> CvtM (NonEmpty (LGRHS GhcPs (LHsExpr GhcPs)))
 cvtGuard (GuardedB pairs) = case nonEmpty pairs of
     Nothing -> failWith EmptyGuard
-    Just pairs -> traverse cvtpair pairs
+    Just pairs' -> traverse cvtpair pairs'
 cvtGuard (NormalB e)      = do { e' <- cvtl e
                                ; g' <- returnLA $ GRHS noAnn [] e'; return (g' :| []) }
 
@@ -1664,7 +1664,7 @@ cvtTypeKind :: TypeOrKind -> TH.Type -> CvtM (LHsType GhcPs)
 cvtTypeKind typeOrKind ty
   = do { (head_ty, tys') <- split_ty_app ty
        ; let m_normals = mapM extract_normal tys'
-                                where extract_normal (HsValArg _ ty) = Just ty
+                                where extract_normal (HsValArg _ ty'') = Just ty''
                                       extract_normal _ = Nothing
 
        ; case head_ty of
@@ -1735,11 +1735,11 @@ cvtTypeKind typeOrKind ty
                          ; lnm' <- returnLA nm'
                          ; mk_apps (HsTyVar noAnn prom lnm') tys'}
 
-           ForallT tvs cxt ty
+           ForallT tvs cxt ty2
              | null tys'
              -> do { tvs' <- cvtTvs tvs
                    ; cxt' <- cvtContext funPrec cxt
-                   ; ty'  <- cvtType ty
+                   ; ty'  <- cvtType ty2
                    ; loc <- getL
                    ; let loc' = noAnnSrcSpan loc
                    ; let tele   = mkHsForAllInvisTele noAnn tvs'
@@ -1748,17 +1748,17 @@ cvtTypeKind typeOrKind ty
 
                    ; return hs_ty }
 
-           ForallVisT tvs ty
+           ForallVisT tvs ty3
              | null tys'
              -> do { tvs' <- cvtTvs tvs
-                   ; ty'  <- cvtType ty
+                   ; ty'  <- cvtType ty3
                    ; loc  <- getL
                    ; let loc' = noAnnSrcSpan loc
                    ; let tele = mkHsForAllVisTele noAnn tvs'
                    ; pure $ mkHsForAllTy loc' tele ty' }
 
-           SigT ty ki
-             -> do { ty' <- cvtType ty
+           SigT ty4 ki
+             -> do { ty' <- cvtType ty4
                    ; ki' <- cvtKind ki
                    ; mk_apps (HsKindSig noAnn ty' ki') tys'
                    }
@@ -1947,8 +1947,8 @@ split_ty_app :: TH.Type -> CvtM (TH.Type, [LHsTypeArg GhcPs])
 split_ty_app ty = go ty []
   where
     go (AppT f a) as' = do { a' <- cvtType a; go f (HsValArg noExtField a':as') }
-    go (AppKindT ty ki) as' = do { ki' <- cvtKind ki
-                                 ; go ty (HsTypeArg noAnn ki' : as') }
+    go (AppKindT ty' ki) as' = do { ki' <- cvtKind ki
+                                 ; go ty' (HsTypeArg noAnn ki' : as') }
     go (ParensT t) as' = do { loc <- getL; go t (HsArgPar loc: as') }
     go f as           = return (f,as)
 
@@ -2217,8 +2217,8 @@ thRdrName :: SrcSpan -> OccName.NameSpace -> String -> TH.NameFlavour -> RdrName
 -- The strict applications ensure that any buried exceptions get forced
 thRdrName loc ctxt_ns th_occ th_name
   = case th_name of
-     TH.NameG th_ns pkg mod -> thOrigOrExactRdrName th_occ th_ns pkg mod
-     TH.NameQ mod  -> (mkRdrQual  $! mk_mod mod) $! occ
+     TH.NameG th_ns pkg mod' -> thOrigOrExactRdrName th_occ th_ns pkg mod'
+     TH.NameQ mod''  -> (mkRdrQual  $! mk_mod mod'') $! occ
      TH.NameL uniq -> nameRdrName $! (((Name.mkInternalName $! mk_uniq (fromInteger uniq)) $! occ) loc)
      TH.NameU uniq -> nameRdrName $! (((Name.mkSystemNameAt $! mk_uniq (fromInteger uniq)) $! occ) loc)
      TH.NameS      -> thUnqualRdrName occ
@@ -2263,10 +2263,10 @@ In TH, original names arise from name quotation, e.g.
 NB. You likely want to use thOrigOrExactRdrName instead of thOrigRdrName.
 -}
 thOrigRdrName :: String -> TH.NameSpace -> PkgName -> ModName -> RdrName
-thOrigRdrName occ th_ns pkg mod = (mkOrig $! mod') $! occ'
+thOrigRdrName occ th_ns pkg mod'' = (mkOrig $! mod') $! occ'
   where
     occ' = mk_occ (mk_ghc_ns th_ns) occ
-    mod' = mkModule (mk_pkg pkg) (mk_mod mod)
+    mod' = mkModule (mk_pkg pkg) (mk_mod mod'')
 
 {- Note [Pretty-printing known original names]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2292,12 +2292,12 @@ possible.
 --
 -- See Note [Pretty-printing known original names] for the rationale.
 thOrigOrExactRdrName :: String -> TH.NameSpace -> PkgName -> ModName -> RdrName
-thOrigOrExactRdrName occ th_ns pkg mod = knownOrigToExactRdrName (thOrigRdrName occ th_ns pkg mod)
+thOrigOrExactRdrName occ th_ns pkg mod' = knownOrigToExactRdrName (thOrigRdrName occ th_ns pkg mod')
 
 -- Convert known Orig names to Exact names, leaving all other names intact.
 knownOrigToExactRdrName :: RdrName -> RdrName
-knownOrigToExactRdrName (Orig mod occ)
-  | Just name <- isKnownOrigName_maybe mod occ
+knownOrigToExactRdrName (Orig mod' occ)
+  | Just name <- isKnownOrigName_maybe mod' occ
   = nameRdrName name
 knownOrigToExactRdrName rdr = rdr
 
@@ -2312,7 +2312,7 @@ thUnqualRdrName occ =
 thRdrNameGuesses :: TH.Name -> [RdrName]
 thRdrNameGuesses (TH.Name occ flavour)
   -- This special case for NameG ensures that we don't generate duplicates in the output list
-  | TH.NameG th_ns pkg mod <- flavour = [ thOrigOrExactRdrName occ_str th_ns pkg mod ]
+  | TH.NameG th_ns pkg mod' <- flavour = [ thOrigOrExactRdrName occ_str th_ns pkg mod' ]
   | otherwise                         = [ thRdrName noSrcSpan gns occ_str flavour
                                         | gns <- guessed_nss]
   where
@@ -2335,7 +2335,7 @@ mk_ghc_ns TH.VarName       = OccName.varName
 mk_ghc_ns (TH.FldName con) = OccName.fieldName (fsLit con)
 
 mk_mod :: TH.ModName -> ModuleName
-mk_mod mod = mkModuleName (TH.modString mod)
+mk_mod mod' = mkModuleName (TH.modString mod')
 
 mk_pkg :: TH.PkgName -> Unit
 mk_pkg pkg = stringToUnit (TH.pkgString pkg)

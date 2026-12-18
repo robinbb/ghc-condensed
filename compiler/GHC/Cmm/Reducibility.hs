@@ -111,7 +111,7 @@ inflate :: Label -> CGraph -> CmmGraph
 inflate entry cg = CmmGraph entry graph
   where graph = GMany NothingO body NothingO
         body :: LabelMap CmmBlock
-        body = foldl (\map block -> mapInsert (entryLabel block) block map) mapEmpty $
+        body = foldl (\map' block -> mapInsert (entryLabel block) block map') mapEmpty $
                blocks super
         super = case labNodes cg of
                   [(_, s)] -> s
@@ -213,11 +213,11 @@ changeBlockLabels f block = blockJoin entry' middle exit'
 -- of its uses) with a fresh label.
 
 relabel :: CmmSuper -> UniqDSM CmmSuper
-relabel node = do
-     finite_map <- foldM addPair mapEmpty $ definedLabels node
-     return $ changeLabels (labelChanger finite_map) node
+relabel super = do
+     finite_map <- foldM addPair mapEmpty $ definedLabels super
+     return $ changeLabels (labelChanger finite_map) super
   where addPair :: LabelMap Label -> Label -> UniqDSM (LabelMap Label)
-        addPair map old = do new <- newBlockId
-                             return $ mapInsert old new map
+        addPair map' old = do new <- newBlockId
+                              return $ mapInsert old new map'
         labelChanger :: LabelMap Label -> (Label -> Label)
         labelChanger mapping = \lbl -> mapFindWithDefault lbl lbl mapping

@@ -101,11 +101,11 @@ data Str = Str String | BS BS.ByteString | LBS LBS.ByteString | Unit deriving (E
 strTrim :: Str -> Str
 strTrim (Str x) = Str $ trim x
 strTrim (BS x) = BS $ fst $ BS.spanEnd isSpace $ BS.dropWhile isSpace x
-strTrim (LBS x) = LBS $ trimEnd $ LBS.dropWhile isSpace x
+strTrim (LBS x) = LBS $ trimEnd' $ LBS.dropWhile isSpace x
     where
-        trimEnd x = case LBS.uncons x of
-            Just (c, x2) | isSpace c -> trimEnd x2
-            _ -> x
+        trimEnd' x' = case LBS.uncons x' of
+            Just (c, x2) | isSpace c -> trimEnd' x2
+            _ -> x'
 strTrim Unit = Unit
 
 
@@ -155,18 +155,18 @@ removeOptionShell params@Params{..} call
     | Shell `elem` opts = do
         -- put our UserCommand first, as the last one wins, and ours is lowest priority
         let userCmdline = unwords $ prog : args
-        params <- pure params{opts = UserCommand userCmdline : filter (/= Shell) opts}
+        params' <- pure params{opts = UserCommand userCmdline : filter (/= Shell) opts}
 
-        prog <- liftIO $ if isFSATrace params then copyFSABinary prog else pure prog
-        let realCmdline = unwords $ prog : args
+        prog' <- liftIO $ if isFSATrace params' then copyFSABinary prog else pure prog
+        let realCmdline = unwords $ prog' : args
         if not isWindows then
-            call params{prog = "/bin/sh", args = ["-c",realCmdline]}
+            call params'{prog = "/bin/sh", args = ["-c",realCmdline]}
         else
             -- On Windows the Haskell behaviour isn't that clean and is very fragile, so we try and do better.
             runWithTempDir $ \dir -> do
                 let file = dir </> "s.bat"
                 writeFile' file realCmdline
-                call params{prog = "cmd.exe", args = ["/d/q/c",file]}
+                call params'{prog = "cmd.exe", args = ["/d/q/c",file]}
     | otherwise = call params
 
 
@@ -206,8 +206,8 @@ removeOptionFSATrace params@Params{..} call
         liftIO $ errorIO "Asyncronous process execution combined with FSATrace is not support"
     | otherwise = runWithTempFile $ \file -> do
         liftIO $ writeFile file "" -- ensures even if we fail before fsatrace opens the file, we can still read it
-        params <- liftIO $ fsaParams file params
-        res <- call params{opts = UserCommand (showCommandForUser2 prog args) : filter (not . isFSAOptions) opts}
+        params' <- liftIO $ fsaParams file params
+        res <- call params'{opts = UserCommand (showCommandForUser2 prog args) : filter (not . isFSAOptions) opts}
         fsaResBS <- liftIO $ parseFSA <$> BS.readFile file
         let fsaRes = map (fmap UTF8.toString) fsaResBS
         pure $ flip map res $ \case
@@ -217,9 +217,9 @@ removeOptionFSATrace params@Params{..} call
     where
         fsaFlags = lastDef "rwmdqt" [x | FSAOptions x <- opts]
 
-        fsaParams file Params{..} = do
-            prog <- copyFSABinary prog
-            pure params{prog = "fsatrace", args = fsaFlags : file : "--" : prog : args }
+        fsaParams file Params{prog = prog0, args = args0} = do
+            prog' <- copyFSABinary prog0
+            pure params{prog = "fsatrace", args = fsaFlags : file : "--" : prog' : args0 }
 
 
 isFSAOptions FSAOptions{} = True
@@ -232,7 +232,7 @@ isResultFSATrace _ = False
 addFSAOptions :: String -> [CmdOption] -> [CmdOption]
 addFSAOptions x opts | any isFSAOptions opts = map f opts
     where f (FSAOptions y) = FSAOptions $ nubOrd $ y ++ x
-          f x = x
+          f x' = x'
 addFSAOptions x opts = FSAOptions x : opts
 
 
@@ -261,20 +261,20 @@ parseFSA = mapMaybe (f . dropR) . BS.lines
     where
         -- deal with CRLF on Windows
         dropR x = case BS.unsnoc x of
-            Just (x, '\r') -> x
+            Just (x', '\r') -> x'
             _ -> x
 
         f x
-            | Just (k, x) <- BS.uncons x
-            , Just ('|', x) <- BS.uncons x =
+            | Just (k, x'') <- BS.uncons x
+            , Just ('|', x1) <- BS.uncons x'' =
                 case k of
-                    'w' -> Just $ FSAWrite x
-                    'r' -> Just $ FSARead  x
-                    'd' -> Just $ FSADelete x
-                    'm' | (xs, ys) <- BS.break (== '|') x, Just ('|',ys) <- BS.uncons ys ->
-                        Just $ FSAMove xs ys
-                    'q' -> Just $ FSAQuery x
-                    't' -> Just $ FSATouch x
+                    'w' -> Just $ FSAWrite x1
+                    'r' -> Just $ FSARead  x1
+                    'd' -> Just $ FSADelete x1
+                    'm' | (xs, ys) <- BS.break (== '|') x1, Just ('|',ys') <- BS.uncons ys ->
+                        Just $ FSAMove xs ys'
+                    'q' -> Just $ FSAQuery x1
+                    't' -> Just $ FSATouch x1
                     _ -> Nothing
             | otherwise = Nothing
 
@@ -321,9 +321,9 @@ commandExplicitAction oparams = do
             pure res
 
         fixPaths cwd xs = liftIO $ do
-            xs<- pure $ map toStandard xs
-            xs<- pure $ filter (\x -> any (`isPrefixOf` x) shakeLintInside) xs
-            mapM (\x -> fromMaybe x <$> makeRelativeEx cwd x) xs
+            xs'<- pure $ map toStandard xs
+            xs''<- pure $ filter (\x -> any (`isPrefixOf` x) shakeLintInside) xs'
+            mapM (\x -> fromMaybe x <$> makeRelativeEx cwd x) xs''
 
         fsalint act = do
             ResultFSATrace xs : res <- act params{opts = addFSAOptions "rwm" opts, results = ResultFSATrace [] : results}
@@ -335,7 +335,7 @@ commandExplicitAction oparams = do
             trackWrite =<< fixPaths cwd =<< existing writer xs
             pure res
 
-    skipper $ tracker $ \params -> verboser $ tracer $ commandExplicitIO params
+    skipper $ tracker $ \params' -> verboser $ tracer $ commandExplicitIO params'
 
 
 defaultTraced :: Params -> String
@@ -347,7 +347,7 @@ defaultTraced Params{..} = takeBaseName $ if Shell `elem` opts then fst (word1 p
 
 -- | Given a very explicit set of CmdOption, translate them to a General.Process structure
 commandExplicitIO :: Partial => Params -> IO [Result]
-commandExplicitIO params = removeOptionShell params $ \params -> removeOptionFSATrace params $ \Params{..} -> do
+commandExplicitIO params = removeOptionShell params $ \params' -> removeOptionFSATrace params' $ \Params{..} -> do
     let (grabStdout, grabStderr) = both or $ unzip $ flip map results $ \case
             ResultStdout{} -> (True, False)
             ResultStderr{} -> (False, True)
@@ -410,13 +410,13 @@ commandExplicitIO params = removeOptionShell params $ \params -> removeOptionFSA
     if exit == ExitSuccess || ResultCode ExitSuccess `elem` results then
         mapM (\f -> f dur pid exit) resultBuild
      else do
-        exceptionBuffer <- readBuffer exceptionBuffer
+        exceptionBuffer' <- readBuffer exceptionBuffer
         let captured = ["Stderr" | optWithStderr] ++ ["Stdout" | optWithStdout]
         cwd <- case optCwd of
             Nothing -> pure ""
             Just v -> do
-                v <- canonicalizePath v `catchIO` const (pure v)
-                pure $ "Current directory: " ++ v ++ "\n"
+                v' <- canonicalizePath v `catchIO` const (pure v)
+                pure $ "Current directory: " ++ v' ++ "\n"
         liftIO $ errorIO $
             "Development.Shake." ++ funcName ++ ", system command failed\n" ++
             "Command line: " ++ optRealCommand ++ "\n" ++
@@ -424,8 +424,8 @@ commandExplicitIO params = removeOptionShell params $ \params -> removeOptionFSA
             cwd ++
             "Exit code: " ++ show (case exit of ExitFailure i -> i; _ -> 0) ++ "\n" ++
             if null captured then "Stderr not captured because WithStderr False was used\n"
-            else if null exceptionBuffer then intercalate " and " captured ++ " " ++ (if length captured == 1 then "was" else "were") ++ " empty"
-            else intercalate " and " captured ++ ":\n" ++ unlines (dropWhile null $ lines $ concat exceptionBuffer)
+            else if null exceptionBuffer' then intercalate " and " captured ++ " " ++ (if length captured == 1 then "was" else "were") ++ " empty"
+            else intercalate " and " captured ++ ":\n" ++ unlines (dropWhile null $ lines $ concat exceptionBuffer')
 
 
 mergeCwd :: [FilePath] -> Maybe FilePath
@@ -435,17 +435,17 @@ mergeCwd xs = Just $ foldl1 (</>) xs
 -- | Apply all environment operations, to produce a new environment to use.
 resolveEnv :: [CmdOption] -> IO (Maybe [(String, String)])
 resolveEnv opts
-    | null env, null addEnv, null addPath, null remEnv = pure Nothing
-    | otherwise = Just . unique . tweakPath . (++ addEnv) . filter (flip notElem remEnv . fst) <$>
+    | null env, null addEnv'', null addPath'', null remEnv = pure Nothing
+    | otherwise = Just . unique . tweakPath . (++ addEnv'') . filter (flip notElem remEnv . fst) <$>
                   if null env then getEnvironment else pure (concat env)
     where
         env = [x | Env x <- opts]
-        addEnv = [(x,y) | AddEnv x y <- opts]
+        addEnv'' = [(x,y) | AddEnv x y <- opts]
         remEnv = [x | RemEnv x <- opts]
-        addPath = [(x,y) | AddPath x y <- opts]
+        addPath'' = [(x,y) | AddPath x y <- opts]
 
         newPath mid = intercalate [searchPathSeparator] $
-            concat (reverse $ map fst addPath) ++ [mid | mid /= ""] ++ concatMap snd addPath
+            concat (reverse $ map fst addPath'') ++ [mid | mid /= ""] ++ concatMap snd addPath''
         isPath x = (if isWindows then upper else id) x == "PATH"
         tweakPath xs | not $ any (isPath . fst) xs = ("PATH", newPath "") : xs
                      | otherwise = map (\(a,b) -> (a, if isPath a then newPath b else b)) xs
@@ -472,11 +472,11 @@ resolvePath po
         _ | path == pathOld -> False -- The state I can see hasn't changed
           | Nothing <- new -> False -- I have nothing to offer
           | Nothing <- old -> True -- I failed last time, so this must be an improvement
-          | Just old <- old, Just new <- new, equalFilePath old new -> False -- no different
-          | Just old <- old, Just old2 <- old2, equalFilePath old old2 -> True -- I could predict last time
+          | Just old' <- old, Just new' <- new, equalFilePath old' new' -> False -- no different
+          | Just old'' <- old, Just old2' <- old2, equalFilePath old'' old2' -> True -- I could predict last time
           | otherwise -> False
     pure $ case new of
-        Just new | switch -> po{poCommand = RawCommand new args}
+        Just new'' | switch -> po{poCommand = RawCommand new'' args}
         _ -> po
 resolvePath po = pure po
 
@@ -746,11 +746,11 @@ instance (IsCmdArgument a, CmdArguments r) => CmdArguments (a -> r) where
     cmdArguments xs x = cmdArguments $ xs `mappend` toCmdArgument x
 instance CmdResult r => CmdArguments (Action r) where
     cmdArguments (CmdArgument x) = case partitionEithers x of
-        (opts, x:xs) -> let (a,b) = (cmdResult :: ([Result], [Result] -> r)) in b <$> commandExplicitAction (Params "cmd" opts a x xs)
+        (opts, x':xs) -> let (a,b) = (cmdResult :: ([Result], [Result] -> r)) in b <$> commandExplicitAction (Params "cmd" opts a x' xs)
         _ -> error "Error, no executable or arguments given to Development.Shake.cmd"
 instance CmdResult r => CmdArguments (IO r) where
     cmdArguments (CmdArgument x) = case partitionEithers x of
-        (opts, x:xs) -> let (a,b) = (cmdResult :: ([Result], [Result] -> r)) in b <$> commandExplicitIO (Params "cmd" opts a x xs)
+        (opts, x':xs) -> let (a,b) = (cmdResult :: ([Result], [Result] -> r)) in b <$> commandExplicitIO (Params "cmd" opts a x' xs)
         _ -> error "Error, no executable or arguments given to Development.Shake.cmd"
 instance CmdArguments CmdArgument where
     cmdArguments = id
@@ -774,7 +774,7 @@ instance IsCmdArgument a => IsCmdArgument (Maybe a) where toCmdArgument = maybe 
 
 -- A better version of showCommandForUser, which doesn't escape so much on Windows
 showCommandForUser2 :: FilePath -> [String] -> String
-showCommandForUser2 cmd args = unwords $ map (\x -> if safe x then x else showCommandForUser x []) $ cmd : args
+showCommandForUser2 cmd'' args = unwords $ map (\x -> if safe x then x else showCommandForUser x []) $ cmd'' : args
     where
         safe xs = xs /= "" && not (any bad xs)
         bad x = isSpace x || (x == '\\' && not isWindows) || x `elem` ("\"\'" :: String)

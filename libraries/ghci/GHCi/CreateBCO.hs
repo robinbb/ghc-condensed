@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# LANGUAGE UnliftedNewtypes #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE BangPatterns #-}
@@ -191,10 +190,10 @@ createUnliftedStaticCons objs lif_arr = do
   where
     -- Return the topologically sorted objects with their original index.
     topSortObjs :: [ResolvedBCO] -> [(Int, ResolvedBCO)]
-    topSortObjs objs =
+    topSortObjs objs' =
       let
-        edges = [ ((origIdx, obj), origIdx, getUnlDeps obj)
-                | (origIdx, obj) <- zip [0..] objs ]
+        edges' = [ ((origIdx, obj), origIdx, getUnlDeps obj)
+                | (origIdx, obj) <- zip [0..] objs' ]
 
         getUnlDeps :: ResolvedBCO -> [Int]
         getUnlDeps (ResolvedStaticCon{..}) =
@@ -202,7 +201,7 @@ createUnliftedStaticCons objs lif_arr = do
               , ResolvedUnliftedStaticConRef k <- [ptr] ]
         getUnlDeps _ = []
 
-        (graph, vertexToNode, _keyToVertex) = graphFromEdges edges
+        (graph, vertexToNode, _keyToVertex) = graphFromEdges edges'
         sortedVertices = reverse (topSort graph)
       in
         [ ix_obj | v <- sortedVertices
@@ -221,9 +220,9 @@ linkBCO' arr unl_arr resolved_obj =
 
       PtrsArr marr <- mkPtrsArray arr unl_arr resolvedBCOPtrs
       IO $ \s ->
-        case unsafeFreezeArray# marr s of { (# s, arr #) ->
-        case newBCO# insns_barr literals_barr arr arity# bitmap_barr s of { (# s, bco #) ->
-          (# s, LinkedBCO resolvedBCOArity bco #)
+        case unsafeFreezeArray# marr s of { (# s', arr' #) ->
+        case newBCO# insns_barr literals_barr arr' arity# bitmap_barr s' of { (# s'', bco #) ->
+          (# s'', LinkedBCO resolvedBCOArity bco #)
         }}
     ResolvedStaticCon{..} -> do
 
@@ -237,13 +236,13 @@ linkBCO' arr unl_arr resolved_obj =
       PtrsArr marr <- mkPtrsArray arr unl_arr resolvedStaticConPtrs
 
       IO $ \s ->
-        case unsafeFreezeArray# marr s of { (# s, arr #) ->
-        case newConAppObj# itbl_ptr# literals_barr arr data_size# s of
-          (# s, hval #) ->
+        case unsafeFreezeArray# marr s of { (# s1, arr'' #) ->
+        case newConAppObj# itbl_ptr# literals_barr arr'' data_size# s1 of
+          (# s2, hval #) ->
             if resolvedStaticConIsUnlifted then
-              (# s, LinkedUnliftedStaticCon (UnliftedHValue (unsafeCoerce# hval)) #)
+              (# s2, LinkedUnliftedStaticCon (UnliftedHValue (unsafeCoerce# hval)) #)
             else
-              (# s, LinkedStaticCon (HValue hval) #)
+              (# s2, LinkedStaticCon (HValue hval) #)
         }
   where
     !(EmptyArr empty#) = emptyArr -- See Note [BCO empty array]
@@ -272,8 +271,8 @@ mkPtrsArray arr unl_arr ptrs = do
     fill i (ResolvedBCOPtrBCO bco) = do
       obj <- linkBCO' arr unl_arr bco
       case obj of
-        LinkedBCO _ bco ->
-          writePtrsArrayBCO i bco marr
+        LinkedBCO _ bco' ->
+          writePtrsArrayBCO i bco' marr
         LinkedStaticCon linked_static_con ->
           writePtrsArrayHValue i linked_static_con marr
         LinkedUnliftedStaticCon linked_static_con -> do
@@ -309,13 +308,13 @@ newUnlConsArr (I# arr_size#) = IO $ \s ->
   -- Would be better to use undefined but can't for unlifted values.
   let !(EmptyArr emp_arr#) = emptyArr
   in case newArray# arr_size# (UnliftedHValue (unsafeCoerceUnlifted emp_arr#)) s of
-      (# s, arr #) -> (# s, UnlConsArr arr #)
+      (# s', arr #) -> (# s', UnlConsArr arr #)
 
 -- | Write an unlifted contructor closure into a 'UnlConsArr'
 writeUnlConsArr :: Int -> UnliftedHValue -> UnlConsArr -> IO ()
 writeUnlConsArr (I# i#) unl_hval (UnlConsArr unl_arr#) = IO $ \s ->
   case writeArray# unl_arr# i# unl_hval s of
-    s -> (# s, () #)
+    s' -> (# s', () #)
 
 -- | Read an unlifted constructor closure from an 'UnlConsArr',
 -- but forget that the heap closure is unlifted using 'forgetUnliftedHValue'.
@@ -323,7 +322,7 @@ writeUnlConsArr (I# i#) unl_hval (UnlConsArr unl_arr#) = IO $ \s ->
 readUnlConsArr :: Int -> UnlConsArr -> IO HValue
 readUnlConsArr (I# n#) (UnlConsArr unl_arr#) = IO $ \s ->
   case readArray# unl_arr# n# s of
-    (# s, val #) -> (# s, forgetUnliftedHValue val #)
+    (# s', val #) -> (# s', forgetUnliftedHValue val #)
 
 --------------------------------------------------------------------------------
 -- * PtrsArr
@@ -377,7 +376,7 @@ data EmptyArr = EmptyArr ByteArray#
 {-# NOINLINE emptyArr #-}
 emptyArr :: EmptyArr
 emptyArr = unsafeDupablePerformIO $ IO $ \s ->
-  case newByteArray# 0# s of { (# s, arr #) ->
-  case unsafeFreezeByteArray# arr s of { (# s, farr #) ->
-  (# s, EmptyArr farr #)
+  case newByteArray# 0# s of { (# s', arr #) ->
+  case unsafeFreezeByteArray# arr s' of { (# s'', farr #) ->
+  (# s'', EmptyArr farr #)
   }}

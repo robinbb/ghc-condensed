@@ -1,7 +1,6 @@
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS -Wno-name-shadowing #-}
 
 module Control.Monad.Free (
    module Control.Monad,
@@ -56,16 +55,16 @@ instance Functor f => MonadFree f (Free f) where
 data Free f a = Impure (f (Free f a)) | Pure a deriving (Generic)
 
 instance (Eq1 f) => Eq1 (Free f) where
- liftEq (==) (Pure a) (Pure b) = a == b
- liftEq (==) (Impure a) (Impure b) = liftEq (liftEq (==)) a b
+ liftEq eq (Pure a) (Pure b) = a `eq` b
+ liftEq eq (Impure a) (Impure b) = liftEq (liftEq eq) a b
  liftEq _ _ _ = False
 instance (Eq a, Eq1 f) => Eq (Free f a) where (==) = eq1
 
 instance Ord1 f => Ord1 (Free f) where
   liftCompare _ Impure{} Pure{} = LT
   liftCompare _ Pure{} Impure{} = GT
-  liftCompare compare (Pure   a) (Pure   b) = compare a b
-  liftCompare compare (Impure a) (Impure b) = liftCompare (liftCompare compare) a b
+  liftCompare compare' (Pure   a) (Pure   b) = compare' a b
+  liftCompare compare'' (Impure a) (Impure b) = liftCompare (liftCompare compare'') a b
 instance (Ord a, Ord1 f) => Ord (Free f a) where
   compare = compare1
 
@@ -103,18 +102,18 @@ isPure Pure{} = True; isPure _ = False
 isImpure = not . isPure
 
 foldFree :: Functor f => (a -> b) -> (f b -> b) -> Free f a -> b
-foldFree pure _    (Pure   x) = pure x
-foldFree pure imp  (Impure x) = imp (fmap (foldFree pure imp) x)
+foldFree pure' _    (Pure   x) = pure' x
+foldFree pure' imp  (Impure x) = imp (fmap (foldFree pure' imp) x)
 
 foldFreeM :: (Traversable f, Monad m) => (a -> m b) -> (f b -> m b) -> Free f a -> m b
-foldFreeM pure _    (Pure   x) = pure x
-foldFreeM pure imp  (Impure x) = imp =<< T.mapM (foldFreeM pure imp) x
+foldFreeM pure' _    (Pure   x) = pure' x
+foldFreeM pure' imp  (Impure x) = imp =<< T.mapM (foldFreeM pure' imp) x
 
 foldFreeA :: (Traversable f, Applicative m) => (a -> m b) -> m (f b -> b) -> Free f a -> m b
-foldFreeA pure _    (Pure   x) = pure x
-foldFreeA pure imp  (Impure x) = imp <*> traverse (foldFreeA pure imp) x
+foldFreeA pure' _    (Pure   x) = pure' x
+foldFreeA pure' imp  (Impure x) = imp <*> traverse (foldFreeA pure' imp) x
 
-induce :: (Functor f, Monad m) => (forall a. f a -> m a) -> Free f a -> m a
+induce :: (Functor f, Monad m) => (forall a'. f a' -> m a') -> Free f a -> m a
 induce f = foldFree return (join . f)
 
 evalFree :: (a -> b) -> (f(Free f a) -> b) -> Free f a -> b
@@ -131,7 +130,7 @@ mapFreeA  :: (Traversable f, Functor g, Applicative m) =>
              m (f (Free g a) -> g (Free g a)) -> Free f a -> m(Free g a)
 mapFreeA eta = foldFreeA (pure . Pure) (liftA (Impure .) eta)
 
-mapFreeM' :: (Functor f, Traversable g, Monad m) => (forall a. f a -> m(g a)) -> Free f a -> m(Free g a)
+mapFreeM' :: (Functor f, Traversable g, Monad m) => (forall a'. f a' -> m(g a')) -> Free f a -> m(Free g a)
 mapFreeM' eta = foldFree (return . Pure)
                          (liftM Impure . join . liftM T.sequence . eta)
 
@@ -190,7 +189,7 @@ foldFreeT' p i (FreeT m) = m >>= f where
          f (Right fx) = i `liftM` T.mapM (foldFreeT' p i) fx
 
 
-mapFreeT :: (Functor f, Functor m) => (forall a. m a -> m' a) -> FreeT f m a -> FreeT f m' a
+mapFreeT :: (Functor f, Functor m) => (forall a'. m a' -> m' a') -> FreeT f m a -> FreeT f m' a
 mapFreeT f (FreeT m) = FreeT (f ((fmap . fmap . fmap) (mapFreeT f) m))
 
 

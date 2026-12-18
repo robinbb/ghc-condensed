@@ -14,10 +14,10 @@ sumOfMultiplesOf :: Int -> [Int] -> Int
 sumOfMultiplesOf p ns
   = {- This is a join point (and it will stay that way---it won't get floated to
        top level because p occurs free). It should get worker/wrappered. -}
-    let go ns acc
-          = case ns of []    -> acc
-                       n:ns' -> case n `mod` p of 0 -> go ns' (acc + n)
-                                                  _ -> go ns'  acc
+    let go ns'' acc
+          = case ns'' of []    -> acc
+                         n:ns' -> case n `mod` p of 0 -> go ns' (acc + n)
+                                                    _ -> go ns'  acc
     in go ns 0
 
 {-

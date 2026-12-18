@@ -16,7 +16,7 @@ do decls <-
      [d|
          -- Definition:
          f :: Integer -> forall a -> Num a => a
-         f n (type _) = fromInteger n
+         f m (type _) = fromInteger m
 
          -- Usage:
          x = 42 `f` (type Double)

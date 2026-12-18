@@ -23,7 +23,7 @@ main = do
   let
     a, b, c :: PEither Bool Int
     a = PRight 1
-    b = case a of { PLeft a -> PLeft (not a) ; r -> r }
+    b = case a of { PLeft a' -> PLeft (not a') ; r -> r }
     c = PLeft False
     d :: Either Bool Int
     d = Right 1

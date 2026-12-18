@@ -545,8 +545,8 @@ runInfer :: InferInstFlag -> InferFRRFlag -> (ExpSigmaType -> TcM a) -> TcM (a, 
 runInfer iif mb_frr tc_check
   = do { res_ty <- new_inferExpType iif mb_frr
        ; result <- tc_check res_ty
-       ; res_ty <- readExpType res_ty
-       ; return (result, res_ty) }
+       ; res_ty' <- readExpType res_ty
+       ; return (result, res_ty') }
 
 {- *********************************************************************
 *                                                                      *
@@ -1328,11 +1328,11 @@ delCandidates (DV { dv_kvs = kvs, dv_tvs = tvs, dv_cvs = cvs }) vars
 
 partitionCandidates :: CandidatesQTvs -> (TyVar -> Bool) -> (TyVarSet, CandidatesQTvs)
 -- The selected TyVars are returned as a non-deterministic TyVarSet
-partitionCandidates dvs@(DV { dv_kvs = kvs, dv_tvs = tvs }) pred
+partitionCandidates dvs@(DV { dv_kvs = kvs, dv_tvs = tvs }) pred'
   = (extracted, dvs { dv_kvs = rest_kvs, dv_tvs = rest_tvs })
   where
-    (extracted_kvs, rest_kvs) = partitionDVarSet pred kvs
-    (extracted_tvs, rest_tvs) = partitionDVarSet pred tvs
+    (extracted_kvs, rest_kvs) = partitionDVarSet pred' kvs
+    (extracted_tvs, rest_tvs) = partitionDVarSet pred' tvs
     extracted = dVarSetToVarSet extracted_kvs `unionVarSet` dVarSetToVarSet extracted_tvs
 
 candidateQTyVarsWithBinders :: [TyVar] -> Type -> TcM CandidatesQTvs
@@ -1417,7 +1417,7 @@ collect_cand_qtvs orig_ty is_dep cur_lvl bound dvs ty
     go dv (TyConApp tc tys)   = go_tc_args dv (tyConBinders tc) tys
     go dv (FunTy _ w arg res) = foldlM go dv [arg, w, res]
     go dv (LitTy {})          = return dv
-    go dv (CastTy ty co)      = do { dv1 <- go dv ty
+    go dv (CastTy ty' co)      = do { dv1 <- go dv ty'
                                    ; collect_cand_qtvs_co orig_ty cur_lvl bound dv1 co }
     go dv (CoercionTy co)     = collect_cand_qtvs_co orig_ty cur_lvl bound dv co
 
@@ -1428,17 +1428,17 @@ collect_cand_qtvs orig_ty is_dep cur_lvl bound dvs ty
                              Just ind_ty -> go dv ind_ty
                              Nothing     -> go_tv dv tv }
 
-    go dv (ForAllTy (Bndr tv _) ty)
+    go dv (ForAllTy (Bndr tv _) ty'')
       = do { dv1 <- collect_cand_qtvs orig_ty True cur_lvl bound dv (tyVarKind tv)
-           ; collect_cand_qtvs orig_ty is_dep cur_lvl (bound `extendVarSet` tv) dv1 ty }
+           ; collect_cand_qtvs orig_ty is_dep cur_lvl (bound `extendVarSet` tv) dv1 ty'' }
 
       -- This makes sure that we default e.g. the alpha in Proxy alpha (Any alpha).
       -- Tested in polykinds/NestedProxies.
       -- We just might get this wrong in AppTy, and fixing it would be
       -- non-performant, as we'd need to look at kinds.
-    go_tc_args dv (tc_bndr:tc_bndrs) (ty:tys)
+    go_tc_args dv (tc_bndr:tc_bndrs) (ty1:tys)
       = do { dv1 <- collect_cand_qtvs orig_ty (is_dep || isNamedTyConBinder tc_bndr)
-                                      cur_lvl bound dv ty
+                                      cur_lvl bound dv ty1
            ; go_tc_args dv1 tc_bndrs tys }
     go_tc_args dv _bndrs tys  -- _bndrs might be non-empty: undersaturation
                               -- tys might be non-empty: oversaturation
@@ -1508,10 +1508,10 @@ collect_cand_qtvs_co orig_ty cur_lvl bound = go_co
     go_co dv (Refl ty)               = collect_cand_qtvs orig_ty True cur_lvl bound dv ty
     go_co dv (GRefl _ ty mco)        = do { dv1 <- collect_cand_qtvs orig_ty True cur_lvl bound dv ty
                                           ; go_mco dv1 mco }
-    go_co dv (TyConAppCo _ _ cos)    = foldlM go_co dv cos
+    go_co dv (TyConAppCo _ _ cos')    = foldlM go_co dv cos'
     go_co dv (AppCo co1 co2)         = foldlM go_co dv [co1, co2]
     go_co dv (FunCo _ _ _ w co1 co2) = foldlM go_co dv [w, co1, co2]
-    go_co dv (AxiomCo _ cos)         = foldlM go_co dv cos
+    go_co dv (AxiomCo _ cos'')         = foldlM go_co dv cos''
     go_co dv (UnivCo { uco_lty = t1, uco_rty = t2, uco_deps = deps })
                                      = do { dv1 <- collect_cand_qtvs orig_ty True cur_lvl bound dv t1
                                           ; dv2 <- collect_cand_qtvs orig_ty True cur_lvl bound dv1 t2
@@ -1893,12 +1893,12 @@ skolemiseUnboundMetaTyVar skol_info tv
         ; writeMetaTyVar tv (mkTyVarTy final_tv)
         ; return final_tv }
   where
-    check_empty tv       -- [Sept 04] Check for non-empty.
+    check_empty tv'       -- [Sept 04] Check for non-empty.
       = when debugIsOn $  -- See Note [Silly Type Synonyms]
-        do { cts <- readMetaTyVar tv
+        do { cts <- readMetaTyVar tv'
            ; case cts of
                Flexi       -> return ()
-               Indirect ty -> warnPprTrace True "skolemiseUnboundMetaTyVar" (ppr tv $$ ppr ty) $
+               Indirect ty -> warnPprTrace True "skolemiseUnboundMetaTyVar" (ppr tv' $$ ppr ty) $
                               return () }
 
 {- Note [Error on unconstrained meta-variables]
@@ -2163,8 +2163,8 @@ tcCheckUsage name id_mult thing_inside
            ; case actual_u of
                Bottom -> return ()
                Zero     -> tcSubMult (UsageEnvironmentOf name) ManyTy id_mult
-               MUsage m -> do { m <- promote_mult m
-                              ; tcSubMult (UsageEnvironmentOf name) m id_mult } }
+               MUsage m -> do { m' <- promote_mult m
+                              ; tcSubMult (UsageEnvironmentOf name) m' id_mult } }
 
     -- This is gross. The problem is in test case typecheck/should_compile/T18998:
     --   f :: a %1-> Id n a -> Id n a

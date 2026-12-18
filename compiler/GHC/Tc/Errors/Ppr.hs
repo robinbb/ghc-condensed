@@ -204,15 +204,15 @@ instance Diagnostic TcRnMessage where
          pprImportLookup reason
     TcRnDodgyExports (DodgyExportsEmptyParent ie ns_spec gre)
       -> mkDecorated [dodgy_msg (text "export") gre ie ns_spec]
-    TcRnDodgyExports (DodgyExportsNullModule mod)
+    TcRnDodgyExports (DodgyExportsNullModule mod')
       -> mkSimpleDecorated
        $ formatExportItemError
-           (text "module" <+> ppr mod)
+           (text "module" <+> ppr mod')
            "exports nothing"
-    TcRnDodgyExports (DodgyExportsWildcard mod ns_spec)
+    TcRnDodgyExports (DodgyExportsWildcard mod'' ns_spec)
       -> mkDecorated
           [ text "The wildcard export" <+> quotes ppr_wc <+> text "does not match any names"
-          , let hdr = text "The module" <+> quotes (ppr mod) <+> text "does not define any"
+          , let hdr = text "The module" <+> quotes (ppr mod'') <+> text "does not define any"
             in fsep $ hdr : pprNamespaceItems ns_spec
           ]
       where
@@ -223,11 +223,11 @@ instance Diagnostic TcRnMessage where
                      ]
     TcRnUnsafeDueToPlugin
       -> mkDecorated [text "Use of plugins makes the module unsafe"]
-    TcRnModMissingRealSrcSpan mod
-      -> mkDecorated [text "Module does not have a RealSrcSpan:" <+> ppr mod]
-    TcRnIdNotExportedFromModuleSig name mod
+    TcRnModMissingRealSrcSpan mod1
+      -> mkDecorated [text "Module does not have a RealSrcSpan:" <+> ppr mod1]
+    TcRnIdNotExportedFromModuleSig name mod2
       -> mkDecorated [ text "The identifier" <+> ppr (occName name) <+>
-                       text "does not exist in the signature for" <+> ppr mod
+                       text "does not exist in the signature for" <+> ppr mod2
                      ]
     TcRnIdNotExportedFromLocalSig name
       -> mkDecorated [ text "The identifier" <+> ppr (occName name) <+>
@@ -241,9 +241,9 @@ instance Diagnostic TcRnMessage where
             sep [text "This binding for" <+> quotes (ppr occ)
              <+> text "shadows the existing binding" <> plural shadowed_locs,
                    nest 2 (vcat shadowed_locs)]
-    TcRnInvalidWarningCategory cat
+    TcRnInvalidWarningCategory cat'
       -> mkSimpleDecorated $
-           vcat [text "Warning category" <+> quotes (ppr cat) <+> text "is not valid",
+           vcat [text "Warning category" <+> quotes (ppr cat') <+> text "is not valid",
                  text "(user-defined category names must begin with" <+> quotes (text "x-"),
                  text "and contain only letters, numbers, apostrophes and dashes)" ]
     TcRnDuplicateWarningDecls d rdr_name
@@ -554,12 +554,12 @@ instance Diagnostic TcRnMessage where
                   (text "Type family equation right-hand sides overlap; this violates" $$
                    text "the family's injectivity annotation:", False)
                InjErrCannotInferFromRhs tvs has_kinds _ ->
-                 let show_kinds = has_kinds == YesHasKinds
-                     what = if show_kinds then text "Type/kind" else text "Type"
+                 let show_kinds' = has_kinds == YesHasKinds
+                     what = if show_kinds' then text "Type/kind" else text "Type"
                      body = sep [ what <+> text "variable" <>
                                   pluralVarSet tvs <+> pprVarSet tvs (pprQuotedList . scopedSort)
                                 , text "cannot be inferred from the right-hand side." ]
-                     in (injectivityErrorHerald $$ body $$ text "In the type family equation:", show_kinds)
+                     in (injectivityErrorHerald $$ body $$ text "In the type family equation:", show_kinds')
 
          in mkSimpleDecorated $ pprWithInvisibleBitsWhen show_kinds $
               hang herald
@@ -600,24 +600,24 @@ instance Diagnostic TcRnMessage where
                <+> quotes (ppr expected_res_ty)
                <+> text "with actual type of"
                <+> quotes (ppr res_ty)
-    TcRnDupeModuleExport mod
+    TcRnDupeModuleExport mod3
       -> mkSimpleDecorated $
            hsep [ text "Duplicate"
-                , quotes (text "module" <+> ppr mod)
+                , quotes (text "module" <+> ppr mod3)
                 , text "in export list" ]
-    TcRnDupeWildcardExport mod ns
+    TcRnDupeWildcardExport mod4 ns
       -> mkSimpleDecorated $
            text "Duplicate wildcard" <+> quotes (ppr ns <+> text "..")
-           $$ text "in the export list of module" <+> quotes (ppr mod)
-    TcRnExportedModNotImported mod
+           $$ text "in the export list of module" <+> quotes (ppr mod4)
+    TcRnExportedModNotImported mod5
       -> mkSimpleDecorated
        $ formatExportItemError
-           (text "module" <+> ppr mod)
+           (text "module" <+> ppr mod5)
            "is not imported"
-    TcRnMissingExportList mod
+    TcRnMissingExportList mod6
       -> mkSimpleDecorated
        $ formatExportItemError
-           (text "module" <+> ppr mod)
+           (text "module" <+> ppr mod6)
            "is missing an export list"
     TcRnExportHiddenDefault export_item
       -> mkSimpleDecorated
@@ -1379,7 +1379,7 @@ instance Diagnostic TcRnMessage where
             CaseAlt                                -> text "case expression"
             LamAlt LamCase                         -> text "\\case expression"
             LamAlt LamCases                        -> text "\\cases expression"
-            ctxt                                   -> text "(unexpected)" <+> pprMatchContextNoun ctxt
+            ctxt'                                   -> text "(unexpected)" <+> pprMatchContextNoun ctxt'
     TcRnNonStdGuards (NonStandardGuards guards) -> mkSimpleDecorated $
       text "accepting non-standard pattern guards" $$
       nest 4 (interpp'SP guards)
@@ -1686,20 +1686,20 @@ instance Diagnostic TcRnMessage where
     TcRnSelfImport imp_mod_name
       -> mkSimpleDecorated $
          text "A module cannot import itself:" <+> ppr imp_mod_name
-    TcRnNoExplicitImportList mod
+    TcRnNoExplicitImportList mod7
       -> mkSimpleDecorated $
-         text "The module" <+> quotes (ppr mod) <+> text "does not have an explicit import list"
+         text "The module" <+> quotes (ppr mod7) <+> text "does not have an explicit import list"
     TcRnSafeImportsDisabled _
       -> mkSimpleDecorated $
          text "safe import can't be used as Safe Haskell isn't on!"
-    TcRnDeprecatedModule mod txt
+    TcRnDeprecatedModule mod8 txt
       -> mkSimpleDecorated $
-         sep [ text "Module" <+> quotes (ppr mod) <> text extra <> colon,
+         sep [ text "Module" <+> quotes (ppr mod8) <> text extra <> colon,
                nest 2 (vcat (map (ppr . hsDocString . unLoc) msg)) ]
          where
           (extra, msg) = case txt of
-            WarningTxt  _ _ msg -> ("", msg)
-            DeprecatedTxt _ msg -> (" is deprecated", msg)
+            WarningTxt  _ _ msg' -> ("", msg')
+            DeprecatedTxt _ msg'' -> (" is deprecated", msg'')
     TcRnRedundantSourceImport mod_name
       -> mkSimpleDecorated $
          text "Unnecessary {-# SOURCE #-} in the import of module" <+> quotes (ppr mod_name)
@@ -1831,10 +1831,10 @@ instance Diagnostic TcRnMessage where
         defOrExp :: SDoc
         defOrExp | explicit_export_list = text "exported by"
                  | otherwise            = text "defined in"
-    TcRnGhciUnliftedBind id
+    TcRnGhciUnliftedBind id'
       -> mkSimpleDecorated $
          sep [ text "GHCi can't bind a variable of unlifted type:"
-             , nest 2 (pprPrefixOcc id <+> dcolon <+> ppr (idType id)) ]
+             , nest 2 (pprPrefixOcc id' <+> dcolon <+> ppr (idType id')) ]
     TcRnGhciMonadLookupFail ty lookups
       -> mkSimpleDecorated $
          hang (text "Can't find type" <+> pp_ty <> dot $$ ambig_msg)
@@ -1924,11 +1924,11 @@ instance Diagnostic TcRnMessage where
     TcRnUnexpectedTypeSyntaxInTerms syntax -> mkSimpleDecorated $
       text "Unexpected" <+> pprTypeSyntaxName syntax
 
-    TcRnUnrecognisedModifier mod _ -> mkSimpleDecorated $
-      text "Unrecognised modifier" <+> pprHsModifier mod
+    TcRnUnrecognisedModifier mod9 _ -> mkSimpleDecorated $
+      text "Unrecognised modifier" <+> pprHsModifier mod9
 
-    TcRnUnknownModifierKind mod _ -> mkSimpleDecorated $
-      text "Modifier" <+> pprHsModifier mod <+> "has unknown kind"
+    TcRnUnknownModifierKind mod10 _ -> mkSimpleDecorated $
+      text "Modifier" <+> pprHsModifier mod10 <+> "has unknown kind"
 
     TcRnTooManyMultiplicities -> mkSimpleDecorated $
       text "Too many Multiplicity modifiers"
@@ -1973,7 +1973,7 @@ instance Diagnostic TcRnMessage where
     TcRnIdNotExportedFromLocalSig{}
       -> ErrorWithoutFlag
     TcRnShadowedName{}
-      -> WarningWithFlag Opt_WarnNameShadowing
+      -> ErrorWithoutFlag
     TcRnInvalidWarningCategory{}
       -> ErrorWithoutFlag
     TcRnDuplicateWarningDecls{}
@@ -2564,8 +2564,8 @@ instance Diagnostic TcRnMessage where
       -> noHints
     TcRnModMissingRealSrcSpan{}
       -> noHints
-    TcRnIdNotExportedFromModuleSig name mod
-      -> [SuggestAddToHSigExportList name $ Just mod]
+    TcRnIdNotExportedFromModuleSig name mod11
+      -> [SuggestAddToHSigExportList name $ Just mod11]
     TcRnIdNotExportedFromLocalSig name
       -> [SuggestAddToHSigExportList name Nothing]
     TcRnShadowedName{}
@@ -3185,9 +3185,9 @@ instance Diagnostic TcRnMessage where
       -> case sl of
            SuggestLinear -> [suggestExtension LangExt.LinearTypes]
            DontSuggestLinear -> noHints
-    TcRnUnknownModifierKind mod@(HsModifier _ ty) mName
+    TcRnUnknownModifierKind mod12@(HsModifier _ ty) mName
       -> case (mName, hsTyKindSig ty) of
-           (Just name, Nothing) -> [SuggestModifierSignature mod name]
+           (Just name, Nothing) -> [SuggestModifierSignature mod12 name]
            _ -> noHints
     TcRnTooManyMultiplicities{}
       -> noHints
@@ -3221,7 +3221,7 @@ ppr_th_bind_level :: Set.Set ThLevelIndex -> SDoc
 ppr_th_bind_level levels_set = text "level" <> pluralSet levels_set <+> pprUnquotedSet levels_set
 
 note :: SDoc -> SDoc
-note note = "Note" <> colon <+> note <> dot
+note note' = "Note" <> colon <+> note' <> dot
 
 -- | Change [x] to "x", [x, y] to "x and y", [x, y, z] to "x, y, and z",
 -- and so on.  The `and` stands for any `conjunction`, which is passed in.
@@ -3231,7 +3231,7 @@ commafyWith _ [x] = [x]
 commafyWith conjunction [x, y] = [x <+> conjunction <+> y]
 commafyWith conjunction xs = addConjunction $ punctuate comma xs
     where addConjunction [x, y] = [x, conjunction, y]
-          addConjunction (x : xs) = x : addConjunction xs
+          addConjunction (x : xs') = x : addConjunction xs'
           addConjunction _ = panic "commafyWith expected 2 or more elements"
 
 deriveInstanceErrReasonHints :: Class
@@ -3249,8 +3249,8 @@ deriveInstanceErrReasonHints _cls newtype_deriving = \case
   DerivErrNullaryClasses          -> noHints
   DerivErrLastArgMustBeApp        -> noHints
   DerivErrNoFamilyInstance{}      -> noHints
-  DerivErrNotStockDeriveable deriveAnyClassEnabled
-    | deriveAnyClassEnabled == NoDeriveAnyClassEnabled
+  DerivErrNotStockDeriveable deriveAnyClassEnabled'
+    | deriveAnyClassEnabled' == NoDeriveAnyClassEnabled
     -> [suggestExtension LangExt.DeriveAnyClass]
     | otherwise
     -> noHints
@@ -3266,13 +3266,13 @@ deriveInstanceErrReasonHints _cls newtype_deriving = \case
     -> [useGND]
     | otherwise
     -> noHints
-  DerivErrOnlyAnyClassDeriveable _ deriveAnyClassEnabled
-    | deriveAnyClassEnabled == NoDeriveAnyClassEnabled
+  DerivErrOnlyAnyClassDeriveable _ deriveAnyClassEnabled''
+    | deriveAnyClassEnabled'' == NoDeriveAnyClassEnabled
     -> [suggestExtension LangExt.DeriveAnyClass]
     | otherwise
     -> noHints
-  DerivErrNotDeriveable deriveAnyClassEnabled
-    | deriveAnyClassEnabled == NoDeriveAnyClassEnabled
+  DerivErrNotDeriveable deriveAnyClassEnabled1
+    | deriveAnyClassEnabled1 == NoDeriveAnyClassEnabled
     -> [suggestExtension LangExt.DeriveAnyClass]
     | otherwise
     -> noHints
@@ -3552,7 +3552,7 @@ cannotMakeDerivedInstanceHerald :: Class
 cannotMakeDerivedInstanceHerald cls cls_args mb_strat newtype_deriving pprHerald why =
   if pprHerald
      then sep [(hang (text "Can't make a derived instance of")
-                   2 (quotes (ppr pred) <+> via_mechanism)
+                   2 (quotes (ppr pred') <+> via_mechanism)
                 $$ nest 2 extra) <> colon,
                nest 2 why]
       else why
@@ -3561,7 +3561,7 @@ cannotMakeDerivedInstanceHerald cls cls_args mb_strat newtype_deriving pprHerald
     extra | not strat_used, (newtype_deriving == YesGeneralizedNewtypeDeriving)
           = text "(even with cunning GeneralizedNewtypeDeriving)"
           | otherwise = empty
-    pred = mkClassPred cls cls_args
+    pred' = mkClassPred cls cls_args
     via_mechanism | strat_used
                   , Just strat <- mb_strat
                   = text "with the" <+> (derivStrategyName strat) <+> text "strategy"
@@ -3973,10 +3973,10 @@ pprTcSolverReportMsg ctxt
       ]
   where
     orig          = errorItemOrigin item
-    pred          = errorItemPred item
-    (clas, tys)   = getClassPredTys pred
+    pred'          = errorItemPred item
+    (clas, tys)   = getClassPredTys pred'
     -- See Note [Highlighting ambiguous type variables] in GHC.Tc.Errors
-    (ambig_kvs, ambig_tvs) = ambigTkvsOfTy pred
+    (ambig_kvs, ambig_tvs) = ambigTkvsOfTy pred'
     ambigs = ambig_kvs ++ ambig_tvs
     has_ambigs = not (null ambigs)
     useful_givens = getUsefulGivens ctxt item
@@ -4020,7 +4020,7 @@ pprTcSolverReportMsg ctxt
       , ProvCtxtOrigin PSB{ psb_def = L _ pat } <- orig
       = Just (vcat [ text "In other words, a successful match on the pattern"
                    , nest 2 $ ppr pat
-                   , text "does not provide the constraint" <+> pprParendType pred ])
+                   , text "does not provide the constraint" <+> pprParendType pred' ])
       | otherwise = Nothing
 
     extra_note
@@ -4035,7 +4035,7 @@ pprTcSolverReportMsg ctxt
       = empty
 
     ----------- Possible fixes ----------------
-    ctxt_fixes = ctxtFixes ctxt has_ambigs pred
+    ctxt_fixes = ctxtFixes ctxt has_ambigs pred'
 
     drv_fixes = case orig of
                    DerivOrigin standalone             -> [drv_fix standalone]
@@ -4066,7 +4066,7 @@ pprTcSolverReportMsg ctxt
     non_tyvar_pred :: EvVar -> Bool
     -- Tells if the Given is of form (C ty1 .. tyn), where the tys are not all tyvars
     non_tyvar_pred given = case getClassPredTys_maybe (idType given) of
-                             Just (_, tys) -> not (all isTyVarTy tys)
+                             Just (_, tys') -> not (all isTyVarTy tys')
                              Nothing       -> False
 
 pprTcSolverReportMsg ctxt (OverlappingInstances item matches unifiers) =
@@ -4107,8 +4107,8 @@ pprTcSolverReportMsg ctxt (OverlappingInstances item matches unifiers) =
                ])]
   where
     ct_loc          = errorItemCtLoc item
-    pred            = errorItemPred item
-    (clas, tys)     = getClassPredTys pred
+    pred'            = errorItemPred item
+    (clas, tys)     = getClassPredTys pred'
     tyCoVars        = tyCoVarsOfTypesList tys
     famTyCons       = filter isFamilyTyCon $ concatMap (nonDetEltsUniqSet . tyConsOfType) tys
     useful_givens   = getUsefulGivens ctxt item
@@ -4120,12 +4120,12 @@ pprTcSolverReportMsg ctxt (OverlappingInstances item matches unifiers) =
                             2 (sep [ text "bound by" <+> ppr skol_info
                                    , text "at" <+>
                                      ppr (getCtLocEnvLoc (ic_env implic)) ])
-        where ev_vars_matching = [ pred
+        where ev_vars_matching = [ pred''
                                  | ev_var <- evvars
-                                 , let pred = evVarPred ev_var
-                                 , any can_match (pred : transSuperClasses pred) ]
-              can_match pred
-                 = case getClassPredTys_maybe pred of
+                                 , let pred'' = evVarPred ev_var
+                                 , any can_match (pred'' : transSuperClasses pred'') ]
+              can_match pred1
+                 = case getClassPredTys_maybe pred1 of
                      Just (clas', tys') -> clas' == clas
                                           && isJust (tcMatchTys tys tys')
                      Nothing -> False
@@ -4143,8 +4143,8 @@ pprTcSolverReportMsg _ (UnsafeOverlap item match unsafe_overlapped) =
        ]
   where
     ct_loc      = errorItemCtLoc item
-    pred        = errorItemPred item
-    (clas, tys) = getClassPredTys pred
+    pred'        = errorItemPred item
+    (clas, tys) = getClassPredTys pred'
 
 pprTcSolverReportMsg _ MultiplicityCoercionsNotSupported = text "GHC bug #19517: GHC currently does not support programs using GADTs or type families to witness equality of multiplicities"
 
@@ -4302,7 +4302,7 @@ pprMismatchMsg ctxt
   (TypeEqMismatch { teq_mismatch_item     = item
                   , teq_mismatch_ty1      = ty1   -- These types are the actual types
                   , teq_mismatch_ty2      = ty2   --   that don't match; may be swapped
-                  , teq_mismatch_expected = exp   -- These are the context of
+                  , teq_mismatch_expected = exp'   -- These are the context of
                   , teq_mismatch_actual   = act   --   the mis-match
                   , teq_mismatch_what     = mb_thing
                   , teq_mb_same_occ       = mb_same_occ })
@@ -4313,14 +4313,14 @@ pprMismatchMsg ctxt
          , pprQCOriginExtra item ]
   where
 
-    msg | Just (torc, rep) <- sORTKind_maybe exp
+    msg | Just (torc, rep) <- sORTKind_maybe exp'
         = msg_for_exp_sort torc rep
 
         | Just nargs_msg <- num_args_msg
         , Right ea_msg <- mk_ea_msg ctxt (Just item) level orig
         = nargs_msg $$ ea_msg
 
-        | ea_looks_same ty1 ty2 exp act
+        | ea_looks_same ty1 ty2 exp' act
         , Right ea_msg <- mk_ea_msg ctxt (Just item) level orig
         = ea_msg
 
@@ -4380,12 +4380,12 @@ pprMismatchMsg ctxt
 
     num_args_msg = case level of
       KindLevel
-        | not (isMetaTyVarTy exp) && not (isMetaTyVarTy act)
+        | not (isMetaTyVarTy exp') && not (isMetaTyVarTy act)
            -- if one is a meta-tyvar, then it's possible that the user
            -- has asked for something impredicative, and we couldn't unify.
            -- Don't bother with counting arguments.
         -> let n_act = count_args act
-               n_exp = count_args exp in
+               n_exp = count_args exp' in
            case n_act - n_exp of
              n | n > 0   -- we don't know how many args there are, so don't
                          -- recommend removing args that aren't
@@ -4480,27 +4480,27 @@ pprQCOriginExtra :: ErrorItem -> SDoc
 -- See (WFA3) in Note [Solving a Wanted forall-constraint],
 --            in GHC.Tc.Solver.Solve
 pprQCOriginExtra item
-  | ScOrigin (IsQC pred orig) _ <- orig
+  | ScOrigin (IsQC pred' orig') _ <- orig
   = hang (text "When trying to solve the quantified constraint")
-       2 (vcat [ ppr pred
-               , text "arising from" <+> pprCtOriginBriefly orig ])
+       2 (vcat [ ppr pred'
+               , text "arising from" <+> pprCtOriginBriefly orig' ])
   | otherwise
   = empty
   where
     orig = ctLocOrigin (errorItemCtLoc item)
 
 pprKindMismatchMsg :: TypedThing -> Type -> Type -> SDoc
-pprKindMismatchMsg thing exp act
+pprKindMismatchMsg thing exp' act
   = hang (text "Expected" <+> kind_desc <> comma)
       2 (text "but" <+> quotes (ppr thing) <+> text "has kind" <+>
         quotes (ppr act))
   where
-    kind_desc | isConstraintLikeKind exp = text "a constraint"
-              | Just arg <- kindRep_maybe exp  -- TYPE t0
+    kind_desc | isConstraintLikeKind exp' = text "a constraint"
+              | Just arg <- kindRep_maybe exp'  -- TYPE t0
               , tcIsTyVarTy arg = sdocOption sdocPrintExplicitRuntimeReps $ \case
-                                   True  -> text "kind" <+> quotes (ppr exp)
+                                   True  -> text "kind" <+> quotes (ppr exp')
                                    False -> text "a type"
-              | otherwise       = text "kind" <+> quotes (ppr exp)
+              | otherwise       = text "kind" <+> quotes (ppr exp')
 
 -- | Whether to print explicit kinds (with @-fprint-explicit-kinds@)
 -- in an 'SDoc' when a type mismatch occurs to due invisible parts of the types.
@@ -4514,7 +4514,7 @@ pprKindMismatchMsg thing exp act
 -- not a 'TypeEqOrigin', fall back on the actual mismatched types themselves.
 shouldPprWithInvisibleBits :: Type -> Type -> CtOrigin -> Set InvisibleBit
 shouldPprWithInvisibleBits ty1 ty2
-  eq@(TypeEqOrigin { uo_actual = act, uo_expected = exp })
+  eq@(TypeEqOrigin { uo_actual = act, uo_expected = exp' })
   = mconcat
       [ maybe Set.empty Set.singleton $ invisibleOrigin_maybe eq
         -- Heuristic: if 'ty1 ~ ty2' arose from an invisible kind argument, e.g.
@@ -4525,16 +4525,16 @@ shouldPprWithInvisibleBits ty1 ty2
         --
         -- TODO: remove this logic after tackling #26468.
 
-      , mayLookIdentical act exp
+      , mayLookIdentical act exp'
         -- See tests T9171, T9144.
 
       , mayLookIdentical ty1 ty2
       ]
 shouldPprWithInvisibleBits ty1 ty2
-  eq@(KindEqOrigin act exp orig _)
+  eq@(KindEqOrigin act exp' orig _)
   = mconcat
       [ maybe Set.empty Set.singleton $ invisibleOrigin_maybe eq
-      , mayLookIdentical act exp
+      , mayLookIdentical act exp'
       , shouldPprWithInvisibleBits ty1 ty2 orig
       ]
 shouldPprWithInvisibleBits ty1 ty2 _ct
@@ -4717,8 +4717,8 @@ potentials_msg_with_options
     name_in_scope name
       | pretendNameIsInScope name
       = True -- E.g. (->); see Note [pretendNameIsInScope] in GHC.Builtin.KnownKeys
-      | Just mod <- nameModule_maybe name
-      = qual_in_scope (qualName sty mod Nothing (nameOccName name))
+      | Just mod' <- nameModule_maybe name
+      = qual_in_scope (qualName sty mod' Nothing (nameOccName name))
       | otherwise
       = True
 
@@ -4822,17 +4822,17 @@ we want to give it a bit of structure.  Here's the plan
 
 -- | Pretty-print an informational message, to accompany a 'TcSolverReportMsg'.
 pprExpectedActualInfo :: SolverReportErrCtxt -> ExpectedActualInfo -> SDoc
-pprExpectedActualInfo _ (ExpectedActual { ea_expected = exp, ea_actual = act }) =
+pprExpectedActualInfo _ (ExpectedActual { ea_expected = exp', ea_actual = act }) =
   vcat
-    [ text "Expected:" <+> ppr exp
+    [ text "Expected:" <+> ppr exp'
     , text "  Actual:" <+> ppr act ]
 pprExpectedActualInfo _
   (ExpectedActualAfterTySynExpansion
-    { ea_expanded_expected = exp
+    { ea_expanded_expected = exp'
     , ea_expanded_actual   = act } )
   = vcat
       [ text "Type synonyms expanded:"
-      , text "Expected type:" <+> ppr exp
+      , text "Expected type:" <+> ppr exp'
       , text "  Actual type:" <+> ppr act ]
 
 pprCoercibleMsgs :: [CoercibleMsg] -> SDoc
@@ -5067,18 +5067,18 @@ pprSameOccInfo :: SameOccInfo -> SDoc
 pprSameOccInfo (SameOcc same_pkg n1 n2) =
   note (ppr_from same_pkg n1 $$ ppr_from same_pkg n2)
   where
-    ppr_from same_pkg nm
+    ppr_from same_pkg' nm
       | isGoodSrcSpan loc
       = hang (quotes (ppr nm) <+> text "is defined at")
            2 (ppr loc)
       | otherwise  -- Imported things have an UnhelpfulSrcSpan
       = hang (quotes (ppr nm))
-           2 (sep [ text "is defined in" <+> quotes (ppr (moduleName mod))
-                  , ppUnless (same_pkg || pkg == mainUnit) $
+           2 (sep [ text "is defined in" <+> quotes (ppr (moduleName mod'))
+                  , ppUnless (same_pkg' || pkg == mainUnit) $
                     nest 4 $ text "in package" <+> quotes (ppr pkg) ])
       where
-        pkg = moduleUnit mod
-        mod = nameModule nm
+        pkg = moduleUnit mod'
+        mod' = nameModule nm
         loc = nameSrcSpan nm
 
 {- *********************************************************************
@@ -5285,8 +5285,8 @@ hasFieldMsgHints = \case
 mismatchMsgHints :: SolverReportErrCtxt -> MismatchMsg -> [GhcHint]
 mismatchMsgHints ctxt msg =
   mismatchMsgHasFieldHints msg ++
-  maybeToList [ hint | (exp,act) <- mismatchMsg_ExpectedActuals msg
-                     , hint <- suggestAddSig ctxt exp act ]
+  maybeToList [ hint | (exp',act) <- mismatchMsg_ExpectedActuals msg
+                     , hint <- suggestAddSig ctxt exp' act ]
 
 mismatchMsgHasFieldHints :: MismatchMsg -> [GhcHint]
 mismatchMsgHasFieldHints
@@ -5297,13 +5297,13 @@ mismatchMsgHasFieldHints (TypeEqMismatch{}) = []
 
 mismatchMsg_ExpectedActuals :: MismatchMsg -> Maybe (Type, Type)
 mismatchMsg_ExpectedActuals = \case
-  BasicMismatch { mismatch_ty1 = exp, mismatch_ty2 = act } ->
-    Just (exp, act)
-  TypeEqMismatch { teq_mismatch_expected = exp, teq_mismatch_actual = act } ->
-    Just (exp,act)
+  BasicMismatch { mismatch_ty1 = exp', mismatch_ty2 = act } ->
+    Just (exp', act)
+  TypeEqMismatch { teq_mismatch_expected = exp'', teq_mismatch_actual = act } ->
+    Just (exp'',act)
   CouldNotDeduce { cnd_ea = mb_ea } ->
     case mb_ea of
-      Just (CND_ExpectedActual _ exp act) -> Just (exp, act)
+      Just (CND_ExpectedActual _ exp1 act) -> Just (exp1, act)
       Nothing -> Nothing
 
 cannotUnifyVariableHints :: CannotUnifyVariableReason -> [GhcHint]
@@ -5388,7 +5388,7 @@ instance Outputable ImportError where
   ppr err = note $ case err of
       MissingModule mod_name -> "No module named" <+> quoted mod_name <+> "is imported"
       ModulesDoNotExport mods what_look occ_name
-        | mod NE.:| [] <- mods -> "The module" <+> quoted mod <+> "does not export" <+> what <+> quoted occ_name
+        | mod' NE.:| [] <- mods -> "The module" <+> quoted mod' <+> "does not export" <+> what <+> quoted occ_name
         | otherwise -> "Neither" <+> quotedListWithNor (map ppr $ NE.toList mods) <+> "export" <+> what <+> quoted occ_name
         where
           what :: SDoc
@@ -5414,20 +5414,20 @@ show_fixes (f:fs) = sep [ text "Possible fix:"
                         , nest 2 (vcat (f : map (text "or" <+>) fs))]
 
 ctxtFixes :: SolverReportErrCtxt -> Bool -> PredType -> [SDoc]
-ctxtFixes (CEC {cec_encl = implics}) has_ambig_tvs pred
+ctxtFixes (CEC {cec_encl = implics}) has_ambig_tvs pred'
   | not has_ambig_tvs
-  , isTyVarClassPred pred   -- Don't suggest adding (Eq T) to the context, say
-  , (skol:skols) <- usefulContext implics pred
+  , isTyVarClassPred pred'   -- Don't suggest adding (Eq T) to the context, say
+  , (skol:skols) <- usefulContext implics pred'
   , let what | null skols
              , SigSkol (PatSynCtxt {}) _ _ <- skol
              = text "\"required\""
              | otherwise
              = empty
-  = [sep [ text "add" <+> pprParendType pred
+  = [sep [ text "add" <+> pprParendType pred'
            <+> text "to the" <+> what <+> text "context of"
          , nest 2 $ ppr_skol skol $$
-                    vcat [ text "or" <+> ppr_skol skol
-                         | skol <- skols ] ] ]
+                    vcat [ text "or" <+> ppr_skol skol'
+                         | skol' <- skols ] ] ]
   | otherwise = []
   where
     ppr_skol (PatSkol (RealDataCon dc) _) = text "the data constructor" <+> quotes (ppr dc)
@@ -5437,10 +5437,10 @@ ctxtFixes (CEC {cec_encl = implics}) has_ambig_tvs pred
 usefulContext :: [Implication] -> PredType -> [SkolemInfoAnon]
 -- usefulContext picks out the implications whose context
 -- the programmer might plausibly augment to solve 'pred'
-usefulContext implics pred
+usefulContext implics pred'
   = go implics
   where
-    pred_tvs = tyCoVarsOfType pred
+    pred_tvs = tyCoVarsOfType pred'
     go :: [Implication] -> [SkolemInfoAnon]
     go [] = []
     go (ic : ics)
@@ -5567,26 +5567,26 @@ tidySigSkol env cx ty tv_prs
     tv_prs' = mapSnd (tidyTyCoVarOcc env) tv_prs
     inst_env = mkNameEnv tv_prs'
 
-    tidy_ty env (ForAllTy (Bndr tv vis) ty)
-      = ForAllTy (Bndr tv' vis) (tidy_ty env' ty)
+    tidy_ty env'' (ForAllTy (Bndr tv vis) ty')
+      = ForAllTy (Bndr tv' vis) (tidy_ty env' ty')
       where
-        (env', tv') = tidy_tv_bndr env tv
+        (env', tv') = tidy_tv_bndr env'' tv
 
-    tidy_ty env ty@(FunTy { ft_mult = w, ft_arg = arg, ft_res = res })
+    tidy_ty env1 ty''@(FunTy { ft_mult = w, ft_arg = arg, ft_res = res })
       = -- Look under  c => t and t1 -> t2
-        ty { ft_mult = tidy_ty env w
-           , ft_arg  = tidyType env arg
-           , ft_res  = tidy_ty env res }
+        ty'' { ft_mult = tidy_ty env1 w
+           , ft_arg  = tidyType env1 arg
+           , ft_res  = tidy_ty env1 res }
 
-    tidy_ty env ty = tidyType env ty
+    tidy_ty env2 ty1 = tidyType env2 ty1
 
     tidy_tv_bndr :: TidyEnv -> TyCoVar -> (TidyEnv, TyCoVar)
-    tidy_tv_bndr env@(occ_env, subst) tv
+    tidy_tv_bndr env3@(occ_env, subst) tv
       | Just tv' <- lookupNameEnv inst_env (tyVarName tv)
       = ((occ_env, extendVarEnv subst tv tv'), tv')
 
       | otherwise
-      = tidyVarBndr env tv
+      = tidyVarBndr env3 tv
 
 pprSkols :: SolverReportErrCtxt -> [(SkolemInfoAnon, [TcTyVar])] -> SDoc
 pprSkols ctxt zonked_ty_vars
@@ -5634,8 +5634,8 @@ skolsSpan skol_tvs = foldr1WithDefault noSrcSpan combineSrcSpans (map getSrcSpan
 mk_supplementary_ea_msg :: SolverReportErrCtxt -> TypeOrKind
                         -> Type -> Type -> CtOrigin -> SDoc
 mk_supplementary_ea_msg ctxt level ty1 ty2 orig
-  | TypeEqOrigin { uo_expected = exp, uo_actual = act } <- orig
-  , not (ea_looks_same ty1 ty2 exp act)
+  | TypeEqOrigin { uo_expected = exp', uo_actual = act } <- orig
+  , not (ea_looks_same ty1 ty2 exp' act)
   = case mk_ea_msg ctxt Nothing level orig of
       Left infos -> vcat $ map (pprExpectedActualInfo ctxt) infos
       Right msg  -> msg
@@ -5646,9 +5646,9 @@ ea_looks_same :: Type -> Type -> Type -> Type -> Bool
 -- True if the faulting types (ty1, ty2) look the same as
 -- the expected/actual types (exp, act).
 -- If so, we don't want to redundantly report the latter
-ea_looks_same ty1 ty2 exp act
-  = (act `looks_same` ty1 && exp `looks_same` ty2) ||
-    (exp `looks_same` ty1 && act `looks_same` ty2)
+ea_looks_same ty1 ty2 exp' act
+  = (act `looks_same` ty1 && exp' `looks_same` ty2) ||
+    (exp' `looks_same` ty1 && act `looks_same` ty2)
   where
     looks_same t1 t2 = t1 `pickyEqType` t2
                     || t1 `eqType` liftedTypeKind && t2 `eqType` liftedTypeKind
@@ -5662,13 +5662,13 @@ mk_ea_msg :: SolverReportErrCtxt -> Maybe ErrorItem -> TypeOrKind
 -- The (Maybe ErrorItem) says whether this is the main top-level message (Just)
 --     or a supplementary message (Nothing)
 mk_ea_msg ctxt at_top level
-  (TypeEqOrigin { uo_actual = act, uo_expected = exp, uo_thing = mb_thing })
+  (TypeEqOrigin { uo_actual = act, uo_expected = exp', uo_thing = mb_thing })
   | Just thing <- mb_thing
   , KindLevel <- level
-  = Right $ pprKindMismatchMsg thing exp act
+  = Right $ pprKindMismatchMsg thing exp' act
   | Just item <- at_top
-  , let  ea = EA $ if expanded_syns then Just ea_expanded else Nothing
-         mismatch = mkBasicMismatchMsg ea item exp act
+  , let  ea' = EA $ if expanded_syns then Just ea_expanded else Nothing
+         mismatch = mkBasicMismatchMsg ea' item exp' act
          invis_bits = mismatchInvisibleBits mismatch
          ppr_mismatch = pprMismatchMsg ctxt mismatch
   = Right $ pprWithInvisibleBits invis_bits ppr_mismatch
@@ -5679,15 +5679,15 @@ mk_ea_msg ctxt at_top level
     else [ea]
 
   where
-    ea = ExpectedActual { ea_expected = exp, ea_actual = act }
+    ea = ExpectedActual { ea_expected = exp', ea_actual = act }
     ea_expanded =
       ExpectedActualAfterTySynExpansion
         { ea_expanded_expected = expTy1
         , ea_expanded_actual   = expTy2 }
 
     expanded_syns = cec_expand_syns ctxt
-                 && not (expTy1 `pickyEqType` exp && expTy2 `pickyEqType` act)
-    (expTy1, expTy2) = expandSynonymsToMatch exp act
+                 && not (expTy1 `pickyEqType` exp' && expTy2 `pickyEqType` act)
+    (expTy1, expTy2) = expandSynonymsToMatch exp' act
 mk_ea_msg _ _ _ _ = Left []
 
 {- Note [Expanding type synonyms to make types similar]
@@ -5771,11 +5771,11 @@ expandSynonymsToMatch ty1 ty2 = (ty1_ret, ty2_ret)
           (t1_2', t2_2') = go t1_2 t2_2
        in (mkAppTy t1_1' t1_2', mkAppTy t2_1' t2_2')
 
-    go ty1@(FunTy _ w1 t1_1 t1_2) ty2@(FunTy _ w2 t2_1 t2_2) | w1 `eqType` w2 =
+    go ty1'@(FunTy _ w1 t1_1 t1_2) ty2'@(FunTy _ w2 t2_1 t2_2) | w1 `eqType` w2 =
       let (t1_1', t2_1') = go t1_1 t2_1
           (t1_2', t2_2') = go t1_2 t2_2
-       in ( ty1 { ft_arg = t1_1', ft_res = t1_2' }
-          , ty2 { ft_arg = t2_1', ft_res = t2_2' })
+       in ( ty1' { ft_arg = t1_1', ft_res = t1_2' }
+          , ty2' { ft_arg = t2_1', ft_res = t2_2' })
 
     go (ForAllTy b1 t1) (ForAllTy b2 t2) =
       -- NOTE: We may have a bug here, but we just can't reproduce it easily.
@@ -5784,8 +5784,8 @@ expandSynonymsToMatch ty1 ty2 = (ty1_ret, ty2_ret)
       let (t1', t2') = go t1 t2
        in (ForAllTy b1 t1', ForAllTy b2 t2')
 
-    go (CastTy ty1 _) ty2 = go ty1 ty2
-    go ty1 (CastTy ty2 _) = go ty1 ty2
+    go (CastTy ty1'' _) ty2'' = go ty1'' ty2''
+    go ty3 (CastTy ty4 _) = go ty3 ty4
 
     go t1 t2 =
       -- See Note [Expanding type synonyms to make types similar] for how this
@@ -5840,8 +5840,8 @@ expandSynonymsToMatch ty1 ty2 = (ty1_ret, ty2_ret)
     sameShapes (TyConApp tc1 _) (TyConApp tc2 _) = tc1 == tc2
     sameShapes (FunTy {})       (FunTy {})       = True
     sameShapes (ForAllTy {})    (ForAllTy {})    = True
-    sameShapes (CastTy ty1 _)   ty2              = sameShapes ty1 ty2
-    sameShapes ty1              (CastTy ty2 _)   = sameShapes ty1 ty2
+    sameShapes (CastTy ty5 _)   ty6              = sameShapes ty5 ty6
+    sameShapes ty7              (CastTy ty8 _)   = sameShapes ty7 ty8
     sameShapes _                _                = False
 
 {-
@@ -6024,12 +6024,12 @@ pprBadFieldAnnotationReason = \case
 
 pprSuperclassCycleDetail :: SuperclassCycleDetail -> SDoc
 pprSuperclassCycleDetail = \case
-  SCD_HeadTyVar pred ->
+  SCD_HeadTyVar pred' ->
     hang (text "one of whose superclass constraints is headed by a type variable:")
-       2 (quotes (ppr pred))
-  SCD_HeadTyFam pred ->
+       2 (quotes (ppr pred'))
+  SCD_HeadTyFam pred'' ->
     hang (text "one of whose superclass constraints is headed by a type family:")
-       2 (quotes (ppr pred))
+       2 (quotes (ppr pred''))
   SCD_Superclass cls ->
     text "one of whose superclasses is" <+> quotes (ppr cls)
 
@@ -6054,8 +6054,8 @@ pprImportLookup = \case
   ImportLookupBad k iface decl_spec ie ->
     let
       pprImpDeclSpec :: ModIface -> ImpDeclSpec -> SDoc
-      pprImpDeclSpec iface decl_spec =
-        quotes (ppr (moduleName $ is_mod decl_spec)) <+> case mi_boot iface of
+      pprImpDeclSpec iface' decl_spec' =
+        quotes (ppr (moduleName $ is_mod decl_spec')) <+> case mi_boot iface' of
             IsBoot  -> text "(hi-boot interface)"
             NotBoot -> empty
       withContext msgs =
@@ -6243,8 +6243,8 @@ pprAmbiguousGreName gre_env gre
         | Just imp  <- headMaybe $ gre_imp gre
             -- This 'imp' is the one that
             -- pprNameProvenance chooses
-        , ImpDeclSpec { is_as = mod } <- is_decl imp
-        = ppr mod
+        , ImpDeclSpec { is_as = mod' } <- is_decl imp
+        = ppr mod'
         | otherwise
         = pprPanic "addNameClassErrRn" (ppr gre)
           -- Invariant: either 'lcl' is True or 'iss' is non-empty
@@ -6332,9 +6332,9 @@ suggestDefaultDeclaration cls prefix seqs =
     -- the head sequence as the prefix of the result which is a requirement.
     supersequence :: [[Type]] -> [Type]
     supersequence [] = []
-    supersequence ([] : seqs) = supersequence seqs
-    supersequence ((x : xs) : seqs) =
-      x : supersequence (xs : (dropHead x <$> seqs))
+    supersequence ([] : seqs') = supersequence seqs'
+    supersequence ((x : xs) : seqs'') =
+      x : supersequence (xs : (dropHead x <$> seqs''))
     dropHead x ys@(y : ys')
       | tcEqType x y = ys'
       | otherwise = ys
@@ -6818,7 +6818,7 @@ pprIllegalFamilyInstance = \case
           hang (text "The real LHS (expanding synonyms) is:")
              2 (pprTypeApp fam_tc (map expandTypeSynonyms pats))
   FamInstLHSUnusedBoundTyVars (NE.toList -> bad_qtvs) ->
-    vcat [ not_bound_msg, not_used_msg, dodgy_msg ]
+    vcat [ not_bound_msg, not_used_msg, dodgy_msg' ]
     where
 
       -- Filter to only keep user-written variables,
@@ -6858,7 +6858,7 @@ pprIllegalFamilyInstance = \case
 
       -- Error message for dodgy type variables.
       -- See Note [Dodgy binding sites in type family instances] in GHC.Tc.Validity.
-      dodgy_msg
+      dodgy_msg'
         | null dodgy
         = empty
         | otherwise
@@ -6930,12 +6930,12 @@ pprInvalidAssocDefault = \case
       text "More than one default declaration for" <+> quotes (ppr name)
   AssocDefaultBadArgs fam_tc pat_tys bad_arg ->
     let (pat_vis, main_msg) = case bad_arg of
-          AssocDefaultNonTyVarArg (pat_ty, pat_vis) ->
-            (pat_vis,
+          AssocDefaultNonTyVarArg (pat_ty, pat_vis') ->
+            (pat_vis',
              text "Illegal argument" <+> quotes (ppr pat_ty) <+> text "in:")
           AssocDefaultDuplicateTyVars dups ->
-            let (pat_tv, pat_vis) = NE.head dups
-            in (pat_vis,
+            let (pat_tv, pat_vis'') = NE.head dups
+            in (pat_vis'',
                 text "Illegal duplicate variable" <+> quotes (ppr pat_tv) <+> text "in:")
     in pprWithInvisibleBitsWhen (isInvisibleForAllTyFlag pat_vis) $
          hang main_msg
@@ -7175,11 +7175,11 @@ pprRunSpliceFailure mb_calling_fn (ConversionFail what reason) =
       ConvExp  e -> addSliceInfo' "expression" e
       ConvPat  p -> addSliceInfo' "pattern" p
       ConvType t -> addSliceInfo' "type" t
-    addSliceInfo' what item reasonErr = reasonErr $$ descr
+    addSliceInfo' what' item reasonErr = reasonErr $$ descr
       where
             -- Show the item in pretty syntax normally,
             -- but with all its constructors if you say -dppr-debug
-        descr = hang (text "When splicing a TH" <+> text what <> colon)
+        descr = hang (text "When splicing a TH" <+> text what' <> colon)
                    2 (getPprDebug $ \case
                        True  -> text (show item)
                        False -> text (TH.pprint item))
@@ -7310,7 +7310,7 @@ pprPatersonCondFailure (PCF_TyVar tvs) InInstanceDecl lhs rhs =
     2 (sep [ text "in the constraint" <+> quotes (ppr lhs)
          , text "than in the instance head" <+> quotes (ppr rhs) ])
   where
-    occMsg tvs = text "Variable" <> plural tvs <+> quotes (pprWithCommas ppr tvs)
+    occMsg tvs' = text "Variable" <> plural tvs' <+> quotes (pprWithCommas ppr tvs')
                  <+> pp_occurs <+> text "more often"
     pp_occurs | isSingleton tvs = text "occurs"
               | otherwise       = text "occur"
@@ -7319,14 +7319,14 @@ pprPatersonCondFailure (PCF_TyVar tvs) InTyFamEquation lhs rhs =
     2 (sep [ text "in the type-family application" <+> quotes (ppr rhs)
          , text "than in the LHS of the family instance" <+> quotes (ppr lhs) ])
   where
-    occMsg tvs = text "Variable" <> plural tvs <+> quotes (pprWithCommas ppr tvs)
+    occMsg tvs' = text "Variable" <> plural tvs' <+> quotes (pprWithCommas ppr tvs')
                  <+> pp_occurs <+> text "more often"
     pp_occurs | isSingleton tvs = text "occurs"
               | otherwise       = text "occur"
 pprPatersonCondFailure PCF_Size InInstanceDecl lhs rhs =
   hang (text "The constraint" <+> quotes (ppr lhs))
-    2 (sep [ text "is no smaller than", pp_rhs ])
-  where pp_rhs = text "the instance head" <+> quotes (ppr rhs)
+    2 (sep [ text "is no smaller than", pp_rhs' ])
+  where pp_rhs' = text "the instance head" <+> quotes (ppr rhs)
 pprPatersonCondFailure PCF_Size InTyFamEquation lhs rhs =
   hang (text "The type-family application" <+> quotes (ppr rhs))
     2 (sep [ text "is no smaller than", pp_lhs ])
@@ -7548,14 +7548,14 @@ pprHsCtxt = \case
     where
       ppr_cons :: [LocatedN Name] -> SDoc
       ppr_cons [con] = quotes (ppr con)
-      ppr_cons cons  = interpp'SP cons
+      ppr_cons cons'  = interpp'SP cons'
   DataConResTyCtxt cons ->
     text "In the result type of data constructor" <> plural (NE.toList cons)
      <+> ppr_cons (NE.toList cons)
     where
       ppr_cons :: [LocatedN Name] -> SDoc
       ppr_cons [con] = quotes (ppr con)
-      ppr_cons cons  = interpp'SP cons
+      ppr_cons cons''  = interpp'SP cons''
   ClosedFamEqnCtxt tc ->
     text "In the equations for closed type family" <+>
            quotes (ppr tc)
@@ -7605,8 +7605,8 @@ pprHsCtxt = \case
 
   StmtErrCtxtPat{} -> empty
 
-  DerivInstCtxt pred ->
-    text "When deriving the instance for" <+> parens (ppr pred)
+  DerivInstCtxt pred' ->
+    text "When deriving the instance for" <+> parens (ppr pred')
   StandaloneDerivCtxt ty ->
     hang (text "In the stand-alone deriving instance for")
        2 (quotes (ppr ty))

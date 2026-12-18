@@ -58,10 +58,10 @@ main = do
     testWithParser isStmt
 
   where
-    testWithParser parser = do
+    testWithParser parser' = do
       dflags <- getSessionDynFlags
       let pflags = initParserOpts dflags
-      liftIO . putStrLn . unlines $ map (testExpr (parser pflags)) testStrings
+      liftIO . putStrLn . unlines $ map (testExpr (parser' pflags)) testStrings
 
-    testExpr parser expr = do
-      expr ++ ": " ++ show (parser expr)
+    testExpr parser'' expr = do
+      expr ++ ": " ++ show (parser'' expr)

@@ -95,7 +95,7 @@ dsCFExport fn_id co ext_name cconv isDyn = do
        -- If it's plain t, return      (t, False)
        (res_ty, is_IO_res_ty) = case tcSplitIOType_maybe orig_res_ty of
                                 -- The function already returns IO t
-                                Just (_ioTyCon, res_ty) -> (res_ty, True)
+                                Just (_ioTyCon, res_ty') -> (res_ty', True)
                                 -- The function returns t
                                 Nothing                 -> (orig_res_ty, False)
 
@@ -110,7 +110,7 @@ dsCImport :: Id
           -> Safety
           -> Maybe (Header GhcTc)
           -> DsM ([Binding], CHeader, CStub)
-dsCImport id co (CLabel cid) _ _ _ = do
+dsCImport id' co (CLabel cid) _ _ _ = do
    let ty  = coercionLKind co
        fod = case tyConAppTyCon_maybe (dropForAlls ty) of
              Just tycon
@@ -123,14 +123,14 @@ dsCImport id co (CLabel cid) _ _ _ = do
         rhs = foRhs (Lit (LitLabel (mkFastStringShortText cid) fod))
         rhs' = Cast rhs co
     in
-    return ([(id, rhs')], mempty, mempty)
+    return ([(id', rhs')], mempty, mempty)
 
-dsCImport id co (CFunction target) cconv@PrimCallConv safety _
-  = dsPrimCall id co (CCall (CCallSpec target cconv safety))
-dsCImport id co (CFunction target) cconv safety mHeader
-  = dsFCall id co (CCall (CCallSpec target cconv safety)) mHeader
-dsCImport id co CWrapper cconv _ _
-  = dsCFExportDynamic id co cconv
+dsCImport id' co (CFunction target) cconv@PrimCallConv safety _
+  = dsPrimCall id' co (CCall (CCallSpec target cconv safety))
+dsCImport id' co (CFunction target) cconv safety mHeader
+  = dsFCall id' co (CCall (CCallSpec target cconv safety)) mHeader
+dsCImport id' co CWrapper cconv _ _
+  = dsCFExportDynamic id' co cconv
 
 
 {-
@@ -172,10 +172,10 @@ dsCFExportDynamic :: Id
                  -> Coercion
                  -> CCallConv
                  -> DsM ([Binding], CHeader, CStub)
-dsCFExportDynamic id co0 cconv = do
-    mod <- getModule
+dsCFExportDynamic id' co0 cconv = do
+    mod' <- getModule
     let fe_nm = packHText $ zEncodeString
-            (moduleStableString mod ++ "$" ++ toCName id)
+            (moduleStableString mod' ++ "$" ++ toCName id')
         -- Construct the label based on the passed id, don't use names
         -- depending on Unique. See #13807 and Note [Unique Determinism].
     cback <- newSysLocalDs scaled_arg_ty
@@ -186,7 +186,7 @@ dsCFExportDynamic id co0 cconv = do
         export_ty     = mkVisFunTyMany stable_ptr_ty arg_ty
     bindIOId <- dsLookupKnownOccId bindIOIdOcc
     stbl_value <- newSysLocalMDs stable_ptr_ty
-    (h_code, c_code, typestring) <- dsCFExport id (mkRepReflCo export_ty) fe_nm cconv ExportIsDynamic
+    (h_code, c_code, typestring) <- dsCFExport id' (mkRepReflCo export_ty) fe_nm cconv ExportIsDynamic
     let
          {-
           The arguments to the external function which will
@@ -215,7 +215,7 @@ dsCFExportDynamic id co0 cconv = do
                         , Lam stbl_value ccall_adj
                         ]
 
-        fed = (id `setInlineActivation` NeverActive, Cast io_app co0)
+        fed = (id' `setInlineActivation` NeverActive, Cast io_app co0)
                -- Never inline the f.e.d. function, because the litlit
                -- might not be in scope in other modules.
 
@@ -224,9 +224,9 @@ dsCFExportDynamic id co0 cconv = do
  where
   ty                           = coercionLKind co0
   (tvs,sans_foralls)           = tcSplitForAllInvisTyVars ty
-  (scaled_arg_ty, fn_res_ty) = case tcSplitFunTys sans_foralls of { ([scaled_arg_ty], fn_res_ty) -> (scaled_arg_ty, fn_res_ty); _ -> panic "dsCFExportDynamic: unexpected value" }
+  (scaled_arg_ty, fn_res_ty) = case tcSplitFunTys sans_foralls of { ([scaled_arg_ty'], fn_res_ty') -> (scaled_arg_ty', fn_res_ty'); _ -> panic "dsCFExportDynamic: unexpected value" }
   arg_ty                       = scaledThing scaled_arg_ty
-  (io_tc, res_ty) = case tcSplitIOType_maybe fn_res_ty of { Just (io_tc, res_ty) -> (io_tc, res_ty); _ -> panic "dsCFExportDynamic: unexpected value" }
+  (io_tc, res_ty) = case tcSplitIOType_maybe fn_res_ty of { Just (io_tc', res_ty') -> (io_tc', res_ty'); _ -> panic "dsCFExportDynamic: unexpected value" }
         -- Must have an IO type; hence Just
 
 
@@ -360,13 +360,13 @@ toCType t = case f False t of
       -- The Bool in the return type indicates whether the C type is
       -- "void" due to an unknown Haskell type (True = void-based).
       f :: Bool -> Type -> (Maybe (Header GhcTc), Bool, SDoc)
-      f voidOK t
+      f voidOK t''
            -- First, if we have (Ptr t) or (FunPtr t), then we need to
            -- convert t to a C type and put a * after it. If we don't
            -- know a type for t, then "void" is fine, though.
            -- If the inner type is void-based, we collapse the pointer
            -- chain to just "void*". See Note [Collapsing void pointer chains].
-           | Just (ptr, [t']) <- splitTyConApp_maybe t
+           | Just (ptr, [t']) <- splitTyConApp_maybe t''
            , tyConUnique ptr `elem` [ptrTyConKey, funPtrTyConKey]
               = case f True t' of
                 (mh, True, _) ->
@@ -377,15 +377,15 @@ toCType t = case f False t of
            -- see if there is a C type associated with that constructor.
            -- Note that we aren't looking through type synonyms or
            -- anything, as it may be the synonym that is annotated.
-           | Just tycon <- tyConAppTyConPicky_maybe t
+           | Just tycon <- tyConAppTyConPicky_maybe t''
            , Just (CType _ mHeader cType) <- tyConCType_maybe tycon
               = (mHeader, False, ppr cType)
            -- If we don't know a C type for this type, then try looking
            -- through one layer of type synonym etc.
-           | Just t' <- coreView t
+           | Just t' <- coreView t''
               = f voidOK t'
            -- Handle 'UnliftedFFITypes' argument
-           | Just tyCon <- tyConAppTyConPicky_maybe t
+           | Just tyCon <- tyConAppTyConPicky_maybe t''
            , isPrimTyCon tyCon
            , Just cType <- ppPrimTyConStgType tyCon
            = (Nothing, False, text cType)
@@ -394,7 +394,7 @@ toCType t = case f False t of
            -- void then return that; otherwise something has gone wrong.
            | voidOK = (Nothing, True, text "void")
            | otherwise
-              = pprPanic "toCType" (ppr t)
+              = pprPanic "toCType" (ppr t'')
 
 {-
 *
@@ -514,9 +514,9 @@ mkFExportCBits dflags c_nm maybe_target arg_htys res_hty is_IO_res_ty cc
   expr_to_run
      = foldl' appArg the_cfun arg_info -- NOT aug_arg_info
        where
-          appArg acc (arg_cname, _, arg_hty, _)
+          appArg acc (arg_cname', _, arg_hty, _)
              = text "rts_apply"
-               <> parens (cap <> acc <> comma <> mkHObj arg_hty <> parens (cap <> arg_cname))
+               <> parens (cap <> acc <> comma <> mkHObj arg_hty <> parens (cap <> arg_cname'))
 
   -- various other bits for inside the fn
   declareResult = text "HaskellObj ret;"
@@ -603,8 +603,8 @@ insertRetAddr platform CCallConv args
           -- (See rts/Adjustor.c for details).
           let go :: Int -> [(SDoc, SDoc, Type, CmmType)]
                         -> [(SDoc, SDoc, Type, CmmType)]
-              go 4 args = ret_addr_arg platform : args
-              go n (arg:args) = arg : go (n+1) args
+              go 4 args' = ret_addr_arg platform : args'
+              go n (arg:args'') = arg : go (n+1) args''
               go _ [] = []
           in go 0 args
        | otherwise ->
@@ -614,13 +614,13 @@ insertRetAddr platform CCallConv args
           -- (See rts/Adjustor.c for details).
           let go :: Int -> [(SDoc, SDoc, Type, CmmType)]
                         -> [(SDoc, SDoc, Type, CmmType)]
-              go 6 args = ret_addr_arg platform : args
-              go n (arg@(_,_,_,rep):args)
+              go 6 args1 = ret_addr_arg platform : args1
+              go n (arg@(_,_,_,rep):args2)
                 -- Int type fitting into int register
                 | (isBitsType rep && typeWidth rep <= W64 || isGcPtrType rep)
-                = arg : go (n+1) args
+                = arg : go (n+1) args2
                 | otherwise
-                = arg : go n args
+                = arg : go n args2
               go _ [] = []
           in go 0 args
       _ ->

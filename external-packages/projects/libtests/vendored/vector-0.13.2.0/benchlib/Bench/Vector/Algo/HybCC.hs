@@ -8,12 +8,12 @@ hybcc :: (Int, Vector Int, Vector Int) -> Vector Int
 {-# NOINLINE hybcc #-}
 hybcc (n, e1, e2) = concomp (V.zip e1 e2) n
     where
-      concomp es n
-        | V.null es = V.enumFromTo 0 (n-1)
+      concomp es n'
+        | V.null es = V.enumFromTo 0 (n'-1)
         | otherwise = V.backpermute ins ins
         where
           p = shortcut_all
-            $ V.update (V.enumFromTo 0 (n-1)) es
+            $ V.update (V.enumFromTo 0 (n'-1)) es
 
           (es',i) = compress p es
           r = concomp es' (V.length i)
@@ -33,10 +33,10 @@ hybcc (n, e1, e2) = concomp (V.zip e1 e2) n
 
       compress p es = (new_es, pack_index roots)
         where
-          (e1,e2) = V.unzip es
+          (e1'',e2'') = V.unzip es
           es' = V.map (\(x,y) -> if x > y then (y,x) else (x,y))
               . V.filter (\(x,y) -> x /= y)
-              $ V.zip (V.backpermute p e1) (V.backpermute p e2)
+              $ V.zip (V.backpermute p e1'') (V.backpermute p e2'')
 
           roots = V.zipWith (==) p (V.enumFromTo 0 (V.length p - 1))
           labels = enumerate roots

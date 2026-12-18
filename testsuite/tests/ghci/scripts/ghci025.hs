@@ -16,6 +16,6 @@ class S a
 class C a b where
   c1 :: N b => a -> b
   c2 :: (N b,S b) => a -> b
-  c3 :: forall a. a -> b
+  c3 :: forall a'. a' -> b
   c4 :: a1 -> b
 

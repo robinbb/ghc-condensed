@@ -1100,16 +1100,16 @@ any_rewritable role tv_pred tc_pred ty
                                        go uf bvs rl arg || go uf bvs rl res || go uf bvs NomEq w
       where arg_rep = getRuntimeRep arg -- forgetting these causes #17024
             res_rep = getRuntimeRep res
-    go uf bvs rl (ForAllTy tv ty)   = go uf (bvs `extendVarSet` binderVar tv) rl ty
-    go uf bvs rl (CastTy ty _)      = go uf bvs rl ty
+    go uf bvs rl (ForAllTy tv ty'')   = go uf (bvs `extendVarSet` binderVar tv) rl ty''
+    go uf bvs rl (CastTy ty1 _)      = go uf bvs rl ty1
     go _  _   _  (CoercionTy _)     = False
 
     go_tc :: UnderFam -> VarSet -> EqRel -> TyCon -> [TcType] -> Bool
     go_tc uf bvs NomEq  _  tys = any (go uf bvs NomEq) tys
     go_tc uf bvs ReprEq tc tys = any2 (go_arg uf bvs) tys (tyConRoleListRepresentational tc)
 
-    go_arg uf bvs ty Nominal          = go uf bvs NomEq ty
-    go_arg uf bvs ty Representational = go uf bvs ReprEq ty
+    go_arg uf bvs ty2 Nominal          = go uf bvs NomEq ty2
+    go_arg uf bvs ty3 Representational = go uf bvs ReprEq ty3
     go_arg _   _  _  Phantom          = False  -- We never rewrite with phantoms
 
     -- For a type-family or data-family application (F t1 .. tn), all arguments
@@ -1117,7 +1117,7 @@ any_rewritable role tv_pred tc_pred ty
     -- Switch on under_fam for arguments <= arity
     go_fam uf 0 bvs tys      = any (go uf bvs NomEq) tys   -- Like AppTy
     go_fam _  _ _   []       = False
-    go_fam uf n bvs (ty:tys) = go True bvs NomEq ty || go_fam uf (n-1) bvs tys
+    go_fam uf n bvs (ty4:tys) = go True bvs NomEq ty4 || go_fam uf (n-1) bvs tys
                                -- True <=> switch on under_fam
 
 anyRewritableTyVar :: EqRel    -- Ambient role
@@ -1531,26 +1531,26 @@ tcSplitForAllInvisTyVars ty = tcSplitSomeForAllTyVars isInvisibleForAllTyFlag ty
 -- function.
 tcSplitSomeForAllTyVars :: (ForAllTyFlag -> Bool) -> Type -> ([TyVar], Type)
 tcSplitSomeForAllTyVars argf_pred ty
-  = split ty ty []
+  = split' ty ty []
   where
-    split _ (ForAllTy (Bndr tv argf) ty) tvs
-      | argf_pred argf                             = split ty ty (tv:tvs)
-    split orig_ty ty tvs | Just ty' <- coreView ty = split orig_ty ty' tvs
-    split orig_ty _                            tvs = (reverse tvs, orig_ty)
+    split' _ (ForAllTy (Bndr tv argf) ty'') tvs
+      | argf_pred argf                             = split' ty'' ty'' (tv:tvs)
+    split' orig_ty ty1 tvs | Just ty' <- coreView ty1 = split' orig_ty ty' tvs
+    split' orig_ty _                            tvs = (reverse tvs, orig_ty)
 
 tcSplitForAllTyVarsReqTVBindersN :: Arity -> Type -> (Arity, [ForAllTyBinder], Type)
 -- Split off at most N /required/ (aka visible) binders, plus any invisible ones
 -- in the way, /and/ any trailing invisible ones
 tcSplitForAllTyVarsReqTVBindersN n_req ty
-  = split n_req ty ty []
+  = split' n_req ty ty []
   where
-    split n_req _orig_ty (ForAllTy b@(Bndr _ argf) ty) bs
-      | isVisibleForAllTyFlag argf, n_req > 0  -- Split off a visible forall
-      = split (n_req - 1) ty ty (b:bs)
+    split' n_req' _orig_ty (ForAllTy b@(Bndr _ argf) ty'') bs
+      | isVisibleForAllTyFlag argf, n_req' > 0  -- Split off a visible forall
+      = split' (n_req' - 1) ty'' ty'' (b:bs)
       | isInvisibleForAllTyFlag argf           -- Split off an invisible forall,
-      = split n_req       ty ty (b:bs)         -- even if n_req=0, i.e. the trailing ones
-    split n_req orig_ty ty bs | Just ty' <- coreView ty = split n_req orig_ty ty' bs
-    split n_req orig_ty _ty bs                          = (n_req, reverse bs, orig_ty)
+      = split' n_req'       ty'' ty'' (b:bs)         -- even if n_req=0, i.e. the trailing ones
+    split' n_req'' orig_ty ty1 bs | Just ty' <- coreView ty1 = split' n_req'' orig_ty ty' bs
+    split' n_req1 orig_ty _ty bs                          = (n_req1, reverse bs, orig_ty)
 
 -- | Like 'tcSplitForAllTyVars', but only splits 'ForAllTy's with 'Required' type
 -- variable binders. All split tyvars are annotated with '()'.
@@ -1581,12 +1581,12 @@ tcSplitPredFunTy_maybe _
 
 tcSplitPhiTy :: Type -> (ThetaType, Type)
 tcSplitPhiTy ty
-  = split ty []
+  = split' ty []
   where
-    split ty ts
-      = case tcSplitPredFunTy_maybe ty of
-          Just (pred, ty) -> split ty (pred:ts)
-          Nothing         -> (reverse ts, ty)
+    split' ty' ts
+      = case tcSplitPredFunTy_maybe ty' of
+          Just (pred', ty'') -> split' ty'' (pred':ts)
+          Nothing         -> (reverse ts, ty')
 
 -- | Split a sigma type into its parts. This only splits /invisible/ type
 -- variable binders, as these are the only forms of binder that the typechecker
@@ -1737,9 +1737,9 @@ tcSplitAppTys :: Type -> (Type, [Type])
 tcSplitAppTys ty
   = go ty []
   where
-    go ty args = case tcSplitAppTy_maybe ty of
+    go ty'' args = case tcSplitAppTy_maybe ty'' of
                    Just (ty', arg) -> go ty' (arg:args)
-                   Nothing         -> (ty,args)
+                   Nothing         -> (ty'',args)
 
 -----------------------
 tcIsTyVarTy :: Type -> Bool
@@ -1819,7 +1819,7 @@ hasTyVarHead ty                 -- Haskell 98 allows predicates of form
   | tcIsTyVarTy ty = True       --      C (a ty1 .. tyn)
   | otherwise                   -- where a is a type variable
   = case tcSplitAppTy_maybe ty of
-       Just (ty, _) -> hasTyVarHead ty
+       Just (ty', _) -> hasTyVarHead ty'
        Nothing      -> False
 
 evVarPred :: EvVar -> PredType
@@ -1859,7 +1859,7 @@ pickCapturedPreds
 pickCapturedPreds qtvs theta
   = filter captured theta
   where
-    captured pred = couldBeIPLike pred || (tyCoVarsOfType pred `intersectsVarSet` qtvs)
+    captured pred' = couldBeIPLike pred' || (tyCoVarsOfType pred' `intersectsVarSet` qtvs)
 
 
 -- Superclasses
@@ -1882,9 +1882,9 @@ mkMinimalBySCs :: forall a. (a -> PredType) -> [a] -> [a]
 mkMinimalBySCs get_pred xs = go preds_with_scs []
  where
    preds_with_scs :: [PredWithSCs a]
-   preds_with_scs = [ (pred, implicants pred, x)
+   preds_with_scs = [ (pred', implicants pred', x)
                     | x <- xs
-                    , let pred = get_pred x ]
+                    , let pred' = get_pred x ]
 
    go :: [PredWithSCs a]   -- Work list
       -> [PredWithSCs a]   -- Accumulating result
@@ -1909,13 +1909,13 @@ mkMinimalBySCs get_pred xs = go preds_with_scs []
    in_cloud :: PredType -> [PredWithSCs a] -> Bool
    in_cloud p ps = or [ p `tcEqType` p' | (_, scs, _) <- ps, p' <- scs ]
 
-   implicants pred
-     = pred : eq_extras pred ++ transSuperClasses pred
+   implicants pred''
+     = pred'' : eq_extras pred'' ++ transSuperClasses pred''
 
    -- Combine (a ~ b) and (b ~ a); no need to have both in one context
    -- These can arise when dealing with partial type signatures (e.g. T14715)
-   eq_extras pred
-     = case classifyPredType pred of
+   eq_extras pred1
+     = case classifyPredType pred1 of
          EqPred r t1 t2               -> [mkEqPred r t2 t1]
          ClassPred cls [k1,k2,t1,t2]
            | cls `hasKey` heqTyConKey -> [mkClassPred cls [k2, k1, t2, t1]]
@@ -1931,8 +1931,8 @@ transSuperClasses p
   = go emptyNameSet p
   where
     go :: NameSet -> PredType -> [PredType]
-    go rec_clss p
-       | ClassPred cls tys <- classifyPredType p
+    go rec_clss p''
+       | ClassPred cls tys <- classifyPredType p''
        , let cls_nm = className cls
        , not (cls_nm `elemNameSet` rec_clss)
        , let rec_clss' | isCTupleClass cls = rec_clss
@@ -2408,9 +2408,9 @@ pSizeTyFamApp tc
 pSizeHead :: PredType -> PatersonSize
 -- Getting the size of an instance head is a bit horrible
 -- because of the special treament for class predicates
-pSizeHead pred = case classifyPredType pred of
+pSizeHead pred' = case classifyPredType pred' of
                       ClassPred cls tys -> pSizeClassPred cls tys
-                      _                 -> pSizeType pred
+                      _                 -> pSizeType pred'
 
 pSizeClassPred :: Class -> [Type] -> PatersonSize
 pSizeClassPred = pSizeClassPredX emptyVarSet

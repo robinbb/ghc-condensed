@@ -22,9 +22,9 @@ f x = case x < 10 of
 g :: Int -> Int -> Maybe Int
 g x y = go x
   where
-    go x = case x < y of
-      True  -> Just x
-      False -> go (x*2)
+    go x' = case x' < y of
+      True  -> Just x'
+      False -> go (x'*2)
 
 -- Here, go is not a join point, but still should be WW'd for Just.
 -- Unfortunately, CPR can't see that (+?) returns Just, so h won't get the CPR
@@ -33,7 +33,7 @@ g x y = go x
 h :: Int -> Maybe Int
 h x = go x +? go (x+1)
   where
-    Just x +? Just y = Just (x + y)
+    Just x' +? Just y = Just (x' + y)
     _      +? _      = Nothing
     go z
       | z > 10    = Just (x + z)

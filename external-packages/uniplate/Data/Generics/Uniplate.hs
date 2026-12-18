@@ -58,7 +58,7 @@ universe :: Uniplate on => on -> [on]
 universe x = builder (f x)
     where
         f :: Uniplate on => on -> (on -> res -> res) -> res -> res
-        f x cons nil = x `cons` concatCont (map (\x -> f x cons) $ children x) nil
+        f x' cons nil = x' `cons` concatCont (map (\x'' -> f x'' cons) $ children x') nil
 
 
 -- | Get the direct children of a node. Usually using 'universe' is more appropriate.
@@ -145,8 +145,8 @@ contexts x = (x,id) : f (holes x)
 holes :: Uniplate on => on -> [(on, on -> on)]
 holes x = uncurry f (uniplate x)
   where f [] _ = []
-        f (x:xs) gen = (x, gen . (:xs)) :
-                       f xs (gen . (x:))
+        f (x':xs) gen = (x', gen . (:xs)) :
+                       f xs (gen . (x':))
 
 
 -- | Perform a fold-like computation on each value,

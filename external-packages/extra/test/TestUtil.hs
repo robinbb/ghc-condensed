@@ -92,10 +92,10 @@ instance Testable a => Testable (IO a) where
 -- So we print out full information on failure
 instance (Show a, Eq a) => Eq (IO a) where
     a == b = unsafePerformIO $ do
-        a <- captureOutput $ try_ a
-        b <- captureOutput $ try_ b
-        if a == b then pure True else
-            error $ show ("IO values not equal", a, b)
+        a' <- captureOutput $ try_ a
+        b' <- captureOutput $ try_ b
+        if a' == b' then pure True else
+            error $ show ("IO values not equal", a', b')
 
 instance Show (IO a) where
     show _ = "<<IO>>"

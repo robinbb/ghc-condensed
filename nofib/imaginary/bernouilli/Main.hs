@@ -40,11 +40,11 @@ bernoulli 1 = -(1%2)
 bernoulli n | odd n = 0
 bernoulli n =
    (-1)%2
-     + sum [ fromIntegral ((sum $ zipWith (*) powers (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty combs))))) -
+     + sum [ fromIntegral ((sum $ zipWith (*) powers' (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty combs))))) -
                             fromIntegral k) %
              fromIntegral (k+1)
      | (k,combs)<- zip [2..n] pascal]
-  where powers = (neg_powers!!(n-1))
+  where powers' = (neg_powers!!(n-1))
 
 main = replicateM_ 500 $ do
  [arg] <- getArgs

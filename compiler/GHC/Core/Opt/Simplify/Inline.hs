@@ -99,32 +99,32 @@ callSiteInline :: SimplEnv
                -> [ArgSummary]          -- One for each value arg; True if it is interesting
                -> CallCtxt              -- True <=> continuation is interesting
                -> Maybe CoreExpr        -- Unfolding, if any
-callSiteInline env logger id lone_variable arg_infos cont_info
-  = case idUnfolding id of
+callSiteInline env logger id' lone_variable arg_infos cont_info
+  = case idUnfolding id' of
       -- idUnfolding checks for loop-breakers, returning NoUnfolding
       -- Things with an INLINE pragma may have an unfolding *and*
       -- be a loop breaker  (maybe the knot is not yet untied)
         CoreUnfolding { uf_tmpl = unf_template
                       , uf_cache = unf_cache
                       , uf_guidance = guidance }
-          | active_unf -> tryUnfolding env logger id lone_variable
+          | active_unf -> tryUnfolding env logger id' lone_variable
                                     arg_infos cont_info unf_template
                                     unf_cache guidance
-          | otherwise -> traceInline logger uf_opts id "Inactive unfolding:" (ppr id) Nothing
+          | otherwise -> traceInline logger uf_opts id' "Inactive unfolding:" (ppr id') Nothing
         NoUnfolding      -> Nothing
         BootUnfolding    -> Nothing
         OtherCon {}      -> Nothing
         DFunUnfolding {} -> Nothing     -- Never unfold a DFun
   where
     uf_opts    = seUnfoldingOpts env
-    active_unf = activeUnfolding (seMode env) id
+    active_unf = activeUnfolding (seMode env) id'
 
 activeUnfolding :: SimplMode -> Id -> Bool
-activeUnfolding mode id
-  | isCompulsoryUnfolding (realIdUnfolding id)
+activeUnfolding mode id'
+  | isCompulsoryUnfolding (realIdUnfolding id')
   = True   -- Even sm_inline can't override compulsory unfoldings
   | otherwise
-  =  isActive (sm_phase mode) (idInlineActivation id)
+  =  isActive (sm_phase mode) (idInlineActivation id')
   && sm_inline mode
       -- `or` isStableUnfolding (realIdUnfolding id)
       -- Inline things when
@@ -302,29 +302,29 @@ more/less inlining as needed on a per-module basis.
 tryUnfolding :: SimplEnv -> Logger -> Id -> Bool -> [ArgSummary] -> CallCtxt
              -> CoreExpr -> UnfoldingCache -> UnfoldingGuidance
              -> Maybe CoreExpr
-tryUnfolding env logger id lone_variable arg_infos
+tryUnfolding env logger id' lone_variable arg_infos
              cont_info unf_template unf_cache guidance
  = case guidance of
-     UnfNever -> traceInline logger opts id str (text "UnfNever") Nothing
+     UnfNever -> traceInline logger opts id' str (text "UnfNever") Nothing
 
      UnfWhen { ug_arity = uf_arity, ug_unsat_ok = unsat_ok, ug_boring_ok = boring_ok }
         | enough_args && (boring_ok || some_benefit || unfoldingVeryAggressive opts)
                 -- See Note [INLINE for small functions] (3)
-        -> traceInline logger opts id str (mk_doc some_benefit empty True) (Just unf_template)
+        -> traceInline logger opts id' str (mk_doc some_benefit empty True) (Just unf_template)
         | otherwise
-        -> traceInline logger opts id str (mk_doc some_benefit empty False) Nothing
+        -> traceInline logger opts id' str (mk_doc some_benefit empty False) Nothing
         where
           some_benefit = calc_some_benefit uf_arity True
           enough_args  = (n_val_args >= uf_arity) || (unsat_ok && n_val_args > 0)
 
      UnfIfGoodArgs { ug_args = arg_discounts, ug_res = res_discount, ug_size = size }
-        | isJoinId id, small_enough         -> inline_join_point
+        | isJoinId id', small_enough         -> inline_join_point
         | unfoldingVeryAggressive opts      -> yes
         | is_wf, some_benefit, small_enough -> yes
         | otherwise                         -> no
         where
-          yes = traceInline logger opts id str (mk_doc some_benefit extra_doc True)  (Just unf_template)
-          no  = traceInline logger opts id str (mk_doc some_benefit extra_doc False) Nothing
+          yes = traceInline logger opts id' str (mk_doc some_benefit extra_doc True)  (Just unf_template)
+          no  = traceInline logger opts id' str (mk_doc some_benefit extra_doc False) Nothing
 
           some_benefit = calc_some_benefit (length arg_discounts) False
 
@@ -338,7 +338,7 @@ tryUnfolding env logger id lone_variable arg_infos
           small_enough = adjusted_size <= unfoldingUseThreshold opts
           discount = computeDiscount arg_discounts res_discount arg_infos cont_info
 
-          extra_doc = vcat [ ppWhen (isJoinId id) $
+          extra_doc = vcat [ ppWhen (isJoinId id') $
                              text "join" <+> fsep [ ppr (v, hasCoreUnfolding (idUnfolding v)
                                                         , fmap (isEvaldUnfolding . idUnfolding) (lookupInScope in_scope v)
                                                         , is_more_evald in_scope v)
@@ -381,7 +381,7 @@ tryUnfolding env logger id lone_variable arg_infos
              , text "ANSWER =" <+> if yes_or_no then text "YES" else text "NO"]
 
     ctx = log_default_dump_context (logFlags logger)
-    str = "Considering inlining: " ++ showSDocOneLine ctx (ppr id)
+    str = "Considering inlining: " ++ showSDocOneLine ctx (ppr id')
     n_val_args = length arg_infos
 
            -- some_benefit is used when the RHS is small enough

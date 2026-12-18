@@ -47,7 +47,7 @@ answer st l            = (response, newKeyTab kt st)
        ans (e:es) | null rs   = e `cons` ans es
                   | otherwise = (makeResponse a (maybe (error "head: empty list") NE.head (NE.nonEmpty rs)), (key,as):es)
                          where rs           = replies key l
-                               (key, a, as) = case e of { (key,(a:as)) -> (key, a, as); _ -> error "ans: unexpected value" }
+                               (key, a, as) = case e of { (key',(a':as')) -> (key', a', as'); _ -> error "ans: unexpected value" }
        ans _ = error "ans: unexpected argument"
 
 -- Find all possible replies (without leading string for given key ------------
@@ -72,8 +72,8 @@ ucase                    = map toUpper
 -- Replace keywords in a list of words with appropriate conjugations ----------
 
 conjug     :: Words -> Words -> String
-conjug d    = unwords . trailingI . map conj . maybe d  -- d is default input
-              where maybe d xs = if null xs then d else xs
+conjug d    = unwords . trailingI . map conj . maybe' d  -- d is default input
+              where maybe' d' xs = if null xs then d' else xs
                     conj  w    = Prelude.maybe (error "head: empty list") NE.head (NE.nonEmpty ([m | (w',m)<-conjugates, uw==w'] ++ [w]))
                                  where uw = ucase w
                     trailingI  = foldr cons []
@@ -152,7 +152,7 @@ respMsgs     = [ ("CAN YOU",            canYou),
                  ("DREAMS",             dream),
                  ("HI",                 hello),
                  ("HELLO",              hello),
-                 ("MAYBE",              maybe),
+                 ("MAYBE",              maybe'),
                  ("YOUR",               your),
                  ("ALWAYS",             always),
                  ("THINK",              think),
@@ -240,7 +240,7 @@ respMsgs     = [ ("CAN YOU",            canYou),
                  "What persons appear in your dreams?",
                  "Are you disturbed by your dreams?" ]
   hello      = [ "How do you...please state your problem." ]
-  maybe      = [ "You don't seem quite certain.",
+  maybe'      = [ "You don't seem quite certain.",
                  "Why the uncertain tone?",
                  "Can't you be more positive?",
                  "You aren't sure?",

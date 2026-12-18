@@ -1,7 +1,12 @@
-WerrorFail2.hs:11:6: warning: [GHC-63397] [-Wname-shadowing (in -Wall)]
-    This binding for ‘two’ shadows the existing binding
-      defined at WerrorFail2.hs:14:1
+WerrorFail2.hs:13:5: warning: [GHC-18042] [-Wtype-defaults (in -Wall)]
+    • Defaulting the type variable ‘a0’ to type ‘GHC.Internal.Bignum.Integer.Integer’ in the following constraints
+        (GHC.Internal.Show.Show a0)
+          arising from a use of ‘show’ at WerrorFail2.hs:13:5-8
+        (GHC.Internal.Num.Num a0)
+          arising from the literal ‘2’ at WerrorFail2.hs:13:10
+    • In the expression: show 2
+      In an equation for ‘s’: s = show 2
 
-WerrorFail2.hs:14:1: error: [GHC-38417] [-Wmissing-signatures (in -Wall), Werror=missing-signatures]
+WerrorFail2.hs:16:1: error: [GHC-38417] [-Wmissing-signatures (in -Wall), Werror=missing-signatures]
     Top-level binding with no type signature: two :: Int
 

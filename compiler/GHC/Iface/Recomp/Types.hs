@@ -126,8 +126,8 @@ pprFingerprintWithValue missingInfo (FingerprintWithValue fp mflags)
         Just doc -> [doc]
 
 pprUsage :: Usage -> SDoc
-pprUsage UsagePackageModule{ usg_mod = mod, usg_mod_hash = hash, usg_safe = safe }
-  = pprUsageImport mod hash safe
+pprUsage UsagePackageModule{ usg_mod = mod', usg_mod_hash = hash, usg_safe = safe }
+  = pprUsageImport mod' hash safe
 pprUsage UsageHomeModule{ usg_unit_id = unit_id, usg_mod_name = mod_name
                               , usg_mod_hash = hash, usg_safe = safe
                               , usg_exports = exports, usg_entities = entities }
@@ -152,8 +152,8 @@ pprUsage usage@UsageHomeModuleBytecode{}
                                , ppr (usg_bytecode_hash usage)]
 
 pprUsageImport :: Outputable mod => mod -> Fingerprint -> IsSafeImport -> SDoc
-pprUsageImport mod hash safe
-  = hsep [ text "import", pp_safe, ppr mod
+pprUsageImport mod' hash safe
+  = hsep [ text "import", pp_safe, ppr mod'
          , ppr hash ]
     where
         pp_safe | safe      = text "safe"

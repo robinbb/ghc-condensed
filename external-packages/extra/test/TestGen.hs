@@ -135,7 +135,7 @@ tests = do
     testGen "\\xs -> notNull xs == not (null xs)" $ \xs -> notNull xs == not (null xs)
     testGen "list 1 (\\v _ -> v - 2) [5,6,7] == 3" $ list 1 (\v _ -> v - 2) [5,6,7] == 3
     testGen "list 1 (\\v _ -> v - 2) []      == 1" $ list 1 (\v _ -> v - 2) []      == 1
-    testGen "\\nil cons xs -> maybe nil (uncurry cons) (uncons xs) == list nil cons xs" $ \nil cons xs -> maybe nil (uncurry cons) (uncons xs) == list nil cons xs
+    testGen "\\nil cons xs -> maybe nil (uncurry cons) (uncons xs) == list nil cons xs" $ \nil cons' xs -> maybe nil (uncurry cons') (uncons xs) == list nil cons' xs
     testGen "unsnoc \"test\" == Just (\"tes\",'t')" $ unsnoc "test" == Just ("tes",'t')
     testGen "unsnoc \"\"     == Nothing" $ unsnoc ""     == Nothing
     testGen "\\xs -> unsnoc xs == if null xs then Nothing else Just (init xs, last xs)" $ \xs -> unsnoc xs == if null xs then Nothing else Just (maybe (error "init: empty list") NE.init (NE.nonEmpty xs), maybe (error "last: empty list") NE.last (NE.nonEmpty xs))

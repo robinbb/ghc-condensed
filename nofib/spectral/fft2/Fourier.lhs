@@ -125,7 +125,7 @@
 > everyNth n = (map (maybe (error "head: empty list") NE.head . NE.nonEmpty)) . (takeWhile (/=[])) . (iterate (drop n))
 
 > toThe:: [ComplexF] -> Int -> [ComplexF]
-> rootsOfUnity `toThe` k = everyNth k rootsOfUnity
+> rootsOfUnity' `toThe` k = everyNth k rootsOfUnity'
 
 > factors:: Int -> [Int]
 > factors n = factorsh n primes

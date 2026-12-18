@@ -105,20 +105,20 @@ sortByBounds cmp a l u
 -- sort functions to call with a specified bound on iterations.
 introsort :: (PrimMonad m, MVector v e)
           => Comparison e -> v (PrimState m) e -> Int -> Int -> Int -> m ()
-introsort cmp a i l u = sort i l u >> I.sortByBounds cmp a l u
+introsort cmp a i l u = sort' i l u >> I.sortByBounds cmp a l u
  where
- sort 0 l u = H.sortByBounds cmp a l u
- sort d l u
+ sort' 0 l' u' = H.sortByBounds cmp a l' u'
+ sort' d l'' u''
    | len < threshold = return ()
-   | otherwise = do O.sort3ByIndex cmp a c l (u-1) -- sort the median into the lowest position
-                    p <- unsafeRead a l
-                    mid <- partitionBy cmp a p (l+1) u
-                    unsafeSwap a l (mid - 1)
-                    sort (d-1) mid u
-                    sort (d-1) l   (mid - 1)
+   | otherwise = do O.sort3ByIndex cmp a c l'' (u''-1) -- sort the median into the lowest position
+                    p <- unsafeRead a l''
+                    mid <- partitionBy cmp a p (l''+1) u''
+                    unsafeSwap a l'' (mid - 1)
+                    sort' (d-1) mid u''
+                    sort' (d-1) l''   (mid - 1)
   where
-  len = u - l
-  c   = midPoint u l
+  len = u'' - l''
+  c   = midPoint u'' l''
 {-# INLINE introsort #-}
 
 -- | Moves the least k elements to the front of the array in
@@ -157,17 +157,17 @@ selectByBounds cmp a k l u
   | otherwise = go (ilg len) l (l + k) u
  where
  len = u - l
- go 0 l m u = H.selectByBounds cmp a (m - l) l u
- go n l m u = do O.sort3ByIndex cmp a c l (u-1)
-                 p <- unsafeRead a l
-                 mid <- partitionBy cmp a p (l+1) u
-                 unsafeSwap a l (mid - 1)
-                 if m > mid
-                   then go (n-1) mid m u
-                   else if m < mid - 1
-                        then go (n-1) l m (mid - 1)
-                        else return ()
-  where c = midPoint u l
+ go 0 l' m u' = H.selectByBounds cmp a (m - l') l' u'
+ go n l'' m u'' = do O.sort3ByIndex cmp a c l'' (u''-1)
+                     p <- unsafeRead a l''
+                     mid <- partitionBy cmp a p (l''+1) u''
+                     unsafeSwap a l'' (mid - 1)
+                     if m > mid
+                       then go (n-1) mid m u''
+                       else if m < mid - 1
+                            then go (n-1) l'' m (mid - 1)
+                            else return ()
+  where c = midPoint u'' l''
 {-# INLINE selectByBounds #-}
 
 -- | Moves the least k elements to the front of the array, sorted.
@@ -210,19 +210,19 @@ partialSortByBounds cmp a k l u
  isort = introsort cmp a
  {-# INLINE [1] isort #-}
  len = u - l
- go 0 l m _ = H.partialSortByBounds cmp a (m - l) l u
- go n l m u
-   | l == m    = return ()
-   | otherwise = do O.sort3ByIndex cmp a c l (u-1)
-                    p <- unsafeRead a l
-                    mid <- partitionBy cmp a p (l+1) u
-                    unsafeSwap a l (mid - 1)
+ go 0 l' m _ = H.partialSortByBounds cmp a (m - l') l' u
+ go n l'' m u'
+   | l'' == m    = return ()
+   | otherwise = do O.sort3ByIndex cmp a c l'' (u'-1)
+                    p <- unsafeRead a l''
+                    mid <- partitionBy cmp a p (l''+1) u'
+                    unsafeSwap a l'' (mid - 1)
                     case compare m mid of
-                      GT -> do isort (n-1) l (mid - 1)
-                               go (n-1) mid m u
-                      EQ -> isort (n-1) l m
-                      LT -> go n l m (mid - 1)
-  where c = midPoint u l
+                      GT -> do isort (n-1) l'' (mid - 1)
+                               go (n-1) mid m u'
+                      EQ -> isort (n-1) l'' m
+                      LT -> go n l'' m (mid - 1)
+  where c = midPoint u' l''
 {-# INLINE partialSortByBounds #-}
 
 partitionBy :: forall m v e. (PrimMonad m, MVector v e)

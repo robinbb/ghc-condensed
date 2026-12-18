@@ -57,29 +57,29 @@ foldBenchmarks foldr foldl foldr' foldl' foldMap xs =
     foldr_elem = foldr (\x z -> x == minBound || z) False
 
     foldr_cpsSum :: f -> Int
-    foldr_cpsSum xs = foldr (\x k !acc -> k (x + acc)) id xs 0
+    foldr_cpsSum xs' = foldr (\x k !acc -> k (x + acc)) id xs' 0
 
     foldr_cpsOneShotSum :: f -> Int
-    foldr_cpsOneShotSum xs =
-      foldr (\x k -> GHC.Exts.oneShot (\ !acc -> k (x + acc))) id xs 0
+    foldr_cpsOneShotSum xs'' =
+      foldr (\x k -> GHC.Exts.oneShot (\ !acc -> k (x + acc))) id xs'' 0
 
     foldr_traverseSum :: f -> Int
-    foldr_traverseSum xs =
-      execState (foldr (\x z -> modify' (+x) *> z) (pure ()) xs) 0
+    foldr_traverseSum xs1 =
+      execState (foldr (\x z -> modify' (+x) *> z) (pure ()) xs1) 0
 
     foldl_elem :: f -> Bool
     foldl_elem = foldl (\z x -> x == minBound || z) False
 
     foldl_cpsSum :: f -> Int
-    foldl_cpsSum xs = foldl (\k x !acc -> k (x + acc)) id xs 0
+    foldl_cpsSum xs2 = foldl (\k x !acc -> k (x + acc)) id xs2 0
 
     foldl_cpsOneShotSum :: f -> Int
-    foldl_cpsOneShotSum xs =
-      foldl (\k x -> GHC.Exts.oneShot (\ !acc -> k (x + acc))) id xs 0
+    foldl_cpsOneShotSum xs3 =
+      foldl (\k x -> GHC.Exts.oneShot (\ !acc -> k (x + acc))) id xs3 0
 
     foldl_traverseSum :: f -> Int
-    foldl_traverseSum xs =
-      execState (foldl (\z x -> modify' (+x) *> z) (pure ()) xs) 0
+    foldl_traverseSum xs4 =
+      execState (foldl (\z x -> modify' (+x) *> z) (pure ()) xs4) 0
 
     foldr'_maximum :: f -> Maybe Int
     foldr'_maximum = foldr' (\x z -> Just $! maybe x (max x) z) Nothing
@@ -91,8 +91,8 @@ foldBenchmarks foldr foldl foldr' foldl' foldMap xs =
     foldMap_elem = foldMap (\x -> Any (x == minBound))
 
     foldMap_traverseSum :: f -> Int
-    foldMap_traverseSum xs =
-      execState (runEffect (foldMap (\x -> Effect (modify' (+x))) xs)) 0
+    foldMap_traverseSum xs5 =
+      execState (runEffect (foldMap (\x -> Effect (modify' (+x))) xs5)) 0
 {-# INLINE foldBenchmarks #-}
 
 -- | Benchmarks for folds on a structure of @Int@ keys and @Int@ values.

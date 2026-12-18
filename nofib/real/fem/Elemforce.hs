@@ -25,15 +25,15 @@ getefrc :: (Array Int Int, Array Int Float) -> Int ->
                 Vec Float -> Float
         -- Return the internal force of given element
 
-forces db uvw =
+forces db uvw' =
         makevec (nelem db) force_2d_bar_s
         where
-        force_2d_bar_s = force_2d_bar db uvw
+        force_2d_bar_s = force_2d_bar db uvw'
 
 getefrc _ element frc =
         vecsub frc element
 
-force_2d_bar  db  uvw element =
+force_2d_bar  db  uvw' element =
         (ea / length) * ( (ur-ul)*c + (vr-vl)*s )
         where
         (nodel,noder) = getenlr db  element
@@ -45,7 +45,7 @@ force_2d_bar  db  uvw element =
         det_x         = xr - xl
         det_y         = yr - yl
         length        = sqrt (det_x * det_x + det_y * det_y)
-        (ul,vl,_)      = getnuvw db  nodel uvw
-        (ur,vr,_)      = getnuvw db  noder uvw
+        (ul,vl,_)      = getnuvw db  nodel uvw'
+        (ur,vr,_)      = getnuvw db  noder uvw'
 
 

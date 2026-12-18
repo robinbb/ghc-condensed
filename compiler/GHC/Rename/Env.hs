@@ -590,8 +590,8 @@ lookupRecFieldOcc qcon@(WithUserRdr _ con) rdr_name
     -- When lookup fails, make an unbound name with the right record field
     -- namespace, as that's what we expect to be returned
     -- from 'lookupRecFieldOcc'. See T14307.
-    mk_unbound_rec_fld con = mkUnboundName $
-      mkRecFieldOccFS (getOccFS con) (occNameFS occ)
+    mk_unbound_rec_fld con' = mkUnboundName $
+      mkRecFieldOccFS (getOccFS con') (occNameFS occ)
     occ = rdrNameOcc rdr_name
 
     ensure_recfld :: GlobalRdrElt -> Maybe Name
@@ -722,7 +722,7 @@ lookupSubBndrOcc_helper must_have_parent all_ns warn_if_deprec parent_gre rdr_na
     DisambiguatedOccurrence g ->
       checkFld g
     AmbiguousOccurrence gres ->
-      mkNameClashErr gres
+      mkNameClashErr' gres
     where
         checkFld :: GlobalRdrElt -> RnM ChildLookupResult
         checkFld g = do
@@ -748,10 +748,10 @@ lookupSubBndrOcc_helper must_have_parent all_ns warn_if_deprec parent_gre rdr_na
               then return $
                     IncorrectParent parent_gre g
                       [p | x <- gss, ParentIs p <- [greParent x]]
-              else mkNameClashErr $ g NE.:| gss'
+              else mkNameClashErr' $ g NE.:| gss'
 
-        mkNameClashErr :: NE.NonEmpty GlobalRdrElt -> RnM ChildLookupResult
-        mkNameClashErr gres = do
+        mkNameClashErr' :: NE.NonEmpty GlobalRdrElt -> RnM ChildLookupResult
+        mkNameClashErr' gres = do
           addNameClashErrRn rdr_name gres
           return (FoundChild (NE.head gres))
 
@@ -1981,8 +1981,8 @@ lookupQualifiedNameGHCi fos rdr_name
                                       lk_ns  = occNameSpace lk_occ
                                 , occNameFS occ == occNameFS lk_occ
                                 , ns == lk_ns || (ns == varName && isFieldNameSpace lk_ns)
-                                , let mod = mi_module iface
-                                      gre = lookupGRE_PTE mod hsc_env gname
+                                , let mod' = mi_module iface
+                                      gre = lookupGRE_PTE mod' hsc_env gname
                                 , allowGRE fos gre
                                   -- Include a field if it has a selector or we are looking for all fields;
                                   -- see Note [NoFieldSelectors].
@@ -2003,7 +2003,7 @@ lookupQualifiedNameGHCi fos rdr_name
     -- Lookup a Name for an implicit qualified import in GHCi
     -- in the given PackageTypeEnv.
     lookupGRE_PTE :: Module -> HscEnv -> Name -> GlobalRdrElt
-    lookupGRE_PTE mod hsc_env nm =
+    lookupGRE_PTE mod'' hsc_env nm =
       -- Fake a GRE so we can report a sensible name clash error if
       -- -fimplicit-import-qualified is used with a module that exports the same
       -- field name multiple times (see
@@ -2015,8 +2015,8 @@ lookupQualifiedNameGHCi fos rdr_name
           , gre_info = info }
         where
           info = lookupGREInfo hsc_env nm
-          spec = ImpDeclSpec { is_mod = mod
-                             , is_as = moduleName mod
+          spec = ImpDeclSpec { is_mod = mod''
+                             , is_as = moduleName mod''
                              , is_pkg_qual = NoPkgQual
                              , is_qual = True
                              , is_isboot = NotBoot
@@ -2038,11 +2038,11 @@ lookupGREInfo hsc_env nm
   -- use that if possible.
   = case nameModule_maybe nm of
       Nothing  -> UnboundGRE
-      Just mod ->
+      Just mod' ->
         unsafePerformIO $ do
           _ <- initIfaceLoad hsc_env $
                loadInterface (text "lookupGREInfo" <+> parens (ppr nm))
-                 mod ImportBySystem
+                 mod' ImportBySystem
           mb_ty_thing <- lookupType hsc_env nm
           case mb_ty_thing of
             Nothing -> do
@@ -2228,8 +2228,8 @@ lookupBindGroupOcc ctxt what rdr_name also_try_tycon_ns ns_spec
 
     lookup_top keep_me
       = do { env <- getGlobalRdrEnv
-           ; let occ = rdrNameOcc rdr_name
-                 all_gres = lookupGRE env (LookupOccName occ relevant_gres)
+           ; let occ' = rdrNameOcc rdr_name
+                 all_gres = lookupGRE env (LookupOccName occ' relevant_gres)
                  names_in_scope = -- If rdr_name lacks a binding, only
                                   -- recommend alternatives from relevant
                                   -- namespaces. See #17593.
@@ -2287,12 +2287,12 @@ lookupLocalTcNames ctxt what ns_spec rdr
        ; return names }
   where
     -- Guard against the built-in syntax (ex: `infixl 6 :`), see #15233
-    guard_builtin_syntax this_mod rdr (Right name)
-      | isBuiltInOcc (occName rdr)
+    guard_builtin_syntax this_mod rdr' (Right name)
+      | isBuiltInOcc (occName rdr')
       , this_mod /= nameModule name
-      = Left $ TcRnIllegalBuiltinSyntax what rdr
+      = Left $ TcRnIllegalBuiltinSyntax what rdr'
       | otherwise
-      = Right (rdr, name)
+      = Right (rdr', name)
     guard_builtin_syntax _ _ (Left err)
       = Left $ TcRnNotInScope err rdr
 

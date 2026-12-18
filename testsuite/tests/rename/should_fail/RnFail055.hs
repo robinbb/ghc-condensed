@@ -13,7 +13,7 @@ f1 = undefined
 type S1 a b = (a,b)
 
 -- type synonym with different rhs
-type S2 a b = forall a. (a,b)
+type S2 a b = forall c. (c,b)
 
 -- type synonym with alpha-renaming (should be ok)
 type S3 a = [a]
@@ -38,7 +38,7 @@ data T5 a = T5 { field5 :: a }
 data T6 = T6 Int
 
 -- different existential quantification
-data T7 a = forall a . T7 a
+data T7 a = forall b . T7 b
 
 -- extra method in the hs-boot
 class C1 a b where {}

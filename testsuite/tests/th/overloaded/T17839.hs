@@ -50,18 +50,18 @@ gen _ f = do
 
 
 mrfix :: forall a b m r . (Monad m, Ord a, Quote m)
-      => (forall m . (a -> MCode m (b -> r)) -> (a -> MCode m b -> MCode m r))
+      => (forall m' . (a -> MCode m' (b -> r)) -> (a -> MCode m' b -> MCode m' r))
       -> (a -> MCode m (b -> r))
 mrfix f x =
   flip evalStateT Map.empty $
-    locus $ \locus -> do
+    locus $ \locus' -> do
       m <- get
       let loop :: a -> LetT (StateT (Map.Map a (Identity (TExp (b -> r)))) m) (TExp (b -> r))
           loop n =
             case Map.lookup n m of
               Just (Identity v) -> return v
               Nothing -> do
-                gen locus (\g y -> do
+                gen locus' (\g y -> do
                   modify (Map.insert n g)
                   f loop n y)
       loop x

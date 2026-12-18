@@ -46,8 +46,8 @@ copy n x = x : copy (n-1) x
 
 -- Displaying one generation
 
-disp (gen,xss) =
-  gen ++ "\n\n" ++ (foldr (glue "\n") "" . map (concat . map star)) xss
+disp (gen',xss) =
+  gen' ++ "\n\n" ++ (foldr (glue "\n") "" . map (concat . map star)) xss
 
 star 0 = "  "
 star 1 = " o"

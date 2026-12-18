@@ -36,6 +36,6 @@ observe :: M3 a -> a
 observe m
       = m (\m' k -> mkM3' m'
                 (\bm k1 -> observe (bind (mkM3' bm)
-                        (\a -> bind (mkM3' (k1 a)) (\a -> mkM3' (k a)))))
+                        (\a -> bind (mkM3' (k1 a)) (\a' -> mkM3' (k a')))))
                 )
 

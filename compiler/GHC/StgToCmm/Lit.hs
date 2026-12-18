@@ -52,9 +52,9 @@ cgLit (LitRubbish _ rep) =
   case expectOnly prim_reps of -- Note [Post-unarisation invariants]
     BoxedRep _  -> idInfoToAmode <$> getCgIdInfo unitDataConId
     AddrRep     -> cgLit LitNullAddr
-    VecRep n elem -> do
+    VecRep n elem' -> do
       platform <- getPlatform
-      let elem_lit = mkSimpleLit platform (num_rep_lit (primElemRepToPrimRep elem))
+      let elem_lit = mkSimpleLit platform (num_rep_lit (primElemRepToPrimRep elem'))
       pure (CmmLit (CmmVec (replicate n elem_lit)))
     prep        -> cgLit (num_rep_lit prep)
   where

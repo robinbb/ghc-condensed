@@ -121,7 +121,7 @@ getPackageModuleInfo hsc_env mdl
                 }))
 
 availsToGlobalRdrEnv :: HasDebugCallStack => HscEnv -> Module -> [AvailInfo] -> IfGlobalRdrEnv
-availsToGlobalRdrEnv hsc_env mod avails
+availsToGlobalRdrEnv hsc_env mod' avails
   = forceGlobalRdrEnv rdr_env
     -- See Note [Forcing GREInfo] in GHC.Types.GREInfo.
   where
@@ -129,7 +129,7 @@ availsToGlobalRdrEnv hsc_env mod avails
       -- We're building a GlobalRdrEnv as if the user imported
       -- all the specified modules into the global interactive module
     imp_spec = ImpSpec { is_decl = decl, is_item = ImpAll}
-    decl = ImpDeclSpec { is_mod = mod, is_as = moduleName mod,
+    decl = ImpDeclSpec { is_mod = mod', is_as = moduleName mod',
                          is_qual = False, is_isboot = NotBoot, is_pkg_qual = NoPkgQual,
                          is_dloc = srcLocSpan interactiveSrcLoc }
 
@@ -173,8 +173,8 @@ mkNamePprCtxForModule ::
   Module     ->
   ModuleInfo ->
   m NamePprCtx
-mkNamePprCtxForModule mod minf = withSession $ \hsc_env -> do
-  let name_ppr_ctx = mkNamePprCtx ptc (hsc_unit_env hsc_env) (availsToGlobalRdrEnv hsc_env mod (minf_exports minf))
+mkNamePprCtxForModule mod' minf = withSession $ \hsc_env -> do
+  let name_ppr_ctx = mkNamePprCtx ptc (hsc_unit_env hsc_env) (availsToGlobalRdrEnv hsc_env mod' (minf_exports minf))
       ptc = initPromotionTickContext (hsc_dflags hsc_env)
   return name_ppr_ctx
 

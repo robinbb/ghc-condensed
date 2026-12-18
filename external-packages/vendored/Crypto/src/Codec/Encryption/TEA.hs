@@ -38,11 +38,11 @@ encrypt (TEAKey k0 k1 k2 k3) v = f rounds 0 v0 v1 where
     v0 = fromIntegral v
     v1 = fromIntegral $ v `shiftR` 32
     f a b c d | a `seq` b `seq` c `seq` d `seq` False = undefined
-    f 0 _   v0 v1 = (fromIntegral v1 `shiftL` 32) .|. (fromIntegral v0 .&. 0xffffffff)
-    f n sum v0 v1 = f (n - 1) sum' v0' v1' where
-        sum' = sum + delta
-        v0' = (v0 + (((v1 `shiftL` 4) + k0) `xor` (v1 + sum') `xor` ((v1 `shiftR` 5) + k1)))
-        v1' = (v1 + (((v0' `shiftL` 4) + k2) `xor` (v0' + sum') `xor` ((v0' `shiftR` 5) + k3)))
+    f 0 _   v0'' v1'' = (fromIntegral v1'' `shiftL` 32) .|. (fromIntegral v0'' .&. 0xffffffff)
+    f n sum'' v2 v3 = f (n - 1) sum' v0' v1' where
+        sum' = sum'' + delta
+        v0' = (v2 + (((v3 `shiftL` 4) + k0) `xor` (v3 + sum') `xor` ((v3 `shiftR` 5) + k1)))
+        v1' = (v3 + (((v0' `shiftL` 4) + k2) `xor` (v0' + sum') `xor` ((v0' `shiftR` 5) + k3)))
 
 
 decrypt ::  TEAKey -> Word64 -> Word64
@@ -51,10 +51,10 @@ decrypt (TEAKey k0 k1 k2 k3) v = f rounds 0xC6EF3720 v0 v1 where
     v0 = fromIntegral v
     v1 = fromIntegral $ v `shiftR` 32
     f a b c d | a `seq` b `seq` c `seq` d `seq` False = undefined
-    f 0 _   v0 v1 = (fromIntegral v1 `shiftL` 32) .|. (fromIntegral v0  .&. 0xFFFFFFFF)
-    f n sum v0 v1 = f (n - 1) (sum - delta) v0' v1' where
-        v1' = (v1 - (((v0 `shiftL` 4) + k2) `xor` (v0 + sum) `xor` ((v0 `shiftR` 5) + k3)))
-        v0' = (v0 - (((v1' `shiftL` 4) + k0) `xor` (v1' + sum) `xor` ((v1' `shiftR` 5) + k1)))
+    f 0 _   v0'' v1'' = (fromIntegral v1'' `shiftL` 32) .|. (fromIntegral v0''  .&. 0xFFFFFFFF)
+    f n sum' v2 v3 = f (n - 1) (sum' - delta) v0' v1' where
+        v1' = (v3 - (((v2 `shiftL` 4) + k2) `xor` (v2 + sum') `xor` ((v2 `shiftR` 5) + k3)))
+        v0' = (v2 - (((v1' `shiftL` 4) + k0) `xor` (v1' + sum') `xor` ((v1' `shiftR` 5) + k1)))
 
 
 

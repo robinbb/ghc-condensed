@@ -94,7 +94,7 @@ genericIMul2 x y = (c,h,l)
 
       -- Return either 00..00 or FF..FF depending on the carry
       carryFill :: Int -> Int
-      carryFill x = x `shiftR` (WORD_SIZE_IN_BITS - 1)
+      carryFill x' = x' `shiftR` (WORD_SIZE_IN_BITS - 1)
 
 
 main = do

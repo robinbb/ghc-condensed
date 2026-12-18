@@ -80,8 +80,8 @@ get_share_map sg
           shared (Empty _) j
                 = list 0 j
 
-          shared (Extend _ sg _) j
-                = shared sg (j+1)
+          shared (Extend _ sg' _) j
+                = shared sg' (j+1)
 
 
           {- return the list [i,i+1,...,j-1] -}
@@ -256,10 +256,10 @@ ext_indices dc j
 
           ext 0 _ _ l _  = l
 
-          ext i (Decpair dc1 dc2 _) j l cl
-                = ext (i-1) dc1 (j+1) l ((dc2,j+1:l):cl)
+          ext i (Decpair dc1 dc2 _) j' l cl
+                = ext (i-1) dc1 (j'+1) l ((dc2,j'+1:l):cl)
 
-          ext i _ j _ ((dc,l):cl) = ext (i-1) dc (j+1) l cl
+          ext i _ j'' _ ((dc',l):cl) = ext (i-1) dc' (j''+1) l cl
           ext _ _ _ _ _ = error "ext: unexpected arguments"
 
 
@@ -302,30 +302,30 @@ extract_dc i dc
           where
           extract :: Int -> IDec -> [IDec] -> IDec
 
-          extract 0 (dc@(Symbol_dec _ _)) _ = dc
+          extract 0 (dc'@(Symbol_dec _ _)) _ = dc'
         
-          extract 0 (dc@(Axiom_dec  _ _)) _ = dc
+          extract 0 (dc''@(Axiom_dec  _ _)) _ = dc''
 
-          extract 0 (dc@(Def _ _ _)) _ = dc
+          extract 0 (dc3@(Def _ _ _)) _ = dc3
         
-          extract 0 (dc@(Data _ _ _)) _ = dc
+          extract 0 (dc4@(Data _ _ _)) _ = dc4
 
 --    	  extract 0 _ _ = error "BadIndex" -- ** exn
 
-          extract i (Symbol_dec _ _) (dc:dcL)
-                = extract (i-1) dc dcL
+          extract i' (Symbol_dec _ _) (dc5:dcL)
+                = extract (i'-1) dc5 dcL
 
-          extract i (Axiom_dec  _ _) (dc:dcL)
-                = extract (i-1) dc dcL
+          extract i'' (Axiom_dec  _ _) (dc6:dcL)
+                = extract (i''-1) dc6 dcL
 
-          extract i (Def _ _ _) (dc:dcL)
-                = extract (i-1) dc dcL
+          extract i1 (Def _ _ _) (dc7:dcL)
+                = extract (i1-1) dc7 dcL
 
-          extract i (Data _ _ _) (dc:dcL)
-                = extract (i-1) dc dcL
+          extract i2 (Data _ _ _) (dc8:dcL)
+                = extract (i2-1) dc8 dcL
 
-          extract i (Decpair dc1 dc2 _) dcL
-                = extract (i-1) dc1 (dc2:dcL)
+          extract i3 (Decpair dc1 dc2 _) dcL
+                = extract (i3-1) dc1 (dc2:dcL)
           extract _ _ _ = error "extract: unexpected arguments"
         
 --      	  extract _ _ _ = error "BadIndex" -- ** exn

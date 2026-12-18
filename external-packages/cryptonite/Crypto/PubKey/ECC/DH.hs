@@ -50,5 +50,5 @@ calculatePublic curve d = q
 getShared :: Curve -> PrivateNumber -> PublicPoint -> SharedKey
 getShared curve db qa = SharedKey $ i2ospOf_ ((nbBits + 7) `div` 8) x
   where
-    x = case pointMul curve db qa of { Point x _ -> x; _ -> error "getShared: unexpected value" }
+    x = case pointMul curve db qa of { Point x' _ -> x'; _ -> error "getShared: unexpected value" }
     nbBits    = curveSizeBits curve

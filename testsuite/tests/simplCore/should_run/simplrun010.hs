@@ -56,10 +56,10 @@ data RW_Box = RW_Box (State# RealWorld)
 type RW_Pair a = (RW_Box, a)
 
 fromIO :: IO a -> (RW_Box -> RW_Pair a)
-fromIO a (RW_Box r) = case unIO a r of (# r, x #) -> (RW_Box r, x)
+fromIO a (RW_Box r) = case unIO a r of (# r', x #) -> (RW_Box r', x)
 
 toIO :: (RW_Box -> RW_Pair a) -> IO a
-toIO f = IO $ \r -> case f (RW_Box r) of (RW_Box r, x) -> (# r, x #)
+toIO f = IO $ \r -> case f (RW_Box r) of (RW_Box r', x) -> (# r', x #)
 
 -- IO functions not dependent on the IO primitives
 main :: IO ()
@@ -78,11 +78,11 @@ system_IO_hPutChar h c = fromIO $ hPutChar h (chr c)
 
 overlay_errorIO :: [Int] -> RW_Box -> RW_Pair a
 overlay_errorIO x r = case fromIO (putStrLn ("ERROR: " ++ map chr x)) r of
-                           (r, _) -> fromIO exitFailure r
+                           (r', _) -> fromIO exitFailure r'
 
 system_Environment_getArgs :: RW_Box -> RW_Pair [[Int]]
 system_Environment_getArgs r = case (fromIO getArgs) r of
-                                    (r, s) -> (r, map str_ s)
+                                    (r', s) -> (r', map str_ s)
 
 overlay_supero_wrap x = x
 
@@ -303,12 +303,12 @@ main_generated v1 =
                                         [] ->
                                             case (prelude_Int_Show_showsPrec
                                                     (int_ 0)
-                                                    (let v8 =
+                                                    (let v8' =
                                                              case (prelude_Int_Read_readsPrec
                                                                      (int_ 0)
                                                                      v7) of
                                                                  [] -> prelude_error (f17 realWorld#)
-                                                                 (:) v12 v14 -> f18 v12 v14
+                                                                 (:) v12' v14' -> f18 v12' v14'
                                                          v10 =
                                                              case (prelude_Int_Read_readsPrec
                                                                      (int_ 0)
@@ -321,10 +321,10 @@ main_generated v1 =
                                                                      v13) of
                                                                  [] -> prelude_error (f17 realWorld#)
                                                                  (:) v17 v18 -> f18 v17 v18
-                                                     in case (lT_W v10 v8) of
+                                                     in case (lT_W v10 v8') of
                                                             True ->
-                                                                let v7 = f34 v8 v10 v11
-                                                                in v7
+                                                                let v7' = f34 v8' v10 v11
+                                                                in v7'
                                                             False -> v11)
                                                     (skipCAF realWorld# (str_ ""))) of
                                                 [] ->
@@ -332,12 +332,12 @@ main_generated v1 =
                                                       system_IO_stdout
                                                       (chr_ '\n')
                                                       (typeRealWorld v3)
-                                                (:) v11 v12 ->
+                                                (:) v11 v12'' ->
                                                     case (system_IO_hPutChar
                                                             system_IO_stdout
                                                             v11
                                                             (typeRealWorld (typeRealWorld v3))) of
-                                                        ( v7  , _  ) -> f38 v12 v7
+                                                        ( v7''  , _  ) -> f38 v12'' v7''
                                         (:) _ _ -> prelude_IO_Monad_fail41 v3
                                 [] -> prelude_IO_Monad_fail41 v3
                         [] -> prelude_IO_Monad_fail41 v3

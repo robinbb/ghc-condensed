@@ -20,21 +20,21 @@ data I xi      (r :: Type -> Type) ix = I (r xi)
 data (f :*: g) (r :: Type -> Type) ix = f r ix :*: g r ix
 
 class HEq phi f where
-  heq :: (forall ix. phi ix -> r ix -> Bool)
+  heq :: (forall ix'. phi ix' -> r ix' -> Bool)
       -> phi ix -> f r ix -> Bool
 
 instance El phi xi => HEq phi (I xi) where
   -- Replacing proof by undefined solves the problem
-  heq eq _ (I x)     = eq proof x
+  heq eq' _ (I x)     = eq' proof x
 
 instance (HEq phi f, HEq phi g) => HEq phi (f :*: g) where
   -- The problem only arises when there are two calls to heq here
-  heq eq p (x :*: y) = heq eq p x && heq eq p y
+  heq eq' p (x :*: y) = heq eq' p x && heq eq' p y
 
 
 {-# INLINABLE eq #-}
 eq :: (Fam phi, HEq phi (PF phi)) => phi ix -> ix -> Bool  
-eq p x = heq (\p (I0 x) -> eq p x) p (from p x)
+eq p x = heq (\p' (I0 x') -> eq p' x') p (from p x)
 
 
 data Tree = Bin Tree Tree

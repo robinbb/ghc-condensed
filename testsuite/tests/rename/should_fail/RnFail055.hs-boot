@@ -10,7 +10,7 @@ f1 :: Float -> Int
 
 type S1 a b c = (a,b)
 
-type S2 a b = forall b. (a,b)
+type S2 a b = forall c. (a,c)
 
 type S3 t = [t]
 

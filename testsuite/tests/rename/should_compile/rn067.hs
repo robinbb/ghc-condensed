@@ -10,4 +10,4 @@ x = 'a'
 -- hugs Sept 2006 says:
 --
 -- ERROR "rn067.hs":14 - Ambiguous variable occurrence "x"
-test = let x = "" in x
+test = let x' = "" in x'

@@ -139,12 +139,12 @@ usingStorage cleanup ShakeOptions{..} diagnostic witness = do
         Left _ -> do
             resetChunksCorrupt Nothing h
             pure Nothing
-        Right witnessOld ->  handleBool (not . isAsyncException) (\err -> do
+        Right witnessOld' ->  handleBool (not . isAsyncException) (\err -> do
             outputErr =<< messageCorrupt dbfile err
             corrupt
             pure Nothing) $ do
 
-            (!missing, !load) <- evaluate $ loadWitness witness witnessOld
+            (!missing, !load) <- evaluate $ loadWitness witness witnessOld'
             when (missing /= []) $ outputErr $ messageMissingTypes dbfile missing
             ids <- Ids.empty
             let raw bs = "[len " ++ show (BS.length bs) ++ "] " ++ concat
@@ -157,15 +157,15 @@ usingStorage cleanup ShakeOptions{..} diagnostic witness = do
                             when (slop > 0) $ unexpected $ "Last " ++ show slop ++ " bytes do not form a whole record\n"
                             diagnostic $ pure $ "Read " ++ show i ++ " chunks, plus " ++ show slop ++ " slop"
                             pure i
-                        Right bs | (id, Just (k,v)) <- load bs -> do
+                        Right bs | (id', Just (k,v')) <- load bs -> do
                             evaluate $ rnf k
-                            evaluate $ rnf v
-                            Ids.insert ids id (k,v)
+                            evaluate $ rnf v'
+                            Ids.insert ids id' (k,v')
                             diagnostic $ do
                                 let pretty (Left x) = "FAILURE: " ++ show x
                                     pretty (Right x) = x
-                                x2 <- try_ $ evaluate $ let s = show v in rnf s `seq` s
-                                pure $ "Chunk " ++ show i ++ " " ++ raw bs ++ " " ++ show id ++ " = " ++ pretty x2
+                                x2 <- try_ $ evaluate $ let s = show v' in rnf s `seq` s
+                                pure $ "Chunk " ++ show i ++ " " ++ raw bs ++ " " ++ show id' ++ " = " ++ pretty x2
                             go $ i+1
                         Right bs -> do
                             diagnostic $ pure $ "Chunk " ++ show i ++ " " ++ raw bs ++ " UNKNOWN WITNESS"
@@ -174,7 +174,7 @@ usingStorage cleanup ShakeOptions{..} diagnostic witness = do
             countDistinct <- Ids.sizeUpperBound ids
             diagnostic $ pure $ "Found at most " ++ show countDistinct ++ " distinct entries out of " ++ show countItems
 
-            when (countItems > countDistinct*2 || not verEq || witnessOld /= witnessNew) $ do
+            when (countItems > countDistinct*2 || not verEq || witnessOld' /= witnessNew) $ do
                 addTiming "Database compression"
                 resetChunksCompact h $ \out -> do
                     out $ putEx ver
@@ -182,8 +182,8 @@ usingStorage cleanup ShakeOptions{..} diagnostic witness = do
                     Ids.forWithKeyM_ ids $ \i (k,v) -> out $ save k i v
             Just <$> Ids.forCopy ids snd
 
-    ids <- case ids of
-        Just ids -> pure ids
+    ids' <- case ids of
+        Just ids'' -> pure ids''
         Nothing -> do
             writeChunk h $ putEx ver
             writeChunk h $ putEx witnessNew
@@ -191,7 +191,7 @@ usingStorage cleanup ShakeOptions{..} diagnostic witness = do
 
     addTiming "With database"
     out <- usingWriteChunks cleanup h
-    pure (ids, \k i v -> out $ save k i v)
+    pure (ids', \k i v -> out $ save k i v)
     where
         unexpected x = when shakeStorageLog $ do
             t <- getCurrentTime
@@ -219,8 +219,8 @@ instance BinaryEx [Witness] where
 -- | Given the current witness table, and the serialised one from last time, return
 --   (witnesses that got removed, way to deserialise an entry into an Id, and (if the witness remains) the key and value)
 loadWitness :: forall k v . Show k => Map.HashMap k (Ver, BinaryOp v) -> Witnesses -> ([String], BS.ByteString -> (Id, Maybe (k, v)))
-loadWitness mp bs = (,) missing $ seq ind $ \bs ->
-            let (wInd :: Word16, i :: Id, bs2) = binarySplit2 bs
+loadWitness mp bs = (,) missing $ seq ind $ \bs' ->
+            let (wInd :: Word16, i :: Id, bs2) = binarySplit2 bs'
             in case ind (fromIntegral wInd) of
                     Nothing -> throwImpure $ errorInternal $ "Witness index out of bounds, " ++ show wInd
                     Just f -> (i, f bs2)
@@ -233,7 +233,7 @@ loadWitness mp bs = (,) missing $ seq ind $ \bs ->
         ind :: (Int -> Maybe (BS.ByteString -> Maybe (k, v))) = seq mp2 $ fastAt $ flip map ws $ \w ->
             case Map.lookup w mp2 of
                 Nothing -> const Nothing
-                Just (k, BinaryOp{..}) -> \bs -> Just (k, getOp bs)
+                Just (k, BinaryOp{..}) -> \bs'' -> Just (k, getOp bs'')
 
 
 saveWitness :: forall k v . (Eq k, Hashable k, Show k) => Map.HashMap k (Ver, BinaryOp v) -> (Witnesses, k -> Id -> v -> Builder)

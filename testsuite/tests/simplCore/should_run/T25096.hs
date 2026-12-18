@@ -23,8 +23,8 @@ foo x n = go n
     oops = unsafePerformIO (putStrLn "Once" >> pure (cycle x))
 
     go 0 = return ()
-    go n = do
+    go n' = do
       -- `oops` should be shared between loop iterations
-      let p  = take n oops
+      let p  = take n' oops
       let !_ = unsafePerformIO (putStrLn p >> pure ())
-      go (n-1)
+      go (n'-1)

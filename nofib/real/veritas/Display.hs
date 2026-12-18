@@ -233,11 +233,11 @@ show_obj sg ps lt attL ty sp win err
           where
           exp NONE = reTurn ""
 
-          exp ( SOME [OutRadio obj_type, OutText obj_spec, OutRadio win] )
+          exp ( SOME [OutRadio obj_type, OutText obj_spec, OutRadio win'] )
                 = display_fn (show_fn obj_spec) ./.
                   reTurn ""
                   where
-                  display_fn = case win of
+                  display_fn = case win' of
                                        "Own"     -> own_win obj_type
                                        "Scratch" -> scratch_win obj_type
                                        _         -> own_win obj_type

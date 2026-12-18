@@ -86,25 +86,25 @@ fromCapture _ = error "fromCapture: unexpected argument"
 defaultMissing :: Capture ann -> Capture ann
 defaultMissing x = evalState (f Nothing Nothing x) []
     where
-        f ctor field (Many xs) = fmap Many $ mapM (f ctor field) xs
-        f ctor field (Ann a x) = fmap (Ann a) $ f ctor field x
-        f _ _ (Value x) = return $ Value x
-        f (Just ctor) (Just field) (Missing x) = do
+        f ctor'' field (Many xs) = fmap Many $ mapM (f ctor'' field) xs
+        f ctor1 field (Ann a x3) = fmap (Ann a) $ f ctor1 field x3
+        f _ _ (Value x4) = return $ Value x4
+        f (Just ctor3) (Just field) (Missing x5) = do
             s <- get
-            return $ maybe (error "head: empty list") NE.head (NE.nonEmpty ([x2 | (ctor2,field2,x2) <- s, typeOf ctor == typeOf ctor2, field == field2] ++
-                err ("missing value encountered, no field for " ++ field ++ " (of type " ++ show x ++ ")")))
-        f _ _ (Missing x) = err $ "missing value encountered, but not as a field (of type " ++ show x ++ ")"
-        f _ _ (Ctor x xs) | length (fields x) == length xs = do
-            ys <- zipWithM (g x) (fields x) xs
-            return $ Ctor (recompose x $ map fromCapture ys) ys
-        f _ _ (Ctor x xs) = fmap (Ctor x) $ mapM (f Nothing Nothing) xs
+            return $ maybe (error "head: empty list") NE.head (NE.nonEmpty ([x2 | (ctor2,field2,x2) <- s, typeOf ctor3 == typeOf ctor2, field == field2] ++
+                err ("missing value encountered, no field for " ++ field ++ " (of type " ++ show x5 ++ ")")))
+        f _ _ (Missing x6) = err $ "missing value encountered, but not as a field (of type " ++ show x6 ++ ")"
+        f _ _ (Ctor x7 xs) | length (fields x7) == length xs = do
+            ys <- zipWithM (g x7) (fields x7) xs
+            return $ Ctor (recompose x7 $ map fromCapture ys) ys
+        f _ _ (Ctor x' xs) = fmap (Ctor x') $ mapM (f Nothing Nothing) xs
 
-        g ctor field x = do
-            y <- f (Just ctor) (Just field) x
-            modify ((ctor,field,y):)
+        g ctor' field x'' = do
+            y <- f (Just ctor') (Just field) x''
+            modify ((ctor',field,y):)
             return y
 
-        err x = error $ "System.Console.CmdArgs.Annotate.defaultMissing, " ++ x
+        err x1 = error $ "System.Console.CmdArgs.Annotate.defaultMissing, " ++ x1
 
 ---------------------------------------------------------------------
 -- IMPURE BIT
@@ -261,11 +261,11 @@ capture_ (ACtor x xs)
 
 
 fieldIndex :: Any -> Annotate a -> Maybe Int
-fieldIndex ctor (AAnn _ x) = fieldIndex ctor x
-fieldIndex ctor (f := _) = fieldIndex ctor (f :=+ [])
-fieldIndex ctor (f :=+ _) | isJust res = res
-                          | otherwise = error $ "Couldn't resolve field for " ++ show ctor
-    where c = recompose ctor [Any $ throwInt i `asTypeOf` x | (i,Any x) <- zip [0..] (children ctor)]
+fieldIndex ctor' (AAnn _ x) = fieldIndex ctor' x
+fieldIndex ctor' (f := _) = fieldIndex ctor' (f :=+ [])
+fieldIndex ctor' (f :=+ _) | isJust res = res
+                          | otherwise = error $ "Couldn't resolve field for " ++ show ctor'
+    where c = recompose ctor' [Any $ throwInt i `asTypeOf` x | (i,Any x) <- zip [0..] (children ctor')]
           res = catchInt $ f $ fromAny c
 fieldIndex _ _ = Nothing
 

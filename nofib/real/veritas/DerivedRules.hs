@@ -64,8 +64,8 @@ find_trms :: (Int -> ITrm -> Bool) -> (Int -> ITrm -> ITrm) -> ITrm
 find_trms p f tm
         = (tm', map (\ (_,iL) -> iL) iLL)
           where
-          find n iL tm | p n tm    = [(n,iL)]
-                       | otherwise = find' n iL tm
+          find n iL tm6 | p n tm6    = [(n,iL)]
+                       | otherwise = find' n iL tm6
         
           find' n iL (App tm1 tm2 _ _)
                 = find n (iL <: 0) tm1 ++
@@ -76,12 +76,12 @@ find_trms p f tm
                   find n (iL <: 1) tm2 ++
                   find n (iL <: 2) tm3
 
-          find' n iL (Binder _ dc tm _ _)
+          find' n iL (Binder _ dc tm7 _ _)
                 = find_dec n (iL <: 0) dc ++
-                  find (n+1) (iL <: 1) tm
+                  find (n+1) (iL <: 1) tm7
 
-          find' n iL (Unary _ tm _ _)
-                = find n (iL <: 0) tm
+          find' n iL (Unary _ tm8 _ _)
+                = find n (iL <: 0) tm8
 
           find' n iL (Binary' _ tm1 tm2 _ _)
                 = find n (iL <: 0) tm1 ++
@@ -93,25 +93,25 @@ find_trms p f tm
                   find (n+1) (iL <: 2) tm2
 
           find' n iL (Recurse tmL _ _ _)
-                = concat (map' (\ i tm -> find n (iL <: i) tm) tmL)
+                = concat (map' (\ i tm9 -> find n (iL <: i) tm9) tmL)
         
           find' _ _ _ = []
 
 
-          find_dec n iL (Symbol_dec tm _)
-                = find n (iL <: 0) tm
+          find_dec n iL (Symbol_dec tm'' _)
+                = find n (iL <: 0) tm''
 
-          find_dec n iL (Axiom_dec tm _)
-                = find n (iL <: 0) tm
+          find_dec n iL (Axiom_dec tm4 _)
+                = find n (iL <: 0) tm4
 
           find_dec _ _ _ = []
 
 
 
-          lift_fn tm (n,iL)
-                = replace_trm tm (f n subtm) iL
+          lift_fn tm5 (n,iL)
+                = replace_trm tm5 (f n subtm) iL
                   where
-                  (subtm,_) = select_trm tm iL
+                  (subtm,_) = select_trm tm5 iL
 
           iLL = find 0 [] tm
 

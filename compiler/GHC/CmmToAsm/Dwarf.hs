@@ -109,10 +109,10 @@ mkDwarfARange proc = DwarfARange lbl end
 compileUnitHeader :: IsDoc doc => Platform -> Unique -> doc
 compileUnitHeader platform unitU =
   let cuLabel = mkAsmTempLabel unitU  -- sits right before initialLength field
-      length = pprAsmLabel platform (mkAsmTempEndLabel cuLabel) <> char '-' <> pprAsmLabel platform cuLabel
+      length' = pprAsmLabel platform (mkAsmTempEndLabel cuLabel) <> char '-' <> pprAsmLabel platform cuLabel
                <> text "-4"       -- length of initialLength field
   in vcat [ line (pprAsmLabel platform cuLabel <> colon)
-          , line (text "\t.long " <> length)  -- compilation unit size
+          , line (text "\t.long " <> length')  -- compilation unit size
           , pprHalf 3                          -- DWARF version
           , sectionOffset platform dwarfAbbrevLabel dwarfAbbrevLabel
                                                -- abbrevs offset
@@ -179,7 +179,7 @@ procToDwarf config prc
   = DwarfSubprogram { dwChildren = map (blockToDwarf config) (dblBlocks prc)
                     , dwName     = case dblSourceTick prc of
                          Just s@SourceNote{} -> case sourceName s of
-                            LexicalFastString s -> unpackFS s
+                            LexicalFastString s' -> unpackFS s'
                          _otherwise -> show (dblLabel prc)
                     , dwLabel    = dblCLabel prc
                     , dwParent   = fmap mkAsmTempDieLabel

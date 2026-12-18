@@ -25,8 +25,8 @@ main = do
         case readArray# arr 7# s1 of
           (# s2, U v0 #) ->
             case casArray# arr 7# star (U 1728#) s2 of
-              (# s2, i, U f #) ->
-                case casArray# arr 7# star (U 1989#) s2 of
+              (# s2', i, U f #) ->
+                case casArray# arr 7# star (U 1989#) s2' of
                   (# s3, j, U g #) ->
                     (# s3, [ I# v0, I# i, I# f, I# j, I# g ] #)
   print res

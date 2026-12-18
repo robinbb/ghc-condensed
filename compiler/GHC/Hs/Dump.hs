@@ -66,7 +66,7 @@ showAstData bs ba a0 = blankLine $$ showAstData' a0
               `extQ` list_epaLocation
               `extQ` list_epTokenOpenP
               `extQ` list_epTokenCloseP
-              `extQ` string `extQ` fastString `extQ` srcSpan `extQ` realSrcSpan
+              `extQ` string `extQ` fastString `extQ` srcSpan `extQ` realSrcSpan'
               `extQ` annotationModule
               `extQ` annotationGrhsAnn
               `extQ` annotationAnnListEpAnn
@@ -88,12 +88,12 @@ showAstData bs ba a0 = blankLine $$ showAstData' a0
               `extQ` annClsInstDecl
               `extQ` lit `extQ` litr `extQ` litt
               `extQ` sourceText
-              `extQ` deltaPos
+              `extQ` deltaPos'
               `extQ` epaLocation
               `extQ` maybe_epaLocation
               `extQ` shortText
               `extQ` bytestring
-              `extQ` name `extQ` occName `extQ` moduleName `extQ` hsModuleName
+              `extQ` name `extQ` occName' `extQ` moduleName `extQ` hsModuleName
               `extQ` var
               `extQ` dataCon
               `extQ` bagName `extQ` bagRdrName `extQ` bagVar `extQ` nameSet
@@ -183,8 +183,8 @@ showAstData bs ba a0 = blankLine $$ showAstData' a0
             epaLocation :: EpaLocation -> SDoc
             epaLocation (EpaSpan s) = parens $ text "EpaSpan" <+> srcSpan s
             epaLocation (EpaDelta s d cs) = case ba of
-              NoBlankEpAnnotations -> parens $ text "EpaDelta" <+> srcSpan s <+> deltaPos d <+> showAstData' cs
-              BlankEpAnnotations -> parens $ text "EpaDelta" <+> srcSpan s <+> deltaPos d <+> text "blanked"
+              NoBlankEpAnnotations -> parens $ text "EpaDelta" <+> srcSpan s <+> deltaPos' d <+> showAstData' cs
+              BlankEpAnnotations -> parens $ text "EpaDelta" <+> srcSpan s <+> deltaPos' d <+> text "blanked"
 
             maybe_epaLocation :: Maybe EpaLocation -> SDoc
             maybe_epaLocation ml = case ba of
@@ -193,14 +193,14 @@ showAstData bs ba a0 = blankLine $$ showAstData' a0
                 Just l -> parens (text "Just" $$ showAstData' l)
               BlankEpAnnotations -> parens $ text "Maybe EpaLocation:" <+> text "blanked"
 
-            deltaPos :: DeltaPos -> SDoc
-            deltaPos (SameLine c) = parens $ text "SameLine" <+> ppr c
-            deltaPos (DifferentLine l c) = parens $ text "DifferentLine" <+> ppr l <+> ppr c
+            deltaPos' :: DeltaPos -> SDoc
+            deltaPos' (SameLine c) = parens $ text "SameLine" <+> ppr c
+            deltaPos' (DifferentLine l c) = parens $ text "DifferentLine" <+> ppr l <+> ppr c
 
             name :: Name -> SDoc
             name nm    = braces $ text "Name:" <+> ppr nm
 
-            occName n  =  braces $
+            occName' n  =  braces $
                           text "OccName:"
                       <+> ftext (occNameFS n)
 
@@ -216,8 +216,8 @@ showAstData bs ba a0 = blankLine $$ showAstData' a0
              NoBlankSrcSpan -> braces $ char ' ' <> (ppr ss) <> char ' '
              BlankSrcSpanFile -> braces $ char ' ' <> (pprUserSpan False ss) <> char ' '
 
-            realSrcSpan :: RealSrcSpan -> SDoc
-            realSrcSpan ss = case bs of
+            realSrcSpan' :: RealSrcSpan -> SDoc
+            realSrcSpan' ss = case bs of
              BlankSrcSpan -> text "{ ss }"
              NoBlankSrcSpan -> braces $ char ' ' <> (ppr ss) <> char ' '
              BlankSrcSpanFile -> braces $ char ' ' <> (pprUserRealSpan False ss) <> char ' '

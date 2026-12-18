@@ -4,11 +4,11 @@ import Data.Bool (Bool)
 
 import T16804a
 
-a :: Test
-a = A
+t :: Test
+t = A
 
 localScope :: Test -> Bool
-localScope arg = testFunction a arg
+localScope arg = testFunction t arg
 
 localScope2 :: Test -> Bool
 localScope2 a = testFunction B a

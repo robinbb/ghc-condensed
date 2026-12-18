@@ -9,5 +9,5 @@ main = do
   r <- tryPutMVar m ()
   print r
   takeMVar m
-  r <- tryPutMVar m ()
-  print r
+  r' <- tryPutMVar m ()
+  print r'

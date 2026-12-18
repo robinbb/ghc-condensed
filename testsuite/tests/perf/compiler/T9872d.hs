@@ -52,7 +52,7 @@ data ConsSym1 (x :: a) (l_a3t6 :: TyFun [a] [a])
 type instance Apply (ConsSym1 x) xs = ConsSym2 x xs
 
 data ConsSym0 (l :: TyFun a (TyFun [a] [a] -> Type))
-  = forall a. (KindOf (Apply ConsSym0 a)) ~ (KindOf (ConsSym1 a)) => (:$###)
+  = forall a'. (KindOf (Apply ConsSym0 a')) ~ (KindOf (ConsSym1 a')) => (:$###)
 type instance Apply ConsSym0 l = ConsSym1 l
 
 type Let_1627403919Scrutinee_1627403894Sym4 t1 t2 t3 t4 =
@@ -116,8 +116,8 @@ type ScanrSym3 (t1 :: TyFun a (TyFun b b -> Type) -> Type)
 data ScanrSym2 (l1 :: TyFun a (TyFun b b -> Type) -> Type)
                (l2 :: b)
                (l3 :: TyFun [a] [b])
-  = forall a. (KindOf (Apply (ScanrSym2 l1 l2) a)) ~
-              (KindOf (ScanrSym3 l1 l2 a)) =>
+  = forall a'. (KindOf (Apply (ScanrSym2 l1 l2) a')) ~
+              (KindOf (ScanrSym3 l1 l2 a')) =>
     ScanrSym2KindInference
 type instance Apply (ScanrSym2 l1 l2) l3 = ScanrSym3 l1 l2 l3
 
@@ -131,7 +131,7 @@ type instance Apply (ScanrSym1 l_a3D0) l_a3CZ = ScanrSym2 l_a3D0 l_a3CZ
 
 data ScanrSym0 (l :: TyFun (TyFun a (TyFun  b   b  -> Type) -> Type)
                            (TyFun b (TyFun [a] [b] -> Type) -> Type))
-  = forall a. (KindOf (Apply ScanrSym0 a)) ~ (KindOf (ScanrSym1 a)) =>
+  = forall a'. (KindOf (Apply ScanrSym0 a')) ~ (KindOf (ScanrSym1 a')) =>
     ScanrSym0KindInference
 type instance Apply ScanrSym0 l1 = ScanrSym1 l1
 

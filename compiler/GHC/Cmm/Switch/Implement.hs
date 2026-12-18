@@ -93,16 +93,16 @@ implementSwitchPlan platform scope expr = go
         let lt | signed    = MO_S_Lt
                | otherwise = MO_U_Lt
             scrut = CmmMachOp (lt width) [expr, CmmLit $ CmmInt i width]
-            lastNode = CmmCondBranch scrut bid1 bid2 Nothing
-            lastBlock = emptyBlock `blockJoinTail` lastNode
+            lastNode' = CmmCondBranch scrut bid1 bid2 Nothing
+            lastBlock = emptyBlock `blockJoinTail` lastNode'
         return (lastBlock, newBlocks1++newBlocks2)
     go (IfEqual i l ids2)
       = do
         (bid2, newBlocks2) <- go' ids2
 
         let scrut = CmmMachOp (MO_Ne width) [expr, CmmLit $ CmmInt i width]
-            lastNode = CmmCondBranch scrut bid2 l Nothing
-            lastBlock = emptyBlock `blockJoinTail` lastNode
+            lastNode'' = CmmCondBranch scrut bid2 l Nothing
+            lastBlock = emptyBlock `blockJoinTail` lastNode''
         return (lastBlock, newBlocks2)
 
     -- Same but returning a label to branch to

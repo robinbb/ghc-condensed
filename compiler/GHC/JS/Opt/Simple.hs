@@ -361,7 +361,7 @@ simpleRewrite rw (JFunction args stat)= JFunction (map varReplace args) (go stat
     go (LabelStat lbl s) = LabelStat lbl (go s)
     go s@(BreakStat {}) = s
     go s@(ContinueStat {}) = s
-    go (FuncStat i args s) = FuncStat i (map varReplace args) (go s)
+    go (FuncStat i args' s) = FuncStat i (map varReplace args') (go s)
 
     goE :: Bool -> JExpr -> JExpr
     goE rhs (ValExpr (JVar v))
@@ -472,7 +472,7 @@ simpleAnalyze (JFunction args body) = go False (AnalysisResult False start 0) bo
     go _deep u (BreakStat _) = u
     go _deep u (ContinueStat _) = u
     go _deep u (FuncStat _ vs s)
-      = go True (foldl' (\u v -> add v (VarUsage Zero AssignedOnce NoDecl True) u) u vs) s
+      = go True (foldl' (\u'' v -> add v (VarUsage Zero AssignedOnce NoDecl True) u'') u vs) s
 
     goE :: AnalysisResult -> JExpr -> AnalysisResult
     goE u (ValExpr v) = goV u v
@@ -495,7 +495,7 @@ simpleAnalyze (JFunction args body) = go False (AnalysisResult False start 0) bo
     goV u (JBool _) = u
     goV u (JHash ps) = foldl' goE u (map snd $ UM.nonDetUniqMapToList ps)
     goV u (JFunc vs s)
-      = go True (foldl (\u v -> add v (VarUsage Zero AssignedOnce NoDecl True) u) u vs) s
+      = go True (foldl (\u1 v -> add v (VarUsage Zero AssignedOnce NoDecl True) u1) u vs) s
 
 -- | A trivial assignment is an assignment of a variable to itself: x = x
 isTrivialAssignment :: Ident -> AOp -> JExpr -> Bool

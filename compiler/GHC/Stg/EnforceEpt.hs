@@ -1,7 +1,6 @@
 {-# LANGUAGE UndecidableInstances #-}
  -- To permit: type instance XLet 'InferTaggedBinders = XLet 'SomePass
 
-{-# OPTIONS_GHC -Wname-shadowing #-}
 module GHC.Stg.EnforceEpt ( enforceEpt ) where
 
 import GHC.Prelude hiding (id)

@@ -181,7 +181,7 @@ desugarPat x pat = case pat of
         -- the pattern match checker to directly inspect the inner pattern.
         -- See #14547, and Note [Desugaring overloaded list patterns] (Wrinkle).
         ListPat {}
-          | ViewPat arg_ty lrhs pat <- expansion
+          | ViewPat arg_ty lrhs pat' <- expansion
           , Just tc <- tyConAppTyCon_maybe arg_ty
           , tc == listTyCon
           -- `pat` looks like `coerce toList -> [p1,...,pn]`.
@@ -190,7 +190,7 @@ desugarPat x pat = case pat of
                 is_to_list (XExpr (WrapExpr _ e))  = is_to_list e
                 is_to_list _                       = False
           , is_to_list (unLoc lrhs)
-          -> desugarLPat x pat
+          -> desugarLPat x pat'
 
         _ -> desugarPat x expansion
 
@@ -206,8 +206,8 @@ desugarPat x pat = case pat of
             pure (PmLet y (wrap_rhs_y (Var x)) `consGrdDag` grds)
 
   -- (fun -> pat)   ===>   let y = fun x, pat <- y where y is a match var of pat
-  ViewPat _arg_ty lexpr pat -> do
-    (y, grds) <- desugarLPatV pat
+  ViewPat _arg_ty lexpr pat'' -> do
+    (y, grds) <- desugarLPatV pat''
     fun <- dsLExpr lexpr
     pure $ consGrdDag (PmLet y (App fun (Var x))) grds  -- list
   ListPat _ ps ->
@@ -246,8 +246,8 @@ desugarPat x pat = case pat of
             return $ Just $ PmLit rat_ty (PmLitOverRat negates f)
         | otherwise
         -> do
-           dsLit <- dsOverLit olit
-           let !pmLit = coreExprAsPmLit dsLit :: Maybe PmLit
+           dsLit' <- dsOverLit olit
+           let !pmLit = coreExprAsPmLit dsLit' :: Maybe PmLit
           --  pprTraceM "desugarPat"
           --     (
           --       text "val" <+> ppr val $$
@@ -267,8 +267,8 @@ desugarPat x pat = case pat of
 
   LitPat _ lit -> do
     core_expr <- dsLit lit
-    let lit = expectJust (coreExprAsPmLit core_expr)
-    mkPmLitGrds x lit
+    let lit'' = expectJust (coreExprAsPmLit core_expr)
+    mkPmLitGrds x lit''
 
   TuplePat _tys pats boxity -> do
     (vars, grdss) <- mapAndUnzipM desugarLPatV pats

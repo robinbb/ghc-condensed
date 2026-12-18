@@ -253,7 +253,7 @@ class ESymantics repr where
     lam :: (repr a -> repr b) -> repr (Arr repr a b)
     app :: repr (Arr repr a b) -> repr a -> repr b
 
-te4 = let c3 = lam (\f -> lam (\x -> f `app` (f `app` (f `app` x))))
+te4 = let c3 = lam (\f' -> lam (\x -> f' `app` (f' `app` (f' `app` x))))
       in (c3 `app` (lam (\x -> x `add` int 14))) `app` (int 0)
 
 -- This used to fail during development

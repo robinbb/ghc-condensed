@@ -22,7 +22,7 @@ f x = let %1 !y = case x of { Just y' -> y'; Nothing -> error "f: unexpected val
 g :: Bool -> Int
 g b =
   case b of
-  True -> f 0
-  False -> f (\x -> x) 1
+  True -> f' 0
+  False -> f' (\x -> x) 1
   where
-    %1 f = (\x -> x)
+    %1 f' = (\x -> x)

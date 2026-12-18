@@ -79,8 +79,8 @@ pprStats platform code statss
         -- count how many reg-reg-moves remain in the code
         moves           = sum $ map (countRegRegMovesNat platform) code
 
-        pprSpill (reg, spills)
-                = parens $ (hcat $ punctuate (text ", ")  (doubleQuotes (ppr reg) : map ppr spills))
+        pprSpill (reg, spills')
+                = parens $ (hcat $ punctuate (text ", ")  (doubleQuotes (ppr reg) : map ppr spills'))
 
    in   (  text "-- spills-added-total"
         $$ text "--    (allocs, clobbers, loads, joinRR, joinRM, reg_reg_moves_remaining)"

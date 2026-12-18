@@ -6,7 +6,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 module THSpec (main, spec) where
 
 import Control.Monad ((>>))
@@ -58,12 +57,12 @@ data ComplexConstraint f a b = ComplexConstraint (f Int Int (f Bool Bool a,a,b))
 data Universal a
     = Universal  (forall b. (b,[a]))
     | Universal2 (forall f. Invariant f => (f a))
-    | Universal3 (forall a. a -> Int) -- reuse a
+    | Universal3 (forall a'. a' -> Int) -- reuse a
 
 data Existential b
     = forall a. ExistentialList [a]
     | forall f. Invariant f => ExistentialFunctor (f b)
-    | forall b. SneakyUseSameName (b -> Bool)
+    | forall b'. SneakyUseSameName (b' -> Bool)
 
 type IntFun a b = b -> a
 data IntFunD a b = IntFunD (IntFun a b)
@@ -114,13 +113,13 @@ data family   UniversalFam a
 data instance UniversalFam a
     = UniversalFam  (forall b. (b,[a]))
     | Universal2Fam (forall f. Invariant f => (f a))
-    | Universal3Fam (forall a. a -> Int) -- reuse a
+    | Universal3Fam (forall a'. a' -> Int) -- reuse a
 
 data family   ExistentialFam b
 data instance ExistentialFam b
     = forall a. ExistentialListFam [a]
     | forall f. Invariant f => ExistentialFunctorFam (f b)
-    | forall b. SneakyUseSameNameFam (b -> Bool)
+    | forall b'. SneakyUseSameNameFam (b' -> Bool)
 
 data family   IntFunDFam a b
 data instance IntFunDFam a b = IntFunDFam (IntFun a b)

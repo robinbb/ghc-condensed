@@ -3,6 +3,6 @@ T14904b.hs:8:7: error: [GHC-91028]
       Cannot instantiate unification variable ‘k0’
       with a kind involving polytypes: forall (a :: k1). g a
     • In the first argument of ‘F’, namely
-        ‘((_ :: forall a. g a) :: forall a. g a)’
+        ‘((_ :: forall a. g a) :: forall b. g b)’
       In the type family declaration for ‘F’
 

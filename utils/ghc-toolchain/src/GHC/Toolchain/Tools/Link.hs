@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE CPP #-}
@@ -68,21 +67,21 @@ findCcLink target ld progOpt ldOverride archOs cc readelf ar ranlib = checking "
                      _ -> do
                          -- If not then try to find decent linker flags
                          findLinkFlags ldOverride cc rawCcLink <|> pure rawCcLink
-  ccLinkProgram <- linkSupportsTarget archOs cc target ccLinkProgram
-  ccLinkSupportsNoPie         <- checkSupportsNoPie  cc ccLinkProgram
-  ccLinkSupportsCompactUnwind <- checkSupportsCompactUnwind archOs cc ccLinkProgram
-  ccLinkSupportsFilelist      <- checkSupportsFilelist cc ccLinkProgram
-  ccLinkSupportsSingleModule  <- checkSupportsSingleModule archOs cc ccLinkProgram
-  ccLinkIsGnu                 <- checkLinkIsGnu archOs ccLinkProgram
-  checkBfdCopyBug archOs cc readelf ccLinkProgram
-  ccLinkProgram <- addPlatformDepLinkFlags archOs cc ccLinkProgram
-  ccLinkSupportsVerbatimNamespace <- linkSupportsVerbatimNamespace cc ar ranlib ccLinkProgram
-  let ccLink = CcLink {ccLinkProgram, ccLinkSupportsNoPie,
+  ccLinkProgram' <- linkSupportsTarget archOs cc target ccLinkProgram
+  ccLinkSupportsNoPie         <- checkSupportsNoPie  cc ccLinkProgram'
+  ccLinkSupportsCompactUnwind <- checkSupportsCompactUnwind archOs cc ccLinkProgram'
+  ccLinkSupportsFilelist      <- checkSupportsFilelist cc ccLinkProgram'
+  ccLinkSupportsSingleModule  <- checkSupportsSingleModule archOs cc ccLinkProgram'
+  ccLinkIsGnu                 <- checkLinkIsGnu archOs ccLinkProgram'
+  checkBfdCopyBug archOs cc readelf ccLinkProgram'
+  ccLinkProgram'' <- addPlatformDepLinkFlags archOs cc ccLinkProgram'
+  ccLinkSupportsVerbatimNamespace <- linkSupportsVerbatimNamespace cc ar ranlib ccLinkProgram''
+  let ccLink = CcLink {ccLinkProgram = ccLinkProgram'', ccLinkSupportsNoPie,
                        ccLinkSupportsCompactUnwind, ccLinkSupportsFilelist,
                        ccLinkSupportsSingleModule, ccLinkIsGnu, ccLinkSupportsVerbatimNamespace}
-  ccLink <- linkRequiresNoFixupChains archOs cc ccLink
-  ccLink <- linkRequiresNoWarnDuplicateLibraries archOs cc ccLink
-  return ccLink
+  ccLink' <- linkRequiresNoFixupChains archOs cc ccLink
+  ccLink'' <- linkRequiresNoWarnDuplicateLibraries archOs cc ccLink'
+  return ccLink''
 
 
 -- | Try to convince @cc@ to use a more efficient linker than @bfd.ld@

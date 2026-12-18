@@ -441,7 +441,7 @@ seqNodes :: [Color.Node VirtualReg RegClass RealReg] -> ()
 seqNodes ns
  = case ns of
         []              -> ()
-        (n : ns)        -> seqNode n `seq` seqNodes ns
+        (n : ns')        -> seqNode n `seq` seqNodes ns'
 
 seqNode :: Color.Node VirtualReg RegClass RealReg -> ()
 seqNode node
@@ -473,10 +473,10 @@ seqVirtualRegList :: [VirtualReg] -> ()
 seqVirtualRegList rs
  = case rs of
         []              -> ()
-        (r : rs)        -> seqVirtualReg r `seq` seqVirtualRegList rs
+        (r : rs')        -> seqVirtualReg r `seq` seqVirtualRegList rs'
 
 seqRealRegList :: [RealReg] -> ()
 seqRealRegList rs
  = case rs of
         []              -> ()
-        (r : rs)        -> seqRealReg r `seq` seqRealRegList rs
+        (r : rs')        -> seqRealReg r `seq` seqRealRegList rs'

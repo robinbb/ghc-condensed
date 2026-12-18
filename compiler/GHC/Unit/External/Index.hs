@@ -364,8 +364,8 @@ updateWiredInUnits wiredInMap knownInfos pkgs =
 updateWiredInUnitsInUnitInfo :: WireMap -> GlobalUnitInfoMap -> UnitInfo -> Either UnitInfo UnitInfo
 updateWiredInUnitsInUnitInfo wiredInMap knownInfos pkg =
   let
-    upd_wired_in_pkg wiredInUnitId pkg =
-      pkg { unitId         = wiredInUnitId
+    upd_wired_in_pkg wiredInUnitId pkg' =
+      pkg' { unitId         = wiredInUnitId
           , unitInstanceOf = wiredInUnitId
               -- every non instantiated unit is an instance of
               -- itself (required by Backpack...)
@@ -373,11 +373,11 @@ updateWiredInUnitsInUnitInfo wiredInMap knownInfos pkg =
               -- See Note [About units] in GHC.Unit
           }
 
-    upd_deps pkg = pkg {
-          unitDepends = map (upd_wired_in wiredInMap) (unitDepends pkg),
+    upd_deps pkg'' = pkg'' {
+          unitDepends = map (upd_wired_in wiredInMap) (unitDepends pkg''),
           unitExposedModules
             = map (\(k,v) -> (k, fmap (updateWiredInUnitIdInModule wiredInMap) v))
-                  (unitExposedModules pkg)
+                  (unitExposedModules pkg'')
         }
 
     -- First check whether this is a wired-in unit.

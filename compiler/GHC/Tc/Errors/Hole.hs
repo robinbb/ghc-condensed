@@ -570,11 +570,11 @@ getLocalBindings tidy_orig ct_loc
     go _ sofar [] = return (reverse sofar)
     go env sofar (tc_bndr : tc_bndrs) =
         case tc_bndr of
-          TcIdBndr id _ -> keep_it id
+          TcIdBndr id' _ -> keep_it id'
           _ -> discard_it
      where
         discard_it = go env sofar tc_bndrs
-        keep_it id = go env (id:sofar) tc_bndrs
+        keep_it id'' = go env (id'':sofar) tc_bndrs
 
 -- See Note [Valid hole fits include ...]
 findValidHoleFits :: TidyEnv        -- ^ The tidy_env for zonking
@@ -628,7 +628,7 @@ findValidHoleFits tidy_env implics simples h@(Hole { hole_sort = ExprHole _
      ; traceTc "numPlugins are:" $ ppr (length candidatePlugins)
      ; (searchDiscards, subs) <-
         tcFilterHoleFits findVLimit hole (hole_ty, []) cands
-     ; (tidy_env, tidy_subs) <- liftZonkM $ zonkSubs tidy_env subs
+     ; (tidy_env', tidy_subs) <- liftZonkM $ zonkSubs tidy_env subs
      ; tidy_sorted_subs <- sortFits sortingAlg tidy_subs
      ; let apply_plugin :: [HoleFit] -> ([HoleFit] -> TcM [HoleFit]) -> TcM [HoleFit]
            apply_plugin fits plug = plug fits
@@ -636,9 +636,9 @@ findValidHoleFits tidy_env implics simples h@(Hole { hole_sort = ExprHole _
      ; let (pVDisc, limited_subs) = possiblyDiscard maxVSubs plugin_handled_subs
            vDiscards = pVDisc || searchDiscards
      ; subs_with_docs <- addHoleFitDocs limited_subs
-     ; let subs = Fits subs_with_docs vDiscards
+     ; let subs' = Fits subs_with_docs vDiscards
      -- Refinement hole fits. See Note [Valid refinement hole fits include ...]
-     ; (tidy_env, rsubs) <-
+     ; (tidy_env'', rsubs) <-
        if refLevel >= Just 0
        then
          do { maxRSubs <- maxRefHoleFits <$> getDynFlags
@@ -653,14 +653,14 @@ findValidHoleFits tidy_env implics simples h@(Hole { hole_sort = ExprHole _
                                                             else maxRSubs
             ; refDs :: [(Bool, [TcHoleFit])]
                  <- mapM (flip (tcFilterHoleFits findRLimit hole) cands) ref_tys
-            ; (tidy_env, tidy_rsubs :: [TcHoleFit])
-                 <- liftZonkM $ zonkSubs tidy_env $ concatMap snd refDs
+            ; (tidy_env1, tidy_rsubs :: [TcHoleFit])
+                 <- liftZonkM $ zonkSubs tidy_env' $ concatMap snd refDs
             ; tidy_sorted_rsubs :: [TcHoleFit] <- sortFits sortingAlg tidy_rsubs
             -- For refinement substitutions we want matches
             -- like id (_ :: t), head (_ :: [t]), asTypeOf (_ :: t),
             -- and others in that vein to appear last, since these are
             -- unlikely to be the most relevant fits.
-            ; (tidy_env, tidy_hole_ty) <- liftZonkM $ zonkTidyTcType tidy_env hole_ty
+            ; (tidy_env2, tidy_hole_ty) <- liftZonkM $ zonkTidyTcType tidy_env1 hole_ty
             ; let hasExactApp = any (tcEqType tidy_hole_ty) . hfWrap
                   exact, not_exact :: [TcHoleFit]
                   (exact, not_exact) = partition hasExactApp tidy_sorted_rsubs
@@ -670,11 +670,11 @@ findValidHoleFits tidy_env implics simples h@(Hole { hole_sort = ExprHole _
                     possiblyDiscard maxRSubs $ plugin_handled_rsubs
                   rDiscards = pRDisc || any fst refDs
             ; rsubs_with_docs <- addHoleFitDocs exact_last_rfits
-            ; return (tidy_env, Fits rsubs_with_docs rDiscards) }
-       else return (tidy_env, Fits [] False)
+            ; return (tidy_env2, Fits rsubs_with_docs rDiscards) }
+       else return (tidy_env', Fits [] False)
      ; traceTc "findingValidHoleFitsFor }" empty
-     ; let hole_fits = ValidHoleFits subs rsubs
-     ; return (tidy_env, hole_fits) }
+     ; let hole_fits = ValidHoleFits subs' rsubs
+     ; return (tidy_env'', hole_fits) }
   where
     -- We extract the TcLevel from the constraint.
     hole_lvl = ctLocLevel ct_loc
@@ -737,7 +737,7 @@ findValidHoleFits tidy_env implics simples h@(Hole { hole_sort = ExprHole _
     -- Based on the flags, we might possibly discard some or all the
     -- fits we've found.
     possiblyDiscard :: Maybe Int -> [HoleFit] -> (Bool, [HoleFit])
-    possiblyDiscard (Just max) fits = (fits `lengthExceeds` max, take max fits)
+    possiblyDiscard (Just max') fits = (fits `lengthExceeds` max', take max' fits)
     possiblyDiscard Nothing fits = (False, fits)
 
 -- We don't (as of yet) handle holes in types, only in expressions.
@@ -768,11 +768,11 @@ zonkSubs = zonkSubs' []
 
         zonkSub :: TidyEnv -> TcHoleFit -> ZonkM (TidyEnv, TcHoleFit)
         zonkSub env hf@HoleFit{hfType = ty, hfMatches = m, hfWrap = wrp}
-            = do { (env, ty') <- zonkTidyTcType env ty
-                ; (env, m')   <- zonkTidyTcTypes env m
-                ; (env, wrp') <- zonkTidyTcTypes env wrp
+            = do { (env'', ty') <- zonkTidyTcType env ty
+                ; (env1, m')   <- zonkTidyTcTypes env'' m
+                ; (env2, wrp') <- zonkTidyTcTypes env1 wrp
                 ; let zFit = hf {hfType = ty', hfMatches = m', hfWrap = wrp'}
-                ; return (env, zFit ) }
+                ; return (env2, zFit ) }
 
 -- | Sort by size uses as a measure for relevance the sizes of the different
 -- types needed to instantiate the fit to the type of the hole.
@@ -845,7 +845,7 @@ tcFilterHoleFits limit typed_hole ht@(hole_ty, _) candidates =
         -- See Note [Leaking errors]
         tryTcDiscardingErrs discard_it $
         do { traceTc "lookingUp" $ ppr el
-           ; maybeThing <- lookup el
+           ; maybeThing <- lookup' el
            ; case maybeThing of
                Just cand@(_, is_dc, cand_ty) ->
                        do { fits <- fitsHole ty cand_ty is_dc
@@ -869,14 +869,14 @@ tcFilterHoleFits limit typed_hole ht@(hole_ty, _) candidates =
             | otherwise
             = Nothing
 
-          lookup :: HoleFitCandidate -> TcM (Maybe (Name, Bool, Type))
-          lookup (IdHFCand id) = return $ mk_id id
-          lookup hfc =
+          lookup' :: HoleFitCandidate -> TcM (Maybe (Name, Bool, Type))
+          lookup' (IdHFCand id') = return $ mk_id id'
+          lookup' hfc =
             do { thing <- tcLookup name
                ; return $
                    case thing of
-                     ATcId {tct_id = id} -> mk_id id
-                     AGlobal (AnId id)   -> mk_id id
+                     ATcId {tct_id = id''} -> mk_id id''
+                     AGlobal (AnId id1)   -> mk_id id1
                      AGlobal (AConLike (RealDataCon con)) ->
                          Just (dataConName con, True, dataConWrapperType con)
                      AGlobal (AConLike (PatSynCon ps))
@@ -889,7 +889,7 @@ tcFilterHoleFits limit typed_hole ht@(hole_ty, _) candidates =
             where
               name = case hfc of
                         GreHFCand gre   -> greName gre
-                        NameHFCand name -> name
+                        NameHFCand name' -> name'
 
           discard_it = go subs seen maxleft ty elts
           keep_it (enm, _, ety) wrp ms = go (fit:subs) (extendNameSet seen enm)
@@ -1079,11 +1079,11 @@ tcCheckHoleFit ds_flag (TypedHole {..}) hole_ty cand_ty = discardErrs $
                 ; traceTc "final_wc is: " $ ppr final_wc
 
                   -- runTcSEarlyAbort: (FastHoles4) from Note [Speeding up valid hole-fits]
-                ; (rem, _) <- tryTc $ runTcSEarlyAbort
+                ; (rem', _) <- tryTc $ runTcSEarlyAbort
                                     $ simplifyTopWanteds final_wc
                 ; traceTc "}" empty
                 ; return $
-                    if any isSolvedWC rem
+                    if any isSolvedWC rem'
                     then Just wrap
                     else Nothing
                 } }
@@ -1129,12 +1129,12 @@ definitelyNotEqual :: Role -> TcType -> TcType -> Bool
 definitelyNotEqual r t1 t2
   = go t1 t2
   where
-    go t1 t2
-      | Just t1' <- coreView t1 = go t1' t2
-      | Just t2' <- coreView t2 = go t1 t2'
+    go t1'' t2''
+      | Just t1' <- coreView t1'' = go t1' t2''
+      | Just t2' <- coreView t2'' = go t1'' t2'
 
-    go (TyConApp tc _) t2 | isGenerativeTyCon tc r = go_tc tc t2
-    go t1 (TyConApp tc _) | isGenerativeTyCon tc r = go_tc tc t1
+    go (TyConApp tc _) t3 | isGenerativeTyCon tc r = go_tc tc t3
+    go t4 (TyConApp tc _) | isGenerativeTyCon tc r = go_tc tc t4
     go (FunTy {ft_af = af1}) (FunTy {ft_af = af2}) = af1 /= af2
     go _ _ = False
 

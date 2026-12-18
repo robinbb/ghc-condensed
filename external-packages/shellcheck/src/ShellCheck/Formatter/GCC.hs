@@ -50,11 +50,11 @@ outputAll cr sys = mapM_ f groups
     comments = crComments cr
     groups = NE.groupWith sourceFile comments
     f :: NE.NonEmpty PositionedComment -> IO ()
-    f group = do
-        let filename = sourceFile (NE.head group)
+    f group' = do
+        let filename = sourceFile (NE.head group')
         result <- siReadFile sys (Just True) filename
         let contents = either (const "") id result
-        outputResult filename contents (NE.toList group)
+        outputResult filename contents (NE.toList group')
 
 outputResult filename contents warnings = do
     let comments = makeNonVirtual warnings contents

@@ -229,9 +229,9 @@ eqDeBruijnType env_t1@(D env1 t1) env_t2@(D env2 t2) =
     andEq TEQ  e = e
 
     -- See Note [Comparing type synonyms] in GHC.Core.TyCo.Compare
-    go (D env1 (TyConApp tc1 tys1)) (D env2 (TyConApp tc2 tys2))
+    go (D env1' (TyConApp tc1 tys1)) (D env2' (TyConApp tc2 tys2))
       | tc1 == tc2, not (isForgetfulSynTyCon tc1)
-      = gos env1 env2 tys1 tys2
+      = gos env1' env2' tys1 tys2
 
     go env_t@(D env t) env_t'@(D env' t')
       | Just new_t  <- coreView t  = go (D env new_t) env_t'
@@ -239,23 +239,23 @@ eqDeBruijnType env_t1@(D env1 t1) env_t2@(D env2 t2) =
       | otherwise
       = case (t, t') of
           -- See Note [Non-trivial definitional equality] in GHC.Core.TyCo.Rep
-          (CastTy t1 _, _)  -> hasCast (go (D env t1) (D env t'))
+          (CastTy t1'' _, _)  -> hasCast (go (D env t1'') (D env t'))
           (_, CastTy t1' _) -> hasCast (go (D env t) (D env t1'))
 
           (TyVarTy v, TyVarTy v')
               -> liftEquality $ eqDeBruijnVar (D env v) (D env' v')
           -- See Note [Equality on AppTys] in GHC.Core.Type
-          (AppTy t1 t2, s) | Just (t1', t2') <- splitAppTyNoView_maybe s
-              -> go (D env t1) (D env' t1') `andEq` go (D env t2) (D env' t2')
-          (s, AppTy t1' t2') | Just (t1, t2) <- splitAppTyNoView_maybe s
-              -> go (D env t1) (D env' t1') `andEq` go (D env t2) (D env' t2')
-          (FunTy v1 w1 t1 t2, FunTy v1' w1' t1' t2')
+          (AppTy t3 t2'', s) | Just (t1', t2') <- splitAppTyNoView_maybe s
+              -> go (D env t3) (D env' t1') `andEq` go (D env t2'') (D env' t2')
+          (s, AppTy t1' t2') | Just (t4, t5) <- splitAppTyNoView_maybe s
+              -> go (D env t4) (D env' t1') `andEq` go (D env t5) (D env' t2')
+          (FunTy v1 w1 t6 t7, FunTy v1' w1' t1' t2')
 
               -> liftEquality (v1 == v1') `andEq`
                  -- NB: eqDeBruijnType does the kind check requested by
                  -- Note [Equality on FunTys] in GHC.Core.TyCo.Rep
-                 liftEquality (eqDeBruijnType (D env t1) (D env' t1')) `andEq`
-                 liftEquality (eqDeBruijnType (D env t2) (D env' t2')) `andEq`
+                 liftEquality (eqDeBruijnType (D env t6) (D env' t1')) `andEq`
+                 liftEquality (eqDeBruijnType (D env t7) (D env' t2')) `andEq`
                  -- Comparing multiplicities last because the test is usually true
                  go (D env w1) (D env w1')
           (TyConApp tc tys, TyConApp tc' tys')
@@ -306,21 +306,21 @@ emptyT = TM { tm_var  = emptyTM
 lkT :: DeBruijn Type -> TypeMapX a -> Maybe a
 lkT (D env ty) m = go ty m
   where
-    go ty | Just ty' <- trieMapView ty = go ty'
+    go ty'' | Just ty' <- trieMapView ty'' = go ty'
     go (TyVarTy v)                 = tm_var    >.> lkVar env v
     go (AppTy t1 t2)               = tm_app    >.> lkG (D env t1)
                                                >=> lkG (D env t2)
     go (TyConApp tc [])            = tm_tycon  >.> lkDNamed tc
     go (LitTy l)                   = tm_tylit  >.> lkTyLit l
-    go (ForAllTy (Bndr tv _) ty)   = tm_forall >.> lkG (D (extendCME env tv) ty)
+    go (ForAllTy (Bndr tv _) ty1)   = tm_forall >.> lkG (D (extendCME env tv) ty1)
                                                >=> lkBndr env tv
     go (CastTy t _)                = go t
     go (CoercionTy {})             = tm_coerce
 
     -- trieMapView has eliminated non-nullary TyConApp
     -- and FunTy into an AppTy chain
-    go ty@(TyConApp _ (_:_))       = pprPanic "lkT TyConApp" (ppr ty)
-    go ty@(FunTy {})               = pprPanic "lkT FunTy" (ppr ty)
+    go ty2@(TyConApp _ (_:_))       = pprPanic "lkT TyConApp" (ppr ty2)
+    go ty3@(FunTy {})               = pprPanic "lkT FunTy" (ppr ty3)
 
 -----------------
 xtT :: DeBruijn Type -> XT a -> TypeMapX a -> TypeMapX a

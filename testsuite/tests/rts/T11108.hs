@@ -31,8 +31,8 @@ makePull f = do
     -- In this configuration it crashes
 
     !foo <- Pull weak f <$> newIORef [] <*> newIORef Nothing
-    weak <- mkWeakPtr foo Nothing
-    return (foo, weak)
+    weak' <- mkWeakPtr foo Nothing
+    return (foo, weak')
 
   return foo
 

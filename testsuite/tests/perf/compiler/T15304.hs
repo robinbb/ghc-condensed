@@ -669,7 +669,7 @@ instance Num Cl3 where
 
   -- |'signum' satisfies the Law "abs x * signum x == x"
   -- kind of cool: signum of a vector is the unit vector.
-  signum cliffor = let mag = case abs cliffor of { R mag -> mag; _ -> error "signum: unexpected value" } in cliffor * R (recip mag)
+  signum cliffor = let mag = case abs cliffor of { R mag' -> mag'; _ -> error "signum: unexpected value" } in cliffor * R (recip mag)
 
 
   -- |'fromInteger'
@@ -721,18 +721,18 @@ instance Floating Cl3 where
 
   --
   asin (C a0 a123) = C a123' (-a0')
-                       where  (a0', a123') = case log (C (-a123) a0 + sqrt (1 - C a0 a123 * C a0 a123)) of { C a0' a123' -> (a0', a123'); _ -> error "asin: unexpected value" } -- check this
+                       where  (a0', a123') = case log (C (-a123) a0 + sqrt (1 - C a0 a123 * C a0 a123)) of { C a0''' a123''' -> (a0''', a123'''); _ -> error "asin: unexpected value" } -- check this
   asin cliffor = reduce $! spectraldcmp asin cliffor
 
   --
   acos (C a0 a123) = C a123'' (-a0'')
-               where (a0'', a123'') = case log (C a0 a123 + C (-a123') a0') of { C a0'' a123'' -> (a0'', a123''); _ -> error "acos: unexpected value" }  -- check this
-                     (a0', a123') = case sqrt (1 - C a0 a123 * C a0 a123) of { C a0' a123' -> (a0', a123'); _ -> error "acos: unexpected value" }  -- check this
+               where (a0'', a123'') = case log (C a0 a123 + C (-a123') a0') of { C a0'''' a123'''' -> (a0'''', a123''''); _ -> error "acos: unexpected value" }  -- check this
+                     (a0', a123') = case sqrt (1 - C a0 a123 * C a0 a123) of { C a1 a2 -> (a1, a2); _ -> error "acos: unexpected value" }  -- check this
   acos cliffor = reduce $! spectraldcmp acos cliffor
 
   --
   atan (C a0 a123) = C a123' (-a0')
-                       where (a0', a123') = case log (C (1-a123) a0 / sqrt (1 + C a0 a123 * C a0 a123)) of { C a0' a123' -> (a0', a123'); _ -> error "atan: unexpected value" }  -- check this
+                       where (a0', a123') = case log (C (1-a123) a0 / sqrt (1 + C a0 a123 * C a0 a123)) of { C a3 a4 -> (a3, a4); _ -> error "atan: unexpected value" }  -- check this
   atan cliffor = reduce $! spectraldcmp atan cliffor
 
   --

@@ -593,7 +593,7 @@ eq1_2 = C.liftEq C.eq2
 
 #if HAVE_BINARY_LAWS
 #if HAVE_QUANTIFIED_CONSTRAINTS
-eq2 :: (forall a. (Eq a, Eq b) => Eq (f a b), Eq a, Eq b) => f a b -> f a b -> Bool
+eq2 :: (forall a'. (Eq a', Eq b) => Eq (f a' b), Eq a, Eq b) => f a b -> f a b -> Bool
 eq2 = (==)
 #else
 eq2 :: (C.Eq2 f, Eq a, Eq b) => f a b -> f a b -> Bool

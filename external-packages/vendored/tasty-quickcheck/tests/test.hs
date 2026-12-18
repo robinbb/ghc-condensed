@@ -84,18 +84,18 @@ main =
           let firstResultDescription = resultDescription
           Just seedSz <- return (parseSeed resultDescription)
 
-          Result{..} <- runReplayWithSeed seedSz $ \x -> x /= (2 :: Int)
-          case resultOutcome of
+          Result{resultOutcome = outcome2, resultDescription = description2} <- runReplayWithSeed seedSz $ \x -> x /= (2 :: Int)
+          case outcome2 of
             Tasty.Failure {} -> return ()
-            _ -> assertFailure $ show resultOutcome
+            _ -> assertFailure $ show outcome2
 
-          resultDescription =~ "Failed"
+          description2 =~ "Failed"
           -- Compare the last lines reporting the replay seed.
           let lastLine = concat . take 1 . reverse . lines
-          lastLine resultDescription =~ "Use --quickcheck-replay=.* to reproduce."
-          lastLine resultDescription @?= lastLine firstResultDescription
+          lastLine description2 =~ "Use --quickcheck-replay=.* to reproduce."
+          lastLine description2 @?= lastLine firstResultDescription
           -- Exactly one test is executed
-          resultDescription =~ "Falsified \\(after 1 test\\)"
+          description2 =~ "Falsified \\(after 1 test\\)"
 
       , testCase "Gave up" $ do
           Result{..} <- run' $ \x -> x > x ==> x > (x :: Int)

@@ -179,7 +179,7 @@ colorScan_spin iterative triv spill graph
                         $ graph
 
         , ksTrivFound   <- map nodeId nsTrivFound
-        , graph2        <- foldr (\k g -> let g' = case delNode k g of { Just g' -> g'; _ -> panic "unexpected: unexpected value" }
+        , graph2        <- foldr (\k g -> let g' = case delNode k g of { Just g'' -> g''; _ -> panic "unexpected: unexpected value" }
                                           in  g')
                                 graph ksTrivFound
 
@@ -246,7 +246,7 @@ colorScan_spill iterative triv spill graph
         ksTriv ksSpill kksCoalesce
 
  = let  kSpill          = spill graph
-        graph' = case delNode kSpill graph of { Just graph' -> graph'; _ -> panic "unexpected: unexpected value" }
+        graph' = case delNode kSpill graph of { Just graph'' -> graph''; _ -> panic "unexpected: unexpected value" }
    in   colorScan_spin iterative triv spill graph'
                 ksTriv (kSpill : ksSpill) kksCoalesce
 
@@ -272,22 +272,22 @@ assignColors colors graph ks
                         -> [k]
                         -> ( Graph k cls color          -- the colored graph
                         , [k])
-        assignColors' _ graph prob []
-                = (graph, prob)
+        assignColors' _ graph'' prob []
+                = (graph'', prob)
 
-        assignColors' colors graph prob (k:ks)
-         = case assignColor colors k graph of
+        assignColors' colors' graph1 prob (k:ks')
+         = case assignColor colors' k graph1 of
 
                 -- couldn't color this node
-                Nothing         -> assignColors' colors graph (k : prob) ks
+                Nothing         -> assignColors' colors' graph1 (k : prob) ks'
 
                 -- this node colored ok, so do the rest
-                Just graph'     -> assignColors' colors graph' prob ks
+                Just graph'     -> assignColors' colors' graph' prob ks'
 
 
-        assignColor colors u graph
-                | Just c        <- selectColor colors graph u
-                = Just (setColor u c graph)
+        assignColor colors'' u graph2
+                | Just c        <- selectColor colors'' graph2 u
+                = Just (setColor u c graph2)
 
                 | otherwise
                 = Nothing
@@ -308,7 +308,7 @@ selectColor
 
 selectColor colors graph u
  = let  -- lookup the node
-        node = case lookupNode graph u of { Just node -> node; _ -> panic "unexpected: unexpected value" }
+        node = case lookupNode graph u of { Just node' -> node'; _ -> panic "unexpected: unexpected value" }
 
         -- lookup the available colors for the class of this node.
         colors_avail

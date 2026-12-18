@@ -88,9 +88,9 @@ newIdent :: JSM Ident
 newIdent = do env <- get
               let tag    = prefix env
                   supply = ids    env
-                  (id,rest) = takeUniqFromSupply supply
+                  (id',rest) = takeUniqFromSupply supply
               update_stream rest
-              return  $ mk_ident tag id
+              return  $ mk_ident tag id'
 
 mk_ident :: FastString -> Unique -> Ident
 mk_ident t i = name (mconcat [t, "_", mkFastString (show i)])

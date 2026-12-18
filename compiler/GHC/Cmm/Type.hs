@@ -69,13 +69,13 @@ data CmmCat                -- "Category" (not exported)
    deriving( Eq, Show )
 
 instance Outputable CmmType where
-  ppr (CmmType cat wid) = ppr cat <> ppr (widthInBits wid)
+  ppr (CmmType cat' wid) = ppr cat' <> ppr (widthInBits wid)
 
 instance Outputable CmmCat where
   ppr FloatCat       = text "F"
   ppr GcPtrCat       = text "P"
   ppr BitsCat        = text "I"
-  ppr (VecCat n cat) = ppr cat <> text "x" <> ppr n <> text "V"
+  ppr (VecCat n cat') = ppr cat' <> text "x" <> ppr n <> text "V"
 
 -- Why is CmmType stratified?  For native code generation,
 -- most of the time you just want to know what sort of register
@@ -329,7 +329,7 @@ narrowS _ _ = panic "narrowTo"
 type Length = Int
 
 vec :: Length -> CmmType -> CmmType
-vec l (CmmType cat w) = CmmType (VecCat l cat) vecw
+vec l (CmmType cat' w) = CmmType (VecCat l cat') vecw
   where
     vecw :: Width
     vecw = widthFromBytes (l*widthInBytes w)
@@ -349,15 +349,15 @@ vec8b16 = vec 8 b16
 vec16b8 = vec 16 b8
 
 cmmVec :: Int -> CmmType -> CmmType
-cmmVec n (CmmType cat w) =
-    CmmType (VecCat n cat) (widthFromBytes (n*widthInBytes w))
+cmmVec n (CmmType cat' w) =
+    CmmType (VecCat n cat') (widthFromBytes (n*widthInBytes w))
 
 vecLength :: CmmType -> Length
 vecLength (CmmType (VecCat l _) _) = l
 vecLength _                        = panic "vecLength: not a vector"
 
 vecElemType :: CmmType -> CmmType
-vecElemType (CmmType (VecCat l cat) w) = CmmType cat scalw
+vecElemType (CmmType (VecCat l cat') w) = CmmType cat' scalw
   where
     scalw :: Width
     scalw = widthFromBytes (widthInBytes w `div` l)

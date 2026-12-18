@@ -48,7 +48,7 @@ data Ps a = Pz | a :+: Ps a
 extract :: Int -> Ps a -> [a]
 extract 0 _          = []
 extract _ Pz         = []
-extract n (x :+: ps) = x : extract (n-1) ps
+extract n (x' :+: ps) = x' : extract (n-1) ps
 
 deriv:: Num a => Ps a -> Ps a
 integral:: Fractional a => Ps a -> Ps a
@@ -123,11 +123,11 @@ revert _ = error "revert: unexpected argument"
 deriv Pz = Pz
 deriv (_ :+: fs) = deriv1 fs 1 where
         deriv1 Pz _ = Pz
-        deriv1 (f :+: fs) n = n*f :+: (deriv1 fs (n+1))
+        deriv1 (f :+: fs') n = n*f :+: (deriv1 fs' (n+1))
 
 integral fs = 0 :+: (int1 fs 1) where                   --(6)
         int1 Pz _ = Pz
-        int1 (f :+: fs) n = f/n :+: (int1 fs (n+1))
+        int1 (f :+: fs') n = f/n :+: (int1 fs' (n+1))
 
 instance (Eq a, Fractional a) => Floating (Ps a) where
         sqrt Pz = Pz

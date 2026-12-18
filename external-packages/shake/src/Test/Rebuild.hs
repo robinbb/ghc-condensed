@@ -34,11 +34,11 @@ main = testBuildArgs test opts $ \args -> do
 
 test :: ([String] -> IO ()) -> IO ()
 test build =
-    forM_ [minBound..maxBound :: Pat] $ \pat -> do
+    forM_ [minBound..maxBound :: Pat] $ \pat' -> do
         build ["clean"]
         let go arg c b a flags = do
                 writeFileChanged "c.txt" c
-                build $ ["--timestamp=" ++ arg, "--sleep","--no-reports","--pattern=" ++ show pat] ++ flags
+                build $ ["--timestamp=" ++ arg, "--sleep","--no-reports","--pattern=" ++ show pat'] ++ flags
                 assertContents "b.txt" b
                 assertContents "a.txt" a
 

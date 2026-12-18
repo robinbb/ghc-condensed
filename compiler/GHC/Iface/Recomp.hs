@@ -397,22 +397,22 @@ checkVersions hsc_env mod_summary iface self_recomp
        -- readIface will have verified that the UnitId matches,
        -- but we ALSO must make sure the instantiation matches up.  See
        -- test case bkpcabal04!
-       ; hsc_env <- getTopEnv
+       ; hsc_env' <- getTopEnv
        ; if mi_sr_src_hash self_recomp /= ms_hs_hash mod_summary
             then return $ outOfDateItemBecause SourceFileChanged Nothing else do {
        ; if not (isHomeModule home_unit (mi_module iface))
             then return $ outOfDateItemBecause ThisUnitIdChanged Nothing else do {
-       ; recomp <- liftIO $ checkFlagHash hsc_env (mi_module iface) self_recomp
-                             `recompThen` checkOptimHash hsc_env self_recomp
-                             `recompThen` checkHpcHash hsc_env self_recomp
-                             `recompThen` checkMergedSignatures hsc_env mod_summary self_recomp
+       ; recomp <- liftIO $ checkFlagHash hsc_env' (mi_module iface) self_recomp
+                             `recompThen` checkOptimHash hsc_env' self_recomp
+                             `recompThen` checkHpcHash hsc_env' self_recomp
+                             `recompThen` checkMergedSignatures hsc_env' mod_summary self_recomp
                              `recompThen` checkHsig logger home_unit mod_summary iface
                              `recompThen` pure (checkHie dflags mod_summary)
        ; case recomp of (NeedsRecompile reason) -> return $ OutOfDateItem reason Nothing ; _ -> do {
-       ; recomp <- checkDependencies hsc_env mod_summary iface
-       ; case recomp of (NeedsRecompile reason) -> return $ OutOfDateItem reason (Just iface) ; _ -> do {
-       ; recomp <- checkPlugins (hsc_plugins hsc_env) self_recomp
-       ; case recomp of (NeedsRecompile reason) -> return $ OutOfDateItem reason Nothing ; _ -> do {
+       ; recomp' <- checkDependencies hsc_env' mod_summary iface
+       ; case recomp' of (NeedsRecompile reason) -> return $ OutOfDateItem reason (Just iface) ; _ -> do {
+       ; recomp'' <- checkPlugins (hsc_plugins hsc_env') self_recomp
+       ; case recomp'' of (NeedsRecompile reason) -> return $ OutOfDateItem reason Nothing ; _ -> do {
 
        -- Source code unchanged and no errors yet... carry on
        --
@@ -424,12 +424,12 @@ checkVersions hsc_env mod_summary iface self_recomp
        -- (in which case we are done with this module) or it'll fail (in which
        -- case we'll compile the module from scratch anyhow).
 
-       when (isOneShot (ghcMode (hsc_dflags hsc_env))) $ do {
+       when (isOneShot (ghcMode (hsc_dflags hsc_env'))) $ do {
           ; updateEps_ $ \eps  -> eps { eps_is_boot = mkModDeps $ dep_boot_mods (mi_deps iface) }
        }
-       ; recomp <- checkList [checkModUsage (hsc_FC hsc_env) u
+       ; recomp1 <- checkList [checkModUsage (hsc_FC hsc_env') u
                              | u <- mi_sr_usages self_recomp]
-       ; case recomp of (NeedsRecompile reason) -> return $ OutOfDateItem reason (Just iface) ; _ -> do {
+       ; case recomp1 of (NeedsRecompile reason) -> return $ OutOfDateItem reason (Just iface) ; _ -> do {
        ; return $ UpToDateItem iface
     }}}}}}}
   where
@@ -527,8 +527,8 @@ checkHie dflags mod_summary =
       then UpToDate
       else case (hie_date_opt, hi_date) of
              (Nothing, _) -> needsRecompileBecause HieMissing
-             (Just hie_date, Just hi_date)
-                 | hie_date < hi_date
+             (Just hie_date, Just hi_date')
+                 | hie_date < hi_date'
                  -> needsRecompileBecause HieOutdated
              _ -> UpToDate
 
@@ -544,7 +544,7 @@ checkFlagHash hsc_env iface_mod self_recomp = do
         -- Do not perform this computation unless -ddump-hi-diffs is on
         let diffs = case old_flags of
                       Nothing -> pure [missingExtraFlagInfo]
-                      Just old_flags -> checkIfaceFlags old_flags new_flags
+                      Just old_flags' -> checkIfaceFlags old_flags' new_flags
         out_of_date logger FlagsChanged (fmap vcat diffs)
 
 
@@ -615,7 +615,7 @@ checkMergedSignatures :: HscEnv -> ModSummary -> IfaceSelfRecomp -> IO Recompile
 checkMergedSignatures hsc_env mod_summary self_recomp = do
     let logger     = hsc_logger hsc_env
     let unit_state = hsc_units hsc_env
-    let old_merged = sort [ mod | UsageMergedRequirement{ usg_mod = mod } <- mi_sr_usages self_recomp ]
+    let old_merged = sort [ mod' | UsageMergedRequirement{ usg_mod = mod' } <- mi_sr_usages self_recomp ]
         new_merged = case lookupUniqMap (requirementContext unit_state)
                           (ms_mod_name mod_summary) of
                         Nothing -> []
@@ -665,9 +665,9 @@ checkDependencies hsc_env summary iface
    prev_dep_pkgs = Set.toAscList (Set.union (dep_direct_pkgs (mi_deps iface))
                                             (dep_plugin_pkgs (mi_deps iface)))
 
-   classify _ (Found _ mod)
-    | (toUnitId $ moduleUnit mod) `elem` all_home_units = Right (Left (toUnitId $ moduleUnit mod, moduleName mod))
-    | otherwise = Right (Right (moduleNameFS (moduleName mod), toUnitId $ moduleUnit mod))
+   classify _ (Found _ mod')
+    | (toUnitId $ moduleUnit mod') `elem` all_home_units = Right (Left (toUnitId $ moduleUnit mod', moduleName mod'))
+    | otherwise = Right (Right (moduleNameFS (moduleName mod'), toUnitId $ moduleUnit mod'))
    classify reason _ = Left (RecompBecause reason)
 
    check_mods :: [(UnitId, ModuleName)] -> [(UnitId, ModuleName)] -> IO RecompileRequired
@@ -707,38 +707,38 @@ checkDependencies hsc_env summary iface
 
 needInterface :: Module -> (ModIface -> IO RecompileRequired)
              -> IfG RecompileRequired
-needInterface mod continue
+needInterface mod' continue
   = do
       mb_recomp <- tryGetModIface
         "need version info for"
-        mod
+        mod'
       case mb_recomp of
         Nothing -> return $ NeedsRecompile MustCompile
         Just iface -> liftIO $ continue iface
 
 needBytecode :: Module -> (ModuleByteCode -> IO RecompileRequired)
              -> IfG RecompileRequired
-needBytecode mod continue
+needBytecode mod' continue
   = do
-      mb_recomp <- tryGetBytecode mod
+      mb_recomp <- tryGetBytecode mod'
       case mb_recomp of
         Nothing -> return $ NeedsRecompile MustCompile
         Just mbc -> liftIO $ continue mbc
 
 tryGetModIface :: String -> Module -> IfG (Maybe ModIface)
-tryGetModIface doc_msg mod
+tryGetModIface doc_msg mod'
   = do  -- Load the imported interface if possible
     logger <- getLogger
-    let doc_str = sep [text doc_msg, ppr mod]
-    liftIO $ trace_hi_diffs logger (text "Checking interface for module" <+> ppr mod <+> ppr (moduleUnit mod))
+    let doc_str = sep [text doc_msg, ppr mod']
+    liftIO $ trace_hi_diffs logger (text "Checking interface for module" <+> ppr mod' <+> ppr (moduleUnit mod'))
 
-    mb_iface <- loadInterface doc_str mod ImportBySystem
+    mb_iface <- loadInterface doc_str mod' ImportBySystem
         -- Load the interface, but don't complain on failure;
         -- Instead, get an Either back which we can test
 
     case mb_iface of
       Failed _ -> do
-        liftIO $ trace_hi_diffs logger (sep [text "Couldn't load interface for module", ppr mod])
+        liftIO $ trace_hi_diffs logger (sep [text "Couldn't load interface for module", ppr mod'])
         return Nothing
                   -- Couldn't find or parse a module mentioned in the
                   -- old interface file.  Don't complain: it might
@@ -747,14 +747,14 @@ tryGetModIface doc_msg mod
       Succeeded iface -> pure $ Just iface
 
 tryGetBytecode :: Module -> IfG (Maybe ModuleByteCode)
-tryGetBytecode mod
+tryGetBytecode mod'
   = do  -- Load the imported bytecode if possible
     logger <- getLogger
-    liftIO $ trace_hi_diffs logger (text "Checking bytecode hash for module" <+> ppr mod <+> ppr (moduleUnit mod))
+    liftIO $ trace_hi_diffs logger (text "Checking bytecode hash for module" <+> ppr mod' <+> ppr (moduleUnit mod'))
 
     mb_module_bytecode <- do
       env <- getTopEnv
-      liftIO (lookupHugByModule mod (hsc_HUG env)) >>= \ case
+      liftIO (lookupHugByModule mod' (hsc_HUG env)) >>= \ case
         Nothing -> pure Nothing
         Just hmi ->
           case homeMod_bytecode (hm_linkable hmi) of
@@ -763,7 +763,7 @@ tryGetBytecode mod
 
     case mb_module_bytecode of
       Nothing -> do
-        liftIO $ trace_hi_diffs logger (sep [text "Couldn't find bytecode for module", ppr mod])
+        liftIO $ trace_hi_diffs logger (sep [text "Couldn't find bytecode for module", ppr mod'])
         return Nothing
       Just module_bytecode -> pure $ Just module_bytecode
 
@@ -772,28 +772,28 @@ tryGetBytecode mod
 -- whether M needs to be recompiled.
 checkModUsage :: FinderCache -> Usage -> IfG RecompileRequired
 checkModUsage _ UsagePackageModule{
-                                usg_mod = mod,
+                                usg_mod = mod',
                                 usg_mod_hash = old_mod_hash } = do
   logger <- getLogger
-  needInterface mod $ \iface -> do
-    let reason = ModuleChanged (moduleName mod)
+  needInterface mod' $ \iface -> do
+    let reason = ModuleChanged (moduleName mod')
     checkModuleFingerprint logger reason old_mod_hash (mi_mod_hash iface)
         -- We only track the ABI hash of package modules, rather than
         -- individual entity usages, so if the ABI hash changes we must
         -- recompile.  This is safe but may entail more recompilation when
         -- a dependent package has changed.
 
-checkModUsage _ UsageMergedRequirement{ usg_mod = mod, usg_mod_hash = old_mod_hash } = do
+checkModUsage _ UsageMergedRequirement{ usg_mod = mod', usg_mod_hash = old_mod_hash } = do
   logger <- getLogger
-  needInterface mod $ \iface -> do
-    let reason = ModuleChangedRaw (moduleName mod)
+  needInterface mod' $ \iface -> do
+    let reason = ModuleChangedRaw (moduleName mod')
     checkModuleFingerprint logger reason old_mod_hash (mi_mod_hash iface)
 checkModUsage _  UsageHomeModuleBytecode{ usg_mod_name = mod_name
                                                  , usg_unit_id = uid
                                                  , usg_bytecode_hash = old_bytecode_hash } = do
-  let mod = mkModule (RealUnit (Definite uid)) mod_name
+  let mod' = mkModule (RealUnit (Definite uid)) mod_name
   logger <- getLogger
-  needBytecode mod $ \cbc -> do
+  needBytecode mod' $ \cbc -> do
     let reason = ModuleChangedBytecode mod_name
     checkBytecodeFingerprint logger reason old_bytecode_hash (gbc_hash cbc)
 
@@ -804,13 +804,13 @@ checkModUsage _ UsageHomeModule{
                                 usg_exports  = maybe_imported_exports,
                                 usg_entities = old_decl_hash }
   = do
-    let mod = mkModule (RealUnit (Definite uid)) mod_name
+    let mod' = mkModule (RealUnit (Definite uid)) mod_name
     logger <- getLogger
-    needInterface mod $ \iface -> do
+    needInterface mod' $ \iface -> do
      let
          new_mod_hash    = mi_mod_hash iface
          new_decl_hash   = mi_hash_fn  iface
-         reason = ModuleChanged (moduleName mod)
+         reason = ModuleChanged (moduleName mod')
 
      liftIO $ do
            -- CHECK MODULE
@@ -1084,12 +1084,12 @@ checkEntityUsage logger reason new_hash (name,old_hash) = do
     -- We used it before, but it ain't there now
     Nothing       -> out_of_date logger reason (pure $ sep [text "No longer exported:", ppr name])
     -- It's there, but is it up to date?
-    Just (_, new_hash)
-      | new_hash == old_hash
-      -> do trace_hi_diffs logger (text "  Up to date" <+> ppr name <+> parens (ppr new_hash))
+    Just (_, new_hash')
+      | new_hash' == old_hash
+      -> do trace_hi_diffs logger (text "  Up to date" <+> ppr name <+> parens (ppr new_hash'))
             return UpToDate
       | otherwise
-      -> out_of_date_hash logger reason (text "  Out of date:" <+> ppr name) old_hash new_hash
+      -> out_of_date_hash logger reason (text "  Out of date:" <+> ppr name) old_hash new_hash'
 
 up_to_date :: Logger -> SDoc -> IO RecompileRequired
 up_to_date logger msg = trace_hi_diffs logger msg >> return UpToDate
@@ -1612,9 +1612,9 @@ getOrphanHashes hsc_env mods = do
   let
     dflags     = hsc_dflags hsc_env
     ctx        = initSDocContext dflags defaultUserStyle
-    get_orph_hash mod = do
+    get_orph_hash mod' = do
           iface <- initIfaceLoad hsc_env . withIfaceErr ctx
-                            $ loadInterface (text "getOrphanHashes") mod ImportBySystem
+                            $ loadInterface (text "getOrphanHashes") mod' ImportBySystem
           return (mi_orphan_hash iface)
 
   mapM get_orph_hash mods
@@ -1833,9 +1833,9 @@ declExtras fix_fn ann_fn rule_env inst_env fi_env dm_env complete_env decl
   where
         n = getOccName decl
         id_extras occ = IdExtras (fix_fn occ) (lookupOccEnvL rule_env occ) (ann_fn (AnnOccName occ)) (lookup_complete_match occ)
-        at_extras (IfaceAT decl _) =
-          ( lookupOccEnvL fi_env (getOccName decl) -- Axioms
-          , lookupOccEnvL inst_env (getOccName decl) -- Class instances
+        at_extras (IfaceAT decl' _) =
+          ( lookupOccEnvL fi_env (getOccName decl') -- Axioms
+          , lookupOccEnvL inst_env (getOccName decl') -- Class instances
           )
 
         lookup_complete_match occ = lookupOccEnvL complete_env occ
@@ -1917,9 +1917,9 @@ mkHashFun
         -> (Name -> IO Fingerprint)
 mkHashFun hsc_env eps name
   | isHoleModule orig_mod
-  = lookup (mkHomeModule home_unit (moduleName orig_mod))
+  = lookup' (mkHomeModule home_unit (moduleName orig_mod))
   | otherwise
-  = lookup orig_mod
+  = lookup' orig_mod
   where
       home_unit = hsc_home_unit hsc_env
       dflags = hsc_dflags hsc_env
@@ -1928,9 +1928,9 @@ mkHashFun hsc_env eps name
       ctx = initSDocContext dflags defaultUserStyle
       occ = nameOccName name
       orig_mod = nameModule name
-      lookup mod = do
+      lookup' mod' = do
         massertPpr (isExternalName name) (ppr name)
-        iface <- lookupIfaceByModule hpt pit mod >>= \case
+        iface <- lookupIfaceByModule hpt pit mod' >>= \case
                   Just iface -> return iface
                   Nothing ->
                       -- This can occur when we're writing out ifaces for
@@ -1950,9 +1950,9 @@ mkHashFun hsc_env eps name
                             -- Why is this check turned off here? That is unclear but
                             -- just one of the many horrible hacks in the backpack
                             -- implementation.
-                          $ loadInterface (text "lookupVers2") mod ImportBySystem
+                          $ loadInterface (text "lookupVers2") mod' ImportBySystem
         return $ snd (mi_hash_fn iface occ `orElse`
-                  pprPanic "lookupVers1" (ppr mod <+> ppr occ))
+                  pprPanic "lookupVers1" (ppr mod' <+> ppr occ))
 
 {- Note [Fingerprinting complete matches]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

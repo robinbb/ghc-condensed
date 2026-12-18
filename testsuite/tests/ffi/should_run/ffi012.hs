@@ -53,5 +53,5 @@ main = do
   wrapped_fn_double <- wrap_d fn_double
   print (d wrapped_fn_double 42)
   wrapped_fn_double_io <- wrap_d_io fn_double_io
-  x <- d_io wrapped_fn_double_io 42
-  print x
+  x' <- d_io wrapped_fn_double_io 42
+  print x'

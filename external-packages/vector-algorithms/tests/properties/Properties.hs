@@ -37,15 +37,15 @@ prop_sorted :: (Ord e) => Vector e -> Property
 prop_sorted arr | V.length arr < 2 = property True
                 | otherwise        = check (V.head arr) (V.tail arr)
  where
- check e arr | V.null arr = property True
-             | otherwise  = e <= V.head arr .&. check (V.head arr) (V.tail arr)
+ check e arr' | V.null arr' = property True
+             | otherwise  = e <= V.head arr' .&. check (V.head arr') (V.tail arr')
 
 prop_sorted_uniq :: (Ord e) => Vector e -> Property
 prop_sorted_uniq arr | V.length arr < 2 = property True
                      | otherwise        = check (V.head arr) (V.tail arr)
  where
- check e arr | V.null arr = property True
-             | otherwise  = e < V.head arr .&. check (V.head arr) (V.tail arr)
+ check e arr' | V.null arr' = property True
+             | otherwise  = e < V.head arr' .&. check (V.head arr') (V.tail arr')
 
 prop_empty :: (Ord e) => (forall s. MV.MVector s e -> ST s ()) -> Property
 prop_empty algo = prop_sorted (modify algo $ V.fromList [])
@@ -59,8 +59,8 @@ runFreeze
   => (forall s mv . G.MVector mv e => mv s e -> ST s (mv s e))
   -> (forall s v mv. (GV.Vector v e, mv ~ GV.Mutable v) => mv s e -> ST s (v e))
 runFreeze alg mv = do
-  mv <- alg mv
-  GV.unsafeFreeze mv
+  mv' <- alg mv
+  GV.unsafeFreeze mv'
 
 prop_full_sortUniq
   :: (Ord e, Show e)
@@ -140,7 +140,7 @@ prop_stable_radix :: (forall e s mv. G.MVector mv e => Int -> Int -> (Int -> e -
                         -> mv s e -> ST s ())
                   -> Vector Int -> Property
 prop_stable_radix algo arr =
-  stable . modify (algo (passes e) (size e) (\k (e, _) -> radix k e))
+  stable . modify (algo (passes e) (size e) (\k (e', _) -> radix k e'))
          $ V.zip arr ix
  where
  ix = V.fromList [1 .. V.length arr]

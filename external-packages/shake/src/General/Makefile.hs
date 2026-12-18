@@ -29,20 +29,20 @@ parseMakefile = concatMap f . join . linesCR
     where
         join xs = case span endsSlash xs of
             ([], []) -> []
-            (xs, []) -> [BS.unwords $ map BS.init xs]
+            (xs', []) -> [BS.unwords $ map BS.init xs']
             ([], y:ys) -> y : join ys
-            (xs, y:ys) -> BS.unwords (map BS.init xs ++ [y]) : join ys
+            (xs'', y:ys) -> BS.unwords (map BS.init xs'' ++ [y]) : join ys
 
-        f x = [(a, wordsMakefile $ BS.drop 1 b) | a <- wordsMakefile a]
+        f x = [(a', wordsMakefile $ BS.drop 1 b) | a' <- wordsMakefile a]
             where (a,b) = BS.break (== ':') $ BS.takeWhile (/= '#') x
 
 
 -- | This is a hot-spot, so optimised
 linesCR :: BS.ByteString -> [BS.ByteString]
 linesCR x = case BS.split '\n' x of
-    x:xs | Just ('\r',x) <- unsnoc x -> x : map (\x -> case unsnoc x of Just ('\r',x) -> x; _ -> x) xs
+    x1:xs | Just ('\r',x') <- unsnoc x1 -> x' : map (\x'' -> case unsnoc x'' of Just ('\r',x2) -> x2; _ -> x'') xs
     xs -> xs
     where
         -- the ByteString unsnoc was introduced in a newer version
-        unsnoc x | BS.null x = Nothing
-                 | otherwise = Just (BS.last x, BS.init x)
+        unsnoc x3 | BS.null x3 = Nothing
+                 | otherwise = Just (BS.last x3, BS.init x3)

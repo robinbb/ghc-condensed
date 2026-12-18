@@ -316,10 +316,10 @@ coAxiomNumPats :: CoAxiom br -> Int
 coAxiomNumPats = length . coAxBranchLHS . (flip coAxiomNthBranch 0)
 
 coAxiomArity :: CoAxiom br -> BranchIndex -> Arity
-coAxiomArity ax index
+coAxiomArity ax index'
   = length tvs + length cvs
   where
-    CoAxBranch { cab_tvs = tvs, cab_cvs = cvs } = coAxiomNthBranch ax index
+    CoAxBranch { cab_tvs = tvs, cab_cvs = cvs } = coAxiomNthBranch ax index'
 coAxiomName :: CoAxiom br -> Name
 coAxiomName = co_ax_name
 
@@ -330,8 +330,8 @@ coAxiomBranches :: CoAxiom br -> Branches br
 coAxiomBranches = co_ax_branches
 
 coAxiomNthBranch :: CoAxiom br -> BranchIndex -> CoAxBranch
-coAxiomNthBranch (CoAxiom { co_ax_branches = bs }) index
-  = branchesNth bs index
+coAxiomNthBranch (CoAxiom { co_ax_branches = bs }) index'
+  = branchesNth bs index'
 
 coAxiomSingleBranch :: CoAxiom Unbranched -> CoAxBranch
 coAxiomSingleBranch (CoAxiom { co_ax_branches = MkBranches arr })

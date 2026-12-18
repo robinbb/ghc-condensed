@@ -518,21 +518,21 @@ The program resulting from this data refinement is as follows.
 
 >par1' :: [[a]] -> [[[a]]]
 >par1'
-> = the . minWith cost . fold1 step start
+> = the . minWith cost' . fold1 step start
 >   where
->     step w ps = filter fitH (new w (minWith cost ps):map (glue w) ps)
->     start w   = filter fitH [([[w]], length w,0)]
->     new w ([l],_,0)   = ([w]:[l], length w, 0)
->     new w p           = ([w]:ls , length w, cost p) where (ls,_,_) = p
->     glue w (l:ls,n,m) = ((w:l):ls, length w + 1 + n, m)
->     glue _ _ = error "glue: unexpected arguments"
+>     step w ps = filter fitH' (new' w (minWith cost' ps):map (glue' w) ps)
+>     start w   = filter fitH' [([[w]], length w,0)]
+>     new' w ([l],_,0)   = ([w]:[l], length w, 0)
+>     new' w p           = ([w]:ls , length w, cost' p) where (ls,_,_) = p
+>     glue' w (l:ls,n,m) = ((w:l):ls, length w + 1 + n, m)
+>     glue' _ _ = error "glue: unexpected arguments"
 >     the (ls,_,_)      = ls
 >     width_hd (_,n,_) = n
->     cost_tl (_,_,m)  = m
+>     cost_tl' (_,_,m)  = m
 >     linc_hd p         = (optw - width_hd p)^2
->     cost ([_],_,_)    = 0
->     cost p            = linc_hd p + cost_tl p
->     fitH p            = width_hd p <= maxw
+>     cost' ([_],_,_)    = 0
+>     cost' p            = linc_hd p + cost_tl' p
+>     fitH' p            = width_hd p <= maxw
 
 \end{mcode}
 
@@ -938,13 +938,13 @@ In outline, the program now is
 >       | single q && cost pt == 0
 >                   = (optw - wph) `min` rqh
 >       | single q  = rqh
->       | otherwise = ceildiv (cost p - cost q) (2*(wqh-wph)) `min` rqh
->         where (ph, pt) = case p of { ph:pt -> (ph, pt); _ -> error "add: unexpected value" }
->               qh = case q of { qh:_ -> qh; _ -> error "qh: unexpected value" }
+>       | otherwise = ceildiv' (cost p - cost q) (2*(wqh-wph)) `min` rqh
+>         where (ph, pt) = case p of { ph':pt' -> (ph', pt'); _ -> error "add: unexpected value" }
+>               qh = case q of { qh':_ -> qh'; _ -> error "qh: unexpected value" }
 >               wph   = width ph
 >               wqh   = width qh
 >               rqh   = maxw - wqh + 1
->               ceildiv n m = (n+m-1) `div` m
+>               ceildiv' n m = (n+m-1) `div` m
 >     trim []                      = []
 >     trim [p]                     = [p]
 >     trim pspq | cost p <= cost q = trim psp
@@ -1070,13 +1070,13 @@ satisfy predicate~\verb"p".
 >       | single q && cost pt == 0
 >                   = (optw - wph) `min` rqh
 >       | single q  = rqh
->       | otherwise = ceildiv (cost p - cost q) (2*(wqh-wph)) `min` rqh
->         where (ph, pt) = case p of { ph:pt -> (ph, pt); _ -> error "add: unexpected value" }
->               qh = case q of { qh:_ -> qh; _ -> error "qh: unexpected value" }
+>       | otherwise = ceildiv' (cost p - cost q) (2*(wqh-wph)) `min` rqh
+>         where (ph, pt) = case p of { ph':pt' -> (ph', pt'); _ -> error "add: unexpected value" }
+>               qh = case q of { qh':_ -> qh'; _ -> error "qh: unexpected value" }
 >               wph   = width ph
 >               wqh   = width qh
 >               rqh   = maxw - wqh + 1
->               ceildiv n m = (n+m-1) `div` m
+>               ceildiv' n m = (n+m-1) `div` m
 >     trim []                      = []
 >     trim [p]                     = [p]
 >     trim pspq | cost p <= cost q = trim psp
@@ -1264,14 +1264,14 @@ immediate consequences of those identities:
 >        (SymList Par, Cost, Length) ->
 >        (SymList Par, Cost, Length)
 >stepr w (ps,tw,tl)
-> = (trim (drop_nofit (new (last' ps) `add` ps)), tot_width, tot_len)
+> = (trim (drop_nofit (new' (last' ps) `add` ps)), tot_width, tot_len)
 >   where
->     single p      = len_tl p == 0
->     cost p
->       | single p  = 0
+>     single'' p      = len_tl p == 0
+>     cost' p
+>       | single'' p  = 0
 >       | otherwise = cost_tl p + (optw - width_hd p)^2
 >     width_hd p
->       | single p  = tot_width
+>       | single'' p  = tot_width
 >       | otherwise = tot_width - width_tl p - 1
 >     tot_width     = w + 1 + tw
 >     tot_len       = 1 + tl
@@ -1283,9 +1283,9 @@ newly created paragraph, we use the old width of the head, that is,
 without taking the new word \texttt{w} into account:
 \begin{mcode}
 
->     new p | single p  = (tw,0,tl)
+>     new' p | single'' p  = (tw,0,tl)
 >           | otherwise = (tw,cost_tl p + (optw-old_width_hd p)^2,tl)
->     old_width_hd p | single p  = tw
+>     old_width_hd p | single'' p  = tw
 >                    | otherwise = tw - width_tl p - 1
 
 \end{mcode}
@@ -1294,7 +1294,7 @@ The definition of \texttt{trim} is not changed at all:
 
 >     trim ps_pq | null' ps_pq      = ps_pq
 >                | single' ps_pq    = ps_pq
->                | cost p <= cost q = trim ps_p
+>                | cost' p <= cost' q = trim ps_p
 >                | otherwise        = ps_pq
 >                  where ps_p = init' ps_pq
 >                        q    = last' ps_pq
@@ -1307,9 +1307,9 @@ of \verb"width . head".
 \begin{mcode}
 
 >     drop_nofit ps_p | null' ps_p        = ps_p
->                     | width_hd p > maxw = drop_nofit ps
+>                     | width_hd p > maxw = drop_nofit ps'
 >                     | otherwise         = ps_p
->                       where ps = init' ps_p
+>                       where ps' = init' ps_p
 >                             p  = last' ps_p
 
 \end{mcode}
@@ -1335,9 +1335,9 @@ Finally, the data-refined version of \texttt{bf} becomes
 \begin{mcode}
 
 >     bf p q
->       | single q && cost_tl p == 0 = (optw - wph) `min` rqh
->       | single q                   = rqh
->       | otherwise                  = ceildiv (cost p-cost q)
+>       | single'' q && cost_tl p == 0 = (optw - wph) `min` rqh
+>       | single'' q                   = rqh
+>       | otherwise                  = ceildiv (cost' p-cost' q)
 >                                              (2*(wqh-wph)) `min` rqh
 >          where
 >            wph = width_hd p
@@ -1717,10 +1717,10 @@ Haskell prelude. The function \texttt{id} is the identity function.
 
 >format :: Eq a => a -> [a] -> [[a]]
 >format _ [] = [[]]
->format a x  = fold1 (break a) (start a) x
->       where break a b xs | a == b    = []:xs
+>format a x  = fold1 (break' a) (start a) x
+>       where break' a' b xs | a' == b    = []:xs
 >                          | otherwise = (b:maybe (error "head: empty list") NE.head (NE.nonEmpty xs)):maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
->             start a b = break a b [[]]
+>             start a' b = break' a' b [[]]
 
 *unlines = unformat '\n'
 *lines = format '\n'

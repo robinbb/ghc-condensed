@@ -77,11 +77,11 @@ defaultWarningCategory = mkWarningCategory (packHText "deprecations")
 -- that begins with @x-@ and contains only valid characters (letters, numbers,
 -- apostrophes and dashes).
 validWarningCategory :: WarningCategory -> Bool
-validWarningCategory cat@(WarningCategory c) =
-    cat == defaultWarningCategory || ("x-" `isPrefixOf` s && all is_allowed s)
+validWarningCategory cat'@(WarningCategory c) =
+    cat' == defaultWarningCategory || ("x-" `isPrefixOf` s && all is_allowed s)
   where
     s = unpackHText c
-    is_allowed c = isAlphaNum c || c == '\'' || c == '-'
+    is_allowed c' = isAlphaNum c' || c' == '\'' || c' == '-'
 
 -- | A finite or infinite set of warning categories.
 --
@@ -130,7 +130,7 @@ type LWarningTxt pass = XRec pass (WarningTxt pass)
 -- | To which warning category does this WARNING or DEPRECATED pragma belong?
 -- See Note [Warning categories].
 warningTxtCategory :: WarningTxt (GhcPass p) -> WarningCategory
-warningTxtCategory (WarningTxt _ (Just (L _ (InWarningCategory _ (L _ cat)))) _) = cat
+warningTxtCategory (WarningTxt _ (Just (L _ (InWarningCategory _ (L _ cat')))) _) = cat'
 warningTxtCategory _ = defaultWarningCategory
 
 

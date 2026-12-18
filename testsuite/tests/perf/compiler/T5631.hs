@@ -992,7 +992,7 @@ newtype HappyState b c = HappyState
 -- Shifting a token
 
 happyShift new_state (1) tk st sts stk@(x `HappyStk` _) =
-     let (i) = (case x of { HappyErrorToken (i) -> i; _ -> error "happyShift: unexpected token" }) in
+     let (i) = (case x of { HappyErrorToken (err_i) -> err_i; _ -> error "happyShift: unexpected token" }) in
 --     trace "shifting the error token" $
      new_state i i tk (HappyState (new_state)) ((st):(sts)) (stk)
 

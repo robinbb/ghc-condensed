@@ -56,9 +56,9 @@ main = do
       -- Compile interfaces for our modules
       _ <- load LoadAllTargets
 
-      hsc_env <- getSession
-      setSession $ hsc_env { hsc_dflags = (hsc_dflags hsc_env) { ghcMode = OneShot } }
-      hsc_env <- getSession
+      hsc_env' <- getSession
+      setSession $ hsc_env' { hsc_dflags = (hsc_dflags hsc_env') { ghcMode = OneShot } }
+      hsc_env'' <- getSession
 
 
       -- Create ModNodeKeys with unit IDs
@@ -67,7 +67,7 @@ main = do
       let mkGraph s = do
             summ_cache <- newIORef mempty
             imps_cache <- newIORef mempty
-            ([], nodes) <- downsweepFromRootNodes hsc_env summ_cache imps_cache Nothing [] True DownsweepUseFixed s []
+            ([], nodes) <- downsweepFromRootNodes hsc_env'' summ_cache imps_cache Nothing [] True DownsweepUseFixed s []
             return $ mkModuleGraph nodes
 
       graph <- liftIO $ mkGraph [ModuleNodeCompile msC]

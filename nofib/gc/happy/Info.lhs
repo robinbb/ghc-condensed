@@ -165,7 +165,7 @@ Produce a file of parser information, useful for debugging the parser.
 >       = showAction' a
 >       . str "\n"
 >       . interleave "\n"
->               (map (\a -> str "\t\t\t(" . showAction' a . str ")")
+>               (map (\a' -> str "\t\t\t(" . showAction' a' . str ")")
 >                (nub (filter (/= a) as)))
 >   showAction' _ = error "showAction': unexpected argument"
 

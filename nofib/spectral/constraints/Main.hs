@@ -55,7 +55,7 @@ complete CSP{vars=vars} s = maxLevel s == vars
 
 queens :: Int -> CSP
 queens n = CSP {vars = n, vals = n, rel = safe}
-  where safe (i := m) (j := n) = (m /= n) && abs (i - j) /= abs (m - n)
+  where safe (i := m) (j := n') = (m /= n') && abs (i - j) /= abs (m - n')
 
 -------------------------------
 -- Figure 2.  Trees in Haskell.

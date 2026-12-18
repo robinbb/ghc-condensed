@@ -33,7 +33,7 @@ g = "found"
 
 lookupKey :: StaticPtr a -> IO a
 lookupKey p = unsafeLookupStaticPtr (staticKey p) >>= \case
-  Just p -> return $ deRefStaticPtr p
+  Just p' -> return $ deRefStaticPtr p'
   Nothing -> error $ "couldn't find " ++ show (staticPtrInfo p)
 
 p0 :: Typeable a => StaticPtr (a -> a)

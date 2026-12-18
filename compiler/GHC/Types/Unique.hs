@@ -561,7 +561,7 @@ w64ToBase62 n_ = go n_ ""
     -- The potentially truncating uses of fromIntegral here are safe
     -- because the argument is guaranteed to be less than 62 in both cases.
     go n cs | n < 62
-            = let !c = chooseChar62 (word64ToInt n) in c : cs
+            = let !c' = chooseChar62 (word64ToInt n) in c' : cs
             | otherwise
             = go q (c : cs) where (!q, r) = quotRem n 62
                                   !c = chooseChar62 (word64ToInt r)

@@ -1624,6 +1624,71 @@ Both were default-on, so the tree had no site; the sweep found 12 in the
 test roots, the run one more behind a sibling module (T5462Yes2), and
 `tools/scan-corpus-af.rb` none in 1,256 corpus components.
 
+A binding that shadows another is an error with no flag as well
+(2026-12-17, `DELETED-WARNINGS.md`): GHC-63397, a local binding, a pattern
+variable, a type variable of an explicit `forall` (a nested `forall a.`
+inside a signature whose `a` is implicitly bound counts) or a rule binder
+named like an enclosing local binding, a top-level definition or an
+unqualified import, under `-w` too. Exempt are an underscore name, a
+variable named like a record field under NamedFieldPuns or
+RecordWildCards (`is_shadowed_gre`), the binders of a GHCi prompt
+statement (`let x = 2` after `let x = 1`; Note [Shadowing at the GHCi
+prompt] in GHC.Rename.Bind, the bindings inside still checked) and derived
+code (the `tcl_in_derived_code` bit). The fix is a new name for the inner
+binding, never for the outer: `tools/hie-rename/` renames each site's
+binder and every occurrence of the same Name from HIE files (`HieNames.hs`
+dumps them, `sites.rb` reads a log, `rename.rb` writes `x'`, `x''`, then
+`x1`, `x2`, avoiding the names of the enclosing declaration, the top-level
+definitions and the import lines; a pun becomes `C {x = x'}`). Its traps,
+each found by a build: HIE leaves out the operand of some backtick
+sections, left sections, a record update's target and whole statements of
+some `do` blocks, so a missed use silently means the outer binding where
+the types agree (the solver's `new_inerts`, basement's sort, count-deps):
+`unrecorded.rb` lists every token of a renamed name HIE did not record,
+read every hit; a quasiquote's text is never in HIE (hamlet's `^{embed}`);
+under CPP a new prime before a macro on the same line stops its expansion,
+traditional CPP reading the prime as a character literal (`cpp-prime.rb`;
+BreakArray's `SIZEOF_HSWORD`, `bci_*` in ByteCode.Asm); a numbered name can
+hit an import the file never names (`x2` is a register of the AArch64,
+RISC-V and LoongArch code generators: `lhs`/`rhs` there); deleting a local
+operator can expose a different import of the same name (Iface.Type's
+local `(<>)` hid Outputable's, not Semigroup's); the layout trap of
+`layout-shift-um.rb` applies, and `hie-rename/layout.rb` pairs the k-th
+layout keyword of the old and new line, which the older tool did not.
+Measured by a fresh measurement root with `-Wname-shadowing
+-fwrite-ide-info` (5,869 sites; a parallel Hadrian log interleaves
+diagnostics, so `sites.rb` takes the name the source has at the column),
+but happy's `-w` pragma hides every generated parser: regenerate with the
+nix happy and typecheck with the pragma dropped. happy's error-recovery
+template rebinds `i`, `tk`, `st`, `sts`, `stk` (Hadrian's table and the
+corpus happy-lib templates rename the outer arguments, and
+`GET_ERROR_TOKEN`'s case binder), and a grammar's `>>= \ $1 ->` rebinds a
+semantic value (`grammar-lambdas.rb` writes `x1`, `grammar-last.rb` the
+`$>` that meant it); the fork's uni-pattern rewrite left `let (l, s) = case
+e of { Loc l (Tok s) -> (l, s); ... }` in places (`tuple-case.rb`). The
+test roots: the sweep with `--hie` (2,317 renames), then the run, whose
+sites (plugin packages, ghc-api programs, GHCi scripts, should_fail
+programs) `map-log.rb` maps back and `units.rb` typechecks with the
+measurement compiler for HIE; many should_fail tests reuse a type variable
+in a nested `forall` and lose their own error to the renamer's, so the
+inner binder is renamed, and tests about shadowing are compile_fail. The
+corpus: `scan-corpus-ns.rb` and `corpus-hie.rb` (3,725 renames), then a
+build through a wrapper root over the measurement compiler
+(`tools/make-wrap-root-ns.rb`, which writes HIE per invocation; cabal
+passes a response file, `@file`, so the wrapper cannot look for `--make`)
+for what the scan could not typecheck (277 more), `wrap-dump.rb` reading
+its logs. A module's `-Wno-name-shadowing` pragma overrides the flag the
+wrapper appends, so the strip comes before the wrapper build, and a
+package the build blocks is unmeasured: the first wrapper build stopped
+at basement (an unused binder of my own rename) and the strip came after
+it, which left hledger's nine sites to the tier run and a second wrapper
+build. cabal-testsuite's drivers and fixtures are compiled at test time
+only (37 files, found in two harness rounds and a text scan
+for a local `log` and a `<-` rebinding a name; the harness's own `log`
+shadows Prelude's). RebindableSyntax being on, a local `(>>=)` or `(-)` for `do` or
+literal desugaring now collides with the imported one: hide the import or
+use a class (NegativeLiterals' levity-polymorphic `Minus`).
+
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;
 `DELETED-WARNINGS.md`, "Changed defaults"): a `-package` or `-package-id`

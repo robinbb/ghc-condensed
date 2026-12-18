@@ -100,10 +100,10 @@ parseHeaderImports dflags buf filename source_filename = do
                 mb_mod = fmap hsModuleName <$> hsmodName hsmod
                 main_loc = srcLocSpan (mkSrcLoc (mkFastString source_filename)
                                        1 1)
-                mod = mb_mod `orElse` L (noAnnSrcSpan main_loc) mAIN_NAME
-                imps = mkUnresolvedImports dflags (unLoc mod) (hsmodImports hsmod)
+                mod' = mb_mod `orElse` L (noAnnSrcSpan main_loc) mAIN_NAME
+                imps = mkUnresolvedImports dflags (unLoc mod') (hsmodImports hsmod)
               in
-              return (imps, reLoc mod)
+              return (imps, reLoc mod')
 
 -- | The imports corresponding to the given user-written import declarations,
 -- together with all generated imports (see 'mkImplicitImports').
@@ -180,12 +180,12 @@ getOptionsFromFile opts sec supported filename
     = Exception.bracket
               (openBinaryFile filename ReadMode)
               (hClose)
-              (\handle -> do
-                  (warns, opts) <- fmap (getOptions' sec supported)
-                               (lazyGetToks opts' filename handle)
-                  seqList opts
+              (\handle' -> do
+                  (warns, opts'') <- fmap (getOptions' sec supported)
+                               (lazyGetToks opts' filename handle')
+                  seqList opts''
                     $ seqList (bagToList $ getMessages warns)
-                    $ return (warns, opts))
+                    $ return (warns, opts''))
     where -- We don't need to get haddock doc tokens when we're just
           -- getting the options from pragmas, and lazily lexing them
           -- correctly is a little tricky: If there is "\n" or "\n-"
@@ -201,15 +201,15 @@ blockSize :: Int
 blockSize = 1024
 
 lazyGetToks :: ParserOpts -> FilePath -> Handle -> IO [Located Token]
-lazyGetToks popts filename handle = do
-  buf <- hGetStringBufferBlock handle blockSize
+lazyGetToks popts filename handle' = do
+  buf <- hGetStringBufferBlock handle' blockSize
   let prag_state = initPragState popts buf loc
-  unsafeInterleaveIO $ lazyLexBuf handle prag_state False blockSize
+  unsafeInterleaveIO $ lazyLexBuf handle' prag_state False blockSize
  where
   loc  = mkRealSrcLoc (mkFastString filename) 1 1
 
   lazyLexBuf :: Handle -> PState -> Bool -> Int -> IO [Located Token]
-  lazyLexBuf handle state eof size =
+  lazyLexBuf handle'' state eof size =
     case unP (lexer False return) state of
       POk state' t -> do
         -- pprTrace "lazyLexBuf" (text (show (buffer state'))) (return ())
@@ -217,26 +217,26 @@ lazyGetToks popts filename handle = do
            -- if this token reached the end of the buffer, and we haven't
            -- necessarily read up to the end of the file, then the token might
            -- be truncated, so read some more of the file and lex it again.
-           then getMore handle state size
+           then getMore handle'' state size
            else case unLoc t of
                   ITeof  -> return [t]
-                  _other -> do rest <- lazyLexBuf handle state' eof size
+                  _other -> do rest <- lazyLexBuf handle'' state' eof size
                                return (t : rest)
-      _ | not eof   -> getMore handle state size
+      _ | not eof   -> getMore handle'' state size
         | otherwise -> return [L (mkSrcSpanPs (last_loc state)) ITeof]
                          -- parser assumes an ITeof sentinel at the end
 
   getMore :: Handle -> PState -> Int -> IO [Located Token]
-  getMore handle state size = do
+  getMore handle1 state size = do
      -- pprTrace "getMore" (text (show (buffer state))) (return ())
      let new_size = size * 2
        -- double the buffer size each time we read a new block.  This
        -- counteracts the quadratic slowdown we otherwise get for very
        -- large module names (#5981)
-     nextbuf <- hGetStringBufferBlock handle new_size
-     if (len nextbuf == 0) then lazyLexBuf handle state True new_size else do
+     nextbuf <- hGetStringBufferBlock handle1 new_size
+     if (len nextbuf == 0) then lazyLexBuf handle1 state True new_size else do
        newbuf <- appendStringBuffers (buffer state) nextbuf
-       unsafeInterleaveIO $ lazyLexBuf handle state{buffer=newbuf} False new_size
+       unsafeInterleaveIO $ lazyLexBuf handle1 state{buffer=newbuf} False new_size
 
 
 getToks :: ParserOpts -> FilePath -> StringBuffer -> [Located Token]
@@ -293,8 +293,8 @@ getOptions' sec supported toks
           parseToks (open:xs)
               | ITlanguage_prag <- unLoc open
               = parseLanguage xs
-          parseToks (comment:xs) -- Skip over comments
-              | isComment (unLoc comment)
+          parseToks (comment':xs) -- Skip over comments
+              | isComment (unLoc comment')
               = parseToks xs
           -- At the end of the header, warn about all the misplaced pragmas
           parseToks xs = (unionManyMessages $ mapMaybe mkMessage xs ,[])
@@ -304,7 +304,7 @@ getOptions' sec supported toks
                 case rest of
                   (L _loc ITcomma):more -> parseLanguage more
                   (L _loc ITclose_prag):more -> parseToks more
-                  (L loc _):_ -> languagePragParseError sec loc
+                  (L loc' _):_ -> languagePragParseError sec loc'
                   [] -> panic "getOptions'.parseLanguage(1) went past eof token"
           parseLanguage (tok:_)
               = languagePragParseError sec (getLoc tok)

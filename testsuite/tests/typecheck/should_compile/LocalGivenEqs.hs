@@ -143,11 +143,11 @@ happyReduction_508 (happy_x_8 `HappyStk`
         case happyOut201 happy_x_8 of { (HappyWrap201 happy_var_8) ->
                           -- uncomment this next signature to avoid the need
                           -- for special treatment of floating described above
-        ( runPV (unECP happy_var_2 {- :: PV (LHsExpr GhcPs) -}) >>= \ happy_var_2 ->
+        ( runPV (unECP happy_var_2 {- :: PV (LHsExpr GhcPs) -}) >>= \ happy_var_2' ->
                             return $ ECP $
-                              unECP happy_var_5 >>= \ happy_var_5 ->
-                              unECP happy_var_8 >>= \ happy_var_8 ->
-                              amms (mkHsIfPV (comb2 happy_var_1 happy_var_8) happy_var_2 (snd happy_var_3) happy_var_5 (snd happy_var_6) happy_var_8)
+                              unECP happy_var_5 >>= \ happy_var_5' ->
+                              unECP happy_var_8 >>= \ happy_var_8' ->
+                              amms (mkHsIfPV (comb2 happy_var_1 happy_var_8') happy_var_2' (snd happy_var_3) happy_var_5' (snd happy_var_6) happy_var_8')
                                   (mj AnnIf happy_var_1:mj AnnThen happy_var_4
                                      :mj AnnElse happy_var_7
                                      :(map (\l -> mj AnnSemi l) (fst happy_var_3))

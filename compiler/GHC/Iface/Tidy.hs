@@ -201,9 +201,9 @@ mkBootModDetailsTc logger
     -- Do make sure that we keep Ids that are already Global.
     -- When typechecking an .hs-boot file, the Ids come through as
     -- GlobalIds.
-    final_ids = [ globaliseAndTidyBootId id
-                | id <- typeEnvIds type_env
-                , keep_it id ]
+    final_ids = [ globaliseAndTidyBootId id'
+                | id' <- typeEnvIds type_env
+                , keep_it id' ]
 
     final_tcs       = filterOut isWiredIn tcs
                       -- See Note [Drop wired-in things]
@@ -213,21 +213,21 @@ mkBootModDetailsTc logger
     -- Default methods have their export flag set (isExportedId),
     -- but everything else doesn't (yet), because this is
     -- pre-desugaring, so we must test against the exports too.
-    keep_it id | isWiredInName id_name           = False
+    keep_it id'' | isWiredInName id_name           = False
                  -- See Note [Drop wired-in things]
-               | isExportedId id                 = True
+               | isExportedId id''                 = True
                | id_name `elemNameSet` exp_names = True
                | otherwise                       = False
                where
-                 id_name = idName id
+                 id_name = idName id''
 
     exp_names = availsToNameSet exports
 
 lookupFinalId :: TypeEnv -> Id -> Id
-lookupFinalId type_env id
-  = case lookupTypeEnv type_env (idName id) of
+lookupFinalId type_env id''
+  = case lookupTypeEnv type_env (idName id'') of
       Just (AnId id') -> id'
-      _ -> pprPanic "lookup_final_id" (ppr id)
+      _ -> pprPanic "lookup_final_id" (ppr id'')
 
 mkFinalClsInsts :: TypeEnv -> InstEnv -> InstEnv
 mkFinalClsInsts env = updateClsInstDFuns (lookupFinalId env)
@@ -239,8 +239,8 @@ globaliseAndTidyBootId :: Id -> Id
 --     * unchanged details
 --     * VanillaIdInfo (makes a conservative assumption about arity)
 --     * BootUnfolding (see Note [Inlining and hs-boot files] in GHC.CoreToIface)
-globaliseAndTidyBootId id
-  = updateIdTypeAndMult tidyTopType (globaliseId id)
+globaliseAndTidyBootId id'
+  = updateIdTypeAndMult tidyTopType (globaliseId id')
                    `setIdUnfolding` BootUnfolding
 
 {-
@@ -388,7 +388,7 @@ data TidyOpts = TidyOpts
   }
 
 tidyProgram :: TidyOpts -> ModGuts -> IO (CgGuts, ModDetails)
-tidyProgram opts (ModGuts { mg_module           = mod
+tidyProgram opts (ModGuts { mg_module           = mod'
                           , mg_exports          = exports
                           , mg_tcs              = tcs
                           , mg_defaults         = cls_defaults
@@ -407,7 +407,7 @@ tidyProgram opts (ModGuts { mg_module           = mod
                           , mg_hpc_info         = hpc_info
                           }) = do
 
-  (unfold_env, tidy_occ_env) <- chooseExternalIds opts mod tcs binds imp_rules
+  (unfold_env, tidy_occ_env) <- chooseExternalIds opts mod' tcs binds imp_rules
   let (trimmed_binds, trimmed_rules) = findExternalRules opts binds imp_rules unfold_env
 
   (tidy_env, tidy_binds) <- tidyTopBinds unfold_env boot_exports tidy_occ_env trimmed_binds
@@ -415,7 +415,7 @@ tidyProgram opts (ModGuts { mg_module           = mod
   -- See Note [Grand plan for static forms] in GHC.Iface.Tidy.StaticPtrTable.
   (spt_entries, mcstub, tidy_binds') <- case opt_static_ptr_opts opts of
     Nothing    -> pure ([], Nothing, tidy_binds)
-    Just sopts -> sptCreateStaticBinds sopts mod tidy_binds
+    Just sopts -> sptCreateStaticBinds sopts mod' tidy_binds
 
   -- pprTraceM "trimmed_rules" (ppr trimmed_rules)
 
@@ -434,10 +434,10 @@ tidyProgram opts (ModGuts { mg_module           = mod
       -- exported Ids and things needed from them, which saves space
       --
       -- See Note [Don't attempt to trim data types]
-      final_ids  = [ trimId (opt_trim_ids opts) id
-                   | id <- bindersOfBinds tidy_binds'
-                   , isExternalName (idName id)
-                   , not (isWiredIn id)
+      final_ids  = [ trimId (opt_trim_ids opts) id'
+                   | id' <- bindersOfBinds tidy_binds'
+                   , isExternalName (idName id')
+                   , not (isWiredIn id')
                    ]   -- See Note [Drop wired-in things]
 
       final_tcs      = filterOut isWiredIn tcs
@@ -458,11 +458,11 @@ tidyProgram opts (ModGuts { mg_module           = mod
 
       local_ccs
         | opt_collect_ccs opts
-              = collectCostCentres mod tidy_binds' tidy_rules
+              = collectCostCentres mod' tidy_binds' tidy_rules
         | otherwise
               = S.empty
 
-  return (CgGuts { cg_module        = mod
+  return (CgGuts { cg_module        = mod'
                  , cg_tycons        = alg_tycons
                  , cg_binds         = tidy_binds'
                  , cg_ccs           = S.toList local_ccs
@@ -502,13 +502,13 @@ collectCostCentres mod_name binds rules
       Var{} -> cs
       Lit{} -> cs
       App e1 e2 -> go (go cs e1) e2
-      Lam _ e -> go cs e
-      Let b e -> go (go_bind cs b) e
+      Lam _ e' -> go cs e'
+      Let b e'' -> go (go_bind cs b) e''
       Case scrt _ _ alts -> go_alts (go cs scrt) alts
-      Cast e _ -> go cs e
-      Tick (ProfNote cc _ _) e ->
-        go (if ccFromThisModule cc mod_name then S.insert cc cs else cs) e
-      Tick _ e -> go cs e
+      Cast e3 _ -> go cs e3
+      Tick (ProfNote cc _ _) e4 ->
+        go (if ccFromThisModule cc mod_name then S.insert cc cs else cs) e4
+      Tick _ e5 -> go cs e5
       Type{} -> cs
       Coercion{} -> cs
 
@@ -539,16 +539,16 @@ trimId :: Bool -> Id -> Id
 -- etc which tidyTopIdInfo retains for the benefit of the code generator
 -- but which we don't want in the interface file or ModIface for
 -- downstream compilations
-trimId do_trim id
-  | do_trim, not (isImplicitId id)
-  = id `setIdInfo`      vanillaIdInfo
-       `setIdUnfolding` idUnfolding id
+trimId do_trim id'
+  | do_trim, not (isImplicitId id')
+  = id' `setIdInfo`      vanillaIdInfo
+       `setIdUnfolding` idUnfolding id'
        -- We respect the final unfolding chosen by tidyTopIdInfo.
        -- We have already trimmed it if we don't want it for -O0;
        -- see also Note [Always expose compulsory unfoldings]
 
   | otherwise   -- No trimming
-  = id
+  = id'
 
 {- Note [Drop wired-in things]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -617,7 +617,7 @@ chooseExternalIds :: TidyOpts
                   -> IO (UnfoldEnv, TidyOccEnv)
                   -- Step 1 from the notes above
 
-chooseExternalIds opts mod tcs binds imp_id_rules
+chooseExternalIds opts mod' tcs binds imp_id_rules
   = do { (unfold_env1,occ_env1) <- search init_work_list emptyVarEnv init_occ_env
        ; let internal_ids = filter (not . (`elemVarEnv` unfold_env1)) binders
        ; tidy_internal internal_ids unfold_env1 occ_env1 }
@@ -638,9 +638,9 @@ chooseExternalIds opts mod tcs binds imp_id_rules
   -- An Id should be external if either (a) it is exported,
   -- (b) local rules are exposed and it appears in the RHS of a local rule for
   -- an imported Id, or See Note [Which rules to expose]
-  is_external id
-    | isExportedId id       = True
-    | opt_expose_rules opts = id `elemVarSet` rule_rhs_vars
+  is_external id'
+    | isExportedId id'       = True
+    | opt_expose_rules opts = id' `elemVarSet` rule_rhs_vars
     | otherwise             = False
 
   rule_rhs_vars = mapUnionVarSet ruleRhsFreeVars imp_id_rules
@@ -685,14 +685,14 @@ chooseExternalIds opts mod tcs binds imp_id_rules
   search ((idocc,referrer) : rest) unfold_env occ_env
     | idocc `elemVarEnv` unfold_env = search rest unfold_env occ_env
     | otherwise = do
-      (occ_env', name') <- tidyTopName mod name_cache (Just referrer) occ_env idocc
+      (occ_env', name') <- tidyTopName mod' name_cache (Just referrer) occ_env idocc
       let
           (new_ids, show_unfold) = addExternal opts refined_id
 
                 -- 'idocc' is an *occurrence*, but we need to see the
                 -- unfolding in the *definition*; so look up in binder_set
           refined_id = case lookupVarSet binder_set idocc of
-                         Just id -> id
+                         Just id'' -> id''
                          Nothing -> warnPprTrace True "chooseExternalIds" (ppr idocc) idocc
 
           unfold_env' = extendVarEnv unfold_env idocc (name',show_unfold)
@@ -704,13 +704,13 @@ chooseExternalIds opts mod tcs binds imp_id_rules
   tidy_internal :: [Id] -> UnfoldEnv -> TidyOccEnv
                 -> IO (UnfoldEnv, TidyOccEnv)
   tidy_internal []       unfold_env occ_env = return (unfold_env,occ_env)
-  tidy_internal (id:ids) unfold_env occ_env = do
-      (occ_env', name') <- tidyTopName mod name_cache Nothing occ_env id
-      let unfold_env' = extendVarEnv unfold_env id (name',False)
+  tidy_internal (id1:ids) unfold_env occ_env = do
+      (occ_env', name') <- tidyTopName mod' name_cache Nothing occ_env id1
+      let unfold_env' = extendVarEnv unfold_env id1 (name',False)
       tidy_internal ids unfold_env' occ_env'
 
 addExternal :: TidyOpts -> Id -> ([Id], Bool)
-addExternal opts id
+addExternal opts id'
   | ExposeNone <- opt_expose_unfoldings opts
   , not (isCompulsoryUnfolding unfolding)
   = ([], False)  -- See Note [Always expose compulsory unfoldings]
@@ -720,8 +720,8 @@ addExternal opts id
   = (new_needed_ids, show_unfold)
 
   where
-    new_needed_ids = bndrFvsInOrder show_unfold id
-    idinfo         = idInfo id
+    new_needed_ids = bndrFvsInOrder show_unfold id'
+    idinfo         = idInfo id'
     unfolding      = realUnfoldingInfo idinfo
     show_unfold    = show_unfolding unfolding
     never_active   = isNeverActive (inlinePragmaActivation (inlinePragInfo idinfo))
@@ -760,7 +760,7 @@ addExternal opts id
             -- Overloaded functions like @foo :: Bar a => ...@
             -- See Note [Exposing overloaded functions]
             ExposeOverloaded ->
-              not bottoming_fn && isOverloaded id
+              not bottoming_fn && isOverloaded id'
             ExposeSome -> False
             ExposeNone -> False
 
@@ -834,8 +834,8 @@ See Note [Choosing external Ids]
 -}
 
 bndrFvsInOrder :: Bool -> Id -> [Id]
-bndrFvsInOrder show_unfold id
-  = run (dffvLetBndr show_unfold id)
+bndrFvsInOrder show_unfold id'
+  = run (dffvLetBndr show_unfold id')
 
 run :: DFFV () -> [Id]
 run (DFFV m) = case m emptyVarSet (emptyVarSet, []) of
@@ -907,11 +907,11 @@ dffvLetBndr :: Bool -> Id -> DFFV ()
 --       we are taking the fvs of the RHS anyway
 -- For top-level bindings (call from addExternal, via bndrFvsInOrder)
 --       we say "True" if we are exposing that unfolding
-dffvLetBndr vanilla_unfold id
+dffvLetBndr vanilla_unfold id'
   = do { go_unf (realUnfoldingInfo idinfo)
        ; mapM_ go_rule (ruleInfoRules (ruleInfo idinfo)) }
   where
-    idinfo = idInfo id
+    idinfo = idInfo id'
 
     go_unf (CoreUnfolding { uf_tmpl = rhs, uf_src = src })
        | isStableSource src = dffvExpr rhs
@@ -1041,8 +1041,8 @@ findExternalRules opts binds imp_id_rules unfold_env
                 -- importing module).  NB: ruleLhsFreeIds only returns LocalIds.
                 -- See Note [Which rules to expose]
 
-    is_external_id id = case lookupVarEnv unfold_env id of
-                          Just (name, _) -> isExternalName name && not (isImplicitId id)
+    is_external_id id' = case lookupVarEnv unfold_env id' of
+                          Just (name, _) -> isExternalName name && not (isImplicitId id')
                           Nothing        -> False
 
     trim_binds :: [CoreBind]
@@ -1056,14 +1056,14 @@ findExternalRules opts binds imp_id_rules unfold_env
     trim_binds []  -- Base case, start with imp_user_rule_fvs
        = ([], emptyVarSet, imp_user_rule_fvs, imp_rules)
 
-    trim_binds (bind:binds)
+    trim_binds (bind:binds'')
        | any needed bndrs    -- Keep this binding
        = ( bind : binds', bndr_set', needed_fvs', local_rules ++ rules )
        | otherwise           -- Discard binding altogether
        = stuff
        where
          stuff@(binds', bndr_set, needed_fvs, rules)
-                       = trim_binds binds
+                       = trim_binds binds''
          needed bndr   = isExportedId bndr || bndr `elemVarSet` needed_fvs
 
          bndrs         = bindersOf  bind
@@ -1079,9 +1079,9 @@ findExternalRules opts binds imp_id_rules unfold_env
 
          local_rules  = [ rule
                         | opt_expose_rules opts
-                        , id <- bndrs
-                        , is_external_id id   -- Only collect rules for external Ids
-                        , rule <- idCoreRules id
+                        , id'' <- bndrs
+                        , is_external_id id''   -- Only collect rules for external Ids
+                        , rule <- idCoreRules id''
                         , expose_rule rule ]  -- and ones that can fire in a client
 
 {-
@@ -1099,7 +1099,7 @@ we intend to externalise it.
 
 tidyTopName :: Module -> NameCache -> Maybe Id -> TidyOccEnv
             -> Id -> IO (TidyOccEnv, Name)
-tidyTopName mod name_cache maybe_ref occ_env id
+tidyTopName mod' name_cache maybe_ref occ_env id'
   | global && internal = return (occ_env, localiseName name)
 
   | global && external = return (occ_env, name)
@@ -1118,7 +1118,7 @@ tidyTopName mod name_cache maybe_ref occ_env id
         -- This is necessary because the byte-code generator the byte-code
         -- generator builds a system-wide Name->BCO symbol table.
 
-  | local  && external = do new_external_name <- allocateGlobalBinder name_cache mod occ' Nothing loc
+  | local  && external = do new_external_name <- allocateGlobalBinder name_cache mod' occ' Nothing loc
                             return (occ_env', new_external_name)
         -- If we want to externalise a currently-local name, check
         -- whether we have already assigned a unique for it.
@@ -1129,7 +1129,7 @@ tidyTopName mod name_cache maybe_ref occ_env id
 
   | otherwise = panic "tidyTopName"
   where
-    !name       = idName id
+    !name       = idName id'
     external    = isJust maybe_ref
     global      = isExternalName name
     local       = not global
@@ -1138,7 +1138,7 @@ tidyTopName mod name_cache maybe_ref occ_env id
 
     old_occ     = nameOccName name
     new_occ | Just ref <- maybe_ref
-            , ref /= id
+            , ref /= id'
             = mkOccName (occNameSpace old_occ) $
                    let
                        ref_str = occNameString (getOccName ref)
@@ -1311,7 +1311,7 @@ tidyTopIdInfo rhs_tidy_env name rhs_ty orig_rhs tidy_rhs idinfo show_unfold
     bottom_hidden id_sig
       = case mb_bot_str of
           Nothing            -> False
-          Just (arity, _, _) -> not (isDeadEndAppSig id_sig arity)
+          Just (arity', _, _) -> not (isDeadEndAppSig id_sig arity')
 
     --------- Unfolding ------------
     -- Force unfold_info (hence bangs), otherwise the old unfolding

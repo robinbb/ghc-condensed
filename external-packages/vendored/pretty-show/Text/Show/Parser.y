@@ -159,7 +159,7 @@ mkValue vs                  = mkFakeCon vs
 
 mkFakeCon :: [Value] -> Value
 mkFakeCon vs = Con "" (concatMap expand vs)
-  where expand (Con "" vs) = vs
+  where expand (Con "" vs') = vs'
         expand v           = [v]
 
 

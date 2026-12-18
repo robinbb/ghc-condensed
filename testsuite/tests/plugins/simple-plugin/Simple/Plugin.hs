@@ -61,11 +61,11 @@ changeExpr anns mb_replacement e = let go = changeExpr anns mb_replacement in ca
                         putMsgS "Performing Replacement"
                         return $ Lit (LitString (bytesFS (mkFastString replacement)))
         App e1 e2 -> liftM2 App (go e1) (go e2)
-        Lam b e -> liftM (Lam b) (go e)
-        Let bind e -> liftM2 Let (changeBind anns mb_replacement bind) (go e)
-        Case e b ty alts -> liftM4 Case (go e) (return b) (return ty) (mapM (changeAlt anns mb_replacement) alts)
-        Cast e coerce -> liftM2 Cast (go e) (return coerce)
-        Tick t e -> liftM (Tick t) (go e)
+        Lam b e' -> liftM (Lam b) (go e')
+        Let bind e'' -> liftM2 Let (changeBind anns mb_replacement bind) (go e'')
+        Case e3 b ty alts -> liftM4 Case (go e3) (return b) (return ty) (mapM (changeAlt anns mb_replacement) alts)
+        Cast e4 coerce -> liftM2 Cast (go e4) (return coerce)
+        Tick t e5 -> liftM (Tick t) (go e5)
         _ -> return e
 
 changeAlt :: VarEnv [ReplaceWith] -> Maybe String -> CoreAlt -> CoreM CoreAlt

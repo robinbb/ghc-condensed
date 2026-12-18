@@ -55,8 +55,8 @@ matchAllStrings re = unfoldr f
   where
     f :: String -> Maybe (String, String)
     f str = do
-        (_, match, rest, _) <- matchM re str :: Maybe (String, String, String, [String])
-        return (match, rest)
+        (_, match', rest, _) <- matchM re str :: Maybe (String, String, String, [String])
+        return (match', rest)
 
 -- Get all subgroups from all matches
 matchAllSubgroups :: Regex -> String -> [[String]]
@@ -72,13 +72,13 @@ subRegex :: Regex -> String -> String -> String
 subRegex re input replacement = f input
   where
     f str = fromMaybe str $ do
-        (before, match, after) <- matchM re str :: Maybe (String, String, String)
-        when (null match) $ error ("Internal error: substituted empty in " ++ str)
-        return $ before ++ replacement ++ f after
+        (before', match', after') <- matchM re str :: Maybe (String, String, String)
+        when (null match') $ error ("Internal error: substituted empty in " ++ str)
+        return $ before' ++ replacement ++ f after'
 
 -- Split a string based on a regex.
 splitOn :: String -> Regex -> [String]
 splitOn input re =
     case matchM re input :: Maybe (String, String, String) of
-        Just (before, _, after) -> before : after `splitOn` re
+        Just (before', _, after') -> before' : after' `splitOn` re
         Nothing -> [input]

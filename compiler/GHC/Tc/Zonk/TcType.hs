@@ -289,7 +289,7 @@ zonkTcTyVarToTcTyVar :: HasDebugCallStack => TcTyVar -> ZonkM TcTyVar
 zonkTcTyVarToTcTyVar tv
   = do { ty <- zonkTcTyVar tv
        ; let tv' = case getTyVar_maybe ty of
-                     Just tv' -> tv'
+                     Just tv'' -> tv''
                      Nothing  -> pprPanic "zonkTcTyVarToTcTyVar"
                                           (ppr tv $$ ppr ty)
        ; return tv' }
@@ -357,7 +357,7 @@ zonkTyCoVarBndrKind (Bndr tv flag) =
 
 -- | zonkId is used *during* typechecking just to zonk the 'Id''s type
 zonkId :: TcId -> ZonkM TcId
-zonkId id = updateIdTypeAndMultM zonkTcType id
+zonkId id' = updateIdTypeAndMultM zonkTcType id'
 
 zonkCoVar :: CoVar -> ZonkM CoVar
 zonkCoVar = zonkId
@@ -456,8 +456,8 @@ zonkHole hole@(Hole { hole_ty = ty })
 
 zonkNotConcreteError :: NotConcreteError -> ZonkM NotConcreteError
 zonkNotConcreteError err@(NCE_FRR { nce_frr_origin = frr_orig })
-  = do { frr_orig  <- zonkFRROrigin frr_orig
-       ; return $ err { nce_frr_origin = frr_orig  } }
+  = do { frr_orig'  <- zonkFRROrigin frr_orig
+       ; return $ err { nce_frr_origin = frr_orig'  } }
 
 zonkFRROrigin :: FixedRuntimeRepOrigin -> ZonkM FixedRuntimeRepOrigin
 zonkFRROrigin (FixedRuntimeRepOrigin ty orig)
@@ -513,11 +513,11 @@ zonkCt ct
 zonkCtEvidence :: CtEvidence -> ZonkM CtEvidence
 -- Zonks the ctev_pred and the ctev_rewriters; but not ctev_evar
 -- For ctev_rewriters, see (WRW11) in Note [Wanteds rewrite Wanteds: rewriter-sets]
-zonkCtEvidence (CtGiven (GivenCt { ctev_pred = pred, ctev_evar = var, ctev_loc = loc }))
-  = do { pred' <- zonkTcType pred
+zonkCtEvidence (CtGiven (GivenCt { ctev_pred = pred'', ctev_evar = var, ctev_loc = loc }))
+  = do { pred' <- zonkTcType pred''
        ; return (CtGiven (GivenCt { ctev_pred = pred', ctev_evar = var, ctev_loc = loc })) }
-zonkCtEvidence (CtWanted wanted@(WantedCt { ctev_pred = pred, ctev_rewriters = rws }))
-  = do { pred' <- zonkTcType pred
+zonkCtEvidence (CtWanted wanted@(WantedCt { ctev_pred = pred'', ctev_rewriters = rws }))
+  = do { pred' <- zonkTcType pred''
        ; rws'  <- zonkCoHoleSet rws
        ; return (CtWanted (wanted { ctev_pred = pred', ctev_rewriters = rws' })) }
 
@@ -600,7 +600,7 @@ freeHolesOfHole hole
   = UCHM $ do { m_co <- unpackCoercionHole_maybe hole
               ; case m_co of
                    Nothing -> return (unitCoHoleSet hole)  -- Not filled
-                   Just (CPH { cph_holes = holes }) -> zonkCoHoleSet holes }
+                   Just (CPH { cph_holes = holes' }) -> zonkCoHoleSet holes' }
 
 newtype UnfilledCoercionHoleMonoid = UCHM { unUCHM :: ZonkM CoHoleSet }
 
@@ -696,13 +696,13 @@ zonkTidyOrigin env (GivenSCOrigin skol_info sc_depth blocked)
   = do { skol_info1 <- zonkSkolemInfoAnon skol_info
        ; let skol_info2 = tidySkolemInfoAnon env skol_info1
        ; return (env, GivenSCOrigin skol_info2 sc_depth blocked) }
-zonkTidyOrigin env (ScOrigin (IsQC pred orig) nkd)
-  = do { (env1, pred') <- zonkTidyTcType env pred
+zonkTidyOrigin env (ScOrigin (IsQC pred'' orig) nkd)
+  = do { (env1, pred') <- zonkTidyTcType env pred''
        ; return (env1, ScOrigin (IsQC pred' orig) nkd) }
 zonkTidyOrigin env orig@(TypeEqOrigin { uo_actual   = act
-                                      , uo_expected = exp })
+                                      , uo_expected = exp'' })
   = do { (env1, act') <- zonkTidyTcType env  act
-       ; (env2, exp') <- zonkTidyTcType env1 exp
+       ; (env2, exp') <- zonkTidyTcType env1 exp''
        ; return ( env2, orig { uo_actual   = act'
                              , uo_expected = exp' }) }
 zonkTidyOrigin env (KindEqOrigin ty1 ty2 orig t_or_k)
@@ -718,9 +718,9 @@ zonkTidyOrigin env (DefaultReprEqOrigin ty1 ty2 orig)
 zonkTidyOrigin env (CycleBreakerOrigin orig)
   = do { (env1, orig') <- zonkTidyOrigin env orig
        ; return (env1, CycleBreakerOrigin orig') }
-zonkTidyOrigin env (InstProvidedOrigin mod cls_inst)
+zonkTidyOrigin env (InstProvidedOrigin mod' cls_inst)
   = do { (env1, is_tys') <- mapAccumLM zonkTidyTcType env (is_tys cls_inst)
-       ; return (env1, InstProvidedOrigin mod (cls_inst {is_tys = is_tys'})) }
+       ; return (env1, InstProvidedOrigin mod' (cls_inst {is_tys = is_tys'})) }
 zonkTidyOrigin env (WantedSuperclassOrigin pty orig)
   = do { (env1, pty')  <- zonkTidyTcType env pty
        ; (env2, orig') <- zonkTidyOrigin env1 orig
@@ -740,22 +740,22 @@ zonkTidyFRRInfos = go []
                         , frr_info_not_concrete = mb_not_conc
                         , frr_info_other_origin = mb_other_orig
                         } : tys)
-      = do { (env, ty) <- zonkTidyTcType env ty
-           ; (env, mb_not_conc) <- go_mb_not_conc env mb_not_conc
-           ; (env, mb_other_orig) <-
+      = do { (env'', ty') <- zonkTidyTcType env ty
+           ; (env1, mb_not_conc') <- go_mb_not_conc env'' mb_not_conc
+           ; (env2, mb_other_orig') <-
                case mb_other_orig of
-                 Nothing -> return (env, Nothing)
-                 Just o  -> do { (env', o') <- zonkTidyOrigin env o; return (env', Just o') }
-           ; let info = FRR_Info { frr_info_origin = FixedRuntimeRepOrigin ty orig
-                                 , frr_info_not_concrete = mb_not_conc
-                                 , frr_info_other_origin = mb_other_orig }
-           ; go (info:zs) env tys }
+                 Nothing -> return (env1, Nothing)
+                 Just o  -> do { (env', o') <- zonkTidyOrigin env1 o; return (env', Just o') }
+           ; let info = FRR_Info { frr_info_origin = FixedRuntimeRepOrigin ty' orig
+                                 , frr_info_not_concrete = mb_not_conc'
+                                 , frr_info_other_origin = mb_other_orig' }
+           ; go (info:zs) env2 tys }
 
     go_mb_not_conc env Nothing = return (env, Nothing)
     go_mb_not_conc env (Just (tv, ty))
-      = do { (env, tv) <- return $ tidyFreeTyCoVarX env tv
-           ; (env, ty) <- zonkTidyTcType env ty
-           ; return (env, Just (tv, ty)) }
+      = do { (env3, tv') <- return $ tidyFreeTyCoVarX env tv
+           ; (env4, ty'') <- zonkTidyTcType env3 ty
+           ; return (env4, Just (tv', ty'')) }
 
 ----------------
 tidyCt :: TidyEnv -> Ct -> Ct
@@ -813,21 +813,21 @@ zonkTidyHsCtxt env (ClassOpCtxt n ty) = do
   (env', ty') <- zonkTidyTcType env ty
   return $ (env', ClassOpCtxt n ty')
 zonkTidyHsCtxt env (MethSigCtxt n ty1 ty2) = do
-  (env', ty1) <- zonkTidyTcType env ty1
-  (env', ty2) <- zonkTidyTcType env' ty2
-  return $ (env',  MethSigCtxt n ty1 ty2)
+  (env', ty1') <- zonkTidyTcType env ty1
+  (env'', ty2') <- zonkTidyTcType env' ty2
+  return $ (env'',  MethSigCtxt n ty1' ty2')
 zonkTidyHsCtxt env e@(FunAppCtxt{}) = return (env, e)
 zonkTidyHsCtxt env (FunTysCtxt ctxt ty i1 i2) = do
   (env', ty') <- zonkTidyTcType env ty
   return $ (env', FunTysCtxt ctxt ty' i1 i2)
 zonkTidyHsCtxt env (FunResCtxt e n ty1 env_ty) = do
   (env', ty1')    <- zonkTidyTcType env ty1
-  (env', env_ty') <- zonkExpType env' env_ty
-  return $ (env', FunResCtxt e n ty1' env_ty')
+  (env'', env_ty') <- zonkExpType env' env_ty
+  return $ (env'', FunResCtxt e n ty1' env_ty')
 zonkTidyHsCtxt env (PatSigErrCtxt sig_ty res_ty) = do
   (env', sig_ty') <- zonkTidyTcType env sig_ty
-  (env', res_ty') <- zonkExpType env' res_ty
-  return (env', PatSigErrCtxt sig_ty' res_ty')
+  (env'', res_ty') <- zonkExpType env' res_ty
+  return (env'', PatSigErrCtxt sig_ty' res_ty')
 zonkTidyHsCtxt env p = return (env, p)
 
 zonkExpType :: TidyEnv -> ExpType -> ZonkM (TidyEnv, ExpType)

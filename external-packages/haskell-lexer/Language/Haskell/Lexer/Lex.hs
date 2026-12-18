@@ -120,17 +120,17 @@ cclass c =
     '{' -> 75
     '|' -> 76
     '~' -> 77
-    c | isAscii c -> 0
-      | isSpace c -> 3
-      | (\x -> isSymbol x || isPunctuation x) c -> 7
-      | (\x -> case generalCategory x of DecimalNumber -> True; LetterNumber -> True; OtherNumber -> True; _ -> False) c -> 18
-      | (\x -> isLower x || generalCategory x == OtherLetter) c -> 61
-      | isUpper c -> 78
-      | (\x -> case generalCategory x of ModifierLetter -> True; NonSpacingMark -> True; _ -> False) c -> 79
+    c'' | isAscii c'' -> 0
+      | isSpace c'' -> 3
+      | (\x -> isSymbol x || isPunctuation x) c'' -> 7
+      | (\x -> case generalCategory x of DecimalNumber -> True; LetterNumber -> True; OtherNumber -> True; _ -> False) c'' -> 18
+      | (\x -> isLower x || generalCategory x == OtherLetter) c'' -> 61
+      | isUpper c'' -> 78
+      | (\x -> case generalCategory x of ModifierLetter -> True; NonSpacingMark -> True; _ -> False) c'' -> 79
       | otherwise -> 0
 
 start1 :: Lexer
-start1 is = state1 (\ as is -> gotError as is) "" is
+start1 is = state1 (\ as is' -> gotError as is') "" is
 state1 :: LexerState
 state1 _ as [] = gotEOF as
 state1 err as iis@(i:is) =
@@ -230,7 +230,7 @@ state4 _ as iis@(i:is) =
   where err _ _ = output Varsym as (start1 iis)
 
 start5 :: Lexer
-start5 is = state5 (\ as is -> gotError as is) "" is
+start5 is = state5 (\ as is' -> gotError as is') "" is
 state5 :: LexerState
 state5 err as [] = err as []
 state5 err as iis@(i:is) =
@@ -250,7 +250,7 @@ state6 :: LexerState
 state6 _ as is = output StringLit as (start1 is)
 
 start7 :: Lexer
-start7 is = state7 (\ as is -> gotError as is) "" is
+start7 is = state7 (\ as is' -> gotError as is') "" is
 state7 :: LexerState
 state7 err as [] = err as []
 state7 err as iis@(i:is) =
@@ -296,7 +296,7 @@ state7 err as iis@(i:is) =
     _ -> err as iis
 
 start8 :: Lexer
-start8 is = state8 (\ as is -> gotError as is) "" is
+start8 is = state8 (\ as is' -> gotError as is') "" is
 state8 :: LexerState
 state8 err as [] = err as []
 state8 err as iis@(i:is) =
@@ -311,7 +311,7 @@ state8 err as iis@(i:is) =
     _ -> err as iis
 
 start10 :: Lexer
-start10 is = state10 (\ as is -> gotError as is) "" is
+start10 is = state10 (\ as is' -> gotError as is') "" is
 state10 :: LexerState
 state10 err as [] = err as []
 state10 err as iis@(i:is) =
@@ -332,7 +332,7 @@ state10 err as iis@(i:is) =
     _ -> state5 err (i:as) is
 
 start12 :: Lexer
-start12 is = state12 (\ as is -> gotError as is) "" is
+start12 is = state12 (\ as is' -> gotError as is') "" is
 state12 :: LexerState
 state12 err as [] = err as []
 state12 err as iis@(i:is) =
@@ -341,7 +341,7 @@ state12 err as iis@(i:is) =
     _ -> err as iis
 
 start13 :: Lexer
-start13 is = state13 (\ as is -> gotError as is) "" is
+start13 is = state13 (\ as is' -> gotError as is') "" is
 state13 :: LexerState
 state13 err as [] = err as []
 state13 err as iis@(i:is) =
@@ -350,7 +350,7 @@ state13 err as iis@(i:is) =
     _ -> err as iis
 
 start14 :: Lexer
-start14 is = state14 (\ as is -> gotError as is) "" is
+start14 is = state14 (\ as is' -> gotError as is') "" is
 state14 :: LexerState
 state14 err as [] = err as []
 state14 err as iis@(i:is) =
@@ -360,7 +360,7 @@ state14 err as iis@(i:is) =
     _ -> err as iis
 
 start15 :: Lexer
-start15 is = state15 (\ as is -> gotError as is) "" is
+start15 is = state15 (\ as is' -> gotError as is') "" is
 state15 :: LexerState
 state15 err as [] = err as []
 state15 err as iis@(i:is) =
@@ -369,7 +369,7 @@ state15 err as iis@(i:is) =
     _ -> err as iis
 
 start16 :: Lexer
-start16 is = state16 (\ as is -> gotError as is) "" is
+start16 is = state16 (\ as is' -> gotError as is') "" is
 state16 :: LexerState
 state16 err as [] = err as []
 state16 err as iis@(i:is) =
@@ -379,7 +379,7 @@ state16 err as iis@(i:is) =
     _ -> err as iis
 
 start17 :: Lexer
-start17 is = state17 (\ as is -> gotError as is) "" is
+start17 is = state17 (\ as is' -> gotError as is') "" is
 state17 :: LexerState
 state17 err as [] = err as []
 state17 err as iis@(i:is) =
@@ -388,7 +388,7 @@ state17 err as iis@(i:is) =
     _ -> err as iis
 
 start18 :: Lexer
-start18 is = state18 (\ as is -> gotError as is) "" is
+start18 is = state18 (\ as is' -> gotError as is') "" is
 state18 :: LexerState
 state18 err as [] = err as []
 state18 err as iis@(i:is) =
@@ -399,7 +399,7 @@ state18 err as iis@(i:is) =
     _ -> err as iis
 
 start19 :: Lexer
-start19 is = state19 (\ as is -> gotError as is) "" is
+start19 is = state19 (\ as is' -> gotError as is') "" is
 state19 :: LexerState
 state19 err as [] = err as []
 state19 err as iis@(i:is) =
@@ -408,7 +408,7 @@ state19 err as iis@(i:is) =
     _ -> err as iis
 
 start20 :: Lexer
-start20 is = state20 (\ as is -> gotError as is) "" is
+start20 is = state20 (\ as is' -> gotError as is') "" is
 state20 :: LexerState
 state20 err as [] = err as []
 state20 err as iis@(i:is) =
@@ -417,7 +417,7 @@ state20 err as iis@(i:is) =
     _ -> err as iis
 
 start21 :: Lexer
-start21 is = state21 (\ as is -> gotError as is) "" is
+start21 is = state21 (\ as is' -> gotError as is') "" is
 state21 :: LexerState
 state21 err as [] = err as []
 state21 err as iis@(i:is) =
@@ -430,7 +430,7 @@ state21 err as iis@(i:is) =
     _ -> err as iis
 
 start22 :: Lexer
-start22 is = state22 (\ as is -> gotError as is) "" is
+start22 is = state22 (\ as is' -> gotError as is') "" is
 state22 :: LexerState
 state22 err as [] = err as []
 state22 err as iis@(i:is) =
@@ -439,7 +439,7 @@ state22 err as iis@(i:is) =
     _ -> err as iis
 
 start23 :: Lexer
-start23 is = state23 (\ as is -> gotError as is) "" is
+start23 is = state23 (\ as is' -> gotError as is') "" is
 state23 :: LexerState
 state23 err as [] = err as []
 state23 err as iis@(i:is) =
@@ -448,7 +448,7 @@ state23 err as iis@(i:is) =
     _ -> err as iis
 
 start24 :: Lexer
-start24 is = state24 (\ as is -> gotError as is) "" is
+start24 is = state24 (\ as is' -> gotError as is') "" is
 state24 :: LexerState
 state24 err as [] = err as []
 state24 err as iis@(i:is) =
@@ -457,7 +457,7 @@ state24 err as iis@(i:is) =
     _ -> err as iis
 
 start25 :: Lexer
-start25 is = state25 (\ as is -> gotError as is) "" is
+start25 is = state25 (\ as is' -> gotError as is') "" is
 state25 :: LexerState
 state25 err as [] = err as []
 state25 err as iis@(i:is) =
@@ -467,7 +467,7 @@ state25 err as iis@(i:is) =
     _ -> err as iis
 
 start26 :: Lexer
-start26 is = state26 (\ as is -> gotError as is) "" is
+start26 is = state26 (\ as is' -> gotError as is') "" is
 state26 :: LexerState
 state26 err as [] = err as []
 state26 err as iis@(i:is) =
@@ -477,7 +477,7 @@ state26 err as iis@(i:is) =
     _ -> err as iis
 
 start27 :: Lexer
-start27 is = state27 (\ as is -> gotError as is) "" is
+start27 is = state27 (\ as is' -> gotError as is') "" is
 state27 :: LexerState
 state27 err as [] = err as []
 state27 err as iis@(i:is) =
@@ -486,7 +486,7 @@ state27 err as iis@(i:is) =
     _ -> err as iis
 
 start28 :: Lexer
-start28 is = state28 (\ as is -> gotError as is) "" is
+start28 is = state28 (\ as is' -> gotError as is') "" is
 state28 :: LexerState
 state28 err as [] = err as []
 state28 err as iis@(i:is) =
@@ -495,7 +495,7 @@ state28 err as iis@(i:is) =
     _ -> err as iis
 
 start29 :: Lexer
-start29 is = state29 (\ as is -> gotError as is) "" is
+start29 is = state29 (\ as is' -> gotError as is') "" is
 state29 :: LexerState
 state29 err as [] = err as []
 state29 err as iis@(i:is) =
@@ -505,7 +505,7 @@ state29 err as iis@(i:is) =
     _ -> err as iis
 
 start30 :: Lexer
-start30 is = state30 (\ as is -> gotError as is) "" is
+start30 is = state30 (\ as is' -> gotError as is') "" is
 state30 :: LexerState
 state30 err as [] = err as []
 state30 err as iis@(i:is) =
@@ -518,7 +518,7 @@ state30 err as iis@(i:is) =
     _ -> err as iis
 
 start32 :: Lexer
-start32 is = state32 (\ as is -> gotError as is) "" is
+start32 is = state32 (\ as is' -> gotError as is') "" is
 state32 :: LexerState
 state32 err as [] = err as []
 state32 err as iis@(i:is) =
@@ -527,7 +527,7 @@ state32 err as iis@(i:is) =
     _ -> err as iis
 
 start33 :: Lexer
-start33 is = state33 (\ as is -> gotError as is) "" is
+start33 is = state33 (\ as is' -> gotError as is') "" is
 state33 :: LexerState
 state33 err as [] = err as []
 state33 err as iis@(i:is) =
@@ -536,7 +536,7 @@ state33 err as iis@(i:is) =
     _ -> err as iis
 
 start34 :: Lexer
-start34 is = state34 (\ as is -> gotError as is) "" is
+start34 is = state34 (\ as is' -> gotError as is') "" is
 state34 :: LexerState
 state34 err as [] = err as []
 state34 err as iis@(i:is) =
@@ -573,7 +573,7 @@ state34 err as iis@(i:is) =
     _ -> err as iis
 
 start35 :: Lexer
-start35 is = state35 (\ as is -> gotError as is) "" is
+start35 is = state35 (\ as is' -> gotError as is') "" is
 state35 :: LexerState
 state35 err as [] = err as []
 state35 err as iis@(i:is) =
@@ -584,7 +584,7 @@ state35 err as iis@(i:is) =
     _ -> err as iis
 
 start36 :: Lexer
-start36 is = state36 (\ as is -> gotError as is) "" is
+start36 is = state36 (\ as is' -> gotError as is') "" is
 state36 :: LexerState
 state36 err as [] = err as []
 state36 err as iis@(i:is) =
@@ -604,7 +604,7 @@ state36 err as iis@(i:is) =
     _ -> state5 err (i:as) is
 
 start38 :: Lexer
-start38 is = state38 (\ as is -> gotError as is) "" is
+start38 is = state38 (\ as is' -> gotError as is') "" is
 state38 :: LexerState
 state38 err as [] = err as []
 state38 err as iis@(i:is) =
@@ -628,7 +628,7 @@ state38 err as iis@(i:is) =
     _ -> err as iis
 
 start39 :: Lexer
-start39 is = state39 (\ as is -> gotError as is) "" is
+start39 is = state39 (\ as is' -> gotError as is') "" is
 state39 :: LexerState
 state39 err as [] = err as []
 state39 err as iis@(i:is) =
@@ -661,7 +661,7 @@ state39 err as iis@(i:is) =
     _ -> state5 err (i:as) is
 
 start41 :: Lexer
-start41 is = state41 (\ as is -> gotError as is) "" is
+start41 is = state41 (\ as is' -> gotError as is') "" is
 state41 :: LexerState
 state41 err as [] = err as []
 state41 err as iis@(i:is) =
@@ -678,7 +678,7 @@ state41 err as iis@(i:is) =
     _ -> state42 err (i:as) is
 
 start42 :: Lexer
-start42 is = state42 (\ as is -> gotError as is) "" is
+start42 is = state42 (\ as is' -> gotError as is') "" is
 state42 :: LexerState
 state42 err as [] = err as []
 state42 err as iis@(i:is) =
@@ -690,7 +690,7 @@ state43 :: LexerState
 state43 _ as is = output CharLit as (start1 is)
 
 start44 :: Lexer
-start44 is = state44 (\ as is -> gotError as is) "" is
+start44 is = state44 (\ as is' -> gotError as is') "" is
 state44 :: LexerState
 state44 err as [] = err as []
 state44 err as iis@(i:is) =
@@ -730,7 +730,7 @@ state44 err as iis@(i:is) =
     _ -> err as iis
 
 start45 :: Lexer
-start45 is = state45 (\ as is -> gotError as is) "" is
+start45 is = state45 (\ as is' -> gotError as is') "" is
 state45 :: LexerState
 state45 err as [] = err as []
 state45 err as iis@(i:is) =
@@ -743,7 +743,7 @@ state45 err as iis@(i:is) =
     _ -> err as iis
 
 start46 :: Lexer
-start46 is = state46 (\ as is -> gotError as is) "" is
+start46 is = state46 (\ as is' -> gotError as is') "" is
 state46 :: LexerState
 state46 err as [] = err as []
 state46 err as iis@(i:is) =
@@ -752,7 +752,7 @@ state46 err as iis@(i:is) =
     _ -> err as iis
 
 start47 :: Lexer
-start47 is = state47 (\ as is -> gotError as is) "" is
+start47 is = state47 (\ as is' -> gotError as is') "" is
 state47 :: LexerState
 state47 err as [] = err as []
 state47 err as iis@(i:is) =
@@ -761,7 +761,7 @@ state47 err as iis@(i:is) =
     _ -> err as iis
 
 start48 :: Lexer
-start48 is = state48 (\ as is -> gotError as is) "" is
+start48 is = state48 (\ as is' -> gotError as is') "" is
 state48 :: LexerState
 state48 err as [] = err as []
 state48 err as iis@(i:is) =
@@ -771,7 +771,7 @@ state48 err as iis@(i:is) =
     _ -> err as iis
 
 start49 :: Lexer
-start49 is = state49 (\ as is -> gotError as is) "" is
+start49 is = state49 (\ as is' -> gotError as is') "" is
 state49 :: LexerState
 state49 err as [] = err as []
 state49 err as iis@(i:is) =
@@ -780,7 +780,7 @@ state49 err as iis@(i:is) =
     _ -> err as iis
 
 start50 :: Lexer
-start50 is = state50 (\ as is -> gotError as is) "" is
+start50 is = state50 (\ as is' -> gotError as is') "" is
 state50 :: LexerState
 state50 err as [] = err as []
 state50 err as iis@(i:is) =
@@ -790,7 +790,7 @@ state50 err as iis@(i:is) =
     _ -> err as iis
 
 start51 :: Lexer
-start51 is = state51 (\ as is -> gotError as is) "" is
+start51 is = state51 (\ as is' -> gotError as is') "" is
 state51 :: LexerState
 state51 err as [] = err as []
 state51 err as iis@(i:is) =
@@ -799,7 +799,7 @@ state51 err as iis@(i:is) =
     _ -> err as iis
 
 start52 :: Lexer
-start52 is = state52 (\ as is -> gotError as is) "" is
+start52 is = state52 (\ as is' -> gotError as is') "" is
 state52 :: LexerState
 state52 err as [] = err as []
 state52 err as iis@(i:is) =
@@ -810,7 +810,7 @@ state52 err as iis@(i:is) =
     _ -> err as iis
 
 start53 :: Lexer
-start53 is = state53 (\ as is -> gotError as is) "" is
+start53 is = state53 (\ as is' -> gotError as is') "" is
 state53 :: LexerState
 state53 err as [] = err as []
 state53 err as iis@(i:is) =
@@ -819,7 +819,7 @@ state53 err as iis@(i:is) =
     _ -> err as iis
 
 start54 :: Lexer
-start54 is = state54 (\ as is -> gotError as is) "" is
+start54 is = state54 (\ as is' -> gotError as is') "" is
 state54 :: LexerState
 state54 err as [] = err as []
 state54 err as iis@(i:is) =
@@ -828,7 +828,7 @@ state54 err as iis@(i:is) =
     _ -> err as iis
 
 start55 :: Lexer
-start55 is = state55 (\ as is -> gotError as is) "" is
+start55 is = state55 (\ as is' -> gotError as is') "" is
 state55 :: LexerState
 state55 err as [] = err as []
 state55 err as iis@(i:is) =
@@ -841,7 +841,7 @@ state55 err as iis@(i:is) =
     _ -> err as iis
 
 start56 :: Lexer
-start56 is = state56 (\ as is -> gotError as is) "" is
+start56 is = state56 (\ as is' -> gotError as is') "" is
 state56 :: LexerState
 state56 err as [] = err as []
 state56 err as iis@(i:is) =
@@ -850,7 +850,7 @@ state56 err as iis@(i:is) =
     _ -> err as iis
 
 start57 :: Lexer
-start57 is = state57 (\ as is -> gotError as is) "" is
+start57 is = state57 (\ as is' -> gotError as is') "" is
 state57 :: LexerState
 state57 err as [] = err as []
 state57 err as iis@(i:is) =
@@ -859,7 +859,7 @@ state57 err as iis@(i:is) =
     _ -> err as iis
 
 start58 :: Lexer
-start58 is = state58 (\ as is -> gotError as is) "" is
+start58 is = state58 (\ as is' -> gotError as is') "" is
 state58 :: LexerState
 state58 err as [] = err as []
 state58 err as iis@(i:is) =
@@ -868,7 +868,7 @@ state58 err as iis@(i:is) =
     _ -> err as iis
 
 start59 :: Lexer
-start59 is = state59 (\ as is -> gotError as is) "" is
+start59 is = state59 (\ as is' -> gotError as is') "" is
 state59 :: LexerState
 state59 err as [] = err as []
 state59 err as iis@(i:is) =
@@ -878,7 +878,7 @@ state59 err as iis@(i:is) =
     _ -> err as iis
 
 start60 :: Lexer
-start60 is = state60 (\ as is -> gotError as is) "" is
+start60 is = state60 (\ as is' -> gotError as is') "" is
 state60 :: LexerState
 state60 err as [] = err as []
 state60 err as iis@(i:is) =
@@ -888,7 +888,7 @@ state60 err as iis@(i:is) =
     _ -> err as iis
 
 start61 :: Lexer
-start61 is = state61 (\ as is -> gotError as is) "" is
+start61 is = state61 (\ as is' -> gotError as is') "" is
 state61 :: LexerState
 state61 err as [] = err as []
 state61 err as iis@(i:is) =
@@ -897,7 +897,7 @@ state61 err as iis@(i:is) =
     _ -> err as iis
 
 start62 :: Lexer
-start62 is = state62 (\ as is -> gotError as is) "" is
+start62 is = state62 (\ as is' -> gotError as is') "" is
 state62 :: LexerState
 state62 err as [] = err as []
 state62 err as iis@(i:is) =
@@ -906,7 +906,7 @@ state62 err as iis@(i:is) =
     _ -> err as iis
 
 start63 :: Lexer
-start63 is = state63 (\ as is -> gotError as is) "" is
+start63 is = state63 (\ as is' -> gotError as is') "" is
 state63 :: LexerState
 state63 err as [] = err as []
 state63 err as iis@(i:is) =
@@ -916,7 +916,7 @@ state63 err as iis@(i:is) =
     _ -> err as iis
 
 start64 :: Lexer
-start64 is = state64 (\ as is -> gotError as is) "" is
+start64 is = state64 (\ as is' -> gotError as is') "" is
 state64 :: LexerState
 state64 err as [] = err as []
 state64 err as iis@(i:is) =
@@ -929,7 +929,7 @@ state64 err as iis@(i:is) =
     _ -> err as iis
 
 start65 :: Lexer
-start65 is = state65 (\ as is -> gotError as is) "" is
+start65 is = state65 (\ as is' -> gotError as is') "" is
 state65 :: LexerState
 state65 err as [] = err as []
 state65 err as iis@(i:is) =
@@ -939,7 +939,7 @@ state65 err as iis@(i:is) =
     _ -> err as iis
 
 start66 :: Lexer
-start66 is = state66 (\ as is -> gotError as is) "" is
+start66 is = state66 (\ as is' -> gotError as is') "" is
 state66 :: LexerState
 state66 err as [] = err as []
 state66 err as iis@(i:is) =
@@ -948,7 +948,7 @@ state66 err as iis@(i:is) =
     _ -> err as iis
 
 start67 :: Lexer
-start67 is = state67 (\ as is -> gotError as is) "" is
+start67 is = state67 (\ as is' -> gotError as is') "" is
 state67 :: LexerState
 state67 err as [] = err as []
 state67 err as iis@(i:is) =
@@ -957,7 +957,7 @@ state67 err as iis@(i:is) =
     _ -> err as iis
 
 start68 :: Lexer
-start68 is = state68 (\ as is -> gotError as is) "" is
+start68 is = state68 (\ as is' -> gotError as is') "" is
 state68 :: LexerState
 state68 err as [] = err as []
 state68 err as iis@(i:is) =
@@ -994,7 +994,7 @@ state68 err as iis@(i:is) =
     _ -> err as iis
 
 start69 :: Lexer
-start69 is = state69 (\ as is -> gotError as is) "" is
+start69 is = state69 (\ as is' -> gotError as is') "" is
 state69 :: LexerState
 state69 err as [] = err as []
 state69 err as iis@(i:is) =
@@ -1005,7 +1005,7 @@ state69 err as iis@(i:is) =
     _ -> err as iis
 
 start70 :: Lexer
-start70 is = state70 (\ as is -> gotError as is) "" is
+start70 is = state70 (\ as is' -> gotError as is') "" is
 state70 :: LexerState
 state70 err as [] = err as []
 state70 err as iis@(i:is) =
@@ -1017,7 +1017,7 @@ state70 err as iis@(i:is) =
     _ -> err as iis
 
 start71 :: Lexer
-start71 is = state71 (\ as is -> gotError as is) "" is
+start71 is = state71 (\ as is' -> gotError as is') "" is
 state71 :: LexerState
 state71 err as [] = err as []
 state71 err as iis@(i:is) =
@@ -1041,7 +1041,7 @@ state71 err as iis@(i:is) =
     _ -> err as iis
 
 start72 :: Lexer
-start72 is = state72 (\ as is -> gotError as is) "" is
+start72 is = state72 (\ as is' -> gotError as is') "" is
 state72 :: LexerState
 state72 err as [] = err as []
 state72 err as iis@(i:is) =
@@ -1113,7 +1113,7 @@ state75 _ as iis@(i:is) =
   where err _ _ = output Commentstart as (start76 iis)
 
 start76 :: Lexer
-start76 is = state76 (\ as is -> gotError as is) "" is
+start76 is = state76 (\ as is' -> gotError as is') "" is
 state76 :: LexerState
 state76 err as [] = err as []
 state76 err as iis@(i:is) =
@@ -1199,7 +1199,7 @@ state81 _ as iis@(i:is) =
   where err _ _ = output IntLit as (start1 iis)
 
 start82 :: Lexer
-start82 is = state82 (\ as is -> gotError as is) "" is
+start82 is = state82 (\ as is' -> gotError as is') "" is
 state82 :: LexerState
 state82 err as [] = err as []
 state82 err as iis@(i:is) =
@@ -1225,7 +1225,7 @@ state83 _ as iis@(i:is) =
   where err _ _ = output FloatLit as (start1 iis)
 
 start84 :: Lexer
-start84 is = state84 (\ as is -> gotError as is) "" is
+start84 is = state84 (\ as is' -> gotError as is') "" is
 state84 :: LexerState
 state84 err as [] = err as []
 state84 err as iis@(i:is) =
@@ -1239,7 +1239,7 @@ state84 err as iis@(i:is) =
     _ -> err as iis
 
 start85 :: Lexer
-start85 is = state85 (\ as is -> gotError as is) "" is
+start85 is = state85 (\ as is' -> gotError as is') "" is
 state85 :: LexerState
 state85 err as [] = err as []
 state85 err as iis@(i:is) =
@@ -1276,7 +1276,7 @@ state87 _ as iis@(i:is) =
   where err _ _ = output IntLit as (start1 iis)
 
 start88 :: Lexer
-start88 is = state88 (\ as is -> gotError as is) "" is
+start88 is = state88 (\ as is' -> gotError as is') "" is
 state88 :: LexerState
 state88 err as [] = err as []
 state88 err as iis@(i:is) =
@@ -1298,7 +1298,7 @@ state89 _ as iis@(i:is) =
   where err _ _ = output IntLit as (start1 iis)
 
 start90 :: Lexer
-start90 is = state90 (\ as is -> gotError as is) "" is
+start90 is = state90 (\ as is' -> gotError as is') "" is
 state90 :: LexerState
 state90 err as [] = err as []
 state90 err as iis@(i:is) =
@@ -1490,7 +1490,7 @@ state97 _ as iis@(i:is) =
   where err _ _ = output Conid as (start1 iis)
 
 start98 :: Lexer
-start98 is = state98 (\ as is -> gotError as is) "" is
+start98 is = state98 (\ as is' -> gotError as is') "" is
 state98 :: LexerState
 state98 err as [] = err as []
 state98 err as iis@(i:is) =
@@ -1598,7 +1598,7 @@ state100 _ as iis@(i:is) =
   where err _ _ = output Qvarsym as (start1 iis)
 
 start101 :: Lexer
-start101 is = state101 (\ as is -> gotError as is) "" is
+start101 is = state101 (\ as is' -> gotError as is') "" is
 state101 :: LexerState
 state101 err as [] = err as []
 state101 err as iis@(i:is) =
@@ -1620,7 +1620,7 @@ state101 err as iis@(i:is) =
     _ -> err as iis
 
 start102 :: Lexer
-start102 is = state102 (\ as is -> gotError as is) "" is
+start102 is = state102 (\ as is' -> gotError as is') "" is
 state102 :: LexerState
 state102 err as [] = err as []
 state102 err as iis@(i:is) =
@@ -1664,7 +1664,7 @@ state103 _ as iis@(i:is) =
   where err _ _ = output Qvarsym as (start1 iis)
 
 start104 :: Lexer
-start104 is = state104 (\ as is -> gotError as is) "" is
+start104 is = state104 (\ as is' -> gotError as is') "" is
 state104 :: LexerState
 state104 err as [] = err as []
 state104 err as iis@(i:is) =
@@ -1708,7 +1708,7 @@ state105 _ as iis@(i:is) =
   where err _ _ = output Qconsym as (start1 iis)
 
 start106 :: Lexer
-start106 is = state106 (\ as is -> gotError as is) "" is
+start106 is = state106 (\ as is' -> gotError as is') "" is
 state106 :: LexerState
 state106 err as [] = err as []
 state106 err as iis@(i:is) =
@@ -1752,7 +1752,7 @@ state107 _ as iis@(i:is) =
   where err _ _ = output Qvarsym as (start1 iis)
 
 start108 :: Lexer
-start108 is = state108 (\ as is -> gotError as is) "" is
+start108 is = state108 (\ as is' -> gotError as is') "" is
 state108 :: LexerState
 state108 err as [] = err as []
 state108 err as iis@(i:is) =
@@ -1808,7 +1808,7 @@ state109 _ as iis@(i:is) =
   where err _ _ = output Qconid as (start1 iis)
 
 start110 :: Lexer
-start110 is = state110 (\ as is -> gotError as is) "" is
+start110 is = state110 (\ as is' -> gotError as is') "" is
 state110 :: LexerState
 state110 err as [] = err as []
 state110 err as iis@(i:is) =
@@ -2722,7 +2722,7 @@ state135 _ as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 start136 :: Lexer
-start136 is = state136 (\ as is -> gotError as is) "" is
+start136 is = state136 (\ as is' -> gotError as is') "" is
 state136 :: LexerState
 state136 err as [] = err as []
 state136 err as iis@(i:is) =
@@ -2828,7 +2828,7 @@ state138 _ as iis@(i:is) =
   where err _ _ = output Qvarid as (start1 iis)
 
 start139 :: Lexer
-start139 is = state139 (\ as is -> gotError as is) "" is
+start139 is = state139 (\ as is' -> gotError as is') "" is
 state139 :: LexerState
 state139 err as [] = err as []
 state139 err as iis@(i:is) =
@@ -3656,7 +3656,7 @@ state161 _ as iis@(i:is) =
   where err _ _ = output Special as (start1 iis)
 
 start162 :: Lexer
-start162 is = state162 (\ as is -> gotError as is) "" is
+start162 is = state162 (\ as is' -> gotError as is') "" is
 state162 :: LexerState
 state162 err as [] = err as []
 state162 err as iis@(i:is) =
@@ -3690,7 +3690,7 @@ state162 err as iis@(i:is) =
     _ -> state162 err (i:as) is
 
 start163 :: Lexer
-start163 is = state163 (\ as is -> gotError as is) "" is
+start163 is = state163 (\ as is' -> gotError as is') "" is
 state163 :: LexerState
 state163 err as [] = err as []
 state163 err as iis@(i:is) =
@@ -3746,7 +3746,7 @@ state163 err as iis@(i:is) =
     _ -> err as iis
 
 start164 :: Lexer
-start164 is = state164 (\ as is -> gotError as is) "" is
+start164 is = state164 (\ as is' -> gotError as is') "" is
 state164 :: LexerState
 state164 err as [] = err as []
 state164 err as iis@(i:is) =
@@ -3780,7 +3780,7 @@ state164 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start165 :: Lexer
-start165 is = state165 (\ as is -> gotError as is) "" is
+start165 is = state165 (\ as is' -> gotError as is') "" is
 state165 :: LexerState
 state165 err as [] = err as []
 state165 err as iis@(i:is) =
@@ -3814,7 +3814,7 @@ state165 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start166 :: Lexer
-start166 is = state166 (\ as is -> gotError as is) "" is
+start166 is = state166 (\ as is' -> gotError as is') "" is
 state166 :: LexerState
 state166 err as [] = err as []
 state166 err as iis@(i:is) =
@@ -3824,7 +3824,7 @@ state166 err as iis@(i:is) =
     _ -> state166 err (i:as) is
 
 start169 :: Lexer
-start169 is = state169 (\ as is -> gotError as is) "" is
+start169 is = state169 (\ as is' -> gotError as is') "" is
 state169 :: LexerState
 state169 err as [] = err as []
 state169 err as iis@(i:is) =
@@ -3838,7 +3838,7 @@ state172 :: LexerState
 state172 _ as is = output QQuote as (start1 is)
 
 start173 :: Lexer
-start173 is = state173 (\ as is -> gotError as is) "" is
+start173 is = state173 (\ as is' -> gotError as is') "" is
 state173 :: LexerState
 state173 err as [] = err as []
 state173 err as iis@(i:is) =
@@ -3874,7 +3874,7 @@ state173 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start174 :: Lexer
-start174 is = state174 (\ as is -> gotError as is) "" is
+start174 is = state174 (\ as is' -> gotError as is') "" is
 state174 :: LexerState
 state174 err as [] = err as []
 state174 err as iis@(i:is) =
@@ -3909,7 +3909,7 @@ state174 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start175 :: Lexer
-start175 is = state175 (\ as is -> gotError as is) "" is
+start175 is = state175 (\ as is' -> gotError as is') "" is
 state175 :: LexerState
 state175 err as [] = err as []
 state175 err as iis@(i:is) =
@@ -3944,7 +3944,7 @@ state175 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start176 :: Lexer
-start176 is = state176 (\ as is -> gotError as is) "" is
+start176 is = state176 (\ as is' -> gotError as is') "" is
 state176 :: LexerState
 state176 err as [] = err as []
 state176 err as iis@(i:is) =
@@ -3979,7 +3979,7 @@ state176 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start177 :: Lexer
-start177 is = state177 (\ as is -> gotError as is) "" is
+start177 is = state177 (\ as is' -> gotError as is') "" is
 state177 :: LexerState
 state177 err as [] = err as []
 state177 err as iis@(i:is) =
@@ -4014,7 +4014,7 @@ state177 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start178 :: Lexer
-start178 is = state178 (\ as is -> gotError as is) "" is
+start178 is = state178 (\ as is' -> gotError as is') "" is
 state178 :: LexerState
 state178 err as [] = err as []
 state178 err as iis@(i:is) =
@@ -4049,7 +4049,7 @@ state178 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start179 :: Lexer
-start179 is = state179 (\ as is -> gotError as is) "" is
+start179 is = state179 (\ as is' -> gotError as is') "" is
 state179 :: LexerState
 state179 err as [] = err as []
 state179 err as iis@(i:is) =
@@ -4086,7 +4086,7 @@ state179 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start180 :: Lexer
-start180 is = state180 (\ as is -> gotError as is) "" is
+start180 is = state180 (\ as is' -> gotError as is') "" is
 state180 :: LexerState
 state180 err as [] = err as []
 state180 err as iis@(i:is) =
@@ -4121,7 +4121,7 @@ state180 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start181 :: Lexer
-start181 is = state181 (\ as is -> gotError as is) "" is
+start181 is = state181 (\ as is' -> gotError as is') "" is
 state181 :: LexerState
 state181 err as [] = err as []
 state181 err as iis@(i:is) =
@@ -4156,7 +4156,7 @@ state181 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start182 :: Lexer
-start182 is = state182 (\ as is -> gotError as is) "" is
+start182 is = state182 (\ as is' -> gotError as is') "" is
 state182 :: LexerState
 state182 err as [] = err as []
 state182 err as iis@(i:is) =
@@ -4192,7 +4192,7 @@ state182 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start183 :: Lexer
-start183 is = state183 (\ as is -> gotError as is) "" is
+start183 is = state183 (\ as is' -> gotError as is') "" is
 state183 :: LexerState
 state183 err as [] = err as []
 state183 err as iis@(i:is) =
@@ -4227,7 +4227,7 @@ state183 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start184 :: Lexer
-start184 is = state184 (\ as is -> gotError as is) "" is
+start184 is = state184 (\ as is' -> gotError as is') "" is
 state184 :: LexerState
 state184 err as [] = err as []
 state184 err as iis@(i:is) =
@@ -4262,7 +4262,7 @@ state184 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start185 :: Lexer
-start185 is = state185 (\ as is -> gotError as is) "" is
+start185 is = state185 (\ as is' -> gotError as is') "" is
 state185 :: LexerState
 state185 err as [] = err as []
 state185 err as iis@(i:is) =
@@ -4297,7 +4297,7 @@ state185 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start186 :: Lexer
-start186 is = state186 (\ as is -> gotError as is) "" is
+start186 is = state186 (\ as is' -> gotError as is') "" is
 state186 :: LexerState
 state186 err as [] = err as []
 state186 err as iis@(i:is) =
@@ -4332,7 +4332,7 @@ state186 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start187 :: Lexer
-start187 is = state187 (\ as is -> gotError as is) "" is
+start187 is = state187 (\ as is' -> gotError as is') "" is
 state187 :: LexerState
 state187 err as [] = err as []
 state187 err as iis@(i:is) =
@@ -4367,7 +4367,7 @@ state187 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start188 :: Lexer
-start188 is = state188 (\ as is -> gotError as is) "" is
+start188 is = state188 (\ as is' -> gotError as is') "" is
 state188 :: LexerState
 state188 err as [] = err as []
 state188 err as iis@(i:is) =
@@ -4402,7 +4402,7 @@ state188 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start189 :: Lexer
-start189 is = state189 (\ as is -> gotError as is) "" is
+start189 is = state189 (\ as is' -> gotError as is') "" is
 state189 :: LexerState
 state189 err as [] = err as []
 state189 err as iis@(i:is) =
@@ -4437,7 +4437,7 @@ state189 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start190 :: Lexer
-start190 is = state190 (\ as is -> gotError as is) "" is
+start190 is = state190 (\ as is' -> gotError as is') "" is
 state190 :: LexerState
 state190 err as [] = err as []
 state190 err as iis@(i:is) =
@@ -4472,7 +4472,7 @@ state190 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start191 :: Lexer
-start191 is = state191 (\ as is -> gotError as is) "" is
+start191 is = state191 (\ as is' -> gotError as is') "" is
 state191 :: LexerState
 state191 err as [] = err as []
 state191 err as iis@(i:is) =
@@ -4507,7 +4507,7 @@ state191 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start192 :: Lexer
-start192 is = state192 (\ as is -> gotError as is) "" is
+start192 is = state192 (\ as is' -> gotError as is') "" is
 state192 :: LexerState
 state192 err as [] = err as []
 state192 err as iis@(i:is) =
@@ -4542,7 +4542,7 @@ state192 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start193 :: Lexer
-start193 is = state193 (\ as is -> gotError as is) "" is
+start193 is = state193 (\ as is' -> gotError as is') "" is
 state193 :: LexerState
 state193 err as [] = err as []
 state193 err as iis@(i:is) =
@@ -4579,7 +4579,7 @@ state193 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start194 :: Lexer
-start194 is = state194 (\ as is -> gotError as is) "" is
+start194 is = state194 (\ as is' -> gotError as is') "" is
 state194 :: LexerState
 state194 err as [] = err as []
 state194 err as iis@(i:is) =
@@ -4614,7 +4614,7 @@ state194 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start195 :: Lexer
-start195 is = state195 (\ as is -> gotError as is) "" is
+start195 is = state195 (\ as is' -> gotError as is') "" is
 state195 :: LexerState
 state195 err as [] = err as []
 state195 err as iis@(i:is) =
@@ -4649,7 +4649,7 @@ state195 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start196 :: Lexer
-start196 is = state196 (\ as is -> gotError as is) "" is
+start196 is = state196 (\ as is' -> gotError as is') "" is
 state196 :: LexerState
 state196 err as [] = err as []
 state196 err as iis@(i:is) =
@@ -4684,7 +4684,7 @@ state196 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start197 :: Lexer
-start197 is = state197 (\ as is -> gotError as is) "" is
+start197 is = state197 (\ as is' -> gotError as is') "" is
 state197 :: LexerState
 state197 err as [] = err as []
 state197 err as iis@(i:is) =
@@ -4720,7 +4720,7 @@ state197 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start198 :: Lexer
-start198 is = state198 (\ as is -> gotError as is) "" is
+start198 is = state198 (\ as is' -> gotError as is') "" is
 state198 :: LexerState
 state198 err as [] = err as []
 state198 err as iis@(i:is) =
@@ -4755,7 +4755,7 @@ state198 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start199 :: Lexer
-start199 is = state199 (\ as is -> gotError as is) "" is
+start199 is = state199 (\ as is' -> gotError as is') "" is
 state199 :: LexerState
 state199 err as [] = err as []
 state199 err as iis@(i:is) =
@@ -4790,7 +4790,7 @@ state199 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start200 :: Lexer
-start200 is = state200 (\ as is -> gotError as is) "" is
+start200 is = state200 (\ as is' -> gotError as is') "" is
 state200 :: LexerState
 state200 err as [] = err as []
 state200 err as iis@(i:is) =
@@ -4826,7 +4826,7 @@ state200 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start201 :: Lexer
-start201 is = state201 (\ as is -> gotError as is) "" is
+start201 is = state201 (\ as is' -> gotError as is') "" is
 state201 :: LexerState
 state201 err as [] = err as []
 state201 err as iis@(i:is) =
@@ -4861,7 +4861,7 @@ state201 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start202 :: Lexer
-start202 is = state202 (\ as is -> gotError as is) "" is
+start202 is = state202 (\ as is' -> gotError as is') "" is
 state202 :: LexerState
 state202 err as [] = err as []
 state202 err as iis@(i:is) =
@@ -4896,7 +4896,7 @@ state202 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start203 :: Lexer
-start203 is = state203 (\ as is -> gotError as is) "" is
+start203 is = state203 (\ as is' -> gotError as is') "" is
 state203 :: LexerState
 state203 err as [] = err as []
 state203 err as iis@(i:is) =
@@ -4931,7 +4931,7 @@ state203 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start204 :: Lexer
-start204 is = state204 (\ as is -> gotError as is) "" is
+start204 is = state204 (\ as is' -> gotError as is') "" is
 state204 :: LexerState
 state204 err as [] = err as []
 state204 err as iis@(i:is) =
@@ -4966,7 +4966,7 @@ state204 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start205 :: Lexer
-start205 is = state205 (\ as is -> gotError as is) "" is
+start205 is = state205 (\ as is' -> gotError as is') "" is
 state205 :: LexerState
 state205 err as [] = err as []
 state205 err as iis@(i:is) =
@@ -5001,7 +5001,7 @@ state205 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start206 :: Lexer
-start206 is = state206 (\ as is -> gotError as is) "" is
+start206 is = state206 (\ as is' -> gotError as is') "" is
 state206 :: LexerState
 state206 err as [] = err as []
 state206 err as iis@(i:is) =
@@ -5036,7 +5036,7 @@ state206 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start207 :: Lexer
-start207 is = state207 (\ as is -> gotError as is) "" is
+start207 is = state207 (\ as is' -> gotError as is') "" is
 state207 :: LexerState
 state207 err as [] = err as []
 state207 err as iis@(i:is) =
@@ -5071,7 +5071,7 @@ state207 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start208 :: Lexer
-start208 is = state208 (\ as is -> gotError as is) "" is
+start208 is = state208 (\ as is' -> gotError as is') "" is
 state208 :: LexerState
 state208 err as [] = err as []
 state208 err as iis@(i:is) =
@@ -5106,7 +5106,7 @@ state208 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start209 :: Lexer
-start209 is = state209 (\ as is -> gotError as is) "" is
+start209 is = state209 (\ as is' -> gotError as is') "" is
 state209 :: LexerState
 state209 err as [] = err as []
 state209 err as iis@(i:is) =
@@ -5141,7 +5141,7 @@ state209 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start210 :: Lexer
-start210 is = state210 (\ as is -> gotError as is) "" is
+start210 is = state210 (\ as is' -> gotError as is') "" is
 state210 :: LexerState
 state210 err as [] = err as []
 state210 err as iis@(i:is) =
@@ -5176,7 +5176,7 @@ state210 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start211 :: Lexer
-start211 is = state211 (\ as is -> gotError as is) "" is
+start211 is = state211 (\ as is' -> gotError as is') "" is
 state211 :: LexerState
 state211 err as [] = err as []
 state211 err as iis@(i:is) =
@@ -5211,7 +5211,7 @@ state211 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start212 :: Lexer
-start212 is = state212 (\ as is -> gotError as is) "" is
+start212 is = state212 (\ as is' -> gotError as is') "" is
 state212 :: LexerState
 state212 err as [] = err as []
 state212 err as iis@(i:is) =
@@ -5246,7 +5246,7 @@ state212 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start213 :: Lexer
-start213 is = state213 (\ as is -> gotError as is) "" is
+start213 is = state213 (\ as is' -> gotError as is') "" is
 state213 :: LexerState
 state213 err as [] = err as []
 state213 err as iis@(i:is) =
@@ -5281,7 +5281,7 @@ state213 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start214 :: Lexer
-start214 is = state214 (\ as is -> gotError as is) "" is
+start214 is = state214 (\ as is' -> gotError as is') "" is
 state214 :: LexerState
 state214 err as [] = err as []
 state214 err as iis@(i:is) =
@@ -5316,7 +5316,7 @@ state214 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start215 :: Lexer
-start215 is = state215 (\ as is -> gotError as is) "" is
+start215 is = state215 (\ as is' -> gotError as is') "" is
 state215 :: LexerState
 state215 err as [] = err as []
 state215 err as iis@(i:is) =
@@ -5351,7 +5351,7 @@ state215 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start216 :: Lexer
-start216 is = state216 (\ as is -> gotError as is) "" is
+start216 is = state216 (\ as is' -> gotError as is') "" is
 state216 :: LexerState
 state216 err as [] = err as []
 state216 err as iis@(i:is) =
@@ -5387,7 +5387,7 @@ state216 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start217 :: Lexer
-start217 is = state217 (\ as is -> gotError as is) "" is
+start217 is = state217 (\ as is' -> gotError as is') "" is
 state217 :: LexerState
 state217 err as [] = err as []
 state217 err as iis@(i:is) =
@@ -5422,7 +5422,7 @@ state217 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start218 :: Lexer
-start218 is = state218 (\ as is -> gotError as is) "" is
+start218 is = state218 (\ as is' -> gotError as is') "" is
 state218 :: LexerState
 state218 err as [] = err as []
 state218 err as iis@(i:is) =
@@ -5457,7 +5457,7 @@ state218 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start219 :: Lexer
-start219 is = state219 (\ as is -> gotError as is) "" is
+start219 is = state219 (\ as is' -> gotError as is') "" is
 state219 :: LexerState
 state219 err as [] = err as []
 state219 err as iis@(i:is) =
@@ -5492,7 +5492,7 @@ state219 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start220 :: Lexer
-start220 is = state220 (\ as is -> gotError as is) "" is
+start220 is = state220 (\ as is' -> gotError as is') "" is
 state220 :: LexerState
 state220 err as [] = err as []
 state220 err as iis@(i:is) =
@@ -5527,7 +5527,7 @@ state220 err as iis@(i:is) =
     _ -> state165 err (i:as) is
 
 start221 :: Lexer
-start221 is = state221 (\ as is -> gotError as is) "" is
+start221 is = state221 (\ as is' -> gotError as is') "" is
 state221 :: LexerState
 state221 err as [] = err as []
 state221 err as iis@(i:is) =

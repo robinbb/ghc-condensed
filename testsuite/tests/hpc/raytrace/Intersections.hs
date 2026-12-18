@@ -66,7 +66,7 @@ intersections ray (Difference p q)
 intersections ray (Transform m m' p)
   = mapI (xform m) is
   where is = intersections (m' `multMR` ray) p
-        xform m (i, b, (s, p0)) = (i, b, (transformSurface m s, p0))
+        xform m'' (i, b, (s, p0)) = (i, b, (transformSurface m'' s, p0))
 
 intersections ray (Box box p)
   | intersectWithBox ray box = intersections ray p
@@ -247,9 +247,9 @@ intersectSlabIval (Just (nu1@(_, u1), mv1@(_, v1)))
   = checkInterval (nu, mv)
   where nu = if u1 < u2 then nu2 else nu1
         mv = if v1 < v2 then mv1 else mv2
-        checkInterval numv@(nu@(_, u), (m, v))
+        checkInterval numv@(nu'@(_, u), (m, v))
           -- rounding error may force us to push v out a bit
-          | u `near` v = Just (nu, (m, u + epsilon))
+          | u `near` v = Just (nu', (m, u + epsilon))
           | u    <   v = Just numv
           | otherwise  = Nothing
 
@@ -355,8 +355,8 @@ intersectConeSide (r, v) texture
         c = zComponent v
 
         -- beyond me why this isn't defined in the prelude...
-        xor False b = b
-        xor True  b = not b
+        xor False b' = b'
+        xor True  b'' = not b''
 
 
 -------------------
@@ -404,11 +404,11 @@ intersectInterval (Interval a b) (Interval c d)
 
 {-# INLINE intersectRayWithSlab #-}
 intersectRayWithSlab :: Double -> Double -> (Double,Double) -> MaybeInterval
-intersectRayWithSlab xCoord alpha (x1, x2)
-  | alpha == 0 = if xCoord < x1 || xCoord > x2 then NoInterval else infInterval
+intersectRayWithSlab xCoord' alpha (x1, x2)
+  | alpha == 0 = if xCoord' < x1 || xCoord' > x2 then NoInterval else infInterval
   | alpha >  0 = Interval a b
   | otherwise  = Interval b a
-  where a = (x1 - xCoord) / alpha
-        b = (x2 - xCoord) / alpha
+  where a = (x1 - xCoord') / alpha
+        b = (x2 - xCoord') / alpha
 
 infInterval = Interval (-inf) inf

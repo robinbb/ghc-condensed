@@ -139,23 +139,23 @@ isPublicSuffix = PSL.isSuffix . decodeUtf8With lenientDecode
 isPotentiallyTrustworthyOrigin :: Bool          -- ^ True if HTTPS
                                -> BS.ByteString -- ^ Host
                                -> Bool          -- ^ Whether or not the origin is potentially trustworthy
-isPotentiallyTrustworthyOrigin secure host
-  | secure = True             -- step 3
+isPotentiallyTrustworthyOrigin secure' host'
+  | secure' = True             -- step 3
   | isLoopbackAddr4 = True    -- step 4, part 1
   | isLoopbackAddr6 = True    -- step 4, part 2
   | isLoopbackHostname = True -- step 5
   | otherwise = False
   where isLoopbackHostname =
-               host == "localhost"
-            || host == "localhost."
-            || BS.isSuffixOf ".localhost" host
-            || BS.isSuffixOf ".localhost." host
+               host' == "localhost"
+            || host' == "localhost."
+            || BS.isSuffixOf ".localhost" host'
+            || BS.isSuffixOf ".localhost." host'
         isLoopbackAddr4 =
-          fmap (take 1 . IP.fromIPv4) (readMaybe (S8.unpack host)) == Just [127]
+          fmap (take 1 . IP.fromIPv4) (readMaybe (S8.unpack host')) == Just [127]
         isLoopbackAddr6 =
           fmap IP.toHostAddress6 maddr6 == Just (0, 0, 0, 1)
         maddr6 = do
-          (c1, rest1) <- S8.uncons host
+          (c1, rest1) <- S8.uncons host'
           (rest2, c2) <- S8.unsnoc rest1
           case [c1, c2] of
             "[]" -> readMaybe (S8.unpack rest2)

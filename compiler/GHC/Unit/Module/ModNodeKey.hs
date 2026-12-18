@@ -22,10 +22,10 @@ mnkToInstalledModule (ModNodeKeyWithUid mnwib uid) = Module uid (gwib_mod mnwib)
 
 -- | Already InstalledModules are always NotBoot
 installedModuleToMnk :: InstalledModule -> ModNodeKeyWithUid
-installedModuleToMnk mod = ModNodeKeyWithUid (GWIB (moduleName mod) NotBoot) (moduleUnit mod)
+installedModuleToMnk mod' = ModNodeKeyWithUid (GWIB (moduleName mod') NotBoot) (moduleUnit mod')
 
 moduleToMnk :: Module -> IsBootInterface -> ModNodeKeyWithUid
-moduleToMnk mod is_boot = ModNodeKeyWithUid (GWIB (moduleName mod) is_boot) (moduleUnitId mod)
+moduleToMnk mod' is_boot = ModNodeKeyWithUid (GWIB (moduleName mod') is_boot) (moduleUnitId mod')
 
 mnkIsBoot :: ModNodeKeyWithUid -> IsBootInterface
 mnkIsBoot (ModNodeKeyWithUid mnwib _) = gwib_isBoot mnwib

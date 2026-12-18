@@ -822,7 +822,7 @@ doFloatFromRhs fe lvl rec strict_bind (SimplFloats { sfLetFloats = LetFloats fs 
      -- Whether any floating is allowed by flags.
      floatEnabled :: TopLevelFlag -> FloatEnable -> Bool
      floatEnabled _ FloatDisabled = False
-     floatEnabled lvl FloatNestedOnly = not (isTopLevel lvl)
+     floatEnabled lvl' FloatNestedOnly = not (isTopLevel lvl')
      floatEnabled _ FloatEnabled = True
 
 {- Note [Float when expandable]
@@ -1037,7 +1037,7 @@ substId :: SimplEnv -> InId -> SimplSR
 substId (SimplEnv { seInScope = in_scope, seIdSubst = ids }) v
   = case lookupVarEnv ids v of  -- Note [Global Ids in the substitution]
         Nothing               -> DoneId (refineFromInScope in_scope v)
-        Just (DoneId v)       -> DoneId (refineFromInScope in_scope v)
+        Just (DoneId v')       -> DoneId (refineFromInScope in_scope v')
         Just res              -> res    -- DoneEx non-var, or ContEx
 
         -- Get the most up-to-date thing from the in-scope set
@@ -1059,7 +1059,7 @@ lookupRecBndr :: SimplEnv -> InId -> OutId
 -- but where we have not yet done its RHS
 lookupRecBndr (SimplEnv { seInScope = in_scope, seIdSubst = ids }) v
   = case lookupVarEnv ids v of
-        Just (DoneId v) -> v
+        Just (DoneId v') -> v'
         Just _ -> pprPanic "lookupRecBndr" (ppr v)
         Nothing -> refineFromInScope in_scope v
 
@@ -1117,15 +1117,15 @@ simplBinder :: SimplEnv -> InBndr -> SimplM (SimplEnv, OutBndr)
 simplBinder !env bndr
   | isTyVar bndr  = do  { let (env', tv) = substTyVarBndr env bndr
                         ; seqTyVar tv `seq` return (env', tv) }
-  | otherwise     = do  { let (env', id) = substIdBndr env bndr
-                        ; seqId id `seq` return (env', id) }
+  | otherwise     = do  { let (env', id') = substIdBndr env bndr
+                        ; seqId id' `seq` return (env', id') }
 
 ---------------
 simplNonRecBndr :: SimplEnv -> InBndr -> SimplM (SimplEnv, OutBndr)
 -- A non-recursive let binder
-simplNonRecBndr !env id
+simplNonRecBndr !env id'
   -- See Note [Bangs in the Simplifier]
-  = do  { let (!env1, id1) = substIdBndr env id
+  = do  { let (!env1, id1) = substIdBndr env id'
         ; seqId id1 `seq` return (env1, id1) }
 
 ---------------
@@ -1166,7 +1166,7 @@ substNonCoVarIdBndr
 -- Similar to GHC.Core.Subst.substIdBndr, except that
 --      the type of id_subst differs
 --      all fragile info is zapped
-substNonCoVarIdBndr env id = subst_id_bndr env id (\x -> x)
+substNonCoVarIdBndr env id' = subst_id_bndr env id' (\x -> x)
 
 -- Inline to make the (OutId -> OutId) function a known call.
 -- This is especially important for `substNonCoVarIdBndr` which
@@ -1209,13 +1209,13 @@ seqTyVar :: TyVar -> ()
 seqTyVar b = b `seq` ()
 
 seqId :: Id -> ()
-seqId id = seqType (idType id)  `seq`
-           idInfo id            `seq`
+seqId id' = seqType (idType id')  `seq`
+           idInfo id'            `seq`
            ()
 
 seqIds :: [Id] -> ()
 seqIds []       = ()
-seqIds (id:ids) = seqId id `seq` seqIds ids
+seqIds (id':ids) = seqId id' `seq` seqIds ids
 
 {-
 Note [Arity robustness]
@@ -1255,8 +1255,8 @@ simplNonRecJoinBndr :: SimplEnv -> InBndr
 -- A non-recursive let binder for a join point;
 -- context being pushed inward may change the type
 -- See Note [Return type for join points]
-simplNonRecJoinBndr env id mult res_ty
-  = do { let (env1, id1) = simplJoinBndr mult res_ty env id
+simplNonRecJoinBndr env id' mult res_ty
+  = do { let (env1, id1) = simplJoinBndr mult res_ty env id'
        ; seqId id1 `seq` return (env1, id1) }
 
 simplRecJoinBndrs :: SimplEnv -> [InBndr]
@@ -1274,8 +1274,8 @@ simplRecJoinBndrs env@(SimplEnv {}) ids mult res_ty
 simplJoinBndr :: Mult -> OutType
               -> SimplEnv -> InBndr
               -> (SimplEnv, OutBndr)
-simplJoinBndr mult res_ty env id
-  = subst_id_bndr env id (adjustJoinPointType mult res_ty)
+simplJoinBndr mult res_ty env id'
+  = subst_id_bndr env id' (adjustJoinPointType mult res_ty)
 
 ---------------
 adjustJoinPointType :: Mult
@@ -1400,16 +1400,16 @@ substCo env co = Coercion.substCo (getTCvSubst env) co
 
 ------------------
 substIdType :: SimplEnv -> Id -> Id
-substIdType (SimplEnv { seInScope = in_scope, seTvSubst = tv_env, seCvSubst = cv_env }) id
+substIdType (SimplEnv { seInScope = in_scope, seTvSubst = tv_env, seCvSubst = cv_env }) id'
   | (isEmptyVarEnv tv_env && isEmptyVarEnv cv_env)
     || no_free_vars
-  = id
-  | otherwise = Id.updateIdTypeAndMult (Type.substTyUnchecked subst) id
+  = id'
+  | otherwise = Id.updateIdTypeAndMult (Type.substTyUnchecked subst) id'
                 -- The tyCoVarsOfType is cheaper than it looks
                 -- because we cache the free tyvars of the type
                 -- in a Note in the id's type itself
   where
     no_free_vars = noFreeVarsOfType old_ty && noFreeVarsOfType old_w
     subst = Subst in_scope emptyIdSubstEnv tv_env cv_env
-    old_ty = idType id
-    old_w  = idMult id
+    old_ty = idType id'
+    old_w  = idMult id'

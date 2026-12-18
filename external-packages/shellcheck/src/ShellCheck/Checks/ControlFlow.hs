@@ -78,8 +78,8 @@ runNodeChecks perNode = do
     mapM_ runOnAll cfg
   where
     getData datas n@(node, _) = do
-        (pre, post) <- M.lookup node datas
-        return (n, (pre, post))
+        (pre'', post) <- M.lookup node datas
+        return (n, (pre'', post))
 
     runOn :: (LNode CFNode, (ProgramState, ProgramState)) -> Analysis
     runOn (node, prepost) = mapM_ (\c -> c node prepost) perNode

@@ -40,12 +40,12 @@
         forced _ = True
  instance (Parse a) => Parse [a] where
          parseType more = (map parseLine (seperatedBy ',' (l++",")),out)
-                        where   (l, out) = (\case { (l,']':out) -> (l, out); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (maybe (error "tail: empty list") NE.tail (NE.nonEmpty more))
+                        where   (l, out) = (\case { (l',']':out') -> (l', out'); _ -> error "parseType: unexpected value" }) $ span' (\x->x/=']') (maybe (error "tail: empty list") NE.tail (NE.nonEmpty more))
          forced = all forced
  seperatedBy :: Char -> String -> [String]
  seperatedBy _ [] = []
  seperatedBy ch xs = twaddle ch (span' (\x->x/=ch) xs)
-                where   twaddle ch (l,_:r) = l:seperatedBy ch r
+                where   twaddle ch' (l,_:r) = l:seperatedBy ch' r
                         twaddle _ _ = error "twaddle: unexpected arguments"
  whiteSpace :: String -> String
  whiteSpace = dropWhile isSpace

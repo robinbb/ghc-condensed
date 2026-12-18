@@ -15,9 +15,9 @@ newtype Next e a = Next ([e] -> Maybe ([e], a))
 instance Applicative (Next e) where
     pure a = Next $ \es -> Just (es, a)
     Next f <*> Next x = Next $ \es -> do
-        (es, f) <- f es
-        (es, x) <- x es
-        Just (es, f x)
+        (es', f') <- f es
+        (es'', x') <- x es'
+        Just (es'', f' x')
 
 getNext :: Next e e
 getNext = Next $ \x -> case x of

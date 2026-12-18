@@ -128,12 +128,12 @@ startTHRunnerProcess interp_js settings = do
 
   interpPipe <- mkPipeFromHandles rh wh
   lock <- newMVar ()
-  let proc = InterpProcess
+  let proc' = InterpProcess
               { interpHandle = hdl
               , interpPipe
               , interpLock   = lock
               }
-  pure (std_in, proc)
+  pure (std_in, proc')
 
 -- | Spawn a JS interpreter
 --
@@ -147,13 +147,13 @@ spawnJSInterp cfg = do
 
   let tmpfs        = jsInterpTmpFs cfg
       tmp_dir      = jsInterpTmpDir cfg
-      logger       = jsInterpLogger cfg
+      logger'       = jsInterpLogger cfg
       codegen_cfg  = jsInterpCodegenCfg cfg
       unit_env     = jsInterpUnitEnv cfg
       finder_opts  = jsInterpFinderOpts cfg
       finder_cache = jsInterpFinderCache cfg
 
-  (std_in, proc) <- startTHRunnerProcess (jsInterpScript cfg) (jsInterpNodeConfig cfg)
+  (std_in, proc') <- startTHRunnerProcess (jsInterpScript cfg) (jsInterpNodeConfig cfg)
 
   js_state <- newMVar (JSState
                 { jsLinkState     = emptyLinkPlan
@@ -176,7 +176,7 @@ spawnJSInterp cfg = do
 
   pending_frees <- newMVar []
   let inst = ExtInterpInstance
-        { instProcess           = proc
+        { instProcess           = proc'
         , instPendingFrees      = pending_frees
         , instExtra             = extra
         }
@@ -194,10 +194,10 @@ spawnJSInterp cfg = do
   -- cf https://emscripten.org/docs/compiling/Dynamic-Linking.html
 
   -- link rts and its deps
-  jsLinkRts logger tmpfs tmp_dir codegen_cfg unit_env inst
+  jsLinkRts logger' tmpfs tmp_dir codegen_cfg unit_env inst
 
   -- link interpreter and its deps
-  jsLinkInterp logger tmpfs tmp_dir codegen_cfg unit_env inst
+  jsLinkInterp logger' tmpfs tmp_dir codegen_cfg unit_env inst
 
   -- run interpreter main loop
   jsRunServer inst

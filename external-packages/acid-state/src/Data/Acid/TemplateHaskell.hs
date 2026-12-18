@@ -224,7 +224,7 @@ eventCxts :: Type            -- ^ State type
           -> Type            -- ^ 'Type' of the event
           -> [Pred]          -- ^ extra context to add to 'IsAcidic' instance
 eventCxts targetStateType targetTyVars eventName eventType =
-    let TypeAnalysis { context = cxt, stateType }
+    let TypeAnalysis { context = cxt', stateType }
                     = analyseType eventName eventType
         -- find the type variable names that this event is using
         -- for the State type
@@ -232,7 +232,7 @@ eventCxts targetStateType targetTyVars eventName eventType =
         -- create a lookup table
         table       = zip eventTyVars (map tyVarBndrName targetTyVars)
     in map (unify table) -- rename the type variables
-       (renameState stateType targetStateType cxt)
+       (renameState stateType targetStateType cxt')
     where
       -- | rename the type variables in a Pred
       unify :: [(Name, Name)] -> Pred -> Pred
@@ -240,8 +240,8 @@ eventCxts targetStateType targetTyVars eventName eventType =
 
       -- | rename the type variables in a Type
       rename :: Pred -> [(Name, Name)] -> Type -> Type
-      rename pred table (ForallT tyvarbndrs cxt typ) = -- this is probably wrong? I don't think acid-state can really handle this type anyway..
-          ForallT (map renameTyVar tyvarbndrs) (map (unify table) cxt) (rename pred table typ)
+      rename pred table (ForallT tyvarbndrs cxt'' typ) = -- this is probably wrong? I don't think acid-state can really handle this type anyway..
+          ForallT (map renameTyVar tyvarbndrs) (map (unify table) cxt'') (rename pred table typ)
           where
 #if MIN_VERSION_template_haskell(2,17,0)
             renameTyVar :: TyVarBndr a -> TyVarBndr a
@@ -279,7 +279,7 @@ eventCxts targetStateType targetTyVars eventName eventType =
 
 -- | See the end of comment for 'eventCxts'.
 renameState :: Type -> Type -> Cxt -> Cxt
-renameState tfrom tto cxt = map renamePred cxt
+renameState tfrom tto cxt' = map renamePred cxt'
   where
     renamePred p = renameType p -- in 2.10.0: type Pred = Type
     renameType n | n == tfrom = tto
@@ -319,11 +319,11 @@ makeEventHandler ss eventName eventType
 makeEventDataType :: Name -> Type -> DecQ
 makeEventDataType eventName eventType
     = do let con = normalC eventStructName [ strictType notStrict (return arg) | arg <- args ]
-             cxt = []
+             cxt' = []
          case args of
 #if MIN_VERSION_template_haskell(2,21,0)
-          [_] -> newtypeD (return []) eventStructName (map (BndrReq <$) tyvars) Nothing con cxt
-          _   -> dataD (return []) eventStructName (map (BndrReq <$) tyvars) Nothing [con] cxt
+          [_] -> newtypeD (return []) eventStructName (map (BndrReq <$) tyvars) Nothing con cxt'
+          _   -> dataD (return []) eventStructName (map (BndrReq <$) tyvars) Nothing [con] cxt'
 #elif MIN_VERSION_template_haskell(2,11,0)
           [_] -> newtypeD (return []) eventStructName tyvars Nothing con cxt
           _   -> dataD (return []) eventStructName tyvars Nothing [con] cxt
@@ -426,20 +426,20 @@ analyseType :: Name -> Type -> TypeAnalysis
 analyseType eventName t = go [] [] [] t
   where
     getMonadReader :: Cxt -> Name -> [(Type, Type)]
-    getMonadReader cxt m = do
-       constraint@(AppT (AppT (ConT c) x) m') <- cxt
+    getMonadReader cxt' m = do
+       constraint@(AppT (AppT (ConT c) x) m') <- cxt'
        guard (c == ''MonadReader && m' == VarT m)
        return (constraint, x)
 
     getMonadState :: Cxt -> Name -> [(Type, Type)]
-    getMonadState cxt m = do
-       constraint@(AppT (AppT (ConT c) x) m') <- cxt
+    getMonadState cxt'' m = do
+       constraint@(AppT (AppT (ConT c) x) m') <- cxt''
        guard (c == ''MonadState && m' == VarT m)
        return (constraint, x)
 
     -- a -> b
-    go tyvars cxt args (AppT (AppT ArrowT a) b)
-        = go tyvars cxt (args ++ [a]) b
+    go tyvars cxt1 args (AppT (AppT ArrowT a) b)
+        = go tyvars cxt1 (args ++ [a]) b
     -- Update st res
     -- Query st res
     go tyvars context argumentTypes (AppT (AppT (ConT con) stateType) resultType)
@@ -454,31 +454,31 @@ analyseType eventName t = go [] [] [] t
                 , isUpdate = False
                 }
     -- (...) => a
-    go tyvars cxt args (ForallT tyvars2 cxt2 a)
+    go tyvars cxt3 args (ForallT tyvars2 cxt2 a)
 #if MIN_VERSION_template_haskell(2,17,0)
-        = go (tyvars ++ fmap void tyvars2) (cxt ++ cxt2) args a
+        = go (tyvars ++ fmap void tyvars2) (cxt3 ++ cxt2) args a
 #else
         = go (tyvars ++ tyvars2)           (cxt ++ cxt2) args a
 #endif
     -- (MonadState state m) => ... -> m result
     -- (MonadReader state m) => ... -> m result
-    go tyvars' cxt argumentTypes (AppT (VarT m) resultType)
+    go tyvars' cxt4 argumentTypes (AppT (VarT m) resultType)
         | [] <- queries, [(cx, stateType)] <- updates
             = TypeAnalysis
                 { tyvars,  argumentTypes , stateType, resultType
                 , isUpdate = True
-                , context = delete cx cxt
+                , context = delete cx cxt4
                 }
 
         | [(cx, stateType)] <- queries, [] <- updates
             = TypeAnalysis
                 { tyvars,  argumentTypes , stateType, resultType
                 , isUpdate = False
-                , context = delete cx cxt
+                , context = delete cx cxt4
                 }
       where
-        queries = getMonadReader cxt m
-        updates = getMonadState cxt m
+        queries = getMonadReader cxt4 m
+        updates = getMonadState cxt4 m
         tyvars = filter ((/= m) . tyVarBndrName) tyvars'
     -- otherwise, fail
     go _ _ _ _ = error $ "Data.Acid.TemplateHaskell: Event has an invalid type signature: Not an Update, Query, MonadState, or MonadReader: " ++ show eventName

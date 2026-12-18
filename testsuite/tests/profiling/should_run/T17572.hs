@@ -11,9 +11,9 @@ import GHC.Types
 doSomething :: Word -> IO Word
 doSomething (W# _) = IO \s ->
    case newByteArray# 7096# s of -- we need a large ByteArray#
-      (# s, mba #) -> case shrinkMutableByteArray# mba 7020# s of -- shrunk
-            s -> case unsafeFreezeByteArray# mba s of
-               (# s, ba #) -> (# s, W# (indexWordArray# ba 18#) #)
+      (# s', mba #) -> case shrinkMutableByteArray# mba 7020# s' of -- shrunk
+            s'' -> case unsafeFreezeByteArray# mba s'' of
+               (# s1, ba #) -> (# s1, W# (indexWordArray# ba 18#) #)
 
 main :: IO ()
 main = do

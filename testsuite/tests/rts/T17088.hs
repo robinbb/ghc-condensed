@@ -85,7 +85,7 @@ publicKeyStream
 main :: IO ()
 main = do
   let !pubK = maybe (error "head: empty list") NE.head (NE.nonEmpty publicKeyStream)
-  let k1 = (\case { (!k1) : _ -> k1; _ -> error "main: unexpected value" }) $ [ pk
+  let k1 = (\case { (!k1') : _ -> k1'; _ -> error "main: unexpected value" }) $ [ pk
                   | pk <- reverse publicKeyStream
                   , bytesEq pk pubK
                   ]

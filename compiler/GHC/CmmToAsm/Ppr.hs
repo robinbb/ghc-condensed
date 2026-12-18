@@ -53,11 +53,11 @@ floatToBytes f = runST $ do
   writeArray arr 0 f
   let cast :: STUArray s Int Float -> ST s (STUArray s Int Word8)
       cast = U.castSTUArray
-  arr <- cast arr
-  i0 <- readArray arr 0
-  i1 <- readArray arr 1
-  i2 <- readArray arr 2
-  i3 <- readArray arr 3
+  arr' <- cast arr
+  i0 <- readArray arr' 0
+  i1 <- readArray arr' 1
+  i2 <- readArray arr' 2
+  i3 <- readArray arr' 3
   return [i0,i1,i2,i3]
 
 -- | Get bytes of a Double representation
@@ -67,15 +67,15 @@ doubleToBytes d = runST $ do
   writeArray arr 0 d
   let cast :: STUArray s Int Double -> ST s (STUArray s Int Word8)
       cast = U.castSTUArray
-  arr <- cast arr
-  i0 <- readArray arr 0
-  i1 <- readArray arr 1
-  i2 <- readArray arr 2
-  i3 <- readArray arr 3
-  i4 <- readArray arr 4
-  i5 <- readArray arr 5
-  i6 <- readArray arr 6
-  i7 <- readArray arr 7
+  arr' <- cast arr
+  i0 <- readArray arr' 0
+  i1 <- readArray arr' 1
+  i2 <- readArray arr' 2
+  i3 <- readArray arr' 3
+  i4 <- readArray arr' 4
+  i5 <- readArray arr' 5
+  i6 <- readArray arr' 6
+  i7 <- readArray arr' 7
   return [i0,i1,i2,i3,i4,i5,i6,i7]
 
 
@@ -207,13 +207,13 @@ pprGNUSectionHeader :: IsLine doc => NCGConfig -> SectionType -> CLabel -> doc
 pprGNUSectionHeader config t suffix =
   hcat [text ".section ", header, subsection, flags]
   where
-    sep
+    sep'
       | OSMinGW32 <- platformOS platform = char '$'
       | otherwise                        = char '.'
     platform      = ncgPlatform config
     splitSections = ncgSplitSections config
     subsection
-      | splitSections = sep <> pprAsmLabel platform suffix
+      | splitSections = sep' <> pprAsmLabel platform suffix
       | otherwise     = empty
     header = case t of
       Text -> text ".text"

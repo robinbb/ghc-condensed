@@ -16,7 +16,7 @@ bar n s = foo n s
   where
     foo :: Int -> Stream -> Int
     foo 0 (S _ _) = 0
-    foo i (S n s) = n + foo (i-1) s
+    foo i (S n' s') = n' + foo (i-1) s'
 {-# NOINLINE bar #-}
 
 

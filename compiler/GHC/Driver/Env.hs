@@ -298,7 +298,7 @@ hugSomeThingsBelowUs extract include_hi_boot hsc_env uid mn
       -- "Finding each non-hi-boot module below me" maybe could be cached (well,
       -- the inverse) in the module graph to avoid filtering the boots out of
       -- the transitive closure out every time this is called
-    | (ModNodeKeyWithUid (GWIB { gwib_mod = mod, gwib_isBoot = is_boot }) mod_uid)
+    | (ModNodeKeyWithUid (GWIB { gwib_mod = mod', gwib_isBoot = is_boot }) mod_uid)
           <- Set.toList (moduleGraphModulesBelow mg uid mn)
     , include_hi_boot || (is_boot == NotBoot)
 
@@ -306,14 +306,14 @@ hugSomeThingsBelowUs extract include_hi_boot hsc_env uid mn
         -- sometimes try to look up RULES etc for GHC.Prim. GHC.Prim won't
         -- be in the HPT, because we never compile it; it's in the EPT
         -- instead. ToDo: clean up, and remove this slightly bogus filter:
-    , mod /= moduleName gHC_PRIM
-    , not (mod == gwib_mod mn && uid == mod_uid)
+    , mod' /= moduleName gHC_PRIM
+    , not (mod' == gwib_mod mn && uid == mod_uid)
 
         -- Look it up in the HUG
-    , let things = lookupHug hug mod_uid mod >>= \case
+    , let things = lookupHug hug mod_uid mod' >>= \case
                     Just info -> return $ extract info
                     Nothing -> pprTrace "WARNING in hugSomeThingsBelowUs" msg mempty
-          msg = vcat [text "missing module" <+> ppr mod,
+          msg = vcat [text "missing module" <+> ppr mod',
                      text "When starting from"  <+> ppr mn,
                      text "below:" <+> ppr (moduleGraphModulesBelow mg uid mn),
                       text "Probable cause: out-of-date interface files"]
@@ -355,7 +355,7 @@ lookupTypeInPTE :: HscEnv -> PackageTypeEnv -> Name -> IO (Maybe TyThing)
 lookupTypeInPTE hsc_env pte name = ty
   where
     hpt = hsc_HUG hsc_env
-    mod = assertPpr (isExternalName name) (ppr name) $
+    mod' = assertPpr (isExternalName name) (ppr name) $
           if isHoleName name
             then mkHomeModule (hsc_home_unit hsc_env) (moduleName (nameModule name))
             else nameModule name
@@ -363,7 +363,7 @@ lookupTypeInPTE hsc_env pte name = ty
     ty = if isOneShot (ghcMode (hsc_dflags hsc_env))
             -- in one-shot, we don't use the HPT
             then return $! lookupNameEnv pte name
-            else HUG.lookupHugByModule mod hpt >>= \case
+            else HUG.lookupHugByModule mod' hpt >>= \case
              Just hm -> pure $! lookupNameEnv (md_types (hm_details hm)) name
              Nothing -> pure $! lookupNameEnv pte name
 
@@ -374,10 +374,10 @@ lookupIfaceByModule
         -> PackageIfaceTable
         -> Module
         -> IO (Maybe ModIface)
-lookupIfaceByModule hug pit mod
-  = HUG.lookupHugByModule mod hug >>= pure . \case
+lookupIfaceByModule hug pit mod'
+  = HUG.lookupHugByModule mod' hug >>= pure . \case
        Just hm -> Just (hm_iface hm)
-       Nothing -> lookupModuleEnv pit mod
+       Nothing -> lookupModuleEnv pit mod'
    -- If the module does come from the home package, why do we look in the PIT as well?
    -- (a) In OneShot mode, even home-package modules accumulate in the PIT
    -- (b) Even in Batch (--make) mode, there is *one* case where a home-package
@@ -386,9 +386,9 @@ lookupIfaceByModule hug pit mod
    -- of its own, but it doesn't seem worth the bother.
 
 lookupIfaceByModuleHsc :: HscEnv -> Module -> IO (Maybe ModIface)
-lookupIfaceByModuleHsc hsc_env mod = do
+lookupIfaceByModuleHsc hsc_env mod' = do
   eps <- hscEPS hsc_env
-  lookupIfaceByModule (hsc_HUG hsc_env) (eps_PIT eps) mod
+  lookupIfaceByModule (hsc_HUG hsc_env) (eps_PIT eps) mod'
 
 mainModIs :: HomeUnitEnv -> Module
 mainModIs hue = mkHomeModule (expectJust $ homeUnitEnv_home_unit hue) (mainModuleNameIs (homeUnitEnv_dflags hue))

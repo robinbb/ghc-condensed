@@ -81,7 +81,7 @@ have to deduce term if not explicitely given (type is U-1)
 >                       Bool'  -> bool_sm
 >                       T      -> true_sm
 >                       F      -> false_sm
->                       Univ i -> \sg -> universe sg i
+>                       Univ i -> \sg' -> universe sg' i
 
 > build_trm' sg ( Binary' b_op itm1 itm2 tyL attL )
 >       = add_l ( bin_fn tm1 tm2 ) tyL attL

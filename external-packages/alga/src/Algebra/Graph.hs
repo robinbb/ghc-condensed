@@ -877,7 +877,7 @@ path xs = buildg $ \e v o c -> case xs of
 circuit :: [a] -> Graph a
 circuit xs = buildg $ \e v o c -> case xs of
     []       -> e
-    (x : xs) -> foldg e v o c $ path $ [x] ++ xs ++ [x]
+    (x : xs') -> foldg e v o c $ path $ [x] ++ xs' ++ [x]
 {-# INLINE circuit #-}
 
 -- | The /clique/ on a list of vertices.
@@ -914,9 +914,9 @@ clique xs = buildg $ \e v _ c -> combineR e c v xs
 biclique :: [a] -> [a] -> Graph a
 biclique xs ys = buildg $ \e v o c -> case foldr1Safe o (map v xs) of
     Nothing -> foldg e v o c $ vertices ys
-    Just xs -> case foldr1Safe o (map v ys) of
-        Nothing -> xs
-        Just ys -> c xs ys
+    Just xs' -> case foldr1Safe o (map v ys) of
+        Nothing -> xs'
+        Just ys' -> c xs' ys'
 {-# INLINE biclique #-}
 
 -- | The /star/ formed by a centre vertex connected to a list of leaves.
@@ -934,7 +934,7 @@ biclique xs ys = buildg $ \e v o c -> case foldr1Safe o (map v xs) of
 star :: a -> [a] -> Graph a
 star x ys = buildg $ \_ v o c -> case foldr1Safe o (map v ys) of
     Nothing -> v x
-    Just ys -> c (v x) ys
+    Just ys' -> c (v x) ys'
 {-# INLINE star #-}
 
 -- | The /stars/ formed by overlaying a list of 'star's. An inverse of
@@ -1092,8 +1092,8 @@ removeEdge s t = filterContext s (/=s) (/=t)
 filterContext :: Eq a => a -> (a -> Bool) -> (a -> Bool) -> Graph a -> Graph a
 filterContext s i o g = maybe g go $ context (==s) g
   where
-    go (Context is os) = induce (/=s) g `overlay` transpose (star s (filter i is))
-                                        `overlay` star            s (filter o os)
+    go (Context is' os') = induce (/=s) g `overlay` transpose (star s (filter i is'))
+                                        `overlay` star            s (filter o os')
 {-# SPECIALISE filterContext :: Int -> (Int -> Bool) -> (Int -> Bool) -> Graph Int -> Graph Int #-}
 
 -- | The function @'replaceVertex' x y@ replaces vertex @x@ with vertex @y@ in a

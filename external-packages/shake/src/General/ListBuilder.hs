@@ -33,16 +33,16 @@ flattenTree :: Tree a -> [a]
 flattenTree x = f x []
     where
         f Empty acc = acc
-        f (Leaf x) acc = x : acc
-        f (Branch x y) acc = f x (f y acc)
+        f (Leaf x') acc = x' : acc
+        f (Branch x'' y) acc = f x'' (f y acc)
 
 unflattenTree :: Tree a -> [b] -> Tree b
 unflattenTree t xs = fst $ f t xs
     where
-        f Empty xs = (Empty, xs)
-        f Leaf{} (x:xs) = (Leaf x, xs)
-        f (Branch a b) xs = (Branch a2 b2, xs3)
-            where (a2, xs2) = f a xs
+        f Empty xs' = (Empty, xs')
+        f Leaf{} (x:xs'') = (Leaf x, xs'')
+        f (Branch a b) xs1 = (Branch a2 b2, xs3)
+            where (a2, xs2) = f a xs1
                   (b2, xs3) = f b xs2
         f _ _ = error "f: unexpected arguments"
 

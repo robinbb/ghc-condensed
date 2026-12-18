@@ -303,10 +303,10 @@ simpleOptPgm opts this_mod binds rules =
              -- We never unconditionally inline into rules,
              -- hence paying just a substitution
 
-    do_one (env, binds') bind
+    do_one (env, binds'') bind
       = case simple_opt_bind env bind TopLevel of
-          (env', Nothing)    -> (env', binds')
-          (env', Just bind') -> (env', bind':binds')
+          (env', Nothing)    -> (env', binds'')
+          (env', Just bind') -> (env', bind':binds'')
 
 -- In these functions the substitution maps InVar -> OutExpr
 
@@ -393,7 +393,7 @@ simple_opt_expr env expr = go expr
     go (Tick tickish e) = mkTick (substTickish subst tickish) (go e)
     go (Let bind body)  = case simple_opt_bind env bind NotTopLevel of
                              (env', Nothing)   -> simple_opt_expr env' body
-                             (env', Just bind) -> Let bind (simple_opt_expr env' body)
+                             (env', Just bind') -> Let bind' (simple_opt_expr env' body)
 
     go (Case e b ty as)
       | isDeadBinder b
@@ -403,9 +403,9 @@ simple_opt_expr env expr = go expr
       , Just (Alt altcon bs rhs) <- findAlt (DataAlt con) as
       = case altcon of
           DEFAULT -> go rhs
-          _       -> foldr wrapLet (simple_opt_expr env' rhs) mb_prs
+          _       -> foldr wrapLet (simple_opt_expr env'' rhs) mb_prs
             where
-              (env', mb_prs) = mapAccumL (simple_out_bind NotTopLevel) env $
+              (env'', mb_prs) = mapAccumL (simple_out_bind NotTopLevel) env $
                                zipEqual bs es
 
          -- See Note [Getting the map/coerce RULE to work]
@@ -428,10 +428,10 @@ simple_opt_expr env expr = go expr
     go_co co = optCoercion (so_co_opts (soe_opts env)) subst co
 
     ----------------------
-    go_alt env (Alt con bndrs rhs)
+    go_alt env1 (Alt con bndrs rhs)
       = Alt con bndrs' (simple_opt_expr env' rhs)
       where
-        (env', bndrs') = subst_opt_bndrs env bndrs
+        (env', bndrs') = subst_opt_bndrs env1 bndrs
 
 ----------------------
 -- simple_app collects arguments for beta reduction
@@ -468,21 +468,21 @@ simple_app env e0@(Lam {}) as0@(_:_)
     n_args = count (\case {ApplyToArg {} -> True; CastIt {} -> False}) as0
 
     do_beta :: SimpleOptEnv -> InExpr -> [SimpleContItem] -> OutExpr
-    do_beta env (Lam b body) (ApplyToArg a:as)
+    do_beta env1 (Lam b body) (ApplyToArg a:as)
       | -- simpl binder before looking at its type
         -- See Note [Dark corner with representation polymorphism]
         needsCaseBinding (idType b') (snd a)
         -- This arg must not be inlined (side-effects) and cannot be let-bound,
         -- due to the let-can-float invariant. So simply case-bind it here.
-      , let a' = simple_opt_clo (soeInScope env) a
+      , let a' = simple_opt_clo (soeInScope env1) a
       = mkDefaultCase a' b' $ do_beta env' body as
 
       | (env'', mb_pr) <- simple_bind_pair env' b (Just b') a NotTopLevel
       = wrapLet mb_pr $ do_beta env'' body as
-      where (env', b') = subst_opt_bndr env b
+      where (env', b') = subst_opt_bndr env1 b
 
     -- See Note [Eliminate casts in function position]
-    do_beta env e@(Lam b _) as@(CastIt out_co:rest)
+    do_beta env2 e@(Lam b _) as@(CastIt out_co:rest)
       | isNonCoVarId b
       -- Optimise the inner lambda to make it an 'OutExpr', which makes it
       -- possible to call 'pushCoercionIntoLambda' with the 'OutCoercion' 'co'.
@@ -490,18 +490,18 @@ simple_app env e0@(Lam {}) as0@(_:_)
       -- we will repeatedly optimise the body (once for each binder). However,
       -- we need to do this to avoid mixing 'InExpr' and 'OutExpr', or two
       -- 'InExpr' with different environments (getting this wrong caused #26588 & #26589.)
-      , Lam out_b out_body <- simple_app env e []
-      , Just (b', body') <- pushCoercionIntoLambda (soeInScope env) out_b out_body out_co
-      = do_beta (soeZapSubst env) (Lam b' body') rest
+      , Lam out_b out_body <- simple_app env2 e []
+      , Just (b', body') <- pushCoercionIntoLambda (soeInScope env2) out_b out_body out_co
+      = do_beta (soeZapSubst env2) (Lam b' body') rest
         -- soeZapSubst: we've already optimised everything (the lambda and 'rest') by now.
       | otherwise
-      = rebuild_app env (simple_opt_expr env e) as
+      = rebuild_app env2 (simple_opt_expr env2 e) as
 
-    do_beta env (Cast e co) as =
-      do_beta env e (add_cast env co as)
+    do_beta env3 (Cast e co) as =
+      do_beta env3 e (add_cast env3 co as)
 
-    do_beta env body as
-      = simple_app env body as
+    do_beta env4 body as
+      = simple_app env4 body as
 
 simple_app env e@(Lam {}) []
   = go_lam env [] e
@@ -512,17 +512,17 @@ simple_app env e@(Lam {}) []
     -- It is quite important that it does so. I tried removing this code and
     -- got a lot of regressions, e.g., +11% ghc/alloc in T18223 and many
     -- run/alloc increases. Presumably RULEs are affected.
-    go_lam env bs' (Lam b e)
-       = go_lam env' (b':bs') e
+    go_lam env'' bs' (Lam b e'')
+       = go_lam env' (b':bs') e''
        where
-         (env', b') = subst_opt_bndr env b
-    go_lam env bs' e
-       | so_eta_red (soe_opts env)
+         (env', b') = subst_opt_bndr env'' b
+    go_lam env1 bs' e1
+       | so_eta_red (soe_opts env1)
        , Just etad_e <- tryEtaReduce rec_ids bs e' topSubDmd = etad_e
        | otherwise                                           = mkLams bs e'
        where
          bs = reverse bs'
-         e' = simple_opt_expr env e
+         e' = simple_opt_expr env1 e1
 
 simple_app env (Tick t e) as
   -- Okay to do "(Tick t e) x ==> Tick t (e x)"?
@@ -666,7 +666,7 @@ simple_opt_bind :: SimpleOptEnv -> InBind -> TopLevelFlag
 simple_opt_bind env (NonRec b r) top_level
   = (env', case mb_pr of
             Nothing    -> Nothing
-            Just (b,r) -> Just (NonRec b r))
+            Just (b'',r'') -> Just (NonRec b'' r''))
   where
     (b', r') = joinPointBinding_maybe b r `orElse` (b, r)
     (env', mb_pr) = simple_bind_pair env b' Nothing (env,r') top_level
@@ -677,14 +677,14 @@ simple_opt_bind env (Rec prs) top_level
     res_bind          = Just (Rec (reverse rev_prs'))
     prs'              = joinPointBindings_maybe prs `orElse` prs
     (env1, bndrs')    = subst_opt_bndrs env (map fst prs')
-    (env2, rev_prs')  = enterRecGroupRHSs env1 bndrs' $ \env ->
-                          foldl' do_pr (env, []) (prs' `zip` bndrs')
-    do_pr (env, prs) ((b,r), b')
+    (env2, rev_prs')  = enterRecGroupRHSs env1 bndrs' $ \env'' ->
+                          foldl' do_pr (env'', []) (prs' `zip` bndrs')
+    do_pr (env3, prs'') ((b,r), b')
        = (env', case mb_pr of
-                  Just pr -> pr : prs
-                  Nothing -> prs)
+                  Just pr -> pr : prs''
+                  Nothing -> prs'')
        where
-         (env', mb_pr) = simple_bind_pair env b (Just b') (env,r) top_level
+         (env', mb_pr) = simple_bind_pair env3 b (Just b') (env3,r) top_level
 
 ----------------------
 simple_bind_pair :: SimpleOptEnv
@@ -803,7 +803,7 @@ simple_out_bind_pair env@(SOE { soe_subst = subst, soe_opts = opts })
   = ( env', Just (out_bndr, out_rhs) )
   where
     (env', bndr1) = case mb_out_bndr of
-                      Just out_bndr -> (env, out_bndr)
+                      Just out_bndr' -> (env, out_bndr')
                       Nothing       -> subst_opt_bndr env in_bndr
     out_bndr = add_info env' in_bndr top_level out_rhs bndr1
 
@@ -1552,13 +1552,13 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
        -> FloatBinds -> CoreExpr -> ConCont
              -- Notice that the floats here are in reverse order
        -> Maybe (InScopeSet, FloatBinds, DataCon, [Type], [CoreExpr])
-    go subst floats (Tick t expr) cont
-       | not (tickishIsCode t) = go subst floats expr cont
+    go subst floats (Tick t expr'') cont
+       | not (tickishIsCode t) = go subst floats expr'' cont
 
-    go subst floats (Cast expr co1) (CC args m_co2)
+    go subst floats (Cast expr1 co1) (CC args m_co2)
        | Just (args', m_co1') <- pushCoArgs (subst_co subst co1) args
             -- See Note [Push coercions in exprIsConApp_maybe]
-       = go subst floats expr (CC args' (m_co1' `mkTransMCo` m_co2))
+       = go subst floats expr1 (CC args' (m_co1' `mkTransMCo` m_co2))
 
     go subst floats (App fun arg) (CC args mco)
        | let arg_type = exprType arg
@@ -1579,8 +1579,8 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
        --       simplifier produces rhs[exp/a], changing semantics if exp is not ok-for-spec
        -- Good: returning (Mk#, [x]) with a float of  case exp of x { DEFAULT -> [] }
        --       simplifier produces case exp of a { DEFAULT -> exp[x/a] }
-       , (subst', float, bndr) <- case_bind subst arg arg_type
-       = go subst' (floats `snocOL` float) fun (CC (Var bndr : args) mco)
+       , (subst', float', bndr) <- case_bind subst arg arg_type
+       = go subst' (floats `snocOL` float') fun (CC (Var bndr : args) mco)
        | otherwise
        = go subst floats fun (CC (subst_expr subst arg : args) mco)
 
@@ -1589,27 +1589,27 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
        = go (extend subst bndr arg) floats body (CC args mco)
        | otherwise
        = let (subst', bndr') = subst_bndr subst bndr
-             float           = FloatLet (NonRec bndr' arg)
-         in go subst' (floats `snocOL` float) body (CC args mco)
+             float''           = FloatLet (NonRec bndr' arg)
+         in go subst' (floats `snocOL` float'') body (CC args mco)
 
-    go subst floats (Let (NonRec bndr rhs) expr) cont
+    go subst floats (Let (NonRec bndr rhs) expr2) cont
        | not (isJoinId bndr)
          -- Crucial guard! See Note [Don't float join points]
        = let rhs'            = subst_expr subst rhs
              (subst', bndr') = subst_bndr subst bndr
-             float           = FloatLet (NonRec bndr' rhs')
-         in go subst' (floats `snocOL` float) expr cont
+             float1           = FloatLet (NonRec bndr' rhs')
+         in go subst' (floats `snocOL` float1) expr2 cont
 
-    go subst floats (Case scrut b _ [Alt con vars expr]) cont
+    go subst floats (Case scrut b _ [Alt con vars expr3]) cont
        | do_case_elim scrut' b vars  -- See Note [Case elim in exprIsConApp_maybe]
-       = go (extend subst b scrut') floats expr cont
+       = go (extend subst b scrut') floats expr3 cont
        | otherwise
        = let
           (subst', b')     = subst_bndr subst b
           (subst'', vars') = subst_bndrs subst' vars
-          float            = FloatCase scrut' b' con vars'
+          float2            = FloatCase scrut' b' con vars'
          in
-           go subst'' (floats `snocOL` float) expr cont
+           go subst'' (floats `snocOL` float2) expr3 cont
        where
           scrut'           = subst_expr subst scrut
 
@@ -1619,11 +1619,11 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
             (lookupIdSubst sub v)
             cont
 
-    go (Left in_scope) floats (Var fun) cont@(CC args mco)
+    go (Left in_scope'') floats (Var fun) cont@(CC args mco)
 
         | Just con <- isDataConWorkId_maybe fun
         , count isValArg args == idArity fun
-        , (in_scope', seq_floats, args') <- mkFieldSeqFloats in_scope con args
+        , (in_scope', seq_floats, args') <- mkFieldSeqFloats in_scope'' con args
           -- mkFieldSeqFloats: See (SFC2) in Note [Strict fields in Core]
         = succeedWith in_scope' (floats `appOL` seq_floats) $
           pushCoDataCon con args' mco
@@ -1633,7 +1633,7 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
         -- case-of-known-constructor optimisation eagerly (see Note
         -- [exprIsConApp_maybe on data constructors with wrappers]).
         | Just rhs <- dataConWrapUnfolding_maybe fun
-        = go (Left in_scope) floats rhs cont
+        = go (Left in_scope'') floats rhs cont
 
         -- Look through dictionary functions; see Note [Unfolding DFuns]
         | DFunUnfolding { df_bndrs = bndrs, df_con = con, df_args = dfun_args } <- unfolding
@@ -1644,7 +1644,7 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
               -- substExpr when it finds not-in-scope Ids in dfun_args.
               -- simplOptExpr initialises the in-scope set with exprFreeVars,
               -- but that doesn't account for DFun unfoldings
-        = succeedWith in_scope floats $
+        = succeedWith in_scope'' floats $
           pushCoDataCon con (map (substExpr subst) dfun_args) mco
 
         -- Look through unfoldings, but only arity-zero one;
@@ -1662,13 +1662,13 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
           (fun `hasKey` unpackCStringUtf8IdKey)
         , [arg]              <- args
         , Just (LitString str) <- exprIsLiteral_maybe ise arg
-        = succeedWith in_scope floats $
+        = succeedWith in_scope'' floats $
           dealWithStringLiteral fun str mco
         where
           unfolding = id_unf fun
           extend_in_scope unf_fvs
-            | isLocalId fun = in_scope `extendInScopeSetSet` unf_fvs
-            | otherwise     = in_scope
+            | isLocalId fun = in_scope'' `extendInScopeSetSet` unf_fvs
+            | otherwise     = in_scope''
             -- A GlobalId has no (LocalId) free variables; and the
             -- in-scope set tracks only LocalIds
 
@@ -1677,18 +1677,18 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
     succeedWith :: InScopeSet -> FloatBinds
                 -> Maybe (DataCon, [Type], [CoreExpr])
                 -> Maybe (InScopeSet, FloatBinds, DataCon, [Type], [CoreExpr])
-    succeedWith in_scope floats x
+    succeedWith in_scope1 floats x
       = do { (con, tys, args) <- x
-           ; return (in_scope, floats, con, tys, args) }
+           ; return (in_scope1, floats, con, tys, args) }
 
     ----------------------------
     -- Operations on the (Either InScopeSet GHC.Core.Subst)
     -- The Left case is wildly dominant
 
-    subst_in_scope (Left in_scope) = in_scope
+    subst_in_scope (Left in_scope2) = in_scope2
     subst_in_scope (Right s) = substInScopeSet s
 
-    subst_extend_in_scope (Left in_scope) v = Left (in_scope `extendInScopeSet` v)
+    subst_extend_in_scope (Left in_scope3) v = Left (in_scope3 `extendInScopeSet` v)
     subst_extend_in_scope (Right s) v = Right (s `extendSubstInScope` v)
 
     subst_co (Left {}) co = co
@@ -1702,48 +1702,48 @@ exprIsConApp_maybe ise@(ISE in_scope id_unf) expr
       where
         (subst', bndr') = substBndr subst bndr
         subst = case msubst of
-                  Left in_scope -> mkEmptySubst in_scope
-                  Right subst   -> subst
+                  Left in_scope4 -> mkEmptySubst in_scope4
+                  Right subst1   -> subst1
 
     subst_bndrs subst bs = mapAccumL subst_bndr subst bs
 
-    extend (Left in_scope) v e = Right (extendSubst (mkEmptySubst in_scope) v e)
+    extend (Left in_scope5) v e = Right (extendSubst (mkEmptySubst in_scope5) v e)
     extend (Right s)       v e = Right (extendSubst s v e)
 
     case_bind :: Either InScopeSet Subst -> CoreExpr -> Type
               -> (Either InScopeSet Subst, FloatBind, Id)
-    case_bind subst expr expr_ty = (subst', float, bndr)
+    case_bind subst expr4 expr_ty = (subst', float3, bndr)
       where
         bndr   = setCaseBndrEvald MarkedStrict $
                  uniqAway (subst_in_scope subst) $
                  mkWildValBinder ManyTy expr_ty
         subst' = subst_extend_in_scope subst bndr
-        expr'  = subst_expr subst expr
-        float  = FloatCase expr' bndr DEFAULT []
+        expr'  = subst_expr subst expr4
+        float3  = FloatCase expr' bndr DEFAULT []
 
     mkFieldSeqFloats :: InScopeSet -> DataCon -> [CoreExpr] -> (InScopeSet, FloatBinds, [CoreExpr])
     -- See Note [Strict fields in Core] for what a field seq is and (SFC2) for
     -- why we insert them
-    mkFieldSeqFloats in_scope dc args
+    mkFieldSeqFloats in_scope6 dc args
       | isLazyDataConRep dc
-      = (in_scope, nilOL, args)
+      = (in_scope6, nilOL, args)
       | otherwise
       = (in_scope', floats', ty_args ++ val_args')
       where
         (ty_args, val_args) = splitAtList (dataConUnivAndExTyCoVars dc) args
-        (in_scope', floats', val_args') = foldr do_one (in_scope, nilOL, []) $
+        (in_scope', floats', val_args') = foldr do_one (in_scope6, nilOL, []) $
                                           zipEqual str_marks val_args
         str_marks = dataConRepStrictness dc
-        do_one (str, arg) (in_scope,floats,args)
+        do_one (str, arg) (in_scope7,floats,args'')
           | NotMarkedStrict <- str   = no_seq
           | exprIsHNF arg            = no_seq
-          | otherwise                = (in_scope', float `consOL` floats, Var bndr:args)
+          | otherwise                = (in_scope''', float4 `consOL` floats, Var bndr:args'')
           where
-            no_seq = (in_scope, floats, arg:args)
-            (in_scope', float, bndr) =
-               case case_bind (Left in_scope) arg (exprType arg) of
-                 (Left in_scope', float, bndr) -> (in_scope', float, bndr)
-                 (right, _, _) -> pprPanic "case_bind did not preserve Left" (ppr in_scope $$ ppr arg $$ ppr right)
+            no_seq = (in_scope7, floats, arg:args'')
+            (in_scope''', float4, bndr) =
+               case case_bind (Left in_scope7) arg (exprType arg) of
+                 (Left in_scope8, float5, bndr'') -> (in_scope8, float5, bndr'')
+                 (right, _, _) -> pprPanic "case_bind did not preserve Left" (ppr in_scope7 $$ ppr arg $$ ppr right)
 
 -- See Note [exprIsConApp_maybe on literal strings]
 dealWithStringLiteral :: Var -> BS.ByteString -> MCoercion
@@ -1755,8 +1755,8 @@ dealWithStringLiteral :: Var -> BS.ByteString -> MCoercion
 dealWithStringLiteral fun str mco =
   case utf8UnconsByteString str of
     Nothing -> pushCoDataCon nilDataCon [Type charTy] mco
-    Just (char, charTail) ->
-      let char_expr = mkConApp charDataCon [mkCharLit char]
+    Just (char', charTail) ->
+      let char_expr = mkConApp charDataCon [mkCharLit char']
           -- In singleton strings, just add [] instead of unpackCstring# ""#.
           rest = if BS.null charTail
                    then mkConApp nilDataCon [Type charTy]
@@ -1843,8 +1843,8 @@ exprIsLambda_maybe _ (Lam x e)
 -- Still straightforward: Ticks that we can float out of the way
 exprIsLambda_maybe ise (Tick t e)
     | tickishFloatable t
-    , Just (x, e, ts) <- exprIsLambda_maybe ise e
-    = Just (x, e, t:ts)
+    , Just (x, e', ts) <- exprIsLambda_maybe ise e
+    = Just (x, e', t:ts)
 
 -- Also possible: A casted lambda. Push the coercion inside
 exprIsLambda_maybe ise@(ISE in_scope_set _) (Cast casted_e co)

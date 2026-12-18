@@ -657,10 +657,10 @@ reverse :: forall ty . PrimType ty => UArray ty -> UArray ty
 reverse a
     | len == 0  = mempty
     | otherwise = runST $ do
-        a <- newNative_ len $ \mba -> onBackendPrim (goNative mba)
+        a' <- newNative_ len $ \mba -> onBackendPrim (goNative mba)
                                                     (\fptr -> withFinalPtr fptr $ goAddr mba)
                                                     a
-        unsafeFreeze a
+        unsafeFreeze a'
   where
     !len = length a
     !end = 0 `offsetPlusE` len

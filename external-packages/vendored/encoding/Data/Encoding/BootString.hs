@@ -131,10 +131,10 @@ insertDeltas ((c,p):xs) str = let
         in insertDeltas xs (l++[c]++r)
 
 punyDecode :: ByteSource m => [Word8] -> [Word8] -> m String
-punyDecode base ext = do
+punyDecode base' ext = do
   pvals <- mapM punyValue ext
-  vals <- decodeValues punycode (length base) pvals
-  return $ insertDeltas vals (map (chr . fromIntegral) base)
+  vals <- decodeValues punycode (length base') pvals
+  return $ insertDeltas vals (map (chr . fromIntegral) base')
   
 encodeValue :: BootString -> Int -> Int -> Int -> Int -> [Int]
 encodeValue bs bias delta _ _ = unfoldr (\(q,k,out) -> let
@@ -173,9 +173,9 @@ breakLast p xs = do
       breakLast' _ r _ [] = do
         v <- r
         return ([],[],v)
-      breakLast' n r p (x:xs) = let res = if p x
-                                          then breakLast' (n+1) (Just n) p xs
-                                          else breakLast' (n+1) r p xs
+      breakLast' n r p' (x:xs') = let res = if p' x
+                                            then breakLast' (n+1) (Just n) p' xs'
+                                            else breakLast' (n+1) r p' xs'
                               in do
                                 (bf,af,v) <- res
                                 return $ if n<v then (x:bf,af,v) else (bf,x:af,v)
@@ -184,12 +184,12 @@ breakLast p xs = do
 instance Encoding BootString where
     encodeChar _ _ = error "Data.Encoding.BootString.encodeChar: Please use 'encode' for encoding BootStrings"
     decodeChar _ = error "Data.Encoding.BootString.decodeChar: Please use 'decode' for decoding BootStrings"
-    encode bs str = let (base,_) = partition (\c -> ord c < init_n bs) str
-                        b = length base
+    encode bs str = let (base',_) = partition (\c -> ord c < init_n bs) str
+                        b = length base'
                     in do
                       res <- mapM punyChar $ encodeValues bs b (length str) b (init_bias bs) 0 (init_n bs) (map ord str)
-                      when (not $ null base) $ do
-                               mapM_ (pushWord8 . fromIntegral . ord) base
+                      when (not $ null base') $ do
+                               mapM_ (pushWord8 . fromIntegral . ord) base'
                                pushWord8 (fromIntegral $ ord '-')
                       mapM_ pushWord8 res
     decode bs = do
@@ -197,8 +197,8 @@ instance Encoding BootString where
       let m = fromIntegral $ ord '-'
       case breakLast (==m) wrds of
         Just ([],_) -> throwException (IllegalCharacter m)
-        Just (base,_:nbase) -> case find (\w -> fromIntegral w > init_n bs) base of
-                                Nothing -> punyDecode base nbase
+        Just (base'',_:nbase) -> case find (\w -> fromIntegral w > init_n bs) base'' of
+                                Nothing -> punyDecode base'' nbase
                                 Just ww -> throwException (IllegalCharacter ww)
         Nothing -> punyDecode [] wrds
         _ -> error "decode: unexpected value"

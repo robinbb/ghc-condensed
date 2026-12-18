@@ -93,7 +93,6 @@ as ``-Wno-...`` for every individual warning in the group.
 
         * :ghc-flag:`-Wmissing-pattern-synonym-signatures`
         * :ghc-flag:`-Wmissing-signatures`
-        * :ghc-flag:`-Wname-shadowing`
         * :ghc-flag:`-Worphans`
         * :ghc-flag:`-Wtype-defaults`
         * :ghc-flag:`-Wincomplete-export-warnings`
@@ -870,29 +869,6 @@ always recognised.
     :ghc-flag:`-Wmissing-pattern-synonym-signatures` then every pattern synonym
     must have a type signature. As part of the warning GHC also reports the
     inferred type.
-
-.. ghc-flag:: -Wname-shadowing
-    :shortdesc: warn when names are shadowed
-    :type: dynamic
-    :reverse: -Wno-name-shadowing
-    :category:
-
-    :since: at least 5.04
-
-    .. index::
-       single: shadowing, warning
-
-    This option causes a warning to be emitted whenever an inner-scope
-    value has the same name as an outer-scope value, i.e. the inner
-    value shadows the outer one. This can catch typographical errors
-    that turn into hard-to-find bugs, e.g., in the inadvertent capture
-    of what would be a recursive call in
-    ``f = ... let f = id in ... f ...``.
-
-    The warning is suppressed for names beginning with an underscore.
-    For example ::
-
-        f x = do { _ignore <- this; _ignore <- that; return (the other) }
 
 .. ghc-flag:: -Worphans
     :shortdesc: warn when the module contains :ref:`orphan instance declarations

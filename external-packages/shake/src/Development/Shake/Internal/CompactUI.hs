@@ -67,9 +67,9 @@ display time s = (s{sOutput=[], sUnwind=length post}, escCursorUp (sUnwind s) ++
         f (Just (k,m,t)) = " * " ++ k ++ " (" ++ g (time - t) m ++ ")"
 
         g i m | showDurationSecs i == "0s" = m
-              | i < 10 = s
-              | otherwise = escForeground (if i > 20 then Red else Yellow) ++ s ++ escNormal
-            where s = m ++ " " ++ showDurationSecs i
+              | i < 10 = s'
+              | otherwise = escForeground (if i > 20 then Red else Yellow) ++ s' ++ escNormal
+            where s' = m ++ " " ++ showDurationSecs i
 
 
 -- | Run a compact UI, with the ShakeOptions modifier, combined with
@@ -80,7 +80,7 @@ compactUI opts = do
     ref <- newIORef emptyS
     let tweak = atomicModifyIORef_ ref
     time <- offsetTime
-    opts <- pure $ opts
+    opts' <- pure $ opts
         {shakeTrace = \a b c -> do t <- time; tweak (addTrace a b c t)
         ,shakeOutput = \a b -> tweak (addOutput a b)
         ,shakeProgress = \x -> void $ progressDisplay 1 (tweak . addProgress) x `withThreadsBoth` shakeProgress opts x
@@ -88,4 +88,4 @@ compactUI opts = do
         ,shakeVerbosity = Error
         }
     let tick = do t <- time; mask_ $ putStr =<< atomicModifyIORef ref (display t)
-    pure (opts, forever (tick >> sleep 0.4) `finally` tick)
+    pure (opts', forever (tick >> sleep 0.4) `finally` tick)

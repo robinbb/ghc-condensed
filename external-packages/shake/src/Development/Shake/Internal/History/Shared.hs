@@ -67,10 +67,10 @@ putEntry binop Entry{..} =
 
 getEntry :: BinaryOp Key -> BS.ByteString -> Entry
 getEntry binop x
-    | (x1, x2, x3, x) <- binarySplit3 x
-    , (x4, x) <- getExN x
-    , (x5, x) <- getExN x
-    , (x6, x7) <- getExN x
+    | (x1, x2, x3, x') <- binarySplit3 x
+    , (x4, x'') <- getExN x'
+    , (x5, x8) <- getExN x''
+    , (x6, x7) <- getExN x8
     = Entry
         {entryGlobalVersion = x1
         ,entryBuiltinVersion = x2
@@ -81,8 +81,8 @@ getEntry binop x
         ,entryResult = getEx x7
         }
     where
-        getDepend x | (a, b) <- getExN x = (getOp binop a, getEx b)
-        getFile x | (b, a) <- binarySplit x = (getEx a, b)
+        getDepend x9 | (a, b) <- getExN x9 = (getOp binop a, getEx b)
+        getFile x10 | (b, a) <- binarySplit x10 = (getEx a, b)
 
 hexed x = showHex (abs $ hash x) ""
 
@@ -118,8 +118,8 @@ lookupShared shared ask key builtinVersion userVersion = do
                 -- use Nothing to indicate success, Just () to bail out early on mismatch
                 let result x = if isJust x then Nothing else Just $ (entryResult, map (map fst) entryDepends, ) $ do
                         let dir = sharedFileDir shared entryKey
-                        forM_ entryFiles $ \(file, hash) ->
-                            copyFileLink (useSymlink shared) (dir </> show hash) file
+                        forM_ entryFiles $ \(file, hash') ->
+                            copyFileLink (useSymlink shared) (dir </> show hash') file
                 result <$> firstJustM id
                     [ firstJustWaitUnordered id
                         [ test <$> ask k | (k, i1) <- kis
@@ -131,9 +131,9 @@ saveSharedEntry :: Shared -> Entry -> IO ()
 saveSharedEntry shared entry = do
     let dir = sharedFileDir shared (entryKey entry)
     createDirectoryRecursive dir
-    forM_ (entryFiles entry) $ \(file, hash) ->
-        unlessM (doesFileExist_ $ dir </> show hash) $
-            copyFileLink (useSymlink shared) file (dir </> show hash)
+    forM_ (entryFiles entry) $ \(file, hash') ->
+        unlessM (doesFileExist_ $ dir </> show hash') $
+            copyFileLink (useSymlink shared) file (dir </> show hash')
     -- Write key after files to make sure cache is always useable
     let v = runBuilder $ putEntry (keyOp shared) entry
     let dirName = dir </> "_key"
@@ -145,8 +145,8 @@ saveSharedEntry shared entry = do
 
 addShared :: Shared -> Key -> Ver -> Ver -> [[(Key, BS_Identity)]] -> BS_Store -> [FilePath] -> IO ()
 addShared shared entryKey entryBuiltinVersion entryUserVersion entryDepends entryResult files = do
-    files <- mapM (\x -> (x,) <$> getFileHash (fileNameFromString x)) files
-    saveSharedEntry shared Entry{entryFiles = files, entryGlobalVersion = globalVersion shared, ..}
+    files' <- mapM (\x -> (x,) <$> getFileHash (fileNameFromString x)) files
+    saveSharedEntry shared Entry{entryFiles = files', entryGlobalVersion = globalVersion shared, ..}
 
 removeShared :: Shared -> (Key -> Bool) -> IO ()
 removeShared Shared{..} test = do
@@ -184,8 +184,8 @@ sanityShared Shared{..} = do
                 Entry{..} <- getEntry keyOp <$> BS.readFile key
                 putStrLn $ "  Key: " ++ show entryKey
                 putStrLn $ "  Key file: " ++ key
-                forM_ entryFiles $ \(file,hash) ->
-                    checkFile file dir hash
+                forM_ entryFiles $ \(file,hash') ->
+                    checkFile file dir hash'
     where
       checkFile filename dir keyHash = do
           let cachefile = dir </> show keyHash

@@ -238,10 +238,10 @@ data SrcLoc
 -}
 
 mkSrcLoc :: FastString -> Int -> Int -> SrcLoc
-mkSrcLoc x line col = RealSrcLoc (mkRealSrcLoc x line col) Strict.Nothing
+mkSrcLoc x line' col = RealSrcLoc (mkRealSrcLoc x line' col) Strict.Nothing
 
 mkRealSrcLoc :: FastString -> Int -> Int -> RealSrcLoc
-mkRealSrcLoc x line col = SrcLoc (LexicalFastString x) line col
+mkRealSrcLoc x line' col = SrcLoc (LexicalFastString x) line' col
 
 -- | Indentation level is 1-indexed, so the leftmost column is 1.
 leftmostColumn :: Int
@@ -451,7 +451,7 @@ instance ToJson RealSrcSpan where
                            ("column", JSInt srcSpanECol) ]
 
 instance NFData RealSrcSpan where
-  rnf (RealSrcSpan' file line col endLine endCol) = rnf file `seq` rnf line `seq` rnf col `seq` rnf endLine `seq` rnf endCol
+  rnf (RealSrcSpan' file line' col endLine endCol) = rnf file `seq` rnf line' `seq` rnf col `seq` rnf endLine `seq` rnf endCol
 
 instance NFData SrcSpan where
   rnf (RealSrcSpan a1 a2) = rnf a1 `seq` rnf a2
@@ -498,7 +498,7 @@ srcLocSpan (UnhelpfulLoc str) = UnhelpfulSpan (UnhelpfulOther str)
 srcLocSpan (RealSrcLoc l mb) = RealSrcSpan (realSrcLocSpan l) (fmap (\b -> BufSpan b b) mb)
 
 realSrcLocSpan :: RealSrcLoc -> RealSrcSpan
-realSrcLocSpan (SrcLoc (LexicalFastString file) line col) = RealSrcSpan' file line col line col
+realSrcLocSpan (SrcLoc (LexicalFastString file) line' col) = RealSrcSpan' file line' col line' col
 
 -- | Create a 'SrcSpan' between two points in a file
 mkRealSrcSpan :: RealSrcLoc -> RealSrcLoc -> RealSrcSpan
@@ -563,10 +563,10 @@ combineBufSpans span1 span2 = BufSpan start end
 srcSpanFirstCharacter :: SrcSpan -> SrcSpan
 srcSpanFirstCharacter l@(UnhelpfulSpan {}) = l
 srcSpanFirstCharacter l@(GeneratedSrcSpan {}) = l
-srcSpanFirstCharacter (RealSrcSpan span mbspan) =
+srcSpanFirstCharacter (RealSrcSpan span' mbspan) =
     RealSrcSpan (mkRealSrcSpan loc1 loc2) (fmap mkBufSpan mbspan)
   where
-    loc1@(SrcLoc f l c) = realSrcSpanStart span
+    loc1@(SrcLoc f l c) = realSrcSpanStart span'
     loc2 = SrcLoc f l (c+1)
     mkBufSpan bspan =
       let bpos1@(BufPos i) = bufSpanStart bspan
@@ -687,11 +687,11 @@ instance Show RealSrcLoc where
 
 -- Show is used by GHC.Parser.Lexer, because we derive Show for Token
 instance Show RealSrcSpan where
-  show span@(RealSrcSpan' file sl sc el ec)
-    | isPointRealSpan span
+  show span'@(RealSrcSpan' file sl sc el ec)
+    | isPointRealSpan span'
     = "SrcSpanPoint " ++ show file ++ " " ++ intercalate " " (map show [sl,sc])
 
-    | isOneLineRealSpan span
+    | isOneLineRealSpan span'
     = "SrcSpanOneLine " ++ show file ++ " "
                         ++ intercalate " " (map show [sl,sc,ec])
 
@@ -701,7 +701,7 @@ instance Show RealSrcSpan where
 
 
 instance Outputable RealSrcSpan where
-    ppr span = pprUserRealSpan True span
+    ppr span' = pprUserRealSpan True span'
 
 -- I don't know why there is this style-based difference
 --      = getPprStyle $ \ sty ->
@@ -712,7 +712,7 @@ instance Outputable RealSrcSpan where
 --                 char '\"', pprFastFilePath $ srcSpanFile span, text " #-}"]
 
 instance Outputable SrcSpan where
-    ppr span = pprUserSpan True span
+    ppr span' = pprUserSpan True span'
 
 instance Outputable UnhelpfulSpanReason where
     ppr = pprUnhelpfulSpanReason
@@ -748,16 +748,16 @@ pprUserSpan _         (GeneratedSrcSpan{}) = pprGeneratedSrcSpanDetails
 pprUserSpan show_path (RealSrcSpan s _) = pprUserRealSpan show_path s
 
 pprUserRealSpan :: Bool -> RealSrcSpan -> SDoc
-pprUserRealSpan show_path span@(RealSrcSpan' src_path line col _ _)
-  | isPointRealSpan span
+pprUserRealSpan show_path span'@(RealSrcSpan' src_path line' col _ _)
+  | isPointRealSpan span'
   = hcat [ ppWhen show_path (pprFastFilePath src_path <> colon)
-         , int line <> colon
+         , int line' <> colon
          , int col ]
 
-pprUserRealSpan show_path span@(RealSrcSpan' src_path line scol _ ecol)
-  | isOneLineRealSpan span
+pprUserRealSpan show_path span'@(RealSrcSpan' src_path line' scol _ ecol)
+  | isOneLineRealSpan span'
   = hcat [ ppWhen show_path (pprFastFilePath src_path <> colon)
-         , int line <> colon
+         , int line' <> colon
          , int scol
          , ppUnless (ecol - scol <= 1) (char '-' <> int (ecol - 1)) ]
             -- For single-character or point spans, we just
@@ -880,8 +880,8 @@ compareSrcSpanBy _   (GeneratedSrcSpan _) _ = EQ
 
 -- | Determines whether a span encloses a given line and column index
 spans :: SrcSpan -> (Int, Int) -> Bool
-spans (RealSrcSpan span _) (l,c) = realSrcSpanStart span <= loc && loc <= realSrcSpanEnd span
-   where loc = mkRealSrcLoc (srcSpanFile span) l c
+spans (RealSrcSpan span' _) (l,c) = realSrcSpanStart span' <= loc && loc <= realSrcSpanEnd span'
+   where loc = mkRealSrcLoc (srcSpanFile span') l c
 spans (UnhelpfulSpan _) _ = panic "spans UnhelpfulSpan"
 spans (GeneratedSrcSpan _) _ = panic "spans GeneratedSrcSpan"
 

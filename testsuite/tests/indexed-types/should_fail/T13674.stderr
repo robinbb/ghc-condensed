@@ -6,14 +6,14 @@ T13674.hs:57:21: error: [GHC-25897]
         the type signature for:
           bar :: forall (m :: Nat). KnownNat m => GF m -> GF m -> GF m
         at T13674.hs:56:1-44
-    • In the first argument of ‘(-)’, namely ‘foo x y’
+    • In the first argument of ‘(-)’, namely ‘foo u v’
       In the expression:
-        foo x y - foo y x \\ lcmNat @m @m \\ Sub @() (lcmIsIdempotent @m)
+        foo u v - foo v u \\ lcmNat @m @m \\ Sub @() (lcmIsIdempotent @m)
       In an equation for ‘bar’:
-          bar (x :: GF m) y
-            = foo x y - foo y x \\ lcmNat @m @m \\ Sub @() (lcmIsIdempotent @m)
+          bar (u :: GF m) v
+            = foo u v - foo v u \\ lcmNat @m @m \\ Sub @() (lcmIsIdempotent @m)
     • Relevant bindings include
-        y :: GF m (bound at T13674.hs:57:17)
-        x :: GF m (bound at T13674.hs:57:6)
+        v :: GF m (bound at T13674.hs:57:17)
+        u :: GF m (bound at T13674.hs:57:6)
         bar :: GF m -> GF m -> GF m (bound at T13674.hs:57:1)
 

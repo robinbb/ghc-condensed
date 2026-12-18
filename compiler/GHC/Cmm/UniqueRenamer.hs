@@ -202,15 +202,15 @@ detRenameCmmGroup dufm group = swap (runState (mapM detRenameCmmDecl group) dufm
       CmmUnsafeForeignCall ftgt cmmformal cmmactual ->
         CmmUnsafeForeignCall <$> detRenameForeignTarget ftgt <*> mapM detRenameLocalReg cmmformal <*> mapM detRenameCmmExpr cmmactual
       CmmBranch l -> CmmBranch <$> detRenameLabel l
-      CmmCondBranch pred t f likely ->
-        CmmCondBranch <$> detRenameCmmExpr pred <*> detRenameLabel t <*> detRenameLabel f <*> pure likely
+      CmmCondBranch pred' t f likely ->
+        CmmCondBranch <$> detRenameCmmExpr pred' <*> detRenameLabel t <*> detRenameLabel f <*> pure likely
       CmmSwitch e sts -> CmmSwitch <$> detRenameCmmExpr e <*> mapSwitchTargetsA detRenameLabel sts
       CmmCall tgt cont regs args retargs retoff ->
         CmmCall <$> detRenameCmmExpr tgt <*> detRenameMaybe detRenameLabel cont <*> mapM detRenameGlobalRegUse regs
                 <*> pure args <*> pure retargs <*> pure retoff
-      CmmForeignCall tgt res args succ retargs retoff intrbl ->
+      CmmForeignCall tgt res args succ' retargs retoff intrbl ->
         CmmForeignCall <$> detRenameForeignTarget tgt <*> mapM detRenameLocalReg res <*> mapM detRenameCmmExpr args
-                       <*> detRenameLabel succ <*> pure retargs <*> pure retoff <*> pure intrbl
+                       <*> detRenameLabel succ' <*> pure retargs <*> pure retoff <*> pure intrbl
 
     detRenameCmmExpr :: CmmExpr -> DetRnM CmmExpr
     detRenameCmmExpr = \case

@@ -222,7 +222,7 @@ delBndrs (Subst in_scope ids tvs cvs) vs
 --      so neither x nor y scope over a1 a2
 mkOpenSubst :: InScopeSet -> [(Var,CoreArg)] -> Subst
 mkOpenSubst in_scope pairs = Subst in_scope
-                                   (mkVarEnv [(id,e)  | (id, e) <- pairs, isId id])
+                                   (mkVarEnv [(id',e)  | (id', e) <- pairs, isId id'])
                                    (mkVarEnv [(tv,ty) | (tv, Type ty) <- pairs])
                                    (mkVarEnv [(v,co)  | (v, Coercion co) <- pairs])
 
@@ -280,9 +280,9 @@ substExpr subst expr
                                  where
                                  (subst', bndr') = substBndr subst bndr
 
-    go_alt subst (Alt con bndrs rhs) = Alt con bndrs' (substExpr subst' rhs)
+    go_alt subst'' (Alt con bndrs rhs) = Alt con bndrs' (substExpr subst' rhs)
                                  where
-                                   (subst', bndrs') = substBndrs subst bndrs
+                                   (subst', bndrs') = substBndrs subst'' bndrs
 
 -- | Apply a substitution to an entire 'CoreBind', additionally returning an updated 'Subst'
 -- that should be used by subsequent substitutions.
@@ -427,7 +427,7 @@ cloneBndrs :: Subst -> UniqSupply -> [Var] -> (Subst, [Var])
 -- Works for all kinds of variables (typically case binders)
 -- not just Ids
 cloneBndrs subst us vs
-  = mapAccumL (\subst (v, u) -> cloneBndr subst u v) subst (vs `zip` uniqsFromSupply us)
+  = mapAccumL (\subst' (v, u) -> cloneBndr subst' u v) subst (vs `zip` uniqsFromSupply us)
 
 cloneBndrsM :: MonadUnique m => Subst -> [Var] -> m (Subst, [Var])
 -- Works for all kinds of variables (typically case binders)
@@ -484,17 +484,17 @@ clone_id rec_subst subst@(Subst in_scope idvs tvs cvs) (old_id, uniq)
 -}
 
 substIdType :: Subst -> Id -> Id
-substIdType subst@(Subst _ _ tv_env cv_env) id
+substIdType subst@(Subst _ _ tv_env cv_env) id'
   | (isEmptyVarEnv tv_env && isEmptyVarEnv cv_env)
-    || (noFreeVarsOfType old_ty && noFreeVarsOfType old_w) = id
+    || (noFreeVarsOfType old_ty && noFreeVarsOfType old_w) = id'
   | otherwise   =
-      updateIdTypeAndMult (substTyUnchecked subst) id
+      updateIdTypeAndMult (substTyUnchecked subst) id'
         -- The tyCoVarsOfType is cheaper than it looks
         -- because we cache the free tyvars of the type
         -- in a Note in the id's type itself
   where
-    old_ty = idType id
-    old_w  = idMult id
+    old_ty = idType id'
+    old_w  = idMult id'
 
 ------------------
 -- | Substitute into some 'IdInfo' with regard to the supplied new 'Id'.

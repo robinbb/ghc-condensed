@@ -50,7 +50,7 @@ deriving instance Show (Length xs)
 shift :: forall ts2 t ty. Exp ts2 ty -> Exp (t :> ts2) ty
 shift = go LZ
   where
-    go :: forall ts1 ty. Length ts1 -> Exp (ts1 +++ ts2) ty -> Exp (ts1 +++ t :> ts2) ty
+    go :: forall ts1 ty'. Length ts1 -> Exp (ts1 +++ ts2) ty' -> Exp (ts1 +++ t :> ts2) ty'
     go l_ts1 (Var v)          = Var (shift_elem l_ts1 v)
 
     shift_elem :: Length ts1 -> Elem (ts1 +++ ts2) x

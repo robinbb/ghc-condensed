@@ -53,8 +53,8 @@ main = testBuild test $ do
             need $ map ("s_" ++) $ "lock1":"done":["free" ++ show i | i <- [1..10]] ++ ["lock2"]
         "s_done" %> \out -> do
             need ["s_lock1","s_lock2"]
-            done <- liftIO $ readIORef done
-            when (done < 10) $ fail "Not all managed to schedule while waiting"
+            done' <- liftIO $ readIORef done
+            when (done' < 10) $ fail "Not all managed to schedule while waiting"
             writeFile' out ""
         "s_lock*" %> \out -> do
             withResource lock 1 $ liftIO $ sleep 0.5

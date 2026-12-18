@@ -434,12 +434,12 @@ mkWpEta :: Type -> [Id] -> HsWrapper -> HsWrapper
 mkWpEta orig_fun_ty xs wrap = go orig_fun_ty xs
   where
     go _      []       = wrap
-    go fun_ty (id:ids) =
+    go fun_ty (id':ids) =
       WpFun
-        { mult_co  = EqMultCo $ mkNomReflCo (idMult id)
+        { mult_co  = EqMultCo $ mkNomReflCo (idMult id')
         , arg_wrap = idHsWrapper
         , res_wrap = go res_ty ids
-        , arg_type = idType id
+        , arg_type = idType id'
         , res_type = res_ty
         }
       where
@@ -545,7 +545,7 @@ collectHsWrapBinders wrap = go wrap []
     go (WpTyLam v)       wraps = add_lam v (gos wraps)
     go (WpSubType w)     wraps = go w wraps
     go (WpCompose w1 w2) wraps = go w1 (w2:wraps)
-    go wrap              wraps = ([], foldl' (<.>) wrap wraps)
+    go wrap'              wraps = ([], foldl' (<.>) wrap' wraps)
 
     gos []     = ([], WpHole)
     gos (w:ws) = go w ws
@@ -681,29 +681,29 @@ pushWpLet tc_ev_binds ws
     bale_out = WpLet tc_ev_binds : ws
 
     go :: IdEnv Id -> [HsWrapper] -> Maybe [HsWrapper]
-    go env (WpCast co  : ws) = do { ws' <- go env ws
+    go env (WpCast co  : ws'') = do { ws' <- go env ws''
                                   ; return (WpCast co  : ws') }
-    go env (WpTyApp ty : ws) = do { ws' <- go env ws
+    go env (WpTyApp ty : ws1) = do { ws' <- go env ws1
                                   ; return (WpTyApp ty : ws') }
-    go env (WpEvApp (EvExpr (Var v)) : ws)
+    go env (WpEvApp (EvExpr (Var v)) : ws2)
        = do { v'  <- swizzle_id env v
-            ; ws' <- go env ws
+            ; ws' <- go env ws2
             ; return (WpEvApp (EvExpr (Var v')) : ws') }
 
-    go _ ws = case ws of
+    go _ ws3 = case ws3 of
                  []    -> Just []
                  (_:_) -> Nothing  -- Could not fully eliminate the WpLet
 
     swizzle_id :: IdEnv Id -> Id -> Maybe Id
     -- Nothing <=> ran out of fuel
     -- This is just belt and braces; we should never build bottom evidence
-    swizzle_id env v = go 100 v
+    swizzle_id env v = go' 100 v
       where
-        go :: Int -> EvId -> Maybe EvId
-        go fuel v
+        go' :: Int -> EvId -> Maybe EvId
+        go' fuel v''
           | fuel == 0                     = Nothing
-          | Just v' <- lookupVarEnv env v = go (fuel-1) v'
-          | otherwise                     = Just v
+          | Just v' <- lookupVarEnv env v'' = go' (fuel-1) v'
+          | otherwise                     = Just v''
 
     ev_bind_swizzle :: Bag EvBind -> Maybe (IdEnv Id)
     -- Succeeds only if the bindings are all var-to-var bindings
@@ -970,19 +970,19 @@ evWrapIPE :: PredType -> EvExpr -> EvExpr
 -- Given  pred = IP s ty
   --      et_tm :: ty
 -- Return an EvTerm of type (IP s ty)
-evWrapIPE pred ev_tm
+evWrapIPE pred' ev_tm
   = evUnaryDictAppE cls tys ev_tm
   where
-    (cls, tys) = getClassPredTys pred
+    (cls, tys) = getClassPredTys pred'
 
 evUnwrapIPE :: PredType -> EvExpr -> EvExpr
 -- Given  pred = IP s ty
   --      et_tm :: (IP s ty)
 -- Return an EvTerm of type ty
-evUnwrapIPE pred ev_tm
+evUnwrapIPE pred' ev_tm
   = mkApps (Var ip_sel) (map Type tys ++ [ev_tm])
   where
-    (ip_sel, tys) = decomposeIPPred pred
+    (ip_sel, tys) = decomposeIPPred pred'
 
 
 -- Selector id plus the types at which it
@@ -1275,7 +1275,7 @@ mkEvScSelectors         -- Assume   class (..., D ty, ...) => C a b
 mkEvScSelectors cls tys
    = zipWith mk_pr (immSuperClasses cls tys) [0..]
   where
-    mk_pr pred i = (pred, Var sc_sel_id `mkTyApps` tys)
+    mk_pr pred' i = (pred', Var sc_sel_id `mkTyApps` tys)
       where
         sc_sel_id  = classSCSelId cls i -- Zero-indexed
 
@@ -1409,9 +1409,9 @@ pprHsWrapper wrap pp_thing_inside
                      help (\_ -> it True <+> help (\_ -> text "x") arg_wrap True) res_wrap False
     help it (WpCast co)   = add_parens $ sep [it False, nest 2 (text "|>"
                                               <+> pprParendCo co)]
-    help it (WpEvApp id)  = no_parens  $ sep [it True, nest 2 (ppr id)]
+    help it (WpEvApp id')  = no_parens  $ sep [it True, nest 2 (ppr id')]
     help it (WpTyApp ty)  = no_parens  $ sep [it True, text "@" <> pprParendType ty]
-    help it (WpEvLam id)  = add_parens $ sep [ text "\\" <> pprLamBndr id <> dot, it False]
+    help it (WpEvLam id'')  = add_parens $ sep [ text "\\" <> pprLamBndr id'' <> dot, it False]
     help it (WpTyLam tv)  = add_parens $ sep [text "/\\" <> pprLamBndr tv <> dot, it False]
     help it (WpLet binds) = add_parens $ sep [text "let" <+> braces (ppr binds), it False]
 

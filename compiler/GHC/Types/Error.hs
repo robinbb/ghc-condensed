@@ -440,7 +440,7 @@ instance Outputable DiagnosticReason where
   ppr = \case
     WarningWithoutFlag  -> text "WarningWithoutFlag"
     WarningWithFlags wf -> text ("WarningWithFlags " ++ show wf)
-    WarningWithCategory cat -> text "WarningWithCategory" <+> ppr cat
+    WarningWithCategory cat' -> text "WarningWithCategory" <+> ppr cat'
     ErrorWithoutFlag    -> text "ErrorWithoutFlag"
 
 instance Outputable ResolvedDiagnosticReason where
@@ -616,9 +616,9 @@ jsonDiagnostic rendered m = JSObject $ [
             Just $ JSObject
               [ ("flags", JSArray $ map (JSString . NE.head . warnFlagNames) (NE.toList flags))
               ]
-          WarningWithCategory (WarningCategory cat) ->
+          WarningWithCategory (WarningCategory cat') ->
             Just $ JSObject
-              [ ("category", JSString $ unpackHText cat)
+              [ ("category", JSString $ unpackHText cat')
               ]
 
 instance Show (MsgEnvelope DiagnosticMessage) where
@@ -689,22 +689,22 @@ formatDiagnostic show_warn_groups locn severity reason code msg
           warning_flag_doc =
             case flag_msg severity (resolvedDiagnosticReason reason) of
               Nothing -> empty
-              Just msg -> brackets msg
+              Just msg' -> brackets msg'
 
           ppr_with_hyperlink :: DiagnosticCode -> SDoc
-          ppr_with_hyperlink code =
+          ppr_with_hyperlink code' =
             -- this is a bit hacky, but we assume that if the terminal supports colors
             -- then it should also support links
             sdocOption (\ ctx -> sdocPrintErrIndexLinks ctx) $
               \ use_hyperlinks ->
                  if use_hyperlinks
-                 then ppr $ LinkedDiagCode code
-                 else ppr code
+                 then ppr $ LinkedDiagCode code'
+                 else ppr code'
 
           code_doc :: SDoc
           code_doc =
             case code of
-              Just code -> brackets (ppr_with_hyperlink code)
+              Just code'' -> brackets (ppr_with_hyperlink code'')
               Nothing -> empty
 
           flag_msg :: Severity -> DiagnosticReason -> Maybe SDoc
@@ -718,18 +718,18 @@ formatDiagnostic show_warn_groups locn severity reason code msg
             Just $ col ("-W" ++ name) <+> warn_flag_grp (smallestWarningGroups wflag)
                                       <> comma
                                       <+> col ("Werror=" ++ name)
-          flag_msg SevError   (WarningWithCategory cat) =
-            Just $ coloured msg_colour (text "-W" <> ppr cat)
+          flag_msg SevError   (WarningWithCategory cat') =
+            Just $ coloured msg_colour (text "-W" <> ppr cat')
                        <+> warn_flag_grp smallestWarningGroupsForCategory
                        <> comma
-                       <+> coloured msg_colour (text "-Werror=" <> ppr cat)
+                       <+> coloured msg_colour (text "-Werror=" <> ppr cat')
           flag_msg SevError   ErrorWithoutFlag   = Nothing
           flag_msg SevWarning WarningWithoutFlag = Nothing
           flag_msg SevWarning (WarningWithFlags (wflag :| _)) =
             let name = NE.head (warnFlagNames wflag) in
             Just (col ("-W" ++ name) <+> warn_flag_grp (smallestWarningGroups wflag))
-          flag_msg SevWarning (WarningWithCategory cat) =
-            Just (coloured msg_colour (text "-W" <> ppr cat)
+          flag_msg SevWarning (WarningWithCategory cat'') =
+            Just (coloured msg_colour (text "-W" <> ppr cat'')
                       <+> warn_flag_grp smallestWarningGroupsForCategory)
           flag_msg SevWarning ErrorWithoutFlag =
             pprPanic "SevWarning with ErrorWithoutFlag" $
@@ -785,15 +785,15 @@ getSeverityColour severity = case severity of
   SevIgnore -> const mempty
 
 getCaretDiagnostic :: MessageClass -> SrcSpan -> IO SDoc
-getCaretDiagnostic msg_class (RealSrcSpan span _) =
-  caretDiagnostic <$> getSrcLine (srcSpanFile span) row
+getCaretDiagnostic msg_class (RealSrcSpan span' _) =
+  caretDiagnostic <$> getSrcLine (srcSpanFile span') row
   where
     getSrcLine fn i =
-      getLine i (unpackFS fn)
+      getLine' i (unpackFS fn)
         `catchException` \(_ :: IOError) ->
           pure Nothing
 
-    getLine i fn = do
+    getLine' i fn = do
       -- StringBuffer has advantages over readFile:
       -- (a) no lazy IO, otherwise IO exceptions may occur in pure code
       -- (b) always UTF-8, rather than some system-dependent encoding
@@ -811,9 +811,9 @@ getCaretDiagnostic msg_class (RealSrcSpan span _) =
     fix '\0' = '\xfffd'
     fix c    = c
 
-    row = srcSpanStartLine span
+    row = srcSpanStartLine span'
     rowStr = show row
-    multiline = row /= srcSpanEndLine span
+    multiline = row /= srcSpanEndLine span'
 
     caretDiagnostic Nothing = empty
     caretDiagnostic (Just srcLineWithNewline) =
@@ -843,9 +843,9 @@ getCaretDiagnostic msg_class (RealSrcSpan span _) =
 
         srcLine = filter (/= '\n') (expandTabs 8 0 srcLineWithNewline)
 
-        start = srcSpanStartCol span - 1
+        start = srcSpanStartCol span' - 1
         end | multiline = length srcLine
-            | otherwise = srcSpanEndCol span - 1
+            | otherwise = srcSpanEndCol span' - 1
         width = max 1 (end - start)
 
         marginWidth = length rowStr

@@ -34,8 +34,8 @@ main = do
 
   -- if the killThread below gets blocked for more than a second, then
   -- this thread will kill the main thread and the test will fail.
-  main <- myThreadId
-  _ <- forkIO $ do threadDelay 1000000; throwTo main (ErrorCall "still waiting")
+  main' <- myThreadId
+  _ <- forkIO $ do threadDelay 1000000; throwTo main' (ErrorCall "still waiting")
 
   yield
   threadDelay 500000

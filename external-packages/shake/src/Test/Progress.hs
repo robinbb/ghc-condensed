@@ -42,36 +42,36 @@ test build = do
     -- perfect functions should match perfectly
     xs <- prog [10,9..1]
     drop 2 xs === [8,7..1]
-    xs <- prog $ map (*5) [10,9..1]
-    drop 2 xs === [8,7..1]
-    xs <- prog $ map (*0.2) [10,9..1]
+    xs' <- prog $ map (*5) [10,9..1]
+    drop 2 xs' === [8,7..1]
+    xs'' <- prog $ map (*0.2) [10,9..1]
     let dp3 x = fromIntegral (round $ x * 1000 :: Int) / 1000
-    map dp3 (drop 2 xs) === [8,7..1]
+    map dp3 (drop 2 xs'') === [8,7..1]
 
     -- The properties below this line could be weakened
 
     -- increasing functions can't match
-    xs <- prog [5,6,7]
-    maybe (error "last: empty list") NE.last (NE.nonEmpty xs) === 7
+    xs1 <- prog [5,6,7]
+    maybe (error "last: empty list") NE.last (NE.nonEmpty xs1) === 7
 
     -- the first value must be plausible, or missing
-    xs <- prog [187]
-    assertBool (isNaN $ headErr xs) "No first value"
+    xs2 <- prog [187]
+    assertBool (isNaN $ headErr xs2) "No first value"
 
     -- desirable properties, could be weakened
-    xs <- progEx 2 $ 100:map (*2) [10,9..1]
-    drop 5 xs === [6,5..1]
-    xs <- progEx 1 [10,9,100,8,7,6,5,4,3,2,1]
-    assertBool (all ((<= 1.5) . abs) $ zipWith (-) (drop 5 xs) [6,5..1]) "Close"
+    xs3 <- progEx 2 $ 100:map (*2) [10,9..1]
+    drop 5 xs3 === [6,5..1]
+    xs4 <- progEx 1 [10,9,100,8,7,6,5,4,3,2,1]
+    assertBool (all ((<= 1.5) . abs) $ zipWith (-) (drop 5 xs4) [6,5..1]) "Close"
 
     -- if no progress is made, don't keep the time going up
-    xs <- prog [10,9,8,7,7,7,7,7]
-    drop 5 xs === [7,7,7]
+    xs5 <- prog [10,9,8,7,7,7,7,7]
+    drop 5 xs5 === [7,7,7]
 
     -- if the work rate changes, should somewhat reflect that
-    xs <- prog [10,9,8,7,6.5,6,5.5,5]
-    assertBool (maybe (error "last: empty list") NE.last (NE.nonEmpty xs) > 7.1) "Some discounting (factor=0 would give 7)"
+    xs6 <- prog [10,9,8,7,6.5,6,5.5,5]
+    assertBool (maybe (error "last: empty list") NE.last (NE.nonEmpty xs6) > 7.1) "Some discounting (factor=0 would give 7)"
 
-    xs <- listFiles $ shakeRoot </> "src/Test/Progress"
-    build $ ["--progress=replay=" ++ x | x <- xs, takeExtension x == ".prog"] ++
+    xs7 <- listFiles $ shakeRoot </> "src/Test/Progress"
+    build $ ["--progress=replay=" ++ x | x <- xs7, takeExtension x == ".prog"] ++
             ["--no-report","--report=-","--report=" ++ "progress.html"]

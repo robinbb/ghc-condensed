@@ -201,9 +201,9 @@ eval v = do
     True-> labelM v
     False-> do
       compress v
-      a   <- ancestorM v
+      a'   <- ancestorM v
       l   <- labelM v
-      la  <- labelM a
+      la  <- labelM a'
       sl  <- sdnoM l
       sla <- sdnoM la
       case sl <= sla of
@@ -217,15 +217,15 @@ compress v = do
   aa  <- ancestorM a
   when (aa /= n0) (do
     compress a
-    a   <- ancestorM v
-    aa  <- ancestorM a
+    a'   <- ancestorM v
+    aa'  <- ancestorM a'
     l   <- labelM v
-    la  <- labelM a
+    la  <- labelM a'
     sl  <- sdnoM l
     sla <- sdnoM la
     when (sla < sl)
       (store labelE v la)
-    store ancestorE v aa)
+    store ancestorE v aa')
 
 -----------------------------------------------------------------------------
 
@@ -255,14 +255,14 @@ link v w = do
                 store ancestorE s c
                 balance c
   s   <- balance w
-  lw  <- labelM w
+  lw'  <- labelM w
   zw  <- sizeM w
-  store labelE s lw
+  store labelE s lw'
   store sizeE v . (+zw) =<< sizeM v
-  let follow s =
-        when (s /= n0) (do
-          store ancestorE s v
-          follow =<< childM s)
+  let follow s' =
+        when (s' /= n0) (do
+          store ancestorE s' v
+          follow =<< childM s')
   zv  <- sizeM v
   follow =<< case zv < 2*zw of
               False-> return s
@@ -279,19 +279,19 @@ dfsDom i = do
   n0  <- zeroM
   r   <- rootM
   store parentE r n0
-  where go i = do
+  where go i' = do
           n <- nextM
-          store dfnE   i n
-          store sdnoE  i n
-          store ndfsE  n i
-          store labelE i i
-          ss <- succsM i
+          store dfnE   i' n
+          store sdnoE  i' n
+          store ndfsE  n i'
+          store labelE i' i'
+          ss <- succsM i'
           forM_ ss (\j-> do
             s <- sdnoM j
             case s==0 of
               False-> return()
               True-> do
-                store parentE j i
+                store parentE j i'
                 go j)
 
 -----------------------------------------------------------------------------
@@ -300,7 +300,7 @@ initEnv :: Rooted -> ST s (Env s)
 initEnv (r0,g0) = do
   -- CGraph renumbered to indices from 1 to |V|
   let (g,rnmap) = renum 1 g0
-      pred      = predG g -- reverse graph
+      pred'      = predG g -- reverse graph
       root      = rnmap WM.! r0 -- renamed root
       n         = IM.size g
       ns        = [0..n]
@@ -348,19 +348,19 @@ initEnv (r0,g0) = do
     ,sdnoE      = sdno
     ,sizeE      = size
     ,succE      = g
-    ,predE      = pred
+    ,predE      = pred'
     ,bucketE    = bucket
     ,domE       = doms})
 
 fromEnv :: Dom s [(Node,Node)]
 fromEnv = do
-  dom   <- gets domE
+  dom'   <- gets domE
   rn    <- gets rnE
   -- r     <- gets rootE
-  (_,n) <- st (getBounds dom)
+  (_,n) <- st (getBounds dom')
   forM [1..n] (\i-> do
     j <- st(rn!:i)
-    d <- st(dom!:i)
+    d <- st(dom'!:i)
     k <- st(rn!:d)
     return (j,k))
 
@@ -454,8 +454,8 @@ predG :: CGraph -> CGraph
 predG g = IM.unionWith IS.union (go g) g0
   where g0 = fmap (const mempty) g
         go = flip IM.foldrWithKey mempty (\i a m ->
-                foldl' (\m p -> IM.insertWith mappend p
-                                      (IS.singleton i) m)
+                foldl' (\m' p -> IM.insertWith mappend p
+                                      (IS.singleton i) m')
                         m
                        (IS.toList a))
 
@@ -463,8 +463,8 @@ predGW :: Graph -> Graph
 predGW g = WM.unionWith WS.union (go g) g0
   where g0 = fmap (const mempty) g
         go = flip WM.foldrWithKey mempty (\i a m ->
-                foldl' (\m p -> WM.insertWith mappend p
-                                      (WS.singleton i) m)
+                foldl' (\m' p -> WM.insertWith mappend p
+                                      (WS.singleton i) m')
                         m
                        (WS.toList a))
 
@@ -484,7 +484,7 @@ tip (Node a ts) = (a, ts)
 parents :: Tree a -> [(a, a)]
 parents (Node i xs) = p i xs
         ++ concatMap parents xs
-  where p i = fmap (flip (,) i . rootLabel)
+  where p i' = fmap (flip (,) i' . rootLabel)
 
 ancestors :: Tree a -> [(a, [a])]
 ancestors = go []
@@ -495,20 +495,19 @@ ancestors = go []
 
 asCGraph :: Tree Node -> Rooted
 asCGraph t@(Node a _) = let g = go t in (a, fromAdj g)
-  where go (Node a ts) = let as = (fst . unzip . fmap tip) ts
-                          in (a, as) : concatMap go ts
+  where go (Node a' ts) = let as = (fst . unzip . fmap tip) ts
+                          in (a', as) : concatMap go ts
 
 asTree :: Rooted -> Tree Node
 asTree (r,g) = let go a = Node a (fmap go ((WS.toList . f) a))
-                   f = (g !)
+                   f n = maybe mempty id (WM.lookup n g)
             in go r
-  where (!) g n = maybe mempty id (WM.lookup n g)
 
 
 reachable :: (Node -> NodeSet) -> (Node -> NodeSet)
 reachable f a = go (WS.singleton a) a
-  where go seen a = let s = f a
-                        as = WS.toList (s `WS.difference` seen)
+  where go seen a' = let s = f a'
+                         as = WS.toList (s `WS.difference` seen)
                     in foldl' go (s `WS.union` seen) as
 
 collectW :: (c -> c -> c)
@@ -526,14 +525,14 @@ collectW (<>) f g
 renum :: Int -> Graph -> (CGraph, NodeMap CNode)
 renum from = (\(_,m,g)->(g,m))
   . WM.foldrWithKey
-      (\i ss (!n,!env,!new)->
+      (\i ss (!n,!env,!new')->
           let (j,n2,env2) = go n env i
               (n3,env3,ss2) = WS.fold
-                (\k (!n,!env,!new)->
-                    case go n env k of
-                      (l,n2,env2)-> (n2,env2,l `IS.insert` new))
+                (\k (!n',!env',!new'')->
+                    case go n' env' k of
+                      (l,n2',env2')-> (n2',env2',l `IS.insert` new''))
                 (n2,env2,mempty) ss
-              new2 = IM.insertWith IS.union j ss2 new
+              new2 = IM.insertWith IS.union j ss2 new'
           in (n3,env3,new2)) (from,mempty,mempty)
   where go :: Int
            -> NodeMap CNode

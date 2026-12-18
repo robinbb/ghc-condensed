@@ -387,7 +387,7 @@ nonHdrSizeW :: SMRep -> WordOff
 nonHdrSizeW (HeapRep _ p np _) = p + np
 nonHdrSizeW (ArrayPtrsRep elems ct) = elems + ct
 nonHdrSizeW (SmallArrayPtrsRep elems) = elems
-nonHdrSizeW (ArrayWordsRep words) = words
+nonHdrSizeW (ArrayWordsRep words') = words'
 nonHdrSizeW (StackRep bs)      = length bs
 nonHdrSizeW (RTSRep _ rep)     = nonHdrSizeW rep
 
@@ -397,7 +397,7 @@ heapClosureSizeW profile rep = case rep of
    HeapRep _ p np ty       -> closureTypeHdrSize profile ty + p + np
    ArrayPtrsRep elems ct   -> arrPtrsHdrSizeW profile + elems + ct
    SmallArrayPtrsRep elems -> smallArrPtrsHdrSizeW profile + elems
-   ArrayWordsRep words     -> arrWordsHdrSizeW profile + words
+   ArrayWordsRep words'     -> arrWordsHdrSizeW profile + words'
    _                       -> panic "GHC.Runtime.Heap.Layout.heapClosureSize"
 
 closureTypeHdrSize :: Profile -> ClosureTypeInfo -> WordOff
@@ -555,7 +555,7 @@ instance Outputable SMRep where
 
    ppr (SmallArrayPtrsRep size) = text "SmallArrayPtrsRep" <+> ppr size
 
-   ppr (ArrayWordsRep words) = text "ArrayWordsRep" <+> ppr words
+   ppr (ArrayWordsRep words') = text "ArrayWordsRep" <+> ppr words'
 
    ppr (StackRep bs) = text "StackRep" <+> ppr bs
 

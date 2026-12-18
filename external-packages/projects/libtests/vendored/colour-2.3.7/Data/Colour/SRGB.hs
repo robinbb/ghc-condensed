@@ -136,18 +136,18 @@ sRGB24reads x@(hdx : tlx) =
      | otherwise = x
   readPair [] = []
   readPair [_] = []
-  readPair a = [(x,a1)|(x,"") <- readHex a0]
+  readPair a = [(x'',a1)|(x'',"") <- readHex a0]
    where
     (a0,a1) = splitAt 2 a
 
 -- |Read a colour in hexadecimal form, e.g. \"#00aaff\" or \"00aaff\"
 sRGB24read :: (Ord b, Floating b) => String -> (Colour b)
 sRGB24read x = case sRGB24reads x of
-  [(x,"")] -> x
+  [(x',"")] -> x'
   _ -> error "Data.Colour.SRGB.sRGB24read: no parse"
 
 -- |The sRGB colour space
 sRGBSpace :: (Ord a, Floating a) => RGBSpace a
-sRGBSpace = mkRGBSpace sRGBGamut transfer
+sRGBSpace = mkRGBSpace sRGBGamut transfer'
  where
-  transfer = TransferFunction transferFunction invTransferFunction (recip 2.2)
+  transfer' = TransferFunction transferFunction invTransferFunction (recip 2.2)

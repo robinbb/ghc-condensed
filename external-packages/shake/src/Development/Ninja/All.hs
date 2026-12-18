@@ -17,7 +17,7 @@ import Prelude (Integral(div), Num((+), (-)), error, even, subtract)
 import Development.Ninja.Env
 import Development.Ninja.Type
 import Development.Ninja.Parse
-import Development.Shake hiding (addEnv)
+import Development.Shake hiding (addEnv, phonys)
 import Development.Shake.Classes
 import qualified Data.ByteString as BS8
 import qualified Data.ByteString.Char8 as BS
@@ -50,21 +50,21 @@ runNinja :: IO () -> FilePath -> [String] -> Maybe String -> IO (Maybe (Rules ()
 runNinja _ file args (Just "compdb") = do
     dir <- getCurrentDirectory
     Ninja{..} <- parse file =<< newEnv
-    rules<- pure $ Map.fromList [r | r <- rules, BS.unpack (fst r) `elem` args]
+    rules'<- pure $ Map.fromList [r | r <- rules, BS.unpack (fst r) `elem` args]
     -- the build items are generated in reverse order, hence the reverse
-    let xs = [(a,b,file,rule) | (a,b@Build{..}) <- reverse $ multiples ++ map (first pure) singles
-                              , Just rule <- [Map.lookup ruleName rules], file:_ <- [depsNormal]]
-    xs <- forM xs $ \(out,Build{..},file,Rule{..}) -> do
+    let xs = [(a,b,file',rule) | (a,b@Build{..}) <- reverse $ multiples ++ map (first pure) singles
+                              , Just rule <- [Map.lookup ruleName rules'], file':_ <- [depsNormal]]
+    xs' <- forM xs $ \(out,Build{..},file'',Rule{..}) -> do
         -- the order of adding new environment variables matters
-        env <- scopeEnv env
-        addEnv env (BS.pack "out") (BS.unwords $ map quote out)
-        addEnv env (BS.pack "in") (BS.unwords $ map quote depsNormal)
-        addEnv env (BS.pack "in_newline") (BS.unlines depsNormal)
-        forM_ buildBind $ \(a,b) -> addEnv env a b
-        addBinds env ruleBind
-        commandline <- fmap BS.unpack $ askVar env $ BS.pack "command"
-        pure $ CompDb dir commandline $ BS.unpack file
-    putStr $ printCompDb xs
+        env' <- scopeEnv env
+        addEnv env' (BS.pack "out") (BS.unwords $ map quote out)
+        addEnv env' (BS.pack "in") (BS.unwords $ map quote depsNormal)
+        addEnv env' (BS.pack "in_newline") (BS.unlines depsNormal)
+        forM_ buildBind $ \(a,b) -> addEnv env' a b
+        addBinds env' ruleBind
+        commandline <- fmap BS.unpack $ askVar env' $ BS.pack "command"
+        pure $ CompDb dir commandline $ BS.unpack file''
+    putStr $ printCompDb xs'
     pure Nothing
 
 runNinja _ _ _ (Just x) = errorIO $ "Unknown tool argument, expected 'compdb', got " ++ x
@@ -73,12 +73,12 @@ runNinja restart file args Nothing = do
     addTiming "Ninja parse"
     ninja@Ninja{..} <- parse file =<< newEnv
     pure $ Just $ do
-        phonys<- pure $ Map.fromList phonys
-        needDeps<- pure $ needDeps ninja phonys -- partial application
-        singles<- pure $ Map.fromList $ map (first filepathNormalise) singles
-        multiples<- pure $ Map.fromList [(x,(xs,b)) | (xs,b) <- map (first $ map filepathNormalise) multiples, x <- xs]
-        rules<- pure $ Map.fromList rules
-        pools <- fmap Map.fromList $ forM ((BS.pack "console",1):pools) $ \(name,depth) ->
+        phonys'<- pure $ Map.fromList phonys
+        needDeps'<- pure $ needDeps ninja phonys' -- partial application
+        singles'<- pure $ Map.fromList $ map (first filepathNormalise) singles
+        multiples'<- pure $ Map.fromList [(x,(xs,b)) | (xs,b) <- map (first $ map filepathNormalise) multiples, x <- xs]
+        rules'<- pure $ Map.fromList rules
+        pools' <- fmap Map.fromList $ forM ((BS.pack "console",1):pools) $ \(name,depth) ->
             (name,) <$> newResource (BS.unpack name) depth
 
         action $ do
@@ -89,16 +89,16 @@ runNinja restart file args Nothing = do
             if before /= after then
                 runAfter restart
              else
-                needBS $ concatMap (resolvePhony phonys) $
+                needBS $ concatMap (resolvePhony phonys') $
                     if not $ null args then map BS.pack args
                     else if not $ null defaults then defaults
-                    else Map.keys singles ++ Map.keys multiples
+                    else Map.keys singles' ++ Map.keys multiples'
 
-        (\x -> map BS.unpack . fst <$> Map.lookup (BS.pack x) multiples) &?> \out -> let out2 = map BS.pack out in
-            build needDeps phonys rules pools out2 $ snd $ multiples Map.! headErr out2
+        (\x -> map BS.unpack . fst <$> Map.lookup (BS.pack x) multiples') &?> \out -> let out2 = map BS.pack out in
+            build needDeps' phonys' rules' pools' out2 $ snd $ multiples' Map.! headErr out2
 
-        (flip Map.member singles . BS.pack) ?> \out -> let out2 = BS.pack out in
-            build needDeps phonys rules pools [out2] $ singles Map.! out2
+        (flip Map.member singles' . BS.pack) ?> \out -> let out2 = BS.pack out in
+            build needDeps' phonys' rules' pools' [out2] $ singles' Map.! out2
 
 
 resolvePhony :: Map.HashMap Str [Str] -> Str -> [Str]
@@ -117,27 +117,27 @@ quote x | BS.any isSpace x = let q = BS.singleton '\"' in BS.concat [q,x,q]
 
 
 build :: (Build -> [Str] -> Action ()) -> Map.HashMap Str [Str] -> Map.HashMap Str Rule -> Map.HashMap Str Resource -> [Str] -> Build -> Action ()
-build needDeps phonys rules pools out build@Build{..} = do
-    needBS $ concatMap (resolvePhony phonys) $ depsNormal ++ depsImplicit
-    orderOnlyBS $ concatMap (resolvePhony phonys) depsOrderOnly
+build needDeps' phonys' rules pools out build'@Build{..} = do
+    needBS $ concatMap (resolvePhony phonys') $ depsNormal ++ depsImplicit
+    orderOnlyBS $ concatMap (resolvePhony phonys') depsOrderOnly
     case Map.lookup ruleName rules of
         Nothing -> liftIO $ errorIO $ "Ninja rule named " ++ BS.unpack ruleName ++ " is missing, required to build " ++ BS.unpack (BS.unwords out)
         Just Rule{..} -> do
-            env <- liftIO $ scopeEnv env
+            env' <- liftIO $ scopeEnv env
             liftIO $ do
                 -- the order of adding new environment variables matters
-                addEnv env (BS.pack "out") (BS.unwords $ map quote out)
-                addEnv env (BS.pack "in") (BS.unwords $ map quote depsNormal)
-                addEnv env (BS.pack "in_newline") (BS.unlines depsNormal)
-                forM_ buildBind $ \(a,b) -> addEnv env a b
-                addBinds env ruleBind
+                addEnv env' (BS.pack "out") (BS.unwords $ map quote out)
+                addEnv env' (BS.pack "in") (BS.unwords $ map quote depsNormal)
+                addEnv env' (BS.pack "in_newline") (BS.unlines depsNormal)
+                forM_ buildBind $ \(a,b) -> addEnv env' a b
+                addBinds env' ruleBind
 
-            applyRspfile env $ do
-                commandline <- liftIO $ fmap BS.unpack $ askVar env $ BS.pack "command"
-                depfile <- liftIO $ fmap BS.unpack $ askVar env $ BS.pack "depfile"
-                deps <- liftIO $ fmap BS.unpack $ askVar env $ BS.pack "deps"
-                description <- liftIO $ fmap BS.unpack $ askVar env $ BS.pack "description"
-                pool <- liftIO $ askVar env $ BS.pack "pool"
+            applyRspfile env' $ do
+                commandline <- liftIO $ fmap BS.unpack $ askVar env' $ BS.pack "command"
+                depfile <- liftIO $ fmap BS.unpack $ askVar env' $ BS.pack "depfile"
+                deps <- liftIO $ fmap BS.unpack $ askVar env' $ BS.pack "deps"
+                description <- liftIO $ fmap BS.unpack $ askVar env' $ BS.pack "description"
+                pool <- liftIO $ askVar env' $ BS.pack "pool"
 
                 let withPool :: Action a -> Action a
                     withPool act = case Map.lookup pool pools of
@@ -150,37 +150,37 @@ build needDeps phonys rules pools out build@Build{..} = do
                 if deps == "msvc" then do
                     Stdout stdout <- withPool $ command cmdOpts cmdProg cmdArgs
                     prefix <- liftIO $ fmap (fromMaybe $ BS.pack "Note: including file: ") $
-                                       askEnv env $ BS.pack "msvc_deps_prefix"
-                    needDeps build $ parseShowIncludes prefix $ BS.pack stdout
+                                       askEnv env' $ BS.pack "msvc_deps_prefix"
+                    needDeps' build' $ parseShowIncludes prefix $ BS.pack stdout
                  else
                     withPool $ command_ cmdOpts cmdProg cmdArgs
                 when (depfile /= "") $ do
                     when (deps /= "gcc") $ need [depfile]
                     depsrc <- liftIO $ BS.readFile depfile
-                    needDeps build $ concatMap snd $ parseMakefile depsrc
+                    needDeps' build' $ concatMap snd $ parseMakefile depsrc
                     -- correct as per the Ninja spec, but breaks --skip-commands
                     -- when (deps == "gcc") $ liftIO $ removeFile depfile
 
 
 needDeps :: Ninja -> Map.HashMap Str [Str] -> Build -> [Str] -> Action ()
-needDeps Ninja{..} phonysMp = \build xs -> do -- eta reduced so 'builds' is shared
+needDeps Ninja{..} phonysMp = \build' xs -> do -- eta reduced so 'builds' is shared
     opts <- getShakeOptions
     if isNothing $ shakeLint opts then needBS xs else do
         neededBS xs
         -- now try and statically validate needed will never fail
         -- first find which dependencies are generated files
-        xs<- pure $ filter (`Map.member` builds) xs
+        xs'<- pure $ filter (`Map.member` builds) xs
         -- now try and find them as dependencies
         -- performance note: allDependencies generates lazily, and difference consumes lazily,
         -- with the property that in the common case it won't generate much of the list at all
-        let bad = xs `difference` allDependencies build
+        let bad = xs' `difference` allDependencies build'
         case bad of
             [] -> pure ()
-            xs -> throwM $ errorStructured
+            xs'' -> throwM $ errorStructured
                 ("Lint checking error - " ++
-                    (if length xs == 1 then "file in deps is" else "files in deps are") ++
+                    (if length xs'' == 1 then "file in deps is" else "files in deps are") ++
                     " generated and not a pre-dependency")
-                [("File", Just $ BS.unpack x) | x <- xs]
+                [("File", Just $ BS.unpack x) | x <- xs'']
                 ""
     where
         builds :: Map.HashMap FileStr Build
@@ -191,10 +191,10 @@ needDeps Ninja{..} phonysMp = \build xs -> do -- eta reduced so 'builds' is shar
         difference [] _ = []
         difference xs ys = f (Set.fromList xs) ys
             where
-                f xs [] = Set.toList xs
-                f xs (y:ys)
-                    | y `Set.member` xs = let xs2 = Set.delete y xs in if Set.null xs2 then [] else f xs2 ys
-                    | otherwise = f xs ys
+                f xs1 [] = Set.toList xs1
+                f xs3 (y:ys')
+                    | y `Set.member` xs3 = let xs2 = Set.delete y xs3 in if Set.null xs2 then [] else f xs2 ys'
+                    | otherwise = f xs3 ys'
 
         -- find all dependencies of a rule, no duplicates, with all dependencies of this rule listed first
         allDependencies :: Build -> [FileStr]
@@ -265,11 +265,11 @@ toCommand s
         -- Using the "cmd" program adds overhead (I measure 7ms), and a limit of 8191 characters,
         -- but is the most robust, requiring no additional escaping.
         ([Shell], s, [])
-    | (cmd,s) <- word1 s, upper cmd `elem` ["CMD","CMD.EXE"], ("/c",s) <- word1 s =
+    | (cmd',s') <- word1 s, upper cmd' `elem` ["CMD","CMD.EXE"], ("/c",s'') <- word1 s' =
         -- Given "cmd.exe /c <something>" we translate to Shell, which adds cmd.exe
         -- (looked up on the current path) and /c to the front. CMake uses this rule a lot.
         -- Adding quotes around pieces are /c goes very wrong.
-        ([Shell], s, [])
+        ([Shell], s'', [])
     | otherwise =
         -- It's a long command line which doesn't call "cmd /c". We reverse the escaping
         -- Haskell applies, but each argument will still gain quotes around it.
@@ -293,9 +293,9 @@ splitArgs = f Gap
         f Word (x:xs) | isSpace x = [] : f Gap xs
         f Quot ('\"':xs) = [] : f Gap xs
         f s ('\\':xs) | (length -> a, b) <- span (== '\\') xs = case b of
-            '\"':xs | even a -> add (replicate (a `div` 2) '\\' ++ "\"") $ f s xs
-                    | otherwise -> add (replicate ((a+1) `div` 2) '\\') $ f s ('\"':xs)
-            xs -> add (replicate (a+1) '\\') $ f s xs
+            '\"':xs' | even a -> add (replicate (a `div` 2) '\\' ++ "\"") $ f s xs'
+                    | otherwise -> add (replicate ((a+1) `div` 2) '\\') $ f s ('\"':xs')
+            xs'' -> add (replicate (a+1) '\\') $ f s xs''
         f s (x:xs) = add [x] $ f s xs
         f _ [] = [[]]
 

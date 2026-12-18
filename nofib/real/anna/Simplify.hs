@@ -69,8 +69,8 @@ siHOpt_meet :: [HExpr Naam] -> HExpr Naam
 
 siHOpt_meet es
    = let presimplified = map siHOpt es
-         litsplit (lits, nonlits) (HPoint p) = (p:lits, nonlits)
-         litsplit (lits, nonlits) other      = (lits, other:nonlits)
+         litsplit (lits', nonlits') (HPoint p) = (p:lits', nonlits')
+         litsplit (lits'', nonlits'') other      = (lits'', other:nonlits'')
          (lits, nonlits) = foldl litsplit ([],[]) presimplified
          onelit = foldr1 (\/) lits
      in

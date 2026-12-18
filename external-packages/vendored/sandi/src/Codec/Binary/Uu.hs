@@ -184,7 +184,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = uuEncodePart bs
-        final = case uuEncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
+        final = case uuEncodeFinal rest of { Just final' -> final'; _ -> error "encode: unexpected value" }
 
 -- | Convenience function that combines 'uu_decode_part' and
 -- 'uu_decode_final' to decode a complete string.

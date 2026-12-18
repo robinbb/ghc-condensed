@@ -68,10 +68,10 @@ assignArgumentsPos profile off conv arg_ty reps = (stk_off, assignments)
       assignments = reg_assts ++ stk_assts
 
       assign_regs assts []     _    = (assts, [])
-      assign_regs assts (r:rs) regs | isVecType ty   = vec
-                                    | isFloatType ty = float
-                                    | otherwise      = int
-        where vec = case regs of
+      assign_regs assts (r:rs) regs'' | isVecType ty   = vec'
+                                    | isFloatType ty = float'
+                                    | otherwise      = int'
+        where vec' = case regs'' of
                       AvailRegs vs fs ds ls (s:ss)
                         | passVectorInReg w profile
                           -> let reg_class = case w of
@@ -81,7 +81,7 @@ assignArgumentsPos profile off conv arg_ty reps = (stk_off, assignments)
                                     _    -> panic "CmmCallConv.assignArgumentsPos: Invalid vector width"
                               in k (RegisterParam (reg_class s), AvailRegs vs fs ds ls ss)
                       _ -> (assts, r:rs)
-              float = case (w, regs) of
+              float' = case (w, regs'') of
                         (W32, AvailRegs vs fs ds ls (s:ss))
                             | passFloatInXmm          -> k (RegisterParam (FloatReg s), AvailRegs vs fs ds ls ss)
                         (W32, AvailRegs vs (f:fs) ds ls ss)
@@ -91,7 +91,7 @@ assignArgumentsPos profile off conv arg_ty reps = (stk_off, assignments)
                         (W64, AvailRegs vs fs (d:ds) ls ss)
                             | not passFloatInXmm      -> k (RegisterParam d, AvailRegs vs fs ds ls ss)
                         _ -> (assts, (r:rs))
-              int = case (w, regs) of
+              int' = case (w, regs'') of
                       (W128, _) -> panic "W128 unsupported register type"
                       (_, AvailRegs (v:vs) fs ds ls ss) | widthInBits w <= widthInBits (wordWidth platform)
                           -> k (RegisterParam v, AvailRegs vs fs ds ls ss)
@@ -128,11 +128,11 @@ assignStack :: Platform -> ByteOff -> (a -> CmmType) -> [a]
                )
 assignStack platform offset arg_ty args = assign_stk offset [] (reverse args)
  where
-      assign_stk offset assts [] = (offset, assts)
-      assign_stk offset assts (r:rs)
+      assign_stk offset' assts [] = (offset', assts)
+      assign_stk offset'' assts (r:rs)
         = assign_stk off' ((r, StackParam off') : assts) rs
         where w    = typeWidth (arg_ty r)
-              off' = offset + size
+              off' = offset'' + size
               -- Stack arguments always take a whole number of words, we never
               -- pack them unlike constructor fields.
               size = roundUpToWords platform (widthInBytes w)
@@ -269,9 +269,9 @@ allArgRegsCover :: Platform
                     -- ^ which kinds of registers do we want to cover?
                 -> [GlobalReg]
 allArgRegsCover platform argRegs =
-  nub (node : realArgRegsCover platform argRegs)
+  nub (node' : realArgRegsCover platform argRegs)
   where
-    node = VanillaReg 1
+    node' = VanillaReg 1
 
 {- Note [realArgRegsCover]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

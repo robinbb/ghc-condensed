@@ -508,7 +508,7 @@ functorLikeTraverse var (FT { ft_triv = caseTrivial,     ft_var = caseVar
        -> Type
        -> (a, Bool)   -- (result of type a, does type contain var)
 
-    go co ty | Just ty' <- coreView ty = go co ty'
+    go co ty'' | Just ty' <- coreView ty'' = go co ty'
     go co (TyVarTy    v) | v == var = (if co then caseCoVar else caseVar,True)
     go co (FunTy { ft_arg = x, ft_res = y, ft_af = af })
        | isInvisibleFunArg af = go co y
@@ -519,13 +519,13 @@ functorLikeTraverse var (FT { ft_triv = caseTrivial,     ft_var = caseVar
                          | yc = (caseTyApp x y yr, True)
         where (_, xc) = go co x
               (yr,yc) = go co y
-    go co ty@(TyConApp con args)
+    go co ty1@(TyConApp con args)
        | not (or xcs)     = (caseTrivial, False)   -- Variable does not occur
        -- At this point we know that xrs, xcs is not empty,
        -- and at least one xr is True
        | isTupleTyCon con = (caseTuple con xrs, True)
        | or (NE.init (expectNonEmpty xcs))    = (caseWrongArg, True)         -- T (..var..)    ty
-       | Just (fun_ty, arg_ty) <- splitAppTy_maybe ty    -- T (..no var..) ty
+       | Just (fun_ty, arg_ty) <- splitAppTy_maybe ty1    -- T (..no var..) ty
                           = (caseTyApp fun_ty arg_ty (NE.last (expectNonEmpty xrs)), True)
        | otherwise        = (caseWrongArg, True)   -- Non-decomposable (eg type function)
        where

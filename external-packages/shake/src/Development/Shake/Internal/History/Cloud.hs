@@ -60,8 +60,8 @@ laterFence fence = do
 
 newCloud :: (Locked () -> IO ()) -> Map.HashMap TypeRep (BinaryOp Key) -> Ver -> [(TypeRep, Ver)] -> [String] -> Maybe (IO Cloud)
 newCloud relock binop globalVer ruleVer urls = flip fmap (if null urls then Nothing else connect $ maybe (error "last: empty list") NE.last (NE.nonEmpty urls)) $ \conn -> do
-    conn <- conn
-    server <- newServer conn binop globalVer
+    conn' <- conn
+    server <- newServer conn' binop globalVer
     fence <- newLaterFence relock 10 Map.empty $ do
         xs <- serverAllKeys server ruleVer
         pure $ Map.fromList [(k,(v,ds,test)) | (k,v,ds,test) <- xs]

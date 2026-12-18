@@ -66,15 +66,15 @@ main = do
     logger <- getLogger
 
     -- Add 'template-haskell' dependency
-    (dflags, _, _) <- parseDynamicFlags logger dflags [noLoc "-package template-haskell"]
-    setSessionDynFlags dflags
+    (dflags', _, _) <- parseDynamicFlags logger dflags [noLoc "-package template-haskell"]
+    setSessionDynFlags dflags'
 
     let modName = mkModuleName "T26910_Input"
-        m = mkModule (RealUnit (Definite (homeUnitId_ dflags))) modName
+        m = mkModule (RealUnit (Definite (homeUnitId_ dflags'))) modName
     addTarget Target
       { targetId           = TargetModule modName
       , targetAllowObjCode = True
-      , targetUnitId       = homeUnitId_ dflags
+      , targetUnitId       = homeUnitId_ dflags'
       , targetContents     = Nothing
       }
     _ <- load LoadAllTargets
@@ -83,7 +83,7 @@ main = do
     tc     <- typecheckModule StartAndStopTcMPlugins parsed
 
     let tcSrc = tm_typechecked_source tc
-        check name = liftIO $ checkBinding dflags name tcSrc
+        check name = liftIO $ checkBinding dflags' name tcSrc
 
     check "e_reccon"    -- RecordCon
     check "e_negapp"    -- NegApp

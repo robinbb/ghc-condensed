@@ -79,7 +79,7 @@ resolveVisibility kind ty_args
 
     go env (TyVarTy tv) ts
       | Just ki <- lookupTyVar env tv = go env ki ts
-    go env kind (t:ts) = (True, t) : (go env kind ts) -- Ill-kinded
+    go env kind' (t:ts) = (True, t) : (go env kind' ts) -- Ill-kinded
 
 foldType :: (HieType a -> a) -> HieTypeFix -> a
 foldType f (Roll t) = f $ fmap (foldType f) t
@@ -108,14 +108,14 @@ data EvidenceInfo a
   } deriving (Eq, Functor)
 
 instance Ord a => Ord (EvidenceInfo a) where
-  compare (EvidenceInfo name span typ dets) (EvidenceInfo name' span' typ' dets') =
+  compare (EvidenceInfo name span'' typ dets) (EvidenceInfo name' span' typ' dets') =
     case stableNameCmp name name' of
-      EQ -> compare (span, typ, dets) (span', typ', dets')
+      EQ -> compare (span'', typ, dets) (span', typ', dets')
       r -> r
 
 instance (Outputable a) => Outputable (EvidenceInfo a) where
-  ppr (EvidenceInfo name span typ dets) =
-    hang (ppr name <+> text "at" <+> ppr span O.<> text ", of type:" <+> ppr typ) 4 $
+  ppr (EvidenceInfo name span' typ dets) =
+    hang (ppr name <+> text "at" <+> ppr span' O.<> text ", of type:" <+> ppr typ) 4 $
       pdets $$ (pprDefinedAt name)
     where
       pdets = case dets of
@@ -132,21 +132,21 @@ getEvidenceTreesAtPoint hf refmap point =
 getEvidenceTree :: RefMap a -> Name -> Maybe (Tree.Tree (EvidenceInfo a))
 getEvidenceTree refmap var = go emptyNameSet var
   where
-    go seen var
-      | var `elemNameSet` seen = Nothing
+    go seen var'
+      | var' `elemNameSet` seen = Nothing
       | otherwise = do
-          xs <- M.lookup (Right var) refmap
+          xs <- M.lookup (Right var') refmap
           case find (any isEvidenceBind . identInfo . snd) xs of
             Just (sp,dets) -> do
               typ <- identType dets
               (evdet,children) <- getFirst $ foldMap First $ do
                  det <- S.toList $ identInfo dets
                  case det of
-                   EvidenceVarBind src@(EvLetBind (getEvBindDeps -> xs)) scp spn ->
-                     pure $ Just ((src,scp,spn),mapMaybe (go $ extendNameSet seen var) xs)
+                   EvidenceVarBind src@(EvLetBind (getEvBindDeps -> xs')) scp spn ->
+                     pure $ Just ((src,scp,spn),mapMaybe (go $ extendNameSet seen var') xs')
                    EvidenceVarBind src scp spn -> pure $ Just ((src,scp,spn),[])
                    _ -> pure Nothing
-              pure $ Tree.Node (EvidenceInfo var sp typ (Just evdet)) children
+              pure $ Tree.Node (EvidenceInfo var' sp typ (Just evdet)) children
             -- It is externally bound
             Nothing -> getFirst $ foldMap First $ do
               (sp,dets) <- xs
@@ -154,7 +154,7 @@ getEvidenceTree refmap var = go emptyNameSet var
                 then do
                   case identType dets of
                     Nothing -> pure Nothing
-                    Just typ -> pure $ Just $ Tree.Node (EvidenceInfo var sp typ Nothing) []
+                    Just typ -> pure $ Just $ Tree.Node (EvidenceInfo var' sp typ Nothing) []
                 else pure Nothing
 
 hieTypeToIface :: HieTypeFix -> IfaceType
@@ -166,7 +166,7 @@ hieTypeToIface = foldType go
     go (HForAllTy ((n,k),af) t) = let b = (mkIfLclName (occNameFS $ getOccName n), k)
                                   in IfaceForAllTy (Bndr (IfaceTvBndr b) (IfaceForAllTyFlag af)) t
     go (HFunTy w a b)   = IfaceFunTy visArgTypeLike   w       a    b
-    go (HQualTy pred b) = IfaceFunTy invisArgTypeLike many_ty pred b
+    go (HQualTy pred' b) = IfaceFunTy invisArgTypeLike many_ty pred' b
     go (HCastTy a) = a
     go HCoercionTy = IfaceTyVar (mkIfLclName "<coercion type>")
     go (HTyConApp a xs) = IfaceTyConApp a (hieToIfaceArgs xs)
@@ -176,8 +176,8 @@ hieTypeToIface = foldType go
     hieToIfaceArgs (HieArgs xs) = go' xs
       where
         go' [] = IA_Nil
-        go' ((True ,x):xs) = IA_Arg x (IfaceForAllTyFlag Required) $ go' xs
-        go' ((False,x):xs) = IA_Arg x (IfaceForAllTyFlag Specified) $ go' xs
+        go' ((True ,x):xs') = IA_Arg x (IfaceForAllTyFlag Required) $ go' xs'
+        go' ((False,x):xs'') = IA_Arg x (IfaceForAllTyFlag Specified) $ go' xs''
 
 data HieTypeState
   = HTS
@@ -208,7 +208,7 @@ compressTypes asts = (a, arr)
 recoverFullType :: TypeIndex -> A.Array TypeIndex HieTypeFlat -> HieTypeFix
 recoverFullType i m = go i
   where
-    go i = Roll $ fmap go (m A.! i)
+    go i' = Roll $ fmap go (m A.! i')
 
 getTypeIndex :: Type -> State HieTypeState TypeIndex
 getTypeIndex t
@@ -220,10 +220,10 @@ getTypeIndex t
           ht <- go t
           extendHTS t ht
   where
-    extendHTS t ht = do
+    extendHTS t' ht = do
       i <- freshTypeIndex
       modify $ \(HTS tm tt fi) ->
-        HTS (extendTypeMap tm t i) (IM.insert i ht tt) fi
+        HTS (extendTypeMap tm t' i) (IM.insert i ht tt) fi
       return i
 
     go (TyVarTy v) = return $ HTyVarTy $ varName v
@@ -237,9 +237,9 @@ getTypeIndex t
       let visArgs = HieArgs $ resolveVisibility (tyConKind f) xs
       is <- mapM getTypeIndex visArgs
       return $ HTyConApp (toIfaceTyCon f) is
-    go (ForAllTy (Bndr v a) t) = do
+    go (ForAllTy (Bndr v a) t'') = do
       k <- getTypeIndex (varType v)
-      i <- getTypeIndex t
+      i <- getTypeIndex t''
       return $ HForAllTy ((varName v,k),a) i
     go (FunTy { ft_af = af, ft_mult = w, ft_arg = a, ft_res = b }) = do
       ai <- getTypeIndex a
@@ -249,8 +249,8 @@ getTypeIndex t
                then assert (isManyTy w) $ HQualTy ai bi
                else                       HFunTy wi ai bi
     go (LitTy a) = return $ HLitTy $ toIfaceTyLit a
-    go (CastTy t _) = do
-      i <- getTypeIndex t
+    go (CastTy t1 _) = do
+      i <- getTypeIndex t1
       return $ HCastTy i
     go (CoercionTy _) = return HCoercionTy
 
@@ -277,7 +277,7 @@ resolveTyVarScopeLocal ast asts = go ast
         , Just binding <- [getNameBindingInClass name sp asts]
         ]
     resolveScope scope = scope
-    go (Node info span children) = Node info' span $ map go children
+    go (Node info span' children) = Node info' span' $ map go children
       where
         info' = SourcedNodeInfo (updateNodeInfo <$> getSourcedNodeInfo info)
         updateNodeInfo i = i { nodeIdentifiers = idents }
@@ -419,7 +419,7 @@ combineAst :: HieAST Type -> HieAST Type -> HieAST Type
 combineAst a@(Node aInf aSpn xs) b@(Node bInf bSpn ys)
   | aSpn == bSpn = Node (aInf `combineSourcedNodeInfo` bInf) aSpn (mergeAsts xs ys)
   | aSpn `containsSpan` bSpn = combineAst b a
-combineAst a (Node xs span children) = Node xs span (insertAst a children)
+combineAst a (Node xs span' children) = Node xs span' (insertAst a children)
 
 -- | Insert an AST in a sorted list of disjoint Asts
 insertAst :: HieAST Type -> [HieAST Type] -> [HieAST Type]
@@ -445,12 +445,12 @@ combineNodeInfo :: NodeInfo Type -> NodeInfo Type -> NodeInfo Type
   NodeInfo (S.union as bs) (mergeSorted ai bi) (M.unionWith (<>) ad bd)
   where
     mergeSorted :: [Type] -> [Type] -> [Type]
-    mergeSorted la@(a:as) lb@(b:bs) = case nonDetCmpType a b of
-                                        LT -> a : mergeSorted as lb
-                                        EQ -> a : mergeSorted as bs
-                                        GT -> b : mergeSorted la bs
-    mergeSorted as [] = as
-    mergeSorted [] bs = bs
+    mergeSorted la@(a:as') lb@(b:bs') = case nonDetCmpType a b of
+                                        LT -> a : mergeSorted as' lb
+                                        EQ -> a : mergeSorted as' bs'
+                                        GT -> b : mergeSorted la bs'
+    mergeSorted as'' [] = as''
+    mergeSorted [] bs'' = bs''
 
 
 {- | Merge two sorted, disjoint lists of ASTs, combining when necessary.
@@ -530,14 +530,14 @@ simpleNodeInfo :: FastString -> FastString -> NodeInfo a
 simpleNodeInfo cons typ = NodeInfo (S.singleton (NodeAnnotation cons typ)) [] M.empty
 
 locOnly :: Monad m => SrcSpan -> ReaderT NodeOrigin m [HieAST a]
-locOnly s | (RealSrcSpan span _) <- s = mk_node span
-          | (GeneratedSrcSpan (OrigSpan span)) <- s = mk_node span
+locOnly s | (RealSrcSpan span' _) <- s = mk_node span'
+          | (GeneratedSrcSpan (OrigSpan span'')) <- s = mk_node span''
           | otherwise = pure []
   where
-    mk_node span = do
+    mk_node span1 = do
       org <- ask
       let e = mkSourcedNodeInfo org $ emptyNodeInfo
-      pure [Node e span []]
+      pure [Node e span1 []]
 
 locOnlyE :: Monad m => EpaLocation -> ReaderT NodeOrigin m [HieAST a]
 locOnlyE (EpaSpan s) = locOnly s
@@ -578,14 +578,14 @@ makeNode
 makeNode x spn = do
   org <- ask
   pure $ case spn of
-    RealSrcSpan span _ -> mk_node span org
-    GeneratedSrcSpan (OrigSpan span) -> mk_node span org
+    RealSrcSpan span' _ -> mk_node span' org
+    GeneratedSrcSpan (OrigSpan span'') -> mk_node span'' org
     GeneratedSrcSpan{} -> []
     UnhelpfulSpan{} -> []
   where
     cons = mkFastString . show . toConstr $ x
     typ = mkFastString . show . typeRepTyCon . typeOf $ x
-    mk_node span org = [Node (mkSourcedNodeInfo org $ simpleNodeInfo cons typ) span []]
+    mk_node span1 org = [Node (mkSourcedNodeInfo org $ simpleNodeInfo cons typ) span1 []]
 
 {-# INLINEABLE makeTypeNodeA #-}
 makeTypeNodeA
@@ -606,11 +606,11 @@ makeTypeNode
 makeTypeNode x spn etyp = do
   org <- ask
   pure $ case spn of
-    RealSrcSpan span _ -> mk_node span org
-    GeneratedSrcSpan (OrigSpan span) -> mk_node span org
+    RealSrcSpan span' _ -> mk_node span' org
+    GeneratedSrcSpan (OrigSpan span'') -> mk_node span'' org
     GeneratedSrcSpan{} -> []
     UnhelpfulSpan{} -> []
   where
     cons = mkFastString . show . toConstr $ x
     typ = mkFastString . show . typeRepTyCon . typeOf $ x
-    mk_node span org = [Node (mkSourcedNodeInfo org $ NodeInfo (S.singleton (NodeAnnotation cons typ)) [etyp] M.empty) span []]
+    mk_node span1 org = [Node (mkSourcedNodeInfo org $ NodeInfo (S.singleton (NodeAnnotation cons typ)) [etyp] M.empty) span1 []]

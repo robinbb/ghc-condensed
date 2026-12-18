@@ -18,8 +18,8 @@ g :: Int -> [Int] -> Int
 g x ys = h ys
   where
     h [] = 0
-    h (y:ys) = case SP x 27 of
-      u -> if f u u y then x else x + h ys
+    h (y:ys') = case SP x 27 of
+      u -> if f u u y then x else x + h ys'
 
 main :: IO ()
 main = print (g undefined [])

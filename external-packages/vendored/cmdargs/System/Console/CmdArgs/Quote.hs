@@ -77,8 +77,8 @@ import Data.Data
 import Data.Maybe
 import System.Console.CmdArgs.Implicit
 
-stub name = error $
-    "System.Console.CmdArgs.Quote." ++ name ++
+stub name' = error $
+    "System.Console.CmdArgs.Quote." ++ name' ++
     ": this function is provided only for use inside cmdArgsQuote, and should never be called"
 
 -- | Version of '&=' without a 'Data' context, only to be used within 'cmdArgsQuote'.
@@ -106,8 +106,8 @@ enum# = stub "enum#"
 --   For details see "System.Console.CmdArgs.Quote".
 cmdArgsQuote :: Q [Dec] -> Q [Dec]
 cmdArgsQuote x = do
-    x <- x
-    translate $ rename $ simplify $ inline x
+    x' <- x
+    translate $ rename $ simplify $ inline x'
 
 
 -- | Apply the rewrite rules
@@ -117,15 +117,15 @@ translate = descendBiM f
         dull = ['Just, 'Left, 'Right, '(:)] -- Prelude constructors of non-zero arity
 
         f (RecConE x xs) = return $
-            let args = [anns (InfixE (Just $ VarE lbl) (ConE '(:=)) (Just val)) as | (lbl,x) <- xs, let (val, as) = asAnns x]
-            in VarE 'record `AppE` RecConE x [] `AppE` ListE args
+            let args' = [anns (InfixE (Just $ VarE lbl) (ConE '(:=)) (Just val)) as | (lbl,x') <- xs, let (val, as) = asAnns x']
+            in VarE 'record `AppE` RecConE x [] `AppE` ListE args'
 
-        f x | (ConE x, xs@(_:_)) <- asApps x, x `notElem` dull = do
-            names <- forM [1..length xs] $ \i -> newName $ "_" ++ nameBase x ++ show i
+        f x | (ConE x'', xs@(_:_)) <- asApps x, x'' `notElem` dull = do
+            names <- forM [1..length xs] $ \i -> newName $ "_" ++ nameBase x'' ++ show i
             let (vals, ass) = unzip $ map asAnns xs
-                bind = [ValD (VarP name) (NormalB val) [] | (name,val) <- zip names vals]
-                args = [anns (VarE 'atom `AppE` VarE name) as | (name,as) <- zip names ass]
-            return $ LetE bind $ VarE 'record `AppE` (ConE x `apps` map VarE names) `AppE` ListE args
+                bind = [ValD (VarP name') (NormalB val) [] | (name',val) <- zip names vals]
+                args'' = [anns (VarE 'atom `AppE` VarE name'') as | (name'',as) <- zip names ass]
+            return $ LetE bind $ VarE 'record `AppE` (ConE x'' `apps` map VarE names) `AppE` ListE args''
 
         f x = descendM f x
 
@@ -147,14 +147,14 @@ translate = descendBiM f
 rename :: [Dec] -> [Dec]
 rename = transformBi f
     where
-        rep = let f a b c = [(a,c),(b,c)] in concat
-            [f '(&=) '(&=#) '(+=)
-            ,f 'modes 'modes# 'modes_
-            ,f 'enum 'enum# 'enum_
-            ,f 'cmdArgsMode 'cmdArgsMode# 'cmdArgsMode_
-            ,f 'cmdArgs 'cmdArgs# 'cmdArgs_]
+        rep = let f' a b c = [(a,c),(b,c)] in concat
+            [f' '(&=) '(&=#) '(+=)
+            ,f' 'modes 'modes# 'modes_
+            ,f' 'enum 'enum# 'enum_
+            ,f' 'cmdArgsMode 'cmdArgsMode# 'cmdArgsMode_
+            ,f' 'cmdArgs 'cmdArgs# 'cmdArgs_]
 
-        f (VarE x) | Just x <- lookup x rep = VarE x
+        f (VarE x) | Just x' <- lookup x rep = VarE x'
         f x = x
 
 
@@ -165,9 +165,9 @@ simplify = transformBi f
         f (AppE (LamE [VarP v] bod) x) = f $ subst v x bod
         f x = x
 
-        subst v x bod = transform f bod
-            where f (VarE v2) | v == v2 = x
-                  f x = x
+        subst v x bod = transform f' bod
+            where f' (VarE v2) | v == v2 = x
+                  f' x' = x'
 
 
 -- | Evaluate through all locally defined functions and let expressions, at most once per defn
@@ -175,28 +175,28 @@ inline :: [Dec] -> [Dec]
 inline xs = map (dec $ addEnv xs []) xs
     where
         newEnv = concatMap $ \x -> case x of
-            FunD x [Clause ps (NormalB e) ds] -> [(x, LamE ps $ let_ ds e)]
-            ValD (VarP x) (NormalB e) ds -> [(x, let_ ds e)]
+            FunD x' [Clause ps (NormalB e) ds] -> [(x', LamE ps $ let_ ds e)]
+            ValD (VarP x'') (NormalB e) ds -> [(x'', let_ ds e)]
             _ -> []
 
-        addEnv xs env = without [] (newEnv xs) ++ env
+        addEnv xs' env = without [] (newEnv xs') ++ env
             where
                 -- create an environment where everything in ns is missing, recursively drop one thing each time
                 without ns new = [(n, exp (new2 ++ env) e) | (n,e) <- new, n `notElem` ns, let new2 = without (n:ns) new]
 
 
-        dec env (FunD n cs) = FunD n $ map (clause env) cs
+        dec env (FunD n cs) = FunD n $ map (clause' env) cs
         dec env (ValD p x ds) = ValD p (body (addEnv ds env) x) ds
         dec _ _ = error "dec: unexpected arguments"
 
-        clause env (Clause ps x ds) = Clause ps (body (addEnv ds env) x) ds
+        clause' env (Clause ps x ds) = Clause ps (body (addEnv ds env) x) ds
 
-        body env (GuardedB xs) = GuardedB $ map (second $ exp env) xs
+        body env (GuardedB xs'') = GuardedB $ map (second $ exp env) xs''
         body env (NormalB x) = NormalB $ exp env x
 
         -- FIXME: propagating the env ignores variables shadowed by LamE/CaseE
         exp env (LetE ds x) = LetE ds $ exp (addEnv ds env) x
-        exp env (VarE x) | Just x <- lookup x env = x
+        exp env (VarE x) | Just x1 <- lookup x env = x1
         exp env x = descend (exp env) x
 
         let_ ds e = if null ds then e else LetE ds e
@@ -206,7 +206,7 @@ inline xs = map (dec $ addEnv xs []) xs
 -- MINI UNIPLATE - Avoid the dependency just for one small module
 
 descendBi :: (Data a, Data b) => (b -> b) -> a -> a
-descendBi f x | Just f <- cast f = f x
+descendBi f x | Just f' <- cast f = f' x
               | otherwise = gmapT (descendBi f) x
 
 descend :: Data a => (a -> a) -> a -> a
@@ -219,7 +219,7 @@ transformBi :: (Data a, Data b) => (b -> b) -> a -> a
 transformBi f = descendBi (transform f)
 
 descendBiM :: (Data a, Data b, Monad m) => (b -> m b) -> a -> m a
-descendBiM f x | Just x <- cast x = liftM (fromJust . cast) $ f x -- guaranteed safe
+descendBiM f x | Just x' <- cast x = liftM (fromJust . cast) $ f x' -- guaranteed safe
                | otherwise = gmapM (descendBiM f) x
 
 descendM :: (Data a, Monad m) => (a -> m a) -> a -> m a

@@ -14,7 +14,7 @@ import System.Exit
 
 -- an evaluated function that returns a tuple
 g :: State# RealWorld -> (# State# RealWorld, () #)
-g s = (# s, () #)
+g s' = (# s', () #)
 {-# NOINLINE g #-}
 
 data S = MkS !(State# RealWorld -> (# State# RealWorld, () #)) Int

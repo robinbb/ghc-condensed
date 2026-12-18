@@ -58,11 +58,11 @@ instance Diagnostic PsMessage where
          $$ text "was found at offset" <+> ppr (bufPos (psBufPos loc)) <+> text "in the file"
          $$ (case xs of
            [] -> empty
-           xs -> text "along with further bidirectional formatting characters at" <+> pprChars xs
+           xs' -> text "along with further bidirectional formatting characters at" <+> pprChars xs'
             where
               pprChars [] = empty
-              pprChars ((loc,_,desc):xs) = text "offset" <+> ppr (bufPos (psBufPos loc)) <> text ":" <+> text desc
-                                       $$ pprChars xs
+              pprChars ((loc',_,desc'):xs'') = text "offset" <+> ppr (bufPos (psBufPos loc')) <> text ":" <+> text desc'
+                                       $$ pprChars xs''
               )
          $$ text "Bidirectional formatting characters may be rendered misleadingly in certain editors"
 
@@ -473,7 +473,7 @@ instance Diagnostic PsMessage where
             PETS_FunctionArrow arg arr res -> ("function arrow", ppr arg <+> pprHsModifiedFunArr arr <+> ppr res)
             PETS_Multiplicity mods         -> ("multiplicity annotation", pprLHsModifiers mods)
             PETS_ForallTelescope tele body -> ("forall telescope", pprHsForAll tele Nothing <+> ppr body)
-            PETS_ConstraintContext ctx     -> ("constraint context", ppr ctx)
+            PETS_ConstraintContext ctx''     -> ("constraint context", ppr ctx'')
 
     PsErrIllegalOrPat pat
       -> mkSimpleDecorated $ vcat [text "Illegal or-pattern:" <+> ppr (unLoc pat)]
@@ -719,7 +719,7 @@ instance Diagnostic PsMessage where
         --  'import' is a keyword
         -- looks_like :: RdrName -> LHsExpr GhcPsErr -> Bool -- AZ
         looks_like s (L _ (HsVar _ (L _ v))) = v == s
-        looks_like s (L _ (HsApp _ lhs _))   = looks_like s lhs
+        looks_like s (L _ (HsApp _ lhs' _))   = looks_like s lhs'
         looks_like _ _                       = False
 
         foreign_RDR = mkUnqual varName (fsLit "foreign")

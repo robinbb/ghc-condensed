@@ -411,7 +411,7 @@ mgNodeDependencies :: Bool -> ModuleGraphNode -> [NodeKey]
 mgNodeDependencies drop_hs_boot_nodes = \case
     LinkNode deps _uid -> deps
     InstantiationNode uid iuid ->
-      [ NodeKey_Module (ModNodeKeyWithUid (GWIB mod NotBoot) uid) | mod <- uniqDSetToList (instUnitHoles iuid) ]
+      [ NodeKey_Module (ModNodeKeyWithUid (GWIB mod' NotBoot) uid) | mod' <- uniqDSetToList (instUnitHoles iuid) ]
       ++ [ NodeKey_ExternalUnit (instUnitInstanceOf iuid) ]
     ModuleNode deps _ms ->
       map drop_hs_boot deps
@@ -612,7 +612,7 @@ moduleGraphNodes drop_hs_boot_nodes summaries =
           where
            normal_case =
               let lkup_key = moduleNodeInfoModule <$> mgNodeIsModule s
-                  extra = (lkup_key >>= \key -> Map.lookup key boot_summaries)
+                  extra = (lkup_key >>= \key' -> Map.lookup key' boot_summaries)
 
               in Right $ DigraphNode s key $ out_edge_keys $
                       (fromMaybe [] extra
@@ -644,7 +644,7 @@ moduleGraphNodes drop_hs_boot_nodes summaries =
 -- boot module and the non-boot module can be reached, it only returns the
 -- non-boot one.
 moduleGraphModulesBelow :: ModuleGraph -> UnitId -> ModuleNameWithIsBoot -> Set ModNodeKeyWithUid
-moduleGraphModulesBelow mg uid mn = filtered_mods [ mn |  NodeKey_Module mn <- modules_below]
+moduleGraphModulesBelow mg uid mn = filtered_mods [ mn' |  NodeKey_Module mn' <- modules_below]
   where
     modules_below = maybe [] (map mkNodeKey) (mgReachable mg (NodeKey_Module (ModNodeKeyWithUid mn uid)))
     filtered_mods = Set.fromDistinctAscList . filter_mods . sort
@@ -682,7 +682,7 @@ filterToposortToModules = mapMaybe $ mapMaybeSCC $ \case
       CyclicSCC as -> case mapMaybe f as of
         [] -> Nothing
         [a] -> Just $ AcyclicSCC a
-        as -> Just $ CyclicSCC as
+        as' -> Just $ CyclicSCC as'
 
 --------------------------------------------------------------------------------
 -- * Keys into ModuleGraph

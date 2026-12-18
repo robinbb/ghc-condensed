@@ -73,31 +73,31 @@ instance Num BasicNumber where
 
     (BasRealC a) + b                  = BasRealC (addReal a c)
                                         where
-                                          c = case makeReal b of { BasRealC c -> c; _ -> error "_: unexpected value" }
+                                          c = case makeReal b of { BasRealC c4 -> c4; _ -> error "_: unexpected value" }
     a + (BasRealC b)                  = BasRealC (addReal c b)
                                         where
-                                          c = case makeReal a of { BasRealC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeReal a of { BasRealC c5 -> c5; _ -> error "a: unexpected value" }
     (BasRationalC a) + b              = BasRationalC (a + c)
                                         where
-                                          c = case makeRational b of { BasRationalC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeRational b of { BasRationalC c6 -> c6; _ -> error "a: unexpected value" }
     a + (BasRationalC b)              = BasRationalC (c + b)
                                         where
-                                          c = case makeRational a of { BasRationalC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeRational a of { BasRationalC c7 -> c7; _ -> error "a: unexpected value" }
     (BasIntegerC a) + (BasIntegerC b) = BasIntegerC (a + b)
     ---------------------------------------------------------------------------
 
     (BasRealC a) - b                  = BasRealC (subReal a c)
                                         where
-                                          c = case makeReal b of { BasRealC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeReal b of { BasRealC c8 -> c8; _ -> error "a: unexpected value" }
     a - (BasRealC b)                  = BasRealC (subReal c b)
                                         where
-                                          c = case makeReal a of { BasRealC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeReal a of { BasRealC c9 -> c9; _ -> error "a: unexpected value" }
     (BasRationalC a) - b              = BasRationalC (a - c)
                                         where
-                                          c = case makeRational b of { BasRationalC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeRational b of { BasRationalC c10 -> c10; _ -> error "a: unexpected value" }
     a - (BasRationalC b)              = BasRationalC (c - b)
                                         where
-                                          c = case makeRational a of { BasRationalC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeRational a of { BasRationalC c' -> c'; _ -> error "a: unexpected value" }
     (BasIntegerC a) - (BasIntegerC b) = BasIntegerC (a - b)
     ---------------------------------------------------------------------------
 
@@ -106,16 +106,16 @@ instance Num BasicNumber where
 
     (BasRealC a) * b                  = BasRealC (mulReal a c)
                                         where
-                                          c = case makeReal b of { BasRealC c -> c; _ -> error "negate: unexpected value" }
+                                          c = case makeReal b of { BasRealC c'' -> c''; _ -> error "negate: unexpected value" }
     a * (BasRealC b)                  = BasRealC (mulReal c b)
                                         where
-                                          c = case makeReal a of { BasRealC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeReal a of { BasRealC c1 -> c1; _ -> error "a: unexpected value" }
     (BasRationalC a) * b              = BasRationalC (a * c)
                                         where
-                                          c = case makeRational b of { BasRationalC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeRational b of { BasRationalC c2 -> c2; _ -> error "a: unexpected value" }
     a * (BasRationalC b)              = BasRationalC (c * b)
                                         where
-                                          c = case makeRational a of { BasRationalC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeRational a of { BasRationalC c3 -> c3; _ -> error "a: unexpected value" }
     (BasIntegerC a) * (BasIntegerC b) = BasIntegerC (a * b)
     ---------------------------------------------------------------------------
 
@@ -150,16 +150,16 @@ instance Fractional BasicNumber where
 
     (BasRealC a) / b                  = BasRealC (divReal a c)
                                         where
-                                          c = case makeReal b of { BasRealC c -> c; _ -> error "toRational: unexpected value" }
+                                          c = case makeReal b of { BasRealC c' -> c'; _ -> error "toRational: unexpected value" }
     a / (BasRealC b)                  = BasRealC (divReal c b)
                                         where
-                                          c = case makeReal a of { BasRealC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeReal a of { BasRealC c'' -> c''; _ -> error "a: unexpected value" }
     (BasRationalC a) / b              = BasRationalC (a / c)
                                         where
-                                          c = case makeRational b of { BasRationalC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeRational b of { BasRationalC c1 -> c1; _ -> error "a: unexpected value" }
     a / (BasRationalC b)              = BasRationalC (c / b)
                                         where
-                                          c = case makeRational a of { BasRationalC c -> c; _ -> error "a: unexpected value" }
+                                          c = case makeRational a of { BasRationalC c2 -> c2; _ -> error "a: unexpected value" }
     (BasIntegerC a) / (BasIntegerC b) = BasRationalC (a % b)
     ---------------------------------------------------------------------------
 
@@ -170,7 +170,7 @@ instance Floating BasicNumber where
 
     sqrt a   = BasRealC (sqrtReal b)
                where
-                 b = case makeReal a of { BasRealC b -> b; _ -> error "sqrt: unexpected value" }
+                 b = case makeReal a of { BasRealC b' -> b'; _ -> error "sqrt: unexpected value" }
     ---------------------------------------------------------------------------
 
     pi       = error "pi : Not yet implemented"
@@ -223,8 +223,8 @@ instance Read BasicNumber where
                       allZeros (c:_) | (c >= '1') && (c <= '9') = False
                       allZeros (_:fs)                            = allZeros fs
 
-                      int2BasNum (num, s) = (BasIntegerC num, s)
-                      rat2BasNum (num, s) = (BasRationalC
-                                               (approxRational num 0), s)
+                      int2BasNum (num, s') = (BasIntegerC num, s')
+                      rat2BasNum (num, s'') = (BasRationalC
+                                               (approxRational num 0), s'')
 -------------------------------------------------------------------------------
 

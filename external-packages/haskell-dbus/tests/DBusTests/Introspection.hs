@@ -60,7 +60,7 @@ test_Introspection = testGroup "Introspection"
 test_XmlPassthrough :: TestTree
 test_XmlPassthrough = testProperty "xml-passthrough" $ \obj -> let
     path = I.objectPath obj
-    xml = case I.formatXML obj of { Just xml -> xml; _ -> error "test_XmlPassthrough: unexpected value" }
+    xml = case I.formatXML obj of { Just xml' -> xml'; _ -> error "test_XmlPassthrough: unexpected value" }
     in I.parseXML path (T.pack xml) == Just obj
 
 buildEmptyObject :: String -> I.Object

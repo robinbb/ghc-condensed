@@ -1462,7 +1462,7 @@ chooseOrphanAnchor :: NameSet -> IsOrphan
 --
 chooseOrphanAnchor local_names = case nonEmpty $ nonDetEltsUniqSet local_names of
     Nothing -> IsOrphan
-    Just local_names -> NotOrphan (minimum (NE.map nameOccName local_names))
+    Just local_names' -> NotOrphan (minimum (NE.map nameOccName local_names'))
     -- It's OK to use nonDetEltsUFM here, see comments above
 
 instance Binary IsOrphan where
@@ -2654,7 +2654,7 @@ wrapLamBody :: (CoreExpr -> CoreExpr) -> CoreExpr -> CoreExpr
 wrapLamBody f expr = go expr
   where
   go (Lam v body) = Lam v $ go body
-  go expr = f expr
+  go expr' = f expr'
 
 -- | Attempt to remove the last N arguments of a function call.
 -- Strip off any ticks or coercions encountered along the way and any

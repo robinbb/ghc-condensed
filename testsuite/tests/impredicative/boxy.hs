@@ -44,13 +44,13 @@ t4 = (id, id)
 {--------------- Examples from QMLF paper -------------------}
 
 qF :: (forall a. a -> a -> a) -> (Bool, Char)
-qF choose = (choose True False, choose 'a' 'b')
+qF choose' = (choose' True False, choose' 'a' 'b')
 
 qG :: (forall a. a -> a -> a) -> (forall a. a -> a) -> (forall g. (g -> g) -> (g -> g))
-qG choose id = choose id
+qG choose' id' = choose' id'
 
 qH :: (forall a. a -> a -> a) -> (forall a. a -> a) -> (forall b. b -> b) -> (forall b. b -> b)
-qH choose id = choose id
+qH choose' id' = choose' id'
 
 choose :: forall a. a -> a -> a
 choose x _ = x
@@ -69,10 +69,10 @@ impred3 = id qF
 --- all of these currently work in GHC with higher-rank types
 
 self1 :: (forall a. a -> a) -> (forall a. a -> a)
-self1 f = f f
+self1 f' = f' f'
 
 self2 :: (forall a. a -> a) -> b -> b
-self2 f = f f
+self2 f' = f' f'
 
 gr1 = self1 id
 
@@ -85,24 +85,24 @@ gr3 = (\(u :: (forall a. a -> a) -> (forall a. a -> a)) -> u id) self1
 data Tree a = Branch a (Tree (a,a)) | Leaf
 
 type MapTree = forall a b. (a -> b) -> Tree a -> Tree b
-cross f (a,b) = (f a,f b)
+cross f' (a,b) = (f' a,f' b)
 
 -- I think this should work in GHC now, but it doesn't
 -- fix specialized to higher-rank type
 fixMT :: (MapTree -> MapTree) -> MapTree
-fixMT f = f (fixMT f)
+fixMT f' = f' (fixMT f')
 
-mapTree' = fixMT (\ (mapTree :: MapTree) -> \f tree -> case tree of
-                            Branch a t -> Branch (f a) (mapTree (cross f) t)
+mapTree' = fixMT (\ (mapTree :: MapTree) -> \f' tree -> case tree of
+                            Branch a t -> Branch (f' a) (mapTree (cross f') t)
                             Leaf -> Leaf)
 
 -- polymorphic fix
 fix :: (a -> a) -> a
-fix f = f (fix f)
+fix f' = f' (fix f')
 
 
 -- mapTree'' :: MapTree
 mapTree'' = (fix :: (MapTree -> MapTree) -> MapTree)
-               (\ mapTree -> \f tree -> case tree of
-                            Branch a t -> Branch (f a) (mapTree (cross f) t)
+               (\ mapTree -> \f' tree -> case tree of
+                            Branch a t -> Branch (f' a) (mapTree (cross f') t)
                             Leaf -> Leaf)

@@ -183,8 +183,8 @@ pushLevelAndSolveEqualitiesX callsite thing_inside
        ; (tclvl, (wanted, res))
             <- pushTcLevelM $
                do { (res, wanted) <- captureConstraints thing_inside
-                  ; wanted <- runTcSEqualities (simplifyTopWanteds wanted)
-                  ; return (wanted,res) }
+                  ; wanted' <- runTcSEqualities (simplifyTopWanteds wanted)
+                  ; return (wanted',res) }
        ; traceTc "pushLevelAndSolveEqualities }" (vcat [ text "Residual:" <+> ppr wanted
                                                        , text "Level:" <+> ppr tclvl ])
        ; return (tclvl, wanted, res) }
@@ -212,16 +212,16 @@ simplifyAndEmitFlatConstraints :: WantedConstraints -> TcM ()
 simplifyAndEmitFlatConstraints wanted
   = do { -- Solve and zonk to establish the
          -- preconditions for floatKindEqualities
-         wanted <- runTcSEqualities (solveWanteds wanted)
-       ; wanted <- TcM.liftZonkM $ TcM.zonkWC wanted
+         wanted' <- runTcSEqualities (solveWanteds wanted)
+       ; wanted'' <- TcM.liftZonkM $ TcM.zonkWC wanted'
 
-       ; traceTc "emitFlatConstraints {" (ppr wanted)
-       ; case floatKindEqualities wanted of
-           Nothing -> do { traceTc "emitFlatConstraints } failing" (ppr wanted)
+       ; traceTc "emitFlatConstraints {" (ppr wanted'')
+       ; case floatKindEqualities wanted'' of
+           Nothing -> do { traceTc "emitFlatConstraints } failing" (ppr wanted'')
                          -- Emit the bad constraints, wrapped in an implication
                          -- See Note [Wrapping failing kind equalities]
                          ; tclvl  <- TcM.getTcLevel
-                         ; implic <- buildTvImplication unkSkolAnon [] (pushTcLevel tclvl) wanted
+                         ; implic <- buildTvImplication unkSkolAnon [] (pushTcLevel tclvl) wanted''
                                         --                  ^^^^^^   |  ^^^^^^^^^^^^^^^^^
                                         -- it's OK to use unkSkol    |  we must increase the TcLevel,
                                         -- because we don't bind     |  as explained in
@@ -746,7 +746,7 @@ tcCheckGivens inerts given_ids
        -- unsatisfiable".  See (CF3) in Note [Exploiting closed type families], and
        -- test T15753c.
        ; let res = case mb_res of
-                     Right res -> res
+                     Right res' -> res'
                      Left {}   -> Just inerts
 
        ; traceTc "checkGivens }" (ppr res)
@@ -757,8 +757,8 @@ tcCheckGivens inerts given_ids
     try_to_solve given_cts
       = do { solveSimpleGivens given_cts
            ; insols <- getInertInsols
-           ; insols <- try_harder insols
-           ; if isEmptyBag insols
+           ; insols' <- try_harder insols
+           ; if isEmptyBag insols'
              then do { new_inerts <- getInertSet; return (Just new_inerts) }
              else return Nothing } -- Definitely unsatisfiable
 
@@ -948,8 +948,8 @@ simplifyInfer top_lvl rhs_tclvl infer_mode sigs name_taus wanteds
           -- appear in partial signatures. cf. decideQuantifiedTyVars
           let psig_tv_tys = [ mkTyVarTy tv | sig <- partial_sigs
                                            , (_,Bndr tv _) <- sig_inst_skols sig ]
-              psig_theta  = [ pred | sig <- partial_sigs
-                                   , pred <- sig_inst_theta sig ]
+              psig_theta  = [ pred' | sig <- partial_sigs
+                                   , pred' <- sig_inst_theta sig ]
 
        ; dep_vars <- candidateQTyVarsOfTypes (psig_tv_tys ++ psig_theta ++ map snd name_taus)
 
@@ -993,11 +993,11 @@ simplifyInfer top_lvl rhs_tclvl infer_mode sigs name_taus wanteds
        --      the psig_theta; it's just the extra bit
        -- NB2: We do not do any defaulting when inferring a type, this can lead
        --      to less polymorphic types, see Note [Default while Inferring]
-       ; wanted_transformed <- TcM.liftZonkM $ TcM.zonkWC wanted_transformed
-       ; let definite_error = insolubleWC wanted_transformed
+       ; wanted_transformed' <- TcM.liftZonkM $ TcM.zonkWC wanted_transformed
+       ; let definite_error = insolubleWC wanted_transformed'
                               -- See Note [Quantification with errors]
              wanted_dq | definite_error = emptyWC
-                       | otherwise      = wanted_transformed
+                       | otherwise      = wanted_transformed'
 
        -- Decide what type variables and constraints to quantify
        -- NB: quant_pred_candidates is already fully zonked
@@ -1016,17 +1016,17 @@ simplifyInfer top_lvl rhs_tclvl infer_mode sigs name_taus wanteds
                  ; bound_theta_vars <- mapM TcM.newEvVar bound_theta
 
                  ; let full_theta = map idType bound_theta_vars
-                       skol_info  = InferSkol [ (name, mkPhiTy full_theta ty)
+                       skol_info'  = InferSkol [ (name, mkPhiTy full_theta ty)
                                               | (name, ty) <- name_taus ]
                      -- mkPhiTy: we don't add the quantified variables here, because
                      -- they are also bound in ic_skols and we want them to be tidied
                      -- uniformly.
-                 ; return (qtvs, co_vars, bound_theta_vars, skol_info) }
+                 ; return (qtvs, co_vars, bound_theta_vars, skol_info') }
 
        -- Now emit the residual constraint
        ; emitResidualConstraints rhs_tclvl skol_info ev_binds_var
                                  co_vars qtvs bound_theta_vars
-                                 wanted_transformed
+                                 wanted_transformed'
 
          -- All done!
        ; traceTc "} simplifyInfer/produced residual implication for quantification" $
@@ -1109,13 +1109,13 @@ findInferredDiff annotated_theta inferred_theta
                  bagToList (wc_simple residual_wc)) }
   where
      box_pred :: PredType -> PredType
-     box_pred pred = case classifyPredType pred of
+     box_pred pred' = case classifyPredType pred' of
                         EqPred rel ty1 ty2
                           | Just (cls,tys) <- boxEqPred rel ty1 ty2
                           -> mkClassPred cls tys
                           | otherwise
-                          -> pprPanic "findInferredDiff" (ppr pred)
-                        _other -> pred
+                          -> pprPanic "findInferredDiff" (ppr pred')
+                        _other -> pred'
 
 {- Note [Emitting the residual implication in simplifyInfer]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1342,24 +1342,24 @@ decideQuantification top_lvl rhs_tclvl infer_mode skol_info name_taus psigs want
 
        -- Step 2: default any non-mono tyvars, and re-simplify
        -- This step may do some unification, but result candidates is zonked
-       ; candidates <- defaultTyVarsAndSimplify rhs_tclvl candidates
+       ; candidates' <- defaultTyVarsAndSimplify rhs_tclvl candidates
 
        -- Step 3: decide which kind/type variables to quantify over
-       ; qtvs <- decideQuantifiedTyVars skol_info name_taus psigs candidates
+       ; qtvs <- decideQuantifiedTyVars skol_info name_taus psigs candidates'
 
        -- Step 4: choose which of the remaining candidate
        --         predicates to actually quantify over
        -- NB: decideQuantifiedTyVars turned some meta tyvars
        -- into quantified skolems, so we have to zonk again
-       ; (candidates, psig_theta) <- TcM.liftZonkM $
-          do { candidates <- TcM.zonkTcTypes candidates
+       ; (candidates'', psig_theta) <- TcM.liftZonkM $
+          do { candidates1 <- TcM.zonkTcTypes candidates'
              ; psig_theta <- TcM.zonkTcTypes (concatMap sig_inst_theta psigs)
-             ; return (candidates, psig_theta) }
+             ; return (candidates1, psig_theta) }
 
        -- Take account of partial type signatures
        -- See Note [Constraints in partial type signatures]
        ; let min_psig_theta = mkMinimalBySCs id psig_theta
-             min_theta      = pickQuantifiablePreds (mkVarSet qtvs) candidates
+             min_theta      = pickQuantifiablePreds (mkVarSet qtvs) candidates''
        ; theta <- if
            | null psigs -> return min_theta                 -- Case (P3)
            | not (all has_extra_constraints_wildcard psigs) -- Case (P2)
@@ -1370,7 +1370,7 @@ decideQuantification top_lvl rhs_tclvl infer_mode skol_info name_taus psigs want
 
        ; traceTc "decideQuantification"
            (vcat [ text "infer_mode:" <+> ppr infer_mode
-                 , text "candidates:" <+> ppr candidates
+                 , text "candidates:" <+> ppr candidates''
                  , text "psig_theta:" <+> ppr psig_theta
                  , text "co_vars:"    <+> ppr co_vars
                  , text "qtvs:"       <+> ppr qtvs
@@ -1590,8 +1590,8 @@ restrictByMode dflags EagerDefaulting    cand = partition not_int_ct cand
     -- not_int_ct returns True for a constraint we /can/ quantify
     -- For EagerDefaulting, do not quantify over
     -- over any interactive class constraint
-    not_int_ct pred
-      = case classifyPredType pred of
+    not_int_ct pred'
+      = case classifyPredType pred' of
            ClassPred cls _ -> not (isInteractiveClass ovl_strings cls)
            _               -> True
 
@@ -1855,15 +1855,15 @@ defaultTyVarsAndSimplify rhs_tclvl candidates
   where
     -- See Note [Unconditionally resimplify constraints when quantifying]
     simplify_cand [] = return []  -- Fast path
-    simplify_cand candidates
-      = do { clone_wanteds <- newWanteds DefaultOrigin candidates
+    simplify_cand candidates''
+      = do { clone_wanteds <- newWanteds DefaultOrigin candidates''
            ; WC { wc_simple = simples } <- setTcLevel rhs_tclvl $
                                            simplifyWantedsTcM clone_wanteds
               -- Discard evidence; simples is fully zonked
 
            ; let new_candidates = ctsPreds simples
            ; traceTc "Simplified after defaulting" $
-                      vcat [ text "Before:" <+> ppr candidates
+                      vcat [ text "Before:" <+> ppr candidates''
                            , text "After:"  <+> ppr new_candidates ]
            ; return new_candidates }
 
@@ -1919,8 +1919,8 @@ getSeedTys name_taus psigs
   = TcM.liftZonkM $
     do { psig_tv_tys <- mapM TcM.zonkTcTyVar [ tv | TISI{ sig_inst_skols = skols } <- psigs
                                                   , (_, Bndr tv _) <- skols ]
-       ; psig_theta  <- mapM TcM.zonkTcType [ pred | TISI{ sig_inst_theta = theta } <- psigs
-                                                   , pred <- theta ]
+       ; psig_theta  <- mapM TcM.zonkTcType [ pred' | TISI{ sig_inst_theta = theta } <- psigs
+                                                   , pred' <- theta ]
        ; tau_tys     <- mapM (TcM.zonkTcType . snd) name_taus
        ; return ( map getTyVar psig_tv_tys
                 , psig_theta
@@ -1928,7 +1928,7 @@ getSeedTys name_taus psigs
 
 ------------------
 predMentions :: TcTyVarSet -> TcPredType -> Bool
-predMentions qtvs pred = tyCoVarsOfType pred `intersectsVarSet` qtvs
+predMentions qtvs pred' = tyCoVarsOfType pred' `intersectsVarSet` qtvs
 
 -- | When inferring types, should we quantify over a given predicate?
 -- See Note [pickQuantifiablePreds]
@@ -1942,22 +1942,22 @@ pickQuantifiablePreds qtvs theta
   = mkMinimalBySCs id $  -- See Note [Minimize by Superclasses]
     mapMaybe pick_me theta
   where
-    pick_me pred
-      = case classifyPredType pred of
+    pick_me pred'
+      = case classifyPredType pred' of
           ClassPred cls _
             | isIPClass cls
-            -> Just pred -- Pick, say, (?x::Int) whether or not it mentions qtvs
+            -> Just pred' -- Pick, say, (?x::Int) whether or not it mentions qtvs
                          -- See Note [Inheriting implicit parameters]
 
           EqPred eq_rel ty1 ty2
-            | predMentions qtvs pred
+            | predMentions qtvs pred'
             , Just (cls, tys) <- boxEqPred eq_rel ty1 ty2
               -- boxEqPred: See Note [Lift equality constraints when quantifying]
             -> Just (mkClassPred cls tys)
             | otherwise
             -> Nothing
 
-          _ | predMentions qtvs pred -> Just pred
+          _ | predMentions qtvs pred' -> Just pred'
             | otherwise              -> Nothing
 
 ------------------
@@ -1973,11 +1973,11 @@ growThetaTyVars theta tcvs
 
     mk_next :: VarSet -> VarSet -- Maps current set to newly-grown ones
     mk_next so_far = foldr (grow_one so_far) emptyVarSet non_ips
-    grow_one so_far pred tcvs
-       | pred_tcvs `intersectsVarSet` so_far = tcvs `unionVarSet` pred_tcvs
-       | otherwise                           = tcvs
+    grow_one so_far pred' tcvs'
+       | pred_tcvs `intersectsVarSet` so_far = tcvs' `unionVarSet` pred_tcvs
+       | otherwise                           = tcvs'
        where
-         pred_tcvs = tyCoVarsOfType pred
+         pred_tcvs = tyCoVarsOfType pred'
 
 
 {- Note [pickQuantifiablePreds]

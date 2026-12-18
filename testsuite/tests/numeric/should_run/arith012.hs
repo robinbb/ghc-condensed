@@ -79,7 +79,7 @@ showList' [] = "[]"
 showList' (x:xs) = showChar '[' . x $ showl xs ""
       where
        showl []     = showChar ']'
-       showl (x:xs) = showChar ',' . x . showl xs
+       showl (x':xs') = showChar ',' . x' . showl xs'
 
 
 test_showOct :: IO ()
@@ -92,7 +92,7 @@ test_showOct = do
 
 ----
 test_banner :: String -> IO ()
-test_banner tst = do
+test_banner tst' = do
   putStrLn $ "--------------------------------"
-  putStrLn $ "--Testing " ++ tst
+  putStrLn $ "--Testing " ++ tst'
   putStrLn $ "--------------------------------"

@@ -38,9 +38,9 @@ definitely composite when the @Bool@ is @False@.
 > multiTest :: Int -> [Int] -> Integer -> (Bool, [Int])
 > multiTest k rs n
 >  = if n <= 1 || even n then (n==2, rs) else mTest k rs
->    where mTest 0 rs = (True, rs)
->          mTest k rs = if t then mTest (k-1) rs' else (False, rs')
->                           where (t, rs') = singleTest n (findKQ n) rs
+>    where mTest 0 rs' = (True, rs')
+>          mTest k' rs'' = if t then mTest (k'-1) rs' else (False, rs')
+>                           where (t, rs') = singleTest n (findKQ n) rs''
 
 The function @findKQ@ takes an odd integer $n$ and returns the tuple
 $(k,q)$ such that $n = q2^k+1$.
@@ -63,12 +63,12 @@ compositeness using @singleTestX@.
 
 > singleTestX n (k, q) x
 >  = t == 1 || t == n-1 || witness ts
->    where (t, ts) = case take (fromInteger k) (iterate square (powerMod x q n)) of { t:ts -> (t, ts); _ -> error "singleTest: unexpected value" }
+>    where (t, ts) = case take (fromInteger k) (iterate square (powerMod x q n)) of { t':ts' -> (t', ts'); _ -> error "singleTest: unexpected value" }
 >          witness []     = False
->          witness (t:ts) = if t == n-1 then True       else
->                           if t == 1   then False      else
->                                            witness ts
->          square x       = (x*x) `mod` n
+>          witness (t':ts') = if t' == n-1 then True       else
+>                           if t' == 1   then False      else
+>                                            witness ts'
+>          square x'       = (x'*x') `mod` n
 
 The @random@ function takes a number @n@ and a list of pseudo-random
 numbers @rs@ and returns a tuple consisting of an @Integer@ $x$ in the

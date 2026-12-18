@@ -262,18 +262,18 @@ fetchAddWord64Addr# addr inc s0 =
 
 genSym :: IO Word64
 genSym = do
-    let !mask = (1 `unsafeShiftL` uNIQUE_BITS) - 1
+    let !mask' = (1 `unsafeShiftL` uNIQUE_BITS) - 1
     let !(Ptr counter) = ghc_unique_counter64
     I# inc# <- peek ghc_unique_inc
     let !inc = wordToWord64# (int2Word# inc#)
     u <- IO $ \s1 -> case fetchAddWord64Addr# counter inc s1 of
             (# s2, val #) ->
-                let !u = W64# (val `plusWord64#` inc) .&. mask
+                let !u = W64# (val `plusWord64#` inc) .&. mask'
                 in (# s2, u #)
 #if defined(DEBUG)
     -- Uh oh! We will overflow next time a unique is requested.
     -- (Note that if the increment isn't 1 we may miss this check)
-    massert (u /= mask)
+    massert (u /= mask')
 #endif
     return u
 

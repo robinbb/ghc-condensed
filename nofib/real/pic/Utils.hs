@@ -157,6 +157,6 @@ genRand seed =
 log2 :: Int -> Int
 log2 n = log2' n 0
         where
-            log2' n accum
-                | n > 1         = log2' (n `div` 2) (accum+1)
-                | otherwise     = accum
+            log2' n' accum'
+                | n' > 1         = log2' (n' `div` 2) (accum'+1)
+                | otherwise     = accum'

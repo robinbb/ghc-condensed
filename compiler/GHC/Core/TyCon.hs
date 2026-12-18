@@ -560,7 +560,7 @@ tyConInvisTVBinders tc_bndrs
         vis = case tc_vis of
                 AnonTCB                  -> SpecifiedSpec
                 NamedTCB Required        -> SpecifiedSpec
-                NamedTCB (Invisible vis) -> vis
+                NamedTCB (Invisible vis') -> vis'
 
 -- Returns only tyvars, as covars are always inferred
 tyConVisibleTyVars :: TyCon -> [TyVar]

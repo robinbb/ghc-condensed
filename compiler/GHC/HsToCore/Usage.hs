@@ -97,10 +97,10 @@ mkUsageInfo uc plugins fc unit_env
                                                 , usg_dir_label = Nothing }
                                | (d, hash) <- zip dependent_dirs dirs_hashes]
                             ++ [ UsageMergedRequirement
-                                    { usg_mod = mod,
+                                    { usg_mod = mod',
                                       usg_mod_hash = hash
                                     }
-                               | (mod, hash) <- merged ]
+                               | (mod', hash) <- merged ]
                             ++ object_usages
     usages `seqList` return (sortBy stableUsageCmp usages)
     -- The use of 'seqList' is important because occasionally the returned list
@@ -250,11 +250,11 @@ mk_mod_usage_info uc home_unit home_unit_ids this_mod direct_imports imp_decls u
              Nothing  -> assertPpr (isSystemName name) (ppr name) mv_map
                 -- See Note [Internal used_names]
 
-             Just mod ->
+             Just mod'' ->
                 -- See Note [Identity versus semantic module]
-                let mod' = if isHoleModule mod
-                            then mkHomeModule home_unit (moduleName mod)
-                            else mod
+                let mod' = if isHoleModule mod''
+                            then mkHomeModule home_unit (moduleName mod'')
+                            else mod''
                 -- This lambda function is really just a
                 -- specialised (++); originally came about to
                 -- avoid quadratic behaviour (#2680)
@@ -262,14 +262,14 @@ mk_mod_usage_info uc home_unit home_unit_ids this_mod direct_imports imp_decls u
             where occ = nameOccName name
 
     mkUsageM :: Module -> IfG (Maybe Usage)
-    mkUsageM mod | mod == this_mod -- We don't care about usages of things in *this* module
-                 || moduleUnit mod == interactiveUnit -- ... or in GHCi
+    mkUsageM mod1 | mod1 == this_mod -- We don't care about usages of things in *this* module
+                 || moduleUnit mod1 == interactiveUnit -- ... or in GHCi
                  = return Nothing
-    mkUsageM mod = do
-      iface <- loadSysInterface (text "mk_mod_usage") mod
+    mkUsageM mod2 = do
+      iface <- loadSysInterface (text "mk_mod_usage") mod2
         -- Make sure the interface is loaded even if we don't directly use
         -- any symbols from it, to ensure determinism. See #22217.
-      return $ mkUsage mod iface
+      return $ mkUsage mod2 iface
 
 
     -- We want to create a Usage for a home module if
@@ -277,9 +277,9 @@ mk_mod_usage_info uc home_unit home_unit_ids this_mod direct_imports imp_decls u
     --  b) we imported it, even if we used nothing from it
     --     (need to recompile if its export list changes: export_fprint)
     mkUsage :: Module -> ModIface -> Maybe Usage
-    mkUsage mod iface
-      | toUnitId (moduleUnit mod) `Set.notMember` home_unit_ids
-      = Just $ UsagePackageModule{ usg_mod      = mod,
+    mkUsage mod3 iface
+      | toUnitId (moduleUnit mod3) `Set.notMember` home_unit_ids
+      = Just $ UsagePackageModule{ usg_mod      = mod3,
                                    usg_mod_hash = mod_hash,
                                    usg_safe     = imp_safe }
         -- for package modules, we record the module hash only
@@ -295,8 +295,8 @@ mk_mod_usage_info uc home_unit home_unit_ids this_mod direct_imports imp_decls u
 
       | otherwise
       = Just UsageHomeModule {
-                      usg_mod_name = moduleName mod,
-                      usg_unit_id  = toUnitId (moduleUnit mod),
+                      usg_mod_name = moduleName mod3,
+                      usg_unit_id  = toUnitId (moduleUnit mod3),
                       usg_mod_hash = mod_hash,
                       usg_exports  = imported_exports,
                       usg_entities = Map.toList ent_hashs,
@@ -314,13 +314,13 @@ mk_mod_usage_info uc home_unit home_unit_ids this_mod direct_imports imp_decls u
                  { hmiu_orphanLikeHash
                      = mi_orphan_like_hash iface
                  , hmiu_importedAvails
-                     = moduleImportedAvails mod (mi_export_avails_hash iface) imp_decls
+                     = moduleImportedAvails mod3 (mi_export_avails_hash iface) imp_decls
                  }
 
         by_is_safe (ImportedByUser imv) = imv_is_safe imv
         by_is_safe _ = False
         (is_direct_import, imp_safe)
-            = case Map.lookup mod direct_imports of
+            = case Map.lookup mod3 direct_imports of
                 -- ezyang: I'm not sure if any is the correct
                 -- metric here. If safety was guaranteed to be uniform
                 -- across all imports, why did the old code only look
@@ -333,7 +333,7 @@ mk_mod_usage_info uc home_unit home_unit_ids this_mod direct_imports imp_decls u
                 -- imported if, e.g., we got a reference to it from a
                 -- reexport of another module.)
 
-        used_occs = lookupModuleEnv ent_map mod `orElse` []
+        used_occs = lookupModuleEnv ent_map mod3 `orElse` []
 
         -- Making a Map here ensures that (a) we remove duplicates
         -- when we have usages on several subordinates of a single parent,
@@ -345,7 +345,7 @@ mk_mod_usage_info uc home_unit home_unit_ids this_mod direct_imports imp_decls u
 
         lookup_occ occ =
             case hash_env occ of
-                Nothing -> pprPanic "mkUsage" (ppr mod <+> ppr occ <+> ppr used_names)
+                Nothing -> pprPanic "mkUsage" (ppr mod3 <+> ppr occ <+> ppr used_names)
                 Just r  -> r
 
         depend_on_exports = is_direct_import
@@ -368,7 +368,7 @@ mk_mod_usage_info uc home_unit home_unit_ids this_mod direct_imports imp_decls u
 --
 -- See 'HomeModImportedAvails'.
 moduleImportedAvails :: Module -> Fingerprint -> [ImportUserSpec] -> HomeModImportedAvails
-moduleImportedAvails mod vis_exp_hash = go [] emptyNameSet
+moduleImportedAvails mod'' vis_exp_hash = go [] emptyNameSet
   where
     go :: Avails -> NameSet -> [ImportUserSpec] -> HomeModImportedAvails
     go avails_acc parents_acc [] =
@@ -377,7 +377,7 @@ moduleImportedAvails mod vis_exp_hash = go [] emptyNameSet
         , hmia_parents_with_implicits = parents_acc
         }
     go avails_acc parents_acc (ImpUserSpec (ImpDeclSpec { is_mod = mod' }) decl : imp_decls)
-      | mod' == mod
+      | mod' == mod''
       = case decl of
           ImpUserExplicit avails parents_of_implicits
             -> go (avails ++ avails_acc) (parents_acc `unionNameSet` parents_of_implicits)

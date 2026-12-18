@@ -48,21 +48,21 @@ main = do putStr "Before\n"
                      (\(_::ErrorCall) -> putStr "Abandoned\n")
 
           putStr "Reading from svars:            "
-          x <- atomically ( stmops sv1 sv2 )
-          putStr x
+          x' <- atomically ( stmops sv1 sv2 )
+          putStr x'
 
           putStr "Atomic block with internal exception\n"
           atomically ( internalexn sv1 sv2 )
 
           putStr "Reading from svars:            "
-          x <- atomically ( stmops sv1 sv2 )
-          putStr x
+          x'' <- atomically ( stmops sv1 sv2 )
+          putStr x''
 
           putStr "Atomic block with handler but no exception\n"
           atomically ( internalexn2 sv1 sv2 )
 
           putStr "Reading from svars:            "
-          x <- atomically ( stmops sv1 sv2 )
-          putStr x
+          x1 <- atomically ( stmops sv1 sv2 )
+          putStr x1
 
           return ()

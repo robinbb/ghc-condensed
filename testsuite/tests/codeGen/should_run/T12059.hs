@@ -19,33 +19,33 @@ main = do
     print r
 
     -- Pinned MutableByteArray
-    r <- IO $ \s0 ->
+    r' <- IO $ \s0 ->
       case newPinnedByteArray# 1024# s0 of
         (# s1, mba #) ->
            (# s1, isTrue# (isMutableByteArrayPinned# mba) #)
-    print r
+    print r'
 
     -- Pinned, Aligned MutableByteArray
-    r <- IO $ \s0 ->
+    r'' <- IO $ \s0 ->
       case newAlignedPinnedByteArray# 1024# 16# s0 of
         (# s1, mba #) ->
            (# s1, isTrue# (isMutableByteArrayPinned# mba) #)
-    print r
+    print r''
 
     -- Unpinned ByteArray
-    r <- IO $ \s0 ->
+    r1 <- IO $ \s0 ->
       case newByteArray# 1024# s0 of
         (# s1, mba #) ->
           case unsafeFreezeByteArray# mba s1 of
              (# s2, ba #) ->
                 (# s2, isTrue# (isByteArrayPinned# ba) #)
-    print r
+    print r1
 
     -- Pinned ByteArray
-    r <- IO $ \s0 ->
+    r2 <- IO $ \s0 ->
       case newPinnedByteArray# 1024# s0 of
         (# s1, mba #) ->
           case unsafeFreezeByteArray# mba s1 of
              (# s2, ba #) ->
                 (# s2, isTrue# (isByteArrayPinned# ba) #)
-    print r
+    print r2

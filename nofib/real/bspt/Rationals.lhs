@@ -96,10 +96,10 @@
 	of numerator therefore determines sign of number.
 
 > simplify :: Int -> Int -> Rationals
-> simplify x y  = (signum bottom*top) :%% abs bottom
+> simplify x y  = (signum bottom'*top') :%% abs bottom'
 >                       where
->                       top = x `div` d
->                       bottom = y `div` d
+>                       top' = x `div` d
+>                       bottom' = y `div` d
 >                       d = gcd x y
 
 

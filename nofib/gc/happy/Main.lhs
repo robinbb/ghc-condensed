@@ -258,10 +258,10 @@ and generate the code.
 >           magic_filter =
 >             case magic_name of
 >               Nothing -> id
->               Just name ->
+>               Just name' ->
 >                 let
->                     small_name = name
->                     big_name = toUpper (maybe (error "head: empty list") NE.head (NE.nonEmpty name)) : maybe (error "tail: empty list") NE.tail (NE.nonEmpty name)
+>                     small_name = name'
+>                     big_name = toUpper (maybe (error "head: empty list") NE.head (NE.nonEmpty name')) : maybe (error "tail: empty list") NE.tail (NE.nonEmpty name')
 >                     filter_output ('h':'a':'p':'p':'y':rest) =
 >                       small_name ++ filter_output rest
 >                     filter_output ('H':'a':'p':'p':'y':rest) =
@@ -283,9 +283,9 @@ Successfully Finished.
 
 > getProgramName :: IO String
 > getProgramName = liftM (`withoutSuffix` ".bin") getProgName
->    where str `withoutSuffix` suff
->             | suff `isSuffixOf` str = take (length str - length suff) str
->             | otherwise             = str
+>    where str' `withoutSuffix` suff
+>             | suff `isSuffixOf` str' = take (length str' - length suff) str'
+>             | otherwise             = str'
 
 > bye :: String -> IO a
 > bye s = putStr s >> exitWith ExitSuccess

@@ -613,9 +613,9 @@ tryWW ww_opts is_rec fn_id rhs
         -- See Note [Zapping DmdEnv after Demand Analyzer] and
         -- See Note [Zapping Used Once info in WorkWrap]
 
-    zap_join_cpr id
-      | isJoinId id = id `setIdCprSig` topCprSig
-      | otherwise   = id
+    zap_join_cpr id'
+      | isJoinId id' = id' `setIdCprSig` topCprSig
+      | otherwise   = id'
         -- See Note [Don't w/w join points for CPR]
 
     is_fun     = notNull wrap_dmds || isJoinId fn_id
@@ -793,7 +793,7 @@ splitFun ww_opts fn_id rhs
               | otherwise
               -> do { work_uniq <- getUniqueM
                     ; return (mkWWBindPair ww_opts fn_id fn_info arg_vars body
-                                           work_uniq div stuff) } }
+                                           work_uniq div' stuff) } }
 
   | otherwise    -- See Note [Don't eta expand in w/w]
   = return [(fn_id, rhs)]
@@ -804,7 +804,7 @@ splitFun ww_opts fn_id rhs
     ww_arity = workWrapArity fn_id rhs
       -- workWrapArity: see (4) in Note [Worker/wrapper arity and join points] in DmdAnal
 
-    (wrap_dmds, div) = splitDmdSig (dmdSigInfo fn_info)
+    (wrap_dmds, div') = splitDmdSig (dmdSigInfo fn_info)
 
     cpr_ty = getCprSig (cprSigInfo fn_info)
     -- Arity of the CPR sig should match idArity when it's not a join point.
@@ -818,7 +818,7 @@ mkWWBindPair :: WwOpts -> Id -> IdInfo
              -> [Var] -> CoreExpr -> Unique -> Divergence
              -> ([Demand],JoinArity, Id -> CoreExpr, Expr CoreBndr -> CoreExpr)
              -> [(Id, CoreExpr)]
-mkWWBindPair ww_opts fn_id fn_info fn_args fn_body work_uniq div
+mkWWBindPair ww_opts fn_id fn_info fn_args fn_body work_uniq div'
              (work_demands, join_arity, wrap_fn, work_fn)
   = -- pprTrace "mkWWBindPair" (ppr fn_id <+> ppr wrap_id <+> ppr work_id $$ ppr wrap_rhs) $
     [(work_id, work_rhs), (wrap_id, wrap_rhs)]
@@ -862,7 +862,7 @@ mkWWBindPair ww_opts fn_id fn_info fn_args fn_body work_uniq div
                 `setIdUnfolding` mkWorkerUnfolding simpl_opts work_fn fn_unfolding
                         -- See Note [Worker/wrapper for INLINABLE functions]
 
-                `setIdDmdSig` mkClosedDmdSig work_demands div
+                `setIdDmdSig` mkClosedDmdSig work_demands div'
                         -- Even though we may not be at top level,
                         -- it's ok to give it an empty DmdEnv
 

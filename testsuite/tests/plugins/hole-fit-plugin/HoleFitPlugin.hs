@@ -65,7 +65,7 @@ modSortP :: [CommandLineOption] -> TcRef HolePluginState -> FitPlugin
 modSortP _ ref hole hfs = do
   HPS {..} <- readTcRef ref
   return $ case holesLimit of
-    Just limit | holesChecked > limit -> [RawHoleFit $ text msg]
+    Just limit | holesChecked > limit -> [RawHoleFit $ text msg']
     _ -> case toHoleFitCommand hole "sort_by_mod" of
             -- If only_ is on, the fits will all be from the same module.
            Just ('_':'d':'e':'s':'c':_) -> reverse hfs
@@ -76,7 +76,7 @@ modSortP _ ref hole hfs = do
         mbHFCand :: HoleFit -> Maybe HoleFitCandidate
         mbHFCand (TcHoleFit (HoleFit {hfCand = c})) = Just c
         mbHFCand _ = Nothing
-        msg = "Error: Too many holes were checked, and the search aborted for"
+        msg' = "Error: Too many holes were checked, and the search aborted for"
             <> "this hole. Try again with a higher limit."
 
 plugin :: Plugin

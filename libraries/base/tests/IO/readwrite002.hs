@@ -44,7 +44,7 @@ speak cd = do
            hGetChar cd >>= putChar
          else
            return ()
-        ready <- hReady stdin
-        if ready then (do { ch <- getChar; hPutChar cd ch})
+        ready' <- hReady stdin
+        if ready' then (do { ch <- getChar; hPutChar cd ch})
          else return ())
      speak cd

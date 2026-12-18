@@ -57,7 +57,7 @@ keepOpening availableNames toClose maybeDelete =
       --print elapsed
       case h of
         Nothing -> pure ()
-        Just h -> writeChan toClose (h, filepath)
+        Just h' -> writeChan toClose (h', filepath)
 
 data Interrupt = Interrupt deriving (Show)
 instance Exception Interrupt
@@ -69,7 +69,7 @@ recycle availableNames name = do
   writeChan availableNames name
 
 keepClosing :: Chan FilePath -> (Handle, FilePath) -> IO ()
-keepClosing availableNames (handle, name) = do
-  hClose handle
+keepClosing availableNames (handle', name) = do
+  hClose handle'
   removeFile name
   writeChan availableNames name

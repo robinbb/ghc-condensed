@@ -109,8 +109,8 @@ initWriteNameTable = do
 
   let put_symtab bh = do
         name_count <- readFastMutInt symtab_next
-        symtab_map <- readIORef symtab_map
-        putSymbolTable bh name_count symtab_map
+        symtab_map' <- readIORef symtab_map
+        putSymbolTable bh name_count symtab_map'
         pure name_count
 
   return
@@ -145,13 +145,13 @@ readHieFileWithVersion :: (HieHeader -> Bool) -> NameCache -> FilePath -> IO (Ei
 readHieFileWithVersion readVersion name_cache file = do
   bh0 <- readBinMem file
 
-  (hieVersion, ghcVersion) <- readHieFileHeader file bh0
+  (hieVersion', ghcVersion') <- readHieFileHeader file bh0
 
-  if readVersion (hieVersion, ghcVersion)
+  if readVersion (hieVersion', ghcVersion')
   then do
     hieFile <- readHieFileContents bh0 name_cache
-    return $ Right (HieFileResult hieVersion ghcVersion hieFile)
-  else return $ Left (hieVersion, ghcVersion)
+    return $ Right (HieFileResult hieVersion' ghcVersion' hieFile)
+  else return $ Left (hieVersion', ghcVersion')
 
 
 -- | Read a `HieFile` from a `FilePath`. Can use
@@ -161,7 +161,7 @@ readHieFile name_cache file = do
 
   bh0 <- readBinMem file
 
-  (readHieVersion, ghcVersion) <- readHieFileHeader file bh0
+  (readHieVersion, ghcVersion') <- readHieFileHeader file bh0
 
   -- Check if the versions match
   when (readHieVersion /= hieVersion) $
@@ -172,7 +172,7 @@ readHieFile name_cache file = do
                     , "but got", show readHieVersion
                     ]
   hieFile <- readHieFileContents bh0 name_cache
-  return $ HieFileResult hieVersion ghcVersion hieFile
+  return $ HieFileResult hieVersion ghcVersion' hieFile
 
 readBinLine :: ReadBinHandle -> IO ByteString
 readBinLine bh = BS.pack . reverse <$> loop []
@@ -194,7 +194,7 @@ readHieFileHeader file bh0 = do
                       , show version
                       ]
     Just readHieVersion -> do
-      ghcVersion <- readBinLine bh0
+      ghcVersion' <- readBinLine bh0
 
       -- Check if the header is valid
       when (magic /= hieMagic) $
@@ -204,7 +204,7 @@ readHieFileHeader file bh0 = do
                         , show hieMagic
                         , "but got", show magic
                         ]
-      return (readHieVersion, ghcVersion)
+      return (readHieVersion, ghcVersion')
 
 readHieFileContents :: ReadBinHandle -> NameCache -> IO HieFile
 readHieFileContents bh0 name_cache = do
@@ -257,13 +257,13 @@ putName :: HieSymbolTable -> WriteBinHandle -> Name -> IO ()
 putName (HieSymbolTable next ref) bh name = do
   symmap <- readIORef ref
   case lookupUFM symmap name of
-    Just (off, ExternalName mod occ (UnhelpfulSpan _))
+    Just (off, ExternalName mod' occ (UnhelpfulSpan _))
       | isGoodSrcSpan (nameSrcSpan name) -> do
-      let hieName = ExternalName mod occ (nameSrcSpan name)
+      let hieName = ExternalName mod' occ (nameSrcSpan name)
       writeIORef ref $! addToUFM symmap name (off, hieName)
       put_ bh (fromIntegral off :: Word32)
-    Just (off, LocalName _occ span)
-      | notLocal (toHieName name) || nameSrcSpan name /= span -> do
+    Just (off, LocalName _occ span')
+      | notLocal (toHieName name) || nameSrcSpan name /= span' -> do
       writeIORef ref $! addToUFM symmap name (off, toHieName name)
       put_ bh (fromIntegral off :: Word32)
     Just (off, _) -> put_ bh (fromIntegral off :: Word32)
@@ -285,41 +285,41 @@ fromHieName :: NameCache -> HieName -> IO Name
 fromHieName nc hie_name = do
 
   case hie_name of
-    ExternalName mod occ span -> updateNameCache nc mod occ $ \cache -> do
-      case lookupOrigNameCache cache mod occ of
+    ExternalName mod' occ span' -> updateNameCache nc mod' occ $ \cache -> do
+      case lookupOrigNameCache cache mod' occ of
         -- Note that this may be a wired-in name (provided that the NameCache
         -- was initialized with known-key names, which is always the case if you
         -- use `newNameCache`).
         Just name -> pure (cache, name)
         Nothing   -> do
           uniq <- takeUniqFromNameCache nc
-          let name       = mkExternalName uniq mod occ span
-              new_cache  = extendOrigNameCache cache mod occ name
+          let name       = mkExternalName uniq mod' occ span'
+              new_cache  = extendOrigNameCache cache mod' occ name
           pure (new_cache, name)
 
-    LocalName occ span -> do
+    LocalName occ span'' -> do
       uniq <- takeUniqFromNameCache nc
       -- don't update the NameCache for local names
-      pure $ mkInternalName uniq occ span
+      pure $ mkInternalName uniq occ span''
 
 -- ** Reading and writing `HieName`'s
 
 putHieName :: WriteBinHandle -> HieName -> IO ()
-putHieName bh (ExternalName mod occ span) = do
+putHieName bh (ExternalName mod' occ span') = do
   putByte bh 0
-  put_ bh (mod, occ, BinSrcSpan span)
-putHieName bh (LocalName occName span) = do
+  put_ bh (mod', occ, BinSrcSpan span')
+putHieName bh (LocalName occName' span') = do
   putByte bh 1
-  put_ bh (occName, BinSrcSpan span)
+  put_ bh (occName', BinSrcSpan span')
 
 getHieName :: ReadBinHandle -> IO HieName
 getHieName bh = do
   t <- getByte bh
   case t of
     0 -> do
-      (modu, occ, span) <- get bh
-      return $ ExternalName modu occ $ unBinSrcSpan span
+      (modu, occ, span') <- get bh
+      return $ ExternalName modu occ $ unBinSrcSpan span'
     1 -> do
-      (occ, span) <- get bh
-      return $ LocalName occ $ unBinSrcSpan span
+      (occ, span'') <- get bh
+      return $ LocalName occ $ unBinSrcSpan span''
     _ -> panic "GHC.Iface.Ext.Binary.getHieName: invalid tag"

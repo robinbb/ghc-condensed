@@ -77,7 +77,7 @@ toList :: Ord key => LRU key val -> [(key, val)]
 toList lru = maybe [] (listLinks . content $ lru) $ first lru
     where
       listLinks m key =
-          let lv = case Map.lookup key m of { Just lv -> lv; _ -> error "listLinks: unexpected value" }
+          let lv = case Map.lookup key m of { Just lv' -> lv'; _ -> error "listLinks: unexpected value" }
               keyval = (key, value lv)
           in case next lv of
                Nothing -> [keyval]
@@ -152,8 +152,8 @@ insertInforming key val lru = maybe emptyCase nonEmptyCase $ first lru
             lru' = lru { first = Just key, content = contents' }
 
             -- remove the last item
-            lastKey = case last lru' of { Just lastKey -> lastKey; _ -> error "add: unexpected value" }
-            lastLV = case Map.lookup lastKey contents' of { Just lastLV -> lastLV; _ -> error "add: unexpected value" }
+            lastKey = case last lru' of { Just lastKey' -> lastKey'; _ -> error "add: unexpected value" }
+            lastLV = case Map.lookup lastKey contents' of { Just lastLV' -> lastLV'; _ -> error "add: unexpected value" }
             contents'' = Map.delete lastKey contents'
             lru'' = delete' lastKey lru' contents'' lastLV
 
@@ -178,8 +178,8 @@ delete key lru = maybe (lru, Nothing) delete'' mLV
 pop :: Ord key => LRU key val -> (LRU key val, Maybe (key, val))
 pop lru = if size lru == 0 then (lru, Nothing) else (lru', Just pair)
     where
-      lastKey = case last lru of { Just lastKey -> lastKey; _ -> error "pop: unexpected value" }
-      (lru', lastVal) = case delete lastKey lru of { (lru', Just lastVal) -> (lru', lastVal); _ -> error "pop: unexpected value" }
+      lastKey = case last lru of { Just lastKey' -> lastKey'; _ -> error "pop: unexpected value" }
+      (lru', lastVal) = case delete lastKey lru of { (lru'', Just lastVal') -> (lru'', lastVal'); _ -> error "pop: unexpected value" }
       pair = (lastKey, lastVal)
 
 -- | Returns the number of elements the LRU currently contains.
@@ -191,9 +191,9 @@ size = Map.size . content
 -- recently accessed position.
 hit' :: Ord key => key -> LRU key val -> LRU key val
 hit' key lru = if key == firstKey then lru else notFirst
-    where firstKey = case first lru of { Just firstKey -> firstKey; _ -> error "hit': unexpected value" }
-          lastKey = case last lru of { Just lastKey -> lastKey; _ -> error "hit': unexpected value" }
-          lastLV = case Map.lookup lastKey conts of { Just lastLV -> lastLV; _ -> error "hit': unexpected value" }
+    where firstKey = case first lru of { Just firstKey' -> firstKey'; _ -> error "hit': unexpected value" }
+          lastKey = case last lru of { Just lastKey' -> lastKey'; _ -> error "hit': unexpected value" }
+          lastLV = case Map.lookup lastKey conts of { Just lastLV' -> lastLV'; _ -> error "hit': unexpected value" }
           conts = content lru
 
           -- key wasn't already the head of the list.  Some alteration
@@ -209,16 +209,16 @@ hit' key lru = if key == firstKey then lru else notFirst
                             , last = prev lastLV
                             , content = cLast
                             }
-          pKey = case prev lastLV of { Just pKey -> pKey; _ -> error "hit': unexpected value" }
+          pKey = case prev lastLV of { Just pKey' -> pKey'; _ -> error "hit': unexpected value" }
           cLast = adjust' (\v -> v { next = Nothing }) pKey . adjFront $ conts
 
           -- the key wasn't the first or last key
           replaceMiddle = lru { first = Just key
                               , content = cMid
                               }
-          keyLV = case Map.lookup key conts of { Just keyLV -> keyLV; _ -> error "hit': unexpected value" }
-          prevKey = case prev keyLV of { Just prevKey -> prevKey; _ -> error "hit': unexpected value" }
-          nextKey = case next keyLV of { Just nextKey -> nextKey; _ -> error "hit': unexpected value" }
+          keyLV = case Map.lookup key conts of { Just keyLV' -> keyLV'; _ -> error "hit': unexpected value" }
+          prevKey = case prev keyLV of { Just prevKey' -> prevKey'; _ -> error "hit': unexpected value" }
+          nextKey = case next keyLV of { Just nextKey' -> nextKey'; _ -> error "hit': unexpected value" }
           cMid = adjust' (\v -> v { next = Just nextKey }) prevKey .
                  adjust' (\v -> v { prev = Just prevKey }) nextKey .
                  adjFront $ conts
@@ -253,25 +253,25 @@ delete' key lru cont' lv = if Map.null cont' then deleteOnly else deleteOne
                        }
 
       -- delete an item that isn't the only item
-      firstKey = case first lru of { Just firstKey -> firstKey; _ -> error "delete': unexpected value" }
+      firstKey = case first lru of { Just firstKey' -> firstKey'; _ -> error "delete': unexpected value" }
       deleteOne = if firstKey == key then deleteFirst else deleteNotFirst
 
       -- delete the first item
       deleteFirst = lru { first = next lv
                         , content = contFirst
                         }
-      nKey = case next lv of { Just nKey -> nKey; _ -> error "delete': unexpected value" }
+      nKey = case next lv of { Just nKey' -> nKey'; _ -> error "delete': unexpected value" }
       contFirst = adjust' (\v -> v { prev = Nothing }) nKey cont'
 
       -- delete an item other than the first
-      lastKey = case last lru of { Just lastKey -> lastKey; _ -> error "delete': unexpected value" }
+      lastKey = case last lru of { Just lastKey' -> lastKey'; _ -> error "delete': unexpected value" }
       deleteNotFirst = if lastKey == key then deleteLast else deleteMid
 
       -- delete the last item
       deleteLast = lru { last = prev lv
                        , content = contLast
                        }
-      pKey = case prev lv of { Just pKey -> pKey; _ -> error "delete': unexpected value" }
+      pKey = case prev lv of { Just pKey' -> pKey'; _ -> error "delete': unexpected value" }
       contLast = adjust' (\v -> v { next = Nothing}) pKey cont'
 
       -- delete an item in the middle
@@ -312,6 +312,6 @@ valid lru = maybe True (fromIntegral (size lru) <=) (maxSize lru) &&
     where contents = content lru
           orderedKeys = walk next . first $ lru
           walk _ Nothing = []
-          walk f (Just k) = let k' = case Map.lookup k contents of { Just k' -> k'; _ -> error "walk: unexpected value" }
+          walk f (Just k) = let k' = case Map.lookup k contents of { Just k'' -> k''; _ -> error "walk: unexpected value" }
                                 in k : (walk f . f $ k')
           reverseKeys = walk prev . last $ lru

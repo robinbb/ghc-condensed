@@ -181,7 +181,7 @@ spec = describe "Data.Conduit.AttoparsecSpec" $ do
             let input = ["aaa\n", "aaa\naaa\n", "aaa\n"]
                 parser = Data.Attoparsec.Text.string "aaa" <* Data.Attoparsec.Text.endOfLine
                 sink = conduitParserEither parser .| CL.consume
-                ea = case runConduit $ CL.sourceList input .| sink of { (Right !ea) -> ea; _ -> error "spec: unexpected value" }
+                ea = case runConduit $ CL.sourceList input .| sink of { (Right !ea'') -> ea''; _ -> error "spec: unexpected value" }
             let chk a = case a of
                           Left{} -> False
                           Right (_, xs) -> xs == "aaa"

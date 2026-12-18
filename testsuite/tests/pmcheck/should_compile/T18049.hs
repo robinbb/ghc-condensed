@@ -14,9 +14,9 @@ f :: SBool b
   -> (b ~ True  => SBool b -> r)
   -> (b ~ False => SBool b -> r)
   -> r
-f x t f =
+f x t f' =
   case x of
-    SFalse -> f x
+    SFalse -> f' x
     STrue  -> t x
 
 g :: forall b. SBool b -> ()

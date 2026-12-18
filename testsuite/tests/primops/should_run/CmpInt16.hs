@@ -44,37 +44,37 @@ main = do
     --
     -- (/=)
     --
-    let expected = [ a /= b | (a, b) <- input ]
-        actual = [ mkT16 a /= mkT16 b | (a, b) <- input ]
-    checkResults "(/=)" input expected actual
+    let expected' = [ a /= b | (a, b) <- input ]
+        actual' = [ mkT16 a /= mkT16 b | (a, b) <- input ]
+    checkResults "(/=)" input expected' actual'
 
     --
     -- (<)
     --
-    let expected = [ a < b | (a, b) <- input ]
-        actual = [ mkT16 a < mkT16 b | (a, b) <- input ]
-    checkResults "(<)" input expected actual
+    let expected'' = [ a < b | (a, b) <- input ]
+        actual'' = [ mkT16 a < mkT16 b | (a, b) <- input ]
+    checkResults "(<)" input expected'' actual''
 
     --
     -- (>)
     --
-    let expected = [ a > b | (a, b) <- input ]
-        actual = [ mkT16 a > mkT16 b | (a, b) <- input ]
-    checkResults "(>)" input expected actual
+    let expected1 = [ a > b | (a, b) <- input ]
+        actual1 = [ mkT16 a > mkT16 b | (a, b) <- input ]
+    checkResults "(>)" input expected1 actual1
 
     --
     -- (<=)
     --
-    let expected = [ a <= b | (a, b) <- input ]
-        actual = [ mkT16 a <= mkT16 b | (a, b) <- input ]
-    checkResults "(<=)" input expected actual
+    let expected2 = [ a <= b | (a, b) <- input ]
+        actual2 = [ mkT16 a <= mkT16 b | (a, b) <- input ]
+    checkResults "(<=)" input expected2 actual2
 
     --
     -- (>=)
     --
-    let expected = [ a >= b | (a, b) <- input ]
-        actual = [ mkT16 a >= mkT16 b | (a, b) <- input ]
-    checkResults "(>=)" input expected actual
+    let expected3 = [ a >= b | (a, b) <- input ]
+        actual3 = [ mkT16 a >= mkT16 b | (a, b) <- input ]
+    checkResults "(>=)" input expected3 actual3
 
 checkResults
     :: (Eq a, Eq b, Show a, Show b) => String -> [a] -> [b] -> [b] -> IO ()

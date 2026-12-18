@@ -408,9 +408,9 @@ recurse tmL (TM (tm@(Binder Pi (Symbol_dec tm1 _) _ _ _)) _ sg)
                    TM_Err "recurse error"
           where
           (tyL,_) = clause_types sg tm1 tm
-          ok (TM _ tm1 sg1 , tm2) = eq_sgn sg sg1 && eq_trm tm1 tm2
+          ok (TM _ tm1' sg1 , tm2) = eq_sgn sg sg1 && eq_trm tm1' tm2
           ok _ = error "ok: unexpected argument"
-          fst (TM tm _ _) = tm
+          fst (TM tm' _ _) = tm'
           fst _ = error "fst: unexpected argument"
 
 recurse _ _ = TM_Err "recurse error (2)"
@@ -498,12 +498,12 @@ extend _ _ = SG_Err "Invalid declaration in signature"
 {- Combine two signatures -}
 
 combine (SG sg1) (SG sg2)
-        = SG (Combine sg1 sg2 (len_sgn sg2) (sm2 ++ map update sm1) [])
+        = SG (Combine sg1 sg2 (len_sgn sg2) (sm2 ++ map update' sm1) [])
           where
           sm1 = get_share_map sg1
           sm2 = get_share_map sg2
           offset = length sm2
-          update i = i + offset
+          update' i = i + offset
 combine _ _ = error "combine: unexpected arguments"
 
 
@@ -619,7 +619,7 @@ make_data tmLL (TH tm sg)
                   where
                   tm3 = shift_trm [] (-1) tm1
                   tm4 = shift_trm [] 1 tm2
-          fst (TM tm _ _) = tm
+          fst (TM tm' _ _) = tm'
           fst _ = error "fst: unexpected argument"
           is_base tmL = not (exists (eq_trm (Sym 0 0 [] [])) (map fst tmL))
           gen_proof tmL = foldr mk_exists (Constant T [] [])
@@ -880,7 +880,7 @@ cond_true_rw (TH tm1 sg1) (TH tm2 sg2) i
                         else
                             TH_Err "cond_true_rw: error"
                      where
-                     sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg2 dcL
+                     sg3 = foldr (\ dc' -> \ sg -> Extend dc' sg []) sg2 dcL
 
               _   -> TH_Err "cond_true_rw: error 2"
 cond_true_rw _ _ _ = error "cond_true_rw: unexpected arguments"
@@ -901,7 +901,7 @@ cond_false_rw (TH tm1 sg1) (TH tm2 sg2) i
                         else
                            TH_Err "cond_false_rw: error"
                      where
-                     sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg2 dcL
+                     sg3 = foldr (\ dc' -> \ sg -> Extend dc' sg []) sg2 dcL
 
               _   -> TH_Err "cond_false_rw: error 2"
 cond_false_rw _ _ _ = error "cond_false_rw: unexpected arguments"
@@ -952,13 +952,13 @@ injection (TH (Binary' Eq' tm1 tm2 _ _) sg)
 
                  _   -> TH_Err "Invalid injection (3)"
           where
-          reduce_app (App tm1 tm2 _ _) tmL
-                = reduce_app tm1 (tm2:tmL)
+          reduce_app (App tm1' tm2' _ _) tmL
+                = reduce_app tm1' (tm2':tmL)
 
           reduce_app tm tmL = tm:tmL
 
-          mk_eq (tm1,tm2) = Binary' Eq' tm1 tm2 [] []
-          mk_and tm1 tm2 = Binary' And tm1 tm2 [] []
+          mk_eq (tm1'',tm2'') = Binary' Eq' tm1'' tm2'' [] []
+          mk_and tm3 tm4 = Binary' And tm3 tm4 [] []
 
 injection _ = TH_Err "Invalid injection (4)"
 

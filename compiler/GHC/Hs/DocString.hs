@@ -97,13 +97,13 @@ instance Binary (HsDocString (GhcPass p)) where
       putByte bh 0
       put_ bh dec
       put_ bh $ BinLocated <$> xs
-    NestedDocString _ dec x -> do
+    NestedDocString _ dec x' -> do
       putByte bh 1
       put_ bh dec
-      put_ bh $ BinLocated x
-    GeneratedDocString _ x -> do
+      put_ bh $ BinLocated x'
+    GeneratedDocString _ x'' -> do
       putByte bh 2
-      put_ bh x
+      put_ bh x''
 
   get bh = do
     tag <- getByte bh
@@ -157,7 +157,7 @@ exactPrintHsDocString (NestedDocString _ dec (L _ s))
   = "{-" ++ printDecorator dec ++ unpackHDSC s ++ "-}"
 exactPrintHsDocString (GeneratedDocString _ x) = case lines (unpackHDSC x) of
   [] -> ""
-  (x:xs) -> unlines' $ ( "-- |" ++ x)
+  (x':xs) -> unlines' $ ( "-- |" ++ x')
                     : map (\y -> "--"++y) xs
 
 -- | Just get the docstring, without any decorators

@@ -1274,12 +1274,12 @@ prop_mergeWithKeyModel xs ys
               where keep False _ = empty
                     keep True  m = m
 
-                    emulateMergeWithKey f keep_x keep_y
+                    emulateMergeWithKey f' keep_x' keep_y'
                       = Maybe.mapMaybe combine (sort $ List.union (List.map fst xs') (List.map fst ys'))
                         where combine k = case (List.lookup k xs', List.lookup k ys') of
-                                            (Nothing, Just y) -> if keep_y then Just (k, y) else Nothing
-                                            (Just x, Nothing) -> if keep_x then Just (k, x) else Nothing
-                                            (Just x, Just y) -> (\v -> (k, v)) `fmap` f k x y
+                                            (Nothing, Just y) -> if keep_y' then Just (k, y) else Nothing
+                                            (Just x, Nothing) -> if keep_x' then Just (k, x) else Nothing
+                                            (Just x, Just y) -> (\v -> (k, v)) `fmap` f' k x y
                                             (Nothing, Nothing) -> error "impossible"
 
           -- We prevent inlining testMergeWithKey to disable the SpecConstr
@@ -1301,8 +1301,8 @@ prop_merge miss1 miss2 match m1 m2 =
      mapMaybeWithKey (\k x -> runIdentity (runWhenMissing miss2' k x)) m2Only `union`
      mapMaybeWithKey (\k (x,y) -> runIdentity (runWhenMatched match' k x y)) m12Both)
   where
-    miss1' = whenMissing miss1
-    miss2' = whenMissing miss2
+    miss1' = whenMissing' miss1
+    miss2' = whenMissing' miss2
     match' = whenMatched match
 
     m = merge miss1' miss2' match' m1 m2
@@ -1311,7 +1311,7 @@ prop_merge miss1 miss2 match m1 m2 =
     m2Only = difference m2 m1
     m12Both = intersectionWith (,) m1 m2
 
-    whenMissing spec = case spec of
+    whenMissing' spec = case spec of
       DropMissing -> dropMissing
       PreserveMissing -> preserveMissing
       FilterMissing f -> filterMissing (applyFun2 f)
@@ -1345,8 +1345,8 @@ prop_mergeA miss1 miss2 match m1 m2 =
           fmap (\(k,x) -> fst (runWhenMissing miss2' k x)) (toList m2Only) ++
           fmap (\(k,(x,y)) -> fst (runWhenMatched match' k x y)) (toList m12Both)))
   where
-    miss1' = whenMissing miss1
-    miss2' = whenMissing miss2
+    miss1' = whenMissing' miss1
+    miss2' = whenMissing' miss2
     match' = whenMatched match
 
     (ks, m) = mergeA miss1' miss2' match' m1 m2
@@ -1355,7 +1355,7 @@ prop_mergeA miss1 miss2 match m1 m2 =
     m2Only = difference m2 m1
     m12Both = intersectionWith (,) m1 m2
 
-    whenMissing spec = case spec of
+    whenMissing' spec = case spec of
       DropMissing -> dropMissing
       PreserveMissing -> preserveMissing
       FilterMissing f -> filterAMissing (\k x -> ([k], applyFun2 f k x))
@@ -1412,7 +1412,7 @@ prop_mergeMapSet miss1 miss2 match m1 s2 =
      mapMaybe id (fromSet (runIdentity . MergeSet.runWhenMissingSet miss2') s2Only) `union`
      mapMaybeWithKey (\k x -> runIdentity (MergeSet.runWhenMatched match' k x)) m12Both)
   where
-    miss1' = whenMissing miss1
+    miss1' = whenMissing' miss1
     miss2' = whenMissingSet miss2
     match' = whenMatched match
 
@@ -1422,7 +1422,7 @@ prop_mergeMapSet miss1 miss2 match m1 s2 =
     s2Only = Set.filter (`notMember` m1) s2
     m12Both = filterKeys (`Set.member` s2) m1
 
-    whenMissing spec = case spec of
+    whenMissing' spec = case spec of
       DropMissing -> MergeSet.dropMissing
       PreserveMissing -> MergeSet.preserveMissing
       FilterMissing f -> MergeSet.filterMissing (applyFun2 f)
@@ -1461,7 +1461,7 @@ prop_mergeAMapSet miss1 miss2 match m1 s2 =
           fmap (fst . MergeSet.runWhenMissingSet miss2') (Set.toList s2Only) ++
           fmap (\(k,x) -> fst (MergeSet.runWhenMatched match' k x)) (toList m12Both)))
   where
-    miss1' = whenMissing miss1
+    miss1' = whenMissing' miss1
     miss2' = whenMissingSet miss2
     match' = whenMatched match
 
@@ -1471,7 +1471,7 @@ prop_mergeAMapSet miss1 miss2 match m1 s2 =
     s2Only = Set.filter (`notMember` m1) s2
     m12Both = filterKeys (`Set.member` s2) m1
 
-    whenMissing spec = case spec of
+    whenMissing' spec = case spec of
       DropMissing -> MergeSet.dropMissing
       PreserveMissing -> MergeSet.preserveMissing
       FilterMissing f -> MergeSet.filterAMissing (\k x -> ([k], applyFun2 f k x))
@@ -1975,48 +1975,48 @@ prop_bifoldl' ck cv n m = Bifoldable.bifoldl' ck' cv' n m === Foldable.foldl' c'
     acc `c'` (k,v) = (acc `ck'` k) `cv'` v
 
 prop_keysSet :: [OrdA] -> Property
-prop_keysSet keys =
-  keysSet (fromList (fmap (, ()) keys)) === Set.fromList keys
+prop_keysSet keys' =
+  keysSet (fromList (fmap (, ()) keys')) === Set.fromList keys'
 
 prop_argSet :: [(OrdA, B)] -> Property
 prop_argSet xs =
   argSet (fromList xs) === Set.fromList (List.map (uncurry Arg) xs)
 
 prop_fromSet :: Set OrdA -> Fun OrdA B -> Property
-prop_fromSet keys funF =
+prop_fromSet keys' funF =
   let f = apply funF
-      m = fromSet f keys
+      m = fromSet f keys'
   in
     valid m .&&.
-    toList m === fmap (id &&& f) (Set.toList keys)
+    toList m === fmap (id &&& f) (Set.toList keys')
 
 prop_fromSetA :: Set OrdA -> Fun OrdA B -> Property
-prop_fromSetA keys funF =
-  let setList = Set.toList keys
+prop_fromSetA keys' funF =
+  let setList = Set.toList keys'
       f = apply funF
       action = \k ->
         let v = f k
         in tell [v] $> v
-      (writtenMap, writtenOutput) = runWriter (fromSetA action keys)
+      (writtenMap, writtenOutput) = runWriter (fromSetA action keys')
   in
     valid writtenMap .&&.
     writtenOutput === List.map f setList .&&.
     toList writtenMap === fmap (id &&& f) setList
 
 prop_fromSetMaybe :: Set OrdA -> Fun OrdA (Maybe B) -> Property
-prop_fromSetMaybe keys f =
+prop_fromSetMaybe keys' f =
   valid m .&&.
-  toList m === Maybe.mapMaybe (\k -> (,) k <$> applyFun f k) (Set.toList keys)
+  toList m === Maybe.mapMaybe (\k -> (,) k <$> applyFun f k) (Set.toList keys')
   where
-    m = fromSetMaybe (applyFun f) keys
+    m = fromSetMaybe (applyFun f) keys'
 
 prop_fromSetMaybeA :: Set OrdA -> Fun OrdA (Maybe B) -> Property
-prop_fromSetMaybeA keys f =
+prop_fromSetMaybeA keys' f =
   valid m .&&.
-  ks === Set.toList keys .&&.
-  toList m === Maybe.mapMaybe (\k -> (,) k <$> applyFun f k) (Set.toList keys)
+  ks === Set.toList keys' .&&.
+  toList m === Maybe.mapMaybe (\k -> (,) k <$> applyFun f k) (Set.toList keys')
   where
-    (ks, m) = fromSetMaybeA (\k -> ([k], applyFun f k)) keys
+    (ks, m) = fromSetMaybeA (\k -> ([k], applyFun f k)) keys'
 
 prop_fromArgSet :: [(OrdA, B)] -> Property
 prop_fromArgSet ys =

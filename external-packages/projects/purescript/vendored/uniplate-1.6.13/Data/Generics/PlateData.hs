@@ -69,7 +69,7 @@ collect_generate_self :: (Data on, Data with, Typeable on, Typeable with) =>
 collect_generate_self oracle x = res
         where
             res = case oracle x of
-                       Hit y -> (One y, \case (One x) -> unsafeCoerce x
+                       Hit y -> (One y, \case (One x') -> unsafeCoerce x'
                                               _ -> error "res: unexpected value")
                        Follow -> collect_generate oracle x
                        Miss -> (Zero, \_ -> x)

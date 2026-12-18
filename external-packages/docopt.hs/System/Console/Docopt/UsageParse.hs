@@ -63,8 +63,8 @@ saveOptionsExpectVal t pairs = updateState $ \st -> foldl save st pairs
 pShortOption :: CharParser OptInfoMap (Char, Bool)
 pShortOption = try $ do _ <- char '-'
                         ch <- letter
-                        expectsVal <- pOptionArgument
-                        return (ch, expectsVal)
+                        expectsVal' <- pOptionArgument
+                        return (ch, expectsVal')
 
 pStackedShortOption :: CharParser OptInfoMap OptPattern
 pStackedShortOption = try $ do
@@ -84,9 +84,9 @@ pLongOption :: CharParser OptInfoMap (Name, Bool)
 pLongOption = try $ do
     _ <- string "--"
     name <- many1 $ oneOf alphanumerics
-    expectsVal <- pOptionArgument
+    expectsVal' <- pOptionArgument
     --let expectsVal = False
-    return (name, expectsVal)
+    return (name, expectsVal')
 
 pAnyOption :: CharParser OptInfoMap String
 pAnyOption = try (string "options")
@@ -128,8 +128,8 @@ pExp = inlineSpaces >> repeatable value
                <|> Optional . flatten . OneOf <$> pOptGroup
                <|> return (Atom AnyOption) <* pAnyOption
                <|> pStackedShortOption
-               <|> do (name, expectsVal) <- pLongOption
-                      saveOptionsExpectVal LongOption [(name, expectsVal)]
+               <|> do (name, expectsVal') <- pLongOption
+                      saveOptionsExpectVal LongOption [(name, expectsVal')]
                       return $ Atom $ LongOption name
                <|> Atom . Argument <$> pArgument
                <|> Atom . Command <$> pCommand
@@ -168,8 +168,8 @@ pOptSynonyms :: CharParser OptInfoMap ([Option], Bool)
 pOptSynonyms = do inlineSpaces
                   pairs <- p `sepEndBy1` (optional (char ',') >> inlineSpace)
                   let options = map fst pairs
-                      expectsVal = any snd pairs
-                  return (options, expectsVal)
+                      expectsVal' = any snd pairs
+                  return (options, expectsVal')
                where p =   (\(c, ev) -> (ShortOption c, ev)) <$> pShortOption
                        <|> (\(s, ev) -> (LongOption s, ev)) <$> pLongOption
 
@@ -188,12 +188,12 @@ pOptDefault = do
 
 pOptDescription :: CharParser OptInfoMap ()
 pOptDescription = try $ do
-    (syns, expectsVal) <- pOptSynonyms
+    (syns, expectsVal') <- pOptSynonyms
     def <- pOptDefault
     skipUntil (newline >> begOptionLine)
     updateState $ \infomap ->
-      let optinfo = (fromSynList syns) {defaultVal = def, expectsVal = expectsVal}
-          saveOptInfo infomap expct = M.insert expct optinfo infomap
+      let optinfo = (fromSynList syns) {defaultVal = def, expectsVal = expectsVal'}
+          saveOptInfo infomap' expct = M.insert expct optinfo infomap'
       in  foldl saveOptInfo infomap syns
     return ()
 
@@ -211,12 +211,12 @@ pOptDescriptions = do
 pDocopt :: CharParser OptInfoMap OptFormat
 pDocopt = do
     optPattern <- pUsagePatterns
-    optInfoMap <- pOptDescriptions
-    let optPattern' = eagerSort $ expectSynonyms optInfoMap optPattern
+    optInfoMap'' <- pOptDescriptions
+    let optPattern' = eagerSort $ expectSynonyms optInfoMap'' optPattern
         saveCanRepeat pat el minfo = case minfo of
           (Just info) -> Just $ info {isRepeated = canRepeat pat el}
           (Nothing)   -> Just $ (fromSynList []) {isRepeated = canRepeat pat el}
-        optInfoMap' = alterAllWithKey (saveCanRepeat optPattern') (atoms optPattern') optInfoMap
+        optInfoMap' = alterAllWithKey (saveCanRepeat optPattern') (atoms optPattern') optInfoMap''
     return (optPattern', optInfoMap')
 
 
@@ -316,11 +316,11 @@ eagerSort pat = case pat of
     representativeAtom :: OptPattern -> Option
     representativeAtom p = case p of
       Sequence []    -> AnyOption
-      Sequence (p:_) -> representativeAtom p
+      Sequence (p':_) -> representativeAtom p'
       OneOf ps       -> maximumBy compareOptSpecificity . map representativeAtom $ ps
       Unordered ps   -> maximumBy compareOptSpecificity . map representativeAtom $ ps
-      Optional p     -> representativeAtom p
-      Repeated p     -> representativeAtom p
+      Optional p''     -> representativeAtom p''
+      Repeated p1     -> representativeAtom p1
       Atom a         -> a
 
     maxLength :: OptPattern -> Int
@@ -328,8 +328,8 @@ eagerSort pat = case pat of
       Sequence ps  -> sum $ map maxLength ps
       OneOf ps     -> maximum $ map maxLength ps
       Unordered ps -> sum $ map maxLength ps
-      Optional p   -> maxLength p
-      Repeated p   -> maxLength p
+      Optional p2   -> maxLength p2
+      Repeated p3   -> maxLength p3
       Atom a       -> case a of
         LongOption o  -> length o
         ShortOption _ -> 1

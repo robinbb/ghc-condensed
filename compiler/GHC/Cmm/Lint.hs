@@ -172,7 +172,7 @@ notNodeReg _                             = True
 -}
 
 lintCmmMiddle :: CmmNode O O -> CmmLint ()
-lintCmmMiddle node = case node of
+lintCmmMiddle node' = case node' of
   CmmComment _ -> return ()
   CmmTick _    -> return ()
   CmmUnwind{}  -> return ()
@@ -199,8 +199,8 @@ lintCmmMiddle node = case node of
 
 
 lintCmmLast :: LabelSet -> CmmNode O C -> CmmLint ()
-lintCmmLast labels node = case node of
-  CmmBranch id -> checkTarget id
+lintCmmLast labels node' = case node' of
+  CmmBranch id' -> checkTarget id'
 
   CmmCondBranch e t f _ -> do
             platform <- getPlatform
@@ -220,7 +220,7 @@ lintCmmLast labels node = case node of
           _ <- lintCmmExpr target
           maybe (return ()) checkTarget cont
 
-  CmmForeignCall tgt _ args succ _ _ _ -> do
+  CmmForeignCall tgt _ args succ' _ _ _ -> do
           let lintArg expr = do
                 -- Arguments can't mention caller-saved
                 -- registers. See Note [Register
@@ -232,11 +232,11 @@ lintCmmLast labels node = case node of
                 lintCmmExpr expr
           arg_tys <- mapM lintArg args
           lintTarget arg_tys tgt
-          checkTarget succ
+          checkTarget succ'
  where
-  checkTarget id
-     | setMember id labels = return ()
-     | otherwise = cmmLintErr (text "Branch to nonexistent id" <+> ppr id)
+  checkTarget id''
+     | setMember id'' labels = return ()
+     | otherwise = cmmLintErr (text "Branch to nonexistent id" <+> ppr id'')
 
 lintTarget :: [CmmType] -> ForeignTarget -> CmmLint ()
 lintTarget _arg_tys (ForeignTarget e _) = do

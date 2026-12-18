@@ -64,7 +64,7 @@ instance (GShow' a, Constructor c) => GShow' (M1 C c a) where
             showBraces Tup     p = showChar '(' . p . showChar ')'
             showBraces Pref    p = p
             showBraces (Inf _) p = p
-            conIsTuple c = case conName c of
+            conIsTuple c' = case conName c' of
                              ('(':',':_) -> True
                              _   -> False
 

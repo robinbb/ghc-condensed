@@ -135,7 +135,7 @@ queryRule witness query = addBuiltinRuleEx
         new <- query k
         let wnew = witness new
         pure $ case old of
-            Just old | wnew == getEx old -> RunResult ChangedNothing old new
+            Just old' | wnew == getEx old' -> RunResult ChangedNothing old' new
             _ -> RunResult ChangedRecomputeDiff (runBuilder $ putEx wnew) new)
 
 
@@ -305,9 +305,9 @@ getDirectoryFilesIO root pat = f "" $ snd $ walk pat
         -- as required
         f dir (Walk op) = f dir . WalkTo . op =<< getDirectoryContentsIO (root </> dir)
         f dir (WalkTo (files, dirs)) = do
-            files <- filterM (IO.doesFileExist . (root </>)) $ map (dir </>) files
-            dirs <- concatMapM (uncurry f) =<< filterM (IO.doesDirectoryExist . (root </>) . fst) (map (first (dir </>)) dirs)
-            pure $ files ++ dirs
+            files' <- filterM (IO.doesFileExist . (root </>)) $ map (dir </>) files
+            dirs' <- concatMapM (uncurry f) =<< filterM (IO.doesDirectoryExist . (root </>) . fst) (map (first (dir </>)) dirs)
+            pure $ files' ++ dirs'
 
 
 ---------------------------------------------------------------------
@@ -333,13 +333,13 @@ removeFiles dir pat =
         let (b,w) = walk pat
         if b then removeDir dir else f dir w
     where
-        f dir (Walk op) = f dir . WalkTo . op =<< getDirectoryContentsIO dir
-        f dir (WalkTo (files, dirs)) = do
+        f dir' (Walk op) = f dir' . WalkTo . op =<< getDirectoryContentsIO dir'
+        f dir'' (WalkTo (files, dirs)) = do
             forM_ files $ \fil ->
-                tryIO $ removeItem $ dir </> fil
+                tryIO $ removeItem $ dir'' </> fil
             let done = Set.fromList files
             forM_ (filter (not . flip Set.member done . fst) dirs) $ \(d,w) -> do
-                let dir2 = dir </> d
+                let dir2 = dir'' </> d
                 whenM (IO.doesDirectoryExist dir2) $ f dir2 w
 
         removeItem :: FilePath -> IO ()

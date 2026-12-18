@@ -197,9 +197,9 @@ dsHsBind dflags (VarBind { var_id = var
   = do  { core_expr <- dsLExpr expr
                 -- Dictionary bindings are always VarBinds,
                 -- so we only need do this here
-        ; let core_bind@(id,_) = makeCorePair dflags var False core_expr
+        ; let core_bind@(id',_) = makeCorePair dflags var False core_expr
               force_var = if xopt LangExt.Strict dflags
-                          then [id]
+                          then [id']
                           else []
         ; return (force_var, [core_bind]) }
 
@@ -212,14 +212,14 @@ dsHsBind dflags b@(FunBind { fun_id = L loc fun
 
       ; let body' = mkOptTickBox tick body
             rhs   = core_wrap (mkLams args body')
-            core_binds@(id,_) = makeCorePair dflags fun False rhs
+            core_binds@(id',_) = makeCorePair dflags fun False rhs
             force_var
                 -- Bindings are strict when -XStrict is enabled
               | xopt LangExt.Strict dflags
               , matchGroupVisArity matches == 0 -- no need to force lambdas
-              = [id]
+              = [id']
               | isBangedHsBind b
-              = [id]
+              = [id']
               | otherwise
               = []
       ; --pprTrace "dsHsBind" (vcat [ ppr fun <+> ppr (idInlinePragma fun)
@@ -415,12 +415,12 @@ dsAbsBinds dflags tyvars dicts exports
     -- find exports or make up new exports for force variables
     get_exports :: [Id] -> DsM ([Id], [ABExport])
     get_exports lcls =
-      foldM (\(glbls, exports) lcl ->
+      foldM (\(glbls, exports') lcl ->
               case lookupVarEnv global_env lcl of
-                Just glbl -> return (glbl:glbls, exports)
+                Just glbl -> return (glbl:glbls, exports')
                 Nothing   -> do export <- mk_export lcl
                                 let glbl = abe_poly export
-                                return (glbl:glbls, export:exports))
+                                return (glbl:glbls, export:exports'))
             ([],[]) lcls
 
     mk_export local =
@@ -484,13 +484,13 @@ findSatArity vis_arity ty
   where
     (pi_bndrs, _) = splitPiTys ty
 
-    go vis_arity (bndr : bndrs)
-      | isInvisiblePiTyBinder bndr = add_bndr bndr (go vis_arity     bndrs)
-      | vis_arity == 0             = 0
-      | otherwise                  = add_bndr bndr (go (vis_arity-1) bndrs)
-    go vis_arity []
-      | vis_arity == 0 = 0
-      | otherwise      = pprPanic "findSatArity" (ppr vis_arity $$ ppr ty)
+    go vis_arity' (bndr : bndrs)
+      | isInvisiblePiTyBinder bndr = add_bndr bndr (go vis_arity'     bndrs)
+      | vis_arity' == 0             = 0
+      | otherwise                  = add_bndr bndr (go (vis_arity'-1) bndrs)
+    go vis_arity'' []
+      | vis_arity'' == 0 = 0
+      | otherwise      = pprPanic "findSatArity" (ppr vis_arity'' $$ ppr ty)
 
     add_bndr :: PiTyBinder -> Arity -> Arity
     add_bndr bndr ar | isRuntimePiTyBinder bndr = ar+1
@@ -1035,13 +1035,13 @@ dsSpec_help poly_nm poly_id poly_rhs spec_inl orig_bndrs ds_call
              poly_name  = idName poly_id
              spec_occ   = mkSpecOcc (getOccName poly_name)
              spec_name  = mkInternalName uniq spec_occ (getSrcSpan poly_name)
-             id_inl     = idInlinePragma poly_id
+             id_inl'     = idInlinePragma poly_id
 
              simpl_opts = initSimpleOpts dflags
              fn_unf     = realIdUnfolding poly_id
              spec_unf   = specUnfolding simpl_opts spec_bndrs mk_spec_body rule_lhs_args fn_unf
              spec_info  = vanillaIdInfo
-                          `setInlinePragInfo` specFunInlinePrag poly_id id_inl spec_inl
+                          `setInlinePragInfo` specFunInlinePrag poly_id id_inl' spec_inl
                           `setUnfoldingInfo`  spec_unf
              spec_id    = mkLocalVar (idDetails poly_id) spec_name ManyTy spec_ty spec_info
                           -- Specialised binding is toplevel, hence Many.
@@ -1169,7 +1169,7 @@ getRenamings orig_bndrs binds rule_bndrs
 
     go :: [CoreBind] -> IdEnv CoreExpr
     go [] = init_renamings
-    go (bind : binds)
+    go (bind : binds')
        | NonRec b rhs <- bind
        , Just (v, mco) <- getCastedVar rhs
        , Just e <- lookupVarEnv renamings b
@@ -1177,7 +1177,7 @@ getRenamings orig_bndrs binds rule_bndrs
        | otherwise
        = renamings
        where
-         renamings = go binds
+         renamings = go binds'
 
 pickSpecBinds :: (Var -> Bool) -> VarSet -> [CoreBind] -> [CoreBind]
 pickSpecBinds _ _ [] = []
@@ -1389,11 +1389,11 @@ decomposeRuleLhs dflags orig_bndrs orig_lhs rhs_fvs
    wrap_lets :: VarSet -> [(DictId,CoreExpr)] -> CoreExpr -> CoreExpr
    wrap_lets _ [] body = body
    wrap_lets needed ((d, r) : bs) body
-     | rhs_fvs `intersectsVarSet` needed = mkCoreLet (NonRec d r) (wrap_lets needed' bs body)
+     | rhs_fvs' `intersectsVarSet` needed = mkCoreLet (NonRec d r) (wrap_lets needed' bs body)
      | otherwise                         = wrap_lets needed bs body
      where
-       rhs_fvs = exprFreeVars r
-       needed' = (needed `minusVarSet` rhs_fvs) `extendVarSet` d
+       rhs_fvs' = exprFreeVars r
+       needed' = (needed `minusVarSet` rhs_fvs') `extendVarSet` d
 
 {-
 Note [Variables unbound on the LHS]
@@ -1649,12 +1649,12 @@ dsEvBinds ev_binds thing_inside
        ; go comps thing_inside }
   where
     go ::[SCC (Node EvVar (CanonicalEvidence, CoreExpr))] -> ([CoreBind] -> DsM a) -> DsM a
-    go (comp:comps) thing_inside
+    go (comp:comps) thing_inside'
       = do { unspecables <- getUnspecables
            ; let (core_bind, new_unspecables) = ds_component unspecables comp
            ; addUnspecables new_unspecables $ go comps $ \ core_binds ->
-               thing_inside (core_bind:core_binds) }
-    go [] thing_inside = thing_inside []
+               thing_inside' (core_bind:core_binds) }
+    go [] thing_inside'' = thing_inside'' []
 
     ds_component mb_unspecables (AcyclicSCC node) = (NonRec v rhs, new_unspecables)
       where
@@ -1717,7 +1717,7 @@ dsEvBind (EvBind { eb_lhs = v, eb_rhs = r, eb_info = info }) = do
     e <- dsEvTerm r
     let canonical = case info of
             EvBindGiven{} -> EvCanonical
-            EvBindWanted{ ebi_canonical = canonical } -> canonical
+            EvBindWanted{ ebi_canonical = canonical' } -> canonical'
     return (v, canonical, e)
 
 

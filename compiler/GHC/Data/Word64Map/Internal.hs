@@ -536,7 +536,7 @@ size = go 0
 
 -- | Check if the map is <= n in O(min(|map|,n))
 sizeAtMost :: Word64Map a -> Int -> Bool
-sizeAtMost map n = compareSize map n /= GT
+sizeAtMost map' n = compareSize map' n /= GT
 
 -- | \(O(\min(n,c))\). Compare the number of entries in the map to an @Int@.
 --

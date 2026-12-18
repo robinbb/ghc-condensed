@@ -75,8 +75,8 @@ test name index read write val valBytes len = do
     !(# s1, marr #) = newPinnedByteArray# arrLen s0
     !s2 = setByteArray# marr 0# arrLen (case fromIntegral fillerByte of I# i# -> i#) s1
     !addr = mutableByteArrayContents# marr
-   in keepAlive# marr s2 (\s2 -> let
-      !s3 = write addr offset# val s2
+   in keepAlive# marr s2 (\s2' -> let
+      !s3 = write addr offset# val s2'
       !(# s4, readOpResult #) = read addr offset# s3
       !(# s5, bytesAfterWrite #) = readBytes marr s4 arrLen
       !(# s6, arr #) = unsafeFreezeByteArray# marr s5

@@ -92,12 +92,12 @@ ppLlvmGlobal opts (LMGlobal var@(LMGlobalVar _ _ link x a c) dat) =
             Nothing   -> ppLlvmType (pLower $ getVarType var)
 
         -- Position of linkage is different for aliases.
-        const = case c of
+        const' = case c of
           Global   -> "global"
           Constant -> "constant"
           Alias    -> "alias"
 
-    in ppAssignment opts var $ ppLlvmLinkageType link <+> text const <+> rhs <> sect <> align
+    in ppAssignment opts var $ ppLlvmLinkageType link <+> text const' <+> rhs <> sect <> align
 
 ppLlvmGlobal opts (LMGlobal var val) = pprPanic "ppLlvmGlobal" $
   text "Non Global var ppr as global! " <> ppVar opts var <> text "=" <> ppr (fmap (ppStatic @SDoc opts) val)
@@ -175,8 +175,8 @@ ppLlvmFunctionHeader (LlvmFunctionDecl n l c r varg p a) args
         align = case a of
                      Just a' -> text " align " <> int a'
                      Nothing -> empty
-        args' = zipWith (\(ty,p) n -> ppLlvmType ty <+> ppSpaceJoin ppLlvmParamAttr p <+> char '%'
-                                    <> ftext n)
+        args' = zipWith (\(ty,p') n' -> ppLlvmType ty <+> ppSpaceJoin ppLlvmParamAttr p' <+> char '%'
+                                    <> ftext n')
                    p
                    args
     in ppLlvmLinkageType l <+> ppLlvmCallConvention c <+> ppLlvmType r <+> char '@' <> ftext n <> lparen <>
@@ -200,7 +200,7 @@ ppLlvmFunctionDecl (LlvmFunctionDecl n l c r varg p a)
                      Just a' -> text " align" <+> int a'
                      Nothing -> empty
         args = hcat $ intersperse (comma <> space) $
-                  map (\(t,a) -> ppLlvmType t <+> ppSpaceJoin ppLlvmParamAttr a) p
+                  map (\(t,a'') -> ppLlvmType t <+> ppSpaceJoin ppLlvmParamAttr a'') p
     in lines_
         [ text "declare" <+> ppLlvmLinkageType l <+> ppLlvmCallConvention c
           <+> ppLlvmType r <+> char '@' <> ftext n <> lparen <> args <> varg' <> rparen <> align
@@ -223,7 +223,7 @@ ppLlvmBlock opts (LlvmBlock blockId stmts) =
       isLabel _           = False
       (block, rest)       = break isLabel stmts
       ppRest = case rest of
-        MkLabel id:xs -> ppLlvmBlock opts (LlvmBlock id xs)
+        MkLabel id':xs -> ppLlvmBlock opts (LlvmBlock id' xs)
         _             -> empty
   in vcat $
       line (ppLlvmBlockLabel blockId)
@@ -234,7 +234,7 @@ ppLlvmBlock opts (LlvmBlock blockId stmts) =
 
 -- | Print out an LLVM block label.
 ppLlvmBlockLabel :: IsLine doc => LlvmBlockId -> doc
-ppLlvmBlockLabel id = pprUniqueAlways id <> colon
+ppLlvmBlockLabel id' = pprUniqueAlways id' <> colon
 {-# SPECIALIZE ppLlvmBlockLabel :: LlvmBlockId -> SDoc #-}
 {-# SPECIALIZE ppLlvmBlockLabel :: LlvmBlockId -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
@@ -283,7 +283,7 @@ ppLlvmExpression opts expr
         CmpXChg    addr old new s_ord f_ord -> ppCmpXChg opts addr old new s_ord f_ord
         Phi        tp predecessors  -> ppPhi opts tp predecessors
         Asm        asm c ty v se sk -> ppAsm opts asm c ty v se sk
-        MExpr      meta expr        -> ppMetaAnnotExpr opts meta expr
+        MExpr      meta expr'        -> ppMetaAnnotExpr opts meta expr'
 {-# SPECIALIZE ppLlvmExpression :: LlvmCgConfig -> LlvmExpression -> SDoc #-}
 {-# SPECIALIZE ppLlvmExpression :: LlvmCgConfig -> LlvmExpression -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
@@ -335,12 +335,12 @@ ppCall opts ct fptr args attrs = case fptr of
                     <+> rparen <+> attrDoc
 
         ppCallParams :: LlvmCgConfig -> [[LlvmParamAttr]] -> [MetaExpr] -> doc
-        ppCallParams opts attrs args = hsep $ punctuate comma $ zipWith ppCallMetaExpr attrs args
+        ppCallParams opts' attrs' args' = hsep $ punctuate comma $ zipWith ppCallMetaExpr attrs' args'
          where
           -- Metadata needs to be marked as having the `metadata` type when used
           -- in a call argument
-          ppCallMetaExpr attrs (MetaVar v) = ppVar' attrs opts v
-          ppCallMetaExpr _ v             = text "metadata" <+> ppMetaExpr opts v
+          ppCallMetaExpr attrs'' (MetaVar v) = ppVar' attrs'' opts' v
+          ppCallMetaExpr _ v             = text "metadata" <+> ppMetaExpr opts' v
 {-# SPECIALIZE ppCall :: LlvmCgConfig -> LlvmCallType -> LlvmVar -> [MetaExpr] -> [LlvmFuncAttr] -> SDoc #-}
 {-# SPECIALIZE ppCall :: LlvmCgConfig -> LlvmCallType -> LlvmVar -> [MetaExpr] -> [LlvmFuncAttr] -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 

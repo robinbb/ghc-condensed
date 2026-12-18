@@ -70,8 +70,8 @@ expand p text = p `seq` res
                  ,pos = (Pos p:)
                  }
 
-          next p (t:ext) (s:tr) | t == s = next (positionChar p t) ext tr
-          next p text [] = Just $ expand p text
+          next p' (t:ext) (s:tr) | t == s = next (positionChar p' t) ext tr
+          next p'' text' [] = Just $ expand p'' text'
           next _ _ _ = Nothing
 
 
@@ -100,68 +100,68 @@ output ParseOptions{..} x = (if optTagTextMerge then tagTextMerge else id) $ go 
         go ((p,ws),xs) | not $ null ws = (if optTagWarning then (reverse ws++) else id) $ go ((p,[]),xs)
         go ((_,ws),Pos p2:xs) = go ((p2,ws),xs)
 
-        go x | isChar x = pos x $ TagText a : go y
-            where (y,a) = charsStr x
-        go x | isTag x = pos x $ TagOpen a b : (if isTagEndClose z then pos x $ TagClose a : go (next z) else go (skip isTagEnd z))
-            where (y,a) = charsStr $ next x
+        go x' | isChar x' = pos x' $ TagText a : go y
+            where (y,a) = charsStr x'
+        go x'' | isTag x'' = pos x'' $ TagOpen a b : (if isTagEndClose z then pos x'' $ TagClose a : go (next z) else go (skip isTagEnd z))
+            where (y,a) = charsStr $ next x''
                   (z,b) = atts y
-        go x | isTagShut x = pos x $ (TagClose a:) $
-                (if not (null b) then warn x "Unexpected attributes in close tag" else id) $
-                if isTagEndClose z then warn x "Unexpected self-closing in close tag" $ go (next z) else go (skip isTagEnd z)
-            where (y,a) = charsStr $ next x
+        go x1 | isTagShut x1 = pos x1 $ (TagClose a:) $
+                (if not (null b) then warn x1 "Unexpected attributes in close tag" else id) $
+                if isTagEndClose z then warn x1 "Unexpected self-closing in close tag" $ go (next z) else go (skip isTagEnd z)
+            where (y,a) = charsStr $ next x1
                   (z,b) = atts y
-        go x | isComment x = pos x $ TagComment a : go (skip isCommentEnd y)
-            where (y,a) = charsStr $ next x
-        go x | isEntityName x = poss x ((if optTagWarning then id else filter (not . isTagWarning)) $ optEntityData (a, getEntityEnd y)) ++ go (skip isEntityEnd y) 
-            where (y,a) = charsStr $ next x
-        go x | isEntityNumHex x = pos x $ TagText (fromChar $ entityChr x a) : go (skip isEntityEnd y)
-            where (y,a) = chars $ next x
-        go x | Just a <- fromWarn x = if optTagWarning then pos x $ TagWarning (fromString a) : go (next x) else go (next x)
-        go x | isEof x = []
+        go x2 | isComment x2 = pos x2 $ TagComment a : go (skip isCommentEnd y)
+            where (y,a) = charsStr $ next x2
+        go x3 | isEntityName x3 = poss x3 ((if optTagWarning then id else filter (not . isTagWarning)) $ optEntityData (a, getEntityEnd y)) ++ go (skip isEntityEnd y) 
+            where (y,a) = charsStr $ next x3
+        go x4 | isEntityNumHex x4 = pos x4 $ TagText (fromChar $ entityChr x4 a) : go (skip isEntityEnd y)
+            where (y,a) = chars $ next x4
+        go x5 | Just a <- fromWarn x5 = if optTagWarning then pos x5 $ TagWarning (fromString a) : go (next x5) else go (next x5)
+        go x6 | isEof x6 = []
         go _ = error "go: unexpected argument"
 
         atts :: ((Position,[Tag str]),[Out]) -> ( ((Position,[Tag str]),[Out]) , [(str,str)] )
-        atts x | isAttName x = second ((a,b):) $ atts z
-            where (y,a) = charsStr (next x)
+        atts x7 | isAttName x7 = second ((a,b):) $ atts z
+            where (y,a) = charsStr (next x7)
                   (z,b) = if isAttVal y then charsEntsStr (next y) else (y, empty)
-        atts x | isAttVal x = second ((empty,a):) $ atts y
-            where (y,a) = charsEntsStr (next x)
-        atts x = (x, [])
+        atts x8 | isAttVal x8 = second ((empty,a):) $ atts y
+            where (y,a) = charsEntsStr (next x8)
+        atts x9 = (x9, [])
 
         -- chars
-        chars x = charss False x
+        chars x10 = charss False x10
         charsStr, charsEntsStr :: ((Position,[Tag str]),[Out]) -> ( ((Position,[Tag str]),[Out]) , str)
-        charsStr x = (id *** fromString) $ chars x
-        charsEntsStr x = (id *** fromString) $ charss True x
+        charsStr x11 = (id *** fromString) $ chars x11
+        charsEntsStr x12 = (id *** fromString) $ charss True x12
 
         -- loop round collecting characters, if the b is set including entity
         charss :: Bool -> ((Position,[Tag str]),[Out]) -> ( ((Position,[Tag str]),[Out]) , String)
-        charss t x | Just a <- fromChr x = (y, a:b)
-            where (y,b) = charss t (next x)
-        charss t x | t, isEntityName x = second (toString n ++) $ charss t $ addWarns m z
-            where (y,a) = charsStr $ next x
+        charss t x13 | Just a <- fromChr x13 = (y, a:b)
+            where (y,b) = charss t (next x13)
+        charss t x14 | t, isEntityName x14 = second (toString n ++) $ charss t $ addWarns m z
+            where (y,a) = charsStr $ next x14
                   b = getEntityEnd y
                   z = skip isEntityEnd y
                   (n,m) = optEntityAttrib (a,b)
-        charss t x | t, isEntityNumHex x = second (entityChr x a:) $ charss t z
-            where (y,a) = chars $ next x
+        charss t x15 | t, isEntityNumHex x15 = second (entityChr x15 a:) $ charss t z
+            where (y,a) = chars $ next x15
                   z = skip isEntityEnd y
         charss t ((_,w),Pos p:xs) = charss t ((p,w),xs)
-        charss t x | Just a <- fromWarn x = charss t $ (if optTagWarning then addWarns [TagWarning $ fromString a] else id) $ next x
-        charss _ x = (x, [])
+        charss t x16 | Just a <- fromWarn x16 = charss t $ (if optTagWarning then addWarns [TagWarning $ fromString a] else id) $ next x16
+        charss _ x17 = (x17, [])
 
         -- utility functions
-        next x = second (drop 1) x
-        skip f x = assert (isEof x || f x) (next x)
-        addWarns ws x@((p,w),y) = ((p, reverse (poss x ws) ++ w), y)
+        next x18 = second (drop 1) x18
+        skip f x19 = assert (isEof x19 || f x19) (next x19)
+        addWarns ws x20@((p,w),y) = ((p, reverse (poss x20 ws) ++ w), y)
         pos ((p,_),_) rest = if optTagPosition then tagPosition p : rest else rest
-        warn x s rest = if optTagWarning then pos x $ TagWarning (fromString s) : rest else rest
-        poss x = concatMap (\w -> pos x [w]) 
+        warn x21 s rest = if optTagWarning then pos x21 $ TagWarning (fromString s) : rest else rest
+        poss x22 = concatMap (\w -> pos x22 [w]) 
 
 
 entityChr x s | isEntityNum x = chr_ $ read s
               | isEntityHex x = chr_ $ fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty (readHex s))
-    where chr_ x | inRange (toInteger $ ord minBound, toInteger $ ord maxBound) x = chr $ fromInteger x
+    where chr_ x' | inRange (toInteger $ ord minBound, toInteger $ ord maxBound) x' = chr $ fromInteger x'
                  | otherwise = '?'
 entityChr _ _ = error "entityChr: unexpected arguments"
 
@@ -197,15 +197,15 @@ tagTextMerge (TagText x:xs) = TagText (strConcat (x:a)) : tagTextMerge b
         (a,b) = f xs
 
         -- additional brackets on 3 lines to work around HSE 1.3.2 bugs with pattern fixities
-        f (TagText x:xs) = (x:a,b)
-            where (a,b) = f xs
-        f (TagPosition{}:(x@TagText{}:xs)) = f $ x : xs
-        f x = g x id x
+        f (TagText x':xs') = (x':a',b')
+            where (a',b') = f xs'
+        f (TagPosition{}:(x''@TagText{}:xs'')) = f $ x'' : xs''
+        f x1 = g x1 id x1
 
-        g o op (p@TagPosition{}:(w@TagWarning{}:xs)) = g o (op . (p:) . (w:)) xs
-        g o op (w@TagWarning{}:xs) = g o (op . (w:)) xs
-        g _ op (p@TagPosition{}:(x@TagText{}:xs)) = f $ p : x : op xs
-        g _ op (x@TagText{}:xs) = f $ x : op xs
+        g o op (p@TagPosition{}:(w@TagWarning{}:xs1)) = g o (op . (p:) . (w:)) xs1
+        g o op (w@TagWarning{}:xs2) = g o (op . (w:)) xs2
+        g _ op (p@TagPosition{}:(x2@TagText{}:xs3)) = f $ p : x2 : op xs3
+        g _ op (x3@TagText{}:xs4) = f $ x3 : op xs4
         g o _ _ = ([], o)
 
 tagTextMerge (x:xs) = x : tagTextMerge xs

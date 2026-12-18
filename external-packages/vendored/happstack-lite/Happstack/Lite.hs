@@ -477,7 +477,7 @@ serveDirectory = S.serveDirectory
 serveFile :: (FilePath -> ServerPart String)   -- ^ function for determining content-type of file. Typically 'asContentType'
           -> FilePath                 -- ^ path to the file to serve
           -> ServerPart Response
-serveFile asContentType fp = S.serveFile asContentType fp
+serveFile asContentType' fp = S.serveFile asContentType' fp
 
 -- | returns a specific content type, completely ignoring the 'FilePath' argument.
 --

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wname-shadowing -XNamedFieldPuns -XRecordWildCards #-}
+{-# OPTIONS_GHC -XNamedFieldPuns -XRecordWildCards #-}
 module WildCard where
 
 import Prelude (fromInteger, fromRational)

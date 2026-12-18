@@ -97,10 +97,10 @@ instance (Ord a, Show a, Ord e, Show e) => Show (AdjacencyMap e a) where
         vs   = vertexSet lam
         es   = edgeList lam
         used = referredToVertexSet m
-        vshow vs = case Set.toAscList vs of
+        vshow vs' = case Set.toAscList vs' of
             [x] -> showString "vertex "   . showsPrec 11 x
             xs  -> showString "vertices " . showsPrec 11 xs
-        eshow es = case es of
+        eshow es' = case es' of
             [(e, x, y)] -> showString "edge "  . showsPrec 11 e .
                            showString " "      . showsPrec 11 x .
                            showString " "      . showsPrec 11 y
@@ -114,7 +114,7 @@ instance (Ord e, Monoid e, Ord a) => Ord (AdjacencyMap e a) where
         , compare (eSet        x) (eSet        y)
         , cmp ]
       where
-        eSet = Set.map (\(_, x, y) -> (x, y)) . edgeSet
+        eSet = Set.map (\(_, x', y') -> (x', y')) . edgeSet
         cmp | x == y               = EQ
             | overlays [x, y] == y = LT
             | otherwise            = compare x y
@@ -355,7 +355,7 @@ fromAdjacencyMaps xs = AM $ trimZeroes $ Map.unionWith mappend vs es
 isSubgraphOf :: (Eq e, Monoid e, Ord a) => AdjacencyMap e a -> AdjacencyMap e a -> Bool
 isSubgraphOf (AM x) (AM y) = Map.isSubmapOfBy (Map.isSubmapOfBy le) x y
   where
-    le x y = mappend x y == y
+    le x' y' = mappend x' y' == y'
 
 -- | Check if a graph is empty.
 -- Complexity: /O(1)/ time.

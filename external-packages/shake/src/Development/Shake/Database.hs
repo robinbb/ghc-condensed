@@ -160,10 +160,10 @@ shakeRunDatabase (ShakeDatabase use s) as =
                                                                                    when openOneShot $
                                                                                        throwM $ errorStructured "Error when calling shakeRunDatabase twice, after calling shakeOneShotDatabase" [] ""
                                                                                    reset s
-                                                                               (refs, as) <- fmap unzip $ forM as $ \a -> do
+                                                                               (refs, as') <- fmap unzip $ forM as $ \a -> do
                                                                                    ref <- newIORef Nothing
                                                                                    pure (ref, liftIO . writeIORef ref . Just =<< a)
-                                                                               after <- run s openOneShot $ map void as
+                                                                               after <- run s openOneShot $ map void as'
                                                                                results <- mapM readIORef refs
                                                                                case sequence results of
                                                                                    Just result -> pure (result, after)

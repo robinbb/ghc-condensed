@@ -93,9 +93,9 @@ genLlvmData (sec@(Section t _), CmmStaticsRaw lbl xs) = do
                                                     then Just 2 else Just 1
                             Section Data _    -> Just $ platformWordSizeInBytes platform
                             _                 -> Nothing
-        const          = if sectionProtection t == ReadOnlySection
+        const'          = if sectionProtection t == ReadOnlySection
                             then Constant else Global
-        varDef         = LMGlobalVar label tyAlias link lmsec align const
+        varDef         = LMGlobalVar label tyAlias link lmsec align const'
         globDef        = LMGlobal varDef struct
 
     return ([globDef], [tyAlias])
@@ -122,9 +122,9 @@ genGlobalLabelArray var_nm clbls = do
     toArrayEntry fn_lbl =
         let fn_var = LMGlobalVar fn_lbl (LMPointer $ mkFunTy fn_lbl) Internal Nothing Nothing Global
             fn = LMStaticPointer fn_var
-            null = LMStaticLit (LMNullLit i8Ptr)
+            null' = LMStaticLit (LMNullLit i8Ptr)
             prio = LMStaticLit $ LMIntLit 0xffff i32
-        in LMStaticStrucU [prio, fn, null] entry_ty
+        in LMStaticStrucU [prio, fn, null'] entry_ty
 
     arr_var = LMGlobalVar var_nm arr_ty Appending Nothing Nothing Global
     mkFunTy lbl = LMFunction $ LlvmFunctionDecl lbl ExternallyVisible CC_Ccc LMVoid FixedArgs [] Nothing

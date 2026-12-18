@@ -414,11 +414,11 @@ connects = coerce10 G.connects
 -- foldg False (== x)        (||)    (||)           == 'hasVertex' x
 -- @
 foldg :: b -> (a -> b) -> (b -> b -> b) -> (b -> b -> b) -> Graph a -> b
-foldg = coerce G.foldg
+foldg = coerce' G.foldg
   where
-    coerce :: (b -> (a -> b) -> (b -> b -> b) -> (b -> b -> b) -> G.Graph a -> b)
+    coerce' :: (b -> (a -> b) -> (b -> b -> b) -> (b -> b -> b) -> G.Graph a -> b)
            -> (b -> (a -> b) -> (b -> b -> b) -> (b -> b -> b) ->   Graph a -> b)
-    coerce = Data.Coerce.coerce
+    coerce' = Data.Coerce.coerce
 {-# INLINE foldg #-}
 
 -- | The 'isSubgraphOf' function takes two graphs and returns 'True' if the

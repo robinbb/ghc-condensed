@@ -10,5 +10,5 @@ import Data.Int (Int)
 foo :: Int -> Int
 foo = ()
 
-baz = () :: (forall a. a -> a) -> a
+baz = () :: (forall b. b -> b) -> a
 

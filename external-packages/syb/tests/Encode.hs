@@ -66,9 +66,9 @@ show_bin t st = (st2, con_bits ++ args_bits)
     enc_args :: [State -> (State,[Bit])]
     enc_args = gmapQ show_bin t
 
-    do_arg fn (st,bits) = (st', bits' ++ bits)
+    do_arg fn (st'',bits) = (st', bits' ++ bits)
       where
-        (st', bits') = fn st
+        (st', bits') = fn st''
 
 
 ------------------------------------------------------------------------------

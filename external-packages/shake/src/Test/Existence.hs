@@ -26,11 +26,11 @@ main _ = do
     assertIsNothing $ getFileInfo False $ fileNameFromString fileThatCantExist
 
 assertIsJust :: IO (Maybe a) -> IO ()
-assertIsJust action = do
-    Just _ <- action
+assertIsJust action' = do
+    Just _ <- action'
     pure ()
 
 assertIsNothing :: IO (Maybe a) -> IO ()
-assertIsNothing action = do
-    Nothing <- action
+assertIsNothing action' = do
+    Nothing <- action'
     pure ()

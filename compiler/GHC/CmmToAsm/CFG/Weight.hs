@@ -58,11 +58,11 @@ parseWeights s oldWeights =
             = panic $ other ++
                       " is not a CFG weight parameter. " ++
                       exampleString
-        settings s
-            | (s1,rest) <- break (== ',') s
+        settings s'
+            | (s1,rest) <- break (== ',') s'
             , null rest
             = [s1]
-            | (s1,rest) <- break (== ',') s
+            | (s1,rest) <- break (== ',') s'
             = s1 : settings (drop 1 rest)
 
         assignment as

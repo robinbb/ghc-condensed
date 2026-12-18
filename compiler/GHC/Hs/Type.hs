@@ -714,9 +714,9 @@ splitHsFunType ::
      , [HsConDeclField GhcPs], LHsType GhcPs)
 splitHsFunType ty = go ty
   where
-    go (L l (HsParTy (op,cp) ty))
+    go (L l (HsParTy (op,cp) ty'))
       = let
-          ((ops, cps), cs, args, res) = splitHsFunType ty
+          ((ops, cps), cs, args, res) = splitHsFunType ty'
           cs' = cs S.<> epAnnComments l
         in ((ops++[op], cps ++ [cp]), cs', args, res)
 
@@ -1227,7 +1227,7 @@ pprHsModifier (HsModifier x ty) = char '%' <> case ghcPass @p of
   GhcTc -> maybe_as_1 x ty
   where
     maybe_as_1 ModifierPrintsAs1 _ = char '1'
-    maybe_as_1 ModifierPrintsAsSelf ty = ppr ty
+    maybe_as_1 ModifierPrintsAsSelf ty' = ppr ty'
 
 pprLHsModifiers :: (OutputableBndrId p, Outputable ty) => [LHsModifierOf ty (GhcPass p)] -> SDoc
 pprLHsModifiers mods = hsep $ pprHsModifier <$> fmap unLoc mods
@@ -1409,8 +1409,8 @@ pprHsForAllTelescope tele =
       HsForAllVis   { hsf_vis_bndrs   = qtvs } -> pp_forall (space <> arrow) qtvs
       HsForAllInvis { hsf_invis_bndrs = qtvs } -> pp_forall dot qtvs
   where
-    pp_forall :: forall flag p. (OutputableBndrId p, OutputableBndrFlag flag p)
-              => SDoc -> [LHsTyVarBndr flag (GhcPass p)] -> SDoc
+    pp_forall :: forall flag p'. (OutputableBndrId p', OutputableBndrFlag flag p')
+              => SDoc -> [LHsTyVarBndr flag (GhcPass p')] -> SDoc
     pp_forall separator qtvs
       | null qtvs = whenPprDebug (forAllLit <> separator)
   -- Note: to fix the PprRecordDotSyntax1 ppr roundtrip test, the <>

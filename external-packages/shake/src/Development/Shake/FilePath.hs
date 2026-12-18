@@ -131,11 +131,11 @@ makeRelativeEx pathA pathB
 --   This function is not based on the 'normalise' function from the @filepath@ library, as that function
 --   is quite broken.
 normaliseEx :: FilePath -> FilePath
-normaliseEx xs | a:b:xs <- xs, isWindows && sep a && sep b = '/' : f ('/':xs) -- account for UNC paths being double //
+normaliseEx xs | a:b:xs' <- xs, isWindows && sep a && sep b = '/' : f ('/':xs') -- account for UNC paths being double //
                | otherwise = f xs
     where
         sep = Native.isPathSeparator
-        f o = toNative $ deslash o $ (++"/") $ concatMap ('/':) $ reverse $ g 0 $ reverse $ split o
+        f o = toNative $ deslash o $ (++"/") $ concatMap ('/':) $ reverse $ g 0 $ reverse $ split' o
 
         deslash o x
             | x == "/" = case (pre,pos) of
@@ -148,14 +148,14 @@ normaliseEx xs | a:b:xs <- xs, isWindows && sep a && sep b = '/' : f ('/':xs) --
                   pos = sep $ maybe (error "last: empty list") NE.last (NE.nonEmpty (" " ++ o))
 
         g i [] = replicate i ".."
-        g i ("..":xs) = g (i+1) xs
-        g i (".":xs) = g i xs
-        g 0 (x:xs) = x : g 0 xs
-        g i (_:xs) = g (i-1) xs -- equivalent to eliminating ../x
+        g i ("..":xs'') = g (i+1) xs''
+        g i (".":xs1) = g i xs1
+        g 0 (x:xs2) = x : g 0 xs2
+        g i (_:xs3) = g (i-1) xs3 -- equivalent to eliminating ../x
 
-        split xs = if null ys then [] else a : split b
+        split' xs4 = if null ys then [] else a : split' b
             where (a,b) = break sep ys
-                  ys = dropWhile sep xs
+                  ys = dropWhile sep xs4
 
 
 -- | Convert to native path separators, namely @\\@ on Windows.

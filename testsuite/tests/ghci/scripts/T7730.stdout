@@ -5,5 +5,5 @@ data A x y
 A :: k1 -> k2 -> Type
 type role T phantom
 type T :: forall {k}. k -> Type
-data T a = forall a2. MkT a2
+data T a = forall b. MkT b
   	-- Defined at <interactive>:4:1

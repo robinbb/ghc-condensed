@@ -68,7 +68,7 @@ parseIntegral s = n
     n = case Data.Text.Read.signed Data.Text.Read.decimal s of
         Right (i, "") | i <= top && i >= bot -> Just (fromInteger i)
         _ -> Nothing
-    witness = case n of { Just witness -> witness; _ -> error "parseIntegral: unexpected value" }
+    witness = case n of { Just witness' -> witness'; _ -> error "parseIntegral: unexpected value" }
     top = toInteger (maxBound `asTypeOf` witness)
     bot = toInteger (minBound `asTypeOf` witness)
 

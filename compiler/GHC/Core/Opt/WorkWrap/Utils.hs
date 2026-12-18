@@ -969,9 +969,9 @@ mkWWstr opts args str_marks
     go args str_marks
   where
     go [] _ = return (boringSplit, [], nop_fn, [])
-    go (arg : args) (str:strs)
+    go (arg : args') (str:strs)
       = do { (useful1, args1, wrap_fn1, wrap_arg)  <- mkWWstr_one opts arg str
-           ; (useful2, args2, wrap_fn2, wrap_args) <- go args strs
+           ; (useful2, args2, wrap_fn2, wrap_args) <- go args' strs
            ; return ( useful1 || useful2
                     , args1 ++ args2
                     , wrap_fn1 . wrap_fn2
@@ -1067,7 +1067,7 @@ unbox_one_arg opts arg_var
 -- If @mkAbsentFiller _ id == Just e@, then @e@ is an absent filler with the
 -- same type as @id@. Otherwise, no suitable filler could be found.
 mkAbsentFiller :: Module -> Id -> StrictnessMark -> Maybe CoreExpr
-mkAbsentFiller mod arg str
+mkAbsentFiller mod' arg str
   -- We never make a filler for a constraint type: it might be speculatively
   -- evaluated or have a field projected out of it.
   -- See (AF4) in Note [Absent fillers], and
@@ -1106,7 +1106,7 @@ mkAbsentFiller mod arg str
               -- will have different lengths and hence different costs for
               -- the inliner leading to different inlining.
               -- See also Note [Unique Determinism] in GHC.Types.Unique
-    file_msg = text "In module" <+> quotes (ppr mod)
+    file_msg = text "In module" <+> quotes (ppr mod')
 
 {- Note [Worker/wrapper for Strictness and Absence]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1441,14 +1441,14 @@ findTypeShape fam_envs ty
        -- product types, which are rare, and we really don't want
        -- to look deep into such products -- see #18034
   where
-    go rec_tc ty
-       | Just (_, _, _, res) <- splitFunTy_maybe ty
+    go rec_tc ty''
+       | Just (_, _, _, res) <- splitFunTy_maybe ty''
        = TsFun (go rec_tc res)
 
-       | Just (tc, tc_args)  <- splitTyConApp_maybe ty
+       | Just (tc, tc_args)  <- splitTyConApp_maybe ty''
        = go_tc rec_tc tc tc_args
 
-       | Just (_, ty') <- splitForAllTyCoVar_maybe ty
+       | Just (_, ty') <- splitForAllTyCoVar_maybe ty''
        = go rec_tc ty'
 
        | otherwise
@@ -1460,7 +1460,7 @@ findTypeShape fam_envs ty
 
        | not (isNewTyCon tc)
        , Just con <- tyConSingleDataCon_maybe tc
-       , Just rec_tc <- if isTupleTyCon tc
+       , Just rec_tc' <- if isTupleTyCon tc
                         then Just rec_tc
                         else checkRecTc rec_tc tc
          -- We treat tuples specially because they can't cause loops.
@@ -1470,11 +1470,11 @@ findTypeShape fam_envs ty
          -- don't matter.
          -- We really do encounter existentials here, see
          -- Note [Which types are unboxed?] for an example.
-       = TsProd (map (go rec_tc) (dubiousDataConInstArgTys con tc_args))
+       = TsProd (map (go rec_tc') (dubiousDataConInstArgTys con tc_args))
 
        | Just (ty', _) <- instNewTyCon_maybe tc tc_args
-       , Just rec_tc <- checkRecTc rec_tc tc
-       = go rec_tc ty'
+       , Just rec_tc'' <- checkRecTc rec_tc tc
+       = go rec_tc'' ty'
 
        | otherwise
        = TsUnk
@@ -1529,22 +1529,22 @@ isRecDataCon fam_envs fuel orig_dc
     go_dc fuel emptyTyConSet orig_dc
   where
     go_dc :: IntWithInf -> TyConSet -> DataCon -> IsRecDataConResult
-    go_dc fuel visited_tcs dc =
-      combineIRDCRs [ go_arg_ty fuel visited_tcs arg_ty
+    go_dc fuel' visited_tcs dc =
+      combineIRDCRs [ go_arg_ty fuel' visited_tcs arg_ty
                     | arg_ty <- map scaledThing (dataConRepArgTys dc) ]
 
     go_arg_ty :: IntWithInf -> TyConSet -> Type -> IsRecDataConResult
-    go_arg_ty fuel visited_tcs ty = -- pprTrace "arg_ty" (ppr ty) $
+    go_arg_ty fuel'' visited_tcs ty = -- pprTrace "arg_ty" (ppr ty) $
       case coreFullView ty of
-        TyConApp tc tc_args -> go_tc_app fuel visited_tcs tc tc_args
+        TyConApp tc tc_args -> go_tc_app fuel'' visited_tcs tc tc_args
           -- See Note [Detecting recursive data constructors], points (B) and (C)
 
-        ForAllTy _ ty' -> go_arg_ty fuel visited_tcs ty'
+        ForAllTy _ ty' -> go_arg_ty fuel'' visited_tcs ty'
           -- See Note [Detecting recursive data constructors], point (A)
 
-        CastTy ty' _ -> go_arg_ty fuel visited_tcs ty'
+        CastTy ty' _ -> go_arg_ty fuel'' visited_tcs ty'
 
-        AppTy f a -> go_arg_ty fuel visited_tcs f `combineIRDCR` go_arg_ty fuel visited_tcs a
+        AppTy f a -> go_arg_ty fuel'' visited_tcs f `combineIRDCR` go_arg_ty fuel'' visited_tcs a
           -- See Note [Detecting recursive data constructors], point (D)
 
         FunTy{} -> NonRecursiveOrUnsure
@@ -1554,19 +1554,19 @@ isRecDataCon fam_envs fuel orig_dc
         _ -> NonRecursiveOrUnsure
 
     go_tc_app :: IntWithInf -> TyConSet -> TyCon -> [Type] -> IsRecDataConResult
-    go_tc_app fuel visited_tcs tc tc_args =
+    go_tc_app fuel1 visited_tcs tc tc_args =
       case tyConDataCons_maybe tc of
         ---_ | pprTrace "tc_app" (vcat [ppr tc, ppr tc_args]) False -> undefined
         _ | Just (HetReduction (Reduction _ rhs) _) <- topReduceTyFamApp_maybe fam_envs tc tc_args
           -- This is the only place where we look at tc_args, which might have
           -- See Note [Detecting recursive data constructors], point (C) and (5)
-          -> go_arg_ty fuel visited_tcs rhs
+          -> go_arg_ty fuel1 visited_tcs rhs
 
         _ | tc == dataConTyCon orig_dc
           -> DefinitelyRecursive -- loop found!
 
         Just dcs
-          | DefinitelyRecursive <- combineIRDCRs [ go_arg_ty fuel visited_tcs' ty | ty <- tc_args ]
+          | DefinitelyRecursive <- combineIRDCRs [ go_arg_ty fuel1 visited_tcs' ty | ty <- tc_args ]
               -- Check tc_args, See Note [Detecting recursive data constructors], point (5)
               -- The new visited_tcs', so that we don't recursively check tc,
               -- promising that we will check it below.
@@ -1575,11 +1575,11 @@ isRecDataCon fam_envs fuel orig_dc
               -- fuel and respond NonRecursiveOrUnsure instead
           -> DefinitelyRecursive
 
-          | fuel >= 0
+          | fuel1 >= 0
               -- See Note [Detecting recursive data constructors], point (4)
           , not (tc `elemTyConSet` visited_tcs)
               -- only need to check tc if we haven't visited it already. NB: original visited_tcs
-          -> combineIRDCRs [ go_dc (subWithInf fuel 1) visited_tcs' dc | dc <- dcs ]
+          -> combineIRDCRs [ go_dc (subWithInf fuel1 1) visited_tcs' dc | dc <- dcs ]
               -- Finally: check ds
 
         _ -> NonRecursiveOrUnsure

@@ -193,14 +193,14 @@ withBkpSession cid insts deps session_type do_this = do
                  | otherwise = sub_comp (key_base p)
 
         mk_temp_env hsc_env =
-          hscUpdateFlags (\dflags -> mk_temp_dflags unitIndex (hsc_units hsc_env) dflags) hsc_env
-        mk_temp_dflags unit_index unit_state dflags = dflags
+          hscUpdateFlags (\dflags' -> mk_temp_dflags unitIndex (hsc_units hsc_env) dflags') hsc_env
+        mk_temp_dflags unit_index unit_state dflags'' = dflags''
             { backend = case session_type of
                             TcSession -> noBackend
-                            _         -> backend dflags
+                            _         -> backend dflags''
             , ghcLink = case session_type of
                             TcSession -> NoLink
-                            _         -> ghcLink dflags
+                            _         -> ghcLink dflags''
             , homeUnitInstantiations_ = insts
                                      -- if we don't have any instantiation, don't
                                      -- fill `homeUnitInstanceOfId` as it makes no
@@ -222,9 +222,9 @@ withBkpSession cid insts deps session_type do_this = do
                 -- Make sure to write interfaces when we are type-checking
                 -- indefinite packages.
                 TcSession
-                  | backendSupportsInterfaceWriting $ backend dflags
-                  -> EnumSet.insert Opt_WriteInterface (generalFlags dflags)
-                _ -> generalFlags dflags
+                  | backendSupportsInterfaceWriting $ backend dflags''
+                  -> EnumSet.insert Opt_WriteInterface (generalFlags dflags'')
+                _ -> generalFlags dflags''
 
             -- Setup all of the output directories according to our hierarchy
             , objectDir   = Just (outdir objectDir)
@@ -232,26 +232,26 @@ withBkpSession cid insts deps session_type do_this = do
             , stubDir     = Just (outdir stubDir)
             -- Unset output-file for non exe builds
             , outputFile_ = case session_type of
-                ExeSession -> outputFile_ dflags
+                ExeSession -> outputFile_ dflags''
                 _          -> Nothing
             , dynOutputFile_ = case session_type of
-                ExeSession -> dynOutputFile_ dflags
+                ExeSession -> dynOutputFile_ dflags''
                 _          -> Nothing
             -- Clear the import path so we don't accidentally grab anything
             , importPaths = []
             -- Synthesize the flags
-            , packageFlags = packageFlags dflags ++ map (\(uid0, rn) ->
+            , packageFlags = packageFlags dflags'' ++ map (\(uid0, rn) ->
               let uid = unwireUnit unit_index
                         $ renameHoleUnit unit_state (listToUFM insts) uid0
               in ExposePackage
-                (showSDoc dflags
+                (showSDoc dflags''
                     (text "-unit-id" <+> ppr uid <+> ppr rn))
                 (UnitIdArg uid) rn) deps
             }
     withTempSession mk_temp_env $ do
-      dflags <- getSessionDynFlags
+      dflags1 <- getSessionDynFlags
       -- pprTrace "flags" (ppr insts <> ppr deps) $ return ()
-      setSessionDynFlags dflags -- calls initUnits
+      setSessionDynFlags dflags1 -- calls initUnits
       do_this
 
 withBkpExeSession :: [(Unit, ModRenaming)] -> BkpM a -> BkpM a
@@ -341,20 +341,20 @@ buildUnit session cid insts lunit = do
                                    , ms_hsc_src ms == HsSrcFile ]
 
         -- Compile relevant only
-        hsc_env <- getSession
+        hsc_env' <- getSession
         let takeLinkables x
               | mi_hsc_src (hm_iface x) == HsSrcFile
               = [Just $ expectJust $ homeModInfoObject x]
               | otherwise
               = [Nothing]
-        linkables <- liftIO $ catMaybes <$> concatHpt takeLinkables (hsc_HPT hsc_env)
-        unit_index <- liftIO $ hscUnitIndex hsc_env
+        linkables <- liftIO $ catMaybes <$> concatHpt takeLinkables (hsc_HPT hsc_env')
+        unit_index <- liftIO $ hscUnitIndex hsc_env'
         let
             obj_files = concatMap linkableFiles linkables
 
             compat_fs = unitIdFS cid
             compat_pn = PackageName compat_fs
-            unit_id   = homeUnitId (hsc_home_unit hsc_env)
+            unit_id   = homeUnitId (hsc_home_unit hsc_env')
 
         return GenericUnitInfo {
             -- Stub data
@@ -377,9 +377,9 @@ buildUnit session cid insts lunit = do
                         -- blank for now.
                         TcSession -> []
                         _ -> map (toUnitId . unwireUnit unit_index)
-                                $ deps ++ [ moduleUnit mod
-                                          | (_, mod) <- insts
-                                          , not (isHoleModule mod) ],
+                                $ deps ++ [ moduleUnit mod'
+                                          | (_, mod') <- insts
+                                          , not (isHoleModule mod') ],
             unitAbiDepends = [],
             unitLinkerOptions = case session of
                                  TcSession -> []
@@ -488,8 +488,8 @@ compileInclude n (i, uid) = do
     case uid of
       HoleUnit   -> return ()
       RealUnit _ -> return ()
-      VirtUnit i -> case lookupUnit pkgs uid of
-        Nothing -> innerBkpM $ compileUnit (instUnitInstanceOf i) (instUnitInsts i)
+      VirtUnit i' -> case lookupUnit pkgs uid of
+        Nothing -> innerBkpM $ compileUnit (instUnitInstanceOf i') (instUnitInsts i')
         Just _  -> return ()
 
 -- ----------------------------------------------------------------------------
@@ -809,12 +809,12 @@ summariseRequirement pn mod_name = do
     let loc = srcLocSpan (mkSrcLoc (mkFastString (bkp_filename env)) 1 1)
 
     let fc = hsc_FC hsc_env
-    mod <- liftIO $ addHomeModuleToFinder fc home_unit mod_name location HsigFile
+    mod' <- liftIO $ addHomeModuleToFinder fc home_unit mod_name location HsigFile
 
     extra_sig_imports <- liftIO $ findExtraSigImports hsc_env HsigFile mod_name
 
     let ms = ModSummary {
-        ms_mod = mod,
+        ms_mod = mod',
         ms_hsc_src = HsigFile,
         ms_location = location,
         ms_hs_hash = src_hash,

@@ -179,7 +179,7 @@ matchInstEnv dflags short_cut_solver clas tys
 
             -- Nothing matches
             ([], NoUnifiers{}, _)
-                -> do { traceTc "matchClass not matching" (ppr pred $$ ppr (ie_local instEnvs))
+                -> do { traceTc "matchClass not matching" (ppr pred' $$ ppr (ie_local instEnvs))
                       ; return NoInstance }
 
             -- A single match (& no safe haskell failure)
@@ -190,14 +190,14 @@ matchInstEnv dflags short_cut_solver clas tys
                 -- then don't let the short-cut solver choose it, because a
                 -- later instance might overlap it.  #14434 is an example
                 -- See Note [Shortcut solving: overlap]
-                -> do { traceTc "matchClass: ignoring overlappable" (ppr pred)
+                -> do { traceTc "matchClass: ignoring overlappable" (ppr pred')
                       ; return NotSure }
 
                 | otherwise
                 -> do { let dfun_id = instanceDFunId ispec
                             warn    = instanceWarning ispec
                       ; traceTc "matchClass success" $
-                        vcat [text "dict" <+> ppr pred <+> ppr canonical,
+                        vcat [text "dict" <+> ppr pred' <+> ppr canonical,
                               text "witness" <+> ppr dfun_id
                                              <+> ppr (idType dfun_id) ]
                                 -- Record that this dfun is needed
@@ -206,11 +206,11 @@ matchInstEnv dflags short_cut_solver clas tys
             -- More than one matches (or Safe Haskell fail!). Defer any
             -- reactions of a multitude until we learn more about the reagent
             _   -> do { traceTc "matchClass multiple matches, deferring choice" $
-                        vcat [text "dict" <+> ppr pred,
+                        vcat [text "dict" <+> ppr pred',
                               text "matches" <+> ppr matches]
                       ; return NotSure } }
    where
-     pred = mkClassPred clas tys
+     pred' = mkClassPred clas tys
 
 match_one :: SafeOverlapping -> CanonicalEvidence -> DFunId -> [DFunInstType]
           -> Maybe (WarningTxt GhcRn) -> TcM ClsInstResult

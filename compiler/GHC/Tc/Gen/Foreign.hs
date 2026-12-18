@@ -171,9 +171,9 @@ normaliseFfiType' env ty0 = runWriterT $ go Representational initRecTc ty0
                       ; return $ nt_co `mkTransRedn` redn } }
 
         | isFamilyTyCon tc              -- Expand open tycons
-        , Reduction co ty <- normaliseTcApp env role tc tys
+        , Reduction co ty'' <- normaliseTcApp env role tc tys
         , not (isReflexiveCo co)
-        = do redn <- go role rec_nts ty
+        = do redn <- go role rec_nts ty''
              return $ co `mkTransRedn` redn
 
         | otherwise
@@ -182,7 +182,7 @@ normaliseFfiType' env ty0 = runWriterT $ go Representational initRecTc ty0
           tc_key = getUnique tc
           children_only
             = do { args <- unzipRedns <$>
-                            zipWithM ( \ ty r -> go r rec_nts ty )
+                            zipWithM ( \ ty1 r -> go r rec_nts ty1 )
                                      tys (tyConRoleListX role tc)
                  ; return $ mkTyConAppRedn role tc args }
           nt_co  = mkUnbranchedAxInstCo role (newTyConCo tc) tys []
@@ -242,9 +242,9 @@ tcForeignImports' :: [LForeignDecl GhcRn]
 -- For the (Bag GlobalRdrElt) result,
 -- see Note [Newtype constructor usage in foreign declarations]
 tcForeignImports' decls
-  = do { (ids, decls, gres) <- mapAndUnzip3M tcFImport $
+  = do { (ids, decls', gres) <- mapAndUnzip3M tcFImport $
                                filter isForeignImport decls
-       ; return (ids, decls, unionManyBags gres) }
+       ; return (ids, decls', unionManyBags gres) }
 
 tcFImport :: LForeignDecl GhcRn
           -> TcM (Id, LForeignDecl GhcTc, Bag GlobalRdrElt)
@@ -264,7 +264,7 @@ tcFImport (L dloc fo@(ForeignImport { fd_name = L nloc nm, fd_sig_ty = hs_ty
              -- for overloaded functions, but doesn't seem worth it
              (arg_tys, res_ty) = splitFunTys (dropForAlls norm_sig_ty)
 
-             id = mkLocalId nm ManyTy sig_ty
+             id' = mkLocalId nm ManyTy sig_ty
                  -- Use a LocalId to obey the invariant that locally-defined
                  -- things are LocalIds.  However, it does not need zonking,
                  -- (so GHC.Tc.Zonk.Type.zonkForeignExports ignores it).
@@ -277,12 +277,12 @@ tcFImport (L dloc fo@(ForeignImport { fd_name = L nloc nm, fd_sig_ty = hs_ty
        -- they type check and warn about them.
        ; _ <- tcModifiersAndWarn mods
 
-       ; let fi_decl = ForeignImport { fd_name = L nloc id
+       ; let fi_decl = ForeignImport { fd_name = L nloc id'
                                      , fd_sig_ty = undefined
                                      , fd_i_ext = mkSymCo norm_co
                                      , fd_fi = imp_decl'
                                      , fd_modifiers = [] }
-       ; return (id, L dloc fi_decl, gres) }
+       ; return (id', L dloc fi_decl, gres) }
 tcFImport d = pprPanic "tcFImport" (ppr d)
 
 -- ------------ Checking types for foreign import ----------------------
@@ -325,13 +325,13 @@ tcCheckFIType arg_tys res_ty idecl@(CImport src (L lc cconv) (L ls safety) mh
       case arg_tys of           -- The first arg must be Ptr or FunPtr
         []                ->
           addErrTc (TcRnIllegalForeignType Nothing AtLeastOneArgExpected)
-        (Scaled arg1_mult arg1_ty:arg_tys) -> do
+        (Scaled arg1_mult arg1_ty:arg_tys') -> do
           dflags <- getDynFlags
-          let curried_res_ty = mkScaledFunTys arg_tys res_ty
+          let curried_res_ty = mkScaledFunTys arg_tys' res_ty
           checkNoLinearFFI arg1_mult
           check (isFFIDynTy curried_res_ty arg1_ty)
                 (TcRnIllegalForeignType (Just Arg))
-          checkForeignArgs (isFFIArgumentTy dflags safety) arg_tys
+          checkForeignArgs (isFFIArgumentTy dflags safety) arg_tys'
           checkForeignRes nonIOok checkSafe (isFFIImportResultTy dflags) res_ty
       return $ cImport' cconv'
   | cconv == PrimCallConv = do
@@ -445,9 +445,9 @@ tcFExport fo@(ForeignExport { fd_name = L loc nm, fd_sig_ty = hs_ty, fd_fe = spe
     -- We need to give a name to the new top-level binding that
     -- is *stable* (i.e. the compiler won't change it later),
     -- because this name will be referred to by the C code stub.
-    id  <- mkStableIdFromName nm sig_ty (locA loc) mkForeignExportOcc
-    return ( mkVarBind id rhs
-           , ForeignExport { fd_name = L loc id
+    id'  <- mkStableIdFromName nm sig_ty (locA loc) mkForeignExportOcc
+    return ( mkVarBind id' rhs
+           , ForeignExport { fd_name = L loc id'
                            , fd_sig_ty = undefined
                            , fd_e_ext = norm_co
                            , fd_fe = spec'
@@ -496,10 +496,10 @@ checkForeignArgs _pred [(Scaled mult ty)]
           (Just Arg)
           (TypeCannotBeMarshaled ty needs_uffi)
   -- = check (validIfUnliftedFFITypes dflags) (TypeCannotBeMarshaled (Just Arg)) >> checkNoLinearFFI mult
-checkForeignArgs pred tys = mapM_ go tys
+checkForeignArgs pred' tys = mapM_ go tys
   where
     go (Scaled mult ty) = checkNoLinearFFI mult >>
-                          check (pred ty) (TcRnIllegalForeignType (Just Arg))
+                          check (pred' ty) (TcRnIllegalForeignType (Just Arg))
 
 checkNoLinearFFI :: Mult -> TcM ()  -- No linear types in FFI (#18472)
 checkNoLinearFFI ManyTy = return ()
@@ -559,10 +559,10 @@ noCheckSafe = False
 
 checkCg :: Either (ForeignExport GhcRn) (ForeignImport GhcRn)
         -> (Backend -> Validity' ExpectedBackends) -> TcM ()
-checkCg decl check = do
+checkCg decl check' = do
     dflags <- getDynFlags
     let bcknd = backend dflags
-    case check bcknd of
+    case check' bcknd of
       IsValid -> return ()
       NotValid expectedBcknds ->
         addErrTc $ TcRnIllegalForeignDeclBackend decl bcknd expectedBcknds

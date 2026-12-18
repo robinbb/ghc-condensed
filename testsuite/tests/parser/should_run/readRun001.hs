@@ -10,7 +10,8 @@ import Prelude (error)
 import Data.Bool (Bool(True))
 import System.IO (print)
 import Data.Function (const)
-import Prelude (Num((*), (+), (-)), undefined, (^))
+import Prelude (Num((*), (+)), undefined, (^))
+import qualified Prelude ((-))
 negatedExpression = - (3 + 4)
 
 negatedTightlyBinding = -3^4
@@ -31,7 +32,8 @@ negatedRightHandSide =
   let { f = (+); infix 1 `f` } in ( 3 `f` - 4 )
 
 
-subtractionNotNegation = 3 -4
+-- each (-) below is local: no imported one is in scope to shadow
+subtractionNotNegation = let x - y = x Prelude.- y in 3 -4
 
 negativePattern =
     case -3 of { (- 3) ->
@@ -41,7 +43,7 @@ negativePattern =
 -- (parentheses needed)    case -5 of { ~ -5 ->
 
 subtractionNotNegationPattern =
-    -- defines infix '-' (shadowing Prelude definition)
+    -- defines infix '-'
     let { 3 -4 = True; _ - _ = error "(-): unexpected arguments" } in (3 - 4)
 
 precedenceOfNegationCantBeChanged =

@@ -120,7 +120,7 @@ instance Monoid e => Monoid (Graph e a) where
 -- TODO: Add tests.
 instance (Eq e, Monoid e, Ord a) => T.ToGraph (Graph e a) where
     type ToVertex (Graph e a)  = a
-    foldg e v o c              = foldg e v (\e -> if e == mempty then o else c)
+    foldg e v o c              = foldg e v (\e' -> if e' == mempty then o else c)
     vertexList                 = vertexList
     vertexSet                  = vertexSet
     toAdjacencyMap             = AM.skeleton . toAdjacencyMap
@@ -160,7 +160,7 @@ foldg e v c = go
   where
     go Empty           = e
     go (Vertex    x  ) = v x
-    go (Connect e x y) = c e (go x) (go y)
+    go (Connect e' x y) = c e' (go x) (go y)
 
 -- | Build a graph given an interpretation of the three graph construction
 -- primitives 'empty', 'vertex' and 'connect', in this order. See examples for
@@ -645,10 +645,10 @@ type Network e a = Graph (Distance e) a
 filterContext :: (Eq a, Eq e, Monoid e) => a -> (a -> Bool) -> (a -> Bool) -> Graph e a -> Graph e a
 filterContext s i o g = maybe g go $ context (==s) g
   where
-    go (Context is os) = overlays [ vertex s
+    go (Context is' os') = overlays [ vertex s
                                   , induce (/=s) g
-                                  , edges [ (e, v, s) | (e, v) <- is, i v ]
-                                  , edges [ (e, s, v) | (e, v) <- os, o v ] ]
+                                  , edges [ (e, v, s) | (e, v) <- is', i v ]
+                                  , edges [ (e, s, v) | (e, v) <- os', o v ] ]
 
 -- The /focus/ of a graph expression is a flattened representation of the
 -- subgraph under focus, its context, as well as the list of all encountered

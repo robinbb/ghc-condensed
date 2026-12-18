@@ -52,25 +52,25 @@ tcfail068.hs:21:9: error: [GHC-25897]
         itiap :: (Int, Int) -> (a -> a) -> IndTree s a -> IndTree s a
           (bound at tcfail068.hs:19:1)
 
-tcfail068.hs:26:36: error: [GHC-25897]
+tcfail068.hs:26:38: error: [GHC-25897]
     • Couldn't match type ‘s1’ with ‘s’
       Expected: GHC.Internal.ST.ST s1 (IndTree s a)
         Actual: GHC.Internal.ST.ST s (IndTree s a)
       ‘s1’ is a rigid type variable bound by
         a type expected by the context:
           forall s1. GHC.Internal.ST.ST s1 (IndTree s a)
-        at tcfail068.hs:26:35-46
+        at tcfail068.hs:26:37-50
       ‘s’ is a rigid type variable bound by
         the type signature for:
           itrap :: forall a s.
                    Constructed a =>
                    ((Int, Int), (Int, Int)) -> (a -> a) -> IndTree s a -> IndTree s a
         at tcfail068.hs:25:1-87
-    • In the first argument of ‘runST’, namely ‘(itrap' i k)’
-      In the expression: runST (itrap' i k)
+    • In the first argument of ‘runST’, namely ‘(itrap' i0 k0)’
+      In the expression: runST (itrap' i0 k0)
       In an equation for ‘itrap’:
-          itrap ((i, k), (j, l)) f arr
-            = runST (itrap' i k)
+          itrap ((i0, k0), (j, l)) f arr
+            = runST (itrap' i0 k0)
             where
                 itrap' i k
                   = if k > l then return arr else (itrapsnd i k >> itrap' i (k + 1))
@@ -84,19 +84,19 @@ tcfail068.hs:26:36: error: [GHC-25897]
           (bound at tcfail068.hs:28:9)
         itrapsnd :: Int -> Int -> GHC.Internal.ST.ST s (IndTree s a)
           (bound at tcfail068.hs:31:9)
-        arr :: IndTree s a (bound at tcfail068.hs:26:23)
+        arr :: IndTree s a (bound at tcfail068.hs:26:25)
         itrap :: ((Int, Int), (Int, Int))
                  -> (a -> a) -> IndTree s a -> IndTree s a
           (bound at tcfail068.hs:26:1)
 
-tcfail068.hs:38:46: error: [GHC-25897]
+tcfail068.hs:38:49: error: [GHC-25897]
     • Couldn't match type ‘s1’ with ‘s’
       Expected: GHC.Internal.ST.ST s1 (c, IndTree s b)
         Actual: GHC.Internal.ST.ST s (c, IndTree s b)
       ‘s1’ is a rigid type variable bound by
         a type expected by the context:
           forall s1. GHC.Internal.ST.ST s1 (c, IndTree s b)
-        at tcfail068.hs:38:45-63
+        at tcfail068.hs:38:48-69
       ‘s’ is a rigid type variable bound by
         the type signature for:
           itrapstate :: forall b a c s.
@@ -109,17 +109,17 @@ tcfail068.hs:38:46: error: [GHC-25897]
                         -> IndTree s b
                         -> (c, IndTree s b)
         at tcfail068.hs:(36,1)-(37,62)
-    • In the first argument of ‘runST’, namely ‘(itrapstate' i k s)’
-      In the expression: runST (itrapstate' i k s)
+    • In the first argument of ‘runST’, namely ‘(itrapstate' i0 k0 s0)’
+      In the expression: runST (itrapstate' i0 k0 s0)
       In an equation for ‘itrapstate’:
-          itrapstate ((i, k), (j, l)) f c d s arr
-            = runST (itrapstate' i k s)
+          itrapstate ((i0, k0), (j, l)) f c d s0 arr
+            = runST (itrapstate' i0 k0 s0)
             where
                 itrapstate' i k s
                   = if k > l then
                         return (s, arr)
                     else
-                        (itrapstatesnd i k s >>= \ (s, _arr) -> ...)
+                        (itrapstatesnd i k s >>= \ (s', _arr) -> ...)
                 itrapstatesnd i k s
                   = if i > j then
                         return (s, arr)
@@ -132,7 +132,7 @@ tcfail068.hs:38:46: error: [GHC-25897]
         itrapstatesnd :: Int
                          -> Int -> c -> GHC.Internal.ST.ST s (c, IndTree s b)
           (bound at tcfail068.hs:43:9)
-        arr :: IndTree s b (bound at tcfail068.hs:38:34)
+        arr :: IndTree s b (bound at tcfail068.hs:38:37)
         itrapstate :: ((Int, Int), (Int, Int))
                       -> (a -> b -> (a, b))
                       -> ((Int, Int) -> c -> a)

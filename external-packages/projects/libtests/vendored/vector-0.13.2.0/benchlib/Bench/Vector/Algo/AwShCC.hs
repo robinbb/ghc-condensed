@@ -13,28 +13,28 @@ awshcc (n, es1, es2) = concomp ds es1' es2'
       es1' = es1 V.++ es2
       es2' = es2 V.++ es1
 
-      starCheck ds = V.backpermute st' gs
+      starCheck ds1 = V.backpermute st' gs
         where
-          gs  = V.backpermute ds ds
-          st  = V.zipWith (==) ds gs
+          gs  = V.backpermute ds1 ds1
+          st  = V.zipWith (==) ds1 gs
           st' = V.update st . V.filter (not . snd)
                             $ V.zip gs st
 
-      concomp ds es1 es2
+      concomp ds2 es1'' es2''
         | V.and (starCheck ds'') = ds''
-        | otherwise              = concomp (V.backpermute ds'' ds'') es1 es2
+        | otherwise              = concomp (V.backpermute ds'' ds'') es1'' es2''
         where
-          ds'  = V.update ds
+          ds'  = V.update ds2
                . V.map (\(di, dj, _) -> (di, dj))
                . V.filter (\(di, dj, gi) -> gi == di && di > dj)
-               $ V.zip3 (V.backpermute ds es1)
-                        (V.backpermute ds es2)
-                        (V.backpermute ds (V.backpermute ds es1))
+               $ V.zip3 (V.backpermute ds2 es1'')
+                        (V.backpermute ds2 es2'')
+                        (V.backpermute ds2 (V.backpermute ds2 es1''))
 
           ds'' = V.update ds'
                . V.map (\(di, dj, _) -> (di, dj))
                . V.filter (\(di, dj, st) -> st && di /= dj)
-               $ V.zip3 (V.backpermute ds' es1)
-                        (V.backpermute ds' es2)
-                        (V.backpermute (starCheck ds') es1)
+               $ V.zip3 (V.backpermute ds' es1'')
+                        (V.backpermute ds' es2'')
+                        (V.backpermute (starCheck ds') es1'')
 

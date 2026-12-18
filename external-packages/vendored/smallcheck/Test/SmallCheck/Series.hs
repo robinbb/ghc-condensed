@@ -482,54 +482,54 @@ alts0 s = s
 -- | @since 1.0
 alts1 :: CoSerial m a => Series m b -> Series m (a->b)
 alts1 rs = do
-  rs <- fixDepth rs
-  decDepthChecked (constM rs) (coseries rs)
+  rs' <- fixDepth rs
+  decDepthChecked (constM rs') (coseries rs')
 
 -- | @since 1.0
 alts2
   :: (CoSerial m a, CoSerial m b)
   => Series m c -> Series m (a->b->c)
 alts2 rs = do
-  rs <- fixDepth rs
+  rs' <- fixDepth rs
   decDepthChecked
-    (constM $ constM rs)
-    (coseries $ coseries rs)
+    (constM $ constM rs')
+    (coseries $ coseries rs')
 
 -- | @since 1.0
 alts3 ::  (CoSerial m a, CoSerial m b, CoSerial m c) =>
             Series m d -> Series m (a->b->c->d)
 alts3 rs = do
-  rs <- fixDepth rs
+  rs' <- fixDepth rs
   decDepthChecked
-    (constM $ constM $ constM rs)
-    (coseries $ coseries $ coseries rs)
+    (constM $ constM $ constM rs')
+    (coseries $ coseries $ coseries rs')
 
 -- | @since 1.0
 alts4 ::  (CoSerial m a, CoSerial m b, CoSerial m c, CoSerial m d) =>
             Series m e -> Series m (a->b->c->d->e)
 alts4 rs = do
-  rs <- fixDepth rs
+  rs' <- fixDepth rs
   decDepthChecked
-    (constM $ constM $ constM $ constM rs)
-    (coseries $ coseries $ coseries $ coseries rs)
+    (constM $ constM $ constM $ constM rs')
+    (coseries $ coseries $ coseries $ coseries rs')
 
 -- | @since 1.2.0
 alts5 ::  (CoSerial m a, CoSerial m b, CoSerial m c, CoSerial m d, CoSerial m e) =>
             Series m f -> Series m (a->b->c->d->e->f)
 alts5 rs = do
-  rs <- fixDepth rs
+  rs' <- fixDepth rs
   decDepthChecked
-    (constM $ constM $ constM $ constM $ constM rs)
-    (coseries $ coseries $ coseries $ coseries $ coseries rs)
+    (constM $ constM $ constM $ constM $ constM rs')
+    (coseries $ coseries $ coseries $ coseries $ coseries rs')
 
 -- | @since 1.2.0
 alts6 ::  (CoSerial m a, CoSerial m b, CoSerial m c, CoSerial m d, CoSerial m e, CoSerial m f) =>
             Series m g -> Series m (a->b->c->d->e->f->g)
 alts6 rs = do
-  rs <- fixDepth rs
+  rs' <- fixDepth rs
   decDepthChecked
-    (constM $ constM $ constM $ constM $ constM $ constM rs)
-    (coseries $ coseries $ coseries $ coseries $ coseries $ coseries rs)
+    (constM $ constM $ constM $ constM $ constM $ constM rs')
+    (coseries $ coseries $ coseries $ coseries $ coseries $ coseries rs')
 
 -- | Same as 'alts1', but preserves the depth.
 --
@@ -898,7 +898,7 @@ instance (Serial m a, CoSerial m a, Serial m b, CoSerial m b) => CoSerial m (a->
 
     where
 
-    nest :: forall a b m c . (Serial m b, CoSerial m b) => Series m c -> [a] -> Series m ([b] -> c)
+    nest :: forall a' b' m' c . (Serial m' b', CoSerial m' b') => Series m' c -> [a'] -> Series m' ([b'] -> c)
     nest rs args = case args of
       [] -> const <$> rs
       _:rest -> do

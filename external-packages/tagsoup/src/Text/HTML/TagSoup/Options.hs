@@ -49,14 +49,14 @@ data ParseOptions str = ParseOptions
 --
 --   If you do not want to resolve any entities, simpliy pass @const Nothing@ for the lookup function.
 parseOptionsEntities :: StringLike str => (str -> Maybe str) -> ParseOptions str
-parseOptionsEntities lookupEntity = ParseOptions False False entityData entityAttrib True
+parseOptionsEntities lookupEntity'' = ParseOptions False False entityData entityAttrib True
     where
         entityData x = TagText a : b
             where (a,b) = entityAttrib x
 
         entityAttrib ~(x,b) =
             let x' = x `append` fromString [';'|b]
-            in case lookupEntity x' of
+            in case lookupEntity'' x' of
                 Just y -> (y, [])
                 Nothing -> (fromChar '&' `append` x'
                            ,[TagWarning $ fromString "Unknown entity: " `append` x])

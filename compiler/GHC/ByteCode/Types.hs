@@ -328,7 +328,7 @@ instance Outputable BCOPtr where
   ppr (BCOPtrName nm)        = text "BCOPtrName" <+> ppr nm
   ppr (BCOPtrPrimOp op)      = text "BCOPtrPrimOp" <+> ppr op
   ppr (BCOPtrBCO bco)        = text "BCOPtrBCO" <+> ppr bco
-  ppr (BCOPtrBreakArray mod) = text "<break array for" <+> ppr mod <> char '>'
+  ppr (BCOPtrBreakArray mod') = text "<break array for" <+> ppr mod' <> char '>'
 
 data BCONPtr
   = BCONPtrWord  {-# UNPACK #-} !Word

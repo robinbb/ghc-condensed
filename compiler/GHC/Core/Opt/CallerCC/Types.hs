@@ -71,12 +71,12 @@ type Parser = P.ReadP
 parseNamePattern :: Parser NamePattern
 parseNamePattern = namePattern
   where
-    namePattern = star P.<++ wildcard P.<++ char P.<++ end
+    namePattern = star P.<++ wildcard P.<++ char' P.<++ end
     star = PChar '*' <$ P.string "\\*" <*> namePattern
     wildcard = do
       void $ P.char '*'
       PWildcard <$> namePattern
-    char = PChar <$> P.get <*> namePattern
+    char' = PChar <$> P.get <*> namePattern
     end = PEnd <$ P.eof
 
 data CallerCcFilter
@@ -119,6 +119,6 @@ parseCallerCcFilter' =
     moduleName :: Parser String
     moduleName = do
       c <- P.satisfy isUpper
-      cs <- P.munch1 (\c -> isUpper c || isLower c || isDigit c || c == '_')
+      cs <- P.munch1 (\c' -> isUpper c' || isLower c' || isDigit c' || c' == '_')
       rest <- optional $ P.char '.' >> fmap ('.':) moduleName
       return $ c : (cs ++ fromMaybe "" rest)

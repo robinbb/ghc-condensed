@@ -89,9 +89,9 @@ mkForward x = Forward (show $ typeOf x, show x, encode' x)
 
 unForward :: forall a . (Typeable a, Binary a) => Forward -> a
 unForward (Forward (got,_,x))
-    | got /= want = error $ "Failed to match forward type, wanted " ++ show want ++ ", got " ++ show got
+    | got /= want' = error $ "Failed to match forward type, wanted " ++ show want' ++ ", got " ++ show got
     | otherwise = decode' x
-    where want = show $ typeRep (Proxy :: Proxy a)
+    where want' = show $ typeRep (Proxy :: Proxy a)
 
 encode' :: Binary a => a -> BS.ByteString
 encode' = BS.concat . LBS.toChunks . encode
@@ -120,13 +120,13 @@ forwardRule act = do
         fail "When running in forward mode you must set shakeLintInside to specify where to detect dependencies"
     addBuiltinRule noLint noIdentity $ \k old mode ->
         case old of
-            Just old | mode == RunDependenciesSame -> pure $ RunResult ChangedNothing old (decode' old)
+            Just old' | mode == RunDependenciesSame -> pure $ RunResult ChangedNothing old' (decode' old')
             _ -> do
                 res <- liftIO $ atomicModifyIORef forwards $ \mp -> (Map.delete k mp, Map.lookup k mp)
                 case res of
                     Nothing -> liftIO $ errorIO $ "Failed to find action name, " ++ show k
-                    Just act -> do
-                        new <- act
+                    Just act' -> do
+                        new <- act'
                         pure $ RunResult ChangedRecomputeSame (encode' new) new
     action act
 
@@ -140,8 +140,8 @@ forwardOptions opts = opts{shakeCommandOptions=[AutoDeps]}
 --   with tracked operations, e.g. 'readFile\''. However, if information is accessed from the environment
 --   (e.g. the action is a closure), you should call 'cacheActionWith' being explicit about what is captured.
 cacheAction :: (Typeable a, Binary a, Show a, Typeable b, Binary b, Show b) => a -> Action b -> Action b
-cacheAction (mkForward -> key) (action :: Action b) = do
-    liftIO $ atomicModifyIORef_ forwards $ Map.insert key (mkForward <$> action)
+cacheAction (mkForward -> key) (action' :: Action b) = do
+    liftIO $ atomicModifyIORef_ forwards $ Map.insert key (mkForward <$> action')
     res <- apply1 key
     liftIO $ atomicModifyIORef_ forwards $ Map.delete key
     pure $ unForward res
@@ -152,13 +152,13 @@ newtype With a = With a
 -- | Like 'cacheAction', but also specify which information is captured by the closure of the 'Action'. If that
 --   information changes, the 'Action' will be rerun.
 cacheActionWith :: (Typeable a, Binary a, Show a, Typeable b, Binary b, Show b, Typeable c, Binary c, Show c) => a -> b ->  Action c -> Action c
-cacheActionWith key argument action = do
+cacheActionWith key argument action' = do
     void $ cacheAction (With argument) $ do
                alwaysRerun
                pure argument
     cacheAction key $ do
         void $ apply1 $ mkForward $ With argument
-        action
+        action'
 
 -- | Apply caching to an external command using the same arguments as 'cmd'.
 --
@@ -168,11 +168,11 @@ cacheActionWith key argument action = do
 --   files used by this command (e.g. @foo.c@ or header files it imports) then
 --   the command will rerun.
 cache :: (forall r . CmdArguments r => r) -> Action ()
-cache cmd = do
-    let CmdArgument args = cmd
+cache cmd' = do
+    let CmdArgument args = cmd'
     let isDull ['-',_] = True; isDull _ = False
     let name = headDef "unknown" $ filter (not . isDull) $ drop1 $ rights args
-    cacheAction (Command $ toStandard name ++ " #" ++ upper (showHex (abs $ hash $ show args) "")) cmd
+    cacheAction (Command $ toStandard name ++ " #" ++ upper (showHex (abs $ hash $ show args) "")) cmd'
 
 newtype Command = Command String
     deriving (Binary)

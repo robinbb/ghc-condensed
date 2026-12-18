@@ -251,7 +251,7 @@ mapTyCo (TyCoMapper { tcm_tyvar = tyvar
 
     -- See Note [Use explicit recursion in mapTyCo]
     go_cos []       = return []
-    go_cos (co:cos) = (:) <$> go_co co <*> go_cos cos
+    go_cos (co:cos'') = (:) <$> go_co co <*> go_cos cos''
 
     go_mco MRefl    = return MRefl
     go_mco (MCo co) = kindCoToMKindCo <$> go_co co
@@ -272,13 +272,13 @@ mapTyCo (TyCoMapper { tcm_tyvar = tyvar
            ; return $ mkUnivCoAddTypeDeps p deps' r t1' t2' }
     go_co (SymCo co)                 = mkSymCo <$> go_co co
     go_co (TransCo c1 c2)            = mkTransCo <$> go_co c1 <*> go_co c2
-    go_co (AxiomCo r cos)            = mkAxiomCo r <$> go_cos cos
+    go_co (AxiomCo r cos1)            = mkAxiomCo r <$> go_cos cos1
     go_co (SelCo i co)               = mkSelCo i <$> go_co co
     go_co (LRCo lr co)               = mkLRCo lr <$> go_co co
     go_co (InstCo co arg)            = mkInstCo <$> go_co co <*> go_co arg
     go_co (KindCo co)                = mkKindCo <$> go_co co
     go_co (SubCo co)                 = mkSubCo <$> go_co co
-    go_co co@(TyConAppCo r tc cos)   = do { cos' <- go_cos cos
+    go_co co@(TyConAppCo r tc cos2)   = do { cos' <- go_cos cos2
                                           ; tcapp_co co r tc cos' }
     go_co (ForAllCo { fco_tcv = tv, fco_visL = visL, fco_visR = visR
                     , fco_kind = kind_co, fco_body = co })
@@ -510,8 +510,8 @@ tyConAppFunTy_maybe tc tys
 tyConAppFunCo_maybe :: HasDebugCallStack => Role -> TyCon -> [Coercion]
                     -> Maybe Coercion
 -- ^ Return Just if this TyConAppCo should be represented as a FunCo
-tyConAppFunCo_maybe r tc cos
-  | Just (af, mult, arg, res) <- ty_con_app_fun_maybe mult_refl tc cos
+tyConAppFunCo_maybe r tc cos'
+  | Just (af, mult, arg, res) <- ty_con_app_fun_maybe mult_refl tc cos'
   = Just (mkFunCo r af mult arg res)
   | otherwise
   = Nothing
@@ -788,8 +788,8 @@ mkFunCo2 r afl afr w arg_co res_co
   -- See Note [No assertion check on mkFunCo]
   | Just (ty1, _) <- isReflCo_maybe arg_co
   , Just (ty2, _) <- isReflCo_maybe res_co
-  , Just (w, _)   <- isReflCo_maybe w
-  = mkReflCo r (mkFunTy afl w ty1 ty2)  -- See Note [Refl invariant]
+  , Just (w', _)   <- isReflCo_maybe w
+  = mkReflCo r (mkFunTy afl w' ty1 ty2)  -- See Note [Refl invariant]
 
   | otherwise
   = FunCo { fco_role = r, fco_afl = afl, fco_afr = afr
@@ -945,8 +945,8 @@ optCoercion.  Not a big deal either way.
 mkUnbranchedAxInstCo :: Role -> CoAxiom Unbranched
                      -> [Type] -> [Coercion] -> Coercion
 -- To be used only with unbranched axioms
-mkUnbranchedAxInstCo role ax tys cos
-  = mkAxInstCo role (UnbranchedAxiom ax) tys cos
+mkUnbranchedAxInstCo role ax tys cos'
+  = mkAxInstCo role (UnbranchedAxiom ax) tys cos'
 
 mkAxInstCo :: Role
            -> CoAxiomRule   -- Always BranchedAxiom or UnbranchedAxiom
@@ -955,16 +955,16 @@ mkAxInstCo :: Role
 -- mkAxInstCo can legitimately be called over-saturated;
 -- i.e. with more type arguments than the coercion requires
 -- Only called with BranchedAxiom or UnbranchedAxiom
-mkAxInstCo role axr tys cos
+mkAxInstCo role axr tys cos'
   | arity == n_tys = downgradeRole role ax_role $
-                     AxiomCo axr (rtys `chkAppend` cos)
+                     AxiomCo axr (rtys `chkAppend` cos')
   | otherwise      = assert (arity < n_tys) $
                      downgradeRole role ax_role $
-                     mkAppCos (AxiomCo axr (ax_args `chkAppend` cos))
+                     mkAppCos (AxiomCo axr (ax_args `chkAppend` cos'))
                               leftover_args
   where
     (ax_role, branch)        = case coAxiomRuleBranch_maybe axr of
-                                  Just (_tc, ax_role, branch) -> (ax_role, branch)
+                                  Just (_tc, ax_role', branch') -> (ax_role', branch')
                                   Nothing -> pprPanic "mkAxInstCo" (ppr axr)
     n_tys                    = length tys
     arity                    = length (coAxBranchTyVars branch)
@@ -1050,8 +1050,8 @@ mkSubCo :: HasDebugCallStack => Coercion -> Coercion
 -- see also Note [Role twiddling functions]
 mkSubCo (Refl ty) = GRefl Representational ty MRefl
 mkSubCo (GRefl Nominal ty co) = GRefl Representational ty co
-mkSubCo (TyConAppCo Nominal tc cos)
-  = TyConAppCo Representational tc (applyRoles tc cos)
+mkSubCo (TyConAppCo Nominal tc cos')
+  = TyConAppCo Representational tc (applyRoles tc cos')
 mkSubCo co@(FunCo { fco_role = Nominal, fco_arg = arg, fco_res = res })
   = co { fco_role = Representational
        , fco_arg = downgradeRole Representational Nominal arg

@@ -142,7 +142,7 @@ mapMUniqDSet f (UniqDSet m) = UniqDSet . unsafeCastUDFMKey <$> mapMUDFM f m
 {-# INLINEABLE mapMUniqDSet #-}
 
 strictFoldUniqDSet :: (a -> r -> r) -> r -> UniqDSet a -> r
-strictFoldUniqDSet k r s = foldl' (\ !r e -> k e r) r $
+strictFoldUniqDSet k r s = foldl' (\ !r' e -> k e r') r $
                            uniqDSetToList s
 
 -- Two 'UniqDSet's are considered equal if they contain the same

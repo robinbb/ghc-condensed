@@ -69,13 +69,13 @@ instance StreamableSequence [] where
 listToStream :: [a] -> Stream a
 listToStream xs = Stream next xs
   where next []     = Done
-        next (x:xs) = Yield x xs
+        next (x:xs') = Yield x xs'
 {-# INLINE [0] listToStream #-}
 
 streamToList :: Stream a -> [a]
 streamToList (Stream next s) = unfold s
-  where unfold s =
-          case next s of
+  where unfold s'' =
+          case next s'' of
             Done       -> []
             Skip    s' ->     unfold s'
             Yield x s' -> x : unfold s'
@@ -133,16 +133,16 @@ mapS f (Stream next s0) = Stream next' s0
 
 concatMapS :: (a -> Stream b) -> Stream a -> Stream b
 concatMapS f (Stream step s) = Stream step' (s, Nothing)
-  where step' (s, Nothing) =
-          case step s of
+  where step' (s'', Nothing) =
+          case step s'' of
             Yield x s' -> Skip (s', Just (f x))
             Skip    s' -> Skip (s', Nothing)
             Done       -> Done
 
-        step' (s, Just (Stream stepb sb)) =
+        step' (s1, Just (Stream stepb sb)) =
           case stepb sb of
-            Yield x sb' -> Yield x (s, Just (Stream stepb sb'))
-            Skip    sb' -> Skip (s, Just (Stream stepb sb'))
-            Done        -> Skip (s, Nothing)
+            Yield x sb' -> Yield x (s1, Just (Stream stepb sb'))
+            Skip    sb' -> Skip (s1, Just (Stream stepb sb'))
+            Done        -> Skip (s1, Nothing)
 {-# INLINE [0] concatMapS #-}
 

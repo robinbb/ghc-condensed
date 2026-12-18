@@ -92,8 +92,8 @@ expr = QuasiQuoter { quoteExp = parseExprExp, quotePat = parseExprPat,
 
 parseExprExp :: String -> Q Exp
 parseExprExp s =  do  loc <- location
-                      expr <- parseExpr loc s
-                      dataToExpQ (const Nothing `extQ` antiExprExp) expr
+                      expr' <- parseExpr loc s
+                      dataToExpQ (const Nothing `extQ` antiExprExp) expr'
 
 antiExprExp :: Expr -> Maybe (Q Exp)
 antiExprExp  (AntiIntExpr v)  = Just $ appE  (conE (mkName "IntExpr"))
@@ -103,8 +103,8 @@ antiExprExp  _                = Nothing
 
 parseExprPat :: String -> Q Pat
 parseExprPat s =  do  loc <- location
-                      expr <- parseExpr loc s
-                      dataToPatQ (const Nothing `extQ` antiExprPat) expr
+                      expr' <- parseExpr loc s
+                      dataToPatQ (const Nothing `extQ` antiExprPat) expr'
 
 antiExprPat :: Expr -> Maybe (Q Pat)
 antiExprPat  (AntiIntExpr v)  = Just $ conP  (mkName "IntExpr")

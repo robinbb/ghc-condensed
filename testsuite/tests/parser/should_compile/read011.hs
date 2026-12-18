@@ -11,19 +11,19 @@ f1 x = do
   v <- x
   return [v]
  where
-  _g x = [x,x]
+  _g x' = [x',x']
 
 f2 :: IO a -> IO [a]
 f2 x = do
   v <- x
   return (g v)
    where
-    g x = [x,x]
+    g x' = [x',x']
 
 f3 :: IO a -> IO [a]
 f3 x = do
   v <- x
   return (g v)
   where
-   g x = [x,x]
+   g x' = [x',x']
 

@@ -81,8 +81,8 @@ instance Show RGBGamut where
 
 instance Read RGBGamut where
   readsPrec d r = readParen (d > app_prec)
-                  (\r -> [(mkRGBGamut p w,t)
-                         |("mkRGBGamut",s) <- lex r
+                  (\r' -> [(mkRGBGamut p w,t)
+                         |("mkRGBGamut",s) <- lex r'
                          ,(p,s0) <- readsPrec (app_prec+1) s
                          ,(w,t)  <- readsPrec (app_prec+1) s0]) r
 
@@ -127,8 +127,8 @@ hslsv (RGB r g b) | mx == mn  = (0,0,mx,0 ,mx)
     | otherwise = (mx-mn)/(2-(mx+mn))
   s0 = (mx-mn)/mx
   -- hue calcuation
-  (y, z) = case take 3 $ dropWhile (/=mx) [r,g,b,r,g] of { [_,y,z] -> (y, z); _ -> error "hslsv: unexpected value" }
-  o = case elemIndex mx [r,g,b] of { Just o -> o; _ -> error "hslsv: unexpected value" }
+  (y, z) = case take 3 $ dropWhile (/=mx) [r,g,b,r,g] of { [_,y',z'] -> (y', z'); _ -> error "hslsv: unexpected value" }
+  o = case elemIndex mx [r,g,b] of { Just o' -> o'; _ -> error "hslsv: unexpected value" }
   h0 = 60*(y-z)/(mx-mn) + 120*(fromIntegral o)
   h | h0 < 0 = h0 + 360
     | otherwise = h0

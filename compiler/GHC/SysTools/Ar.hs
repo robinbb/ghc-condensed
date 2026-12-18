@@ -84,8 +84,8 @@ putPaddedString pad padding s = putByteString . C.pack . take padding $ s `mappe
 
 getBSDArchEntries :: Get [ArchiveEntry]
 getBSDArchEntries = do
-    empty <- isEmpty
-    if empty then
+    empty' <- isEmpty
+    if empty' then
         return []
      else do
         name    <- getByteString 16
@@ -104,7 +104,7 @@ getBSDArchEntries = do
         -- BSD stores extended filenames, by writing #1/<length> into the
         -- name field, the first @length@ bytes then represent the file name
         -- thus the payload size is filesize + file name length.
-        name    <- if C.unpack (C.take 3 name) == "#1/" then
+        name'    <- if C.unpack (C.take 3 name) == "#1/" then
                         liftM (C.unpack . C.takeWhile (/= '\0')) (getByteString $ read $ C.unpack $ C.drop 3 name)
                     else
                         return $ C.unpack $ C.takeWhile (/= ' ') name
@@ -115,7 +115,7 @@ getBSDArchEntries = do
           void (getByteString 1)
 
         rest    <- getBSDArchEntries
-        return $ (ArchiveEntry name time own grp mode (st_size - (off2 - off1)) file) : rest
+        return $ (ArchiveEntry name' time own grp mode (st_size - (off2 - off1)) file) : rest
 
 -- | GNU Archives feature a special '//' entry that contains the
 -- extended names. Those are referred to as /<num>, where num is the
@@ -123,8 +123,8 @@ getBSDArchEntries = do
 -- In addition, filenames are terminated with '/' in the archive.
 getGNUArchEntries :: Maybe ArchiveEntry -> Get [ArchiveEntry]
 getGNUArchEntries extInfo = do
-  empty <- isEmpty
-  if empty
+  empty' <- isEmpty
+  if empty'
     then return []
     else
     do
@@ -142,17 +142,17 @@ getGNUArchEntries extInfo = do
       -- data sections are two byte aligned (see #15396)
       when (odd st_size) $
         void (getByteString 1)
-      name <- return . C.unpack $
+      name' <- return . C.unpack $
         if C.unpack (C.take 1 name) == "/"
         then case C.takeWhile (/= ' ') name of
-               name@"/"  -> name               -- symbol table
-               name@"//" -> name               -- extended file names table
-               name      -> getExtName extInfo (read . C.unpack $ C.drop 1 name)
+               name''@"/"  -> name''               -- symbol table
+               name1@"//" -> name1               -- extended file names table
+               name2      -> getExtName extInfo (read . C.unpack $ C.drop 1 name2)
         else C.takeWhile (/= '/') name
-      case name of
+      case name' of
         "/"  -> getGNUArchEntries extInfo
-        "//" -> getGNUArchEntries (Just (ArchiveEntry name time own grp mode st_size file))
-        _    -> (ArchiveEntry name time own grp mode st_size file :) <$> getGNUArchEntries extInfo
+        "//" -> getGNUArchEntries (Just (ArchiveEntry name' time own grp mode st_size file))
+        _    -> (ArchiveEntry name' time own grp mode st_size file :) <$> getGNUArchEntries extInfo
 
   where
    getExtName :: Maybe ArchiveEntry -> Int -> B.ByteString

@@ -1,7 +1,6 @@
 {-# LANGUAGE Safe #-}
 
 {-# OPTIONS_HADDOCK hide #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- | Obsolete legacy module
 module Data.Hash.MD5.Zord64_HARD (Zord64) where
@@ -24,7 +23,7 @@ import safe Data.Word ( Word32 )
 data Zord64 = W64 {lo,hi::Word32} deriving (Eq, Ord, Bounded)
 
 w64ToInteger :: Zord64 -> Integer
-w64ToInteger W64{lo=lo,hi=hi} = toInteger lo + 0x100000000 * toInteger hi
+w64ToInteger W64{lo=lo',hi=hi'} = toInteger lo' + 0x100000000 * toInteger hi'
 
 integerToW64 :: Integer -> Zord64
 integerToW64 x = case x `quotRem` 0x100000000 of
@@ -55,16 +54,16 @@ instance Bits Zord64 where
  W64{lo=lo_a,hi=hi_a} .|. W64{lo=lo_b,hi=hi_b} = W64{lo=lo', hi=hi'}
   where lo' = lo_a .|. lo_b
         hi' = hi_a .|. hi_b
- shift w@W64{lo=lo,hi=hi} x
+ shift w@W64{lo=lo'',hi=hi''} x
   | x == 0 = w
   | x > 63 = W64{lo=0,hi=0}
-  | x > 31 = W64{lo = 0, hi = shift lo (x-32)}
-  | x > 0 = W64{lo = shift lo x, hi = shift hi x .|. shift lo (x-32)}
+  | x > 31 = W64{lo = 0, hi = shift lo'' (x-32)}
+  | x > 0 = W64{lo = shift lo'' x, hi = shift hi'' x .|. shift lo'' (x-32)}
   | x < -63 = W64{lo=0,hi=0}
-  | x < -31 = W64{lo = shift hi (x+32), hi = 0}
-  | x < 0 = W64{lo = shift lo x .|. shift hi (x+32), hi = shift hi x}
+  | x < -31 = W64{lo = shift hi'' (x+32), hi = 0}
+  | x < 0 = W64{lo = shift lo'' x .|. shift hi'' (x+32), hi = shift hi'' x}
   | otherwise = error "impossible"
- complement W64{lo=lo,hi=hi} = W64{lo=complement lo,hi=complement hi}
+ complement W64{lo=lo1,hi=hi1} = W64{lo=complement lo1,hi=complement hi1}
  xor = error "xor: not implemented"
  rotate = error "rotate: not implemented"
  bitSizeMaybe = error "bitSizeMaybe: not implemented"

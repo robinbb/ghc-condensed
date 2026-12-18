@@ -43,6 +43,10 @@ T17594b.hs:17:34: error: [GHC-78249]
     Suggested fix:
       Perhaps you intended to use the ‘TypeAbstractions’ extension
 
+T17594b.hs:19:21: error: [GHC-63397]
+    This binding for ‘a’ shadows the existing binding
+      bound at T17594b.hs:19:1
+
 T17594b.hs:20:10: error: [GHC-78249]
     Illegal invisible type pattern: @t
     Suggested fix:

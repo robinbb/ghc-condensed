@@ -15,4 +15,4 @@ import Prelude (undefined)
 data T = forall a. T a (a->Int)
 
 f :: T -> T
-f (T (_::a) f) = T (undefined::a) f
+f (T (_::a) f') = T (undefined::a) f'

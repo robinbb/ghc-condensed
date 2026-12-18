@@ -542,7 +542,7 @@ aliasify (LMGlobal var@(LMGlobalVar lbl ty@LMAlias{} link sect align Alias)
                    (Just orig))
   | not $ isBuiltinLlvmVar var = do
     let defLbl = llvmDefLabel lbl
-        (origLbl, oLnk) = case orig of { LMStaticPointer (LMGlobalVar origLbl _ oLnk Nothing Nothing Alias) -> (origLbl, oLnk); _ -> panic "aliasify: unexpected value" }
+        (origLbl, oLnk) = case orig of { LMStaticPointer (LMGlobalVar origLbl' _ oLnk' Nothing Nothing Alias) -> (origLbl', oLnk'); _ -> panic "aliasify: unexpected value" }
         defOrigLbl = llvmDefLabel origLbl
         orig' = LMStaticPointer (LMGlobalVar origLbl i8Ptr oLnk Nothing Nothing Alias)
     origType <- funLookup origLbl
@@ -555,12 +555,12 @@ aliasify (LMGlobal var@(LMGlobalVar lbl ty@LMAlias{} link sect align Alias)
          ]
 aliasify (LMGlobal var val)
   | not $ isBuiltinLlvmVar var = do
-    let (lbl, ty, link, sect, align, const) = case var of { LMGlobalVar lbl ty link sect align const -> (lbl, ty, link, sect, align, const); _ -> panic "aliasify: unexpected value" }
+    let (lbl, ty, link, sect, align, const') = case var of { LMGlobalVar lbl' ty' link' sect' align' const'' -> (lbl', ty', link', sect', align', const''); _ -> panic "aliasify: unexpected value" }
 
         defLbl = llvmDefLabel lbl
-        defVar = LMGlobalVar defLbl ty Internal sect align const
+        defVar = LMGlobalVar defLbl ty Internal sect align const'
 
-        defPtrVar = LMGlobalVar defLbl (LMPointer ty) link Nothing Nothing const
+        defPtrVar = LMGlobalVar defLbl (LMPointer ty) link Nothing Nothing const'
         aliasVar = LMGlobalVar lbl i8Ptr link Nothing Nothing Alias
         aliasVal = LMBitc (LMStaticPointer defPtrVar) i8Ptr
 

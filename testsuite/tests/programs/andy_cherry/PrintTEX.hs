@@ -85,7 +85,7 @@
     where
        aux_mvs = zip3 mvs (iterate incMove mv) (False:repeat True)
 
-       (brd, last_mv_num) = case maybe (error "last: empty list") NE.last (NE.nonEmpty aux_mvs) of { (QuantumMove _ _ _ brd,last_mv_num,_) -> (brd, last_mv_num); _ -> error "printTeXResult: unexpected value" }
+       (brd, last_mv_num) = case maybe (error "last: empty list") NE.last (NE.nonEmpty aux_mvs) of { (QuantumMove _ _ _ brd',last_mv_num',_) -> (brd', last_mv_num'); _ -> error "printTeXResult: unexpected value" }
        text = initText tl
            ++ concat (fst (mapAccumL (pntMove tl) (mv,False) mvs))
            ++ endText tl 
@@ -109,20 +109,20 @@
 
 
 
-       pntMove True (mv@(MoveNumber i White),_) move
+       pntMove True (mv'@(MoveNumber i White),_) move
                = (show i ++ " & " 
                ++ printableMove move,
-                 (incMove mv,True))
-       pntMove True (mv@(MoveNumber _ Black),_) move
+                 (incMove mv',True))
+       pntMove True (mv''@(MoveNumber _ Black),_) move
                = (" & " ++ printableMove move ++ "\\\\\n",
-                 (incMove mv,True))
-       pntMove False (mv@(MoveNumber i White),bl) move
+                 (incMove mv'',True))
+       pntMove False (mv1@(MoveNumber i White),bl) move
                = ((if bl then "; " else "") ++ show i ++ ".~"
                        ++ printableMove move,
-                 (incMove mv,True))
-       pntMove False (mv@(MoveNumber _ Black),bl) move
+                 (incMove mv1,True))
+       pntMove False (mv2@(MoveNumber _ Black),bl) move
                = ((if bl then ", " else "") ++ printableMove move,
-                 (incMove mv,True))
+                 (incMove mv2,True))
 
  printableMove :: Quantum -> String
  printableMove (QuantumMove move ch an _) = map fn move ++ rest

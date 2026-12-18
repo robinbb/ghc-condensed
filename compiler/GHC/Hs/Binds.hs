@@ -488,7 +488,7 @@ pprLHsBindsForUser binds sigs
     decls = [(locA loc, ppr sig)  | L loc sig <- sigs] ++
             [(locA loc, ppr bind) | L loc bind <- binds]
 
-    sort_by_loc decls = sortBy (SrcLoc.leftmost_smallest `on` fst) decls
+    sort_by_loc decls' = sortBy (SrcLoc.leftmost_smallest `on` fst) decls'
 
 pprLHsBindsForUser' :: (OutputableBndrId idL, OutputableBndrId idR)
      => [ValBind (GhcPass idL) (GhcPass idR)] -> [SDoc]
@@ -598,10 +598,10 @@ ppr_monobind (XHsBindsLR b) = case ghcPass @idL of
   GhcTc -> ppr_absbinds b
     where
       ppr_absbinds (AbsBinds { abs_tvs = tyvars, abs_ev_vars = dictvars
-                             , abs_exports = exports, abs_binds = val_binds
+                             , abs_exports = exports, abs_binds = val_binds'
                              , abs_ev_binds = ev_binds })
         = sdocOption sdocPrintTypecheckerElaboration $ \case
-          False -> pprLHsBinds val_binds
+          False -> pprLHsBinds val_binds'
           True  -> -- Show extra information (bug number: #10662)
                    hang (text "AbsBinds"
                          <+> sep [ brackets (interpp'SP tyvars)
@@ -611,7 +611,7 @@ ppr_monobind (XHsBindsLR b) = case ghcPass @idL of
                        brackets (sep (punctuate comma (map ppr exports)))
                    , text "Exported types:" <+>
                        vcat [pprBndr LetBind (abe_poly ex) | ex <- exports]
-                   , text "Binds:" <+> pprLHsBinds val_binds
+                   , text "Binds:" <+> pprLHsBinds val_binds'
                    , pprIfTc @idR (text "Evidence:" <+> ppr ev_binds)
                    ]
 
@@ -903,8 +903,8 @@ ppr_sig (CompleteMatchSig (_, src) cs mty)
         GhcRn -> ppr n
         GhcTc -> ppr n
 ppr_sig (XSig x) = case ghcPass @p of
-                      GhcRn | IdSig id <- x -> pprVarSig [id] (ppr (varType id))
-                      GhcTc | IdSig id <- x -> pprVarSig [id] (ppr (varType id))
+                      GhcRn | IdSig id' <- x -> pprVarSig [id'] (ppr (varType id'))
+                      GhcTc | IdSig id'' <- x -> pprVarSig [id''] (ppr (varType id''))
 
 hsSigDoc :: forall p. IsPass p => Sig (GhcPass p) -> SDoc
 hsSigDoc (TypeSig {})           = text "type signature"

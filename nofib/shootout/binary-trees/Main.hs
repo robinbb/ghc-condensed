@@ -51,7 +51,7 @@ main = do
 
         -- allocate, walk, and deallocate many bottom-up binary trees
         let vs = depth minN maxN
-        mapM_ (\((m,d,i)) -> io (show m ++ "\t trees") d i) vs
+        mapM_ (\((m,d,i')) -> io (show m ++ "\t trees") d i') vs
 
         -- confirm the the long-lived binary tree still exists
         io "long lived tree" maxN (check long)

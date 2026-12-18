@@ -28,10 +28,10 @@ fromConstrL l = unIDL . gunfold k z
   z :: p -> IDL p
   z c = IDL (Just c) l
   k (IDL Nothing _) = IDL Nothing undefined
-  k (IDL (Just f) (Kid x:l)) = IDL f' l
+  k (IDL (Just f'') (Kid x:l')) = IDL f' l'
    where
     f' = case cast x of
-          (Just x') -> Just (f x')
+          (Just x') -> Just (f'' x')
           _         -> Nothing
   k _ = error "k: unexpected argument"
 

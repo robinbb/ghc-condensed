@@ -288,7 +288,7 @@ tuple_v5 x = (# (# #), x, (# #) #)
 
 {-# NOINLINE tuple_v5_a #-}
 tuple_v5_a :: TV5 a -> a -> a
-tuple_v5_a f x = case f x of (# _, x, _ #) -> x
+tuple_v5_a f x = case f x of (# _, x', _ #) -> x'
 
 
 type TV6 = Int -> Double -> Int -> Double
@@ -342,8 +342,8 @@ sum1 _ _      _ b = (# | b #)
 sum1_a :: (Int -> Int -> String -> Bool -> S1) -> Int -> Int -> String -> Bool -> Either (Int, String) Bool
 sum1_a f n x y b =
   case f n x y b of
-    (# (# x, y #) | #) -> Left (I# x, y)
-    (# | b #)          -> Right b
+    (# (# x', y' #) | #) -> Left (I# x', y')
+    (# | b' #)          -> Right b'
 
 
 type S2 a = (# (# a, a, a, a #) | (# a, a #) | (# #) | Int# | Int #)
@@ -365,4 +365,4 @@ sum2_a f n x =
     (# | (# x1, x2 #) | | | #)         -> show (x1, x2)
     (# | | (# #) | | #)                -> "(# #)"
     (# | | | x# | #)                   -> show (I# x#) ++ "#"
-    (# | | | | x #)                    -> show x
+    (# | | | | x' #)                    -> show x'

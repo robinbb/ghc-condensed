@@ -151,7 +151,7 @@ power_series ps terms (CR_ x')
                    l2t = 2*sizeinbase (toInteger t+1) 2+6
                    xr = x' p'
                    xn = 2^p'
-                   g xn = rnd ((xn*xr)%(2^p'))
+                   g xn' = rnd ((xn'*xr)%(2^p'))
                in rnd (f (iterate g xn) (take t ps) % (2^l2t)))
   where
     f _ [] = 0
@@ -198,8 +198,8 @@ get_str d x
   where
     b       = digitsToBits d
     ds      = show (rnd ((bits b x*10^d)%2^b))
-    (s,ds') = let s = maybe (error "head: empty list") NE.head (NE.nonEmpty ds) == '-'
-              in (s, if s then maybe (error "tail: empty list") NE.tail (NE.nonEmpty ds) else ds)
+    (s,ds') = let s' = maybe (error "head: empty list") NE.head (NE.nonEmpty ds) == '-'
+              in (s', if s' then maybe (error "tail: empty list") NE.tail (NE.nonEmpty ds) else ds)
     ds''    = take (max (d+1-length ds') 0) (repeat '0') ++ ds'
     (zs,fs) = splitAt (length ds'' -d) ds''
 
@@ -220,8 +220,8 @@ readFloat :: ReadS CR
 readFloat r = [(fromRational (n*10^^(k-d)),t) | (n,d,s) <- readFix r,
                                                 (k,t) <- readExp s]
   where
-    readFix r = [ (read (ds++ds'), length ds', t)
-                | (ds,'.':s) <- lexDigits r
+    readFix r' = [ (read (ds++ds'), length ds', t)
+                | (ds,'.':s) <- lexDigits r'
                 , (ds',t) <- lexDigits s ]
 
     readExp (e:s) | e `elem` "eE" = readExp' s
@@ -238,7 +238,7 @@ lexDigits s = [(cs,t) | (cs@(_:_),t) <- [span isDigit s]]
 
 sizeinbase :: Integer -> Int -> Int
 sizeinbase n b
-  = f (abs n) where f n = if n <= 1 then 1 else 1 + f (n `div` toInteger b)
+  = f (abs n) where f n' = if n' <= 1 then 1 else 1 + f (n' `div` toInteger b)
 
 floorsqrt :: Integer -> Integer
 floorsqrt x = until satisfy improve x

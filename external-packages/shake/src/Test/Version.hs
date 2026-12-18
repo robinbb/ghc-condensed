@@ -28,12 +28,12 @@ newtype Oracle = Oracle ()
     deriving (Show,Eq,Hashable,Binary,NFData)
 type instance RuleResult Oracle = Int
 
-main = testBuildArgs test opts $ \opts -> do
+main = testBuildArgs test opts $ \opts' -> do
     want ["foo.txt","ver.txt","oracle.txt"]
 
     "foo.txt" %> \file -> liftIO $ appendFile file "x"
 
-    let ver = headDef 0 [x | Ver x <- opts]
+    let ver = headDef 0 [x | Ver x <- opts']
     versioned ver $ "ver.txt" %> \out -> liftIO $ appendFile out $ show ver
 
     void $ versioned ver $ addOracleCache $ \(Oracle ()) -> do

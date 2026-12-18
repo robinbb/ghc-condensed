@@ -57,16 +57,16 @@ instance WaitOp (WaitOps rs) where
     let register ∷ ∀ n . HDropClass n rs
                  ⇒ Bool → Peano n → WaitOps (HDrop n rs) → IO Bool
         register first n (WaitOp op) = do
-          let inj n (Success r) = Success (HNth n r)
-              inj n (Failure e) = Failure (NthException n e)
+          let inj m (Success r) = Success (HNth m r)
+              inj m (Failure e) = Failure (NthException m e)
           t ← try $ registerWaitOp op (Inject ev $ inj n)
           r ← case t of
             Right r → return r
             Left e  → complete ev $ inj n $ Failure (e ∷ SomeException)
           return $ r || not first
         register first n (op :? ops') = do
-          let inj n (Success r) = Success (HNth n r)
-              inj n (Failure e) = Failure (NthException n e)
+          let inj m (Success r) = Success (HNth m r)
+              inj m (Failure e) = Failure (NthException m e)
           t ← try $ registerWaitOp op (Inject ev $ inj n)
           case t of
             Right True → case waitOpsNonEmpty ops' of

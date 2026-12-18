@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveTraversable #-}
@@ -539,10 +538,10 @@ writeFileAtomic targetPath content = do
   let (targetDir, targetFile) = splitFileName targetPath
   Exception.bracketOnError
     (FileIO.openBinaryTempFileWithDefaultPermissions targetDir $ targetFile <.> OsPath.Internal.os "tmp")
-    (\(tmpPath, handle) -> hClose handle >> OsPath.removeFile tmpPath)
-    (\(tmpPath, handle) -> do
-        BS.Lazy.hPut handle content
-        hClose handle
+    (\(tmpPath, handle') -> hClose handle' >> OsPath.removeFile tmpPath)
+    (\(tmpPath, handle'') -> do
+        BS.Lazy.hPut handle'' content
+        hClose handle''
         OsPath.renameFile tmpPath targetPath)
 
 instance Binary DbUnitInfo where
@@ -701,12 +700,12 @@ mkMungePathUrl top_dir pkgroot = (munge_path, munge_url)
       | Just p' <- stripVarPrefix "$httptopdir"   p = toUrlPath top_dir p'
       | otherwise                                   = p
 
-    toUrlPath r p = mconcat $ "file:///" : (intersperse "/" (r : (splitDirectories p)))
+    toUrlPath r p = mconcat $ "file:///" : (intersperse "/" (r : (splitDirectories' p)))
                                           -- URLs always use posix style '/' separators
 
     -- We need to drop a leading "/" or "\\" if there is one:
-    splitDirectories :: FilePathST -> [FilePathST]
-    splitDirectories p  = filter (not . ST.null) $ ST.splitFilePath p
+    splitDirectories' :: FilePathST -> [FilePathST]
+    splitDirectories' p  = filter (not . ST.null) $ ST.splitFilePath p
 
     -- We could drop the separator here, and then use </> above. However,
     -- by leaving it in and using ++ we keep the same path separator

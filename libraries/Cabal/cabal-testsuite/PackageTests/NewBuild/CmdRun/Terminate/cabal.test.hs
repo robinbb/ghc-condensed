@@ -26,15 +26,15 @@ main = do
           ts <- Time.getCurrentTime
           let tsfmt = Time.formatTime Time.defaultTimeLocale "%H:%M:%S.%q" ts
           putStrLn $ tsfmt <> " [cabal.test] " <> msg
-        log = liftIO . logIO
+        say = liftIO . logIO
 
     dir <- fmap testCurrentDir getTestEnv
     let runFile = dir </> "exe.run"
     liftIO $ removeFile runFile `catchNoExist` return ()
 
-    log "about to v2-build"
+    say "about to v2-build"
     void $ cabal_raw_action ["v2-build", "exe"] (\_ -> return ())
-    log "about to v2-run"
+    say "about to v2-run"
     r <- fails $ cabal_raw_action ["v2-run", "exe"] $ \cabalHandle -> do
       -- wait for "cabal run" to have started "exe"
       logIO "about to wait for file"
@@ -42,7 +42,7 @@ main = do
       -- then kill "cabal run"
       logIO "about to terminate cabal"
       Process.terminateProcess cabalHandle
-    log "v2-run done"
+    say "v2-run done"
 
     -- "exe" should exit, and should have been interrupted before
     -- finishing its sleep

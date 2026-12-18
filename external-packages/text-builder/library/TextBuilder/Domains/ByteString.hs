@@ -30,9 +30,9 @@ unsafeUtf8ByteString byteString =
     (ByteString.length byteString)
     ( \array ->
         -- TODO: Optimize to use memcpy or something similar.
-        let step byte next index = do
-              TextArray.unsafeWrite array index byte
-              next (succ index)
+        let step byte next index' = do
+              TextArray.unsafeWrite array index' byte
+              next (succ index')
          in ByteString.foldr step return byteString
     )
 #else

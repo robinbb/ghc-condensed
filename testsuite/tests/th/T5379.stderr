@@ -1,0 +1,4 @@
+T5379.hs:12:2: error: [GHC-63397]
+    This binding for ‘g’ shadows the existing binding
+      defined at T5379.hs:12:2
+

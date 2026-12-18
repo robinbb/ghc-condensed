@@ -230,7 +230,7 @@ functionMap = functionMapWith function
 
 -- | @since 2.13.3
 functionMapWith :: ((b->c) -> (b:->c)) -> (a->b) -> (b->a) -> (a->c) -> (a:->c)
-functionMapWith function g h f = Map g h (function (\b -> f (h b)))
+functionMapWith function' g h f = Map g h (function' (\b -> f (h b)))
 
 instance Function () where
   function f = Unit (f ())
@@ -519,7 +519,7 @@ shrinkFun shr (Pair p) =
   [ pair p' | p' <- shrinkFun (\q -> shrinkFun shr q) p ]
  where
   pair Nil = Nil
-  pair p   = Pair p
+  pair p''   = Pair p''
 
 shrinkFun shr (p :+: q) =
   [ p .+. Nil | not (isNil q) ] ++
@@ -532,19 +532,19 @@ shrinkFun shr (p :+: q) =
   isNil _   = False
 
   Nil .+. Nil = Nil
-  p   .+. q   = p :+: q
+  p''   .+. q''   = p'' :+: q''
 
 shrinkFun shr (Unit c) =
   [ Nil ] ++
   [ Unit c' | c' <- shr c ]
 
 shrinkFun shr (Table xys) =
-  [ table xys' | xys' <- shrinkList shrXy xys ]
+  [ table' xys' | xys' <- shrinkList shrXy xys ]
  where
   shrXy (x,y) = [(x,y') | y' <- shr y]
 
-  table []  = Nil
-  table xys = Table xys
+  table' []  = Nil
+  table' xys'' = Table xys''
 
 shrinkFun _ Nil =
   []
@@ -553,7 +553,7 @@ shrinkFun shr (Map g h p) =
   [ mapp g h p' | p' <- shrinkFun shr p ]
  where
   mapp _ _ Nil = Nil
-  mapp g h p   = Map g h p
+  mapp g' h' p''   = Map g' h' p''
 
 --------------------------------------------------------------------------
 -- the Fun modifier

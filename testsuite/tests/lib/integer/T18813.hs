@@ -19,7 +19,7 @@ main = do
    print (toInteger (gcd (fromInteger x) y :: Word))
 
    let
-      x@(W# x#) = 1 :: Word
+      x''@(W# x#) = 1 :: Word
       !x'       = bigNatFromWord# x#
    print (bigNatCompareWord# x' x#)
-   print (compare x x)
+   print (compare x'' x'')

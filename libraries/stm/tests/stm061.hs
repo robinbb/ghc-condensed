@@ -26,8 +26,8 @@ main = do putStr "Starting\n";
                                         throw (ErrorCall "Exn raised in a tx") ) )
            (\(e::SomeException) -> putStr ("Caught: " ++ (show e) ++ "\n"))
 
-          v <- atomically (readTVar t)
-          putStr ("TVar contains " ++ (show v) ++ "\n")
+          v' <- atomically (readTVar t)
+          putStr ("TVar contains " ++ (show v') ++ "\n")
 
           -- ......................................................................
           -- Check that we commit a catchSTM nested tx
@@ -38,8 +38,8 @@ main = do putStr "Starting\n";
                                               ( \e -> throw (e::SomeException)  ) ) )
            (\(e::SomeException) -> putStr ("Caught: " ++ (show e) ++ "\n"))
 
-          v <- atomically (readTVar t)
-          putStr ("TVar contains " ++ (show v) ++ "\n")
+          v'' <- atomically (readTVar t)
+          putStr ("TVar contains " ++ (show v'') ++ "\n")
 
           -- ......................................................................
           -- Check that we roll back when an exception is caught and rethrown in
@@ -52,24 +52,24 @@ main = do putStr "Starting\n";
                                               ( \e -> throw (e::SomeException)  ) ) )
            (\(e::SomeException) -> putStr ("Caught: " ++ (show e) ++ "\n"))
 
-          v <- atomically (readTVar t)
-          putStr ("TVar contains " ++ (show v) ++ "\n")
+          v1 <- atomically (readTVar t)
+          putStr ("TVar contains " ++ (show v1) ++ "\n")
 
           -- ......................................................................
           -- Check that we roll back just the "catchSTM" block when an exception is
           -- raised in it (but caught later in the same atomic block)
 
           putStr ("Raising caught and rethrown exn in atomic block\n");
-          v <- atomically ( 
+          v2 <- atomically ( 
                     do writeTVar t 0
                        catchSTM ( do writeTVar t 1
                                      throw (ErrorCall "Exn raised in a tx") )
                                 ( \e -> let _ = e :: SomeException in return () )
                        readTVar t )
-          putStr ("TVar contained " ++ (show v) ++ " at end of atomic block\n")
+          putStr ("TVar contained " ++ (show v2) ++ " at end of atomic block\n")
 
-          v <- atomically (readTVar t)
-          putStr ("TVar contains " ++ (show v) ++ "\n")
+          v3 <- atomically (readTVar t)
+          putStr ("TVar contains " ++ (show v3) ++ "\n")
 
           -- ......................................................................
           -- Check that 'retry' can propagate through a catchSTM
@@ -81,6 +81,6 @@ main = do putStr "Starting\n";
                                      `orElse` ( return () ) ) )
            (\(e::SomeException) -> putStr ("Caught: " ++ (show e) ++ "\n"))
 
-          v <- atomically (readTVar t)
-          putStr ("TVar contains " ++ (show v) ++ "\n")
+          v4 <- atomically (readTVar t)
+          putStr ("TVar contains " ++ (show v4) ++ "\n")
 

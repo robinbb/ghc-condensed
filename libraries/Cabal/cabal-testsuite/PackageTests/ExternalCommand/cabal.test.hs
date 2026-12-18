@@ -15,12 +15,12 @@ main = do
       assertOutputContains "--foobaz" res
 
       -- Test what happens with "global" flags
-      res <- cabal_raw_action ["aaaa", "--version"] (\h -> () <$ Process.waitForProcess h)
-      assertOutputContains "--version" res
+      res' <- cabal_raw_action ["aaaa", "--version"] (\h -> () <$ Process.waitForProcess h)
+      assertOutputContains "--version" res'
 
       -- Test what happens with "global" flags
-      res <- cabal_raw_action ["aaaa", "--config-file", "abc"] (\h -> () <$ Process.waitForProcess h)
-      assertOutputContains "--config-file" res
+      res'' <- cabal_raw_action ["aaaa", "--config-file", "abc"] (\h -> () <$ Process.waitForProcess h)
+      assertOutputContains "--config-file" res''
 
 
 cabal_raw_action :: [String] -> (Process.ProcessHandle -> IO ()) -> TestM Result

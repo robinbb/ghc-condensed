@@ -127,10 +127,10 @@ testEnumInt = do
   printTest ((take 7 [(5::Int),2..]))
   let x = (minBound::Int) + 1
   printTest ((take 7 [x, x-1 ..]))
-  let x = (minBound::Int) + 5
-  printTest ((take 7 [x, x-1 ..]))
-  let x = (maxBound::Int) - 5
-  printTest ((take 7 [x, (x+1) ..]))
+  let x2 = (minBound::Int) + 5
+  printTest ((take 7 [x2, x2-1 ..]))
+  let x3 = (maxBound::Int) - 5
+  printTest ((take 7 [x3, (x3+1) ..]))
 
         -- Test overflow conditions
   printTest (([minBound::Int,1..]))
@@ -170,10 +170,10 @@ testEnumInt = do
   printTest (([maxBound, 0..minBound+2::Int]))
   printTest (([maxBound,-1..minBound::Int]))
 
-  let x = (maxBound::Int) - 4
-  printTest ((take 7 [x,(x+1)..maxBound]))
-  let x = (minBound::Int) + 5
-  printTest ((take 7 [x,(x-1)..minBound]))
+  let x4 = (maxBound::Int) - 4
+  printTest ((take 7 [x4,(x4+1)..maxBound]))
+  let x5 = (minBound::Int) + 5
+  printTest ((take 7 [x5,(x5-1)..minBound]))
 
 testEnumChar :: IO ()
 testEnumChar = do
@@ -475,22 +475,22 @@ testEnumRatioInt = do
   printTest ((take 7 [(5::Ratio Int),2..]))
   let x = (toEnum ((minBound::Int) + 1))::Ratio Int
   printTest ((take 7 [x, x-1 ..]))
-  let x = (toEnum ((minBound::Int) + 5))::Ratio Int
-  printTest ((take 7 [x, x-1 ..]))
-  let x = (toEnum ((maxBound::Int) - 5))::Ratio Int
-  printTest ((take 7 [x, (x+1) ..]))
+  let x2 = (toEnum ((minBound::Int) + 5))::Ratio Int
+  printTest ((take 7 [x2, x2-1 ..]))
+  let x3 = (toEnum ((maxBound::Int) - 5))::Ratio Int
+  printTest ((take 7 [x3, (x3+1) ..]))
 
      -- [x..y] aka enumFromTo
   printTest ((take 7 ([(1::Ratio Int) .. 5])))
   printTest ((take 4 ([(1::Ratio Int) .. 1])))
   printTest ((take 7 ([(1::Ratio Int) .. 0])))
   printTest ((take 7 ([(5::Ratio Int) .. 0])))
-  let x = (toEnum (maxBound - (5::Int))) :: Ratio Int
+  let x4 = (toEnum (maxBound - (5::Int))) :: Ratio Int
   let y = (toEnum (maxBound::Int)) :: Ratio Int
-  printTest ((take 7 ([x..y])))
-  let x = (toEnum (minBound + (5::Int))) :: Ratio Int
-  let y = (toEnum (minBound::Int)) :: Ratio Int
-  printTest ((take 7 ([x..y])))
+  printTest ((take 7 ([x4..y])))
+  let x5 = (toEnum (minBound + (5::Int))) :: Ratio Int
+  let y2 = (toEnum (minBound::Int)) :: Ratio Int
+  printTest ((take 7 ([x5..y2])))
 
      -- [x,y..z] aka enumFromThenTo
   printTest ((take 7 [(5::Ratio Int),4..1]))
@@ -501,12 +501,12 @@ testEnumRatioInt = do
   printTest ((take 7 [(2::Ratio Int),1..1]))
   printTest ((take 7 [(2::Ratio Int),3..1]))
 
-  let x = (toEnum ((maxBound::Int) - 4)) :: Ratio Int
-  let y = (toEnum (maxBound::Int)) :: Ratio Int
-  printTest ((take 7 [x,(x+1)..y]))
-  let x = (toEnum ((minBound::Int) + 5)) :: Ratio Int
-  let y = (toEnum (minBound::Int)) :: Ratio Int
-  printTest ((take 7 [x,(x-1)..y]))
+  let x6 = (toEnum ((maxBound::Int) - 4)) :: Ratio Int
+  let y3 = (toEnum (maxBound::Int)) :: Ratio Int
+  printTest ((take 7 [x6,(x6+1)..y3]))
+  let x7 = (toEnum ((minBound::Int) + 5)) :: Ratio Int
+  let y4 = (toEnum (minBound::Int)) :: Ratio Int
+  printTest ((take 7 [x7,(x7-1)..y4]))
 
 --
 --

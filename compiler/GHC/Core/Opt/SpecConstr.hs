@@ -795,7 +795,7 @@ specConstrProgram guts
 scTopBinds :: ScEnv -> [InBind] -> UniqSM (ScUsage, [OutBind], [SpecFailWarning])
 scTopBinds _env []     = return (nullUsage, [], [])
 scTopBinds env  (b:bs) = do { (usg, b', bs', warnings) <- scBind TopLevel env b $
-                                                (\env -> scTopBinds env bs)
+                                                (\env' -> scTopBinds env' bs)
                             ; return (usg, b' ++ bs', warnings) }
 
 {-
@@ -1028,7 +1028,7 @@ scForce :: ScEnv -> Bool -> ScEnv
 scForce env b = env { sc_force = b }
 
 lookupHowBound :: ScEnv -> OutId -> Maybe HowBound
-lookupHowBound env id = lookupVarEnv (sc_how_bound env) id
+lookupHowBound env id' = lookupVarEnv (sc_how_bound env) id'
 
 scSubstId :: ScEnv -> InId -> OutExpr
 scSubstId env v = lookupIdSubst (sc_subst env) v
@@ -1101,10 +1101,10 @@ extendBndr env bndr  = (env { sc_subst = subst' }, bndr')
                        (subst', bndr') = substBndr (sc_subst env) bndr
 
 extendValEnv :: ScEnv -> Id -> Maybe Value -> ScEnv
-extendValEnv env id mb_val
+extendValEnv env id' mb_val
   = case mb_val of
       Nothing -> env
-      Just cv -> env { sc_vals = extendVarEnv (sc_vals env) id cv }
+      Just cv -> env { sc_vals = extendVarEnv (sc_vals env) id' cv }
 
 extendCaseBndrs :: ScEnv -> OutExpr -> OutId -> AltCon -> [Var] -> (ScEnv, [Var])
 -- When we encounter
@@ -1536,7 +1536,7 @@ scExpr' env (Lam b e)    = do let (env', b') = extendBndr env b
 
 scExpr' env (Let bind body)
   = do { (final_usage, binds', body', ws) <- scBind NotTopLevel env bind $
-                                         (\env -> scExpr env body)
+                                         (\env' -> scExpr env' body)
        ; return (final_usage, mkLets binds' body', ws) }
 
 scExpr' env (Case scrut b ty alts)
@@ -1574,8 +1574,8 @@ scExpr' env (Case scrut b ty alts)
 
     single_alt = isSingleton alts
 
-    sc_alt env scrut' b' (Alt con bs rhs)
-     = do { let (env1, bs1) = extendBndrsWith RecArg env bs
+    sc_alt env' scrut' b' (Alt con bs rhs)
+     = do { let (env1, bs1) = extendBndrsWith RecArg env' bs
                 (env2, bs2) = extendCaseBndrs env1 scrut' b' con bs1
           ; (usg, rhs', ws) <- scExpr env2 rhs
           ; let (usg', b_occ:|arg_occs) = lookupOccs usg (b':|bs2)
@@ -1661,8 +1661,8 @@ scApp env (Var fn, args)        -- Function is a variable
                 --     we can fix it.
   where
     doBeta :: OutExpr -> [OutExpr] -> OutExpr
-    doBeta (Lam bndr body) (arg : args) = Let (NonRec bndr arg) (doBeta body args)
-    doBeta fn              args         = mkApps fn args
+    doBeta (Lam bndr body) (arg : args'') = Let (NonRec bndr arg) (doBeta body args'')
+    doBeta fn''              args1         = mkApps fn'' args1
 
 -- The function is almost always a variable, but not always.
 -- In particular, if this pass follows float-in,
@@ -1706,7 +1706,7 @@ scRecRhs env (bndr,rhs)
 ruleInfoBinds :: RhsInfo -> SpecInfo -> [(Id,CoreExpr)]
 ruleInfoBinds (RI { ri_fn = fn, ri_new_rhs = new_rhs })
               (SI { si_specs = specs })
-  = [(id,rhs) | OS { os_id = id, os_rhs = rhs } <- specs] ++
+  = [(id',rhs) | OS { os_id = id', os_rhs = rhs } <- specs] ++
               -- First the specialised bindings
 
     [(fn `addIdSpecialisations` rules, new_rhs)]
@@ -1836,7 +1836,7 @@ specRec env body_calls rhs_infos
     -- See Note [Limit recursive specialisation]
     the_limit = case sc_count opts of
                   Nothing  -> 10    -- Ugh!
-                  Just max -> max
+                  Just max' -> max'
 
 ----------------------
 specialise
@@ -2053,8 +2053,8 @@ generaliseDictPats qvars pats
        , let pat_ty = exprType pat
        , typeDeterminesValue pat_ty
        , exprFreeVars pat `disjointVarSet` qvar_set
-       = do { id <- mkSysLocalOrCoVarM (fsLit "dict") ManyTy pat_ty
-            ; return (id:extra_qvs, Var id) }
+       = do { id' <- mkSysLocalOrCoVarM (fsLit "dict") ManyTy pat_ty
+            ; return (id':extra_qvs, Var id') }
        | otherwise
        = return (extra_qvs, pat)
 
@@ -2064,16 +2064,16 @@ mkSeqs seqees res_ty rhs =
   foldr addEval rhs seqees
     where
       addEval :: Var -> CoreExpr -> CoreExpr
-      addEval arg_id rhs
+      addEval arg_id rhs'
         -- Argument representing strict field and it's worth passing via cbv
         | wantCbvForId arg_id
         = Case (Var arg_id)
                (localiseId arg_id)  -- See (SCF1) in Note [SpecConstr and strict fields]
                res_ty
-               ([Alt DEFAULT [] rhs])
+               ([Alt DEFAULT [] rhs'])
 
         | otherwise
-        = rhs
+        = rhs'
 
 specConstrRuleActivation :: InlinePragmaInfo -> ActivationGhc
 -- See Note [SpecConstr: rule activation]
@@ -2251,7 +2251,7 @@ calcSpecInfo fn arg_bndrs (CP { cp_qvars = qvars, cp_args = pats }) extra_bndrs
 
     go :: VarEnv Demand -> [Demand] -> [CoreExpr] -> VarEnv Demand
     -- We've filtered out all the type patterns already
-    go env (d:ds) (pat : pats)     = go (go_one env d pat) ds pats
+    go env (d:ds) (pat : pats')     = go (go_one env d pat) ds pats'
     go env _      _                = env
 
     go_one :: VarEnv Demand -> Demand -> CoreExpr -> VarEnv Demand
@@ -2580,11 +2580,11 @@ trim_pats env fn (SI { si_n_specs = done_spec_count }) pats
     emit_trace max_specs n_remaining result
        | debugIsOn || sc_debug (sc_opts env)
          -- Suppress this scary message for ordinary users!  #5125
-       = pprTrace "SpecConstr" msg result
+       = pprTrace "SpecConstr" msg' result
        | otherwise
        = result
       where
-        msg = vcat
+        msg' = vcat
           [ sep
               [ text "Function" <+> quotes (ppr fn)
               , nest 2
@@ -2613,7 +2613,7 @@ callToPat env bndr_occs call@(Call fn args con_env)
           -- See Note [SpecConstr call patterns]
         ; let arg_triples' | isJoinId fn     = arg_triples
                            | otherwise       = dropWhileEnd is_boring arg_triples
-              is_boring (interesting, _,_)   = not interesting
+              is_boring (interesting', _,_)   = not interesting'
               (interesting_s, pats, cbv_ids) = unzip3 arg_triples'
               interesting                    = or interesting_s
 
@@ -2862,9 +2862,9 @@ argToPat1 _env _in_scope _val_env pat_ty _arg _arg_occ arg_str
 -- | wildCardPats are always boring
 wildCardPat :: Type -> StrictnessMark -> UniqSM (Bool, CoreArg, [Id])
 wildCardPat ty str
-  = do { id <- mkSysLocalOrCoVarM (fsLit "sc") ManyTy ty
+  = do { id'' <- mkSysLocalOrCoVarM (fsLit "sc") ManyTy ty
        -- ; pprTraceM "wildCardPat" (ppr id' <+> ppr (idUnfolding id'))
-       ; return (False, varToCoreExpr id, if isMarkedStrict str then [id] else []) }
+       ; return (False, varToCoreExpr id'', if isMarkedStrict str then [id''] else []) }
 
 isValue :: ValueEnv -> CoreExpr -> Maybe Value
 isValue _env (Lit lit)

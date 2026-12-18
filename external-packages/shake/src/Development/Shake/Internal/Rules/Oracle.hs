@@ -50,8 +50,8 @@ addOracleFlavor flavor act = do
         let skip = shakeRebuildApply opts "" == RebuildLater
 
         addBuiltinRule noLint (\_ v -> Just $ runBuilder $ putEx $ hash v) $ \(OracleQ q) old mode -> case old of
-            Just old | (flavor /= Hash && skip) || (flavor == Cache && mode == RunDependenciesSame) ->
-                pure $ RunResult ChangedNothing old $ decode' old
+            Just old' | (flavor /= Hash && skip) || (flavor == Cache && mode == RunDependenciesSame) ->
+                pure $ RunResult ChangedNothing old' $ decode' old'
             _ -> do
                 -- can only use cmpHash if flavor == Hash
                 let cmpValue new = if fmap decode' old == Just new then ChangedRecomputeSame else ChangedRecomputeDiff

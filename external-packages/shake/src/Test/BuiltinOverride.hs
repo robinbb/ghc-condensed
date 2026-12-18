@@ -22,10 +22,10 @@ newtype Key = Key Int
 
 type instance RuleResult Key = ()
 
-main sleep = do
+main sleep' = do
   store <- newEmptyMVar
 
-  testBuild (test store) (setRules store) sleep
+  testBuild (test store) (setRules store) sleep'
 
 setRules resultsStore = do
   addBuiltinRule noLint noIdentity $ \(Key n) _ _ -> do

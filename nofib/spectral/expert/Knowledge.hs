@@ -32,7 +32,7 @@ data Phrase = Term String [Phrase] | Var String
 
 vars p = nub (names p)  where
    names (Var x) = [x]
-   names (Term _ ps) = concat [names p | p <- ps]
+   names (Term _ ps) = concat [names p' | p' <- ps]
 
 -- The display function `showPhrase' assumes that the only phrases are
 -- variables, nouns, and pairs of subphrases with joining words between them.

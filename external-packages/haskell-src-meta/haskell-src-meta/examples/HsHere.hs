@@ -1,5 +1,4 @@
 -- TODO: knock out these warnings
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 {-# LANGUAGE CPP                #-}
 {-# LANGUAGE PatternGuards      #-}
@@ -98,8 +97,8 @@ herePatQ s = do
             . pprint
               . cleanNames) e
   case p of
-    Left e  -> fail e
-    Right p -> return p
+    Left e'  -> fail e'
+    Right p' -> return p'
 
 run :: String -> [Here]
 run = fst . parse
@@ -123,7 +122,7 @@ oneP s
   | '\\':'$':_ <- s = do skip 2
                          (TextH . ("\\$"++))
                           `fmap` munch (/='\\')
-  | '$':'(':s <- s  = skip 2 >> go 1 [] s
+  | '$':'(':s' <- s  = skip 2 >> go 1 [] s'
   | c:_ <- s        = do skip 1
                          (TextH . (c:))
                           `fmap` munch (not . (`elem`"\\$"))
@@ -131,14 +130,14 @@ oneP s
         go _ acc  []         = return (TextH (reverse acc))
         go 1 []  (')':_) = skip 1 >> return (TextH "$()")
         go 1 acc (')':_) = do skip (1 + length acc)
-                              let s = reverse acc
+                              let s'' = reverse acc
                               either (const (return
-                                              (TextH s)))
+                                              (TextH s'')))
                                      (return . CodeH)
-                                     (parseExp s)
-        go n acc ('(':s)     = go (n+1) ('(':acc) s
-        go n acc (')':s)     = go (n-1) (')':acc) s
-        go n acc (c:s)       = go n (c:acc) s
+                                     (parseExp s'')
+        go n acc ('(':s1)     = go (n+1) ('(':acc) s1
+        go n acc (')':s2)     = go (n-1) (')':acc) s2
+        go n acc (c:s3)       = go n (c:acc) s3
 
 
 runP :: ReadP a -> String -> ([a], String)

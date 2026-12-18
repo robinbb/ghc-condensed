@@ -18,12 +18,12 @@ f x _ = error (show x)
 {-# NOINLINE f #-}
 
 h :: (Int -> Int) -> Int
-h f = f 2
+h f' = f' 2
 {-# NOINLINE h #-}
 
 h2 :: Bool -> (Int -> Int) -> Int
 h2 True  _ = 0
-h2 False f = f 2
+h2 False f' = f' 2
 {-# NOINLINE h2 #-}
 
 -- Should get a bottom result
@@ -37,7 +37,7 @@ g' x = let f' = f x
        in h2 True f'
 
 h3 :: (Int -> Int -> Int) -> Int
-h3 f = f 2 `seq` 3
+h3 f' = f' 2 `seq` 3
 {-# NOINLINE h3 #-}
 
 

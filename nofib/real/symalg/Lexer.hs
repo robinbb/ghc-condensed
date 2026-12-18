@@ -42,22 +42,22 @@ lexer r@(c:s) =
  where
         current_lexeme clex rest = (clex : rlex, succ)
                         where (rlex, succ) = lexer rest
-        isOp c = c `elem` "+-*/^='><"
-        getOp (c:s) = if c `elem` "+-*^" then ([c], s)
-                      else case s of
-                        ('=':ss) -> case c of
+        isOp c' = c' `elem` "+-*/^='><"
+        getOp (c'':s') = if c'' `elem` "+-*^" then ([c''], s')
+                      else case s' of
+                        ('=':ss) -> case c'' of
                                         '=' -> ("==",ss)
                                         '>' -> (">=",ss)
                                         '<' -> ("<=",ss)
                                         '/' -> ("/=",ss)
-                                        _   -> ([c],s)
-                        _         -> ([c],s)
+                                        _   -> ([c''],s')
+                        _         -> ([c''],s')
         getOp _ = error "getOp: unexpected argument"
 
-        lexerNum r = ((Num (ds++f)), t) where (ds,s) = span isDigit r
-                                              (f,t) = lexFracExp s
-        lexFracExp ('.':r) = ('.':ds, s)
-                where (ds, s) = span isDigit r
-        lexFracExp s = ("",s)
+        lexerNum r' = ((Num (ds++f)), t) where (ds,s'') = span isDigit r'
+                                               (f,t) = lexFracExp s''
+        lexFracExp ('.':r'') = ('.':ds, s1)
+                where (ds, s1) = span isDigit r''
+        lexFracExp s2 = ("",s2)
         consume [] = []
         consume (_:ss) = consume ss

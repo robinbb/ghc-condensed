@@ -21,7 +21,7 @@ newtype instance F (Proxy 'T) = UC (forall a b. a -> b)
 
 -- This should fail at runtime because these are different types
 eq :: T :~~: 'T
-eq = case eqTypeRep typeRep typeRep of { Just eq -> eq; _ -> error "eq: unexpected value" }
+eq = case eqTypeRep typeRep typeRep of { Just eq' -> eq'; _ -> error "eq: unexpected value" }
 
 p :: a :~~: b -> F (Proxy a) :~: F (Proxy b)
 p HRefl = Refl

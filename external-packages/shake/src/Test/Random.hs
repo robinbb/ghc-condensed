@@ -60,13 +60,13 @@ main = testBuildArgs test arg $ \args -> do
 
     forM_ (map read $ filter (isNothing . asDuration) args) $ \case
         Want xs -> want $ map (toFile . Output) xs
-        Logic out srcs -> toFile (Output out) %> \out -> do
+        Logic out srcs -> toFile (Output out) %> \out' -> do
             res <- fmap (show . Multiple) $ forM srcs $ \src -> do
                 randomSleep
                 need $ map toFile src
                 mapM (liftIO . fmap read . IO.readFile' . toFile) src
             randomSleep
-            writeFileChanged out res
+            writeFileChanged out' res
 
 
 asDuration :: String -> Maybe Double
@@ -116,36 +116,36 @@ test build = do
                 let poss = [i | Logic i _ <- xs]
                 i <- randomRIO (0, 7)
                 wants <- replicateM i $ do
-                    i <- randomRIO (0, 5)
-                    replicateM i $ randomElem poss
+                    i' <- randomRIO (0, 5)
+                    replicateM i' $ randomElem poss
                 sleepFileTime
                 j <- randomRIO (1::Int,8)
                 build $ ("-j" ++ show j) : map ((++) "--arg=" . show) (xs ++ map Want wants)
 
-                let value i =
-                        let ys = headErr [ys | Logic j ys <- xs, j == i]
+                let value i'' =
+                        let ys = headErr [ys' | Logic j' ys' <- xs, j' == i'']
                         in Multiple $ flip map ys $ map $ \case
-                            Input i -> Single $ if i `elem` negated then negate i else i
-                            Output i -> value i
+                            Input i1 -> Single $ if i1 `elem` negated then negate i1 else i1
+                            Output i2 -> value i2
                             Bang -> error "BANG"
-                forM_ (concat wants) $ \i -> do
-                    let wanted = value i
-                    got <- fmap read $ IO.readFile' $ "output-" ++ show i ++ ".txt"
+                forM_ (concat wants) $ \i3 -> do
+                    let wanted = value i3
+                    got <- fmap read $ IO.readFile' $ "output-" ++ show i3 ++ ".txt"
                     when (wanted /= got) $
-                        error $ "INCORRECT VALUE for " ++ show i
+                        error $ "INCORRECT VALUE for " ++ show i3
 
 
 addBang :: [Logic] -> IO [Logic]
 addBang xs = do
     i <- randomRIO (0, length xs - 1)
-    let (before, now, after) = case splitAt i xs of { (before,now:after) -> (before, now, after); _ -> error "addBang: unexpected value" }
-    now <- f now
-    pure $ before ++ now : after
+    let (before, now, after) = case splitAt i xs of { (before',now':after') -> (before', now', after'); _ -> error "addBang: unexpected value" }
+    now'' <- f now
+    pure $ before ++ now'' : after
     where
-        f (Logic log xs) = do
-            i <- randomRIO (0, length xs)
-            let (before,after) = splitAt i xs
-            pure $ Logic log $ before ++ [Bang] : after
+        f (Logic log' xs') = do
+            i <- randomRIO (0, length xs')
+            let (before,after) = splitAt i xs'
+            pure $ Logic log' $ before ++ [Bang] : after
         f x = pure x
 
 

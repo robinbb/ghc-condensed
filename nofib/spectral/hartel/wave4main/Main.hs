@@ -18,7 +18,7 @@ where {
     f_sumcode a_xs=
         let {
             f_sumcode' [] a_sum a_n=(++) (strict_show_i (((+) :: (Int -> Int -> Int)) a_sum a_n)) ((:) '/' (strict_show_i a_n));
-            f_sumcode' (a_x:a_xs) a_sum a_n=f_sumcode' a_xs (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
+            f_sumcode' (a_x:a_xs') a_sum a_n=f_sumcode' a_xs' (((+) :: (Int -> Int -> Int)) a_sum (fromEnum a_x)) (((+) :: (Int -> Int -> Int)) a_n (1 :: Int))
          } in  f_sumcode' a_xs (0 :: Int) (0 :: Int);
 type
     T_matrix t1=Array_type (Array_type t1);
@@ -37,7 +37,7 @@ type
     f_tabulate2::(Int -> Int -> t1) -> Descr_type -> Descr_type -> T_matrix t1;
     f_tabulate2 a_f a_di a_dj=
         let {
-            f_tabhulp a_f a_dj a_i=tabulate (a_f a_i) a_dj
+            f_tabhulp a_f' a_dj' a_i=tabulate (a_f' a_i) a_dj'
          } in  tabulate (f_tabhulp a_f a_dj) a_di;
     f_getdescr2::(T_matrix t1) -> (Descr_type,Descr_type);
     f_getdescr2 a_arr=
@@ -51,7 +51,7 @@ type
     f_transpose2 a_arr=
         let {
             (r_dx,r_dy)=f_getdescr2 a_arr;
-            f_subhulp a_arr a_j a_i=f_subscript2 a_arr a_i a_j
+            f_subhulp a_arr'' a_j a_i=f_subscript2 a_arr'' a_i a_j
          } in  f_tabulate2 (f_subhulp a_arr) r_dy r_dx;
     f_updaterange::(T_matrix t1) -> (T_matrix t1) -> T_matrix t1;
     f_updaterange a_a a_b=
@@ -80,12 +80,12 @@ type
     f_getbottomrow::(T_matrix t1) -> Array_type t1;
     f_getbottomrow a_arr=
         let {
-            f_getbottomhulp a_arr a_i=f_getfirstel ((!) a_arr a_i)
+            f_getbottomhulp a_arr1 a_i=f_getfirstel ((!) a_arr1 a_i)
          } in  tabulate (f_getbottomhulp a_arr) (bounds a_arr);
     f_gettoprow::(T_matrix t1) -> Array_type t1;
     f_gettoprow a_arr=
         let {
-            f_gettophulp a_arr a_i=f_getlastel ((!) a_arr a_i)
+            f_gettophulp a_arr2 a_i=f_getlastel ((!) a_arr2 a_i)
          } in  tabulate (f_gettophulp a_arr) (bounds a_arr);
     f_prependcol::(T_matrix t1) -> (Array_type t1) -> T_matrix t1;
     f_prependcol a_arr a_col=f_prependel a_arr a_col;
@@ -94,12 +94,12 @@ type
     f_prependrow::(T_matrix t1) -> (Array_type t1) -> T_matrix t1;
     f_prependrow a_arr a_row=
         let {
-            f_prependhulp a_arr a_row a_i=f_prependel ((!) a_arr a_i) ((!) a_row a_i)
+            f_prependhulp a_arr3 a_row'' a_i=f_prependel ((!) a_arr3 a_i) ((!) a_row'' a_i)
          } in  tabulate (f_prependhulp a_arr a_row) (bounds a_arr);
     f_appendrow::(T_matrix t1) -> (Array_type t1) -> T_matrix t1;
     f_appendrow a_arr a_row=
         let {
-            f_appendhulp a_arr a_row a_i=f_appendel ((!) a_arr a_i) ((!) a_row a_i)
+            f_appendhulp a_arr' a_row' a_i=f_appendel ((!) a_arr' a_i) ((!) a_row' a_i)
          } in  tabulate (f_appendhulp a_arr a_row) (bounds a_arr);
     f_indexindescr::Int -> Descr_type -> Bool;
     f_indexindescr a_i a_d=
@@ -410,7 +410,7 @@ type
     f_foldl _ a_r []=a_r;
     f_foldl a_op a_r (a_a:a_x)=
         let {
-            f_strict a_f a_x=miraseq a_x (a_f a_x)
+            f_strict a_f a_x'=miraseq a_x' (a_f a_x')
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
@@ -430,7 +430,7 @@ type
     f_index a_x=
         let {
             f_f _ []=[];
-            f_f a_n (_:a_x)=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x)
+            f_f a_n (_:a_x'')=(:) a_n (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x'')
          } in  f_f (0 :: Int) a_x;
     f_init::[t1] -> [t1];
     f_init (a_a:a_x)=
@@ -450,8 +450,8 @@ type
     f_layn a_x=
         let {
             f_f _ []=[];
-            f_f a_n (a_a:a_x)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
-                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x))))
+            f_f a_n (a_a:a_x1)=(++) (f_rjustify (4 :: Int) (strict_show_i a_n)) ((++) ") " ((++) a_a ((++) "\n"
+                (f_f (((+) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_x1))))
          } in  f_f (1 :: Int) a_x;
     f_letter::Char -> Bool;
     f_letter a_c=

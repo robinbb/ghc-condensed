@@ -1269,7 +1269,7 @@ instance {-# OVERLAPPING #-}
          , HasType namespace (UnknownDiagnostic opts hint) con f )
       => ConstructorCode namespace con f ('Just (UnknownDiagnostic opts hint)) where
   gconstructorCode diag = case getType @namespace @(UnknownDiagnostic opts hint) @con @f diag of
-    UnknownDiagnostic _ _ diag -> diagnosticCode diag
+    UnknownDiagnostic _ _ diag' -> diagnosticCode diag'
 instance {-# OVERLAPPING #-}
          ( ConRecursIntoFor namespace con ~ 'Just (UnknownDiagnostic opts hint) )
       => ConstructorCodes namespace con f seen ('Just (UnknownDiagnostic opts hint)) where

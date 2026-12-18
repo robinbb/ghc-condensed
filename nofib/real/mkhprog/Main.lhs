@@ -594,7 +594,7 @@ and then executes its continuation, \prog{c}.
 >              str'   =  (if b then (lit str) else str) ++ "\n"
 >              lit s  =  "> " ++ foldr ((++) . conv) "" s
 >              conv '\n'  =  "\n> "
->              conv c     =  [c]
+>              conv c'     =  [c']
 >            in
 >               f str' >> c env))
 

@@ -34,11 +34,11 @@ sumC _ = error "sumC: unexpected argument"
 
 foo x b =
     let y = x+1
-    in  (C{..}, let x = 100 in D{..})
+    in  (C{..}, D{x = 100, ..})
 
 bar a =
-    let (x, y, d) = case a of { (C{..}, d') -> (x, y, d'); _ -> error "bar: unexpected value" }
-    in  (x + y + Main.x d, let b = case d of { D{b = b'} -> b'; _ -> error "bar: unexpected value" } in b)
+    let (x1, y1, d) = case a of { (C{..}, d') -> (x, y, d'); _ -> error "bar: unexpected value" }
+    in  (x1 + y1 + Main.x d, let b = case d of { D{b = b'} -> b'; _ -> error "bar: unexpected value" } in b)
 
 main = do
     print $ sumC $ mkC 10

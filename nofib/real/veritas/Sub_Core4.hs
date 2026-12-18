@@ -133,18 +133,18 @@ add_type _ _ = error "add_type: unexpected arguments"
 is_sub_sgn sg1 sg2
         = sub_sgn 0 sg2
           where
-          sub_sgn i sg2
-                = if eq_sgn sg1 sg2
+          sub_sgn i sg2'
+                = if eq_sgn sg1 sg2'
                         then SOME i
                         else
-                            case sg2 of
+                            case sg2' of
                               Empty _
                                   -> NONE
                               Extend _ sg3 _
                                   -> sub_sgn (i+1) sg3
                               Combine sg3 sg4 k _ _
                                   -> case sub_sgn i sg4 of
-                                         SOME i -> SOME i
+                                         SOME i' -> SOME i'
                                          NONE   -> sub_sgn (i+k) sg3
                               Share sg3 _ _ _ _ _
                                   -> sub_sgn i sg3
@@ -203,9 +203,9 @@ gen_typeL tyL tm fntype (tmL : tmLL) i j k
           ty = gen_type 0 fntype [] const tmL
           dc = Symbol_dec tm []
 
-          substL _ tm [] = tm
-          substL i tm (tm1:tmL1)
-                = substL (i-1) (subst_trm dc tm (shift_trm [] i tm1)) tmL1
+          substL _ tm' [] = tm'
+          substL i' tm'' (tm1:tmL1)
+                = substL (i'-1) (subst_trm dc tm'' (shift_trm [] i' tm1)) tmL1
 
 
         
@@ -250,8 +250,8 @@ shift :: Int -> Int -> ITrm -> ITrm
 shift i j tm
         = tm3
           where
-          bind tm = Binder Pi (Symbol_dec (Sym 0 0 [] []) []) tm [] []
-          body (Binder _ _ tm _ _) = tm
+          bind tm' = Binder Pi (Symbol_dec (Sym 0 0 [] []) []) tm' [] []
+          body (Binder _ _ tm'' _ _) = tm''
           body _ = error "body: unexpected argument"
 --	  body _ = error "System_Error" -- ** exn	
           tm1 = for i bind tm
@@ -323,8 +323,8 @@ ind_typeL rectype sms tm (tyL:tyLL) i j k
 induction_trm sg tm
         = foldr make_forall tm2 ( reverse (dc : dcL))
           where 
-          make_imp _ tm2 = Binder Imp dc_imp tm2 [] []
-          make_forall dc tm = Binder Forall dc tm [] []
+          make_imp _ tm2' = Binder Imp dc_imp tm2' [] []
+          make_forall dc' tm' = Binder Forall dc' tm' [] []
           (i,j,_,dcL,tmLL) = get_datatype_info sg tm
           tmLL1 = map (map (shift 1 1)) tmLL
           sms = mk_smsl dcL 0 []
@@ -336,9 +336,9 @@ induction_trm sg tm
           tmL = ind_typeL dtype1 sms1 (Sym 1 0 [] [])
                         tmLL1 (2+i+length dcL) j 1
           dc_imp = Symbol_dec tm1 []
-          tm1 = Binder Forall (Symbol_dec dtype1 []) tm1 [] []
+          tm1 = Binder Forall (Symbol_dec dtype1 []) tm1' [] []
                 where
-                tm1 = make_app (Sym 1 0 [] []) (Sym 0 0 [] [])
+                tm1' = make_app (Sym 1 0 [] []) (Sym 0 0 [] [])
           tm2 = foldr1 make_imp (tmL ++ [tm1])
         
 
@@ -352,8 +352,8 @@ equiv i m
           where
           equivf _ [] = []
 
-          equivf j (k:m)
-                = (if k==i then [j] else []) ++ equivf (j+1) m
+          equivf j (k:m')
+                = (if k==i then [j] else []) ++ equivf (j+1) m'
 
 
 
@@ -373,8 +373,8 @@ update i eq m
         = updatef 0 m
           where
           updatef _ [] = []
-          updatef j (k:m)
-                = (if  j `elem` eq then [i] else [k]) ++ updatef (j+1) m
+          updatef j (k:m')
+                = (if  j `elem` eq then [i] else [k]) ++ updatef (j+1) m'
 
 
 

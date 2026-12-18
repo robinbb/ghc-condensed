@@ -10,10 +10,10 @@ tests :: IO [Test]
 tests = return [Test bar]
   where
     bar = TestInstance
-        { run = return $ Finished run
+        { run = return $ Finished outcome
         , name = "test"
         , tags = []
         , options = []
         , setOption = \_ _ -> Right bar
         }
-    run = if foo then Pass else Fail "should pass"
+    outcome = if foo then Pass else Fail "should pass"

@@ -118,14 +118,14 @@ openFileLog identifier = do
                      , logThreads     = [tid2] }
   if null logFiles
      then do let currentEntryId = 0
-             handle <- open (logDirectory identifier </> formatLogFile (logPrefix identifier) currentEntryId)
-             putMVar currentState handle
+             handle' <- open (logDirectory identifier </> formatLogFile (logPrefix identifier) currentEntryId)
+             putMVar currentState handle'
      else do let (lastFileEntryId, lastFilePath) = maximum logFiles
              entries <- readEntities (logArchiver identifier) lastFilePath
              let currentEntryId = lastFileEntryId + length entries
              atomically $ writeTVar nextEntryRef currentEntryId
-             handle <- open (logDirectory identifier </> formatLogFile (logPrefix identifier) currentEntryId)
-             putMVar currentState handle
+             handle'' <- open (logDirectory identifier </> formatLogFile (logPrefix identifier) currentEntryId)
+             putMVar currentState handle''
   return fLog
 
 fileWriter :: Archiver -> MVar FHandle -> TVar ([Lazy.ByteString], [IO ()]) -> ThreadId -> IO ()
@@ -154,21 +154,21 @@ repack = worker
 
 writeToDisk :: FHandle -> [Strict.ByteString] -> IO ()
 writeToDisk _ [] = return ()
-writeToDisk handle xs = do
+writeToDisk handle' xs = do
   mapM_ worker xs
-  flush handle
+  flush handle'
  where
   worker bs = do
     let len = Strict.length bs
-    count <- Strict.unsafeUseAsCString bs $ \ptr -> write handle (castPtr ptr) (fromIntegral len)
+    count <- Strict.unsafeUseAsCString bs $ \ptr -> write handle' (castPtr ptr) (fromIntegral len)
     when (fromIntegral count < len) $
        worker (Strict.drop (fromIntegral count) bs)
 
 
 closeFileLog :: FileLog object -> IO ()
 closeFileLog fLog =
-  modifyMVar_ (logCurrent fLog) $ \handle -> do
-    close handle
+  modifyMVar_ (logCurrent fLog) $ \handle' -> do
+    close handle'
     _ <- forkIO $ forM_ (logThreads fLog) killThread
     return $ error "Data.Acid.Log: FileLog has been closed"
 

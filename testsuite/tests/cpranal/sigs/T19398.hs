@@ -14,7 +14,7 @@ import Prelude (even)
 data T a = MkT !a !a
 
 f :: T a -> T a
-f (MkT a b) = MkT b a
+f (MkT a' b) = MkT b a'
 {-# NOINLINE f #-}
 
 -- | Should *not* have the CPR property, even though the scrutinee is a

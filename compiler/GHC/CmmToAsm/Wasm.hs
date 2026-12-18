@@ -76,7 +76,7 @@ streamCmmGroups ncg_config platform cmms = withDUS $ \us -> do
           CmmData {} -> decl
           CmmProc {} -> CmmProc info lbl live $ cmmCfgOpts False graph
             where
-              (info, lbl, live, graph) = case cmmToCmm ncg_config decl of { (CmmProc info lbl live graph, _) -> (info, lbl, live, graph); _ -> error "opt: unexpected value" }
+              (info, lbl, live, graph) = case cmmToCmm ncg_config decl of { (CmmProc info' lbl' live' graph', _) -> (info', lbl', live', graph'); _ -> error "opt: unexpected value" }
 
 doTailCall :: ToolSettings -> Bool
 doTailCall ts = Option "-mtail-call" `elem` as_args

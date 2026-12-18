@@ -19,8 +19,8 @@ main = do
   waitForProcess p >>= print
   getProcessExitCode p >>= print
 
-  (_,_,_,p) <- createProcess (shell script)
+  (_,_,_,p') <- createProcess (shell script)
   forever $ do
-    r <- getProcessExitCode p
+    r <- getProcessExitCode p'
     if (isJust r) then do print r; exitWith ExitSuccess else return ()
 

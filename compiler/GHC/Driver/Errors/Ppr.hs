@@ -160,15 +160,15 @@ instance Diagnostic DriverMessage where
             pprUnusedArg (PackageArg str) = text "-package" <+> text str
             pprUnusedArg (UnitIdArg uid) = text "-package-id" <+> ppr uid
 
-    DriverUnnecessarySourceImports mod
-      -> mkSimpleDecorated (text "{-# SOURCE #-} unnecessary in import of " <+> quotes (ppr mod))
-    DriverDuplicatedModuleDeclaration mod files
+    DriverUnnecessarySourceImports mod'
+      -> mkSimpleDecorated (text "{-# SOURCE #-} unnecessary in import of " <+> quotes (ppr mod'))
+    DriverDuplicatedModuleDeclaration mod'' files
       -> mkSimpleDecorated $
-           text "module" <+> quotes (ppr mod) <+>
+           text "module" <+> quotes (ppr mod'') <+>
            text "is defined in multiple files:" <+>
            sep (map text files)
-    DriverModuleNotFound _uid mod
-      -> mkSimpleDecorated (text "module" <+> quotes (ppr mod) <+> text "cannot be found locally")
+    DriverModuleNotFound _uid mod1
+      -> mkSimpleDecorated (text "module" <+> quotes (ppr mod1) <+> text "cannot be found locally")
     DriverFileModuleNameMismatch actual expected
       -> mkSimpleDecorated $
            text "File name does not match module name:"
@@ -273,7 +273,7 @@ instance Diagnostic DriverMessage where
                                     : go ms )
            where
              go []     = [text "which imports" <+> ppr_node m1]
-             go (m:ms) = (text "which imports" <+> ppr_node m) : go ms
+             go (m:ms') = (text "which imports" <+> ppr_node m) : go ms'
 
         ppr_node :: ModuleGraphNode -> SDoc
         ppr_node (ModuleNode _deps m) = text "module" <+> ppr_ms m

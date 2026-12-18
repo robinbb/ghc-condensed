@@ -57,10 +57,10 @@ testEnumInt8 = do
   printTest ((take 7 [(5::Int8),2..]))
   let x = (minBound::Int8) + 1
   printTest ((take 7 [x, x-1 ..]))
-  let x = (minBound::Int8) + 5
-  printTest ((take 7 [x, x-1 ..]))
-  let x = (maxBound::Int8) - 5
-  printTest ((take 7 [x, (x+1) ..]))
+  let x2 = (minBound::Int8) + 5
+  printTest ((take 7 [x2, x2-1 ..]))
+  let x3 = (maxBound::Int8) - 5
+  printTest ((take 7 [x3, (x3+1) ..]))
 
      -- [x..y] aka enumFromTo
   printTest ((take 7 ([(1::Int8) .. 5])))
@@ -79,10 +79,10 @@ testEnumInt8 = do
   printTest ((take 7 [(2::Int8),1..1]))
   printTest ((take 7 [(2::Int8),3..1]))
 
-  let x = (maxBound::Int8) - 4
-  printTest ((take 7 [x,(x+1)..maxBound]))
-  let x = (minBound::Int8) + 5
-  printTest ((take 7 [x,(x-1)..minBound]))
+  let x4 = (maxBound::Int8) - 4
+  printTest ((take 7 [x4,(x4+1)..maxBound]))
+  let x5 = (minBound::Int8) + 5
+  printTest ((take 7 [x5,(x5-1)..minBound]))
 
 testEnumInt16 :: IO ()
 testEnumInt16 = do
@@ -116,10 +116,10 @@ testEnumInt16 = do
   printTest ((take 7 [(5::Int16),2..]))
   let x = (minBound::Int16) + 1
   printTest ((take 7 [x, x-1 ..]))
-  let x = (minBound::Int16) + 5
-  printTest ((take 7 [x, x-1 ..]))
-  let x = (maxBound::Int16) - 5
-  printTest ((take 7 [x, (x+1) ..]))
+  let x2 = (minBound::Int16) + 5
+  printTest ((take 7 [x2, x2-1 ..]))
+  let x3 = (maxBound::Int16) - 5
+  printTest ((take 7 [x3, (x3+1) ..]))
 
      -- [x..y] aka enumFromTo
   printTest ((take 7 ([(1::Int16) .. 5])))
@@ -138,10 +138,10 @@ testEnumInt16 = do
   printTest ((take 7 [(2::Int16),1..1]))
   printTest ((take 7 [(2::Int16),3..1]))
 
-  let x = (maxBound::Int16) - 4
-  printTest ((take 7 [x,(x+1)..maxBound]))
-  let x = (minBound::Int16) + 5
-  printTest ((take 7 [x,(x-1)..minBound]))
+  let x4 = (maxBound::Int16) - 4
+  printTest ((take 7 [x4,(x4+1)..maxBound]))
+  let x5 = (minBound::Int16) + 5
+  printTest ((take 7 [x5,(x5-1)..minBound]))
 
 testEnumInt32 :: IO ()
 testEnumInt32 = do
@@ -174,10 +174,10 @@ testEnumInt32 = do
   printTest ((take 7 [(5::Int32),2..]))
   let x = (minBound::Int32) + 1
   printTest ((take 7 [x, x-1 ..]))
-  let x = (minBound::Int32) + 5
-  printTest ((take 7 [x, x-1 ..]))
-  let x = (maxBound::Int32) - 5
-  printTest ((take 7 [x, (x+1) ..]))
+  let x2 = (minBound::Int32) + 5
+  printTest ((take 7 [x2, x2-1 ..]))
+  let x3 = (maxBound::Int32) - 5
+  printTest ((take 7 [x3, (x3+1) ..]))
 
      -- [x..y] aka enumFromTo
   printTest ((take 7 ([(1::Int32) .. 5])))
@@ -196,10 +196,10 @@ testEnumInt32 = do
   printTest ((take 7 [(2::Int32),1..1]))
   printTest ((take 7 [(2::Int32),3..1]))
 
-  let x = (maxBound::Int32) - 4
-  printTest ((take 7 [x,(x+1)..maxBound]))
-  let x = (minBound::Int32) + 5
-  printTest ((take 7 [x,(x-1)..minBound]))
+  let x4 = (maxBound::Int32) - 4
+  printTest ((take 7 [x4,(x4+1)..maxBound]))
+  let x5 = (minBound::Int32) + 5
+  printTest ((take 7 [x5,(x5-1)..minBound]))
 
 testEnumInt64 :: IO ()
 testEnumInt64 = do
@@ -233,10 +233,10 @@ testEnumInt64 = do
   printTest ((take 7 [(5::Int64),2..]))
   let x = (minBound::Int64) + 1
   printTest ((take 7 [x, x-1 ..]))
-  let x = (minBound::Int64) + 5
-  printTest ((take 7 [x, x-1 ..]))
-  let x = (maxBound::Int64) - 5
-  printTest ((take 7 [x, (x+1) ..]))
+  let x2 = (minBound::Int64) + 5
+  printTest ((take 7 [x2, x2-1 ..]))
+  let x3 = (maxBound::Int64) - 5
+  printTest ((take 7 [x3, (x3+1) ..]))
 
      -- [x..y] aka enumFromTo
   printTest ((take 7 ([(1::Int64) .. 5])))
@@ -255,10 +255,10 @@ testEnumInt64 = do
   printTest ((take 7 [(2::Int64),1..1]))
   printTest ((take 7 [(2::Int64),3..1]))
 
-  let x = (maxBound::Int64) - 4
-  printTest ((take 7 [x,(x+1)..maxBound]))
-  let x = (minBound::Int64) + 5
-  printTest ((take 7 [x,(x-1)..minBound]))
+  let x4 = (maxBound::Int64) - 4
+  printTest ((take 7 [x4,(x4+1)..maxBound]))
+  let x5 = (minBound::Int64) + 5
+  printTest ((take 7 [x5,(x5-1)..minBound]))
 
 
 --

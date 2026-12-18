@@ -90,7 +90,7 @@ getRedirectedRequest origReq req hs cookie_jar code
     cookie_jar' = fmap (const cookie_jar) $ cookieJar req
 
     hostDiffer :: Request -> Bool
-    hostDiffer req = host origReq /= host req
+    hostDiffer req'' = host origReq /= host req''
 
     shouldStripOnlyIfHostDiffer :: Bool
     shouldStripOnlyIfHostDiffer = shouldStripHeaderOnRedirectIfOnDifferentHostOnly req

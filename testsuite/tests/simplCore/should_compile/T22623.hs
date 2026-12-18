@@ -20,7 +20,7 @@ sBindNonEmptyList
       sMyHead :: SNonEmpty c -> SQ (MyHead a c)
       sMyHead ((:%|) x _) = x
 
-      sFoldr :: forall t. SList t -> SList (Foldr2 a c t)
+      sFoldr :: forall t'. SList t' -> SList (Foldr2 a c t')
       sFoldr SNil = SNil
       sFoldr (SCons _ sYs) = SCons (sMyHead sC) (sFoldr sYs)
 

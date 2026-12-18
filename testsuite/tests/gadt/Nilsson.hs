@@ -170,11 +170,11 @@ compPrim (SF {sfTF = tf10}) (SF {sfTF = tf20}) = SF {sfTF = tf0}
         cpXX (SFAcc _ f1 s1 bne) (SFAcc _ f2 s2 cne) =
             sfAcc f (s1, s2) (vfyNoEv bne cne)
             where
-                f (s1, s2) a =
-                    case f1 s1 a of
-                        (s1', NoEvent) -> ((s1', s2), cne)
+                f (s1'', s2'') a =
+                    case f1 s1'' a of
+                        (s1', NoEvent) -> ((s1', s2''), cne)
                         (s1', Event b) ->
-                            let (s2', c) = f2 s2 b in ((s1', s2'), c)
+                            let (s2', c) = f2 s2'' b in ((s1', s2'), c)
         cpXX (SFCpAXA _ fd11 sf12 fd13) (SFCpAXA _ fd21 sf22 fd23) =
             cpAXA fd11 (cpXX (cpXA sf12 (fdComp fd13 fd21)) sf22) fd23
         cpXX sf1 sf2 = SF' tf
@@ -258,7 +258,7 @@ compPrim (SF {sfTF = tf10}) (SF {sfTF = tf20}) = SF {sfTF = tf0}
         cpXG (SFArr _ fd1) f2 = sfArr (fdComp fd1 (FDG f2))
         cpXG (SFAcc _ f1 s bne) f2 = sfAcc f s (f2 bne)
             where
-                f s a = let (s', b) = f1 s a in (s', f2 b)
+                f s'' a = let (s', b) = f1 s'' a in (s', f2 b)
         cpXG (SFCpAXA _ fd11 sf12 fd22) f2 =
             cpAXA fd11 sf12 (fdComp fd22 (FDG f2))
         cpXG sf1 f2 = SFCpAXA tf FDI sf1 (FDG f2)
@@ -271,7 +271,7 @@ compPrim (SF {sfTF = tf10}) (SF {sfTF = tf20}) = SF {sfTF = tf0}
         cpEX f1 f1ne (SFArr _ fd2) = sfArr (fdComp (FDE f1 f1ne) fd2)
         cpEX f1 f1ne (SFAcc _ f2 s cne) = sfAcc f s (vfyNoEv f1ne cne)
             where
-                f s a = f2 s (fromEvent (f1 (Event a)))
+                f s3 a = f2 s3 (fromEvent (f1 (Event a)))
         cpEX f1 f1ne (SFCpAXA _ fd21 sf22 fd23) =
             cpAXA (fdComp (FDE f1 f1ne) fd21) sf22 fd23
         cpEX f1 f1ne sf2 = SFCpAXA tf (FDE f1 f1ne) sf2 FDI
@@ -286,7 +286,7 @@ compPrim (SF {sfTF = tf10}) (SF {sfTF = tf20}) = SF {sfTF = tf0}
         cpXE (SFArr _ fd1)   f2 f2ne = sfArr (fdComp fd1 (FDE f2 f2ne))
         cpXE (SFAcc _ f1 s bne) f2 f2ne = sfAcc f s (vfyNoEv bne f2ne)
             where
-                f s a = let (s', eb) = f1 s a
+                f s4 a = let (s', eb) = f1 s4 a
                         in
                             case eb of NoEvent -> (s', f2ne); _ -> (s', f2 eb)
         cpXE (SFCpAXA _ fd11 sf12 fd13) f2 f2ne =

@@ -220,14 +220,14 @@ instance IsUnitId u => IsUnitId (GenUnit u) where
    unitFS HoleUnit                = holeFS
 
 pprModule :: IsLine doc => Module -> doc
-pprModule mod@(Module p n) = docWithStyle code doc
+pprModule mod'@(Module p n) = docWithStyle code doc
  where
   code = (if p == mainUnit
                 then empty -- never qualify the main package in code
                 else ztext (zEncodeFS (unitFS p)) <> char '_')
             <> pprModuleName n
   doc sty
-    | qualModule sty mod =
+    | qualModule sty mod' =
         case p of
           HoleUnit -> angleBrackets (pprModuleName n)
           _        -> pprUnit p <> char ':' <> pprModuleName n
@@ -637,7 +637,7 @@ mainUnitId = UnitId (fsLit "main")
 mainUnit = RealUnit (Definite mainUnitId)
 
 isInteractiveModule :: Module -> Bool
-isInteractiveModule mod = moduleUnit mod == interactiveUnit
+isInteractiveModule mod' = moduleUnit mod' == interactiveUnit
 
 wiredInUnitIds :: [UnitId]
 wiredInUnitIds =
@@ -716,7 +716,7 @@ data GenWithIsBoot mod = GWIB
   -- e.g. in GHC.Driver.Env.hptModulesBelow
 
 instance NFData mod => NFData (GenWithIsBoot mod) where
-  rnf (GWIB mod isBoot) = rnf mod `seq` rnf isBoot `seq` ()
+  rnf (GWIB mod' isBoot) = rnf mod' `seq` rnf isBoot `seq` ()
 
 type ModuleNameWithIsBoot = GenWithIsBoot ModuleName
 

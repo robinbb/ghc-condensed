@@ -14,7 +14,7 @@ f _ = ranOAL where -- ranOAL :: OL (a,v) -> [a]
 
 
 mp _ [] = []
-mp f (x:xs) = (f x) : mp f xs
+mp f' (x:xs) = (f' x) : mp f' xs
 
 sd (_,s) = s
 

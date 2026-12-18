@@ -401,11 +401,11 @@ race :: Int                    -- ^ Initial value of array element
      -> (MByteArray -> IO ())  -- ^ Thread 1 action
      -> (MByteArray -> IO ())  -- ^ Thread 2 action
      -> IO Int                 -- ^ Final value of array element
-race n0 thread1 thread2 = do
+race n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     mba <- newByteArray (sizeOf (undefined :: Int))
-    writeIntArray mba 0 n0
+    writeIntArray mba 0 n0'
     _ <- forkIO $ thread1 mba >> putMVar done1 ()
     _ <- forkIO $ thread2 mba >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
@@ -415,11 +415,11 @@ race8 :: Int8                  -- ^ Initial value of array element
      -> (MByteArray -> IO ())  -- ^ Thread 1 action
      -> (MByteArray -> IO ())  -- ^ Thread 2 action
      -> IO Int8                -- ^ Final value of array element
-race8 n0 thread1 thread2 = do
+race8 n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     mba <- newByteArray (sizeOf (undefined :: Int8))
-    writeInt8Array mba 0 n0
+    writeInt8Array mba 0 n0'
     _ <- forkIO $ thread1 mba >> putMVar done1 ()
     _ <- forkIO $ thread2 mba >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
@@ -429,11 +429,11 @@ race16 :: Int16                -- ^ Initial value of array element
      -> (MByteArray -> IO ())  -- ^ Thread 1 action
      -> (MByteArray -> IO ())  -- ^ Thread 2 action
      -> IO Int16               -- ^ Final value of array element
-race16 n0 thread1 thread2 = do
+race16 n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     mba <- newByteArray (sizeOf (undefined :: Int16))
-    writeInt16Array mba 0 n0
+    writeInt16Array mba 0 n0'
     _ <- forkIO $ thread1 mba >> putMVar done1 ()
     _ <- forkIO $ thread2 mba >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
@@ -443,11 +443,11 @@ race32 :: Int32                -- ^ Initial value of array element
      -> (MByteArray -> IO ())  -- ^ Thread 1 action
      -> (MByteArray -> IO ())  -- ^ Thread 2 action
      -> IO Int32               -- ^ Final value of array element
-race32 n0 thread1 thread2 = do
+race32 n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     mba <- newByteArray (sizeOf (undefined :: Int32))
-    writeInt32Array mba 0 n0
+    writeInt32Array mba 0 n0'
     _ <- forkIO $ thread1 mba >> putMVar done1 ()
     _ <- forkIO $ thread2 mba >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
@@ -459,11 +459,11 @@ raceAddr :: Word                -- ^ Initial value of array element
         -> (Ptr Word -> IO ())  -- ^ Thread 1 action
         -> (Ptr Word -> IO ())  -- ^ Thread 2 action
         -> IO Word              -- ^ Final value of array element
-raceAddr n0 thread1 thread2 = do
+raceAddr n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word))
-    poke ptr n0
+    poke ptr n0'
     _ <- forkIO $ thread1 ptr >> putMVar done1 ()
     _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
@@ -473,11 +473,11 @@ race8Addr :: Word8                -- ^ Initial value of array element
          -> (Ptr Word8 -> IO ())  -- ^ Thread 1 action
          -> (Ptr Word8 -> IO ())  -- ^ Thread 2 action
          -> IO Word8              -- ^ Final value of array element
-race8Addr n0 thread1 thread2 = do
+race8Addr n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word8))
-    poke ptr n0
+    poke ptr n0'
     _ <- forkIO $ thread1 ptr >> putMVar done1 ()
     _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
@@ -487,11 +487,11 @@ race16Addr :: Word16                -- ^ Initial value of array element
           -> (Ptr Word16 -> IO ())  -- ^ Thread 1 action
           -> (Ptr Word16 -> IO ())  -- ^ Thread 2 action
           -> IO Word16              -- ^ Final value of array element
-race16Addr n0 thread1 thread2 = do
+race16Addr n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word16))
-    poke ptr n0
+    poke ptr n0'
     _ <- forkIO $ thread1 ptr >> putMVar done1 ()
     _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
@@ -501,11 +501,11 @@ race32Addr :: Word32                -- ^ Initial value of array element
           -> (Ptr Word32 -> IO ())  -- ^ Thread 1 action
           -> (Ptr Word32 -> IO ())  -- ^ Thread 2 action
           -> IO Word32              -- ^ Final value of array element
-race32Addr n0 thread1 thread2 = do
+race32Addr n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word32))
-    poke ptr n0
+    poke ptr n0'
     _ <- forkIO $ thread1 ptr >> putMVar done1 ()
     _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]
@@ -515,11 +515,11 @@ race64Addr :: Word64                -- ^ Initial value of array element
           -> (Ptr Word64 -> IO ())  -- ^ Thread 1 action
           -> (Ptr Word64 -> IO ())  -- ^ Thread 2 action
           -> IO Word64              -- ^ Final value of array element
-race64Addr n0 thread1 thread2 = do
+race64Addr n0' thread1 thread2 = do
     done1 <- newEmptyMVar
     done2 <- newEmptyMVar
     ptr <- castPtr <$> callocBytes (sizeOf (undefined :: Word64))
-    poke ptr n0
+    poke ptr n0'
     _ <- forkIO $ thread1 ptr >> putMVar done1 ()
     _ <- forkIO $ thread2 ptr >> putMVar done2 ()
     mapM_ takeMVar [done1, done2]

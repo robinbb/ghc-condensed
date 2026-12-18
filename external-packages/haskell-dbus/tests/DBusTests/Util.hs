@@ -133,7 +133,7 @@ listenRandomUnixPath = do
     liftIO (NS.listen sock 1)
     _ <- register (removeFile path)
 
-    let addr = (\case { Just addr -> addr; _ -> error "listenRandomUnixPath: unexpected value" }) $ address "unix" (Map.fromList
+    let addr = (\case { Just addr' -> addr'; _ -> error "listenRandomUnixPath: unexpected value" }) $ address "unix" (Map.fromList
             [ ("path", path)
             ])
     return addr
@@ -150,7 +150,7 @@ listenRandomUnixAbstract = do
     liftIO $ NS.bind sock sockAddr
     liftIO $ NS.listen sock 1
 
-    let addr = (\case { Just addr -> addr; _ -> error "listenRandomUnixAbstract: unexpected value" }) $ address "unix" (Map.fromList
+    let addr = (\case { Just addr' -> addr'; _ -> error "listenRandomUnixAbstract: unexpected value" }) $ address "unix" (Map.fromList
             [ ("abstract", formatUUID uuid)
             ])
     return (addr, sock, key)
@@ -172,7 +172,7 @@ listenRandomIPv4 = do
     liftIO $ NS.listen sock 1
 
     sockPort <- liftIO $ NS.socketPort sock
-    let addr = (\case { Just addr -> addr; _ -> error "listenRandomIPv4: unexpected value" }) $ address "tcp" (Map.fromList
+    let addr = (\case { Just addr' -> addr'; _ -> error "listenRandomIPv4: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv4")
             , ("host", "localhost")
             , ("port", show (toInteger sockPort))
@@ -193,7 +193,7 @@ listenRandomIPv6 = do
     liftIO $ NS.listen sock 1
 
     sockPort <- liftIO $ NS.socketPort sock
-    let addr = (\case { Just addr -> addr; _ -> error "listenRandomIPv6: unexpected value" }) $ address "tcp" (Map.fromList
+    let addr = (\case { Just addr' -> addr'; _ -> error "listenRandomIPv6: unexpected value" }) $ address "tcp" (Map.fromList
             [ ("family", "ipv6")
             , ("host", "::1")
             , ("port", show (toInteger sockPort))

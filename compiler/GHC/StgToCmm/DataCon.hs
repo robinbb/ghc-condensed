@@ -64,8 +64,8 @@ cgTopRhsCon :: StgToCmmConfig
             -> ConstructorNumber
             -> [NonVoid StgArg] -- Args
             -> (CgIdInfo, FCode ())
-cgTopRhsCon cfg id con mn args
-  | Just static_info <- precomputedStaticConInfo_maybe cfg id con args
+cgTopRhsCon cfg id' con mn args
+  | Just static_info <- precomputedStaticConInfo_maybe cfg id' con args
   , let static_code | isInternalName name = pure ()
                     | otherwise           = gen_code
   = -- There is a pre-allocated static closure available; use it
@@ -82,9 +82,9 @@ cgTopRhsCon cfg id con mn args
 
   where
    platform      = stgToCmmPlatform cfg
-   id_Info       = litIdInfo platform id (mkConLFInfo con) (CmmLabel closure_label)
-   name          = idName id
-   caffy         = idCafInfo id -- any stgArgHasCafRefs args
+   id_Info       = litIdInfo platform id' (mkConLFInfo con) (CmmLabel closure_label)
+   name          = idName id'
+   caffy         = idCafInfo id' -- any stgArgHasCafRefs args
    closure_label = mkClosureLabel name caffy
 
    gen_code =

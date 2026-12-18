@@ -47,36 +47,36 @@ import qualified GHC.Unit.Home.PackageTable as HPT
 --    - the rightmost subexpression enclosing the specified line
 --
 findBreakByLine :: Int {-^ Line number -} -> TickArray -> Maybe (BreakTickIndex, RealSrcSpan)
-findBreakByLine line arr
-  | not (inRange (bounds arr) line) = Nothing
+findBreakByLine line' arr
+  | not (inRange (bounds arr) line') = Nothing
   | otherwise =
     listToMaybe (List.sortBy (leftmostLargestRealSrcSpan `on` snd)  comp)   `mplus`
     listToMaybe (List.sortBy (compare `on` snd) incomp) `mplus`
     listToMaybe (List.sortBy (flip compare `on` snd) ticks)
   where
-        ticks = arr ! line
+        ticks = arr ! line'
 
         starts_here = [ (ix,pan) | (ix, pan) <- ticks,
-                        srcSpanStartLine pan == line ]
+                        srcSpanStartLine pan == line' ]
 
         (comp, incomp) = List.partition ends_here starts_here
-            where ends_here (_,pan) = srcSpanEndLine pan == line
+            where ends_here (_,pan) = srcSpanEndLine pan == line'
 
 -- | Find a breakpoint in the 'TickArray' of a module, given a line number and a column coordinate.
 findBreakByCoord :: (Int, Int) -> TickArray -> Maybe (BreakTickIndex, RealSrcSpan)
-findBreakByCoord (line, col) arr
-  | not (inRange (bounds arr) line) = Nothing
+findBreakByCoord (line', col) arr
+  | not (inRange (bounds arr) line') = Nothing
   | otherwise =
     listToMaybe (List.sortBy (flip compare `on` snd) contains ++
                  List.sortBy (compare `on` snd) after_here)
   where
-        ticks = arr ! line
+        ticks = arr ! line'
 
         -- the ticks that span this coordinate
-        contains = [ tick | tick@(_,pan) <- ticks, RealSrcSpan pan Strict.Nothing `spans` (line,col) ]
+        contains = [ tick | tick@(_,pan) <- ticks, RealSrcSpan pan Strict.Nothing `spans` (line',col) ]
 
         after_here = [ tick | tick@(_,pan) <- ticks,
-                              srcSpanStartLine pan == line,
+                              srcSpanStartLine pan == line',
                               srcSpanStartCol pan >= col ]
 
 leftmostLargestRealSrcSpan :: RealSrcSpan -> RealSrcSpan -> Ordering
@@ -87,11 +87,11 @@ enclosingTickSpan :: TickArray -> SrcSpan -> RealSrcSpan
 enclosingTickSpan _ (UnhelpfulSpan _) = panic "enclosingTickSpan UnhelpfulSpan"
 enclosingTickSpan _ (GeneratedSrcSpan _) = panic "generatedSrcSpan UnhelpfulSpan"
 enclosingTickSpan ticks (RealSrcSpan src _) =
-  assert (inRange (bounds ticks) line) $
+  assert (inRange (bounds ticks) line') $
     List.minimumBy leftmostLargestRealSrcSpan $ enclosing_spans
   where
-    line = srcSpanStartLine src
-    enclosing_spans = [ pan | (_,pan) <- ticks ! line
+    line' = srcSpanStartLine src
+    enclosing_spans = [ pan | (_,pan) <- ticks ! line'
                             , realSrcSpanEnd pan >= realSrcSpanEnd src]
 
 --------------------------------------------------------------------------------
@@ -125,12 +125,12 @@ resolveFunctionBreakpoint inp = do
       <> text ":" <+> err_msg
     Nothing -> do
       -- No errors found, go and return the module info
-      let mod = fromMaybe (panic "resolveFunctionBreakpoint") mb_mod
-      mb_mod_info  <- getModuleInfo mod
+      let mod' = fromMaybe (panic "resolveFunctionBreakpoint") mb_mod
+      mb_mod_info  <- getModuleInfo mod'
       case mb_mod_info of
         Nothing -> pure . Left $
-          text "Could not find ModuleInfo of " <> ppr mod
-        Just mod_info -> pure $ Right (mod, mod_info, fun_str)
+          text "Could not find ModuleInfo of " <> ppr mod'
+        Just mod_info -> pure $ Right (mod', mod_info, fun_str)
   where
     -- Try to lookup the module for an identifier that is in scope.
     -- `parseName` throws an exception, if the identifier is not in scope
@@ -180,10 +180,10 @@ resolveFunctionBreakpoint inp = do
 findBreakForBind :: String {-^ Name of bind to break at -} -> ModBreaks -> [(BreakTickIndex, RealSrcSpan)]
 findBreakForBind str_name modbreaks = filter (not . enclosed) ticks
   where
-    ticks = [ (index, span)
-            | (index, decls) <- assocs (modBreaks_decls modbreaks),
+    ticks = [ (index', span')
+            | (index', decls) <- assocs (modBreaks_decls modbreaks),
               str_name == List.intercalate "." decls,
-              RealSrcSpan span _ <- [modBreaks_locs modbreaks ! index] ]
+              RealSrcSpan span' _ <- [modBreaks_locs modbreaks ! index'] ]
     enclosed (_,sp0) = any subspan ticks
       where subspan (_,sp) = sp /= sp0 &&
                          realSrcSpanStart sp <= realSrcSpanStart sp0 &&
@@ -205,7 +205,7 @@ makeModuleLineMap m = do
     mkTickArray :: [(BreakTickIndex, SrcSpan)] -> TickArray
     mkTickArray ticks
       = accumArray (flip (:)) [] (1, max_line)
-            [ (line, (nm,pan)) | (nm,RealSrcSpan pan _) <- ticks, line <- srcSpanLines pan ]
+            [ (line', (nm,pan)) | (nm,RealSrcSpan pan _) <- ticks, line' <- srcSpanLines pan ]
         where
             max_line = foldr max 0 [ srcSpanEndLine sp | (_, RealSrcSpan sp _) <- ticks ]
             srcSpanLines pan = [ srcSpanStartLine pan ..  srcSpanEndLine pan ]

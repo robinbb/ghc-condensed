@@ -103,10 +103,10 @@ depSortWithAnnotStgPgm this_mod binds
 
     from_scc = \case
       AcyclicSCC (bndr,rhs,imp_fvs) -> (StgTopLifted (StgNonRec bndr rhs), imp_fvs)
-      CyclicSCC triples             -> (StgTopLifted (StgRec pairs), imp_fvs)
+      CyclicSCC triples             -> (StgTopLifted (StgRec pairs'), imp_fvs)
         where
           (ids,rhss,imp_fvss) = unzip3 triples
-          pairs = zip ids rhss
+          pairs' = zip ids rhss
           imp_fvs = unionVarSets imp_fvss
 
 
@@ -115,10 +115,10 @@ flattenTopStgBindings binds
   = go [] [] binds
   where
     go lits pairs [] = (lits, pairs)
-    go lits pairs (bind:binds)
+    go lits pairs (bind:binds')
       = case bind of
-          StgTopStringLit bndr rhs -> go (StgTopStringLit bndr rhs:lits) pairs binds
-          StgTopLifted stg_bind -> go lits (flatten_one stg_bind ++ pairs) binds
+          StgTopStringLit bndr rhs -> go (StgTopStringLit bndr rhs:lits) pairs binds'
+          StgTopLifted stg_bind -> go lits (flatten_one stg_bind ++ pairs) binds'
 
     flatten_one (StgNonRec b r) = [(b,r)]
     flatten_one (StgRec pairs)  = pairs

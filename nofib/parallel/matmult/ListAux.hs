@@ -34,7 +34,7 @@ splitAtN n xs = ys : splitAtN n zs
 unshuffle :: Int -> [a] -> [[a]]
 unshuffle n xs = [takeEach n (drop i xs) | i <- [0..n-1]]
  where takeEach _ [] = []
-       takeEach n (x:xs) = x : takeEach n (drop (n-1) xs)
+       takeEach n' (x:xs') = x : takeEach n' (drop (n'-1) xs')
 
 -- inverse to unshuffle
 shuffle :: [[a]] -> [a]

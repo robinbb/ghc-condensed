@@ -1,5 +1,4 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -----------------------------------------------------------------------------
 
@@ -574,46 +573,46 @@ ppSubSigLike
 ppSubSigLike unicode typ argDocs subdocs leader = do_sig_args 0 leader typ
   where
     do_sig_args :: Int -> LaTeX -> HsSigType DocNameI -> [(LaTeX, LaTeX)]
-    do_sig_args n leader (HsSig{sig_bndrs = outer_bndrs, sig_body = ltype}) =
+    do_sig_args n leader' (HsSig{sig_bndrs = outer_bndrs, sig_body = ltype}) =
       case outer_bndrs of
         HsOuterExplicit{hso_bndrs = bndrs} ->
           [
-            ( decltt leader
+            ( decltt leader'
             , decltt (ppHsForAllTelescope (mkHsForAllInvisTeleI bndrs) unicode)
                 <+> ppLType unicode ltype
             )
           ]
-        HsOuterImplicit{} -> do_largs n leader ltype
+        HsOuterImplicit{} -> do_largs n leader' ltype
 
     do_largs :: Int -> LaTeX -> LHsType DocNameI -> [(LaTeX, LaTeX)]
-    do_largs n leader (L _ t) = do_args n leader t
+    do_largs n leader'' (L _ t) = do_args n leader'' t
 
     arg_doc n = rDoc . fmap _doc $ Map.lookup n argDocs
 
     do_args :: Int -> LaTeX -> HsType DocNameI -> [(LaTeX, LaTeX)]
-    do_args _n leader (HsForAllTy _ tele ltype) =
+    do_args _n leader1 (HsForAllTy _ tele ltype) =
       [
-        ( decltt leader
+        ( decltt leader1
         , decltt (ppHsForAllTelescope tele unicode)
             <+> ppLType unicode ltype
         )
       ]
-    do_args n leader (HsQualTy _ lctxt ltype) =
-      ( decltt leader
+    do_args n leader2 (HsQualTy _ lctxt ltype) =
+      ( decltt leader2
       , decltt (ppLContextNoArrow lctxt unicode) <+> nl
       )
         : do_largs n (darrow unicode) ltype
-    do_args n leader (HsFunTy _ _w (L _ (XHsType (HsRecTy fields))) r) =
+    do_args n leader3 (HsFunTy _ _w (L _ (XHsType (HsRecTy fields))) r) =
       [ (decltt ldr, latex <+> nl)
-      | (L _ field, ldr) <- zip fields (leader <+> gadtOpen : repeat gadtComma)
+      | (L _ field, ldr) <- zip fields (leader3 <+> gadtOpen : repeat gadtComma)
       , let latex = ppSideBySideField subdocs unicode field
       ]
         ++ do_largs (n + 1) (gadtEnd <+> arrow unicode) r
-    do_args n leader (HsFunTy _ _w lt r) =
-      (decltt leader, decltt (ppLFunLhType unicode lt) <-> arg_doc n <+> nl)
+    do_args n leader4 (HsFunTy _ _w lt r) =
+      (decltt leader4, decltt (ppLFunLhType unicode lt) <-> arg_doc n <+> nl)
         : do_largs (n + 1) (arrow unicode) r
-    do_args n leader t =
-      [(decltt leader, decltt (ppType unicode t) <-> arg_doc n <+> nl)]
+    do_args n leader5 t =
+      [(decltt leader5, decltt (ppType unicode t) <-> arg_doc n <+> nl)]
 
     -- FIXME: this should be done more elegantly
     --
@@ -760,18 +759,18 @@ ppClassDecl
       atTable =
         text "\\haddockpremethods{}" <> emph (text "Associated Types")
           $$ vcat
-            [ ppFamDecl True (fst doc) [] (FamDecl noExtField decl) True
+            [ ppFamDecl True (fst doc') [] (FamDecl noExtField decl) True
             | L _ decl <- ats
             , let name = unLoc . fdLName $ decl
-                  doc = lookupAnySubdoc name subdocs
+                  doc' = lookupAnySubdoc name subdocs
             ]
 
       methodTable =
         text "\\haddockpremethods{}" <> emph (text "Methods")
           $$ vcat
-            [ ppFunSig leader doc names typ unicode
+            [ ppFunSig leader doc'' names typ unicode
             | L _ (ClassOpSig _ is_def lnames typ) <- lsigs
-            , let doc
+            , let doc''
                     | is_def = noDocForDecl
                     | otherwise = lookupAnySubdoc firstName subdocs
                   names = map (cleanName . unLoc) lnames

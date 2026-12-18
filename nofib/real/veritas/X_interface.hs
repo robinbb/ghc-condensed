@@ -162,7 +162,7 @@ x_get_arg ( c : ist , rsps , glno )
                          (\ str -> reTurn ( c : str ))
                          where
                          mesg = "Bad argument escape"
-                         (c', ist2) = case ist of { c' : ist2 -> (c', ist2); _ -> error "x_get_arg: unexpected value" }
+                         (c', ist2) = case ist of { c'' : ist2' -> (c'', ist2'); _ -> error "x_get_arg: unexpected value" }
 
 x_get_arg ( [] , _ , _ ) = error "stdin empty"
                 
@@ -171,8 +171,8 @@ x_get_arg ( [] , _ , _ ) = error "stdin empty"
 x_get_arg_no
         = x_get_esc_seq  /./ exp
           where
-          exp esc_seq xin
-                | esc_seq == x_multi_arg_esc_seq
+          exp esc_seq' xin
+                | esc_seq' == x_multi_arg_esc_seq
                          = reTurn ( fromEnum c ) ( ist , rsps , glno )
                 | otherwise
                          = return_err "Expected multiple arguments" xin
@@ -231,8 +231,8 @@ x_get_cmd
           x_get_argL            /./
           exp
           where
-          exp ( esc_seq, argL )
-                | esc_seq /= x_cmd_esc_seq
+          exp ( esc_seq', argL )
+                | esc_seq' /= x_cmd_esc_seq
                             = return_err "Expected command"
                 | otherwise = reTurn ( maybe (error "head: empty list") NE.head (NE.nonEmpty argL) )
 
@@ -240,7 +240,7 @@ x_get_cmd
 
 
 x_display title display xin
-        = ( \ ( xin , _ , xout ) -> ( xin , xout ))
+        = ( \ ( xin' , _ , xout ) -> ( xin' , xout ))
           ( x_form False [InComment title, InMultiText "" display] xin )
 {-
 	= x_send x_display_esc_seq          ...
@@ -255,8 +255,8 @@ x_error error_mesg
           x_get_esc_seq                 /./
           exp
           where 
-          exp esc_seq
-             | esc_seq /= x_cancel_esc_seq
+          exp esc_seq'
+             | esc_seq' /= x_cancel_esc_seq
                          = return_err "Expected cancel"
              | otherwise = reTurn ( error "" )
 
@@ -426,10 +426,10 @@ x_get_form
         = x_get_esc_seq /./
           exp
           where
-          exp esc_seq
-            | esc_seq == x_cancel_esc_seq
+          exp esc_seq'
+            | esc_seq' == x_cancel_esc_seq
                     = reTurn NONE
-            | esc_seq == x_form_esc_seq
+            | esc_seq' == x_form_esc_seq
                     = x_multi_get_arg x_get_info           /./
                       (\ arg -> reTurn ( SOME arg ))
             | otherwise
@@ -442,15 +442,15 @@ x_get_info
           x_get_argL     /./
           exp
           where
-          exp ( esc_seq, argL )
-            | esc_seq == x_single_text_esc_seq ||
-              esc_seq == x_multi_text_esc_seq
+          exp ( esc_seq', argL )
+            | esc_seq' == x_single_text_esc_seq ||
+              esc_seq' == x_multi_text_esc_seq
                     = reTurn ( OutText ( maybe (error "head: empty list") NE.head (NE.nonEmpty argL) ))
-            | esc_seq == x_toggle_esc_seq
+            | esc_seq' == x_toggle_esc_seq
                     = reTurn ( OutToggle argL )
-            | esc_seq == x_radio_esc_seq
+            | esc_seq' == x_radio_esc_seq
                     = reTurn ( OutRadio ( maybe (error "head: empty list") NE.head (NE.nonEmpty argL) ))
-            | esc_seq == x_subtrm_esc_seq
+            | esc_seq' == x_subtrm_esc_seq
                     = reTurn ( OutSubterm ( maybe (error "head: empty list") NE.head (NE.nonEmpty argL) ))
             | otherwise
                     = return_err " XError Bad form escape sequence"

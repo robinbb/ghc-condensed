@@ -13,5 +13,5 @@ instance C a a where
 newtype F1 = F1 Int
   deriving Eq via Char
 
-newtype F2 a = MkF2 a
+newtype F2 b = MkF2 b
   deriving (C a) via forall a. a

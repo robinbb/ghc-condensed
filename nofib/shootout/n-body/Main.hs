@@ -57,8 +57,8 @@ energy !e !p
         p1 <- getVec (pos p)
         v1 <- getVec (vel p)
         m1 <- mass p
-        e  <- energy2 p1 m1 e p2
-        energy (e + 0.5 * m1 * magnitude2 v1) p2
+        e'  <- energy2 p1 m1 e p2
+        energy (e' + 0.5 * m1 * magnitude2 v1) p2
     where p2 = next p
 
 energy2 !p1 !m1 !e !p
@@ -74,11 +74,11 @@ advance :: Ptr Double -> IO ()
 advance !p1 = when (p1 /= end) $ do
     pos1 <- getVec $ pos p1
     m1   <- mass p1
-    let go !p2
-            | p2 /= end = do
-                pos2 <- getVec (pos p2)
-                m2   <- mass p2
-                let vel2       = vel p2
+    let go !p2'
+            | p2' /= end = do
+                pos2 <- getVec (pos p2')
+                m2   <- mass p2'
+                let vel2       = vel p2'
                     difference = pos1 .-. pos2
                     distance2  = magnitude2 difference
                     distance   = sqrt distance2
@@ -86,7 +86,7 @@ advance !p1 = when (p1 /= end) $ do
                     mass_magn  = magnitude *. difference
                 vel1 -= m2 *. mass_magn
                 vel2 += m1 *. mass_magn
-                go (next p2)
+                go (next p2')
 
             | otherwise = do
                 v1 <- getVec vel1
@@ -110,10 +110,10 @@ days_per_year = 365.24
 solar_mass    = 4 * pi ** 2;
 delta_t       = 0.01
 
-initialize = mapM_ newPlanet planets
+initialize = mapM_ newPlanet planets'
   where
    dp = days_per_year
-   planets =
+   planets' =
     [0, 0, 0,
      0, 0, 0,
      1 * solar_mass,

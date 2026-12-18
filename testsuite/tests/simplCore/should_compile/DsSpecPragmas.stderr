@@ -52,7 +52,7 @@
     forall (@(r :: (Type -> Type) -> Type -> Type))
            (@(n :: Type -> Type))
            ($dEq [Occ=Dead] :: Eq Int)
-           (df :: forall (m :: Type -> Type). Monad m => Monad (r m)).
+           (df :: forall (m' :: Type -> Type). Monad m' => Monad (r m')).
       f4_qc @Int @r @n $dEq df
       = \ (ds [Occ=Dead] :: r n Int) -> ()
 "USPEC f5 @(D Int)"

@@ -43,12 +43,12 @@ ds020.hs:17:4: error: [GHC-62161]
             []
             [_]
 
-ds020.hs:19:10: error: [GHC-62161]
+ds020.hs:19:11: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an irrefutable pattern:
         Patterns of type ‘a’ not matched: p where p is not one of {11111}
 
-ds020.hs:19:17: error: [GHC-62161]
+ds020.hs:19:18: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an irrefutable pattern:
         Patterns of type ‘a’ not matched:

@@ -83,10 +83,10 @@ cgTopRhsClosure :: Platform
                 -> CgStgExpr
                 -> (CgIdInfo, FCode ())
 
-cgTopRhsClosure platform rec id ccs upd_flag args body =
-  let closure_label = mkClosureLabel (idName id) (idCafInfo id)
-      cg_id_info    = litIdInfo platform id lf_info (CmmLabel closure_label)
-      lf_info       = mkClosureLFInfo platform id TopLevel [] upd_flag args
+cgTopRhsClosure platform rec id' ccs upd_flag args body =
+  let closure_label = mkClosureLabel (idName id') (idCafInfo id')
+      cg_id_info    = litIdInfo platform id' lf_info (CmmLabel closure_label)
+      lf_info       = mkClosureLFInfo platform id' TopLevel [] upd_flag args
   in (cg_id_info, gen_code lf_info closure_label)
   where
 
@@ -130,10 +130,10 @@ cgTopRhsClosure platform rec id ccs upd_flag args body =
 
   gen_code lf_info _closure_label
    = do { profile <- getProfile
-        ; let name = idName id
+        ; let name = idName id'
         ; mod_name <- getModuleName
         ; let descr         = closureDescription mod_name name
-              closure_info  = mkClosureInfo profile True id lf_info 0 0 descr
+              closure_info  = mkClosureInfo profile True id' lf_info 0 0 descr
 
         -- We don't generate the static closure here, because we might
         -- want to add references to static closures to it later.  The
@@ -144,7 +144,7 @@ cgTopRhsClosure platform rec id ccs upd_flag args body =
               header = if isLFThunk lf_info then ThunkHeader else StdHeader
               (_, _, fv_details) = mkVirtHeapOffsets profile header []
         -- Don't drop the non-void args until the closure info has been made
-        ; forkClosureBody (closureCodeBody True id closure_info ccs
+        ; forkClosureBody (closureCodeBody True id' closure_info ccs
                                 args body fv_details)
 
         ; return () }
@@ -269,19 +269,19 @@ cgRhs :: Id
                                   -- (see above)
                )
 
-cgRhs id (StgRhsCon cc con mn _ts args _typ)
-  = withNewTickyCounterCon id con mn $
-    buildDynCon id mn True cc con (assertNonVoidStgArgs args)
+cgRhs id' (StgRhsCon cc con mn _ts args _typ)
+  = withNewTickyCounterCon id' con mn $
+    buildDynCon id' mn True cc con (assertNonVoidStgArgs args)
       -- con args are always non-void,
       -- see Note [Post-unarisation invariants] in GHC.Stg.Unarise
 
 {- See Note [GC recovery] in "GHC.StgToCmm.Closure" -}
-cgRhs id (StgRhsClosure fvs cc upd_flag args body _typ)
+cgRhs id' (StgRhsClosure fvs cc upd_flag args body _typ)
   = do
     profile <- getProfile
     check_tags <- stgToCmmDoTagCheck <$> getStgToCmmConfig
     use_std_ap_thunk <- stgToCmmUseStdApThunk <$> getStgToCmmConfig
-    mkRhsClosure profile use_std_ap_thunk check_tags id cc (nonVoidIds (dVarSetElems fvs)) upd_flag args body
+    mkRhsClosure profile use_std_ap_thunk check_tags id' cc (nonVoidIds (dVarSetElems fvs)) upd_flag args body
 
 ------------------------------------------------------------------------
 --              Non-constructor right hand sides
@@ -418,8 +418,8 @@ mkRhsClosure profile _use_ap _check_tags bndr cc fvs upd_flag args body
         -- Node points to it...
         ; let   reduced_fvs = filter (NonVoid bndr /=) fvs
 
-        ; profile <- getProfile
-        ; let platform = profilePlatform profile
+        ; profile' <- getProfile
+        ; let platform = profilePlatform profile'
 
         -- MAKE CLOSURE INFO FOR THIS CLOSURE
         ; mod_name <- getModuleName
@@ -428,8 +428,8 @@ mkRhsClosure profile _use_ap _check_tags bndr cc fvs upd_flag args body
                 fv_details :: [(NonVoid Id, ByteOff)]
                 header = if isLFThunk lf_info then ThunkHeader else StdHeader
                 (tot_wds, ptr_wds, fv_details)
-                   = mkVirtHeapOffsets profile header (addIdReps reduced_fvs)
-                closure_info = mkClosureInfo profile False       -- Not static
+                   = mkVirtHeapOffsets profile' header (addIdReps reduced_fvs)
+                closure_info = mkClosureInfo profile' False       -- Not static
                                              bndr lf_info tot_wds ptr_wds
                                              descr
 
@@ -541,7 +541,7 @@ closureCodeBody top_lvl bndr cl_info cc [] body fv_details
         (closureName cl_info)
         (map fst fv_details) $
     emitClosureProcAndInfoTable top_lvl bndr lf_info info_tbl [] $
-      \(_, node, _) -> thunkCode cl_info fv_details cc node body
+      \(_, node', _) -> thunkCode cl_info fv_details cc node' body
    where
      lf_info  = closureLFInfo cl_info
      info_tbl = mkCmmInfo cl_info bndr cc
@@ -561,13 +561,13 @@ closureCodeBody top_lvl bndr cl_info cc args@(arg0:_) body fv_details
 
         -- Emit the main entry code
         ; emitClosureProcAndInfoTable top_lvl bndr lf_info info_tbl nv_args $
-            \(_offset, node, arg_regs) -> do
+            \(_offset, node'', arg_regs) -> do
                 -- Emit slow-entry code (for entering a closure through a PAP)
                 { mkSlowEntryCode bndr cl_info arg_regs
                 ; profile <- getProfile
                 ; platform <- getPlatform
                 ; let node_points = nodeMustPointToIt profile lf_info
-                      node' = if node_points then Just node else Nothing
+                      node' = if node_points then Just node'' else Nothing
                 ; loop_header_id <- newBlockId
                 -- Extend reader monad with information that
                 -- self-recursive tail calls can be optimized into local
@@ -583,16 +583,16 @@ closureCodeBody top_lvl bndr cl_info cc args@(arg0:_) body fv_details
                 -- Main payload
                 ; entryHeapCheck cl_info node' arity arg_regs $ do
                 { -- emit LDV code when profiling
-                  when node_points (ldvEnterClosure cl_info (CmmLocal node))
+                  when node_points (ldvEnterClosure cl_info (CmmLocal node''))
                 -- ticky after heap check to avoid double counting
                 ; tickyEnterFun cl_info
                 ; enterCostCentreFun cc
-                    (cmmUntag platform (CmmReg (CmmLocal node))) -- See [NodeReg clobbered with loopification]
+                    (cmmUntag platform (CmmReg (CmmLocal node''))) -- See [NodeReg clobbered with loopification]
 
                 ; fv_bindings <- mapM bind_fv fv_details
                 -- Load free vars out of closure *after*
                 -- heap check, to reduce live vars over check
-                ; when node_points $ load_fvs node lf_info fv_bindings
+                ; when node_points $ load_fvs node'' lf_info fv_bindings
                 ; checkFunctionArgTags (text "TagCheck failed - Argument to local function:" <> ppr bndr) bndr args
                 ; void $ cgExpr body
                 }}}
@@ -613,13 +613,13 @@ closureCodeBody top_lvl bndr cl_info cc args@(arg0:_) body fv_details
 -- A function closure pointer may be tagged, so we
 -- must take it into account when accessing the free variables.
 bind_fv :: (NonVoid Id, ByteOff) -> FCode (LocalReg, ByteOff)
-bind_fv (id, off) = do { reg <- rebindToReg id; return (reg, off) }
+bind_fv (id', off) = do { reg <- rebindToReg id'; return (reg, off) }
 
 load_fvs :: LocalReg -> LambdaFormInfo -> [(LocalReg, ByteOff)] -> FCode ()
-load_fvs node lf_info = mapM_ (\ (reg, off) ->
+load_fvs node' lf_info = mapM_ (\ (reg, off) ->
    do platform <- getPlatform
       let tag = lfDynTag platform lf_info
-      emit $ mkTaggedObjectLoad platform reg node off tag)
+      emit $ mkTaggedObjectLoad platform reg node' off tag)
 
 -----------------------------------------
 -- The "slow entry" code for a function.  This entry point takes its
@@ -638,7 +638,7 @@ mkSlowEntryCode bndr cl_info arg_regs -- function closure is already in `Node'
   | Just (_, ArgGen _) <- closureFunInfo cl_info
   = do cfg       <- getStgToCmmConfig
        upd_frame <- getUpdFrameOff
-       let node = idToReg platform (NonVoid bndr)
+       let node' = idToReg platform (NonVoid bndr)
            profile  = stgToCmmProfile  cfg
            platform = stgToCmmPlatform cfg
            slow_lbl = closureSlowEntryLabel  platform cl_info
@@ -646,22 +646,22 @@ mkSlowEntryCode bndr cl_info arg_regs -- function closure is already in `Node'
            -- mkDirectJump does not clobber `Node' containing function closure
            jump = mkJump profile NativeNodeCall
                                 (mkLblExpr fast_lbl)
-                                (map (CmmReg . CmmLocal) (node : arg_regs))
+                                (map (CmmReg . CmmLocal) (node' : arg_regs))
                                 upd_frame
        tscope <- getTickScope
        emitProcWithConvention Slow Nothing slow_lbl
-         (node : arg_regs) (jump, tscope)
+         (node' : arg_regs) (jump, tscope)
   | otherwise = return ()
 
 -----------------------------------------
 thunkCode :: ClosureInfo -> [(NonVoid Id, ByteOff)] -> CostCentreStack
           -> LocalReg -> CgStgExpr -> FCode ()
-thunkCode cl_info fv_details _cc node body
+thunkCode cl_info fv_details _cc node'' body
   = do { profile <- getProfile
        ; platform <- getPlatform
        ; let node_points = nodeMustPointToIt profile (closureLFInfo cl_info)
-             node'       = if node_points then Just node else Nothing
-        ; ldvEnterClosure cl_info (CmmLocal node) -- NB: Node always points when profiling
+             node'       = if node_points then Just node'' else Nothing
+        ; ldvEnterClosure cl_info (CmmLocal node'') -- NB: Node always points when profiling
 
         -- Heap overflow check
         ; entryHeapCheck cl_info node' 0 [] $ do
@@ -669,10 +669,10 @@ thunkCode cl_info fv_details _cc node body
           -- but *after* the heap-overflow check
         ; tickyEnterThunk cl_info
         ; when (blackHoleOnEntry cl_info && node_points)
-                (blackHoleIt node)
+                (blackHoleIt node'')
 
           -- Push update frame
-        ; setupUpdate cl_info node $
+        ; setupUpdate cl_info node'' $
             -- We only enter cc after setting up update so
             -- that cc of enclosing scope will be recorded
             -- in update frame CAF/DICT functions will be
@@ -680,7 +680,7 @@ thunkCode cl_info fv_details _cc node body
             do { enterCostCentreThunk (CmmReg $ nodeReg platform)
                ; let lf_info = closureLFInfo cl_info
                ; fv_bindings <- mapM bind_fv fv_details
-               ; load_fvs node lf_info fv_bindings
+               ; load_fvs node'' lf_info fv_bindings
                ; void $ cgExpr body }}}
 
 
@@ -695,7 +695,7 @@ blackHoleIt node_reg
   = emitBlackHoleCode (CmmReg (CmmLocal node_reg))
 
 emitBlackHoleCode :: CmmExpr -> FCode ()
-emitBlackHoleCode node = do
+emitBlackHoleCode node' = do
   cfg <- getStgToCmmConfig
   let profile     = stgToCmmProfile  cfg
       platform    = stgToCmmPlatform cfg
@@ -725,13 +725,13 @@ emitBlackHoleCode node = do
              -- work with profiling.
 
   when eager_blackholing $ do
-    whenUpdRemSetEnabled $ emitUpdRemSetPushThunk node
+    whenUpdRemSetEnabled $ emitUpdRemSetPushThunk node'
     emitAtomicStore platform MemOrderRelease
-        (cmmOffsetW platform node (fixedHdrSizeW profile))
+        (cmmOffsetW platform node' (fixedHdrSizeW profile))
         (currentTSOExpr platform)
     -- See Note [Heap memory barriers] in SMP.h.
     emitAtomicStore platform MemOrderRelease
-        node
+        node'
         (CmmReg (CmmGlobal $ GlobalRegUse EagerBlackholeInfo $ bWord platform))
 
 emitAtomicStore :: Platform -> MemoryOrdering -> CmmExpr -> CmmExpr -> FCode ()
@@ -744,7 +744,7 @@ setupUpdate :: ClosureInfo -> LocalReg -> FCode () -> FCode ()
         -- Nota Bene: this function does not change Node (even if it's a CAF),
         -- so that the cost centre in the original closure can still be
         -- extracted by a subsequent enterCostCentre
-setupUpdate closure_info node body
+setupUpdate closure_info node' body
   | not (lfUpdatable (closureLFInfo closure_info))
   = body
 
@@ -763,14 +763,14 @@ setupUpdate closure_info node body
                   | otherwise = mkUpdInfoLabel
 
           pushOrigThunkInfoFrame closure_info
-            $ pushUpdateFrame lbl (CmmReg (CmmLocal node)) body
+            $ pushUpdateFrame lbl (CmmReg (CmmLocal node')) body
 
   | otherwise   -- A static closure
   = do  { tickyUpdateBhCaf closure_info
 
         ; if closureUpdReqd closure_info
           then do       -- Blackhole the (updatable) CAF:
-                { upd_closure <- link_caf node
+                { upd_closure <- link_caf node'
                 ; pushOrigThunkInfoFrame closure_info
                     $ pushUpdateFrame mkBHUpdInfoLabel upd_closure body }
           else do {tickyUpdateFrameOmitted; body}
@@ -856,7 +856,7 @@ link_caf :: LocalReg           -- pointer to the closure
          -> FCode CmmExpr      -- Returns amode for closure to be updated
 -- This function returns the address of the black hole, so it can be
 -- updated with the new value when available.
-link_caf node = do
+link_caf node' = do
   { cfg <- getStgToCmmConfig
         -- Call the RTS function newCAF, returning the newly-allocated
         -- blackhole indirection closure
@@ -867,14 +867,14 @@ link_caf node = do
   ; bh <- newTemp (bWord platform)
   ; emitRtsCallGen [(bh,AddrHint)] newCAF_lbl CmmMayReturn
       [ (baseExpr platform,  AddrHint),
-        (CmmReg (CmmLocal node), AddrHint) ]
+        (CmmReg (CmmLocal node'), AddrHint) ]
       False
 
   -- see Note [atomic CAF entry] in rts/sm/Storage.c
   ; updfr  <- getUpdFrameOff
   ; let align_check = stgToCmmAlignCheck cfg
   ; let target      = entryCode platform
-                        (closureInfoPtr platform align_check (CmmReg (CmmLocal node)))
+                        (closureInfoPtr platform align_check (CmmReg (CmmLocal node')))
   ; emit =<< mkCmmIfThen
       (cmmEqWord platform (CmmReg (CmmLocal bh)) (zeroExpr platform))
         -- re-enter the CAF

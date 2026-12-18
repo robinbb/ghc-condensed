@@ -168,8 +168,8 @@ instance (OutputableBndrId p
       where
         pp_generated ext =
             let origin = case ghcPass @p of
-                            GhcPs | XImportDeclPass { ideclOrigin = origin } <- ext -> origin
-                            GhcRn | XImportDeclPass { ideclOrigin = origin } <- ext -> origin
+                            GhcPs | XImportDeclPass { ideclOrigin = origin' } <- ext -> origin'
+                            GhcRn | XImportDeclPass { ideclOrigin = origin'' } <- ext -> origin''
                             GhcTc -> dataConCantHappen ext
             in if isGeneratedImport origin then text "(generated)"
                                            else empty

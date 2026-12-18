@@ -127,18 +127,18 @@ pName _ _ _ = PFail
 
 p2 :: (a -> b -> c)
       -> Parser a -> Parser b -> Parser c
-p2 f p1 p2 ts1
+p2 f p1 p2' ts1
    = case p1 ts1 of { PFail -> PFail ; POk x1 uu1 ->
-     case p2 uu1 of { PFail -> PFail ; POk x2 uu2 ->
+     case p2' uu1 of { PFail -> PFail ; POk x2 uu2 ->
      POk (f x1 x2) uu2
      }}
 
 p3 :: (a -> b -> c -> d)
       -> Parser a -> Parser b -> Parser c -> Parser d
-p3 f p1 p2 p3 ts1
+p3 f p1 p2' p3' ts1
    = case p1 ts1 of { PFail -> PFail ; POk x1 uu1 ->
-     case p2 uu1 of { PFail -> PFail ; POk x2 uu2 ->
-     case p3 uu2 of { PFail -> PFail ; POk x3 uu3 ->
+     case p2' uu1 of { PFail -> PFail ; POk x2 uu2 ->
+     case p3' uu2 of { PFail -> PFail ; POk x3 uu3 ->
      POk (f x1 x2 x3) uu3
      }}}
 
@@ -154,10 +154,10 @@ pPlus :: Parser a -> Parser [a]
 pPlus p = p2 (:) p (pStar p)
 
 pAlt2 :: Parser a -> Parser a -> Parser a
-pAlt2 p1 p2 ts
+pAlt2 p1 p2' ts
    = case p1 ts of
         POk x1 uu -> POk x1 uu
-        PFail     -> p2 ts
+        PFail     -> p2' ts
 
 pAlts :: [Parser a] -> Parser a
 pAlts = foldl1 pAlt2

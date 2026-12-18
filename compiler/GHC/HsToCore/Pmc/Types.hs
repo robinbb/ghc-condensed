@@ -189,7 +189,7 @@ instance Outputable GrdDag where
     where
       d NE.:| ds = collect d0
       collect (GdAlt d1 d2) = collect d1 Semi.<> collect d2
-      collect d = NE.singleton d
+      collect d' = NE.singleton d'
 
 -- | Format a LYG sequence (e.g. 'Match'es of a 'MatchGroup' or 'GRHSs') as
 -- @{ <first alt>; ...; <last alt> }@

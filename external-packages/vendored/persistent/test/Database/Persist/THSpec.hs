@@ -351,7 +351,7 @@ spec = describe "THSpec" $ do
     describe "OnCascadeDelete" $ do
         let
             subject :: FieldDef
-            subject = (\case { Just subject -> subject; _ -> error "spec: unexpected value" }) $
+            subject = (\case { Just subject' -> subject'; _ -> error "spec: unexpected value" }) $
                 List.find ((FieldNameHS "person" ==) . fieldHaskell) $
                     entityFields $
                         simpleCascadeDef
@@ -365,7 +365,7 @@ spec = describe "THSpec" $ do
         describe "entityDef" $ do
             it "correct position" $ do
                 let
-                    theSpan = case entitySpan simpleCascadeDef of { Just theSpan -> theSpan; _ -> error "expected: unexpected value" }
+                    theSpan = case entitySpan simpleCascadeDef of { Just theSpan' -> theSpan'; _ -> error "expected: unexpected value" }
                 theSpan `shouldSatisfy` ((> locStartLine personDefBeforeLoc) . spanStartLine)
                 theSpan `shouldSatisfy` (\s -> spanStartLine s < spanEndLine s)
                 theSpan `shouldSatisfy` ((< locStartLine personDefAfterLoc) . spanEndLine)

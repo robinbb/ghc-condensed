@@ -57,14 +57,14 @@ TH_Lift.hs:97:8-31: Splicing expression
             (NameG
                VarName (PkgName "ghc-internal") (ModName "GHC.Internal.Num"))))
       (Just (LitE (IntegerL 4)))
-TH_Lift.hs:(103,10)-(109,13): Splicing expression
+TH_Lift.hs:(103,10)-(109,14): Splicing expression
     do let (fp, offset, size)
              = B.toForeignPtr (B.pack [72, 101, 108, 108, 111])
-       let bytes
+       let bytes'
              = Bytes
                  {bytesPtr = fp, bytesOffset = fromIntegral offset,
                   bytesSize = fromIntegral size}
-       lift bytes
+       lift bytes'
   ======>
     Bytes
       {bytesPtr = GHC.Internal.ForeignPtr.ForeignPtr

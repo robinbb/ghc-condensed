@@ -34,13 +34,13 @@ spawnWasmInterp :: WasmInterpConfig -> IO (ExtInterpInstance ())
 
 -- See Note [The Wasm Dynamic Linker] for details
 spawnWasmInterp WasmInterpConfig {..} = do
-  let ghci_unit_id = (\case { Just ghci_unit_id -> ghci_unit_id; _ -> panic "spawnWasmInterp: unexpected value" }) $
+  let ghci_unit_id = (\case { Just ghci_unit_id' -> ghci_unit_id'; _ -> panic "spawnWasmInterp: unexpected value" }) $
         lookupPackageName
           wasmInterpUnitState
           (PackageName $ fsLit "ghci")
       ghci_unit_info = unsafeLookupUnitId wasmInterpUnitState ghci_unit_id
       ghci_so_dirs = map ST.unpack $ unitLibraryDynDirs ghci_unit_info
-      ghci_lib_name = case map ST.unpack $ unitLibraries ghci_unit_info of { [ghci_lib_name] -> ghci_lib_name; _ -> panic "spawnWasmInterp: unexpected value" }
+      ghci_lib_name = case map ST.unpack $ unitLibraries ghci_unit_info of { [ghci_lib_name'] -> ghci_lib_name'; _ -> panic "spawnWasmInterp: unexpected value" }
       ghci_so_name = ghci_lib_name ++ wasmInterpHsSoSuffix
       ghci_so_file = platformHsSOName wasmInterpTargetPlatform ghci_so_name
   Just ghci_so_path <- findFile ghci_so_dirs ghci_so_file

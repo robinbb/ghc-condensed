@@ -1515,16 +1515,16 @@ dataConIdentity :: DataCon -> ByteString
 -- We want this string to be UTF-8, so we get the bytes directly from the FastStrings.
 dataConIdentity dc = LBS.toStrict $ BSB.toLazyByteString $ mconcat
    [ BSB.shortByteString $ fastStringToShortByteString $
-       unitFS $ moduleUnit mod
+       unitFS $ moduleUnit mod'
    , BSB.int8 $ fromIntegral (ord ':')
    , BSB.shortByteString $ fastStringToShortByteString $
-       moduleNameFS $ moduleName mod
+       moduleNameFS $ moduleName mod'
    , BSB.int8 $ fromIntegral (ord '.')
    , BSB.shortByteString $ fastStringToShortByteString $
        occNameFS $ nameOccName name
    ]
   where name = dataConName dc
-        mod  = assert (isExternalName name) $ nameModule name
+        mod'  = assert (isExternalName name) $ nameModule name
 
 isTupleDataCon :: DataCon -> Bool
 isTupleDataCon (MkData {dcRepTyCon = tc}) = isTupleTyCon tc
@@ -1656,7 +1656,7 @@ dataConCannotMatch tys con
     (_, inst_theta, _) = dataConInstSig con tys
 
     -- TODO: could gather equalities from superclasses too
-    predEqs pred = case classifyPredType pred of
+    predEqs pred' = case classifyPredType pred' of
                      EqPred NomEq ty1 ty2         -> [(ty1, ty2)]
                      ClassPred eq args
                        | eq `hasKey` eqTyConKey

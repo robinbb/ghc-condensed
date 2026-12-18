@@ -257,13 +257,13 @@ tidyForAllType env ty
 mkForAllTys' :: [(TyCoVar, ForAllTyFlag)] -> Type -> Type
 mkForAllTys' tvvs ty = foldr strictMkForAllTy ty tvvs
   where
-    strictMkForAllTy (tv,vis) ty = (ForAllTy $! ((Bndr $! tv) $! vis)) $! ty
+    strictMkForAllTy (tv,vis) ty' = (ForAllTy $! ((Bndr $! tv) $! vis)) $! ty'
 
 splitForAllTyCoVars' :: Type -> ([TyCoVar], [ForAllTyFlag], Type)
 splitForAllTyCoVars' ty = go ty [] []
   where
-    go (ForAllTy (Bndr tv vis) ty) tvs viss = go ty (tv:tvs) (vis:viss)
-    go ty                          tvs viss = (reverse tvs, reverse viss, ty)
+    go (ForAllTy (Bndr tv vis) ty') tvs viss = go ty' (tv:tvs) (vis:viss)
+    go ty''                          tvs viss = (reverse tvs, reverse viss, ty'')
 
 
 ---------------
@@ -329,33 +329,33 @@ tidyCo env co
   = go co
   where
     go_mco MRefl    = MRefl
-    go_mco (MCo co) = MCo $! go co
+    go_mco (MCo co') = MCo $! go co'
 
     go (Refl ty)             = Refl $! tidyType env ty
     go (GRefl r ty mco)      = (GRefl r $! tidyType env ty) $! go_mco mco
-    go (TyConAppCo r tc cos) = TyConAppCo r tc $! strictMap go cos
+    go (TyConAppCo r tc cos') = TyConAppCo r tc $! strictMap go cos'
     go (AppCo co1 co2)       = (AppCo $! go co1) $! go co2
-    go (ForAllCo tv visL visR h co)
-      = ((((ForAllCo $! tvp) $! visL) $! visR) $! (go_mco h)) $! (tidyCo envp co)
+    go (ForAllCo tv visL visR h co'')
+      = ((((ForAllCo $! tvp) $! visL) $! visR) $! (go_mco h)) $! (tidyCo envp co'')
       where (envp, tvp) = tidyVarBndr env tv
             -- the case above duplicates a bit of work in tidying h and the kind
             -- of tv. But the alternative is to use coercionKind, which seems worse.
     go (FunCo r afl afr w co1 co2) = ((FunCo r afl afr $! go w) $! go co1) $! go co2
     go (CoVarCo cv)          = CoVarCo $! go_cv cv
     go (HoleCo h)            = HoleCo $! go_hole h
-    go (AxiomCo ax cos)      = AxiomCo ax $ strictMap go cos
+    go (AxiomCo ax cos'')      = AxiomCo ax $ strictMap go cos''
     go (UnivCo prov role t1 t2 deps)
                              = ((UnivCo prov role
                                 $! tidyType env t1)
                                 $! tidyType env t2)
                                 $! go_deps deps
-    go (SymCo co)            = SymCo $! go co
+    go (SymCo co3)            = SymCo $! go co3
     go (TransCo co1 co2)     = (TransCo $! go co1) $! go co2
-    go (SelCo d co)          = SelCo d $! go co
-    go (LRCo lr co)          = LRCo lr $! go co
-    go (InstCo co ty)        = (InstCo $! go co) $! go ty
-    go (KindCo co)           = KindCo $! go co
-    go (SubCo co)            = SubCo $! go co
+    go (SelCo d co4)          = SelCo d $! go co4
+    go (LRCo lr co5)          = LRCo lr $! go co5
+    go (InstCo co6 ty)        = (InstCo $! go co6) $! go ty
+    go (KindCo co7)           = KindCo $! go co7
+    go (SubCo co8)            = SubCo $! go co8
 
     go_deps NoUnivCoDeps = NoUnivCoDeps
     go_deps (UnivCoDeps cvs holes)

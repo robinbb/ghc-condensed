@@ -42,20 +42,20 @@ isos r =
             (r3, r4) = genRand r2
             t1 = 2*r4 - 1
             t2 = 2*r3 - 1
-            isos' t1 t2 rsq
+            isos' t1' t2' rsq
                 | rsq > 1       =
                         let
-                            (r1, r2) = genRand r1
-                            (r3, r4) = genRand r2
-                            t1 = 2*r4 - 1
-                            t2 = 2*r3 - 1
+                            (r1, r2') = genRand r1
+                            (r3', r4') = genRand r2'
+                            t1'' = 2*r4' - 1
+                            t2'' = 2*r3' - 1
                         in
-                        isos' t1 t2 (t1*t1 + t2*t2)
+                        isos' t1'' t2'' (t1''*t1'' + t2''*t2'')
                 | otherwise     =
                         let
                             u = 2*rsq - 1
                             t3 = sqrt (1 - u*u) / rsq
-                            v = t1*t3
-                            w = t2*t3
+                            v = t1'*t3
+                            w = t2'*t3
                         in
                         (u,v,w)

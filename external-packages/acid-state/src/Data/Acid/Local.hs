@@ -417,15 +417,15 @@ resumeLocalStateFrom directory initialState delayLocking serialisationLayer =
     True -> do
       (n, st) <- loadCheckpoint
       return $ do
-        lock  <- maybeLockFile lockFile
+        lock  <- maybeLockFile lockFile'
         replayEvents lock n st
     False -> do
-      lock    <- maybeLockFile lockFile
+      lock    <- maybeLockFile lockFile'
       (n, st) <- loadCheckpoint `onException` unlockFile lock
       return $ do
         replayEvents lock n st
   where
-    lockFile = directory </> "open.lock"
+    lockFile' = directory </> "open.lock"
     eventsLogKey = mkEventsLogKey directory serialisationLayer
     checkpointsLogKey = mkCheckpointsLogKey directory serialisationLayer
     loadCheckpoint = do

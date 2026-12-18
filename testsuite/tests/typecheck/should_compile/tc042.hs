@@ -67,7 +67,7 @@ flatten t = case t of
          
 sUm :: Tree Nat -> Nat
 sUm t = case t of
-          Leaf t   -> t
+          Leaf t'   -> t'
           Node l r -> add (sUm l) (sUm r) 
 
 

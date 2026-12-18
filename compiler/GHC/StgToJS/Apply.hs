@@ -102,7 +102,7 @@ genApp
   -> Id
   -> [StgArg]
   -> G (JStgStat, ExprResult)
-genApp ctx i args
+genApp ctx i args'
     -- Test case moved to T24744
     -- See: https://github.com/ghcjs/ghcjs/blob/b7711fbca7c3f43a61f1dba526e6f2a2656ef44c/src/Gen2/Generator.hs#L876
     -- Comment by Luite Stegeman <luite.stegeman@iohk.io>
@@ -113,7 +113,7 @@ genApp ctx i args
     -- Comment by Jeffrey Young  <jeffrey.young@iohk.io>
     -- We detect if the Id is unsafeUnpackJSStringUtf8## applied to a string literal,
     -- if so then we convert the unsafeUnpack to a call to h$decode.
-    | [StgVarArg v] <- args
+    | [StgVarArg v] <- args'
     , i `hasKnownKey` unsafeUnpackJSStringUtf8ShShKey
     -- See: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10588
     -- Comment by Josh Meredith  <josh.meredith@iohk.io>
@@ -123,7 +123,7 @@ genApp ctx i args
     = (,ExprInline) . (|=) top . app hdDecodeUtf8Z <$> varsForId v
 
     -- Test case T23479
-    | [StgLitArg (LitString bs)] <- args
+    | [StgLitArg (LitString bs)] <- args'
     , Just d <- decodeModifiedUTF8 bs
     , i `hasKnownKey` unsafeUnpackJSStringUtf8ShShKey
     , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -137,7 +137,7 @@ genApp ctx i args
     --
     -- Generates h$appendToHsStringA(str, "some string"), which has a faster
     -- decoding loop.
-    | [StgLitArg (LitString bs), x] <- args
+    | [StgLitArg (LitString bs), x] <- args'
     , Just d <- decodeModifiedUTF8 bs
     , getUnique i == unpackCStringAppendIdKey
     , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -148,7 +148,7 @@ genApp ctx i args
         return ( top |= app "h$appendToHsStringA" (toJExpr d : a ++ profArg)
                , ExprInline
                )
-    | [StgLitArg (LitString bs), x] <- args
+    | [StgLitArg (LitString bs), x] <- args'
     , Just d <- decodeModifiedUTF8 bs
     , getUnique i == unpackCStringAppendUtf8IdKey
     , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -165,7 +165,7 @@ genApp ctx i args
     -- Generates h$toHsString("some string"), which has a faster
     -- decoding loop.
     -- + Utf8 version below
-    | [StgLitArg (LitString bs)] <- args
+    | [StgLitArg (LitString bs)] <- args'
     , Just d <- decodeModifiedUTF8 bs
     , i `hasKnownKey` unpackCStringIdKey
     , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -173,7 +173,7 @@ genApp ctx i args
         ( top |= app "h$toHsStringA" [toJExpr d]
         , ExprInline
         )
-    | [StgLitArg (LitString bs)] <- args
+    | [StgLitArg (LitString bs)] <- args'
     , Just d <- decodeModifiedUTF8 bs
     , i `hasKnownKey` unpackCStringUtf8IdKey
     , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -183,24 +183,24 @@ genApp ctx i args
         )
 
     -- let-no-escape
-    | Just n <- ctxLneBindingStackSize ctx i
+    | Just n' <- ctxLneBindingStackSize ctx i
     = do
-      as'      <- concatMapM genArg args
+      as'      <- concatMapM genArg args'
       ei       <- varForEntryId i
       let ra = mconcat . reverse $
                  zipWith (\r a -> toJExpr r |= a) regsFromR1 as'
-      p <- pushLneFrame n ctx
+      p <- pushLneFrame n' ctx
       a <- adjSp 1 -- for the header (which will only be written when the thread is suspended)
       return (ra <> p <> a <> returnS ei, ExprCont)
 
     -- proxy#
-    | [] <- args
+    | [] <- args'
     , getUnique i == proxyHashKey
     , [top] <- concatMap typex_expr (ctxTarget ctx)
     = return (top |= null_, ExprInline)
 
     -- unboxed tuple or strict type: return fields individually
-    | [] <- args
+    | [] <- args'
     , isUnboxedTupleType (idType i) || isStrictType (idType i)
     = do
       a <- storeIdFields i (ctxTarget ctx)
@@ -220,7 +220,7 @@ genApp ctx i args
     --  - returns the payload of the heap object, if it uses the generic heap
     --  object representation
     --  - returns the object directly, otherwise
-    | [] <- args
+    | [] <- args'
     , [vt] <- idJSRep i
     , isUnboxable vt
     , ctxIsEvaluated i
@@ -236,7 +236,7 @@ genApp ctx i args
 
     -- case of Id without args and known to be already evaluated: return fields
     -- individually
-    | [] <- args
+    | [] <- args'
     , ctxIsEvaluated i || isStrictType (idType i)
     = do
       a <- storeIdFields i (ctxTarget ctx)
@@ -258,12 +258,12 @@ genApp ctx i args
     | DataConWrapId dc <- idDetails i
     , isNewTyCon (dataConTyCon dc)
     = do
-      as <- concatMapM genArg args
+      as <- concatMapM genArg args'
       case as of
         [ai] -> do
           let t = NE.head (expectNonEmpty (concatMap typex_expr (ctxTarget ctx)))
-              a' = case args of
-                [StgVarArg a'] -> a'
+              a' = case args' of
+                [StgVarArg a''] -> a''
                 _              -> panic "genApp: unexpected arg"
           if isStrictId a' || ctxIsEvaluated a'
             then return (t |= ai, ExprInline)
@@ -271,7 +271,7 @@ genApp ctx i args
         _ -> panic "genApp: invalid size"
 
     -- no args and Id can't be a function: just enter it
-    | [] <- args
+    | [] <- args'
     , idFunRepArity i == 0
     , not (mightBeFunTy (idType i))
     = do
@@ -285,13 +285,13 @@ genApp ctx i args
     -- fully saturated global function:
     --  - deals with arguments
     --  - jumps into the function
-    | n <- length args
-    , n /= 0
-    , idFunRepArity i == n
+    | n'' <- length args'
+    , n'' /= 0
+    , idFunRepArity i == n''
     , not (isLocalId i)
     , isStrictId i
     = do
-      as' <- concatMapM genArg args
+      as' <- concatMapM genArg args'
       is  <- assignAll jsRegsFromR1 <$> varsForId i
       jmp <- jumpToII i as' is
       return (jmp, ExprCont)
@@ -300,11 +300,11 @@ genApp ctx i args
     --  - push continuation with extra args
     --  - deals with arguments
     --  - jumps into the function
-    | idFunRepArity i < length args
+    | idFunRepArity i < length args'
     , isStrictId i
     , idFunRepArity i > 0
     = do
-      let (reg,over) = splitAt (idFunRepArity i) args
+      let (reg,over) = splitAt (idFunRepArity i) args'
       reg' <- concatMapM genArg reg
       pc   <- pushCont over
       is   <- assignAll jsRegsFromR1 <$> varsForId i
@@ -318,7 +318,7 @@ genApp ctx i args
     | otherwise
     = do
       is  <- assignAll jsRegsFromR1 <$> varsForId i
-      jmp <- jumpToFast args is
+      jmp <- jumpToFast args' is
       return (jmp, ExprCont)
 
 -- avoid one indirection for global ids
@@ -343,12 +343,12 @@ jumpToII i vars load_app_in_r1
 -- | Try to use a specialized pre-generated application function.
 -- If there is none, use h$ap_gen_fast instead
 jumpToFast :: HasDebugCallStack => [StgArg] -> JStgStat -> G JStgStat
-jumpToFast args load_app_in_r1 = do
+jumpToFast args' load_app_in_r1 = do
   -- get JS expressions for every argument
   -- Arguments may have more than one expression (e.g. Word64#)
-  vars <- concatMapM genArg args
+  vars <- concatMapM genArg args'
   -- try to find a specialized apply function
-  let spec = mkApplySpec RegsConv args vars
+  let spec = mkApplySpec RegsConv args' vars
   ap_fun <- selectApply spec
   pure $ mconcat
     [ assignAllReverseOrder jsRegsFromR2 vars
@@ -425,9 +425,9 @@ specApplyExprMaybe spec =
 -- | Make an ApplySpec from a calling convention, a list of Haskell args, and a
 -- list of corresponding JS variables
 mkApplySpec :: ApplyConv -> [StgArg] -> [JStgExpr] -> ApplySpec
-mkApplySpec conv args vars = ApplySpec
+mkApplySpec conv args' vars = ApplySpec
   { specConv = conv
-  , specArgs = length args
+  , specArgs = length args'
   , specVars = length vars
   }
 
@@ -500,12 +500,12 @@ mkApplyArr =
 pushCont :: HasDebugCallStack
          => [StgArg]
          -> G JStgStat
-pushCont args = do
-  vars <- concatMapM genArg args
-  let spec = mkApplySpec StackConv args vars
+pushCont args' = do
+  vars <- concatMapM genArg args'
+  let spec = mkApplySpec StackConv args' vars
   selectApply spec >>= \case
-    Right app -> push $ reverse $ app : vars
-    Left  app -> push $ reverse $ app : specTagExpr spec : vars
+    Right app' -> push $ reverse $ app' : vars
+    Left  app'' -> push $ reverse $ app'' : specTagExpr spec : vars
 
 -- | Generic stack apply function (h$ap_gen) that can do everything, but less
 -- efficiently than other more specialized functions.
@@ -524,7 +524,7 @@ genericStackApply cfg = closure info body
     -- h$ap_gen body
     body = jVar $ \cf ->
       do fun <- fun_case cf (infoFunArity cf)
-         pap <- fun_case cf (papArity r1)
+         pap' <- fun_case cf (papArity r1)
          return $
            mconcat $
            [ traceRts cfg (jString $ identFS hdApGenStr)
@@ -533,7 +533,7 @@ genericStackApply cfg = closure info body
            , SwitchStat (infoClosureType cf)
              [ (toJExpr Thunk    , thunk_case cfg cf)
              , (toJExpr Fun      , fun)
-             , (toJExpr Pap      , pap)
+             , (toJExpr Pap      , pap')
              , (toJExpr Blackhole, blackhole_case cfg)
              ]
              (default_case cf)
@@ -552,13 +552,13 @@ genericStackApply cfg = closure info body
     default_case cf = appS throwStr [jString "h$ap_gen: unexpected closure type "
                                      + (infoClosureType cf)]
 
-    thunk_case cfg cf = mconcat
-      [ profStat cfg pushRestoreCCS
+    thunk_case cfg' cf = mconcat
+      [ profStat cfg' pushRestoreCCS
       , returnS cf
       ]
 
-    blackhole_case cfg = mconcat
-      [ push' cfg [r1, hdReturn]
+    blackhole_case cfg'' = mconcat
+      [ push' cfg'' [r1, hdReturn]
       , returnS (app hdBlockOnBlackHoleStr [r1])
       ]
 
@@ -859,7 +859,7 @@ stackApply s fun_name nargs nvars =
       do oversat_case <- oversatCase c arity0 arity
          return $ mconcat $
            case expr of
-             ValExpr (JVar pap) -> [ arity0 |= papArity r1
+             ValExpr (JVar pap') -> [ arity0 |= papArity r1
                                    , arity |= mask8 arity0
                                    , traceRts s (toJExpr (fun_name <> ": found pap, arity: ") + arity)
                                    , ifS (toJExpr nargs .===. arity)
@@ -869,9 +869,9 @@ stackApply s fun_name nargs nvars =
                                      (ifS (toJExpr nargs .>. arity)
                                       (traceRts s (toJExpr (fun_name <> ": oversat")) <> oversat_case)
                                       (traceRts s (toJExpr (fun_name <> ": undersat"))
-                                       <> mkPap s pap r1 (toJExpr nargs) stackArgs
+                                       <> mkPap s pap' r1 (toJExpr nargs) stackArgs
                                        <> (sp |= sp - toJExpr (nvars + 1))
-                                       <> (r1 |= toJExpr pap)
+                                       <> (r1 |= toJExpr pap')
                                        <> returnStack))
                                    ]
              _                   -> mempty
@@ -882,7 +882,7 @@ stackApply s fun_name nargs nvars =
       do oversat_case <- oversatCase c ar0 ar
          return $ mconcat $
            case expr of
-             ValExpr (JVar pap) -> [ ar0 |= infoFunArity c
+             ValExpr (JVar pap'') -> [ ar0 |= infoFunArity c
                                    , ar |= mask8 ar0
                                    , ifS (toJExpr nargs .===. ar)
                                      (traceRts s (toJExpr (fun_name <> ": exact")) <> funExact c)
@@ -890,9 +890,9 @@ stackApply s fun_name nargs nvars =
                                       (traceRts s (toJExpr (fun_name <> ": oversat"))
                                        <> oversat_case)
                                       (traceRts s (toJExpr (fun_name <> ": undersat"))
-                                       <> mkPap s pap (toJExpr R1) (toJExpr nargs) stackArgs
+                                       <> mkPap s pap'' (toJExpr R1) (toJExpr nargs) stackArgs
                                        <> (sp |= sp - toJExpr (nvars+1))
-                                       <> (r1 |= toJExpr pap)
+                                       <> (r1 |= toJExpr pap'')
                                        <> returnStack))
                                    ]
              _                  -> mempty
@@ -963,7 +963,7 @@ fastApply s fun_name nargs nvars = if nargs == 0 && nvars == 0
         do oversat_case <- oversatCase c arity
            return $ mconcat $
              case arg of
-               ValExpr (JVar pap) -> [ ar |= mask8 arity
+               ValExpr (JVar pap') -> [ ar |= mask8 arity
                                      ,  ifS (toJExpr nargs .===. ar)
                                      -- then
                                        (traceRts s (toJExpr (fun_name <> ": exact")) <> returnS c)
@@ -973,8 +973,8 @@ fastApply s fun_name nargs nvars = if nargs == 0 && nvars == 0
                                         (traceRts s (toJExpr (fun_name <> ": oversat")) <> oversat_case)
                                        -- else
                                         (traceRts s (toJExpr (fun_name <> ": undersat"))
-                                         <> mkPap s pap r1 (toJExpr nargs) regArgs
-                                         <> (r1 |= toJExpr pap)
+                                         <> mkPap s pap' r1 (toJExpr nargs) regArgs
+                                         <> (r1 |= toJExpr pap')
                                          <> returnStack))
                                      ]
                _             -> mempty
@@ -997,7 +997,7 @@ fastApply s fun_name nargs nvars = if nargs == 0 && nvars == 0
                 , returnS c
                 ]
         where
-          saveRegs n = SwitchStat n switchAlts mempty
+          saveRegs n'' = SwitchStat n'' switchAlts mempty
             where
               switchAlts = map (\x -> (toJExpr x, stack .! (sp + toJExpr (nvars-x)) |= jsReg (x+2))) [0..nvars-1]
 
@@ -1064,7 +1064,7 @@ updates s = do
                                               \i -> return $
                                                     appS hdWakeupThread [waiters .! i]
                                                     <> postIncrS i
-                          let updateCC updatee = closureCC updatee |= jCurrentCCS
+                          let updateCC updatee' = closureCC updatee' |= jCurrentCCS
 
                           return $ mconcat $
                             [ updatee |= stack .! (sp - 1)
@@ -1183,11 +1183,11 @@ selectors s =
 
       where
          v x   = JVar (name x)
-         n ext =  "h$c_sel_" <> name_ <> ext
-         createName = n ""
-         resName    = n "_res"
-         entryName  = n "_e"
-         frameName  = n "_frame_e"
+         n' ext =  "h$c_sel_" <> name_ <> ext
+         createName = n' ""
+         resName    = n' "_res"
+         entryName  = n' "_e"
+         frameName  = n' "_frame_e"
 
 
 -- arity is the remaining arity after our supplied arguments are applied
@@ -1197,13 +1197,13 @@ mkPap :: StgToJSConfig
       -> JStgExpr   -- ^ number of arguments in pap
       -> [JStgExpr] -- ^ values for the supplied arguments
       -> JStgStat
-mkPap s tgt fun n values =
+mkPap s tgt fun n' values =
       traceRts s (toJExpr $ "making pap with: " ++ show (length values) ++ " items")
       `mappend`
       allocDynamic s True tgt (toJExpr entry) (fun:papAr:map toJExpr values')
         (if csProf s then Just jCurrentCCS else Nothing)
   where
-    papAr = funOrPapArity fun Nothing - toJExpr (length values * 256) - n
+    papAr = funOrPapArity fun Nothing - toJExpr (length values * 256) - n'
 
     values' | GHC.Prelude.null values = [null_]
             | otherwise   = values
@@ -1238,21 +1238,21 @@ pap s r = closure (ClosureInfo
     funcIdent = name funcName
     funcName = mkFastString ("h$pap_" ++ show r)
 
-    body = jVars $ \(c, d, f, extra) ->
+    body = jVars $ \(c, d, f', extra) ->
              return $ mconcat $
              [ c |= closureField1 r1
              , d |= closureField2 r1
-             , f |= closureInfo  c
-             , assertRts s (isFun' f .||. isPap' f) (funcName <> ": expected function or pap")
+             , f' |= closureInfo  c
+             , assertRts s (isFun' f' .||. isPap' f') (funcName <> ": expected function or pap")
              , profStat s (enterCostCentreFun currentCCS)
-             , extra |= (funOrPapArity c (Just f) .>>. 8) - toJExpr r
+             , extra |= (funOrPapArity c (Just f') .>>. 8) - toJExpr r
              , traceRts s (toJExpr (funcName <> ": pap extra args moving: ") + extra)
              , case r of
                 0 -> mempty -- in pap_0 we don't shift any register
                 _ -> moveBy extra
              , loadOwnArgs d
              , r1 |= c
-             , returnS f
+             , returnS f'
              ]
     moveBy extra =
       let max_low_reg = regNumber maxLowReg
@@ -1271,9 +1271,9 @@ pap s r = closure (ClosureInfo
           , SwitchStat extra (map move_case low_regs) mempty
           ]
 
-    loadOwnArgs d = mconcat $ map (\r ->
-        jsReg (r+1) |= dField d (r+2)) [1..r]
-    dField d n = SelExpr d (name . mkFastString $ ('d':show (n-1)))
+    loadOwnArgs d = mconcat $ map (\r' ->
+        jsReg (r'+1) |= dField d (r'+2)) [1..r]
+    dField d n' = SelExpr d (name . mkFastString $ ('d':show (n'-1)))
 
 -- Construct a generic PAP
 papGen :: StgToJSConfig -> JSM JStgStat
@@ -1286,25 +1286,25 @@ papGen cfg =
               , ciType = CIPap
               , ciStatic = mempty
               })
-           (jVars $ \(c, f, d, pr, or, r) ->
+           (jVars $ \(c, f', d, pr, or', r) ->
               return $ mconcat
               [ c |= closureField1 r1
               , d |= closureField2 r1
-              , f |= closureInfo  c
-              , pr |= funOrPapArity c (Just f) .>>. 8
-              , or |= papArity r1 .>>. 8
-              , r |= pr - or
+              , f' |= closureInfo  c
+              , pr |= funOrPapArity c (Just f') .>>. 8
+              , or' |= papArity r1 .>>. 8
+              , r |= pr - or'
               , assertRts cfg
-                (isFun' f .||. isPap' f)
+                (isFun' f' .||. isPap' f')
                 (jString "h$pap_gen: expected function or pap")
               , profStat cfg (enterCostCentreFun currentCCS)
-              , traceRts cfg (jString "h$pap_gen: generic pap extra args moving: " + or)
+              , traceRts cfg (jString "h$pap_gen: generic pap extra args moving: " + or')
                 -- shift newly applied arguments into appropriate registers
-              , appS hdMoveRegs2 [or, r]
+              , appS hdMoveRegs2 [or', r]
                 -- load stored arguments into lowest argument registers (i.e. starting from R2)
               , loadOwnArgs d r
               , r1 |= c
-              , returnS f
+              , returnS f'
               ])
 
 
@@ -1312,8 +1312,8 @@ papGen cfg =
     funcIdent = name funcName
     funcName = hdPapGenStr
     loadOwnArgs d r =
-      let prop n = d .^ (mkFastString ("d" ++ show n))
-          loadOwnArg n = (toJExpr n, jsReg n |= prop n)
+      let prop n' = d .^ (mkFastString ("d" ++ show n'))
+          loadOwnArg n'' = (toJExpr n'', jsReg n'' |= prop n'')
           max_low_reg = regNumber maxLowReg
           low_regs = [max_low_reg, max_low_reg-1..2] -- R1 isn't used for arguments
       in  mconcat
@@ -1334,18 +1334,18 @@ papGen cfg =
 moveRegs2 :: JSM JStgStat
 moveRegs2 = jFunction (name hdMoveRegs2) moveSwitch
   where
-    moveSwitch (n,m) = defaultCase n m >>= return . SwitchStat ((n .<<. 8) .|. m) switchCases
+    moveSwitch (n',m) = defaultCase n' m >>= return . SwitchStat ((n' .<<. 8) .|. m) switchCases
     -- fast cases
-    switchCases = [switchCase n m | n <- [1..5], m <- [1..4]]
+    switchCases = [switchCase n'' m | n'' <- [1..5], m <- [1..4]]
     switchCase :: Int -> Int -> (JStgExpr, JStgStat)
-    switchCase n m = (toJExpr $
-                      (n `Bits.shiftL` 8) Bits..|. m
-                     , mconcat (map (`moveRegFast` m) [n+1,n..2])
+    switchCase n1 m = (toJExpr $
+                      (n1 `Bits.shiftL` 8) Bits..|. m
+                     , mconcat (map (`moveRegFast` m) [n1+1,n1..2])
                        <> BreakStat Nothing)
-    moveRegFast n m = jsReg (n+m) |= jsReg n
+    moveRegFast n2 m = jsReg (n2+m) |= jsReg n2
     -- fallback
-    defaultCase n m =
-      loop n (.>.0) (\i -> return $
+    defaultCase n3 m =
+      loop n3 (.>.0) (\i -> return $
                            appS hdSetRegStr [i+1+m, app hdGetRegStr [i+1]]
                            <> postDecrS i)
 

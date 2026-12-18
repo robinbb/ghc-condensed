@@ -127,7 +127,7 @@ questionsV      :: Ty t -> [t -> Bool]
 enumV Bool      = Choice (Val True) (Val False)
 enumV (Arr s t) = mkEnum (questionsV s) (enumV t)
  where
-   mkEnum [] t = tmap const t
+   mkEnum [] t' = tmap const t'
    mkEnum (q:qs) es = do
                    f1 <- mkEnum qs es
                    f2 <- mkEnum qs es
@@ -146,7 +146,7 @@ questionsE      :: Ty t -> [Exp g t -> Exp g Bool]
 enumE Bool      = Choice (Val ETrue) (Val EFalse)
 enumE (Arr s t) = tmap (lamE s) (mkEnumE (questionsE s) (enumE t))
  where
-   mkEnumE [] t = tmap const t
+   mkEnumE [] t' = tmap const t'
    mkEnumE (q:qs) es = do
                         f1 <- mkEnumE qs es
                         f2 <- mkEnumE qs es

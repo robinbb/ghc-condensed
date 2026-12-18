@@ -27,8 +27,8 @@ import Data.List (intersperse)
 import Data.Maybe
 
 features :: [String] -> Set String -> Set String
-features labels classes =
-  Set.fromList labels `Set.union` classes
+features labels' classes' =
+  Set.fromList labels' `Set.union` classes'
 
 prop_noNewFeatures :: Testable prop => Set String -> prop -> Property
 prop_noNewFeatures feats prop =
@@ -97,8 +97,8 @@ labelledExamplesWithResult :: Testable prop => Args -> prop -> IO Result
 labelledExamplesWithResult args prop = loop Set.empty $ replay args
   where
     loop :: Set String -> Maybe (QCGen, Int) -> IO Result
-    loop feats replay = withNullTerminal $ \nullterm -> do
-      res <- quickCheckWithResult args{chatty = False, replay = replay} (prop_noNewFeatures feats prop)
+    loop feats replay' = withNullTerminal $ \nullterm -> do
+      res <- quickCheckWithResult args{chatty = False, replay = replay'} (prop_noNewFeatures feats prop)
       case res of
         Failure{reason = "New feature found", failingLabels = ls, failingClasses = cs} -> do
           let feats' = features ls cs

@@ -6,3 +6,7 @@ T16635c.hs:9:34: error: [GHC-54180]
     Unused quantified type variable ‘a’
     In the type signature for ‘_g’
 
+T16635c.hs:9:34: error: [GHC-63397]
+    This binding for ‘a’ shadows the existing binding
+      bound at T16635c.hs:8:13
+

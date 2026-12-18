@@ -17,4 +17,4 @@ makeTree = f . sortOn snd
         f xs = Tree (map fst empty) [(fst $ maybe (error "head: empty list") NE.head (NE.nonEmpty gs), f $ map snd gs) | gs <- groups]
             where
                 (empty, nonEmpty) = span (null . snd) xs
-                groups = groupOn fst [(x, (a,xs)) | (a,x:xs) <- nonEmpty]
+                groups = groupOn fst [(x, (a,xs')) | (a,x:xs') <- nonEmpty]

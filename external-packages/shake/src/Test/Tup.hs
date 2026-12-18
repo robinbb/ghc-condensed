@@ -38,14 +38,14 @@ main = testBuild (unless isMac . defaultTest) $ do
             pure $ map f $ words x
 
     (\x -> x -<.> exe == x) ?> \out -> do
-        os <- objects "" $ takeBaseName out <.> "exe"
-        need os
-        cmd "gcc" os "-o" [out]
+        os' <- objects "" $ takeBaseName out <.> "exe"
+        need os'
+        cmd "gcc" os' "-o" [out]
 
     "//lib*.a" %> \out -> do
-        os <- objects (drop 3 $ takeBaseName out) $ drop 3 $ takeFileName out
-        need os
-        cmd "ar crs" [out] os
+        os'' <- objects (drop 3 $ takeBaseName out) $ drop 3 $ takeFileName out
+        need os''
+        cmd "ar crs" [out] os''
 
     "//*.o" %> \out -> do
         let src = shakeRoot </> "src/Test/Tup" </> out -<.> "c"

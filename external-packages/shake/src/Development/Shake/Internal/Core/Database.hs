@@ -91,10 +91,10 @@ mkId Database{..} k = liftIO $ do
     case Intern.lookup k is of
         Just i -> pure i
         Nothing -> do
-            (is, i)<- pure $ Intern.add k is
+            (is', i)<- pure $ Intern.add k is
             -- make sure to write it into Status first to maintain Database invariants
             Ids.insert status i (k, vDefault)
-            writeIORef' intern is
+            writeIORef' intern is'
             pure i
 
 

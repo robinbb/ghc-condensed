@@ -437,19 +437,19 @@ tcHsSigType :: UserTypeCtxt -> LHsSigType GhcRn -> TcM Type
 tcHsSigType ctxt sig_ty
   = addSigCtxt ctxt (UserLHsSigType sig_ty) $
     do { traceTc "tcHsSigType {" (ppr sig_ty)
-       ; skol_info <- mkSkolemInfo skol_info
+       ; skol_info' <- mkSkolemInfo skol_info
           -- Generalise here: see Note [Kind generalisation]
-       ; (implic, ty) <- tc_lhs_sig_type skol_info sig_ty  (expectedKindInCtxt ctxt)
+       ; (implic, ty) <- tc_lhs_sig_type skol_info' sig_ty  (expectedKindInCtxt ctxt)
 
        -- Float out constraints, failing fast if not possible
        -- See Note [Failure in local type signatures] in GHC.Tc.Solver
        ; traceTc "tcHsSigType 2" (ppr implic)
        ; simplifyAndEmitFlatConstraints (mkImplicWC (unitBag implic))
 
-       ; ty <- liftZonkM $ zonkTcType ty
-       ; checkValidType ctxt ty
-       ; traceTc "end tcHsSigType }" (ppr ty)
-       ; return ty }
+       ; ty' <- liftZonkM $ zonkTcType ty
+       ; checkValidType ctxt ty'
+       ; traceTc "end tcHsSigType }" (ppr ty')
+       ; return ty' }
   where
     skol_info = SigTypeSkol ctxt
 
@@ -479,9 +479,9 @@ tc_lhs_sig_type skol_info full_hs_ty@(L loc (HsSig { sig_bndrs = hs_outer_bndrs
        ; doNotQuantifyTyVars exp_kind_dvs (err_ctx exp_kind)
 
        ; traceTc "tc_lhs_sig_type" (ppr hs_outer_bndrs $$ ppr outer_bndrs)
-       ; outer_bndrs <- scopedSortOuter outer_bndrs
+       ; outer_bndrs' <- scopedSortOuter outer_bndrs
 
-       ; let outer_tv_bndrs :: [InvisTVBinder] = outerTyVarBndrs outer_bndrs
+       ; let outer_tv_bndrs :: [InvisTVBinder] = outerTyVarBndrs outer_bndrs'
              ty1 = mkInvisForAllTys outer_tv_bndrs ty
        ; kvs <- kindGeneralizeSome skol_info wanted ty1
 
@@ -492,8 +492,8 @@ tc_lhs_sig_type skol_info full_hs_ty@(L loc (HsSig { sig_bndrs = hs_outer_bndrs
        ; return (implic, mkInfForAllTys kvs ty1) }
   where
     err_ctx exp_kind tidy_env
-      = do { (tidy_env2, exp_kind) <- zonkTidyTcType tidy_env exp_kind
-           ; return (tidy_env2, UninfTyCtx_Sig exp_kind full_hs_ty) }
+      = do { (tidy_env2, exp_kind') <- zonkTidyTcType tidy_env exp_kind
+           ; return (tidy_env2, UninfTyCtx_Sig exp_kind' full_hs_ty) }
 
 
 
@@ -614,8 +614,8 @@ tc_top_lhs_type tyki ctxt (L loc sig_ty@(HsSig { sig_bndrs = hs_outer_bndrs
                     ; tcOuterTKBndrs skol_info hs_outer_bndrs $
                       tc_check_lhs_type (mkMode tyki) body kind }
 
-       ; outer_bndrs <- scopedSortOuter outer_bndrs
-       ; let outer_tv_bndrs = outerTyVarBndrs outer_bndrs
+       ; outer_bndrs' <- scopedSortOuter outer_bndrs
+       ; let outer_tv_bndrs = outerTyVarBndrs outer_bndrs'
              ty1 = mkInvisForAllTys outer_tv_bndrs ty
 
        ; kvs <- kindGeneralizeAll skol_info ty1  -- "All" because it's a top-level type
@@ -672,11 +672,11 @@ tcHsDeriv :: LHsSigType GhcRn -> TcM (Maybe (Class, [TyCoVar], [Type], Kind))
 tcHsDeriv hs_ty
   = do { ty <- tcTopLHsType DerivClauseCtxt hs_ty
 
-       ; let (tvs, pred)    = splitForAllTyCoVars ty
-             (kind_args, _) = splitFunTys (typeKind pred)
+       ; let (tvs, pred')    = splitForAllTyCoVars ty
+             (kind_args, _) = splitFunTys (typeKind pred')
       -- Checking that `pred` a is type class application
 
-       ; case splitTyConApp_maybe pred of
+       ; case splitTyConApp_maybe pred' of
             Just (tc, tc_args) ->
               case tyConClass_maybe tc of
                 Just cls ->
@@ -685,7 +685,7 @@ tcHsDeriv hs_ty
                       return $ Just $
                         (cls, tvs, tc_args, last_kind)
                     _ ->
-                      do { addErrTc $ TcRnNonUnaryTypeclassConstraint DerivClauseCtxt (TypeThing pred)
+                      do { addErrTc $ TcRnNonUnaryTypeclassConstraint DerivClauseCtxt (TypeThing pred')
                          ; return Nothing
                          }
                 Nothing ->
@@ -763,9 +763,9 @@ tcHsTypeApp wc_ty kind
        -- We still must call kindGeneralizeNone, though, according
        -- to Note [Recipe for checking a signature]
        ; kindGeneralizeNone ty
-       ; ty <- liftZonkM $ zonkTcType ty
-       ; checkValidType TypeAppCtxt ty
-       ; return ty }
+       ; ty' <- liftZonkM $ zonkTcType ty
+       ; checkValidType TypeAppCtxt ty'
+       ; return ty' }
 
 {- Note [Wildcards in visible type application]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -817,12 +817,12 @@ tcFamTyPats fam_tc hs_pats
        ; (fam_app, res_kind) <- tcInferTyApps mode lhs_fun fun_ty hs_pats
 
        -- Hack alert: see Note [tcFamTyPats: zonking the result kind]
-       ; res_kind <- liftZonkM $ zonkTcType res_kind
+       ; res_kind' <- liftZonkM $ zonkTcType res_kind
 
        ; traceTc "End tcFamTyPats }" $
-         vcat [ ppr fam_tc, text "res_kind:" <+> ppr res_kind ]
+         vcat [ ppr fam_tc, text "res_kind:" <+> ppr res_kind' ]
 
-       ; return (fam_app, res_kind) }
+       ; return (fam_app, res_kind') }
   where
     fam_name  = tyConName fam_tc
     fam_arity = tyConArity fam_tc
@@ -1061,8 +1061,8 @@ function looks like this:
 -- possibly-polymorphic kind. Much like 'tcInferRho' at the expression
 -- level.
 tc_infer_lhs_type :: TcTyMode -> LHsType GhcRn -> TcM (TcType, TcKind)
-tc_infer_lhs_type mode (L span ty)
-  = setSrcSpanA span $
+tc_infer_lhs_type mode (L span' ty)
+  = setSrcSpanA span' $
     tc_infer_hs_type mode ty
 
 ---------------------------
@@ -1120,8 +1120,8 @@ tcCheckLHsType hs_ty exp_kind
   = tc_check_lhs_type typeLevelMode hs_ty exp_kind
 
 tc_check_lhs_type :: TcTyMode -> LHsType GhcRn -> TcKind -> TcM TcType
-tc_check_lhs_type mode (L span ty) exp_kind
-  = setSrcSpanA span $
+tc_check_lhs_type mode (L span' ty) exp_kind
+  = setSrcSpanA span' $
     tc_check_hs_type mode ty exp_kind
 
 tc_check_hs_type :: TcTyMode -> HsType GhcRn -> TcKind -> TcM TcType
@@ -1129,8 +1129,8 @@ tc_check_hs_type :: TcTyMode -> HsType GhcRn -> TcKind -> TcM TcType
 tc_check_hs_type mode ty ek = tcHsType mode ty (Check ek)
 
 tcLHsType :: TcTyMode -> LHsType GhcRn -> ExpKind -> TcM TcType
-tcLHsType mode (L span ty) exp_kind
-  = setSrcSpanA span $
+tcLHsType mode (L span' ty) exp_kind
+  = setSrcSpanA span' $
     tcHsType mode ty exp_kind
 
 tcHsType :: TcTyMode -> HsType GhcRn -> ExpKind -> TcM TcType
@@ -1177,9 +1177,9 @@ tcHsType mode t@(HsForAllTy { hst_tele = tele, hst_body = ty }) exp_kind
                  -- See Note [Body kind of a HsForAllTy]
 
   where
-    tc_hs_forall_ty tele ty ek
-      = do { (tv_bndrs, ty') <- tcTKTelescope mode tele $
-                                tcLHsType mode ty ek
+    tc_hs_forall_ty tele' ty'' ek
+      = do { (tv_bndrs, ty') <- tcTKTelescope mode tele' $
+                                tcLHsType mode ty'' ek
                  -- Pass on the mode from the type, to any wildcards
                  -- in kind signatures on the forall'd variables
                  -- e.g.      f :: _ -> Int -> forall (a :: _). blah
@@ -1346,14 +1346,14 @@ tc_hs_tuple_ty rn_ty mode HsBoxedOrConstraintTuple hs_tys exp_kind
   | otherwise
   = do { traceTc "tcHsType tuple 2" (ppr hs_tys)
        ; (tys, kinds) <- mapAndUnzipM (tc_infer_lhs_type mode) hs_tys
-       ; kinds <- liftZonkM $ mapM zonkTcType kinds
+       ; kinds' <- liftZonkM $ mapM zonkTcType kinds
            -- Infer each arg type separately, because errors can be
            -- confusing if we give them a shared kind.  Eg #7410
            -- (Either Int, Int), we do not want to get an error saying
            -- "the second argument of a tuple should have kind *->*"
 
        ; let (arg_kind, tup_sort)
-               = case [ (k,s) | k <- kinds
+               = case [ (k,s) | k <- kinds'
                               , Just s <- [tupKindSort_maybe k] ] of
                     ((k,s) : _) -> (k,s)
                     [] -> (liftedTypeKind, BoxedTuple)
@@ -1361,7 +1361,7 @@ tc_hs_tuple_ty rn_ty mode HsBoxedOrConstraintTuple hs_tys exp_kind
 
        ; tys' <- sequence [ setSrcSpanA loc $
                             checkExpectedKind hs_ty ty kind arg_kind
-                          | ((L loc hs_ty),ty,kind) <- zip3 hs_tys tys kinds ]
+                          | ((L loc hs_ty),ty,kind) <- zip3 hs_tys tys kinds' ]
 
        ; finish_tuple rn_ty tup_sort tys' (map (const arg_kind) tys') exp_kind }
 tc_hs_tuple_ty rn_ty mode HsUnboxedTuple tys exp_kind =
@@ -1477,7 +1477,7 @@ tc_modifier :: TcTyMode
             -> (TcKind -> Either SuggestLinear ())
                -- ^ Given the Kind of a modifier, is the modifier expected?
             -> TcM (Maybe TcType)
-tc_modifier mode (L _ mod@(HsModifier modPrintsAs ty)) mSuggestKind check_expected_kind = do
+tc_modifier mode (L _ mod'@(HsModifier modPrintsAs ty)) mSuggestKind check_expected_kind = do
   (inf_ty, inf_kind) <- tc_infer_lhs_type mode ty
   -- bug: zonking here means that (1) is rejected, but (2) is accepted.
   --     (1): Int %(m :: Multiplicity) -> Int %m -> Int
@@ -1487,7 +1487,7 @@ tc_modifier mode (L _ mod@(HsModifier modPrintsAs ty)) mSuggestKind check_expect
     -- This checks for a modifier of unknown kind. It doesn't detect poly-kinded
     -- modifiers. e.g. %Just and %Nothing don't fail here, and possibly they
     -- should.
-    TyVarTy _ -> failWithTc $ TcRnUnknownModifierKind mod mSuggestKind
+    TyVarTy _ -> failWithTc $ TcRnUnknownModifierKind mod' mSuggestKind
     _ -> case check_expected_kind inf_kind' of
       Right () -> return $ Just inf_ty
       Left suggestLinear -> do
@@ -1496,7 +1496,7 @@ tc_modifier mode (L _ mod@(HsModifier modPrintsAs ty)) mSuggestKind check_expect
         let suggestLinear' = case modPrintsAs of
               ModifierPrintsAs1 | not linearTypes -> SuggestLinear
               _ -> suggestLinear
-        diagnosticTc warn_unrecognised $ TcRnUnrecognisedModifier mod suggestLinear'
+        diagnosticTc warn_unrecognised $ TcRnUnrecognisedModifier mod' suggestLinear'
         pure Nothing
 
 tc_modifiers :: TcTyMode
@@ -1746,10 +1746,10 @@ tcInferTyApps_nosat mode orig_hs_ty fun orig_hs_args
 
     -- go_init just initialises the auxiliary
     -- arguments of the 'go' loop
-    go_init n fun all_args
-      = go n fun empty_subst fun_ki all_args
+    go_init n fun'' all_args
+      = go n fun'' empty_subst fun_ki all_args
       where
-        fun_ki = typeKind fun
+        fun_ki = typeKind fun''
            -- We do (typeKind fun) here, even though the caller
            -- knows the function kind, to absolutely guarantee
            -- INVARIANT for 'go'
@@ -1776,13 +1776,13 @@ tcInferTyApps_nosat mode orig_hs_ty fun orig_hs_args
     -- is apply 'fun' to an argument type.
 
     -- Dispatch on all_args first, for performance reasons
-    go n fun subst fun_ki all_args = case (all_args, tcSplitPiTy_maybe fun_ki) of
+    go n fun1 subst fun_ki all_args = case (all_args, tcSplitPiTy_maybe fun_ki) of
 
       ---------------- No user-written args left. We're done!
-      ([], _) -> return (fun, substTy subst fun_ki)
+      ([], _) -> return (fun1, substTy subst fun_ki)
 
       ---------------- HsArgPar: We don't care about parens here
-      (HsArgPar _ : args, _) -> go n fun subst fun_ki args
+      (HsArgPar _ : args, _) -> go n fun1 subst fun_ki args
 
       ---------------- HsTypeArg: a kind application (fun @ki)
       (HsTypeArg _ hs_ki_arg : hs_args, Just (ki_binder, inner_ki)) ->
@@ -1804,7 +1804,7 @@ tcInferTyApps_nosat mode orig_hs_ty fun orig_hs_args
                          tc_check_lhs_type arg_mode hs_ki_arg exp_kind
 
              ; traceTc "tcInferTyApps (vis kind app)" (ppr exp_kind)
-             ; (subst', fun') <- mkAppTyM subst fun ki_binder ki_arg
+             ; (subst', fun') <- mkAppTyM subst fun1 ki_binder ki_arg
              ; go (n+1) fun' subst' inner_ki hs_args }
 
         -- Attempted visible kind application (fun @ki), but fun_ki is
@@ -1834,7 +1834,7 @@ tcInferTyApps_nosat mode orig_hs_ty fun orig_hs_args
                 ; arg' <- addErrCtxt (FunAppCtxt (FunAppCtxtTy orig_hs_ty arg) n) $
                           tc_check_lhs_type mode arg exp_kind
                 ; traceTc "tcInferTyApps (vis normal app) 2" (ppr exp_kind)
-                ; (subst', fun') <- mkAppTyM subst fun ki_binder arg'
+                ; (subst', fun') <- mkAppTyM subst fun1 ki_binder arg'
                 ; go (n+1) fun' subst' inner_ki args }
 
           -- no binder; try applying the substitution, or infer another arrow in fun kind
@@ -1843,12 +1843,12 @@ tcInferTyApps_nosat mode orig_hs_ty fun orig_hs_args
            do { let arrows_needed = n_initial_val_args all_args
               ; co <- matchExpectedFunKind (HsTypeRnThing $ unLoc hs_ty) arrows_needed substed_fun_ki
 
-              ; fun' <- liftZonkM $ zonkTcType (fun `mkCastTy` co)
+              ; fun' <- liftZonkM $ zonkTcType (fun1 `mkCastTy` co)
                      -- This zonk is essential, to expose the fruits
                      -- of matchExpectedFunKind to the 'go' loop
 
               ; traceTc "tcInferTyApps (no binder)" $
-                   vcat [ ppr fun <+> dcolon <+> ppr fun_ki
+                   vcat [ ppr fun1 <+> dcolon <+> ppr fun_ki
                         , ppr arrows_needed
                         , ppr co
                         , ppr fun' <+> dcolon <+> ppr (typeKind fun')]
@@ -1859,14 +1859,14 @@ tcInferTyApps_nosat mode orig_hs_ty fun orig_hs_args
           = do { traceTc "tcInferTyApps (need to instantiate)"
                          (vcat [ ppr ki_binder, ppr subst])
                ; (subst', arg') <- tcInstInvisibleTyBinder subst ki_binder
-               ; go n (mkAppTy fun arg') subst' inner_ki all_args }
+               ; go n (mkAppTy fun1 arg') subst' inner_ki all_args }
                  -- Because tcInvisibleTyBinder instantiate ki_binder,
                  -- the kind of arg' will have the same shape as the kind
                  -- of ki_binder.  So we don't need mkAppTyM here.
 
         try_again_after_substing_or fallthrough
           | not (isEmptyTCvSubst subst)
-          = go n fun zapped_subst substed_fun_ki all_args
+          = go n fun1 zapped_subst substed_fun_ki all_args
           | otherwise
           = fallthrough
 
@@ -2142,13 +2142,13 @@ tcHsContext Nothing    = return []
 tcHsContext (Just cxt) = tc_hs_context typeLevelMode cxt
 
 tcLHsPredType :: LHsType GhcRn -> TcM PredType
-tcLHsPredType pred = tc_lhs_pred typeLevelMode pred
+tcLHsPredType pred' = tc_lhs_pred typeLevelMode pred'
 
 tc_hs_context :: TcTyMode -> LHsContext GhcRn -> TcM [PredType]
 tc_hs_context mode ctxt = mapM (tc_lhs_pred mode) (hsc_ctxt $ unLoc ctxt)
 
 tc_lhs_pred :: TcTyMode -> LHsType GhcRn -> TcM PredType
-tc_lhs_pred mode pred = tc_check_lhs_type mode pred constraintKind
+tc_lhs_pred mode pred' = tc_check_lhs_type mode pred' constraintKind
 
 ---------------------------
 tcTyVar :: Name -> TcM (TcType, TcKind)
@@ -2582,30 +2582,30 @@ kcCheckDeclHeader_cusk name flav
                      candidates `delCandidates` spec_req_tkvs
                      -- NB: 'inferred' comes back sorted in dependency order
 
-       ; (scoped_kvs, tc_bndrs, res_kind) <- liftZonkM $
-          do { scoped_kvs <- mapM zonkTyCoVarKind scoped_kvs      -- scoped_kvs and tc_bndrs are skolems,
-             ; tc_bndrs   <- mapM zonkTyCoVarBndrKind tc_bndrs    -- so zonkTyCoVarBndrKind suffices
-             ; res_kind   <- zonkTcType res_kind
-             ; return (scoped_kvs, tc_bndrs, res_kind) }
+       ; (scoped_kvs', tc_bndrs', res_kind') <- liftZonkM $
+          do { scoped_kvs'' <- mapM zonkTyCoVarKind scoped_kvs      -- scoped_kvs and tc_bndrs are skolems,
+             ; tc_bndrs''   <- mapM zonkTyCoVarBndrKind tc_bndrs    -- so zonkTyCoVarBndrKind suffices
+             ; res_kind''   <- zonkTcType res_kind
+             ; return (scoped_kvs'', tc_bndrs'', res_kind'') }
 
        ; let mentioned_kv_set = candidateKindVars candidates
-             specified        = scopedSort scoped_kvs
+             specified        = scopedSort scoped_kvs'
                                 -- NB: maintain the L-R order of scoped_kvs
 
              all_tcbs =  mkNamedTyConBinders Inferred  inferred
                       ++ mkNamedTyConBinders Specified specified
-                      ++ map (mkExplicitTyConBinder mentioned_kv_set) tc_bndrs
+                      ++ map (mkExplicitTyConBinder mentioned_kv_set) tc_bndrs'
 
              -- The user-written kind, before eta-expansion
              user_kind :: TcKind
-             user_kind = mkTyConKind all_tcbs res_kind
+             user_kind = mkTyConKind all_tcbs res_kind'
 
        -- Eta expand if necessary; we are building a PolyTyCon
-       ; (eta_tcbs, res_kind) <- maybeEtaExpandAlgTyCon flav skol_info all_tcbs res_kind
+       ; (eta_tcbs, res_kind1) <- maybeEtaExpandAlgTyCon flav skol_info all_tcbs res_kind'
 
-       ; let all_tv_prs = mkTyVarNamePairs (scoped_kvs ++ binderVars tc_bndrs)
+       ; let all_tv_prs = mkTyVarNamePairs (scoped_kvs' ++ binderVars tc_bndrs')
              final_tcbs = all_tcbs `chkAppend` eta_tcbs
-             tycon = mkTcTyCon name user_kind final_tcbs (length eta_tcbs) res_kind all_tv_prs
+             tycon = mkTcTyCon name user_kind final_tcbs (length eta_tcbs) res_kind1 all_tv_prs
                                True -- Make a PolyTcTyCon, fully generalised
                                flav
 
@@ -2624,16 +2624,16 @@ kcCheckDeclHeader_cusk name flav
               , text "mentioned_kv_set" <+> ppr mentioned_kv_set
               , text "kv_ns" <+> ppr kv_ns
               , text "hs_tvs" <+> ppr hs_tvs
-              , text "scoped_kvs" <+> ppr scoped_kvs
+              , text "scoped_kvs" <+> ppr scoped_kvs'
               , text "spec_req_tvs" <+> pprTyVars spec_req_tkvs
               , text "all_kinds" <+> ppr all_kinds
-              , text "tc_tvs" <+> pprTyVars (binderVars tc_bndrs)
-              , text "res_kind" <+> ppr res_kind
+              , text "tc_tvs" <+> pprTyVars (binderVars tc_bndrs')
+              , text "res_kind" <+> ppr res_kind1
               , text "inferred" <+> ppr inferred
               , text "specified" <+> ppr specified
               , text "final_tcbs" <+> ppr final_tcbs
               , text "mkTyConKind final_tc_bndrs res_kind"
-                <+> ppr (mkTyConKind final_tcbs res_kind)
+                <+> ppr (mkTyConKind final_tcbs res_kind1)
               , text "all_tv_prs" <+> ppr all_tv_prs ]
 
        ; return tycon }
@@ -2762,7 +2762,7 @@ kcCheckDeclHeader_sig sig_kind name flav
        ; (tclvl, wanted, (implicit_tvs, (skol_tcbs, skol_scoped_tvs, (extra_tcbs, tycon_res_kind))))
            <- pushLevelAndSolveEqualitiesX "kcCheckDeclHeader_sig" $  -- #16687
               bindImplicitTKBndrs_Q_Tv implicit_nms                $  -- Q means don't clone
-              matchUpSigWithDecl name sig_tcbs sig_res_kind hs_tv_bndrs $ \ excess_sig_tcbs sig_res_kind ->
+              matchUpSigWithDecl name sig_tcbs sig_res_kind hs_tv_bndrs $ \ excess_sig_tcbs sig_res_kind'' ->
               do { -- Kind-check the result kind annotation, if present:
                    --    data T a b :: res_ki where ...
                    --               ^^^^^^^^^
@@ -2772,7 +2772,7 @@ kcCheckDeclHeader_sig sig_kind name flav
                    -- Also see Note [Arity of type families and type synonyms]
                  ; res_kind :: ContextKind <- kc_res_ki
 
-                 ; let sig_res_kind' = mkTyConKind excess_sig_tcbs sig_res_kind
+                 ; let sig_res_kind' = mkTyConKind excess_sig_tcbs sig_res_kind''
 
                  ; traceTc "kcCheckDeclHeader_sig 2" $
                     vcat [ text "excess_sig_tcbs" <+> ppr excess_sig_tcbs
@@ -2788,7 +2788,7 @@ kcCheckDeclHeader_sig sig_kind name flav
                  -- See Note [Datatype return kinds]
                  ; if null excess_sig_tcbs || not (needsEtaExpansion flav)
                    then return ([],              sig_res_kind')
-                   else return (excess_sig_tcbs, sig_res_kind)
+                   else return (excess_sig_tcbs, sig_res_kind'')
           }
 
 
@@ -2809,8 +2809,8 @@ kcCheckDeclHeader_sig sig_kind name flav
         --    class UF kk (xb :: k)
         -- Here `k` and `kk` both denote the same variable; but only `k` is implicit
         -- Hence we need to add skol_scoped_tvs
-        ; implicit_tvs <- liftZonkM $ zonkTcTyVarsToTcTyVars implicit_tvs
-        ; let implicit_prs = implicit_nms `zip` implicit_tvs
+        ; implicit_tvs' <- liftZonkM $ zonkTcTyVarsToTcTyVars implicit_tvs
+        ; let implicit_prs = implicit_nms `zip` implicit_tvs'
               dup_chk_prs  = implicit_prs ++ mkTyVarNamePairs skol_scoped_tvs
         ; unless (null implicit_nms) $  -- No need if no implicit tyvars
           checkForDuplicateScopedTyVars dup_chk_prs
@@ -2897,10 +2897,10 @@ matchUpSigWithDecl name sig_tcbs sig_res_kind hs_bndrs thing_inside
            ; res <- thing_inside tcbs' (substTy subst' sig_res_kind)
            ; return ([], [], res) }
 
-    go _ [] hs_bndrs
-      = failWithTc (TcRnTooManyBinders sig_res_kind hs_bndrs)
+    go _ [] hs_bndrs''
+      = failWithTc (TcRnTooManyBinders sig_res_kind hs_bndrs'')
 
-    go subst (tcb : tcbs') hs_bndrs@(hs_bndr : hs_bndrs')
+    go subst (tcb : tcbs') hs_bndrs1@(hs_bndr : hs_bndrs')
       | zippable (binderFlag tcb) (hsTyVarBndrFlag (unLoc hs_bndr))
       = -- Visible TyConBinder, so match up with the hs_bndrs
         do { let Bndr tv vis = tcb
@@ -2912,9 +2912,9 @@ matchUpSigWithDecl name sig_tcbs sig_res_kind hs_bndrs thing_inside
                  subst' = extendTCvSubstWithClone subst tv tv'
            ; tc_hs_bndr (unLoc hs_bndr) (tyVarKind tv')
            ; traceTc "musd1" (ppr tcb $$ ppr hs_bndr $$ ppr tv')
-           ; (tcbs', tvs, res) <- tcExtendTyVarEnv [tv'] $
+           ; (tcbs'', tvs, res) <- tcExtendTyVarEnv [tv'] $
                                   go subst' tcbs' hs_bndrs'
-           ; return (Bndr tv' vis : tcbs', tv':tvs, res) }
+           ; return (Bndr tv' vis : tcbs'', tv':tvs, res) }
              -- We do a tcExtendTyVarEnv [tv'], so we return tv' in
              -- the list of lexically-scoped skolem type variables
 
@@ -2922,10 +2922,10 @@ matchUpSigWithDecl name sig_tcbs sig_res_kind hs_bndrs thing_inside
       = -- Invisible TyConBinder, so do not consume one of the hs_bndrs
         do { let (subst', tcb') = substTyConBinderX subst tcb
            ; traceTc "musd2" (ppr tcb $$ ppr hs_bndr $$ ppr tcb')
-           ; (tcbs', tvs, res) <- go subst' tcbs' hs_bndrs
+           ; (tcbs''', tvs, res) <- go subst' tcbs' hs_bndrs1
                    -- NB: pass on hs_bndrs unchanged; we do not consume a
                    --     HsTyVarBndr for an invisible TyConBinder
-           ; return (tcb' : tcbs', tvs, res) }
+           ; return (tcb' : tcbs''', tvs, res) }
                    -- Return `tvs`; no new lexically-scoped TyVars brought into scope
 
       | otherwise =
@@ -3470,8 +3470,8 @@ scopedSortOuter :: HsOuterTyVarBndrs flag GhcTc -> TcM (HsOuterTyVarBndrs flag G
 --     (zonking first so we can see the dependencies)
 -- /Explicit/ ones are already in the right order
 scopedSortOuter (HsOuterImplicit{hso_ximplicit = imp_tvs})
-  = do { imp_tvs <- zonkAndScopedSort imp_tvs
-       ; return (HsOuterImplicit { hso_ximplicit = imp_tvs }) }
+  = do { imp_tvs' <- zonkAndScopedSort imp_tvs
+       ; return (HsOuterImplicit { hso_ximplicit = imp_tvs' }) }
 scopedSortOuter bndrs@(HsOuterExplicit{})
   = -- No need to dependency-sort (or zonk) explicit quantifiers
     return bndrs
@@ -3550,8 +3550,8 @@ tcGadtConTyVarBndrs skol_info outer inner thing_inside
             tcOuterTKBndrs skol_info outer $
             tcExplicitTKBndrs skol_info (gadtTelescopeBndrs inner) $
             thing_inside
-       ; outer_bndrs <- scopedSortOuter outer_bndrs
-       ; let outer_tvbs = tyVarSpecToBinders (outerTyVarBndrs outer_bndrs)
+       ; outer_bndrs' <- scopedSortOuter outer_bndrs
+       ; let outer_tvbs = tyVarSpecToBinders (outerTyVarBndrs outer_bndrs')
        ; return (outer_tvbs ++ inner_tvbs, a) }
 
 --------------------------------------
@@ -3662,7 +3662,7 @@ bindExplicitTKBndrsX skol_mode@(SM { sm_parent = check_parent, sm_kind = ctxt_ki
 
     go [] = do { res <- thing_inside
                ; return ([], res) }
-    go (L _ hs_tv : hs_tvs)
+    go (L _ hs_tv : hs_tvs')
        = do { lcl_env <- getLclTypeEnv
             ; tv <- tc_hs_bndr lcl_env hs_tv
             -- Extend the environment as we go, in case a binder
@@ -3671,7 +3671,7 @@ bindExplicitTKBndrsX skol_mode@(SM { sm_parent = check_parent, sm_kind = ctxt_ki
             -- NB: tv's Name may differ from hs_tv's
             -- See Note [Cloning for type variable binders]
             ; (tvs,res) <- tcExtendNameTyVarEnv (mk_tvb_pairs hs_tv tv) $
-                           go hs_tvs
+                           go hs_tvs'
             ; return (Bndr tv (hsTyVarBndrFlag hs_tv):tvs, res) }
 
     tc_hs_bndr :: TcTypeEnv -> HsTyVarBndr flag GhcRn -> TcM TcTyVar
@@ -3713,7 +3713,7 @@ mk_tvb_pairs tvb tv =
 
 newTyVarBndr :: SkolemMode -> Name -> Kind -> TcM TcTyVar
 newTyVarBndr (SM { sm_clone = clone, sm_tvtv = tvtv }) name kind
-  = do { name <- case clone of
+  = do { name' <- case clone of
               True -> do { uniq <- newUnique
                          ; return (setNameUnique name uniq) }
               False -> return name
@@ -3722,7 +3722,7 @@ newTyVarBndr (SM { sm_clone = clone, sm_tvtv = tvtv }) name kind
                  SMDSkolemTv skol_info ->
                   do { lvl <- getTcLevel
                      ; return (SkolemTv skol_info lvl False) }
-       ; return (mkTcTyVar name kind details) }
+       ; return (mkTcTyVar name' kind details) }
 
 --------------------------------------
 --    Implicit tyvar binders
@@ -3929,12 +3929,12 @@ bindTyClTyVarsAndZonk tycon_name thing_inside
 
 zonkAndScopedSort :: [TcTyVar] -> TcM [TcTyVar]
 zonkAndScopedSort spec_tkvs
-  = do { spec_tkvs <- liftZonkM $ zonkTcTyVarsToTcTyVars spec_tkvs
+  = do { spec_tkvs' <- liftZonkM $ zonkTcTyVarsToTcTyVars spec_tkvs
          -- Zonk the kinds, so that we can do the dependency analysis
 
        -- Do a stable topological sort, following
        -- Note [Ordering of implicit variables] in GHC.Rename.HsType
-       ; return (scopedSort spec_tkvs) }
+       ; return (scopedSort spec_tkvs') }
 
 -- | Generalize some of the free variables in the given type.
 -- All such variables should be *kind* variables; any type variables
@@ -4133,21 +4133,21 @@ splitTyConKind skol_info in_scope avoid_occs kind
               details = SkolemTv skol_info (pushTcLevel lvl) False
                         -- As always, allocate skolems one level in
 
-              go occs uniqs subst acc kind
-                = case splitPiTy_maybe kind of
-                    Nothing -> (reverse acc, substTy subst kind)
+              go occs uniqs subst'' acc kind''
+                = case splitPiTy_maybe kind'' of
+                    Nothing -> (reverse acc, substTy subst'' kind'')
 
                     Just (Anon arg af, kind')
                       -> assert (af == FTF_T_T) $
                          go occs' uniqs' subst' (tcb : acc) kind'
                       where
                         tcb    = Bndr tv AnonTCB
-                        arg'   = substTy subst (scaledThing arg)
+                        arg'   = substTy subst'' (scaledThing arg)
                         name   = mkInternalName uniq occ loc
                         tv     = mkTcTyVar name arg' details
-                        subst' = extendSubstInScope subst tv
+                        subst' = extendSubstInScope subst'' tv
                         (uniq,uniqs') = case uniqs of
-                            uniq:uniqs' -> (uniq,uniqs')
+                            uniq':uniqs'' -> (uniq',uniqs'')
                             _           -> panic "impossible"
                         Inf occ occs' = occs
 
@@ -4156,7 +4156,7 @@ splitTyConKind skol_info in_scope avoid_occs kind
                       where
                         tcb           = Bndr tv' (NamedTCB vis)
                         tc_tyvar      = mkTcTyVar (tyVarName tv) (tyVarKind tv) details
-                        (subst', tv') = substTyVarBndr subst tc_tyvar
+                        (subst', tv') = substTyVarBndr subst'' tc_tyvar
 
         ; return (go new_occs new_uniqs subst [] kind) }
 
@@ -4376,10 +4376,10 @@ tcHsPartialSigType
          , TcType )           -- Tau part
 -- See Note [Checking partial type signatures]
 tcHsPartialSigType ctxt sig_ty
-  | HsWC { hswc_ext  = sig_wcs, hswc_body = sig_ty } <- sig_ty
-  , L _ (HsSig{sig_bndrs = hs_outer_bndrs, sig_body = body_ty}) <- sig_ty
+  | HsWC { hswc_ext  = sig_wcs, hswc_body = sig_ty' } <- sig_ty
+  , L _ (HsSig{sig_bndrs = hs_outer_bndrs, sig_body = body_ty}) <- sig_ty'
   , (hs_ctxt, hs_tau) <- splitLHsQualTy body_ty
-  = addSigCtxt ctxt (UserLHsSigType sig_ty) $
+  = addSigCtxt ctxt (UserLHsSigType sig_ty') $
     do { mode <- mkHoleMode TypeLevel HM_Sig
        ; (outer_bndrs, (wcs, wcx, theta, tau))
             <- solveEqualities "tcHsPartialSigType" $
@@ -4399,8 +4399,8 @@ tcHsPartialSigType ctxt sig_ty
                   ; return (wcs, wcx, theta, tau) }
 
        ; traceTc "tcHsPartialSigType 2" empty
-       ; outer_bndrs <- scopedSortOuter outer_bndrs
-       ; let outer_tv_bndrs = outerTyVarBndrs outer_bndrs
+       ; outer_bndrs' <- scopedSortOuter outer_bndrs
+       ; let outer_tv_bndrs = outerTyVarBndrs outer_bndrs'
        ; traceTc "tcHsPartialSigType 3" empty
 
          -- No kind-generalization here:
@@ -4419,7 +4419,7 @@ tcHsPartialSigType ctxt sig_ty
          --    f :: forall a. T (a,_)
          -- We must instantiate the `forall b` just as we do the `forall a`!
          -- Missing this led to #21667.
-       ; (tv_prs', theta', tau) <- tcInstTypeBndrs tau
+       ; (tv_prs', theta', tau') <- tcInstTypeBndrs tau
 
          -- We return a proper (Name,InvisTVBinder) environment, to be sure that
          -- we bring the right name into scope in the function body.
@@ -4432,18 +4432,18 @@ tcHsPartialSigType ctxt sig_ty
        -- Zonk, so that any nested foralls can "see" their occurrences
        -- See Note [Checking partial type signatures], and in particular
        -- Note [Levels for wildcards]
-       ; (tv_prs, theta, tau) <- liftZonkM $
-         do { tv_prs <- mapSndM zonkInvisTVBinder (tv_prs ++ tv_prs')
-            ; theta  <- mapM    zonkTcType        (theta ++ theta')
-            ; tau    <- zonkTcType                tau
-            ; return (tv_prs, theta, tau) }
+       ; (tv_prs'', theta'', tau'') <- liftZonkM $
+         do { tv_prs1 <- mapSndM zonkInvisTVBinder (tv_prs ++ tv_prs')
+            ; theta1  <- mapM    zonkTcType        (theta ++ theta')
+            ; tau1    <- zonkTcType                tau'
+            ; return (tv_prs1, theta1, tau1) }
 
       -- NB: checkValidType on the final inferred type will be
       --     done later by checkInferredPolyId.  We can't do it
       --     here because we don't have a complete type to check
 
-       ; traceTc "tcHsPartialSigType" (ppr tv_prs)
-       ; return (wcs, wcx, tv_prs, theta, tau) }
+       ; traceTc "tcHsPartialSigType" (ppr tv_prs'')
+       ; return (wcs, wcx, tv_prs'', theta'', tau'') }
 
 tcPartialContext :: TcTyMode -> Maybe (LHsContext GhcRn) -> TcM (TcThetaType, Maybe TcType)
 tcPartialContext _ Nothing = return ([], Nothing)
@@ -4670,25 +4670,25 @@ tc_bndr_in_pat bndr wcs imp_ns expected_kind = do
       pure ([], mk_tvb_pairs bndr tv, mkTyVarTy tv)
     HsBndrKind _ ki -> do
       tkv_prs <- mapM new_implicit_tv imp_ns
-      wcs <- addTypeCtxt ki              $
+      wcs' <- addTypeCtxt ki              $
              solveEqualities "tc_bndr_in_pat" $
                -- See Note [Failure in local type signatures]
                -- and c.f #16033
-             bindNamedWildCardBinders wcs $ \ wcs ->
+             bindNamedWildCardBinders wcs $ \ wcs'' ->
              tcExtendNameTyVarEnv tkv_prs $
              do { tcHsTvbKind bvar ki expected_kind
-                ; pure wcs }
+                ; pure wcs'' }
 
-      mapM_ emitNamedTypeHole wcs
+      mapM_ emitNamedTypeHole wcs'
 
       traceTc "tc_bndr_in_pat 2" $ vcat
         [ text "expected_kind" <+> ppr expected_kind
-        , text "wcs" <+> ppr wcs
+        , text "wcs" <+> ppr wcs'
         , text "(name,tv)" <+>  ppr (name,tv)
         , text "tkv_prs" <+> ppr tkv_prs]
 
       let tvb_prs = mk_tvb_pairs bndr tv
-      pure (wcs, tvb_prs ++ tkv_prs, mkTyVarTy tv)
+      pure (wcs', tvb_prs ++ tkv_prs, mkTyVarTy tv)
   where
     new_implicit_tv name
       = do { kind <- newMetaKindVar
@@ -4716,18 +4716,18 @@ tc_type_in_pat ctxt mb_skol hole_mode hs_ty wcs ns ctxt_kind
     do { tkvs <- mapM new_implicit_tv ns
        ; let tkv_prs = ns `zip` tkvs
        ; mode <- mkHoleMode TypeLevel hole_mode
-       ; (wcs, ty)
+       ; (wcs', ty)
             <- addTypeCtxt hs_ty                $
                solveEqualities "tc_type_in_pat" $
                  -- See Note [Failure in local type signatures]
                  -- and c.f #16033
-               bindNamedWildCardBinders wcs $ \ wcs ->
+               bindNamedWildCardBinders wcs $ \ wcs'' ->
                tcExtendNameTyVarEnv tkv_prs $
                do { ek <- newExpectedKind ctxt_kind
                   ; ty <- tc_check_lhs_type mode hs_ty ek
-                  ; return (wcs, ty) }
+                  ; return (wcs'', ty) }
 
-        ; mapM_ emitNamedTypeHole wcs
+        ; mapM_ emitNamedTypeHole wcs'
 
           -- ty might have tyvars that are at a higher TcLevel (if hs_ty
           -- contains a forall). Promote these.
@@ -4736,11 +4736,11 @@ tc_type_in_pat ctxt mb_skol hole_mode hs_ty wcs ns ctxt_kind
           -- to a's kind, which will be a metavariable.
           -- kindGeneralizeNone does this:
         ; kindGeneralizeNone ty
-        ; ty <- liftZonkM $ zonkTcType ty
-        ; checkValidType ctxt ty
+        ; ty' <- liftZonkM $ zonkTcType ty
+        ; checkValidType ctxt ty'
 
         ; traceTc "tc_type_in_pat" (ppr tkv_prs)
-        ; return (wcs, tkv_prs, ty) }
+        ; return (wcs', tkv_prs, ty') }
   where
     new_implicit_tv name
       = do { kind <- newMetaKindVar
@@ -4911,7 +4911,7 @@ tc_lhs_kind_sig mode ctxt hs_kind
        ; traceTc "tcLHsKindSig" (ppr hs_kind $$ ppr kind)
        -- No generalization:
        ; kindGeneralizeNone kind
-       ; kind <- liftZonkM $ zonkTcType kind
+       ; kind' <- liftZonkM $ zonkTcType kind
          -- This zonk is very important in the case of higher rank kinds
          -- E.g. #13879    f :: forall (p :: forall z (y::z). <blah>).
          --                          <more blah>
@@ -4919,9 +4919,9 @@ tc_lhs_kind_sig mode ctxt hs_kind
          --      it's crucial that the kind we instantiate is fully zonked,
          --      else we may fail to substitute properly
 
-       ; checkValidType ctxt kind
-       ; traceTc "tcLHsKindSig2" (ppr kind)
-       ; return kind }
+       ; checkValidType ctxt kind'
+       ; traceTc "tcLHsKindSig2" (ppr kind')
+       ; return kind' }
 
 promotionErr :: Name -> PromotionErr -> TcM a
 promotionErr name err

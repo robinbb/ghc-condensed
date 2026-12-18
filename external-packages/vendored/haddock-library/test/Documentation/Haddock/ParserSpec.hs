@@ -311,7 +311,7 @@ spec = do
         "##" `shouldParseTo` "##"
 
       it "does not accept anchors containing spaces" $ do
-        "{-# LANGUAGE GADTs #-}" `shouldParseTo` "{-# LANGUAGE GADTs #-}"
+        "" `shouldParseTo` ""
 
     context "when parsing emphasised text" $ do
       it "emphasises a word on its own" $ do

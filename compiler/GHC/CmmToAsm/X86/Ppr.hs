@@ -307,7 +307,7 @@ pprAlign platform alignment
         = line $ text ".align " <> int (alignmentOn platform)
   where
         bytes = alignmentBytes alignment
-        alignmentOn platform = if platformOS platform == OSDarwin
+        alignmentOn platform' = if platformOS platform' == OSDarwin
                                then log2 bytes
                                else      bytes
 
@@ -611,18 +611,18 @@ pprDataItem config lit =
         _ -> panic "pprDataItem: non-scalar format"
 
       lit_items :: Format -> CmmLit -> [(Format, Line doc)]
-      lit_items fmt lit = case fmt of
+      lit_items fmt lit' = case fmt of
         II64
           | OSDarwin <- platformOS platform
           , target32Bit platform
-          -> (II32, ) <$> pprAsII32x2 lit
+          -> (II32, ) <$> pprAsII32x2 lit'
         FF32
-          | CmmFloat f _ <- lit
+          | CmmFloat f _ <- lit'
           , litFloatingIsNonStandardNaN LitFloat f
           , let w32 = castFloatToWord32 (litFloatingToHostFloat f)
           -> [(II32, ppr_lit (CmmInt (fromIntegral w32) W32))]
         FF64
-          | CmmFloat f _ <- lit
+          | CmmFloat f _ <- lit'
           , litFloatingIsNonStandardNaN LitDouble f
           , let w64 = castDoubleToWord64 (litFloatingToHostDouble f)
                 ilit = CmmInt (fromIntegral w64) W64
@@ -632,11 +632,11 @@ pprDataItem config lit =
                 | otherwise
                 -> [(II64, ppr_lit ilit)]
         VecFormat _ sFmt
-          | CmmVec elts <- lit
+          | CmmVec elts <- lit'
           -> concatMap (lit_items (scalarFormatFormat sFmt)) elts
           | otherwise
-          -> pprPanic "X86 pprDataItem VecFormat" (ppr lit)
-        _ -> [(fmt, ppr_lit lit)]
+          -> pprPanic "X86 pprDataItem VecFormat" (ppr lit')
+        _ -> [(fmt, ppr_lit lit')]
 
 asmComment :: IsLine doc => doc -> doc
 asmComment c = whenPprDebug $ text "# " <> c
@@ -892,10 +892,10 @@ pprInstr platform i = case i of
            (OpImm (ImmInteger mask), OpReg dstReg)
              | 0 <= mask && mask < 128 -> minSizeOfReg platform dstReg
            _ -> format
-          minSizeOfReg platform (RegReal (RealRegSingle i))
-            | target32Bit platform && i <= 3        = II8  -- al, bl, cl, dl
-            | target32Bit platform && i <= 7        = II16 -- si, di, bp, sp
-            | not (target32Bit platform) && i <= 15 = II8  -- al .. r15b
+          minSizeOfReg platform' (RegReal (RealRegSingle i'))
+            | target32Bit platform' && i' <= 3        = II8  -- al, bl, cl, dl
+            | target32Bit platform' && i' <= 7        = II16 -- si, di, bp, sp
+            | not (target32Bit platform') && i' <= 15 = II8  -- al .. r15b
           minSizeOfReg _ _ = format                 -- other
 
    PUSH format op
@@ -1025,8 +1025,8 @@ pprInstr platform i = case i of
       -> pprX87 g (hcat [gtab, text "fstp", pprFormat_x87 fmt, gsp, pprAddr platform addr])
 
    -- Atomics
-   LOCK i
-      -> line (text "\tlock") $$ pprInstr platform i
+   LOCK i''
+      -> line (text "\tlock") $$ pprInstr platform i''
 
    MFENCE
       -> line $ text "\tmfence"
@@ -1211,14 +1211,14 @@ pprInstr platform i = case i of
    pprX87Instr _ = panic "X86.Ppr.pprX87Instr: no match"
 
    pprDollImm :: Imm -> Line doc
-   pprDollImm i = text "$" <> pprImm platform i
+   pprDollImm i1 = text "$" <> pprImm platform i1
 
 
    pprOperand :: Platform -> Format -> Operand -> Line doc
-   pprOperand platform f op = case op of
-      OpReg r   -> pprReg platform f r
-      OpImm i   -> pprDollImm i
-      OpAddr ea -> pprAddr platform ea
+   pprOperand platform'' f op = case op of
+      OpReg r   -> pprReg platform'' f r
+      OpImm i2   -> pprDollImm i2
+      OpAddr ea -> pprAddr platform'' ea
 
 
    pprMnemonic_  :: Line doc -> Line doc

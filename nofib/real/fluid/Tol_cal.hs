@@ -32,4 +32,4 @@ tol_cal x dif jcb_itn =
         x_abs_max = maximum (map abs x)
         x_sq_sum = sq_sum x
         abs_dif = map abs dif
-        sq_sum = \y -> sum (map (\x->x*x) y)
+        sq_sum = \y -> sum (map (\x'->x'*x') y)

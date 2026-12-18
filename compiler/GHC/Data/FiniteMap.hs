@@ -13,7 +13,7 @@ import Data.Map (Map)
 import qualified Data.Map as Map
 
 insertList :: Ord key => [(key,elt)] -> Map key elt -> Map key elt
-insertList xs m = foldl' (\m (k, v) -> Map.insert k v m) m xs
+insertList xs m = foldl' (\m' (k, v) -> Map.insert k v m') m xs
 
 insertListWith :: Ord key
                => (elt -> elt -> elt)

@@ -25,7 +25,7 @@ evalGraph :: forall stmt exp m .
             -> (Label -> CmmExpr -> exp)
             -> CmmGraph
             -> m ()
-evalGraph stmt exp g = run (g_entry g)
+evalGraph stmt exp' g = run (g_entry g)
   where GMany NothingO blockmap NothingO = g_graph g
         run :: Label -> m ()
         run label = do
@@ -33,10 +33,10 @@ evalGraph stmt exp g = run (g_entry g)
           case lastNode (blockOf label) of
             CmmBranch l -> run l
             CmmCondBranch e t f _ -> do
-                      b <- evalPredicate @stmt @exp (exp label e)
+                      b <- evalPredicate @stmt @exp (exp' label e)
                       run (if b then t else f)
             CmmSwitch e targets -> do
-                      i <- evalEnum @stmt @exp (exp label e) $
+                      i <- evalEnum @stmt @exp (exp' label e) $
                            extendRight $ switchTargetsRange targets
                       run $ labelIn i targets
 

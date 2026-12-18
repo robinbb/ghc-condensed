@@ -29,10 +29,10 @@ initStaticPtrs ptrs = mconcat <$> mapM initStatic ptrs
     -- Static pointer bindings are exported, so we can construct the symbol
     -- directly from the Name's module and OccName.
     varForName :: Name -> G JStgExpr
-    varForName n = do
-      case nameModule_maybe n of
+    varForName n' = do
+      case nameModule_maybe n' of
         Just m  -> do
-          let sym = mkJsSymbol True m (occNameMangledFS (nameOccName n))
+          let sym = mkJsSymbol True m (occNameMangledFS (nameOccName n'))
           pure (ValExpr (JVar (name sym)))
         Nothing ->
           -- Shouldn't happen for SPT entries

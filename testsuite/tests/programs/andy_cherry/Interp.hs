@@ -106,10 +106,10 @@
        | maybe (error "head: empty list") NE.head (NE.nonEmpty tag) == '(' && take 2 (reverse tag) == ":)" && length rest > 1 =
        getCurrColour                           `thenP` \ col ->
        let 
-           invert Black r   = r -- because the move has *already* happened
+           invert Black r'   = r' -- because the move has *already* happened
            invert _ "0.00"  = "0.00"   -- don't negate 0
-           invert _ ('-':r) = r
-           invert _ r       = '-':r
+           invert _ ('-':r'') = r''
+           invert _ r1       = '-':r1
        in 
        pgnInterp (LeftRBToken:map SymbolToken (take (length rest-1) rest)
                ++ [CommentToken ["Score:",invert col n],RightRBToken] ++ r)
@@ -141,10 +141,10 @@
        updateBoard new_brd     `thenP'`
        consP (QuantumMove mv ch "" new_brd) rest
  pgnInterp (LeftRBToken:rest) =
-       getAnalysis rest 0 []   `thenP` \ (anal,rest) -> 
+       getAnalysis rest 0 []   `thenP` \ (anal,rest') -> 
        (undoBoard              `thenP'`
        pgnInterp anal)         `thenP` \ anal' ->
-       consP (QuantumAnalysis anal') rest
+       consP (QuantumAnalysis anal') rest'
  pgnInterp [] = returnP []
  pgnInterp toks = failP ("when reading: " 
                ++ unwords (map userFormat (take 10 toks)))

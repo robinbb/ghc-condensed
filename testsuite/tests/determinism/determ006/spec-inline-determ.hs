@@ -44,7 +44,7 @@ foo n =
   go (Just n) (Just (6::Int))
   where
   go Nothing (Just x) = go (Just 10) (Just x)
-  go (Just n) (Just x)
-    | n <= 0    = 0
-    | otherwise = go (Just (n-1)) (Just x)
+  go (Just n') (Just x)
+    | n' <= 0    = 0
+    | otherwise = go (Just (n'-1)) (Just x)
   go _ _ = error "go: unexpected arguments"

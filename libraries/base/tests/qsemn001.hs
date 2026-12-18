@@ -54,8 +54,8 @@ semn = do
   signal q 2
   b <-  takeMVar c
   signal q 3
-  c <-  takeMVar c
-  [a,b,c] @?= "abc"
+  c'' <-  takeMVar c
+  [a,b,c''] @?= "abc"
 
 semn2 :: Assertion
 semn2 = do
@@ -70,8 +70,8 @@ semn2 = do
   signal q 6
   a <-  takeMVar c
   b <-  takeMVar c
-  c <-  takeMVar c
-  sort [a,b,c] @?= "abc"
+  c'' <-  takeMVar c
+  sort [a,b,c''] @?= "abc"
 
 semn3 :: Assertion
 semn3 = do
@@ -92,8 +92,8 @@ semn3 = do
   d @?= True
   signal q 1
   threadDelay 10000
-  d <-  isEmptyMVar c
-  d @?= True
+  d' <-  isEmptyMVar c
+  d' @?= True
   signal q 2
   x <-  takeMVar c
   x @?= 'c'

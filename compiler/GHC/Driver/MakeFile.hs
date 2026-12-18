@@ -312,12 +312,12 @@ findDependency hsc_env imp include_pkg_deps = do
         | otherwise
         -> return (Right Nothing)
 
-    fail ->
+    fail' ->
       return $
         Left $
           mkPlainErrorMsgEnvelope srcloc $
           GhcDriverMessage $ DriverInterfaceError $
-             (Can'tFindInterface (cannotFindModule hsc_env mod_name fail) (LookingForModule mod_name is_boot))
+             (Can'tFindInterface (cannotFindModule hsc_env mod_name fail') (LookingForModule mod_name is_boot))
   where
     L srcloc mod_name = ui_mod_name imp
     is_boot           = ui_boot imp

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wall -Wno-name-shadowing #-}
+{-# OPTIONS_GHC -Wall #-}
 
 module T10625 where
 

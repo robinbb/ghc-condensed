@@ -62,7 +62,7 @@ gHC_INTERNAL_UNSAFE_COERCE          = mkGhcInternalModule (fsLit "GHC.Internal.U
 -- rules. GHC never loads their interfaces on account of a wired-in thing.
 -- See Note [Loading instances for wired-in things] in GHC.Iface.Load.
 isWiredInOnlyModule :: Module -> Bool
-isWiredInOnlyModule mod = mod == gHC_INTERNAL_BOX
+isWiredInOnlyModule mod' = mod' == gHC_INTERNAL_BOX
 
 rOOT_MAIN :: Module
 rOOT_MAIN       = mkMainModule (fsLit ":Main") -- Root module for initialisation

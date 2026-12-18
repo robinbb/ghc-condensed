@@ -275,7 +275,7 @@ downsweep hsc_env diag_wrapper msg old_summaries maybe_base_graph excl_mods allo
                                       (hsc_HUG hsc_env)
 
        let all_nodes = downsweep_nodes ++ unit_nodes
-       let all_errs = downsweep_errs ++ other_errs
+       let all_errs' = downsweep_errs ++ other_errs
 
        let logger = hsc_logger hsc_env
            tmpfs = hsc_tmpfs hsc_env
@@ -285,7 +285,7 @@ downsweep hsc_env diag_wrapper msg old_summaries maybe_base_graph excl_mods allo
        -- See Note [-fno-code mode] #8025
        th_configured_nodes <- enableCodeGenForTH logger tmpfs unit_env all_nodes
 
-       return (all_errs, th_configured_nodes)
+       return (all_errs', th_configured_nodes)
     _  -> return (all_errs, emptyMG)
   where
     -- Dependencies arising on a unit (backpack and module linking deps)
@@ -479,8 +479,8 @@ downsweepFromRootNodes hsc_env summ_cache imps_cache maybe_base_graph excl_mods 
      return (downsweep_errs, downsweep_nodes)
   where
     getHomeUnitInstantiations :: HscEnv -> [(UnitId, InstantiatedUnit)]
-    getHomeUnitInstantiations hsc_env = HUG.unitEnv_foldWithKey
-      (\nodes uid hue -> nodes ++  instantiationNodes uid (homeUnitEnv_units hue)) [] (hsc_HUG hsc_env)
+    getHomeUnitInstantiations hsc_env' = HUG.unitEnv_foldWithKey
+      (\nodes uid hue -> nodes ++  instantiationNodes uid (homeUnitEnv_units hue)) [] (hsc_HUG hsc_env')
 
     -- In a root module, the filename is allowed to diverge from the module
     -- name, so we have to check that there aren't multiple root files
@@ -521,10 +521,10 @@ mkModSummaryCache summs = foldl' (flip (uncurry addModSummaryCache)) M.empty sum
 addModSummaryCache :: ModSummary -> SummProvenance -> ModSummaryCacheMap -> ModSummaryCacheMap
 addModSummaryCache ms pr fe = upd_fe fe
   where
-    upd_fe fe
+    upd_fe fe'
       | Just src_fn_os <- ml_hs_file_ospath (ms_location ms)
-      = M.insert (ms_unitid ms, src_fn_os) (Right (ms, pr)) fe
-      | otherwise = fe
+      = M.insert (ms_unitid ms, src_fn_os) (Right (ms, pr)) fe'
+      | otherwise = fe'
 
 modifySummCache :: ModSummaryCache -> (ModSummaryCacheMap -> ModSummaryCacheMap) -> IO ()
 modifyImpsCache :: ImportsCache    -> (ImportsCacheMap    -> ImportsCacheMap)    -> IO ()
@@ -594,16 +594,16 @@ instance Outputable DownsweepNode where
     DSMod (ModuleNodeFixed key _) -> text "DSModF" <+> ppr key
     DSUnit{node_uid} -> text "DSUnit" <+> ppr node_uid
     DSInst{instantiated_ud} -> text "DSInst" <+> ppr instantiated_ud
-    DSInteractive mod ii    -> text "DSInteractive" <+> ppr mod <+> ppr ii
+    DSInteractive mod' ii    -> text "DSInteractive" <+> ppr mod' <+> ppr ii
 
 -- | They key by which to cache previously visited 'DownsweepNode's
 dsNodeInfoKey :: DownsweepNode -> NodeKey
 dsNodeInfoKey = \case
   DSMod (ModuleNodeCompile ms)  -> NodeKey_Module (msKey ms)
-  DSMod (ModuleNodeFixed mod _) -> NodeKey_Module mod
+  DSMod (ModuleNodeFixed mod' _) -> NodeKey_Module mod'
   DSUnit{node_uid}              -> NodeKey_ExternalUnit node_uid
   DSInst{instantiated_ud}       -> NodeKey_Unit instantiated_ud
-  DSInteractive mod _imps       -> NodeKey_Module $ moduleToMnk mod NotBoot
+  DSInteractive mod'' _imps       -> NodeKey_Module $ moduleToMnk mod'' NotBoot
 
 dsNodeExpand :: DownsweepNode -> DownsweepM (NodeRes (ModuleGraphNode, [DownsweepNode]))
 dsNodeExpand = \case
@@ -657,14 +657,14 @@ expandModuleSummary ms = do -- Didn't work out what the imports mean yet, now do
           , [DSMod s] )
 
     calcDeps :: ModSummary -> [UnresolvedImport PkgQual]
-    calcDeps ms =
+    calcDeps ms' =
       -- Add a dependency on the HsBoot file if it exists
       -- This gets passed to the loopImports function which just ignores it if it
       -- can't be found.
-      [ self_boot | NotBoot <- [isBootSummary ms] ] ++
-      [ e | e <- ms_imps ms ]
+      [ self_boot | NotBoot <- [isBootSummary ms'] ] ++
+      [ e | e <- ms_imps ms' ]
       where
-        self_boot = (generatedImport FromSelfBoot (noLoc (ms_mod_name ms)))
+        self_boot = (generatedImport FromSelfBoot (noLoc (ms_mod_name ms')))
                       { ui_boot = IsBoot }
 
 -- | Expand a 'ModuleNodeFixed' node
@@ -695,12 +695,12 @@ expandFixedModuleNode key loc = do
       M.Failed {} ->
         pure NSkip
   where
-    mk_dep hsc_env (Left key) = do
+    mk_dep hsc_env (Left key') = do
       -- Like expandImports, but we already know exactly which module we are looking for.
-      read_result <- liftIO $ findExactModule hsc_env (mnkToInstalledModule key) (mnkIsBoot key)
+      read_result <- liftIO $ findExactModule hsc_env (mnkToInstalledModule key') (mnkIsBoot key')
       case read_result of
-        InstalledFound loc -> do
-          pure $ Just $ DSMod (ModuleNodeFixed key loc)
+        InstalledFound loc' -> do
+          pure $ Just $ DSMod (ModuleNodeFixed key' loc')
         _otherwise ->
           -- If the finder fails, just keep going, there will be another
           -- error later when we try to expand this dependency.
@@ -712,7 +712,7 @@ expandFixedModuleNode key loc = do
       pure (Just DSUnit{node_uid=uid_dep, home_context_uid=home_uid})
 
     mkFixedEdge :: Either ModNodeKeyWithUid UnitId -> NodeKey
-    mkFixedEdge (Left key)  = NodeKey_Module key
+    mkFixedEdge (Left key'')  = NodeKey_Module key''
     mkFixedEdge (Right uid) = NodeKey_ExternalUnit uid
 
     ifaceDeps :: Dependencies -> [Either ModNodeKeyWithUid UnitId]
@@ -767,15 +767,15 @@ expandInteractiveImports imod imps = do
           UnresolvedImport { ui_boot = is_boot } = imp
       in do
         let home_unit = ue_unitHomeUnit unitId (hsc_unit_env hsc_env)
-        let k _ loc mod =
-              let key = moduleToMnk mod is_boot
-              in return $ FoundHome (ModuleNodeFixed key loc)
+        let k _ loc mod' =
+              let key' = moduleToMnk mod' is_boot
+              in return $ FoundHome (ModuleNodeFixed key' loc)
 
         found <- liftIO $ summariseModuleDispatch k hsc_env imps_cache home_unit imp []
         case found of
           -- Case 1: Home modules have to already be in the cache.
-          FoundHome (ModuleNodeFixed mod _) -> do
-            let edge = NodeKey_Module mod
+          FoundHome (ModuleNodeFixed mod'' _) -> do
+            let edge = NodeKey_Module mod''
             -- Note: Does not perform any further downsweep as the module must already be in the cache.
             return (Just edge, [])
           -- Case 2: External units may not be in the cache, if we haven't already initialised the
@@ -816,13 +816,13 @@ downsweepSummarise home_unit imp maybe_buf = do
 multiRootsErr :: SourceErrorContext -> NE.NonEmpty ModuleNodeInfo -> IO ()
 multiRootsErr sec (summ1 NE.:| summs)
   = throwOneError sec $ fmap GhcDriverMessage $
-    mkPlainErrorMsgEnvelope noSrcSpan $ DriverDuplicatedModuleDeclaration mod files
+    mkPlainErrorMsgEnvelope noSrcSpan $ DriverDuplicatedModuleDeclaration mod' files
   where
-    mod = moduleNodeInfoModule summ1
+    mod' = moduleNodeInfoModule summ1
     files = mapMaybe (ml_hs_file . moduleNodeInfoLocation) (summ1:summs)
 
 moduleNotFoundErr :: UnitId -> ModuleName -> DriverMessages
-moduleNotFoundErr uid mod = singleMessage $ mkPlainErrorMsgEnvelope noSrcSpan (DriverModuleNotFound uid mod)
+moduleNotFoundErr uid mod' = singleMessage $ mkPlainErrorMsgEnvelope noSrcSpan (DriverModuleNotFound uid mod')
 
 -- | Collect the instantiations of dependencies to create 'InstantiationNode' work graph nodes.
 -- These are used to represent the type checking that is done after
@@ -835,9 +835,9 @@ instantiationNodes uid unit_state = map (uid,) iuids_to_check
     iuids_to_check =
       nubSort $ concatMap (goUnitId . fst) (explicitUnits unit_state)
      where
-      goUnitId uid =
+      goUnitId uid' =
         [ recur
-        | VirtUnit indef <- [uid]
+        | VirtUnit indef <- [uid']
         , inst <- instUnitInsts indef
         , recur <- (indef :) $ goUnitId $ moduleUnit $ snd inst
         ]
@@ -1467,13 +1467,13 @@ summariseFile hsc_env' home_unit summ_cache_ref src_fn mb_phase maybe_buf
                       Just (buf,_) -> return $ fingerprintStringBuffer buf
                       Nothing -> liftIO $ getFileHash src_fn
 
-    new_summary src_fn src_hash = do
+    new_summary src_fn' src_hash = do
       res <- runExceptT $ do
         preimps@PreprocessedImports {..}
-            <- getPreprocessedImports hsc_env src_fn mb_phase maybe_buf
+            <- getPreprocessedImports hsc_env src_fn' mb_phase maybe_buf
 
         let fopts = initFinderOpts (hsc_dflags hsc_env)
-            (basename, extension) = splitExtension src_fn
+            (basename, extension) = splitExtension src_fn'
 
             hsc_src
               | isHaskellSigSuffix (drop 1 extension) = HsigFile
@@ -1486,17 +1486,17 @@ summariseFile hsc_env' home_unit summ_cache_ref src_fn mb_phase maybe_buf
 
         -- Tell the Finder cache where it is, so that subsequent calls
         -- to findModule will find it, even if it's not on any search path
-        mod <- liftIO $ do
-          let home_unit = hsc_home_unit hsc_env
+        mod' <- liftIO $ do
+          let home_unit' = hsc_home_unit hsc_env
           let fc        = hsc_FC hsc_env
-          addHomeModuleToFinder fc home_unit pi_mod_name location hsc_src
+          addHomeModuleToFinder fc home_unit' pi_mod_name location hsc_src
 
         liftIO $ makeNewModSummary hsc_env $ MakeNewModSummary
-            { nms_src_fn = src_fn
+            { nms_src_fn = src_fn'
             , nms_src_hash = src_hash
             , nms_hsc_src = hsc_src
             , nms_location = location
-            , nms_mod = mod
+            , nms_mod = mod'
             , nms_preimps = preimps
             }
       modifySummCache summ_cache_ref $ case res of
@@ -1524,9 +1524,9 @@ checkSummaryHash
            -- needed when we're called from sumariseModule but it shouldn't
            -- hurt.
            let fc      = hsc_FC hsc_env
-               mod     = ms_mod old_summary
+               mod'     = ms_mod old_summary
                hsc_src = ms_hsc_src old_summary
-           addModuleToFinder fc mod location hsc_src
+           addModuleToFinder fc mod' location hsc_src
 
            hi_timestamp <- modificationTimeIfExists (ml_hi_file_ospath location)
            hie_timestamp <- modificationTimeIfExists (ml_hie_file_ospath location)
@@ -1578,12 +1578,12 @@ summariseModuleInterface :: HscEnv
 summariseModuleInterface hsc_env home_unit imps_cache imp excl_mods =
   summariseModuleDispatch k hsc_env imps_cache home_unit imp excl_mods
   where
-    k _hsc_env loc mod = do
+    k _hsc_env loc mod' = do
       -- The finder will return a path to the .hi-boot even if it doesn't actually
       -- exist. So check if it exists first before concluding it's there.
       does_exist <- doesFileExist (ml_hi_file loc)
       if does_exist
-        then let key = moduleToMnk mod (ui_boot imp)
+        then let key = moduleToMnk mod' (ui_boot imp)
              in return $ FoundHome (ModuleNodeFixed key loc)
         else return NotThere
 
@@ -1617,14 +1617,14 @@ summariseModuleDispatch k hsc_env' imps_cache_ref home_unit imp excl_mods
         Nothing -> do
           found <- resolveImport hsc_env imp
           r <- case found of
-               Found location mod
-                  | moduleUnitId mod `Set.member` hsc_all_home_unit_ids hsc_env ->
+               Found location mod'
+                  | moduleUnitId mod' `Set.member` hsc_all_home_unit_ids hsc_env ->
                           -- Home package
-                           k hsc_env location mod
-                  | VirtUnit iud <- moduleUnit mod
-                  , not (isHomeModule home_unit mod)
+                           k hsc_env location mod'
+                  | VirtUnit iud <- moduleUnit mod'
+                  , not (isHomeModule home_unit mod')
                     -> return $ FoundInstantiation iud
-                  | otherwise -> return $ External (moduleUnitId mod)
+                  | otherwise -> return $ External (moduleUnitId mod')
                _ -> return NotThere
                           -- Not found
                           -- (If it is TRULY not found at all, we'll
@@ -1649,7 +1649,7 @@ summariseModuleWithSource
           -> ModLocation
           -> Module
           -> IO SummariseResult
-summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env location mod = do
+summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env location mod' = do
     -- Adjust location to point to the hs-boot source file,
     -- hi file, object file, when is_boot says so
     let src_fn = expectJust (ml_hs_file location)
@@ -1660,9 +1660,9 @@ summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env loc
     -- See (W1) in Note [Downsweep Control Flow and Caching]
     let cached = do
           p   <- ml_hs_file_ospath location
-          res <- M.lookup (moduleUnitId mod, p) summ_cache
+          res <- M.lookup (moduleUnitId mod', p) summ_cache
           case res of
-            Right (ms, _) | msKey ms /= moduleToMnk mod is_boot ->
+            Right (ms, _) | msKey ms /= moduleToMnk mod' is_boot ->
               -- Module name doesn't match the file path name.
               -- We fall through to @new_summary@, where this will be
               -- discovered and the correct error message will be thrown.
@@ -1676,7 +1676,7 @@ summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env loc
 
       Just (Left err) ->
         -- Failure, don't try to summarise it again
-        pure $ FoundHomeWithError (moduleUnitId mod, err)
+        pure $ FoundHomeWithError (moduleUnitId mod', err)
 
       mb_old -> do
         -- Either Nothing or a potentially old summary, must check.
@@ -1696,13 +1696,13 @@ summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env loc
                 -- need to resummarise.
                 case maybe_buf of
                   Just (buf,_) ->
-                      checkSummaryHash hsc_env (new_summary location mod src_fn) old_summary location (fingerprintStringBuffer buf)
+                      checkSummaryHash hsc_env (new_summary location mod' src_fn) old_summary location (fingerprintStringBuffer buf)
                   Nothing    ->
-                      checkSummaryHash hsc_env (new_summary location mod src_fn) old_summary location h
+                      checkSummaryHash hsc_env (new_summary location mod' src_fn) old_summary location h
               Nothing ->
-                new_summary location mod src_fn h
+                new_summary location mod' src_fn h
             return $ case fresult of
-              Left err -> FoundHomeWithError (moduleUnitId mod, err)
+              Left err -> FoundHomeWithError (moduleUnitId mod', err)
               Right ms -> FoundHome (ModuleNodeCompile ms)
   where
     dflags    = hsc_dflags hsc_env
@@ -1711,13 +1711,13 @@ summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env loc
                   -> FilePath
                   -> Fingerprint
                   -> IO (Either DriverMessages ModSummary)
-    new_summary location mod src_fn src_hash
+    new_summary location' mod'' src_fn src_hash
       = do
         res <- runExceptT $ do
           preimps@PreprocessedImports {..}
               -- Remember to set the active unit here, otherwise the wrong include paths are passed to CPP
               -- See multiHomeUnits_cpp2 test
-              <- getPreprocessedImports (hscSetActiveUnitId (moduleUnitId mod) hsc_env) src_fn Nothing maybe_buf
+              <- getPreprocessedImports (hscSetActiveUnitId (moduleUnitId mod'') hsc_env) src_fn Nothing maybe_buf
 
           -- NB: Despite the fact that is_boot is a top-level parameter, we
           -- don't actually know coming into this function what the HscSource
@@ -1731,9 +1731,9 @@ summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env loc
                 | isHaskellSigFilename src_fn = HsigFile
                 | otherwise                   = HsSrcFile
 
-          when (pi_mod_name /= moduleName mod) $
+          when (pi_mod_name /= moduleName mod'') $
                   throwE $ singleMessage $ mkPlainErrorMsgEnvelope pi_mod_name_loc
-                         $ DriverFileModuleNameMismatch pi_mod_name (moduleName mod)
+                         $ DriverFileModuleNameMismatch pi_mod_name (moduleName mod'')
 
           let instantiations = homeUnitInstantiations home_unit
           when (hsc_src == HsigFile && isNothing (lookup pi_mod_name instantiations)) $
@@ -1744,13 +1744,13 @@ summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env loc
               { nms_src_fn = src_fn
               , nms_src_hash = src_hash
               , nms_hsc_src = hsc_src
-              , nms_location = location
-              , nms_mod = mod
+              , nms_location = location'
+              , nms_mod = mod''
               , nms_preimps = preimps
               }
         modifySummCache summ_cache_ref $ case res of
-          Left e -> case ml_hs_file_ospath location of
-            Just p  -> M.insert (moduleUnitId mod, p) (Left e)
+          Left e -> case ml_hs_file_ospath location' of
+            Just p  -> M.insert (moduleUnitId mod'', p) (Left e)
             Nothing -> id
           Right ms -> addModSummaryCache ms SummFresh
         return res

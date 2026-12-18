@@ -128,7 +128,7 @@ instance ASN1Object PrivateKey where
              : IntVal pcoef
              : End Sequence
              : xs) = Right (privKey, xs)
-        where calculate_modulus n i = if (2 ^ (i * 8)) > n then i else calculate_modulus n (i+1)
+        where calculate_modulus n' i = if (2 ^ (i * 8)) > n' then i else calculate_modulus n' (i+1)
               privKey = PrivateKey
                         { private_pub  = PublicKey { public_size = calculate_modulus n 1
                                                    , public_n    = n

@@ -679,7 +679,7 @@ primRepToRuntimeRep rep = case rep of
   AddrRep       -> addrRepDataConTy
   FloatRep      -> floatRepDataConTy
   DoubleRep     -> doubleRepDataConTy
-  VecRep n elem -> TyConApp vecRepDataConTyCon [n', elem']
+  VecRep n elem'' -> TyConApp vecRepDataConTyCon [n', elem']
     where
       n' = case n of
         2  -> vec2DataConTy
@@ -690,7 +690,7 @@ primRepToRuntimeRep rep = case rep of
         64 -> vec64DataConTy
         _  -> pprPanic "Disallowed VecCount" (ppr n)
 
-      elem' = case elem of
+      elem' = case elem'' of
         Int8ElemRep   -> int8ElemRepDataConTy
         Int16ElemRep  -> int16ElemRepDataConTy
         Int32ElemRep  -> int32ElemRepDataConTy
@@ -748,12 +748,12 @@ mightBeFunTy ty
     -- family applications, as we don't have a FamInstEnv to hand.
     unwrap_type = go emptyTyConSet
       where
-        go seen_tcs ty
-          | Just (tc, tys) <- splitTyConApp_maybe (unwrapType ty)
+        go seen_tcs ty'
+          | Just (tc, tys) <- splitTyConApp_maybe (unwrapType ty')
           , Just (_cls, unary_dc) <- isUnaryClassTyCon_maybe tc
           , [inst_meth_ty] <- map scaledThing (dataConInstArgTys unary_dc tys)
           = if tc `elemTyConSet` seen_tcs
-            then ty -- cycle detected: bail out
+            then ty' -- cycle detected: bail out
             else go (seen_tcs `extendTyConSet` tc) inst_meth_ty
           | otherwise
-          = ty
+          = ty'

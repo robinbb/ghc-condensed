@@ -555,7 +555,7 @@ unariseExpr rho e@(StgApp f args)
   = return (StgApp f' (unariseFunArgs rho args))
   where
     f' = case lookupRho rho f of
-           Just (UnaryVal (StgVarArg f')) -> f'
+           Just (UnaryVal (StgVarArg f'')) -> f''
            Nothing -> f
            err -> pprPanic "unariseExpr - app2" (pprStgExpr panicStgPprOpts e $$ ppr err)
                -- Can't happen because 'args' is non-empty, and
@@ -948,34 +948,34 @@ mkUbxSum platform dc ty_args args0 us
       mkTupArg  :: (Int, IM.IntMap StgArg,UniqSupply,StgExpr->StgExpr)
                 -> SlotTy
                 -> ((Int,IM.IntMap StgArg,UniqSupply,StgExpr->StgExpr), StgArg)
-      mkTupArg (arg_idx, arg_map, us, wrapper) slot
+      mkTupArg (arg_idx, arg_map, us'', wrapper'') slot
          | Just stg_arg <- IM.lookup arg_idx arg_map
-         =  case castArg us slot stg_arg of
+         =  case castArg us'' slot stg_arg of
               -- Slot and arg type mismatched, do a cast
               Just (casted_arg,us',wrapper') ->
-                ( (arg_idx+1, arg_map, us', wrapper . wrapper')
+                ( (arg_idx+1, arg_map, us', wrapper'' . wrapper')
                 , casted_arg)
               -- Use the arg as-is
               Nothing ->
-                ( (arg_idx+1, arg_map, us, wrapper)
+                ( (arg_idx+1, arg_map, us'', wrapper'')
                 , stg_arg)
          -- Garbage slot, fill with rubbish
          | otherwise
-         =  ( (arg_idx+1, arg_map, us, wrapper)
+         =  ( (arg_idx+1, arg_map, us'', wrapper'')
             , ubxSumRubbishArg slot)
 
       castArg :: UniqSupply -> SlotTy -> StgArg -> Maybe (StgArg,UniqSupply,StgExpr -> StgExpr)
-      castArg us slot_ty arg@(StgLitArg lit)
+      castArg us3 slot_ty arg@(StgLitArg lit)
         -- See Note [Constant-folding during unarisation]
         | slotPrimRep slot_ty /= stgArgRepU arg
         , Just lit' <- castLiteralArg platform (slotPrimRep slot_ty) lit
-        = Just (StgLitArg lit', us, id)
-      castArg us slot_ty arg
+        = Just (StgLitArg lit', us3, id)
+      castArg us4 slot_ty arg
         -- Cast the argument to the type of the slot if required
         | slotPrimRep slot_ty /= stgArgRepU arg
         , (ops,types) <- unzip $ getCasts (stgArgRepU arg) $ slotPrimRep slot_ty
         , not . null $ ops
-        = let (us1,us2) = splitUniqSupply us
+        = let (us1,us2) = splitUniqSupply us4
               cast_uqs = uniqsFromSupply us1
               cast_opts = zip3 ops types cast_uqs
               (_op,out_ty,out_uq) = NE.last (expectNonEmpty cast_opts)
@@ -1265,8 +1265,8 @@ mkId :: FastString -> NvUnaryType -> UniqSM Id
 mkId s t = mkUnarisedId s t
 
 isMultiValBndr :: Id -> Bool
-isMultiValBndr id
-  | [_] <- typePrimRep (idType id)
+isMultiValBndr id'
+  | [_] <- typePrimRep (idType id')
   = False
   | otherwise
   = True

@@ -108,7 +108,7 @@ liberateCase :: LibCaseOpts -> CoreProgram -> CoreProgram
 liberateCase opts binds = do_prog (initLiberateCaseEnv opts) binds
   where
     do_prog _   [] = []
-    do_prog env (bind:binds) = bind' : do_prog env' binds
+    do_prog env (bind:binds') = bind' : do_prog env' binds'
                              where
                                (env', bind') = libCaseBind env bind
 
@@ -167,9 +167,9 @@ libCaseBind env (Rec pairs)
                       Just size -> couldBeSmallEnoughToInline (lc_uf_opts env) size $
                                    Let (Rec dup_pairs) (Var unitDataConId)
 
-    ok_pair (id,_)
-        =  idArity id > 0       -- Note [Only functions!]
-        && not (isDeadEndId id) -- Note [Not bottoming Ids]
+    ok_pair (id',_)
+        =  idArity id' > 0       -- Note [Only functions!]
+        && not (isDeadEndId id') -- Note [Not bottoming Ids]
 
 {- Note [Not bottoming Ids]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -251,7 +251,7 @@ libCase env (Case scrut bndr ty alts)
   where
     env_alts = addBinders (mk_alt_env scrut) [bndr]
     mk_alt_env (Var scrut_var) = addScrutedVar env scrut_var
-    mk_alt_env (Cast scrut _)  = mk_alt_env scrut       -- Note [Scrutinee with cast]
+    mk_alt_env (Cast scrut' _)  = mk_alt_env scrut'       -- Note [Scrutinee with cast]
     mk_alt_env _               = env
 
 libCaseAlt :: LibCaseEnv -> Alt CoreBndr -> Alt CoreBndr
@@ -374,15 +374,15 @@ addScrutedVar env@(LibCaseEnv { lc_lvl = lvl, lc_lvl_env = lvl_env,
   where
     scruts'  = (scrut_var, bind_lvl, lvl) : scruts
     bind_lvl = case lookupVarEnv lvl_env scrut_var of
-                 Just lvl -> lvl
+                 Just lvl' -> lvl'
                  Nothing  -> topLevel
 
 lookupRecId :: LibCaseEnv -> Id -> Maybe CoreBind
-lookupRecId env id = lookupVarEnv (lc_rec_env env) id
+lookupRecId env id' = lookupVarEnv (lc_rec_env env) id'
 
 lookupLevel :: LibCaseEnv -> Id -> LibCaseLevel
-lookupLevel env id
-  = case lookupVarEnv (lc_lvl_env env) id of
+lookupLevel env id'
+  = case lookupVarEnv (lc_lvl_env env) id' of
       Just lvl -> lvl
       Nothing  -> topLevel
 

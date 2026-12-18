@@ -218,14 +218,14 @@ main routine
 
 > camparams :: Vector -> Vector -> Vector -> Double -> Double
 >            -> (Vector, Vector, Vector)
-> camparams lookfrom lookat vup fov winsize = (firstray, scrnx, scrny)
+> camparams lookfrom' lookat' vup' fov' winsize = (firstray, scrnx, scrny)
 >     where
->       initfirstray = vecsub lookat lookfrom   -- pre-normalized!
+>       initfirstray = vecsub lookat' lookfrom'   -- pre-normalized!
 >       (lookdir, dist) = vecnorm initfirstray
->       (scrni, _) = vecnorm (veccross lookdir vup)
+>       (scrni, _) = vecnorm (veccross lookdir vup')
 >       (scrnj, _) = vecnorm (veccross scrni lookdir)
->       xfov = fov
->       yfov = fov
+>       xfov = fov'
+>       yfov = fov'
 >       xwinsize = winsize              -- for now, square window
 >       ywinsize = winsize
 >       magx = 2 * dist * (tan (dtor (xfov/2))) / xwinsize
@@ -261,8 +261,8 @@ find first intersection point in set of all objects
 >                   else (True, mindist, sp)            -- pick the smallest one
 >     where
 >       (mindist, sp) = foldr f (maybe (error "head: empty list") NE.head (NE.nonEmpty dists)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty dists))
->       f (d1,s1) (d2,s2) | d1<d2     = (d1,s1)
->                         | otherwise = (d2,s2)
+>       f (d1,s1) (d2,s2') | d1<d2     = (d1,s1)
+>                         | otherwise = (d2,s2')
 >     -- make a list of the distances to intersection for each hit object
 >       sphmap []     = []
 >       sphmap (x:xs) = if is_hit

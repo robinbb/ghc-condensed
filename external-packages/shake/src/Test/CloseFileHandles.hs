@@ -25,8 +25,8 @@ import System.IO
 
 main = testBuild test $ do
     let helper = toNative $ "helper/close_file_handles_helper" <.> exe
-    let name !> test = do want [name]
-                          name ~> do need ["helper/close_file_handles_helper" <.> exe]; test
+    let name !> test' = do want [name]
+                           name ~> do need ["helper/close_file_handles_helper" <.> exe]; test'
 
     let helper_source = unlines
             ["import System.Environment"

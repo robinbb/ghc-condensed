@@ -201,18 +201,18 @@ match (v:vs) ty eqns    -- Eqns can be empty, but each equation is nonempty
     match_groups (g:gs) = mapM match_group $ g :| gs
 
     match_group :: NonEmpty (PatGroup,EquationInfoNE) -> DsM (MatchResult CoreExpr)
-    match_group eqns@((group,_) :| _)
+    match_group eqns''@((group,_) :| _)
         = case group of
             PgCon {}  -> matchConFamily  vars ty (ne $ subGroupUniq [(c,e) | (PgCon c, e) <- eqns'])
-            PgSyn {}  -> matchPatSyn     vars ty (dropGroup eqns)
+            PgSyn {}  -> matchPatSyn     vars ty (dropGroup eqns'')
             PgLit {}  -> matchLiterals   vars ty (ne $ subGroupOrd [(l,e) | (PgLit l, e) <- eqns'])
-            PgAny     -> matchVariables  vars ty (dropGroup eqns)
-            PgN {}    -> matchNPats      vars ty (dropGroup eqns)
-            PgOverS {}-> matchNPats      vars ty (dropGroup eqns)
-            PgBang    -> matchBangs      vars ty (dropGroup eqns)
-            PgCo {}   -> matchCoercion   vars ty (dropGroup eqns)
-            PgView {} -> matchView       vars ty (dropGroup eqns)
-      where eqns' = NE.toList eqns
+            PgAny     -> matchVariables  vars ty (dropGroup eqns'')
+            PgN {}    -> matchNPats      vars ty (dropGroup eqns'')
+            PgOverS {}-> matchNPats      vars ty (dropGroup eqns'')
+            PgBang    -> matchBangs      vars ty (dropGroup eqns'')
+            PgCo {}   -> matchCoercion   vars ty (dropGroup eqns'')
+            PgView {} -> matchView       vars ty (dropGroup eqns'')
+      where eqns' = NE.toList eqns''
             ne l = case NE.nonEmpty l of
               Just nel -> nel
               Nothing -> pprPanic "match match_group" $ text "Empty result should be impossible since input was non-empty"
@@ -222,10 +222,10 @@ match (v:vs) ty eqns    -- Eqns can be empty, but each equation is nonempty
 
     -- print some stuff to see what's getting grouped
     -- use -dppr-debug to see the resolution of overloaded literals
-    debug eqns =
+    debug eqns1 =
         let gs = map (\group -> foldr (\ (p,_) -> \acc ->
                                            case p of PgView e _ -> e:acc
-                                                     _ -> acc) [] group) eqns
+                                                     _ -> acc) [] group) eqns1
             maybeWarn [] = return ()
             maybeWarn l  = diagnosticDs (DsAggregatedViewExpressions l)
         in
@@ -236,8 +236,8 @@ matchEmpty :: MatchId -> Type -> DsM (NonEmpty (MatchResult CoreExpr))
 matchEmpty var res_ty
   = return [MR_Fallible mk_seq]
   where
-    mk_seq fail = return $ mkWildCase (matchIdExpr var) (matchIdScaledType var) res_ty
-                                      [Alt DEFAULT [] fail]
+    mk_seq fail' = return $ mkWildCase (matchIdExpr var) (matchIdScaledType var) res_ty
+                                      [Alt DEFAULT [] fail']
 
 matchVariables :: NonEmpty MatchId -> Type -> NonEmpty EquationInfoNE -> DsM (MatchResult CoreExpr)
 -- Real true variables, just like in matchVar, SLPJ p 94
@@ -253,7 +253,7 @@ matchBangs (var :| vars) ty eqns
 matchCoercion :: NonEmpty MatchId -> Type -> NonEmpty EquationInfoNE -> DsM (MatchResult CoreExpr)
 -- Match against a coercion pattern (CoPat)
 matchCoercion (var :| vars) ty eqns@(eqn1 :| _)
-  = do  { let (wrap, pat) = case firstPat eqn1 of { XPat (CoPat wrap pat _) -> (wrap, pat); _ -> panic "matchCoercion: unexpected value" }
+  = do  { let (wrap, pat) = case firstPat eqn1 of { XPat (CoPat wrap' pat' _) -> (wrap', pat'); _ -> panic "matchCoercion: unexpected value" }
               inner_eqns = NE.toList $ decomposeFirstPat getCoPat <$> eqns
         ; case hsWrapperCast_maybe wrap of
             -- The wrapper is a cast: push it into the scrutinee.
@@ -272,7 +272,7 @@ matchView (var :| vars) ty eqns@(eqn1 :| _)
   = do  { -- we could pass in the expr from the PgView,
          -- but this needs to extract the pat anyway
          -- to figure out the type of the fresh variable
-         let (viewExpr, pat) = case firstPat eqn1 of { TcViewPat viewExpr pat -> (viewExpr, pat); _ -> panic "matchView: unexpected value" }
+         let (viewExpr, pat) = case firstPat eqn1 of { TcViewPat viewExpr'' pat' -> (viewExpr'', pat'); _ -> panic "matchView: unexpected value" }
          -- do the rest of the compilation
         ; let pat_ty' = hsPatType pat
         ; var' <- newUniqueId (matchId var) (matchIdMult var) pat_ty'
@@ -545,7 +545,7 @@ tidy_bang_pat v g l p@(ConPat { pat_con = L _ (RealDataCon dc)
       then tidy1 v g (p { pat_args = push_bang_into_newtype_arg l (scaledThing ty) args })
       else tidy1 v g p  -- Data types: discard the bang
     where
-      ty = case dataConInstArgTys dc arg_tys of { (ty:_) -> ty; _ -> panic "tidy_bang_pat: unexpected value" }
+      ty = case dataConInstArgTys dc arg_tys of { (ty':_) -> ty'; _ -> panic "tidy_bang_pat: unexpected value" }
 
 -------------------
 -- Default case, leave the bang there:
@@ -960,8 +960,8 @@ updPmNablasMatchResult :: LdiNablas -> MatchResult r -> MatchResult r
 updPmNablasMatchResult nablas = \case
   MR_Infallible body_fn -> MR_Infallible $
     updPmNablas nablas body_fn
-  MR_Fallible body_fn -> MR_Fallible $ \fail ->
-    updPmNablas nablas $ body_fn fail
+  MR_Fallible body_fn -> MR_Fallible $ \fail' ->
+    updPmNablas nablas $ body_fn fail'
 
 {-
 ************************************************************************
@@ -1037,11 +1037,11 @@ subGroup :: (m -> [NonEmpty EquationInfo]) -- Map.elems
 -- See Note [Take care with pattern order]
 -- Parameterized by map operations to allow different implementations
 -- and constraints, eg. types without Ord instance.
-subGroup elems empty lookup insert group
-    = fmap NE.reverse $ elems $ foldl' accumulate empty group
+subGroup elems empty' lookup' insert group
+    = fmap NE.reverse $ elems $ foldl' accumulate empty' group
   where
     accumulate pg_map (pg, eqn)
-      = case lookup pg pg_map of
+      = case lookup' pg pg_map of
           Just eqns -> insert pg (NE.cons eqn eqns) pg_map
           Nothing   -> insert pg [eqn] pg_map
     -- pg_map :: Map a [EquationInfo]
@@ -1126,26 +1126,26 @@ viewLExprEq :: (LHsExpr GhcTc,Type) -> (LHsExpr GhcTc,Type) -> Bool
 viewLExprEq (e1,_) (e2,_) = lexp e1 e2
   where
     lexp :: LHsExpr GhcTc -> LHsExpr GhcTc -> Bool
-    lexp e e' = exp (unLoc e) (unLoc e')
+    lexp e e' = exp' (unLoc e) (unLoc e')
 
     ---------
-    exp :: HsExpr GhcTc -> HsExpr GhcTc -> Bool
+    exp' :: HsExpr GhcTc -> HsExpr GhcTc -> Bool
     -- real comparison is on HsExpr's
     -- strip parens
-    exp (HsPar _ (L _ e)) e' = exp e e'
-    exp e (HsPar _ (L _ e')) = exp e e'
+    exp' (HsPar _ (L _ e)) e' = exp' e e'
+    exp' e (HsPar _ (L _ e')) = exp' e e'
     -- because the expressions do not necessarily have the same type,
     -- we have to compare the wrappers
-    exp (XExpr (WrapExpr h e)) (XExpr (WrapExpr h' e')) =
-      wrap h h' && exp e e'
-    exp (XExpr (ExpandedThingTc (HSE _ x))) (XExpr (ExpandedThingTc (HSE _ x')))
+    exp' (XExpr (WrapExpr h e)) (XExpr (WrapExpr h' e')) =
+      wrap h h' && exp' e e'
+    exp' (XExpr (ExpandedThingTc (HSE _ x))) (XExpr (ExpandedThingTc (HSE _ x')))
       = lexp x x'
-    exp (HsVar _ i) (HsVar _ i') = i == i'
-    exp (HsIPVar _ i) (HsIPVar _ i') =
+    exp' (HsVar _ i) (HsVar _ i') = i == i'
+    exp' (HsIPVar _ i) (HsIPVar _ i') =
       -- the instance for IPName derives using the id, so follow the HsVar case
       i == i'
-    exp (XExpr (ConLikeTc c)) (XExpr (ConLikeTc c')) = c == c'
-    exp (HsOverLit _ l) (HsOverLit _ l') =
+    exp' (XExpr (ConLikeTc c)) (XExpr (ConLikeTc c')) = c == c'
+    exp' (HsOverLit _ l) (HsOverLit _ l') =
         -- Overloaded lits are equal if they have the same type
         -- and the data is the same.
         -- this is coarser than comparing the SyntaxExpr's in l and l',
@@ -1153,27 +1153,27 @@ viewLExprEq (e1,_) (e2,_) = lexp e1 e2
         -- because these expressions get written as a bunch of different variables
         -- (presumably to improve sharing)
         eqType (overLitType l) (overLitType l') && l == l'
-    exp (HsApp _ e1 e2) (HsApp _ e1' e2') = lexp e1 e1' && lexp e2 e2'
+    exp' (HsApp _ e1'' e2'') (HsApp _ e1' e2') = lexp e1'' e1' && lexp e2'' e2'
     -- the fixities have been straightened out by now, so it's safe
     -- to ignore them?
-    exp (OpApp _ l g ri) (OpApp _ l' o' ri') =
+    exp' (OpApp _ l g ri) (OpApp _ l' o' ri') =
         lexp l l' && lexp g o' && lexp ri ri'
-    exp (NegApp _ e n) (NegApp _ e' n') = lexp e e' && syn_exp n n'
-    exp (SectionL _ e1 e2) (SectionL _ e1' e2') =
-        lexp e1 e1' && lexp e2 e2'
-    exp (SectionR _ e1 e2) (SectionR _ e1' e2') =
-        lexp e1 e1' && lexp e2 e2'
-    exp (ExplicitTuple _ es1 _) (ExplicitTuple _ es2 _) =
+    exp' (NegApp _ e n) (NegApp _ e' n') = lexp e e' && syn_exp n n'
+    exp' (SectionL _ e3 e4) (SectionL _ e1' e2') =
+        lexp e3 e1' && lexp e4 e2'
+    exp' (SectionR _ e5 e6) (SectionR _ e1' e2') =
+        lexp e5 e1' && lexp e6 e2'
+    exp' (ExplicitTuple _ es1 _) (ExplicitTuple _ es2 _) =
         eq_list tup_arg es1 es2
-    exp (ExplicitSum _ _ _ e) (ExplicitSum _ _ _ e') = lexp e e'
-    exp (HsIf _ e e1 e2) (HsIf _ e' e1' e2') =
-        lexp e e' && lexp e1 e1' && lexp e2 e2'
+    exp' (ExplicitSum _ _ _ e) (ExplicitSum _ _ _ e') = lexp e e'
+    exp' (HsIf _ e e7 e8) (HsIf _ e' e1' e2') =
+        lexp e e' && lexp e7 e1' && lexp e8 e2'
 
     -- Enhancement: could implement equality for more expressions
     --   if it seems useful
     -- But no need for HsLit, ExplicitList, ExplicitTuple,
     -- because they cannot be functions
-    exp _ _  = False
+    exp' _ _  = False
 
     ---------
     syn_exp :: SyntaxExpr GhcTc -> SyntaxExpr GhcTc -> Bool
@@ -1183,14 +1183,14 @@ viewLExprEq (e1,_) (e2,_) = lexp e1 e2
             (SyntaxExprTc { syn_expr      = expr2
                           , syn_arg_wraps = arg_wraps2
                           , syn_res_wrap  = res_wrap2 })
-      = exp expr1 expr2 &&
+      = exp' expr1 expr2 &&
         and (zipWithEqual wrap arg_wraps1 arg_wraps2) &&
         wrap res_wrap1 res_wrap2
     syn_exp NoSyntaxExprTc NoSyntaxExprTc = True
     syn_exp _              _              = False
 
     ---------
-    tup_arg (Present _ e1)           (Present _ e2)         = lexp e1 e2
+    tup_arg (Present _ e9)           (Present _ e10)         = lexp e9 e10
     tup_arg (Missing (Scaled _ t1)) (Missing (Scaled _ t2)) = eqType t1 t2
     tup_arg _ _ = False
 

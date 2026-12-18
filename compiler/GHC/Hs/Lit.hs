@@ -241,8 +241,8 @@ hsLitNeedsParens p = go
     go (HsWord32Prim {})  = False
     go (XLit x)           = case ghcPass @x of
       GhcTc -> case x of
-         (HsInteger _ x _) -> p > topPrec && x < 0
-         (HsRat  x _)      -> p > topPrec && fl_neg x
+         (HsInteger _ x' _) -> p > topPrec && x' < 0
+         (HsRat  x'' _)      -> p > topPrec && fl_neg x''
 
 -- | Convert a literal from one index type to another.
 -- The constraint XXLit (GhcPass p)~DataConCantHappen means that once the
@@ -534,7 +534,7 @@ mkTHFractionalLit r =  FL
   }
 
 negateFractionalLit :: FractionalLit (GhcPass p) -> FractionalLit (GhcPass p)
-negateFractionalLit (FL text neg i e eb) = case text of
+negateFractionalLit (FL text' neg i e eb) = case text' of
   SourceText (unconsFS -> Just ('-',src))
                        -> FL (SourceText src)                False (negate i) e eb
   SourceText      src  -> FL (SourceText ('-' `consFS` src)) True  (negate i) e eb

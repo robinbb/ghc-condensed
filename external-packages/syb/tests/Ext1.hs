@@ -27,7 +27,7 @@ unsafeCoerce = unsafeCoerce#
 -- Extension of a query with a para. poly. list case
 extListQ' :: Data d
           => (d -> q)
-          -> (forall d. [d] -> q)
+          -> (forall d'. [d'] -> q)
           -> d -> q
 extListQ' def ext d =
   if isList d
@@ -49,7 +49,7 @@ t2 = foo1 [True,True] -- should count as 2
 -- Infeasible extension of a query with a data-polymorphic list case
 extListQ'' :: Data d
            => (d -> q)
-           -> (forall d. Data d => [d] -> q)
+           -> (forall d'. Data d' => [d'] -> q)
            -> d -> q
 extListQ'' def _ d =
   if isList d
@@ -101,7 +101,7 @@ isCons x = toConstr x == toConstr (():[])
 
 
 -- gmapQ for polymorphic lists
-gmapListQ :: forall a q. Data a => (forall a. Data a => a -> q) -> a -> [q]
+gmapListQ :: forall a q. Data a => (forall a'. Data a' => a' -> q) -> a -> [q]
 gmapListQ f x =
   if not $ isList x
     then error "gmapListQ"

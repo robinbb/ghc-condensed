@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP, UnboxedTuples, MagicHash #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 --
 --  (c) The University of Glasgow 2002-2006
 --
@@ -196,9 +195,9 @@ loadDLL str0 = do
       <*> peek errmsg_ptr
 
   if maybe_handle == nullPtr
-    then do str <- peekCString maybe_errmsg
+    then do str' <- peekCString maybe_errmsg
             free maybe_errmsg
-            return (Left str)
+            return (Left str')
     else return (Right maybe_handle)
 
 loadArchive :: String -> IO ()

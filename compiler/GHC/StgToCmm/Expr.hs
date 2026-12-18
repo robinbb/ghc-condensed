@@ -519,7 +519,7 @@ cgCase (StgApp v []) bndr alt_type@(PrimAlt _) alts
   where
     reps_compatible platform = primRepCompatible platform (idPrimRepU v) (idPrimRepU bndr)
 
-    pp_bndr id = ppr id <+> dcolon <+> ppr (idType id) <+> parens (ppr (idPrimRepU id))
+    pp_bndr id' = ppr id' <+> dcolon <+> ppr (idType id') <+> parens (ppr (idPrimRepU id'))
 
 {- Note [Dodgy unsafeCoerce 2, #3132]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1068,9 +1068,9 @@ cgIdApp fun_id args = do
 
                 -- pprTraceM "WHNF:" (ppr fun_id <+> ppr args )
               assertTag = whenCheckTags $ do
-                  mod <- getModuleName
+                  mod' <- getModuleName
                   emitTagAssertion (showPprUnsafe
-                      (text "TagCheck failed on entry in" <+> ppr mod <+> text "- value:" <> ppr fun_id <+> pdoc platform fun))
+                      (text "TagCheck failed on entry in" <+> ppr mod' <+> text "- value:" <> ppr fun_id <+> pdoc platform fun))
                       fun
 
         EnterIt -> assertPpr (null args) (ppr fun_id $$ ppr args) $  -- Discarding arguments
@@ -1236,22 +1236,22 @@ emitEnter fun = do
       AssignTo res_regs _ -> do
        { lret  <- newBlockId
        ; lcall <- newBlockId
-       ; updfr_off   <- getUpdFrameOff
-       ; align_check <- stgToCmmAlignCheck <$> getStgToCmmConfig
+       ; updfr_off'   <- getUpdFrameOff
+       ; align_check' <- stgToCmmAlignCheck <$> getStgToCmmConfig
        ; let (off, _, copyin) = copyInOflow profile NativeReturn (Young lret) res_regs []
        ; let area = Young lret
        ; let (outArgs, regs, copyout) = copyOutOflow profile NativeNodeCall Call area
-                                          [fun] updfr_off []
+                                          [fun] updfr_off' []
          -- refer to fun via nodeReg after the copyout, to avoid having
          -- both live simultaneously; this sometimes enables fun to be
          -- inlined in the RHS of the R1 assignment.
-       ; let node = CmmReg $ nodeReg platform
-             entry = entryCode platform (closureInfoPtr platform align_check node)
-             the_call = toCall entry (Just lret) updfr_off off outArgs regs
+       ; let node' = CmmReg $ nodeReg platform
+             entry = entryCode platform (closureInfoPtr platform align_check' node')
+             the_call = toCall entry (Just lret) updfr_off' off outArgs regs
        ; tscope <- getTickScope
        ; emit $
            copyout <*>
-           mkCbranch (cmmIsTagged platform node)
+           mkCbranch (cmmIsTagged platform node')
                      lret lcall Nothing <*>
            outOfLine lcall (the_call,tscope) <*>
            mkLabel lret tscope <*>

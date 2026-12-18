@@ -83,17 +83,17 @@ assertOnce msg k
 -- | Run and then call a continuation.
 runRAW :: ([k] -> RAW k v ro rw [v]) -> ro -> rw -> RAW k v ro rw a -> Capture (Either SomeException a)
 runRAW step ro rw m k = do
-    k <- assertOnce "runRAW" k
-    rw <- newIORef rw
+    k' <- assertOnce "runRAW" k
+    rw' <- newIORef rw
     handler <- newIORef throwIO
     steps <- newSteps
     writeIORef handler $ \e -> do
         -- make sure we never call the error continuation twice
         writeIORef handler throwIO
-        k $ Left e
+        k' $ Left e
     -- If the continuation itself throws an error we need to make sure we
     -- don't end up running it twice (once with its result, once with its own exception)
-    goRAW step steps handler ro rw m (\v -> do writeIORef handler throwIO; k $ Right v)
+    goRAW step steps handler ro rw' m (\v -> do writeIORef handler throwIO; k' $ Right v)
         `catch_` \e -> ($ e) =<< readIORef handler
 
 
@@ -101,7 +101,7 @@ goRAW :: forall k v ro rw a . ([k] -> RAW k v ro rw [v]) -> Steps k v -> IORef (
 goRAW step steps handler ro rw = \x k -> go x $ \v -> sio v k
     where
         sio :: SIO b -> Capture b
-        sio (SIO v) k = flush $ do v <- v; k v
+        sio (SIO v) k = flush $ do v' <- v; k v'
 
         flush :: IO () -> IO ()
         flush k = do
@@ -117,34 +117,34 @@ goRAW step steps handler ro rw = \x k -> go x $ \v -> sio v k
         go x k = case x of
             Fmap f a -> go a $ \v -> k $ fmap f v
             Pure a -> k $ pure a
-            Ap f x -> go f $ \f -> go x $ \v -> k $ f <*> v
-            Next a b -> go a $ \a -> go b $ \b -> k $ a *> b
+            Ap f x' -> go f $ \f' -> go x' $ \v -> k $ f' <*> v
+            Next a b -> go a $ \a' -> go b $ \b' -> k $ a' *> b'
             StepRAW q -> do
                 v <- addStep steps q
                 k v
 
-            Bind a b -> go a $ \a -> sio a $ \a -> go (b a) k
+            Bind a b -> go a $ \a'' -> sio a'' $ \a1 -> go (b a1) k
             LiftIO act -> flush $ do v <- act; k $ pure v
 
             GetRO -> k $ pure ro
             GetRW -> flush $ k . pure =<< readIORef rw
-            PutRW x -> flush $ writeIORef rw x >> k (pure ())
+            PutRW x'' -> flush $ writeIORef rw x'' >> k (pure ())
             ModifyRW f -> flush $ modifyIORef' rw f >> k (pure ())
 
             CatchRAW m hdl -> flush $ do
-                hdl <- assertOnce "CatchRAW" hdl
+                hdl' <- assertOnce "CatchRAW" hdl
                 old <- readIORef handler
                 writeIORef handler $ \e -> do
                     writeIORef handler old
-                    go (hdl e) k `catch_`
-                        \e -> do unflush; ($ e) =<< readIORef handler
-                go m $ \x -> writeIORef handler old >> k x
+                    go (hdl' e) k `catch_`
+                        \e' -> do unflush; ($ e') =<< readIORef handler
+                go m $ \x1 -> writeIORef handler old >> k x1
 
             CaptureRAW f -> flush $ do
-                f <- assertOnce "CaptureRAW" f
+                f'' <- assertOnce "CaptureRAW" f
                 old <- readIORef handler
                 writeIORef handler throwIO
-                f $ \case
+                f'' $ \case
                     Left e -> old e
                     Right v -> do
                         writeIORef handler old

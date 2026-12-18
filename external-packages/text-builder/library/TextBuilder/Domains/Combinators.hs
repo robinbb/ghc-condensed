@@ -42,5 +42,5 @@ intercalateMap separator mapper = extract . foldl' step init
     step acc element =
       Just $ case acc of
         Nothing -> mapper element
-        Just acc -> acc <> separator <> mapper element
+        Just acc' -> acc' <> separator <> mapper element
     extract = fromMaybe mempty

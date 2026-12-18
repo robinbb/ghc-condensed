@@ -126,13 +126,13 @@ takeUniqFromNameCache :: NameCache -> IO Unique
 takeUniqFromNameCache (NameCache c _) = uniqFromTagGrimily c
 
 lookupOrigNameCache :: OrigNameCache -> Module -> OccName -> Maybe Name
-lookupOrigNameCache nc mod occ = lookup_infinite <|> lookup_normal
+lookupOrigNameCache nc mod' occ = lookup_infinite <|> lookup_normal
   where
     -- See Note [Overview of known entities]
     -- and Note [Infinite families of known-key names]
-    lookup_infinite = isInfiniteFamilyOrigName_maybe mod occ
+    lookup_infinite = isInfiniteFamilyOrigName_maybe mod' occ
     lookup_normal = do
-      occ_env <- lookupModuleEnv nc mod
+      occ_env <- lookupModuleEnv nc mod'
       lookupOccEnv occ_env occ
 
 extendOrigNameCache' :: HasDebugCallStack => OrigNameCache -> Name -> OrigNameCache
@@ -141,9 +141,9 @@ extendOrigNameCache' nc name
     extendOrigNameCache nc (nameModule name) (nameOccName name) name
 
 extendOrigNameCache :: HasDebugCallStack => OrigNameCache -> Module -> OccName -> Name -> OrigNameCache
-extendOrigNameCache nc mod occ name
+extendOrigNameCache nc mod' occ name
   = -- pprTrace "extendOrigNameCache" (ppr name $$ callStackDoc)
-    extendModuleEnvWith combine nc mod (unitOccEnv occ name)
+    extendModuleEnvWith combine nc mod' (unitOccEnv occ name)
   where
     combine _ occ_env = extendOccEnv occ_env occ name
 

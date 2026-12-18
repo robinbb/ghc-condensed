@@ -70,8 +70,8 @@ sem_fifo = do
   signal q
   b <- readChan c
   signal q
-  c <- readChan c
-  [a,b,c] @?= "abc"
+  c'' <- readChan c
+  [a,b,c''] @?= "abc"
 
 sem_kill :: Assertion
 sem_kill  = do

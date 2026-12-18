@@ -20,10 +20,10 @@ test x = case x of
    t  -> case t + 1 of
       1 -> "0"
       2 -> "1"
-      t  -> case t + 1 of
+      t1 -> case t1 + 1 of
          2 -> "0"
          3 -> "1"
-         t  -> case t + 1 of
+         t2 -> case t2 + 1 of
             3 -> "0"
             4 -> "1"
             _  -> "n" {- case t + 1 of

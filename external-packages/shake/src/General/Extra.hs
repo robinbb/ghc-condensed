@@ -116,11 +116,11 @@ fastAt xs = \i -> if i < 0 || i >= n then Nothing else Just $ indexArray arr i
     where
         n = length xs
         arr = runST $ do
-            let n = length xs
-            arr <- newArray n undefined
+            let n' = length xs
+            arr' <- newArray n' undefined
             forM_ (zipFrom 0 xs) $ \(i,x) ->
-                writeArray arr i x
-            unsafeFreezeArray arr
+                writeArray arr' i x
+            unsafeFreezeArray arr'
 
 zipWithExact :: Partial => (a -> b -> c) -> [a] -> [b] -> [c]
 zipWithExact f = g
@@ -159,8 +159,8 @@ findGcc = do
         Nothing | isWindows -> do
             ghc <- findExecutable "ghc"
             case ghc of
-                Just ghc -> do
-                    let gcc = takeDirectory (takeDirectory ghc) </> "mingw/bin/gcc.exe"
+                Just ghc' -> do
+                    let gcc = takeDirectory (takeDirectory ghc') </> "mingw/bin/gcc.exe"
                     b <- doesFileExist_ gcc
                     pure $ if b then (True, Just $ takeDirectory gcc) else (False, Nothing)
                 _ -> pure (False, Nothing)
@@ -205,7 +205,7 @@ forNothingM (x:xs) f = do
     v <- f x
     case v of
         Nothing -> pure Nothing
-        Just v -> liftM (v:) `liftM` forNothingM xs f
+        Just v' -> liftM (v':) `liftM` forNothingM xs f
 
 ---------------------------------------------------------------------
 -- Control.Concurrent
@@ -315,6 +315,6 @@ instance Show QTypeRep where
     -- But can't show too much or the history is not portable https://github.com/ndmitchell/shake/issues/670
     show (QTypeRep x) = f x
         where
-            f x = ['(' | xs /= []] ++ (unwords $ g c : map f xs) ++ [')' | xs /= []]
-                where (c, xs) = splitTyConApp x
-            g x = tyConModule x ++ "." ++ tyConName x
+            f x' = ['(' | xs /= []] ++ (unwords $ g c : map f xs) ++ [')' | xs /= []]
+                where (c, xs) = splitTyConApp x'
+            g x'' = tyConModule x'' ++ "." ++ tyConName x''

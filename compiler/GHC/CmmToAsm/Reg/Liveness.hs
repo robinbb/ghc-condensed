@@ -346,9 +346,9 @@ slurpConflicts platform live
         slurpSCC  info rs (CyclicSCC bs)
                 = foldl'  (slurpBlock info) rs bs
 
-        slurpBlock info rs (BasicBlock blockId instrs)
+        slurpBlock info rs (BasicBlock blockId' instrs)
                 | LiveInfo _ _ blockLive _        <- info
-                , Just rsLiveEntry                <- mapLookup blockId blockLive
+                , Just rsLiveEntry                <- mapLookup blockId' blockLive
                 , (conflicts, moves)              <- slurpLIs rsLiveEntry rs instrs
                 = (consBag rsLiveEntry conflicts, moves)
 
@@ -361,24 +361,24 @@ slurpConflicts platform live
         slurpLIs rsLive rs (LiveInstr _ Nothing     : lis)
                 = slurpLIs rsLive rs lis
 
-        slurpLIs rsLiveEntry (conflicts, moves) (LiveInstr instr (Just live) : lis)
+        slurpLIs rsLiveEntry (conflicts, moves) (LiveInstr instr (Just live') : lis)
          = let
                 -- regs that die because they are read for the last time at the start of an instruction
                 --      are not live across it.
-                rsLiveAcross    = rsLiveEntry `minusRegs` (liveDieRead live)
+                rsLiveAcross    = rsLiveEntry `minusRegs` (liveDieRead live')
 
                 -- regs live on entry to the next instruction.
                 --      be careful of orphans, make sure to delete dying regs _after_ unioning
                 --      in the ones that are born here.
-                rsLiveNext      = (rsLiveAcross `unionRegsMaxFmt`  (liveBorn     live))
-                                                `minusCoveredRegs` (liveDieWrite live)
+                rsLiveNext      = (rsLiveAcross `unionRegsMaxFmt`  (liveBorn     live'))
+                                                `minusCoveredRegs` (liveDieWrite live')
 
                 -- orphan vregs are the ones that die in the same instruction they are born in.
                 --      these are likely to be results that are never used, but we still
                 --      need to assign a hreg to them..
                 rsOrphans       = intersectRegsMaxFmt
-                                        (liveBorn live)
-                                        (unionRegsMaxFmt (liveDieWrite live) (liveDieRead live))
+                                        (liveBorn live')
+                                        (unionRegsMaxFmt (liveDieWrite live') (liveDieRead live'))
 
                 rsConflicts     = unionRegsMaxFmt rsLiveNext rsOrphans
 
@@ -439,10 +439,10 @@ slurpReloadCoalesce live
 
         slurpBlock :: Bool -> LiveBasicBlock instr
                    -> State (UniqFM BlockId [UniqFM Slot Reg]) (Bag (Reg, Reg))
-        slurpBlock propagate (BasicBlock blockId instrs)
+        slurpBlock propagate (BasicBlock blockId' instrs)
          = do   -- grab the slot map for entry to this block
                 slotMap         <- if propagate
-                                        then getSlotMap blockId
+                                        then getSlotMap blockId'
                                         else return emptyUFM
 
                 (_, mMoves)     <- mapAccumLM slurpLI slotMap instrs
@@ -483,14 +483,14 @@ slurpReloadCoalesce live
                 = return (slotMap, Nothing)
 
         -- record a slotmap for an in edge to this block
-        accSlotMap slotMap blockId
-                = modify (\s -> addToUFM_C (++) s blockId [slotMap])
+        accSlotMap slotMap blockId''
+                = modify (\s -> addToUFM_C (++) s blockId'' [slotMap])
 
         -- work out the slot map on entry to this block
         --      if we have slot maps for multiple in-edges then we need to merge them.
-        getSlotMap blockId
-         = do   map             <- get
-                let slotMaps    = fromMaybe [] (lookupUFM map blockId)
+        getSlotMap blockId1
+         = do   map'             <- get
+                let slotMaps    = fromMaybe [] (lookupUFM map' blockId1)
                 return          $ foldr mergeSlotMaps emptyUFM slotMaps
 
         mergeSlotMaps :: SlotMap Reg -> SlotMap Reg -> SlotMap Reg
@@ -522,7 +522,7 @@ stripLive config live
  where  stripCmm :: (OutputableP Platform statics, Instruction instr)
                  => LiveCmmDecl statics instr -> NatCmmDecl statics instr
         stripCmm (CmmData sec ds)       = CmmData sec ds
-        stripCmm (CmmProc (LiveInfo info (first_id:_) _ _) label live sccs)
+        stripCmm (CmmProc (LiveInfo info (first_id:_) _ _) label live' sccs)
          = let  final_blocks    = flattenSCCs sccs
 
                 -- make sure the block that was first in the input list
@@ -530,7 +530,7 @@ stripLive config live
                 --      of the proc, and it needs to come first.
                 final_blocks' = sortOn ((/= first_id) . blockId) final_blocks
 
-           in   CmmProc info label live $ ListGraph $
+           in   CmmProc info label live' $ ListGraph $
                 map (stripLiveBlock config) final_blocks'
 
         -- If the proc has blocks but we don't know what the first one was, then we're dead.
@@ -578,8 +578,8 @@ stripLiveBlock config (BasicBlock i lis)
                 spillNat (acc `appOL` toOL (mkLoadInstr config reg delta slot)) instrs
 
         spillNat acc (LiveInstr (Instr instr) _ : instrs)
-         | Just i <- takeDeltaInstr instr
-         = do   put i
+         | Just i' <- takeDeltaInstr instr
+         = do   put i'
                 spillNat acc instrs
          | otherwise
          =      spillNat (acc `snocOL` instr) instrs
@@ -595,8 +595,8 @@ eraseDeltasLive
 eraseDeltasLive cmm
         = mapBlockTop eraseBlock cmm
  where
-        eraseBlock (BasicBlock id lis)
-                = BasicBlock id
+        eraseBlock (BasicBlock id' lis)
+                = BasicBlock id'
                 $ filter (\(LiveInstr i _) -> not $ isJust $ takeDeltaInstr i)
                 $ lis
 
@@ -613,22 +613,22 @@ patchEraseLive
 patchEraseLive platform patchF cmm
         = patchCmm cmm
  where
-        patchCmm cmm@CmmData{}  = cmm
+        patchCmm cmm'@CmmData{}  = cmm'
 
         patchCmm (CmmProc info label live sccs)
-         | LiveInfo static id blockMap mLiveSlots <- info
+         | LiveInfo static id' blockMap mLiveSlots <- info
          = let
                   -- See Note [Unique Determinism and code generation]
                 blockMap'       = mapMap (mapRegs patchF) blockMap
 
-                info'           = LiveInfo static id blockMap' mLiveSlots
+                info'           = LiveInfo static id' blockMap' mLiveSlots
            in   CmmProc info' label live $ map patchSCC sccs
 
         patchSCC (AcyclicSCC b)  = AcyclicSCC (patchBlock b)
         patchSCC (CyclicSCC  bs) = CyclicSCC  (map patchBlock bs)
 
-        patchBlock (BasicBlock id lis)
-                = BasicBlock id $ patchInstrs lis
+        patchBlock (BasicBlock id'' lis)
+                = BasicBlock id'' $ patchInstrs lis
 
         patchInstrs []          = []
         patchInstrs (li : lis)
@@ -714,7 +714,7 @@ natCmmTopToLive mCfg proc@(CmmProc info lbl live (ListGraph blocks@(first : _)))
 
         entry_ids       = filter (reachable_node) .
                           filter (/= first_id) $ all_entry_ids
-        info'           = mapFilterWithKey (\node _ -> reachable_node node) info
+        info'           = mapFilterWithKey (\node' _ -> reachable_node node') info
         reachable_node
           | Just cfg <- mCfg
           = hasNode cfg
@@ -741,8 +741,8 @@ sccBlocks
 sccBlocks blocks entries mcfg = map (fmap node_payload) sccs
   where
         nodes :: [ Node BlockId (NatBasicBlock instr) ]
-        nodes = [ DigraphNode block id (getOutEdges instrs)
-                | block@(BasicBlock id instrs) <- blocks ]
+        nodes = [ DigraphNode block id' (getOutEdges instrs)
+                | block@(BasicBlock id' instrs) <- blocks ]
 
         g1 = graphFromEdgedVerticesUniq nodes
 
@@ -752,10 +752,10 @@ sccBlocks blocks entries mcfg = map (fmap node_payload) sccs
             -- Our CFG only contains reachable nodes by construction at this point.
             = setFromList $ getCfgNodes cfg
             | otherwise
-            = setFromList $ [ node_key node | node <- reachablesG g1 roots ]
+            = setFromList $ [ node_key node' | node' <- reachablesG g1 roots ]
 
-        g2 = graphFromEdgedVerticesUniq [ node | node <- nodes
-                                               , node_key node
+        g2 = graphFromEdgedVerticesUniq [ node'' | node'' <- nodes
+                                               , node_key node''
                                                   `setMember` reachable ]
 
         sccs = stronglyConnCompG g2
@@ -1032,19 +1032,19 @@ liveness1 platform liveregs blockmap (LiveInstr instr _)
                         , liveDieWrite  = w_dying }))
 
         where
-            !(RU read written) = regUsageOfInstr platform instr
+            !(RU read' written) = regUsageOfInstr platform instr
 
             -- registers that were written here are dead going backwards.
             -- registers that were read here are live going backwards.
             -- As for the formats, see Note [Register formats in liveness analysis]
             liveregs1   = (liveregs `minusCoveredRegs` mkRegsMaxFmt written) -- (FmtBwd2)
-                                    `addRegsMaxFmt` read                     -- (FmtBwd1)
+                                    `addRegsMaxFmt` read'                     -- (FmtBwd1)
 
             -- registers that are not live beyond this point are recorded
             -- as dying here.
             r_dying     = mkRegsMaxFmt
                           [ reg
-                          | reg@(RegWithFormat r _) <- read
+                          | reg@(RegWithFormat r _) <- read'
                           , not $ any (\ w -> getUnique w == getUnique r) written
                           , not $ r `elemRegs` liveregs ]
 

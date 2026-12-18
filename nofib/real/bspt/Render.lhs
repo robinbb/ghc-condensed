@@ -83,7 +83,7 @@
 	printBSPT - does the work for prettyPrintBSPT
 
 > printBSPT :: Int -> Int -> Int -> BSPT -> String
-> printBSPT le re d (Cell x _ _) | re-le<=20  =  writeVert ((middle le re),d) (map (\x->x:[]) (show x))
+> printBSPT le re d (Cell x _ _) | re-le<=20  =  writeVert ((middle le re),d) (map (\x'->x':[]) (show x))
 > printBSPT le re d (Cell x _ _) =  movePrintTo (middle le re) d (show x)
 > printBSPT le re d tree | re-le<=20 = writeVert (mid,d) (map (\x->x:[]) (show (countLeaves tree)))
 >                                                 where mid = middle le re

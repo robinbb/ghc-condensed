@@ -904,15 +904,15 @@ lower_CmmLit lit = do
               `WasmConcat` WasmReinterpret TagI64 TagF64
     CmmLabel lbl' -> do
       onAnySym lbl'
-      let sym = symNameFromCLabel lbl'
-      pure $ SomeWasmExpr ty_word $ WasmExpr $ WasmSymConst sym
+      let sym' = symNameFromCLabel lbl'
+      pure $ SomeWasmExpr ty_word $ WasmExpr $ WasmSymConst sym'
     CmmLabelOff lbl' o -> do
       onAnySym lbl'
-      let sym = symNameFromCLabel lbl'
+      let sym'' = symNameFromCLabel lbl'
       pure $
         SomeWasmExpr ty_word $
           WasmExpr $
-            WasmSymConst sym
+            WasmSymConst sym''
               `WasmConcat` WasmConst ty_word (toInteger o)
               `WasmConcat` WasmAdd ty_word
     CmmBlock bid -> lower_CmmLit $ CmmLabel $ infoTblLbl bid
@@ -1050,12 +1050,12 @@ lower_CmmExpr_Ptr :: CLabel -> CmmExpr -> WasmCodeGenM w (WasmExpr w w, Int)
 lower_CmmExpr_Ptr lbl ptr = do
   ty_word <- wasmWordTypeM
   let (ptr', o) = case ptr of
-        CmmLit (CmmLabelOff lbl o)
-          | o >= 0 -> (CmmLit $ CmmLabel lbl, o)
-        CmmRegOff reg o
-          | o >= 0 -> (CmmReg reg, o)
-        CmmMachOp (MO_Add _) [base, CmmLit (CmmInt o _)]
-          | o >= 0 -> (base, fromInteger o)
+        CmmLit (CmmLabelOff lbl' o')
+          | o' >= 0 -> (CmmLit $ CmmLabel lbl', o')
+        CmmRegOff reg o''
+          | o'' >= 0 -> (CmmReg reg, o'')
+        CmmMachOp (MO_Add _) [base, CmmLit (CmmInt o1 _)]
+          | o1 >= 0 -> (base, fromInteger o1)
         _ -> (ptr, 0)
   instrs <- lower_CmmExpr_Typed lbl ty_word ptr'
   pure (instrs, o)
@@ -1103,12 +1103,12 @@ lower_CMO_Un_Homo _ _ _ _ = panic "lower_CMO_Un_Homo: unreachable"
 -- | Lower an unary homogeneous 'CallishMachOp' to a primitive operation.
 lower_CMO_Un_Homo_Prim ::
   CLabel ->
-  ( forall pre t.
-    WasmTypeTag t ->
+  ( forall pre t'.
+    WasmTypeTag t' ->
     WasmInstr
       w
-      (t : pre)
-      (t : pre)
+      (t' : pre)
+      (t' : pre)
   ) ->
   WasmTypeTag t ->
   [CmmFormal] ->
@@ -1463,8 +1463,8 @@ lower_CmmUnsafeForeignCall lbl target mb_hints ret_info ret_locals arg_exprs = d
       ret_locals_hints
   case target of
     Left sym_callee -> do
-      platform <- wasmPlatformM
-      let arg_cmm_tys = map (cmmExprType platform) arg_exprs
+      platform' <- wasmPlatformM
+      let arg_cmm_tys = map (cmmExprType platform') arg_exprs
           ret_cmm_tys = map localRegType ret_locals
       onFuncSym sym_callee arg_cmm_tys ret_cmm_tys
       pure $
@@ -1619,25 +1619,25 @@ onTopSym lbl = case sym_vis of
     s
       { defaultSyms =
           insertUniqueSet
-            (getUnique sym)
+            (getUnique sym')
             $ defaultSyms s
       }
   _ -> pure ()
   where
-    sym = symNameFromCLabel lbl
+    sym' = symNameFromCLabel lbl
 
     sym_vis = symVisibilityFromCLabel lbl
 
 -- | Invoked for each function 'CLabel' with known type (e.g. a
 -- 'CmmProc', or callee of 'CmmUnsafeForeignCall').
 onFuncSym :: SymName -> [CmmType] -> [CmmType] -> WasmCodeGenM w ()
-onFuncSym sym arg_tys ret_tys = wasmModifyM $
+onFuncSym sym' arg_tys ret_tys = wasmModifyM $
   \s@WasmCodeGenState {..} ->
     s
       { funcTypes =
           addToUniqMap
             funcTypes
-            sym
+            sym'
             ( map someWasmTypeFromCmmType arg_tys,
               map someWasmTypeFromCmmType ret_tys
             )
@@ -1650,10 +1650,10 @@ onAnySym lbl = case sym_kind of
   SymFunc -> do
     ty_word <- wasmWordTypeM
     wasmModifyM $ \s@WasmCodeGenState {..} ->
-      s {funcTypes = addToUniqMap_C const funcTypes sym ([], [SomeWasmType ty_word])}
+      s {funcTypes = addToUniqMap_C const funcTypes sym' ([], [SomeWasmType ty_word])}
   _ -> pure ()
   where
-    sym = symNameFromCLabel lbl
+    sym' = symNameFromCLabel lbl
 
     sym_kind = symKindFromCLabel lbl
 
@@ -1710,7 +1710,7 @@ onCmmData lbl s statics = do
   ty_word <- wasmWordTypeM
   onTopSym lbl
   cs <- for statics lower_CmmStatic
-  let sym = symNameFromCLabel lbl
+  let sym' = symNameFromCLabel lbl
       sec =
         DataSection
           { dataSectionKind =
@@ -1723,10 +1723,10 @@ onCmmData lbl s statics = do
                 [DataIncBin p l] -> [DataIncBin p l, DataI8 0]
                 _ -> cs
           }
-  wasmModifyM $ \s ->
-    s
+  wasmModifyM $ \s' ->
+    s'
       { dataSections =
-          addToUniqMap (dataSections s) sym sec
+          addToUniqMap (dataSections s') sym' sec
       }
 
 -- | Invoked for each 'CmmProc'.
@@ -1734,11 +1734,11 @@ onCmmProc :: CLabel -> CmmGraph -> WasmCodeGenM w ()
 onCmmProc lbl g = do
   ty_word <- wasmWordCmmTypeM
   onTopSym lbl
-  onFuncSym sym [] [ty_word]
+  onFuncSym sym' [] [ty_word]
   body <- lower_CmmGraph lbl g
-  wasmModifyM $ \s -> s {funcBodies = addToUniqMap (funcBodies s) sym body}
+  wasmModifyM $ \s -> s {funcBodies = addToUniqMap (funcBodies s) sym' body}
   where
-    sym = symNameFromCLabel lbl
+    sym' = symNameFromCLabel lbl
 
 -- | Invoked for each 'RawCmmDecl'.
 onCmmDecl :: RawCmmDecl -> WasmCodeGenM w ()

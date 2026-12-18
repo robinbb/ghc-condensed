@@ -320,10 +320,10 @@ process entry_ids block_live =
       | otherwise
       = go next_round [] accum False
 
-    go (b@(BasicBlock id _) : blocks) next_round accum madeProgress
+    go (b@(BasicBlock id' _) : blocks) next_round accum madeProgress
       = do
           block_assig <- getBlockAssigR
-          if isJust (lookupBlockAssignment id block_assig) || id `elem` entry_ids
+          if isJust (lookupBlockAssignment id' block_assig) || id' `elem` entry_ids
             then do b' <- processBlock block_live b
                     go blocks next_round (b' : accum) True
 
@@ -338,24 +338,24 @@ processBlock
         -> LiveBasicBlock instr         -- ^ block to do register allocation on
         -> RegM freeRegs [NatBasicBlock instr]   -- ^ block with registers allocated
 
-processBlock block_live (BasicBlock id instrs)
+processBlock block_live (BasicBlock id' instrs)
  = do   -- pprTraceM "processBlock" $ text "" $$ ppr (BasicBlock id instrs)
-        initBlock id block_live
+        initBlock id' block_live
 
         (instrs', fixups)
-                <- linearRA block_live id instrs
+                <- linearRA block_live id' instrs
         -- pprTraceM "blockResult" $ ppr (instrs', fixups)
-        return  $ BasicBlock id instrs' : fixups
+        return  $ BasicBlock id' instrs' : fixups
 
 
 -- | Load the freeregs and current reg assignment into the RegM state
 --      for the basic block with this BlockId.
 initBlock :: FR freeRegs
           => BlockId -> BlockMap Regs -> RegM freeRegs ()
-initBlock id block_live
+initBlock id' block_live
  = do   platform    <- getPlatform
         block_assig <- getBlockAssigR
-        case lookupBlockAssignment id block_assig of
+        case lookupBlockAssignment id' block_assig of
                 -- no prior info about this block: we must consider
                 -- any fixed regs to be allocated, but we can ignore
                 -- virtual regs (presumably this is part of a loop,
@@ -363,7 +363,7 @@ initBlock id block_live
                 -- empty.
                 Nothing
                  -> do  -- pprTrace "initFreeRegs" (text $ show initFreeRegs) (return ())
-                        case mapLookup id block_live of
+                        case mapLookup id' block_live of
                           Nothing ->
                             setFreeRegsR    (frInitFreeRegs platform)
                           Just live ->
@@ -424,7 +424,7 @@ raInsn _     new_instrs _ (LiveInstr ii@(Instr i) Nothing)
         = return (i : new_instrs, [])
 
 
-raInsn block_live new_instrs id (LiveInstr (Instr instr) (Just live))
+raInsn block_live new_instrs id' (LiveInstr (Instr instr) (Just live))
  = do
     platform <- getPlatform
     assig    <- getAssigR
@@ -460,7 +460,7 @@ raInsn block_live new_instrs id (LiveInstr (Instr instr) (Just live))
           -}
            return (new_instrs, [])
 
-        _ -> genRaInsn block_live new_instrs id instr
+        _ -> genRaInsn block_live new_instrs id' instr
                         (map regWithFormat_reg $ nonDetEltsUniqSet $ getRegs $ liveDieRead live)
                         (map regWithFormat_reg $ nonDetEltsUniqSet $ getRegs $ liveDieWrite live)
                         -- See Note [Unique Determinism and code generation]
@@ -505,7 +505,7 @@ genRaInsn :: forall freeRegs instr.
 genRaInsn block_live new_instrs block_id instr r_dying w_dying = do
 -- pprTraceM "genRaInsn" $ ppr (block_id, instr)
   platform <- getPlatform
-  case regUsageOfInstr platform instr of { RU read written ->
+  case regUsageOfInstr platform instr of { RU read' written ->
     do
     let real_written = [ rr                          | RegWithFormat {regWithFormat_reg = RegReal rr} <- written ]
     let virt_written = [ VirtualRegWithFormat vr fmt | RegWithFormat (RegVirtual vr) fmt              <- written ]
@@ -514,7 +514,7 @@ genRaInsn block_live new_instrs block_id instr r_dying w_dying = do
     -- only read by this instr.  (the list is typically ~2 elements,
     -- so using nub isn't a problem).
     let virt_read :: [VirtualRegWithFormat]
-        virt_read = nubOrdOn virtualRegWithFormat_reg [ VirtualRegWithFormat vr fmt | RegWithFormat (RegVirtual vr) fmt <- read ]
+        virt_read = nubOrdOn virtualRegWithFormat_reg [ VirtualRegWithFormat vr fmt | RegWithFormat (RegVirtual vr) fmt <- read' ]
 
 --     do
 --         let real_read       = nub [ rr      | (RegReal rr) <- read]
@@ -641,18 +641,18 @@ releaseRegs regs = do
   assig <- getAssigR
   free <- getFreeRegsR
 
-  let loop assig !free [] = do setAssigR assig; setFreeRegsR free; return ()
-      loop assig !free (RegReal rr : rs) = loop assig (frReleaseReg rr free) rs
-      loop assig !free (r:rs) =
-         case lookupUFM assig r of
+  let loop assig' !free' [] = do setAssigR assig'; setFreeRegsR free'; return ()
+      loop assig'' !free'' (RegReal rr : rs) = loop assig'' (frReleaseReg rr free'') rs
+      loop assig1 !free1 (r:rs) =
+         case lookupUFM assig1 r of
          Just (Loc (InBoth real _) _) ->
-           loop (delFromUFM assig r)
-                (frReleaseReg real free) rs
+           loop (delFromUFM assig1 r)
+                (frReleaseReg real free1) rs
          Just (Loc (InReg real) _) ->
-           loop (delFromUFM assig r)
-                (frReleaseReg real free) rs
+           loop (delFromUFM assig1 r)
+                (frReleaseReg real free1) rs
          _ ->
-           loop (delFromUFM assig r) free rs
+           loop (delFromUFM assig1 r) free1 rs
   loop assig free regs
 
 -- -----------------------------------------------------------------------------
@@ -762,9 +762,9 @@ clobberRegs clobbered
                  Unified   ->   Unified.allRegClasses
                  Separate  ->  Separate.allRegClasses
                  NoVectors -> NoVectors.allRegClasses
-            allFreeRegs = foldMap (\ rc -> frGetFreeRegs rc freeregs) allRegClasses
+            allFreeRegs' = foldMap (\ rc -> frGetFreeRegs rc freeregs) allRegClasses
 
-        let extra_clobbered = [ r | r <- clobbered, r `elem` allFreeRegs ]
+        let extra_clobbered = [ r | r <- clobbered, r `elem` allFreeRegs' ]
 
         setFreeRegsR $! foldl' (flip frAllocateReg) freeregs extra_clobbered
 

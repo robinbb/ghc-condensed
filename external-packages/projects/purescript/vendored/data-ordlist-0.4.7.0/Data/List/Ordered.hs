@@ -451,9 +451,9 @@ nubBy _ []     = []
 nubBy p (x:xs) = x : loop x xs
   where
     loop _ [] = []
-    loop x (y:ys)
-       | p x y     = y : loop y ys
-       | otherwise = loop x ys
+    loop x' (y:ys)
+       | p x' y     = y : loop y ys
+       | otherwise = loop x' ys
 
 -- | The function @'foldt'' plus zero@ computes the sum of a list
 -- using a balanced tree of operations.  'foldt'' necessarily diverges
@@ -466,7 +466,7 @@ foldt' plus zero xs
       (_:_) -> loop xs
   where
     loop [x] = x
-    loop xs  = loop (pairs xs)
+    loop xs'  = loop (pairs xs')
 
     pairs (x:y:zs) = plus x y : pairs zs
     pairs zs       = zs

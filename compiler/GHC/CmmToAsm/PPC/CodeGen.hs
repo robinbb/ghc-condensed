@@ -102,14 +102,14 @@ cmmTopCodeGen (CmmProc info lab live graph) = do
                       -- pretty printer
     _          -> panic "PPC.cmmTopCodeGen: unknown arch"
     where
-      fixup_entry (CmmProc info lab live (ListGraph (entry:blocks)) : statics)
+      fixup_entry (CmmProc info' lab' live' (ListGraph (entry:blocks)) : statics)
         = do
         let BasicBlock bID insns = entry
-        bID' <- if lab == (blockLbl bID)
+        bID' <- if lab' == (blockLbl bID)
                 then newBlockId
                 else return bID
         let b' = BasicBlock bID' insns
-        return (CmmProc info lab live (ListGraph (b':blocks)) : statics)
+        return (CmmProc info' lab' live' (ListGraph (b':blocks)) : statics)
       fixup_entry _ = panic "cmmTopCodegen: Broken CmmProc"
 
 cmmTopCodeGen (CmmData sec dat) =
@@ -122,15 +122,15 @@ basicBlockCodeGen
 
 basicBlockCodeGen block = do
   let (_, nodes, tail)  = blockSplit block
-      id = entryLabel block
+      id' = entryLabel block
       stmts = blockToList nodes
   -- Generate location directive
   dbg <- getDebugBlock (entryLabel block)
   loc_instrs <- case dblSourceTick =<< dbg of
-    Just (SourceNote span (LexicalFastString name))
-      -> do fileid <- getFileId (srcSpanFile span)
-            let line = srcSpanStartLine span; col =srcSpanStartCol span
-            return $ unitOL $ LOCATION fileid line col (unpackFS name)
+    Just (SourceNote span' (LexicalFastString name))
+      -> do fileid <- getFileId (srcSpanFile span')
+            let line' = srcSpanStartLine span'; col =srcSpanStartCol span'
+            return $ unitOL $ LOCATION fileid line' col (unpackFS name)
     _ -> return nilOL
   mid_instrs <- stmtsToInstrs stmts
   tail_instrs <- stmtToInstrs tail
@@ -142,13 +142,13 @@ basicBlockCodeGen block = do
   let
         (top,other_blocks,statics) = foldrOL mkBlocks ([],[],[]) instrs
 
-        mkBlocks (NEWBLOCK id) (instrs,blocks,statics)
-          = ([], BasicBlock id instrs : blocks, statics)
-        mkBlocks (LDATA sec dat) (instrs,blocks,statics)
-          = (instrs, blocks, CmmData sec dat:statics)
-        mkBlocks instr (instrs,blocks,statics)
-          = (instr:instrs, blocks, statics)
-  return (BasicBlock id top : other_blocks, statics)
+        mkBlocks (NEWBLOCK id'') (instrs',blocks,statics')
+          = ([], BasicBlock id'' instrs' : blocks, statics')
+        mkBlocks (LDATA sec dat) (instrs'',blocks,statics'')
+          = (instrs'', blocks, CmmData sec dat:statics'')
+        mkBlocks instr (instrs1,blocks,statics1)
+          = (instr:instrs1, blocks, statics1)
+  return (BasicBlock id' top : other_blocks, statics)
 
 stmtsToInstrs :: [CmmNode e x] -> NatM InstrBlock
 stmtsToInstrs stmts
@@ -183,7 +183,7 @@ stmtToInstrs stmt = do
     CmmUnsafeForeignCall target result_regs args
        -> genCCall platform target result_regs args
 
-    CmmBranch id          -> genBranch id
+    CmmBranch id'          -> genBranch id'
     CmmCondBranch arg true false prediction -> do
       b1 <- genCondJump true arg prediction
       b2 <- genBranch false
@@ -667,17 +667,17 @@ getRegister' _ platform (CmmMachOp mop [x, y]) -- dyadic PrimOps
     triv_float width instr = trivialCodeNoImm (floatFormat width) instr x y
 
     remainder :: Width -> Bool -> CmmExpr -> CmmExpr -> NatM Register
-    remainder rep sgn x y = do
+    remainder rep sgn x' y' = do
       let fmt = intFormat rep
       tmp <- getNewRegNat fmt
-      code <- remainderCode rep sgn tmp x y
+      code <- remainderCode rep sgn tmp x' y'
       return (Any fmt code)
 
     minmax_float :: MinOrMax -> Width -> CmmExpr -> CmmExpr -> NatM Register
-    minmax_float m w x y =
+    minmax_float m w x'' y'' =
       do
-        (src1, src1Code) <- getSomeReg x
-        (src2, src2Code) <- getSomeReg y
+        (src1, src1Code) <- getSomeReg x''
+        (src2, src2Code) <- getSomeReg y''
         l1 <- getBlockIdNat
         l2 <- getBlockIdNat
         end <- getBlockIdNat
@@ -1174,9 +1174,9 @@ genCondJump
     -> Maybe Bool
     -> NatM InstrBlock
 
-genCondJump id bool prediction = do
+genCondJump id' bool prediction = do
   CondCode _ cond code <- getCondCode bool
-  return (code `snocOL` BCC cond id prediction)
+  return (code `snocOL` BCC cond id' prediction)
 
 
 
@@ -1246,14 +1246,14 @@ genCCall _ (PrimTarget (MO_AtomicRMW width amop)) [dst] [addr, n]
              = do
                  (reg, code) <- getSomeReg other
                  return (Amode (AddrRegReg r0 reg) code) -- NB: r0 is 0 here!
-           getSomeRegOrImm op sign dst
+           getSomeRegOrImm op sign dst'
              = case n of
                  CmmLit (CmmInt i _) | Just imm <- makeImmediate width sign i
-                    -> return (op dst dst (RIImm imm), nilOL)
+                    -> return (op dst' dst' (RIImm imm), nilOL)
                  _
                     -> do
                           (n_reg, n_code) <- getSomeReg n
-                          return  (op dst dst (RIReg n_reg), n_code)
+                          return  (op dst' dst' (RIReg n_reg), n_code)
 
 genCCall _ (PrimTarget (MO_AtomicRead width _)) [dst] [addr]
  = do let fmt      = intFormat width
@@ -1417,15 +1417,15 @@ genCCall platform (PrimTarget (MO_Ctz width)) [dst] [src]
         where
           -- cnttz(x) = sizeof(x) - cntlz(~x & (x - 1))
           -- see Henry S. Warren, Hacker's Delight, p 107
-          cnttz format dst src = do
+          cnttz format dst' src' = do
             let format_bits = 8 * formatInBytes format
             x' <- getNewRegNat format
             x'' <- getNewRegNat format
             r' <- getNewRegNat format
-            return $ toOL [ ADD x' src (RIImm (ImmInt (-1)))
-                          , ANDC x'' x' src
+            return $ toOL [ ADD x' src' (RIImm (ImmInt (-1)))
+                          , ANDC x'' x' src'
                           , CNTLZ format r' x''
-                          , SUBFC dst r' (RIImm (ImmInt (format_bits)))
+                          , SUBFC dst' r' (RIImm (ImmInt (format_bits)))
                           ]
 
 genCCall platform target dest_regs argsAndHints
@@ -1868,7 +1868,7 @@ genCCall' config gcp target dest_regs args
            _               -> panic "maybeNOP: Unknown PowerPC 64-bit ABI"
 
         passArguments [] _ _ stackOffset accumCode accumUsed = return (stackOffset, accumCode, accumUsed)
-        passArguments ((arg,arg_ty,_):args) gprs fprs stackOffset
+        passArguments ((arg,arg_ty,_):args') gprs fprs stackOffset
                accumCode accumUsed | isWord64 arg_ty
                                      && target32Bit (ncgPlatform config) =
             do
@@ -1879,7 +1879,7 @@ genCCall' config gcp target dest_regs args
                         do let storeWord vr (gpr:_) _ = MR gpr vr
                                storeWord vr [] offset
                                    = ST II32 vr (AddrRegImm sp (ImmInt offset))
-                           passArguments args
+                           passArguments args'
                                          (drop 2 gprs)
                                          fprs
                                          (stackOffset+8)
@@ -1899,17 +1899,17 @@ genCCall' config gcp target dest_regs args
 
                            case gprs of
                                hireg : loreg : regs | even (length gprs) ->
-                                   passArguments args regs fprs stackOffset
+                                   passArguments args' regs fprs stackOffset
                                                  (regCode hireg loreg) (hireg : loreg : accumUsed)
                                _skipped : hireg : loreg : regs ->
-                                   passArguments args regs fprs stackOffset
+                                   passArguments args' regs fprs stackOffset
                                                  (regCode hireg loreg) (hireg : loreg : accumUsed)
                                _ -> -- only one or no regs left
-                                   passArguments args [] fprs (stackOffset'+8)
+                                   passArguments args' [] fprs (stackOffset'+8)
                                                  stackCode accumUsed
                     GCP64ELF _ -> panic "passArguments: 32 bit code"
 
-        passArguments ((arg,rep,hint):args) gprs fprs stackOffset accumCode accumUsed
+        passArguments ((arg,rep,hint):args'') gprs fprs stackOffset accumCode accumUsed
             | reg : _ <- regs = do
                 register <- getRegister arg_pro
                 let code = case register of
@@ -1924,7 +1924,7 @@ genCCall' config gcp target dest_regs args
                                      GCP32ELF -> stackOffset
                                      -- ... but SysV ABI 64-bit does.
                                      GCP64ELF _ -> stackOffset + stackBytes
-                passArguments args
+                passArguments args''
                               (drop nGprs gprs)
                               (drop nFprs fprs)
                               stackOffsetRes
@@ -1932,7 +1932,7 @@ genCCall' config gcp target dest_regs args
                               (reg : accumUsed)
             | otherwise = do
                 (vr, code) <- getSomeReg arg_pro
-                passArguments args
+                passArguments args''
                               (drop nGprs gprs)
                               (drop nFprs fprs)
                               (stackOffset' + stackBytes)
@@ -2288,13 +2288,13 @@ condReg getCond = do
             `appOL` negate_code
             `appOL` toOL [
                 MFCR dst,
-                RLWINM dst dst (bit + 1) 31 31
+                RLWINM dst dst (bit' + 1) 31 31
             ]
 
-        negate_code | do_negate = unitOL (CRNOR bit bit bit)
+        negate_code | do_negate = unitOL (CRNOR bit' bit' bit')
                     | otherwise = nilOL
 
-        (bit, do_negate) = case cond of
+        (bit', do_negate) = case cond of
             LTT -> (0, False)
             LE  -> (1, True)
             EQQ -> (2, False)

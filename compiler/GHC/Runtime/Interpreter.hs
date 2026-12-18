@@ -334,20 +334,20 @@ handleEvalStatus interp status =
 -- | Execute an action of type @IO ()@
 evalIO :: Interp -> ForeignHValue -> IO ()
 evalIO interp fhv =
-  liftIO $ withForeignRef fhv $ \fhv ->
-    interpCmd interp (EvalIO fhv) >>= fromEvalResult
+  liftIO $ withForeignRef fhv $ \fhv' ->
+    interpCmd interp (EvalIO fhv') >>= fromEvalResult
 
 -- | Execute an action of type @IO String@
 evalString :: Interp -> ForeignHValue -> IO String
 evalString interp fhv =
-  liftIO $ withForeignRef fhv $ \fhv ->
-    interpCmd interp (EvalString fhv) >>= fromEvalResult
+  liftIO $ withForeignRef fhv $ \fhv' ->
+    interpCmd interp (EvalString fhv') >>= fromEvalResult
 
 -- | Execute an action of type @String -> IO String@
 evalStringToIOString :: Interp -> ForeignHValue -> String -> IO String
 evalStringToIOString interp fhv str =
-  liftIO $ withForeignRef fhv $ \fhv ->
-    interpCmd interp (EvalStringToString fhv str) >>= fromEvalResult
+  liftIO $ withForeignRef fhv $ \fhv' ->
+    interpCmd interp (EvalStringToString fhv' str) >>= fromEvalResult
 
 
 -- | Allocate and store the given bytes in memory, returning a pointer
@@ -356,13 +356,13 @@ mallocData :: Interp -> ByteString -> IO (RemotePtr ())
 mallocData interp bs = interpCmd interp (MallocData bs)
 
 mkCostCentres :: Interp -> FastString -> [(SBS.ShortByteString, SBS.ShortByteString)] -> IO [RemotePtr CostCentre]
-mkCostCentres interp mod ccs = do
+mkCostCentres interp mod' ccs = do
   rp <- modifyMVar (interpStringCache interp) $ \fs_env ->
-    case lookupFsEnv fs_env mod of
+    case lookupFsEnv fs_env mod' of
       Just rp -> pure (fs_env, rp)
       Nothing -> do
-        rp <- fmap (NE.head . expectNonEmpty) $ interpCmd interp $ MallocStrings [bytesFS mod]
-        pure (extendFsEnv fs_env mod rp, rp)
+        rp <- fmap (NE.head . expectNonEmpty) $ interpCmd interp $ MallocStrings [bytesFS mod']
+        pure (extendFsEnv fs_env mod' rp, rp)
   interpCmd interp $ MkCostCentres rp ccs
 
 -- | Create a set of BCOs that may be mutually recursive.
@@ -441,15 +441,15 @@ handleSeqHValueStatus interp unit_env logger eval_status =
       -- A breakpoint was hit; inform the user and tell them
       -- which breakpoint was hit.
       resume_ctxt_fhv <- liftIO $ mkFinalizedHValue interp resume_ctxt
-      let put loc = logMsg logger MCOutput loc ("*** Ignoring breakpoint" <+> brackets (ppr loc))
-      let nothing_case = put noSrcSpan
+      let put' loc = logMsg logger MCOutput loc ("*** Ignoring breakpoint" <+> brackets (ppr loc))
+      let nothing_case = put' noSrcSpan
       case maybe_break of
         Nothing -> nothing_case
           -- Nothing case - should not occur!
           -- Reason: Setting of flags in libraries/ghci/GHCi/Run.hs:evalOptsSeq
 
-        Just break -> do
-          let ibi = evalBreakpointToId break
+        Just break' -> do
+          let ibi = evalBreakpointToId break'
               hug = ue_home_unit_graph unit_env
 
           -- Just case: Stopped at a breakpoint, extract SrcSpan information
@@ -459,7 +459,7 @@ handleSeqHValueStatus interp unit_env logger eval_status =
             -- Nothing case - should not occur! We should have the appropriate
             -- breakpoint information
             Nothing -> nothing_case
-            Just modbreaks -> put =<< getBreakLoc (readIModModBreaks hug) ibi modbreaks
+            Just modbreaks -> put' =<< getBreakLoc (readIModModBreaks hug) ibi modbreaks
 
       -- resume the seq (:force) processing in the iserv process
       withForeignRef resume_ctxt_fhv $ \hval -> do
@@ -513,8 +513,8 @@ interpSymbolToCLabel s = eliminateInterpSymbol s interpretedInterpSymbol $ \is -
     (Module pkgKey modName) = assert (isExternalName n) $ case nameModule n of
         -- Primops are exported from GHC.Prim, their HValues live in GHC.PrimopWrappers
         -- See Note [Primop wrappers] in GHC.Builtin.PrimOps.
-        mod | mod == gHC_PRIM -> gHC_PRIMOPWRAPPERS
-        mod -> mod
+        mod' | mod' == gHC_PRIM -> gHC_PRIMOPWRAPPERS
+        mod'' -> mod''
     packagePart = encodeZ (unitFS pkgKey)
     modulePart  = encodeZ (moduleNameFS modName)
     occPart     = encodeZ $ occNameMangledFS (nameOccName n)
@@ -761,11 +761,11 @@ readIModBreaks hug ibi = expectJust <$> readIModBreaksMaybe hug (ibi_info_mod ib
 
 -- | Read the 'InternalModBreaks' of the given home 'Module' from the 'HomeUnitGraph'.
 readIModBreaksMaybe :: HomeUnitGraph -> Module -> IO (Maybe InternalModBreaks)
-readIModBreaksMaybe hug mod = getModBreaks . expectJust <$> HUG.lookupHugByModule mod hug
+readIModBreaksMaybe hug mod' = getModBreaks . expectJust <$> HUG.lookupHugByModule mod' hug
 
 -- | Read the 'ModBreaks' from the given module's 'InternalModBreaks'
 readIModModBreaks :: HUG.HomeUnitGraph -> Module -> IO ModBreaks
-readIModModBreaks hug mod = imodBreaks_modBreaks . expectJust <$> readIModBreaksMaybe hug mod
+readIModModBreaks hug mod' = imodBreaks_modBreaks . expectJust <$> readIModBreaksMaybe hug mod'
 
 -- -----------------------------------------------------------------------------
 -- Misc utils

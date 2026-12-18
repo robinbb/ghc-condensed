@@ -75,7 +75,7 @@ instance Outputable TyThing where
   ppr = pprShortTyThing
 
 instance NamedThing TyThing where       -- Can't put this with the type
-  getName (AnId id)     = getName id    -- decl, because the DataCon instance
+  getName (AnId id')     = getName id'    -- decl, because the DataCon instance
   getName (ATyCon tc)   = getName tc    -- isn't visible there
   getName (ACoAxiom cc) = getName cc
   getName (AConLike cl) = conLikeName cl
@@ -228,7 +228,7 @@ isImplicitTyThing :: TyThing -> Bool
 isImplicitTyThing (AConLike cl) = case cl of
                                     RealDataCon {} -> True
                                     PatSynCon {}   -> False
-isImplicitTyThing (AnId id)     = isImplicitId id
+isImplicitTyThing (AnId id')     = isImplicitId id'
 isImplicitTyThing (ATyCon tc)   = isImplicitTyCon tc
 isImplicitTyThing (ACoAxiom ax) = isImplicitCoAxiom ax
 
@@ -251,11 +251,11 @@ tyThingParent_maybe (ATyCon tc)
   , let parent_tc = dataConTyCon dc
   , isTypeDataTyCon parent_tc
   = Just (ATyCon parent_tc)
-  | Just tc <- tyConAssoc_maybe tc
-  = Just (ATyCon tc)
+  | Just tc' <- tyConAssoc_maybe tc
+  = Just (ATyCon tc')
   | otherwise
   = Nothing
-tyThingParent_maybe (AnId id)     = case idDetails id of
+tyThingParent_maybe (AnId id')     = case idDetails id' of
                                       RecSelId { sel_tycon = RecSelData tc } ->
                                           Just (ATyCon tc)
                                       RecSelId { sel_tycon = RecSelPatSyn ps } ->
@@ -269,7 +269,7 @@ tyThingsTyCoVars :: [TyThing] -> TyCoVarSet
 tyThingsTyCoVars tts =
     unionVarSets $ map ttToVarSet tts
     where
-        ttToVarSet (AnId id)     = tyCoVarsOfType $ idType id
+        ttToVarSet (AnId id')     = tyCoVarsOfType $ idType id'
         ttToVarSet (AConLike cl) = case cl of
             RealDataCon dc  -> tyCoVarsOfType $ dataConRepType dc
             PatSynCon{}     -> emptyVarSet
@@ -319,8 +319,8 @@ tyThingLocalGREs ty_thing =
                 , fld:flds <- [flds1]
                 ])
       in myself par : mkLocalFieldGREs par cons_flds
-    AnId id
-      | RecSelId { sel_tycon = RecSelData tc } <- idDetails id
+    AnId id'
+      | RecSelId { sel_tycon = RecSelData tc } <- idDetails id'
       -> [ myself (ParentIs $ tyConName tc) ]
       -- Fallback to NoParent for PatSyn record selectors,
       -- as per Note [Parents] in GHC.Types.Name.Reader.
@@ -343,7 +343,7 @@ tyThingLocalGREs ty_thing =
 tyThingGREInfo :: TyThing -> GREInfo
 tyThingGREInfo = \case
   AConLike con -> IAmConLike $ conLikeConInfo con
-  AnId id -> case idDetails id of
+  AnId id' -> case idDetails id' of
     RecSelId { sel_tycon = parent, sel_fieldLabel = fl } ->
       let relevant_cons = case parent of
             RecSelPatSyn ps -> unitUniqSet $ PatSynName (patSynName ps)
@@ -351,7 +351,7 @@ tyThingGREInfo = \case
               let dcs = map RealDataCon $ tyConDataCons tc in
               case rsi_def (conLikesRecSelInfo dcs [flLabel fl]) of
                 []   -> pprPanic "tyThingGREInfo: no DataCons with this FieldLabel" $
-                        vcat [ text "id:"  <+> ppr id
+                        vcat [ text "id:"  <+> ppr id'
                              , text "fl:"  <+> ppr fl
                              , text "dcs:" <+> ppr dcs ]
                 cons -> mkUniqSet $ map conLikeConLikeName cons
@@ -387,7 +387,7 @@ tyThingConLike other         = pprPanic "tyThingConLike" (ppr other)
 
 -- | Get the 'Id' from a 'TyThing' if it is a id *or* data constructor thing. Panics otherwise
 tyThingId :: HasDebugCallStack => TyThing -> Id
-tyThingId (AnId id)                   = id
+tyThingId (AnId id')                   = id'
 tyThingId (AConLike (RealDataCon dc)) = dataConWrapId dc
 tyThingId other                       = pprPanic "tyThingId" (ppr other)
 

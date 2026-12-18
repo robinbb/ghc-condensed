@@ -12,8 +12,8 @@ main = do ec <- system "cat dog 1>/dev/null 2>&1"
                   do putStr "What?!?\n"
                      ioError (userError "dog succeeded")
               ExitFailure _ ->
-                  do ec <- system "cat system001.hs 2>/dev/null"
-                     case ec of
+                  do ec' <- system "cat system001.hs 2>/dev/null"
+                     case ec' of
                          ExitSuccess ->
                              exitWith ExitSuccess
                          ExitFailure _ ->

@@ -28,9 +28,9 @@ getnxy :: (Array Int Int, Array Int Float) -> Int -> (Float, Float)
 getnxy (_, rdb) node
         = ( x, y )
           where
-                x = rdb ! index
-                y = rdb ! (index + 1)
-                index = (node - 1) * 2
+                x = rdb ! index'
+                y = rdb ! (index' + 1)
+                index' = (node - 1) * 2
 
 getnbc :: (Array Int Int, Array Int Float) -> Int -> Int
 getnbc (idb, _) node
@@ -40,17 +40,17 @@ getmpro :: (Array Int Int, Array Int Float) -> Int -> (Float, Float)
 getmpro (idb, rdb) material
         = (ea,ei)
           where
-                ea = rdb ! index
-                ei = rdb ! (index + 1)
-                index = (nnode (idb, rdb))*2 + (material-1)*2
+                ea = rdb ! index'
+                ei = rdb ! (index' + 1)
+                index' = (nnode (idb, rdb))*2 + (material-1)*2
 
 getenlr :: (Array Int Int, Array Int Float) -> Int -> (Int, Int)
 getenlr (idb, rdb) element
         = (nodel, noder)
           where
-                nodel = idb ! index
-                noder = idb ! (index + 1)
-                index = 4 + (nnode (idb, rdb)) + (element-1)*3
+                nodel = idb ! index'
+                noder = idb ! (index' + 1)
+                index' = 4 + (nnode (idb, rdb)) + (element-1)*3
 
 getemat :: (Array Int Int, Array Int Float) -> Int -> Int
 getemat (idb, rdb) element

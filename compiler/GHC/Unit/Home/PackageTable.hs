@@ -132,11 +132,11 @@ lookupHpt HPT{table=hpt} mn = (`lookupUDFM` mn) <$!> readIORef hpt
 
 -- | Lookup the 'HomeModInfo' of a 'Module' in the HPT.
 lookupHptByModule :: HomePackageTable -> Module -> IO (Maybe HomeModInfo)
-lookupHptByModule hpt mod
+lookupHptByModule hpt mod'
   = -- The HPT is indexed by ModuleName, not Module,
     -- we must check for a hit on the right Module
-    lookupHpt hpt (moduleName mod) >>= pure . \case
-      Just hm | mi_module (hm_iface hm) == mod -> Just hm
+    lookupHpt hpt (moduleName mod') >>= pure . \case
+      Just hm | mi_module (hm_iface hm) == mod' -> Just hm
       _otherwise                               -> Nothing
 
 --------------------------------------------------------------------------------

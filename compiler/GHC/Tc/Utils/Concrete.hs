@@ -867,7 +867,7 @@ ensureConcrete frr_orig ki
 --
 -- See Note [Representation-polymorphism checking built-ins]
 idConcreteTvs :: TcId -> ConcreteTyVars
-idConcreteTvs id
+idConcreteTvs id'
 
   -- HACK for unsafeCoerce#: because of the way it is not quite wired in,
   -- as described in Note [Wiring in unsafeCoerce#] in GHC.HsToCore, we don't
@@ -875,8 +875,8 @@ idConcreteTvs id
   -- in the correct information in the desugarer).
   -- So, for the time being, we manually inspect the type of the original,
   -- unpatched Id to retrieve which of its outer forall-d tyvars should be concrete.
-  | id `hasKnownKey`unsafeCoercePrimIdKey
-  , (a_rep:_b_rep:a:_b:_, _) <- tcSplitForAllTyVars $ idType id
+  | id' `hasKnownKey`unsafeCoercePrimIdKey
+  , (a_rep:_b_rep:a:_b:_, _) <- tcSplitForAllTyVars $ idType id'
   -- NB: only check the argument representation, not the result representation.
   -- This is because the following is OK:
   --
@@ -884,8 +884,8 @@ idConcreteTvs id
   --   unsafeCoerceWordRep = unsafeCoerce#
   = mkNameEnv
     [(tyVarName a_rep, ConcreteFRR $ FixedRuntimeRepOrigin (mkTyVarTy a)
-                                   $ FRRRepPolyId (idName id) RepPolyFunction
+                                   $ FRRRepPolyId (idName id') RepPolyFunction
                                    $ mkArgPos 1 Top)]
 
   | otherwise
-  = idDetailsConcreteTvs $ idDetails id
+  = idDetailsConcreteTvs $ idDetails id'

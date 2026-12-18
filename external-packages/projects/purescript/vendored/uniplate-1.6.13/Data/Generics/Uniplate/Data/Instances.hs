@@ -199,13 +199,13 @@ fromMap (Map (Invariant _ (_,_,Hide x))) = x
 toMap :: Ord k => Map.Map k v -> Map k v
 toMap x = Map $ Invariant inv $ create x
     where
-        create x = (Trigger False ks, Trigger False vs, Hide x)
-            where (ks,vs) = unzip $ Map.toAscList x
+        create x' = (Trigger False ks, Trigger False vs, Hide x')
+            where (ks,vs) = unzip $ Map.toAscList x'
 
-        inv (ks,vs,x)
+        inv (ks,vs,x'')
             | trigger ks = create $ Map.fromList $ zip (fromTrigger ks) (fromTrigger vs)
             | trigger vs = create $ Map.fromDistinctAscList $ zip (fromTrigger ks) (fromTrigger vs) -- recreate ks/vs to reduce memory usage
-            | otherwise = (ks,vs,x)
+            | otherwise = (ks,vs,x'')
 
 
 -- | Invariant preserving version of @Set@ from the @containers@ packages, suitable for use with 'Uniplate'.
@@ -225,11 +225,11 @@ fromSet (Set (Invariant _ (_,Hide x))) = x
 toSet :: Ord k => Set.Set k -> Set k
 toSet x = Set $ Invariant inv $ create x
     where
-        create x = (Trigger False $ Set.toList x, Hide x)
+        create x' = (Trigger False $ Set.toList x', Hide x')
 
-        inv (ks,x)
+        inv (ks,x'')
             | trigger ks = create $ Set.fromList $ fromTrigger ks
-            | otherwise = (ks,x)
+            | otherwise = (ks,x'')
 
 
 -- | Invariant preserving version of @IntMap@ from the @containers@ packages, suitable for use with 'Uniplate'.
@@ -249,13 +249,13 @@ fromIntMap (IntMap (Invariant _ (_,_,Hide x))) = x
 toIntMap :: IntMap.IntMap v -> IntMap v
 toIntMap x = IntMap $ Invariant inv $ create x
     where
-        create x = (Trigger False ks, Trigger False vs, Hide x)
-            where (ks,vs) = unzip $ IntMap.toAscList x
+        create x' = (Trigger False ks, Trigger False vs, Hide x')
+            where (ks,vs) = unzip $ IntMap.toAscList x'
 
-        inv (ks,vs,x)
+        inv (ks,vs,x'')
             | trigger ks = create $ IntMap.fromList $ zip (fromTrigger ks) (fromTrigger vs)
             | trigger vs = create $ IntMap.fromDistinctAscList $ zip (fromTrigger ks) (fromTrigger vs) -- recreate ks/vs to reduce memory usage
-            | otherwise = (ks,vs,x)
+            | otherwise = (ks,vs,x'')
 
 
 -- | Invariant preserving version of @IntSet@ from the @containers@ packages, suitable for use with 'Uniplate'.
@@ -275,8 +275,8 @@ fromIntSet (IntSet (Invariant _ (_,Hide x))) = x
 toIntSet :: IntSet.IntSet -> IntSet
 toIntSet x = IntSet $ Invariant inv $ create x
     where
-        create x = (Trigger False $ IntSet.toList x, Hide x)
+        create x' = (Trigger False $ IntSet.toList x', Hide x')
 
-        inv (ks,x)
+        inv (ks,x'')
             | trigger ks = create $ IntSet.fromList $ fromTrigger ks
-            | otherwise = (ks,x)
+            | otherwise = (ks,x'')

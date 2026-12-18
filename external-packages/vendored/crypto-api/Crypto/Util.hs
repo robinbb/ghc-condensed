@@ -32,10 +32,10 @@ import Foreign.Ptr
 incBS :: B.ByteString -> B.ByteString
 incBS bs = B.concat (go bs (B.length bs - 1))
   where
-  go bs i
-        | B.length bs == 0     = []
-        | unsafeIndex bs i == 0xFF = (go (B.init bs) (i-1)) ++ [B.singleton 0]
-        | otherwise            = [B.init bs] ++ [B.singleton $ (unsafeIndex bs i) + 1]
+  go bs' i
+        | B.length bs' == 0     = []
+        | unsafeIndex bs' i == 0xFF = (go (B.init bs') (i-1)) ++ [B.singleton 0]
+        | otherwise            = [B.init bs'] ++ [B.singleton $ (unsafeIndex bs' i) + 1]
 {-# INLINE incBS #-}
 
 
@@ -117,10 +117,10 @@ zwp  a b =
   where
   go [] _ = []
   go _ [] = []
-  go (a:as) (b:bs) =
-        let l = min (B.length a) (B.length b)
-            (a',ar) = B.splitAt l a
-            (b',br) = B.splitAt l b
+  go (a'':as) (b'':bs) =
+        let l = min (B.length a'') (B.length b'')
+            (a',ar) = B.splitAt l a''
+            (b',br) = B.splitAt l b''
             as' = if B.length ar == 0 then as else ar : as
             bs' = if B.length br == 0 then bs else br : bs
         in (zwp' a' b') : go as' bs'

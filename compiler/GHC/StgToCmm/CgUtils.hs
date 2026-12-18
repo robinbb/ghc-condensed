@@ -158,12 +158,12 @@ fixStgRegBlock platform block = mapBlock (fixStgRegStmt platform) block
 fixStgRegStmt :: Platform -> CmmNode e x -> CmmNode e x
 fixStgRegStmt platform stmt = fixAssign $ mapExpDeep fixExpr stmt
   where
-    fixAssign stmt =
-      case stmt of
+    fixAssign stmt' =
+      case stmt' of
         CmmAssign (CmmGlobal reg_use) src
           -- MachSp isn't an STG register; it's merely here for tracking unwind
           -- information
-          | reg == MachSp -> stmt
+          | reg == MachSp -> stmt'
           | otherwise ->
             let baseAddr = get_GlobalReg_addr platform reg
             in case reg `elem` activeStgRegs platform of

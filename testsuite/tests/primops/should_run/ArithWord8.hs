@@ -53,65 +53,65 @@ main = do
     --
     -- notWord8#
     --
-    let input = allWord8
-        expected = [ toWord8 (complement a) | a <- input ]
-        actual = [ apply1 notWord8# a | a <- input ]
-    checkResults "notWord8#" input expected actual
+    let input'' = allWord8
+        expected1 = [ toWord8 (complement a) | a <- input'' ]
+        actual1 = [ apply1 notWord8# a | a <- input'' ]
+    checkResults "notWord8#" input'' expected1 actual1
 
     --
     -- plusWord8#
     --
-    let input = [ (a, b) | a <- allWord8, b <- allWord8 ]
-        expected = [ toWord8 (a + b) | (a, b) <- input ]
-        actual = [ apply2 plusWord8# a b | (a, b) <- input ]
-    checkResults "plusWord8#" input expected actual
+    let input1 = [ (a, b) | a <- allWord8, b <- allWord8 ]
+        expected2 = [ toWord8 (a + b) | (a, b) <- input1 ]
+        actual2 = [ apply2 plusWord8# a b | (a, b) <- input1 ]
+    checkResults "plusWord8#" input1 expected2 actual2
 
     --
     -- subWord8#
     --
-    let input = [ (a, b) | a <- allWord8, b <- allWord8 ]
-        expected = [ toWord8 (a - b) | (a, b) <- input ]
-        actual = [ apply2 subWord8# a b | (a, b) <- input ]
-    checkResults "subWord8#" input expected actual
+    let input2 = [ (a, b) | a <- allWord8, b <- allWord8 ]
+        expected3 = [ toWord8 (a - b) | (a, b) <- input2 ]
+        actual3 = [ apply2 subWord8# a b | (a, b) <- input2 ]
+    checkResults "subWord8#" input2 expected3 actual3
 
     --
     -- timesWord8#
     --
-    let input = [ (a, b) | a <- allWord8, b <- allWord8 ]
-        expected = [ toWord8 (a * b) | (a, b) <- input ]
-        actual = [ apply2 timesWord8# a b | (a, b) <- input ]
-    checkResults "timesWord8#" input expected actual
+    let input3 = [ (a, b) | a <- allWord8, b <- allWord8 ]
+        expected4 = [ toWord8 (a * b) | (a, b) <- input3 ]
+        actual4 = [ apply2 timesWord8# a b | (a, b) <- input3 ]
+    checkResults "timesWord8#" input3 expected4 actual4
 
     --
     -- remWord8#
     --
-    let input =
+    let input4 =
             -- Don't divide by 0.
             [ (a, b) | a <- allWord8, b <- allWord8 , b /= 0 ]
-        expected = [ toWord8 (a `rem` b) | (a, b) <- input ]
-        actual = [ apply2 remWord8# a b | (a, b) <- input ]
-    checkResults "remWord8#" input expected actual
+        expected5 = [ toWord8 (a `rem` b) | (a, b) <- input4 ]
+        actual5 = [ apply2 remWord8# a b | (a, b) <- input4 ]
+    checkResults "remWord8#" input4 expected5 actual5
 
     --
     -- quotWord8#
     --
-    let input =
+    let input5 =
             [ (a, b) | a <- allWord8, b <- allWord8, b /= 0 ]
-        expected = [ toWord8 (a `quot` b) | (a, b) <- input ]
-        actual = [ apply2 quotWord8# a b | (a, b) <- input ]
-    checkResults "quotWord8#" input expected actual
+        expected' = [ toWord8 (a `quot` b) | (a, b) <- input5 ]
+        actual' = [ apply2 quotWord8# a b | (a, b) <- input5 ]
+    checkResults "quotWord8#" input5 expected' actual'
 
     --
     -- quotRemWord8#
     --
-    let input =
+    let input' =
             [ (a, b) | a <- allWord8, b <- allWord8, b /= 0 ]
-        expected =
-            [ (toWord8 q, toWord8 r)  | (a, b) <- input
+        expected'' =
+            [ (toWord8 q, toWord8 r)  | (a, b) <- input'
             , let (q, r) = a `quotRem` b
             ]
-        actual = [ apply3 quotRemWord8# a b | (a, b) <- input ]
-    checkResults "quotRemWord8#" input expected actual
+        actual'' = [ apply3 quotRemWord8# a b | (a, b) <- input' ]
+    checkResults "quotRemWord8#" input' expected'' actual''
 
 
 checkResults

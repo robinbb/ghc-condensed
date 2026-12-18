@@ -212,17 +212,17 @@ basicBlockCodeGen
 
 basicBlockCodeGen block = do
   let (_, nodes, tail)  = blockSplit block
-      id = entryLabel block
+      id' = entryLabel block
       stmts = blockToList nodes
   -- Generate location directive
   dbg <- getDebugBlock (entryLabel block)
   loc_instrs <- case dblSourceTick =<< dbg of
-    Just (SourceNote span (LexicalFastString name))
-      -> do fileId <- getFileId (srcSpanFile span)
-            let line = srcSpanStartLine span; col = srcSpanStartCol span
-            return $ unitOL $ LOCATION fileId line col (unpackFS name)
+    Just (SourceNote span' (LexicalFastString name))
+      -> do fileId <- getFileId (srcSpanFile span')
+            let line' = srcSpanStartLine span'; col = srcSpanStartCol span'
+            return $ unitOL $ LOCATION fileId line' col (unpackFS name)
     _ -> return nilOL
-  (mid_instrs,mid_bid) <- stmtsToInstrs id stmts
+  (mid_instrs,mid_bid) <- stmtsToInstrs id' stmts
   (!tail_instrs,_) <- stmtToInstrs mid_bid tail
   let instrs = loc_instrs `appOL` mid_instrs `appOL` tail_instrs
   platform <- getPlatform
@@ -235,13 +235,13 @@ basicBlockCodeGen block = do
   let
         (top,other_blocks,statics) = foldrOL mkBlocks ([],[],[]) instrs'
 
-        mkBlocks (NEWBLOCK id) (instrs,blocks,statics)
-          = ([], BasicBlock id instrs : blocks, statics)
-        mkBlocks (LDATA sec dat) (instrs,blocks,statics)
-          = (instrs, blocks, CmmData sec dat:statics)
-        mkBlocks instr (instrs,blocks,statics)
-          = (instr:instrs, blocks, statics)
-  return (BasicBlock id top : other_blocks, statics)
+        mkBlocks (NEWBLOCK id'') (instrs'',blocks,statics')
+          = ([], BasicBlock id'' instrs'' : blocks, statics')
+        mkBlocks (LDATA sec dat) (instrs1,blocks,statics'')
+          = (instrs1, blocks, CmmData sec dat:statics'')
+        mkBlocks instr (instrs2,blocks,statics1)
+          = (instr:instrs2, blocks, statics1)
+  return (BasicBlock id' top : other_blocks, statics)
 
 -- | Convert 'DELTA' instructions into 'UNWIND' instructions to capture changes
 -- in the @sp@ register. See Note [What is this unwinding business?] in "GHC.Cmm.DebugBlock"
@@ -325,12 +325,12 @@ stmtsToInstrs :: BlockId -- ^ Basic block these statement will start to be place
 stmtsToInstrs bid stmts =
     go bid stmts nilOL
   where
-    go bid  []        instrs = return (instrs,bid)
-    go bid (s:stmts)  instrs = do
-      (instrs',bid') <- stmtToInstrs bid s
+    go bid''  []        instrs = return (instrs,bid'')
+    go bid1 (s:stmts')  instrs = do
+      (instrs',bid') <- stmtToInstrs bid1 s
       -- If the statement introduced a new block, we use that one
-      let !newBid = fromMaybe bid bid'
-      go newBid stmts (instrs `appOL` instrs')
+      let !newBid = fromMaybe bid1 bid'
+      go newBid stmts' (instrs `appOL` instrs')
 
 -- | `bid` refers to the current block and is used to update the CFG
 --   if new blocks are inserted in the control flow.
@@ -375,7 +375,7 @@ stmtToInstrs bid stmt = do
           where ty = cmmExprType platform src
                 format = cmmTypeFormat ty
 
-      CmmBranch id          -> return $ genBranch id
+      CmmBranch id'          -> return $ genBranch id'
 
       --We try to arrange blocks such that the likely branch is the fallthrough
       --in GHC.Cmm.ContFlowOpt. So we can assume the condition is likely false here.
@@ -1224,9 +1224,9 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
                   W64 -> (VecFormat l FmtDouble, CmmFloat (doubleToLitFloating (-0)) LitDouble)
                   _ -> panic "AVX floating-point negation: elements must be FF32 or FF64"
           (maskReg, maskCode) <- getSomeReg (CmmLit $ CmmVec $ replicate l mask)
-          (reg, exp) <- getSomeReg expr
+          (reg, exp') <- getSomeReg expr
           let code dst = maskCode `appOL`
-                         exp `snocOL`
+                         exp' `snocOL`
                          (VMOVU fmt (OpReg reg) (OpReg dst)) `snocOL`
                          (VXOR fmt (OpReg maskReg) dst dst)
           return (Any fmt code)
@@ -1241,16 +1241,16 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
                   W64 -> (VecFormat l FmtDouble, CmmFloat (doubleToLitFloating (-0)) LitDouble)
                   _ -> panic "SSE floating-point negation: elements must be FF32 or FF64"
           (maskReg, maskCode) <- getSomeReg (CmmLit $ CmmVec $ replicate l mask)
-          (reg, exp) <- getSomeReg expr
+          (reg, exp'') <- getSomeReg expr
           let code dst = maskCode `appOL`
-                         exp `snocOL`
+                         exp'' `snocOL`
                          (MOVU fmt (OpReg reg) (OpReg dst)) `snocOL`
                          (XOR  fmt (OpReg maskReg) (OpReg dst))
           return (Any fmt code)
 
         vector_float_abs :: Length -> Width -> CmmExpr -> NatM Register
         vector_float_abs len w expr = do
-          exp <- getAnyReg expr
+          exp1 <- getAnyReg expr
 
           let fmt = VecFormat len (floatScalarFormat w)
               mask = case w of
@@ -1261,7 +1261,7 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
           Amode mem memCode <- memConstant (mkAlignment 16) (CmmVec $ replicate len mask)
 
           let code dst =
-                  exp dst `appOL`
+                  exp1 dst `appOL`
                   memCode `snocOL`
                   AND fmt (OpAddr mem) (OpReg dst)
 
@@ -1269,9 +1269,9 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
 
         vector_int_abs_ssse3 :: Length -> Width -> CmmExpr -> NatM Register
         vector_int_abs_ssse3 len w expr = do
-          (reg, exp) <- getSomeReg expr
+          (reg, exp2) <- getSomeReg expr
           let fmt = VecFormat len (intScalarFormat w)
-              code dst = exp `snocOL` PABS fmt (OpReg reg) dst
+              code dst = exp2 `snocOL` PABS fmt (OpReg reg) dst
 
           return (Any fmt code)
 
@@ -1280,10 +1280,10 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
           -- SSE2 fallback: Compute a mask of 0s/1s using PCMPGT. Then
           -- abs x = (x `xor` mask) - mask, where mask is -1 is x is negative and 0
           -- otherwise.
-          (reg, exp) <- getSomeReg expr
+          (reg, exp3) <- getSomeReg expr
           (maskReg, maskCode) <- getSomeReg . CmmLit . CmmVec $ replicate 2 (CmmInt 0 W64)
           let fmt = VecFormat len (intScalarFormat w)
-              code dst = exp `appOL`
+              code dst = exp3 `appOL`
                          maskCode `snocOL`
                          MOVDQU fmt (OpReg reg) (OpReg dst) `snocOL` -- dst <- reg
                          PCMPGT fmt (OpReg reg) maskReg `snocOL`     -- maskReg <- if reg > - then 0 else -1
@@ -1293,9 +1293,9 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
           return (Any fmt code)
 
         vector_int64_abs_avx512 len w expr = do
-          (reg, exp) <- getSomeReg expr
+          (reg, exp4) <- getSomeReg expr
           let fmt = VecFormat len (intScalarFormat w)
-              code dst = exp `snocOL` VPABS fmt (OpReg reg) dst
+              code dst = exp4 `snocOL` VPABS fmt (OpReg reg) dst
 
           return (Any fmt code)
 
@@ -1304,11 +1304,11 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
           -- abs x = (x `xor` mask) - mask, where mask is -1 is x is negative and 0
           -- otherwise.
           let fmt = VecFormat len (intScalarFormat w)
-          (reg, exp) <- getSomeReg expr
+          (reg, exp5) <- getSomeReg expr
           (maskReg, maskCode) <- getSomeReg . CmmLit . CmmVec $ replicate 2 (CmmInt 0 W64)
 
           let code dst =
-                exp `appOL`
+                exp5 `appOL`
                 maskCode `snocOL`
                 MOVDQU fmt (OpReg reg) (OpReg dst) `snocOL` -- dst <- reg
                 PCMPGT fmt (OpReg reg) maskReg `snocOL`     -- maskReg <- if reg > 0 then 0 else -1
@@ -1322,11 +1322,11 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
           -- bits. The rest is the same as the SSE4.2 implementation.
           let fmt = VecFormat len (intScalarFormat w)
               i32Fmt = VecFormat len FmtInt32
-          (reg, exp) <- getSomeReg expr
+          (reg, exp6) <- getSomeReg expr
           (maskReg, maskCode) <- getSomeReg . CmmLit . CmmVec $ replicate 2 (CmmInt 0 W64)
 
           let code dst =
-                exp `appOL`
+                exp6 `appOL`
                 maskCode `snocOL`
                 MOVDQU fmt (OpReg reg) (OpReg dst) `snocOL` -- dst <- reg
                 -- Copy the high order double words to the low order double words
@@ -1339,19 +1339,19 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
 
         vector_float_sqrt_avx :: Length -> Width -> CmmExpr -> NatM Register
         vector_float_sqrt_avx len w expr = do
-          (reg, exp) <- getSomeReg expr
+          (reg, exp7) <- getSomeReg expr
 
           let fmt = VecFormat len (floatScalarFormat w)
-              code dst = exp `snocOL` VSQRT fmt (OpReg reg) dst
+              code dst = exp7 `snocOL` VSQRT fmt (OpReg reg) dst
 
           return (Any fmt code)
 
         vector_float_sqrt :: Length -> Width -> CmmExpr -> NatM Register
         vector_float_sqrt len w expr = do
-          (reg, exp) <- getSomeReg expr
+          (reg, exp8) <- getSomeReg expr
 
           let fmt = VecFormat len (floatScalarFormat w)
-              code dst = exp `snocOL` SQRT fmt (OpReg reg) dst
+              code dst = exp8 `snocOL` SQRT fmt (OpReg reg) dst
 
           return (Any fmt code)
 
@@ -1363,34 +1363,34 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
                                    -> CmmExpr
                                    -> NatM Register
         vector_float_broadcast_avx len w expr = do
-          (dst, exp) <- getSomeReg expr
+          (dst, exp9) <- getSomeReg expr
           let fmt = VecFormat len (floatScalarFormat w)
               code = VSHUF fmt (ImmInt 0) (OpReg dst) dst dst
-          return $ Fixed fmt dst (exp `snocOL` code)
+          return $ Fixed fmt dst (exp9 `snocOL` code)
 
         vector_float_broadcast_sse :: Length
                                    -> Width
                                    -> CmmExpr
                                    -> NatM Register
         vector_float_broadcast_sse len w expr = do
-          (dst, exp) <- getSomeReg expr
+          (dst, exp10) <- getSomeReg expr
           let fmt = VecFormat len (floatScalarFormat w)
               code = SHUF fmt (ImmInt 0) (OpReg dst) dst
-          return $ Fixed fmt dst (exp `snocOL` code)
+          return $ Fixed fmt dst (exp10 `snocOL` code)
 
         vector_int_broadcast_avx2 :: Length
                                   -> Width
                                   -> CmmExpr
                                   -> NatM Register
         vector_int_broadcast_avx2 len w expr = do
-          (reg, exp) <- getNonClobberedReg expr
+          (reg, exp11) <- getNonClobberedReg expr
           let (movFormat, fmt) = case w of
                 W8  -> (II32, VecFormat len FmtInt8)
                 W16 -> (II32, VecFormat len FmtInt16)
                 W32 -> (II32, VecFormat len FmtInt32)
                 W64 -> (II64, VecFormat len FmtInt64)
                 _   -> pprPanic "Broadcast not supported for: " (pdoc platform expr)
-              code dst = exp `snocOL`
+              code dst = exp11 `snocOL`
                          -- VPBROADCAST from GPR requires AVX-512,
                          -- so we use an additional MOVD.
                          (MOVD movFormat fmt (OpReg reg) (OpReg dst)) `snocOL`
@@ -1400,9 +1400,9 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
         vector_int8x16_broadcast :: CmmExpr
                                  -> NatM Register
         vector_int8x16_broadcast expr = do
-          (reg, exp) <- getNonClobberedReg expr
+          (reg, exp12) <- getNonClobberedReg expr
           let fmt = VecFormat 16 FmtInt8
-          return $ Any fmt (\dst -> exp `snocOL`
+          return $ Any fmt (\dst -> exp12 `snocOL`
                                     (MOVD II32 fmt (OpReg reg) (OpReg dst)) `snocOL`
                                     (PUNPCKLBW fmt (OpReg dst) dst) `snocOL`
                                     (PUNPCKLWD (VecFormat 8 FmtInt16) (OpReg dst) dst) `snocOL`
@@ -1412,9 +1412,9 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
         vector_int16x8_broadcast :: CmmExpr
                                  -> NatM Register
         vector_int16x8_broadcast expr = do
-          (reg, exp) <- getNonClobberedReg expr
+          (reg, exp13) <- getNonClobberedReg expr
           let fmt = VecFormat 8 FmtInt16
-          return $ Any fmt (\dst -> exp `snocOL`
+          return $ Any fmt (\dst -> exp13 `snocOL`
                                     (MOVD II32 fmt (OpReg reg) (OpReg dst)) `snocOL`
                                     (PUNPCKLWD fmt (OpReg dst) dst) `snocOL`
                                     (PSHUFD fmt (ImmInt 0x00) (OpReg dst) dst)
@@ -1423,9 +1423,9 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
         vector_int32x4_broadcast :: CmmExpr
                                  -> NatM Register
         vector_int32x4_broadcast expr = do
-          (reg, exp) <- getNonClobberedReg expr
+          (reg, exp14) <- getNonClobberedReg expr
           let fmt = VecFormat 4 FmtInt32
-          return $ Any fmt (\dst -> exp `snocOL`
+          return $ Any fmt (\dst -> exp14 `snocOL`
                                     (MOVD II32 fmt (OpReg reg) (OpReg dst)) `snocOL`
                                     (PSHUFD fmt (ImmInt 0x00) (OpReg dst) dst)
                                     )
@@ -1433,9 +1433,9 @@ getRegister' platform is32Bit (CmmMachOp mop [x]) = do -- unary MachOps
         vector_int64x2_broadcast :: CmmExpr
                                  -> NatM Register
         vector_int64x2_broadcast expr = do
-          (reg, exp) <- getNonClobberedReg expr
+          (reg, exp15) <- getNonClobberedReg expr
           let fmt = VecFormat 2 FmtInt64
-          return $ Any fmt (\dst -> exp `snocOL`
+          return $ Any fmt (\dst -> exp15 `snocOL`
                                     (MOVD II64 fmt (OpReg reg) (OpReg dst)) `snocOL`
                                     (PUNPCKLQDQ fmt (OpReg dst) dst)
                                     )
@@ -1500,36 +1500,36 @@ getRegister' platform _is32Bit (CmmMachOp mop [x, y, z]) = do -- ternary MachOps
                               -> NatM Register
     vector_floatx4_insert_sse sse4_1 vecExpr valExpr (CmmLit (CmmInt offset _))
       | sse4_1 = do
-        (r, exp)    <- getNonClobberedReg valExpr
+        (r, exp')    <- getNonClobberedReg valExpr
         fn          <- getAnyReg vecExpr
         let fmt      = VecFormat 4 FmtFloat
             imm      = litToImm (CmmInt (offset `shiftL` 4) W32)
-            code dst = exp `appOL`
+            code dst = exp' `appOL`
                       (fn dst) `snocOL`
                       (INSERTPS fmt imm (OpReg r) dst)
          in return $ Any fmt code
       | otherwise = do -- SSE <= 3
-        (r, exp)    <- getNonClobberedReg valExpr
+        (r, exp'')    <- getNonClobberedReg valExpr
         fn          <- getAnyReg vecExpr
         let fmt      = VecFormat 4 FmtFloat
         tmp <- getNewRegNat fmt
         let code dst
               = case offset of
-                  0 -> exp `appOL`
+                  0 -> exp'' `appOL`
                       (fn dst) `snocOL`
                       -- The following MOV compiles to MOVSS instruction and merges two vectors
                       (MOV fmt (OpReg r) (OpReg dst))  -- dst <- (r[0],dst[1],dst[2],dst[3])
-                  1 -> exp `appOL`
+                  1 -> exp'' `appOL`
                       (fn dst) `snocOL`
                       (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
                       (UNPCKL fmt (OpReg r) dst) `snocOL`          -- dst <- (dst[0],r[0],dst[1],r[1])
                       (SHUF fmt (ImmInt 0xe4) (OpReg tmp) dst)     -- dst <- (dst[0],dst[1],tmp[2],tmp[3])
-                  2 -> exp `appOL`
+                  2 -> exp'' `appOL`
                        (fn dst) `snocOL`
                        (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
                        (MOV fmt (OpReg r) (OpReg tmp)) `snocOL`     -- tmp <- (r[0],tmp[1],tmp[2],tmp[3]) with MOVSS
                        (SHUF fmt (ImmInt 0xc4) (OpReg tmp) dst)     -- dst <- (dst[0],dst[1],tmp[0],tmp[3])
-                  3 -> exp `appOL`
+                  3 -> exp'' `appOL`
                        (fn dst) `snocOL`
                        (MOVU fmt (OpReg dst) (OpReg tmp)) `snocOL`  -- tmp <- dst
                        (MOV fmt (OpReg r) (OpReg tmp)) `snocOL`     -- tmp <- (r[0],tmp[1],tmp[2],tmp[3]) with MOVSS
@@ -2156,7 +2156,7 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                -> NatM Register
 
     {- Case1: shift length as immediate -}
-    shift_code width instr x (CmmLit lit)
+    shift_code width instr x' (CmmLit lit)
       -- Handle the case of a shift larger than the width of the shifted value.
       -- This is necessary since x86 applies a mask of 0x1f to the shift
       -- amount, meaning that, e.g., `shr 47, $eax` will actually shift by
@@ -2166,7 +2166,7 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
       = getRegister $ CmmLit $ CmmInt 0 width
 
       | otherwise = do
-          x_code <- getAnyReg x
+          x_code <- getAnyReg x'
           let
                format = intFormat width
                code dst
@@ -2191,11 +2191,11 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
         We avoid this with the hack described in Note [Evaluate C-call
         arguments before placing in destination registers]
     -}
-    shift_code width instr x y{-amount-} = do
-        x_code <- getAnyReg x
+    shift_code width instr x'' y'{-amount-} = do
+        x_code <- getAnyReg x''
         let format = intFormat width
         tmp <- getNewRegNat format
-        y_code <- getAnyReg y
+        y_code <- getAnyReg y'
         let
            code = x_code tmp `appOL`
                   y_code ecx `snocOL`
@@ -2204,29 +2204,29 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
 
     --------------------
     add_code :: Width -> CmmExpr -> CmmExpr -> NatM Register
-    add_code rep x (CmmLit (CmmInt y _))
-        | is32BitInteger y
+    add_code rep x3 (CmmLit (CmmInt y'' _))
+        | is32BitInteger y''
         , rep /= W8 -- LEA doesn't support byte size (#18614)
-        = add_int rep x y
-    add_code rep x y = trivialCode rep (ADD format) (Just (ADD format)) x y
+        = add_int rep x3 y''
+    add_code rep x4 y1 = trivialCode rep (ADD format) (Just (ADD format)) x4 y1
       where format = intFormat rep
     -- TODO: There are other interesting patterns we want to replace
     --     with a LEA, e.g. `(x + offset) + (y << shift)`.
 
     --------------------
     sub_code :: Width -> CmmExpr -> CmmExpr -> NatM Register
-    sub_code rep x (CmmLit (CmmInt y _))
-        | is32BitInteger (-y)
+    sub_code rep x5 (CmmLit (CmmInt y2 _))
+        | is32BitInteger (-y2)
         , rep /= W8 -- LEA doesn't support byte size (#18614)
-        = add_int rep x (-y)
-    sub_code rep x y = trivialCode rep (SUB (intFormat rep)) Nothing x y
+        = add_int rep x5 (-y2)
+    sub_code rep x6 y3 = trivialCode rep (SUB (intFormat rep)) Nothing x6 y3
 
     -- our three-operand add instruction:
-    add_int width x y = do
-        (x_reg, x_code) <- getSomeReg x
+    add_int width x7 y4 = do
+        (x_reg, x_code) <- getSomeReg x7
         let
             format = intFormat width
-            imm = ImmInt (fromInteger y)
+            imm = ImmInt (fromInteger y4)
             code dst
                = x_code `snocOL`
                  LEA format
@@ -2238,19 +2238,19 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
     ----------------------
 
     -- See Note [DIV/IDIV for bytes]
-    div_code W8 signed quotient x y = do
+    div_code W8 signed quotient x8 y5 = do
         let widen | signed    = MO_SS_Conv W8 W16
                   | otherwise = MO_UU_Conv W8 W16
         div_code
             W16
             signed
             quotient
-            (CmmMachOp widen [x])
-            (CmmMachOp widen [y])
+            (CmmMachOp widen [x8])
+            (CmmMachOp widen [y5])
 
-    div_code width signed quotient x y = do
-           (y_op, y_code) <- getRegOrMem y -- cannot be clobbered
-           x_code <- getAnyReg x
+    div_code width signed quotient x9 y6 = do
+           (y_op, y_code) <- getRegOrMem y6 -- cannot be clobbered
+           x_code <- getAnyReg x9
            let
              format = intFormat width
              widen | signed    = CLTD format
@@ -2370,22 +2370,22 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                          -> CmmExpr
                          -> NatM Register
     vector_float_extract l W32 expr (CmmLit lit) = do
-      (r, exp) <- getSomeReg expr
+      (r, exp') <- getSomeReg expr
       let format   = VecFormat l FmtFloat
           imm      = litToImm lit
           code dst
             = case lit of
-                CmmInt 0 _ -> exp `snocOL` (MOV FF32 (OpReg r) (OpReg dst))
-                CmmInt _ _ -> exp `snocOL` (VPSHUFD format imm (OpReg r) dst)
+                CmmInt 0 _ -> exp' `snocOL` (MOV FF32 (OpReg r) (OpReg dst))
+                CmmInt _ _ -> exp' `snocOL` (VPSHUFD format imm (OpReg r) dst)
                 _          -> pprPanic "Unsupported AVX floating-point vector extract offset" (ppr lit)
       return (Any FF32 code)
     vector_float_extract _ W64 expr (CmmLit lit) = do
-      (r, exp) <- getSomeReg expr
+      (r, exp'') <- getSomeReg expr
       let code dst
             = case lit of
-                CmmInt 0 _ -> exp `snocOL`
+                CmmInt 0 _ -> exp'' `snocOL`
                               (MOV FF64 (OpReg r) (OpReg dst))
-                CmmInt 1 _ -> exp `snocOL`
+                CmmInt 1 _ -> exp'' `snocOL`
                               (MOVHLPS FF64 r dst)
                 _          -> pprPanic "Unsupported AVX floating-point vector extract offset" (ppr lit)
       return (Any FF64 code)
@@ -2400,13 +2400,13 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                              -> NatM Register
     vector_float_extract_sse l W32 expr (CmmLit lit)
       = do
-      (r,exp) <- getSomeReg expr
+      (r,exp3) <- getSomeReg expr
       let format   = VecFormat l FmtFloat
           imm      = litToImm lit
           code dst
             = case lit of
-                CmmInt 0 _ -> exp `snocOL` (MOVU format (OpReg r) (OpReg dst))
-                CmmInt _ _ -> exp `snocOL` (PSHUFD format imm (OpReg r) dst)
+                CmmInt 0 _ -> exp3 `snocOL` (MOVU format (OpReg r) (OpReg dst))
+                CmmInt _ _ -> exp3 `snocOL` (PSHUFD format imm (OpReg r) dst)
                 _          -> pprPanic "Unsupported SSE floating-point vector extract offset" (ppr lit)
       return (Any FF32 code)
     vector_float_extract_sse _ w c e
@@ -2423,14 +2423,14 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
     vector_int_extract_pextr l w expr (CmmLit (CmmInt i _))
       | 0 <= i, i < toInteger l
       = do
-      (r, exp) <- getSomeReg expr -- vector registers are never clobbered by an instruction
+      (r, exp4) <- getSomeReg expr -- vector registers are never clobbered by an instruction
       let (scalarFormat, vectorFormat) = case w of
             W8 -> (II32, VecFormat l FmtInt8)
             W16 -> (II32, VecFormat l FmtInt16)
             W32 -> (II32, VecFormat l FmtInt32)
             W64 -> (II64, VecFormat l FmtInt64)
             _ -> sorry "Unsupported vector format"
-          code dst = exp `snocOL`
+          code dst = exp4 `snocOL`
                      (PEXTR scalarFormat vectorFormat (ImmInteger i) r (OpReg dst))
       return (Any scalarFormat code)
     vector_int_extract_pextr _ _ _ i
@@ -2442,12 +2442,12 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
     vector_int8x16_extract_sse2 expr (CmmLit (CmmInt i _))
       | 0 <= i, i < 16
       = do
-      (r, exp) <- getSomeReg expr
+      (r, exp5) <- getSomeReg expr
       let code dst =
             case i `quotRem` 2 of
-              (j, 0) -> exp `snocOL`
+              (j, 0) -> exp5 `snocOL`
                         (PEXTR II32 (VecFormat 8 FmtInt16) (ImmInteger j) r (OpReg dst)) -- PEXTRW
-              (j, _) -> exp `snocOL`
+              (j, _) -> exp5 `snocOL`
                         (PEXTR II32 (VecFormat 8 FmtInt16) (ImmInteger j) r (OpReg dst)) `snocOL` -- PEXTRW
                         (SHR II32 (OpImm (ImmInt 8)) (OpReg dst))
       return (Any II8 code)
@@ -2460,20 +2460,20 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
     vector_int32x4_extract_sse2 expr (CmmLit (CmmInt i _))
       | 0 <= i, i < 4
       = do
-      (r, exp) <- getSomeReg expr
+      (r, exp6) <- getSomeReg expr
       let fmt = VecFormat 4 FmtInt32
       tmp <- getNewRegNat fmt
       let code dst =
             case i of
-              0 -> exp `snocOL`
+              0 -> exp6 `snocOL`
                    (MOVD fmt II32 (OpReg r) (OpReg dst))
-              1 -> exp `snocOL`
+              1 -> exp6 `snocOL`
                    (PSHUFD fmt (ImmInt 0b01_01_01_01) (OpReg r) tmp) `snocOL` -- tmp <- (r[1],r[1],r[1],r[1])
                    (MOVD fmt II32 (OpReg tmp) (OpReg dst))
-              2 -> exp `snocOL`
+              2 -> exp6 `snocOL`
                    (PSHUFD fmt (ImmInt 0b11_10_11_10) (OpReg r) tmp) `snocOL` -- tmp <- (r[2],r[3],r[2],r[3])
                    (MOVD fmt II32 (OpReg tmp) (OpReg dst))
-              _ -> exp `snocOL`
+              _ -> exp6 `snocOL`
                    (PSHUFD fmt (ImmInt 0b11_11_11_11) (OpReg r) tmp) `snocOL` -- tmp <- (r[3],r[3],r[3],r[3])
                    (MOVD fmt II32 (OpReg tmp) (OpReg dst))
       return (Any II32 code)
@@ -2485,14 +2485,14 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                                 -> NatM Register
     vector_int64x2_extract_sse2 expr (CmmLit lit)
       = do
-      (r, exp) <- getSomeReg expr
+      (r, exp7) <- getSomeReg expr
       let fmt = VecFormat 2 FmtInt64
       tmp <- getNewRegNat fmt
       let code dst =
             case lit of
-              CmmInt 0 _ -> exp `snocOL`
+              CmmInt 0 _ -> exp7 `snocOL`
                             (MOVD fmt II64 (OpReg r) (OpReg dst))
-              CmmInt 1 _ -> exp `snocOL`
+              CmmInt 1 _ -> exp7 `snocOL`
                             (MOVHLPS FF64 r tmp) `snocOL`
                             (MOVD fmt II64 (OpReg tmp) (OpReg dst))
               _          -> panic "Error in offset while unpacking"
@@ -2665,37 +2665,37 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
 
             -- All elements are from one source vector
             oneSource p0 p1 p2 p3 v = do
-              exp <- getAnyReg v
-              let code dst = exp dst `appOL`
+              exp8 <- getAnyReg v
+              let code dst = exp8 dst `appOL`
                              inplaceShuffle [p0,p1,p2,p3] dst
               return $ Any fmt code
 
             -- Two elements from one vector, other two from the other vector
-            twoAndTwo (0,0) (1,1) (2,0) (3,1) v1 v2 = vector_op_sse_reg MOVLHPS fmt v1 v2
-            twoAndTwo (2,0) (3,1) (0,0) (1,1) v1 v2 = vector_op_sse_reg MOVLHPS fmt v2 v1
-            twoAndTwo (2,2) (3,3) (0,2) (1,3) v1 v2 = vector_op_sse_reg MOVHLPS fmt v1 v2
-            twoAndTwo (0,2) (1,3) (2,2) (3,3) v1 v2 = vector_op_sse_reg MOVHLPS fmt v2 v1
-            twoAndTwo (0,0) (2,1) (1,0) (3,1) v1 v2 = vector_op_sse UNPCKL fmt v1 v2
-            twoAndTwo (1,0) (3,1) (0,0) (2,1) v1 v2 = vector_op_sse UNPCKL fmt v2 v1
-            twoAndTwo (0,2) (2,3) (1,2) (3,3) v1 v2 = vector_op_sse UNPCKH fmt v1 v2
-            twoAndTwo (1,2) (3,3) (0,2) (2,3) v1 v2 = vector_op_sse UNPCKH fmt v2 v1
-            twoAndTwo p0 p1 q0 q1 v1 v2 =
+            twoAndTwo (0,0) (1,1) (2,0) (3,1) v1' v2' = vector_op_sse_reg MOVLHPS fmt v1' v2'
+            twoAndTwo (2,0) (3,1) (0,0) (1,1) v1'' v2'' = vector_op_sse_reg MOVLHPS fmt v2'' v1''
+            twoAndTwo (2,2) (3,3) (0,2) (1,3) v3 v4 = vector_op_sse_reg MOVHLPS fmt v3 v4
+            twoAndTwo (0,2) (1,3) (2,2) (3,3) v5 v6 = vector_op_sse_reg MOVHLPS fmt v6 v5
+            twoAndTwo (0,0) (2,1) (1,0) (3,1) v7 v8 = vector_op_sse UNPCKL fmt v7 v8
+            twoAndTwo (1,0) (3,1) (0,0) (2,1) v9 v10 = vector_op_sse UNPCKL fmt v10 v9
+            twoAndTwo (0,2) (2,3) (1,2) (3,3) v11 v12 = vector_op_sse UNPCKH fmt v11 v12
+            twoAndTwo (1,2) (3,3) (0,2) (2,3) v13 v14 = vector_op_sse UNPCKH fmt v14 v13
+            twoAndTwo p0 p1 q0 q1 v15 v16 =
               if sse4_1 && all (\(dst,src) -> dst == src) [p0,p1,q0,q1] then
                 let imm = (1 `shiftL` fst q0) .|. (1 `shiftL` fst q1)
-                in vector_op_sse (`BLEND` (ImmInt imm)) fmt v1 v2
+                in vector_op_sse (`BLEND` (ImmInt imm)) fmt v15 v16
               else do
                 let imm = snd p0 .|. (snd p1 `shiftL` 2) .|. (snd q0 `shiftL` 4) .|. (snd q1 `shiftL` 6)
-                reg <- vector_op_sse (`SHUF` (ImmInt imm)) fmt v1 v2
-                exp <- anyReg reg
-                let code dst = exp dst `appOL`
+                reg <- vector_op_sse (`SHUF` (ImmInt imm)) fmt v15 v16
+                exp9 <- anyReg reg
+                let code dst = exp9 dst `appOL`
                                inplaceShuffle [(fst p0,0),(fst p1,1),(fst q0,2),(fst q1,3)] dst
                 return $ Any fmt code
 
             -- Three elements from one vector, the last one from the other vector
-            threeAndOne p0 p1 p2 q0 v1 v2
+            threeAndOne p0 p1 p2 q0 v17 v18
               | sse4_1 = do -- Use INSERTPS
-                exp1 <- getAnyReg v1
-                (r2, exp2) <- getSomeReg v2
+                exp1 <- getAnyReg v17
+                (r2, exp2) <- getSomeReg v18
                 let imm2 = (snd q0 `shiftL` 6) .|. (fst q0 `shiftL` 4)
                 dst <- getNewRegNat fmt
                 let code = exp1 dst `appOL` exp2 `appOL`
@@ -2704,8 +2704,8 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                 return $ Fixed fmt dst code
 
               | (_, 0) <- q0, 0 `notElem` [snd p0,snd p1,snd p2] = do -- Use MOVSS
-                exp1 <- getAnyReg v1
-                (r2, exp2) <- getSomeReg v2
+                exp1 <- getAnyReg v17
+                (r2, exp2) <- getSomeReg v18
                 dst <- getNewRegNat fmt
                 let code = exp1 dst `appOL` exp2 `snocOL`
                            (MOV fmt (OpReg r2) (OpReg dst)) `appOL`
@@ -2713,8 +2713,8 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                 return $ Fixed fmt dst code
 
               | otherwise = do -- Use two or three SHUFPSs
-                (r1, exp1) <- getSomeReg v1
-                exp2 <- getAnyReg v2
+                (r1, exp1) <- getSomeReg v17
+                exp2 <- getAnyReg v18
                 let makeMask i0 i1 i2 i3 = i0 .|. (i1 `shiftL` 2) .|. (i2 `shiftL` 4) .|. (i3 `shiftL` 6)
                 let imm1 = makeMask (snd q0) (snd q0) (snd p0) (snd p0)
                     (imm2, pairs) =
@@ -2760,7 +2760,7 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
             -- A helper function to shuffle a vector using (dst,src) pairs
             -- (dst[d0],dst[d1],...) <- (r[s0],r[s1],...)
             inplaceShuffle pairs r dst = do
-              let mask = foldl' (\acc (dst,src) -> acc .|. (src `shiftL` (2 * dst))) 0 pairs
+              let mask = foldl' (\acc (dst',src) -> acc .|. (src `shiftL` (2 * dst'))) 0 pairs
               case mask of
                 0b11_10_01_00 | r == dst -> nilOL
                               | otherwise -> unitOL (VMOVU fmt (OpReg r) (OpReg dst)) -- trivial
@@ -2772,49 +2772,49 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
 
             -- All elements are from one source vector
             oneSource p0 p1 p2 p3 v = do
-              (r, exp) <- getSomeReg v
-              let code dst = exp `appOL`
+              (r, exp10) <- getSomeReg v
+              let code dst = exp10 `appOL`
                              inplaceShuffle [p0,p1,p2,p3] r dst
               return $ Any fmt code
 
             -- Two elements from one vector, other two from the other vector
-            twoAndTwo (0,0) (1,1) (2,0) (3,1) v1 v2 | l == 4 = vector_op_avx_reg VMOVLHPS fmt v1 v2
-            twoAndTwo (2,0) (3,1) (0,0) (1,1) v1 v2 | l == 4 = vector_op_avx_reg VMOVLHPS fmt v2 v1
-            twoAndTwo (2,2) (3,3) (0,2) (1,3) v1 v2 | l == 4 = vector_op_avx_reg VMOVHLPS fmt v1 v2
-            twoAndTwo (0,2) (1,3) (2,2) (3,3) v1 v2 | l == 4 = vector_op_avx_reg VMOVHLPS fmt v2 v1
-            twoAndTwo (0,0) (2,1) (1,0) (3,1) v1 v2 = vector_float_op_avx VUNPCKL l W32 v1 v2
-            twoAndTwo (1,0) (3,1) (0,0) (2,1) v1 v2 = vector_float_op_avx VUNPCKL l W32 v2 v1
-            twoAndTwo (0,2) (2,3) (1,2) (3,3) v1 v2 = vector_float_op_avx VUNPCKH l W32 v1 v2
-            twoAndTwo (1,2) (3,3) (0,2) (2,3) v1 v2 = vector_float_op_avx VUNPCKH l W32 v2 v1
-            twoAndTwo p0 p1 q0 q1 v1 v2 =
+            twoAndTwo (0,0) (1,1) (2,0) (3,1) v19 v20 | l == 4 = vector_op_avx_reg VMOVLHPS fmt v19 v20
+            twoAndTwo (2,0) (3,1) (0,0) (1,1) v21 v22 | l == 4 = vector_op_avx_reg VMOVLHPS fmt v22 v21
+            twoAndTwo (2,2) (3,3) (0,2) (1,3) v23 v24 | l == 4 = vector_op_avx_reg VMOVHLPS fmt v23 v24
+            twoAndTwo (0,2) (1,3) (2,2) (3,3) v25 v26 | l == 4 = vector_op_avx_reg VMOVHLPS fmt v26 v25
+            twoAndTwo (0,0) (2,1) (1,0) (3,1) v27 v28 = vector_float_op_avx VUNPCKL l W32 v27 v28
+            twoAndTwo (1,0) (3,1) (0,0) (2,1) v29 v30 = vector_float_op_avx VUNPCKL l W32 v30 v29
+            twoAndTwo (0,2) (2,3) (1,2) (3,3) v31 v32 = vector_float_op_avx VUNPCKH l W32 v31 v32
+            twoAndTwo (1,2) (3,3) (0,2) (2,3) v33 v34 = vector_float_op_avx VUNPCKH l W32 v34 v33
+            twoAndTwo p0 p1 q0 q1 v35 v36 =
               if l <= 8 && all (\(dst,src) -> dst == src) [p0,p1,q0,q1] then
                 -- VBLENDPS does not support ZMM (no EVEX-encoded variant)
                 let imm = (1 `shiftL` fst q0) .|. (1 `shiftL` fst q1)
                     imm' = if l == 4 then imm .|. (imm `shiftL` 4) else imm
-                in vector_float_op_avx (`VBLEND` (ImmInt imm')) l W32 v1 v2
+                in vector_float_op_avx (`VBLEND` (ImmInt imm')) l W32 v35 v36
               else do
                 let imm1 = snd p0 .|. (snd p1 `shiftL` 2) .|. (snd q0 `shiftL` 4) .|. (snd q1 `shiftL` 6)
-                reg <- vector_float_op_avx (`VSHUF` (ImmInt imm1)) l W32 v1 v2
-                exp <- anyReg reg
-                let code dst = exp dst `appOL`
+                reg <- vector_float_op_avx (`VSHUF` (ImmInt imm1)) l W32 v35 v36
+                exp11 <- anyReg reg
+                let code dst = exp11 dst `appOL`
                                inplaceShuffle [(fst p0,0),(fst p1,1),(fst q0,2),(fst q1,3)] dst dst
                 return $ Any fmt code
 
             -- Three elements from one vector, the last one from the other vector
-            threeAndOne p0 p1 p2 q0 v1 v2
+            threeAndOne p0 p1 p2 q0 v37 v38
               | l == 4, (_, 0) <- q0, 0 `notElem` [snd p0,snd p1,snd p2] = do -- Use VMOVSS (128-bit only)
-                (r1, exp1) <- getSomeReg v1
-                (r2, exp2) <- getSomeReg v2
+                (r1, exp1) <- getSomeReg v37
+                (r2, exp2) <- getSomeReg v38
                 let code dst = exp1 `appOL` exp2 `snocOL`
                                (VMOV_MERGE fmt r2 r1 dst) `appOL`
                                inplaceShuffle [p0,p1,p2,(fst q0,0)] dst dst
                 return $ Any fmt code
 
               | l == 4 = do -- Use VINSERTPS (128-bit only)
-                (r1, exp1) <- getSomeReg v1
-                (r2, exp2) <- getSomeReg v2
+                (r1, exp1) <- getSomeReg v37
+                (r2, exp2) <- getSomeReg v38
                 let i = case [0, 1, 2, 3] \\ [snd p0, snd p1, snd p2] of
-                          i:_ -> i -- We can clobber this position of r1
+                          i'':_ -> i'' -- We can clobber this position of r1
                           _ -> panic "cannot occur"
                     imm = (snd q0 `shiftL` 6) .|. (i `shiftL` 4)
                     code dst = exp1 `appOL` exp2 `snocOL`
@@ -2823,8 +2823,8 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                 return $ Any fmt code
 
               | otherwise = do -- Use two or three VSHUFPSs
-                (r1, exp1) <- getSomeReg v1
-                exp2 <- getAnyReg v2
+                (r1, exp1) <- getSomeReg v37
+                exp2 <- getAnyReg v38
                 let makeMask i0 i1 i2 i3 = i0 .|. (i1 `shiftL` 2) .|. (i2 `shiftL` 4) .|. (i3 `shiftL` 6)
                 let imm1 = makeMask (snd q0) (snd q0) (snd p0) (snd p0)
                     (imm2, pairs) =
@@ -2869,11 +2869,11 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
           (0, 3) -> vector_op_sse (\_ src -> MOV fmt src . OpReg) fmt v2 v1 -- MOVSD
           (2, 1) -> vector_op_sse (\_ src -> MOV fmt src . OpReg) fmt v1 v2 -- MOVSD
           _ | i0 == i1 -> do
-            exp <- getAnyReg (if i0 <= 1 then v1 else v2)
+            exp12 <- getAnyReg (if i0 <= 1 then v1 else v2)
             let unpck = if i0 == 0 || i0 == 2
                         then UNPCKL
                         else UNPCKH
-                code dst = exp dst `snocOL`
+                code dst = exp12 dst `snocOL`
                            (unpck fmt (OpReg dst) dst)
             return (Any fmt code)
           (0, 2) -> vector_op_sse UNPCKL fmt v1 v2
@@ -2885,13 +2885,13 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
           (1, 2) -> vector_op_sse (`SHUF` (ImmInt 0b01)) fmt v1 v2
           (3, 0) -> vector_op_sse (`SHUF` (ImmInt 0b01)) fmt v2 v1
           (1, 0) -> do
-            exp <- getAnyReg v1
-            let code dst = exp dst `snocOL`
+            exp13 <- getAnyReg v1
+            let code dst = exp13 dst `snocOL`
                            (SHUF fmt (ImmInt 0b01) (OpReg dst) dst)
             return (Any fmt code)
           (3, 2) -> do
-            exp <- getAnyReg v2
-            let code dst = exp dst `snocOL`
+            exp14 <- getAnyReg v2
+            let code dst = exp14 dst `snocOL`
                            (SHUF fmt (ImmInt 0b01) (OpReg dst) dst)
             return (Any fmt code)
           _ -> pprPanic "vector shuffle: indices out of bounds 0 <= i <= 3" (ppr is)
@@ -2933,11 +2933,11 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                    return (Any fmt code)
                  | otherwise -> vector_float_op_avx (`VSHUF` (ImmInt $ repeatShufpdMask 0b10)) l W64 v2 v1
           _ | i0 == i1 -> do
-            (r, exp) <- getSomeReg (if i0 <= 1 then v1 else v2)
+            (r, exp15) <- getSomeReg (if i0 <= 1 then v1 else v2)
             let unpck = if i0 == 0 || i0 == 2
                         then VUNPCKL
                         else VUNPCKH
-                code dst = exp `snocOL`
+                code dst = exp15 `snocOL`
                            (unpck fmt (OpReg r) r dst)
             return (Any fmt code)
           (0, 2) -> vector_float_op_avx VUNPCKL l W64 v1 v2
@@ -2949,13 +2949,13 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
           (1, 2) -> vector_float_op_avx (`VSHUF` (ImmInt $ repeatShufpdMask 0b01)) l W64 v1 v2
           (3, 0) -> vector_float_op_avx (`VSHUF` (ImmInt $ repeatShufpdMask 0b01)) l W64 v2 v1
           (1, 0) -> do
-            (r, exp) <- getSomeReg v1
-            let code dst = exp `snocOL`
+            (r, exp16) <- getSomeReg v1
+            let code dst = exp16 `snocOL`
                            (VSHUF fmt (ImmInt $ repeatShufpdMask 0b01) (OpReg r) r dst)
             return (Any fmt code)
           (3, 2) -> do
-            (r, exp) <- getSomeReg v2
-            let code dst = exp `snocOL`
+            (r, exp17) <- getSomeReg v2
+            let code dst = exp17 `snocOL`
                            (VSHUF fmt (ImmInt $ repeatShufpdMask 0b01) (OpReg r) r dst)
             return (Any fmt code)
           _ -> pprPanic "vector shuffle: indices out of bounds 0 <= i <= 3" (ppr is)
@@ -2982,34 +2982,34 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
         | v2IsZero, (z, js) <- span (>= n) is, and (zipWith (==) js [0..]) -> Just $ do
           exp1 <- getAnyReg v1
           let code dst = exp1 dst `snocOL`
-                         (PSLLDQ fmt (ImmInt (widthInBytes * length z)) dst)
+                         (PSLLDQ fmt (ImmInt (widthInBytes' * length z)) dst)
           return (Any fmt code)
 
         -- PSLLDQ: v1 == 0 && is == [0..(n-1),...,0..(n-1);n,n+1,...,2n-i-1]
         | v1IsZero, (z, js) <- span (< n) is, and (zipWith (==) js [n..]) -> Just $ do
           exp2 <- getAnyReg v2
           let code dst = exp2 dst `snocOL`
-                         (PSLLDQ fmt (ImmInt (widthInBytes * length z)) dst)
+                         (PSLLDQ fmt (ImmInt (widthInBytes' * length z)) dst)
           return (Any fmt code)
 
         -- PSRLDQ: v2 == 0 && is == [i,i+1,...,n-2,n-1;n..(2n-1),...,n..(2n-1)]
         | v2IsZero, (js, z) <- span (< n) is, all (>= n) z, and (zipWith (==) (reverse js) [n-1,n-2..]) -> Just $ do
           exp1 <- getAnyReg v1
           let code dst = exp1 dst `snocOL`
-                         (PSRLDQ fmt (ImmInt (widthInBytes * length z)) dst)
+                         (PSRLDQ fmt (ImmInt (widthInBytes' * length z)) dst)
           return (Any fmt code)
 
         -- PSRLDQ: v1 == 0 && is == [n+i,...,2n-2,2n-1;0..(n-1),...,0..(n-1)]
         | v1IsZero, (js, z) <- span (>= n) is, all (< n) z, and (zipWith (==) (reverse js) [2*n-1,2*n-2..]) -> Just $ do
           exp2 <- getAnyReg v2
           let code dst = exp2 dst `snocOL`
-                         (PSRLDQ fmt (ImmInt (widthInBytes * length z)) dst)
+                         (PSRLDQ fmt (ImmInt (widthInBytes' * length z)) dst)
           return (Any fmt code)
 
         -- PALIGNR (SSSE3) or PSLLDQ + PSRLDQ: is == [i,i+1,...,n-2,n-1;n,n+1,...,n+i-1]
         | (js, ks) <- span (< n) is, and (zipWith (==) (reverse js) [n-1,n-2..]), and (zipWith (==) ks [n..]) -> Just $ do
           ssse3 <- ssse3Enabled
-          let amountInBytes = widthInBytes * length ks
+          let amountInBytes = widthInBytes' * length ks
           if ssse3
             then vector_op_sse (`PALIGNR` (ImmInt amountInBytes)) fmt v2 v1
             else do
@@ -3026,7 +3026,7 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
         -- PALIGNR (SSSE3) or PSLLDQ + PSRLDQ: is == [n+i,n+i+1,...,2n-2,2n-1;0,1,...,i-1]
         | (js, ks) <- span (>= n) is, and (zipWith (==) (reverse js) [2*n-1,2*n-2..]), and (zipWith (==) ks [0..]) -> Just $ do
           ssse3 <- ssse3Enabled
-          let amountInBytes = widthInBytes * length ks
+          let amountInBytes = widthInBytes' * length ks
           if ssse3
             then vector_op_sse (`PALIGNR` (ImmInt amountInBytes)) fmt v1 v2
             else do
@@ -3041,8 +3041,8 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
               return (Any fmt code)
 
         -- PBLENDW (SSE4.1): map (`mod` n) is == [0,1,...,n-1] if widthInBytes >= 2
-        | sse4_1, widthInBytes >= 2, and (zipWith (\i j -> i `rem` n == j) is [0..]) -> Just $ do
-          let k = widthInBytes `quot` 2
+        | sse4_1, widthInBytes' >= 2, and (zipWith (\i j -> i `rem` n == j) is [0..]) -> Just $ do
+          let k = widthInBytes' `quot` 2
               m = bit k - 1
               imm = foldr (\i acc -> if i >= n then (acc `shiftL` k) .|. m else acc `shiftL` k) 0 is
           vector_op_sse (`PBLENDW` (ImmInt imm)) fmt v1 v2
@@ -3051,7 +3051,7 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
 
       | otherwise = pprPanic "vector shuffle: wrong indices" (ppr is)
       where
-        (n, widthInBytes) = case fmt of
+        (n, widthInBytes') = case fmt of
           VecFormat 16 FmtInt8 -> (16, 1)
           VecFormat 8 FmtInt16 -> (8, 2)
           VecFormat 4 FmtInt32 -> (4, 4)
@@ -3131,7 +3131,7 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
             tmpHi <- getNewRegNat II64
             tmpXmm <- getNewRegNat fmt
             dst <- getNewRegNat fmt
-            let place8Bits srcPos dstPos dst =
+            let place8Bits srcPos dstPos dst'' =
                   -- Assumption: 0 <= srcPos < 32, 0 <= dstPos < 8
                   -- tmp <- (src[srcPos] `shiftR` ((srcPos `rem` 16) * 8)) .&. 0xff
                   -- dst <- dst .|. (tmp `shiftL` (dstPos * 8))
@@ -3140,7 +3140,7 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                       (k, 0) -> toOL [ PEXTR II32 fmtInt16X8 (ImmInt k) r (OpReg tmp)
                                      , MOVZxL II8 (OpReg tmp) (OpReg tmp)
                                      , SHL II64 (OpImm (ImmInt (8 * dstPos))) (OpReg tmp)
-                                     , OR II64 (OpReg tmp) (OpReg dst)
+                                     , OR II64 (OpReg tmp) (OpReg dst'')
                                      ]
                       (k, _) -> (PEXTR II32 fmtInt16X8 (ImmInt k) r (OpReg tmp)) `consOL`
                                 ((case dstPos of
@@ -3148,9 +3148,9 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                                     1 -> unitOL (AND II32 (OpImm (ImmInt 0xff00)) (OpReg tmp))
                                     _ -> toOL [ AND II32 (OpImm (ImmInt 0xff00)) (OpReg tmp)
                                               , SHL II64 (OpImm (ImmInt (8 * (dstPos - 1)))) (OpReg tmp) ]) `snocOL`
-                                 (OR II64 (OpReg tmp) (OpReg dst)))
-                makeInt8x8OnGPR dst js = (XOR II32 (OpReg dst) (OpReg dst)) `consOL`
-                                         concatOL [ place8Bits srcPos dstPos dst | (srcPos, dstPos) <- zip js [0..] ]
+                                 (OR II64 (OpReg tmp) (OpReg dst'')))
+                makeInt8x8OnGPR dst1 js = (XOR II32 (OpReg dst1) (OpReg dst1)) `consOL`
+                                         concatOL [ place8Bits srcPos dstPos dst1 | (srcPos, dstPos) <- zip js [0..] ]
                 code = exp1 `appOL` exp2 `appOL`
                        makeInt8x8OnGPR tmpLo (take 8 is) `snocOL`
                        (MOVD II64 fmt (OpReg tmpLo) (OpReg dst)) `appOL`
@@ -3303,11 +3303,11 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
                      -> Int
             makeMask m = foldl' (.|.) 0 [ src `shiftL` (2 * dst) | dst <- [0..3], let src = fromMaybe dst (mfilter (>= 0) $ lookup dst m) ]
 
-            twoAndTwo p0@(1,_) p1@(3,_) q0@(0,_) q1@(2,_) imm4 v1 v2 = twoAndTwo' q0 q1 p0 p1 imm4 v2 v1
-            twoAndTwo p0 p1 q0 q1 imm4 v1 v2 = twoAndTwo' p0 p1 q0 q1 imm4 v1 v2
-            twoAndTwo' p0 p1 q0 q1 imm4 v1 v2 = do
-              (r1, exp1) <- getSomeReg v1
-              (r2, exp2) <- getSomeReg v2
+            twoAndTwo p0@(1,_) p1@(3,_) q0@(0,_) q1@(2,_) imm4 v39 v40 = twoAndTwo' q0 q1 p0 p1 imm4 v40 v39
+            twoAndTwo p0 p1 q0 q1 imm4 v41 v42 = twoAndTwo' p0 p1 q0 q1 imm4 v41 v42
+            twoAndTwo' p0 p1 q0 q1 imm4 v43 v44 = do
+              (r1, exp1) <- getSomeReg v43
+              (r2, exp2) <- getSomeReg v44
               tmp <- getNewRegNat fmt
               let (instr, imm1, imm2) =
                     if all (\(_,i) -> 2 <= i || i == -1) [p0,p1,q0,q1] then
@@ -3327,9 +3327,9 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
               | snd p0 == snd p1 = twoAndTwo p0 p2 q0 (fst p1,-1) (makeMask [(fst p0,fst p0),(fst p1,fst p0),(fst p2,fst p2),(fst q0,fst q0)])
               | snd p0 == snd p2 = twoAndTwo p0 p1 q0 (fst p2,-1) (makeMask [(fst p0,fst p0),(fst p1,fst p1),(fst p2,fst p0),(fst q0,fst q0)])
               | snd p1 == snd p2 = twoAndTwo p0 p1 q0 (fst p2,-1) (makeMask [(fst p0,fst p0),(fst p1,fst p1),(fst p2,fst p1),(fst q0,fst q0)])
-              | otherwise = \v1 v2 -> do
-                (r1, exp1) <- getSomeReg v1
-                (r2, exp2) <- getSomeReg v2
+              | otherwise = \v45 v46 -> do
+                (r1, exp1) <- getSomeReg v45
+                (r2, exp2) <- getSomeReg v46
                 tmp1 <- getNewRegNat fmt
                 if sse4_1
                   then do
@@ -3360,15 +3360,15 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
         let (from_first, from_second) = partition (\(_dstPos,srcPos) -> srcPos < 4) (zip [0..] is)
         case (from_first, map (\(dstPos,srcPos) -> (dstPos, srcPos - 4)) from_second) of
           ([p0,p1,p2,p3], []) -> do
-            (r, exp) <- getSomeReg v1
+            (r, exp18) <- getSomeReg v1
             let imm = makeMask [p0,p1,p2,p3]
-                code dst = exp `appOL` pshufd imm r dst
+                code dst = exp18 `appOL` pshufd imm r dst
             return $ Any fmt code
 
           ([], [q0,q1,q2,q3]) -> do
-            (r, exp) <- getSomeReg v2
+            (r, exp19) <- getSomeReg v2
             let imm = makeMask [q0,q1,q2,q3]
-                code dst = exp `appOL` pshufd imm r dst
+                code dst = exp19 `appOL` pshufd imm r dst
             return $ Any fmt code
 
           ([p0,p1], [q0,q1]) -> twoAndTwo p0 p1 q0 q1 0b11_10_01_00 v1 v2
@@ -3384,11 +3384,11 @@ getRegisterDyadic platform is32Bit mop x y = do -- dyadic MachOps
       | otherwise = case is of
         -- PUNPCKLQDQ / PUNPCKHQDQ
         [i, i'] | i == i' -> do
-          exp <- getAnyReg $ if i < 2 then v1 else v2
+          exp20 <- getAnyReg $ if i < 2 then v1 else v2
           let instr = if i == 0 || i == 2
                       then PUNPCKLQDQ
                       else PUNPCKHQDQ
-              code dst = exp dst `snocOL`
+              code dst = exp20 dst `snocOL`
                          (instr fmt (OpReg dst) dst)
           return $ Any fmt code
         [0, 2] -> vector_op_sse PUNPCKLQDQ fmt v1 v2
@@ -3527,19 +3527,19 @@ getAmode e = do
          -> getAmode (CmmMachOp (MO_Add rep) [b,a])
 
       -- Matches: (x + offset) + (y << shift)
-      CmmMachOp (MO_Add _) [CmmRegOff x offset, CmmMachOp (MO_Shl _) [y, CmmLit (CmmInt shift _)]]
-         | shift == 0 || shift == 1 || shift == 2 || shift == 3
-         -> x86_complex_amode (CmmReg x) y shift (fromIntegral offset)
+      CmmMachOp (MO_Add _) [CmmRegOff x offset, CmmMachOp (MO_Shl _) [y, CmmLit (CmmInt shift' _)]]
+         | shift' == 0 || shift' == 1 || shift' == 2 || shift' == 3
+         -> x86_complex_amode (CmmReg x) y shift' (fromIntegral offset)
 
-      CmmMachOp (MO_Add _) [x, CmmMachOp (MO_Shl _) [y, CmmLit (CmmInt shift _)]]
-         | shift == 0 || shift == 1 || shift == 2 || shift == 3
-         -> x86_complex_amode x y shift 0
+      CmmMachOp (MO_Add _) [x, CmmMachOp (MO_Shl _) [y, CmmLit (CmmInt shift'' _)]]
+         | shift'' == 0 || shift'' == 1 || shift'' == 2 || shift'' == 3
+         -> x86_complex_amode x y shift'' 0
 
       CmmMachOp (MO_Add _) [x, CmmMachOp (MO_Add _) [CmmMachOp (MO_Shl _)
-                                                    [y, CmmLit (CmmInt shift _)], CmmLit (CmmInt offset _)]]
-         | shift == 0 || shift == 1 || shift == 2 || shift == 3
+                                                    [y, CmmLit (CmmInt shift1 _)], CmmLit (CmmInt offset _)]]
+         | shift1 == 0 || shift1 == 1 || shift1 == 2 || shift1 == 3
          && is32BitInteger offset
-         -> x86_complex_amode x y shift offset
+         -> x86_complex_amode x y shift1 offset
 
       CmmMachOp (MO_Add _) [x,y]
          | not (isLit y) -- we already handle valid literals above.
@@ -3600,16 +3600,16 @@ getSimpleAmode addr = is32BitPlatform >>= \case
     return $! Amode amode (addr_code addr_r)
 
 x86_complex_amode :: CmmExpr -> CmmExpr -> Integer -> Integer -> NatM Amode
-x86_complex_amode base index shift offset
+x86_complex_amode base index shift' offset
   = do (x_reg, x_code) <- getNonClobberedReg base
         -- x must be in a temp, because it has to stay live over y_code
         -- we could compare x_reg and y_reg and do something better here...
        (y_reg, y_code) <- getSomeReg index
        let
            code = x_code `appOL` y_code
-           base = case shift of 0 -> 1; 1 -> 2; 2 -> 4; 3 -> 8;
-                                n -> panic $ "x86_complex_amode: unhandled shift! (" ++ show n ++ ")"
-       return (Amode (AddrBaseIndex (EABaseReg x_reg) (EAIndex y_reg base) (ImmInt (fromIntegral offset)))
+           base' = case shift' of 0 -> 1; 1 -> 2; 2 -> 4; 3 -> 8;
+                                  n -> panic $ "x86_complex_amode: unhandled shift! (" ++ show n ++ ")"
+       return (Amode (AddrBaseIndex (EABaseReg x_reg) (EAIndex y_reg base') (ImmInt (fromIntegral offset)))
                code)
 
 
@@ -3716,13 +3716,13 @@ isOperand _ _            = False
 addAlignmentCheck :: Int -> Register -> Register
 addAlignmentCheck align reg =
     case reg of
-      Fixed fmt reg code -> Fixed fmt reg (code `appOL` check fmt reg)
-      Any fmt f          -> Any fmt (\reg -> f reg `appOL` check fmt reg)
+      Fixed fmt reg' code -> Fixed fmt reg' (code `appOL` check fmt reg')
+      Any fmt f          -> Any fmt (\reg'' -> f reg'' `appOL` check fmt reg'')
   where
     check :: Format -> Reg -> InstrBlock
-    check fmt reg =
+    check fmt reg1 =
         assert (isIntFormat fmt) $
-        toOL [ TEST fmt (OpImm $ ImmInt $ align-1) (OpReg reg)
+        toOL [ TEST fmt (OpImm $ ImmInt $ align-1) (OpReg reg1)
              , JXX_GBL NE $ ImmCLbl mkBadAlignmentLabel
              ]
 
@@ -3894,8 +3894,8 @@ condIntCode' platform cond x y
   return $ CondCode False cond' (code1 `appOL` code2 `appOL` cmpCode)
 
   where
-    intComparison cond r1_hi r1_lo r2_hi r2_lo tmp1 tmp2 =
-      case cond of
+    intComparison cond'' r1_hi r1_lo r2_hi r2_lo tmp1 tmp2 =
+      case cond'' of
         -- These don't occur as argument of condIntCode'
         ALWAYS  -> panic "impossible"
         NEG     -> panic "impossible"
@@ -4070,12 +4070,12 @@ assignMem_IntCode ty addr (CmmMachOp op [CmmLoad addr2 _ _,
 -- general case
 assignMem_IntCode ty addr src = do
     platform <- getPlatform
-    Amode addr code_addr <- getAmode addr
+    Amode addr' code_addr <- getAmode addr
     (code_src, op_src)   <- get_op_RI platform src
     let
         code = code_src `appOL`
                code_addr `snocOL`
-                  MOV ty op_src (OpAddr addr)
+                  MOV ty op_src (OpAddr addr')
         -- NOTE: op_src is stable, so it will still be valid
         -- after code_addr.  This may involve the introduction
         -- of an extra MOV to a temporary register, but we hope
@@ -4108,11 +4108,11 @@ assignReg_IntCode reg src = do
 -- Floating point assignment to memory
 assignMem_FltCode ty addr src = do
   (src_reg, src_code) <- getNonClobberedReg src
-  Amode addr addr_code <- getAmode addr
+  Amode addr' addr_code <- getAmode addr
   let
         code = src_code `appOL`
                addr_code `snocOL`
-               MOV ty (OpReg src_reg) (OpAddr addr)
+               MOV ty (OpReg src_reg) (OpAddr addr')
 
   return code
 
@@ -4125,12 +4125,12 @@ assignReg_FltCode reg src = do
 -- Vector assignment to a register/temporary
 assignMem_VecCode ty addr src = do
   (src_reg, src_code) <- getNonClobberedReg src
-  Amode addr addr_code <- getAmode addr
+  Amode addr' addr_code <- getAmode addr
   config <- getConfig
   let
     code = src_code `appOL`
            addr_code `snocOL`
-           movInstr config ty (OpReg src_reg) (OpAddr addr)
+           movInstr config ty (OpReg src_reg) (OpAddr addr')
   return code
 
 assignReg_VecCode reg src = do
@@ -4179,19 +4179,19 @@ genCondBranch
     -> CmmExpr      -- the condition on which to branch
     -> NatM InstrBlock -- Instructions
 
-genCondBranch bid id false expr = do
+genCondBranch bid id' false expr = do
   is32Bit <- is32BitPlatform
-  genCondBranch' is32Bit bid id false expr
+  genCondBranch' is32Bit bid id' false expr
 
 -- | We return the instructions generated.
 genCondBranch' :: Bool -> BlockId -> BlockId -> BlockId -> CmmExpr
                -> NatM InstrBlock
 
-genCondBranch' _ bid id false bool = do
+genCondBranch' _ bid id' false bool = do
   CondCode is_float cond cond_code <- getCondCode bool
   if not is_float
     then
-        return (cond_code `snocOL` JXX cond id `appOL` genBranch false)
+        return (cond_code `snocOL` JXX cond id' `appOL` genBranch false)
     else do
         -- See Note [SSE Parity Checks]
         let jmpFalse = genBranch false
@@ -4211,15 +4211,15 @@ genCondBranch' _ bid id false bool = do
                   _   -> and_ordered
 
             plain_test = unitOL (
-                  JXX cond id
+                  JXX cond id'
                 ) `appOL` jmpFalse
             or_unordered = toOL [
-                  JXX cond id,
-                  JXX PARITY id
+                  JXX cond id',
+                  JXX PARITY id'
                 ] `appOL` jmpFalse
             and_ordered = toOL [
                   JXX PARITY false,
-                  JXX cond id,
+                  JXX cond id',
                   JXX ALWAYS false
                 ]
         updateCfgNat (\cfg -> adjustEdgeWeight cfg (+3) bid false)
@@ -4692,13 +4692,13 @@ genCCall32 addr _conv dest_regs args = do
                 return (code `appOL`
                                 toOL [SUB II32 (OpImm (ImmInt size)) (OpReg esp),
                                       DELTA (delta-size),
-                                      let addr = AddrBaseIndex (EABaseReg esp)
+                                      let addr' = AddrBaseIndex (EABaseReg esp)
                                                                 EAIndexNone
                                                                 (ImmInt 0)
                                           format = cmmTypeFormat arg_ty
                                       in
 
-                                       movInstr config format (OpReg reg) (OpAddr addr)
+                                       movInstr config format (OpReg reg) (OpAddr addr')
 
                                      ]
                                )
@@ -5082,7 +5082,7 @@ padStackArgs platform (args0, data_args0) =
 
       where
         needed_alignment = case arg of
-          RawStackArg arg   -> argSize platform arg
+          RawStackArg arg'   -> argSize platform arg'
           RawStackArgRef {} -> platformWordSizeInBytes platform
         padding
           | needed_alignment < 16 || aligned_16
@@ -5190,8 +5190,8 @@ loadArgsWin config (arg:rest) = do
     reg:regs' -> do
       put regs'
       this_arg <- lift $ load_arg_win reg
-      rest <- loadArgsWin config rest
-      return $ this_arg S.<> rest
+      rest' <- loadArgsWin config rest
+      return $ this_arg S.<> rest'
     [] -> do
       -- No more registers available: pass all (remaining) arguments on the stack.
       let (stk_args, data_args) = computeWinPushArgs platform (arg:rest)
@@ -5659,7 +5659,7 @@ genSwitch expr targets bid = do
 generateJumpTableForInstr :: NCGConfig -> Instr -> Maybe (NatCmmDecl (Alignment, RawCmmStatics) Instr)
 generateJumpTableForInstr config = \case
   JMP_TBL _ ids section table_lbl mrel_lbl ->
-    let getBlockId (DestBlockId id) = id
+    let getBlockId (DestBlockId id') = id'
         getBlockId _ = panic "Non-Label target in Jump Table"
         block_ids = map (fmap getBlockId) ids
 
@@ -5695,11 +5695,11 @@ extractUnwindPoints instrs =
 condIntReg :: Cond -> CmmExpr -> CmmExpr -> NatM Register
 
 condIntReg cond x y = do
-  CondCode _ cond cond_code <- condIntCode cond x y
+  CondCode _ cond' cond_code <- condIntCode cond x y
   tmp <- getNewRegNat II8
   let
         code dst = cond_code `appOL` toOL [
-                    SETCC cond (OpReg tmp),
+                    SETCC cond' (OpReg tmp),
                     MOVZxL II8 (OpReg tmp) (OpReg dst)
                   ]
   return (Any II32 code)
@@ -5763,13 +5763,13 @@ condFltReg is32Bit cond x y = condFltReg_sse2
 
 
   condFltReg_sse2 = do
-    CondCode _ cond cond_code <- condFltCode cond x y
+    CondCode _ cond' cond_code <- condFltCode cond x y
     tmp1 <- getNewRegNat (archWordFormat is32Bit)
     tmp2 <- getNewRegNat (archWordFormat is32Bit)
     let -- See Note [SSE Parity Checks]
         code dst =
            cond_code `appOL`
-             (case cond of
+             (case cond' of
                 NE  -> or_unordered dst
                 GU  -> plain_test   dst
                 GEU -> plain_test   dst
@@ -5781,17 +5781,17 @@ condFltReg is32Bit cond x y = condFltReg_sse2
                 _   -> and_ordered  dst)
 
         plain_test dst = toOL [
-                    SETCC cond (OpReg tmp1),
+                    SETCC cond' (OpReg tmp1),
                     MOVZxL II8 (OpReg tmp1) (OpReg dst)
                  ]
         or_unordered dst = toOL [
-                    SETCC cond (OpReg tmp1),
+                    SETCC cond' (OpReg tmp1),
                     SETCC PARITY (OpReg tmp2),
                     OR II8 (OpReg tmp1) (OpReg tmp2),
                     MOVZxL II8 (OpReg tmp2) (OpReg dst)
                   ]
         and_ordered dst = toOL [
-                    SETCC cond (OpReg tmp1),
+                    SETCC cond' (OpReg tmp1),
                     SETCC NOTPARITY (OpReg tmp2),
                     AND II8 (OpReg tmp1) (OpReg tmp2),
                     MOVZxL II8 (OpReg tmp2) (OpReg dst)
@@ -6186,18 +6186,18 @@ sse2NegCode w x = do
   x_code <- getAnyReg x
   -- This is how gcc does it, so it can't be that bad:
   let
-    const = case fmt of
+    const' = case fmt of
       FF32 -> CmmInt 0x80000000 W32
       FF64 -> CmmInt 0x8000000000000000 W64
-      x@II8  -> wrongFmt x
-      x@II16 -> wrongFmt x
-      x@II32 -> wrongFmt x
-      x@II64 -> wrongFmt x
-      x@(VecFormat {}) -> wrongFmt x
+      x'@II8  -> wrongFmt x'
+      x''@II16 -> wrongFmt x''
+      x1@II32 -> wrongFmt x1
+      x3@II64 -> wrongFmt x3
+      x4@(VecFormat {}) -> wrongFmt x4
 
       where
-        wrongFmt x = panic $ "sse2NegCode: " ++ show x
-  Amode amode amode_code <- memConstant (mkAlignment $ widthInBytes w) const
+        wrongFmt x5 = panic $ "sse2NegCode: " ++ show x5
+  Amode amode amode_code <- memConstant (mkAlignment $ widthInBytes w) const'
   tmp <- getNewRegNat fmt
   let
     code dst = x_code dst `appOL` amode_code `appOL` toOL [
@@ -6234,7 +6234,7 @@ invertCondBranches (Just cfg) keep bs =
     invert bs
   where
     invert :: [NatBasicBlock Instr] -> [NatBasicBlock Instr]
-    invert (BasicBlock lbl1 ins:b2@(BasicBlock lbl2 _):bs)
+    invert (BasicBlock lbl1 ins:b2@(BasicBlock lbl2 _):bs')
       | --pprTrace "Block" (ppr lbl1) True,
         Just (jmp1,jmp2) <- last2 ins
       , JXX cond1 target1 <- jmp1
@@ -6272,8 +6272,8 @@ invertCondBranches (Just cfg) keep bs =
         in --pprTrace "Cutable" (ppr [jmp1,jmp2] <+> text "=>" <+> ppr jumps) $
            (BasicBlock lbl1
             (dropTail 2 ins ++ jumps))
-            : invert (b2:bs)
-    invert (b:bs) = b : invert bs
+            : invert (b2:bs')
+    invert (b:bs'') = b : invert bs''
     invert [] = []
 
 genAtomicRMW
@@ -6316,12 +6316,12 @@ genAtomicRMW bid width amop dst addr n = do
                                      ], bid)
           -- In these cases we need a new block id, and have to return it so
           -- that later instruction selection can reference it.
-          AMO_And  -> cmpxchg_code (\ src dst -> unitOL $ AND format src dst)
-          AMO_Nand -> cmpxchg_code (\ src dst -> toOL [ AND format src dst
-                                                      , NOT format dst
+          AMO_And  -> cmpxchg_code (\ src dst' -> unitOL $ AND format src dst')
+          AMO_Nand -> cmpxchg_code (\ src dst'' -> toOL [ AND format src dst''
+                                                      , NOT format dst''
                                                       ])
-          AMO_Or   -> cmpxchg_code (\ src dst -> unitOL $ OR format src dst)
-          AMO_Xor  -> cmpxchg_code (\ src dst -> unitOL $ XOR format src dst)
+          AMO_Or   -> cmpxchg_code (\ src dst1 -> unitOL $ OR format src dst1)
+          AMO_Xor  -> cmpxchg_code (\ src dst2 -> unitOL $ XOR format src dst2)
       where
         -- Simulate operation that lacks a dedicated instruction using
         -- cmpxchg.
@@ -6510,30 +6510,30 @@ genMemCpyInlineMaybe align dst src n = do
   let insns = 2 * ((n + sizeBytes - 1) `div` sizeBytes)
 
       go :: Reg -> Reg -> Reg -> Integer -> OrdList Instr
-      go dst src tmp i
+      go dst' src' tmp i
           | i >= sizeBytes =
               unitOL (MOV format (OpAddr src_addr) (OpReg tmp)) `appOL`
               unitOL (MOV format (OpReg tmp) (OpAddr dst_addr)) `appOL`
-              go dst src tmp (i - sizeBytes)
+              go dst' src' tmp (i - sizeBytes)
           -- Deal with remaining bytes.
           | i >= 4 =  -- Will never happen on 32-bit
               unitOL (MOV II32 (OpAddr src_addr) (OpReg tmp)) `appOL`
               unitOL (MOV II32 (OpReg tmp) (OpAddr dst_addr)) `appOL`
-              go dst src tmp (i - 4)
+              go dst' src' tmp (i - 4)
           | i >= 2 =
               unitOL (MOVZxL II16 (OpAddr src_addr) (OpReg tmp)) `appOL`
               unitOL (MOV    II16  (OpReg tmp) (OpAddr dst_addr)) `appOL`
-              go dst src tmp (i - 2)
+              go dst' src' tmp (i - 2)
           | i >= 1 =
               unitOL (MOVZxL II8 (OpAddr src_addr) (OpReg tmp)) `appOL`
               unitOL (MOV    II8 (OpReg tmp) (OpAddr dst_addr)) `appOL`
-              go dst src tmp (i - 1)
+              go dst' src' tmp (i - 1)
           | otherwise = nilOL
         where
-          src_addr = AddrBaseIndex (EABaseReg src) EAIndexNone
+          src_addr = AddrBaseIndex (EABaseReg src') EAIndexNone
                        (ImmInteger (n - i))
 
-          dst_addr = AddrBaseIndex (EABaseReg dst) EAIndexNone
+          dst_addr = AddrBaseIndex (EABaseReg dst') EAIndexNone
                        (ImmInteger (n - i))
 
   if insns > fromIntegral (ncgInlineThresholdMemcpy config)
@@ -6569,7 +6569,7 @@ genMemSet bid align dst arg_c arg_n = do
       -- if it didn't inline, call the C function
       case mcode of
         Nothing -> libc_memset
-        Just c  -> pure c
+        Just c'  -> pure c'
 
     -- not literal size arguments: call the C function
     _ -> libc_memset
@@ -6618,26 +6618,26 @@ genMemSetInlineMaybe align dst c n = do
 
     -- Unrolls memset when the widest MOV is <= 4 bytes.
     go4 :: Reg -> Integer -> InstrBlock
-    go4 dst left =
+    go4 dst' left =
       if left <= 0 then nilOL
-      else curMov `appOL` go4 dst (left - curWidth)
+      else curMov `appOL` go4 dst' (left - curWidth)
       where
         possibleWidth = min left sizeBytes
-        dst_addr = AddrBaseIndex (EABaseReg dst) EAIndexNone (ImmInteger (n - left))
+        dst_addr = AddrBaseIndex (EABaseReg dst') EAIndexNone (ImmInteger (n - left))
         (curMov, curWidth) = gen4 dst_addr possibleWidth
 
     -- Unrolls memset when the widest MOV is 8 bytes (thus another Reg
     -- argument). Falls back to go4 when all 8 byte moves are
     -- exhausted.
     go8 :: Reg -> Reg -> Integer -> InstrBlock
-    go8 dst reg8byte left =
+    go8 dst'' reg8byte left =
       if possibleWidth >= 8 then
         let curMov = gen8 dst_addr reg8byte
-        in  curMov `appOL` go8 dst reg8byte (left - 8)
-      else go4 dst left
+        in  curMov `appOL` go8 dst'' reg8byte (left - 8)
+      else go4 dst'' left
       where
         possibleWidth = min left sizeBytes
-        dst_addr = AddrBaseIndex (EABaseReg dst) EAIndexNone (ImmInteger (n - left))
+        dst_addr = AddrBaseIndex (EABaseReg dst'') EAIndexNone (ImmInteger (n - left))
 
   if fromInteger insns > ncgInlineThresholdMemset config
     then pure Nothing
@@ -7110,12 +7110,12 @@ genFloatAbs :: Width -> LocalReg -> CmmExpr -> NatM InstrBlock
 genFloatAbs width dst src = do
   let
     format = floatFormat width
-    const = case width of
+    const' = case width of
       W32 -> CmmInt 0x7fffffff W32
       W64 -> CmmInt 0x7fffffffffffffff W64
       _   -> pprPanic "genFloatAbs: invalid width" (ppr width)
   src_code <- getAnyReg src
-  Amode amode amode_code <- memConstant (mkAlignment $ widthInBytes width) const
+  Amode amode amode_code <- memConstant (mkAlignment $ widthInBytes width) const'
   tmp <- getNewRegNat format
   let dst_r = getLocalRegReg dst
   pure $ src_code dst_r `appOL` amode_code `appOL` toOL

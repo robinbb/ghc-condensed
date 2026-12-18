@@ -10,15 +10,15 @@ apply :: Num a => Matrix a -> Vector a -> Vector a
 apply m v               | cm == cv      = accumArray (+) 0 (1, rm) [(r, v ! c * m ! (r, c)) | (r, c) <- indices m]
                         | otherwise     = error "apply: matrix and vector dimensions are not compatible"
   where
-        (rm, cm) = case bounds m of { ((1, 1), (rm, cm)) -> (rm, cm); _ -> error "apply: unexpected value" }
-        cv = case bounds v of { (1 ,      cv) -> cv; _ -> error "apply: unexpected value" }
+        (rm, cm) = case bounds m of { ((1, 1), (rm', cm')) -> (rm', cm'); _ -> error "apply: unexpected value" }
+        cv = case bounds v of { (1 ,      cv') -> cv'; _ -> error "apply: unexpected value" }
 
 m_mul :: Num a => Matrix a -> Matrix a -> Matrix a
 m_mul a b               | ca == rb      = accumArray (+) 0 ((1, 1), (ra, cb)) [((r, c), a ! (r, t) * b ! (t, c)) | r <- [1..ra], t <- [1..ca], c <- [1..cb]]
                         | otherwise     = error "m_mul: matrix dimensions are not compatible"
   where
-        (ra, ca) = case bounds a of { ((1, 1), (ra, ca)) -> (ra, ca); _ -> error "m_mul: unexpected value" }
-        (rb, cb) = case bounds b of { ((1, 1), (rb, cb)) -> (rb, cb); _ -> error "m_mul: unexpected value" }
+        (ra, ca) = case bounds a of { ((1, 1), (ra', ca')) -> (ra', ca'); _ -> error "m_mul: unexpected value" }
+        (rb, cb) = case bounds b of { ((1, 1), (rb', cb')) -> (rb', cb'); _ -> error "m_mul: unexpected value" }
 
 m_add :: Num a => Matrix a -> Matrix a -> Matrix a
 m_add                                   = m_zipWith (+)
@@ -50,10 +50,10 @@ v_zipWith f a b         | compatible    = listArray (bounds a) (zipWith f (elems
         compatible                      = bounds a == bounds b
 
 m_transpose :: Matrix a -> Matrix a
-m_transpose m                           = let (r, c) = case bounds m of { ((1, 1), (r, c)) -> (r, c); _ -> error "m_transpose: unexpected value" } in array ((1, 1), (c, r)) [((c, r), v) | ((r, c), v) <- assocs m]
+m_transpose m                           = let (r, c) = case bounds m of { ((1, 1), (r'', c'')) -> (r'', c''); _ -> error "m_transpose: unexpected value" } in array ((1, 1), (c, r)) [((c', r'), v) | ((r', c'), v) <- assocs m]
 
 m_is_square :: Matrix a -> Bool
-m_is_square m                           = let (r, c) = case bounds m of { ((1, 1), (r, c)) -> (r, c); _ -> error "m_is_square: unexpected value" } in r == c
+m_is_square m                           = let (r, c) = case bounds m of { ((1, 1), (r', c')) -> (r', c'); _ -> error "m_is_square: unexpected value" } in r == c
 
 m_zero :: Num a => Index -> Matrix a
 m_zero s                                = accumArray (+) 0 ((1, 1), (s, s)) []
@@ -93,8 +93,8 @@ gauss_jordan m          | m_is_square m = (foldr1 (.) [step c | c <- reverse [1 
         pivot c rs m0                   = foldl1 max' [(r, m0 ! (r, c)) | r <- rs]
         max' (r1, v1) (r2, v2)          = if (abs(v1) >= abs(v2)) then (r1, v1) else (r2, v2)
 
-        swap      r s  m                = m // concat ([[((r, c), m ! (s, c)),      ((s, c), m ! (r, c))] | c <- [1 .. size]])
-        multiply  r f  m                = m //         [ ((r, c),              f           * m ! (r, c))  | c <- [1 .. size]]
-        eliminate w m1 m                = m //         [ ((r, c), m ! (r, c) - m1 ! (r, w) * m ! (w, c))  | r <- [1 .. size], r /= w, c <- [1 .. size]]
+        swap      r s  m'                = m' // concat ([[((r, c), m' ! (s, c)),      ((s, c), m' ! (r, c))] | c <- [1 .. size]])
+        multiply  r f  m''                = m'' //         [ ((r, c),              f           * m'' ! (r, c))  | c <- [1 .. size]]
+        eliminate w m1 m3                = m3 //         [ ((r, c), m3 ! (r, c) - m1 ! (r, w) * m3 ! (w, c))  | r <- [1 .. size], r /= w, c <- [1 .. size]]
 
         size                            = (snd . snd . bounds) m

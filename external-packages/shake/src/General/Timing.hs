@@ -62,8 +62,8 @@ showTimings stop times = showGap $
         progress x = let i = floor $ x * 25 // mx in replicate i '=' ++ replicate (25-i) ' '
         mx = maximum $ map snd xs
         sm = sum $ map snd xs
-        xs = [ (name, stop - start)
-             | ((start, name), stop) <- zipExact times $ map fst (drop1 times) ++ [stop]]
+        xs = [ (name, stop' - start)
+             | ((start, name), stop') <- zipExact times $ map fst (drop1 times) ++ [stop]]
 
 
 showGap :: [(String,String)] -> [String]

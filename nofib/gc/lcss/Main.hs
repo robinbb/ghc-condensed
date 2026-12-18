@@ -34,13 +34,13 @@ algb xs ys
   = 0 : algb1 xs [ (y,0) | y <- ys ]
   where
     algb1 [] ys' = map snd ys'
-    algb1 (x:xs) ys'
-      = algb1 xs (algb2 0 0 ys')
+    algb1 (x:xs') ys'
+      = algb1 xs' (algb2 0 0 ys')
       where
         algb2 _ _ [] = []
-        algb2 k0j1 k1j1 ((y,k0j):ys)
+        algb2 k0j1 k1j1 ((y,k0j):ys'')
           = let kjcurr = if x == y then k0j1+1 else max k1j1 k0j
-            in (y,kjcurr) : algb2 k0j kjcurr ys
+            in (y,kjcurr) : algb2 k0j kjcurr ys''
 
 algc :: (Eq a) => Int -> Int -> [a] -> [a] -> [a] -> [a]
 algc _ _ _ []  = id
@@ -59,9 +59,9 @@ algc m n xs ys
     k = findk 0 0 (-1) (zip l1 l2)
 
     findk _ km _ [] = km
-    findk k km m ((x,y):xys)
-      | x+y >= m  = findk (k+1) k  (x+y) xys
-      | otherwise = findk (k+1) km m     xys
+    findk k' km m' ((x,y):xys)
+      | x+y >= m'  = findk (k'+1) k'  (x+y) xys
+      | otherwise = findk (k'+1) km m'     xys
 
 lcss :: (Eq a) => [a] -> [a] -> [a]
 lcss xs ys = algc (length xs) (length ys) xs ys []

@@ -21,7 +21,7 @@ type family ElimList a p s pNil pCons where
   forall _a _p pNil (_pCons :: forall (x :: _a) (xs :: [_a]) -> _p xs -> _p (x:xs)).
     ElimList _a _p '[] pNil _pCons =
       pNil
-  forall a p x xs pNil (pCons :: forall (x :: a) (xs :: [a]) -> p xs -> p (x:xs)).
+  forall a p x xs pNil (pCons :: forall (x' :: a) (xs' :: [a]) -> p xs' -> p (x':xs')).
     ElimList a p (x:xs) pNil pCons =
       pCons x xs (ElimList a p xs pNil pCons)
 

@@ -58,8 +58,8 @@ fullTest = it "parses a complete example" $ do
                            , "someInteger = 2"
                            , "someString = a"
                            , "someText = \"b\""]
-      output = TestData 1 2 "a" "b"
-  parseConfig "" inputTxt testParser `shouldBe` Right output
+      output' = TestData 1 2 "a" "b"
+  parseConfig "" inputTxt testParser `shouldBe` Right output'
 
 defaultTest :: Spec
 defaultTest = do
@@ -225,7 +225,7 @@ commentTests = do
 exampleTests :: Spec
 exampleTests = describe "parserExample" $ do
   it "works for one example" $
-    let output = T.strip $ T.unlines
+    let output' = T.strip $ T.unlines
           [ "# Help for this"
           , "someInt = 42"
           , ""
@@ -239,7 +239,7 @@ exampleTests = describe "parserExample" $ do
           , "# And another help"
           , "someText = \"barfoo\""
           ]
-    in parserExample testParser `shouldBe` output
+    in parserExample testParser `shouldBe` output'
 
   it "can parse it's own example output" $
     property exampleParseableProp

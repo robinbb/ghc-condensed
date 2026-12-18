@@ -254,8 +254,8 @@ shiftL w@(Word256 a3 a2 a1 a0) n
     | otherwise        = mkWordShift a0 0  0  0  (n Prelude.- 192)
   where
     mkWordShift :: Word64 -> Word64 -> Word64 -> Word64 -> Int -> Word256
-    mkWordShift w x y z s =
-        Word256 (comb64 w s x s') (comb64 x s y s') (comb64 y s z s') (z `Bits.unsafeShiftL` s)
+    mkWordShift w' x y z s =
+        Word256 (comb64 w' s x s') (comb64 x s y s') (comb64 y s z s') (z `Bits.unsafeShiftL` s)
       where s' = inv64 s
 
 -- | Bitwise Shift Right
@@ -272,8 +272,8 @@ shiftR w@(Word256 a3 a2 a1 a0) n
     | otherwise        = Word256 0 0 0 (a3 `Bits.unsafeShiftR` (n Prelude.- 192))
   where
     mkWordShift :: Word64 -> Word64 -> Word64 -> Word64 -> Int -> Word256
-    mkWordShift w x y z s =
-        Word256 (w `Bits.unsafeShiftR` s) (comb64 w s' x s) (comb64 x s' y s) (comb64 y s' z s)
+    mkWordShift w' x y z s =
+        Word256 (w' `Bits.unsafeShiftR` s) (comb64 w' s' x s) (comb64 x s' y s) (comb64 y s' z s)
       where s' = inv64 s
 
 -- | Bitwise rotate Left
@@ -285,15 +285,15 @@ rotateL (Word256 a3 a2 a1 a0) n'
     | n == 64   = Word256 a2 a1 a0 a3
     | n < 64    = Word256 (comb64 a3 n a2 (inv64 n)) (comb64 a2 n a1 (inv64 n))
                           (comb64 a1 n a0 (inv64 n)) (comb64 a0 n a3 (inv64 n))
-    | n < 128   = let n = n Prelude.- 64 in Word256
-                          (comb64 a2 n a1 (inv64 n)) (comb64 a1 n a0 (inv64 n))
-                          (comb64 a0 n a3 (inv64 n)) (comb64 a3 n a2 (inv64 n))
-    | n < 192   = let n = n Prelude.- 128 in Word256
-                          (comb64 a1 n a0 (inv64 n)) (comb64 a0 n a3 (inv64 n))
-                          (comb64 a3 n a2 (inv64 n)) (comb64 a2 n a1 (inv64 n))
-    | otherwise = let n = n Prelude.- 192 in Word256
-                          (comb64 a0 n a3 (inv64 n)) (comb64 a3 n a2 (inv64 n))
-                          (comb64 a2 n a1 (inv64 n)) (comb64 a1 n a0 (inv64 n))
+    | n < 128   = let n'' = n'' Prelude.- 64 in Word256
+                          (comb64 a2 n'' a1 (inv64 n'')) (comb64 a1 n'' a0 (inv64 n''))
+                          (comb64 a0 n'' a3 (inv64 n'')) (comb64 a3 n'' a2 (inv64 n''))
+    | n < 192   = let n1 = n1 Prelude.- 128 in Word256
+                          (comb64 a1 n1 a0 (inv64 n1)) (comb64 a0 n1 a3 (inv64 n1))
+                          (comb64 a3 n1 a2 (inv64 n1)) (comb64 a2 n1 a1 (inv64 n1))
+    | otherwise = let n2 = n2 Prelude.- 192 in Word256
+                          (comb64 a0 n2 a3 (inv64 n2)) (comb64 a3 n2 a2 (inv64 n2))
+                          (comb64 a2 n2 a1 (inv64 n2)) (comb64 a1 n2 a0 (inv64 n2))
   where
     n :: Int
     n | n' >= 0   = n' `Prelude.mod` 256

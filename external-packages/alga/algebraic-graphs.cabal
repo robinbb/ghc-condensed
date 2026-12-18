@@ -87,7 +87,6 @@ common common-settings
     ghc-options:        -Wall
                         -Wcompat
                         -Wredundant-constraints
-                        -Wno-name-shadowing
                         -fspec-constr
 
 library

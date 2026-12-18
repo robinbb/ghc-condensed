@@ -583,7 +583,7 @@ normalizeDec :: Dec -> Q DatatypeInfo
 normalizeDec = normalizeDecFor isn'tReified
 
 normalizeDecFor :: IsReifiedDec -> Dec -> Q DatatypeInfo
-normalizeDecFor isReified dec =
+normalizeDecFor isReified' dec =
   case dec of
 #if MIN_VERSION_template_haskell(2,20,0)
     TypeDataD name tyvars mbKind cons ->
@@ -622,7 +622,7 @@ normalizeDecFor isReified dec =
     -- We only need to repair reified declarations for data family instances.
     repair13618' :: DatatypeInfo -> Q DatatypeInfo
     repair13618' di@DatatypeInfo{datatypeVariant = variant}
-      | isReified && isFamInstVariant variant
+      | isReified' && isFamInstVariant variant
       = repair13618 di
       | otherwise
       = return di
@@ -650,7 +650,7 @@ normalizeDecFor isReified dec =
                   (\(instTy, arg) ->
                     case arg of
                       VisFADep tvb -> Just (instTy, bndrParam tvb)
-                      VisFAAnon k  -> (, k) <$> sigTMaybeKind instTy)
+                      VisFAAnon k''  -> (, k'') <$> sigTMaybeKind instTy)
                   args
               (subst, _) = mergeArguments args' instTys'
           -- Step (3) in Note [Tricky result kinds]
@@ -721,8 +721,8 @@ normalizeDecFor isReified dec =
       (extra_vis_tvbs, kindArgs') <- mkExtraFunArgForalls kindArgs
       let tvbs'    = datatypeFreeVars tvbs kindArgs' kindRes
           instTys' = instTys ++ bndrParams extra_vis_tvbs
-      dec <- normalizeDec' isReified context name tvbs' instTys' kindRes cons variant
-      repair13618' $ giveDIVarsStarKinds isReified dec
+      dec' <- normalizeDec' isReified' context name tvbs' instTys' kindRes cons variant
+      repair13618' $ giveDIVarsStarKinds isReified' dec'
 
 {-
 Note [Tricky result kinds]
@@ -1332,8 +1332,8 @@ resolveTypeSynonyms t =
          t2' <- resolveTypeSynonyms t2
          expandCon n (UInfixT t1' n t2')
 #if MIN_VERSION_template_haskell(2,15,0)
-       ImplicitParamT n t -> do
-         ImplicitParamT n <$> resolveTypeSynonyms t
+       ImplicitParamT n t' -> do
+         ImplicitParamT n <$> resolveTypeSynonyms t'
 #endif
 #if MIN_VERSION_template_haskell(2,16,0)
        ForallVisT tvbs body ->
@@ -1499,9 +1499,9 @@ data VisFunArg
 -- | Decompose a function 'Type' into its arguments (the 'FunArgs') and its
 -- result type (the 'Type).
 unravelType :: Type -> (FunArgs, Type)
-unravelType (ForallT tvbs cxt ty) =
+unravelType (ForallT tvbs cxt' ty) =
   let (args, res) = unravelType ty in
-  (FAForalls (ForallInvis tvbs) (FACxt cxt args), res)
+  (FAForalls (ForallInvis tvbs) (FACxt cxt' args), res)
 unravelType (AppT (AppT ArrowT t1) t2) =
   let (args, res) = unravelType t2 in
   (FAAnon t1 args, res)
@@ -1526,7 +1526,7 @@ ravelType (FAForalls (ForallVis   _tvbs) _args) _res =
 #else
       error "Visible dependent quantification supported only on GHC 8.10+"
 #endif
-ravelType (FACxt cxt args) res = ForallT [] cxt (ravelType args res)
+ravelType (FACxt cxt' args) res = ForallT [] cxt' (ravelType args res)
 ravelType (FAAnon t args)  res = AppT (AppT ArrowT t) (ravelType args res)
 
 -- | Convert a 'FunArg's value into the list of 'Type's that it contains.
@@ -1878,13 +1878,13 @@ freeVariablesWellScoped tys =
              -> [Set Name] -- list of fvs, as above
              -> ([Name], [Set Name])   -- augmented lists
       insert tv []     []         = ([tv], [kindFVSet tv])
-      insert tv (a:as) (fvs:fvss)
-        | tv `Set.member` fvs
+      insert tv (a:as) (fvs':fvss)
+        | tv `Set.member` fvs'
         , (as', fvss') <- insert tv as fvss
-        = (a:as', fvs `Set.union` fv_tv : fvss')
+        = (a:as', fvs' `Set.union` fv_tv : fvss')
 
         | otherwise
-        = (tv:a:as, fvs `Set.union` fv_tv : fvs : fvss)
+        = (tv:a:as, fvs' `Set.union` fv_tv : fvs' : fvss)
         where
           fv_tv = kindFVSet tv
 
@@ -1961,9 +1961,9 @@ instance TypeSubstitution Type where
       UInfixT l _ r -> freeVariables l `union` freeVariables r
       ParensT t'    -> freeVariables t'
 #if MIN_VERSION_template_haskell(2,15,0)
-      AppKindT t k  -> freeVariables t `union` freeVariables k
-      ImplicitParamT _ t
-                    -> freeVariables t
+      AppKindT t'' k  -> freeVariables t'' `union` freeVariables k
+      ImplicitParamT _ t1
+                    -> freeVariables t1
 #endif
 #if MIN_VERSION_template_haskell(2,16,0)
       ForallVisT tvs t'
@@ -2141,24 +2141,24 @@ isn'tReified = False
 -- don't do this for quoted type variable binders (#84).
 
 giveDIVarsStarKinds :: IsReifiedDec -> DatatypeInfo -> DatatypeInfo
-giveDIVarsStarKinds isReified info =
-  info { datatypeVars      = map (giveTyVarBndrStarKind isReified) (datatypeVars info)
-       , datatypeInstTypes = map (giveTypeStarKind isReified) (datatypeInstTypes info) }
+giveDIVarsStarKinds isReified' info =
+  info { datatypeVars      = map (giveTyVarBndrStarKind isReified') (datatypeVars info)
+       , datatypeInstTypes = map (giveTypeStarKind isReified') (datatypeInstTypes info) }
 
 giveCIVarsStarKinds :: IsReifiedDec -> ConstructorInfo -> ConstructorInfo
-giveCIVarsStarKinds isReified info =
-  info { constructorVars = map (giveTyVarBndrStarKind isReified) (constructorVars info) }
+giveCIVarsStarKinds isReified' info =
+  info { constructorVars = map (giveTyVarBndrStarKind isReified') (constructorVars info) }
 
 giveTyVarBndrStarKind :: IsReifiedDec ->  TyVarBndrUnit -> TyVarBndrUnit
-giveTyVarBndrStarKind isReified tvb
-  | isReified
+giveTyVarBndrStarKind isReified' tvb
+  | isReified'
   = elimTV (\n -> kindedTV n starK) (\_ _ -> tvb) tvb
   | otherwise
   = tvb
 
 giveTypeStarKind :: IsReifiedDec -> Type -> Type
-giveTypeStarKind isReified t
-  | isReified
+giveTypeStarKind isReified' t
+  | isReified'
   = case t of
       VarT _ -> SigT t starK
       _      -> t

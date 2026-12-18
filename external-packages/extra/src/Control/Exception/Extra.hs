@@ -40,11 +40,11 @@ import Prelude
 -- > stringException ['t','e','s','t',undefined]      == pure "test<Exception>"
 stringException :: String -> IO String
 stringException x = do
-    r <- try_ $ evaluate $ list [] (\x xs -> x `seq` x:xs) x
+    r <- try_ $ evaluate $ list [] (\x' xs -> x' `seq` x':xs) x
     case r of
         Left _ -> pure "<Exception>"
         Right [] -> pure []
-        Right (x:xs) -> (x:) <$> stringException xs
+        Right (x'':xs) -> (x'':) <$> stringException xs
 
 
 -- | Show a value, but if the result contains exceptions, produce

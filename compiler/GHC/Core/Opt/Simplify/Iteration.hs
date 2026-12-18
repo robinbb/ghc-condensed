@@ -222,10 +222,10 @@ simplTopBinds env0 binds0
         --
     simpl_binds :: SimplEnv -> [InBind] -> SimplM (SimplFloats, SimplEnv)
     simpl_binds env []           = return (emptyFloats env, env)
-    simpl_binds env (bind:binds) = do { (float,  env1) <- simpl_bind env bind
+    simpl_binds env (bind:binds) = do { (float',  env1) <- simpl_bind env bind
                                       ; (floats, env2) <- simpl_binds env1 binds
                                       -- See Note [Bangs in the Simplifier]
-                                      ; let !floats1 = float `addFloats` floats
+                                      ; let !floats1 = float' `addFloats` floats
                                       ; return (floats1, env2) }
 
     simpl_bind env (Rec pairs)
@@ -265,10 +265,10 @@ simplRecBind env0 bind_cxt pairs0
     go env [] = return (emptyFloats env, env)
 
     go env ((old_bndr, new_bndr, rhs) : pairs)
-        = do { (float, env1) <- simplRecOrTopPair env bind_cxt
+        = do { (float', env1) <- simplRecOrTopPair env bind_cxt
                                                   old_bndr new_bndr rhs
              ; (floats, env2) <- go env1 pairs
-             ; return (float `addFloats` floats, env2) }
+             ; return (float' `addFloats` floats, env2) }
 
 {-
 simplOrTopPair is used for
@@ -324,8 +324,8 @@ simplLazyBind top_lvl is_rec (bndr,unf_se) (bndr1,env) (rhs,rhs_se)
     -- pprTrace "simplLazyBind" ((ppr bndr <+> ppr bndr1) $$ ppr rhs $$ ppr (seIdSubst rhs_se)) $
     do  { let   !rhs_env     = rhs_se `setInScopeFromE` env -- See Note [Bangs in the Simplifier]
                 (tvs, body) = case collectTyAndValBinders rhs of
-                                (tvs, [], body)
-                                  | surely_not_lam body -> (tvs, body)
+                                (tvs'', [], body')
+                                  | surely_not_lam body' -> (tvs'', body')
                                 _                       -> ([], rhs)
 
                 surely_not_lam (Lam {})     = False
@@ -828,7 +828,7 @@ prepareRhs env top_lvl occ rhs0
         -- we can obtain non-counting ticks.
         | (not (tickishCounts t) || tickishCanSplit t)
         = do { (floats, rhs') <- anfise rhs
-             ; let tickIt (id, expr) = (id, mkTick (mkNoCount t) expr)
+             ; let tickIt (id', expr) = (id', mkTick (mkNoCount t) expr)
                    floats' = mapLetFloats floats tickIt
              ; return (floats', Tick t rhs') }
 
@@ -1538,21 +1538,21 @@ simplTick env tickish expr cont
 --       }
 
 
-  simplTickish env tickish
-    | Breakpoint ext bid ids <- tickish
-          = Breakpoint ext bid (mapMaybe (getDoneId . substId env) ids)
-    | otherwise = tickish
+  simplTickish env1 tickish''
+    | Breakpoint ext bid ids <- tickish''
+          = Breakpoint ext bid (mapMaybe (getDoneId . substId env1) ids)
+    | otherwise = tickish''
 
   -- Push type application and coercion inside a tick
   splitCont :: SimplCont -> (SimplCont, SimplCont)
-  splitCont cont@(ApplyToTy { sc_cont = tail }) = (cont { sc_cont = inc }, outc)
+  splitCont cont'@(ApplyToTy { sc_cont = tail }) = (cont' { sc_cont = inc }, outc)
     where (inc,outc) = splitCont tail
-  splitCont cont@(CastIt { sc_cont = tail }) = (cont { sc_cont = inc }, outc)
+  splitCont cont''@(CastIt { sc_cont = tail }) = (cont'' { sc_cont = inc }, outc)
     where (inc,outc) = splitCont tail
   splitCont other = (mkBoringStop (contHoleType other), other)
 
-  getDoneId (DoneId id)  = Just id
-  getDoneId (DoneEx (Var id) _) = Just id
+  getDoneId (DoneId id')  = Just id'
+  getDoneId (DoneEx (Var id'') _) = Just id''
   getDoneId (DoneEx e _) = getIdFromTrivialExpr_maybe e -- Note [substTickish] in GHC.Core.Subst
   getDoneId other = pprPanic "getDoneId" (ppr other)
 
@@ -1608,38 +1608,38 @@ rebuild_go env expr cont
   = assertPpr (checkSimplEnvIS env) (pprBadSimplEnvIS env) $
     case cont of
       Stop {}          -> return (emptyFloats env, expr)
-      TickIt t cont    -> rebuild_go env (mkTick t expr) cont
-      CastIt { sc_co = co, sc_opt = opt, sc_cont = cont }
+      TickIt t cont'    -> rebuild_go env (mkTick t expr) cont'
+      CastIt { sc_co = co, sc_opt = opt, sc_cont = cont'' }
         | isReflexiveCo co'  -- Worth trying this because casts can
                              -- get stacked up by simplCast
-        -> rebuild_go env expr cont
+        -> rebuild_go env expr cont''
         | otherwise
-        -> rebuild_go env (mkCast expr co') cont
+        -> rebuild_go env (mkCast expr co') cont''
            -- NB: mkCast implements the (Coercion co |> g) optimisation
         where
           co' = optOutCoercion env co opt
 
-      Select { sc_bndr = bndr, sc_alts = alts, sc_env = se, sc_cont = cont }
-        -> rebuildCase (mkAltEnv env se) expr bndr alts cont
+      Select { sc_bndr = bndr, sc_alts = alts, sc_env = se, sc_cont = cont1 }
+        -> rebuildCase (mkAltEnv env se) expr bndr alts cont1
 
-      StrictArg { sc_fun = fun, sc_cont = cont, sc_fun_ty = fun_ty }
-        -> rebuildCall env (addValArgTo fun expr fun_ty) cont
+      StrictArg { sc_fun = fun, sc_cont = cont2, sc_fun_ty = fun_ty }
+        -> rebuildCall env (addValArgTo fun expr fun_ty) cont2
 
       StrictBind { sc_bndr = b, sc_body = body, sc_env = se
-                 , sc_cont = cont, sc_from = from_what }
-        -> completeBindX body_env from_what b expr body cont
+                 , sc_cont = cont3, sc_from = from_what }
+        -> completeBindX body_env from_what b expr body cont3
         where
           (_saf, body_env) = mkAltEnv env se
           -- In the Simplified case, it's always a OkDup, so we accept that
           -- `completeBindX` may re-simplify `body`
 
-      ApplyToTy  { sc_arg_ty = ty, sc_cont = cont}
-        -> rebuild_go env (App expr (Type ty)) cont
+      ApplyToTy  { sc_arg_ty = ty, sc_cont = cont4}
+        -> rebuild_go env (App expr (Type ty)) cont4
 
       ApplyToVal { sc_arg = arg, sc_env = arg_se, sc_cast = arg_mco
-                 , sc_cont = cont, sc_hole_ty = fun_ty }
+                 , sc_cont = cont5, sc_hole_ty = fun_ty }
         -> do { arg' <- simplArg env Nothing fun_ty arg_se arg arg_mco
-              ; rebuild_go env (App expr arg') cont }
+              ; rebuild_go env (App expr arg') cont5 }
 
 completeBindX :: SimplEnv
               -> FromWhat
@@ -1791,13 +1791,13 @@ pushCast env co cont
     -- ToDo:   pushCast Refl (ApplylToVal arg1 (ApplyToVal arg2 ...))
     --         will do lots of unnecessary work.
     go :: OutCoercion -> Bool -> SimplCont -> SimplM SimplCont
-    go co1 _ (CastIt { sc_co = co2, sc_cont = cont })  -- See Note [Optimising reflexivity]
-      = go (mkTransCo co1 co2) False cont
+    go co1 _ (CastIt { sc_co = co2, sc_cont = cont' })  -- See Note [Optimising reflexivity]
+      = go (mkTransCo co1 co2) False cont'
                   -- False: (mkTransCo co1 co2) is not fully optimised
                   -- See Note [Avoid re-simplifying coercions]
 
-    go co co_is_opt (ApplyToTy { sc_arg_ty = arg_ty, sc_cont = tail })
-      | Just (tyL, arg_ty', m_co') <- pushCoTyArg co arg_ty
+    go co' co_is_opt (ApplyToTy { sc_arg_ty = arg_ty, sc_cont = tail })
+      | Just (tyL, arg_ty', m_co') <- pushCoTyArg co' arg_ty
       = {-#SCC "addCoerce-pushCoTyArg" #-}
         do { tail' <- go_mco m_co' co_is_opt tail
            ; return (ApplyToTy { sc_arg_ty  = arg_ty'
@@ -1810,13 +1810,13 @@ pushCast env co cont
     -- where   co :: (s1->s2) ~ (t1->t2)
     --         co1 :: t1 ~ s1
     --         co2 :: s2 ~ t2
-    go co co_is_opt cont@(ApplyToVal { sc_arg = arg, sc_env = arg_se
+    go co'' co_is_opt cont''@(ApplyToVal { sc_arg = arg, sc_env = arg_se
                                      , sc_cast = arg_mco, sc_cont = tail })
       | not co_is_opt
       = -- pushCoValArg duplicates the coercion, so optimise first
-        go (optOutCoercion (zapSubstEnv env) co co_is_opt) True cont
+        go (optOutCoercion (zapSubstEnv env) co'' co_is_opt) True cont''
 
-      | Just (tyL, m_co1, m_co2) <- pushCoValArg co
+      | Just (tyL, m_co1, m_co2) <- pushCoValArg co''
       = {-#SCC "addCoerce-pushCoValArg" #-}
         do { tail' <- go_mco m_co2 True tail
              -- Dealing with m_co1 is the entire reason for the sc_cast field
@@ -1827,17 +1827,17 @@ pushCast env co cont
                                 , sc_cont = tail'
                                 , sc_hole_ty = tyL }) }
 
-    go co co_is_opt cont
-      | isReflCo co = return cont  -- Having this at the end makes a huge
+    go co3 co_is_opt cont1
+      | isReflCo co3 = return cont1  -- Having this at the end makes a huge
                                    -- difference in T12227, for some reason
                                    -- See Note [Optimising reflexivity]
-      | otherwise = return (CastIt { sc_co = co, sc_opt = co_is_opt, sc_cont = cont })
+      | otherwise = return (CastIt { sc_co = co3, sc_opt = co_is_opt, sc_cont = cont1 })
 
         -- If the first parameter is MRefl, then simplifying revealed a
         -- reflexive coercion. Omit.
     go_mco :: MOutCoercion -> Bool -> SimplCont -> SimplM SimplCont
-    go_mco MRefl    _   cont = return cont
-    go_mco (MCo co) opt cont = go co opt cont
+    go_mco MRefl    _   cont2 = return cont2
+    go_mco (MCo co4) opt cont3 = go co4 opt cont3
 
 simplArg :: SimplEnvIS              -- ^ Used only for its InScopeSet
          -> Maybe ArgInfo           -- ^ Just <=> This arg `ai` occurs in an app
@@ -2089,15 +2089,15 @@ simplNonRecJoinPoint :: SimplEnv -> InId -> InExpr
                      -> SimplM (SimplFloats, OutExpr)
 simplNonRecJoinPoint env bndr rhs body cont
    = assert (isJoinId bndr ) $
-     wrapJoinCont env cont $ \ env cont ->
+     wrapJoinCont env cont $ \ env' cont' ->
      do { -- We push join_cont into the join RHS and the body;
           -- and wrap wrap_cont around the whole thing
-        ; let mult   = contHoleScaling cont
-              res_ty = contResultType cont
-        ; (env1, bndr1)    <- simplNonRecJoinBndr env bndr mult res_ty
-        ; (env2, bndr2)    <- addBndrRules env1 bndr bndr1 (BC_Join NonRecursive cont)
-        ; (floats1, env3)  <- simplJoinBind NonRecursive cont (bndr,env) (bndr2,env2) (rhs,env)
-        ; (floats2, body') <- simplExprF env3 body cont
+        ; let mult   = contHoleScaling cont'
+              res_ty = contResultType cont'
+        ; (env1, bndr1)    <- simplNonRecJoinBndr env' bndr mult res_ty
+        ; (env2, bndr2)    <- addBndrRules env1 bndr bndr1 (BC_Join NonRecursive cont')
+        ; (floats1, env3)  <- simplJoinBind NonRecursive cont' (bndr,env') (bndr2,env2) (rhs,env')
+        ; (floats2, body') <- simplExprF env3 body cont'
         ; return (floats1 `addFloats` floats2, body') }
 
 
@@ -2106,15 +2106,15 @@ simplRecJoinPoint :: SimplEnv -> [(InId, InExpr)]
                   -> InExpr -> SimplCont
                   -> SimplM (SimplFloats, OutExpr)
 simplRecJoinPoint env pairs body cont
-  = wrapJoinCont env cont $ \ env cont ->
+  = wrapJoinCont env cont $ \ env' cont' ->
     do { let bndrs  = map fst pairs
-             mult   = contHoleScaling cont
-             res_ty = contResultType cont
-       ; env1 <- simplRecJoinBndrs env bndrs mult res_ty
+             mult   = contHoleScaling cont'
+             res_ty = contResultType cont'
+       ; env1 <- simplRecJoinBndrs env' bndrs mult res_ty
                -- NB: bndrs' don't have unfoldings or rules
                -- We add them as we go down
-       ; (floats1, env2)  <- simplRecBind env1 (BC_Join Recursive cont) pairs
-       ; (floats2, body') <- simplExprF env2 body cont
+       ; (floats1, env2)  <- simplRecBind env1 (BC_Join Recursive cont') pairs
+       ; (floats2, body') <- simplExprF env2 body cont'
        ; return (floats1 `addFloats` floats2, body') }
 
 --------------------
@@ -2153,16 +2153,16 @@ trimJoinCont _ NotJoinPoint cont
 trimJoinCont var (JoinPoint arity) cont
   = trim arity cont
   where
-    trim 0 cont@(Stop {})
-      = cont
-    trim 0 cont
-      = mkBoringStop (contResultType cont)
-    trim n cont@(ApplyToVal { sc_cont = k })
-      = cont { sc_cont = trim (n-1) k }
-    trim n cont@(ApplyToTy { sc_cont = k })
-      = cont { sc_cont = trim (n-1) k } -- join arity counts types!
-    trim _ cont
-      = pprPanic "completeCall" $ ppr var $$ ppr cont
+    trim 0 cont'@(Stop {})
+      = cont'
+    trim 0 cont''
+      = mkBoringStop (contResultType cont'')
+    trim n cont1@(ApplyToVal { sc_cont = k })
+      = cont1 { sc_cont = trim (n-1) k }
+    trim n cont2@(ApplyToTy { sc_cont = k })
+      = cont2 { sc_cont = trim (n-1) k } -- join arity counts types!
+    trim _ cont3
+      = pprPanic "completeCall" $ ppr var $$ ppr cont3
 
 
 {- Note [Join points and case-of-case]
@@ -2382,12 +2382,12 @@ simplOutId env fun cont
            _ -> do { s' <- newId (fsLit "s") ManyTy realWorldStatePrimTy
                    ; let (m,_,_) = splitFunTy fun_ty
                          env'  = arg_env `addNewInScopeIds` [s']
-                         hole_ty = mkVisFunTy m realWorldStatePrimTy new_runrw_res_ty
+                         hole_ty' = mkVisFunTy m realWorldStatePrimTy new_runrw_res_ty
                    ; cont' <- pushCastMCo env' arg_mco $
                               ApplyToVal { sc_arg = Var s', sc_cast = MRefl
                                          , sc_env = Simplified OkDup
                                          , sc_cont = inner_cont
-                                         , sc_hole_ty = hole_ty }
+                                         , sc_hole_ty = hole_ty' }
                                 -- cont' applies to s', then K
                    ; body' <- simplExprC env' arg cont'
                    ; return (Lam s' body') }
@@ -2506,7 +2506,7 @@ tryInlining env logger var cont
            Opt_D_dump_inlinings
            "" FormatText doc
 
-    dump_inline unfolding cont
+    dump_inline unfolding cont'
       | not (logHasDumpFlag logger Opt_D_dump_inlinings) = return ()
       | not (logHasDumpFlag logger Opt_D_verbose_core2core)
       = when (isExternalName (idName var)) $
@@ -2520,7 +2520,7 @@ tryInlining env logger var cont
       = log_inlining $
            sep [text "Inlining done: " <> ppr var,
                 nest 4 (vcat [text "Inlined fn: " <+> nest 2 (ppr unfolding),
-                              text "Cont:  " <+> ppr cont])]
+                              text "Cont:  " <+> ppr cont'])]
 
 
 {- Note [When to apply rewrite rules]
@@ -3250,9 +3250,9 @@ rebuildCase (saf,env) scrut case_bndr alts cont
                                                   case_bndr bs rhs cont
         }
   where
-    simpl_rhs env case_bndr_rhs bs rhs
+    simpl_rhs env'' case_bndr_rhs bs rhs
       = assert (null bs) $
-        do { (floats1, env') <- simplAuxBind (saf,env) case_bndr case_bndr_rhs
+        do { (floats1, env') <- simplAuxBind (saf,env'') case_bndr case_bndr_rhs
                -- scrut is a constructor application,
                -- hence satisfies let-can-float invariant
            ; (floats2, expr') <- simplExprF env' rhs cont
@@ -3887,12 +3887,12 @@ wrapDataConFloats env wfloats case_bndr cont thing_inside
     -- scale_float scales case-floats by the multiplicity of the continuation hole
     -- (see Note [Scaling in case-of-case]).
     -- Let floats are _not_ scaled, because they are aliases anyway.
-    scale_float (GHC.Core.FloatCase scrut case_bndr con vars)
-      = GHC.Core.FloatCase scrut (scale_id case_bndr) con (map scale_id vars)
+    scale_float (GHC.Core.FloatCase scrut case_bndr' con vars)
+      = GHC.Core.FloatCase scrut (scale_id case_bndr') con (map scale_id vars)
     scale_float flt@(GHC.Core.FloatLet {})  = flt
     scale_float flt@(GHC.Core.FloatTick {}) = flt
 
-    scale_id id = scaleVarBy holeScaling id
+    scale_id id' = scaleVarBy holeScaling id'
 
     holeScaling = contHoleScaling cont `mkMultMul` idMult case_bndr
      -- We are in the following situation
@@ -3964,20 +3964,20 @@ knownCon env scrut dc dc_args case_bndr alt_bndrs rhs cont
     con_app :: InExpr
     con_app = mkConApp2 dc (tyConAppArgs (idType case_bndr)) alt_bndrs
 
-    bind_case_bndr env
+    bind_case_bndr env''
       | exprIsTrivial scrut
       = -- See Note [Do not duplicate constructor applications]
-        return ( emptyFloats env
-               , extendIdSubst env case_bndr (DoneEx scrut NotJoinPoint))
+        return ( emptyFloats env''
+               , extendIdSubst env'' case_bndr (DoneEx scrut NotJoinPoint))
 
-      | Just env' <- preInlineUnconditionally env NotTopLevel case_bndr
-                            (UnSimplified env) con_app MRefl
+      | Just env' <- preInlineUnconditionally env'' NotTopLevel case_bndr
+                            (UnSimplified env'') con_app MRefl
       = return (emptyFloats env', env')
 
       | otherwise
-      = do { (env1, case_bndr1) <- simplAltIdBinder (SAF_In,env) case_bndr
+      = do { (env1, case_bndr1) <- simplAltIdBinder (SAF_In,env'') case_bndr
            ; simplLazyBind NotTopLevel NonRecursive
-                           (case_bndr,env) (case_bndr1,env1) (con_app,env) }
+                           (case_bndr,env'') (case_bndr1,env1) (con_app,env'') }
 
 -------------------
 missingAlt :: SimplEnv -> Id -> [InAlt] -> SimplCont
@@ -4074,10 +4074,10 @@ mkDupableCaseCont :: SimplEnvIS -> [InAlt] -> SimplCont
                             , SimplEnvIS   -- Use this for the alts
                             , SimplCont)
 mkDupableCaseCont env alts cont
-  | altsWouldDup alts = do { (floats, cont) <- mkDupableCont env cont
+  | altsWouldDup alts = do { (floats, cont') <- mkDupableCont env cont
                            ; let env' = bumpCaseDepth $
                                         env `setInScopeFromF` floats
-                           ; return (floats, env', cont) }
+                           ; return (floats, env', cont') }
   | otherwise         = return (emptyFloats env, env, cont)
 
 altsWouldDup :: [InAlt] -> Bool -- True iff strictly > 1 non-bottom alternative
@@ -4317,14 +4317,14 @@ mkDupableAlt _env case_bndr jfloats (Alt con alt_bndrs alt_rhs_in)
                 -- Abstract over the case binder too if it's used.
                 | isDeadBinder case_bndr  = []
                 | otherwise               = [(case_bndr,MarkedStrict)]
-              abstract_binders (alt_bndr:alt_bndrs) marks
+              abstract_binders (alt_bndr:alt_bndrs') marks
                 -- Abstract over all type variables just in case
-                | isTyVar alt_bndr        = (alt_bndr,NotMarkedStrict) : abstract_binders alt_bndrs marks
-              abstract_binders (alt_bndr:alt_bndrs) (mark:marks)
+                | isTyVar alt_bndr        = (alt_bndr,NotMarkedStrict) : abstract_binders alt_bndrs' marks
+              abstract_binders (alt_bndr:alt_bndrs'') (mark:marks)
                 -- The deadness info on the new Ids is preserved by simplBinders
                 -- We don't abstract over dead ids here.
-                | isDeadBinder alt_bndr   = abstract_binders alt_bndrs marks
-                | otherwise               = (alt_bndr,mark) : abstract_binders alt_bndrs marks
+                | isDeadBinder alt_bndr   = abstract_binders alt_bndrs'' marks
+                | otherwise               = (alt_bndr,mark) : abstract_binders alt_bndrs'' marks
               abstract_binders _ _ = pprPanic "abstrict_binders - failed to abstract" (ppr $ Alt con alt_bndrs alt_rhs_in)
 
               filtered_binders = map fst abstracted_binders
@@ -4818,32 +4818,32 @@ simplLetUnfolding :: SimplEnv
                   -> InId
                   -> OutExpr -> OutType -> ArityType
                   -> Unfolding -> SimplM Unfolding
-simplLetUnfolding env bind_cxt id new_rhs rhs_ty arity unf
+simplLetUnfolding env bind_cxt id' new_rhs rhs_ty arity unf
   | isStableUnfolding unf
-  = simplStableUnfolding env bind_cxt id rhs_ty arity unf
+  = simplStableUnfolding env bind_cxt id' rhs_ty arity unf
 
-  | freshly_born_join_point id
+  | freshly_born_join_point id'
   = -- This is a tricky one!
     -- See wrinkle (JU1) in Note [Do not add unfoldings to join points at birth]
     return noUnfolding
 
-  | isExitJoinId id
+  | isExitJoinId id'
   = -- See Note [Do not inline exit join points] in GHC.Core.Opt.Exitify
     return noUnfolding
 
   | otherwise
-  = mkLetUnfolding env (bindContextLevel bind_cxt) VanillaSrc id is_join_point new_rhs
+  = mkLetUnfolding env (bindContextLevel bind_cxt) VanillaSrc id' is_join_point new_rhs
 
   where
-    is_join_point = isJoinId id
-    freshly_born_join_point id = is_join_point && isManyOccs (idOccInfo id)
+    is_join_point = isJoinId id'
+    freshly_born_join_point id'' = is_join_point && isManyOccs (idOccInfo id'')
       -- OLD: too_many_occs (OneOcc { occ_n_br = n }) = n > 10 -- See #23627
 
 -------------------
 mkLetUnfolding :: SimplEnv -> TopLevelFlag -> UnfoldingSource
                -> InId -> Bool    -- True <=> this is a join point
                -> OutExpr -> SimplM Unfolding
-mkLetUnfolding env top_lvl src id is_join new_rhs
+mkLetUnfolding env top_lvl src id' is_join new_rhs
   = return (mkUnfolding uf_opts src is_top_lvl is_bottoming is_join new_rhs Nothing)
             -- We make an  unfolding *even for loop-breakers*.
             -- Reason: (a) It might be useful to know that they are WHNF
@@ -4859,7 +4859,7 @@ mkLetUnfolding env top_lvl src id is_join new_rhs
     -- 0.5MB of thunks just from this site.
     !is_top_lvl   = isTopLevel top_lvl
     -- See Note [Force bottoming field]
-    !is_bottoming = isDeadEndId id
+    !is_bottoming = isDeadEndId id'
 
 -------------------
 simplStableUnfolding :: SimplEnv -> BindContext
@@ -4869,7 +4869,7 @@ simplStableUnfolding :: SimplEnv -> BindContext
                      -> Unfolding
                      ->SimplM Unfolding
 -- Note [Setting the new unfolding]
-simplStableUnfolding env bind_cxt id rhs_ty id_arity unf
+simplStableUnfolding env bind_cxt id' rhs_ty id_arity unf
   = case unf of
       NoUnfolding   -> return unf
       BootUnfolding -> return unf
@@ -4885,7 +4885,7 @@ simplStableUnfolding env bind_cxt id rhs_ty id_arity unf
         -> do { expr' <- case bind_cxt of
                   BC_Join _ cont    -> -- Binder is a join point
                                        -- See Note [Rules and unfolding for join points]
-                                       simplJoinRhs unf_env id expr cont
+                                       simplJoinRhs unf_env id' expr cont
                   BC_Let _ is_rec -> -- Binder is not a join point
                                      do { let cont = mkRhsStop rhs_ty is_rec topDmd
                                            -- mkRhsStop: switch off eta-expansion at the top level
@@ -4911,7 +4911,7 @@ simplStableUnfolding env bind_cxt id rhs_ty id_arity unf
                             -- See Note [Top-level flag on inline rules] in GHC.Core.Unfold
 
                   _other              -- Happens for INLINABLE things
-                     -> mkLetUnfolding env top_lvl src id False expr' }
+                     -> mkLetUnfolding env top_lvl src id' False expr' }
                 -- If the guidance is UnfIfGoodArgs, this is an INLINABLE
                 -- unfolding, and we need to make sure the guidance is kept up
                 -- to date with respect to any changes in the unfolding.
@@ -4922,7 +4922,7 @@ simplStableUnfolding env bind_cxt id rhs_ty id_arity unf
     -- is small and easy to compute so might as well force it.
     top_lvl     = bindContextLevel bind_cxt
     !is_top_lvl = isTopLevel top_lvl
-    act        = idInlineActivation id
+    act        = idInlineActivation id'
     unf_env    = updMode (updModeForStableUnfoldings act) env
          -- See Note [Simplifying inside stable unfoldings] in GHC.Core.Opt.Simplify.Utils
 
@@ -5050,14 +5050,14 @@ simplRules env mb_new_id rules bind_cxt
 
                  -- Force this to avoid retaining reference to old Id
                  !fn_name' = case mb_new_id of
-                              Just id -> idName id
+                              Just id' -> idName id'
                               Nothing -> fn_name
 
                  -- join_ok is an assertion check that the join-arity of the
                  -- binder matches that of the rule, so that pushing the
                  -- continuation into the RHS makes sense
                  join_ok = case mb_new_id of
-                             Just id | JoinPoint join_arity <- idJoinPointHood id
+                             Just id'' | JoinPoint join_arity <- idJoinPointHood id''
                                      -> length args == join_arity
                              _ -> False
                  bad_join_msg = vcat [ ppr mb_new_id, ppr rule

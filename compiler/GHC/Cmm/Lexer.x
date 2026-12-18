@@ -219,37 +219,37 @@ pop :: Action
 pop _span _buf _len = liftP popLexState >> lexToken
 
 special_char :: Action
-special_char span buf _len = return (L span (CmmT_SpecChar (currentChar buf)))
+special_char span' buf _len = return (L span' (CmmT_SpecChar (currentChar buf)))
 
 kw :: CmmToken -> Action
-kw tok span _buf _len = return (L span tok)
+kw tok span' _buf _len = return (L span' tok)
 
 global_regN :: Int -> (Int -> GlobalReg) -> (Platform -> CmmType) -> Action
-global_regN ident_nb_chars con ty_fn span buf len
+global_regN ident_nb_chars con ty_fn span' buf len
   = do { platform <- getPlatform
        ; let reg = con (fromIntegral n)
              ty = ty_fn platform
-       ; return (L span (CmmT_GlobalReg (GlobalRegUse reg ty))) }
+       ; return (L span' (CmmT_GlobalReg (GlobalRegUse reg ty))) }
   where buf' = go ident_nb_chars buf
           where go 0 b = b
                 go i b = go (i-1) (stepOn b)
         n = parseUnsignedInteger buf' (len-ident_nb_chars) 10 octDecDigit
 
 global_reg :: GlobalReg -> (Platform -> CmmType) -> Action
-global_reg reg ty_fn span _buf _len
+global_reg reg ty_fn span' _buf _len
   = do { platform <- getPlatform
        ; let ty = ty_fn platform
-       ; return (L span (CmmT_GlobalReg (GlobalRegUse reg ty))) }
+       ; return (L span' (CmmT_GlobalReg (GlobalRegUse reg ty))) }
 
 strtoken :: (String -> CmmToken) -> Action
-strtoken f span buf len =
-  return (L span $! (f $! lexemeToString buf len))
+strtoken f span' buf len =
+  return (L span' $! (f $! lexemeToString buf len))
 
 name :: Action
-name span buf len =
+name span' buf len =
   case lookupUFM reservedWordsFM fs of
-        Just tok -> return (L span tok)
-        Nothing  -> return (L span (CmmT_Name fs))
+        Just tok -> return (L span' tok)
+        Nothing  -> return (L span' (CmmT_Name fs))
   where
         fs = lexemeToFastString buf len
 
@@ -304,14 +304,14 @@ reservedWordsFM = listToUFM $
         ( "False",              CmmT_False )
         ]
 
-tok_decimal span buf len
-  = return (L span (CmmT_Int  $! parseUnsignedInteger buf len 10 octDecDigit))
+tok_decimal span' buf len
+  = return (L span' (CmmT_Int  $! parseUnsignedInteger buf len 10 octDecDigit))
 
-tok_octal span buf len
-  = return (L span (CmmT_Int  $! parseUnsignedInteger (offsetBytes 1 buf) (len-1) 8 octDecDigit))
+tok_octal span' buf len
+  = return (L span' (CmmT_Int  $! parseUnsignedInteger (offsetBytes 1 buf) (len-1) 8 octDecDigit))
 
-tok_hexadecimal span buf len
-  = return (L span (CmmT_Int  $! parseUnsignedInteger (offsetBytes 2 buf) (len-2) 16 hexDigit))
+tok_hexadecimal span' buf len
+  = return (L span' (CmmT_Int  $! parseUnsignedInteger (offsetBytes 2 buf) (len-2) 16 hexDigit))
 
 tok_float str = CmmT_Float $! readRational str
 
@@ -322,20 +322,20 @@ tok_string str = CmmT_String (read str)
 -- Line pragmas
 
 setLine :: Int -> Action
-setLine code (PsSpan span _) buf len = do
+setLine code (PsSpan span' _) buf len = do
   let line = parseUnsignedInteger buf len 10 octDecDigit
   liftP $ do
-    setSrcLoc (mkRealSrcLoc (srcSpanFile span) (fromIntegral line - 1) 1)
+    setSrcLoc (mkRealSrcLoc (srcSpanFile span') (fromIntegral line - 1) 1)
           -- subtract one: the line number refers to the *following* line
     -- trace ("setLine "  ++ show line) $ do
     popLexState >> pushLexState code
   lexToken
 
 setFile :: Int -> Action
-setFile code (PsSpan span _) buf len = do
+setFile code (PsSpan span' _) buf len = do
   let file = lexemeToFastString (stepOn buf) (len-2)
   liftP $ do
-    setSrcLoc (mkRealSrcLoc file (srcSpanEndLine span) (srcSpanEndCol span))
+    setSrcLoc (mkRealSrcLoc file (srcSpanEndLine span') (srcSpanEndCol span'))
     popLexState >> pushLexState code
   lexToken
 
@@ -345,18 +345,18 @@ setFile code (PsSpan span _) buf len = do
 
 cmmlex :: (Located CmmToken -> PD a) -> PD a
 cmmlex cont = do
-  (L span tok) <- lexToken
+  (L span' tok) <- lexToken
   --trace ("token: " ++ show tok) $ do
-  cont (L (mkSrcSpanPs span) tok)
+  cont (L (mkSrcSpanPs span') tok)
 
 lexToken :: PD (PsLocated CmmToken)
 lexToken = do
   inp@(loc1,buf) <- getInput
   sc <- liftP getLexState
   case alexScan inp sc of
-    AlexEOF -> do let span = mkPsSpan loc1 loc1
-                  liftP (setLastToken span 0)
-                  return (L span CmmT_EOF)
+    AlexEOF -> do let span' = mkPsSpan loc1 loc1
+                  liftP (setLastToken span' 0)
+                  return (L span' CmmT_EOF)
     AlexError (loc2,_) ->
       let msg srcLoc = mkPlainErrorMsgEnvelope srcLoc PsErrCmmLexer
       in liftP $ failLocMsgP (psRealLoc loc1) (psRealLoc loc2) msg
@@ -365,9 +365,9 @@ lexToken = do
         lexToken
     AlexToken inp2@(end,_buf2) len t -> do
         setInput inp2
-        let span = mkPsSpan loc1 end
-        span `seq` liftP (setLastToken span len)
-        t span buf len
+        let span'' = mkPsSpan loc1 end
+        span'' `seq` liftP (setLastToken span'' len)
+        t span'' buf len
 
 -- -----------------------------------------------------------------------------
 -- Monad stuff

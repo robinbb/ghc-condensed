@@ -15,7 +15,7 @@ import Prelude hiding (lookup, map)
 data F f = forall a . F !(f a)
 
 unF :: F f -> f a
-unF x = case x of F x -> unsafeCoerce x
+unF x = case x of F x' -> unsafeCoerce x'
 
 newtype Map f = Map (Map.HashMap TypeRep (F f))
 

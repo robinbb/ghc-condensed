@@ -54,8 +54,8 @@ data InterpSymbol (s :: SuffixOrInterpreted) where
 
 instance Outputable (InterpSymbol s) where
   ppr s = eliminateInterpSymbol s
-            (\(IFaststringSymbol s) -> text "interpreted:" <> ppr s)
-            (\s -> text (interpSymbolSuffix s) <> colon <> ppr (interpSymbolName s))
+            (\(IFaststringSymbol s') -> text "interpreted:" <> ppr s')
+            (\s'' -> text (interpSymbolSuffix s'') <> colon <> ppr (interpSymbolName s''))
 
 eliminateInterpSymbol :: InterpSymbol s -> (InterpSymbol Interpreted -> r)
                                         -> (forall x . InterpSymbol (Suffix x) -> r)

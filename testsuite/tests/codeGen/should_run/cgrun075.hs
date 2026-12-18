@@ -76,10 +76,10 @@ lsb :: Word64 -> Word64
 lsb src = fromIntegral ((fromIntegral (src `shiftL` 63) :: Int64) `shiftR` 63)
 
 slowPdep64' :: Word64 -> Word64 -> Word64 -> Word64
-slowPdep64' result src mask = if lowest /= 0
-  then slowPdep64' newResult (src `shiftR` 1) (mask .&. complement lowest)
+slowPdep64' result src mask' = if lowest /= 0
+  then slowPdep64' newResult (src `shiftR` 1) (mask' .&. complement lowest)
   else result
-  where lowest    = (-mask) .&. mask
+  where lowest    = (-mask') .&. mask'
         newResult = (result .|. ((lsb src) .&. lowest))
 
 test_pdep   = test (0 :: Word  ) pdep slowPdep

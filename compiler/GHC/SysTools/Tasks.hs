@@ -177,7 +177,7 @@ runSourceCodePreprocessor logger tmpfs dflags preprocessor args =
 
     mb_env <- getGccEnv (configured_args ++ runtime_args)
 
-    runSomething readable_name program all_args mb_env
+    runSomething' readable_name program all_args mb_env
 
   where
     toolSettings' = toolSettings dflags
@@ -195,7 +195,7 @@ runSourceCodePreprocessor logger tmpfs dflags preprocessor args =
     -- passed to the C-- preprocessor too.  Note that the arguments are
     -- reversed by getOpts. That is, in the invocation, first come the runtime
     -- C opts, then -g0, then the runtime CmmP opts.
-    cAndCmmOpt dflags =  opt_CmmP dflags ++ cmmG0 ++ optCFiltered dflags
+    cAndCmmOpt dflags' =  opt_CmmP dflags' ++ cmmG0 ++ optCFiltered dflags'
     (logger_name, pgm_getter, opt_getter, readable_name)
       = case preprocessor of
         SCPCpp -> ("cpp", pgm_cpp, opt_c, "C pre-processor")
@@ -205,10 +205,10 @@ runSourceCodePreprocessor logger tmpfs dflags preprocessor args =
 
     runSomethingResponseFileCpp
       = runSomethingResponseFile logger tmpfs (tmpDir dflags) cc_filter
-    runSomethingFilteredOther phase_name pgm args mb_env
-      = runSomethingFiltered logger id phase_name pgm args Nothing mb_env
+    runSomethingFilteredOther phase_name pgm args' mb_env
+      = runSomethingFiltered logger id phase_name pgm args' Nothing mb_env
 
-    runSomething
+    runSomething'
       = case preprocessor of
         SCPCpp -> runSomethingResponseFileCpp
         SCPHsCpp -> runSomethingFilteredOther
@@ -256,9 +256,9 @@ runCc mLanguage logger tmpfs tmpdir opts args = traceSystoolCommand logger "cc" 
   -- -x c option.
   (languageOptions, userOpts, prog, dbgstring) = case mLanguage of
     Nothing -> ([], ccOpts opts, ccProg opts, "C Compiler")
-    Just language -> ([Option "-x", Option languageName], copts, prog, dbgstr)
+    Just language -> ([Option "-x", Option languageName], copts, prog', dbgstr)
       where
-        (languageName, copts, prog, dbgstr) = case language of
+        (languageName, copts, prog', dbgstr) = case language of
           LangC      -> ("c",             ccOpts opts
                         ,ccProg opts,    "C Compiler")
           LangCxx    -> ("c++",           cxxOpts opts

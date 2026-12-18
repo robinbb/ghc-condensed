@@ -366,7 +366,7 @@ data HappyAddr = HappyA# Addr#
 -- Shifting a token
 
 happyShift new_state 0# tk st sts stk@(x `HappyStk` _) =
-     let i = (case x of { HappyErrorToken (I# (i)) -> i; _ -> error "happyFail: unexpected token" }) in
+     let i = (case x of { HappyErrorToken (I# (err_i)) -> err_i; _ -> error "happyFail: unexpected token" }) in
 --     trace "shifting the error token" $
      happyDoAction i tk new_state (HappyCons (st) (sts)) (stk)
 

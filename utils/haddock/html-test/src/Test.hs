@@ -355,7 +355,7 @@ data Ex a
   = forall b . C b => Ex1 b
   | forall b . Ex2 b
   | forall b . C a => Ex3 b -- NOTE: I have added "forall b" here make GHC accept this file
-  | Ex4 (forall a . a -> a)
+  | Ex4 (forall a' . a' -> a')
 
 -- | This is a function with documentation for each argument
 k :: T () ()      -- ^ This argument has type 'T'

@@ -146,7 +146,7 @@ maybeIPv6AddrTokens s =
          Fail {}  -> Nothing
          _ -> error "maybeIPv6AddrTokens: unexpected value"
   where
-    readText s = feed (parse (many1 $ ipv4Addr <|> sixteenBit <|> doubleColon <|> colon) s) T.empty
+    readText s' = feed (parse (many1 $ ipv4Addr <|> sixteenBit <|> doubleColon <|> colon) s') T.empty
 
 -- | An embedded IPv4 address have to be rewritten to output a pure IPv6 Address
 -- text representation in hexadecimal digits. But some well-known prefixed IPv6
@@ -216,9 +216,9 @@ fromDoubleColon tks =
       where
         allZerosTokensReplacement x = intersperse Colon (replicate x AllZeros)
         quantityOfAllZerosTokenToReplace x =
-            ntks tks - foldl (\c x -> if (x /= DoubleColon) && (x /= Colon) then c+1 else c) 0 x
+            ntks tks - foldl (\c x' -> if (x' /= DoubleColon) && (x' /= Colon) then c+1 else c) 0 x
           where
-            ntks tks = if countIPv4Addr tks == 1 then 7 else 8
+            ntks tks' = if countIPv4Addr tks' == 1 then 7 else 8
 
 toDoubleColon :: [IPv6AddrToken] -> [IPv6AddrToken]
 toDoubleColon tks =
@@ -239,7 +239,7 @@ toDoubleColon tks =
         firstLongestZerosRunIndex x y = sum . snd . unzip $ Prelude.takeWhile (/=(True,y)) x
         longestLengthZerosRun x =
             maximum $ map longest x
-          where longest t = case t of
+          where longest t' = case t' of
                                 (True,i)  -> i
                                 _         -> 0
     zerosRunsList x = map helper $ groupZerosRuns x

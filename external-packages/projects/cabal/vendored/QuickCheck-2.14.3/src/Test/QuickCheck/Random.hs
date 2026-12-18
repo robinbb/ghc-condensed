@@ -112,20 +112,20 @@ integerVariant n g
   | n >= 1 = gamma n $! left g
   | otherwise = gamma (1-n) $! right g
   where
-    gamma n =
+    gamma m =
       encode k . zeroes k
       where
-        k = ilog2 n
+        k = ilog2 m
 
-        encode (-1) g = g
-        encode k g
-          | testBit n k =
-            encode (k-1) $! right g
+        encode (-1) h = h
+        encode j h
+          | testBit m j =
+            encode (j-1) $! right h
           | otherwise =
-            encode (k-1) $! left g
+            encode (j-1) $! left h
 
-        zeroes 0 g = g
-        zeroes k g = zeroes (k-1) $! left g
+        zeroes 0 h = h
+        zeroes j h = zeroes (j-1) $! left h
 
     ilog2 1 = 0
-    ilog2 n = 1 + ilog2 (n `div` 2)
+    ilog2 m = 1 + ilog2 (m `div` 2)

@@ -15,7 +15,6 @@
 --
 -----------------------------------------------------------------------------
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 module Text.Parsec.Token
     ( LanguageDef
@@ -367,86 +366,86 @@ makeTokenParser :: (Stream s m Char)
                 => GenLanguageDef s u m -> GenTokenParser s u m
 {-# INLINABLE makeTokenParser #-}
 makeTokenParser languageDef
-    = TokenParser{ identifier = identifier
-                 , reserved = reserved
-                 , operator = operator
-                 , reservedOp = reservedOp
+    = TokenParser{ identifier = identifier'
+                 , reserved = reserved'
+                 , operator = operator'
+                 , reservedOp = reservedOp'
 
-                 , charLiteral = charLiteral
-                 , stringLiteral = stringLiteral
-                 , natural = natural
-                 , integer = integer
-                 , float = float
-                 , naturalOrFloat = naturalOrFloat
-                 , decimal = decimal
-                 , hexadecimal = hexadecimal
-                 , octal = octal
+                 , charLiteral = charLiteral'
+                 , stringLiteral = stringLiteral'
+                 , natural = natural'
+                 , integer = integer'
+                 , float = float'
+                 , naturalOrFloat = naturalOrFloat'
+                 , decimal = decimal'
+                 , hexadecimal = hexadecimal'
+                 , octal = octal'
 
-                 , symbol = symbol
-                 , lexeme = lexeme
-                 , whiteSpace = whiteSpace
+                 , symbol = symbol'
+                 , lexeme = lexeme'
+                 , whiteSpace = whiteSpace'
 
-                 , parens = parens
-                 , braces = braces
-                 , angles = angles
-                 , brackets = brackets
-                 , squares = brackets
-                 , semi = semi
-                 , comma = comma
-                 , colon = colon
-                 , dot = dot
-                 , semiSep = semiSep
-                 , semiSep1 = semiSep1
-                 , commaSep = commaSep
-                 , commaSep1 = commaSep1
+                 , parens = parens'
+                 , braces = braces'
+                 , angles = angles'
+                 , brackets = brackets'
+                 , squares = brackets'
+                 , semi = semi'
+                 , comma = comma'
+                 , colon = colon'
+                 , dot = dot'
+                 , semiSep = semiSep'
+                 , semiSep1 = semiSep1'
+                 , commaSep = commaSep'
+                 , commaSep1 = commaSep1'
                  }
     where
 
     -----------------------------------------------------------
     -- Bracketing
     -----------------------------------------------------------
-    parens :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
+    parens' :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
               ParsecT s_l u_l m_l a
-    parens p        = between (symbol "(") (symbol ")") p
-    braces :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
+    parens' p        = between (symbol' "(") (symbol' ")") p
+    braces' :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
               ParsecT s_l u_l m_l a
-    braces p        = between (symbol "{") (symbol "}") p
-    angles :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
+    braces' p        = between (symbol' "{") (symbol' "}") p
+    angles' :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
               ParsecT s_l u_l m_l a
-    angles p        = between (symbol "<") (symbol ">") p
-    brackets :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
+    angles' p        = between (symbol' "<") (symbol' ">") p
+    brackets' :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
                 ParsecT s_l u_l m_l a
-    brackets p      = between (symbol "[") (symbol "]") p
+    brackets' p      = between (symbol' "[") (symbol' "]") p
 
-    semi :: Stream s_l m_l Char => ParsecT s_l u_l m_l String
-    semi            = symbol ";"
-    comma :: Stream s_l m_l Char => ParsecT s_l u_l m_l String
-    comma           = symbol ","
-    dot :: Stream s_l m_l Char => ParsecT s_l u_l m_l String
-    dot             = symbol "."
-    colon :: Stream s_l m_l Char => ParsecT s_l u_l m_l String
-    colon           = symbol ":"
+    semi' :: Stream s_l m_l Char => ParsecT s_l u_l m_l String
+    semi'            = symbol' ";"
+    comma' :: Stream s_l m_l Char => ParsecT s_l u_l m_l String
+    comma'           = symbol' ","
+    dot' :: Stream s_l m_l Char => ParsecT s_l u_l m_l String
+    dot'             = symbol' "."
+    colon' :: Stream s_l m_l Char => ParsecT s_l u_l m_l String
+    colon'           = symbol' ":"
 
-    commaSep :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
+    commaSep' :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
                 ParsecT s_l u_l m_l [a]
-    commaSep p      = sepBy p comma
-    semiSep :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
+    commaSep' p      = sepBy p comma'
+    semiSep' :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
                ParsecT s_l u_l m_l [a]
-    semiSep p       = sepBy p semi
+    semiSep' p       = sepBy p semi'
 
-    commaSep1 :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
+    commaSep1' :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
                  ParsecT s_l u_l m_l [a]
-    commaSep1 p     = sepBy1 p comma
-    semiSep1 :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
+    commaSep1' p     = sepBy1 p comma'
+    semiSep1' :: Stream s_l m_l Char => ParsecT s_l u_l m_l a ->
                 ParsecT s_l u_l m_l [a]
-    semiSep1 p      = sepBy1 p semi
+    semiSep1' p      = sepBy1 p semi'
 
 
     -----------------------------------------------------------
     -- Chars & Strings
     -----------------------------------------------------------
-    charLiteral :: Stream s_l m_l Char => ParsecT s_l u_l m_l Char
-    charLiteral     = lexeme (between (char '\'')
+    charLiteral' :: Stream s_l m_l Char => ParsecT s_l u_l m_l Char
+    charLiteral'     = lexeme' (between (char '\'')
                                       (char '\'' <?> "end of character")
                                       characterChar )
                     <?> "character"
@@ -460,8 +459,8 @@ makeTokenParser languageDef
 
 
 
-    stringLiteral :: Stream s_l m_l Char => ParsecT s_l u_l m_l [Char]
-    stringLiteral   = lexeme (
+    stringLiteral' :: Stream s_l m_l Char => ParsecT s_l u_l m_l [Char]
+    stringLiteral'   = lexeme' (
                       do{ str <- between (char '"')
                                          (char '"' <?> "end of string")
                                          (many stringChar)
@@ -497,7 +496,7 @@ makeTokenParser languageDef
                         ; return (toEnum (fromEnum code - fromEnum 'A' + 1))
                         }
 
-    charNum         = do{ code <- decimal
+    charNum         = do{ code <- decimal'
                                   <|> do{ _ <- char 'o'; number 8 octDigit }
                                   <|> do{ _ <- char 'x'; number 16 hexDigit }
                         ; if code > 0x10FFFF
@@ -534,19 +533,19 @@ makeTokenParser languageDef
     -----------------------------------------------------------
     -- Numbers
     -----------------------------------------------------------
-    naturalOrFloat :: (Stream s_l m_l Char, Read a) => ParsecT s_l u_l m_l (Either Integer a)
-    naturalOrFloat  = lexeme (natFloat) <?> "number"
+    naturalOrFloat' :: (Stream s_l m_l Char, Read a) => ParsecT s_l u_l m_l (Either Integer a)
+    naturalOrFloat'  = lexeme' (natFloat) <?> "number"
 
-    float :: (Stream s_l m_l Char, Read a) => ParsecT s_l u_l m_l a
-    float           = lexeme floating   <?> "float"
-    integer :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
-    integer         = lexeme int        <?> "integer"
-    natural :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
-    natural         = lexeme nat        <?> "natural"
+    float' :: (Stream s_l m_l Char, Read a) => ParsecT s_l u_l m_l a
+    float'           = lexeme' floating   <?> "float"
+    integer' :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
+    integer'         = lexeme' int        <?> "integer"
+    natural' :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
+    natural'         = lexeme' nat        <?> "natural"
 
 
     -- floats
-    floating        = do{ n <- decimal
+    floating        = do{ n <- decimal'
                         ; fractExponent n
                         }
 
@@ -557,14 +556,14 @@ makeTokenParser languageDef
                         }
                       <|> decimalFloat
 
-    zeroNumFloat    =  do{ n <- hexadecimal <|> octal
+    zeroNumFloat    =  do{ n <- hexadecimal' <|> octal'
                          ; return (Left n)
                          }
                     <|> decimalFloat
                     <|> fractFloat (0 :: Integer)
                     <|> return (Left 0)
 
-    decimalFloat    = do{ n <- decimal
+    decimalFloat    = do{ n <- decimal'
                         ; option (Left n)
                                  (fractFloat n)
                         }
@@ -595,14 +594,14 @@ makeTokenParser languageDef
 
     exponent'       = do{ _ <- oneOf "eE"
                         ; sign' <- fmap (:[]) (oneOf "+-") <|> return ""
-                        ; e <- decimal <?> "exponent"
+                        ; e <- decimal' <?> "exponent"
                         ; return ('e' : sign' ++ show e)
                         }
                       <?> "exponent"
 
 
     -- integers and naturals
-    int             = do{ f <- lexeme sign
+    int             = do{ f <- lexeme' sign
                         ; n <- nat
                         ; return (f n)
                         }
@@ -613,19 +612,19 @@ makeTokenParser languageDef
                     <|> return id
 
     nat :: Stream s m Char => ParsecT s u m Integer
-    nat             = zeroNumber <|> decimal
+    nat             = zeroNumber <|> decimal'
 
     zeroNumber      = do{ _ <- char '0'
-                        ; hexadecimal <|> octal <|> decimal <|> return 0
+                        ; hexadecimal' <|> octal' <|> decimal' <|> return 0
                         }
                       <?> ""
 
-    decimal :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
-    decimal         = number 10 digit
-    hexadecimal :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
-    hexadecimal     = do{ _ <- oneOf "xX"; number 16 hexDigit }
-    octal :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
-    octal           = do{ _ <- oneOf "oO"; number 8 octDigit  }
+    decimal' :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
+    decimal'         = number 10 digit
+    hexadecimal' :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
+    hexadecimal'     = do{ _ <- oneOf "xX"; number 16 hexDigit }
+    octal' :: Stream s_l m_l Char => ParsecT s_l u_l m_l Integer
+    octal'           = do{ _ <- oneOf "oO"; number 8 octDigit  }
 
     number :: Integer -> ParsecT s u m Char -> ParsecT s u m Integer
     number base baseDigit
@@ -637,14 +636,14 @@ makeTokenParser languageDef
     -----------------------------------------------------------
     -- Operators & reserved ops
     -----------------------------------------------------------
-    reservedOp name =
-        lexeme $ try $
+    reservedOp' name =
+        lexeme' $ try $
         do{ _ <- string name
           ; notFollowedBy (opLetter languageDef) <?> ("end of " ++ show name)
           }
 
-    operator =
-        lexeme $ try $
+    operator' =
+        lexeme' $ try $
         do{ name <- oper
           ; if (isReservedOp name)
              then unexpected ("reserved operator " ++ show name)
@@ -665,8 +664,8 @@ makeTokenParser languageDef
     -----------------------------------------------------------
     -- Identifiers & Reserved words
     -----------------------------------------------------------
-    reserved name =
-        lexeme $ try $
+    reserved' name =
+        lexeme' $ try $
         do{ _ <- caseString name
           ; notFollowedBy (identLetter languageDef) <?> ("end of " ++ show name)
           }
@@ -685,8 +684,8 @@ makeTokenParser languageDef
           msg         = show name
 
 
-    identifier =
-        lexeme $ try $
+    identifier' =
+        lexeme' $ try $
         do{ name <- ident
           ; if (isReservedName name)
              then unexpected ("reserved word " ++ show name)
@@ -718,29 +717,29 @@ makeTokenParser languageDef
                             GT  -> False
 
     theReservedNames
-        | caseSensitive languageDef  = sort reserved
-        | otherwise                  = sort . map (map toLower) $ reserved
+        | caseSensitive languageDef  = sort reserved''
+        | otherwise                  = sort . map (map toLower) $ reserved''
         where
-          reserved = reservedNames languageDef
+          reserved'' = reservedNames languageDef
 
 
 
     -----------------------------------------------------------
     -- White space & symbols
     -----------------------------------------------------------
-    symbol :: Stream s_l m_l Char => String -> ParsecT s_l u_l m_l String
-    symbol name
-        = lexeme (string name)
+    symbol' :: Stream s_l m_l Char => String -> ParsecT s_l u_l m_l String
+    symbol' name
+        = lexeme' (string name)
 
-    lexeme :: Stream s_l m_l Char => ParsecT s_l u_l m_l b ->
+    lexeme' :: Stream s_l m_l Char => ParsecT s_l u_l m_l b ->
               ParsecT s_l u_l m_l b
-    lexeme p
-        = do{ x <- p; whiteSpace; return x  }
+    lexeme' p
+        = do{ x <- p; whiteSpace'; return x  }
 
 
     --whiteSpace
-    whiteSpace :: Stream s_l m_l Char => ParsecT s_l u_l m_l ()
-    whiteSpace
+    whiteSpace' :: Stream s_l m_l Char => ParsecT s_l u_l m_l ()
+    whiteSpace'
         | noLine && noMulti  = skipMany (simpleSpace <?> "")
         | noLine             = skipMany (simpleSpace <|> multiLineComment <?> "")
         | noMulti            = skipMany (simpleSpace <|> oneLineComment <?> "")

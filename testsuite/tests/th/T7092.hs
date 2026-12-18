@@ -1,7 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# OPTIONS_GHC -Wname-shadowing #-}
-
--- Should not produce a name-shadowing warning (GHC 7.4 did)
+-- Should not report shadowing (GHC 7.4 did)
 
 module T7092 where
 

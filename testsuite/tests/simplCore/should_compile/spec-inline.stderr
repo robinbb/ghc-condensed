@@ -121,8 +121,8 @@ Roman.$wgo
           case x of { GHC.Internal.Types.I# ipv ->
           case u of {
             Nothing -> Roman.foo_$s$wgo 10# (GHC.Internal.Prim.*# 7# ipv);
-            Just n ->
-              case n of { GHC.Internal.Types.I# x2 ->
+            Just n' ->
+              case n' of { GHC.Internal.Types.I# x2 ->
               case GHC.Internal.Prim.<=# x2 0# of {
                 __DEFAULT ->
                   case GHC.Internal.Prim.<# x2 100# of {

@@ -1,7 +1,7 @@
 T9196.hs:5:6: error: [GHC-91510]
-    • Illegal polymorphic type: forall a. Eq a
+    • Illegal polymorphic type: forall b. Eq b
       A constraint must be a monotype
-    • In the type signature: f :: (forall a. Eq a) => a -> a
+    • In the type signature: f :: (forall b. Eq b) => a -> a
     Suggested fix:
       Perhaps you intended to use the ‘QuantifiedConstraints’ extension
 

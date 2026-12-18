@@ -24,10 +24,10 @@ plotFrom :: Vector -> [Edge] -> ShowS
 moveTo,lineTo :: Vector -> ShowS
 flush :: ShowS
 
-plot []         = \s->s
+plot []         = \s'->s'
 plot ls@(l:_)   = moveTo (s(l)) . plotFrom (s(l)) ls
 
-plotFrom _ [] = \s->s
+plotFrom _ [] = \s'->s'
 plotFrom currentPoint (l:ls)
         | s(l) == currentPoint = lineTo (t(l)) . plotFrom (t(l)) ls
         | s(l) /= currentPoint = flush . plot (l:ls)

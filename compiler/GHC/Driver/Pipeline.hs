@@ -594,11 +594,11 @@ checkNativeLibraryLinkingNeeded staticLink _ dflags unit_env linkables pkg_deps 
 
               all_pkg_deps = foldl' @[] pkg_hslibs emptyUniqDSet pkg_deps
 
-          let pkg_hslibs  = [ (collectLibraryDirs (ways dflags) [c], lib)
+          let pkg_hslibs'  = [ (collectLibraryDirs (ways dflags) [c], lib)
                             | Just c <- map (lookupUnitId unit_state) (uniqDSetToList all_pkg_deps),
                               lib <- unitHsLibs (ghcNameVersion dflags) (ways dflags) c ]
 
-          pkg_libfiles <- mapM (uncurry (findHSLib platform (ways dflags))) pkg_hslibs
+          pkg_libfiles <- mapM (uncurry (findHSLib platform (ways dflags))) pkg_hslibs'
           if any isNothing pkg_libfiles then return $ needsRecompileBecause LibraryChanged else do
             (lib_errs,lib_times) <- partitionWithM (tryIO . getModificationUTCTime) (catMaybes pkg_libfiles)
             if not (null lib_errs) || any (t <) lib_times
@@ -722,8 +722,8 @@ compileForeign hsc_env lang stub_c = do
               LangCxx    -> viaCPipeline Ccxx
               LangObjc   -> viaCPipeline Cobjc
               LangObjcxx -> viaCPipeline Cobjcxx
-              LangAsm    -> \pe hsc_env ml fp -> asPipeline True pe hsc_env ml fp
-              LangJs     -> \pe hsc_env ml fp -> Just <$> foreignJsPipeline pe hsc_env ml fp
+              LangAsm    -> \pe hsc_env' ml fp -> asPipeline True pe hsc_env' ml fp
+              LangJs     -> \pe hsc_env'' ml fp -> Just <$> foreignJsPipeline pe hsc_env'' ml fp
             pipe_env = mkPipeEnv NoStop stub_c Nothing (Temporary TFL_GhcSession)
         res <- runPipeline (hsc_hooks hsc_env) (pipeline pipe_env hsc_env Nothing stub_c)
         case res of
@@ -861,9 +861,9 @@ preprocessPipeline pipe_env hsc_env input_fn = do
                   -> a
                   -> p a
                   -> p a
-        runAfterFlag hsc_env phase flag def action =
+        runAfterFlag hsc_env' phase flag def action =
           runAfter phase def
-           $ phaseIfFlag hsc_env flag def action
+           $ phaseIfFlag hsc_env' flag def action
 
 -- | The complete compilation pipeline, from start to finish
 fullPipeline :: P m => PipeEnv -> HscEnv -> FilePath -> HscSource -> m (ModIface, RecompLinkables)
@@ -997,7 +997,7 @@ cmmPipeline pipe_env hsc_env input_fn = do
   mo_fn <- hscPostBackendPipeline pipe_env hsc_env HsSrcFile (backend (hsc_dflags hsc_env)) Nothing output_fn
   case mo_fn of
     Nothing -> return Nothing
-    Just mo_fn -> Just <$> use (T_MergeForeign pipe_env hsc_env mo_fn fos)
+    Just mo_fn' -> Just <$> use (T_MergeForeign pipe_env hsc_env mo_fn' fos)
 
 jsPipeline :: P m => PipeEnv -> HscEnv -> Maybe ModLocation -> FilePath -> m FilePath
 jsPipeline pipe_env hsc_env location input_fn = do

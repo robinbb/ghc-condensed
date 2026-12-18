@@ -178,7 +178,7 @@ modifyLoaderState :: Interp -> (LoaderState -> IO (LoaderState, a)) -> IO a
 modifyLoaderState interp f =
   modifyMVar (loader_state (interpLoader interp))
     (fmapFst pure . f . fromMaybe uninitialised)
-  where fmapFst f = fmap (\(x, y) -> (f x, y))
+  where fmapFst f' = fmap (\(x, y) -> (f' x, y))
 
 getLoaderState :: Interp -> IO (Maybe LoaderState)
 getLoaderState interp = readMVar (loader_state (interpLoader interp))
@@ -200,10 +200,10 @@ emptyLoaderState unit_env = LoaderState
   where
     deps = getUnitDepends unit_env rtsUnitId
     pkg_to_dfm unit_id = (unit_id, (LoadedPkgInfo unit_id [] [] [] emptyUniqDSet))
-    init_pkgs deps = let addToUDFM' (k, v) m = addToUDFM m k v
+    init_pkgs deps' = let addToUDFM' (k, v) m = addToUDFM m k v
                      in foldr addToUDFM' emptyUDFM $ [
                        pkg_to_dfm rtsUnitId
-                     ] ++ fmap pkg_to_dfm deps
+                     ] ++ fmap pkg_to_dfm deps'
 
 extendLoadedEnv :: Interp -> BytecodeLoaderStateModifier -> [(Name,ForeignHValue)] -> IO ()
 extendLoadedEnv interp modify_bytecode_loader_state new_bindings =
@@ -276,19 +276,19 @@ loadDependencies
   -> [Module]
   -> IO (LoaderState, SuccessFlag, [LinkableUsage], PkgsLoaded) -- ^ returns the set of linkables required
 -- When called, the loader state must have been initialized (see `initLoaderState`)
-loadDependencies interp hsc_env pls span needed_mods = do
+loadDependencies interp hsc_env pls span' needed_mods = do
    let opts = initLinkDepsOpts hsc_env
 
    -- Find what packages and linkables are required
-   deps <- getLinkDeps opts interp pls span needed_mods
+   deps <- getLinkDeps opts interp pls span' needed_mods
 
    let this_pkgs_needed = ldNeededUnits deps
 
    -- Link the packages and modules required
    pls1 <- loadPackages' interp hsc_env (ldUnits deps) pls
-   (pls2, succ) <- loadExternalModuleLinkables interp hsc_env pls1 (ldNeededLinkables deps)
+   (pls2, succ') <- loadExternalModuleLinkables interp hsc_env pls1 (ldNeededLinkables deps)
    let this_pkgs_loaded = filterNeededPkgsLoaded this_pkgs_needed (pkgs_loaded pls2)
-   return (pls2, succ, ldAllLinkables deps, this_pkgs_loaded)
+   return (pls2, succ', ldAllLinkables deps, this_pkgs_loaded)
 
 
 -- | Temporarily extend the loaded env.
@@ -397,11 +397,11 @@ loadCmdLineLibs' interp hsc_env pls = snd <$>
 
   where
     load :: Set.Set UnitId -> UnitId -> LoaderState -> IO (Set.Set UnitId, LoaderState)
-    load done uid pls | uid `Set.member` done = return (done, pls)
-    load done uid pls = do
+    load done uid pls1 | uid `Set.member` done = return (done, pls1)
+    load done uid pls2 = do
       let hsc' = hscSetActiveUnitId uid hsc_env
       -- Load potential dependencies first
-      (done', pls') <- foldM (\(done', pls') uid -> load done' uid pls') (done, pls)
+      (done', pls') <- foldM (\(done', pls') uid' -> load done' uid' pls') (done, pls2)
                           (Set.toList (homeUnitDepends (hsc_units hsc')))
       pls'' <- loadCmdLineLibs'' interp hsc' pls'
       return $ (Set.insert uid done', pls'')
@@ -451,9 +451,9 @@ loadCmdLineLibs'' interp hsc_env pls =
                                 [ f | FileOption _ f <- cmdline_ld_inputs ]
 
       -- (e) Link any MacOS frameworks
-      let platform = targetPlatform dflags
+      let platform' = targetPlatform dflags
       let (framework_paths, frameworks) =
-            if platformUsesFrameworks platform
+            if platformUsesFrameworks platform'
              then (frameworkPaths dflags, cmdlineFrameworks dflags)
               else ([],[])
 
@@ -498,8 +498,8 @@ mergeStaticObjects :: [LibrarySpec] -> [LibrarySpec]
 mergeStaticObjects specs = go [] specs
   where
     go :: [FilePath] -> [LibrarySpec] -> [LibrarySpec]
-    go accum (Objects objs : rest) = go (objs ++ accum) rest
-    go accum@(_:_) rest = Objects (reverse accum) : go [] rest
+    go accum' (Objects objs : rest) = go (objs ++ accum') rest
+    go accum''@(_:_) rest = Objects (reverse accum'') : go [] rest
     go [] (spec:rest) = spec : go [] rest
     go [] [] = []
 
@@ -655,19 +655,19 @@ initLinkDepsOpts hsc_env = opts
             }
     dflags = hsc_dflags hsc_env
 
-    ldLoadByteCode mod locn = do
+    ldLoadByteCode mod' locn = do
       bytecode_linkable <-  findBytecodeLinkableMaybe hsc_env locn
       case bytecode_linkable of
-        Nothing -> findWholeCoreBindings hsc_env mod
+        Nothing -> findWholeCoreBindings hsc_env mod'
         Just bco -> return (Just bco)
 
 findWholeCoreBindings :: HscEnv -> Module -> IO (Maybe Linkable)
-findWholeCoreBindings hsc_env mod = do
+findWholeCoreBindings hsc_env mod' = do
       _ <- initIfaceLoad hsc_env $
-             loadInterface (text "get_reachable_nodes" <+> parens (ppr mod))
-                 mod ImportBySystem
+             loadInterface (text "get_reachable_nodes" <+> parens (ppr mod'))
+                 mod' ImportBySystem
       EPS {eps_iface_bytecode} <- hscEPS hsc_env
-      sequence (lookupModuleEnv eps_iface_bytecode mod)
+      sequence (lookupModuleEnv eps_iface_bytecode mod')
 
 
 findBytecodeLinkableMaybe :: HscEnv -> ModLocation -> IO (Maybe Linkable)
@@ -730,14 +730,14 @@ get_reachable_nodes hsc_env mods
 
 -- | Load the dependencies of a linkable, and then load the linkable itself.
 loadDecls :: Interp -> HscEnv -> SrcSpan -> Linkable -> IO ([LinkableUsage], PkgsLoaded)
-loadDecls interp hsc_env span linkable = do
+loadDecls interp hsc_env span' linkable = do
     -- Initialise the linker (if it's not been done already)
     initLoaderState interp hsc_env
 
     -- Take lock for the actual work.
     modifyLoaderState interp $ \pls0 -> do
       -- Link the packages and modules required
-      (pls, ok, links_needed, units_needed) <- loadDependencies interp hsc_env pls0 span needed_mods
+      (pls, ok, links_needed, units_needed) <- loadDependencies interp hsc_env pls0 span' needed_mods
       if failed ok
         then throwGhcExceptionIO (ProgramError "could not load dependencies for decls")
         else do
@@ -770,10 +770,10 @@ loadDecls interp hsc_env span linkable = do
   ********************************************************************* -}
 
 loadModule :: Interp -> HscEnv -> Module -> IO ()
-loadModule interp hsc_env mod = do
+loadModule interp hsc_env mod' = do
   initLoaderState interp hsc_env
   modifyLoaderState_ interp $ \pls -> do
-    (pls', ok, _, _) <- loadDependencies interp hsc_env pls noSrcSpan [mod]
+    (pls', ok, _, _) <- loadDependencies interp hsc_env pls noSrcSpan [mod']
     if failed ok
       then throwGhcExceptionIO (ProgramError "could not load module")
       else return pls'
@@ -965,10 +965,10 @@ rmDupLinkables :: LinkableSet LinkableUsage  -- ^ Already loaded
 rmDupLinkables already ls
   = go already [] ls
   where
-    go !already extras [] = (already, extras)
-    go !already extras (l:ls)
-        | linkableInSet l already = go already     extras     ls
-        | otherwise               = go (extendModuleEnv already (linkableModule l) $! mkLinkableUsage l) (l:extras) ls
+    go !already' extras [] = (already', extras)
+    go !already'' extras (l:ls')
+        | linkableInSet l already'' = go already''     extras     ls'
+        | otherwise               = go (extendModuleEnv already'' (linkableModule l) $! mkLinkableUsage l) (l:extras) ls'
 
 {- **********************************************************************
 
@@ -1060,13 +1060,13 @@ linkSomeBCOs :: Interp
 
 linkSomeBCOs interp pkgs_loaded bytecode_state mods = foldr fun do_link mods []
  where
-  fun CompiledByteCode{..} inner accum =
-    inner (Foldable.toList bc_bcos : accum)
+  fun CompiledByteCode{..} inner accum' =
+    inner (Foldable.toList bc_bcos : accum')
 
   do_link [] = return []
-  do_link mods = do
+  do_link mods' = do
     let names = map mkBCOName flat
-        flat = [ bco | bcos <- mods, bco <- bcos ]
+        flat = [ bco | bcos <- mods', bco <- bcos ]
         unl_objs = filter isUnliftedObj flat
         lif_objs = filter (not . isUnliftedObj) flat
         unl_objs_ix = mkNameEnv (zipWith mkBCOIx [0..] unl_objs)
@@ -1224,7 +1224,7 @@ loadMoreUnits
   -> IO ([UnitInfo], PkgsLoaded)
   -- ^ Reverse topologically-sorted new package infos + updated PkgsLoaded
 loadMoreUnits hsc_env new_pks pkgs_loaded_init =
-  downsweep ([], pkgs_loaded_init) new_pks
+  downsweep' ([], pkgs_loaded_init) new_pks
   where
     -- The downsweep process takes an initial 'PkgsLoaded' and uses it
     -- to memoize new packages to load when recursively downsweeping
@@ -1237,9 +1237,9 @@ loadMoreUnits hsc_env new_pks pkgs_loaded_init =
     -- package to its head after that package's transitive
     -- dependencies go into that list. There are no duplicate items in
     -- this list due to memoization.
-    downsweep ::
+    downsweep' ::
       ([UnitInfo], PkgsLoaded) -> [UnitId] -> IO ([UnitInfo], PkgsLoaded)
-    downsweep = foldlM downsweep_one
+    downsweep' = foldlM downsweep_one
 
     downsweep_one ::
       ([UnitInfo], PkgsLoaded) -> UnitId -> IO ([UnitInfo], PkgsLoaded)
@@ -1247,7 +1247,7 @@ loadMoreUnits hsc_env new_pks pkgs_loaded_init =
       | new_pkg `elemUDFM` pkgs = pure (pkgs_info_list, pkgs)
       | Just new_pkg_info <- lookupUnitId (hsc_units hsc_env) new_pkg = do
           let new_pkg_deps = unitDepends new_pkg_info
-          (pkgs_info_list', pkgs') <- downsweep (pkgs_info_list, pkgs) new_pkg_deps
+          (pkgs_info_list', pkgs') <- downsweep' (pkgs_info_list, pkgs) new_pkg_deps
           let new_pkg_trans_deps =
                 unionManyUniqDSets
                   [ addOneToUniqDSet (loaded_pkg_trans_deps loaded_pkg_info) dep_pkg
@@ -1322,8 +1322,8 @@ loadPackage interp hsc_env pkgs pls
 #if defined(CAN_LOAD_DLL)
             dlls       = [ dll  | classifieds_ <- classifieds, DLL dll      <- classifieds_ ]
 #endif
-            objs       = [ obj  | classifieds_ <- classifieds, Objects objs <- classifieds_
-                                , obj <- objs]
+            objs       = [ obj  | classifieds_ <- classifieds, Objects objs' <- classifieds_
+                                , obj <- objs']
             archs      = [ arch | classifieds_ <- classifieds, Archive arch <- classifieds_ ]
 
             bytecodes = [ bc | classifieds_ <- classifieds, BytecodeLibrary bc <- classifieds_ ]
@@ -1377,8 +1377,8 @@ loadPackage interp hsc_env pkgs pls
         if succeeded ok
            then do
              maybePutStrLn logger "done."
-             pure $ foldl' (\pls (new_pkg, hs_cls, extra_cls, loaded_dlls) ->
-                               pls { pkgs_loaded = adjustUDFM (\old_pkg_info -> old_pkg_info { loaded_pkg_hs_objs = hs_cls, loaded_pkg_non_hs_objs = extra_cls, loaded_pkg_hs_dlls = loaded_dlls }) (pkgs_loaded pls) (unitId new_pkg) }
+             pure $ foldl' (\pls'' (new_pkg, hs_cls, extra_cls, loaded_dlls') ->
+                               pls'' { pkgs_loaded = adjustUDFM (\old_pkg_info -> old_pkg_info { loaded_pkg_hs_objs = hs_cls, loaded_pkg_non_hs_objs = extra_cls, loaded_pkg_hs_dlls = loaded_dlls' }) (pkgs_loaded pls'') (unitId new_pkg) }
                            ) pls' (zip4 pkgs hs_classifieds extra_classifieds loaded_dlls)
            else let errmsg = text "unable to load units `"
                              <> vcat (map pprUnitInfoForUser pkgs) <> text "'"
@@ -1653,9 +1653,9 @@ locateLib interp hsc_env is_hs bc_dirs lib_dirs gcc_dirs lib0
                          full     = dllpath $ search lib_so_name lib_dirs
                          dlls     = [short, full]
 #endif
-                         gcc name = liftM (fmap Archive) $ search name lib_dirs
+                         gcc' name = liftM (fmap Archive) $ search name lib_dirs
                          files    = import_libs ++ arch_files
-                         archives = map gcc files
+                         archives = map gcc' files
                      in apply $
 #if defined(CAN_LOAD_DLL)
                           dlls ++
@@ -1749,25 +1749,25 @@ getGccSearchDirectory logger ld_config key = do
       Just x  -> return x
       Nothing -> do
         str <- askLd logger ld_config [Option "--print-search-dirs"]
-        let line = dropWhile isSpace str
+        let line' = dropWhile isSpace str
             name = key ++ ": ="
-        if null line
+        if null line'
           then return []
-          else do let val = split $ find name line
+          else do let val = split' $ find name line'
                   dirs <- filterM doesDirectoryExist val
                   modifyIORef' gccSearchDirCache ((key, dirs):)
                   return val
-      where split :: FilePath -> [FilePath]
-            split r = case break (`elem` [';', ':']) r of
+      where split' :: FilePath -> [FilePath]
+            split' r = case break (`elem` [';', ':']) r of
                         (s, []    ) -> [s]
-                        (s, (_:xs)) -> s : split xs
+                        (s, (_:xs)) -> s : split' xs
 
             find :: String -> String -> String
             find r x = let lst = lines x
                            val = filter (r `isPrefixOf`) lst
                        in case val of
                               [] -> []
-                              x:_ -> case break (=='=') x of
+                              x':_ -> case break (=='=') x' of
                                      (_ , [])    -> []
                                      (_, (_:xs)) -> xs
 #endif
@@ -1853,8 +1853,8 @@ allocateBreakArrays interp =
     ( \be0 InternalModBreaks{imodBreaks_breakInfo, imodBreaks_modBreaks=ModBreaks {..}} -> do
         -- If no BreakArray is assigned to this module yet, create one
         if not $ elemModuleEnv modBreaks_module be0 then do
-          let count = maybe 0 ((+1) . fst) $ IM.lookupMax imodBreaks_breakInfo
-          breakArray <- GHCi.newBreakArray interp count
+          let count' = maybe 0 ((+1) . fst) $ IM.lookupMax imodBreaks_breakInfo
+          breakArray <- GHCi.newBreakArray interp count'
           evaluate $ extendModuleEnv be0 modBreaks_module breakArray
         else
           return be0
@@ -1890,19 +1890,19 @@ allocateCCS interp ce mbss
       foldlM
         (\ce0 InternalModBreaks{imodBreaks_breakInfo, imodBreaks_modBreaks=ModBreaks{..}} -> do
             if not $ elemModuleEnv modBreaks_module ce then do
-              let count = maybe 0 ((+1) . fst) $ IM.lookupMax imodBreaks_breakInfo
+              let count' = maybe 0 ((+1) . fst) $ IM.lookupMax imodBreaks_breakInfo
               let ccs = IM.map
                     (\info ->
                         fromMaybe (toRemotePtr nullPtr)
                           (M.lookup (either internalBreakLoc id (cgb_tick_id info)) ccss)
                     )
                     imodBreaks_breakInfo
-              assertPpr (count == length ccs)
+              assertPpr (count' == length ccs)
                 (text "expected CgBreakInfo map to have one entry per valid ix") $
                 evaluate $
                   extendModuleEnv ce0 modBreaks_module $
                     listArray
-                      (0, count)
+                      (0, count')
                       (IM.elems ccs)
             else
               return ce0

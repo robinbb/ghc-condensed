@@ -135,7 +135,7 @@ basicBlockCodeGen block = do
   --   traceM $ "-- --------------------------- basicBlockCodeGen --------------------------- --\n"
   --         ++ showSDocUnsafe (ppr block)
   let (_, nodes, tail)  = blockSplit block
-      id = entryLabel block
+      id' = entryLabel block
       stmts = blockToList nodes
 
       header_comment_instr | debugIsOn = unitOL $ MULTILINE_COMMENT (
@@ -146,10 +146,10 @@ basicBlockCodeGen block = do
   -- Generate location directive
   dbg <- getDebugBlock (entryLabel block)
   loc_instrs <- case dblSourceTick =<< dbg of
-    Just (SourceNote span (LexicalFastString name))
-      -> do fileId <- getFileId (srcSpanFile span)
-            let line = srcSpanStartLine span; col = srcSpanStartCol span
-            return $ unitOL $ LOCATION fileId line col (unpackFS name)
+    Just (SourceNote span' (LexicalFastString name))
+      -> do fileId <- getFileId (srcSpanFile span')
+            let line' = srcSpanStartLine span'; col = srcSpanStartCol span'
+            return $ unitOL $ LOCATION fileId line' col (unpackFS name)
     _ -> return nilOL
   mid_instrs <- stmtsToInstrs stmts
   (!tail_instrs) <- stmtToInstrs tail
@@ -164,13 +164,13 @@ basicBlockCodeGen block = do
   let
         (top,other_blocks,statics) = foldrOL mkBlocks ([],[],[]) instrs
 
-  return (BasicBlock id top : other_blocks, statics)
+  return (BasicBlock id' top : other_blocks, statics)
 
 mkBlocks :: Instr
           -> ([Instr], [GenBasicBlock Instr], [GenCmmDecl RawCmmStatics h g])
           -> ([Instr], [GenBasicBlock Instr], [GenCmmDecl RawCmmStatics h g])
-mkBlocks (NEWBLOCK id) (instrs,blocks,statics)
-  = ([], BasicBlock id instrs : blocks, statics)
+mkBlocks (NEWBLOCK id') (instrs,blocks,statics)
+  = ([], BasicBlock id' instrs : blocks, statics)
 mkBlocks (LDATA sec dat) (instrs,blocks,statics)
   = (instrs, blocks, CmmData sec dat:statics)
 mkBlocks instr (instrs,blocks,statics)
@@ -302,9 +302,9 @@ stmtsToInstrs stmts =
     go stmts nilOL
   where
     go []        instrs = return instrs
-    go (s:stmts) instrs = do
+    go (s:stmts') instrs = do
       instrs' <- stmtToInstrs s
-      go stmts (instrs `appOL` instrs')
+      go stmts' (instrs `appOL` instrs')
 
 stmtToInstrs :: CmmNode e x -- ^ Cmm Statement
              -> NatM InstrBlock -- ^ Resulting Instructions
@@ -327,7 +327,7 @@ stmtToInstrs stmt = do
           where ty = cmmExprType platform src
                 format = cmmTypeFormat ty
 
-      CmmBranch id          -> genBranch id
+      CmmBranch id'          -> genBranch id'
 
       --We try to arrange blocks such that the likely branch is the fallthrough
       --in GHC.Cmm.ContFlowOpt. So we can assume the condition is likely false here.
@@ -371,7 +371,7 @@ getRegisterReg _ (CmmLocal (LocalReg u pk))
 getRegisterReg platform (CmmGlobal reg@(GlobalRegUse mid ty))
   = assert (formatInBytes (cmmTypeFormat ty) >= 4) $
     case globalRegMaybe platform mid of
-        Just reg -> RegReal reg
+        Just reg' -> RegReal reg'
         Nothing  -> pprPanic "getRegisterReg-memory" (ppr $ CmmGlobal reg)
         -- By this stage, the only MagicIds remaining should be the
         -- ones which map to a real machine register on this
@@ -824,9 +824,9 @@ getRegister' config plat expr
           if isFmovImm f'
             then return $ Any FF32 $ \dst -> unitOL (annExpr expr $ FMOV FF32 (OpReg W32 dst) (OpImm $ ImmFloat f'))
             else do
-              let word = castFloatToWord32 f' :: Word32
-                  half0 = fromIntegral (fromIntegral word :: Word16)
-                  half1 = fromIntegral (fromIntegral (word `shiftR` 16) :: Word16)
+              let word' = castFloatToWord32 f' :: Word32
+                  half0 = fromIntegral (fromIntegral word' :: Word16)
+                  half1 = fromIntegral (fromIntegral (word' `shiftR` 16) :: Word16)
               tmp <- getNewRegNat (intFormat W32)
               return (Any (floatFormat W32) (\dst -> toOL [ annExpr expr
                                                           $ MOV (OpReg W32 tmp) (OpImm (ImmInt half0))
@@ -838,11 +838,11 @@ getRegister' config plat expr
           if isFmovImm f'
             then return $ Any FF64 $ \dst -> unitOL (annExpr expr $ FMOV FF64 (OpReg W64 dst) (OpImm $ ImmDouble f'))
             else do
-              let word = castDoubleToWord64 f' :: Word64
-                  half0 = fromIntegral (fromIntegral word :: Word16)
-                  half1 = fromIntegral (fromIntegral (word `shiftR` 16) :: Word16)
-                  half2 = fromIntegral (fromIntegral (word `shiftR` 32) :: Word16)
-                  half3 = fromIntegral (fromIntegral (word `shiftR` 48) :: Word16)
+              let word'' = castDoubleToWord64 f' :: Word64
+                  half0 = fromIntegral (fromIntegral word'' :: Word16)
+                  half1 = fromIntegral (fromIntegral (word'' `shiftR` 16) :: Word16)
+                  half2 = fromIntegral (fromIntegral (word'' `shiftR` 32) :: Word16)
+                  half3 = fromIntegral (fromIntegral (word'' `shiftR` 48) :: Word16)
               tmp <- getNewRegNat (intFormat W64)
               return (Any (floatFormat W64) (\dst -> toOL [ annExpr expr
                                                           $ MOV (OpReg W64 tmp) (OpImm (ImmInt half0))
@@ -1208,19 +1208,19 @@ getRegister' config plat expr
     CmmMachOp op [x, y] -> do
       -- alright, so we have an operation, and two expressions. And we want to essentially do
       -- ensure we get float regs (TODO(Ben): What?)
-      let withTempIntReg w op = OpReg w <$> getNewRegNat (intFormat w) >>= op
+      let withTempIntReg w op' = OpReg w <$> getNewRegNat (intFormat w) >>= op'
           -- withTempFloatReg w op = OpReg w <$> getNewRegNat (floatFormat w) >>= op
 
           -- A "plain" operation.
-          bitOpImm w op encode_imm = do
+          bitOpImm w op'' encode_imm = do
             -- compute x<m> <- x
             -- compute x<o> <- y
             -- <OP> x<n>, x<m>, x<o>
             (reg_x, format_x, code_x) <- getSomeReg x
             (op_y, format_y, code_y) <- case y of
-              CmmLit (CmmInt n w)
-                | Just imm_operand_y <- encode_imm n w
-                -> return (imm_operand_y, intFormat w, nilOL)
+              CmmLit (CmmInt n w'')
+                | Just imm_operand_y <- encode_imm n w''
+                -> return (imm_operand_y, intFormat w'', nilOL)
               _ -> do
                   (reg_y, format_y, code_y) <- getSomeReg y
                   return (OpReg w reg_y, format_y, code_y)
@@ -1228,24 +1228,24 @@ getRegister' config plat expr
             return $ Any (intFormat w) (\dst ->
                 code_x `appOL`
                 code_y `appOL`
-                op (OpReg w dst) (OpReg w reg_x) op_y)
+                op'' (OpReg w dst) (OpReg w reg_x) op_y)
 
           -- A (potentially signed) integer operation that can have immediate arguments.
           -- In the case of 8- and 16-bit signed arithmetic we must first
           -- sign-extend both arguments to 32-bits.
           -- See Note [Subword operations on AArch64].
           intOpImm :: Bool -> SetsHighBits -> Width -> (Operand -> Operand -> Operand -> OrdList Instr) -> (Integer -> Width -> Maybe Operand) -> NatM (Register)
-          intOpImm {- is signed -} True  trunc w op _encode_imm = intOp True trunc w op
-          intOpImm                 False trunc w op  encode_imm = maintainHighBits trunc w <$> do
+          intOpImm {- is signed -} True  trunc w op1 _encode_imm = intOp True trunc w op1
+          intOpImm                 False trunc w op2  encode_imm = maintainHighBits trunc w <$> do
               -- compute x<m> <- x
               -- compute x<o> <- y
               -- <OP> x<n>, x<m>, x<o>
               let w' = opRegWidth w
               (reg_x, format_x, code_x) <- getSomeReg x
               (op_y, format_y, code_y) <- case y of
-                CmmLit (CmmInt n w)
-                  | Just imm_operand_y <- encode_imm n w
-                  -> return (imm_operand_y, intFormat w, nilOL)
+                CmmLit (CmmInt n w1)
+                  | Just imm_operand_y <- encode_imm n w1
+                  -> return (imm_operand_y, intFormat w1, nilOL)
                 _ -> do
                     (reg_y, format_y, code_y) <- getSomeReg y
                     return (OpReg w reg_y, format_y, code_y)
@@ -1255,13 +1255,13 @@ getRegister' config plat expr
               return $ Any (intFormat w) $ \dst ->
                   code_x `appOL`
                   code_y `appOL`
-                  op (OpReg w' dst) (OpReg w' reg_x) (op_y)
+                  op2 (OpReg w' dst) (OpReg w' reg_x) (op_y)
 
           -- A (potentially signed) integer operation.
           -- In the case of 8- and 16-bit signed arithmetic we must first
           -- sign-extend both arguments to 32-bits.
           -- See Note [Subword operations on AArch64].
-          intOp is_signed clean_highbits w op = maintainHighBits clean_highbits w <$> do
+          intOp is_signed clean_highbits w op3 = maintainHighBits clean_highbits w <$> do
               -- compute x<m> <- x
               -- compute x<o> <- y
               -- <OP> x<n>, x<m>, x<o>
@@ -1274,95 +1274,95 @@ getRegister' config plat expr
               return $ Any (intFormat w) $ \dst ->
                   code_x `appOL`
                   code_y `appOL`
-                  op (OpReg op_w dst) (OpReg op_w reg_x_sx) (OpReg op_w reg_y_sx)
+                  op3 (OpReg op_w dst) (OpReg op_w reg_x_sx) (OpReg op_w reg_y_sx)
 
-          floatOp w op = do
+          floatOp w op4 = do
             (reg_fx, format_x, code_fx) <- getFloatReg x
             (reg_fy, format_y, code_fy) <- getFloatReg y
             massertPpr (isFloatFormat format_x && isFloatFormat format_y) $ text "floatOp: non-float"
-            return $ Any (floatFormat w) (\dst -> code_fx `appOL` code_fy `appOL` op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy))
+            return $ Any (floatFormat w) (\dst -> code_fx `appOL` code_fy `appOL` op4 (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy))
 
-          intVecOp l scalarWidth op = do
+          intVecOp l scalarWidth' op5 = do
             (reg_x, format_x, code_x) <- getSomeReg x
             (reg_y, format_y, code_y) <- getSomeReg y
             massertPpr (isVecFormat format_x && isVecFormat format_y) $ text "intVecOp: non-vector"
-            let format = case (l, scalarWidth) of
+            let format = case (l, scalarWidth') of
                   (16, W8) -> VecFormat 16 FmtInt8
                   (8, W16) -> VecFormat 8 FmtInt16
                   (4, W32) -> VecFormat 4 FmtInt32
                   (2, W64) -> VecFormat 2 FmtInt64
-                  _ -> pprPanic "intVecOp: invalid vector format" (ppr l <+> ppr scalarWidth)
-            return $ Any format (\dst -> code_x `appOL` code_y `appOL` op format (OpReg W128 dst) (OpReg W128 reg_x) (OpReg W128 reg_y))
+                  _ -> pprPanic "intVecOp: invalid vector format" (ppr l <+> ppr scalarWidth')
+            return $ Any format (\dst -> code_x `appOL` code_y `appOL` op5 format (OpReg W128 dst) (OpReg W128 reg_x) (OpReg W128 reg_y))
 
-          floatVecOp l scalarWidth op = do
+          floatVecOp l scalarWidth'' op6 = do
             (reg_x, format_x, code_x) <- getSomeReg x
             (reg_y, format_y, code_y) <- getSomeReg y
             massertPpr (isVecFormat format_x && isVecFormat format_y) $ text "floatVecOp: non-vector"
-            let format = case (l, scalarWidth) of
+            let format = case (l, scalarWidth'') of
                   (4, W32) -> VecFormat 4 FmtFloat
                   (2, W64) -> VecFormat 2 FmtDouble
-                  _ -> pprPanic "floatVecOp: invalid vector format" (ppr l <+> ppr scalarWidth)
-            return $ Any format (\dst -> code_x `appOL` code_y `appOL` op format (OpReg W128 dst) (OpReg W128 reg_x) (OpReg W128 reg_y))
+                  _ -> pprPanic "floatVecOp: invalid vector format" (ppr l <+> ppr scalarWidth'')
+            return $ Any format (\dst -> code_x `appOL` code_y `appOL` op6 format (OpReg W128 dst) (OpReg W128 reg_x) (OpReg W128 reg_y))
 
           -- need a special one for conditionals, as they return ints
-          floatCond w op = do
+          floatCond w op7 = do
             (reg_fx, format_x, code_fx) <- getFloatReg x
             (reg_fy, format_y, code_fy) <- getFloatReg y
             massertPpr (isFloatFormat format_x && isFloatFormat format_y) $ text "floatCond: non-float"
-            return $ Any (intFormat w) (\dst -> code_fx `appOL` code_fy `appOL` op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy))
+            return $ Any (intFormat w) (\dst -> code_fx `appOL` code_fy `appOL` op7 (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy))
 
-          intVecMinMax l scalarWidth gt max = do
+          intVecMinMax l scalarWidth1 gt max' = do
             (reg_x, format_x, code_x) <- getSomeReg x
             (reg_y, format_y, code_y) <- getSomeReg y
             massertPpr (isVecFormat format_x && isVecFormat format_y) $ text "intVecOp: non-vector"
-            let format = case (l, scalarWidth) of
+            let format = case (l, scalarWidth1) of
                   (16, W8) -> VecFormat 16 FmtInt8
                   (8, W16) -> VecFormat 8 FmtInt16
                   (4, W32) -> VecFormat 4 FmtInt32
                   (2, W64) -> VecFormat 2 FmtInt64
-                  _ -> pprPanic "intVecOp: invalid vector format" (ppr l <+> ppr scalarWidth)
+                  _ -> pprPanic "intVecOp: invalid vector format" (ppr l <+> ppr scalarWidth1)
             tmp <- getNewRegNat format
-            let op dst x y = toOL [gt format dst x y -- CMGT or CMHI
-                                  ,if max then BSL dst x y else BSL dst y x
+            let op8 dst x' y' = toOL [gt format dst x' y' -- CMGT or CMHI
+                                  ,if max' then BSL dst x' y' else BSL dst y' x'
                                   ]
             return $ Any format $ \dst ->
               code_x `appOL` code_y `appOL`
               if dst == reg_x || dst == reg_y
-                then op (OpReg W128 tmp) (OpReg W128 reg_x) (OpReg W128 reg_y) `snocOL`
+                then op8 (OpReg W128 tmp) (OpReg W128 reg_x) (OpReg W128 reg_y) `snocOL`
                      MOV (OpReg W128 dst) (OpReg W128 tmp)
-                else op (OpReg W128 dst) (OpReg W128 reg_x) (OpReg W128 reg_y)
+                else op8 (OpReg W128 dst) (OpReg W128 reg_x) (OpReg W128 reg_y)
 
           -- The shuffle function serves as an entry point to many instructions.
           -- In the case of ASIMD, possible targets include INS, DUP, EXT,
           -- REV{16,32,64}, ZIP{1,2}, UZP{1,2}, and TRN{1,2}.
-          shuffleOp l scalarWidth is@(i0:_)
+          shuffleOp l scalarWidth2 is@(i0:_)
             | length is == l, all (\i -> 0 <= i && i < 2 * l) is = do
               (reg_x, format_x, code_x) <- getSomeReg x
               (reg_y, format_y, code_y) <- getSomeReg y
               massertPpr (isVecFormat format_x && isVecFormat format_y) $ text "shuffleOp: non-vector"
-              let format = case (l, scalarWidth) of
+              let format = case (l, scalarWidth2) of
                     (16, W8) -> VecFormat 16 FmtInt8
                     (8, W16) -> VecFormat 8 FmtInt16
                     (4, W32) -> VecFormat 4 FmtInt32
                     (2, W64) -> VecFormat 2 FmtInt64
-                    _ -> pprPanic "shuffleOp: invalid vector format" (ppr l <+> ppr scalarWidth)
+                    _ -> pprPanic "shuffleOp: invalid vector format" (ppr l <+> ppr scalarWidth2)
 
               let -- All elements are from one source:
                   -- Returns `Left (\dst src -> insn)` if the operation can be done by one instruction.
                   -- Returns `Right (\dst src -> insns)` if the operation needs multiple instrucitons,
                   -- requesting the caller to use a temporary register if necessary.
                   singleSource :: [Int] -> Either (Reg -> Reg -> Instr) (Reg -> Reg -> OrdList Instr)
-                  singleSource is@(i0:iss)
-                    | is == [0..l-1] = Left $ \dst src1 -> MOV (OpReg W128 dst) (OpReg W128 src1)
+                  singleSource is'@(i0':iss)
+                    | is' == [0..l-1] = Left $ \dst src1 -> MOV (OpReg W128 dst) (OpReg W128 src1)
 
                     -- REV64.16B: 7,6,5,4,3,2,1,0,15,14,13,12,11,10,9,8
-                    | scalarWidth == W8, and $ zipWith (\i j -> i == j + 7 - 2 * (j `rem` 8)) is [0..] =
+                    | scalarWidth2 == W8, and $ zipWith (\i j -> i == j + 7 - 2 * (j `rem` 8)) is' [0..] =
                       Left $ \dst src1 -> REV64 (VecFormat 16 FmtInt8) (OpReg W128 dst) (OpReg W128 src1) -- REV64.16B
 
                     -- REV32.16B: 3,2,1,0,7,6,5,4,...
                     -- REV64.8H: 3,2,1,0,7,6,5,4
-                    | scalarWidth <= W16, and $ zipWith (\i j -> i == j + 3 - 2 * (j `rem` 4)) is [0..] =
-                      case scalarWidth of
+                    | scalarWidth2 <= W16, and $ zipWith (\i j -> i == j + 3 - 2 * (j `rem` 4)) is' [0..] =
+                      case scalarWidth2 of
                         W8 -> Left $ \dst src1 -> REV32 (VecFormat 16 FmtInt8) (OpReg W128 dst) (OpReg W128 src1) -- REV32.16B
                         W16 -> Left $ \dst src1 -> REV64 (VecFormat 8 FmtInt16) (OpReg W128 dst) (OpReg W128 src1) -- REV64.8H
                         _ -> panic "cannot occur"
@@ -1370,8 +1370,8 @@ getRegister' config plat expr
                     -- REV16.16B: 1,0,3,2,5,4,...
                     -- REV32.8H: 1,0,3,2,5,4,7,6
                     -- REV64.4S: 1,0,3,2
-                    | scalarWidth <= W32, and $ zipWith (\i j -> i == j + 1 - 2 * (j `rem` 2)) is [0..] =
-                      case scalarWidth of
+                    | scalarWidth2 <= W32, and $ zipWith (\i j -> i == j + 1 - 2 * (j `rem` 2)) is' [0..] =
+                      case scalarWidth2 of
                         W8 -> Left $ \dst src1 -> REV16 (VecFormat 16 FmtInt8) (OpReg W128 dst) (OpReg W128 src1) -- REV16.16B
                         W16 -> Left $ \dst src1 -> REV32 (VecFormat 8 FmtInt16) (OpReg W128 dst) (OpReg W128 src1) -- REV32.8H
                         W32 -> Left $ \dst src1 -> REV64 (VecFormat 4 FmtInt32) (OpReg W128 dst) (OpReg W128 src1) -- REV64.4S
@@ -1382,8 +1382,8 @@ getRegister' config plat expr
 
                     -- general case
                     | otherwise = Right $ \dst src1 ->
-                      DUP format (OpReg W128 dst) (OpVecLane scalarWidth src1 i0) `consOL`
-                      toOL [ INS format (OpVecLane scalarWidth dst j) (OpVecLane scalarWidth src1 i) | (j, i) <- zip [1..] iss, i /= i0 ]
+                      DUP format (OpReg W128 dst) (OpVecLane scalarWidth2 src1 i0') `consOL`
+                      toOL [ INS format (OpVecLane scalarWidth2 dst j) (OpVecLane scalarWidth2 src1 i) | (j, i) <- zip [1..] iss, i /= i0' ]
 
                   singleSource [] = panic "cannot occur"
 
@@ -1392,39 +1392,39 @@ getRegister' config plat expr
                   -- Returns `Right (\dst src1 src2 -> insns)` if the operation needs multiple instrucitons,
                   -- requesting the caller to use a temporary register if necessary.
                   twoSources :: [Int] -> Either (Reg -> Reg -> Reg -> Instr) (Reg -> Reg -> Reg -> OrdList Instr)
-                  twoSources is@(i0:iss)
+                  twoSources is''@(i0'':iss)
                     -- EXT: k,k+1,..,l-1,l,l+1,..,k+l-1
-                    | is == [i0..i0+l-1] = Left $ \dst src1 src2 ->
-                      EXT (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2) (widthInBytes scalarWidth * i0)
+                    | is'' == [i0''..i0''+l-1] = Left $ \dst src1 src2 ->
+                      EXT (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2) (widthInBytes scalarWidth2 * i0'')
 
                     -- ZIP1: 0,l,1,l+1,..,l/2-1,l+l/2-1
-                    | is == map (\j -> case j `quotRem` 2 of (q,r) -> q + r * l) [0..l-1] =
+                    | is'' == map (\j -> case j `quotRem` 2 of (q,r) -> q + r * l) [0..l-1] =
                       Left $ \dst src1 src2 -> ZIP1 format (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2)
 
                     -- ZIP2: l/2,l+l/2,l/2+1,l+l/2+1,..,l-1,2*l-1
-                    | is == map (\j -> case j `quotRem` 2 of (q,r) -> l `quot` 2 + q + r * l) [0..l-1] =
+                    | is'' == map (\j -> case j `quotRem` 2 of (q,r) -> l `quot` 2 + q + r * l) [0..l-1] =
                       Left $ \dst src1 src2 -> ZIP2 format (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2)
 
                     -- UZP1: 0,2,4,6,..,2*l-2
-                    | is == [0,2..2*l-2] = Left $ \dst src1 src2 -> UZP1 format (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2)
+                    | is'' == [0,2..2*l-2] = Left $ \dst src1 src2 -> UZP1 format (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2)
 
                     -- UZP2: 1,3,5,7,..,2*l-1
-                    | is == [1,3..2*l-1] = Left $ \dst src1 src2 -> UZP2 format (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2)
+                    | is'' == [1,3..2*l-1] = Left $ \dst src1 src2 -> UZP2 format (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2)
 
                     -- TRN1: 0,l,2,l+2,..
-                    | is == map (\j -> j + (j `rem` 2) * (l - 1)) [0..l-1] =
+                    | is'' == map (\j -> j + (j `rem` 2) * (l - 1)) [0..l-1] =
                       Left $ \dst src1 src2 -> TRN1 format (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2)
 
                     -- TRN2: 1,l+1,3,l+3,..
-                    | is == map (\j -> j + (j `rem` 2) * (l - 1) + 1) [0..l-1] =
+                    | is'' == map (\j -> j + (j `rem` 2) * (l - 1) + 1) [0..l-1] =
                       Left $ \dst src1 src2 -> TRN2 format (OpReg W128 dst) (OpReg W128 src1) (OpReg W128 src2)
 
                     -- general case
                     | otherwise = Right $ \dst src1 src2 ->
-                      let getLane i | i < l = OpVecLane scalarWidth src1 i
-                                    | otherwise = OpVecLane scalarWidth src2 (i - l)
-                      in DUP format (OpReg W128 dst) (getLane i0) `consOL`
-                         toOL [ INS format (OpVecLane scalarWidth dst j) (getLane i) | (j, i) <- zip [1..] iss, i /= i0 ]
+                      let getLane i | i < l = OpVecLane scalarWidth2 src1 i
+                                    | otherwise = OpVecLane scalarWidth2 src2 (i - l)
+                      in DUP format (OpReg W128 dst) (getLane i0'') `consOL`
+                         toOL [ INS format (OpVecLane scalarWidth2 dst j) (getLane i) | (j, i) <- zip [1..] iss, i /= i0'' ]
 
                   twoSources [] = panic "cannot occur"
 
@@ -1465,9 +1465,9 @@ getRegister' config plat expr
       case op of
         -- Integer operations
         -- Add/Sub should only be Integer Options.
-        MO_Add w -> intOpImm False UnknownHighBits w (\d x y -> unitOL $ annExpr expr (ADD (intFormat w) d x y)) getArithImm
+        MO_Add w -> intOpImm False UnknownHighBits w (\d lhs rhs -> unitOL $ annExpr expr (ADD (intFormat w) d lhs rhs)) getArithImm
         -- TODO: Handle sub-word case
-        MO_Sub w -> intOpImm False UnknownHighBits w (\d x y -> unitOL $ annExpr expr (SUB (intFormat w) d x y)) getArithImm
+        MO_Sub w -> intOpImm False UnknownHighBits w (\d lhs rhs -> unitOL $ annExpr expr (SUB (intFormat w) d lhs rhs)) getArithImm
 
         -- Note [CSET]
         -- ~~~~~~~~~~~
@@ -1509,13 +1509,13 @@ getRegister' config plat expr
 
         -- N.B. We needn't sign-extend sub-word size (in)equality comparisons
         -- since we don't care about ordering.
-        MO_Eq w     -> bitOpImm w (\d x y -> toOL [ CMP x y, CSET d EQ ]) getArithImm
-        MO_Ne w     -> bitOpImm w (\d x y -> toOL [ CMP x y, CSET d NE ]) getArithImm
+        MO_Eq w     -> bitOpImm w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d EQ ]) getArithImm
+        MO_Ne w     -> bitOpImm w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d NE ]) getArithImm
 
         -- Signed multiply/divide
-        MO_Mul w          -> intOp True UnknownHighBits w (\d x y -> unitOL $ MUL (intFormat w) d x y)
+        MO_Mul w          -> intOp True UnknownHighBits w (\d lhs rhs -> unitOL $ MUL (intFormat w) d lhs rhs)
         MO_S_MulMayOflo w -> do_mul_may_oflo w x y
-        MO_S_Quot w       -> intOp True UnknownHighBits w (\d x y -> unitOL $ SDIV (intFormat w) d x y)
+        MO_S_Quot w       -> intOp True UnknownHighBits w (\d lhs rhs -> unitOL $ SDIV (intFormat w) d lhs rhs)
 
         -- No native rem instruction. So we'll compute the following
         -- Rd  <- Rx / Ry             | 2 <- 7 / 3      -- SDIV Rd Rx Ry
@@ -1525,58 +1525,58 @@ getRegister' config plat expr
         --        '--------------------------'
         -- Note the swap in Rx and Ry.
         MO_S_Rem w -> withTempIntReg w $ \t ->
-                      intOp True UnknownHighBits w (\d x y -> toOL [ SDIV (intFormat w) t x y, MSUB d t y x ])
+                      intOp True UnknownHighBits w (\d lhs rhs -> toOL [ SDIV (intFormat w) t lhs rhs, MSUB d t rhs lhs ])
 
         -- Unsigned multiply/divide
-        MO_U_Quot w -> intOp False CleanHighBits w (\d x y -> unitOL $ UDIV d x y)
+        MO_U_Quot w -> intOp False CleanHighBits w (\d lhs rhs -> unitOL $ UDIV d lhs rhs)
         MO_U_Rem w  -> withTempIntReg w $ \t ->
-                       intOp False CleanHighBits w (\d x y -> toOL [ UDIV t x y, MSUB d t y x ])
+                       intOp False CleanHighBits w (\d lhs rhs -> toOL [ UDIV t lhs rhs, MSUB d t rhs lhs ])
 
         -- Signed comparisons -- see Note [CSET]
-        MO_S_Ge w     -> intOp True CleanHighBits w (\d x y -> toOL [ CMP x y, CSET d SGE ])
-        MO_S_Le w     -> intOp True CleanHighBits w (\d x y -> toOL [ CMP x y, CSET d SLE ])
-        MO_S_Gt w     -> intOp True CleanHighBits w (\d x y -> toOL [ CMP x y, CSET d SGT ])
-        MO_S_Lt w     -> intOp True CleanHighBits w (\d x y -> toOL [ CMP x y, CSET d SLT ])
+        MO_S_Ge w     -> intOp True CleanHighBits w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d SGE ])
+        MO_S_Le w     -> intOp True CleanHighBits w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d SLE ])
+        MO_S_Gt w     -> intOp True CleanHighBits w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d SGT ])
+        MO_S_Lt w     -> intOp True CleanHighBits w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d SLT ])
 
         -- Unsigned comparisons
-        MO_U_Ge w     -> intOpImm False CleanHighBits w (\d x y -> toOL [ CMP x y, CSET d UGE ]) getArithImm
-        MO_U_Le w     -> intOpImm False CleanHighBits w (\d x y -> toOL [ CMP x y, CSET d ULE ]) getArithImm
-        MO_U_Gt w     -> intOpImm False CleanHighBits w (\d x y -> toOL [ CMP x y, CSET d UGT ]) getArithImm
-        MO_U_Lt w     -> intOpImm False CleanHighBits w (\d x y -> toOL [ CMP x y, CSET d ULT ]) getArithImm
+        MO_U_Ge w     -> intOpImm False CleanHighBits w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d UGE ]) getArithImm
+        MO_U_Le w     -> intOpImm False CleanHighBits w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d ULE ]) getArithImm
+        MO_U_Gt w     -> intOpImm False CleanHighBits w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d UGT ]) getArithImm
+        MO_U_Lt w     -> intOpImm False CleanHighBits w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d ULT ]) getArithImm
 
         -- Floating point arithmetic
-        MO_F_Add w   -> floatOp w (\d x y -> unitOL $ ADD (floatFormat w) d x y)
-        MO_F_Sub w   -> floatOp w (\d x y -> unitOL $ SUB (floatFormat w) d x y)
-        MO_F_Mul w   -> floatOp w (\d x y -> unitOL $ MUL (floatFormat w) d x y)
-        MO_F_Quot w  -> floatOp w (\d x y -> unitOL $ SDIV (floatFormat w) d x y)
-        MO_F_Min w   -> floatOp w (\d x y -> unitOL $ FMIN (floatFormat w) d x y)
-        MO_F_Max w   -> floatOp w (\d x y -> unitOL $ FMAX (floatFormat w) d x y)
+        MO_F_Add w   -> floatOp w (\d lhs rhs -> unitOL $ ADD (floatFormat w) d lhs rhs)
+        MO_F_Sub w   -> floatOp w (\d lhs rhs -> unitOL $ SUB (floatFormat w) d lhs rhs)
+        MO_F_Mul w   -> floatOp w (\d lhs rhs -> unitOL $ MUL (floatFormat w) d lhs rhs)
+        MO_F_Quot w  -> floatOp w (\d lhs rhs -> unitOL $ SDIV (floatFormat w) d lhs rhs)
+        MO_F_Min w   -> floatOp w (\d lhs rhs -> unitOL $ FMIN (floatFormat w) d lhs rhs)
+        MO_F_Max w   -> floatOp w (\d lhs rhs -> unitOL $ FMAX (floatFormat w) d lhs rhs)
 
         -- Floating point comparison
-        MO_F_Eq w    -> floatCond w (\d x y -> toOL [ CMP x y, CSET d EQ ])
-        MO_F_Ne w    -> floatCond w (\d x y -> toOL [ CMP x y, CSET d NE ])
+        MO_F_Eq w    -> floatCond w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d EQ ])
+        MO_F_Ne w    -> floatCond w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d NE ])
 
         -- careful with the floating point operations.
         -- SLE is effectively LE or unordered (NaN)
         -- SLT is the same. ULE, and ULT will not return true for NaN.
         -- This is a bit counter-intuitive. Don't let yourself be fooled by
         -- the S/U prefix for floats, it's only meaningful for integers.
-        MO_F_Ge w    -> floatCond w (\d x y -> toOL [ CMP x y, CSET d OGE ])
-        MO_F_Le w    -> floatCond w (\d x y -> toOL [ CMP x y, CSET d OLE ]) -- x <= y <=> y > x
-        MO_F_Gt w    -> floatCond w (\d x y -> toOL [ CMP x y, CSET d OGT ])
-        MO_F_Lt w    -> floatCond w (\d x y -> toOL [ CMP x y, CSET d OLT ]) -- x < y <=> y >= x
+        MO_F_Ge w    -> floatCond w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d OGE ])
+        MO_F_Le w    -> floatCond w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d OLE ]) -- x <= y <=> y > x
+        MO_F_Gt w    -> floatCond w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d OGT ])
+        MO_F_Lt w    -> floatCond w (\d lhs rhs -> toOL [ CMP lhs rhs, CSET d OLT ]) -- x < y <=> y >= x
 
         -- Bitwise operations
-        MO_And   w -> bitOpImm w (\d x y -> unitOL $ AND (intFormat w) d x y) getBitmaskImm
-        MO_Or    w -> bitOpImm w (\d x y -> unitOL $ ORR (intFormat w) d x y) getBitmaskImm
-        MO_Xor   w -> bitOpImm w (\d x y -> unitOL $ EOR (intFormat w) d x y) getBitmaskImm
-        MO_Shl   w -> intOp False UnknownHighBits w (\d x y -> unitOL $ LSL d x y)
-        MO_U_Shr w -> intOp False CleanHighBits w (\d x y -> unitOL $ LSR d x y)
-        MO_S_Shr w -> intOp True  UnknownHighBits w (\d x y -> unitOL $ ASR d x y)
+        MO_And   w -> bitOpImm w (\d lhs rhs -> unitOL $ AND (intFormat w) d lhs rhs) getBitmaskImm
+        MO_Or    w -> bitOpImm w (\d lhs rhs -> unitOL $ ORR (intFormat w) d lhs rhs) getBitmaskImm
+        MO_Xor   w -> bitOpImm w (\d lhs rhs -> unitOL $ EOR (intFormat w) d lhs rhs) getBitmaskImm
+        MO_Shl   w -> intOp False UnknownHighBits w (\d lhs rhs -> unitOL $ LSL d lhs rhs)
+        MO_U_Shr w -> intOp False CleanHighBits w (\d lhs rhs -> unitOL $ LSR d lhs rhs)
+        MO_S_Shr w -> intOp True  UnknownHighBits w (\d lhs rhs -> unitOL $ ASR d lhs rhs)
 
         -- Vector operations
-        MO_V_Add l w      -> intVecOp l w (\fmt d x y -> unitOL $ ADD fmt d x y)
-        MO_V_Sub l w      -> intVecOp l w (\fmt d x y -> unitOL $ SUB fmt d x y)
+        MO_V_Add l w      -> intVecOp l w (\fmt d x35 y35 -> unitOL $ ADD fmt d x35 y35)
+        MO_V_Sub l w      -> intVecOp l w (\fmt d x36 y36 -> unitOL $ SUB fmt d x36 y36)
         MO_V_Mul 2 W64 -> do
           -- There is no vector multiplication for int64x2.
           -- Use scalar fallback.
@@ -1598,29 +1598,29 @@ getRegister' config plat expr
               , DUP (VecFormat 2 FmtInt64) (OpReg W128 dst) (OpReg W64 x_lo)
               , INS (VecFormat 2 FmtInt64) (OpVecLane W64 dst 1) (OpReg W64 x_hi)
               ]
-        MO_V_Mul l w      -> intVecOp l w (\fmt d x y -> unitOL $ MUL fmt d x y)
-        MO_V_And l w      -> intVecOp l w (\_ d x y -> unitOL $ AND (VecFormat 16 FmtInt8) d x y)
-        MO_V_Or l w       -> intVecOp l w (\_ d x y -> unitOL $ ORR (VecFormat 16 FmtInt8) d x y)
-        MO_V_Xor l w      -> intVecOp l w (\_ d x y -> unitOL $ EOR (VecFormat 16 FmtInt8) d x y)
-        MO_VF_And l w     -> floatVecOp l w (\_ d x y -> unitOL $ AND (VecFormat 16 FmtInt8) d x y)
-        MO_VF_Or l w      -> floatVecOp l w (\_ d x y -> unitOL $ ORR (VecFormat 16 FmtInt8) d x y)
-        MO_VF_Xor l w     -> floatVecOp l w (\_ d x y -> unitOL $ EOR (VecFormat 16 FmtInt8) d x y)
-        MO_VF_Add l w     -> floatVecOp l w (\fmt d x y -> unitOL $ ADD fmt d x y)
-        MO_VF_Sub l w     -> floatVecOp l w (\fmt d x y -> unitOL $ SUB fmt d x y)
-        MO_VF_Mul l w     -> floatVecOp l w (\fmt d x y -> unitOL $ MUL fmt d x y)
-        MO_VF_Quot l w    -> floatVecOp l w (\fmt d x y -> unitOL $ SDIV fmt d x y)
+        MO_V_Mul l w      -> intVecOp l w (\fmt d x37 y37 -> unitOL $ MUL fmt d x37 y37)
+        MO_V_And l w      -> intVecOp l w (\_ d x38 y38 -> unitOL $ AND (VecFormat 16 FmtInt8) d x38 y38)
+        MO_V_Or l w       -> intVecOp l w (\_ d x39 y39 -> unitOL $ ORR (VecFormat 16 FmtInt8) d x39 y39)
+        MO_V_Xor l w      -> intVecOp l w (\_ d x40 y40 -> unitOL $ EOR (VecFormat 16 FmtInt8) d x40 y40)
+        MO_VF_And l w     -> floatVecOp l w (\_ d x41 y41 -> unitOL $ AND (VecFormat 16 FmtInt8) d x41 y41)
+        MO_VF_Or l w      -> floatVecOp l w (\_ d x42 y42 -> unitOL $ ORR (VecFormat 16 FmtInt8) d x42 y42)
+        MO_VF_Xor l w     -> floatVecOp l w (\_ d x43 y43 -> unitOL $ EOR (VecFormat 16 FmtInt8) d x43 y43)
+        MO_VF_Add l w     -> floatVecOp l w (\fmt d x44 y44 -> unitOL $ ADD fmt d x44 y44)
+        MO_VF_Sub l w     -> floatVecOp l w (\fmt d x45 y45 -> unitOL $ SUB fmt d x45 y45)
+        MO_VF_Mul l w     -> floatVecOp l w (\fmt d x46 y46 -> unitOL $ MUL fmt d x46 y46)
+        MO_VF_Quot l w    -> floatVecOp l w (\fmt d x47 y47 -> unitOL $ SDIV fmt d x47 y47)
         MO_V_Shuffle l w is -> shuffleOp l w is
         MO_VF_Shuffle l w is -> shuffleOp l w is
         MO_VU_Min l@2 w@W64 -> intVecMinMax l w CMHI False
-        MO_VU_Min l w       -> intVecOp l w (\fmt d x y -> unitOL $ UMIN fmt d x y)
+        MO_VU_Min l w       -> intVecOp l w (\fmt d x48 y48 -> unitOL $ UMIN fmt d x48 y48)
         MO_VU_Max l@2 w@W64 -> intVecMinMax l w CMHI True
-        MO_VU_Max l w       -> intVecOp l w (\fmt d x y -> unitOL $ UMAX fmt d x y)
+        MO_VU_Max l w       -> intVecOp l w (\fmt d x49 y49 -> unitOL $ UMAX fmt d x49 y49)
         MO_VS_Min l@2 w@W64 -> intVecMinMax l w CMGT False
-        MO_VS_Min l w       -> intVecOp l w (\fmt d x y -> unitOL $ SMIN fmt d x y)
+        MO_VS_Min l w       -> intVecOp l w (\fmt d x50 y50 -> unitOL $ SMIN fmt d x50 y50)
         MO_VS_Max l@2 w@W64 -> intVecMinMax l w CMGT True
-        MO_VS_Max l w       -> intVecOp l w (\fmt d x y -> unitOL $ SMAX fmt d x y)
-        MO_VF_Min l w       -> floatVecOp l w (\fmt d x y -> unitOL $ FMIN fmt d x y)
-        MO_VF_Max l w       -> floatVecOp l w (\fmt d x y -> unitOL $ FMAX fmt d x y)
+        MO_VS_Max l w       -> intVecOp l w (\fmt d x51 y51 -> unitOL $ SMAX fmt d x51 y51)
+        MO_VF_Min l w       -> floatVecOp l w (\fmt d x52 y52 -> unitOL $ FMIN fmt d x52 y52)
+        MO_VF_Max l w       -> floatVecOp l w (\fmt d x53 y53 -> unitOL $ FMAX fmt d x53 y53)
 
         MO_V_Extract l w -> do
           platform <- getPlatform
@@ -1705,7 +1705,7 @@ getRegister' config plat expr
             tmp <- getNewRegNat format
             -- FMLA vd, vn, vm: vd := vd + vn * vm
             -- FMLS vd, vn, vm: vd := vd - vn * vm
-            let op d n m a = case var of
+            let op9 d n m a = case var of
                   FMAdd | d == a -> unitOL $ FMLA format d n m
                         | otherwise -> toOL [MOV d a, FMLA format d n m]
                   FNMAdd | d == a -> unitOL $ FMLS format d n m
@@ -1719,9 +1719,9 @@ getRegister' config plat expr
               code_y `appOL`
               code_z `appOL`
               if dst == reg_x || dst == reg_y
-                then op (OpReg W128 tmp) (OpReg W128 reg_x) (OpReg W128 reg_y) (OpReg W128 reg_z) `snocOL`
+                then op9 (OpReg W128 tmp) (OpReg W128 reg_x) (OpReg W128 reg_y) (OpReg W128 reg_z) `snocOL`
                      MOV (OpReg W128 dst) (OpReg W128 tmp)
-                else op (OpReg W128 dst) (OpReg W128 reg_x) (OpReg W128 reg_y) (OpReg W128 reg_z)
+                else op9 (OpReg W128 dst) (OpReg W128 reg_x) (OpReg W128 reg_y) (OpReg W128 reg_z)
 
         MO_V_Insert l w -> do
           platform <- getPlatform
@@ -1772,7 +1772,7 @@ getRegister' config plat expr
                 (pprMachOp op) <+> text "in" <+> (pdoc plat expr)
 
       where
-          float3Op w op = do
+          float3Op w op10 = do
             (reg_fx, format_x, code_fx) <- getFloatReg x
             (reg_fy, format_y, code_fy) <- getFloatReg y
             (reg_fz, format_z, code_fz) <- getFloatReg z
@@ -1783,14 +1783,14 @@ getRegister' config plat expr
                 code_fx `appOL`
                 code_fy `appOL`
                 code_fz `appOL`
-                op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy) (OpReg w reg_fz)
+                op10 (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy) (OpReg w reg_fz)
 
     CmmMachOp _op _xs
       -> pprPanic "getRegister' (variadic CmmMachOp): " (pdoc plat expr)
 
   where
     isNbitEncodeable :: Int -> Integer -> Bool
-    isNbitEncodeable n_bits i = let shift = n_bits - 1 in (-1 `shiftL` shift) <= i && i < (1 `shiftL` shift)
+    isNbitEncodeable n_bits i = let shift' = n_bits - 1 in (-1 `shiftL` shift') <= i && i < (1 `shiftL` shift')
 
     -- N.B. MUL does not set the overflow flag.
     -- These implementations are based on output from GCC 11.
@@ -1866,19 +1866,19 @@ isAArch64Bitmask width n =
   where
     -- Check whether @n@ can be represented as a subpattern of the given
     -- width.
-    check width
+    check width'
       | hasOneRun subpat =
-          let n' = fromIntegral (mkPat width subpat)
+          let n' = fromIntegral (mkPat width' subpat)
           in n == n'
       | otherwise = False
       where
         subpat :: Word64
-        subpat = fromIntegral (n .&. (bit width - 1))
+        subpat = fromIntegral (n .&. (bit width' - 1))
 
     -- Construct a bit-pattern from a repeated subpatterns the given width.
     mkPat :: Int -> Word64 -> Word64
-    mkPat width subpat =
-        foldl' (.|.) 0 [ subpat `shiftL` p | p <- [0, width..63] ]
+    mkPat width'' subpat =
+        foldl' (.|.) 0 [ subpat `shiftL` p | p <- [0, width''..63] ]
 
     -- Does the given number's bit representation match the regular expression
     -- @0*1*0*@?
@@ -2759,11 +2759,11 @@ genCCall target dest_regs arg_regs = do
           | [p_reg] <- arg_regs
           , [dst_reg] <- dest_regs -> do
               (p, _fmt_p, code_p) <- getSomeReg p_reg
-              platform <- getPlatform
+              platform' <- getPlatform
               let instr = case ord of
                       MemOrderRelaxed -> LDR
                       _               -> LDAR
-                  dst = getRegisterReg platform (CmmLocal dst_reg)
+                  dst = getRegisterReg platform' (CmmLocal dst_reg)
                   code =
                     code_p `snocOL`
                     instr (intFormat w) (OpReg w dst) (OpAddr $ AddrReg p)
@@ -2797,10 +2797,10 @@ genCCall target dest_regs arg_regs = do
     mkCCall :: FastString -> NatM InstrBlock
     mkCCall name = do
       config <- getConfig
-      target <- cmmMakeDynamicReference config CallReference $
+      target' <- cmmMakeDynamicReference config CallReference $
           mkForeignLabel name ForeignLabelInThisPackage IsFunction
       let cconv = ForeignConvention CCallConv [NoHint] [NoHint] CmmMayReturn
-      genCCall (ForeignTarget target cconv) dest_regs arg_regs
+      genCCall (ForeignTarget target' cconv) dest_regs arg_regs
 
     -- TODO: Optimize using paired stores and loads (STP, LDP). It is
     -- automatically done by the allocator for us. However it's not optimal,
@@ -2909,37 +2909,37 @@ genCCall target dest_regs arg_regs = do
     passArguments pack [] [] ((r, format, _hint, code_r):args) stackSpace accumRegs accumCode = do
       let w = formatToWidth format
           bytes = widthInBits w `div` 8
-          space = if pack then bytes else 8
-          stackSpace' | pack && stackSpace `mod` space /= 0 = stackSpace + space - (stackSpace `mod` space)
+          space' = if pack then bytes else 8
+          stackSpace' | pack && stackSpace `mod` space' /= 0 = stackSpace + space' - (stackSpace `mod` space')
                       | otherwise                           = stackSpace
           str = STR format (OpReg w r) (OpAddr (AddrRegImm (regSingle 31) (ImmInt stackSpace')))
           stackCode = code_r `snocOL`
                       ann (text "Pass argument (size " <> ppr w <> text ") on the stack: " <> ppr r) str
-      passArguments pack [] [] args (stackSpace'+space) accumRegs (stackCode `appOL` accumCode)
+      passArguments pack [] [] args (stackSpace'+space') accumRegs (stackCode `appOL` accumCode)
 
     -- Still have fpRegs left, but want to pass a GP argument. Must be passed on the stack then.
     passArguments pack [] fpRegs ((r, format, _hint, code_r):args) stackSpace accumRegs accumCode | isIntFormat format = do
       let w = formatToWidth format
           bytes = widthInBits w `div` 8
-          space = if pack then bytes else 8
-          stackSpace' | pack && stackSpace `mod` space /= 0 = stackSpace + space - (stackSpace `mod` space)
+          space'' = if pack then bytes else 8
+          stackSpace' | pack && stackSpace `mod` space'' /= 0 = stackSpace + space'' - (stackSpace `mod` space'')
                       | otherwise                           = stackSpace
           str = STR format (OpReg w r) (OpAddr (AddrRegImm (regSingle 31) (ImmInt stackSpace')))
           stackCode = code_r `snocOL`
                       ann (text "Pass argument (size " <> ppr w <> text ") on the stack: " <> ppr r) str
-      passArguments pack [] fpRegs args (stackSpace'+space) accumRegs (stackCode `appOL` accumCode)
+      passArguments pack [] fpRegs args (stackSpace'+space'') accumRegs (stackCode `appOL` accumCode)
 
     -- Still have gpRegs left, but want to pass a FP argument. Must be passed on the stack then.
     passArguments pack gpRegs [] ((r, format, _hint, code_r):args) stackSpace accumRegs accumCode | isFloatFormat format || isVecFormat format = do
       let w = formatToWidth format
           bytes = widthInBits w `div` 8
-          space = if pack then bytes else 8
-          stackSpace' | pack && stackSpace `mod` space /= 0 = stackSpace + space - (stackSpace `mod` space)
+          space1 = if pack then bytes else 8
+          stackSpace' | pack && stackSpace `mod` space1 /= 0 = stackSpace + space1 - (stackSpace `mod` space1)
                       | otherwise                           = stackSpace
           str = STR format (OpReg w r) (OpAddr (AddrRegImm (regSingle 31) (ImmInt stackSpace')))
           stackCode = code_r `snocOL`
                       ann (text "Pass argument (size " <> ppr w <> text ") on the stack: " <> ppr r) str
-      passArguments pack gpRegs [] args (stackSpace'+space) accumRegs (stackCode `appOL` accumCode)
+      passArguments pack gpRegs [] args (stackSpace'+space1) accumRegs (stackCode `appOL` accumCode)
 
     passArguments _ _ _ _ _ _ _ = pprPanic "passArguments" (text "invalid state")
 
@@ -3058,10 +3058,10 @@ makeFarBranches {- only used when debugging -} _platform statics basic_blocks = 
     replace_jump :: LabelMap Int -> Int -> Instr -> UniqDSM (Int, [Instr])
     replace_jump !m !pos instr = do
       case instr of
-        ANN ann instr -> do
-          replace_jump m pos instr >>= \case
+        ANN ann' instr'' -> do
+          replace_jump m pos instr'' >>= \case
             (idx,instr':instrs') ->
-              pure (idx, ANN ann instr':instrs')
+              pure (idx, ANN ann' instr':instrs')
             (idx,[]) -> pprPanic "replace_jump" (text "empty return list for " <+> ppr idx)
         BCOND cond t
           -> case target_in_range m t pos of
@@ -3071,9 +3071,9 @@ makeFarBranches {- only used when debugging -} _platform statics basic_blocks = 
                 pure (pos+long_bc_jump_size, fromOL jmp_code)
         CBZ op t -> long_zero_jump op t EQ
         CBNZ op t -> long_zero_jump op t NE
-        instr
-          | isMetaInstr instr -> pure (pos,[instr])
-          | otherwise -> pure (pos+1, [instr])
+        instr1
+          | isMetaInstr instr1 -> pure (pos,[instr1])
+          | otherwise -> pure (pos+1, [instr1])
 
       where
         -- cmp_op: EQ = CBZ, NEQ = CBNZ
@@ -3116,13 +3116,13 @@ makeFarBranches {- only used when debugging -} _platform statics basic_blocks = 
     instr_pos :: (Int, LabelMap Int) -> Instr -> (Int, LabelMap Int)
     instr_pos (pos, m) instr =
       case instr of
-        ANN _ann instr -> instr_pos (pos, m) instr
+        ANN _ann instr2 -> instr_pos (pos, m) instr2
         NEWBLOCK _bid -> panic "mkFarBranched - unexpected NEWBLOCK" -- At this point there should be no NEWBLOCK
                                                                      -- in the instruction stream
                                                                      -- (pos, mapInsert bid pos m)
         COMMENT{} -> (pos, m)
-        instr
-          | Just jump_size <- is_expandable_jump instr -> (pos+jump_size, m)
+        instr3
+          | Just jump_size <- is_expandable_jump instr3 -> (pos+jump_size, m)
           | otherwise -> (pos+1, m)
 
     infoTblSize_maybe bid =

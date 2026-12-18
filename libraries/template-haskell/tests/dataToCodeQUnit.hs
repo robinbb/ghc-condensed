@@ -28,7 +28,7 @@ foo = $$(do
       | otherwise  = x
      where
       dataCast = fromConstr . toConstr
-      x ~= y = toConstr x == toConstr y
+      x' ~= y = toConstr x' == toConstr y
   dataToCodeQ (fmap (liftDataTyped . flipBool) . selectBool) (False, True)
  )
 bar = (True, False)

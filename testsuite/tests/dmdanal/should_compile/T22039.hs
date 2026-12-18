@@ -63,7 +63,7 @@ f Left{} = 0
 f e = blarg (unsafeCoerce e)
 
 blurg :: (Int -> Int) -> Int
-blurg f = f 42
+blurg f' = f' 42
 {-# NOINLINE blurg #-}
 
 g :: Either Int Int -> Int

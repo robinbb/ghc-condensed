@@ -108,14 +108,14 @@ addTicksToBinds
         -> IO (LHsBinds GhcTc, Maybe (FilePath, SizedSeq Tick, SizedSeq Tick))
 
 addTicksToBinds logger cfg
-                mod mod_loc exports tyCons insts binds
+                mod' mod_loc exports tyCons insts binds
   | let passes = ticks_passes cfg
   , not (null passes)
   , Just orig_file <- ml_hs_file mod_loc = do
 
      let  orig_file2 = guessSourceFile binds orig_file
 
-          tickPass tickish (binds,st) =
+          tickPass tickish (binds'',st'') =
             let env = TTE
                       { fileName     = mkFastString orig_file2
                       , declPath     = []
@@ -130,16 +130,16 @@ addTicksToBinds logger cfg
                                                              UnhelpfulSpan{} -> Nothing)
                                                 tyCons
                       , density      = mkDensity tickish $ ticks_profAuto cfg
-                      , this_mod     = mod
+                      , this_mod     = mod'
                       , tickishType  = tickish
                       , recSelBinds  = emptyVarEnv
                       , instMeths    = emptyVarEnv
                       , instTicks    = emptyNameEnv
                       }
-                addTick = do
+                addTick' = do
                   instTicks <- allocInstTicks insts
-                  withEnv (\e -> e{ instTicks }) $ addTickLHsBinds binds
-                (binds',_,st') = unTM addTick env st
+                  withEnv (\e -> e{ instTicks }) $ addTickLHsBinds binds''
+                (binds',_,st') = unTM addTick' env st''
             in (binds', st')
 
           (binds1,st) = foldr tickPass (binds, initTTState) passes
@@ -274,23 +274,23 @@ addTickLHsBind (L pos (XHsBindsLR bind@(AbsBinds { abs_binds = binds
                         | ABE{ abe_poly, abe_mono } <- abs_exports
                         , Just dfun <- [instMeth abe_poly] ] }
      where instMeth (idDetails -> InstMethId dfun) = Just dfun
-           instMeth id = lookupVarEnv (instMeths env) id
+           instMeth id' = lookupVarEnv (instMeths env) id'
 
-addTickLHsBind (L pos (funBind@(FunBind { fun_id = L _ id, fun_matches = matches }))) = do
-  let name = getOccString id
+addTickLHsBind (L pos (funBind@(FunBind { fun_id = L _ id', fun_matches = matches }))) = do
+  let name = getOccString id'
   decl_path <- getPathEntry
   density <- getDensity
   env <- getEnv
 
   -- See Note [inline sccs]
-  let inline   = isInlinePragma (idInlinePragma id)
-                 || id `elemVarSet` inlines env
+  let inline   = isInlinePragma (idInlinePragma id')
+                 || id' `elemVarSet` inlines env
 
   -- See Note [inline sccs]
   case tickishType env of { ProfNotes | inline -> return (L pos funBind); _ -> do
 
   -- See Note [Record-selector ticks]
-  selTicks <- recSelTick id
+  selTicks <- recSelTick id'
   case selTicks of { Just ticks -> tick_rec_sel ticks; _ -> do
 
   (fvs, mg) <-
@@ -308,13 +308,13 @@ addTickLHsBind (L pos (funBind@(FunBind { fun_id = L _ id, fun_matches = matches
                   -- A binding is a "simple pattern binding" if it is a
                   -- funbind with zero patterns
       toplev = null decl_path
-      exported = idName id `elemNameSet` exported_names
+      exported = idName id' `elemNameSet` exported_names
 
   -- See Note [Instance Method Coverage].
   -- We only exclude generated instance methods for now, not generated code in
   -- general, whose coverage semantics may need to be considered separately.
   let generatedInstMeth = tickishType env == HpcTicks
-        && id `elemVarEnv` instMeths env
+        && id' `elemVarEnv` instMeths env
         && isGenerated (mg_origin (mg_ext matches))
 
   tick <- if not generatedInstMeth
@@ -326,7 +326,7 @@ addTickLHsBind (L pos (funBind@(FunBind { fun_id = L _ id, fun_matches = matches
                 return Nothing
 
   -- See Note [Instance Method Coverage].
-  instTick <- instMethTick id
+  instTick <- instMethTick id'
 
   let mbCons = maybe Prelude.id (:)
   return $ L pos $ funBind { fun_matches = mg
@@ -575,8 +575,8 @@ addBinTickLHsExpr boxLabel e@(L pos e0)
 
 addTickHsExpr :: HsExpr GhcTc -> TM (HsExpr GhcTc)
 -- See Note [Record-selector ticks]
-addTickHsExpr e@(HsVar _ (L _ id)) =
-    freeVar id >> recSelTick id >>= pure . maybe e wrap
+addTickHsExpr e@(HsVar _ (L _ id')) =
+    freeVar id' >> recSelTick id' >>= pure . maybe e wrap
   where wrap = foldr (\tick -> XExpr . HsTick tick . noLocA) e
 addTickHsExpr e@(HsIPVar {})            = return e
 addTickHsExpr e@(HsOverLit {})          = return e
@@ -701,7 +701,7 @@ addTickHsExpr (XExpr (HsTick t e)) =
 addTickHsExpr (XExpr (HsBinTick t0 t1 e)) =
         liftM (XExpr . HsBinTick t0 t1) (addTickLHsExprNever e)
 
-addTickHsExpr e@(XExpr (HsRecSelTc (FieldOcc _ id)))   = do freeVar (unLoc id); return e
+addTickHsExpr e@(XExpr (HsRecSelTc (FieldOcc _ id')))   = do freeVar (unLoc id'); return e
 
 addTickHsExpr (HsDo srcloc cxt (L l stmts))
   = do { (stmts', _) <- addTickLStmts' forQual stmts (return ())
@@ -791,8 +791,8 @@ addTickGRHSBody isOneOfMany isLambda isDoExp expr@(L pos e0) = do
 addTickLStmts :: (Maybe (Bool -> BoxLabel)) -> [ExprLStmt GhcTc]
               -> TM [ExprLStmt GhcTc]
 addTickLStmts isGuard stmts = do
-  (stmts, _) <- addTickLStmts' isGuard stmts (return ())
-  return stmts
+  (stmts', _) <- addTickLStmts' isGuard stmts (return ())
+  return stmts'
 
 addTickLStmts' :: (Maybe (Bool -> BoxLabel)) -> [ExprLStmt GhcTc] -> TM a
                -> TM ([ExprLStmt GhcTc], a)
@@ -907,9 +907,9 @@ addTickHsRecordBinds (HsRecFields x fields dd)
 
 addTickHsRecField :: LHsFieldBind GhcTc id (LHsExpr GhcTc)
                   -> TM (LHsFieldBind GhcTc id (LHsExpr GhcTc))
-addTickHsRecField (L l (HsFieldBind x id expr pun))
+addTickHsRecField (L l (HsFieldBind x id' expr pun))
         = do { expr' <- addTickLHsExpr expr
-             ; return (L l (HsFieldBind x id expr' pun)) }
+             ; return (L l (HsFieldBind x id' expr' pun)) }
 
 addTickArithSeqInfo :: ArithSeqInfo GhcTc -> TM (ArithSeqInfo GhcTc)
 addTickArithSeqInfo (From e1) =
@@ -1067,9 +1067,9 @@ getFreeVars (TM m)
   = TM $ \ env st -> case m env st of (a, fv, st') -> ((fv,a), fv, st')
 
 freeVar :: Id -> TM ()
-freeVar id = TM $ \ env st ->
-                if id `elemVarSet` inScope env
-                   then ((), unitOccEnv (nameOccName (idName id)) id, st)
+freeVar id' = TM $ \ env st ->
+                if id' `elemVarSet` inScope env
+                   then ((), unitOccEnv (nameOccName (idName id')) id', st)
                    else ((), noFVs, st)
 
 addPathEntry :: String -> TM a -> TM a
@@ -1130,7 +1130,7 @@ allocInstTicks insts =
 
 -- See Note [Instance Method Coverage].
 instMethTick :: Id -> TM (Maybe CoreTickish)
-instMethTick id = getEnv <&> \e -> lookupVarEnv (instMeths e) id >>= lookupNameEnv (instTicks e)
+instMethTick id' = getEnv <&> \e -> lookupVarEnv (instMeths e) id' >>= lookupNameEnv (instTicks e)
 
 -- the tick application inherits the source position of its
 -- expression argument to support nested box allocations
@@ -1150,10 +1150,10 @@ allocTickBox boxLabel countEntries topOnly pos m
       return (this_loc (XExpr $ HsTick tickish $ this_loc e))
 
 recSelTick :: Id -> TM (Maybe [CoreTickish])
-recSelTick id = ifTickish HpcTicks maybe_tick (pure Nothing)
+recSelTick id' = ifTickish HpcTicks maybe_tick (pure Nothing)
   where
     maybe_tick = getEnv >>=
-      maybe (pure Nothing) tick_all . (`lookupVarEnv` id) . recSelBinds
+      maybe (pure Nothing) tick_all . (`lookupVarEnv` id') . recSelBinds
     tick_all = fmap (Just . catMaybes) . mapM tick . dVarSetElems
     tick sel = getState >>=
       maybe (alloc sel) (pure . Just) . (`lookupVarEnv` sel) . recSelTicks

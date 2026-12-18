@@ -153,7 +153,7 @@ jsRegsFromR2 = NE.tail (expectNonEmpty jsRegsFromR1)
 
 -- | List of registers, starting from given reg as JExpr
 jsRegsFrom :: StgReg -> [JStgExpr]
-jsRegsFrom (StgReg n) = drop n jsRegsFromR1
+jsRegsFrom (StgReg n') = drop n' jsRegsFromR1
 
 -- | High register
 highReg :: Int -> JStgExpr
@@ -179,7 +179,7 @@ lowRegsIdents = map reg_to_ident lowRegs
 
 retRegs :: [Ident]
 retRegs = [name . mkFastStringByteString
-           $ hdB <> BSC.pack (map toLower $ show n) | n <- enumFrom Ret1]
+           $ hdB <> BSC.pack (map toLower $ show n') | n' <- enumFrom Ret1]
 
 -- cache JExpr representing StgRet
 rets :: Array StgRet JStgExpr

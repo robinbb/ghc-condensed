@@ -93,7 +93,7 @@ basicBlockCodeGen ::
 basicBlockCodeGen block = do
   config <- getConfig
   let (_, nodes, tail) = blockSplit block
-      id = entryLabel block
+      id' = entryLabel block
       stmts = blockToList nodes
 
       header_comment_instr
@@ -123,25 +123,25 @@ basicBlockCodeGen block = do
       -- stream into basic blocks again. Also, we extract LDATAs here too.
       (top, other_blocks, statics) = foldrOL mkBlocks ([], [], []) instrs
 
-  return (BasicBlock id top : other_blocks, statics)
+  return (BasicBlock id' top : other_blocks, statics)
   where
     genLocInstrs :: NatM (OrdList Instr)
     genLocInstrs = do
       dbg <- getDebugBlock (entryLabel block)
       case dblSourceTick =<< dbg of
-        Just (SourceNote span name) ->
+        Just (SourceNote span' name) ->
           do
-            fileId <- getFileId (srcSpanFile span)
-            let line = srcSpanStartLine span; col = srcSpanStartCol span
-            pure $ unitOL $ LOCATION fileId line col name
+            fileId <- getFileId (srcSpanFile span')
+            let line' = srcSpanStartLine span'; col = srcSpanStartCol span'
+            pure $ unitOL $ LOCATION fileId line' col name
         _ -> pure nilOL
 
 mkBlocks ::
   Instr ->
   ([Instr], [GenBasicBlock Instr], [GenCmmDecl RawCmmStatics h g]) ->
   ([Instr], [GenBasicBlock Instr], [GenCmmDecl RawCmmStatics h g])
-mkBlocks (NEWBLOCK id) (instrs, blocks, statics) =
-  ([], BasicBlock id instrs : blocks, statics)
+mkBlocks (NEWBLOCK id') (instrs, blocks, statics) =
+  ([], BasicBlock id' instrs : blocks, statics)
 mkBlocks (LDATA sec dat) (instrs, blocks, statics) =
   (instrs, blocks, CmmData sec dat : statics)
 mkBlocks instr (instrs, blocks, statics) =
@@ -293,7 +293,7 @@ stmtToInstrs stmt = do
         where ty = cmmExprType platform src
               format = cmmTypeFormat ty
 
-    CmmBranch id          -> genBranch id
+    CmmBranch id'          -> genBranch id'
 
     --We try to arrange blocks such that the likely branch is the fallthrough
     --in GHC.Cmm.ContFlowOpt. So we can assume the condition is likely false here.
@@ -347,8 +347,8 @@ getSomeReg expr = do
   r <- getRegister expr
   case r of
     Any rep code -> do
-        tmp <- getNewRegNat rep
-        return (tmp, rep, code tmp)
+        tmp' <- getNewRegNat rep
+        return (tmp', rep, code tmp')
     Fixed rep reg code ->
         return (reg, rep, code)
 
@@ -362,14 +362,14 @@ getFloatReg expr = do
   r <- getRegister expr
   case r of
     Any rep code | isFloatFormat rep -> do
-      tmp <- getNewRegNat rep
-      return (tmp, rep, code tmp)
+      tmp' <- getNewRegNat rep
+      return (tmp', rep, code tmp')
     Any II32 code -> do
-      tmp <- getNewRegNat FF32
-      return (tmp, FF32, code tmp)
+      tmp'' <- getNewRegNat FF32
+      return (tmp'', FF32, code tmp'')
     Any II64 code -> do
-      tmp <- getNewRegNat FF64
-      return (tmp, FF64, code tmp)
+      tmp1 <- getNewRegNat FF64
+      return (tmp1, FF64, code tmp1)
     Any _w _code -> do
       config <- getConfig
       pprPanic "can't do getFloatReg on" (pdoc (ncgPlatform config) expr)
@@ -479,18 +479,18 @@ getRegister' config plat expr =
           pure (Any (floatFormat w) (\dst -> unitOL $ annExpr expr (MOV (OpReg w dst) op)))
 
         CmmFloat f LitFloat -> do
-          let word = castFloatToWord32 (litFloatingToHostFloat f)
-          tmp <- getNewRegNat (intFormat W32)
+          let word' = castFloatToWord32 (litFloatingToHostFloat f)
+          tmp' <- getNewRegNat (intFormat W32)
           return (Any (floatFormat W32) (\dst -> toOL [ annExpr expr
-                                                      $ MOV (OpReg W32 tmp) (OpImm (ImmInteger (fromIntegral word)))
-                                                      , MOV (OpReg W32 dst) (OpReg W32 tmp)
+                                                      $ MOV (OpReg W32 tmp') (OpImm (ImmInteger (fromIntegral word')))
+                                                      , MOV (OpReg W32 dst) (OpReg W32 tmp')
                                                       ]))
         CmmFloat f LitDouble -> do
-          let word = castDoubleToWord64 (litFloatingToHostDouble f)
-          tmp <- getNewRegNat (intFormat W64)
+          let word'' = castDoubleToWord64 (litFloatingToHostDouble f)
+          tmp'' <- getNewRegNat (intFormat W64)
           return (Any (floatFormat W64) (\dst -> toOL [ annExpr expr
-                                                      $ MOV (OpReg W64 tmp) (OpImm (ImmInteger (fromIntegral word)))
-                                                      , MOV (OpReg W64 dst) (OpReg W64 tmp)
+                                                      $ MOV (OpReg W64 tmp'') (OpImm (ImmInteger (fromIntegral word'')))
+                                                      , MOV (OpReg W64 dst) (OpReg W64 tmp'')
                                                       ]))
 
         CmmVec _lits -> pprPanic "getRegister' (CmmLit:CmmVec): " (pdoc plat expr)
@@ -549,11 +549,11 @@ getRegister' config plat expr =
         width = typeWidth (cmmRegType reg)
     CmmRegOff reg off -> do
       (off_r, _off_format, off_code) <- getSomeReg $ CmmLit (CmmInt (fromIntegral off) width)
-      (reg, _format, code) <- getSomeReg $ CmmReg reg
+      (reg', _format, code) <- getSomeReg $ CmmReg reg
       return $ Any (intFormat width) ( \dst ->
                                         off_code `appOL`
                                         code `snocOL`
-                                        ADD (OpReg W64 dst) (OpReg width reg) (OpReg width off_r)
+                                        ADD (OpReg W64 dst) (OpReg width reg') (OpReg width off_r)
                                      )
       where
         width = typeWidth (cmmRegType reg)
@@ -577,7 +577,7 @@ getRegister' config plat expr =
           ann (text "not") (NOR (OpReg W64 dst) (OpReg W64 reg) zero) `appOL`
           truncateReg W64 w dst
 
-        MO_S_Neg w -> negate code w reg
+        MO_S_Neg w -> negate' code w reg
         MO_F_Neg w -> return $ Any (floatFormat w) (\dst -> code `snocOL` FNEG (OpReg w dst) (OpReg w reg))
 
         -- Floating convertion oprations
@@ -589,12 +589,12 @@ getRegister' config plat expr =
 
         -- Float -> Signed int
         MO_FS_Truncate from to | from == W32 -> do
-            tmp <- getNewRegNat FF32
-            return $ Any (intFormat to) (\dst -> code `snocOL` FCVTZS (OpReg to dst) (OpReg from tmp) (OpReg from reg))
+            tmp3 <- getNewRegNat FF32
+            return $ Any (intFormat to) (\dst -> code `snocOL` FCVTZS (OpReg to dst) (OpReg from tmp3) (OpReg from reg))
 
         MO_FS_Truncate from to | from == W64-> do
-            tmp <- getNewRegNat FF64
-            return $ Any (intFormat to) (\dst -> code `snocOL` FCVTZS (OpReg to dst) (OpReg from tmp) (OpReg from reg))
+            tmp4 <- getNewRegNat FF64
+            return $ Any (intFormat to) (\dst -> code `snocOL` FCVTZS (OpReg to dst) (OpReg from tmp4) (OpReg from reg))
 
         -- unsigned int -> unsigned int
         MO_UU_Conv from to -> return $ Any (intFormat to) (\dst ->
@@ -613,7 +613,7 @@ getRegister' config plat expr =
         x -> pprPanic ("getRegister' (monadic CmmMachOp): " ++ show x) (pdoc plat expr)
       where
         -- In the case of 32- or 16- or 8-bit values we need to sign-extend to 64-bits
-        negate code w reg
+        negate' code w reg
           | w `elem` [W8, W16] = do
             return $ Any (intFormat w) $ \dst ->
                 code `snocOL`
@@ -816,21 +816,21 @@ getRegister' config plat expr =
 
         CmmLit (CmmInt n _) | w `elem` [W8, W16, W32] -> do
           (reg_x, _format_x, code_x) <- getSomeReg x
-          tmp <- getNewRegNat II64
+          tmp5 <- getNewRegNat II64
           return $ Any (intFormat w) (\dst ->
                                        code_x `appOL`
                                        truncateReg w W64 reg_x `snocOL`
-                                       annExpr expr (MOV (OpReg W64 tmp) (OpImm (ImmInteger n))) `snocOL`
-                                       AND (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp)
+                                       annExpr expr (MOV (OpReg W64 tmp5) (OpImm (ImmInteger n))) `snocOL`
+                                       AND (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp5)
                                      )
 
         CmmLit (CmmInt n _) -> do
           (reg_x, _format_x, code_x) <- getSomeReg x
-          tmp <- getNewRegNat II64
+          tmp6 <- getNewRegNat II64
           return $ Any (intFormat w) (\dst ->
                                         code_x `snocOL`
-                                        annExpr expr (MOV (OpReg W64 tmp) (OpImm (ImmInteger  n))) `snocOL`
-                                        AND (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp)
+                                        annExpr expr (MOV (OpReg W64 tmp6) (OpImm (ImmInteger  n))) `snocOL`
+                                        AND (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp6)
                                      )
 
         _ | w `elem` [W8, W16, W32] -> do
@@ -870,21 +870,21 @@ getRegister' config plat expr =
 
         CmmLit (CmmInt n _) | w `elem` [W8, W16, W32] -> do
           (reg_x, _format_x, code_x) <- getSomeReg x
-          tmp <- getNewRegNat II64
+          tmp7 <- getNewRegNat II64
           return $ Any (intFormat w) (\dst ->
                                        code_x `appOL`
                                        truncateReg w W64 reg_x `snocOL`
-                                       annExpr expr (MOV (OpReg W64 tmp) (OpImm (ImmInteger n))) `snocOL`
-                                       OR (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp)
+                                       annExpr expr (MOV (OpReg W64 tmp7) (OpImm (ImmInteger n))) `snocOL`
+                                       OR (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp7)
                                      )
 
         CmmLit (CmmInt n _) -> do
           (reg_x, _format_x, code_x) <- getSomeReg x
-          tmp <- getNewRegNat II64
+          tmp8 <- getNewRegNat II64
           return $ Any (intFormat w) (\dst ->
                                         code_x `snocOL`
-                                        annExpr expr (MOV (OpReg W64 tmp) (OpImm (ImmInteger  n))) `snocOL`
-                                        OR (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp)
+                                        annExpr expr (MOV (OpReg W64 tmp8) (OpImm (ImmInteger  n))) `snocOL`
+                                        OR (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp8)
                                      )
 
         _ | w `elem` [W8, W16, W32] -> do
@@ -924,21 +924,21 @@ getRegister' config plat expr =
 
         CmmLit (CmmInt n _) | w `elem` [W8, W16, W32] -> do
           (reg_x, _format_x, code_x) <- getSomeReg x
-          tmp <- getNewRegNat II64
+          tmp9 <- getNewRegNat II64
           return $ Any (intFormat w) (\dst ->
                                        code_x `appOL`
                                        truncateReg w W64 reg_x `snocOL`
-                                       annExpr expr (MOV (OpReg W64 tmp) (OpImm (ImmInteger n))) `snocOL`
-                                       XOR (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp)
+                                       annExpr expr (MOV (OpReg W64 tmp9) (OpImm (ImmInteger n))) `snocOL`
+                                       XOR (OpReg W64 dst) (OpReg W64 reg_x) (OpReg W64 tmp9)
                                      )
 
         CmmLit (CmmInt n _) -> do
           (reg_x, _format_x, code_x) <- getSomeReg x
-          tmp <- getNewRegNat II64
+          tmp10 <- getNewRegNat II64
           return $ Any (intFormat w) (\dst ->
                                         code_x `snocOL`
-                                        annExpr expr (MOV (OpReg W64 tmp) (OpImm (ImmInteger  n))) `snocOL`
-                                        XOR (OpReg W64 dst) (OpReg w reg_x) (OpReg W64 tmp)
+                                        annExpr expr (MOV (OpReg W64 tmp10) (OpImm (ImmInteger  n))) `snocOL`
+                                        XOR (OpReg W64 dst) (OpReg w reg_x) (OpReg W64 tmp10)
                                      )
 
         _ | w `elem` [W8, W16, W32] -> do
@@ -1196,7 +1196,7 @@ getRegister' config plat expr =
           -- In the case of 8-, 16- and 32-bit signed arithmetic we must first
           -- sign-extend all arguments to 64-bits.
           -- TODO: can be simplified.
-          intOp is_signed w op = do
+          intOp is_signed w op' = do
               -- compute x<m> <- x
               -- compute x<o> <- y
               -- <OP> x<n>, x<m>, x<o>
@@ -1213,7 +1213,7 @@ getRegister' config plat expr =
                       -- zero-extend both operands
                       truncateReg (formatToWidth format_x) w' reg_x `appOL`
                       truncateReg (formatToWidth format_y) w' reg_y `snocOL`
-                      op (OpReg w' dst) (OpReg w' reg_x) (OpReg w' reg_y) `appOL`
+                      op' (OpReg w' dst) (OpReg w' reg_x) (OpReg w' reg_y) `appOL`
                       truncateReg w' w dst -- truncate back to the operand's original width
                 else return $ Any (intFormat w) $ \dst ->
                       code_x `appOL`
@@ -1221,56 +1221,56 @@ getRegister' config plat expr =
                       -- sign-extend both operands
                       signExtend (formatToWidth format_x) W64 reg_x reg_x `appOL`
                       signExtend (formatToWidth format_x) W64 reg_y reg_y `snocOL`
-                      op (OpReg w' dst) (OpReg w' reg_x) (OpReg w' reg_y) `appOL`
+                      op' (OpReg w' dst) (OpReg w' reg_x) (OpReg w' reg_y) `appOL`
                       truncateReg w' w dst -- truncate back to the operand's original width
 
-          floatOp w op = do
+          floatOp w op'' = do
             (reg_fx, format_x, code_fx) <- getFloatReg x
             (reg_fy, format_y, code_fy) <- getFloatReg y
             massertPpr (isFloatFormat format_x && isFloatFormat format_y) $ text "floatOp: non-float"
-            return $ Any (floatFormat w) (\dst -> code_fx `appOL` code_fy `appOL` op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy))
+            return $ Any (floatFormat w) (\dst -> code_fx `appOL` code_fy `appOL` op'' (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy))
 
           -- need a special one for conditionals, as they return ints
-          floatCond w op = do
+          floatCond w op1 = do
             (reg_fx, format_x, code_fx) <- getFloatReg x
             (reg_fy, format_y, code_fy) <- getFloatReg y
             massertPpr (isFloatFormat format_x && isFloatFormat format_y) $ text "floatCond: non-float"
-            return $ Any (intFormat w) (\dst -> code_fx `appOL` code_fy `appOL` op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy))
+            return $ Any (intFormat w) (\dst -> code_fx `appOL` code_fy `appOL` op1 (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy))
 
       case op of
         -- Integer operations
         -- Add/Sub should only be Integer Options.
-        MO_Add w -> intOp False w (\d x y ->  annExpr expr (ADD d x y))
-        MO_Sub w -> intOp False w (\d x y ->  annExpr expr (SUB d x y))
+        MO_Add w -> intOp False w (\d lhs rhs ->  annExpr expr (ADD d lhs rhs))
+        MO_Sub w -> intOp False w (\d lhs rhs ->  annExpr expr (SUB d lhs rhs))
 
         -- Signed multiply/divide/remain
-        MO_Mul w          -> intOp True w (\d x y -> annExpr expr (MUL d x y))
+        MO_Mul w          -> intOp True w (\d lhs rhs -> annExpr expr (MUL d lhs rhs))
         MO_S_MulMayOflo w -> do_mul_may_oflo w x y
 
-        MO_S_Quot w  -> intOp True w (\d x y -> annExpr expr (DIV d x y))
-        MO_S_Rem w   -> intOp True w (\d x y -> annExpr expr (MOD d x y))
+        MO_S_Quot w  -> intOp True w (\d lhs rhs -> annExpr expr (DIV d lhs rhs))
+        MO_S_Rem w   -> intOp True w (\d lhs rhs -> annExpr expr (MOD d lhs rhs))
 
         -- Unsigned divide/remain
-        MO_U_Quot w  -> intOp False w (\d x y -> annExpr expr (DIVU d x y))
-        MO_U_Rem w   -> intOp False w (\d x y -> annExpr expr (MODU d x y))
+        MO_U_Quot w  -> intOp False w (\d lhs rhs -> annExpr expr (DIVU d lhs rhs))
+        MO_U_Rem w   -> intOp False w (\d lhs rhs -> annExpr expr (MODU d lhs rhs))
 
         -- Floating point arithmetic
-        MO_F_Add w   -> floatOp w (\d x y -> unitOL $ annExpr expr (ADD d x y))
-        MO_F_Sub w   -> floatOp w (\d x y -> unitOL $ annExpr expr (SUB d x y))
-        MO_F_Mul w   -> floatOp w (\d x y -> unitOL $ annExpr expr (MUL d x y))
-        MO_F_Quot w  -> floatOp w (\d x y -> unitOL $ annExpr expr (DIV d x y))
-        MO_F_Min w   -> floatOp w (\d x y -> unitOL $ annExpr expr (FMIN d x y))
-        MO_F_Max w   -> floatOp w (\d x y -> unitOL $ annExpr expr (FMAX d x y))
+        MO_F_Add w   -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (ADD d lhs rhs))
+        MO_F_Sub w   -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (SUB d lhs rhs))
+        MO_F_Mul w   -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (MUL d lhs rhs))
+        MO_F_Quot w  -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (DIV d lhs rhs))
+        MO_F_Min w   -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (FMIN d lhs rhs))
+        MO_F_Max w   -> floatOp w (\d lhs rhs -> unitOL $ annExpr expr (FMAX d lhs rhs))
 
         -- Floating point comparison
-        MO_F_Eq w    -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET EQ d x y))
-        MO_F_Ne w    -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET NE d x y))
-        MO_F_Ge w    -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET FGE d x y))
-        MO_F_Le w    -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET FLE d x y))
-        MO_F_Gt w    -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET FGT d x y))
-        MO_F_Lt w    -> floatCond w (\d x y -> unitOL $ annExpr expr (CSET FLT d x y))
+        MO_F_Eq w    -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET EQ d lhs rhs))
+        MO_F_Ne w    -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET NE d lhs rhs))
+        MO_F_Ge w    -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET FGE d lhs rhs))
+        MO_F_Le w    -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET FLE d lhs rhs))
+        MO_F_Gt w    -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET FGT d lhs rhs))
+        MO_F_Lt w    -> floatCond w (\d lhs rhs -> unitOL $ annExpr expr (CSET FLT d lhs rhs))
 
-        op -> pprPanic "getRegister' (unhandled dyadic CmmMachOp): " $ pprMachOp op <+> text "in" <+> pdoc plat expr
+        op2 -> pprPanic "getRegister' (unhandled dyadic CmmMachOp): " $ pprMachOp op2 <+> text "in" <+> pdoc plat expr
 
     -- Generic ternary case.
     CmmMachOp op [x, y, z] ->
@@ -1290,7 +1290,7 @@ getRegister' config plat expr =
         _ -> pprPanic "getRegister' (unhandled ternary CmmMachOp): " $ (pprMachOp op) <+> text "in" <+> (pdoc plat expr)
 
       where
-          float3Op w op = do
+          float3Op w op3 = do
             (reg_fx, format_x, code_fx) <- getFloatReg x
             (reg_fy, format_y, code_fy) <- getFloatReg y
             (reg_fz, format_z, code_fz) <- getFloatReg z
@@ -1301,7 +1301,7 @@ getRegister' config plat expr =
                 code_fx `appOL`
                 code_fy `appOL`
                 code_fz `appOL`
-                op (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy) (OpReg w reg_fz)
+                op3 (OpReg w dst) (OpReg w reg_fx) (OpReg w reg_fy) (OpReg w reg_fz)
 
     CmmMachOp _op _xs
       -> pprPanic "getRegister' (variadic CmmMachOp): " (pdoc plat expr)
@@ -1359,11 +1359,11 @@ getRegister' config plat expr =
               _   -> panic "Must be in [W8, W16, W32]!"
 
       case w of
-        w | (width_x < w) && (width_y < w) ->
-          return $ Any (intFormat w) ( \dst ->
-            unitOL $ annExpr expr (MOV (OpReg w dst) (OpImm (ImmInt 0)))
+        w'' | (width_x < w'') && (width_y < w'') ->
+          return $ Any (intFormat w'') ( \dst ->
+            unitOL $ annExpr expr (MOV (OpReg w'' dst) (OpImm (ImmInt 0)))
                                      )
-        w | w <= W32 && width_x <= W32 && width_y <= W32 ->
+        w1 | w1 <= W32 && width_x <= W32 && width_y <= W32 ->
             return $ Any (intFormat W32) (\dst ->
                 code_x `appOL`
                 code_y `appOL`
@@ -1377,7 +1377,7 @@ getRegister' config plat expr =
                 MUL (OpReg W64 tmp1) (OpReg W64 reg_x) (OpReg W64 reg_y) `snocOL`
                 -- extract valid result via result's width
                 -- slli.w for W32, otherwise ext.w.[b, h]
-                extract w tmp2 tmp1 `snocOL`
+                extract w1 tmp2 tmp1 `snocOL`
                 CSET NE (OpReg W64 dst) (OpReg W64 tmp1)  (OpReg W64 tmp2)
                                         )
 
@@ -1410,11 +1410,11 @@ truncateReg w w' r
     [
       ann
         (text "truncateReg: " <+> ppr r <+> ppr w <> text "->" <> ppr w')
-        (BSTRPICK II64 (OpReg w' r) (OpReg w r) (OpImm (ImmInt shift)) (OpImm (ImmInt 0)))
+        (BSTRPICK II64 (OpReg w' r) (OpReg w r) (OpImm (ImmInt shift')) (OpImm (ImmInt 0)))
     ]
   | otherwise = pprPanic "truncateReg: Unexpected width: " $ ppr w  <> text "->" <+> ppr w'
   where
-    shift = (min (widthInBits w) (widthInBits w')) - 1
+    shift' = (min (widthInBits w) (widthInBits w')) - 1
 
 --  The 'Amode' type: Memory addressing modes passed up the tree.
 data Amode = Amode AddrMode InstrBlock
@@ -1563,7 +1563,7 @@ genCondJump bid expr = do
               (reg_x, format_x, code_x) <- getSomeReg x
               (reg_y, format_y, code_y) <- getSomeReg y
               return $ case w of
-                w | w `elem` [W8, W16, W32] ->
+                w' | w' `elem` [W8, W16, W32] ->
                     code_x `appOL`
                     truncateReg (formatToWidth format_x) W64 reg_x  `appOL`
                     code_y `appOL`
@@ -1578,7 +1578,7 @@ genCondJump bid expr = do
               (reg_x, format_x, code_x) <- getSomeReg x
               (reg_y, format_y, code_y) <- getSomeReg y
               return $ case w of
-                w | w `elem` [W8, W16, W32] ->
+                w'' | w'' `elem` [W8, W16, W32] ->
                   code_x `appOL`
                   signExtend (formatToWidth format_x) W64 reg_x reg_x `appOL`
                   code_y `appOL`
@@ -1788,7 +1788,7 @@ genClz :: Width -> LocalReg -> CmmExpr -> NatM InstrBlock
 genClz w dst src = do
   platform <- getPlatform
   (reg_x, _, code_x) <- getSomeReg src
-  tmp <- getNewRegNat II64
+  tmp' <- getNewRegNat II64
   let dst_reg = getRegisterReg platform (CmmLocal dst)
   if w `elem` [W32, W64] then do
     return (code_x `snocOL` CLZ (OpReg w dst_reg) (OpReg w reg_x))
@@ -1796,40 +1796,40 @@ genClz w dst src = do
     -- Process uniformly according to one data length, W32.
     return (code_x `appOL` toOL
                  [
-                  MOV (OpReg W64 tmp) (OpImm (ImmInt 1)),
-                  SLL (OpReg W64 tmp) (OpReg W64 tmp) (OpImm (ImmInt (31-shift))),
-                  SLL (OpReg W64 dst_reg) (OpReg W32 reg_x) (OpImm (ImmInt (32-shift))),
-                  OR (OpReg W64 dst_reg) (OpReg W64 tmp) (OpReg W64 dst_reg),
+                  MOV (OpReg W64 tmp') (OpImm (ImmInt 1)),
+                  SLL (OpReg W64 tmp') (OpReg W64 tmp') (OpImm (ImmInt (31-shift'))),
+                  SLL (OpReg W64 dst_reg) (OpReg W32 reg_x) (OpImm (ImmInt (32-shift'))),
+                  OR (OpReg W64 dst_reg) (OpReg W64 tmp') (OpReg W64 dst_reg),
                   CLZ (OpReg W64 dst_reg) (OpReg W32 dst_reg)
                  ]
            )
   else do
     pprPanic "genClz: invalid width: " (ppr w)
   where
-    shift = widthToInt w
+    shift' = widthToInt w
 
 genCtz :: Width -> LocalReg -> CmmExpr -> NatM InstrBlock
 genCtz w dst src = do
   platform <- getPlatform
   (reg_x, _, code_x) <- getSomeReg src
-  tmp <- getNewRegNat II64
+  tmp' <- getNewRegNat II64
   let dst_reg = getRegisterReg platform (CmmLocal dst)
   if w `elem` [W32, W64] then do
     return (code_x `snocOL` CTZ (OpReg w dst_reg) (OpReg w reg_x))
   else if w `elem` [W8, W16] then do
     return (code_x `appOL` toOL
                  [
-                  MOV (OpReg W64 tmp) (OpImm (ImmInt 1)),
-                  SLL (OpReg W64 tmp) (OpReg W64 tmp) (OpImm (ImmInt shift)),
-                  BSTRPICK II64 (OpReg W64 dst_reg) (OpReg W64 reg_x) (OpImm (ImmInt (shift-1))) (OpImm (ImmInt 0)),
-                  OR  (OpReg W64 dst_reg) (OpReg W64 dst_reg) (OpReg W64 tmp),
+                  MOV (OpReg W64 tmp') (OpImm (ImmInt 1)),
+                  SLL (OpReg W64 tmp') (OpReg W64 tmp') (OpImm (ImmInt shift')),
+                  BSTRPICK II64 (OpReg W64 dst_reg) (OpReg W64 reg_x) (OpImm (ImmInt (shift'-1))) (OpImm (ImmInt 0)),
+                  OR  (OpReg W64 dst_reg) (OpReg W64 dst_reg) (OpReg W64 tmp'),
                   CTZ (OpReg W64 dst_reg) (OpReg W64 dst_reg)
                  ]
            )
   else do
     pprPanic "genCtz: invalid width: " (ppr w)
   where
-    shift = (widthToInt w)
+    shift' = (widthToInt w)
 
 genByteSwap :: Width -> LocalReg -> CmmExpr -> NatM InstrBlock
 genByteSwap w dst src = do
@@ -1993,7 +1993,7 @@ genCmpxchg w dst addr expe new = do
 genXchg :: Width -> LocalReg -> CmmExpr -> CmmExpr -> NatM InstrBlock
 genXchg w dst addr val = do
   config <- getConfig
-  tmp <- getNewRegNat II64
+  tmp' <- getNewRegNat II64
   let
     platform = ncgPlatform config
     format = intFormat w
@@ -2006,8 +2006,8 @@ genXchg w dst addr val = do
       let dst_reg = getRegisterReg platform (CmmLocal dst)
       return $ code_addr `appOL` code_val `appOL` toOL
         [
-          AMSWAPDB format (OpReg w tmp) (OpReg w val_reg) (OpReg w addr_reg),
-          MOV (OpReg W64 dst_reg) (OpReg W64 tmp)
+          AMSWAPDB format (OpReg w tmp') (OpReg w val_reg) (OpReg w addr_reg),
+          MOV (OpReg W64 dst_reg) (OpReg W64 tmp')
         ]
     False ->
       genPrimCCall (xchgLabel w) [dst] [addr,val]
@@ -2254,9 +2254,9 @@ makeFarBranches {- only used when debugging -} _platform statics basic_blocks = 
     replace_jump :: LabelMap Int -> Int -> Instr -> UniqDSM (Int, [Instr])
     replace_jump !m !pos instr = do
       case instr of
-        ANN ann instr -> do
-          replace_jump m pos instr >>= \case
-            (idx, instr' : instrs') -> pure (idx, ANN ann instr' : instrs')
+        ANN ann' instr'' -> do
+          replace_jump m pos instr'' >>= \case
+            (idx, instr' : instrs') -> pure (idx, ANN ann' instr' : instrs')
             (idx, []) -> pprPanic "replace_jump" (text "empty return list for " <+> ppr idx)
 
         BCOND1 cond op1 op2 t ->

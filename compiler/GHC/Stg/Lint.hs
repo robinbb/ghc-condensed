@@ -165,10 +165,10 @@ lintStgTopBindings platform logger diag_opts opts extra_vars this_mod unarised w
     lint_binds :: [GenStgTopBinding a] -> LintM ()
 
     lint_binds [] = return ()
-    lint_binds (bind:binds) = do
+    lint_binds (bind:binds') = do
         binders <- lint_bind bind
         addInScopeVars binders $
-            lint_binds binds
+            lint_binds binds'
 
     lint_bind (StgTopLifted bind) = lintStgBinds TopLevel bind
     lint_bind (StgTopStringLit v _) = return [v]
@@ -204,16 +204,16 @@ lintStgArg (StgVarArg v) = do { lintStgVarOcc v
                               ; lintAppCbvMarks v [] }
 
 lintStgVarOcc :: Id -> LintM ()
-lintStgVarOcc id = do
-    checkInScope id
+lintStgVarOcc id' = do
+    checkInScope id'
     -- Enforce that 'Box' constructors appear exactly saturated.
     -- See Note [No implicit binds for Box constructors] in GHC.CoreToStg.AddImplicitBinds.
-    case isDataConId_maybe id of
+    case isDataConId_maybe id' of
       Just con
         | isBoxingDataCon con && not (isNullaryRepDataCon con)
         -> addErrL $
              hang (text "Unexpected value occurrence of a boxing data constructor") 2 $
-               ppr id <+> dcolon <+> ppr (idType id)
+               ppr id' <+> dcolon <+> ppr (idType id')
       _ -> return ()
 
 lintStgBinds
@@ -554,13 +554,13 @@ checkPostUnariseBndr bndr = do
 -- Post-unarisation args and case alt binders should not have unboxed tuple,
 -- unboxed sum, or void types. Return what the binder is if it is one of these.
 checkPostUnariseId :: Id -> Maybe String
-checkPostUnariseId id
+checkPostUnariseId id'
   | isUnboxedSumType id_ty   = Just "unboxed sum"
   | isUnboxedTupleType id_ty = Just "unboxed tuple"
   | isZeroBitTy id_ty        = Just "void"
   | otherwise                = Nothing
   where
-    id_ty = idType id
+    id_ty = idType id'
 
 addErrL :: SDoc -> LintM ()
 addErrL msg = LintM $ \LintReaderEnv{le_diag_opts = df} loc _scope errs
@@ -592,9 +592,9 @@ getStgPprOpts :: LintM StgPprOpts
 getStgPprOpts = LintM $ \LintReaderEnv{le_ppr_opts = opts} _loc _scope errs -> (opts, errs)
 
 checkInScope :: Id -> LintM ()
-checkInScope id = LintM $ \LintReaderEnv{le_mod = mod, le_diag_opts = diag_opts} loc scope errs
- -> if nameIsLocalOrFrom mod (idName id) && not (id `elemVarSet` scope) then
-        ((), addErr diag_opts errs (hsep [ppr id, dcolon, ppr (idType id),
+checkInScope id' = LintM $ \LintReaderEnv{le_mod = mod', le_diag_opts = diag_opts} loc scope errs
+ -> if nameIsLocalOrFrom mod' (idName id') && not (id' `elemVarSet` scope) then
+        ((), addErr diag_opts errs (hsep [ppr id', dcolon, ppr (idType id'),
                                     text "is out of scope"]) loc)
     else
         ((), errs)

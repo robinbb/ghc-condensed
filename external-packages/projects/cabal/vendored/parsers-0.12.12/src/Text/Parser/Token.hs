@@ -657,7 +657,7 @@ escapeCode = (charEsc <|> charNum <|> charAscii <|> charControl) <?> "escape cod
 
                                      nomore :: m ()
                                      nomore = notFollowedBy anyd <|> toomuch
-                                     (low, ex, high) = case splitAt bd dps of { (low, ex : high) -> (low, ex, high); _ -> error "bounded'': unexpected value" }
+                                     (low, ex, high) = case splitAt bd dps of { (low', ex' : high') -> (low', ex', high'); _ -> error "bounded'': unexpected value" }
                                   in ((:) <$> choice low <*> atMost (length bds) anyd) <* nomore
                                      <|> ((:) <$> ex <*> ([] <$ nomore <|> bounded'' dps bds))
                                      <|> if not (null bds)

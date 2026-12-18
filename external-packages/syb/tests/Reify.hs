@@ -191,11 +191,11 @@ gmapSubtermTypes o (r::r) f (t::TypeVal a)
 
   -- Query a subterm type
   query :: Data b => TypeVal b -> GTypeFun' r -> (r,GTypeFun' r)
-  query t f = (unGTypeFun' f t, GTypeFun' (disable t (unGTypeFun' f)))
+  query t' f' = (unGTypeFun' f' t', GTypeFun' (disable t' (unGTypeFun' f')))
 
   -- Constant out given type
   disable :: Data b => TypeVal b -> GTypeFun r -> GTypeFun r
-  disable (_::TypeVal b) f = f `extType` \(_::TypeVal b) -> r
+  disable (_::TypeVal b) f'' = f'' `extType` \(_::TypeVal b) -> r
 
   -- Reduce all subterm types
   reduce :: [GTypeFun' r -> (r,GTypeFun' r)] -> GTypeFun' r -> r
@@ -349,16 +349,16 @@ shallowTerm cust
       -- The worker, also used for type disambiguation
       gdefault :: b
       gdefault = case con of
-                  Just (con, Just _) -> fromConstrB (shallowTerm cust) con
+                  Just (con', Just _) -> fromConstrB (shallowTerm cust) con'
                   _ -> error "no shallow term!"
 
       -- The type to be constructed
-      typeVal :: TypeVal b
-      typeVal = val2type gdefault
+      typeVal' :: TypeVal b
+      typeVal' = val2type gdefault
 
       -- The most shallow constructor if any
       con :: Maybe (Constr, Maybe Int)
-      con = depthOfType (const True) typeVal
+      con = depthOfType (const True) typeVal'
 
 
 

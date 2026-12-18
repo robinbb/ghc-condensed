@@ -296,14 +296,14 @@ lookupEstimatedTicks hsc_env this_file ipes stats cmm_group_srts =
       :: (Map CmmInfoTable (Maybe IpeSourceLocation), IPEStats)
       -> GenCmmDecl RawCmmStatics CmmTopInfo CmmGraph
       -> (Map CmmInfoTable (Maybe IpeSourceLocation), IPEStats)
-    collectInfoTables (!acc, !stats) (CmmProc h _ _ _) =
-        mapFoldlWithKey go (acc, stats) (info_tbls h)
+    collectInfoTables (!acc, !stats') (CmmProc h _ _ _) =
+        mapFoldlWithKey go (acc, stats') (info_tbls h)
       where
         go :: (Map CmmInfoTable (Maybe IpeSourceLocation), IPEStats)
            -> Label
            -> CmmInfoTable
            -> (Map CmmInfoTable (Maybe IpeSourceLocation), IPEStats)
-        go (!acc, !stats) lbl' tbl =
+        go (!acc', !stats'') lbl' tbl =
           let
             lbl =
               if platformTablesNextToCode platform then
@@ -319,17 +319,17 @@ lookupEstimatedTicks hsc_env this_file ipes stats cmm_group_srts =
               if gopt Opt_InfoTableMapWithStack dflags then
                 -- This is a stack info table and we DO want to put it in the
                 -- info table map
-                (Map.insert tbl (Map.lookup lbl labelsToSources) acc, stats)
+                (Map.insert tbl (Map.lookup lbl labelsToSources) acc', stats'')
               else
                 -- This is a stack info table but we DO NOT want to put it in
                 -- the info table map (-fno-info-table-map-with-stack was
                 -- given), track it as skipped
-                (acc, stats <> skippedIpeStats)
+                (acc', stats'' <> skippedIpeStats)
             else
               -- This is not a stack info table, so put it in the map with no
               -- source location (for now)
-              (Map.insert tbl Nothing acc, stats)
-    collectInfoTables (!acc, !stats) _ = (acc, stats)
+              (Map.insert tbl Nothing acc', stats'')
+    collectInfoTables (!acc, !stats1) _ = (acc, stats1)
 
 -- | See Note [Stacktraces from Info Table Provenance Entries (IPE based stack unwinding)]
 labelsToSourcesWithTNTC
@@ -341,10 +341,10 @@ labelsToSourcesWithTNTC this_file acc (CmmProc _ _ _ cmm_graph) =
     foldl' go acc (toBlockList cmm_graph)
   where
     go :: Map CLabel IpeSourceLocation -> CmmBlock -> Map CLabel IpeSourceLocation
-    go acc block =
+    go acc' block =
         case (,) <$> returnFrameLabel <*> nearestTickInBlock of
-          Just (clabel, src_loc) -> Map.insert clabel src_loc acc
-          Nothing -> acc
+          Just (clabel, src_loc) -> Map.insert clabel src_loc acc'
+          Nothing -> acc'
       where
         (_, middleBlock, endBlock) = blockSplit block
 
@@ -371,7 +371,7 @@ labelsToSourcesSansTNTC this_file acc (CmmProc _ _ _ cmm_graph) =
     foldl' go acc (toBlockList cmm_graph)
   where
     go :: Map CLabel IpeSourceLocation -> CmmBlock -> Map CLabel IpeSourceLocation
-    go acc block = fst $ foldl' collectLabels (acc, Nothing) (blockToList middleBlock)
+    go acc' block = fst $ foldl' collectLabels (acc', Nothing) (blockToList middleBlock)
       where
         (_, middleBlock, _) = blockSplit block
 
@@ -379,13 +379,13 @@ labelsToSourcesSansTNTC this_file acc (CmmProc _ _ _ cmm_graph) =
           :: (Map CLabel IpeSourceLocation, Maybe IpeSourceLocation)
           -> CmmNode O O
           -> (Map CLabel IpeSourceLocation, Maybe IpeSourceLocation)
-        collectLabels (!acc, lastTick) b =
+        collectLabels (!acc'', lastTick) b =
           case (b, lastTick) of
             (CmmStore _ (CmmLit (CmmLabel l)) _, Just src_loc) ->
-              (Map.insert l src_loc acc, Nothing)
+              (Map.insert l src_loc acc'', Nothing)
             (CmmTick t, _)
               -- Pick the innermost source note tick from the current file.
               | Just src_loc <- bestSourceNote False this_file [t] ->
-              (acc, Just src_loc)
-            _ -> (acc, lastTick)
+              (acc'', Just src_loc)
+            _ -> (acc'', lastTick)
 labelsToSourcesSansTNTC _ acc _ = acc

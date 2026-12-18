@@ -53,9 +53,9 @@ initGraph title pedata (topX,topY) (xlabel,ylabel) keys =
         dokeys dimX keys
 
 placePEs (pes,on) | checkPEs (maybe (error "tail: empty list") NE.tail (NE.nonEmpty pes)) on =
-                showActive (length pes) (length used) ++
-                showUsed pes used ++ setfont "NORM"
-                where used = if on==[] then maybe (error "tail: empty list") NE.tail (NE.nonEmpty pes) else on
+                showActive (length pes) (length used') ++
+                showUsed pes used' ++ setfont "NORM"
+                where used' = if on==[] then maybe (error "tail: empty list") NE.tail (NE.nonEmpty pes) else on
 placePEs _ = error "placePEs: unexpected argument"
                 
 
@@ -115,30 +115,30 @@ dimX = paperX-30
 dimY = paperY-40
 
 markXAxis :: Int -> Int -> Postscript
-markXAxis dimX maxX = label 10 ++ markOnX 100
+markXAxis dimX' maxX = label 10 ++ markOnX 100
         where
         label 0 = ""
         label x = newpath ++ moveto (Pt (notch x) 0) ++ rlineto 0 (-2) ++
                   moveto (Pt (notch x) (-5)) ++
                   cjustify (printFloat (t x)) ++ stroke ++ label (x-1)
         t x = my_fromInt x*(my_fromInt maxX / my_fromInt 10)
-        notch x = x*(dimX `div` 10)
+        notch x = x*(dimX' `div` 10)
 
 markOnX n = mapcat notches [1..n] ++ stroke
         where
-        notches n = movetofloat (m*my_fromInt n) 0 ++  (rlineto 0 (-1)) ++ stroke
+        notches n' = movetofloat (m*my_fromInt n') 0 ++  (rlineto 0 (-1)) ++ stroke
         m = my_fromInt dimX/my_fromInt n
 
 
 markYAxis :: Int -> Int -> Postscript
-markYAxis dimY maxY = label 10 ++ markOnY (calibrate maxY)
+markYAxis dimY' maxY = label 10 ++ markOnY (calibrate maxY)
         where
         label 0 = ""
         label x = newpath ++ moveto (Pt 0 (notch x)) ++ rlineto (-2) 0 ++
                   moveto (Pt (-3) (notch x)) ++
                   rjustify (printFloat (t x)) ++ stroke ++ label (x-1)
         t x = my_fromInt x*(my_fromInt maxY / my_fromInt 10)
-        notch x = x*(dimY `div` 10)
+        notch x = x*(dimY' `div` 10)
 
 calibrate x | x<=1 = 1
             | x<=100 = x
@@ -146,7 +146,7 @@ calibrate x | x<=1 = 1
 
 markOnY n = mapcat notches [1..n] ++ stroke
         where
-        notches n = movetofloat 0 (m*my_fromInt n) ++  (rlineto (-1) 0)
+        notches n' = movetofloat 0 (m*my_fromInt n') ++  (rlineto (-1) 0)
         m = my_fromInt dimY/my_fromInt n
 
 movetofloat x y = show x ++ " " ++ show y ++ " moveto\n"
@@ -168,8 +168,8 @@ minandmax :: [Point] -> (Point,Point)
 minandmax [] = error "No points"
 minandmax (p:ps) = f (p,p) ps
         where
-        f p [] = p
-        f (Pt minx miny,Pt maxx maxy) (Pt x y:ps) = f (Pt minx' miny',Pt maxx' maxy') ps
+        f p' [] = p'
+        f (Pt minx miny,Pt maxx maxy) (Pt x y:ps') = f (Pt minx' miny',Pt maxx' maxy') ps'
                         where   minx' = min x minx
                                 miny' = min y miny
                                 maxx' = max x maxx

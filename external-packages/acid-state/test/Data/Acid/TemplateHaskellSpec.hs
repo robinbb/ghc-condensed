@@ -126,13 +126,13 @@ spec = do
 
     describe "eventCxts" $ do
         let binders = []
-            stateType = ConT ''Char
+            stateType' = ConT ''Char
         it "rejects types with constrainted type variables unknown to state" $ do
             let predicate eventType =
                     evaluate
                         . force
                         . map show
-                        $ eventCxts stateType binders name eventType
+                        $ eventCxts stateType' binders name eventType
             eventType <- runQ [t| forall a. (Ord a) => Int -> Query Char a |]
 
             predicate eventType
@@ -142,28 +142,28 @@ spec = do
         it "accepts types with unconstrained type variables" $ do
             eventType <- runQ [t| forall a. Int -> Query Char a |]
 
-            eventCxts stateType binders name eventType
+            eventCxts stateType' binders name eventType
                 `shouldBe`
                     []
         let x = mkName "x"
 
         it "accepts constrained type variables in the state" $ do
-            let binders :: [TyVarBndrUnit]
+            let binders' :: [TyVarBndrUnit]
 #if MIN_VERSION_template_haskell(2,17,0)
-                binders = [PlainTV (mkName "x") ()]
+                binders' = [PlainTV (mkName "x") ()]
 #else
-                binders = [PlainTV (mkName "x")]
+                binders' = [PlainTV (mkName "x")]
 #endif
-                stateType = ConT ''Maybe `AppT` VarT x
+                stateType'' = ConT ''Maybe `AppT` VarT x
             eventType <- runQ [t| forall a. (Ord a) => Int -> Query (Maybe a) Int|]
 
-            eventCxts stateType binders name eventType
+            eventCxts stateType'' binders' name eventType
                 `shouldBe`
                     [ConT ''Ord `AppT` VarT x]
 
         it "can rename a polymorphic state" $ do
             eventType <- runQ [t| forall r m. (MonadReader r m, Ord r) => Int -> m Char |]
-            eventCxts stateType binders name eventType
+            eventCxts stateType' binders name eventType
                 `shouldBe`
                     [ConT ''Ord `AppT` ConT ''Char]
 

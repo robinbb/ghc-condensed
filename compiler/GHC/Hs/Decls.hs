@@ -964,7 +964,7 @@ pprConDecl (ConDeclGADT { con_names = cons
                 sep [ pprLHsContext mcxt,
                       sep (ppr_args args ++ [ppr res_ty])])]
   where
-    ppr_args (PrefixConGADT _ args) = map (pprHsConDeclFieldWith (\arr tyDoc -> tyDoc <+> pprHsModifiedFunArr arr)) args
+    ppr_args (PrefixConGADT _ args') = map (pprHsConDeclFieldWith (\arr tyDoc -> tyDoc <+> pprHsModifiedFunArr arr)) args'
     ppr_args (RecConGADT _ fields) = [pprHsConDeclRecFields (unLoc fields) <+> arrow]
 
     -- pprint all parentheses and foralls, so parse == parse . ppr . parse
@@ -1183,9 +1183,9 @@ ppOverlapPragma mb =
 
     stext :: XOverlapMode (GhcPass p) -> SourceText
     stext s = case (ghcPass @p, s) of
-                (GhcPs, (s,_)) -> s
-                (GhcRn, (s,_)) -> s
-                (GhcTc, s) -> s
+                (GhcPs, (s',_)) -> s'
+                (GhcRn, (s'',_)) -> s''
+                (GhcTc, s1) -> s1
 
 instance (OutputableBndrId p) => Outputable (InstDecl (GhcPass p)) where
     ppr (ClsInstD     { cid_inst  = decl }) = ppr decl
@@ -1465,7 +1465,7 @@ instance (OutputableBndrId p) => Outputable (RuleDecls (GhcPass p)) where
     = pprWithSourceText st (text "{-# RULES")
           <+> vcat (punctuate semi (map ppr rules)) <+> text "#-}"
               where st = case ghcPass @p of
-                           GhcPs | (_, st) <- ext -> st
+                           GhcPs | (_, st') <- ext -> st'
                            GhcRn -> ext
                            GhcTc -> ext
 
@@ -1481,9 +1481,9 @@ instance (OutputableBndrId p) => Outputable (RuleDecl (GhcPass p)) where
                nest 6 (equals <+> pprExpr (unLoc rhs)) ]
         where
           st = case ghcPass @p of
-                 GhcPs | (_, st) <- ext -> st
-                 GhcRn | (_, st) <- ext -> st
-                 GhcTc | (_, st) <- ext -> st
+                 GhcPs | (_, st') <- ext -> st'
+                 GhcRn | (_, st'') <- ext -> st''
+                 GhcTc | (_, st1) <- ext -> st1
 
 pprFullRuleName :: SourceText -> GenLocated a HText -> SDoc
 pprFullRuleName st (L _ n) = pprWithSourceText st (doubleQuotes $ ppr n)
@@ -1512,9 +1512,9 @@ instance OutputableBndrId p
     ppr (Warnings ext decls)
       = ftext src <+> vcat (punctuate semi (map ppr decls)) <+> text "#-}"
       where src = case ghcPass @p of
-              GhcPs | (_, SourceText src) <- ext -> src
-              GhcRn | SourceText src <- ext -> src
-              GhcTc | SourceText src <- ext -> src
+              GhcPs | (_, SourceText src') <- ext -> src'
+              GhcRn | SourceText src'' <- ext -> src''
+              GhcTc | SourceText src1 <- ext -> src1
               _ -> panic "WarnDecls"
 
 instance OutputableBndrId p
@@ -1526,7 +1526,7 @@ instance OutputableBndrId p
               <+> ppr txt
       where
         ppr_category = case txt of
-                         WarningTxt _ (Just cat) _ -> ppr cat
+                         WarningTxt _ (Just cat') _ -> ppr cat'
                          _ -> empty
 
 {-

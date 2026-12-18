@@ -787,11 +787,11 @@ getDcb = do
 extraBlock :: Parser Member
 extraBlock = L.indentBlock spaceConsumerN innerParser
   where
-    mkExtraBlockMember dcb (header, extraBlockLines) =
+    mkExtraBlockMember dcb (header, extraBlockLines') =
         MemberExtraBlock
             ExtraBlock
                 { extraBlockExtraBlockHeader = header
-                , extraBlockLines = ensureNonEmpty extraBlockLines
+                , extraBlockLines = ensureNonEmpty extraBlockLines'
                 , extraBlockDocCommentBlock = dcb
                 }
     ensureNonEmpty lines = case NEL.nonEmpty lines of
@@ -823,12 +823,12 @@ extraBlockLine :: Parser ExtraBlockLine
 extraBlockLine = do
     dcb <- getDcb
     pos <- getSourcePos
-    tokens <- some $ L.lexeme spaceConsumer (some contentChar)
+    tokens' <- some $ L.lexeme spaceConsumer (some contentChar)
     _ <- setLastDocumentablePosition
     pure $
         ExtraBlockLine
             { extraBlockLineDocCommentBlock = dcb
-            , extraBlockLineTokens = tokens
+            , extraBlockLineTokens = tokens'
             , extraBlockLinePos = pos
             }
 

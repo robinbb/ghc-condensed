@@ -155,14 +155,14 @@ pprTyThingInContext show_sub thing
   where
     parents = go
       where
-        go thing =
-          case tyThingParent_maybe thing of
+        go thing'' =
+          case tyThingParent_maybe thing'' of
             Just parent -> parent : go parent
             Nothing     -> []
 
     print_it :: Maybe (OccName -> Bool) -> TyThing -> SDoc
-    print_it mb_filt thing =
-      pprTyThing (show_sub { ss_how_much = ShowSome mb_filt (AltPpr Nothing) }) thing
+    print_it mb_filt thing1 =
+      pprTyThing (show_sub { ss_how_much = ShowSome mb_filt (AltPpr Nothing) }) thing1
 
 -- | Like 'pprTyThingInContext', but adds the defining location.
 pprTyThingInContextLoc :: TyThing -> SDoc
@@ -190,8 +190,8 @@ pprTyThing ss ty_thing
          = Nothing
       | otherwise
          = case nameModule_maybe name of
-             Just mod -> Just $ \occ -> getPprStyle $ \sty ->
-               pprModulePrefix sty mod Nothing occ <> ppr occ
+             Just mod' -> Just $ \occ -> getPprStyle $ \sty ->
+               pprModulePrefix sty mod' Nothing occ <> ppr occ
              Nothing  -> warnPprTrace True "pprTyThing" (ppr name) Nothing
              -- Nothing is unexpected here; TyThings have External names
 

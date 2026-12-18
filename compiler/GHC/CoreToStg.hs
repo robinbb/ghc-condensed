@@ -323,20 +323,20 @@ coreTopBindToStg
         -> CoreBind
         -> CtsM (IdEnv HowBound, CollectedCCs, StgTopBinding)
 
-coreTopBindToStg _ _ ccs (NonRec id e)
+coreTopBindToStg _ _ ccs (NonRec id' e)
   | Just str <- exprIsTickedString_maybe e
   -- top-level string literal
   -- See Note [Core top-level string literals] in GHC.Core
   = do { env <- getCtsEnv
-       ; let env' = extendVarEnv env id how_bound
+       ; let env' = extendVarEnv env id' how_bound
              how_bound = LetBound TopLet 0
-       ; return (env', ccs, StgTopStringLit id str) }
+       ; return (env', ccs, StgTopStringLit id' str) }
 
-coreTopBindToStg opts this_mod ccs (NonRec id rhs)
-  = do { (ccs', (id', stg_rhs)) <- coreToTopStgRhs opts this_mod ccs (id,rhs)
+coreTopBindToStg opts this_mod ccs (NonRec id'' rhs)
+  = do { (ccs', (id', stg_rhs)) <- coreToTopStgRhs opts this_mod ccs (id'',rhs)
 
        ; env <- getCtsEnv
-       ; let env'      = extendVarEnv env id how_bound
+       ; let env'      = extendVarEnv env id'' how_bound
              how_bound = LetBound TopLet $! manifestArity rhs
              bind      = StgTopLifted $ StgNonRec id' stg_rhs
        ; return (env', ccs', bind) }
@@ -619,9 +619,9 @@ getStgArgFromTrivialArg :: HasDebugCallStack => CoreArg -> StgArg
 -- CoreArgs may not immediately look trivial, e.g., `case e of {}` or
 -- `case unsafeequalityProof of UnsafeRefl -> e` might intervene.
 -- Good thing we can just call `trivial_expr_fold` here.
-getStgArgFromTrivialArg e = trivial_expr_fold StgVarArg StgLitArg panic panic e
+getStgArgFromTrivialArg e = trivial_expr_fold StgVarArg StgLitArg panic' panic' e
   where
-    panic = pprPanic "getStgArgFromTrivialArg" (ppr e)
+    panic' = pprPanic "getStgArgFromTrivialArg" (ppr e)
 
 coreToStgArgs :: [CoreArg] -> CtsM ([StgArg], [StgTickish])
 coreToStgArgs []
@@ -668,7 +668,7 @@ coreToStgTick :: Type -- type of the ticked expression
               -> CoreTickish
               -> StgTickish
 coreToStgTick _ty (HpcTick m i)           = HpcTick m i
-coreToStgTick _ty (SourceNote span nm)    = SourceNote span nm
+coreToStgTick _ty (SourceNote span' nm)    = SourceNote span' nm
 coreToStgTick _ty (ProfNote cc cnt scope) = ProfNote cc cnt scope
 coreToStgTick !ty (Breakpoint _ bid fvs)  = Breakpoint ty bid fvs
 
@@ -864,10 +864,10 @@ myCollectBinders NotJoinPoint expr
 myCollectBinders (JoinPoint n) expr
   = go n [] expr
   where
-    go n bs e | n==0                   = (reverse bs, e)
-    go n bs (Lam b e) | isRuntimeVar b = go (n-1) (b:bs) e
-                      | otherwise      = go (n-1) bs     e
-    go n bs (Cast e _)                 = go n bs e
+    go n' bs e | n'==0                   = (reverse bs, e)
+    go n'' bs (Lam b e) | isRuntimeVar b = go (n''-1) (b:bs) e
+                      | otherwise      = go (n''-1) bs     e
+    go n1 bs (Cast e _)                 = go n1 bs e
     go _ bs e                          = (reverse bs, e)
 
 -- | If the argument expression is (potential chain of) 'App', return the head

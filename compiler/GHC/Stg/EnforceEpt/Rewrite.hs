@@ -107,18 +107,18 @@ when building the free variable list.
 
 instance MonadUnique RM where
     getUniqueSupplyM = RM $ do
-        (m, us, mod,lcls) <- get
+        (m, us, mod',lcls) <- get
         let (us1, us2) = splitUniqSupply us
-        (put) (m,us2,mod,lcls)
+        (put) (m,us2,mod',lcls)
         return us1
 
 getMap :: RM (UniqFM Id TagSig)
-getMap = RM $ ((\(fst,_,_,_) -> fst) <$> get)
+getMap = RM $ ((\(fst',_,_,_) -> fst') <$> get)
 
 setMap :: (UniqFM Id TagSig) -> RM ()
 setMap !m = RM $ do
-    (_,us,mod,lcls) <- get
-    put (m, us,mod,lcls)
+    (_,us,mod',lcls) <- get
+    put (m, us,mod',lcls)
 
 getMod :: RM Module
 getMod = RM $ ( (\(_,_,thrd,_) -> thrd) <$> get)
@@ -128,8 +128,8 @@ getFVs = RM $ ((\(_,_,_,lcls) -> lcls) <$> get)
 
 setFVs :: IdSet -> RM ()
 setFVs !fvs = RM $ do
-    (tag_map,us,mod,_lcls) <- get
-    put (tag_map, us,mod,fvs)
+    (tag_map,us,mod',_lcls) <- get
+    put (tag_map, us,mod',fvs)
 
 -- Rewrite the RHS(s) while making the id and it's sig available
 -- to determine if things are tagged/need to be captured as FV.
@@ -140,10 +140,10 @@ withBind top_flag (StgRec binds) cont = do
     withBinders top_flag bnds cont
 
 addTopBind :: GenStgBinding 'InferTaggedBinders -> RM ()
-addTopBind (StgNonRec (id, tag) _) = do
+addTopBind (StgNonRec (id', tag) _) = do
     s <- getMap
     -- pprTraceM "AddBind" (ppr id)
-    setMap $ addToUFM s id tag
+    setMap $ addToUFM s id' tag
     return ()
 addTopBind (StgRec binds) = do
     let (bnds,_rhss) = unzip binds
@@ -152,12 +152,12 @@ addTopBind (StgRec binds) = do
     setMap $! addListToUFM s bnds
 
 withBinder :: TopLevelFlag ->  (Id, TagSig) -> RM a -> RM a
-withBinder top_flag (id,sig) cont = do
+withBinder top_flag (id',sig) cont = do
     oldMap <- getMap
-    setMap $ addToUFM oldMap id sig
+    setMap $ addToUFM oldMap id' sig
     a <- if isTopLevel top_flag
             then cont
-            else withLcl id cont
+            else withLcl id' cont
     setMap oldMap
     return a
 
@@ -243,8 +243,8 @@ isTagged v
     | otherwise = do
     this_mod <- getMod
     -- See Note [Tag inference for interactive contexts]
-    let lookupDefault v = assertPpr (isInteractiveModule this_mod)
-                                    (text "unknown Id:" <> ppr this_mod <+> ppr v)
+    let lookupDefault v' = assertPpr (isInteractiveModule this_mod)
+                                    (text "unknown Id:" <> ppr this_mod <+> ppr v')
                                     (TagVal TagDunno)
     case nameIsLocalOrFrom this_mod (idName v) of
         True
@@ -289,9 +289,9 @@ isArgTagged (StgLitArg _) = return True
 isArgTagged (StgVarArg v) = isTagged v
 
 mkLocalArgId :: Id -> RM Id
-mkLocalArgId id = do
+mkLocalArgId id' = do
     !u <- getUniqueM
-    return $! setIdUnique (localiseId id) u
+    return $! setIdUnique (localiseId id') u
 
 ---------------------------
 -- Actual rewrite pass
@@ -299,10 +299,10 @@ mkLocalArgId id = do
 
 
 rewriteTopBinds :: Module -> UniqSupply -> [GenStgTopBinding 'InferTaggedBinders] -> [TgStgTopBinding]
-rewriteTopBinds mod us binds =
+rewriteTopBinds mod' us binds =
     let doBinds = mapM rewriteTop binds
 
-    in evalState (unRM doBinds) (mempty, us, mod, mempty)
+    in evalState (unRM doBinds) (mempty, us, mod', mempty)
 
 rewriteTop :: InferStgTopBinding -> RM TgStgTopBinding
 rewriteTop (StgTopStringLit v s) = return $! (StgTopStringLit v s)
@@ -314,8 +314,8 @@ rewriteTop (StgTopLifted bind)   = do
 -- For top level binds, the wrapper is guaranteed to be `id`
 rewriteBinds :: TopLevelFlag -> InferStgBinding -> RM (TgStgBinding)
 rewriteBinds _top_flag (StgNonRec v rhs) = do
-        (!rhs) <-  rewriteRhs v rhs
-        return $! (StgNonRec (fst v) rhs)
+        (!rhs') <-  rewriteRhs v rhs
+        return $! (StgNonRec (fst v) rhs')
 rewriteBinds top_flag b@(StgRec binds) =
     -- Bring sigs of binds into scope for all rhss
     withBind top_flag b $ do
@@ -495,10 +495,10 @@ So for these we should call `rewriteArgs`.
 
 rewriteOpApp :: InferStgExpr -> RM TgStgExpr
 rewriteOpApp (StgOpApp op args res_ty) = case op of
-  op@(StgPrimOp primOp)
+  op'@(StgPrimOp primOp)
     | primOp == DataToTagSmallOp || primOp == DataToTagLargeOp
     -- see Note [Rewriting primop arguments]
-    -> (StgOpApp op) <$!> rewriteArgs args <*> pure res_ty
+    -> (StgOpApp op') <$!> rewriteArgs args <*> pure res_ty
   _ -> pure $! StgOpApp op args res_ty
 rewriteOpApp _ = panic "Impossible"
 
@@ -506,11 +506,11 @@ rewriteOpApp _ = panic "Impossible"
 -- We could also substitute x' for x in e but that's so rarely beneficial
 -- that we don't bother.
 mkSeq :: Id -> Id -> TgStgExpr -> TgStgExpr
-mkSeq id bndr !expr =
+mkSeq id' bndr !expr =
     -- pprTrace "mkSeq" (ppr (id,bndr)) $
     let altTy = mkStgAltTypeFromStgAlts bndr alt
         alt   = [GenStgAlt {alt_con = DEFAULT, alt_bndrs = [], alt_rhs = expr}]
-    in StgCase (StgApp id []) bndr altTy alt
+    in StgCase (StgApp id' []) bndr altTy alt
 
 -- `mkSeqs args vs mkExpr` will force all vs, and construct
 -- an argument list args' where each v is replaced by it's evaluated

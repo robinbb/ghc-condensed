@@ -14,18 +14,18 @@ import System.IO (putStrLn)
 import Data.Array -- 1.3
 
 conv_list :: (Ix a, Ix b) => [a] -> [b] -> [[c]] -> Array (a,b) c -> Array (a,b) c
-conv_list [] _ _ ar = ar
-conv_list _ _ [] ar = ar
-conv_list (r:rs) cls (rt:rts) ar
+conv_list [] _ _ ar' = ar'
+conv_list _ _ [] ar' = ar'
+conv_list (r:rs) cls (rt:rts) ar''
       = conv_list rs cls rts ar'
-        where ar' = conv_elems r cls rt ar
+        where ar' = conv_elems r cls rt ar''
 
 conv_elems :: (Ix a, Ix b) => a -> [b] -> [c] -> Array (a,b) c -> Array (a,b) c
-conv_elems _ [] _ ar = ar
-conv_elems _ _ [] ar = ar
-conv_elems row (col:cls) (rt:rts) ar
+conv_elems _ [] _ ar' = ar'
+conv_elems _ _ [] ar' = ar'
+conv_elems row (col:cls) (rt:rts) ar''
       = conv_elems row cls rts ar'
-        where ar' = ar // [((row,col), rt)]
+        where ar' = ar'' // [((row,col), rt)]
 
 ar :: Array (Int, Int) Int
 ar = conv_list [(1::Int)..(3::Int)] [(1::Int)..(3::Int)] ar_list init_ar

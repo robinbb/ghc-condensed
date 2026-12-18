@@ -162,7 +162,7 @@ encode :: BS.ByteString -> BS.ByteString
 encode bs = first `BS.append` final
     where
         (first, rest) = b32hEncodePart bs
-        final = case b32hEncodeFinal rest of { Just final -> final; _ -> error "encode: unexpected value" }
+        final = case b32hEncodeFinal rest of { Just final' -> final'; _ -> error "encode: unexpected value" }
 
 -- | Convenience function that combines 'b32h_decode_part' and
 -- 'b32h_decode_final' to decode a complete string.

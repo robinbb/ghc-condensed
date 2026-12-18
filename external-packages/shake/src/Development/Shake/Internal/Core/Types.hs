@@ -228,10 +228,10 @@ data Status
 
 instance NFData Status where
     rnf x = case x of
-        Ready x -> rnf x
-        Failed x y -> rnfException x `seq` rnf y
-        Loaded x -> rnf x
-        Running _ x -> rnf x -- Can't RNF a waiting, but also unnecessary
+        Ready x' -> rnf x'
+        Failed x'' y -> rnfException x'' `seq` rnf y
+        Loaded x1 -> rnf x1
+        Running _ x2 -> rnf x2 -- Can't RNF a waiting, but also unnecessary
         Missing -> ()
         where
             -- best we can do for an arbitrary exception
@@ -317,8 +317,8 @@ flattenDepends d = fMany Set.empty $ flat d []
             where xss = transpose $ map (`flat` []) xs
 
         fMany _ [] = []
-        fMany seen (Depends d:ds) = [Depends d2 | d2 /= []] ++ fMany seen2 ds
-            where (d2,seen2) = fOne seen d
+        fMany seen (Depends d':ds) = [Depends d2 | d2 /= []] ++ fMany seen2 ds
+            where (d2,seen2) = fOne seen d'
 
         fOne seen [] = ([], seen)
         fOne seen (x:xs) | x `Set.member` seen = fOne seen xs

@@ -660,9 +660,9 @@ specProgram guts@(ModGuts { mg_module = this_mod
                           , se_dflags = dflags }
 
              go []           = return ([], emptyUDs)
-             go (bind:binds) = do (bind', binds', uds') <- specBind TopLevel top_env bind $ \_ ->
-                                                           go binds
-                                  return (bind' ++ binds', uds')
+             go (bind:binds'') = do (bind', binds', uds') <- specBind TopLevel top_env bind $ \_ ->
+                                                             go binds''
+                                    return (bind' ++ binds', uds')
 
              -- Specialise the bindings of this module
        ; (binds', uds) <- runSpecM (go binds)
@@ -806,23 +806,23 @@ spec_imports env callers dict_binds calls
 --       ; debugTraceMsg (text "specImports {" <+>
 --                         vcat [ text "calls:" <+> ppr import_calls
 --                              , text "dict_binds:" <+> ppr dict_binds ])
-       ; (env, rules, spec_binds) <- go env import_calls
+       ; (env', rules, spec_binds) <- go env import_calls
 --       ; debugTraceMsg (text "End specImports }" <+> ppr import_calls)
 
-       ; return (env, rules, spec_binds) }
+       ; return (env', rules, spec_binds) }
   where
     go :: SpecEnv -> [CallInfoSet] -> CoreM (SpecEnv, [CoreRule], [CoreBind])
-    go env [] = return (env, [], [])
-    go env (cis : other_calls)
+    go env'' [] = return (env'', [], [])
+    go env1 (cis : other_calls)
       = do {
 --             debugTraceMsg (text "specImport {" <+> vcat [ ppr cis
 --                                                         , text "callers" <+> ppr callers
 --                                                         , text "dict_binds" <+> ppr dict_binds ])
-           ; (env, rules1, spec_binds1) <- spec_import env callers dict_binds cis
+           ; (env2, rules1, spec_binds1) <- spec_import env1 callers dict_binds cis
 --           ; debugTraceMsg (text "specImport }" <+> ppr cis)
 
-           ; (env, rules2, spec_binds2) <- go env other_calls
-           ; return (env, rules1 ++ rules2, spec_binds1 ++ spec_binds2) }
+           ; (env3, rules2, spec_binds2) <- go env2 other_calls
+           ; return (env3, rules1 ++ rules2, spec_binds1 ++ spec_binds2) }
 
 spec_import :: SpecEnv               -- Passed in so that all top-level Ids are in scope
                                      ---In-scope set includes the FloatedDictBinds
@@ -885,7 +885,7 @@ spec_import env callers dict_binds cis@(CIS fn _)
 --           , text "dict_binds1" <+> ppr dict_binds1
 --           , text "new_calls" <+> ppr new_calls ])
 
-       ; (env, rules2, spec_binds2)
+       ; (env', rules2, spec_binds2)
             <- spec_imports new_env (fn:callers)
                                     (dict_binds `thenFDBs` dict_binds1)
                                     new_calls
@@ -893,7 +893,7 @@ spec_import env callers dict_binds cis@(CIS fn _)
        ; let final_binds = wrapDictBinds dict_binds1 $
                            spec_binds2 ++ spec_binds1
 
-       ; return (env, rules2 ++ rules1, final_binds) }
+       ; return (env', rules2 ++ rules1, final_binds) }
 
   | otherwise
   = do {
@@ -2684,8 +2684,8 @@ bindAuxiliaryDict subst orig_dict_id fresh_dict_id dict_arg
 addDictUnfolding :: Id -> CoreExpr -> Id
 -- Add unfolding for freshly-bound Ids: see Note [Make the new dictionaries interesting]
 -- and Note [Specialisation modulo dictionary selectors]
-addDictUnfolding id rhs
-  = id `setIdUnfolding` mkSimpleUnfolding defaultUnfoldingOpts rhs
+addDictUnfolding id' rhs
+  = id' `setIdUnfolding` mkSimpleUnfolding defaultUnfoldingOpts rhs
 
 {-
 Note [Make the new dictionaries interesting]
@@ -2954,11 +2954,11 @@ applicability, since rules only fire when saturated.
 type DictExpr = CoreExpr
 
 ciSetFilter :: (CallInfo -> Bool) -> CallInfoSet -> CallInfoSet
-ciSetFilter p (CIS id a) = CIS id (filterBag p a)
+ciSetFilter p (CIS id' a) = CIS id' (filterBag p a)
 
 instance Outputable CallInfoSet where
-  ppr (CIS fn map) = hang (text "CIS" <+> ppr fn)
-                        2 (ppr map)
+  ppr (CIS fn map') = hang (text "CIS" <+> ppr fn)
+                        2 (ppr map')
 
 pprCallInfo :: Id -> CallInfo -> SDoc
 pprCallInfo fn (CI { ci_key = key })
@@ -2992,9 +2992,9 @@ getTheta = fmap piTyBinderType . filter isInvisiblePiTyBinder . filter isAnonPiT
 
 ------------------------------------------------------------
 singleCall :: SpecEnv -> Id -> [SpecArg] -> UsageDetails
-singleCall spec_env id args
+singleCall spec_env id'' args
   = MkUD {ud_binds = emptyFDBs,
-          ud_calls = unitDVarEnv id $ CIS id $
+          ud_calls = unitDVarEnv id'' $ CIS id'' $
                      unitBag (CI { ci_key  = args
                                  , ci_fvs  = call_fvs }) }
   where
@@ -3368,12 +3368,12 @@ recWithDumpedDicts pairs dbs
   where
     (bindings, fvs) = foldr add ([], emptyVarSet)
                                 (dbs `snocOL` mkDB (Rec pairs))
-    add (DB { db_bind = bind, db_fvs = fvs }) (prs_acc, fvs_acc)
+    add (DB { db_bind = bind, db_fvs = fvs'' }) (prs_acc, fvs_acc)
       = case bind of
           NonRec b r -> ((b,r) : prs_acc, fvs')
           Rec prs1   -> (prs1 ++ prs_acc, fvs')
       where
-        fvs' = fvs_acc `unionVarSet` fvs
+        fvs' = fvs_acc `unionVarSet` fvs''
 
 snocDictBind :: UsageDetails -> DictBind -> UsageDetails
 snocDictBind uds@MkUD{ud_binds= FDB { fdb_binds = dbs, fdb_bndrs = bs }} db
@@ -3395,13 +3395,13 @@ wrapDictBinds :: FloatedDictBinds -> [CoreBind] -> [CoreBind]
 wrapDictBinds (FDB { fdb_binds = dbs }) binds
   = foldr add binds dbs
   where
-    add (DB { db_bind = bind }) binds = bind : binds
+    add (DB { db_bind = bind }) binds' = bind : binds'
 
 wrapDictBindsE :: OrdList DictBind -> CoreExpr -> CoreExpr
 wrapDictBindsE dbs expr
   = foldr add expr dbs
   where
-    add (DB { db_bind = bind }) expr = Let bind expr
+    add (DB { db_bind = bind }) expr' = Let bind expr'
 
 ----------------------
 dumpUDs :: [CoreBndr] -> UsageDetails -> (UsageDetails, OrdList DictBind)
@@ -3505,7 +3505,7 @@ beats_or_same (CI { ci_key = args1 }) (CI { ci_key = args2 })
   = go args1 args2
   where
     go []           []           = True
-    go (arg1:args1) (arg2:args2) = go_arg arg1 arg2 && go args1 args2
+    go (arg1:args1') (arg2:args2') = go_arg arg1 arg2 && go args1' args2'
 
     -- If one or the other runs dry, the other must still have a SpecDict
     -- because of the (CI-KEY) invariant.  So neither subsumes the other;
@@ -3537,14 +3537,14 @@ splitDictBinds (FDB { fdb_binds = dbs, fdb_bndrs = bs }) bndr_set
                 -- Important that it's foldl' not foldr;
                 -- we're accumulating the set of dumped ids in dump_set
 
-    split_db (free_dbs, dump_dbs, dump_idset) db
+    split_db (free_dbs', dump_dbs', dump_idset) db
         | DB { db_bind = bind, db_fvs = fvs } <- db
         , dump_idset `intersectsVarSet` fvs     -- Dump it
-        = (free_dbs, dump_dbs `snocOL` db,
+        = (free_dbs', dump_dbs' `snocOL` db,
            extendVarSetList dump_idset (bindersOf bind))
 
         | otherwise     -- Don't dump it
-        = (free_dbs `snocOL` db, dump_dbs, dump_idset)
+        = (free_dbs' `snocOL` db, dump_dbs', dump_idset)
 
 
 ----------------------

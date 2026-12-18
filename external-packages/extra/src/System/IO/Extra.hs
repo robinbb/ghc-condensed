@@ -127,11 +127,11 @@ captureOutput act = withTempFile $ \file ->
         out <- readFile' file
         pure (out, res)
     where
-        clone out h act = do
+        clone out h act' = do
             buf <- hGetBuffering out
             out2 <- hDuplicate out
             hDuplicateTo h out
-            act `finally` do
+            act' `finally` do
                 hDuplicateTo out2 out
                 hClose out2
                 hSetBuffering out buf
@@ -207,12 +207,12 @@ newTempDirWithin tmpdir = do
         del <- once $ ignore $ removeDirectoryRecursive dir
         pure (dir, del)
     where
-        create tmpdir = do
+        create tmpdir' = do
             v <- tempUnique
-            let dir = tmpdir </> "extra-dir-" ++ show v
+            let dir = tmpdir' </> "extra-dir-" ++ show v
             catchBool isAlreadyExistsError
                 (createDirectoryPrivate dir >> pure dir) $
-                \_ -> create tmpdir
+                \_ -> create tmpdir'
 
 
 -- | Create a temporary directory inside the system temporary directory.

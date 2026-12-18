@@ -173,17 +173,17 @@ exitifyRec in_scope pairs
              return $ Let (NonRec j rhs') body'
 
         -- rec join point, RHSs and body are in tail-call position
-        | AnnRec pairs <- ann_bind
-        , isJoinId (fst (NE.head (expectNonEmpty pairs)))
-        = do let js = map fst pairs
-             pairs' <- forM pairs $ \(j,rhs) -> do
+        | AnnRec pairs'' <- ann_bind
+        , isJoinId (fst (NE.head (expectNonEmpty pairs'')))
+        = do let js = map fst pairs''
+             pairs''' <- forM pairs'' $ \(j,rhs) -> do
                  let join_arity = idJoinArity j
                      (params, join_body) = collectNAnnBndrs join_arity rhs
                  join_body' <- go (captured ++ js ++ params) join_body
                  let rhs' = mkLams params join_body'
                  return (j, rhs')
              body' <- go (captured ++ js) body
-             return $ Let (Rec pairs') body'
+             return $ Let (Rec pairs''') body'
 
         -- normal Let, only the body is in tail-call position
         | otherwise

@@ -54,14 +54,14 @@ execute
     -> Mode a -- ^ Mode to run remotely
     -> [String] -- ^ Initial set of command line flags (not supported by all helpers)
     -> IO (Either String [String]) -- ^ Either an error message, or a list of flags to use
-execute cmd mode _
+execute cmd mode' _
     | "echo" == takeWhile (not . isSpace) cmd = return $ Right $ splitArgs $ drop 4 cmd
     | otherwise = withBuffering stdout NoBuffering $ do
         (Just hin, Just hout, _, _) <- createProcess (shell cmd){std_in=CreatePipe, std_out=CreatePipe}
         -- none of the buffering seems necessary in practice, but better safe than sorry
         hSetBuffering hin LineBuffering
         hSetBuffering hout LineBuffering
-        (m, ans) <- saveMode mode
+        (m, ans) <- saveMode mode'
         hOut hin m
         loop ans hin hout
     where
@@ -79,8 +79,8 @@ execute cmd mode _
                 return $ Left $ "Unexpected message from program: " ++ show x
 
 
-withBuffering hndl mode act = bracket
-    (do old <- hGetBuffering hndl; hSetBuffering hndl mode; return old)
+withBuffering hndl mode' act = bracket
+    (do old <- hGetBuffering hndl; hSetBuffering hndl mode'; return old)
     (hSetBuffering hndl)
     (const act)
 
@@ -139,35 +139,35 @@ toValue x = unsafePerformIO $ do
     -- the ref accumulates, so is a space leak
     -- but it will all disappear after the helper goes, so not too much of an issue
     mp <- newIOMap
-    let embed x = unsafePerformIO $ fmap Value $ addIOMap mp x
-        proj (Value x) = unsafePerformIO $ getIOMap mp x
+    let embed x' = unsafePerformIO $ fmap Value $ addIOMap mp x'
+        proj (Value x'') = unsafePerformIO $ getIOMap mp x''
     return $ remap2 embed proj x
 
 
 saveMode :: Mode a -> IO (String, String -> IO String) -- (value, ask questions from stdin)
 saveMode m = do
     mp <- newIOMap
-    res <- add mp $ pack $ toValue m
-    return $ (show res, fmap show . get mp . read)
+    res <- add' mp $ pack $ toValue m
+    return $ (show res, fmap show . get' mp . read)
     where
-        add :: IOMap (Pack -> Pack) -> Pack -> IO Pack
-        add mp x = flip transformM x $ \x -> case x of
+        add' :: IOMap (Pack -> Pack) -> Pack -> IO Pack
+        add' mp x = flip transformM x $ \x' -> case x' of
             Func (NoShow f) -> do i <- addIOMap mp f; return $ FuncId i
-            x -> return x
+            x'' -> return x''
 
-        get :: IOMap (Pack -> Pack) -> (Int,Pack) -> IO Pack
-        get mp (i,x) = do
+        get' :: IOMap (Pack -> Pack) -> (Int,Pack) -> IO Pack
+        get' mp (i,x) = do
             f <- getIOMap mp i
-            add mp $ f x
+            add' mp $ f x
 
 
 loadMode :: String -> (String -> String) -> Mode Value -- given serialised, question asker, give me a value
 loadMode x f = unpack $ rep $ read x
     where
         rep :: Pack -> Pack
-        rep x = flip transform x $ \x -> case x of
+        rep x' = flip transform x' $ \x'' -> case x'' of
             FuncId i -> Func $ NoShow $ \y -> rep $ read $ f $ show (i,y)
-            x -> x
+            x1 -> x1
 
 
 -- Support data types

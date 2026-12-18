@@ -412,8 +412,8 @@ unionLinkableSet = plusModuleEnv_C go
       | otherwise = l2
 
 instance Outputable a => Outputable (LinkableWith a) where
-  ppr (Linkable when_made mod parts)
-     = (text "Linkable" <+> parens (text (show when_made)) <+> ppr mod)
+  ppr (Linkable when_made mod' parts)
+     = (text "Linkable" <+> parens (text (show when_made)) <+> ppr mod')
        $$ nest 3 (ppr parts)
 
 type ObjFile = FilePath
@@ -469,7 +469,7 @@ mkOnlyModuleByteCodeLinkable linkable_time bco = do
   Linkable linkable_time (gbc_module bco) bco
 
 instance Outputable ModuleByteCode where
-  ppr (ModuleByteCode mod _cbc _fos _) = text "ModuleByteCode" <+> ppr mod
+  ppr (ModuleByteCode mod' _cbc _fos _) = text "ModuleByteCode" <+> ppr mod'
 
 instance Outputable LinkablePart where
   ppr (DotO path sort)   = text "DotO" <+> text path <+> pprSort sort

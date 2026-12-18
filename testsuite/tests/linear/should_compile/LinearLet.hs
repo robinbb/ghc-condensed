@@ -40,7 +40,7 @@ j x = let !(y, z) = x in (z, y)
 -- because it is closed. This behaviour is not very problematic (this will never
 -- need to be linear), but can be a little surprising.
 k :: a -> (a, Bool)
-k x = let !(f, b) = ((\y -> y), b) in (f x, b)
+k x = let !(f1, b) = ((\y -> y), b) in (f1 x, b)
 
 -- let !y = (without a multiplicity annotation) uses the same code path as let y =
 -- (FunBind) not that of pattern bindings (PatBind). The desugaring of a strict

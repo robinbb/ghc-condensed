@@ -29,7 +29,7 @@ import GHC.Data.FastString
 
 -- Build IDs. use mkTemplateLocal, more predictable than proper uniques
 go, go2, x, d, n, y, z, scrutf, scruta :: Id
-(go, go2, x, d, n, y, z, scrutf, scruta, f) = (\case { [go, go2, x,d, n, y, z, scrutf, scruta, f] -> (go, go2, x, d, n, y, z, scrutf, scruta, f); _ -> error "go: unexpected value" }) $ mkTestIds
+(go, go2, x, d, n, y, z, scrutf, scruta, f) = (\case { [go', go2', x',d', n', y', z', scrutf', scruta', f'] -> (go', go2', x', d', n', y', z', scrutf', scruta', f'); _ -> error "go: unexpected value" }) $ mkTestIds
                                                                                                                                                 (words "go go2 x d n y z scrutf scruta f")
                                                                                                                                                 [ mkVisFunTysMany [intTy, intTy] intTy
                                                                                                                                                 , mkVisFunTysMany [intTy, intTy] intTy
@@ -173,11 +173,11 @@ main = do
         getSessionDynFlags >>= setSessionDynFlags . flip gopt_set Opt_SuppressUniques
         dflags <- getSessionDynFlags
         logger <- getLogger
-        liftIO $ forM_ exprs $ \(n,e) -> do
+        liftIO $ forM_ exprs $ \(n',e) -> do
             case lintExpr (initLintConfig dflags [f,scrutf,scruta]) e of
-                Just errs -> putMsg logger (pprMessageBag errs $$ text "in" <+> text n)
+                Just errs -> putMsg logger (pprMessageBag errs $$ text "in" <+> text n')
                 Nothing -> return ()
-            putMsg logger (text n Outputable.<> char ':')
+            putMsg logger (text n' Outputable.<> char ':')
             -- liftIO $ putMsg logger (ppr e)
             let e' = callArityRHS e
             let bndrs = nonDetEltsUniqSet (allBoundIds e')

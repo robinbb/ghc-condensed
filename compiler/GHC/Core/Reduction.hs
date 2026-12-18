@@ -425,26 +425,26 @@ data Reductions = Reductions [Coercion] [Type]
 -- The lists should be of the same length, and the RHS type of each coercion
 -- should match the specified type in the other list.
 mkReductions :: [Coercion] -> [Type] -> Reductions
-mkReductions cos tys = Reductions cos tys
+mkReductions cos' tys = Reductions cos' tys
 {-# INLINE mkReductions #-}
 
 -- | Combines 'mkAppCos' and 'mkAppTys'.
 mkAppRedns :: Reduction -> Reductions -> Reduction
-mkAppRedns (Reduction co ty) (Reductions cos tys)
-  = mkReduction (mkAppCos co cos) (mkAppTys ty tys)
+mkAppRedns (Reduction co ty) (Reductions cos' tys)
+  = mkReduction (mkAppCos co cos') (mkAppTys ty tys)
 {-# INLINE mkAppRedns #-}
 
 -- | 'TyConAppCo' for 'Reduction's: combines 'mkTyConAppCo' and `mkTyConApp`.
 mkTyConAppRedn :: Role -> TyCon -> Reductions -> Reduction
-mkTyConAppRedn role tc (Reductions cos tys)
-  = mkReduction (mkTyConAppCo role tc cos) (mkTyConApp tc tys)
+mkTyConAppRedn role tc (Reductions cos' tys)
+  = mkReduction (mkTyConAppCo role tc cos') (mkTyConApp tc tys)
 {-# INLINE mkTyConAppRedn #-}
 
 -- | Reduce the arguments of a 'Class' 'TyCon'.
 mkClassPredRedn :: Class -> Reductions -> Reduction
-mkClassPredRedn cls (Reductions cos tys)
+mkClassPredRedn cls (Reductions cos' tys)
   = mkReduction
-      (mkTyConAppCo Nominal (classTyCon cls) cos)
+      (mkTyConAppCo Nominal (classTyCon cls) cos')
       (mkClassPred cls tys)
 {-# INLINE mkClassPredRedn #-}
 
@@ -453,8 +453,8 @@ unzipRedns :: [Reduction] -> Reductions
 unzipRedns = foldr accRedn (Reductions [] [])
   where
     accRedn :: Reduction -> Reductions -> Reductions
-    accRedn (Reduction co xi) (Reductions cos xis)
-      = Reductions (co:cos) (xi:xis)
+    accRedn (Reduction co xi) (Reductions cos' xis)
+      = Reductions (co:cos') (xi:xis)
 {-# INLINE unzipRedns #-}
 -- NB: this function is currently used in two locations:
 --
@@ -837,18 +837,18 @@ simplifyArgsWorker orig_ki_binders orig_inner_ki orig_fvs
                      = extendLiftingContextAndInScope lc tv casted_co
                      | otherwise
                      = lc
-             !(ArgsReductions (Reductions cos xis) final_kind_co)
+             !(ArgsReductions (Reductions cos' xis) final_kind_co)
                = go new_lc binders inner_ki roles rest_orig_tys arg_redns
          in ArgsReductions
-              (Reductions (casted_co:cos) (casted_xi:xis))
+              (Reductions (casted_co:cos') (casted_xi:xis))
               final_kind_co
 
     -- See Note [Last case in simplifyArgsWorker]
-    go lc [] inner_ki roles orig_tys arg_redns
+    go lc [] inner_ki roles orig_tys'' arg_redns
       = let co1 = liftCoSubst Nominal lc inner_ki
             co1_kind              = coercionKind co1
             -- Here is where we make use of the passed-in unrewritten types 'orig_tys'.
-            (arg_cos, res_co)     = decomposePiCosK co1 co1_kind orig_tys
+            (arg_cos, res_co)     = decomposePiCosK co1 co1_kind orig_tys''
             casted_args           = assertPpr (equalLength arg_redns arg_cos)
                                               (ppr arg_redns $$ ppr arg_cos)
                                   $ zipWith3 mkCoherenceRightRedn (Inf.toList roles) arg_redns arg_cos
@@ -865,6 +865,6 @@ simplifyArgsWorker orig_ki_binders orig_inner_ki orig_fvs
             ArgsReductions redns_out res_co_out
               -- The added casts do not affect the unrewritten (LHS) types,
               -- so recurring with 'orig_tys' here is OK.
-              = go zapped_lc bndrs new_inner roles orig_tys casted_args
+              = go zapped_lc bndrs new_inner roles orig_tys'' casted_args
         in
           ArgsReductions redns_out (res_co `mkTransMCoR` res_co_out)

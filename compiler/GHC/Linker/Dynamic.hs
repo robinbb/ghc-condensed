@@ -216,8 +216,8 @@ linkDynLib logger tmpfs dflags0 unit_env o_files dep_packages
             -------------------------------------------------------------------
 
             let output_fn = case o_file of { Just s -> s; Nothing -> "a.out"; }
-                platform  = targetPlatform dflags
-                unregisterised = platformUnregisterised platform
+                platform'  = targetPlatform dflags
+                unregisterised = platformUnregisterised platform'
             let bsymbolicFlag = -- we need symbolic linking to resolve
                                 -- non-PIC intra-package-relocations for
                                 -- performance (where symbolic linking works)
@@ -259,7 +259,7 @@ linkDynLib logger tmpfs dflags0 unit_env o_files dep_packages
                     --    driver is a more pragmatic solution.
                  ++ [ Option "-Wl,--Bsymbolic,--experimental-pic,--unresolved-symbols=import-dynamic" | arch == ArchWasm32 ]
                  ++ extra_ld_inputs
-                 ++ libmLinkOpts platform
+                 ++ libmLinkOpts platform'
                  ++ map Option lib_path_opts
                  ++ map Option pkg_lib_path_opts
                  ++ map Option pkg_link_opts

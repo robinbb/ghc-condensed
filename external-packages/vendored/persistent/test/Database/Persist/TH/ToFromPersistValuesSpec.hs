@@ -142,18 +142,18 @@ spec = describe "{to,from}PersistValues" $ do
                                ]
     describe "parseEntityValues" $ do
         let
-            subject
+            subject'
                 :: forall rec
                  . (PersistEntity rec, Show rec, Eq rec)
                 => [PersistValue]
                 -> Entity rec
                 -> Spec
-            subject pvs rec =
+            subject' pvs rec =
                 it "parses" $ do
                     parseEntityValues (entityDef (Proxy @rec)) pvs
                         `shouldBe` Right rec
         describe "NormalModel" $ do
-            subject
+            subject'
                 [ PersistInt64 20
                 , PersistText "hello"
                 , PersistInt64 30
@@ -165,7 +165,7 @@ spec = describe "{to,from}PersistValues" $ do
                         NormalModel "hello" 30
                     }
         describe "PrimaryModel" $ do
-            subject
+            subject'
                 [ PersistText "hey"
                 , PersistInt64 30
                 ]
@@ -176,7 +176,7 @@ spec = describe "{to,from}PersistValues" $ do
                         PrimaryModel "hey" 30
                     }
         describe "IsMigrationOnly" $ do
-            subject
+            subject'
                 [ PersistInt64 20
                 , PersistText "hello"
                 , PersistInt64 30
@@ -189,13 +189,13 @@ spec = describe "{to,from}PersistValues" $ do
                     }
     describe "entityValues" $ do
         let
-            subject
+            subject''
                 :: forall rec
                  . (PersistEntity rec, Show rec, Eq rec)
                 => [PersistValue]
                 -> Entity rec
                 -> Spec
-            subject pvals entity = do
+            subject'' pvals entity = do
                 it "renders as you would expect" $ do
                     entityValues entity
                         `shouldBe` pvals
@@ -205,7 +205,7 @@ spec = describe "{to,from}PersistValues" $ do
                         (entityValues entity)
                         `shouldBe` Right entity
         describe "NormalModel" $ do
-            subject
+            subject''
                 [ PersistInt64 10
                 , PersistText "hello"
                 , PersistInt64 20
@@ -217,7 +217,7 @@ spec = describe "{to,from}PersistValues" $ do
                         NormalModel "hello" 20
                     }
         describe "PrimaryModel" $ do
-            subject
+            subject''
                 [ PersistText "hello"
                 , PersistInt64 20
                 ]
@@ -228,7 +228,7 @@ spec = describe "{to,from}PersistValues" $ do
                         PrimaryModel "hello" 20
                     }
         describe "IsMigrationOnly" $ do
-            subject
+            subject''
                 [ PersistInt64 20
                 , PersistText "hello"
                 , PersistInt64 20
@@ -241,7 +241,7 @@ spec = describe "{to,from}PersistValues" $ do
                     }
 
         describe "HasListField" $ do
-            subject
+            subject''
                 [ PersistInt64 10
                 , PersistList [PersistText "hello"]
                 ]
@@ -252,7 +252,7 @@ spec = describe "{to,from}PersistValues" $ do
                         HasListField ["hello"]
                     }
         describe "HasNonEmptyListField" $ do
-            subject
+            subject''
                 [ PersistInt64 10
                 , PersistList [PersistText "hello"]
                 ]
@@ -263,7 +263,7 @@ spec = describe "{to,from}PersistValues" $ do
                         HasNonEmptyListField (pure "hello")
                     }
         describe "HasNonEmptyListKeyField" $ do
-            subject
+            subject''
                 [ PersistInt64 5
                 , PersistList [PersistInt64 4]
                 ]

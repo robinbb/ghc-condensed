@@ -7,7 +7,7 @@ eval f b xs = load xs []
   where
     load :: [a] -> [a] -> b
     load [] stk          = unload b stk
-    load (x:xs) stk      = load xs (x : stk)
+    load (x:xs') stk      = load xs' (x : stk)
 
     unload :: b -> [a] -> b
     unload  v []         = v

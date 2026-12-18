@@ -81,11 +81,11 @@ stripOverlapText :: Text -> Text -> Text
 stripOverlapText x y = fromJust $ msum $ [ Text.stripPrefix p y | p <- Text.tails x ]
 
 stripOverlapBS :: B.ByteString -> B.ByteString -> B.ByteString
-stripOverlapBS x y = fromJust $ msum $ [ stripPrefix p y | p <- B.tails x ] -- fromJust will never fail
+stripOverlapBS x y = fromJust $ msum $ [ stripPrefix' p y | p <- B.tails x ] -- fromJust will never fail
     where
-      stripPrefix :: B.ByteString -> B.ByteString -> Maybe B.ByteString
-      stripPrefix x y
-          | x `B.isPrefixOf` y = Just $ B.drop (B.length x) y
+      stripPrefix' :: B.ByteString -> B.ByteString -> Maybe B.ByteString
+      stripPrefix' x' y'
+          | x' `B.isPrefixOf` y' = Just $ B.drop (B.length x') y'
           | otherwise        = Nothing
 
 

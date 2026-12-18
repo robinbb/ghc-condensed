@@ -46,10 +46,10 @@ paLex n (c1:c2:cs)
 paLex n ('{':cs)
    = lexcomment n cs
      where
-        lexcomment n [] = paLex n []
-        lexcomment n ('}':ds) = paLex n ds
-        lexcomment n ('\n':ds) = lexcomment (n+1) ds
-        lexcomment n (_:es) = lexcomment n es
+        lexcomment n'' [] = paLex n'' []
+        lexcomment n1 ('}':ds) = paLex n1 ds
+        lexcomment n2 ('\n':ds) = lexcomment (n2+1) ds
+        lexcomment n3 (_:es) = lexcomment n3 es
 
 paLex n ('\n':cs)
    = paLex (n+1) cs
@@ -68,7 +68,7 @@ paLex n (c:cs)
      where
         var_tok = c:takeWhile isIdChar cs
         rest_cs = dropWhile isIdChar cs
-        isIdChar c = isAlpha c || isDigit c || (c == '_')
+        isIdChar c' = isAlpha c' || isDigit c' || (c' == '_')
 
 paLex n (c:cs)
    = (n, [c]):paLex n cs

@@ -51,71 +51,71 @@ main = do
     --
     -- negateInt32#
     --
-    let input = allInt32
-        expected = [ toInt32 (negate a) | a <- input ]
-        actual = [ apply1 negateInt32# a | a <- input ]
-    checkResults "negateInt32#" input expected actual
+    let input'' = allInt32
+        expected1 = [ toInt32 (negate a) | a <- input'' ]
+        actual1 = [ apply1 negateInt32# a | a <- input'' ]
+    checkResults "negateInt32#" input'' expected1 actual1
 
     --
     -- plusInt32#
     --
-    let input = [ (a, b) | a <- allInt32, b <- allInt32 ]
-        expected = [ toInt32 (a + b) | (a, b) <- input ]
-        actual = [ apply2 plusInt32# a b | (a, b) <- input ]
-    checkResults "plusInt32#" input expected actual
+    let input1 = [ (a, b) | a <- allInt32, b <- allInt32 ]
+        expected2 = [ toInt32 (a + b) | (a, b) <- input1 ]
+        actual2 = [ apply2 plusInt32# a b | (a, b) <- input1 ]
+    checkResults "plusInt32#" input1 expected2 actual2
 
     -- --
     -- -- subInt32#
     -- --
-    let input = [ (a, b) | a <- allInt32, b <- allInt32 ]
-        expected = [ toInt32 (a - b) | (a, b) <- input ]
-        actual = [ apply2 subInt32# a b | (a, b) <- input ]
-    checkResults "subInt32#" input expected actual
+    let input2 = [ (a, b) | a <- allInt32, b <- allInt32 ]
+        expected3 = [ toInt32 (a - b) | (a, b) <- input2 ]
+        actual3 = [ apply2 subInt32# a b | (a, b) <- input2 ]
+    checkResults "subInt32#" input2 expected3 actual3
 
     --
     -- timesInt32#
     --
-    let input = [ (a, b) | a <- allInt32, b <- allInt32 ]
-        expected = [ toInt32 (a * b) | (a, b) <- input ]
-        actual = [ apply2 timesInt32# a b | (a, b) <- input ]
-    checkResults "timesInt32#" input expected actual
+    let input3 = [ (a, b) | a <- allInt32, b <- allInt32 ]
+        expected4 = [ toInt32 (a * b) | (a, b) <- input3 ]
+        actual4 = [ apply2 timesInt32# a b | (a, b) <- input3 ]
+    checkResults "timesInt32#" input3 expected4 actual4
 
     --
     -- remInt32#
     --
-    let input =
+    let input4 =
             [ (a, b) | a <- allInt32, b <- allInt32
             -- Don't divide by 0 or cause overflow
             , b /= 0, not (a == -2147483648 && b == -1)
             ]
-        expected = [ toInt32 (a `rem` b) | (a, b) <- input ]
-        actual = [ apply2 remInt32# a b | (a, b) <- input ]
-    checkResults "remInt32#" input expected actual
+        expected5 = [ toInt32 (a `rem` b) | (a, b) <- input4 ]
+        actual5 = [ apply2 remInt32# a b | (a, b) <- input4 ]
+    checkResults "remInt32#" input4 expected5 actual5
 
     --
     -- quotInt32#
     --
-    let input =
+    let input5 =
             [ (a, b) | a <- allInt32, b <- allInt32
             , b /= 0, not (a == -2147483648 && b == -1)
             ]
-        expected = [ toInt32 (a `quot` b) | (a, b) <- input ]
-        actual = [ apply2 quotInt32# a b | (a, b) <- input ]
-    checkResults "quotInt32#" input expected actual
+        expected' = [ toInt32 (a `quot` b) | (a, b) <- input5 ]
+        actual' = [ apply2 quotInt32# a b | (a, b) <- input5 ]
+    checkResults "quotInt32#" input5 expected' actual'
 
     --
     -- quotRemInt32#
     --
-    let input =
+    let input' =
             [ (a, b) | a <- allInt32, b <- allInt32
             , b /= 0, not (a == -2147483648 && b == -1)
             ]
-        expected =
-            [ (toInt32 q, toInt32 r)  | (a, b) <- input
+        expected'' =
+            [ (toInt32 q, toInt32 r)  | (a, b) <- input'
             , let (q, r) = a `quotRem` b
             ]
-        actual = [ apply3 quotRemInt32# a b | (a, b) <- input ]
-    checkResults "quotRemInt32#" input expected actual
+        actual'' = [ apply3 quotRemInt32# a b | (a, b) <- input' ]
+    checkResults "quotRemInt32#" input' expected'' actual''
 
 
 checkResults

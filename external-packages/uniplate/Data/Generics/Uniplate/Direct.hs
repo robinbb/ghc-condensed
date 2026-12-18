@@ -86,19 +86,19 @@ plate f = (Zero, \_ -> f)
 
 {-# INLINE plateStar #-}
 plateStar :: (to -> from) -> to -> Type from to
-plateStar f x = (One x, \case (One x) -> f x
+plateStar f x = (One x, \case (One x') -> f x'
                               _ -> error "plateStar: unexpected value")
 
 {-# INLINE platePlus #-}
 platePlus :: Biplate item to => (item -> from) -> item -> Type from to
 platePlus f x = case biplate x of
-                        (ys,y_) -> (ys, \ys -> f $ y_ ys)
+                        (ys,y_) -> (ys, \ys' -> f $ y_ ys')
 
 
 -- | The field to the right is the target.
 {-# INLINE[1] (|*) #-}
 (|*) :: Type (to -> from) to -> to -> Type from to
-(|*) (xs,x_) y = (Two xs (One y),\case (Two xs (One y)) -> x_ xs y
+(|*) (xs,x_) y = (Two xs (One y),\case (Two xs' (One y')) -> x_ xs' y'
                                        _ -> error "|*: unexpected value")
 
 
@@ -107,34 +107,34 @@ platePlus f x = case biplate x of
 {-# INLINE[1] (|+) #-}
 (|+) :: Biplate item to => Type (item -> from) to -> item -> Type from to
 (|+) (xs,x_) y = case biplate y of
-                      (ys,y_) -> (Two xs ys, \case (Two xs ys) -> x_ xs (y_ ys)
+                      (ys,y_) -> (Two xs ys, \case (Two xs' ys') -> x_ xs' (y_ ys')
                                                    _ -> error "|+: unexpected value")
 
 
 -- | The field to the right /does not/ contain the target.
 {-# INLINE[1] (|-) #-}
 (|-) :: Type (item -> from) to -> item -> Type from to
-(|-) (xs,x_) y = (xs,\xs -> x_ xs y)
+(|-) (xs,x_) y = (xs,\xs' -> x_ xs' y)
 
 
 -- | The field to the right is a list of the type of the target
 {-# INLINE (||*) #-}
 (||*) :: Type ([to] -> from) to -> [to] -> Type from to
-(||*) (xs,x_) y = (Two xs (listStr y), \case (Two xs ys) -> x_ xs (strList ys)
+(||*) (xs,x_) y = (Two xs (listStr y), \case (Two xs' ys) -> x_ xs' (strList ys)
                                              _ -> error "||*: unexpected value")
 
 
 -- | The field to the right is a list of types which may contain the target
 (||+) :: Biplate item to => Type ([item] -> from) to -> [item] -> Type from to
-(||+) (xs,x_) [] = (xs, \xs -> x_ xs []) -- can eliminate a Two _ Zero in the base case
+(||+) (xs,x_) [] = (xs, \xs' -> x_ xs' []) -- can eliminate a Two _ Zero in the base case
 (||+) (xs,x_) (y:ys) = case plate (:) |+ y ||+ ys of
-                       (ys,y_) -> (Two xs ys, \case (Two xs ys) -> x_ xs (y_ ys)
-                                                    _ -> error "||+: unexpected value")
+                       (ys',y_) -> (Two xs ys', \case (Two xs' ys'') -> x_ xs' (y_ ys'')
+                                                      _ -> error "||+: unexpected value")
 
 
 -- | Used for 'Biplate' definitions where both types are the same.
 plateSelf :: to -> Type to to
-plateSelf x = (One x, \case (One x) -> x
+plateSelf x = (One x, \case (One x') -> x'
                             _ -> error "plateSelf: unexpected value")
 
 

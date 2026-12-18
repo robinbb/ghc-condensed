@@ -112,9 +112,9 @@ dsIPBinds (IPBinds ev_binds ip_binds) body
     -- Given (IPBind n s e), we have
     --     n :: IP s ty, e :: ty
     -- Use evWrapIP to convert `e` (the user-written RHS) to an IP dictionary
-    ds_ip_bind (L _ (IPBind n _ e)) body
+    ds_ip_bind (L _ (IPBind n _ e)) body'
       = do e' <- dsLExpr e
-           return (Let (NonRec n (evWrapIPE (idType n) e')) body)
+           return (Let (NonRec n (evWrapIPE (idType n) e')) body')
 
 -------------------------
 -- caller sets location
@@ -223,7 +223,7 @@ dsUnliftedBind (XHsBindsLR (AbsBinds { abs_tvs = [], abs_ev_vars = []
                                      , abs_binds = lbinds })) body
   = do { let body1 = foldr bind_export body exports
              bind_export export b = bindNonRec (abe_poly export) (Var (abe_mono export)) b
-       ; body2 <- foldlM (\body lbind -> dsUnliftedBind (unLoc lbind) body)
+       ; body2 <- foldlM (\body' lbind -> dsUnliftedBind (unLoc lbind) body')
                             body1 lbinds
        ; dsTcEvBinds_s ev_binds $ \ ds_binds -> do
        { return (mkCoreLets ds_binds body2) } }
@@ -294,11 +294,11 @@ dsExpr e@(XExpr ext_expr_tc)
       WrapExpr {}   -> dsApp e
       ConLikeTc {}  -> dsApp e
 
-      ExpandedThingTc (HSE _ e) -> dsLExpr e
+      ExpandedThingTc (HSE _ e'') -> dsLExpr e''
 
       -- Hpc Support
-      HsTick tickish e -> do
-        e' <- dsLExpr e
+      HsTick tickish e1 -> do
+        e' <- dsLExpr e1
         return (Tick tickish e')
 
       -- There is a problem here. The then and else branches
@@ -308,8 +308,8 @@ dsExpr e@(XExpr ext_expr_tc)
       -- (did you go here: YES or NO), but will effect accurate
       -- tick counting.
 
-      HsBinTick ixT ixF e -> do
-        e2 <- dsLExpr e
+      HsBinTick ixT ixF e3 -> do
+        e2 <- dsLExpr e3
         do { assert (exprType e2 `eqType` boolTy)
             mkBinaryTickBox ixT ixF e2
           }
@@ -400,10 +400,10 @@ dsExpr (HsPragE _ (HsPragSCC _ cc) expr)
        ; if sccProfilingEnabled dflags && gopt Opt_ProfManualCcs dflags
          then do
             mod_name <- getModule
-            count <- goptM Opt_ProfCountEntries
+            count' <- goptM Opt_ProfCountEntries
             let nm = mkFastStringShortText $ sl_fs cc
             flavour <- mkExprCCFlavour <$> getCCIndexDsM nm
-            Tick (ProfNote (mkUserCC nm mod_name (getLocA expr) flavour) count True)
+            Tick (ProfNote (mkUserCC nm mod_name (getLocA expr) flavour) count' True)
                  <$> dsLExpr expr
          else dsLExpr expr }
 
@@ -427,10 +427,10 @@ dsExpr (HsDo _      DoExpr            (L _ stmts)) = pprPanic "dsExpr: do block 
 dsExpr (HsDo res_ty ctx@GhciStmtCtxt  (L _ stmts)) = dsDo ctx stmts res_ty
 
 dsExpr (HsIf _ guard_expr then_expr else_expr)
-  = do { pred <- dsLExpr guard_expr
+  = do { pred' <- dsLExpr guard_expr
        ; b1 <- dsLExpr then_expr
        ; b2 <- dsLExpr else_expr
-       ; return $ mkIfThenElse pred b1 b2 }
+       ; return $ mkIfThenElse pred' b1 b2 }
 
 dsExpr (HsMultiIf res_ty alts)
   = do { let grhss = GRHSs emptyComments  alts emptyLocalBinds
@@ -444,10 +444,10 @@ dsExpr (HsMultiIf res_ty alts)
 
 dsExpr (ExplicitList elt_ty xs) = dsExplicitList elt_ty xs
 
-dsExpr (ArithSeq expr witness seq)
+dsExpr (ArithSeq expr witness seq')
   = case witness of
-     Nothing -> dsArithSeq expr seq
-     Just fl -> do { newArithSeq <- dsArithSeq expr seq
+     Nothing -> dsArithSeq expr seq'
+     Just fl -> do { newArithSeq <- dsArithSeq expr seq'
                    ; dsSyntaxExpr fl [newArithSeq] }
 
 {- Note [Desugaring static pointers]
@@ -473,7 +473,7 @@ dsExpr (HsStatic (static_ptr_ty, from_static_fun) expr@(L loc _))
        -- The static expression can have free type variables,
        -- which we should quantify.  We can also have free Ids,
        -- but they will be bound at top level
-       ; let ty = case splitTyConApp static_ptr_ty of { (_, [ty]) -> ty; _ -> panic "dsExpr: unexpected value" }
+       ; let ty = case splitTyConApp static_ptr_ty of { (_, [ty']) -> ty'; _ -> panic "dsExpr: unexpected value" }
 
              static_fvs :: [Var]
              static_fvs = scopedSort $
@@ -481,11 +481,11 @@ dsExpr (HsStatic (static_ptr_ty, from_static_fun) expr@(L loc _))
                           exprFreeVarsList expr_ds
 
              platform = targetPlatform dflags
-             (line, col) = case locA loc of
+             (line', col) = case locA loc of
                   RealSrcSpan r _ -> ( srcLocLine $ realSrcSpanStart r
                                      , srcLocCol  $ realSrcSpanStart r )
                   _               -> (0, 0)
-             srcLoc = mkCoreTup [ mkIntExprInt platform line
+             srcLoc = mkCoreTup [ mkIntExprInt platform line'
                                 , mkIntExprInt platform col ]
 
              static_rhs = mkLams static_fvs $
@@ -927,15 +927,15 @@ splitHsWrapperArgs :: HsWrapper -> [CoreArg] -> DsM (HsWrapper, [CoreArg])
 -- Splits the wrapper into the trailing arguments, and leftover bit
 splitHsWrapperArgs wrap args = go wrap args
   where
-    go (WpTyApp ty) args = return (WpHole, Type ty : args)
-    go (WpEvApp tm) args = do { core_tm <- dsEvTerm tm
-                              ; return (WpHole, core_tm : args)}
-    go (WpCompose w1 w2) args
-      = do { (w1', args') <- go w1 args
+    go (WpTyApp ty) args'' = return (WpHole, Type ty : args'')
+    go (WpEvApp tm) args1 = do { core_tm <- dsEvTerm tm
+                              ; return (WpHole, core_tm : args1)}
+    go (WpCompose w1 w2) args2
+      = do { (w1', args') <- go w1 args2
            ; if isIdHsWrapper w1'
              then go w2 args'
              else return (w1' <.> w2, args') }
-    go wrap args = return (wrap, args)
+    go wrap' args3 = return (wrap', args3)
 
 ------------------------------
 dsHsConLike :: ConLike -> DsM CoreExpr
@@ -1130,31 +1130,31 @@ dsDo ctx stmts res_ty
     goL [] = panic "dsDo"
     goL ((L loc stmt):lstmts) = putSrcSpanDsA loc (go loc stmt lstmts)
 
-    go _ (LastStmt _ body _) stmts
-      = assert (null stmts ) dsLExpr body
+    go _ (LastStmt _ body _) stmts'
+      = assert (null stmts' ) dsLExpr body
         -- The 'return' op isn't used for 'do' expressions
 
-    go _ (BodyStmt _ rhs then_expr _) stmts
+    go _ (BodyStmt _ rhs then_expr _) stmts''
       = do { rhs2 <- dsLExpr rhs
            ; case  tcSplitAppTy_maybe (exprType rhs2) of
                Just (m_ty, elt_ty) -> warnDiscardedDoBindings rhs m_ty elt_ty
                Nothing             -> return ()  -- Odd, but not warning
-           ; rest <- goL stmts
+           ; rest <- goL stmts''
            ; dsSyntaxExpr then_expr [rhs2, rest] }
 
-    go _ (LetStmt _ binds) stmts
-      = do { rest <- goL stmts
+    go _ (LetStmt _ binds) stmts1
+      = do { rest <- goL stmts1
            ; dsLocalBinds binds rest }
 
-    go _ (BindStmt xbs pat rhs) stmts
+    go _ (BindStmt xbs pat rhs) stmts2
       = do  { var   <- selectSimpleMatchVarL (xbstc_boundResultMult xbs) pat
             ; rhs'  <- dsLExpr rhs
-            ; match <- matchSinglePatVar var Nothing (StmtCtxt (HsDoStmt ctx)) pat
-                                 (xbstc_boundResultType xbs) (MR_Infallible $ goL stmts)
+            ; match' <- matchSinglePatVar var Nothing (StmtCtxt (HsDoStmt ctx)) pat
+                                 (xbstc_boundResultType xbs) (MR_Infallible $ goL stmts2)
             -- NB: "goL stmts" needs to happen inside matchSinglePatVar, and not
             -- before it, so that long-distance information is properly threaded.
             -- See Note [Long-distance information in do notation].
-            ; match_code <- dsHandleMonadicFailure ctx pat res_ty match (xbstc_failOp xbs)
+            ; match_code <- dsHandleMonadicFailure ctx pat res_ty match' (xbstc_failOp xbs)
             ; dsSyntaxExpr (xbstc_bindOp xbs) [rhs', Lam var match_code] }
 
     go _ (ParStmt   {}) _ = panic "dsDo ParStmt"

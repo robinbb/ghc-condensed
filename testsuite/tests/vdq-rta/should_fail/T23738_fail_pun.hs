@@ -20,12 +20,12 @@ f1 (Just @a (a :: a)) = vfun a Proxy
 b :: ()
 b = ()
 
-f2 :: forall b. b -> ()
+f2 :: forall c. c -> ()
 f2 @b (_ :: b) = vfun b Proxy
   -- Punning error (term name in global env,
   --                type name in local env)
 
-f3 :: forall b. b -> ()
+f3 :: forall c. c -> ()
 f3 @b (_ :: b) = vfun T23738_fail_pun.b Proxy
   -- No punning error, module qualification makes this unambiguous
 

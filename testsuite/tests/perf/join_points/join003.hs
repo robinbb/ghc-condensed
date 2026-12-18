@@ -42,8 +42,8 @@ firstMultIsPositive1 p = maybe False (> 0) . find (p `divides`)
 
 firstMultIsPositive2 :: Int -> [Int] -> Bool
 firstMultIsPositive2 p xs =
-  let go xs = case xs of x:xs' -> if p `divides` x then Just x else go xs'
-                         []    -> Nothing
+  let go xs'' = case xs'' of x:xs' -> if p `divides` x then Just x else go xs'
+                             []    -> Nothing
   in case go xs of Just n  -> n > 0
                    Nothing -> False
 
@@ -57,9 +57,9 @@ firstMultIsPositive2 p xs =
 
 firstMultIsPositive3 :: Int -> [Int] -> Bool
 firstMultIsPositive3 p xs =
-  case let {-join-} go xs = case xs of x:xs' -> if p `divides` x then Just x
-                                                                 else go xs'
-                                       []    -> Nothing
+  case let {-join-} go xs'' = case xs'' of x:xs' -> if p `divides` x then Just x
+                                                                     else go xs'
+                                           []    -> Nothing
        in go xs of
     Just n  -> n > 0
     Nothing -> False
@@ -68,9 +68,9 @@ firstMultIsPositive3 p xs =
 
 firstMultIsPositive4 :: Int -> [Int] -> Bool
 firstMultIsPositive4 p xs =
-  let {-join-} go xs = case xs of x:xs' -> if p `divides` x then x > 0
-                                                            else go xs'
-                                  []    -> False
+  let {-join-} go xs'' = case xs'' of x:xs' -> if p `divides` x then x > 0
+                                                                else go xs'
+                                      []    -> False
   in go xs
 
 -- This only worked because go was a join point so that the case gets moved

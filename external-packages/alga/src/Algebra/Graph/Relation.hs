@@ -582,9 +582,9 @@ clique :: Ord a => [a] -> Relation a
 clique xs = Relation (Set.fromList xs) (fst $ go xs)
   where
     go []     = (Set.empty, Set.empty)
-    go (x:xs) = (Set.union res (Set.map (x,) set), Set.insert x set)
+    go (x:xs') = (Set.union res (Set.map (x,) set), Set.insert x set)
       where
-        (res, set) = go xs
+        (res, set) = go xs'
 
 -- | The /biclique/ on two lists of vertices.
 -- Complexity: /O(n * log(n) + m)/ time and /O(n + m)/ memory.

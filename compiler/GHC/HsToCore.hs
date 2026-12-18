@@ -126,7 +126,7 @@ deSugar :: HscEnv -> ModLocation -> TcGblEnv -> IO (Messages DsMessage, Maybe Mo
 deSugar hsc_env
         mod_loc
         tcg_env@(TcGblEnv { tcg_mod          = id_mod,
-                            tcg_semantic_mod = mod,
+                            tcg_semantic_mod = mod',
                             tcg_src          = hsc_src,
                             tcg_type_env     = type_env,
                             tcg_imports      = imports,
@@ -158,7 +158,7 @@ deSugar hsc_env
              ptc = initPromotionTickContext (hsc_dflags hsc_env)
              name_ppr_ctx = mkNamePprCtx ptc (hsc_unit_env hsc_env) rdr_env
         ; withTiming logger
-                     (text "Desugar"<+>brackets (ppr mod))
+                     (text "Desugar"<+>brackets (ppr mod'))
                      (const ()) $
      do { -- Desugar the program
         ; let export_set = availsToNameSet exports
@@ -170,14 +170,14 @@ deSugar hsc_env
                               then addTicksToBinds
                                        (hsc_logger hsc_env)
                                        (initTicksConfig (hsc_dflags hsc_env))
-                                       mod mod_loc
+                                       mod' mod_loc
                                        export_set (typeEnvTyCons type_env)
                                        insts binds
                               else return (binds, Nothing)
         ; let modBreaks
                 | Just (_, _, breakpointSpecs) <- m_tickInfo
                 , breakpointsAllowed dflags
-                = Just $ mkModBreaks (interpreterProfiled $ hscInterp hsc_env) mod breakpointSpecs
+                = Just $ mkModBreaks (interpreterProfiled $ hscInterp hsc_env) mod' breakpointSpecs
                 | otherwise
                 = Nothing
 
@@ -186,7 +186,7 @@ deSugar hsc_env
               | gopt Opt_Hpc $ hsc_dflags hsc_env
               -> do
               hashNo <- if gopt Opt_Hpc $ hsc_dflags hsc_env
-                then writeMixEntries (hpcDir dflags) mod hpcTicks orig_file2
+                then writeMixEntries (hpcDir dflags) mod' hpcTicks orig_file2
                 else return 0 -- dummy hash when none are written
               pure $ HpcInfo (fromIntegral $ sizeSS hpcTicks) hashNo
             _ -> pure $ emptyHpcInfo
@@ -194,18 +194,18 @@ deSugar hsc_env
         ; (msgs, mb_res) <- initDs hsc_env tcg_env $
                        do { dsEvBinds ev_binds $ \ ds_ev_binds -> do
                           { core_prs <- dsTopLHsBinds binds_cvr
-                          ; core_prs <- patchMagicDefns core_prs
+                          ; core_prs' <- patchMagicDefns core_prs
                           ; (spec_prs, spec_rules) <- dsImpSpecs imp_specs
                           ; (ds_fords, foreign_prs) <- dsForeigns fords
                           ; ds_rules <- mapMaybeM dsRule rules
                           ; static_prs <- getStaticBinds
                           ; let hpc_init
-                                  | gopt Opt_Hpc dflags = hpcInitCode (targetPlatform $ hsc_dflags hsc_env) mod ds_hpc_info
+                                  | gopt Opt_Hpc dflags = hpcInitCode (targetPlatform $ hsc_dflags hsc_env) mod' ds_hpc_info
                                   | otherwise = mempty
                           ; return ( ds_ev_binds
                                    , static_prs
                                      `appOL` foreign_prs
-                                     `appOL` core_prs
+                                     `appOL` core_prs'
                                      `appOL` spec_prs
                                    , spec_rules ++ ds_rules
                                    , ds_fords `appendStubC` hpc_init) } }
@@ -244,14 +244,14 @@ deSugar hsc_env
         -- never desugared and compiled (there's no code!)
         -- Consequently, this should hold for any ModGuts that make
         -- past desugaring. See Note [Identity versus semantic module].
-        ; massert (id_mod == mod)
+        ; massert (id_mod == mod')
 
         ; foreign_files <- readIORef th_foreign_files_var
 
         ; docs <- extractDocs dflags tcg_env
 
         ; let mod_guts = ModGuts {
-                mg_module       = mod,
+                mg_module       = mod',
                 mg_hsc_src      = hsc_src,
                 mg_loc          = mkFileSrcSpan mod_loc,
                 mg_exports      = exports,
@@ -525,11 +525,11 @@ unfold_coerce bndrs lhs rhs = do
                       [k, t1, t2] `App`
                       Coercion (mkCoVarCo v')
 
-            (bndrs, wrap) <- go vs
-            return (v':bndrs, mkCoreLet (NonRec v box) . wrap)
+            (bndrs'', wrap) <- go vs
+            return (v':bndrs'', mkCoreLet (NonRec v box) . wrap)
         | otherwise = do
-            (bndrs,wrap) <- go vs
-            return (v:bndrs, wrap)
+            (bndrs1,wrap) <- go vs
+            return (v:bndrs1, wrap)
 
 {- Note [Desugaring RULE left hand sides]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -761,7 +761,7 @@ mkUnsafeCoercePrimPair _old_id old_expr
        ; unsafe_equality_tc       <- dsLookupKnownKeyTyCon unsafeEqualityTyConKey
        ; unsafeCoercePrimName     <- dsLookupKnownKeyName unsafeCoercePrimIdKey
 
-       ; let unsafe_refl_data_con = case tyConDataCons unsafe_equality_tc of { [unsafe_refl_data_con] -> unsafe_refl_data_con; _ -> panic "mkUnsafeCoercePrimPair: unexpected value" }
+       ; let unsafe_refl_data_con = case tyConDataCons unsafe_equality_tc of { [unsafe_refl_data_con'] -> unsafe_refl_data_con'; _ -> panic "mkUnsafeCoercePrimPair: unexpected value" }
 
              rhs = mkLams [ runtimeRep1TyVar, runtimeRep2TyVar
                           , openAlphaTyVar, openBetaTyVar
@@ -776,7 +776,7 @@ mkUnsafeCoercePrimPair _old_id old_expr
                                    [ab_cv] $
                    Var x `mkCast` x_co
 
-             (x, rr_cv, ab_cv) = (\case { [x, rr_cv, ab_cv] -> (x, rr_cv, ab_cv); _ -> panic "mkUnsafeCoercePrimPair: unexpected value" }) $ mkTemplateLocals
+             (x, rr_cv, ab_cv) = (\case { [x', rr_cv', ab_cv'] -> (x', rr_cv', ab_cv'); _ -> panic "mkUnsafeCoercePrimPair: unexpected value" }) $ mkTemplateLocals
                [ openAlphaTy -- x :: a
                , rr_cv_ty    -- rr_cv :: r1 ~# r2
                , ab_cv_ty    -- ab_cv :: (alpha |> alpha_co ~# beta)
@@ -821,5 +821,5 @@ mkUnsafeCoercePrimPair _old_id old_expr
                      [((mkTyVarTy openAlphaTyVar, mkArgPos 1 Top), runtimeRep1TyVar)]
                      unsafeCoercePrimName
 
-             id   = mkExportedLocalId (RepPolyId concs) unsafeCoercePrimName ty `setIdInfo` info
-       ; return (id, old_expr) }
+             id'   = mkExportedLocalId (RepPolyId concs) unsafeCoercePrimName ty `setIdInfo` info
+       ; return (id', old_expr) }

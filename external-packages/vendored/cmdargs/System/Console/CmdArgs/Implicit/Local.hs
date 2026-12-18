@@ -179,9 +179,9 @@ prog_ x = err "program" $ show x
 mode_ :: Capture Ann -> [Mode_]
 mode_ (Ann Ignore _) = []
 mode_ (Ann a b) = map (modeAnn a) $ mode_ b
-mode_ o@(Ctor x ys) = [withMode def{modeFlags_=flgs} $ \x -> x{modeValue=embed $ fixup $ fromCapture o}]
+mode_ o@(Ctor x ys) = [withMode def{modeFlags_=flgs} $ \x' -> x'{modeValue=embed $ fixup $ fromCapture o}]
     where flgs = concat $ zipWith flag_ (fields x) ys
-          fixup x = foldl (\x (Fixup f) -> f x) x $ map flagFixup flgs
+          fixup x'' = foldl (\x1 (Fixup f) -> f x1) x'' $ map flagFixup flgs
 mode_ x = err "mode" $ show x
 
 
@@ -209,17 +209,17 @@ value_ :: String -> Any -> (Fixup, Flag Any)
 value_ name x
     | isNothing mty = errFlag name $ show x
     | readerBool ty =
-        let f (Right x) = x
+        let f (Right x') = x'
             f _ = error "f: unexpected argument"
-            upd b x = setField (name, f $ readerRead ty (getField name x) $ show b) x
+            upd b x'' = setField (name, f $ readerRead ty (getField name x'') $ show b) x''
         in (fixup, flagBool [] upd "")
     | otherwise =
-        let upd s x = fmap (\c -> setField (name,c) x) $ readerRead ty (getField name x) s
+        let upd s x1 = fmap (\c -> setField (name,c) x1) $ readerRead ty (getField name x1) s
         in (fixup, flagReq [] upd (readerHelp ty) "")
     where
         mty = reader x
         ty = fromJust mty
-        fixup = Fixup $ \x -> setField (name,readerFixup ty $ getField name x) x
+        fixup = Fixup $ \x2 -> setField (name,readerFixup ty $ getField name x2) x2
 
 
 ---------------------------------------------------------------------
@@ -252,25 +252,25 @@ builtinAnn a _ = err "builtin" $ show a
 
 
 modeAnn :: Ann -> Mode_ -> Mode_
-modeAnn (Help a) x = withMode x $ \x -> x{modeHelp=a}
-modeAnn (ModeHelpSuffix a) x = withMode x $ \x -> x{modeHelpSuffix=a}
+modeAnn (Help a) x = withMode x $ \x' -> x'{modeHelp=a}
+modeAnn (ModeHelpSuffix a) x = withMode x $ \x' -> x'{modeHelpSuffix=a}
 modeAnn ModeDefault x = x{modeDefault=True}
 modeAnn (GroupName a) x = x{modeGroup=Just a}
 modeAnn Explicit x = x{modeExplicit=True}
-modeAnn (Name a) x = withMode x $ \x -> x{modeNames=a:modeNames x}
+modeAnn (Name a) x = withMode x $ \x' -> x'{modeNames=a:modeNames x'}
 modeAnn a _ = err "mode" $ show a
 
 
 flagAnn :: Ann -> Flag_ -> Flag_
-flagAnn (FlagType a) x@Arg_{} = withFlagArg x $ \x -> x{argType=a}
-flagAnn (FlagType a) x@Flag_{} = withFlagFlag x $ \x -> x{flagType=a}
-flagAnn (Help a) x@Flag_{} = withFlagFlag x $ \x -> x{flagHelp=a}
+flagAnn (FlagType a) x@Arg_{} = withFlagArg x $ \x' -> x'{argType=a}
+flagAnn (FlagType a) x@Flag_{} = withFlagFlag x $ \x' -> x'{flagType=a}
+flagAnn (Help a) x@Flag_{} = withFlagFlag x $ \x' -> x'{flagHelp=a}
 flagAnn (FlagArgPos a) x = toArg x $ Just a
 flagAnn FlagArgs x = toArg x Nothing
 flagAnn Explicit x@Flag_{} = x{flagExplicit=True}
-flagAnn (FlagOptional a) x@Flag_{flagEnum=Nothing,flagFlag=Flag{flagInfo=FlagReq}} = withFlagFlag x $ \x -> x{flagInfo=FlagOpt a}
+flagAnn (FlagOptional a) x@Flag_{flagEnum=Nothing,flagFlag=Flag{flagInfo=FlagReq}} = withFlagFlag x $ \x' -> x'{flagInfo=FlagOpt a}
 flagAnn (FlagOptional a) x@Arg_{} = x{flagArgOpt=Just a}
-flagAnn (Name a) x@Flag_{} = withFlagFlag x $ \x -> x{flagNames = a : flagNames x}
+flagAnn (Name a) x@Flag_{} = withFlagFlag x $ \x' -> x'{flagNames = a : flagNames x'}
 flagAnn (GroupName a) x@Flag_{} = x{flagGroup=Just a}
 flagAnn a x = errFlag (maybe (error "head: empty list") NE.head (NE.nonEmpty (words $ show x))) $ show a
 
@@ -280,7 +280,7 @@ toArg (Flag_ _ x False Nothing Nothing fix) pos
     = Arg_ (Arg (flagValue x) (flagType x) (isNothing y)) pos y fix
     where
         opt FlagReq = Just Nothing
-        opt (FlagOpt x) = Just (Just x)
+        opt (FlagOpt x') = Just (Just x')
         opt (FlagOptRare _) = Just Nothing
         opt _ = Nothing
 toArg a _ = errFlag "args/argPos" $ show a

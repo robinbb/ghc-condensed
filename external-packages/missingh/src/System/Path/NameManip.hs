@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {- |
    Module     : System.Path.NameManip
    Copyright  : Copyright (C) 2004 Volker Wysk
@@ -57,14 +56,14 @@ slice_path (c:cs) = if isPathSeparator c
                            (p:ps) -> (c:p):ps
                        else slice_path' (c:cs)
     where
-      slice_path' o = filter (\c -> c /= "" && c /= ".") (split o)
+      slice_path' o = filter (\c' -> c' /= "" && c' /= ".") (split o)
 
       split xs = unfoldr f xs
         where
           f "" = Nothing
-          f xs = Just $ fmap tail' $ break isPathSeparator xs
+          f xs' = Just $ fmap tail' $ break isPathSeparator xs'
           tail' [] = []
-          tail' xs = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs)
+          tail' xs'' = maybe (error "tail: empty list") NE.tail (NE.nonEmpty xs'')
 
 
 {- | Form a path from path components. This isn't the inverse
@@ -124,7 +123,7 @@ slice_filename path =
    in if comps == []
          then []
          else -- slice_filename' result not empty, because comps not empty
-              let (base, suffixes) = case slice_filename' (maybe (error "last: empty list") NE.last (NE.nonEmpty comps)) of { (base:suffixes) -> (base, suffixes); _ -> error "slice_filename: unexpected value" }
+              let (base, suffixes) = case slice_filename' (maybe (error "last: empty list") NE.last (NE.nonEmpty comps)) of { (base':suffixes') -> (base', suffixes'); _ -> error "slice_filename: unexpected value" }
               in (unslice_path (maybe (error "init: empty list") NE.init (NE.nonEmpty comps) ++ [base]) : suffixes)
 
 

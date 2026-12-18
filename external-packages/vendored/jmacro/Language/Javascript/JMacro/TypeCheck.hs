@@ -187,8 +187,8 @@ freeVarsWithNames x =
       fromC (Sub t) = t
       fromC (Super t) = t
 
-      intsToNames x = fmap (either id go) x
-          where go i = mkUnique (S.fromList $ lefts $ M.elems x) (int2Name i) 0
+      intsToNames x' = fmap (either id go') x'
+          where go' i = mkUnique (S.fromList $ lefts $ M.elems x') (int2Name i) 0
                 int2Name i | q == 0 = [letter]
                            | otherwise = letter : show q
                     where (q,r) = divMod i 26
@@ -349,9 +349,9 @@ addConstraint vr@(_,ref) c = case c of
                          mapM_ (occursCheck ref) (res:args)
                          normalizeConstraints . (c :) =<< lookupConstraintsList vr
 
-                  JTRecord t m -> occursCheck ref t >>
+                  JTRecord t1 m -> occursCheck ref t1 >>
                                   F.mapM_ (occursCheck ref) m >>
-                                  addRecConstraint (Left (m,t))
+                                  addRecConstraint (Left (m,t1))
 
                   JTList t' -> do
                          vr' <- newVarRef
@@ -384,9 +384,9 @@ addConstraint vr@(_,ref) c = case c of
                          mapM_ (occursCheck ref) (res:args)
                          normalizeConstraints . (c :) =<< lookupConstraintsList vr
 
-                  JTRecord t m -> occursCheck ref t >>
+                  JTRecord t2 m -> occursCheck ref t2 >>
                                   F.mapM_ (occursCheck ref) m >>
-                                  addRecConstraint (Right (m,t))
+                                  addRecConstraint (Right (m,t2))
 
                   JTList t' -> do
                          vr' <- newVarRef
@@ -596,17 +596,17 @@ tryCloseFrozenVars = runReaderT (loop . tc_frozen =<< get) []
       unifyGroup (vr:vrs) = lift $ mapM_ (\x -> instantiateVarRef (Nothing, x) (JTFree (Nothing,vr))) vrs
       unifyGroup [] = return ()
 
-      findLoop i cs@(c:_) = go [] cs
+      findLoop i cs@(c:_) = go'' [] cs
           where
             cTyp = eitherIsLeft c
-            go accum (r:rs)
+            go'' accum (r:rs)
                | either id id r == i && eitherIsLeft r == cTyp = Just $ Just (either id id r : accum)
                   -- i.e. there's a cycle to close
                | either id id r == i = Just Nothing
                   -- i.e. there's a "dull" cycle
                | eitherIsLeft r /= cTyp = Nothing -- we stop looking for a cycle because the chain is broken
-               | otherwise = go (either id id r : accum) rs
-            go _ [] = Nothing
+               | otherwise = go'' (either id id r : accum) rs
+            go'' _ [] = Nothing
 
       findLoop _ [] = Nothing
 
@@ -759,8 +759,8 @@ checkEscapedVars :: [VarRef] -> JType -> TMonad ()
 checkEscapedVars vrs t = go t
     where
       vs = S.fromList $ map snd vrs
-      go t@(JTRigid (_,ref) _)
-          | ref `S.member` vs = tyErr1 "Qualified var escapes into environment" t
+      go t'@(JTRigid (_,ref) _)
+          | ref `S.member` vs = tyErr1 "Qualified var escapes into environment" t'
           | otherwise = return ()
       go x = composOpM1_ go x
 
@@ -773,9 +773,9 @@ x <: y = do
      if xt == yt
         then return ()
         else go xt yt `withContext` (do
-                                      xt <- prettyType x
-                                      yt <- prettyType y
-                                      return $ "When applying subtype constraint: " ++ xt ++ " <: " ++ yt)
+                                      xt' <- prettyType x
+                                      yt' <- prettyType y
+                                      return $ "When applying subtype constraint: " ++ xt' ++ " <: " ++ yt')
   where
 
     go _ JTStat = return ()

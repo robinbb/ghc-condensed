@@ -73,7 +73,7 @@ pprintClosureCommand bindThings force str = do
   let (pprintables, unpprintables) = partition can_pprint tythings
 
   -- Obtain the terms and the recovered type information
-  let ids = [id | AnId id <- pprintables]
+  let ids = [id'' | AnId id'' <- pprintables]
   (subst, terms) <- mapAccumLM go emptySubst ids
 
   -- Apply the substitutions obtained after recovering the types
@@ -82,7 +82,7 @@ pprintClosureCommand bindThings force str = do
 
   -- Finally, print the Results
   docterms <- mapM showTerm terms
-  let sdocTerms = zipWith (\id docterm -> ppr id <+> char '=' <+> docterm)
+  let sdocTerms = zipWith (\id1 docterm -> ppr id1 <+> char '=' <+> docterm)
                           ids
                           docterms
   printSDocs $ (no_pprint <$> unpprintables) ++ sdocTerms
@@ -109,8 +109,8 @@ pprintClosureCommand bindThings force str = do
 
    -- Do the obtainTerm--bindSuspensions-computeSubstitution dance
    go :: GhcMonad m => Subst -> Id -> m (Subst, Term)
-   go subst id = do
-       let id' = updateIdTypeAndMult (substTy subst) id
+   go subst id2 = do
+       let id' = updateIdTypeAndMult (substTy subst) id2
            id_ty' = idType id'
        term_    <- GHC.obtainTermFromId maxBound force id'
        term     <- tidyTermTyVars term_
@@ -128,7 +128,7 @@ pprintClosureCommand bindThings force str = do
                            ; liftIO $
                                putDumpFileMaybe logger Opt_D_dump_rtti "RTTI"
                                  FormatText
-                                 (fsep $ [text "RTTI Improvement for", ppr id,
+                                 (fsep $ [text "RTTI Improvement for", ppr id2,
                                   text "old substitution:" , ppr subst,
                                   text "new substitution:" , ppr subst'])
                            ; return (subst `unionSubst` subst', term')}
@@ -180,11 +180,11 @@ bindSuspensions t = do
                                     return (Term ty dc v terms, concat names)
                       , fPrim    = \ty n ->return (Prim ty n,[])
                       , fNewtypeWrap  =
-                                \ty dc t -> do
-                                    (term, names) <- t
+                                \ty dc t'' -> do
+                                    (term, names) <- t''
                                     return (NewtypeWrap ty dc term, names)
-                      , fRefWrap = \ty t -> do
-                                    (term, names) <- t
+                      , fRefWrap = \ty t1 -> do
+                                    (term, names) <- t1
                                     return (RefWrap ty term, names)
                       }
         doSuspension hsc_env freeNames ct ty hval _name ipe = do
@@ -247,8 +247,8 @@ showTerm term = do
 
   bindToFreshName hsc_env ty userName = do
     name <- newGrimName hsc_env userName
-    let id       = mkVanillaGlobal name ty
-        new_ic   = extendInteractiveContextWithIds (hsc_IC hsc_env) [id]
+    let id'       = mkVanillaGlobal name ty
+        new_ic   = extendInteractiveContextWithIds (hsc_IC hsc_env) [id']
     return (hsc_env {hsc_IC = new_ic }, name)
 
 --    Create new uniques and give them sequentially numbered names
@@ -259,16 +259,16 @@ newGrimName hsc_env userName
     occ = mkOccName varName userName
 
 pprTypeAndContents :: GhcMonad m => Id -> m SDoc
-pprTypeAndContents id = do
+pprTypeAndContents id' = do
   dflags  <- GHC.getSessionDynFlags
   let pcontents = gopt Opt_PrintBindContents dflags
-      pprdId    = (pprTyThing showToHeader . AnId) id
+      pprdId    = (pprTyThing showToHeader . AnId) id'
   if pcontents
     then do
       let depthBound = 100
       -- If the value is an exception, make sure we catch it and
       -- show the exception, rather than propagating the exception out.
-      e_term <- MC.try $ GHC.obtainTermFromId depthBound False id
+      e_term <- MC.try $ GHC.obtainTermFromId depthBound False id'
       docs_term <- case e_term of
                       Right term -> showTerm term
                       Left  exn  -> return (text "*** Exception:" <+>

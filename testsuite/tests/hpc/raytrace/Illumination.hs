@@ -161,10 +161,10 @@ data Light = Light Vector Color
    deriving Show
 
 light :: Coords -> Color -> Light
-light (x,y,z) color =
-  Light (normalize (vector (-x) (-y) (-z))) color
-pointlight (x,y,z) color =
-  PointLight (point x y z) color
+light (x,y,z) color' =
+  Light (normalize (vector (-x) (-y) (-z))) color'
+pointlight (x,y,z) color' =
+  PointLight (point x y z) color'
 spotlight (x,y,z) (p,q,r) col cutoff exp =
   SpotLight (point x y z) (point p q r) col cutoff exp
 
@@ -176,18 +176,18 @@ unobscured :: Point -> Object -> [Light] ->  Vector -> [(Vector,Color)]
 unobscured pos obj lights normV = catMaybes (map (unobscure pos obj normV) lights)
 
 unobscure :: Point -> Object -> Vector ->  Light -> Maybe (Vector,Color)
-unobscure pos obj normV (Light vec color)
+unobscure pos obj normV (Light vec color')
   -- ZZ probably want to make this faster
   | vec `dot` normV < 0 = Nothing
   | intersects (pos `addPV` (0.0001 `multSV` vec),vec) obj = Nothing
-  | otherwise               = Just (vec,color)
-unobscure pos obj normV (PointLight pp color)
+  | otherwise               = Just (vec,color')
+unobscure pos obj normV (PointLight pp color')
   | vec `dot` normV < 0     = Nothing
   | intersectWithin (pos `addPV` (0.0001 `multSV` (normalize vec)), vec) obj = Nothing
   | otherwise               = Just (vec,is)
       where vec = pp `subPP` pos
-            is  = attenuate vec color
-unobscure org obj normV (SpotLight pos at color cutoff exp)
+            is  = attenuate vec color'
+unobscure org obj normV (SpotLight pos at color' cutoff exp)
   | vec `dot` normV < 0                                                 = Nothing
   | intersectWithin (org `addPV` (0.0001 `multSV` (normalize vec)), vec) obj = Nothing
   | angle > cutoff                                                      = Nothing
@@ -198,10 +198,10 @@ unobscure org obj normV (SpotLight pos at color cutoff exp)
 
             asp   = normalize (at `subPP` pos)
             qsp   = normalize (org `subPP` pos)
-            is    = attenuate vec (((asp `dot` qsp) ** exp) `multSC` color)
+            is    = attenuate vec (((asp `dot` qsp) ** exp) `multSC` color')
 
 attenuate :: Vector -> Color -> Color
-attenuate vec color = (100 / (99 + sq (norm vec))) `multSC` color
+attenuate vec color' = (100 / (99 + sq (norm vec))) `multSC` color'
 
 --
 
@@ -212,8 +212,8 @@ castRay ray p
     (False, (0, _, _) : _, _)        -> Nothing -- eye is inside
     (False, (_, False, _) : _, _)    -> Nothing -- eye is inside
     (False, (t, _, (s, p0)) : _, _)     ->
-        let (v, prop) = surface s p0 in
-            Just (offsetToPoint ray t, v, prop)
+        let (v, prop') = surface s p0 in
+            Just (offsetToPoint ray t, v, prop')
 
 intersects ray p
   = case intersectRayWithObject ray p of

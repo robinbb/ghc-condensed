@@ -39,7 +39,7 @@ simulate circuit seed dt end_time temp rbc      = select trace
                 elements (i, _, _, Junction   _    )    = (i, s ! i)
 
                 random_offsets                          = listArray (1, size) (map ((/ dt') . (* e). (* rbc) . (* 2) . (+ (-0.5))) r)
-                size = case bounds s of { (1, size) -> size; _ -> error "sources: unexpected value" }
+                size = case bounds s of { (1, size') -> size'; _ -> error "sources: unexpected value" }
 
                 t'                                      = circa t
 
@@ -50,44 +50,44 @@ simulate circuit seed dt end_time temp rbc      = select trace
                                                         | otherwise     = source ((t1, v1) : rest)
                 source _ = error "source: unexpected argument"
 
-        tunnel    (t, s, o, r)                  = select (zip cumulative_probabilities new_states)
+        tunnel    (t, s, o, r)                  = select' (zip cumulative_probabilities new_states)
           where
                 e2                                      = e * e
                 kT                                      = k * temp
 
                 e0                                      = energy_state s
-                energy_state  s                         = sum (map (energy_state'  s  ) circuit)
-                energy_source s o                       = sum (map (energy_source' s o) circuit)
+                energy_state  s''                         = sum (map (energy_state'  s''  ) circuit)
+                energy_source s1 o'                       = sum (map (energy_source' s1 o') circuit)
 
                 events                                  = (concat . map events') circuit
-                new_states                              = map  (\(_,s,_,_) -> s) events
-                delta_energies                          = map ((\(r,s,o,_) -> (r, energy_state s - e0 + energy_source s o)) . correct) events
+                new_states                              = map  (\(_,s2,_,_) -> s2) events
+                delta_energies                          = map ((\(r'',s3,o'',_) -> (r'', energy_state s3 - e0 + energy_source s3 o'')) . correct) events
                 probabilities                           = limit_total (map (no_negative . probability) delta_energies)
-                probability (r, de)     | r    == 0     = error "tunnel resistance must be nonzero (and should be >> 26k anyway)"
-                                        | temp == 0     = dt' * (-de) / (e2 * circa r)
-                                        | de   == 0     = dt' * kT / (e2 * circa r)
-                                        | otherwise     = dt' * (-de) / (e2 * circa r * (1 - exp(de / kT)))
-                no_negative p                           = if p < 0 then 0 else p
+                probability (r1, de)     | r1    == 0     = error "tunnel resistance must be nonzero (and should be >> 26k anyway)"
+                                        | temp == 0     = dt' * (-de) / (e2 * circa r1)
+                                        | de   == 0     = dt' * kT / (e2 * circa r1)
+                                        | otherwise     = dt' * (-de) / (e2 * circa r1 * (1 - exp(de / kT)))
+                no_negative p''                           = if p'' < 0 then 0 else p''
                 limit_total ps                          = let total = sum ps in if total > 1 then map (/ total) ps else ps
                 cumulative_probabilities                = maybe (error "tail: empty list") NE.tail (NE.nonEmpty (scanl (+) 0 probabilities))
 
-                select []                               = [(t, s, o, r')]
-                select ((p', s') : zs)  | p < p'        = [(t, s, o, r'), (correct . solve) (t, s', o, r')]
-                                        | otherwise     = select zs
+                select' []                               = [(t, s, o, r')]
+                select' ((p', s') : zs)  | p < p'        = [(t, s, o, r'), (correct . solve) (t, s', o, r')]
+                                        | otherwise     = select' zs
 
-                (p, r') = case r of { p : r' -> (p, r'); _ -> error "tunnel: unexpected value" }
+                (p, r') = case r of { p1 : r''' -> (p1, r'''); _ -> error "tunnel: unexpected value" }
 
-                energy_state'  s   (i, _, _, Capacitor (c, _)   )       | c == 0        = error "capacitance must be nonzero"
-                                                                        | otherwise     = 1/2 * (s ! i) ^ 2 / circa c
-                energy_state'  s   (i, _, _, Junction  (c, _, _))       | c == 0        = error "junction capacitance must be nonzero"
-                                                                        | otherwise     = 1/2 * (s ! i) ^ 2 / circa c
+                energy_state'  s4   (i, _, _, Capacitor (c, _)   )       | c == 0        = error "capacitance must be nonzero"
+                                                                        | otherwise     = 1/2 * (s4 ! i) ^ 2 / circa c
+                energy_state'  s5   (i, _, _, Junction  (c, _, _))       | c == 0        = error "junction capacitance must be nonzero"
+                                                                        | otherwise     = 1/2 * (s5 ! i) ^ 2 / circa c
                 energy_state'  _   _                                                    = 0
 
-                energy_source' s o (i, _, _, Vsource   _        )       = (s ! i) * (o ! i) * dt'
+                energy_source' s6 o1 (i, _, _, Vsource   _        )       = (s6 ! i) * (o1 ! i) * dt'
                 energy_source' _ _ _                                    = 0
 
-                events'        (i, _, _, Junction  (_, r, _))           = [(r, s // [(i, s ! i + e)], v_map (const 0) o, []),
-                                                                           (r, s // [(i, s ! i - e)], v_map (const 0) o, [])]
+                events'        (i, _, _, Junction  (_, r2, _))           = [(r2, s // [(i, s ! i + e)], v_map (const 0) o, []),
+                                                                           (r2, s // [(i, s ! i - e)], v_map (const 0) o, [])]
                 events'        _                                        = []
 
 prepare :: Circuit -> Time -> (Vector Approx, Matrix Approx, Matrix Approx, Matrix Approx, Matrix Approx)

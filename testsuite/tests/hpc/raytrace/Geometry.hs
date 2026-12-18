@@ -205,9 +205,9 @@ norm (V x y z) = sqrt (sq x + sq y + sq z)
 -- normalize a vector to a unit vector
 normalize :: Vector -> Vector
 normalize v@(V x y z)
-             | norm /= 0 = multSV (1/norm) v
+             | norm' /= 0 = multSV (1/norm') v
              | otherwise = error "normalize empty!"
-    where norm = sqrt (sq x + sq y + sq z)
+    where norm' = sqrt (sq x + sq y + sq z)
 
 -- This does computes the distance *squared*
 dist2 :: Point -> Point -> Double

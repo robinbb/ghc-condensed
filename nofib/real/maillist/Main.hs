@@ -143,10 +143,10 @@ paras lns = p : paras (dropWhile blankLine lns')
 writePage :: FileName -> [Entry] -> ([Entry]-> IO ()) -> IO ()
 writePage out ps cont =
         appendFile out "\\lpage\n" >>
-        writeBlock out ps long  9  >>= \ ps ->
-        writeBlock out ps long  9  >>= \ ps ->
-        writeBlock out ps long  9  >>= \ ps ->
-        writeBlock out ps short 3  >>=
+        writeBlock out ps long  9  >>= \ ps' ->
+        writeBlock out ps' long  9  >>= \ ps'' ->
+        writeBlock out ps'' long  9  >>= \ ps1 ->
+        writeBlock out ps1 short 3  >>=
         cont
 
 -- got to here (partain)

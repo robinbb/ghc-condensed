@@ -98,8 +98,8 @@ synonymTyConsOfType ty
      go (TyVarTy _)       = emptyNameEnv
      go (AppTy a b)       = go a `plusNameEnv` go b
      go (FunTy _ w a b)   = go w `plusNameEnv` go a `plusNameEnv` go b
-     go (ForAllTy _ ty)   = go ty
-     go (CastTy ty co)    = go ty `plusNameEnv` go_co co
+     go (ForAllTy _ ty')   = go ty'
+     go (CastTy ty'' co)    = go ty'' `plusNameEnv` go_co co
      go (CoercionTy co)   = go_co co
 
      -- Note [TyCon cycles through coercions?!]
@@ -126,8 +126,8 @@ synonymTyConsOfType ty
      go_mco MRefl    = emptyNameEnv
      go_mco (MCo co) = go_co co
 
-     go_co (Refl ty)            = go ty
-     go_co (GRefl _ ty mco)     = go ty `plusNameEnv` go_mco mco
+     go_co (Refl ty1)            = go ty1
+     go_co (GRefl _ ty2 mco)     = go ty2 `plusNameEnv` go_mco mco
      go_co (TyConAppCo _ tc cs) = go_tc tc `plusNameEnv` go_co_s cs
      go_co (AppCo co co')       = go_co co `plusNameEnv` go_co co'
      go_co (ForAllCo { fco_kind = kind_co, fco_body = body_co })
@@ -150,7 +150,7 @@ synonymTyConsOfType ty
      go_tc tc | isTypeSynonymTyCon tc = unitNameEnv (tyConName tc) tc
               | otherwise             = emptyNameEnv
      go_s tys = foldr (plusNameEnv . go) emptyNameEnv tys
-     go_co_s cos = foldr (plusNameEnv . go_co) emptyNameEnv cos
+     go_co_s cos' = foldr (plusNameEnv . go_co) emptyNameEnv cos'
 
 -- | A monad for type synonym cycle checking, which keeps
 -- track of the TyCons which are known to be acyclic, or
@@ -221,20 +221,20 @@ checkSynCycles this_uid tcs tyclds =
         --
         -- This won't hold once we get recursive packages with Backpack,
         -- but for now it's fine.
-        | not (isHoleModule mod ||
-               moduleUnit mod == this_uid ||
-               isInteractiveModule mod)
+        | not (isHoleModule mod' ||
+               moduleUnit mod' == this_uid ||
+               isInteractiveModule mod')
             = return ()
         | Just ty <- synTyConRhs_maybe tc =
             go_ty (extendTyConSet so_far tc) (tc:seen_tcs) ty
         | otherwise = return ()
       where
         n = tyConName tc
-        mod = nameModule n
-        lookup_decl tc =
-          case lookupNameEnv lcl_decls (tyConName tc) of
+        mod' = nameModule n
+        lookup_decl tc' =
+          case lookupNameEnv lcl_decls (tyConName tc') of
             Just decl -> Right decl
-            Nothing -> Left tc
+            Nothing -> Left tc'
 
     go_ty :: TyConSet -> [TyCon] -> Type -> SynCycleM ()
     go_ty so_far seen_tcs ty =
@@ -304,40 +304,40 @@ checkClassCycles cls
     --     with more error message generation clobber
     -- Make sure the two stay in sync.
     go :: ClassSet -> Class -> [Type] -> Maybe (Bool, [SuperclassCycleDetail])
-    go so_far cls tys = firstJusts $
+    go so_far cls' tys = firstJusts $
                         map (go_pred so_far) $
-                        immSuperClasses cls tys
+                        immSuperClasses cls' tys
 
     go_pred :: ClassSet -> PredType -> Maybe (Bool, [SuperclassCycleDetail])
        -- Nothing <=> ok
        -- Just (True, err)  <=> definite cycle
        -- Just (False, err) <=> possible cycle
-    go_pred so_far pred  -- NB: tcSplitTyConApp looks through synonyms
-       | Just (tc, tys) <- tcSplitTyConApp_maybe pred
-       = go_tc so_far pred tc tys
-       | hasTyVarHead pred
-       = Just (False, [SCD_HeadTyVar pred])
+    go_pred so_far pred'  -- NB: tcSplitTyConApp looks through synonyms
+       | Just (tc, tys) <- tcSplitTyConApp_maybe pred'
+       = go_tc so_far pred' tc tys
+       | hasTyVarHead pred'
+       = Just (False, [SCD_HeadTyVar pred'])
        | otherwise
        = Nothing
 
     go_tc :: ClassSet -> PredType -> TyCon -> [Type] -> Maybe (Bool, [SuperclassCycleDetail])
-    go_tc so_far pred tc tys
+    go_tc so_far pred'' tc tys
       | isFamilyTyCon tc
-      = Just (False, [SCD_HeadTyFam pred])
-      | Just cls <- tyConClass_maybe tc
-      = go_cls so_far cls tys
+      = Just (False, [SCD_HeadTyFam pred''])
+      | Just cls'' <- tyConClass_maybe tc
+      = go_cls so_far cls'' tys
       | otherwise   -- Equality predicate, for example
       = Nothing
 
     go_cls :: ClassSet -> Class -> [Type] -> Maybe (Bool, [SuperclassCycleDetail])
-    go_cls so_far cls tys
-       | cls `elementOfUniqSet` so_far
-       = Just (True, [SCD_Superclass cls])
-       | isCTupleClass cls
-       = go so_far cls tys
+    go_cls so_far cls1 tys
+       | cls1 `elementOfUniqSet` so_far
+       = Just (True, [SCD_Superclass cls1])
+       | isCTupleClass cls1
+       = go so_far cls1 tys
        | otherwise
-       = do { (b, details) <- go (so_far `addOneToUniqSet` cls) cls tys
-            ; return (b, SCD_Superclass cls : details) }
+       = do { (b, details) <- go (so_far `addOneToUniqSet` cls1) cls1 tys
+            ; return (b, SCD_Superclass cls1 : details) }
 
 {-
 ************************************************************************
@@ -635,10 +635,10 @@ markNominal lcls ty = mapM_ (updateRole Nominal) $
     get_ty_vars (FunTy _ w t1 t2) = get_ty_vars w `unionVarSet` get_ty_vars t1
                                                   `unionVarSet` get_ty_vars t2
     get_ty_vars (TyConApp _ tys)  = mapUnionVarSet get_ty_vars tys
-    get_ty_vars (ForAllTy (Bndr v _) ty) = get_ty_vars (varType v) `unionVarSet`
-                                           (get_ty_vars ty `delVarSet` v)
+    get_ty_vars (ForAllTy (Bndr v _) ty') = get_ty_vars (varType v) `unionVarSet`
+                                           (get_ty_vars ty' `delVarSet` v)
     get_ty_vars (LitTy {})        = emptyVarSet
-    get_ty_vars (CastTy ty _)     = get_ty_vars ty
+    get_ty_vars (CastTy ty'' _)     = get_ty_vars ty''
     get_ty_vars (CoercionTy _)    = emptyVarSet
 
 -- like lookupRoles, but with Nominal tags at the end for oversaturated TyConApps
@@ -784,9 +784,9 @@ mkDefaultMethodIds tycons
 mkDefaultMethodType :: Class -> Id -> DefMethSpec Type -> Type
 -- Returns the top-level type of the default method
 mkDefaultMethodType _ sel_id VanillaDM        = idType sel_id
-mkDefaultMethodType cls _   (GenericDM dm_ty) = mkSigmaTy tv_bndrs [pred] dm_ty
+mkDefaultMethodType cls _   (GenericDM dm_ty) = mkSigmaTy tv_bndrs [pred'] dm_ty
    where
-     pred      = mkClassPred cls (mkTyVarTys (binderVars cls_bndrs))
+     pred'      = mkClassPred cls (mkTyVarTys (binderVars cls_bndrs))
      cls_bndrs = tyConBinders (classTyCon cls)
      tv_bndrs  = tyVarSpecToBinders $ tyConInvisTVBinders cls_bndrs
      -- NB: the Class doesn't have TyConBinders; we reach into its
@@ -865,7 +865,7 @@ mkRecSelBind (tycon, fl)
 
 mkOneRecordSelector :: [ConLike] -> RecSelParent -> FieldLabel -> FieldSelectors
                     -> (Id, LHsBind GhcRn)
-mkOneRecordSelector all_cons idDetails fl has_sel
+mkOneRecordSelector all_cons idDetails' fl has_sel
   = (sel_id, L (noAnnSrcSpan loc) sel_bind)
   where
     loc      = getSrcSpan sel_name
@@ -885,7 +885,7 @@ mkOneRecordSelector all_cons idDetails fl has_sel
     con1 = NE.head (expectNonEmpty cons_w_field)
 
     -- Construct the IdDetails
-    rec_details = RecSelId { sel_tycon      = idDetails
+    rec_details = RecSelId { sel_tycon      = idDetails'
                            , sel_naughty    = is_naughty
                            , sel_fieldLabel = fl
                            , sel_cons       = rec_sel_info }

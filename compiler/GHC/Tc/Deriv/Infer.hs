@@ -93,8 +93,8 @@ inferConstraints mechanism (DerivEnv { denv_ctxt     = ctxt
              infer_constraints =
                case mechanism of
                  DerivSpecStock{dsm_stock_dit = dit}
-                   -> do (thetas, tvs, inst_tys, dit') <- inferConstraintsStock dit
-                         pure ( thetas, tvs, inst_tys
+                   -> do (thetas, tvs'', inst_tys'', dit') <- inferConstraintsStock dit
+                         pure ( thetas, tvs'', inst_tys''
                               , mechanism{dsm_stock_dit = dit'} )
                  DerivSpecAnyClass
                    -> infer_constraints_simple inferConstraintsAnyclass
@@ -821,12 +821,12 @@ simplifyDeriv (DS { ds_loc = loc, ds_tvs = tvs
                                 solveWanteds wanteds
 
        -- It's not yet zonked!  Obviously zonk it before peering at it
-       ; solved_wanteds <- liftZonkM $ zonkWC solved_wanteds
+       ; solved_wanteds' <- liftZonkM $ zonkWC solved_wanteds
 
        -- See [STEP DAC HOIST]
        -- From the simplified constraints extract a subset 'good' that will
        -- become the context 'min_theta' for the derived instance.
-       ; let residual_simple = approximateWC False solved_wanteds
+       ; let residual_simple = approximateWC False solved_wanteds'
                 -- False: ignore any non-quantifiable constraints,
                 --        including equalities hidden under Given equalities
              head_size = pSizeClassPred clas inst_tys
@@ -862,7 +862,7 @@ simplifyDeriv (DS { ds_loc = loc, ds_tvs = tvs
        ; min_theta_vars <- mapM newEvVar min_theta
        ; (leftover_implic, _)
            <- buildImplicationFor tc_lvl (getSkolemInfo skol_info) tvs
-                                  min_theta_vars solved_wanteds
+                                  min_theta_vars solved_wanteds'
        -- This call to simplifyTop is purely for error reporting
        -- See Note [Error reporting for deriving clauses]
        -- See also Note [Valid 'deriving' predicate] in GHC.Tc.Validity, as this

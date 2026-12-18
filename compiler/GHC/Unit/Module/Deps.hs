@@ -162,7 +162,7 @@ mkDependencies
   -> ImportAvails
   -> [Module]       -- ^ Plugin modules
   -> Dependencies
-mkDependencies home_unit mod imports plugin_mods =
+mkDependencies home_unit mod' imports plugin_mods =
   let (home_plugins, external_plugins) = partition (isHomeUnit home_unit . moduleUnit) plugin_mods
       plugin_units = Set.fromList (map (toUnitId . moduleUnit) external_plugins)
       all_direct_mods = foldr (\mn m -> extendInstalledModuleEnv m mn (GWIB (moduleName mn) NotBoot))
@@ -177,7 +177,7 @@ mkDependencies home_unit mod imports plugin_mods =
       modDepsElts :: Ord a => InstalledModuleEnv a -> Set.Set (UnitId, a)
       modDepsElts e = Set.fromList [ (moduleUnit im, a) | (im, a) <- installedModuleEnvElts e ]
 
-      direct_mods = modDepsElts (delInstalledModuleEnv all_direct_mods (toUnitId <$> mod))
+      direct_mods = modDepsElts (delInstalledModuleEnv all_direct_mods (toUnitId <$> mod'))
             -- M.hi-boot can be in the imp_dep_mods, but we must remove
             -- it before recording the modules on which this one depends!
             -- (We want to retain M.hi-boot in imp_dep_mods so that
@@ -185,7 +185,7 @@ mkDependencies home_unit mod imports plugin_mods =
             --  on M.hi-boot, and hence that we should do the hi-boot consistency
             --  check.)
 
-      dep_orphs = filter (/= mod) (imp_orphs imports)
+      dep_orphs = filter (/= mod') (imp_orphs imports)
             -- We must also remove self-references from imp_orphs. See
             -- Note [Module self-dependency]
 
@@ -199,7 +199,7 @@ mkDependencies home_unit mod imports plugin_mods =
       -- coming from the dependencies
       source_mods = first moduleUnit `Set.map` modDepsElts_source (imp_boot_mods imports)
 
-      sig_mods = filter (/= (moduleName mod)) $ imp_sig_mods imports
+      sig_mods = filter (/= (moduleName mod')) $ imp_sig_mods imports
 
   in Deps { dep_direct_mods_   = direct_mods
           , dep_direct_pkgs_  = direct_pkgs
@@ -241,7 +241,7 @@ instance Binary Dependencies where
                 tps <- get bh
                 hsigms <- get bh
                 sms <- get bh
-                os <- get bh
+                os' <- get bh
                 fis <- get bh
                 return (Deps { dep_direct_mods_ = dms
                              , dep_direct_pkgs_ = dps
@@ -249,7 +249,7 @@ instance Binary Dependencies where
                              , dep_sig_mods_ = hsigms
                              , dep_boot_mods_ = sms
                              , dep_trusted_pkgs_ = tps
-                             , dep_orphs_ = os,
+                             , dep_orphs_ = os',
                                dep_finsts_ = fis })
 
 noDependencies :: Dependencies
@@ -286,8 +286,8 @@ pprDeps unit_state (Deps { dep_direct_mods_ = dmods
           text "family instance modules:" <+> fsep (map ppr finsts)
         ]
   where
-    ppr_mod (uid, (GWIB mod IsBoot))  = ppr uid <> colon <> ppr mod <+> text "[boot]"
-    ppr_mod (uid, (GWIB mod NotBoot)) = ppr uid <> colon <> ppr mod
+    ppr_mod (uid, (GWIB mod' IsBoot))  = ppr uid <> colon <> ppr mod' <+> text "[boot]"
+    ppr_mod (uid, (GWIB mod'' NotBoot)) = ppr uid <> colon <> ppr mod''
 
     ppr_set :: Outputable a => (a -> SDoc) -> Set a -> SDoc
     ppr_set w = fsep . fmap w . Set.toAscList
@@ -399,12 +399,12 @@ data Usage
         -- depend on their export lists
 
 instance NFData Usage where
-  rnf (UsagePackageModule mod hash safe) = rnf mod `seq` rnf hash `seq` rnf safe `seq` ()
-  rnf (UsageHomeModule mod uid hash entities exports safe) = rnf mod `seq` rnf uid `seq` rnf hash `seq` rnf entities `seq` rnf exports `seq` rnf safe `seq` ()
+  rnf (UsagePackageModule mod' hash safe) = rnf mod' `seq` rnf hash `seq` rnf safe `seq` ()
+  rnf (UsageHomeModule mod'' uid hash entities exports safe) = rnf mod'' `seq` rnf uid `seq` rnf hash `seq` rnf entities `seq` rnf exports `seq` rnf safe `seq` ()
   rnf (UsageFile file hash label) = rnf file `seq` rnf hash `seq` rnf label `seq` ()
   rnf (UsageDirectory dir hash label) = rnf dir `seq` rnf hash `seq` rnf label `seq` ()
-  rnf (UsageMergedRequirement mod hash) = rnf mod `seq` rnf hash `seq` ()
-  rnf (UsageHomeModuleBytecode mod uid hash) = rnf mod `seq` rnf uid `seq` rnf hash `seq` ()
+  rnf (UsageMergedRequirement mod1 hash) = rnf mod1 `seq` rnf hash `seq` ()
+  rnf (UsageHomeModuleBytecode mod2 uid hash) = rnf mod2 `seq` rnf uid `seq` rnf hash `seq` ()
 
 instance Binary Usage where
     put_ bh usg@UsagePackageModule{} = do
@@ -450,17 +450,17 @@ instance Binary Usage where
         case h of
           0 -> do
             nm    <- get bh
-            mod   <- get bh
+            mod'   <- get bh
             safe  <- get bh
-            return UsagePackageModule { usg_mod = nm, usg_mod_hash = mod, usg_safe = safe }
+            return UsagePackageModule { usg_mod = nm, usg_mod_hash = mod', usg_safe = safe }
           1 -> do
             nm    <- get bh
             uid    <- get bh
-            mod   <- get bh
+            mod''   <- get bh
             exps  <- get bh
             ents  <- get bh
             safe  <- get bh
-            return UsageHomeModule { usg_mod_name = nm, usg_mod_hash = mod, usg_unit_id = uid,
+            return UsageHomeModule { usg_mod_name = nm, usg_mod_hash = mod'', usg_unit_id = uid,
                      usg_exports = exps, usg_entities = ents, usg_safe = safe }
           2 -> do
             fp   <- get bh
@@ -468,14 +468,14 @@ instance Binary Usage where
             label <- get bh
             return UsageFile { usg_file_path = fp, usg_file_hash = hash, usg_file_label = label }
           3 -> do
-            mod <- get bh
+            mod1 <- get bh
             hash <- get bh
-            return UsageMergedRequirement { usg_mod = mod, usg_mod_hash = hash }
+            return UsageMergedRequirement { usg_mod = mod1, usg_mod_hash = hash }
           4 -> do
-            mod <- get bh
+            mod2 <- get bh
             uid <- get bh
             hash <- get bh
-            return UsageHomeModuleBytecode { usg_mod_name = mod, usg_unit_id = uid, usg_bytecode_hash = hash }
+            return UsageHomeModuleBytecode { usg_mod_name = mod2, usg_unit_id = uid, usg_bytecode_hash = hash }
           5 -> do
             dp    <- get bh
             hash  <- get bh

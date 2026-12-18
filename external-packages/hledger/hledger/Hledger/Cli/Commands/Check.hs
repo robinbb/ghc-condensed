@@ -101,7 +101,7 @@ parseCheckArgument s =
   dbg3 "check argument" $
   ((,checkargs)) <$> parseCheck checkname
   where
-    (checkname, checkargs) = case words' s of { (checkname:checkargs) -> (checkname, checkargs); _ -> error "parseCheckArgument: unexpected value" }
+    (checkname, checkargs) = case words' s of { (checkname':checkargs') -> (checkname', checkargs'); _ -> error "parseCheckArgument: unexpected value" }
 
 -- XXX do all of these print on stderr ?
 -- | Run the named error check, possibly with some arguments, 

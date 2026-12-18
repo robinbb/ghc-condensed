@@ -46,11 +46,11 @@ f s tUb node =
         dgrs = getndgr s node
         ff i = if ( i == 0 ) then 0.0 else vecsub tUb i
 
-getnuvw _ node uvw =
+getnuvw _ node uvw' =
         (u,v,theta)
         where
-        u = vecsub uvw index
-        v = vecsub uvw (index+1)
-        theta = vecsub uvw (index+2)
-        index = 3 * (node - 1) + 1
+        u = vecsub uvw' index'
+        v = vecsub uvw' (index'+1)
+        theta = vecsub uvw' (index'+2)
+        index' = 3 * (node - 1) + 1
 

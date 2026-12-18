@@ -148,10 +148,10 @@ isThunk _             = False
 
 -- Lookup the name in a constructor closure
 constrClosToName :: HscEnv -> GenClosure a -> IO (Either String Name)
-constrClosToName hsc_env ConstrClosure{pkg=pkg,modl=mod,name=occ} = do
-   let occName = mkOccName OccName.dataName occ
-       modName = mkModule (stringToUnit pkg) (mkModuleName mod)
-   Right `fmap` lookupNameCache (hsc_NC hsc_env) modName occName
+constrClosToName hsc_env ConstrClosure{pkg=pkg,modl=mod',name=occ} = do
+   let occName' = mkOccName OccName.dataName occ
+       modName = mkModule (stringToUnit pkg) (mkModuleName mod')
+   Right `fmap` lookupNameCache (hsc_NC hsc_env) modName occName'
 constrClosToName _hsc_env clos =
    return (Left ("conClosToName: Expected ConstrClosure, got " ++ show (fmap (const ()) clos)))
 
@@ -281,8 +281,8 @@ ppr_termM _ _ t = ppr_termM1 t
 
 
 ppr_termM1 :: Monad m => Term -> m SDoc
-ppr_termM1 Prim{valRaw=words, ty=ty} =
-    return $ repPrim (tyConAppTyCon ty) words
+ppr_termM1 Prim{valRaw=words', ty=ty} =
+    return $ repPrim (tyConAppTyCon ty) words'
 ppr_termM1 Suspension{ty=ty, bound_to=Nothing, infoprov=mipe} =
   return $ hcat $
     [ char '_'
@@ -366,13 +366,13 @@ cPprTermBase y =
    ifTerm :: (Term -> Bool)
           -> (Precedence -> Term -> m SDoc)
           -> Precedence -> Term -> m (Maybe SDoc)
-   ifTerm pred f = ifTerm' pred (\prec t -> Just <$> f prec t)
+   ifTerm pred' f = ifTerm' pred' (\prec t -> Just <$> f prec t)
 
    ifTerm' :: (Term -> Bool)
           -> (Precedence -> Term -> m (Maybe SDoc))
           -> Precedence -> Term -> m (Maybe SDoc)
-   ifTerm' pred f prec t@Term{}
-       | pred t    = f prec t
+   ifTerm' pred'' f prec t@Term{}
+       | pred'' t    = f prec t
    ifTerm' _ _ _ _  = return Nothing
 
    isTupleTy ty    = fromMaybe False $ do
@@ -483,10 +483,10 @@ cPprTermBase y =
                     $ pprDeeperList fcat
                     $ punctuate comma print_elems
 
-        where getListTerms Term{subTerms=[h,t]} = h : getListTerms t
+        where getListTerms Term{subTerms=[h',t']} = h' : getListTerms t'
               getListTerms Term{subTerms=[]}    = []
-              getListTerms t@Suspension{}       = [t]
-              getListTerms t = pprPanic "getListTerms" (ppr t)
+              getListTerms t''@Suspension{}       = [t'']
+              getListTerms t1 = pprPanic "getListTerms" (ppr t1)
    ppr_list _ _ = panic "doList"
 
 
@@ -495,22 +495,22 @@ repPrim t = rep where
    rep x
     -- Char# uses native machine words, whereas Char's Storable instance uses
     -- Int32, so we have to read it as an Int.
-    | t == charPrimTyCon             = text $ show (chr (build x :: Int))
-    | t == intPrimTyCon              = text $ show (build x :: Int)
-    | t == wordPrimTyCon             = text $ show (build x :: Word)
-    | t == floatPrimTyCon            = text $ show (build x :: Float)
-    | t == doublePrimTyCon           = text $ show (build x :: Double)
-    | t == int8PrimTyCon             = text $ show (build x :: Int8)
-    | t == word8PrimTyCon            = text $ show (build x :: Word8)
-    | t == int16PrimTyCon            = text $ show (build x :: Int16)
-    | t == word16PrimTyCon           = text $ show (build x :: Word16)
-    | t == int32PrimTyCon            = text $ show (build x :: Int32)
-    | t == word32PrimTyCon           = text $ show (build x :: Word32)
-    | t == int64PrimTyCon            = text $ show (build x :: Int64)
-    | t == word64PrimTyCon           = text $ show (build x :: Word64)
-    | t == addrPrimTyCon             = text $ show (nullPtr `plusPtr` build x)
+    | t == charPrimTyCon             = text $ show (chr (build' x :: Int))
+    | t == intPrimTyCon              = text $ show (build' x :: Int)
+    | t == wordPrimTyCon             = text $ show (build' x :: Word)
+    | t == floatPrimTyCon            = text $ show (build' x :: Float)
+    | t == doublePrimTyCon           = text $ show (build' x :: Double)
+    | t == int8PrimTyCon             = text $ show (build' x :: Int8)
+    | t == word8PrimTyCon            = text $ show (build' x :: Word8)
+    | t == int16PrimTyCon            = text $ show (build' x :: Int16)
+    | t == word16PrimTyCon           = text $ show (build' x :: Word16)
+    | t == int32PrimTyCon            = text $ show (build' x :: Int32)
+    | t == word32PrimTyCon           = text $ show (build' x :: Word32)
+    | t == int64PrimTyCon            = text $ show (build' x :: Int64)
+    | t == word64PrimTyCon           = text $ show (build' x :: Word64)
+    | t == addrPrimTyCon             = text $ show (nullPtr `plusPtr` build' x)
     | otherwise                      = char '<' <> ppr t <> char '>'
-    where build ww = unsafePerformIO $ withArray ww (peek . castPtr)
+    where build' ww = unsafePerformIO $ withArray ww (peek . castPtr)
 --   This ^^^ relies on the representation of Haskell heap values being
 --   the same as in a C array.
 
@@ -798,7 +798,7 @@ cvObtainTerm hsc_env max_depth force old_ty hval = runTR hsc_env $ do
 #else
     return (Suspension (tipe (info clos)) my_ty a Nothing ipe)
 #endif
-  go !max_depth my_ty old_ty a = do
+  go !max_depth' my_ty old_ty'' a = do
     let monomorphic = not(isTyVarTy my_ty)
     -- This ^^^ is a convention. The ancestor tests for
     -- monomorphism and passes a type instead of a tv
@@ -810,7 +810,7 @@ cvObtainTerm hsc_env max_depth force old_ty hval = runTR hsc_env $ do
          traceTR (text "Forcing a " <> text (show (fmap (const ()) t)))
          evalRslt <- liftIO $ GHCi.seqHValue interp unit_env logger a
          case evalRslt of                                            -- #2950
-           EvalSuccess _ -> go (pred max_depth) my_ty old_ty a
+           EvalSuccess _ -> go (pred max_depth') my_ty old_ty'' a
            EvalException ex -> do
               -- Report the exception to the UI
               traceTR $ text "Exception occurred:" <+> text (show ex)
@@ -833,14 +833,14 @@ cvObtainTerm hsc_env max_depth force old_ty hval = runTR hsc_env $ do
              | tipe info == TSO -> return_bh_value
            -- Otherwise follow the indirectee
            -- (NOTE: This code will break if we support TSO in ghc-heap one day)
-           _ -> go max_depth my_ty old_ty ind
+           _ -> go max_depth' my_ty old_ty'' ind
 -- We always follow indirections
       IndClosure{indirectee=ind} -> do
          traceTR (text "Following an indirection" )
-         go max_depth my_ty old_ty ind
+         go max_depth' my_ty old_ty'' ind
 -- We also follow references
       MutVarClosure{var=contents}
-         | Just (tycon,[lev,world,contents_ty]) <- tcSplitTyConApp_maybe old_ty
+         | Just (tycon,[lev,world,contents_ty]) <- tcSplitTyConApp_maybe old_ty''
              -> do
                   -- Deal with the MutVar# primitive
                   -- It does not have a constructor at all,
@@ -854,7 +854,7 @@ cvObtainTerm hsc_env max_depth force old_ty hval = runTR hsc_env $ do
          (mutvar_ty,_) <- instScheme $ quantifyType $ mkVisFunTyMany
                             contents_ty (mkTyConApp tycon [lev, world,contents_ty])
          addConstraint (mkVisFunTyMany contents_tv my_ty) mutvar_ty
-         x <- go (pred max_depth) contents_tv contents_ty contents
+         x <- go (pred max_depth') contents_tv contents_ty contents
          return (RefWrap my_ty x)
 
  -- The interesting case
@@ -876,12 +876,12 @@ cvObtainTerm hsc_env max_depth force old_ty hval = runTR hsc_env $ do
                            tag = showPpr dflags dcname
                        vars     <- mapM (const (newVar liftedTypeKind)) pArgs
                        subTerms <- sequence $ zipWith (\x tv ->
-                           go (pred max_depth) tv tv x) pArgs vars
+                           go (pred max_depth') tv tv x) pArgs vars
                        return (Term my_ty (Left ('<' : tag ++ ">")) a subTerms)
           Just dc -> do
             traceTR (text "Is constructor" <+> (ppr dc $$ ppr my_ty))
             subTtypes <- getDataConArgTys dc my_ty
-            subTerms <- extractSubTerms (\ty -> go (pred max_depth) ty ty) pArgs dArgs subTtypes
+            subTerms <- extractSubTerms (\ty -> go (pred max_depth') ty ty) pArgs dArgs subTtypes
             return (Term my_ty (Right dc) a subTerms)
 
       -- This is to support printing of Integers. It's not a general
@@ -902,20 +902,20 @@ cvObtainTerm hsc_env max_depth force old_ty hval = runTR hsc_env $ do
 #endif
   -- insert NewtypeWraps around newtypes
   expandNewtypes = foldTerm idTermFold { fTerm = worker } where
-   worker ty dc hval tt
+   worker ty dc hval' tt
      | Just (tc, args) <- tcSplitTyConApp_maybe ty
      , isNewTyCon tc
      , wrapped_type    <- newTyConInstRhs tc args
      , Just dc'        <- tyConSingleDataCon_maybe tc
-     , t'              <- worker wrapped_type dc hval tt
+     , t'              <- worker wrapped_type dc hval' tt
      = NewtypeWrap ty (Right dc') t'
-     | otherwise = Term ty dc hval tt
+     | otherwise = Term ty dc hval' tt
 
 
    -- Avoid returning types where predicates have been expanded to dictionaries.
   fixFunDictionaries = foldTerm idTermFold {fSuspension = worker} where
-      worker ct ty hval n i | isFunTy ty = Suspension ct (dictsView ty) hval n i
-                            | otherwise  = Suspension ct ty hval n i
+      worker ct ty hval'' n i | isFunTy ty = Suspension ct (dictsView ty) hval'' n i
+                            | otherwise  = Suspension ct ty hval'' n i
 
 extractSubTerms :: (Type -> ForeignHValue -> TcM Term)
                 -> [ForeignHValue] -- ^ pointer arguments
@@ -931,9 +931,9 @@ extractSubTerms recurse ptr_args data_args tys = do
           mkVirtHeapOffsets profile NoHeader (map NonVoid $ concat rep_tys)
       rep_offsets = map (\(NonVoid x, off) -> (x, off)) nv_rep_offsets
       -- index maps the Int index of each PrimRep to its ByteOff
-      index :: Array Int ByteOff
-      index = array (0, n_primreps-1) rep_offsets
-  mapM (\m -> m index ptr_words) make_term
+      index' :: Array Int ByteOff
+      index' = array (0, n_primreps-1) rep_offsets
+  mapM (\m -> m index' ptr_words) make_term
   where
 
     {- Collect all PrimReps from the Type, indexing each with an Int.
@@ -978,8 +978,8 @@ extractSubTerms recurse ptr_args data_args tys = do
               (word_offset, r) = byte_offset `quotRem` word_size
           massert (word_offset < length ptr_args)
           massert (r == 0)
-          r <- recurse ty (ptr_args !! (byte_offset `quot` word_size))
-          pure r
+          r' <- recurse ty (ptr_args !! (byte_offset `quot` word_size))
+          pure r'
       | otherwise = do
           platform <- getPlatform
           let word_size = platformWordSizeInBytes platform
@@ -1010,11 +1010,11 @@ extractSubTerms recurse ptr_args data_args tys = do
     -- is read back from memory by appropriately casted pointers (see e.g.
     -- ppr_float of cPprTermBase).
     index size_b aligned_idx word_size endian = case endian of
-      BigEndian    -> (word `shiftL` moveBits) `shiftR` zeroOutBits `shiftL` zeroOutBits
-      LittleEndian -> (word `shiftR` moveBits) `shiftL` zeroOutBits `shiftR` zeroOutBits
+      BigEndian    -> (word' `shiftL` moveBits) `shiftR` zeroOutBits `shiftL` zeroOutBits
+      LittleEndian -> (word' `shiftR` moveBits) `shiftL` zeroOutBits `shiftR` zeroOutBits
      where
       (q, r) = aligned_idx `quotRem` word_size
-      word = data_args !! q
+      word' = data_args !! q
       moveBits = r * 8
       zeroOutBits = (word_size - size_b) * 8
 
@@ -1084,8 +1084,8 @@ cvReconstructType hsc_env max_depth old_ty hval = runTR_maybe hsc_env $ do
     case viewl l of
       EmptyL  -> return ()
       x :< xx -> unlessM stop $ do
-                  new <- expand x
-                  search stop expand (xx `mappend` Seq.fromList new) $! (pred d)
+                  new' <- expand x
+                  search stop expand (xx `mappend` Seq.fromList new') $! (pred d)
 
    -- returns unification tasks,since we are going to want a breadth-first search
   go :: Type -> ForeignHValue -> TR [(Type, ForeignHValue)]
@@ -1136,19 +1136,19 @@ findPtrTys i ty
       [rep] | isGcPtrRep rep -> return (i + 1, [(i, ty)])
             | otherwise      -> return (i,     [])
       prim_reps              ->
-        foldM (\(i, extras) prim_rep ->
+        foldM (\(i', extras) prim_rep ->
                 if isGcPtrRep prim_rep
-                  then newVar liftedTypeKind >>= \tv -> return (i + 1, extras ++ [(i, tv)])
-                  else return (i, extras))
+                  then newVar liftedTypeKind >>= \tv -> return (i' + 1, extras ++ [(i', tv)])
+                  else return (i', extras))
               (i, []) prim_reps
 
 findPtrTyss :: Int
             -> [Type]
             -> TR (Int, [(Int, Type)])
 findPtrTyss i tys = foldM step (i, []) tys
-  where step (i, discovered) elem_ty = do
-          (i, extras) <- findPtrTys i elem_ty
-          return (i, discovered ++ extras)
+  where step (i', discovered) elem_ty = do
+          (i'', extras) <- findPtrTys i' elem_ty
+          return (i'', discovered ++ extras)
 
 
 -- Compute the difference between a base type and the type found by RTTI
@@ -1332,13 +1332,13 @@ check2 rtti_ty old_ty = check2' (tauPart rtti_ty) (tauPart old_ty)
   -- headed with (=>). Hence here we need only the tau part of a type.
   -- See Note [Missing test case].
   where
-    check2' rtti_ty old_ty
-      | Just (_, rttis) <- tcSplitTyConApp_maybe rtti_ty
+    check2' rtti_ty' old_ty'
+      | Just (_, rttis) <- tcSplitTyConApp_maybe rtti_ty'
       = case () of
-          _ | Just (_,olds) <- tcSplitTyConApp_maybe old_ty
+          _ | Just (_,olds) <- tcSplitTyConApp_maybe old_ty'
             -> and$ zipWith check2 rttis olds
-          _ | Just _ <- splitAppTy_maybe old_ty
-            -> isMonomorphicOnNonPhantomArgs rtti_ty
+          _ | Just _ <- splitAppTy_maybe old_ty'
+            -> isMonomorphicOnNonPhantomArgs rtti_ty'
           _ -> True
       | otherwise = True
     tauPart ty = tau
@@ -1433,8 +1433,8 @@ zonkTerm :: Term -> TcM Term
 zonkTerm = foldTermM (TermFoldM
              { fTermM = \ty dc v tt -> zonkRttiType ty    >>= \ty' ->
                                        return (Term ty' dc v tt)
-             , fSuspensionM  = \ct ty v b i -> zonkRttiType ty >>= \ty ->
-                                               return (Suspension ct ty v b i)
+             , fSuspensionM  = \ct ty v b i -> zonkRttiType ty >>= \ty'' ->
+                                               return (Suspension ct ty'' v b i)
              , fNewtypeWrapM = \ty dc t -> zonkRttiType ty >>= \ty' ->
                                            return$ NewtypeWrap ty' dc t
              , fRefWrapM     = \ty t -> return RefWrap  `ap`

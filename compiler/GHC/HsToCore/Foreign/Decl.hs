@@ -64,13 +64,13 @@ dsForeigns' :: [LForeignDecl GhcTc]
 dsForeigns' []
   = return (NoStubs, nilOL)
 dsForeigns' fos = do
-    mod <- getModule
+    mod' <- getModule
     platform <- targetPlatform <$> getDynFlags
     fives <- mapM do_ldecl fos
     let
         (hs, cs, idss, bindss) = unzip4 fives
         fe_ids = concat idss
-        fe_init_code = foreignExportsInitialiser platform mod fe_ids
+        fe_init_code = foreignExportsInitialiser platform mod' fe_ids
     --
     return (ForeignStubs
              (mconcat hs)
@@ -80,18 +80,18 @@ dsForeigns' fos = do
    do_ldecl (L loc decl) = putSrcSpanDs (locA loc) (do_decl decl)
 
    do_decl :: ForeignDecl GhcTc -> DsM (CHeader, CStub, [Id], [Binding])
-   do_decl (ForeignImport { fd_name = id, fd_i_ext = co, fd_fi = spec }) = do
-      traceIf (text "fi start" <+> ppr id)
-      let id' = unLoc id
+   do_decl (ForeignImport { fd_name = id'', fd_i_ext = co, fd_fi = spec }) = do
+      traceIf (text "fi start" <+> ppr id'')
+      let id' = unLoc id''
       (bs, h, c, ids) <- dsFImport id' co spec
-      traceIf (text "fi end" <+> ppr id)
+      traceIf (text "fi end" <+> ppr id'')
       return (h, c, ids, bs)
 
-   do_decl (ForeignExport { fd_name = L _ id
+   do_decl (ForeignExport { fd_name = L _ id1
                           , fd_e_ext = co
                           , fd_fe = CExport _
                               (L _ (CExportStatic ext_nm cconv)) }) = do
-      (h, c, _, ids, bs) <- dsFExport id co ext_nm cconv ExportIsStatic
+      (h, c, _, ids, bs) <- dsFExport id1 co ext_nm cconv ExportIsStatic
       return (h, c, ids, bs)
 
 {-
@@ -124,18 +124,18 @@ dsFImport :: Id
           -> Coercion
           -> ForeignImport GhcTc
           -> DsM ([Binding], CHeader, CStub, [Id])
-dsFImport id co (CImport _ cconv safety mHeader spec) = do
+dsFImport id' co (CImport _ cconv safety mHeader spec) = do
   platform <- getPlatform
   let cconv' = unLoc cconv
       safety' = unLoc safety
   case (platformArch platform, cconv') of
     (ArchJavaScript, _) -> do
-      (bs, h, c) <- dsJsImport id co spec cconv' safety' mHeader
+      (bs, h, c) <- dsJsImport id' co spec cconv' safety' mHeader
       pure (bs, h, c, [])
     (ArchWasm32, JavaScriptCallConv) ->
-      dsWasmJSImport id co spec safety'
+      dsWasmJSImport id' co spec safety'
     _ -> do
-      (bs, h, c) <- dsCImport id co spec cconv' safety' mHeader
+      (bs, h, c) <- dsCImport id' co spec cconv' safety' mHeader
       pure (bs, h, c, [])
 
 {-
@@ -187,7 +187,7 @@ dsFExport fn_id co ext_name cconv is_dyn = do
 
 foreignExportsInitialiser :: Platform -> Module -> [Id] -> CStub
 foreignExportsInitialiser _        _   []     = mempty
-foreignExportsInitialiser platform mod hs_fns =
+foreignExportsInitialiser platform mod' hs_fns =
    -- Initialise foreign exports by registering a stable pointer from an
    -- __attribute__((constructor)) function.
    -- The alternative is to do this from stginit functions generated in
@@ -200,8 +200,8 @@ foreignExportsInitialiser platform mod hs_fns =
    -- See Note [Tracking foreign exports] in rts/ForeignExports.c
    initializerCStub platform fn_nm list_decl fn_body
   where
-    fn_nm       = mkInitializerStubLabel mod (fsLit "fexports")
-    mod_str     = pprModuleName (moduleName mod)
+    fn_nm       = mkInitializerStubLabel mod' (fsLit "fexports")
+    mod_str     = pprModuleName (moduleName mod')
     fn_body     = text "registerForeignExports" <> parens (char '&' <> list_symbol) <> semi
     list_symbol = text "stg_exports_" <> mod_str
     list_decl   = text "static struct ForeignExportsList" <+> list_symbol <+> equals

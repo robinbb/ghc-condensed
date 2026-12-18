@@ -436,7 +436,7 @@ expand_syn tvs rhs arg_tys
       where
         rhs' = substTy subst rhs
 
-    go subst (tv:tvs) (ty:tys) = go (extendTvSubst subst tv ty) tvs tys
+    go subst (tv:tvs') (ty:tys) = go (extendTvSubst subst tv ty) tvs' tys
 
     go _ (_:_) [] = pprPanic "expand_syn" (ppr tvs $$ ppr rhs $$ ppr arg_tys)
                    -- Under-saturated, precondition failed
@@ -809,7 +809,7 @@ substTyVarToTyVar (Subst _ _ tenv _) tv
   = assert (isTyVar tv) $
     case lookupVarEnv tenv tv of
       Just ty -> case getTyVar_maybe ty of
-                    Just tv -> tv
+                    Just tv' -> tv'
                     Nothing -> pprPanic "substTyVarToTyVar" (ppr tv $$ ppr ty)
       Nothing -> tv
 
@@ -866,41 +866,41 @@ splitAppTys :: HasDebugCallStack => Type -> (Type, [Type])
 -- ^ Recursively splits a type as far as is possible, leaving a residual
 -- type being applied to and the type arguments applied to it. Never fails,
 -- even if that means returning an empty list of type applications.
-splitAppTys ty = split ty ty []
+splitAppTys ty = split' ty ty []
   where
-    split orig_ty ty args | Just ty' <- coreView ty = split orig_ty ty' args
-    split _       (AppTy ty arg)        args = split ty ty (arg:args)
-    split _       (TyConApp tc tc_args) args
+    split' orig_ty ty'' args | Just ty' <- coreView ty'' = split' orig_ty ty' args
+    split' _       (AppTy ty3 arg)        args = split' ty3 ty3 (arg:args)
+    split' _       (TyConApp tc tc_args) args
       = let -- keep type families saturated
             n | tyConMustBeSaturated tc = tyConArity tc
               | otherwise               = 0
             (tc_args1, tc_args2) = splitAt n tc_args
         in
         (TyConApp tc tc_args1, tc_args2 ++ args)
-    split _   (FunTy af w ty1 ty2) args
+    split' _   (FunTy af w ty1 ty2) args
       | Just (tc,tys) <- funTyConAppTy_maybe af w ty1 ty2
       = assert (null args )
         (TyConApp tc [], tys)
 
-    split orig_ty _ args  = (orig_ty, args)
+    split' orig_ty _ args  = (orig_ty, args)
 
 -- | Like 'splitAppTys', but doesn't look through type synonyms
 splitAppTysNoView :: HasDebugCallStack => Type -> (Type, [Type])
-splitAppTysNoView ty = split ty []
+splitAppTysNoView ty = split' ty []
   where
-    split (AppTy ty arg) args = split ty (arg:args)
-    split (TyConApp tc tc_args) args
+    split' (AppTy ty' arg) args = split' ty' (arg:args)
+    split' (TyConApp tc tc_args) args
       = let n | tyConMustBeSaturated tc = tyConArity tc
               | otherwise               = 0
             (tc_args1, tc_args2) = splitAt n tc_args
         in
         (TyConApp tc tc_args1, tc_args2 ++ args)
-    split (FunTy af w ty1 ty2) args
+    split' (FunTy af w ty1 ty2) args
       | Just (tc, tys) <- funTyConAppTy_maybe af w ty1 ty2
       = assert (null args )
         (TyConApp tc [], tys)
 
-    split ty args = (ty, args)
+    split' ty'' args = (ty'', args)
 
 
 {- *********************************************************************
@@ -1031,9 +1031,9 @@ mkScaledFunctionTys :: [Scaled Type] -> Type -> Type
 mkScaledFunctionTys arg_tys res_ty
   = foldr mk res_ty arg_tys
   where
-    mk (Scaled mult arg_ty) res_ty
-      = mkFunTy (chooseFunTyFlag arg_ty res_ty)
-                mult arg_ty res_ty
+    mk (Scaled mult arg_ty) res_ty'
+      = mkFunTy (chooseFunTyFlag arg_ty res_ty')
+                mult arg_ty res_ty'
 
 chooseFunTyFlag :: HasDebugCallStack => Type -> Type -> FunTyFlag
 -- ^ See GHC.Types.Var Note [FunTyFlag]
@@ -1064,12 +1064,12 @@ splitVisibleFunTy_maybe ty
   | otherwise          = Nothing
 
 splitFunTys :: Type -> ([Scaled Type], Type)
-splitFunTys ty = split [] ty ty
+splitFunTys ty = split' [] ty ty
   where
       -- common case first
-    split args _       (FunTy _ w arg res) = split (Scaled w arg : args) res res
-    split args orig_ty ty | Just ty' <- coreView ty = split args orig_ty ty'
-    split args orig_ty _                   = (reverse args, orig_ty)
+    split' args _       (FunTy _ w arg res) = split' (Scaled w arg : args) res res
+    split' args orig_ty ty'' | Just ty' <- coreView ty'' = split' args orig_ty ty'
+    split' args orig_ty _                   = (reverse args, orig_ty)
 
 funResultTy :: HasDebugCallStack => Type -> Type
 -- ^ Extract the function result type and panic if that is not possible
@@ -1142,21 +1142,21 @@ piResultTys ty orig_args@(arg:args)
     init_subst = mkEmptySubst $ mkInScopeSet (tyCoVarsOfTypes (ty:orig_args))
 
     go :: Subst -> Type -> [Type] -> Type
-    go subst ty [] = substTyUnchecked subst ty
+    go subst ty'' [] = substTyUnchecked subst ty''
 
-    go subst ty all_args@(arg:args)
-      | FunTy { ft_res = res } <- ty
-      = go subst res args
+    go subst ty1 all_args@(arg':args')
+      | FunTy { ft_res = res } <- ty1
+      = go subst res args'
 
-      | ForAllTy (Bndr tv _) res <- ty
-      = go (extendTCvSubst subst tv arg) res args
+      | ForAllTy (Bndr tv _) res <- ty1
+      = go (extendTCvSubst subst tv arg') res args'
 
-      | Just ty' <- coreView ty
+      | Just ty' <- coreView ty1
       = go subst ty' all_args
 
       | not (isEmptyTCvSubst subst)  -- See Note [Care with kind instantiation]
       = go init_subst
-          (substTy subst ty)
+          (substTy subst ty1)
           all_args
 
       | otherwise
@@ -1165,7 +1165,7 @@ piResultTys ty orig_args@(arg:args)
         -- Without the explicit isEmptyVarEnv test, an ill-kinded type
         -- would give an infinite loop, which is very unhelpful
         -- c.f. #15473
-        pprPanic "piResultTys2" (ppr ty $$ ppr orig_args $$ ppr all_args)
+        pprPanic "piResultTys2" (ppr ty1 $$ ppr orig_args $$ ppr all_args)
 
 applyTysX :: HasDebugCallStack => [TyVar] -> Type -> [Type] -> Type
 -- applyTysX beta-reduces (/\tvs. body_ty) arg_tys
@@ -1417,51 +1417,51 @@ tyConBindersPiTyBinders = map to_tyb
 
 -- | Take a ForAllTy apart, returning the binders and result type
 splitForAllForAllTyBinders :: Type -> ([ForAllTyBinder], Type)
-splitForAllForAllTyBinders ty = split ty ty []
+splitForAllForAllTyBinders ty = split' ty ty []
   where
-    split _ (ForAllTy b res) bs                   = split res res (b:bs)
-    split orig_ty ty bs | Just ty' <- coreView ty = split orig_ty ty' bs
-    split orig_ty _                bs             = (reverse bs, orig_ty)
+    split' _ (ForAllTy b res) bs                   = split' res res (b:bs)
+    split' orig_ty ty'' bs | Just ty' <- coreView ty'' = split' orig_ty ty' bs
+    split' orig_ty _                bs             = (reverse bs, orig_ty)
 {-# INLINE splitForAllForAllTyBinders #-}
 
 -- | Take a ForAllTy apart, returning the list of tycovars and the result type.
 -- This always succeeds, even if it returns only an empty list. Note that the
 -- result type returned may have free variables that were bound by a forall.
 splitForAllTyCoVars :: Type -> ([TyCoVar], Type)
-splitForAllTyCoVars ty = split ty ty []
+splitForAllTyCoVars ty = split' ty ty []
   where
-    split _       (ForAllTy (Bndr tv _) ty)    tvs = split ty ty (tv:tvs)
-    split orig_ty ty tvs | Just ty' <- coreView ty = split orig_ty ty' tvs
-    split orig_ty _                            tvs = (reverse tvs, orig_ty)
+    split' _       (ForAllTy (Bndr tv _) ty'')    tvs = split' ty'' ty'' (tv:tvs)
+    split' orig_ty ty1 tvs | Just ty' <- coreView ty1 = split' orig_ty ty' tvs
+    split' orig_ty _                            tvs = (reverse tvs, orig_ty)
 
 -- | Like 'splitForAllTyCoVars', but split only for tyvars.
 -- This always succeeds, even if it returns only an empty list. Note that the
 -- result type returned may have free variables that were bound by a forall.
 splitForAllTyVars :: Type -> ([TyVar], Type)
-splitForAllTyVars ty = split ty ty []
+splitForAllTyVars ty = split' ty ty []
   where
-    split _ (ForAllTy (Bndr tv _) ty) tvs | isTyVar tv = split ty ty (tv:tvs)
-    split orig_ty ty tvs | Just ty' <- coreView ty     = split orig_ty ty' tvs
-    split orig_ty _                   tvs              = (reverse tvs, orig_ty)
+    split' _ (ForAllTy (Bndr tv _) ty'') tvs | isTyVar tv = split' ty'' ty'' (tv:tvs)
+    split' orig_ty ty1 tvs | Just ty' <- coreView ty1     = split' orig_ty ty' tvs
+    split' orig_ty _                   tvs              = (reverse tvs, orig_ty)
 
 -- | Like 'splitForAllTyCoVars', but only splits 'ForAllTy's with 'Required' type
 -- variable binders. Furthermore, each returned tyvar is annotated with '()'.
 splitForAllReqTyBinders :: Type -> ([ReqTyBinder], Type)
-splitForAllReqTyBinders ty = split ty ty []
+splitForAllReqTyBinders ty = split' ty ty []
   where
-    split _ (ForAllTy (Bndr tv Required) ty) tvs   = split ty ty (Bndr tv ():tvs)
-    split orig_ty ty tvs | Just ty' <- coreView ty = split orig_ty ty' tvs
-    split orig_ty _                   tvs          = (reverse tvs, orig_ty)
+    split' _ (ForAllTy (Bndr tv Required) ty'') tvs   = split' ty'' ty'' (Bndr tv ():tvs)
+    split' orig_ty ty1 tvs | Just ty' <- coreView ty1 = split' orig_ty ty' tvs
+    split' orig_ty _                   tvs          = (reverse tvs, orig_ty)
 
 -- | Like 'splitForAllTyCoVars', but only splits 'ForAllTy's with 'Invisible' type
 -- variable binders. Furthermore, each returned tyvar is annotated with its
 -- 'Specificity'.
 splitForAllInvisTyBinders :: Type -> ([InvisTyBinder], Type)
-splitForAllInvisTyBinders ty = split ty ty []
+splitForAllInvisTyBinders ty = split' ty ty []
   where
-    split _ (ForAllTy (Bndr tv (Invisible spec)) ty) tvs = split ty ty (Bndr tv spec:tvs)
-    split orig_ty ty tvs | Just ty' <- coreView ty       = split orig_ty ty' tvs
-    split orig_ty _                   tvs                = (reverse tvs, orig_ty)
+    split' _ (ForAllTy (Bndr tv (Invisible spec)) ty'') tvs = split' ty'' ty'' (Bndr tv spec:tvs)
+    split' orig_ty ty1 tvs | Just ty' <- coreView ty1       = split' orig_ty ty' tvs
+    split' orig_ty _                   tvs                = (reverse tvs, orig_ty)
 
 -- | Checks whether this is a proper forall (with a named binder)
 isForAllTy :: Type -> Bool
@@ -1537,7 +1537,7 @@ dropForAlls :: Type -> Type
 dropForAlls ty = go ty
   where
     go (ForAllTy _ res)            = go res
-    go ty | Just ty' <- coreView ty = go ty'
+    go ty'' | Just ty' <- coreView ty'' = go ty'
     go res                         = res
 
 -- | Attempts to take a ForAllTy apart, returning the full ForAllTyBinder
@@ -1576,7 +1576,7 @@ splitForAllCoVar_maybe ty
 {-# INLINE splitPiTy_maybe #-}  -- callers will immediately deconstruct
 splitPiTy_maybe :: Type -> Maybe (PiTyBinder, Type)
 splitPiTy_maybe ty = case coreFullView ty of
-  ForAllTy bndr ty -> Just (Named bndr, ty)
+  ForAllTy bndr ty' -> Just (Named bndr, ty')
   FunTy { ft_af = af, ft_mult = w, ft_arg = arg, ft_res = res}
                    -> Just (Anon (mkScaled w arg) af, res)
   _                -> Nothing
@@ -1590,13 +1590,13 @@ splitPiTy ty
 -- | Split off all PiTyBinders to a type, splitting both proper foralls
 -- and functions
 splitPiTys :: Type -> ([PiTyBinder], Type)
-splitPiTys ty = split ty ty []
+splitPiTys ty = split' ty ty []
   where
-    split _       (ForAllTy b res) bs = split res res (Named b  : bs)
-    split _       (FunTy { ft_af = af, ft_mult = w, ft_arg = arg, ft_res = res }) bs
-                                      = split res res (Anon (Scaled w arg) af : bs)
-    split orig_ty ty bs | Just ty' <- coreView ty = split orig_ty ty' bs
-    split orig_ty _                bs = (reverse bs, orig_ty)
+    split' _       (ForAllTy b res) bs = split' res res (Named b  : bs)
+    split' _       (FunTy { ft_af = af, ft_mult = w, ft_arg = arg, ft_res = res }) bs
+                                      = split' res res (Anon (Scaled w arg) af : bs)
+    split' orig_ty ty'' bs | Just ty' <- coreView ty'' = split' orig_ty ty' bs
+    split' orig_ty _                bs = (reverse bs, orig_ty)
 
 splitUninstantiatedValArgTys :: Type -> [Type]
 -- This function takes a type apart, returning all its /value/
@@ -1610,7 +1610,7 @@ splitUninstantiatedValArgTys ty = go ty
     go (ForAllTy (Bndr b _) res) | isCoVar b  = varType b : go res
                                  | otherwise  = go res
     go (FunTy { ft_arg = arg, ft_res = res }) = arg : go res
-    go ty | Just ty' <- coreView ty = go ty'
+    go ty'' | Just ty' <- coreView ty'' = go ty'
     go _ = []
 
 -- | Extracts a list of run-time arguments from a function type,
@@ -1664,31 +1664,31 @@ invisibleBndrCount ty = length (fst (splitInvisPiTys ty))
 -- | Like 'splitPiTys', but returns only *invisible* binders, including constraints.
 -- Stops at the first visible binder.
 splitInvisPiTys :: Type -> ([PiTyBinder], Type)
-splitInvisPiTys ty = split ty ty []
+splitInvisPiTys ty = split' ty ty []
    where
-    split _ (ForAllTy b res) bs
+    split' _ (ForAllTy b res) bs
       | Bndr _ vis <- b
-      , isInvisibleForAllTyFlag vis   = split res res (Named b  : bs)
-    split _ (FunTy { ft_af = af, ft_mult = mult, ft_arg = arg, ft_res = res })  bs
-      | isInvisibleFunArg af     = split res res (Anon (mkScaled mult arg) af : bs)
-    split orig_ty ty bs
-      | Just ty' <- coreView ty  = split orig_ty ty' bs
-    split orig_ty _          bs  = (reverse bs, orig_ty)
+      , isInvisibleForAllTyFlag vis   = split' res res (Named b  : bs)
+    split' _ (FunTy { ft_af = af, ft_mult = mult, ft_arg = arg, ft_res = res })  bs
+      | isInvisibleFunArg af     = split' res res (Anon (mkScaled mult arg) af : bs)
+    split' orig_ty ty'' bs
+      | Just ty' <- coreView ty''  = split' orig_ty ty' bs
+    split' orig_ty _          bs  = (reverse bs, orig_ty)
 
 splitInvisPiTysN :: Int -> Type -> ([PiTyBinder], Type)
 -- ^ Same as 'splitInvisPiTys', but stop when
 --   - you have found @n@ 'PiTyBinder's,
 --   - or you run out of invisible binders
-splitInvisPiTysN n ty = split n ty ty []
+splitInvisPiTysN n ty = split' n ty ty []
    where
-    split n orig_ty ty bs
-      | n == 0                  = (reverse bs, orig_ty)
-      | Just ty' <- coreView ty = split n orig_ty ty' bs
-      | ForAllTy b res <- ty
+    split' n' orig_ty ty'' bs
+      | n' == 0                  = (reverse bs, orig_ty)
+      | Just ty' <- coreView ty'' = split' n' orig_ty ty' bs
+      | ForAllTy b res <- ty''
       , Bndr _ vis <- b
-      , isInvisibleForAllTyFlag vis  = split (n-1) res res (Named b  : bs)
-      | FunTy { ft_af = af, ft_mult = mult, ft_arg = arg, ft_res = res } <- ty
-      , isInvisibleFunArg af   = split (n-1) res res (Anon (Scaled mult arg) af : bs)
+      , isInvisibleForAllTyFlag vis  = split' (n'-1) res res (Named b  : bs)
+      | FunTy { ft_af = af, ft_mult = mult, ft_arg = arg, ft_res = res } <- ty''
+      , isInvisibleFunArg af   = split' (n'-1) res res (Anon (Scaled mult arg) af : bs)
       | otherwise              = (reverse bs, orig_ty)
 
 -- | Given a 'TyCon' and a list of argument types, filter out any invisible
@@ -2093,13 +2093,13 @@ isValidJoinPointType :: JoinArity -> Type -> Bool
 isValidJoinPointType arity ty
   = valid_under emptyVarSet arity ty
   where
-    valid_under tvs arity ty
-      | arity == 0
-      = tvs `disjointVarSet` tyCoVarsOfType ty
-      | Just (t, ty') <- splitForAllTyCoVar_maybe ty
-      = valid_under (tvs `extendVarSet` t) (arity-1) ty'
-      | Just (_, _, _, res_ty) <- splitFunTy_maybe ty
-      = valid_under tvs (arity-1) res_ty
+    valid_under tvs arity' ty''
+      | arity' == 0
+      = tvs `disjointVarSet` tyCoVarsOfType ty''
+      | Just (t, ty') <- splitForAllTyCoVar_maybe ty''
+      = valid_under (tvs `extendVarSet` t) (arity'-1) ty'
+      | Just (_, _, _, res_ty) <- splitFunTy_maybe ty''
+      = valid_under tvs (arity'-1) res_ty
       | otherwise
       = False
 
@@ -2276,8 +2276,8 @@ typeKind (AppTy fun arg)
     -- Accumulate the type arguments, so we can call piResultTys,
     -- rather than a succession of calls to piResultTy (which is
     -- asymptotically costly as the number of arguments increases)
-    go (AppTy fun arg) args = go fun (arg:args)
-    go fun             args = piResultTys (typeKind fun) args
+    go (AppTy fun' arg') args = go fun' (arg':args)
+    go fun''             args = piResultTys (typeKind fun'') args
 
 typeKind ty@(ForAllTy {})
   = assertPpr (not (null tcvs)) (ppr ty) $

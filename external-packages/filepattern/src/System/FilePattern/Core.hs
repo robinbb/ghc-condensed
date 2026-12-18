@@ -112,17 +112,17 @@ match :: Pattern -> Path -> Maybe [String]
 match (Pattern w) (Path x) = f <$> wildcardMatch (wildcardMatch equals) w x
     where
         f :: [Either [[Either [()] String]] [String]] -> [String]
-        f (Left x:xs) = rights (concat x) ++ f xs
-        f (Right x:xs) = mkParts x : f xs
+        f (Left x':xs) = rights (concat x') ++ f xs
+        f (Right x'':xs) = mkParts x'' : f xs
         f [] = []
 
 
 substitute :: Pattern -> [String] -> Maybe Path
 substitute (Pattern w) ps = do
-    let inner w = concat <$> wildcardSubst getNext pure w
-        outer w = concat <$> wildcardSubst (fromParts <$> getNext) (traverse inner) w
-    (ps, v) <- runNext ps $ outer w
-    if null ps then Just $ Path v else Nothing
+    let inner w' = concat <$> wildcardSubst getNext pure w'
+        outer w'' = concat <$> wildcardSubst (fromParts <$> getNext) (traverse inner) w''
+    (ps', v) <- runNext ps $ outer w
+    if null ps' then Just $ Path v else Nothing
 
 
 arity :: Pattern -> Int

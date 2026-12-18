@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {- arch-tag: HVFS instance helpers
 Copyright (c) 2004-2011 John Goerzen <jgoerzen@complete.org>
 
@@ -167,8 +166,8 @@ findMelem x path
           | zs == [[pathSeparator]] = Right y
           | otherwise = case y of
               MemoryFile _ -> Left $ "Attempt to look up name " ++ maybe (error "head: empty list") NE.head (NE.nonEmpty zs) ++ " in file"
-              MemoryDirectory y ->
-                let newentry = case lookup (maybe (error "head: empty list") NE.head (NE.nonEmpty zs)) y of
+              MemoryDirectory y' ->
+                let newentry = case lookup (maybe (error "head: empty list") NE.head (NE.nonEmpty zs)) y' of
                                   Nothing -> Left $ "Couldn't find entry " ++ maybe (error "head: empty list") NE.head (NE.nonEmpty zs)
                                   Just a -> Right a
                 in do newobj <- newentry

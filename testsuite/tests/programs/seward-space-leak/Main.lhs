@@ -536,9 +536,9 @@ arguments.
 >   = let indices = [0 .. w - 1]
 >         n_minus_1 = n - 1
 >         new_sels = concat (map expand_sel indices)
->         expand_sel n
->           = case sels !! (n+1) of
->                Empty -> map (upd (n+1) sels) (enums !! n)
+>         expand_sel n'
+>           = case sels !! (n'+1) of
+>                Empty -> map (upd (n'+1) sels) (enums !! n')
 >                _ -> []
 >         mk_trivial_tree sel = NBranch sel []
 >     in
@@ -595,8 +595,8 @@ is a dummy which generates no CDSs.
 >         subsidiary_pfxtrees = map (upd i pfxtrees) subsidiary_selectors
 >         par_requests = preq 1 [] this_selector
 >         preq _ acc [] = acc
->         preq n acc (Empty:rest) = preq (n+1) ((RP n):acc) rest
->         preq n acc (_:rest) = preq (n+1)         acc  rest
+>         preq n' acc (Empty:rest) = preq (n'+1) ((RP n'):acc) rest
+>         preq n' acc (_:rest) = preq (n'+1)         acc  rest
 >         subsidiary_cdss = concat (map (traverse n) subsidiary_pfxtrees)
 >         all_poss_rhss = splat (2 + length par_requests) subsidiary_cdss
 >         all_poss_returns = [RZero,  ROne] ++ par_requests

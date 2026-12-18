@@ -37,27 +37,27 @@ withBinds [] = []
 withBinds (x:xs) = (x,a) : withBinds b
     where
         (a,b) = f xs
-        f (LexBind a b : rest) = let (as,bs) = f rest in ((a,b):as, bs)
-        f xs = ([], xs)
+        f (LexBind a' b' : rest) = let (as,bs) = f rest in ((a',b'):as, bs)
+        f xs' = ([], xs')
 
 
 applyStmt :: Env Str Str -> Ninja -> (Lexeme, [(Str,Expr)]) -> IO Ninja
 applyStmt env ninja@Ninja{..} (key, binds) = case key of
     LexBuild outputs rule deps -> do
-        outputs <- mapM (askExpr env) outputs
-        deps <- mapM (askExpr env) deps
-        binds <- mapM (\(a,b) -> (a,) <$> askExpr env b) binds
-        let (normal,implicit,orderOnly) = splitDeps deps
-        let build = Build rule env normal implicit orderOnly binds
+        outputs' <- mapM (askExpr env) outputs
+        deps' <- mapM (askExpr env) deps
+        binds' <- mapM (\(a,b) -> (a,) <$> askExpr env b) binds
+        let (normal,implicit,orderOnly) = splitDeps deps'
+        let build = Build rule env normal implicit orderOnly binds'
         pure $
-            if rule == BS.pack "phony" then ninja{phonys = [(x, normal ++ implicit ++ orderOnly) | x <- outputs] ++ phonys}
-            else if length outputs == 1 then ninja{singles = (headErr outputs, build) : singles}
-            else ninja{multiples = (outputs, build) : multiples}
+            if rule == BS.pack "phony" then ninja{phonys = [(x, normal ++ implicit ++ orderOnly) | x <- outputs'] ++ phonys}
+            else if length outputs' == 1 then ninja{singles = (headErr outputs', build) : singles}
+            else ninja{multiples = (outputs', build) : multiples}
     LexRule name ->
         pure ninja{rules = (name, Rule binds) : rules}
     LexDefault xs -> do
-        xs <- mapM (askExpr env) xs
-        pure ninja{defaults = xs ++ defaults}
+        xs' <- mapM (askExpr env) xs
+        pure ninja{defaults = xs' ++ defaults}
     LexPool name -> do
         depth <- getDepth env binds
         pure ninja{pools = (name, depth) : pools}
@@ -87,7 +87,7 @@ getDepth :: Env Str Str -> [(Str, Expr)] -> IO Int
 getDepth env xs = case lookup (BS.pack "depth") xs of
     Nothing -> pure 1
     Just x -> do
-        x <- askExpr env x
-        case BS.readInt x of
+        x' <- askExpr env x
+        case BS.readInt x' of
             Just (i, n) | BS.null n -> pure i
-            _ -> error $ "Ninja parsing, could not parse depth field in pool, got: " ++ BS.unpack x
+            _ -> error $ "Ninja parsing, could not parse depth field in pool, got: " ++ BS.unpack x'

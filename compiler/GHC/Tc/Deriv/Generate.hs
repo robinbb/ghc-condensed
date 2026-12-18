@@ -428,8 +428,8 @@ gen_Ord_binds loc dit@(DerivInstTys{ dit_rep_tc = tycon
 
     tycon_data_cons = getPossibleDataCons tycon tycon_args
     single_con_type = isSingleton tycon_data_cons
-    first_con = case tycon_data_cons of { first_con : _ -> first_con; _ -> panic "gen_Ord_binds: unexpected value" }
-    last_con = case reverse tycon_data_cons of { last_con : _ -> last_con; _ -> panic "gen_Ord_binds: unexpected value" }
+    first_con = case tycon_data_cons of { first_con' : _ -> first_con'; _ -> panic "gen_Ord_binds: unexpected value" }
+    last_con = case reverse tycon_data_cons of { last_con' : _ -> last_con'; _ -> panic "gen_Ord_binds: unexpected value" }
     first_tag       = get_tag first_con
     last_tag        = get_tag last_con
 
@@ -536,9 +536,9 @@ mkCompareFields op tys
     go [ty] (a:_)  (b:_)
       | isUnliftedType ty     = unliftedOrdOp ty op a b
       | otherwise             = genOpApp (nlHsVar a) (ordMethRdr op) (nlHsVar b)
-    go (ty:tys) (a:as) (b:bs) = mk_compare ty a b
+    go (ty:tys') (a:as) (b:bs) = mk_compare ty a b
                                   (ltResult op)
-                                  (go tys as bs)
+                                  (go tys' as bs)
                                   (gtResult op)
     go _ _ _ = panic "mkCompareFields"
 
@@ -1108,7 +1108,7 @@ gen_Read_binds get_fixity loc dit@(DerivInstTys{dit_rep_tc = tycon})
         is_record    = labels `lengthExceeds` 0
         as_needed    = take con_arity as_RDRs
         read_args    = zipWithEqual read_arg as_needed (derivDataConInstArgTys data_con dit)
-        (read_a1, read_a2) = case read_args of { read_a1:read_a2:_ -> (read_a1, read_a2); _ -> panic "mk_pair: unexpected value" }
+        (read_a1, read_a2) = case read_args of { read_a1':read_a2':_ -> (read_a1', read_a2'); _ -> panic "mk_pair: unexpected value" }
 
         prefix_prec = appPrecedence
         infix_prec  = getPrecedence get_fixity dc_nm
@@ -1151,16 +1151,16 @@ gen_Read_binds get_fixity loc dit@(DerivInstTys{dit_rep_tc = tycon})
           (mkPsBindStmt noAnn
             (nlVarPat a)
             (nlHsApp
-              read_field
+              read_field'
               (nlHsVarApps reset_RDR [readPrec_RDR])
             )
           )
         ]
         where
           lbl_str = unpackFS lbl
-          mk_read_field read_field_rdr lbl
-              = nlHsApps read_field_rdr [nlHsLit (mkHsStringFS lbl)]
-          read_field
+          mk_read_field read_field_rdr lbl'
+              = nlHsApps read_field_rdr [nlHsLit (mkHsStringFS lbl')]
+          read_field'
               | isSym lbl_str
               = mk_read_field readSymField_RDR lbl
               | Just (ss, '#') <- snocView lbl_str -- #14918
@@ -1252,7 +1252,7 @@ gen_Show_binds get_fixity loc dit@(DerivInstTys{ dit_rep_tc = tycon
                    nm       = wrapOpParens (unpackFS l)
 
              show_args               = zipWithEqual show_arg bs_needed arg_tys
-             (show_arg1, show_arg2) = case show_args of { show_arg1:show_arg2:_ -> (show_arg1, show_arg2); _ -> panic "comma_space: unexpected value" }
+             (show_arg1, show_arg2) = case show_args of { show_arg1':show_arg2':_ -> (show_arg1', show_arg2'); _ -> panic "comma_space: unexpected value" }
              show_prefix_args        = intersperse (nlHsVar showSpace_RDR) show_args
 
                 -- Assumption for record syntax: no of fields == no of
@@ -1987,7 +1987,7 @@ mkCoerceClassMethEqn :: Class   -- the class being derived
 -- See also Note [Newtype-deriving trickiness]
 -- The pair is the (from_type, to_type), where to_type is
 -- the type of the method we are trying to get
-mkCoerceClassMethEqn cls inst_tvs inst_tys rhs_ty id
+mkCoerceClassMethEqn cls inst_tvs inst_tys rhs_ty id'
   = Pair (substTy rhs_subst user_meth_ty)
          (substTy lhs_subst user_meth_ty)
   where
@@ -1996,7 +1996,7 @@ mkCoerceClassMethEqn cls inst_tvs inst_tys rhs_ty id
     lhs_subst = mkTvSubst in_scope (zipTyEnv cls_tvs inst_tys)
     rhs_subst = mkTvSubst in_scope (zipTyEnv cls_tvs (changeLast inst_tys rhs_ty))
     (_class_tvs, _class_constraint, user_meth_ty)
-      = tcSplitMethodTy (varType id)
+      = tcSplitMethodTy (varType id')
 
 {-
 ************************************************************************

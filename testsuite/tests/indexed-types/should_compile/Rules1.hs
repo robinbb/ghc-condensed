@@ -21,7 +21,7 @@ zipT = undefined
 {-# RULES
 
 "zipT/mapT" forall f x y.
-  zipT (mapT f x) y = mapT (\(x,y) -> (f x, y)) (zipT x y)
+  zipT (mapT f x) y = mapT (\(x',y') -> (f x', y')) (zipT x y)
 
  #-}
 

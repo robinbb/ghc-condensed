@@ -24,8 +24,8 @@ ok x = do
 
 bad :: a -> IO ()
 bad x = do
-  r <- try @SomeException $ evaluate x
-  case r of
+  r' <- try @SomeException $ evaluate x
+  case r' of
     Left _  -> putStrLn "Exception thrown as expected."
     Right _ -> putStrLn "Exception not thrown when expected."
 
@@ -88,10 +88,10 @@ s = True
   where !(# _x #) = undefined
 
 mkRight :: Bool -> (# Int# | Bool #)
-mkRight b = (# | b #)
+mkRight b' = (# | b' #)
 
 mkRightAny :: Bool -> (# a | Bool #)
-mkRightAny b = (# | b #)
+mkRightAny b' = (# | b' #)
 
 main :: IO ()
 main = do

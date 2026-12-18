@@ -180,12 +180,12 @@ consumeBy toNode fromNode g =
     (newGraph, newCandidates)
   where ((toPreds,   _, to,   toSuccs),   g')  = forceMatch toNode   g
         ((fromPreds, _, from, fromSuccs), g'') = forceMatch fromNode g'
-        context = ( fromPreds -- by construction, can't have `toNode`
+        context' = ( fromPreds -- by construction, can't have `toNode`
                   , fromNode
                   , from <> to
                   , delete ((), fromNode) toSuccs `union` fromSuccs
                   )
-        newGraph = context & g''
+        newGraph = context' & g''
         newCandidates = filter (singlePred newGraph) changedNodes
         changedNodes = fromNode `insert` map snd (toSuccs `intersect` fromSuccs)
 
@@ -194,19 +194,19 @@ consumeBy toNode fromNode g =
 -- points to a unique replica.
 split :: forall gr s b m . (DynGraph gr, Supernode s m)
       => Node -> gr s b -> m (gr s b)
-split node g = assert (isMultiple preds) $ foldM addReplica g' newNodes
+split node g = assert (isMultiple preds) $ foldM addReplica g' newNodes'
   where ((preds, _, this, succs), g') = forceMatch node g
-        newNodes :: [((b, Node), Node)]
-        newNodes = zip preds [maxNode+1..]
+        newNodes' :: [((b, Node), Node)]
+        newNodes' = zip preds [maxNode+1..]
         (_, maxNode) = nodeRange g
         thisLabel = superLabel this
         addReplica :: gr s b -> ((b, Node), Node) -> m (gr s b)
-        addReplica g ((b, pred), newNode) = do
+        addReplica g'' ((b, pred'), newNode) = do
             newSuper <- freshen this
             return $ add newSuper
           where add newSuper =
-                  updateNode (thisLabel `replacedWith` superLabel newSuper) pred $
-                  ([(b, pred)], newNode, newSuper, succs) & g
+                  updateNode (thisLabel `replacedWith` superLabel newSuper) pred' $
+                  ([(b, pred')], newNode, newSuper, succs) & g''
 
 replacedWith :: PureSupernode s => Label -> Label -> s -> s
 replacedWith old new = mapLabels (\l -> if l == old then new else l)
@@ -239,15 +239,15 @@ collapseInductiveGraph g = drain g worklist
   where worklist :: [[Node]] -- nodes with exactly one predecessor
         worklist = [filter (singlePred g) $ nodes g]
 
-        drain g [] = if singletonGraph g then finalGraph g >> return g
-                     else let (n, super) = anySplittable g
-                          in  do splitGraphAt g (n, super)
-                                 collapseInductiveGraph =<< split n g
-        drain g ([]:nss) = drain g nss
-        drain g ((n:ns):nss) = let (g', ns') = consumeBy n (theUniquePred n) g
-                               in  do consumeByInGraph n (theUniquePred n) g
+        drain g'' [] = if singletonGraph g'' then finalGraph g'' >> return g''
+                     else let (n, super) = anySplittable g''
+                          in  do splitGraphAt g'' (n, super)
+                                 collapseInductiveGraph =<< split n g''
+        drain g1 ([]:nss) = drain g1 nss
+        drain g2 ((n:ns):nss) = let (g', ns') = consumeBy n (theUniquePred n) g2
+                               in  do consumeByInGraph n (theUniquePred n) g2
                                       drain g' (ns':ns:nss)
-         where theUniquePred n
-                 | ([(_, p)], _, _, _) <- context g n = p
+         where theUniquePred n'
+                 | ([(_, p)], _, _, _) <- context g2 n' = p
                  | otherwise =
                      panic "node claimed to have a unique predecessor; it doesn't"

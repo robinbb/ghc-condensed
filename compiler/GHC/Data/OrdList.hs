@@ -165,10 +165,10 @@ a     `appOL` b     = Two a b
 fromOL :: OrdList a -> [a]
 fromOL a = go a []
   where go None       acc = acc
-        go (One a)    acc = a : acc
-        go (Cons a b) acc = a : go b acc
-        go (Snoc a b) acc = go a (b:acc)
-        go (Two a b)  acc = go a (go b acc)
+        go (One a')    acc = a' : acc
+        go (Cons a'' b) acc = a'' : go b acc
+        go (Snoc a1 b) acc = go a1 (b:acc)
+        go (Two a2 b)  acc = go a2 (go b acc)
         go (Many xs)  acc = NE.toList xs ++ acc
 
 fromOLReverse :: OrdList a -> [a]
@@ -176,10 +176,10 @@ fromOLReverse a = go a []
         -- acc is already in reverse order
   where go :: OrdList a -> [a] -> [a]
         go None       acc = acc
-        go (One a)    acc = a : acc
-        go (Cons a b) acc = go b (a : acc)
-        go (Snoc a b) acc = b : go a acc
-        go (Two a b)  acc = go b (go a acc)
+        go (One a')    acc = a' : acc
+        go (Cons a'' b) acc = go b (a'' : acc)
+        go (Snoc a1 b) acc = b : go a1 acc
+        go (Two a2 b)  acc = go b (go a2 acc)
         go (Many xs)  acc = reverse (NE.toList xs) ++ acc
 
 mapOL :: (a -> b) -> OrdList a -> OrdList b

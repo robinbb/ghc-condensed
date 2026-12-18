@@ -125,8 +125,8 @@ substIntoTyVarBndrs subst = map go
     go = mapTV (substName subst) id (applySubstitution subst)
 
     substName :: Map Name Type -> Name -> Name
-    substName subst n = fromMaybe n $ do
-      nty <- Map.lookup n subst
+    substName subst' n = fromMaybe n $ do
+      nty <- Map.lookup n subst'
       case nty of
         VarT n' -> Just n'
         _       -> Nothing

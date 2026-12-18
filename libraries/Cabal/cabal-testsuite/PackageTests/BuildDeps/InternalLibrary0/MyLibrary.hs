@@ -8,5 +8,5 @@ import Text.PrettyPrint
 myLibFunc :: IO ()
 myLibFunc = do
     putStrLn (render (text "foo"))
-    let text = "myLibFunc"
-    C.putStrLn $ C.pack text
+    let str = "myLibFunc"
+    C.putStrLn $ C.pack str

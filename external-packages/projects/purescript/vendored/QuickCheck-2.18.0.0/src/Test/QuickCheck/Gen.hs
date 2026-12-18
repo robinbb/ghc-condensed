@@ -224,8 +224,8 @@ chooseWord64 (lo, hi)
   | otherwise = chooseWord64' (hi, lo)
   where
     chooseWord64' :: (Word64, Word64) -> Gen Word64
-    chooseWord64' (lo, hi) =
-      fmap (+ lo) (chooseUpTo (hi - lo))
+    chooseWord64' (l, h) =
+      fmap (+ l) (chooseUpTo (h - l))
 
 chooseInt64 :: (Int64, Int64) -> Gen Int64
 chooseInt64 (lo, hi)
@@ -233,9 +233,9 @@ chooseInt64 (lo, hi)
   | otherwise = chooseInt64' (hi, lo)
   where
     chooseInt64' :: (Int64, Int64) -> Gen Int64
-    chooseInt64' (lo, hi) = do
-      w <- chooseUpTo (fromIntegral hi - fromIntegral lo)
-      return (fromIntegral (w + fromIntegral lo))
+    chooseInt64' (l, h) = do
+      w <- chooseUpTo (fromIntegral h - fromIntegral l)
+      return (fromIntegral (w + fromIntegral l))
 
 chooseUpTo :: Word64 -> Gen Word64
 chooseUpTo n =

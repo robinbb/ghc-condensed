@@ -37,16 +37,16 @@ main = do
   hGetChar h >>= print  
   hClose h
 
-  h <- openFile "hIsEOF002.out" WriteMode
-  hPutStrLn h "hello, world"
-  hClose h
+  h' <- openFile "hIsEOF002.out" WriteMode
+  hPutStrLn h' "hello, world"
+  hClose h'
 
-  h <- openFile "hIsEOF002.out" ReadWriteMode
-  hSetBuffering h NoBuffering
-  hSeek h SeekFromEnd 0
-  hIsEOF h >>= print
-  hPutChar h 'x'
-  hIsEOF h >>= print
-  hSeek h SeekFromEnd (-1)
-  hIsEOF h >>= print
-  hGetChar h >>= print 
+  h'' <- openFile "hIsEOF002.out" ReadWriteMode
+  hSetBuffering h'' NoBuffering
+  hSeek h'' SeekFromEnd 0
+  hIsEOF h'' >>= print
+  hPutChar h'' 'x'
+  hIsEOF h'' >>= print
+  hSeek h'' SeekFromEnd (-1)
+  hIsEOF h'' >>= print
+  hGetChar h'' >>= print 

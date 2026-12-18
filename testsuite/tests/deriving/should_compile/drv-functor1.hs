@@ -51,14 +51,14 @@ data ComplexConstraint f a = ComplexConstraint (f Int (f Bool a,a))
 data Universal a
     = Universal  (forall b. (b,[a]))
     | Universal2 (forall f. Functor f => (f a))
-    | Universal3 (forall a. a -> Int) -- reuse a
+    | Universal3 (forall a'. a' -> Int) -- reuse a
   deriving (Functor)
 
 -- Ghc doesn't allow deriving for non-Haskell98 data constructors
 data Existential b
     = forall a. ExistentialList [a]
     | forall f. Functor f => ExistentialFunctor (f b)
-    | forall b. SneakyUseSameName (b -> Bool)
+    | forall b'. SneakyUseSameName (b' -> Bool)
   -- deriving (Functor)
 
 -- Don't get confused by synonyms

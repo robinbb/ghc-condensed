@@ -99,22 +99,22 @@ rnModIface :: HscEnv -> [(ModuleName, Module)] -> Maybe NameShape
            -> ModIface -> IO (Either (Messages TcRnMessage) ModIface)
 rnModIface hsc_env insts nsubst iface =
     initRnIface hsc_env iface insts nsubst $ do
-        mod <- rnModule (mi_module iface)
+        mod' <- rnModule (mi_module iface)
         sig_of <- case mi_sig_of iface of
                     Nothing -> return Nothing
                     Just x  -> fmap Just (rnModule x)
         exports <- mapM rnAvailInfo (mi_exports iface)
         decls <- mapM rnIfaceDecl' (mi_decls iface)
-        insts <- mapM rnIfaceClsInst (mi_insts iface)
+        insts' <- mapM rnIfaceClsInst (mi_insts iface)
         fams <- mapM rnIfaceFamInst (mi_fam_insts iface)
         deps <- rnDependencies (mi_deps iface)
         defaults <- mapM rnIfaceDefault (mi_defaults iface)
         -- TODO:
         -- mi_rules
         return $ iface
-          & set_mi_module mod
+          & set_mi_module mod'
           & set_mi_sig_of sig_of
-          & set_mi_insts insts
+          & set_mi_insts insts'
           & set_mi_fam_insts fams
           & set_mi_exports exports
           & set_mi_decls decls
@@ -140,7 +140,7 @@ rnDepModules sel mods = do
     -- NB: It's not necessary to test if we're doing signature renaming,
     -- because ModIface will never contain module reference for itself
     -- in these dependencies.
-    fmap (nubSort . concat) . T.forM mods $ \mod -> do
+    fmap (nubSort . concat) . T.forM mods $ \mod'' -> do
         -- For holes, its necessary to "see through" the instantiation
         -- of the hole to get accurate family instance dependencies.
         -- For example, if B imports <A>, and <A> is instantiated with
@@ -165,8 +165,8 @@ rnDepModules sel mods = do
         -- not to do it in this case either...)
         --
         -- This mistake was bug #15594.
-        let mod' = renameHoleModule (hsc_units hsc_env) hmap mod
-        if isHoleModule mod
+        let mod' = renameHoleModule (hsc_units hsc_env) hmap mod''
+        if isHoleModule mod''
           then do iface <- liftIO . initIfaceCheck (text "rnDepModule") hsc_env
                                   $ loadSysInterface (text "rnDepModule") mod'
                   return (mod' : sel (mi_deps iface))
@@ -230,10 +230,10 @@ type Rename a = a -> ShIfM a
 
 
 rnModule :: Rename Module
-rnModule mod = do
+rnModule mod' = do
     hmap <- getHoleSubst
     unit_state <- hsc_units <$> getTopEnv
-    return (renameHoleModule unit_state hmap mod)
+    return (renameHoleModule unit_state hmap mod')
 
 rnAvailInfo :: Rename AvailInfo
 rnAvailInfo (Avail c) = Avail <$> rnIfaceGlobal c
@@ -893,7 +893,7 @@ rnIfaceCo :: Rename IfaceCoercion
 rnIfaceCo (IfaceReflCo ty)              = IfaceReflCo <$> rnIfaceType ty
 rnIfaceCo (IfaceGReflCo role ty mco)    = IfaceGReflCo role <$> rnIfaceType ty <*> rnIfaceMCo mco
 rnIfaceCo (IfaceFunCo role w co1 co2)   = IfaceFunCo role <$> rnIfaceCo w <*> rnIfaceCo co1 <*> rnIfaceCo co2
-rnIfaceCo (IfaceTyConAppCo role tc cos) = IfaceTyConAppCo role <$> rnIfaceTyCon tc <*> mapM rnIfaceCo cos
+rnIfaceCo (IfaceTyConAppCo role tc cos') = IfaceTyConAppCo role <$> rnIfaceTyCon tc <*> mapM rnIfaceCo cos'
 rnIfaceCo (IfaceAppCo co1 co2)          = IfaceAppCo <$> rnIfaceCo co1 <*> rnIfaceCo co2
 rnIfaceCo (IfaceFreeCoVar c)            = pure (IfaceFreeCoVar c)
 rnIfaceCo (IfaceCoVarCo lcl)            = IfaceCoVarCo <$> pure lcl
@@ -904,7 +904,7 @@ rnIfaceCo (IfaceInstCo c1 c2)           = IfaceInstCo <$> rnIfaceCo c1 <*> rnIfa
 rnIfaceCo (IfaceSelCo d c)              = IfaceSelCo d <$> rnIfaceCo c
 rnIfaceCo (IfaceLRCo lr c)              = IfaceLRCo lr <$> rnIfaceCo c
 rnIfaceCo (IfaceSubCo c)                = IfaceSubCo <$> rnIfaceCo c
-rnIfaceCo (IfaceAxiomCo ax cos)         = IfaceAxiomCo ax <$> mapM rnIfaceCo cos
+rnIfaceCo (IfaceAxiomCo ax cos')         = IfaceAxiomCo ax <$> mapM rnIfaceCo cos'
 rnIfaceCo (IfaceKindCo c)               = IfaceKindCo <$> rnIfaceCo c
 rnIfaceCo (IfaceForAllCo bndr visL visR co1 co2)
     = (\bndr' co1' co2' -> IfaceForAllCo bndr' visL visR co1' co2')

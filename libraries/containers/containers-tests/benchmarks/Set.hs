@@ -88,8 +88,8 @@ main = do
         , bench "alterF:four:strings" $ whnf (alterF_four strings) strings_s
         , bench "powerSet (15)" $ whnf S.powerSet (S.fromList[1..15])
         , bench "powerSet (16)" $ whnf S.powerSet (S.fromList[1..16])
-        , bench "member.powerSet (14)" $ whnf (\ s -> all (flip S.member s) s) (S.powerSet (S.fromList [1..14]))
-        , bench "member.powerSet (15)" $ whnf (\ s -> all (flip S.member s) s) (S.powerSet (S.fromList [1..15]))
+        , bench "member.powerSet (14)" $ whnf (\ s'' -> all (flip S.member s'') s'') (S.powerSet (S.fromList [1..14]))
+        , bench "member.powerSet (15)" $ whnf (\ s1 -> all (flip S.member s1) s1) (S.powerSet (S.fromList [1..15]))
         , bench "eq" $ whnf (\s' -> s' == s') s -- worst case, compares everything
         , bench "compare" $ whnf (\s' -> compare s' s') s -- worst case, compares everything
         , bgroup "folds" $ foldBenchmarks S.foldr S.foldl S.foldr' S.foldl' foldMap s
@@ -124,7 +124,7 @@ elemAtMany !s = foldl' (\_ i -> S.elemAt i s `seq` ()) () [0,2 .. S.size s - 1]
 alterF_member :: [Int] -> S.Set Int -> Int
 alterF_member xs s = foldl' (\n x -> if member' x s then n + 1 else n) 0 xs
   where
-    member' k s = getConsty (S.alterF (\b -> Consty b) k s)
+    member' k s' = getConsty (S.alterF (\b -> Consty b) k s')
 
 alterF_ins :: [Int] -> S.Set Int -> S.Set Int
 alterF_ins xs s0 = foldl' (\s a -> insert' a s) s0 xs

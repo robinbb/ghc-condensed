@@ -54,7 +54,7 @@ glue (q:".":n:rest) | isUpper (maybe (error "head: empty list") NE.head (NE.nonE
                     = glue ((q++"."++n): rest)
 glue ("`":rest) =                               -- `varid` -> varop
   case glue rest of
-    (qn:"`":rest) -> ("`"++qn++"`"): glue rest
+    (qn:"`":rest') -> ("`"++qn++"`"): glue rest'
     _             -> "`": glue rest
 glue (s:ss)       | all (=='-') s && length s >=2       -- eol comment
                   = (s++concat c): glue rest
@@ -62,7 +62,7 @@ glue (s:ss)       | all (=='-') s && length s >=2       -- eol comment
 --glue ("{":"-":ss)  = ("{-"++c): glue rest	-- nested comment
 --                  where (c,rest) = nestcomment 0 ss
 glue ("(":ss) = case rest of
-                ")":rest -> ("(" ++ concat tuple ++ ")") : glue rest
+                ")":rest' -> ("(" ++ concat tuple ++ ")") : glue rest'
                 _         -> "(" : glue ss
               where (tuple,rest) = span (==",") ss
 glue ("[":"]":ss) = "[]" : glue ss

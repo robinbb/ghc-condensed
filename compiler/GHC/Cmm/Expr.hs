@@ -100,7 +100,7 @@ instance Outputable Area where
 
 pprArea :: Area -> SDoc
 pprArea Old        = text "old"
-pprArea (Young id) = hcat [ text "young<", ppr id, text ">" ]
+pprArea (Young id') = hcat [ text "young<", ppr id', text ">" ]
 
 
 {- Note [Old Area]
@@ -414,12 +414,12 @@ instance (Ord r, UserOfRegs r CmmReg) => UserOfRegs r CmmExpr where
   -- See Note [Recursive superclasses] in GHC.Tc.TyCl.Instance
   {-# INLINEABLE foldRegsUsed #-}
   foldRegsUsed platform f !z e = expr z e
-    where expr z (CmmLit _)          = z
-          expr z (CmmLoad addr _ _)  = foldRegsUsed platform f z addr
-          expr z (CmmReg r)          = foldRegsUsed platform f z r
-          expr z (CmmMachOp _ exprs) = foldRegsUsed platform f z exprs
-          expr z (CmmRegOff r _)     = foldRegsUsed platform f z r
-          expr z (CmmStackSlot _ _)  = z
+    where expr z' (CmmLit _)          = z'
+          expr z'' (CmmLoad addr _ _)  = foldRegsUsed platform f z'' addr
+          expr z1 (CmmReg r)          = foldRegsUsed platform f z1 r
+          expr z2 (CmmMachOp _ exprs) = foldRegsUsed platform f z2 exprs
+          expr z3 (CmmRegOff r _)     = foldRegsUsed platform f z3 r
+          expr z4 (CmmStackSlot _ _)  = z4
 
 instance UserOfRegs r a => UserOfRegs r [a] where
   foldRegsUsed platform f set as = foldl' (foldRegsUsed platform f) set as
@@ -580,7 +580,7 @@ pprLit platform lit = case lit of
     CmmLabelOff clbl i -> pdoc platform clbl <> ppr_offset i
     CmmLabelDiffOff clbl1 clbl2 i _ -> pdoc platform clbl1 <> char '-'
                                        <> pdoc platform clbl2 <> ppr_offset i
-    CmmBlock id        -> ppr id
+    CmmBlock id'        -> ppr id'
     CmmHighStackMark -> text "<highSp>"
 
 pprLit1 :: Platform -> CmmLit -> SDoc

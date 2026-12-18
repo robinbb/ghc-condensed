@@ -45,8 +45,8 @@ addBuiltinFileRule = addBuiltinRule noLint noIdentity run
             else do
                 (_, act) <- getUserRuleOne key (const Nothing) $ \(FileRule k act) -> if k == key then Just act else Nothing
                 act
-                now <- liftIO $ fileContents key
-                pure $ RunResult ChangedRecomputeDiff (BS.pack now) ()
+                now' <- liftIO $ fileContents key
+                pure $ RunResult ChangedRecomputeDiff (BS.pack now') ()
 
 fileRule :: FilePath -> Action () -> Rules ()
 fileRule file act = addUserRule $ FileRule (File file) act

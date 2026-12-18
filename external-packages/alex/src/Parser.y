@@ -251,7 +251,7 @@ repeat_rng n (Just Nothing) re = foldr (:%%) (Star re) (replicate n re)
 repeat_rng n (Just (Just m)) re = intl :%% rst
         where
         intl = repeat_rng n Nothing re
-        rst = foldr (\re re'->Ques(re :%% re')) Eps (replicate (m-n) re)
+        rst = foldr (\re1 re'->Ques(re1 :%% re')) Eps (replicate (m-n) re)
 
 replaceCodes codes rectx = rectx{ reCtxStartCodes = codes }
 

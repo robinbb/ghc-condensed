@@ -58,8 +58,8 @@ mkFun n (t1,t2,t3) =
 
 -- Generate functions for all the tuple combinations.
 mkFuns _ [] = ""
-mkFuns n (combo:combos) =
-    mkFun n combo ++ "\n" ++ mkFuns (n+1) combos
+mkFuns n (combo:combos') =
+    mkFun n combo ++ "\n" ++ mkFuns (n+1) combos'
 
 -- generate a test that will put a value into a unboxed sum and then retrieve it later on.
 -- It generates code like the one below:
@@ -76,8 +76,8 @@ mkTest n (t1,_,_)=
     in (test_code,test_name)
 
 -- Test all the tuples
-mkTests _ combos =
-    let (defs, names) = unzip $ zipWith mkTest [0..] combos
+mkTests _ combos' =
+    let (defs, names) = unzip $ zipWith mkTest [0..] combos'
         assert_results = "\nassert_results = and [" ++ (concat $ intersperse "," names) ++ "]\n" :: String
     in unlines defs ++ assert_results
 

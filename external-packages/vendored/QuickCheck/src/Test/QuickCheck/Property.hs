@@ -258,7 +258,7 @@ instance Show Witness where
 coerceWitness :: Typeable a => Witness -> a
 coerceWitness (Wit a) = case cast a of
   Nothing -> error $ "Can't coerceWitness " ++ show a
-  Just a -> a
+  Just a' -> a'
 
 castWitness :: Typeable a => Witness -> Maybe a
 castWitness (Wit a) = cast a
@@ -405,14 +405,14 @@ counterexample :: Testable prop => String -> prop -> Property
 counterexample s =
   mapTotalResult (\res -> res{ testCase = s:testCase res }) .
   callback (PostFinalFailure Counterexample $ \st _res -> do
-    s <- showCounterexample s
-    putLine (terminal st) s)
+    s' <- showCounterexample s
+    putLine (terminal st) s')
 
 showCounterexample :: String -> IO String
 showCounterexample s = do
-  let force [] = return ()
-      force (x:xs) = x `seq` force xs
-  res <- tryEvaluateIO (force s)
+  let force' [] = return ()
+      force' (x:xs) = x `seq` force' xs
+  res <- tryEvaluateIO (force' s)
   return $
     case res of
       Left err ->
@@ -964,15 +964,15 @@ conjoin ps =
   conj k [] =
     MkRose (k succeeded) []
 
-  conj k (p : ps) = IORose $ do
+  conj k (p : ps') = IORose $ do
     rose@(MkRose result _) <- reduceRose p
     case ok result of
       _ | not (expect result) ->
         return (return failed { reason = "expectFailure may not occur inside a conjunction" })
-      Just True -> return (conj (addLabels result . addCallbacksAndCoverage result . k) ps)
+      Just True -> return (conj (addLabels result . addCallbacksAndCoverage result . k) ps')
       Just False -> return rose
       Nothing -> do
-        rose2@(MkRose result2 _) <- reduceRose (conj (addCallbacksAndCoverage result . k) ps)
+        rose2@(MkRose result2 _) <- reduceRose (conj (addCallbacksAndCoverage result . k) ps')
         return $
           -- Nasty work to make sure we use the right callbacks
           case ok result2 of

@@ -5,7 +5,6 @@
 {-# LANGUAGE ForeignFunctionInterface    #-}
 {-# LANGUAGE CApiFFI                     #-}
 {-# LANGUAGE NamedFieldPuns              #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 -- | Functions for handling SSL connections. These functions use GHC specific
 --   calls to cooperative the with the scheduler so that 'blocking' functions
 --   only actually block the Haskell thread, not a whole OS thread.
@@ -192,8 +191,8 @@ contextRemoveOption ctx opt =
 
 contextLoadFile :: (Ptr SSLContext_ -> CString -> CInt -> IO CInt)
                 -> SSLContext -> String -> IO ()
-contextLoadFile f context path =
-  withContext context $ \ctx ->
+contextLoadFile f context' path =
+  withContext context' $ \ctx ->
     withCString path $ \cpath -> do
       result <- f ctx cpath (#const SSL_FILETYPE_PEM)
       unless (result == 1)
@@ -206,16 +205,16 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_use_certificate"
 
 -- | Install a private key into a context.
 contextSetPrivateKey :: KeyPair k => SSLContext -> k -> IO ()
-contextSetPrivateKey context key
-    = withContext context $ \ ctx    ->
+contextSetPrivateKey context' key
+    = withContext context' $ \ ctx    ->
       withPKeyPtr' key    $ \ keyPtr ->
           _ssl_ctx_use_privatekey ctx keyPtr
                >>= failIf_ (/= 1)
 
 -- | Install a certificate (public key) into a context.
 contextSetCertificate :: SSLContext -> X509 -> IO ()
-contextSetCertificate context cert
-    = withContext context $ \ ctx     ->
+contextSetCertificate context' cert
+    = withContext context' $ \ ctx     ->
       withX509Ptr cert    $ \ certPtr ->
           _ssl_ctx_use_certificate ctx certPtr
                >>= failIf_ (/= 1)
@@ -245,8 +244,8 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_use_certificate_chain_file"
 -- client or server certificate), followed by intermediate CA certificates if
 -- applicable, and ending at the highest level (root) CA.
 contextSetCertificateChainFile :: SSLContext -> FilePath -> IO ()
-contextSetCertificateChainFile context path =
-  withContext context $ \ctx ->
+contextSetCertificateChainFile context' path =
+  withContext context' $ \ctx ->
     withCString path $ \cpath ->
       _ssl_ctx_use_certificate_chain_file ctx cpath >>= failIf_ (/= 1)
 
@@ -260,8 +259,8 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_set_cipher_list"
 --   Unrecognised ciphers are ignored. If no ciphers from the list are
 --   recognised, an exception is raised.
 contextSetCiphers :: SSLContext -> String -> IO ()
-contextSetCiphers context list =
-  withContext context $ \ctx ->
+contextSetCiphers context' list =
+  withContext context' $ \ctx ->
     withCString list $ \cpath ->
       _ssl_ctx_set_cipher_list ctx cpath >>= failIf_ (/= 1)
 
@@ -275,8 +274,8 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_check_private_key"
 -- | Return true iff the private key installed in the given context matches the
 --   certificate also installed.
 contextCheckPrivateKey :: SSLContext -> IO Bool
-contextCheckPrivateKey context =
-  withContext context $ \ctx ->
+contextCheckPrivateKey context' =
+  withContext context' $ \ctx ->
     fmap (== 1) (_ssl_ctx_check_private_key ctx)
 
 -- | See <http://www.openssl.org/docs/ssl/SSL_CTX_set_verify.html>
@@ -291,16 +290,16 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_set_verify"
    _ssl_set_verify_mode :: Ptr SSLContext_ -> CInt -> FunPtr VerifyCb -> IO ()
 
 contextSetVerificationMode :: SSLContext -> VerificationMode -> IO ()
-contextSetVerificationMode context VerifyNone =
-  withContext context $ \ctx ->
+contextSetVerificationMode context' VerifyNone =
+  withContext context' $ \ctx ->
     _ssl_set_verify_mode ctx (#const SSL_VERIFY_NONE) nullFunPtr >> return ()
 
-contextSetVerificationMode context (VerifyPeer reqp oncep cbp) = do
+contextSetVerificationMode context' (VerifyPeer reqp oncep cbp) = do
   let mode = (#const SSL_VERIFY_PEER) .|.
              (if reqp then (#const SSL_VERIFY_FAIL_IF_NO_PEER_CERT) else 0) .|.
              (if oncep then (#const SSL_VERIFY_CLIENT_ONCE) else 0)
-  withContext context $ \ctx -> mask_ $ do
-    let cbRef = ctxVfCb context
+  withContext context' $ \ctx -> mask_ $ do
+    let cbRef = ctxVfCb context'
     newCb <- mapM mkVerifyCb $ (<$> cbp) $ \cb pvf pStoreCtx ->
       cb pvf =<< wrapX509StoreCtx (return ()) pStoreCtx
     oldCb <- readIORef cbRef
@@ -326,8 +325,8 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_set_default_verify_paths"
 -- See <https://www.openssl.org/docs/manmaster/man3/SSL_CTX_set_default_verify_paths.html> for
 -- more information.
 contextSetDefaultVerifyPaths :: SSLContext -> IO ()
-contextSetDefaultVerifyPaths context =
-  withContext context $ \ctx ->
+contextSetDefaultVerifyPaths context' =
+  withContext context' $ \ctx ->
     _ssl_set_default_verify_paths ctx >>= failIf_ (/= 1)
 
 foreign import capi unsafe "openssl/ssl.h SSL_CTX_load_verify_locations"
@@ -336,8 +335,8 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_load_verify_locations"
 -- | Set the location of a PEM encoded list of CA certificates to be used when
 --   verifying a server's certificate
 contextSetCAFile :: SSLContext -> FilePath -> IO ()
-contextSetCAFile context path =
-  withContext context $ \ctx ->
+contextSetCAFile context' path =
+  withContext context' $ \ctx ->
     withCString path $ \cpath ->
         _ssl_load_verify_locations ctx cpath nullPtr >>= failIf_ (/= 1)
 
@@ -346,8 +345,8 @@ contextSetCAFile context path =
 --   <http://www.openssl.org/docs/ssl/SSL_CTX_load_verify_locations.html> for
 --   details of the file naming scheme
 contextSetCADirectory :: SSLContext -> FilePath -> IO ()
-contextSetCADirectory context path =
-  withContext context $ \ctx ->
+contextSetCADirectory context' path =
+  withContext context' $ \ctx ->
     withCString path $ \cpath ->
         _ssl_load_verify_locations ctx nullPtr cpath >>= failIf_ (/= 1)
 
@@ -357,10 +356,10 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_get_cert_store"
 -- | Get a reference to, not a copy of, the X.509 certificate storage
 --   in the SSL context.
 contextGetCAStore :: SSLContext -> IO X509Store
-contextGetCAStore context
-    = withContext context $ \ ctx ->
+contextGetCAStore context'
+    = withContext context' $ \ ctx ->
       _ssl_get_cert_store ctx
-           >>= wrapX509Store (touchContext context)
+           >>= wrapX509Store (touchContext context')
 
 foreign import capi unsafe "openssl/ssl.h SSL_CTX_set_session_id_context"
   _ssl_set_session_id_context :: Ptr SSLContext_ -> Ptr CChar -> CUInt -> IO CInt
@@ -370,8 +369,8 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_set_session_id_context"
 -- If client certificates are used and the session id context is not set,
 -- attempts by the clients to reuse a session will make the handshake fail.
 contextSetSessionIdContext :: SSLContext -> B.ByteString -> IO ()
-contextSetSessionIdContext context idCtx =
-  withContext context $ \ctx ->
+contextSetSessionIdContext context' idCtx =
+  withContext context' $ \ctx ->
     B.unsafeUseAsCStringLen idCtx $ \(cIdCtx, len) ->
         _ssl_set_session_id_context ctx cIdCtx (fromIntegral len) >>= failIf_ (/= 1)
 
@@ -379,8 +378,8 @@ foreign import capi unsafe "openssl/ssl.h SSL_CTX_set_alpn_protos"
   _ssl_set_alpn_protos :: Ptr SSLContext_ -> Ptr CChar -> CUInt -> IO CInt
 
 contextSetALPNProtos :: SSLContext -> [B.ByteString] -> IO ()
-contextSetALPNProtos context protos =
-  withContext context $ \ctx -> do
+contextSetALPNProtos context' protos =
+  withContext context' $ \ctx -> do
     -- Protos need to be wire-format as documented here:
     -- https://www.openssl.org/docs/man1.0.2/man3/SSL_CTX_set_alpn_protos.html#NOTES
     let formattedProtos = B.concat $ map (\p -> B.cons (fromIntegral (B.length p)) p) protos
@@ -403,13 +402,13 @@ foreign import capi "openssl/ssl.h SSL_CTX_set_keylog_callback" _ssl_ctx_set_key
 -- FIXME: Not re-entrant (ignores previous callback and resets it to
 -- nullFunPtr on exit)
 withContextSetKeylogCallback :: SSLContext -> (String -> IO ()) -> IO a -> IO a
-withContextSetKeylogCallback context cb action = do
+withContextSetKeylogCallback context' cb action = do
   -- There doesn't seem to be a way to go from 'Ptr SSL_' to 'SSL', so let's
   -- just ignore it in the haskell callback.
   bracket
     (mkKeylogCb $ \_ssl line -> (cb =<< peekCString line))
-    (\cbPtr -> withContext context (flip _ssl_ctx_set_keylog_callback nullFunPtr) >> freeHaskellFunPtr cbPtr)
-    (\cbPtr -> withContext context (flip _ssl_ctx_set_keylog_callback cbPtr) >> action)
+    (\cbPtr -> withContext context' (flip _ssl_ctx_set_keylog_callback nullFunPtr) >> freeHaskellFunPtr cbPtr)
+    (\cbPtr -> withContext context' (flip _ssl_ctx_set_keylog_callback cbPtr) >> action)
 
 data {-# CTYPE "openssl/ssl.h" "SSL" #-} SSL_
 -- | This is the type of an SSL connection
@@ -431,9 +430,9 @@ foreign import capi unsafe "openssl/ssl.h SSL_free" _ssl_free :: Ptr SSL_ -> IO 
 foreign import capi unsafe "openssl/ssl.h SSL_set_fd" _ssl_set_fd :: Ptr SSL_ -> CInt -> IO ()
 
 connection' :: SSLContext -> Fd -> Maybe Socket -> IO SSL
-connection' context fd@(Fd fdInt) sock = do
+connection' context' fd@(Fd fdInt) sock = do
   mvar <- mask_ $ do
-    ssl <- withContext context $ \ctx -> do
+    ssl <- withContext context' $ \ctx -> do
       ssl <- _ssl_new ctx >>= failIfNull
       _ssl_set_fd ssl fdInt
       return ssl
@@ -444,7 +443,7 @@ connection' context fd@(Fd fdInt) sock = do
     _    <- addMVarFinalizer mvar $ _ssl_free ssl
 #endif
     return mvar
-  return $ SSL { sslCtx    = context
+  return $ SSL { sslCtx    = context'
                , sslMVar   = mvar
                , sslFd     = fd
                , sslSocket = sock
@@ -455,21 +454,21 @@ connection' context fd@(Fd fdInt) sock = do
 --   carries a handle to the Socket so you need not worry about the garbage
 --   collector closing the file descriptor out from under you.
 connection :: SSLContext -> Socket -> IO SSL
-connection context sock = do
+connection context' sock = do
 #if MIN_VERSION_network(3,1,0)
-  withFdSocket sock $ \ fd -> connection' context (Fd fd) (Just sock)
+  withFdSocket sock $ \ fd -> connection' context' (Fd fd) (Just sock)
 #else
 #if MIN_VERSION_network(3,0,0)
   fd <- fdSocket sock
 #else
   let fd = fdSocket sock
 #endif
-  connection' context (Fd fd) (Just sock)
+  connection' context' (Fd fd) (Just sock)
 #endif
 
 -- | Wrap a socket Fd in an SSL connection.
 fdConnection :: SSLContext -> Fd -> IO SSL
-fdConnection context fd = connection' context fd Nothing
+fdConnection context' fd = connection' context' fd Nothing
 
 -- | Run continuation with exclusive access to the underlying SSL object.
 withSSL :: SSL -> (Ptr SSL_ -> IO a) -> IO a
@@ -514,9 +513,9 @@ foreign import capi unsafe "HsOpenSSL.h HsOpenSSL_enable_hostname_validation"
 -- fail otherwise.
 enableHostnameValidation :: SSL -> String -> IO ()
 enableHostnameValidation ssl host =
-  withSSL ssl $ \ssl ->
-  withCStringLen host $ \(host, hostLen) ->
-    _enable_hostname_validation ssl host (fromIntegral hostLen) >>= failIf_ (/= 1)
+  withSSL ssl $ \ssl' ->
+  withCStringLen host $ \(host', hostLen) ->
+    _enable_hostname_validation ssl' host' (fromIntegral hostLen) >>= failIf_ (/= 1)
 
 foreign import capi "openssl/ssl.h SSL_accept" _ssl_accept :: Ptr SSL_ -> IO CInt
 foreign import capi "openssl/ssl.h SSL_connect" _ssl_connect :: Ptr SSL_ -> IO CInt
@@ -818,8 +817,8 @@ foreign import capi "openssl/ssl.h SSL_get_peer_certificate" _ssl_get_peer_cert 
 --   you asked for it with contextSetVerificationMode
 getPeerCertificate :: SSL -> IO (Maybe X509)
 getPeerCertificate ssl =
-  withSSL ssl $ \ssl -> do
-    cert <- _ssl_get_peer_cert ssl
+  withSSL ssl $ \ssl' -> do
+    cert <- _ssl_get_peer_cert ssl'
     if cert == nullPtr
        then return Nothing
        else fmap Just (wrapX509 cert)
@@ -836,8 +835,8 @@ foreign import capi "openssl/ssl.h SSL_get_verify_result" _ssl_get_verify_result
 --   has the correct hostname in it) with getPeerCertificate.
 getVerifyResult :: SSL -> IO Bool
 getVerifyResult ssl =
-  withSSL ssl $ \ssl -> do
-    r <- _ssl_get_verify_result ssl
+  withSSL ssl $ \ssl' -> do
+    r <- _ssl_get_verify_result ssl'
     return $ r == (#const X509_V_OK)
 
 -- | The root exception type for all SSL exceptions.

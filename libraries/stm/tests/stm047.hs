@@ -41,10 +41,10 @@ main = do _ <- newStablePtr stdout
           putStr s1
 
           -- Atomic block that retries after reading 1 TVar
-          t1 <- atomically ( inittvar )
-          s1 <- Control.Exception.catch (atomically ( deadlock1 t1 ))
+          t1' <- atomically ( inittvar )
+          s1' <- Control.Exception.catch (atomically ( deadlock1 t1' ))
                    (\(e::SomeException) -> return ("Caught: " ++ (show e) ++ "\n"))
-          putStr s1
+          putStr s1'
 
 
           return ()

@@ -244,12 +244,12 @@ instance (KnownSymbol tok, KnownSymbol utok) => Outputable (EpUniToken tok utok)
 
 getEpTokenSrcSpan :: EpToken tok -> SrcSpan
 getEpTokenSrcSpan (EpTok EpaDelta{}) = noSrcSpan
-getEpTokenSrcSpan (EpTok (EpaSpan span)) = span
+getEpTokenSrcSpan (EpTok (EpaSpan span')) = span'
 
 getEpTokenBufSpan :: EpToken tok -> Strict.Maybe BufSpan
 getEpTokenBufSpan (EpTok EpaDelta{}) = Strict.Nothing
 getEpTokenBufSpan (EpTok (EpaSpan ( UnhelpfulSpan _))) = Strict.Nothing
-getEpTokenBufSpan (EpTok (EpaSpan span)) = getBufSpan span
+getEpTokenBufSpan (EpTok (EpaSpan span')) = getBufSpan span'
 
 getEpTokenLoc :: EpToken tok -> EpaLocation
 getEpTokenLoc (EpTok l) = l
@@ -680,7 +680,7 @@ addTrailingCommaToN  n l = n { anns = addTrailing (anns n) l }
   where
     -- See Note [list append in addTrailing*]
     addTrailing :: NameAnn -> EpaLocation -> NameAnn
-    addTrailing n l = n { nann_trailing = nann_trailing n ++ [AddCommaAnn (EpTok l)]}
+    addTrailing n' l' = n' { nann_trailing = nann_trailing n' ++ [AddCommaAnn (EpTok l')]}
 
 noTrailingN :: SrcSpanAnnN -> SrcSpanAnnN
 noTrailingN s = s { anns = (anns s) { nann_trailing = [] } }
@@ -796,7 +796,7 @@ realSrcSpan _ = mkRealSrcSpan l l -- AZ temporary
 
 srcSpan2e :: SrcSpan -> EpaLocation
 srcSpan2e ss@(RealSrcSpan _ _) = EpaSpan ss
-srcSpan2e span = EpaSpan (RealSrcSpan (realSrcSpan span) Strict.Nothing)
+srcSpan2e span' = EpaSpan (RealSrcSpan (realSrcSpan span') Strict.Nothing)
 
 getLocAnn :: Located a  -> SrcSpanAnnA
 getLocAnn (L l _) = noAnnSrcSpan l
@@ -812,7 +812,7 @@ widenSpanL :: SrcSpan -> [EpaLocation] -> SrcSpan
 widenSpanL s as = foldl combineSrcSpans s (go as)
   where
     go [] = []
-    go ((EpaSpan (RealSrcSpan s mb):rest)) = RealSrcSpan s mb : go rest
+    go ((EpaSpan (RealSrcSpan s' mb):rest)) = RealSrcSpan s' mb : go rest
     go ((EpaSpan _):rest) = go rest
     go ((EpaDelta _ _ _):rest) = go rest
 

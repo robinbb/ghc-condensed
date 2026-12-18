@@ -170,12 +170,12 @@ multsys wordsize xs = (as,bs,ready,ra,rb,prod)
         as  = f (map fst xs)
         bs  = f (map snd xs)
         f :: [Int] -> W
-        f as = ntrans wordsize (map (ibits wordsize) (g start as))
+        f as' = ntrans wordsize (map (ibits wordsize) (g start as'))
         g :: B -> [Int] -> [Int]
         g [] _ = []
         g _ [] = []
-        g (0:sts) xs = 0 : g sts xs
-        g (1:sts) (x:xs) = x : g sts xs
+        g (0:sts) xs' = 0 : g sts xs'
+        g (1:sts) (x:xs'') = x : g sts xs''
         g _ _ = error "g: unexpected arguments"
 
 -------------------------------------------------------------------
@@ -185,8 +185,8 @@ multiplier :: Int -> B -> W -> W -> (B,W,W,W)
 
 multiplier k start a b = (ready, regA, regB, regP)
   where
-    regP = wlat (2*k) (wmux1 (2*k) start sum (rept (2*k) zerO))
-    (_,sum) = add (2*k) regP (wmux1 (2*k) lsbB
+    regP = wlat (2*k) (wmux1 (2*k) start sum' (rept (2*k) zerO))
+    (_,sum') = add (2*k) regP (wmux1 (2*k) lsbB
                    (rept (2*k) zerO) regA) zerO
     regA = wlat (2*k) (wmux1 (2*k) start (shl (2*k) regA)
                    (rept k zerO ++ a))
@@ -465,7 +465,7 @@ dec k n =
 ibits :: Int -> Int -> [Int]
 ibits n i = reverse (f_ibits n i)
   where f_ibits 0 _ = []
-        f_ibits n i = i `mod` 2 : f_ibits (n-1) (i `div` 2)
+        f_ibits n' i' = i' `mod` 2 : f_ibits (n'-1) (i' `div` 2)
 
 {- bitsi converts a binary number represented by a list of bits
 into an integer. -}

@@ -481,11 +481,11 @@ breakEnd predicate s@(String arr)
   where
     k = C.onBackend goVec (\_ -> pure . goAddr) arr
     (C.ValidRange !start !end) = offsetsValidRange arr
-    goVec ba@(Block !_) = let k = Alg.revFindIndexPredicate predicate ba start end
-                        in if k == end then end else UTF8.nextSkip ba k
+    goVec ba@(Block !_) = let k' = Alg.revFindIndexPredicate predicate ba start end
+                        in if k' == end then end else UTF8.nextSkip ba k'
     goAddr ptr@(Ptr !_) =
-        let k = Alg.revFindIndexPredicate predicate ptr start end
-         in if k == end then end else UTF8.nextSkip ptr k
+        let k'' = Alg.revFindIndexPredicate predicate ptr start end
+         in if k'' == end then end else UTF8.nextSkip ptr k''
 {-# INLINE [2] breakEnd #-}
 
 #if MIN_VERSION_base(4,9,0)
@@ -1351,29 +1351,29 @@ caseConvert opASCII op (String arr) = runST $ do
     go !dst !src = loop dst iLen 0
       where
         eSize !e = if e == '\0' then 0 else charToBytes (fromEnum e)
-        loop !dst !allocLen !nLen !dstIdx !srcIdx
+        loop !dst' !allocLen !nLen !dstIdx !srcIdx
           | srcIdx == end    = return nLen
           | nLen == allocLen = realloc
           | headerIsAscii h  = do
-                UTF8.writeASCII dst dstIdx (opASCII $ Char7 $ stepAsciiRawValue h)
-                loop dst allocLen (nLen + 1) (dstIdx+Offset 1) (srcIdx+Offset 1)
+                UTF8.writeASCII dst' dstIdx (opASCII $ Char7 $ stepAsciiRawValue h)
+                loop dst' allocLen (nLen + 1) (dstIdx+Offset 1) (srcIdx+Offset 1)
           | otherwise = do
               let !(CM c1 c2 c3) = op c
                   !(Step c nextSrcIdx) = UTF8.nextWith h src (srcIdx+Offset 1)
-              nextDstIdx <- UTF8.writeUTF8 dst dstIdx c1
+              nextDstIdx <- UTF8.writeUTF8 dst' dstIdx c1
               if c2 == '\0' -- We keep the most common case loop as short as possible.
-                then loop dst allocLen (nLen + charToBytes (fromEnum c1)) nextDstIdx nextSrcIdx
+                then loop dst' allocLen (nLen + charToBytes (fromEnum c1)) nextDstIdx nextSrcIdx
                 else do
                   let !cSize = eSize c1 + eSize c2 + eSize c3
-                  nextDstIdx <- UTF8.writeUTF8 dst nextDstIdx c2
-                  nextDstIdx <- if c3 == '\0' then return nextDstIdx else UTF8.writeUTF8 dst nextDstIdx c3
-                  loop dst allocLen (nLen + cSize) nextDstIdx nextSrcIdx
+                  nextDstIdx1 <- UTF8.writeUTF8 dst' nextDstIdx c2
+                  nextDstIdx2 <- if c3 == '\0' then return nextDstIdx1 else UTF8.writeUTF8 dst' nextDstIdx1 c3
+                  loop dst' allocLen (nLen + cSize) nextDstIdx2 nextSrcIdx
           where
             {-# NOINLINE realloc #-}
             realloc = do
               let nAll = allocLen + allocLen + 1
               nDst <- MBLK.new nAll
-              MBLK.unsafeCopyElements nDst 0 dst 0 nLen
+              MBLK.unsafeCopyElements nDst 0 dst' 0 nLen
               loop nDst nAll nLen dstIdx srcIdx
             h = UTF8.nextAscii src srcIdx
 

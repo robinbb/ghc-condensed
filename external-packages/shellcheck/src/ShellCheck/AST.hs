@@ -266,11 +266,11 @@ instance Eq Token where
 
 analyze :: Monad m => (Token -> m ()) -> (Token -> m ()) -> (Token -> m Token) -> Token -> m Token
 analyze f g i =
-    round
+    round'
   where
-    round t@(OuterToken id it) = do
+    round' t@(OuterToken id it) = do
         f t
-        newIt <- traverse round it
+        newIt <- traverse round' it
         g t
         i (OuterToken id newIt)
 

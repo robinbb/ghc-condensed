@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# LANGUAGE CPP, MagicHash, UnboxedTuples #-}
 
 -------------------------------------------------------------------------------
@@ -64,11 +63,11 @@ safeIndex :: BreakArray -> Int -> Bool
 safeIndex array index = index < size array && index >= 0
 
 size :: BreakArray -> Int
-size (BA array) = size `div` SIZEOF_HSWORD
+size (BA array) = size1 `div` SIZEOF_HSWORD
   where
     -- We want to keep this operation pure. The mutable byte array
     -- is never resized so this is safe.
-    size = unsafeDupablePerformIO $ sizeofMutableByteArray array
+    size1 = unsafeDupablePerformIO $ sizeofMutableByteArray array
 
     sizeofMutableByteArray :: MutableByteArray# RealWorld -> IO Int
     sizeofMutableByteArray arr =
@@ -92,14 +91,14 @@ newBreakArray (I# sz#) = do
 
 writeBA# :: MutableByteArray# RealWorld -> Int# -> Int# -> IO ()
 writeBA# array ind val = IO $ \s ->
-    case writeIntArray# array ind val s of { s -> (# s, () #) }
+    case writeIntArray# array ind val s of { s' -> (# s', () #) }
 
 writeBreakArray :: BreakArray -> Int -> Int -> IO ()
 writeBreakArray (BA array) (I# i) (I# val) = writeBA# array i val
 
 readBA# :: MutableByteArray# RealWorld -> Int# -> IO Int
 readBA# array i = IO $ \s ->
-    case readIntArray# array i s of { (# s, c #) -> (# s, I# c #) }
+    case readIntArray# array i s of { (# s', c #) -> (# s', I# c #) }
 
 readBreakArray :: BreakArray -> Int -> IO Int
 readBreakArray (BA array) (I# ind# ) = readBA# array ind#

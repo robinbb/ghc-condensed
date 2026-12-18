@@ -98,8 +98,8 @@ instance (Functor s, Monad m) => Applicative (Trampoline s m) where
 instance (Functor s, Monad m) => Monad (Trampoline s m) where
    return = pure
    t >>= f = Trampoline (bounce t >>= apply f)
-      where apply f (Done x) = bounce (f x)
-            apply f (Suspend s) = return (Suspend (fmap (>>= f) s))
+      where apply f' (Done x) = bounce (f' x)
+            apply f'' (Suspend s) = return (Suspend (fmap (>>= f'') s))
 
 instance (Functor s, ParallelizableMonad m) => ParallelizableMonad (Trampoline s m) where
    parallelize t1 t2 = Trampoline $ liftM combine $ parallelize (bounce t1) (bounce t2) where
@@ -171,7 +171,7 @@ pogoStickNested reveal t =
    Trampoline{bounce= bounce t
                       >>= \s-> case s
                                of Done result -> return (Done result)
-                                  Suspend (LeftF s) -> return (Suspend (fmap (pogoStickNested reveal) s))
+                                  Suspend (LeftF s') -> return (Suspend (fmap (pogoStickNested reveal) s'))
                                   Suspend (RightF c) -> bounce (pogoStickNested reveal (reveal c))
              }
 
@@ -238,12 +238,12 @@ coupleNested t1 t2 =
              }
 
 seesaw :: (Monad m, Functor s1, Functor s2) => 
-           (forall x y s t. (s ~ SomeFunctor s1 s2, t ~ Trampoline s m (x, y)) => s t -> t)
+           (forall x' y' s t. (s ~ SomeFunctor s1 s2, t ~ Trampoline s m (x', y')) => s t -> t)
            -> Trampoline s1 m x -> Trampoline s2 m y -> m (x, y)
 seesaw resolve t1 t2 = pogoStick resolve (coupleAlternating t1 t2)
 
 seesawParallel :: (ParallelizableMonad m, Functor s1, Functor s2) => 
-                  (forall x y s t. (s ~ SomeFunctor s1 s2, t ~ Trampoline s m (x, y)) => s t -> t)
+                  (forall x' y' s t. (s ~ SomeFunctor s1 s2, t ~ Trampoline s m (x', y')) => s t -> t)
                   -> Trampoline s1 m x -> Trampoline s2 m y -> m (x, y)
 seesawParallel resolve t1 t2 = pogoStick resolve (coupleParallel t1 t2)
 
@@ -275,7 +275,7 @@ coupleFinite t1 t2 =
                       (Done x, Suspend (Await c2)) -> coupleFinite (return x) (c2 Nothing)
                       (Suspend (LeftF (Yield x c1)), Suspend (Await c2)) -> coupleFinite c1 (c2 $ Just x)
                       (Suspend (LeftF (Yield _ c1)), Done y) -> coupleFinite c1 (return y)
-                      (Suspend (RightF (Await c1)), Suspend s2@Await{}) -> coupleFinite (c1 True) (suspend s2)
+                      (Suspend (RightF (Await c1)), Suspend s2'@Await{}) -> coupleFinite (c1 True) (suspend s2')
                       (Suspend (RightF (Await c1)), Done y) -> coupleFinite (c1 False) (return y)
 
 coupleFiniteSequential :: Monad m => Trampoline (TryYield a) m x -> Trampoline (Await (Maybe a)) m y -> m (x, y)
@@ -287,7 +287,7 @@ coupleFiniteSequential t1 t2 =
                           (Done x, Suspend (Await c2)) -> coupleFiniteSequential (return x) (c2 Nothing)
                           (Suspend (LeftF (Yield x c1)), Suspend (Await c2)) -> coupleFiniteSequential c1 (c2 $ Just x)
                           (Suspend (LeftF (Yield _ c1)), Done y) -> coupleFiniteSequential c1 (return y)
-                          (Suspend (RightF (Await c1)), Suspend s2@Await{}) -> coupleFiniteSequential (c1 True) (suspend s2)
+                          (Suspend (RightF (Await c1)), Suspend s2'@Await{}) -> coupleFiniteSequential (c1 True) (suspend s2')
                           (Suspend (RightF (Await c1)), Done y) -> coupleFiniteSequential (c1 False) (return y)
 
 -- coupleNested :: (Functor s, Monad m) =>

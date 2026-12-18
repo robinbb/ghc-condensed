@@ -42,9 +42,9 @@ deFreeVars (EAp e1 e2)
 deFreeVars (ECase e alts)
    = (utSetUnion (deFreeVarsOf e') free, ACase e' alts')
      where e'             = deFreeVars e
-           alts'          = [(t, (ns, deFreeVars e)) | (t, (ns, e)) <- alts]
+           alts'          = [(t, (ns, deFreeVars e'')) | (t, (ns, e'')) <- alts]
            free           = utSetUnionList (map f alts')
-           f (_, (ns, e)) = utSetSubtraction (deFreeVarsOf e) (utSetFromList ns)
+           f (_, (ns, e1)) = utSetSubtraction (deFreeVarsOf e1) (utSetFromList ns)
 
 deFreeVars (ELam args body)
    = (utSetSubtraction (deFreeVarsOf body') (utSetFromList args), ALam args body')
@@ -175,7 +175,7 @@ deElet isRec dfs e
    = if not isRec || nonRec dfs
         then ELet False dfs' e
         else ELet True  dfs' e
-     where dfs' = [(n, deDepends e) | (n,e) <- dfs]
+     where dfs' = [(n, deDepends e') | (n,e') <- dfs]
            nonRec [(n, (free, _))] = not (utSetElementOf n free)
            nonRec _              = False
 

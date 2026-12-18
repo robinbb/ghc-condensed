@@ -1266,14 +1266,14 @@ mkDocDecl :: EpLayout -> PsLocated HdkComment -> Maybe (LDocDecl GhcPs)
 mkDocDecl layout (L l_comment hdk_comment)
   | indent_mismatch = Nothing
   | otherwise =
-    Just $ L (noAnnSrcSpan span) $
+    Just $ L (noAnnSrcSpan span') $
       case hdk_comment of
-        HdkCommentNext doc -> DocCommentNext (L span $ lexHsDocString doc)
-        HdkCommentPrev doc -> DocCommentPrev (L span $ lexHsDocString doc)
-        HdkCommentNamed s doc -> DocCommentNamed s (L span $ lexHsDocString doc)
-        HdkCommentSection n doc -> DocGroup n (L span $ lexHsDocString doc)
+        HdkCommentNext doc -> DocCommentNext (L span' $ lexHsDocString doc)
+        HdkCommentPrev doc -> DocCommentPrev (L span' $ lexHsDocString doc)
+        HdkCommentNamed s doc -> DocCommentNamed s (L span' $ lexHsDocString doc)
+        HdkCommentSection n doc -> DocGroup n (L span' $ lexHsDocString doc)
   where
-    span = mkSrcSpanPs l_comment
+    span' = mkSrcSpanPs l_comment
     --  'indent_mismatch' checks if the documentation comment has the exact
     --  indentation level expected by the parent node.
     --
@@ -1302,12 +1302,12 @@ mkDocDecl layout (L l_comment hdk_comment)
 mkDocIE :: PsLocated HdkComment -> Maybe (LIE GhcPs)
 mkDocIE (L l_comment hdk_comment) =
   case hdk_comment of
-    HdkCommentSection n doc -> Just $ L l (IEGroup noExtField n $ L span $ lexHsDocString doc)
+    HdkCommentSection n doc -> Just $ L l (IEGroup noExtField n $ L span' $ lexHsDocString doc)
     HdkCommentNamed s _doc -> Just $ L l (IEDocNamed noExtField s)
-    HdkCommentNext doc -> Just $ L l (IEDoc noExtField $ L span $ lexHsDocString doc)
-    HdkCommentPrev doc -> Just $ L l (IEDoc noExtField $ L span $ lexHsDocString doc)
-  where l = noAnnSrcSpan span
-        span = mkSrcSpanPs l_comment
+    HdkCommentNext doc -> Just $ L l (IEDoc noExtField $ L span' $ lexHsDocString doc)
+    HdkCommentPrev doc -> Just $ L l (IEDoc noExtField $ L span' $ lexHsDocString doc)
+  where l = noAnnSrcSpan span'
+        span' = mkSrcSpanPs l_comment
 
 mkDocNext :: PsLocated HdkComment -> Maybe (Located (HsDocString GhcPs))
 mkDocNext (L l (HdkCommentNext doc)) = Just (L (mkSrcSpanPs l) doc)

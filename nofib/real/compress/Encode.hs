@@ -64,9 +64,9 @@ code_string input@(c : input2) old_code next_code (PT p@(PTE k v t) l r)
    r2 = code_string input old_code next_code r
    r3 = code_string input2 v next_code t
 
-   f1 (input_l,nl,l2) p r   = (input_l,nl,PT p l2 r)
-   f2 (input_r,nr,r2) p l   = (input_r,nr,PT p l r2)
-   f3 (input2,n,t2) k v l r = (input2, n, PT (PTE k v t2) l r)
+   f1 (input_l,nl,l2) p' r'   = (input_l,nl,PT p' l2 r')
+   f2 (input_r,nr,r2') p'' l'   = (input_r,nr,PT p'' l' r2')
+   f3 (input2',n,t2) k' v' l'' r'' = (input2', n, PT (PTE k' v' t2) l'' r'')
 
 code_string input@(c : _) old_code next_code PTNil
   | next_code >= 4096 = (input, old_code, PTNil)

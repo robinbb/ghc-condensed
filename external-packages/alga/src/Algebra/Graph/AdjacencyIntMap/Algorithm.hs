@@ -123,9 +123,9 @@ bfs g = map concat . List.transpose . map levels . bfsForest g
 dfsForestFromImpl :: AdjacencyIntMap -> [Int] -> Forest Int
 dfsForestFromImpl g vs = evalState (explore vs) IntSet.empty
   where
-    explore (v:vs) = discovered v >>= \case
-      True -> (:) <$> walk v <*> explore vs
-      False -> explore vs
+    explore (v:vs') = discovered v >>= \case
+      True -> (:) <$> walk v <*> explore vs'
+      False -> explore vs'
     explore [] = return []
     walk v = Node v <$> explore (adjacent v)
     adjacent v = IntSet.toList (postIntSet v g)
@@ -244,17 +244,17 @@ data S = S { parent :: IntMap.IntMap Int
 
 topSortImpl :: AdjacencyIntMap -> StateT S (Cont Result) Result
 topSortImpl g = liftCallCC' callCC $ \cyclic ->
-  do let vertices = map fst $ IntMap.toDescList $ adjacencyIntMap g
+  do let vertices'' = map fst $ IntMap.toDescList $ adjacencyIntMap g
          adjacent = IntSet.toDescList . flip postIntSet g
          dfsRoot x = nodeState x >>= \case
-           Nothing -> enterRoot x >> dfs x >> exit x
+           Nothing -> enterRoot x >> dfs' x >> exit x
            _       -> return ()
-         dfs x = forM_ (adjacent x) $ \y ->
+         dfs' x = forM_ (adjacent x) $ \y ->
                    nodeState y >>= \case
-                     Nothing      -> enter x y >> dfs y >> exit y
+                     Nothing      -> enter x y >> dfs' y >> exit y
                      Just Exited  -> return ()
                      Just Entered -> cyclic . Left . retrace x y =<< gets parent
-     forM_ vertices dfsRoot
+     forM_ vertices'' dfsRoot
      Right <$> gets order
   where
     nodeState v = gets (IntMap.lookup v . entry)
@@ -266,10 +266,10 @@ topSortImpl g = liftCallCC' callCC $ \cyclic ->
       where leave = \case
               Entered -> Exited
               Exited  -> error "Internal error: dfs search order violated"
-    retrace curr head parent = aux (curr :| []) where
-      aux xs@(curr :| _)
-        | head == curr = xs
-        | otherwise = aux (parent IntMap.! curr <| xs)
+    retrace curr head parent' = aux (curr :| []) where
+      aux xs@(curr' :| _)
+        | head == curr' = xs
+        | otherwise = aux (parent' IntMap.! curr' <| xs)
 
 -- | Compute a topological sort of a graph or discover a cycle.
 --

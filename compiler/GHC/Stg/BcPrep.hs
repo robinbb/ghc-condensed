@@ -55,30 +55,30 @@ bcPrepExpr :: StgExpr -> BcPrepM StgExpr
 -- explicitly match all constructors so we get a warning if we miss any
 bcPrepExpr (StgTick bp@(Breakpoint tick_ty _ _) rhs)
   | isLiftedTypeKind (typeKind tick_ty) = do
-      id <- newId tick_ty
+      id' <- newId tick_ty
       rhs' <- bcPrepExpr rhs
       let expr' = StgTick bp rhs'
-          bnd = StgNonRec id (StgRhsClosure noExtFieldSilent
+          bnd = StgNonRec id' (StgRhsClosure noExtFieldSilent
                                             CC.dontCareCCS
                                             ReEntrant
                                             []
                                             expr'
                                             tick_ty
                              )
-          letExp = StgLet noExtFieldSilent bnd (StgApp id [])
+          letExp = StgLet noExtFieldSilent bnd (StgApp id' [])
       pure letExp
   | otherwise = do
-      id <- newId (mkVisFunTyMany realWorldStatePrimTy tick_ty)
+      id'' <- newId (mkVisFunTyMany realWorldStatePrimTy tick_ty)
       rhs' <- bcPrepExpr rhs
       let expr' = StgTick bp rhs'
-          bnd = StgNonRec id (StgRhsClosure noExtFieldSilent
+          bnd = StgNonRec id'' (StgRhsClosure noExtFieldSilent
                                             CC.dontCareCCS
                                             ReEntrant
                                             [voidArgId]
                                             expr'
                                             tick_ty
                              )
-      pure $ StgLet noExtFieldSilent bnd (StgApp id [StgVarArg realWorldPrimId])
+      pure $ StgLet noExtFieldSilent bnd (StgApp id'' [StgVarArg realWorldPrimId])
 bcPrepExpr (StgTick tick rhs) =
   StgTick tick <$> bcPrepExpr rhs
 bcPrepExpr (StgLet xlet bnds expr) =

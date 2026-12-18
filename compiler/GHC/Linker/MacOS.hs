@@ -55,8 +55,8 @@ runInjectRPaths logger otool_opts install_name_opts lib_paths dylib = do
   -- filter the output for only the libraries. And then drop the @rpath prefix.
   let libs = fmap (drop 7) $ filter (isPrefixOf "@rpath") $ fmap ((NE.head . expectNonEmpty) . words) $ info
   -- find any pre-existing LC_PATH items
-  info <- lines <$> askOtool logger otool_opts Nothing [Option "-l", Option dylib]
-  let paths = mapMaybe get_rpath info
+  info' <- lines <$> askOtool logger otool_opts Nothing [Option "-l", Option dylib]
+  let paths = mapMaybe get_rpath info'
       lib_paths' = [ p | p <- lib_paths, not (p `elem` paths) ]
   -- only find those rpaths, that aren't already in the library.
   rpaths <- nub . sort . join <$> forM libs (\f -> filterM (\l -> doesFileExist (l </> f)) lib_paths')

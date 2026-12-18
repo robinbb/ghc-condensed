@@ -321,8 +321,8 @@ noDups chains =
         else pprTrace "Duplicates:" (ppr (map toList dups) $$ text "chains" <+> ppr chains ) False
 
 inFront :: BlockId -> BlockChain -> Bool
-inFront bid (BlockChain seq)
-  = headOL seq == bid
+inFront bid (BlockChain seq')
+  = headOL seq' == bid
 
 chainSingleton :: BlockId -> BlockChain
 chainSingleton lbl
@@ -426,7 +426,7 @@ combineNeighbourhood edges chains
                    -> ([BlockChain], Set.Set (BlockId,BlockId))
         applyEdges [] chainEnds _chainFronts combined =
             (nubOrd $ map snd $ mapElems chainEnds, combined)
-        applyEdges ((CfgEdge from to _w):edges) chainEnds chainFronts combined
+        applyEdges ((CfgEdge from to _w):edges') chainEnds chainFronts combined
             | Just (c1_e,c1) <- mapLookup from chainEnds
             , Just (c2_f,c2) <- mapLookup to chainFronts
             , c1 /= c2 -- Avoid trying to concat a chain with itself.
@@ -463,9 +463,9 @@ combineNeighbourhood edges chains
                 --   text "fronts" <+> ppr newFronts $$
                 --   text "ends" <+> ppr newEnds
                 --   )
-                 applyEdges edges newEnds newFronts (Set.insert (from,to) combined)
+                 applyEdges edges' newEnds newFronts (Set.insert (from,to) combined)
             | otherwise
-            = applyEdges edges chainEnds chainFronts combined
+            = applyEdges edges' chainEnds chainFronts combined
 
         getFronts chain = takeL neighbourOverlapp chain
         getEnds chain = takeR neighbourOverlapp chain
@@ -488,10 +488,10 @@ mergeChains edges chains
         -- We use a union-find data structure to do this efficiently.
 
         merge :: forall s. [CfgEdge] -> LabelMap (Point s BlockChain) -> ST s BlockChain
-        merge [] chains = do
-            chains' <- mapM find =<< (nub <$> (mapM repr $ mapElems chains)) :: ST s [BlockChain]
+        merge [] chains'' = do
+            chains' <- mapM find =<< (nub <$> (mapM repr $ mapElems chains'')) :: ST s [BlockChain]
             return $ foldl' chainConcat (NE.head (expectNonEmpty chains')) (NE.tail (expectNonEmpty chains'))
-        merge ((CfgEdge from to _):edges) chains
+        merge ((CfgEdge from to _):edges') chains1
         --   | pprTrace "merge" (ppr (from,to) <> ppr chains) False
         --   = undefined
           = do
@@ -502,10 +502,10 @@ mergeChains edges chains
               new_point <- fresh (chainConcat cLeft cRight)
               union cTo new_point
               union cFrom new_point
-            merge edges chains
+            merge edges' chains1
           where
-            cFrom = expectJust $ mapLookup from chains
-            cTo = expectJust $ mapLookup to   chains
+            cFrom = expectJust $ mapLookup from chains1
+            cTo = expectJust $ mapLookup to   chains1
 
 
 -- See Note [Chain based CFG serialization] for the general idea.
@@ -608,7 +608,7 @@ buildChains edges blocks
                             )
         findChain
           -- We can attach the block to the end of a chain
-          | alreadyPlaced from
+          | alreadyPlaced' from
           , Just predChain <- mapLookup from chainEnds
           = do
             chain <- readSTRef predChain
@@ -619,7 +619,7 @@ buildChains edges blocks
             -- pprTraceM "from chains:" $ ppr chains
             buildNext (setInsert to placed) chainStarts chainEnds' todo (Set.insert (from,to) linked)
           -- We can attack it to the front of a chain
-          | alreadyPlaced to
+          | alreadyPlaced' to
           , Just succChain <- mapLookup to chainStarts
           = do
             chain <- readSTRef succChain
@@ -632,14 +632,14 @@ buildChains edges blocks
           -- The placed end of the edge is part of a chain already and not an end.
           | otherwise
           = do
-            let block    = if alreadyPlaced to then from else to
+            let block    = if alreadyPlaced' to then from else to
             --pprTraceM "Singleton" $ ppr block
             let newChain = chainSingleton block
             ref <- newSTRef newChain
             buildNext (setInsert block placed) (mapInsert block ref chainStarts)
                       (mapInsert block ref chainEnds) todo (linked)
             where
-              alreadyPlaced blkId = (setMember blkId placed)
+              alreadyPlaced' blkId = (setMember blkId placed)
 
 -- | Place basic blocks based on the given CFG.
 -- See Note [Chain based CFG serialization]
@@ -731,8 +731,8 @@ sequenceChain  info weights     blocks@((BasicBlock entry _):_) =
         prepedChains
             | inFront entry masterChain
             = [masterChain]
-            | (rest,entry) <- breakChainAt entry masterChain
-            = [entry,rest]
+            | (rest,entry') <- breakChainAt entry masterChain
+            = [entry',rest]
 
         blockList
             = assert (noDups [masterChain])
@@ -741,9 +741,9 @@ sequenceChain  info weights     blocks@((BasicBlock entry _):_) =
         --chainPlaced = setFromList $ map blockId blockList :: LabelSet
         chainPlaced = setFromList $ blockList :: LabelSet
         unplaced =
-            let blocks = mapKeys blockMap
+            let blocks' = mapKeys blockMap
                 isPlaced b = setMember (b) chainPlaced
-            in filter (\block -> not (isPlaced block)) blocks
+            in filter (\block -> not (isPlaced block)) blocks'
 
         placedBlocks =
             -- We want debug builds to catch this as it's a good indicator for
@@ -766,11 +766,11 @@ dropJumps :: forall a i. Instruction i => LabelMap a -> [GenBasicBlock i]
           -> [GenBasicBlock i]
 dropJumps _    [] = []
 dropJumps info (BasicBlock lbl ins:todo)
-    | Just ins <- nonEmpty ins --This can happen because of shortcutting
+    | Just ins' <- nonEmpty ins --This can happen because of shortcutting
     , BasicBlock nextLbl _ : _ <- todo
-    , canFallthroughTo (NE.last ins) nextLbl
+    , canFallthroughTo (NE.last ins') nextLbl
     , not (mapMember nextLbl info)
-    = BasicBlock lbl (NE.init ins) : dropJumps info todo
+    = BasicBlock lbl (NE.init ins') : dropJumps info todo
     | otherwise
     = BasicBlock lbl ins : dropJumps info todo
 
@@ -848,8 +848,8 @@ sccBlocks edgeWeights blocks =
 mkNode :: (Instruction t)
        => Maybe CFG -> GenBasicBlock t
        -> Node BlockId (GenBasicBlock t)
-mkNode edgeWeights block@(BasicBlock id instrs) =
-    DigraphNode block id outEdges
+mkNode edgeWeights block@(BasicBlock id' instrs) =
+    DigraphNode block id' outEdges
   where
     outEdges :: [BlockId]
     outEdges
@@ -857,7 +857,7 @@ mkNode edgeWeights block@(BasicBlock id instrs) =
       = successor
       where
         successor
-          | Just successors <- fmap (`getSuccEdgesSorted` id)
+          | Just successors <- fmap (`getSuccEdgesSorted` id')
                                     edgeWeights -- :: Maybe [(Label, EdgeInfo)]
           = case successors of
             [] -> []
@@ -892,11 +892,11 @@ seqBlocks infos blocks = placeNext pullable0 todo0
 
     place pullable todo (block,[])
                           = block : placeNext pullable todo
-    place pullable todo (block@(BasicBlock id instrs),[next])
+    place pullable todo (block@(BasicBlock id' instrs),[next])
         | mapMember next infos
         = block : placeNext pullable todo
         | Just (nextBlock, pullable') <- lookupDeleteUFM pullable next
-        = BasicBlock id instrs : place pullable' todo nextBlock
+        = BasicBlock id' instrs : place pullable' todo nextBlock
         | otherwise
         = block : placeNext pullable todo
     place _ _ (_,tooManyNextNodes)

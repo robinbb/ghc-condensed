@@ -473,7 +473,7 @@ nlHsVarApps :: IsSrcSpanAnn p a
 nlHsVarApps f xs = noLocA (foldl' mk (mkHsVar (noLocA f))
                                          (map (mkHsVar . noLocA) xs))
                  where
-                   mk f a = HsApp noExtField (noLocA f) (noLocA a)
+                   mk f' a = HsApp noExtField (noLocA f') (noLocA a)
 
 nlConVarPat :: RdrName -> [RdrName] -> LPat GhcPs
 nlConVarPat con vars = nlConPat con (map nlVarPat vars)
@@ -682,7 +682,7 @@ mkHsSigEnv get_info sigs
     is_gen_dm_sig _                             = False
 
     mk_pairs :: [LSig GhcRn] -> [(Name, a)]
-    mk_pairs sigs = [ (n,a) | Just (ns,a) <- map get_info sigs
+    mk_pairs sigs' = [ (n,a) | Just (ns,a) <- map get_info sigs'
                             , L _ n <- ns ]
 
 mkClassOpSigs :: [LSig GhcPs] -> [LSig GhcPs]
@@ -968,7 +968,7 @@ isUnliftedHsBinds :: LHsBinds GhcTc -> Bool
 isUnliftedHsBinds = any (isUnliftedHsBind . unLoc)
 
 is_unlifted_id :: Id -> Bool
-is_unlifted_id id = isUnliftedType (idType id)
+is_unlifted_id id' = isUnliftedType (idType id')
    -- Bindings always have a fixed RuntimeRep, so it's OK
    -- to call isUnliftedType here
 
@@ -1183,29 +1183,29 @@ collect_pat :: forall p. CollectPass p
 collect_pat flag pat bndrs = case pat of
   VarPat _ var          -> unXRec @p var : bndrs
   WildPat _             -> bndrs
-  LazyPat _ pat         -> collect_lpat flag pat bndrs
-  BangPat _ pat         -> collect_lpat flag pat bndrs
-  AsPat _ a pat         -> unXRec @p a : collect_lpat flag pat bndrs
-  ViewPat _ _ pat       -> collect_lpat flag pat bndrs
-  ParPat _ pat          -> collect_lpat flag pat bndrs
+  LazyPat _ pat'         -> collect_lpat flag pat' bndrs
+  BangPat _ pat''         -> collect_lpat flag pat'' bndrs
+  AsPat _ a pat1         -> unXRec @p a : collect_lpat flag pat1 bndrs
+  ViewPat _ _ pat2       -> collect_lpat flag pat2 bndrs
+  ParPat _ pat3          -> collect_lpat flag pat3 bndrs
   ListPat _ pats        -> foldr (collect_lpat flag) bndrs pats
   TuplePat _ pats _     -> foldr (collect_lpat flag) bndrs pats
   OrPat _ _             -> []
       -- See Note [Implementation of OrPatterns], Renamer:
       -- evidence binders in an OrPat currently aren't visible outside their
       -- binding pattern, so we return [].
-  SumPat _ pat _ _      -> collect_lpat flag pat bndrs
+  SumPat _ pat4 _ _      -> collect_lpat flag pat4 bndrs
   LitPat _ _            -> bndrs
   NPat {}               -> bndrs
-  SigPat _ pat sig      -> case flag of
-    CollNoDictBinders   -> collect_lpat flag pat bndrs
-    CollWithDictBinders -> collect_lpat flag pat bndrs
-    CollVarTyVarBinders -> collect_lpat flag pat bndrs ++ collectPatSigBndrs sig
+  SigPat _ pat5 sig      -> case flag of
+    CollNoDictBinders   -> collect_lpat flag pat5 bndrs
+    CollWithDictBinders -> collect_lpat flag pat5 bndrs
+    CollVarTyVarBinders -> collect_lpat flag pat5 bndrs ++ collectPatSigBndrs sig
   XPat ext              -> collectXXPat @p flag ext bndrs
   SplicePat ext _       -> collectXSplicePat @p flag ext bndrs
   EmbTyPat _ tp         -> collect_ty_pat_bndrs flag tp bndrs
   InvisPat _ tp         -> collect_ty_pat_bndrs flag tp bndrs
-  ModifiedPat _ _ pat   -> collect_lpat flag pat bndrs
+  ModifiedPat _ _ pat6   -> collect_lpat flag pat6 bndrs
 
   -- See Note [Dictionary binders in ConPatOut]
   ConPat {pat_args=ps}  -> case flag of
@@ -1568,9 +1568,9 @@ hsConDeclsBinders cons = go emptyFieldIndices cons
       = let loc = getLoc r
         in case unLoc r of
            ConDeclGADT { con_names = names, con_g_args = args }
-             -> LConsWithFields (cons ++ ns) fs
+             -> LConsWithFields (cons' ++ ns) fs
              where
-                cons = map ( , con_flds ) $ toList (L loc . unLoc <$> names)
+                cons' = map ( , con_flds ) $ toList (L loc . unLoc <$> names)
                 (con_flds, seen') = get_flds_gadt seen args
                 LConsWithFields ns fs = go seen' rs
 
@@ -1715,11 +1715,11 @@ lStmtsImplicits :: forall idR body . IsPass idR => [LStmtLR GhcRn (GhcPass idR) 
                 -> [(SrcSpan, [ImplicitFieldBinders])]
 lStmtsImplicits = hs_lstmts
   where
-    hs_lstmts :: forall idR body . IsPass idR => [LStmtLR GhcRn (GhcPass idR) (LocatedA (body (GhcPass idR)))]
+    hs_lstmts :: forall idR' body' . IsPass idR' => [LStmtLR GhcRn (GhcPass idR') (LocatedA (body' (GhcPass idR')))]
               -> [(SrcSpan, [ImplicitFieldBinders])]
     hs_lstmts = concatMap (hs_stmt . unLoc)
 
-    hs_stmt :: forall idR body . IsPass idR => StmtLR GhcRn (GhcPass idR) (LocatedA (body (GhcPass idR)))
+    hs_stmt :: forall idR'' body'' . IsPass idR'' => StmtLR GhcRn (GhcPass idR'') (LocatedA (body'' (GhcPass idR'')))
             -> [(SrcSpan, [ImplicitFieldBinders])]
     hs_stmt (BindStmt _ pat _) = lPatImplicits pat
     hs_stmt (LetStmt _ binds)     = hs_local_binds binds
@@ -1728,7 +1728,7 @@ lStmtsImplicits = hs_lstmts
     hs_stmt (ParStmt _ xs _ _)    = hs_lstmts [s | ParStmtBlock _ ss _ _ <- toList xs , s <- ss]
     hs_stmt (TransStmt { trS_stmts = stmts }) = hs_lstmts stmts
 
-    hs_local_binds (HsValBinds _ val_binds) = hsValBindsImplicits val_binds
+    hs_local_binds (HsValBinds _ val_binds') = hsValBindsImplicits val_binds'
     hs_local_binds (HsIPBinds {})           = []
     hs_local_binds (EmptyLocalBinds _)      = []
 

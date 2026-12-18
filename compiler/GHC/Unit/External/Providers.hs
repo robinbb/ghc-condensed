@@ -100,7 +100,7 @@ mkModuleNameProvidersMap logger allowVirtualUnits pkg_map vis_map =
     newBindings :: Bool
                 -> [(ModuleName, ModuleName)]
                 -> [(ModuleName, UniqMap Module ModuleOrigin)]
-    newBindings e rns  = es e ++ hiddens ++ map rnBinding rns
+    newBindings e rns'  = es e ++ hiddens ++ map rnBinding rns'
 
     rnBinding :: (ModuleName, ModuleName)
               -> (ModuleName, UniqMap Module ModuleOrigin)
@@ -118,8 +118,8 @@ mkModuleNameProvidersMap logger allowVirtualUnits pkg_map vis_map =
      let (pk', m', origin') =
           case exposedReexport of
            Nothing -> (pk, m, fromExposedModules e)
-           Just (Module pk' m') ->
-              (pk', m', fromReexportedModules e pkg)
+           Just (Module pk'' m'') ->
+              (pk'', m'', fromReexportedModules e pkg)
      return (m, mkModMap pk' m' origin')
 
     esmap :: UniqFM ModuleName (UniqMap Module ModuleOrigin)
@@ -137,8 +137,8 @@ mkModuleNameProvidersMap logger allowVirtualUnits pkg_map vis_map =
       | otherwise            = HiddenModInHiddenUnit
 
     pk = mkUnit pkg
-    unit_lookup uid = lookupUnit' allowVirtualUnits pkg_map uid
-                        `orElse` pprPanic "unit_lookup" (ppr uid)
+    unit_lookup uid' = lookupUnit' allowVirtualUnits pkg_map uid'
+                        `orElse` pprPanic "unit_lookup" (ppr uid')
 
     exposed_mods = unitExposedModules pkg
     hidden_mods  = unitHiddenModules pkg
@@ -171,8 +171,8 @@ mkUnusableModuleNameProvidersMap unusables =
             --  Foo -> a:Foo (unusable reason A)
             --      -> b:Foo (unusable reason B)
             --
-            get_exposed (mod, Just _) = (mod, mkModMap unit mod origin_reexport)
-            get_exposed (mod, _) = (mod, mkModMap unit mod origin_normal)
+            get_exposed (mod', Just _) = (mod', mkModMap unit mod' origin_reexport)
+            get_exposed (mod'', _) = (mod'', mkModMap unit mod'' origin_normal)
               -- in the reexport case, we create a virtual module that doesn't
               -- exist but we don't care as it's only used as a key in the map.
 
@@ -193,4 +193,4 @@ addListTo = foldl' merge
 
 -- | Create a singleton module mapping
 mkModMap :: Unit -> ModuleName -> ModuleOrigin -> UniqMap Module ModuleOrigin
-mkModMap pkg mod = unitUniqMap (mkModule pkg mod)
+mkModMap pkg mod' = unitUniqMap (mkModule pkg mod')

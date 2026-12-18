@@ -646,8 +646,8 @@ parListChunk n strat
         bs <- rpar $ runEval $ evalChunk strat more n as
 
         -- Calculate the rest
-        more <- go (drop n as)
-        return (bs, more)
+        more' <- go (drop n as)
+        return (bs, more')
       return bs
 
 -- | @evalChunk strat end n as@ uses @strat@ to evaluate the first @n@

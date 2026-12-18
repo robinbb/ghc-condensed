@@ -145,9 +145,9 @@ traverseCon t =
            _ -> error ("Not a Con: " ++ show t')
 
 eval :: (EvalEnvMonad m) => Term -> m Term
-eval (Var x)   =
+eval (Var x')   =
     do _ <- currEnv
-       t <- lookupVar x
+       t <- lookupVar x'
        traverseTerm t
 eval (Add u v) =
     do {u' <- traverseCon u;
@@ -172,9 +172,9 @@ eval (Con i)   = return (Con i)
 eval (Incr)    = incr >> return (Con 0)
 
 --apply :: Term -> Term -> StateMonad2 Term
-apply (Thunk (Lam x b) e) a =
+apply (Thunk (Lam x' b) e) a =
     do  orig <- currEnv
-        withEnv e (pushVar x (Thunk a orig) (traverseTerm b))
+        withEnv e (pushVar x' (Thunk a orig) (traverseTerm b))
 apply a b         = error ("bad application: " ++ pp a ++
                               "  [ " ++ pp b ++ " ].")
 
@@ -225,10 +225,10 @@ simpleEval _ (Thunk t e) =
     simpleEval e t
 
 simpleApply :: Env -> Term -> Term -> Id Term
-simpleApply env (Thunk (Lam x b) e) a =
+simpleApply env (Thunk (Lam x' b) e) a =
     simpleEval env2 b
     where
-    env2 = (x, Thunk a env) : e
+    env2 = (x', Thunk a env) : e
 simpleApply _ a b         = error ("bad application: " ++ pp a ++
                               "  [ " ++ pp b ++ " ].")
 

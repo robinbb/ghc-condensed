@@ -15,8 +15,8 @@ main = cabalTest . withRepo "repo" $ do
     shouldDirectoryNotExist (  libDir </> "share" </> "doc" )
 
     -- Check properties of library
-    libDir <- findDependencyInStore "lib"
+    libDir' <- findDependencyInStore "lib"
     -- Documentation is enabled..
-    assertFileDoesContain (libDir </> "cabal-hash.txt") "documentation: True"
+    assertFileDoesContain (libDir' </> "cabal-hash.txt") "documentation: True"
     -- and has been built
-    shouldDirectoryExist (  libDir </> "share" </> "doc" )
+    shouldDirectoryExist (  libDir' </> "share" </> "doc" )

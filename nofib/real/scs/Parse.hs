@@ -17,12 +17,12 @@ parse_integer = parse (remove_right integer whitespace)
 circuit :: Parser (Circuit, [Name])
 circuit = transform make_indices (repetition1 element)
   where
-        make_indices list       = (circuit, names)
+        make_indices list'       = (circuit', names)
           where
-                list_with_types = [(e, ("i:" ++ n1, "v:" ++ n2, "v:" ++ n3)) | (e, (n1, n2, n3)) <- list]
+                list_with_types = [(e, ("i:" ++ n1, "v:" ++ n2, "v:" ++ n3)) | (e, (n1, n2, n3)) <- list']
                 names           = (nub . ("v:ground" :) . concat) [[n1, n2, n3] | (_, (n1, n2, n3)) <- list_with_types]
-                circuit         = [(index n1, index n2, index n3, e) | (e, (n1, n2, n3)) <- list_with_types]
-                index name      = fromJust (lookup name (zip names [0..]))
+                circuit'         = [(index n1, index n2, index n3, e) | (e, (n1, n2, n3)) <- list_with_types]
+                index name'      = fromJust (lookup name' (zip names [0..]))
 
 element :: Parser (Element, (Name, Name, Name))
 element = choice [conductor, resistor, capacitor, inductor, vsource, isource, junction]
@@ -44,14 +44,14 @@ approx  :: Parser Approx
 approx  = transform circa exact
 
 exact   :: Parser Exact
-exact   = transform (\((sign, int), (frac, fact)) -> sign * (int + frac) * fact) (sequence2 (sequence2 sign integer) (sequence2 fraction factor))
+exact   = transform (\((sign', int), (frac, fact)) -> sign' * (int + frac) * fact) (sequence2 (sequence2 sign integer') (sequence2 fraction factor))
   where
         sign                    = transform make_sign (option (character '-'))
         make_sign ""            =  1 % 1
         make_sign "-"           = -1 % 1
         make_sign _ = error "make_sign: unexpected argument"
 
-        integer                 = transform make_integer (parse_while isDigit)
+        integer'                 = transform make_integer (parse_while isDigit)
         make_integer s          = read s % 1
 
         fraction                = transform make_fraction (option (remove_left (character' '.') (parse_while isDigit)))

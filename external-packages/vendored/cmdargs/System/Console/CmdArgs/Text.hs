@@ -109,10 +109,10 @@ showWrap width xs = unlines $ concatMap f xs
         f (Line x) = map (a++) $ wrap1 (width - length a) b
             where (a,b) = span isSpace x
 
-        f (Cols xs) = concat (zipWith pad ys xs ++ [z1]) : map (replicate n ' '++) zs
-            where ys = fromJust $ lookup (length xs) cs
-                  n = sum ys + length (takeWhile isSpace $ maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
-                  (z1, zs) = case wrap1 (width - n) (maybe (error "last: empty list") NE.last (NE.nonEmpty xs)) of { z1:zs -> (z1, zs); _ -> error "z1: unexpected value" }
+        f (Cols xs') = concat (zipWith pad ys xs' ++ [z1]) : map (replicate n ' '++) zs
+            where ys = fromJust $ lookup (length xs') cs
+                  n = sum ys + length (takeWhile isSpace $ maybe (error "last: empty list") NE.last (NE.nonEmpty xs'))
+                  (z1, zs) = case wrap1 (width - n) (maybe (error "last: empty list") NE.last (NE.nonEmpty xs')) of { z1':zs' -> (z1', zs'); _ -> error "z1: unexpected value" }
 
 
 wrap1 width x = ["" | null res] ++ res
@@ -147,7 +147,7 @@ showHTML xs = unlines $
         maxCols = maximum [length x | Cols x <- xs]
 
         f (Line x) = tr $ td maxCols x
-        f (Cols xs) = tr $ concatMap (td 1) (maybe (error "init: empty list") NE.init (NE.nonEmpty xs)) ++ td (maxCols + 1 - length xs) (maybe (error "last: empty list") NE.last (NE.nonEmpty xs))
+        f (Cols xs') = tr $ concatMap (td 1) (maybe (error "init: empty list") NE.init (NE.nonEmpty xs')) ++ td (maxCols + 1 - length xs') (maybe (error "last: empty list") NE.last (NE.nonEmpty xs'))
 
         tr x = "<tr>" ++ x ++ "</tr>"
         td cols x = "<td" ++ (if cols == 1 then "" else " colspan='" ++ show cols ++ "'")

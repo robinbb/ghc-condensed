@@ -516,25 +516,25 @@ mkClsOccFS = mkOccNameFS clsName
 -- demoteOccName lowers the Namespace of OccName.
 -- See Note [Demotion] in GHC.Rename.Env.
 demoteOccName :: OccName -> Maybe OccName
-demoteOccName (OccName space name) = do
-  space' <- demoteNameSpace space
+demoteOccName (OccName space'' name) = do
+  space' <- demoteNameSpace space''
   return $ OccName space' name
 
 demoteOccTcClsName :: OccName -> Maybe OccName
-demoteOccTcClsName (OccName space name) = do
-  space' <- demoteTcClsNameSpace space
+demoteOccTcClsName (OccName space'' name) = do
+  space' <- demoteTcClsNameSpace space''
   return $ OccName space' name
 
 demoteOccTvName :: OccName -> Maybe OccName
-demoteOccTvName (OccName space name) = do
-  space' <- demoteTvNameSpace space
+demoteOccTvName (OccName space'' name) = do
+  space' <- demoteTvNameSpace space''
   return $ OccName space' name
 
 -- promoteOccName promotes the NameSpace of OccName.
 -- See Note [Promotion] in GHC.Rename.Env.
 promoteOccName :: OccName -> Maybe OccName
-promoteOccName (OccName space name) = do
-  promoted_space <- promoteNameSpace space
+promoteOccName (OccName space'' name) = do
+  promoted_space <- promoteNameSpace space''
   let tyop   = isTvNameSpace promoted_space && isLexVarSym name
       space' = if tyop then tcClsName else promoted_space   -- special case for type operators (#24570)
   return $ OccName space' name
@@ -804,8 +804,8 @@ minusOccEnv_C_Ns f (MkOccEnv as) (MkOccEnv bs) =
   MkOccEnv $ minusUFM_C g as bs
     where
       g :: UniqFM NameSpace a -> UniqFM NameSpace b -> Maybe (UniqFM NameSpace a)
-      g as bs =
-        let m = f as bs
+      g as' bs' =
+        let m = f as' bs'
         in if isNullUFM m
            then Nothing
            else Just m
@@ -1257,11 +1257,11 @@ delTidyOccEnvList env occs = env `delListFromUFM` map occNameFS occs
 avoidClashesOccEnv :: TidyOccEnv -> [OccName] -> TidyOccEnv
 avoidClashesOccEnv env occs = go env emptyUFM occs
   where
-    go env _        [] = env
-    go env seenOnce ((OccName _ fs):occs)
-      | fs `elemUFM` env      = go env seenOnce                  occs
-      | fs `elemUFM` seenOnce = go (addToUFM env fs 1) seenOnce  occs
-      | otherwise             = go env (addToUFM seenOnce fs ()) occs
+    go env' _        [] = env'
+    go env'' seenOnce ((OccName _ fs):occs')
+      | fs `elemUFM` env''      = go env'' seenOnce                  occs'
+      | fs `elemUFM` seenOnce = go (addToUFM env'' fs 1) seenOnce  occs'
+      | otherwise             = go env'' (addToUFM seenOnce fs ()) occs'
 
 tidyOccName :: TidyOccEnv -> OccName -> (TidyOccEnv, OccName)
 tidyOccName env occ@(OccName occ_sp fs)

@@ -72,9 +72,9 @@ simplifyWantedsTcM :: [CtEvidence] -> TcM WantedConstraints
 simplifyWantedsTcM wanted
   = do { TcM.traceTc "simplifyWantedsTcM {" (ppr wanted)
        ; (result, _) <- runTcS (solveWanteds (mkSimpleWC wanted))
-       ; result <- TcM.liftZonkM $ TcM.zonkWC result
-       ; TcM.traceTc "simplifyWantedsTcM }" (ppr result)
-       ; return result }
+       ; result' <- TcM.liftZonkM $ TcM.zonkWC result
+       ; TcM.traceTc "simplifyWantedsTcM }" (ppr result')
+       ; return result' }
 
 solveWanteds :: WantedConstraints -> TcS WantedConstraints
 solveWanteds wc@(WC { wc_errors = errs })
@@ -431,11 +431,11 @@ solveImplication imp@(Implic { ic_tclvl  = tclvl
        ; res_implic <- setImplicationStatus (imp { ic_given_eqs = has_given_eqs
                                                  , ic_wanted = final_wanted })
 
-       ; evbinds <- TcS.getTcEvBindsMap ev_binds_var
+       ; evbinds' <- TcS.getTcEvBindsMap ev_binds_var
        ; traceTcS "solveImplication end }" $ vcat
              [ text "has_given_eqs =" <+> ppr has_given_eqs
              , text "res_implic =" <+> ppr res_implic
-             , text "evbinds =" <+> ppr evbinds ]
+             , text "evbinds =" <+> ppr evbinds' ]
 
        ; return res_implic }
 
@@ -551,8 +551,8 @@ checkBadTelescope :: Implication -> TcS Bool
 checkBadTelescope (Implic { ic_info  = info
                           , ic_skols = skols })
   | checkTelescopeSkol info
-  = do{ skols <- mapM TcS.zonkTyCoVarKind skols
-      ; return (go emptyVarSet (reverse skols))}
+  = do{ skols' <- mapM TcS.zonkTyCoVarKind skols
+      ; return (go emptyVarSet (reverse skols'))}
 
   | otherwise
   = return False
@@ -640,8 +640,8 @@ computeSolvedStatus (Implic { ic_info        = info
     keep_ev_bind :: NeededEvIds -> EvBind -> Bool
     -- False => we can discard this unused Given evidence binding
     -- We always keep all the Wanted bindings
-    keep_ev_bind needed (EvBind { eb_lhs = ev_var, eb_info = info })
-      | EvBindGiven{} <- info = ev_var `elemVarSet` needed
+    keep_ev_bind needed (EvBind { eb_lhs = ev_var, eb_info = info' })
+      | EvBindGiven{} <- info' = ev_var `elemVarSet` needed
       | otherwise             = True   -- Keep all wanted bindings
 
     is_dm_skol :: SkolemInfoAnon -> Bool
@@ -678,12 +678,12 @@ findRedundantGivens info need givens
       | otherwise        = filterOut is_minimal givens
 
     -- See #15232
-    is_type_error id = containsUserTypeError False (idType id)
+    is_type_error id' = containsUserTypeError False (idType id')
       -- False <=> do not look under ty-fam apps, AppTy etc.
       -- See (UTE1) in Note [Custom type errors in constraints].
 
-    is_improving pred -- (transSuperClasses p) does not include p
-      = any isImprovementPred (pred : transSuperClasses pred)
+    is_improving pred' -- (transSuperClasses p) does not include p
+      = any isImprovementPred (pred' : transSuperClasses pred')
 
 findNeededGivenEvVars :: EvBindsMap -> NeededEvIds -> NeededEvIds
 -- Find all the Given evidence needed by seeds,
@@ -1119,7 +1119,7 @@ solveSimpleGivens givens
        ; cans <- getInertCans
        ; traceTcS "End solveSimpleGivens }" (ppr cans) }
   where
-    go givens = do { solveSimples (listToBag givens)
+    go givens' = do { solveSimples (listToBag givens')
                    ; new_givens <- runTcPluginsGiven
                    ; when (notNull new_givens) $
                      go new_givens }
@@ -1157,12 +1157,12 @@ solveSimpleWanteds simples
     -- Try solving the wc_simple part of these constraints, once
     -- Affects the unification state (of course) but not the inert set
     -- The result is not necessarily zonked
-    simple_solver wc@(WC { wc_simple = simples, wc_impl = implics })
-      | isEmptyBag simples
+    simple_solver wc@(WC { wc_simple = simples', wc_impl = implics })
+      | isEmptyBag simples'
       = return wc
       | otherwise
       = nestTcS $
-        do { solveSimples simples
+        do { solveSimples simples'
            ; simples1 <- getUnsolvedInerts
                -- Now try to solve any Wanted quantified
                -- constraints (i.e. QCInsts) in `simples1`
@@ -1246,8 +1246,8 @@ solveOne workItem
            ; res <- runSolverStage (solveCt ct)
            ; traceTcS "end solve }" (ppr res)
            ; case res of
-               StartAgain ct -> do { traceTcS "Go round again" (ppr ct)
-                                   ; solve ct }
+               StartAgain ct' -> do { traceTcS "Go round again" (ppr ct')
+                                   ; solve ct' }
 
                Stop ev s -> do { traceFireTcS ev s
                                ; traceTcS "End solver pipeline }" empty
@@ -1306,15 +1306,15 @@ solveCt (CQuantCan qci@(QCI { qci_ev = ev }))
            _ -> pprPanic "SolveCt" (ppr ev) }
 
 solveCt (CDictCan (DictCt { di_ev = ev, di_pend_sc = pend_sc }))
-  = do { ev <- rewriteDictEvidence ev
+  = do { ev' <- rewriteDictEvidence ev
          -- It is easier to rewrite and re-classify than to rewrite
          -- the pieces and build a Reduction that will rewrite the
          -- whole constraint
-       ; case classifyPredType (ctEvPred ev) of
+       ; case classifyPredType (ctEvPred ev') of
            ClassPred cls tys
-             -> solveDict (DictCt { di_ev = ev, di_cls = cls
+             -> solveDict (DictCt { di_ev = ev', di_cls = cls
                                   , di_tys = tys, di_pend_sc = pend_sc })
-           _ -> pprPanic "solveCt" (ppr ev) }
+           _ -> pprPanic "solveCt" (ppr ev') }
 
 ------------------
 solveNC :: CtEvidence -> SolverStage Void
@@ -1331,14 +1331,14 @@ solveNC ev
         _ ->
 
     -- Do rewriting on the constraint, especially zonking
-    do { ev <- rewriteDictEvidence ev
+    do { ev' <- rewriteDictEvidence ev
 
     -- And then re-classify
-       ; case classifyPredType (ctEvPred ev) of
-           ClassPred cls tys     -> solveDictNC ev cls tys
-           ForAllPred tvs th p   -> solveForAllNC ev tvs th p
-           IrredPred {}          -> solveIrred (IrredCt { ir_ev = ev, ir_reason = IrredShapeReason })
-           EqPred eq_rel ty1 ty2 -> solveEquality ev eq_rel ty1 ty2
+       ; case classifyPredType (ctEvPred ev') of
+           ClassPred cls tys     -> solveDictNC ev' cls tys
+           ForAllPred tvs th p   -> solveForAllNC ev' tvs th p
+           IrredPred {}          -> solveIrred (IrredCt { ir_ev = ev', ir_reason = IrredShapeReason })
+           EqPred eq_rel ty1 ty2 -> solveEquality ev' eq_rel ty1 ty2
               -- EqPred only happens if (say) `c` is unified with `a ~# b`,
               -- but that is rare because it requires c :: CONSTRAINT UnliftedRep
 
@@ -1653,8 +1653,8 @@ solveWantedQCI mode ct@(CQuantCan (QCI { qci_ev =  ev, qci_tvs = tvs
                  ; (subst, skol_tvs) <- tcInstSkolTyVarsX skol_info empty_subst tvs
                  ; let inst_pred  = substTy    subst body_pred
                        inst_theta = substTheta subst theta
-                       skol_info_anon = InstSkol is_qc (pSizeHead inst_pred)
-                 ; return (skol_info, skol_tvs, inst_pred, inst_theta, skol_info_anon) }
+                       skol_info_anon' = InstSkol is_qc (pSizeHead inst_pred)
+                 ; return (skol_info, skol_tvs, inst_pred, inst_theta, skol_info_anon') }
 
        ; given_ev_vars <- mapM TcS.newEvVar inst_theta
        ; (lvl, wanted_ev)

@@ -55,7 +55,7 @@ type CoreAnnTarget = AnnTarget Name
 
 instance Outputable name => Outputable (AnnTarget name) where
     ppr (NamedTarget nm) = text "Named target" <+> ppr nm
-    ppr (ModuleTarget mod) = text "Module target" <+> ppr mod
+    ppr (ModuleTarget mod') = text "Module target" <+> ppr mod'
 
 instance Binary name => Binary (AnnTarget name) where
     put_ bh (NamedTarget a) = do
@@ -100,7 +100,7 @@ extendAnnEnv :: AnnEnv -> Annotation -> AnnEnv
 extendAnnEnv (MkAnnEnv mod_env name_env) (Annotation tgt payload) =
   case tgt of
     NamedTarget name -> MkAnnEnv mod_env (extendNameEnv_C (++) name_env name [payload])
-    ModuleTarget mod -> MkAnnEnv (extendModuleEnvWith (++) mod_env mod [payload]) name_env
+    ModuleTarget mod' -> MkAnnEnv (extendModuleEnvWith (++) mod_env mod' [payload]) name_env
 
 -- | Union two annotation environments.
 plusAnnEnv :: AnnEnv -> AnnEnv -> AnnEnv
@@ -128,7 +128,7 @@ findAnnsByTypeRep env target tyrep
 findAnnPayloads :: AnnEnv -> CoreAnnTarget -> [AnnPayload]
 findAnnPayloads env target =
   case target of
-    ModuleTarget mod -> lookupWithDefaultModuleEnv (ann_mod_env env) [] mod
+    ModuleTarget mod' -> lookupWithDefaultModuleEnv (ann_mod_env env) [] mod'
     NamedTarget name -> fromMaybe [] $ lookupNameEnv (ann_name_env env) name
 
 -- | Deserialize all annotations of a given type. This happens lazily, that is

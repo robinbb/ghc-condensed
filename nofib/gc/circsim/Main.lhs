@@ -407,12 +407,12 @@ Update both the inports and outports of a state
 > update_io :: Signal a => Int -> [(Packet a,Packet a)] -> State a -> State a
 > update_io d lrps state = update_os (update_is state)
 >     where
->       update_is state = state { inports = foldr update_i
->                                                      (inports state) lrps }
->       update_os state = if pathDepth state == d
->                           then state { outports = zipWith update_o
->                                                       lrps (outports state) }
->                           else state
+>       update_is state' = state' { inports = foldr update_i
+>                                                      (inports state') lrps }
+>       update_os state' = if pathDepth state' == d
+>                           then state' { outports = zipWith update_o
+>                                                       lrps (outports state') }
+>                           else state'
 
 --------------------------------------------------------------------------------
 Updating outports
@@ -485,7 +485,7 @@ Simulate all components at path depth "depth"
 
 > simulate_component :: Signal a => Int -> State a -> State a
 > simulate_component d state = if d == pathDepth state && new_value/=Nothing
->                                then let v = case new_value of { Just v -> v; _ -> error "simulate_component: unexpected value" }
+>                                then let v = case new_value of { Just v' -> v'; _ -> error "simulate_component: unexpected value" }
 >                                     in update_outports state v
 >                                else state
 >     where

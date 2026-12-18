@@ -536,16 +536,16 @@ shrinkList shr xs = concat [ removes k n xs | k <- takeWhile (>0) (iterate (`div
   n = length xs
 
   shrinkOne []     = []
-  shrinkOne (x:xs) = [ x':xs | x'  <- shr x ]
-                  ++ [ x:xs' | xs' <- shrinkOne xs ]
+  shrinkOne (x:xs'') = [ x':xs'' | x'  <- shr x ]
+                  ++ [ x:xs' | xs' <- shrinkOne xs'' ]
 
-  removes k n xs
-    | k > n     = []
+  removes k n' xs3
+    | k > n'     = []
     | null xs2  = [[]]
-    | otherwise = xs2 : map (xs1 ++) (removes k (n-k) xs2)
+    | otherwise = xs2 : map (xs1 ++) (removes k (n'-k) xs2)
    where
-    xs1 = take k xs
-    xs2 = drop k xs
+    xs1 = take k xs3
+    xs2 = drop k xs3
 
 #if defined(MIN_VERSION_base)
 instance Arbitrary1 NonEmpty where

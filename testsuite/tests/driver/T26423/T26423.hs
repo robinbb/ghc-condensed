@@ -31,8 +31,8 @@ main = do
       }
 
     _ <- getSession
-    r <- load LoadAllTargets
-    when (failed r) $ do
+    r' <- load LoadAllTargets
+    when (failed r') $ do
       liftIO $ throwIO $ ErrorCall "Failed to load the target"
 
     liftIO $ putStrLn "Successfully changed the PackageDBFlags via setSessionDynFlags"

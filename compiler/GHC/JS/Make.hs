@@ -305,9 +305,9 @@ jFunction
   => Ident                  -- ^ global name
   -> (args -> JSM JStgStat) -- ^ function body, input is locally unique generated variables
   -> JSM JStgStat
-jFunction name body = do
+jFunction name' body = do
   func_args <- args
-  FuncStat name (argList func_args) <$> (body func_args)
+  FuncStat name' (argList func_args) <$> (body func_args)
 
 -- | Construct a top-level function subject to JS hoisting. Special case where
 -- the arity cannot be deduced from the 'args' parameter (atleast not without
@@ -317,9 +317,9 @@ jFunctionSized
   -> Int                          -- ^ Arity
   -> ([JStgExpr] -> JSM JStgStat) -- ^ function body, input is locally unique generated variables
   -> JSM JStgStat
-jFunctionSized name arity body = do
+jFunctionSized name' arity body = do
   func_args <- replicateM arity newIdent
-  FuncStat name func_args <$> (body $ toJExpr <$> func_args)
+  FuncStat name' func_args <$> (body $ toJExpr <$> func_args)
 
 -- | Construct a top-level function subject to JS hoisting. Special case where
 -- the function binds no parameters
@@ -327,7 +327,7 @@ jFunction'
   :: Ident        -- ^ global name
   -> JSM JStgStat -- ^ function body, input is locally unique generated variables
   -> JSM JStgStat
-jFunction' name body = FuncStat name mempty <$> body
+jFunction' name' body = FuncStat name' mempty <$> body
 
 jBlock :: Monoid a => [JSM a] -> JSM a
 jBlock =  fmap mconcat . sequence
@@ -358,10 +358,10 @@ jFor :: (JStgExpr -> JStgStat) -- ^ initialization function
      -> (JStgExpr -> JStgStat) -- ^ step function
      -> (JStgExpr -> JStgStat) -- ^ body
      -> JSM JStgStat
-jFor init pred step body = do id <- newIdent
-                              let i = ValExpr (JVar id)
-                              return
-                                $ decl id `mappend` ForStat (init i) (pred i) (step i) (body i)
+jFor init pred' step body = do id' <- newIdent
+                               let i = ValExpr (JVar id')
+                               return
+                                 $ decl id' `mappend` ForStat (init i) (pred' i) (step i) (body i)
 
 -- | As with "jForIn" but creating a \"for each in\" statement.
 jTryCatchFinally :: (Ident -> JStgStat) -> (Ident -> JStgStat) -> (Ident -> JStgStat) -> JSM JStgStat
@@ -661,7 +661,7 @@ math :: JStgExpr
 math = global "Math"
 
 math_ :: FastString -> [JStgExpr] -> JStgExpr
-math_ op args = ApplExpr (math .^ op) args
+math_ op args' = ApplExpr (math .^ op) args'
 
 math_log, math_sin, math_cos, math_tan, math_exp, math_acos, math_asin, math_atan,
   math_abs, math_pow, math_sqrt, math_asinh, math_acosh, math_atanh, math_sign,

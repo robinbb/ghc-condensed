@@ -24,16 +24,16 @@ class PriorityQueue q where
 
 toOrderedList q         =  case splitMin q of
    Null                 -> []
-   Cons a q             -> a : toOrderedList q
+   Cons a q'             -> a : toOrderedList q'
 
 insertMany x q          =  foldr insert q x
 pqSort q x              =  toOrderedList (insertMany x q)
 
 check                   :: forall q. (PriorityQueue q) => (forall a. Ord a => q a) -> IO ()
-check empty             =  do
+check empty'             =  do
     putStr "*** sorting\n"
-    out (pqSort empty [1 .. 99])
-    out (pqSort empty [1.0, 1.1 ..99.9])
+    out (pqSort empty' [1 .. 99])
+    out (pqSort empty' [1.0, 1.1 ..99.9])
 
 out                             :: (Eq a, Num a) => [a] -> IO ()
 out x | sum x == 0              =  putStr "ok\n"

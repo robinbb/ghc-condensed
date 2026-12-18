@@ -20,7 +20,7 @@ main = do
 {-# NOINLINE f #-}
 f :: Int -> Bool
 f i@(I# j) = let fail :: Int# -> Bool
-                 fail i = fail (i +# 1#)
+                 fail i' = fail (i' +# 1#)
       in if (case i of
             0 -> True
             _ -> False) then fail j else False

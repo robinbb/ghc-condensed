@@ -107,7 +107,7 @@ mkBigCoreVarTup BoxedElements ids =
   -- 'MonadUnique' to desugar this boxing in-place.
   -- See Note [Desugaring box & unbox] in GHC.Core.Make.Box.
   mkBigCoreTup (map Var ids)
-mkBigCoreVarTup BareElements [id] = return $ mkCoreBoxedTuple [Var id]  -- preserve 1-tuples
+mkBigCoreVarTup BareElements [id'] = return $ mkCoreBoxedTuple [Var id']  -- preserve 1-tuples
 mkBigCoreVarTup BareElements ids  = return $ mkChunkified mkCoreTup (map Var ids)
 
 -- | Build a "big tuple" holding the specified expressions.
@@ -203,8 +203,8 @@ mkChunkedTupleSelector :: [Id] -> Id -> Id -> CoreExpr -> CoreExpr
 mkChunkedTupleSelector vars the_var scrut_var scrut
   = mk_tup_sel (chunkify vars) the_var
   where
-    mk_tup_sel [vars] the_var = mkSmallTupleSelector vars the_var scrut_var scrut
-    mk_tup_sel vars_s the_var = mkSmallTupleSelector group the_var tpl_v $
+    mk_tup_sel [vars'] the_var' = mkSmallTupleSelector vars' the_var' scrut_var scrut
+    mk_tup_sel vars_s the_var'' = mkSmallTupleSelector group the_var'' tpl_v $
                                 mk_tup_sel (chunkify tpl_vs) tpl_v
         where
           tpl_tys = [mkBoxedTupleTy (map idType gp) | gp <- vars_s]
@@ -212,7 +212,7 @@ mkChunkedTupleSelector vars the_var scrut_var scrut
           (tpl_v, group) = case
             [ (tpl,gp)
             | (tpl,gp) <- zipEqual tpl_vs vars_s
-            , the_var `elem` gp
+            , the_var'' `elem` gp
             ] of
               [x] -> x
               _ -> panic "mkChunkedTupleSelector"
@@ -264,6 +264,6 @@ mkBigTupleCase vars body scrut
 
     -- Make a fresh boxed binder for each tuple component and unbox it in the
     -- body. See Note [Desugaring box & unbox] in GHC.Core.Make.Box.
-    unwrap var (vars, body)
-      = do { (var', body') <- unwrapBox var body_ty body
-           ; return (var':vars, body') }
+    unwrap var (vars'', body'')
+      = do { (var', body') <- unwrapBox var body_ty body''
+           ; return (var':vars'', body') }

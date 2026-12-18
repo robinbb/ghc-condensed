@@ -72,18 +72,18 @@ bad' b ((_, c, _) : is) = b == c || bad' c is
 unionIntervals :: IList a -> IList a -> IList a
 unionIntervals (isStartOpen, is, isEndOpen) (jsStartOpen, js, jsEndOpen)
   = (isStartOpen || jsStartOpen, uniIntervals is js, isEndOpen || jsEndOpen)
-  where uniIntervals is [] | jsEndOpen = []
-                           | otherwise = is
-        uniIntervals [] js | isEndOpen = []
-                           | otherwise = js
-        uniIntervals is@(i : is') js@(j : js')
+  where uniIntervals is'' [] | jsEndOpen = []
+                           | otherwise = is''
+        uniIntervals [] js'' | isEndOpen = []
+                           | otherwise = js''
+        uniIntervals is1@(i : is') js1@(j : js')
           = case cmpI i j of
             EQ -> if isEntry i == isEntry j then i : uniIntervals is' js'
                                             else uniIntervals is' js'
-            LT -> if isEntry j then i : uniIntervals is' js
-                               else     uniIntervals is' js
-            GT -> if isEntry i then j : uniIntervals is js'
-                               else     uniIntervals is js'
+            LT -> if isEntry j then i : uniIntervals is' js1
+                               else     uniIntervals is' js1
+            GT -> if isEntry i then j : uniIntervals is1 js'
+                               else     uniIntervals is1 js'
 
 intersectIntervals :: IList a -> IList a -> IList a
 intersectIntervals is js

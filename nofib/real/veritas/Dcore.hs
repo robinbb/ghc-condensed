@@ -45,11 +45,11 @@ str_to_list :: ([Int] -> (b, [Int])) -> [Int] -> ([b], [Int])
 str_to_list str_to_fn s
         = f i s1
           where
-          f 0 s = ([],s)
-          f i s = (obj:objL,s2)
+          f 0 s' = ([],s')
+          f i' s'' = (obj:objL,s2)
                   where
-                  (obj,s1)  = str_to_fn s
-                  (objL,s2) = f (i-1) s1
+                  (obj,s1')  = str_to_fn s''
+                  (objL,s2) = f (i'-1) s1'
           (i, s1) = str_to_int s
 
 
@@ -61,7 +61,7 @@ encode obj objL
         = enc 0 objL
           where
           enc _ [] = error "Encode" -- ** exn
-          enc i (obj1:objL)
+          enc i (obj1:objL')
                 | obj == obj1 = i
-                | otherwise   = enc (i+1) objL
+                | otherwise   = enc (i+1) objL'
 

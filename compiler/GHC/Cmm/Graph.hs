@@ -72,11 +72,11 @@ data CgStmt
   | CgFork  BlockId CmmAGraph CmmTickScope
 
 flattenCmmAGraph :: BlockId -> CmmAGraphScoped -> DCmmGraph
-flattenCmmAGraph id (stmts_t, tscope) =
-    CmmGraph { g_entry = id,
+flattenCmmAGraph id' (stmts_t, tscope) =
+    CmmGraph { g_entry = id',
                g_graph = GMany NothingO body NothingO }
   where
-  body = DWrap [(entryLabel b, b) | b <- flatten id stmts_t tscope [] ]
+  body = DWrap [(entryLabel b, b) | b <- flatten id' stmts_t tscope [] ]
 
   --
   -- flatten: given an entry label and a CmmAGraph, make a list of blocks.
@@ -86,9 +86,9 @@ flattenCmmAGraph id (stmts_t, tscope) =
   --
   flatten :: Label -> CmmAGraph -> CmmTickScope -> [Block CmmNode C C]
           -> [Block CmmNode C C]
-  flatten id g tscope blocks
+  flatten id'' g tscope' blocks
       = flatten1 (fromOL g) block' blocks
-      where !block' = blockJoinHead (CmmEntry id tscope) emptyBlock
+      where !block' = blockJoinHead (CmmEntry id'' tscope') emptyBlock
   --
   -- flatten0: we are outside a block at this point: any code before
   -- the first label is unreachable, so just drop it.
@@ -96,12 +96,12 @@ flattenCmmAGraph id (stmts_t, tscope) =
   flatten0 :: [CgStmt] -> [Block CmmNode C C] -> [Block CmmNode C C]
   flatten0 [] blocks = blocks
 
-  flatten0 (CgLabel id tscope : stmts) blocks
+  flatten0 (CgLabel id1 tscope'' : stmts) blocks
     = flatten1 stmts block blocks
-    where !block = blockJoinHead (CmmEntry id tscope) emptyBlock
+    where !block = blockJoinHead (CmmEntry id1 tscope'') emptyBlock
 
-  flatten0 (CgFork fork_id stmts_t tscope : rest) blocks
-    = flatten fork_id stmts_t tscope $ flatten0 rest blocks
+  flatten0 (CgFork fork_id stmts_t' tscope1 : rest) blocks
+    = flatten fork_id stmts_t' tscope1 $ flatten0 rest blocks
 
   flatten0 (CgLast _ : stmts) blocks = flatten0 stmts blocks
   flatten0 (CgStmt _ : stmts) blocks = flatten0 stmts blocks
@@ -131,14 +131,14 @@ flattenCmmAGraph id (stmts_t, tscope) =
     = flatten1 stmts block' blocks
     where !block' = blockSnoc block stmt
 
-  flatten1 (CgFork fork_id stmts_t tscope : rest) block blocks
-    = flatten fork_id stmts_t tscope $ flatten1 rest block blocks
+  flatten1 (CgFork fork_id stmts_t'' tscope2 : rest) block blocks
+    = flatten fork_id stmts_t'' tscope2 $ flatten1 rest block blocks
 
   -- a label here means that we should start a new block, and the
   -- current block should fall through to the new block.
-  flatten1 (CgLabel id tscp : stmts) block blocks
-    = blockJoinTail block (CmmBranch id) :
-      flatten1 stmts (blockJoinHead (CmmEntry id tscp) emptyBlock) blocks
+  flatten1 (CgLabel id2 tscp : stmts) block blocks
+    = blockJoinTail block (CmmBranch id2) :
+      flatten1 stmts (blockJoinHead (CmmEntry id2 tscp) emptyBlock) blocks
 
 
 
@@ -221,8 +221,8 @@ mkJumpExtra profile conv e actuals updfr_off extra_stack =
     toCall e Nothing updfr_off 0
 
 mkCbranch       :: CmmExpr -> BlockId -> BlockId -> Maybe Bool -> CmmAGraph
-mkCbranch pred ifso ifnot likely =
-  mkLast (CmmCondBranch pred ifso ifnot likely)
+mkCbranch pred' ifso ifnot likely =
+  mkLast (CmmCondBranch pred' ifso ifnot likely)
 
 mkSwitch        :: CmmExpr -> SwitchTargets -> CmmAGraph
 mkSwitch e tbl   = mkLast $ CmmSwitch e tbl
@@ -384,16 +384,16 @@ copyOutOflow profile conv transfer area actuals updfr_off extra_stack_stuff
        -> ([GlobalRegUse], CmmAGraph)
        -> ([GlobalRegUse], CmmAGraph)
     co (v, RegisterParam r@(VanillaReg {})) (rs, ms) =
-        let width = cmmExprWidth platform v
-            value
+        let width' = cmmExprWidth platform v
+            value'
               -- See Note [Width of parameters]
-                | width == wordWidth platform = v
-                | width < wordWidth platform =
-                    CmmMachOp (MO_XX_Conv width (wordWidth platform)) [v]
+                | width' == wordWidth platform = v
+                | width' < wordWidth platform =
+                    CmmMachOp (MO_XX_Conv width' (wordWidth platform)) [v]
                 | otherwise = panic "Parameter width greater than word width"
-            ru = GlobalRegUse r (cmmExprType platform value)
+            ru = GlobalRegUse r (cmmExprType platform value')
 
-        in (ru:rs, mkAssign (CmmGlobal ru) value <*> ms)
+        in (ru:rs, mkAssign (CmmGlobal ru) value' <*> ms)
 
     -- Non VanillaRegs
     co (v, RegisterParam r) (rs, ms) =
@@ -413,11 +413,11 @@ copyOutOflow profile conv transfer area actuals updfr_off extra_stack_stuff
 
     (setRA, init_offset) =
       case area of
-            Young id ->  -- Generate a store instruction for
+            Young id' ->  -- Generate a store instruction for
                          -- the return address if making a call
                   case transfer of
                      Call ->
-                       ([(CmmLit (CmmBlock id), StackParam init_offset)],
+                       ([(CmmLit (CmmBlock id'), StackParam init_offset)],
                        widthInBytes (wordWidth platform))
                      JumpRet ->
                        ([],

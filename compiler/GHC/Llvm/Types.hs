@@ -95,7 +95,7 @@ ppLlvmTypeShort t = case t of
   LMInt w  -> 'i' : show w
   LMFloat  -> "f32"
   LMDouble -> "f64"
-  LMVector l t -> "v" ++ show l ++ ppLlvmTypeShort t
+  LMVector l t' -> "v" ++ show l ++ ppLlvmTypeShort t'
   _ -> pprPanic "ppLlvmTypeShort" (ppLlvmType t)
 
 ppVarArgsEllipsis :: IsLine doc => LlvmParameterListType -> [LlvmParameter] -> doc
@@ -846,11 +846,11 @@ ppFloat platform = ppDouble platform . widenFp
 --------------------------------------------------------------------------------
 
 ppCommaJoin :: IsLine doc => (a -> doc) -> [a] -> doc
-ppCommaJoin ppr strs = hsep $ punctuate comma (map ppr strs)
+ppCommaJoin ppr' strs = hsep $ punctuate comma (map ppr' strs)
 {-# SPECIALIZE ppCommaJoin :: (a -> SDoc) -> [a] -> SDoc #-}
 {-# SPECIALIZE ppCommaJoin :: (a -> HLine) -> [a] -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 ppSpaceJoin :: IsLine doc => (a -> doc) -> [a] -> doc
-ppSpaceJoin ppr strs = hsep (map ppr strs)
+ppSpaceJoin ppr' strs = hsep (map ppr' strs)
 {-# SPECIALIZE ppSpaceJoin :: (a -> SDoc) -> [a] -> SDoc #-}
 {-# SPECIALIZE ppSpaceJoin :: (a -> HLine) -> [a] -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable

@@ -92,7 +92,7 @@
 > numval :: String -> Int
 > numval x = numval' (length x-1) x
 >                 where numval' _ [] = 0
->                       numval' x (a:l) = (toNum a)*(10^x) + (numval' (x-1) l)
+>                       numval' x' (a:l) = (toNum a)*(10^x') + (numval' (x'-1) l)
 
 
 	toNum - converts a numeric character to the corresponding

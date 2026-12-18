@@ -53,9 +53,9 @@ numericRule x
         | i <- if u < v then [u..v] else [u,u-1..v]
         , z <- expand s ]
   where
-    (p, q) = case span (/= '-') x of { (p,_:q) -> (p, q); _ -> error "alphabeticRule: unexpected value" }
-    (r, s) = case span (/= '>') q of { (r,_:s) -> (r, s); _ -> error "alphabeticRule: unexpected value" }
+    (p, q) = case span (/= '-') x of { (p',_:q') -> (p', q'); _ -> error "alphabeticRule: unexpected value" }
+    (r, s) = case span (/= '>') q of { (r',_:s') -> (r', s'); _ -> error "alphabeticRule: unexpected value" }
     (u,v)   = (mknum p, mknum r)
-    mknum s = foldl (\ u c -> u * 10 + (ord c - ord '0')) 0 s
-    pad s   = [ '0' | _ <- [1 .. (width-(length s))]] ++ s
+    mknum s'' = foldl (\ u' c -> u' * 10 + (ord c - ord '0')) 0 s''
+    pad s1   = [ '0' | _ <- [1 .. (width-(length s1))]] ++ s1
     width   = max (length (show u)) (length (show v))

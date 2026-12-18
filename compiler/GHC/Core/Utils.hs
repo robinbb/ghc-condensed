@@ -234,21 +234,21 @@ applyTypeToArgs :: HasDebugCallStack => Type -> [CoreExpr] -> Type
 applyTypeToArgs op_ty args
   = go op_ty args
   where
-    go op_ty []                   = op_ty
-    go op_ty (Type ty : args)     = go_ty_args op_ty [ty] args
-    go op_ty (Coercion co : args) = go_ty_args op_ty [mkCoercionTy co] args
-    go op_ty (_ : args)           | Just (_, _, _, res_ty) <- splitFunTy_maybe op_ty
-                                  = go res_ty args
-    go _ args = pprPanic "applyTypeToArgs" (panic_msg args)
+    go op_ty' []                   = op_ty'
+    go op_ty'' (Type ty : args')     = go_ty_args op_ty'' [ty] args'
+    go op_ty1 (Coercion co : args'') = go_ty_args op_ty1 [mkCoercionTy co] args''
+    go op_ty2 (_ : args1)           | Just (_, _, _, res_ty) <- splitFunTy_maybe op_ty2
+                                  = go res_ty args1
+    go _ args2 = pprPanic "applyTypeToArgs" (panic_msg args2)
 
     -- go_ty_args: accumulate type arguments so we can
     -- instantiate all at once with piResultTys
-    go_ty_args op_ty rev_tys (Type ty : args)
-       = go_ty_args op_ty (ty:rev_tys) args
-    go_ty_args op_ty rev_tys (Coercion co : args)
-       = go_ty_args op_ty (mkCoercionTy co : rev_tys) args
-    go_ty_args op_ty rev_tys args
-       = go (piResultTys op_ty (reverse rev_tys)) args
+    go_ty_args op_ty3 rev_tys (Type ty : args3)
+       = go_ty_args op_ty3 (ty:rev_tys) args3
+    go_ty_args op_ty4 rev_tys (Coercion co : args4)
+       = go_ty_args op_ty4 (mkCoercionTy co : rev_tys) args4
+    go_ty_args op_ty5 rev_tys args5
+       = go (piResultTys op_ty5 (reverse rev_tys)) args5
 
     panic_msg as = vcat [ text "Type:" <+> ppr op_ty
                         , text "Args:" <+> ppr args
@@ -287,8 +287,8 @@ mkCast expr co
             , text "expr:" <+> ppr expr
             , callStackDoc ]) $
     case expr of
-      Cast expr co2 -> mkCast expr (mkTransCo co2 co)
-      Tick t expr   -> Tick t (mkCast expr co)
+      Cast expr' co2 -> mkCast expr' (mkTransCo co2 co)
+      Tick t expr''   -> Tick t (mkCast expr'' co)
 
       Coercion e_co | isEqPred (coercionRKind co)
          -- The guard here checks that g has a (~#) on both sides,
@@ -385,9 +385,9 @@ mk_tick preserve_anf t orig_expr = mk_tick_t orig_expr
 
     -- Treat 'unsafeCoerce' as if it was a cast: float all ticks inwards.
     -- See Note [Push ticks into unsafeCoerce]
-    Case scrut bndr ty alts@[Alt ac abs _rhs]
+    Case scrut bndr ty alts@[Alt ac abs' _rhs]
       | Just rhs <- isUnsafeEqualityCase scrut bndr alts
-      -> Case scrut bndr ty [Alt ac abs (mk_tick_t rhs)]
+      -> Case scrut bndr ty [Alt ac abs' (mk_tick_t rhs)]
 
     Var x
        -- Don't drop any ticks around anything that might be a function,
@@ -667,9 +667,9 @@ mkTickNoHNF t e
 tickHNFArgs :: CoreTickish -> CoreExpr -> CoreExpr
 tickHNFArgs t e = push t e
  where
-  push t (App f (Type u)) = App (push t f) (Type u)
-  push t (App f arg) = App (push t f) (mkTick t arg)
-  push _t e = e
+  push t' (App f (Type u)) = App (push t' f) (Type u)
+  push t'' (App f arg) = App (push t'' f) (mkTick t'' arg)
+  push _t e' = e'
 
 -- | Strip ticks satisfying a predicate from top of an expression
 stripTicksTop :: (CoreTickish -> Bool) -> Expr b -> ([CoreTickish], Expr b)
@@ -857,7 +857,7 @@ scrutOkForBinderSwap :: OutExpr -> BinderSwapDecision
 -- See Note [Binder swap] in GHC.Core.Opt.OccurAnal
 scrutOkForBinderSwap e
   = case e of
-      Tick _ e        -> scrutOkForBinderSwap e  -- Drop ticks
+      Tick _ e'        -> scrutOkForBinderSwap e'  -- Drop ticks
       Var v           -> DoBinderSwap v MRefl
       Cast (Var v) co -> DoBinderSwap v (MCo co)
                          -- Cast: see Note [Case of cast]
@@ -883,15 +883,15 @@ findAlt :: AltCon -> [Alt b] -> Maybe (Alt b)
     -- See Note [Unreachable code]
 findAlt con alts
   = case alts of
-        (deflt@(Alt DEFAULT _ _):alts) -> go alts (Just deflt)
+        (deflt@(Alt DEFAULT _ _):alts') -> go alts' (Just deflt)
         _                              -> go alts Nothing
   where
     go []                     deflt = deflt
-    go (alt@(Alt con1 _ _) : alts) deflt
+    go (alt@(Alt con1 _ _) : alts'') deflt
       = case con `cmpAltCon` con1 of
           LT -> deflt   -- Missed it already; the alts are in increasing order
           EQ -> Just alt
-          GT -> assert (not (con1 == DEFAULT)) $ go alts deflt
+          GT -> assert (not (con1 == DEFAULT)) $ go alts'' deflt
 
 {- Note [Unreachable code]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1091,7 +1091,7 @@ filterAlts _tycon inst_tys imposs_cons alts
 
     impossible_alt :: [Type] -> Alt b -> Bool
     impossible_alt _ (Alt con _ _) | con `Set.member` imposs_cons_set = True
-    impossible_alt inst_tys (Alt (DataAlt con) _ _) = dataConCannotMatch inst_tys con
+    impossible_alt inst_tys' (Alt (DataAlt con) _ _) = dataConCannotMatch inst_tys' con
     impossible_alt _  _                             = False
 
 -- | Refine the default alternative to a 'DataAlt', if there is a unique way to do so.
@@ -1713,9 +1713,9 @@ T12076lit for an example where this matters.
 
 getIdFromTrivialExpr :: HasDebugCallStack => CoreExpr -> Id
 -- See Note [getIdFromTrivialExpr]
-getIdFromTrivialExpr e = trivial_expr_fold id (const panic) panic panic e
+getIdFromTrivialExpr e = trivial_expr_fold id (const panic') panic' panic' e
   where
-    panic = pprPanic "getIdFromTrivialExpr" (ppr e)
+    panic' = pprPanic "getIdFromTrivialExpr" (ppr e)
 
 getIdFromTrivialExpr_maybe :: CoreExpr -> Maybe Id
 getIdFromTrivialExpr_maybe e = trivial_expr_fold Just (const Nothing) Nothing Nothing e
@@ -1747,8 +1747,8 @@ exprIsDupable platform e
     go n (Type {})     = Just n
     go n (Coercion {}) = Just n
     go n (Var {})      = decrement n
-    go n (Tick _ e)    = go n e
-    go n (Cast e _)    = go n e
+    go n (Tick _ e')    = go n e'
+    go n (Cast e'' _)    = go n e''
     go n (App f a) | Just n' <- go n a = go n' f
     go n (Lit lit) | litIsDupable platform lit = decrement n
     go _ _ = Nothing
@@ -1911,24 +1911,24 @@ exprIsCheapX :: CheapAppFun -> Bool -> CoreExpr -> Bool
 exprIsCheapX ok_app expandable e
   = ok e
   where
-    ok e = go 0 e
+    ok e' = go 0 e'
 
     -- n is the number of value arguments
     go n (Var v)                      = ok_app v n
     go _ (Lit {})                     = True
     go _ (Type {})                    = True
     go _ (Coercion {})                = True
-    go n (Cast e _)                   = go n e
+    go n (Cast e'' _)                   = go n e''
     go n (Case scrut _ _ alts)        = not expandable && ok scrut &&
                                         and [ go n rhs | Alt _ _ rhs <- alts ]
-    go n (Tick t e) | tickishCounts t = False
-                    | otherwise       = go n e
-    go n (Lam x e)  | isRuntimeVar x  = n==0 || go (n-1) e
-                    | otherwise       = go n e
-    go n (App f e)  | isRuntimeArg e  = go (n+1) f && ok e
+    go n (Tick t e1) | tickishCounts t = False
+                    | otherwise       = go n e1
+    go n (Lam x e2)  | isRuntimeVar x  = n==0 || go (n-1) e2
+                    | otherwise       = go n e2
+    go n (App f e3)  | isRuntimeArg e3  = go (n+1) f && ok e3
                     | otherwise       = go n f
-    go n (Let (NonRec _ r) e)         = not expandable && go n e && ok r
-    go n (Let (Rec prs) e)            = not expandable && go n e && all (ok . snd) prs
+    go n (Let (NonRec _ r) e4)         = not expandable && go n e4 && ok r
+    go n (Let (Rec prs) e5)            = not expandable && go n e5 && all (ok . snd) prs
 
       -- Case: see Note [Case expressions are work-free]
       -- App, Let: see Note [Arguments and let-bindings exprIsCheapX]
@@ -1997,14 +1997,14 @@ isExpandableApp fn n_val_args
      -- If so we'll regard it as expandable; see Note [Expandable overloadings]
      all_args_are_preds = all_pred_args n_val_args (idType fn)
 
-     all_pred_args n_val_args ty
-       | n_val_args == 0
+     all_pred_args n_val_args' ty
+       | n_val_args' == 0
        = True
 
-       | Just (bndr, ty) <- splitPiTy_maybe ty
+       | Just (bndr, ty') <- splitPiTy_maybe ty
        = case bndr of
-           Named {}  -> all_pred_args n_val_args ty
-           Anon _ af -> isInvisibleFunArg af && all_pred_args (n_val_args-1) ty
+           Named {}  -> all_pred_args n_val_args' ty'
+           Anon _ af -> isInvisibleFunArg af && all_pred_args (n_val_args'-1) ty'
 
        | otherwise
        = False
@@ -2388,8 +2388,8 @@ canCollectArgsThroughTick
   :: Id -- ^ function at the head of the application
   -> GenTickish pass -- ^ tick we want to collect arguments past
   -> Bool
-canCollectArgsThroughTick id t
-  = tickishFloatable t || cantEtaReduceFun id
+canCollectArgsThroughTick id' t
+  = tickishFloatable t || cantEtaReduceFun id'
 
 -- | Can we eta-reduce the given function?
 -- See Note [Eta reduction soundness], criteria (B), (J), and (W).
@@ -2673,17 +2673,17 @@ exprIsHNFlike is_con is_con_unf rubbish_lit_result e
     is_hnf_like (Type _)         = True       -- Types are honorary Values;
                                               -- we don't mind copying them
     is_hnf_like (Coercion _)     = True       -- Same for coercions
-    is_hnf_like (Lam b e)        = isRuntimeVar b || is_hnf_like e
-    is_hnf_like (Tick tickish e) = not (tickishCounts tickish)
-                                   && is_hnf_like e
+    is_hnf_like (Lam b e')        = isRuntimeVar b || is_hnf_like e'
+    is_hnf_like (Tick tickish e'') = not (tickishCounts tickish)
+                                   && is_hnf_like e''
                                       -- See Note [exprIsHNF Tick]
-    is_hnf_like (Cast e _)       = is_hnf_like e
-    is_hnf_like (App e a)
-      | isValArg a               = app_is_value e [a]
-      | otherwise                = is_hnf_like e
-    is_hnf_like (Let _ e)        = is_hnf_like e  -- Lazy let(rec)s don't affect us
-    is_hnf_like (Case e b _ as)
-      | Just rhs <- isUnsafeEqualityCase e b as
+    is_hnf_like (Cast e1 _)       = is_hnf_like e1
+    is_hnf_like (App e2 a)
+      | isValArg a               = app_is_value e2 [a]
+      | otherwise                = is_hnf_like e2
+    is_hnf_like (Let _ e3)        = is_hnf_like e3  -- Lazy let(rec)s don't affect us
+    is_hnf_like (Case e4 b _ as)
+      | Just rhs <- isUnsafeEqualityCase e4 b as
       = is_hnf_like rhs
     is_hnf_like _                = False
 
@@ -2696,16 +2696,16 @@ exprIsHNFlike is_con is_con_unf rubbish_lit_result e
                                | otherwise  = app_is_value f as
     app_is_value _          _  = False
 
-    id_app_is_value id val_args
-      | Just dc <- isDataConWorkId_maybe id
+    id_app_is_value id' val_args
+      | Just dc <- isDataConWorkId_maybe id'
       , isUnaryClassDataCon  dc
       = all is_hnf_like val_args  -- Look through unary class data cons
       | otherwise
       -- See Note [exprIsHNF for function applications]
       --   for the specification and examples
-      = case compare (idArity id) (length val_args) of
-          EQ | is_con id ->      -- Saturated app of a DataCon/CONLIKE Id
-            case mb_str_marks id of
+      = case compare (idArity id') (length val_args) of
+          EQ | is_con id' ->      -- Saturated app of a DataCon/CONLIKE Id
+            case mb_str_marks id' of
               Just str_marks ->  -- with strict fields; see (SFC1) of Note [Strict fields in Core]
                 assert (val_args `equalLength` str_marks) $
                 fields_hnf str_marks
@@ -2724,7 +2724,7 @@ exprIsHNFlike is_con is_con_unf rubbish_lit_result e
         -- PAP: Check unlifted val_args
         args_hnf             = all2Prefix check_arg   val_arg_tys           val_args
 
-        val_arg_tys = splitUninstantiatedValArgTys (idType id)
+        val_arg_tys = splitUninstantiatedValArgTys (idType id')
           -- val_arg_tys = map exprType val_args, but much less costly.
           -- The obvious definition regresses T16577 by 30% so we don't do it.
 
@@ -2742,8 +2742,8 @@ exprIsHNFlike is_con is_con_unf rubbish_lit_result e
           | otherwise                = True
           -- isMarkedStrict: Respect Note [Strict fields in Core]
 
-        mb_str_marks id
-          | Just dc <- isDataConWorkId_maybe id
+        mb_str_marks id''
+          | Just dc <- isDataConWorkId_maybe id''
           , not (isLazyDataConRep dc)
           = Just (dataConRepStrictness dc)
           | otherwise
@@ -2973,11 +2973,11 @@ cheapEqExpr' ignoreTick e1 e2
     go (Type t1)  (Type t2)        = t1 `eqType` t2
     go (Coercion c1) (Coercion c2) = c1 `eqCoercion` c2
     go (App f1 a1) (App f2 a2)     = f1 `go` f2 && a1 `go` a2
-    go (Cast e1 t1) (Cast e2 t2)   = e1 `go` e2 && t1 `eqCoercion` t2
+    go (Cast e1' t1) (Cast e2' t2)   = e1' `go` e2' && t1 `eqCoercion` t2
 
-    go (Tick t1 e1) e2 | ignoreTick t1 = go e1 e2
-    go e1 (Tick t2 e2) | ignoreTick t2 = go e1 e2
-    go (Tick t1 e1) (Tick t2 e2) = t1 == t2 && e1 `go` e2
+    go (Tick t1 e1'') e2'' | ignoreTick t1 = go e1'' e2''
+    go e3 (Tick t2 e4) | ignoreTick t2 = go e3 e4
+    go (Tick t1 e5) (Tick t2 e6) = t1 == t2 && e5 `go` e6
 
     go _ _ = False
 
@@ -3006,49 +3006,49 @@ eqTickish _ l r = l == r
 diffBinds :: Bool -> RnEnv2 -> [(Var, CoreExpr)] -> [(Var, CoreExpr)]
           -> ([SDoc], RnEnv2)
 diffBinds top env binds1 = go (length binds1) env binds1
- where go _    env []     []
-          = ([], env)
-       go _fuel env [] binds2
+ where go _    env'' []     []
+          = ([], env'')
+       go _fuel env1 [] binds2
           -- No binds remaining to compare on the left? Bail out early.
-          = (warn env [] binds2, env)
-       go _fuel env binds1 []
+          = (warn env1 [] binds2, env1)
+       go _fuel env2 binds1'' []
           -- No binds remaining to compare on the right? Bail out early.
-          = (warn env binds1 [], env)
-       go fuel env binds1@(bind1:_) binds2@(_:_)
+          = (warn env2 binds1'' [], env2)
+       go fuel env3 binds3@(bind1:_) binds2@(_:_)
           -- Iterated over all binds without finding a match? Then
           -- try speculatively matching binders by order.
           | fuel == 0
-          = if not $ env `inRnEnvL` fst bind1
-            then let env' = uncurry (rnBndrs2 env) $ unzip $
-                            zip (sort $ map fst binds1) (sort $ map fst binds2)
-                 in go (length binds1) env' binds1 binds2
+          = if not $ env3 `inRnEnvL` fst bind1
+            then let env' = uncurry (rnBndrs2 env3) $ unzip $
+                            zip (sort $ map fst binds3) (sort $ map fst binds2)
+                 in go (length binds3) env' binds3 binds2
             -- If we have already tried that, give up
-            else (warn env binds1 binds2, env)
-       go fuel env ((bndr1,expr1):binds1) binds2
+            else (warn env3 binds3 binds2, env3)
+       go fuel env4 ((bndr1,expr1):binds4) binds2
           | let matchExpr (bndr,expr) =
-                  (isTyVar bndr || not top || null (diffIdInfo env bndr bndr1)) &&
-                  null (diffExpr top (rnBndr2 env bndr1 bndr) expr1 expr)
+                  (isTyVar bndr || not top || null (diffIdInfo env4 bndr bndr1)) &&
+                  null (diffExpr top (rnBndr2 env4 bndr1 bndr) expr1 expr)
 
           , (binds2l, (bndr2,_):binds2r) <- break matchExpr binds2
-          = go (length binds1) (rnBndr2 env bndr1 bndr2)
-                binds1 (binds2l ++ binds2r)
+          = go (length binds4) (rnBndr2 env4 bndr1 bndr2)
+                binds4 (binds2l ++ binds2r)
           | otherwise -- No match, so push back (FIXME O(n^2))
-          = go (fuel-1) env (binds1++[(bndr1,expr1)]) binds2
+          = go (fuel-1) env4 (binds4++[(bndr1,expr1)]) binds2
 
        -- We have tried everything, but couldn't find a good match. So
        -- now we just return the comparison results when we pair up
        -- the binds in a pseudo-random order.
-       warn env binds1 binds2 =
-         concatMap (uncurry (diffBind env)) (zip binds1' binds2') ++
+       warn env5 binds5 binds2 =
+         concatMap (uncurry (diffBind env5)) (zip binds1' binds2') ++
          unmatched "unmatched left-hand:" (drop l binds1') ++
          unmatched "unmatched right-hand:" (drop l binds2')
-        where binds1' = sortBy (comparing fst) binds1
+        where binds1' = sortBy (comparing fst) binds5
               binds2' = sortBy (comparing fst) binds2
               l = min (length binds1') (length binds2')
        unmatched _   [] = []
        unmatched txt bs = [text txt $$ ppr (Rec bs)]
-       diffBind env (bndr1,expr1) (bndr2,expr2)
-         | ds@(_:_) <- diffExpr top env expr1 expr2
+       diffBind env6 (bndr1,expr1) (bndr2,expr2)
+         | ds@(_:_) <- diffExpr top env6 expr1 expr2
          = locBind "in binding" bndr1 bndr2 ds
          -- Special case for TyVar, which we checked were bound to the same types in
          -- diffExpr, but don't have any IdInfo we would panic if called diffIdInfo.
@@ -3057,7 +3057,7 @@ diffBinds top env binds1 = go (length binds1) env binds1
          | isTyVar bndr1 && isTyVar bndr2
          = []
          | otherwise
-         = diffIdInfo env bndr1 bndr2
+         = diffIdInfo env6 bndr1 bndr2
 
 -- | Finds differences between core expressions, modulo alpha and
 -- renaming. Setting @top@ means that the @IdInfo@ of bindings will be
@@ -3094,9 +3094,9 @@ diffExpr top env (Case e1 b1 t1 a1) (Case e2 b2 t2 a2)
     -- See Note [Empty case alternatives] in GHC.Data.TrieMap
   = diffExpr top env e1 e2 ++ concat (zipWith diffAlt a1 a2)
   where env' = rnBndr2 env b1 b2
-        diffAlt (Alt c1 bs1 e1) (Alt c2 bs2 e2)
+        diffAlt (Alt c1 bs1 e1') (Alt c2 bs2 e2')
           | c1 /= c2  = [text "alt-cons " <> ppr c1 <> text " /= " <> ppr c2]
-          | otherwise = diffExpr top (rnBndrs2 env' bs1 bs2) e1 e2
+          | otherwise = diffExpr top (rnBndrs2 env' bs1 bs2) e1' e2'
 diffExpr _  _ e1 e2
   = [fsep [ppr e1, text "/=", ppr e2]]
 
@@ -3262,7 +3262,7 @@ dumpIdInfoOfProgram dump_locals ppr_id_info binds = vcat (map printId ids)
   getIds (Rec bs)     = map fst bs
   -- By default only include full info for exported ids, unless we run in the verbose
   -- pprDebug mode.
-  printId id | isExportedId id || dump_locals = ppr id <> colon <+> (ppr_id_info (idInfo id))
+  printId id' | isExportedId id' || dump_locals = ppr id' <> colon <+> (ppr_id_info (idInfo id'))
              | otherwise       = empty
 
 {-
@@ -3392,15 +3392,15 @@ mkStrictFieldSeqs args rhs =
     where
       case_ty = exprType rhs
       addEval :: (Id,StrictnessMark) -> (CoreExpr) -> (CoreExpr)
-      addEval (arg_id,arg_cbv) (rhs)
+      addEval (arg_id,arg_cbv) (rhs')
         -- Argument representing strict field.
         | isMarkedStrict arg_cbv
         , wantCbvForId arg_id
         -- Make sure to remove unfoldings here to avoid the simplifier dropping those for OtherCon[] unfoldings.
-        = Case (Var $! zapIdUnfolding arg_id) arg_id case_ty ([Alt DEFAULT [] rhs])
+        = Case (Var $! zapIdUnfolding arg_id) arg_id case_ty ([Alt DEFAULT [] rhs'])
         -- Normal argument
         | otherwise = do
-          rhs
+          rhs'
 
 {- Note [Which Ids should be strictified]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

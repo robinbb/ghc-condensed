@@ -41,7 +41,7 @@ gApplyQ :: Data a => [GQ r] -> a -> [r]
 gApplyQ qs t = reverse (snd (gfoldlQ k z t))
     where
       k :: ([GQ r], [r]) -> GenericQ ([GQ r], [r])
-      k (GQ q : qs, rs) child = (qs, q child : rs)
+      k (GQ q : qs', rs) child = (qs', q child : rs)
       k _ _ = error "k: unexpected arguments"
       z = (qs, [])
 
@@ -82,7 +82,7 @@ gApplyQ' qs t = reverse (snd (gfoldlQ k z t))
     where
       z = (qs, [])
       k :: ([XQ r], [r]) -> GenericQ ([XQ r], [r])
-      k (XQ q : qs, rs) child = (qs, q' child : rs)
+      k (XQ q : qs', rs) child = (qs', q' child : rs)
         where
           q' = error "Twin mismatch" `extQ` q
       k _ _ = error "k: unexpected arguments"

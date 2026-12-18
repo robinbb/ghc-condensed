@@ -58,8 +58,8 @@ getChecker params list = Checker {
     }
   where
     shell = shellType params
-    include (ForShell list a) = do
-        guard $ shell `elem` list
+    include (ForShell list' a) = do
+        guard $ shell `elem` list'
         return a
 
 checker params = getChecker params checks

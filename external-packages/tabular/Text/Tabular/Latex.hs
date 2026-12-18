@@ -26,7 +26,7 @@ renderUsing cols fr fc f (Table rh ch cells) =
          : [ addTableNl header
            , hline
            , (concatMap (either vAttr addTableNl) $
-              flattenHeader $ fmap row $ zipHeader [] cells $ fmap fr rh)
+              flattenHeader $ fmap row' $ zipHeader [] cells $ fmap fr rh)
            , "\\end{tabular}" ]
  where
   ch2 = Group DoubleLine [(Header ""),fmap fc ch]
@@ -34,7 +34,7 @@ renderUsing cols fr fc f (Table rh ch cells) =
          $ zipHeader "" cols ch2
   header = texCols . map label . headerContents $ ch2
   --
-  row (cs,h) = texCols $ label h : map f cs
+  row' (cs,h) = texCols $ label h : map f cs
   texCols  = concat . intersperse " & "
 
 

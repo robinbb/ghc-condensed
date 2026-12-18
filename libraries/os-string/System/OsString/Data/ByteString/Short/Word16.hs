@@ -5,7 +5,7 @@
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE TupleSections #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing -fexpose-all-unfoldings #-}
+{-# OPTIONS_GHC -fexpose-all-unfoldings #-}
 
 -- |
 -- Module      :  System.OsString.Data.ByteString.Short.Word16

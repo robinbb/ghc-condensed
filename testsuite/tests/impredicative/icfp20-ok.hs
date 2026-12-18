@@ -34,7 +34,7 @@ auto3 :: SId -> b -> b
 auto3 x = id x
 
 poly :: SId -> (Int,Bool)
-poly f = (f (3::Int), f True)
+poly f' = (f' (3::Int), f' True)
 
 f :: (a->a) -> [a] -> a
 f g xs = g (maybe (error "head: empty list") NE.head (NE.nonEmpty xs))
@@ -43,10 +43,10 @@ inc :: Int -> Int
 inc x = x+1
 
 app :: (a->b) -> a -> b
-app f x = f x
+app f' x = f' x
 
 revapp :: a -> (a->b) -> b
-revapp x f = f x
+revapp x f' = f' x
 
 a3 = choose [] ids
 a5 = id auto

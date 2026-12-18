@@ -58,12 +58,12 @@ withThreadsBoth act1 act2 = do
     parent <- myThreadId
     ignore <- newVar False
     mask $ \unmask -> do
-        t1 <- forkIOWithUnmask $ \unmask -> do
-            res1 :: Either SomeException a <- try $ unmask act1
+        t1 <- forkIOWithUnmask $ \unmask' -> do
+            res1 :: Either SomeException a <- try $ unmask' act1
             unlessM (readVar ignore) $ whenLeft res1 $ throwTo parent
             signalBarrier bar1 res1
-        t2 <- forkIOWithUnmask $ \unmask -> do
-            res2 :: Either SomeException b <- try $ unmask act2
+        t2 <- forkIOWithUnmask $ \unmask'' -> do
+            res2 :: Either SomeException b <- try $ unmask'' act2
             unlessM (readVar ignore) $ whenLeft res2 $ throwTo parent
             signalBarrier bar2 res2
         res :: Either SomeException (a,b) <- try $ unmask $ do

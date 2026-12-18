@@ -43,14 +43,14 @@ import Data.Maybe ( mapMaybe, listToMaybe, catMaybes, maybeToList )
 -- | Build a PrimOp Id
 mkPrimOpId :: PrimOp -> Id
 mkPrimOpId prim_op
-  = id
+  = id'
   where
     (tyvars,arg_tys,res_ty, arity, strict_sig) = primOpSig prim_op
     ty   = mkForAllTys tyvars (mkVisFunTysMany arg_tys res_ty)
     name = mkWiredInName gHC_PRIM (primOpOcc prim_op)
                          (mkPrimOpIdUnique (primOpTag prim_op))
-                         (AnId id) UserSyntax
-    id   = mkGlobalId (PrimOpId prim_op conc_tvs) name ty info
+                         (AnId id') UserSyntax
+    id'   = mkGlobalId (PrimOpId prim_op conc_tvs) name ty info
 
     conc_tvs = computePrimOpConcTyVarsFromType name tyvars arg_tys res_ty
 
@@ -144,8 +144,8 @@ positiveKindPos_maybe tv ty
     recur (pos, scaled_ty)
       = mkArgPos pos <$> negativeKindPos_maybe tv (scaledThing scaled_ty)
     -- (assumes we don't have any function types nested inside other types)
-    finish ty
-      | tv `elemVarSet` tyCoVarsOfType (typeKind ty)
+    finish ty'
+      | tv `elemVarSet` tyCoVarsOfType (typeKind ty')
       = Just Top
       | otherwise
       = Nothing

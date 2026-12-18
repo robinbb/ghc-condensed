@@ -8,8 +8,8 @@ main = do
   h <- openFile testfile WriteMode
   hPutStr h "Hello"
   hClose h
-  h <- openFile testfile AppendMode
-  hPutStr h " World!"
-  hClose h
+  h' <- openFile testfile AppendMode
+  hPutStr h' " World!"
+  hClose h'
   s <- readFile testfile
   putStrLn s

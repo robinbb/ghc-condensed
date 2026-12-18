@@ -155,8 +155,8 @@ instance (Fractional a, Show a) => Show (Colour a) where
 
 instance (Fractional a, Read a) => Read (Colour a) where
   readsPrec d r = readParen (d > app_prec)
-                  (\r -> [(Data.Colour.SRGB.Linear.rgb r0 g0 b0,t)
-                         |(name,s) <- mylex r
+                  (\r' -> [(Data.Colour.SRGB.Linear.rgb r0 g0 b0,t)
+                         |(name,s) <- mylex r'
                          ,name `elem` [linearConstructorName
                                       ,linearConstructorQualifiedName]
                          ,(r0,s0) <- readsPrec (app_prec+1) s
@@ -183,8 +183,8 @@ instance (Fractional a, Show a, Eq a) => Show (AlphaColour a) where
 instance (Fractional a, Read a) => Read (AlphaColour a) where
   readsPrec d r = [(transparent,s)|("transparent",s) <- lex r]
                ++ readParen (d > infix_prec)
-                  (\r -> [(c `withOpacity` o,s)
-                         |(c,r0) <- readsPrec (infix_prec+1) r
+                  (\r' -> [(c `withOpacity` o,s)
+                         |(c,r0) <- readsPrec (infix_prec+1) r'
                          ,("`",r1) <- lex r0
                          ,("withOpacity",r2) <- lex r1
                          ,("`",r3) <- lex r2

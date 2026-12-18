@@ -88,7 +88,7 @@ line characters in \prog{s}.
 >                    where
 >                    (start, rest1)         =  split_num n s
 >                    (next,  rest)          =  span (not . isSpace) rest1
->                    split_num 0 s          =  ("", s)
+>                    split_num 0 s'          =  ("", s')
 >                    split_num _ ""         =  ("", "")
 >                    split_num _ ('\n':cs)  =  ("", ' ':cs)
 >                    split_num m (c:cs)     =  (c:cs', cs'')

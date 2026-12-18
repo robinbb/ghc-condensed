@@ -317,9 +317,9 @@ determineShell fallbackShell t = fromMaybe Bash $
   where
     shellString = getCandidate t
     getCandidate :: Token -> String
-    getCandidate t@T_Script {} = fromShebang t
+    getCandidate t'@T_Script {} = fromShebang t'
     getCandidate (T_Annotation _ annotations s) =
-        headOrDefault (fromShebang s) [s | ShellOverride s <- annotations]
+        headOrDefault (fromShebang s) [s' | ShellOverride s' <- annotations]
     getCandidate _ = error "getCandidate: unexpected argument"
     fromShebang (T_Script _ (T_Literal _ s) _) = executableFromShebang s
     fromShebang _ = error "fromShebang: unexpected argument"
@@ -330,12 +330,12 @@ getParentTree :: Token -> Map.Map Id Token
 getParentTree t =
     snd $ execState (doStackAnalysis pre post t) ([], Map.empty)
   where
-    pre t = modify (first ((:) t))
-    post t = do
-        (x, map) <- get
+    pre t' = modify (first ((:) t'))
+    post t'' = do
+        (x, map') <- get
         case x of
-          _:rest -> case rest of []    -> put (rest, map)
-                                 (x:_) -> put (rest, Map.insert (getId t) x map)
+          _:rest -> case rest of []    -> put (rest, map')
+                                 (x':_) -> put (rest, Map.insert (getId t'') x' map')
           _ -> error "post: unexpected value"
 
 -- Given a root node, make a map from Id to Token
@@ -343,7 +343,7 @@ getTokenMap :: Token -> Map.Map Id Token
 getTokenMap t =
     execState (doAnalysis f t) Map.empty
   where
-    f t = modify (Map.insert (getId t) t)
+    f t' = modify (Map.insert (getId t') t')
 
 
 -- Is this token in a quoting free context? (i.e. would variable expansion split)
@@ -362,15 +362,15 @@ isQuoteFreeNode strict shell tree t =
         (fromMaybe False $ msum $ map isQuoteFreeContext $ NE.tail $ getPath tree t)
   where
     -- Is this node self-quoting in itself?
-    isQuoteFreeElement t =
-        case t of
+    isQuoteFreeElement t' =
+        case t' of
             T_Assignment id _ _ _ _ -> assignmentIsQuoting id
             T_FdRedirect {}         -> True
             _                       -> False
 
     -- Are any subnodes inherently self-quoting?
-    isQuoteFreeContext t =
-        case t of
+    isQuoteFreeContext t'' =
+        case t'' of
             TC_Nullary _ DoubleBracket _    -> return True
             TC_Unary _ DoubleBracket _ _    -> return True
             TC_Binary _ DoubleBracket _ _ _ -> return True
@@ -423,8 +423,8 @@ getClosestCommand :: Map.Map Id Token -> Token -> Maybe Token
 getClosestCommand tree t =
     findFirst findCommand $ NE.toList $ getPath tree t
   where
-    findCommand t =
-        case t of
+    findCommand t' =
+        case t' of
             T_Redirecting {} -> return True
             T_Script {}      -> return False
             _                -> Nothing
@@ -484,17 +484,17 @@ tokenIsJustCommandOutput t = case t of
 getVariableFlow params t =
     reverse $ execState (doStackAnalysis startScope endScope t) []
   where
-    startScope t =
-        let scopeType = leadType params t
+    startScope t' =
+        let scopeType = leadType params t'
         in do
             when (scopeType /= NoneScope) $ modify (StackScope scopeType:)
-            when (assignFirst t) $ setWritten t
+            when (assignFirst t') $ setWritten t'
 
-    endScope t =
-        let scopeType = leadType params t
+    endScope t'' =
+        let scopeType = leadType params t''
         in do
-            setRead t
-            unless (assignFirst t) $ setWritten t
+            setRead t''
+            unless (assignFirst t'') $ setWritten t''
             when (scopeType /= NoneScope) $ modify (StackScopeEnd:)
 
     assignFirst T_ForIn {}    = True
@@ -502,12 +502,12 @@ getVariableFlow params t =
     assignFirst (T_BatsTest {}) = True
     assignFirst _             = False
 
-    setRead t =
-        let read    = getReferencedVariables (parentMap params) t
+    setRead t1 =
+        let read    = getReferencedVariables (parentMap params) t1
         in mapM_ (\v -> modify (Reference v:)) read
 
-    setWritten t =
-        let written = getModifiedVariables t
+    setWritten t2 =
+        let written = getModifiedVariables t2
         in mapM_ (\v -> modify (Assignment v:)) written
 
 
@@ -586,16 +586,16 @@ getModifiedVariables t =
 
         --Points to 'for' rather than variable
         T_ForIn _ str [] _ -> [(t, t, str, DataString SourceExternal)]
-        T_ForIn _ str words _ -> [(t, t, str, DataString $ SourceFrom words)]
-        T_SelectIn _ str words _ -> [(t, t, str, DataString $ SourceFrom words)]
+        T_ForIn _ str words' _ -> [(t, t, str, DataString $ SourceFrom words')]
+        T_SelectIn _ str words'' _ -> [(t, t, str, DataString $ SourceFrom words'')]
         _ -> []
   where
     markAsChecked place token = mapMaybe (f place) $ getWordParts token
-    f place t = case t of
+    f place t' = case t' of
             T_DollarBraced _ _ l ->
                 let str = getBracedReference $ concat $ oversimplify l in do
                     guard $ isVariableName str
-                    return (place, t, str, DataString SourceChecked)
+                    return (place, t', str, DataString SourceChecked)
             _ -> Nothing
 
 
@@ -613,7 +613,7 @@ getReferencedVariableCommand base@(T_SimpleCommand _ _ (T_NormalWord _ (T_Litera
             else []
         "trap" ->
             case rest of
-                head:_ -> map (\x -> (base, head, x)) $ getVariablesFromLiteralToken head
+                head:_ -> map (\x' -> (base, head, x')) $ getVariablesFromLiteralToken head
                 _ -> []
         "alias" -> [(base, token, name) | token <- rest, name <- getVariablesFromLiteralToken token]
         _ -> []
@@ -728,44 +728,44 @@ getModifiedVariableCommand base@(T_SimpleCommand id cmdPrefix (T_NormalWord _ (T
             else [(base, token, var, DataString $ SourceFrom [stripEqualsFrom token])]
         where var = takeWhile isVariableChar $ dropWhile (`elem` "+-") $ concat $ oversimplify token
 
-    getSetParams (t:_:rest) | getLiteralString t == Just "-o" = getSetParams rest
-    getSetParams (t:rest) =
+    getSetParams (t:_:rest') | getLiteralString t == Just "-o" = getSetParams rest'
+    getSetParams (t:rest'') =
         let s = getLiteralString t in
             case s of
-                Just "--"    -> return rest
-                Just ('-':_) -> getSetParams rest
-                _            -> return (t:fromMaybe [] (getSetParams rest))
+                Just "--"    -> return rest''
+                Just ('-':_) -> getSetParams rest''
+                _            -> return (t:fromMaybe [] (getSetParams rest''))
     getSetParams [] = Nothing
 
     getPrintfVariable list = getFlagAssignedVariable "v" (SourceFrom list) $ getBsdOpts "v:" list
     getWaitVariable   list = getFlagAssignedVariable "p" SourceInteger     $ return $ getGenericOpts list
 
     getFlagAssignedVariable str dataSource maybeFlags = do
-        flags <- maybeFlags
-        (_, (_, value)) <- find ((== str) . fst) flags
+        flags' <- maybeFlags
+        (_, (_, value)) <- find ((== str) . fst) flags'
         variableName <- getLiteralStringExt (const $ return "!") value
         let (baseName, index) = span (/= '[') variableName
         return (base, value, baseName, (if null index then DataString else DataArray) dataSource)
 
     -- mapfile has some curious syntax allowing flags plus 0..n variable names
     -- where only the first non-option one is used if any.
-    getMapfileArray base rest = parseArgs `mplus` fallback
+    getMapfileArray base' rest1 = parseArgs `mplus` fallback
       where
         parseArgs :: Maybe (Token, Token, String, DataType)
         parseArgs = do
-            args <- getGnuOpts "d:n:O:s:u:C:c:t" rest
+            args <- getGnuOpts "d:n:O:s:u:C:c:t" rest1
             case [y | ("",(_,y)) <- args] of
                 [] ->
-                    return (base, base, "MAPFILE", DataArray SourceExternal)
-                first:_ -> do
-                    name <- getLiteralString first
+                    return (base', base', "MAPFILE", DataArray SourceExternal)
+                first':_ -> do
+                    name <- getLiteralString first'
                     guard $ isVariableName name
-                    return (base, first, name, DataArray SourceExternal)
+                    return (base', first', name, DataArray SourceExternal)
         -- If arg parsing fails (due to bad or new flags), get the last variable name
         fallback :: Maybe (Token, Token, String, DataType)
         fallback = do
-            (name, token) <- listToMaybe . mapMaybe f $ reverse rest
-            return (base, token, name, DataArray SourceExternal)
+            (name, token) <- listToMaybe . mapMaybe f $ reverse rest1
+            return (base', token, name, DataArray SourceExternal)
         f arg = do
             name <- getLiteralString arg
             guard $ isVariableName name
@@ -793,7 +793,7 @@ getVariableForTestDashV t = do
     -- in a non-constant expression (while filtering out foo$x[$y])
     toStr _ = return "\0"
 
-getReferencedVariables parents t =
+getReferencedVariables parents' t =
     case t of
         T_DollarBraced _ _ l -> let str = concat $ oversimplify l in
             (t, t, getBracedReference str) :
@@ -839,8 +839,8 @@ getReferencedVariables parents t =
             str <- getVariableForTestDashV token
             return (context, token, getBracedReference str)
 
-    isArithmeticAssignment t = case getPath parents t of
-        _ NE.:| TA_Assignment _ "=" lhs _ :_ -> lhs == t
+    isArithmeticAssignment t' = case getPath parents' t' of
+        _ NE.:| TA_Assignment _ "=" lhs _ :_ -> lhs == t'
         _                                  -> False
 
 isDereferencingBinaryOp = (`elem` ["-eq", "-ne", "-lt", "-le", "-gt", "-ge"])
@@ -891,10 +891,10 @@ filterByAnnotation asSpec params =
   where
     shouldIgnore note =
         any (shouldIgnoreFor (getCode note)) $
-            getPath parents (T_Bang $ tcId note)
+            getPath parents' (T_Bang $ tcId note)
     shouldIgnoreFor _ T_Include {} = not $ asCheckSourced asSpec
     shouldIgnoreFor code t = isAnnotationIgnoringCode code t
-    parents = parentMap params
+    parents' = parentMap params
     getCode = cCode . tcComment
 
 shouldIgnoreCode params code t =
@@ -942,9 +942,9 @@ isTestCommand t =
     case t of
         T_Condition {} -> True
         T_SimpleCommand {} -> t `isCommand` "test"
-        T_Redirecting _ _ t -> isTestCommand t
-        T_Annotation _ _ t -> isTestCommand t
-        T_Pipeline _ _ [t] -> isTestCommand t
+        T_Redirecting _ _ t' -> isTestCommand t'
+        T_Annotation _ _ t'' -> isTestCommand t''
+        T_Pipeline _ _ [t1] -> isTestCommand t1
         _ -> False
 
 return []

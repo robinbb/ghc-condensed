@@ -141,16 +141,16 @@ tcMatchPats match_ctxt pats pat_tys thing_inside
              -- We will call tcMatchPats with
              --   pats = [x, @p]
              --   pat_tys = [Int, @a, @b]
-             loop [] pat_tys
-               = assertPpr (not (any isVisibleExpPatType pat_tys)) (ppr pats $$ ppr pat_tys) $
+             loop [] pat_tys'
+               = assertPpr (not (any isVisibleExpPatType pat_tys')) (ppr pats $$ ppr pat_tys') $
                  do { res <- setErrCtxt err_ctxt thing_inside
                     ; return ([], res) }
 
              -- ExpForAllPat: expecting a type pattern
-             loop all_pats@(pat : pats) (ExpForAllPatTy (Bndr tv vis) : pat_tys)
+             loop all_pats@(pat : pats') (ExpForAllPatTy (Bndr tv vis) : pat_tys'')
                | isVisibleForAllTyFlag vis
                = do { (_p, (ps, res)) <- tc_forall_lpat tv penv pat $
-                                         loop pats pat_tys
+                                         loop pats' pat_tys''
 
                     ; return (ps, res) }
                     -- This VisPat is Erased.
@@ -166,11 +166,11 @@ tcMatchPats match_ctxt pats pat_tys thing_inside
                , Invisible spec <- vis
                , pat_spec == spec
                = do { (_p, (ps, res)) <- tc_ty_pat tp tv $
-                                         loop pats pat_tys
+                                         loop pats' pat_tys''
                     ; return (ps, res) }
 
                | otherwise  -- Discard invisible pat_ty
-               = loop all_pats pat_tys
+               = loop all_pats pat_tys''
 
              -- This case handles the user error when an InvisPat is used
              -- without a corresponding invisible (Specified) forall in the type
@@ -188,14 +188,14 @@ tcMatchPats match_ctxt pats pat_tys thing_inside
 
              -- ExpFunPatTy: expecting a value pattern
              -- tc_lpat will error if it sees a @t type pattern
-             loop (pat : pats) (ExpFunPatTy pat_ty : pat_tys)
+             loop (pat : pats'') (ExpFunPatTy pat_ty : pat_tys1)
                = do { (p, (ps, res)) <- tc_lpat pat_ty penv pat $
-                                        loop pats pat_tys
+                                        loop pats'' pat_tys1
                     ; return (p : ps, res) }
                     -- This VisPat is Retained.
                     -- See Note [Invisible binders in functions] in GHC.Hs.Pat
 
-             loop pats@(_:_) [] = pprPanic "tcMatchPats" (ppr pats)
+             loop pats1@(_:_) [] = pprPanic "tcMatchPats" (ppr pats1)
                     -- Failure of PRECONDITION
 
        ; loop pats pat_tys }
@@ -343,9 +343,9 @@ tcPatBndr penv@(PE { pe_ctxt = LetPat { pc_lvl    = bind_lvl
 
 tcPatBndr _ bndr_name pat_ty
   = do { let pat_mult = scaledMult pat_ty
-       ; pat_ty <- expTypeToType (scaledThing pat_ty)
-       ; traceTc "tcPatBndr(not let)" (ppr bndr_name $$ ppr pat_ty)
-       ; return (idHsWrapper, mkLocalIdOrCoVar bndr_name pat_mult pat_ty) }
+       ; pat_ty' <- expTypeToType (scaledThing pat_ty)
+       ; traceTc "tcPatBndr(not let)" (ppr bndr_name $$ ppr pat_ty')
+       ; return (idHsWrapper, mkLocalIdOrCoVar bndr_name pat_mult pat_ty') }
                -- We should not have "OrCoVar" here, this is a bug (#17545)
                -- Whether or not there is a sig is irrelevant,
                -- as this is local
@@ -439,22 +439,22 @@ type Checker inp out =  forall r.
                               )
 
 tcMultiple_ :: Checker inp () -> PatEnv -> [inp] -> TcM r -> TcM r
-tcMultiple_ tc_pat penv args thing_inside
-  = do { (_, res) <- tcMultiple tc_pat penv args thing_inside
+tcMultiple_ tc_pat' penv args thing_inside
+  = do { (_, res) <- tcMultiple tc_pat' penv args thing_inside
        ; return res }
 
 tcMultiple :: Checker inp out -> Checker [inp] [out]
-tcMultiple tc_pat penv args thing_inside
+tcMultiple tc_pat' penv args thing_inside
   = do  { err_ctxt <- getErrCtxt
         ; let loop []
                 = do { res <- thing_inside
                      ; return ([], res) }
 
-              loop (arg:args)
+              loop (arg:args')
                 = do { (p', (ps', res))
-                                <- tc_pat penv arg $
+                                <- tc_pat' penv arg $
                                    setErrCtxt err_ctxt $
-                                   loop args
+                                   loop args'
                 -- setErrCtxt: restore context before doing the next pattern
                 -- See Note [Nesting] above
 
@@ -465,11 +465,11 @@ tcMultiple tc_pat penv args thing_inside
 --------------------
 tc_lpat :: Scaled ExpSigmaTypeFRR -- ^ expected type (FRR because of Note [Patterns & FixedRuntimeRep])
         -> Checker (LPat GhcRn) (LPat GhcTc)
-tc_lpat pat_ty penv (L span pat) thing_inside
-  = setSrcSpanA span $
-    do  { (pat', res) <- maybeWrapPatCtxt (locA span) pat (tc_pat pat_ty penv pat)
+tc_lpat pat_ty penv (L span' pat) thing_inside
+  = setSrcSpanA span' $
+    do  { (pat', res) <- maybeWrapPatCtxt (locA span') pat (tc_pat pat_ty penv pat)
                                           thing_inside
-        ; return (L span pat', res) }
+        ; return (L span' pat', res) }
 
 tc_lpats :: [Scaled ExpSigmaTypeFRR] -- ^ expected types (FRR because of Note [Patterns & FixedRuntimeRep])
          -> Checker [LPat GhcRn] [LPat GhcTc]
@@ -485,11 +485,11 @@ checkManyPattern reason pat pat_ty = tcSubMult (NonLinearPatternOrigin reason pa
 
 
 tc_forall_lpat :: TcTyVar -> Checker (LPat GhcRn) (LPat GhcTc)
-tc_forall_lpat tv penv (L span pat) thing_inside
-  = setSrcSpanA span $
-    do  { (pat', res) <- maybeWrapPatCtxt (locA span) pat (tc_forall_pat tv penv pat)
+tc_forall_lpat tv penv (L span' pat) thing_inside
+  = setSrcSpanA span' $
+    do  { (pat', res) <- maybeWrapPatCtxt (locA span') pat (tc_forall_pat tv penv pat)
                                           thing_inside
-        ; return (L span pat', res) }
+        ; return (L span' pat', res) }
 
 tc_forall_pat :: TcTyVar -> Checker (Pat GhcRn) (Pat GhcTc)
 tc_forall_pat tv penv (ParPat x lpat) thing_inside
@@ -635,11 +635,11 @@ tc_pat scaled_exp_pat_ty@(Scaled w_pat exp_pat_ty) penv ps_pat thing_inside =
   case ps_pat of
 
     VarPat x (L l name) -> do
-      { (wrap, id) <- tcPatBndr penv name scaled_exp_pat_ty
+      { (wrap, id') <- tcPatBndr penv name scaled_exp_pat_ty
       ; res <- tcCheckUsage name w_pat $
-               tcExtendIdEnv1 name id thing_inside
+               tcExtendIdEnv1 name id' thing_inside
       ; pat_ty <- readExpType exp_pat_ty
-      ; return (mkHsWrapPat wrap (VarPat x (L l id)) pat_ty, res) }
+      ; return (mkHsWrapPat wrap (VarPat x (L l id')) pat_ty, res) }
 
     ParPat x pat -> do
       { (pat', res) <- tc_lpat scaled_exp_pat_ty penv pat thing_inside
@@ -1116,7 +1116,7 @@ tcDataConPat (L con_span con_name) data_con pat_ty_scaled
                   -- that the instantiated type is well-kinded
 
         ; let mc = case pe_ctxt penv of
-                     LamPat mc -> mc
+                     LamPat mc' -> mc'
                      LetPat {} -> PatBindRhs
         ; skol_info <- mkSkolemInfo (PatSkol (RealDataCon data_con) mc)
         ; (tenv, ex_tvs') <- tcInstSuperSkolTyVarsX skol_info tenv1 ex_tvs
@@ -1276,8 +1276,8 @@ tcPatSynPat (L con_span con_name) pat_syn pat_ty penv arg_pats thing_inside
                                  , cpt_wrap  = req_wrap
                                  }
                                }
-        ; pat_ty <- readExpType (scaledThing pat_ty)
-        ; return (mkHsWrapPat wrap res_pat pat_ty, res) }
+        ; pat_ty' <- readExpType (scaledThing pat_ty)
+        ; return (mkHsWrapPat wrap res_pat pat_ty', res) }
 
 -- | The context to report to the user when one value argument of a constructor
 -- pattern is found not to have a fixed 'RuntimeRep'.
@@ -1370,10 +1370,10 @@ matchExpectedPatTy :: (TcRhoType -> TcM (TcCoercionN, a))
 -- See Note [Matching polytyped patterns]
 -- Returns a wrapper : pat_ty ~R inner_ty
 matchExpectedPatTy inner_match (PE { pe_orig = orig }) pat_ty
-  = do { pat_ty <- expTypeToType pat_ty
-       ; (wrap, pat_rho) <- topInstantiate orig pat_ty
+  = do { pat_ty' <- expTypeToType pat_ty
+       ; (wrap, pat_rho) <- topInstantiate orig pat_ty'
        ; (co, res) <- inner_match pat_rho
-       ; traceTc "matchExpectedPatTy" (ppr pat_ty $$ ppr wrap)
+       ; traceTc "matchExpectedPatTy" (ppr pat_ty' $$ ppr wrap)
        ; return (mkWpCastN (mkSymCo co) <.> wrap, res) }
 
 ----------------------------
@@ -1613,7 +1613,7 @@ tcConValArgs con_like arg_tys penv con_args thing_inside = case con_args of
           unless (null bad_ps) failM
 
   InfixCon x p1 p2 -> do
-        { let (arg_ty1, arg_ty2) = case arg_tys of { [arg_ty1,arg_ty2] -> (arg_ty1, arg_ty2); _ -> panic "report_invis_arg_pats: unexpected value" }       -- This can't fail after splitConTyArgs
+        { let (arg_ty1, arg_ty2) = case arg_tys of { [arg_ty1',arg_ty2'] -> (arg_ty1', arg_ty2'); _ -> panic "report_invis_arg_pats: unexpected value" }       -- This can't fail after splitConTyArgs
         ; ([p1',p2'], res) <- tcMultiple (tcConArg con_like) penv
                                                   [(1,p1,arg_ty1),(2,p2,arg_ty2)]
                                                   thing_inside
@@ -1626,13 +1626,13 @@ tcConValArgs con_like arg_tys penv con_args thing_inside = case con_args of
     where
       tc_field :: Checker (LHsRecField GhcRn (LPat GhcRn))
                           (LHsRecField GhcTc (LPat GhcTc))
-      tc_field  penv
+      tc_field  penv'
                 (L l (HsFieldBind ann (L loc (FieldOcc rdr (L lr sel))) pat pun))
-                thing_inside
+                thing_inside'
         = do { sel'   <- tcLookupId sel
              ; (arg_pos, pat_ty) <- setSrcSpanA loc $ find_field_ty sel
                                             (occNameFS $ rdrNameOcc rdr)
-             ; (pat', res) <- tcConArg con_like penv (arg_pos, pat, pat_ty) thing_inside
+             ; (pat', res) <- tcConArg con_like penv' (arg_pos, pat, pat_ty) thing_inside'
              ; return (L l (HsFieldBind ann (L loc (FieldOcc rdr (L lr sel'))) pat'
                                                                         pun), res) }
       -- See Note [Omitted record fields and linearity]
@@ -1949,16 +1949,16 @@ See also Note [Typechecking pattern bindings] in GHC.Tc.Gen.Bind
 
 maybeWrapPatCtxt :: SrcSpan -> Pat GhcRn -> (TcM a -> TcM b) -> TcM a -> TcM b
 -- Not all patterns are worth pushing a context
-maybeWrapPatCtxt span pat tcm thing_inside
-  | not (worth_wrapping span pat) = tcm thing_inside
+maybeWrapPatCtxt span' pat tcm thing_inside
+  | not (worth_wrapping span' pat) = tcm thing_inside
   | otherwise                = addErrCtxt (PatCtxt pat) $ tcm $ popErrCtxt thing_inside
                                -- Remember to pop before doing thing_inside
   where
    worth_wrapping _ (VarPat {}) = False
    worth_wrapping _ (ParPat {}) = False
    worth_wrapping _ (AsPat {})  = False
-   worth_wrapping span _
-      | isGeneratedSrcSpan span = False -- cf. T12957a
+   worth_wrapping span'' _
+      | isGeneratedSrcSpan span'' = False -- cf. T12957a
    worth_wrapping _  _          = True
 
 -----------------------------------------------

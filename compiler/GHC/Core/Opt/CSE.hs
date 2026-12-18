@@ -425,7 +425,7 @@ cseBind toplevel env (Rec pairs)
     (env1, bndrs1) = addRecBinders toplevel env (map fst pairs)
     (env2, pairs') = mapAccumL do_one env1 (zip pairs bndrs1)
 
-    do_one env (pr, b1) = cse_bind toplevel env env pr b1
+    do_one env' (pr, b1) = cse_bind toplevel env' env' pr b1
 
 -- | Given a binding of @in_id@ to @in_rhs@, and a fresh name to refer
 -- to @in_id@ (@out_id@, created from addBinder or addRecBinders),
@@ -512,15 +512,15 @@ extendCSEnvWithBinding env in_id out_id rhs' cse_done
 -- | Given a binder `let x = e`, this function
 -- determines whether we should add `e -> x` to the cs_map
 noCSE :: InId -> Bool
-noCSE id
-  | isJoinId id                = no_cse  -- See Note [CSE for join points?]
+noCSE id'
+  | isJoinId id'                = no_cse  -- See Note [CSE for join points?]
   | isStableUserUnfolding  unf = no_cse  -- See Note [CSE for stable unfoldings]
   | user_activation_control    = no_cse  -- See Note [CSE for INLINE and NOINLINE]
   | otherwise = yes_cse
    where
-     unf = idUnfolding id
-     user_activation_control = not (isAlwaysActive (idInlineActivation id))
-                            && not (noUserInlineSpec (inlinePragmaSpec (idInlinePragma id)))
+     unf = idUnfolding id'
+     user_activation_control = not (isAlwaysActive (idInlineActivation id'))
+                            && not (noUserInlineSpec (inlinePragmaSpec (idInlinePragma id')))
      yes_cse = False
      no_cse  = True
 
@@ -773,10 +773,10 @@ combineAlts alts
        -- The (Just alt) is an alt where all fields are dead
     find_bndr_free_alt []
       = (Nothing, [])
-    find_bndr_free_alt (alt@(Alt _ bndrs _) : alts)
-      | all isDeadBinder bndrs = (Just alt, alts)
-      | otherwise              = case find_bndr_free_alt alts of
-                                   (mb_bf, alts) -> (mb_bf, alt:alts)
+    find_bndr_free_alt (alt@(Alt _ bndrs _) : alts')
+      | all isDeadBinder bndrs = (Just alt, alts')
+      | otherwise              = case find_bndr_free_alt alts' of
+                                   (mb_bf, alts'') -> (mb_bf, alt:alts'')
 
     identical_alt rhs1 (Alt _ _ rhs) = eqCoreExpr rhs1 rhs
        -- Even if this alt has binders, they will have been cloned

@@ -45,8 +45,8 @@ universeOn biplate x = builder f
         f :: (to -> t -> t) -> t -> t
         f cons nil = g cons nil (fst $ biplate x) nil
         g _ _ Zero res = res
-        g cons nil (One x) res = x `cons` g cons nil (fst $ uniplate x) res
-        g cons nil (Two x y) res = g cons nil x (g cons nil y res)
+        g cons nil (One x') res = x' `cons` g cons nil (fst $ uniplate x') res
+        g cons nil (Two x'' y) res = g cons nil x'' (g cons nil y res)
 
 
 -- | Return the children of a type. If @to == from@ then it returns the
@@ -57,8 +57,8 @@ childrenOn biplate x = builder f
         f :: (to -> t -> t) -> t -> t
         f cons nil = g cons nil (fst $ biplate x) nil
         g _ _ Zero res = res
-        g cons _ (One x) res = x `cons` res
-        g cons nil (Two x y) res = g cons nil x (g cons nil y res)
+        g cons _ (One x') res = x' `cons` res
+        g cons nil (Two x'' y) res = g cons nil x'' (g cons nil y res)
 
 
 -- ** Transformations

@@ -201,12 +201,12 @@ getCfgNodes m =
 
 -- | Is this block part of this graph?
 hasNode :: CFG -> BlockId -> Bool
-hasNode m node =
+hasNode m node' =
   -- Check the invariant that each node must exist in the first map or not at all.
-  assert (found || not (any (mapMember node) m))
+  assert (found || not (any (mapMember node') m))
   found
     where
-      found = mapMember node m
+      found = mapMember node' m
 
 
 
@@ -294,14 +294,14 @@ shortcutWeightMap cuts cfg
       -- A -> C and B -> C directly.
       normalised_cuts_st :: forall s . ST s (LabelMap (Maybe BlockId))
       normalised_cuts_st = do
-        (null :: Point s (Maybe BlockId)) <- fresh Nothing
+        (null' :: Point s (Maybe BlockId)) <- fresh Nothing
         let cuts_list = mapToList cuts
         -- Create a unification variable for each of the nodes in a rewrite
         cuts_vars <- traverse (\p -> (p,) <$> fresh (Just p)) (concatMap (\(a, b) -> [a] ++ maybe [] (:[]) b) cuts_list)
         let cuts_map = mapFromList cuts_vars :: LabelMap (Point s (Maybe BlockId))
         -- Then unify according to the rewrites in the cuts map
         mapM_ (\(from, to) -> expectJust (mapLookup from cuts_map)
-                              `union` expectJust (maybe (Just null) (flip mapLookup cuts_map) to) ) cuts_list
+                              `union` expectJust (maybe (Just null') (flip mapLookup cuts_map) to) ) cuts_list
         -- Then recover the unique representative, which is the result of following
         -- the chain to the end.
         mapM find cuts_map
@@ -343,14 +343,14 @@ shortcutWeightMap cuts cfg
 --              -> C    =>         -> C
 --
 addImmediateSuccessor :: Weights -> BlockId -> BlockId -> CFG -> CFG
-addImmediateSuccessor weights node follower cfg
-    = updateEdges . addWeightEdge node follower weight $ cfg
+addImmediateSuccessor weights node' follower cfg
+    = updateEdges . addWeightEdge node' follower weight $ cfg
     where
         weight = fromIntegral (uncondWeight weights)
-        targets = getSuccessorEdges cfg node
+        targets = getSuccessorEdges cfg node'
         successors = map fst targets :: [BlockId]
         updateEdges = addNewSuccs . remOldSuccs
-        remOldSuccs m = foldl' (flip (delEdge node)) m successors
+        remOldSuccs m = foldl' (flip (delEdge node')) m successors
         addNewSuccs m =
           foldl' (\m' (t,info) -> addEdge follower t info m') m targets
 
@@ -410,13 +410,13 @@ getTransitionSource :: BlockId -> BlockId -> CFG -> TransitionSource
 getTransitionSource from to cfg = transitionSource $ expectJust $ getEdgeInfo from to cfg
 
 reverseEdges :: CFG -> CFG
-reverseEdges cfg = mapFoldlWithKey (\cfg from toMap -> go (addNode cfg from) from toMap) mapEmpty cfg
+reverseEdges cfg = mapFoldlWithKey (\cfg' from toMap -> go (addNode cfg' from) from toMap) mapEmpty cfg
   where
     -- We must preserve nodes without outgoing edges!
     addNode :: CFG -> BlockId -> CFG
-    addNode cfg b = mapInsertWith mapUnion b mapEmpty cfg
+    addNode cfg'' b = mapInsertWith mapUnion b mapEmpty cfg''
     go :: CFG -> BlockId -> (LabelMap EdgeInfo) -> CFG
-    go cfg from toMap = mapFoldlWithKey (\cfg to info -> addEdge to from info cfg) cfg toMap  :: CFG
+    go cfg1 from toMap = mapFoldlWithKey (\cfg2 to info -> addEdge to from info cfg2) cfg1 toMap  :: CFG
 
 
 -- | Returns a unordered list of all edges with info
@@ -461,7 +461,7 @@ getSuccessors m bid
 
 pprEdgeWeights :: CFG -> SDoc
 pprEdgeWeights m =
-    let edges = sort $ infoEdgeList m :: [CfgEdge]
+    let edges' = sort $ infoEdgeList m :: [CfgEdge]
         printEdge (CfgEdge from to (EdgeInfo { edgeWeight = weight }))
             = text "\t" <> ppr from <+> text "->" <+> ppr to <>
               text "[label=\"" <> ppr weight <> text "\",weight=\"" <>
@@ -469,14 +469,14 @@ pprEdgeWeights m =
         --for the case that there are no edges from/to this node.
         --This should rarely happen but it can save a lot of time
         --to immediately see it when it does.
-        printNode node
-            = text "\t" <> ppr node <> text ";\n"
+        printNode node'
+            = text "\t" <> ppr node' <> text ";\n"
         getEdgeNodes (CfgEdge from to _) = [from,to]
-        edgeNodes = setFromList $ concatMap getEdgeNodes edges :: LabelSet
+        edgeNodes = setFromList $ concatMap getEdgeNodes edges' :: LabelSet
         nodes = filter (\n -> (not . setMember n) edgeNodes) . mapKeys $ mapFilter null m
     in
     text "digraph {\n" <>
-        (foldl' (<>) empty (map printEdge edges)) <>
+        (foldl' (<>) empty (map printEdge edges')) <>
         (foldl' (<>) empty (map printNode nodes)) <>
     text "}\n"
 
@@ -494,10 +494,10 @@ updateEdgeWeight f (from, to) cfg
 -- from to oldWeight => newWeight
 mapWeights :: (BlockId -> BlockId -> EdgeWeight -> EdgeWeight) -> CFG -> CFG
 mapWeights f cfg =
-  foldl' (\cfg (CfgEdge from to info) ->
+  foldl' (\cfg' (CfgEdge from to info) ->
             let oldWeight = edgeWeight info
                 newWeight = f from to oldWeight
-            in addEdge from to (info {edgeWeight = newWeight}) cfg)
+            in addEdge from to (info {edgeWeight = newWeight}) cfg')
           cfg (infoEdgeList cfg)
 
 
@@ -531,10 +531,10 @@ addNodesBetween weights m updates =
             text "updates" <+> ppr updates $$
             text "cfg:" <+> pprEdgeWeights m )
       updateWeight :: CFG -> (BlockId,BlockId,BlockId,EdgeInfo) -> CFG
-      updateWeight m (from,between,old,edgeInfo)
+      updateWeight m' (from,between,old,edgeInfo)
         = addEdge from between edgeInfo .
           addWeightEdge between old weight .
-          delEdge from old $ m
+          delEdge from old $ m'
 
 {-
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -620,15 +620,15 @@ getCfg platform weights graph =
         CmmBranch dest -> [mkEdge dest uncondWeight]
         CmmCondBranch cond t f l
           | l == Nothing ->
-              [mkEdge f condBranchWeight,   mkEdge t condBranchWeight]
+              [mkEdge' f condBranchWeight,   mkEdge' t condBranchWeight]
           | l == Just True ->
-              [mkEdge f unlikelyCondWeight, mkEdge t likelyCondWeight]
+              [mkEdge' f unlikelyCondWeight, mkEdge' t likelyCondWeight]
           | l == Just False ->
-              [mkEdge f likelyCondWeight,   mkEdge t unlikelyCondWeight]
+              [mkEdge' f likelyCondWeight,   mkEdge' t unlikelyCondWeight]
           where
-            mkEdgeInfo = -- pprTrace "Info" (ppr branchInfo <+> ppr cond)
+            mkEdgeInfo' = -- pprTrace "Info" (ppr branchInfo <+> ppr cond)
                          EdgeInfo (CmmSource branch branchInfo) . fromIntegral
-            mkEdge target weight = ((bid,target), mkEdgeInfo weight)
+            mkEdge' target weight = ((bid,target), mkEdgeInfo' weight)
             branchInfo =
               foldRegsUsed
                 (panic "GHC.CmmToAsm.CFG.getCfg: foldRegsUsed")
@@ -666,10 +666,10 @@ findBackEdges root cfg =
     map fst .
     filter (\x -> snd x == Backward) $ typedEdges
   where
-    edges = edgeList cfg :: [(BlockId,BlockId)]
+    edges' = edgeList cfg :: [(BlockId,BlockId)]
     getSuccs = getSuccessors cfg :: BlockId -> [BlockId]
     typedEdges =
-      classifyEdges root getSuccs edges :: [((BlockId,BlockId),EdgeType)]
+      classifyEdges root getSuccs edges' :: [((BlockId,BlockId),EdgeType)]
 
 optimizeCFG :: Bool -> Weights -> RawCmmDecl -> CFG -> CFG
 optimizeCFG _ _ (CmmData {}) cfg = cfg
@@ -698,38 +698,38 @@ optHsPatterns weights (CmmProc info _lab _live graph) cfg =
     -- Increase the weight of all backedges in the CFG
     -- this helps to make loop jumpbacks the heaviest edges
     increaseBackEdgeWeight :: BlockId -> CFG -> CFG
-    increaseBackEdgeWeight root cfg =
-        let backedges = findBackEdges root cfg
+    increaseBackEdgeWeight root cfg'' =
+        let backedges = findBackEdges root cfg''
             update weight
               --Keep irrelevant edges irrelevant
               | weight <= 0 = 0
               | otherwise
               = weight + fromIntegral (backEdgeBonus weights)
-        in  foldl'  (\cfg edge -> updateEdgeWeight update edge cfg)
-                    cfg backedges
+        in  foldl'  (\cfg1 edge -> updateEdgeWeight update edge cfg1)
+                    cfg'' backedges
 
     -- Since we cant fall through info tables we penalize these.
     penalizeInfoTables :: LabelMap a -> CFG -> CFG
-    penalizeInfoTables info cfg =
-        mapWeights fupdate cfg
+    penalizeInfoTables info' cfg2 =
+        mapWeights fupdate cfg2
       where
         fupdate :: BlockId -> BlockId -> EdgeWeight -> EdgeWeight
         fupdate _ to weight
-          | mapMember to info
+          | mapMember to info'
           = weight - (fromIntegral $ infoTablePenalty weights)
           | otherwise = weight
 
     -- If a block has two successors, favour the one with fewer
     -- predecessors and/or the one allowing fall through.
     favourFewerPreds :: CFG -> CFG
-    favourFewerPreds cfg =
+    favourFewerPreds cfg3 =
         let
             revCfg =
               reverseEdges $ filterEdges
-                              (\_from -> fallthroughTarget)  cfg
+                              (\_from -> fallthroughTarget)  cfg3
 
             predCount n = length $ getSuccessorEdges revCfg n
-            nodes = getCfgNodes cfg
+            nodes = getCfgNodes cfg3
 
             modifiers :: Int -> Int -> (EdgeWeight, EdgeWeight)
             modifiers preds1 preds2
@@ -738,19 +738,19 @@ optHsPatterns weights (CmmProc info _lab _live graph) cfg =
               | otherwise        = (-1, 1)
 
             update :: CFG -> BlockId -> CFG
-            update cfg node
-              | [(s1,e1),(s2,e2)] <- getSuccessorEdges cfg node
+            update cfg4 node'
+              | [(s1,e1),(s2,e2)] <- getSuccessorEdges cfg4 node'
               , !w1 <- edgeWeight e1
               , !w2 <- edgeWeight e2
               --Only change the weights if there isn't already a ordering.
               , w1 == w2
               , (mod1,mod2) <- modifiers (predCount s1) (predCount s2)
               = (\cfg' ->
-                  (adjustEdgeWeight cfg' (+mod2) node s2))
-                    (adjustEdgeWeight cfg  (+mod1) node s1)
+                  (adjustEdgeWeight cfg' (+mod2) node' s2))
+                    (adjustEdgeWeight cfg4  (+mod1) node' s1)
               | otherwise
-              = cfg
-        in foldl' update cfg nodes
+              = cfg4
+        in foldl' update cfg3 nodes
       where
         fallthroughTarget :: BlockId -> EdgeInfo -> Bool
         fallthroughTarget to (EdgeInfo source _weight)
@@ -768,10 +768,10 @@ staticPredCfg entry cfg = cfg'
                              mkGlobalWeights entry cfg
     cfg' = {-# SCC rewriteEdges #-}
             mapFoldlWithKey
-                (\cfg from m ->
+                (\cfg'' from m ->
                     mapFoldlWithKey
-                        (\cfg to w -> setEdgeWeight cfg (EdgeWeight w) from to )
-                        cfg m )
+                        (\cfg1 to w -> setEdgeWeight cfg1 (EdgeWeight w) from to )
+                        cfg'' m )
                 cfg
                 globalEdgeWeights
 
@@ -789,7 +789,7 @@ loopMembers cfg =
 
     setLevel :: SCC BlockId -> LabelMap Bool -> LabelMap Bool
     setLevel (AcyclicSCC bid) m = mapInsert bid False m
-    setLevel (CyclicSCC bids) m = foldl' (\m k -> mapInsert k True m) m bids
+    setLevel (CyclicSCC bids) m = foldl' (\m' k -> mapInsert k True m') m bids
 
 loopLevels :: CFG -> BlockId -> LabelMap Int
 loopLevels cfg root = liLevels loopInfos
@@ -844,7 +844,7 @@ loopInfo cfg root = LoopInfo  { liBackEdges = backEdges
     domMap :: LabelMap LabelSet
     domMap = mkDomMap tree
 
-    edges = edgeList cfg :: [(BlockId, BlockId)]
+    edges' = edgeList cfg :: [(BlockId, BlockId)]
     -- We can't recompute nodes from edges, there might be blocks not connected via edges.
     nodes = getCfgNodes cfg :: [BlockId]
 
@@ -875,7 +875,7 @@ loopInfo cfg root = LoopInfo  { liBackEdges = backEdges
                                       (\x -> if x == head then setEmpty else setFromList (getSuccessors revCfg x))
                                       (setElems current) :: LabelSet
 
-    backEdges = filter isBackEdge edges
+    backEdges = filter isBackEdge edges'
     loopBodies = map findBody backEdges :: [(Edge, LabelSet)]
 
     -- Block b is part of n loop bodies => loop nest level of n
@@ -885,17 +885,17 @@ loopInfo cfg root = LoopInfo  { liBackEdges = backEdges
       in  map (\n -> (n, loopCount n)) $ nodes :: [(BlockId, Int)]
 
     mkDomMap :: Tree BlockId -> LabelMap LabelSet
-    mkDomMap root = mapFromList $ go setEmpty root
+    mkDomMap root' = mapFromList $ go setEmpty root'
       where
         go :: LabelSet -> Tree BlockId -> [(Label,LabelSet)]
         go parents (Node lbl [])
           =  [(lbl, parents)]
-        go parents (Node _ leaves)
-          = let nodes = map rootLabel leaves
-                entries = map (\x -> (x,parents)) nodes
+        go parents (Node _ leaves')
+          = let nodes' = map rootLabel leaves'
+                entries = map (\x -> (x,parents)) nodes'
             in  entries ++ concatMap
                             (\n -> go (setInsert (rootLabel n) parents) n)
-                            leaves
+                            leaves'
 
 -- We make the CFG a Hoopl Graph, so we can reuse revPostOrder.
 newtype BlockNode (e :: Extensibility) (x :: Extensibility) = BN (BlockId,[BlockId])
@@ -976,7 +976,7 @@ mkGlobalWeights root localCfg
     blockMapping = listArray (0,mapSize vertexMapping - 1) revOrder :: Array Int BlockId
     -- Map from blockId to indices starting at zero
     toVertex :: BlockId -> Int
-    toVertex   blockId  = expectJust $ mapLookup blockId vertexMapping
+    toVertex   blockId'  = expectJust $ mapLookup blockId' vertexMapping
     -- Map from indices starting at zero to blockIds
     fromVertex :: Int -> BlockId
     fromVertex vertex   = blockMapping ! vertex
@@ -1024,7 +1024,7 @@ type TargetNodeInfo = (BlockId, EdgeInfo)
 -- TODO: This should be combined with optimizeCFG
 {-# SCC staticBranchPrediction #-}
 staticBranchPrediction :: BlockId -> LoopInfo -> CFG -> CFG
-staticBranchPrediction _root (LoopInfo l_backEdges loopLevels l_loops) cfg =
+staticBranchPrediction _root (LoopInfo l_backEdges loopLevels' l_loops) cfg =
     -- pprTrace "staticEstimatesOn" (ppr (cfg)) $
     foldl' update cfg nodes
   where
@@ -1035,9 +1035,9 @@ staticBranchPrediction _root (LoopInfo l_backEdges loopLevels l_loops) cfg =
     loopHeads = S.fromList $ map snd $ M.keys loops
 
     update :: CFG -> BlockId -> CFG
-    update cfg node
+    update cfg1 node'
         -- No successors, nothing to do.
-        | null successors = cfg
+        | null successors = cfg1
 
         -- Mix of backedges and others:
         -- Always predict the backedges.
@@ -1049,15 +1049,15 @@ staticBranchPrediction _root (LoopInfo l_backEdges loopLevels l_loops) cfg =
                 exitChance = repeat $! (1 - pred_LBH) / fromIntegral (length not_m)
                 updates = zip (map fst m) loopChance ++ zip (map fst not_m) exitChance
         in  -- pprTrace "mix" (ppr (node,successors)) $
-            foldl' (\cfg (to,weight) -> setEdgeWeight cfg weight node to) cfg updates
+            foldl' (\cfg2 (to,weight) -> setEdgeWeight cfg2 weight node' to) cfg1 updates
 
         -- For (regular) non-binary branches we keep the weights from the STG -> Cmm translation.
         | length successors /= 2
-        = cfg
+        = cfg1
 
         -- Only backedges - no need to adjust
         | length m > 0
-        = cfg
+        = cfg1
 
         -- A regular binary branch, we can plug addition predictors in here.
         | [(s1,s1_info),(s2,s2_info)] <- successors
@@ -1067,8 +1067,8 @@ staticBranchPrediction _root (LoopInfo l_backEdges loopLevels l_loops) cfg =
                 !w2 = max (edgeWeight s2_info) (0)
                 -- Of both weights are <= 0 we set both to 0.5
                 normalizeWeight w = if w1 + w2 == 0 then 0.5 else w/(w1+w2)
-                !cfg'  = setEdgeWeight cfg  (normalizeWeight w1) node s1
-                !cfg'' = setEdgeWeight cfg' (normalizeWeight w2) node s2
+                !cfg'  = setEdgeWeight cfg1  (normalizeWeight w1) node' s1
+                !cfg'' = setEdgeWeight cfg' (normalizeWeight w2) node' s2
 
                 -- Figure out which heuristics apply to these successors
                 heuristics = map ($ ((s1,s1_info),(s2,s2_info)))
@@ -1077,12 +1077,12 @@ staticBranchPrediction _root (LoopInfo l_backEdges loopLevels l_loops) cfg =
                 -- Apply result of a heuristic. Argument is the likelihood
                 -- predicted for s1.
                 applyHeuristic :: CFG -> Maybe Prob -> CFG
-                applyHeuristic cfg Nothing = cfg
-                applyHeuristic cfg (Just (s1_pred :: Double))
+                applyHeuristic cfg3 Nothing = cfg3
+                applyHeuristic cfg4 (Just (s1_pred :: Double))
                   | s1_old == 0 || s2_old == 0 ||
                     isHeapOrStackCheck (transitionSource s1_info) ||
                     isHeapOrStackCheck (transitionSource s2_info)
-                  = cfg
+                  = cfg4
                   | otherwise =
                     let -- Predictions from heuristic
                         s1_prob = EdgeWeight s1_pred :: EdgeWeight
@@ -1091,28 +1091,28 @@ staticBranchPrediction _root (LoopInfo l_backEdges loopLevels l_loops) cfg =
                         d = (s1_old * s1_prob) + (s2_old * s2_prob) :: EdgeWeight
                         s1_prob' = s1_old * s1_prob / d
                         !s2_prob' = s2_old * s2_prob / d
-                        !cfg_s1 = setEdgeWeight cfg    s1_prob' node s1
+                        !cfg_s1 = setEdgeWeight cfg4    s1_prob' node' s1
                     in  -- pprTrace "Applying heuristic!" (ppr (node,s1,s2) $$ ppr (s1_prob', s2_prob')) $
-                        setEdgeWeight cfg_s1 s2_prob' node s2
+                        setEdgeWeight cfg_s1 s2_prob' node' s2
                   where
                     -- Old weights
-                    s1_old = getEdgeWeight cfg node s1
-                    s2_old = getEdgeWeight cfg node s2
+                    s1_old = getEdgeWeight cfg4 node' s1
+                    s2_old = getEdgeWeight cfg4 node' s2
 
             in
             -- pprTraceIt "RegularCfgResult" $
             foldl' applyHeuristic cfg'' heuristics
 
         -- Branch on heap/stack check
-        | otherwise = cfg
+        | otherwise = cfg1
 
       where
         -- Chance that loops are taken.
         pred_LBH = 0.875
         -- successors
-        successors = getSuccessorEdges cfg node
+        successors = getSuccessorEdges cfg1 node'
         -- backedges
-        (m,not_m) = partition (\succ -> S.member (node, fst succ) backedges) successors
+        (m,not_m) = partition (\succ' -> S.member (node', fst succ') backedges) successors
 
         -- Heuristics return nothing if they don't say anything about this branch
         -- or Just (prob_s1) where prob_s1 is the likelihood for s1 to be the
@@ -1135,12 +1135,12 @@ staticBranchPrediction _root (LoopInfo l_backEdges loopLevels l_loops) cfg =
                 LT -> Just (1-pred_LEH) --s1 exits to a shallower loop level (exits loop)
                 GT -> Just (pred_LEH)   --s1 exits to a deeper loop level
             where
-                s1Level = mapLookup s1 loopLevels
-                s2Level = mapLookup s2 loopLevels
+                s1Level = mapLookup s1 loopLevels'
+                s2Level = mapLookup s2 loopLevels'
 
         -- Comparing to a constant is unlikely to be equal.
         ohPredicts (s1,_s2)
-            | CmmSource { trans_cmmNode = src1 } <- getTransitionSource node (fst s1) cfg
+            | CmmSource { trans_cmmNode = src1 } <- getTransitionSource node' (fst s1) cfg1
             , CmmCondBranch cond ltrue _lfalse likely <- src1
             , likely == Nothing
             , CmmMachOp mop args <- cond
@@ -1215,12 +1215,12 @@ calcFreqs graph backEdges loops revPostOrder = runST $ do
         setVisited b = unsafeWrite visitedNodes b True
         -- Frequency/probability that edge is taken.
         getProb' arr b1 b2 = readSTRef arr >>=
-            (\graph ->
+            (\graph'' ->
                 return .
                         fromMaybe (error "getFreq 1") .
                         IM.lookup b2 .
                         fromMaybe (error "getFreq 2") $
-                        (IM.lookup b1 graph)
+                        (IM.lookup b1 graph'')
             )
         setProb' arr b1 b2 prob = do
           g <- readSTRef arr
@@ -1269,23 +1269,23 @@ calcFreqs graph backEdges loops revPostOrder = runST $ do
                 then return () -- Rare we don't care
                 else do
                     setFreq block 0
-                    !cycleProb <- sum <$> (forM preds $ \pred -> do
-                        if isBackEdge pred block
+                    !cycleProb <- sum <$> (forM preds $ \pred' -> do
+                        if isBackEdge pred' block
                             then
-                                getBackProb pred block
+                                getBackProb pred' block
                             else do
                                 !f <- getFreq block
-                                !prob <- getEdgeFreq pred block
+                                !prob <- getEdgeFreq pred' block
                                 setFreq block $! f + prob
                                 return 0)
                     -- traceM $ "cycleProb:" ++ show cycleProb
                     let limit = 1 - 1/512 -- Paper uses 1 - epsilon, but this works.
                                           -- determines how large likelyhoods in loops can grow.
-                    !cycleProb <- return $ min cycleProb limit -- <- return $ if cycleProb > limit then limit else cycleProb
+                    !cycleProb' <- return $ min cycleProb limit -- <- return $ if cycleProb > limit then limit else cycleProb
                     -- traceM $ "cycleProb:" ++ show cycleProb
 
                     !f <- getFreq block
-                    setFreq block (f / (1.0 - cycleProb))
+                    setFreq block (f / (1.0 - cycleProb'))
 
             setVisited block
             calcOutFreqs head block
@@ -1320,9 +1320,9 @@ calcFreqs graph backEdges loops revPostOrder = runST $ do
                                 vcat (map (\(k,m) -> ppr (k,m :: IM.IntMap Double)) $ IM.toList g)
                             )
 
-    nodeCount = IM.foldl' (\count toMap -> IM.foldlWithKey' countTargets (count + 1) toMap) 0 graph
+    nodeCount = IM.foldl' (\count' toMap -> IM.foldlWithKey' countTargets (count' + 1) toMap) 0 graph
       where
-        countTargets = (\count k _ -> countNode k + count )
+        countTargets = (\count'' k _ -> countNode k + count'' )
         countNode n = if IM.member n graph then 0 else 1
 
     isBackEdge from to = S.member (from,to) backEdgeSet
@@ -1331,5 +1331,5 @@ calcFreqs graph backEdges loops revPostOrder = runST $ do
     revGraph :: IntMap IntSet
     revGraph = IM.foldlWithKey' (\m from toMap -> addEdges m from toMap) IM.empty graph
         where
-            addEdges m0 from toMap = IM.foldlWithKey' (\m k _ -> addEdge m from k) m0 toMap
-            addEdge m0 from to = IM.insertWith IS.union to (IS.singleton from) m0
+            addEdges m0 from toMap = IM.foldlWithKey' (\m k _ -> addEdge' m from k) m0 toMap
+            addEdge' m0 from to = IM.insertWith IS.union to (IS.singleton from) m0

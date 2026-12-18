@@ -483,8 +483,8 @@ jobserverLoop opts sjs@(Jobserver { jobs = jobs_tvar })
         , tryNoticeIdle opts sjs
         , tryStopThread jobs_tvar
         ]
-      s <- action
-      loop s
+      s' <- action
+      loop s'
 
 -- | Create a new jobserver using the given semaphore identifier.
 makeJobserver :: SemaphoreIdentifier -> IO (AbstractSem, IO ())
@@ -540,8 +540,8 @@ runJSemAbstractSem :: SemaphoreIdentifier   -- ^ the semaphore identifier (from 
                                             -- which requires a semaphore
                    -> IO a
 runJSemAbstractSem sem_ident action = MC.mask \ unmask -> do
-  (abs, cleanup) <- makeJobserver sem_ident
-  r <- try $ unmask $ action abs
+  (abs', cleanup) <- makeJobserver sem_ident
+  r <- try $ unmask $ action abs'
   case r of
     Left (e1 :: MC.SomeException) -> do
       (_ :: Either MC.SomeException ()) <- MC.try cleanup

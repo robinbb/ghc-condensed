@@ -260,10 +260,10 @@ data Sorted a = Sorted a a a
 
 instance Monad Sorted where
   (>>=) :: Sorted a -> (a -> Sorted b) -> Sorted b
-  Sorted a b c >>= f = Sorted a' b' c' where
+  Sorted a b c'' >>= f = Sorted a' b' c' where
     Sorted a' _  _  = f a
     Sorted _  b' _  = f b
-    Sorted _  _  c' = f c
+    Sorted _  _  c' = f c''
 
 instance Pointed Sorted where
   pointed :: a -> Sorted a

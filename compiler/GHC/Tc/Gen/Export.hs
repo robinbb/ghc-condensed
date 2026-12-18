@@ -378,9 +378,9 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
                         expacc_wildcards  = wcs,
                         expacc_warn_spans = export_warn_spans,
                         expacc_dont_warn  = dont_warn_export
-                      } (L loc ie@(IEModuleContents (warn_txt_ps, _) lmod@(L _ (hsModuleName -> mod))))
-      | Just exported_names <- lookupUniqMap earlier_mods mod  -- Duplicate export of M
-      = do { addDiagnostic (TcRnDupeModuleExport mod)
+                      } (L loc ie@(IEModuleContents (warn_txt_ps, _) lmod@(L _ (hsModuleName -> mod'))))
+      | Just exported_names <- lookupUniqMap earlier_mods mod'  -- Duplicate export of M
+      = do { addDiagnostic (TcRnDupeModuleExport mod')
            ; (export_warn_spans', dont_warn_export', _) <-
                 process_warning export_warn_spans
                                 dont_warn_export
@@ -394,9 +394,9 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
                     , Nothing ) }
 
       | otherwise
-      = do { let { exportValid    = (mod `elem` imported_modules)
-                                  || (moduleName this_mod == mod)
-                 ; gre_prs        = pickGREsModExp mod (globalRdrEnvElts rdr_env)
+      = do { let { exportValid    = (mod' `elem` imported_modules)
+                                  || (moduleName this_mod == mod')
+                 ; gre_prs        = pickGREsModExp mod' (globalRdrEnvElts rdr_env)
                                     -- NB: this filters out non level 0 exports
                  ; new_gres       = [ gre'
                                     | (gre, _) <- gre_prs
@@ -404,10 +404,10 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
                  ; new_exports    = map availFromGRE new_gres
                  ; all_gres       = foldr (\(gre1,gre2) gres -> gre1 : gre2 : gres) [] gre_prs
                  ; exported_names = map greName new_gres
-                 ; mods           = addToUniqMap earlier_mods mod exported_names
+                 ; mods           = addToUniqMap earlier_mods mod' exported_names
                  }
 
-            ; checkErr exportValid (TcRnExportedModNotImported mod)
+            ; checkErr exportValid (TcRnExportedModNotImported mod')
               -- A signature's `module M` item is a requirement that the
               -- merge with the implementing module fills, not a re-export
               -- of what is in scope here: `signature A(module A, T)` with
@@ -417,9 +417,9 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
               -- signature.
             ; hsc_src <- tcg_src <$> getGblEnv
             ; warnIf (exportValid && null gre_prs && hsc_src /= HsigFile) $
-                TcRnDodgyExports (DodgyExportsNullModule  mod)
+                TcRnDodgyExports (DodgyExportsNullModule  mod')
 
-            ; traceRn "efa" (ppr mod $$ ppr all_gres)
+            ; traceRn "efa" (ppr mod' $$ ppr all_gres)
             ; addUsedGREs ExportDeprecationWarnings all_gres
 
             ; occs' <- check_occs occs ie new_gres
@@ -437,7 +437,7 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
                                 (locA loc)
 
             ; traceRn "export_mod"
-                      (vcat [ ppr mod
+                      (vcat [ ppr mod'
                             , ppr new_exports ])
             ; return ( ExportAccum { expacc_exp_occs   = occs'
                                    , expacc_exp_dflts  = exp_dflts -- IEModuleContents does not re-export defaults
@@ -470,8 +470,8 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
                             , expacc_dont_warn  = dont_warn_export' }
                     , Nothing ) }
       | otherwise
-      = do { let { mod            = moduleName this_mod
-                 ; gre_prs        = pickGREsModExp mod (globalRdrEnvElts rdr_env)
+      = do { let { mod''            = moduleName this_mod
+                 ; gre_prs        = pickGREsModExp mod'' (globalRdrEnvElts rdr_env)
                                     -- NB: this filters out non level 0 exports
                  ; new_gres       = [ gre'
                                     | (gre, _) <- gre_prs
@@ -487,9 +487,9 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
                  }
 
             ; warnIf (null gre_prs) $
-                TcRnDodgyExports (DodgyExportsWildcard mod ns_spec)
+                TcRnDodgyExports (DodgyExportsWildcard mod'' ns_spec)
 
-            ; traceRn "efa" (ppr mod $$ ppr all_gres)
+            ; traceRn "efa" (ppr mod'' $$ ppr all_gres)
             ; addUsedGREs ExportDeprecationWarnings all_gres
 
             ; occs' <- check_occs occs ie new_gres
@@ -507,7 +507,7 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
                                 (locA loc)
 
             ; traceRn "export_mod"
-                      (vcat [ ppr mod
+                      (vcat [ ppr mod''
                             , ppr new_exports ])
             ; return ( ExportAccum { expacc_exp_occs   = occs'
                                    , expacc_exp_dflts  = exp_dflts -- IEWholeNamespace does not re-export defaults
@@ -760,7 +760,7 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
         extract_name :: NE.NonEmpty (Name, WarningTxt GhcRn, SrcSpan)
                      -> (Name, NE.NonEmpty (WarningTxt GhcRn, SrcSpan))
         extract_name l@((name, _, _) NE.:| _)
-          = (name, NE.map (\(_, warn_txt, span) -> (warn_txt, span)) l)
+          = (name, NE.map (\(_, warn_txt, span') -> (warn_txt, span')) l)
 
         aggregate_single :: (Name, NE.NonEmpty (WarningTxt GhcRn, SrcSpan))
                          -> RnM (Maybe (Name, WarningTxt GhcRn))
@@ -769,8 +769,8 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
               -- Emit an error if the warnings differ
               case NE.nonEmpty spans_different of
                 Nothing -> return ()
-                Just spans_different
-                  -> addErrAt loc (TcRnDifferentExportWarnings name spans_different)
+                Just spans_different'
+                  -> addErrAt loc (TcRnDifferentExportWarnings name spans_different')
               -- Emit a warning if some export list items do not have a warning
               case lookupNameEnv dont_warn_export name of
                 Nothing -> return $ Just (name, warn_txt_rn)
@@ -1060,29 +1060,29 @@ check_occs occs ie gres
     --
     -- See Note [Exporting duplicate declarations].
     check :: ExportOccMap -> GlobalRdrElt -> RnM ExportOccMap
-    check occs gre
-      = case try_insert occs gre of
+    check occs'' gre
+      = case try_insert occs'' gre of
           Right occs'
             -> return occs'
 
           Left (child', ie')
             | child == child' -- Duplicate export of a single Name: a warning.
             -> do { warnIf (not (dupExport_ok child ie ie')) (TcRnDuplicateExport gre ie ie')
-                  ; return occs }
+                  ; return occs'' }
 
             | otherwise       -- Same OccName but different Name: an error.
             ->  do { global_env <- getGlobalRdrEnv
                    ; addErr (exportClashErr global_env child' child ie' ie)
-                   ; return occs }
+                   ; return occs'' }
       where
         child = greName gre
 
     -- Try to insert a child into the map, returning Left if there is something
     -- already exported with the same OccName.
     try_insert :: ExportOccMap -> GlobalRdrElt -> Either (Name, IE GhcPs) ExportOccMap
-    try_insert occs child
-      = case lookupOccEnv occs occ of
-          Nothing -> Right (extendOccEnv occs occ (greName child, ie))
+    try_insert occs1 child
+      = case lookupOccEnv occs1 occ of
+          Nothing -> Right (extendOccEnv occs1 occ (greName child, ie))
           Just x  -> Left x
       where
         occ = greOccName child

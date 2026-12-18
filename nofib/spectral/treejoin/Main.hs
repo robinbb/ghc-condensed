@@ -103,7 +103,7 @@ readTree fk s t =
 readInt :: String -> (Int,String)
 readInt s = readInt' 0 s where
         readInt' n (c:cs) | isDigit c = readInt' (n*10+fromEnum c-fromEnum '0') cs
-        readInt' n s = let s' = dropWhile isSpace s in (n,s')
+        readInt' n s'' = let s' = dropWhile isSpace s'' in (n,s')
 
 
 {-

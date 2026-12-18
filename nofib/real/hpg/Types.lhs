@@ -218,7 +218,7 @@ if applied to anything else.
 >     [Tuple_val vs'' | vs'' <- f (map vrange (zip vs vs'))]
 >     where
 >     f []        =  [[]]
->     f (vs:vss)  =  [(i:is) | i <- vs, is <- f vss]
+>     f (vs'':vss)  =  [(i:is) | i <- vs'', is <- f vss]
 > vrange x                              =  error ("Error: vrange called on "
 >                                                 ++ show x)
 

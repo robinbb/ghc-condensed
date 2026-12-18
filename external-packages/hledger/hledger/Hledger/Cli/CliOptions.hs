@@ -164,7 +164,7 @@ prognameandversion =
   packageversion
 
 binaryinfo :: HledgerBinaryInfo
-binaryinfo = case parseHledgerVersion prognameandversion of { Right binaryinfo -> binaryinfo; _ -> error "binaryinfo: unexpected value" }
+binaryinfo = case parseHledgerVersion prognameandversion of { Right info -> info; _ -> error "binaryinfo: unexpected value" }
 -- ui and web use nullbinaryinfo for a parse failure here to silence an inexhaustive pattern warning.
 -- I can't reproduce that warning right now, so here I've stuck with the original approach,
 -- which will force a compile error if prognameandversion is ever malformed, eg from unexpected

@@ -164,10 +164,10 @@ handleToCommChannel handle =
      an accepted socket, not a listen socket.
 -}
 socketToCommChannel :: Socket -> CommChannel
-socketToCommChannel socket =
-    CommChannel { ccPut     = sendAll socket
-                , ccGetSome = NSB.recv socket
-                , ccClose   = close  socket
+socketToCommChannel socket' =
+    CommChannel { ccPut     = sendAll socket'
+                , ccGetSome = NSB.recv socket'
+                , ccClose   = close  socket'
                 }
 
 {- | skip server-side authentication checking entirely. -}
@@ -223,8 +223,8 @@ acidServerSockAddr checkAuth sockAddr acidState
   = do listenSocket <- listenOn sockAddr
        (acidServer' checkAuth listenSocket acidState) `finally` (cleanup listenSocket)
     where
-      cleanup socket =
-          do close socket
+      cleanup socket' =
+          do close socket'
 #if !defined(mingw32_HOST_OS) && !defined(cygwin32_HOST_OS) && !defined(_WIN32)
              case sockAddr of
                (SockAddrUnix path) -> removeFile path
@@ -283,8 +283,8 @@ acidServer' :: (CommChannel -> IO Bool) -- ^ check authentication, see 'sharedSe
 acidServer' checkAuth listenSocket acidState
   = do
        let loop = forever $
-             do (socket, _sockAddr) <- accept listenSocket
-                let commChannel = socketToCommChannel socket
+             do (socket', _sockAddr) <- accept listenSocket
+                let commChannel = socketToCommChannel socket'
                 forkIO $ do authorized <- checkAuth commChannel
                             when authorized $
                                  process commChannel acidState
@@ -317,8 +317,8 @@ data Command = RunQuery (Tagged Lazy.ByteString)
 
 instance Serialize Command where
   put cmd = case cmd of
-              RunQuery query   -> do putWord8 0; put query
-              RunUpdate update -> do putWord8 1; put update
+              RunQuery query''   -> do putWord8 0; put query''
+              RunUpdate update'' -> do putWord8 1; put update''
               CreateCheckpoint ->    putWord8 2
               CreateArchive    ->    putWord8 3
   get = do tag <- getWord8
@@ -366,10 +366,10 @@ process CommChannel{..} acidState
               Done cmd rest -> do processCommand chan cmd; worker chan (runGetPartial get rest)
         processCommand chan cmd =
           case cmd of
-            RunQuery query -> do result <- queryCold acidState query
-                                 writeChan chan (return $ Result result)
-            RunUpdate update -> do result <- scheduleColdUpdate acidState update
-                                   writeChan chan (liftM Result $ takeMVar result)
+            RunQuery query'' -> do result <- queryCold acidState query''
+                                   writeChan chan (return $ Result result)
+            RunUpdate update'' -> do result <- scheduleColdUpdate acidState update''
+                                     writeChan chan (liftM Result $ takeMVar result)
             CreateCheckpoint -> do createCheckpoint acidState
                                    writeChan chan (return Acknowledgement)
             CreateArchive -> do createArchive acidState
@@ -521,8 +521,8 @@ processRemoteState reconnect
                 debugStrLn "actorThread: sent."
                 return ()
 
-           shutdown :: ThreadId -> IO ()
-           shutdown actorTID =
+           shutdown' :: ThreadId -> IO ()
+           shutdown' actorTID =
                do debugStrLn "shutdown: update isClosed IORef to True."
                   writeIORef isClosed True
                   debugStrLn "shutdown: killing actor thread."
@@ -545,7 +545,7 @@ processRemoteState reconnect
 
        atomically $ putTMVar ccTMV (cc, listenQueue, listenerTID)
 
-       return (toAcidState $ RemoteState actor (shutdown actorTID))
+       return (toAcidState $ RemoteState actor (shutdown' actorTID))
 
 remoteQuery :: QueryEvent event => RemoteState (EventState event) -> MethodMap (EventState event) -> event -> IO (EventResult event)
 remoteQuery acidState mmap event
@@ -588,7 +588,7 @@ scheduleRemoteColdUpdate (RemoteState fn _shutdown) event
        return parsed
 
 closeRemoteState :: RemoteState st -> IO ()
-closeRemoteState (RemoteState _fn shutdown) = shutdown
+closeRemoteState (RemoteState _fn shutdown') = shutdown'
 
 createRemoteCheckpoint :: RemoteState st -> IO ()
 createRemoteCheckpoint (RemoteState fn _shutdown)

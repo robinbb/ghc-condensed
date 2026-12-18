@@ -198,8 +198,8 @@ data Notification = Notification { notificationId :: Word32 }
 notify :: Client -> Note -> IO Notification
 notify cl = replace cl (Notification { notificationId=0 })
 
-callNotificationMethod client methodName args =
-    call_ client $ (methodCall path iface methodName)
+callNotificationMethod client methodName' args =
+    call_ client $ (methodCall path iface methodName')
         { methodCallDestination=Just busname
         , methodCallBody=args
         }
@@ -247,7 +247,7 @@ readCapability s = case s of
                     "icon-multi" -> IconMultiCap
                     "icon-static" -> IconStaticCap
                     "sound" -> SoundCap
-                    s -> UnknownCap s
+                    s' -> UnknownCap s'
 
 timeoutInt :: Timeout -> Int32
 timeoutInt Never = 0
@@ -293,5 +293,5 @@ hintsDict = M.fromList . map hint
 catName :: Category -> String
 catName c = catName' (show c)
     where
-        catName' (c:cs) = map toLower $ c: (uncurry (++) . second ('.':) . span isLower $ cs)
+        catName' (c':cs) = map toLower $ c': (uncurry (++) . second ('.':) . span isLower $ cs)
         catName' _ = error "catName': unexpected argument"

@@ -84,16 +84,16 @@ getShakeExtraRules = liftIO . lookupShakeExtra . shakeExtra =<< getShakeOptionsR
 
 lookupShakeExtra :: forall a . Typeable a => Map.HashMap TypeRep Dynamic -> IO (Maybe a)
 lookupShakeExtra mp =
-    case Map.lookup want mp of
+    case Map.lookup want' mp of
         Just dyn
             | Just x <- fromDynamic dyn -> pure $ Just x
             | otherwise -> throwM $ errorStructured
                 "shakeExtra value is malformed, all keys and values must agree"
-                [("Key", Just $ show want)
+                [("Key", Just $ show want')
                 ,("Value", Just $ show $ dynTypeRep dyn)]
                 "Use addShakeExtra to ensure shakeExtra is well-formed"
         Nothing -> pure Nothing
-    where want = typeRep (Proxy :: Proxy a)
+    where want' = typeRep (Proxy :: Proxy a)
 
 -- | Add a properly structued value to 'shakeExtra' which can be retrieved with 'getShakeExtra'.
 addShakeExtra :: Typeable a => a -> Map.HashMap TypeRep Dynamic -> Map.HashMap TypeRep Dynamic
@@ -159,10 +159,10 @@ writeFileChanged name x = liftIO $ do
     if not b then writeFile name x else do
         -- Cannot use ByteString here, since it has different line handling
         -- semantics on Windows
-        b <- withFile name ReadMode $ \h -> do
+        b' <- withFile name ReadMode $ \h -> do
             src <- hGetContents h
             pure $! src /= x
-        when b $ do
+        when b' $ do
             removeFile_ name -- symlink safety
             writeFile name x
 
@@ -210,7 +210,7 @@ forP xs f = parallel $ map f xs
 
 -- | Execute two operations in parallel, based on 'parallel'.
 par :: Action a -> Action b -> Action (a,b)
-par a b = (\case [Left a, Right b] -> (a,b)
+par a b = (\case [Left a', Right b'] -> (a',b')
                  _ -> error "par: unexpected value") <$> parallel [Left <$> a, Right <$> b]
 
 

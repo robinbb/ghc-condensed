@@ -41,7 +41,7 @@ askEnv (Env ref e) k = do
     mp <- readIORef ref
     case Map.lookup k mp of
         Just v -> pure $ Just v
-        Nothing | Just e <- e -> askEnv e k
+        Nothing | Just e' <- e -> askEnv e' k
         _ -> pure Nothing
 
 fromEnv :: Env k v -> IO (Map.HashMap k v)

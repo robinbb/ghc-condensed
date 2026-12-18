@@ -140,7 +140,7 @@ instance Show a => Show (Matrix a) where
 vertl [] = showString "[]"
 vertl (x:xs) = showChar '[' . shows x . showl xs 
     where showl [] = showChar ']'
-          showl (x:xs) = showString ",\n" . shows x . showl xs
+          showl (x':xs') = showString ",\n" . shows x' . showl xs'
 
 instance Read a => Read (Matrix a) where
     readsPrec _ = readParen False
@@ -248,7 +248,7 @@ ignored.
 \begin{code}
 mapat n f x = mapat1 0 f x where
     mapat1 _ _ [] = []
-    mapat1 i f (x:xs) = (if i == n then f x else x) : mapat1 (i + 1) f xs
+    mapat1 i f' (x':xs) = (if i == n then f' x' else x') : mapat1 (i + 1) f' xs
 
 mapat2 (i,j) = mapat i . mapat j
 mapat3 (i,j,k) = mapat i . mapat j . mapat k
@@ -261,7 +261,7 @@ mapat3 (i,j,k) = mapat i . mapat j . mapat k
 \begin{code}
 mapindexed f x = mapindexed1 f 0 x where
     mapindexed1 _ _ [] = []
-    mapindexed1 f n (x:xs) = f n x : mapindexed1 f (n + 1) xs
+    mapindexed1 f' n (x':xs) = f' n x' : mapindexed1 f' (n + 1) xs
 
 mapindexed2 f = mapindexed (\i -> mapindexed (\j -> f (i, j))) 
 mapindexed3 f = mapindexed (\i -> mapindexed (\j -> mapindexed (\k -> f (i, j, k))))

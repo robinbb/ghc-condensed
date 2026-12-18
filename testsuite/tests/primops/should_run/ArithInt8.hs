@@ -52,71 +52,71 @@ main = do
     --
     -- negateInt8#
     --
-    let input = allInt8
-        expected = [ toInt8 (negate a) | a <- input ]
-        actual = [ apply1 negateInt8# a | a <- input ]
-    checkResults "negateInt8#" input expected actual
+    let input'' = allInt8
+        expected1 = [ toInt8 (negate a) | a <- input'' ]
+        actual1 = [ apply1 negateInt8# a | a <- input'' ]
+    checkResults "negateInt8#" input'' expected1 actual1
 
     --
     -- plusInt8#
     --
-    let input = [ (a, b) | a <- allInt8, b <- allInt8 ]
-        expected = [ toInt8 (a + b) | (a, b) <- input ]
-        actual = [ apply2 plusInt8# a b | (a, b) <- input ]
-    checkResults "plusInt8#" input expected actual
+    let input1 = [ (a, b) | a <- allInt8, b <- allInt8 ]
+        expected2 = [ toInt8 (a + b) | (a, b) <- input1 ]
+        actual2 = [ apply2 plusInt8# a b | (a, b) <- input1 ]
+    checkResults "plusInt8#" input1 expected2 actual2
 
     --
     -- subInt8#
     --
-    let input = [ (a, b) | a <- allInt8, b <- allInt8 ]
-        expected = [ toInt8 (a - b) | (a, b) <- input ]
-        actual = [ apply2 subInt8# a b | (a, b) <- input ]
-    checkResults "subInt8#" input expected actual
+    let input2 = [ (a, b) | a <- allInt8, b <- allInt8 ]
+        expected3 = [ toInt8 (a - b) | (a, b) <- input2 ]
+        actual3 = [ apply2 subInt8# a b | (a, b) <- input2 ]
+    checkResults "subInt8#" input2 expected3 actual3
 
     --
     -- timesInt8#
     --
-    let input = [ (a, b) | a <- allInt8, b <- allInt8 ]
-        expected = [ toInt8 (a * b) | (a, b) <- input ]
-        actual = [ apply2 timesInt8# a b | (a, b) <- input ]
-    checkResults "timesInt8#" input expected actual
+    let input3 = [ (a, b) | a <- allInt8, b <- allInt8 ]
+        expected4 = [ toInt8 (a * b) | (a, b) <- input3 ]
+        actual4 = [ apply2 timesInt8# a b | (a, b) <- input3 ]
+    checkResults "timesInt8#" input3 expected4 actual4
 
     --
     -- remInt8#
     --
-    let input =
+    let input4 =
             [ (a, b) | a <- allInt8, b <- allInt8
             -- Don't divide by 0 or cause overflow
             , b /= 0, not (a == -128 && b == -1)
             ]
-        expected = [ toInt8 (a `rem` b) | (a, b) <- input ]
-        actual = [ apply2 remInt8# a b | (a, b) <- input ]
-    checkResults "remInt8#" input expected actual
+        expected5 = [ toInt8 (a `rem` b) | (a, b) <- input4 ]
+        actual5 = [ apply2 remInt8# a b | (a, b) <- input4 ]
+    checkResults "remInt8#" input4 expected5 actual5
 
     --
     -- quotInt8#
     --
-    let input =
+    let input5 =
             [ (a, b) | a <- allInt8, b <- allInt8
             , b /= 0, not (a == -128 && b == -1)
             ]
-        expected = [ toInt8 (a `quot` b) | (a, b) <- input ]
-        actual = [ apply2 quotInt8# a b | (a, b) <- input ]
-    checkResults "quotInt8#" input expected actual
+        expected' = [ toInt8 (a `quot` b) | (a, b) <- input5 ]
+        actual' = [ apply2 quotInt8# a b | (a, b) <- input5 ]
+    checkResults "quotInt8#" input5 expected' actual'
 
     --
     -- quotRemInt8#
     --
-    let input =
+    let input' =
             [ (a, b) | a <- allInt8, b <- allInt8
             , b /= 0, not (a == -128 && b == -1)
             ]
-        expected =
-            [ (toInt8 q, toInt8 r)  | (a, b) <- input
+        expected'' =
+            [ (toInt8 q, toInt8 r)  | (a, b) <- input'
             , let (q, r) = a `quotRem` b
             ]
-        actual = [ apply3 quotRemInt8# a b | (a, b) <- input ]
-    checkResults "quotRemInt8#" input expected actual
+        actual'' = [ apply3 quotRemInt8# a b | (a, b) <- input' ]
+    checkResults "quotRemInt8#" input' expected'' actual''
 
 
 checkResults

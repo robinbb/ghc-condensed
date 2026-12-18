@@ -78,14 +78,14 @@ prop_lines_lazy =
 
 prop_lines_lazy2 =
      c === case LC.lines (Chunk c undefined) of
-        Chunk c _ : _ -> c
+        Chunk c' _ : _ -> c'
         _             -> P.empty
   where
     c = C.pack "etc..."
 
 prop_lines_lazy3 =
      c === case LC.lines d of
-        Chunk c _ : _ -> c
+        Chunk c' _ : _ -> c'
         _             -> P.empty
   where
     c = C.pack "etc..."
@@ -266,13 +266,13 @@ multCompl x = choose (0, fromInteger @Int maxc)
   -- producing a fair number of non-overflowing products.
   where maxc = toInteger (maxBound @Int) * 5 `quot` max 5 (abs $ toInteger x)
 
-prop_checkedMultiply = forAll genScale $ \scale ->
-  forAll (genVal scale) $ \x ->
+prop_checkedMultiply = forAll genScale $ \scale' ->
+  forAll (genVal scale') $ \x ->
     forAll (multCompl x) $ \y -> if oflo x y
       then expectSizeOverflow (P.checkedMultiply "" x y)
       else property $ P.checkedMultiply "" x y == x * y
   where genScale = choose (0, finiteBitSize @Int 0 - 1)
-        genVal scale = choose (0, bit scale - 1)
+        genVal scale'' = choose (0, bit scale'' - 1)
         oflo x y = toInteger x * toInteger y /= toInteger @Int (x * y)
 
 prop_stimesOverflowBasic bs = forAll (multCompl len) $ \n ->
@@ -424,8 +424,8 @@ prop_packMallocCString (CByteString x) = ioProperty $ do
 prop_unsafeFinalize    x =
     P.length x > 0 ==>
       ioProperty $ do
-        x <- P.unsafeFinalize x
-        return (x == ())
+        x' <- P.unsafeFinalize x
+        return (x' == ())
 
 prop_packCStringFinaliser x = ioProperty $ do
         y <- P.useAsCString x $ \cstr -> P.unsafePackCStringFinalizer (castPtr cstr) (P.length x) (return ())

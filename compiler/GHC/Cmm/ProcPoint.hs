@@ -138,10 +138,10 @@ procPointAnalysis procPoints cmmGraph@(CmmGraph {g_graph = graph}) =
     initProcPoints =
         mkFactBase
             procPointLattice
-            [ (id, ProcPoint)
-            | id <- setElems procPoints
+            [ (id', ProcPoint)
+            | id' <- setElems procPoints
             -- See Note [Non-existing proc-points]
-            , id `setMember` labelsInGraph
+            , id' `setMember` labelsInGraph
             ]
     labelsInGraph = labelsDefined graph
 
@@ -151,7 +151,7 @@ procPointTransfer block facts =
         !fact = case getFact procPointLattice label facts of
             ProcPoint -> ReachedBy $! setSingleton label
             f -> f
-        result = map (\id -> (id, fact)) (successors block)
+        result = map (\id' -> (id', fact)) (successors block)
     in mkFactBase procPointLattice result
 
 procPointLattice :: DataflowLattice Status
@@ -185,23 +185,23 @@ minimalProcPointSet :: Platform -> ProcPointSet -> CmmGraph
                     -> UniqDSM ProcPointSet
 -- Given the set of successors of calls (which must be proc-points)
 -- figure out the minimal set of necessary proc-points
-minimalProcPointSet platform callProcPoints g
-  = extendPPSet platform g (revPostorder g) callProcPoints
+minimalProcPointSet platform callProcPoints' g
+  = extendPPSet platform g (revPostorder g) callProcPoints'
 
 extendPPSet
     :: Platform -> CmmGraph -> [CmmBlock] -> ProcPointSet -> UniqDSM ProcPointSet
 extendPPSet platform g blocks procPoints =
     let env = procPointAnalysis procPoints g
-        add pps block = let id = entryLabel block
-                        in  case mapLookup id env of
-                              Just ProcPoint -> setInsert id pps
+        add pps block = let id' = entryLabel block
+                        in  case mapLookup id' env of
+                              Just ProcPoint -> setInsert id' pps
                               _ -> pps
         procPoints' = foldlGraphBlocks add setEmpty g
         newPoints = mapMaybe ppSuccessor blocks
         newPoint  = listToMaybe newPoints
         ppSuccessor b =
-            let nreached id = case mapLookup id env `orElse`
-                                    pprPanic "no ppt" (ppr id <+> pdoc platform b) of
+            let nreached id'' = case mapLookup id'' env `orElse`
+                                    pprPanic "no ppt" (ppr id'' <+> pdoc platform b) of
                                 ProcPoint -> 1
                                 ReachedBy ps -> setSize ps
                 block_procpoints = nreached (entryLabel b)
@@ -213,10 +213,10 @@ extendPPSet platform g blocks procPoints =
             in  listToMaybe $ filter newId $ successors b
 
     in case newPoint of
-         Just id ->
-             if setMember id procPoints'
+         Just id1 ->
+             if setMember id1 procPoints'
                 then panic "added old proc pt"
-                else extendPPSet platform g blocks (setInsert id procPoints')
+                else extendPPSet platform g blocks (setInsert id1 procPoints')
          Nothing -> return procPoints'
 
 
@@ -251,7 +251,7 @@ splitAtProcPoints platform entry_label callPPs procPoints procMap cmmProc = do
           Just (ReachedBy set) ->
             case setElems set of
               []   -> graphEnv
-              [id] -> add graphEnv id bid b
+              [id'] -> add graphEnv id' bid b
               _    -> panic "Each block should be reachable from only one ProcPoint"
           Nothing -> graphEnv
         where
@@ -268,7 +268,7 @@ splitAtProcPoints platform entry_label callPPs procPoints procMap cmmProc = do
   --  * Labels for the info tables of their new procedures (only if
   --    the proc point is a callPP)
   -- Due to common blockification, we may overestimate the set of procpoints.
-  let add_label map pp = mapInsert pp lbls map
+  let add_label map' pp = mapInsert pp lbls map'
         where lbls | pp == entry = (entry_label, fmap cit_lbl (mapLookup entry info_tbls))
                    | otherwise   = (block_lbl, guard (setMember pp callPPs) >>
                                                  Just info_table_lbl)
@@ -301,15 +301,15 @@ splitAtProcPoints platform entry_label callPPs procPoints procMap cmmProc = do
                  | otherwise        = toEntryLbl platform info_lbl
       jump_label Nothing  block_lbl = block_lbl
 
-  let add_if_pp id rst =
-        case mapLookup id procLabels of
-          Just (lbl, mb_info_lbl) -> (id, jump_label mb_info_lbl lbl) : rst
+  let add_if_pp id'' rst =
+        case mapLookup id'' procLabels of
+          Just (lbl, mb_info_lbl) -> (id'', jump_label mb_info_lbl lbl) : rst
           Nothing                 -> rst
 
   let add_if_branch_to_pp :: CmmBlock -> [(BlockId, CLabel)] -> [(BlockId, CLabel)]
       add_if_branch_to_pp block rst =
         case lastNode block of
-          CmmBranch id            -> add_if_pp id rst
+          CmmBranch id1            -> add_if_pp id1 rst
           CmmCondBranch _ ti fi _ -> add_if_pp ti (add_if_pp fi rst)
           CmmSwitch _ ids         -> foldr add_if_pp rst $ switchTargetsToList ids
           _                       -> rst
@@ -332,9 +332,9 @@ splitAtProcPoints platform entry_label callPPs procPoints procMap cmmProc = do
         -- pprTrace "g' pre jumps" (ppr g') $ do
         return (mapInsert ppId g' newGraphEnv)
 
-  graphEnv <- foldM add_jumps mapEmpty $ mapToList graphEnv
+  graphEnv' <- foldM add_jumps mapEmpty $ mapToList graphEnv
 
-  let to_proc (bid, g)
+  let to_proc (bid, g'')
           | bid == entry
           =  CmmProc (TopInfo {info_tbls  = info_tbls,
                                stack_info = stack_info})
@@ -342,14 +342,14 @@ splitAtProcPoints platform entry_label callPPs procPoints procMap cmmProc = do
           | otherwise
           = case expectJust $ mapLookup bid procLabels of
               (lbl, Just info_lbl)
-                 -> CmmProc (TopInfo { info_tbls = mapSingleton (g_entry g) (mkEmptyContInfoTable info_lbl)
+                 -> CmmProc (TopInfo { info_tbls = mapSingleton (g_entry g'') (mkEmptyContInfoTable info_lbl)
                                      , stack_info=stack_info})
                             lbl live g'
               (lbl, Nothing)
                  -> CmmProc (TopInfo {info_tbls = mapEmpty, stack_info=stack_info})
                             lbl live g'
              where
-              g' = replacePPIds g
+              g' = replacePPIds g''
               live = ppLiveness (g_entry g')
               stack_info = StackInfo { arg_space = 0
                                      , do_layout = True }
@@ -357,8 +357,8 @@ splitAtProcPoints platform entry_label callPPs procPoints procMap cmmProc = do
 
       -- References to procpoint IDs can now be replaced with the
       -- infotable's label
-      replacePPIds g = {-# SCC "replacePPIds" #-}
-                       mapGraphNodes (id, mapExp repl, mapExp repl) g
+      replacePPIds g1 = {-# SCC "replacePPIds" #-}
+                       mapGraphNodes (id, mapExp repl, mapExp repl) g1
         where repl e@(CmmLit (CmmBlock bid)) =
                 case mapLookup bid procLabels of
                   Just (_, Just info_lbl)  -> CmmLit (CmmLabel info_lbl)
@@ -368,8 +368,8 @@ splitAtProcPoints platform entry_label callPPs procPoints procMap cmmProc = do
   -- The C back end expects to see return continuations before the
   -- call sites.  Here, we sort them in reverse order -- it gets
   -- reversed later.
-  let add_block_num (i, map) block =
-        (i + 1, mapInsert (entryLabel block) i map)
+  let add_block_num (i, map'') block =
+        (i + 1, mapInsert (entryLabel block) i map'')
   let (_, block_order) =
           foldl' add_block_num (0::Int, mapEmpty :: LabelMap Int)
                 (revPostorder g)
@@ -377,7 +377,7 @@ splitAtProcPoints platform entry_label callPPs procPoints procMap cmmProc = do
         compare (expectJust $ mapLookup bid  block_order)
                 (expectJust $ mapLookup bid' block_order)
 
-  return $ map to_proc $ sortBy sort_fn $ mapToList graphEnv
+  return $ map to_proc $ sortBy sort_fn $ mapToList graphEnv'
 
 -- Only called from GHC.Cmm.ProcPoint.splitAtProcPoints. NB. does a
 -- recursive lookup, see comment below.
@@ -389,15 +389,15 @@ replaceBranches env cmmg
     f block = replaceLastNode block $ last (lastNode block)
 
     last :: CmmNode O C -> CmmNode O C
-    last (CmmBranch id)          = CmmBranch (lookup id)
-    last (CmmCondBranch e ti fi l) = CmmCondBranch e (lookup ti) (lookup fi) l
-    last (CmmSwitch e ids)       = CmmSwitch e (mapSwitchTargets lookup ids)
+    last (CmmBranch id')          = CmmBranch (lookup' id')
+    last (CmmCondBranch e ti fi l) = CmmCondBranch e (lookup' ti) (lookup' fi) l
+    last (CmmSwitch e ids)       = CmmSwitch e (mapSwitchTargets lookup' ids)
     last l@(CmmCall {})          = l { cml_cont = Nothing }
             -- NB. remove the continuation of a CmmCall, since this
             -- label will now be in a different CmmProc.  Not only
             -- is this tidier, it stops CmmLint from complaining.
     last l@(CmmForeignCall {})   = l
-    lookup id = fmap lookup (mapLookup id env) `orElse` id
+    lookup' id'' = fmap lookup' (mapLookup id'' env) `orElse` id''
             -- XXX: this is a recursive lookup, it follows chains
             -- until the lookup returns Nothing, at which point we
             -- return the last BlockId

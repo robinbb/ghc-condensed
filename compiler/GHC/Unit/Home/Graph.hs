@@ -225,15 +225,15 @@ transitiveHomeDeps uid hug = case lookupHugUnitId uid hug of
                    (Set.toList (homeUnitDepends (homeUnitEnv_units hue)))
     where
       loop acc [] = acc
-      loop acc (uid:uids)
-        | uid `Set.member` acc = loop acc uids
+      loop acc (uid':uids)
+        | uid' `Set.member` acc = loop acc uids
         | otherwise =
-          let hue = Set.toList
+          let hue' = Set.toList
                     . homeUnitDepends
                     . homeUnitEnv_units
                     . expectJust
-                    $ lookupHugUnitId uid hug
-          in loop (Set.insert uid acc) (hue ++ uids)
+                    $ lookupHugUnitId uid' hug
+          in loop (Set.insert uid' acc) (hue' ++ uids)
 
 --------------------------------------------------------------------------------
 -- ** Lookups
@@ -242,17 +242,17 @@ transitiveHomeDeps uid hug = case lookupHugUnitId uid hug of
 -- | Lookup the 'HomeModInfo' of a 'Module' in the 'HomeUnitGraph' given its
 -- 'UnitId' and 'ModuleName' (via the 'HomePackageTable' of the corresponding unit)
 lookupHug :: HomeUnitGraph -> UnitId -> ModuleName -> IO (Maybe HomeModInfo)
-lookupHug hug uid mod = do
+lookupHug hug uid mod' = do
   case unitEnv_lookup_maybe uid hug of
     Nothing -> pure Nothing
-    Just hue -> lookupHpt (homeUnitEnv_hpt hue) mod
+    Just hue -> lookupHpt (homeUnitEnv_hpt hue) mod'
 
 -- | Lookup the 'HomeModInfo' of a 'Module' in the 'HomeUnitGraph' (via the 'HomePackageTable' of the corresponding unit)
 lookupHugByModule :: Module -> HomeUnitGraph -> IO (Maybe HomeModInfo)
-lookupHugByModule mod hug =
-  case lookupHugUnit (moduleUnit mod) hug of
+lookupHugByModule mod' hug =
+  case lookupHugUnit (moduleUnit mod') hug of
     Nothing -> pure Nothing
-    Just env -> lookupHptByModule (homeUnitEnv_hpt env) mod
+    Just env -> lookupHptByModule (homeUnitEnv_hpt env) mod'
 
 -- | Lookup all 'HomeModInfo' that have the same 'ModuleName' as the given 'ModuleName'.
 -- 'ModuleName's are not unique in the case of multiple home units, so there can be
@@ -260,7 +260,7 @@ lookupHugByModule mod hug =
 --
 -- You should always prefer 'lookupHug' and 'lookupHugByModule' when possible.
 lookupAllHug :: HomeUnitGraph -> ModuleName -> IO [HomeModInfo]
-lookupAllHug hug mod = mapMaybeM (\uid -> lookupHug hug uid mod) (Set.toList $ unitEnv_keys hug)
+lookupAllHug hug mod' = mapMaybeM (\uid -> lookupHug hug uid mod') (Set.toList $ unitEnv_keys hug)
 
 -- | Lookup a 'HomeUnitEnv' by 'UnitId' in a 'HomeUnitGraph'
 lookupHugUnitId :: UnitId -> HomeUnitGraph -> Maybe HomeUnitEnv

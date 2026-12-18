@@ -203,12 +203,12 @@ instance (Rule f SubtypeIndication, Rule f Range) => Rule f DiscreteRange where
 data ElementAssociation = EA (Maybe (NT Choice, T)) (NT Expression)
 instance (Rule f Choice, Rule f Expression) => Rule f ElementAssociation where
   get = do
-    c <- o $ do
-      c <- n93
+    c' <- o $ do
+      c'' <- n93
       a <- txt "=>" [VHDL1993]
-      return (c, a)
+      return (c'', a)
     e <- n93
-    return $ EA c e
+    return $ EA c' e
 
 -- expression
 --          ::= relation ( ( 'AND' relation )* | ( 'OR' relation )* | ( 'XOR' relation )* | ( 'NAND' | 'NOR' ) relation | ( 'XNOR' relation )* )
@@ -246,9 +246,9 @@ instance Rule f Primary => Rule f Factor where
     [ do
       p <- n93
       rest <- o $ do
-        p <- txt "**" [VHDL1993]
+        p' <- txt "**" [VHDL1993]
         p2 <- n93
-        return (p, p2)
+        return (p', p2)
       return $ FPower p rest
     , FAbs <$> (txt "abs" [VHDL1993]) <*> n93
     , FNot <$> (txt "not" [VHDL1993]) <*> n93
@@ -439,8 +439,8 @@ instance (Rule f SimpleExpression) => Rule f Relation where
     se <- n93
     rest <- o $ do
       -- ro <- n93
-      se <- n93
-      return se
+      se' <- n93
+      return se'
     return $ R se rest
 
 -- shift_expression
@@ -451,8 +451,8 @@ instance (Rule f SimpleExpression) => Rule f ShiftExpression where
     se <- n93
     rest <- o $ do
       -- so <- n93
-      se <- n93
-      return se
+      se' <- n93
+      return se'
     return $ ShiftE se rest
 
 -- simple_expression

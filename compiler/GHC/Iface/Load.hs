@@ -272,7 +272,7 @@ lookupKnownName kk_ns name
       KES_InScope { ke_mod = this_mod, ke_gbl_type_env = type_env, ke_lcl_type_env = lcl_type_env }
          | name_mod == this_mod
          -> case lookupNameEnv lcl_type_env name of
-              Just (ATcId { tct_id = id }) -> return (Succeeded (AnId id))
+              Just (ATcId { tct_id = id' }) -> return (Succeeded (AnId id'))
               _ -> case lookupTypeEnv type_env name of
                      Just thing -> return (Succeeded thing)
                      Nothing    -> pprPanic "lookupKnownName" (ppr name $$ ppr type_env)
@@ -293,7 +293,7 @@ loadKnownKeyOccMaps
        ; fr <- liftIO $
            findImportedModule hsc_env LookupSystem eSSENTIALS_NAME NoPkgQual
        ; case fr of
-           Found _ mod -> Succeeded <$> known_key_maps mod
+           Found _ mod' -> Succeeded <$> known_key_maps mod'
            _ -> return $ Failed $
                   CantFindEssentials
                     (cannotFindModule hsc_env eSSENTIALS_NAME fr)
@@ -303,18 +303,18 @@ loadKnownKeyOccMaps
     doc = text "Need interface for KnownKeyNames"
 
     known_key_maps :: Module -> IfM lcl KnownKeyNameMaps
-    known_key_maps mod
-      = do { iface <- loadInterfaceWithException doc mod ImportBySystem
+    known_key_maps mod''
+      = do { iface <- loadInterfaceWithException doc mod'' ImportBySystem
            ; let !abi_hash = mi_mod_hash iface
            ; eps <- getEps
-           ; case lookupModuleEnv (eps_known_keys eps) mod of
+           ; case lookupModuleEnv (eps_known_keys eps) mod'' of
                Just (cached_hash, kk_maps)
                  | cached_hash == abi_hash
                  -> return kk_maps
                _ -> do { let kk_maps = build_maps iface
-                       ; updateEps_ $ \ eps ->
-                           eps { eps_known_keys =
-                                   extendModuleEnv (eps_known_keys eps) mod
+                       ; updateEps_ $ \ eps' ->
+                           eps' { eps_known_keys =
+                                   extendModuleEnv (eps_known_keys eps') mod''
                                      (abi_hash, kk_maps) }
                        ; return kk_maps } }
 
@@ -382,9 +382,9 @@ loadGlobalName :: forall lcl.
                -> Module  -- Use this for non-External Names (maybe Backpack-related?)
                -> IfM lcl (MaybeErr IfaceMessage TyThing)
 -- Only works for External Names that have a Module
-loadGlobalName name mod
+loadGlobalName name mod'
   = do  { env <- getGblEnv
-        ; case lookupKnotVars (if_rec_types env) mod of
+        ; case lookupKnotVars (if_rec_types env) mod' of
                -- Note [Tying the knot]
             Just get_type_env
                 -> do           -- It's defined in a module in the hs-boot loop
@@ -572,11 +572,11 @@ checkWiredInTyCon tc
   | not (isWiredInName tc_name)
   = return ()
   | otherwise
-  = do  { mod <- getModule
+  = do  { mod' <- getModule
         ; logger <- getLogger
-        ; liftIO $ trace_if logger (text "checkWiredInTyCon" <+> ppr tc_name $$ ppr mod)
+        ; liftIO $ trace_if logger (text "checkWiredInTyCon" <+> ppr tc_name $$ ppr mod')
         ; assert (isExternalName tc_name )
-          when (mod /= nameModule tc_name)
+          when (mod' /= nameModule tc_name)
                (initIfaceTcRn (loadWiredInHomeIface tc_name))
                 -- Don't look for (non-existent) Float.hi when
                 -- compiling Float.hs, which mentions Float of course
@@ -591,7 +591,7 @@ ifCheckWiredInThing :: TyThing -> IfL ()
 -- Ditto want to ensure that RULES are loaded too
 -- See Note [Loading instances for wired-in things]
 ifCheckWiredInThing thing
-  = do  { mod <- getIfModule
+  = do  { mod' <- getIfModule
                 -- Check whether we are typechecking the interface for this
                 -- very module.  E.g when compiling the base library in --make mode
                 -- we may typecheck GHC.Base.hi. At that point, GHC.Base is not in
@@ -599,7 +599,7 @@ ifCheckWiredInThing thing
                 -- C.f. the same test in checkWiredInTyCon above
         ; let name = getName thing
         ; assertPpr (isExternalName name) (ppr name) $
-          when (needWiredInHomeIface thing && mod /= nameModule name)
+          when (needWiredInHomeIface thing && mod' /= nameModule name)
                (loadWiredInHomeIface name) }
 
 needWiredInHomeIface :: TyThing -> Bool
@@ -627,14 +627,14 @@ loadSrcInterface :: SDoc
                  -> PkgQual             -- "package", if any
                  -> RnM ModIface
 
-loadSrcInterface doc scope mod want_boot maybe_pkg
-  = do { res <- loadSrcInterface_maybe doc scope mod want_boot maybe_pkg
+loadSrcInterface doc scope mod' want_boot maybe_pkg
+  = do { res <- loadSrcInterface_maybe doc scope mod' want_boot maybe_pkg
        ; case res of
            Failed    err ->
              failWithTc $
                TcRnInterfaceError $
                  Can'tFindInterface err $
-                 LookingForModule mod want_boot
+                 LookingForModule mod' want_boot
            Succeeded iface ->
              return iface
        }
@@ -647,25 +647,25 @@ loadSrcInterface_maybe :: SDoc
                        -> PkgQual             -- "package", if any
                        -> RnM (MaybeErr MissingInterfaceError ModIface)
 
-loadSrcInterface_maybe doc scope mod want_boot maybe_pkg
+loadSrcInterface_maybe doc scope mod' want_boot maybe_pkg
   -- We must first find which Module this import refers to.  This involves
   -- calling the Finder, which as a side effect will search the filesystem
   -- and create a ModLocation.  If successful, loadIface will read the
   -- interface; it will call the Finder again, but the ModLocation will be
   -- cached from the first search.
   = do hsc_env <- getTopEnv
-       res <- liftIO $ findImportedModule hsc_env scope mod maybe_pkg
+       res <- liftIO $ findImportedModule hsc_env scope mod' maybe_pkg
        case res of
-           Found _ mod -> initIfaceTcRn $ loadInterface doc mod (ImportByUser want_boot)
+           Found _ mod'' -> initIfaceTcRn $ loadInterface doc mod'' (ImportByUser want_boot)
            -- TODO: Make sure this error message is good
-           err         -> return (Failed (cannotFindModule hsc_env mod err))
+           err         -> return (Failed (cannotFindModule hsc_env mod' err))
 
 -- | Load interface directly for a fully qualified 'Module'.  (This is a fairly
 -- rare operation, but in particular it is used to load orphan modules
 -- in order to pull their instances into the global package table and to
 -- handle some operations in GHCi).
 loadModuleInterface :: SDoc -> Module -> TcM ModIface
-loadModuleInterface doc mod = initIfaceTcRn (loadSysInterface doc mod)
+loadModuleInterface doc mod' = initIfaceTcRn (loadSysInterface doc mod')
 
 -- | Load interfaces for a collection of modules.
 loadModuleInterfaces :: SDoc -> [Module] -> TcM ()
@@ -673,7 +673,7 @@ loadModuleInterfaces doc mods
   | null mods = return ()
   | otherwise = initIfaceTcRn (mapM_ load mods)
   where
-    load mod = loadSysInterface (doc <+> parens (ppr mod)) mod
+    load mod' = loadSysInterface (doc <+> parens (ppr mod')) mod'
 
 -- | Loads the interface for a given Name.
 -- Should only be called for an imported name;
@@ -760,13 +760,13 @@ loadInterface :: SDoc -> Module -> WhereFrom
 -- file -- perhaps the module has changed, and that interface
 -- is no longer used
 
-loadInterface doc_str mod from
-  | isHoleModule mod
+loadInterface doc_str mod' from
+  | isHoleModule mod'
   -- Hole modules get special treatment
   = do hsc_env <- getTopEnv
        let home_unit = hsc_home_unit hsc_env
        -- Redo search for our local hole module
-       loadInterface doc_str (mkHomeModule home_unit (moduleName mod)) from
+       loadInterface doc_str (mkHomeModule home_unit (moduleName mod')) from
   | otherwise
   = do
     logger <- getLogger
@@ -775,28 +775,28 @@ loadInterface doc_str mod from
           (eps,hug) <- getEpsAndHug
         ; gbl_env <- getGblEnv
 
-        ; liftIO $ trace_if logger (text "Considering whether to load" <+> ppr mod <+> ppr from)
+        ; liftIO $ trace_if logger (text "Considering whether to load" <+> ppr mod' <+> ppr from)
 
                 -- Check whether we have the interface already
         ; hsc_env <- getTopEnv
         ; let mhome_unit = ue_homeUnit (hsc_unit_env hsc_env)
-        ; liftIO (lookupIfaceByModule hug (eps_PIT eps) mod) >>= \case {
+        ; liftIO (lookupIfaceByModule hug (eps_PIT eps) mod') >>= \case {
             Just iface
                 -> return (Succeeded iface) ;   -- Already loaded
             _ -> do {
 
         -- READ THE MODULE IN
-        ; read_result <- case wantHiBootFile mhome_unit eps mod from of
+        ; read_result <- case wantHiBootFile mhome_unit eps mod' from of
                            Failed err             -> return (Failed err)
                            Succeeded hi_boot_file -> do
-                             hsc_env <- getTopEnv
-                             liftIO $ computeInterface hsc_env doc_str hi_boot_file mod
+                             hsc_env' <- getTopEnv
+                             liftIO $ computeInterface hsc_env' doc_str hi_boot_file mod'
         ; case read_result of {
             Failed err -> do
-                { let fake_iface = emptyFullModIface mod
+                { let fake_iface = emptyFullModIface mod'
 
-                ; updateEps_ $ \eps ->
-                        eps { eps_PIT = extendModuleEnv (eps_PIT eps) (mi_module fake_iface) fake_iface }
+                ; updateEps_ $ \eps' ->
+                        eps' { eps_PIT = extendModuleEnv (eps_PIT eps') (mi_module fake_iface) fake_iface }
                         -- Not found, so add an empty iface to
                         -- the EPS map so that we don't look again
 
@@ -840,13 +840,13 @@ loadInterface doc_str mod from
         -- overlapping instances.
         ; massertPpr
               ((isOneShot (ghcMode (hsc_dflags hsc_env)))
-                || moduleUnitId mod `notElem` hsc_all_home_unit_ids hsc_env
-                || mod == gHC_PRIM)
-                (text "Attempting to load home package interface into the EPS" $$ ppr (HUG.allUnits hug) $$ doc_str $$ ppr mod $$ ppr (moduleUnitId mod))
+                || moduleUnitId mod' `notElem` hsc_all_home_unit_ids hsc_env
+                || mod' == gHC_PRIM)
+                (text "Attempting to load home package interface into the EPS" $$ ppr (HUG.allUnits hug) $$ doc_str $$ ppr mod' $$ ppr (moduleUnitId mod'))
         ; ignore_prags      <- goptM Opt_IgnoreInterfacePragmas
         ; new_eps_decls     <- tcIfaceDecls ignore_prags (mi_decls iface)
         ; new_eps_insts     <- mapM tcIfaceInst (mi_insts iface)
-        ; new_eps_defaults  <- tcIfaceDefaults mod (mi_defaults iface)
+        ; new_eps_defaults  <- tcIfaceDefaults mod' (mi_defaults iface)
         ; new_eps_fam_insts <- mapM tcIfaceFamInst (mi_fam_insts iface)
         ; new_eps_rules     <- tcIfaceRules ignore_prags (mi_rules iface)
         ; new_eps_anns      <- tcIfaceAnnotations (mi_anns iface)
@@ -863,7 +863,7 @@ loadInterface doc_str mod from
                                & set_mi_simplified_core (panic "No mi_simplified_core in PIT")
 
               bad_boot = mi_boot iface == IsBoot
-                          && isJust (lookupKnotVars (if_rec_types gbl_env) mod)
+                          && isJust (lookupKnotVars (if_rec_types gbl_env) mod')
                             -- Warn against an EPS-updating import
                             -- of one's own boot file! (one-shot only)
                             -- See Note [Loading your own hi-boot file]
@@ -874,33 +874,33 @@ loadInterface doc_str mod from
               -- See Note [Interface Files with Core Definitions]
               add_bytecode old
                 | Just action <- loadIfaceByteCode purged_hsc_env iface loc (mkNameEnv new_eps_decls)
-                = extendModuleEnv old mod action
+                = extendModuleEnv old mod' action
                 -- Don't add an entry if the iface doesn't have 'extra_decls'
                 -- so 'get_link_deps' knows that it should load object code.
                 | otherwise
                 = old
 
-        ; warnPprTrace bad_boot "loadInterface" (ppr mod) $
-          updateEps_  $ \ eps ->
-           if elemModuleEnv mod (eps_PIT eps) || is_external_sig mhome_unit iface
-                then eps
+        ; warnPprTrace bad_boot "loadInterface" (ppr mod') $
+          updateEps_  $ \ eps'' ->
+           if elemModuleEnv mod' (eps_PIT eps'') || is_external_sig mhome_unit iface
+                then eps''
            else if bad_boot
                 -- See Note [Loading your own hi-boot file]
-                then eps { eps_PTE = addDeclsToPTE (eps_PTE eps) new_eps_decls }
+                then eps'' { eps_PTE = addDeclsToPTE (eps_PTE eps'') new_eps_decls }
            else
-                eps {
-                  eps_PIT          = extendModuleEnv (eps_PIT eps) mod final_iface,
-                  eps_PTE          = addDeclsToPTE   (eps_PTE eps) new_eps_decls,
-                  eps_iface_bytecode = add_bytecode (eps_iface_bytecode eps),
-                  eps_rule_base    = extendRuleBaseList (eps_rule_base eps)
+                eps'' {
+                  eps_PIT          = extendModuleEnv (eps_PIT eps'') mod' final_iface,
+                  eps_PTE          = addDeclsToPTE   (eps_PTE eps'') new_eps_decls,
+                  eps_iface_bytecode = add_bytecode (eps_iface_bytecode eps''),
+                  eps_rule_base    = extendRuleBaseList (eps_rule_base eps'')
                                                         new_eps_rules,
                   eps_complete_matches
-                                   = eps_complete_matches eps ++ new_eps_complete_matches,
-                  eps_inst_env     = extendInstEnvList (eps_inst_env eps)
+                                   = eps_complete_matches eps'' ++ new_eps_complete_matches,
+                  eps_inst_env     = extendInstEnvList (eps_inst_env eps'')
                                                        new_eps_insts,
-                  eps_fam_inst_env = extendFamInstEnvList (eps_fam_inst_env eps)
+                  eps_fam_inst_env = extendFamInstEnvList (eps_fam_inst_env eps'')
                                                           new_eps_fam_insts,
-                  eps_ann_env      = extendAnnEnvList (eps_ann_env eps)
+                  eps_ann_env      = extendAnnEnvList (eps_ann_env eps'')
                                                       new_eps_anns,
                   eps_mod_fam_inst_env
                                    = let
@@ -908,14 +908,14 @@ loadInterface doc_str mod from
                                          extendFamInstEnvList emptyFamInstEnv
                                                               new_eps_fam_insts
                                      in
-                                     extendModuleEnv (eps_mod_fam_inst_env eps)
-                                                     mod
+                                     extendModuleEnv (eps_mod_fam_inst_env eps'')
+                                                     mod'
                                                      fam_inst_env,
-                  eps_stats        = addEpsInStats (eps_stats eps)
+                  eps_stats        = addEpsInStats (eps_stats eps'')
                                                    (length new_eps_decls)
                                                    (length new_eps_insts)
                                                    (length new_eps_rules),
-                  eps_defaults    =  extendModuleEnv (eps_defaults eps) mod new_eps_defaults
+                  eps_defaults    =  extendModuleEnv (eps_defaults eps'') mod' new_eps_defaults
                                                    }
 
         ; -- invoke plugins with *full* interface, not final_iface, to ensure
@@ -1089,7 +1089,7 @@ computeInterface hsc_env doc_str hi_boot_file mod0 = do
                 Right x   -> return (Succeeded (x, path))
                 Left errs -> throwErrors (initSourceErrorContext (hsc_dflags hsc_env)) (GhcTcRnMessage <$> errs)
             Failed err -> return (Failed err)
-      (mod, _) -> find_iface mod
+      (mod', _) -> find_iface mod'
 
 -- | Compute the signatures which must be compiled in order to
 -- load the interface for a 'Module'.  The output of this function
@@ -1103,14 +1103,14 @@ computeInterface hsc_env doc_str hi_boot_file mod0 = do
 moduleFreeHolesPrecise
     :: SDoc -> Module
     -> TcRnIf gbl lcl (MaybeErr MissingInterfaceError (UniqDSet ModuleName))
-moduleFreeHolesPrecise doc_str mod
- | moduleIsDefinite mod = return (Succeeded emptyUniqDSet)
+moduleFreeHolesPrecise doc_str mod'
+ | moduleIsDefinite mod' = return (Succeeded emptyUniqDSet)
  | otherwise =
-   case getModuleInstantiation mod of
+   case getModuleInstantiation mod' of
     (imod, Just indef) -> do
         logger <- getLogger
         let insts = instUnitInsts (moduleUnit indef)
-        liftIO $ trace_if logger (text "Considering whether to load" <+> ppr mod <+>
+        liftIO $ trace_if logger (text "Considering whether to load" <+> ppr mod' <+>
                  text "to compute precise free module holes")
         (eps, hpt) <- getEpsAndHug
         result <- tryEpsAndHpt eps hpt
@@ -1120,7 +1120,7 @@ moduleFreeHolesPrecise doc_str mod
     (_, Nothing) -> return (Succeeded emptyUniqDSet)
   where
     tryEpsAndHpt eps hpt =
-        fmap mi_free_holes <$> liftIO (lookupIfaceByModule hpt (eps_PIT eps) mod)
+        fmap mi_free_holes <$> liftIO (lookupIfaceByModule hpt (eps_PIT eps) mod')
     tryDepsCache eps imod insts =
         case lookupInstalledModuleEnv (eps_free_holes eps) imod of
             Just ifhs  -> Just (renameFreeHoles ifhs insts)
@@ -1129,7 +1129,7 @@ moduleFreeHolesPrecise doc_str mod
         hsc_env <- getTopEnv
         mb_iface <- liftIO $ findAndReadIface hsc_env
                                               (text "moduleFreeHolesPrecise" <+> doc_str)
-                                              imod mod NotBoot
+                                              imod mod' NotBoot
         case mb_iface of
             Succeeded (iface, _) -> do
                 let ifhs = mi_free_holes iface
@@ -1142,18 +1142,18 @@ moduleFreeHolesPrecise doc_str mod
 wantHiBootFile :: Maybe HomeUnit -> ExternalPackageState -> Module -> WhereFrom
                -> MaybeErr MissingInterfaceError IsBootInterface
 -- Figure out whether we want Foo.hi or Foo.hi-boot
-wantHiBootFile mhome_unit eps mod from
+wantHiBootFile mhome_unit eps mod' from
   = case from of
        ImportByUser usr_boot
-          | usr_boot == IsBoot && notHomeModuleMaybe mhome_unit mod
-          -> Failed (BadSourceImport mod)
+          | usr_boot == IsBoot && notHomeModuleMaybe mhome_unit mod'
+          -> Failed (BadSourceImport mod')
           | otherwise -> Succeeded usr_boot
 
        ImportByPlugin
           -> Succeeded NotBoot
 
        ImportBySystem
-          | notHomeModuleMaybe mhome_unit mod
+          | notHomeModuleMaybe mhome_unit mod'
           -> Succeeded NotBoot
              -- If the module to be imported is not from this package
              -- don't look it up in eps_is_boot, because that is keyed
@@ -1161,7 +1161,7 @@ wantHiBootFile mhome_unit eps mod from
              -- We never import boot modules from other packages!
 
           | otherwise
-          -> case lookupInstalledModuleEnv (eps_is_boot eps) (toUnitId <$> mod) of
+          -> case lookupInstalledModuleEnv (eps_is_boot eps) (toUnitId <$> mod') of
                 Just (GWIB { gwib_isBoot = is_boot }) ->
                   Succeeded is_boot
                 Nothing ->
@@ -1222,7 +1222,7 @@ findAndReadIface
                      -- module we read out.
   -> IsBootInterface -- ^ Looking for .hi-boot or .hi file
   -> IO (MaybeErr MissingInterfaceError (ModIface, ModLocation))
-findAndReadIface hsc_env doc_str mod wanted_mod hi_boot_file = do
+findAndReadIface hsc_env doc_str mod' wanted_mod hi_boot_file = do
 
   let profile = targetProfile dflags
       unit_state = hsc_units hsc_env
@@ -1238,17 +1238,17 @@ findAndReadIface hsc_env doc_str mod wanted_mod hi_boot_file = do
                              then text "[boot]"
                              else Outputable.empty,
                            text "interface for",
-                           ppr mod <> semi],
+                           ppr mod' <> semi],
                      nest 4 (text "reason:" <+> doc_str)])
 
   -- Look for the file
-  mb_found <- liftIO (findExactModule hsc_env mod hi_boot_file)
+  mb_found <- liftIO (findExactModule hsc_env mod' hi_boot_file)
   case mb_found of
       InstalledFound loc -> do
           -- See Note [Home module load error]
-          if HUG.memberHugUnitId (moduleUnit mod) (hsc_HUG hsc_env)
+          if HUG.memberHugUnitId (moduleUnit mod') (hsc_HUG hsc_env)
               && not (isOneShot (ghcMode dflags))
-            then return (Failed (HomeModError mod loc))
+            then return (Failed (HomeModError mod' loc))
             else do
                 r <- read_file hooks logger name_cache dflags wanted_mod (ml_hi_file loc)
                 case r of
@@ -1268,7 +1268,7 @@ findAndReadIface hsc_env doc_str mod wanted_mod hi_boot_file = do
                               unit_state
                               mhome_unit
                               profile
-                              (moduleName mod)
+                              (moduleName mod')
                               err
 
 -- | Check if we need to try the dynamic interface for -dynamic-too
@@ -1557,8 +1557,8 @@ showIface logger dflags unit_state name_cache filename = do
    iface <- readBinIface profile name_cache IgnoreHiWay (TraceBinIFace printer) filename
 
    let -- See Note [Name qualification with --show-iface]
-       qualifyImportedNames mod _user_qual _
-           | mod == mi_module iface = NameUnqual
+       qualifyImportedNames mod' _user_qual _
+           | mod' == mi_module iface = NameUnqual
            | otherwise              = NameNotInScope1
        name_ppr_ctx = QueryQualify qualifyImportedNames
                                    neverQualifyModules

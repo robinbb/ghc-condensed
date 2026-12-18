@@ -50,10 +50,10 @@ type Object = [Plate]
 makeObject :: Input -> Object
 makeObject = zipWith borders [1..]
              where borders :: Int -> [Vector] -> Plate
-                   borders n ps = Plt n (zipWith edgeT ps (ror 1 ps))
+                   borders n' ps = Plt n' (zipWith edgeT ps (ror 1 ps))
 
 -- rotate right
 ror :: Int -> [a] -> [a]
-ror n xs =
-        reverse (take n rvxs) ++ reverse (drop n rvxs)
+ror n' xs =
+        reverse (take n' rvxs) ++ reverse (drop n' rvxs)
         where rvxs = reverse xs

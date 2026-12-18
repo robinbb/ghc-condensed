@@ -13,7 +13,7 @@ c :: Double -> Double
 c x = cos x
   where
     cos :: Double -> Double
-    cos x = realToFrac (unsafePerformIO (c_cos (realToFrac x)))
+    cos x' = realToFrac (unsafePerformIO (c_cos (realToFrac x')))
 
 foreign import ccall unsafe "cos"
   c_cos :: CDouble -> IO CDouble

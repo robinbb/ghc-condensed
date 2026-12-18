@@ -451,7 +451,7 @@ getLabel :: (IsLine doc) => Platform -> Target -> doc
 getLabel platform (TBlock bid) = pprBlockId platform bid
   where
     pprBlockId :: (IsLine doc) => Platform -> BlockId -> doc
-    pprBlockId platform bid = pprAsmLabel platform (mkLocalBlockLabel (getUnique bid))
+    pprBlockId platform' bid' = pprAsmLabel platform' (mkLocalBlockLabel (getUnique bid'))
 getLabel _platform _other = panic "Cannot turn this into a label"
 
 -- | Pretty-print an `Instr`
@@ -610,17 +610,17 @@ pprInstr platform instr = case instr of
     FGE | isFloatOp l && isFloatOp r -> line $ binOp ("\tfge." ++ floatOpPrecision platform l r)
     x -> pprPanic "RV64.ppr: unhandled CSET conditional" (text (show x) <+> pprOp platform o <> comma <+> pprOp platform r <> comma <+> pprOp platform l)
     where
-      subFor l r
-        | (OpImm _) <- r = text "\taddi" <+> pprOp platform o <> comma <+> pprOp platform l <> comma <+> pprOp platform (negOp r)
-        | (OpImm _) <- l = panic "RV64.ppr: Cannot SUB IMM _"
-        | otherwise = text "\tsub" <+> pprOp platform o <> comma <+> pprOp platform l <> comma <+> pprOp platform r
-      sltFor l r
-        | (OpImm _) <- r = text "\tslti"
-        | (OpImm _) <- l = panic "PV64.ppr: Cannot SLT IMM _"
+      subFor l' r'
+        | (OpImm _) <- r' = text "\taddi" <+> pprOp platform o <> comma <+> pprOp platform l' <> comma <+> pprOp platform (negOp r')
+        | (OpImm _) <- l' = panic "RV64.ppr: Cannot SUB IMM _"
+        | otherwise = text "\tsub" <+> pprOp platform o <> comma <+> pprOp platform l' <> comma <+> pprOp platform r'
+      sltFor l'' r''
+        | (OpImm _) <- r'' = text "\tslti"
+        | (OpImm _) <- l'' = panic "PV64.ppr: Cannot SLT IMM _"
         | otherwise = text "\tslt"
-      sltuFor l r
-        | (OpImm _) <- r = text "\tsltui"
-        | (OpImm _) <- l = panic "PV64.ppr: Cannot SLTU IMM _"
+      sltuFor l1 r4
+        | (OpImm _) <- r4 = text "\tsltui"
+        | (OpImm _) <- l1 = panic "PV64.ppr: Cannot SLTU IMM _"
         | otherwise = text "\tsltu"
       binOp :: (IsLine doc) => String -> doc
       binOp op = text op <+> pprOp platform o <> comma <+> pprOp platform l <> comma <+> pprOp platform r
@@ -687,7 +687,7 @@ pprInstr platform instr = case instr of
           FNMAdd -> text "\tfnmadd" <> dot <> floatPrecission d
           FNMSub -> text "\tfnmsub" <> dot <> floatPrecission d
      in op4 fma d r1 r2 r3
-  instr -> panic $ "RV64.pprInstr - Unknown instruction: " ++ instrCon instr
+  instr' -> panic $ "RV64.pprInstr - Unknown instruction: " ++ instrCon instr'
   where
     op2 op o1 o2 = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2
     op2rm op o1 o2 Dyn = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2
@@ -715,7 +715,7 @@ pprBcond :: (IsLine doc) => Cond -> doc
 pprBcond c = text "b" <> pprCond c
   where
     pprCond :: (IsLine doc) => Cond -> doc
-    pprCond c = case c of
+    pprCond c' = case c' of
       EQ -> text "eq"
       NE -> text "ne"
       SLT -> text "lt"
@@ -727,4 +727,4 @@ pprBcond c = text "b" <> pprCond c
       UGE -> text "geu"
       UGT -> text "gtu"
       -- BCOND cannot handle floating point comparisons / registers
-      _ -> panic $ "RV64.ppr: unhandled BCOND conditional: " ++ show c
+      _ -> panic $ "RV64.ppr: unhandled BCOND conditional: " ++ show c'

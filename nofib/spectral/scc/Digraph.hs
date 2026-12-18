@@ -54,12 +54,12 @@ stronglyConnComp es vs
 		      -> ([Int], [[Int]])
 		      -> [Int]
 		      -> ([Int], [[Int]]) -}
-   span_tree _ (vs,ns) []   = (vs,ns)
-   span_tree r (vs,ns) (x:xs)
-       | x `elem` vs = span_tree r (vs,ns) xs
+   span_tree _ (vs'',ns) []   = (vs'',ns)
+   span_tree r (vs1,ns) (x:xs)
+       | x `elem` vs1 = span_tree r (vs1,ns) xs
        | True = span_tree r (vs',(x:ns'):ns) xs
          where
-           (vs',ns') = dfs r (x:vs,[]) (r x)
+           (vs',ns') = dfs r (x:vs1,[]) (r x)
 
 dfs :: Eq v => (v -> [v])
             -> ([v], [v])

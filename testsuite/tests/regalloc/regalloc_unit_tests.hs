@@ -166,7 +166,7 @@ compileCmmForRegAllocStats logger home_unit dflags cmmFile ncgImplF us = do
                 $ zip [0.. (length collectedCmms)] collectedCmms
 
     where
-          (usc, usd) = case take 4 . listSplitUniqSupply $ us of { [_, _, usc, usd] -> (usc, usd); _ -> error "dus: unexpected value" }
+          (usc, usd) = case take 4 . listSplitUniqSupply $ us of { [_, _, usc', usd'] -> (usc', usd'); _ -> error "dus: unexpected value" }
           -- don't need debugging information
           dwarfFileIds = emptyUFM
           dbgMap = debugToMap []

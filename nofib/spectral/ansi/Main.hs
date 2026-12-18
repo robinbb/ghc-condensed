@@ -79,7 +79,7 @@ readAt (x,y) l use = writeAt (x,y) (copy l '_') (moveTo  (x,y) (loop 0 ""))
                      case c of '\BS'         -> delete n s
                                '\DEL'        -> delete n s
                                '\n'          -> return s
-                               c | n < l     -> writeChar c (loop (n+1) (c:s))
+                               c' | n < l     -> writeChar c' (loop (n+1) (c':s))
                                  | otherwise -> ringBell (loop n s))
        delete n s  = if n>0 then writeString "\BS_\BS" (loop (n-1) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty s)))
                             else ringBell (loop 0 "")

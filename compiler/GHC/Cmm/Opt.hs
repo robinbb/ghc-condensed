@@ -132,9 +132,9 @@ cmmMachOpFoldM _ op [CmmLit (CmmInt x rep)]
                 <+> text "illegally applied to an int literal"
 
 -- Eliminate shifts that are wider than the shiftee
-cmmMachOpFoldM _ op [_shiftee, CmmLit (CmmInt shift _)]
+cmmMachOpFoldM _ op [_shiftee, CmmLit (CmmInt shift' _)]
   | Just width <- isShift op
-  , shift >= fromIntegral (widthInBits width)
+  , shift' >= fromIntegral (widthInBits width)
   = Just $! CmmLit (CmmInt 0 width)
   where
     isShift (MO_Shl   w) = Just w
@@ -250,8 +250,8 @@ cmmMachOpFoldM platform mop1 [CmmMachOp mop2 [arg1,arg2], arg3]
    = Just $! (cmmMachOpFold platform mop2 [arg1, cmmMachOpFold platform mop1 [arg2,arg3]])
    where
      MO_Add{} `associates_with` MO_Sub{} = True
-     mop1 `associates_with` mop2 =
-        mop1 == mop2 && isAssociativeMachOp mop1
+     mop1' `associates_with` mop2' =
+        mop1' == mop2' && isAssociativeMachOp mop1'
 
 -- special case: (a - b) + c  ==>  a + (c - b)
 cmmMachOpFoldM platform mop1@(MO_Add{}) [CmmMachOp mop2@(MO_Sub{}) [arg1,arg2], arg3]
@@ -491,8 +491,8 @@ cmmMachOpFoldM plat op [v]
        ls <- mapM (foldToLit plat scalar_op) es
        Just $! CmmLit $ CmmVec ls
 
-  where foldToLit plat mop (Just a) = do
-          CmmLit l <- cmmMachOpFoldM plat mop [a]
+  where foldToLit plat' mop (Just a) = do
+          CmmLit l <- cmmMachOpFoldM plat' mop [a]
           return l
         foldToLit _ _ _ = Nothing
 
@@ -527,15 +527,15 @@ cmmMachOpFoldM plat op [v1, v2]
       Just $! CmmLit $ CmmVec ls
 
   where
-    foldToLit plat mop (Just a1) (Just a2) = do
-      CmmLit l <- cmmMachOpFoldM plat mop [a1, a2]
+    foldToLit plat' mop (Just a1) (Just a2) = do
+      CmmLit l <- cmmMachOpFoldM plat' mop [a1, a2]
       return l
     foldToLit _ _ _ _  = Nothing
 
-    foldOp do_narrow op
+    foldOp do_narrow op'
       (Just (CmmLit (CmmInt x rep)))
       (Just (CmmLit (CmmInt y _)))
-        = Just $! CmmInt (do_narrow x `op` do_narrow y) rep
+        = Just $! CmmInt (do_narrow x `op'` do_narrow y) rep
     foldOp _ _ _ _ = Nothing
 
 

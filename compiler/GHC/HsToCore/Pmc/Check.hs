@@ -126,14 +126,14 @@ checkGrd grd = CA $ \inc -> case grd of
                      , cr_approx = Precise }
   -- Bang x _: Diverge on x ~ ⊥, refine with x ≁ ⊥
   PmBang x mb_info -> do
-    div <- addPhiCtNablas inc (PhiBotCt x)
+    div' <- addPhiCtNablas inc (PhiBotCt x)
     matched <- addPhiCtNablas inc (PhiNotBotCt x)
     -- See Note [Dead bang patterns]
     -- mb_info = Just info <==> PmBang originates from bang pattern in source
-    let bangs | Just info <- mb_info = unitOL (div, info)
+    let bangs | Just info <- mb_info = unitOL (div', info)
               | otherwise            = NilOL
-    tracePm "check:Bang" (ppr x <+> ppr div)
-    pure CheckResult { cr_ret = RedSets { rs_cov = matched, rs_div = div, rs_bangs = bangs }
+    tracePm "check:Bang" (ppr x <+> ppr div')
+    pure CheckResult { cr_ret = RedSets { rs_cov = matched, rs_div = div', rs_bangs = bangs }
                      , cr_uncov = mempty
                      , cr_approx = Precise }
   -- See point (3) of Note [considerAccessible]
@@ -145,7 +145,7 @@ checkGrd grd = CA $ \inc -> case grd of
                         , cr_approx = Precise }
   -- Con: Fall through on x ≁ K and refine with x ~ K ys and type info
   PmCon x con tvs dicts args -> do
-    !div <- if isPmAltConMatchStrict con
+    !div'' <- if isPmAltConMatchStrict con
       then addPhiCtNablas inc (PhiBotCt x)
       else pure mempty
     !matched <- addPhiCtNablas inc (PhiConCt x con tvs (map evVarPred dicts) args)
@@ -153,11 +153,11 @@ checkGrd grd = CA $ \inc -> case grd of
     tracePm "check:Con" $ vcat
       [ ppr grd
       , ppr inc
-      , hang (text "div") 2 (ppr div)
+      , hang (text "div") 2 (ppr div'')
       , hang (text "matched") 2 (ppr matched)
       , hang (text "uncov") 2 (ppr uncov)
       ]
-    pure CheckResult { cr_ret = emptyRedSets { rs_cov = matched, rs_div = div }
+    pure CheckResult { cr_ret = emptyRedSets { rs_cov = matched, rs_div = div'' }
                      , cr_uncov = uncov
                      , cr_approx = Precise }
 

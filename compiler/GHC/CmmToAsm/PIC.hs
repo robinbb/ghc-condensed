@@ -576,14 +576,14 @@ pprGotDeclaration config = case (arch,os) of
                     text ".section \".toc\",\"aw\""
                   ]
 
-   (arch, os)
-        | osElfTarget os
-        , arch /= ArchPPC_64 ELF_V1 && arch /= ArchPPC_64 ELF_V2
+   (arch', os')
+        | osElfTarget os'
+        , arch' /= ArchPPC_64 ELF_V1 && arch' /= ArchPPC_64 ELF_V2
         , not (ncgPIC config)
         -> empty
 
-        | osElfTarget os
-        , arch /= ArchPPC_64 ELF_V1 && arch /= ArchPPC_64 ELF_V2
+        | osElfTarget os'
+        , arch' /= ArchPPC_64 ELF_V1 && arch' /= ArchPPC_64 ELF_V2
         -> lines_ [
                 -- See Note [.LCTOC1 in PPC PIC code]
                 text ".section \".got2\",\"aw\"",

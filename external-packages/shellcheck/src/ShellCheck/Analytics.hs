@@ -89,11 +89,11 @@ checker spec params = mkChecker spec params treeChecks
 mkChecker spec params checks =
     Checker {
         perScript = \(Root root) -> do
-            tell $ concatMap (\f -> f params root) all,
+            tell $ concatMap (\f -> f params root) all',
         perToken = const $ return ()
     }
   where
-    all = checks ++ optionals
+    all' = checks ++ optionals
     optionalKeys = asOptionalChecks spec
     optionals =
         if "all" `elem` optionalKeys
@@ -107,10 +107,10 @@ checkList l t = concatMap (\f -> f t) l
 runNodeAnalysis f p t = execWriter (doAnalysis (f p) t)
 
 -- Perform multiple node checks in a single iteration over the tree
-nodeChecksToTreeCheck checkList =
+nodeChecksToTreeCheck checkList' =
     runNodeAnalysis
         (\p t -> (mapM_ ((\ f -> f t) . (\ f -> f p))
-            checkList))
+            checkList'))
 
 nodeChecks :: [Parameters -> Token -> Writer [TokenComment] ()]
 nodeChecks = [
@@ -223,9 +223,9 @@ optionalChecks = map fst optionalTreeChecks
 
 prop_verifyOptionalExamples = all check optionalTreeChecks
   where
-    check (desc, check) =
-        verifyTree check (cdPositive desc)
-        && verifyNotTree check (cdNegative desc)
+    check (desc, check') =
+        verifyTree check' (cdPositive desc)
+        && verifyNotTree check' (cdNegative desc)
 
 optionalTreeChecks :: [(CheckDescription, (Parameters -> Token -> [TokenComment]))]
 optionalTreeChecks = [
@@ -357,16 +357,16 @@ dist a b
           uppers = eachDiag a b (mainDiag : uppers) -- upper diagonals
           lowers = eachDiag b a (mainDiag : lowers) -- lower diagonals
           eachDiag _ [] _ = []
-          eachDiag a (_:bs) (lastDiag:diags) = oneDiag a bs nextDiag lastDiag : eachDiag a bs diags
+          eachDiag a' (_:bs) (lastDiag:diags) = oneDiag a' bs nextDiag lastDiag : eachDiag a' bs diags
               where nextDiag = maybe (error "head: empty list") NE.head (NE.nonEmpty (maybe (error "tail: empty list") NE.tail (NE.nonEmpty diags)))
           eachDiag _ _ _ = error "eachDiag: unexpected arguments"
-          oneDiag a b diagAbove diagBelow = thisdiag
+          oneDiag a'' b' diagAbove diagBelow = thisdiag
               where doDiag [] _ _ _ _ = []
                     doDiag _ [] _ _ _ = []
                     doDiag (ach:as) (bch:bs) nw n w = me : doDiag as bs me (maybe (error "tail: empty list") NE.tail (NE.nonEmpty n)) (maybe (error "tail: empty list") NE.tail (NE.nonEmpty w))
                         where me = if ach == bch then nw else 1 + min3 (maybe (error "head: empty list") NE.head (NE.nonEmpty w)) nw (maybe (error "head: empty list") NE.head (NE.nonEmpty n))
                     firstelt = 1 + maybe (error "head: empty list") NE.head (NE.nonEmpty diagBelow)
-                    thisdiag = firstelt : doDiag a b firstelt diagAbove (maybe (error "tail: empty list") NE.tail (NE.nonEmpty diagBelow))
+                    thisdiag = firstelt : doDiag a'' b' firstelt diagAbove (maybe (error "tail: empty list") NE.tail (NE.nonEmpty diagBelow))
           lab = length a - length b
           min3 x y z = if x < y then x else min y z
 
@@ -388,13 +388,13 @@ isCondition (x NE.:| xs) = foldr go (const False) xs x
             _ -> []
 
 -- helpers to build replacements
-replaceStart id params n r =
+replaceStart id' params n r =
     let tp = tokenPositions params
-        (start, _) = tp Map.! id
+        (start, _) = tp Map.! id'
         new_end = start {
             posColumn = posColumn start + n
         }
-        depth = length $ getPath (parentMap params) (T_EOF id)
+        depth = length $ getPath (parentMap params) (T_EOF id')
     in
     newReplacement {
         repStartPos = start,
@@ -403,16 +403,16 @@ replaceStart id params n r =
         repPrecedence = depth,
         repInsertionPoint = InsertAfter
     }
-replaceEnd id params n r =
+replaceEnd id' params n r =
     let tp = tokenPositions params
-        (_, end) = tp Map.! id
+        (_, end) = tp Map.! id'
         new_start = end {
             posColumn = posColumn end - n
         }
         new_end = end {
             posColumn = posColumn end
         }
-        depth = length $ getPath (parentMap params) (T_EOF id)
+        depth = length $ getPath (parentMap params) (T_EOF id')
     in
     newReplacement {
         repStartPos = new_start,
@@ -421,10 +421,10 @@ replaceEnd id params n r =
         repPrecedence = depth,
         repInsertionPoint = InsertBefore
     }
-replaceToken id params r =
+replaceToken id' params r =
     let tp = tokenPositions params
-        (start, end) = tp Map.! id
-        depth = length $ getPath (parentMap params) (T_EOF id)
+        (start, end) = tp Map.! id'
+        depth = length $ getPath (parentMap params) (T_EOF id')
     in
     newReplacement {
         repStartPos = start,
@@ -434,15 +434,15 @@ replaceToken id params r =
         repInsertionPoint = InsertBefore
     }
 
-surroundWith id params s = fixWith [replaceStart id params 0 s, replaceEnd id params 0 s]
+surroundWith id' params s = fixWith [replaceStart id' params 0 s, replaceEnd id' params 0 s]
 fixWith fixes = newFix { fixReplacements = fixes }
 
 analyse f t = execState (doAnalysis f t) []
 
 -- Make a map from functions to definition IDs
 functions t = Map.fromList $ analyse findFunctions t
-findFunctions (T_Function id _ _ name _)
-    = modify ((name, id):)
+findFunctions (T_Function id' _ _ name _)
+    = modify ((name, id'):)
 findFunctions _ = return ()
 
 -- Make a map from aliases to definition IDs
@@ -456,7 +456,7 @@ getAlias arg =
         modify ((takeWhile (/= '=') string, getId arg):)
 
 prop_checkEchoWc3 = verify checkEchoWc "n=$(echo $foo | wc -c)"
-checkEchoWc _ (T_Pipeline id _ [a, b]) =
+checkEchoWc _ (T_Pipeline id' _ [a, b]) =
     when (acmd == ["echo", "${VAR}"]) $
         case bcmd of
             ["wc", "-c"] -> countMsg
@@ -465,14 +465,14 @@ checkEchoWc _ (T_Pipeline id _ [a, b]) =
   where
     acmd = oversimplify a
     bcmd = oversimplify b
-    countMsg = style id 2000 "See if you can use ${#variable} instead."
+    countMsg = style id' 2000 "See if you can use ${#variable} instead."
 checkEchoWc _ _ = return ()
 
 prop_checkPipedAssignment1 = verify checkPipedAssignment "A=ls | grep foo"
 prop_checkPipedAssignment2 = verifyNot checkPipedAssignment "A=foo cmd | grep foo"
 prop_checkPipedAssignment3 = verifyNot checkPipedAssignment "A=foo"
-checkPipedAssignment _ (T_Pipeline _ _ (T_Redirecting _ _ (T_SimpleCommand id (_:_) []):_:_)) =
-    warn id 2036 "If you wanted to assign the output of the pipeline, use a=$(b | c) ."
+checkPipedAssignment _ (T_Pipeline _ _ (T_Redirecting _ _ (T_SimpleCommand id' (_:_) []):_:_)) =
+    warn id' 2036 "If you wanted to assign the output of the pipeline, use a=$(b | c) ."
 checkPipedAssignment _ _ = return ()
 
 prop_checkAssignAteCommand1 = verify checkAssignAteCommand "A=ls -l"
@@ -482,15 +482,15 @@ prop_checkAssignAteCommand4 = verifyNot checkAssignAteCommand "A=foo ls -l"
 prop_checkAssignAteCommand5 = verify checkAssignAteCommand "PAGER=cat grep bar"
 prop_checkAssignAteCommand6 = verifyNot checkAssignAteCommand "PAGER=\"cat\" grep bar"
 prop_checkAssignAteCommand7 = verify checkAssignAteCommand "here=pwd"
-checkAssignAteCommand _ (T_SimpleCommand id [T_Assignment _ _ _ _ assignmentTerm] list) =
+checkAssignAteCommand _ (T_SimpleCommand id' [T_Assignment _ _ _ _ assignmentTerm] list) =
     -- Check if first word is intended as an argument (flag or glob).
     if firstWordIsArg list
     then
-        err id 2037 "To assign the output of a command, use var=$(cmd) ."
+        err id' 2037 "To assign the output of a command, use var=$(cmd) ."
     else
         -- Check if it's a known, unquoted command name.
         when (isCommonCommand $ getUnquotedLiteral assignmentTerm) $
-            warn id 2209 "Use var=$(command) to assign output (or quote to assign string)."
+            warn id' 2209 "Use var=$(command) to assign output (or quote to assign string)."
   where
     isCommonCommand (Just s) = s `elem` commonCommands
     isCommonCommand _ = False
@@ -524,8 +524,8 @@ checkWrongArithmeticAssignment params (T_SimpleCommand _ [T_Assignment _ _ _ _ v
     regex = mkRegex "^([_a-zA-Z][_a-zA-Z0-9]*)([+*-]).+$"
     references = S.fromList [name | Assignment (_, _, name, _) <- variableFlow params]
 
-    getNormalString (T_NormalWord _ words) = do
-        parts <- mapM getLiterals words
+    getNormalString (T_NormalWord _ words') = do
+        parts <- mapM getLiterals words'
         return $ concat parts
     getNormalString _ = Nothing
 
@@ -575,15 +575,15 @@ prop_checkPipePitfalls22 = verifyNot checkPipePitfalls "foo | grep -B 1 --after-
 prop_checkPipePitfalls23 = verifyNot checkPipePitfalls "ps -o pid,args -p $(pgrep java) | grep -F net.shellcheck.Test"
 checkPipePitfalls _ (T_Pipeline _ _ commands) = do
     void $ for ["find", "xargs"] $
-               \case (find:xargs:_) ->
-                      let args = oversimplify xargs ++ oversimplify find
+               \case (find':xargs:_) ->
+                      let args = oversimplify xargs ++ oversimplify find'
                       in
                         unless (any ($ args) [
                             hasShortParameter '0',
                             hasParameter "null",
                             hasParameter "print0",
                             hasParameter "printf"
-                          ]) $ warn (getId find) 2038
+                          ]) $ warn (getId find') 2038
                                   "Use 'find .. -print0 | xargs -0 ..' or 'find .. -exec .. +' to allow non-alphanumeric filenames."
                      _ -> error "checkPipePitfalls: unexpected value"
 
@@ -653,8 +653,8 @@ prop_checkShebangParameters2 = verifyNotTree checkShebangParameters "#! /bin/sh 
 prop_checkShebangParameters3 = verifyNotTree checkShebangParameters "#!/usr/bin/env -S bash -x\necho cow"
 prop_checkShebangParameters4 = verifyNotTree checkShebangParameters "#!/usr/bin/env --split-string bash -x\necho cow"
 checkShebangParameters p (T_Annotation _ _ t) = checkShebangParameters p t
-checkShebangParameters _ (T_Script _ (T_Literal id sb) _) =
-    [makeComment ErrorC id 2096 "On most OS, shebangs can only specify a single parameter." | isMultiWord]
+checkShebangParameters _ (T_Script _ (T_Literal id' sb) _) =
+    [makeComment ErrorC id' 2096 "On most OS, shebangs can only specify a single parameter." | isMultiWord]
   where
     isMultiWord = length (words sb) > 2 && not (sb `matches` re)
     re = mkRegex "env +(-S|--split-string)"
@@ -683,17 +683,17 @@ checkShebang params (T_Annotation _ list t) =
   where
     isOverride (ShellOverride _) = True
     isOverride _ = False
-checkShebang params (T_Script _ (T_Literal id sb) _) = execWriter $ do
+checkShebang params (T_Script _ (T_Literal id' sb) _) = execWriter $ do
     unless (shellTypeSpecified params) $ do
         when (null sb) $
-            err id 2148 "Tips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive."
+            err id' 2148 "Tips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive."
         when (executableFromShebang sb == "ash") $
-            warn id 2187 "Ash scripts will be checked as Dash. Add '# shellcheck shell=dash' to silence."
+            warn id' 2187 "Ash scripts will be checked as Dash. Add '# shellcheck shell=dash' to silence."
     unless (null sb) $ do
         unless ("/" `isPrefixOf` sb) $
-            err id 2239 "Ensure the shebang uses an absolute path to the interpreter."
+            err id' 2239 "Ensure the shebang uses an absolute path to the interpreter."
         when ("/" `isSuffixOf` maybe (error "head: empty list") NE.head (NE.nonEmpty (words sb))) $
-            err id 2246 "This shebang specifies a directory. Ensure the interpreter is a file."
+            err id' 2246 "This shebang specifies a directory. Ensure the interpreter is a file."
 checkShebang _ _ = error "checkShebang: unexpected arguments"
 
 
@@ -709,12 +709,12 @@ prop_checkForInQuoted6 = verifyNot checkForInQuoted "for f in \"${!arr}\"; do tr
 prop_checkForInQuoted7 = verify checkForInQuoted "for f in ls, grep, mv; do true; done"
 prop_checkForInQuoted8 = verify checkForInQuoted "for f in 'ls', 'grep', 'mv'; do true; done"
 prop_checkForInQuoted9 = verifyNot checkForInQuoted "for f in 'ls,' 'grep,' 'mv'; do true; done"
-checkForInQuoted _ (T_ForIn _ _ [T_NormalWord _ [word@(T_DoubleQuoted id list)]] _)
+checkForInQuoted _ (T_ForIn _ _ [T_NormalWord _ [word@(T_DoubleQuoted id' list)]] _)
     | any willSplit list && not (mayBecomeMultipleArgs word)
             || maybe False wouldHaveBeenGlob (getLiteralString word) =
-        err id 2066 "Since you double quoted this, it will not word split, and the loop will only run once."
-checkForInQuoted _ (T_ForIn _ _ [T_NormalWord _ [T_SingleQuoted id _]] _) =
-    warn id 2041 "This is a literal string. To run as a command, use $(..) instead of '..' . "
+        err id' 2066 "Since you double quoted this, it will not word split, and the loop will only run once."
+checkForInQuoted _ (T_ForIn _ _ [T_NormalWord _ [T_SingleQuoted id' _]] _) =
+    warn id' 2041 "This is a literal string. To run as a command, use $(..) instead of '..' . "
 checkForInQuoted _ (T_ForIn _ _ [single] _)
     | maybe False (',' `elem`) $ getUnquotedLiteral single =
         warn (getId single) 2042 "Use spaces, not commas, to separate loop elements."
@@ -738,10 +738,10 @@ prop_checkForInCat2a = verify checkForInCat "for f in `cat foo | grep lol`; do s
 prop_checkForInCat3 = verifyNot checkForInCat "for f in $(cat foo | grep bar | wc -l); do stuff; done"
 checkForInCat _ (T_ForIn _ _ [T_NormalWord _ w] _) = mapM_ checkF w
   where
-    checkF (T_DollarExpansion id [T_Pipeline _ _ r])
+    checkF (T_DollarExpansion id' [T_Pipeline _ _ r])
         | all isLineBased r =
-            info id 2013 "To read lines rather than words, pipe/redirect to a 'while read' loop."
-    checkF (T_Backticked id cmds) = checkF (T_DollarExpansion id cmds)
+            info id' 2013 "To read lines rather than words, pipe/redirect to a 'while read' loop."
+    checkF (T_Backticked id'' cmds) = checkF (T_DollarExpansion id'' cmds)
     checkF _ = return ()
     isLineBased cmd = any (cmd `isCommand`)
                         ["grep", "fgrep", "egrep", "sed", "cat", "awk", "cut", "sort"]
@@ -752,17 +752,17 @@ prop_checkForInLs2 = verify checkForInLs "for f in `ls *.mp3`; do mplayer \"$f\"
 prop_checkForInLs3 = verify checkForInLs "for f in `find / -name '*.mp3'`; do mplayer \"$f\"; done"
 checkForInLs _ = try
   where
-   try (T_ForIn _ f [T_NormalWord _ [T_DollarExpansion id [x]]] _) =
-        check id f x
-   try (T_ForIn _ f [T_NormalWord _ [T_Backticked id [x]]] _) =
-        check id f x
+   try (T_ForIn _ f [T_NormalWord _ [T_DollarExpansion id' [x]]] _) =
+        check id' f x
+   try (T_ForIn _ f [T_NormalWord _ [T_Backticked id'' [x]]] _) =
+        check id'' f x
    try _ = return ()
-   check id _ x =
+   check id1 _ x =
     case oversimplify x of
       ("ls":n) ->
         let warntype = if any ("-" `isPrefixOf`) n then warn else err in
-          warntype id 2045 "Iterating over ls output is fragile. Use globs."
-      ("find":_) -> warn id 2044 "For loops over find output are fragile. Use find -exec or a while read loop."
+          warntype id1 2045 "Iterating over ls output is fragile. Use globs."
+      ("find":_) -> warn id1 2044 "For loops over find output are fragile. Use find -exec or a while read loop."
       _ -> return ()
 
 
@@ -780,14 +780,14 @@ checkFindExec _ cmd@(T_SimpleCommand _ _ t@(_:r)) | cmd `isCommand` "find" = do
 
   where
     broken [] v = return v
-    broken (w:r) v = do
+    broken (w:r') v = do
         when v (mapM_ warnFor $ fromWord w)
         case getLiteralString w of
-            Just "-exec" -> broken r True
-            Just "-execdir" -> broken r True
-            Just "+" -> broken r False
-            Just ";" -> broken r False
-            _ -> broken r v
+            Just "-exec" -> broken r' True
+            Just "-execdir" -> broken r' True
+            Just "+" -> broken r' False
+            Just ";" -> broken r' False
+            _ -> broken r' v
 
     shouldWarn x =
       case x of
@@ -909,12 +909,12 @@ prop_checkShorthandIf8 = verify checkShorthandIf "if true; then foo && bar || ba
 prop_checkShorthandIf9 = verifyNot checkShorthandIf "foo && [ -x /file ] || bar"
 prop_checkShorthandIf10 = verifyNot checkShorthandIf "foo && bar || true"
 prop_checkShorthandIf11 = verify checkShorthandIf "foo && bar || false"
-checkShorthandIf params x@(T_OrIf _ (T_AndIf id _ b) (T_Pipeline _ _ t))
+checkShorthandIf params x@(T_OrIf _ (T_AndIf id' _ b) (T_Pipeline _ _ t))
         | not (isOk t || inCondition) && not (isTestCommand b) =
-    info id 2015 "Note that A && B || C is not if-then-else. C may run when A is true."
+    info id' 2015 "Note that A && B || C is not if-then-else. C may run when A is true."
   where
-    isOk [t] = isAssignment t || fromMaybe False (do
-        name <- getCommandBasename t
+    isOk [t'] = isAssignment t' || fromMaybe False (do
+        name <- getCommandBasename t'
         return $ name `elem` ["echo", "exit", "return", "printf", "true", ":"])
     isOk _ = False
     inCondition = isCondition $ getPath (parentMap params) x
@@ -931,13 +931,13 @@ prop_checkDollarStar7 = verify checkDollarStar "ls ${*}"
 prop_checkDollarStar8 = verifyNot checkDollarStar "ls ${#*}"
 prop_checkDollarStar9 = verify checkDollarStar "ls ${arr[*]}"
 prop_checkDollarStar10 = verifyNot checkDollarStar "ls ${#arr[*]}"
-checkDollarStar p t@(T_NormalWord _ [T_DollarBraced id _ l])
+checkDollarStar p t@(T_NormalWord _ [T_DollarBraced id' _ l])
         | not (isStrictlyQuoteFree (shellType p) (parentMap p) t) = do
       let str = concat (oversimplify l)
       when ("*" `isPrefixOf` str) $
-            warn id 2048 "Use \"$@\" (with quotes) to prevent whitespace problems."
+            warn id' 2048 "Use \"$@\" (with quotes) to prevent whitespace problems."
       when ("[*]" `isPrefixOf` (getBracedModifier str) && isVariableChar (headOrDefault '!' str)) $
-            warn id 2048 "Use \"${array[@]}\" (with quotes) to prevent whitespace problems."
+            warn id' 2048 "Use \"${array[@]}\" (with quotes) to prevent whitespace problems."
 
 checkDollarStar _ _ = return ()
 
@@ -1008,21 +1008,21 @@ checkArrayWithoutIndex params _ =
     doVariableFlowAnalysis readF writeF defaultSet (variableFlow params)
   where
     defaultSet = S.fromList arrayVariables
-    readF _ (T_DollarBraced id _ token) _ = do
+    readF _ (T_DollarBraced id' _ token) _ = do
         s <- get
         return . maybeToList $ do
             name <- getLiteralString token
             guard $ S.member name s
-            return $ makeComment WarningC id 2128
+            return $ makeComment WarningC id' 2128
                     "Expanding an array without an index only gives the first element."
     readF _ _ _ = return []
 
-    writeF _ (T_Assignment id mode name [] _) _ (DataString _) = do
+    writeF _ (T_Assignment id'' mode name [] _) _ (DataString _) = do
         isArray <- gets (S.member name)
         return $ if not isArray then [] else
             case mode of
-                Assign -> [makeComment WarningC id 2178 "Variable was used as an array but is now assigned a string."]
-                Append -> [makeComment WarningC id 2179 "Use array+=(\"item\") to append items to an array."]
+                Assign -> [makeComment WarningC id'' 2178 "Variable was used as an array but is now assigned a string."]
+                Append -> [makeComment WarningC id'' 2179 "Use array+=(\"item\") to append items to an array."]
 
     writeF _ _ name (DataArray _) = do
         modify (S.insert name)
@@ -1046,11 +1046,11 @@ prop_checkStderrRedirect5 = verifyNot checkStderrRedirect "read < <(test 2>&1 > 
 prop_checkStderrRedirect6 = verify checkStderrRedirect "foo | bar 2>&1 > /dev/null"
 prop_checkStderrRedirect7 = verifyNot checkStderrRedirect "{ cmd > file; } 2>&1"
 checkStderrRedirect params redir@(T_Redirecting _ [
-    T_FdRedirect id "2" (T_IoDuplicate _ (T_GREATAND _) "1"),
+    T_FdRedirect id' "2" (T_IoDuplicate _ (T_GREATAND _) "1"),
     T_FdRedirect _ _ (T_IoFile _ op _)
     ] _) = case op of
-            T_Greater _ -> error
-            T_DGREAT _ -> error
+            T_Greater _ -> error'
+            T_DGREAT _ -> error'
             _ -> return ()
   where
     usesOutput t =
@@ -1062,8 +1062,8 @@ checkStderrRedirect params redir@(T_Redirecting _ [
             _ -> False
     isCaptured = any usesOutput $ getPath (parentMap params) redir
 
-    error = unless isCaptured $
-        warn id 2069 "To redirect stdout+stderr, 2>&1 must be last (or use '{ cmd > file; } 2>&1' to clarify)."
+    error' = unless isCaptured $
+        warn id' 2069 "To redirect stdout+stderr, 2>&1 must be last (or use '{ cmd > file; } 2>&1' to clarify)."
 
 checkStderrRedirect _ _ = return ()
 
@@ -1102,22 +1102,22 @@ prop_checkSingleQuotedVariables24 = verifyNot checkSingleQuotedVariables "exec j
 prop_checkSingleQuotedVariables25 = verifyNot checkSingleQuotedVariables "exec -c -a foo jq '$__loc__'"
 
 
-checkSingleQuotedVariables params t@(T_SingleQuoted id s) =
+checkSingleQuotedVariables params t@(T_SingleQuoted id' s) =
     when (s `matches` re) $
         if "sed" == commandName
         then unless (s `matches` sedContra) showMessage
         else unless isProbablyOk showMessage
   where
-    parents = parentMap params
-    showMessage = info id 2016
+    parents' = parentMap params
+    showMessage = info id' 2016
         "Expressions don't expand in single quotes, use double quotes for that."
     commandName = fromMaybe "" $ do
-        cmd <- getClosestCommand parents t
+        cmd <- getClosestCommand parents' t
         name <- getCommandBasename cmd
         return $ if name == "find" then getFindCommand cmd else if name == "git" then getGitCommand cmd else if name == "mumps" then getMumpsCommand cmd else name
 
     isProbablyOk =
-            any isOkAssignment (NE.take 3 $ getPath parents t)
+            any isOkAssignment (NE.take 3 $ getPath parents' t)
             || commandName `elem` [
                 "trap"
                 ,"sh"
@@ -1147,8 +1147,8 @@ checkSingleQuotedVariables params t@(T_SingleQuoted id s) =
             || "perl" `isPrefixOf` commandName
 
     commonlyQuoted = ["PS1", "PS2", "PS3", "PS4", "PROMPT_COMMAND"]
-    isOkAssignment t =
-        case t of
+    isOkAssignment t' =
+        case t' of
             T_Assignment _ _ name _ _ -> name `elem` commonlyQuoted
             TC_Unary _ _ "-v" _ -> True
             _ -> False
@@ -1156,23 +1156,23 @@ checkSingleQuotedVariables params t@(T_SingleQuoted id s) =
     re = mkRegex "\\$[{(0-9a-zA-Z_]|`[^`]+`"
     sedContra = mkRegex "\\$[{dpsaic]($|[^a-zA-Z])"
 
-    getFindCommand (T_SimpleCommand _ _ words) =
-        let list = map getLiteralString words
+    getFindCommand (T_SimpleCommand _ _ words') =
+        let list = map getLiteralString words'
             cmd  = dropWhile (\x -> x /= Just "-exec" && x /= Just "-execdir") list
         in
           case cmd of
-            (_:cmd:_) -> fromMaybe "find" cmd
+            (_:cmd':_) -> fromMaybe "find" cmd'
             _ -> "find"
     getFindCommand (T_Redirecting _ _ cmd) = getFindCommand cmd
     getFindCommand _ = "find"
-    getGitCommand (T_SimpleCommand _ _ words) =
-        case map getLiteralString words of
+    getGitCommand (T_SimpleCommand _ _ words'') =
+        case map getLiteralString words'' of
             Just "git":Just "filter-branch":_ -> "git filter-branch"
             _ -> "git"
     getGitCommand (T_Redirecting _ _ cmd) = getGitCommand cmd
     getGitCommand _ = "git"
-    getMumpsCommand (T_SimpleCommand _ _ words) =
-        case map getLiteralString words of
+    getMumpsCommand (T_SimpleCommand _ _ words1) =
+        case map getLiteralString words1 of
             Just "mumps":Just "-run":Just "%XCMD":_ -> "mumps -run %XCMD"
             Just "mumps":Just "-run":Just "LOOP%XCMD":_ -> "mumps -run LOOP%XCMD"
             _ -> "mumps"
@@ -1216,29 +1216,29 @@ prop_checkNumberComparisons23 = verify checkNumberComparisons "x=0; if [[ -n $de
 prop_checkNumberComparisons24 = verify checkNumberComparisons "x=$RANDOM; [ $x > $z ]"
 prop_checkNumberComparisons25 = verify checkNumberComparisons "[[ $((n++)) > $x ]]"
 
-checkNumberComparisons params (TC_Binary id typ op lhs rhs) = do
+checkNumberComparisons params (TC_Binary id' typ op lhs rhs) = do
     if isNum lhs || isNum rhs
       then do
         when (isLtGt op) $
-          err id 2071 $
+          err id' 2071 $
             op ++ " is for string comparisons. Use " ++ eqv op ++ " instead."
         when (isLeGe op && hasStringComparison) $
-            err id 2071 $ op ++ " is not a valid operator. " ++
+            err id' 2071 $ op ++ " is not a valid operator. " ++
               "Use " ++ eqv op ++ " ."
       else do
         when (isLeGe op || isLtGt op) $
             mapM_ checkDecimals [lhs, rhs]
 
         when (isLeGe op && hasStringComparison) $
-            err id 2122 $ op ++ " is not a valid operator. " ++
+            err id' 2122 $ op ++ " is not a valid operator. " ++
                 "Use '! a " ++ esc ++ invert op ++ " b' instead."
 
         when (typ == SingleBracket && op `elem` ["<", ">"]) $
             case shellType params of
                 Sh -> return ()  -- These are unsupported and will be caught by bashism checks.
-                Dash -> err id 2073 $ "Escape \\" ++ op ++ " to prevent it redirecting."
-                BusyboxSh -> err id 2073 $ "Escape \\" ++ op ++ " to prevent it redirecting."
-                _ -> err id 2073 $ "Escape \\" ++ op ++ " to prevent it redirecting (or switch to [[ .. ]])."
+                Dash -> err id' 2073 $ "Escape \\" ++ op ++ " to prevent it redirecting."
+                BusyboxSh -> err id' 2073 $ "Escape \\" ++ op ++ " to prevent it redirecting."
+                _ -> err id' 2073 $ "Escape \\" ++ op ++ " to prevent it redirecting (or switch to [[ .. ]])."
 
     when (op `elem` arithmeticBinaryTestOps) $ do
         mapM_ checkDecimals [lhs, rhs]
@@ -1293,14 +1293,14 @@ checkNumberComparisons params (TC_Binary id typ op lhs rhs) = do
       isNum t =
         case getWordParts t of
             [T_DollarArithmetic {}] -> True
-            [(T_DollarBraced id _ c)] ->
+            [(T_DollarBraced id'' _ c)] ->
                 let
                     str = concat $ oversimplify c
                     var = getBracedReference str
                 in fromMaybe False $ do
                     cfga <- cfgAnalysis params
-                    state <- CF.getIncomingState cfga id
-                    value <- Map.lookup var $ CF.variablesInScope state
+                    state' <- CF.getIncomingState cfga id''
+                    value <- Map.lookup var $ CF.variablesInScope state'
                     return $ CF.numericalStatus (CF.variableValue value) >= CF.NumericalStatusMaybe
             _ ->
                 case oversimplify t of
@@ -1337,16 +1337,16 @@ checkNumberComparisons params (TC_Binary id typ op lhs rhs) = do
 checkNumberComparisons _ _ = return ()
 
 prop_checkSingleBracketOperators1 = verify checkSingleBracketOperators "[ test =~ foo ]"
-checkSingleBracketOperators params (TC_Binary id SingleBracket "=~" _ _)
+checkSingleBracketOperators params (TC_Binary id' SingleBracket "=~" _ _)
     | shellType params `elem` [Bash, Ksh] =
-        err id 2074 $ "Can't use =~ in [ ]. Use [[..]] instead."
+        err id' 2074 $ "Can't use =~ in [ ]. Use [[..]] instead."
 checkSingleBracketOperators _ _ = return ()
 
 prop_checkDoubleBracketOperators1 = verify checkDoubleBracketOperators "[[ 3 \\< 4 ]]"
 prop_checkDoubleBracketOperators3 = verifyNot checkDoubleBracketOperators "[[ foo < bar ]]"
-checkDoubleBracketOperators _ (TC_Binary id typ op _ _)
+checkDoubleBracketOperators _ (TC_Binary id' typ op _ _)
     | typ == DoubleBracket && op `elem` ["\\<", "\\>"] =
-        err id 2075 $ "Escaping " ++ op ++" is required in [..], but invalid in [[..]]"
+        err id' 2075 $ "Escaping " ++ op ++" is required in [..], but invalid in [[..]]"
 checkDoubleBracketOperators _ _ = return ()
 
 prop_checkConditionalAndOrs1 = verify checkConditionalAndOrs "[ foo && bar ]"
@@ -1356,19 +1356,19 @@ prop_checkConditionalAndOrs4 = verify checkConditionalAndOrs "[ foo -a bar ]"
 prop_checkConditionalAndOrs5 = verify checkConditionalAndOrs "[ -z 3 -o a = b ]"
 checkConditionalAndOrs _ t =
     case t of
-        (TC_And id SingleBracket "&&" _ _) ->
-            err id 2107 "Instead of [ a && b ], use [ a ] && [ b ]."
-        (TC_And id DoubleBracket "-a" _ _) ->
-            err id 2108 "In [[..]], use && instead of -a."
-        (TC_Or id SingleBracket "||" _ _) ->
-            err id 2109 "Instead of [ a || b ], use [ a ] || [ b ]."
-        (TC_Or id DoubleBracket "-o" _ _) ->
-            err id 2110 "In [[..]], use || instead of -o."
+        (TC_And id' SingleBracket "&&" _ _) ->
+            err id' 2107 "Instead of [ a && b ], use [ a ] && [ b ]."
+        (TC_And id'' DoubleBracket "-a" _ _) ->
+            err id'' 2108 "In [[..]], use && instead of -a."
+        (TC_Or id1 SingleBracket "||" _ _) ->
+            err id1 2109 "Instead of [ a || b ], use [ a ] || [ b ]."
+        (TC_Or id2 DoubleBracket "-o" _ _) ->
+            err id2 2110 "In [[..]], use || instead of -o."
 
-        (TC_And id SingleBracket "-a" _ _) ->
-            warn id 2166 "Prefer [ p ] && [ q ] as [ p -a q ] is not well defined."
-        (TC_Or id SingleBracket "-o" _ _) ->
-            warn id 2166 "Prefer [ p ] || [ q ] as [ p -o q ] is not well defined."
+        (TC_And id3 SingleBracket "-a" _ _) ->
+            warn id3 2166 "Prefer [ p ] && [ q ] as [ p -a q ] is not well defined."
+        (TC_Or id4 SingleBracket "-o" _ _) ->
+            warn id4 2166 "Prefer [ p ] || [ q ] as [ p -o q ] is not well defined."
 
         _ -> return ()
 
@@ -1380,11 +1380,11 @@ prop_checkQuotedCondRegex5 = verifyNot checkQuotedCondRegex "[[ $foo =~ 'cow bar
 prop_checkQuotedCondRegex6 = verify checkQuotedCondRegex "[[ $foo =~ 'cow|bar' ]]"
 checkQuotedCondRegex _ (TC_Binary _ _ "=~" _ rhs) =
     case rhs of
-        T_NormalWord _ [T_DoubleQuoted _ _] -> error rhs
-        T_NormalWord _ [T_SingleQuoted _ _] -> error rhs
+        T_NormalWord _ [T_DoubleQuoted _ _] -> error' rhs
+        T_NormalWord _ [T_SingleQuoted _ _] -> error' rhs
         _ -> return ()
   where
-    error t =
+    error' t =
         unless (isConstantNonRe t) $
             warn (getId t) 2076
                 "Remove quotes from right-hand side of =~ to match as a regex rather than literally."
@@ -1423,19 +1423,19 @@ prop_checkConstantIfs9 = verify checkConstantIfs "[[ *.png == [a-z] ]]"
 prop_checkConstantIfs10 = verifyNot checkConstantIfs "[[ ~me == ~+ ]]"
 prop_checkConstantIfs11 = verifyNot checkConstantIfs "[[ ~ == ~+ ]]"
 prop_checkConstantIfs12 = verify checkConstantIfs "[[ '~' == x ]]"
-checkConstantIfs _ (TC_Binary id typ op lhs rhs) | not isDynamic =
+checkConstantIfs _ (TC_Binary id' typ op lhs rhs) | not isDynamic =
     if isConstant lhs && isConstant rhs
-        then  warn id 2050 "This expression is constant. Did you forget the $ on a variable?"
-        else checkUnmatchable id op lhs rhs
+        then  warn id' 2050 "This expression is constant. Did you forget the $ on a variable?"
+        else checkUnmatchable id' op lhs rhs
   where
     isDynamic =
         op `elem` arithmeticBinaryTestOps
             && typ == DoubleBracket
         || op `elem` [ "-nt", "-ot", "-ef"]
 
-    checkUnmatchable id op lhs rhs =
-        when (op `elem` ["=", "==", "!="] && not (wordsCanBeEqual lhs rhs)) $
-            warn id 2193 "The arguments to this comparison can never be equal. Make sure your syntax is correct."
+    checkUnmatchable id'' op' lhs' rhs' =
+        when (op' `elem` ["=", "==", "!="] && not (wordsCanBeEqual lhs' rhs')) $
+            warn id'' 2193 "The arguments to this comparison can never be equal. Make sure your syntax is correct."
 checkConstantIfs _ _ = return ()
 
 prop_checkLiteralBreakingTest = verify checkLiteralBreakingTest "[[ a==$foo ]]"
@@ -1461,13 +1461,13 @@ checkLiteralBreakingTest _ t = sequence_ $
   where
     hasEquals = matchToken ('=' `elem`)
     isNonEmpty = matchToken (not . null)
-    matchToken m t = maybe False m (getLiteralString t)
+    matchToken m t' = maybe False m (getLiteralString t')
 
     comparisonWarning list = do
         token <- find hasEquals list
         return $ err (getId token) 2077 "You need spaces around the comparison operator."
-    tautologyWarning t s = do
-        token <- find isNonEmpty $ getWordParts t
+    tautologyWarning t'' s = do
+        token <- find isNonEmpty $ getWordParts t''
         return $ err (getId token) 2157 s
 
 prop_checkConstantNullary = verify checkConstantNullary "[[ '$(foo)' ]]"
@@ -1490,19 +1490,19 @@ checkConstantNullary _ _ = return ()
 prop_checkForDecimals1 = verify checkForDecimals "((3.14*c))"
 prop_checkForDecimals2 = verify checkForDecimals "foo[1.2]=bar"
 prop_checkForDecimals3 = verifyNot checkForDecimals "declare -A foo; foo[1.2]=bar"
-checkForDecimals params t@(TA_Expansion id _) = sequence_ $ do
+checkForDecimals params t@(TA_Expansion id' _) = sequence_ $ do
     guard $ not (hasFloatingPoint params)
     first:rest <- getLiteralString t
     guard $ isDigit first && '.' `elem` rest
-    return $ err id 2079 "(( )) doesn't support decimals. Use bc or awk."
+    return $ err id' 2079 "(( )) doesn't support decimals. Use bc or awk."
 checkForDecimals _ _ = return ()
 
 prop_checkDivBeforeMult = verify checkDivBeforeMult "echo $((c/n*100))"
 prop_checkDivBeforeMult2 = verifyNot checkDivBeforeMult "echo $((c*100/n))"
 prop_checkDivBeforeMult3 = verifyNot checkDivBeforeMult "echo $((c/10*10))"
-checkDivBeforeMult params (TA_Binary _ "*" (TA_Binary id "/" _ x) y)
+checkDivBeforeMult params (TA_Binary _ "*" (TA_Binary id' "/" _ x) y)
     | not (hasFloatingPoint params) && x /= y =
-        info id 2017 "Increase precision by replacing a/b*c with a*c/b."
+        info id' 2017 "Increase precision by replacing a/b*c with a*c/b."
 checkDivBeforeMult _ _ = return ()
 
 prop_checkArithmeticDeref = verify checkArithmeticDeref "echo $((3+$foo))"
@@ -1522,14 +1522,14 @@ prop_checkArithmeticDeref13 = verifyNot checkArithmeticDeref "(( $$ ))"
 prop_checkArithmeticDeref14 = verifyNot checkArithmeticDeref "(( $! ))"
 prop_checkArithmeticDeref15 = verifyNot checkArithmeticDeref "(( ${!var} ))"
 prop_checkArithmeticDeref16 = verifyNot checkArithmeticDeref "(( ${x+1} + ${x=42} ))"
-checkArithmeticDeref params t@(TA_Expansion _ [T_DollarBraced id _ l]) =
+checkArithmeticDeref params t@(TA_Expansion _ [T_DollarBraced id' _ l]) =
     unless (isException $ concat $ oversimplify l) getWarning
   where
     isException [] = True
     isException s@(h:_) = any (`elem` "/.:#%?*@$-!+=^,") s || isDigit h
     getWarning = fromMaybe noWarning . msum . NE.map warningFor $ parents params t
-    warningFor t =
-        case t of
+    warningFor t' =
+        case t' of
             T_Arithmetic {} -> return normalWarning
             T_DollarArithmetic {} -> return normalWarning
             T_ForArithmetic {} -> return normalWarning
@@ -1537,17 +1537,17 @@ checkArithmeticDeref params t@(TA_Expansion _ [T_DollarBraced id _ l]) =
             T_SimpleCommand {} -> return noWarning
             _ -> Nothing
 
-    normalWarning = style id 2004 "$/${} is unnecessary on arithmetic variables."
+    normalWarning = style id' 2004 "$/${} is unnecessary on arithmetic variables."
     noWarning = return ()
 checkArithmeticDeref _ _ = return ()
 
 prop_checkArithmeticBadOctal1 = verify checkArithmeticBadOctal "(( 0192 ))"
 prop_checkArithmeticBadOctal2 = verifyNot checkArithmeticBadOctal "(( 0x192 ))"
 prop_checkArithmeticBadOctal3 = verifyNot checkArithmeticBadOctal "(( 1 ^ 0777 ))"
-checkArithmeticBadOctal _ t@(TA_Expansion id _) = sequence_ $ do
+checkArithmeticBadOctal _ t@(TA_Expansion id' _) = sequence_ $ do
     str <- getLiteralString t
     guard $ str `matches` octalRE
-    return $ err id 2080 "Numbers with leading 0 are considered octal."
+    return $ err id' 2080 "Numbers with leading 0 are considered octal."
   where
     octalRE = mkRegex "^0[0-7]*[8-9]"
 checkArithmeticBadOctal _ _ = return ()
@@ -1559,9 +1559,9 @@ prop_checkComparisonAgainstGlob4 = verifyNot checkComparisonAgainstGlob "[ $cow 
 prop_checkComparisonAgainstGlob5 = verify checkComparisonAgainstGlob "[[ $cow != $bar ]]"
 prop_checkComparisonAgainstGlob6 = verify checkComparisonAgainstGlob "[ $f != /* ]"
 prop_checkComparisonAgainstGlob7 = verify checkComparisonAgainstGlob "#!/bin/busybox sh\n[[ $f == *foo* ]]"
-checkComparisonAgainstGlob _ (TC_Binary _ DoubleBracket op _ (T_NormalWord id [T_DollarBraced _ _ _]))
+checkComparisonAgainstGlob _ (TC_Binary _ DoubleBracket op _ (T_NormalWord id' [T_DollarBraced _ _ _]))
     | op `elem` ["=", "==", "!="] =
-        warn id 2053 $ "Quote the right-hand side of " ++ op ++ " in [[ ]] to prevent glob matching."
+        warn id' 2053 $ "Quote the right-hand side of " ++ op ++ " in [[ ]] to prevent glob matching."
 checkComparisonAgainstGlob params (TC_Binary _ SingleBracket op _ word)
         | op `elem` ["=", "==", "!="] && isGlob word =
     err (getId word) 2081 msg
@@ -1598,12 +1598,12 @@ prop_checkCommarrays4 = verifyNot checkCommarrays "cow=('one,' 'two')"
 prop_checkCommarrays5 = verify checkCommarrays "a=([a]=b, [c]=d)"
 prop_checkCommarrays6 = verify checkCommarrays "a=([a]=b,[c]=d,[e]=f)"
 prop_checkCommarrays7 = verify checkCommarrays "a=(1,2)"
-checkCommarrays _ (T_Array id l) =
+checkCommarrays _ (T_Array id' l) =
     when (any (isCommaSeparated . literal) l) $
-        warn id 2054 "Use spaces, not commas, to separate array elements."
+        warn id' 2054 "Use spaces, not commas, to separate array elements."
   where
-    literal (T_IndexedElement _ _ l) = literal l
-    literal (T_NormalWord _ l) = concatMap literal l
+    literal (T_IndexedElement _ _ l') = literal l'
+    literal (T_NormalWord _ l'') = concatMap literal l''
     literal (T_Literal _ str) = str
     literal _ = ""
 
@@ -1622,38 +1622,38 @@ prop_checkOrNeq9 = verifyNot checkOrNeq "[ 0 -ne $FOO ] || [ 0 -ne $BAR ]"
 -- This only catches the most idiomatic cases. Fixme?
 
 -- For test-level "or": [ x != y -o x != z ]
-checkOrNeq _ (TC_Or id typ _ (TC_Binary _ _ op1 lhs1 rhs1 ) (TC_Binary _ _ op2 lhs2 rhs2))
+checkOrNeq _ (TC_Or id' typ _ (TC_Binary _ _ op1 lhs1 rhs1 ) (TC_Binary _ _ op2 lhs2 rhs2))
     | (op1 == op2 && (op1 == "-ne" || op1 == "!=")) && lhs1 == lhs2 && rhs1 /= rhs2 && not (any isGlob [rhs1,rhs2]) =
-        warn id 2055 $ "You probably wanted " ++ (if typ == SingleBracket then "-a" else "&&") ++ " here, otherwise it's always true."
+        warn id' 2055 $ "You probably wanted " ++ (if typ == SingleBracket then "-a" else "&&") ++ " here, otherwise it's always true."
 
 -- For arithmetic context "or"
-checkOrNeq _ (TA_Binary id "||" (TA_Binary _ "!=" word1 _) (TA_Binary _ "!=" word2 _))
+checkOrNeq _ (TA_Binary id' "||" (TA_Binary _ "!=" word1 _) (TA_Binary _ "!=" word2 _))
     | word1 == word2 =
-        warn id 2056 "You probably wanted && here, otherwise it's always true."
+        warn id' 2056 "You probably wanted && here, otherwise it's always true."
 
 -- For command level "or": [ x != y ] || [ x != z ]
-checkOrNeq _ (T_OrIf id lhs rhs) = sequence_ $ do
+checkOrNeq _ (T_OrIf id' lhs rhs) = sequence_ $ do
     (lhs1, op1, rhs1) <- getExpr lhs
     (lhs2, op2, rhs2) <- getExpr rhs
     guard $ op1 == op2 && op1 `elem` ["-ne", "!="]
     guard $ lhs1 == lhs2 && rhs1 /= rhs2
     guard . not $ any isGlob [rhs1, rhs2]
-    return $ warn id 2252 "You probably wanted && here, otherwise it's always true."
+    return $ warn id' 2252 "You probably wanted && here, otherwise it's always true."
   where
     getExpr x =
         case x of
-            T_OrIf _ lhs _ -> getExpr lhs -- Fetches x and y in `T_OrIf x (T_OrIf y z)`
-            T_Pipeline _ _ [x] -> getExpr x
+            T_OrIf _ lhs' _ -> getExpr lhs' -- Fetches x and y in `T_OrIf x (T_OrIf y z)`
+            T_Pipeline _ _ [x'] -> getExpr x'
             T_Redirecting _ _ c -> getExpr c
             T_Condition _ _ c -> getExpr c
-            TC_Binary _ _ op lhs rhs -> orient (lhs, op, rhs)
+            TC_Binary _ _ op lhs'' rhs' -> orient (lhs'', op, rhs')
             _ -> Nothing
 
     -- Swap items so that the constant side is rhs (or Nothing if both/neither is constant)
-    orient (lhs, op, rhs) =
-        case (isConstant lhs, isConstant rhs) of
-            (True, False) -> return (rhs, op, lhs)
-            (False, True) -> return (lhs, op, rhs)
+    orient (lhs3, op, rhs'') =
+        case (isConstant lhs3, isConstant rhs'') of
+            (True, False) -> return (rhs'', op, lhs3)
+            (False, True) -> return (lhs3, op, rhs'')
             _ -> Nothing
 
 
@@ -1680,38 +1680,38 @@ checkAndEqOperands op rhs1 rhs2 | op == "=" || op == "=="  = isLiteral rhs1 && i
 checkAndEqOperands _ _ _ = False
 
 -- For test-level "and": [ x = y -a x = z ]
-checkAndEq _ (TC_And id typ _ (TC_Binary _ _ op1 lhs1 rhs1 ) (TC_Binary _ _ op2 lhs2 rhs2))
+checkAndEq _ (TC_And id' typ _ (TC_Binary _ _ op1 lhs1 rhs1 ) (TC_Binary _ _ op2 lhs2 rhs2))
     | op1 == op2 && lhs1 == lhs2 && rhs1 /= rhs2 && checkAndEqOperands op1 rhs1 rhs2 =
-        warn id 2333 $ "You probably wanted " ++ (if typ == SingleBracket then "-o" else "||") ++ " here, otherwise it's always false."
+        warn id' 2333 $ "You probably wanted " ++ (if typ == SingleBracket then "-o" else "||") ++ " here, otherwise it's always false."
 
 -- For arithmetic context "and"
-checkAndEq _ (TA_Binary id "&&" (TA_Binary _ "==" lhs1 rhs1) (TA_Binary _ "==" lhs2 rhs2))
+checkAndEq _ (TA_Binary id' "&&" (TA_Binary _ "==" lhs1 rhs1) (TA_Binary _ "==" lhs2 rhs2))
     | lhs1 == lhs2 && isLiteralNumber rhs1 && isLiteralNumber rhs2 =
-        warn id 2334 "You probably wanted || here, otherwise it's always false."
+        warn id' 2334 "You probably wanted || here, otherwise it's always false."
 
 -- For command level "and": [ x = y ] && [ x = z ]
-checkAndEq _ (T_AndIf id lhs rhs) = sequence_ $ do
+checkAndEq _ (T_AndIf id' lhs rhs) = sequence_ $ do
     (lhs1, op1, rhs1) <- getExpr lhs
     (lhs2, op2, rhs2) <- getExpr rhs
     guard $ op1 == op2
     guard $ lhs1 == lhs2 && rhs1 /= rhs2
     guard $ checkAndEqOperands op1 rhs1 rhs2
-    return $ warn id 2333 "You probably wanted || here, otherwise it's always false."
+    return $ warn id' 2333 "You probably wanted || here, otherwise it's always false."
   where
     getExpr x =
         case x of
-            T_AndIf _ lhs _ -> getExpr lhs -- Fetches x and y in `T_AndIf x (T_AndIf y z)`
-            T_Pipeline _ _ [x] -> getExpr x
+            T_AndIf _ lhs' _ -> getExpr lhs' -- Fetches x and y in `T_AndIf x (T_AndIf y z)`
+            T_Pipeline _ _ [x'] -> getExpr x'
             T_Redirecting _ _ c -> getExpr c
             T_Condition _ _ c -> getExpr c
-            TC_Binary _ _ op lhs rhs -> orient (lhs, op, rhs)
+            TC_Binary _ _ op lhs'' rhs' -> orient (lhs'', op, rhs')
             _ -> Nothing
 
     -- Swap items so that the constant side is rhs (or Nothing if both/neither is constant)
-    orient (lhs, op, rhs) =
-        case (isConstant lhs, isConstant rhs) of
-            (True, False) -> return (rhs, op, lhs)
-            (False, True) -> return (lhs, op, rhs)
+    orient (lhs3, op, rhs'') =
+        case (isConstant lhs3, isConstant rhs'') of
+            (True, False) -> return (rhs'', op, lhs3)
+            (False, True) -> return (lhs3, op, rhs'')
             _ -> Nothing
 
 
@@ -1723,12 +1723,12 @@ prop_checkValidCondOps2 = verify checkValidCondOps "[ -M a ]"
 prop_checkValidCondOps2a = verifyNot checkValidCondOps "[ 3 \\> 2 ]"
 prop_checkValidCondOps3 = verifyNot checkValidCondOps "[ 1 = 2 -a 3 -ge 4 ]"
 prop_checkValidCondOps4 = verifyNot checkValidCondOps "[[ ! -v foo ]]"
-checkValidCondOps _ (TC_Binary id _ s _ _)
+checkValidCondOps _ (TC_Binary id' _ s _ _)
     | s `notElem` binaryTestOps =
-        warn id 2057 "Unknown binary operator."
-checkValidCondOps _ (TC_Unary id _ s _)
+        warn id' 2057 "Unknown binary operator."
+checkValidCondOps _ (TC_Unary id' _ s _)
     | s `notElem`  unaryTestOps =
-        warn id 2058 "Unknown unary operator."
+        warn id' 2058 "Unknown unary operator."
 checkValidCondOps _ _ = return ()
 
 prop_checkUuoeVar1 = verify checkUuoeVar "for f in $(echo $tmp); do echo lol; done"
@@ -1742,8 +1742,8 @@ prop_checkUuoeVar8 = verifyNot checkUuoeVar "#!/bin/sh\nz=$(echo)"
 prop_checkUuoeVar9 = verify checkUuoeVar "foo $(echo $(<file))"
 checkUuoeVar _ p =
     case p of
-        T_Backticked id [cmd] -> check id cmd
-        T_DollarExpansion id [cmd] -> check id cmd
+        T_Backticked id' [cmd] -> check id' cmd
+        T_DollarExpansion id'' [cmd] -> check id'' cmd
         _ -> return ()
   where
     couldBeOptimized f = case f of
@@ -1754,14 +1754,14 @@ checkUuoeVar _ p =
         T_DoubleQuoted _ l -> all couldBeOptimized l
         _ -> True
 
-    check id (T_Pipeline _ _ [T_Redirecting _ _ c]) = warnForEcho id c
+    check id1 (T_Pipeline _ _ [T_Redirecting _ _ c]) = warnForEcho id1 c
     check _ _ = return ()
     isCovered first rest = null rest && tokenIsJustCommandOutput first
-    warnForEcho id = checkUnqualifiedCommand "echo" $ \_ vars ->
+    warnForEcho id2 = checkUnqualifiedCommand "echo" $ \_ vars ->
         case vars of
           (first:rest) ->
             unless (isCovered first rest || "-" `isPrefixOf` onlyLiteralString first) $
-                when (all couldBeOptimized vars) $ style id 2116
+                when (all couldBeOptimized vars) $ style id2 2116
                     "Useless echo? Instead of 'cmd $(echo foo)', just use 'cmd foo'."
           _ -> return ()
 
@@ -1799,10 +1799,10 @@ prop_checkPS17 = verifyNot checkPS1Assignments "PS1='e033x1B'"
 prop_checkPS18 = verifyNot checkPS1Assignments "PS1='\\[\\e\\]'"
 checkPS1Assignments _ (T_Assignment _ _ "PS1" _ word) = warnFor word
   where
-    warnFor word =
-        let contents = concat $ oversimplify word in
+    warnFor word' =
+        let contents = concat $ oversimplify word' in
             when (containsUnescaped contents) $
-                info (getId word) 2025 "Make sure all escape sequences are enclosed in \\[..\\] to prevent line wrapping issues"
+                info (getId word') 2025 "Make sure all escape sequences are enclosed in \\[..\\] to prevent line wrapping issues"
     containsUnescaped s =
         let unenclosed = subRegex enclosedRegex s "" in
            isJust $ matchRegex escapeRegex unenclosed
@@ -1813,10 +1813,10 @@ checkPS1Assignments _ _ = return ()
 prop_checkBackticks1 = verify checkBackticks "echo `foo`"
 prop_checkBackticks2 = verifyNot checkBackticks "echo $(foo)"
 prop_checkBackticks3 = verifyNot checkBackticks "echo `#inlined comment` foo"
-checkBackticks params (T_Backticked id list) | not (null list) =
+checkBackticks params (T_Backticked id' list) | not (null list) =
     addComment $
-        makeCommentWithFix StyleC id 2006  "Use $(...) notation instead of legacy backticks `...`."
-            (fixWith [replaceStart id params 1 "$(", replaceEnd id params 1 ")"])
+        makeCommentWithFix StyleC id' 2006  "Use $(...) notation instead of legacy backticks `...`."
+            (fixWith [replaceStart id' params 1 "$(", replaceEnd id' params 1 ")"])
 checkBackticks _ _ = return ()
 
 
@@ -1846,48 +1846,48 @@ checkBadParameterSubstitution _ t =
         let list = mapMaybe isIndirectionPart vars in
             not (null list) && and list
 
-    isIndirectionPart t =
-        case t of T_DollarExpansion {} ->  Just True
-                  T_Backticked {} ->       Just True
-                  T_DollarBraced {} ->     Just True
-                  T_DollarArithmetic {} -> Just True
-                  T_Literal _ s -> if all isVariableChar s
-                                    then Nothing
-                                    else Just False
-                  _ -> Just False
+    isIndirectionPart t' =
+        case t' of T_DollarExpansion {} ->  Just True
+                   T_Backticked {} ->       Just True
+                   T_DollarBraced {} ->     Just True
+                   T_DollarArithmetic {} -> Just True
+                   T_Literal _ s -> if all isVariableChar s
+                                     then Nothing
+                                     else Just False
+                   _ -> Just False
 
-    checkFirst t =
-        case t of
-            T_Literal id (c:_) ->
+    checkFirst t'' =
+        case t'' of
+            T_Literal id' (c:_) ->
                 if isVariableChar c || isSpecialVariableChar c
                 then return ()
-                else err id 2296 $ "Parameter expansions can't start with " ++ e4m [c] ++ ". Double check syntax."
+                else err id' 2296 $ "Parameter expansions can't start with " ++ e4m [c] ++ ". Double check syntax."
 
             T_ParamSubSpecialChar {} -> return ()
 
-            T_DoubleQuoted id [T_Literal _ s] | isVariable s ->
-                err id 2297 "Double quotes must be outside ${}: ${\"invalid\"} vs \"${valid}\"."
+            T_DoubleQuoted id'' [T_Literal _ s] | isVariable s ->
+                err id'' 2297 "Double quotes must be outside ${}: ${\"invalid\"} vs \"${valid}\"."
 
-            T_DollarBraced id braces _ | isUnmodifiedParameterExpansion t ->
-                err id 2298 $
+            T_DollarBraced id1 braces _ | isUnmodifiedParameterExpansion t'' ->
+                err id1 2298 $
                     (if braces then "${${x}}" else "${$x}")
                       ++ " is invalid. For expansion, use ${x}. For indirection, use arrays, ${!x} or (for sh) eval."
 
             T_DollarBraced {} ->
-                err (getId t) 2299 "Parameter expansions can't be nested. Use temporary variables."
+                err (getId t'') 2299 "Parameter expansions can't be nested. Use temporary variables."
 
-            _ | isCommandSubstitution t ->
-                err (getId t) 2300 "Parameter expansion can't be applied to command substitutions. Use temporary variables."
+            _ | isCommandSubstitution t'' ->
+                err (getId t'') 2300 "Parameter expansion can't be applied to command substitutions. Use temporary variables."
 
-            _ -> err (getId t) 2301 $ "Parameter expansion starts with unexpected " ++ name t ++ ". Double check syntax."
+            _ -> err (getId t'') 2301 $ "Parameter expansion starts with unexpected " ++ name t'' ++ ". Double check syntax."
 
     isVariable str =
         case str of
             [c] -> isVariableStartChar c || isSpecialVariableChar c || isDigit c
             x -> isVariableName x
 
-    name t =
-        case t of
+    name t1 =
+        case t1 of
             T_SingleQuoted {} -> "quotes"
             T_DoubleQuoted {} -> "quotes"
             _ -> "syntax"
@@ -1907,20 +1907,20 @@ prop_checkInexplicablyUnquoted11 = verifyNot checkInexplicablyUnquoted "echo \"f
 prop_checkInexplicablyUnquoted12 = verifyNot checkInexplicablyUnquoted "declare \"foo\"=\"bar\""
 checkInexplicablyUnquoted params (T_NormalWord _ tokens) = mapM_ check (tails tokens)
   where
-    check (T_SingleQuoted _ _:T_Literal id str:_)
+    check (T_SingleQuoted _ _:T_Literal id' str:_)
         | not (null str) && all isAlphaNum str =
-        info id 2026 "This word is outside of quotes. Did you intend to 'nest '\"'single quotes'\"' instead'? "
+        info id' 2026 "This word is outside of quotes. Did you intend to 'nest '\"'single quotes'\"' instead'? "
 
     check (T_DoubleQuoted _ a:trapped:T_DoubleQuoted _ b:_) =
         case trapped of
-            T_DollarExpansion id _ -> warnAboutExpansion id
-            T_DollarBraced id _ _ -> warnAboutExpansion id
-            T_Literal id s
+            T_DollarExpansion id'' _ -> warnAboutExpansion id''
+            T_DollarBraced id1 _ _ -> warnAboutExpansion id1
+            T_Literal id2 s
                 | not (quotesSingleThing a && quotesSingleThing b
                     || s `elem` ["=", ":", "/"]
                     || isSpecial (NE.toList $ getPath (parentMap params) trapped)
                 ) ->
-                    warnAboutLiteral id
+                    warnAboutLiteral id2
             _ -> return ()
 
     check _ = return ()
@@ -1943,10 +1943,10 @@ checkInexplicablyUnquoted params (T_NormalWord _ tokens) = mapM_ check (tails to
         [T_Backticked _ _] -> True
         _ -> False
 
-    warnAboutExpansion id =
-        warn id 2027 "The surrounding quotes actually unquote this. Remove or escape them."
-    warnAboutLiteral id =
-        warn id 2140 "Word is of the form \"A\"B\"C\" (B indicated). Did you mean \"ABC\" or \"A\\\"B\\\"C\"?"
+    warnAboutExpansion id3 =
+        warn id3 2027 "The surrounding quotes actually unquote this. Remove or escape them."
+    warnAboutLiteral id4 =
+        warn id4 2140 "Word is of the form \"A\"B\"C\" (B indicated). Did you mean \"ABC\" or \"A\\\"B\\\"C\"?"
 checkInexplicablyUnquoted _ _ = return ()
 
 prop_checkTildeInQuotes1 = verify checkTildeInQuotes "var=\"~/out.txt\""
@@ -1956,19 +1956,19 @@ prop_checkTildeInQuotes5 = verifyNot checkTildeInQuotes "echo '/~foo/cow'"
 prop_checkTildeInQuotes6 = verifyNot checkTildeInQuotes "awk '$0 ~ /foo/'"
 checkTildeInQuotes _ = check
   where
-    verify id ('~':'/':_) = warn id 2088 "Tilde does not expand in quotes. Use $HOME."
-    verify _ _ = return ()
-    check (T_NormalWord _ (T_SingleQuoted id str:_)) =
-        verify id str
-    check (T_NormalWord _ (T_DoubleQuoted _ (T_Literal id str:_):_)) =
-        verify id str
+    verify' id' ('~':'/':_) = warn id' 2088 "Tilde does not expand in quotes. Use $HOME."
+    verify' _ _ = return ()
+    check (T_NormalWord _ (T_SingleQuoted id'' str:_)) =
+        verify' id'' str
+    check (T_NormalWord _ (T_DoubleQuoted _ (T_Literal id1 str:_):_)) =
+        verify' id1 str
     check _ = return ()
 
 prop_checkLonelyDotDash1 = verify checkLonelyDotDash "./ file"
 prop_checkLonelyDotDash2 = verifyNot checkLonelyDotDash "./file"
-checkLonelyDotDash _ t@(T_Redirecting id _ _)
+checkLonelyDotDash _ t@(T_Redirecting id' _ _)
     | isUnqualifiedCommand t "./" =
-        err id 2083 "Don't add spaces after the slash in './file'."
+        err id' 2083 "Don't add spaces after the slash in './file'."
 checkLonelyDotDash _ _ = return ()
 
 
@@ -2007,18 +2007,18 @@ checkSpuriousExec params t = when (not $ hasExecfail params) $ doLists t
     doList = doList' . stripCleanup
     -- The second parameter is True if we are in a loop
     -- In that case we should emit the warning also if `exec' is the last statement
-    doList' (current:t@(_:_)) False = do
+    doList' (current:t'@(_:_)) False = do
         commentIfExec current
-        doList t False
+        doList t' False
     doList' (current:tail) True = do
         commentIfExec current
         doList tail True
     doList' _ _ = return ()
 
     commentIfExec (T_Pipeline _ _ [c]) = commentIfExec c
-    commentIfExec (T_Redirecting _ _ (T_SimpleCommand id _ (cmd:_:_))) |
+    commentIfExec (T_Redirecting _ _ (T_SimpleCommand id' _ (cmd:_:_))) |
         getLiteralString cmd == Just "exec" =
-            warn id 2093 "Remove \"exec \" if script should continue after this command."
+            warn id' 2093 "Remove \"exec \" if script should continue after this command."
     commentIfExec _ = return ()
 
 
@@ -2027,21 +2027,21 @@ prop_checkSpuriousExpansion3 = verifyNot checkSpuriousExpansion "$(cmd) --flag1 
 prop_checkSpuriousExpansion4 = verify checkSpuriousExpansion "$((i++))"
 checkSpuriousExpansion _ (T_SimpleCommand _ _ [T_NormalWord _ [word]]) = check word
   where
-    check word = case word of
-        T_DollarExpansion id _ ->
-            warn id 2091 "Remove surrounding $() to avoid executing output (or use eval if intentional)."
-        T_Backticked id _ ->
-            warn id 2092 "Remove backticks to avoid executing output (or use eval if intentional)."
-        T_DollarArithmetic id _ ->
-            err id 2084 "Remove '$' or use '_=$((expr))' to avoid executing output."
+    check word' = case word' of
+        T_DollarExpansion id' _ ->
+            warn id' 2091 "Remove surrounding $() to avoid executing output (or use eval if intentional)."
+        T_Backticked id'' _ ->
+            warn id'' 2092 "Remove backticks to avoid executing output (or use eval if intentional)."
+        T_DollarArithmetic id1 _ ->
+            err id1 2084 "Remove '$' or use '_=$((expr))' to avoid executing output."
         _ -> return ()
 checkSpuriousExpansion _ _ = return ()
 
 
 prop_checkDollarBrackets1 = verify checkDollarBrackets "echo $[1+2]"
 prop_checkDollarBrackets2 = verifyNot checkDollarBrackets "echo $((1+2))"
-checkDollarBrackets _ (T_DollarBracket id _) =
-    style id 2007 "Use $((..)) instead of deprecated $[..]"
+checkDollarBrackets _ (T_DollarBracket id' _) =
+    style id' 2007 "Use $((..)) instead of deprecated $[..]"
 checkDollarBrackets _ _ = return ()
 
 prop_checkSshHereDoc1 = verify checkSshHereDoc "ssh host << foo\necho $PATH\nfoo"
@@ -2050,9 +2050,9 @@ checkSshHereDoc _ (T_Redirecting _ redirs cmd)
         | cmd `isCommand` "ssh" =
     mapM_ checkHereDoc redirs
   where
-    checkHereDoc (T_FdRedirect _ _ (T_HereDoc id _ Unquoted token tokens))
+    checkHereDoc (T_FdRedirect _ _ (T_HereDoc id' _ Unquoted token tokens))
         | not (all isConstant tokens) =
-        warn id 2087 $ "Quote '" ++ (e4m token) ++ "' to make here document expansions happen on the server side rather than on the client."
+        warn id' 2087 $ "Quote '" ++ (e4m token) ++ "' to make here document expansions happen on the server side rather than on the client."
     checkHereDoc _ = return ()
 checkSshHereDoc _ _ = return ()
 
@@ -2101,8 +2101,8 @@ findSubshelled (Reference (_, readToken, str):rest) scopes deadVars = do
                     info (getId readToken) 2031 $ str ++ " was modified in a subshell. That change might be lost."
     findSubshelled rest scopes deadVars
   where
-    shouldIgnore str =
-        str `elem` ["@", "*", "IFS"]
+    shouldIgnore str' =
+        str' `elem` ["@", "*", "IFS"]
 
 findSubshelled (StackScope (SubshellScope reason):rest) scopes deadVars =
     findSubshelled rest ((reason,[]):scopes) deadVars
@@ -2216,7 +2216,7 @@ checkSpacefulnessCfg = checkSpacefulnessCfg' True
 checkVerboseSpacefulnessCfg = checkSpacefulnessCfg' False
 
 checkSpacefulnessCfg' :: Bool -> (Parameters -> Token -> Writer [TokenComment] ())
-checkSpacefulnessCfg' dirtyPass params token@(T_DollarBraced id _ list) =
+checkSpacefulnessCfg' dirtyPass params token@(T_DollarBraced id' _ list) =
     when (needsQuoting && (dirtyPass == not isClean)) $
         unless (name `elem` specialVariablesWithoutSpaces || quotesMayConflictWithSC2281 params token) $
             if dirtyPass
@@ -2226,37 +2226,37 @@ checkSpacefulnessCfg' dirtyPass params token@(T_DollarBraced id _ list) =
                     info (getId token) 2223
                              "This default assignment may cause DoS due to globbing. Quote it."
                 else
-                    infoWithFix id 2086 "Double quote to prevent globbing and word splitting." $
+                    infoWithFix id' 2086 "Double quote to prevent globbing and word splitting." $
                         addDoubleQuotesAround params token
             else
-                styleWithFix id 2248 "Prefer double quoting even when variables don't contain special characters." $
+                styleWithFix id' 2248 "Prefer double quoting even when variables don't contain special characters." $
                     addDoubleQuotesAround params token
 
   where
     bracedString = concat $ oversimplify list
     name = getBracedReference bracedString
-    parents = parentMap params
+    parents' = parentMap params
     needsQuoting =
               not (isArrayExpansion token) -- There's another warning for this
               && not (isCountingReference token)
-              && not (isQuoteFree (shellType params) parents token)
+              && not (isQuoteFree (shellType params) parents' token)
               && not (isQuotedAlternativeReference token)
-              && not (usedAsCommandName parents token)
+              && not (usedAsCommandName parents' token)
 
     isClean = fromMaybe False $ do
         cfga <- cfgAnalysis params
-        state <- CF.getIncomingState cfga id
-        value <- Map.lookup name $ CF.variablesInScope state
+        state' <- CF.getIncomingState cfga id'
+        value <- Map.lookup name $ CF.variablesInScope state'
         return $ isCleanState value
 
-    isCleanState state =
-        (all (S.member CFVPInteger) $ CF.variableProperties state)
-        || CF.spaceStatus (CF.variableValue state) == CF.SpaceStatusClean
+    isCleanState state'' =
+        (all (S.member CFVPInteger) $ CF.variableProperties state'')
+        || CF.spaceStatus (CF.variableValue state'') == CF.SpaceStatusClean
 
-    isDefaultAssignment parents token =
+    isDefaultAssignment parents'' token' =
         let modifier = getBracedModifier bracedString in
             any (`isPrefixOf` modifier) ["=", ":="]
-            && isParamTo parents ":" token
+            && isParamTo parents'' ":" token'
 
 checkSpacefulnessCfg' _ _ _ = return ()
 
@@ -2266,9 +2266,9 @@ prop_CheckVariableBraces2 = verifyNot checkVariableBraces "a='123'; echo ${a}"
 prop_CheckVariableBraces3 = verifyNot checkVariableBraces "#shellcheck disable=SC2016\necho '$a'"
 prop_CheckVariableBraces4 = verifyNot checkVariableBraces "echo $* $1"
 prop_CheckVariableBraces5 = verifyNot checkVariableBraces "$foo=42"
-checkVariableBraces params t@(T_DollarBraced id False l)
+checkVariableBraces params t@(T_DollarBraced id' False l)
     | name `notElem` unbracedVariables && not (quotesMayConflictWithSC2281 params t) =
-        styleWithFix id 2250
+        styleWithFix id' 2250
             "Prefer putting braces around variable references even when not strictly required."
             (fixFor t)
   where
@@ -2294,7 +2294,7 @@ checkQuotesInLiterals params _ =
     getQuotes name = gets (Map.lookup name)
     setQuotes name ref = modify $ Map.insert name ref
     deleteQuotes = modify . Map.delete
-    parents = parentMap params
+    parents' = parentMap params
     quoteRegex = mkRegex "\"|([/= ]|^)'|'( |$)|\\\\ "
     containsQuotes s = s `matches` quoteRegex
 
@@ -2307,9 +2307,9 @@ checkQuotesInLiterals params _ =
         return []
     writeF _ _ _ _ = return []
 
-    forToken map (T_DollarBraced _ _ t) =
+    forToken map' (T_DollarBraced _ _ t) =
         -- skip getBracedReference here to avoid false positives on PE
-        Map.lookup (concat . oversimplify $ t) map
+        Map.lookup (concat . oversimplify $ t) map'
     forToken quoteMap (T_DoubleQuoted _ tokens) =
         msum $ map (forToken quoteMap) tokens
     forToken quoteMap (T_NormalWord _ tokens) =
@@ -2328,8 +2328,8 @@ checkQuotesInLiterals params _ =
         assignment <- getQuotes name
         return $ case assignment of
           Just j
-              | not (isParamTo parents "eval" expr)
-              && not (isQuoteFree (shellType params) parents expr)
+              | not (isParamTo parents' "eval" expr)
+              && not (isQuoteFree (shellType params) parents' expr)
               && not (squashesQuotes expr)
               -> [
                   makeComment WarningC j 2089 $
@@ -2367,21 +2367,21 @@ prop_checkFunctionsUsedExternally8 =
 prop_checkFunctionsUsedExternally9 =
   verifyTree checkFunctionsUsedExternally "foo() { :; }; exec -c doas foo"
 checkFunctionsUsedExternally params t =
-    runNodeAnalysis checkCommand params t
+    runNodeAnalysis checkCommand' params t
   where
-    checkCommand _ t@(T_SimpleCommand _ _ argv) =
-        case getCommandNameAndToken False t of
-            (Just str, t) -> do
+    checkCommand' _ t'@(T_SimpleCommand _ _ argv) =
+        case getCommandNameAndToken False t' of
+            (Just str, t'') -> do
                 let name = basename str
-                let args = skipOver t argv
+                let args = skipOver t'' argv
                 let argStrings = map (\x -> (onlyLiteralString x, x)) args
                 let candidates = getPotentialCommands name argStrings
-                mapM_ (checkArg name (getId t)) candidates
+                mapM_ (checkArg name (getId t'')) candidates
             _ -> return ()
-    checkCommand _ _ = return ()
+    checkCommand' _ _ = return ()
 
-    skipOver t list = drop 1 $ dropWhile (\c -> getId c /= id) $ list
-      where id = getId t
+    skipOver t1 list = drop 1 $ dropWhile (\c -> getId c /= id') $ list
+      where id' = getId t1
 
     -- Try to pick out the argument[s] that may be commands
     getPotentialCommands name argAndString =
@@ -2404,8 +2404,8 @@ checkFunctionsUsedExternally params t =
 
     functionsAndAliases = Map.union (functions t) (aliases t)
 
-    patternContext id =
-        case posLine . fst <$> Map.lookup id (tokenPositions params) of
+    patternContext id'' =
+        case posLine . fst <$> Map.lookup id'' (tokenPositions params) of
           Just l -> " on line " <> show l <> "."
           _      -> "."
 
@@ -2550,32 +2550,32 @@ checkUnassignedReferences' includeGlobals params _ = warnings
     defaultAssigned = Map.fromList $ map (\a -> (a, ())) $ filter (not . null) internalVariables
 
     tally (Assignment (_, _, name, _))  =
-        modify (\(read, written) -> (read, Map.insert name () written))
+        modify (\(read', written) -> (read', Map.insert name () written))
     tally (Reference (_, place, name)) =
-        modify (\(read, written) -> (Map.insertWith (const id) name place read, written))
+        modify (\(read'', written) -> (Map.insertWith (const id) name place read'', written))
     tally _ = return ()
 
     unassigned = Map.toList $ Map.difference (Map.difference readMap writeMap) defaultAssigned
     writtenVars = filter isVariableName $ Map.keys writeMap
 
     getBestMatch var = do
-        (match, score) <- listToMaybe best
-        guard $ goodMatch var match score
-        return match
+        (match', score) <- listToMaybe best
+        guard $ goodMatch var match' score
+        return match'
       where
-        matches = map (\x -> (x, match var x)) writtenVars
-        best = sortBy (comparing snd) matches
-        goodMatch _ match score =
-            let l = length match in
+        matches' = map (\x -> (x, match var x)) writtenVars
+        best = sortBy (comparing snd) matches'
+        goodMatch _ match'' score =
+            let l = length match'' in
                 l > 3 && score <= 1
                 || l > 7 && score <= 2
 
     isLocal = any isLower
 
     warningForGlobals var place = do
-        match <- getBestMatch var
+        match1 <- getBestMatch var
         return $ info (getId place) 2153 $
-            "Possible misspelling: " ++ var ++ " may not be assigned. Did you mean " ++ match ++ "?"
+            "Possible misspelling: " ++ var ++ " may not be assigned. Did you mean " ++ match1 ++ "?"
 
     warningForLocals var place =
         return $ warn (getId place) 2154 $
@@ -2585,8 +2585,8 @@ checkUnassignedReferences' includeGlobals params _ = warnings
             if var `elem` commonCommands
             then " (for output from commands, use \"$(" ++ var ++ " ..." ++ ")\" )"
             else fromMaybe "" $ do
-                    match <- getBestMatch var
-                    return $ " (did you mean '" ++ match ++ "'?)"
+                    match2 <- getBestMatch var
+                    return $ " (did you mean '" ++ match2 ++ "'?)"
 
     warningFor (var, place) = do
         guard $ isVariableName var
@@ -2601,8 +2601,8 @@ checkUnassignedReferences' includeGlobals params _ = warnings
     -- We can also have ${foo:+$foo} should be treated like [[ -n $foo ]] && echo $foo
     isException var t = any shouldExclude $ getPath (parentMap params) t
       where
-        shouldExclude t =
-            case t of
+        shouldExclude t' =
+            case t' of
                 (T_DollarBraced _ _ l) ->
                     let str = concat $ oversimplify l
                         ref = getBracedReference str
@@ -2639,8 +2639,8 @@ checkGlobsAsOptions _ cmd@(T_SimpleCommand _ _ args) =
     unless ((fromMaybe "" $ getCommandBasename cmd) `elem` ["echo", "printf"]) $
         mapM_ check $ takeWhile (not . isEndOfArgs) (drop 1 args)
   where
-    check (T_NormalWord _ (T_Glob id s:_)) | s == "*" || s == "?" =
-        info id 2035 "Use ./*glob* or -- *glob* so names with dashes won't become options."
+    check (T_NormalWord _ (T_Glob id' s:_)) | s == "*" || s == "?" =
+        info id' 2035 "Use ./*glob* or -- *glob* so names with dashes won't become options."
     check _ = return ()
 
     isEndOfArgs t =
@@ -2669,20 +2669,20 @@ prop_checkWhileReadPitfalls13 = verify checkWhileReadPitfalls "while read foo; d
 prop_checkWhileReadPitfalls14 = verify checkWhileReadPitfalls "while read foo; do echo $(ssh host cmd) < /dev/null; done"
 prop_checkWhileReadPitfalls15 = verify checkWhileReadPitfalls "while read foo; do ssh $foo cmd & done"
 
-checkWhileReadPitfalls params (T_WhileExpression id [command] contents)
+checkWhileReadPitfalls params (T_WhileExpression id' [command] contents)
         | isStdinReadCommand command =
     mapM_ checkMuncher contents
   where
     -- Map of munching commands to a function that checks if the flags should exclude it
     munchers = Map.fromList [
-        ("ssh", (hasFlag, addFlag, "-n")),
+        ("ssh", (hasFlag', addFlag, "-n")),
         ("ffmpeg", (hasArgument, addFlag, "-nostdin")),
         ("mplayer", (hasArgument, addFlag, "-noconsolecontrols")),
         ("HandBrakeCLI", (\_ _ -> False, addRedirect, "< /dev/null"))
         ]
     -- Use flag parsing, e.g. "-an" -> "a", "n"
-    hasFlag ('-':flag) = elem flag . map snd . getAllFlags
-    hasFlag _ = error "hasFlag: unexpected argument"
+    hasFlag' ('-':flag) = elem flag . map snd . getAllFlags
+    hasFlag' _ = error "hasFlag: unexpected argument"
     -- Simple string match, e.g. "-an" -> "-an"
     hasArgument arg = elem arg . mapMaybe getLiteralString . fromJust . getCommandArgv
     addFlag string cmd = fixWith [replaceEnd (getId $ getCommandTokenOrThis cmd) params 0 (' ':string)]
@@ -2714,7 +2714,7 @@ checkWhileReadPitfalls params (T_WhileExpression id [command] contents)
                 guard $ not (check flag cmd)
 
                 return $ do
-                    info id 2095 $
+                    info id' 2095 $
                         name ++ " may swallow stdin, preventing this loop from working properly."
                     warnWithFix (getId cmd) 2095
                         ("Use " ++ name ++ " " ++ flag ++ " to prevent " ++ name ++ " from swallowing stdin.")
@@ -2742,7 +2742,7 @@ checkWhileReadPitfalls _ _ = return ()
 
 prop_checkPrefixAssign1 = verify checkPrefixAssignmentReference "var=foo echo $var"
 prop_checkPrefixAssign2 = verifyNot checkPrefixAssignmentReference "var=$(echo $var) cmd"
-checkPrefixAssignmentReference params t@(T_DollarBraced id _ value) =
+checkPrefixAssignmentReference params t@(T_DollarBraced id' _ value) =
     check path
   where
     name = getBracedReference $ concat $ oversimplify value
@@ -2750,14 +2750,14 @@ checkPrefixAssignmentReference params t@(T_DollarBraced id _ value) =
     idPath = map getId path
 
     check [] = return ()
-    check (t:rest) =
-        case t of
+    check (t':rest) =
+        case t' of
             T_SimpleCommand _ vars (_:_) -> mapM_ checkVar vars
             _ -> check rest
     checkVar (T_Assignment aId _ aName [] _) |
             aName == name && (aId `notElem` idPath) = do
         warn aId 2097 "This assignment is only seen by the forked process."
-        warn id 2098 "This expansion will not see the mentioned assignment."
+        warn id' 2098 "This expansion will not see the mentioned assignment."
     checkVar _ = return ()
 
 checkPrefixAssignmentReference _ _ = return ()
@@ -2771,17 +2771,17 @@ prop_checkCharRangeGlob6 = verifyNot checkCharRangeGlob "[[ $x == [!!]* ]]"
 prop_checkCharRangeGlob7 = verifyNot checkCharRangeGlob "[[ -v arr[keykey] ]]"
 prop_checkCharRangeGlob8 = verifyNot checkCharRangeGlob "[[ arr[keykey] -gt 1 ]]"
 prop_checkCharRangeGlob9 = verifyNot checkCharRangeGlob "read arr[keykey]" -- tr has 2313
-checkCharRangeGlob p t@(T_Glob id str) |
+checkCharRangeGlob p t@(T_Glob id' str) |
   isCharClass str && not isIgnoredCommand && not (isDereferenced t) =
     if ":" `isPrefixOf` contents
         && ":" `isSuffixOf` contents
         && contents /= ":"
-    then warn id 2101 "Named class needs outer [], e.g. [[:digit:]]."
+    then warn id' 2101 "Named class needs outer [], e.g. [[:digit:]]."
     else
         when ('[' `notElem` contents && hasDupes) $
-            info id 2102 "Ranges can only match single chars (mentioned due to duplicates)."
+            info id' 2102 "Ranges can only match single chars (mentioned due to duplicates)."
   where
-    isCharClass str = "[" `isPrefixOf` str && "]" `isSuffixOf` str
+    isCharClass str' = "[" `isPrefixOf` str' && "]" `isSuffixOf` str'
     contents = dropNegation . drop 1 . take (length str - 1) $ str
     hasDupes = any ((>1) . length) . group . sort . filter (/= '-') $ contents
     dropNegation s =
@@ -2796,10 +2796,10 @@ checkCharRangeGlob p t@(T_Glob id str) |
 
     -- Check if this is a dereferencing context like [[ -v array[operandhere] ]]
     isDereferenced = fromMaybe False . msum . NE.map isDereferencingOp . getPath (parentMap p)
-    isDereferencingOp t =
-        case t of
-            TC_Binary _ DoubleBracket str _ _ -> return $ isDereferencingBinaryOp str
-            TC_Unary _ _ str _ -> return $ str == "-v"
+    isDereferencingOp t' =
+        case t' of
+            TC_Binary _ DoubleBracket str'' _ _ -> return $ isDereferencingBinaryOp str''
+            TC_Unary _ _ str1 _ -> return $ str1 == "-v"
             T_SimpleCommand {} -> return False
             _ -> Nothing
 checkCharRangeGlob _ _ = return ()
@@ -2817,8 +2817,8 @@ prop_checkCdAndBack8 = verifyNot checkCdAndBack "cd tmp\nfoo\n# shellcheck disab
 checkCdAndBack params t =
     unless (hasSetE params) $ mapM_ doList $ getCommandSequences t
   where
-    isCdRevert t =
-        case oversimplify t of
+    isCdRevert t' =
+        case oversimplify t' of
             [_, p] -> p `elem` ["..", "-"]
             _ -> False
 
@@ -2858,10 +2858,10 @@ checkLoopKeywordScope params t |
         _ -> err (getId t) 2105 $ name ++ " is only valid in loops."
   where
     path = let p = getPath (parentMap params) t in NE.filter relevant p
-    subshellType t = case leadType params t of
+    subshellType t' = case leadType params t' of
         NoneScope -> Nothing
         SubshellScope str -> return str
-    relevant t = isLoop t || isFunction t || isJust (subshellType t)
+    relevant t'' = isLoop t'' || isFunction t'' || isJust (subshellType t'')
 checkLoopKeywordScope _ _ = return ()
 
 
@@ -2869,12 +2869,12 @@ prop_checkFunctionDeclarations1 = verify checkFunctionDeclarations "#!/bin/ksh\n
 prop_checkFunctionDeclarations2 = verify checkFunctionDeclarations "#!/bin/dash\nfunction foo { lol; }"
 prop_checkFunctionDeclarations3 = verifyNot checkFunctionDeclarations "foo() { echo bar; }"
 checkFunctionDeclarations params
-        (T_Function id (FunctionKeyword hasKeyword) (FunctionParentheses hasParens) _ _) =
+        (T_Function id' (FunctionKeyword hasKeyword) (FunctionParentheses hasParens) _ _) =
     case shellType params of
         Bash -> return ()
         Ksh ->
             when (hasKeyword && hasParens) $
-                err id 2111 "ksh does not allow 'function' keyword and '()' at the same time."
+                err id' 2111 "ksh does not allow 'function' keyword and '()' at the same time."
         Dash -> forSh
         BusyboxSh -> forSh
         Sh   -> forSh
@@ -2882,9 +2882,9 @@ checkFunctionDeclarations params
     where
         forSh = do
             when (hasKeyword && hasParens) $
-                warn id 2112 "'function' keyword is non-standard. Delete it."
+                warn id' 2112 "'function' keyword is non-standard. Delete it."
             when (hasKeyword && not hasParens) $
-                warn id 2113 "'function' keyword is non-standard. Use 'foo()' instead of 'function foo'."
+                warn id' 2113 "'function' keyword is non-standard. Use 'foo()' instead of 'function foo'."
 checkFunctionDeclarations _ _ = return ()
 
 
@@ -2896,8 +2896,8 @@ checkStderrPipe params =
         Ksh -> match
         _ -> const $ return ()
   where
-    match (T_Pipe id "|&") =
-        err id 2118 "Ksh does not support |&. Use 2>&1 |."
+    match (T_Pipe id' "|&") =
+        err id' 2118 "Ksh does not support |&. Use 2>&1 |."
     match _ = return ()
 
 prop_checkUnpassedInFunctions1 = verifyTree checkUnpassedInFunctions "foo() { echo $1; }; foo"
@@ -2950,14 +2950,14 @@ checkUnpassedInFunctions params root =
 
     referenceList :: [(String, Bool, Token)]
     referenceList = execWriter $
-        doAnalysis (sequence_ . checkCommand) root
+        doAnalysis (sequence_ . checkCommand') root
 
-    checkCommand :: Token -> Maybe (Writer [(String, Bool, Token)] ())
-    checkCommand t@(T_SimpleCommand _ _ (cmd:args)) = do
+    checkCommand' :: Token -> Maybe (Writer [(String, Bool, Token)] ())
+    checkCommand' t@(T_SimpleCommand _ _ (cmd:args)) = do
         str <- getLiteralString cmd
         guard $ Map.member str functionMap
         return $ tell [(str, null args, t)]
-    checkCommand _ = Nothing
+    checkCommand' _ = Nothing
 
     isPositional str = str == "*" || str == "@" || str == "#"
         || (all isDigit str && str /= "0" && str /= "")
@@ -2982,12 +2982,12 @@ checkUnpassedInFunctions params root =
     referenceGroups = Map.elems $ foldr updateWith Map.empty referenceList
     updateWith x@(name, _, _) = Map.insertWith (++) name [x]
 
-    warnForGroup group =
+    warnForGroup group' =
         -- Allow ignoring SC2120 on the function to ignore all calls
-        when (all isArgumentless group && not ignoring) $ do
-            mapM_ suggestParams group
+        when (all isArgumentless group' && not ignoring) $ do
+            mapM_ suggestParams group'
             warnForDeclaration func name
-        where (name, func) = getFunction group
+        where (name, func) = getFunction group'
               ignoring = shouldIgnoreCode params 2120 func
 
     suggestParams (name, _, thing) =
@@ -3013,13 +3013,13 @@ prop_checkOverridingPath8 = verifyNot checkOverridingPath "PATH=$PATH:/stuff"
 checkOverridingPath _ (T_SimpleCommand _ vars []) =
     mapM_ checkVar vars
   where
-    checkVar (T_Assignment id Assign "PATH" [] word)
+    checkVar (T_Assignment id' Assign "PATH" [] word)
         | not $ any (`isInfixOf` string) ["/bin", "/sbin" ] = do
-            when ('/' `elem` string && ':' `notElem` string) $ notify id
-            when (isLiteral word && ':' `notElem` string && '/' `notElem` string) $ notify id
+            when ('/' `elem` string && ':' `notElem` string) $ notify id'
+            when (isLiteral word && ':' `notElem` string && '/' `notElem` string) $ notify id'
         where string = concat $ oversimplify word
     checkVar _ = return ()
-    notify id = warn id 2123 "PATH is the shell search path. Use another name."
+    notify id'' = warn id'' 2123 "PATH is the shell search path. Use another name."
 checkOverridingPath _ _ = return ()
 
 prop_checkTildeInPath1 = verify checkTildeInPath "PATH=\"$PATH:~/bin\""
@@ -3028,9 +3028,9 @@ prop_checkTildeInPath3 = verifyNot checkTildeInPath "PATH=~/bin"
 checkTildeInPath _ (T_SimpleCommand _ vars _) =
     mapM_ checkVar vars
   where
-    checkVar (T_Assignment id Assign "PATH" [] (T_NormalWord _ parts))
+    checkVar (T_Assignment id' Assign "PATH" [] (T_NormalWord _ parts))
         | any (\x -> isQuoted x && hasTilde x) parts =
-            warn id 2147 "Literal tilde in PATH works poorly across programs."
+            warn id' 2147 "Literal tilde in PATH works poorly across programs."
     checkVar _ = return ()
 
     hasTilde t = '~' `elem` onlyLiteralString t
@@ -3070,19 +3070,19 @@ prop_checkMultipleAppends1 = verify checkMultipleAppends "foo >> file; bar >> fi
 prop_checkMultipleAppends2 = verify checkMultipleAppends "foo >> file; bar | grep f >> file; baz >> file;"
 prop_checkMultipleAppends3 = verifyNot checkMultipleAppends "foo < file; bar < file; baz < file;"
 checkMultipleAppends _ t =
-    mapM_ checkList $ getCommandSequences t
+    mapM_ checkList' $ getCommandSequences t
   where
-    checkList list =
+    checkList' list =
         mapM_ checkGroup (groupWith (fmap fst) $ map getTarget list)
-    checkGroup (Just (_,id):_:_:_) =
-        style id 2129
+    checkGroup (Just (_,id'):_:_:_) =
+        style id' 2129
             "Consider using { cmd1; cmd2; } >> file instead of individual redirects."
     checkGroup _ = return ()
-    getTarget (T_Annotation _ _ t) = getTarget t
+    getTarget (T_Annotation _ _ t') = getTarget t'
     getTarget (T_Pipeline _ _ args@(_:_)) = getTarget (maybe (error "last: empty list") NE.last (NE.nonEmpty args))
-    getTarget (T_Redirecting id list _) = do
+    getTarget (T_Redirecting id'' list _) = do
         file <- mapMaybe getAppend list !!! 0
-        return (file, id)
+        return (file, id'')
     getTarget _ = Nothing
     getAppend (T_FdRedirect _ _ (T_IoFile _ T_DGREAT {} f)) = return f
     getAppend _ = Nothing
@@ -3097,8 +3097,8 @@ checkSuspiciousIFS params (T_Assignment _ _ "IFS" [] value) =
     hasDollarSingle = shellType params == Bash || shellType params == Ksh
     n = if hasDollarSingle then  "$'\\n'" else "'<literal linefeed here>'"
     t = if hasDollarSingle then  "$'\\t'" else "\"$(printf '\\t')\""
-    check value =
-        case value of
+    check value' =
+        case value' of
             "\\n" -> suggest n
             "\\t" -> suggest t
             x | '\\' `elem` x -> suggest2 "a literal backslash"
@@ -3118,27 +3118,27 @@ prop_checkGrepQ5 = verifyNot checkShouldUseGrepQ "rm $(ls | grep file)"
 prop_checkGrepQ6 = verifyNot checkShouldUseGrepQ "[[ -n $(pgrep foo) ]]"
 checkShouldUseGrepQ _ t =
     sequence_ $ case t of
-        TC_Nullary id _ token -> check id True token
-        TC_Unary id _ "-n" token -> check id True token
-        TC_Unary id _ "-z" token -> check id False token
+        TC_Nullary id' _ token -> check id' True token
+        TC_Unary id'' _ "-n" token -> check id'' True token
+        TC_Unary id1 _ "-z" token -> check id1 False token
         _ -> fail "not check"
   where
-    check id bool token = do
+    check id2 bool token = do
         name <- getFinalGrep token
         let op = if bool then "-n" else "-z"
-        let flip = if bool then "" else "! "
-        return . style id 2143 $
-            "Use " ++ flip ++ name ++ " -q instead of " ++
+        let flip' = if bool then "" else "! "
+        return . style id2 2143 $
+            "Use " ++ flip' ++ name ++ " -q instead of " ++
                 "comparing output with [ " ++ op ++ " .. ]."
 
-    getFinalGrep t = do
-        cmds <- getPipeline t
+    getFinalGrep t' = do
+        cmds <- getPipeline t'
         guard . not . null $ cmds
         name <- getCommandBasename $ maybe (error "last: empty list") NE.last (NE.nonEmpty cmds)
         guard . isGrep $ name
         return name
-    getPipeline t =
-        case t of
+    getPipeline t'' =
+        case t'' of
             T_NormalWord _ [x] -> getPipeline x
             T_DoubleQuoted _ [x] -> getPipeline x
             T_DollarExpansion _ [x] -> getPipeline x
@@ -3260,8 +3260,8 @@ checkReadWithoutR _ t@T_SimpleCommand {} | t `isUnqualifiedCommand` "read"
     flags = getAllFlags t
     has_t0 = Just "0" == do
         parsed <- getGnuOpts flagsForRead $ arguments t
-        (_, t) <- lookup "t" parsed
-        getLiteralString t
+        (_, t') <- lookup "t" parsed
+        getLiteralString t'
 
 checkReadWithoutR _ _ = return ()
 
@@ -3357,10 +3357,10 @@ checkTrailingBracket _ token =
         T_SimpleCommand _ _ tokens@(_:_) -> check (maybe (error "last: empty list") NE.last (NE.nonEmpty tokens)) token
         _ -> return ()
   where
-    check (T_NormalWord id [T_Literal _ str]) command
+    check (T_NormalWord id' [T_Literal _ str]) command
         | str `elem` [ "]]", "]" ]
         && opposite `notElem` parameters
-        = warn id 2171 $
+        = warn id' 2171 $
             "Found trailing " ++ str ++ " outside test. Add missing " ++ opposite ++ " or quote if intentional."
         where
             opposite = invert str
@@ -3457,7 +3457,7 @@ checkReturnAgainstZero params token =
             [T_DollarBraced _ _ l] -> concat (oversimplify l) == "?"
             _ -> False
 
-    message forSuccess id = when (isOnlyTestInCommand token && not isFirstCommandInFunction) $ style id 2181 $
+    message forSuccess id' = when (isOnlyTestInCommand token && not isFirstCommandInFunction) $ style id' 2181 $
         "Check exit code directly with e.g. 'if " ++ (if forSuccess then "" else "! ") ++ "mycmd;', not indirectly with $?."
 
 
@@ -3486,10 +3486,10 @@ checkRedirectedNowhere params token =
         case NE.tail $ getPath (parentMap params) t of
             T_DollarExpansion _ [_] : _ -> True
             T_Backticked _ [_] : _ -> True
-            t@T_Annotation {} : _ -> isInExpansion t
+            t'@T_Annotation {} : _ -> isInExpansion t'
             _ -> False
-    getDanglingRedirect token =
-        case token of
+    getDanglingRedirect token' =
+        case token' of
             T_Redirecting _ (first:_) (T_SimpleCommand _ [] []) -> return first
             _ -> Nothing
 
@@ -3521,18 +3521,18 @@ checkArrayAssignmentIndices params root =
     checkElement :: Bool -> Token -> Writer [TokenComment] ()
     checkElement isAssociative t =
         case t of
-            T_IndexedElement _ _ (T_Literal id "") ->
-                warn id 2192 "This array element has no value. Remove spaces after = or use \"\" for empty string."
+            T_IndexedElement _ _ (T_Literal id' "") ->
+                warn id' 2192 "This array element has no value. Remove spaces after = or use \"\" for empty string."
             T_IndexedElement {} ->
                 return ()
 
             T_NormalWord _ parts ->
                 let literalEquals :: [Writer [TokenComment] ()]
                     literalEquals = do
-                      T_Literal id str <- parts
+                      T_Literal id'' str <- parts
                       let (before, after) = break ('=' ==) str
                       guard $ all isDigit before && not (null after)
-                      return $ warnWithFix id 2191 "The = here is literal. To assign by index, use ( [index]=value ) with no spaces. To keep as literal, quote it." (surroundWith id params "\"")
+                      return $ warnWithFix id'' 2191 "The = here is literal. To assign by index, use ( [index]=value ) with no spaces. To keep as literal, quote it." (surroundWith id'' params "\"")
                 in
                     if null literalEquals && isAssociative
                     then warn (getId t) 2190 "Elements in associative arrays need index, e.g. array=( [index]=value ) ."
@@ -3586,8 +3586,8 @@ checkUnmatchableCases params t =
                 warn (getId first) 2222 $ "This pattern never matches because of a previous pattern" <> patternContext (getId glob)
       where
         patternContext :: Id -> String
-        patternContext id =
-            case posLine . fst <$> Map.lookup id tp of
+        patternContext id' =
+            case posLine . fst <$> Map.lookup id' tp of
               Just l -> " on line " <> show l <> "."
               _      -> "."
     checkDoms _ = return ()
@@ -3602,23 +3602,23 @@ prop_checkSubshellAsTest6 = verify checkSubshellAsTest "( -e file || -x file && 
 prop_checkSubshellAsTest7 = verify checkSubshellAsTest "( ! -d file )"
 checkSubshellAsTest _ t =
     case t of
-        T_Subshell id [w] -> check id w
+        T_Subshell id' [w] -> check id' w
         _ -> return ()
   where
-    check id t = case t of
-        (T_Banged _ w) -> check id w
-        (T_AndIf _ w _) -> check id w
-        (T_OrIf _ w _) -> check id w
+    check id'' t' = case t' of
+        (T_Banged _ w) -> check id'' w
+        (T_AndIf _ w _) -> check id'' w
+        (T_OrIf _ w _) -> check id'' w
         (T_Pipeline _ _ [T_Redirecting _ _ (T_SimpleCommand _ [] (first:second:_))]) ->
-            checkParams id first second
+            checkParams id'' first second
         _ -> return ()
 
 
-    checkParams id first second = do
+    checkParams id1 first second = do
         when (maybe False (`elem` unaryTestOps) $ getLiteralString first) $
-            err id 2204 "(..) is a subshell. Did you mean [ .. ], a test expression?"
+            err id1 2204 "(..) is a subshell. Did you mean [ .. ], a test expression?"
         when (maybe False (`elem` binaryTestOps) $ getLiteralString second) $
-            warn id 2205 "(..) is a subshell. Did you mean [ .. ], a test expression?"
+            warn id1 2205 "(..) is a subshell. Did you mean [ .. ], a test expression?"
 
 
 prop_checkSplittingInArrays1 = verify checkSplittingInArrays "a=( $var )"
@@ -3638,21 +3638,21 @@ checkSplittingInArrays params t =
         T_NormalWord _ parts -> mapM_ checkPart parts
         _ -> return ()
     checkPart part = case part of
-        T_DollarExpansion id _ -> forCommand id
-        T_DollarBraceCommandExpansion id _ _ -> forCommand id
-        T_Backticked id _ -> forCommand id
-        T_DollarBraced id _ str |
+        T_DollarExpansion id' _ -> forCommand id'
+        T_DollarBraceCommandExpansion id'' _ _ -> forCommand id''
+        T_Backticked id1 _ -> forCommand id1
+        T_DollarBraced id2 _ str |
             not (isCountingReference part)
             && not (isQuotedAlternativeReference part)
             && getBracedReference (concat $ oversimplify str) `notElem` variablesWithoutSpaces
-            -> warn id 2206 $
+            -> warn id2 2206 $
                 if shellType params == Ksh
                 then "Quote to prevent word splitting/globbing, or split robustly with read -A or while read."
                 else "Quote to prevent word splitting/globbing, or split robustly with mapfile or read -a."
         _ -> return ()
 
-    forCommand id =
-        warn id 2207 $
+    forCommand id3 =
+        warn id3 2207 $
             if shellType params == Ksh
             then "Prefer read -A or while read to split command output (or quote to avoid splitting)."
             else "Prefer mapfile or read -a to split command output (or quote to avoid splitting)."
@@ -3663,10 +3663,10 @@ prop_checkRedirectionToNumber2 = verify checkRedirectionToNumber "foo 1>2"
 prop_checkRedirectionToNumber3 = verifyNot checkRedirectionToNumber "echo foo > '2'"
 prop_checkRedirectionToNumber4 = verifyNot checkRedirectionToNumber "foo 1>&2"
 checkRedirectionToNumber _ t = case t of
-    T_IoFile id _ word -> sequence_ $ do
+    T_IoFile id' _ word -> sequence_ $ do
         file <- getUnquotedLiteral word
         guard $ all isDigit file
-        return $ warn id 2210 "This is a file redirection. Was it supposed to be a comparison or fd operation?"
+        return $ warn id' 2210 "This is a file redirection. Was it supposed to be a comparison or fd operation?"
     _ -> return ()
 
 prop_checkGlobAsCommand1 = verify checkGlobAsCommand "foo*"
@@ -3693,7 +3693,7 @@ checkFlagAsCommand _ t = case t of
 prop_checkEmptyCondition1 = verify checkEmptyCondition "if [ ]; then ..; fi"
 prop_checkEmptyCondition2 = verifyNot checkEmptyCondition "[ foo -o bar ]"
 checkEmptyCondition _ t = case t of
-    TC_Empty id _ -> style id 2212 "Use 'false' instead of empty [/[[ conditionals."
+    TC_Empty id' _ -> style id' 2212 "Use 'false' instead of empty [/[[ conditionals."
     _ -> return ()
 
 prop_checkPipeToNowhere1 = verify checkPipeToNowhere "foo | echo bar"
@@ -3813,32 +3813,32 @@ checkPipeToNowhere _ t =
     hasAdditionalConsumers = treeContains mayConsume
     -- Could any words in a SimpleCommand produce stdout? E.g. >(tee foo)
     hasAdditionalProducers = treeContains mayProduce
-    treeContains pred t = isNothing $
-        doAnalysis (guard . not . pred) t
+    treeContains pred t' = isNothing $
+        doAnalysis (guard . not . pred) t'
 
     interactiveFlagCmds = [ "cp", "mv", "rm" ]
     hasInteractiveFlag cmd = cmd `hasFlag` "i" || cmd `hasFlag` "interactive"
 
-    mayConsume t =
-        case t of
+    mayConsume t'' =
+        case t'' of
             T_ProcSub _ "<" _ -> True
             T_Backticked {} -> True
             T_DollarExpansion {} -> True
             _ -> False
 
-    mayProduce t =
-        case t of
+    mayProduce t1 =
+        case t1 of
             T_ProcSub _ ">" _ -> True
             _ -> False
 
-    getOpId t =
-        case t of
+    getOpId t2 =
+        case t2 of
             T_FdRedirect _ _ x -> getOpId x
             T_IoFile _ op _ -> getId op
-            _ -> getId t
+            _ -> getId t2
 
-    getRedirectionFds t =
-        case t of
+    getRedirectionFds t3 =
+        case t3 of
             T_FdRedirect _ "" x -> getDefaultFds x
             T_FdRedirect _ "&" _ -> return [1, 2]
             T_FdRedirect _ num x | all isDigit num ->
@@ -3859,17 +3859,17 @@ checkPipeToNowhere _ t =
                     T_DGREAT {} -> return [1]
                     T_GREATAND {} -> return [1, 2]
                     T_CLOBBER {} -> return [1]
-                    T_IoDuplicate _ op "-" -> getDefaultFds op
+                    T_IoDuplicate _ op' "-" -> getDefaultFds op'
                     _ -> Nothing
             _ -> Nothing
 
-    redirectsStdin t =
+    redirectsStdin t4 =
         fromMaybe False $ do
-            fds <- getRedirectionFds t
+            fds <- getRedirectionFds t4
             return $ 0 `elem` fds
 
-    pipeType t =
-        case t of
+    pipeType t5 =
+        case t5 of
             T_Pipe _ "|" -> StdoutPipe
             T_Pipe _ "|&" -> StdoutStderrPipe
             _ -> NoPipe
@@ -3895,21 +3895,21 @@ checkUseBeforeDefinition params t = fromMaybe [] $ do
     guard . not $ Map.null funcs
     return $ execWriter $ doAnalysis (findInvocation cfga funcs) t
   where
-    findFunction t =
-        case t of
-            T_Function id _ _ name _ -> modify (Map.insertWith (++) name [id])
+    findFunction t' =
+        case t' of
+            T_Function id' _ _ name _ -> modify (Map.insertWith (++) name [id'])
             _ -> return ()
 
-    findInvocation cfga funcs t =
-        case t of
-            T_SimpleCommand id _ (cmd:_) -> sequence_ $ do
+    findInvocation cfga funcs t'' =
+        case t'' of
+            T_SimpleCommand id'' _ (cmd:_) -> sequence_ $ do
                 name <- getLiteralString cmd
                 invocations <- Map.lookup name funcs
                 -- Is the function definitely being defined later?
-                guard $ any (\c -> CF.doesPostDominate cfga c id) invocations
+                guard $ any (\c -> CF.doesPostDominate cfga c id'') invocations
                 -- Was one already defined, so it's actually a re-definition?
-                guard . not $ any (\c -> CF.doesPostDominate cfga id c) invocations
-                return $ err id 2218 "This function is only defined later. Move the definition up."
+                guard . not $ any (\c -> CF.doesPostDominate cfga id'' c) invocations
+                return $ err id'' 2218 "This function is only defined later. Move the definition up."
             _ -> return ()
 
 prop_checkForLoopGlobVariables1 = verify checkForLoopGlobVariables "for i in $var/*.txt; do true; done"
@@ -3917,14 +3917,14 @@ prop_checkForLoopGlobVariables2 = verifyNot checkForLoopGlobVariables "for i in 
 prop_checkForLoopGlobVariables3 = verifyNot checkForLoopGlobVariables "for i in $var; do true; done"
 checkForLoopGlobVariables _ t =
     case t of
-        T_ForIn _ _ words _ -> mapM_ check words
+        T_ForIn _ _ words' _ -> mapM_ check words'
         _ -> return ()
   where
     check (T_NormalWord _ parts) =
         when (any isGlob parts) $
             mapM_ suggest $ filter isQuoteableExpansion parts
     check _ = error "check: unexpected argument"
-    suggest t = info (getId t) 2231
+    suggest t' = info (getId t') 2231
         "Quote expansions in this for loop glob to prevent wordsplitting, e.g. \"$dir\"/*.txt ."
 
 
@@ -3939,24 +3939,24 @@ prop_checkSubshelledTests8 = verify checkSubshelledTests "# shellcheck disable=S
 
 checkSubshelledTests params t =
     case t of
-        T_Subshell id list | all isTestStructure list && (not (hasAssignment t))  ->
+        T_Subshell id' list | all isTestStructure list && (not (hasAssignment t))  ->
             case () of
                 -- Special case for if (test) and while (test)
                 _ | isCompoundCondition (getPath (parentMap params) t) ->
-                    style id 2233 "Remove superfluous (..) around condition to avoid subshell overhead."
+                    style id' 2233 "Remove superfluous (..) around condition to avoid subshell overhead."
 
                 -- Special case for ([ x ]), except for func() ( [ x ] )
                 _ | isSingleTest list && (not $ isFunctionBody (getPath (parentMap params) t)) ->
-                    style id 2234 "Remove superfluous (..) around test command to avoid subshell overhead."
+                    style id' 2234 "Remove superfluous (..) around test command to avoid subshell overhead."
 
                 -- General case for ([ x ] || [ y ] && etc)
-                _ -> style id 2235 "Use { ..; } instead of (..) to avoid subshell overhead."
+                _ -> style id' 2235 "Use { ..; } instead of (..) to avoid subshell overhead."
         _ -> return ()
   where
 
     isSingleTest cmds =
         case cmds of
-            [c] | isTestCommand c -> True
+            [c] | isTestCommand' c -> True
             _ -> False
 
     isFunctionBody path =
@@ -3964,20 +3964,20 @@ checkSubshelledTests params t =
             (_ NE.:| f:_) -> isFunction f
             _ -> False
 
-    isTestStructure t =
-        case t of
-            T_Banged _ t -> isTestStructure t
+    isTestStructure t' =
+        case t' of
+            T_Banged _ t'' -> isTestStructure t''
             T_AndIf _ a b -> isTestStructure a && isTestStructure b
             T_OrIf  _ a b -> isTestStructure a && isTestStructure b
             T_Pipeline _ [] [T_Redirecting _ _ cmd] ->
                 case cmd of
                     T_BraceGroup _ ts -> all isTestStructure ts
                     T_Subshell   _ ts -> all isTestStructure ts
-                    _ -> isTestCommand t
-            _ -> isTestCommand t
+                    _ -> isTestCommand' t'
+            _ -> isTestCommand' t'
 
-    isTestCommand t =
-        case t of
+    isTestCommand' t1 =
+        case t1 of
             T_Pipeline _ [] [T_Redirecting _ _ cmd] ->
                 case cmd of
                     T_Condition {} -> True
@@ -3994,9 +3994,9 @@ checkSubshelledTests params t =
             T_UntilExpression {} : _ -> True
             _ -> False
 
-    hasAssignment t = isNothing $ doAnalysis guardNotAssignment t
-    guardNotAssignment t =
-        case t of
+    hasAssignment t2 = isNothing $ doAnalysis guardNotAssignment t2
+    guardNotAssignment t3 =
+        case t3 of
             TA_Assignment {} -> Nothing
             TA_Unary _ s _ -> guard . not $ "++" `isInfixOf` s || "--" `isInfixOf` s
             T_DollarBraced _ _ l ->
@@ -4008,8 +4008,8 @@ checkSubshelledTests params t =
             _ -> Just ()
 
     -- Skip any parent of a T_Subshell until we reach something interesting
-    skippable t =
-        case t of
+    skippable t4 =
+        case t4 of
             T_Redirecting _ [] _ -> True
             T_Pipeline _ [] _ -> True
             T_Annotation {} -> True
@@ -4056,15 +4056,15 @@ checkUnnecessarilyInvertedTest _ t =
         ("-ge", "-lt"),
         ("-lt", "-ge")
       ]
-    maybeSuggestRewrite bangInside bracketStyle id op = sequence_ $ do
+    maybeSuggestRewrite bangInside bracketStyle id' op = sequence_ $ do
         newOp <- Map.lookup op inversionMap
         let oldExpr = "a " ++ op ++ " b"
         let newExpr = "a " ++ newOp ++ " b"
         let bracket s = if bracketStyle == SingleBracket then "[ " ++ s ++ " ]" else "[[ " ++ s ++ " ]]"
         return $
             if bangInside
-                then style id 2335 $ "Use " ++ newExpr ++ " instead of ! " ++ oldExpr ++ "."
-                else style id 2335 $ "Use " ++ (bracket newExpr) ++ " instead of ! " ++ (bracket oldExpr) ++ "."
+                then style id' 2335 $ "Use " ++ newExpr ++ " instead of ! " ++ oldExpr ++ "."
+                else style id' 2335 $ "Use " ++ (bracket newExpr) ++ " instead of ! " ++ (bracket oldExpr) ++ "."
 
 
 prop_checkRedirectionToCommand1 = verify checkRedirectionToCommand "ls > rm"
@@ -4072,9 +4072,9 @@ prop_checkRedirectionToCommand2 = verifyNot checkRedirectionToCommand "ls > 'rm'
 prop_checkRedirectionToCommand3 = verifyNot checkRedirectionToCommand "ls > myfile"
 checkRedirectionToCommand _ t =
     case t of
-        T_IoFile _ _ (T_NormalWord id [T_Literal _ str]) | str `elem` commonCommands
+        T_IoFile _ _ (T_NormalWord id' [T_Literal _ str]) | str `elem` commonCommands
             && str /= "file" -> -- This would be confusing
-                warn id 2238 "Redirecting to/from command name instead of file. Did you want pipes/xargs (or quote to ignore)?"
+                warn id' 2238 "Redirecting to/from command name instead of file. Did you want pipes/xargs (or quote to ignore)?"
         _ -> return ()
 
 prop_checkNullaryExpansionTest1 = verify checkNullaryExpansionTest "[[ $(a) ]]"
@@ -4087,16 +4087,16 @@ checkNullaryExpansionTest params t =
     case t of
         TC_Nullary _ _ word ->
             case getWordParts word of
-                [t] | isCommandSubstitution t ->
-                    styleWithFix id 2243 "Prefer explicit -n to check for output (or run command without [/[[ to check for success)." fix
+                [t'] | isCommandSubstitution t' ->
+                    styleWithFix id' 2243 "Prefer explicit -n to check for output (or run command without [/[[ to check for success)." fix
 
                 -- If they're constant, you get SC2157 &co
                 x | all (not . isConstant) x ->
-                    styleWithFix id 2244 "Prefer explicit -n to check non-empty string (or use =/-ne to check boolean/integer)." fix
+                    styleWithFix id' 2244 "Prefer explicit -n to check non-empty string (or use =/-ne to check boolean/integer)." fix
                 _ -> return ()
             where
-                id = getId word
-                fix = fixWith [replaceStart id params 0 "-n "]
+                id' = getId word
+                fix = fixWith [replaceStart id' params 0 "-n "]
         _ -> return ()
 
 
@@ -4106,24 +4106,24 @@ prop_checkDollarQuoteParen3 = verifyNot checkDollarQuoteParen "\"$(foo)\""
 prop_checkDollarQuoteParen4 = verifyNot checkDollarQuoteParen "$\"..\""
 checkDollarQuoteParen params t =
     case t of
-        T_DollarDoubleQuoted id ((T_Literal _ (c:_)):_) | c `elem` "({" ->
-            warnWithFix id 2247 "Flip leading $ and \" if this should be a quoted substitution." (fix id)
+        T_DollarDoubleQuoted id' ((T_Literal _ (c:_)):_) | c `elem` "({" ->
+            warnWithFix id' 2247 "Flip leading $ and \" if this should be a quoted substitution." (fix id')
         _ -> return ()
   where
-    fix id = fixWith [replaceStart id params 2 "\"$"]
+    fix id'' = fixWith [replaceStart id'' params 2 "\"$"]
 
 prop_checkTranslatedStringVariable1 = verify checkTranslatedStringVariable "foo_bar2=val; $\"foo_bar2\""
 prop_checkTranslatedStringVariable2 = verifyNot checkTranslatedStringVariable "$\"foo_bar2\""
 prop_checkTranslatedStringVariable3 = verifyNot checkTranslatedStringVariable "$\"..\""
 prop_checkTranslatedStringVariable4 = verifyNot checkTranslatedStringVariable "var=val; $\"$var\""
 prop_checkTranslatedStringVariable5 = verifyNot checkTranslatedStringVariable "foo=var; bar=val2; $\"foo bar\""
-checkTranslatedStringVariable params (T_DollarDoubleQuoted id [T_Literal _ s])
+checkTranslatedStringVariable params (T_DollarDoubleQuoted id' [T_Literal _ s])
   | all isVariableChar s
   && S.member s assignments
-  = warnWithFix id 2256 "This translated string is the name of a variable. Flip leading $ and \" if this should be a quoted substitution." (fix id)
+  = warnWithFix id' 2256 "This translated string is the name of a variable. Flip leading $ and \" if this should be a quoted substitution." (fix id')
   where
     assignments = S.fromList [name | Assignment (_, _, name, _) <- variableFlow params, isVariableName name]
-    fix id = fixWith [replaceStart id params 2 "\"$"]
+    fix id'' = fixWith [replaceStart id'' params 2 "\"$"]
 checkTranslatedStringVariable _ _ = return ()
 
 prop_checkDefaultCase1 = verify checkDefaultCase "case $1 in a) true ;; esac"
@@ -4132,9 +4132,9 @@ prop_checkDefaultCase3 = verifyNot checkDefaultCase "case $1 in x|*) true ;; esa
 prop_checkDefaultCase4 = verifyNot checkDefaultCase "case $1 in **) true ;; esac"
 checkDefaultCase _ t =
     case t of
-        T_CaseExpression id _ list ->
+        T_CaseExpression id' _ list ->
             unless (any canMatchAny list) $
-                info id 2249 "Consider adding a default *) case, even if it just exits with error."
+                info id' 2249 "Consider adding a default *) case, even if it just exits with error."
         _ -> return ()
   where
     canMatchAny (_, list, _) = any canMatchAny' list
@@ -4155,38 +4155,38 @@ prop_checkUselessBang9 = verifyNot checkUselessBang "set -e; while ! true; do tr
 prop_checkUselessBang10 = verify checkUselessBang "set -e\nshellcheck disable=SC0000\n! true\nrest"
 checkUselessBang params t = when (hasSetE params) $ mapM_ check (getNonReturningCommands t)
   where
-    check t =
-        case t of
-            T_Banged id cmd | not $ isCondition (getPath (parentMap params) t) ->
-                addComment $ makeCommentWithFix InfoC id 2251
+    check t' =
+        case t' of
+            T_Banged id' cmd | not $ isCondition (getPath (parentMap params) t') ->
+                addComment $ makeCommentWithFix InfoC id' 2251
                         "This ! is not on a condition and skips errexit. Use `&& exit 1` instead, or make sure $? is checked."
-                        (fixWith [replaceStart id params 1 "", replaceEnd (getId cmd) params 0 " && exit 1"])
-            T_Annotation _ _ t -> check t
+                        (fixWith [replaceStart id' params 1 "", replaceEnd (getId cmd) params 0 " && exit 1"])
+            T_Annotation _ _ t'' -> check t''
             _ -> return ()
 
     -- Get all the subcommands that aren't likely to be the return value
     getNonReturningCommands :: Token -> [Token]
-    getNonReturningCommands t =
-        case t of
+    getNonReturningCommands t1 =
+        case t1 of
             T_Script _ _ list -> dropLast list
-            T_BraceGroup _ list -> if isFunctionBody t then dropLast list else list
+            T_BraceGroup _ list -> if isFunctionBody t1 then dropLast list else list
             T_Subshell _ list -> dropLast list
             T_WhileExpression _ conds cmds -> dropLast conds ++ cmds
             T_UntilExpression _ conds cmds -> dropLast conds ++ cmds
             T_ForIn _ _ _ list -> list
             T_ForArithmetic _ _ _ _ list -> list
-            T_Annotation _ _ t -> getNonReturningCommands t
+            T_Annotation _ _ t2 -> getNonReturningCommands t2
             T_IfExpression _ conds elses ->
                 concatMap (dropLast . fst) conds ++ concatMap snd conds ++ elses
             _ -> []
 
-    isFunctionBody t =
-        case getPath (parentMap params) t of
+    isFunctionBody t3 =
+        case getPath (parentMap params) t3 of
             _ NE.:| T_Function {}:_-> True
             _ -> False
 
-    dropLast t =
-        case t of
+    dropLast t4 =
+        case t4 of
             [_] -> []
             x:rest -> x : dropLast rest
             _ -> []
@@ -4203,8 +4203,8 @@ checkModifiedArithmeticInRedirection params t = unless (shellType params == Dash
         T_Redirecting _ redirs (T_SimpleCommand _ _ (_:_)) -> mapM_ checkRedirs redirs
         _ -> return ()
   where
-    checkRedirs t =
-        case t of
+    checkRedirs t' =
+        case t' of
             T_FdRedirect _ _ (T_IoFile _ _ word) ->
                 mapM_ checkArithmetic $ getWordParts word
             T_FdRedirect _ _ (T_HereString _ word) ->
@@ -4212,20 +4212,20 @@ checkModifiedArithmeticInRedirection params t = unless (shellType params == Dash
             T_FdRedirect _ _ (T_HereDoc _ _ _ _ list) ->
                 mapM_ checkArithmetic list
             _ -> return ()
-    checkArithmetic t =
-        case t of
+    checkArithmetic t'' =
+        case t'' of
             T_DollarArithmetic _ x -> checkModifying x
             _ -> return ()
-    checkModifying t =
-        case t of
+    checkModifying t1 =
+        case t1 of
             TA_Sequence _ list -> mapM_ checkModifying list
-            TA_Unary id s _ | s `elem` ["|++", "++|", "|--", "--|"] -> warnFor id
-            TA_Assignment id _ _ _ -> warnFor id
+            TA_Unary id' s _ | s `elem` ["|++", "++|", "|--", "--|"] -> warnFor id'
+            TA_Assignment id'' _ _ _ -> warnFor id''
             TA_Binary _ _ x y -> mapM_ checkModifying [x ,y]
             TA_Trinary _ x y z -> mapM_ checkModifying [x, y, z]
             _ -> return ()
-    warnFor id =
-        warn id 2257 "Arithmetic modifications in command redirections may be discarded. Do them separately."
+    warnFor id1 =
+        warn id1 2257 "Arithmetic modifications in command redirections may be discarded. Do them separately."
 
 prop_checkAliasUsedInSameParsingUnit1 = verifyTree checkAliasUsedInSameParsingUnit "alias x=y; x"
 prop_checkAliasUsedInSameParsingUnit2 = verifyNotTree checkAliasUsedInSameParsingUnit "alias x=y\nx"
@@ -4263,8 +4263,8 @@ checkAliasUsedInSameParsingUnit params root =
                     Just "alias" ->
                         mapM_ addAlias args
                     Just name | '/' `notElem` name -> do
-                        cmd <- gets (Map.lookup name)
-                        case cmd of
+                        cmd' <- gets (Map.lookup name)
+                        case cmd' of
                             Just alias ->
                                 unless (isSourced params t || shouldIgnoreCode params 2262 alias) $ do
                                     warn (getId alias) 2262 "This alias can't be defined and used in the same parsing unit. Use a function instead."
@@ -4294,11 +4294,11 @@ groupByLink f list =
         [] -> []
         (x:xs) -> foldr c n xs x []
   where
-    c next rest current span =
+    c next rest current span' =
         if f current next
-        then rest next (current:span)
-        else (reverse $ current:span) : rest next []
-    n current span = [reverse (current:span)]
+        then rest next (current:span')
+        else (reverse $ current:span') : rest next []
+    n current span'' = [reverse (current:span'')]
 
 
 prop_checkBlatantRecursion1 = verify checkBlatantRecursion ":(){ :|:& };:"
@@ -4313,28 +4313,28 @@ checkBlatantRecursion params t =
     case t of
         T_Function _ _ _ name body ->
             case getCommandSequences body of
-                    [first : _] -> checkList name first
+                    [first : _] -> checkList' name first
                     _ -> return ()
         _ -> return ()
   where
-    checkList :: String -> Token -> Writer [TokenComment] ()
-    checkList name t =
-        case t of
-            T_Backgrounded _ t -> checkList name t
-            T_AndIf _ lhs _ -> checkList name lhs
-            T_OrIf _ lhs _ -> checkList name lhs
-            T_Pipeline _ _ cmds -> mapM_ (checkCommand name) cmds
+    checkList' :: String -> Token -> Writer [TokenComment] ()
+    checkList' name t' =
+        case t' of
+            T_Backgrounded _ t'' -> checkList' name t''
+            T_AndIf _ lhs _ -> checkList' name lhs
+            T_OrIf _ lhs _ -> checkList' name lhs
+            T_Pipeline _ _ cmds -> mapM_ (checkCommand' name) cmds
             _ -> return ()
 
-    checkCommand :: String -> Token -> Writer [TokenComment] ()
-    checkCommand name cmd = sequence_ $ do
-        let (invokedM, t) = getCommandNameAndToken True cmd
+    checkCommand' :: String -> Token -> Writer [TokenComment] ()
+    checkCommand' name cmd = sequence_ $ do
+        let (invokedM, t1) = getCommandNameAndToken True cmd
         invoked <- invokedM
         guard $ name == invoked
         return $
-            errWithFix (getId t) 2264
+            errWithFix (getId t1) 2264
                 ("This function unconditionally re-invokes itself. Missing 'command'?")
-                (fixWith [replaceStart (getId t) params 0 $ "command "])
+                (fixWith [replaceStart (getId t1) params 0 $ "command "])
 
 
 prop_checkBadTestAndOr1 = verify checkBadTestAndOr "[ x ] & [ y ]"
@@ -4343,7 +4343,7 @@ prop_checkBadTestAndOr3 = verify checkBadTestAndOr "[ x ] | [ y ]"
 checkBadTestAndOr params t =
     case t of
         T_Pipeline _ seps cmds@(_:_:_) -> checkOrs seps cmds
-        T_Backgrounded id cmd -> checkAnds id cmd
+        T_Backgrounded id' cmd -> checkAnds id' cmd
         _ -> return ()
   where
     checkOrs seps cmds =
@@ -4356,21 +4356,21 @@ checkBadTestAndOr params t =
             checkPipe before
             checkPipe after
 
-    checkPipe t =
-        case t of
-            Just (T_Pipe id "|") ->
-                warnWithFix id 2266 "Use || for logical OR. Single | will pipe." $
-                    fixWith [replaceEnd id params 0 "|"]
+    checkPipe t' =
+        case t' of
+            Just (T_Pipe id'' "|") ->
+                warnWithFix id'' 2266 "Use || for logical OR. Single | will pipe." $
+                    fixWith [replaceEnd id'' params 0 "|"]
             _ -> return ()
 
-    checkAnds id t =
-        case t of
-            T_AndIf _ _ rhs -> checkAnds id rhs
-            T_OrIf _ _ rhs -> checkAnds id rhs
-            T_Pipeline _ _ list | not (null list) -> checkAnds id (maybe (error "last: empty list") NE.last (NE.nonEmpty list))
+    checkAnds id1 t'' =
+        case t'' of
+            T_AndIf _ _ rhs -> checkAnds id1 rhs
+            T_OrIf _ _ rhs -> checkAnds id1 rhs
+            T_Pipeline _ _ list | not (null list) -> checkAnds id1 (maybe (error "last: empty list") NE.last (NE.nonEmpty list))
             cmd -> when (isTestCommand cmd) $
-                errWithFix id 2265 "Use && for logical AND. Single & will background and return true." $
-                    (fixWith [replaceEnd id params 0 "&"])
+                errWithFix id1 2265 "Use && for logical AND. Single & will background and return true." $
+                    (fixWith [replaceEnd id1 params 0 "&"])
 
 
 prop_checkComparisonWithLeadingX1 = verify checkComparisonWithLeadingX "[ x$foo = xlol ]"
@@ -4399,16 +4399,16 @@ checkComparisonWithLeadingX params t =
 
     fixLeadingX token =
         case getWordParts token of
-            T_Literal id (c:_):_ | toLower c == 'x' ->
+            T_Literal id' (c:_):_ | toLower c == 'x' ->
                 case token of
                     -- The side is a single, unquoted x or X, so we have to quote
-                    T_NormalWord _ [T_Literal id [_]] ->
-                        return $ replaceStart id params 1 "\"\""
+                    T_NormalWord _ [T_Literal id'' [_]] ->
+                        return $ replaceStart id'' params 1 "\"\""
                     -- Otherwise we can just delete it
-                    _ -> return $ replaceStart id params 1 ""
-            T_SingleQuoted id (c:_):_ | toLower c == 'x' ->
+                    _ -> return $ replaceStart id' params 1 ""
+            T_SingleQuoted id1 (c:_):_ | toLower c == 'x' ->
                     -- Replace the single quote and the character x or X
-                    return $ replaceStart id params 2 "'"
+                    return $ replaceStart id1 params 2 "'"
             _ -> Nothing
 
 
@@ -4421,16 +4421,16 @@ checkAssignToSelf _ t =
         T_SimpleCommand _ vars [] -> mapM_ check vars
         _ -> return ()
   where
-    check t =
-        case t of
-            T_Assignment id Assign name [] t ->
-                case getWordParts t of
+    check t' =
+        case t' of
+            T_Assignment id' Assign name [] t'' ->
+                case getWordParts t'' of
                     [T_DollarBraced _ _ b] -> do
                         when (Just name == getLiteralString b) $
-                            msg id
+                            msg id'
                     _ -> return ()
             _ -> return ()
-    msg id = info id 2269 "This variable is assigned to itself, so the assignment does nothing."
+    msg id'' = info id'' 2269 "This variable is assigned to itself, so the assignment does nothing."
 
 
 prop_checkEqualsInCommand1a = verifyCodes checkEqualsInCommand [2277] "#!/bin/bash\n0='foo'"
@@ -4487,29 +4487,29 @@ checkEqualsInCommand params originalToken =
             _ -> l
 
     positionalAssignmentRe = mkRegex "^[0-9][0-9]?="
-    positionalMsg id =
-        err id 2270 "To assign positional parameters, use 'set -- first second ..' (or use [ ] to compare)."
-    indirectionMsg id =
-        err id 2271 "For indirection, use arrays, declare \"var$n=value\", or (for sh) read/eval."
-    badComparisonMsg id =
-        err id 2272 "Command name contains ==. For comparison, use [ \"$var\" = value ]."
-    conflictMarkerMsg id =
-        err id 2273 "Sequence of ===s found. Merge conflict or intended as a commented border?"
-    borderMsg id =
-        err id 2274 "Command name starts with ===. Intended as a commented border?"
-    prefixMsg id =
-        err id 2275 "Command name starts with =. Bad line break?"
-    genericMsg id =
-        err id 2276 "This is interpreted as a command name containing '='. Bad assignment or comparison?"
-    assign0Msg id bashfix =
+    positionalMsg id' =
+        err id' 2270 "To assign positional parameters, use 'set -- first second ..' (or use [ ] to compare)."
+    indirectionMsg id'' =
+        err id'' 2271 "For indirection, use arrays, declare \"var$n=value\", or (for sh) read/eval."
+    badComparisonMsg id1 =
+        err id1 2272 "Command name contains ==. For comparison, use [ \"$var\" = value ]."
+    conflictMarkerMsg id2 =
+        err id2 2273 "Sequence of ===s found. Merge conflict or intended as a commented border?"
+    borderMsg id3 =
+        err id3 2274 "Command name starts with ===. Intended as a commented border?"
+    prefixMsg id4 =
+        err id4 2275 "Command name starts with =. Bad line break?"
+    genericMsg id5 =
+        err id5 2276 "This is interpreted as a command name containing '='. Bad assignment or comparison?"
+    assign0Msg id6 bashfix =
         case shellType params of
-            Bash -> errWithFix id 2277 "Use BASH_ARGV0 to assign to $0 in bash (or use [ ] to compare)." bashfix
-            Ksh -> err id 2278 "$0 can't be assigned in Ksh (but it does reflect the current function)."
-            Dash -> err id 2279 "$0 can't be assigned in Dash. This becomes a command name."
-            BusyboxSh -> err id 2279 "$0 can't be assigned in Busybox Ash. This becomes a command name."
-            _ -> err id 2280 "$0 can't be assigned this way, and there is no portable alternative."
-    leadingNumberMsg id =
-        err id 2282 "Variable names can't start with numbers, so this is interpreted as a command."
+            Bash -> errWithFix id6 2277 "Use BASH_ARGV0 to assign to $0 in bash (or use [ ] to compare)." bashfix
+            Ksh -> err id6 2278 "$0 can't be assigned in Ksh (but it does reflect the current function)."
+            Dash -> err id6 2279 "$0 can't be assigned in Dash. This becomes a command name."
+            BusyboxSh -> err id6 2279 "$0 can't be assigned in Busybox Ash. This becomes a command name."
+            _ -> err id6 2280 "$0 can't be assigned this way, and there is no portable alternative."
+    leadingNumberMsg id7 =
+        err id7 2282 "Variable names can't start with numbers, so this is interpreted as a command."
 
     isConflictMarker cmd = fromMaybe False $ do
         str <- getUnquotedLiteral cmd
@@ -4548,7 +4548,7 @@ checkEqualsInCommand params originalToken =
                 badComparisonMsg (getId cmd)
 
             -- '${foo[x]}=42' and '$foo=42'
-            [T_DollarBraced id braced l] | "=" `isPrefixOf` s -> do
+            [T_DollarBraced id8 braced l] | "=" `isPrefixOf` s -> do
                 let variableStr = concat $ oversimplify l
                 let variableReference = getBracedReference variableStr
                 let variableModifier = getBracedModifier variableStr
@@ -4573,21 +4573,21 @@ checkEqualsInCommand params originalToken =
 
                     -- '${0}=42'
                     _ | variableStr == "0" ->
-                        assign0Msg id $ fixWith [replaceToken id params "BASH_ARGV0"]
+                        assign0Msg id8 $ fixWith [replaceToken id8 params "BASH_ARGV0"]
 
                     -- '$2=2'
                     _ | isPositional ->
-                        positionalMsg id
+                        positionalMsg id8
 
                     _ | isArray || isPlain ->
-                        errWithFix id 2281
+                        errWithFix id8 2281
                             ("Don't use " ++ (if braced then "${}" else "$") ++ " on the left side of assignments.") $
                                 fixWith $
                                     if braced
-                                      then [ replaceStart id params 2 "", replaceEnd id params 1 "" ]
-                                      else [ replaceStart id params 1 "" ]
+                                      then [ replaceStart id8 params 2 "", replaceEnd id8 params 1 "" ]
+                                      else [ replaceStart id8 params 1 "" ]
 
-                    _ -> indirectionMsg id
+                    _ -> indirectionMsg id8
 
             -- 2=42
             [] | s `matches` positionalAssignmentRe ->
@@ -4638,10 +4638,10 @@ checkSecondArgIsComparison _ t =
         _ -> return ()
   where
     -- We don't pinpoint exactly, but this helps cases like foo =$bar
-    headId t =
-        case t of
+    headId t' =
+        case t' of
             T_NormalWord _ (x:_) -> getId x
-            _ -> getId t
+            _ -> getId t'
 
 
 prop_checkCommandWithTrailingSymbol1 = verify checkCommandWithTrailingSymbol "/"
@@ -4678,7 +4678,7 @@ checkCommandWithTrailingSymbol _ t =
             ' ' -> "space"
             '\'' -> "apostrophe"
             '\"' -> "doublequote"
-            x -> '\'' : x : "\'"
+            x'' -> '\'' : x'' : "\'"
 
 
 prop_checkRequireDoubleBracket1 = verifyTree checkRequireDoubleBracket "[ -x foo ]"
@@ -4691,8 +4691,8 @@ checkRequireDoubleBracket params =
     else const []
   where
     check _ t = case t of
-        T_Condition id SingleBracket _ ->
-            styleWithFix id 2292 "Prefer [[ ]] over [ ] for tests in Bash/Ksh/Busybox." (fixFor t)
+        T_Condition id' SingleBracket _ ->
+            styleWithFix id' 2292 "Prefer [[ ]] over [ ] for tests in Bash/Ksh/Busybox." (fixFor t)
         _ -> return ()
 
     fixFor t = fixWith $
@@ -4750,21 +4750,21 @@ prop_checkArrayValueUsedAsIndex8 = verifyNotTree checkArrayValueUsedAsIndex  "fo
 prop_checkArrayValueUsedAsIndex9 = verifyNotTree checkArrayValueUsedAsIndex  "for i in ${arr[@]}; do echo ${arr2[i]}; done"
 
 checkArrayValueUsedAsIndex params _ =
-    doVariableFlowAnalysis read write Map.empty (variableFlow params)
+    doVariableFlowAnalysis read' write Map.empty (variableFlow params)
   where
-    write loop@T_ForIn {}  _ name (DataString (SourceFrom words)) = do
-        modify $ Map.insert name (loop, mapMaybe f words)
+    write loop@T_ForIn {}  _ name (DataString (SourceFrom words')) = do
+        modify $ Map.insert name (loop, mapMaybe f words')
         return []
       where
         f x = do
-            name <- getArrayName x
-            return (x, name)
+            name' <- getArrayName x
+            return (x, name')
 
     write _ _ name _ = do
         modify $ Map.delete name
         return []
 
-    read _ t name = do
+    read' _ t name = do
         varMap <- get
         return $ fromMaybe [] $ do
             (loop, arrays) <- Map.lookup name varMap
@@ -4773,13 +4773,13 @@ checkArrayValueUsedAsIndex params _ =
             (loopWord, _) <- find ((==arrayName) . snd) arrays
             -- Are we still in this loop?
             let loopId = getId loop
-            guard $ any (\t -> loopId == getId t) (getPath parents t)
+            guard $ any (\t' -> loopId == getId t') (getPath parents' t)
             return [
                 makeComment WarningC (getId loopWord) 2302 "This loops over values. To loop over keys, use \"${!array[@]}\".",
                 makeComment WarningC (getId arrayRef) 2303 $ (e4m name) ++ " is an array value, not a key. Use directly or loop over keys instead."
                 ]
 
-    parents = parentMap params
+    parents' = parentMap params
 
     getArrayName :: Token -> Maybe String
     getArrayName t = do
@@ -4796,10 +4796,10 @@ checkArrayValueUsedAsIndex params _ =
                 let ref = getBracedReference $ concat $ oversimplify list
                 guard $ ref == name
                 -- We found a $name. Look up the chain to see if it's ${arr[$name]}
-                list@T_NormalWord {} <- Map.lookup (getId t) parents
-                (T_DollarBraced _ _ parentList) <- Map.lookup (getId list) parents
+                list'@T_NormalWord {} <- Map.lookup (getId t) parents'
+                (T_DollarBraced _ _ parentList) <- Map.lookup (getId list') parents'
                 (T_Literal _ _ : index : T_Literal _ _ : _) <- return $ getWordParts parentList
-                let str = concat $ oversimplify list
+                let str = concat $ oversimplify list'
                 let modifier = getBracedModifier str
                 guard $ getId index == getId t
                 guard $ "[${VAR}]" `isPrefixOf` modifier
@@ -4807,7 +4807,7 @@ checkArrayValueUsedAsIndex params _ =
 
             T_NormalWord wordId _ -> do
                     -- We found just name. Check if it's part of ${something[name]}
-                    parent@(T_DollarBraced _ _ _) <- Map.lookup wordId parents
+                    parent@(T_DollarBraced _ _ _) <- Map.lookup wordId parents'
                     let str = concat $ oversimplify t
                     let modifier = getBracedModifier str
                     guard $ ("[" ++ name ++ "]") `isPrefixOf` modifier
@@ -4816,10 +4816,10 @@ checkArrayValueUsedAsIndex params _ =
             TA_Variable indexId ref [] -> do
                 -- We found arithmetic name. See if it's part of arithmetic arr[name]
                 guard $ ref == name
-                (TA_Sequence seqId [element]) <- Map.lookup indexId parents
+                (TA_Sequence seqId [element]) <- Map.lookup indexId parents'
                 guard $ getId element == indexId
-                parent@(TA_Variable _ arrayName [element]) <- Map.lookup seqId parents
-                guard $ getId element == seqId
+                parent@(TA_Variable _ arrayName [element']) <- Map.lookup seqId parents'
+                guard $ getId element' == seqId
                 return (parent, arrayName)
 
             _ -> Nothing
@@ -4844,14 +4844,14 @@ prop_checkSetESuppressed17 = verifyNotTree checkSetESuppressed "set -e; f(){ :; 
 prop_checkSetESuppressed18 = verifyNotTree checkSetESuppressed "set -e; shopt -s inherit_errexit; f(){ :; }; x=$(f)"
 prop_checkSetESuppressed19 = verifyNotTree checkSetESuppressed "set -e; set -o posix; f(){ :; }; x=$(f)"
 checkSetESuppressed params t =
-    if hasSetE params then runNodeAnalysis checkNode params t else []
+    if hasSetE params then runNodeAnalysis checkNode' params t else []
   where
-    checkNode _ (T_SimpleCommand _ _ (cmd:_)) = when (isFunction cmd) (checkCmd cmd)
-    checkNode _ _ = return ()
+    checkNode' _ (T_SimpleCommand _ _ (cmd:_)) = when (isFunction' cmd) (checkCmd cmd)
+    checkNode' _ _ = return ()
 
     functions_ = functions t
 
-    isFunction cmd = isJust $ do
+    isFunction' cmd = isJust $ do
         literalArg <- getUnquotedLiteral cmd
         Map.lookup literalArg functions_
 
@@ -4871,18 +4871,18 @@ checkSetESuppressed params t =
             go (parent:rest)
         go _ = return ()
 
-        informConditional condType t =
-            info (getId t) 2310 (
+        informConditional condType t' =
+            info (getId t') 2310 (
                 "This function is invoked in " ++ condType ++ " so set -e " ++
                 "will be disabled. Invoke separately if failures should " ++
                 "cause the script to exit.")
-        informUninherited t =
-            info (getId t) 2311 (
+        informUninherited t'' =
+            info (getId t'') 2311 (
                 "Bash implicitly disabled set -e for this function " ++
                 "invocation because it's inside a command substitution. " ++
                 "Add set -e; before it or enable inherit_errexit.")
-        errExitEnabled t = hasInheritErrexit params || containsSetE t
-        isIn t cmds = getId t `elem` map getId cmds
+        errExitEnabled t1 = hasInheritErrexit params || containsSetE t1
+        isIn t2 cmds = getId t2 `elem` map getId cmds
 
 
 prop_checkExtraMaskedReturns1  = verifyTree    checkExtraMaskedReturns "cat < <(ls)"
@@ -4942,14 +4942,14 @@ checkExtraMaskedReturns params t =
 
     findMaskedNodesInList = mapM_ (doAnalysis findMaskedNodes)
 
-    isMaskedNode t = not (isHarmlessCommand t || isCheckedElsewhere t || isMaskDeliberate t)
-    findMaskedNodes t@(T_SimpleCommand _ _ (_:_)) = when (isMaskedNode t) $ inform t
-    findMaskedNodes t@T_Condition {} = when (isMaskedNode t) $ inform t
+    isMaskedNode t' = not (isHarmlessCommand t' || isCheckedElsewhere t' || isMaskDeliberate t')
+    findMaskedNodes t''@(T_SimpleCommand _ _ (_:_)) = when (isMaskedNode t'') $ inform t''
+    findMaskedNodes t1@T_Condition {} = when (isMaskedNode t1) $ inform t1
     findMaskedNodes _ = return ()
 
-    containsSimpleCommand t = isNothing $ doAnalysis go t
+    containsSimpleCommand t2 = isNothing $ doAnalysis go t2
       where
-        go t = case t of
+        go t3 = case t3 of
             T_SimpleCommand {} -> fail ""
             _ -> return ()
 
@@ -4958,37 +4958,37 @@ checkExtraMaskedReturns params t =
       where
         simpleCommands = filter containsSimpleCommand cmds
 
-    removeTransparentCommands t =
-        doTransform go t
+    removeTransparentCommands t4 =
+        doTransform go t4
       where
-        go cmd@(T_SimpleCommand id assigns (_:args)) | isTransparentCommand cmd
-          = T_SimpleCommand id assigns args
-        go t = t
+        go cmd@(T_SimpleCommand id' assigns (_:args)) | isTransparentCommand cmd
+          = T_SimpleCommand id' assigns args
+        go t5 = t5
 
-    inform t = info (getId t) 2312 ("Consider invoking this command "
+    inform t6 = info (getId t6) 2312 ("Consider invoking this command "
         ++ "separately to avoid masking its return value (or use '|| true' "
         ++ "to ignore).")
 
-    isMaskDeliberate t = any isOrIf $ NE.init $ parents params t
+    isMaskDeliberate t7 = any isOrIf $ NE.init $ parents params t7
       where
         isOrIf (T_OrIf _ _ (T_Pipeline _ _ [T_Redirecting _ _ cmd]))
             = getCommandBasename cmd `elem` [Just "true", Just ":"]
         isOrIf _ = False
 
-    isCheckedElsewhere t = any isDeclaringCommand $ NE.tail $ parents params t
+    isCheckedElsewhere t8 = any isDeclaringCommand $ NE.tail $ parents params t8
       where
-        isDeclaringCommand t = fromMaybe False $ do
-            cmd <- getCommand t
-            basename <- getCommandBasename cmd
+        isDeclaringCommand t9 = fromMaybe False $ do
+            cmd <- getCommand t9
+            basename' <- getCommandBasename cmd
             return $
-                case basename of
+                case basename' of
                     -- local -r x=$(false) is intentionally ignored for SC2155
                     "local" | "r" `elem` (map snd $ getAllFlags cmd) -> False
-                    _ -> basename `elem` declaringCommands
+                    _ -> basename' `elem` declaringCommands
 
-    isHarmlessCommand t = fromMaybe False $ do
-        basename <- getCommandBasename t
-        return $ basename `elem` [
+    isHarmlessCommand t10 = fromMaybe False $ do
+        basename'' <- getCommandBasename t10
+        return $ basename'' `elem` [
             "echo"
             ,"basename"
             ,"dirname"
@@ -4997,7 +4997,7 @@ checkExtraMaskedReturns params t =
             ,"shopt"
             ]
 
-    isTransparentCommand t = getCommandBasename t == Just "time"
+    isTransparentCommand t11 = getCommandBasename t11 == Just "time"
 
 
 -- hard error on negated command that is not last
@@ -5020,23 +5020,23 @@ checkBatsTestDoesNotUseNegation params t =
         T_BatsTest _ _ (T_BraceGroup _ commands) -> mapM_ (check commands) commands
         _ -> return ()
   where
-    check commands t =
-        case t of
-            T_Banged id (T_Pipeline _ _ [T_Redirecting _ _ (T_Condition _ _ _)]) ->
-                                if t `isLastOf` commands
-                                then style id 2315 "In Bats, ! will not fail the test if it is not the last command anymore. Fold the `!` into the conditional!"
-                                else err   id 2315 "In Bats, ! does not cause a test failure. Fold the `!` into the conditional!"
+    check commands t' =
+        case t' of
+            T_Banged id' (T_Pipeline _ _ [T_Redirecting _ _ (T_Condition _ _ _)]) ->
+                                if t' `isLastOf` commands
+                                then style id' 2315 "In Bats, ! will not fail the test if it is not the last command anymore. Fold the `!` into the conditional!"
+                                else err   id' 2315 "In Bats, ! does not cause a test failure. Fold the `!` into the conditional!"
 
-            T_Banged id _ -> if t `isLastOf` commands
-                                then styleWithFix id 2314 "In Bats, ! will not fail the test if it is not the last command anymore. Use `run ! ` (on Bats >= 1.5.0) instead."
-                                                (fixWith [replaceStart id params 0 "run "])
-                                else errWithFix   id 2314 "In Bats, ! does not cause a test failure. Use 'run ! ' (on Bats >= 1.5.0) instead."
-                                                (fixWith [replaceStart id params 0 "run "])
+            T_Banged id'' _ -> if t' `isLastOf` commands
+                                then styleWithFix id'' 2314 "In Bats, ! will not fail the test if it is not the last command anymore. Use `run ! ` (on Bats >= 1.5.0) instead."
+                                                (fixWith [replaceStart id'' params 0 "run "])
+                                else errWithFix   id'' 2314 "In Bats, ! does not cause a test failure. Use 'run ! ' (on Bats >= 1.5.0) instead."
+                                                (fixWith [replaceStart id'' params 0 "run "])
             _ -> return ()
-    isLastOf t commands =
+    isLastOf t'' commands =
         case commands of
-            [x] -> x == t
-            _:rest -> isLastOf t rest
+            [x] -> x == t''
+            _:rest -> isLastOf t'' rest
             [] -> False
 
 
@@ -5049,27 +5049,27 @@ checkCommandIsUnreachable params t =
     case t of
         T_Pipeline {} -> sequence_ $ do
             cfga <- cfgAnalysis params
-            state <- CF.getIncomingState cfga (getId t)
-            guard . not $ CF.stateIsReachable state
+            state' <- CF.getIncomingState cfga (getId t)
+            guard . not $ CF.stateIsReachable state'
             guard . not $ isSourced params t
-            guard . not $ any (\t -> isUnreachable t || isUnreachableFunction t) $ NE.drop 1 $ getPath (parentMap params) t
+            guard . not $ any (\t' -> isUnreachable t' || isUnreachableFunction t') $ NE.drop 1 $ getPath (parentMap params) t
             return $ info (getId t) 2317 "Command appears to be unreachable. Check usage (or ignore if invoked indirectly)."
-        T_Function id _ _ _ _ ->
+        T_Function id' _ _ _ _ ->
             when (isUnreachableFunction t
                     && (not . any isUnreachableFunction . NE.drop 1 $ getPath (parentMap params) t)
                     && (not $ isSourced params t)) $
-                info id 2329 "This function is never invoked. Check usage (or ignored if invoked indirectly)."
+                info id' 2329 "This function is never invoked. Check usage (or ignored if invoked indirectly)."
         _ -> return ()
   where
     isUnreachableFunction :: Token -> Bool
     isUnreachableFunction f =
         case f of
-            T_Function _ _ _ _ t -> isUnreachable t
+            T_Function _ _ _ _ t'' -> isUnreachable t''
             _ -> False
-    isUnreachable t = fromMaybe False $ do
+    isUnreachable t1 = fromMaybe False $ do
         cfga <- cfgAnalysis params
-        state <- CF.getIncomingState cfga (getId t)
-        return . not $ CF.stateIsReachable state
+        state'' <- CF.getIncomingState cfga (getId t1)
+        return . not $ CF.stateIsReachable state''
 
 
 prop_checkOverwrittenExitCode1 = verify checkOverwrittenExitCode "x; [ $? -eq 1 ] || [ $? -eq 2 ]"
@@ -5082,36 +5082,36 @@ prop_checkOverwrittenExitCode7 = verifyNot checkOverwrittenExitCode "[ 1 -eq 2 ]
 prop_checkOverwrittenExitCode8 = verifyNot checkOverwrittenExitCode "[ 1 -eq 2 ]; exit $?"
 checkOverwrittenExitCode params t =
     case t of
-        T_DollarBraced id _ val | getLiteralString val == Just "?" -> check id
+        T_DollarBraced id' _ val | getLiteralString val == Just "?" -> check id'
         _ -> return ()
   where
-    check id = sequence_ $ do
+    check id'' = sequence_ $ do
         cfga <- cfgAnalysis params
-        state <- CF.getIncomingState cfga id
-        let exitCodeIds = CF.exitCodes state
+        state' <- CF.getIncomingState cfga id''
+        let exitCodeIds = CF.exitCodes state'
         guard . not $ S.null exitCodeIds
 
         let idToToken = idMap params
         exitCodeTokens <- traverse (\k -> Map.lookup k idToToken) $ S.toList exitCodeIds
         return $ do
-            when (all isCondition exitCodeTokens && not (usedUnconditionally cfga t exitCodeIds)) $
-                warn id 2319 "This $? refers to a condition, not a command. Assign to a variable to avoid it being overwritten."
+            when (all isCondition' exitCodeTokens && not (usedUnconditionally cfga t exitCodeIds)) $
+                warn id'' 2319 "This $? refers to a condition, not a command. Assign to a variable to avoid it being overwritten."
             when (all isPrinting exitCodeTokens) $
-                warn id 2320 "This $? refers to echo/printf, not a previous command. Assign to variable to avoid it being overwritten."
+                warn id'' 2320 "This $? refers to echo/printf, not a previous command. Assign to variable to avoid it being overwritten."
 
-    isCondition t =
-        case t of
+    isCondition' t' =
+        case t' of
             T_Condition {} -> True
-            T_SimpleCommand {} -> getCommandName t == Just "test"
+            T_SimpleCommand {} -> getCommandName t' == Just "test"
             _ -> False
 
     -- If we don't do anything based on the condition, assume we wanted the condition itself
     -- This helps differentiate `x; [ $? -gt 0 ] && exit $?` vs `[ cond ]; exit $?`
-    usedUnconditionally cfga t testIds =
-        all (\c -> CF.doesPostDominate cfga (getId t) c) testIds
+    usedUnconditionally cfga t'' testIds =
+        all (\c -> CF.doesPostDominate cfga (getId t'') c) testIds
 
-    isPrinting t =
-        case getCommandBasename t of
+    isPrinting t1 =
+        case getCommandBasename t1 of
             Just "echo" -> True
             Just "printf" -> True
             _ -> False
@@ -5123,15 +5123,15 @@ prop_checkUnnecessaryArithmeticExpansionIndex3 = verifyNot checkUnnecessaryArith
 prop_checkUnnecessaryArithmeticExpansionIndex4 = verifyNot checkUnnecessaryArithmeticExpansionIndex "declare -A a; a[$((1+1))]=val"
 checkUnnecessaryArithmeticExpansionIndex params t =
     case t of
-        T_Assignment _ _ _ [TA_Sequence _ [ TA_Expansion _ [(T_DollarArithmetic id _)]]] _ ->
-            styleWithFix id 2321 "Array indices are already arithmetic contexts. Prefer removing the $(( and ))." $ fix id
+        T_Assignment _ _ _ [TA_Sequence _ [ TA_Expansion _ [(T_DollarArithmetic id' _)]]] _ ->
+            styleWithFix id' 2321 "Array indices are already arithmetic contexts. Prefer removing the $(( and ))." $ fix id'
         _ -> return ()
 
   where
-    fix id =
+    fix id'' =
         fixWith [
-            replaceStart id params 3 "", -- Remove "$(("
-            replaceEnd id params 2 ""    -- Remove "))"
+            replaceStart id'' params 3 "", -- Remove "$(("
+            replaceEnd id'' params 2 ""    -- Remove "))"
         ]
 
 
@@ -5145,24 +5145,24 @@ prop_checkUnnecessaryParens7 = verifyNot checkUnnecessaryParens "(( (1*1)+1 ))"
 prop_checkUnnecessaryParens8 = verifyNot checkUnnecessaryParens "(( (1)+1 ))"
 checkUnnecessaryParens params t =
     case t of
-        T_DollarArithmetic _ t -> checkLeading "$(( (x) )) is the same as $(( x ))" t
+        T_DollarArithmetic _ t' -> checkLeading "$(( (x) )) is the same as $(( x ))" t'
         T_ForArithmetic _ x y z _ -> mapM_ (checkLeading "for (((x); (y); (z))) is the same as for ((x; y; z))")  [x,y,z]
-        T_Assignment _ _ _ [t] _ -> checkLeading "a[(x)] is the same as a[x]" t
-        T_Arithmetic _ t -> checkLeading "(( (x) )) is the same as (( x ))" t
-        TA_Parenthesis _ (TA_Sequence _ [ TA_Parenthesis id _ ]) ->
-            styleWithFix id 2322 "In arithmetic contexts, ((x)) is the same as (x). Prefer only one layer of parentheses." $ fix id
+        T_Assignment _ _ _ [t''] _ -> checkLeading "a[(x)] is the same as a[x]" t''
+        T_Arithmetic _ t1 -> checkLeading "(( (x) )) is the same as (( x ))" t1
+        TA_Parenthesis _ (TA_Sequence _ [ TA_Parenthesis id' _ ]) ->
+            styleWithFix id' 2322 "In arithmetic contexts, ((x)) is the same as (x). Prefer only one layer of parentheses." $ fix id'
         _ -> return ()
   where
 
-    checkLeading str t =
-        case t of
-            TA_Sequence _ [TA_Parenthesis id _ ] -> styleWithFix id 2323 (str ++ ". Prefer not wrapping in additional parentheses.") $ fix id
+    checkLeading str t2 =
+        case t2 of
+            TA_Sequence _ [TA_Parenthesis id'' _ ] -> styleWithFix id'' 2323 (str ++ ". Prefer not wrapping in additional parentheses.") $ fix id''
             _ -> return ()
 
-    fix id =
+    fix id1 =
         fixWith [
-            replaceStart id params 1 "", -- Remove "("
-            replaceEnd id params 1 ""    -- Remove ")"
+            replaceStart id1 params 1 "", -- Remove "("
+            replaceEnd id1 params 1 ""    -- Remove ")"
         ]
 
 
@@ -5177,29 +5177,29 @@ prop_checkPlusEqualsNumber8 = verify checkPlusEqualsNumber "n=4; x+=$n"
 prop_checkPlusEqualsNumber9 = verifyNot checkPlusEqualsNumber "declare -ia var; var[x]+=1"
 checkPlusEqualsNumber params t =
     case t of
-        T_Assignment id Append var _ word -> sequence_ $ do
+        T_Assignment id' Append var _ word -> sequence_ $ do
             cfga <- cfgAnalysis params
-            state <- CF.getIncomingState cfga id
-            guard $ isNumber state word
-            guard . not $ fromMaybe False $ CF.variableMayBeDeclaredInteger state var
+            state' <- CF.getIncomingState cfga id'
+            guard $ isNumber' state' word
+            guard . not $ fromMaybe False $ CF.variableMayBeDeclaredInteger state' var
             -- Recommend "typeset" because ksh does not have "declare".
-            return $ warn id 2324 "var+=1 will append, not increment. Use (( var += 1 )), typeset -i var, or quote number to silence."
+            return $ warn id' 2324 "var+=1 will append, not increment. Use (( var += 1 )), typeset -i var, or quote number to silence."
         _ -> return ()
 
   where
-    isNumber state word =
+    isNumber' state'' word =
         let
             unquotedLiteral = getUnquotedLiteral word
-            isEmpty = unquotedLiteral == Just ""
-            isUnquotedNumber = not isEmpty && maybe False (all isDigit) unquotedLiteral
+            isEmpty' = unquotedLiteral == Just ""
+            isUnquotedNumber = not isEmpty' && maybe False (all isDigit) unquotedLiteral
             isNumericalVariableName = fromMaybe False $ do
                 str <- unquotedLiteral
-                CF.variableMayBeAssignedInteger state str
+                CF.variableMayBeAssignedInteger state'' str
             isNumericalVariableExpansion =
                 case word of
                     T_NormalWord _ [part] -> fromMaybe False $ do
                         str <- getUnmodifiedParameterExpansion part
-                        CF.variableMayBeAssignedInteger state str
+                        CF.variableMayBeAssignedInteger state'' str
                     _ -> False
         in
             isUnquotedNumber || isNumericalVariableName || isNumericalVariableExpansion
@@ -5216,26 +5216,26 @@ prop_checkExpansionWithRedirection7 = verifyNot checkExpansionWithRedirection "v
 prop_checkExpansionWithRedirection8 = verifyNot checkExpansionWithRedirection "var=$(cat <&3)"
 checkExpansionWithRedirection _ t =
     case t of
-        T_DollarExpansion id [cmd] -> check id cmd
-        T_Backticked id [cmd] -> check id cmd
-        T_DollarBraceCommandExpansion id _ [cmd] -> check id cmd
+        T_DollarExpansion id' [cmd] -> check id' cmd
+        T_Backticked id'' [cmd] -> check id'' cmd
+        T_DollarBraceCommandExpansion id1 _ [cmd] -> check id1 cmd
         _ -> return ()
   where
-    check id pipe =
+    check id2 pipe =
         case pipe of
-            (T_Pipeline _ _ t@(_:_)) -> checkCmd id (maybe (error "last: empty list") NE.last (NE.nonEmpty t))
+            (T_Pipeline _ _ t'@(_:_)) -> checkCmd id2 (maybe (error "last: empty list") NE.last (NE.nonEmpty t'))
             _ -> return ()
 
     checkCmd captureId (T_Redirecting _ redirs _) = foldr (walk captureId) (return ()) redirs
     checkCmd _ _ = error "checkCmd: unexpected arguments"
 
-    walk captureId t acc =
-        case t of
+    walk captureId t'' acc =
+        case t'' of
             T_FdRedirect _ _ (T_IoDuplicate _ _ "1") -> return ()
             T_FdRedirect _ "1" (T_IoDuplicate _ _ _) -> return ()
-            T_FdRedirect id "" (T_IoDuplicate _ op _) | op `elem` [T_GREATAND (Id 0), T_Greater (Id 0)] -> emit id captureId True
-            T_FdRedirect id str (T_IoFile _ op file) | str `elem` ["", "1"] && op `elem` [ T_DGREAT (Id 0), T_Greater (Id 0) ]  ->
-                emit id captureId $ getLiteralString file /= Just "/dev/null"
+            T_FdRedirect id3 "" (T_IoDuplicate _ op _) | op `elem` [T_GREATAND (Id 0), T_Greater (Id 0)] -> emit id3 captureId True
+            T_FdRedirect id4 str (T_IoFile _ op file) | str `elem` ["", "1"] && op `elem` [ T_DGREAT (Id 0), T_Greater (Id 0) ]  ->
+                emit id4 captureId $ getLiteralString file /= Just "/dev/null"
             _ -> acc
 
     emit redirectId captureId suggestTee = do
@@ -5248,9 +5248,9 @@ prop_checkUnaryTestA2 = verify checkUnaryTestA "[ ! -a foo ]"
 prop_checkUnaryTestA3 = verifyNot checkUnaryTestA "[ foo -a bar ]"
 checkUnaryTestA params t =
     case t of
-        TC_Unary id _ "-a" _ ->
-            styleWithFix id 2331 "For file existence, prefer standard -e over legacy -a." $
-                fixWith [replaceStart id params 2 "-e"]
+        TC_Unary id' _ "-a" _ ->
+            styleWithFix id' 2331 "For file existence, prefer standard -e over legacy -a." $
+                fixWith [replaceStart id' params 2 "-e"]
         _ -> return ()
 
 return []

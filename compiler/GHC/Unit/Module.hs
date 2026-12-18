@@ -79,8 +79,8 @@ class HasModule m where
 -- | Test if a 'Module' corresponds to a given 'InstalledModule',
 -- modulo instantiation.
 installedModuleEq :: InstalledModule -> Module -> Bool
-installedModuleEq imod mod =
-    fst (getModuleInstantiation mod) == imod
+installedModuleEq imod mod' =
+    fst (getModuleInstantiation mod') == imod
 
 
 {-

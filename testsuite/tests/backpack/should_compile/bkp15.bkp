@@ -60,7 +60,7 @@ unit r where
         type instance Elem Bool = Int
         instance Bloop Bool Bool where
             data GMap Bool v = GMapBool (v Bool)
-            xa a b = a == not b
+            xa p q = p == not q
 
 unit h-impl where
     module H where

@@ -152,7 +152,6 @@ Library
 
     -- Hadrian further set some warnings in its Settings.Warnings module.
     GHC-Options: -Wall
-                 -Wno-name-shadowing
                  -Wnoncanonical-monad-instances
                  -Wnoncanonical-monoid-instances
 

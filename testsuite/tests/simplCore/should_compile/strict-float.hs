@@ -15,6 +15,6 @@ powers = [2..] : powers
 
 neg_powers = map (zip (iterate id True)) powers
 
-bernoulli = maybe (error "head: empty list") NE.head (NE.nonEmpty powers) 
-  where powers = maybe (error "head: empty list") NE.head (NE.nonEmpty neg_powers) 
+bernoulli = maybe (error "head: empty list") NE.head (NE.nonEmpty powers') 
+  where powers' = maybe (error "head: empty list") NE.head (NE.nonEmpty neg_powers) 
 

@@ -100,21 +100,21 @@ import qualified Data.List.NonEmpty as NE
 -- | Evaluate an expression in the given expression context (continuation)
 genExpr :: HasDebugCallStack => ExprCtx -> CgStgExpr -> G (JStgStat, ExprResult)
 genExpr ctx stg = case stg of
-  StgApp f args -> genApp ctx f args
+  StgApp f' args' -> genApp ctx f' args'
   StgLit l      -> do
     ls <- genLit l
     let r = assignToExprCtx ctx ls
     pure (r,ExprInline)
-  StgConApp con _n args _ -> do
-    as <- concatMapM genArg args
+  StgConApp con _n args'' _ -> do
+    as <- concatMapM genArg args''
     c <- genCon ctx con as
     return (c, ExprInline)
-  StgOpApp (StgFCallOp f _) args t
-    -> genForeignCall ctx f t (concatMap typex_expr $ ctxTarget ctx) args
-  StgOpApp (StgPrimOp op) args t
-    -> genPrimOp ctx op args t
-  StgOpApp (StgPrimCallOp c) args t
-    -> genPrimCall ctx c args t
+  StgOpApp (StgFCallOp f'' _) args1 t
+    -> genForeignCall ctx f'' t (concatMap typex_expr $ ctxTarget ctx) args1
+  StgOpApp (StgPrimOp op) args2 t
+    -> genPrimOp ctx op args2 t
+  StgOpApp (StgPrimCallOp c) args3 t
+    -> genPrimCall ctx c args3 t
   StgCase e b at alts
     -> genCase ctx b e at alts (liveVars $ stgExprLive False stg)
   StgLet _ b e -> do
@@ -125,12 +125,12 @@ genExpr ctx stg = case stg of
     (b', ctx') <- genBindLne ctx b
     (s, r)     <- genExpr ctx' e
     return (b' <> s, r)
-  StgTick (ProfNote cc count scope) e -> do
-    setSCCstats <- ifProfilingM $ setCC cc count scope
+  StgTick (ProfNote cc count' scope) e -> do
+    setSCCstats <- ifProfilingM $ setCC cc count' scope
     (stats, result) <- genExpr ctx e
     return (setSCCstats <> stats, result)
-  StgTick (SourceNote span _sname) e
-    -> genExpr (ctxSetSrcSpan span ctx) e
+  StgTick (SourceNote span' _sname) e
+    -> genExpr (ctxSetSrcSpan span' ctx) e
   StgTick _m e
     -> genExpr ctx e
 
@@ -179,8 +179,8 @@ genBind ctx bndr =
        | isInlineExpr expr = do
            d   <- declVarsForId b
            tgt <- varsForId b
-           let ctx' = ctx { ctxTarget = assocIdExprs b tgt }
-           (j, _) <- genExpr ctx' expr
+           let ctx'' = ctx { ctxTarget = assocIdExprs b tgt }
+           (j, _) <- genExpr ctx'' expr
            return (Just (d <> j))
      assign _b StgRhsCon{} = return Nothing
      assign  b r           = genEntry ctx' b r >> return Nothing
@@ -224,7 +224,7 @@ genBindLne ctx bndr = do
 -- is initially set to null, changed to h$blackhole when the thunk is being evaluated.
 --
 genEntryLne :: HasDebugCallStack => ExprCtx -> Id -> CgStgRhs -> G ()
-genEntryLne ctx i rhs@(StgRhsClosure _ext _cc update args body typ) =
+genEntryLne ctx i rhs@(StgRhsClosure _ext _cc update args' body typ) =
   resetSlots $ do
   let payloadSize = ctxLneFrameSize ctx
       vars        = ctxLneFrameVars ctx
@@ -242,40 +242,40 @@ genEntryLne ctx i rhs@(StgRhsClosure _ext _cc update args body typ) =
             | otherwise = pure mempty
   blk_hl <- mk_bh
   locals <- popLneFrame True payloadSize ctx
-  body   <- genBody ctx R1 args body typ
+  body'   <- genBody ctx R1 args' body typ
   ei@(identFS -> eii) <- identForEntryId i
   sr   <- genStaticRefsRhs rhs
-  let f = blk_hl <> locals <> body
+  let f' = blk_hl <> locals <> body'
   emitClosureInfo $ ClosureInfo
     { ciVar = ei
-    , ciRegs = CIRegs 0 $ concatMap idJSRep args
+    , ciRegs = CIRegs 0 $ concatMap idJSRep args'
     , ciName = eii <> ", " <> mkFastString (renderWithContext defaultSDocContext (ppr i))
     , ciLayout = fixedLayout . reverse $ map (stackSlotType . fst) (ctxLneFrameVars ctx)
     , ciType = CIStackFrame
     , ciStatic = sr
     }
-  emitToplevel (FuncStat ei [] f)
-genEntryLne ctx i (StgRhsCon cc con _mu _ticks args _typ) = resetSlots $ do
+  emitToplevel (FuncStat ei [] f')
+genEntryLne ctx i (StgRhsCon cc con _mu _ticks args'' _typ) = resetSlots $ do
   let payloadSize = ctxLneFrameSize ctx
   ei <- identForEntryId i
   -- di <- varForDataConWorker con
   ii <- freshIdent
   p  <- popLneFrame True payloadSize ctx
-  args' <- concatMapM genArg args
+  args' <- concatMapM genArg args''
   ac    <- allocCon ii con cc args'
   emitToplevel (FuncStat ei [] (mconcat [decl ii, p, ac, r1 |= toJExpr ii, returnStack]))
 
 -- | Generate the entry function for a local closure
 genEntry :: HasDebugCallStack => ExprCtx -> Id -> CgStgRhs -> G ()
 genEntry _ _i StgRhsCon {} = return ()
-genEntry ctx i rhs@(StgRhsClosure _ext cc upd_flag args body typ) = resetSlots $ do
+genEntry ctx i rhs@(StgRhsClosure _ext cc upd_flag args' body typ) = resetSlots $ do
   let live = stgLneLiveExpr rhs
   ll    <- loadLiveFun live
   llv   <- verifyRuntimeReps live
   upd   <- genUpdFrame upd_flag i
   let entryCtx = ctxSetTarget [] (ctxClearLneFrame ctx)
-  body  <- genBody entryCtx R2 args body typ
-  et    <- genEntryType args
+  body'  <- genBody entryCtx R2 args' body typ
+  et    <- genEntryType args'
   setcc <- ifProfiling $
              if et == CIThunk
                then enterCostCentreThunk
@@ -285,21 +285,21 @@ genEntry ctx i rhs@(StgRhsClosure _ext cc upd_flag args body typ) = resetSlots $
   ei <- identForEntryId i
   emitClosureInfo $ ClosureInfo
     { ciVar = ei
-    , ciRegs = CIRegs 0 $ PtrV : concatMap idJSRep args
+    , ciRegs = CIRegs 0 $ PtrV : concatMap idJSRep args'
     , ciName = identFS ei <> ", " <> mkFastString (renderWithContext defaultSDocContext (ppr i))
     , ciLayout = fixedLayout $ map (unaryTypeJSRep . idType) live
     , ciType = et
     , ciStatic = sr
     }
-  emitToplevel (FuncStat ei [] (mconcat [ll, llv, upd, setcc, body]))
+  emitToplevel (FuncStat ei [] (mconcat [ll, llv, upd, setcc, body']))
 
 -- | Generate the entry function types for identifiers. Note that this only
 -- returns either 'CIThunk' or 'CIFun'.
 genEntryType :: HasDebugCallStack => [Id] -> G CIType
 genEntryType []   = return CIThunk
-genEntryType args = do
-  args' <- mapM genIdArg args
-  return $ CIFun (length args) (length $ concat args')
+genEntryType args'' = do
+  args' <- mapM genIdArg args''
+  return $ CIFun (length args'') (length $ concat args')
 
 -- | Generate the body of an object
 genBody :: HasDebugCallStack
@@ -309,14 +309,14 @@ genBody :: HasDebugCallStack
          -> CgStgExpr
          -> Type
          -> G JStgStat
-genBody ctx startReg args e typ = do
+genBody ctx startReg args'' e typ = do
   -- load arguments into local variables
   la <- do
-    args' <- concatMapM genIdArgI args
+    args' <- concatMapM genIdArgI args''
     return (declAssignAll args' (jsRegsFrom startReg))
 
   -- assert that arguments have valid runtime reps
-  lav <- verifyRuntimeReps args
+  lav <- verifyRuntimeReps args''
 
   -- compute PrimReps and their number of slots required to return the result of
   -- i applied to args.
@@ -334,9 +334,9 @@ genBody ctx startReg args e typ = do
   let !ctx' = ctx { ctxTarget = tgt }
 
   -- generate code for the expression
-  (e, _r) <- genExpr ctx' e
+  (e', _r) <- genExpr ctx' e
 
-  return $ la <> lav <> e <> returnStack
+  return $ la <> lav <> e' <> returnStack
 
 -- | Find the result type after applying the function to the arguments
 --
@@ -383,7 +383,7 @@ verifyRuntimeReps xs = do
     go js         (VoidV:vs) = go js vs
     go (j1:j2:js) (LongV:vs) = v "h$verify_rep_long" [j1,j2] <> go js vs
     go (j1:j2:js) (AddrV:vs) = v "h$verify_rep_addr" [j1,j2] <> go js vs
-    go (j:js)     (v:vs)     = ver j v                       <> go js vs
+    go (j:js)     (v':vs)     = ver j v'                       <> go js vs
     go []         []         = mempty
     go _          _          = pprPanic "verifyRuntimeReps: inconsistent sizes" (ppr xs)
     ver j PtrV    = v "h$verify_rep_heapobj" [j]
@@ -391,7 +391,7 @@ verifyRuntimeReps xs = do
     ver j DoubleV = v "h$verify_rep_double"  [j]
     ver j ArrV    = v "h$verify_rep_arr"     [j]
     ver _ _       = mempty
-    v f as = ApplStat (global f) as
+    v f' as = ApplStat (global f') as
 
 -- | Given a set of 'Id's, bind each 'Id' to the appropriate data fields in N
 -- registers. This assumes these data fields have already been populated in the
@@ -419,7 +419,7 @@ loadLiveFun l = do
                , l''
                ]
   where
-        loadLiveVar d n v = let ident = name (dataFieldName n)
+        loadLiveVar d n' v = let ident = name (dataFieldName n')
                             in  v ||= SelExpr d ident
 
 -- | Pop a let-no-escape frame off the stack
@@ -428,10 +428,10 @@ popLneFrame inEntry size ctx = do
   -- calculate the new stack size
   let ctx' = ctxLneShrinkStack ctx size
 
-  let gen_id_slot (i,n) = do
+  let gen_id_slot (i,n') = do
         ids <- identsForId i
-        let !id_n = ids !! (n-1)
-        pure (id_n, SlotId i n)
+        let !id_n = ids !! (n'-1)
+        pure (id_n, SlotId i n')
 
   is <- mapM gen_id_slot (ctxLneFrameVars ctx')
 
@@ -505,15 +505,15 @@ optimizeFree offset ids = do
       l    = length ids'
   slots <- drop offset . take l . (++repeat SlotUnknown) <$> getSlots
   let slm                = M.fromList (zip slots [0..])
-      (remaining, fixed) = partitionWith (\inp@(i,n) -> maybe (Left inp)
-                                                              (\j -> Right (i,n,j,True))
-                                                              (M.lookup (SlotId i n) slm))
+      (remaining, fixed) = partitionWith (\inp@(i,n') -> maybe (Left inp)
+                                                              (\j -> Right (i,n',j,True))
+                                                              (M.lookup (SlotId i n') slm))
                                          ids'
       takenSlots         = S.fromList (fmap (\(_,_,x,_) -> x) fixed)
       freeSlots          = filter (`S.notMember` takenSlots) [0..l-1]
-      remaining'         = zipWith (\(i,n) j -> (i,n,j,False)) remaining freeSlots
+      remaining'         = zipWith (\(i,n'') j -> (i,n'',j,False)) remaining freeSlots
       allSlots           = L.sortBy (compare `on` \(_,_,x,_) -> x) (fixed ++ remaining')
-  return $ map (\(i,n,_,b) -> (i,n,b)) allSlots
+  return $ map (\(i,n1,_,b) -> (i,n1,b)) allSlots
 
 -- | Allocate local closures
 allocCls :: Maybe JStgStat -> [(Id, CgStgRhs)] -> G JStgStat
@@ -579,9 +579,9 @@ genCase ctx bnd e at alts l
   --
   | StgLit (LitString bs) <- e
   , [GenStgAlt DEFAULT _ rhs] <- alts
-  , StgApp i args <- rhs
+  , StgApp i args' <- rhs
   , getUnique i == unpackCStringAppendIdKey
-  , [StgVarArg b',x] <- args
+  , [StgVarArg b',x] <- args'
   , bnd == b'
   , Just d <- decodeModifiedUTF8 bs
   , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -594,9 +594,9 @@ genCase ctx bnd e at alts l
              )
   | StgLit (LitString bs) <- e
   , [GenStgAlt DEFAULT _ rhs] <- alts
-  , StgApp i args <- rhs
+  , StgApp i args'' <- rhs
   , getUnique i == unpackCStringAppendUtf8IdKey
-  , [StgVarArg b',x] <- args
+  , [StgVarArg b',x] <- args''
   , bnd == b'
   , Just d <- decodeModifiedUTF8 bs
   , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -617,9 +617,9 @@ genCase ctx bnd e at alts l
   -- + Utf8 version below
   | StgLit (LitString bs) <- e
   , [GenStgAlt DEFAULT _ rhs] <- alts
-  , StgApp i args <- rhs
+  , StgApp i args1 <- rhs
   , i `hasKnownKey` unpackCStringIdKey
-  , [StgVarArg b'] <- args
+  , [StgVarArg b'] <- args1
   , bnd == b'
   , Just d <- decodeModifiedUTF8 bs
   , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -629,9 +629,9 @@ genCase ctx bnd e at alts l
       )
   | StgLit (LitString bs) <- e
   , [GenStgAlt DEFAULT _ rhs] <- alts
-  , StgApp i args <- rhs
+  , StgApp i args2 <- rhs
   , i `hasKnownKey` unpackCStringUtf8IdKey
-  , [StgVarArg b'] <- args
+  , [StgVarArg b'] <- args2
   , bnd == b'
   , Just d <- decodeModifiedUTF8 bs
   , [top] <- concatMap typex_expr (ctxTarget ctx)
@@ -678,7 +678,7 @@ genRet :: HasDebugCallStack
        -> [CgStgAlt]
        -> LiveVars
        -> G JStgStat
-genRet ctx e at as l = freshIdent >>= f
+genRet ctx e at as l = freshIdent >>= f'
   where
     allRefs :: [Id]
     allRefs =  S.toList . S.unions $ fmap (exprRefs emptyUFM . alt_rhs) as
@@ -689,8 +689,8 @@ genRet ctx e at as l = freshIdent >>= f
     isLne i    = ctxIsLneBinding ctx i || ctxIsLneLiveVar ctx' i
     nonLne     = filter (not . isLne) (dVarSetElems l)
 
-    f :: Ident -> G JStgStat
-    f r@(identFS -> ri)    =  do
+    f' :: Ident -> G JStgStat
+    f' r@(identFS -> ri)    =  do
       pushLne  <- pushLneFrame lneLive ctx
       saveCCS  <- ifProfilingM $ push [jCurrentCCS]
       free     <- optimizeFree 0 nonLne
@@ -703,14 +703,14 @@ genRet ctx e at as l = freshIdent >>= f
         , ciRegs = CIRegs 0 altRegs
         , ciName = ri
         , ciLayout = fixedLayout . reverse $
-                       map (stackSlotType . fst3) free
+                       map (stackSlotType . fst3') free
                        ++ if prof then [ObjV] else map stackSlotType lneVars
         , ciType = CIStackFrame
         , ciStatic = sr
         }
       emitToplevel $ FuncStat r [] fun'
       return (pushLne <> saveCCS <> pushRet)
-    fst3 ~(x,_,_)  = x
+    fst3' ~(x,_,_)  = x
 
     altRegs :: HasDebugCallStack => [JSRep]
     altRegs = case at of
@@ -775,11 +775,11 @@ genAlts ctx e at alts = do
         setSlots []
         return (mkSw ie bss, r)
 
-    MultiValAlt n
+    MultiValAlt n'
       | [GenStgAlt _ bs expr] <- alts
       -> do
         eids     <- varsForId e
-        l        <- loadUbxTup eids bs n
+        l        <- loadUbxTup eids bs n'
         (ej, er) <- genExpr ctx expr
         return (l <> ej, er)
 
@@ -881,25 +881,25 @@ mkSw es cases  = mkIfElse es cases
 -- | Switch for pattern matching on constructors or prims
 mkSwitch :: JStgExpr -> [Branch (Maybe JStgExpr)] -> JStgStat
 mkSwitch e cases
-  | [Branch (Just c1) s1 _] <- n
+  | [Branch (Just c1) s1 _] <- n'
   , [Branch _ s2 _] <- d
   = IfStat (InfixExpr StrictEqOp e c1) s1 s2
 
-  | [Branch (Just c1) s1 _, Branch _ s2 _] <- n
+  | [Branch (Just c1) s1 _, Branch _ s2 _] <- n'
   , null d
   = IfStat (InfixExpr StrictEqOp e c1) s1 s2
 
   | null d
-  = SwitchStat e (map addBreak (NE.init (expectNonEmpty n))) (branch_stat (NE.last (expectNonEmpty n)))
+  = SwitchStat e (map addBreak (NE.init (expectNonEmpty n'))) (branch_stat (NE.last (expectNonEmpty n')))
 
   | [Branch _ d0 _] <- d
-  = SwitchStat e (map addBreak n) d0
+  = SwitchStat e (map addBreak n') d0
 
   | otherwise = panic "mkSwitch: multiple default cases"
   where
     addBreak (Branch (Just c) s _) = (c, mconcat [s, BreakStat Nothing])
     addBreak _                     = panic "mkSwitch: addBreak"
-    (n,d) = L.partition (isJust . branch_expr) cases
+    (n',d) = L.partition (isJust . branch_expr) cases
 
 -- | if/else for pattern matching on things that js cannot switch on
 -- the list of branches is expected to have the default alternative
@@ -908,8 +908,8 @@ mkIfElse :: [JStgExpr] -> [Branch (Maybe [JStgExpr])] -> JStgStat
 mkIfElse e s = go (L.reverse s)
     where
       go = \case
-        [Branch _ s _]              -> s -- only one 'nothing' allowed
-        (Branch (Just e0) s _ : xs) -> IfStat (mkEq e e0) s (go xs)
+        [Branch _ s' _]              -> s' -- only one 'nothing' allowed
+        (Branch (Just e0) s'' _ : xs) -> IfStat (mkEq e e0) s'' (go xs)
         [] -> panic "mkIfElse: empty expression list"
         _  -> panic "mkIfElse: multiple DEFAULT cases"
 
@@ -973,13 +973,13 @@ caseCond = \case
 
 -- | Load parameters from constructor
 loadParams :: JStgExpr -> [Id] -> G JStgStat
-loadParams from args = do
-  as <- concat <$> zipWithM (\a u -> map (,u) <$> identsForId a) args use
+loadParams from args' = do
+  as <- concat <$> zipWithM (\a u -> map (,u) <$> identsForId a) args' use
   case as of
     []                 -> return mempty
     [(x,u)]            -> return $ loadIfUsed (from .^ closureField1_) x  u
-    [(x1,u1),(x2,u2)]  -> return $ mconcat
-                            [ loadIfUsed (from .^ closureField1_) x1 u1
+    [(x1,u1'),(x2,u2)]  -> return $ mconcat
+                            [ loadIfUsed (from .^ closureField1_) x1 u1'
                             , loadIfUsed (from .^ closureField2_) x2 u2
                             ]
     ((x,u):xs)         -> do d <- freshIdent
@@ -995,8 +995,8 @@ loadParams from args = do
     loadIfUsed fr tgt True = tgt ||= fr
     loadIfUsed  _ _   _    = mempty
 
-    loadConVarsIfUsed fr cs = mconcat $ zipWith f cs [(1::Int)..]
-      where f (x,u) n = loadIfUsed (SelExpr fr (name (dataFieldName n))) x u
+    loadConVarsIfUsed fr cs = mconcat $ zipWith f' cs [(1::Int)..]
+      where f' (x,u) n' = loadIfUsed (SelExpr fr (name (dataFieldName n'))) x u
 
 -- | Determine if a branch will end in a continuation or not. If not the inline
 -- branch must be normalized. See 'normalizeBranches'
@@ -1014,13 +1014,13 @@ branchResult = \case
 -- is already on the stack or not, used in 'StgToJS.Stack.pushOptimized'.
 pushRetArgs :: HasDebugCallStack => [(Id,Int,Bool)] -> JStgExpr -> G JStgStat
 pushRetArgs free fun = do
-  rs <- mapM (\(i,n,b) -> (\es->(es!!(n-1),b)) <$> genIdArg i) free
+  rs <- mapM (\(i,n',b) -> (\es->(es!!(n'-1),b)) <$> genIdArg i) free
   pushOptimized (rs++[(fun,False)])
 
 -- | Load the return arguments then pop the stack frame
 loadRetArgs :: HasDebugCallStack => [(Id,Int,Bool)] -> G JStgStat
 loadRetArgs free = do
-  ids <- mapM (\(i,n,_b) -> (!! (n-1)) <$> genIdStackArgI i) free
+  ids <- mapM (\(i,n',_b) -> (!! (n'-1)) <$> genIdStackArgI i) free
   popSkipI 1 ids
 
 -- All identifiers referenced by the expression (does not traverse into nested functions)
@@ -1036,7 +1036,7 @@ allVars (ValExpr v) = case v of
   (JBool {}) -> []
   (JFunc is _s) -> is
 allVars (InfixExpr _op lh rh) = allVars lh ++ allVars rh
-allVars (ApplExpr f xs) = allVars f ++ concatMap allVars xs
+allVars (ApplExpr f' xs) = allVars f' ++ concatMap allVars xs
 allVars (IfExpr c t e) = allVars c ++ allVars t ++ allVars e
 allVars (UOpExpr _op x) = allVars x
 allVars (SelExpr e _) = allVars e
@@ -1061,17 +1061,17 @@ allocDynAll haveDecl middle cls = do
 
     makeObjs :: G JStgStat
     makeObjs =
-      fmap mconcat $ forM cls $ \(i,f,_,cc) -> do
+      fmap mconcat $ forM cls $ \(i,f',_,cc) -> do
       ccs <- maybeToList <$> costCentreStackLbl cc
       pure $ mconcat
         [ decl_maybe i $ if csInlineAlloc settings
-            then ValExpr (jhFromList $ [ (closureInfo_ , f)
+            then ValExpr (jhFromList $ [ (closureInfo_ , f')
                                        , (closureField1_, null_)
                                        , (closureField2_, null_)
                                        , (closureMeta_  , zero_)
                                        ]
                              ++ fmap (\cid -> ("cc", ValExpr (JVar cid))) ccs)
-            else ApplExpr hdC (f : fmap (ValExpr . JVar) ccs)
+            else ApplExpr hdC (f' : fmap (ValExpr . JVar) ccs)
         ]
 
     fillObjs :: [JStgStat]
@@ -1085,15 +1085,15 @@ allocDynAll haveDecl middle cls = do
                       [ closureField1 i |= e1
                       , closureField2 i |= e2
                       ]
-          (ex:es)
-            | csInlineAlloc settings || length es > 24
+          (ex:es')
+            | csInlineAlloc settings || length es' > 24
             -> mconcat [ closureField1 i |= ex
-                       , closureField2 i |= ValExpr (jhFromList (zip (map dataFieldName [1..]) es))
+                       , closureField2 i |= ValExpr (jhFromList (zip (map dataFieldName [1..]) es'))
                        ]
 
             | otherwise
             -> mconcat [ closureField1 i |= ex
-                       , closureField2 i |= ApplExpr (allocData (length es)) es
+                       , closureField2 i |= ApplExpr (allocData (length es')) es'
                        ]
 
     checkObjs :: [JStgStat]
@@ -1108,8 +1108,8 @@ allocDynAll haveDecl middle cls = do
 -- 'GHC.StgToJS.genPrim', handling the 'ExprCtx' and all arguments before
 -- generating the primop.
 genPrimOp :: ExprCtx -> PrimOp -> [StgArg] -> Type -> G (JStgStat, ExprResult)
-genPrimOp ctx op args t = do
-  as <- concatMapM genArg args
+genPrimOp ctx op args' t = do
+  as <- concatMapM genArg args'
   prof <- csProf <$> getSettings
   bound <- csBoundsCheck <$> getSettings
   let prim_gen = withTag "h$PRM" $ genPrim prof bound t op (concatMap typex_expr $ ctxTarget ctx) as

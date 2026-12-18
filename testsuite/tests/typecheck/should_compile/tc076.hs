@@ -7,4 +7,4 @@ import Data.Bool (Bool(True))
 
 x = [[True]]
 xs :: [Bool]
-xs = [x | x <- x, x <- x]
+xs = [x'' | x' <- x, x'' <- x']

@@ -75,12 +75,12 @@ data TcBinder
                       -- existential) tyvar
 
 instance Outputable TcBinder where
-   ppr (TcIdBndr id top_lvl)           = ppr id <> brackets (ppr top_lvl)
-   ppr (TcIdBndr_ExpType id _ top_lvl) = ppr id <> brackets (ppr top_lvl)
+   ppr (TcIdBndr id' top_lvl)           = ppr id' <> brackets (ppr top_lvl)
+   ppr (TcIdBndr_ExpType id'' _ top_lvl) = ppr id'' <> brackets (ppr top_lvl)
    ppr (TcTvBndr name tv)              = ppr name <+> ppr tv
 
 instance HasOccName TcBinder where
-    occName (TcIdBndr id _)             = occName (idName id)
+    occName (TcIdBndr id' _)             = occName (idName id')
     occName (TcIdBndr_ExpType name _ _) = occName name
     occName (TcTvBndr name _)           = occName name
 

@@ -109,7 +109,7 @@ parse = f False True . lexer
 parseLit :: String -> Pat
 parseLit "*" = Star
 parseLit x = case split (== '*') x of
-    [x] -> Lit x
+    [x'] -> Lit x'
     pre:xs | Just (mid,post) <- unsnoc xs -> Stars pre mid post
     _ -> Lit ""
 
@@ -196,14 +196,14 @@ matchOne p _ = throwImpure $ errorInternal $ "unreachablePattern, matchOne " ++ 
 -- Only return the first (all patterns left-most) valid star matching
 matchStars :: Pat -> String -> Maybe [String]
 matchStars (Stars pre mid post) x = do
-    x <- stripPrefix pre x
-    x <- if null post then Just x else stripSuffix post x
-    stripInfixes mid x
+    x' <- stripPrefix pre x
+    x'' <- if null post then Just x' else stripSuffix post x'
+    stripInfixes mid x''
     where
-        stripInfixes [] x = Just [x]
-        stripInfixes (m:ms) x = do
-            (a,x) <- stripInfix m x
-            (a:) <$> stripInfixes ms x
+        stripInfixes [] x1 = Just [x1]
+        stripInfixes (m:ms) x2 = do
+            (a,x3) <- stripInfix m x2
+            (a:) <$> stripInfixes ms x3
 matchStars p _ = throwImpure $ errorInternal $ "unreachablePattern, matchStars " ++ show p
 
 -- | Match a 'FilePattern' against a 'FilePath', There are three special forms:
@@ -237,7 +237,7 @@ matchStars p _ = throwImpure $ errorInternal $ "unreachablePattern, matchStars "
 (?==) :: FilePattern -> FilePath -> Bool
 (?==) p = case optimise $ parse p of
     [x] | x == Skip || x == Skip1 -> if rp then isRelativePath else const True
-    p -> let f = not . null . match p . split isPathSeparator
+    p' -> let f = not . null . match p' . split isPathSeparator
          in if rp then (\x -> isRelativePath x && f x) else f
     where rp = isRelativePattern p
 
@@ -299,13 +299,13 @@ substitute oms oxs = intercalate "/" $ concat $ snd $ mapAccumL f oms (parse oxs
     where
         f ms (Lit x) = (ms, [x])
         f (m:ms) Star = (ms, [m])
-        f (m:ms) Skip = (ms, split m)
-        f (m:ms) Skip1 = (ms, split m)
+        f (m:ms) Skip = (ms, split' m)
+        f (m:ms) Skip1 = (ms, split' m)
         f ms (Stars pre mid post) = (ms2, [concat $ pre : zipWith (++) ms1 (mid++[post])])
             where (ms1,ms2) = splitAt (length mid + 1) ms
         f _ _ = error $ "Substitution failed into pattern " ++ show oxs ++ " with " ++ show (length oms) ++ " matches, namely " ++ show oms
 
-        split = linesBy (== '/')
+        split' = linesBy (== '/')
 
 
 ---------------------------------------------------------------------
@@ -322,17 +322,17 @@ walk ps = (any (\p -> isEmpty p || not (null $ match p [""])) ps2, f ps2)
     where
         ps2 = map (filter (/= Lit ".") . optimise . parse) ps
 
-        f (nubOrd -> ps)
-            | Just fin <- mapM fromLit fin
-            , Just nxt <- mapM (\(a,b) -> (,f b) <$> fromLit a) nxt
-            = WalkTo (fin, nxt)
+        f (nubOrd -> ps')
+            | Just fin' <- mapM fromLit fin
+            , Just nxt' <- mapM (\(a,b) -> (,f b) <$> fromLit a) nxt
+            = WalkTo (fin', nxt')
             | otherwise = Walk $ \xs ->
                 (if finStar then xs else filter (\x -> any (`matchOne` x) fin) xs
                 ,[(x, f ys) | x <- xs, let ys = concat [b | (a,b) <- nxt, matchOne a x], not $ null ys])
             where
                 finStar = Star `elem` fin
-                fin = nubOrd $ mapMaybe final ps
-                nxt = groupSort $ concatMap next ps
+                fin = nubOrd $ mapMaybe final ps'
+                nxt = groupSort $ concatMap next ps'
 
 
 next :: [Pat] -> [(Pat, [Pat])]

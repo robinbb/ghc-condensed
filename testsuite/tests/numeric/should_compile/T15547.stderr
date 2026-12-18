@@ -4,7 +4,7 @@ Result size of Tidy Core
   = {terms: 40, types: 122, coercions: 26, joins: 0/0}
 
 nat2Word#
-  = \ @n $dKnownNat p1 ->
+  = \ @n $dKnownNat p' ->
       naturalToWord# ((natSing $dKnownNat) `cast` <Co:2>)
 
 foo = \ ds -> 18##

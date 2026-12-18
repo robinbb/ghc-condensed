@@ -239,7 +239,7 @@ extendWorkListChildEqs parent_ev new_eqs
   where
     push_on_front :: Bag Ct -> [Ct] -> [Ct]
     -- push_on_front puts the new equalities on the front of the queue
-    push_on_front new_eqs eqs = foldr (:) eqs new_eqs
+    push_on_front new_eqs' eqs = foldr (:) eqs new_eqs'
 
 extendWorkListRewrittenEqs :: [EqCt] -> WorkList -> WorkList
 -- Don't bother checking the CoHoleSet: just pop them into wl_rw_eqs
@@ -1339,11 +1339,11 @@ addTyEq :: InertEqs -> TcTyVar -> EqCt -> InertEqs
 addTyEq old_eqs tv ct
   = extendDVarEnv_C add_eq old_eqs tv [ct]
   where
-    add_eq old_eqs _ = addToEqualCtList ct old_eqs
+    add_eq old_eqs' _ = addToEqualCtList ct old_eqs'
 
 foldTyEqs :: (EqCt -> b -> b) -> InertEqs -> b -> b
 foldTyEqs k eqs z
-  = foldDVarEnv (\cts z -> foldr k z cts) z eqs
+  = foldDVarEnv (\cts z' -> foldr k z' cts) z eqs
 
 findTyEqs :: InertCans -> TyVar -> [EqCt]
 findTyEqs icans tv = concat @Maybe (lookupDVarEnv (inert_eqs icans) tv)
@@ -1371,24 +1371,24 @@ transformAndPartitionTyVarEqs
   :: (EqCt -> Either EqCt EqCt)         -- Left => chuck out, Right => keep
   -> InertEqs
   -> ([EqCt], InertEqs)               -- (chuck-out, keep)
-transformAndPartitionTyVarEqs pred orig_inerts
+transformAndPartitionTyVarEqs pred' orig_inerts
   = foldTyEqs folder orig_inerts ([], emptyTyEqs)
   where
     folder :: EqCt -> ([EqCt], InertEqs) -> ([EqCt], InertEqs)
     folder eq_ct (acc_true, acc_false)
-      = case pred eq_ct of
+      = case pred' eq_ct of
            Left eq_ct'  -> (eq_ct' : acc_true, acc_false)
            Right eq_ct' -> (acc_true, addInertEqs eq_ct' acc_false)
 
 partitionInertEqs :: (EqCt -> Bool)   -- EqCt will always have a TyVarLHS
                   -> InertEqs
                   -> ([EqCt], InertEqs)
-partitionInertEqs pred orig_inerts
+partitionInertEqs pred' orig_inerts
   = foldTyEqs folder orig_inerts ([], emptyTyEqs)
   where
     folder :: EqCt -> ([EqCt], InertEqs) -> ([EqCt], InertEqs)
     folder eq_ct (acc_true, acc_false)
-      = case pred eq_ct of
+      = case pred' eq_ct of
            True  -> (eq_ct : acc_true, acc_false)
            False -> (acc_true, addInertEqs eq_ct acc_false)
 
@@ -1418,30 +1418,30 @@ addCanFunEq old_eqs fun_tc fun_args ct
     upd Nothing                  = Just [ct]
 
 foldFunEqs :: (EqCt -> b -> b) -> FunEqMap EqualCtList -> b -> b
-foldFunEqs k fun_eqs z = foldTcAppMap (\eqs z -> foldr k z eqs) fun_eqs z
+foldFunEqs k fun_eqs z = foldTcAppMap (\eqs z' -> foldr k z' eqs) fun_eqs z
 
 transformAndPartitionFunEqs
   :: (EqCt -> Either EqCt EqCt)         -- Left => chuck out, Right => keep
   -> InertFunEqs
   -> ([EqCt], InertFunEqs)               -- (chuck-out, keep)
-transformAndPartitionFunEqs pred orig_inerts
+transformAndPartitionFunEqs pred' orig_inerts
   = foldFunEqs folder orig_inerts ([], emptyFunEqs)
   where
     folder :: EqCt -> ([EqCt], InertFunEqs) -> ([EqCt], InertFunEqs)
     folder eq_ct (acc_true, acc_false)
-      = case pred eq_ct of
+      = case pred' eq_ct of
            Left eq_ct'  -> (eq_ct' : acc_true, acc_false)
            Right eq_ct' -> (acc_true, addFunEqs eq_ct' acc_false)
 
 partitionFunEqs :: (EqCt -> Bool)    -- EqCt will have a TyFamLHS
                 -> InertFunEqs
                 -> ([EqCt], InertFunEqs)
-partitionFunEqs pred orig_inerts
+partitionFunEqs pred' orig_inerts
   = foldFunEqs folder orig_inerts ([], emptyFunEqs)
   where
     folder :: EqCt -> ([EqCt], InertFunEqs) -> ([EqCt], InertFunEqs)
     folder eq_ct (acc_true, acc_false)
-      = case pred eq_ct of
+      = case pred' eq_ct of
            True  -> (eq_ct : acc_true, acc_false)
            False -> (acc_true, addFunEqs eq_ct acc_false)
 
@@ -1541,15 +1541,15 @@ foldIrreds k irreds z = foldr k z irreds
 findMatchingIrreds :: InertIrreds -> CtEvidence
                    -> (Bag (IrredCt, SwapFlag), InertIrreds)
 findMatchingIrreds irreds ev
-  | EqPred eq_rel1 lty1 rty1 <- classifyPredType pred
+  | EqPred eq_rel1 lty1 rty1 <- classifyPredType pred'
     -- See Note [Solving irreducible equalities]
   = partitionBagWith (match_eq eq_rel1 lty1 rty1) irreds
   | otherwise
   = partitionBagWith match_non_eq irreds
   where
-    pred = ctEvPred ev
+    pred' = ctEvPred ev
     match_non_eq irred
-      | irredCtPred irred `tcEqType` pred = Left (irred, NotSwapped)
+      | irredCtPred irred `tcEqType` pred' = Left (irred, NotSwapped)
       | otherwise                         = Right irred
 
     match_eq eq_rel1 lty1 rty1 irred
@@ -1730,10 +1730,10 @@ kickOutRewritableLHS ko_spec new_fr@(_, new_role)
     kick_out_irred :: IrredCt -> Bool
     kick_out_irred (IrredCt { ir_ev = ev })
       =  fr_may_rewrite (ctEvFlavour ev, eq_rel)
-      && fr_can_rewrite_ty LookEverywhere eq_rel pred
+      && fr_can_rewrite_ty LookEverywhere eq_rel pred'
       where
-       pred   = ctEvPred ev
-       eq_rel = predTypeEqRel pred
+       pred'   = ctEvPred ev
+       eq_rel = predTypeEqRel pred'
 
     -- Implements criteria K1-K3 in Note [Extending the inert equalities]
     kick_out_eq :: EqCt -> Bool
@@ -1912,9 +1912,9 @@ noGivenNewtypeReprEqs tc (IS { inert_cans = inerts })
       | otherwise
       = False
 
-    might_help_qc (QCI { qci_ev = ev, qci_body = pred })
+    might_help_qc (QCI { qci_ev = ev, qci_body = pred' })
       | isGiven ev
-      , ClassPred cls [_, t1, t2] <- classifyPredType pred
+      , ClassPred cls [_, t1, t2] <- classifyPredType pred'
       , cls `hasKey` coercibleTyConKey
       = headed_by_tc t1 t2
       | otherwise
@@ -2086,7 +2086,7 @@ solveOneFromTheOther ct_i ct_w
      ev_i  = ctEvidence ct_i
      ev_w  = ctEvidence ct_w
 
-     pred  = ctEvPred ev_i
+     pred'  = ctEvPred ev_i
 
      loc_i  = ctEvLoc ev_i
      loc_w  = ctEvLoc ev_w
@@ -2102,7 +2102,7 @@ solveOneFromTheOther ct_i ct_w
      is_wsc_orig_w = isWantedSuperclassOrigin orig_w
 
      different_level_strategy  -- Both Given
-       | couldBeIPLike pred = if lvl_w `strictlyDeeperThan` lvl_i then KeepWork  else KeepInert
+       | couldBeIPLike pred' = if lvl_w `strictlyDeeperThan` lvl_i then KeepWork  else KeepInert
        | otherwise          = if lvl_w `strictlyDeeperThan` lvl_i then KeepInert else KeepWork
        -- See Note [Replacement vs keeping] part (1)
        -- For the couldBeIPLike case see Note [Shadowing of implicit parameters]

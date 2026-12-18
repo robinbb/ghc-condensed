@@ -19,7 +19,7 @@ import Prelude (Num((-)))
 times :: Monad m => Int -> m a -> m ()
 times n ma = go n where
   go 0 = pure ()
-  go n = ma >> go (n - 1)
+  go n' = ma >> go (n' - 1)
 {-# inline times #-}
 
 -- inlined free state

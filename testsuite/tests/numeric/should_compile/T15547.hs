@@ -12,7 +12,7 @@ import GHC.Word
 import GHC.Exts
 
 nat2Word# :: KnownNat n => Proxy# n -> Word#
-nat2Word# p = case fromIntegral (natVal' p) of
+nat2Word# p' = case fromIntegral (natVal' p') of
   W# w -> w
 
 foo (# #) = nat2Word# (proxy# :: Proxy# 18)

@@ -160,7 +160,7 @@ main = do
             ,"Which will build Shake, using Shake, on 2 threads."
             ,"You must run the test suite from a directory containing the Shake repo."
             ]
-        Just main -> main =<< sleepFileTimeCalibrate "output/calibrate"
+        Just main' -> main' =<< sleepFileTimeCalibrate "output/calibrate"
 
 
 makefile :: IO () -> IO ()
@@ -187,11 +187,11 @@ filetime _ = do
 
 
 clean :: IO () -> IO ()
-clean extra = sequence_ [withArgs [name,"clean"] $ main extra | (name,main) <- mains]
+clean extra = sequence_ [withArgs [name,"clean"] $ main' extra | (name,main') <- mains]
 
 
 test :: IO () -> IO ()
-test yield = do
+test yield' = do
     args <- getArgs
     flip onException (putStrLn "TESTS FAILED") $
-        sequence_ [withArgs (name:"test":drop1 args) $ test yield | (name,test) <- mains, name /= "random"]
+        sequence_ [withArgs (name:"test":drop1 args) $ test' yield' | (name,test') <- mains, name /= "random"]

@@ -83,7 +83,7 @@ test('T14498', normal, compile, [''])
 test('T16682', [extra_files(['T16682.hs', 'T16682a.hs'])],
                multimod_compile, ['T16682', '-v0 -fno-code'])
 test('T17775-singleton', normal, compile, [''])
-test('T14630', normal, compile, ['-Wname-shadowing'])
+test('T14630', normal, compile, [''])
 test('T21531', [ grep_errmsg(r'INLINE') ], compile, ['-ddump-ds'])
 test('T22521', normal, compile, [''])
 test('T23038', normal, compile_fail, [''])

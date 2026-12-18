@@ -154,40 +154,40 @@ eqDeBruijnExpr (D env1 e1) (D env2 e2) = go e1 e2 where
     go (Type t1)    (Type t2)        = eqDeBruijnType (D env1 t1) (D env2 t2)
     -- See Note [Alpha-equality for Coercion arguments]
     go (Coercion {}) (Coercion {}) = True
-    go (Cast e1 co1) (Cast e2 co2) = D env1 co1 == D env2 co2 && go e1 e2
+    go (Cast e1' co1) (Cast e2' co2) = D env1 co1 == D env2 co2 && go e1' e2'
     go (App f1 a1)   (App f2 a2)   = go f1 f2 && go a1 a2
-    go (Tick n1 e1) (Tick n2 e2)
+    go (Tick n1 e1'') (Tick n2 e2'')
       =  eqDeBruijnTickish (D env1 n1) (D env2 n2)
-      && go e1 e2
+      && go e1'' e2''
 
-    go (Lam b1 e1)  (Lam b2 e2)
+    go (Lam b1 e3)  (Lam b2 e4)
       =  eqDeBruijnType (D env1 (varType b1)) (D env2 (varType b2))
       && D env1 (varMultMaybe b1) == D env2 (varMultMaybe b2)
-      && eqDeBruijnExpr (D (extendCME env1 b1) e1) (D (extendCME env2 b2) e2)
+      && eqDeBruijnExpr (D (extendCME env1 b1) e3) (D (extendCME env2 b2) e4)
 
-    go (Let (NonRec v1 r1) e1) (Let (NonRec v2 r2) e2)
+    go (Let (NonRec v1 r1) e5) (Let (NonRec v2 r2) e6)
       =  go r1 r2 -- See Note [Alpha-equality for let-bindings]
-      && eqDeBruijnExpr (D (extendCME env1 v1) e1) (D (extendCME env2 v2) e2)
+      && eqDeBruijnExpr (D (extendCME env1 v1) e5) (D (extendCME env2 v2) e6)
 
-    go (Let (Rec ps1) e1) (Let (Rec ps2) e2)
+    go (Let (Rec ps1) e7) (Let (Rec ps2) e8)
       = equalLength ps1 ps2
       -- See Note [Alpha-equality for let-bindings]
       && all2 (\b1 b2 -> eqDeBruijnType (D env1 (varType b1))
                                         (D env2 (varType b2)))
               bs1 bs2
       && D env1' rs1 == D env2' rs2
-      && eqDeBruijnExpr (D env1' e1) (D env2' e2)
+      && eqDeBruijnExpr (D env1' e7) (D env2' e8)
       where
         (bs1,rs1) = unzip ps1
         (bs2,rs2) = unzip ps2
         env1' = extendCMEs env1 bs1
         env2' = extendCMEs env2 bs2
 
-    go (Case e1 b1 t1 a1) (Case e2 b2 t2 a2)
+    go (Case e9 b1 t1 a1) (Case e10 b2 t2 a2)
       | null a1   -- See Note [Empty case alternatives]
-      = null a2 && go e1 e2 && D env1 t1 == D env2 t2
+      = null a2 && go e9 e10 && D env1 t1 == D env2 t2
       | otherwise
-      = go e1 e2 && D (extendCME env1 b1) a1 == D (extendCME env2 b2) a2
+      = go e9 e10 && D (extendCME env1 b1) a1 == D (extendCME env2 b2) a2
 
     go _ _ = False
 

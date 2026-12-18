@@ -1,6 +1,5 @@
 {-# LANGUAGE RecordWildCards, MagicHash, CPP,
     UnboxedTuples, UnliftedFFITypes #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- |
 -- Execute GHCi messages.
@@ -99,7 +98,7 @@ run m = case m of
   EvalString r -> evalString r
   EvalStringToString r s -> evalStringToString r s
   EvalIO r -> evalIO r
-  MkCostCentres mod ccs -> mkCostCentres mod ccs
+  MkCostCentres mod' ccs -> mkCostCentres mod' ccs
   CostCentreStackInfo ptr -> ccsToStrings (fromRemotePtr ptr)
   NewBreakArray sz -> mkRemoteRef =<< newBreakArray sz
   SetupBreakpoint ref ix cnt -> do
@@ -176,15 +175,15 @@ evalString :: HValueRef -> IO (EvalResult String)
 evalString r = do
   io <- localRef r
   tryEval $ do
-    r <- unsafeCoerce io :: IO String
-    evaluate (force r)
+    r' <- unsafeCoerce io :: IO String
+    evaluate (force r')
 
 evalStringToString :: HValueRef -> String -> IO (EvalResult String)
 evalStringToString r str = do
   io <- localRef r
   tryEval $ do
-    r <- (unsafeCoerce io :: String -> IO String) str
-    evaluate (force r)
+    r' <- (unsafeCoerce io :: String -> IO String) str
+    evaluate (force r')
 
 -- | Process the Seq message to force a value.                       #2950
 -- If during this processing a breakpoint is hit, return
@@ -305,7 +304,7 @@ redirectInterrupts target wait = do
      m <- deRefWeak wtid
      case m of
        Nothing -> wait
-       Just target -> do throwTo target (e :: SomeException); wait
+       Just target' -> do throwTo target' (e :: SomeException); wait
 
 measureAlloc :: IO (EvalResult a) -> IO (EvalStatus a)
 measureAlloc io = do
@@ -360,14 +359,14 @@ withBreakAction opts breakMVar statusMVar mtid act
      resume_r <- mkRemoteRef resume
      apStack_r <- mkRemoteRef apStack
      ccs <- toRemotePtr <$> getCCSOf apStack
-     breakpoint <-
+     breakpoint' <-
        if is_exception
        then pure Nothing
        else do
          info_mod <- BS.packCString (Ptr info_mod#)
          info_mod_uid <- BS.packCString (Ptr info_mod_uid#)
          pure (Just (EvalBreakpoint info_mod info_mod_uid (I# infox#)))
-     putMVar statusMVar $ EvalBreak apStack_r breakpoint resume_r ccs
+     putMVar statusMVar $ EvalBreak apStack_r breakpoint' resume_r ccs
 
      -- Block until this thread is resumed (by the thread which took the
      -- `ResumeContext` from the `statusMVar`).
@@ -441,8 +440,8 @@ mkString0 bs = B.unsafeUseAsCStringLen bs $ \(cstr,len) -> do
 
 mkCostCentres :: RemotePtr () -> [(BS.ShortByteString, BS.ShortByteString)] -> IO [RemotePtr CostCentre]
 #if defined(PROFILING)
-mkCostCentres mod ccs = do
-  let c_module = fromRemotePtr $ castRemotePtr mod
+mkCostCentres mod' ccs = do
+  let c_module = fromRemotePtr $ castRemotePtr mod'
   mapM (mk_one c_module) ccs
  where
   mk_one c_module (decl_path,srcspan) = do

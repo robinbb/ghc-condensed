@@ -4,7 +4,6 @@
 {-# LANGUAGE BlockArguments #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MultiWayIf #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 module GHC.Internal.Bignum.WordArray where
 
@@ -41,9 +40,9 @@ withNewWordArray#
 withNewWordArray# sz act = case runRW# io of (# _, a #) -> a
    where
       io s =
-         case newWordArray# sz s of { (# s, mwa #) ->
-         case act mwa s          of { s ->
-         unsafeFreezeByteArray# mwa s
+         case newWordArray# sz s of { (# s', mwa #) ->
+         case act mwa s'          of { s'' ->
+         unsafeFreezeByteArray# mwa s''
          }}
 
 -- | Create two new WordArray# of the given sizes (*in Word#*) and apply the
@@ -59,12 +58,12 @@ withNewWordArray2#
 withNewWordArray2# sz1 sz2 act = case runRW# io of (# _, a #) -> a
    where
       io s =
-         case newWordArray# sz1 s of { (# s, mwa1 #) ->
-         case newWordArray# sz2 s of { (# s, mwa2 #) ->
-         case act mwa1 mwa2 s     of { s ->
-         case unsafeFreezeByteArray# mwa1 s of { (# s, wa1 #) ->
-         case unsafeFreezeByteArray# mwa2 s of { (# s, wa2 #) ->
-            (# s, (# wa1, wa2 #) #)
+         case newWordArray# sz1 s of { (# s', mwa1 #) ->
+         case newWordArray# sz2 s' of { (# s'', mwa2 #) ->
+         case act mwa1 mwa2 s''     of { s1 ->
+         case unsafeFreezeByteArray# mwa1 s1 of { (# s2, wa1 #) ->
+         case unsafeFreezeByteArray# mwa2 s2 of { (# s3, wa2 #) ->
+            (# s3, (# wa1, wa2 #) #)
          }}}}}
 
 -- | Create a new WordArray#
@@ -107,11 +106,11 @@ withNewWordArrayTrimmedMaybe# sz act = case runRW# io of (# _, a #) -> a
    where
       io s =
          case newWordArray# sz s of
-            (# s, mwa #) -> case act mwa s of
-               (# s, 0# #) -> (# s, (# (# #) | #) #)
-               (# s, _  #) -> case mwaTrimZeroes# mwa s of
-                  s -> case unsafeFreezeByteArray# mwa s of
-                     (# s, ba #) -> (# s, (# | ba #) #)
+            (# s', mwa #) -> case act mwa s' of
+               (# s'', 0# #) -> (# s'', (# (# #) | #) #)
+               (# s1, _  #) -> case mwaTrimZeroes# mwa s1 of
+                  s2 -> case unsafeFreezeByteArray# mwa s2 of
+                     (# s3, ba #) -> (# s3, (# | ba #) #)
 
 -- | Create a WordArray# from two Word#
 --
@@ -122,7 +121,7 @@ wordArrayFromWord2# :: Word# -> Word# -> WordArray#
 wordArrayFromWord2# h l   =
    withNewWordArray# 2# \mwa s ->
       case mwaWrite# mwa 0# l s of
-         s -> mwaWrite# mwa 1# h s
+         s' -> mwaWrite# mwa 1# h s'
 
 -- | Create a WordArray# from one Word#
 wordArrayFromWord# :: Word# -> WordArray#
@@ -162,7 +161,7 @@ mwaShrink# :: MutableByteArray# s -> Int# -> State# s -> State# s
 mwaShrink# _mwa 0# s = s
 mwaShrink# mwa  i  s =
    case mwaSize# mwa s of
-      (# s, n #) -> shrinkMutableByteArray# mwa (wordsToBytes# (n -# i)) s
+      (# s', n #) -> shrinkMutableByteArray# mwa (wordsToBytes# (n -# i)) s'
 
 -- | Set size
 mwaSetSize# :: MutableByteArray# s -> Int# -> State# s -> State# s
@@ -173,7 +172,7 @@ mwaSetSize# mwa n s = shrinkMutableByteArray# mwa (wordsToBytes# n) s
 mwaInitCopyShrink# :: MutableByteArray# s -> WordArray# -> State# s -> State# s
 mwaInitCopyShrink# mwa wa s =
    case mwaArrayCopy# mwa 0# wa 0# (wordArraySize# wa) s of
-      s -> mwaSetSize# mwa (wordArraySize# wa) s
+      s' -> mwaSetSize# mwa (wordArraySize# wa) s'
 
 -- | Trim ending zeroes
 mwaTrimZeroes# :: MutableByteArray# s -> State# s -> State# s
@@ -326,8 +325,8 @@ mwaSubInplaceWord# mwa ii iw s1 = case mwaSize# mwa s1 of
          go i y   s
             | isTrue# (i >=# sz) = (# s, 0# #) -- underflow
             | True = case readWordArray# mwa i s of
-               (# s1, x #) -> let !(# l,h #) = subWordC# x y
-                  in case mwaWrite# mwa i l s1 of
+               (# s1', x #) -> let !(# l,h #) = subWordC# x y
+                  in case mwaWrite# mwa i l s1' of
                      s2 -> go (i +# 1#) (int2Word# h) s2
       in go ii iw is
 
@@ -341,9 +340,9 @@ mwaTrimCompare k mwa wb s1
    , szB <- wordArraySize# wb
    =
      let
-      go i s
-         | isTrue# (i <# 0#) = (# s, EQ #)
-         | True = case readWordArray# mwa (i +# k) s of
+      go i s'
+         | isTrue# (i <# 0#) = (# s', EQ #)
+         | True = case readWordArray# mwa (i +# k) s' of
             (# s2, ai #) ->
                let bi = if isTrue# (i >=# szB)
                            then 0##
@@ -384,9 +383,9 @@ mwaAddInplaceArray mwa off wb = go 0# 0##
          | isTrue# (i ==# maxi) = mwaAddInplaceWord# mwa (i +# off) c s
          | True
          = case readWordArray# mwa (i +# off) s of
-            (# s, v #) -> case plusWord3# v (indexWordArray# wb i) c of
-               (# c', v' #) -> case writeWordArray# mwa (i +# off) v' s of
-                  s -> go (i +# 1#) c' s
+            (# s', v #) -> case plusWord3# v (indexWordArray# wb i) c of
+               (# c', v' #) -> case writeWordArray# mwa (i +# off) v' s' of
+                  s'' -> go (i +# 1#) c' s''
 
 -- | Sub array inplace (at the specified offset) in the mwa with carry propagation.
 --

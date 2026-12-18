@@ -35,8 +35,8 @@ instance Show CDoc where
     showsPrec _ CEmpty = showString "empty"
     showsPrec k (CText s) = showParen (k >= 10) (showString " text " . shows s)
     showsPrec k (CList sp ds) = showParen (k >= 10) $ (shows sp . showList ds)
-    showsPrec k (CBeside sep d1 d2) = showParen (k >= 6) $ 
-        (showsPrec 6 d1) . showString (if sep then " <+> " else " <> ") . (showsPrec 6 d2) 
+    showsPrec k (CBeside sep' d1 d2) = showParen (k >= 6) $ 
+        (showsPrec 6 d1) . showString (if sep' then " <+> " else " <> ") . (showsPrec 6 d2) 
     showsPrec k (CAbove noOvlap d1 d2) = showParen (k >= 5) $ 
         (showsPrec 5 d1) . showString (if noOvlap then " $+$ " else " $$ ") . (showsPrec 5 d2) 
     showsPrec k (CNest n d) = showParen (k >= 10) $ showString " nest " . showsPrec 10 n . showString " ". showsPrec 10 d
@@ -50,7 +50,7 @@ buildDoc :: CDoc -> Doc ()
 buildDoc CEmpty = empty
 buildDoc (CText s) = text s
 buildDoc (CList sp ds) = (listComb sp) $ map buildDoc ds
-buildDoc (CBeside sep d1 d2) = (if sep then (<+>) else (<>)) (buildDoc d1) (buildDoc d2) 
+buildDoc (CBeside sep' d1 d2) = (if sep' then (<+>) else (<>)) (buildDoc d1) (buildDoc d2) 
 buildDoc (CAbove noOvlap d1 d2) = (if noOvlap then ($+$) else ($$)) (buildDoc d1) (buildDoc d2) 
 buildDoc (CNest k d) = nest k $ buildDoc d
 

@@ -63,9 +63,9 @@ sort :: Ord a => [a] -> [a]
 sort xs = s xs (length xs)
    where
       s :: Ord b => [b] -> Int -> [b]   -- This signature is WRONG
-      s xs k = if k <= 1 then xs
+      s xs' k = if k <= 1 then xs'
                else merge (sort ys) (sort zs)
-               where (ys,zs) = init_last xs (k `div` (2::Int))
+               where (ys,zs) = init_last xs' (k `div` (2::Int))
 
 -- Defns of merge and init_last are just dummies with the correct types
 merge :: Ord a => [a] -> [a] -> [a]

@@ -70,7 +70,7 @@ data State
 callback :: Env -> Code -> Stack -> Stack
 callback env code stk
       = case eval (State { env = env, stack = stk, code = code}) of
-             Pure stk -> stk
+             Pure stk' -> stk'
 
 {-# SPECIALIZE eval ::  State -> Pure Stack #-}
 {-# SPECIALIZE eval ::  State -> IO Stack #-}
@@ -204,10 +204,10 @@ doPrimOp (Surface_Obj fn) _ (VClosure env code:stk)
         -- The most general case
         call i r1 r2 =
           case callback env code [VReal r2,VReal r1,VInt i] of
-             [VReal r3,VReal r2,VReal r1,VPoint c1 c2 c3]
-                 -> prop (color c1 c2 c3) r1 r2 r3
-             stk -> error ("callback failed: incorrectly typed return arguments"
-                         ++ show stk)
+             [VReal r3,VReal r2',VReal r1',VPoint c1 c2 c3]
+                 -> prop (color c1 c2 c3) r1' r2' r3
+             stk' -> error ("callback failed: incorrectly typed return arguments"
+                         ++ show stk')
 
 doPrimOp (Real_Int fn) _ (VReal r1:stk)
   = return ((VInt (fn r1)) : stk)
@@ -302,7 +302,7 @@ doAllOp primOp op stk = doPrimOp primOp op stk -- call the purely functional ope
 absapply :: Env -> Code -> Stack -> Maybe Stack
 absapply env code stk =
      case runAbs (eval (State env stk code)) 100 of
-       AbsState stk _ -> Just stk
+       AbsState stk' _ -> Just stk'
        AbsFail _      -> Nothing
 
 newtype Abs a   = Abs { runAbs :: Int -> AbsState a }

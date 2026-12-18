@@ -244,8 +244,8 @@ isTopLvl (Level 0 0) = True
 isTopLvl _           = False
 
 instance Outputable Level where
-  ppr (Level maj min)
-    = hcat [ char '<', int maj, char ',', int min, char '>' ]
+  ppr (Level maj min')
+    = hcat [ char '<', int maj, char ',', int min', char '>' ]
 
 instance Eq Level where
   (Level maj1 min1) == (Level maj2 min2) = maj1 == maj2 && min1 == min2
@@ -425,10 +425,10 @@ lvlApp env orig_expr ((_,AnnVar fn), args)
     -- (n_val_args - arity) value arguments.
     (lapp, rargs) = left (n_val_args - arity) orig_expr []
 
-    left 0 e               rargs = (e, rargs)
-    left n (_, AnnApp f a) rargs
-       | isValArg (deAnnotate a) = left (n-1) f (a:rargs)
-       | otherwise               = left n     f (a:rargs)
+    left 0 e               rargs'' = (e, rargs'')
+    left n (_, AnnApp f a) rargs1
+       | isValArg (deAnnotate a) = left (n-1) f (a:rargs1)
+       | otherwise               = left n     f (a:rargs1)
     left _ _ _                   = panic "GHC.Core.Opt.SetLevels.lvlExpr.left"
 
 lvlApp env _ (fun, args)
@@ -461,7 +461,7 @@ lvlCase env scrut_fvs scrut' case_bndr ty alts
        ; return (Case scrut' (TB case_bndr' (FloatMe dest_lvl)) ty' [alt']) }
 
   | otherwise     -- Stays put
-  = do { let (alts_env1, case_bndr') = case substAndLvlBndrs NonRecursive env incd_lvl [case_bndr] of { (alts_env1, [case_bndr']) -> (alts_env1, case_bndr'); _ -> panic "lvlCase: unexpected value" }
+  = do { let (alts_env1, case_bndr') = case substAndLvlBndrs NonRecursive env incd_lvl [case_bndr] of { (alts_env1', [case_bndr'']) -> (alts_env1', case_bndr''); _ -> panic "lvlCase: unexpected value" }
              alts_env = extendCaseBndrEnv alts_env1 case_bndr scrut'
        ; alts' <- mapM (lvl_alt alts_env) alts
        ; return (Case scrut' case_bndr' ty' alts') }
@@ -720,7 +720,7 @@ lvlMFE env strict_ctxt ann_expr
                  -- cast using 'mkCanonicalCo'.
                  -- See Note [The canonical type of a RuntimeRep] in GHC.Core.Make.Box.
                  canon_co = mkCanonicalCo expr_ty  -- expr_ty ~R# fld_ty
-                 (bx_bndr, ubx_bndr, fld_bndr) = case mkTemplateLocals [box_ty, expr_ty, fld_ty] of { [bx_bndr, ubx_bndr, fld_bndr] -> (bx_bndr, ubx_bndr, fld_bndr); _ -> panic "box_and_float: unexpected value" }
+                 (bx_bndr, ubx_bndr, fld_bndr) = case mkTemplateLocals [box_ty, expr_ty, fld_ty] of { [bx_bndr', ubx_bndr', fld_bndr'] -> (bx_bndr', ubx_bndr', fld_bndr'); _ -> panic "box_and_float: unexpected value" }
                  l1r       = incMinorLvlFrom rhs_env
                  float_rhs = mkLams abs_vars_w_lvls $
                              Case expr1 (stayPut l1r ubx_bndr) box_ty
@@ -1138,13 +1138,13 @@ annotateBotStr :: Id -> Arity -> Maybe (Arity, DmdSig, CprSig) -> Id
 -- bottoming information right now
 --
 -- n_extra are the number of extra value arguments added during floating
-annotateBotStr id n_extra mb_bot_str
+annotateBotStr id' n_extra mb_bot_str
   | Just (arity, str_sig, cpr_sig) <- mb_bot_str
-  = id `setIdArity`  (arity + n_extra)
+  = id' `setIdArity`  (arity + n_extra)
        `setIdDmdSig` prependArgsDmdSig n_extra str_sig
        `setIdCprSig` prependArgsCprSig n_extra cpr_sig
   | otherwise
-  = id
+  = id'
 
 notWorthFloating :: CoreExpr -> [Var] -> Bool
 --  See Note [notWorthFloating]
@@ -1160,21 +1160,21 @@ notWorthFloating e abs_vars
     go (Lit lit) n         = (n==0)                 -- See (NWF1b)
                               && litIsTrivial lit   -- See (NWF1a)
     go (Type {}) _         = True
-    go (Tick t e) n        = not (tickishIsCode t) && go e n
-    go (Cast e _) n        = n==0 || go e n     -- See (NWF3)
+    go (Tick t e') n        = not (tickishIsCode t) && go e' n
+    go (Cast e'' _) n        = n==0 || go e'' n     -- See (NWF3)
     go (Coercion {}) _     = True
-    go (App e arg) n
-       | Type {} <- arg    = go e n    -- Just types, not coercions (NWF2)
-       | exprIsTrivial arg = go e (n+1)
-       | otherwise         = n==0 && exprIsUnaryClassFun e
+    go (App e1 arg) n
+       | Type {} <- arg    = go e1 n    -- Just types, not coercions (NWF2)
+       | exprIsTrivial arg = go e1 (n+1)
+       | otherwise         = n==0 && exprIsUnaryClassFun e1
                              -- (f non-triv) is worth floating,
                              -- unless if is a unary class fun
-    go (Case e b _ as) _
+    go (Case e2 b _ as) _
       -- Do not float the `case` part of trivial cases (NWF3)
       -- We'll have a look at the RHS when we get there
       | null as
       = True   -- See Note [Empty case is trivial]
-      | Just {} <- isUnsafeEqualityCase e b as
+      | Just {} <- isUnsafeEqualityCase e2 b as
       = True   -- See (U2) of Note [Implementing unsafeCoerce] in base:Unsafe.Coerce
       | otherwise
       = False
@@ -1286,7 +1286,7 @@ lvlBind env (AnnNonRec bndr rhs)
   = -- No float
     do { rhs' <- lvlRhs env NonRecursive is_bot_lam mb_join_arity rhs
        ; let  bind_lvl        = incMinorLvl (le_ctxt_lvl env)
-              (env', bndr') = case substAndLvlBndrs NonRecursive env bind_lvl [bndr] of { (env', [bndr']) -> (env', bndr'); _ -> panic "lvlBind: unexpected value" }
+              (env', bndr') = case substAndLvlBndrs NonRecursive env bind_lvl [bndr] of { (env'', [bndr'']) -> (env'', bndr''); _ -> panic "lvlBind: unexpected value" }
        ; return (NonRec bndr' rhs', env') }
 
   -- Otherwise we are going to float
@@ -1391,7 +1391,7 @@ lvlBind env (AnnRec pairs)
                       -- function in a Rec, and we don't much care what
                       -- happens to it.  False is simple!
 
-    do_rhs env (_,rhs) = lvlFloatRhs abs_vars dest_lvl env Recursive
+    do_rhs env'' (_,rhs) = lvlFloatRhs abs_vars dest_lvl env'' Recursive
                                      is_bot NotJoinPoint
                                      rhs
 
@@ -1808,10 +1808,10 @@ maxIn include_tyvars env@(LE { le_subst = subst, le_env = id_env }) in_var lvl
       Nothing            -> maxOut env in_var lvl
       Just (abs_vars, _) -> foldr max_out lvl abs_vars
           where
-            max_out out_var lvl
+            max_out out_var lvl'
               | isTyVar out_var && not include_tyvars
-                          = lvl
-              | otherwise = maxOut env out_var lvl
+                          = lvl'
+              | otherwise = maxOut env out_var lvl'
 
   | include_tyvars -- TyVars
   = case lookupTyVar subst in_var of
@@ -1882,11 +1882,11 @@ newPolyBndrs dest_lvl
             bndr_prs  = bndrs `zip` new_bndrs
             env' = env { le_lvl_env = addLvls dest_lvl lvl_env new_bndrs
                        , le_subst   = foldl' add_subst subst   bndr_prs
-                       , le_env     = foldl' add_id    id_env  bndr_prs }
+                       , le_env     = foldl' add_id'    id_env  bndr_prs }
       ; return (env', new_bndrs) }
   where
-    add_subst env (v, v') = extendIdSubst env v (mkVarApps (Var v') abs_vars)
-    add_id    env (v, v') = extendVarEnv env v ((v':abs_vars), mkVarApps (Var v') abs_vars)
+    add_subst env'' (v, v') = extendIdSubst env'' v (mkVarApps (Var v') abs_vars)
+    add_id'    env1 (v, v') = extendVarEnv env1 v ((v':abs_vars), mkVarApps (Var v') abs_vars)
 
     mk_poly_bndr bndr uniq = transferPolyIdInfo bndr abs_vars $ -- Note [transferPolyIdInfo] in GHC.Types.Id
                              transfer_join_info bndr $
@@ -1918,7 +1918,7 @@ newLvlVar lvld_rhs join_arity_maybe
     de_tagged_rhs = deTagExpr lvld_rhs
     rhs_ty        = exprType de_tagged_rhs
 
-    mk_id uniq rhs_ty = mkSysLocal (mkFastString "lvl") uniq ManyTy rhs_ty
+    mk_id uniq rhs_ty' = mkSysLocal (mkFastString "lvl") uniq ManyTy rhs_ty'
 
 -- | Clone the binders bound by a single-alternative case.
 cloneCaseBndrs :: LevelEnv -> Level -> [Var] -> LvlM (LevelEnv, [Var])

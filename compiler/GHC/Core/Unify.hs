@@ -1163,11 +1163,11 @@ niFixSubst in_scope tenv
     subst = foldl' add_free_tv tenv_subst free_tvs
 
     add_free_tv :: Subst -> TyVar -> Subst
-    add_free_tv subst tv
-      | isTyVar tv = extendTvSubst subst tv (mkTyVarTy tv')
-      | otherwise  = subst  -- Ignore free coercion variables
+    add_free_tv subst' tv
+      | isTyVar tv = extendTvSubst subst' tv (mkTyVarTy tv')
+      | otherwise  = subst'  -- Ignore free coercion variables
      where
-        tv' = updateTyVarKind (substTy subst) tv
+        tv' = updateTyVarKind (substTy subst') tv
 
 {-
 ************************************************************************
@@ -1824,11 +1824,11 @@ uVarOrFam env ty1 ty2 kco
     -- LHS is a type variable
     -- The sequence of tests is very similar to go_tv
     go :: SwapFlag -> UMState -> CanEqLHS -> InType -> OutCoercion -> UM ()
-    go swapped substs lhs@(TyVarLHS tv1) ty2 kco
+    go swapped substs lhs@(TyVarLHS tv1) ty2' kco'
       | Just ty1' <- lookupVarEnv (um_tv_env substs) tv1'
       = -- We already have a substitution for tv1
-        if | Unifying <- um_unif env              -> unify_ty env ty1' ty2 kco
-           | (ty1' `mkCastTy` kco) `tcEqType` ty2 -> return ()
+        if | Unifying <- um_unif env              -> unify_ty env ty1' ty2' kco'
+           | (ty1' `mkCastTy` kco') `tcEqType` ty2' -> return ()
            | otherwise                            -> surelyApart
            -- Unifying: recurse into unify_ty
            -- Matching: we /don't/ want to just recurse here, because the range of
@@ -1846,11 +1846,11 @@ uVarOrFam env ty1 ty2 kco
 
       -- If we are matching or unifying a ~ a, take care
       -- See Note [Self-substitution when unifying or matching]
-      | TyVarTy tv2 <- ty2
+      | TyVarTy tv2 <- ty2'
       , let tv2' = umRnOccR env tv2
       , tv1' == tv2'
       = if | Unifying <- um_unif env -> return ()
-           | tv1_is_bindable         -> extendTvEnv tv1' ty2
+           | tv1_is_bindable         -> extendTvEnv tv1' ty2'
            | otherwise               -> return ()
 
       | tv1_is_bindable
@@ -1867,16 +1867,16 @@ uVarOrFam env ty1 ty2 kco
       -- e.g.   beta ~ F beta Int  occurs check; but MaybeApart after swapping
       | Unifying   <- um_unif env
       , NotSwapped <- swapped  -- If we have swapped already, don't do so again
-      , Just lhs2  <- canEqLHS_maybe ty2
-      = go IsSwapped substs lhs2 (mkTyVarTy tv1) (mkSymCo kco)
+      , Just lhs2  <- canEqLHS_maybe ty2'
+      = go IsSwapped substs lhs2 (mkTyVarTy tv1) (mkSymCo kco')
 
       | occurs_check = maybeApart MARInfinite   -- Occurs check
       | otherwise    = surelyApart
 
       where
         tv1'            = umRnOccL env tv1
-        ty2_fvs         = tyCoVarsOfType ty2
-        rhs             = ty2 `mkCastTy` mkSymCo kco
+        ty2_fvs         = tyCoVarsOfType ty2'
+        rhs             = ty2' `mkCastTy` mkSymCo kco'
         tv1_is_bindable | not (tv1' `elemVarSet` foralld_tvs)
                           -- tv1' is not forall-bound, but tv1 can still differ
                           -- from tv1; see Note [Cloning the template binders]
@@ -1896,27 +1896,27 @@ uVarOrFam env ty1 ty2 kco
     -----------------------------
     -- LHS is a saturated type-family application
     -- Invariant: ty2 is not a TyVarTy
-    go swapped substs lhs@(TyFamLHS tc1 tys1) ty2 kco
+    go swapped substs lhs@(TyFamLHS tc1 tys1) ty2'' kco''
       -- Check if we have an existing substitution for the LHS; if so, recurse
       -- But not under a forall; see (ATF3) in Note [Apartness and type families]
       -- Hence the RnEnv2 is empty
       | not under_forall
       , Just ty1' <- lookupFamEnv (um_fam_env substs) tc1 tys1
-      = if | Unifying <- um_unif env              -> unify_ty env ty1' ty2 kco
+      = if | Unifying <- um_unif env              -> unify_ty env ty1' ty2'' kco''
            -- Below here we are matching
            -- The return () case deals with:
            --    Template:   (F a)..(F a)
            --    Target:     (F b)..(F b)
            -- This should match! With [a :-> b]
-           | (ty1' `mkCastTy` kco) `tcEqType` ty2 -> return ()
+           | (ty1' `mkCastTy` kco'') `tcEqType` ty2'' -> return ()
            | otherwise                            -> maybeApart MARTypeFamily
 
       -- Check for equality  F tys1 ~ F tys2
       -- Very important that this can happen under a forall, so that we
       -- successfully match  (forall a. F a) ~ (forall b. F b)  See (ATF9-2)
-      | Just (tc2, tys2) <- isSatTyFamApp ty2
+      | Just (tc2, tys2) <- isSatTyFamApp ty2''
       , tc1 == tc2
-      = go_fam_fam substs tc1 tys1 tys2 kco
+      = go_fam_fam substs tc1 tys1 tys2 kco''
 
       -- If we are under a forall, just give up
       -- see (ATF3) and (ATF5) in Note [Apartness and type families]
@@ -1941,19 +1941,19 @@ uVarOrFam env ty1 ty2 kco
       -- (Only worth doing this if we are not under a forall.)
       | Unifying   <- um_unif env
       , NotSwapped <- swapped
-      , Just lhs2  <- canEqLHS_maybe ty2
-      = go IsSwapped substs lhs2 (mkTyConApp tc1 tys1) (mkSymCo kco)
+      , Just lhs2  <- canEqLHS_maybe ty2''
+      = go IsSwapped substs lhs2 (mkTyConApp tc1 tys1) (mkSymCo kco'')
 
       | otherwise   -- See (ATF5) in Note [Apartness and type families]
       = surelyApart
 
       where
-        rhs = ty2 `mkCastTy` mkSymCo kco
+        rhs = ty2'' `mkCastTy` mkSymCo kco''
 
     -----------------------------
     -- go_fam_fam: LHS and RHS are both saturated type-family applications,
     --             for the same type-family F
-    go_fam_fam substs tc tys1 tys2 kco
+    go_fam_fam substs tc tys1 tys2 kco1
        -- Decompose (F tys1 ~ F tys2): (ATF9)
        -- Use injectivity information of F: (ATF10)
        -- But first bind the type-fam if poss: (ATF11)
@@ -1985,8 +1985,8 @@ uVarOrFam env ty1 ty2 kco
          | otherwise
          = return ()
 
-       rhs1 = mkTyConApp tc tys2 `mkCastTy` mkSymCo kco
-       rhs2 = mkTyConApp tc tys1 `mkCastTy` kco
+       rhs1 = mkTyConApp tc tys2 `mkCastTy` mkSymCo kco1
+       rhs2 = mkTyConApp tc tys1 `mkCastTy` kco1
 
 
 uOccursCheck :: UMState
@@ -1999,35 +1999,35 @@ uOccursCheck (UMState { um_tv_env = tv_env, um_fam_env = fam_env }) bvs lhs ty
   where
     go :: TyCoVarSet   -- Bound by enclosing foralls; see (OCU1)
        -> Type -> Bool
-    go bvs ty | Just ty' <- coreView ty = go bvs ty'
-    go bvs (TyVarTy tv) | Just ty' <- lookupVarEnv tv_env tv
-                        = go bvs ty'
+    go bvs' ty'' | Just ty' <- coreView ty'' = go bvs' ty'
+    go bvs'' (TyVarTy tv) | Just ty' <- lookupVarEnv tv_env tv
+                        = go bvs'' ty'
                         | TyVarLHS tv' <- lhs, tv==tv'
                         = True
                         | otherwise
-                        = go bvs (tyVarKind tv)
-    go bvs (AppTy ty1 ty2)           = go bvs ty1 || go bvs ty2
+                        = go bvs'' (tyVarKind tv)
+    go bvs1 (AppTy ty1 ty2)           = go bvs1 ty1 || go bvs1 ty2
     go _   (LitTy {})                = False
-    go bvs (FunTy _ w arg res)       = go bvs w || go bvs arg || go bvs res
-    go bvs (TyConApp tc tys)         = go_tc bvs tc tys
+    go bvs2 (FunTy _ w arg res)       = go bvs2 w || go bvs2 arg || go bvs2 res
+    go bvs3 (TyConApp tc tys)         = go_tc bvs3 tc tys
 
-    go bvs (ForAllTy (Bndr tv _) ty)
-      = go bvs (tyVarKind tv) ||
+    go bvs4 (ForAllTy (Bndr tv _) ty3)
+      = go bvs4 (tyVarKind tv) ||
         (case lhs of
            TyVarLHS tv' | tv==tv'   -> False  -- Shadowing
-                        | otherwise -> go (bvs `extendVarSet` tv) ty
+                        | otherwise -> go (bvs4 `extendVarSet` tv) ty3
            TyFamLHS {} -> False)  -- Lookups don't happen under a forall
 
-    go bvs (CastTy ty  _co) = go bvs ty  -- ToDo: should we worry about `co`?
+    go bvs5 (CastTy ty4  _co) = go bvs5 ty4  -- ToDo: should we worry about `co`?
     go _   (CoercionTy _co) = False      -- ToDo: should we worry about `co`?
 
-    go_tc bvs tc tys
-      | isEmptyVarSet bvs   -- Never look up in um_fam_env under a forall (ATF3)
+    go_tc bvs6 tc tys
+      | isEmptyVarSet bvs6   -- Never look up in um_fam_env under a forall (ATF3)
       , isTypeFamilyTyCon tc
       , Just ty' <- lookupFamEnv fam_env tc (take arity tys)
              -- NB: we look up /un-substituted/ types;
              -- See Note [Shortcomings of the apartness test]
-      = go bvs ty' || any (go bvs) (drop arity tys)
+      = go bvs6 ty' || any (go bvs6) (drop arity tys)
 
       | TyFamLHS tc' tys' <- lhs
       , tc == tc'
@@ -2036,7 +2036,7 @@ uOccursCheck (UMState { um_tv_env = tv_env, um_fam_env = fam_env }) bvs lhs ty
       = True
 
       | otherwise
-      = any (go bvs) tys
+      = any (go bvs6) tys
       where
         arity = tyConArity tc
 
@@ -2180,8 +2180,8 @@ initUM :: TvSubstEnv  -- subst to extend
        -> UnifyResultM (TvSubstEnv, CvSubstEnv)
 initUM subst_env cv_subst_env um
   = case unUM um state of
-      Unifiable (state, _)    -> Unifiable (get state)
-      MaybeApart r (state, _) -> MaybeApart r (get state)
+      Unifiable (state', _)    -> Unifiable (get state')
+      MaybeApart r (state'', _) -> MaybeApart r (get state'')
       SurelyApart             -> SurelyApart
   where
     state = UMState { um_tv_env = subst_env
@@ -2393,8 +2393,8 @@ ty_co_match menv subst ty1 (AppCo co2 arg2) _lkco _rkco
        -- yes, the one from Type, not TcType; this is for coercion optimization
   = ty_co_match_app menv subst ty1a [ty1b] co2 [arg2]
 
-ty_co_match menv subst (TyConApp tc1 tys) (TyConAppCo _ tc2 cos) _lkco _rkco
-  = ty_co_match_tc menv subst tc1 tys tc2 cos
+ty_co_match menv subst (TyConApp tc1 tys) (TyConAppCo _ tc2 cos') _lkco _rkco
+  = ty_co_match_tc menv subst tc1 tys tc2 cos'
 
 ty_co_match menv subst (FunTy { ft_mult = w, ft_arg = ty1, ft_res = ty2 })
             (FunCo { fco_mult = co_w, fco_arg = co1, fco_res = co2 }) _lkco _rkco

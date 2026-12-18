@@ -77,8 +77,8 @@ delete (Fork left (k,v) right) key
    | key == k  =  graft left right
    | key >  k  =  Fork left (k,v) (delete right key)
    where
-   graft left Empty = left
-   graft left right = Fork left e right' where (e,right') = leftmost right
+   graft left' Empty = left'
+   graft left'' right'' = Fork left'' e right' where (e,right') = leftmost right''
    leftmost (Fork Empty e r) = (e,r)
    leftmost (Fork l e r) = (e2, Fork l' e r)  where (e2,l') = leftmost l
    leftmost _ = error "leftmost: unexpected argument"
@@ -103,10 +103,10 @@ enterList (Fork left e right) es  =  Fork left' e right'  where
 
 updateList t es = balance (mergeKey (entries t) (unique (sortKey es))) where
    balance [] = Empty
-   balance es = Fork left (es!!m) right where
-      left  =  balance (take m es)
-      right  =  balance (drop (m+1) es)
-      m  =  length es `div` 2
+   balance es' = Fork left (es'!!m) right where
+      left  =  balance (take m es')
+      right  =  balance (drop (m+1) es')
+      m  =  length es' `div` 2
    unique [] = []
    unique [e] = [e]
    unique ((k1,v1):(k2,v2):res) =

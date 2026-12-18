@@ -19,9 +19,9 @@ main = do
   showPossibleException (hClose h)
         -- this should succeed (checking that the lock on the file has
         -- been released:
-  h <- openFile "hClose002.tmp" ReadMode
-  showPossibleException (hClose h)
-  showPossibleException (hClose h)
+  h' <- openFile "hClose002.tmp" ReadMode
+  showPossibleException (hClose h')
+  showPossibleException (hClose h')
 
 showPossibleException :: IO () -> IO ()
 showPossibleException f = do e <- try f

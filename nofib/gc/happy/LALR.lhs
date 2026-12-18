@@ -86,7 +86,7 @@ using a memo table so that no work is repeated.
 > closure0 g closureOfNT set = Set.fold addRules Set.empty set
 >    where
 >       fst_term = first_term g
->       addRules rule set = Set.union (Set.fromList (rule : closureOfRule rule)) set
+>       addRules rule set' = Set.union (Set.fromList (rule : closureOfRule rule)) set'
 >
 >       closureOfRule (rule,dot) =
 >           case findRule g rule dot of
@@ -119,7 +119,7 @@ Generating the closure of a set of LR(1) items
 >                           let terms = unionMap
 >                                               (\a -> first (beta ++ [a])) as
 >                           in
->                           [ (rule,0,terms) | rule <- lookupProdsOfName g b ]
+>                           [ (rule',0,terms) | rule' <- lookupProdsOfName g b ]
 >                       _ -> []
 >                   }
 
@@ -244,19 +244,19 @@ Unfortunately, the code's a little opaque.
 >                   [Set Lr0Item])
 >               -> (Int, [[(Name,Int)]], [Set Lr0Item])
 >
->       numberSets [] (i,gotos,newSets) = (i,([]:gotos),newSets)
->       numberSets ((x,gotoix):rest) (i,g:gotos,newSets)
+>       numberSets [] (i,gotos',newSets') = (i,([]:gotos'),newSets')
+>       numberSets ((x,gotoix):rest) (i,g':gotos',newSets')
 >          = numberSets rest
->               (case indexInto 0 gotoix (itemSets ++ reverse newSets) of
->                       Just j  -> (i,  ((x,j):g):gotos, newSets)
->                       Nothing -> (i+1,((x,i):g):gotos, gotoix:newSets))
+>               (case indexInto 0 gotoix (itemSets ++ reverse newSets') of
+>                       Just j  -> (i,  ((x,j):g'):gotos', newSets')
+>                       Nothing -> (i+1,((x,i):g'):gotos', gotoix:newSets'))
 >       numberSets _ _ = error "numberSets: unexpected arguments"
 
 Finally, do some fiddling around to get this all in the form we want.
 
 >       intgotos :: [[(Name,Int)]]
 >       newNewSets  :: [Set Lr0Item]
->       (intgotos, newNewSets) = (\case { (_, ([]:intgotos), newNewSets) -> (intgotos, newNewSets); _ -> error "addItems: unexpected value" }) $
+>       (intgotos, newNewSets) = (\case { (_, ([]:intgotos'), newNewSets') -> (intgotos', newNewSets'); _ -> error "addItems: unexpected value" }) $
 >               foldr numberSets (length newOldSets, [[]], []) gotos
 
 > indexInto :: Eq a => Int -> a -> [a] -> Maybe Int
@@ -286,10 +286,10 @@ calcLookaheads pass.
 >     (s,p) = unzip (zipWith propLASet sets [0..])
 
 >     propLASet :: (Set Lr0Item, [(Name, Int)]) -> Int -> ([(Int, Lr0Item, Set Name)],(Int,[(Lr0Item, Int, Lr0Item)]))
->     propLASet (set,goto) i = (start_spont ++ concat s, (i, concat p))
+>     propLASet (set,goto) i = (start_spont ++ concat s', (i, concat p'))
 >       where
 
->         (s,p) = unzip (map propLAItem (Set.toAscList set))
+>         (s',p') = unzip (map propLAItem (Set.toAscList set))
 
 >         -- spontaneous EOF lookaheads for each start state & rule...
 >         start_info :: [(String, Name, Name, Bool)]
@@ -309,24 +309,24 @@ calcLookaheads pass.
 
 >               spontaneous :: [(Int, Lr0Item, Set Name)]
 >               spontaneous = concat [
->                (case findRule gram rule dot of
+>                (case findRule gram rule' dot' of
 >                    Nothing -> []
 >                    Just x  -> case lookup x goto of
 >                                 Nothing -> error "spontaneous"
 >                                 Just k  ->
 >                                       case Set.filter (/= dummyTok) ts of
 >                                          ts' | Set.null ts' -> []
->                                              | otherwise -> [(k, (rule, dot+1), ts')])
->                       | (rule,dot,ts) <- j ]
+>                                              | otherwise -> [(k, (rule', dot'+1), ts')])
+>                       | (rule',dot',ts) <- j ]
 
 >               propagated :: [(Lr0Item, Int, Lr0Item)]
 >               propagated = concat [
->                (case findRule gram rule dot of
+>                (case findRule gram rule' dot' of
 >                    Nothing -> []
 >                    Just x  -> case lookup x goto of
 >                                 Nothing -> error "propagated"
->                                 Just k  -> [(item, k, (rule, dot+1))])
->                       | (rule,dot,ts) <- j, dummyTok `elem` (Set.toAscList ts) ]
+>                                 Just k  -> [(item, k, (rule', dot'+1))])
+>                       | (rule',dot',ts) <- j, dummyTok `elem` (Set.toAscList ts) ]
 
 The lookahead for a start rule depends on whether it was declared
 with %name or %partial: a %name parser is assumed to parse the whole
@@ -349,38 +349,38 @@ Special version using a mutable array:
 
 > calcLookaheads n_states spont prop
 >       = runST (do
->           array <- newArray (0,n_states) []
->           propagate array (foldr fold_lookahead [] spont)
->           freeze array
+>           array' <- newArray (0,n_states) []
+>           propagate array' (foldr fold_lookahead [] spont)
+>           freeze array'
 >       )
 
 >   where
 >       propagate :: STArray s Int [(Lr0Item, Set Name)]
 >                        -> [(Int, Lr0Item, Set Name)] -> ST s ()
 >       propagate _ []  = return ()
->       propagate array new = do
+>       propagate array' new = do
 >               let
 >                  items = [ (i,item'',s) | (j,item,s) <- new,
 >                                           (item',i,item'') <- prop ! j,
 >                                           item == item' ]
->               new_new <- get_new array items []
->               add_lookaheads array new
->               propagate array new_new
+>               new_new <- get_new array' items []
+>               add_lookaheads array' new
+>               propagate array' new_new
 
 This function is needed to merge all the (set_no,item,name) triples
 into (set_no, item, set name) triples.  It can be removed when we get
 the spontaneous lookaheads in the right form to begin with (ToDo).
 
 > add_lookaheads _ [] = return ()
-> add_lookaheads array ((i,item,s) : lookaheads) = do
->       las <- readArray array i
->       writeArray array i (add_lookahead item s las)
->       add_lookaheads array lookaheads
+> add_lookaheads array' ((i,item,s) : lookaheads) = do
+>       las <- readArray array' i
+>       writeArray array' i (add_lookahead item s las)
+>       add_lookaheads array' lookaheads
 
 > get_new _ [] new = return new
-> get_new array (l@(i,_,_):las) new = do
->       state_las <- readArray array i
->       get_new array las (get_new' l state_las new)
+> get_new array' (l@(i,_,_):las) new = do
+>       state_las <- readArray array' i
+>       get_new array' las (get_new' l state_las new)
 
 > add_lookahead :: Lr0Item -> Set Name -> [(Lr0Item,Set Name)] ->
 >                       [(Lr0Item,Set Name)]

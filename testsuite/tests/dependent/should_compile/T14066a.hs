@@ -69,22 +69,22 @@ x _ = Proxy
 
 
 f2 :: forall b. b -> Proxy Maybe
-f2 x = fstOf3 y :: Proxy Maybe
+f2 v = fstOf3 y :: Proxy Maybe
   where
     y :: (Proxy a, Proxy c, b)
-    y = (Proxy, Proxy, x)
+    y = (Proxy, Proxy, v)
 
-fstOf3 (x, _, _) = x
+fstOf3 (v, _, _) = v
 
 f3 :: forall b. b -> Proxy Maybe
-f3 x = fst y :: Proxy Maybe
+f3 v = fst y :: Proxy Maybe
   where
     y :: (Proxy a, b)
-    y = (Proxy, x)
+    y = (Proxy, v)
 
 -- cf. dependent/should_fail/T14066h. Here, y's type does *not* capture any variables,
 -- so it is generalized, even with MonoLocalBinds.
-f4 x = (fst y :: Proxy Int, fst y :: Proxy Maybe)
+f4 v = (fst y :: Proxy Int, fst y :: Proxy Maybe)
   where
     y :: (Proxy a, Int)
-    y = (Proxy, x)
+    y = (Proxy, v)

@@ -31,13 +31,13 @@ passTheParcel n = do
   pipes@(p1 : rest) <- forM [0..n-1] $ \_ -> createPipe
   rs@((_,tid1) : _) <- forM (pipes `zip` (rest ++ [p1])) $ \((readfd, _), (_, writefd)) -> do
     let
-      read = fdRead readfd $ fromIntegral 1
+      read' = fdRead readfd $ fromIntegral 1
       write = fdWrite writefd
     mv <- newEmptyMVar
     tid <- forkIO $ let
       loop = flip catch (\(_ :: IOException) -> pure ()) $ forever $ do
         threadWaitRead readfd
-        (s, _) <- read
+        (s, _) <- read'
         threadWaitWrite writefd
         write s
       cleanup = do
@@ -60,13 +60,13 @@ main = do
   setLocaleEncoding latin1 -- fdRead and fdWrite depend on the current locale
   [n,q,t,z] <- fmap (fmap read) getArgs
   cleanup_ptp <- passTheParcel z
-  t <- forkIO $ do
+  t' <- forkIO $ do
     forM_ (cycle ([n,n-1..1] ++ [2..n-1])) $ \m -> do
       setNumCapabilities m
       threadDelay t
   printf "%d\n" (nqueens q)
   cleanup_ptp
-  killThread t
+  killThread t'
       -- If we don't kill the child thread, it might be about to
       -- call setNumCapabilities() in C when the main thread exits,
       -- and chaos can ensue.  See #12038

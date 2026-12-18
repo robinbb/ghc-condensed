@@ -4,7 +4,6 @@
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -108,7 +107,7 @@ import Text.Parsec.Pos
 import Text.Parsec.Error
 
 unknownError :: State s u -> ParseError
-unknownError state        = newErrorUnknown (statePos state)
+unknownError state'        = newErrorUnknown (statePos state')
 
 sysUnExpectError :: String -> SourcePos -> Reply s u a
 sysUnExpectError msg pos  = Error (newErrorMessage (SysUnExpect msg) pos)
@@ -307,8 +306,8 @@ parserBind m k
   = ParsecT $ \s cok cerr eok eerr ->
     let
         -- consumed-okay case for m
-        mcok x s err
-          | errorIsUnknown err = unParser (k x) s cok cerr cok cerr
+        mcok x s' err
+          | errorIsUnknown err = unParser (k x) s' cok cerr cok cerr
           | otherwise =
             let
                  -- if (k x) consumes, those go straight up
@@ -317,25 +316,25 @@ parserBind m k
 
                  -- if (k x) doesn't consume input, but is okay,
                  -- we still return in the consumed continuation
-                 peok x s err' = cok x s (mergeError err err')
+                 peok x' s'' err' = cok x' s'' (mergeError err err')
 
                  -- if (k x) doesn't consume input, but errors,
                  -- we return the error in the 'consumed-error'
                  -- continuation
                  peerr err' = cerr (mergeError err err')
-            in  unParser (k x) s pcok pcerr peok peerr
+            in  unParser (k x) s' pcok pcerr peok peerr
 
         -- empty-ok case for m
-        meok x s err
-          | errorIsUnknown err = unParser (k x) s cok cerr eok eerr
+        meok x s1 err
+          | errorIsUnknown err = unParser (k x) s1 cok cerr eok eerr
           | otherwise =
             let
                 -- in these cases, (k x) can return as empty
                 pcok = cok
-                peok x s err' = eok x s (mergeError err err')
+                peok x'' s2 err' = eok x'' s2 (mergeError err err')
                 pcerr = cerr
                 peerr err' = eerr (mergeError err err')
-            in  unParser (k x) s pcok pcerr peok peerr
+            in  unParser (k x) s1 pcok pcerr peok peerr
         -- consumed-error case for m
         mcerr = cerr
 
@@ -348,7 +347,7 @@ parserBind m k
 mergeErrorReply :: ParseError -> Reply s u a -> Reply s u a
 mergeErrorReply err1 reply -- XXX where to put it?
     = case reply of
-        Ok x state err2 -> Ok x state (mergeError err1 err2)
+        Ok x state' err2 -> Ok x state' (mergeError err1 err2)
         Error err2      -> Error (mergeError err1 err2)
 
 parserFail :: String -> ParsecT s u m a
@@ -427,9 +426,9 @@ label p msg
 labels :: ParsecT s u m a -> [String] -> ParsecT s u m a
 labels p msgs =
     ParsecT $ \s cok cerr eok eerr ->
-    let eok' x s' error = eok x s' $ if errorIsUnknown error
-                  then error
-                  else setExpectErrors error msgs
+    let eok' x s' error' = eok x s' $ if errorIsUnknown error'
+                  then error'
+                  else setExpectErrors error' msgs
         eerr' err = eerr $ setExpectErrors err msgs
 
     in unParser p s cok cerr eok' eerr'
@@ -437,9 +436,9 @@ labels p msgs =
  where
    setExpectErrors err []         = setErrorMessage (Expect "") err
    setExpectErrors err [msg]      = setErrorMessage (Expect msg) err
-   setExpectErrors err (msg:msgs)
+   setExpectErrors err (msg:msgs')
        = foldr (\msg' err' -> addErrorMessage (Expect msg') err')
-         (setErrorMessage (Expect msg) err) msgs
+         (setErrorMessage (Expect msg) err) msgs'
 
 -- TODO: There should be a stronger statement that can be made about this
 
@@ -819,14 +818,14 @@ parseTest p input
 -- | Returns the current source position. See also 'SourcePos'.
 
 getPosition :: (Monad m) => ParsecT s u m SourcePos
-getPosition = do state <- getParserState
-                 return (statePos state)
+getPosition = do state' <- getParserState
+                 return (statePos state')
 
 -- | Returns the current input
 
 getInput :: (Monad m) => ParsecT s u m s
-getInput = do state <- getParserState
-              return (stateInput state)
+getInput = do state' <- getParserState
+              return (stateInput state')
 
 -- | @setPosition pos@ sets the current source position to @pos@.
 

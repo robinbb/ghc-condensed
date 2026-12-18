@@ -317,8 +317,8 @@ createCursorFrom :: MonadIO m
              => Point V2 CInt -- ^ The X- and Y-axis location of the upper left corner of the cursor relative to the actual mouse position
              -> [[Char]]
              -> m Cursor
-createCursorFrom point source = do
-  createCursor color mask (V2 w h) point
+createCursorFrom point' source = do
+  createCursor color mask (V2 w h) point'
   where
     h = fromIntegral (length source)
     w = case nub $ map length source of

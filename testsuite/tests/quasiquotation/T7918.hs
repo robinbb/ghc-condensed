@@ -56,7 +56,7 @@ traverse a =
     updateLoc _          = return ()
 
     skipNameSet :: Monad m => Maybe NameSet -> a -> m a -> m a
-    skipNameSet (Just _) a _ = return a
+    skipNameSet (Just _) a' _ = return a'
     skipNameSet Nothing  _ f = f
 
 test7918 :: Ghc ()

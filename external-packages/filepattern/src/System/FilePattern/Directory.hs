@@ -40,7 +40,7 @@ import Prelude
 --   /Warning/: on case-insensitive file systems certain optimisations can cause surprising results.
 --   See the top of the module for details.
 getDirectoryFiles :: FilePath -> [FilePattern] -> IO [FilePath]
-getDirectoryFiles dir match = operation False dir match []
+getDirectoryFiles dir match' = operation False dir match' []
 
 
 
@@ -77,27 +77,27 @@ operation slow rootBad yes no = f [] (step_ yes) (step_ no)
         root = if rootBad == "" then "./" else addTrailingPathSeparator rootBad
 
         -- parts is a series of path components joined with trailing / characters
-        f parts yes no
-            | StepEverything <- stepNext no = pure []
-            | not slow, StepOnly xs <- stepNext yes = g parts yes no xs
+        f parts yes' no'
+            | StepEverything <- stepNext no' = pure []
+            | not slow, StepOnly xs <- stepNext yes' = g parts yes' no' xs
             | otherwise = do
                 xs <- filter (not . all (== '.')) <$> getDirectoryContents (root ++ parts)
-                g parts yes no xs
+                g parts yes' no' xs
 
-        g parts yes no xs =
+        g parts yes'' no'' xs =
             concatForM (sort xs) $ \x -> do
                 let path = root ++ parts ++ x
                 -- deliberately shadow since using yes/no from now on would be wrong
-                yes <- pure $ stepApply yes x
-                no <- pure $ stepApply no x
-                isFile <- whenMaybe (stepDone yes /= [] && stepDone no == []) (doesFileExist path)
+                yes1 <- pure $ stepApply yes'' x
+                no1 <- pure $ stepApply no'' x
+                isFile <- whenMaybe (stepDone yes1 /= [] && stepDone no1 == []) (doesFileExist path)
                 case isFile of
                     Just True -> pure [parts ++ x]
-                    _ | StepEverything <- stepNext no -> pure []
-                      | StepOnly [] <- stepNext yes -> pure []
+                    _ | StepEverything <- stepNext no1 -> pure []
+                      | StepOnly [] <- stepNext yes1 -> pure []
                       | otherwise -> do
                         -- Here we used to assume that getDirectoryContents means something exists,
                         -- doesFileExists is False, therefore this must be a directory.
                         -- That's not true in the presence of symlinks.
                         b <- doesDirectoryExist path
-                        if not b then pure [] else f (parts ++ x ++ "/") yes no
+                        if not b then pure [] else f (parts ++ x ++ "/") yes1 no1

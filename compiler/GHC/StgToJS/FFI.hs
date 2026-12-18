@@ -44,8 +44,8 @@ import qualified Data.List as L
 import qualified Data.List.NonEmpty as NE
 
 genPrimCall :: ExprCtx -> PrimCall -> [StgArg] -> Type -> G (JStgStat, ExprResult)
-genPrimCall ctx (PrimCall lbl _) args t = do
-  j <- parseFFIPattern False False False (unpackFS hdStr ++ unpackHText lbl) t (concatMap typex_expr $ ctxTarget ctx) args
+genPrimCall ctx (PrimCall lbl _) args' t = do
+  j <- parseFFIPattern False False False (unpackFS hdStr ++ unpackHText lbl) t (concatMap typex_expr $ ctxTarget ctx) args'
   return (j, ExprInline)
 
 -- | generate the actual call
@@ -127,32 +127,32 @@ parseFFIPattern' :: Maybe JStgExpr -- ^ Nothing for sync, Just callback for asyn
                  -> [JStgExpr]     -- ^ expressions to return in (may be more than necessary)
                  -> [StgArg]       -- ^ arguments
                  -> G JStgStat
-parseFFIPattern' callback javascriptCc pat t ret args
+parseFFIPattern' callback javascriptCc pat t ret args'
   | not javascriptCc = mkApply pat
   | otherwise = mkApply pat
   where
     tgt = take (typeSize t) ret
     -- automatic apply, build call and result copy
-    mkApply f
+    mkApply f''
       | Just cb <- callback = do
-         (stats, as) <- unzip <$> mapM (genFFIArg javascriptCc) args
+         (stats, as) <- unzip <$> mapM (genFFIArg javascriptCc) args'
          cs <- getSettings
          return $ traceCall cs as <> mconcat stats <> ApplStat f' (concat as++[cb])
       | {-ts@-}
-        (t:ts') <- tgt = do
-         (stats, as) <- unzip <$> mapM (genFFIArg javascriptCc) args
+        (t':ts') <- tgt = do
+         (stats, as) <- unzip <$> mapM (genFFIArg javascriptCc) args'
          cs <- getSettings
          return $ traceCall cs as
                 <> mconcat stats
-                <> (t |= ApplExpr f' (concat as) )
+                <> (t' |= ApplExpr f' (concat as) )
                 <> copyResult ts'
            -- _ -> error "mkApply: empty list"
       | otherwise = do
-         (stats, as) <- unzip <$> mapM (genFFIArg javascriptCc) args
+         (stats, as) <- unzip <$> mapM (genFFIArg javascriptCc) args'
          cs <- getSettings
          return $ traceCall cs as <> mconcat stats <> ApplStat f' (concat as)
-        where f' = toJExpr (global $ mkFastString f)
-    copyResult rs = mconcat $ zipWith (\t r -> toJExpr r |= toJExpr t) (enumFrom Ret1) rs
+        where f' = toJExpr (global $ mkFastString f'')
+    copyResult rs = mconcat $ zipWith (\t'' r -> toJExpr r |= toJExpr t'') (enumFrom Ret1) rs
 
     traceCall cs as
         | csTraceForeign cs = ApplStat hdTraceForeign [toJExpr pat, toJExpr as]
@@ -188,18 +188,18 @@ genForeignCall _ctx
                                    PlayRisky))
                _t
                [obj]
-               args
+               args'
   | tgt == fastStringToShortText hdBuildObjectStr
-  , Just pairs <- getObjectKeyValuePairs args
+  , Just pairs <- getObjectKeyValuePairs args'
   , TargetIsInThisUnit <- staticTargetUnit ext = do
       pairs' <- mapM (\(k,v) -> genArg v >>= \vs -> return (k, NE.head (expectNonEmpty vs))) pairs
       return ( (|=) obj (ValExpr (JHash $ listToUniqMap pairs'))
              , ExprInline
              )
 
-genForeignCall ctx (CCall (CCallSpec ccTarget cconv safety)) t tgt args = do
-  emitForeign (ctxSrcSpan ctx) (mkFastStringShortText lbl) safety cconv (map showArgType args) (showType t)
-  (,exprResult) <$> parseFFIPattern catchExcep async isJsCc (unpackHText lbl) t tgt' args
+genForeignCall ctx (CCall (CCallSpec ccTarget cconv safety)) t tgt args' = do
+  emitForeign (ctxSrcSpan ctx) (mkFastStringShortText lbl) safety cconv (map showArgType args') (showType t)
+  (,exprResult) <$> parseFFIPattern catchExcep async isJsCc (unpackHText lbl) t tgt' args'
   where
     isJsCc = cconv == JavaScriptCallConv
 

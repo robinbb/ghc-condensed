@@ -391,13 +391,13 @@ pprParendPat p pat = sdocOption sdocPrintTypecheckerElaboration $ \ print_tc_ela
     then parens (pprPat pat)
     else pprPat pat
   where
-    need_parens print_tc_elab pat
+    need_parens print_tc_elab pat'
       | GhcTc <- ghcPass @p
-      , XPat (CoPat {}) <- pat
+      , XPat (CoPat {}) <- pat'
       = print_tc_elab
 
       | otherwise
-      = patNeedsParens p pat
+      = patNeedsParens p pat'
       -- For a CoPat we need parens if we are going to show it, which
       -- we do if -fprint-typechecker-elaboration is on (c.f. pprHsWrapper)
       -- But otherwise the CoPat is discarded, so it
@@ -473,8 +473,8 @@ pprPat (XPat ext) = case ghcPass @p of
     HsPatExpanded orig _ -> pprPat orig
   GhcTc -> case ext of
     CoPat co pat _ ->
-      pprHsWrapper co $ \parens ->
-        if parens
+      pprHsWrapper co $ \parens' ->
+        if parens'
         then pprParendPat appPrec pat
         else pprPat pat
     ExpansionPat orig _ -> pprPat orig
@@ -624,11 +624,11 @@ isIrrefutableHsPat is_strict irref_conLike pat = go (unLoc pat)
       | is_strict
       = isIrrefutableHsPat False irref_conLike p'
       | otherwise          = True
-    go (BangPat _ pat)     = goL pat
-    go (ParPat _ pat)      = goL pat
-    go (AsPat _ _ pat)     = goL pat
-    go (ViewPat _ _ pat)   = goL pat
-    go (SigPat _ pat _)    = goL pat
+    go (BangPat _ pat')     = goL pat'
+    go (ParPat _ pat'')      = goL pat''
+    go (AsPat _ _ pat1)     = goL pat1
+    go (ViewPat _ _ pat2)   = goL pat2
+    go (SigPat _ pat3 _)    = goL pat3
     go (TuplePat _ pats _) = all goL pats
     go (OrPat _ pats)      = any goL pats -- This is simplistic; see Note [Irrefutable or-patterns]
     go (SumPat {})         = False -- See Note [Unboxed sum patterns aren't irrefutable]
@@ -640,7 +640,7 @@ isIrrefutableHsPat is_strict irref_conLike pat = go (unLoc pat)
                            && all goL (hsConPatArgs details)
     go (LitPat {})         = False
     go (NPat {})           = False
-    go (ModifiedPat _ _ pat) = goL pat
+    go (ModifiedPat _ _ pat4) = goL pat4
 
     -- We conservatively assume that no TH splices are irrefutable
     -- since we cannot know until the splice is evaluated.
@@ -653,10 +653,10 @@ isIrrefutableHsPat is_strict irref_conLike pat = go (unLoc pat)
 
     go (XPat ext)          = case ghcPass @p of
       GhcRn -> case ext of
-        HsPatExpanded _ pat -> go pat
+        HsPatExpanded _ pat5 -> go pat5
       GhcTc -> case ext of
-        CoPat _ pat _ -> go pat
-        ExpansionPat _ pat -> go pat
+        CoPat _ pat6 _ -> go pat6
+        ExpansionPat _ pat7 -> go pat7
 
 -- | Is the pattern any of combination of:
 --
@@ -684,10 +684,10 @@ isBoringHsPat :: forall p. OutputableBndrId p => LPat (GhcPass p) -> Bool
 -- performing potentially-redundant pattern-match checking.
 isBoringHsPat = goL
   where
-    goL :: forall p. OutputableBndrId p => LPat (GhcPass p) -> Bool
+    goL :: forall p'. OutputableBndrId p' => LPat (GhcPass p') -> Bool
     goL = go . unLoc
 
-    go :: forall p. OutputableBndrId p => Pat (GhcPass p) -> Bool
+    go :: forall p''. OutputableBndrId p'' => Pat (GhcPass p'') -> Bool
     go = \case
       WildPat {} -> True
       VarPat  {} -> True
@@ -702,7 +702,7 @@ isBoringHsPat = goL
       SumPat  _ pat _ _ -> goL pat
       ListPat _ pats    -> all goL pats
       ConPat { pat_con = con, pat_args = details }
-        -> case ghcPass @p of
+        -> case ghcPass @p'' of
             GhcPs -> False -- conservative
             GhcRn -> False -- conservative
             GhcTc
@@ -720,7 +720,7 @@ isBoringHsPat = goL
       InvisPat {}   -> True
       ModifiedPat _ _ pat -> goL pat
       XPat ext ->
-        case ghcPass @p of
+        case ghcPass @p'' of
          GhcRn -> case ext of
            HsPatExpanded _ pat -> go pat
          GhcTc -> case ext of

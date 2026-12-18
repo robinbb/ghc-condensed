@@ -15,4 +15,4 @@ a :: Array Int Integer
 a = listArray (1,size) [1..]
 
 inc :: Array Int Integer -> Array Int Integer
-inc a = accum (+) a [(i,1) | i <- [1..size]]
+inc a' = accum (+) a' [(i,1) | i <- [1..size]]

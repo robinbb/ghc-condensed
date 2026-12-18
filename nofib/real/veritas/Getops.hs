@@ -72,8 +72,8 @@ process_options pattern allow_arg (opt : optL) argL
                         -> process_options pattern False optL argL        |@|
                            ( \ opts argL' -> Ok ((opt,NONE):opts, argL') )
                         
-              (SOME Arg, (True,[],arg:argL))
-                        -> Ok ([(opt,SOME arg)], argL)
+              (SOME Arg, (True,[],arg:argL''))
+                        -> Ok ([(opt,SOME arg)], argL'')
               (SOME Arg, (True,[],[]))
                         -> Bad (opt : " requires an argument")
               (SOME Arg, _)

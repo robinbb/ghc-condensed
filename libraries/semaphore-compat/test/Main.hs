@@ -104,11 +104,11 @@ awaitPoolValue :: ServerSemaphore -> Int -> IO ()
 awaitPoolValue srv expected = go (100 :: Int)  -- 100 * 50ms = 5s
   where
     go 0 = do
-      v <- getSemaphoreValue srv
-      assertBool ("pool value: expected " ++ show expected ++ ", got " ++ show v) (v == expected)
+      v' <- getSemaphoreValue srv
+      assertBool ("pool value: expected " ++ show expected ++ ", got " ++ show v') (v' == expected)
     go n = do
-      v <- getSemaphoreValue srv
-      if v == expected
+      v'' <- getSemaphoreValue srv
+      if v'' == expected
         then return ()
         else threadDelay 50000 >> go (n - 1)
 
@@ -246,8 +246,8 @@ versionCompatTests = testGroup "versionsAreCompatible"
 createSemaphoreTests :: TestTree
 createSemaphoreTests = testGroup "createSemaphore"
   [ testCase "zero tokens" $ withSemaphore "create_zero" 0 $ \srv -> do
-      v <- getSemaphoreValue srv
-      v @?= 0
+      v'' <- getSemaphoreValue srv
+      v'' @?= 0
   , testCase "name structure" $ withSemaphore "create_struct" 1 $ \srv -> do
       let nameStr = semaphoreIdentifier (clientSemaphoreName (serverClientSemaphore srv))
           ver = getSemaphoreProtocolVersion semaphoreVersion
@@ -288,8 +288,8 @@ openSemaphoreTests = testGroup "openSemaphore"
         child <- openSemaphore (name) >>= unwrapSem
         -- child acquires a token; parent sees the change
         tok <- waitOnSemaphore child
-        v <- getSemaphoreValue srv
-        v @?= 2
+        v' <- getSemaphoreValue srv
+        v' @?= 2
         releaseSemaphoreToken tok
         destroyClientSemaphore child
   ]
@@ -303,8 +303,8 @@ waitOnSemaphoreTests = testGroup "waitOnSemaphore"
       withSemaphore "wait_basic" 3 $ \srv -> do
         let sem = serverClientSemaphore srv
         tok <- waitOnSemaphore sem
-        v <- getSemaphoreValue srv
-        v @?= 2
+        v' <- getSemaphoreValue srv
+        v' @?= 2
         releaseSemaphoreToken tok
   , testCase "blocks when exhausted, completes after release" $
       withSemaphore "wait_block" 1 $ \srv -> do
@@ -397,14 +397,14 @@ releaseSemaphoreTests = testGroup "releaseSemaphoreToken"
       let sem = serverClientSemaphore srv
       tok <- waitOnSemaphore sem
       releaseSemaphoreToken tok
-      v <- getSemaphoreValue srv
-      v @?= 1
+      v' <- getSemaphoreValue srv
+      v' @?= 1
   , testCase "release N tokens adds N tokens" $ withSemaphore "rel_n" 3 $ \srv -> do
       let sem = serverClientSemaphore srv
       toks <- replicateM 3 (waitOnSemaphore sem)
       mapM_ releaseSemaphoreToken toks
-      v <- getSemaphoreValue srv
-      v @?= 3
+      v'' <- getSemaphoreValue srv
+      v'' @?= 3
   ]
 
 --------------------------------------------------------------------------
@@ -413,8 +413,8 @@ releaseSemaphoreTests = testGroup "releaseSemaphoreToken"
 getSemaphoreValueTests :: TestTree
 getSemaphoreValueTests = testGroup "getSemaphoreValue"
   [ testCase "reports initial count" $ withSemaphore "getval_init" 5 $ \srv -> do
-      v <- getSemaphoreValue srv
-      v @?= 5
+      v' <- getSemaphoreValue srv
+      v' @?= 5
   ]
 
 --------------------------------------------------------------------------
@@ -590,8 +590,8 @@ abstractSemTests = testGroup "AbstractSem"
         case result of
           Left (_ :: SomeException) -> return ()
           Right (_ :: ()) -> assertFailure "expected exception"
-        v <- getSemaphoreValue srv
-        v @?= 1
+        v' <- getSemaphoreValue srv
+        v' @?= 1
   ]
 
 --------------------------------------------------------------------------
@@ -682,8 +682,8 @@ sharedHandleTests = testGroup "shared handle"
           (takeMVar done)
         -- connB now holds the token; release it.
         releaseSemaphoreToken tokB
-        v <- getSemaphoreValue srv
-        v @?= 1
+        v' <- getSemaphoreValue srv
+        v' @?= 1
         destroyClientSemaphore connA
         destroyClientSemaphore connB
   , testCase "Cabal-like worker pattern: wait then fork release" $
@@ -701,8 +701,8 @@ sharedHandleTests = testGroup "shared handle"
           return ()
         forM_ dones $ \done ->
           assertCompletes "job should complete" 10000000 (takeMVar done)
-        v <- getSemaphoreValue srv
-        v @?= 2
+        v'' <- getSemaphoreValue srv
+        v'' @?= 2
   , expectCrashRecoveryFail $
     testCase "disconnect without release returns tokens, waiters on other connections unblocked" $
       withFreshSemaphore 2 $ \srv -> do
@@ -974,8 +974,8 @@ subprocessTests = testGroup "subprocess robustness"
             threadDelay 200000 -- let helper block
             killHelper h
           threadDelay 1000000
-          v <- getSemaphoreValue srv
-          v @?= 0
+          v6 <- getSemaphoreValue srv
+          v6 @?= 0
     ]
   , testGroup "multi-process edge cases"
     [ expectCrashRecoveryFail $
@@ -994,17 +994,17 @@ subprocessTests = testGroup "subprocess robustness"
             releaseSemaphoreToken tok
             -- Spin until the helper has consumed the token.
             let waitUntilAcquired = do
-                  v <- getSemaphoreValue srv
-                  if v == 0 then return ()
+                  v7 <- getSemaphoreValue srv
+                  if v7 == 0 then return ()
                   else threadDelay 10000 >> waitUntilAcquired
             assertCompletes "helper should acquire" 5000000 waitUntilAcquired
             killHelper h
           threadDelay 1000000
-          v <- getSemaphoreValue srv
+          v' <- getSemaphoreValue srv
           -- The helper acquired the token and was killed.
           -- On Posix, crash recovery returns the token: pool = 1.
           -- On Win32, the token is lost: pool = 0.
-          v @?= 1
+          v' @?= 1
     ]
   , testGroup "concurrent waiter crash interaction"
     [ expectCrashRecoveryFail $
@@ -1027,15 +1027,15 @@ subprocessTests = testGroup "subprocess robustness"
             _ <- try (waitForProcess (hProcess hA)) :: IO (Either SomeException ExitCode)
             -- Wait until B has acquired the token (pool goes from 2 to 1)
             let waitUntilAcquired = do
-                  v <- getSemaphoreValue srv
-                  if v == 1 then return ()
+                  v'' <- getSemaphoreValue srv
+                  if v'' == 1 then return ()
                   else threadDelay 10000 >> waitUntilAcquired
             assertCompletes "process B should acquire after A crashes" 5000000
               waitUntilAcquired
             killHelper hB
             threadDelay 1000000
-            v <- getSemaphoreValue srv
-            v @?= 2
+            v2 <- getSemaphoreValue srv
+            v2 @?= 2
     , testCase "process killed with pending wait, no token leak" $
         withSemaphore "sub_kill_pending" 0 $ \srv -> do
           let name = semaphoreIdentifier (clientSemaphoreName (serverClientSemaphore srv))
@@ -1049,8 +1049,8 @@ subprocessTests = testGroup "subprocess robustness"
             killHelper hA
           threadDelay 1000000
           -- No tokens were held, pending wait discarded, pool still 0
-          v <- getSemaphoreValue srv
-          v @?= 0
+          v3 <- getSemaphoreValue srv
+          v3 @?= 0
     , expectCrashRecoveryFail $
       testCase "process killed with held tokens and pending wait" $
         withSemaphore "sub_kill_held_pending" 1 $ \srv -> do
@@ -1067,8 +1067,8 @@ subprocessTests = testGroup "subprocess robustness"
             -- 1 held token returned, pending wait discarded.
             killHelper hA
           threadDelay 1000000
-          v <- getSemaphoreValue srv
-          v @?= 1
+          v4 <- getSemaphoreValue srv
+          v4 @?= 1
     ]
   , testGroup "cross-process concurrency"
     [ testCase "cross-process concurrency limiting" $
@@ -1085,8 +1085,8 @@ subprocessTests = testGroup "subprocess robustness"
             return done
           forM_ dones $ \done ->
             assertCompletes "helper should complete" 10000000 (takeMVar done)
-          v <- getSemaphoreValue srv
-          v @?= 4
+          v5 <- getSemaphoreValue srv
+          v5 @?= 4
     ]
   ]
 
@@ -1122,8 +1122,8 @@ regressionTests = testGroup "regression"
         -- Server should reject: response is '!' (RspFail)
         resp @?= 0x21
         -- Pool must still be 2, not 3.
-        v <- getSemaphoreValue srv
-        v @?= 2
+        v' <- getSemaphoreValue srv
+        v' @?= 2
 
   -- destroyServerSemaphore must not hang when serve threads are
   -- blocked in read.

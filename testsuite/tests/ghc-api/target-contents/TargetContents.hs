@@ -125,7 +125,7 @@ go label targets mods = do
     setTargets =<< catMaybes <$> mapM (mkTarget t) mods
     ex <- MC.try $ load LoadAllTargets
     case ex of
-      Left ex -> liftIO $ hPutStrLn stderr $ show (ex :: SourceError)
+      Left ex' -> liftIO $ hPutStrLn stderr $ show (ex' :: SourceError)
       Right _ -> return ()
 
     mapM_ (liftIO . cleanup) mods

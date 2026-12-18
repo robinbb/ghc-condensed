@@ -38,11 +38,11 @@ knotVarsFromModuleEnv me | isEmptyModuleEnv me = NoKnotVars
 knotVarsFromModuleEnv me = KnotVars (moduleEnvKeys me) (lookupModuleEnv me)
 
 knotVarElems :: KnotVars a -> [a]
-knotVarElems (KnotVars keys lookup) = mapMaybe lookup keys
+knotVarElems (KnotVars keys lookup') = mapMaybe lookup' keys
 knotVarElems NoKnotVars = []
 
 lookupKnotVars :: KnotVars a -> Module -> Maybe a
-lookupKnotVars (KnotVars _ lookup) x = lookup x
+lookupKnotVars (KnotVars _ lookup') x = lookup' x
 lookupKnotVars NoKnotVars _ = Nothing
 
 knotVarsWithout :: Module -> KnotVars a -> KnotVars a

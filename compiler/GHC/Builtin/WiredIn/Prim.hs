@@ -461,16 +461,16 @@ alphaTyVars :: [TyVar]
 alphaTyVars = mkTemplateTyVars $ repeat liftedTypeKind
 
 alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar :: TyVar
-(alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar) = case alphaTyVars of { alphaTyVar:betaTyVar:gammaTyVar:deltaTyVar:_ -> (alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar); _ -> error "alphaTyVar: unexpected value" }
+(alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar) = case alphaTyVars of { alphaTyVar':betaTyVar':gammaTyVar':deltaTyVar':_ -> (alphaTyVar', betaTyVar', gammaTyVar', deltaTyVar'); _ -> error "alphaTyVar: unexpected value" }
 
 alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec :: TyVarBinder
-(alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec) = case mkTyVarBinders Specified alphaTyVars of { alphaTyVarSpec:betaTyVarSpec:gammaTyVarSpec:deltaTyVarSpec:_ -> (alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec); _ -> error "alphaTyVarSpec: unexpected value" }
+(alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec) = case mkTyVarBinders Specified alphaTyVars of { alphaTyVarSpec':betaTyVarSpec':gammaTyVarSpec':deltaTyVarSpec':_ -> (alphaTyVarSpec', betaTyVarSpec', gammaTyVarSpec', deltaTyVarSpec'); _ -> error "alphaTyVarSpec: unexpected value" }
 
 alphaConstraintTyVars :: [TyVar]
 alphaConstraintTyVars = mkTemplateTyVars $ repeat constraintKind
 
 alphaConstraintTyVar :: TyVar
-alphaConstraintTyVar = case alphaConstraintTyVars of { alphaConstraintTyVar:_ -> alphaConstraintTyVar; _ -> error "alphaConstraintTyVar: unexpected value" }
+alphaConstraintTyVar = case alphaConstraintTyVars of { alphaConstraintTyVar':_ -> alphaConstraintTyVar'; _ -> error "alphaConstraintTyVar: unexpected value" }
 
 alphaConstraintTy :: Type
 alphaConstraintTy = mkTyVarTy alphaConstraintTyVar
@@ -478,18 +478,18 @@ alphaConstraintTy = mkTyVarTy alphaConstraintTyVar
 alphaTys :: [Type]
 alphaTys = mkTyVarTys alphaTyVars
 alphaTy, betaTy, gammaTy, deltaTy :: Type
-(alphaTy, betaTy, gammaTy, deltaTy) = case alphaTys of { alphaTy:betaTy:gammaTy:deltaTy:_ -> (alphaTy, betaTy, gammaTy, deltaTy); _ -> error "alphaTy: unexpected value" }
+(alphaTy, betaTy, gammaTy, deltaTy) = case alphaTys of { alphaTy':betaTy':gammaTy':deltaTy':_ -> (alphaTy', betaTy', gammaTy', deltaTy'); _ -> error "alphaTy: unexpected value" }
 
 alphaTyVarsUnliftedRep :: [TyVar]
 alphaTyVarsUnliftedRep = mkTemplateTyVars $ repeat unliftedTypeKind
 
 alphaTyVarUnliftedRep :: TyVar
-alphaTyVarUnliftedRep = case alphaTyVarsUnliftedRep of { alphaTyVarUnliftedRep:_ -> alphaTyVarUnliftedRep; _ -> error "alphaTyVarUnliftedRep: unexpected value" }
+alphaTyVarUnliftedRep = case alphaTyVarsUnliftedRep of { alphaTyVarUnliftedRep':_ -> alphaTyVarUnliftedRep'; _ -> error "alphaTyVarUnliftedRep: unexpected value" }
 
 alphaTysUnliftedRep :: [Type]
 alphaTysUnliftedRep = mkTyVarTys alphaTyVarsUnliftedRep
 alphaTyUnliftedRep :: Type
-alphaTyUnliftedRep = case alphaTysUnliftedRep of { alphaTyUnliftedRep:_ -> alphaTyUnliftedRep; _ -> error "alphaTyUnliftedRep: unexpected value" }
+alphaTyUnliftedRep = case alphaTysUnliftedRep of { alphaTyUnliftedRep':_ -> alphaTyUnliftedRep'; _ -> error "alphaTyUnliftedRep: unexpected value" }
 
 runtimeRep1TyVar, runtimeRep2TyVar, runtimeRep3TyVar :: TyVar
 (runtimeRep1TyVar, runtimeRep2TyVar, runtimeRep3TyVar)
@@ -543,7 +543,7 @@ levity1Ty = mkTyVarTy levity1TyVar
 levity2Ty = mkTyVarTy levity2TyVar
 
 levPolyAlphaTyVar, levPolyBetaTyVar :: TyVar
-(levPolyAlphaTyVar, levPolyBetaTyVar) = (\case { [levPolyAlphaTyVar, levPolyBetaTyVar] -> (levPolyAlphaTyVar, levPolyBetaTyVar); _ -> error "levPolyAlphaTyVar: unexpected value" }) $
+(levPolyAlphaTyVar, levPolyBetaTyVar) = (\case { [levPolyAlphaTyVar', levPolyBetaTyVar'] -> (levPolyAlphaTyVar', levPolyBetaTyVar'); _ -> error "levPolyAlphaTyVar: unexpected value" }) $
   mkTemplateTyVars
     [ mk_TYPE_app (mkTyConApp boxedRepDataConTyCon [levity1Ty])
     , mk_TYPE_app (mkTyConApp boxedRepDataConTyCon [levity2Ty])]

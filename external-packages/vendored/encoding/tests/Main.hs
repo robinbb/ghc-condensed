@@ -16,6 +16,6 @@ hunitTests =
 
 main = do
     identityTests
-    forM_ hunitTests $ \(name, test) -> do
+    forM_ hunitTests $ \(name, test') -> do
         putStrLn $ "running " ++ name
-        runTestTT test >>= print
+        runTestTT test' >>= print

@@ -45,17 +45,17 @@ main = testBuild (notCI . defaultTest) $ do
             trackIgnore
             need [setup]
             -- Make Cabal and Stack play nicely with GHC_PACKAGE_PATH
-            setup <- liftIO $ canonicalizePath setup
-            cmd_ (RemEnv "GHC_PACKAGE_PATH") (Cwd shakeRoot) setup args
+            setup' <- liftIO $ canonicalizePath setup
+            cmd_ (RemEnv "GHC_PACKAGE_PATH") (Cwd shakeRoot) setup' args
 
     setup %> \_ -> do
         -- Important to compile the setup binary, or we run foul of
         -- https://gitlab.haskell.org/ghc/ghc/issues/17575
         trackIgnore
         need [shakeRoot </> "Setup.hs"]
-        setup <- liftIO $ canonicalizePath setup
+        setup'' <- liftIO $ canonicalizePath setup
         curdir <- liftIO $ canonicalizePath "dist"
-        cmd_ (Cwd shakeRoot) "ghc -package=Cabal Setup.hs -o" [setup] "-outputdir" [curdir]
+        cmd_ (Cwd shakeRoot) "ghc -package=Cabal Setup.hs -o" [setup''] "-outputdir" [curdir]
 
     config %> \_ -> do
         path <- getEnv "GHC_PACKAGE_PATH"
@@ -220,13 +220,13 @@ findCodeHaddock src =
 
 findCodeMarkdown :: [String] -> [Code]
 findCodeMarkdown (x:xs) | indented x && not (isBlank x) =
-    let (a,b) = span (\x -> indented x || isBlank x) (x:xs)
+    let (a,b) = span (\x' -> indented x' || isBlank x') (x:xs)
     in Code (dropWhileEnd isBlank $ unindent a) : findCodeMarkdown b
     where
-        indented x = length (takeWhile isSpace x) >= 4
+        indented x'' = length (takeWhile isSpace x'') >= 4
 findCodeMarkdown (x:xs) = map (Code . pure) (evens $ splitOn "`" x) ++ findCodeMarkdown xs
     where
-        evens (_:x:xs) = x : evens xs
+        evens (_:x':xs') = x' : evens xs'
         evens _ = []
 findCodeMarkdown [] = []
 
@@ -249,7 +249,7 @@ fixCmd xs
 
 -- | Replace ... with undefined (don't use undefined with cmd; two ...'s should become one replacement)
 undefDots :: String -> String
-undefDots x | Just x <- stripSuffix "..." x, Just (x,_) <- stripInfix "..." x = x ++ new
+undefDots x | Just x' <- stripSuffix "..." x, Just (x'',_) <- stripInfix "..." x' = x'' ++ new
             | otherwise = replace "..." new x
     where new = if words x `disjoint` ["cmd","cmd_","Development.Shake.cmd","Development.Shake.cmd_"] then "undefined" else "[\"\"]"
 
@@ -300,10 +300,10 @@ insideTag tag = map (fst . breakOn ("</" ++ tag ++ ">")) . drop1 . splitOn ("<" 
 innerText :: String -> String
 innerText ('<':xs) = innerText $ drop1 $ dropWhile (/= '>') xs
 innerText ('&':xs)
-    | Just xs <- stripPrefix "quot;" xs = '\"' : innerText xs
-    | Just xs <- stripPrefix "lt;" xs = '<' : innerText xs
-    | Just xs <- stripPrefix "gt;" xs = '>' : innerText xs
-    | Just xs <- stripPrefix "amp;" xs = '&' : innerText xs
+    | Just xs' <- stripPrefix "quot;" xs = '\"' : innerText xs'
+    | Just xs'' <- stripPrefix "lt;" xs = '<' : innerText xs''
+    | Just xs1 <- stripPrefix "gt;" xs = '>' : innerText xs1
+    | Just xs2 <- stripPrefix "amp;" xs = '&' : innerText xs2
 innerText (x:xs) = x : innerText xs
 innerText [] = []
 
@@ -334,13 +334,13 @@ dupes = words "main progressSimple rules"
 isFilePath :: String -> Bool
 isFilePath x = "C:\\" `isPrefixOf` x || (all validChar  x && ("foo/" `isPrefixOf` x || takeExtension x `elem` exts))
     where
-        validChar x = isAlphaNum x || x `elem` "_./*"
+        validChar x' = isAlphaNum x' || x' `elem` "_./*"
         exts = words $ ".txt .hi .hs .o .exe .tar .cpp .cfg .dep .out .deps .m .h .c .html .zip " ++
                        ".js .json .trace .database .src .sh .bat .ninja .rot13 .version .digits .prof .md"
 
 isCmdFlag :: String -> Bool
 isCmdFlag "+RTS" = True
-isCmdFlag x = length a `elem` [1,2] && all (\x -> isAlphaNum x || x `elem` "-=/_[]") b
+isCmdFlag x = length a `elem` [1,2] && all (\x' -> isAlphaNum x' || x' `elem` "-=/_[]") b
     where (a,b) = span (== '-') x
 
 isCmdFlags :: String -> Bool
@@ -348,13 +348,13 @@ isCmdFlags = all (\x -> let y = dropSuffix "," x in isCmdFlag y || isArg y) . wo
     where isArg = all (\x -> isUpper x || x == '=')
 
 isEnvVar :: String -> Bool
-isEnvVar x | Just x <- stripPrefix "$" x = all validChar x
-           | Just x <- stripPrefix "%" x, Just x <- stripSuffix "%" x = all validChar x
+isEnvVar x | Just x' <- stripPrefix "$" x = all validChar x'
+           | Just x'' <- stripPrefix "%" x, Just x1 <- stripSuffix "%" x'' = all validChar x1
            | otherwise = False
-    where validChar x = isAlpha x || x == '_'
+    where validChar x2 = isAlpha x2 || x2 == '_'
 
 isProgram :: String -> Bool
-isProgram (words -> x:xs) = x `elem` programs && all (\x -> isCmdFlag x || isFilePath x || all isAlpha x || x == "&&") xs
+isProgram (words -> x:xs) = x `elem` programs && all (\x' -> isCmdFlag x' || isFilePath x' || all isAlpha x' || x' == "&&") xs
     where programs = words "excel gcc docker cl make ghc ghci cabal distcc npm build tar git fsatrace ninja touch pwd runhaskell rot13 main shake stack rm cat sed sh apt-get build-multiple"
 isProgram _ = False
 

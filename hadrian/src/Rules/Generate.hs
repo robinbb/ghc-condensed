@@ -193,7 +193,7 @@ dropUnusedTemplateImports builder file = do
           , ( "      = (Happy_GHC_Exts.I# st) : happy_list_to_list sts"
             , "      = (Happy_GHC_Exts.I# st) : happy_list_to_list sts\n#endif" )
           , ( "    some_catch_state_shifts i catch_frames@(((HappyCons st sts),_):_) = try_head i st sts catch_frames"
-            , "    some_catch_state_shifts i (catch_frame@((HappyCons st sts),_):catch_frames) = try_head i st sts" )
+            , "    some_catch_state_shifts i2 (catch_frame@((HappyCons st2 sts2),_):catch_frames) = try_head i2 st2 sts2" )
           , ( "        try_head i st sts catch_frames = -- PRECONDITION: head catch_frames = (HappyCons st sts)"
             , "        try_head i st sts = -- PRECONDITION: catch_frame = ((HappyCons st sts), _)" )
           , ( "            HappyFail     -> DEBUG_TRACE(\"fail.\\n\")   some_catch_state_shifts i (Happy_Prelude.tail catch_frames)"
@@ -205,7 +205,7 @@ dropUnusedTemplateImports builder file = do
           , ( "              (HappyCons st1 sts1) -> try_head i st1 sts1 catch_frames"
             , "              (HappyCons st1 sts1) -> try_head i st1 sts1" )
           , ( "happyReport _ tk explist resume tks = happyReport' (tk:tks) explist (\\tks -> resume (Happy_Prelude.tail tks))"
-            , "happyReport _ tk explist resume tks = happyReport' (tk:tks) explist (\\tks -> resume (Happy_Prelude.drop 1 tks))" )
+            , "happyReport _ tk explist resume tks = happyReport' (tk:tks) explist (\\tks' -> resume (Happy_Prelude.drop 1 tks'))" )
             -- an unused pattern variable is an error here too; these
             -- template functions take arguments they never look at
           , ( "happyAccept ERROR_TOK tk st sts (_ `HappyStk` ans `HappyStk` _) ="
@@ -217,6 +217,26 @@ dropUnusedTemplateImports builder file = do
           , ( "happyDropStk n  (x `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs"
             , "happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs" )
           , ( "happyTcHack x y = y", "happyTcHack _ y = y" )
+            -- a binding that shadows another is an error here too: the
+            -- error recovery's helpers rebind the names of happyResume's and
+            -- happyExpectedTokens' arguments, so the outer ones are renamed
+            -- (the some_catch_state_shifts and happyReport lines above too),
+            -- and GET_ERROR_TOKEN's case binder names the let it initialises
+          , ( "happyResume i tk st sts stk = pop_items [] st sts stk"
+            , "happyResume i0 tk0 st0 sts0 stk0 = pop_items [] st0 sts0 stk0" )
+          , ( "               discard_input_until_exp i tk (Happy_Prelude.reverse catch_frames_new)"
+            , "               discard_input_until_exp i0 tk0 (Happy_Prelude.reverse catch_frames_new)" )
+          , ( "          = (HappyCons new_state (HappyCons st sts), MK_ERROR_TOKEN(i) `HappyStk` stk):catch_frames -- MK_ERROR_TOKEN(i) is just some dummy that should not be accessed by user code"
+            , "          = (HappyCons new_state (HappyCons st sts), MK_ERROR_TOKEN(i0) `HappyStk` stk):catch_frames -- MK_ERROR_TOKEN(i0) is just some dummy that should not be accessed by user code" )
+          , ( "                 (\\i tk   -> discard_input_until_exp i tk catch_frames)         -- not eof"
+            , "                 (\\i' tk' -> discard_input_until_exp i' tk' catch_frames)         -- not eof" )
+          , ( "#  define GET_ERROR_TOKEN(x)  (case Happy_GHC_Exts.unsafeCoerce# x of { (Happy_GHC_Exts.I# i) -> i })"
+            , "#  define GET_ERROR_TOKEN(x)  (case Happy_GHC_Exts.unsafeCoerce# x of { (Happy_GHC_Exts.I# err_i) -> err_i })" )
+          , ( "#  define GET_ERROR_TOKEN(x)  (case x of { HappyErrorToken (Happy_GHC_Exts.I# i) -> i })"
+            , "#  define GET_ERROR_TOKEN(x)  (case x of { HappyErrorToken (Happy_GHC_Exts.I# err_i) -> err_i })" )
+          , ( "happyExpectedTokens st sts =", "happyExpectedTokens st0 sts0 =" )
+          , ( "  Happy_Prelude.map happyTokenToString (search_shifts st sts [])"
+            , "  Happy_Prelude.map happyTokenToString (search_shifts st0 sts0 [])" )
             -- dead under --strict (happySeq = happyDoSeq) and deleted from the
             -- compiler's parsers below, but kept in a parser that exports
             -- everything (hpc's), where its argument is an unused binder

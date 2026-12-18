@@ -292,10 +292,10 @@ checkFamInstConsistency directlyImpMods
        ; traceTc "checkFamInstConsistency" (ppr directlyImpMods)
        ; let { -- Fetch the iface of a given module.  Must succeed as
                -- all directly imported modules must already have been loaded.
-               modIface mod = liftIO $
-                 lookupIfaceByModule hug (eps_PIT eps) mod >>= \case
+               modIface mod' = liftIO $
+                 lookupIfaceByModule hug (eps_PIT eps) mod' >>= \case
                    Nothing    -> panicDoc "FamInst.checkFamInstConsistency"
-                                          (ppr mod $$ ppr (HUG.allUnits hug))
+                                          (ppr mod' $$ ppr (HUG.allUnits hug))
                    Just iface -> pure iface
 
                -- Which family instance modules were checked for consistency
@@ -304,12 +304,12 @@ checkFamInstConsistency directlyImpMods
                -- This is df(D_i) from
                -- Note [Checking family instance optimization]
              ; modConsistent :: Module -> TcM [Module]
-             ; modConsistent mod = do
-                 ifc <- modIface mod
-                 deps <- dep_finsts . mi_deps <$> modIface mod
+             ; modConsistent mod'' = do
+                 ifc <- modIface mod''
+                 deps <- dep_finsts . mi_deps <$> modIface mod''
                  pure $
                    if mi_finsts ifc
-                      then mod:deps
+                      then mod'':deps
                       else deps
 
 
@@ -339,8 +339,8 @@ checkFamInstConsistency directlyImpMods
          -> [Module] -- modules to process
          -> TcM ()
       go _ _ [] = return ()
-      go consistent consistent_set (mod:mods) = do
-        mod_deps_consistent <- modConsistent mod
+      go consistent consistent_set (mod1:mods') = do
+        mod_deps_consistent <- modConsistent mod1
         let
           mod_deps_consistent_set = mkModuleSet mod_deps_consistent
           consistent' = to_check_from_mod ++ consistent
@@ -370,7 +370,7 @@ checkFamInstConsistency directlyImpMods
             --
             --   See also Note [ModuleEnv performance and determinism].
 
-        traceTc "checkManySize" (vcat [text "mod:" <+> ppr mod
+        traceTc "checkManySize" (vcat [text "mod:" <+> ppr mod1
                                       , text "m1:" <+> ppr (length to_check_from_mod)
                                       , text "m2:" <+> ppr (length (to_check_from_consistent))
                                       , text "product:" <+> ppr (length to_check_from_mod * length to_check_from_consistent)
@@ -382,7 +382,7 @@ checkFamInstConsistency directlyImpMods
             -- it may even be empty
           , m2 <- to_check_from_consistent
           ]
-        go consistent' consistent_set' mods
+        go consistent' consistent_set' mods'
     check hpt_fam_insts m1 m2
       = do { env1' <- getFamInsts hpt_fam_insts m1
            ; env2' <- getFamInsts hpt_fam_insts m2
@@ -402,14 +402,14 @@ checkFamInstConsistency directlyImpMods
  }
 
 getFamInsts :: ModuleEnv FamInstEnv -> Module -> TcM FamInstEnv
-getFamInsts hpt_fam_insts mod
-  | Just env <- lookupModuleEnv hpt_fam_insts mod = return env
-  | otherwise = do { _ <- initIfaceTcRn (loadSysInterface doc mod)
+getFamInsts hpt_fam_insts mod'
+  | Just env <- lookupModuleEnv hpt_fam_insts mod' = return env
+  | otherwise = do { _ <- initIfaceTcRn (loadSysInterface doc mod')
                    ; eps <- getEps
                    ; return (expectJust $
-                             lookupModuleEnv (eps_mod_fam_inst_env eps) mod) }
+                             lookupModuleEnv (eps_mod_fam_inst_env eps) mod') }
   where
-    doc = ppr mod <+> text "is a family-instance module"
+    doc = ppr mod' <+> text "is a family-instance module"
 
 {-
 ************************************************************************
@@ -563,9 +563,9 @@ loadDependentFamInstModules fam_insts
       ; let this_mod = tcg_mod env
             imports  = tcg_imports env
 
-            want_module mod  -- See Note [Home package family instances]
-              | mod == this_mod = False
-              | home_fams_only  = moduleUnit mod == moduleUnit this_mod
+            want_module mod'  -- See Note [Home package family instances]
+              | mod' == this_mod = False
+              | home_fams_only  = moduleUnit mod' == moduleUnit this_mod
               | otherwise       = True
             home_fams_only = all (nameIsHomePackage this_mod . fi_fam) fam_insts
 
@@ -604,8 +604,8 @@ addLocalFamInst (home_fie, my_fis) fam_inst
            -- Unlike the case of class instances, don't override existing
            -- instances in GHCi; it's unsound. See #7102.
 
-       ; mod <- getModule
-       ; traceTc "alfi" (ppr mod)
+       ; mod' <- getModule
+       ; traceTc "alfi" (ppr mod')
 
            -- Fetch imported instances, so that we report
            -- overlaps correctly.
@@ -945,9 +945,9 @@ reportConflictInstErr fam_inst (conf_inst : _) =
    -- and is better for users
   let   sorted  = NE.sortBy (SrcLoc.leftmost_smallest `on` getSpan) (fam_inst NE.:| [conf_inst])
         fi1     = NE.head sorted
-        span    = coAxBranchSpan (coAxiomSingleBranch (famInstAxiom fi1))
+        span'    = coAxBranchSpan (coAxiomSingleBranch (famInstAxiom fi1))
         getSpan = getSrcSpan . famInstAxiom
-  in setSrcSpan span $ addErr $ TcRnConflictingFamInstDecls sorted
+  in setSrcSpan span' $ addErr $ TcRnConflictingFamInstDecls sorted
 
 tcGetFamInstEnvs :: TcM FamInstEnvs
 -- Gets both the external-package inst-env

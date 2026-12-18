@@ -150,14 +150,14 @@ parseArguments argv =
             throwError SyntaxFailure
 
 formats :: FormatterOptions -> Map.Map String (IO Formatter)
-formats options = Map.fromList [
+formats options' = Map.fromList [
     ("checkstyle", ShellCheck.Formatter.CheckStyle.format),
-    ("diff",  ShellCheck.Formatter.Diff.format options),
+    ("diff",  ShellCheck.Formatter.Diff.format options'),
     ("gcc",  ShellCheck.Formatter.GCC.format),
     ("json", ShellCheck.Formatter.JSON.format),
     ("json1", ShellCheck.Formatter.JSON1.format),
-    ("tty",  ShellCheck.Formatter.TTY.format options),
-    ("quiet",  ShellCheck.Formatter.Quiet.format options)
+    ("tty",  ShellCheck.Formatter.TTY.format options'),
+    ("quiet",  ShellCheck.Formatter.Quiet.format options')
     ]
 
 formatList = intercalate ", " names
@@ -205,10 +205,10 @@ statusToCode status =
 
 process :: [Flag] -> [FilePath] -> ExceptT Status IO Status
 process flags files = do
-    options <- foldM (flip parseOption) defaultOptions flags
+    options' <- foldM (flip parseOption) defaultOptions flags
     verifyFiles files
     let format = fromMaybe "tty" $ getOption flags "format"
-    let formatters = formats $ formatterOptions options
+    let formatters = formats $ formatterOptions options'
     formatter <-
         case Map.lookup format formatters of
             Nothing -> do
@@ -218,12 +218,12 @@ process flags files = do
                 throwError SupportFailure
               where write s = "  " ++ s
             Just f -> ExceptT $ fmap Right f
-    sys <- lift $ ioInterface options files
-    lift $ runFormatter sys formatter options files
+    sys <- lift $ ioInterface options' files
+    lift $ runFormatter sys formatter options' files
 
 runFormatter :: SystemInterface IO -> Formatter -> Options -> [FilePath]
             -> IO Status
-runFormatter sys format options files = do
+runFormatter sys format options' files = do
     header format
     result <- foldM f NoProblems files
     footer format
@@ -231,7 +231,7 @@ runFormatter sys format options files = do
   where
     f :: Status -> FilePath -> IO Status
     f status file = do
-        newStatus <- process file `catch` handler file
+        newStatus <- process' file `catch` handler file
         return $! status `mappend` newStatus
     handler :: FilePath -> IOException -> IO Status
     handler file e = reportFailure file (show e)
@@ -239,13 +239,13 @@ runFormatter sys format options files = do
         onFailure format file str
         return RuntimeException
 
-    process :: FilePath -> IO Status
-    process filename = do
+    process' :: FilePath -> IO Status
+    process' filename = do
         input <- siReadFile sys Nothing filename
         either (reportFailure filename) check input
       where
         check contents = do
-            let checkspec = (checkSpec options) {
+            let checkspec = (checkSpec options') {
                 csFilename = filename,
                 csScript = contents
             }
@@ -258,7 +258,7 @@ runFormatter sys format options files = do
 
 parseEnum name value list =
     case lookup value list of
-        Just value -> return value
+        Just value' -> return value'
         Nothing -> do
             printErr $ "Unknown value for --" ++ name ++ ". " ++
                        "Valid options are: " ++ (intercalate ", " $ map fst list)
@@ -279,31 +279,31 @@ parseSeverityOption value =
         ("style",   StyleC)
         ]
 
-parseOption flag options =
+parseOption flag options' =
     case flag of
         Flag "shell" str ->
-            fromMaybe (die $ "Unknown shell: " ++ str) $ do
+            fromMaybe (die' $ "Unknown shell: " ++ str) $ do
                 shell <- shellForExecutable str
-                return $ return options {
-                            checkSpec = (checkSpec options) {
+                return $ return options' {
+                            checkSpec = (checkSpec options') {
                                 csShellTypeOverride = Just shell
                             }
                         }
 
         Flag "exclude" str -> do
             new <- mapM parseNum $ filter (not . null) $ split ',' str
-            let old = csExcludedWarnings . checkSpec $ options
-            return options {
-                checkSpec = (checkSpec options) {
+            let old = csExcludedWarnings . checkSpec $ options'
+            return options' {
+                checkSpec = (checkSpec options') {
                     csExcludedWarnings = new ++ old
                 }
             }
 
         Flag "include" str -> do
             new <- mapM parseNum $ filter (not . null) $ split ',' str
-            let old = csIncludedWarnings . checkSpec $ options
-            return options {
-                checkSpec = (checkSpec options) {
+            let old = csIncludedWarnings . checkSpec $ options'
+            return options' {
+                checkSpec = (checkSpec options') {
                     csIncludedWarnings =
                       if null new
                         then old
@@ -324,61 +324,61 @@ parseOption flag options =
             throwError NoProblems
 
         Flag "externals" _ ->
-            return options {
+            return options' {
                 externalSources = True
             }
 
         Flag "color" color -> do
             option <- parseColorOption color
-            return options {
-                formatterOptions = (formatterOptions options) {
+            return options' {
+                formatterOptions = (formatterOptions options') {
                     foColorOption = option
                 }
             }
 
         Flag "source-path" str -> do
             let paths = splitSearchPath str
-            return options {
-                sourcePaths = (sourcePaths options) ++ paths
+            return options' {
+                sourcePaths = (sourcePaths options') ++ paths
             }
 
         Flag "sourced" _ ->
-            return options {
-                checkSpec = (checkSpec options) {
+            return options' {
+                checkSpec = (checkSpec options') {
                     csCheckSourced = True
                 }
             }
 
         Flag "severity" severity -> do
             option <- parseSeverityOption severity
-            return options {
-                checkSpec = (checkSpec options) {
+            return options' {
+                checkSpec = (checkSpec options') {
                     csMinSeverity = option
                 }
             }
 
         Flag "wiki-link-count" countString -> do
             count <- parseNum countString
-            return options {
-                formatterOptions = (formatterOptions options) {
+            return options' {
+                formatterOptions = (formatterOptions options') {
                     foWikiLinkCount = count
                 }
             }
 
         Flag "norc" _ ->
-            return options {
-                checkSpec = (checkSpec options) {
+            return options' {
+                checkSpec = (checkSpec options') {
                     csIgnoreRC = True
                 }
             }
 
         Flag "rcfile" str -> do
-            return options {
+            return options' {
                 rcfile = Just str
             }
 
         Flag "enable" value ->
-            let cs = checkSpec options in return options {
+            let cs = checkSpec options' in return options' {
                 checkSpec = cs {
                     csOptionalChecks = (csOptionalChecks cs) ++ split ',' value
                 }
@@ -386,20 +386,20 @@ parseOption flag options =
 
         Flag "extended-analysis" str -> do
             value <- parseBool str
-            return options {
-                checkSpec = (checkSpec options) {
+            return options' {
+                checkSpec = (checkSpec options') {
                     csExtendedAnalysis = Just value
                 }
             }
 
         -- This flag is handled specially in 'process'
-        Flag "format" _ -> return options
+        Flag "format" _ -> return options'
 
         Flag str _ -> do
             printErr $ "Internal error for --" ++ str ++ ". Please file a bug :("
-            return options
+            return options'
   where
-    die s = do
+    die' s = do
         printErr s
         throwError SupportFailure
     parseNum ('S':'C':str) = parseNum str
@@ -418,13 +418,13 @@ parseOption flag options =
                 throwError SyntaxFailure
 
 ioInterface :: Options -> [FilePath] -> IO (SystemInterface IO)
-ioInterface options files = do
+ioInterface options' files = do
     inputs <- mapM normalize files
     cache <- newIORef emptyCache
     configCache <- newIORef ("", Nothing)
     return (newSystemInterface :: SystemInterface IO) {
         siReadFile = get cache inputs,
-        siFindSource = findSourceFile inputs (sourcePaths options),
+        siFindSource = findSourceFile inputs (sourcePaths options'),
         siGetConfig = getConfig configCache
     }
   where
@@ -432,8 +432,8 @@ ioInterface options files = do
     emptyCache = Map.empty
 
     get cache inputs rcSuggestsExternal file = do
-        map <- readIORef cache
-        case Map.lookup file map of
+        map' <- readIORef cache
+        case Map.lookup file map' of
             Just x  -> return $ Right x
             Nothing -> fetch cache inputs rcSuggestsExternal file
 
@@ -455,7 +455,7 @@ ioInterface options files = do
         handler ex = return . Left $ show ex
 
     allowable rcSuggestsExternal inputs x =
-        if fromMaybe (externalSources options) rcSuggestsExternal
+        if fromMaybe (externalSources options') rcSuggestsExternal
         then return True
         else do
             path <- normalize x
@@ -469,18 +469,18 @@ ioInterface options files = do
 
     -- Returns the name and contents of .shellcheckrc for the given file
     getConfig cache filename =
-        case rcfile options of
+        case rcfile options' of
             Just file -> do
                 -- We have a specified rcfile. Ignore normal rcfile resolution.
                 (path, result) <- readIORef cache
                 if path == "/"
                   then return result
                   else do
-                    result <- readConfig file
-                    when (isNothing result) $
+                    result' <- readConfig file
+                    when (isNothing result') $
                         hPutStrLn stderr $ "Warning: unable to read --rcfile " ++ file
-                    writeIORef cache ("/", result)
-                    return result
+                    writeIORef cache ("/", result')
+                    return result'
 
             Nothing -> do
                 path <- normalize filename
@@ -490,9 +490,9 @@ ioInterface options files = do
                   then return result
                   else do
                     paths <- getConfigPaths dir
-                    result <- findConfig paths
-                    writeIORef cache (dir, result)
-                    return result
+                    result'' <- findConfig paths
+                    writeIORef cache (dir, result'')
+                    return result''
 
     findConfig paths =
         case paths of
@@ -529,8 +529,8 @@ ioInterface options files = do
             return Nothing
       where
         handler :: FilePath -> IOException -> IO (String, Bool)
-        handler file err = do
-            hPutStrLn stderr $ file ++ ": " ++ show err
+        handler file' err = do
+            hPutStrLn stderr $ file' ++ ": " ++ show err
             return ("", True)
 
     andM a b arg = do
@@ -547,11 +547,11 @@ ioInterface options files = do
         if isAbsolute original
         then
             let (_, relative) = splitDrive original
-            in find relative original
+            in find' relative original
         else
-            find original original
+            find' original original
       where
-        find filename deflt = do
+        find' filename deflt = do
             sources <- findM ((allowable rcSuggestsExternal inputs) `andM` doesFileExist) $
                         (adjustPath filename):(map ((</> filename) . adjustPath) $ sourcePathFlag ++ sourcePathAnnotation)
             case sources of
@@ -564,7 +564,7 @@ ioInterface options files = do
                 _ -> str
 
 inputFile file = do
-    (handle, shouldCache) <-
+    (handle', shouldCache) <-
             if file == "-"
             then return (stdin, True)
             else do
@@ -572,8 +572,8 @@ inputFile file = do
                 reopenable <- hIsSeekable h
                 return (h, not reopenable)
 
-    hSetBinaryMode handle True
-    contents <- decodeString <$> hGetContents handle -- closes handle
+    hSetBinaryMode handle' True
+    contents <- decodeString <$> hGetContents handle' -- closes handle
 
     seq (length contents) $
         return (contents, shouldCache)

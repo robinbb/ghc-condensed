@@ -78,7 +78,7 @@ test_Connect name connect = testCase name $ do
     -- send a properly formatted reply.
     sock <- readMVar sockVar
     receivedHello <- DBus.Socket.receive sock
-    let helloSerial = case receivedHello of { (ReceivedMethodCall helloSerial _) -> helloSerial; _ -> error "test_Connect: unexpected value" }
+    let helloSerial = case receivedHello of { (ReceivedMethodCall helloSerial' _) -> helloSerial'; _ -> error "test_Connect: unexpected value" }
 
     DBus.Socket.send sock (methodReturn helloSerial) (\_ -> return ())
 
@@ -92,7 +92,7 @@ test_ConnectWithName = testCase "connectWithName" $ do
 
     sock <- readMVar sockVar
     receivedHello <- DBus.Socket.receive sock
-    let helloSerial = case receivedHello of { (ReceivedMethodCall helloSerial _) -> helloSerial; _ -> error "test_ConnectWithName: unexpected value" }
+    let helloSerial = case receivedHello of { (ReceivedMethodCall helloSerial' _) -> helloSerial'; _ -> error "test_ConnectWithName: unexpected value" }
 
     let helloReturn = (methodReturn helloSerial) { methodReturnBody = [toVariant ":1.123"] }
     DBus.Socket.send sock helloReturn (\_ -> return ())
@@ -630,7 +630,7 @@ test_ExportIntrospection =
             ret <- requireRight response
             let body = methodReturnBody ret
             length body @?= 1
-            let xml = case fromVariant (maybe (error "head: empty list") NE.head (NE.nonEmpty body)) of { Just xml -> xml; _ -> error "expectedIntrospectionInterface: unexpected value" }
+            let xml = case fromVariant (maybe (error "head: empty list") NE.head (NE.nonEmpty body)) of { Just xml' -> xml'; _ -> error "expectedIntrospectionInterface: unexpected value" }
             return $ parseXML (objectPath_ "/") xml
       root <- introspect "/"
       root @?=
@@ -646,7 +646,7 @@ test_ExportIntrospection =
 startDummyBus :: IO (Address, MVar DBus.Socket.Socket)
 startDummyBus = do
     uuid <- randomUUID
-    let addr = case address "unix" (Map.fromList [("abstract", formatUUID uuid)]) of { Just addr -> addr; _ -> error "startDummyBus: unexpected value" }
+    let addr = case address "unix" (Map.fromList [("abstract", formatUUID uuid)]) of { Just addr' -> addr'; _ -> error "startDummyBus: unexpected value" }
     listener <- DBus.Socket.listen addr
     sockVar <- forkVar (DBus.Socket.accept listener)
     return (DBus.Socket.socketListenerAddress listener, sockVar)
@@ -662,7 +662,7 @@ withConnectedClient = withResource create remove
         -- send a properly formatted reply.
         sock <- readMVar sockVar
         receivedHello <- DBus.Socket.receive sock
-        let helloSerial = case receivedHello of { (ReceivedMethodCall helloSerial _) -> helloSerial; _ -> error "create: unexpected value" }
+        let helloSerial = case receivedHello of { (ReceivedMethodCall helloSerial' _) -> helloSerial'; _ -> error "create: unexpected value" }
 
         DBus.Socket.send sock (methodReturn helloSerial) (\_ -> return ())
 
@@ -675,7 +675,7 @@ stubMethodCall sock io expectedCall respond = do
     var <- forkVar io
 
     receivedCall <- DBus.Socket.receive sock
-    let (callSerial, call) = case receivedCall of { ReceivedMethodCall callSerial call -> (callSerial, call); _ -> error "stubMethodCall: unexpected value" }
+    let (callSerial, call) = case receivedCall of { ReceivedMethodCall callSerial' call' -> (callSerial', call'); _ -> error "stubMethodCall: unexpected value" }
     expectedCall @?= call
 
     DBus.Socket.send sock (respond callSerial) (\_ -> return ())

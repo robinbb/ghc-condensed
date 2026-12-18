@@ -40,8 +40,8 @@ cmmPaths g = map reverse $ pathsPrefixed (g_entry g) [] setEmpty
                 visited' = setInsert lbl visited
                 extensions = if setMember lbl visited then [prefix']
                              else concatMap extend (cmmExits $ blockLabeled lbl)
-                extend (Nothing, lbl) = pathsPrefixed lbl prefix' visited'
-                extend (Just event, lbl) = pathsPrefixed lbl (event : prefix') visited'
+                extend (Nothing, lbl') = pathsPrefixed lbl' prefix' visited'
+                extend (Just event, lbl'') = pathsPrefixed lbl'' (event : prefix') visited'
 
 
         action lbl = Action (stmt lbl (middle $ blockLabeled lbl))
@@ -72,9 +72,9 @@ cmmExits b =
               defaultExits = case other of
                                Nothing -> []
                                Just lbl -> [(Just $ Switch (thisExp e) (lo, hi + 1) defarg, lbl)]
-              defarg = try lo
-                  where try i | i == hi = i
-                              | i `elem` caseArgs = try (i + 1)
+              defarg = try' lo
+                  where try' i | i == hi = i
+                              | i `elem` caseArgs = try' (i + 1)
                               | otherwise = i
                         caseArgs = map fst dests
               labelOf i = case [lbl | (j, lbl) <- dests, j == i]

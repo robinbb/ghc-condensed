@@ -36,7 +36,7 @@ ppPrintCExprMain (ELet isRec ds e)
                 (utiInterleave (utiStr ";\n")
                               [(utiStr n) `utiAppend`
                                ((utiStr " = ") `utiAppend`
-                               (ppPrintCExprMain e)) | (n,e) <- ds]
+                               (ppPrintCExprMain e')) | (n,e') <- ds]
                 )
             ) `utiAppend`
                 ((utiStr "\nin ") `utiAppend`  (ppPrintCExprMain e))))

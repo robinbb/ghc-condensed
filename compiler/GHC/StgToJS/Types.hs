@@ -393,8 +393,8 @@ closureB :: ByteString
 closureB = BSC.pack "_CLOSURE"
 
 closureNames :: Array ClosureType Ident
-closureNames = listArray (minBound, maxBound) [ name $ mk_names n
-                                              | n <- enumFromTo minBound maxBound
+closureNames = listArray (minBound, maxBound) [ name $ mk_names n'
+                                              | n' <- enumFromTo minBound maxBound
                                               ]
   where
     mk_names :: ClosureType -> FastString

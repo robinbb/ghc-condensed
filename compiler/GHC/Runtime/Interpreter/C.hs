@@ -63,9 +63,9 @@ generateIservC dflags logger tmpfs opts unit_env = do
 
           -- link with -threaded if target has threaded RTS
         , leWays =
-            let ways = leWays opts
-                ways' = addWay WayThreaded ways
-            in if targetHasRTSWays dflags ways' then ways' else ways
+            let ways'' = leWays opts
+                ways' = addWay WayThreaded ways''
+            in if targetHasRTSWays dflags ways' then ways' else ways''
 
           -- enable all rts options
         , leRtsOptsEnabled = RtsOptsAll

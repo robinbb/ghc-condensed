@@ -357,9 +357,9 @@ isDataConSolution _                                             = False
 lookupSolution :: Nabla -> Id -> Maybe PmAltConApp
 lookupSolution nabla x = case vi_pos (lookupVarInfo (nabla_tm_st nabla) x) of
   []                                         -> Nothing
-  pos@(x:_)
+  pos@(x':_)
     | Just sol <- find isDataConSolution pos -> Just sol
-    | otherwise                              -> Just x
+    | otherwise                              -> Just x'
 
 
 {- *********************************************************************
@@ -715,8 +715,8 @@ coreExprAsPmLit e = case collectArgs e of
     , dc `elem` [intDataCon, wordDataCon, charDataCon, floatDataCon, doubleDataCon]
     -> literalToPmLit (exprType e) l
   (Var x, [Lit (LitNumber _ l)])
-    | Just (ty,l) <- bignum_lit_maybe x l
-    -> Just (PmLit ty (PmLitInt l))
+    | Just (ty,l') <- bignum_lit_maybe x l
+    -> Just (PmLit ty (PmLitInt l'))
   (Var x, [_ty, n_arg, d_arg])
     | Just dc <- isDataConWorkId_maybe x
     , dc `hasKnownKey` ratioDataConKey
@@ -743,17 +743,17 @@ coreExprAsPmLit e = case collectArgs e of
     -- See Note [Dealing with rationals with large exponents]
     -- mkRationalBase* <rational> <exponent>
     | Just exp_base <- is_larg_exp_ratio x
-    , [r, exp] <- dropWhile (not . is_ratio) args
-    , (Var x, [_ty, n_arg, d_arg]) <- collectArgs r
-    , Just dc <- isDataConWorkId_maybe x
+    , [r, exp''] <- dropWhile (not . is_ratio) args
+    , (Var x', [_ty, n_arg, d_arg]) <- collectArgs r
+    , Just dc <- isDataConWorkId_maybe x'
     , dc `hasKnownKey` ratioDataConKey
     , Just (PmLit _ (PmLitInt n)) <- coreExprAsPmLit n_arg
     , Just (PmLit _ (PmLitInt d)) <- coreExprAsPmLit d_arg
-    , Just (_exp_ty,exp') <- bignum_conapp_maybe exp
+    , Just (_exp_ty,exp') <- bignum_conapp_maybe exp''
     -> do
-      let rational = (abs n) :% d
+      let rational' = (abs n) :% d
       let neg = if n < 0 then 1 else 0
-      let frac = mkFractionalLit NoSourceText False rational exp' exp_base
+      let frac = mkFractionalLit NoSourceText False rational' exp' exp_base
       Just $ PmLit (exprType e) (PmLitOverRat neg frac)
 
   (Var x, args)
@@ -890,7 +890,7 @@ instance Outputable PmLitValue where
 
 -- Take care of negated literals
 minuses :: Int -> SDoc -> SDoc
-minuses n sdoc = iterate (\sdoc -> parens (char '-' <> sdoc)) sdoc !! n
+minuses n sdoc = iterate (\sdoc' -> parens (char '-' <> sdoc')) sdoc !! n
 
 instance Outputable PmLit where
   ppr (PmLit ty v) = ppr v <> suffix

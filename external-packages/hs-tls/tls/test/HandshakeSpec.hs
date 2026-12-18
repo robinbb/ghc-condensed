@@ -4270,8 +4270,8 @@ refusedWith ad = refusedFor ad ""
 
 -- Refused with the alert, for a reason containing the string.
 refusedFor :: AlertDescription -> String -> TLSException -> Bool
-refusedFor ad needle (HandshakeFailed (Error_Protocol reason ad')) =
-    ad == ad' && needle `isInfixOf` reason
+refusedFor ad needle (HandshakeFailed (Error_Protocol reason' ad')) =
+    ad == ad' && needle `isInfixOf` reason'
 refusedFor _ _ _ = False
 
 unhexBytes :: String -> B.ByteString
@@ -4299,11 +4299,11 @@ fixGroupsX25519 (cli, srv) =
 -- RFC 9846 Section 5.1: handshake records are never empty.  The client's
 -- ClientHello record gets an empty one before it or in the middle of it.
 handshake_empty_handshake_record :: Bool -> IO ()
-handshake_empty_handshake_record before = do
+handshake_empty_handshake_record before' = do
     (clientParam, serverParam) <- generate arbitrary
     ref <- newIORef False
     let split body
-            | before = ["", body]
+            | before' = ["", body]
             | otherwise = [B.take 10 body, "", B.drop 10 body]
     r <- timeout 10000000 $
         withPairContextWith (splitFirstRecord ref split, id) (clientParam, serverParam) $

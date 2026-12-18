@@ -89,9 +89,9 @@ score :: Board -> Win -> Evaluation
 score board win  = eval (sum (map sum (map2 (map2 scorePiece) board win)))
 
 scorePiece :: Piece -> Int -> Int
-scorePiece X score = score
+scorePiece X score' = score'
 scorePiece Empty _ = 0
-scorePiece O score = -score
+scorePiece O score' = -score'
 
 map2 :: (a -> b -> c) -> [a] -> [b] -> [c]
 map2 _ [] _ = []

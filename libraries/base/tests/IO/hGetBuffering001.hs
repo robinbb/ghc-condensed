@@ -15,10 +15,10 @@ main =
     print writables >>
     sequence (map hIsBlockBuffered [stdin, stdout, stderr]) >>= \ buffereds ->
     print buffereds >>
-    sequence (map hIsLineBuffered [stdin, stdout, stderr]) >>= \ buffereds ->
-    print buffereds >>
-    sequence (map hIsNotBuffered [stdin, stdout, stderr]) >>= \ buffereds ->
-    print buffereds
+    sequence (map hIsLineBuffered [stdin, stdout, stderr]) >>= \ buffereds' ->
+    print buffereds' >>
+    sequence (map hIsNotBuffered [stdin, stdout, stderr]) >>= \ buffereds'' ->
+    print buffereds''
   where
     hIsBlockBuffered h = hGetBuffering h >>= \ b -> return $ case b of { BlockBuffering _ -> True; _ -> False }
     hIsLineBuffered  h = hGetBuffering h >>= \ b -> return $ case b of { LineBuffering -> True; _ -> False }

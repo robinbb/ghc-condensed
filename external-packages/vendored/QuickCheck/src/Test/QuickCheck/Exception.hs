@@ -98,15 +98,15 @@ isInterrupt e = E.fromException e == Just E.UserInterrupt
 discard :: a
 
 isDiscard :: AnException -> Bool
-(discard, isDiscard) = (E.throw (E.ErrorCall msg), isDiscard)
+(discard, isDiscard) = (E.throw (E.ErrorCall msg), isDiscard')
  where
   msg = "DISCARD. " ++
         "You should not see this exception, it is internal to QuickCheck."
 #if defined(OLD_EXCEPTIONS)
-  isDiscard (E.ErrorCall msg') = msg' == msg
-  isDiscard _ = False
+  isDiscard' (E.ErrorCall msg') = msg' == msg
+  isDiscard' _ = False
 #else
-  isDiscard e =
+  isDiscard' e =
     case E.fromException e of
       Just (E.ErrorCall msg') -> msg' == msg
       _ -> False

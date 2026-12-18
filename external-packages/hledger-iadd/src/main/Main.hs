@@ -543,12 +543,12 @@ main = do
       exitFailure
     Right res -> return res
 
-  let path = runIdentity $ optLedgerFile opts
-  journalContents <- T.readFile path
+  let path' = runIdentity $ optLedgerFile opts
+  journalContents <- T.readFile path'
 
   let hlIopts = HL.definputopts
 
-  runExceptT (HL.parseAndFinaliseJournal (HL.journalp hlIopts) hlIopts path journalContents) >>= \case
+  runExceptT (HL.parseAndFinaliseJournal (HL.journalp hlIopts) hlIopts path' journalContents) >>= \case
     Left err -> hPutStrLn stderr err >> exitFailure
     Right journal -> do
       let edit = editorText EditorName (txt . T.concat) (Just 1) ""
@@ -557,7 +557,7 @@ main = do
 
       let welcome = "Welcome! Press F1 (or Alt-?) for help. Exit with Ctrl-d."
           matchAlgo = runIdentity $ optMatchAlgo opts
-          as = AppState edit (DateQuestion "") journal (ctxList V.empty) sugg welcome path date matchAlgo NoDialog []
+          as = AppState edit (DateQuestion "") journal (ctxList V.empty) sugg welcome path' date matchAlgo NoDialog []
 
       void $ defaultMain app as
 

@@ -143,14 +143,14 @@ quickSourcePos cur_mod e
     head_ticks _              = []
 
 recordStgIdPosition :: Id -> Maybe SpanWithLabel -> Maybe SpanWithLabel -> M ()
-recordStgIdPosition id best_span ss = do
+recordStgIdPosition id' best_span ss = do
   opts <- asks rOpts
   when (stgDebug_infoTableMap opts) $ do
     cc <- asks rSpan
     --Useful for debugging why a certain Id gets given a certain span
     --pprTraceM "recordStgIdPosition" (ppr id $$ ppr cc $$ ppr best_span $$ ppr ss)
     let mbspan = (\(SpanWithLabel rss d) -> (rss, d)) <$> (best_span <|> cc <|> ss)
-    lift $ modify (\env -> env { provClosure = addToUDFM (provClosure env) (idName id) (idName id, (idType id, mbspan)) })
+    lift $ modify (\env -> env { provClosure = addToUDFM (provClosure env) (idName id') (idName id', (idType id', mbspan)) })
 
 -- | If @-fdistinct-constructor-tables@ is enabled, each occurrence of a data
 -- constructor will be given its own info table

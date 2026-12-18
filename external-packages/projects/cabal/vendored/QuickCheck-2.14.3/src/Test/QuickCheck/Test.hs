@@ -208,11 +208,11 @@ quickCheckWithResult a p =
   withState a (\s -> test s (property p))
 
 withState :: Args -> (State -> IO a) -> IO a
-withState a test = (if chatty a then withStdioTerminal else withNullTerminal) $ \tm -> do
+withState a test' = (if chatty a then withStdioTerminal else withNullTerminal) $ \tm -> do
      rnd <- case replay a of
               Nothing      -> newQCGen
               Just (rnd,_) -> return rnd
-     test MkState{ terminal                  = tm
+     test' MkState{ terminal                  = tm
                  , maxSuccessTests           = maxSuccess a
                  , coverageConfidence        = Nothing
                  , maxDiscardedRatio         = maxDiscardRatio a
@@ -357,24 +357,24 @@ runATest st f =
              _ -> f
      let size = computeSize st (numSuccessTests st) (numRecentlyDiscardedTests st)
      MkRose res ts <- protectRose (reduceRose (unProp (unGen (unProperty f_or_cov) rnd1 size)))
-     res <- callbackPostTest st res
+     res' <- callbackPostTest st res
 
-     let continue break st' | abort res = break st'
+     let continue break st' | abort res' = break st'
                             | otherwise = test st'
 
-     let st' = st{ coverageConfidence = maybeCheckCoverage res `mplus` coverageConfidence st
-                 , maxSuccessTests = fromMaybe (maxSuccessTests st) (maybeNumTests res)
-                 , S.labels = Map.insertWith (+) (P.labels res) 1 (S.labels st)
-                 , S.classes = Map.unionWith (+) (S.classes st) (Map.fromList (zip (P.classes res) (repeat 1)))
+     let st' = st{ coverageConfidence = maybeCheckCoverage res' `mplus` coverageConfidence st
+                 , maxSuccessTests = fromMaybe (maxSuccessTests st) (maybeNumTests res')
+                 , S.labels = Map.insertWith (+) (P.labels res') 1 (S.labels st)
+                 , S.classes = Map.unionWith (+) (S.classes st) (Map.fromList (zip (P.classes res') (repeat 1)))
                  , S.tables =
                    foldr (\(tab, x) -> Map.insertWith (Map.unionWith (+)) tab (Map.singleton x 1))
-                     (S.tables st) (P.tables res)
+                     (S.tables st) (P.tables res')
                  , S.requiredCoverage =
                    foldr (\(key, value, p) -> Map.insertWith max (key, value) p)
-                     (S.requiredCoverage st) (P.requiredCoverage res)
-                 , expected = expect res }
+                     (S.requiredCoverage st) (P.requiredCoverage res')
+                 , expected = expect res' }
 
-     case res of
+     case res' of
        MkResult{ok = Just True} -> -- successful test
          do continue doneTesting
               st'{ numSuccessTests           = numSuccessTests st' + 1
@@ -391,9 +391,9 @@ runATest st f =
                 } f
 
        MkResult{ok = Just False} -> -- failed test
-         do (numShrinks, totFailed, lastFailed, res) <- foundFailure st' res ts
+         do (numShrinks', totFailed, lastFailed, res'') <- foundFailure st' res' ts
             theOutput <- terminalOutput (terminal st')
-            if not (expect res) then
+            if not (expect res'') then
               return Success{ labels = S.labels st',
                               classes = S.classes st',
                               tables = S.tables st',
@@ -401,20 +401,20 @@ runATest st f =
                               numDiscarded = numDiscardedTests st',
                               output = theOutput }
              else do
-              testCase <- mapM showCounterexample (P.testCase res)
+              testCase' <- mapM showCounterexample (P.testCase res'')
               return Failure{ usedSeed        = randomSeed st' -- correct! (this will be split first)
                             , usedSize        = size
                             , numTests        = numSuccessTests st'+1
                             , numDiscarded    = numDiscardedTests st'
-                            , numShrinks      = numShrinks
+                            , numShrinks      = numShrinks'
                             , numShrinkTries  = totFailed
                             , numShrinkFinal  = lastFailed
                             , output          = theOutput
-                            , reason          = P.reason res
-                            , theException    = P.theException res
-                            , failingTestCase = testCase
-                            , failingLabels   = P.labels res
-                            , failingClasses  = Set.fromList (P.classes res)
+                            , reason          = P.reason res''
+                            , theException    = P.theException res''
+                            , failingTestCase = testCase'
+                            , failingLabels   = P.labels res''
+                            , failingClasses  = Set.fromList (P.classes res'')
                             }
  where
   (rnd1,rnd2) = split (randomSeed st)
@@ -446,7 +446,7 @@ failureSummaryAndReason st res = (summary, full)
         bold "*** Failed! "
       else "+++ OK, failed as expected. "
 
-    count full =
+    count full' =
       "(after " ++ number (numSuccessTests st+1) "test" ++
       concat [
         " and " ++
@@ -457,20 +457,20 @@ failureSummaryAndReason st res = (summary, full)
         | numSuccessShrinks st > 0 || showNumTryShrinks ] ++
       ")"
       where
-        showNumTryShrinks = full && numTryShrinks st > 0
+        showNumTryShrinks = full' && numTryShrinks st > 0
 
 success :: State -> IO ()
 success st = do
-  mapM_ (putLine $ terminal st) (paragraphs [short, long])
+  mapM_ (putLine $ terminal st) (paragraphs [short', long])
   where
-    (short, long) =
+    (short', long) =
       case labelsAndTables st of
-        ([msg], long) ->
-          ([" (" ++ dropWhile isSpace msg ++ ")."], long)
-        ([], long) ->
-          (["."], long)
-        (short, long) ->
-          (":":short, long)
+        ([msg], long') ->
+          ([" (" ++ dropWhile isSpace msg ++ ")."], long')
+        ([], long'') ->
+          (["."], long'')
+        (short'', long1) ->
+          (":":short'', long1)
 
 labelsAndTables :: State -> ([String], [String])
 labelsAndTables st = (theLabels, theTables)
@@ -485,8 +485,8 @@ labelsAndTables st = (theLabels, theTables)
     numberedLabels =
       Map.fromListWith (Map.unionWith (+)) $
         [ (i, Map.singleton l n)
-        | (labels, n) <- Map.toList (S.labels st),
-          (i, l) <- zip [0..] labels ]
+        | (labels', n) <- Map.toList (S.labels st),
+          (i, l) <- zip [0..] labels' ]
 
     theTables :: [String]
     theTables =
@@ -494,13 +494,13 @@ labelsAndTables st = (theLabels, theTables)
         [ showTable (sum (Map.elems m)) (Just table) m
         | (table, m) <- Map.toList (S.tables st) ] ++
         [[ (case mtable of Nothing -> "Only "; Just table -> "Table '" ++ table ++ "' had only ")
-         ++ lpercent n tot ++ " " ++ label ++ ", but expected " ++ lpercentage p tot
-         | (mtable, label, tot, n, p) <- allCoverage st,
+         ++ lpercent n tot ++ " " ++ label' ++ ", but expected " ++ lpercentage p tot
+         | (mtable, label', tot, n, p) <- allCoverage st,
            insufficientlyCovered (fmap certainty (coverageConfidence st)) tot n p ]]
 
 showTable :: Int -> Maybe String -> Map String Int -> [String]
 showTable k mtable m =
-  [table ++ " " ++ total ++ ":" | Just table <- [mtable]] ++
+  [table ++ " " ++ total' ++ ":" | Just table <- [mtable]] ++
   (map format .
    -- Descending order of occurrences
    reverse . sortBy (comparing snd) .
@@ -511,7 +511,7 @@ showTable k mtable m =
     format (key, v) =
       rpercent v k ++ " " ++ key
 
-    total = printf "(%d in total)" k
+    total' = printf "(%d in total)" k
 
 --------------------------------------------------------------------------
 -- main shrinking loop
@@ -532,8 +532,8 @@ localMin st res ts = do
     Left err ->
       localMinFound st (exception "Exception while printing status message" err) { callbacks = callbacks res }
     Right () -> do
-      r <- tryEvaluate ts
-      case r of
+      r' <- tryEvaluate ts
+      case r' of
         Left err ->
           localMinFound st
             (exception "Exception while generating shrink-list" err) { callbacks = callbacks res }
@@ -544,10 +544,10 @@ localMin' st res [] = localMinFound st res
 localMin' st res (t:ts) =
   do -- CALLBACK before_test
     MkRose res' ts' <- protectRose (reduceRose t)
-    res' <- callbackPostTest st res'
-    if ok res' == Just False
+    res'' <- callbackPostTest st res'
+    if ok res'' == Just False
       then localMin st{ numSuccessShrinks = numSuccessShrinks st + 1,
-                        numTryShrinks     = 0 } res' ts'
+                        numTryShrinks     = 0 } res'' ts'
       else localMin st{ numTryShrinks    = numTryShrinks st + 1,
                         numTotTryShrinks = numTotTryShrinks st + 1 } res ts
 
@@ -693,7 +693,7 @@ allCoverage st =
   | ((key, value), p) <- Map.toList (S.requiredCoverage st),
     let tot =
           case key of
-            Just key -> Map.findWithDefault 0 key totals
+            Just key' -> Map.findWithDefault 0 key' totals
             Nothing -> numSuccessTests st,
     let n = Map.findWithDefault 0 value (Map.findWithDefault Map.empty key combinedCounts) ]
   where

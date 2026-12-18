@@ -299,13 +299,13 @@ bindingRefs u = \case
 rhsRefs :: UniqFM Id CgStgExpr -> CgStgRhs -> Set Id
 rhsRefs u = \case
   StgRhsClosure _ _ _ _ body _       -> exprRefs u body
-  StgRhsCon _ccs d _mu _ticks args _ -> l s [ i | AnId i <- dataConImplicitTyThings d] <> l (argRefs u) args
+  StgRhsCon _ccs d _mu _ticks args' _ -> l s [ i | AnId i <- dataConImplicitTyThings d] <> l (argRefs u) args'
 
 exprRefs :: UniqFM Id CgStgExpr -> CgStgExpr -> Set Id
 exprRefs u = \case
-  StgApp f args             -> s f <> l (argRefs u) args
-  StgConApp d _n args _     -> l s [ i | AnId i <- dataConImplicitTyThings d] <> l (argRefs u) args
-  StgOpApp _ args _         -> l (argRefs u) args
+  StgApp f' args'             -> s f' <> l (argRefs u) args'
+  StgConApp d _n args'' _     -> l s [ i | AnId i <- dataConImplicitTyThings d] <> l (argRefs u) args''
+  StgOpApp _ args1 _         -> l (argRefs u) args1
   StgLit {}                 -> mempty
   StgCase expr _ _ alts     -> exprRefs u expr <> mconcat (fmap (altRefs u) alts)
   StgLet _ bnd expr         -> bindingRefs u bnd <> exprRefs u expr
@@ -317,9 +317,9 @@ altRefs u alt = exprRefs u (alt_rhs alt)
 
 argRefs :: UniqFM Id CgStgExpr -> StgArg -> Set Id
 argRefs u = \case
-  StgVarArg id
-    | Just e <- lookupUFM u id -> exprRefs u e
-    | otherwise                -> s id
+  StgVarArg id'
+    | Just e <- lookupUFM u id' -> exprRefs u e
+    | otherwise                -> s id'
   _ -> mempty
 
 hasExport :: CgStgBinding -> Bool
@@ -380,8 +380,8 @@ stgBindRhsLive b =
 
 stgRhsLive :: CgStgRhs -> LiveVars
 stgRhsLive = \case
-  StgRhsClosure _ _ _ args e _ -> delDVarSetList (stgExprLive True e) args
-  StgRhsCon _ _ _ _ args _     -> unionDVarSets (map stgArgLive args)
+  StgRhsClosure _ _ _ args' e _ -> delDVarSetList (stgExprLive True e) args'
+  StgRhsCon _ _ _ _ args'' _     -> unionDVarSets (map stgArgLive args'')
 
 stgArgLive :: StgArg -> LiveVars
 stgArgLive = \case
@@ -390,10 +390,10 @@ stgArgLive = \case
 
 stgExprLive :: Bool -> CgStgExpr -> LiveVars
 stgExprLive includeLHS = \case
-  StgApp occ args -> unionDVarSets (unitDVarSet occ : map stgArgLive args)
+  StgApp occ args' -> unionDVarSets (unitDVarSet occ : map stgArgLive args')
   StgLit {}       -> emptyDVarSet
-  StgConApp _dc _n args _tys -> unionDVarSets (map stgArgLive args)
-  StgOpApp _op args _ty      -> unionDVarSets (map stgArgLive args)
+  StgConApp _dc _n args'' _tys -> unionDVarSets (map stgArgLive args'')
+  StgOpApp _op args1 _ty      -> unionDVarSets (map stgArgLive args1)
   StgCase e b _at alts
     | includeLHS -> el `unionDVarSet` delDVarSet al b
     | otherwise  -> delDVarSet al b
@@ -432,14 +432,14 @@ stgLneLiveExpr rhs = dVarSetElems (liveVars $ stgRhsLive rhs)
 -- | returns True if the expression is definitely inline
 isInlineExpr :: CgStgExpr -> Bool
 isInlineExpr = \case
-  StgApp i args
-    -> isInlineApp i args
+  StgApp i args'
+    -> isInlineApp i args'
   StgLit{}
     -> True
   StgConApp{}
     -> True
-  StgOpApp (StgFCallOp f _) _ _
-    -> isInlineForeignCall f
+  StgOpApp (StgFCallOp f' _) _ _
+    -> isInlineForeignCall f'
   StgOpApp (StgPrimOp op) _ _
     -> primOpIsReallyInline op
   StgOpApp (StgPrimCallOp _c) _ _

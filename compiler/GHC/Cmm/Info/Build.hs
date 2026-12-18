@@ -639,7 +639,7 @@ cafTransfers platform contLbls entry topLbl
           = lookupFact s fBase
 
         cafsInNode :: CmmNode e x -> CAFSet -> CAFSet
-        cafsInNode node set = foldExpDeep addCafExpr node set
+        cafsInNode node' set = foldExpDeep addCafExpr node' set
 
         addCafExpr :: CmmExpr -> Set CAFfyLabel -> Set CAFfyLabel
         addCafExpr expr !set =
@@ -687,9 +687,9 @@ instance OutputableP env CLabel => OutputableP env ModuleSRTInfo where
                 text "moduleSRTMap =" <+> pdoc env moduleSRTMap) $$ char '}'
 
 emptySRT :: Module -> ModuleSRTInfo
-emptySRT mod =
+emptySRT mod' =
   ModuleSRTInfo
-    { thisModule = mod
+    { thisModule = mod'
     , dedupSRTs = Map.empty
     , flatSRTs = Map.empty
     , moduleSRTMap = Map.empty
@@ -739,8 +739,8 @@ getLabelledBlocks platform decl = case decl of
    CmmData _ (CmmStatics lbl info _ _ _) -> [ (DeclLabel lbl, mkCAFfyLabel platform lbl)
                                             | not (isThunkRep (cit_rep info))
                                             ]
-   CmmProc top_info _ _ _           -> [ (BlockLabel blockId, caf_lbl)
-                                       | (blockId, info) <- mapToList (info_tbls top_info)
+   CmmProc top_info _ _ _           -> [ (BlockLabel blockId', caf_lbl)
+                                       | (blockId', info) <- mapToList (info_tbls top_info)
                                        , let rep = cit_rep info
                                        , not (isStaticRep rep) || not (isThunkRep rep)
                                        , let !caf_lbl = mkCAFfyLabel platform (cit_lbl info)
@@ -775,7 +775,7 @@ depAnalSRTs platform cafEnv cafEnv_static decls =
           | (l, lbl) <- labelledBlocks
           , Just (cafs :: Set CAFfyLabel) <-
               [case l of
-                 BlockLabel l -> mapLookup l cafEnv
+                 BlockLabel l' -> mapLookup l' cafEnv
                  DeclLabel cl -> Map.lookup cl cafEnv_static]
           , let cafs' = Set.delete lbl cafs
           ]
@@ -834,10 +834,10 @@ getStaticFuns decls =
   [ (g_entry g, lbl)
   | CmmProc top_info _ _ g <- decls
   , Just info <- [mapLookup (g_entry g) (info_tbls top_info)]
-  , Just (id, _) <- [cit_clo info]
+  , Just (id', _) <- [cit_clo info]
   , let rep = cit_rep info
   , isStaticRep rep && isFunRep rep
-  , let !lbl = mkClosureLabel (idName id) (idCafInfo id)
+  , let !lbl = mkClosureLabel (idName id') (idCafInfo id')
   ]
 
 
@@ -897,7 +897,7 @@ doSRTs cfg moduleSRTInfo dus0 procs data_ = do
         flip map data_ $
         \(set, decl) ->
           case decl of
-            CmmProc void _ _ _ -> case void of
+            CmmProc void' _ _ _ -> case void' of
             CmmData _ static ->
               case static of
                 CmmStatics lbl _ _ _ _ -> (lbl, set)
@@ -976,7 +976,7 @@ doSRTs cfg moduleSRTInfo dus0 procs data_ = do
                       | otherwise ->
                           -- Not an IdLabel, ignore
                           srtMap
-                    CmmProc void _ _ _ -> case void of)
+                    CmmProc void'' _ _ _ -> case void'' of)
                (moduleSRTMap moduleSRTInfo') data_
       dus3 = newTagDUniqSupply origtag dus2 -- restore original tag
   return (moduleSRTInfo'{ moduleSRTMap = srtMap_w_raws }, dus3, srt_decls ++ decls')
@@ -1082,8 +1082,8 @@ oneSRT cfg staticFuns lbls caf_lbls isCAF cafs static_data_env = do
 
     -- The set of all SRTEntries in SRTs that we refer to from here.
     allBelow =
-      Set.unions [ lbls | caf <- resolved
-                        , Just lbls <- [Map.lookup caf (flatSRTs topSRT)] ]
+      Set.unions [ lbls' | caf <- resolved
+                        , Just lbls' <- [Map.lookup caf (flatSRTs topSRT)] ]
 
     -- Remove SRTEntries that are also in an SRT that we refer to.
     -- Implements the [Filter] optimisation.
@@ -1116,19 +1116,19 @@ oneSRT cfg staticFuns lbls caf_lbls isCAF cafs static_data_env = do
         (pdoc platform srtEntry <+> "isCAF:" <+> ppr isCAF <+>
          "isStaticFun:" <+> ppr isStaticFun) $
       when (not isCAF && (not isStaticFun || isNothing srtEntry)) $
-        modify' $ \state ->
+        modify' $ \state' ->
            let !srt_map =
-                 foldl' (\srt_map cafLbl@(CAFfyLabel clbl) ->
+                 foldl' (\srt_map' cafLbl@(CAFfyLabel clbl) ->
                           -- Only map static data to Nothing (== not CAFFY). For CAFFY
                           -- statics we refer to the static itself instead of a SRT.
                           if not (Map.member clbl static_data_env) || isNothing srtEntry then
-                            Map.insert cafLbl srtEntry srt_map
+                            Map.insert cafLbl srtEntry srt_map'
                           else
-                            srt_map)
-                        (moduleSRTMap state)
+                            srt_map')
+                        (moduleSRTMap state')
                         caf_lbls
            in
-               state{ moduleSRTMap = srt_map }
+               state'{ moduleSRTMap = srt_map }
 
     allStaticData =
       all (\(CAFfyLabel clbl) -> Map.member clbl static_data_env) caf_lbls
@@ -1218,7 +1218,7 @@ oneSRT cfg staticFuns lbls caf_lbls isCAF cafs static_data_env = do
                 -- When all definition in this group are static data we don't
                 -- generate any SRTs.
                 newDedupSRTs = Map.insert filtered srtEntry (dedupSRTs topSRT)
-            modify' (\state -> state{ dedupSRTs = newDedupSRTs,
+            modify' (\state'' -> state''{ dedupSRTs = newDedupSRTs,
                                       flatSRTs = newFlatSRTs })
             srtTraceM "oneSRT: new" (text "caf_lbls:"      <+> pdoc platform caf_lbls $$
                                       text "filtered:"     <+> pdoc platform filtered $$
@@ -1254,14 +1254,14 @@ buildSRTChain profile cafSet =
 
 buildSRT :: Profile -> [SRTEntry] -> UniqDSM (CmmDeclSRTs, SRTEntry)
 buildSRT profile refs = do
-  id <- getUniqueDSM
+  id' <- getUniqueDSM
   let
-    lbl = mkSRTLabel id
+    lbl = mkSRTLabel id'
     platform = profilePlatform profile
     srt_n_info = mkSRTInfoLabel (length refs)
     fields =
       mkStaticClosure profile srt_n_info dontCareCCS
-        [ CmmLabel lbl | SRTEntry lbl <- refs ]
+        [ CmmLabel lbl' | SRTEntry lbl' <- refs ]
         [] -- no padding
         [mkIntCLit platform 0] -- link field
         [] -- no saved info
@@ -1303,7 +1303,7 @@ updInfoSRTs profile srt_env funSRTEnv caffy (CmmProc top_info top_l live g)
     maybeStaticClosure
       | Just info_tbl@CmmInfoTable{..} <-
            mapLookup (g_entry g) (info_tbls top_info)
-      , Just (id, ccs) <- cit_clo
+      , Just (id', ccs) <- cit_clo
       , isStaticRep cit_rep =
         let
           (newInfo, srtEntries) = case mapLookup (g_entry g) funSRTEnv of
@@ -1311,15 +1311,15 @@ updInfoSRTs profile srt_env funSRTEnv caffy (CmmProc top_info top_l live g)
               -- if we don't add SRT entries to this closure, then we
               -- want to set the srt field in its info table as usual
               (info_tbl { cit_srt = mapLookup (g_entry g) srt_env }, [])
-            Just srtEntries -> srtTrace "maybeStaticFun" (pdoc (profilePlatform profile) res)
+            Just srtEntries' -> srtTrace "maybeStaticFun" (pdoc (profilePlatform profile) res)
               (info_tbl { cit_rep = new_rep }, res)
-              where res = [ CmmLabel lbl | SRTEntry lbl <- srtEntries ]
+              where res = [ CmmLabel lbl' | SRTEntry lbl' <- srtEntries' ]
           fields = mkStaticClosureFields profile info_tbl ccs caffy srtEntries []
           new_rep = case cit_rep of
              HeapRep sta ptrs nptrs ty ->
                HeapRep sta (ptrs + length srtEntries) nptrs ty
              _other -> panic "maybeStaticFun"
-          lbl = mkClosureLabel (idName id) caffy
+          lbl = mkClosureLabel (idName id') caffy
         in
           Just (newInfo, mkDataLits (Section Data lbl) lbl fields)
       | otherwise = Nothing

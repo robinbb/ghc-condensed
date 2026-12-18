@@ -437,11 +437,11 @@ data Happy_IntList = HappyCons Happy_Int Happy_IntList
 #define CATCH_TOK 1#
 
 #if defined(HAPPY_COERCE)
-#  define GET_ERROR_TOKEN(x)  (case Happy_GHC_Exts.unsafeCoerce# x of { (Happy_GHC_Exts.I# i) -> i })
+#  define GET_ERROR_TOKEN(x)  (case Happy_GHC_Exts.unsafeCoerce# x of { (Happy_GHC_Exts.I# err_i) -> err_i })
 #  define MK_ERROR_TOKEN(i)   (Happy_GHC_Exts.unsafeCoerce# (Happy_GHC_Exts.I# i))
 #  define MK_TOKEN(x)         (happyInTok (x))
 #else
-#  define GET_ERROR_TOKEN(x)  (case x of { HappyErrorToken (Happy_GHC_Exts.I# i) -> i })
+#  define GET_ERROR_TOKEN(x)  (case x of { HappyErrorToken (Happy_GHC_Exts.I# err_i) -> err_i })
 #  define MK_ERROR_TOKEN(i)   (HappyErrorToken (Happy_GHC_Exts.I# i))
 #  define MK_TOKEN(x)         (HappyTerminal (x))
 #endif
@@ -757,7 +757,7 @@ happyFixupFailed tk st sts (x `HappyStk` stk) =
 
 -- happyResume :: Happy_Int -> Token -> Happy_Int -> _
 -- See Note [happyResume]
-happyResume i tk st sts stk = pop_items [] st sts stk
+happyResume i0 tk0 st0 sts0 stk0 = pop_items [] st0 sts0 stk0
   where
     !(Happy_GHC_Exts.I# n_starts) = happy_n_starts   -- this is to test whether we have a start token
     !(Happy_GHC_Exts.I# eof_i) = happy_n_terms Happy_Prelude.- 1   -- this is the token number of the EOF token
@@ -778,7 +778,7 @@ happyResume i tk st sts stk = pop_items [] st sts stk
           then DEBUG_TRACE("no resumption.\n")
                happyAbort
           else DEBUG_TRACE("now discard input, trying to anchor in states " Happy_Prelude.++ Happy_Prelude.show (Happy_Prelude.map (happy_list_to_list . Happy_Prelude.fst) (Happy_Prelude.reverse catch_frames_new)) Happy_Prelude.++ ".\n")
-               discard_input_until_exp i tk (Happy_Prelude.reverse catch_frames_new)
+               discard_input_until_exp i0 tk0 (Happy_Prelude.reverse catch_frames_new)
       | (HappyCons st1 sts1) <- sts, _ `HappyStk` stk1 <- stk
       = pop_items catch_frames_new st1 sts1 stk1
       where
@@ -786,7 +786,7 @@ happyResume i tk st sts stk = pop_items [] st sts stk
           | HappyShift new_state <- happyDecodeAction (happyNextAction CATCH_TOK st)
           , DEBUG_TRACE("can shift catch token in state " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# st) Happy_Prelude.++ ", into state " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# new_state) Happy_Prelude.++ "\n")
             Happy_Prelude.null (Happy_Prelude.filter (\(HappyCons _ (HappyCons h _),_) -> EQ(st,h)) catch_frames)
-          = (HappyCons new_state (HappyCons st sts), MK_ERROR_TOKEN(i) `HappyStk` stk):catch_frames -- MK_ERROR_TOKEN(i) is just some dummy that should not be accessed by user code
+          = (HappyCons new_state (HappyCons st sts), MK_ERROR_TOKEN(i0) `HappyStk` stk):catch_frames -- MK_ERROR_TOKEN(i0) is just some dummy that should not be accessed by user code
           | Happy_Prelude.otherwise
           = DEBUG_TRACE("already shifted or can't shift catch in " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# st) Happy_Prelude.++ "\n")
             catch_frames
@@ -802,10 +802,10 @@ happyResume i tk st sts stk = pop_items [] st sts stk
       | Happy_Prelude.otherwise
       = DEBUG_TRACE("discard token " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# i) Happy_Prelude.++ "\n")
         happyLex (\eof_tk -> discard_input_until_exp eof_i eof_tk catch_frames) -- eof
-                 (\i tk   -> discard_input_until_exp i tk catch_frames)         -- not eof
+                 (\i' tk' -> discard_input_until_exp i' tk' catch_frames)         -- not eof
 
     some_catch_state_shifts _ [] = DEBUG_TRACE("no catch state could shift.\n") Happy_Prelude.Nothing
-    some_catch_state_shifts i (catch_frame@((HappyCons st sts),_):catch_frames) = try_head i st sts
+    some_catch_state_shifts i2 (catch_frame@((HappyCons st2 sts2),_):catch_frames) = try_head i2 st2 sts2
       where
         try_head i st sts = -- PRECONDITION: catch_frame = ((HappyCons st sts), _)
           DEBUG_TRACE("trying token " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# i) Happy_Prelude.++ " in state " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# st) Happy_Prelude.++ ": ")
@@ -837,9 +837,9 @@ happyExpectedTokens :: Happy_Int -> Happy_IntList -> [Happy_Prelude.String]
 -- on the state state stack and repeat.
 -- The recorded token numbers are then formatted with 'happyTokenToString' and
 -- returned.
-happyExpectedTokens st sts =
+happyExpectedTokens st0 sts0 =
   DEBUG_TRACE("constructing expected tokens.\n")
-  Happy_Prelude.map happyTokenToString (search_shifts st sts [])
+  Happy_Prelude.map happyTokenToString (search_shifts st0 sts0 [])
   where
     search_shifts st sts shifts = Happy_Prelude.foldr (add_action st sts) shifts (distinct_actions st)
     add_action st sts (Happy_GHC_Exts.I# i, Happy_GHC_Exts.I# act) shifts =

@@ -5,7 +5,6 @@
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE ViewPatterns #-}
 
-{-# OPTIONS -Wno-name-shadowing #-}
 -- This module does a lot of it
 
 -----------------------------------------------------------------------------
@@ -852,13 +851,13 @@ installInteractiveHomeUnits dflags = do
   pure ()
   where
     setupHomeUnitFor :: GHC.GhcMonad m => Logger -> DynFlags -> S.Set UnitId -> m HomeUnitEnv
-    setupHomeUnitFor logger dflags all_home_units = do
+    setupHomeUnitFor logger dflags' all_home_units = do
       env <- GHC.getSession
       let unit_index = hscUIC env
       (unit_state,home_unit,_mconstants) <-
-        liftIO $ initUnits logger dflags unit_index all_home_units
+        liftIO $ initUnits logger dflags' unit_index all_home_units
       hpt <- liftIO emptyHomePackageTable
-      pure (HUG.mkHomeUnitEnv unit_state dflags hpt (Just home_unit))
+      pure (HUG.mkHomeUnitEnv unit_state dflags' hpt (Just home_unit))
 
     concatPackageDbStacksUsingLongestCommonPrefix :: [[PackageDBFlag]] -> [PackageDBFlag]
     concatPackageDbStacksUsingLongestCommonPrefix stacks' =
@@ -1005,8 +1004,8 @@ runGHCi paths maybe_exprs = do
     then pure []
     else do
       userCfgs <- do
-        paths <- catMaybes <$> sequence [ appDataCfg, homeCfg ]
-        checkedPaths <- liftIO $ filterM checkFileAndDirPerms paths
+        paths' <- catMaybes <$> sequence [ appDataCfg, homeCfg ]
+        checkedPaths <- liftIO $ filterM checkFileAndDirPerms paths'
         liftIO . fmap (nub . catMaybes) $ mapM canonicalizePath' checkedPaths
 
       localCfg <- do
@@ -1231,9 +1230,9 @@ getInfoForPrompt = do
         modules_names =
              ['*':(moduleNameString (moduleName m)) | IIModule m <- rev_imports] ++
              [hsModuleNameString (myIdeclName d) | IIDecl d <- rev_imports]
-        line = 1 + line_number st
+        line' = 1 + line_number st
 
-  return (dots <> context_bit, modules_names, line)
+  return (dots <> context_bit, modules_names, line')
 
 -- | Takes a string, presumably following "%call", and tries to parse
 -- a command and arguments in parentheses:
@@ -1260,7 +1259,7 @@ checkPromptStringForErrors (_:xs) = checkPromptStringForErrors xs
 checkPromptStringForErrors "" = Nothing
 
 generatePromptFunctionFromString :: String -> PromptFunction
-generatePromptFunctionFromString promptS modules_names line =
+generatePromptFunctionFromString promptS modules_names line' =
         processString promptS
   where
         processString :: String -> GHCi SDoc
@@ -1269,7 +1268,7 @@ generatePromptFunctionFromString promptS modules_names line =
             where
               modules_list = hsep . map text . nubOrd $ modules_names
         processString ('%':'l':xs) =
-            liftM2 (<>) (return $ ppr line) (processString xs)
+            liftM2 (<>) (return $ ppr line') (processString xs)
         processString ('%':'d':xs) =
             liftM2 (<>) (liftM text formatted_time) (processString xs)
             where
@@ -1330,9 +1329,9 @@ mkPrompt :: GHCi String
 mkPrompt = do
   st <- getGHCiState
   dflags <- getDynFlags
-  (context, modules_names, line) <- getInfoForPrompt
+  (context, modules_names, line') <- getInfoForPrompt
 
-  prompt_string <- (prompt st) modules_names line
+  prompt_string <- (prompt st) modules_names line'
   let prompt_doc = context <> prompt_string
 
   return (showSDoc dflags prompt_doc)
@@ -1579,7 +1578,7 @@ runStmt input step = do
   -- See Note [Deferred type errors in GHCi] in GHC.Tc.Module
   st <- getGHCiState
   let source = progname st
-  let line = line_number st
+  let line' = line_number st
   let sec = initSourceErrorContext dflags
 
   -- Add any LANGUAGE/OPTIONS_GHC pragmas we find.
@@ -1587,7 +1586,7 @@ runStmt input step = do
 
   if | GHC.isStmt pflags input -> do
          hsc_env <- GHC.getSession
-         mb_stmt <- liftIO (runInteractiveHsc hsc_env (hscParseStmtWithLocation source line input))
+         mb_stmt <- liftIO (runInteractiveHsc hsc_env (hscParseStmtWithLocation source line' input))
          case mb_stmt of
            Nothing ->
              -- empty statement / comment
@@ -1609,7 +1608,7 @@ runStmt input step = do
          -- Use >>= \case instead of MonadFail desugaring to take into
          -- consideration `instance XXModule p = DataConCantHappen`.
          -- Tracked in #15681
-         liftIO (hscParseModuleWithLocation hsc_env source line input) >>= \case
+         liftIO (hscParseModuleWithLocation hsc_env source line' input) >>= \case
            HsModule { hsmodDecls = decls, hsmodImports = imports } -> do
              run_imports imports
              run_decls decls
@@ -1767,7 +1766,7 @@ specialCommand str = do
   let (cmd,rest) = break isSpace str
   maybe_cmd <- lookupCommand cmd
   case maybe_cmd of
-    GotCommand cmd -> (cmdAction cmd) (dropWhile isSpace rest)
+    GotCommand cmd' -> (cmdAction cmd') (dropWhile isSpace rest)
     BadCommand ->
       do reportError (GhciUnknownCommand cmd)
          return CmdFailure
@@ -2039,7 +2038,7 @@ editFile str =
 
          curFileErrs <- filterM (\(f, _) -> unpackFS f `sameFile` file) errs
          return $ case curFileErrs of
-             (_, line):_ -> " +" ++ show line
+             (_, line'):_ -> " +" ++ show line'
              _ -> ""
      let cmdArgs = ' ':(file ++ lineOpt)
      code <- liftIO $ system (cmd ++ cmdArgs)
@@ -2132,9 +2131,9 @@ defineMacro overwrite s
                                  }
 
             -- later defined macros have precedence
-            modifyGHCiState $ \s ->
+            modifyGHCiState $ \s' ->
               let filtered = [ cmd | cmd <- macros, cmdName cmd /= macro_name ]
-              in s { ghci_macros = newCmd : filtered }
+              in s' { ghci_macros = newCmd : filtered }
   where invalidStartError = reportError . GhciMacroError . GhciMacroInvalidStart s
 
 runMacro
@@ -2240,12 +2239,12 @@ sigAndLocDoc str tyThing =
 
       tyDoc = tyThingTyDoc tyThing
       sigDoc = text str <+> nest 2 (dcolon <+> tyDoc)
-      comment =
+      comment' =
         hsep [ char '\t' <> text "--"
              , pprTyThingCategory tyThing
              , text "defined" <+> pprNameDefnLoc (getName tyThing)
              ]
-   in hang sigDoc 2 comment
+   in hang sigDoc 2 comment'
 
 pprDocs :: [DocComponents] -> [SDoc]
 pprDocs docs
@@ -2253,9 +2252,9 @@ pprDocs docs
   -- elide <has no documentation> if there's at least one non-empty doc (#15784)
   | otherwise = pprDoc <$> nonEmptyDocs
   where
-    empty DocComponents{docs = mb_decl_docs, argDocs = arg_docs}
+    empty' DocComponents{docs = mb_decl_docs, argDocs = arg_docs}
       = maybe True null mb_decl_docs && null arg_docs
-    nonEmptyDocs = filter (not . empty) docs
+    nonEmptyDocs = filter (not . empty') docs
 
 -- TODO: also print arg docs.
 pprDoc :: DocComponents -> SDoc
@@ -2323,11 +2322,11 @@ wrapDeferTypeErrors load =
             setGeneralFlag' Opt_DeferTypeErrors (homeUnitEnv_dflags home_unit_env)
         }
 
-    restoreOriginalDynFlags (HUG.UnitEnvGraph old) (HUG.UnitEnvGraph new) = HUG.UnitEnvGraph $
+    restoreOriginalDynFlags (HUG.UnitEnvGraph old) (HUG.UnitEnvGraph new') = HUG.UnitEnvGraph $
       M.unionWith (\b a ->
         a { homeUnitEnv_dflags = homeUnitEnv_dflags b
           })
-        old new
+        old new'
 
 loadModule :: GhciMonad m => LoadTargets -> [(FilePath, Maybe UnitId, Maybe Phase)] -> m SuccessFlag
 loadModule loadTargets fs = do
@@ -2414,7 +2413,7 @@ addModule files = do
       case result of
         -- We could find a module from a dependency, such as `Data.List`, but we can't
         -- actualy load that unless the module is located in a home unit.
-        Found _ m | moduleUnit m `memberHugUnit` hsc_HUG hsc_env -> return True
+        Found _ m' | moduleUnit m' `memberHugUnit` hsc_HUG hsc_env -> return True
         _ -> do reportError (GhciModuleError $ GhciModuleNotFound (moduleNameString m))
                 return False
 
@@ -2526,7 +2525,7 @@ setContextAfterLoad keep_ctxt (Just graph) = do
   -- load a target if one is available, otherwise load the topmost module.
   targets <- GHC.getTargets
   loaded_graph <- filterM is_loaded $ GHC.mgModSummaries' graph
-  case [ m | Just m <- map (findTarget loaded_graph) targets ] of
+  case [ m | Just m <- map (findTarget' loaded_graph) targets ] of
         []    ->
           let graph' = flattenSCCs $ filterToposortToModules $
                 GHC.topSortModuleGraph True (GHC.mkModuleGraph loaded_graph) Nothing
@@ -2543,7 +2542,7 @@ setContextAfterLoad keep_ctxt (Just graph) = do
   is_loaded (GHC.ModuleNode _ ms) = isLoadedModuleNode ms
   is_loaded _ = return False
 
-  findTarget mds t
+  findTarget' mds t
     = case mapMaybe (`matches` t) mds of
         []    -> Nothing
         (m:_) -> Just m
@@ -2669,12 +2668,12 @@ modulesLoadedMsg ok mods load_type = do
     status | Succeeded <- ok = "Ok"
            | otherwise       = "Failed"
 
-    mod_name mod = do
-        is_interpreted <- GHC.moduleIsBootOrNotObjectLinkable (GHC.moduleNodeInfoModule mod)
+    mod_name mod' = do
+        is_interpreted <- GHC.moduleIsBootOrNotObjectLinkable (GHC.moduleNodeInfoModule mod')
         pure $ if is_interpreted
-               then ppr (GHC.moduleNodeInfoModule mod)
-               else ppr (GHC.moduleNodeInfoModule mod)
-                    <+> parens (text $ normalise $ (ml_obj_file (GHC.moduleNodeInfoLocation mod)))
+               then ppr (GHC.moduleNodeInfoModule mod')
+               else ppr (GHC.moduleNodeInfoModule mod')
+                    <+> parens (text $ normalise $ (ml_obj_file (GHC.moduleNodeInfoLocation mod')))
                     -- Fix #9887
 
 -- | Run an 'ExceptT' wrapped 'GhcMonad' while handling source errors
@@ -2715,8 +2714,8 @@ typeAtCmd :: GhciMonad m => String -> m ()
 typeAtCmd str = runExceptGhciMonad $ do
     (span',sample) <- exceptT $ parseSpanArg str
     infos      <- lift $ mod_infos <$> getGHCiState
-    (info, ty) <- withModuleError $ findType infos span' sample
-    let mb_rdr_env = Just (modinfoRdrEnv info)
+    (info', ty) <- withModuleError $ findType infos span' sample
+    let mb_rdr_env = Just (modinfoRdrEnv info')
     lift $ printForUserGlobalRdrEnv
               mb_rdr_env
               (sep [text sample,nest 2 (dcolon <+> ppr ty)])
@@ -2888,12 +2887,12 @@ runScript filename = do
     Right script -> do
       st <- getGHCiState
       let prog = progname st
-          line = line_number st
+          line' = line_number st
       setGHCiState st{progname=filename',line_number=0}
       scriptLoop script
       liftIO $ hClose script
       new_st <- getGHCiState
-      setGHCiState new_st{progname=prog,line_number=line}
+      setGHCiState new_st{progname=prog,line_number=line'}
   where scriptLoop script = do
           res <- runOneCommand handler $ fileLoop script
           case res of
@@ -3187,9 +3186,9 @@ checkAdd ii = do
   dflags <- getDynFlags
   let safe = safeLanguageOn dflags
   case ii of
-    IIModule mod
+    IIModule mod'
        | safe -> throwGhcException $ CmdLineError "can't use * imports with Safe Haskell"
-       | otherwise -> checkInterpretedModule mod >> return ()
+       | otherwise -> checkInterpretedModule mod' >> return ()
 
     IIDecl d -> do
        let modname = hsModuleName (unLoc (ideclName d))
@@ -3510,8 +3509,8 @@ setPromptFunc fSetPrompt s = do
     where
       convertToPromptFunction :: ([String] -> Int -> IO String)
                               -> PromptFunction
-      convertToPromptFunction func = (\mods line -> liftIO $
-                                       liftM text (func mods line))
+      convertToPromptFunction func = (\mods line' -> liftIO $
+                                       liftM text (func mods line'))
 
 setPromptString :: GhciMonad m
                 => (PromptFunction -> m ()) -> String -> GhciCommandMessage -> m ()
@@ -3863,7 +3862,7 @@ showCmd str = do
             ]
 
     case words str of
-      [w] | Just action <- lookupCmd w -> action
+      [w] | Just action' <- lookupCmd w -> action'
 
       _ -> do
         let helpCmds = [ text name | (True, name, _) <- cmds ]
@@ -4118,19 +4117,19 @@ completeGhciCommand, completeMacro, completeIdentifier, completeModule,
 -- completed.  Second string is likely unused, 'completeCmd' always passes an
 -- empty string as second item in tuple.
 ghciCompleteWord :: CompletionFunc GHCi
-ghciCompleteWord line@(left,_) = case firstWord of
+ghciCompleteWord line'@(left,_) = case firstWord of
     -- If given string starts with `:` colon, and there is only one following
     -- word then provide REPL command completions.  If there is more than one
     -- word complete either filename or builtin ghci commands or macros.
-    ':':cmd     | null rest     -> completeGhciCommand line
+    ':':cmd     | null rest     -> completeGhciCommand line'
                 | otherwise     -> do
                         completion <- lookupCompletion cmd
-                        completion line
+                        completion line'
     -- If given string starts with `import` keyword provide module name
     -- completions
-    "import"    -> completeModule line
+    "import"    -> completeModule line'
     -- otherwise provide identifier completions
-    _           -> completeExpression line
+    _           -> completeExpression line'
   where
     (firstWord,rest) = break isSpace $ dropWhile isSpace $ reverse left
     lookupCompletion ('!':_) = return completeFilename
@@ -4154,14 +4153,14 @@ completeMacro = wrapIdentCompleter $ \w -> do
   cmds <- ghci_macros <$> getGHCiState
   return (filter (w `isPrefixOf`) (map cmdName cmds))
 
-completeIdentifier line@(left, _) =
+completeIdentifier line'@(left, _) =
   -- Note: `left` is a reversed input
   case left of
-    ('.':_)  -> wrapCompleter (specials ++ spaces) complete line
+    ('.':_)  -> wrapCompleter (specials ++ spaces) complete line'
                -- operator or qualification
     (x:_) | isSymbolChar x -> wrapCompleter' (\c -> c `elem` (specials ++ spaces) || not (isSymbolChar c))
-                                 complete line         -- operator
-    _                      -> wrapIdentCompleter complete line
+                                 complete line'         -- operator
+    _                      -> wrapIdentCompleter complete line'
   where
     complete w = do
       rdrs <- GHC.getRdrNamesInScope
@@ -4204,14 +4203,14 @@ completeBreakpoint = wrapCompleter spaces $ \w -> do          -- #3000
 
     -- Return all possible bids for a given Module
     bidsByModule :: GhciMonad m => [Module] -> Module -> m [String]
-    bidsByModule nonquals mod = do
-      mb_decls <- fmap GHC.modBreaks_decls <$> getModBreak mod
+    bidsByModule nonquals mod' = do
+      mb_decls <- fmap GHC.modBreaks_decls <$> getModBreak mod'
       let bids = case mb_decls of
             Just decls -> nub $ declPath <$> elems decls
             Nothing -> []
-      pure $ case mod `elem` nonquals of
+      pure $ case mod' `elem` nonquals of
               True  -> bids
-              False -> (combineModIdent (showModule mod)) <$> bids
+              False -> (combineModIdent (showModule mod')) <$> bids
 
     -- Extract all bids from all top-level identifiers in scope.
     bidsFromInscopes :: GhciMonad m => m [String]
@@ -4233,8 +4232,8 @@ completeBreakpoint = wrapCompleter spaces $ \w -> do          -- #3000
     -- For every top-level identifier in scope, add the bids of the nested
     -- declarations. See Note [Field modBreaks_decls] in GHC.ByteCode.Types
     addNestedDecls :: GhciMonad m => (String, Module) -> m [String]
-    addNestedDecls (ident, mod) = do
-        mb_decls <- fmap GHC.modBreaks_decls <$> getModBreak mod
+    addNestedDecls (ident, mod'') = do
+        mb_decls <- fmap GHC.modBreaks_decls <$> getModBreak mod''
         case mb_decls of
           Nothing -> pure []
           Just decls -> do
@@ -4294,9 +4293,9 @@ completeHomeModuleOrFile = completeWord Nothing filenameWordBreakChars
                             listFiles
 
 unionComplete :: Monad m => (a -> m [b]) -> (a -> m [b]) -> a -> m [b]
-unionComplete f1 f2 line = do
-  cs1 <- f1 line
-  cs2 <- f2 line
+unionComplete f1 f2 line' = do
+  cs1 <- f1 line'
+  cs2 <- f2 line'
   return (cs1 ++ cs2)
 
 wrapCompleter :: Monad m => String -> (String -> m [String]) -> CompletionFunc m
@@ -4482,11 +4481,11 @@ enaDisaSwitch enaDisa idents = do
     mapM_ (enaDisaOneBreak enaDisa) idents
   where
     enaDisaOneBreak :: GhciMonad m => Bool -> String -> m ()
-    enaDisaOneBreak enaDisa strId = do
-      sdoc_loc <- checkEnaDisa enaDisa strId
+    enaDisaOneBreak enaDisa' strId = do
+      sdoc_loc <- checkEnaDisa enaDisa' strId
       case sdoc_loc of
         Left sdoc -> printForUser sdoc
-        Right loc -> enaDisaAssoc enaDisa (read strId, loc)
+        Right loc -> enaDisaAssoc enaDisa' (read strId, loc)
 
 checkEnaDisa :: GhciMonad m => Bool -> String -> m (Either SDoc BreakLocation)
 checkEnaDisa enaDisa strId = do
@@ -4556,13 +4555,13 @@ ignoreCmd argLine = withSandboxOnly ":ignore" $ do
     result <- ignoreSwitch (words argLine)
     case result of
       Left sdoc -> printForUser sdoc
-      Right (loc, count) -> do
-        setupBreakpoint (breakId loc) count
+      Right (loc, count') -> do
+        setupBreakpoint (breakId loc) count'
 
 ignoreSwitch :: GhciMonad m => [String] -> m (Either SDoc (BreakLocation, Int))
-ignoreSwitch [break, count] = do
-    sdoc_loc <- getBreakLoc break
-    pure $ (,) <$> sdoc_loc <*> getIgnoreCount count
+ignoreSwitch [break', count'] = do
+    sdoc_loc <- getBreakLoc break'
+    pure $ (,) <$> sdoc_loc <*> getIgnoreCount count'
 ignoreSwitch _ = pure $ Left $ text "Syntax:  :ignore <breaknum> <count>"
 
 getIgnoreCount :: String -> Either SDoc Int
@@ -4575,12 +4574,12 @@ getIgnoreCount str =
       sdocIgnore = text "Ignore count" <+> quotes (text str)
 
 setupBreakpoint :: GhciMonad m => GHC.BreakpointId -> Int -> m ()
-setupBreakpoint bi count = do
+setupBreakpoint bi count' = do
     hsc_env <- GHC.getSession
     -- Trigger all internal breaks that match this source break id
     internal_break_ids <- getInternalBreaksOf bi
     forM_ internal_break_ids $ \ibi -> do
-      GHC.setupBreakpoint (hscInterp hsc_env) ibi count
+      GHC.setupBreakpoint (hscInterp hsc_env) ibi count'
 
 backCmd :: GhciMonad m => String -> m ()
 backCmd arg
@@ -4641,10 +4640,10 @@ breakByModule _ _
    = breakSyntax
 
 breakByModuleLine :: GhciMonad m => Module -> Int -> [String] -> m ()
-breakByModuleLine md line args
-   | [] <- args = findBreakAndSet md $ maybeToList . findBreakByLine line
+breakByModuleLine md line' args
+   | [] <- args = findBreakAndSet md $ maybeToList . findBreakByLine line'
    | [col] <- args, all isDigit col =
-        findBreakAndSet md $ maybeToList . findBreakByCoord (line, read col)
+        findBreakAndSet md $ maybeToList . findBreakByCoord (line', read col)
    | otherwise = breakSyntax
 
 -- Set a breakpoint for an identifier
@@ -4654,9 +4653,9 @@ breakById inp = do
   mb_error <- resolveFunctionBreakpoint inp
   case mb_error of
     Left sdoc -> printForUser sdoc
-    Right (mod, mod_info, fun_str) -> do
+    Right (mod', mod_info, fun_str) -> do
       let modBreaks = expectJust (GHC.modInfoModBreaks mod_info)
-      findBreakAndSet mod $ \_ -> findBreakForBind fun_str (imodBreaks_modBreaks modBreaks)
+      findBreakAndSet mod' $ \_ -> findBreakForBind fun_str (imodBreaks_modBreaks modBreaks)
 
 breakSyntax :: a
 breakSyntax = throwGhcException $ CmdLineError ("Syntax: :break [<mod>.]<func>[.<func>]\n"
@@ -4668,7 +4667,7 @@ findBreakAndSet md lookupTickTree = do
    tickArray <- getTickArray md
    case lookupTickTree tickArray of
       []  -> liftIO $ putStrLn $ "No breakpoints found at that location."
-      some -> mapM_ breakAt some
+      some' -> mapM_ breakAt some'
  where
    breakAt (tick, pan) = do
       let bi = BreakpointId md tick
@@ -4785,13 +4784,13 @@ list2  _other =
         liftIO $ putStrLn "syntax:  :list [<line> | <module> <line> | <identifier>]"
 
 listModuleLine :: GHC.GhcMonad m => Module -> Int -> m ()
-listModuleLine modl line = do
+listModuleLine modl line' = do
    graph <- GHC.getModuleGraph
    let this = GHC.mgLookupModule graph modl
    case this of
      Just (GHC.ModuleNodeCompile summ) -> do
            let filename = expectJust (ml_hs_file (GHC.ms_location summ))
-               loc = mkRealSrcLoc (mkFastString (filename)) line 0
+               loc = mkRealSrcLoc (mkFastString (filename)) line' 0
            listAround (realSrcLocSpan loc) False
 
      _ -> panic "listModuleLine"
@@ -4838,31 +4837,31 @@ listAround pan do_highlight = do
         highlight | do_bold   = highlight_bold
                   | otherwise = highlight_carets
 
-        highlight_bold no line prefix
+        highlight_bold no line' prefix
           | no == line1 && no == line2
-          = let (a,r) = BS.splitAt col1 line
+          = let (a,r) = BS.splitAt col1 line'
                 (b,c) = BS.splitAt (col2-col1) r
             in
             BS.concat [prefix, a,BS.pack start_bold,b,BS.pack end_bold,c]
           | no == line1
-          = let (a,b) = BS.splitAt col1 line in
+          = let (a,b) = BS.splitAt col1 line' in
             BS.concat [prefix, a, BS.pack start_bold, b]
           | no == line2
-          = let (a,b) = BS.splitAt col2 line in
+          = let (a,b) = BS.splitAt col2 line' in
             BS.concat [prefix, a, BS.pack end_bold, b]
-          | otherwise   = BS.concat [prefix, line]
+          | otherwise   = BS.concat [prefix, line']
 
-        highlight_carets no line prefix
+        highlight_carets no line'' prefix
           | no == line1 && no == line2
-          = BS.concat [prefix, line, nl, indent, BS.replicate col1 ' ',
+          = BS.concat [prefix, line'', nl, indent, BS.replicate col1 ' ',
                                          BS.replicate (col2-col1) '^']
           | no == line1
           = BS.concat [indent, BS.replicate (col1 - 2) ' ', BS.pack "vv", nl,
-                                         prefix, line]
+                                         prefix, line'']
           | no == line2
-          = BS.concat [prefix, line, nl, indent, BS.replicate col2 ' ',
+          = BS.concat [prefix, line'', nl, indent, BS.replicate col2 ' ',
                                          BS.pack "^^"]
-          | otherwise   = BS.concat [prefix, line]
+          | otherwise   = BS.concat [prefix, line'']
          where
            indent = BS.pack ("  " ++ replicate (length (show no)) ' ')
            nl = BS.singleton '\n'
@@ -5015,8 +5014,8 @@ printErrAndMaybeExit err = printGhciException err >> failIfExprEvalMode
 ghciHandle :: (HasLogger m, ExceptionMonad m) => (SomeException -> m a) -> m a -> m a
 ghciHandle h m = mask $ \restore -> do
                  -- Force dflags to avoid leaking the associated HscEnv
-                 !log <- getLogger
-                 catch (restore (GHC.prettyPrintGhcErrors log m)) $ \e -> restore (h e)
+                 !log' <- getLogger
+                 catch (restore (GHC.prettyPrintGhcErrors log' m)) $ \e -> restore (h e)
 
 ghciTry :: ExceptionMonad m => m a -> m (Either SomeException a)
 ghciTry m = fmap Right m `catch` \e -> return $ Left e

@@ -70,9 +70,9 @@ main = testBuildArgs test optionsEnum $ \args -> do
         writeFile' out "test"
     "staunch2" %> \_ -> error "crash"
 
-    let catcher out op = out %> \out -> do
-            writeFile' out "0"
-            op $ do src <- IO.readFile' out; writeFile out $ show (read src + 1 :: Int)
+    let catcher out op = out %> \out' -> do
+            writeFile' out' "0"
+            op $ do src <- IO.readFile' out'; writeFile out' $ show (read src + 1 :: Int)
     catcher "finally1" $ actionFinally $ fail "die"
     catcher "finally2" $ actionFinally $ pure ()
     catcher "finally3" $ actionFinally $ liftIO $ sleep 10
@@ -109,9 +109,9 @@ main = testBuildArgs test optionsEnum $ \args -> do
             liftIO $ assertExists file
             pure file
         liftIO $ assertMissing file
-        withTempFile $ \file -> do
-            liftIO $ assertExists file
-            writeFile' out file
+        withTempFile $ \file' -> do
+            liftIO $ assertExists file'
+            writeFile' out file'
             fail "tempfile-died"
 
     "tempdir" %> \out -> do
@@ -258,8 +258,8 @@ test build = do
     assertBool ("nothing to do" `isInfixOf` out) $ "Expected 'nothing to do', but got: " ++ out
 
     putStrLn "## BUILD errors fail1 fail2 -k -j2"
-    (out,_) <- IO.captureOutput $ try_ $ build ["fail1","fail2","-k","-j2",""]
-    assertBool ("die1" `isInfixOf` out && "die2" `isInfixOf` out) $ "Expected 'die1' and 'die2', but got: " ++ out
+    (out',_) <- IO.captureOutput $ try_ $ build ["fail1","fail2","-k","-j2",""]
+    assertBool ("die1" `isInfixOf` out' && "die2" `isInfixOf` out') $ "Expected 'die1' and 'die2', but got: " ++ out'
 
     crash ["fresh_dir"] ["expected a file, got a directory","fresh_dir"]
     crash ["need_dir"] ["expected a file, got a directory","existing_dir"]
@@ -300,9 +300,9 @@ test build = do
     crash ["produces2"] ["produces","produces2.also"]
 
     -- check finally doesn't run twice, See https://github.com/ndmitchell/shake/issues/611
-    t <- forkIO $ build ["finalfinal","--quiet"]
+    t' <- forkIO $ build ["finalfinal","--quiet"]
     sleep 0.2
-    killThread t
+    killThread t'
     sleep 0.5
     assertContents "finalfinal" "XY"
 

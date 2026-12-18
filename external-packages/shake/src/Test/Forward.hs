@@ -20,11 +20,11 @@ import System.IO.Extra as IO
 
 main = testBuild test $ forwardRule $ do
     cs <- getDirectoryFiles "" ["*.c"]
-    os <- forP cs $ \c -> do
+    os' <- forP cs $ \c -> do
         let o = c <.> "o"
         cache $ cmd "gcc -c" [c] "-o" [o]
         pure o
-    cache $ cmd "gcc -o" ["Main" <.> exe] os
+    cache $ cmd "gcc -o" ["Main" <.> exe] os'
     cache $ cmd ["." </> "Main" <.> exe] (FileStdout "output.txt")
 
     -- Doing this way to test cacheAction with arguments

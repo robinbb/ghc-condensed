@@ -27,7 +27,7 @@ joinArgs = unwords . map f
                 g ('\\':'\"':xs) = '\\':'\\':'\\':'\"': g xs
                 g "\\" | hasSpace = "\\\\"
                 g ('\"':xs) = '\\':'\"': g xs
-                g (x:xs) = x : g xs
+                g (x':xs) = x' : g xs
                 g [] = []
 
 

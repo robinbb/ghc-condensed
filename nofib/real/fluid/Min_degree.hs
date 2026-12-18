@@ -51,7 +51,7 @@ min_degree old_rows = find_min init_counts [] [] []
                 updt = count_update new_cols []
                 -- counts of remaining rows
                 remaining = sparse_assocs counts
-                pivot_i = case maybe (error "head: empty list") NE.head (NE.nonEmpty remaining) of { (_, (pivot_i:_)) -> pivot_i; _ -> error "find_min: unexpected value" }
+                pivot_i = case maybe (error "head: empty list") NE.head (NE.nonEmpty remaining) of { (_, (pivot_i':_)) -> pivot_i'; _ -> error "find_min: unexpected value" }
                 -- (List of) cliques with the processed column removed.
                 -- Also, whole clique is removed if there is less
                 -- 2 entries in it.
@@ -70,7 +70,7 @@ min_degree old_rows = find_min init_counts [] [] []
                         where
                         r = l1 ++ (maybe (error "tail: empty list") NE.tail (NE.nonEmpty l2))
                         (l1,l2) = partition ((<) pivot_i) cli
-                do_rm _ res = res
+                do_rm _ res' = res'
                 -- new cliques
                 new_cliques = nub (new_cols:rmed)
                 -- new clique
@@ -78,10 +78,10 @@ min_degree old_rows = find_min init_counts [] [] []
                     where
                       remove x = filter ((/=) x)        -- old haskell 1.0 function
                 -- the function which updates the row counts
-                count_update (r:rs) res =
+                count_update (r:rs) res'' =
                         count_update rs
-                        (((length (get_cols r (new_cols:cliques)))-1,[r]):res)
-                count_update _ res = res
+                        (((length (get_cols r (new_cols:cliques)))-1,[r]):res'')
+                count_update _ res1 = res1
                 -- find nonzero entries
                 get_cols = \i cli ->
                         rm_list pro (mg_lines ((old_rows!^i):(filter (elem i) cli)))

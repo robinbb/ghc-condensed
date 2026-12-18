@@ -64,12 +64,12 @@ parse_prec prec rest =
                             where
                                 (t,r) = parse_prec (prec-1) rest
         where
-            parse_op_acum prec sofar r =
+            parse_op_acum prec' sofar r =
                 case r of
-                    ((Op op):rs) -> if prec >= opPrec op then
+                    ((Op op):rs) -> if prec' >= opPrec op then
                                         let
                                           (s1,r1) = parse_op op sofar rs
-                                        in parse_op_acum prec s1 r1
+                                        in parse_op_acum prec' s1 r1
                                     else (sofar,r)
                     _            -> (sofar,r)
 

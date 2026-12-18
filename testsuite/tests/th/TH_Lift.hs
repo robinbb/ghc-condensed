@@ -102,8 +102,8 @@ texp = $$( examineCode [|| 3 + 4 ||] `bindCode` liftTyped )
 bytes :: Bytes
 bytes = $(do
   let (fp, offset, size) = B.toForeignPtr (B.pack [72, 101, 108, 108, 111]) -- "hello"#
-  let bytes = Bytes { bytesPtr = fp
+  let bytes' = Bytes { bytesPtr = fp
                     , bytesOffset = fromIntegral offset
                     , bytesSize = fromIntegral size
                     }
-  lift bytes)
+  lift bytes')

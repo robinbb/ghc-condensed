@@ -62,8 +62,8 @@ lookupTree :: Tree Integer -> Integer -> Integer
 lookupTree tree n = followPath (getPath (1-n) []) tree
                     where
                         getPath 1 p          = p
-                        getPath n p | even n = getPath (n `quot` 2) (0:p)
-                        getPath n p | odd n  = getPath (n `quot` 2) (1:p)
+                        getPath n' p | even n' = getPath (n' `quot` 2) (0:p)
+                        getPath n'' p | odd n''  = getPath (n'' `quot` 2) (1:p)
                         getPath _ _ = error "getPath: unexpected arguments"
 
                         followPath [] (TreeC x _ _)      = x
@@ -111,17 +111,17 @@ mulReal (xr@(RealC x)) (yr@(RealC y)) =
                               x0 = evalReal xr m
                               y0 = evalReal yr m
 
-                              mulAux x y = if y1 == 0
+                              mulAux x' y' = if y1 == 0
                                            then 0
                                            else scale (x1 * y1)
-                                                      (4 + (msd x 0) +
-                                                       (msd y 0) - n)
+                                                      (4 + (msd x' 0) +
+                                                       (msd y' 0) - n)
 
                                            where
                                                y1 = (evalReal yr
-                                                         (n - (msd x 0) - 2))
+                                                         (n - (msd x' 0) - 2))
                                                x1 = (evalReal xr
-                                                         (n - (msd y 0) - 2))
+                                                         (n - (msd y' 0) - 2))
                           in if (x0 == 0) && (y0 == 0)
                              then 0
                               else if x0 == 0
@@ -188,18 +188,18 @@ sqrtReal xr@(RealC x) =
         dx  = msd x 0
         hdx = if dx >= 0 then (dx+1) `quot` 2 else dx `quot` 2
 
-        f n dx xr m = if m >= 0
+        f n dx' xr' m = if m >= 0
               then 0
               else if m == -1
                    then scale ((round . sqrt . fromInteger)
 
-                                        (evalReal xr (dx - 10)))
+                                        (evalReal xr' (dx' - 10)))
                               (5-hx+n)
                    else (fm + xv `quot` fm) `quot` 2
               where hm = (m-1) `quot` 2
-                    fm = (f n dx xr hm)
-                    xv = evalReal xr (n+n)
-                    hx = dx `quot` 2
+                    fm = (f n dx' xr' hm)
+                    xv = evalReal xr' (n+n)
+                    hx = dx' `quot` 2
 
 -------------------------------------------------------------------------------
 

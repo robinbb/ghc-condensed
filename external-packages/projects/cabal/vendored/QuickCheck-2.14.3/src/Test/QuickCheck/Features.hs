@@ -27,8 +27,8 @@ import Data.List (intersperse)
 import Data.Maybe
 
 features :: [String] -> Set String -> Set String
-features labels classes =
-  Set.fromList labels `Set.union` classes
+features labels' classes' =
+  Set.fromList labels' `Set.union` classes'
 
 prop_noNewFeatures :: Testable prop => Set String -> prop -> Property
 prop_noNewFeatures feats prop =
@@ -98,18 +98,18 @@ labelledExamplesWithResult args prop =
   withState args $ \state -> do
     let
       loop :: Set String -> State -> IO Result
-      loop feats state = withNullTerminal $ \nullterm -> do
-        res <- test state{terminal = nullterm} (property (prop_noNewFeatures feats prop))
+      loop feats state' = withNullTerminal $ \nullterm -> do
+        res <- test state'{terminal = nullterm} (property (prop_noNewFeatures feats prop))
         case res of
           Failure{reason = "New feature found", failingLabels = ls, failingClasses = cs} -> do
             let feats' = features ls cs
-            putLine (terminal state) $
+            putLine (terminal state') $
               "*** Found example of " ++
               concat (intersperse ", " (Set.toList (feats' Set.\\ feats)))
-            mapM_ (putLine (terminal state)) (failingTestCase res)
+            mapM_ (putLine (terminal state')) (failingTestCase res)
             putStrLn ""
             loop (Set.union feats feats')
-              state{randomSeed = usedSeed res, computeSize = computeSize state `at0` usedSize res}
+              state'{randomSeed = usedSeed res, computeSize = computeSize state' `at0` usedSize res}
           _ -> do
             out <- terminalOutput nullterm
             putStr out

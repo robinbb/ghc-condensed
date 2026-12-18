@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Text.Regex
@@ -75,7 +74,7 @@ matchRegex
    -> Maybe [String]    -- ^ Returns: @'Just' strs@ if the match succeeded
                         -- (and @strs@ is the list of subexpression matches),
                         -- or 'Nothing' otherwise.
-matchRegex p str = fmap (\(_,_,_,str) -> str) (matchRegexAll p str)
+matchRegex p str = fmap (\(_,_,_,str') -> str') (matchRegexAll p str)
 
 -- | Match a regular expression against a string, returning more information
 -- about the match.

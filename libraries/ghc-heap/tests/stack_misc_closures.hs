@@ -315,12 +315,12 @@ main = do
         assertEqual (ssc_stack_size nextChunk) 27
         assertEqual (length (ssc_stack nextChunk)) 2
         case maybe (error "head: empty list") NE.head (NE.nonEmpty (ssc_stack nextChunk)) of
-          RetSmall {..} ->
-            assertEqual (tipe info_tbl) RET_SMALL
+          RetSmall {info_tbl = itbl} ->
+            assertEqual (tipe itbl) RET_SMALL
           e -> error $ "Wrong closure type: " ++ show e
         case maybe (error "last: empty list") NE.last (NE.nonEmpty (ssc_stack nextChunk)) of
-          StopFrame {..} ->
-            assertEqual (tipe info_tbl) STOP_FRAME
+          StopFrame {info_tbl = itbl} ->
+            assertEqual (tipe itbl) STOP_FRAME
           e -> error $ "Wrong closure type: " ++ show e
       e -> error $ "Wrong closure type: " ++ show e
   testSize any_underflow_frame# 2

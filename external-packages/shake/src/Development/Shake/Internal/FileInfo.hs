@@ -112,9 +112,9 @@ getFileHash x = withFile (fileNameToString x) ReadMode $ \h ->
 -- See this blog post: https://neilmitchell.blogspot.co.uk/2015/09/three-space-leaks.html
 result :: Word32 -> Word32 -> IO (Maybe (ModTime, FileSize))
 result x y = do
-    x <- evaluate $ fileInfo x
-    y <- evaluate $ fileInfo y
-    pure $ Just (x, y)
+    x' <- evaluate $ fileInfo x
+    y' <- evaluate $ fileInfo y
+    pure $ Just (x', y')
 
 
 -- | True = allow directory, False = disallow

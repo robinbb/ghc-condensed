@@ -173,35 +173,35 @@ shakeArgsOptionsWith baseOpts userOptions rules = do
                                                   then outputColor (shakeOutput oshakeOpts)
                                                   else shakeOutput oshakeOpts
                                }
-    let putWhen v msg = when (shakeVerbosity oshakeOpts >= v) $ shakeOutput oshakeOpts v msg
-    let putWhenLn v msg = putWhen v $ msg ++ "\n"
+    let putWhen' v msg = when (shakeVerbosity oshakeOpts >= v) $ shakeOutput oshakeOpts v msg
+    let putWhenLn v msg = putWhen' v $ msg ++ "\n"
     let showHelp long = do
             progName <- getProgName
-            (targets, helpSuffix) <- if not long then pure ([], []) else
+            (targets', helpSuffix') <- if not long then pure ([], []) else
                 handleSynchronous (\e -> do putWhenLn Info $ "Failure to collect targets: " ++ show e; pure ([], [])) $ do
                     -- run the rules as simply as we can
                     rs <- rules shakeOpts [] []
                     case rs of
-                        Just (_, rs) -> do
-                            xs <- getTargets shakeOpts rs
-                            helpSuffix <- getHelpSuffix shakeOpts rs
-                            evaluate $ force (["  - " ++ a ++ maybe "" (" - " ++) b | (a,b) <- xs], helpSuffix)
+                        Just (_, rs') -> do
+                            xs <- getTargets shakeOpts rs'
+                            helpSuffix'' <- getHelpSuffix shakeOpts rs'
+                            evaluate $ force (["  - " ++ a ++ maybe "" (" - " ++) b | (a,b) <- xs], helpSuffix'')
                         _ -> pure ([], [])
             changes<- pure $
                 let as = shakeOptionsFields baseOpts
                     bs = shakeOptionsFields oshakeOpts
                 in ["  - " ++ lbl ++ ": " ++ v1 ++ " => " ++ v2 | long, ((lbl, v1), (_, v2)) <- zip as bs, v1 /= v2]
 
-            putWhen Error $ unlines $
+            putWhen' Error $ unlines $
                 ("Usage: " ++ progName ++ " [options] [target] ...") :
                 (if null baseOpts2 then [] else "" : (if null userOptions then "Options:" else "Standard options:") : showOptDescr baseOpts2) ++
                 (if null userOptions then [] else "" : "Extra options:" : showOptDescr userOptions) ++
                 (if null changes then [] else "" : "Changed ShakeOptions:" : changes) ++
-                (if null targets then [] else "" : "Targets:" : targets) ++
-                (if null helpSuffix then [] else "" : helpSuffix)
+                (if null targets' then [] else "" : "Targets:" : targets') ++
+                (if null helpSuffix' then [] else "" : helpSuffix')
 
     when (errs /= []) $ do
-        putWhen Error $ unlines $ map ("shake: " ++) $ filter (not . null) $ lines $ unlines errs
+        putWhen' Error $ unlines $ map ("shake: " ++) $ filter (not . null) $ lines $ unlines errs
         showHelp False
         exitFailure
 
@@ -225,34 +225,34 @@ shakeArgsOptionsWith baseOpts userOptions rules = do
         start <- offsetTime
         initDataDirectory -- must be done before we start changing directory
         let redir = maybe id withCurrentDirectory changeDirectory
-        shakeOpts <- if null progressRecords then pure shakeOpts else do
+        shakeOpts' <- if null progressRecords then pure shakeOpts else do
             t <- offsetTime
             pure shakeOpts{shakeProgress = \p ->
                 void $ withThreadsBoth (shakeProgress shakeOpts p) $
                     progressDisplay 1 (const $ pure ()) $ do
-                        p <- p
-                        t <- t
+                        p' <- p
+                        t' <- t
                         forM_ progressRecords $ \file ->
-                            appendFile file $ show (t,p) ++ "\n"
-                        pure p
+                            appendFile file $ show (t',p') ++ "\n"
+                        pure p'
             }
-        (ran,shakeOpts,res) <- redir $ do
+        (ran,shakeOpts'',res) <- redir $ do
             when printDirectory $ do
                 curdir <- getCurrentDirectory
                 putWhenLn Info $ "shake: In directory `" ++ curdir ++ "'"
-            (shakeOpts, ui) <- do
+            (shakeOpts1, ui) <- do
                 let compact = lastDef No [x | Compact x <- flagsExtra]
                 use <- if compact == Auto then checkEscCodes else pure $ compact == Yes
                 if use
-                    then second withThreadSlave <$> compactUI shakeOpts
-                    else pure (shakeOpts, id)
-            rules <- rules shakeOpts user files
-            ui $ case rules of
-                Nothing -> pure (False, shakeOpts, Right ())
-                Just (shakeOpts, rules) -> do
-                    res <- try_ $ shake shakeOpts $
+                    then second withThreadSlave <$> compactUI shakeOpts'
+                    else pure (shakeOpts', id)
+            rules' <- rules shakeOpts1 user files
+            ui $ case rules' of
+                Nothing -> pure (False, shakeOpts1, Right ())
+                Just (shakeOpts2, rules'') -> do
+                    res <- try_ $ shake shakeOpts2 $
                         if NoBuild `elem` flagsExtra then
-                            withoutActions rules
+                            withoutActions rules''
                         else if ShareList `elem` flagsExtra ||
                                 not (null shareRemoves) ||
                                 ShareSanity `elem` flagsExtra then do
@@ -263,15 +263,15 @@ shakeArgsOptionsWith baseOpts userOptions rules = do
                                     actionShareList
                                 when (ShareSanity `elem` flagsExtra)
                                     actionShareSanity
-                            withoutActions rules
+                            withoutActions rules''
                         else
-                            rules
-                    pure (True, shakeOpts, res)
+                            rules''
+                    pure (True, shakeOpts2, res)
 
-        if not ran || shakeVerbosity shakeOpts < Info || NoTime `elem` flagsExtra then
+        if not ran || shakeVerbosity shakeOpts'' < Info || NoTime `elem` flagsExtra then
             either throwIO pure res
          else
-            let esc = if shakeColor shakeOpts then escape else \_ x -> x
+            let esc = if shakeColor shakeOpts'' then escape else \_ x -> x
             in case res of
                 Left err ->
                     if Exception `elem` flagsExtra then
@@ -375,7 +375,7 @@ shakeOptsEx =
     ,extr $ Option ""  ["sleep"] (noArg [Sleep]) "Sleep for a second before building."
     ,opts $ Option "S" ["no-keep-going","stop"] (noArg $ \s -> s{shakeStaunch=False}) "Turns off -k."
     ,opts $ Option ""  ["storage"] (noArg $ \s -> s{shakeStorageLog=True}) "Write a storage log."
-    ,both $ Option "p" ["progress"] (progress $ optArgInt 1 "progress" "N" $ \i s -> s{shakeProgress=prog $ fromMaybe 5 i}) "Show progress messages [every N secs, default 5]."
+    ,both' $ Option "p" ["progress"] (progress' $ optArgInt 1 "progress" "N" $ \i s -> s{shakeProgress=prog $ fromMaybe 5 i}) "Show progress messages [every N secs, default 5]."
     ,opts $ Option ""  ["no-progress"] (noArg $ \s -> s{shakeProgress=const $ pure ()}) "Don't show progress messages."
     ,opts $ Option "q" ["quiet"] (noArg $ \s -> s{shakeVerbosity=move (shakeVerbosity s) pred}) "Print less (pass repeatedly for even less)."
     ,extr $ Option ""  ["no-time"] (noArg [NoTime]) "Don't print build time."
@@ -388,7 +388,7 @@ shakeOptsEx =
     where
         opts o = (True, fmapFmapOptDescr ([],) o)
         extr o = (False, fmapFmapOptDescr (,id) o)
-        both o = (True, o)
+        both' o = (True, o)
         hide o = (False, o) -- I do modify the options, but not in a meaningful way
 
         move :: Verbosity -> (Int -> Int) -> Verbosity
@@ -414,14 +414,14 @@ shakeOptsEx =
             _ -> Left $ "the `--" ++ flag ++ "' option requires yes|no|auto, but got " ++ show x
 
         reqArgPair flag a f = flip ReqArg a $ \x -> case break (== '=') x of
-            (a,'=':b) -> Right $ f (a,b)
+            (a','=':b) -> Right $ f (a',b)
             _ -> Left $ "the `--" ++ flag ++ "' option requires an = in the argument"
 
-        progress (OptArg func msg) = flip OptArg msg $ \x -> case break (== '=') `fmap` x of
+        progress' (OptArg func msg) = flip OptArg msg $ \x -> case break (== '=') `fmap` x of
             Just ("record",file) -> Right ([ProgressRecord $ if null file then "progress.txt" else tailErr file], id)
             Just ("replay",file) -> Right ([ProgressReplay $ if null file then "progress.txt" else tailErr file], id)
             _ -> ([],) <$> func x
-        progress _ = throwImpure $ errorInternal "incomplete pattern, progress"
+        progress' _ = throwImpure $ errorInternal "incomplete pattern, progress"
 
         outputDebug output Nothing = output
         outputDebug output (Just file) = \v msg -> do

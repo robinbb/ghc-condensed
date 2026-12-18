@@ -653,15 +653,15 @@ splitIfaceSigmaTy ty
     (bndrs, rho)   = split_foralls ty
     (theta, tau)   = split_rho rho
 
-    split_foralls (IfaceForAllTy bndr ty)
+    split_foralls (IfaceForAllTy bndr ty')
         | isInvisibleForAllTyFlag (ifaceForAllTyFlag (binderFlag bndr))
-        = case split_foralls ty of { (bndrs, rho) -> (bndr:bndrs, rho) }
-    split_foralls rho = ([], rho)
+        = case split_foralls ty' of { (bndrs'', rho') -> (bndr:bndrs'', rho') }
+    split_foralls rho'' = ([], rho'')
 
     split_rho (IfaceFunTy af _ ty1 ty2)
         | isInvisibleFunArg af
-        = case split_rho ty2 of { (ps, tau) -> (ty1:ps, tau) }
-    split_rho tau = ([], tau)
+        = case split_rho ty2 of { (ps, tau'') -> (ty1:ps, tau'') }
+    split_rho tau1 = ([], tau1)
 
 splitIfaceReqForallTy :: IfaceType -> ([IfaceForAllBndr], IfaceType)
 splitIfaceReqForallTy (IfaceForAllTy bndr ty)
@@ -687,9 +687,9 @@ suppressIfaceInvisibles -- This case is semantically the same as the third case,
     where
       suppress _       []      = []
       suppress []      a       = a
-      suppress (k:ks) (x:xs)
-        | isInvisibleTyConBinder k =     suppress ks xs
-        | otherwise                = x : suppress ks xs
+      suppress (k:ks) (x:xs')
+        | isInvisibleTyConBinder k =     suppress ks xs'
+        | otherwise                = x : suppress ks xs'
 
 suppressIfaceInvisibles
   (MkPrintArityInvisibles arity_invisibles)
@@ -775,13 +775,11 @@ visibleTypeVarOccurencies :: IfaceType -> Set.Set IfLclName
 -- Just used to control pretty printing
 visibleTypeVarOccurencies = go
   where
-    (<>) = Set.union
-
     go (IfaceTyVar var)         = Set.singleton var
     go (IfaceFreeTyVar {})      = mempty
-    go (IfaceAppTy fun args)    = go fun <> go_args args
-    go (IfaceFunTy _ w arg res) = go w <> go arg <> go res
-    go (IfaceForAllTy bndr ty)  = go (ifaceBndrType $ binderVar bndr) <> go ty
+    go (IfaceAppTy fun args)    = go fun `Set.union` go_args args
+    go (IfaceFunTy _ w arg res) = go w `Set.union` go arg `Set.union` go res
+    go (IfaceForAllTy bndr ty)  = go (ifaceBndrType $ binderVar bndr) `Set.union` go ty
     go (IfaceTyConApp _ args)   = go_args args
     go (IfaceTupleTy _ _ args)  = go_args args
     go (IfaceLitTy _)           = mempty
@@ -789,7 +787,7 @@ visibleTypeVarOccurencies = go
     go (IfaceCoercionTy {})     = mempty -- Safe
 
     go_args IA_Nil = mempty
-    go_args (IA_Arg arg (IfaceForAllTyFlag Required) args) = go arg <> go_args args
+    go_args (IA_Arg arg (IfaceForAllTyFlag Required) args) = go arg `Set.union` go_args args
     go_args (IA_Arg _arg _ args) = go_args args
 
 {- Note [Substitution on IfaceType]
@@ -817,20 +815,20 @@ substIfaceType env ty
     go (IfaceTyVar tv)        = substIfaceTyVar env tv
     go (IfaceAppTy  t ts)     = IfaceAppTy  (go t) (substIfaceAppArgs env ts)
     go (IfaceFunTy af w t1 t2)  = IfaceFunTy af (go w) (go t1) (go t2)
-    go ty@(IfaceLitTy {})     = ty
+    go ty'@(IfaceLitTy {})     = ty'
     go (IfaceTyConApp tc tys) = IfaceTyConApp tc (substIfaceAppArgs env tys)
     go (IfaceTupleTy s i tys) = IfaceTupleTy s i (substIfaceAppArgs env tys)
     go (IfaceForAllTy {})     = pprPanic "substIfaceType" (ppr ty)
-    go (IfaceCastTy ty co)    = IfaceCastTy (go ty) (go_co co)
+    go (IfaceCastTy ty'' co)    = IfaceCastTy (go ty'') (go_co co)
     go (IfaceCoercionTy co)   = IfaceCoercionTy (go_co co)
 
     go_mco IfaceMRefl    = IfaceMRefl
     go_mco (IfaceMCo co) = IfaceMCo $ go_co co
 
-    go_co (IfaceReflCo ty)           = IfaceReflCo (go ty)
-    go_co (IfaceGReflCo r ty mco)    = IfaceGReflCo r (go ty) (go_mco mco)
+    go_co (IfaceReflCo ty1)           = IfaceReflCo (go ty1)
+    go_co (IfaceGReflCo r ty2 mco)    = IfaceGReflCo r (go ty2) (go_mco mco)
     go_co (IfaceFunCo r w c1 c2)     = IfaceFunCo r (go_co w) (go_co c1) (go_co c2)
-    go_co (IfaceTyConAppCo r tc cos) = IfaceTyConAppCo r tc (go_cos cos)
+    go_co (IfaceTyConAppCo r tc cos') = IfaceTyConAppCo r tc (go_cos cos')
     go_co (IfaceAppCo c1 c2)         = IfaceAppCo (go_co c1) (go_co c2)
     go_co (IfaceForAllCo {})         = pprPanic "substIfaceCoercion" (ppr ty)
     go_co (IfaceFreeCoVar cv)        = IfaceFreeCoVar cv
@@ -844,7 +842,7 @@ substIfaceType env ty
     go_co (IfaceInstCo c1 c2)        = IfaceInstCo (go_co c1) (go_co c2)
     go_co (IfaceKindCo co)           = IfaceKindCo (go_co co)
     go_co (IfaceSubCo co)            = IfaceSubCo (go_co co)
-    go_co (IfaceAxiomCo n cos)       = IfaceAxiomCo n (go_cos cos)
+    go_co (IfaceAxiomCo n cos'')       = IfaceAxiomCo n (go_cos cos'')
 
     go_cos = map go_co
 
@@ -1204,9 +1202,9 @@ ppr_ty ctxt_prec ty@(IfaceFunTy af w ty1 ty2)  -- Should be a visible argument
     maybeParen ctxt_prec funPrec $
     sep [ppr_ty funPrec ty1, sep (ppr_fun_tail w ty2)]
   where
-    ppr_fun_tail wthis (IfaceFunTy af wnext ty1 ty2)
-      | isVisibleFunArg af
-      = (pprTypeArrow af wthis <+> ppr_ty funPrec ty1) : ppr_fun_tail wnext ty2
+    ppr_fun_tail wthis (IfaceFunTy af' wnext ty1' ty2')
+      | isVisibleFunArg af'
+      = (pprTypeArrow af' wthis <+> ppr_ty funPrec ty1') : ppr_fun_tail wnext ty2'
     ppr_fun_tail wthis other_ty
       = [pprTypeArrow af wthis <+> ppr_ty_nested other_ty]
 
@@ -1352,23 +1350,23 @@ defaultIfaceTyVarsOfKind def_rep def_mult ty = go emptyFsEnv True ty
        -> Bool -- Are we in a toplevel forall, where defaulting is allowed?
        -> IfaceType
        -> IfaceType
-    go subs True (IfaceForAllTy (Bndr (IfaceTvBndr (var, var_kind)) argf) ty)
+    go subs True (IfaceForAllTy (Bndr (IfaceTvBndr (var, var_kind)) argf) ty')
      | isInvisibleForAllTyFlag (ifaceForAllTyFlag argf)  -- Don't default *visible* quantification
                                      -- or we get the mess in #13963
      , Just substituted_ty <- check_substitution var_kind
       = let subs' = extendFsEnv subs (ifLclNameFS var) substituted_ty
             -- Record that we should replace it with LiftedRep/Lifted/Many,
             -- and recurse, discarding the forall
-        in go subs' True ty
+        in go subs' True ty'
 
-    go subs rank1 (IfaceForAllTy bndr ty)
-      = IfaceForAllTy (go_ifacebndr subs bndr) (go subs rank1 ty)
+    go subs rank1 (IfaceForAllTy bndr ty'')
+      = IfaceForAllTy (go_ifacebndr subs bndr) (go subs rank1 ty'')
 
-    go subs _ ty@(IfaceTyVar tv) = case lookupFsEnv subs (ifLclNameFS tv) of
+    go subs _ ty1@(IfaceTyVar tv) = case lookupFsEnv subs (ifLclNameFS tv) of
       Just s -> s
-      Nothing -> ty
+      Nothing -> ty1
 
-    go _ _ ty@(IfaceFreeTyVar tv)
+    go _ _ ty2@(IfaceFreeTyVar tv)
       -- See Note [Defaulting RuntimeRep variables], about free vars
       | def_rep
       , GHC.Core.Type.isRuntimeRepTy (tyVarKind tv)
@@ -1386,7 +1384,7 @@ defaultIfaceTyVarsOfKind def_rep def_mult ty = go emptyFsEnv True ty
       , isTyConableTyVar tv
       = many_ty
       | otherwise
-      = ty
+      = ty2
 
     go subs _ (IfaceTyConApp tc tc_args)
       = IfaceTyConApp tc (go_args subs tc_args)
@@ -1403,8 +1401,8 @@ defaultIfaceTyVarsOfKind def_rep def_mult ty = go emptyFsEnv True ty
     go subs rank1 (IfaceCastTy x co)
       = IfaceCastTy (go subs rank1 x) co
 
-    go _ _ ty@(IfaceLitTy {}) = ty
-    go _ _ ty@(IfaceCoercionTy {}) = ty
+    go _ _ ty3@(IfaceLitTy {}) = ty3
+    go _ _ ty4@(IfaceCoercionTy {}) = ty4
 
     go_ifacebndr :: FastStringEnv IfaceType -> IfaceForAllBndr -> IfaceForAllBndr
     go_ifacebndr subs (Bndr (IfaceIdBndr (w, n, t)) argf)
@@ -1414,8 +1412,8 @@ defaultIfaceTyVarsOfKind def_rep def_mult ty = go emptyFsEnv True ty
 
     go_args :: FastStringEnv IfaceType -> IfaceAppArgs -> IfaceAppArgs
     go_args _ IA_Nil = IA_Nil
-    go_args subs (IA_Arg ty argf args)
-      = IA_Arg (go subs False ty) argf (go_args subs args)
+    go_args subs (IA_Arg ty5 argf args)
+      = IA_Arg (go subs False ty5) argf (go_args subs args)
 
     check_substitution :: IfaceType -> Maybe IfaceType
     check_substitution (IfaceTyConApp tc _)
@@ -1777,10 +1775,10 @@ pprIfaceTyList ctxt_prec ty1 ty2
      --             = (tys, Just tl) means ty is of form t1:t2:...tn:tl
     gather (IfaceTyConApp tc tys)
       | tc `ifaceTyConHasKey` consDataConKey
-      , IA_Arg _ argf (IA_Arg ty1 (IfaceForAllTyFlag Required) (IA_Arg ty2 (IfaceForAllTyFlag Required) IA_Nil)) <- tys
+      , IA_Arg _ argf (IA_Arg ty1' (IfaceForAllTyFlag Required) (IA_Arg ty2' (IfaceForAllTyFlag Required) IA_Nil)) <- tys
       , isInvisibleForAllTyFlag (ifaceForAllTyFlag argf)
-      , (args, tl) <- gather ty2
-      = (ty1:args, tl)
+      , (args, tl) <- gather ty2'
+      = (ty1':args, tl)
       | tc `ifaceTyConHasKey` nilDataConKey
       = ([], Nothing)
     gather ty = ([], Just ty)
@@ -1919,12 +1917,12 @@ ppr_equality ctxt_prec tc args
                 || tc_name `hasKey` heqTyConKey        -- (~~)
     nominal_eq_tc = tc_name `hasKey` heqTyConKey       -- (~~)
                  || tc_name `hasKey` eqPrimTyConKey    -- (~#)
-    print_equality args =
+    print_equality args' =
         sdocOption sdocPrintExplicitKinds $ \print_kinds ->
         sdocOption sdocPrintEqualityRelations $ \print_eqs ->
         getPprStyle      $ \style  ->
         getPprDebug      $ \debug  ->
-        print_equality' args print_kinds
+        print_equality' args' print_kinds
           (print_eqs || dumpStyle style || debug)
 
     print_equality' (ki1, ki2, ty1, ty2) print_kinds print_eqs
@@ -2055,9 +2053,9 @@ ppr_tuple_sum ctxt_prec sort is_promoted args =
     -- See Note [Unboxed tuple RuntimeRep vars] in GHC.Core.TyCon
     non_rep_tys = if strip_reps then drop arity all_tys else all_tys
 
-    arity = if strip_reps then count `div` 2 else count
+    arity = if strip_reps then count' `div` 2 else count'
 
-    count = length all_tys
+    count' = length all_tys
 
     all_tys = appArgsIfaceTypes args
 
@@ -2104,9 +2102,9 @@ ppr_co ctxt_prec (IfaceFunCo r co_mult co1 co2)
   = maybeParen ctxt_prec funPrec $
     sep (ppr_co funPrec co1 : ppr_fun_tail co_mult co2)
   where
-    ppr_fun_tail co_mult1 (IfaceFunCo r co_mult2 co1 co2)
-      = (ppr_arrow co_mult1 <> ppr_role r <+> ppr_co funPrec co1)
-        : ppr_fun_tail co_mult2 co2
+    ppr_fun_tail co_mult1 (IfaceFunCo r' co_mult2 co1' co2')
+      = (ppr_arrow co_mult1 <> ppr_role r' <+> ppr_co funPrec co1')
+        : ppr_fun_tail co_mult2 co2'
     ppr_fun_tail co_mult1 other_co
       = [ppr_arrow co_mult1 <> ppr_role r <+> pprIfaceCoercion other_co]
 
@@ -2118,8 +2116,8 @@ ppr_co ctxt_prec (IfaceFunCo r co_mult co1 co2)
     ppr_arrow w =
       pprArrowWithModifiers [ppr_co appPrec w] visArgTypeLike Many
 
-ppr_co _         (IfaceTyConAppCo r tc cos)
-  = parens (pprIfaceCoTcApp topPrec tc cos) <> ppr_role r
+ppr_co _         (IfaceTyConAppCo r tc cos')
+  = parens (pprIfaceCoTcApp topPrec tc cos') <> ppr_role r
 ppr_co ctxt_prec (IfaceAppCo co1 co2)
   = maybeParen ctxt_prec appPrec $
     ppr_co funPrec co1 <+> pprParendIfaceCoercion co2
@@ -2131,7 +2129,7 @@ ppr_co ctxt_prec co@(IfaceForAllCo {})
     (tvs, inner_co) = split_co co
 
     split_co (IfaceForAllCo bndr visL visR kind_co co')
-      = let (tvs, co'') = split_co co' in ((bndr,kind_co,ifaceForAllTyFlag visL,ifaceForAllTyFlag visR):tvs,co'')
+      = let (tvs', co'') = split_co co' in ((bndr,kind_co,ifaceForAllTyFlag visL,ifaceForAllTyFlag visR):tvs',co'')
     split_co co' = ([], co')
 
 -- Why these three? See Note [Free TyVars and CoVars in IfaceType]
@@ -2149,9 +2147,9 @@ ppr_co ctxt_prec (IfaceInstCo co ty)
     text "Inst" <+> sep [ pprParendIfaceCoercion co
                         , pprParendIfaceCoercion ty ]
 
-ppr_co ctxt_prec (IfaceAxiomCo ax cos)
-  | null cos  = pprIfAxRule ax  -- Don't add parens
-  | otherwise = ppr_special_co ctxt_prec (pprIfAxRule ax) cos
+ppr_co ctxt_prec (IfaceAxiomCo ax cos')
+  | null cos'  = pprIfAxRule ax  -- Don't add parens
+  | otherwise = ppr_special_co ctxt_prec (pprIfAxRule ax) cos'
 ppr_co ctxt_prec (IfaceSymCo co)
   = ppr_special_co ctxt_prec (text "Sym") [co]
 ppr_co ctxt_prec (IfaceTransCo co1 co2)
@@ -2170,9 +2168,9 @@ ppr_co ctxt_prec (IfaceKindCo co)
   = ppr_special_co ctxt_prec (text "Kind") [co]
 
 ppr_special_co :: PprPrec -> SDoc -> [IfaceCoercion] -> SDoc
-ppr_special_co ctxt_prec doc cos
+ppr_special_co ctxt_prec doc cos'
   = maybeParen ctxt_prec appPrec
-               (sep [doc, nest 4 (sep (map pprParendIfaceCoercion cos))])
+               (sep [doc, nest 4 (sep (map pprParendIfaceCoercion cos'))])
 
 -- Rendered as for the corresponding IfaceCoercion constructors above
 instance Outputable IfaceUnivCoDep where
@@ -2351,14 +2349,14 @@ instance Binary IfaceAppArgs where
 -- predicate; e.g.   Num a => a -> a
 pprIfaceContextArr :: [IfacePredType] -> SDoc
 pprIfaceContextArr []     = empty
-pprIfaceContextArr [pred] = ppr_ty funPrec pred <+> darrow
+pprIfaceContextArr [pred'] = ppr_ty funPrec pred' <+> darrow
 pprIfaceContextArr preds  = ppr_parend_preds preds <+> darrow
 
 -- | Prints a context or @()@ if empty
 -- You give it the context precedence
 pprIfaceContext :: PprPrec -> [IfacePredType] -> SDoc
 pprIfaceContext _    []     = text "()"
-pprIfaceContext prec [pred] = ppr_ty prec pred
+pprIfaceContext prec [pred'] = ppr_ty prec pred'
 pprIfaceContext _    preds  = ppr_parend_preds preds
 
 ppr_parend_preds :: [IfacePredType] -> SDoc

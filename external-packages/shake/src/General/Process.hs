@@ -176,8 +176,8 @@ process po = do
         withCreateProcessCompat cp $ \inh outh errh pid ->
             withTimeout poTimeout (abort poGroup pid) $ withExceptions (abort poGroup pid) $ do
 
-                let streams = [(outh, stdout, poStdout) | Just outh <- [outh], CreatePipe <- [std_out cp]] ++
-                              [(errh, stderr, poStderr) | Just errh <- [errh], CreatePipe <- [std_err cp]]
+                let streams = [(outh', stdout, poStdout) | Just outh' <- [outh], CreatePipe <- [std_out cp]] ++
+                              [(errh', stderr, poStderr) | Just errh' <- [errh], CreatePipe <- [std_err cp]]
                 wait <- forM streams $ \(h, hh, dest) -> do
                     -- no point tying the streams together if one is being streamed directly
                     let isTied = not (poStdout `disjoint` poStderr) && length streams == 2
@@ -191,17 +191,17 @@ process po = do
 
                     if isBinary then do
                         hSetBinaryMode h True
-                        dest<- pure $ flip map dest $ \case
+                        dest'<- pure $ flip map dest $ \case
                             DestEcho -> BS.hPut hh
                             DestFile x -> BS.hPut (outHandle x)
                             DestString x -> addBuffer x . (if isWindows then replace "\r\n" "\n" else id) . BS.unpack
                             DestBytes x -> addBuffer x
                         forkWait $ whileM $ do
                             src <- BS.hGetSome h 4096
-                            mapM_ ($ src) dest
+                            mapM_ ($ src) dest'
                             notM $ hIsEOF h
                      else if isTied then do
-                        dest<- pure $ flip map dest $ \case
+                        dest''<- pure $ flip map dest $ \case
                             DestEcho -> hPutStrLn hh
                             DestFile x -> hPutStrLn (outHandle x)
                             DestString x -> addBuffer x . (++ "\n")
@@ -209,7 +209,7 @@ process po = do
                         forkWait $ whileM $
                             ifM (hIsEOF h) (pure False) $ do
                                 src <- hGetLine h
-                                mapM_ ($ src) dest
+                                mapM_ ($ src) dest''
                                 pure True
                      else do
                         src <- hGetContents h

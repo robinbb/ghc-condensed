@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 --
 -- (c) The University of Glasgow 2002-2006
@@ -55,9 +54,9 @@ deserializeWithData :: Data a => [Word8] -> a
 deserializeWithData = snd . deserializeWithData'
 
 deserializeWithData' :: forall a. Data a => [Word8] -> ([Word8], a)
-deserializeWithData' bytes = deserializeConstr bytes $ \constr_rep bytes ->
-                             gunfold (\(bytes, b_to_r) -> let (bytes', b) = deserializeWithData' bytes in (bytes', b_to_r b))
-                                     (\x -> (bytes, x))
+deserializeWithData' bytes = deserializeConstr bytes $ \constr_rep bytes'' ->
+                             gunfold (\(bytes1, b_to_r) -> let (bytes', b) = deserializeWithData' bytes1 in (bytes', b_to_r b))
+                                     (\x -> (bytes'', x))
                                      (repConstr (dataTypeOf (undefined :: a)) constr_rep)
 
 
@@ -69,13 +68,13 @@ serializeConstr (CharConstr c)   = serializeWord8 4 . serializeChar c
 
 
 deserializeConstr :: [Word8] -> (ConstrRep -> [Word8] -> a) -> a
-deserializeConstr bytes k = deserializeWord8 bytes $ \constr_ix bytes ->
+deserializeConstr bytes k = deserializeWord8 bytes $ \constr_ix bytes' ->
                             case constr_ix of
-                                1 -> deserializeInt      bytes $ \ix -> k (AlgConstr ix)
-                                2 -> deserializeInteger  bytes $ \i  -> k (IntConstr i)
-                                3 -> deserializeRational bytes $ \r  -> k (FloatConstr r)
-                                4 -> deserializeChar     bytes $ \c  -> k (CharConstr c)
-                                x -> error $ "deserializeConstr: unrecognised serialized constructor type " ++ show x ++ " in context " ++ show bytes
+                                1 -> deserializeInt      bytes' $ \ix -> k (AlgConstr ix)
+                                2 -> deserializeInteger  bytes' $ \i  -> k (IntConstr i)
+                                3 -> deserializeRational bytes' $ \r  -> k (FloatConstr r)
+                                4 -> deserializeChar     bytes' $ \c  -> k (CharConstr c)
+                                x -> error $ "deserializeConstr: unrecognised serialized constructor type " ++ show x ++ " in context " ++ show bytes'
 
 
 serializeFixedWidthNum :: forall a. (Integral a, FiniteBits a) => a -> [Word8] -> [Word8]
@@ -90,10 +89,10 @@ deserializeFixedWidthNum :: forall a b. (Integral a, FiniteBits a) => [Word8] ->
 deserializeFixedWidthNum bytes k = go (finiteBitSize (undefined :: a)) bytes k
   where
     go :: Int -> [Word8] -> (a -> [Word8] -> b) -> b
-    go size bytes k
-      | size <= 0 = k 0 bytes
-      | otherwise = case bytes of
-                        (byte:bytes) -> go (size - 8) bytes (\x -> k ((x `shiftL` 8) .|. fromIntegral byte))
+    go size bytes' k'
+      | size <= 0 = k' 0 bytes'
+      | otherwise = case bytes' of
+                        (byte:bytes'') -> go (size - 8) bytes'' (\x -> k' ((x `shiftL` 8) .|. fromIntegral byte))
                         []           -> error "deserializeFixedWidthNum: unexpected end of stream"
 
 
@@ -152,9 +151,9 @@ serializeList serialize_element xs = serializeInt (length xs) . foldr (.) id (ma
 
 deserializeList :: forall a b. (forall c. [Word8] -> (a -> [Word8] -> c) -> c)
                 -> [Word8] -> ([a] -> [Word8] -> b) -> b
-deserializeList deserialize_element bytes k = deserializeInt bytes $ \len bytes -> go len bytes k
+deserializeList deserialize_element bytes k = deserializeInt bytes $ \len bytes' -> go len bytes' k
   where
     go :: Int -> [Word8] -> ([a] -> [Word8] -> b) -> b
-    go len bytes k
-      | len <= 0  = k [] bytes
-      | otherwise = deserialize_element bytes (\elt bytes -> go (len - 1) bytes (k . (elt:)))
+    go len bytes'' k'
+      | len <= 0  = k' [] bytes''
+      | otherwise = deserialize_element bytes'' (\elt bytes1 -> go (len - 1) bytes1 (k' . (elt:)))

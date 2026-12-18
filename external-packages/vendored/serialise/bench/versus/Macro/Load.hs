@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-orphans -Wno-name-shadowing #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 module Macro.Load (readPkgIndex) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

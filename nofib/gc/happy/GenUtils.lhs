@@ -177,17 +177,17 @@ Replace $$ with an arbitrary string, being careful to avoid ".." and '.'.
 
 > mapDollarDollar :: String -> Maybe (String -> String)
 > mapDollarDollar code = go code ""
->   where go code acc =
->           case code of
+>   where go code' acc =
+>           case code' of
 >               [] -> Nothing
 >
->               '"'  :r    -> case reads code :: [(String,String)] of
+>               '"'  :r    -> case reads code' :: [(String,String)] of
 >                                []      -> go r ('"':acc)
->                                (s,r):_ -> go r (reverse (show s) ++ acc)
+>                                (s,r'):_ -> go r' (reverse (show s) ++ acc)
 >               a:'\'' :r | isAlphaNum a -> go r ('\'':a:acc)
->               '\'' :r    -> case reads code :: [(Char,String)] of
+>               '\'' :r    -> case reads code' :: [(Char,String)] of
 >                                []      -> go r ('\'':acc)
->                                (c,r):_ -> go r (reverse (show c) ++ acc)
+>                                (c,r'):_ -> go r' (reverse (show c) ++ acc)
 >               '\\':'$':r -> go r ('$':acc)
 >               '$':'$':r  -> Just (\repl -> reverse acc ++ repl ++ r)
 >               c:r  -> go r (c:acc)

@@ -53,10 +53,10 @@ specificSeqs = map S.pack [
 
 extract p = do
     s <- S.getContents
-    let (_, rem)  = S.breakSubstring p s
+    let (_, rem')  = S.breakSubstring p s
     return $! S.map toUpper             -- array fusion!
             . S.filter    ((/=) '\n')
-            . S.dropWhile ((/=) '\n') $ rem
+            . S.dropWhile ((/=) '\n') $ rem'
 
 printFreqsBySize :: S.ByteString -> Int -> IO [String]
 printFreqsBySize genome keySize = do
@@ -73,15 +73,15 @@ printFreqsBySize genome keySize = do
                   total = fromIntegral (genomeLen - keySize + 1)
 
 printFreqsSpecific :: S.ByteString -> S.ByteString -> IO [String]
-printFreqsSpecific genome seq = do
-    let keySize = S.length seq
+printFreqsSpecific genome seq' = do
+    let keySize = S.length seq'
     ht0 <- htNew keySize
     ht <- hashGenome genome keySize ht0
-    let (fp, offset, _) = toForeignPtr seq
+    let (fp, offset, _) = toForeignPtr seq'
     count <- withForeignPtr fp $ \p_ -> do
         htGet ht (p_ `plusPtr` offset)
     htFree ht
-    return [show count ++ ('\t' : S.unpack seq)]
+    return [show count ++ ('\t' : S.unpack seq')]
 
 hashGenome :: S.ByteString
            -> Int
@@ -92,12 +92,12 @@ hashGenome genome keySize ht = do
     let (fp, offset, len) = toForeignPtr genome
     withForeignPtr fp $ \p_ -> do
         let p = p_ `plusPtr` offset
-            loop ht idx = do
+            loop ht' idx = do
                 let key = p `plusPtr` idx
-                htInc ht key
+                htInc ht' key
             endIdx = len - keySize + 1
-            foldMe i ht | i == endIdx = return ht
-            foldMe i ht = loop ht i >>= foldMe (i+1)
+            foldMe i ht'' | i == endIdx = return ht''
+            foldMe i ht1 = loop ht1 i >>= foldMe (i+1)
         foldMe 0 ht
 
 sortRule :: (S.ByteString, Int) -> (S.ByteString, Int) -> Ordering
@@ -176,9 +176,9 @@ checkGrow ht = do
             else return ht
     where
         reinsert :: Hashtable -> Entry -> IO ()
-        reinsert ht entry = do
+        reinsert ht'' entry = do
             value <- peek (payloadOf entry)
-            htPut_ ht (keyOf entry) value
+            htPut_ ht'' (keyOf entry) value
 
 htToList :: Hashtable -> IO [(S.ByteString, Int)]
 htToList ht =
@@ -212,8 +212,8 @@ htTraverse ht f = he 0
         he i | i == slots = return ()
         he i = do
             let entry = indexEntry ht i
-            empty <- isEmptySlot entry
-            if empty
+            empty' <- isEmptySlot entry
+            if empty'
                 then he (i+1)
                 else links True i entry
         links isSpine i entry = do
@@ -276,8 +276,8 @@ entryMatches !ht !entry !key = do
     if c == 0
         then return True
         else do
-            empty <- isEmptySlot entry
-            if empty
+            empty' <- isEmptySlot entry
+            if empty'
                 then do
                     memcpy eKey key (fromIntegral $ keySize ht)  -- ick
                     return True

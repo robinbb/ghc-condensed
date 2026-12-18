@@ -7,5 +7,5 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 class C m a
 class D m a
 
-f :: (forall a. Eq a => (C m a, D m a)) => m a
+f :: (forall b. Eq b => (C m b, D m b)) => m a
 f = undefined

@@ -124,9 +124,9 @@ genPrim prof bound ty op = case op of
   Int8MulOp         -> r1a2 $ \r x y -> pure $ PrimInline $ r |= signExtend8 (Mul x y)
   Int8QuotOp        -> r1a2 $ \r x y -> pure $ PrimInline $ r |= signExtend8 (quotShortInt 8 x y)
   Int8RemOp         -> r1a2 $ \r x y -> pure $ PrimInline $ r |= signExtend8 (remShortInt 8 x y)
-  Int8QuotRemOp     -> r2a2 $ \r1 r2 x y -> pure $ PrimInline $ mconcat
-                                         [ r1 |= signExtend8 (quotShortInt 8 x y)
-                                         , r2 |= signExtend8 (remShortInt 8 x y)
+  Int8QuotRemOp     -> r2a2 $ \r1' r2' x y -> pure $ PrimInline $ mconcat
+                                         [ r1' |= signExtend8 (quotShortInt 8 x y)
+                                         , r2' |= signExtend8 (remShortInt 8 x y)
                                          ]
   Int8EqOp          -> r1a2 $ \r x y -> pure $ PrimInline $ r |= if10 (x .===. y)
   Int8GeOp          -> r1a2 $ \r x y -> pure $ PrimInline $ r |= if10 ((x .<<. (Int 24)) .>=. (y .<<. (Int 24)))
@@ -149,9 +149,9 @@ genPrim prof bound ty op = case op of
   Word8MulOp         -> r1a2 $ \r x y -> pure $ PrimInline $ r |= mask8 (Mul x y)
   Word8QuotOp        -> r1a2 $ \r x y -> pure $ PrimInline $ r |= mask8 (Div x y)
   Word8RemOp         -> r1a2 $ \r x y -> pure $ PrimInline $ r |= Mod x y
-  Word8QuotRemOp     -> r2a2 $ \r1 r2 x y -> pure $ PrimInline $ mconcat
-                                          [ r1 |= toI32 (Div x y)
-                                          , r2 |= Mod x y
+  Word8QuotRemOp     -> r2a2 $ \r1'' r2'' x y -> pure $ PrimInline $ mconcat
+                                          [ r1'' |= toI32 (Div x y)
+                                          , r2'' |= Mod x y
                                           ]
   Word8EqOp          -> r1a2 $ \r x y -> pure $ PrimInline $ r |= if10 (x .===. y)
   Word8GeOp          -> r1a2 $ \r x y -> pure $ PrimInline $ r |= if10 (x .>=. y)
@@ -179,9 +179,9 @@ genPrim prof bound ty op = case op of
   Int16MulOp         -> r1a2 $ \r x y -> pure $ PrimInline $ r |= signExtend16 (Mul x y)
   Int16QuotOp        -> r1a2 $ \r x y -> pure $ PrimInline $ r |= signExtend16 (quotShortInt 16 x y)
   Int16RemOp         -> r1a2 $ \r x y -> pure $ PrimInline $ r |= signExtend16 (remShortInt 16 x y)
-  Int16QuotRemOp     -> r2a2 $ \r1 r2 x y -> pure $ PrimInline $ mconcat
-                                          [ r1 |= signExtend16 (quotShortInt 16 x y)
-                                          , r2 |= signExtend16 (remShortInt 16 x y)
+  Int16QuotRemOp     -> r2a2 $ \q r x y -> pure $ PrimInline $ mconcat
+                                          [ q |= signExtend16 (quotShortInt 16 x y)
+                                          , r |= signExtend16 (remShortInt 16 x y)
                                           ]
   Int16EqOp          -> r1a2 $ \r x y -> pure $ PrimInline $ r |= if10 (x .===. y)
   Int16GeOp          -> r1a2 $ \r x y -> pure $ PrimInline $ r |= if10 ((x .<<. (Int 16)) .>=. (y .<<. (Int 16)))
@@ -204,9 +204,9 @@ genPrim prof bound ty op = case op of
   Word16MulOp        -> r1a2 $ \r x y -> pure $ PrimInline $ r |= mask16 (Mul x y)
   Word16QuotOp       -> r1a2 $ \r x y -> pure $ PrimInline $ r |= mask16 (Div x y)
   Word16RemOp        -> r1a2 $ \r x y -> pure $ PrimInline $ r |= Mod x y
-  Word16QuotRemOp    -> r2a2 $ \r1 r2 x y -> pure $ PrimInline $ mconcat
-                                          [ r1 |= toI32 (Div x y)
-                                          , r2 |= Mod x y
+  Word16QuotRemOp    -> r2a2 $ \r5 r6 x y -> pure $ PrimInline $ mconcat
+                                          [ r5 |= toI32 (Div x y)
+                                          , r6 |= Mod x y
                                           ]
   Word16EqOp         -> r1a2 $ \r x y -> pure $ PrimInline $ r |= if10 (x .===. y)
   Word16GeOp         -> r1a2 $ \r x y -> pure $ PrimInline $ r |= if10 (x .>=. y)
@@ -290,19 +290,19 @@ genPrim prof bound ty op = case op of
   Int64QuotOp -> r2a4 $ \hr lr h0 l0 h1 l1 -> pure $ PrimInline $ appT [hr,lr] hdHsQuotInt64Str  [h0,l0,h1,l1]
   Int64RemOp  -> r2a4 $ \hr lr h0 l0 h1 l1 -> pure $ PrimInline $ appT [hr,lr] hdHsRemInt64Str   [h0,l0,h1,l1]
 
-  Int64SllOp  -> r2a3 $ \hr lr h l n -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftLLInt64Str [h,l,n]
-  Int64SraOp  -> r2a3 $ \hr lr h l n -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftRAInt64Str [h,l,n]
-  Int64SrlOp  -> r2a3 $ \hr lr h l n -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftRLInt64Str [h,l,n]
+  Int64SllOp  -> r2a3 $ \hr lr h l n' -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftLLInt64Str [h,l,n']
+  Int64SraOp  -> r2a3 $ \hr lr h l n'' -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftRAInt64Str [h,l,n'']
+  Int64SrlOp  -> r2a3 $ \hr lr h l n1 -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftRLInt64Str [h,l,n1]
 
-  Int64ToWord64Op   -> r2a2 $ \r1 r2 x1 x2 ->
+  Int64ToWord64Op   -> r2a2 $ \r7 r8 x1 x2 ->
       pure $ PrimInline $ mconcat
-       [ r1 |= toU32 x1
-       , r2 |= x2
+       [ r7 |= toU32 x1
+       , r8 |= x2
        ]
-  IntToInt64Op      -> r2a1 $ \r1 r2 x ->
+  IntToInt64Op      -> r2a1 $ \r9 r10 x ->
       pure $ PrimInline $ mconcat
-       [ r1 |= if_ (x .<. zero_) (Negate one_) zero_ -- sign-extension
-       , r2 |= toU32 x
+       [ r9 |= if_ (x .<. zero_) (Negate one_) zero_ -- sign-extension
+       , r10 |= toU32 x
        ]
 
   Int64EqOp -> r1a4 $ \r h0 l0 h1 l1 -> pure $ PrimInline $ r |= if10 (LAnd (l0 .===. l1) (h0 .===. h1))
@@ -322,10 +322,10 @@ genPrim prof bound ty op = case op of
      , rl |= x
      ]
 
-  Word64ToInt64Op   -> r2a2 $ \r1 r2 x1 x2 ->
+  Word64ToInt64Op   -> r2a2 $ \r11 r12 x1 x2 ->
     pure $ PrimInline $ mconcat
-     [ r1 |= toI32 x1
-     , r2 |= x2
+     [ r11 |= toI32 x1
+     , r12 |= x2
      ]
 
   Word64EqOp -> r1a4 $ \r h0 l0 h1 l1 -> pure $ PrimInline $ r |= if10 (LAnd (l0 .===. l1) (h0 .===. h1))
@@ -335,8 +335,8 @@ genPrim prof bound ty op = case op of
   Word64LeOp -> r1a4 $ \r h0 l0 h1 l1 -> pure $ PrimInline $ r |= if10 (LOr (h0 .<. h1) (LAnd (h0 .===. h1) (l0 .<=. l1)))
   Word64LtOp -> r1a4 $ \r h0 l0 h1 l1 -> pure $ PrimInline $ r |= if10 (LOr (h0 .<. h1) (LAnd (h0 .===. h1) (l0 .<. l1)))
 
-  Word64SllOp -> r2a3 $ \hr lr h l n -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftLWord64Str [h,l,n]
-  Word64SrlOp -> r2a3 $ \hr lr h l n -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftRWord64Str [h,l,n]
+  Word64SllOp -> r2a3 $ \hr lr h l n2 -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftLWord64Str [h,l,n2]
+  Word64SrlOp -> r2a3 $ \hr lr h l n3 -> pure $ PrimInline $ appT [hr,lr] hdHsUncheckedShiftRWord64Str [h,l,n3]
 
   Word64OrOp  -> r2a4 $ \hr hl h0 l0 h1 l1 ->
       pure $ PrimInline $ mconcat
@@ -444,7 +444,7 @@ genPrim prof bound ty op = case op of
             `BOr` ((BAnd x (Int 0xFF00)) .<<. (Int 8))
             `BOr` ((BAnd x (Int 0xFF0000)) .>>. (Int 8))
             `BOr` (x .>>>. (Int 24)))
-  BSwap64Op   -> r2a2 $ \r1 r2 x y -> pure $ PrimInline $ appT [r1,r2] hdBSwap64Str [x,y]
+  BSwap64Op   -> r2a2 $ \r13 r14 x y -> pure $ PrimInline $ appT [r13,r14] hdBSwap64Str [x,y]
   BSwapOp     -> r1a1 $ \r x -> genPrim prof bound ty BSwap32Op [r] [x]
 
   BRevOp      -> r1a1 $ \r w -> genPrim prof bound ty BRev32Op [r] [w]
@@ -567,43 +567,43 @@ genPrim prof bound ty op = case op of
   IndexArrayOp         -> r1a2 $ \r a i -> pure $ PrimInline $ bnd_arr bound a i (r |= a .! i)
   UnsafeFreezeArrayOp  -> r1a1 $ \r a -> pure $ PrimInline $ r |= a
   UnsafeThawArrayOp    -> r1a1 $ \r a -> pure $ PrimInline $ r |= a
-  CopyArrayOp          -> r0a5 $ \a o1 ma o2 n ->
+  CopyArrayOp          -> r0a5 $ \a o1 ma o2 n4 ->
     PrimInline <$>
     jVar \tmp ->
-      pure $ bnd_arr_range bound a o1 n
-      $ bnd_arr_range bound ma o2 n
+      pure $ bnd_arr_range bound a o1 n4
+      $ bnd_arr_range bound ma o2 n4
       $ mconcat [ tmp |= Int 0
-                , WhileStat False (tmp .<. n) $
+                , WhileStat False (tmp .<. n4) $
                   mconcat [ ma .! (Add tmp o2) |= a .! (Add tmp o1)
                           , preIncrS tmp
                           ]
 
                 ]
-  CopyMutableArrayOp  -> r0a5 $ \a1 o1 a2 o2 n ->
+  CopyMutableArrayOp  -> r0a5 $ \a1 o1 a2 o2 n5 ->
     pure $ PrimInline
-      $ bnd_arr_range bound a1 o1 n
-      $ bnd_arr_range bound a2 o2 n
-      $ appS hdCopyMutableArrayStr [a1,o1,a2,o2,n]
+      $ bnd_arr_range bound a1 o1 n5
+      $ bnd_arr_range bound a2 o2 n5
+      $ appS hdCopyMutableArrayStr [a1,o1,a2,o2,n5]
 
-  CloneArrayOp        -> r1a3 $ \r a start n ->
+  CloneArrayOp        -> r1a3 $ \r a start n6 ->
     pure $ PrimInline
-      $ bnd_arr_range bound a start n
-      $ r |= app hdSliceArrayStr [a,start,n]
+      $ bnd_arr_range bound a start n6
+      $ r |= app hdSliceArrayStr [a,start,n6]
 
-  CloneMutableArrayOp -> r1a3 $ \r a start n ->
+  CloneMutableArrayOp -> r1a3 $ \r a start n7 ->
     pure $ PrimInline
-      $ bnd_arr_range bound a start n
-      $ r |= app hdSliceArrayStr [a,start,n]
+      $ bnd_arr_range bound a start n7
+      $ r |= app hdSliceArrayStr [a,start,n7]
 
-  FreezeArrayOp       -> r1a3 $ \r a start n ->
+  FreezeArrayOp       -> r1a3 $ \r a start n8 ->
     pure $ PrimInline
-      $ bnd_arr_range bound a start n
-      $ r |= app hdSliceArrayStr [a,start,n]
+      $ bnd_arr_range bound a start n8
+      $ r |= app hdSliceArrayStr [a,start,n8]
 
-  ThawArrayOp         -> r1a3 $ \r a start n ->
+  ThawArrayOp         -> r1a3 $ \r a start n9 ->
     pure $ PrimInline
-      $ bnd_arr_range bound a start n
-      $ r |= app hdSliceArrayStr [a,start,n]
+      $ bnd_arr_range bound a start n9
+      $ r |= app hdSliceArrayStr [a,start,n9]
 
   CasArrayOp          -> r2a4 $ \s o a i old new ->
     PrimInline <$>
@@ -623,7 +623,7 @@ genPrim prof bound ty op = case op of
 
 ------------------------------ Small Arrays -------------------------------------
 
-  NewSmallArrayOp            -> r1a2 $ \a n e -> pure $ PrimInline $ a |= app hdNewArrayStr [n,e]
+  NewSmallArrayOp            -> r1a2 $ \a n10 e -> pure $ PrimInline $ a |= app hdNewArrayStr [n10,e]
   ReadSmallArrayOp           -> r1a2 $ \r a i -> pure $ PrimInline $ bnd_arr bound a i (r |= a .! i)
   WriteSmallArrayOp          -> r0a3 $ \a i e -> pure $ PrimInline $ bnd_arr bound a i (a .! i |= e)
   SizeofSmallArrayOp         -> r1a1 $ \r a -> pure $ PrimInline $ r |= a .^ lngth
@@ -631,27 +631,27 @@ genPrim prof bound ty op = case op of
   IndexSmallArrayOp          -> r1a2 $ \r a i -> pure $ PrimInline $ bnd_arr bound a i (r |= a .! i)
   UnsafeFreezeSmallArrayOp   -> r1a1 $ \r a -> pure $ PrimInline $ r |= a
   UnsafeThawSmallArrayOp     -> r1a1 $ \r a -> pure $ PrimInline $ r |= a
-  CopySmallArrayOp           -> r0a5 $ \s si d di n ->
+  CopySmallArrayOp           -> r0a5 $ \s si d di n11 ->
     PrimInline <$>
     jVar \tmp ->
-      pure $ bnd_arr_range bound s si n
-      $ bnd_arr_range bound d di n
-      $ mconcat [ tmp |= Sub n one_
+      pure $ bnd_arr_range bound s si n11
+      $ bnd_arr_range bound d di n11
+      $ mconcat [ tmp |= Sub n11 one_
                 , WhileStat False (tmp .>=. zero_)
                   $ mconcat [ d .! (Add di tmp) |= s .! (Add si tmp)
                           , postDecrS tmp
                           ]
                 ]
-  CopySmallMutableArrayOp    -> r0a5 $ \s si d di n ->
+  CopySmallMutableArrayOp    -> r0a5 $ \s si d di n12 ->
     pure $ PrimInline
-      $ bnd_arr_range bound s si n
-      $ bnd_arr_range bound d di n
-      $ appS hdCopyMutableArrayStr [s,si,d,di,n]
+      $ bnd_arr_range bound s si n12
+      $ bnd_arr_range bound d di n12
+      $ appS hdCopyMutableArrayStr [s,si,d,di,n12]
 
-  CloneSmallArrayOp          -> r1a3 $ \r a o n -> pure $ PrimInline $ cloneArray bound r a o n
-  CloneSmallMutableArrayOp   -> r1a3 $ \r a o n -> pure $ PrimInline $ cloneArray bound r a o n
-  FreezeSmallArrayOp         -> r1a3 $ \r a o n -> pure $ PrimInline $ cloneArray bound r a o n
-  ThawSmallArrayOp           -> r1a3 $ \r a o n -> pure $ PrimInline $ cloneArray bound r a o n
+  CloneSmallArrayOp          -> r1a3 $ \r a o n13 -> pure $ PrimInline $ cloneArray bound r a o n13
+  CloneSmallMutableArrayOp   -> r1a3 $ \r a o n14 -> pure $ PrimInline $ cloneArray bound r a o n14
+  FreezeSmallArrayOp         -> r1a3 $ \r a o n15 -> pure $ PrimInline $ cloneArray bound r a o n15
+  ThawSmallArrayOp           -> r1a3 $ \r a o n16 -> pure $ PrimInline $ cloneArray bound r a o n16
 
   CasSmallArrayOp            -> r2a4 $ \s o a i old new ->
     PrimInline <$>
@@ -680,8 +680,8 @@ genPrim prof bound ty op = case op of
   MutableByteArrayIsWeaklyPinnedOp  -> r1a1 $ \r _ -> pure $ PrimInline $ r |= one_
   ByteArrayContents_Char            -> r2a1 $ \a o b -> pure $ PrimInline $ mconcat [a |= b, o |= zero_]
   MutableByteArrayContents_Char     -> r2a1 $ \a o b -> pure $ PrimInline $ mconcat [a |= b, o |= zero_]
-  ShrinkMutableByteArrayOp_Char     -> r0a2 $ \a n -> pure $ PrimInline $ appS hdShrinkMutableByteArrayStr [a,n]
-  ResizeMutableByteArrayOp_Char     -> r1a2 $ \r a n -> pure $ PrimInline $ r |= app hdResizeMutableByteArrayStr [a,n]
+  ShrinkMutableByteArrayOp_Char     -> r0a2 $ \a n17 -> pure $ PrimInline $ appS hdShrinkMutableByteArrayStr [a,n17]
+  ResizeMutableByteArrayOp_Char     -> r1a2 $ \r a n18 -> pure $ PrimInline $ r |= app hdResizeMutableByteArrayStr [a,n18]
   UnsafeFreezeByteArrayOp           -> r1a1 $ \a b -> pure $ PrimInline $ a |= b
   UnsafeThawByteArrayOp             -> r1a1 $ \a b -> pure $ PrimInline $ a |= b
   SizeofByteArrayOp                 -> r1a1 $ \r a -> pure $ PrimInline $ r |= a .^ len
@@ -739,36 +739,36 @@ genPrim prof bound ty op = case op of
   WriteByteArrayOp_Word32    -> r0a3 $ \a i e -> pure $ PrimInline $ bnd_ix32 bound a i $ write_u32 a i e
   WriteByteArrayOp_Word64    -> r0a4 $ \a i h l -> pure $ PrimInline $ bnd_ix64 bound a i $ write_u64 a i h l
 
-  CompareByteArraysOp -> r1a5 $ \r a1 o1 a2 o2 n ->
+  CompareByteArraysOp -> r1a5 $ \r a1 o1 a2 o2 n19 ->
       pure . PrimInline
-      . bnd_ba_range bound a1 o1 n
-      . bnd_ba_range bound a2 o2 n
-      $ r |= app hdCompareByteArraysStr [a1,o1,a2,o2,n]
+      . bnd_ba_range bound a1 o1 n19
+      . bnd_ba_range bound a2 o2 n19
+      $ r |= app hdCompareByteArraysStr [a1,o1,a2,o2,n19]
 
   -- We assume the arrays aren't overlapping since they're of different types
   -- (ByteArray vs MutableByteArray, Addr# vs MutableByteArray#, [Mutable]ByteArray# vs Addr#)
-  CopyByteArrayOp                      -> r0a5 $ \a1 o1 a2 o2 n -> pure $ copyByteArray False bound a1 o1 a2 o2 n
-  CopyAddrToByteArrayOp                -> r0a5 $ \a1 o1 a2 o2 n -> pure $ copyByteArray False bound a1 o1 a2 o2 n
-  CopyMutableByteArrayToAddrOp         -> r0a5 $ \a1 o1 a2 o2 n -> pure $ copyByteArray False bound a1 o1 a2 o2 n
-  CopyMutableByteArrayNonOverlappingOp -> r0a5 $ \a1 o1 a2 o2 n -> pure $ copyByteArray False bound a1 o1 a2 o2 n
-  CopyAddrToAddrNonOverlappingOp       -> r0a5 $ \a1 o1 a2 o2 n -> pure $ copyByteArray False bound a1 o1 a2 o2 n
-  CopyByteArrayToAddrOp                -> r0a5 $ \a1 o1 a2 o2 n -> pure $ copyByteArray False bound a1 o1 a2 o2 n
+  CopyByteArrayOp                      -> r0a5 $ \a1 o1 a2 o2 n20 -> pure $ copyByteArray False bound a1 o1 a2 o2 n20
+  CopyAddrToByteArrayOp                -> r0a5 $ \a1 o1 a2 o2 n21 -> pure $ copyByteArray False bound a1 o1 a2 o2 n21
+  CopyMutableByteArrayToAddrOp         -> r0a5 $ \a1 o1 a2 o2 n22 -> pure $ copyByteArray False bound a1 o1 a2 o2 n22
+  CopyMutableByteArrayNonOverlappingOp -> r0a5 $ \a1 o1 a2 o2 n23 -> pure $ copyByteArray False bound a1 o1 a2 o2 n23
+  CopyAddrToAddrNonOverlappingOp       -> r0a5 $ \a1 o1 a2 o2 n24 -> pure $ copyByteArray False bound a1 o1 a2 o2 n24
+  CopyByteArrayToAddrOp                -> r0a5 $ \a1 o1 a2 o2 n25 -> pure $ copyByteArray False bound a1 o1 a2 o2 n25
 
-  CopyMutableByteArrayOp               -> r0a5 $ \a1 o1 a2 o2 n -> pure $ copyByteArray True  bound a1 o1 a2 o2 n
-  CopyAddrToAddrOp                     -> r0a5 $ \a1 o1 a2 o2 n -> pure $ copyByteArray True  bound a1 o1 a2 o2 n
+  CopyMutableByteArrayOp               -> r0a5 $ \a1 o1 a2 o2 n26 -> pure $ copyByteArray True  bound a1 o1 a2 o2 n26
+  CopyAddrToAddrOp                     -> r0a5 $ \a1 o1 a2 o2 n27 -> pure $ copyByteArray True  bound a1 o1 a2 o2 n27
 
-  SetByteArrayOp -> r0a4 $ \a o n v ->
+  SetByteArrayOp -> r0a4 $ \a o n28 v ->
     PrimInline <$> jVar \tmpIdent ->
     do
       let tmp = global $ identFS tmpIdent
-      pure . bnd_ba_range bound a o n $
+      pure . bnd_ba_range bound a o n28 $
         mconcat [ tmpIdent ||= zero_
-                , WhileStat False (tmp .<. n) $
+                , WhileStat False (tmp .<. n28) $
                   mconcat [ write_u8 a (Add o tmp) v
                           , postIncrS tmp
                           ]
                 ]
-  SetAddrRangeOp -> r0a4 $ \a o n v -> genPrim prof bound ty SetByteArrayOp [] [a,o,n,v]
+  SetAddrRangeOp -> r0a4 $ \a o n29 v -> genPrim prof bound ty SetByteArrayOp [] [a,o,n29,v]
 
   AtomicReadByteArrayOp_Int  -> r1a2 $ \r a i -> pure $ PrimInline $ bnd_ix32 bound a i $ r |= read_i32 a i
   AtomicWriteByteArrayOp_Int -> r0a3 $ \a i v -> pure $ PrimInline $ bnd_ix32 bound a i $ write_i32 a i v
@@ -895,14 +895,14 @@ genPrim prof bound ty op = case op of
   NewMutVarOp           -> r1a1 $ \r x -> pure $ PrimInline $ r |= New (app hdMutVarStr [x])
   ReadMutVarOp          -> r1a1 $ \r m -> pure $ PrimInline $ r |= m .^ val
   WriteMutVarOp         -> r0a2 $ \m x -> pure $ PrimInline $ m .^ val |= x
-  AtomicModifyMutVar2Op -> r2a2 $ \r1 r2 m f -> pure $ PrimInline $ appT [r1,r2] hdAtomicModifyMutVar2Str [m,f]
-  AtomicModifyMutVar_Op -> r2a2 $ \r1 r2 m f -> pure $ PrimInline $ appT [r1,r2] hdAtomicModifyMutVarStr [m,f]
+  AtomicModifyMutVar2Op -> r2a2 $ \r15 r16 m f' -> pure $ PrimInline $ appT [r15,r16] hdAtomicModifyMutVar2Str [m,f']
+  AtomicModifyMutVar_Op -> r2a2 $ \r17 r18 m f'' -> pure $ PrimInline $ appT [r17,r18] hdAtomicModifyMutVarStr [m,f'']
 
-  AtomicSwapMutVarOp    -> r1a2 $ \r mv v -> pure $ PrimInline $ mconcat
-                                          [ r |= mv .^ val, mv .^ val |= v ]
-  CasMutVarOp -> r2a3 $ \status r mv o n -> pure $ PrimInline $ ifS (mv .^ val .===. o)
-                   (mconcat [status |= zero_, r |= n, mv .^ val |= n])
-                   (mconcat [status |= one_ , r |= mv .^ val])
+  AtomicSwapMutVarOp    -> r1a2 $ \r mv' v -> pure $ PrimInline $ mconcat
+                                          [ r |= mv' .^ val, mv' .^ val |= v ]
+  CasMutVarOp -> r2a3 $ \status r mv'' o n30 -> pure $ PrimInline $ ifS (mv'' .^ val .===. o)
+                   (mconcat [status |= zero_, r |= n30, mv'' .^ val |= n30])
+                   (mconcat [status |= one_ , r |= mv'' .^ val])
 
 ------------------------------- Exceptions --------------------------------------
 
@@ -963,7 +963,7 @@ genPrim prof bound ty op = case op of
   NoDuplicateOp          -> r0a0 $ pure $ PrimInline mempty -- don't need to do anything as long as we have eager blackholing
   ThreadStatusOp         -> r3a1 $ \stat cap locked tid -> pure $ PrimInline $ appT [stat, cap, locked] hdThreadStatus [tid]
   ListThreadsOp          -> r1a0 $ \r -> pure $ PrimInline $ appT [r] hdListThreads []
-  GetThreadLabelOp       -> r2a1 $ \r1 r2 t -> pure $ PrimInline $ appT [r1, r2] hdGetThreadLabel [t]
+  GetThreadLabelOp       -> r2a1 $ \r19 r20 t -> pure $ PrimInline $ appT [r19, r20] hdGetThreadLabel [t]
   LabelThreadOp          -> r0a2 $ \t l -> pure $ PrimInline $ t .^ label |= l
 
 ------------------------------- Weak Pointers -----------------------------------
@@ -971,13 +971,13 @@ genPrim prof bound ty op = case op of
   MkWeakOp              -> r1a3 $ \r o b c -> pure $ PrimInline $ r |= app hdMakeWeak [o,b,c]
   MkWeakNoFinalizerOp   -> r1a2 $ \r o b -> pure $ PrimInline $ r |= app hdMakeWeakNoFinalizer [o,b]
   AddCFinalizerToWeakOp -> r1a8 $ \r _a1 _a1o _a2 _a2o _i _a3 _a3o _w -> pure $ PrimInline $ r |= one_
-  DeRefWeakOp           -> r2a1 $ \f v w -> pure $ PrimInline $ mconcat
+  DeRefWeakOp           -> r2a1 $ \f1 v w -> pure $ PrimInline $ mconcat
                                          [ v |= w .^ val
-                                         , f |= if01 (v .===. null_)
+                                         , f1 |= if01 (v .===. null_)
                                          ]
   FinalizeWeakOp     -> r2a1 $ \fl fin w -> pure $ PrimInline $ appT [fin, fl] hdFinalizeWeak [w]
   TouchOp            -> r0a1 $ \_e -> pure $ PrimInline mempty
-  KeepAliveOp        -> r1a2 $ \_r x f -> pure $ PRPrimCall $ ReturnStat (app hdKeepAlive [x, f])
+  KeepAliveOp        -> r1a2 $ \_r x f2 -> pure $ PRPrimCall $ ReturnStat (app hdKeepAlive [x, f2])
 
 
 ------------------------------ Stable pointers and names ------------------------
@@ -1068,7 +1068,7 @@ genPrim prof bound ty op = case op of
 ------------------------------ Eventlog -------------------
 
   TraceEventOp       -> r0a2 $ \ed eo -> pure $ PrimInline $ appS hdTraceEventStr [ed,eo]
-  TraceEventBinaryOp -> r0a3 $ \ed eo len -> pure $ PrimInline $ appS hdTraceEventBinaryStr [ed,eo,len]
+  TraceEventBinaryOp -> r0a3 $ \ed eo len' -> pure $ PrimInline $ appS hdTraceEventBinaryStr [ed,eo,len']
   TraceMarkerOp      -> r0a2 $ \ed eo -> pure $ PrimInline $ appS hdTraceMarkerStr [ed,eo]
 
 ------------------------------ ByteArray -------------------
@@ -1118,10 +1118,10 @@ genPrim prof bound ty op = case op of
   WriteByteArrayOp_Word8AsWord64    -> r0a4 $ \a i h l -> pure $ PrimInline $ bnd_ba64 bound a i $ write_boff_u64 a i h l
   WriteByteArrayOp_Word8AsWord      -> r0a3 $ \a i e -> pure $ PrimInline $ bnd_ba32 bound a i $ write_boff_u32 a i e
 
-  CasByteArrayOp_Int                -> r1a4 $ \r a i o n -> pure $ PrimInline $ bnd_ix32 bound a i $ casOp read_i32 write_i32 r a i o n
-  CasByteArrayOp_Int8               -> r1a4 $ \r a i o n -> pure $ PrimInline $ bnd_ix8  bound a i $ casOp read_i8  write_i8  r a i o n
-  CasByteArrayOp_Int16              -> r1a4 $ \r a i o n -> pure $ PrimInline $ bnd_ix16 bound a i $ casOp read_i16 write_i16 r a i o n
-  CasByteArrayOp_Int32              -> r1a4 $ \r a i o n -> pure $ PrimInline $ bnd_ix32 bound a i $ casOp read_i32 write_i32 r a i o n
+  CasByteArrayOp_Int                -> r1a4 $ \r a i o n31 -> pure $ PrimInline $ bnd_ix32 bound a i $ casOp read_i32 write_i32 r a i o n31
+  CasByteArrayOp_Int8               -> r1a4 $ \r a i o n32 -> pure $ PrimInline $ bnd_ix8  bound a i $ casOp read_i8  write_i8  r a i o n32
+  CasByteArrayOp_Int16              -> r1a4 $ \r a i o n33 -> pure $ PrimInline $ bnd_ix16 bound a i $ casOp read_i16 write_i16 r a i o n33
+  CasByteArrayOp_Int32              -> r1a4 $ \r a i o n34 -> pure $ PrimInline $ bnd_ix32 bound a i $ casOp read_i32 write_i32 r a i o n34
 
   CasByteArrayOp_Int64              -> r2a6 $ \rh rl a i oh ol nh nl -> pure $ PrimInline $ bnd_ix64 bound a i $ casOp2 read_i64 write_i64 (rh,rl) a i (oh,ol) (nh,nl)
 
@@ -1148,7 +1148,7 @@ genPrim prof bound ty op = case op of
                                           , write_boff_u32 a o w
                                           ]
 
-  ShrinkSmallMutableArrayOp_Char    -> r0a2 $ \a n -> pure $ PrimInline $ appS hdShrinkMutableCharArrayStr  [a,n]
+  ShrinkSmallMutableArrayOp_Char    -> r0a2 $ \a n35 -> pure $ PrimInline $ appS hdShrinkMutableCharArrayStr  [a,n35]
   GetSizeofSmallMutableArrayOp      -> r1a1 $ \r a -> pure $ PrimInline $ r |= a .^ lngth
 
   AtomicReadAddrOp_Word             -> r1a2 $ \r a o -> pure $ PrimInline $ r |= read_boff_u32 a o
@@ -1261,103 +1261,103 @@ badArity :: [JStgExpr] -> [JStgExpr] -> JSM PrimRes
 badArity rs as = panic ("genPrim: unexpected arity " ++ show (length rs, length as))
 
 r0a0 :: (JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r0a0 f [] [] = f
+r0a0 f' [] [] = f'
 r0a0 _ rs as = badArity rs as
 
 r0a1 :: (JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r0a1 f [] [a1] = f a1
+r0a1 f' [] [a1] = f' a1
 r0a1 _ rs as = badArity rs as
 
 r0a2 :: (JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r0a2 f [] [a1, a2] = f a1 a2
+r0a2 f' [] [a1, a2] = f' a1 a2
 r0a2 _ rs as = badArity rs as
 
 r0a3 :: (JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r0a3 f [] [a1, a2, a3] = f a1 a2 a3
+r0a3 f' [] [a1, a2, a3] = f' a1 a2 a3
 r0a3 _ rs as = badArity rs as
 
 r0a4 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r0a4 f [] [a1, a2, a3, a4] = f a1 a2 a3 a4
+r0a4 f' [] [a1, a2, a3, a4] = f' a1 a2 a3 a4
 r0a4 _ rs as = badArity rs as
 
 r0a5 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r0a5 f [] [a1, a2, a3, a4, a5] = f a1 a2 a3 a4 a5
+r0a5 f' [] [a1, a2, a3, a4, a5] = f' a1 a2 a3 a4 a5
 r0a5 _ rs as = badArity rs as
 
 r1a0 :: (JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r1a0 f [r1] [] = f r1
+r1a0 f' [r1'] [] = f' r1'
 r1a0 _ rs as = badArity rs as
 
 r1a1 :: (JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r1a1 f [r1] [a1] = f r1 a1
+r1a1 f' [r1'] [a1] = f' r1' a1
 r1a1 _ rs as = badArity rs as
 
 r1a2 :: (JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r1a2 f [r1] [a1, a2] = f r1 a1 a2
+r1a2 f' [r1'] [a1, a2] = f' r1' a1 a2
 r1a2 _ rs as = badArity rs as
 
 r1a3 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r1a3 f [r1] [a1, a2, a3] = f r1 a1 a2 a3
+r1a3 f' [r1'] [a1, a2, a3] = f' r1' a1 a2 a3
 r1a3 _ rs as = badArity rs as
 
 r1a4 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r1a4 f [r1] [a1, a2, a3, a4] = f r1 a1 a2 a3 a4
+r1a4 f' [r1'] [a1, a2, a3, a4] = f' r1' a1 a2 a3 a4
 r1a4 _ rs as = badArity rs as
 
 r1a5 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r1a5 f [r1] [a1, a2, a3, a4, a5] = f r1 a1 a2 a3 a4 a5
+r1a5 f' [r1'] [a1, a2, a3, a4, a5] = f' r1' a1 a2 a3 a4 a5
 r1a5 _ rs as = badArity rs as
 
 r1a8 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r1a8 f [r1] [a1, a2, a3, a4, a5, a6, a7, a8] = f r1 a1 a2 a3 a4 a5 a6 a7 a8
+r1a8 f' [r1'] [a1, a2, a3, a4, a5, a6, a7, a8] = f' r1' a1 a2 a3 a4 a5 a6 a7 a8
 r1a8 _ rs as = badArity rs as
 
 r2a1 :: (JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r2a1 f [r1, r2] [a1] = f r1 r2 a1
+r2a1 f' [r1', r2'] [a1] = f' r1' r2' a1
 r2a1 _ rs as = badArity rs as
 
 r2a2 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r2a2 f [r1, r2] [a1, a2] = f r1 r2 a1 a2
+r2a2 f' [r1', r2'] [a1, a2] = f' r1' r2' a1 a2
 r2a2 _ rs as = badArity rs as
 
 r2a3 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r2a3 f [r1, r2] [a1, a2, a3] = f r1 r2 a1 a2 a3
+r2a3 f' [r1', r2'] [a1, a2, a3] = f' r1' r2' a1 a2 a3
 r2a3 _ rs as = badArity rs as
 
 r2a4 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r2a4 f [r1, r2] [a1, a2, a3, a4] = f r1 r2 a1 a2 a3 a4
+r2a4 f' [r1', r2'] [a1, a2, a3, a4] = f' r1' r2' a1 a2 a3 a4
 r2a4 _ rs as = badArity rs as
 
 r2a6 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r2a6 f [r1, r2] [a1, a2, a3, a4, a5, a6] = f r1 r2 a1 a2 a3 a4 a5 a6
+r2a6 f' [r1', r2'] [a1, a2, a3, a4, a5, a6] = f' r1' r2' a1 a2 a3 a4 a5 a6
 r2a6 _ rs as = badArity rs as
 
 r3a1 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r3a1 f [r1, r2, r3] [a1] = f r1 r2 r3 a1
+r3a1 f' [r1', r2', r3'] [a1] = f' r1' r2' r3' a1
 r3a1 _ rs as = badArity rs as
 
 r3a2 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r3a2 f [r1, r2, r3] [a1, a2] = f r1 r2 r3 a1 a2
+r3a2 f' [r1', r2', r3'] [a1, a2] = f' r1' r2' r3' a1 a2
 r3a2 _ rs as = badArity rs as
 
 r3a3 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r3a3 f [r1, r2, r3] [a1, a2, a3] = f r1 r2 r3 a1 a2 a3
+r3a3 f' [r1', r2', r3'] [a1, a2, a3] = f' r1' r2' r3' a1 a2 a3
 r3a3 _ rs as = badArity rs as
 
 r3a4 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r3a4 f [r1, r2, r3] [a1, a2, a3, a4] = f r1 r2 r3 a1 a2 a3 a4
+r3a4 f' [r1', r2', r3'] [a1, a2, a3, a4] = f' r1' r2' r3' a1 a2 a3 a4
 r3a4 _ rs as = badArity rs as
 
 r4a1 :: (JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-r4a1 f [r1, r2, r3, r4] [a1] = f r1 r2 r3 r4 a1
+r4a1 f' [r1', r2', r3', r4'] [a1] = f' r1' r2' r3' r4' a1
 r4a1 _ rs as = badArity rs as
 
 rsa0 :: ([JStgExpr] -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-rsa0 f rs [] = f rs
+rsa0 f' rs [] = f' rs
 rsa0 _ rs as = badArity rs as
 
 rsa1 :: ([JStgExpr] -> JStgExpr -> JSM PrimRes) -> [JStgExpr] -> [JStgExpr] -> JSM PrimRes
-rsa1 f rs [a1] = f rs a1
+rsa1 f' rs [a1] = f' rs a1
 rsa1 _ rs as = badArity rs as
 
 -- | A No Op, used for primops the JS platform cannot or do not support. For
@@ -1369,10 +1369,10 @@ noOp = const . const . pure $ PrimInline mempty
 
 -- tuple returns
 appT :: [JStgExpr] -> FastString -> [JStgExpr] -> JStgStat
-appT []     f xs = appS f xs
-appT (r:rs) f xs = mconcat
-  [ r |= app f xs
-  , mconcat (zipWith (\r ret -> r |= (foreignRegister ret)) rs (enumFrom Ret1))
+appT []     f' xs = appS f' xs
+appT (r:rs) f' xs = mconcat
+  [ r |= app f' xs
+  , mconcat (zipWith (\r' ret -> r' |= (foreignRegister ret)) rs (enumFrom Ret1))
   ]
 
 --------------------------------------------
@@ -1609,8 +1609,8 @@ casOp
   -> JStgExpr                     -- old value to compare
   -> JStgExpr                     -- new value to write
   -> JStgStat
-casOp read write tgt src i old new = mconcat
-  [ tgt |= read src i
+casOp read' write tgt src i old new = mconcat
+  [ tgt |= read' src i
   , ifS (tgt .===. old)
         (write src i new)
          mempty
@@ -1625,8 +1625,8 @@ casOp2
   -> (JStgExpr,JStgExpr)             -- old value to compare
   -> (JStgExpr,JStgExpr)             -- new value to write
   -> JStgStat
-casOp2 read write (tgt1,tgt2) src i (old1,old2) (new1,new2) = mconcat
-  [ read src i tgt1 tgt2
+casOp2 read' write (tgt1,tgt2) src i (old1,old2) (new1,new2) = mconcat
+  [ read' src i tgt1 tgt2
   , ifS ((tgt2 .===. old2) .&&. (tgt1 .===. old1))
         (write src i new1 new2)
          mempty
@@ -1637,17 +1637,17 @@ casOp2 read write (tgt1,tgt2) src i (old1,old2) (new1,new2) = mconcat
 --------------------------------------------------------------------------------
 -- | lifted arrays
 cloneArray :: Bool -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgStat
-cloneArray bound_check tgt src start len =
-  bnd_arr_range bound_check src start len
+cloneArray bound_check tgt src start len' =
+  bnd_arr_range bound_check src start len'
   $ mconcat
-      [ tgt |= ApplExpr (src .^ slice) [start, Add len start]
+      [ tgt |= ApplExpr (src .^ slice) [start, Add len' start]
       , tgt .^ closureMeta_ |= zero_
       , tgt .^ ghcjsArray   |= true_
       ]
 
 newByteArray :: JStgExpr -> JStgExpr -> JStgStat
-newByteArray tgt len =
-  tgt |= app hdNewByteArrayStr [len]
+newByteArray tgt len' =
+  tgt |= app hdNewByteArrayStr [len']
 
 -- | Check that index is positive and below a max value. Halt the process with
 -- error code 134 otherwise. This is used to implement -fcheck-prim-bounds
@@ -1671,7 +1671,7 @@ bnd_arr
   -> JStgExpr -- ^ Index
   -> JStgStat -- ^ Result
   -> JStgStat
-bnd_arr do_check arr = check_bound (arr .^ lngth) do_check
+bnd_arr do_check arr' = check_bound (arr' .^ lngth) do_check
 
 -- | Range bounds checking using ".length" property (Arrays)
 --
@@ -1684,12 +1684,12 @@ bnd_arr_range
   -> JStgStat -- ^ Result
   -> JStgStat
 bnd_arr_range False _arr _i _n r = r
-bnd_arr_range True   arr  i  n r =
-  ifS (n .<. zero_) (returnS $ app hdExitProcess [Int 134]) $
+bnd_arr_range True   arr'  i  n' r =
+  ifS (n' .<. zero_) (returnS $ app hdExitProcess [Int 134]) $
   -- Empty ranges trivially pass the check
-  ifS (n .===. zero_)
+  ifS (n' .===. zero_)
       r
-      (bnd_arr True arr i $ bnd_arr True arr (Add i (Sub n one_)) r)
+      (bnd_arr True arr' i $ bnd_arr True arr' (Add i (Sub n' one_)) r)
 
 -- | Bounds checking using ".len" property (ByteArrays)
 bnd_ba
@@ -1698,7 +1698,7 @@ bnd_ba
   -> JStgExpr -- ^ Index
   -> JStgStat -- ^ Result
   -> JStgStat
-bnd_ba do_check arr = check_bound (arr .^ len) do_check
+bnd_ba do_check arr' = check_bound (arr' .^ len) do_check
 
 -- | ByteArray bounds checking (byte offset, 8-bit value)
 bnd_ba8 :: Bool -> JStgExpr -> JStgExpr -> JStgStat -> JStgStat
@@ -1706,27 +1706,27 @@ bnd_ba8 = bnd_ba
 
 -- | ByteArray bounds checking (byte offset, 16-bit value)
 bnd_ba16 :: Bool -> JStgExpr -> JStgExpr -> JStgStat -> JStgStat
-bnd_ba16 do_check arr idx r =
+bnd_ba16 do_check arr' idx r =
   -- check that idx non incremented is in range:
   -- (idx + 1) may be in range while idx isn't
-  bnd_ba do_check arr idx
-  $ bnd_ba do_check arr (Add idx one_) r
+  bnd_ba do_check arr' idx
+  $ bnd_ba do_check arr' (Add idx one_) r
 
 -- | ByteArray bounds checking (byte offset, 32-bit value)
 bnd_ba32 :: Bool -> JStgExpr -> JStgExpr -> JStgStat -> JStgStat
-bnd_ba32 do_check arr idx r =
+bnd_ba32 do_check arr' idx r =
   -- check that idx non incremented is in range:
   -- (idx + 3) may be in range while idx isn't
-  bnd_ba do_check arr idx
-  $ bnd_ba do_check arr (Add idx three_) r
+  bnd_ba do_check arr' idx
+  $ bnd_ba do_check arr' (Add idx three_) r
 
 -- | ByteArray bounds checking (byte offset, 64-bit value)
 bnd_ba64 :: Bool -> JStgExpr -> JStgExpr -> JStgStat -> JStgStat
-bnd_ba64 do_check arr idx r =
+bnd_ba64 do_check arr' idx r =
   -- check that idx non incremented is in range:
   -- (idx + 7) may be in range while idx isn't
-  bnd_ba do_check arr idx
-  $ bnd_ba do_check arr (Add idx (Int 7)) r
+  bnd_ba do_check arr' idx
+  $ bnd_ba do_check arr' (Add idx (Int 7)) r
 
 -- | ByteArray bounds checking (8-bit offset, 8-bit value)
 bnd_ix8 :: Bool -> JStgExpr -> JStgExpr -> JStgStat -> JStgStat
@@ -1734,15 +1734,15 @@ bnd_ix8 = bnd_ba8
 
 -- | ByteArray bounds checking (16-bit offset, 16-bit value)
 bnd_ix16 :: Bool -> JStgExpr -> JStgExpr -> JStgStat -> JStgStat
-bnd_ix16 do_check arr idx r = bnd_ba16 do_check arr (idx .<<. one_) r
+bnd_ix16 do_check arr' idx r = bnd_ba16 do_check arr' (idx .<<. one_) r
 
 -- | ByteArray bounds checking (32-bit offset, 32-bit value)
 bnd_ix32 :: Bool -> JStgExpr -> JStgExpr -> JStgStat -> JStgStat
-bnd_ix32 do_check arr idx r = bnd_ba32 do_check arr (idx .<<. two_) r
+bnd_ix32 do_check arr' idx r = bnd_ba32 do_check arr' (idx .<<. two_) r
 
 -- | ByteArray bounds checking (64-bit offset, 64-bit value)
 bnd_ix64 :: Bool -> JStgExpr -> JStgExpr -> JStgStat -> JStgStat
-bnd_ix64 do_check arr idx r = bnd_ba64 do_check arr (idx .<<. three_) r
+bnd_ix64 do_check arr' idx r = bnd_ba64 do_check arr' (idx .<<. three_) r
 
 -- | Bounds checking on a range and using ".len" property (ByteArrays)
 --
@@ -1755,12 +1755,12 @@ bnd_ba_range
   -> JStgStat -- ^ Result
   -> JStgStat
 bnd_ba_range False _  _ _ r = r
-bnd_ba_range True  xs i n r =
-  ifS (n .<. zero_) (returnS $ app hdExitProcess [Int 134]) $
+bnd_ba_range True  xs i n' r =
+  ifS (n' .<. zero_) (returnS $ app hdExitProcess [Int 134]) $
   -- Empty ranges trivially pass the check
-  ifS (n .===. zero_)
+  ifS (n' .===. zero_)
       r
-      (bnd_ba True xs (Add i (Sub n one_)) (bnd_ba True xs i r))
+      (bnd_ba True xs (Add i (Sub n' one_)) (bnd_ba True xs i r))
 
 checkOverlapByteArray
   :: Bool  -- ^ Should we do bounds checking?
@@ -1772,18 +1772,18 @@ checkOverlapByteArray
   -> JStgStat -- ^ Result
   -> JStgStat
 checkOverlapByteArray False _ _ _ _ _ r    = r
-checkOverlapByteArray True a1 o1 a2 o2 n r =
-  ifS (app hdCheckOverlapByteArrayStr [a1, o1, a2, o2, n])
+checkOverlapByteArray True a1 o1 a2 o2 n' r =
+  ifS (app hdCheckOverlapByteArrayStr [a1, o1, a2, o2, n'])
     r
     (returnS $ app hdExitProcess [Int 134])
 
 copyByteArray :: Bool -> Bool -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> JStgExpr -> PrimRes
-copyByteArray allow_overlap bound a1 o1 a2 o2 n = PrimInline $
-  check $ appS hdCopyMutableByteArrayStr [a1,o1,a2,o2,n]
+copyByteArray allow_overlap bound a1 o1 a2 o2 n' = PrimInline $
+  check $ appS hdCopyMutableByteArrayStr [a1,o1,a2,o2,n']
   where
-      check = bnd_ba_range bound a1 o1 n
-              . bnd_ba_range bound a2 o2 n
-              . (if not allow_overlap then checkOverlapByteArray bound a1 o1 a2 o2 n else id)
+      check = bnd_ba_range bound a1 o1 n'
+              . bnd_ba_range bound a2 o2 n'
+              . (if not allow_overlap then checkOverlapByteArray bound a1 o1 a2 o2 n' else id)
 
 -- e|0 (32 bit signed integer truncation) required because of JS numbers. e|0
 -- converts e to an Int32. Note that e|0 _is still a Double_ because JavaScript.
@@ -1800,15 +1800,15 @@ toU32 :: JStgExpr -> JStgExpr
 toU32 e = e .>>>. zero_
 
 quotShortInt :: Int -> JStgExpr -> JStgExpr -> JStgExpr
-quotShortInt bits x y = BAnd (signed x `Div` signed y) mask
+quotShortInt bits x y = BAnd (signed x `Div` signed y) mask'
   where
-    signed z = (z .<<. shift) .>>. shift
-    shift    = Int (32 - toInteger bits)
-    mask     = Int (((2::Integer) ^ toInteger bits) - 1)
+    signed z = (z .<<. shift') .>>. shift'
+    shift'    = Int (32 - toInteger bits)
+    mask'     = Int (((2::Integer) ^ toInteger bits) - 1)
 
 remShortInt :: Int -> JStgExpr -> JStgExpr -> JStgExpr
-remShortInt bits x y = BAnd (signed x `Mod` signed y) mask
+remShortInt bits x y = BAnd (signed x `Mod` signed y) mask'
   where
-    signed z = (z .<<. shift) .>>. shift
-    shift    = Int (32 - toInteger bits)
-    mask     = Int (((2::Integer) ^ toInteger bits) - 1)
+    signed z = (z .<<. shift') .>>. shift'
+    shift'    = Int (32 - toInteger bits)
+    mask'     = Int (((2::Integer) ^ toInteger bits) - 1)

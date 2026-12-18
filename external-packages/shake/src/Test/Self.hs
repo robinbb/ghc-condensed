@@ -50,9 +50,9 @@ main = testBuild (notCI . defaultTest) $ do
 
     "Main" <.> exe %> \out -> do
         src <- readFileLines "Run.deps"
-        let os = map (moduleToFile "o") $ "Run" : src
-        need os
-        ghc $ ["-o",out] ++ os
+        let os' = map (moduleToFile "o") $ "Run" : src
+        need os'
+        ghc $ ["-o",out] ++ os'
 
     "**/*.deps" %> \out -> do
         dep <- readFileLines $ out -<.> "dep"
@@ -64,8 +64,8 @@ main = testBuild (notCI . defaultTest) $ do
     "**/*.dep" %> \out -> do
         src <- readFile' $ shakeRoot </> "src" </> fixPaths (out -<.> "hs")
         let xs = hsImports src
-        xs <- filterM (doesFileExist . (\x -> shakeRoot </> "src" </> x) . fixPaths . moduleToFile "hs") xs
-        writeFileLines out xs
+        xs' <- filterM (doesFileExist . (\x -> shakeRoot </> "src" </> x) . fixPaths . moduleToFile "hs") xs
+        writeFileLines out xs'
 
     ["**/*.o","**/*.hi"] &%> \case [out,_] -> do
                                     deps <- readFileLines $ out -<.> "deps"
@@ -85,7 +85,7 @@ main = testBuild (notCI . defaultTest) $ do
 -- GRAB INFORMATION FROM FILES
 
 hsImports :: String -> [String]
-hsImports xs = [ takeWhile (\x -> isAlphaNum x || x `elem` "._") $ dropWhile (not . isUpper) x
+hsImports xs = [ takeWhile (\x' -> isAlphaNum x' || x' `elem` "._") $ dropWhile (not . isUpper) x
                | x <- concatMap (wordsBy (== ';')) $ lines xs, "import " `isPrefixOf` trim x]
 
 

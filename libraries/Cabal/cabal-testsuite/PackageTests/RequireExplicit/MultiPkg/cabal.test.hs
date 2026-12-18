@@ -7,8 +7,8 @@ main = cabalTest . recordMode DoNotRecord $ withRepo "repo" $ do
   assertOutputContains "not a user-provided goal" res
 
   -- and some-exe is a build-tool dependency of b, again not listed
-  res <- fails $ cabal' "v2-build" ["all", "--dry-run", "--reject-unconstrained-dependencies", "all", "--constraint", "other-lib -any"]
-  assertOutputContains "not a user-provided goal" res
+  res' <- fails $ cabal' "v2-build" ["all", "--dry-run", "--reject-unconstrained-dependencies", "all", "--constraint", "other-lib -any"]
+  assertOutputContains "not a user-provided goal" res'
 
   -- everything's listed, good to go
   cabal "v2-build" ["all", "--dry-run", "--reject-unconstrained-dependencies", "all", "--constraint", "other-lib -any", "--constraint", "some-exe -any"]

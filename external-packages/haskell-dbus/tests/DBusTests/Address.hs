@@ -116,7 +116,7 @@ test_FormatAddress :: TestTree
 test_FormatAddress = testProperty "formatAddress" prop where
     prop = forAll gen_Address check where
     check (method, params) = let
-        addr = case address method params of { Just addr -> addr; _ -> error "check: unexpected value" }
+        addr = case address method params of { Just addr' -> addr'; _ -> error "check: unexpected value" }
         bytes = formatAddress addr
         parsed = parseAddress bytes
         shown = show addr
@@ -131,7 +131,7 @@ test_FormatAddresses = testProperty "formatAddresses" prop where
     check pairs = let
         addrs = do
             (method, params) <- pairs
-            let addr = case address method params of { Just addr -> addr; _ -> error "addrs: unexpected value" }
+            let addr = case address method params of { Just addr' -> addr'; _ -> error "addrs: unexpected value" }
             return addr
         bytes = formatAddresses addrs
         parsed = parseAddresses bytes

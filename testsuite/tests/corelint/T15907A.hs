@@ -50,8 +50,8 @@ lazyMemoSized size f =
         unsafePerformIO $ do
           tbl <- newArray (0, size) []
           mvar <- newMVar (size, tbl)
-          weak <- mkWeakPtr mvar (Just (tableFinalizer tbl size))
-          pure (mvar, weak)
+          weak' <- mkWeakPtr mvar (Just (tableFinalizer tbl size))
+          pure (mvar, weak')
    in memo' f table weak
 
 tableFinalizer :: IOArray Int [MemoEntry key val] -> Int -> IO ()

@@ -180,8 +180,8 @@ addTyConMatches tc rcm = add_tc_match <$> addCompleteMatches rcm
   where
     -- Add the vanilla COMPLETE set from the data defn, if any. But only if
     -- it's not already present.
-    add_tc_match rcm
-      = rcm{rcm_vanilla = rcm_vanilla rcm <|> vanillaCompleteMatchTC tc}
+    add_tc_match rcm'
+      = rcm'{rcm_vanilla = rcm_vanilla rcm' <|> vanillaCompleteMatchTC tc}
 
 markMatched :: PmAltCon -> ResidualCompleteMatches -> DsM (Maybe ResidualCompleteMatches)
 -- Nothing means the PmAltCon didn't occur in any COMPLETE set.
@@ -435,8 +435,8 @@ normaliseSourceTypeWHNF :: TyState -> Type -> DsM Type
 normaliseSourceTypeWHNF _     ty | isSourceTypeInWHNF ty = pure ty
 normaliseSourceTypeWHNF ty_st ty =
   pmTopNormaliseType ty_st ty >>= \case
-    NormalisedByConstraints ty -> pure ty
-    HadRedexes ty _ _          -> pure ty
+    NormalisedByConstraints ty' -> pure ty'
+    HadRedexes ty'' _ _          -> pure ty''
 
 -- | Is the source type in WHNF wrt. 'pmTopNormaliseType'?
 --
@@ -722,7 +722,7 @@ addNotConCt _     _ (PmAltConLike (RealDataCon dc))
 addNotConCt nabla x nalt = do
   (mb_mark_dirty, nabla') <- trvVarInfo go nabla x
   pure $ case mb_mark_dirty of
-    Just x  -> markDirty x nabla'
+    Just x''  -> markDirty x'' nabla'
     Nothing -> nabla'
   where
     -- Update `x`'s 'VarInfo' entry. Fail ('MaybeT') if contradiction,
@@ -731,11 +731,11 @@ addNotConCt nabla x nalt = do
     go :: VarInfo -> MaybeT DsM (Maybe Id, VarInfo)
     go vi@(VI x' pos neg _ rcm) = do
       -- 1. Bail out quickly when nalt contradicts a solution
-      let contradicts nalt sol = eqPmAltCon (paca_con sol) nalt == Equal
+      let contradicts nalt' sol = eqPmAltCon (paca_con sol) nalt' == Equal
       guard (not (any (contradicts nalt) pos))
       -- 2. Only record the new fact when it's not already implied by one of the
       -- solutions
-      let implies nalt sol = eqPmAltCon (paca_con sol) nalt == Disjoint
+      let implies nalt'' sol = eqPmAltCon (paca_con sol) nalt'' == Disjoint
       let neg'
             | any (implies nalt) pos = neg
             -- See Note [Completeness checking with required Thetas]
@@ -783,7 +783,7 @@ addConCt nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_facts=env } } x alt tvs args =
       -- We must unify existentially bound ty vars and arguments!
       let ty_cts = equateTys (map mkTyVarTy tvs) (map mkTyVarTy other_tvs)
       nabla' <- MaybeT $ addPhiCts nabla (listToBag ty_cts)
-      let add_var_ct nabla (a, b) = addVarCt nabla a b
+      let add_var_ct nabla'' (a, b) = addVarCt nabla'' a b
       foldlM add_var_ct nabla' $ zipEqual args other_args
     Nothing -> do
       let pos' = PACA alt tvs args : pos
@@ -824,10 +824,10 @@ addVarCt nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_facts = env } } x y =
     (Just vi_x, env') -> do
       let nabla_equated = nabla{ nabla_tm_st = ts{ts_facts = env'} }
       -- and then gradually merge every positive fact we have on x into y
-      let add_pos nabla (PACA cl tvs args) = addConCt nabla y cl tvs args
+      let add_pos nabla' (PACA cl tvs args) = addConCt nabla' y cl tvs args
       nabla_pos <- foldlM add_pos nabla_equated (vi_pos vi_x)
       -- Do the same for negative info
-      let add_neg nabla nalt = addNotConCt nabla y nalt
+      let add_neg nabla'' nalt = addNotConCt nabla'' y nalt
       foldlM add_neg nabla_pos (pmAltConSetElems (vi_neg vi_x))
 
 -- | Inspects a 'PmCoreCt' @let x = e@ by recording constraints for @x@ based
@@ -858,45 +858,45 @@ addCoreCt nabla x e = do
     -- their representation TyCon, though (which are not visible in source
     -- syntax). See Note [COMPLETE sets on data families]
     -- core_expr x e | pprTrace "core_expr" (ppr x $$ ppr e) False = undefined
-    core_expr x (Cast e co)
+    core_expr x' (Cast e'' co)
       -- A newtype cast is not looked through: the representation's
       -- constructors are not the newtype's, and recording them for x made
       -- a match on the newtype constructor look redundant (the TODO above;
       -- `case C "abc" of C v -> v` with `newtype T = C String`). Now that a
       -- redundant match is an error, the cast is opaque instead.
       | is_newtype (coercionLKind co) || is_newtype (coercionRKind co)
-      = equate_with_similar_expr x (Cast e co)
+      = equate_with_similar_expr x' (Cast e'' co)
       | otherwise
-      = core_expr x e
+      = core_expr x' e''
       where
         is_newtype ty = maybe False isNewTyCon (tyConAppTyCon_maybe ty)
-    core_expr x (Tick _t e) = core_expr x e
-    core_expr x e
-      | Just (pmLitAsStringLit -> Just s) <- coreExprAsPmLit e
+    core_expr x'' (Tick _t e1) = core_expr x'' e1
+    core_expr x1 e2
+      | Just (pmLitAsStringLit -> Just s) <- coreExprAsPmLit e2
       , expr_ty `eqType` stringTy
       -- See Note [Representation of Strings in TmState]
       = case unpackFS s of
           -- We need this special case to break a loop with coreExprAsPmLit
           -- Otherwise we alternate endlessly between [] and ""
-          [] -> data_con_app x emptyInScopeSet nilDataCon []
-          s' -> core_expr x (mkListExpr charTy (map mkCharExpr s'))
-      | Just lit <- coreExprAsPmLit e
-      = pm_lit x lit
+          [] -> data_con_app x1 emptyInScopeSet nilDataCon []
+          s' -> core_expr x1 (mkListExpr charTy (map mkCharExpr s'))
+      | Just lit <- coreExprAsPmLit e2
+      = pm_lit x1 lit
       | Just (in_scope, empty_floats, dc, _arg_tys, args)
-            <- exprIsConApp_maybe in_scope_env e
+            <- exprIsConApp_maybe in_scope_env e2
       , isEmptyFloatBinds empty_floats
-      = data_con_app x in_scope dc args
+      = data_con_app x1 in_scope dc args
       -- See Note [Detecting pattern synonym applications in expressions]
-      | Var y <- e, Nothing <- isDataConId_maybe x
+      | Var y <- e2, Nothing <- isDataConId_maybe x1
       -- We don't consider DataCons flexible variables
-      = modifyT (\nabla -> addVarCt nabla x y)
+      = modifyT (\nabla' -> addVarCt nabla' x1 y)
       | otherwise
       -- Any other expression. Try to find other uses of a semantically
       -- equivalent expression and represent them by the same variable!
-      = equate_with_similar_expr x e
+      = equate_with_similar_expr x1 e2
       where
-        expr_ty       = exprType e
-        expr_in_scope = mkInScopeSet (exprFreeVars e)
+        expr_ty       = exprType e2
+        expr_in_scope = mkInScopeSet (exprFreeVars e2)
         in_scope_env  = ISE expr_in_scope noUnfoldingFun
         -- It's inconvenient to get hold of a global in-scope set
         -- here, but it'll only be needed if exprIsConApp_maybe ends
@@ -908,16 +908,16 @@ addCoreCt nabla x e = do
     -- semantically equivalent to @e@, in which case we may add the constraint
     -- @x ~ y@.
     equate_with_similar_expr :: Id -> CoreExpr -> StateT Nabla (MaybeT DsM) ()
-    equate_with_similar_expr x e = do
-      rep <- StateT $ \nabla -> lift (representCoreExpr nabla e)
+    equate_with_similar_expr x2 e3 = do
+      rep <- StateT $ \nabla'' -> lift (representCoreExpr nabla'' e3)
       -- Note that @rep == x@ if we encountered @e@ for the first time.
-      modifyT (\nabla -> addVarCt nabla x rep)
+      modifyT (\nabla1 -> addVarCt nabla1 x2 rep)
 
     bind_expr :: CoreExpr -> StateT Nabla (MaybeT DsM) Id
-    bind_expr e = do
-      x <- lift (lift (mkPmId (exprType e)))
-      core_expr x e
-      pure x
+    bind_expr e4 = do
+      x3 <- lift (lift (mkPmId (exprType e4)))
+      core_expr x3 e4
+      pure x3
 
     -- Look at @let x = K taus theta es@ and generate the following
     -- constraints (assuming universals were dropped from @taus@ before):
@@ -927,7 +927,7 @@ addCoreCt nabla x e = do
     --   4. @x ~ K as ys@
     -- This is quite similar to PmCheck.pmConCts.
     data_con_app :: Id -> InScopeSet -> DataCon -> [CoreExpr] -> StateT Nabla (MaybeT DsM) ()
-    data_con_app x in_scope dc args = do
+    data_con_app x4 in_scope dc args = do
       let dc_ex_tvs              = dataConExTyCoVars dc
           arty                   = dataConSourceArity dc
           (ex_ty_args, val_args) = splitAtList dc_ex_tvs args
@@ -938,25 +938,25 @@ addCoreCt nabla x e = do
           ty_cts      = equateTys (map mkTyVarTy ex_tvs) ex_tys
       -- 1. @x ≁ ⊥@ if 'K' is not a Newtype constructor (#18341)
       when (not (isNewDataCon dc)) $
-        modifyT $ \nabla -> addNotBotCt nabla x
+        modifyT $ \nabla2 -> addNotBotCt nabla2 x4
       -- 2. @a_1 ~ tau_1, ..., a_n ~ tau_n@ for fresh @a_i@. See also #17703
-      modifyT $ \nabla -> MaybeT $ addPhiCts nabla (listToBag ty_cts)
+      modifyT $ \nabla3 -> MaybeT $ addPhiCts nabla3 (listToBag ty_cts)
       -- 3. @y_1 ~ e_1, ..., y_m ~ e_m@ for fresh @y_i@
       arg_ids <- traverse bind_expr vis_args
       -- 4. @x ~ K as ys@
-      pm_alt_con_app x (PmAltConLike (RealDataCon dc)) ex_tvs arg_ids
+      pm_alt_con_app x4 (PmAltConLike (RealDataCon dc)) ex_tvs arg_ids
 
     -- Adds a literal constraint, i.e. @x ~ 42@.
     -- Also we assume that literal expressions won't diverge, so this
     -- will add a @x ~/ ⊥@ constraint.
     pm_lit :: Id -> PmLit -> StateT Nabla (MaybeT DsM) ()
-    pm_lit x lit = do
-      modifyT $ \nabla -> addNotBotCt nabla x
-      pm_alt_con_app x (PmAltLit lit) [] []
+    pm_lit x5 lit = do
+      modifyT $ \nabla4 -> addNotBotCt nabla4 x5
+      pm_alt_con_app x5 (PmAltLit lit) [] []
 
     -- Adds the given constructor application as a solution for @x@.
     pm_alt_con_app :: Id -> PmAltCon -> [TyVar] -> [Id] -> StateT Nabla (MaybeT DsM) ()
-    pm_alt_con_app x con tvs args = modifyT $ \nabla -> addConCt nabla x con tvs args
+    pm_alt_con_app x6 con tvs args = modifyT $ \nabla5 -> addConCt nabla5 x6 con tvs args
 
 -- | Like 'modify', but with an effectful modifier action
 modifyT :: Monad m => (s -> m s) -> StateT s m ()
@@ -1002,12 +1002,12 @@ makeDictsCoherent (Let bndr body)
       (go_bndr bndr)
       (makeDictsCoherent body)
   where
-    go_bndr (NonRec bndr expr) = NonRec bndr (makeDictsCoherent expr)
+    go_bndr (NonRec bndr' expr) = NonRec bndr' (makeDictsCoherent expr)
     go_bndr (Rec bndrs) = Rec (map ( \(b, expr) -> (b, makeDictsCoherent expr) ) bndrs)
 makeDictsCoherent (Case scrut bndr ty alts)
   = Case scrut bndr ty
-      [ Alt con bndr expr'
-      | Alt con bndr expr <- alts
+      [ Alt con bndr' expr'
+      | Alt con bndr' expr <- alts
       , let expr' = makeDictsCoherent expr ]
 makeDictsCoherent (Cast expr co)
   = Cast (makeDictsCoherent expr) co
@@ -1312,10 +1312,10 @@ traverseDirty :: Monad m => (VarInfo -> m VarInfo) -> TmState -> m TmState
 traverseDirty f ts@TmSt{ts_facts = env, ts_dirty = dirty} =
   go (uniqDSetToList dirty) env
   where
-    go []     env  = pure ts{ts_facts=env}
-    go (x:xs) !env = do
+    go []     env'  = pure ts{ts_facts=env'}
+    go (x:xs) !env'' = do
       vi' <- f (lookupVarInfo ts x)
-      go xs (addToUSDFM env x vi')
+      go xs (addToUSDFM env'' x vi')
 
 traverseAll :: Monad m => (VarInfo -> m VarInfo) -> TmState -> m TmState
 traverseAll f ts@TmSt{ts_facts = env} = do
@@ -1424,9 +1424,9 @@ splitReprTyConApp_maybe env ty =
 instCompleteSets :: Int -> Nabla -> VarInfo -> MaybeT DsM VarInfo
 instCompleteSets fuel nabla vi = {-# SCC "instCompleteSets" #-} do
   let x = vi_id vi
-  (rcm, nabla) <- lift (addNormalisedTypeMatches nabla x)
-  nabla <- foldM (\nabla cls -> instCompleteSet fuel nabla x cls) nabla (getRcm rcm)
-  pure (lookupVarInfo (nabla_tm_st nabla) x)
+  (rcm, nabla') <- lift (addNormalisedTypeMatches nabla x)
+  nabla'' <- foldM (\nabla1 cls -> instCompleteSet fuel nabla1 x cls) nabla' (getRcm rcm)
+  pure (lookupVarInfo (nabla_tm_st nabla'') x)
 
 anyConLikeSolution :: (ConLike -> Bool) -> [PmAltConApp] -> Bool
 anyConLikeSolution p = any (go . paca_con)
@@ -1463,24 +1463,24 @@ instCompleteSet fuel nabla x cs
       -- strict fields, type constraints, etc., so that we are fast in the
       -- common case
       -- (either many simple constructors *or* few "complicated" ones).
-      | sizeUniqDSet cs <= 5 = sortBy compareConLikeTestability (uniqDSetToList cs)
-      | otherwise            = uniqDSetToList cs
-      where cs = cmConLikes cm
+      | sizeUniqDSet cs' <= 5 = sortBy compareConLikeTestability (uniqDSetToList cs')
+      | otherwise            = uniqDSetToList cs'
+      where cs' = cmConLikes cm
 
     go :: Nabla -> [ConLike] -> MaybeT DsM Nabla
     go _     []         = mzero
-    go nabla (RealDataCon dc:_)
+    go nabla'' (RealDataCon dc:_)
       -- See Note [DataCons that are definitely inhabitable]
       -- Recall that dc can't be in vi_neg, because then it would be
       -- deleted from the residual COMPLETE set.
       | isDataConTriviallyInhabited dc
-      = pure nabla
-    go nabla (con:cons) = do
-      let x = vi_id vi
+      = pure nabla''
+    go nabla1 (con:cons) = do
+      let x' = vi_id vi
       let recur_not_con = do
-            nabla' <- addNotConCt nabla x (PmAltConLike con)
+            nabla' <- addNotConCt nabla1 x' (PmAltConLike con)
             go nabla' cons
-      (nabla <$ instCon fuel nabla x con) -- return the original nabla, not the
+      (nabla1 <$ instCon fuel nabla1 x' con) -- return the original nabla, not the
                                           -- refined one!
             <|> recur_not_con -- Assume that x can't be con. Encode that fact
                               -- with addNotConCt and recur.
@@ -1571,7 +1571,7 @@ instCon fuel nabla@MkNabla{nabla_ty_st = ty_st} x con = {-# SCC "instCon" #-} Ma
         , ppr con <+> dcolon <+> text "... ->" <+> ppr _con_res_ty
         , ppr (map (\tv -> ppr tv <+> char '↦' <+> ppr (substTyVar sigma_univ tv)) _univ_tvs)
         , ppr gammas
-        , ppr (map (\x -> ppr x <+> dcolon <+> ppr (idType x)) arg_ids)
+        , ppr (map (\x' -> ppr x' <+> dcolon <+> ppr (idType x')) arg_ids)
         ]
       -- (5) Finally add the new constructor constraint
       runMaybeT $ do
@@ -1592,7 +1592,7 @@ instCon fuel nabla@MkNabla{nabla_ty_st = ty_st} x con = {-# SCC "instCon" #-} Ma
           , ppr con <+> dcolon <+> text "... ->" <+> ppr _con_res_ty
           , ppr (map (\tv -> ppr tv <+> char '↦' <+> ppr (substTyVar sigma_univ tv)) _univ_tvs)
           , ppr gammas
-          , ppr (map (\x -> ppr x <+> dcolon <+> ppr (idType x)) arg_ids)
+          , ppr (map (\x'' -> ppr x'' <+> dcolon <+> ppr (idType x'')) arg_ids)
           , ppr branching_factor
           , ppr new_fuel
           ]
@@ -1976,9 +1976,9 @@ generateInhabitingPatterns mode (x:xs) n nabla = do
     -- minimal residual COMPLETE set.
     try_instantiate :: Id -> [Id] -> Int -> Nabla -> DsM [Nabla]
     -- Convention: x binds the outer constructor in the chain, y the inner one.
-    try_instantiate x xs n nabla = do
-      (_src_ty, dcs, rep_ty) <- tntrGuts <$> pmTopNormaliseType (nabla_ty_st nabla) (idType x)
-      mb_stuff <- runMaybeT $ instantiate_newtype_chain x nabla dcs
+    try_instantiate x' xs' n' nabla'' = do
+      (_src_ty, dcs, rep_ty) <- tntrGuts <$> pmTopNormaliseType (nabla_ty_st nabla'') (idType x')
+      mb_stuff <- runMaybeT $ instantiate_newtype_chain x' nabla'' dcs
       case mb_stuff of
         Nothing -> pure []
         Just (y, newty_nabla) -> do
@@ -1989,16 +1989,16 @@ generateInhabitingPatterns mode (x:xs) n nabla = do
             Nothing         -> addCompleteMatches (vi_rcm vi)
 
           -- Test all COMPLETE sets for inhabitants (n inhs at max). Take care of ⊥.
-          clss <- pickApplicableCompleteSets (nabla_ty_st nabla) rep_ty rcm
+          clss <- pickApplicableCompleteSets (nabla_ty_st nabla'') rep_ty rcm
           case NE.nonEmpty (uniqDSetToList . cmConLikes <$> clss) of
             Nothing ->
               -- No COMPLETE sets ==> inhabited
-              generateInhabitingPatterns mode xs n newty_nabla
-            Just clss -> do
+              generateInhabitingPatterns mode xs' n' newty_nabla
+            Just clss' -> do
               -- Try each COMPLETE set.
-              nablass' <- forM clss (instantiate_cons y rep_ty xs n newty_nabla)
+              nablass' <- forM clss' (instantiate_cons y rep_ty xs' n' newty_nabla)
               if any null nablass' && vi_bot vi /= IsNotBot
-              then generateInhabitingPatterns mode xs n newty_nabla -- bot is still possible. Display a wildcard!
+              then generateInhabitingPatterns mode xs' n' newty_nabla -- bot is still possible. Display a wildcard!
               else do
                 -- Pick the residual COMPLETE set with the smallest cost (see 'completeSetCost').
                 -- See Note [Prefer in-scope COMPLETE matches].
@@ -2010,37 +2010,37 @@ generateInhabitingPatterns mode (x:xs) n nabla = do
     -- Turns @x nabla [T,U,V]@ to @(y, nabla')@, where @nabla'@ we has the fact
     -- @x ~ T (U (V y))@.
     instantiate_newtype_chain :: Id -> Nabla -> [(Type, DataCon, Type)] -> MaybeT DsM (Id, Nabla)
-    instantiate_newtype_chain x nabla []                      = pure (x, nabla)
-    instantiate_newtype_chain x nabla ((_ty, dc, arg_ty):dcs) = do
+    instantiate_newtype_chain x'' nabla1 []                      = pure (x'', nabla1)
+    instantiate_newtype_chain x1 nabla2 ((_ty, dc, arg_ty):dcs) = do
       y <- lift $ mkPmId arg_ty
       -- Newtypes don't have existentials (yet?!), so passing an empty
       -- list as ex_tvs.
-      nabla' <- addConCt nabla x (PmAltConLike (RealDataCon dc)) [] [y]
+      nabla' <- addConCt nabla2 x1 (PmAltConLike (RealDataCon dc)) [] [y]
       instantiate_newtype_chain y nabla' dcs
 
     instantiate_cons :: Id -> Type -> [Id] -> Int -> Nabla -> [ConLike] -> DsM [(Maybe ConLike, Nabla)]
     instantiate_cons _ _  _  _ _     []       = pure []
     instantiate_cons _ _  _  0 _     _        = pure []
-    instantiate_cons _ ty xs n nabla _
+    instantiate_cons _ ty xs'' n'' nabla3 _
       -- We don't want to expose users to GHC-specific constructors for Int etc.
       | fmap (isTyConTriviallyInhabited . fst) (splitTyConApp_maybe ty) == Just True
-      = map (Nothing,) <$> generateInhabitingPatterns mode xs n nabla
-    instantiate_cons x ty xs n nabla (cl:cls) = do
+      = map (Nothing,) <$> generateInhabitingPatterns mode xs'' n'' nabla3
+    instantiate_cons x2 ty xs1 n1 nabla4 (cl:cls) = do
       -- The following line is where we call out to the inhabitationTest!
-      mb_nabla <- runMaybeT $ instCon 4 nabla x cl
-      tracePm "instantiate_cons" (vcat [ ppr x <+> dcolon <+> ppr (idType x)
+      mb_nabla <- runMaybeT $ instCon 4 nabla4 x2 cl
+      tracePm "instantiate_cons" (vcat [ ppr x2 <+> dcolon <+> ppr (idType x2)
                                        , ppr ty
                                        , ppr cl
-                                       , ppr nabla
+                                       , ppr nabla4
                                        , ppr mb_nabla
-                                       , ppr n ])
+                                       , ppr n1 ])
       con_nablas <- case mb_nabla of
         Nothing     -> pure []
         -- NB: We don't prepend arg_vars as we don't have any evidence on
         -- them and we only want to split once on a data type. They are
         -- inhabited, otherwise the inhabitation test would have refuted.
-        Just nabla' -> generateInhabitingPatterns mode xs n nabla'
-      other_cons_nablas <- instantiate_cons x ty xs (n - length con_nablas) nabla cls
+        Just nabla' -> generateInhabitingPatterns mode xs1 n1 nabla'
+      other_cons_nablas <- instantiate_cons x2 ty xs1 (n1 - length con_nablas) nabla4 cls
       pure (map (Just cl,) con_nablas ++ other_cons_nablas)
 
 -- | If multiple residual COMPLETE sets apply, pick one as follows:

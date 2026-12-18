@@ -19,7 +19,7 @@ bar x = x
 
 baz ::
   ( forall m. Monad m => Monad (h m),
-    forall f. Functor f => Functor (h f),
+    forall f'. Functor f' => Functor (h f'),
     Monad f
   ) =>
   (Functor (h f) => c) ->

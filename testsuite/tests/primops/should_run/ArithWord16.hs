@@ -52,65 +52,65 @@ main = do
     --
     -- notWord16#
     --
-    let input = allWord16
-        expected = [ toWord16 (complement a) | a <- input ]
-        actual = [ apply1 notWord16# a | a <- input ]
-    checkResults "notWord16#" input expected actual
+    let input'' = allWord16
+        expected'' = [ toWord16 (complement a) | a <- input'' ]
+        actual1 = [ apply1 notWord16# a | a <- input'' ]
+    checkResults "notWord16#" input'' expected'' actual1
 
     --
     -- plusWord16#
     --
-    let input = [ (a, b) | a <- allWord16, b <- allWord16 ]
-        expected = [ toWord16 (a + b) | (a, b) <- input ]
-        actual = [ apply2 plusWord16# a b | (a, b) <- input ]
-    checkResults "plusWord16#" input expected actual
+    let input1 = [ (a, b) | a <- allWord16, b <- allWord16 ]
+        expected1 = [ toWord16 (a + b) | (a, b) <- input1 ]
+        actual2 = [ apply2 plusWord16# a b | (a, b) <- input1 ]
+    checkResults "plusWord16#" input1 expected1 actual2
 
     --
     -- subWord16#
     --
-    let input = [ (a, b) | a <- allWord16, b <- allWord16 ]
-        expected = [ toWord16 (a - b) | (a, b) <- input ]
-        actual = [ apply2 subWord16# a b | (a, b) <- input ]
-    checkResults "subWord16#" input expected actual
+    let input2 = [ (a, b) | a <- allWord16, b <- allWord16 ]
+        expected2 = [ toWord16 (a - b) | (a, b) <- input2 ]
+        actual3 = [ apply2 subWord16# a b | (a, b) <- input2 ]
+    checkResults "subWord16#" input2 expected2 actual3
 
     --
     -- timesWord16#
     --
-    let input = [ (a, b) | a <- allWord16, b <- allWord16 ]
-        expected = [ toWord16 (a * b) | (a, b) <- input ]
-        actual = [ apply2 timesWord16# a b | (a, b) <- input ]
-    checkResults "timesWord16#" input expected actual
+    let input3 = [ (a, b) | a <- allWord16, b <- allWord16 ]
+        expected3 = [ toWord16 (a * b) | (a, b) <- input3 ]
+        actual4 = [ apply2 timesWord16# a b | (a, b) <- input3 ]
+    checkResults "timesWord16#" input3 expected3 actual4
 
     --
     -- remWord16#
     --
-    let input =
+    let input4 =
             -- Don't divide by 0.
             [ (a, b) | a <- allWord16, b <- allWord16 , b /= 0 ]
-        expected = [ toWord16 (a `rem` b) | (a, b) <- input ]
-        actual = [ apply2 remWord16# a b | (a, b) <- input ]
-    checkResults "remWord16#" input expected actual
+        expected4 = [ toWord16 (a `rem` b) | (a, b) <- input4 ]
+        actual5 = [ apply2 remWord16# a b | (a, b) <- input4 ]
+    checkResults "remWord16#" input4 expected4 actual5
 
     --
     -- quotWord16#
     --
-    let input =
+    let input5 =
             [ (a, b) | a <- allWord16, b <- allWord16, b /= 0 ]
-        expected = [ toWord16 (a `quot` b) | (a, b) <- input ]
-        actual = [ apply2 quotWord16# a b | (a, b) <- input ]
-    checkResults "quotWord16#" input expected actual
+        expected5 = [ toWord16 (a `quot` b) | (a, b) <- input5 ]
+        actual' = [ apply2 quotWord16# a b | (a, b) <- input5 ]
+    checkResults "quotWord16#" input5 expected5 actual'
 
     --
     -- quotRemWord16#
     --
-    let input =
+    let input' =
             [ (a, b) | a <- allWord16, b <- allWord16, b /= 0 ]
-        expected =
-            [ (toWord16 q, toWord16 r)  | (a, b) <- input
+        expected' =
+            [ (toWord16 q, toWord16 r)  | (a, b) <- input'
             , let (q, r) = a `quotRem` b
             ]
-        actual = [ apply3 quotRemWord16# a b | (a, b) <- input ]
-    checkResults "quotRemWord16#" input expected actual
+        actual'' = [ apply3 quotRemWord16# a b | (a, b) <- input' ]
+    checkResults "quotRemWord16#" input' expected' actual''
 
 
 checkResults

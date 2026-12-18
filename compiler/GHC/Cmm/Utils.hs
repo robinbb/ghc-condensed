@@ -366,11 +366,11 @@ cmmNegate platform = \case
 
 cmmToWord :: Platform -> CmmExpr -> CmmExpr
 cmmToWord platform e
-  | w == word  = e
-  | otherwise  = CmmMachOp (MO_UU_Conv w word) [e]
+  | w == word'  = e
+  | otherwise  = CmmMachOp (MO_UU_Conv w word') [e]
   where
     w = cmmExprWidth platform e
-    word = wordWidth platform
+    word' = wordWidth platform
 
 cmmMkAssign :: Platform -> CmmExpr -> Unique -> (CmmNode O O, CmmExpr)
 cmmMkAssign platform expr uq =
@@ -450,13 +450,13 @@ globalRegUsedIn platform = globalRegUsedIn_ where
   reg `globalRegUsedIn_` CmmLoad e _ _
     = reg `globalRegUsedIn_` e
   reg `globalRegUsedIn_` CmmReg reg'
-    | CmmGlobal (GlobalRegUse reg' _) <- reg'
-    = globalRegsOverlap platform reg reg'
+    | CmmGlobal (GlobalRegUse reg'' _) <- reg'
+    = globalRegsOverlap platform reg reg''
     | otherwise
     = False
   reg `globalRegUsedIn_` CmmRegOff reg' _
-    | CmmGlobal (GlobalRegUse reg' _) <- reg'
-    = globalRegsOverlap platform reg reg'
+    | CmmGlobal (GlobalRegUse reg''' _) <- reg'
+    = globalRegsOverlap platform reg reg'''
     | otherwise
     = False
   reg `globalRegUsedIn_` CmmMachOp _ es
@@ -526,13 +526,13 @@ toBlockListEntryFirstFalseFallthrough g = dfs setEmpty $ toList $ mapLookup entr
     dfs :: LabelSet -> [CmmBlock] -> [CmmBlock]
     dfs _ [] = []
     dfs visited (block:bs)
-      | id `setMember` visited = dfs visited bs
-      | otherwise              = block : dfs (setInsert id visited) bs'
-      where id = entryLabel block
+      | id' `setMember` visited = dfs visited bs
+      | otherwise              = block : dfs (setInsert id' visited) bs'
+      where id' = entryLabel block
             bs' = foldr add_id bs (successors block)
-            add_id id bs = case mapLookup id m of
-                              Just b  -> b : bs
-                              Nothing -> bs
+            add_id id'' bs'' = case mapLookup id'' m of
+                              Just b  -> b : bs''
+                              Nothing -> bs''
 
 ofBlockList :: BlockId -> [CmmBlock] -> CmmGraph
 ofBlockList entry blocks = CmmGraph { g_entry = entry

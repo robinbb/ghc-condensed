@@ -299,18 +299,18 @@ dBndrTypeTyCoVars :: Var -> DTyCoVarSet
 dBndrTypeTyCoVars = runFVSelective isLocalVar . bndrTypeTyCoFVs
 
 bndrFreeVars :: Id -> VarSet
-bndrFreeVars id = assert (isId id) $
+bndrFreeVars id' = assert (isId id') $
                   dVarSetToVarSet  $
-                  dBndrFreeVars id
+                  dBndrFreeVars id'
 
 dBndrFreeVars :: Id -> DVarSet
-dBndrFreeVars id = runFVSelective isLocalVar $ bndrFVs id
+dBndrFreeVars id' = runFVSelective isLocalVar $ bndrFVs id'
 
 bndrFVs :: Id -> SelectiveDFV
 -- Free vars of types, rules, and inlining
-bndrFVs id = assert (isId id) $
-             bndrTypeTyCoFVs id `mappend`
-             bndrRuleAndUnfoldingFVs id
+bndrFVs id' = assert (isId id') $
+             bndrTypeTyCoFVs id' `mappend`
+             bndrRuleAndUnfoldingFVs id'
 
 bndrRuleAndUnfoldingVarsDSet :: Id -> DVarSet
 bndrRuleAndUnfoldingVarsDSet = runFVSelective isLocalVar . bndrRuleAndUnfoldingFVs
@@ -319,17 +319,17 @@ bndrRuleAndUnfoldingVars :: Id -> VarSet
 bndrRuleAndUnfoldingVars = dVarSetToVarSet . bndrRuleAndUnfoldingVarsDSet
 
 bndrRuleAndUnfoldingFVs :: Id -> SelectiveDFV
-bndrRuleAndUnfoldingFVs id
-  | isId id   = idRuleFVs id `mappend` idUnfoldingFVs id
+bndrRuleAndUnfoldingFVs id'
+  | isId id'   = idRuleFVs id' `mappend` idUnfoldingFVs id'
   | otherwise = mempty
 
 idRuleVars :: Id -> VarSet  -- Does *not* include CoreUnfolding vars
 idRuleVars = dVarSetToVarSet . ruleInfoFreeVars . idSpecialisation
 
 idRuleFVs :: Id -> SelectiveDFV
-idRuleFVs id = assert (isId id) $
+idRuleFVs id' = assert (isId id') $
                strictFoldDVarSet (mappend . unitFV) mempty $
-               ruleInfoFreeVars (idSpecialisation id)
+               ruleInfoFreeVars (idSpecialisation id')
 
 idUnfoldingVars :: Id -> VarSet
 -- Produce free vars for an unfolding, but NOT for an ordinary
@@ -340,7 +340,7 @@ idUnfoldingVars :: Id -> VarSet
 idUnfoldingVars = runFVSelectiveSet isLocalVar . idUnfoldingFVs
 
 idUnfoldingFVs :: Id -> SelectiveDFV
-idUnfoldingFVs id = stableUnfoldingFVs (realIdUnfolding id) `orElse` mempty
+idUnfoldingFVs id' = stableUnfoldingFVs (realIdUnfolding id') `orElse` mempty
 
 stableUnfoldingVars :: Unfolding -> Maybe VarSet
 stableUnfoldingVars unf = fmap (runFVSelectiveSet isLocalVar) $
@@ -495,12 +495,12 @@ orphNamesOfExpr e
     go (Type ty)            = orphNamesOfType ty        -- Don't need free tyvars
     go (Coercion _co)       = emptyNameSet -- See wrinkle (ON1) of Note [Finding orphan names]
     go (App e1 e2)          = go e1 `unionNameSet` go e2
-    go (Lam v e)            = go e `delFromNameSet` idName v
-    go (Tick _ e)           = go e
-    go (Cast e _co)         = go e  -- See wrinkle (ON1) of Note [Finding orphan names]
-    go (Let (NonRec _ r) e) = go e `unionNameSet` go r
-    go (Let (Rec prs) e)    = orphNamesOfExprs (map snd prs) `unionNameSet` go e
-    go (Case e _ ty as)     = go e `unionNameSet` orphNamesOfType ty
+    go (Lam v e')            = go e' `delFromNameSet` idName v
+    go (Tick _ e'')           = go e''
+    go (Cast e3 _co)         = go e3  -- See wrinkle (ON1) of Note [Finding orphan names]
+    go (Let (NonRec _ r) e4) = go e4 `unionNameSet` go r
+    go (Let (Rec prs) e5)    = orphNamesOfExprs (map snd prs) `unionNameSet` go e5
+    go (Case e6 _ ty as)     = go e6 `unionNameSet` orphNamesOfType ty
                               `unionNameSet` unionNameSets (map go_alt as)
 
     go_alt (Alt _ _ r)      = go r
@@ -744,9 +744,9 @@ freeVars = go
                                  rhs2 = go rhs
 
     go (Let bind body)
-      = (bind_fvs, AnnLet bind2 body2)
+      = (bind_fvs', AnnLet bind2 body2)
       where
-        (bind2, bind_fvs) = freeVarsBind bind (freeVarsOf body2)
+        (bind2, bind_fvs') = freeVarsBind bind (freeVarsOf body2)
         body2             = go body
 
     go (Cast expr co)

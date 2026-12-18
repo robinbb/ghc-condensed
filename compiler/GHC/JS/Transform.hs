@@ -32,7 +32,7 @@ identsS = \case
   ForStat init p step body -> identsS init ++ identsE p ++ identsS step ++ identsS body
   ForInStat _ i e s  -> [i] ++ identsE e ++ identsS s
   SwitchStat e xs s  -> identsE e ++ concatMap traverseCase xs ++ identsS s
-                           where traverseCase (e,s) = identsE e ++ identsS s
+                           where traverseCase (e',s') = identsE e' ++ identsS s'
   TryStat s1 i s2 s3 -> identsS s1 ++ [i] ++ identsS s2 ++ identsS s3
   BlockStat xs       -> concatMap identsS xs
   ApplStat e es      -> identsE e ++ concatMap identsE es
@@ -118,7 +118,7 @@ jStgValToJS = \case
       satHash (i, x) = (i,) . (i,) $ jStgExprToJS x
       compareHash (i,_) (j,_) = lexicalCompareFS i j
       -- By lexically sorting the elements, the non-determinism introduced by nonDetEltsUFM is avoided
-      mapUniqMapM f (UniqMap m) = UniqMap . listToUFM $ (map f . sortBy compareHash $ nonDetEltsUFM m)
+      mapUniqMapM f (UniqMap m') = UniqMap . listToUFM $ (map f . sortBy compareHash $ nonDetEltsUFM m')
   JFunc args body   -> JS.JFunc args $ jStgStatToJS body
 
 jStgOpToJS :: Op -> JS.Op

@@ -37,9 +37,9 @@ next_random_bool p s =
 
 next_random_list f n s =
   loop [] n s
-  where loop ps 0 s = (ps, s)
-        loop ps m s = loop (p:ps) (m-1) s1
-                      where (p,s1) = f s
+  where loop ps 0 s' = (ps, s')
+        loop ps m s'' = loop (p:ps) (m-1) s1
+                      where (p,s1) = f s''
 
 rpart []     _ _ ps qs s = ((ps, qs), s)
 rpart (x:xs) n d ps qs s =
@@ -50,23 +50,23 @@ rpart (x:xs) n d ps qs s =
 
 random_permutation xs s =
   rperm xs (length xs) [] s
-  where rperm []      0 ps s = (ps, s)
-        rperm [x1]    1 ps s = ((x1:ps), s)
-        rperm [x1,x2] 2 ps s =
+  where rperm []      0 ps s' = (ps, s')
+        rperm [x1]    1 ps s'' = ((x1:ps), s'')
+        rperm [x1,x2] 2 ps s3 =
           if b then (x1:x2:ps, s1) else (x2:x1:ps, s1)
-          where (b, s1) = next_random_bool 0.5 s
-        rperm xs d ps s =
+          where (b, s1) = next_random_bool 0.5 s3
+        rperm xs' d ps s4 =
           let n = d `div` 2
-              ((ys, zs), s1) = rpart xs (fromIntegral n) (fromIntegral d) [] [] s
+              ((ys, zs), s1) = rpart xs' (fromIntegral n) (fromIntegral d) [] [] s4
               (zps, s2) = rperm zs (d-n) ps s1
           in rperm ys n zps s2
           
 minit m n g =
   outer (m-1) []
   where outer (-1) xss = xss
-        outer m xss = outer (m-1) (inner (n-1) [] : xss)
+        outer m' xss = outer (m'-1) (inner (n-1) [] : xss)
                       where inner (-1) xs = xs
-                            inner n    xs = inner (n-1) (g m n : xs)
+                            inner n'    xs = inner (n'-1) (g m' n' : xs)
 
 vadd [] [] = []
 vadd (x:xs) (y:ys) = x+y : vadd xs ys
@@ -93,21 +93,21 @@ mmulx (xs:xss) a = vmulx xs a : mmulx xss a
 vdist xs ys =
   loop xs ys 0.0
   where loop []     []     s = s
-        loop (x:xs) (y:ys) s = loop xs ys (s+d*d)
+        loop (x:xs') (y:ys') s = loop xs' ys' (s+d*d)
                                where d = x-y
         loop _ _ _ = error "loop: unexpected arguments"
 
 vdot xs ys =
   loop xs ys 0.0
   where loop []     []     s = s
-        loop (x:xs) (y:ys) s = loop xs ys (s+x*y)
+        loop (x:xs') (y:ys') s = loop xs' ys' (s+x*y)
         loop _ _ _ = error "loop: unexpected arguments"
 
 vmmul []     []     = []
 vmmul (x:xs) (r:rs) =
   loop xs rs (vmulx r x)
   where loop []     []     ws = ws
-        loop (x:xs) (r:rs) ws = loop xs rs (vaddx ws r x)
+        loop (x':xs') (r':rs') ws = loop xs' rs' (vaddx ws r' x')
         loop _ _ _ = error "loop: unexpected arguments"
 vmmul _ _ = error "vmmul: unexpected arguments"
 
@@ -126,20 +126,20 @@ mrand m n l u s =
   where f _ = (l + (u-l)*r, s1)
         (r, s1) = next_unit_random s
 
-train pats i_h_wt i_h_ch h_o_wt h_o_ch epochs s =
+train pats i_h_wt i_h_ch h_o_wt h_o_ch epochs' s =
   loop pats1 i_h_ch h_o_ch 0.0
   where
     (pats1, s1) = random_permutation pats s
-    loop [] i_h_ch h_o_ch e0
+    loop [] i_h_ch' h_o_ch' e0
       | e <  criterion = ((e,0,i_h_wt,h_o_wt), s1)
-      | epochs <= 0    = ((e,1,i_h_wt,h_o_wt), s1)
+      | epochs' <= 0    = ((e,1,i_h_wt,h_o_wt), s1)
       | True =
-        train pats (madd i_h_wt i_h_ch) (mmulx i_h_ch momentum)
-                   (madd h_o_wt h_o_ch) (mmulx h_o_ch momentum) (epochs-1) s1
+        train pats (madd i_h_wt i_h_ch') (mmulx i_h_ch' momentum)
+                   (madd h_o_wt h_o_ch') (mmulx h_o_ch' momentum) (epochs'-1) s1
       where e = e0/(fromIntegral (length pats) * fromIntegral (length h_o_wt))
-    loop ((in_pat, out_pat):ps) i_h_ch h_o_ch e =
-        loop ps (vupdate i_h_ch in_act  (maybe (error "tail: empty list") NE.tail (NE.nonEmpty hid_err)) rate)
-                (vupdate h_o_ch hid_act out_err        rate)
+    loop ((in_pat, out_pat):ps) i_h_ch'' h_o_ch'' e =
+        loop ps (vupdate i_h_ch'' in_act  (maybe (error "tail: empty list") NE.tail (NE.nonEmpty hid_err)) rate)
+                (vupdate h_o_ch'' hid_act out_err        rate)
                 (e + vdist out_pat out_act)
         where
           in_act  = 1.0:in_pat

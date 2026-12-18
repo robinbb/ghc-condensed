@@ -13,9 +13,8 @@ foo = 3 -- should not conflict
 
 fooX = foo + 1
 
-rwcPatFoo Foo{..} = show (foo, bar)
-rwcConFoo = Foo{..} where
-  foo = 42
+rwcPatFoo Foo{foo = f, ..} = show (f, bar)
+rwcConFoo = Foo{foo = 42, ..} where
   bar = "hello"
 
 foo1 :: Foo

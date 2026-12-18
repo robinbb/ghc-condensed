@@ -426,9 +426,9 @@ rnImportDecl this_mod
                       || (not generated && safeDirectImpsReq dflags)
                       || (generated && safeImplicitImpsReq dflags)
 
-      hsc_env <- getTopEnv
-      let home_unit = hsc_home_unit hsc_env
-          other_home_units = hsc_all_home_unit_ids hsc_env
+      hsc_env' <- getTopEnv
+      let home_unit = hsc_home_unit hsc_env'
+          other_home_units = hsc_all_home_unit_ids hsc_env'
 
           imported_by
             | isDependOnlyImport imp_user_list
@@ -687,7 +687,7 @@ extendGlobalRdrEnvRn new_gres new_fixities
               -- See Note [GlobalRdrEnv shadowing]
               inBracket = isBrackLevel level
 
-              lcl_env_TH = modifyLclCtxt (\lcl_env -> lcl_env { tcl_rdr = minusLocalRdrEnv (tcl_rdr lcl_env) new_gres_env }) lcl_env
+              lcl_env_TH = modifyLclCtxt (\lcl_env' -> lcl_env' { tcl_rdr = minusLocalRdrEnv (tcl_rdr lcl_env') new_gres_env }) lcl_env
                            -- See Note [GlobalRdrEnv shadowing]
 
               lcl_env2 | inBracket = lcl_env_TH
@@ -698,7 +698,7 @@ extendGlobalRdrEnvRn new_gres new_fixities
               rdr_env1 | want_shadowing = shadowNames False rdr_env new_gres_env
                        | otherwise      = rdr_env
 
-              lcl_env3 = modifyLclCtxt (\lcl_env -> lcl_env { tcl_th_bndrs = extendNameEnvList th_bndrs
+              lcl_env3 = modifyLclCtxt (\lcl_env'' -> lcl_env'' { tcl_th_bndrs = extendNameEnvList th_bndrs
                                                        [ ( n, (TopLevel, th_lvl) )
                                                        | n <- new_names ] }) lcl_env2
 
@@ -847,11 +847,11 @@ getLocalNonValBinders fixity_env
         ; is_boot <- tcIsHsBootOrSig
         ; let val_bndrs
                 | is_boot = case binds of
-                      ValBinds _ val_binds ->
+                      ValBinds _ val_binds' ->
                           -- In a hs-boot file, the value binders come from the
                           --  *signatures*, and there should be no foreign binders
                           [ L (l2l decl_loc) (unLoc n)
-                          | L decl_loc (TypeSig _ _ ns _) <- (val_sigs val_binds), n <- ns]
+                          | L decl_loc (TypeSig _ _ ns _) <- (val_sigs val_binds'), n <- ns]
                       _ -> panic "Non-ValBinds in hs-boot group"
                 | otherwise = for_hs_bndrs
         ; val_gres <- mapM new_simple val_bndrs
@@ -860,8 +860,8 @@ getLocalNonValBinders fixity_env
               new_bndrs = gresToNameSet avails `unionNameSet`
                           gresToNameSet tc_gres
         ; traceRn "getLocalNonValBinders 2" (ppr avails)
-        ; envs <- extendGlobalRdrEnvRn avails fixity_env
-        ; return (envs, new_bndrs) } }
+        ; envs' <- extendGlobalRdrEnvRn avails fixity_env
+        ; return (envs', new_bndrs) } }
   where
     for_hs_bndrs :: [LocatedN RdrName]
     for_hs_bndrs = hsForeignDeclsBinders foreign_decls
@@ -880,7 +880,7 @@ getLocalNonValBinders fixity_env
              ; tycon_name          <- newTopSrcBinder $ la2la main_bndr
              ; at_names            <- mapM (newTopSrcBinder . la2la . fst) at_bndrs
              ; sig_names           <- mapM (newTopSrcBinder . la2la) sig_bndrs
-             ; con_names_with_flds <- mapM (\(con,flds) -> (,flds) <$> newTopSrcBinder (la2la con)) cons_with_flds
+             ; con_names_with_flds <- mapM (\(con,flds'') -> (,flds'') <$> newTopSrcBinder (la2la con)) cons_with_flds
              ; flds' <- mapM (newRecordFieldLabel has_sel $ map fst con_names_with_flds) flds
              ; mapM_ (add_dup_fld_errs flds') con_names_with_flds
              ; let tc_gre = mkLocalTyConGRE (fmap (const tycon_name) tc_flav) tycon_name
@@ -912,7 +912,7 @@ getLocalNonValBinders fixity_env
               Left 0           -> ConIsNullary
               Left arity       -> ConHasPositionalArgs arity
               Right []         -> ConIsNullary
-              Right (fld:flds) -> ConHasRecordFields $ fld NE.:| flds ]
+              Right (fld:flds1) -> ConHasRecordFields $ fld NE.:| flds1 ]
 
     new_assoc :: FieldSelectors -> LInstDecl GhcPs
               -> RnM [GlobalRdrElt]
@@ -961,7 +961,7 @@ getLocalNonValBinders fixity_env
     new_di has_sel mb_cls dfid@(DataFamInstDecl { dfid_eqn = ti_decl })
         = do { main_name <- unLoc <$> lookupFamInstName mb_cls (feqn_tycon ti_decl)
              ; let LConsWithFields cons_with_flds flds = hsDataFamInstBinders dfid
-             ; sub_names <- mapM (\(con,flds) -> (,flds) <$> newTopSrcBinder (la2la con)) cons_with_flds
+             ; sub_names <- mapM (\(con,flds2) -> (,flds2) <$> newTopSrcBinder (la2la con)) cons_with_flds
              ; flds' <- mapM (newRecordFieldLabel has_sel $ map fst sub_names) flds
              ; mapM_ (add_dup_fld_errs flds') sub_names
              ; let fld_env  = mk_fld_env sub_names flds'
@@ -983,8 +983,8 @@ getLocalNonValBinders fixity_env
           -- of the duplicate field.
           let loc =
                 case dup_flds of
-                  _ :| ( L loc _ : _) -> loc
-                  L loc _ :| _ -> loc
+                  _ :| ( L loc' _ : _) -> loc'
+                  L loc'' _ :| _ -> loc''
               dup_rdrs = fmap (nameRdrName . flSelector . (all_flds IntMap.!) . unLoc) dup_flds
           in addErrAt loc $ TcRnDuplicateFieldName (RecordFieldDecl con) dup_rdrs
       | otherwise
@@ -1237,9 +1237,9 @@ filterImports hsc_env iface decl_spec (Just (want_hiding, import_items))
 
             (gres, imp_user_list) = case want_hiding of
               Exactly ->
-                let gres = concatMap (gresFromIE decl_spec) items2
-                    gre_env = mkGlobalRdrEnv gres
-                    implicit_parents = mkNameSet $ mapMaybe parentOfImplicitlyImportedGRE gres
+                let gres' = concatMap (gresFromIE decl_spec) items2
+                    gre_env = mkGlobalRdrEnv gres'
+                    implicit_parents = mkNameSet $ mapMaybe parentOfImplicitlyImportedGRE gres'
                 in (gre_env, ImpUserExplicit (gresToAvailInfo $ globalRdrEnvElts $ gre_env) implicit_parents)
               EverythingBut ->
                 let hidden_names = mkNameSet $ concatMap (map greName . snd) items2
@@ -1422,13 +1422,13 @@ filterImports hsc_env iface decl_spec (Just (want_hiding, import_items))
            bad_import_warns <-
              if null children_errs then return [] else
              let items = map lce_wrapped_name children_errs
-                 ie    = IEThingWith (deprecation, ann) ltc wc items noDocstring
+                 ie'    = IEThingWith (deprecation, ann) ltc wc items noDocstring
                          -- We are trying to import T( a,b,c,d ), and failed
                          -- to find 'b' and 'd'.  So we make up an import item
                          -- to report as failing, namely T( b, d ).
                          -- c.f. #15413
                  subordinate_err = mkSubordinateError gre children_errs
-             in bad_import_w ie subordinate_err
+             in bad_import_w ie' subordinate_err
 
            let name' = replaceWrappedName rdr_tc name
                childnames' = map (to_ie_post_rn . fmap greName) childnames
@@ -1465,15 +1465,15 @@ filterImports hsc_env iface decl_spec (Just (want_hiding, import_items))
         noDocstring = Nothing
 
         handle_bad_import m = catchIELookup m $ \case
-          BadImport ie sub -> do
-            ws <- bad_import_w ie sub
+          BadImport ie'' sub -> do
+            ws <- bad_import_w ie'' sub
             return ([], ws)
           err -> failLookupWith err
 
         bad_import_w :: IE GhcPs -> IsSubordinateError -> IELookupM [IELookupWarning]
-        bad_import_w ie sub
-          | want_hiding == EverythingBut = return [BadImportW ie sub]
-          | otherwise = failLookupWith (BadImport ie sub)
+        bad_import_w ie1 sub
+          | want_hiding == EverythingBut = return [BadImportW ie1 sub]
+          | otherwise = failLookupWith (BadImport ie1 sub)
 
         mk_depr_export_warning gre
           = DeprecatedExport name <$> mi_export_warn_fn iface name
@@ -1734,15 +1734,15 @@ lookupChildren all_kids rdr_items = (fails, successes)
           -- the imported entity, so we look in both `val_gres` and `typ_gres`.
           -- In case of conflict (punning), the value namespace takes priority.
           -- See Note [Prioritise the value namespace in subordinate import lists]
-          | (gre:gres) <- val_gres -> Succeeded $ fmap (L l) (gre:|gres)
-          | (gre:gres) <- typ_gres -> Succeeded $ fmap (L l) (gre:|gres)
+          | (gre:gres') <- val_gres -> Succeeded $ fmap (L l) (gre:|gres')
+          | (gre:gres'') <- typ_gres -> Succeeded $ fmap (L l) (gre:|gres'')
           | otherwise              -> Failed $ LookupChildNotFound item
 
         IEType{}
           -- IEType ('type' namespace specifier) restricts the lookup to the
           -- type namespace, i.e. to `typ_gres`. In case of failure, we check
           -- `val_gres` to produce a more helpful error message.
-          | (gre:gres) <- typ_gres -> Succeeded $ fmap (L l) (gre:|gres)
+          | (gre:gres1) <- typ_gres -> Succeeded $ fmap (L l) (gre:|gres1)
           | (gre:_)    <- val_gres -> Failed $ LookupChildNonType item gre
           | otherwise              -> Failed $ LookupChildNotFound item
 
@@ -1750,7 +1750,7 @@ lookupChildren all_kids rdr_items = (fails, successes)
           -- IEData ('data' namespace specifier) restricts the lookup to the
           -- data namespace, i.e. to `val_gres`. In case of failure, we check
           -- `typ_gres` to produce a more helpful error message.
-          | (gre:gres) <- val_gres -> Succeeded $ fmap (L l) (gre:|gres)
+          | (gre:gres2) <- val_gres -> Succeeded $ fmap (L l) (gre:|gres2)
           | (gre:_)    <- typ_gres -> Failed $ LookupChildNonData item gre
           | otherwise              -> Failed $ LookupChildNotFound item
 
@@ -1830,9 +1830,9 @@ reportUnusedNames gbl_env hsc_src
     -- This is done in mkExports too; duplicated work
 
     gre_is_used :: NameSet -> GlobalRdrElt -> Bool
-    gre_is_used used_names gre0
-        = name `elemNameSet` used_names
-          || any (\ gre -> greName gre `elemNameSet` used_names) (findChildren kids_env name)
+    gre_is_used used_names' gre0
+        = name `elemNameSet` used_names'
+          || any (\ gre -> greName gre `elemNameSet` used_names') (findChildren kids_env name)
                 -- A use of C implies a use of T,
                 -- if C was brought into scope by T(..) or T(C)
       where
@@ -1899,15 +1899,15 @@ warnMissingSignatures gbl_env
              not_ghc_generated name = name `elemNameSet` sig_ns
 
              add_binding_warn :: Id -> RnM ()
-             add_binding_warn id =
+             add_binding_warn id' =
                when (not_ghc_generated name) $
                do { env <- liftZonkM $ tcInitTidyEnv -- Why not use emptyTidyEnv?
-                  ; let ty = tidyOpenType env (idType id)
+                  ; let ty = tidyOpenType env (idType id')
                         missing = MissingTopLevelBindingSig name ty
                         diag = TcRnMissingSignature missing exported
                   ; addDiagnosticAt (getSrcSpan name) diag }
                where
-                 name = idName id
+                 name = idName id'
                  exported = if name `elemNameSet` exports
                             then IsExported
                             else IsNotExported
@@ -2019,12 +2019,12 @@ findImportUsage imports used_gres
       = -- pprTrace "unused_decl" (vcat [ ppr decl
         --                             , text "used" <+> ppr used_gres
         --                             , text "unused" <+> ppr unused_names ]) $
-        (decl, used_gres, unused_names, unused_wcs)
+        (decl, used_gres', unused_names, unused_wcs)
       where
-        used_gres = lookupImportMap decl import_usage
+        used_gres' = lookupImportMap decl import_usage
 
-        used_gre_env = mkGlobalRdrEnv used_gres
-        used_parents = mkNameSet (mapMaybe greParent_maybe used_gres)
+        used_gre_env = mkGlobalRdrEnv used_gres'
+        used_parents = mkNameSet (mapMaybe greParent_maybe used_gres')
 
         (unused_names, unused_wcs)   -- Not trivial; see eg #7454
           = case imps of
@@ -2126,9 +2126,9 @@ collectUnusedNames (UnusedNames { unused_names = nms, rec_fld_uses = flds })
   where
     unused_flds = nonDetFoldFsEnv collect_unused emptyNameSet flds
     collect_unused :: (NameSet, Any) -> NameSet -> NameSet
-    collect_unused (nms, Any at_least_one_name_is_used) acc
+    collect_unused (nms', Any at_least_one_name_is_used) acc
       | at_least_one_name_is_used = acc
-      | otherwise                 = unionNameSet nms acc
+      | otherwise                 = unionNameSet nms' acc
 
 collectUnusedWildcards :: UnusedNames -> [NamespaceSpecifier GhcRn]
 collectUnusedWildcards = unused_wildcards
@@ -2225,7 +2225,7 @@ lookupImportMap (L srcSpan ImportDecl{ideclName = L _ modName}) importMap =
   fromMaybe [] $
     -- should match logic in insertImportMap
     case locA srcSpan of
-      RealSrcSpan realSrcSpan _ -> realSrcSpan `Map.lookup` im_imports importMap
+      RealSrcSpan realSrcSpan' _ -> realSrcSpan' `Map.lookup` im_imports importMap
       GeneratedSrcSpan{} -> hsModuleName modName `Map.lookup` im_generatedImports importMap
       _ -> Nothing
 
@@ -2246,8 +2246,8 @@ warnUnusedImport rdr_env (L loc decl, used, unused, unused_wcs)
 
   -- Do not warn about import X as Rebindable
   -- See (UI2) in Note [Unused imports]
-  | Just (L _ mod) <- ideclAs decl
-  , hsModuleName mod == rEBINDABLE_MOD_NAME
+  | Just (L _ mod') <- ideclAs decl
+  , hsModuleName mod' == rEBINDABLE_MOD_NAME
   = return ()
 
   -- Nothing used; drop entire declaration
@@ -2261,12 +2261,12 @@ warnUnusedImport rdr_env (L loc decl, used, unused, unused_wcs)
   -- Some imports are unused: make the `SrcSpan` cover only the unused
   -- items instead of the whole import statement
   | Just (_, imports) <- ideclImportList decl
-  , let unused_locs = [ locA loc | L loc ie <- imports
+  , let unused_locs = [ locA loc' | L loc' ie <- imports
                                  , name <- ieNames ie
                                  , name `elem` unused ]
   , loc1 : locs <- unused_locs
-  , let span = foldr1 combineSrcSpans ( loc1 NE.:| locs )
-  = addDiagnosticAt span (TcRnUnusedImport decl (UnusedImportSome sort_unused))
+  , let span' = foldr1 combineSrcSpans ( loc1 NE.:| locs )
+  = addDiagnosticAt span' (TcRnUnusedImport decl (UnusedImportSome sort_unused))
 
   -- Some imports are unused
   | otherwise
@@ -2416,7 +2416,7 @@ to_ie_post_rn (L l n)
 We do not warn about
    import Prelude hiding( x, y )
 because even if nothing else from Prelude is used, it may be essential to hide
-x,y to avoid name-shadowing warnings.  Example (#9061)
+x,y to avoid name-shadowing errors.  Example (#9061)
    import Prelude hiding( log )
    f x = log where log = ()
 

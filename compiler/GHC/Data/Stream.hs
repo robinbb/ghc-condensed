@@ -73,7 +73,7 @@ instance Monad m => Applicative (StreamS m a) where
 instance Monad m => Monad (StreamS m a) where
   a >>= k = case a of
                       Done r -> k r
-                      Yield a s -> Yield a (s >>= k)
+                      Yield a' s -> Yield a' (s >>= k)
                       Effect m -> Effect (fmap (>>= k) m)
 
 instance Functor (Stream f a) where
@@ -100,7 +100,7 @@ collect str = go [] (runStream str)
   go acc (Effect m) = m >>= go acc
   go acc (Yield a k) = go (a:acc) k
 
-consume :: (Monad m, Monad n) => Stream m a b -> (forall a . m a -> n a) -> (a -> n ()) -> n b
+consume :: (Monad m, Monad n) => Stream m a b -> (forall a' . m a' -> n a') -> (a -> n ()) -> n b
 consume str l f = go (runStream str)
   where
     go (Done r) = return r
@@ -125,7 +125,7 @@ mapM f str = Stream $ \g h -> runStreamInternal str (g <=< f) h
 -- efficiency problems.
 mapAccumL_ :: forall m a b c r . Monad m => (c -> a -> m (c,b)) -> c -> Stream m a r
            -> Stream m b (c, r)
-mapAccumL_ f c str = Stream $ \f h -> go c f h (runStream str)
+mapAccumL_ f c str = Stream $ \f' h -> go c f' h (runStream str)
 
   where
     go :: c
@@ -133,10 +133,10 @@ mapAccumL_ f c str = Stream $ \f h -> go c f h (runStream str)
              -> ((c, r) -> StreamS m r' r1)
              -> StreamS m a r
              -> StreamS m r' r1
-    go c _f1 h1 (Done r) = h1 (c, r)
-    go c f1 h1 (Yield a p) = Effect (f c a >>= (\(c', b) -> f1 b
+    go c'' _f1 h1 (Done r) = h1 (c'', r)
+    go c1 f1 h1 (Yield a p) = Effect (f c1 a >>= (\(c', b) -> f1 b
                                            >>= \r' -> return $ Yield r' (go c' f1 h1 p)))
-    go c f1 h1 (Effect m) = Effect (go c f1 h1 <$> m)
+    go c2 f1 h1 (Effect m) = Effect (go c2 f1 h1 <$> m)
 
 -- | Lift an effect into the Stream
 liftEff :: Monad m => m b -> Stream m a b

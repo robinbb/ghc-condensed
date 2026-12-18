@@ -49,16 +49,16 @@ instance Monoid UnitLinkOpts where
 -- | Find all the link options in these and the preload packages,
 -- returning (package hs lib options, extra library options, other flags)
 getUnitLinkOpts :: GhcNameVersion -> Ways -> Maybe (ExecutableLinkMode, Bool, Platform) -> UnitEnv -> [UnitId] -> IO UnitLinkOpts
-getUnitLinkOpts namever ways mExecutableLinkMode unit_env pkgs = do
+getUnitLinkOpts namever ways' mExecutableLinkMode unit_env pkgs = do
     ps <- mayThrowUnitErr $ preloadUnitsInfo' unit_env pkgs
-    collectLinkOpts namever ways mExecutableLinkMode ps
+    collectLinkOpts namever ways' mExecutableLinkMode ps
 
 collectLinkOpts :: GhcNameVersion -> Ways -> Maybe (ExecutableLinkMode, Bool, Platform) -> [UnitInfo] -> IO UnitLinkOpts
-collectLinkOpts namever ways mExecutableLinkMode ps = do
+collectLinkOpts namever ways' mExecutableLinkMode ps = do
   fmap mconcat $ forM ps $ \pc -> do
     extraLibs <- getExtraLibs pc
     pure UnitLinkOpts
-      { hsLibs     = map ("-l" ++) . unitHsLibs namever ways $ pc
+      { hsLibs     = map ("-l" ++) . unitHsLibs namever ways' $ pc
       , extraLibs  = extraLibs
       , otherFlags = map ST.unpack . unitLinkerOptions $ pc
       }
@@ -93,19 +93,19 @@ collectLinkOpts namever ways mExecutableLinkMode ps = do
     | otherwise = pure . map ("-l" ++) . map ST.unpack . unitExtDepLibsSys $ pc
 
 collectArchives :: GhcNameVersion -> Ways -> UnitInfo -> IO [FilePath]
-collectArchives namever ways pc =
+collectArchives namever ways' pc =
   filterM doesFileExist [ searchPath </> ("lib" ++ lib ++ ".a")
                         | searchPath <- searchPaths
                         , lib <- libs ]
-  where searchPaths = nubOrd . filter notNull . libraryDirsForWay ways $ pc
-        libs        = unitHsLibs namever ways pc ++ (map ST.unpack . unitExtDepLibsStaticSys $ pc)
+  where searchPaths = nubOrd . filter notNull . libraryDirsForWay ways' $ pc
+        libs        = unitHsLibs namever ways' pc ++ (map ST.unpack . unitExtDepLibsStaticSys $ pc)
 
 getLibs :: GhcNameVersion -> Ways -> UnitEnv -> [UnitId] -> IO [(String,String)]
-getLibs namever ways unit_env pkgs = do
+getLibs namever ways' unit_env pkgs = do
   ps <- mayThrowUnitErr $ preloadUnitsInfo' unit_env pkgs
   fmap concat . forM ps $ \p -> do
-    let candidates = [ (l </> f, f) | l <- collectLibraryDirs ways [p]
-                                    , f <- (\n -> "lib" ++ n ++ ".a") <$> unitHsLibs namever ways p ]
+    let candidates = [ (l </> f, f) | l <- collectLibraryDirs ways' [p]
+                                    , f <- (\n -> "lib" ++ n ++ ".a") <$> unitHsLibs namever ways' p ]
     filterM (doesFileExist . fst) candidates
 
 getUnitDepends :: HasDebugCallStack => UnitEnv -> UnitId -> [UnitId]

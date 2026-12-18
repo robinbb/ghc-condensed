@@ -67,11 +67,11 @@ data S = S
 
 emptyS :: Int -> Bool -> IO S
 emptyS n deterministic = do
-    rand <- if not deterministic then pure randomIO else do
+    rand' <- if not deterministic then pure randomIO else do
         ref <- newIORef 0
         -- no need to be thread-safe - if two threads race they were basically the same time anyway
         pure $ do i <- readIORef ref; writeIORef' ref (i+1); pure i
-    pure $ S True Set.empty n 0 0 0 rand Heap.empty
+    pure $ S True Set.empty n 0 0 0 rand' Heap.empty
 
 
 data Pool = Pool
@@ -98,21 +98,21 @@ worker pool = withPool pool $ \s -> pure $ case Heap.uncons $ todo s of
 step :: Pool -> (S -> IO S) -> IO ()
 -- mask_ is so we don't spawn and not record it
 step pool@(Pool _ done) op = mask_ $ withPool_ pool $ \s -> do
-    s <- op s
-    case Heap.uncons $ todo s of
-        Just (Heap.Entry _ now, todo2) | threadsCount s < threadsLimit s -> do
+    s' <- op s
+    case Heap.uncons $ todo s' of
+        Just (Heap.Entry _ now, todo2) | threadsCount s' < threadsLimit s' -> do
             -- spawn a new worker
             t <- newThreadFinally (now >> worker pool) $ \t res -> case res of
-                Left e -> withPool_ pool $ \s -> do
+                Left e -> withPool_ pool $ \s'' -> do
                     signalBarrier done $ Left e
-                    pure (remThread t s){alive = False}
+                    pure (remThread t s''){alive = False}
                 Right _ ->
                     step pool $ pure . remThread t
-            pure (addThread t s){todo = todo2}
-        Nothing | threadsCount s == 0 -> do
-            signalBarrier done $ Right s
-            pure s{alive = False}
-        _ -> pure s
+            pure (addThread t s'){todo = todo2}
+        Nothing | threadsCount s' == 0 -> do
+            signalBarrier done $ Right s'
+            pure s'{alive = False}
+        _ -> pure s'
     where
         addThread t s = s{threads = Set.insert t $ threads s, threadsCount = threadsCount s + 1
                          ,threadsSum = threadsSum s + 1, threadsMax = threadsMax s `max` (threadsCount s + 1)}
@@ -164,7 +164,7 @@ runPool deterministic n act = do
     let pool = Pool s done
 
     -- if someone kills our thread, make sure we kill our child threads
-    let cleanup = join $ modifyVar s $ \s -> pure (s{alive=False}, stopThreads $ Set.toList $ threads s)
+    let cleanup = join $ modifyVar s $ \s' -> pure (s'{alive=False}, stopThreads $ Set.toList $ threads s')
 
     let ghc10793 = do
             -- if this thread dies because it is blocked on an MVar there's a chance we have
@@ -181,4 +181,4 @@ runPool deterministic n act = do
         res <- waitBarrier done
         case res of
             Left e -> throwIO e
-            Right s -> addTiming $ "Pool finished (" ++ show (threadsSum s) ++ " threads, " ++ show (threadsMax s) ++ " max)"
+            Right s'' -> addTiming $ "Pool finished (" ++ show (threadsSum s'') ++ " threads, " ++ show (threadsMax s'') ++ " max)"

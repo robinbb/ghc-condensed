@@ -48,11 +48,11 @@ binarySplit bs | BS.length bs < sizeOf (undefined :: a) = error "Reading from By
 
 binarySplit2 :: forall a b . (Storable a, Storable b) => BS.ByteString -> (a, b, BS.ByteString)
 binarySplit2 bs | BS.length bs < sizeOf (undefined :: a) + sizeOf (undefined :: b) = error "Reading from ByteString, insufficient left"
-                | (a,bs) <- unsafeBinarySplit bs, (b,bs) <- unsafeBinarySplit bs = (a,b,bs)
+                | (a,bs') <- unsafeBinarySplit bs, (b,bs'') <- unsafeBinarySplit bs' = (a,b,bs'')
 
 binarySplit3 :: forall a b c . (Storable a, Storable b, Storable c) => BS.ByteString -> (a, b, c, BS.ByteString)
 binarySplit3 bs | BS.length bs < sizeOf (undefined :: a) + sizeOf (undefined :: b) + sizeOf (undefined :: c) = error "Reading from ByteString, insufficient left"
-                | (a,bs) <- unsafeBinarySplit bs, (b,bs) <- unsafeBinarySplit bs, (c,bs) <- unsafeBinarySplit bs = (a,b,c,bs)
+                | (a,bs') <- unsafeBinarySplit bs, (b,bs'') <- unsafeBinarySplit bs', (c,bs1) <- unsafeBinarySplit bs'' = (a,b,c,bs1)
 
 
 unsafeBinarySplit :: forall a. Storable a => BS.ByteString -> (a, BS.ByteString)
@@ -99,10 +99,10 @@ instance BinaryEx BS.ByteString where
 instance BinaryEx LBS.ByteString where
     putEx x = Builder (fromIntegral $ LBS.length x) $ \ptr i -> do
         let go _ [] = pure ()
-            go i (x:xs) = do
-                let n = BS.length x
-                BS.unsafeUseAsCString x $ \bs -> copyBytes (ptr `plusPtr` i) (castPtr bs) n
-                go (i+n) xs
+            go i' (x':xs) = do
+                let n = BS.length x'
+                BS.unsafeUseAsCString x' $ \bs -> copyBytes (ptr `plusPtr` i') (castPtr bs) n
+                go (i'+n) xs
         go i $ LBS.toChunks x
     getEx = LBS.fromChunks . pure
 
@@ -113,17 +113,17 @@ instance BinaryEx [BS.ByteString] where
     -- contents of each string concatenated (sum ns bytes)
     putEx xs = Builder (4 + (n * 4) + sum ns) $ \p i -> do
         pokeByteOff p i (fromIntegral n :: Word32)
-        for2M_ [4+i,8+i..] ns $ \i x -> pokeByteOff p i (fromIntegral x :: Word32)
-        p<- pure $ p `plusPtr` (i + 4 + (n * 4))
-        for2M_ (scanl (+) 0 ns) xs $ \i x -> BS.unsafeUseAsCStringLen x $ \(bs, n) ->
-            copyBytes (p `plusPtr` i) (castPtr bs) n
+        for2M_ [4+i,8+i..] ns $ \i' x -> pokeByteOff p i' (fromIntegral x :: Word32)
+        p'<- pure $ p `plusPtr` (i + 4 + (n * 4))
+        for2M_ (scanl (+) 0 ns) xs $ \i'' x -> BS.unsafeUseAsCStringLen x $ \(bs, n') ->
+            copyBytes (p' `plusPtr` i'') (castPtr bs) n'
         where ns = map BS.length xs
               n = length ns
 
     getEx bs = unsafePerformIO $ BS.unsafeUseAsCString bs $ \p -> do
         n <- fromIntegral <$> (peekByteOff p 0 :: IO Word32)
         ns :: [Word32] <- forM [1..n] $ \i -> peekByteOff p (i * 4)
-        pure $ snd $ mapAccumL (\bs i -> swap $ BS.splitAt (fromIntegral i) bs) (BS.drop (4 + (n * 4)) bs) ns
+        pure $ snd $ mapAccumL (\bs' i -> swap $ BS.splitAt (fromIntegral i) bs') (BS.drop (4 + (n * 4)) bs) ns
 
 instance BinaryEx () where
     putEx () = mempty
@@ -144,7 +144,7 @@ instance BinaryEx [String] where
 
 instance BinaryEx (String, [String]) where
     putEx (a,bs) = putEx $ a:bs
-    getEx x = let (a, bs) = case getEx x :: [String] of { a:bs -> (a, bs); _ -> error "getEx: unexpected value" } in (a,bs)
+    getEx x = let (a, bs) = case getEx x :: [String] of { a':bs' -> (a', bs'); _ -> error "getEx: unexpected value" } in (a,bs)
 
 instance BinaryEx Bool where
     putEx False = Builder 1 $ \ptr i -> pokeByteOff ptr i (0 :: Word8)
@@ -183,7 +183,7 @@ getExStorable = \bs -> unsafePerformIO $ BS.unsafeUseAsCStringLen bs $ \(p, size
 
 putExStorableList :: forall a . Storable a => [a] -> Builder
 putExStorableList xs = Builder (n * length xs) $ \ptr i ->
-    for2M_ [i,i+n..] xs $ \i x -> pokeByteOff ptr i x
+    for2M_ [i,i+n..] xs $ \i' x -> pokeByteOff ptr i' x
     where n = sizeOf (undefined :: a)
 
 getExStorableList :: forall a . Storable a => BS.ByteString -> [a]
@@ -199,20 +199,20 @@ getExStorableList = \bs -> unsafePerformIO $ BS.unsafeUseAsCStringLen bs $ \(p, 
 putExList :: [Builder] -> Builder
 putExList xs = Builder (sum $ map (\b -> sizeBuilder b + 4) xs) $ \p i -> do
     let go _ [] = pure ()
-        go i (Builder n b:xs) = do
-            pokeByteOff p i (fromIntegral n :: Word32)
-            b p (i+4)
-            go (i+4+n) xs
+        go i' (Builder n b:xs') = do
+            pokeByteOff p i' (fromIntegral n :: Word32)
+            b p (i'+4)
+            go (i'+4+n) xs'
     go i xs
 
 getExList :: BS.ByteString -> [BS.ByteString]
 getExList bs
     | len == 0 = []
     | len >= 4
-    , (n :: Word32, bs) <- unsafeBinarySplit bs
-    , n <- fromIntegral n
-    , (len - 4) >= n
-    = BS.unsafeTake n bs : getExList (BS.unsafeDrop n bs)
+    , (n :: Word32, bs') <- unsafeBinarySplit bs
+    , n' <- fromIntegral n
+    , (len - 4) >= n'
+    = BS.unsafeTake n' bs' : getExList (BS.unsafeDrop n' bs')
     | otherwise = error "getList, corrupted binary"
     where len = BS.length bs
 
@@ -224,9 +224,9 @@ putExN (Builder n old) = Builder (n+4) $ \p i -> do
 getExN :: BS.ByteString -> (BS.ByteString, BS.ByteString)
 getExN bs
     | len >= 4
-    , (n :: Word32, bs) <- unsafeBinarySplit bs
-    , n <- fromIntegral n
-    , (len - 4) >= n
-    = (BS.unsafeTake n bs, BS.unsafeDrop n bs)
+    , (n :: Word32, bs') <- unsafeBinarySplit bs
+    , n' <- fromIntegral n
+    , (len - 4) >= n'
+    = (BS.unsafeTake n' bs', BS.unsafeDrop n' bs')
     | otherwise = error "getList, corrupted binary"
     where len = BS.length bs

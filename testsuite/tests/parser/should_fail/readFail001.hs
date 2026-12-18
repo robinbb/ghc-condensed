@@ -62,9 +62,9 @@ bindwith _a b = b
 reca a = recb a
 recb a = reca a
 
-(~(a,b,c)) | nullity b  = a
-           | nullity c  = a
-           | otherwise  = a
+(~(p,q,r)) | nullity q  = p
+           | nullity r  = p
+           | otherwise  = p
            where
             nullity = null
 
@@ -74,7 +74,7 @@ mat a b c d | foof a b = d
             | foof a c = d
             | foof b c = d
             where
-                foof a b = a == b
+                foof u v = u == v
 
 -- HsExpr stuff
 expr a b c _d
@@ -86,11 +86,11 @@ expr a b c _d
   + (9 *)
   + (* 8)
   + (case x of
-        [] | null x     -> 99
+        [] | isNull x   -> 99
            | otherwise  -> 98
            | True       -> 97
            where
-             null _x = False
+             isNull _x = False
     )
   + [ z | z <- c, isSpace z ]
   + let y = foo

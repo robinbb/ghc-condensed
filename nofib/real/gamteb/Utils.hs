@@ -26,9 +26,9 @@ xsectInterp e =
             logE = log e
             eIndx = findIndx 1
                 where
-                    findIndx i | (i < numLev) && (logE > ergs!i) =
-                        findIndx (i+1)
-                    findIndx i = i
+                    findIndx i' | (i' < numLev) && (logE > ergs!i') =
+                        findIndx (i'+1)
+                    findIndx i'' = i''
             i = (if (eIndx < 2) then 2 else eIndx)
             f = (logE - ergs!(i-1)) / (ergs!i - ergs!(i-1))
             pComp = exp (xComp!(i-1) + f*(xComp!i - xComp!(i-1)))

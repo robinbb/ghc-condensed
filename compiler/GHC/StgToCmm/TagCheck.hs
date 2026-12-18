@@ -101,7 +101,7 @@ emitTagAssertion onWhat fun = do
 -- | Jump to the first block if the argument closure is subject
 --   to tagging requirements. Otherwise jump to the 2nd one.
 needsArgTag :: CmmExpr -> BlockId -> BlockId -> FCode ()
-needsArgTag closure fail lpass = do
+needsArgTag closure fail' lpass = do
   profile <- getProfile
   align_check <- stgToCmmAlignCheck <$> getStgToCmmConfig
   let clo_ty_e = cmmGetClosureType profile align_check closure
@@ -111,7 +111,7 @@ needsArgTag closure fail lpass = do
   let targets = mkSwitchTargets
         False
         (INVALID_OBJECT, N_CLOSURE_TYPES)
-        (Just fail)
+        (Just fail')
         (M.fromList [(PAP,lpass)
                     ,(BCO,lpass)
                     ,(FUN,lpass)
@@ -130,11 +130,11 @@ needsArgTag closure fail lpass = do
 
 emitArgTagCheck :: SDoc -> [CbvMark] -> [Id] -> FCode ()
 emitArgTagCheck info marks args = whenCheckTags $ do
-  mod <- getModuleName
+  mod' <- getModuleName
   let cbv_args = filter (isBoxedType . idType) $ filterByList (map isMarkedCbv marks) args
   forM_ cbv_args $ \arg -> do
     cginfo <- getCgIdInfo arg
-    let msg = showPprUnsafe (text "Untagged arg:" <> (ppr mod) <> char ':' <> info <+> ppr arg)
+    let msg = showPprUnsafe (text "Untagged arg:" <> (ppr mod') <> char ':' <> info <+> ppr arg)
     emitTagAssertion msg (idInfoToAmode cginfo)
 
 taggedCgInfo :: CgIdInfo -> Bool

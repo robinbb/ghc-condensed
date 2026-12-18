@@ -31,7 +31,7 @@ main = do
         a  = 27 + fromIntegral n
     putStr $
        line "Ack" [3,n]       (ack 3 n)                     show ++
-       line "Fib" [a]         (fib a             :: Double) (\n -> showFFloat (Just 1) n []) ++
+       line "Fib" [a]         (fib a             :: Double) (\n' -> showFFloat (Just 1) n' []) ++
        line "Tak" [3*m,2*m,m] (tak (3*m) (2*m) m :: Int)    show ++
        line "Fib" [3]         (fib 3             :: Int)    show ++
        line "Tak" [3,2,1]     (tak 3 2 1         :: Double) show

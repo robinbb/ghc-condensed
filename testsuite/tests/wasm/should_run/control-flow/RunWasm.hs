@@ -52,14 +52,14 @@ run (Pushed _ : []) = return ()
 run (Run s : stack) = step s
   where step :: UntypedControl s e -> m ()
         step (U WasmFallthrough) = run stack
-        step (U (WasmBlock _ s)) = run (Run (U s) : EndBlock : stack)
-        step (U (WasmLoop _ s)) = run (Run (U s) : EndLoop (U s) : stack)
+        step (U (WasmBlock _ s'')) = run (Run (U s'') : EndBlock : stack)
+        step (U (WasmLoop _ s1)) = run (Run (U s1) : EndLoop (U s1) : stack)
         step (U (WasmBr k)) = br k stack
 
         step (U (WasmPush _ e)) = run (Pushed e : stack)
-        step (U (WasmIfTop _ t f)) = withPushedValue stack $ \ e stack -> do
+        step (U (WasmIfTop _ t f)) = withPushedValue stack $ \ e stack' -> do
                                   b <- evalPredicate @s @e e
-                                  run (Run (U $ if b then t else f) : EndIf : stack)
+                                  run (Run (U $ if b then t else f) : EndIf : stack')
 
         step (U (WasmBrTable e range targets default')) = do
           n <- fromInteger <$>
@@ -69,14 +69,14 @@ run (Run s : stack) = step s
 
         step (U (WasmTailCall e)) = withPushedValue (Pushed e : stack) $ \ _ _ -> return ()
 
-        step (U (WasmActions s)) = takeAction @s @e s >> run stack
-        step (U (WasmSeq s s')) = run (Run (U s) : Run (U s') : stack)
-        br 0 (EndLoop us : stack) = run (Run us : EndLoop us : stack)
-        br 0 (EndBlock : stack) = run stack
-        br 0 (EndIf : stack) = run stack
-        br k ((Run _) : stack) = br k stack
-        br k ((Pushed _) : stack) = br k stack
-        br k (_ : stack) = br (pred k) stack
+        step (U (WasmActions s2)) = takeAction @s @e s2 >> run stack
+        step (U (WasmSeq s3 s')) = run (Run (U s3) : Run (U s') : stack)
+        br 0 (EndLoop us : stack'') = run (Run us : EndLoop us : stack'')
+        br 0 (EndBlock : stack1) = run stack1
+        br 0 (EndIf : stack2) = run stack2
+        br k ((Run _) : stack3) = br k stack3
+        br k ((Pushed _) : stack4) = br k stack4
+        br k (_ : stack5) = br (pred k) stack5
         br _ [] = fail "br index too large"
 
 

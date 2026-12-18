@@ -12,7 +12,7 @@
 > plist l = par (pl l) l
 >               where
 >               pl [] = []
->               pl (a:l) = par a (pl l)
+>               pl (a:l') = par a (pl l')
 
 	
 > --1.3:seq x y = y	

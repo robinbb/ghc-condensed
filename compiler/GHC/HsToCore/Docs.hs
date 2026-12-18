@@ -95,8 +95,8 @@ extractDocs dflags
     -- can put them in the correct map
     -- See Note [default method Name] in GHC.Iface.Recomp
     def_meths_env = mkOccEnv [(occ, nm)
-                             | id <- typeEnvIds ty_env
-                             , let nm = idName id
+                             | id' <- typeEnvIds ty_env
+                             , let nm = idName id'
                                    occ = nameOccName nm
                              , isDefaultMethodOcc occ
                              ]
@@ -189,8 +189,8 @@ mkDocStructureFromExportList mdl import_avails export_list =
     aliasMap =
         listToUniqMap_C (S.<>) $
           (this_mdl_name, this_mdl_name :| [])
-          : (flip concatMap (M.toList imported) $ \(mdl, imvs) ->
-              [(imv_name imv, moduleName mdl :| []) | imv <- imvs])
+          : (flip concatMap (M.toList imported) $ \(mdl', imvs) ->
+              [(imv_name imv, moduleName mdl' :| []) | imv <- imvs])
       where
         this_mdl_name = moduleName mdl
 
@@ -277,7 +277,7 @@ mkMaps env instances decls =
     mappings (L (EpAnn (EpaSpan (RealSrcSpan l _)) _ _) decl, doc) =
            (dm, am)
       where
-        args = declTypeDocs decl
+        args' = declTypeDocs decl
 
         subs :: [(Name, [HsDoc GhcRn], IntMap (HsDoc GhcRn))]
         subs = subordinates env instanceMap decl
@@ -287,7 +287,7 @@ mkMaps env instances decls =
 
         ns = names l decl
         dm = [(n, d) | (n, d) <- zip ns (repeat doc) ++ zip subNs subDocs, not $ all (isEmptyDocString . hsDocString) d]
-        am = [(n, args) | n <- ns] ++ zip subNs subArgs
+        am = [(n, args') | n <- ns] ++ zip subNs subArgs
     mappings (L (EpAnn _ _ _) _, _) = ([], [])
 
     instanceMap :: Map RealSrcSpan Name
@@ -446,7 +446,7 @@ gadtConArgDocs con_args res_ty = case con_args of
 con_arg_docs :: Int -> [Maybe (LHsDoc GhcRn)] -> IntMap (HsDoc GhcRn)
 con_arg_docs n = IM.fromList . catMaybes . zipWith f [n..]
   where
-    f n (Just lds) = Just (n, unLoc lds)
+    f n' (Just lds) = Just (n', unLoc lds)
     f _ _ = Nothing
 
 isValD :: HsDecl a -> Bool
@@ -543,7 +543,7 @@ collectDocs = go [] Nothing
     go docs mprev decls = case (decls, mprev) of
       ((unXRec @p -> DocD _ (DocCommentNext s)) : ds, Nothing)   -> go (unXRec @p s:docs) Nothing ds
       ((unXRec @p -> DocD _ (DocCommentNext s)) : ds, Just prev) -> finished prev docs $ go [unXRec @p s] Nothing ds
-      ((unXRec @p -> DocD _ (DocCommentPrev s)) : ds, mprev)     -> go (unXRec @p s:docs) mprev ds
+      ((unXRec @p -> DocD _ (DocCommentPrev s)) : ds, mprev')     -> go (unXRec @p s:docs) mprev' ds
       (d                                  : ds, Nothing)   -> go docs (Just d) ds
       (d                                  : ds, Just prev) -> finished prev docs $ go [] (Just d) ds
       ([]                                     , Nothing)   -> []

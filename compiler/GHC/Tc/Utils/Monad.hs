@@ -316,8 +316,8 @@ initTc
   -> RealSrcSpan
   -> TcM r
   -> IO (Messages TcRnMessage, Maybe r)
-initTc plugin_handling hsc_env hsc_src keep_rn_syntax mod loc do_this
-  = do { gbl_env <- initTcGblEnv hsc_env hsc_src keep_rn_syntax mod loc
+initTc plugin_handling hsc_env hsc_src keep_rn_syntax mod' loc do_this
+  = do { gbl_env <- initTcGblEnv hsc_env hsc_src keep_rn_syntax mod' loc
        ; initTcWithGbl hsc_env gbl_env loc $
            case plugin_handling of
              StartAndStopTcMPlugins ->
@@ -341,7 +341,7 @@ initTc plugin_handling hsc_env hsc_src keep_rn_syntax mod loc do_this
 
 -- | Create an empty 'TcGblEnv'.
 initTcGblEnv :: HscEnv -> HscSource -> Bool -> Module -> RealSrcSpan -> IO TcGblEnv
-initTcGblEnv hsc_env hsc_src keep_rn_syntax mod loc =
+initTcGblEnv hsc_env hsc_src keep_rn_syntax mod' loc =
   do { keep_var             <- newIORef emptyNameSet
      ; used_gre_var         <- newIORef []
      ; th_var               <- newIORef False
@@ -394,8 +394,8 @@ initTcGblEnv hsc_env hsc_src keep_rn_syntax mod loc =
           , tcg_th_remote_state    = th_remote_state_var
           , tcg_th_docs            = th_docs_var
 
-          , tcg_mod                = mod
-          , tcg_semantic_mod       = homeModuleInstantiation mhome_unit mod
+          , tcg_mod                = mod'
+          , tcg_semantic_mod       = homeModuleInstantiation mhome_unit mod'
           , tcg_src                = hsc_src
           , tcg_rdr_env            = emptyGlobalRdrEnv
           , tcg_fix_env            = emptyNameEnv
@@ -993,9 +993,9 @@ newName occ = do { loc  <- getSrcSpanM
                  ; newNameAt occ loc }
 
 newNameAt :: OccName -> SrcSpan -> TcM Name
-newNameAt occ span
+newNameAt occ span'
   = do { uniq <- newUnique
-       ; return (mkInternalName uniq occ span) }
+       ; return (mkInternalName uniq occ span') }
 
 newSysName :: OccName -> TcRnIf gbl lcl Name
 newSysName occ
@@ -1166,8 +1166,8 @@ traceOptIf flag doc
 -}
 
 getIsGHCi :: TcRn Bool
-getIsGHCi = do { mod <- getModule
-               ; return (isInteractiveModule mod) }
+getIsGHCi = do { mod' <- getModule
+               ; return (isInteractiveModule mod') }
 
 tcIsHsBootOrSig :: TcRn Bool
 tcIsHsBootOrSig = isHsBootOrSig <$> tcHscSource
@@ -1385,11 +1385,11 @@ add_long_err_at :: SrcSpan -> TcRnMessageDetailed -> TcRn ()
 add_long_err_at loc msg = mk_long_err_at loc msg >>= reportDiagnostic
   where
     mk_long_err_at :: SrcSpan -> TcRnMessageDetailed -> TcRn (MsgEnvelope TcRnMessage)
-    mk_long_err_at loc msg
+    mk_long_err_at loc' msg'
       = do { name_ppr_ctx <- getNamePprCtx ;
              unit_state <- hsc_units <$> getTopEnv ;
-             return $ mkErrorMsgEnvelope loc name_ppr_ctx
-                    $ TcRnMessageWithInfo unit_state msg
+             return $ mkErrorMsgEnvelope loc' name_ppr_ctx
+                    $ TcRnMessageWithInfo unit_state msg'
                     }
 
 mkTcRnMessage :: SrcSpan
@@ -2087,18 +2087,18 @@ tidyErrCtxt env ctxts
  where
    go :: Bool -> Int -> TidyEnv -> ErrCtxtStack -> TcM ErrCtxtStack
    go _ _ _ [] = return []
-   go dbg n env (ctxt : ctxts)
+   go dbg n env'' (ctxt : ctxts')
      | isHsCtxtLandmark ctxt
-     = do { (env', msg) <- liftZonkM $ zonkTidyHsCtxt env ctxt
-          ; rest <- go dbg n env' ctxts
+     = do { (env', msg) <- liftZonkM $ zonkTidyHsCtxt env'' ctxt
+          ; rest <- go dbg n env' ctxts'
           ; return (msg : rest) }
      | n < mAX_CONTEXTS -- Too verbose || dbg
-     = do { (env', msg) <- liftZonkM $ zonkTidyHsCtxt env ctxt
-          ; rest <- go dbg (n+1) env' ctxts
+     = do { (env', msg) <- liftZonkM $ zonkTidyHsCtxt env'' ctxt
+          ; rest <- go dbg (n+1) env' ctxts'
           ; return (msg : rest) }
      | otherwise  -- need to compute this for zonking
-     = do { (env', _) <- liftZonkM $ zonkTidyHsCtxt env ctxt
-          ; go dbg n env' ctxts
+     = do { (env', _) <- liftZonkM $ zonkTidyHsCtxt env'' ctxt
+          ; go dbg n env' ctxts'
           }
 
 
@@ -2301,10 +2301,10 @@ emitHole hole
        ; updTcRef lie_var (`addHoles` unitBag hole) }
 
 emitHoles :: Bag Hole -> TcM ()
-emitHoles holes
-  = do { traceTc "emitHoles" (ppr holes)
+emitHoles holes'
+  = do { traceTc "emitHoles" (ppr holes')
        ; lie_var <- getConstraintVar
-       ; updTcRef lie_var (`addHoles` holes) }
+       ; updTcRef lie_var (`addHoles` holes') }
 
 emitNotConcreteError :: NotConcreteError -> TcM ()
 emitNotConcreteError err
@@ -2533,8 +2533,8 @@ setLocalRdrEnv rdr_env thing_inside
 -}
 
 mkIfLclEnv :: Module -> SDoc -> IsBootInterface -> IfLclEnv
-mkIfLclEnv mod loc boot
-                   = IfLclEnv { if_mod     = mod,
+mkIfLclEnv mod' loc boot
+                   = IfLclEnv { if_mod     = mod',
                                 if_loc     = loc,
                                 if_boot    = boot,
                                 if_nsubst  = Nothing,
@@ -2595,15 +2595,15 @@ initIfaceCheck doc hsc_env do_this
       initTcRnIf IfaceTag hsc_env gbl_env () do_this
 
 initIfaceLcl :: Module -> SDoc -> IsBootInterface -> IfL a -> IfM lcl a
-initIfaceLcl mod loc_doc hi_boot_file thing_inside
-  = setLclEnv (mkIfLclEnv mod loc_doc hi_boot_file) thing_inside
+initIfaceLcl mod' loc_doc hi_boot_file thing_inside
+  = setLclEnv (mkIfLclEnv mod' loc_doc hi_boot_file) thing_inside
 
 -- | Initialize interface typechecking, but with a 'NameShape'
 -- to apply when typechecking top-level 'OccName's (see
 -- 'lookupIfaceTop')
 initIfaceLclWithSubst :: Module -> SDoc -> IsBootInterface -> NameShape -> IfL a -> IfM lcl a
-initIfaceLclWithSubst mod loc_doc hi_boot_file nsubst thing_inside
-  = setLclEnv ((mkIfLclEnv mod loc_doc hi_boot_file) { if_nsubst = Just nsubst }) thing_inside
+initIfaceLclWithSubst mod' loc_doc hi_boot_file nsubst thing_inside
+  = setLclEnv ((mkIfLclEnv mod' loc_doc hi_boot_file) { if_nsubst = Just nsubst }) thing_inside
 
 getIfModule :: IfL Module
 getIfModule = do { env <- getLclEnv; return (if_mod env) }

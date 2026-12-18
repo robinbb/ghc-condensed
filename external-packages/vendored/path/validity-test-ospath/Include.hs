@@ -2,7 +2,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeApplications #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- | Test suite.
 module PLATFORM_NAME where

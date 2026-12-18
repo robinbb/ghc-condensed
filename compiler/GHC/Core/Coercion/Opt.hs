@@ -356,7 +356,7 @@ opt_co4' opts env sym rep r (SymCo co)  = opt_co4 opts env (flipSwap sym) rep r 
   -- which treat their left and right sides differently. We don't want to
   -- exchange them.
 
-opt_co4' opts env sym rep r g@(TyConAppCo _r tc cos)
+opt_co4' opts env sym rep r g@(TyConAppCo _r tc cos')
   = assert (r == _r) $
     case (rep, r) of
       (True, Nominal) ->
@@ -364,15 +364,15 @@ opt_co4' opts env sym rep r g@(TyConAppCo _r tc cos)
                      (zipWith3 (opt_co3 opts env sym)
                                (map Just (tyConRoleListRepresentational tc))
                                (repeat Nominal)
-                               cos)
+                               cos')
       (False, Nominal) ->
-        mkTyConAppCo Nominal tc (map (opt_co4 opts env sym False Nominal) cos)
+        mkTyConAppCo Nominal tc (map (opt_co4 opts env sym False Nominal) cos')
       (_, Representational) ->
                       -- must use opt_co2 here, because some roles may be P
                       -- See Note [Optimising coercion optimisation]
         mkTyConAppCo r tc (zipWith (opt_co2 opts env sym)
                                    (tyConRoleListRepresentational tc)  -- the current roles
-                                   cos)
+                                   cos')
       (_, Phantom) -> pprPanic "opt_co4 opts sees a phantom!" (ppr g)
 
 opt_co4' opts env sym rep r (AppCo co1 co2)
@@ -417,7 +417,7 @@ opt_co4' opts env sym rep r (CoVarCo cv)
     Pair ty1 ty2 = coVarTypes cv1
 
     cv1 = case lookupInScope (lcInScopeSet env) cv of
-             Just cv1 -> cv1
+             Just cv1' -> cv1'
              Nothing  -> warnPprTrace True
                           "opt_co: not in scope"
                           (ppr cv $$ ppr env)
@@ -427,7 +427,7 @@ opt_co4' opts env sym rep r (CoVarCo cv)
 opt_co4' _ _ _ _ _ (HoleCo h)
   = pprPanic "opt_univ opts fell into a hole" (ppr h)
 
-opt_co4' opts env sym rep r (AxiomCo con cos)
+opt_co4' opts env sym rep r (AxiomCo con cos')
     -- Do *not* push sym inside top-level axioms
     -- e.g. if g is a top-level axiom
     --   g a : f a ~ a
@@ -439,7 +439,7 @@ opt_co4' opts env sym rep r (AxiomCo con cos)
                        -- See Note [Optimising coercion optimisation]
     AxiomCo con (zipWith (opt_co2 opts env NotSwapped)
                          (coAxiomRuleArgRoles con)
-                         cos)
+                         cos')
       -- Note that the_co does *not* have sym pushed into it
 
 opt_co4' opts env sym rep r (UnivCo { uco_prov = prov, uco_lty = t1
@@ -480,7 +480,7 @@ opt_co4' opts env sym rep r (LRCo lr co)
     co' = opt_co4 opts env sym False Nominal co
 
     pick_lr CLeft  (l, _) = l
-    pick_lr CRight (_, r) = r
+    pick_lr CRight (_, r') = r'
 
 {-
 Note [Forall over coercion]
@@ -524,12 +524,12 @@ opt_co4' opts env sym rep r (InstCo fun_co arg_co)
     -- k_co    :: k1 ~ k2
     -- body_co :: t1 ~ t2
     -- arg_co  :: (s1:k1) ~ (s2:k2)
-  , let arg_co'  = opt_co4 opts env NotSwapped False Nominal arg_co
+  , let arg_co''  = opt_co4 opts env NotSwapped False Nominal arg_co
                   -- Do /not/ push Sym into the arg_co, hence sym=False
                   -- see (LC2) of Note [The LiftingContext in optCoercion]
         k_co' = opt_co4 opts env NotSwapped False Nominal k_co
-        s2'   = coercionRKind arg_co'
-        tv_co = mk_coherence_right_co Nominal s2' (mkSymCo k_co') arg_co'
+        s2'   = coercionRKind arg_co''
+        tv_co = mk_coherence_right_co Nominal s2' (mkSymCo k_co') arg_co''
                    -- mkSymCo kind_co :: k2 ~ k1
                    -- tv_co   :: (s1 :: k1) ~ (((s2 :: k2) |> (sym kind_co)) :: k1)
   = opt_co4 opts (extendLiftingContext env tv tv_co) sym rep r body_co
@@ -636,7 +636,7 @@ mkDeepSymCo = go
     -- Straightforward cases
     go (SymCo co)                                 = co
     go co@(UnivCo { uco_lty = t1, uco_rty = t2 }) = co { uco_lty = t2, uco_rty = t1 }
-    go (TyConAppCo r tc cos)                      = TyConAppCo r tc $ map go cos
+    go (TyConAppCo r tc cos')                      = TyConAppCo r tc $ map go cos'
     go (AppCo co1 co2)                            = AppCo (go co1) (go co2)
     go (FunCo r afl afr cow co1 co2)              = FunCo r afr afl (go cow) (go co1) (go co2)
     go (TransCo co1 co2)                          = TransCo (go co2) (go co1)
@@ -1502,8 +1502,8 @@ isAxiomCo_maybe :: Coercion -> Maybe (SwapFlag, CoAxiomRule, [Coercion])
 -- We don't expect to see nested SymCo; and that lets us write a simple,
 -- non-recursive function. (If we see a nested SymCo we'll just fail,
 -- which is ok.)
-isAxiomCo_maybe (SymCo (AxiomCo ax cos)) = Just (IsSwapped,  ax, cos)
-isAxiomCo_maybe (AxiomCo ax cos)         = Just (NotSwapped, ax, cos)
+isAxiomCo_maybe (SymCo (AxiomCo ax cos')) = Just (IsSwapped,  ax, cos')
+isAxiomCo_maybe (AxiomCo ax cos')         = Just (NotSwapped, ax, cos')
 isAxiomCo_maybe _                        = Nothing
 
 matchNewtypeBranch :: SwapFlag -- IsSwapped = match LHS, NotSwapped = match RHS

@@ -104,7 +104,7 @@ lhsExprType (L _ e) = hsExprType e
 
 -- | Compute the 'Type' of an @'HsExpr' 'GhcTc'@ in a pure fashion.
 hsExprType :: HsExpr GhcTc -> Type
-hsExprType (HsVar _ (L _ id)) = idType id
+hsExprType (HsVar _ (L _ id')) = idType id'
 hsExprType (HsOverLabel v _) = dataConCantHappen v
 hsExprType (HsIPVar v _) = dataConCantHappen v
 hsExprType (HsOverLit _ lit) = overLitType lit
@@ -160,7 +160,7 @@ hsExprType (XExpr (ExpandedThingTc (HSE _ e)))  = lhsExprType e
 hsExprType (XExpr (ConLikeTc con)) = conLikeType con
 hsExprType (XExpr (HsTick _ e)) = lhsExprType e
 hsExprType (XExpr (HsBinTick _ _ e)) = lhsExprType e
-hsExprType (XExpr (HsRecSelTc (FieldOcc _ id))) = idType (unLoc id)
+hsExprType (XExpr (HsRecSelTc (FieldOcc _ id'))) = idType (unLoc id')
 
 arithSeqInfoType :: ArithSeqInfo GhcTc -> Type
 arithSeqInfoType asi = mkListTy $ case asi of
@@ -215,7 +215,7 @@ hsWrapperType wrap ty = prTypeType $ go wrap (ty,[])
     go (WpEvLam v)        = liftPRType $ mkInvisFunTy (idType v)
     go (WpEvApp _)        = liftPRType $ funResultTy
     go (WpTyLam tv)       = liftPRType $ mkForAllTy (Bndr tv Inferred)
-    go (WpTyApp ta)       = \(ty,tas) -> (ty, ta:tas)
+    go (WpTyApp ta)       = \(ty',tas) -> (ty', ta:tas)
     go (WpLet _)          = id
 
 matchGroupTcType :: MatchGroupTc -> Type

@@ -23,7 +23,7 @@ itiap i f arr =
         return arr)
 
 itrap :: Constructed a => ((Int,Int),(Int,Int)) -> (a->a) -> IndTree s a -> IndTree s a
-itrap ((i,k),(j,l)) f arr = runST (itrap' i k)
+itrap ((i0,k0),(j,l)) f arr = runST (itrap' i0 k0)
         where
         itrap' i k = if k > l then return arr
                      else (itrapsnd i k >>
@@ -35,11 +35,11 @@ itrap ((i,k),(j,l)) f arr = runST (itrap' i k)
 
 itrapstate :: Constructed b => ((Int,Int),(Int,Int)) -> (a->b->(a,b)) -> ((Int,Int)->c->a) ->
                 (a->c) -> c -> IndTree s b -> (c, IndTree s b)
-itrapstate ((i,k),(j,l)) f c d s arr = runST(itrapstate' i k s)
+itrapstate ((i0,k0),(j,l)) f c d s0 arr = runST(itrapstate' i0 k0 s0)
         where
         itrapstate' i k s = if k > l then return (s,arr)
-                            else (itrapstatesnd i k s >>= \(s,_arr) ->
-                                itrapstate' i (k+1) s)
+                            else (itrapstatesnd i k s >>= \(s',_arr) ->
+                                itrapstate' i (k+1) s')
         itrapstatesnd i k s = if i > j then return (s,arr)
                             else (readSTArray arr (i,k) >>= \val ->
                                let (newstate, newval) = f (c (i,k) s) val

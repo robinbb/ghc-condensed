@@ -321,7 +321,7 @@ stretchZipWith p z f (x:xs) ys
   | p x       = f x z : stretchZipWith p z f xs ys
   | otherwise = case ys of
                 []     -> []
-                (y:ys) -> f x y : stretchZipWith p z f xs ys
+                (y:ys') -> f x y : stretchZipWith p z f xs ys'
 
 mapFst :: Functor f => (a->c) -> f(a,b) -> f(c,b)
 mapSnd :: Functor f => (b->c) -> f(a,b) -> f(a,c)
@@ -584,12 +584,12 @@ transitiveClosure :: (a -> [a])         -- Successor function
                   -> [a]
                   -> [a]                -- The transitive closure
 
-transitiveClosure succ eq xs
+transitiveClosure succ' eq xs
  = go [] xs
  where
    go done []                      = done
-   go done (x:xs) | x `is_in` done = go done xs
-                  | otherwise      = go (x:done) (succ x ++ xs)
+   go done (x:xs') | x `is_in` done = go done xs'
+                  | otherwise      = go (x:done) (succ' x ++ xs')
 
    _ `is_in` []                 = False
    x `is_in` (y:ys) | eq x y    = True
@@ -647,7 +647,7 @@ all3Prefix p = foldr k z
   where
     k :: a -> ([b] -> [c] -> Bool) -> [b] -> [c] -> Bool
     k x go ys' zs' = case (ys',zs') of
-      (y:ys'',z:zs'') -> p x y z && go ys'' zs''
+      (y:ys'',z':zs'') -> p x y z' && go ys'' zs''
       _ -> False
     z :: [b] -> [c] -> Bool
     z _ _ = True
@@ -716,7 +716,7 @@ dropTail :: Int -> [a] -> [a]
 dropTail n xs
   = go (drop n xs) xs
   where
-    go (_:ys) (x:xs) = x : go ys xs
+    go (_:ys) (x:xs') = x : go ys xs'
     go _      _      = []  -- Stop when ys runs out
                            -- It'll always run out before xs does
 
@@ -768,12 +768,12 @@ snocView = fmap go . nonEmpty
     go :: NonEmpty a -> ([a],a)
     go (x:|xs) = case nonEmpty xs of
         Nothing -> ([],x)
-        Just xs -> case go xs of !(xs', x') -> (x:xs', x')
+        Just xs'' -> case go xs'' of !(xs', x') -> (x:xs', x')
 
 split :: Char -> String -> [String]
 split c s = case rest of
                 []     -> [chunk]
-                _:rest -> chunk : split c rest
+                _:rest' -> chunk : split c rest'
   where (chunk, rest) = break (==c) s
 
 -- | Convert a word to title case by capitalising the first letter
@@ -1000,8 +1000,8 @@ looksLikeModuleName :: String -> Bool
 looksLikeModuleName [] = False
 looksLikeModuleName (c:cs) = isUpper c && go cs
   where go [] = True
-        go ('.':cs) = looksLikeModuleName cs
-        go (c:cs)   = (isAlphaNum c || c == '_' || c == '\'') && go cs
+        go ('.':cs') = looksLikeModuleName cs'
+        go (c':cs'')   = (isAlphaNum c' || c' == '_' || c' == '\'') && go cs''
 
 -- Similar to 'parse' for Distribution.Package.PackageName,
 -- but we don't want to depend on Cabal.
@@ -1052,8 +1052,8 @@ readSignificandExponentPair__ r = do
      let pair = (n, toInteger (k - d))
      return (pair, t)
  where
-     readFix r = do
-        (ds,s)  <- lexDecDigits r
+     readFix r' = do
+        (ds,s)  <- lexDecDigits r'
         (ds',t) <- lexDotDigits s
         return (read (toList ds++ds'), length ds', t)
 
@@ -1066,9 +1066,9 @@ readSignificandExponentPair__ r = do
      readExp' s       = readDec s
 
      readDec s = do
-        (ds,r) <- nonnull isDigit s
+        (ds,r'') <- nonnull isDigit s
         return (foldl1 (\n d -> n * 10 + d) [ ord d - ord '0' | d <- ds ],
-                r)
+                r'')
 
      lexDecDigits = nonnull isDigit
 
@@ -1153,9 +1153,9 @@ readHexRational__ ('0' : x : rest)
   step  base n d  = base * n + fromIntegral (digitToInt d)
 
   span' _ xs@[]         =  (xs, xs)
-  span' p xs@(x:xs')
-            | x == '_'  = span' p xs'   -- skip "_"  (#14473)
-            | p x       =  let (ys,zs) = span' p xs' in (x:ys,zs)
+  span' p xs@(x'':xs')
+            | x'' == '_'  = span' p xs'   -- skip "_"  (#14473)
+            | p x''       =  let (ys,zs) = span' p xs' in (x'':ys,zs)
             | otherwise =  ([],xs)
 
 readHexRational__ _ = Nothing
@@ -1219,9 +1219,9 @@ readHexSignificandExponentPair__ ('0' : x : rest)
   step  base n d  = base * n + fromIntegral (digitToInt d)
 
   span' _ xs@[]         =  (xs, xs)
-  span' p xs@(x:xs')
-            | x == '_'  = span' p xs'   -- skip "_"  (#14473)
-            | p x       =  let (ys,zs) = span' p xs' in (x:ys,zs)
+  span' p xs@(x'':xs')
+            | x'' == '_'  = span' p xs'   -- skip "_"  (#14473)
+            | p x''       =  let (ys,zs) = span' p xs' in (x'':ys,zs)
             | otherwise =  ([],xs)
 
 readHexSignificandExponentPair__ _ = Nothing
@@ -1290,11 +1290,11 @@ withAtomicRename targetFile f = do
 -- string is returned in the first component (and the second one is just
 -- empty).
 splitLongestPrefix :: String -> (Char -> Bool) -> (String,String)
-splitLongestPrefix str pred = case r_pre of
+splitLongestPrefix str pred'' = case r_pre of
     [] -> (str,           [])
     _:r_pre' -> (reverse r_pre', reverse r_suf)
                            -- 'tail' drops the char satisfying 'pred'
-  where (r_suf, r_pre) = break pred (reverse str)
+  where (r_suf, r_pre) = break pred'' (reverse str)
 
 escapeSpaces :: String -> String
 escapeSpaces = foldr (\c s -> if isSpace c then '\\':c:s else c:s) ""

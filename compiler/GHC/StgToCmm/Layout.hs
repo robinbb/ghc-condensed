@@ -512,10 +512,10 @@ mkVirtHeapOffsetsWithPadding profile header things =
         !new_bytes_so_far = start + sizeB
         field_off = FieldOff (NonVoid thing) final_offset
 
-        with_padding field_off
-            | padding == 0 = [field_off]
+        with_padding field_off'
+            | padding == 0 = [field_off']
             | otherwise    = [ Padding padding (hdr_bytes + bytes_so_far)
-                             , field_off
+                             , field_off'
                              ]
 
 -- | Flatten a list of @'FieldOffOrPadding' StgArg@ into a list of @NonVoid StgArg@
@@ -673,15 +673,15 @@ emitClosureProcAndInfoTable top_lvl bndr lf_info info_tbl args body
         -- Bind the binder itself, but only if it's not a top-level
         -- binding. We need non-top let-bindings to refer to the
         -- top-level binding, which this binding would incorrectly shadow.
-        ; node <- if top_lvl then return $ idToReg platform (NonVoid bndr)
+        ; node' <- if top_lvl then return $ idToReg platform (NonVoid bndr)
                   else bindToReg (NonVoid bndr) lf_info
         ; let node_points = nodeMustPointToIt profile lf_info
         ; arg_regs <- bindArgsToRegs args
-        ; let args' = if node_points then (node : arg_regs) else arg_regs
+        ; let args' = if node_points then (node' : arg_regs) else arg_regs
               conv  = if nodeMustPointToIt profile lf_info then NativeNodeCall
                                                           else NativeDirectCall
               (offset, _, _) = mkCallEntry profile conv args' []
-        ; emitClosureAndInfoTable (profilePlatform profile) info_tbl conv args' $ body (offset, node, arg_regs)
+        ; emitClosureAndInfoTable (profilePlatform profile) info_tbl conv args' $ body (offset, node', arg_regs)
         }
 
 -- Data constructors need closures, but not with all the argument handling

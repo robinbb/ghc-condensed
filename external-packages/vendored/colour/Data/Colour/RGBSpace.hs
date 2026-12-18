@@ -65,26 +65,26 @@ import Data.Colour.SRGB.Linear
 
 -- |Returns 'True' if the given colour lies inside the given gamut.
 inGamut :: (Ord a, Fractional a) => RGBGamut -> Colour a -> Bool
-inGamut gamut c = r && g && b
+inGamut gamut' c = r && g && b
  where
   test x = 0 <= x && x <= 1
-  RGB r g b = fmap test (toRGBUsingGamut gamut c)
+  RGB r g b = fmap test (toRGBUsingGamut gamut' c)
 
 rtf :: (Fractional b, Real a) => [[a]] -> [[b]]
 rtf = map (map realToFrac)
 
 rgbUsingGamut :: (Fractional a) => RGBGamut -> a -> a -> a -> Colour a
-rgbUsingGamut gamut r g b = rgb r0 g0 b0
+rgbUsingGamut gamut' r g b = rgb r0 g0 b0
  where
-  matrix = rtf $ matrixMult (xyz2rgb sRGBGamut) (rgb2xyz gamut)
-  (r0, g0, b0) = case mult matrix [r,g,b] of { [r0,g0,b0] -> (r0, g0, b0); _ -> error "rgbUsingGamut: unexpected value" }
+  matrix = rtf $ matrixMult (xyz2rgb sRGBGamut) (rgb2xyz gamut')
+  (r0, g0, b0) = case mult matrix [r,g,b] of { [r0',g0',b0'] -> (r0', g0', b0'); _ -> error "rgbUsingGamut: unexpected value" }
 
 toRGBUsingGamut :: (Fractional a) => RGBGamut -> Colour a -> RGB a
-toRGBUsingGamut gamut c = RGB r g b
+toRGBUsingGamut gamut' c = RGB r g b
  where
   RGB r0 g0 b0 = toRGB c
-  matrix = rtf $ matrixMult (xyz2rgb gamut) (rgb2xyz sRGBGamut)
-  (r, g, b) = case mult matrix [r0,g0,b0] of { [r,g,b] -> (r, g, b); _ -> error "toRGBUsingGamut: unexpected value" }
+  matrix = rtf $ matrixMult (xyz2rgb gamut') (rgb2xyz sRGBGamut)
+  (r, g, b) = case mult matrix [r0,g0,b0] of { [r',g',b'] -> (r', g', b'); _ -> error "toRGBUsingGamut: unexpected value" }
 
 -- |A 'transfer' function is a function that typically translates linear
 -- colour space coordinates into non-linear coordinates.
@@ -142,7 +142,7 @@ mkRGBSpace = RGBSpace
 
 -- |Produce a linear colour space from an 'RGBGamut'.
 linearRGBSpace :: (Num a) => RGBGamut -> RGBSpace a
-linearRGBSpace gamut = RGBSpace gamut mempty
+linearRGBSpace gamut' = RGBSpace gamut' mempty
 
 -- |Create a 'Colour' from red, green, and blue coordinates given in a
 -- general 'RGBSpace'.

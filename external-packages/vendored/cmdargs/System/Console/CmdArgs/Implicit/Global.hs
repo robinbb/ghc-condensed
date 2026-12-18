@@ -50,7 +50,7 @@ collapse x | length ms == 1 = (snd $ maybe (error "head: empty list") NE.head (N
                 {modeNames=[progProgram x], modeGroupModes=grouped, modeHelp=progHelp x}
     where
         grouped = Group (pick Nothing) [] [(g, pick $ Just g) | g <- nub $ mapMaybe (modeGroup . fst) ms]
-        pick x = [m | (m_,m) <- ms, modeGroup m_ == x]
+        pick x' = [m | (m_,m) <- ms, modeGroup m_ == x']
 
         ms = map (id &&& collapseMode) $ progModes x
         auto = [m | (m_,m) <- ms, modeDefault m_]
@@ -59,7 +59,7 @@ collapse x | length ms == 1 = (snd $ maybe (error "head: empty list") NE.head (N
 -- | A mode devoid of all it's contents
 emptyMode :: Mode (CmdArgs Any) -> Mode (CmdArgs Any)
 emptyMode x = x
-    {modeCheck = \x -> if cmdArgsHasValue x then Left "No mode given and no default mode" else Right x
+    {modeCheck = \x' -> if cmdArgsHasValue x' then Left "No mode given and no default mode" else Right x'
     ,modeGroupFlags = groupUncommonDelete $ modeGroupFlags x
     ,modeArgs=([],Nothing), modeHelpSuffix=[]}
 
@@ -67,27 +67,27 @@ emptyMode x = x
 zeroMode :: Mode (CmdArgs Any) -> Mode (CmdArgs Any)
 zeroMode x = x
     {modeGroupFlags = groupUncommonHide $ modeGroupFlags x
-    ,modeArgs = let zeroArg x = x{argType=""} in map zeroArg *** fmap zeroArg $ modeArgs x
+    ,modeArgs = let zeroArg x' = x'{argType=""} in map zeroArg *** fmap zeroArg $ modeArgs x
     ,modeHelpSuffix=[]}
 
 
 collapseMode :: Mode_ -> Mode (CmdArgs Any)
 collapseMode x =
     applyFixups (map flagFixup $ modeFlags_ x) $
-    collapseArgs [x | x@Arg_{} <- modeFlags_ x] $
-    collapseFlags [x | x@Flag_{} <- modeFlags_ x] $
+    collapseArgs [x' | x'@Arg_{} <- modeFlags_ x] $
+    collapseFlags [x'' | x''@Flag_{} <- modeFlags_ x] $
     modeMode x
 
 
 applyFixups :: [Fixup] -> Mode (CmdArgs Any) -> Mode (CmdArgs Any)
-applyFixups xs m = m{modeCheck = either Left (Right . fmap fix) . modeCheck m}
-    where fix a = foldr ($) a [x | Fixup x <- xs]
+applyFixups xs m = m{modeCheck = either Left (Right . fmap fix') . modeCheck m}
+    where fix' a = foldr ($) a [x | Fixup x <- xs]
 
 
 collapseFlags :: [Flag_] -> Mode (CmdArgs Any) -> Mode (CmdArgs Any)
 collapseFlags xs x = x{modeGroupFlags = Group (pick Nothing) [] [(g, pick $ Just g) | g <- groups]}
     where
-        pick x = map flagFlag' $ filter ((==) x . flagGroup') xs
+        pick x' = map flagFlag' $ filter ((==) x' . flagGroup') xs
         groups = nub $ mapMaybe flagGroup' xs
 
 
@@ -97,36 +97,36 @@ collapseArgs xs x = x{modeCheck=chk, modeArgs = ([], Just $ flagArg upd hlp)}
     where
         argUpd = argValue . flagArg_'
 
-        (ord,rep) = orderArgs xs
-        mn = length $ dropWhile (isJust . flagArgOpt') $ reverse ord
+        (ord',rep) = orderArgs xs
+        mn = length $ dropWhile (isJust . flagArgOpt') $ reverse ord'
 
         chk v | not $ cmdArgsHasValue v = Right v
               | n < mn = Left $ "Requires at least " ++ show mn ++ " arguments, got " ++ show n
-              | otherwise = foldl f (addOptArgs n v) (drop n ord)
+              | otherwise = foldl f (addOptArgs n v) (drop n ord')
             where n = getArgsSeen v
-                  f (Right v) arg = argUpd arg (fromJust $ flagArgOpt' arg) v
-                  f x _ = x
+                  f (Right v') arg = argUpd arg (fromJust $ flagArgOpt' arg) v'
+                  f x' _ = x'
 
         -- if we have repeating args which is also opt, translate that here
         addOptArgs n v
-            | Just x <- rep, Just o <- flagArgOpt' x, Just n <= findIndex (isNothing . flagArgPos') (ord ++ [x]) = argUpd x o v
+            | Just x'' <- rep, Just o <- flagArgOpt' x'', Just n <= findIndex (isNothing . flagArgPos') (ord' ++ [x'']) = argUpd x'' o v
             | otherwise = Right v
 
-        hlp = unwords $ a ++ map (\x -> "["++x++"]") b
-            where (a,b) = splitAt mn $ map (argType . flagArg_') $ ord ++ maybeToList rep
+        hlp = unwords $ a ++ map (\x1 -> "["++x1++"]") b
+            where (a,b) = splitAt mn $ map (argType . flagArg_') $ ord' ++ maybeToList rep
 
-        upd s v | n < length ord = argUpd (ord !! n) s v2
-                | Just x <- rep = argUpd x s v2
-                | otherwise = Left $ "expected at most " ++ show (length ord)
+        upd s v | n < length ord' = argUpd (ord' !! n) s v2
+                | Just x2 <- rep = argUpd x2 s v2
+                | otherwise = Left $ "expected at most " ++ show (length ord')
             where n = getArgsSeen v
                   v2 = incArgsSeen v
 
 
 -- return the arguments in order, plus those at the end
 orderArgs :: [Flag_] -> ([Flag_], Maybe Flag_)
-orderArgs args = (f 0 ord, listToMaybe rep)
+orderArgs args = (f 0 ord', listToMaybe rep)
     where
-        (rep,ord) = span (isNothing . flagArgPos') $ sortBy (compare `on` flagArgPos') args
+        (rep,ord') = span (isNothing . flagArgPos') $ sortBy (compare `on` flagArgPos') args
         f _ [] = []
         f i (x:xs) = case fromJust (flagArgPos' x) `compare` i of
             LT -> f i xs
@@ -183,7 +183,7 @@ extraFlags p = p{progModes = map f $ progModes p}
                         | Just v <- [progNumericVersionOutput p]] ++
                   changeBuiltin_ (fst $ progVerbosityArgs p) (wrap loud) ++
                   changeBuiltin_ (snd $ progVerbosityArgs p) (wrap quiet)
-          (loud, quiet) = case flagsVerbosity verb of { [loud,quiet] -> (loud, quiet); _ -> error "extraFlags: unexpected value" }
+          (loud, quiet) = case flagsVerbosity verb of { [loud',quiet'] -> (loud', quiet'); _ -> error "extraFlags: unexpected value" }
           vers x = x{cmdArgsVersion = Just $ unlines $ progVersionOutput p}
           verb v x = x{cmdArgsVerbosity = Just v}
 
@@ -229,20 +229,20 @@ setReform f m = m{modeReform = f, modeGroupModes = fmap (setReform f) $ modeGrou
 assignNames :: Prog_ -> Prog_
 assignNames x = x{progModes = map f $ namesOn fromMode toMode $ progModes x}
     where
-        fromMode x = Names (modeNames $ modeMode x) [asName $ ctor $ cmdArgsValue $ modeValue $ modeMode x | not $ modeExplicit x]
-        toMode xs x = x{modeMode = (modeMode x){modeNames=["["++maybe (error "head: empty list") NE.head (NE.nonEmpty xs)++"]" | modeDefault x] ++ xs}}
+        fromMode x' = Names (modeNames $ modeMode x') [asName $ ctor $ cmdArgsValue $ modeValue $ modeMode x' | not $ modeExplicit x']
+        toMode xs x'' = x''{modeMode = (modeMode x''){modeNames=["["++maybe (error "head: empty list") NE.head (NE.nonEmpty xs)++"]" | modeDefault x''] ++ xs}}
 
-        fromFlagLong x = Names (flagNames $ flagFlag' x) [asName $ fromMaybe (flagField' x) (flagEnum' x) | not $ flagExplicit' x]
-        fromFlagShort x = Names ns $ nub [take 1 s | not $ flagExplicit' x, all ((/=) 1 . length) ns, s <- ns]
-            where ns = flagNames $ flagFlag' x
-        toFlag xs x@Flag_{} = x{flagFlag = (flagFlag' x){flagNames=xs}}
-        toFlag _ x = error $ "System.Console.CmdArgs.Implicit, unexpected flag: " ++ show x
+        fromFlagLong x1 = Names (flagNames $ flagFlag' x1) [asName $ fromMaybe (flagField' x1) (flagEnum' x1) | not $ flagExplicit' x1]
+        fromFlagShort x2 = Names ns $ nub [take 1 s | not $ flagExplicit' x2, all ((/=) 1 . length) ns, s <- ns]
+            where ns = flagNames $ flagFlag' x2
+        toFlag xs x3@Flag_{} = x3{flagFlag = (flagFlag' x3){flagNames=xs}}
+        toFlag _ x4 = error $ "System.Console.CmdArgs.Implicit, unexpected flag: " ++ show x4
 
-        f x = x{modeFlags_ = rest ++ namesOn fromFlagShort toFlag (namesOn fromFlagLong toFlag flgs)}
-            where (flgs,rest) = partition isFlag_ $ modeFlags_ x
+        f x5 = x5{modeFlags_ = rest ++ namesOn fromFlagShort toFlag (namesOn fromFlagLong toFlag flgs)}
+            where (flgs,rest) = partition isFlag_' $ modeFlags_ x5
 
-        isFlag_ Flag_{} = True
-        isFlag_ _ = False
+        isFlag_' Flag_{} = True
+        isFlag_' _ = False
 
 
 asName s = map (\x -> if x == '_' then '-' else toLower x) $ if maybe (error "last: empty list") NE.last (NE.nonEmpty s) == '_' then maybe (error "init: empty list") NE.init (NE.nonEmpty s) else s

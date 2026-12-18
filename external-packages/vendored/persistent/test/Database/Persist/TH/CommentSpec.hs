@@ -70,7 +70,7 @@ spec = describe "CommentSpec" $ do
 
     describe "fieldComments" $ do
         let
-            nameComments = (\case { [nameComments] -> nameComments; _ -> error "ed: unexpected value" }) $
+            nameComments = (\case { [nameComments'] -> nameComments'; _ -> error "ed: unexpected value" }) $
                 map fieldComments $ entityFields ed
         it "has the right name comments" $ do
             nameComments

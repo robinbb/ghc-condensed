@@ -199,7 +199,7 @@ homeModuleNameInstantiation :: HomeUnit -> ModuleName -> Module
 homeModuleNameInstantiation hu mod_name =
     case lookup mod_name (homeUnitInstantiations hu) of
         Nothing  -> mkHomeModule hu mod_name
-        Just mod -> mod
+        Just mod' -> mod'
 
 -- | Return the module that is used to instantiate the given home module.
 --
@@ -210,8 +210,8 @@ homeModuleNameInstantiation hu mod_name =
 --       the instantiating module of @p:A@ in @p@ is @p:A@.
 --       the instantiating module of @r:A@ in @p@ is @r:A@.
 homeModuleInstantiation :: Maybe HomeUnit -> Module -> Module
-homeModuleInstantiation mhu mod
+homeModuleInstantiation mhu mod'
    | Just hu <- mhu
-   , isHomeModule hu mod = homeModuleNameInstantiation hu (moduleName mod)
-   | otherwise           = mod
+   , isHomeModule hu mod' = homeModuleNameInstantiation hu (moduleName mod')
+   | otherwise           = mod'
 

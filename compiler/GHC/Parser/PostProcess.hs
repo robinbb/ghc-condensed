@@ -226,8 +226,8 @@ mkTyData loc' is_type_data new_or_data cType (L _ (mcxt, tycl_hdr))
   = do { (tc, tparams, fixity, ops, cps, cs) <- checkTyClHdr False tycl_hdr
        ; tyvars <- checkTyVars (ppr new_or_data) equalsDots tc tparams
        ; let anns = annsIn {andd_openp = ops, andd_closep = cps}
-       ; data_cons <- checkNewOrData loc' (unLoc tc) is_type_data new_or_data data_cons
-       ; defn <- mkDataDefn cType mcxt ksig data_cons maybe_deriv anns
+       ; data_cons' <- checkNewOrData loc' (unLoc tc) is_type_data new_or_data data_cons
+       ; defn <- mkDataDefn cType mcxt ksig data_cons' maybe_deriv anns
        ; !cs' <- getCommentsFor loc'
        ; let loc = EpAnn (spanAsAnchor loc') noAnn (cs' Semi.<> cs)
        ; return (L loc (DataDecl { tcdDExt = noExtField,
@@ -321,9 +321,9 @@ mkDataFamInst :: SrcSpan
 mkDataFamInst loc new_or_data cType (mcxt, bndrs, tycl_hdr)
               ksig data_cons (L _ maybe_deriv) anns
   = do { (tc, tparams, fixity, ops, cps, cs) <- checkTyClHdr False tycl_hdr
-       ; data_cons <- checkNewOrData loc (unLoc tc) False new_or_data data_cons
+       ; data_cons' <- checkNewOrData loc (unLoc tc) False new_or_data data_cons
        ; let anns' = anns {andd_openp = ops, andd_closep = cps}
-       ; defn <- mkDataDefn cType mcxt ksig data_cons maybe_deriv anns'
+       ; defn <- mkDataDefn cType mcxt ksig data_cons' maybe_deriv anns'
        ; let loc' = EpAnn (spanAsAnchor loc) noAnn cs
        ; return (L loc' (DataFamInstD noExtField (DataFamInstDecl
                   (FamEqn { feqn_ext    = ([], [], noEpTok)
@@ -581,15 +581,15 @@ getMonoBind (L loc1 (FunBind { fun_id = fun_id1@(L _ f1)
        ((L loc2 (ValD _ (FunBind { fun_id = (L _ f2)
                                  , fun_matches =
                                     MG { mg_alts = (L _ [L lm2 mtchs2]) } })))
-         : binds) _
+         : binds') _
         | f1 == f2 =
           let (loc2', lm2') = transferAnnsA loc2 lm2
           in go (L lm2' mtchs2 : mtchs)
-                        (combineSrcSpansA loc loc2') binds []
-    go mtchs loc (doc_decl@(L loc2 (DocD {})) : binds) doc_decls
+                        (combineSrcSpansA loc loc2') binds' []
+    go mtchs loc (doc_decl@(L loc2 (DocD {})) : binds'') doc_decls
         = let doc_decls' = doc_decl : doc_decls
-          in go mtchs (combineSrcSpansA loc loc2) binds doc_decls'
-    go mtchs loc binds doc_decls
+          in go mtchs (combineSrcSpansA loc loc2) binds'' doc_decls'
+    go mtchs loc binds1 doc_decls
         = let
             L llm last_m = NE.head (expectNonEmpty mtchs) -- Guaranteed at least one
             (llm',loc') = transferAnnsOnlyA llm loc -- Keep comments, transfer trailing
@@ -599,7 +599,7 @@ getMonoBind (L loc1 (FunBind { fun_id = fun_id1@(L _ f1)
             (lfm', loc'') = transferCommentsOnlyA lfm loc'
           in
             ( L loc'' (makeFunBind fun_id1 (mkLocatedList $ (L lfm' first_m:NE.tail (expectNonEmpty matches'))) noAnn)
-              , (reverse doc_decls) ++ binds)
+              , (reverse doc_decls) ++ binds1)
         -- Reverse the final matches, to get it back in the right order
         -- Do the same thing with the trailing doc comments
 
@@ -721,11 +721,11 @@ mkPatSynMatchGroup (L loc patsyn_name) (L ld (decls, _, ann)) =
        ; when (null matches) (wrongNumberErr (locA loc))
        ; return $ mkMatchGroup FromSource ann (L ld matches) }
   where
-    fromDecl (L loc decl@(ValD _ (PatBind _
+    fromDecl (L loc' decl@(ValD _ (PatBind _
                          pat@(L _ (ConPat _conAnn ln@(L _ name) details))
                                _ rhs))) =
         do { unless (name == patsyn_name) $
-               wrongNameBindingErr (locA loc) decl
+               wrongNameBindingErr (locA loc') decl
            -- conAnn should only be AnnOpenP, AnnCloseP, so the rest should be empty
            ; let ann_fun = mk_ann_funrhs [] []
            ; match <- case details of
@@ -750,20 +750,20 @@ mkPatSynMatchGroup (L loc patsyn_name) (L ld (decls, _, ann)) =
                                    , mc_strictness = NoSrcStrict
                                    , mc_an = ann_fun }
 
-               RecCon{} -> recordPatSynErr (locA loc) pat
-           ; return $ L loc match }
-    fromDecl (L loc decl) = extraDeclErr (locA loc) decl
+               RecCon{} -> recordPatSynErr (locA loc') pat
+           ; return $ L loc' match }
+    fromDecl (L loc'' decl) = extraDeclErr (locA loc'') decl
 
-    extraDeclErr loc decl =
-        addFatalError $ mkPlainErrorMsgEnvelope loc $
+    extraDeclErr loc1 decl =
+        addFatalError $ mkPlainErrorMsgEnvelope loc1 $
           (PsErrNoSingleWhereBindInPatSynDecl patsyn_name decl)
 
-    wrongNameBindingErr loc decl =
-      addFatalError $ mkPlainErrorMsgEnvelope loc $
+    wrongNameBindingErr loc2 decl =
+      addFatalError $ mkPlainErrorMsgEnvelope loc2 $
           (PsErrInvalidWhereBindInPatSynDecl patsyn_name decl)
 
-    wrongNumberErr loc =
-      addFatalError $ mkPlainErrorMsgEnvelope loc $
+    wrongNumberErr loc3 =
+      addFatalError $ mkPlainErrorMsgEnvelope loc3 $
         (PsErrEmptyWhereInPatSynDecl patsyn_name)
 
 recordPatSynErr :: SrcSpan -> LPat GhcPs -> P a
@@ -1019,12 +1019,12 @@ mkRuleBndrs ann tvbs tmbs
               , rb_tmvs = fmap (fmap cvt_tm) tmbs }
   where
     -- cvt_tm turns RuleTyTmVars into RuleBnrs - this is straightforward
-    cvt_tm (RuleTyTmVar ann v Nothing)    = RuleBndr ann v
-    cvt_tm (RuleTyTmVar ann v (Just sig)) = RuleBndrSig ann v (mkHsPatSigType noAnn sig)
+    cvt_tm (RuleTyTmVar ann' v Nothing)    = RuleBndr ann' v
+    cvt_tm (RuleTyTmVar ann'' v (Just sig)) = RuleBndrSig ann'' v (mkHsPatSigType noAnn sig)
 
     -- cvt_tv turns RuleTyTmVars into HsTyVarBndrs - this is more interesting
-    cvt_tv (L l (RuleTyTmVar ann v msig))
-          = L (l2l l) (HsTvb ann () (HsBndrVar noExtField v) (cvt_sig msig))
+    cvt_tv (L l (RuleTyTmVar ann1 v msig))
+          = L (l2l l) (HsTvb ann1 () (HsBndrVar noExtField v) (cvt_sig msig))
     cvt_sig Nothing    = HsBndrNoKind noExtField
     cvt_sig (Just sig) = HsBndrKind   noExtField sig
 
@@ -1104,7 +1104,7 @@ checkTyClHdr :: Bool               -- True  <=> class header
 checkTyClHdr is_cls ty
   = goL emptyComments ty [] [] [] Prefix
   where
-    goL cs (L l ty) acc ops cps fix = go cs l ty acc ops cps fix
+    goL cs (L l ty') acc ops cps fix = go cs l ty' acc ops cps fix
 
     go cs l (HsTyVar _ _ ltc@(L _ tc)) acc ops cps fix
       | isRdrTc tc               = return (ltc, acc, fix, (reverse ops), cps, cs Semi.<> comments l)
@@ -1112,9 +1112,9 @@ checkTyClHdr is_cls ty
       = goL (cs Semi.<> comments l) tyop (lhs:rhs:acc) ops cps Infix
       where lhs = HsValArg noExtField t1
             rhs = HsValArg noExtField t2
-    go cs l (HsParTy (o,c) ty)    acc ops cps fix = goL (cs Semi.<> comments l) ty acc (o:ops) (c:cps) fix
+    go cs l (HsParTy (o,c) ty'')    acc ops cps fix = goL (cs Semi.<> comments l) ty'' acc (o:ops) (c:cps) fix
     go cs l (HsAppTy _ t1 t2) acc ops cps fix = goL (cs Semi.<> comments l) t1 (HsValArg noExtField t2:acc) ops cps fix
-    go cs l (HsAppKindTy at ty ki) acc ops cps fix = goL (cs Semi.<> comments l) ty (HsTypeArg at ki:acc) ops cps fix
+    go cs l (HsAppKindTy at ty1 ki) acc ops cps fix = goL (cs Semi.<> comments l) ty1 (HsTypeArg at ki:acc) ops cps fix
     go cs l (HsTupleTy _ HsBoxedOrConstraintTuple ts) [] ops cps fix
       = return (L (l2l l) (nameRdrName tup_name)
                , map (HsValArg noExtField) ts, fix, (reverse ops), cps, cs Semi.<> comments l)
@@ -1158,11 +1158,11 @@ checkContext orig_t@(L (EpAnn l _ cs) _orig_t) =
  where
   check :: ([EpToken "("],[EpToken ")"],EpAnnComments)
         -> LHsType GhcPs -> P (LHsContext GhcPs)
-  check (oparens,cparens,cs) (L _l (HsTupleTy (AnnParens o c) HsBoxedOrConstraintTuple ts))
+  check (oparens,cparens,cs') (L _l (HsTupleTy (AnnParens o c) HsBoxedOrConstraintTuple ts))
     -- (Eq a, Ord b) shows up as a tuple type. Only boxed tuples can
     -- be used as context constraints.
     -- Ditto ()
-    = mkCTuple (oparens ++ [o], c : cparens, cs) ts
+    = mkCTuple (oparens ++ [o], c : cparens, cs') ts
 
   check (opi,cpi,csi) (L _lp1 (HsParTy (o,c) ty))
                                              -- to be sure HsParTy doesn't get in the way
@@ -1175,9 +1175,9 @@ checkContext orig_t@(L (EpAnn l _ cs) _orig_t) =
     return (L (EpAnn l noAnn emptyComments) (HsContext noAnn [orig_t]))
 
 
-  mkCTuple (oparens, cparens, cs) ts =
+  mkCTuple (oparens, cparens, cs'') ts =
     -- Append parens so that the original order in the source is maintained
-    return (L (EpAnn l noAnn cs) (HsContext (oparens, cparens) ts))
+    return (L (EpAnn l noAnn cs'') (HsContext (oparens, cparens) ts))
 
 -- | The same as `checkContext`, but for expressions.
 --
@@ -1196,23 +1196,23 @@ checkContextExpr orig_expr@(L (EpAnn l _ cs) _) =
   where
     check :: ([EpToken "("],[EpToken ")"],EpAnnComments)
         -> LHsExpr GhcPs -> PV (LocatedA (HsContextDetails GhcPs (LHsExpr GhcPs)))
-    check (oparens,cparens,cs) (L _ (ExplicitTuple (AnnParens open_tok close_tok) tup_args Boxed))
+    check (oparens,cparens,cs') (L _ (ExplicitTuple (AnnParens open_tok close_tok) tup_args Boxed))
              -- Neither unboxed tuples (#e1,e2#) nor tuple sections (e1,,e2,) can be a context
       | Just es <- tupArgsPresent_maybe tup_args
-      = mkCTuple (oparens ++ [open_tok], close_tok : cparens, cs) es
+      = mkCTuple (oparens ++ [open_tok], close_tok : cparens, cs') es
     check (opi, cpi, csi) (L _ (HsPar (open_tok, close_tok) expr))
       = check (opi ++ [open_tok], close_tok : cpi, csi) expr
-    check (oparens,cparens,cs) (L _ (HsVar _ (L (EpAnn _ (NameAnnOnly (NameParens open closed) []) _) name)))
+    check (oparens,cparens,cs'') (L _ (HsVar _ (L (EpAnn _ (NameAnnOnly (NameParens open closed) []) _) name)))
       | name == nameRdrName (dataConName unitDataCon)
-      = mkCTuple (oparens ++ [open], closed : cparens, cs) []
+      = mkCTuple (oparens ++ [open], closed : cparens, cs'') []
     check _ _ = unprocessed
 
     unprocessed =
       return (L (EpAnn l noAnn emptyComments) (HsContext noAnn [orig_expr]))
 
-    mkCTuple (oparens, cparens, cs) ts =
+    mkCTuple (oparens, cparens, cs1) ts =
       -- Append parens so that the original order in the source is maintained
-      return (L (EpAnn l noAnn cs) (HsContext (oparens, cparens) ts))
+      return (L (EpAnn l noAnn cs1) (HsContext (oparens, cparens) ts))
 
 checkImportDecl :: Maybe (EpToken "qualified")
                 -> Maybe (EpToken "qualified")
@@ -1321,12 +1321,12 @@ checkAPat loc e0 =
 
    PatBuilderOpApp l (L cl c) r (_os,_cs)
      | isRdrDataCon c || isRdrTc c -> do
-         l <- checkLPat l
-         r <- checkLPat r
+         l' <- checkLPat l
+         r' <- checkLPat r
          return $ ConPat
            { pat_con_ext = noExtField
            , pat_con = L cl c
-           , pat_args = InfixCon noExtField l r
+           , pat_args = InfixCon noExtField l' r'
            }
 
    PatBuilderPar lpar e rpar -> do
@@ -1453,8 +1453,8 @@ checkPatBind loc (L _ (BangPat an (L _ (VarPat _ v))))
       = return (makeFunBind v (L (noAnnSrcSpan loc)
                 [L (noAnnSrcSpan loc) (m an v)]) noAnn)
   where
-    m a v = Match { m_ext = noExtField
-                  , m_ctxt = FunRhs { mc_fun    = v
+    m a v' = Match { m_ext = noExtField
+                  , m_ctxt = FunRhs { mc_fun    = v'
                                     , mc_fixity = Prefix
                                     , mc_strictness = SrcStrict
                                     , mc_an = AnnFunRhs a [] [] }
@@ -1506,10 +1506,10 @@ isFunLhs e = go e [] [] []
        | not (isRdrDataCon f)        = do
            let (_l, loc') = transferCommentsOnlyA l loc
            return (Just (L loc' f, Prefix, es, (reverse ops), cps))
-   go (L l (PatBuilderApp (L lf f) e))   es       ops cps = do
+   go (L l (PatBuilderApp (L lf f) e'))   es       ops cps = do
      let (_l, lf') = transferCommentsOnlyA l lf
-     go (L lf' f) (e:es) ops cps
-   go (L l (PatBuilderPar _ (L le e) _)) es@(_:_) ops cps = go (L le' e) es (o:ops) (c:cps)
+     go (L lf' f) (e':es) ops cps
+   go (L l (PatBuilderPar _ (L le e'') _)) es@(_:_) ops cps = go (L le' e'') es (o:ops) (c:cps)
       -- NB: es@(_:_) means that there must be an arg after the parens for the
       -- LHS to be a function LHS. This corresponds to the Haskell Report's definition
       -- of funlhs.
@@ -2037,11 +2037,11 @@ addSigPatP l viewpat@(L _ ViewPat{}) sig anns =
 
     -- Test case for comments and locations preservation: Test24159
     go :: LPat GhcPs -> PV (LPat GhcPs)
-    go  (L (EpAnn (EpaSpan view_pat_loc) anns cs1) (ViewPat anns' e' p')) = do
+    go  (L (EpAnn (EpaSpan view_pat_loc) anns'' cs1) (ViewPat anns' e' p')) = do
       sig' <- go  p'
       let new_loc = view_pat_loc `combineSrcSpans` sig_loc_no_comments
       cs2 <- getCommentsFor new_loc
-      let ep_ann_loc = EpAnn (spanAsAnchor new_loc) anns (cs1 Semi.<> cs2)
+      let ep_ann_loc = EpAnn (spanAsAnchor new_loc) anns'' (cs1 Semi.<> cs2)
       pure (L ep_ann_loc (ViewPat anns' e' sig'))
 
     go p = pure $ L new_loc (SigPat anns p sig)
@@ -2189,11 +2189,11 @@ mkPatRec ::
   PV (PatBuilder GhcPs)
 mkPatRec (unLoc -> PatBuilderVar c) (HsRecFields an fs dd)
   | isRdrDataCon (unLoc c)
-  = do fs <- mapM checkPatField fs
+  = do fs' <- mapM checkPatField fs
        return $ PatBuilderPat $ ConPat
          { pat_con_ext = noExtField
          , pat_con = c
-         , pat_args = RecCon noAnn (HsRecFields an fs dd)
+         , pat_args = RecCon noAnn (HsRecFields an fs' dd)
          }
 mkPatRec p _ =
   addFatalError $ mkPlainErrorMsgEnvelope (getLocA p) $
@@ -2730,14 +2730,14 @@ mkRecConstrOrUpdate _ (L _ (HsVar _ (L l c))) _lrec (fbinds,dd) anns
           p:_ -> addFatalError $ mkPlainErrorMsgEnvelope (getLocA p) $
               PsErrOverloadedRecordDotInvalid
           _ -> return (mkRdrRecordCon (L l c) (mk_rec_fields anns fs dd))
-mkRecConstrOrUpdate overloaded_update exp _ (fs,dd) anns
+mkRecConstrOrUpdate overloaded_update exp' _ (fs,dd) anns
   | Just dd_loc <- dd = addFatalError $ mkPlainErrorMsgEnvelope dd_loc $
                                           PsErrDotsInRecordUpdate
-  | otherwise = mkRdrRecordUpd overloaded_update exp fs anns
+  | otherwise = mkRdrRecordUpd overloaded_update exp' fs anns
 
 mkRdrRecordUpd :: Bool -> LHsExpr GhcPs -> [Fbind (HsExpr GhcPs)] -> (EpToken "{", EpToken "}")
   -> PV (HsExpr GhcPs)
-mkRdrRecordUpd overloaded_on exp@(L loc _) fbinds anns = do
+mkRdrRecordUpd overloaded_on exp'@(L loc _) fbinds anns = do
   -- We do not need to know if OverloadedRecordDot is in effect. We do
   -- however need to know if OverloadedRecordUpdate (passed in
   -- overloaded_on) is in effect because it affects the Left/Right nature
@@ -2753,7 +2753,7 @@ mkRdrRecordUpd overloaded_on exp@(L loc _) fbinds anns = do
       -- This is just a regular record update.
       return RecordUpd {
         rupd_ext = anns
-      , rupd_expr = exp
+      , rupd_expr = exp'
       , rupd_flds =
           RegularRecUpdFields
             { xRecUpdFields = noExtField
@@ -2770,7 +2770,7 @@ mkRdrRecordUpd overloaded_on exp@(L loc _) fbinds anns = do
           _ -> return $
                RecordUpd
                 { rupd_ext = anns
-                , rupd_expr = exp
+                , rupd_expr = exp'
                 , rupd_flds =
                    OverloadedRecUpdFields
                      { xOLRecUpdFields = noExtField
@@ -2782,12 +2782,12 @@ mkRdrRecordUpd overloaded_on exp@(L loc _) fbinds anns = do
     -- Convert a top-level field update like {foo=2} or {bar} (punned)
     -- to a projection update.
     recFieldToProjUpdate :: LHsRecField GhcPs  (LHsExpr GhcPs) -> LHsRecUpdProj GhcPs
-    recFieldToProjUpdate (L l (HsFieldBind anns (L _ (FieldOcc _ (L loc rdr))) arg pun)) =
+    recFieldToProjUpdate (L l (HsFieldBind anns' (L _ (FieldOcc _ (L loc' rdr))) arg pun)) =
         -- The idea here is to convert the label to a singleton [FastString].
         let f = occNameFS . rdrNameOcc $ rdr
-            fl = DotFieldOcc noAnn (L loc (FieldLabelString (fastStringToShortText f)))
-            lf = locA loc
-        in mkRdrProjUpdate l (L lf (L (l2l loc) fl :| [])) (punnedVar f) pun anns
+            fl = DotFieldOcc noAnn (L loc' (FieldLabelString (fastStringToShortText f)))
+            lf = locA loc'
+        in mkRdrProjUpdate l (L lf (L (l2l loc') fl :| [])) (punnedVar f) pun anns'
         where
           -- If punning, compute HsVar "f" otherwise just arg. This
           -- has the effect that sentinel HsVar "pun-rhs" is replaced
@@ -2808,8 +2808,8 @@ mk_rec_fields an fs (Just s) = HsRecFields { rec_ext = an, rec_flds = fs
                                            , rec_dotdot = Just (L (l2l s) (RecFieldsDotDot $ length fs)) }
 
 mk_rec_upd_field :: HsRecField GhcPs (LHsExpr GhcPs) -> HsRecUpdField GhcPs GhcPs
-mk_rec_upd_field (HsFieldBind noAnn (L loc (FieldOcc _ rdr)) arg pun)
-  = HsFieldBind noAnn (L loc (FieldOcc noExtField rdr)) arg pun
+mk_rec_upd_field (HsFieldBind noAnn' (L loc (FieldOcc _ rdr)) arg pun)
+  = HsFieldBind noAnn' (L loc (FieldOcc noExtField rdr)) arg pun
 
 mkInlinePragma :: SourceText -> (InlineSpec, RuleMatchInfo) -> Maybe ActivationGhc
                -> InlinePragma GhcPs
@@ -2822,7 +2822,7 @@ mkInlinePragma src (inl, match_info) mb_act
                  , inl_rule   = match_info }
   where
     act = case mb_act of
-            Just act -> act
+            Just act' -> act'
             Nothing  -> -- No phase specified
                         case inl of
                           NoInline -> NeverActive
@@ -2843,10 +2843,10 @@ mkOpaquePragma src
 
 checkNewOrData :: SrcSpan -> RdrName -> Bool -> NewOrData -> [LConDecl GhcPs]
                -> P (DataDefnCons (LConDecl GhcPs))
-checkNewOrData span name is_type_data = curry $ \ case
+checkNewOrData span' name is_type_data = curry $ \ case
     (NewType, [a]) -> pure $ NewTypeCon a
     (DataType, as) -> pure $ DataTypeCons is_type_data (handle_type_data as)
-    (NewType, as) -> addFatalError $ mkPlainErrorMsgEnvelope span $ PsErrMultipleConForNewtype name (length as)
+    (NewType, as) -> addFatalError $ mkPlainErrorMsgEnvelope span' $ PsErrMultipleConForNewtype name (length as)
   where
     -- In a "type data" declaration, the constructors are in the type/class
     -- namespace rather than the data constructor namespace.
@@ -2861,7 +2861,7 @@ checkNewOrData span name is_type_data = curry $ \ case
       = dc { con_name = fmap promote_name con }
     promote_constructor dc = dc
 
-    promote_name name = fromMaybe name (promoteRdrName name)
+    promote_name name' = fromMaybe name' (promoteRdrName name')
 
 -----------------------------------------------------------------------------
 -- utilities for foreign declarations
@@ -2948,12 +2948,12 @@ parseCImport cconv safety nm str sourceText =
        skipSpaces
        return r
 
-   token str = do _ <- string str
-                  toks <- look
-                  case toks of
-                      c : _
-                       | id_char c -> pfail
-                      _            -> return ()
+   token str' = do _ <- string str'
+                   toks <- look
+                   case toks of
+                       c : _
+                        | id_char c -> pfail
+                       _            -> return ()
 
    mk h n = CImport (reLoc sourceText) (reLoc cconv) (reLoc safety) h n
 
@@ -2964,7 +2964,7 @@ parseCImport cconv safety nm str sourceText =
    id_first_char c = isAlpha    c || c == '_'
    id_char       c = isAlphaNum c || c == '_'
 
-   cimp nm = (ReadP.char '&' >> skipSpaces >> CLabel <$> cid)
+   cimp nm' = (ReadP.char '&' >> skipSpaces >> CLabel <$> cid)
              +++ (do targetKind <- case unLoc cconv of
                                CApiConv ->
                                   option ForeignFunction
@@ -2975,7 +2975,7 @@ parseCImport cconv safety nm str sourceText =
                      cid' <- cid
                      return (CFunction (StaticTarget NoSourceText cid' targetKind)))
           where
-            cid = return nm +++
+            cid = return nm' +++
                   (do c  <- satisfy id_first_char
                       cs <-  many (satisfy id_char)
                       return (packHText (c:cs)))
@@ -3056,7 +3056,7 @@ mkModuleImpExp ctx warning (top, tcp) (L l specname) subs = do
           pos   = fromMaybe (panic "ImpExpAllWith with no wildcard") $  -- should've been ImpExpList
                   findIndex isImpExpQcWildcard withs
           (m_kw,td,tc) = case withs !! pos of
-            ImpExpQcWildcard m_kw td tc -> (m_kw,td,tc)
+            ImpExpQcWildcard m_kw' td' tc' -> (m_kw',td',tc')
             _ -> panic "mkModuleImpExp: item is not a wildcard"  -- shouldn't have matched isImpExpQcWildcard
           ies :: [LocatedA (IEWrappedName GhcPs)]
           ies   = wrapped $ filter (not . isImpExpQcWildcard . unLoc) xs
@@ -3089,10 +3089,10 @@ mkModuleImpExp ctx warning (top, tcp) (L l specname) subs = do
     ieNameVal ImpExpQcWildcard{}  = panic "ieNameVal got wildcard"
 
     ieNameFromSpec :: ImpExpQcSpec -> IEWrappedName GhcPs
-    ieNameFromSpec (ImpExpQcName m_kw name) = case m_kw of
-        Nothing                          -> IEName noExtField name
-        Just (ExplicitTypeNamespace tok) -> IEType tok name
-        Just (ExplicitDataNamespace tok) -> IEData tok name
+    ieNameFromSpec (ImpExpQcName m_kw name') = case m_kw of
+        Nothing                          -> IEName noExtField name'
+        Just (ExplicitTypeNamespace tok) -> IEType tok name'
+        Just (ExplicitDataNamespace tok) -> IEData tok name'
     ieNameFromSpec ImpExpQcWildcard{} = panic "ieNameFromSpec got wildcard"
 
     namespaceSpecifierFromKw :: Maybe ExplicitNamespaceKeyword -> NamespaceSpecifier GhcPs
@@ -3180,8 +3180,8 @@ isImpExpQcWildcard _                  = False
 -- Warnings and failures
 
 warnPrepositiveQualifiedModule :: SrcSpan -> Bool -> P ()
-warnPrepositiveQualifiedModule span qualifiedPostEnabled =
-  addPsMessage span $ PsWarnImportPreQualified qualifiedPostEnabled
+warnPrepositiveQualifiedModule span' qualifiedPostEnabled =
+  addPsMessage span' $ PsWarnImportPreQualified qualifiedPostEnabled
 
 failNotEnabledImportQualifiedPost :: SrcSpan -> P ()
 failNotEnabledImportQualifiedPost loc =
@@ -3363,10 +3363,10 @@ details to 'noParseContext' and it has no effect on the diagnostic messages.
 
 -- | Hint about bang patterns, assuming @BangPatterns@ is off.
 hintBangPat :: SrcSpan -> Pat GhcPs -> PV ()
-hintBangPat span e = do
+hintBangPat span' e = do
     bang_on <- getBit BangPatBit
     unless bang_on $
-      addError $ mkPlainErrorMsgEnvelope span $ PsErrIllegalBangPattern e
+      addError $ mkPlainErrorMsgEnvelope span' $ PsErrIllegalBangPattern e
 
 mkSumOrTupleExpr :: SrcSpanAnnA -> Boxity -> SumOrTuple (HsExpr GhcPs)
                  -> AnnParen
@@ -3482,9 +3482,9 @@ mkListSyntaxTy0 :: EpToken "["
                 -> EpToken "]"
                 -> SrcSpan
                 -> HsType GhcPs
-mkListSyntaxTy0 brkOpen brkClose span = HsTyVar noAnn NotPromoted rn
+mkListSyntaxTy0 brkOpen brkClose span' = HsTyVar noAnn NotPromoted rn
   where
-    rn = L (EpAnn (EpaSpan span) rdrNameAnn emptyComments) (nameRdrName listTyConName)
+    rn = L (EpAnn (EpaSpan span') rdrNameAnn emptyComments) (nameRdrName listTyConName)
     rdrNameAnn = NameAnnOnly (NameSquare brkOpen brkClose) []
 
 parseError :: HsExpr GhcPs
@@ -3504,17 +3504,17 @@ addModifiersToDecl (L lMods mods') semis (L (EpAnn lDecl anns1 cs1) topDecl) = d
     TyClD x decl -> TyClD x <$> case decl of
       FamDecl{} -> forbidden decl
       SynDecl{} -> forbidden decl
-      DataDecl{tcdModifiers = mods'} ->
-        pure $ decl { tcdModifiers = mods ++ mods' }
-      ClassDecl{tcdModifiers = mods'} ->
-        pure $ decl { tcdModifiers = mods ++ mods'}
+      DataDecl{tcdModifiers = mods''} ->
+        pure $ decl { tcdModifiers = mods ++ mods'' }
+      ClassDecl{tcdModifiers = mods'''} ->
+        pure $ decl { tcdModifiers = mods ++ mods'''}
     InstD x decl -> InstD x <$> case decl of
-      ClsInstD x' d@(ClsInstDecl { cid_modifiers = mods' }) ->
-        pure $ ClsInstD x' (d { cid_modifiers = mods ++ mods' })
+      ClsInstD x' d@(ClsInstDecl { cid_modifiers = mods1 }) ->
+        pure $ ClsInstD x' (d { cid_modifiers = mods ++ mods1 })
       DataFamInstD{} -> forbidden decl
       TyFamInstD{} -> forbidden decl
     SigD x decl -> SigD x <$> case decl of
-      TypeSig x' mods' a b -> pure $ TypeSig x' (mods ++ mods') a b
+      TypeSig x' mods2 a b -> pure $ TypeSig x' (mods ++ mods2) a b
       PatSynSig{}        -> forbidden decl
       ClassOpSig{}       -> forbidden decl
       FixSig{}           -> forbidden decl
@@ -3525,13 +3525,13 @@ addModifiersToDecl (L lMods mods') semis (L (EpAnn lDecl anns1 cs1) topDecl) = d
       MinimalSig{}       -> forbidden decl
       SCCFunSig{}        -> forbidden decl
       CompleteMatchSig{} -> forbidden decl
-    DefD x d@(DefaultDecl{defd_modifiers = mods'}) ->
-      pure $ DefD x (d { defd_modifiers = mods ++ mods' })
+    DefD x d@(DefaultDecl{defd_modifiers = mods3}) ->
+      pure $ DefD x (d { defd_modifiers = mods ++ mods3 })
     ForD x decl -> ForD x <$> case decl of
-      ForeignImport{fd_modifiers = mods'} ->
-        pure $ decl { fd_modifiers = mods ++ mods'}
-      ForeignExport{fd_modifiers = mods'} ->
-        pure $ decl { fd_modifiers = mods ++ mods'}
+      ForeignImport{fd_modifiers = mods4} ->
+        pure $ decl { fd_modifiers = mods ++ mods4}
+      ForeignExport{fd_modifiers = mods5} ->
+        pure $ decl { fd_modifiers = mods ++ mods5}
     DerivD{}     -> forbidden topDecl
     ValD{}       -> forbidden topDecl
     KindSigD{}   -> forbidden topDecl

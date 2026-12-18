@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples, MultiWayIf #-}
-{-# OPTIONS_GHC -O2 -Wno-name-shadowing #-}
+{-# OPTIONS_GHC -O2 #-}
 -- We always optimise this, otherwise performance of a non-optimised
 -- compiler is severely affected. This module used to live in the `ghc`
 -- package but has been moved to `ghc-boot` because the definition
@@ -226,8 +226,8 @@ decode_num_esc :: Char -> EncodedString -> UserString
 decode_num_esc d rest
   = go (digitToInt d) rest
   where
-    go n (c : rest) | isHexDigit c = go (16*n + digitToInt c) rest
-    go n ('U' : rest)           = chr n : zDecodeString rest
+    go n (c : rest') | isHexDigit c = go (16*n + digitToInt c) rest'
+    go n ('U' : rest'')           = chr n : zDecodeString rest''
     go n other = error ("decode_num_esc: " ++ show n ++  ' ':other)
 
 decode_tuple :: Char -> EncodedString -> UserString
@@ -236,10 +236,10 @@ decode_tuple d rest
   where
         -- NB. recurse back to zDecodeString after decoding the tuple, because
         -- the tuple might be embedded in a longer name.
-    go n (c : rest) | isDigit c = go (10*n + digitToInt c) rest
-    go 0 ('T':rest)     = "()" ++ zDecodeString rest
-    go n ('T':rest)     = '(' : replicate (n-1) ',' ++ ")" ++ zDecodeString rest
-    go n ('H':rest)     = '(' : '#' : replicate (n-1) ',' ++ "#)" ++ zDecodeString rest
+    go n (c : rest') | isDigit c = go (10*n + digitToInt c) rest'
+    go 0 ('T':rest'')     = "()" ++ zDecodeString rest''
+    go n ('T':rest1)     = '(' : replicate (n-1) ',' ++ ")" ++ zDecodeString rest1
+    go n ('H':rest2)     = '(' : '#' : replicate (n-1) ',' ++ "#)" ++ zDecodeString rest2
     go n other = error ("decode_tuple: " ++ show n ++ ' ':other)
 
 {-

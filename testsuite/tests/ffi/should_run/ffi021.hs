@@ -24,5 +24,5 @@ foreign import ccall unsafe "dynamic" callWrite :: FunPtr Write -> Write
 main = do
   p <- callMalloc pmalloc 32
   free p
-  _ <- withCStringLen "hello\n" $ \(p,len) -> callWrite pwrite 1 p (fromIntegral len)
+  _ <- withCStringLen "hello\n" $ \(p',len) -> callWrite pwrite 1 p' (fromIntegral len)
   return ()

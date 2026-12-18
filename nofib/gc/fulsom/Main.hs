@@ -41,7 +41,7 @@ main = do
     argv <- getArgs
     let
         n = case argv of
-              [a] -> read a
+              [a'] -> read a'
               _   -> 7
     hSetBinaryMode stdin True
     hSetBinaryMode stdout True

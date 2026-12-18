@@ -14,7 +14,7 @@ class C a where
 indent :: C a => a -> a
 indent n = doText n
     where
-      doText x = const (f x) doTail
+      doText v = const (f v) doTail
       doTail _ = const n doText
 
 -- Test case from #20076

@@ -52,8 +52,8 @@ main = do
   hSetBuffering stdout (BlockBuffering Nothing)
   queryBuffering "stdout" stdout
   hPutStr stdout "Hello stdout 5"
-  let bmo = BlockBuffering (Just (-3))
-  hSetBuffering stdout bmo `catchIOError` \ _ -> putStrLn ("Caught illegal op: hSetBuffering stdout " ++ showParen True (showsPrec 9 bmo) [])
+  let bmo' = BlockBuffering (Just (-3))
+  hSetBuffering stdout bmo' `catchIOError` \ _ -> putStrLn ("Caught illegal op: hSetBuffering stdout " ++ showParen True (showsPrec 9 bmo') [])
 
   putChar '\n'
 
@@ -71,8 +71,8 @@ main = do
   hSetBuffering stderr (BlockBuffering Nothing)
   queryBuffering "stderr" stderr
   hPutStr stderr "Hello stderr 5"
-  let bmo = BlockBuffering (Just (-3))
-  hSetBuffering stderr bmo `catchIOError` \ _ -> putStrLn ("Caught illegal op: hSetBuffering stderr " ++ showParen True (showsPrec 9 bmo) [])
+  let bmo'' = BlockBuffering (Just (-3))
+  hSetBuffering stderr bmo'' `catchIOError` \ _ -> putStrLn ("Caught illegal op: hSetBuffering stderr " ++ showParen True (showsPrec 9 bmo'') [])
 
   ls  <- hGetContents stdin
   ls' <- putLine ls

@@ -51,7 +51,7 @@ import Data.List ( findIndex, mapAccumL )
 -}
 
 tyThingToIfaceDecl :: TyThing -> IfaceDecl
-tyThingToIfaceDecl (AnId id)      = idToIfaceDecl id
+tyThingToIfaceDecl (AnId id')      = idToIfaceDecl id'
 tyThingToIfaceDecl (ATyCon tycon) = snd (tyConToIfaceDecl emptyTidyEnv tycon)
 tyThingToIfaceDecl (ACoAxiom ax)  = coAxiomToIfaceDecl ax
 tyThingToIfaceDecl (AConLike cl)  = case cl of
@@ -64,11 +64,11 @@ idToIfaceDecl :: Id -> IfaceDecl
 -- (lambdas, for-alls) already have non-clashing OccNames
 -- We can't tidy it here, locally, because it may have
 -- free variables in its type or IdInfo
-idToIfaceDecl id
-  = IfaceId { ifName      = getName id,
-              ifType      = toIfaceType (idType id),
-              ifIdDetails = toIfaceIdDetails (getName id) (idDetails id),
-              ifIdInfo    = toIfaceIdInfo (idInfo id) }
+idToIfaceDecl id'
+  = IfaceId { ifName      = getName id',
+              ifType      = toIfaceType (idType id'),
+              ifIdDetails = toIfaceIdDetails (getName id') (idDetails id'),
+              ifIdInfo    = toIfaceIdInfo (idInfo id') }
 
 --------------------------
 dataConToIfaceDecl :: DataCon -> IfaceDecl

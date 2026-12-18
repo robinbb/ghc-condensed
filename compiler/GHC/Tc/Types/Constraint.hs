@@ -738,11 +738,11 @@ wantedEvId_maybe ct
 -- evidence.
 mkTcEqPredLikeEv :: CtEvidence -> TcType -> TcType -> TcType
 mkTcEqPredLikeEv ev
-  = case predTypeEqRel pred of
+  = case predTypeEqRel pred' of
       NomEq  -> mkNomEqPred
       ReprEq -> mkReprEqPred
   where
-    pred = ctEvPred ev
+    pred' = ctEvPred ev
 
 -- | Get the flavour of the given 'Ct'
 ctFlavour :: Ct -> CtFlavour
@@ -787,8 +787,8 @@ boundOccNamesOfWC wc = bagToList (go_wc wc)
   where
     go_wc (WC { wc_impl = implics })
       = concatMapBag go_implic implics
-    go_implic (Implic { ic_skols = tvs, ic_wanted = wc })
-      = listToBag (map getOccName tvs) `unionBags` go_wc wc
+    go_implic (Implic { ic_skols = tvs, ic_wanted = wc' })
+      = listToBag (map getOccName tvs) `unionBags` go_wc wc'
 
 
 ---------------- Getting free tyvars -------------------------
@@ -1089,8 +1089,8 @@ addInsols wc insols
   = wc { wc_simple = wc_simple wc `unionBags` fmap CIrredCan insols }
 
 addHoles :: WantedConstraints -> Bag Hole -> WantedConstraints
-addHoles wc holes
-  = wc { wc_errors = mapBag DE_Hole holes `unionBags` wc_errors wc }
+addHoles wc holes'
+  = wc { wc_errors = mapBag DE_Hole holes' `unionBags` wc_errors wc }
 
 addNotConcreteError :: WantedConstraints -> NotConcreteError -> WantedConstraints
 addNotConcreteError wc err
@@ -1117,10 +1117,10 @@ dropMisleading (WC { wc_simple = simples, wc_impl = implics, wc_errors = errors 
   where
     drop_implic implic
       = implic { ic_wanted = drop_wanted (ic_wanted implic) }
-    drop_wanted (WC { wc_simple = simples, wc_impl = implics, wc_errors = errors })
-      = WC { wc_simple = filterBag keep_ct simples
-           , wc_impl   = mapBag drop_implic implics
-           , wc_errors  = filterBag keep_delayed_error errors }
+    drop_wanted (WC { wc_simple = simples', wc_impl = implics', wc_errors = errors' })
+      = WC { wc_simple = filterBag keep_ct simples'
+           , wc_impl   = mapBag drop_implic implics'
+           , wc_errors  = filterBag keep_delayed_error errors' }
 
     keep_ct ct
       = case classifyPredType (ctPred ct) of
@@ -1155,13 +1155,13 @@ nonDefaultableTyVarsOfWC :: WantedConstraints -> TyCoVarSet
 -- Currently used in simplifyTop and in tcRule.
 -- TODO: should we also use this in decideQuantifiedTyVars, kindGeneralize{All,Some}?
 nonDefaultableTyVarsOfWC (WC { wc_simple = simples, wc_impl = implics, wc_errors = errs })
-  =             concatMapBag non_defaultable_tvs_of_ct simples
-  `unionVarSet` concatMapBag (nonDefaultableTyVarsOfWC . ic_wanted) implics
-  `unionVarSet` concatMapBag non_defaultable_tvs_of_err errs
+  =             concatMapBag' non_defaultable_tvs_of_ct simples
+  `unionVarSet` concatMapBag' (nonDefaultableTyVarsOfWC . ic_wanted) implics
+  `unionVarSet` concatMapBag' non_defaultable_tvs_of_err errs
     where
 
-      concatMapBag :: (a -> TyVarSet) -> Bag a -> TyCoVarSet
-      concatMapBag f = foldr (\ r acc -> f r `unionVarSet` acc) emptyVarSet
+      concatMapBag' :: (a -> TyVarSet) -> Bag a -> TyCoVarSet
+      concatMapBag' f = foldr (\ r acc -> f r `unionVarSet` acc) emptyVarSet
 
       -- Don't default ConcreteTv metavariables involved
       -- in an equality with something non-concrete: it's usually
@@ -1218,16 +1218,16 @@ insolubleCt ct
   | CIrredCan (IrredCt { ir_reason = reason }) <- ct
   , isInsolubleReason reason
   = True
-  | isJust $ isUnsatisfiableCt_maybe pred
+  | isJust $ isUnsatisfiableCt_maybe pred'
   = True
-  | containsUserTypeError False pred
+  | containsUserTypeError False pred'
       -- False <=> do not look under ty-fam apps, AppTy etc.
       -- See (UTE1) in Note [Custom type errors in constraints].
   = True
   | otherwise
   = False
   where
-    pred = ctPred ct
+    pred' = ctPred ct
 
 -- | Does this hole represent an "out of scope" error?
 --
@@ -1450,10 +1450,10 @@ containsUserTypeError
   :: Bool -- ^ look inside type-family applications, 'AppTy', etc?
   -> PredType
   -> Bool
-containsUserTypeError look_in_famapps pred =
-  isJust (isUnsatisfiableCt_maybe pred)
+containsUserTypeError look_in_famapps pred' =
+  isJust (isUnsatisfiableCt_maybe pred')
     ||
-  isJust (userTypeError_maybe look_in_famapps pred)
+  isJust (userTypeError_maybe look_in_famapps pred')
 
 -- | Is this type an unsatisfiable constraint?
 -- If so, return the error message.
@@ -1579,16 +1579,16 @@ getGivensFromImplics implics
     -- The accumulator is outermost first
     get acc [] = acc
 
-    get acc (implic : implics)
+    get acc (implic : implics')
       | isStaticSkolInfo (ic_info implic)
       = acc  -- For static forms, ignore all outer givens
              -- See (SF3) in Note [Grand plan for static forms] in GHC.Iface.Tidy.StaticPtrTable
 
       | null (ic_given implic)   -- No givens, so drop this one
-      = get acc implics
+      = get acc implics'
 
       | otherwise
-      = get (implic:acc) implics
+      = get (implic:acc) implics'
 
 
 {- Note [HasGivenEqs]
@@ -1845,30 +1845,30 @@ approx_wc incl_nq encl_eqs skol_tvs (WC { wc_simple = simples, wc_impl = implics
   where
     float_implic :: Implication -> ApproxWC -> ApproxWC
     float_implic (Implic { ic_wanted = wc
-                         , ic_given_eqs = given_eqs, ic_skols = skols }) acc
-      = approx_wc incl_nq new_encl_eqs new_skol_tvs wc acc
+                         , ic_given_eqs = given_eqs, ic_skols = skols }) acc'
+      = approx_wc incl_nq new_encl_eqs new_skol_tvs wc acc'
       where
         new_skol_tvs = skol_tvs `extendVarSetList` skols
         new_encl_eqs = encl_eqs || given_eqs == MaybeGivenEqs
 
     float_ct :: Ct -> ApproxWC -> ApproxWC
-    float_ct ct acc@(quant, no_quant)
-       | isGivenCt ct                         = acc
+    float_ct ct acc''@(quant, no_quant)
+       | isGivenCt ct                         = acc''
            -- There can be (insoluble) Given constraints in wc_simple,
            -- there so that we get error reports for unreachable code
            -- See `given_insols` in GHC.Tc.Solver.Solve.solveImplication
-       | insolubleCt ct                       = acc  -- See (W5)
-       | pred_tvs `intersectsVarSet` skol_tvs = acc
-       | incl_nq || is_quantifiable pred      = add_to_quant
+       | insolubleCt ct                       = acc''  -- See (W5)
+       | pred_tvs `intersectsVarSet` skol_tvs = acc''
+       | incl_nq || is_quantifiable pred'      = add_to_quant
        | otherwise                            = add_to_no_quant
        where
-         pred     = ctPred ct
-         pred_tvs = tyCoVarsOfType pred
+         pred'     = ctPred ct
+         pred_tvs = tyCoVarsOfType pred'
          add_to_quant    = (ct `consBag` quant, no_quant)
          add_to_no_quant = (quant, no_quant `unionVarSet` pred_tvs)
 
-    is_quantifiable pred
-       = case classifyPredType pred of
+    is_quantifiable pred''
+       = case classifyPredType pred'' of
            -- See the classification in Note [ApproximateWC]
            EqPred eq_rel ty1 ty2
              | encl_eqs  -> False  -- encl_eqs: See Wrinkle (W1)
@@ -1887,7 +1887,7 @@ approx_wc incl_nq encl_eqs skol_tvs (WC { wc_simple = simples, wc_impl = implics
 
            IrredPred {}  -> True  -- See Wrinkle (W2)
 
-           ForAllPred {} -> warnPprTrace True "Unexpected ForAllPred" (ppr pred) $
+           ForAllPred {} -> warnPprTrace True "Unexpected ForAllPred" (ppr pred'') $
                             False  -- See Wrinkle (W4)
 
     -- See Note [Quantifying over equality constraints]
@@ -2301,8 +2301,8 @@ data WantedCtEvidence =
 
 ctEvPred :: CtEvidence -> TcPredType
 -- The predicate of a flavor
-ctEvPred (CtGiven (GivenCt { ctev_pred = pred }))  = pred
-ctEvPred (CtWanted (WantedCt { ctev_pred = pred })) = pred
+ctEvPred (CtGiven (GivenCt { ctev_pred = pred' }))  = pred'
+ctEvPred (CtWanted (WantedCt { ctev_pred = pred' })) = pred'
 
 ctEvLoc :: CtEvidence -> CtLoc
 ctEvLoc (CtGiven (GivenCt { ctev_loc = loc }))  = loc
@@ -2415,8 +2415,8 @@ tcEvDestUnique dest = varUnique (tcEvDestVar dest)
 
 
 setCtEvLoc :: CtEvidence -> CtLoc -> CtEvidence
-setCtEvLoc (CtGiven (GivenCt pred evar _)) loc = CtGiven (GivenCt pred evar loc)
-setCtEvLoc (CtWanted (WantedCt pred dest _ rwrs)) loc = CtWanted (WantedCt pred dest loc rwrs)
+setCtEvLoc (CtGiven (GivenCt pred' evar _)) loc = CtGiven (GivenCt pred' evar loc)
+setCtEvLoc (CtWanted (WantedCt pred' dest _ rwrs)) loc = CtWanted (WantedCt pred' dest loc rwrs)
 
 -- | Set the type of CtEvidence.
 --
@@ -2452,8 +2452,8 @@ instance Outputable CtEvidence where
                   2 (dcolon <+> pprPredType (ctEvPred ev))
     where
       pp_ev = case ev of
-             CtGiven ev -> ppr (ctev_evar ev)
-             CtWanted ev -> ppr (ctev_dest ev)
+             CtGiven ev' -> ppr (ctev_evar ev')
+             CtWanted ev'' -> ppr (ctev_dest ev'')
 
       rewriters = ctEvRewriters ev
       pp_rewriters | isEmptyCoHoleSet rewriters = empty

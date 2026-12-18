@@ -31,7 +31,7 @@ test('rn037', normal, compile_fail, [''])
 # Missing:
 # test('rn038', normal, compile, [''])
 
-test('rn039', normal, warn_and_run, [''])
+test('rn039', normal, compile_fail, [''])   # Shadowing error
 test('rn040', normal, compile_fail, [''])
 test('rn041', normal, compile_fail, [''])
 test('rn042', [extra_files(['Rn042_A.hs'])], multimod_compile, ['rn042', '-v0'])
@@ -59,7 +59,7 @@ test('rn060', normal, compile, [''])
 test('rn061', normal, compile, [''])
 test('rn062', normal, compile, [''])
 test('rn063', normal, compile_fail, [''])
-test('rn064', normal, compile, [''])
+test('rn064', normal, compile_fail, [''])   # Shadowing error
 test('rn065', [extra_files(['Rn065A.hs'])], multimod_compile, ['rn065', '-v0'])
 
 test('rn066', [extra_files(['Rn066_A.hs'])], multimod_compile, ['rn066', '-v0'])
@@ -73,7 +73,7 @@ test('T17c', normal, compile_fail, [''])
 test('T17d', normal, compile_fail, [''])
 test('T17e', normal, compile_fail, [''])
 
-test('T1972', normal, compile, [''])
+test('T1972', normal, compile_fail, [''])   # Shadowing errors
 test('T2205', normal, compile, [''])
 
 test('T2334', normal, compile, [''])
@@ -84,7 +84,7 @@ test('T2600', normal, compile_fail, [''])
 
 test('T2914', normal, compile, [''])
 test('T3221', normal, compile, [''])
-test('T3262', normal, compile, [''])
+test('T3262', normal, compile_fail, [''])   # Shadowing errors
 test('T3371', normal, compile_fail, [''])
 test('T1074b', normal, compile, ['-Wall'])
 test('T3640', normal, compile, [''])
@@ -142,7 +142,7 @@ test('T9778', normal, compile, ['-Wunticked-promoted-constructors'])
 test('T10816', normal, compile, [''])
 test('T11164', [], multimod_compile, ['T11164', '-v0'])
 test('T11167', normal, compile, [''])
-test('T10625', normal, compile, [''])
+test('T10625', normal, compile_fail, [''])   # Shadowing error
 test('T11624', [], multimod_compile, ['T11624', ''])
 test('T11662', [], multimod_compile, ['T11662', '-v0'])
 test('T12127', [], multimod_compile, ['T12127', '-v0'])

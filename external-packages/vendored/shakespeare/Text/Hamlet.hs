@@ -236,13 +236,13 @@ docToExp env hr scope (DocComponent mbinding deref inside) = do
             (pat, extraScope) <- bindingPattern binding
             let scope' = extraScope ++ scope
             inside' <-
-                hrWithEnv hr $ \env ->
-                    docsToExp env hr scope' inside
+                hrWithEnv hr $ \env' ->
+                    docsToExp env' hr scope' inside
             hrEmbed hr env $ deref' `AppE` LamE [pat] inside'
         Nothing -> do
             inside' <-
-                hrWithEnv hr $ \env ->
-                    docsToExp env hr scope inside
+                hrWithEnv hr $ \env'' ->
+                    docsToExp env'' hr scope inside
             hrEmbed hr env $ deref' `AppE` inside'
 
 docToExp env hr scope (DocMaybe val idents inside mno) = do
@@ -601,7 +601,7 @@ hamletFileReloadWithSettings hrr settings fp = do
             c VTPlain = [|EPlain . toHtml|]
             c VTUrl = [|EUrl|]
             c VTUrlParam = [|EUrlParam|]
-            c VTMixin = [|\r -> EMixin $ \c -> r c|]
+            c VTMixin = [|\r -> EMixin $ \c'' -> r c''|]
             c VTMsg = [|EMsg|]
 
 {-# NOINLINE reloadMapRef #-}

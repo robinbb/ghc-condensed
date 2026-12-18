@@ -189,13 +189,13 @@ runCoreM :: HscEnv
          -> SrcSpan
          -> CoreM a
          -> IO (a, SimplCount)
-runCoreM hsc_env rule_base tag mod name_ppr_ctx loc m
+runCoreM hsc_env rule_base tag mod' name_ppr_ctx loc m
   = liftM extract $ runIOEnv reader $ unCoreM m
   where
     reader = CoreReader {
             cr_hsc_env = hsc_env,
             cr_rule_base = rule_base,
-            cr_module = mod,
+            cr_module = mod',
             cr_name_ppr_ctx = name_ppr_ctx,
             cr_loc = loc,
             cr_uniq_tag = uniqueTag tag
@@ -332,9 +332,9 @@ getAnnotations deserialize guts = do
 -- | Get at most one annotation of a given type per annotatable item.
 getFirstAnnotations :: Typeable a => ([Word8] -> a) -> ModGuts -> CoreM (ModuleEnv a, NameEnv a)
 getFirstAnnotations deserialize guts
-  = bimap mod name <$> getAnnotations deserialize guts
+  = bimap mod' name <$> getAnnotations deserialize guts
   where
-    mod = mapMaybeModuleEnv (const listToMaybe)
+    mod' = mapMaybeModuleEnv (const listToMaybe)
     name = mapMaybeNameEnv listToMaybe
 
 {-

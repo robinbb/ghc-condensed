@@ -46,16 +46,16 @@ list_ w x = cons x $ nil_ w
 
 append :: AnyT [a] -> AnyT [a] -> AnyT [a]
 append x y | typeOf x == typeOf y = f x y
-    where f x y = case uncons x of
-                       Nothing -> y
-                       Just (a,b) -> cons a $ f b y
+    where f x' y' = case uncons x' of
+                       Nothing -> y'
+                       Just (a,b) -> cons a $ f b y'
 append _ _ = error "append: unexpected arguments"
 
 reverse :: AnyT [a] -> AnyT [a]
 reverse xs | isList xs = rev xs (nil_ xs)
-    where rev xs acc = case uncons xs of
+    where rev xs' acc = case uncons xs' of
                            Nothing -> acc
-                           Just (x,xs) -> rev xs (cons x acc)
+                           Just (x,xs'') -> rev xs'' (cons x acc)
 reverse _ = error "reverse: unexpected argument"
 
 

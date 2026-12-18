@@ -103,7 +103,7 @@ integerLogBase b i =
         -- Try squaring the base first to cut down the number of divisions.
         let l = 2 * integerLogBase (b*b) i
             doDiv :: Integer -> Int -> Int
-            doDiv i l = if i < b then l else doDiv (i `div` b) (l+1)
+            doDiv i' l' = if i' < b then l' else doDiv (i' `div` b) (l'+1)
         in  doDiv (i `div` (b^l)) l
 
 
@@ -157,8 +157,8 @@ rationalToRealFloat x   =  x'
 --              floating-point number we construct will again be e.  If
 --              not, one more iteration is needed.
 
-              f e   = if e' == e then y else f e'
-                      where y      = encodeFloat (round (x * (1%b)^^e)) e
+              f e''   = if e' == e'' then y else f e'
+                      where y      = encodeFloat (round (x * (1%b)^^e'')) e''
                             (_,e') = decodeFloat y
               b     = floatRadix x'
 

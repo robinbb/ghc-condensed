@@ -1,8 +1,8 @@
 Stopped in Test.foldl, break026.hs:5:16-22
 _result :: Int = _
-c :: Int = 0
 go :: Int -> [t1] -> Int = _
-xs :: [t1] = _
+ys :: [t1] = _
+z :: Int = 0
 Stopped in Test.foldl.go, break026.hs:7:23-35
 _result :: Int = _
 c :: Int = 0
@@ -20,9 +20,9 @@ xs :: [Int] = _
 c = 1
 Stopped in Test.foldl, break026.hs:5:16-22
 _result :: Int = _
-c :: Int = 0
 go :: Int -> [t1] -> Int = _
-xs :: [t1] = _
+ys :: [t1] = _
+z :: Int = 0
 Stopped in Test.foldl.go, break026.hs:7:23-35
 _result :: Int = _
 c :: Int = 0

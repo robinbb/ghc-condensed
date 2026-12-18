@@ -118,9 +118,9 @@ graphFromEdgedVertices _reduceFn []            = emptyGraph
 graphFromEdgedVertices reduceFn edged_vertices =
   Graph graph vertex_fn (key_vertex . key_extractor)
   where key_extractor = node_key
-        (bounds, vertex_fn, key_vertex, numbered_nodes) =
+        (bounds', vertex_fn, key_vertex, numbered_nodes) =
           reduceFn edged_vertices key_extractor
-        graph = array bounds [ (v, sort $ mapMaybe key_vertex ks)
+        graph = array bounds' [ (v, sort $ mapMaybe key_vertex ks)
                              | (v, (node_dependencies -> ks)) <- numbered_nodes]
                 -- We normalize outgoing edges by sorting on node order, so
                 -- that the result doesn't depend on the order of the edges
@@ -172,20 +172,20 @@ reduceNodesIntoVertices
   :: ([(key, Vertex)] -> m)
   -> (key -> m -> Maybe Vertex)
   -> ReduceFn key payload
-reduceNodesIntoVertices fromList lookup nodes key_extractor =
-  (bounds, (!) vertex_map, key_vertex, numbered_nodes)
+reduceNodesIntoVertices fromList lookup' nodes key_extractor =
+  (bounds', (!) vertex_map, key_vertex, numbered_nodes)
   where
     max_v           = length nodes - 1
-    bounds          = (0, max_v) :: (Vertex, Vertex)
+    bounds'          = (0, max_v) :: (Vertex, Vertex)
 
     -- Keep the order intact to make the result depend on input order
     -- instead of key order
     numbered_nodes  = zip [0..] nodes
-    vertex_map      = array bounds numbered_nodes
+    vertex_map      = array bounds' numbered_nodes
 
     key_map = fromList
       [ (key_extractor node, v) | (v, node) <- numbered_nodes ]
-    key_vertex k = lookup k key_map
+    key_vertex k = lookup' k key_map
 
 -- See Note [reduceNodesIntoVertices implementations]
 reduceNodesIntoVerticesOrd :: Ord key => ReduceFn key payload
@@ -450,16 +450,16 @@ classifyEdges root getSucc edges =
 
     addTimes :: (Time, UniqFM key Time, UniqFM key Time) -> key
              -> (Time, UniqFM key Time, UniqFM key Time)
-    addTimes (time,starts,ends) n
+    addTimes (time,starts1,ends1) n
       --Dont reenter nodes
-      | elemUFM n starts
-      = (time,starts,ends)
+      | elemUFM n starts1
+      = (time,starts1,ends1)
       | otherwise =
         let
-          starts' = addToUFM starts n time
+          starts' = addToUFM starts1 n time
           time' = time + 1
           succs = getSucc n :: [key]
-          (time'',starts'',ends') = foldl' addTimes (time',starts',ends) succs
+          (time'',starts'',ends') = foldl' addTimes (time',starts',ends1) succs
           ends'' = addToUFM ends' n time''
         in
         (time'' + 1, starts'', ends'')
@@ -476,9 +476,9 @@ graphFromVerticesAndAdjacency
 graphFromVerticesAndAdjacency []       _     = emptyGraph
 graphFromVerticesAndAdjacency vertices edges = Graph graph vertex_node (key_vertex . key_extractor)
   where key_extractor = node_key
-        (bounds, vertex_node, key_vertex, _) = reduceNodesIntoVerticesOrd vertices key_extractor
+        (bounds', vertex_node, key_vertex, _) = reduceNodesIntoVerticesOrd vertices key_extractor
         key_vertex_pair (a, b) = (expectJust $ key_vertex a,
                                   expectJust $ key_vertex b)
         reduced_edges = map key_vertex_pair edges
-        graph = G.buildG bounds reduced_edges
+        graph = G.buildG bounds' reduced_edges
 

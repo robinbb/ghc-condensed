@@ -93,7 +93,7 @@ pprAbbrev = pprLEBWord . fromIntegral . fromEnum
 pprAbbrevDecls :: IsDoc doc => Platform -> Bool -> doc
 pprAbbrevDecls platform haveDebugLine =
   let mkAbbrev abbr tag chld flds =
-        let fld (tag, form) = pprLEBWord tag $$ pprLEBWord form
+        let fld (tag', form) = pprLEBWord tag' $$ pprLEBWord form
         in pprAbbrev abbr $$ pprLEBWord tag $$ pprByte chld $$
            vcat (map fld flds) $$ pprByte 0 $$ pprByte 0
       -- These are shared between DwAbbrSubprogram and
@@ -261,9 +261,9 @@ pprDwarfARange :: IsDoc doc => Platform -> DwarfARange -> doc
 pprDwarfARange platform arng =
     -- Offset due to Note [Info Offset].
     pprWord platform (pprAsmLabel platform (dwArngStartLabel arng) <> text "-1")
-    $$ pprWord platform length
+    $$ pprWord platform length'
   where
-    length = pprAsmLabel platform (dwArngEndLabel arng)
+    length' = pprAsmLabel platform (dwArngEndLabel arng)
              <> char '-' <> pprAsmLabel platform (dwArngStartLabel arng)
 
 -- | Information about unwind instructions for a procedure. This
@@ -305,8 +305,8 @@ pprDwarfFrame :: forall doc. IsDoc doc => Platform -> DwarfFrame -> doc
 pprDwarfFrame platform DwarfFrame{dwCieLabel=cieLabel,dwCieInit=cieInit,dwCieProcs=procs}
   = let cieStartLabel= mkAsmTempDerivedLabel cieLabel (fsLit "_start")
         cieEndLabel = mkAsmTempEndLabel cieLabel
-        length      = pprAsmLabel platform cieEndLabel <> char '-' <> pprAsmLabel platform cieStartLabel
-        spReg       = dwarfGlobalRegNo platform Sp
+        length'      = pprAsmLabel platform cieEndLabel <> char '-' <> pprAsmLabel platform cieStartLabel
+        spReg'       = dwarfGlobalRegNo platform Sp
         retReg      = dwarfReturnRegNo platform
         wordSize    = platformWordSizeInBytes platform
         pprInit :: (GlobalReg, Maybe UnwindExpr) -> doc
@@ -319,7 +319,7 @@ pprDwarfFrame platform DwarfFrame{dwCieLabel=cieLabel,dwCieInit=cieInit,dwCiePro
           ArchX86_64 -> pprByte dW_CFA_same_value $$ pprLEBWord 7
           _          -> empty
     in vcat [ line (pprAsmLabel platform cieLabel <> colon)
-            , pprData4' length -- Length of CIE
+            , pprData4' length' -- Length of CIE
             , line (pprAsmLabel platform cieStartLabel <> colon)
             , pprData4' (text "-1")
                                -- Common Information Entry marker (-1 = 0xf..f)
@@ -344,7 +344,7 @@ pprDwarfFrame platform DwarfFrame{dwCieLabel=cieLabel,dwCieInit=cieInit,dwCiePro
               -- (we need to set this manually as our (STG) Sp register is
               -- often not the architecture's default stack register)
             , pprByte dW_CFA_val_offset
-            , pprLEBWord (fromIntegral spReg)
+            , pprLEBWord (fromIntegral spReg')
             , pprLEBWord 0
             ] $$
        wordAlign platform $$

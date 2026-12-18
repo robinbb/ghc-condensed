@@ -22,7 +22,7 @@ f x = let
 
 -}
 
-f e = let { x = e; y = x } in y
+f e = let { x' = e; y' = x' } in y'
 
 z = 'a' where 
 

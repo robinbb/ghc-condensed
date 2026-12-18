@@ -128,7 +128,7 @@ instance BinaryEx Answer where
         i -> if i == sz then f AnswerDirect x else f AnswerForward $ BS.tail x
         where
             sz = sizeOf (undefined :: Ver) + sizeOf (undefined :: FileA)
-            f ctor x = let (a,b) = binarySplit x in ctor a $ getEx b
+            f ctor x' = let (a,b) = binarySplit x' in ctor a $ getEx b
 
 
 ---------------------------------------------------------------------
@@ -148,8 +148,8 @@ fileStoredValue ShakeOptions{shakeChange=c, shakeNeedDirectory=allowDir} (FileQ 
         Nothing -> pure Nothing
         Just (time,size) | c == ChangeModtime -> pure $ Just $ FileA time size noFileHash
         Just (time,size) -> do
-            hash <- unsafeInterleaveIO $ getFileHash x
-            pure $ Just $ FileA time size hash
+            hash' <- unsafeInterleaveIO $ getFileHash x
+            pure $ Just $ FileA time size hash'
 
 
 fileEqualValue :: ShakeOptions -> FileA -> FileA -> EqualCost
@@ -191,14 +191,14 @@ ruleLint opts k (FileR (Just v) True) = do
     now <- fileStoredValue opts k
     pure $ case now of
         Nothing -> Just "<missing>"
-        Just now | fileEqualValue opts v now == EqualCheap -> Nothing
-                 | otherwise -> Just $ show now
+        Just now' | fileEqualValue opts v now' == EqualCheap -> Nothing
+                 | otherwise -> Just $ show now'
 ruleLint _ _ _ = pure Nothing
 
 ruleIdentity :: ShakeOptions -> BuiltinIdentity FileQ FileR
 ruleIdentity opts | shakeChange opts == ChangeModtime = throwImpure errorNoHash
 ruleIdentity _ = \_ v -> case answer v of
-    Just (FileA _ size hash) -> Just $ runBuilder $ putExStorable size <> putExStorable hash
+    Just (FileA _ size hash') -> Just $ runBuilder $ putExStorable size <> putExStorable hash'
     Nothing -> Nothing
 
 ruleRun :: ShakeOptions -> (FilePath -> Rebuild) -> BuiltinRun FileQ FileR
@@ -229,7 +229,7 @@ ruleRun opts@ShakeOptions{..} rebuildFlags o@(FileQ (fileNameToString -> xStr)) 
                 now <- liftIO $ fileStoredValue opts o
                 case now of
                     Nothing -> rebuild
-                    Just now -> do alwaysRerun; retNew ChangedStore $ AnswerDirect (Ver 0) now
+                    Just now' -> do alwaysRerun; retNew ChangedStore $ AnswerDirect (Ver 0) now'
         {-
         _ | r == RebuildNever -> do
             now <- liftIO $ fileStoredValue opts o
@@ -240,19 +240,19 @@ ruleRun opts@ShakeOptions{..} rebuildFlags o@(FileQ (fileNameToString -> xStr)) 
                                 | otherwise = ChangedRecomputeDiff
                     retNew diff $ AnswerDirect now
         -}
-        Just (AnswerDirect ver old) | mode == RunDependenciesSame, verEq ver -> do
+        Just (AnswerDirect ver old') | mode == RunDependenciesSame, verEq ver -> do
             now <- liftIO $ fileStoredValue opts o
             let noHash (FileA _ _ x) = isNoFileHash x
             case now of
                 Nothing -> rebuild
-                Just now -> case fileEqualValue opts old now of
+                Just now'' -> case fileEqualValue opts old' now'' of
                     NotEqual ->
                         rebuild
                     -- if our last build used no file hashing, but this build should, then we must refresh the hash
-                    EqualCheap | if noHash old then shakeChange == ChangeModtimeAndDigestInput || noHash now else True ->
+                    EqualCheap | if noHash old' then shakeChange == ChangeModtimeAndDigestInput || noHash now'' else True ->
                         retOld ChangedNothing
                     _ ->
-                        retNew ChangedStore $ AnswerDirect ver now
+                        retNew ChangedStore $ AnswerDirect ver now''
         Just (AnswerForward ver _) | verEq ver, mode == RunDependenciesSame -> retOld ChangedNothing
         _ -> rebuild
     where
@@ -273,31 +273,31 @@ ruleRun opts@ShakeOptions{..} rebuildFlags o@(FileQ (fileNameToString -> xStr)) 
         rebuildWith act = do
             let answer ctor new = do
                     let b = case () of
-                                _ | Just old <- old
-                                    , Just old <- fromAnswer old
-                                    , fileEqualValue opts old new /= NotEqual -> ChangedRecomputeSame
+                                _ | Just old'' <- old
+                                    , Just old1 <- fromAnswer old''
+                                    , fileEqualValue opts old1 new /= NotEqual -> ChangedRecomputeSame
                                 _ -> ChangedRecomputeDiff
                     retNew b $ ctor new
             case act of
                 Nothing -> do
                     new <- liftIO $ storedValueError opts True "Error, file does not exist and no rule available:" o
                     answer (AnswerDirect $ Ver 0)  $ fromJust new
-                Just (ver, ModeForward act) -> do
-                    new <- act
+                Just (ver, ModeForward act') -> do
+                    new <- act'
                     case new of
                         Nothing -> do
                             -- Not 100% sure how you get here, but I think it involves RebuildLater and multi-file rules
                             historyDisable
                             retNew ChangedRecomputeDiff AnswerPhony
-                        Just new -> answer (AnswerForward $ Ver ver) new
-                Just (ver, ModeDirect act) -> do
+                        Just new' -> answer (AnswerForward $ Ver ver) new'
+                Just (ver, ModeDirect act'') -> do
                     cache <- historyLoad ver
                     case cache of
                         Just encodedHash -> do
-                            Just (FileA mod size _) <- liftIO $ storedValueError opts False "Error, restored the rule but did not produce file:" o
-                            answer (AnswerDirect $ Ver ver) $ FileA mod size $ getExStorable encodedHash
+                            Just (FileA mod' size _) <- liftIO $ storedValueError opts False "Error, restored the rule but did not produce file:" o
+                            answer (AnswerDirect $ Ver ver) $ FileA mod' size $ getExStorable encodedHash
                         Nothing -> do
-                            act
+                            act''
                             new <- liftIO $ storedValueError opts False "Error, rule finished running but did not produce file:" o
                             case new of
                                 Nothing -> do
@@ -306,19 +306,19 @@ ruleRun opts@ShakeOptions{..} rebuildFlags o@(FileQ (fileNameToString -> xStr)) 
                                     -- but it's just too rare to bother
                                     historyDisable
                                     retNew ChangedRecomputeDiff AnswerPhony
-                                Just new@(FileA _ _ fileHash) -> do
+                                Just new''@(FileA _ _ fileHash) -> do
                                     producesUnchecked [xStr]
-                                    res <- answer (AnswerDirect $ Ver ver) new
+                                    res <- answer (AnswerDirect $ Ver ver) new''
                                     historySave ver $ runBuilder $
                                         if isNoFileHash fileHash then throwImpure errorNoHash else putExStorable fileHash
                                     pure res
-                Just (_, ModePhony act) -> do
+                Just (_, ModePhony act1) -> do
                     -- See #523 and #524
                     -- Shake runs the dependencies first, but stops when one has changed.
                     -- We don't want to run the existing deps first if someone changes the build system,
                     -- so insert a fake dependency that cuts the process dead.
                     alwaysRerun
-                    act
+                    act1
                     retNew ChangedRecomputeDiff AnswerPhony
 
 
@@ -340,12 +340,12 @@ resultHasChanged file = do
         Just (Right v) -> answer v
     case old of
         Nothing -> pure True
-        Just old -> do
+        Just old' -> do
             opts <- getShakeOptions
             new <- liftIO $ fileStoredValue opts filename
             pure $ case new of
                 Nothing -> True
-                Just new -> fileEqualValue opts old new == NotEqual
+                Just new' -> fileEqualValue opts old' new' == NotEqual
 
 
 ---------------------------------------------------------------------
@@ -405,13 +405,13 @@ needHasChanged paths = withFrozenCallStack $ do
     self <- getCurrentKey
     selfVal <- case self of
         Nothing -> pure Nothing
-        Just self -> getDatabaseValueGeneric self
+        Just self' -> getDatabaseValueGeneric self'
     case selfVal of
         Nothing -> pure paths -- never build before or not a key, so everything has changed
-        Just selfVal -> flip filterM paths $ \path -> do
+        Just selfVal' -> flip filterM paths $ \path -> do
             pathVal <- getDatabaseValue (FileQ $ fileNameFromString path)
             pure $ case pathVal of
-                Just pathVal | changed pathVal > built selfVal -> True
+                Just pathVal' | changed pathVal' > built selfVal' -> True
                 _ -> False
 
 
@@ -438,7 +438,7 @@ neededCheck xs = withFrozenCallStack $ do
     pre <- liftIO $ mapM (fileStoredValue opts . FileQ) xs
     post <- apply_ id xs
     let bad = [ (x, if isJust a then "File change" else "File created")
-              | (x, a, FileR (Just b) _) <- zip3 xs pre post, maybe NotEqual (\a -> fileEqualValue opts a b) a == NotEqual]
+              | (x, a, FileR (Just b) _) <- zip3 xs pre post, maybe NotEqual (\a' -> fileEqualValue opts a' b) a == NotEqual]
     case bad of
         [] -> pure ()
         (file,msg):_ -> throwM $ errorStructured

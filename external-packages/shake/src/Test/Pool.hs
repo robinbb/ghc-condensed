@@ -70,9 +70,9 @@ main = testSimple $ do
         assertWithin 1 $ waitBarrier done
 
         -- check high priority stuff runs first
-        res <- newVar ""
+        res' <- newVar ""
         runPool deterministic 1 $ \pool -> do
-            let note c = modifyVar_ res $ pure . (c:)
+            let note c = modifyVar_ res' $ pure . (c:)
             -- deliberately in a random order
             addPool PoolBatch pool $ note 'b'
             addPool PoolException pool $ note 'e'
@@ -80,29 +80,29 @@ main = testSimple $ do
             addPool PoolStart pool $ note 's'
             addPool PoolResume pool $ note 'r'
             addPool PoolException pool $ note 'e'
-        (=== "bssree") =<< readVar res
+        (=== "bssree") =<< readVar res'
 
         -- check that killing a thread pool stops the tasks, bug 545
         -- and propagates the right exception
         thread <- newBarrier
         died <- newBarrier
-        done <- newBarrier
+        done' <- newBarrier
         t <- flip forkFinally (signalBarrier died) $ runPool deterministic 1 $ \pool ->
             add pool $
-                flip onException (signalBarrier done ()) $ do
+                flip onException (signalBarrier done' ()) $ do
                     flip throwTo Overflow =<< waitBarrier thread
                     sleep 10
         signalBarrier thread t
-        assertWithin 1 $ waitBarrier done
-        res <- assertWithin 1 $ waitBarrier died
-        mapLeft fromException res === Left (Just Overflow)
+        assertWithin 1 $ waitBarrier done'
+        res'' <- assertWithin 1 $ waitBarrier died
+        mapLeft fromException res'' === Left (Just Overflow)
 
         -- check that killing a thread pool aborts all threads before it returns
-        started <- newBarrier
+        started' <- newBarrier
         var <- newVar False
         void $ try_ $ runPool deterministic 2 $ \pool -> do
-                   add pool $ try_ $ (do signalBarrier started (); sleep 10) `finally` (do sleep 1; writeVar var True)
-                   add pool $ do waitBarrier started; throw Overflow
+                   add pool $ try_ $ (do signalBarrier started' (); sleep 10) `finally` (do sleep 1; writeVar var True)
+                   add pool $ do waitBarrier started'; throw Overflow
         (=== True) =<< readVar var
 
     -- benchmark for testing thread performance, see https://github.com/ndmitchell/shake/pull/751

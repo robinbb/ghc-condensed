@@ -151,8 +151,8 @@ data InternalModBreaks = InternalModBreaks
 -- 'InternalModBreaks' module (the first argument) and its breakpoint infos
 -- (the @IntMap CgBreakInfo@ argument)
 mkInternalModBreaks :: Module -> IntMap CgBreakInfo -> ModBreaks -> InternalModBreaks
-mkInternalModBreaks mod im mbs =
-  assertPpr (mod == modBreaks_module mbs)
+mkInternalModBreaks mod' im mbs =
+  assertPpr (mod' == modBreaks_module mbs)
     (text "Constructing InternalModBreaks with the ModBreaks of a different module!") $
       InternalModBreaks im mbs
 
@@ -193,8 +193,8 @@ newtype InternalBreakLoc = InternalBreakLoc { internalBreakLoc :: BreakpointId }
 
 -- | Get an internal breakpoint info by 'InternalBreakpointId'
 getInternalBreak :: InternalBreakpointId -> InternalModBreaks -> CgBreakInfo
-getInternalBreak (InternalBreakpointId mod ix) imbs =
-  assert_modules_match mod (imodBreaks_module imbs) $
+getInternalBreak (InternalBreakpointId mod' ix) imbs =
+  assert_modules_match mod' (imodBreaks_module imbs) $
     imodBreaks_breakInfo imbs IM.! ix
 
 -- | Assert that the module in the 'InternalBreakpointId' and in

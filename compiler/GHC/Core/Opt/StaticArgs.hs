@@ -80,8 +80,8 @@ import GHC.Data.FastString
 doStaticArgs :: UniqSupply -> CoreProgram -> CoreProgram
 doStaticArgs us binds = snd $ mapAccumL sat_bind_threaded_us us binds
   where
-    sat_bind_threaded_us us bind =
-        let (us1, us2) = splitUniqSupply us
+    sat_bind_threaded_us us' bind =
+        let (us1, us2) = splitUniqSupply us'
         in (us1, fst $ runSAT us2 (satBind bind emptyUniqSet))
 
 -- We don't bother to SAT recursive groups since it can lead
@@ -226,8 +226,8 @@ satExpr (Case expr bndr ty alts) interesting_ids = do
     let (alts', sat_infos_alts) = unzip zipped_alts'
     return (Case expr' bndr ty alts', mergeIdSATInfo sat_info_expr' (mergeIdSATInfos sat_infos_alts), Nothing)
   where
-    satAlt (Alt con bndrs expr) = do
-        (expr', sat_info_expr) <- satTopLevelExpr expr interesting_ids
+    satAlt (Alt con bndrs expr'') = do
+        (expr', sat_info_expr) <- satTopLevelExpr expr'' interesting_ids
         return (Alt con bndrs expr', sat_info_expr)
 
 satExpr (Let bind body) interesting_ids = do

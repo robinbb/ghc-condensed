@@ -52,65 +52,65 @@ main = do
     --
     -- notWord32#
     --
-    let input = allWord32
-        expected = [ toWord32 (complement a) | a <- input ]
-        actual = [ apply1 notWord32# a | a <- input ]
-    checkResults "notWord32#" input expected actual
+    let input'' = allWord32
+        expected'' = [ toWord32 (complement a) | a <- input'' ]
+        actual1 = [ apply1 notWord32# a | a <- input'' ]
+    checkResults "notWord32#" input'' expected'' actual1
 
     --
     -- plusWord32#
     --
-    let input = [ (a, b) | a <- allWord32, b <- allWord32 ]
-        expected = [ toWord32 (a + b) | (a, b) <- input ]
-        actual = [ apply2 plusWord32# a b | (a, b) <- input ]
-    checkResults "plusWord32#" input expected actual
+    let input1 = [ (a, b) | a <- allWord32, b <- allWord32 ]
+        expected1 = [ toWord32 (a + b) | (a, b) <- input1 ]
+        actual2 = [ apply2 plusWord32# a b | (a, b) <- input1 ]
+    checkResults "plusWord32#" input1 expected1 actual2
 
     --
     -- subWord32#
     --
-    let input = [ (a, b) | a <- allWord32, b <- allWord32 ]
-        expected = [ toWord32 (a - b) | (a, b) <- input ]
-        actual = [ apply2 subWord32# a b | (a, b) <- input ]
-    checkResults "subWord32#" input expected actual
+    let input2 = [ (a, b) | a <- allWord32, b <- allWord32 ]
+        expected2 = [ toWord32 (a - b) | (a, b) <- input2 ]
+        actual3 = [ apply2 subWord32# a b | (a, b) <- input2 ]
+    checkResults "subWord32#" input2 expected2 actual3
 
     --
     -- timesWord32#
     --
-    let input = [ (a, b) | a <- allWord32, b <- allWord32 ]
-        expected = [ toWord32 (a * b) | (a, b) <- input ]
-        actual = [ apply2 timesWord32# a b | (a, b) <- input ]
-    checkResults "timesWord32#" input expected actual
+    let input3 = [ (a, b) | a <- allWord32, b <- allWord32 ]
+        expected3 = [ toWord32 (a * b) | (a, b) <- input3 ]
+        actual4 = [ apply2 timesWord32# a b | (a, b) <- input3 ]
+    checkResults "timesWord32#" input3 expected3 actual4
 
     --
     -- remWord32#
     --
-    let input =
+    let input4 =
             -- Don't divide by 0.
             [ (a, b) | a <- allWord32, b <- allWord32 , b /= 0 ]
-        expected = [ toWord32 (a `rem` b) | (a, b) <- input ]
-        actual = [ apply2 remWord32# a b | (a, b) <- input ]
-    checkResults "remWord32#" input expected actual
+        expected4 = [ toWord32 (a `rem` b) | (a, b) <- input4 ]
+        actual5 = [ apply2 remWord32# a b | (a, b) <- input4 ]
+    checkResults "remWord32#" input4 expected4 actual5
 
     --
     -- quotWord32#
     --
-    let input =
+    let input5 =
             [ (a, b) | a <- allWord32, b <- allWord32, b /= 0 ]
-        expected = [ toWord32 (a `quot` b) | (a, b) <- input ]
-        actual = [ apply2 quotWord32# a b | (a, b) <- input ]
-    checkResults "quotWord32#" input expected actual
+        expected5 = [ toWord32 (a `quot` b) | (a, b) <- input5 ]
+        actual' = [ apply2 quotWord32# a b | (a, b) <- input5 ]
+    checkResults "quotWord32#" input5 expected5 actual'
 
     --
     -- quotRemWord32#
     --
-    let input =
+    let input' =
             [ (a, b) | a <- allWord32, b <- allWord32, b /= 0 ]
-        expected =
-            [ (toWord32 q, toWord32 r)  | (a, b) <- input
+        expected' =
+            [ (toWord32 q, toWord32 r)  | (a, b) <- input'
             , let (q, r) = a `quotRem` b
             ]
-        actual = [ apply3 quotRemWord32# a b | (a, b) <- input ]
-    checkResults "quotRemWord32#" input expected actual
+        actual'' = [ apply3 quotRemWord32# a b | (a, b) <- input' ]
+    checkResults "quotRemWord32#" input' expected' actual''
 
 
 checkResults

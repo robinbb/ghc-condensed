@@ -83,7 +83,7 @@ spec = describe "EmbedSpec" $ do
         let
             edef =
                 entityDef $ Proxy @ModelWithList
-            fieldDef = (\case { [fieldDef] -> fieldDef; _ -> error "spec: unexpected value" }) $
+            fieldDef = (\case { [fieldDef''] -> fieldDef''; _ -> error "spec: unexpected value" }) $
                 getEntityFields edef
         it "has the right type" $ do
             fieldType fieldDef
@@ -95,7 +95,7 @@ spec = describe "EmbedSpec" $ do
         let
             edef =
                 entityDef $ Proxy @MapIdValue
-            fieldDef = (\case { [fieldDef] -> fieldDef; _ -> error "spec: unexpected value" }) $
+            fieldDef = (\case { [fieldDef1] -> fieldDef1; _ -> error "spec: unexpected value" }) $
                 getEntityFields edef
         it "has the right type" $ do
             fieldType fieldDef
@@ -112,7 +112,7 @@ spec = describe "EmbedSpec" $ do
         let
             edef =
                 entityDef $ Proxy @HasMap
-            fieldDef = (\case { [fieldDef] -> fieldDef; _ -> error "spec: unexpected value" }) $
+            fieldDef = (\case { [fieldDef'] -> fieldDef'; _ -> error "spec: unexpected value" }) $
                 getEntityFields edef
         it "has the right type" $ do
             fieldType fieldDef
@@ -149,7 +149,7 @@ spec = describe "EmbedSpec" $ do
                 entityDef $ Proxy @SelfEmbed
         describe "fieldReference" $ do
             let
-                (_nameField, selfField) = case getEntityFields edef of { [_nameField, selfField] -> (_nameField, selfField); _ -> error "edef: unexpected value" }
+                (_nameField, selfField) = case getEntityFields edef of { [_nameField, selfField'] -> (_nameField, selfField'); _ -> error "edef: unexpected value" }
             it "has self reference" $ do
                 fieldReference selfField
                     `shouldBe` NoReference

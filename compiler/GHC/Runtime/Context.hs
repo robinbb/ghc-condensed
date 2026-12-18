@@ -392,10 +392,10 @@ icInScopeTTs :: InteractiveContext -> [TyThing]
 icInScopeTTs ictxt = filter in_scope_unqualified (ic_tythings ictxt)
   where
     in_scope_unqualified thing = or
-        [ unQualOK gre
+        [ unQualOK gre'
         | gre <- tyThingLocalGREs thing
         , let name = greName gre
-        , Just gre <- [lookupGRE_Name (icReaderEnv ictxt) name]
+        , Just gre' <- [lookupGRE_Name (icReaderEnv ictxt) name]
         ]
 
 -- | Get the NamePprCtx function based on the flags and this InteractiveContext
@@ -473,14 +473,14 @@ icExtendGblRdrEnv drop_only_qualified env tythings
                             -- the list shadow things at the back
   where
     -- One at a time, to ensure each shadows the previous ones
-    add thing env
+    add thing env'
        | is_sub_bndr thing
-       = env
+       = env'
        | otherwise
        = foldl' extendGlobalRdrEnv env1 new_gres
        where
           new_gres = tyThingLocalGREs thing
-          env1     = shadowNames drop_only_qualified env $ mkGlobalRdrEnv new_gres
+          env1     = shadowNames drop_only_qualified env' $ mkGlobalRdrEnv new_gres
 
     -- Ugh! The new_tythings may include record selectors, since they
     -- are not implicit-ids, and must appear in the TypeEnv.  But they
@@ -498,8 +498,8 @@ substInteractiveContext ictxt@InteractiveContext{ ic_tythings = tts } subst
   | isEmptyTCvSubst subst = ictxt
   | otherwise             = ictxt { ic_tythings = map subst_ty tts }
   where
-    subst_ty (AnId id)
-      = AnId $ updateIdTypeAndMult (substTyAddInScope subst) id
+    subst_ty (AnId id')
+      = AnId $ updateIdTypeAndMult (substTyAddInScope subst) id'
       -- Variables in the interactive context *can* mention free type variables
       -- because of the runtime debugger. Otherwise you'd expect all
       -- variables bound in the interactive context to be closed.

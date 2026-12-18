@@ -84,10 +84,10 @@ slurpJoinMovs platform live
          = foldl' slurpLI    rs instrs
 
         slurpLI    rs (LiveInstr _      Nothing)    = rs
-        slurpLI    rs (LiveInstr instr (Just live))
+        slurpLI    rs (LiveInstr instr (Just live'))
                 | Just (r1, r2) <- takeRegRegMoveInstr platform instr
-                , r1 `elemRegs` liveDieRead live
-                , r2 `elemRegs` liveBorn live
+                , r1 `elemRegs` liveDieRead live'
+                , r2 `elemRegs` liveBorn live'
 
                 -- only coalesce movs between two virtuals for now,
                 -- else we end up with allocatable regs in the live

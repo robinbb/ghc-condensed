@@ -113,10 +113,10 @@ lookupMiniFixityEnv MFE{mfe_data_level_names, mfe_type_level_names} name
   where
     namespace = nameNameSpace name
 
-    find_fixity_in_env mini_fix_env name
+    find_fixity_in_env mini_fix_env name'
       = lookupFsEnv mini_fix_env (occNameFS occ)
       where
-        occ = nameOccName name
+        occ = nameOccName name'
 
 emptyMiniFixityEnv :: MiniFixityEnv
 emptyMiniFixityEnv = MFE emptyFsEnv emptyFsEnv

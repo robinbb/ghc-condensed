@@ -11,9 +11,9 @@ main = do
   createDirectoryIfMissing False dir
   r <- tryIOError (openFile dir ReadMode)
   print r
-  r <- tryIOError (openFile dir WriteMode)
-  print r
-  r <- tryIOError (openFile dir AppendMode)
-  print r
-  r <- tryIOError (openFile dir ReadWriteMode)
-  print r
+  r' <- tryIOError (openFile dir WriteMode)
+  print r'
+  r'' <- tryIOError (openFile dir AppendMode)
+  print r''
+  r1 <- tryIOError (openFile dir ReadWriteMode)
+  print r1

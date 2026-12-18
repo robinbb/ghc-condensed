@@ -37,8 +37,8 @@ import GHC.Fingerprint
 readHexFingerprint :: String -> Fingerprint
 readHexFingerprint s = Fingerprint w1 w2
  where (s1,s2) = splitAt 16 s
-       w1 = case readHex s1 of { [(w1,"")] -> w1; _ -> error "readHexFingerprint: unexpected value" }
-       w2 = case readHex (take 16 s2) of { [(w2,"")] -> w2; _ -> error "readHexFingerprint: unexpected value" }
+       w1 = case readHex s1 of { [(w1',"")] -> w1'; _ -> error "readHexFingerprint: unexpected value" }
+       w2 = case readHex (take 16 s2) of { [(w2',"")] -> w2'; _ -> error "readHexFingerprint: unexpected value" }
 
 fingerprintByteString :: BS.ByteString -> Fingerprint
 fingerprintByteString bs = unsafeDupablePerformIO $

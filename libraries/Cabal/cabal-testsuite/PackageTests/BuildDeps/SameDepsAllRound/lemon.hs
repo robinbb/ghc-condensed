@@ -4,5 +4,5 @@ import Text.PrettyPrint
 
 main = do
     putStrLn (render (text "foo"))
-    let text = "lemon"
-    C.putStrLn $ C.pack text
+    let str = "lemon"
+    C.putStrLn $ C.pack str

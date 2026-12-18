@@ -277,7 +277,7 @@ substArg env (StgVarArg from) = StgVarArg (substVar env from)
 substArg _   (StgLitArg lit)  = StgLitArg lit
 
 substVar :: CseEnv -> InId -> OutId
-substVar env id = fromMaybe id $ lookupVarEnv (ce_subst env) id
+substVar env id' = fromMaybe id' $ lookupVarEnv (ce_subst env) id'
 
 -- Functions to enter binders
 
@@ -302,7 +302,7 @@ substBndrs env bndrs = mapAccumL substBndr env bndrs
 
 substPairs :: CseEnv -> [(InVar, a)] -> (CseEnv, [(OutVar, a)])
 substPairs env bndrs = mapAccumL go env bndrs
-  where go env (id, x) = let (env', id') = substBndr env id
+  where go env'' (id'', x) = let (env', id') = substBndr env'' id''
                          in (env', (id', x))
 
 -- Main entry point

@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- | See "Turtle.Tutorial" to learn how to use this library or "Turtle.Prelude"
 --  for a quick-start guide.

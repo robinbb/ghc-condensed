@@ -87,13 +87,13 @@ docEq rd1 rd2 = case (rd1, rd2) of
     (NoDoc, NoDoc) -> True
     (NilAbove ds1, NilAbove ds2) -> docEq ds1 ds2
     (TextBeside td1 ds1, TextBeside td2 ds2) | annotToTd td1 `tdEq` annotToTd td2 -> docEq ds1 ds2
-    (Nest k1 d1, Nest k2 d2) | k1 == k2 -> docEq d1 d2
+    (Nest k1 d1', Nest k2 d2') | k1 == k2 -> docEq d1' d2'
     (Union d11 d12, Union d21 d22) -> docEq d11 d21 && docEq d12 d22
     (_,_) -> False
     
 -- algebraic equality, with text reduction
 deq :: Doc () -> Doc () -> Bool
-deq d1 d2 = docEq (reduceDoc' d1) (reduceDoc' d2) where
+deq d1' d2' = docEq (reduceDoc' d1') (reduceDoc' d2') where
     reduceDoc' = mergeTexts . reduceDoc
 deqs :: [Doc ()] -> [Doc ()] -> Bool
 deqs ds1 ds2 = 
@@ -103,7 +103,7 @@ deqs ds1 ds2 =
 
         
 zipLayouts :: Doc () -> Doc () -> Maybe [(Doc (),Doc ())]
-zipLayouts d1 d2 = zipE (reducedDocs d1) (reducedDocs d2)
+zipLayouts d1' d2' = zipE (reducedDocs d1') (reducedDocs d2')
     where reducedDocs = map mergeTexts . flattenDoc
 
 zipE :: [Doc ()] -> [Doc ()] -> Maybe [(Doc (), Doc ())]
@@ -115,15 +115,15 @@ zipE l1 l2 | length l1 == length l2 = Just $ zip l1 l2
 -- abstract render equality for layouts
 -- should only be performed if the number of layouts is reasonably small
 rdeq :: Doc () -> Doc () -> Bool
-rdeq d1 d2 = maybe False id . fmap (all (uncurry layoutEq)) $ zipLayouts d1 d2
-    where layoutEq d1 d2 = (abstractLayout d1) == (abstractLayout d2)
+rdeq d1' d2' = maybe False id . fmap (all (uncurry layoutEq)) $ zipLayouts d1' d2'
+    where layoutEq d1'' d2'' = (abstractLayout d1'') == (abstractLayout d2'')
 
 layoutsCountBounded :: Int -> [Doc ()] -> Bool
 layoutsCountBounded k docs = isBoundedBy k (concatMap flattenDoc docs)
   where
     isBoundedBy _ [] = True
     isBoundedBy 0 (_:_) = False
-    isBoundedBy k (_:xs) = isBoundedBy (k-1) xs
+    isBoundedBy k' (_:xs') = isBoundedBy (k'-1) xs'
 
 layoutCountBounded :: Int -> Doc () -> Bool
 layoutCountBounded k doc = layoutsCountBounded k [doc]
@@ -173,7 +173,7 @@ prop_t2_a x   = not (isEmpty x) && not (isNest x) ==> text "" <> x `deq` x
 isNest :: Doc () -> Bool
 isNest d = case reduceDoc d of
     (Nest _ _) -> True
-    (Union d1 d2) -> isNest d1 || isNest d2
+    (Union d1' d2') -> isNest d1' || isNest d2'
     _ -> False
 
 check_t = do
@@ -240,7 +240,7 @@ prop_l2 _ k ps  = nest k (sep ps)        `deq` sep (map (nest k) ps)
 
 
 prop_l1' sp cps cqs =
-    let (ps, qs) = case map buildDocList [cps,cqs] of { [ps,qs] -> (ps, qs); _ -> error "prop_l1': unexpected value" } in
+    let (ps, qs) = case map buildDocList [cps,cqs] of { [ps',qs'] -> (ps', qs'); _ -> error "prop_l1': unexpected value" } in
     layoutCountBounded maxLayouts (sp (ps++qs)) ==> prop_l1 sp ps qs
 prop_l2' sp k  ps = prop_l2 sp k (buildDocList ps)
 check_l = do
@@ -295,9 +295,9 @@ sepDef docs = let ds = filter (not . isEmpty) docs in
               case ds of
                   [] -> empty
                   [d] -> d
-                  ds -> reduceDoc (oneLiner (reduceDoc $ hsep ds) 
+                  ds' -> reduceDoc (oneLiner (reduceDoc $ hsep ds') 
                                     `Union`
-                                  (reduceDoc $ foldr ($+$) empty ds))
+                                  (reduceDoc $ foldr ($+$) empty ds'))
 
 check_list_def = do 
     myTest "hcat def" (prop_hcat . buildDocList) 
@@ -394,8 +394,8 @@ fillDef g = normalize . fill' 0 . filter (not . isEmpty) . map reduceDoc
     [] -> NoDoc
     ls -> foldr1 Union (map combine ls) 
     where
-    combine p | isOneLiner p = p $+$ ps
-              | otherwise    = p $$  ps
+    combine p' | isOneLiner p' = p' $+$ ps
+              | otherwise    = p' $$  ps
 
 
 check_fill_prop :: Testable a => String -> ([Doc ()] -> a) -> IO ()
@@ -459,10 +459,10 @@ genericProp c q doc =
         rec = genericProp c q
         subs d = case d of
             Empty            -> []
-            NilAbove d       -> [rec d]
-            TextBeside _ d   -> [rec d]
-            Nest _ d         -> [rec d]
-            Union d1 d2      -> [rec d1, rec d2]
+            NilAbove d'       -> [rec d']
+            TextBeside _ d''   -> [rec d'']
+            Nest _ d3'         -> [rec d3']
+            Union d1' d2'      -> [rec d1', rec d2']
             NoDoc            -> []
             Beside _ _ _   -> subs (reduceDoc d)
             Above _ _ _    -> subs (reduceDoc d)
@@ -490,7 +490,7 @@ prop_inv2 = genericProp (&&) textBesideNotNest where
 -}
 prop_inv3 :: Doc () -> Bool
 prop_inv3 = genericProp (&&) unionsFlattenSame where
-    unionsFlattenSame (Union d1 d2) = stop (pairwiseEqual (extractTexts d1 ++ extractTexts d2))
+    unionsFlattenSame (Union d1' d2') = stop (pairwiseEqual (extractTexts d1' ++ extractTexts d2'))
     unionsFlattenSame _ = recurse True
 pairwiseEqual (x:y:zs) = x==y && pairwiseEqual (y:zs)
 pairwiseEqual _ = True
@@ -501,7 +501,7 @@ pairwiseEqual _ = True
 -}
 prop_inv4 :: Doc () -> Bool
 prop_inv4 = genericProp (&&) unionArgs where
-    unionArgs (Union d1 d2) | goodUnionArg d1 && goodUnionArg d2 = recurse True
+    unionArgs (Union d1' d2') | goodUnionArg d1' && goodUnionArg d2' = recurse True
                             | otherwise = stop False
     unionArgs _ = recurse True
     goodUnionArg (TextBeside _ _) = True
@@ -516,7 +516,7 @@ prop_inv4 = genericProp (&&) unionArgs where
 prop_inv5 :: Doc () -> Bool
 prop_inv5 = genericProp (&&) unionArgs . reduceDoc where
     unionArgs NoDoc = stop False
-    unionArgs (Union d1 d2) = stop $ genericProp (&&) noDocIsFirstLine d1 && nonEmptySet (reduceDoc d2)
+    unionArgs (Union d1' d2') = stop $ genericProp (&&) noDocIsFirstLine d1' && nonEmptySet (reduceDoc d2')
     unionArgs _ = (True,True) -- recurse
     noDocIsFirstLine (NilAbove d)    = stop $ genericProp (&&) unionArgs d
     noDocIsFirstLine _               = recurse True
@@ -538,8 +538,8 @@ isEmptyDoc d = case emptyReduction d of Empty -> True; _ -> False
   If all arguments of one of the list versions are empty documents, the list is an empty document
 -}
 prop_inv6a :: ([Doc ()] -> Doc ()) -> Property
-prop_inv6a sep = forAll emptyDocListGen $
-    \ds -> isEmptyRepr (sep $ buildDocList ds)
+prop_inv6a sep' = forAll emptyDocListGen $
+    \ds -> isEmptyRepr (sep' $ buildDocList ds)
   where
       isEmptyRepr Empty = True
       isEmptyRepr _     = False
@@ -554,7 +554,7 @@ prop_inv6a sep = forAll emptyDocListGen $
 
 prop_inv7 :: Doc () -> Bool
 prop_inv7 = genericProp (&&) firstLonger where
-    firstLonger (Union d1 d2) = (firstLineLength d1 >= firstLineLength d2, True)
+    firstLonger (Union d1' d2') = (firstLineLength d1' >= firstLineLength d2', True)
     firstLonger _ = (True, True)
 
 {- 
@@ -642,12 +642,12 @@ check_non_prims = do
         (fsep . map text) 
             [show (42 :: Int), show (42 :: Integer), show (42 :: Float), show (42 :: Double), show (42 :: Rational)]
     myTest "Definition of <+>" $ \cd1 cd2 -> 
-        let (d1,d2) = (buildDoc cd1, buildDoc cd2) in 
-        layoutsCountBounded maxLayouts [d1,d2] ==>
-        not (isEmpty d1) && not (isEmpty d2)   ==>
-        d1 <+> d2 `rdeq` d1 <> space <> d2 
+        let (d1',d2') = (buildDoc cd1, buildDoc cd2) in 
+        layoutsCountBounded maxLayouts [d1',d2'] ==>
+        not (isEmpty d1') && not (isEmpty d2')   ==>
+        d1' <+> d2' `rdeq` d1' <> space <> d2' 
         
-    myTest "hang" $ liftDoc2 (\d1 d2 -> hang d1 2 d2 `deq` sep [d1, nest 2 d2])
+    myTest "hang" $ liftDoc2 (\d1'' d2'' -> hang d1'' 2 d2'' `deq` sep [d1'', nest 2 d2''])
     
     let pLift f cp cds = f (buildDoc cp) (buildDocList cds)
     myTest "punctuate" $ pLift (\p ds -> (punctuate p ds) `deqs` (punctuateDef p ds))
@@ -700,33 +700,33 @@ check_improvements = do
 -- old implementation of fill
 fillOld :: Bool -> [Doc ()] -> RDoc ()
 fillOld _ []     = empty
-fillOld g (p:ps) = fill1 g (reduceDoc p) 0 ps where
-    fill1 :: Bool -> RDoc () -> Int -> [Doc ()] -> Doc ()
-    fill1 _ _                   k _  | k `seq` False = undefined
-    fill1 _ NoDoc               _ _  = NoDoc
-    fill1 g (p `Union` q)       k ys = fill1 g p k ys
+fillOld g (p:ps) = fill1' g (reduceDoc p) 0 ps where
+    fill1' :: Bool -> RDoc () -> Int -> [Doc ()] -> Doc ()
+    fill1' _ _                   k _  | k `seq` False = undefined
+    fill1' _ NoDoc               _ _  = NoDoc
+    fill1' g' (p' `Union` q)       k ys = fill1' g' p' k ys
                                        `union_`
-                                       (aboveNest q False k (fillOld g ys))
+                                       (aboveNest q False k (fillOld g' ys))
 
-    fill1 g Empty               k ys = mkNest k (fillOld g ys)
-    fill1 g (Nest n p)          k ys = nest_ n (fill1 g p (k - n) ys)
+    fill1' g'' Empty               k ys = mkNest k (fillOld g'' ys)
+    fill1' g1 (Nest n p'')          k ys = nest_ n (fill1' g1 p'' (k - n) ys)
 
-    fill1 g (NilAbove p)        k ys = nilAbove_ (aboveNest p False k (fillOld g ys))
-    fill1 g (TextBeside s p)    k ys = textBeside_ s (fillNB g p (k - annotSize s) ys)
-    fill1 _ (Above {})          _ _  = error "fill1 Above"
-    fill1 _ (Beside {})         _ _  = error "fill1 Beside"
+    fill1' g2 (NilAbove p3)        k ys = nilAbove_ (aboveNest p3 False k (fillOld g2 ys))
+    fill1' g3 (TextBeside s p4)    k ys = textBeside_ s (fillNB' g3 p4 (k - annotSize s) ys)
+    fill1' _ (Above {})          _ _  = error "fill1 Above"
+    fill1' _ (Beside {})         _ _  = error "fill1 Beside"
         -- fillNB gap textBesideArgument space_left docs
-    fillNB :: Bool -> Doc () -> Int -> [Doc ()] -> Doc ()
-    fillNB _ _           k _  | k `seq` False = undefined
-    fillNB g (Nest _ p)  k ys  = fillNB g p k ys
-    fillNB _ Empty _ []        = Empty
-    fillNB g Empty k (y:ys)    = nilBeside g (fill1 g (oneLiner (reduceDoc y)) k1 ys)
+    fillNB' :: Bool -> Doc () -> Int -> [Doc ()] -> Doc ()
+    fillNB' _ _           k _  | k `seq` False = undefined
+    fillNB' g4 (Nest _ p5)  k ys  = fillNB' g4 p5 k ys
+    fillNB' _ Empty _ []        = Empty
+    fillNB' g5 Empty k (y:ys)    = nilBeside g5 (fill1' g5 (oneLiner (reduceDoc y)) k1 ys)
                                  `mkUnion` 
-                                 nilAboveNest False k (fillOld g (y:ys))
+                                 nilAboveNest False k (fillOld g5 (y:ys))
                                where
-                                 k1 | g         = k - 1
+                                 k1 | g5         = k - 1
                                     | otherwise = k
-    fillNB g p k ys            = fill1 g p k ys
+    fillNB' g6 p6 k ys            = fill1' g6 p6 k ys
 
 
 -- Specification: 
@@ -738,35 +738,35 @@ fillOld g (p:ps) = fill1 g (reduceDoc p) 0 ps where
 --                      p1 $$ fill ps
 fillOld2 :: Bool -> [Doc ()] -> RDoc ()
 fillOld2 _ []     = empty
-fillOld2 g (p:ps) = fill1 g (reduceDoc p) 0 ps where
-    fill1 :: Bool -> RDoc () -> Int -> [Doc ()] -> Doc ()
-    fill1 _ _                   k _  | k `seq` False = undefined
-    fill1 _ NoDoc               _ _  = NoDoc
-    fill1 g (p `Union` q)       k ys = fill1 g p k ys
+fillOld2 g (p:ps) = fill1' g (reduceDoc p) 0 ps where
+    fill1' :: Bool -> RDoc () -> Int -> [Doc ()] -> Doc ()
+    fill1' _ _                   k _  | k `seq` False = undefined
+    fill1' _ NoDoc               _ _  = NoDoc
+    fill1' g' (p' `Union` q)       k ys = fill1' g' p' k ys
                                        `union_`
-                                       (aboveNest q False k (fill g ys))
+                                       (aboveNest q False k (fill g' ys))
 
-    fill1 g Empty               k ys = mkNest k (fill g ys)
-    fill1 g (Nest n p)          k ys = nest_ n (fill1 g p (k - n) ys)
+    fill1' g'' Empty               k ys = mkNest k (fill g'' ys)
+    fill1' g1 (Nest n p'')          k ys = nest_ n (fill1' g1 p'' (k - n) ys)
 
-    fill1 g (NilAbove p)        k ys = nilAbove_ (aboveNest p False k (fill g ys))
-    fill1 g (TextBeside s p)    k ys = textBeside_ s (fillNB g p (k - annotSize s) ys)
-    fill1 _ (Above {})          _ _  = error "fill1 Above"
-    fill1 _ (Beside {})         _ _  = error "fill1 Beside"
+    fill1' g2 (NilAbove p1)        k ys = nilAbove_ (aboveNest p1 False k (fill g2 ys))
+    fill1' g3 (TextBeside s p2)    k ys = textBeside_ s (fillNB' g3 p2 (k - annotSize s) ys)
+    fill1' _ (Above {})          _ _  = error "fill1 Above"
+    fill1' _ (Beside {})         _ _  = error "fill1 Beside"
 
-    fillNB :: Bool -> Doc () -> Int -> [Doc ()] -> Doc ()
-    fillNB _ _           k _  | k `seq` False = undefined
-    fillNB g (Nest _ p)  k ys  = fillNB g p k ys
-    fillNB _ Empty _ []        = Empty
-    fillNB g Empty k (Empty:ys)  = fillNB g Empty k ys
-    fillNB g Empty k (y:ys)    = fillNBE g k y ys
-    fillNB g p k ys            = fill1 g p k ys
+    fillNB' :: Bool -> Doc () -> Int -> [Doc ()] -> Doc ()
+    fillNB' _ _           k _  | k `seq` False = undefined
+    fillNB' g4 (Nest _ p3)  k ys  = fillNB' g4 p3 k ys
+    fillNB' _ Empty _ []        = Empty
+    fillNB' g5 Empty k (Empty:ys)  = fillNB' g5 Empty k ys
+    fillNB' g6 Empty k (y:ys)    = fillNBE' g6 k y ys
+    fillNB' g7 p4 k ys            = fill1' g7 p4 k ys
 
-    fillNBE g k y ys           = nilBeside g (fill1 g (oneLiner (reduceDoc y)) k1 ys)
+    fillNBE' g8 k y ys           = nilBeside g8 (fill1' g8 (oneLiner (reduceDoc y)) k1 ys)
                                  `mkUnion` 
-                                 nilAboveNest True k (fill g (y:ys))
+                                 nilAboveNest True k (fill g8 (y:ys))
                                where
-                                 k1 | g         = k - 1
+                                 k1 | g8         = k - 1
                                     | otherwise = k
 
 -- (5) Pretty printing RDocs and RDOC properties
@@ -778,10 +778,10 @@ flattenDoc :: Doc () -> [RDoc ()]
 flattenDoc d = flatten (reduceDoc d) where
     flatten NoDoc = []
     flatten Empty = return Empty
-    flatten (NilAbove d) = map NilAbove (flatten d)
-    flatten (TextBeside s d) = map (TextBeside s) (flatten d)
-    flatten (Nest k d) = map (Nest k) (flatten d)
-    flatten (Union d1 d2) = flattenDoc d1 ++ flattenDoc d2
+    flatten (NilAbove d') = map NilAbove (flatten d')
+    flatten (TextBeside s d'') = map (TextBeside s) (flatten d'')
+    flatten (Nest k d3') = map (Nest k) (flatten d3')
+    flatten (Union d1' d2') = flattenDoc d1' ++ flattenDoc d2'
     flatten (Beside _ _ _) = error $ "flattenDoc Beside"
     flatten (Above _ _ _) = error $ "flattenDoc Above"
   
@@ -789,22 +789,22 @@ normalize :: Doc () -> RDoc ()
 normalize d = norm d where
     norm NoDoc = NoDoc
     norm Empty = Empty
-    norm (NilAbove d) = NilAbove (norm d)
-    norm (TextBeside s (Nest _ d)) = norm (TextBeside s d)
-    norm (TextBeside s d) = (TextBeside s) (norm d)
-    norm (Nest k (Nest k' d)) = norm $ Nest (k+k') d
-    norm (Nest 0 d) = norm d
-    norm (Nest k d) = (Nest k) (norm d)  
+    norm (NilAbove d') = NilAbove (norm d')
+    norm (TextBeside s (Nest _ d'')) = norm (TextBeside s d'')
+    norm (TextBeside s d4) = (TextBeside s) (norm d4)
+    norm (Nest k (Nest k' d5)) = norm $ Nest (k+k') d5
+    norm (Nest 0 d6) = norm d6
+    norm (Nest k d7) = (Nest k) (norm d7)  
     --   * The arguments of @Union@ are either @TextBeside@, or @NilAbove@.
-    norm (Union d1 d2) = normUnion (norm d1) (norm d2)
-    norm d@(Beside _ _ _) = norm (reduceDoc d)
-    norm d@(Above _ _ _) = norm (reduceDoc d)
-    normUnion d0@(Nest _ _) (Union d1 d2) = norm (Union d0 (normUnion d1 d2))
-    normUnion (Union d1 d2) d3@(Nest _ _) = norm (Union (normUnion d1 d2) d3)
-    normUnion (Nest k d1) (Nest k' d2) | k == k' = Nest k $ Union (norm d1) (norm d2)
+    norm (Union d1' d2') = normUnion (norm d1') (norm d2')
+    norm d8@(Beside _ _ _) = norm (reduceDoc d8)
+    norm d9@(Above _ _ _) = norm (reduceDoc d9)
+    normUnion d0@(Nest _ _) (Union d1'' d2'') = norm (Union d0 (normUnion d1'' d2''))
+    normUnion (Union d10 d11) d3'@(Nest _ _) = norm (Union (normUnion d10 d11) d3')
+    normUnion (Nest k d12) (Nest k' d13) | k == k' = Nest k $ Union (norm d12) (norm d13)
                                        | otherwise = error "normalize: Union Nest length mismatch ?"
-    normUnion (Nest _ _) d2 = error$ "normUnion Nest "++topLevelCTor d2
-    normUnion d1 (Nest _ _) = error$ "normUnion Nset "++topLevelCTor d1
+    normUnion (Nest _ _) d14 = error$ "normUnion Nest "++topLevelCTor d14
+    normUnion d15 (Nest _ _) = error$ "normUnion Nset "++topLevelCTor d15
     normUnion p1 p2  = Union p1 p2
 
 topLevelCTor :: Doc () -> String
@@ -827,7 +827,7 @@ mergeTexts = merge where
     merge (TextBeside t1 (TextBeside t2 doc)) = (merge . normalize) (TextBeside (mergeText t1 t2) doc)
     merge (TextBeside s d) = TextBeside s (merge d)
     merge (Nest k d) = Nest k (merge d)
-    merge (Union d1 d2) = Union (merge d1) (merge d2)
+    merge (Union d1' d2') = Union (merge d1') (merge d2')
     merge _ = error "merge: unexpected argument"
     mergeText t1 t2 =
       NoAnnot (Str $ tdToStr (annotToTd t1) ++ tdToStr (annotToTd t2))
@@ -844,9 +844,9 @@ isOneLiner = genericProp (&&) iol where
 -- use elementwise concatenation as generic combinator
 extractTexts :: Doc () -> [String]
 extractTexts = map normWS . genericProp combine go where
-    combine xs ys = [ a ++ b | a <- xs, b <- ys ]
+    combine xs' ys = [ a ++ b | a <- xs', b <- ys ]
     go (TextBeside s _ )   = recurse [tdToStr (annotToTd s)]
-    go (Union d1 d2)       = stop $ extractTexts d1 ++ extractTexts d2
+    go (Union d1' d2')       = stop $ extractTexts d1' ++ extractTexts d2'
     go NoDoc               = stop []
     go _ = recurse [""]
     -- modulo whitespace
@@ -860,8 +860,8 @@ emptyReduction doc =
             Empty             -> Empty
             NilAbove d        -> case emptyReduction d of Empty -> Empty ; d' -> NilAbove d'
             TextBeside s d    -> TextBeside s (emptyReduction d)
-            Nest k d          -> case emptyReduction d of Empty -> Empty; d -> Nest k d
-            Union d1 d2       -> case emptyReduction d2 of Empty -> Empty; _ -> Union d1 d2 -- if d2 is empty, both have to be
+            Nest k d          -> case emptyReduction d of Empty -> Empty; d'' -> Nest k d''
+            Union d1' d2'       -> case emptyReduction d2' of Empty -> Empty; _ -> Union d1' d2' -- if d2 is empty, both have to be
             NoDoc             -> NoDoc
             Beside _ _ _    -> emptyReduction (reduceDoc doc)
             Above _ _ _     -> emptyReduction (reduceDoc doc)
@@ -871,7 +871,7 @@ firstLineLength = genericProp (+) fll . reduceDoc where
     fll (NilAbove _) = stop 0
     fll (TextBeside s _) = recurse (annotSize s)
     fll (Nest k _) = recurse k
-    fll (Union d1 _) = stop (firstLineLength d1) -- inductively assuming inv7
+    fll (Union d1' _) = stop (firstLineLength d1') -- inductively assuming inv7
     fll (Above _ _ _) = error "Above"
     fll (Beside _ _ _) = error "Beside"
     fll _ = (0,True)
@@ -881,9 +881,9 @@ abstractLayout d = cal 0 Nothing (reduceDoc d) where
     --   current column -> this line -> doc -> [(indent,line)]
     cal :: Int -> (Maybe (Int,String)) -> Doc () -> [(Int,String)]
     cal k cur Empty = [ addTextEOL k (Str "") cur ]    
-    cal k cur (NilAbove d) = (addTextEOL k (Str "") cur) : cal k Nothing d
-    cal k cur (TextBeside s d) = cal (k + annotSize s) (addText k s cur) d
-    cal k cur (Nest n d) = cal (k+n) cur d
+    cal k cur (NilAbove d') = (addTextEOL k (Str "") cur) : cal k Nothing d'
+    cal k cur (TextBeside s d'') = cal (k + annotSize s) (addText k s cur) d''
+    cal k cur (Nest n d1') = cal (k+n) cur d1'
     cal _ _ (Union _ _) = error "abstractLayout: Union"
     cal _ _ NoDoc = error "NoDoc"
     cal _ _ (Above _ _ _) = error "Above"

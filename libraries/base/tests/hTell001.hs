@@ -55,21 +55,21 @@ main = do
        putStrLn ""
   hClose h
   putStrLn "\nUsing hSeek/AbsoluteSeek: "
-  h  <- openBinaryFile file ReadMode
-  recordDoAndRepos2 h $
-   recordDoAndRepos2 h $
-    recordDoAndRepos2 h $
-     recordDoAndRepos2 h $
-      recordDoAndRepos2 h $
+  h'  <- openBinaryFile file ReadMode
+  recordDoAndRepos2 h' $
+   recordDoAndRepos2 h' $
+    recordDoAndRepos2 h' $
+     recordDoAndRepos2 h' $
+      recordDoAndRepos2 h' $
        putStrLn ""
 
-  hClose h
+  hClose h'
   putStrLn "\nUsing hSeek/SeekFromEnd: "
   putStrLn "(Don't worry if you're seeing differing numbers here, it might be down to '\\n' vs '\\r\\n')"
-  h  <- openBinaryFile file ReadMode
-  recordDoAndRepos3 h $
-   recordDoAndRepos3 h $
-    recordDoAndRepos3 h $
-     recordDoAndRepos3 h $
-      recordDoAndRepos3 h $
+  h''  <- openBinaryFile file ReadMode
+  recordDoAndRepos3 h'' $
+   recordDoAndRepos3 h'' $
+    recordDoAndRepos3 h'' $
+     recordDoAndRepos3 h'' $
+      recordDoAndRepos3 h'' $
        putStrLn ""

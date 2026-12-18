@@ -55,13 +55,13 @@ main = testBuild test $ do
         liftIO $ pure ()
         need ["pseparate_2"]
 
-    sem <- liftIO $ newQSemN 0
+    sem' <- liftIO $ newQSemN 0
     "ptraverse_*" %> \out -> do
         -- wait for all to do the initial start before continuing
         liftIO $ assertWithin 1 $ do
-            signalQSemN sem 1
-            waitQSemN sem 8
-            signalQSemN sem 8
+            signalQSemN sem' 1
+            waitQSemN sem' 8
+            signalQSemN sem' 8
         writeFile' out ""
 
     phony "ptraverse" $
@@ -84,8 +84,8 @@ main = testBuild test $ do
             void $ atomicModifyIORef peak $ dupe . max now
             sleep 0.1
             atomicModifyIORef active $ dupe . pred
-        peak <- liftIO $ readIORef peak
-        writeFile' "parallel" $ show peak
+        peak' <- liftIO $ readIORef peak
+        writeFile' "parallel" $ show peak'
 
     "parallels" %> \out -> do
         xs <- parallel $ replicate 5 $ parallel $ map pure [1..5]

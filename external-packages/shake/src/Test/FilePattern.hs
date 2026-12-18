@@ -30,22 +30,22 @@ newtype Path    = Path    FilePath    deriving (Show,Eq)
 
 instance Arbitrary Pattern where
     arbitrary = fmap Pattern $ listOf $ elements "\\/*ab"
-    shrink (Pattern x) = map Pattern $ shrinkList (\x -> ['/' | x == '\\']) x
+    shrink (Pattern x) = map Pattern $ shrinkList (\x' -> ['/' | x' == '\\']) x
 
 instance Arbitrary Path where
     arbitrary = fmap Path $ listOf $ elements "\\/ab"
-    shrink (Path x) = map Path $ shrinkList (\x -> ['/' | x == '\\']) x
+    shrink (Path x) = map Path $ shrinkList (\x' -> ['/' | x' == '\\']) x
 
 
 main = testSimple $ do
     internalTest
     let norm = filter (/= ".") . split isPathSeparator
-    let f b pat file = do
-            assertBool (b == (pat ?== file)) $ show pat ++ " ?== " ++ show file ++ "\nEXPECTED: " ++ show b
-            assertBool (b == (pat `walker` file)) $ show pat ++ " `walker` " ++ show file ++ "\nEXPECTED: " ++ show b
-            when b $ assertBool (norm (substitute (extract pat file) pat) == norm file) $
-                "FAILED substitute/extract property\nPattern: " ++ show pat ++ "\nFile: " ++ show file ++ "\n" ++
-                "Extracted: " ++ show (extract pat file) ++ "\nSubstitute: " ++ show (substitute (extract pat file) pat)
+    let f b pat' file = do
+            assertBool (b == (pat' ?== file)) $ show pat' ++ " ?== " ++ show file ++ "\nEXPECTED: " ++ show b
+            assertBool (b == (pat' `walker` file)) $ show pat' ++ " `walker` " ++ show file ++ "\nEXPECTED: " ++ show b
+            when b $ assertBool (norm (substitute (extract pat' file) pat') == norm file) $
+                "FAILED substitute/extract property\nPattern: " ++ show pat' ++ "\nFile: " ++ show file ++ "\n" ++
+                "Extracted: " ++ show (extract pat' file) ++ "\nSubstitute: " ++ show (substitute (extract pat' file) pat')
 
     f True "//*.c" "foo/bar/baz.c"
     f True "**/*.c" "foo/bar/baz.c"
@@ -198,7 +198,7 @@ main = testSimple $ do
     (False, WalkTo ([], [("foo",Walk _)])) <- pure $ walk ["foo/**/*.xml"]
     (False, WalkTo ([], [("foo",WalkTo ([],[("bar",Walk _)]))])) <- pure $ walk ["foo/bar/*.xml"]
     (False, WalkTo (["a"],[("b",WalkTo (["c"],[]))])) <- pure $ walk ["a","b/c"]
-    ([], [("foo",WalkTo ([],[("bar",Walk _)]))]) <- let f = case walk ["*/bar/*.xml"] of { (False, Walk f) -> f; _ -> error "main: unexpected value" } in pure $ f ["foo"]
+    ([], [("foo",WalkTo ([],[("bar",Walk _)]))]) <- let f'' = case walk ["*/bar/*.xml"] of { (False, Walk f') -> f'; _ -> error "main: unexpected value" } in pure $ f'' ["foo"]
     (False, WalkTo ([],[("bar",Walk _),("baz",Walk _)])) <- pure $ walk ["bar/*.xml","baz//*.c"]
     (False, WalkTo ([],[("bar",Walk _),("baz",Walk _)])) <- pure $ walk ["bar/*.xml","baz/**/*.c"]
     (False, WalkTo ([], [])) <- pure $ walk []
@@ -207,10 +207,10 @@ main = testSimple $ do
     (True, WalkTo _) <- pure $ walk [""]
 
     Success{} <- quickCheckWithResult stdArgs{maxSuccess=1000} $ \(Pattern p) (Path x) ->
-        let label _ = property in
+        let label' _ = property in
             -- Ignore label to workaround QuickCheck space-leak
             -- See #450 and https://github.com/nick8325/quickcheck/pull/93
-        let b = p ?== x in (if b then property else label "No match") $ unsafePerformIO $ do f b p x; pure True
+        let b = p ?== x in (if b then property else label' "No match") $ unsafePerformIO $ do f b p x; pure True
     pure ()
 
 

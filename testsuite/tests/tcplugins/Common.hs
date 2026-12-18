@@ -8,7 +8,7 @@ module Common
   )
   where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+import Prelude hiding (succ)  -- prelude-imports: no dump; list the names by hand; succ is a field below
 
 -- ghc
 import GHC.Core.Class

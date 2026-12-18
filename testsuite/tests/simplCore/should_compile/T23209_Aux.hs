@@ -10,7 +10,7 @@ data Allocator = Allocator !ArrayWriter
 
 combine :: Allocator -> Allocator -> (# () -> () #)
 combine (Allocator (ArrayWriter w1)) (Allocator (ArrayWriter w2)) =
-  (# \s -> id' (uI (w1 ()) (uI (w2 ()) s)) #)
+  (# \s' -> id' (uI (w1 ()) (uI (w2 ()) s')) #)
 
 e, s :: () -> I
 e _ = MkI id

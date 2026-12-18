@@ -237,11 +237,11 @@ Build up a mapping from name values to strings.
 >       lookupName :: String -> [Name]
 >       lookupName n = [ t | (t,r) <- name_env, r == n ]
 
->       mapToName str =
->             case lookupName str  of
+>       mapToName str' =
+>             case lookupName str'  of
 >                [a] -> Succeeded a
->                []  -> Failed ["unknown identifier `" ++ str ++ "'"]
->                _   -> Failed ["multiple use of `" ++ str ++ "'"]
+>                []  -> Failed ["unknown identifier `" ++ str' ++ "'"]
+>                _   -> Failed ["multiple use of `" ++ str' ++ "'"]
 
 Start symbols...
 
@@ -321,7 +321,7 @@ Translate the rules from string to name-based.
 Get the token specs in terms of Names.
 
 >       let
->       fixTokenSpec (a,b) = mapToName a `thenE` \a -> Succeeded (a,b)
+>       fixTokenSpec (a,b) = mapToName a `thenE` \a' -> Succeeded (a',b)
 >       in
 >       parEs (map fixTokenSpec (getTokenSpec dirs)) `thenE` \tokspec ->
 
@@ -474,7 +474,7 @@ So is this.
 >                                             (maybe (error "tail: empty list") NE.tail (NE.nonEmpty l)) ) .
 >                      groupBy (\x y -> (fst x) == (fst y)) .
 >                      sortBy  (\x y -> compare (fst x) (fst y)) .
->                      map     (\case (SubAssign (i,id) toks) -> (i,(id,toks))
+>                      map     (\case (SubAssign (i,id') toks) -> (i,(id',toks))
 >                                     _ -> error "subRulesMap: unexpected value") $ subRules
 
 >        subProductionRules = concat $ map formatSubRules prods
@@ -524,17 +524,17 @@ So is this.
 
 > doCheckCode :: Int -> String -> MaybeErr (String, [Int]) [String]
 > doCheckCode arity code = go code "" []
->   where go code acc used =
->           case code of
+>   where go code' acc used =
+>           case code' of
 >               [] -> Succeeded (reverse acc, used)
 >
->               '"'  :r    -> case reads code :: [(String,String)] of
+>               '"'  :r    -> case reads code' :: [(String,String)] of
 >                                []      -> go r ('"':acc) used
->                                (s,r):_ -> go r (reverse (show s) ++ acc) used
+>                                (s,r'):_ -> go r' (reverse (show s) ++ acc) used
 >               a:'\'' :r | isAlphaNum a -> go r ('\'':a:acc) used
->               '\'' :r    -> case reads code :: [(Char,String)] of
+>               '\'' :r    -> case reads code' :: [(Char,String)] of
 >                                []      -> go r ('\'':acc) used
->                                (c,r):_ -> go r (reverse (show c) ++ acc) used
+>                                (c,r'):_ -> go r' (reverse (show c) ++ acc) used
 >               '\\':'$':r -> go r ('$':acc) used
 >
 >               '$':'>':r -- the "rightmost token"
@@ -544,11 +544,11 @@ So is this.
 >
 >               '$':r@(i:_) | isDigit i ->
 >                       case reads r :: [(Int,String)] of
->                         (j,r):_ ->
+>                         (j,r'):_ ->
 >                            if j > arity
 >                                 then Failed [ '$': show j ++ " out of range" ]
->                                       `parE` \_ -> go r acc used
->                                 else go r (reverse (mkHappyVar j) ++ acc)
+>                                       `parE` \_ -> go r' acc used
+>                                 else go r' (reverse (mkHappyVar j) ++ acc)
 >                                        (j : used)
 >                         _ -> error "a: unexpected value"
 >

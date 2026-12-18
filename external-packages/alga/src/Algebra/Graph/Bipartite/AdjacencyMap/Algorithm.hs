@@ -302,12 +302,12 @@ data HKState s a b = HKState
 -- See https://en.wikipedia.org/wiki/Hopcroft-Karp_algorithm
 maxMatchingHK :: forall a b s. (Ord a, Ord b) => AdjacencyMap a b -> ST s (Matching a b)
 maxMatchingHK g = do
-    distance    <- newSTRef Map.empty
-    curMatching <- newSTRef (Matching Map.empty Map.empty)
-    queue       <- newSTRef Seq.empty
-    visited     <- newSTRef Set.empty
-    runHK (HKState distance curMatching queue visited)
-    readSTRef curMatching
+    distance'    <- newSTRef Map.empty
+    curMatching' <- newSTRef (Matching Map.empty Map.empty)
+    queue'       <- newSTRef Seq.empty
+    visited'     <- newSTRef Set.empty
+    runHK (HKState distance' curMatching' queue' visited')
+    readSTRef curMatching'
   where
     runHK :: HKState s a b -> ST s ()
     runHK state = do writeSTRef (distance state) Map.empty
@@ -336,7 +336,7 @@ maxMatchingHK g = do
     dequeue :: HKState s a b -> ST s (Maybe a)
     dequeue state = do q <- readSTRef (queue state)
                        case Seq.viewl q of
-                           a :< q -> writeSTRef (queue state) q $> Just a
+                           a :< q' -> writeSTRef (queue state) q' $> Just a
                            EmptyL -> return Nothing
 
     bfsLoop :: HKState s a b -> ST s Bool
@@ -377,13 +377,13 @@ maxMatchingHK g = do
     dfsEdges _     _ _ []     = return False
     dfsEdges state d a (b:bs) = do m <- readSTRef (curMatching state)
                                    case b `Map.lookup` pairOfRight m of
-                                       Nothing -> addEdge state a b $> True
+                                       Nothing -> addEdge' state a b $> True
                                        Just w  -> dfsVertex state d w >>= \case
-                                            True  -> addEdge state a b $> True
+                                            True  -> addEdge' state a b $> True
                                             False -> dfsEdges state d a bs
 
-    addEdge :: HKState s a b -> a -> b -> ST s ()
-    addEdge state a b = modifySTRef (curMatching state) (addEdgeUnsafe a b)
+    addEdge' :: HKState s a b -> a -> b -> ST s ()
+    addEdge' state a b = modifySTRef (curMatching state) (addEdgeUnsafe a b)
 
     neighbours :: a -> [b]
     neighbours a = Set.toAscList $ fromJust $ Map.lookup a $ leftAdjacencyMap g
@@ -508,7 +508,7 @@ type AugPathMonad a b = MaybeT (State (VertexCover a b)) (List a b)
 augmentingPathImpl :: forall a b. (Ord a, Ord b) => Matching a b -> AdjacencyMap a b -> Either (VertexCover a b) (List a b)
 augmentingPathImpl m g = case runState (runMaybeT dfs) (leftVertexSet g, Set.empty) of
     (Nothing  , cover) -> Left cover
-    (Just path, _    ) -> Right path
+    (Just path', _    ) -> Right path'
   where
     dfs :: AugPathMonad a b
     dfs = asum [ inVertex v | v <- leftVertexList g, not (leftCovered v m) ]
@@ -520,14 +520,14 @@ augmentingPathImpl m g = case runState (runMaybeT dfs) (leftVertexSet g, Set.emp
                     asum [ onEdge a b | b <- neighbours a ]
 
     onEdge :: a -> b -> AugPathMonad a b
-    onEdge a b = addEdge a b <$> do (as, bs) <- lift get
-                                    lift $ put (as, Set.insert b bs)
-                                    case b `Map.lookup` pairOfRight m of
-                                        Just a  -> inVertex a
-                                        Nothing -> return Nil
+    onEdge a b = addEdge' a b <$> do (as, bs) <- lift get
+                                     lift $ put (as, Set.insert b bs)
+                                     case b `Map.lookup` pairOfRight m of
+                                         Just a'  -> inVertex a'
+                                         Nothing -> return Nil
 
-    addEdge :: a -> b -> List a b -> List a b
-    addEdge a b = Cons a . Cons b
+    addEdge' :: a -> b -> List a b -> List a b
+    addEdge' a b = Cons a . Cons b
 
     neighbours :: a -> [b]
     neighbours a = Set.toAscList $ fromJust $ Map.lookup a $ leftAdjacencyMap g

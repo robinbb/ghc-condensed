@@ -62,7 +62,7 @@ dependencyOrder shw status = f (map fst noDeps) $ Map.map Just $ Map.fromListWit
             where (bad,badOverflow) = splitAt 10 [shw i | (i, Just _) <- Map.toList mp]
 
         f (x:xs) mp = x : f (now++xs) later
-            where free = case Map.lookupDefault (Just []) x mp of { Just free -> free; _ -> error "f: unexpected value" }
+            where free = case Map.lookupDefault (Just []) x mp of { Just free' -> free'; _ -> error "f: unexpected value" }
                   (now,later) = foldl' g ([], Map.insert x Nothing mp) free
 
         g (free, mp) (k, []) = (k:free, mp)
@@ -73,7 +73,7 @@ dependencyOrder shw status = f (map fst noDeps) $ Map.map Just $ Map.fromListWit
 
 -- | Eliminate all errors from the database, pretending they don't exist
 resultsOnly :: Map.HashMap Id (Key, Status) -> Map.HashMap Id (Key, Result (Either BS.ByteString Value))
-resultsOnly mp = Map.map (\(k, v) -> (k, let r = case getResult v of { Just r -> r; _ -> error "resultsOnly: unexpected value" } in r{depends = map (Depends . filter (isJust . flip Map.lookup keep) . fromDepends) $ depends r})) keep
+resultsOnly mp = Map.map (\(k, v) -> (k, let r = case getResult v of { Just r' -> r'; _ -> error "resultsOnly: unexpected value" } in r{depends = map (Depends . filter (isJust . flip Map.lookup keep) . fromDepends) $ depends r})) keep
     where keep = Map.filter (isJust . getResult . snd) mp
 
 removeStep :: Map.HashMap Id (Key, Result a) -> Map.HashMap Id (Key, Result a)
@@ -131,7 +131,7 @@ generateSummary xs =
     ,let f = show . sum . map (length . prfTraces) in "* Building required " ++ f xs ++ " traced commands (" ++ f ls ++ " in the last run)."
     ,"* The total (unparallelised) time is " ++ showDuration (sum $ map prfExecution xs) ++
         " of which " ++ showDuration (sum $ map prfTime $ concatMap prfTraces xs) ++ " is traced commands."
-    ,let f xs = if null xs then "0s" else (\(a,b) -> showDuration a ++ " (" ++ b ++ ")") $ maximumBy' (compare `on` fst) xs in
+    ,let f xs' = if null xs' then "0s" else (\(a,b) -> showDuration a ++ " (" ++ b ++ ")") $ maximumBy' (compare `on` fst) xs' in
         "* The longest rule takes " ++ f (map (prfExecution &&& prfName) xs) ++
         ", and the longest traced command takes " ++ f (map (prfTime &&& prfCommand) $ concatMap prfTraces xs) ++ "."
     ,let sumLast = sum $ map prfTime $ concatMap prfTraces ls
@@ -156,7 +156,7 @@ generateTrace xs = jsonListLines $
     showEntries 1 (concatMap prfTraces onlyLast)
     where
         onlyLast = filter (\x -> prfBuilt x == 0) xs
-        showEntries pid xs = map (showEntry pid) $ snd $ mapAccumL alloc [] $ sortOn prfStart xs
+        showEntries pid xs' = map (showEntry pid) $ snd $ mapAccumL alloc [] $ sortOn prfStart xs'
 
         alloc :: [ProfileTrace] -> ProfileTrace -> ([ProfileTrace], (Int, ProfileTrace))
         -- FIXME: I don't really understand what this code is doing, or the invariants it ensures

@@ -413,8 +413,8 @@ tricky:
 -- list type, so that's all we need concern ourselves with here.  See
 -- GHC.Rename.Expr. Note [Handling overloaded and rebindable constructs]
 tcExpr (ExplicitList _ exprs) res_ty
-  = do  { res_ty <- expTypeToType res_ty
-        ; (coi, elt_ty) <- matchExpectedListTy res_ty
+  = do  { res_ty' <- expTypeToType res_ty
+        ; (coi, elt_ty) <- matchExpectedListTy res_ty'
         ; let tc_elt expr = tcCheckPolyExpr expr elt_ty
         ; exprs' <- mapM tc_elt exprs
         ; return $ mkHsWrapCo coi $ ExplicitList elt_ty exprs' }
@@ -425,8 +425,8 @@ tcExpr expr@(ExplicitTuple x tup_args boxity) res_ty
              tup_tc = tupleTyCon boxity arity
                -- NB: tupleTyCon doesn't flatten 1-tuples
                -- See Note [Don't flatten tuples from HsSyn] in GHC.Core.Make
-       ; res_ty <- expTypeToType res_ty
-       ; (coi, arg_tys) <- matchExpectedTyConApp tup_tc res_ty
+       ; res_ty' <- expTypeToType res_ty
+       ; (coi, arg_tys) <- matchExpectedTyConApp tup_tc res_ty'
                            -- Unboxed tuples have RuntimeRep vars, which we
                            -- don't care about here
                            -- See Note [Unboxed tuple RuntimeRep vars] in GHC.Core.TyCon
@@ -452,8 +452,8 @@ tcExpr expr@(ExplicitTuple x tup_args boxity) res_ty
 
 tcExpr (ExplicitSum _ alt arity expr) res_ty
   = do { let sum_tc = sumTyCon arity
-       ; res_ty <- expTypeToType res_ty
-       ; (coi, arg_tys) <- matchExpectedTyConApp sum_tc res_ty
+       ; res_ty' <- expTypeToType res_ty
+       ; (coi, arg_tys) <- matchExpectedTyConApp sum_tc res_ty'
        ; -- Drop levity vars, we don't care about them here
          let arg_tys' = drop arity arg_tys
              arg_ty   = arg_tys' `getNth` (alt - 1)
@@ -465,7 +465,7 @@ tcExpr (ExplicitSum _ alt arity expr) res_ty
        -- This should cause an error, even though (17# :: Int#)
        -- is not representation-polymorphic: we don't know how
        -- wide the concrete representation of the sum type will be.
-       ; hasFixedRuntimeRep_syntactic (FRRUnboxedSum Nothing) res_ty
+       ; hasFixedRuntimeRep_syntactic (FRRUnboxedSum Nothing) res_ty'
        ; return $ mkHsWrapCo coi (ExplicitSum arg_tys' alt arity expr' ) }
 
 
@@ -504,8 +504,8 @@ tcExpr (HsCase ctxt scrut matches) res_ty
         ; matches' <- tcCaseMatches ctxt tcBody (Scaled mult scrut_ty) matches res_ty
         ; return (HsCase ctxt scrut' matches') }
 
-tcExpr (HsIf x pred b1 b2) res_ty
-  = do { pred'    <- tcCheckMonoExpr pred boolTy
+tcExpr (HsIf x pred'' b1 b2) res_ty
+  = do { pred'    <- tcCheckMonoExpr pred'' boolTy
        ; let res_ty' = adjustExpTypeForCaseBranches res_ty [b1,b2]
        ; (u1,b1') <- tcCollectingUsage $ tcMonoLExpr b1 res_ty'
        ; (u2,b2') <- tcCollectingUsage $ tcMonoLExpr b2 res_ty'
@@ -539,8 +539,8 @@ Not using 'sup' caused #23814.
 tcExpr (HsMultiIf _ alts) res_ty
   = do { alts' <- tcGRHSNE IfAlt tcBody alts res_ty
                   -- See Note [MultiWayIf linearity checking]
-       ; res_ty <- readExpType res_ty
-       ; return (HsMultiIf res_ty alts') }
+       ; res_ty' <- readExpType res_ty
+       ; return (HsMultiIf res_ty' alts') }
 
 tcExpr (HsDo _ do_or_lc stmts) res_ty
   | DoExpr <- do_or_lc
@@ -563,8 +563,8 @@ tcExpr (HsDo _ do_or_lc stmts) res_ty
 --    fromStaticPtr :: IsStatic p => StaticPtr a -> p a
 
 tcExpr (HsStatic free_names expr) res_ty
-  = do  { res_ty          <- expTypeToType res_ty
-        ; (co, (p_ty, expr_ty)) <- matchExpectedAppTy res_ty
+  = do  { res_ty'          <- expTypeToType res_ty
+        ; (co, (p_ty, expr_ty)) <- matchExpectedAppTy res_ty'
         ; (expr', lie) <- captureConstraints $
                           addErrCtxt (StaticFormCtxt expr) $
                           tcCheckPolyExprNC expr expr_ty
@@ -644,7 +644,7 @@ tcExpr expr@(RecordCon { rcon_con = L loc qcon@(WithUserRdr _ con_name)
               -- a shallow instantiation should really be enough for
               -- a data constructor.
         ; let arity = conLikeArity con_like
-              (arg_tys, actual_res_ty) = case tcSplitFunTysN arity con_tau of { Right (arg_tys, actual_res_ty) -> (arg_tys, actual_res_ty); _ -> panic "tcExpr: unexpected value" }
+              (arg_tys, actual_res_ty) = case tcSplitFunTysN arity con_tau of { Right (arg_tys', actual_res_ty') -> (arg_tys', actual_res_ty'); _ -> panic "tcExpr: unexpected value" }
 
         ; checkTc (conLikeHasBuilder con_like) $
           nonBidirectionalErr (conLikeName con_like)
@@ -717,8 +717,8 @@ tcExpr e@(RecordUpd { rupd_flds = OverloadedRecUpdFields {}}) _
 ************************************************************************
 -}
 
-tcExpr (ArithSeq _ witness seq) res_ty
-  = tcArithSeq witness seq res_ty
+tcExpr (ArithSeq _ witness seq') res_ty
+  = tcArithSeq witness seq' res_ty
 
 {-
 ************************************************************************
@@ -775,38 +775,38 @@ tcHsExpansion (HSE { hse_ctxt = o, hse_exp = e }) res_ty
 tcArithSeq :: Maybe (SyntaxExpr GhcRn) -> ArithSeqInfo GhcRn -> ExpRhoType
            -> TcM (HsExpr GhcTc)
 
-tcArithSeq witness seq@(From expr) res_ty
+tcArithSeq witness seq'@(From expr) res_ty
   = do { (wrap, elt_mult, elt_ty, wit') <- arithSeqEltType witness res_ty
        ; expr' <-tcScalingUsage elt_mult $ tcCheckPolyExpr expr elt_ty
-       ; enum_from <- newKnownOccMethod (ArithSeqOrigin seq)
+       ; enum_from <- newKnownOccMethod (ArithSeqOrigin seq')
                               enumFromClassOpOcc [elt_ty]
        ; return $ mkHsWrap wrap $
          ArithSeq enum_from wit' (From expr') }
 
-tcArithSeq witness seq@(FromThen expr1 expr2) res_ty
+tcArithSeq witness seq'@(FromThen expr1 expr2) res_ty
   = do { (wrap, elt_mult, elt_ty, wit') <- arithSeqEltType witness res_ty
        ; expr1' <- tcScalingUsage elt_mult $ tcCheckPolyExpr expr1 elt_ty
        ; expr2' <- tcScalingUsage elt_mult $ tcCheckPolyExpr expr2 elt_ty
-       ; enum_from_then <- newKnownOccMethod (ArithSeqOrigin seq)
+       ; enum_from_then <- newKnownOccMethod (ArithSeqOrigin seq')
                               enumFromThenClassOpOcc [elt_ty]
        ; return $ mkHsWrap wrap $
          ArithSeq enum_from_then wit' (FromThen expr1' expr2') }
 
-tcArithSeq witness seq@(FromTo expr1 expr2) res_ty
+tcArithSeq witness seq'@(FromTo expr1 expr2) res_ty
   = do { (wrap, elt_mult, elt_ty, wit') <- arithSeqEltType witness res_ty
        ; expr1' <- tcScalingUsage elt_mult $ tcCheckPolyExpr expr1 elt_ty
        ; expr2' <- tcScalingUsage elt_mult $ tcCheckPolyExpr expr2 elt_ty
-       ; enum_from_to <- newKnownOccMethod (ArithSeqOrigin seq)
+       ; enum_from_to <- newKnownOccMethod (ArithSeqOrigin seq')
                               enumFromToClassOpOcc [elt_ty]
        ; return $ mkHsWrap wrap $
          ArithSeq enum_from_to wit' (FromTo expr1' expr2') }
 
-tcArithSeq witness seq@(FromThenTo expr1 expr2 expr3) res_ty
+tcArithSeq witness seq'@(FromThenTo expr1 expr2 expr3) res_ty
   = do { (wrap, elt_mult, elt_ty, wit') <- arithSeqEltType witness res_ty
         ; expr1' <- tcScalingUsage elt_mult $ tcCheckPolyExpr expr1 elt_ty
         ; expr2' <- tcScalingUsage elt_mult $ tcCheckPolyExpr expr2 elt_ty
         ; expr3' <- tcScalingUsage elt_mult $ tcCheckPolyExpr expr3 elt_ty
-        ; eft <- newKnownOccMethod (ArithSeqOrigin seq)
+        ; eft <- newKnownOccMethod (ArithSeqOrigin seq')
                               enumFromThenToClassOpOcc [elt_ty]
         ; return $ mkHsWrap wrap $
           ArithSeq eft wit' (FromThenTo expr1' expr2' expr3') }
@@ -815,8 +815,8 @@ tcArithSeq witness seq@(FromThenTo expr1 expr2 expr3) res_ty
 arithSeqEltType :: Maybe (SyntaxExpr GhcRn) -> ExpRhoType
                 -> TcM (HsWrapper, Mult, TcType, Maybe (SyntaxExpr GhcTc))
 arithSeqEltType Nothing res_ty
-  = do { res_ty <- expTypeToType res_ty
-       ; (coi, elt_ty) <- matchExpectedListTy res_ty
+  = do { res_ty' <- expTypeToType res_ty
+       ; (coi, elt_ty) <- matchExpectedListTy res_ty'
        ; return (mkWpCastN coi, OneTy, elt_ty, Nothing) }
 arithSeqEltType (Just fl) res_ty
   = do { ((elt_mult, elt_ty), fl')
@@ -1021,39 +1021,39 @@ tcSynArgA orig op sigma_ty arg_shapes res_shape thing_inside
                   -> ([TcSigmaTypeFRR] -> [Mult] -> TcM a)
                   -> TcM (a, [HsWrapper])
                     -- the wrappers are for arguments
-    tc_syn_args_e (arg_ty : arg_tys) (arg_shape : arg_shapes) thing_inside
+    tc_syn_args_e (arg_ty : arg_tys) (arg_shape : arg_shapes') thing_inside'
       = do { ((result, arg_wraps), arg_wrap)
                <- tcSynArgE     orig  op arg_ty  arg_shape  $ \ arg1_results arg1_mults ->
-                  tc_syn_args_e          arg_tys arg_shapes $ \ args_results args_mults ->
-                  thing_inside (arg1_results ++ args_results) (arg1_mults ++ args_mults)
+                  tc_syn_args_e          arg_tys arg_shapes' $ \ args_results args_mults ->
+                  thing_inside' (arg1_results ++ args_results) (arg1_mults ++ args_mults)
            ; return (result, arg_wrap : arg_wraps) }
-    tc_syn_args_e _ _ thing_inside = (, []) <$> thing_inside [] []
+    tc_syn_args_e _ _ thing_inside'' = (, []) <$> thing_inside'' [] []
 
     tc_syn_arg :: TcSigmaTypeFRR -> SyntaxOpType
                -> ([TcSigmaTypeFRR] -> TcM a)
                -> TcM (a, HsWrapper)
                   -- the wrapper applies to the overall result
-    tc_syn_arg res_ty SynAny thing_inside
-      = do { result <- thing_inside [res_ty]
+    tc_syn_arg res_ty SynAny thing_inside1
+      = do { result <- thing_inside1 [res_ty]
            ; return (result, idHsWrapper) }
-    tc_syn_arg res_ty SynRho thing_inside
+    tc_syn_arg res_ty SynRho thing_inside2
       = do { (inst_wrap, rho_ty) <- topInstantiate orig res_ty
                -- inst_wrap :: res_ty ~~> rho_ty
-           ; result <- thing_inside [rho_ty]
+           ; result <- thing_inside2 [rho_ty]
            ; return (result, inst_wrap) }
-    tc_syn_arg res_ty SynList thing_inside
+    tc_syn_arg res_ty SynList thing_inside3
       = do { (inst_wrap, rho_ty) <- topInstantiate orig res_ty
                -- inst_wrap :: res_ty ~~> rho_ty
            ; (list_co, elt_ty)   <- matchExpectedListTy rho_ty
                -- list_co :: [elt_ty] ~N rho_ty
-           ; result <- thing_inside [elt_ty]
+           ; result <- thing_inside3 [elt_ty]
            ; return (result, mkWpCastN (mkSymCo list_co) <.> inst_wrap) }
     tc_syn_arg _ (SynFun {}) _
       = pprPanic "tcSynArgA hits a SynFun" (ppr orig)
-    tc_syn_arg res_ty (SynType the_ty) thing_inside
+    tc_syn_arg res_ty (SynType the_ty) thing_inside4
       = do { wrap   <- addSubTypeCtxt res_ty the_ty $
                        tcSubType orig GenSigCtxt Nothing res_ty the_ty
-           ; result <- thing_inside []
+           ; result <- thing_inside4 []
            ; return (result, wrap) }
 
 {-
@@ -1398,14 +1398,14 @@ expandRecordUpd record_expr@(L lspan _) possible_parents rbnds res_ty
                           nm_occ = rdrNameOcc . nameRdrName $ fld_nm
                           actual_arg_ty = substTy subst arg_ty
                           rhs = hfbRHS rbind
-                    ; (_co, actual_arg_ty) <- hasFixedRuntimeRep (FRRRecordUpdate fld_nm (unLoc rhs)) actual_arg_ty
+                    ; (_co, actual_arg_ty') <- hasFixedRuntimeRep (FRRRecordUpdate fld_nm (unLoc rhs)) actual_arg_ty
                       -- We get a better error message by doing a (redundant) representation-polymorphism check here,
                       -- rather than delaying until the typechecker typechecks the let-bindings,
                       -- because the let-bound Ids have internal names.
                       -- (As we will typecheck the let-bindings later, we can drop this coercion here.)
                       -- See RepPolyRecordUpdate test.
                     ; nm <- newNameAt nm_occ generatedSrcSpan
-                    ; let id = mkLocalId nm ManyTy actual_arg_ty
+                    ; let id' = mkLocalId nm ManyTy actual_arg_ty'
                       -- NB: create fresh names to avoid any accidental shadowing
                       -- occurring in the RHS expressions when creating the let bindings:
                       --
@@ -1416,7 +1416,7 @@ expandRecordUpd record_expr@(L lspan _) possible_parents rbnds res_ty
                       -- But -XStrict can convert the let to a case, and this causes issues
                       -- in test LinearRecUpd. Since we don't support linear record updates,
                       -- using Many is simple and safe.
-                    ; return (fld_nm, (id, rhs))
+                    ; return (fld_nm, (id', rhs))
                     }
              arg_ty_env = mkNameEnv
                         $ zipWith (\ lbl arg_ty -> (flSelector lbl, arg_ty))
@@ -1428,8 +1428,8 @@ expandRecordUpd record_expr@(L lspan _) possible_parents rbnds res_ty
                 , text "relevant_cons:" <+> ppr relevant_cons ]
 
        ; upd_ids <- zipWithM mk_upd_id upd_fld_names rbinds
-       ; let updEnv :: UniqMap Name (Id, LHsExpr GhcRn)
-             updEnv = listToUniqMap $ upd_ids
+       ; let updEnv' :: UniqMap Name (Id, LHsExpr GhcRn)
+             updEnv' = listToUniqMap $ upd_ids
 
              make_pat :: ConLike -> LMatch GhcRn (LHsExpr GhcRn)
              -- As explained in Note [Record Updates], to expand
@@ -1464,7 +1464,7 @@ expandRecordUpd record_expr@(L lspan _) possible_parents rbnds res_ty
                -- The following generates the pattern matches of the expanded `case` expression.
                -- For fields being updated (for example `x`, `y` in T1 and T4 in Note [Record Updates]),
                -- wildcards are used to avoid creating unused variables.
-               case lookupUniqMap updEnv $ flSelector fld_lbl of
+               case lookupUniqMap updEnv' $ flSelector fld_lbl of
                  -- Field is being updated: LHS = wildcard pattern, RHS = appropriate let-bound Id.
                  Just (upd_id, _) -> (genWildPat, genLHsVar (idName upd_id))
                  -- Field is not being updated: LHS = variable pattern, RHS = that same variable.
@@ -1487,10 +1487,10 @@ expandRecordUpd record_expr@(L lspan _) possible_parents rbnds res_ty
              let_binds = HsValBinds noAnn $ XValBindsLR
                        $ HsVBG upd_ids_lhs (map mk_idSig upd_ids)
              upd_ids_lhs :: [(RecFlag, LHsBindsLR GhcRn GhcRn)]
-             upd_ids_lhs = [ (NonRecursive, [genSimpleFunBind (idName id) [] rhs])
-                           | (_, (id, rhs)) <- upd_ids ]
+             upd_ids_lhs = [ (NonRecursive, [genSimpleFunBind (idName id'') [] rhs])
+                           | (_, (id'', rhs)) <- upd_ids ]
              mk_idSig :: (Name, (Id, LHsExpr GhcRn)) -> LSig GhcRn
-             mk_idSig (_, (id, _)) = wrapGenSpan (XSig $ IdSig id)
+             mk_idSig (_, (id1, _)) = wrapGenSpan (XSig $ IdSig id1)
                -- We let-bind variables using 'IdSig' in order to accept
                -- record updates involving higher-rank types.
                -- See Wrinkle [Using IdSig] in Note [Record Updates].
@@ -1542,8 +1542,8 @@ disambiguateRecordBinds record_expr record_rho possible_parents rbnds res_ty
     identifyParentLabels :: FamInstEnvs
                          -> NE.NonEmpty (HsRecUpdParent GhcRn)
                          -> TcM (HsRecUpdParent GhcTc)
-    identifyParentLabels fam_inst_envs possible_parents
-      = case possible_parents of
+    identifyParentLabels fam_inst_envs possible_parents'
+      = case possible_parents' of
 
         -- Exactly one possible parent for the record update!
         p NE.:| [] -> lookup_parent_flds p
@@ -1554,8 +1554,8 @@ disambiguateRecordBinds record_expr record_rho possible_parents rbnds res_ty
         -- See (a) in Note [Type-directed record disambiguation] in GHC.Rename.Pat.
         _ NE.:| _ : _
           | Just tc <- tyConOfET fam_inst_envs res_ty
-          -> do { reportAmbiguousUpdate possible_parents tc
-                ; try_disambiguated_tycon tc possible_parents }
+          -> do { reportAmbiguousUpdate possible_parents' tc
+                ; try_disambiguated_tycon tc possible_parents' }
 
         -- Does the expression being updated have a type signature?
         -- If so, try to extract a parent TyCon from it.
@@ -1563,16 +1563,16 @@ disambiguateRecordBinds record_expr record_rho possible_parents rbnds res_ty
         -- See (b) inNote [Type-directed record disambiguation] in GHC.Rename.Pat.
           | Just {} <- obviousSig (unLoc record_expr)
           , Just tc <- tyConOf fam_inst_envs record_rho
-          -> do { reportAmbiguousUpdate possible_parents tc
-                ; try_disambiguated_tycon tc possible_parents }
+          -> do { reportAmbiguousUpdate possible_parents' tc
+                ; try_disambiguated_tycon tc possible_parents' }
 
         -- Nothing else we can try...
         p1 NE.:| p2 : ps
-          -> do { p1 <- tcLookupRecSelParent p1
-                ; p2 <- tcLookupRecSelParent p2
-                ; ps <- mapM tcLookupRecSelParent ps
+          -> do { p1' <- tcLookupRecSelParent p1
+                ; p2' <- tcLookupRecSelParent p2
+                ; ps' <- mapM tcLookupRecSelParent ps
                 ; failWithTc $ TcRnBadRecordUpdate (getUpdFieldLbls rbnds)
-                             $ MultiplePossibleParents (p1, p2, ps) }
+                             $ MultiplePossibleParents (p1', p2', ps') }
 
     -- Try to use the 'TyCon' we learned from type-directed disambiguation.
     -- This might not work, if it doesn't match up with any of the parents we had
@@ -1582,14 +1582,14 @@ disambiguateRecordBinds record_expr record_rho possible_parents rbnds res_ty
                             -> NE.NonEmpty (HsRecUpdParent GhcRn)
                             -> TcM (HsRecUpdParent GhcTc)
     try_disambiguated_tycon tc pars
-      = do { pars <- mapMaybeM (fmap (guard_parent tc) . lookup_parent_flds) (NE.toList pars)
-           ; case pars of
+      = do { pars' <- mapMaybeM (fmap (guard_parent tc) . lookup_parent_flds) (NE.toList pars)
+           ; case pars' of
                [par] -> return par
-               []    -> do { pars <- mapM tcLookupRecSelParent possible_parents
+               []    -> do { pars'' <- mapM tcLookupRecSelParent possible_parents
                            ; failWithTc $ TcRnBadRecordUpdate (getUpdFieldLbls rbnds)
-                                        $ InvalidTyConParent tc pars }
+                                        $ InvalidTyConParent tc pars'' }
                _     -> pprPanic "try_disambiguated_tycon: more than 1 valid parent"
-                          (ppr $ map tcRecUpdParent pars) }
+                          (ppr $ map tcRecUpdParent pars') }
 
     guard_parent :: TyCon -> HsRecUpdParent GhcTc -> Maybe (HsRecUpdParent GhcTc)
     guard_parent disamb_tc cand_parent@(TcRecUpdParent { tcRecUpdParent = cand_tc })
@@ -1602,13 +1602,13 @@ disambiguateRecordBinds record_expr record_rho possible_parents rbnds res_ty
       = do { let cons' :: NonDetUniqFM ConLike ConLikeName
                  cons' = NonDetUniqFM $ unsafeCastUFMKey $ getUniqSet cons
                  lookup_one con = tcLookupConLike (noUserRdr $ getName con)
-           ; cons <- traverse lookup_one cons'
+           ; cons'' <- traverse lookup_one cons'
            ; tc   <- tcLookupRecSelParent par
            ; return $
                TcRecUpdParent
                  { tcRecUpdParent = tc
                  , tcRecUpdLabels = lbls
-                 , tcRecUpdCons   = unsafeUFMToUniqSet $ getNonDet cons } }
+                 , tcRecUpdCons   = unsafeUFMToUniqSet $ getNonDet cons'' } }
 
     lookupField :: FieldGlobalRdrElt
                 -> LHsRecUpdField GhcRn GhcRn

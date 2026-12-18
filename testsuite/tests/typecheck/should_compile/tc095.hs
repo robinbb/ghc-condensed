@@ -170,7 +170,7 @@ happyShift new_state _ tk st sts stk =
 
 happySpecReduce_0 _ _ (-1) tk _ sts stk
      = case sts of
-        st@(HappyState action):sts -> action (-1) (-1) tk st sts stk
+        st@(HappyState action):sts' -> action (-1) (-1) tk st sts' stk
         _ -> happyError
 happySpecReduce_0 i fn j tk st@(HappyState action) sts stk
      = action i j tk st (st:sts) (fn : stk)
@@ -200,15 +200,15 @@ happySpecReduce_3 _ _ _ _ _ _ _
 happyReduce _ _ _ (-1) tk _ (st@(HappyState action):sts) stk
      = action (-1) (-1) tk st sts stk
 happyReduce k i fn j tk st sts stk = action i j tk st' sts' (fn stk)
-       where (sts', st', action) = case drop (k::Int) (st:sts) of { sts'@(st'@(HappyState action):_) -> (sts', st', action); _ -> error "happyReduce: unexpected value" }
+       where (sts', st', action) = case drop (k::Int) (st:sts) of { sts''@(st''@(HappyState action'):_) -> (sts'', st'', action'); _ -> error "happyReduce: unexpected value" }
 
 happyMonadReduce _ _ _ _ (-1) tk _ sts stk
       = case sts of
-             (st@(HappyState action):sts) -> action (-1) (-1) tk st sts stk
+             (st@(HappyState action):sts') -> action (-1) (-1) tk st sts' stk
              [] -> happyError
 happyMonadReduce k i c fn j tk st sts stk =
         happyThen (fn stk) (\r -> action i j tk st' sts' (c r : stk'))
-       where (sts', st', action) = case drop (k::Int) (st:sts) of { sts'@(st'@(HappyState action):_) -> (sts', st', action); _ -> error "happyMonadReduce: unexpected value" }
+       where (sts', st', action) = case drop (k::Int) (st:sts) of { sts''@(st''@(HappyState action'):_) -> (sts'', st'', action'); _ -> error "happyMonadReduce: unexpected value" }
              stk' = drop (k::Int) stk
 
 -----------------------------------------------------------------------------

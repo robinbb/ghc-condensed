@@ -106,7 +106,7 @@ eitherM l r x = either l r =<< x
 -- > guarded (not.null) "My Name" == Just "My Name"
 {-# INLINABLE guarded #-}
 guarded :: Alternative m => (a -> Bool) -> a -> m a
-guarded pred x = if pred x then pure x else empty
+guarded pred' x = if pred' x then pure x else empty
 
 -- | A variant of `guarded` using 'Functor'-wrapped values.
 --
@@ -115,7 +115,7 @@ guarded pred x = if pred x then pure x else empty
 -- > guardedA (const Nothing) 42    == (Nothing :: Maybe [Int])
 {-# INLINABLE guardedA #-}
 guardedA :: (Functor f, Alternative m) => (a -> f Bool) -> a -> f (m a)
-guardedA pred x = fmap inner (pred x)
+guardedA pred' x = fmap inner (pred' x)
     where inner b = if b then pure x else empty
 
 -- | A variant of 'foldM' that has no base case, and thus may only be applied to non-empty lists.
@@ -152,7 +152,7 @@ partitionM f (x:xs) = do
 concatMapM :: Monad m => (a -> m [b]) -> [a] -> m [b]
 {-# INLINE concatMapM #-}
 concatMapM op = foldr f (pure [])
-    where f x xs = do x <- op x; if null x then xs else do xs <- xs; pure $ x++xs
+    where f x xs = do x' <- op x; if null x' then xs else do xs' <- xs; pure $ x'++xs'
 
 -- | Like 'concatMapM', but has its arguments flipped, so can be used
 --   instead of the common @fmap concat $ forM@ pattern.
@@ -169,7 +169,7 @@ mconcatMapM f = liftM mconcat . mapM f
 mapMaybeM :: Monad m => (a -> m (Maybe b)) -> [a] -> m [b]
 {-# INLINE mapMaybeM #-}
 mapMaybeM op = foldr f (pure [])
-    where f x xs = do x <- op x; case x of Nothing -> xs; Just x -> do xs <- xs; pure $ x:xs
+    where f x xs = do x' <- op x; case x' of Nothing -> xs; Just x'' -> do xs' <- xs; pure $ x'':xs'
 
 -- Looping
 
@@ -180,7 +180,7 @@ mapMaybeM op = foldr f (pure [])
 {-# INLINABLE loop #-}
 loop :: (a -> Either a b) -> a -> b
 loop act x = case act x of
-    Left x -> loop act x
+    Left x' -> loop act x'
     Right v -> v
 
 -- | A monadic version of 'loop', where the predicate returns 'Left' as a seed for the next loop
@@ -190,7 +190,7 @@ loopM :: Monad m => (a -> m (Either a b)) -> a -> m b
 loopM act x = do
     res <- act x
     case res of
-        Left x -> loopM act x
+        Left x' -> loopM act x'
         Right v -> pure v
 
 -- | Keep running an operation until it becomes 'False'. As an example:
@@ -244,7 +244,7 @@ unlessM b f = ifM b (pure ()) f
 -- | Like @if@, but where the test can be monadic.
 {-# INLINABLE ifM #-}
 ifM :: Monad m => m Bool -> m a -> m a -> m a
-ifM b t f = do b <- b; if b then t else f
+ifM b t f = do b' <- b; if b' then t else f
 
 -- | Like 'not', but where the test can be monadic.
 {-# INLINABLE notM #-}

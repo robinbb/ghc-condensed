@@ -7,7 +7,6 @@
 {-# LANGUAGE NegativeLiterals #-}
 {-# LANGUAGE BlockArguments #-}
 
-{-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- | Backend based on the GNU GMP library.
 --
@@ -395,7 +394,7 @@ integer_gcde
    :: Integer
    -> Integer
    -> (# Integer, Integer, Integer #)
-integer_gcde a b = case runRW# io of (# _, a #) -> a
+integer_gcde a b = case runRW# io of (# _, a' #) -> a'
    where
       !(# sa, ba #) = integerToBigNatSign# a
       !(# sb, bb #) = integerToBigNatSign# b
@@ -421,35 +420,35 @@ integer_gcde a b = case runRW# io of (# _, a #) -> a
 
       io s =
          -- allocate output arrays
-         case newWordArray# g_init_sz s     of { (# s, mbg #) ->
-         case newWordArray# x_init_sz s     of { (# s, mbx #) ->
-         case newWordArray# y_init_sz s     of { (# s, mby #) ->
+         case newWordArray# g_init_sz s     of { (# s', mbg #) ->
+         case newWordArray# x_init_sz s'     of { (# s'', mbx #) ->
+         case newWordArray# y_init_sz s''     of { (# s1, mby #) ->
          -- allocate space to return sizes (3x4 = 12)
-         case newPinnedByteArray# 12# s     of { (# s, mszs #) ->
-         case unsafeFreezeByteArray# mszs s of { (# s, szs #) ->
+         case newPinnedByteArray# 12# s1     of { (# s2, mszs #) ->
+         case unsafeFreezeByteArray# mszs s2 of { (# s3, szs #) ->
          let !ssx_ptr = byteArrayContents# szs in
          let !ssy_ptr = ssx_ptr `plusAddr#` 4# in
          let !sg_ptr  = ssy_ptr `plusAddr#` 4# in
          -- call GMP
-         case ioVoid (integer_gmp_gcdext# mbx ssx_ptr mby ssy_ptr mbg sg_ptr ba ssa bb ssb) s of { s ->
+         case ioVoid (integer_gmp_gcdext# mbx ssx_ptr mby ssy_ptr mbg sg_ptr ba ssa bb ssb) s3 of { s4 ->
          -- read sizes
-         case readInt32OffAddr# ssx_ptr 0# s of { (# s, ssx #) ->
-         case readInt32OffAddr# ssy_ptr 0# s of { (# s, ssy #) ->
-         case readInt32OffAddr# sg_ptr  0# s of { (# s, sg #) ->
-         case touch# szs s of { s ->
+         case readInt32OffAddr# ssx_ptr 0# s4 of { (# s5, ssx #) ->
+         case readInt32OffAddr# ssy_ptr 0# s5 of { (# s6, ssy #) ->
+         case readInt32OffAddr# sg_ptr  0# s6 of { (# s7, sg #) ->
+         case touch# szs s7 of { s8 ->
          -- shrink x, y and g to their actual sizes and freeze them
          let !sx = absI# (int32ToInt# ssx) in
          let !sy = absI# (int32ToInt# ssy) in
-         case mwaSetSize# mbx sx s of { s ->
-         case mwaSetSize# mby sy s of { s ->
-         case mwaSetSize# mbg (int32ToInt# sg) s of { s ->
+         case mwaSetSize# mbx sx s8 of { s9 ->
+         case mwaSetSize# mby sy s9 of { s10 ->
+         case mwaSetSize# mbg (int32ToInt# sg) s10 of { s11 ->
 
          -- return x, y and g as Integer
-         case unsafeFreezeByteArray# mbx s of { (# s, bx #) ->
-         case unsafeFreezeByteArray# mby s of { (# s, by #) ->
-         case unsafeFreezeByteArray# mbg s of { (# s, bg #) ->
+         case unsafeFreezeByteArray# mbx s11 of { (# s12, bx #) ->
+         case unsafeFreezeByteArray# mby s12 of { (# s13, by #) ->
+         case unsafeFreezeByteArray# mbg s13 of { (# s14, bg #) ->
 
-         (# s, (# integerFromBigNat# bg
+         (# s14, (# integerFromBigNat# bg
                ,  integerFromBigNatSign# (int32ToInt# ssx <# 0#) bx
                ,  integerFromBigNatSign# (int32ToInt# ssy <# 0#) by #) #)
          }}}}}}}}}}}}}}}}
@@ -475,7 +474,7 @@ sbignat_recip_mod :: Int# -> BigNat# -> BigNat# -> BigNat#
 sbignat_recip_mod sign_x x m = withNewWordArray# szm io
   where
     io r s = case ioInt# (integer_gmp_invert# r x ssx m szm) s of
-               (# s, rn #) -> mwaSetSize# r (narrowGmpSize# rn) s
+               (# s', rn #) -> mwaSetSize# r (narrowGmpSize# rn) s'
     !szx  = bigNatSize# x
     !szm  = bigNatSize# m
     !ssx = case sign_x of -- signed size of x

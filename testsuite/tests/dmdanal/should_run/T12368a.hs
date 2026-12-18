@@ -14,7 +14,7 @@ bar a n s = foo n s
     -- Non terminating local rec, strict in a
     foo :: Int -> Stream -> Int
     foo 0 (S _ _) = a
-    foo i (S n s) = a `seq` n + foo (i-1) s
+    foo i (S n' s') = a `seq` n' + foo (i-1) s'
 {-# NOINLINE bar #-}
 
 

@@ -99,8 +99,8 @@ alphaEq e1 e2 = go e1 e2 []
     go (Lit n1) (Lit n2) _ = n1 == n2
     go (Add e1a e1b) (Add e2a e2b) env =
       go e1a e2a env && go e1b e2b env
-    go (IfZero c1 t1 e1) (IfZero c2 t2 e2) env =
-      go c1 c2 env && go t1 t2 env && go e1 e2 env
+    go (IfZero c1 t1 f1) (IfZero c2 t2 f2) env =
+      go c1 c2 env && go t1 t2 env && go f1 f2 env
     go _ _ _ = False
 
 -- 9. Collect all variable names (duplicates allowed)

@@ -206,8 +206,8 @@ runParPipelines worker_limit plugin_hsc_env diag_wrapper mHscMessager all_pipeli
 
 withLoggerHsc :: Int -> MakeEnv -> (HscEnv -> IO a) -> IO a
 withLoggerHsc k MakeEnv{withLogger, hsc_env} cont = do
-  withLogger k $ \modifyLogger -> do
-    let lcl_logger = modifyLogger (hsc_logger hsc_env)
+  withLogger k $ \modifyLogger' -> do
+    let lcl_logger = modifyLogger' (hsc_logger hsc_env)
         hsc_env' = hsc_env { hsc_logger = lcl_logger }
     -- Run continuation with modified logger
     cont hsc_env'
@@ -257,7 +257,7 @@ runAllPipelines worker_limit env acts = do
 
 -- | Execute each action in order, limiting the amount of parallelism by the given
 -- semaphore.
-runLoop :: (((forall a. IO a -> IO a) -> IO ()) -> IO a) -> MakeEnv -> [MakeAction] -> IO [a]
+runLoop :: (((forall a'. IO a' -> IO a') -> IO ()) -> IO a) -> MakeEnv -> [MakeAction] -> IO [a]
 runLoop _ _env [] = return []
 runLoop fork_thread env (MakeAction act res_var :acts) = do
 
@@ -271,7 +271,7 @@ runLoop fork_thread env (MakeAction act res_var :acts) = do
   return (new_thread : threads)
   where
       run_pipeline :: MakeEnv -> RunMakeM a -> IO (Maybe a)
-      run_pipeline env p = runMaybeT (runReaderT p env)
+      run_pipeline env' p = runMaybeT (runReaderT p env')
 
 type RunMakeM a = ReaderT MakeEnv (MaybeT IO) a
 

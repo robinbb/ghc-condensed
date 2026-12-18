@@ -36,7 +36,7 @@ main = do
       , "foo|bar"
       ]
   where
-    setup dir = do
+    setupDir dir = do
       env <- getTestEnv
       let cwd = testCurrentDir env
       liftIO $ createDirectory (testCurrentDir env </> dir)
@@ -50,7 +50,7 @@ main = do
     -- an inlined+specialised version of 'cabal' for v1-configure.
     check dir =
       defaultRecordMode RecordMarked $ do
-        setup dir
+        setupDir dir
         recordHeader ["cabal", "v1-configure"]
         env <- getTestEnv
         let args =

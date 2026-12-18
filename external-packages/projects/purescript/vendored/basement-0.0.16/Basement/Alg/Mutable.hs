@@ -42,26 +42,26 @@ inplaceSortBy ford start len mvec
                                   if ford ak pivot == LT 
                                     then fw (k+1)
                                     else pure (k, ak)
-                    (i, ai) <- fw i -- POST: ai >= pivot
+                    (i', ai) <- fw i -- POST: ai >= pivot
                     -- INVARIANT: k >= i
-                    let bw k | k==i = pure (i, ai)
+                    let bw k | k==i' = pure (i', ai)
                              | otherwise = do ak <- read mvec k
                                               if ford ak pivot /= LT
                                                 then bw (pred k)
                                                 else pure (k, ak)
-                    (j, aj) <- bw j -- POST: i==j OR (aj<pivot AND j<pivotpos)
+                    (j', aj) <- bw j -- POST: i==j OR (aj<pivot AND j<pivotpos)
                     -- POST: ai>=pivot AND (i==j OR aj<pivot AND (j<pivotpos))
-                    if i < j
+                    if i' < j'
                         then do -- (ai>=p AND aj<p) AND (i<j<pivotpos)
                             -- swap two non-pivot elements and proceed
-                            write mvec i aj
-                            write mvec j ai
+                            write mvec i' aj
+                            write mvec j' ai
                             -- POST: (ai < pivot <= aj)
-                            go (i+1) (pred j)
+                            go (i'+1) (pred j')
                         else do -- ai >= pivot 
                             -- complete partitioning by swapping pivot to the center
                             write mvec hi ai 
-                            write mvec i pivot
-                            pure i
+                            write mvec i' pivot
+                            pure i'
             go lo hi
 {-# INLINE inplaceSortBy #-}

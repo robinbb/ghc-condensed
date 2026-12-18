@@ -158,8 +158,8 @@ zonkEqTypes ev eq_rel ty1 ty2
   where
     go :: TcType -> TcType -> TcS (Either (Pair TcType) TcType)
     go (TyVarTy tv1) (TyVarTy tv2) = tyvar_tyvar tv1 tv2
-    go (TyVarTy tv1) ty2           = tyvar NotSwapped tv1 ty2
-    go ty1 (TyVarTy tv2)           = tyvar IsSwapped  tv2 ty1
+    go (TyVarTy tv1) ty2''           = tyvar NotSwapped tv1 ty2''
+    go ty1'' (TyVarTy tv2)           = tyvar IsSwapped  tv2 ty1''
 
     -- We handle FunTys explicitly here despite the fact that they could also be
     -- treated as an application. Why? Well, for one it's cheaper to just look
@@ -175,12 +175,12 @@ zonkEqTypes ev eq_rel ty1 ty2
            ; res_b <- go res1 res2
            ; return $ combine_rev (FunTy af1 w1) res_b res_a }
 
-    go ty1@(FunTy {}) ty2 = bale_out ty1 ty2
-    go ty1 ty2@(FunTy {}) = bale_out ty1 ty2
+    go ty3@(FunTy {}) ty4 = bale_out ty3 ty4
+    go ty5 ty6@(FunTy {}) = bale_out ty5 ty6
 
-    go ty1 ty2
-      | Just (tc1, tys1) <- splitTyConAppNoView_maybe ty1
-      , Just (tc2, tys2) <- splitTyConAppNoView_maybe ty2
+    go ty7 ty8
+      | Just (tc1, tys1) <- splitTyConAppNoView_maybe ty7
+      , Just (tc2, tys2) <- splitTyConAppNoView_maybe ty8
       = if tc1 == tc2 && tys1 `equalLength` tys2
           -- Crucial to check for equal-length args, because
           -- we cannot assume that the two args to 'go' have
@@ -189,19 +189,19 @@ zonkEqTypes ev eq_rel ty1 ty2
           -- We'll call (go (Maybe Int) Maybe)
           -- See #13083
         then tycon tc1 tys1 tys2
-        else bale_out ty1 ty2
+        else bale_out ty7 ty8
 
     -- If you are temppted to add a case for AppTy/AppTy, be careful
     -- See Note [zonkEqTypes and the PKTI]
 
-    go ty1@(LitTy lit1) (LitTy lit2)
+    go ty9@(LitTy lit1) (LitTy lit2)
       | lit1 == lit2
-      = return (Right ty1)
+      = return (Right ty9)
 
-    go ty1 ty2 = bale_out ty1 ty2
+    go ty10 ty11 = bale_out ty10 ty11
       -- We don't handle more complex forms here
 
-    bale_out ty1 ty2 = return $ Left (Pair ty1 ty2)
+    bale_out ty12 ty13 = return $ Left (Pair ty12 ty13)
 
     tyvar :: SwapFlag -> TcTyVar -> TcType
           -> TcS (Either (Pair TcType) TcType)
@@ -463,9 +463,9 @@ can_eq_nc _ces _rdr_env _envs ev eq_rel ty1 _ ty2 _
     -- See Note [Eager newtype decomposition]
     -- You might think that representational role would also be OK, but
     --   see Note [Even more eager newtype decomposition]
-    ok (ty1:tys1) (ty2:tys2) rs
+    ok (ty1':tys1) (ty2':tys2) rs
       | Phantom : rs' <- rs = ok tys1 tys2 rs'
-      | ty1 `tcEqType` ty2  = ok tys1 tys2 (drop 1 rs)
+      | ty1' `tcEqType` ty2'  = ok tys1 tys2 (drop 1 rs)
       | otherwise           = False
     ok [] [] _  = True
     ok _  _  _  = False  -- Mis-matched lengths, just about possible because of
@@ -691,7 +691,7 @@ can_eq_nc_forall ev eq_rel s1 s2
             -- Unify the kinds, extend the substitution
             go :: UnifyEnv -> [TcTyVar] -> Subst
                -> [TyVarBinder] -> [TyVarBinder] -> TcM.TcM TcCoercion
-            go uenv (skol_tv:skol_tvs) subst2 (bndr1:bndrs1) (bndr2:bndrs2)
+            go uenv (skol_tv:skol_tvs') subst2 (bndr1:bndrs1') (bndr2:bndrs2')
               = do { let tv2  = binderVar bndr2
                          vis1 = binderFlag bndr1
                          vis2 = binderFlag bndr2
@@ -706,15 +706,15 @@ can_eq_nc_forall ev eq_rel s1 s2
                                        (mkCastTy (mkTyVarTy skol_tv) kind_co)
                          -- skol_tv is already in the in-scope set, but the
                          -- free vars of kind_co are not; hence "...AndInScope"
-                   ; co <- go uenv skol_tvs subst2' bndrs1 bndrs2
+                   ; co <- go uenv skol_tvs' subst2' bndrs1' bndrs2'
 
                    ; return (mkNakedForAllCo skol_tv vis1 vis2 kind_co co)}
                      -- mkNaked.. because these types are not zonked, and the
                      -- assertions in mkForAllCo may fail without that zonking
 
             -- Done: unify phi1 ~ phi2
-            go uenv [] subst2 bndrs1 bndrs2
-              = assert (null bndrs1 && null bndrs2) $
+            go uenv [] subst2 bndrs1'' bndrs2''
+              = assert (null bndrs1'' && null bndrs2'') $
                 uType uenv phi1' (substTyUnchecked subst2 phi2)
 
             go _ _ _ _ _ = panic "can_eq_nc_forall"  -- case (s:ss) []
@@ -770,12 +770,12 @@ can_eq_nc_forall ev eq_rel s1 s2
     -- Split matching foralls; stop when the foralls don't match
     -- See #22537.  See (SF3) in Note [Solving forall equalities]
     -- Postcondition: the two lists of binders returned have the same length
-    split_foralls s1 s2
-      | Just (bndr1, s1') <- splitForAllForAllTyBinder_maybe s1
-      , Just (bndr2, s2') <- splitForAllForAllTyBinder_maybe s2
+    split_foralls s1'' s2''
+      | Just (bndr1, s1') <- splitForAllForAllTyBinder_maybe s1''
+      , Just (bndr2, s2') <- splitForAllForAllTyBinder_maybe s2''
       = let !(bndrs1, phi1, bndrs2, phi2) = split_foralls s1' s2'
         in (bndr1:bndrs1, phi1, bndr2:bndrs2, phi2)
-    split_foralls s1 s2 = ([], s1, [], s2)
+    split_foralls s3 s4 = ([], s3, [], s4)
 
 
 {- Note [Solving forall equalities]
@@ -1636,9 +1636,9 @@ canDecomposableTyConAppOK ev eq_rel tc (ty1,tys1) (ty2,tys2)
              -- guaranteed that cos has the same length as tys1 and tys2
              -- See Note [Fast path when decomposing TyConApps]
              -> do { co_plus_holes <- wrapUnifierAndEmit ev role $ \uenv ->
-                        do { cos <- zipWith4M (u_arg uenv) new_locs tc_roles tys1 tys2
+                        do { cos' <- zipWith4M (u_arg uenv) new_locs tc_roles tys1 tys2
                                     -- zipWith4M: see Note [Work-list ordering]
-                           ; return (mkTyConAppCo role tc cos) }
+                           ; return (mkTyConAppCo role tc cos') }
                    ; setWantedEq dest co_plus_holes }
 
            CtGiven (GivenCt { ctev_evar = evar })
@@ -1649,9 +1649,9 @@ canDecomposableTyConAppOK ev eq_rel tc (ty1,tys1) (ty2,tys2)
                    --           See the call to canonicaliseEquality in solveEquality.
              -> emitNewGivens loc
                        [ (r, mkSelCo (SelTyCon i r) ev_co)
-                       | (r, ty1, ty2, i) <- zip4 tc_roles tys1 tys2 [0..]
+                       | (r, ty1', ty2', i) <- zip4 tc_roles tys1 tys2 [0..]
                        , r /= Phantom
-                       , not (isCoercionTy ty1) && not (isCoercionTy ty2) ]
+                       , not (isCoercionTy ty1') && not (isCoercionTy ty2') ]
 
     ; stopWith ev "Decomposed TyConApp" }
 
@@ -3095,20 +3095,20 @@ inertsEqsCanDischarge :: InertCans -> EqCt
 inertsEqsCanDischarge inerts (EqCt { eq_lhs = lhs_w, eq_rhs = rhs_w
                                 , eq_ev = ev_w, eq_eq_rel = eq_rel })
   | (ev_i : _) <- [ ev_i | EqCt { eq_ev = ev_i, eq_rhs = rhs_i
-                                , eq_eq_rel = eq_rel }
+                                , eq_eq_rel = eq_rel' }
                                   <- findEq inerts lhs_w
                          , rhs_i `tcEqType` rhs_w
-                         , inert_beats_wanted ev_i eq_rel ]
+                         , inert_beats_wanted ev_i eq_rel' ]
   =  -- Inert:     a ~ ty
      -- Work item: a ~ ty
     Just (ev_i, NotSwapped)
 
   | Just rhs_lhs <- canEqLHS_maybe rhs_w
   , (ev_i : _) <- [ ev_i | EqCt { eq_ev = ev_i, eq_rhs = rhs_i
-                                , eq_eq_rel = eq_rel }
+                                , eq_eq_rel = eq_rel'' }
                              <- findEq inerts rhs_lhs
                          , rhs_i `tcEqType` canEqLHSType lhs_w
-                         , inert_beats_wanted ev_i eq_rel ]
+                         , inert_beats_wanted ev_i eq_rel'' ]
   =  -- Inert:     a ~ b
      -- Work item: b ~ a
      Just (ev_i, IsSwapped)
@@ -3119,12 +3119,12 @@ inertsEqsCanDischarge inerts (EqCt { eq_lhs = lhs_w, eq_rhs = rhs_w
     fr_w   = (flav_w, eq_rel)
     empty_rw_w = isEmptyCoHoleSet (ctEvRewriters ev_w)
 
-    inert_beats_wanted ev_i eq_rel
+    inert_beats_wanted ev_i eq_rel1
       = -- eqCanRewriteFR:        see second bullet of Note [Combining equalities]
         fr_i `eqCanRewriteFR` fr_w
         && not (prefer_wanted ev_i && (fr_w `eqCanRewriteFR` fr_i))
       where
-        fr_i = (ctEvFlavour ev_i, eq_rel)
+        fr_i = (ctEvFlavour ev_i, eq_rel1)
 
     -- See (CE3) in Note [Combining equalities]
     strictly_more_visible loc1 loc2
@@ -3261,13 +3261,13 @@ lookup_eq_in_qcis ev@(CtWanted (WantedCt { ctev_dest = dest, ctev_loc = loc })) 
             || isCoEvBindsVar ev_binds_var -- See Note [Instances in no-evidence implications]
          then nopStage ()
          else -- Try looking for both (lhs~rhs) anr (rhs~lhs); see #23333
-              do { try NotSwapped; try IsSwapped } }
+              do { try' NotSwapped; try' IsSwapped } }
   where
     hole = case dest of
-             HoleDest hole -> hole   -- Equality constraints have HoleDest
+             HoleDest hole' -> hole'   -- Equality constraints have HoleDest
              _ -> pprPanic "lookup_eq_in_qcis" (ppr dest)
 
-    try :: SwapFlag -> SolverStage ()
+    try' :: SwapFlag -> SolverStage ()
     -- E.g. We are trying to solve (say)
     --             [W] g : [Int] ~# b)
     --      from   [G] forall x. blah => b ~ [x]   -- A quantified constraint
@@ -3276,8 +3276,8 @@ lookup_eq_in_qcis ev@(CtWanted (WantedCt { ctev_dest = dest, ctev_loc = loc })) 
     --     g'::b~#[Int] := sc_sel d           -- Binding, extract the coercion from d
     --     g(co-hole) := sym g'               -- Fill the original coercion hole
     -- Here g' is a fresh coercion variable.
-    try swap
-       | Just (cls, tys) <- unSwap swap (boxEqPred eq_rel) lhs rhs
+    try' swap'
+       | Just (cls, tys) <- unSwap swap' (boxEqPred eq_rel) lhs rhs
        = Stage $
          do { let cls_pred = mkClassPred cls tys
             ; res <- matchLocalInst cls_pred loc
@@ -3286,9 +3286,9 @@ lookup_eq_in_qcis ev@(CtWanted (WantedCt { ctev_dest = dest, ctev_loc = loc })) 
                 OneInst {}
                   -> do { dict_ev <- newWantedEvVarNC loc emptyCoHoleSet cls_pred
                         ; chooseInstance dict_ev res
-                        ; co_var <- newEvVar (unSwap swap (mkEqPred eq_rel) lhs rhs)
+                        ; co_var <- newEvVar (unSwap swap' (mkEqPred eq_rel) lhs rhs)
                         ; setEvBind (mkWantedEvBind co_var EvCanonical (mk_sc_sel cls tys dict_ev))
-                        ; fillCoercionHole hole (CPH { cph_co    = maybeSymCo swap (mkCoVarCo co_var)
+                        ; fillCoercionHole hole (CPH { cph_co    = maybeSymCo swap' (mkCoVarCo co_var)
                                                      , cph_holes = emptyCoHoleSet })
                         ; stopWith ev "lookup_eq_in_qcis" }
                 _ -> continueWith () }

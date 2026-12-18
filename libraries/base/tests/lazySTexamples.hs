@@ -59,8 +59,8 @@ example1 = L.runST go where
             return (n : ns))
 
 example2 :: [Int]
-example2 = L.runST main where
-  main = do
+example2 = L.runST main' where
+  main' = do
     v <- strictToLazyST (S.newSTRef 0)
     sequence (repeat (strictToLazyST (do n <- S.readSTRef v
                                          S.writeSTRef v (n+1)

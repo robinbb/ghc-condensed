@@ -20,8 +20,8 @@ import System.Environment
 main =  do
   (minx_: miny_: maxx_: maxy_: screenX_ : screenY_ : limit_ : _) <- getArgs
 
-  let (minx, miny, maxx, maxy) = case map read [minx_,miny_,maxx_,maxy_] of { [minx,miny,maxx,maxy] -> (minx, miny, maxx, maxy); _ -> error "main: unexpected value" }
-      (screenX, screenY) = case map read [screenX_,screenY_] of { [screenX,screenY] -> (screenX, screenY); _ -> error "main: unexpected value" }
+  let (minx, miny, maxx, maxy) = case map read [minx_,miny_,maxx_,maxy_] of { [minx',miny',maxx',maxy'] -> (minx', miny', maxx', maxy'); _ -> error "main: unexpected value" }
+      (screenX, screenY) = case map read [screenX_,screenY_] of { [screenX',screenY'] -> (screenX', screenY'); _ -> error "main: unexpected value" }
       limit                 = read limit_
 
   hSetBinaryMode stdout True

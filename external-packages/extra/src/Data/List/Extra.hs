@@ -105,11 +105,11 @@ disjointOrdBy cmp xs ys
   where
     shorter _ [] = False
     shorter [] _ = True
-    shorter (_:xs) (_:ys) = shorter xs ys
+    shorter (_:xs') (_:ys') = shorter xs' ys'
 
-    go xs = not . any (\a -> memberRB cmp a tree)
+    go xs'' = not . any (\a -> memberRB cmp a tree)
       where
-        tree = foldl' (flip (insertRB cmp)) E xs
+        tree = foldl' (flip (insertRB cmp)) E xs''
 
 -- | Is there any element which occurs more than once.
 --
@@ -187,7 +187,7 @@ notNull = not . null
 -- > \nil cons xs -> maybe nil (uncurry cons) (uncons xs) == list nil cons xs
 list :: b -> (a -> [a] -> b) -> [a] -> b
 list nil _ [] = nil
-list _ cons (x:xs) = cons x xs
+list _ cons' (x:xs) = cons' x xs
 
 #if __GLASGOW_HASKELL__ <= 906
 -- | If the list is empty returns 'Nothing', otherwise returns the 'init' and the 'last'.
@@ -234,8 +234,8 @@ takeEnd :: Int -> [a] -> [a]
 takeEnd i xs
     | i <= 0 = []
     | otherwise = f xs (drop i xs)
-    where f (_:xs) (_:ys) = f xs ys
-          f xs _ = xs
+    where f (_:xs') (_:ys) = f xs' ys
+          f xs'' _ = xs''
 
 -- | Drop a number of elements from the end of the list.
 --
@@ -249,7 +249,7 @@ dropEnd :: Int -> [a] -> [a]
 dropEnd i xs
     | i <= 0 = xs
     | otherwise = f xs (drop i xs)
-    where f (x:xs) (_:ys) = x : f xs ys
+    where f (x:xs') (_:ys) = x : f xs' ys
           f _ _ = []
 
 
@@ -264,8 +264,8 @@ splitAtEnd :: Int -> [a] -> ([a], [a])
 splitAtEnd i xs
     | i <= 0 = (xs, [])
     | otherwise = f xs (drop i xs)
-    where f (x:xs) (_:ys) = first (x:) $ f xs ys
-          f xs _ = ([], xs)
+    where f (x:xs') (_:ys) = first (x:) $ f xs' ys
+          f xs'' _ = ([], xs'')
 
 
 -- | 'zip' against an enumeration.
@@ -382,11 +382,11 @@ escapeHTML = concatMap f
 -- > \xs -> unescapeHTML (escapeHTML xs) == xs
 unescapeHTML :: String -> String
 unescapeHTML ('&':xs)
-    | Just xs <- stripPrefix "lt;" xs = '<' : unescapeHTML xs
-    | Just xs <- stripPrefix "gt;" xs = '>' : unescapeHTML xs
-    | Just xs <- stripPrefix "amp;" xs = '&' : unescapeHTML xs
-    | Just xs <- stripPrefix "quot;" xs = '\"' : unescapeHTML xs
-    | Just xs <- stripPrefix "#39;" xs = '\'' : unescapeHTML xs
+    | Just xs' <- stripPrefix "lt;" xs = '<' : unescapeHTML xs'
+    | Just xs'' <- stripPrefix "gt;" xs = '>' : unescapeHTML xs''
+    | Just xs1 <- stripPrefix "amp;" xs = '&' : unescapeHTML xs1
+    | Just xs2 <- stripPrefix "quot;" xs = '\"' : unescapeHTML xs2
+    | Just xs3 <- stripPrefix "#39;" xs = '\'' : unescapeHTML xs3
 unescapeHTML (x:xs) = x : unescapeHTML xs
 unescapeHTML [] = []
 
@@ -408,8 +408,8 @@ escapeJSON x = concatMap f x
           f '\n' = "\\n"
           f '\r' = "\\r"
           f '\t' = "\\t"
-          f x | isControl x = "\\u" ++ takeEnd 4 ("0000" ++ showHex (ord x) "")
-          f x = [x]
+          f x' | isControl x' = "\\u" ++ takeEnd 4 ("0000" ++ showHex (ord x') "")
+          f x'' = [x'']
 
 -- | General JSON unescaping, inversion of 'escapeJSON' and all other JSON escapes.
 --
@@ -435,7 +435,7 @@ unescapeJSON [] = []
 groupOn :: Eq k => (a -> k) -> [a] -> [[a]]
 groupOn f = groupBy ((==) `on2` f)
     -- redefine on so we avoid duplicate computation for most values.
-    where (.*.) `on2` f = \x -> let fx = f x in \y -> fx .*. f y
+    where (.*.) `on2` f' = \x -> let fx = f' x in \y -> fx .*. f' y
 
 
 -- | A version of 'groupOn' which pairs each group with its "key" - the
@@ -470,9 +470,9 @@ maximumOn _ [] = error "Data.List.Extra.maximumOn: empty list"
 maximumOn f (x:xs) = g x (f x) xs
     where
         g v _ [] = v
-        g v mv (x:xs) | mx > mv = g x mx xs
-                      | otherwise = g v mv xs
-            where mx = f x
+        g v mv (x':xs') | mx > mv = g x' mx xs'
+                      | otherwise = g v mv xs'
+            where mx = f x'
 
 
 -- | A version of 'minimum' where the comparison is done on some extracted value.
@@ -485,9 +485,9 @@ minimumOn _ [] = error "Data.List.Extra.minimumOn: empty list"
 minimumOn f (x:xs) = g x (f x) xs
     where
         g v _ [] = v
-        g v mv (x:xs) | mx < mv = g x mx xs
-                      | otherwise = g v mv xs
-            where mx = f x
+        g v mv (x':xs') | mx < mv = g x' mx xs'
+                      | otherwise = g v mv xs'
+            where mx = f x'
 
 -- | A combination of 'group' and 'sort'.
 --
@@ -565,8 +565,8 @@ mergeBy f (x:xs) (y:ys)
 replace :: Eq a => [a] -> [a] -> [a] -> [a]
 replace [] to xs = go xs
     where go [] = to
-          go (x:xs) = to ++ x : go xs
-replace from to xs | Just xs <- stripPrefix from xs = to ++ replace from to xs
+          go (x:xs') = to ++ x : go xs'
+replace from to xs | Just xs' <- stripPrefix from xs = to ++ replace from to xs'
 replace from to (x:xs) = x : replace from to xs
 replace _ _ [] = []
 
@@ -609,12 +609,12 @@ wordsBy f s = case dropWhile f s of
 -- > linesBy (== ';') "my;list;here;" == ["my","list","here"]
 linesBy :: (a -> Bool) -> [a] -> [[a]]
 linesBy _ [] = []
-linesBy f s = cons $ case break f s of
-    (l, s) -> (l,) $ case s of
+linesBy f s = cons' $ case break f s of
+    (l, s') -> (l,) $ case s' of
         [] -> []
-        _:s -> linesBy f s
+        _:s'' -> linesBy f s''
   where
-    cons ~(h, t) = h : t -- to fix a space leak, see the GHC defn of lines
+    cons' ~(h, t) = h : t -- to fix a space leak, see the GHC defn of lines
 
 -- | Find the first element of a list for which the operation returns 'Just', along
 --   with the result of the operation. Like 'find' but useful where the function also
@@ -858,17 +858,17 @@ data RB a = E | T_R (RB a) a (RB a) | T_B (RB a) a (RB a) deriving Show
 insertRB :: (a -> a -> Ordering) -> a -> RB a -> RB a
 insertRB cmp x s = case ins s of
     T_R a z b -> T_B a z b
-    x -> x
+    x' -> x'
     where
     ins E = T_R E x E
-    ins s@(T_B a y b) = case cmp x y of
+    ins s'@(T_B a y b) = case cmp x y of
         LT -> lbalance (ins a) y b
         GT -> rbalance a y (ins b)
-        EQ -> s
-    ins s@(T_R a y b) = case cmp x y of
+        EQ -> s'
+    ins s''@(T_R a y b) = case cmp x y of
         LT -> T_R (ins a) y b
         GT -> T_R a y (ins b)
-        EQ -> s
+        EQ -> s''
 
 memberRB :: (a -> a -> Ordering) -> a -> RB a -> Bool
 memberRB _ _ E = False

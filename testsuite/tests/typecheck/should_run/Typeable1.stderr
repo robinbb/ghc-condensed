@@ -10,16 +10,21 @@ Typeable1.hs:28:5: error: [GHC-40564]
              a 'do' block
       Couldn't match type: a3 b3
                      with: ComposeK
-    • In the pattern: App x y
-      In a stmt of a 'do' block: App x y <- pure x
+    • In the pattern: App x4 y4
+      In a stmt of a 'do' block: App x4 y4 <- pure x3
       In the expression:
         do let x :: ComposeK Maybe Maybe Int
                x = undefined
-           App x y <- pure $ typeOf x
-           print (x, y)
-           App x y <- pure x
-           print (x, y)
+           App x1 y1 <- pure $ typeOf x
+           print (x1, y1)
+           App x2 y2 <- pure x1
+           print (x2, y2)
            ...
     • Relevant bindings include
-        y :: TypeRep b2 (bound at Typeable1.hs:25:11)
-        x :: TypeRep a2 (bound at Typeable1.hs:25:9)
+        y3 :: TypeRep b2 (bound at Typeable1.hs:25:12)
+        x3 :: TypeRep a2 (bound at Typeable1.hs:25:9)
+        y2 :: TypeRep b1 (bound at Typeable1.hs:22:12)
+        x2 :: TypeRep a1 (bound at Typeable1.hs:22:9)
+        y1 :: TypeRep b (bound at Typeable1.hs:19:12)
+        x1 :: TypeRep a (bound at Typeable1.hs:19:9)
+

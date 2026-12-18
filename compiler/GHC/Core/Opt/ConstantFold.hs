@@ -1695,9 +1695,9 @@ mkBasicRule rule_name op_key n_args rm
     rule = BuiltinRule { ru_name  = rule_name
                        , ru_key   = op_key
                        , ru_nargs = n_args
-                       , ru_try   = try }
+                       , ru_try   = try' }
 
-    try opts in_scope fn args
+    try' opts in_scope fn args
       = case runRuleM rm opts in_scope fn args of
           Nothing  -> Nothing
           Just rhs -> Just (RM { rm_rule = rule
@@ -1990,8 +1990,8 @@ mkIntVal :: Platform -> Integer -> Expr CoreBndr
 mkIntVal platform i = Lit (mkLitInt platform i)
 
 matchPrimOpId :: PrimOp -> Id -> RuleM ()
-matchPrimOpId op id = do
-  op' <- liftMaybe $ isPrimOpId_maybe id
+matchPrimOpId op id' = do
+  op' <- liftMaybe $ isPrimOpId_maybe id'
   guard $ op == op'
 
 {-
@@ -2369,13 +2369,13 @@ builtinBignumRules =
       platform <- getPlatform
       pure (Lit (mkLitWordWrap platform n))
 
-    integer_to_natural str name thrw clamp = mkRule str name 1 $ do
+    integer_to_natural str name thrw clamp' = mkRule str name 1 $ do
       [a0] <- getArgs
       x <- isIntegerLiteral a0
       platform <- getPlatform
       if | x >= 0    -> pure $ mkNaturalExpr platform x
          | thrw      -> mzero
-         | clamp     -> pure $ mkNaturalExpr platform 0       -- clamp to 0
+         | clamp'     -> pure $ mkNaturalExpr platform 0       -- clamp to 0
          | otherwise -> pure $ mkNaturalExpr platform (abs x) -- negate/wrap
 
     lit_to_integer str name = mkRule str name 1 $ do
@@ -2708,9 +2708,9 @@ match_inline _ _ _ (Type _ : e : _) = go e
                       (maybeUnfoldingTemplate (realIdUnfolding f))
     go (App f a)    = do { f' <- go f; pure $ App f' a }
     -- inline (f |> co)
-    go (Cast e co)  = do { app <- go e; pure (Cast app co) }
+    go (Cast e' co)  = do { app <- go e'; pure (Cast app co) }
     -- inline (<tick> f)
-    go (Tick t e)   = do { app <- go e; pure (Tick t app) }
+    go (Tick t e'')   = do { app <- go e''; pure (Tick t app) }
     go _            = Nothing
 
 match_inline _ _ _ _ = Nothing
@@ -3230,14 +3230,14 @@ andFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
     -- R2) * `or` `and` simplifications
     -- l1 and (l2 and x) ==> (l1 and l2) and x
     (L l1, is_lit_and num_ops -> Just (l2, x))
-       -> Just (mkL (l1 .&. l2) `and` x)
+       -> Just (mkL (l1 .&. l2) `and'` x)
 
     -- l1 and (l2 or x) ==> (l1 and l2) or (l1 and x)
     -- does not decrease operations
 
     -- (l1 and x) and (l2 and y) ==> (l1 and l2) and (x and y)
     (is_lit_and num_ops -> Just (l1, x), is_lit_and num_ops -> Just (l2, y))
-       -> Just (mkL (l1 .&. l2) `and` (x `and` y))
+       -> Just (mkL (l1 .&. l2) `and'` (x `and'` y))
 
     -- (l1 and x) and (l2 or y) ==> (l1 and l2 and x) or (l1 and x and y)
     -- (l1 or x) and (l2 or y) ==> (l1 and l2) or (x and l2) or (l1 and y) or (x and y)
@@ -3251,21 +3251,21 @@ andFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
     _ -> Nothing
     where
       mkL = Lit . mkNumLiteral platform num_ops
-      and x y = BinOpApp x (fromJust (numAnd num_ops)) y
+      and' x y = BinOpApp x (fromJust (numAnd num_ops)) y
 
 orFoldingRules' :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
 orFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
     -- R2) *  `or` `and` simplifications
     -- l1 or (l2 or x) ==> (l1 or l2) or x
     (L l1, is_lit_or num_ops -> Just (l2, x))
-       -> Just (mkL (l1 .|. l2) `or` x)
+       -> Just (mkL (l1 .|. l2) `or'` x)
 
     -- l1 or (l2 and x) ==> (l1 or l2) and (l1 and x)
     -- does not decrease operations
 
     -- (l1 or x) or (l2 or y) ==> (l1 or l2) or (x or y)
     (is_lit_or num_ops -> Just (l1, x), is_lit_or num_ops -> Just (l2, y))
-       -> Just (mkL (l1 .|. l2) `or` (x `or` y))
+       -> Just (mkL (l1 .|. l2) `or'` (x `or'` y))
 
     -- (l1 and x) or (l2 or y) ==> (l1 and l2 and x) or (l1 and x and y)
     -- (l1 and x) or (l2 and y) ==> (l1 and l2) or (x and l2) or (l1 and y) or (x and y)
@@ -3279,7 +3279,7 @@ orFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
     _ -> Nothing
     where
       mkL = Lit . mkNumLiteral platform num_ops
-      or x y = BinOpApp x (fromJust (numOr num_ops)) y
+      or' x y = BinOpApp x (fromJust (numOr num_ops)) y
 
 quotFoldingRules' :: Platform -> CoreExpr -> CoreExpr -> NumOps -> Maybe CoreExpr
 quotFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
@@ -3293,7 +3293,7 @@ quotFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
     , l2 /= 0
     -- check that the result of the multiplication is in range
     , Just l <- mkNumLiteralMaybe platform num_ops (l1 * l2)
-    -> Just (div x (Lit l))
+    -> Just (div' x (Lit l))
       -- NB: we could directly return 0 or (-1) in case of overflow,
       -- but we would need to know
       --  (1) if we're dealing with a quot or a div operation
@@ -3302,7 +3302,7 @@ quotFoldingRules' platform arg1 arg2 num_ops = case (arg1, arg2) of
 
   _ -> Nothing
   where
-    div x y = BinOpApp x (fromJust (numDiv num_ops)) y
+    div' x y = BinOpApp x (fromJust (numDiv num_ops)) y
 
 is_binop :: PrimOp -> CoreExpr -> Maybe (Arg CoreBndr, Arg CoreBndr)
 is_binop op e = case e of
@@ -3557,24 +3557,24 @@ caseRules :: Platform
 caseRules platform (App (App (Var f) v) (Lit l))   -- v `op` x#
   | Just adjust_lit <- adjustDyadicRightOf f l
   = Just (v, tx_lit_con platform adjust_lit
-           , \v -> (App (App (Var f) (Var v)) (Lit l)))
+           , \v' -> (App (App (Var f) (Var v')) (Lit l)))
 
 caseRules platform (App (App (Var f) (Lit l)) v)   -- x# `op` v
   | Just adjust_lit <- adjustDyadicLeftOf f l
   = Just (v, tx_lit_con platform adjust_lit
-           , \v -> (App (App (Var f) (Lit l)) (Var v)))
+           , \v' -> (App (App (Var f) (Lit l)) (Var v')))
 
 
 caseRules platform (App (Var f) v              )   -- op v
   | Just adjust_lit <- isPrimOpId_maybe f >>= adjustUnary
   = Just (v, tx_lit_con platform adjust_lit
-           , \v -> App (Var f) (Var v))
+           , \v' -> App (Var f) (Var v'))
 
 -- See Note [caseRules for tagToEnum]
 caseRules platform (App (App (Var f) type_arg) v)
   | Just TagToEnumOp <- isPrimOpId_maybe f
   = Just (v, tx_con_tte platform
-           , \v -> (App (App (Var f) type_arg) (Var v)))
+           , \v' -> (App (App (Var f) type_arg) (Var v')))
 
 -- See Note [caseRules for dataToTag]
 caseRules _ (Var f `App` Type lev `App` Type ty `App` v) -- dataToTag x
@@ -3633,15 +3633,15 @@ caseRules2 platform scrut bndr alts
   --  case rem# x y of
   --    r -> body
   | BinOpApp x op y <- scrut
-  , Just (quot,rem) <- is_any_quot_rem op
+  , Just (quot',rem') <- is_any_quot_rem op
   , [Alt (DataAlt _) [q,r] body] <- alts
   , isDeadBinder bndr
   , dead_q <- isDeadBinder q
   , dead_r <- isDeadBinder r
   , dead_q || dead_r
   = if
-      | dead_q    -> Just $ (BinOpApp x rem  y, r, [Alt DEFAULT [] body])
-      | dead_r    -> Just $ (BinOpApp x quot y, q, [Alt DEFAULT [] body])
+      | dead_q    -> Just $ (BinOpApp x rem'  y, r, [Alt DEFAULT [] body])
+      | dead_r    -> Just $ (BinOpApp x quot' y, q, [Alt DEFAULT [] body])
       | otherwise -> Nothing
 
   -- filter alternatives that are not in the scrutinee's inferred range

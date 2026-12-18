@@ -124,8 +124,8 @@ checkHsigIface tcg_env gre_env sig_iface
     -- Delete instances so we don't look them up when
     -- checking instance satisfiability
     -- TODO: this should not be necessary
-    tcg_env <- getGblEnv
-    setGblEnv tcg_env { tcg_inst_env = emptyInstEnv,
+    tcg_env' <- getGblEnv
+    setGblEnv tcg_env' { tcg_inst_env = emptyInstEnv,
                         tcg_fam_inst_env = emptyFamInstEnv,
                         tcg_insts = [],
                         tcg_fam_insts = [] } $ do
@@ -283,8 +283,8 @@ implicitRequirements hsc_env normal_imports
     forM normal_imports $ \e -> do
         found <- resolveImport hsc_env e
         case found of
-            Found _ mod | notHomeModuleMaybe mhome_unit mod ->
-                return (uniqDSetToList (moduleFreeHoles mod))
+            Found _ mod' | notHomeModuleMaybe mhome_unit mod' ->
+                return (uniqDSetToList (moduleFreeHoles mod'))
             _ -> return []
   where
     mhome_unit = hsc_home_unit_maybe hsc_env
@@ -305,8 +305,8 @@ implicitRequirementsShallow hsc_env normal_imports = go [] normal_imports
   go accR (e:imports) = do
     found <- resolveImport hsc_env e
     let acc' = case found of
-          Found _ mod | notHomeModuleMaybe mhome_unit mod ->
-              case moduleUnit mod of
+          Found _ mod' | notHomeModuleMaybe mhome_unit mod' ->
+              case moduleUnit mod' of
                   HoleUnit -> panic "implicitRequirementsShallow: HoleUnit is unreachable through findImportedModule!"
                   RealUnit _ -> accR
                   VirtUnit u -> u:accR
@@ -322,12 +322,12 @@ checkUnit HoleUnit         = return ()
 checkUnit (RealUnit _)     = return () -- if it's already compiled, must be well-typed
 checkUnit (VirtUnit indef) = do
    let insts = instUnitInsts indef
-   forM_ insts $ \(mod_name, mod) ->
+   forM_ insts $ \(mod_name, mod') ->
        -- NB: direct hole instantiations are well-typed by construction
        -- (because we FORCE things to be merged in), so don't check them
-       when (not (isHoleModule mod)) $ do
-           checkUnit (moduleUnit mod)
-           _ <- mod `checkImplements` Module indef mod_name
+       when (not (isHoleModule mod')) $ do
+           checkUnit (moduleUnit mod')
+           _ <- mod' `checkImplements` Module indef mod_name
            return ()
 
 -- | Top-level driver for signature instantiation (run when compiling
@@ -534,8 +534,8 @@ mergeSignatures
       addErrCtxt (MergeSignaturesCtxt unit_state mod_name reqs) $ do
 
         -- STEP 2: Read in the RAW forms of all of these interfaces
-        ireq_ifaces0 <- liftIO $ forM reqs $ \(Module iuid mod_name) -> do
-            let m = mkModule (VirtUnit iuid) mod_name
+        ireq_ifaces0 <- liftIO $ forM reqs $ \(Module iuid mod_name') -> do
+            let m = mkModule (VirtUnit iuid) mod_name'
                 im = fst (getModuleInstantiation m)
                 ctx = initSDocContext dflags defaultUserStyle
             fmap fst
@@ -693,13 +693,13 @@ mergeSignatures
             tcg_dus     = usesOnly (availsToNameSet exports),
             tcg_warns   = warns
             } $ do
-          tcg_env <- getGblEnv
+          tcg_env' <- getGblEnv
 
           -- Make sure we didn't refer to anything that doesn't actually exist
           -- pprTrace "mergeSignatures: exports_from_avail" (ppr exports) $ return ()
           (mb_lies, exp_dflts, _, _) <-
             exports_from_avail mb_exports rdr_env
-                (tcg_imports tcg_env) (tcg_semantic_mod tcg_env)
+                (tcg_imports tcg_env') (tcg_semantic_mod tcg_env')
 
           {- -- NB: This is commented out, because warns above is disabled.
           -- If you tried to explicitly export an identifier that has a warning
@@ -719,8 +719,8 @@ mergeSignatures
           failIfErrsM
 
           -- Save the exports
-          setGblEnv tcg_env { tcg_rn_exports = mb_lies, tcg_default_exports = exp_dflts } $ do
-            tcg_env <- getGblEnv
+          setGblEnv tcg_env' { tcg_rn_exports = mb_lies, tcg_default_exports = exp_dflts } $ do
+            tcg_env'' <- getGblEnv
 
             let home_unit = hsc_home_unit hsc_env
 
@@ -736,7 +736,7 @@ mergeSignatures
                                     , rdr_elt <- lookupGRE rdr_env (LookupOccName occ AllRelevantGREs) ]
 
             -- STEP 5: Typecheck the interfaces
-            let knot_type_env = tcg_knot_vars tcg_env
+            let knot_type_env = tcg_knot_vars tcg_env''
 
             -- typecheckIfacesForMerging does two things:
             --      1. It merges the all of the ifaces together, and typechecks the
@@ -765,17 +765,17 @@ mergeSignatures
             -- we read in interfaces to tie the knot.  But *these TyThings themselves
             -- come from interface*, so that would result in deadlock.  Don't
             -- update it!
-            setGblEnv tcg_env {
+            setGblEnv tcg_env'' {
                 tcg_tcs = typeEnvTyCons type_env,
                 tcg_patsyns = typeEnvPatSyns type_env,
                 tcg_type_env = type_env,
                 tcg_fix_env = fix_env
                 } $ do
-              tcg_env <- getGblEnv
+              tcg_env1 <- getGblEnv
 
               -- STEP 6: Check for compatibility/merge things
-              tcg_env <- (\x -> foldM x tcg_env infos)
-                       $ \tcg_env (iface, details) -> do
+              tcg_env2 <- (\x -> foldM x tcg_env1 infos)
+                       $ \tcg_env3 (iface, details) -> do
 
                   let check_export name
                         | Just sig_thing <- lookupTypeEnv (md_types details) name
@@ -823,32 +823,32 @@ mergeSignatures
                   -- we hope that we get lucky / the overlapping instances never
                   -- get used, but it is not a very good situation to be in.
                   --
-                  let merge_inst (insts, inst_env) inst
-                          | memberInstEnv inst_env inst -- test DFun Type equality
-                          = (insts, inst_env)
+                  let merge_inst (insts', inst_env') inst
+                          | memberInstEnv inst_env' inst -- test DFun Type equality
+                          = (insts', inst_env')
                           | otherwise
                           -- NB: is_dfun_name inst is still nonsense here,
                           -- see Note [Signature merging DFuns]
-                          = (inst:insts, extendInstEnv inst_env inst)
+                          = (inst:insts', extendInstEnv inst_env' inst)
                       (insts, inst_env) = foldl' merge_inst
-                                              (tcg_insts tcg_env, tcg_inst_env tcg_env)
+                                              (tcg_insts tcg_env3, tcg_inst_env tcg_env3)
                                               (instEnvElts $ md_insts details)
                       -- Use mi_deps directly rather than calculateAvails.
                       -- because a module is NOT
                       -- supposed to include itself in its dep_orphs/dep_finsts.  See #13214
-                      avails = tcg_imports tcg_env
+                      avails = tcg_imports tcg_env3
                       deps = mi_deps iface
                       avails_with_trans = addTransitiveDepInfo avails deps
 
-                  return tcg_env {
+                  return tcg_env3 {
                       tcg_inst_env = inst_env,
                       tcg_insts    = insts,
                       tcg_imports  = avails_with_trans,
                       tcg_merged   =
                           if outer_mod == mi_module iface
                               -- Don't add ourselves!
-                              then tcg_merged tcg_env
-                              else (mi_module iface, mi_mod_hash iface) : tcg_merged tcg_env
+                              then tcg_merged tcg_env3
+                              else (mi_module iface, mi_mod_hash iface) : tcg_merged tcg_env3
                       }
 
               -- Note [Signature merging DFuns]
@@ -864,18 +864,18 @@ mergeSignatures
               -- the types match.
               --
               -- See also Note [rnIfaceNeverExported] in GHC.Iface.Rename
-              dfun_insts <- forM (tcg_insts tcg_env) $ \inst -> do
+              dfun_insts <- forM (tcg_insts tcg_env2) $ \inst -> do
                   n <- newDFunName (is_cls inst) (is_tys inst) (nameSrcSpan (is_dfun_name inst))
                   let dfun = setVarName (is_dfun inst) n
                   return (dfun, inst { is_dfun_name = n, is_dfun = dfun })
 
-              tcg_env <- return $
-                tcg_env { tcg_insts    = map snd dfun_insts
-                        , tcg_type_env = extendTypeEnvWithIds (tcg_type_env tcg_env) (map fst dfun_insts) }
+              tcg_env4 <- return $
+                tcg_env2 { tcg_insts    = map snd dfun_insts
+                        , tcg_type_env = extendTypeEnvWithIds (tcg_type_env tcg_env2) (map fst dfun_insts) }
 
               addDependentFiles src_files
 
-              return tcg_env
+              return tcg_env4
 
 -- | Add on the necessary transitive information from the merged signature to
 -- the 'ImportAvails' of the result of merging. This propagates the orphan instances
@@ -961,8 +961,8 @@ checkImplements impl_mod req_mod@(Module uid mod_name) = do
       -- instantiation is correct.
       let sig_mod = mkModule (VirtUnit uid) mod_name
           isig_mod = fst (getModuleInstantiation sig_mod)
-      hsc_env <- getTopEnv
-      mb_isig_iface <- liftIO $ findAndReadIface hsc_env
+      hsc_env' <- getTopEnv
+      mb_isig_iface <- liftIO $ findAndReadIface hsc_env'
                                                  (text "checkImplements 2")
                                                  isig_mod sig_mod NotBoot
       isig_iface <- case mb_isig_iface of

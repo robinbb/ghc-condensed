@@ -90,8 +90,8 @@ descendOnM biplate f x = liftM generate $ mapM f current
 holesOn :: Uniplate to => BiplateType from to -> from -> [(to, to -> from)]
 holesOn biplate x = uncurry f (biplate x)
   where f [] _ = []
-        f (x:xs) gen = (x, gen . (:xs)) :
-                       f xs (gen . (x:))
+        f (x':xs) gen = (x', gen . (:xs)) :
+                       f xs (gen . (x':))
 
 
 contextsOn :: Uniplate to => BiplateType from to -> from -> [(to, to -> from)]

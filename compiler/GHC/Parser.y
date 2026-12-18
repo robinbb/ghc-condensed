@@ -889,8 +889,8 @@ unitdecl :: { LHsUnitDecl PackageName }
 signature :: { Located (HsModule GhcPs) }
        : 'signature' hsmodid maybe_warning_pragma maybeexports 'where' body
              {% fileSrcSpan >>= \ loc ->
-                acs loc (\loc cs-> (L loc (HsModule (XModulePs
-                                                     (EpAnn (spanAsAnchor loc) (AnnsModule (epTok $1) noEpTok (epTok $5) (fst $4) (fstOf3 $6) [] Nothing) cs)
+                acs loc (\loc' cs-> (L loc' (HsModule (XModulePs
+                                                     (EpAnn (spanAsAnchor loc') (AnnsModule (epTok $1) noEpTok (epTok $5) (fst $4) (fstOf3 $6) [] Nothing) cs)
                                                (thdOf3 $6) $3 Nothing)
                                            (Just $2) (snd $4) (fst $ sndOf3 $6)
                                             (snd $ sndOf3 $6)))
@@ -947,15 +947,15 @@ top1    :: { ([LImportDecl GhcPs], [LHsDecl GhcPs]) }
 header  :: { Located (HsModule GhcPs) }
         : 'module' hsmodid maybe_warning_pragma maybeexports 'where' header_body
                 {% fileSrcSpan >>= \ loc ->
-                   acs loc (\loc cs -> (L loc (HsModule (XModulePs
-                                                         (EpAnn (spanAsAnchor loc) (AnnsModule noEpTok (epTok  $1) (epTok $5) (fst $4) [] [] Nothing) cs)
+                   acs loc (\loc' cs -> (L loc' (HsModule (XModulePs
+                                                         (EpAnn (spanAsAnchor loc') (AnnsModule noEpTok (epTok  $1) (epTok $5) (fst $4) [] [] Nothing) cs)
                                                    EpNoLayout $3 Nothing)
                                                (Just $2) (snd $4) $6 []
                           ))) }
         | 'signature' hsmodid maybe_warning_pragma maybeexports 'where' header_body
                 {% fileSrcSpan >>= \ loc ->
-                   acs loc (\loc cs -> (L loc (HsModule (XModulePs
-                                                         (EpAnn (spanAsAnchor loc) (AnnsModule noEpTok (epTok $1) (epTok $5) (fst $4) [] [] Nothing) cs)
+                   acs loc (\loc' cs -> (L loc' (HsModule (XModulePs
+                                                         (EpAnn (spanAsAnchor loc') (AnnsModule noEpTok (epTok $1) (epTok $5) (fst $4) [] [] Nothing) cs)
                                                    EpNoLayout $3 Nothing)
                                                (Just $2) (snd $4) $6 []
                           ))) }
@@ -1015,19 +1015,19 @@ export_cs : export {% return (unitOL $1) }
    -- No longer allow things like [] and (,,,) to be exported
    -- They are built in syntax, always available
 export  :: { LIE GhcPs }
-        : maybe_warning_pragma qcname_ext export_subspec {% do { let { span = (maybe comb2 comb3 $1) $2 $> }
+        : maybe_warning_pragma qcname_ext export_subspec {% do { let { span' = (maybe comb2 comb3 $1) $2 $> }
                                                           ; impExp <- mkModuleExp $1 (fst $ unLoc $3) $2 (snd $ unLoc $3)
-                                                          ; return $ reLoc $ sL span $ impExp } }
-        | maybe_warning_pragma 'module' hsmodid          {% do { let { span = (maybe comb2 comb3 $1) $2 $> }
-                                                          ; locImpExp <- return (sL span (IEModuleContents ($1, (epTok $2)) $3))
+                                                          ; return $ reLoc $ sL span' $ impExp } }
+        | maybe_warning_pragma 'module' hsmodid          {% do { let { span' = (maybe comb2 comb3 $1) $2 $> }
+                                                          ; locImpExp <- return (sL span' (IEModuleContents ($1, (epTok $2)) $3))
                                                           ; return $ reLoc $ locImpExp } }
-        | maybe_warning_pragma 'default' qtycon          {% do { let { span = (maybe comb2 comb3 $1) $2 $> }
-                                                          ; locImpExp <- return (sL span (IEThingAbs $1 (sLLa $2 $> (IEDefault (epTok $2) $3)) Nothing))
+        | maybe_warning_pragma 'default' qtycon          {% do { let { span' = (maybe comb2 comb3 $1) $2 $> }
+                                                          ; locImpExp <- return (sL span' (IEThingAbs $1 (sLLa $2 $> (IEDefault (epTok $2) $3)) Nothing))
                                                           ; return $ reLoc $ locImpExp } }
-        | maybe_warning_pragma 'type' '..'               { let { span = (maybe comb2 comb3 $1) $2 $> }
-                                                          in reLoc (mkWholeTypeWcImpExp span $1 (epTok $2) (epTok $3)) }
-        | maybe_warning_pragma 'data' '..'               { let { span = (maybe comb2 comb3 $1) $2 $> }
-                                                          in reLoc (mkWholeDataWcImpExp span $1 (epTok $2) (epTok $3)) }
+        | maybe_warning_pragma 'type' '..'               { let { span' = (maybe comb2 comb3 $1) $2 $> }
+                                                          in reLoc (mkWholeTypeWcImpExp span' $1 (epTok $2) (epTok $3)) }
+        | maybe_warning_pragma 'data' '..'               { let { span' = (maybe comb2 comb3 $1) $2 $> }
+                                                          in reLoc (mkWholeDataWcImpExp span' $1 (epTok $2) (epTok $3)) }
         | maybe_warning_pragma '..'                      {% do { addError $ mkPlainErrorMsgEnvelope (comb2 $1 $2) PsErrPlainWildcardExport
                                                           ; locImpExp <- mkPlainWcImpExp $1 (epTok $2)
                                                           ; return $ reLoc locImpExp } }
@@ -1275,8 +1275,8 @@ topdecl :: { LHsDecl GhcPs }
         -- The $(..) form is one possible form of infixexp
         -- but we treat an arbitrary expression just as if
         -- it had a $(..) wrapped around it
-        | infixexp                              {% runPV (unECP $1) >>= \ $1 ->
-                                                       commentsPA $ mkSpliceDecl $1 }
+        | infixexp                              {% runPV (unECP $1) >>= \ x1 ->
+                                                       commentsPA $ mkSpliceDecl x1 }
 
 -- Type classes
 --
@@ -1379,8 +1379,8 @@ modifiers1 :: { Located [LHsModifier GhcPs] }
   : modifiers modifier       { sLL $1 $2 ($2 : unLoc $1) }
 
 expModifier :: { forall b. DisambECP b => PV (Located (LHsModifierOf (LocatedA b) GhcPs)) }
-  : PREFIX_PERCENT aexp      { unECP $2 >>= \ $2 ->
-                               return $ sLL $1 $2 (sLLa $1 $2 $ HsModifier (epTok $1) $2) }
+  : PREFIX_PERCENT aexp      { unECP $2 >>= \ x2 ->
+                               return $ sLL $1 x2 (sLLa $1 x2 $ HsModifier (epTok $1) x2) }
 
 -- | Modifiers that hold Exprs instead of Types (attached to expression arrows).
 expModifiers :: { forall b. DisambECP b => PV (Located [LHsModifierOf (LocatedA b) GhcPs]) }
@@ -1388,9 +1388,9 @@ expModifiers :: { forall b. DisambECP b => PV (Located [LHsModifierOf (LocatedA 
   | {- empty -}              { return $ sL0 [] }
 
 expModifiers1 :: { forall b. DisambECP b => PV (Located [LHsModifierOf (LocatedA b) GhcPs]) }
-  : expModifiers expModifier { $1 >>= \ $1 ->
-                               $2 >>= \ $2 ->
-                               return $ sLL $1 $2 (unLoc $2 : unLoc $1) }
+  : expModifiers expModifier { $1 >>= \ x1 ->
+                               $2 >>= \ x2 ->
+                               return $ sLL x1 x2 (unLoc x2 : unLoc x1) }
 
 inst_decl :: { LInstDecl GhcPs }
         : 'instance' maybe_warning_pragma overlap_pragma inst_type where_inst
@@ -1778,8 +1778,8 @@ decl_cls  : at_decl_cls                 { $1 }
 
           -- A 'default' signature used with the generic-programming extension
           | 'default' infixexp '::' sigtype
-                    {% runPV (unECP $2) >>= \ $2 ->
-                       do { v <- checkValSigLhs $2
+                    {% runPV (unECP $2) >>= \ x2 ->
+                       do { v <- checkValSigLhs x2
                           ; amsA' (sLL $1 $> $ SigD noExtField $ ClassOpSig (AnnSig (epUniTok $3) Nothing (Just (epTok $1))) True [v] $4) }}
 
 decls_cls :: { Located ([EpToken ";"],OrdList (LHsDecl GhcPs)) }  -- Reversed
@@ -1894,9 +1894,9 @@ binds   ::  { Located (HsLocalBinds GhcPs) }
                                          -- May have implicit parameters
                                                 -- No type declarations
         : decllist          {% do { let { (AnnList la p s, decls) = unLoc $1 }
-                                  ; val_binds <- cvBindGroup (unLoc $ decls)
+                                  ; val_binds' <- cvBindGroup (unLoc $ decls)
                                   ; !cs <- getCommentsFor (gl $1)
-                                  ; return (sL1 $1 $ HsValBinds (EpAnn (glR $1) (AnnList la p s) cs, noEpTok) val_binds)} }
+                                  ; return (sL1 $1 $ HsValBinds (EpAnn (glR $1) (AnnList la p s) cs, noEpTok) val_binds')} }
 
         | '{'            dbinds '}'     {% acs (comb3 $1 $2 $3) (\loc cs -> (L loc
                                              $ HsIPBinds (EpAnn (spanAsAnchor (comb3 $1 $2 $3)) (AnnList AnnListBraces (ListBraces (epTok $1) (epTok $3)) []) cs, noEpTok) (IPBinds noExtField (reverse $ unLoc $2)))) }
@@ -1932,14 +1932,14 @@ rules   :: { [LRuleDecl GhcPs] } -- Reversed
 
 rule    :: { LRuleDecl GhcPs }
         : STRING rule_activation rule_foralls infixexp '=' exp
-         {%runPV (unECP $4) >>= \ $4 ->
-           runPV (unECP $6) >>= \ $6 ->
-           amsA' (sLL $1 $> $ HsRule
+         {%runPV (unECP $4) >>= \ x4 ->
+           runPV (unECP $6) >>= \ x6 ->
+           amsA' (sLL $1 x6 $ HsRule
                                    { rd_ext =((fst $2, epTok $5), getSTRINGs $1)
                                    , rd_name = L (noAnnSrcSpan $ gl $1) (getSTRING $1)
                                    , rd_act = snd $2 `orElse` AlwaysActive
                                    , rd_bndrs = ruleBndrsOrDef $3
-                                   , rd_lhs = $4, rd_rhs = $6 }) }
+                                   , rd_lhs = x4, rd_rhs = x6 }) }
 
 -- Rules can be specified to be never active, unlike inline/specialize pragmas
 rule_activation :: { (ActivationAnn, Maybe ActivationGhc) }
@@ -2107,23 +2107,23 @@ stringlist :: { Located (OrdList (LocatedA (WithHsDocIdentifiers (StringLiteral 
 -----------------------------------------------------------------------------
 -- Annotations
 annotation :: { LHsDecl GhcPs }
-    : '{-# ANN' name_var aexp '#-}'      {% runPV (unECP $3) >>= \ $3 ->
+    : '{-# ANN' name_var aexp '#-}'      {% runPV (unECP $3) >>= \ x3 ->
                                             amsA' (sLL $1 $> (AnnD noExtField $ HsAnnotation
                                             (AnnAnnDecl (glR $1) (epTok $4) noAnn noAnn,
                                             (getANN_PRAGs $1))
-                                            (ValueAnnProvenance $2) $3)) }
+                                            (ValueAnnProvenance $2) x3)) }
 
-    | '{-# ANN' 'type' otycon aexp '#-}' {% runPV (unECP $4) >>= \ $4 ->
+    | '{-# ANN' 'type' otycon aexp '#-}' {% runPV (unECP $4) >>= \ x4 ->
                                             amsA' (sLL $1 $> (AnnD noExtField $ HsAnnotation
                                             (AnnAnnDecl (glR $1) (epTok $5) (epTok $2) noAnn,
                                             (getANN_PRAGs $1))
-                                            (TypeAnnProvenance $3) $4)) }
+                                            (TypeAnnProvenance $3) x4)) }
 
-    | '{-# ANN' 'module' aexp '#-}'      {% runPV (unECP $3) >>= \ $3 ->
+    | '{-# ANN' 'module' aexp '#-}'      {% runPV (unECP $3) >>= \ x3 ->
                                             amsA' (sLL $1 $> (AnnD noExtField $ HsAnnotation
                                                 (AnnAnnDecl (glR $1) (epTok $4) noAnn (epTok $2),
                                                 (getANN_PRAGs $1))
-                                                 ModuleAnnProvenance $3)) }
+                                                 ModuleAnnProvenance x3)) }
 
 -----------------------------------------------------------------------------
 -- Foreign import and export declarations
@@ -2243,8 +2243,8 @@ context :: { LHsContext GhcPs }
         :  btype                        {% checkContext $1 }
 
 expcontext :: {forall b. DisambECP b => PV (LocatedA (HsContextDetails GhcPs (LocatedA b)))}
-        : infixexp                      { unECP $1 >>= \ $1 ->
-                                          checkContextPV $1 }
+        : infixexp                      { unECP $1 >>= \ x1 ->
+                                          checkContextPV x1 }
 
 {- Note [GADT decl discards annotations]
 ~~~~~~~~~~~~~~~~~~~~~
@@ -2289,20 +2289,20 @@ btype :: { LHsType GhcPs }
 infixtype :: { forall b. DisambTD b => PV (LocatedA b) }
         -- See Note [%shift: infixtype -> ftype]
         : ftype %shift                  { $1 }
-        | ftype tyop infixtype          { $1 >>= \ $1 ->
-                                          $3 >>= \ $3 ->
-                                          do { when (looksLikeMult $1 $2 $3) $ hintLinear (getLocA $2)
-                                             ; mkHsOpTyPV $1 $2 $3 } }
-        | unpackedness infixtype        { $2 >>= \ $2 ->
-                                          mkUnpackednessPV $1 $2 }
+        | ftype tyop infixtype          { $1 >>= \ x1 ->
+                                          $3 >>= \ x3 ->
+                                          do { when (looksLikeMult x1 $2 x3) $ hintLinear (getLocA $2)
+                                             ; mkHsOpTyPV x1 $2 x3 } }
+        | unpackedness infixtype        { $2 >>= \ x2 ->
+                                          mkUnpackednessPV $1 x2 }
 
 ftype :: { forall b. DisambTD b => PV (LocatedA b) }
         : atype                         { mkHsAppTyHeadPV $1 }
         | tyop                          { failOpFewArgs $1 }
-        | ftype tyarg                   { $1 >>= \ $1 ->
-                                          mkHsAppTyPV $1 $2 }
-        | ftype PREFIX_AT atype         { $1 >>= \ $1 ->
-                                          mkHsAppKindTyPV $1 (epTok $2) $3 }
+        | ftype tyarg                   { $1 >>= \ x1 ->
+                                          mkHsAppTyPV x1 $2 }
+        | ftype PREFIX_AT atype         { $1 >>= \ x1 ->
+                                          mkHsAppKindTyPV x1 (epTok $2) $3 }
 
 tyarg :: { LHsType GhcPs }
         : atype                         { $1 }
@@ -2653,9 +2653,9 @@ There's an awkward overlap with a type signature.  Consider
 decl_no_th :: { LHsDecl GhcPs }
         : sigdecl               { $1 }
 
-        | infixexp opt_sig rhs  {% runPV (unECP $1) >>= \ $1 ->
-                                       do { let { l = comb2 $1 $> }
-                                          ; r <- checkValDef l $1 $2 $3;
+        | infixexp opt_sig rhs  {% runPV (unECP $1) >>= \ x1 ->
+                                       do { let { l = comb2 x1 $> }
+                                          ; r <- checkValDef l x1 $2 $3;
                                         -- Depending upon what the pattern looks like we might get either
                                         -- a FunBind or PatBind back from checkValDef; and attached modifiers
                                         -- may get moved from the pattern to the binding. See
@@ -2675,12 +2675,12 @@ decl    :: { LHsDecl GhcPs }
         | splice_exp            { mkSpliceDecl $1 }
 
 rhs     :: { Located (GRHSs GhcPs (LHsExpr GhcPs)) }
-        : '=' exp wherebinds    {% runPV (unECP $2) >>= \ $2 ->
+        : '=' exp wherebinds    {% runPV (unECP $2) >>= \ x2 ->
                                   do { let L l (bs, csw) = adaptWhereBinds $3
-                                     ; let loc = (comb3 $1 $2 (L l bs))
-                                     ; let locg = (comb2 $1 $2)
-                                     ; acs loc (\loc cs ->
-                                       sL loc (GRHSs csw (unguardedRHS (EpAnn (spanAsAnchor locg) (GrhsAnn Nothing (Left $ epTok $1)) cs) locg $2)
+                                     ; let loc = (comb3 $1 x2 (L l bs))
+                                     ; let locg = (comb2 $1 x2)
+                                     ; acs loc (\loc' cs ->
+                                       sL loc' (GRHSs csw (unguardedRHS (EpAnn (spanAsAnchor locg) (GrhsAnn Nothing (Left $ epTok $1)) cs) locg x2)
                                                       bs)) } }
         | gdrhs wherebinds      {% do { let {L l (bs, csw) = adaptWhereBinds $2}
                                       ; acs (comb2 $1 (L l bs)) (\loc cs -> L loc
@@ -2691,16 +2691,16 @@ gdrhs :: { Located (NonEmpty (LGRHS GhcPs (LHsExpr GhcPs))) }
         | gdrh                  { sL1 $1 (NE.singleton $1) }
 
 gdrh :: { LGRHS GhcPs (LHsExpr GhcPs) }
-        : '|' guardquals '=' exp  {% runPV (unECP $4) >>= \ $4 ->
-                                     acsA (comb2 $1 $>) (\loc cs -> L loc $ GRHS (EpAnn (glEE $1 $>) (GrhsAnn (Just $ epTok $1) (Left $ epTok $3)) cs) (unLoc $2) $4) }
+        : '|' guardquals '=' exp  {% runPV (unECP $4) >>= \ x4 ->
+                                     acsA (comb2 $1 x4) (\loc cs -> L loc $ GRHS (EpAnn (glEE $1 x4) (GrhsAnn (Just $ epTok $1) (Left $ epTok $3)) cs) (unLoc $2) x4) }
 
 sigdecl :: { LHsDecl GhcPs }
         :
         -- See Note [Declaration/signature overlap] for why we need infixexp here
           infixexp     '::' sigtype
-                        {% do { $1 <- runPV (unECP $1)
-                              ; v <- checkValSigLhs $1
-                              ; amsA' (sLL $1 $> $ SigD noExtField $
+                        {% do { x1 <- runPV (unECP $1)
+                              ; v <- checkValSigLhs x1
+                              ; amsA' (sLL x1 $> $ SigD noExtField $
                                   TypeSig (AnnSig (epUniTok $2) Nothing Nothing) [] [v] (mkHsWildCardBndrs $3))} }
 
         | var ',' sig_vars '::' sigtype
@@ -2749,19 +2749,19 @@ sigdecl :: { LHsDecl GhcPs }
                 ; amsA' (sLL $1 $> (SigD noExtField (SCCFunSig ((glR $1, epTok $4), (getSCC_PRAGs $1)) $2 (Just ( sL1a $3 str_lit))))) }}
 
         | '{-# SPECIALISE' activation rule_foralls infixexp sigtypes_maybe '#-}'
-             {% runPV (unECP $4) >>= \ $4 -> do
+             {% runPV (unECP $4) >>= \ x4 -> do
                 let inl_prag = mkInlinePragma (getSPEC_PRAGs $1)
                                               (NoUserInlinePrag, FunLike)
                                               (snd $2)
-                spec <- mkSpecSig inl_prag (AnnSpecSig (glR $1) (epTok $6) Nothing (fst $2)) $3 $4 $5
+                spec <- mkSpecSig inl_prag (AnnSpecSig (glR $1) (epTok $6) Nothing (fst $2)) $3 x4 $5
                 amsA' $ sLL $1 $> $ SigD noExtField spec }
 
         | '{-# SPECIALISE_INLINE' activation rule_foralls infixexp sigtypes_maybe '#-}'
-             {% runPV (unECP $4) >>= \ $4 -> do
+             {% runPV (unECP $4) >>= \ x4 -> do
                 let inl_prag = mkInlinePragma (getSPEC_INLINE_PRAGs $1)
                                               (getSPEC_INLINE $1)
                                               (snd $2)
-                spec <- mkSpecSig inl_prag (AnnSpecSig (glR $1) (epTok $6) Nothing (fst $2)) $3 $4 $5
+                spec <- mkSpecSig inl_prag (AnnSpecSig (glR $1) (epTok $6) Nothing (fst $2)) $3 x4 $5
                 amsA' $ sLL $1 $> $ SigD noExtField spec }
 
         | '{-# SPECIALISE' 'instance' inst_type '#-}'
@@ -2804,9 +2804,9 @@ exp2 :: { ECP } : exp_gen(infixexp2) { $1 }
 exp_gen(IEXP) :: { ECP }
         : IEXP '::' ctype
                                 { ECP $
-                                   unECP $1 >>= \ $1 ->
-                                   rejectPragmaPV $1 >>
-                                   mkHsTySigPV (noAnnSrcSpan $ comb2 $1 $>) $1 $3
+                                   unECP $1 >>= \ x1 ->
+                                   rejectPragmaPV x1 >>
+                                   mkHsTySigPV (noAnnSrcSpan $ comb2 x1 $>) x1 $3
                                           (epUniTok $2) }
         -- See Note [%shift: exp -> infixexp]
         | IEXP %shift              { $1 }
@@ -2822,49 +2822,49 @@ infixexp2 :: { ECP }
         | infixexp '->' infixexp2
                                 { ECP $
                                   withArrowParsingMode' $ \mode ->
-                                  unECP $1 >>= \ $1 ->
-                                  unECP $3 >>= \ $3 ->
+                                  unECP $1 >>= \ x1 ->
+                                  unECP $3 >>= \ x3 ->
                                   let arr = HsModifiedFunArr noExtField [] $ HsStandardArr (EpArrow $ epUniTok $2)
-                                  in mkHsArrowPV (comb2 $1 $>) mode $1 arr $3 }
+                                  in mkHsArrowPV (comb2 x1 x3) mode x1 arr x3 }
         | infixexp expModifiers1 '->'  infixexp2
                                 { ECP $
-                                  unECP $1         >>= \ $1 ->
-                                  $2               >>= \ $2 ->
-                                  unECP $4         >>= \ $4 ->
-                                  hintLinear (getLoc $2) >>
-                                  mkHsMultPV $2 (epUniTok $3) >>= \ arr ->
-                                  mkHsArrowPV (comb2 $1 $>) ArrowIsFunType $1 arr $4 }
+                                  unECP $1         >>= \ x1 ->
+                                  $2               >>= \ x2 ->
+                                  unECP $4         >>= \ x4 ->
+                                  hintLinear (getLoc x2) >>
+                                  mkHsMultPV x2 (epUniTok $3) >>= \ arr ->
+                                  mkHsArrowPV (comb2 x1 x4) ArrowIsFunType x1 arr x4 }
         | infixexp expModifiers '->.' infixexp2
                                 { ECP $
                                   hintLinear (getLoc $3) >>
-                                  unECP $1 >>= \ $1 ->
-                                  $2       >>= \ $2 ->
-                                  unECP $4 >>= \ $4 ->
+                                  unECP $1 >>= \ x1 ->
+                                  $2       >>= \ x2 ->
+                                  unECP $4 >>= \ x4 ->
                                   let arr = HsModifiedFunArr noExtField
-                                                             (reverse $ unLoc $2)
+                                                             (reverse $ unLoc x2)
                                                              (HsLinearArr (epTok $3))
-                                  in mkHsArrowPV (comb2 $1 $>) ArrowIsFunType $1 arr $4 }
+                                  in mkHsArrowPV (comb2 x1 x4) ArrowIsFunType x1 arr x4 }
         | expcontext    '=>'  infixexp2
                                 { ECP $
-                                        $1 >>= \ $1 ->
-                                  unECP $3 >>= \ $3 ->
-                                  mkQualPV (comb2 $1 $>) (addTrailingDarrowA $1 (epUniTok $2) emptyComments) $3}
+                                        $1 >>= \ x1 ->
+                                  unECP $3 >>= \ x3 ->
+                                  mkQualPV (comb2 x1 x3) (addTrailingDarrowA x1 (epUniTok $2) emptyComments) x3}
 
         | forall_telescope infixexp2
                                 { ECP $
-                                  unECP $2 >>= \ $2 ->
-                                  mkHsForallPV (comb2 $1 $>) (unLoc $1) $2 }
+                                  unECP $2 >>= \ x2 ->
+                                  mkHsForallPV (comb2 $1 x2) (unLoc $1) x2 }
 
 infixexp :: { ECP }
         : exp10 { $1 }
         | infixexp qop exp10p    -- See Note [Pragmas and operator fixity]
                                { ECP $
                                  superInfixOp $
-                                 $2 >>= \ $2 ->
-                                 unECP $1 >>= \ $1 ->
-                                 unECP $3 >>= \ $3 ->
-                                 rejectPragmaPV $1 >>
-                                 (mkHsOpAppPV (comb2 $1 $3) $1 $2 $3) }
+                                 $2 >>= \ x2 ->
+                                 unECP $1 >>= \ x1 ->
+                                 unECP $3 >>= \ x3 ->
+                                 rejectPragmaPV x1 >>
+                                 (mkHsOpAppPV (comb2 x1 x3) x1 x2 x3) }
 
 exp10p :: { ECP }
   : exp10            { $1 }
@@ -2872,15 +2872,15 @@ exp10p :: { ECP }
 
 exp_prag(e) :: { ECP }
   : prag_e e  -- See Note [Pragmas and operator fixity]
-      {% runPV (unECP $2) >>= \ $2 ->
+      {% runPV (unECP $2) >>= \ x2 ->
          fmap ecpFromExp $
-         amsA' $ (sLL $1 $> $ HsPragE noExtField (unLoc $1) $2) }
+         amsA' $ (sLL $1 x2 $ HsPragE noExtField (unLoc $1) x2) }
 
 exp10 :: { ECP }
         -- See Note [%shift: exp10 -> '-' fexp]
         : '-' fexp %shift               { ECP $
-                                           unECP $2 >>= \ $2 ->
-                                           mkHsNegAppPV (comb2 $1 $>) $2
+                                           unECP $2 >>= \ x2 ->
+                                           mkHsNegAppPV (comb2 $1 x2) x2
                                                  (epTok $1) }
         -- See Note [%shift: exp10 -> fexp]
         | fexp %shift                  { $1 }
@@ -2950,69 +2950,69 @@ prag_e :: { Located (HsPragE GhcPs) }
 fexp    :: { ECP }
         : fexp aexp                  { ECP $
                                           superFunArg $
-                                          unECP $1 >>= \ $1 ->
-                                          unECP $2 >>= \ $2 ->
-                                          spanWithComments (comb2 $1 $>) >>= \l ->
-                                          mkHsAppPV l $1 $2 }
+                                          unECP $1 >>= \ x1 ->
+                                          unECP $2 >>= \ x2 ->
+                                          spanWithComments (comb2 x1 x2) >>= \l ->
+                                          mkHsAppPV l x1 x2 }
 
         -- See Note [Whitespace-sensitive operator parsing] in GHC.Parser.Lexer
         | fexp PREFIX_AT atype       { ECP $
-                                        unECP $1 >>= \ $1 ->
-                                        mkHsAppTypePV (noAnnSrcSpan $ comb2 $1 $>) $1 (epTok $2) $3 }
+                                        unECP $1 >>= \ x1 ->
+                                        mkHsAppTypePV (noAnnSrcSpan $ comb2 x1 $>) x1 (epTok $2) $3 }
 
-        | 'static' aexp              {% runPV (unECP $2) >>= \ $2 ->
+        | 'static' aexp              {% runPV (unECP $2) >>= \ x2 ->
                                         fmap ecpFromExp $
-                                        amsA' (sLL $1 $> $ HsStatic (epTok $1) $2) }
+                                        amsA' (sLL $1 x2 $ HsStatic (epTok $1) x2) }
 
         | aexp                       { $1 }
         | modifiers1 aexp            { ECP $ do
                                          { hintLinear (getLoc $1)
-                                         ; $2 <- unECP $2
-                                         ; mkHsModifiedPV (comb2 $1 $2) (reverse $ unLoc $1) $2 } }
+                                         ; x2 <- unECP $2
+                                         ; mkHsModifiedPV (comb2 $1 x2) (reverse $ unLoc $1) x2 } }
 
 aexp    :: { ECP }
         -- See Note [Whitespace-sensitive operator parsing] in GHC.Parser.Lexer
         : qvar TIGHT_INFIX_AT aexp
                                 { ECP $
-                                   unECP $3 >>= \ $3 ->
-                                     mkHsAsPatPV (comb2 $1 $>) $1 (epTok $2) $3 }
+                                   unECP $3 >>= \ x3 ->
+                                     mkHsAsPatPV (comb2 $1 x3) $1 (epTok $2) x3 }
 
 
         -- See Note [Whitespace-sensitive operator parsing] in GHC.Parser.Lexer
         | PREFIX_TILDE aexp     { ECP $
-                                   unECP $2 >>= \ $2 ->
-                                   mkHsLazyPatPV (comb2 $1 $>) $2 (epTok $1) }
+                                   unECP $2 >>= \ x2 ->
+                                   mkHsLazyPatPV (comb2 $1 x2) x2 (epTok $1) }
         | PREFIX_BANG aexp      { ECP $
-                                   unECP $2 >>= \ $2 ->
-                                   mkHsBangPatPV (comb2 $1 $>) $2 (epTok $1) }
+                                   unECP $2 >>= \ x2 ->
+                                   mkHsBangPatPV (comb2 $1 x2) x2 (epTok $1) }
         | PREFIX_MINUS aexp     { ECP $
-                                   unECP $2 >>= \ $2 ->
-                                   mkHsNegAppPV (comb2 $1 $>) $2 (epTok $1) }
+                                   unECP $2 >>= \ x2 ->
+                                   mkHsNegAppPV (comb2 $1 x2) x2 (epTok $1) }
         | 'let' binds 'in' exp          {  ECP $
-                                           unECP $4 >>= \ $4 ->
-                                           mkHsLetPV (comb2 $1 $>) (epTok $1) (unLoc $2) (epTok $3) $4 }
+                                           unECP $4 >>= \ x4 ->
+                                           mkHsLetPV (comb2 $1 x4) (epTok $1) (unLoc $2) (epTok $3) x4 }
         | '\\' argpats '->' exp { ECP $
-                      unECP $4 >>= \ $4 ->
-                      mkHsLamPV (comb2 $1 $>) LamSingle
-                            (sLLa $1 $>
-                            ([sLLa $1 $>
+                      unECP $4 >>= \ x4 ->
+                      mkHsLamPV (comb2 $1 x4) LamSingle
+                            (sLLa $1 x4
+                            ([sLLa $1 x4
                                          $ Match { m_ext = noExtField
                                                  , m_ctxt = LamAlt LamSingle
                                                  , m_pats = L (listLocation $2) $2
-                                                 , m_grhss = unguardedGRHSs (comb2 $3 $4) $4 (EpAnn (glR $3) (GrhsAnn Nothing (Right $ epUniTok $3)) emptyComments) }], noAnn))
+                                                 , m_grhss = unguardedGRHSs (comb2 $3 x4) x4 (EpAnn (glR $3) (GrhsAnn Nothing (Right $ epUniTok $3)) emptyComments) }], noAnn))
                             (EpAnnLam (epTok $1) Nothing) }
         | '\\' 'lcase' altslist(pats1)
-            {  ECP $ $3 >>= \ $3 ->
-                 mkHsLamPV (comb3 $1 $2 $>) LamCase $3 (EpAnnLam (epTok $1) (Just (glR $2))) }
+            {  ECP $ $3 >>= \ x3 ->
+                 mkHsLamPV (comb3 $1 $2 x3) LamCase x3 (EpAnnLam (epTok $1) (Just (glR $2))) }
         | '\\' 'lcases' altslist(argpats)
-            {  ECP $ $3 >>= \ $3 ->
-                 mkHsLamPV (comb3 $1 $2 $>) LamCases $3 (EpAnnLam (epTok $1) (Just (glR $2))) }
+            {  ECP $ $3 >>= \ x3 ->
+                 mkHsLamPV (comb3 $1 $2 x3) LamCases x3 (EpAnnLam (epTok $1) (Just (glR $2))) }
         | 'if' exp optSemi 'then' exp optSemi 'else' exp
-                         {% runPV (unECP $2) >>= \ ($2 :: LHsExpr GhcPs) ->
+                         {% runPV (unECP $2) >>= \ (x2 :: LHsExpr GhcPs) ->
                             return $ ECP $
-                              unECP $5 >>= \ $5 ->
-                              unECP $8 >>= \ $8 ->
-                              mkHsIfPV (comb2 $1 $>) $2 (snd $3) $5 (snd $6) $8
+                              unECP $5 >>= \ x5 ->
+                              unECP $8 >>= \ x8 ->
+                              mkHsIfPV (comb2 $1 x8) x2 (snd $3) x5 (snd $6) x8
                                     (AnnsIf
                                       { aiIf = epTok $1
                                       , aiThen = epTok $4
@@ -3025,34 +3025,34 @@ aexp    :: { ECP }
                                            do { let (L _ ((o,c),_)) = $2
                                               ; amsA' (sLL $1 $> $ HsMultiIf (epTok $1, o, c)
                                                      (NE.reverse $ snd $ unLoc $2)) }}
-        | 'case' exp 'of' altslist(pats1) {% runPV (unECP $2) >>= \ ($2 :: LHsExpr GhcPs) ->
+        | 'case' exp 'of' altslist(pats1) {% runPV (unECP $2) >>= \ (x2 :: LHsExpr GhcPs) ->
                                              return $ ECP $
-                                               $4 >>= \ $4 ->
-                                               mkHsCasePV (comb3 $1 $3 $4) $2 $4
+                                               $4 >>= \ x4 ->
+                                               mkHsCasePV (comb3 $1 $3 x4) x2 x4
                                                     (EpAnnHsCase (epTok $1) (epTok $3)) }
         | DO  stmtlist               { ECP $
-                                        $2 >>= \ $2 ->
-                                        mkHsDoPV (comb2 $1 $2)
-                                                 (Right $ stmtlistAnns $2, glR $1)
-                                                 (stmtlistStmts $2) }
+                                        $2 >>= \ x2 ->
+                                        mkHsDoPV (comb2 $1 x2)
+                                                 (Right $ stmtlistAnns x2, glR $1)
+                                                 (stmtlistStmts x2) }
 
         | aexp1                 { $1 }
 
 aexp1   :: { ECP }
         : aexp1 '{' fbinds '}' { ECP $
                                    getBit OverloadedRecordUpdateBit >>= \ overloaded ->
-                                   unECP $1 >>= \ $1 ->
-                                   $3 >>= \ $3 ->
-                                   mkHsRecordPV overloaded (comb2 $1 $>) (comb2 $2 $4) $1 $3
+                                   unECP $1 >>= \ x1 ->
+                                   $3 >>= \ x3 ->
+                                   mkHsRecordPV overloaded (comb2 x1 $>) (comb2 $2 $4) x1 x3
                                         (epTok $2, epTok $4)
                                }
 
         -- See Note [Whitespace-sensitive operator parsing] in GHC.Parser.Lexer
         | aexp1 TIGHT_INFIX_PROJ field
-            {% runPV (unECP $1) >>= \ $1 ->
+            {% runPV (unECP $1) >>= \ x1 ->
                fmap ecpFromExp $ amsA' (
                  let fl = sLLa $2 $> (DotFieldOcc (AnnFieldLabel (Just $ epTok $2)) $3) in
-               sLL $1 $> $ mkRdrGetField $1 fl)  }
+               sLL x1 $> $ mkRdrGetField x1 fl)  }
 
 
 
@@ -3079,11 +3079,11 @@ aexp2   :: { ECP }
         -- correct Haskell (you'd have to write '((+ 3), (4 -))')
         -- but the less cluttered version fell out of having texps.
         | '(' texp ')'                  { ECP $
-                                           unECP $2 >>= \ $2 ->
-                                           mkHsParPV (comb2 $1 $>) (epTok $1) $2 (epTok $3) }
+                                           unECP $2 >>= \ x2 ->
+                                           mkHsParPV (comb2 $1 $>) (epTok $1) x2 (epTok $3) }
         | '(' tup_exprs ')'             { ECP $
-                                           $2 >>= \ $2 ->
-                                           mkSumOrTuplePV (noAnnSrcSpan $ comb2 $1 $>) Boxed $2
+                                           $2 >>= \ x2 ->
+                                           mkSumOrTuplePV (noAnnSrcSpan $ comb2 $1 $>) Boxed x2
                                                 (AnnParens (epTok $1) (epTok $3))}
 
         | '(' orpats(exp2) ')'          {% do
@@ -3098,12 +3098,12 @@ aexp2   :: { ECP }
                                         }
 
         | '(#' texp '#)'                { ECP $
-                                           unECP $2 >>= \ $2 ->
-                                           mkSumOrTuplePV (noAnnSrcSpan $ comb2 $1 $>) Unboxed (Tuple [Right $2])
+                                           unECP $2 >>= \ x2 ->
+                                           mkSumOrTuplePV (noAnnSrcSpan $ comb2 $1 $>) Unboxed (Tuple [Right x2])
                                                  (AnnParensHash (epTok $1) (epTok $3)) }
         | '(#' tup_exprs '#)'           { ECP $
-                                           $2 >>= \ $2 ->
-                                           mkSumOrTuplePV (noAnnSrcSpan $ comb2 $1 $>) Unboxed $2
+                                           $2 >>= \ x2 ->
+                                           mkSumOrTuplePV (noAnnSrcSpan $ comb2 $1 $>) Unboxed x2
                                                 (AnnParensHash (epTok $1) (epTok $3)) }
 
         | '[' list ']'      { ECP $ $2 (comb2 $1 $>) (glR $1,glR $3) }
@@ -3119,13 +3119,13 @@ aexp2   :: { ECP }
         | TH_TY_QUOTE gtycon    {% fmap ecpFromExp $ amsA' (sLL $1 $> $ HsUntypedBracket noExtField (VarBr (glR $1) False $2)) }
         -- See Note [%shift: aexp2 -> TH_TY_QUOTE]
         | TH_TY_QUOTE %shift    {% reportEmptyDoubleQuotes (getLoc $1) }
-        | '[|' exp '|]'       {% runPV (unECP $2) >>= \ $2 ->
+        | '[|' exp '|]'       {% runPV (unECP $2) >>= \ x2 ->
                                  fmap ecpFromExp $
                                  amsA' (sLL $1 $> $ HsUntypedBracket noExtField (ExpBr (if (hasE $1) then (BracketHasE (epTok $1),   epUniTok $3)
-                                                                                                     else (BracketNoE (epUniTok $1), epUniTok $3)) $2)) }
-        | '[||' exp '||]'     {% runPV (unECP $2) >>= \ $2 ->
+                                                                                                     else (BracketNoE (epUniTok $1), epUniTok $3)) x2)) }
+        | '[||' exp '||]'     {% runPV (unECP $2) >>= \ x2 ->
                                  fmap ecpFromExp $
-                                 amsA' (sLL $1 $> $ HsTypedBracket (if (hasE $1) then (BracketHasE (epTok $1),epTok $3) else (BracketNoE (epTok $1),epTok $3)) $2) }
+                                 amsA' (sLL $1 $> $ HsTypedBracket (if (hasE $1) then (BracketHasE (epTok $1),epTok $3) else (BracketNoE (epTok $1),epTok $3)) x2) }
         | '[t|' ktype '|]'    {% fmap ecpFromExp $
                                  amsA' (sLL $1 $> $ HsUntypedBracket noExtField (TypBr (epTok $1,epUniTok $3) $2)) }
         | '[p|' infixexp '|]' {% (checkPattern <=< runPV) (unECP $2) >>= \p ->
@@ -3148,14 +3148,14 @@ splice_exp :: { LHsExpr GhcPs }
 
 splice_untyped :: { Located (HsUntypedSplice GhcPs) }
         -- See Note [Whitespace-sensitive operator parsing] in GHC.Parser.Lexer
-        : PREFIX_DOLLAR aexp2   {% runPV (unECP $2) >>= \ $2 ->
-                                   return (sLL $1 $> $ HsUntypedSpliceExpr (epTok $1) $2) }
+        : PREFIX_DOLLAR aexp2   {% runPV (unECP $2) >>= \ x2 ->
+                                   return (sLL $1 x2 $ HsUntypedSpliceExpr (epTok $1) x2) }
 
 splice_typed :: { Located (HsTypedSplice GhcPs) }
         -- See Note [Whitespace-sensitive operator parsing] in GHC.Parser.Lexer
         : PREFIX_DOLLAR_DOLLAR aexp2
-                                {% runPV (unECP $2) >>= \ $2 ->
-                                   return (sLL $1 $> $ (HsTypedSpliceExpr (epTok $1) $2)) }
+                                {% runPV (unECP $2) >>= \ x2 ->
+                                   return (sLL $1 x2 $ (HsTypedSpliceExpr (epTok $1) x2)) }
 
 cvtopbody :: { ((EpToken "{", EpToken "}"),[LHsDecl GhcPs]) }
         :  '{'            cvtopdecls0 '}'      { ((epTok $1 ,epTok $3),$2) }
@@ -3186,16 +3186,16 @@ texp :: { ECP }
         -- Meanwhile, the renamer checks that real sections appear
         -- inside parens.
         | infixexp qop
-                             {% runPV (unECP $1) >>= \ $1 ->
-                                runPV (rejectPragmaPV $1) >>
-                                runPV $2 >>= \ $2 ->
+                             {% runPV (unECP $1) >>= \ x1 ->
+                                runPV (rejectPragmaPV x1) >>
+                                runPV $2 >>= \ x2 ->
                                 return $ ecpFromExp $
-                                sLLa $1 $> $ SectionL noExtField $1 (n2l $2) }
+                                sLLa x1 x2 $ SectionL noExtField x1 (n2l x2) }
         | qopm infixexp      { ECP $
                                 superInfixOp $
-                                unECP $2 >>= \ $2 ->
-                                $1 >>= \ $1 ->
-                                mkHsSectionR_PV (comb2 $1 $>) (n2l $1) $2 }
+                                unECP $2 >>= \ x2 ->
+                                $1 >>= \ x1 ->
+                                mkHsSectionR_PV (comb2 x1 x2) (n2l x1) x2 }
 
 orpats(EXP) :: { Located (NonEmpty (LPat GhcPs)) }
         -- See Note [%shift: orpats -> exp]
@@ -3204,8 +3204,8 @@ orpats(EXP) :: { Located (NonEmpty (LPat GhcPs)) }
                                     ; return (sL1 pat (NE.singleton pat)) }}
         | EXP ';' orpats(EXP)   {% do
                                     { pat <- (checkPattern <=< runPV) (unECP $1)
-                                    ; pat <- addTrailingSemiA pat (epTok $2)
-                                    ; return (sLL pat $> (pat NE.<| unLoc $3)) }}
+                                    ; pat' <- addTrailingSemiA pat (epTok $2)
+                                    ; return (sLL pat' $> (pat' NE.<| unLoc $3)) }}
 
 -- Always at least one comma or bar.
 -- Though this can parse just commas (without any expressions), it won't
@@ -3213,37 +3213,37 @@ orpats(EXP) :: { Located (NonEmpty (LPat GhcPs)) }
 -- in GHC.Hs.Expr.
 tup_exprs :: { forall b. DisambECP b => PV (SumOrTuple b) }
            : texp commas_tup_tail
-                           { unECP $1 >>= \ $1 ->
-                             $2 >>= \ $2 ->
-                             do { t <- amsA $1 [AddCommaAnn (EpTok $ srcSpan2e $ fst $2)]
-                                ; return (Tuple (Right t : snd $2)) } }
+                           { unECP $1 >>= \ x1 ->
+                             $2 >>= \ x2 ->
+                             do { t <- amsA x1 [AddCommaAnn (EpTok $ srcSpan2e $ fst x2)]
+                                ; return (Tuple (Right t : snd x2)) } }
            | commas tup_tail
-                 { $2 >>= \ $2 ->
-                   do { let {cos = NE.map (\ll -> (Left (EpAnn (spanAsAnchor ll) True emptyComments))) (fst $1) }
-                      ; return (Tuple (toList cos ++ $2)) } }
+                 { $2 >>= \ x2 ->
+                   do { let {cos' = NE.map (\ll -> (Left (EpAnn (spanAsAnchor ll) True emptyComments))) (fst $1) }
+                      ; return (Tuple (toList cos' ++ x2)) } }
 
-           | texp bars   { unECP $1 >>= \ $1 -> return $
-                            (Sum 1  (snd $2 + 1) $1 [] (fst $2)) }
+           | texp bars   { unECP $1 >>= \ x1 -> return $
+                            (Sum 1  (snd $2 + 1) x1 [] (fst $2)) }
 
            | bars texp bars0
-                { unECP $2 >>= \ $2 -> return $
-                  (Sum (snd $1 + 1) (snd $1 + snd $3 + 1) $2 (fst $1) (fst $3)) }
+                { unECP $2 >>= \ x2 -> return $
+                  (Sum (snd $1 + 1) (snd $1 + snd $3 + 1) x2 (fst $1) (fst $3)) }
 
 -- Always starts with commas; always follows an expr
 commas_tup_tail :: { forall b. DisambECP b => PV (SrcSpan,[Either (EpAnn Bool) (LocatedA b)]) }
 commas_tup_tail : commas tup_tail
-        { $2 >>= \ $2 ->
-          do { let {cos = map (\l -> (Left (EpAnn (spanAsAnchor l) True emptyComments))) (tail $ fst $1) }
-             ; return ((head $ fst $1, cos ++ $2)) } }
+        { $2 >>= \ x2 ->
+          do { let {cos' = map (\l -> (Left (EpAnn (spanAsAnchor l) True emptyComments))) (tail $ fst $1) }
+             ; return ((head $ fst $1, cos' ++ x2)) } }
 
 -- Always follows a comma
 tup_tail :: { forall b. DisambECP b => PV [Either (EpAnn Bool) (LocatedA b)] }
-          : texp commas_tup_tail { unECP $1 >>= \ $1 ->
-                                   $2 >>= \ $2 ->
-                                   do { t <- amsA $1 [AddCommaAnn (EpTok $ srcSpan2e $ fst $2)]
-                                      ; return (Right t : snd $2) } }
-          | texp                 { unECP $1 >>= \ $1 ->
-                                   return [Right $1] }
+          : texp commas_tup_tail { unECP $1 >>= \ x1 ->
+                                   $2 >>= \ x2 ->
+                                   do { t <- amsA x1 [AddCommaAnn (EpTok $ srcSpan2e $ fst x2)]
+                                      ; return (Right t : snd x2) } }
+          | texp                 { unECP $1 >>= \ x1 ->
+                                   return [Right x1] }
           -- See Note [%shift: tup_tail -> {- empty -}]
           | {- empty -} %shift   { return [Left noAnn] }
 
@@ -3254,48 +3254,48 @@ tup_tail :: { forall b. DisambECP b => PV [Either (EpAnn Bool) (LocatedA b)] }
 -- avoiding another shift/reduce-conflict.
 -- Never empty.
 list :: { forall b. DisambECP b => SrcSpan -> (EpaLocation, EpaLocation) -> PV (LocatedA b) }
-        : texp    { \loc (ao,ac) -> unECP $1 >>= \ $1 ->
-                            mkHsExplicitListPV loc [$1] (EpTok ao, EpTok ac) }
-        | lexps   { \loc (ao,ac) -> $1 >>= \ $1 ->
-                            mkHsExplicitListPV loc (reverse $1) (EpTok ao, EpTok ac) }
-        | texp '..'  { \loc (ao,ac) -> unECP $1 >>= \ $1 ->
-                                  amsA' (L loc $ ArithSeq  (AnnArithSeq (EpTok ao) Nothing (epTok $2) (EpTok ac)) Nothing (From $1))
+        : texp    { \loc (ao,ac) -> unECP $1 >>= \ x1 ->
+                            mkHsExplicitListPV loc [x1] (EpTok ao, EpTok ac) }
+        | lexps   { \loc (ao,ac) -> $1 >>= \ x1 ->
+                            mkHsExplicitListPV loc (reverse x1) (EpTok ao, EpTok ac) }
+        | texp '..'  { \loc (ao,ac) -> unECP $1 >>= \ x1 ->
+                                  amsA' (L loc $ ArithSeq  (AnnArithSeq (EpTok ao) Nothing (epTok $2) (EpTok ac)) Nothing (From x1))
                                       >>= ecpFromExp' }
         | texp ',' exp2 '..' { \loc (ao,ac) ->
-                                   unECP $1 >>= \ $1 ->
-                                   unECP $3 >>= \ $3 ->
-                                   amsA' (L loc $ ArithSeq (AnnArithSeq (EpTok ao) (Just (epTok $2)) (epTok $4) (EpTok ac)) Nothing (FromThen $1 $3))
+                                   unECP $1 >>= \ x1 ->
+                                   unECP $3 >>= \ x3 ->
+                                   amsA' (L loc $ ArithSeq (AnnArithSeq (EpTok ao) (Just (epTok $2)) (epTok $4) (EpTok ac)) Nothing (FromThen x1 x3))
                                        >>= ecpFromExp' }
         | texp '..' exp2  { \loc (ao,ac) ->
-                                   unECP $1 >>= \ $1 ->
-                                   unECP $3 >>= \ $3 ->
-                                   amsA' (L loc $ ArithSeq (AnnArithSeq (EpTok ao) Nothing (epTok $2) (EpTok ac)) Nothing (FromTo $1 $3))
+                                   unECP $1 >>= \ x1 ->
+                                   unECP $3 >>= \ x3 ->
+                                   amsA' (L loc $ ArithSeq (AnnArithSeq (EpTok ao) Nothing (epTok $2) (EpTok ac)) Nothing (FromTo x1 x3))
                                        >>= ecpFromExp' }
         | texp ',' exp2 '..' exp2 { \loc (ao,ac) ->
-                                   unECP $1 >>= \ $1 ->
-                                   unECP $3 >>= \ $3 ->
-                                   unECP $5 >>= \ $5 ->
-                                   amsA' (L loc $ ArithSeq (AnnArithSeq (EpTok ao) (Just (epTok $2)) (epTok $4) (EpTok ac)) Nothing (FromThenTo $1 $3 $5))
+                                   unECP $1 >>= \ x1 ->
+                                   unECP $3 >>= \ x3 ->
+                                   unECP $5 >>= \ x5 ->
+                                   amsA' (L loc $ ArithSeq (AnnArithSeq (EpTok ao) (Just (epTok $2)) (epTok $4) (EpTok ac)) Nothing (FromThenTo x1 x3 x5))
                                        >>= ecpFromExp' }
         | texp '|' flattenedpquals
              { \loc (ao,ac) ->
                 checkMonadComp >>= \ ctxt ->
-                unECP $1 >>= \ $1 -> do { t <- addTrailingVbarA $1 (epTok $2)
+                unECP $1 >>= \ x1 -> do { t <- addTrailingVbarA x1 (epTok $2)
                 ; amsA' (L loc $ mkHsCompAnns ctxt (unLoc $3) t (Left $ (EpTok ao, EpTok ac), noAnn))
                     >>= ecpFromExp' } }
 
 lexps :: { forall b. DisambECP b => PV [LocatedA b] }
-        : lexps ',' texp           { $1 >>= \ $1 ->
-                                     unECP $3 >>= \ $3 ->
-                                     case $1 of
+        : lexps ',' texp           { $1 >>= \ x1 ->
+                                     unECP $3 >>= \ x3 ->
+                                     case x1 of
                                        [] -> panic "lexps ','" -- never empty
                                        (h:t) -> do
                                          h' <- addTrailingCommaA h (epTok $2)
-                                         return (((:) $! $3) $! (h':t)) }
-        | texp ',' texp             { unECP $1 >>= \ $1 ->
-                                      unECP $3 >>= \ $3 ->
-                                      do { h <- addTrailingCommaA $1 (epTok $2)
-                                         ; return [$3,h] }}
+                                         return (((:) $! x3) $! (h':t)) }
+        | texp ',' texp             { unECP $1 >>= \ x1 ->
+                                      unECP $3 >>= \ x3 ->
+                                      do { h <- addTrailingCommaA x1 (epTok $2)
+                                         ; return [x3,h] }}
 
 -----------------------------------------------------------------------------
 -- List Comprehensions
@@ -3329,14 +3329,14 @@ squals :: { Located (NonEmpty (LStmt GhcPs (LHsExpr GhcPs))) }   -- In reverse o
                     h' <- addTrailingCommaA h (epTok $2)
                     return (sLL $1 $> (NE.singleton (sLLa $1 $> ((unLoc $3) (reverse (h':t)))))) }
     | squals ',' qual
-             {% runPV $3 >>= \ $3 ->
+             {% runPV $3 >>= \ x3 ->
                 case unLoc $1 of
                   h:|t -> do
                     h' <- addTrailingCommaA h (epTok $2)
-                    return (sLL $1 $> ($3 :| (h':t))) }
+                    return (sLL $1 x3 (x3 :| (h':t))) }
     | transformqual        { sLL $1 $> (NE.singleton (L (getLocAnn $1) ((unLoc $1) []))) }
-    | qual                               {% runPV $1 >>= \ $1 ->
-                                            return $ sL1 $1 (NE.singleton $1) }
+    | qual                               {% runPV $1 >>= \ x1 ->
+                                            return $ sL1 x1 (NE.singleton x1) }
 --  | transformquals1 ',' '{|' pquals '|}'   { sLL $1 $> ($4 : unLoc $1) }
 --  | '{|' pquals '|}'                       { sL1 $1 [$2] }
 
@@ -3347,20 +3347,20 @@ squals :: { Located (NonEmpty (LStmt GhcPs (LHsExpr GhcPs))) }   -- In reverse o
 
 transformqual :: { Located ([LStmt GhcPs (LHsExpr GhcPs)] -> Stmt GhcPs (LHsExpr GhcPs)) }
                         -- Function is applied to a list of stmts *in order*
-    : 'then' exp              {% runPV (unECP $2) >>= \ $2 ->
+    : 'then' exp              {% runPV (unECP $2) >>= \ x2 ->
                                  return (
-                                 sLL $1 $> (\ss -> (mkTransformStmt (AnnTransStmt (epTok $1) noAnn noAnn noAnn) ss $2))) }
-    | 'then' exp 'by' exp     {% runPV (unECP $2) >>= \ $2 ->
-                                 runPV (unECP $4) >>= \ $4 ->
-                                 return (sLL $1 $> (\ss -> (mkTransformByStmt (AnnTransStmt (epTok $1) noAnn (Just (epTok $3)) noAnn) ss $2 $4))) }
+                                 sLL $1 x2 (\ss -> (mkTransformStmt (AnnTransStmt (epTok $1) noAnn noAnn noAnn) ss x2))) }
+    | 'then' exp 'by' exp     {% runPV (unECP $2) >>= \ x2 ->
+                                 runPV (unECP $4) >>= \ x4 ->
+                                 return (sLL $1 x4 (\ss -> (mkTransformByStmt (AnnTransStmt (epTok $1) noAnn (Just (epTok $3)) noAnn) ss x2 x4))) }
     | 'then' 'group' 'using' exp
-            {% runPV (unECP $4) >>= \ $4 ->
-               return (sLL $1 $> (\ss -> (mkGroupUsingStmt (AnnTransStmt (epTok $1) (Just (epTok $2)) noAnn (Just (epTok $3))) ss $4))) }
+            {% runPV (unECP $4) >>= \ x4 ->
+               return (sLL $1 x4 (\ss -> (mkGroupUsingStmt (AnnTransStmt (epTok $1) (Just (epTok $2)) noAnn (Just (epTok $3))) ss x4))) }
 
     | 'then' 'group' 'by' exp 'using' exp
-            {% runPV (unECP $4) >>= \ $4 ->
-               runPV (unECP $6) >>= \ $6 ->
-               return (sLL $1 $> (\ss -> (mkGroupByUsingStmt (AnnTransStmt (epTok $1) (Just (epTok $2)) (Just (epTok $3)) (Just (epTok $5))) ss $4 $6))) }
+            {% runPV (unECP $4) >>= \ x4 ->
+               runPV (unECP $6) >>= \ x6 ->
+               return (sLL $1 x6 (\ss -> (mkGroupByUsingStmt (AnnTransStmt (epTok $1) (Just (epTok $2)) (Just (epTok $3)) (Just (epTok $5))) ss x4 x6))) }
 
 -- Note that 'group' is a special_id, which means that you can enable
 -- TransformListComp while still using Data.List.group. However, this
@@ -3374,60 +3374,60 @@ guardquals :: { Located [LStmt GhcPs (LHsExpr GhcPs)] }
     : guardquals1           { L (getLoc $1) (reverse (unLoc $1)) }
 
 guardquals1 :: { Located [LStmt GhcPs (LHsExpr GhcPs)] }
-    : guardquals1 ',' qual  {% runPV $3 >>= \ $3 ->
+    : guardquals1 ',' qual  {% runPV $3 >>= \ x3 ->
                                case unLoc $1 of
                                  [] -> panic "guardquals1 ','" -- never empty
                                  (h:t) -> do
                                    h' <- addTrailingCommaA h (epTok $2)
-                                   return (sLL $1 $> ($3 : (h':t))) }
-    | qual                  {% runPV $1 >>= \ $1 ->
-                               return $ sL1 $1 [$1] }
+                                   return (sLL $1 x3 (x3 : (h':t))) }
+    | qual                  {% runPV $1 >>= \ x1 ->
+                               return $ sL1 x1 [x1] }
 
 -----------------------------------------------------------------------------
 -- Case alternatives
 
 altslist(PATS) :: { forall b. DisambECP b => PV (LocatedA ([LMatch GhcPs (LocatedA b)], AnnList)) }
-        : '{'        alts(PATS) '}'    { $2 >>= \ $2 -> amsA'
-                                           (sLL $1 $> (reverse (snd $ unLoc $2),
-                                           (AnnList AnnListBraces (ListBraces (epTok $1) (epTok $3)) (fst $ unLoc $2)))) }
-        | vocurly    alts(PATS)  close { $2 >>= \ $2 -> amsA'
-                                           (L (getLoc $2) (reverse (snd $ unLoc $2),
-                                           (AnnList (AnnListLayout $ glR $2) ListNone (fst $ unLoc $2)))) }
+        : '{'        alts(PATS) '}'    { $2 >>= \ x2 -> amsA'
+                                           (sLL $1 $> (reverse (snd $ unLoc x2),
+                                           (AnnList AnnListBraces (ListBraces (epTok $1) (epTok $3)) (fst $ unLoc x2)))) }
+        | vocurly    alts(PATS)  close { $2 >>= \ x2 -> amsA'
+                                           (L (getLoc x2) (reverse (snd $ unLoc x2),
+                                           (AnnList (AnnListLayout $ glR x2) ListNone (fst $ unLoc x2)))) }
         | '{'              '}'   { amsA' (sLL $1 $> ([], (AnnList AnnListBraces (ListBraces (epTok $1) (epTok $2)) []))) }
         | vocurly          close { return $ noLocA ([], AnnList (AnnListLayout $ glR $1) ListNone []) }
 
 alts(PATS) :: { forall b. DisambECP b => PV (Located ([EpToken ";"],[LMatch GhcPs (LocatedA b)])) }
-        : alts1(PATS)              { $1 >>= \ $1 -> return $
-                                     sL1 $1 (fst $ unLoc $1,snd $ unLoc $1) }
-        | ';' alts(PATS)           { $2 >>= \ $2 -> return $
-                                     sLL $1 $> (((mzEpTok $1) : (fst $ unLoc $2) )
-                                               ,snd $ unLoc $2) }
+        : alts1(PATS)              { $1 >>= \ x1 -> return $
+                                     sL1 x1 (fst $ unLoc x1,snd $ unLoc x1) }
+        | ';' alts(PATS)           { $2 >>= \ x2 -> return $
+                                     sLL $1 x2 (((mzEpTok $1) : (fst $ unLoc x2) )
+                                               ,snd $ unLoc x2) }
 
 alts1(PATS) :: { forall b. DisambECP b => PV (Located ([EpToken ";"],[LMatch GhcPs (LocatedA b)])) }
-        : alts1(PATS) ';' alt(PATS) { $1 >>= \ $1 ->
-                                        $3 >>= \ $3 ->
-                                          case snd $ unLoc $1 of
-                                            [] -> return (sLL $1 $> ((fst $ unLoc $1) ++ [mzEpTok $2]
-                                                                            ,[$3]))
+        : alts1(PATS) ';' alt(PATS) { $1 >>= \ x1 ->
+                                        $3 >>= \ x3 ->
+                                          case snd $ unLoc x1 of
+                                            [] -> return (sLL x1 x3 ((fst $ unLoc x1) ++ [mzEpTok $2]
+                                                                            ,[x3]))
                                             (h:t) -> do
                                               h' <- addTrailingSemiA h (epTok $2)
-                                              return (sLL $1 $> (fst $ unLoc $1,$3 : h' : t)) }
-        | alts1(PATS) ';'           {  $1 >>= \ $1 ->
-                                         case snd $ unLoc $1 of
-                                           [] -> return (sLZ $1 $> ((fst $ unLoc $1) ++ [mzEpTok $2]
+                                              return (sLL x1 x3 (fst $ unLoc x1,x3 : h' : t)) }
+        | alts1(PATS) ';'           {  $1 >>= \ x1 ->
+                                         case snd $ unLoc x1 of
+                                           [] -> return (sLZ x1 $> ((fst $ unLoc x1) ++ [mzEpTok $2]
                                                                            ,[]))
                                            (h:t) -> do
                                              h' <- addTrailingSemiA h (epTok $2)
-                                             return (sLZ $1 $> (fst $ unLoc $1, h' : t)) }
-        | alt(PATS)                 { $1 >>= \ $1 -> return $ sL1 $1 ([],[$1]) }
+                                             return (sLZ x1 $> (fst $ unLoc x1, h' : t)) }
+        | alt(PATS)                 { $1 >>= \ x1 -> return $ sL1 x1 ([],[x1]) }
 
 alt(PATS) :: { forall b. DisambECP b => PV (LMatch GhcPs (LocatedA b)) }
-        : PATS alt_rhs { $2 >>= \ $2 ->
-                         amsA' (sLLAsl $1 $>
+        : PATS alt_rhs { $2 >>= \ x2 ->
+                         amsA' (sLLAsl $1 x2
                                          (Match { m_ext = noExtField
                                                 , m_ctxt = CaseAlt -- for \case and \cases, this will be changed during post-processing
                                                 , m_pats = L (listLocation $1) $1
-                                                , m_grhss = unLoc $2 }))}
+                                                , m_grhss = unLoc x2 }))}
 
 alt_rhs :: { forall b. DisambECP b => PV (Located (GRHSs GhcPs (LocatedA b))) }
         : ralt wherebinds           { $1 >>= \alt ->
@@ -3435,8 +3435,8 @@ alt_rhs :: { forall b. DisambECP b => PV (Located (GRHSs GhcPs (LocatedA b))) }
                                          ; acs (comb2 alt (L l bs)) (\loc cs -> L loc (GRHSs (cs Semi.<> csw) (unLoc alt) bs)) }}
 
 ralt :: { forall b. DisambECP b => PV (Located (NonEmpty (LGRHS GhcPs (LocatedA b)))) }
-        : '->' exp            { unECP $2 >>= \ $2 ->
-                                acs (comb2 $1 $>) (\loc cs -> L loc (unguardedRHS (EpAnn (spanAsAnchor $ comb2 $1 $2) (GrhsAnn Nothing (Right $ epUniTok $1)) cs) (comb2 $1 $2) $2)) }
+        : '->' exp            { unECP $2 >>= \ x2 ->
+                                acs (comb2 $1 x2) (\loc cs -> L loc (unguardedRHS (EpAnn (spanAsAnchor $ comb2 $1 x2) (GrhsAnn Nothing (Right $ epUniTok $1)) cs) (comb2 $1 x2) x2)) }
         | gdpats              { $1 >>= \gdpats ->
                                 return $ sL1 gdpats (NE.reverse (unLoc gdpats)) }
 
@@ -3450,15 +3450,15 @@ gdpats :: { forall b. DisambECP b => PV (Located (NonEmpty (LGRHS GhcPs (Located
 -- generate the open brace in addition to the vertical bar in the lexer, and
 -- we don't need it.
 ifgdpats :: { Located ((EpToken "{", EpToken "}"), NonEmpty (LGRHS GhcPs (LHsExpr GhcPs))) }
-         : '{' gdpats '}'                 {% runPV $2 >>= \ $2 ->
-                                             return $ sLL $1 $> ((epTok $1,epTok $3),unLoc $2)  }
-         |     gdpats close               {% runPV $1 >>= \ $1 ->
-                                             return $ sL1 $1 ((noEpTok, noEpTok),unLoc $1) }
+         : '{' gdpats '}'                 {% runPV $2 >>= \ x2 ->
+                                             return $ sLL $1 $> ((epTok $1,epTok $3),unLoc x2)  }
+         |     gdpats close               {% runPV $1 >>= \ x1 ->
+                                             return $ sL1 x1 ((noEpTok, noEpTok),unLoc x1) }
 
 gdpat   :: { forall b. DisambECP b => PV (LGRHS GhcPs (LocatedA b)) }
         : '|' guardquals '->' exp
-                                   { unECP $4 >>= \ $4 ->
-                                     acsA (comb2 $1 $>) (\loc cs -> sL loc $ GRHS (EpAnn (glEE $1 $>) (GrhsAnn (Just $ epTok $1) (Right $ epUniTok $3)) cs) (unLoc $2) $4) }
+                                   { unECP $4 >>= \ x4 ->
+                                     acsA (comb2 $1 x4) (\loc cs -> sL loc $ GRHS (EpAnn (glEE $1 x4) (GrhsAnn (Just $ epTok $1) (Right $ epUniTok $3)) cs) (unLoc $2) x4) }
 
 -- 'pat' recognises a pattern, including one with a bang at the top
 --      e.g.  "!x" or "!(x,y)" or "C a b" etc
@@ -3502,12 +3502,12 @@ apat    : aexp                  {% (checkPattern <=< runPV) (unECP $1) }
 -- Statement sequences
 
 stmtlist :: { forall b. DisambECP b => PV (LocatedA (AnnList, Located [LocatedA (Stmt GhcPs (LocatedA b))])) }
-        : '{'           stmts '}'       { $2 >>= \ $2 ->
-                                          amsA' (sLL $1 $> (AnnList AnnListBraces (ListBraces (epTok $1) (epTok $3)) (fromOL $ fst $ unLoc $2)
-                                                           , sL1 $2 $ reverse $ snd $ unLoc $2))}
-        |     vocurly   stmts close     { $2 >>= \ $2 ->
-                                          amsA' (L (stmtsLoc $2) (AnnList (AnnListLayout (spanAsAnchor $ stmtsLoc $2)) ListNone (fromOL $ fst $ unLoc $2)
-                                                                 , sL1 $2 $ reverse $ snd $ unLoc $2))}
+        : '{'           stmts '}'       { $2 >>= \ x2 ->
+                                          amsA' (sLL $1 $> (AnnList AnnListBraces (ListBraces (epTok $1) (epTok $3)) (fromOL $ fst $ unLoc x2)
+                                                           , sL1 x2 $ reverse $ snd $ unLoc x2))}
+        |     vocurly   stmts close     { $2 >>= \ x2 ->
+                                          amsA' (L (stmtsLoc x2) (AnnList (AnnListLayout (spanAsAnchor $ stmtsLoc x2)) ListNone (fromOL $ fst $ unLoc x2)
+                                                                 , sL1 x2 $ reverse $ snd $ unLoc x2))}
 
 --      do { ;; s ; s ; ; s ;; }
 -- The last Stmt should be an expression, but that's hard to enforce
@@ -3516,23 +3516,23 @@ stmtlist :: { forall b. DisambECP b => PV (LocatedA (AnnList, Located [LocatedA 
 -- in ParseUtils.checkDo instead
 
 stmts :: { forall b. DisambECP b => PV (Located (OrdList (EpToken ";"),[LStmt GhcPs (LocatedA b)])) }
-        : stmts ';' stmt  { $1 >>= \ $1 ->
-                            $3 >>= \ ($3 :: LStmt GhcPs (LocatedA b)) ->
-                            case (snd $ unLoc $1) of
-                              [] -> return (sLL $1 $> ( (fst $ unLoc $1) `snocOL` (epTok $2)
-                                                      , $3 : (snd $ unLoc $1)))
+        : stmts ';' stmt  { $1 >>= \ x1 ->
+                            $3 >>= \ (x3 :: LStmt GhcPs (LocatedA b)) ->
+                            case (snd $ unLoc x1) of
+                              [] -> return (sLL x1 x3 ( (fst $ unLoc x1) `snocOL` (epTok $2)
+                                                      , x3 : (snd $ unLoc x1)))
                               (h:t) -> do
                                { h' <- addTrailingSemiA h (epTok $2)
-                               ; return $ sLL $1 $> (fst $ unLoc $1,$3 :(h':t)) }}
+                               ; return $ sLL x1 x3 (fst $ unLoc x1,x3 :(h':t)) }}
 
-        | stmts ';'     {  $1 >>= \ $1 ->
-                           case (snd $ unLoc $1) of
-                             [] -> return (sLZ $1 $> ((fst $ unLoc $1) `snocOL` (epTok $2),snd $ unLoc $1))
+        | stmts ';'     {  $1 >>= \ x1 ->
+                           case (snd $ unLoc x1) of
+                             [] -> return (sLZ x1 $> ((fst $ unLoc x1) `snocOL` (epTok $2),snd $ unLoc x1))
                              (h:t) -> do
                                { h' <- addTrailingSemiA h (epTok $2)
-                               ; return $ sLZ $1 $> (fst $ unLoc $1,h':t) }}
-        | stmt                   { $1 >>= \ $1 ->
-                                   return $ sL1 $1 (nilOL,[$1]) }
+                               ; return $ sLZ x1 $> (fst $ unLoc x1,h':t) }}
+        | stmt                   { $1 >>= \ x1 ->
+                                   return $ sL1 x1 (nilOL,[x1]) }
         | {- empty -}            { return $ noLoc (nilOL,[]) }
 
 
@@ -3550,10 +3550,10 @@ stmt  :: { forall b. DisambECP b => PV (LStmt GhcPs (LocatedA b)) }
         : qual                          { $1 }
 
 qual  :: { forall b. DisambECP b => PV (LStmt GhcPs (LocatedA b)) }
-    : bindpat '<-' exp                   { unECP $3 >>= \ $3 ->
-                                           amsA' (sLL $1 $> $ mkPsBindStmt (epUniTok $2) $1 $3) }
-    | exp                                { unECP $1 >>= \ $1 ->
-                                           return $ sL1a $1 $ mkBodyStmt $1 }
+    : bindpat '<-' exp                   { unECP $3 >>= \ x3 ->
+                                           amsA' (sLL $1 x3 $ mkPsBindStmt (epUniTok $2) $1 x3) }
+    | exp                                { unECP $1 >>= \ x1 ->
+                                           return $ sL1a x1 $ mkBodyStmt x1 }
     | 'let' binds                        { amsA' (sLL $1 $> $ mkLetStmt (epTok $1) (unLoc $2)) }
 
 -----------------------------------------------------------------------------
@@ -3565,17 +3565,17 @@ fbinds  :: { forall b. DisambECP b => PV ([Fbind b], Maybe SrcSpan) }
 
 fbinds1 :: { forall b. DisambECP b => PV ([Fbind b], Maybe SrcSpan) }
         : fbind ',' fbinds1
-                 { $1 >>= \ $1 ->
-                   $3 >>= \ $3 -> do
-                   h <- addTrailingCommaFBind $1 (epTok $2)
-                   return (case $3 of (flds, dd) -> (h : flds, dd)) }
-        | fbind                         { $1 >>= \ $1 ->
-                                          return ([$1], Nothing) }
+                 { $1 >>= \ x1 ->
+                   $3 >>= \ x3 -> do
+                   h <- addTrailingCommaFBind x1 (epTok $2)
+                   return (case x3 of (flds, dd) -> (h : flds, dd)) }
+        | fbind                         { $1 >>= \ x1 ->
+                                          return ([x1], Nothing) }
         | '..'                          { return ([],   Just (getLoc $1)) }
 
 fbind   :: { forall b. DisambECP b => PV (Fbind b) }
-        : qvar '=' texp  { unECP $3 >>= \ $3 ->
-                           fmap Left $ amsA' (sLL $1 $> $ HsFieldBind (Just (epTok $2)) (sL1a $1 $ mkFieldOcc $1) $3 False) }
+        : qvar '=' texp  { unECP $3 >>= \ x3 ->
+                           fmap Left $ amsA' (sLL $1 x3 $ HsFieldBind (Just (epTok $2)) (sL1a $1 $ mkFieldOcc $1) x3 False) }
                         -- RHS is a 'texp', allowing view patterns (#6038)
                         -- and, incidentally, sections.  Eg
                         -- f (R { x = show -> s }) = ...
@@ -3590,13 +3590,13 @@ fbind   :: { forall b. DisambECP b => PV (Fbind b) }
         | field TIGHT_INFIX_PROJ fieldToUpdate '=' texp
                         { do
                             let top = sL1a $1 $ DotFieldOcc noAnn $1
-                                (lf, f, t) = case reverse (unLoc $3) of { (L lf' (DotFieldOcc _ f')):t' -> (lf', f', t'); [] -> panic "fieldselector: empty" }
+                                (lf, f, t) = case reverse (unLoc $3) of { (L lf'' (DotFieldOcc _ f')):t' -> (lf'', f', t'); [] -> panic "fieldselector: empty" }
                                 lf' = comb2 $2 (L lf ())
                                 fields = top :| L (noAnnSrcSpan lf') (DotFieldOcc (AnnFieldLabel (Just $ epTok $2))  f) : t
                                 l = comb2 $1 $3
                                 isPun = False
-                            $5 <- unECP $5
-                            fmap Right $ mkHsProjUpdatePV (comb2 $1 $5) (L l fields) $5 isPun
+                            x5 <- unECP $5
+                            fmap Right $ mkHsProjUpdatePV (comb2 $1 x5) (L l fields) x5 isPun
                                             (Just (epTok $4))
                         }
 
@@ -3605,7 +3605,7 @@ fbind   :: { forall b. DisambECP b => PV (Fbind b) }
         | field TIGHT_INFIX_PROJ fieldToUpdate
                         { do
                             let top =  sL1a $1 $ DotFieldOcc noAnn $1
-                                (lf, f, t) = case reverse (unLoc $3) of { (L lf' (DotFieldOcc _ f')):t' -> (lf', f', t'); [] -> panic "fieldselector: empty" }
+                                (lf, f, t) = case reverse (unLoc $3) of { (L lf'' (DotFieldOcc _ f')):t' -> (lf'', f', t'); [] -> panic "fieldselector: empty" }
                                 lf' = comb2 $2 (L lf ())
                                 fields = top :| L (noAnnSrcSpan lf') (DotFieldOcc (AnnFieldLabel (Just $ epTok $2)) f) : t
                                 final = last fields
@@ -3641,8 +3641,8 @@ dbinds  :: { Located [LIPBind GhcPs] } -- reversed
 --      | {- empty -}                  { [] }
 
 dbind   :: { LIPBind GhcPs }
-dbind   : ipvar '=' exp                {% runPV (unECP $3) >>= \ $3 ->
-                                          amsA' (sLL $1 $> (IPBind (epTok $2) (reLoc $1) $3)) }
+dbind   : ipvar '=' exp                {% runPV (unECP $3) >>= \ x3 ->
+                                          amsA' (sLL $1 x3 (IPBind (epTok $2) (reLoc $1) x3)) }
 
 ipvar   :: { Located HsIPName }
         : IPDUPVARID            { sL1 $1 (HsIPName (getIPDUPVARID $1)) }
@@ -4093,9 +4093,9 @@ hsmodid :: { LocatedA HsModuleName }
 
 modid   :: { LocatedA ModuleName }
         : CONID                 { sL1a $1 $ mkModuleNameFS (getCONID $1) }
-        | QCONID                { sL1a $1 $ let (mod,c) = getQCONID $1 in
+        | QCONID                { sL1a $1 $ let (mod',c) = getQCONID $1 in
                                   mkModuleNameFS
-                                   (concatFS [mod, fsLit ".", c])
+                                   (concatFS [mod', fsLit ".", c])
                                 }
 
 commas :: { (NonEmpty SrcSpan,Int) }   -- One or more commas
@@ -4395,18 +4395,18 @@ fileSrcSpan = do
 -- Hint about linear types. These can be parsed given either -XLinearTypes or
 -- -XModifiers.
 hintLinear :: MonadP m => SrcSpan -> m ()
-hintLinear span = do
+hintLinear span' = do
   modifiersEnabled <- getBit ModifiersBit
   linearEnabled <- getBit LinearTypesBit
   unless (modifiersEnabled || linearEnabled) $
-    addError $ mkPlainErrorMsgEnvelope span $ PsErrLinearFunction
+    addError $ mkPlainErrorMsgEnvelope span' $ PsErrLinearFunction
 
 -- Hint about enabling modifiers, somewhere that -XLinearTypes doesn't cover.
 hintModifiers :: MonadP m => SrcSpan -> m ()
-hintModifiers span = do
+hintModifiers span' = do
   modifiersEnabled <- getBit ModifiersBit
   unless modifiersEnabled $
-    addError $ mkPlainErrorMsgEnvelope span $ PsErrModifierSyntax SuggestModifiers
+    addError $ mkPlainErrorMsgEnvelope span' $ PsErrModifierSyntax SuggestModifiers
 
 -- Does this look like (a %m)?
 looksLikeMult :: LHsType GhcPs -> LHsType GhcPs -> LHsType GhcPs -> Bool
@@ -4430,17 +4430,17 @@ hintOrPats pat = do
 
 -- Hint about the MultiWayIf extension
 hintMultiWayIf :: SrcSpan -> P ()
-hintMultiWayIf span = do
+hintMultiWayIf span' = do
   mwiEnabled <- getBit MultiWayIfBit
-  unless mwiEnabled $ addError $ mkPlainErrorMsgEnvelope span PsErrMultiWayIf
+  unless mwiEnabled $ addError $ mkPlainErrorMsgEnvelope span' PsErrMultiWayIf
 
 -- When two single quotes don't followed by tyvar or gtycon, we report the
 -- error as empty character literal, or TH quote that missing proper type
 -- variable or constructor. See #13450.
 reportEmptyDoubleQuotes :: SrcSpan -> P a
-reportEmptyDoubleQuotes span = do
+reportEmptyDoubleQuotes span' = do
     thQuotes <- getBit ThQuotesBit
-    addFatalError $ mkPlainErrorMsgEnvelope span $ PsErrEmptyDoubleQuotes thQuotes
+    addFatalError $ mkPlainErrorMsgEnvelope span' $ PsErrEmptyDoubleQuotes thQuotes
 
 {-
 %************************************************************************
@@ -4606,10 +4606,10 @@ addTrailingVbarA :: MonadP m => LocatedA a -> EpToken "|" -> m (LocatedA a)
 addTrailingVbarA  la tok = addTrailingAnnA la tok AddVbarAnn
 
 addTrailingSemiA :: MonadP m => LocatedA a -> EpToken ";" -> m (LocatedA a)
-addTrailingSemiA  la span = addTrailingAnnA la span AddSemiAnn
+addTrailingSemiA  la span' = addTrailingAnnA la span' AddSemiAnn
 
 addTrailingCommaA :: MonadP m => LocatedA a -> EpToken "," -> m (LocatedA a)
-addTrailingCommaA la span = addTrailingAnnA la span AddCommaAnn
+addTrailingCommaA la span' = addTrailingAnnA la span' AddCommaAnn
 
 addTrailingDarrowA :: LocatedA (HsContextDetails GhcPs (LocatedA b)) -> TokDarrow -> EpAnnComments
                    -> LocatedA (HsContextDetails GhcPs (LocatedA b))
@@ -4630,10 +4630,10 @@ addTrailingAnnA (L anns a) tok ta = do
 
 -- Mostly use to add AnnComma, special case it to NOP if adding a zero-width annotation
 addTrailingCommaN :: MonadP m => LocatedN a -> SrcSpan -> m (LocatedN a)
-addTrailingCommaN (L anns a) span = do
-  let anns' = if isZeroWidthSpan span
+addTrailingCommaN (L anns a) span' = do
+  let anns' = if isZeroWidthSpan span'
                 then anns
-                else addTrailingCommaToN anns (srcSpan2e span)
+                else addTrailingCommaToN anns (srcSpan2e span')
   return (L anns' a)
 
 -- We need a location for the where binds, when computing the SrcSpan

@@ -52,7 +52,7 @@ emptyTypeEnv        = emptyNameEnv
 typeEnvElts     env = nonDetNameEnvElts env
 typeEnvTyCons   env = [tc | ATyCon tc   <- typeEnvElts env]
 typeEnvCoAxioms env = [ax | ACoAxiom ax <- typeEnvElts env]
-typeEnvIds      env = [id | AnId id     <- typeEnvElts env]
+typeEnvIds      env = [id' | AnId id'     <- typeEnvElts env]
 typeEnvPatSyns  env = [ps | AConLike (PatSynCon ps) <- typeEnvElts env]
 typeEnvDataCons env = [dc | AConLike (RealDataCon dc) <- typeEnvElts env]
 typeEnvClasses  env = [cl | tc <- typeEnvTyCons env,
@@ -89,7 +89,7 @@ extendTypeEnvList env things = foldl' extendTypeEnv env things
 
 extendTypeEnvWithIds :: TypeEnv -> [Id] -> TypeEnv
 extendTypeEnvWithIds env ids
-  = extendNameEnvList env [(getName id, AnId id) | id <- ids]
+  = extendNameEnvList env [(getName id', AnId id') | id' <- ids]
 
 plusTypeEnv :: TypeEnv -> TypeEnv -> TypeEnv
 plusTypeEnv env1 env2 = plusNameEnv env1 env2

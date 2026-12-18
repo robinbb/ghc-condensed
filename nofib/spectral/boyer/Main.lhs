@@ -285,19 +285,19 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
 
 -- Functions with their associated lemmas
 
-        add1 a  = Fun ADD1 [a] []
-        and_ a b
-                = Fun AND [a,b] [
+        add1 a'  = Fun ADD1 [a'] []
+        and_ a'' b'
+                = Fun AND [a'',b'] [
                   (and_ x y,            if_ x (if_ y true false) false)]
-        append a b
-                = Fun APPEND [a,b] [
+        append a1 b''
+                = Fun APPEND [a1,b''] [
                   (append (append x y) z,       append x (append y z))]
-        cons a b
-                = Fun CONS [a,b] []
-        _consp a = Fun CONSP [a] [
+        cons a2 b1
+                = Fun CONS [a2,b1] []
+        _consp a3 = Fun CONSP [a3] [
                   (_consp (cons x y),            true)]
-        difference a b                  -- natural numbers
-                = Fun DIFFERENCE [a,b] [
+        difference a4 b2                  -- natural numbers
+                = Fun DIFFERENCE [a4,b2] [
                   (difference x x,                      zero),
                   (difference (plus x y) x,             y),
                   (difference (plus y x) x,             y),
@@ -305,11 +305,11 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                   (difference (plus y (plus x z)) x,    plus y z),
                   (difference (add1 (plus y z)) z,      add1 y),
                   (difference (add1 (add1 x)) two,      x)]
-        _divides a b
-                = Fun DIVIDES [a,b] [
+        _divides a5 b3
+                = Fun DIVIDES [a5,b3] [
                   (_divides x y,                 zerop (remainder y x))]
-        equal a b
-                = Fun EQUAL [a,b] [
+        equal a6 b4
+                = Fun EQUAL [a6,b4] [
                   (equal (plus x y) zero,       and_ (zerop x) (zerop y)),
                   (equal (plus x y) (plus x z), equal y z),
                   (equal zero (difference x y), not_ (lessp y x)),
@@ -332,47 +332,47 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                   (equal (lessp x y) z,         if_ (lessp x y)
                                                     (equal true z)
                                                     (equal false z))]
-        _even_ a = Fun EVEN [a] [
+        _even_ a7 = Fun EVEN [a7] [
                   (_even_ x,                     if_ (zerop x)
                                                     true
                                                     (_odd_ (_sub1 x)))]
-        _exp_ a b
-                = Fun EXP [a,b] [
+        _exp_ a8 b5
+                = Fun EXP [a8,b5] [
                   (_exp_ x (plus y z),           times (_exp_ x y) (_exp_ x z)),
                   (_exp_ x (times y z),          _exp_ (_exp_ x y) z)]
-        f a     = Fun F [a] []
+        f a9     = Fun F [a9] []
         four    = Fun FOUR [] [
                   (four,                        add1 (add1 two))]
-        _gcd_ a b
-                = Fun GCD [a,b] [
+        _gcd_ a10 b6
+                = Fun GCD [a10,b6] [
                   (_gcd_ x y,                     _gcd_ y x),
                   (_gcd_ (times x z) (times y z), times z (_gcd_ x y))]
-        _greatereqp a b
-                = Fun GREATEREQP [a,b] [
+        _greatereqp a11 b7
+                = Fun GREATEREQP [a11,b7] [
                   (_greatereqp x y,              not_ (lessp x y))]
-        _greaterp a b
-                = Fun GREATERP [a,b] [
+        _greaterp a12 b8
+                = Fun GREATERP [a12,b8] [
                   (_greaterp x y,                lessp y x)]
-        if_ a b c
-                = Fun IF [a,b,c] [
+        if_ a13 b9 c'
+                = Fun IF [a13,b9,c'] [
                   (if_ (if_ x y z) u w,         if_ x (if_ y u w) (if_ z u w))]
-        _iff a b = Fun IFF [a,b] [
+        _iff a14 b10 = Fun IFF [a14,b10] [
                   (_iff x y,                     and_ (implies x y)
                                                      (implies y x))]
-        implies a b
-                = Fun IMPLIES [a,b] [
+        implies a15 b11
+                = Fun IMPLIES [a15,b11] [
                   (implies x y,                 if_ x (if_ y true false) true)]
-        length_ a
-                = Fun LENGTH [a] [
+        length_ a16
+                = Fun LENGTH [a16] [
                   (length_ (reverse_ x),        length_ x),
                   (length_ (cons x (cons y (cons z (cons u w)))),
                                                 plus four (length_
                                                 w))]
-        _lesseqp a b
-                = Fun LESSEQP [a,b] [
+        _lesseqp a17 b12
+                = Fun LESSEQP [a17,b12] [
                   (_lesseqp x y,                 not_ (lessp y x))]
-        lessp a b
-                = Fun LESSP [a,b] [
+        lessp a18 b13
+                = Fun LESSP [a18,b13] [
                   (lessp (remainder x y) y,     not_ (zerop y)),
                   (lessp (quotient x y) x,      and_ (not_ (zerop x))
                                                      (lessp one y)),
@@ -381,51 +381,51 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                                                 and_ (not_ (zerop z))
                                                      (lessp x y)),
                   (lessp y (plus x y),          not_ (zerop x))]
-        _listp a = Fun LISTP [a] [
+        _listp a19 = Fun LISTP [a19] [
                   (_listp x,                     or_ (_nilp x) (_consp x))]
-        member a b
-                = Fun MEMBER [a,b] [
+        member a20 b14
+                = Fun MEMBER [a20,b14] [
                   (member x (append y z),       or_ (member x y) (member x z)),
                   (member x (reverse_ y),       member x y)]
-        _nilp a  = Fun NILP [a] [
+        _nilp a21  = Fun NILP [a21] [
                   (_nilp x,                      equal x nil)]
-        _nlistp a
-                = Fun NLISTP [a] [
+        _nlistp a22
+                = Fun NLISTP [a22] [
                   (_nlistp x,                    not_ (_listp x))]
-        not_ a  = Fun NOT [a] [
+        not_ a23  = Fun NOT [a23] [
                   (not_ x,                      if_ x false true)]
-        _odd_ a  = Fun ODD [a] [
+        _odd_ a24  = Fun ODD [a24] [
                   (_odd_ x,                      _even_ (_sub1 x))]
         one     = Fun ONE [] [
                   (one,                         add1 zero)]
-        or_ a b = Fun OR [a,b] [
+        or_ a25 b15 = Fun OR [a25,b15] [
                   (or_ x y,                     if_ x true (if_ y true false))]
-        plus a b
-                = Fun PLUS [a,b] [
+        plus a26 b16
+                = Fun PLUS [a26,b16] [
                   (plus (plus x y) z,           plus x (plus y z)),
                   (plus (remainder x y)
                       (times y (quotient x y)), x),
                   (plus x (add1 y),             add1 (plus x y))]
-        quotient a b
-                = Fun QUOTIENT [a,b] [
+        quotient a27 b17
+                = Fun QUOTIENT [a27,b17] [
                   (quotient (plus x (plus x y))
                             two,                plus x (quotient y two)),
                   (quotient (times y x) y,      if_ (zerop y) zero x)]
-        remainder a b
-                = Fun REMAINDER [a,b] [
+        remainder a28 b18
+                = Fun REMAINDER [a28,b18] [
                   (remainder x one,             zero),
                   (remainder x x,               zero),
                   (remainder (times x y) x,     zero),
                   (remainder (times x y) y,     zero)]
 
-        reverse_ a
-                = Fun REVERSE [a] [
+        reverse_ a29
+                = Fun REVERSE [a29] [
                   (reverse_ (append x y),       append (reverse_ y)
                                                        (reverse_ x))]
-        _sub1 a  = Fun SUB1 [a] [
+        _sub1 a30  = Fun SUB1 [a30] [
                   (_sub1 (add1 x),               x)]
-        times a b
-                = Fun TIMES [a,b] [
+        times a31 b19
+                = Fun TIMES [a31,b19] [
                   (times x (plus y z),          plus (times x y) (times x z)),
                   (times (times x y) z,         times x (times y z)),
                   (times x (difference y z),    difference (times y x)
@@ -433,7 +433,7 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                   (times x (add1 y),            plus x (times x y))]
         two     = Fun TWO [] [
                   (two,                         add1 one)]
-        zerop a = Fun ZEROP [a] [
+        zerop a32 = Fun ZEROP [a32] [
                   (zerop x,                     equal x zero)]
 
 \end{code}

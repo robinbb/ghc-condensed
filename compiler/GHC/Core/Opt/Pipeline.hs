@@ -76,14 +76,14 @@ import GHC.Unit.Module
 -}
 
 core2core :: HscEnv -> ModGuts -> IO ModGuts
-core2core hsc_env guts@(ModGuts { mg_module  = mod
+core2core hsc_env guts@(ModGuts { mg_module  = mod'
                                 , mg_loc     = loc
                                 , mg_rdr_env = rdr_env })
   = do { hpt_rule_base <- home_pkg_rules
        ; let builtin_passes = getCoreToDo dflags hpt_rule_base extra_vars
              uniq_tag = SimplTag
 
-       ; (guts2, stats) <- runCoreM hsc_env hpt_rule_base uniq_tag mod
+       ; (guts2, stats) <- runCoreM hsc_env hpt_rule_base uniq_tag mod'
                                     name_ppr_ctx loc $
                            do { hsc_env' <- getHscEnv
                               ; all_passes <- withPlugins (hsc_plugins hsc_env')
@@ -102,8 +102,8 @@ core2core hsc_env guts@(ModGuts { mg_module  = mod
     logger         = hsc_logger hsc_env
     unit_env       = hsc_unit_env hsc_env
     extra_vars     = interactiveInScope (hsc_IC hsc_env)
-    home_pkg_rules = hugRulesBelow hsc_env (moduleUnitId mod)
-                      (GWIB { gwib_mod = moduleName mod, gwib_isBoot = NotBoot })
+    home_pkg_rules = hugRulesBelow hsc_env (moduleUnitId mod')
+                      (GWIB { gwib_mod = moduleName mod', gwib_isBoot = NotBoot })
     name_ppr_ctx   = mkNamePprCtx ptc unit_env rdr_env
     ptc            = initPromotionTickContext dflags
     -- mod: get the module out of the current HscEnv so we can retrieve it from the monad.
@@ -430,17 +430,17 @@ runCorePasses :: [CoreToDo] -> ModGuts -> CoreM ModGuts
 runCorePasses passes guts
   = foldM do_pass guts passes
   where
-    do_pass guts CoreDoNothing = return guts
-    do_pass guts (CoreDoPasses ps) = runCorePasses ps guts
-    do_pass guts pass = do
+    do_pass guts'' CoreDoNothing = return guts''
+    do_pass guts1 (CoreDoPasses ps) = runCorePasses ps guts1
+    do_pass guts2 pass = do
       logger <- getLogger
-      withTiming logger (ppr pass <+> brackets (ppr mod))
+      withTiming logger (ppr pass <+> brackets (ppr mod'))
                    (const ()) $ do
-            guts' <- lintAnnots (ppr pass) (doCorePass pass) guts
+            guts' <- lintAnnots (ppr pass) (doCorePass pass) guts2
             endPass pass (mg_binds guts') (mg_rules guts')
             return guts'
 
-    mod = mg_module guts
+    mod' = mg_module guts
 
 doCorePass :: CoreToDo -> ModGuts -> CoreM ModGuts
 doCorePass pass guts = do
@@ -580,9 +580,9 @@ dmdAnal logger before_ww dflags fam_envs rules binds = do
 -- Core-to-Core pass to accomodate Core plugins that want to see Core even
 -- before the first (simple) optimization took place. See #23337
 desugarOpt :: DynFlags -> Logger -> Module -> CoreProgram -> [CoreRule] -> CoreM (CoreProgram,[CoreRule])
-desugarOpt dflags logger mod binds rules = liftIO $ do
+desugarOpt dflags logger mod' binds rules = liftIO $ do
   let simpl_opts = initSimpleOpts dflags
-  let !(ds_binds, ds_rules_for_imps, occ_anald_binds) = simpleOptPgm simpl_opts mod binds rules
+  let !(ds_binds, ds_rules_for_imps, occ_anald_binds) = simpleOptPgm simpl_opts mod' binds rules
 
   putDumpFileMaybe logger Opt_D_dump_occur_anal "Occurrence analysis"
     FormatCore (pprCoreBindings occ_anald_binds $$ pprRules ds_rules_for_imps )

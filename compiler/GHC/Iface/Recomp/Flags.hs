@@ -88,11 +88,11 @@ fingerprintDynFlags hsc_env this_mod nameio =
 
         -- Ticky
         ticky =
-          mapMaybe (\f -> (if f `gopt` dflags then Just (IfaceGeneralFlag f) else Nothing)) [Opt_Ticky, Opt_Ticky_Allocd, Opt_Ticky_LNE, Opt_Ticky_Dyn_Thunk, Opt_Ticky_Tag]
+          mapMaybe (\f' -> (if f' `gopt` dflags then Just (IfaceGeneralFlag f') else Nothing)) [Opt_Ticky, Opt_Ticky_Allocd, Opt_Ticky_LNE, Opt_Ticky_Dyn_Thunk, Opt_Ticky_Tag]
 
         -- Other flags which affect code generation
         codegen = IfaceCodeGen
-          { ifaceCodeGenFlags = mapMaybe (\f -> (if f `gopt` dflags then Just (IfaceGeneralFlag f) else Nothing)) (EnumSet.toList codeGenFlags)
+          { ifaceCodeGenFlags = mapMaybe (\f'' -> (if f'' `gopt` dflags then Just (IfaceGeneralFlag f'') else Nothing)) (EnumSet.toList codeGenFlags)
           , ifaceCodeGenDistinctConstructorTables = IfaceDistinctConstructorConfig distinctConstructorTables
           }
 

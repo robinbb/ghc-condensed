@@ -210,8 +210,8 @@ tcDefaultDecls decls =
 
     toClassDefaults :: NonEmpty Class -> [LDefaultDecl GhcRn] -> TcM [LocatedA ClassDefaults]
     toClassDefaults h2010_dflt_clss dfs = do
-        dfs <- mapMaybeM (declarationParts h2010_dflt_clss) dfs
-        return $ concatMap (go False) dfs
+        dfs' <- mapMaybeM (declarationParts h2010_dflt_clss) dfs
+        return $ concatMap (go False) dfs'
       where
         go :: Bool -> (Maybe Class, LDefaultDecl GhcRn, [Type]) -> [LocatedA ClassDefaults]
         go _ (Nothing, rn_decl, tys)
@@ -268,8 +268,8 @@ check_instance_any deflt_clss ty
             Nothing ->
              do { addErrTc $ TcRnBadDefaultType ty deflt_clss
                 ; return Nothing }
-            Just ty ->
-             return $ Just ty
+            Just ty' ->
+             return $ Just ty'
         }
 
 -- | Given a class @C@ and a type @ty@, is @C ty@ soluble?

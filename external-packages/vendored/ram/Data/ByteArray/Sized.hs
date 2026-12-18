@@ -228,9 +228,9 @@ index :: forall n na ba
          , n <= na
          )
       => ba -> Proxy n -> Word8
-index b pi = unsafeDoIO $ withByteArray b $ \p -> peek (p `plusPtr` i)
+index b pi' = unsafeDoIO $ withByteArray b $ \p -> peek (p `plusPtr` i)
   where
-    i = fromInteger $ natVal pi
+    i = fromInteger $ natVal pi'
 
 -- | Split a bytearray at a specific length in two bytearray
 splitAt :: forall nblhs nbi nbrhs bi blhs brhs

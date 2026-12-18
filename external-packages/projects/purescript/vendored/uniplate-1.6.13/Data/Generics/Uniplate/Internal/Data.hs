@@ -107,18 +107,18 @@ readCacheFollower from@(DataBox kfrom vfrom) kto = inlinePerformIO $ do
         Just ans -> return ans
         Nothing -> do
             res <- Control.Exception.try (return $! insertHitMap from hit)
-            (hit,fol) <- return $ case res of
+            (hit',fol) <- return $ case res of
                 Left _ -> (hit, Nothing)
-                Right hit -> (hit, Just $ follower kfrom kto hit)
+                Right hit'' -> (hit'', Just $ follower kfrom kto hit'')
 
             let msg =
                     "# Uniplate lookup on (" ++ show (typeOf vfrom) ++ "), from (" ++ show kfrom ++ "), to (" ++ show kto ++ "): " ++
-                    either (\(msg::SomeException) -> "FAILURE (" ++ show msg ++ ")") (const "Success") res
+                    either (\(msg'::SomeException) -> "FAILURE (" ++ show msg' ++ ")") (const "Success") res
 
             when (uniplateVerbose + maybe 1 (const 0) fol >= 2) $ putStrLn msg
             when (uniplateVerbose < 0 && isNothing fol) $ error msg
 
-            atomicModifyIORef cache $ \(Cache _ follow) -> (Cache hit (insert2 kfrom kto fol follow), ())
+            atomicModifyIORef cache $ \(Cache _ follow') -> (Cache hit' (insert2 kfrom kto fol follow'), ())
             return fol
 
 
@@ -132,9 +132,9 @@ readCacheHitMap from@(DataBox kfrom _) = inlinePerformIO $ do
             res <- Control.Exception.catch (return $! Just $! insertHitMap from hit) (\(_ :: SomeException) -> return Nothing)
             case res of
                 Nothing -> return Nothing
-                Just hit -> do
-                    atomicModifyIORef cache $ \(Cache _ follow) -> (Cache hit follow, ())
-                    return $ Just hit
+                Just hit' -> do
+                    atomicModifyIORef cache $ \(Cache _ follow) -> (Cache hit' follow, ())
+                    return $ Just hit'
 
 
 ---------------------------------------------------------------------
@@ -231,7 +231,7 @@ insertHitMap box hit = fixEq trans (populate box) `Map.union` hit
                         where cs = sybChildren val
 
                 fs [] mp = mp
-                fs (x:xs) mp = fs xs (f x mp)
+                fs (x':xs) mp = fs xs (f x' mp)
 
 
         -- update every one to be the transitive closure
@@ -257,7 +257,7 @@ type CC x a = (Str x, Str x -> a)
 
 biplateData :: (Data on, Data with) => (forall a . Typeable a => a -> Answer with) -> on -> CC with on
 biplateData oracle x = case oracle x of
-    Hit y -> (One y, \case (One x) -> unsafeCoerce x
+    Hit y -> (One y, \case (One x') -> unsafeCoerce x'
                            _ -> error "biplateData: unexpected value")
     Follow -> uniplateData oracle x
     Miss -> (Zero, \_ -> x)
@@ -351,16 +351,16 @@ transformBis_ ts | isJust hitBoxM = op (sliceMe 1 n)
         sliceMe i j = fromMaybe Map.empty $ intLookup2 i j slices
         slices :: IntMap2 (TypeMap (Maybe Transformer))
         slices = IntMap.fromAscList
-            [ (i, IntMap.fromAscList [(j, slice i j ts) | (j,ts) <- zip [i..n] (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (inits ts)))])
-            | (i,ts) <- zip [1..n] (tails $ reverse ts)]
+            [ (i, IntMap.fromAscList [(j, slice i j ts') | (j,ts') <- zip [i..n] (maybe (error "tail: empty list") NE.tail (NE.nonEmpty (inits ts'')))])
+            | (i,ts'') <- zip [1..n] (tails $ reverse ts)]
 
         slice :: Int -> Int -> [[Transformer]] -> TypeMap (Maybe Transformer)
         slice from to tts = self
             where
                 self = f Map.empty (zip [from..] tts) -- FIXME: flattening out here gives different results...
-                f a ((i,[Transformer tk tr]):ts)
-                    | tk `map_member` a = f a ts
-                    | otherwise = f (Map.insert tk t a) ts
+                f a ((i,[Transformer tk tr]):ts1)
+                    | tk `map_member` a = f a ts1
+                    | otherwise = f (Map.insert tk t a) ts1
                     where
                         t = Just $ Transformer tk $ op (sliceMe (i+1) to) . tr . gmapT (op $ sliceMe from i)
 
@@ -371,9 +371,9 @@ transformBis_ ts | isJust hitBoxM = op (sliceMe 1 n)
                     where b = Set.null $ a `Set.intersection` (hitBox ! t)
 
         op :: forall b . Data b => TypeMap (Maybe Transformer) -> b -> b
-        op slice = case Map.lookup (typeKey (undefined :: b)) slice of
+        op slice' = case Map.lookup (typeKey (undefined :: b)) slice' of
             Nothing -> id
-            Just Nothing -> gmapT (op slice)
+            Just Nothing -> gmapT (op slice')
             Just (Just (Transformer _ t)) -> unsafeCoerce . t . unsafeCoerce
 
 

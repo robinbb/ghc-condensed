@@ -169,10 +169,10 @@ cleanTempDirs logger tmpfs
 cleanTempFiles :: Logger -> TmpFs -> IO ()
 cleanTempFiles logger tmpfs
    = mask_
-   $ do removeWith (removeTmpFiles logger) (tmp_files_to_clean tmpfs)
-        removeWith (removeTmpSubdirs logger) (tmp_subdirs_to_clean tmpfs)
+   $ do removeWith' (removeTmpFiles logger) (tmp_files_to_clean tmpfs)
+        removeWith' (removeTmpSubdirs logger) (tmp_subdirs_to_clean tmpfs)
   where
-    removeWith remove ref = do
+    removeWith' remove ref = do
       to_delete <- atomicModifyIORef' ref $
         \PathsToClean
             { ptcCurrentModule = cm_paths
@@ -214,10 +214,10 @@ keepCurrentModuleTempFiles logger tmpfs
 cleanCurrentModuleTempFiles :: Logger -> TmpFs -> IO ()
 cleanCurrentModuleTempFiles logger tmpfs
    = mask_
-   $ do removeWith (removeTmpFiles logger) (tmp_files_to_clean tmpfs)
-        removeWith (removeTmpSubdirs logger) (tmp_subdirs_to_clean tmpfs)
+   $ do removeWith' (removeTmpFiles logger) (tmp_files_to_clean tmpfs)
+        removeWith' (removeTmpSubdirs logger) (tmp_subdirs_to_clean tmpfs)
   where
-    removeWith remove ref = do
+    removeWith' remove ref = do
         to_delete <- atomicModifyIORef' ref $
             \ptc@PathsToClean{ptcCurrentModule = cm_paths} ->
                 (ptc {ptcCurrentModule = Set.empty}, Set.toList cm_paths)

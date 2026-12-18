@@ -210,8 +210,8 @@ rn_utbracket (DecBrL _ decls)
         ; return (DecBrG noExtField group', duUses (tcg_dus tcg_env)) }
   where
     groupDecls :: [LHsDecl GhcPs] -> RnM (HsGroup GhcPs)
-    groupDecls decls
-      = do { (group, mb_splice) <- findSplice decls
+    groupDecls decls'
+      = do { (group, mb_splice) <- findSplice decls'
            ; case mb_splice of
            { Nothing -> return group
            ; Just (splice, rest) ->
@@ -395,7 +395,7 @@ mkQuasiQuoteExpr :: UntypedSpliceFlavour -> LIdP GhcRn
                  -> LHsExpr GhcPs
 -- Return the expression (quoter "...quote...")
 -- which is what we must run in a quasi-quote
-mkQuasiQuoteExpr flavour quoter (L q_span' quote)
+mkQuasiQuoteExpr flavour quoter (L q_span' quote')
   = L q_span $ HsApp noExtField (L q_span
              $ HsApp noExtField (L q_span
                     (mkHsVar (L (l2l q_span) (Exact (ExactOcc quote_selector)))))
@@ -404,7 +404,7 @@ mkQuasiQuoteExpr flavour quoter (L q_span' quote)
   where
     q_span = noAnnSrcSpan (locA q_span')
     quoterExpr = L (l2l quoter) $! mkHsVar    $! Exact . ExactName <$> quoter
-    quoteExpr  = L q_span $! HsLit noExtField $! HsString NoSourceText quote
+    quoteExpr  = L q_span $! HsLit noExtField $! HsString NoSourceText quote'
     quote_selector = case flavour of
                        UntypedExpSplice  -> quoteExpName
                        UntypedPatSplice  -> quotePatName
@@ -427,13 +427,13 @@ rnUntypedSplice (HsUntypedSpliceExpr _ expr) flavour
   = do  { (expr', fvs) <- rnLExpr expr
         ; return (HsUntypedSpliceExpr (HsUserSpliceExt flavour) expr', fvs) }
 
-rnUntypedSplice (HsQuasiQuote _ quoter quote) flavour
+rnUntypedSplice (HsQuasiQuote _ quoter quote') flavour
   = do  { -- Rename the quoter; akin to the HsVar case of rnExpr
         ; quoter' <- lookupLocatedOccRnGRE WL_TermVariable quoter
         ; let res_name = WithUserRdr (unLoc quoter) <$> quoter'
         ; checkThLocalNameNoLift res_name
         ; let loc_name = fmap greName quoter'
-        ; return (HsQuasiQuote (HsQuasiQuoteExt flavour) loc_name quote, unitFN (unLoc loc_name)) }
+        ; return (HsQuasiQuote (HsQuasiQuoteExt flavour) loc_name quote', unitFN (unLoc loc_name)) }
 
 ---------------------
 rnTypedSplice :: HsTypedSplice GhcPs -- Typed splice expression
@@ -967,7 +967,7 @@ checkThLocalName allow_lifting loc_gre
              Just (top_lvl, bind_lvl, use_lvl) ->
     do  { cur_mod <- extractModule <$> getGblEnv
         ; let is_local
-                  | Just mod <- nameModule_maybe name = mod == cur_mod
+                  | Just mod' <- nameModule_maybe name = mod' == cur_mod
                   | otherwise = True
         ; checkCrossLevelLifting (LevelCheckSplice $ unLoc loc_gre) top_lvl is_local allow_lifting bind_lvl use_lvl name_var } } }
   where rdr = userRdrName $ unLoc name_var

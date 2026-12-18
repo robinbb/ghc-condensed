@@ -107,16 +107,16 @@ Wrinkles
 
 tidyCbvInfoTop :: HasDebugCallStack => NameSet -> Id -> CoreExpr -> Id
 -- See Note [CBV Function Ids: overview]
-tidyCbvInfoTop boot_exports id rhs
-  | elemNameSet (idName id) boot_exports
-  = id  -- Can't change calling convention for boot exported things
+tidyCbvInfoTop boot_exports id' rhs
+  | elemNameSet (idName id') boot_exports
+  = id'  -- Can't change calling convention for boot exported things
         -- See (ACBV2) in Note [Attaching CBV Marks to ids]
   | otherwise
-  = computeCbvInfo id rhs
+  = computeCbvInfo id' rhs
 
 tidyCbvInfoLocal :: HasDebugCallStack => Id -> CoreExpr -> Id
 -- See Note [CBV Function Ids: overview]
-tidyCbvInfoLocal id rhs = computeCbvInfo id rhs
+tidyCbvInfoLocal id' rhs = computeCbvInfo id' rhs
 
 -- | For a binding we:
 -- * Look at the args
@@ -220,19 +220,19 @@ tidyExpr env (Let b e)
     Let b' (tidyExpr env' e)
 
 tidyExpr env (Case e b ty alts)
-  = tidyBndr env b  =: \ (env', b) ->
-    Case (tidyExpr env e) b (tidyType env ty)
+  = tidyBndr env b  =: \ (env', b') ->
+    Case (tidyExpr env e) b' (tidyType env ty)
          (map (tidyAlt env') alts)
 
 tidyExpr env (Lam b e)
-  = tidyBndr env b      =: \ (env', b) ->
-    Lam b (tidyExpr env' e)
+  = tidyBndr env b      =: \ (env', b') ->
+    Lam b' (tidyExpr env' e)
 
 ------------  Case alternatives  --------------
 tidyAlt :: TidyEnv -> CoreAlt -> CoreAlt
 tidyAlt env (Alt con vs rhs)
-  = tidyBndrs env vs    =: \ (env', vs) ->
-    (Alt con vs (tidyExpr env' rhs))
+  = tidyBndrs env vs    =: \ (env', vs') ->
+    (Alt con vs' (tidyExpr env' rhs))
 
 ------------  Tickish  --------------
 tidyTickish :: TidyEnv -> CoreTickish -> CoreTickish
@@ -244,17 +244,17 @@ tidyTickish _   other_tickish       = other_tickish
 tidyRules :: TidyEnv -> [CoreRule] -> [CoreRule]
 tidyRules _   [] = []
 tidyRules env (rule : rules)
-  = tidyRule env rule           =: \ rule ->
-    tidyRules env rules         =: \ rules ->
-    (rule : rules)
+  = tidyRule env rule           =: \ rule' ->
+    tidyRules env rules         =: \ rules' ->
+    (rule' : rules')
 
 tidyRule :: TidyEnv -> CoreRule -> CoreRule
 tidyRule _   rule@(BuiltinRule {}) = rule
 tidyRule env rule@(Rule { ru_bndrs = bndrs, ru_args = args, ru_rhs = rhs,
                           ru_fn = fn, ru_rough = mb_ns })
-  = tidyBndrs env bndrs         =: \ (env', bndrs) ->
-    map (tidyExpr env') args    =: \ args ->
-    rule { ru_bndrs = bndrs, ru_args = args,
+  = tidyBndrs env bndrs         =: \ (env', bndrs') ->
+    map (tidyExpr env') args    =: \ args' ->
+    rule { ru_bndrs = bndrs', ru_args = args',
            ru_rhs   = tidyExpr env' rhs,
            ru_fn    = tidyNameOcc env fn,
            ru_rough = map (fmap (tidyNameOcc env')) mb_ns }
@@ -288,27 +288,27 @@ tidyBndrs env vars = mapAccumL tidyBndr env vars
 
 -- Non-top-level variables, not covars
 tidyIdBndr :: TidyEnv -> Id -> (TidyEnv, Id)
-tidyIdBndr env@(tidy_env, var_env) id
+tidyIdBndr env@(tidy_env, var_env) id''
   = -- Do this pattern match strictly, otherwise we end up holding on to
     -- stuff in the OccName.
-    case tidyOccName tidy_env (getOccName id) of { (tidy_env', occ') ->
+    case tidyOccName tidy_env (getOccName id'') of { (tidy_env', occ') ->
     let
         -- Give the Id a fresh print-name, *and* rename its type
         -- The SrcLoc isn't important now,
         -- though we could extract it from the Id
         --
-        ty'      = tidyType env (idType id)
-        mult'    = tidyType env (idMult id)
-        name'    = mkInternalName (idUnique id) occ' noSrcSpan
+        ty'      = tidyType env (idType id'')
+        mult'    = tidyType env (idMult id'')
+        name'    = mkInternalName (idUnique id'') occ' noSrcSpan
         id'      = mkLocalIdWithInfo name' mult' ty' new_info
-        var_env' = extendVarEnv var_env id id'
+        var_env' = extendVarEnv var_env id'' id'
 
         -- Note [Tidy IdInfo]
         new_info = vanillaIdInfo `setOccInfo` occInfo old_info
                                  `setUnfoldingInfo` new_unf
                                   -- see Note [Preserve OneShotInfo]
                                  `setOneShotInfo` oneShotInfo old_info
-        old_info = idInfo id
+        old_info = idInfo id''
         old_unf  = realUnfoldingInfo old_info
         new_unf  = trimUnfolding old_unf  -- See Note [Preserve evaluatedness]
     in
@@ -320,15 +320,15 @@ tidyLetBndr :: TidyEnv         -- Knot-tied version for unfoldings
             -> Id -> (TidyEnv, Id)
 -- Used for local (non-top-level) let(rec)s
 -- Just like tidyIdBndr above, but with more IdInfo
-tidyLetBndr rec_tidy_env env@(tidy_env, var_env) id
-  = case tidyOccName tidy_env (getOccName id) of { (tidy_env', occ') ->
+tidyLetBndr rec_tidy_env env@(tidy_env, var_env) id''
+  = case tidyOccName tidy_env (getOccName id'') of { (tidy_env', occ') ->
     let
-        ty'      = tidyType env (idType id)
-        mult'    = tidyType env (idMult id)
-        name'    = mkInternalName (idUnique id) occ' noSrcSpan
-        details  = idDetails id
+        ty'      = tidyType env (idType id'')
+        mult'    = tidyType env (idMult id'')
+        name'    = mkInternalName (idUnique id'') occ' noSrcSpan
+        details  = idDetails id''
         id'      = mkLocalVar details name' mult' ty' new_info
-        var_env' = extendVarEnv var_env id id'
+        var_env' = extendVarEnv var_env id'' id'
 
         -- Note [Tidy IdInfo]
         -- We need to keep around any interesting strictness and
@@ -350,7 +350,7 @@ tidyLetBndr rec_tidy_env env@(tidy_env, var_env) id
         --
         -- Set inline-prag info so that we preserve it across
         -- separate compilation boundaries
-        old_info = idInfo id
+        old_info = idInfo id''
         new_info = vanillaIdInfo
                     `setOccInfo`        occInfo old_info
                     `setArityInfo`      arityInfo old_info
@@ -390,7 +390,7 @@ tidyNestedUnfolding tidy_env
   | otherwise = noUnfolding
 
   where
-    seqIt unf = seqUnfolding unf `seq` unf
+    seqIt unf' = seqUnfolding unf' `seq` unf'
 
 {-
 Note [Tidy IdInfo]

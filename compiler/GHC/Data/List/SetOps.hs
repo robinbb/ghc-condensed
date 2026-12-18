@@ -141,10 +141,10 @@ assocDefault deflt      list key = assocDefaultUsing (==) deflt list key
 assocUsing eq crash_msg list key = assocDefaultUsing eq (panic ("Failed in assoc: " ++ crash_msg)) list key
 
 assocMaybe alist key
-  = lookup alist
+  = lookup' alist
   where
-    lookup []             = Nothing
-    lookup ((tv,ty):rest) = if key == tv then Just ty else lookup rest
+    lookup' []             = Nothing
+    lookup' ((tv,ty):rest) = if key == tv then Just ty else lookup' rest
 
 {-
 ************************************************************************
@@ -159,9 +159,9 @@ hasNoDups :: (Eq a) => [a] -> Bool
 hasNoDups xs = f [] xs
   where
     f _           []     = True
-    f seen_so_far (x:xs) = if x `is_elem` seen_so_far
+    f seen_so_far (x:xs') = if x `is_elem` seen_so_far
                            then False
-                           else f (x:seen_so_far) xs
+                           else f (x:seen_so_far) xs'
 
     is_elem = isIn "hasNoDups"
 

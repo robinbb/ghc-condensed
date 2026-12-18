@@ -99,8 +99,8 @@ rookmoves c sq bd =
 moveLine :: Board -> Colour -> Square -> (Square->Square) -> ([Move]->a) -> [Move] -> a
 moveLine bd c sq inc cont = ml sq
         where
-        ml sq ms =
-                let sq' = inc sq in
+        ml sq'' ms =
+                let sq' = inc sq'' in
                 if onboard sq' then
                         case pieceAt bd sq' of
                         Nothing -> ml sq' (Move sq' Nothing Nothing : ms)

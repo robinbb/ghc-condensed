@@ -178,9 +178,9 @@ cantFindErrorX pkg_hidden_hint may_show_locations mod_or_interface (CantFindInst
      -- Unsafely coerce a unit id (i.e. an installed package component
      -- identifier) into a PackageId and see if it means anything.
            case cands of
-             (pkg:pkgs) ->
+             (pkg':pkgs) ->
               parens (text "This unit ID looks like the source package ID;" $$
-                      text "the real unit ID is" <+> quotes (ftext (unitIdFS (unitId pkg))) $$
+                      text "the real unit ID is" <+> quotes (ftext (unitIdFS (unitId pkg'))) $$
                      (if null pkgs then empty
                                   else text "and" <+> int (length pkgs) <+> text "other candidate" <> plural pkgs))
              -- Todo: also check if it looks like a package name!
@@ -208,31 +208,31 @@ cantFindErrorX pkg_hidden_hint may_show_locations mod_or_interface (CantFindInst
           -- NB: Prefer the *original* location, and then reexports, and then
           -- package flags when making suggestions.  ToDo: if the original package
           -- also has a reexport, prefer that one
-          pp_sugg (SuggestVisible m mod o) = ppr m <+> provenance o
+          pp_sugg (SuggestVisible m mod' o) = ppr m <+> provenance o
             where provenance (ModHidden {}) = empty
                   provenance (ModUnusable _) = empty
                   provenance (ModOrigin{ fromOrigUnit = e,
                                          fromExposedReexport = res,
                                          fromPackageFlag = f })
                     | Just True <- e
-                       = parens (text "from" <+> ppr (moduleUnit mod))
-                    | f && moduleName mod == m
-                       = parens (text "from" <+> ppr (moduleUnit mod))
+                       = parens (text "from" <+> ppr (moduleUnit mod'))
+                    | f && moduleName mod' == m
+                       = parens (text "from" <+> ppr (moduleUnit mod'))
                     | (pkg:_) <- res
                        = parens (text "from" <+> ppr (mkUnit pkg)
-                          <> comma <+> text "reexporting" <+> ppr mod)
+                          <> comma <+> text "reexporting" <+> ppr mod')
                     | f
                        = parens (text "defined via package flags to be"
-                          <+> ppr mod)
+                          <+> ppr mod')
                     | otherwise = empty
-          pp_sugg (SuggestHidden m mod o) = ppr m <+> provenance o
+          pp_sugg (SuggestHidden m mod'' o) = ppr m <+> provenance o
             where provenance (ModHidden {}) =  empty
                   provenance (ModUnusable _) = empty
                   provenance (ModOrigin{ fromOrigUnit = e,
                                          fromHiddenReexport = rhs })
                     | Just False <- e
                        = parens (text "needs flag -package-id"
-                          <+> ppr (moduleUnit mod))
+                          <+> ppr (moduleUnit mod''))
                     | (pkg:_) <- rhs
                        = parens (text "needs flag -package-id"
                           <+> ppr (mkUnit pkg))
@@ -300,8 +300,8 @@ interfaceErrorDiagnostic opts = \ case
     missingDeclInInterface name relevant_tyThings
   Can'tFindInterface err looking_for ->
     hangNotEmpty (lookingForHerald looking_for) 2 (missingInterfaceErrorDiagnostic opts err)
-  CircularImport mod ->
-    text "Circular imports: module" <+> quotes (ppr mod)
+  CircularImport mod' ->
+    text "Circular imports: module" <+> quotes (ppr mod')
     <+> text "depends on itself"
 
   MissingKnownKey1 key -> hang (text "Could not find known key" <+> quotes (pprKnownKey key))
@@ -356,8 +356,8 @@ lookingForHerald looking_for =
     case looking_for of
       LookingForName {} -> empty
       LookingForModule {} -> empty
-      LookingForHiBoot mod ->
-        text "Could not find hi-boot interface for" <+> quotes (ppr mod) <> colon
+      LookingForHiBoot mod' ->
+        text "Could not find hi-boot interface for" <+> quotes (ppr mod') <> colon
       LookingForSig sig ->
         text "Could not find interface file for signature" <+> quotes (ppr sig) <> colon
 
@@ -412,8 +412,8 @@ dynamicHashMismatchError wanted_mod loc  =
 
 homeModError :: InstalledModule -> ModLocation -> SDoc
 -- See Note [Home module load error]
-homeModError mod location
-  = text "attempting to use module " <> quotes (ppr mod)
+homeModError mod' location
+  = text "attempting to use module " <> quotes (ppr mod')
     <> (case ml_hs_file location of
            Just file -> space <> parens (text file)
            Nothing   -> empty)
@@ -433,7 +433,7 @@ missingDeclInInterface name things =
            2 (vcat (map ppr things))
 
 badSourceImport :: Module -> SDoc
-badSourceImport mod
+badSourceImport mod'
   = hang (text "You cannot {-# SOURCE #-} import a module from another package")
-       2 (text "but" <+> quotes (ppr mod) <+> text "is from package"
-          <+> quotes (ppr (moduleUnit mod)))
+       2 (text "but" <+> quotes (ppr mod') <+> text "is from package"
+          <+> quotes (ppr (moduleUnit mod')))

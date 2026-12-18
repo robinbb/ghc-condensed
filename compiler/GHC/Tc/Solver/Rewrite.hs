@@ -602,15 +602,15 @@ rewrite_args orig_binders
 -- therefore we can avoid tracking a lifting context.
 rewrite_args_fast :: [Type] -> RewriteM ArgsReductions
 rewrite_args_fast orig_tys
-  = fmap finish (iterate orig_tys)
+  = fmap finish (iterate' orig_tys)
   where
 
-    iterate :: [Type] -> RewriteM Reductions
-    iterate (ty : tys) = do
+    iterate' :: [Type] -> RewriteM Reductions
+    iterate' (ty : tys) = do
       Reduction  co  xi  <- rewrite_one ty
-      Reductions cos xis <- iterate tys
-      pure $ Reductions (co : cos) (xi : xis)
-    iterate [] = pure $ Reductions [] []
+      Reductions cos' xis <- iterate' tys
+      pure $ Reductions (co : cos') (xi : xis)
+    iterate' [] = pure $ Reductions [] []
 
     {-# INLINE finish #-}
     finish :: Reductions -> ArgsReductions
@@ -640,8 +640,8 @@ rewrite_args_slow binders inner_ki fvs roles tys
 
     rw Phantom ty
     -- See Note [Phantoms in the rewriter]
-      = do { ty <- liftTcS $ zonkTcType ty
-           ; return $! mkReflRedn Phantom ty }
+      = do { ty' <- liftTcS $ zonkTcType ty
+           ; return $! mkReflRedn Phantom ty' }
 
 ------------------
 rewrite_one :: TcType -> RewriteM Reduction
@@ -1052,7 +1052,7 @@ rewrite_exact_fam_app_step tc tys
         -- That didn't work. So reduce the arguments, in STEP 2.
     do { eq_rel <- getEqRel
           -- checking eq_rel == NomEq saves ~0.5% in T9872a
-       ; ArgsReductions (Reductions cos xis) kind_co <-
+       ; ArgsReductions (Reductions cos' xis) kind_co <-
             if eq_rel == NomEq
             then rewrite_args_tc tc Nothing tys
             else setEqRel NomEq $
@@ -1073,7 +1073,7 @@ rewrite_exact_fam_app_step tc tys
          --   full_co = F co_1 ... co_n ;; fam_co
        ; let
            role    = eqRelRole eq_rel
-           args_co = mkTyConAppCo role tc cos
+           args_co = mkTyConAppCo role tc cos'
        ;  let
             -- Compose the argument reductions with the given reduction, then homogenise
             redn_args_and_then :: Reduction -> Reduction
@@ -1103,8 +1103,8 @@ rewrite_exact_fam_app_step tc tys
              where
                redn            = mkReduction (ctEvCoercion inert_ev) inert_rhs
                inert_role      = eqRelRole inert_eq_rel
-               role            = eqRelRole eq_rel
-               downgraded_redn = downgradeRedn role inert_role redn
+               role'            = eqRelRole eq_rel
+               downgraded_redn = downgradeRedn role' inert_role redn
 
          ; _ ->
 
@@ -1664,10 +1664,10 @@ checkZappedRedn :: DynFlags -> UnivCoDeps -> Role -> TcType -> Reduction -> TcS 
 checkZappedRedn dflags deps r lhs_ty (Reduction co xi)
   = do { -- Zonk to handle metavariables that the rewriter looked through.
          -- See (F0) in Note [Rewriting].
-         lhs_ty <- zonkTcType lhs_ty
-       ; co     <- zonkCo co
+         lhs_ty' <- zonkTcType lhs_ty
+       ; co'     <- zonkCo co
 
-       ; let (Pair co_lhs co_rhs, co_role) = coercionKindRole co
+       ; let (Pair co_lhs co_rhs, co_role) = coercionKindRole co'
 
              checkEq :: Outputable a => (a -> a -> Bool) -> SDoc -> a -> a -> Maybe SDoc
              checkEq eq what expected actual
@@ -1683,15 +1683,15 @@ checkZappedRedn dflags deps r lhs_ty (Reduction co xi)
              -- stored in the 'UnivCo' we are about to build.
              deep_deps =
                 univCoDepsDeepCoVars deps
-                  `unionVarSet` coVarsOfTypes [lhs_ty, xi]
-             co_cvs = coVarsOfCo co
+                  `unionVarSet` coVarsOfTypes [lhs_ty', xi]
+             co_cvs = coVarsOfCo co'
 
-             (_warns, lint_errs) = lintTcCoercion (initLintConfig dflags []) co
+             (_warns, lint_errs) = lintTcCoercion (initLintConfig dflags []) co'
 
              errs =
               catMaybes
                 -- (ZapCheck1): the coercion proves what we want it to prove.
-                [ checkEq eqType (text "LHS")  lhs_ty co_lhs
+                [ checkEq eqType (text "LHS")  lhs_ty' co_lhs
                 , checkEq eqType (text "RHS")  xi     co_rhs
                 , checkEq (==)   (text "role") r      co_role
 
@@ -1715,7 +1715,7 @@ checkZappedRedn dflags deps r lhs_ty (Reduction co xi)
        ; case errs of
            []  -> return ()
            _:_ -> pprPanic "checkZappedRedn" $
-                    vcat [ text "  co:" <+> ppr co
+                    vcat [ text "  co:" <+> ppr co'
                          , text "deps:" <+> ppr deps
                          , vcat errs
                          ]
@@ -1872,10 +1872,10 @@ rewrite_tyvar2 tv fr@(_, eq_rel)
        ; case lookupDVarEnv ieqs tv of
            Just equal_ct_list
              | Just ct <- find can_rewrite equal_ct_list
-             , EqCt { eq_ev = ctev, eq_lhs = TyVarLHS tv
+             , EqCt { eq_ev = ctev, eq_lhs = TyVarLHS tv'
                     , eq_rhs = rhs_ty, eq_eq_rel = ct_eq_rel } <- ct
              -> do { traceRewriteM "Following inert tyvar" $
-                        vcat [ ppr tv <+> equals <+> ppr rhs_ty
+                        vcat [ ppr tv' <+> equals <+> ppr rhs_ty
                              , ppr ctev ]
                    ; recordRewriter ctev
                          -- See Note [Wanteds rewrite Wanteds: rewriter-sets]
@@ -1935,20 +1935,20 @@ the new story.
 -- | Like 'splitPiTys'' but comes with a 'Bool' which is 'True' iff there is at
 -- least one named binder.
 split_pi_tys' :: Type -> ([PiTyBinder], Type, Bool)
-split_pi_tys' ty = split ty ty
+split_pi_tys' ty = split' ty ty
   where
      -- put common cases first
-  split _       (ForAllTy b res) = let -- This bang is necessary lest we see rather
+  split' _       (ForAllTy b res) = let -- This bang is necessary lest we see rather
                                        -- terrible reboxing, as noted in #19102.
-                                       !(bs, ty, _) = split res res
-                                   in  (Named b : bs, ty, True)
-  split _       (FunTy { ft_af = af, ft_mult = w, ft_arg = arg, ft_res = res })
+                                       !(bs, ty'', _) = split' res res
+                                   in  (Named b : bs, ty'', True)
+  split' _       (FunTy { ft_af = af, ft_mult = w, ft_arg = arg, ft_res = res })
                                  = let -- See #19102
-                                       !(bs, ty, named) = split res res
-                                   in  (Anon (mkScaled w arg) af : bs, ty, named)
+                                       !(bs, ty1, named) = split' res res
+                                   in  (Anon (mkScaled w arg) af : bs, ty1, named)
 
-  split orig_ty ty | Just ty' <- coreView ty = split orig_ty ty'
-  split orig_ty _                = ([], orig_ty, False)
+  split' orig_ty ty2 | Just ty' <- coreView ty2 = split' orig_ty ty'
+  split' orig_ty _                = ([], orig_ty, False)
 {-# INLINE split_pi_tys' #-}
 
 -- | Like 'tyConBindersPiTyBinders' but you also get a 'Bool' which is true iff

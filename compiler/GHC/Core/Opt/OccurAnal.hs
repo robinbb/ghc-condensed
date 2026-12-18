@@ -163,8 +163,8 @@ occurAnalysePgm this_mod opts imp_rules binds
 
     go :: [CoreBind] -> OccEnv -> WithUsageDetails [CoreBind]
     go []           _   = WUD initial_uds []
-    go (bind:binds) env = occAnalBind env TopLevel
-                           imp_rule_edges bind (go binds) (++)
+    go (bind:binds') env = occAnalBind env TopLevel
+                           imp_rule_edges bind (go binds') (++)
 
 {- *********************************************************************
 *                                                                      *
@@ -201,7 +201,7 @@ impRulesActiveFvs :: (ActivationGhc -> Bool) -> VarSet
 impRulesActiveFvs is_active bndr_set vs
   = foldr add emptyVarSet vs `intersectVarSet` bndr_set
   where
-    add (act,vs) acc | is_active act = vs `unionVarSet` acc
+    add (act,vs') acc | is_active act = vs' `unionVarSet` acc
                      | otherwise     = acc
 
 {- Note [IMP-RULES: local rules for imported functions]
@@ -1084,9 +1084,9 @@ occAnalBind
 {-# INLINE occAnalBind #-}
 
 occAnalBind env lvl ire (Rec pairs) thing_inside combine
-  = addInScopeList env (map fst pairs) $ \env ->
-    let WUD body_uds body'  = thing_inside env
-        WUD bind_uds binds' = occAnalRecBind env lvl ire pairs body_uds
+  = addInScopeList env (map fst pairs) $ \env' ->
+    let WUD body_uds body'  = thing_inside env'
+        WUD bind_uds binds' = occAnalRecBind env' lvl ire pairs body_uds
     in WUD bind_uds (combine binds' body')
 
 occAnalBind !env lvl ire (NonRec bndr rhs) thing_inside combine
@@ -1104,8 +1104,8 @@ occAnalBind !env lvl ire (NonRec bndr rhs) thing_inside combine
         -- Now analyse the body, adding the join point
         -- into the environment with addJoinPoint
         env_body = addLocalLet env lvl bndr
-        !(WUD body_uds (occ, body)) = occAnalNonRecBody env_body bndr' $ \env ->
-                                      thing_inside (addJoinPoint env bndr' rhs_uds)
+        !(WUD body_uds (occ, body)) = occAnalNonRecBody env_body bndr' $ \env' ->
+                                      thing_inside (addJoinPoint env' bndr' rhs_uds)
     in
     if isDeadOcc occ && oa_can_drop (occ_opts env) bndr  -- Drop dead code; see Note [Dead code]
     then WUD body_uds body
@@ -1134,8 +1134,8 @@ occAnalNonRecBody :: OccEnv -> Id
                   -> (OccEnv -> WithUsageDetails r)  -- Scope of the bind
                   -> (WithUsageDetails (OccInfo, r))
 occAnalNonRecBody env bndr thing_inside
-  = addInScopeOne env bndr $ \env ->
-    let !(WUD inner_uds res) = thing_inside env
+  = addInScopeOne env bndr $ \env' ->
+    let !(WUD inner_uds res) = thing_inside env'
         !occ = lookupLetOccInfo inner_uds bndr
     in WUD inner_uds (occ, res)
 
@@ -1532,10 +1532,10 @@ loopBreakNodes depth weak_fvs nodes binds
     go []         = binds
     go (scc:sccs) = loop_break_scc scc (go sccs)
 
-    loop_break_scc scc binds
+    loop_break_scc scc binds'
       = case scc of
-          AcyclicSCC node  -> nodeBinding (mk_non_loop_breaker weak_fvs) node : binds
-          CyclicSCC nodes  -> reOrderNodes depth weak_fvs nodes binds
+          AcyclicSCC node  -> nodeBinding (mk_non_loop_breaker weak_fvs) node : binds'
+          CyclicSCC nodes'  -> reOrderNodes depth weak_fvs nodes' binds'
 
 ----------------------------------
 reOrderNodes :: Int -> VarSet -> [LoopBreakerNode] -> [Binding] -> [Binding]
@@ -2036,7 +2036,7 @@ nodeScore !env new_bndr lb_deps
 
   where
     mk_score :: Int -> NodeScore
-    mk_score rank = (rank, rhs_size, is_lb)
+    mk_score rank' = (rank', rhs_size, is_lb)
 
     -- is_lb: see Note [Loop breakers, node scoring, and stability]
     is_lb = isStrongLoopBreaker (idOccInfo old_bndr)
@@ -2081,25 +2081,25 @@ cheapExprSize :: CoreExpr -> Int
 cheapExprSize e
   = go 0 e
   where
-    go n e | n >= maxExprSize = n
-           | otherwise        = go1 n e
+    go n e' | n >= maxExprSize = n
+           | otherwise        = go1 n e'
 
     go1 n (Var {})        = n+1
     go1 n (Lit {})        = n+1
     go1 n (Type {})       = n
     go1 n (Coercion {})   = n
-    go1 n (Tick _ e)      = go1 n e
-    go1 n (Cast e _)      = go1 n e
+    go1 n (Tick _ e'')      = go1 n e''
+    go1 n (Cast e1 _)      = go1 n e1
     go1 n (App f a)       = go (go1 n f) a
-    go1 n (Lam b e)
-      | isTyVar b         = go1 n e
-      | otherwise         = go (n+1) e
-    go1 n (Let b e)       = gos (go1 n e) (rhssOfBind b)
-    go1 n (Case e _ _ as) = gos (go1 n e) (rhssOfAlts as)
+    go1 n (Lam b e2)
+      | isTyVar b         = go1 n e2
+      | otherwise         = go (n+1) e2
+    go1 n (Let b e3)       = gos (go1 n e3) (rhssOfBind b)
+    go1 n (Case e4 _ _ as) = gos (go1 n e4) (rhssOfAlts as)
 
     gos n [] = n
-    gos n (e:es) | n >= maxExprSize = n
-                 | otherwise        = gos (go1 n e) es
+    gos n (e5:es) | n >= maxExprSize = n
+                 | otherwise        = gos (go1 n e5) es
 
 betterLB :: NodeScore -> NodeScore -> Bool
 -- If  n1 `betterLB` n2  then choose n1 as the loop breaker
@@ -2309,9 +2309,9 @@ occ_anal_lam_tail env expr@(Lam {})
   = go env [] expr
   where
     go :: OccEnv -> [Var] -> CoreExpr -> WithUsageDetails CoreExpr
-    go env rev_bndrs (Lam bndr body)
+    go env'' rev_bndrs (Lam bndr body)
       | isTyVar bndr
-      = go env (bndr:rev_bndrs) body
+      = go env'' (bndr:rev_bndrs) body
               -- Important: Unlike a value binder, do not modify occ_encl
               -- to OccVanilla, so that with a RHS like
               --   \(@ x) -> K @x (f @x)
@@ -2320,22 +2320,22 @@ occ_anal_lam_tail env expr@(Lam {})
 
       | otherwise
       = let (env_one_shots', bndr')
-              = case occ_one_shots env of
+              = case occ_one_shots env'' of
                   []         -> ([],  bndr)
                   (os : oss) -> (oss, updOneShotInfo bndr os)
                   -- Use updOneShotInfo, not setOneShotInfo, as pre-existing
                   -- one-shot info might be better than what we can infer, e.g.
                   -- due to explicit use of the magic 'oneShot' function.
                   -- See Note [oneShot magic]
-            env' = env { occ_encl = OccVanilla, occ_one_shots = env_one_shots' }
+            env' = env'' { occ_encl = OccVanilla, occ_one_shots = env_one_shots' }
          in go env' (bndr':rev_bndrs) body
 
-    go env rev_bndrs body
-      = addInScope env rev_bndrs $ \env ->
-        let !(WUD usage body') = occ_anal_lam_tail env body
+    go env1 rev_bndrs body
+      = addInScope env1 rev_bndrs $ \env2 ->
+        let !(WUD usage body') = occ_anal_lam_tail env2 body
             -- See Note [Strictness in the occurrence analyser]
-            wrap_lam !body !bndr = let !bndr' = tagLamBinder usage bndr
-                                   in Lam bndr' body
+            wrap_lam !body'' !bndr = let !bndr' = tagLamBinder usage bndr
+                                   in Lam bndr' body''
         in WUD (usage `addLamCoVarOccs` rev_bndrs)
                (foldl' wrap_lam body' rev_bndrs)
 
@@ -2395,15 +2395,15 @@ occAnalUnfolding :: OccEnv
 -- discard a non-stable one altogether and return empty usage details.
 occAnalUnfolding !env unf
   = case unf of
-      unf@(CoreUnfolding { uf_tmpl = rhs, uf_src = src })
+      unf''@(CoreUnfolding { uf_tmpl = rhs, uf_src = src })
         | isStableSource src ->
             let
               WTUD (TUD rhs_ja uds) rhs' = occAnalLamTail env rhs
-              unf' = unf { uf_tmpl = rhs' }
+              unf' = unf'' { uf_tmpl = rhs' }
             in WTUD (TUD rhs_ja (markAllMany uds)) unf'
               -- markAllMany: see Note [Occurrences in stable unfoldings and RULES]
 
-        | otherwise -> WTUD (TUD 0 emptyDetails) unf
+        | otherwise -> WTUD (TUD 0 emptyDetails) unf''
               -- For non-Stable unfoldings we leave them undisturbed, but
               -- don't count their usage because the simplifier will discard them.
               -- We leave them undisturbed because nodeScore uses their size info
@@ -2411,14 +2411,14 @@ occAnalUnfolding !env unf
               -- expressions in the tree because all the variables that were in
               -- scope remain in scope; there is no cloning etc.
 
-      unf@(DFunUnfolding { df_bndrs = bndrs, df_args = args })
-        -> let WUD uds args' = addInScopeList env bndrs $ \ env ->
-                               occAnalList env args
-           in WTUD (TUD 0 uds) (unf { df_args = args' })
+      unf1@(DFunUnfolding { df_bndrs = bndrs, df_args = args })
+        -> let WUD uds args' = addInScopeList env bndrs $ \ env' ->
+                               occAnalList env' args
+           in WTUD (TUD 0 uds) (unf1 { df_args = args' })
               -- No need to use tagLamBinders because we
               -- never inline DFuns so the occ-info on binders doesn't matter
 
-      unf -> WTUD (TUD 0 emptyDetails) unf
+      unf2 -> WTUD (TUD 0 emptyDetails) unf2
 
 occAnalRule :: OccEnv
              -> CoreRule
@@ -2430,12 +2430,12 @@ occAnalRule env rule@(Rule { ru_bndrs = bndrs, ru_args = args, ru_rhs = rhs })
   where
     rule' = rule { ru_args = args', ru_rhs = rhs' }
 
-    WUD lhs_uds args' = addInScopeList env bndrs $ \env ->
-                        occAnalList env args
+    WUD lhs_uds args' = addInScopeList env bndrs $ \env' ->
+                        occAnalList env' args
 
     lhs_uds' = markAllManyNonTail lhs_uds
-    WUD rhs_uds rhs' = addInScopeList env bndrs $ \env ->
-                       occAnal env rhs
+    WUD rhs_uds rhs' = addInScopeList env bndrs $ \env'' ->
+                       occAnal env'' rhs
                           -- Note [Rules are extra RHSs]
                           -- Note [Rule dependency info]
     rhs_uds' = markAllMany rhs_uds
@@ -2680,13 +2680,13 @@ occAnal env (Case scrut bndr ty alts)
       WUD scrut_usage scrut' = occAnal (setScrutCtxt env alts) scrut
 
       WUD alts_usage (tagged_bndr, alts')
-         = addInScopeOne env bndr $ \env ->
+         = addInScopeOne env bndr $ \env' ->
            let alt_env = addBndrSwap scrut' bndr $
-                         setTailCtxt env  -- Kill off OccRhs
-               WUD alts_usage alts' = do_alts alt_env alts
-               !tagged_bndr = tagLamBinder alts_usage bndr
+                         setTailCtxt env'  -- Kill off OccRhs
+               WUD alts_usage' alts'' = do_alts alt_env alts
+               !tagged_bndr' = tagLamBinder alts_usage' bndr
                -- See Note [Strictness in the occurrence analyser]
-           in WUD alts_usage (tagged_bndr, alts')
+           in WUD alts_usage' (tagged_bndr', alts'')
 
       total_usage = markAllNonTail scrut_usage `andUDs` alts_usage
                     -- Alts can have tail calls, but the scrutinee can't
@@ -2695,14 +2695,14 @@ occAnal env (Case scrut bndr ty alts)
   where
     do_alts :: OccEnv -> [CoreAlt] -> WithUsageDetails [CoreAlt]
     do_alts _   []         = WUD emptyDetails []
-    do_alts env (alt:alts) = WUD (uds1 `orUDs` uds2) (alt':alts')
+    do_alts env'' (alt:alts1) = WUD (uds1 `orUDs` uds2) (alt':alts')
       where
-        WUD uds1 alt'  = do_alt  env alt
-        WUD uds2 alts' = do_alts env alts
+        WUD uds1 alt'  = do_alt  env'' alt
+        WUD uds2 alts' = do_alts env'' alts1
 
-    do_alt !env (Alt con bndrs rhs)
-      = addInScopeList env bndrs $ \ env ->
-        let WUD rhs_usage rhs' = occAnal env rhs
+    do_alt !env1 (Alt con bndrs rhs)
+      = addInScopeList env1 bndrs $ \ env2 ->
+        let WUD rhs_usage rhs' = occAnal env2 rhs
             !tagged_bndrs = tagLamBinders rhs_usage bndrs
                            -- See Note [Strictness in the occurrence analyser]
         in                 -- See Note [Binders in case alternatives]
@@ -2711,7 +2711,7 @@ occAnal env (Case scrut bndr ty alts)
 occAnal env (Let bind body)
   -- TODO: Would be nice to use a strict version of mkLets here
   = occAnalBind env NotTopLevel noImpRuleEdges bind
-                (\env -> occAnal env body) mkLets
+                (\env' -> occAnal env' body) mkLets
 
 occAnalArgs :: OccEnv -> CoreExpr -> [CoreExpr]
             -> [OneShots]  -- Very commonly empty, notably prior to dmd anal
@@ -2730,20 +2730,20 @@ occAnalArgs env fun args one_shots
     encl | Var f <- fun, isDeadEndSig (idDmdSig f) = OccScrut
          | otherwise                               = OccVanilla
 
-    go uds fun [] _ = WUD (markAllNonTail uds) fun
+    go uds fun' [] _ = WUD (markAllNonTail uds) fun'
        -- markAllNonTail: calls in arguments are not tail calls!
 
-    go uds fun (arg:args) one_shots
-      = go (uds `andUDs` arg_uds) (fun `App` arg') args one_shots'
+    go uds fun'' (arg:args') one_shots''
+      = go (uds `andUDs` arg_uds) (fun'' `App` arg') args' one_shots'
       where
         !(WUD arg_uds arg') = occAnal arg_env arg
         !(arg_env, one_shots')
             | isTypeArg arg
-            = (env_args, one_shots)
+            = (env_args, one_shots'')
             | otherwise
-            = case one_shots of
+            = case one_shots'' of
                 []                -> (env_args, []) -- Fast path; one_shots is often empty
-                (os : one_shots') -> (setOneShots os env_args, one_shots')
+                (os : one_shots''') -> (setOneShots os env_args, one_shots''')
 
 {-
 Applications are dealt with specially because we want
@@ -2860,18 +2860,18 @@ occAnalApp env (fun, args, ticks)
     !(WUD fun_uds fun')  = go_fun env fun args
 
     -- See (A2) in Note [occAnal for applications]
-    go_fun env (Lam bndr body) (_ : args)
-      = addInScopeOne env bndr $ \ env' ->
-        let !(WUD body_uds body') = go_fun env' body args
+    go_fun env'' (Lam bndr body) (_ : args')
+      = addInScopeOne env'' bndr $ \ env' ->
+        let !(WUD body_uds body') = go_fun env' body args'
             !bndr' = tagLamBinder body_uds bndr
         in WUD body_uds (Lam bndr' body')
-    go_fun env fun args
-      | null args
-      = occAnal env fun
+    go_fun env1 fun'' args''
+      | null args''
+      = occAnal env1 fun''
       | otherwise
-      = let !env' = addAppCtxt env args
-            !(WUD fun_uds fun') = occAnal env' fun
-        in WUD (markAllNonTail fun_uds) fun'
+      = let !env' = addAppCtxt env1 args''
+            !(WUD fun_uds' fun''') = occAnal env' fun''
+        in WUD (markAllNonTail fun_uds') fun'''
 
 addAppCtxt :: OccEnv -> [Arg CoreBndr] -> OccEnv
 -- See (A3) in Note [occAnal for applications]
@@ -3232,9 +3232,9 @@ extendOneShotsForJoinPoint is_rec join_arity rhs ctxt_one_shots
            Recursive    -> NoOneShotInfo
 
     go 0 _        = ctxt_one_shots
-    go n (Lam b rhs)
-      | isId b    = os : go (n-1) rhs
-      | otherwise =      go (n-1) rhs
+    go n (Lam b rhs')
+      | isId b    = os : go (n-1) rhs'
+      | otherwise =      go (n-1) rhs'
     go _ _        = []  -- Not enough lambdas.  This can legitimately happen.
                         -- e.g.    let j = case ... in j True
                         -- This will become an arity-1 join point after the
@@ -3299,17 +3299,17 @@ preprocess_env env@(OccEnv { occ_join_points = join_points
   where
     drop_shadowed_swaps :: OccEnv -> OccEnv
     -- See Note [The binder-swap substitution] (BS3)
-    drop_shadowed_swaps env@(OccEnv { occ_bs_env = swap_env })
+    drop_shadowed_swaps env'@(OccEnv { occ_bs_env = swap_env })
       | isEmptyVarEnv swap_env
-      = env
+      = env'
       | bs_rng_vars `intersectsVarSet` bndr_set
-      = env { occ_bs_env = emptyVarEnv, occ_bs_rng = emptyVarSet }
+      = env' { occ_bs_env = emptyVarEnv, occ_bs_rng = emptyVarSet }
       | otherwise
-      = env { occ_bs_env = swap_env `minusUFM` bndr_fm }
+      = env' { occ_bs_env = swap_env `minusUFM` bndr_fm }
 
     drop_shadowed_joins :: OccEnv -> OccEnv
     -- See Note [Occurrence analysis for join points] wrinkle2 (W1) and (W2)
-    drop_shadowed_joins env = env { occ_join_points = emptyVarEnv }
+    drop_shadowed_joins env'' = env'' { occ_join_points = emptyVarEnv }
 
     -- bad_joins is true if it would be wrong to push occ_join_points inwards
     --  (a) `bndrs` includes any of the occ_join_points
@@ -3334,9 +3334,9 @@ postprocess_uds bndrs bad_joins uds
     -- Add usage info for occ_join_points that we cannot push inwards
     -- because of shadowing
     -- See Note [Occurrence analysis for join points] wrinkle (W2)
-    add_bad_joins uds
-       | isEmptyVarEnv bad_joins = uds
-       | otherwise               = modifyUDEnv extend_with_bad_joins uds
+    add_bad_joins uds'
+       | isEmptyVarEnv bad_joins = uds'
+       | otherwise               = modifyUDEnv extend_with_bad_joins uds'
 
     extend_with_bad_joins :: OccInfoEnv -> OccInfoEnv
     extend_with_bad_joins env
@@ -3349,9 +3349,9 @@ postprocess_uds bndrs bad_joins uds
       | otherwise                  = env
 
 addLocalLet :: OccEnv -> TopLevelFlag -> Id -> OccEnv
-addLocalLet env@(OccEnv { occ_nested_lets = ids }) top_lvl id
+addLocalLet env@(OccEnv { occ_nested_lets = ids }) top_lvl id'
   | isTopLevel top_lvl = env
-  | otherwise          = env { occ_nested_lets = ids `extendVarSet` id }
+  | otherwise          = env { occ_nested_lets = ids `extendVarSet` id' }
 
 addJoinPoint :: OccEnv -> Id -> UsageDetails -> OccEnv
 addJoinPoint env@(OccEnv { occ_join_points = join_points, occ_nested_lets = nested_lets })
@@ -3380,8 +3380,8 @@ transClosureFV env
     (no_change, new_fv_list) = mapAccumL bump True (nonDetUFMToList env)
       -- It's OK to use nonDetUFMToList here because we'll forget the
       -- ordering by creating a new set with listToUFM
-    bump no_change (b,fvs)
-      | no_change_here = (no_change, (b,fvs))
+    bump no_change' (b,fvs)
+      | no_change_here = (no_change', (b,fvs))
       | otherwise      = (False,     (b,new_fvs))
       where
         (new_fvs, no_change_here) = extendFvs env fvs
@@ -3881,18 +3881,18 @@ combineJoinPointUDs (OccEnv { occ_nested_lets = nested_lets }) uds1 uds2
       | otherwise                          = andLocalOcc occ1 occ2
 
 mkOneOcc :: OccEnv -> Id -> InterestingCxt -> JoinArity -> UsageDetails
-mkOneOcc !env id int_cxt arity
-  | not (isLocalId id)
+mkOneOcc !env id' int_cxt arity
+  | not (isLocalId id')
   = emptyDetails
 
-  | Just join_uds <- lookupVarEnv (occ_join_points env) id
+  | Just join_uds <- lookupVarEnv (occ_join_points env) id'
   = -- See Note [Occurrence analysis for join points]
-    assertPpr (not (isEmptyVarEnv join_uds)) (ppr id) $
+    assertPpr (not (isEmptyVarEnv join_uds)) (ppr id') $
        -- We only put non-empty join-points into occ_join_points
-    mkSimpleDetails (extendVarEnv join_uds id occ)
+    mkSimpleDetails (extendVarEnv join_uds id' occ)
 
   | otherwise
-  = mkSimpleDetails (unitVarEnv id occ)
+  = mkSimpleDetails (unitVarEnv id' occ)
 
   where
     occ = OneOccL { lo_n_br = 1
@@ -3923,7 +3923,7 @@ addLamCoVarOccs :: UsageDetails -> [Var] -> UsageDetails
 addLamCoVarOccs uds bndrs
   = foldr add uds bndrs
   where
-    add bndr uds = uds `addManyOccs` coVarsOfType (varType bndr)
+    add bndr uds' = uds' `addManyOccs` coVarsOfType (varType bndr)
 
 emptyDetails :: UsageDetails
 emptyDetails = mkSimpleDetails emptyVarEnv
@@ -3965,10 +3965,10 @@ markAllNonTailIf True  ud = markAllNonTail ud
 markAllNonTailIf False ud = ud
 
 lookupTailCallInfo :: UsageDetails -> Id -> TailCallInfo
-lookupTailCallInfo uds id
+lookupTailCallInfo uds id'
   | UD { ud_z_tail = z_tail, ud_env = env } <- uds
-  , not (id `elemVarEnv` z_tail)
-  , Just occ <- lookupVarEnv env id
+  , not (id' `elemVarEnv` z_tail)
+  , Just occ <- lookupVarEnv env id'
   = localTailCallInfo occ
   | otherwise
   = NoTailCallInfo
@@ -4005,12 +4005,12 @@ lookupLetOccInfo :: UsageDetails -> Id -> OccInfo
 -- things.  Instead just give noOccInfo.
 -- NB: setBinderOcc will (rightly) erase any LoopBreaker info;
 --     we are about to re-generate it and it shouldn't be "sticky"
-lookupLetOccInfo ud id
- | isExportedId id = noOccInfo
- | otherwise       = lookupOccInfoByUnique ud (idUnique id)
+lookupLetOccInfo ud id'
+ | isExportedId id' = noOccInfo
+ | otherwise       = lookupOccInfoByUnique ud (idUnique id')
 
 lookupOccInfo :: UsageDetails -> Id -> OccInfo
-lookupOccInfo ud id = lookupOccInfoByUnique ud (idUnique id)
+lookupOccInfo ud id' = lookupOccInfoByUnique ud (idUnique id')
 
 lookupOccInfoByUnique :: UsageDetails -> Unique -> OccInfo
 lookupOccInfoByUnique (UD { ud_env       = env

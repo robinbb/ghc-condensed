@@ -152,7 +152,7 @@ jsLinkBinary finder_cache lc_cfg cfg logger tmpfs dflags unit_env hs_objs dep_un
   | otherwise = do
 
     -- additional objects to link are passed as FileOption ldInputs...
-    let cmdline_objs = [ f | FileOption _ f <- ldInputs dflags ]
+    let cmdline_objs = [ f' | FileOption _ f' <- ldInputs dflags ]
 
     -- cmdline objects: discriminate between the 3 kinds of objects we have
     let disc hss jss ccs = \case
@@ -483,37 +483,37 @@ computeLinkDependencies cfg unit_env link_spec finder_opts finder_cache ar_cache
 
   -- read transitive dependencies
   new_required_blocks_var <- newIORef []
-  let load_info mod = do
+  let load_info mod' = do
         -- Adapted from the tangled code in GHC.Linker.Loader.getLinkDeps.
-        linkable <- HUG.lookupHugByModule mod (ue_home_unit_graph unit_env) >>= \case
+        linkable <- HUG.lookupHugByModule mod' (ue_home_unit_graph unit_env) >>= \case
           Nothing ->
                 -- It's not in the HPT because we are in one shot mode,
                 -- so use the Finder to get a ModLocation...
               case ue_homeUnit unit_env of
-                Nothing -> pprPanic "getDeps: No home-unit: " (pprModule mod)
+                Nothing -> pprPanic "getDeps: No home-unit: " (pprModule mod')
                 Just home_unit -> do
-                    mb_stuff <- findHomeModule finder_cache finder_opts home_unit (moduleName mod)
+                    mb_stuff <- findHomeModule finder_cache finder_opts home_unit (moduleName mod')
                     case mb_stuff of
-                      Found loc mod -> found loc mod
-                      _ -> pprPanic "getDeps: Couldn't find home-module: " (pprModule mod)
+                      Found loc mod'' -> found loc mod''
+                      _ -> pprPanic "getDeps: Couldn't find home-module: " (pprModule mod')
                 where
-                    found loc mod = do {
-                      mb_lnk <- findObjectLinkableMaybe mod loc ;
+                    found loc mod1 = do {
+                      mb_lnk <- findObjectLinkableMaybe mod1 loc ;
                       case mb_lnk of {
-                          Nothing  -> pprPanic "getDeps: Couldn't find linkable for module: " (pprModule mod) ;
+                          Nothing  -> pprPanic "getDeps: Couldn't find linkable for module: " (pprModule mod1) ;
                           Just lnk -> pure lnk
                       }}
 
           Just mod_info -> case homeModInfoObject mod_info of
-            Nothing  -> pprPanic "getDeps: Couldn't find object file for home-module: " (pprModule mod)
+            Nothing  -> pprPanic "getDeps: Couldn't find object file for home-module: " (pprModule mod')
             Just lnk -> pure lnk
 
         -- load block infos from the object files
         (bis, req_b) <- loadObjBlockInfo (linkableObjs linkable)
         -- Store new required blocks in IORef
         modifyIORef new_required_blocks_var ((++) req_b)
-        case M.lookup mod bis of
-          Nothing -> pprPanic "getDeps: Didn't load any block info for home-module: " (pprModule mod)
+        case M.lookup mod' bis of
+          Nothing -> pprPanic "getDeps: Didn't load any block info for home-module: " (pprModule mod')
           Just bi -> pure bi
 
   -- required blocks have no dependencies, so don't have to use them as roots in
@@ -645,21 +645,21 @@ renderLinkerStats s =
     show_unit (UnitId fs) = unpackFS fs
 
     ps :: Map UnitId Word64
-    ps = M.fromListWith (+) . map (\(m,s) -> (moduleUnitId m,s)) $ bytes_per_mod
+    ps = M.fromListWith (+) . map (\(m,s') -> (moduleUnitId m,s')) $ bytes_per_mod
 
     pad :: Int -> String -> String
-    pad n t = let l = length t
-              in  if l < n then t <> replicate (n-l) ' ' else t
+    pad n' t = let l = length t
+              in  if l < n' then t <> replicate (n'-l) ' ' else t
 
     pkgMods :: [[(Module,Word64)]]
     pkgMods = groupBy ((==) `on` (moduleUnitId . fst)) bytes_per_mod
 
     showMod :: (Module, Word64) -> String
-    showMod (m,s) = pad 40 ("    " <> moduleStableString m <> ":") <> show s <> "\n"
+    showMod (m,s'') = pad 40 ("    " <> moduleStableString m <> ":") <> show s'' <> "\n"
 
     package_stats :: String
     package_stats = "code size summary per package (in bytes):\n\n"
-                     <> concatMap (\(p,s) -> pad 25 (show_unit p <> ":") <> show s <> "\n") (M.toList ps)
+                     <> concatMap (\(p,s1) -> pad 25 (show_unit p <> ":") <> show s1 <> "\n") (M.toList ps)
 
     module_stats :: String
     module_stats = "code size per module (in bytes):\n\n" <> unlines (map (concatMap showMod) pkgMods)
@@ -858,12 +858,12 @@ getDeps init_infos load_info root_funs root_blocks = traverse_funs init_infos S.
     --
     --  4. back to 1
 
-    lookup_info infos mod = case M.lookup mod infos of
+    lookup_info infos mod' = case M.lookup mod' infos of
       Just info -> pure (infos, lbi_info info)
       Nothing   -> do
         -- load info and update cache with it
-        info <- load_info mod
-        pure (M.insert mod info infos, lbi_info info)
+        info <- load_info mod'
+        pure (M.insert mod' info infos, lbi_info info)
 
     traverse_blocks
       :: Map Module LocatedBlockInfo
@@ -873,12 +873,12 @@ getDeps init_infos load_info root_funs root_blocks = traverse_funs init_infos S.
     traverse_blocks infos result open = case S.minView open of
       Nothing -> return (infos, result)
       Just (ref, open') -> do
-          let mod = block_ref_mod ref
-          !(infos',info) <- lookup_info infos mod
+          let mod'' = block_ref_mod ref
+          !(infos',info) <- lookup_info infos mod''
           let block =  bi_block_deps info ! block_ref_idx ref
               result' = S.insert ref result
               to_block_ref i = BlockRef
-                                { block_ref_mod = mod
+                                { block_ref_mod = mod''
                                 , block_ref_idx = i
                                 }
           traverse_funs infos' result'
@@ -893,21 +893,21 @@ getDeps init_infos load_info root_funs root_blocks = traverse_funs init_infos S.
       -> IO (Map Module LocatedBlockInfo, Set BlockRef)
     traverse_funs infos result open = \case
       []     -> traverse_blocks infos result open
-      (f:fs) -> do
-        let mod = funModule f
+      (f':fs) -> do
+        let mod1 = funModule f'
         -- lookup module block info for the module that exports the function
-        !(infos',info) <- lookup_info infos mod
+        !(infos',info) <- lookup_info infos mod1
         -- lookup block index associated to the function in the block info
-        case M.lookup f (bi_exports info) of
-          Nothing  -> pprPanic "exported function not found: " $ ppr f
+        case M.lookup f' (bi_exports info) of
+          Nothing  -> pprPanic "exported function not found: " $ ppr f'
           Just idx -> do
             let fun_block_ref = BlockRef
-                   { block_ref_mod = mod
+                   { block_ref_mod = mod1
                    , block_ref_idx = idx
                    }
             -- always add the module "global block" when we link a module
             let global_block_ref = BlockRef
-                   { block_ref_mod = mod
+                   { block_ref_mod = mod1
                    , block_ref_idx = 0
                    }
             traverse_funs infos' result (addOpen result open [fun_block_ref,global_block_ref]) fs
@@ -937,9 +937,9 @@ collectModuleCodes ar_cache link_plan = do
                       map (\ref -> (block_ref_mod ref, IS.singleton (block_ref_idx ref))) (S.toList blocks)
 
   -- load blocks
-  forM (M.toList module_blocks) $ \(mod,bids) -> do
-    case M.lookup mod block_info of
-      Nothing  -> pprPanic "collectModuleCodes: couldn't find block info for module" (ppr mod)
+  forM (M.toList module_blocks) $ \(mod',bids) -> do
+    case M.lookup mod' block_info of
+      Nothing  -> pprPanic "collectModuleCodes: couldn't find block info for module" (ppr mod')
       Just lbi -> extractBlocks ar_cache lbi bids
 
 extractBlocks :: ArchiveCache -> LocatedBlockInfo -> BlockIds -> IO ModuleCode
@@ -949,19 +949,19 @@ extractBlocks ar_state lbi blocks = do
       us <- readObjectBlocks fp blocks
       pure (collectCode us)
     ArchiveFile a -> do
-      obj <- readArObject ar_state mod a
+      obj <- readArObject ar_state mod' a
       us <- getObjectBlocks obj blocks
       pure (collectCode us)
     InMemory _n obj -> do
       us <- getObjectBlocks obj blocks
       pure (collectCode us)
   where
-    mod           = bi_module (lbi_info lbi)
+    mod'           = bi_module (lbi_info lbi)
     newline       = BC.pack "\n"
     mk_exports    = mconcat . intersperse newline . filter (not . BS.null) . map oiRaw
     mk_js_code    = mconcat . map oiStat
     collectCode l = ModuleCode
-                      { mc_module   = mod
+                      { mc_module   = mod'
                       , mc_js_code  = mk_js_code l
                       , mc_exports  = mk_exports l
                       , mc_closures = concatMap oiClInfo l
@@ -982,14 +982,14 @@ loadArchive ar_cache ar_file = do
 
 
 readArObject :: ArchiveCache -> Module -> FilePath -> IO Object
-readArObject ar_cache mod ar_file = do
+readArObject ar_cache mod' ar_file = do
   Ar.Archive entries <- loadArchive ar_cache ar_file
 
   -- look for the right object in archive
   let go_entries = \case
         -- XXX this shouldn't be an exception probably
         [] -> panic $ "could not find object for module "
-                      ++ moduleNameString (moduleName mod)
+                      ++ moduleNameString (moduleName mod')
                       ++ " in "
                       ++ ar_file
 
@@ -999,7 +999,7 @@ readArObject ar_cache mod ar_file = do
           getObjectHeader bh >>= \case
             Left _         -> go_entries es -- not a valid object entry
             Right mod_name
-              | mod_name /= moduleName mod
+              | mod_name /= moduleName mod'
               -> go_entries es -- not the module we're looking for
               | otherwise
               -> getObjectBody bh mod_name -- found it
@@ -1075,17 +1075,17 @@ mkInternalFuns = mkExportedFuns ghcInternalUnitId
 -- | Given a @UnitId@, a module name, and a set of symbols in the module,
 -- package these into an @ExportedFun@.
 mkExportedFuns :: UnitId -> FastString -> [FastString] -> [ExportedFun]
-mkExportedFuns uid mod_name symbols = mkExportedModFuns mod names
+mkExportedFuns uid mod_name symbols = mkExportedModFuns mod' names
   where
-    mod        = mkModule (RealUnit (Definite uid)) (mkModuleNameFS mod_name)
-    names      = map (mkJsSymbol True mod) symbols
+    mod'        = mkModule (RealUnit (Definite uid)) (mkModuleNameFS mod_name)
+    names      = map (mkJsSymbol True mod') symbols
 
 -- | Given a @Module@ and a set of symbols in the module, package these into an
 -- @ExportedFun@.
 mkExportedModFuns :: Module -> [FastString] -> [ExportedFun]
-mkExportedModFuns mod symbols = map mk_fun symbols
+mkExportedModFuns mod' symbols = map mk_fun symbols
   where
-    mk_fun sym = ExportedFun mod (LexicalFastString sym)
+    mk_fun sym = ExportedFun mod' (LexicalFastString sym)
 
 -- | read all dependency data from the to-be-linked files
 loadObjBlockInfo
@@ -1232,10 +1232,10 @@ nubStaticInfo = go emptyUniqSet
       (x:xs) ->
         -- only match on siVar. There is no reason for the initializing value to
         -- be different for the same global name.
-        let name = siVar x
-        in if elementOfUniqSet name us
+        let name' = siVar x
+        in if elementOfUniqSet name' us
           then go us xs
-          else x : go (addOneToUniqSet us name) xs
+          else x : go (addOneToUniqSet us name') xs
 
 -- | Initialize a global object.
 --
@@ -1244,18 +1244,18 @@ staticInitStat :: StaticInfo -> JS.JStat
 staticInitStat (StaticInfo i sv mcc) =
   jStgStatToJS $
   case sv of
-    (StaticApp k app args) -> appS
+    (StaticApp k app' args') -> appS
                               (if k == SAKThunk then hdStcStr else hdStiStr)
                               $ add_cc_arg
                                 [ global i
-                                , global app
-                                , jsStaticArgs args
+                                , global app'
+                                , jsStaticArgs args'
                                 ]
 
-    StaticList args mt     -> appS hdStlStr
+    StaticList args'' mt     -> appS hdStlStr
                               $ add_cc_arg
                               [ global i
-                              , jsStaticArgs args
+                              , jsStaticArgs args''
                               , toJExpr $ maybe null_ (toJExpr . TxtI) mt
                               ]
 
@@ -1268,12 +1268,12 @@ staticInitStat (StaticInfo i sv mcc) =
 
 -- | declare and do first-pass init of a global object (create JS object for heap objects)
 staticDeclStat :: StaticInfo -> JS.JStat
-staticDeclStat (StaticInfo global_name static_value _) = jStgStatToJS decl
+staticDeclStat (StaticInfo global_name static_value _) = jStgStatToJS decl'
   where
     global_ident = name global_name
     decl_init v  = global_ident ||= v
 
-    decl = case static_value of
+    decl' = case static_value of
       StaticUnboxed u     -> decl_init (unboxed_expr u)
       _                   -> decl_init (app hdDStr [])
 

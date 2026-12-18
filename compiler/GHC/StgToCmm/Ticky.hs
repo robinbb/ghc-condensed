@@ -242,11 +242,11 @@ withNewTickyCounterThunk
   -> [NonVoid Id] -- ^ Free vars
   -> FCode a
   -> FCode a
-withNewTickyCounterThunk isStatic isUpdatable name fvs code = do
+withNewTickyCounterThunk isStatic isUpdatable' name fvs code = do
     has_ctr <- thunkHasCounter isStatic
     if not has_ctr
       then code
-      else withNewTickyCounter (TickyThunk isUpdatable False (map StgVarArg $ coerce fvs)) name code
+      else withNewTickyCounter (TickyThunk isUpdatable' False (map StgVarArg $ coerce fvs)) name code
 
 withNewTickyCounterStdThunk
   :: Bool -- ^ updateable
@@ -254,11 +254,11 @@ withNewTickyCounterStdThunk
   -> [StgArg] -- ^ Free vars + function
   -> FCode a
   -> FCode a
-withNewTickyCounterStdThunk isUpdatable name fvs code = do
+withNewTickyCounterStdThunk isUpdatable' name fvs code = do
     has_ctr <- thunkHasCounter False
     if not has_ctr
       then code
-      else withNewTickyCounter (TickyThunk isUpdatable True fvs) name code
+      else withNewTickyCounter (TickyThunk isUpdatable' True fvs) name code
 
 withNewTickyCounterCon
   :: Id
@@ -416,8 +416,8 @@ to distinguish between use sites.
 -}
 
 emitTickyCounterTag :: Unique -> NonVoid Id -> FCode CLabel
-emitTickyCounterTag unique (NonVoid id) =
-  let name = idName id
+emitTickyCounterTag unique (NonVoid id') =
+  let name = idName id'
       ctr_lbl = mkTagHitLabel name unique in
     (>> return ctr_lbl) $
     ifTickyTag $ do
@@ -657,8 +657,8 @@ tickyDynAlloc mb_id rep lf = ifTicky $ do
         bumpTickyCounter   ctr
       countSpecific = ifTickyAllocd $ case mb_id of
         Nothing -> return ()
-        Just id -> do
-          let ctr_lbl = mkRednCountsLabel (idName id)
+        Just id' -> do
+          let ctr_lbl = mkRednCountsLabel (idName id')
           registerTickyCtr ctr_lbl
           bumpTickyAllocd ctr_lbl bytes
 
@@ -763,8 +763,8 @@ tickyUntagged e     = do
 -- | Called when for `case v of ...` we can avoid entering v based on
 -- tag inference information.
 tickyTagSkip :: Unique -> Id -> FCode ()
-tickyTagSkip unique id = ifTickyTag $ do
-  let ctr_lbl = mkTagHitLabel (idName id) unique
+tickyTagSkip unique id' = ifTickyTag $ do
+  let ctr_lbl = mkTagHitLabel (idName id') unique
   registerTickyCtr ctr_lbl
   bumpTickyTagSkip ctr_lbl
 

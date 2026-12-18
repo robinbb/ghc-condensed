@@ -24,12 +24,12 @@ $(do
     let mkData tn cn fn = (DataD [] tn [] Nothing [RecC cn [(fn, noBang, ConT ''Bool)]] [], fn)
     (r1, fld1) <- mkData <$> newName "R1" <*> newName "C1" <*> newName "fld"
     (r2, fld2) <- mkData <$> newName "R2" <*> newName "C2" <*> newName "fld"
-    fun <- newName "fun"
+    funName <- newName "fun"
     x1 <- newName "x1"
     x2 <- newName "x2"
     let expr = UInfixE (VarE fld1 `AppE` VarE x1) (VarE '(&&)) (VarE fld2 `AppE` VarE x2)
         pats = [VarP x1, VarP x2]
-        fun_decl = FunD fun [Clause pats (NormalB expr) []]
+        fun_decl = FunD funName [Clause pats (NormalB expr) []]
     pure [r1,r2,fun_decl]
  )
 
@@ -38,11 +38,11 @@ $(do
     let mkData tn cn fn = (DataD [] tn [] Nothing [RecC cn [(fn, noBang, ConT ''Bool)]] [], fn)
     (r1, fld1) <- mkData <$> newName "R1'" <*> newName "C1'" <*> pure (mkNameG_fld "me" "T22424" "C1'" "fld'")
     (r2, fld2) <- mkData <$> newName "R2'" <*> newName "C2'" <*> pure (mkNameG_fld "me" "T22424" "C2'" "fld'")
-    fun <- newName "fun'"
+    funName <- newName "fun'"
     x1 <- newName "x1"
     x2 <- newName "x2"
     let expr = UInfixE (VarE fld1 `AppE` VarE x1) (VarE '(&&)) (VarE fld2 `AppE` VarE x2)
         pats = [VarP x1, VarP x2]
-        fun_decl = FunD fun [Clause pats (NormalB expr) []]
+        fun_decl = FunD funName [Clause pats (NormalB expr) []]
     pure [r1,r2,fun_decl]
  )

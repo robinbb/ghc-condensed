@@ -115,4 +115,4 @@ matchMany pats = \files -> if null files then [] else f spats $ makeTree $ map (
 
         f Step{..} (Tree bs xs) = concat $
             [(a, b, ps) | (a, ps) <- stepDone, b <- bs] :
-            [f (stepApply x) t | (x, t) <- xs, case stepNext of StepOnly xs -> x `elem` xs; _ -> True]
+            [f (stepApply x) t | (x, t) <- xs, case stepNext of StepOnly xs' -> x `elem` xs'; _ -> True]

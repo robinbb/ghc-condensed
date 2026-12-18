@@ -59,7 +59,7 @@ tree2data = gdefault `extR` atString
         con  = readConstr (dataTypeOf ta) x
 
         -- recursion per kid with accumulation
-        perkid ts = const (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ts), tree2data (maybe (error "head: empty list") NE.head (NE.nonEmpty ts)))
+        perkid ts' = const (maybe (error "tail: empty list") NE.tail (NE.nonEmpty ts'), tree2data (maybe (error "head: empty list") NE.head (NE.nonEmpty ts')))
 
         -- recurse into kids
         kids y =

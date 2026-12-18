@@ -172,7 +172,7 @@ profDynAlloc rep ccs
 -- The size must be in words, because the allocation counter in a CCS counts
 -- in words.
 profAlloc :: CmmExpr -> CmmExpr -> FCode ()
-profAlloc words ccs
+profAlloc words' ccs
   = ifProfiling $
         do profile <- getProfile
            let platform = profilePlatform profile
@@ -182,7 +182,7 @@ profAlloc words ccs
                        (CmmMachOp (MO_UU_Conv (wordWidth platform) (typeWidth alloc_rep))
                            -- subtract the "profiling overhead", which is the
                            -- profiling header in a closure.
-                           [CmmMachOp (mo_wordSub platform) [ words, mkIntExpr platform (toTargetInt (profHdrSize profile))]]
+                           [CmmMachOp (mo_wordSub platform) [ words', mkIntExpr platform (toTargetInt (profHdrSize profile))]]
                        )
 
 -- -----------------------------------------------------------------------
@@ -251,8 +251,8 @@ emitCostCentreStackDecl ccs
   = case maybeSingletonCCS ccs of
     Just cc ->
         do platform <- getPlatform
-           let mk_lits cc = zero platform :
-                            mkCCostCentre cc :
+           let mk_lits cc' = zero platform :
+                            mkCCostCentre cc' :
                             replicate (sizeof_ccs_words platform - 2) (zero platform)
                 -- Note: to avoid making any assumptions about how the
                 -- C compiler (that compiles the RTS, in particular) does

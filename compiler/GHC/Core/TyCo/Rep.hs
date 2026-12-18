@@ -1893,10 +1893,10 @@ instance Outputable CoercionHole where
   ppr (CH { ch_co_var = cv }) = braces (ppr cv)
 
 instance Outputable CoercionPlusHoles where
-  ppr (CPH { cph_co = co, cph_holes = holes })
+  ppr (CPH { cph_co = co, cph_holes = holes' })
      = text "CPH" <> braces (sep $ punctuate comma
                        [ text "cph_co =" <+> ppr co
-                       , text "cph_holes =" <+> ppr holes ])
+                       , text "cph_holes =" <+> ppr holes' ])
 
 instance Uniquable CoercionHole where
   getUnique (CH { ch_co_var = cv }) = getUnique cv
@@ -2182,7 +2182,7 @@ foldTyCo (TyCoFolder { tcf_view       = view
     go_co (TyConAppCo ro tc args)  = lit ro M.<> lit tc M.<> go_cos args
     go_co (AppCo c1 c2)            = go_co c1 M.<> go_co c2
     go_co (CoVarCo cv)             = covar cv
-    go_co (AxiomCo ax cos)         = lit ax M.<> go_cos cos
+    go_co (AxiomCo ax cos')         = lit ax M.<> go_cos cos'
     go_co (HoleCo hole)            = cohole hole
     go_co (SymCo co)               = go_co co
     go_co (TransCo c1 c2)          = go_co c1 M.<> go_co c2
@@ -2211,8 +2211,8 @@ foldTyCo (TyCoFolder { tcf_view       = view
 
     -- See Note [Use explicit recursion in foldTyCo]
     go_deps NoUnivCoDeps = mempty   -- The common case
-    go_deps (UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes })
-      = go_covars (dVarSetElems cvs) M.<> go_holes (uniqDSetToList holes)
+    go_deps (UnivCoDeps { ucd_cvs = cvs, ucd_holes = holes' })
+      = go_covars (dVarSetElems cvs) M.<> go_holes (uniqDSetToList holes')
 
     go_covars []       = mempty
     go_covars (cv:cvs) = covar cv M.<> go_covars cvs

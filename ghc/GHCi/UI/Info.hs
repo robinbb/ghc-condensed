@@ -1,7 +1,6 @@
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE ViewPatterns        #-}
 
-{-# OPTIONS -Wno-name-shadowing #-}
 
 -- | Get information on modules, expressions, and identifiers
 module GHCi.UI.Info
@@ -143,10 +142,10 @@ findNameUses infos span0 string =
     locToSpans <$> findLoc infos span0 string
   where
     locToSpans (modinfo,name',span') =
-        stripSurrounding (span' : map toSrcSpan spans)
+        stripSurrounding (span' : map toSrcSpan spans')
       where
         toSrcSpan s = RealSrcSpan (spaninfoSrcSpan s) Strict.Nothing
-        spans = filter ((== Just name') . fmap getName . spaninfoVar)
+        spans' = filter ((== Just name') . fmap getName . spaninfoVar)
                        (modinfoSpans modinfo)
 
 -- | Filter out redundant spans which surround/contain other spans.

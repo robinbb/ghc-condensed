@@ -17,10 +17,10 @@ main :: IO ()
 main = do
   let W8# five = 5
   switch8 five
-  let W16# five = 5
-  switch16 five
-  let W32# five = 5
-  switch32 five
+  let W16# five' = 5
+  switch16 five'
+  let W32# five'' = 5
+  switch32 five''
 
 {-# NOINLINE switch8 #-}
 switch8 :: Word8# -> IO ()

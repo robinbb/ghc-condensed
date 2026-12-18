@@ -67,7 +67,7 @@ deriving instance Show (Hidden t)
 toNat' :: Integral i => i -> Hidden Nat'
 toNat' 0 = Hide Z
 toNat' n = case toNat' (n - 1) of
-           Hide n -> Hide (S n)
+           Hide n' -> Hide (S n')
 
 -- Now we are ready to make Hidden Nat' an Integral type
 

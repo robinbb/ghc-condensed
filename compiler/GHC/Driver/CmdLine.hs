@@ -236,25 +236,25 @@ processArgs spec args handleRespFile = do
     process :: [Located String] -> [Located String] -> EwM (StateT s m) [Located String]
     process [] spare = return (reverse spare)
 
-    process (L _ ('@' : resp_file) : args) spare = do
+    process (L _ ('@' : resp_file) : args') spare = do
         resp_args <- handleRespFile resp_file
-        process (resp_args ++ args) spare
+        process (resp_args ++ args') spare
 
-    process (locArg@(L _ ('-' : arg)) : args) spare =
+    process (locArg@(L _ ('-' : arg)) : args'') spare =
         case findArg (unFlagSpecTrie spec) arg of
             Just (rest, opt_kind) ->
-                case processOneArg opt_kind rest arg args of
+                case processOneArg opt_kind rest arg args'' of
                     Left err ->
-                        let b = process args spare
+                        let b = process args'' spare
                         in (setArg locArg $ addErr err) >> b
 
-                    Right (action,rest) ->
-                        let b = process rest spare
-                        in setArg locArg (hoistEwM getCmdLineP action) >> b
+                    Right (action',rest') ->
+                        let b = process rest' spare
+                        in setArg locArg (hoistEwM getCmdLineP action') >> b
 
-            Nothing -> process args (locArg : spare)
+            Nothing -> process args'' (locArg : spare)
 
-    process (arg : args) spare = process args (arg : spare)
+    process (arg : args1) spare = process args1 (arg : spare)
 
 
 processOneArg :: OptKind m -> String -> String -> [Located String]

@@ -307,8 +307,8 @@ rebuildHsApps :: HsExpr GhcTc
 rebuildHsApps fun [] = fun
 rebuildHsApps fun (arg : args)
   = case arg of
-      EValArg { ea_arg = arg, ea_loc_span = l }
-        -> rebuildHsApps (HsApp noExtField (L l fun) arg) args
+      EValArg { ea_arg = arg', ea_loc_span = l }
+        -> rebuildHsApps (HsApp noExtField (L l fun) arg') args
       ETypeArg { ea_hs_ty = hs_ty, ea_ty_arg = ty, ea_loc_span = l }
         -> rebuildHsApps (HsAppType ty (L l fun) hs_ty) args
       EPrag l p
@@ -451,14 +451,14 @@ tcInferRecSelId (FieldOcc lbl (L l sel_name))
        tc_rec_sel_id
          = do { thing <- tcLookup sel_name
               ; case thing of
-                    ATcId { tct_id = id }
-                      -> do { check_naughty occ id  -- See Note [Local record selectors]
-                            ; check_local_id id
-                            ; return id }
+                    ATcId { tct_id = id' }
+                      -> do { check_naughty occ id'  -- See Note [Local record selectors]
+                            ; check_local_id id'
+                            ; return id' }
 
-                    AGlobal (AnId id)
-                      -> do { check_naughty occ id
-                            ; return id }
+                    AGlobal (AnId id'')
+                      -> do { check_naughty occ id''
+                            ; return id'' }
                            -- A global cannot possibly be ill-staged
                            -- nor does it need the 'lifting' treatment
                            -- hence no checkTh stuff here
@@ -535,13 +535,13 @@ tcExprSig expr sig@(TcPartialSig (PSig { psig_name = name, psig_loc = loc }))
                             [sig_inst] [(name, tau)] wanted
        ; emitConstraints residual
 
-       ; tau <- liftZonkM $ zonkTcType tau
+       ; tau' <- liftZonkM $ zonkTcType tau
        ; let inferred_theta = map evVarPred givens
-             tau_tvs        = tyCoVarsOfType tau
+             tau_tvs        = tyCoVarsOfType tau'
        ; (binders, my_theta) <- chooseInferredQuantifiers residual inferred_theta
                                    tau_tvs qtvs (Just sig_inst)
-       ; let inferred_sigma = mkInfSigmaTy qtvs inferred_theta tau
-             my_sigma       = mkInvisForAllTys binders (mkPhiTy  my_theta tau)
+       ; let inferred_sigma = mkInfSigmaTy qtvs inferred_theta tau'
+             my_sigma       = mkInvisForAllTys binders (mkPhiTy  my_theta tau')
        ; wrap <- if inferred_sigma `eqType` my_sigma -- NB: eqType ignores vis.
                  then return idHsWrapper  -- Fast path; also avoids complaint when we infer
                                           -- an ambiguous type and have AllowAmbiguousType
@@ -652,11 +652,11 @@ tc_infer_id :: LocatedN (WithUserRdr Name) -> TcM (HsExpr GhcTc, TcSigmaType)
 tc_infer_id (L loc (WithUserRdr rdr id_name))
  = do { thing <- tcLookup id_name
       ; (expr,ty) <- case thing of
-             ATcId { tct_id = id }
-               -> do { check_local_id id
-                     ; return_id id }
+             ATcId { tct_id = id' }
+               -> do { check_local_id id'
+                     ; return_id id' }
 
-             AGlobal (AnId id) -> return_id id
+             AGlobal (AnId id'') -> return_id id''
                -- A global cannot possibly be ill-staged
                -- nor does it need the 'lifting' treatment
                -- Hence no checkTh stuff here
@@ -671,7 +671,7 @@ tc_infer_id (L loc (WithUserRdr rdr id_name))
        ; traceTc "tcInferId" (ppr id_name <+> dcolon <+> ppr ty)
        ; return (expr, ty) }
   where
-    return_id id = return (mkHsVar (L loc id), idType id)
+    return_id id1 = return (mkHsVar (L loc id1), idType id1)
 
 {- Note [Overview of assertions]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -749,12 +749,12 @@ suppressing them entirely if RequiredTypeArguments is in effect.
 -}
 
 check_local_id :: Id -> TcM ()
-check_local_id id
-  = do { tcEmitBindingUsage $ singleUsageUE id }
+check_local_id id'
+  = do { tcEmitBindingUsage $ singleUsageUE id' }
 
 check_naughty :: OccName -> TcId -> TcM ()
-check_naughty lbl id
-  | isNaughtyRecordSelector id = failWithTc (TcRnRecSelectorEscapedTyVar lbl)
+check_naughty lbl id'
+  | isNaughtyRecordSelector id' = failWithTc (TcRnRecSelectorEscapedTyVar lbl)
   | otherwise                  = return ()
 
 tcInferConLike :: ConLike -> TcM (HsExpr GhcTc, TcSigmaType)

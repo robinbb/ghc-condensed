@@ -28,5 +28,5 @@ idBool x = x
 fun :: (a->b) -> a -> b
 fun f x = g f
  where 
-  g f   = f x
+  g f'   = f' x
 

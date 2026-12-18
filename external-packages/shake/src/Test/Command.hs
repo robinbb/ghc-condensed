@@ -36,8 +36,8 @@ import qualified Data.ByteString.Lazy.Char8 as LBS
 main = testBuild test $ do
     -- shake_helper must be in a subdirectory so we can test placing that subdir on the $PATH
     let helper = toNative $ "helper/shake_helper" <.> exe
-    let name !> test = do want [name]
-                          name ~> do need ["helper/shake_helper" <.> exe]; test
+    let name !> test' = do want [name]
+                           name ~> do need ["helper/shake_helper" <.> exe]; test'
 
     let helper_source = unlines
             ["import Prelude"
@@ -82,8 +82,8 @@ main = testBuild test $ do
         liftIO $ out === "stuff goes here\n"
         liftIO $ err === "other stuff here\n"
         liftIO $ waits $ \w -> do
-            Stdouterr out <- cmd helper Shell ["o1",w,"e2",w,"o3"]
-            out === "1\n2\n3\n"
+            Stdouterr out2 <- cmd helper Shell ["o1",w,"e2",w,"o3"]
+            out2 === "1\n2\n3\n"
 
     "failure" !> do
         (Exit e, Stdout (), Stderr ()) <- cmd helper "oo ee x"
@@ -96,9 +96,9 @@ main = testBuild test $ do
 
     "cwd" !> do
         -- FIXME: Linux searches the Cwd argument for the file, Windows searches getCurrentDirectory
-        helper <- liftIO $ canonicalizePath $ "helper/shake_helper" <.> exe
+        helper' <- liftIO $ canonicalizePath $ "helper/shake_helper" <.> exe
         liftIO $ createDirectoryRecursive "helper/tests"
-        Stdout out <- cmd (Cwd "helper/tests") (Cwd "..") helper "c"
+        Stdout out <- cmd (Cwd "helper/tests") (Cwd "..") helper' "c"
         let norm = fmap dropTrailingPathSeparator . canonicalizePath . trim
         liftIO $ join $ liftM2 (===) (norm out) (norm "helper")
 
@@ -127,17 +127,17 @@ main = testBuild test $ do
         -- use liftIO since it blows away PATH which makes lint-tracker stop working
         Stdout out <- liftIO $ cmd (Env [("FOO","HELLO SHAKE")]) Shell helper "vFOO"
         liftIO $ out === "HELLO SHAKE\n"
-        StdoutTrim out <- cmd (AddEnv "FOO" "GOODBYE SHAKE") Shell helper "vFOO"
-        liftIO $ out === "GOODBYE SHAKE"
+        StdoutTrim out' <- cmd (AddEnv "FOO" "GOODBYE SHAKE") Shell helper "vFOO"
+        liftIO $ out' === "GOODBYE SHAKE"
 
     "space" !> do
         Stdout out <- cmd helper ["oSPACE 1"]
         liftIO $ out === "SPACE 1\n"
-        Stdout out <- cmd Shell helper "\"oSPACE 2\""
-        liftIO $ out === "SPACE 2\n"
+        Stdout out'' <- cmd Shell helper "\"oSPACE 2\""
+        liftIO $ out'' === "SPACE 2\n"
         whenM (liftIO hasTracker) $ do
-            Stdout out <- cmd Shell AutoDeps helper "\"oSPACE 2\""
-            liftIO $ out === "SPACE 2\n"
+            Stdout out1 <- cmd Shell AutoDeps helper "\"oSPACE 2\""
+            liftIO $ out1 === "SPACE 2\n"
         (Stdout (), CmdLine x) <- cmd helper ["oSPACE 3","oDIRECT"]
         unless (" \"oSPACE 3\" oDIRECT" `isSuffixOf` replace "\'" "\"" x) $
             fail $ "Invalid CmdLine, " ++ x
@@ -164,8 +164,8 @@ main = testBuild test $ do
     "binary" !> do
         (Stdout str, Stdout bs) <- cmd BinaryPipes helper "ofoo"
         liftIO $ (===) (str, bs) $ second BS.pack $ dupe $ if isWindows then "foo\r\n" else "foo\n"
-        (Stdout str, Stdout bs) <- cmd helper "ofoo"
-        liftIO $ (str, bs) === ("foo\n", BS.pack $ if isWindows then "foo\r\n" else "foo\n")
+        (Stdout str', Stdout bs') <- cmd helper "ofoo"
+        liftIO $ (str', bs') === ("foo\n", BS.pack $ if isWindows then "foo\r\n" else "foo\n")
         pure ()
 
     "large" !> do
@@ -199,7 +199,7 @@ test build = do
     assertException ["not_a_process foo"] (build ["throws","--quiet"])
 
 
-timer :: (CmdResult r, MonadIO m) => (forall r . CmdResult r => m r) -> m r
+timer :: (CmdResult r, MonadIO m) => (forall r' . CmdResult r' => m r') -> m r
 timer act = do
     (CmdTime t, CmdLine x, r) <- act
     liftIO $ putStrLn $ "Command " ++ x ++ " took " ++ show t ++ " seconds"

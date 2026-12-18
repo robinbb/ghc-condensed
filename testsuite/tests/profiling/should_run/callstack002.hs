@@ -11,9 +11,9 @@ f :: Int -> Int
 f x = traceStack (printf "f: %d" x) (x * 2)
 
 map :: (a -> b) -> [a] -> [b]
-map f xs = go xs
+map f' xs = go xs
   where go [] = []
-        go (x:xs) = f x : map f xs
+        go (x:xs') = f' x : map f' xs'
 
 main = do
   let xs = map f [42,43]

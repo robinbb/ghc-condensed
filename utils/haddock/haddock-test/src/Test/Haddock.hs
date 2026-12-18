@@ -105,7 +105,7 @@ runHaddock cfg@(Config{..}) = do
     createEmptyDirectory hieDir
 
     -- Build .hi files
-    let pc =
+    let pc' =
           processConfig
             { pcArgs =
                 concat
@@ -122,11 +122,11 @@ runHaddock cfg@(Config{..}) = do
                   ]
             , pcEnv = Just cfgEnv
             }
-    let msg = "Failed to run GHC on test package '" ++ tpkgName tpkg ++ "'"
-    _ <- waitForSuccess msg stdout =<< runProcess' cfgGhcPath pc
+    let msg' = "Failed to run GHC on test package '" ++ tpkgName tpkg ++ "'"
+    _ <- waitForSuccess msg' stdout =<< runProcess' cfgGhcPath pc'
 
     -- Generate documentation with no-compilation flag
-    let pc =
+    let pc'' =
           processConfig
             { pcArgs =
                 concat
@@ -141,8 +141,8 @@ runHaddock cfg@(Config{..}) = do
             , pcEnv = Just cfgEnv
             }
 
-    let msg = "Failed to run Haddock in no-compilation mode on test package '" ++ tpkgName tpkg ++ "'"
-    succeededNC <- waitForSuccess msg stdout =<< runProcess' cfgHaddockPath pc
+    let msg'' = "Failed to run Haddock in no-compilation mode on test package '" ++ tpkgName tpkg ++ "'"
+    succeededNC <- waitForSuccess msg'' stdout =<< runProcess' cfgHaddockPath pc''
 
     -- Generate documentation incrementally
     if cfgSkipOneShot then pure (succeeded && succeededNC) else do
@@ -160,10 +160,10 @@ runHaddock cfg@(Config{..}) = do
       filesSorted <- Map.elems . Map.fromList <$> traverse (\file -> (\mt -> ((mt,file),file)) <$> getModificationTime (hiDir </> file)) files
       let srcRef = if "--hyperlinked-source" `elem` cfgHaddockArgs then ",src,visible," else ""
           loop [] = pure True
-          loop (file : files) = do
+          loop (file : files') = do
             let hiFile = hiDir </> file
                 haddockFile = hiFile ++ ".haddock"
-                pc =
+                pc1 =
                   processConfig
                     { pcArgs =
                         concat
@@ -175,14 +175,14 @@ runHaddock cfg@(Config{..}) = do
                           ]
                     , pcEnv = Just cfgEnv
                     }
-            let msg = "Failed to run Haddock in one-shot mode on file '" ++ hiFile ++ "'"
-            succeeded <- waitForSuccess msg stdout =<< runProcess' cfgHaddockPath pc
-            if succeeded
+            let msg1 = "Failed to run Haddock in one-shot mode on file '" ++ hiFile ++ "'"
+            succeeded' <- waitForSuccess msg1 stdout =<< runProcess' cfgHaddockPath pc1
+            if succeeded'
               -- Allow subsequent files to depend on this file
               then do
                 appendFile responseFile $
                   escapeArgs [ "--read-interface=" ++ srcRef ++ haddockFile ]
-                loop files
+                loop files'
               else pure False
       succeededOS <- loop filesSorted
       when (succeededNC && succeededOS) $ do
@@ -251,13 +251,13 @@ diffFile cfg diff file = do
 
   for_ ["out", "oneShot", "noCompilation"] $ \nm -> do
     let outFile = dumpFile nm
-        refFile = dumpFile "ref"
+        refFile' = dumpFile "ref"
     putStrLn $ "Diff for file \"" ++ outFile ++ "\":"
     hFlush stdout
     handle <-
       runProcess' diff $
         processConfig
-          { pcArgs = [outFile, refFile]
+          { pcArgs = [outFile, refFile']
           , pcStdOut = Just stdout
           }
     void $ waitForProcess handle

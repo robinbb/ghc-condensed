@@ -373,7 +373,7 @@ inline_generic_eq_type_x syn_flag mult_flag mb_env
              -- Abbreviation for recursive calls
 
         gos []       []       = True
-        gos (t1:ts1) (t2:ts2) = go t1 t2 && gos ts1 ts2
+        gos (t1'':ts1) (t2'':ts2) = go t1'' t2'' && gos ts1 ts2
         gos _ _               = False
 
     in case (t1,t2) of
@@ -688,38 +688,38 @@ nonDetCmpTypeX env orig_t1 orig_t2 =
       | tc1 == tc2
       = TEQ    -- See Note [Comparing type synonyms]
 
-    go env t1 t2
-      | Just t1' <- coreView t1 = go env t1' t2
-      | Just t2' <- coreView t2 = go env t1 t2'
+    go env' t1 t2
+      | Just t1' <- coreView t1 = go env' t1' t2
+      | Just t2' <- coreView t2 = go env' t1 t2'
 
-    go env (TyVarTy tv1)       (TyVarTy tv2)
-      = liftOrdering $ rnOccL env tv1 `nonDetCmpVar` rnOccR env tv2
-    go env (ForAllTy (Bndr tv1 vis1) t1) (ForAllTy (Bndr tv2 vis2) t2)
+    go env'' (TyVarTy tv1)       (TyVarTy tv2)
+      = liftOrdering $ rnOccL env'' tv1 `nonDetCmpVar` rnOccR env'' tv2
+    go env1 (ForAllTy (Bndr tv1 vis1) t1) (ForAllTy (Bndr tv2 vis2) t2)
       = liftOrdering (vis1 `cmpForAllVis` vis2)   -- See Note [ForAllTy and type equality]
-        `thenCmpTy` go env (varType tv1) (varType tv2)
-        `thenCmpTy` go (rnBndr2 env tv1 tv2) t1 t2
+        `thenCmpTy` go env1 (varType tv1) (varType tv2)
+        `thenCmpTy` go (rnBndr2 env1 tv1 tv2) t1 t2
 
         -- See Note [Equality on AppTys]
-    go env (AppTy s1 t1) ty2
+    go env2 (AppTy s1 t1) ty2
       | Just (s2, t2) <- splitAppTyNoView_maybe ty2
-      = go env s1 s2 `thenCmpTy` go env t1 t2
-    go env ty1 (AppTy s2 t2)
+      = go env2 s1 s2 `thenCmpTy` go env2 t1 t2
+    go env3 ty1 (AppTy s2 t2)
       | Just (s1, t1) <- splitAppTyNoView_maybe ty1
-      = go env s1 s2 `thenCmpTy` go env t1 t2
+      = go env3 s1 s2 `thenCmpTy` go env3 t1 t2
 
-    go env (FunTy _ w1 s1 t1) (FunTy _ w2 s2 t2)
+    go env4 (FunTy _ w1 s1 t1) (FunTy _ w2 s2 t2)
         -- NB: nonDepCmpTypeX does the kind check requested by
         -- Note [Equality on FunTys] in GHC.Core.TyCo.Rep
-      = liftOrdering (nonDetCmpTypeX env s1 s2 S.<> nonDetCmpTypeX env t1 t2)
-          `thenCmpTy` go env w1 w2
+      = liftOrdering (nonDetCmpTypeX env4 s1 s2 S.<> nonDetCmpTypeX env4 t1 t2)
+          `thenCmpTy` go env4 w1 w2
         -- Comparing multiplicities last because the test is usually true
 
-    go env (TyConApp tc1 tys1) (TyConApp tc2 tys2)
-      = liftOrdering (tc1 `nonDetCmpTc` tc2) `thenCmpTy` gos env tys1 tys2
+    go env5 (TyConApp tc1 tys1) (TyConApp tc2 tys2)
+      = liftOrdering (tc1 `nonDetCmpTc` tc2) `thenCmpTy` gos env5 tys1 tys2
 
     go _   (LitTy l1)          (LitTy l2)          = liftOrdering (nonDetCmpTyLit l1 l2)
-    go env (CastTy t1 _)       t2                  = hasCast $ go env t1 t2
-    go env t1                  (CastTy t2 _)       = hasCast $ go env t1 t2
+    go env6 (CastTy t1 _)       t2                  = hasCast $ go env6 t1 t2
+    go env7 t1                  (CastTy t2 _)       = hasCast $ go env7 t1 t2
 
     go _   (CoercionTy {})     (CoercionTy {})     = TEQ
 
@@ -741,7 +741,7 @@ nonDetCmpTypeX env orig_t1 orig_t2 =
     gos _   []         []         = TEQ
     gos _   []         _          = TLT
     gos _   _          []         = TGT
-    gos env (ty1:tys1) (ty2:tys2) = go env ty1 ty2 `thenCmpTy` gos env tys1 tys2
+    gos env8 (ty1:tys1) (ty2:tys2) = go env8 ty1 ty2 `thenCmpTy` gos env8 tys1 tys2
 
 
 -------------
@@ -928,7 +928,7 @@ mayLookIdentical orig_ty1 orig_ty2
     gos env bs (t1:ts1) (t2:ts2)
       | (invisible, bs') <- case bs of
                                []     -> (False,                    [])
-                               (b:bs) -> (isInvisibleTyConBinder b, bs)
+                               (b:bs'') -> (isInvisibleTyConBinder b, bs'')
       = if invisible
         then do { _kind_ok <- tell_on_mismatch InvisibleKind $ go env False t1 t2
                 ; gos env bs' ts1 ts2 }

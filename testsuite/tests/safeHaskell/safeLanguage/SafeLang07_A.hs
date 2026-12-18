@@ -22,5 +22,5 @@ insertMinList s@(MinList m xs) n | n > m     = MinList m (n:xs)
                                  | otherwise = s
 
 printIntMinList :: MinList Int -> IO ()
-printIntMinList (MinList min xs) = putStrLn $ "MinList Int :: MinList " ++ show min ++ " " ++ show xs
+printIntMinList (MinList min' xs) = putStrLn $ "MinList Int :: MinList " ++ show min' ++ " " ++ show xs
 

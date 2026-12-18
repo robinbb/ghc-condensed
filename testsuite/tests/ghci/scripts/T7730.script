@@ -1,5 +1,5 @@
 data A x y
 :i A
 :kind A
-data T a = forall a . MkT a
+data T a = forall b . MkT b
 :info T

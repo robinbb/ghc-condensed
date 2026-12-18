@@ -82,14 +82,14 @@ getLinkDeps
   -> SrcSpan      -- for error messages
   -> [Module]     -- If you need these
   -> IO LinkDeps  -- ... then link these first
-getLinkDeps opts interp pls span mods = do
+getLinkDeps opts interp pls span' mods = do
       -- The interpreter and dynamic linker can only handle object code built
       -- the "normal" way, i.e. no non-std ways like profiling or ticky-ticky.
       -- So here we check the build tag: if we're building a non-standard way
       -- then we need to find & link object files built the "normal" way.
-      maybe_normal_osuf <- checkNonStdWay opts interp span
+      maybe_normal_osuf <- checkNonStdWay opts interp span'
 
-      get_link_deps opts pls maybe_normal_osuf span mods
+      get_link_deps opts pls maybe_normal_osuf span' mods
 
 get_link_deps
   :: LinkDepsOpts
@@ -98,7 +98,7 @@ get_link_deps
   -> SrcSpan
   -> [Module]
   -> IO LinkDeps
-get_link_deps opts pls maybe_normal_osuf span mods = do
+get_link_deps opts pls maybe_normal_osuf span' mods = do
 
       -- Three step process:
 
@@ -112,12 +112,12 @@ get_link_deps opts pls maybe_normal_osuf span mods = do
         (mods_needed, links_got) = partitionWith split_mods mods_s
         pkgs_needed = eltsUDFM $ getUniqDSet pkgs_s `minusUDFM` pkgs_loaded pls
 
-        split_mods mod =
-            let is_linked = lookupModuleEnv (objs_loaded pls) mod
-                            <|> lookupModuleEnv (bcos_loaded pls) mod
+        split_mods mod' =
+            let is_linked = lookupModuleEnv (objs_loaded pls) mod'
+                            <|> lookupModuleEnv (bcos_loaded pls) mod'
             in case is_linked of
                  Just linkable -> Right linkable
-                 Nothing -> Left mod
+                 Nothing -> Left mod'
 
         -- 3.  For each dependent module, find its linkable
         --     This will either be in the HPT or (in the case of one-shot
@@ -141,9 +141,9 @@ get_link_deps opts pls maybe_normal_osuf span mods = do
     relevant_mods = filterOut isInteractiveModule mods
 
     no_obj :: Outputable a => a -> IO b
-    no_obj mod = dieWith opts span $
+    no_obj mod'' = dieWith opts span' $
                      text "cannot find object file for module " <>
-                        quotes (ppr mod) $$
+                        quotes (ppr mod'') $$
                      while_linking_expr
 
     while_linking_expr = text "while linking an interpreted expression"
@@ -156,37 +156,37 @@ get_link_deps opts pls maybe_normal_osuf span mods = do
         then homeModInfoByteCode hmi <|> homeModInfoObject hmi
         else homeModInfoObject hmi   <|> homeModInfoByteCode hmi
 
-    get_linkable osuf mod      -- A home-package module
-      = HUG.lookupHugByModule mod (ue_home_unit_graph unit_env) >>= \case
+    get_linkable osuf mod1      -- A home-package module
+      = HUG.lookupHugByModule mod1 (ue_home_unit_graph unit_env) >>= \case
           Just mod_info -> adjust_linkable (expectJust (homeModLinkable mod_info))
           Nothing -> do
            -- It's not in the HPT because we are in one shot mode,
            -- so use the Finder to get a ModLocation...
            case ue_homeUnit unit_env of
-            Nothing -> no_obj mod
+            Nothing -> no_obj mod1
             Just home_unit -> do
 
               let fc = ldFinderCache opts
               let fopts = ldFinderOpts opts
-              mb_stuff <- findHomeModule fc fopts home_unit (moduleName mod)
+              mb_stuff <- findHomeModule fc fopts home_unit (moduleName mod1)
               case mb_stuff of
                 Found loc _ -> do
-                  from_bc <- ldLoadByteCode opts mod loc
-                  maybe (fallback_no_bytecode home_unit mod) pure from_bc
-                _ -> fallback_no_bytecode home_unit mod
+                  from_bc <- ldLoadByteCode opts mod1 loc
+                  maybe (fallback_no_bytecode home_unit mod1) pure from_bc
+                _ -> fallback_no_bytecode home_unit mod1
         where
 
-            fallback_no_bytecode home_unit mod = do
+            fallback_no_bytecode home_unit mod2 = do
               let fc = ldFinderCache opts
               let fopts = ldFinderOpts opts
-              mb_stuff <- findHomeModule fc fopts home_unit (moduleName mod)
+              mb_stuff <- findHomeModule fc fopts home_unit (moduleName mod2)
               case mb_stuff of
                 Found loc _ -> do
-                  mb_lnk <- findObjectLinkableMaybe mod loc
+                  mb_lnk <- findObjectLinkableMaybe mod2 loc
                   case mb_lnk of
-                    Nothing  -> no_obj mod
+                    Nothing  -> no_obj mod2
                     Just lnk -> adjust_linkable lnk
-                _ -> no_obj (moduleName mod)
+                _ -> no_obj (moduleName mod2)
 
             adjust_linkable lnk
                 | Just new_osuf <- maybe_normal_osuf = do
@@ -203,7 +203,7 @@ get_link_deps opts pls maybe_normal_osuf span mods = do
                     new_file = file_base <.> new_osuf
                 ok <- doesFileExist new_file
                 if (not ok)
-                   then dieWith opts span $
+                   then dieWith opts span' $
                           text "cannot find object file "
                                 <> quotes (text new_file) $$ while_linking_expr
                    else return (DotO new_file ModuleObject)
@@ -238,7 +238,7 @@ splice point about what we would prefer.
 -}
 
 dieWith :: LinkDepsOpts -> SrcSpan -> SDoc -> IO a
-dieWith opts span msg = throwProgramError opts (mkLocMessage MCFatal span msg)
+dieWith opts span' msg = throwProgramError opts (mkLocMessage MCFatal span' msg)
 
 throwProgramError :: LinkDepsOpts -> SDoc -> IO a
 throwProgramError opts doc = throwGhcExceptionIO (ProgramError (renderWithContext (ldPprOpts opts) doc))

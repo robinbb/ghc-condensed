@@ -103,24 +103,24 @@ isSingletonBag (ListBag (_:|xs)) = null xs
 
 filterBag :: (a -> Bool) -> Bag a -> Bag a
 filterBag _    EmptyBag = EmptyBag
-filterBag pred b@(UnitBag val) = if pred val then b else EmptyBag
-filterBag pred (TwoBags b1 b2) = sat1 `unionBags` sat2
-    where sat1 = filterBag pred b1
-          sat2 = filterBag pred b2
-filterBag pred (ListBag vs)    = listToBag (filter pred (toList vs))
+filterBag pred' b@(UnitBag val) = if pred' val then b else EmptyBag
+filterBag pred' (TwoBags b1 b2) = sat1 `unionBags` sat2
+    where sat1 = filterBag pred' b1
+          sat2 = filterBag pred' b2
+filterBag pred' (ListBag vs)    = listToBag (filter pred' (toList vs))
 
 filterBagM :: Monad m => (a -> m Bool) -> Bag a -> m (Bag a)
 filterBagM _    EmptyBag = return EmptyBag
-filterBagM pred b@(UnitBag val) = do
-  flag <- pred val
+filterBagM pred' b@(UnitBag val) = do
+  flag <- pred' val
   if flag then return b
           else return EmptyBag
-filterBagM pred (TwoBags b1 b2) = do
-  sat1 <- filterBagM pred b1
-  sat2 <- filterBagM pred b2
+filterBagM pred' (TwoBags b1 b2) = do
+  sat1 <- filterBagM pred' b1
+  sat2 <- filterBagM pred' b2
   return (sat1 `unionBags` sat2)
-filterBagM pred (ListBag vs) = do
-  sat <- filterM pred (toList vs)
+filterBagM pred' (ListBag vs) = do
+  sat <- filterM pred' (toList vs)
   return (listToBag sat)
 {-# INLINEABLE filterBagM #-}
 
@@ -168,30 +168,30 @@ catBagMaybes bs = foldr add emptyBag bs
 partitionBag :: (a -> Bool) -> Bag a -> (Bag a {- Satisfy predicate -},
                                          Bag a {- Don't -})
 partitionBag _    EmptyBag = (EmptyBag, EmptyBag)
-partitionBag pred b@(UnitBag val)
-    = if pred val then (b, EmptyBag) else (EmptyBag, b)
-partitionBag pred (TwoBags b1 b2)
+partitionBag pred' b@(UnitBag val)
+    = if pred' val then (b, EmptyBag) else (EmptyBag, b)
+partitionBag pred' (TwoBags b1 b2)
     = (sat1 `unionBags` sat2, fail1 `unionBags` fail2)
-  where (sat1, fail1) = partitionBag pred b1
-        (sat2, fail2) = partitionBag pred b2
-partitionBag pred (ListBag vs) = (listToBag sats, listToBag fails)
-  where (sats, fails) = partition pred (toList vs)
+  where (sat1, fail1) = partitionBag pred' b1
+        (sat2, fail2) = partitionBag pred' b2
+partitionBag pred' (ListBag vs) = (listToBag sats, listToBag fails)
+  where (sats, fails) = partition pred' (toList vs)
 
 
 partitionBagWith :: (a -> Either b c) -> Bag a
                     -> (Bag b {- Left  -},
                         Bag c {- Right -})
 partitionBagWith _    EmptyBag = (EmptyBag, EmptyBag)
-partitionBagWith pred (UnitBag val)
-    = case pred val of
+partitionBagWith pred' (UnitBag val)
+    = case pred' val of
          Left a  -> (UnitBag a, EmptyBag)
          Right b -> (EmptyBag, UnitBag b)
-partitionBagWith pred (TwoBags b1 b2)
+partitionBagWith pred' (TwoBags b1 b2)
     = (sat1 `unionBags` sat2, fail1 `unionBags` fail2)
-  where (sat1, fail1) = partitionBagWith pred b1
-        (sat2, fail2) = partitionBagWith pred b2
-partitionBagWith pred (ListBag vs) = (listToBag sats, listToBag fails)
-  where (sats, fails) = partitionWith pred (toList vs)
+  where (sat1, fail1) = partitionBagWith pred' b1
+        (sat2, fail2) = partitionBagWith pred' b2
+partitionBagWith pred' (ListBag vs) = (listToBag sats, listToBag fails)
+  where (sats, fails) = partitionWith pred' (toList vs)
 
 foldBag_flip :: (a -> b -> b) -> Bag a -> b -> b
 -- Just foldr with flipped arguments,

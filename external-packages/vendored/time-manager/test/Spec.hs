@@ -82,11 +82,11 @@ main = hspec $ do
             stopAfter tm (return ()) $ \_ -> return ()
             ran <- freshRef
             escaped <- freshRef
-            before <- getUncaughtExceptionHandler
+            before' <- getUncaughtExceptionHandler
             setUncaughtExceptionHandler $ \_ -> I.writeIORef escaped True
             forkManagedTimeout tm defaultManager "probe" $ \_ -> I.writeIORef ran True
             threadDelay 200_000
-            setUncaughtExceptionHandler before
+            setUncaughtExceptionHandler before'
             ran `refShouldBe` False
             escaped `refShouldBe` False
 
@@ -358,11 +358,11 @@ itLetsTheExceptionOutOf name fork =
         tm <- newThreadManager
         escaped <- newEmptyMVar
         cleaned <- freshRef
-        before <- getUncaughtExceptionHandler
+        before' <- getUncaughtExceptionHandler
         setUncaughtExceptionHandler $ \_ -> void $ tryPutMVar escaped ()
         fork tm "probe" (throwIO $ userError "probe") (I.writeIORef cleaned True)
         out <- ranWithin 500_000 escaped
-        setUncaughtExceptionHandler before
+        setUncaughtExceptionHandler before'
         out `shouldBe` True
         cleaned `refShouldBe` True
 

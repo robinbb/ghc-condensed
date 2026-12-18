@@ -215,9 +215,9 @@ rnWcBodyTyKi level ctxt nwc_rdrs hs_ty
                           rn_lty env hs_ty
        ; return (nwcs, hs_ty', fvs) }
   where
-    rn_lty env (L loc hs_ty)
+    rn_lty env (L loc hs_ty'')
       = setSrcSpanA loc $
-        do { (hs_ty', fvs) <- rn_ty env hs_ty
+        do { (hs_ty', fvs) <- rn_ty env hs_ty''
            ; return (L loc hs_ty', fvs) }
 
     rn_ty :: RnTyKiEnv -> HsType GhcPs -> RnM (HsType GhcRn, FreeNames)
@@ -230,13 +230,13 @@ rnWcBodyTyKi level ctxt nwc_rdrs hs_ty
                     , fvs) }
 
     rn_ty env (HsQualTy { hst_ctxt = L cx (HsContext ac hs_ctxt)
-                        , hst_body = hs_ty })
+                        , hst_body = hs_ty1 })
       | Just (hs_ctxt1, hs_ctxt_last) <- snocView hs_ctxt
       , L lx (HsWildCardTy h)  <- ignoreParens hs_ctxt_last
       = do { (hs_ctxt1', fvs1) <- mapFvRn (rn_top_constraint env) hs_ctxt1
            ; setSrcSpanA lx $ checkExtraConstraintWildCard env hs_ctxt1
            ; let hs_ctxt' = hs_ctxt1' ++ [L lx (HsWildCardTy h)]
-           ; (hs_ty', fvs2) <- rnLHsTyKi env hs_ty
+           ; (hs_ty', fvs2) <- rnLHsTyKi env hs_ty1
            ; return (HsQualTy { hst_xqual = noExtField
                               , hst_ctxt = L cx (HsContext ac hs_ctxt')
                               , hst_body = hs_ty' }
@@ -244,14 +244,14 @@ rnWcBodyTyKi level ctxt nwc_rdrs hs_ty
 
       | otherwise
       = do { (hs_ctxt', fvs1) <- mapFvRn (rn_top_constraint env) hs_ctxt
-           ; (hs_ty', fvs2)   <- rnLHsTyKi env hs_ty
+           ; (hs_ty', fvs2)   <- rnLHsTyKi env hs_ty1
            ; return (HsQualTy { hst_xqual = noExtField
                               , hst_ctxt = L cx (HsContext ac hs_ctxt')
                               , hst_body = hs_ty' }
                     , fvs1 `plusFN` fvs2) }
 
 
-    rn_ty env hs_ty = rnHsTyKi env hs_ty
+    rn_ty env hs_ty2 = rnHsTyKi env hs_ty2
 
     rn_top_constraint env = rnLHsTyKi (env { rtke_what = RnTopConstraint })
 
@@ -481,8 +481,8 @@ rnModifier env =
     oneType = noLocA $ HsTyVar noAnn NotPromoted $ noLocA $ noUserRdr oneDataConName
 
 rnModifierAndWarn :: RnTyKiEnv -> LHsModifier GhcPs -> RnM (LHsModifier GhcRn, FreeNames)
-rnModifierAndWarn env mod = do
-  (mod', fns) <- rnModifier env mod
+rnModifierAndWarn env mod1 = do
+  (mod', fns) <- rnModifier env mod1
   warn_unrecognised <- woptM Opt_WarnUnrecognisedModifiers
   let (L _ mod''@(HsModifier modPrintsAs _)) = mod'
       suggestLinear = case modPrintsAs of
@@ -923,7 +923,7 @@ bindHsQTyVars doc mb_assoc body_kv_occs hsq_bndrs thing_inside
            -- This is the only call site for bindLHsTyVarBndrs where we pass
            -- NoWarnUnusedForalls, which suppresses the unused-forall error.
            -- See Note [Unused foralls when binding LHsQTyVars].
-    do { rn_bndrs <- traverse rnLHsTyVarBndrVisFlag rn_bndrs
+    do { rn_bndrs' <- traverse rnLHsTyVarBndrVisFlag rn_bndrs
        ; let -- The SrcSpan that rnImplicitTvOccs will attach to each Name will
              -- span the entire declaration to which the LHsQTyVars belongs,
              -- which will be reflected in warning and error messages. We can
@@ -932,9 +932,9 @@ bindHsQTyVars doc mb_assoc body_kv_occs hsq_bndrs thing_inside
              -- corresponds to.
              implicit_kv_nms = map (`setNameLoc` bndrs_loc) implicit_kv_nms'
 
-       ; traceRn "bindHsQTyVars" (ppr hsq_bndrs $$ ppr implicit_kv_nms $$ ppr rn_bndrs)
+       ; traceRn "bindHsQTyVars" (ppr hsq_bndrs $$ ppr implicit_kv_nms $$ ppr rn_bndrs')
        ; thing_inside (HsQTvs { hsq_ext = implicit_kv_nms
-                              , hsq_explicit  = rn_bndrs })
+                              , hsq_explicit  = rn_bndrs' })
                       body_remaining } }
   where
     hs_tv_bndrs = hsQTvExplicit hsq_bndrs
@@ -1210,10 +1210,10 @@ bindLHsTyVarBndrs doc wuf mb_assoc tv_bndrs thing_inside
   where
     tv_names_w_loc = mapMaybe hsLTyVarLocName tv_bndrs
 
-    go []     thing_inside = thing_inside []
-    go (b:bs) thing_inside = bindLHsTyVarBndr doc mb_assoc b $ \ b' ->
+    go []     thing_inside' = thing_inside' []
+    go (b:bs) thing_inside'' = bindLHsTyVarBndr doc mb_assoc b $ \ b' ->
                              do { (res, fvs) <- go bs $ \ bs' ->
-                                                thing_inside (b' : bs')
+                                                thing_inside'' (b' : bs')
                                 ; warn_unused b' fvs
                                 ; return (res, fvs) }
 
@@ -2015,7 +2015,7 @@ extractHsTyRdrTyVars ty = extract_lty ty []
 extractHsTyRdrTyVarsKindVars :: LHsType GhcPs -> FreeKiTyVars
 extractHsTyRdrTyVarsKindVars (L _ ty) =
   case ty of
-    HsParTy _ ty -> extractHsTyRdrTyVarsKindVars ty
+    HsParTy _ ty' -> extractHsTyRdrTyVarsKindVars ty'
     HsKindSig _ _ ki -> extractHsTyRdrTyVars ki
     _ -> []
 
@@ -2085,31 +2085,31 @@ extract_lty (L _ ty) acc
       HsTyVar _ _  ltv            -> extract_tv ltv acc
       HsAppTy _ ty1 ty2           -> extract_lty ty1 $
                                      extract_lty ty2 acc
-      HsAppKindTy _ ty k          -> extract_lty ty $
+      HsAppKindTy _ ty' k          -> extract_lty ty' $
                                      extract_lty k acc
-      HsListTy _ ty               -> extract_lty ty acc
+      HsListTy _ ty''               -> extract_lty ty'' acc
       HsTupleTy _ _ tys           -> extract_ltys tys acc
       HsSumTy _ tys               -> extract_ltys tys acc
       HsFunTy _ m ty1 ty2         -> extract_lty ty1 $
                                      extract_hs_modified_fun_arr m $ -- See Note [Ordering of implicit variables]
                                      extract_lty ty2 acc
-      HsIParamTy _ _ ty           -> extract_lty ty acc
+      HsIParamTy _ _ ty3           -> extract_lty ty3 acc
       HsOpTy _ ty1 op ty2         -> extract_lty ty1 $
                                      extract_lty op $
                                      extract_lty ty2 acc
-      HsParTy _ ty                -> extract_lty ty acc
+      HsParTy _ ty4                -> extract_lty ty4 acc
       HsSpliceTy {}               -> acc  -- Type splices mention no tvs
-      HsDocTy _ ty _              -> extract_lty ty acc
+      HsDocTy _ ty5 _              -> extract_lty ty5 acc
       HsExplicitListTy _ _ tys    -> extract_ltys tys acc
       HsExplicitTupleTy _ _ tys   -> extract_ltys tys acc
       HsTyLit _ _                 -> acc
-      HsKindSig _ ty ki           -> extract_kind_sig ty ki acc
-      HsForAllTy { hst_tele = tele, hst_body = ty }
+      HsKindSig _ ty6 ki           -> extract_kind_sig ty6 ki acc
+      HsForAllTy { hst_tele = tele, hst_body = ty7 }
                                   -> extract_hs_for_all_telescope tele acc $
-                                     extract_lty ty []
-      HsQualTy { hst_ctxt = ctxt, hst_body = ty }
+                                     extract_lty ty7 []
+      HsQualTy { hst_ctxt = ctxt, hst_body = ty8 }
                                   -> extract_lctxt ctxt $
-                                     extract_lty ty acc
+                                     extract_lty ty8 acc
       XHsType {}                  -> acc
       -- We deal with these separately in rnLHsTypeWithWildCards
       HsWildCardTy {}             -> acc

@@ -223,8 +223,8 @@ pseudofactor n mat
                  newb = if sumpart == [] then oldb
                        else  oldb `bsub` (bsum sumpart)
                  k=r
-                 sumpart = [ b'uk `bmult` (b' k k) `bmult` (b' k u)
-                           | (u,k,b'uk) <- colsbefore k (getrow k mat') ]
+                 sumpart = [ b'uk `bmult` (b' k' k') `bmult` (b' k' u)
+                           | (u,k',b'uk) <- colsbefore k (getrow k mat') ]
         b  i j = msubscript i j mat
         b' i j = msubscript i j mat'
 

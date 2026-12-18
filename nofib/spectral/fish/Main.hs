@@ -83,15 +83,15 @@ grid m n segments a b c
    (a `vec_add` (scale_vec2 b x1 m) `vec_add` (scale_vec2 c y1 n))
         | (x0, y0, x1, y1) <- segments]
 
-rot p a b c = p (a `vec_add` b) c ((0, 0) `vec_sub` b)
+rot p' a b c = p' (a `vec_add` b) c ((0, 0) `vec_sub` b)
 
-beside m n p q a b c
-    = p a (scale_vec2 b m (m+n)) c ++
-      q (a `vec_add` (scale_vec2 b m (m+n))) (scale_vec2 b n (n+m)) c
+beside m n p' q' a b c
+    = p' a (scale_vec2 b m (m+n)) c ++
+      q' (a `vec_add` (scale_vec2 b m (m+n))) (scale_vec2 b n (n+m)) c
 
-above m n p q a b c
-    = p (a `vec_add` (scale_vec2 c n (m+n))) b (scale_vec2 c m (n+m)) ++
-      q a b (scale_vec2 c n (m+n))
+above m n p' q' a b c
+    = p' (a `vec_add` (scale_vec2 c n (m+n))) b (scale_vec2 c m (n+m)) ++
+      q' a b (scale_vec2 c n (m+n))
 
 tup2 :: (a, b) -> (c, d) -> (a, b, c, d)
 tup2 (a, b) (c, d) = (a, b, c, d)
@@ -130,8 +130,8 @@ squarelimit = cycle' corner
 fmt []     = "[]"
 fmt (x:xs) = (showString "[\n" . showsPrec 0 x . showl xs) ""
   where
-    showl []     s = showChar ']' s
-    showl (x:xs) s = (showString ",\n" . showsPrec 0 x . showl xs) s
+    showl []     s' = showChar ']' s'
+    showl (x':xs') s'' = (showString ",\n" . showsPrec 0 x' . showl xs') s''
         -- SLPJ Nov 99.
         -- This showl function used to be curried, but that makes it really
         -- hard for GHC to do a good job.  Alas, pre 4.05 versions of GHC had a
@@ -141,5 +141,5 @@ fmt (x:xs) = (showString "[\n" . showsPrec 0 x . showl xs) ""
 main = do
   (n:_) <- getArgs
   forM_ [1..read n] $ \i -> do
-    let n = min 0 i
-    length (fmt (pseudolimit (0, 0) (640+n, 0) (0,640+n))) `seq` return ()
+    let n' = min 0 i
+    length (fmt (pseudolimit (0, 0) (640+n', 0) (0,640+n'))) `seq` return ()

@@ -105,8 +105,8 @@ helpPrefix :: [String] -> [Text]
 helpPrefix xs = map Line xs ++ [Line "" | not $ null xs]
 
 
-helpTextDefault x = if length all > 40 then one else all
-    where all = helpTextAll x
+helpTextDefault x = if length all' > 40 then one else all'
+    where all' = helpTextAll x
           one = helpTextOne x
 
 
@@ -135,14 +135,14 @@ helpTextOne m = pre ++ ms ++ suf
     where
         (pre,suf) = helpTextMode m
         ms = space $ [Line "Commands:" | not $ null $ groupUnnamed $ modeGroupModes m] ++ helpGroup f (modeGroupModes m)
-        f m = return $ cols [concat $ take 1 $ modeNames m, ' ' : modeHelp m]
+        f m' = return $ cols [concat $ take 1 $ modeNames m', ' ' : modeHelp m']
 
 
 helpTextMode :: Mode a -> ([Text], [Text])
-helpTextMode x@Mode{modeGroupFlags=flags,modeGroupModes=modes} = (pre,suf)
+helpTextMode x@Mode{modeGroupFlags=flags,modeGroupModes=modes'} = (pre,suf)
     where
         pre = [Line $ unwords $ take 1 (modeNames x) ++
-                  ["[COMMAND] ..." | notNullGroup modes] ++
+                  ["[COMMAND] ..." | notNullGroup modes'] ++
                   ["[OPTIONS]" | not $ null $ fromGroup flags] ++
                   helpArgs (modeArgs x)] ++
               [Line $ "  " ++ modeHelp x | not $ null $ modeHelp x]
@@ -168,7 +168,7 @@ helpFlag x = [cols [unwords $ map ("-"++) a2, unwords $ map ("--"++) b2, ' ' : f
         where
             (a,b) = partition ((==) 1 . length) $ flagNames x
             (a2,b2) = if null b then (add a opt, b) else (a, add b opt)
-            add x y = if null x then x else (maybe (error "head: empty list") NE.head (NE.nonEmpty x) ++ y) : maybe (error "tail: empty list") NE.tail (NE.nonEmpty x)
+            add x' y = if null x' then x' else (maybe (error "head: empty list") NE.head (NE.nonEmpty x') ++ y) : maybe (error "tail: empty list") NE.tail (NE.nonEmpty x')
             hlp = if null (flagType x) then "ITEM" else flagType x
             opt = case flagInfo x of
                 FlagReq -> '=' : hlp

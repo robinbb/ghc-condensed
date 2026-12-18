@@ -121,7 +121,7 @@ spec = describe "Shared Primary Keys" $ do
 
     describe "RefDayKey" $ do
         let
-            dayKeyField = (\case { [dayKeyField] -> dayKeyField; _ -> error "testSqlTypeEquivalent: unexpected value" }) $
+            dayKeyField = (\case { [dayKeyField'] -> dayKeyField'; _ -> error "testSqlTypeEquivalent: unexpected value" }) $
                 getEntityFields (entityDef (Proxy @RefDayKey))
         testSqlTypeEquivalent (Proxy @RefDayKey)
 

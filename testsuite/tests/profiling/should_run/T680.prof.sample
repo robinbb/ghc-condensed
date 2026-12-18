@@ -1,13 +1,13 @@
-	Fri Dec 11 05:46 2026 Time and Allocation Profiling Report  (Final)
+	Thu Dec 17 13:46 2026 Time and Allocation Profiling Report  (Final)
 
 	   T680 +RTS -p -RTS
 
-	total time  =        0.09 secs   (91 ticks @ 1000 us, 1 processor)
-	total alloc = 449,728,280 bytes  (excludes profiling overheads)
+	total time  =        0.11 secs   (106 ticks @ 1000 us, 1 processor)
+	total alloc = 449,728,240 bytes  (excludes profiling overheads)
 
 COST CENTRE MODULE            SRC                                                       %time %alloc
 
-++          GHC.Internal.Base libraries/ghc-internal/src/GHC/Internal/Base.hs:2013:1-4  100.0   99.7
+++          GHC.Internal.Base libraries/ghc-internal/src/GHC/Internal/Base.hs:2012:1-4  100.0   99.7
 
 
                                                                                                                                                                                                                                 individual      inherited
@@ -31,7 +31,7 @@ MAIN                                         MAIN                               
           $wfdWrite                          GHC.Internal.IO.FD                                           <no location info>                                                                                 401           1    0.0    0.0     0.0    0.0
            $wwriteRawBufferPtr               GHC.Internal.IO.FD                                           <no location info>                                                                                 402           1    0.0    0.0     0.0    0.0
             throwErrnoIfMinus1RetryMayBlock2 GHC.Internal.Foreign.C.Error                                 <no location info>                                                                                 403           1    0.0    0.0     0.0    0.0
-             lvl                             GHC.Internal.IO.FD                                           <no location info>                                                                                 404           1    0.0    0.0     0.0    0.0
+             $fBufferedIOFD14                GHC.Internal.IO.FD                                           <no location info>                                                                                 404           1    0.0    0.0     0.0    0.0
  runMainIO                                   GHC.Internal.TopHandler                                      libraries/ghc-internal/src/GHC/Internal/TopHandler.hs:95:1-9                                       312           1    0.0    0.0     0.0    0.0
   runMainIO1                                 GHC.Internal.TopHandler                                      <no location info>                                                                                 313           1    0.0    0.0     0.0    0.0
    setHandler1                               GHC.Internal.Conc.Signal                                     <no location info>                                                                                 314           1    0.0    0.0     0.0    0.0
@@ -62,7 +62,7 @@ MAIN                                         MAIN                               
   k                                          Main                                                         T680.hs:19:1-17                                                                                    354           1    0.0    0.0     0.0    0.0
    foo                                       Main                                                         T680.hs:(9,1)-(16,38)                                                                              355           1    0.0    0.0     0.0    0.0
     foo.bar                                  Main                                                         T680.hs:(12,3)-(16,38)                                                                             363           1    0.0    0.0     0.0    0.0
-     foo.bar.k'                              Main                                                         T680.hs:13:9-34                                                                                    371           1    0.0    0.0     0.0    0.0
+     foo.bar.k'                              Main                                                         T680.hs:13:9-35                                                                                    371           1    0.0    0.0     0.0    0.0
       k.\                                    Main                                                         T680.hs:19:16                                                                                      372           1    0.0    0.0     0.0    0.0
   main                                       Main                                                         T680.hs:27:1-14                                                                                    317           1    0.0    0.0     0.0    0.0
   r                                          Main                                                         T680.hs:25:1-26                                                                                    352           1    0.0    0.0   100.0  100.0
@@ -72,18 +72,18 @@ MAIN                                         MAIN                               
      foo.\                                   Main                                                         T680.hs:10:12-90                                                                                   358        4001    0.0    0.1   100.0   99.8
       concatMap                              GHC.Internal.Data.Foldable                                   libraries/ghc-internal/src/GHC/Internal/Data/Foldable.hs:1136:1-9                                  359        4001    0.0    0.0   100.0   99.8
        foldr                                 GHC.Internal.Data.Foldable                                   libraries/ghc-internal/src/GHC/Internal/Data/Foldable.hs:265:5-43                                  360        4001    0.0    0.0   100.0   99.7
-        foldr                                GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:1813:1-5                                           361        4001    0.0    0.0   100.0   99.7
-         ++                                  GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2013:1-4                                           366     8006001  100.0   99.7   100.0   99.7
-         $                                   GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2293:1-3                                           362        4001    0.0    0.0     0.0    0.0
+        foldr                                GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:1812:1-5                                           361        4001    0.0    0.0   100.0   99.7
+         ++                                  GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2012:1-4                                           366     8006001  100.0   99.7   100.0   99.7
+         $                                   GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2292:1-3                                           362        4001    0.0    0.0     0.0    0.0
      foo.bar                                 Main                                                         T680.hs:(12,3)-(16,38)                                                                             364           0    0.0    0.0     0.0    0.2
       foo.bar.\                              Main                                                         T680.hs:(15,11)-(16,38)                                                                            365        4001    0.0    0.1     0.0    0.1
        foldr1                                GHC.Internal.Data.Foldable                                   libraries/ghc-internal/src/GHC/Internal/Data/Foldable.hs:402:5-39                                  367        4000    0.0    0.0     0.0    0.0
         $fFoldableList_$cfoldr1              GHC.Internal.Data.Foldable                                   libraries/ghc-internal/src/GHC/Internal/Data/Foldable.hs:701:5-10                                  368        4000    0.0    0.0     0.0    0.0
          foldr1                              GHC.Internal.List                                            libraries/ghc-internal/src/GHC/Internal/List.hs:580:1-6                                            369        4000    0.0    0.0     0.0    0.0
        foo.bar.\.k''                         Main                                                         T680.hs:15:15-27                                                                                   370        4000    0.0    0.0     0.0    0.0
-        foo.bar.k'                           Main                                                         T680.hs:13:9-34                                                                                    375           0    0.0    0.0     0.0    0.0
+        foo.bar.k'                           Main                                                         T680.hs:13:9-35                                                                                    375           0    0.0    0.0     0.0    0.0
          k.\                                 Main                                                         T680.hs:19:16                                                                                      376           0    0.0    0.0     0.0    0.0
-      foo.bar.k'                             Main                                                         T680.hs:13:9-34                                                                                    373           0    0.0    0.0     0.0    0.0
+      foo.bar.k'                             Main                                                         T680.hs:13:9-35                                                                                    373           0    0.0    0.0     0.0    0.0
        k.\                                   Main                                                         T680.hs:19:16                                                                                      374           0    0.0    0.0     0.0    0.0
  CAF                                         GHC.Internal.Conc.Signal                                     <entire-module>                                                                                    291           0    0.0    0.0     0.0    0.0
   signal_handlers                            GHC.Internal.Conc.Signal                                     libraries/ghc-internal/src/GHC/Internal/Conc/Signal.hs:45:1-15                                     315           1    0.0    0.0     0.0    0.0
@@ -94,7 +94,7 @@ MAIN                                         MAIN                               
   getLocaleEncoding                          GHC.Internal.IO.Encoding                                     libraries/ghc-internal/src/GHC/Internal/IO/Encoding.hs:176:2-18                                    323           1    0.0    0.0     0.0    0.0
   initLocaleEncoding                         GHC.Internal.IO.Encoding                                     libraries/ghc-internal/src/GHC/Internal/IO/Encoding.hs:207:1-18                                    329           1    0.0    0.0     0.0    0.0
    mkTextEncoding23                          GHC.Internal.IO.Encoding                                     <no location info>                                                                                 330           1    0.0    0.0     0.0    0.0
-    eqString                                 GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2085:1-8                                           333          29    0.0    0.0     0.0    0.0
+    eqString                                 GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2084:1-8                                           333          29    0.0    0.0     0.0    0.0
     go1                                      GHC.Internal.IO.Encoding                                     <no location info>                                                                                 331           6    0.0    0.0     0.0    0.0
      $wtoSimpleUpperCase                     GHC.Internal.Unicode.Char.UnicodeData.SimpleUpperCaseMapping libraries/ghc-internal/src/GHC/Internal/Unicode/Char/UnicodeData/SimpleUpperCaseMapping.hs:22:1-17 336           4    0.0    0.0     0.0    0.0
     mkUTF8                                   GHC.Internal.IO.Encoding.UTF8                                libraries/ghc-internal/src/GHC/Internal/IO/Encoding/UTF8.hs:56:1-6                                 343           1    0.0    0.0     0.0    0.0

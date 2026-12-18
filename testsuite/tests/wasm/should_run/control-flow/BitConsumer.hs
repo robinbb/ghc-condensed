@@ -74,8 +74,8 @@ instance Monad (BitConsumer stmt exp) where
   m >>= k = BC $ \bits past ->
                  case unBC m bits past of
                    (Produced past' a, bits') -> unBC (k a) bits' past'
-                   (Halted past, bits') -> (Halted past, bits')
-                   (Failed past msg, bits') -> (Failed past msg, bits')
+                   (Halted past'', bits') -> (Halted past'', bits')
+                   (Failed past1 msg, bits') -> (Failed past1 msg, bits')
 
 instance MonadFail (BitConsumer stmt exp) where
   fail msg = BC $ \bits past -> (Failed past msg, bits)

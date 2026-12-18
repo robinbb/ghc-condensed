@@ -15,8 +15,8 @@ import Control.Concurrent
 main = do
   [n] <- map read <$> getArgs
   mvars <- replicateM n newEmptyMVar
-  sequence_ [ forkIO $ putMVar m $! nsoln n
-            | (m,n) <- zip mvars (repeat 9) ]
+  sequence_ [ forkIO $ putMVar m $! nsoln n'
+            | (m,n') <- zip mvars (repeat 9) ]
   mapM_ takeMVar mvars
 
 nsoln nq = length (gen nq)

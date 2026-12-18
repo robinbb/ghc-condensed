@@ -38,9 +38,9 @@ sort [] = []
 sort (a:x) = insert a (sort x)
              where
              insert :: (Ord a) => a -> [a] -> [a]
-             insert a [] = [a]
-             insert a (b:x) | a <=b       = a:b:x
-                            | otherwise   = b:insert a x
+             insert a' [] = [a']
+             insert a'' (b:x') | a'' <=b       = a'':b:x'
+                            | otherwise   = b:insert a'' x'
 
 
 -- ==========================================================--
@@ -51,7 +51,7 @@ layn x =   f 1 x
            where
            f :: Int -> [[Char]] -> [Char]
            f _ [] = []
-           f n (a:x) = rjustify 4 (show n) ++") "++a++"\n"++f (n+1) x
+           f n (a:x') = rjustify 4 (show n) ++") "++a++"\n"++f (n+1) x'
 
 
 
@@ -82,12 +82,12 @@ utRandomInts s1 s2
          seed2_ok = 1 <= s2 && s2 <= 2147483398
 
          rands :: Int -> Int -> [Int]
-         rands s1 s2
-            = let k    = s1 `div` 53668
-                  s1'  = 40014 * (s1 - k * 53668) - k * 12211
+         rands s3 s4
+            = let k    = s3 `div` 53668
+                  s1'  = 40014 * (s3 - k * 53668) - k * 12211
                   s1'' = if s1' < 0 then s1' + 2147483563 else s1'
-                  k'   = s2 `div` 52774
-                  s2'  = 40692 * (s2 - k' * 52774) - k' * 3791
+                  k'   = s4 `div` 52774
+                  s2'  = 40692 * (s4 - k' * 52774) - k' * 3791
                   s2'' = if s2' < 0 then s2' + 2147483399 else s2'
                   z    = s1'' - s2''
               in
@@ -392,9 +392,9 @@ utSetSingleton x = MkSet [x]
 
 utSetFromList x = (MkSet . rmdup . sort) x
                   where rmdup []       = []
-                        rmdup [x]      = [x]
-                        rmdup (x:y:xs) | x==y       = rmdup (y:xs)
-                                       | otherwise  = x: rmdup (y:xs)
+                        rmdup [x']      = [x']
+                        rmdup (x'':y:xs) | x''==y       = rmdup (y:xs)
+                                       | otherwise  = x'': rmdup (y:xs)
 
 
 -- ==========================================================--

@@ -586,8 +586,8 @@ tryFamEqFunDeps mode eqs_for_me fam_tc work_args
 
             ; unless (hasRelevantGiven eqs_for_me work_args work_item) $
               -- hasRelevantGiven: See (CF1) in Note [Exploiting closed type families]
-              do { eqns <- mkTopBuiltinFamEqFDs fam_tc ops work_args work_rhs
-                 ; tryFDEqns True fam_tc work_args work_item eqns } }
+              do { eqns' <- mkTopBuiltinFamEqFDs fam_tc ops work_args work_rhs
+                 ; tryFDEqns True fam_tc work_args work_item eqns' } }
 
   | isGiven ev  -- See (INJFAM:Given)
   , not (tcsmResumable mode)   -- In the pattern-match checker, continue even for
@@ -704,7 +704,7 @@ getRelevantBranches ax work_args work_rhs
           Just eqn -> eqn : go branches
           Nothing  ->       go branches
       where
-         is_relevant branch@(CoAxBranch { cab_tvs = qtvs
+         is_relevant branch'@(CoAxBranch { cab_tvs = qtvs
                                         , cab_lhs = lhs_tys
                                         , cab_rhs = rhs_ty })
             | Just subst <- tcUnifyTysForInjectivity Unifying (rhs_ty:lhs_tys) work_tys
@@ -715,7 +715,7 @@ getRelevantBranches ax work_args work_rhs
                   lhs_tys'       = substTys subst' lhs_tys
                   rhs_ty'        = substTy  subst' rhs_ty
                   branch_tys'    = rhs_ty' : lhs_tys'
-            , noEarlierMatchCheck lhs_tys' branch  -- See (RW4) in Note [Relevance]
+            , noEarlierMatchCheck lhs_tys' branch'  -- See (RW4) in Note [Relevance]
             = Just (FDEqns { fd_qtvs = qtvs'
                            , fd_eqs  = zipWith Pair branch_tys' work_tys })
                               -- Do not apply the substition to `work_tys`;

@@ -514,8 +514,8 @@ internSB sbs = do
 bucket_match :: [FastString] -> ShortByteString -> Maybe FastString
 bucket_match fs sbs = go fs
   where go [] = Nothing
-        go (fs@(FastString {fs_sbs=fs_sbs}) : ls)
-          | fs_sbs == sbs = Just fs
+        go (fs'@(FastString {fs_sbs=fs_sbs}) : ls)
+          | fs_sbs == sbs = Just fs'
           | otherwise     = go ls
 -- bucket_match used to inline before changes to instance Eq ShortByteString
 -- in bytestring-0.12, which made it slightly larger than inlining threshold.
@@ -533,10 +533,10 @@ mkFastStringBytes !ptr !len =
 newSBSFromPtr :: Ptr a -> Int -> IO ShortByteString
 newSBSFromPtr (Ptr src#) (I# len#) =
   IO $ \s ->
-    case newByteArray# len# s of { (# s, dst# #) ->
-    case copyAddrToByteArray# src# dst# 0# len# s of { s ->
-    case unsafeFreezeByteArray# dst# s of { (# s, ba# #) ->
-    (# s, SBS.SBS ba# #) }}}
+    case newByteArray# len# s of { (# s', dst# #) ->
+    case copyAddrToByteArray# src# dst# 0# len# s' of { s'' ->
+    case unsafeFreezeByteArray# dst# s'' of { (# s1, ba# #) ->
+    (# s1, SBS.SBS ba# #) }}}
 
 -- | Create a 'FastString' by copying an existing 'ByteString'
 mkFastStringByteString :: ByteString -> FastString

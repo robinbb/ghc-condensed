@@ -100,7 +100,7 @@ children (Any x) = gmapQ Any x
 compose0 :: Any -> CtorName -> Any
 compose0 x c | either (const False) (== c) $ try1 $ ctor x = x
 compose0 (Any x) c = Any $ fromConstrB err y `asTypeOf` x
-    where y = case readConstr (D.dataTypeOf x) c of { Just y -> y; _ -> error "compose0: unexpected value" }
+    where y = case readConstr (D.dataTypeOf x) c of { Just y' -> y'; _ -> error "compose0: unexpected value" }
           err :: b
           err = error $ "Data.Generics.Any: Undefined field inside compose0, " ++ c ++ " :: " ++ show (Any x)
 
@@ -111,10 +111,10 @@ recompose (Any x) cs | null s = Any $ res `asTypeOf` x
     where (res,s) = runState (fromConstrM field (D.toConstr x) >>= \r -> return (r `asTypeOf` x)) cs
 
           field :: Data d => State [Any] d
-          field = do cs <- get
-                     if null cs then err else do
-                         put $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs)
-                         return $ fromAny $ maybe (error "head: empty list") NE.head (NE.nonEmpty cs)
+          field = do cs' <- get
+                     if null cs' then err else do
+                         put $ maybe (error "tail: empty list") NE.tail (NE.nonEmpty cs')
+                         return $ fromAny $ maybe (error "head: empty list") NE.head (NE.nonEmpty cs')
 
           err :: b
           err = error $ "Data.Generics.Any.recompose: Incorrect number of children to recompose, " ++

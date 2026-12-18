@@ -21,9 +21,9 @@ go 0 y = y
 go n y = innerGo n y
   where
     innerGo 10 _ = 0 -- we want to be lazy in thunk
-    innerGo 0 y = case thunk of
+    innerGo 0 y'' = case thunk of
         Nothing -> error "dead code"
-        Just y' -> go (n-1) (y + y')
-    innerGo n y = innerGo (n-1) (y*y)
+        Just y' -> go (n-1) (y'' + y')
+    innerGo n' y1 = innerGo (n'-1) (y1*y1)
 
     thunk = if y==0 then Just (y + y) else Just y

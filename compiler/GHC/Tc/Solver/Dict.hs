@@ -136,7 +136,7 @@ canDictCt ev cls tys
                             -- in GHC.Tc.Types.Evidence
                             -- and Note [Warn about defaulted CallStacks]
 
-       ; new_ev <- CtWanted <$> newWantedEvVarNC new_loc rws pred
+       ; new_ev <- CtWanted <$> newWantedEvVarNC new_loc rws pred'
 
          -- Then we solve the wanted by pushing the call-site
          -- onto the newly emitted CallStack
@@ -160,7 +160,7 @@ canDictCt ev cls tys
   where
     loc  = ctEvLoc ev
     orig = ctLocOrigin loc
-    pred = ctEvPred ev
+    pred' = ctEvPred ev
 
 {- *********************************************************************
 *                                                                      *
@@ -174,25 +174,25 @@ solveCallStack ev ev_cs
   -- We're given ev_cs :: CallStack, but the evidence term should be a
   -- dictionary, so we have to coerce ev_cs to a dictionary for
   -- `IP ip CallStack`. See Note [Overview of implicit CallStacks]
-  = do { inner_stk <- evCallStack pred ev_cs
-       ; let ev_tm = EvExpr (evWrapIPE pred inner_stk)
+  = do { inner_stk <- evCallStack pred' ev_cs
+       ; let ev_tm = EvExpr (evWrapIPE pred' inner_stk)
        ; setDictIfWanted ev EvCanonical ev_tm }
          -- EvCanonical: see Note [CallStack and ExceptionContext hack]
   where
-    pred = ctEvPred ev
+    pred' = ctEvPred ev
 
 -- Dictionary for CallStack implicit parameters
 evCallStack :: TcPredType -> EvCallStack -> TcS EvExpr
 -- See Note [Overview of implicit CallStacks] in GHC.Tc.Types.Evidence
 evCallStack _ EvCsEmpty
   = Var <$> wrapTcS (tcLookupKnownOccId emptyCallStackIdOcc)
-evCallStack pred (EvCsPushCall fs loc tm)
+evCallStack pred' (EvCsPushCall fs loc tm)
   = do { df <- getDynFlags
        ; m  <- getModule
        ; srcLocDataCon <- wrapTcS (tcLookupKnownOccDataCon srcLocDataConOcc)
        ; mk_str <- getMkStringIds TcM.tcLookupKnownKeyId
        ; let platform = targetPlatform df
-             mkSrcLoc l = mkCoreConWrapApps srcLocDataCon
+             mkSrcLoc' l = mkCoreConWrapApps srcLocDataCon
                             [ mkStringExprFSWith mk_str (unitFS $ moduleUnit m)
                             , mkStringExprFSWith mk_str (moduleNameFS $ moduleName m)
                             , mkStringExprFSWith mk_str (srcSpanFile l)
@@ -204,12 +204,12 @@ evCallStack pred (EvCsPushCall fs loc tm)
 
        ; push_cs_id <- wrapTcS (tcLookupKnownOccId pushCallStackIdOcc)
        ; let name_expr = mkStringExprFSWith mk_str fs
-       ; let loc_expr  = mkSrcLoc loc
+       ; let loc_expr  = mkSrcLoc' loc
                -- At this point tm :: IP sym CallStack
                -- but we need the actual CallStack to pass to pushCS,
                -- so we use evUwrapIP to strip the dictionary wrapper
                -- See Note [Overview of implicit CallStacks]
-       ; let outer_stk = evUnwrapIPE pred tm
+       ; let outer_stk = evUnwrapIPE pred' tm
        ; return (mkCoreApps (Var push_cs_id)
                     [mkCoreTup [name_expr, loc_expr], outer_stk]) }
 
@@ -861,7 +861,7 @@ try_instances inerts work_item@(DictCt { di_ev = ev@(CtWanted wev), di_cls = cls
 
 chooseInstance :: WantedCtEvidence -> ClsInstResult -> TcS ()
 chooseInstance work_item@(WantedCt { ctev_dest = dest, ctev_rewriters = rws
-                                   , ctev_loc = loc, ctev_pred = pred })
+                                   , ctev_loc = loc, ctev_pred = pred' })
                (OneInst { cir_new_theta   = theta
                         , cir_what        = what
                         , cir_mk_ev       = mk_ev
@@ -869,19 +869,19 @@ chooseInstance work_item@(WantedCt { ctev_dest = dest, ctev_rewriters = rws
   = do { traceTcS "doTopReact/found instance for" $ ppr work_item
 
       -- Check that the dfun is well-staged in the Template Haskell sense
-       ; checkWellLevelledDFun loc what pred
+       ; checkWellLevelledDFun loc what pred'
 
        -- zapped_loc: after applying an instance we can set ScOrigin to
        -- NotNakedSc, so that prohibitedSuperClassSolve never fires
        -- See Note [Solving superclass constraints] in
        -- GHC.Tc.TyCl.Instance, (sc1).
-       ; let zapped_loc | ScOrigin what _ <- ctLocOrigin loc
-                        = setCtLocOrigin loc (ScOrigin what NotNakedSc)
+       ; let zapped_loc | ScOrigin what' _ <- ctLocOrigin loc
+                        = setCtLocOrigin loc (ScOrigin what' NotNakedSc)
                         | otherwise
                         = loc
 
        -- Deeper location for new constraints
-       ; deeper_loc <- bumpReductionDepth zapped_loc pred
+       ; deeper_loc <- bumpReductionDepth zapped_loc pred'
 
        ; assertPprM (getTcEvBindsVar >>= return . not . isCoEvBindsVar)
                     (ppr work_item)
@@ -911,8 +911,8 @@ matchClassInst dflags inerts clas tys loc
        ; return NotSure }
 
   | otherwise
-  = do { traceTcS "matchClassInst" $ text "pred =" <+> ppr pred <+> char '{'
-       ; local_res <- matchLocalInst pred loc
+  = do { traceTcS "matchClassInst" $ text "pred =" <+> ppr pred' <+> char '{'
+       ; local_res <- matchLocalInst pred' loc
        ; case local_res of
            OneInst {} ->  -- See Note [Local instances and incoherence]
                 do { traceTcS "} matchClassInst local match" $ ppr local_res
@@ -930,7 +930,7 @@ matchClassInst dflags inerts clas tys loc
                     ; traceTcS "} matchClassInst global result" $ ppr global_res
                     ; return global_res } }
   where
-    pred = mkClassPred clas tys
+    pred' = mkClassPred clas tys
 
 -- | Returns True iff there are no Given constraints that might,
 -- potentially, match the given class constraint. This is used when checking to see if a
@@ -990,9 +990,9 @@ top-level identifiers.
 warn_custom_warn_instance :: ClsInstResult -> CtLoc -> TcS ()
 warn_custom_warn_instance (OneInst{ cir_what = what }) ct_loc
   | TopLevInstance{ iw_dfun_id = dfun, iw_warn = Just warn } <- what = do
-      let mod = nameModule $ getName dfun
+      let mod' = nameModule $ getName dfun
       this_mod <- getModule
-      when (this_mod /= mod)
+      when (this_mod /= mod')
           -- We don't emit warnings for usages inside of the same module
           -- to prevent it being triggered for instance child declarations
         $ ctLocWarnTcS ct_loc
@@ -1117,11 +1117,11 @@ matchLocalInst body_pred loc
 
     do { -- Find the best match
          -- See Note [Use only the best matching quantified constraint]
-         matches <- mapM mk_instDFun matches
-       ; unifs   <- mapM mk_instDFun unifs
-       ; case dominatingMatch matches of
+         matches' <- mapM mk_instDFun matches
+       ; unifs'   <- mapM mk_instDFun unifs
+       ; case dominatingMatch matches' of
           { Just (dfun_id, tys, theta)
-            | all ((theta `impliedBySCs`) . thdOf3) unifs
+            | all ((theta `impliedBySCs`) . thdOf3) unifs'
             ->
             do { let result = OneInst { cir_new_theta   = theta
                                       , cir_mk_ev       = evDFunApp dfun_id tys
@@ -1130,15 +1130,15 @@ matchLocalInst body_pred loc
                ; traceTcS "Best local instance found:" $
                   vcat [ text "body_pred:" <+> ppr body_pred
                        , text "result:" <+> ppr result
-                       , text "matches:" <+> ppr matches
-                       , text "unifs:" <+> ppr unifs ]
+                       , text "matches:" <+> ppr matches'
+                       , text "unifs:" <+> ppr unifs' ]
                ; return result }
 
           ; mb_best ->
             do { traceTcS "Multiple local instances; not committing to any"
                   $ vcat [ text "body_pred:" <+> ppr body_pred
-                         , text "matches:" <+> ppr matches
-                         , text "unifs:" <+> ppr unifs
+                         , text "matches:" <+> ppr matches'
+                         , text "unifs:" <+> ppr unifs'
                          , text "best_match:" <+> ppr mb_best ]
                ; return NotSure }}}}}
   where
@@ -1147,8 +1147,8 @@ matchLocalInst body_pred loc
     mk_instDFun :: (CtEvidence, [DFunInstType]) -> TcS InstDFun
     mk_instDFun (ev, tys) =
       let dfun_id = ctEvEvId ev
-      in do { (tys, theta) <- instDFunType (ctEvEvId ev) tys
-            ; return (dfun_id, tys, theta) }
+      in do { (tys', theta) <- instDFunType (ctEvEvId ev) tys
+            ; return (dfun_id, tys', theta) }
 
     -- Compute matching and unifying local instances
     match_local_inst :: InertSet
@@ -1220,7 +1220,7 @@ impliedBySCs :: TcThetaType -> TcThetaType -> Bool
 impliedBySCs c1 c2 = all in_c2 c1
   where
     in_c2 :: TcPredType -> Bool
-    in_c2 pred = any (pred `tcEqType`) c2_expanded
+    in_c2 pred' = any (pred' `tcEqType`) c2_expanded
 
     c2_expanded :: [TcPredType]  -- Includes all superclasses
     c2_expanded = [ q | p <- c2, q <- p : transSuperClasses p ]
@@ -1786,8 +1786,8 @@ mk_superclasses :: ExpansionFuel -> NameSet -> CtEvidence
                 -> [TyVar] -> ThetaType -> PredType -> TcS [Ct]
 -- Return this constraint, plus its superclasses, if any
 -- Precondition: fuel >= 0
-mk_superclasses fuel rec_clss ev tvs theta pred
-  | ClassPred cls tys <- classifyPredType pred
+mk_superclasses fuel rec_clss ev tvs theta pred'
+  | ClassPred cls tys <- classifyPredType pred'
   = assertFuelPrecondition fuel $
     mk_superclasses_of fuel rec_clss ev tvs theta cls tys
 
@@ -1822,15 +1822,15 @@ mk_superclasses_of fuel rec_clss ev tvs theta cls tys
 
     mk_this_ct :: ExpansionFuel -> Ct
     -- We can't use CNonCanonical here because we need to track the fuel
-    mk_this_ct fuel | null tvs, null theta
+    mk_this_ct fuel' | null tvs, null theta
                     = CDictCan (DictCt { di_ev = ev, di_cls = cls
-                                       , di_tys = tys, di_pend_sc = fuel })
+                                       , di_tys = tys, di_pend_sc = fuel' })
                     -- NB: If there is a loop, we cut off, so we have not
                     --     added the superclasses, hence cc_pend_sc = fuel
                     | otherwise
                     = CQuantCan (QCI { qci_tvs = tvs, qci_theta = theta
                                      , qci_body = mkClassPred cls tys
-                                     , qci_ev = ev, qci_pend_sc = fuel })
+                                     , qci_ev = ev, qci_pend_sc = fuel' })
 
 
 {- Note [Equality superclasses in quantified constraints]

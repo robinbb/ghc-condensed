@@ -27,8 +27,8 @@ optCallCount opts = Just $
 
         , tcPluginSolve = \State{callref = c} _ _ _ -> do
             n <- unsafeTcPluginTcM $ readMutVar c
-            let msg = if null opts then "" else mconcat opts
-            tcPluginIO . putStrLn $ "Echo TcPlugin " ++ msg ++ "#" ++ show n
+            let msg' = if null opts then "" else mconcat opts
+            tcPluginIO . putStrLn $ "Echo TcPlugin " ++ msg' ++ "#" ++ show n
 
             -- TODO: Remove #20791
             tcPluginIO $ hFlush stdout
