@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
-#endif
 
 -- | __Note__: the contents of this module are re-exported by
 -- "Test.QuickCheck". You do not need to import it directly.

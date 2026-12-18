@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
-#ifndef NO_GENERICS
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE DefaultSignatures #-}
-#endif
 module Text.Show.PrettyVal ( PrettyVal(prettyVal) ) where
 
 import Prelude (fromInteger)
@@ -26,12 +24,10 @@ import Data.Text(Text)
 import qualified Data.Text as Text
 import Data.Fixed (Fixed, HasResolution)
 
-#ifndef NO_GENERICS
 import Data.Ratio
 import Data.Word
 import Data.Int
 import GHC.Generics
-#endif
 
 -- | A class for types that may be reified into a value.
 -- Instances of this class may be derived automatically,
@@ -40,7 +36,6 @@ class PrettyVal a where
   prettyVal :: a -> Value
   listValue :: [a] -> Value
 
-#ifndef NO_GENERICS
 
   default prettyVal :: (GDump (Rep a), Generic a) => a -> Value
   prettyVal = oneVal . gdump . from
@@ -84,7 +79,6 @@ instance (GDump f, Constructor c) => GDump (M1 C c f) where
 
 instance (GDump f, Selector s) => GDump (M1 S s f) where
   gdump it@(M1 x) = repeat (selName it) `zip` map snd (gdump x)
-#endif
 
 oneVal :: [(Name,Value)] -> Value
 oneVal x =

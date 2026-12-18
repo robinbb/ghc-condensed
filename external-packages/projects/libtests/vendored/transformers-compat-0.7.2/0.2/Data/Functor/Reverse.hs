@@ -33,11 +33,7 @@ import Data.Traversable
 import Data.Monoid
 
 #ifndef HASKELL98
-# ifdef GENERIC_DERIVING
-import Generics.Deriving.Base
-#else
 import GHC.Generics
-# endif
 #endif
 
 -- | The same functor, but with 'Foldable' and 'Traversable' instances

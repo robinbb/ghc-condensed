@@ -1,21 +1,9 @@
 #include "HsOpenSSL.h"
 
-#if (OPENSSL_VERSION_NUMBER >= 0x10100000L && defined(FAST_BIGNUM))
--- BIGNUM is opaque type in OpenSSL 1.1.x
-#undef FAST_BIGNUM
-#endif
 
-#if defined(FAST_BIGNUM)
-{-# LANGUAGE BangPatterns             #-}
-#endif
 {-# LANGUAGE EmptyDataDecls           #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE CApiFFI                  #-}
-#if defined(FAST_BIGNUM)
-{-# LANGUAGE MagicHash                #-}
-{-# LANGUAGE UnboxedTuples            #-}
-{-# LANGUAGE UnliftedFFITypes         #-}
-#endif
 {-# OPTIONS_HADDOCK prune             #-}
 -- |BN - multiprecision integer arithmetics
 module OpenSSL.BN
@@ -69,14 +57,8 @@ import           Foreign.Storable
 import           OpenSSL.Utils
 import           System.IO.Unsafe
 
-#if defined(FAST_BIGNUM)
-import           Foreign.C.Types
-import           GHC.Base
-import           GHC.Integer.GMP.Internals
-#else
 import           Control.Monad
 import           Foreign.C
-#endif
 
 -- |'BigNum' is an opaque object representing a big number.
 newtype BigNum = BigNum (Ptr BIGNUM)
@@ -104,7 +86,6 @@ wrapBN :: Ptr BIGNUM -> BigNum
 wrapBN = BigNum
 
 
-#if !defined(FAST_BIGNUM)
 
 {- slow, safe functions ----------------------------------------------------- -}
 
@@ -135,113 +116,6 @@ integerToBN i = do
       _ <- _dec2bn bnptr str >>= failIf (== 0)
       wrapBN `fmap` peek bnptr))
 
-#else
-
-{- fast, dangerous functions ------------------------------------------------ -}
-
--- Both BN (the OpenSSL library) and GMP (used by GHC) use the same internal
--- representation for numbers: an array of words, least-significant first. Thus
--- we can move from Integer's to BIGNUMs very quickly: by copying in the worst
--- case and by just alloca'ing and pointing into the Integer in the fast case.
--- Note that, in the fast case, it's very important that any foreign function
--- calls be "unsafe", that is, they don't call back into Haskell. Otherwise the
--- GC could do nasty things to the data which we thought that we had a pointer
--- to
-
-foreign import capi unsafe "string.h memcpy"
-        _copy_in :: ByteArray## -> Ptr () -> CSize -> IO (Ptr ())
-
-foreign import capi unsafe "string.h memcpy"
-        _copy_out :: Ptr () -> ByteArray## -> CSize -> IO (Ptr ())
-
--- These are taken from Data.Binary's disabled fast Integer support
-data ByteArray = BA  !ByteArray##
-data MBA       = MBA !(MutableByteArray## RealWorld)
-
-newByteArray :: Int## -> IO MBA
-newByteArray sz = IO $ \s ->
-  case newByteArray## sz s of { (## s', arr ##) ->
-  (## s', MBA arr ##) }
-
-freezeByteArray :: MutableByteArray## RealWorld -> IO ByteArray
-freezeByteArray arr = IO $ \s ->
-  case unsafeFreezeByteArray## arr s of { (## s', arr' ##) ->
-  (## s', BA arr' ##) }
-
--- | Convert a BIGNUM to an Integer
-bnToInteger :: BigNum -> IO Integer
-bnToInteger bn = do
-  nlimbs <- (#peek BIGNUM, top) (unwrapBN bn) :: IO CInt
-  case nlimbs of
-    0 -> return 0
-    1 -> do (I## i) <- (#peek BIGNUM, d) (unwrapBN bn) >>= peek
-            negative <- (#peek BIGNUM, neg) (unwrapBN bn) :: IO CInt
-            if negative == 0
-               then return $ S## i
-               else return $ S## (0## -## i)
-    _ -> do
-      let !(I## nlimbsi) = fromIntegral nlimbs
-          !(I## limbsize) = (#size unsigned long)
-      (MBA arr) <- newByteArray (nlimbsi *## limbsize)
-      (BA ba) <- freezeByteArray arr
-      limbs <- (#peek BIGNUM, d) (unwrapBN bn)
-      _ <- _copy_in ba limbs $ fromIntegral $ nlimbs * (#size unsigned long)
-      negative <- (#peek BIGNUM, neg) (unwrapBN bn) :: IO CInt
-      if negative == 0
-         then return $ Jp## (byteArrayToBigNat## ba nlimbsi)
-         else return $ Jn## (byteArrayToBigNat## ba nlimbsi)
-
--- | This is a GHC specific, fast conversion between Integers and OpenSSL
---   bignums. It returns a malloced BigNum.
-integerToBN :: Integer -> IO BigNum
-integerToBN (S## 0##) = do
-  bnptr <- mallocBytes (#size BIGNUM)
-  (#poke BIGNUM, d) bnptr nullPtr
-  -- This is needed to give GHC enough type information
-  let one :: CInt
-      one = 1
-      zero :: CInt
-      zero = 0
-  (#poke BIGNUM, flags) bnptr one
-  (#poke BIGNUM, top) bnptr zero
-  (#poke BIGNUM, dmax) bnptr zero
-  (#poke BIGNUM, neg) bnptr zero
-  return (wrapBN bnptr)
-
-integerToBN (S## v) = do
-  bnptr <- mallocBytes (#size BIGNUM)
-  limbs <- malloc :: IO (Ptr CULong)
-  poke limbs $ fromIntegral $ abs $ I## v
-  (#poke BIGNUM, d) bnptr limbs
-  -- This is needed to give GHC enough type information since #poke just
-  -- uses an offset
-  let one :: CInt
-      one = 1
-  (#poke BIGNUM, flags) bnptr one
-  (#poke BIGNUM, top) bnptr one
-  (#poke BIGNUM, dmax) bnptr one
-  (#poke BIGNUM, neg) bnptr (if (I## v) < 0 then one else 0)
-  return (wrapBN bnptr)
-
-integerToBN v =
-  case v of
-    Jp## bn -> convert 0 bn
-    Jn## bn -> convert 1 bn
-    S## _   -> undefined
-  where
-    convert :: CInt -> BigNat -> IO BigNum
-    convert negValue bn@(BN## bytearray) = do
-      let nlimbs = I## (sizeofBigNat## bn)
-      bnptr <- mallocBytes (#size BIGNUM)
-      limbs <- mallocBytes ((#size unsigned long) * nlimbs)
-      (#poke BIGNUM, d) bnptr limbs
-      (#poke BIGNUM, flags) bnptr (1 :: CInt)
-      _ <- _copy_out limbs bytearray (fromIntegral $ (#size unsigned long) * nlimbs)
-      (#poke BIGNUM, top) bnptr ((fromIntegral nlimbs) :: CInt)
-      (#poke BIGNUM, dmax) bnptr ((fromIntegral nlimbs) :: CInt)
-      (#poke BIGNUM, neg) bnptr negValue
-      return (wrapBN bnptr)
-#endif
 
 -- TODO: we could make a function which doesn't even allocate BN data if we
 -- wanted to be very fast and dangerout. The BIGNUM could point right into the

@@ -70,11 +70,7 @@ import Control.Monad.Signatures
 
 
 #ifndef HASKELL98
-# ifdef GENERIC_DERIVING
-import Generics.Deriving.Base
-#else
 import GHC.Generics
-# endif
 #endif
 
 -- ---------------------------------------------------------------------------

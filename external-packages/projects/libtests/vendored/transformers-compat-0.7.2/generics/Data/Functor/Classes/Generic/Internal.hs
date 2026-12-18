@@ -97,11 +97,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Char (isSymbol, ord)
 import Data.Functor.Classes
-#ifdef GENERIC_DERIVING
-import Generics.Deriving.Base hiding (prec)
-#else
 import GHC.Generics hiding (prec)
-#endif
 import GHC.Read (paren, parens)
 import GHC.Show (appPrec, appPrec1, showSpace)
 import Text.ParserCombinators.ReadPrec

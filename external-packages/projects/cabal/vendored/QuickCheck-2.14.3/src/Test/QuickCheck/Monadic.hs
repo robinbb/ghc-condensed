@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
-#ifndef NO_ST_MONAD
-#endif
 {-|
 Module   : Test.QuickCheck.Monadic
 
@@ -63,10 +59,8 @@ module Test.QuickCheck.Monadic (
   , monadic
   , monadic'
   , monadicIO
-#ifndef NO_ST_MONAD
   , monadicST
   , runSTGen
-#endif
   ) where
 
 import Control.Monad ((>>))
@@ -92,14 +86,10 @@ import Control.Monad(liftM)
 import Control.Monad.ST
 import Control.Applicative
 
-#ifndef NO_TRANSFORMERS
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Class
-#endif
 
-#ifndef NO_MONADFAIL
 import qualified Control.Monad.Fail as Fail
-#endif
 
 --------------------------------------------------------------------------
 -- type PropertyM
@@ -131,18 +121,14 @@ instance Monad m => Monad (PropertyM m) where
   return = pure
   (>>=) = bind
 
-#ifndef NO_MONADFAIL
 instance Monad m => Fail.MonadFail (PropertyM m) where
   fail = fail_
-#endif
 
-#ifndef NO_TRANSFORMERS
 instance MonadTrans PropertyM where
   lift = run
 
 instance MonadIO m => MonadIO (PropertyM m) where
   liftIO = run . liftIO
-#endif
 
 stop :: (Testable prop, Monad m) => prop -> PropertyM m a
 stop p = MkPropertyM (\_k -> return (return (property p)))
@@ -276,7 +262,6 @@ monadic' (MkPropertyM m) = m (\prop -> return (return (property prop)))
 monadicIO :: Testable a => PropertyM IO a -> Property
 monadicIO = monadic ioProperty
 
-#ifndef NO_ST_MONAD
 -- | Runs the property monad for 'ST'-computations.
 --
 -- @
@@ -299,7 +284,6 @@ runSTGen :: (forall s. Gen (ST s a)) -> Gen a
 runSTGen f = do
   Capture eval <- capture
   return (runST (eval f))
-#endif
 
 --------------------------------------------------------------------------
 -- the end.

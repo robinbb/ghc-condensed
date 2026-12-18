@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
-#ifndef NO_ST_MONAD
-#endif
 -- | Unsafe combinators for the 'Gen' monad.
 --
 -- 'Gen' is only morally a monad: two generators that are supposed
@@ -35,7 +31,6 @@ promote m = flip liftM m <$> delay
 delay :: Gen (Gen a -> a)
 delay = MkGen (\r n g -> unGen g r n)
 
-#ifndef NO_ST_MONAD
 -- | A variant of 'delay' that returns a polymorphic evaluation function.
 -- Can be used in a pinch to generate polymorphic (rank-2) values:
 --
@@ -51,4 +46,3 @@ capture :: Gen Capture
 capture = MkGen (\r n -> Capture (\g -> unGen g r n))
 
 newtype Capture = Capture (forall a. Gen a -> a)
-#endif

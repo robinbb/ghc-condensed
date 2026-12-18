@@ -1,11 +1,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 -- | Combinators for constructing properties.
 {-# LANGUAGE CPP #-}
-#ifndef NO_TYPEABLE
-#endif
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
 module Test.QuickCheck.Property where
 
 import Prelude (fromInteger, fromRational)
@@ -32,15 +28,11 @@ import Test.QuickCheck.Text( isOneLine, putLine )
 import Test.QuickCheck.Exception
 import Test.QuickCheck.State( State(terminal), Confidence(..) )
 
-#ifndef NO_TIMEOUT
 import System.Timeout(timeout)
-#endif
 import Data.Maybe
 import Control.Applicative
 import Control.Monad
-#ifndef NO_DEEPSEQ
 import Control.DeepSeq
-#endif
 
 --------------------------------------------------------------------------
 -- fixities
@@ -545,9 +537,7 @@ stdConfidence =
 -- not what you want, use 'tabulate'.
 label :: Testable prop => String -> prop -> Property
 label s =
-#ifndef NO_DEEPSEQ
   s `deepseq`
-#endif
   mapTotalResult $
     \res -> res { labels = s:labels res }
 
@@ -595,9 +585,7 @@ classify :: Testable prop =>
          -> prop -> Property
 classify False _ = property
 classify True s =
-#ifndef NO_DEEPSEQ
   s `deepseq`
-#endif
   mapTotalResult $
     \res -> res { classes = s:classes res }
 
@@ -698,9 +686,7 @@ cover p x s = mapTotalResult f . classify x s
 -- 16% LogOut
 tabulate :: Testable prop => String -> [String] -> prop -> Property
 tabulate key values =
-#ifndef NO_DEEPSEQ
   key `deepseq` values `deepseq`
-#endif
   mapTotalResult $
     \res -> res { tables = [(key, value) | value <- values] ++ tables res }
 
@@ -750,9 +736,7 @@ tabulate key values =
 coverTable :: Testable prop =>
   String -> [(String, Double)] -> prop -> Property
 coverTable table xs =
-#ifndef NO_DEEPSEQ
   table `deepseq` xs `deepseq`
-#endif
   mapTotalResult $
     \res -> res { requiredCoverage = ys ++ requiredCoverage res }
   where
@@ -802,9 +786,6 @@ onTimeout timeoutResult n = mapRoseResult f
       res' <- timeout n (protectResult (return res)) `orError`
         timeoutResult
       return (MkRose res' (map f roses))
-#ifdef NO_TIMEOUT
-    timeout _ = fmap Just
-#endif
 
 
 
@@ -986,11 +967,9 @@ x =/= y =
     interpret True  = " /= "
     interpret False = " == "
 
-#ifndef NO_DEEPSEQ
 -- | Checks that a value is total, i.e., doesn't crash when evaluated.
 total :: NFData a => a -> Property
 total x = property (rnf x)
-#endif
 
 --------------------------------------------------------------------------
 -- the end.

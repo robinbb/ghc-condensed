@@ -87,11 +87,7 @@ import Data.Monoid
 import Data.Traversable (Traversable(traverse))
 
 #ifndef HASKELL98
-# ifdef GENERIC_DERIVING
-import Generics.Deriving.Base
-#else
 import GHC.Generics
-# endif
 #endif
 
 -- | The parameterizable exception monad.

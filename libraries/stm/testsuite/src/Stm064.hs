@@ -23,7 +23,6 @@ import           Control.Concurrent.STM
 import           Control.Monad          (unless)
 
 main :: IO ()
-#if !defined(GHC_7_6_1)
 main = do
   x <- atomically $ do
          t <- newTVar (1 :: Integer)
@@ -33,6 +32,3 @@ main = do
 
   unless (x == 2) $
     fail (show x)
-#else
-main = putStrLn "Warning: test disabled for GHC < 7.6"
-#endif

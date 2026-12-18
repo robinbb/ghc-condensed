@@ -3,18 +3,10 @@
 -- __Note__: the contents of this module are re-exported by
 -- "Test.QuickCheck". You do not need to import it directly.
 {-# LANGUAGE CPP #-}
-#ifndef NO_GENERICS
 {-# LANGUAGE DefaultSignatures, TypeOperators #-}
 #define OVERLAPPING_ {-# OVERLAPPING #-}
-#endif
-#ifndef NO_POLYKINDS
-#endif
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
-#endif
-#ifndef NO_NEWTYPE_DERIVING
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-#endif
 module Test.QuickCheck.Arbitrary
   (
   -- * Arbitrary and CoArbitrary classes
@@ -45,14 +37,12 @@ module Test.QuickCheck.Arbitrary
   , arbitraryASCIIChar     -- :: Gen Char
   , arbitraryPrintableChar -- :: Gen Char
   -- ** Helper functions for implementing shrink
-#ifndef NO_GENERICS
   , RecursivelyShrink
   , GSubterms
   , genericShrink      -- :: (Generic a, Arbitrary a, RecursivelyShrink (Rep a), GSubterms (Rep a) a) => a -> [a]
   , subterms           -- :: (Generic a, Arbitrary a, GSubterms (Rep a) a) => a -> [a]
   , recursivelyShrink  -- :: (Generic a, RecursivelyShrink (Rep a)) => a -> [a]
   , genericCoarbitrary -- :: (Generic a, GCoArbitrary (Rep a)) => a -> Gen b -> Gen b
-#endif
   , shrinkNothing            -- :: a -> [a]
   , shrinkList               -- :: (a -> [a]) -> [a] -> [[a]]
   , shrinkMap                -- :: Arbitrary a -> (a -> b) -> (b -> a) -> b -> [b]
@@ -126,12 +116,10 @@ import Data.Char
   , GeneralCategory(..)
   )
 
-#ifndef NO_FIXED
 import Data.Fixed
   ( Fixed
   , HasResolution
   )
-#endif
 
 import Data.Ratio
   ( Ratio
@@ -181,9 +169,7 @@ import Data.Word(Word8, Word16, Word32, Word64)
 import System.Exit (ExitCode(..))
 import Foreign.C.Types
 
-#ifndef NO_GENERICS
 import GHC.Generics
-#endif
 
 import qualified Data.Set as Set
 import qualified Data.IntSet as IntSet
@@ -197,12 +183,10 @@ import qualified Data.Monoid as Monoid
 import qualified Data.Semigroup as Semigroup
 #endif
 
-#ifndef NO_TRANSFORMERS
 import Data.Functor.Identity
 import Data.Functor.Constant
 import Data.Functor.Compose
 import Data.Functor.Product
-#endif
 
 #if defined(MIN_VERSION_base)
 import Data.Ord
@@ -349,7 +333,6 @@ arbitrary2 = liftArbitrary2 arbitrary arbitrary
 shrink2 :: (Arbitrary2 f, Arbitrary a, Arbitrary b) => f a b -> [f a b]
 shrink2 = liftShrink2 shrink shrink
 
-#ifndef NO_GENERICS
 -- | Shrink a term to any of its immediate subterms,
 -- and also recursively shrink all subterms.
 genericShrink :: (Generic a, RecursivelyShrink (Rep a), GSubterms (Rep a) a) => a -> [a]
@@ -455,7 +438,6 @@ instance OVERLAPPING_ GSubtermsIncl (K1 i a) a where
 instance GSubtermsIncl (K1 i a) b where
   gSubtermsIncl (K1 _) = []
 
-#endif
 
 -- instances
 
@@ -562,11 +544,9 @@ instance (RealFloat a, Arbitrary a) => Arbitrary (Complex a) where
   shrink (x :+ y) = [ x' :+ y | x' <- shrink x ] ++
                     [ x :+ y' | y' <- shrink y ]
 
-#ifndef NO_FIXED
 instance HasResolution a => Arbitrary (Fixed a) where
   arbitrary = arbitrarySizedFractional
   shrink    = shrinkDecimal
-#endif
 
 instance Arbitrary2 (,) where
   liftArbitrary2 = liftM2 (,)
@@ -881,7 +861,6 @@ instance Arbitrary CUIntMax where
   arbitrary = arbitrarySizedBoundedIntegral
   shrink = shrinkIntegral
 
-#ifndef NO_CTYPES_CONSTRUCTORS
 -- The following four types have no Bounded instance,
 -- so we fake it by discovering the bounds at runtime.
 instance Arbitrary CClock where
@@ -892,7 +871,6 @@ instance Arbitrary CTime where
   arbitrary = fmap CTime arbitrary
   shrink (CTime x) = map CTime (shrink x)
 
-#ifndef NO_FOREIGN_C_USECONDS
 instance Arbitrary CUSeconds where
   arbitrary = fmap CUSeconds arbitrary
   shrink (CUSeconds x) = map CUSeconds (shrink x)
@@ -900,8 +878,6 @@ instance Arbitrary CUSeconds where
 instance Arbitrary CSUSeconds where
   arbitrary = fmap CSUSeconds arbitrary
   shrink (CSUSeconds x) = map CSUSeconds (shrink x)
-#endif
-#endif
 
 instance Arbitrary CFloat where
   arbitrary = arbitrarySizedFractional
@@ -983,7 +959,6 @@ instance Arbitrary a => Arbitrary (ZipList a) where
   arbitrary = arbitrary1
   shrink = shrink1
 
-#ifndef NO_TRANSFORMERS
 -- Arbitrary instance for transformers' Functors
 instance Arbitrary1 Identity where
   liftArbitrary = fmap Identity
@@ -1018,7 +993,6 @@ instance (Arbitrary1 f, Arbitrary1 g) => Arbitrary1 (Compose f g) where
 instance (Arbitrary1 f, Arbitrary1 g, Arbitrary a) => Arbitrary (Compose f g a) where
   arbitrary = arbitrary1
   shrink = shrink1
-#endif
 
 -- Arbitrary instance for Const
 instance Arbitrary2 Const where
@@ -1549,7 +1523,6 @@ shrinkDecimal x
 --------------------------------------------------------------------------
 -- ** CoArbitrary
 
-#ifndef NO_GENERICS
 -- | Used for random generation of functions.
 -- You should consider using 'Test.QuickCheck.Fun' instead, which
 -- can show the generated functions as strings.
@@ -1567,9 +1540,6 @@ shrinkDecimal x
 -- set can be represented as several different trees.
 -- Here you would have to explicitly define
 -- @coarbitrary s = coarbitrary (toList s)@.
-#else
--- | Used for random generation of functions.
-#endif
 class CoArbitrary a where
   -- | Used to generate a function of type @a -> b@.
   -- The first argument is a value, the second a generator.
@@ -1583,7 +1553,6 @@ class CoArbitrary a where
   --   coarbitrary (x:xs) = 'variant' 1 . coarbitrary (x,xs)
   -- @
   coarbitrary :: a -> Gen b -> Gen b
-#ifndef NO_GENERICS
   default coarbitrary :: (Generic a, GCoArbitrary (Rep a)) => a -> Gen b -> Gen b
   coarbitrary = genericCoarbitrary
 
@@ -1611,7 +1580,6 @@ instance GCoArbitrary f => GCoArbitrary (M1 i c f) where
 
 instance CoArbitrary a => GCoArbitrary (K1 i a) where
   gCoarbitrary (K1 x) = coarbitrary x
-#endif
 
 {-# DEPRECATED (><) "Use ordinary function composition instead" #-}
 -- | Combine two generator perturbing functions, for example the
@@ -1651,10 +1619,8 @@ instance CoArbitrary a => CoArbitrary [a] where
 instance (Integral a, CoArbitrary a) => CoArbitrary (Ratio a) where
   coarbitrary r = coarbitrary (numerator r,denominator r)
 
-#ifndef NO_FIXED
 instance HasResolution a => CoArbitrary (Fixed a) where
   coarbitrary = coarbitraryReal
-#endif
 
 #if defined(MIN_VERSION_base)
 instance CoArbitrary a => CoArbitrary (Complex a) where
@@ -1766,14 +1732,12 @@ instance CoArbitrary a => CoArbitrary (NonEmpty a) where
   coarbitrary (a NonEmpty.:| as) = coarbitrary (a, as)
 #endif
 
-#ifndef NO_TRANSFORMERS
 -- CoArbitrary instance for transformers' Functors
 instance CoArbitrary a => CoArbitrary (Identity a) where
   coarbitrary = coarbitrary . runIdentity
 
 instance CoArbitrary a => CoArbitrary (Constant a b) where
   coarbitrary = coarbitrary . getConstant
-#endif
 
 -- CoArbitrary instance for Const
 instance CoArbitrary a => CoArbitrary (Const a b) where

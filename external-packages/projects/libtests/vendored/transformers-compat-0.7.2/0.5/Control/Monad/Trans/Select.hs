@@ -53,11 +53,7 @@ import Data.Functor.Identity
 
 
 #ifndef HASKELL98
-# ifdef GENERIC_DERIVING
-import Generics.Deriving.Base
-#else
 import GHC.Generics
-# endif
 #endif
 
 -- | Selection monad.

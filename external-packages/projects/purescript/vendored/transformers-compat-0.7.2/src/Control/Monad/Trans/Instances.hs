@@ -41,10 +41,6 @@ module Control.Monad.Trans.Instances () where
 
 #ifndef HASKELL98
 
-# ifdef GENERIC_DERIVING
-import           Generics.Deriving.Base
-#else
-# endif
 #endif
 
 

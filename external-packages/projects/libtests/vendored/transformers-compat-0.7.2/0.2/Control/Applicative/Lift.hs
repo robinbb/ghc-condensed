@@ -42,11 +42,7 @@ import Data.Monoid (Monoid(..))
 import Data.Traversable (Traversable(traverse))
 
 #ifndef HASKELL98
-# ifdef GENERIC_DERIVING
-import Generics.Deriving.Base
-#else
 import GHC.Generics
-# endif
 #endif
 
 -- | Applicative functor formed by adding pure computations to a given

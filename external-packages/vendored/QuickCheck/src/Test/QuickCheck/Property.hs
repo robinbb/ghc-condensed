@@ -1,11 +1,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 -- | Combinators for constructing properties.
 {-# LANGUAGE CPP #-}
-#ifndef NO_TYPEABLE
-#endif
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
 module Test.QuickCheck.Property where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
@@ -20,20 +16,14 @@ import Test.QuickCheck.Text( isOneLine, putLine )
 import Test.QuickCheck.Exception
 import Test.QuickCheck.State( State(terminal, numSuccessTests, numDiscardedTests, maxSuccessTests, numSuccessShrinks, numTryShrinks, numTotTryShrinks), Confidence(..), TestProgress(..) )
 
-#ifndef NO_TIMEOUT
 import System.Timeout(timeout)
-#endif
 import Data.Maybe
 #if defined(MIN_VERSION_base)
 import Control.Exception (displayException)
 #endif
 import Control.Monad
-#ifndef NO_DEEPSEQ
 import Control.DeepSeq
-#endif
-#ifndef NO_TYPEABLE
 import Data.Typeable (Typeable, cast)
-#endif
 
 --------------------------------------------------------------------------
 -- fixities
@@ -249,7 +239,6 @@ data Callback
 data CallbackKind = Counterexample    -- ^ Affected by the 'verbose' combinator
                   | NotCounterexample -- ^ Not affected by the 'verbose' combinator
 
-#ifndef NO_TYPEABLE
 data Witness = forall a. (Typeable a, Show a) => Wit a
 
 instance Show Witness where
@@ -264,9 +253,6 @@ castWitness :: Typeable a => Witness -> Maybe a
 castWitness (Wit a) = cast a
 
 #define WITNESSES(a) , theWitnesses a
-#else
-#define WITNESSES(a)
-#endif
 
 -- | The result of a single test.
 data Result
@@ -552,7 +538,6 @@ withMaxShrinks n = n `seq` mapTotalResult (\res -> res{ maybeMaxShrinks = Just n
 withMaxSize :: Testable prop => Int -> prop -> Property
 withMaxSize n = n `seq` mapTotalResult (\res -> res{ maybeMaxTestSize = Just n })
 
-#ifndef NO_TYPEABLE
 -- | Return a value in the 'Test.QuickCheck.witnesses' field of the 'Result'
 -- returned by 'Test.QuickCheck.quickCheckResult'. Witnesses are returned
 -- outer-most first.
@@ -568,7 +553,6 @@ withMaxSize n = n `seq` mapTotalResult (\res -> res{ maybeMaxTestSize = Just n }
 -- x :: Int
 witness :: (Typeable a, Show a, Testable prop) => a -> prop -> Property
 witness a = a `seq` mapTotalResult (\res -> res{ theWitnesses = Wit a : theWitnesses res })
-#endif
 
 -- | Check that all coverage requirements defined by 'cover' and 'coverTable'
 -- are met, using a statistically sound test, and fail if they are not met.
@@ -636,9 +620,7 @@ stdConfidence =
 -- not what you want, use 'tabulate'.
 label :: Testable prop => String -> prop -> Property
 label s =
-#ifndef NO_DEEPSEQ
   s `deepseq`
-#endif
   mapTotalResult $
     \res -> res { labels = s:labels res }
 
@@ -685,9 +667,7 @@ classify :: Testable prop =>
          -> String  -- ^ Label.
          -> prop -> Property
 classify b s =
-#ifndef NO_DEEPSEQ
   s `deepseq`
-#endif
   b `seq`
   mapTotalResult $
     \res -> res { classes = (s, b):classes res }
@@ -789,9 +769,7 @@ cover p x s = mapTotalResult f . classify x s
 -- 16% LogOut
 tabulate :: Testable prop => String -> [String] -> prop -> Property
 tabulate key values =
-#ifndef NO_DEEPSEQ
   key `deepseq` values `deepseq`
-#endif
   mapTotalResult $
     \res -> res { tables = [(key, value) | value <- values] ++ tables res }
 
@@ -842,9 +820,7 @@ tabulate key values =
 coverTable :: Testable prop =>
   String -> [(String, Double)] -> prop -> Property
 coverTable table xs =
-#ifndef NO_DEEPSEQ
   table `deepseq` xs `deepseq`
-#endif
   mapTotalResult $
     \res -> res { requiredCoverage = ys ++ requiredCoverage res }
   where
@@ -895,9 +871,6 @@ onTimeout timeoutResult n = mapRoseResult f
       res' <- timeout n (protectResult (return res)) `orError`
         timeoutResult
       return (MkRose res' (map f roses))
-#ifdef NO_TIMEOUT
-    timeout _ = fmap Just
-#endif
 
 
 
@@ -1080,11 +1053,9 @@ x =/= y =
     interpret True  = " /= "
     interpret False = " == "
 
-#ifndef NO_DEEPSEQ
 -- | Checks that a value is total, i.e., doesn't crash when evaluated.
 total :: NFData a => a -> Property
 total x = property (rnf x)
-#endif
 
 --------------------------------------------------------------------------
 -- the end.

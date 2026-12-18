@@ -30,11 +30,7 @@ import Data.Monoid (mappend)
 import Data.Traversable (Traversable(traverse))
 
 #ifndef HASKELL98
-# ifdef GENERIC_DERIVING
-import Generics.Deriving.Base
-#else
 import GHC.Generics
-# endif
 import Data.Data
 #endif
 

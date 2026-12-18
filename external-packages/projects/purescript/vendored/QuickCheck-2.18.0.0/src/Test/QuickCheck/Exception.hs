@@ -5,9 +5,7 @@
 
 {-# OPTIONS_HADDOCK hide #-}
 {-# LANGUAGE CPP #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
 module Test.QuickCheck.Exception where
 
 import Data.List ((++))
@@ -19,45 +17,14 @@ import Data.Eq (Eq((==)))
 import System.IO (IO)
 
 
-#if defined(NO_EXCEPTIONS)
-#else
 import qualified Control.Exception as E
-#endif
 
-#if defined(NO_EXCEPTIONS)
-type AnException = ()
-#elif defined(OLD_EXCEPTIONS)
+#if defined(OLD_EXCEPTIONS)
 type AnException = E.Exception
 #else
 type AnException = E.SomeException
 #endif
 
-#ifdef NO_EXCEPTIONS
-tryEvaluate :: a -> IO (Either AnException a)
-tryEvaluate x = return (Right x)
-
-tryEvaluateIO :: IO a -> IO (Either AnException a)
-tryEvaluateIO m = fmap Right m
-
-evaluate :: a -> IO a
-evaluate x = x `seq` return x
-
-isInterrupt :: AnException -> Bool
-isInterrupt _ = False
-
-discard :: a
-discard = error "'discard' not supported, since your Haskell system can't catch exceptions"
-
-isDiscard :: AnException -> Bool
-isDiscard _ = False
-
-finally :: IO a -> IO b -> IO a
-finally mx my = do
-  x <- mx
-  my
-  return x
-
-#else
 --------------------------------------------------------------------------
 -- try evaluate
 
@@ -117,7 +84,6 @@ isDiscard :: AnException -> Bool
 
 finally :: IO a -> IO b -> IO a
 finally = E.finally
-#endif
 
 --------------------------------------------------------------------------
 -- the end.

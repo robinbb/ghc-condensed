@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
 -- | Types to help with testing polymorphic properties.
 --
 -- Types 'A', 'B' and 'C' are @newtype@ wrappers around 'Integer' that

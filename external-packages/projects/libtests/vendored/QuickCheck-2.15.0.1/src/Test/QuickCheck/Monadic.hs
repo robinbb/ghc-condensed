@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
-#ifndef NO_ST_MONAD
-#endif
 {-|
 Module   : Test.QuickCheck.Monadic
 
@@ -63,21 +59,15 @@ module Test.QuickCheck.Monadic (
   , monadic
   , monadic'
   , monadicIO
-#ifndef NO_ST_MONAD
   , monadicST
   , runSTGen
-#endif
 
   -- * Exceptions
 
-#ifndef NO_EXCEPTIONS
   , assertException
   , assertExceptionIO
-#ifndef NO_DEEPSEQ
   , assertDeepException
   , assertDeepExceptionIO
-#endif
-#endif
   ) where
 
 import Control.Monad ((>>))
@@ -104,22 +94,14 @@ import Control.Monad(liftM)
 import Control.Monad.ST
 import Control.Applicative
 
-#ifndef NO_TRANSFORMERS
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Class
-#endif
 
-#ifndef NO_MONADFAIL
 import qualified Control.Monad.Fail as Fail
-#endif
 
-#ifndef NO_DEEPSEQ
 import Control.DeepSeq
-#endif
 
-#ifndef NO_EXCEPTIONS
 import qualified Control.Exception as E
-#endif
 --------------------------------------------------------------------------
 -- type PropertyM
 
@@ -150,18 +132,14 @@ instance Monad m => Monad (PropertyM m) where
   return = pure
   (>>=) = bind
 
-#ifndef NO_MONADFAIL
 instance Monad m => Fail.MonadFail (PropertyM m) where
   fail = fail_
-#endif
 
-#ifndef NO_TRANSFORMERS
 instance MonadTrans PropertyM where
   lift = run
 
 instance MonadIO m => MonadIO (PropertyM m) where
   liftIO = run . liftIO
-#endif
 
 stop :: (Testable prop, Monad m) => prop -> PropertyM m a
 stop p = MkPropertyM (\_k -> return (return (property p)))
@@ -295,7 +273,6 @@ monadic' (MkPropertyM m) = m (\prop -> return (return (property prop)))
 monadicIO :: Testable a => PropertyM IO a -> Property
 monadicIO = monadic ioProperty
 
-#ifndef NO_ST_MONAD
 -- | Runs the property monad for 'ST'-computations.
 --
 -- @
@@ -318,12 +295,10 @@ runSTGen :: (forall s. Gen (ST s a)) -> Gen a
 runSTGen f = do
   Capture eval <- capture
   return (runST (eval f))
-#endif
 
 -- Exceptions
 
 
-#ifndef NO_EXCEPTIONS
 
 -- | Evaluate the value to Weak Head Normal Form (WHNF) and fail if it does not result in
 -- an expected exception being thrown.
@@ -352,7 +327,6 @@ assertExceptionIO isExc action =
            (return . isExc))
     assert hasFailed
 
-#ifndef NO_DEEPSEQ
 
 -- | Same as `assertException`, but evaluate the value to Normal Form (NF) and fail if it
 -- does not result in an expected exception being thrown.
@@ -372,8 +346,6 @@ assertDeepExceptionIO ::
   -> Property
 assertDeepExceptionIO isExc action = assertExceptionIO isExc (fmap rnf action)
 
-#endif
-#endif
 
 --------------------------------------------------------------------------
 -- the end.

@@ -1,11 +1,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 -- | The main test loop.
 {-# LANGUAGE CPP #-}
-#ifndef NO_TYPEABLE
-#endif
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
-#endif
 module Test.QuickCheck.Test where
 
 import Prelude (fromInteger, fromRational, negate)

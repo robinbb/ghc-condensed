@@ -1,11 +1,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 -- | The main test loop.
 {-# LANGUAGE CPP #-}
-#ifndef NO_TYPEABLE
-#endif
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
-#endif
 module Test.QuickCheck.Test where
 
 import Prelude (fromInteger, fromRational, negate)
@@ -148,10 +144,8 @@ data Result
       -- ^ The test case's labels (see 'label')
     , failingClasses  :: Set String
       -- ^ The test case's classes (see 'classify')
-#ifndef NO_TYPEABLE
     , witnesses :: [Witness]
       -- ^ The existentially quantified witnesses provided by 'witness'
-#endif
     }
   -- | A property that should have failed did not
   | NoExpectedFailure
@@ -497,9 +491,7 @@ runATest st prop =
                             , failingTestCase = testCase'
                             , failingLabels   = P.labels res''
                             , failingClasses  = Set.fromList (map fst $ filter snd $ P.classes res'')
-#ifndef NO_TYPEABLE
                             , witnesses = theWitnesses res''
-#endif
                             }
  where
   (rnd1,rnd2) = split (randomSeed st)

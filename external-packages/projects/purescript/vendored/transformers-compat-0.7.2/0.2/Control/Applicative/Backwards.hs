@@ -28,11 +28,7 @@ import Data.Foldable
 import Data.Traversable
 
 #ifndef HASKELL98
-# ifdef GENERIC_DERIVING
-import Generics.Deriving.Base
-#else
 import GHC.Generics
-# endif
 #endif
 
 -- | The same functor, but with an 'Applicative' instance that performs

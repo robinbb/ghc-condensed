@@ -1,14 +1,6 @@
 {-# LANGUAGE CPP #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
-#endif
-#ifndef NO_MULTI_PARAM_TYPE_CLASSES
-#endif
-#ifndef NO_NEWTYPE_DERIVING
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-#endif
-#ifndef NO_TYPEABLE
-#endif
 -- | Modifiers for test data.
 --
 -- These types do things such as restricting the kind of test data that can be generated.
@@ -60,10 +52,8 @@ module Test.QuickCheck.Modifiers
   , Small(..)
   , Smart(..)
   , Shrink2(..)
-#ifndef NO_MULTI_PARAM_TYPE_CLASSES
   , Shrinking(..)
   , ShrinkState(..)
-#endif
   , ASCIIString(..)
   , UnicodeString(..)
   , PrintableString(..)
@@ -105,9 +95,7 @@ import Data.Ix (Ix)
 -- | @Blind x@: as x, but x does not have to be in the 'Show' class.
 newtype Blind a = Blind {getBlind :: a}
  deriving ( Eq, Ord
-#ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum
-#endif
           )
 
 instance Functor Blind where
@@ -125,9 +113,7 @@ instance Arbitrary a => Arbitrary (Blind a) where
 -- | @Fixed x@: as x, but will not be shrunk.
 newtype Fixed a = Fixed {getFixed :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum
-#endif
           )
 
 instance Functor Fixed where
@@ -250,9 +236,7 @@ instance (Arbitrary a, Ord a) => Arbitrary (SortedList a) where
 -- | @Positive x@: guarantees that @x \> 0@.
 newtype Positive a = Positive {getPositive :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Enum
-#endif
           )
 
 instance Functor Positive where
@@ -266,9 +250,7 @@ instance (Num a, Ord a, Arbitrary a) => Arbitrary (Positive a) where
 -- | @Negative x@: guarantees that @x \< 0@.
 newtype Negative a = Negative {getNegative :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Enum
-#endif
           )
 
 instance Functor Negative where
@@ -282,9 +264,7 @@ instance (Num a, Ord a, Arbitrary a) => Arbitrary (Negative a) where
 -- | @NonZero x@: guarantees that @x \/= 0@.
 newtype NonZero a = NonZero {getNonZero :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Enum
-#endif
           )
 
 instance Functor NonZero where
@@ -299,9 +279,7 @@ instance (Num a, Eq a, Arbitrary a) => Arbitrary (NonZero a) where
 -- | @NonNegative x@: guarantees that @x \>= 0@.
 newtype NonNegative a = NonNegative {getNonNegative :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Enum
-#endif
           )
 
 instance Functor NonNegative where
@@ -315,9 +293,7 @@ instance (Num a, Ord a, Arbitrary a) => Arbitrary (NonNegative a) where
 -- | @NonPositive x@: guarantees that @x \<= 0@.
 newtype NonPositive a = NonPositive {getNonPositive :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Enum
-#endif
           )
 
 instance Functor NonPositive where
@@ -332,9 +308,7 @@ instance (Num a, Ord a, Arbitrary a) => Arbitrary (NonPositive a) where
 -- range. @Large Int@ gives you values drawn from the entire range instead.
 newtype Large a = Large {getLarge :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum, Ix
-#endif
           )
 
 instance Functor Large where
@@ -349,9 +323,7 @@ instance (Integral a, Bounded a) => Arbitrary (Large a) where
 -- The opposite of 'Large'.
 newtype Small a = Small {getSmall :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum, Ix
-#endif
           )
 
 instance Functor Small where
@@ -365,9 +337,7 @@ instance Integral a => Arbitrary (Small a) where
 -- | @Shrink2 x@: allows 2 shrinking steps at the same time when shrinking x
 newtype Shrink2 a = Shrink2 {getShrink2 :: a}
  deriving ( Eq, Ord, Show, Read
-#ifndef NO_NEWTYPE_DERIVING
           , Num, Integral, Real, Enum
-#endif
           )
 
 instance Functor Shrink2 where
@@ -433,7 +403,6 @@ instance Arbitrary a => Arbitrary (Smart a) where
     -- == take k ys ++ drop k ys
     -- == ys
 
-#ifndef NO_MULTI_PARAM_TYPE_CLASSES
 --------------------------------------------------------------------------
 -- | @Shrinking _ x@: allows for maintaining a state during shrinking.
 data Shrinking s a =
@@ -459,7 +428,6 @@ instance (Arbitrary a, ShrinkState s a) => Arbitrary (Shrinking s a) where
     | (x',s') <- shrinkState x s
     ]
 
-#endif /* NO_MULTI_PARAM_TYPE_CLASSES */
 
 --------------------------------------------------------------------------
 -- | @ASCIIString@: generates an ASCII string.

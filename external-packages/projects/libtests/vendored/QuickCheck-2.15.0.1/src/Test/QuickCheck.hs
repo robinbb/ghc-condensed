@@ -63,9 +63,7 @@ is best practise to monomorphise your polymorphic properties when testing:
 
 -}
 {-# LANGUAGE CPP #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
 {-# LANGUAGE PatternSynonyms #-}
 module Test.QuickCheck
   (
@@ -102,11 +100,9 @@ module Test.QuickCheck
     -- * The 'Arbitrary' typeclass: generation of random values
   , Arbitrary(..)
     -- ** Helper functions for implementing 'shrink'
-#ifndef NO_GENERICS
   , genericShrink
   , subterms
   , recursivelyShrink
-#endif
   , shrinkNothing
   , shrinkList
   , shrinkMap
@@ -174,7 +170,6 @@ module Test.QuickCheck
   , sample
   , sample'
 
-#ifndef NO_GADTS
     -- * The 'Function' typeclass: generation of random shrinkable, showable functions
 
     -- | Example of use:
@@ -208,13 +203,10 @@ module Test.QuickCheck
   , functionRealFrac
   , functionBoundedEnum
   , functionVoid
-#endif
 
     -- * The 'CoArbitrary' typeclass: generation of functions the old-fashioned way
   , CoArbitrary(..)
-#ifndef NO_GENERICS
   , genericCoarbitrary
-#endif
   , variant
   , coarbitraryIntegral
   , coarbitraryReal
@@ -267,10 +259,8 @@ module Test.QuickCheck
   , Small(..)
   , Smart(..)
   , Shrink2(..)
-#ifndef NO_MULTI_PARAM_TYPE_CLASSES
   , Shrinking(..)
   , ShrinkState(..)
-#endif
   , ASCIIString(..)
   , UnicodeString(..)
   , PrintableString(..)
@@ -289,9 +279,7 @@ module Test.QuickCheck
   , discard
   , (===)
   , (=/=)
-#ifndef NO_DEEPSEQ
   , total
-#endif
   , ioProperty
   , idempotentIOProperty
     -- ** Controlling property execution
@@ -314,12 +302,10 @@ module Test.QuickCheck
   , (.||.)
   , disjoin
     -- ** What to do on failure
-#ifndef NO_TYPEABLE
   , Witness(..)
   , witness
   , coerceWitness
   , castWitness
-#endif
   , counterexample
   , printTestCase
   , whenFail
@@ -354,9 +340,7 @@ import Test.QuickCheck.Modifiers
 import Test.QuickCheck.Property hiding ( Result(..) )
 import Test.QuickCheck.Test
 import Test.QuickCheck.Exception
-#ifndef NO_GADTS
 import Test.QuickCheck.Function
-#endif
 import Test.QuickCheck.Features
 import Test.QuickCheck.State
 #ifndef NO_TEMPLATE_HASKELL

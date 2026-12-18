@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-#ifndef NO_ST_MONAD
-#endif
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
-#endif
 -- | Test case generation.
 --
 -- __Note__: the contents of this module (except for the definition of
@@ -53,18 +49,12 @@ import Test.QuickCheck.Random
 import Data.List (sortBy)
 import Data.Ord
 import Data.Maybe
-#ifndef NO_SPLITMIX
 import System.Random.SplitMix(bitmaskWithRejection64', nextInteger, nextDouble, nextFloat)
-#endif
 import Data.Word
 import Data.Int
 import Control.Applicative
-#ifndef NO_CALLSTACK
 import GHC.Stack
 #define WITHCALLSTACK(ty) HasCallStack => ty
-#else
-#define WITHCALLSTACK(ty) ty
-#endif
 
 --------------------------------------------------------------------------
 -- ** Generator type
@@ -90,11 +80,9 @@ instance Applicative Gen where
     MkGen (\_ _ -> x)
   (<*>) = ap
 
-#ifndef NO_EXTRA_METHODS_IN_APPLICATIVE
   -- We don't need to split the seed for these.
   _ *> m = m
   m <* _ = m
-#endif
 
 instance Monad Gen where
   return = pure
@@ -189,27 +177,20 @@ chooseInt = chooseBoundedIntegral
 -- | A fast implementation of 'choose' for bounded integral types.
 chooseBoundedIntegral :: (Bounded a, Integral a) => (a, a) -> Gen a
 chooseBoundedIntegral (lo, hi)
-#ifndef NO_SPLITMIX
   | toInteger mn >= toInteger (minBound :: Int64) &&
     toInteger mx <= toInteger (maxBound :: Int64) =
       fmap fromIntegral (chooseInt64 (fromIntegral lo, fromIntegral hi))
   | toInteger mn >= toInteger (minBound :: Word64) &&
     toInteger mx <= toInteger (maxBound :: Word64) =
       fmap fromIntegral (chooseWord64 (fromIntegral lo, fromIntegral hi))
-#endif
   | otherwise =
       fmap fromInteger (chooseInteger (toInteger lo, toInteger hi))
-#ifndef NO_SPLITMIX
   where
     mn = minBound `asTypeOf` lo
     mx = maxBound `asTypeOf` hi
-#endif
 
 -- | A fast implementation of 'choose' for 'Integer'.
 chooseInteger :: (Integer, Integer) -> Gen Integer
-#ifdef NO_SPLITMIX
-chooseInteger = choose
-#else
 chooseInteger (lo, hi)
   | lo >= toInteger (minBound :: Int64) && lo <= toInteger (maxBound :: Int64) &&
     hi >= toInteger (minBound :: Int64) && hi <= toInteger (maxBound :: Int64) =
@@ -242,7 +223,6 @@ chooseUpTo :: Word64 -> Gen Word64
 chooseUpTo n =
   MkGen $ \(QCGen g) _ ->
     fst (bitmaskWithRejection64' n g)
-#endif
 
 -- | Run a generator. The size passed to the generator is always 30;
 -- if you want another size then you should explicitly use 'resize'.
@@ -277,13 +257,8 @@ genDouble :: Gen Double
 -- | Generate 'Float' in 0..1 range
 genFloat :: Gen Float
 
-#ifndef NO_SPLITMIX
 genDouble = MkGen $ \(QCGen g) _ -> fst (nextDouble g)
 genFloat  = MkGen $ \(QCGen g) _ -> fst (nextFloat g)
-#else
-genDouble = choose (0,1)
-genFloat  = choose (0,1)
-#endif
 
 --------------------------------------------------------------------------
 -- ** Common generator combinators

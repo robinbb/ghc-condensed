@@ -1,15 +1,9 @@
 {-# LANGUAGE TypeOperators, CPP #-}
-#ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
-#endif
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 
-#ifndef NO_GENERICS
 {-# LANGUAGE DefaultSignatures #-}
-#endif
 
-#ifndef NO_POLYKINDS
-#endif
 
 -- | Generation of random shrinkable, showable functions.
 -- See the paper \"Shrinking and showing functions\" by Koen Claessen.
@@ -116,13 +110,9 @@ import qualified GHC.Exts as Exts
 #if defined(MIN_VERSION_base)
 #endif
 
-#ifndef NO_FIXED
 import Data.Fixed
-#endif
 
-#ifndef NO_GENERICS
 import GHC.Generics hiding (C)
-#endif
 
 import Test.QuickCheck.Compat
 
@@ -191,10 +181,8 @@ table (Map _ h p) = [ (h x, c) | (x,c) <- table p ]
 -- use 'functionMap' or 'functionShow'.
 class Function a where
   function :: (a->b) -> (a:->b)
-#ifndef NO_GENERICS
   default function :: (Generic a, GFunction (Rep a)) => (a->b) -> (a:->b)
   function = genericFunction
-#endif
 
 -- basic instances
 
@@ -364,10 +352,8 @@ instance (Integral a, Function a) => Function (Ratio a) where
      g r = (numerator r, denominator r)
      h (n, d) = n % d
 
-#ifndef NO_FIXED
 instance HasResolution a => Function (Fixed a) where
   function = functionRealFrac
-#endif
 
 instance (RealFloat a, Function a) => Function (Complex a) where
   function = functionMap g h
@@ -583,7 +569,6 @@ instance (Function a, CoArbitrary a, Arbitrary b) => Arbitrary (a:->b) where
 --------------------------------------------------------------------------
 -- generic function instances
 
-#ifndef NO_GENERICS
 -- | Generic 'Function' implementation.
 genericFunction :: (Generic a, GFunction (Rep a)) => (a->b) -> (a:->b)
 genericFunction = functionMapWith gFunction from to
@@ -613,7 +598,6 @@ instance GFunction f => GFunction (M1 i c f) where
 
 instance Function a => GFunction (K1 i a) where
   gFunction = functionMap (\(K1 x) -> x) K1
-#endif
 
 --------------------------------------------------------------------------
 -- shrinking
