@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_ansi',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'ansi.faststdout', 'ansi.slowstdout', 'ansi.stdout', 'blub']),
+      extra_files(['Main.hs', 'ansi.faststdout']),
       use_specs({'stdout': 'ansi.faststdout'}),
       extra_run_opts('150')],
      multimod_compile_and_run,

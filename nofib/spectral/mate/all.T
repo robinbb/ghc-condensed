@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_mate',
      [only_ways(['normal']),
-      extra_files(['Board.hs', 'Main.hs', 'Move.hs', 'Problem.hs', 'README', 'Solution.hs', 'mate.faststdout', 'mate.slowstdout', 'mate.stdout', 'runtime_files/']),
+      extra_files(['Board.hs', 'Main.hs', 'Move.hs', 'Problem.hs', 'Solution.hs', 'mate.faststdout', 'runtime_files/']),
       use_specs({'stdout': 'mate.faststdout'}),
       extra_run_opts('runtime_files/heathcote3.prob')],
      multimod_compile_and_run,

@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_symalg',
      [only_ways(['normal']),
-      extra_files(['Ast.hs', 'BasicNumber.hs', 'BasicNumberApprox.hs', 'Env.hs', 'Eval.hs', 'Lexer.hs', 'Main.hs', 'Op.hs', 'Parser.hs', 'Print.hs', 'RealM.hs', 'symalg.faststdin', 'symalg.faststdout', 'symalg.slowstdin', 'symalg.slowstdout', 'symalg.stdin', 'symalg.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Ast.hs', 'BasicNumber.hs', 'BasicNumberApprox.hs', 'Env.hs', 'Eval.hs', 'Lexer.hs', 'Main.hs', 'Op.hs', 'Parser.hs', 'Print.hs', 'RealM.hs', 'symalg.faststdin', 'symalg.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'symalg.faststdout'}),
       set_stdin('symalg.faststdin'),
       extra_run_opts('+RTS -M140m -RTS')],

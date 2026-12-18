@@ -4,7 +4,7 @@
 # expected file), and neither does the test.
 test('nofib_spectral_mandel',
      [only_ways(['normal']),
-      extra_files(['MAIL', 'Main.hs', 'Mandel.lhs', 'MandelOld.lhs', 'PortablePixmap.lhs', 'root.lit']),
+      extra_files(['Main.hs', 'Mandel.lhs', 'PortablePixmap.lhs']),
       ignore_stdout,
       extra_run_opts('-2.0 -2.0 2.0 2.0 25 25 75')],
      multimod_compile_and_run,

@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_parstof',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'parstof.faststdout', 'parstof.slowstdout', 'parstof.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'parstof.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'parstof.faststdout'}),
       extra_run_opts('1')],
      multimod_compile_and_run,

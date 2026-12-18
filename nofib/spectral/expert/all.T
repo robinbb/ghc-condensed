@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_expert',
      [only_ways(['normal']),
-      extra_files(['Knowledge.hs', 'Main.hs', 'Match.hs', 'README', 'Result.hs', 'Search.hs', 'Table.hs', 'expert.faststdout', 'expert.slowstdout', 'expert.stdin', 'expert.stdout', 'runtime_files/']),
+      extra_files(['Knowledge.hs', 'Main.hs', 'Match.hs', 'Result.hs', 'Search.hs', 'Table.hs', 'expert.faststdout', 'expert.stdin', 'runtime_files/']),
       use_specs({'stdout': 'expert.faststdout'}),
       set_stdin('expert.stdin'),
       extra_run_opts('1000')],

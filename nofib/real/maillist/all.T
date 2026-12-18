@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_maillist',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'maillist.faststdout', 'maillist.slowstdout', 'maillist.stdout', 'runtime_files/']),
+      extra_files(['Main.hs', 'maillist.faststdout', 'runtime_files/']),
       use_specs({'stdout': 'maillist.faststdout'}),
       extra_run_opts('runtime_files/fast')],
      multimod_compile_and_run,

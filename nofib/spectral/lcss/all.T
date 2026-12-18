@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_lcss',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'lcss.faststdout', 'lcss.slowstdout', 'lcss.stdout']),
+      extra_files(['Main.hs', 'lcss.faststdout']),
       use_specs({'stdout': 'lcss.faststdout'}),
       extra_run_opts('1 2 60 30 31 90')],
      multimod_compile_and_run,

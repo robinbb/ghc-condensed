@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_typecheck',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'typecheck.faststdout', 'typecheck.slowstdout', 'typecheck.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'typecheck.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'typecheck.faststdout'}),
       extra_run_opts('500')],
      multimod_compile_and_run,

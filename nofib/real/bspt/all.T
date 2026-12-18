@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_bspt',
      [only_ways(['normal']),
-      extra_files(['BSPT.lhs', 'Euclid.lhs', 'EuclidGMS.lhs', 'GeomNum.lhs', 'Init.lhs', 'Input.lhs', 'Interface.lhs', 'Interpret.lhs', 'Libfuns.lhs', 'MGRlib.lhs', 'Main.hs', 'Merge.lhs', 'Params.lhs', 'Prog.hs', 'Rationals.lhs', 'Render.lhs', 'Stdlib.lhs', 'bspt.faststdout', 'bspt.slowstdout', 'bspt.stdin', 'bspt.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['BSPT.lhs', 'Euclid.lhs', 'EuclidGMS.lhs', 'GeomNum.lhs', 'Init.lhs', 'Input.lhs', 'Interface.lhs', 'Interpret.lhs', 'Libfuns.lhs', 'MGRlib.lhs', 'Main.hs', 'Merge.lhs', 'Params.lhs', 'Prog.hs', 'Rationals.lhs', 'Render.lhs', 'Stdlib.lhs', 'bspt.faststdout', 'bspt.stdin', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'bspt.faststdout'}),
       set_stdin('bspt.stdin'),
       extra_run_opts('2500')],

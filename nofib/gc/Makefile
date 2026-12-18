@@ -1,13 +1,9 @@
 TOP = ..
 include $(TOP)/mk/boilerplate.mk
 
-SUBDIRS= circsim constraints fibheaps fulsom gc_bench happy hash lcss \
-    mutstore1 mutstore2 power spellcheck
+SUBDIRS= circsim constraints fibheaps fulsom happy hash lcss mutstore1 \
+	mutstore2 power spellcheck
 
-# Discount treejoin: runs too quickly to see any speedup beyond a few procs
-# Discount linear: heap is too small
-# Discount cacheprof: heap is too small, runs too quickly, too much variation in the results
-OTHER_SUBDIRS = treejoin linear cacheprof
 
 date=$(shell date +%F)
 # set 'tag' from the cmdline to add an extra tag to each logfile

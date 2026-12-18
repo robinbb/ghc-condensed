@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_real_hidden',
      [only_ways(['normal']),
-      extra_files(['Comparing.hs', 'Cross.hs', 'EdgePlate.hs', 'Geometric.hs', 'Hide.hs', 'MAIL', 'Main.hs', 'Matrices.hs', 'Memo.hs', 'MyIO.hs', 'Numbers.hs', 'Postscript.hs', 'Preds.hs', 'Rotate.lhs', 'Solve.hs', 'Vectors.hs', 'etc/', 'hidden.stderr', 'hidden.stdin', 'runtime_files/', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Comparing.hs', 'Cross.hs', 'EdgePlate.hs', 'Geometric.hs', 'Hide.hs', 'Main.hs', 'Matrices.hs', 'Memo.hs', 'MyIO.hs', 'Numbers.hs', 'Postscript.hs', 'Preds.hs', 'Rotate.lhs', 'Solve.hs', 'Vectors.hs', 'hidden.stderr', 'hidden.stdin', 'runtime_files/', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stderr': 'hidden.stderr'}),
       set_stdin('hidden.stdin'),
       extra_run_opts('runtime_files/houses.plate +RTS -K1m -RTS')],

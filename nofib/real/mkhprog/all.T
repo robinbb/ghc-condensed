@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_real_mkhprog',
      [only_ways(['normal']),
-      extra_files(['Main.lhs', 'mkhprog.1', 'mkhprog.stdin', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Main.lhs', 'mkhprog.stdin', '../../nofib-common/NofibUtils.hs']),
       set_stdin('mkhprog.stdin'),
       extra_run_opts('350')],
      multimod_compile_and_run,

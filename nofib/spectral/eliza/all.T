@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_eliza',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'eliza.faststdout', 'eliza.slowstdout', 'eliza.stdin', 'eliza.stdout']),
+      extra_files(['Main.hs', 'eliza.faststdout', 'eliza.stdin']),
       use_specs({'stdout': 'eliza.faststdout'}),
       set_stdin('eliza.stdin'),
       extra_run_opts('1300')],

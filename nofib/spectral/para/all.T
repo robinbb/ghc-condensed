@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_spectral_para',
      [only_ways(['normal']),
-      extra_files(['Main.lhs', 'c++/', 'runtime_files/']),
+      extra_files(['Main.lhs', 'runtime_files/']),
       extra_run_opts('1 runtime_files/input-data')],
      multimod_compile_and_run,
      ['Main', '-O2 -w -rtsopts'])

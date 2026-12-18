@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_queens',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'queens.faststdout', 'queens.slowstdout', 'queens.stdout']),
+      extra_files(['Main.hs', 'queens.faststdout']),
       use_specs({'stdout': 'queens.faststdout'}),
       extra_run_opts('12')],
      multimod_compile_and_run,

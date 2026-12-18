@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_real_pic',
      [only_ways(['normal']),
-      extra_files(['ChargeDensity.hs', 'Consts.hs', 'ElecField.hs', 'Main.hs', 'Pic.hs', 'PicType.hs', 'Potential.hs', 'PushParticle.hs', 'Utils.hs', 'inId/', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['ChargeDensity.hs', 'Consts.hs', 'ElecField.hs', 'Main.hs', 'Pic.hs', 'PicType.hs', 'Potential.hs', 'PushParticle.hs', 'Utils.hs', '../../nofib-common/NofibUtils.hs']),
       extra_run_opts('200 18')],
      multimod_compile_and_run,
      ['Main', '-O2 -w -rtsopts'])

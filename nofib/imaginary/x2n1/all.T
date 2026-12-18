@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_x2n1',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'x2n1.faststdout', 'x2n1.slowstdout', 'x2n1.stdout']),
+      extra_files(['Main.hs', 'x2n1.faststdout']),
       use_specs({'stdout': 'x2n1.faststdout'}),
       extra_run_opts('1000000')],
      multimod_compile_and_run,

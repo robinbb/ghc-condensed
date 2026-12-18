@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_prolog',
      [only_ways(['normal']),
-      extra_files(['Engine.hs', 'Examples', 'Interact.hs', 'Main.hs', 'Parse.hs', 'PrologData.hs', 'PureEngine.hs', 'README.nofib', 'StackEngine.hs', 'Subst.hs', 'Version.hs', 'prolog.faststdin', 'prolog.faststdout', 'prolog.slowstdin', 'prolog.slowstdout', 'prolog.stdin', 'prolog.stdout', 'runtime_files/', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Engine.hs', 'Interact.hs', 'Main.hs', 'Parse.hs', 'PrologData.hs', 'Subst.hs', 'Version.hs', 'prolog.faststdin', 'prolog.faststdout', 'runtime_files/', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'prolog.faststdout'}),
       set_stdin('prolog.faststdin')],
      multimod_compile_and_run,

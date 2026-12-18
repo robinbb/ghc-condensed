@@ -1,16 +1,11 @@
 # NoFib: Haskell Benchmark Suite
 
-This is the root directory of the "NoFib Haskell benchmark suite".
-There are currently two means of running the `nofib` benchmarks:
-
- * [the `shake`-based build system](shake/README.mkd)
- * [the legacy `make`-based build system](README.make.mkd)
-
-Users are generally encouraged to use the former when possible. See the linked
-READMEs for usage instructions.
-
-Additional information can also be found on
-[NoFib's wiki page](https://gitlab.haskell.org/ghc/ghc/-/wikis/building/running-nofib).
+This is the root directory of the "NoFib Haskell benchmark suite". In
+this fork it runs only as part of the GHC testsuite (see "Testsuite"
+below): its `shake` and `make` harnesses, `nofib-analyse`, the paper
+and the programs and files no test uses were deleted on 2026-12-18.
+The category and program Makefiles stay as the input of
+`make-tests.rb`.
 
 
 ## Adding benchmarks
@@ -35,10 +30,8 @@ advice on the intended semantics of each category.
 
 #### Single threaded benchmarks
 
-These are run when you just type `make`. Their semantics is explained in
-[the Nofib paper](https://link.springer.com/chapter/10.1007%2F978-1-4471-3215-8_17)
-(You can find a .ps online, thanks to @bgamari. Alternatively grep for
-'Spectral' in docs/paper/paper.verb).
+Their semantics is explained in
+[the Nofib paper](https://link.springer.com/chapter/10.1007%2F978-1-4471-3215-8_17).
 
 - `imaginary`: Mostly toy benchmarks, solving puzzles like n-queens.
 - `spectral`: Algorithmic kernels, like FFT. If you want to add a benchmark of a
@@ -96,8 +89,9 @@ stale files). A test compiles the program with `-O2 -w`, runs it in fast
 mode with that mode's arguments and standard input, and compares the
 output with nofib's expected output for the mode; a program nofib has no
 expected output for prints nothing, and its test expects nothing. The
-programs are the SUBDIRS of the category Makefiles (151); OTHER_SUBDIRS
-and parallel/OLD are not programs. The five programs whose boot.sh
+programs are the SUBDIRS of the category Makefiles (146), and only
+the fast mode's input and expected output are kept. The five programs
+whose boot.sh
 generates the input or the expected output (banner, awards, fasta,
 k-nucleotide, reverse-complement) run the script in the test and
 compare the output themselves. Test names are `nofib_<category>_<dir>`.
@@ -105,8 +99,8 @@ compare the output themselves. Test names are `nofib_<category>_<dir>`.
 The `parallel` package's three modules live in `nofib-common` (from
 Hackage's parallel 3.3.0.0, BSD, see `LICENSE.parallel`), so the
 Strategies programs compile without the package. The five programs that
-import random, old-time or unboxed-ref are skipped, since the
-compiler's database has none of them. hartel's programs include
+imported random, old-time or unboxed-ref, which the compiler's database
+does not have, were skipped and are deleted. hartel's programs include
 `Fast2haskell.hs` from their parent directory: the sources include it by
 bare name and the Makefiles add `-I..`, which lets the test copy the
 file beside them.

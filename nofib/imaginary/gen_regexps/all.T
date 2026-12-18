@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_gen_regexps',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'gen_regexps.faststdout', 'gen_regexps.slowstdout', 'gen_regexps.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Main.hs', 'gen_regexps.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'gen_regexps.faststdout'}),
       extra_run_opts('[a-j][a-j][a-j][0-9]')],
      multimod_compile_and_run,

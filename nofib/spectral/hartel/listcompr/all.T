@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_listcompr',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'listcompr.faststdout', 'listcompr.slowstdout', 'listcompr.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'listcompr.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'listcompr.faststdout'}),
       extra_run_opts('2000')],
      multimod_compile_and_run,

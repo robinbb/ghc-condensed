@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_listcopy',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'listcopy.faststdout', 'listcopy.slowstdout', 'listcopy.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'listcopy.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'listcopy.faststdout'}),
       extra_run_opts('2000')],
      multimod_compile_and_run,

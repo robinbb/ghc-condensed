@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_wheel-sieve2',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'wheel-sieve2.faststdout', 'wheel-sieve2.slowstdout', 'wheel-sieve2.stdout']),
+      extra_files(['Main.hs', 'wheel-sieve2.faststdout']),
       use_specs({'stdout': 'wheel-sieve2.faststdout'}),
       extra_run_opts('700 +RTS -M300m -RTS')],
      multimod_compile_and_run,

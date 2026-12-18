@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_dom-lt',
      [only_ways(['normal']),
-      extra_files(['Dom.hs', 'Main.hs', 'dom-lt.faststdout', 'dom-lt.slowstdout', 'dom-lt.stdout', 'ghc-examples.in']),
+      extra_files(['Dom.hs', 'Main.hs', 'dom-lt.faststdout', 'ghc-examples.in']),
       use_specs({'stdout': 'dom-lt.faststdout'}),
       extra_run_opts('ghc-examples.in 50')],
      multimod_compile_and_run,

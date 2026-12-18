@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_shootout_binary-trees',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'binary-trees.faststdout', 'binary-trees.slowstdout', 'binary-trees.stdout']),
+      extra_files(['Main.hs', 'binary-trees.faststdout']),
       use_specs({'stdout': 'binary-trees.faststdout'}),
       extra_run_opts('15 11 +RTS -K128M -H200m -RTS')],
      multimod_compile_and_run,

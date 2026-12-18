@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_gcd',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'gcd.faststdout', 'gcd.slowstdout', 'gcd.stdout']),
+      extra_files(['Main.hs', 'gcd.faststdout']),
       use_specs({'stdout': 'gcd.faststdout'}),
       extra_run_opts('400')],
      multimod_compile_and_run,

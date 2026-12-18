@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_gamteb',
      [only_ways(['normal']),
-      extra_files(['Compton.hs', 'Consts.hs', 'Distance.hs', 'GamtebMain.hs', 'GamtebType.hs', 'InitTable.hs', 'Main.hs', 'Output.hs', 'Pair.hs', 'PhotoElec.hs', 'RoulSplit.hs', 'TransPort.hs', 'Utils.hs', 'gamteb.faststdout', 'gamteb.slowstdout', 'gamteb.stdout', 'inFortran/', 'inLML/', 'results/', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Compton.hs', 'Consts.hs', 'Distance.hs', 'GamtebMain.hs', 'GamtebType.hs', 'InitTable.hs', 'Main.hs', 'Output.hs', 'Pair.hs', 'PhotoElec.hs', 'RoulSplit.hs', 'TransPort.hs', 'Utils.hs', 'gamteb.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'gamteb.faststdout'}),
       extra_run_opts('100')],
      multimod_compile_and_run,

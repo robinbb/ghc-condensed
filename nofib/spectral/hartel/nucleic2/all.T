@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_spectral_hartel_nucleic2',
      [only_ways(['normal']),
-      extra_files(['MAIL', 'Main.hs', 'RA.hs', 'RC.hs', 'README', 'RG.hs', 'RU.hs', 'Types.hs', 'paper/', 'unboxery.h']),
+      extra_files(['Main.hs', 'RA.hs', 'RC.hs', 'RG.hs', 'RU.hs', 'Types.hs', 'paper/', 'unboxery.h']),
       extra_run_opts('3')],
      multimod_compile_and_run,
      ['Main', '-O2 -w -rtsopts'])

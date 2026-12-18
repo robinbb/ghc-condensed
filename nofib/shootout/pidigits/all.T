@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_shootout_pidigits',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'pidigits.faststdout', 'pidigits.slowstdout', 'pidigits.stdout']),
+      extra_files(['Main.hs', 'pidigits.faststdout']),
       use_specs({'stdout': 'pidigits.faststdout'}),
       extra_run_opts('3500')],
      multimod_compile_and_run,

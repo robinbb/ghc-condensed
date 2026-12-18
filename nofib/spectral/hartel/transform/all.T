@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_transform',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'transform.faststdout', 'transform.slowstdout', 'transform.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'transform.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'transform.faststdout'}),
       extra_run_opts('300')],
      multimod_compile_and_run,

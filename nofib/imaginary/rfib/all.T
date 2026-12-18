@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_rfib',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'rfib.faststdout', 'rfib.slowstdout', 'rfib.stdout']),
+      extra_files(['Main.hs', 'rfib.faststdout']),
       use_specs({'stdout': 'rfib.faststdout'}),
       extra_run_opts('35')],
      multimod_compile_and_run,

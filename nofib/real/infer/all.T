@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_infer',
      [only_ways(['normal']),
-      extra_files(['Environment.hs', 'FiniteMap.hs', 'Infer.hs', 'InferMonad.hs', 'Main.hs', 'MaybeM.hs', 'MyList.hs', 'Parse.hs', 'Shows.hs', 'State.hs', 'StateX.hs', 'Substitution.hs', 'Term.hs', 'TestTerm.hs', 'TestType.hs', 'Type.hs', 'infer.faststdin', 'infer.faststdout', 'infer.slowstdin', 'infer.slowstdout', 'infer.stdin', 'infer.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Environment.hs', 'FiniteMap.hs', 'Infer.hs', 'InferMonad.hs', 'Main.hs', 'MaybeM.hs', 'MyList.hs', 'Parse.hs', 'Shows.hs', 'StateX.hs', 'Substitution.hs', 'Term.hs', 'Type.hs', 'infer.faststdin', 'infer.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'infer.faststdout'}),
       set_stdin('infer.faststdin')],
      multimod_compile_and_run,

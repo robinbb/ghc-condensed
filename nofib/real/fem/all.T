@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_real_fem',
      [only_ways(['normal']),
-      extra_files(['Assemble_loadvec.hs', 'Assemble_stiffness.hs', 'Basics.hs', 'DB_interface.hs', 'Database.hs', 'Degrees.hs', 'Displacement.hs', 'Elemforce.hs', 'Elemstif.hs', 'MAIL', 'Main.hs', 'Matrix.hs', 'Pre_assemble.hs', 'PrintSource.hs', 'Printuvwforce.hs', 'README', 'VBlldecomp.hs', 'VBmatrix.hs', 'Vector.hs', 'data.0', 'data.1', 'data.2', 'data.3', 'fem.stdin', 'inC/', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Assemble_loadvec.hs', 'Assemble_stiffness.hs', 'Basics.hs', 'DB_interface.hs', 'Database.hs', 'Degrees.hs', 'Displacement.hs', 'Elemforce.hs', 'Elemstif.hs', 'Main.hs', 'Matrix.hs', 'Pre_assemble.hs', 'PrintSource.hs', 'Printuvwforce.hs', 'VBlldecomp.hs', 'VBmatrix.hs', 'Vector.hs', 'fem.stdin', '../../nofib-common/NofibUtils.hs']),
       set_stdin('fem.stdin'),
       extra_run_opts('20')],
      multimod_compile_and_run,

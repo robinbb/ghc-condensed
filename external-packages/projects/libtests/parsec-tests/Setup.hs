@@ -1,1 +1,0 @@
-../../../../libraries/parsec/Setup.hs

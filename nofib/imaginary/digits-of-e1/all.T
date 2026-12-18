@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_digits-of-e1',
      [only_ways(['normal']),
-      extra_files(['Main.lhs', 'digits-of-e1.faststdout', 'digits-of-e1.slowstdout', 'digits-of-e1.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Main.lhs', 'digits-of-e1.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'digits-of-e1.faststdout'}),
       extra_run_opts('50')],
      multimod_compile_and_run,

@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_fft2',
      [only_ways(['normal']),
-      extra_files(['Complex_Vectors.lhs', 'Fourier.lhs', 'MAIL', 'Main.lhs', 'README.nofib', 'fft.c', 'fft2.stdout', 'fourier.f', 'fourier.m', 'old/']),
+      extra_files(['Complex_Vectors.lhs', 'Fourier.lhs', 'Main.lhs', 'fft.c', 'fft2.stdout', 'old/']),
       use_specs({'stdout': 'fft2.stdout'}),
       extra_run_opts('70')],
      multimod_compile_and_run,

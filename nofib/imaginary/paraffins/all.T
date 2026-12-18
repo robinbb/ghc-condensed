@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_paraffins',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'paraffins.c', 'paraffins.faststdout', 'paraffins.slowstdout', 'paraffins.stdout']),
+      extra_files(['Main.hs', 'paraffins.faststdout']),
       use_specs({'stdout': 'paraffins.faststdout'}),
       extra_run_opts('11')],
      multimod_compile_and_run,

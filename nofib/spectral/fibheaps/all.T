@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_spectral_fibheaps',
      [only_ways(['normal']),
-      extra_files(['Main.lhs', 'orig']),
+      extra_files(['Main.lhs']),
       extra_run_opts('500')],
      multimod_compile_and_run,
      ['Main', '-O2 -w -rtsopts'])

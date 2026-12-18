@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_sphere',
      [only_ways(['normal']),
-      extra_files(['Main.lhs', 'sphere.faststdout', 'sphere.slowstdout', 'sphere.stdout']),
+      extra_files(['Main.lhs', 'sphere.faststdout']),
       use_specs({'stdout': 'sphere.faststdout'}),
       extra_run_opts('30')],
      multimod_compile_and_run,

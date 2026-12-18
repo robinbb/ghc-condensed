@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_knights',
      [only_ways(['normal']),
-      extra_files(['ChessSetArray.lhs', 'ChessSetList.lhs', 'KnightHeuristic.lhs', 'Main.lhs', 'Queue.lhs', 'README', 'Sort.lhs', 'functional.bib', 'knights.faststdout', 'knights.slowstdout', 'knights.stdout', 'root.lit']),
+      extra_files(['ChessSetList.lhs', 'KnightHeuristic.lhs', 'Main.lhs', 'Queue.lhs', 'Sort.lhs', 'knights.faststdout']),
       use_specs({'stdout': 'knights.faststdout'}),
       extra_run_opts('8 1')],
      multimod_compile_and_run,

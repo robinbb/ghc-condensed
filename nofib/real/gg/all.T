@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_gg',
      [only_ways(['normal']),
-      extra_files(['Activity.hs', 'GRIP.hs', 'Graph.hs', 'Main.hs', 'Msg.Header', 'PSlib.hs', 'Parse.hs', 'Pool.hs', 'Report.tex', 'Spark.hs', 'StdLib.hs', 'example/', 'gg.1', 'gg.faststdin', 'gg.faststdout', 'gg.slowstdin', 'gg.slowstdout', 'gg.stderr', 'gg.stdin', 'gg.stdin-2.Z', 'gg.stdout', 'report', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Activity.hs', 'GRIP.hs', 'Graph.hs', 'Main.hs', 'PSlib.hs', 'Parse.hs', 'Pool.hs', 'Spark.hs', 'StdLib.hs', 'gg.faststdin', 'gg.faststdout', 'gg.stderr', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'gg.faststdout', 'stderr': 'gg.stderr'}),
       set_stdin('gg.faststdin'),
       extra_run_opts('150')],

@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_circsim',
      [only_ways(['normal']),
-      extra_files(['Main.lhs', 'circsim.faststdout', 'circsim.slowstdout', 'circsim.stdout']),
+      extra_files(['Main.lhs', 'circsim.faststdout']),
       use_specs({'stdout': 'circsim.faststdout'}),
       extra_run_opts('8 4 +RTS -H30m -RTS')],
      multimod_compile_and_run,

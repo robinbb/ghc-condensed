@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_atom',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'atom.faststdout', 'atom.slowstdout', 'atom.stdout']),
+      extra_files(['Main.hs', 'atom.faststdout']),
       use_specs({'stdout': 'atom.faststdout'}),
       extra_run_opts('1000')],
      multimod_compile_and_run,

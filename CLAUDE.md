@@ -76,13 +76,13 @@ Read first:
   `testsuite/tests/linters/Makefile`, `regex-linters/check-cpp.py` beside
   it, and `linters/lint-notes/Main.hs` (which reads `git ls-tree HEAD`, not
   the working tree).
-- nofib is a testsuite root: `hadrian/build test` runs its 151 programs
+- nofib is a testsuite root: `hadrian/build test` runs its 146 programs
   (about 20 seconds) from the `all.T` beside each, which
   `nofib/make-tests.rb` generates from the program's Makefile and files;
   rerun it after changing either, and run `--test-root-dirs=nofib` to run
-  nofib alone. The parallel package's modules live in `nofib/nofib-common`;
-  programs needing random, old-time or unboxed-ref are skipped (see
-  `nofib/README.md`, "Testsuite").
+  nofib alone. The parallel package's modules live in `nofib/nofib-common`.
+  Its harnesses, the other modes' files and the programs no test ran are
+  gone (2026-12-18; see `nofib/README.md`, "Testsuite").
 - `changelog.d` entries need upstream MR and issue numbers, which fork
   changes do not have, so the fork adds none. A library API change goes in
   that library's `changelog.md` under the in-tree version.

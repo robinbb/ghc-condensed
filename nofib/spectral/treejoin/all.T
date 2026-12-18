@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_treejoin',
      [only_ways(['normal']),
-      extra_files(['MAIL', 'Main.hs', 'runtime_files/', 'treejoin.stdout']),
+      extra_files(['Main.hs', 'runtime_files/', 'treejoin.stdout']),
       use_specs({'stdout': 'treejoin.stdout'}),
       extra_run_opts('runtime_files/1500.1 runtime_files/1500.2')],
      multimod_compile_and_run,

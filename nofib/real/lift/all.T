@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_lift',
      [only_ways(['normal']),
-      extra_files(['LambdaLift.lhs', 'Main.lhs', 'Print.lhs', 'Test.hs', 'Utilities.lhs', 'lift.faststdout', 'lift.slowstdout', 'lift.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['LambdaLift.lhs', 'Main.lhs', 'Print.lhs', 'Test.hs', 'Utilities.lhs', 'lift.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'lift.faststdout'}),
       extra_run_opts('400')],
      multimod_compile_and_run,

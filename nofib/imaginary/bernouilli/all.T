@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_bernouilli',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'bernouilli.faststdout', 'bernouilli.slowstdout', 'bernouilli.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Main.hs', 'bernouilli.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'bernouilli.faststdout'}),
       extra_run_opts('60')],
      multimod_compile_and_run,

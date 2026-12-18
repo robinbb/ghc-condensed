@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_comp_lab_zift',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'comp_lab_zift.faststdout', 'comp_lab_zift.slowstdout', 'comp_lab_zift.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'comp_lab_zift.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'comp_lab_zift.faststdout'}),
       extra_run_opts('2')],
      multimod_compile_and_run,

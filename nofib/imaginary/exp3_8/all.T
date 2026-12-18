@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_exp3_8',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'exp3_8.faststdout', 'exp3_8.stdout']),
+      extra_files(['Main.hs', 'exp3_8.faststdout']),
       use_specs({'stdout': 'exp3_8.faststdout'}),
       extra_run_opts('8')],
      multimod_compile_and_run,

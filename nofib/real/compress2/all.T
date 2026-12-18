@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_compress2',
      [only_ways(['normal']),
-      extra_files(['Encode.hs', 'Main.hs', 'WriteRoutines.hs', 'compress2.faststdin', 'compress2.faststdout', 'compress2.slowstdin', 'compress2.slowstdout', 'compress2.stdin', 'compress2.stdout', 'inC/', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Encode.hs', 'Main.hs', 'WriteRoutines.hs', 'compress2.faststdin', 'compress2.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'compress2.faststdout'}),
       set_stdin('compress2.faststdin')],
      multimod_compile_and_run,

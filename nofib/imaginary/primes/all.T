@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_primes',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'csieve.c', 'primes.faststdout', 'primes.slowstdout', 'primes.stdout']),
+      extra_files(['Main.hs', 'primes.faststdout']),
       use_specs({'stdout': 'primes.faststdout'}),
       extra_run_opts('400')],
      multimod_compile_and_run,

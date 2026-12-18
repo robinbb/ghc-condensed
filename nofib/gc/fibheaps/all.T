@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_gc_fibheaps',
      [only_ways(['normal']),
-      extra_files(['Main.lhs', 'fibheaps.stdout', 'orig', 'stuff']),
+      extra_files(['Main.lhs', 'fibheaps.stdout']),
       use_specs({'stdout': 'fibheaps.stdout'}),
       extra_run_opts('300000 +RTS -K64m -RTS')],
      multimod_compile_and_run,

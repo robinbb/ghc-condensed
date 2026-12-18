@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_lambda',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'lambda.faststdout', 'lambda.slowstdout', 'lambda.stdout']),
+      extra_files(['Main.hs', 'lambda.faststdout']),
       use_specs({'stdout': 'lambda.faststdout'}),
       extra_run_opts('80')],
      multimod_compile_and_run,

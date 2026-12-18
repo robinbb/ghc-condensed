@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_boyer2',
      [only_ways(['normal']),
-      extra_files(['Checker.hs', 'Lisplikefns.hs', 'Main.hs', 'README', 'Rewritefns.hs', 'Rulebasetext.hs', 'boyer2.faststdout', 'boyer2.slowstdout', 'boyer2.stdout']),
+      extra_files(['Checker.hs', 'Lisplikefns.hs', 'Main.hs', 'Rewritefns.hs', 'Rulebasetext.hs', 'boyer2.faststdout']),
       use_specs({'stdout': 'boyer2.faststdout'}),
       extra_run_opts('60')],
      multimod_compile_and_run,

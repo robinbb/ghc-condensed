@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_genfft',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'genfft.faststdout', 'genfft.slowstdout', 'genfft.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'genfft.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'genfft.faststdout'}),
       extra_run_opts('3')],
      multimod_compile_and_run,

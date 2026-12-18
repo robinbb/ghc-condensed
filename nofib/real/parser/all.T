@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_parser',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'parser.faststdin', 'parser.faststdout', 'parser.slowstdin', 'parser.slowstdout', 'parser.stdin', 'parser.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Main.hs', 'parser.faststdin', 'parser.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'parser.faststdout'}),
       set_stdin('parser.faststdin')],
      multimod_compile_and_run,

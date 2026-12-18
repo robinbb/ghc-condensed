@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_smp_callback001',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'callback001.faststdout', 'callback001.slowstdout', 'callback001.stdout', 'cbits.c', 'cbits.h']),
+      extra_files(['Main.hs', 'callback001.faststdout', 'cbits.c', 'cbits.h']),
       use_specs({'stdout': 'callback001.faststdout'}),
       extra_run_opts('100')],
      multimod_compile_and_run,

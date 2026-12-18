@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_wave4main',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'wave4main.faststdout', 'wave4main.slowstdout', 'wave4main.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'wave4main.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'wave4main.faststdout'}),
       extra_run_opts('8')],
      multimod_compile_and_run,

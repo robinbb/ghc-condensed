@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_shootout_fannkuch-redux',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'fannkuch-redux.faststdout', 'fannkuch-redux.stdout']),
+      extra_files(['Main.hs', 'fannkuch-redux.faststdout']),
       use_specs({'stdout': 'fannkuch-redux.faststdout'}),
       extra_run_opts('10')],
      multimod_compile_and_run,

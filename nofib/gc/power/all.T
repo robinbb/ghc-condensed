@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_gc_power',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'power.faststdout', 'power.slowstdout', 'power.stdout']),
+      extra_files(['Main.hs', 'power.faststdout']),
       use_specs({'stdout': 'power.faststdout'}),
       extra_run_opts('50')],
      multimod_compile_and_run,

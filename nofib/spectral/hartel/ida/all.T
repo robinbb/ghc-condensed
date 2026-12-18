@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_ida',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'ida.faststdout', 'ida.slowstdout', 'ida.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'ida.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'ida.faststdout'}),
       extra_run_opts('1500 2')],
      multimod_compile_and_run,

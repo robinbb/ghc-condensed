@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_primetest',
      [only_ways(['normal']),
-      extra_files(['IntLib.lhs', 'Main.lhs', 'MyRandom.lhs', 'Prime.lhs', 'Readme', 'mersenne607', 'primetest.faststdin', 'primetest.faststdout', 'primetest.slowstdin', 'primetest.slowstdout', 'primetest.stdin', 'primetest.stdout']),
+      extra_files(['IntLib.lhs', 'Main.lhs', 'MyRandom.lhs', 'Prime.lhs', 'primetest.faststdin', 'primetest.faststdout']),
       use_specs({'stdout': 'primetest.faststdout'}),
       set_stdin('primetest.faststdin')],
      multimod_compile_and_run,

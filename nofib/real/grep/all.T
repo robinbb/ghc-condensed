@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_grep',
      [only_ways(['normal']),
-      extra_files(['Main.lhs', 'Parsers.hs', 'StringMatch.hs', 'grep.faststdin', 'grep.faststdout', 'grep.slowstdin', 'grep.slowstdout', 'grep.stdin', 'grep.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Main.lhs', 'Parsers.hs', 'grep.faststdin', 'grep.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'grep.faststdout'}),
       set_stdin('grep.faststdin'),
       extra_run_opts('100 .*:..*')],

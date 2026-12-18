@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_gc_happy',
      [only_ways(['normal']),
-      extra_files(['.gitignore', 'AbsSyn.lhs', 'AttrGrammar.lhs', 'AttrGrammarParser.hs', 'First.lhs', 'GenUtils.lhs', 'Grammar.lhs', 'Info.lhs', 'LALR.lhs', 'Lexer.lhs', 'Main.lhs', 'ParseMonad.lhs', 'Parser.hs', 'Paths_happy.hs', 'ProduceCode.lhs', 'ProduceGLRCode.lhs', 'Set.hs', 'Target.lhs', 'TestInput.y', 'happy.expected', 'happy.stderr']),
+      extra_files(['AbsSyn.lhs', 'AttrGrammar.lhs', 'AttrGrammarParser.hs', 'First.lhs', 'GenUtils.lhs', 'Grammar.lhs', 'Info.lhs', 'LALR.lhs', 'Lexer.lhs', 'Main.lhs', 'ParseMonad.lhs', 'Parser.hs', 'Paths_happy.hs', 'ProduceCode.lhs', 'ProduceGLRCode.lhs', 'Set.hs', 'Target.lhs', 'TestInput.y', 'happy.stderr']),
       use_specs({'stderr': 'happy.stderr'}),
       extra_run_opts('TestInput.y')],
      multimod_compile_and_run,

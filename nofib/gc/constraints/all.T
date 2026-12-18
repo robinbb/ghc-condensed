@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_gc_constraints',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'constraints.faststdout', 'constraints.slowstdout', 'constraints.stdout']),
+      extra_files(['Main.hs', 'constraints.faststdout']),
       use_specs({'stdout': 'constraints.faststdout'}),
       extra_run_opts('6')],
      multimod_compile_and_run,

@@ -4,7 +4,7 @@
 # nothing); the test expects no output.
 test('nofib_spectral_simple',
      [only_ways(['normal']),
-      extra_files(['MAIL', 'Main.hs', 'simple.c', 'simple.f']),
+      extra_files(['Main.hs']),
       extra_run_opts('1')],
      multimod_compile_and_run,
      ['Main', '-O2 -w -rtsopts -H110m'])

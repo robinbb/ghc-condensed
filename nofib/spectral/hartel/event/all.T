@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_event',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'event.faststdout', 'event.slowstdout', 'event.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'event.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'event.faststdout'}),
       extra_run_opts('10000')],
      multimod_compile_and_run,

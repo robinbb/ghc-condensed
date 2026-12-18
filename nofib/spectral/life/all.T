@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_life',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'life.faststdout', 'life.slowstdout', 'life.stdout', 'life.test']),
+      extra_files(['Main.hs', 'life.faststdout']),
       use_specs({'stdout': 'life.faststdout'}),
       extra_run_opts('15')],
      multimod_compile_and_run,

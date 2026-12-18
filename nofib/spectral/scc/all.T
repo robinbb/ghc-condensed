@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_scc',
      [only_ways(['normal']),
-      extra_files(['Digraph.hs', 'Digraph.m', 'Main.hs', 'scc.stdout']),
+      extra_files(['Digraph.hs', 'Main.hs', 'scc.stdout']),
       use_specs({'stdout': 'scc.stdout'})],
      multimod_compile_and_run,
      ['Main', '-O2 -w -rtsopts'])

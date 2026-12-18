@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_hartel_sched',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'sched.faststdout', 'sched.slowstdout', 'sched.stdout', '../Fast2haskell.hs']),
+      extra_files(['Main.hs', 'sched.faststdout', '../Fast2haskell.hs']),
       use_specs({'stdout': 'sched.faststdout'}),
       extra_run_opts('200 10')],
      multimod_compile_and_run,

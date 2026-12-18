@@ -1,1 +1,0 @@
-../../../../libraries/text/Setup.lhs

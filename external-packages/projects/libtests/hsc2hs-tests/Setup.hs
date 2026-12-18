@@ -1,1 +1,0 @@
-../../../../utils/hsc2hs/Setup.hs

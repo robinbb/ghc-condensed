@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_cryptarithm2',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'cryptarithm2.faststdout', 'cryptarithm2.slowstdout', 'cryptarithm2.stdout']),
+      extra_files(['Main.hs', 'cryptarithm2.faststdout']),
       use_specs({'stdout': 'cryptarithm2.faststdout'}),
       extra_run_opts('30')],
      multimod_compile_and_run,

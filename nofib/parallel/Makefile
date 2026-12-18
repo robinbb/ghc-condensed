@@ -1,10 +1,10 @@
 TOP = ..
 include $(TOP)/mk/boilerplate.mk
 
-SUBDIRS = parfib partree sumeuler matmult ray gray prsa mandel queens \
-          coins blackscholes minimax nbody transclos
+SUBDIRS = parfib partree sumeuler matmult ray gray prsa mandel queens coins \
+	blackscholes nbody transclos
 
-OTHER_SUBDIRS = cfd dcbm linsolv nbody partak quicksort threadfib warshall
+OTHER_SUBDIRS = nbody
 
 # CPP SYMBOLS
 #

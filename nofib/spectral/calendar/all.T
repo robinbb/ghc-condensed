@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_calendar',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'calendar.faststdout', 'calendar.slowstdout', 'calendar.stdout']),
+      extra_files(['Main.hs', 'calendar.faststdout']),
       use_specs({'stdout': 'calendar.faststdout'}),
       extra_run_opts('1993 1000')],
      multimod_compile_and_run,

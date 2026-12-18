@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_rsa',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'Rsa.hs', 'rsa.faststdin', 'rsa.faststdout', 'rsa.slowstdin', 'rsa.slowstdout', 'rsa.stdin', 'rsa.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['Main.hs', 'Rsa.hs', 'rsa.faststdin', 'rsa.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'rsa.faststdout'}),
       set_stdin('rsa.faststdin'),
       extra_run_opts('100')],

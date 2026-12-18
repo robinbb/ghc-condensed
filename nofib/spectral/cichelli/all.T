@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_cichelli',
      [only_ways(['normal']),
-      extra_files(['Auxil.hs', 'Interval.hs', 'Key.lhs', 'Main.hs', 'Prog.hs', 'cichelli.faststdout', 'cichelli.slowstdout', 'cichelli.stdout']),
+      extra_files(['Auxil.hs', 'Key.lhs', 'Main.hs', 'Prog.hs', 'cichelli.faststdout']),
       use_specs({'stdout': 'cichelli.faststdout'}),
       extra_run_opts('6')],
      multimod_compile_and_run,

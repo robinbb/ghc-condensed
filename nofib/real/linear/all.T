@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_real_linear',
      [only_ways(['normal']),
-      extra_files(['AbsCg.lhs', 'AbsDensematrix.lhs', 'Absmatlib.lhs', 'Cg.lhs', 'Densematrix.lhs', 'Input.lhs', 'Main.lhs', 'Matlib.lhs', 'Matrix.lhs', 'Misc.lhs', 'Utils.lhs', 'linear.faststdout', 'linear.slowstdout', 'linear.stdout', '../../nofib-common/NofibUtils.hs']),
+      extra_files(['AbsCg.lhs', 'AbsDensematrix.lhs', 'Absmatlib.lhs', 'Cg.lhs', 'Densematrix.lhs', 'Input.lhs', 'Main.lhs', 'Matlib.lhs', 'Matrix.lhs', 'Misc.lhs', 'Utils.lhs', 'linear.faststdout', '../../nofib-common/NofibUtils.hs']),
       use_specs({'stdout': 'linear.faststdout'}),
       extra_run_opts('2')],
      multimod_compile_and_run,

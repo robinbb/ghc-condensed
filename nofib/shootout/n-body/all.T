@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_shootout_n-body',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'n-body.faststdout', 'n-body.slowstdout', 'n-body.stdout']),
+      extra_files(['Main.hs', 'n-body.faststdout']),
       use_specs({'stdout': 'n-body.faststdout'}),
       extra_run_opts('500000')],
      multimod_compile_and_run,

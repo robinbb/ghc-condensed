@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_imaginary_tak',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'tak.faststdout', 'tak.slowstdout', 'tak.stdout']),
+      extra_files(['Main.hs', 'tak.faststdout']),
       use_specs({'stdout': 'tak.faststdout'}),
       extra_run_opts('31 16 8')],
      multimod_compile_and_run,

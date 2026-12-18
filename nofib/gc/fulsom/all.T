@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_gc_fulsom',
      [only_ways(['normal']),
-      extra_files(['Bah.hs', 'Csg.hs', 'Interval.hs', 'Kolor.hs', 'MAIL', 'Main.hs', 'Matrix.hs', 'Oct.hs', 'Patchlevel.hs', 'Quad.hs', 'README.nofib', 'README.original', 'Raster.hs', 'Shapes.hs', 'Types.hs', 'Vector.hs', 'fulsom.faststdout', 'fulsom.stdout', 'out', 'pics/', 'raster/', 'stuff', 'stuff-SAVE', 'stuff2']),
+      extra_files(['Csg.hs', 'Interval.hs', 'Kolor.hs', 'Main.hs', 'Matrix.hs', 'Oct.hs', 'Quad.hs', 'Raster.hs', 'Shapes.hs', 'Types.hs', 'Vector.hs', 'fulsom.faststdout']),
       use_specs({'stdout': 'fulsom.faststdout'}),
       extra_run_opts('7')],
      multimod_compile_and_run,

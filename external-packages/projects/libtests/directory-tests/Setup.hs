@@ -1,1 +1,0 @@
-../../../../libraries/directory/Setup.hs

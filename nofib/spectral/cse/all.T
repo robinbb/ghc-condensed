@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_cse',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'StateMonad.hs', 'cse.faststdout', 'cse.slowstdout', 'cse.stdout']),
+      extra_files(['Main.hs', 'StateMonad.hs', 'cse.faststdout']),
       use_specs({'stdout': 'cse.faststdout'}),
       extra_run_opts('30000')],
      multimod_compile_and_run,

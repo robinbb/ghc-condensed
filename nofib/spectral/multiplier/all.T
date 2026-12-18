@@ -2,7 +2,7 @@
 # this directory; rerun it rather than edit this file.
 test('nofib_spectral_multiplier',
      [only_ways(['normal']),
-      extra_files(['Main.hs', 'multiplier.faststdout', 'multiplier.slowstdout', 'multiplier.stdout']),
+      extra_files(['Main.hs', 'multiplier.faststdout']),
       use_specs({'stdout': 'multiplier.faststdout'}),
       extra_run_opts('32')],
      multimod_compile_and_run,
