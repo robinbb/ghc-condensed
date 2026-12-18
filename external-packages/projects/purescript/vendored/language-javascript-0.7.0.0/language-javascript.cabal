@@ -16,14 +16,12 @@ Category:            Language
 Build-type:          Simple
 homepage:            https://github.com/erikd/language-javascript
 bug-reports:         https://github.com/erikd/language-javascript/issues
-Extra-source-files:  README.md
-                     ChangeLog.md
-                     .ghci
-                     buildall.sh
-                     test/Unicode.js
-                     test/k.js
-                     test/unicode.txt
-                     src/Language/JavaScript/Parser/Lexer.x
+Extra-source-files:
+    .ghci
+    buildall.sh
+    test/Unicode.js
+    test/k.js
+    src/Language/JavaScript/Parser/Lexer.x
 
 -- Version requirement upped for test support in later Cabal
 Cabal-version:   >= 1.9.2

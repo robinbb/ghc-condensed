@@ -9,7 +9,6 @@ synopsis:        Library to control network protocols
 description:     Common parts to control network protocols
 category:        Network
 build-type:      Simple
-extra-doc-files: Changelog.md
 
 library
     exposed-modules:    Network.Control

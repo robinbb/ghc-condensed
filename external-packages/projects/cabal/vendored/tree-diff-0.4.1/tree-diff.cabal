@@ -40,9 +40,6 @@ author:             Oleg Grenrus <oleg.grenrus@iki.fi>
 maintainer:         Oleg.Grenrus <oleg.grenrus@iki.fi>
 copyright:          (c) 2017-2021 Oleg Grenrus
 build-type:         Simple
-extra-source-files:
-  ChangeLog.md
-  README.md
 
 tested-with:
   GHC ==8.6.5

@@ -32,8 +32,6 @@ tested-with:
   GHC == 8.6.5
   GHC == 8.4.4
 
-extra-doc-files:      ChangeLog.md
-
 library
   exposed-modules:    Data.Generics.Internal.GenericN
 

@@ -19,8 +19,6 @@ build-type:     Simple
 tested-with:
     GHC >= 8.4
 extra-source-files:
-    CHANGELOG.md
-    README.md
     stack.yaml
     stack.yaml.lock
 

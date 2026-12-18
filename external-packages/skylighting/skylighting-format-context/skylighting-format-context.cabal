@@ -13,7 +13,6 @@ maintainer:          albert@tarleb.com
 copyright:           © Albert Krewinkel, John MacFarlane
 category:            Text
 build-type:          Simple
-extra-source-files:  README.md
 
 source-repository head
   type:                git

@@ -13,10 +13,6 @@ maintainer:          jgm@berkeley.edu
 copyright:           2020 John MacFarlane
 category:            Text
 build-type:          Simple
-extra-doc-files:     README.md
-                   , CHANGELOG.md
-                     man/citeproc.1.md
-                     man/citeproc.1
 extra-source-files:  locales/*.xml
                      locales/locales.json
                      test/NOTES.md

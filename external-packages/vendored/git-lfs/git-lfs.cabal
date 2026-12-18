@@ -12,8 +12,6 @@ Category: Network
 Synopsis: git-lfs protocol
 Description:
  An implementation of the git-lfs protocol.
-Extra-Source-Files:
- CHANGELOG
 
 Library
   GHC-Options: -Wall

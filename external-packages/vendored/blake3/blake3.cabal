@@ -3,7 +3,6 @@ name: blake3
 version: 0.3.1
 license: Apache-2.0
 license-file: LICENSE
-extra-source-files: README.md CHANGELOG.md
 author: Renzo Carbonara
 maintainer: renλren.zone
 copyright: Copyright (c) Renzo Carbonara 2020
@@ -16,9 +15,8 @@ homepage: https://github.com/k0001/hs-blake3
 bug-reports: https://github.com/k0001/hs-blake3/issues
 tested-with: GHC == 9.2.5
 extra-source-files:
-  cbits/*.h
-  cbits/README.md
-  cbits/LICENSE
+    cbits/*.h
+    cbits/LICENSE
 
 flag avx512
   description: Enable AVX-512 instructions

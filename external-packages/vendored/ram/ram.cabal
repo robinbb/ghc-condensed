@@ -30,9 +30,6 @@ stability:       experimental
 build-type:      Simple
 homepage:        https://github.com/jappeace/ram
 bug-reports:     https://github.com/jappeace/ram/issues
-extra-doc-files:
-  CHANGELOG.md
-  README.md
 
 source-repository head
   type:     git

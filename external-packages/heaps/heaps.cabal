@@ -27,10 +27,8 @@ tested-with:    GHC == 8.0.2
 build-type:     Simple
 cabal-version:  >=1.10
 extra-source-files:
-  .gitignore
-  .hlint.yaml
-  CHANGELOG.markdown
-  README.markdown
+    .gitignore
+    .hlint.yaml
 
 source-repository head
   type: git

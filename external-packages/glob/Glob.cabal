@@ -15,8 +15,6 @@ License:      BSD3
 License-File: LICENSE.txt
 
 Build-Type: Simple
-
-Extra-Source-Files: CHANGELOG.txt
                     CREDITS.txt
                     README.txt
 

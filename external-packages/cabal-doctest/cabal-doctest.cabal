@@ -16,9 +16,6 @@ copyright:          (c) 2017-2020 Oleg Grenrus, 2020- package maintainers
 category:           Distribution
 build-type:         Simple
 cabal-version:      >=1.10
-extra-source-files:
-  changelog.md
-  README.md
 
 tested-with:
   GHC == 9.14.1

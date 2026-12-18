@@ -13,8 +13,6 @@ license-file:        LICENSE
 author:              Sterling Clover
 maintainer:          David Fox <dsf@seereason.com>
 build-Type:          Simple
-extra-doc-files:     README.md, CHANGELOG.md
-extra-source-files:  ./Diff-liquidhaskell/Diff-liquidhaskell.cabal
 bug-reports:         https://github.com/seereason/Diff/issues
 
 tested-with:

@@ -20,13 +20,11 @@ Description:
  .
  <<https://joeyh.name/code/concurrent-output/demo2.gif>>
 Extra-Source-Files:
-  CHANGELOG
-  TODO
-  demo.hs
-  demo2.hs
-  demo3.hs
-  aptdemo.hs
-  stmdemo.hs
+    demo.hs
+    demo2.hs
+    demo3.hs
+    aptdemo.hs
+    stmdemo.hs
 
 Library
   Default-Language: Haskell2010

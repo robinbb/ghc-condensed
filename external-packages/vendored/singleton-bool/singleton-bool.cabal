@@ -17,7 +17,6 @@ maintainer:         Oleg Grenrus <oleg.grenrus@iki.fi>
 license:            BSD-3-Clause
 license-file:       LICENSE
 build-type:         Simple
-extra-source-files: CHANGELOG.md
 tested-with:
   GHC ==8.6.5
    || ==8.8.4

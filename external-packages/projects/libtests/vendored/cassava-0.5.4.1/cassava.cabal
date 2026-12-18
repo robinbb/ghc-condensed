@@ -41,8 +41,6 @@ Maintainer:          https://github.com/haskell-hvr/cassava
 Category:            Text, Web, CSV
 Build-type:          Simple
 Extra-source-files:  examples/*.hs
-Extra-doc-files:     CHANGES.md
-                     README.md
 Tested-with:
   GHC == 9.14.1
   GHC == 9.12.2

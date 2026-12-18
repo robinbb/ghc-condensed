@@ -1,1 +1,0 @@
--c ghci --test=:main --reload=parts --reload=../docs

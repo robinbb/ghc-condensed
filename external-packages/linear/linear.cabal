@@ -28,11 +28,9 @@ tested-with:   GHC == 8.0.2
              , GHC == 9.12.2
              , GHC == 9.14.1
 extra-source-files:
-  .gitignore
-  .hlint.yaml
-  .vim.custom
-  CHANGELOG.markdown
-  README.markdown
+    .gitignore
+    .hlint.yaml
+    .vim.custom
 
 flag template-haskell
   description:

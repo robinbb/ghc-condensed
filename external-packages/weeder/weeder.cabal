@@ -12,9 +12,6 @@ description:   Find declarations.
 homepage:      https://github.com/ocharles/weeder#readme
 bug-reports:   https://github.com/ocharles/weeder/issues
 category:      Development
-extra-doc-files:
-    README.md
-    CHANGELOG.md
 extra-source-files:
     test/Spec/*.toml
     test/Spec/*.stdout

@@ -17,15 +17,10 @@ description:
     efficiently with network protocols and complicated text/binary
     file formats.
 extra-source-files:
-    README.markdown
     benchmarks/*.txt
     benchmarks/json-data/*.json
     benchmarks/Makefile
     benchmarks/med.txt.bz2
-    changelog.md
-    examples/*.c
-    examples/*.hs
-    examples/Makefile
 
 Flag developer
   Description: Whether to build the library in development mode

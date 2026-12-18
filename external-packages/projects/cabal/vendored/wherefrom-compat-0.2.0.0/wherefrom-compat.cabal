@@ -15,7 +15,6 @@ author:          Teo Camarasu
 maintainer:      teofilcamarasu@gmail.com
 copyright:       The wherefrom-compat contributors
 build-type:      Simple
-extra-doc-files: CHANGELOG.md
 bug-reports:     https://codeberg.org/teo/wherefrom-compat/issues
 category:        Compatibility
 tested-with:     

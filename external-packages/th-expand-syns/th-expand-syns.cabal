@@ -14,7 +14,6 @@ author:              Daniel Schüssler
 maintainer:          Ryan Scott <ryan.gl.scott@gmail.com>
 cabal-version:       >= 1.10
 build-type:          Simple
-extra-source-files:  changelog.markdown
 homepage:            https://github.com/DanielSchuessler/th-expand-syns
 tested-with:
     GHC == 8.0.2

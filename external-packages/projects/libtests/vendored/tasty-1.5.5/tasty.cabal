@@ -15,7 +15,6 @@ bug-reports:         https://github.com/UnkindPartition/tasty/issues
 -- copyright:
 category:            Testing
 build-type:          Simple
-extra-source-files:  CHANGELOG.md, README.md
 
 Source-repository head
   type:     git

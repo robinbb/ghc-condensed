@@ -16,8 +16,6 @@ description:       Efficient algorithms for sorting vector arrays. At some stage
                    other vector algorithms may be added.
 build-type:        Simple
 
-extra-source-files: CHANGELOG.md
-
 tested-with:
   GHC == 9.12.1
   GHC == 9.10.1

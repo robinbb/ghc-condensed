@@ -17,9 +17,6 @@ copyright:      2023 Andreas Pauley
 license:        GPL-3
 license-file:   LICENSE
 build-type:     Simple
-extra-source-files:
-    README.md
-    ChangeLog.md
 
 source-repository head
   type: git

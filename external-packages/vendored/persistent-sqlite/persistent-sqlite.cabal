@@ -15,9 +15,8 @@ build-type:         Simple
 homepage:           http://www.yesodweb.com/book/persistent
 bug-reports:        https://github.com/yesodweb/persistent/issues
 extra-source-files:
-  cbits/*.c
-  cbits/*.h
-  ChangeLog.md
+    cbits/*.c
+    cbits/*.h
 
 flag systemlib
   description: Use the system-wide sqlite library

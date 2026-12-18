@@ -35,11 +35,6 @@ tested-with:
   , GHC == 8.10.7
   , GHC == 9.0.1
   , GHC == 9.2.1
-data-files:
-  tests/files/*.xml
-extra-source-files:
-  README.md
-  CHANGELOG.md
 
 source-repository head
   type:              git

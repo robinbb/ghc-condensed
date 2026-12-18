@@ -25,9 +25,6 @@ description:
 
 category:        Testing
 build-type:      Simple
-extra-doc-files:
-    Changelog.md
-    README.md
 
 source-repository head
     type:     git

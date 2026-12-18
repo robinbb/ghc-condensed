@@ -13,7 +13,6 @@ maintainer:          jmacristovao@gmail.com, michael@snoyman.com
 category:            Control
 build-type:          Simple
 cabal-version:       >=1.8
-extra-source-files:  README.md ChangeLog.md
 
 library
   exposed-modules:   Control.Exception.Enclosed

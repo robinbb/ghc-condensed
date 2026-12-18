@@ -15,8 +15,6 @@ homepage:            http://github.com/stevenfontanella/microlens
 bug-reports:         http://github.com/stevenfontanella/microlens/issues
 category:            Data, Lenses
 build-type:          Simple
-extra-source-files:
-  CHANGELOG.md
 cabal-version:       >=1.10
 tested-with:
                      GHC==9.12.1

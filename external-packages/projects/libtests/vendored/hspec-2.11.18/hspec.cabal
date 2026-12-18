@@ -33,7 +33,6 @@ description:      Hspec is a testing framework for Haskell.  Some of Hspec's dis
                   The Hspec Manual is at <https://hspec.github.io/>.
 extra-source-files:
     version.yaml
-    CHANGES.markdown
 
 source-repository head
   type: git

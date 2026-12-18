@@ -27,11 +27,9 @@ tested-with:   GHC == 8.0.2
              , GHC == 9.10.1
              , GHC == 9.12.1
 extra-source-files:
-  .gitignore
-  .ghci
-  .vim.custom
-  CHANGELOG.markdown
-  README.markdown
+    .gitignore
+    .ghci
+    .vim.custom
 
 source-repository head
   type: git

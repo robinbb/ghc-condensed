@@ -12,18 +12,14 @@ build-type:      Simple
 homepage:        http://www.yesodweb.com/
 description:     API docs and the README are available at <http://www.stackage.org/package/yesod-static>
 extra-source-files:
-  sample.hs
-  sample-embed.hs
-  test/*.hs
-  test/fs/bar/baz
-  test/fs/tmp/ignored
-  test/fs/.ignored
-  test/fs/foo
-  test/embed-dir/foo
-  test/embed-dir/lorem.txt
-  test/embed-dir/abc/def.txt
-  ChangeLog.md
-  README.md
+    sample.hs
+    sample-embed.hs
+    test/*.hs
+    test/fs/bar/baz
+    test/fs/tmp/ignored
+    test/fs/.ignored
+    test/fs/foo
+    test/embed-dir/foo
 
 library
     default-language: Haskell2010

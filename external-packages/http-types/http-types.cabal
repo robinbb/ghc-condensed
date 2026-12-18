@@ -17,9 +17,6 @@ Tested-with:
 Extra-source-files:
     test/.golden/urlEncode-path/golden
     test/.golden/urlEncode-query/golden
-Extra-doc-files:
-    README.md
-    CHANGELOG.md
 
 Source-repository this
   type: git

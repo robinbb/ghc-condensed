@@ -26,7 +26,6 @@ Build-Type:          Simple
 Homepage:            https://github.com/vincenthz/hs-memory
 Bug-Reports:         https://github.com/vincenthz/hs-memory/issues
 cabal-version:       1.18
-extra-doc-files:     README.md CHANGELOG.md
 
 source-repository head
   type: git

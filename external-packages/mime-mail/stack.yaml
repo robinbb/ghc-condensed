@@ -1,4 +1,0 @@
-resolver: nightly-2026-01-19
-packages:
-- mime-mail/
-- mime-mail-ses/

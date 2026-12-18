@@ -25,7 +25,6 @@ bug-reports:        https://github.com/haskellari/qc-instances/issues
 copyright:          Copyright 2012-2016 Antoine Latter, 2017-2019 Oleg Grenrus
 category:           Testing
 build-type:         Simple
-extra-source-files: CHANGES
 tested-with:
   GHC ==8.10.7
    || ==9.0.2

@@ -19,9 +19,9 @@ maintainer:          jgm@berkeley.edu
 copyright:           (C) 2012-2013 John MacFarlane
 category:            Text
 build-type:          Simple
-extra-source-files:  README.markdown
-                     changelog
-                     man/man1/cheapskate.1
+extra-source-files:
+    README.markdown
+    man/man1/cheapskate.1
 cabal-version:       >=1.10
 Source-repository head
   type:              git

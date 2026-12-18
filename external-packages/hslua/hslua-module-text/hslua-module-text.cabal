@@ -16,8 +16,6 @@ maintainer:          tarleb@hslua.org
 copyright:           © 2017-2026 Albert Krewinkel
 category:            Foreign
 extra-source-files:  test/test-text.lua
-extra-doc-files:     CHANGELOG.md
-                   , README.md
 tested-with:         GHC == 9.6
                    , GHC == 9.8
                    , GHC == 9.10

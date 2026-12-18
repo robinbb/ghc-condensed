@@ -12,7 +12,6 @@ homepage:            https://github.com/UnkindPartition/tasty
 bug-reports:         https://github.com/UnkindPartition/tasty/issues
 category:            Testing
 build-type:          Simple
-extra-source-files:  CHANGELOG.md
 cabal-version:       >=1.10
 
 Source-repository head

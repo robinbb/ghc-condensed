@@ -12,7 +12,6 @@ maintainer:         cygnus@foobox.com
 copyright:          (c) 2023 Jonathan Daugherty
 category:           Graphics
 build-type:         Simple
-extra-doc-files:    CHANGELOG.md
 
 common warnings
     ghc-options: -Wall

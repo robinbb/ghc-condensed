@@ -29,7 +29,6 @@ description:        Orphan instances for TH datatypes.  In particular, instances
                     for Ord and Lift, as well as a few missing Show / Eq.  These
                     instances used to live in haskell-src-meta, and that's where
                     the version number started.
-extra-source-files: CHANGELOG.md, README.md
 
 library
   build-depends:      base >= 4.9 && < 5,

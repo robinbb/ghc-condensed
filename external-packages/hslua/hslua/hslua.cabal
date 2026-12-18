@@ -22,9 +22,8 @@ copyright:           © 2007–2012 Gracjan Polak;
                      © 2017-2026 Albert Krewinkel
 category:            Foreign
 build-type:          Simple
-extra-source-files:  README.md
-                   , CHANGELOG.md
-                   , test/lua/*.lua
+extra-source-files:
+    test/lua/*.lua
 tested-with:         GHC == 9.6
                    , GHC == 9.8
                    , GHC == 9.10

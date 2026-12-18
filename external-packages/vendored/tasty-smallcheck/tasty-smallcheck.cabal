@@ -11,7 +11,6 @@ Maintainer:          Roman Cheplyaka <roma@ro-che.info>
 Homepage:            https://github.com/feuerbach/tasty
 Bug-reports:         https://github.com/feuerbach/tasty/issues
 Build-Type:          Simple
-extra-source-files:  CHANGELOG.md
 x-revision: 1
 
 Source-repository head

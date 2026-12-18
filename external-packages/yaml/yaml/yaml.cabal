@@ -28,8 +28,6 @@ extra-source-files:
     test/resources/loop/bar.yaml
     test/resources/empty.yaml
     test/resources/empty2.yaml
-    README.md
-    ChangeLog.md
 
 source-repository head
   type: git

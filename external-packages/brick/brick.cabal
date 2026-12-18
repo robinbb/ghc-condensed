@@ -46,8 +46,6 @@ tested-with:         GHC == 9.0.2
                       || == 9.10.3
                       || == 9.12.2
                       || == 9.14.1
-
-extra-doc-files:     README.md,
                      docs/guide.rst,
                      docs/snake-demo.gif,
                      CHANGELOG.md,

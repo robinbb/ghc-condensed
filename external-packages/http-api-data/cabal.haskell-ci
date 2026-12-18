@@ -1,5 +1,0 @@
-branches: master
-docspec: True
-
-constraint-set text-show
-  constraints: http-api-data +use-text-show

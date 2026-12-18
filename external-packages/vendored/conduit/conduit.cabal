@@ -19,12 +19,11 @@ Category:            Data, Conduit
 Build-type:          Simple
 Cabal-version:       >=1.10
 Homepage:            http://github.com/snoyberg/conduit
-extra-source-files:  test/main.hs
-                   , test/doctests.hs
-                   , test/subdir/dummyfile.txt
-                   , README.md
-                   , ChangeLog.md
-                   , fusion-macros.h
+extra-source-files:
+    test/main.hs
+    test/doctests.hs
+    test/subdir/dummyfile.txt
+    fusion-macros.h
 
 Library
   default-language:    Haskell2010

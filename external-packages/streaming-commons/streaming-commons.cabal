@@ -17,8 +17,6 @@ extra-source-files:
     include/*.h
     cbits/*.c
     test/LICENSE.gz
-    ChangeLog.md
-    README.md
 
 flag use-bytestring-builder
   description: Use bytestring-builder package

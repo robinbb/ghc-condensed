@@ -14,8 +14,6 @@ synopsis:           Parse source to template-haskell abstract syntax.
 description:        The translation from haskell-src-exts abstract syntax
                     to template-haskell abstract syntax isn't 100% complete yet.
 
-extra-source-files: ChangeLog README.md
-
 library
   default-language: Haskell2010
   build-depends:   base >= 4.10 && < 5,

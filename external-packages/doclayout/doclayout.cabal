@@ -17,8 +17,6 @@ extra-source-files:  udhr/txt/*.txt,
                      udhr/README,
                      udhr/languages.txt,
                      src/Text/unicodeWidth.inc
-data-files:          README.md
-extra-source-files:  changelog.md
 cabal-version:       >=1.10
 
 library

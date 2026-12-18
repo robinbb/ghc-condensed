@@ -14,8 +14,6 @@ maintainer:          tarleb@zeitkraut.de
 copyright:           © 2019–2023 Albert Krewinkel
 category:            Text
 build-type:          Simple
-extra-doc-files:     README.md
-                   , CHANGELOG.md
 tested-with:         GHC == 8.0.2
                    , GHC == 8.2.2
                    , GHC == 8.4.4

@@ -10,7 +10,8 @@ Maintainer:          michael@snoyman.com
 Category:            Text
 Build-type:          Simple
 Description:         Hamlet-style quasiquoter for XML content
-Extra-source-files:  test/main.hs ChangeLog.md README.md
+Extra-source-files:
+    test/main.hs
 
 Library
   default-language:    Haskell2010

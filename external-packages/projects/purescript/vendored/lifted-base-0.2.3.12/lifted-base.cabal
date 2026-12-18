@@ -21,8 +21,6 @@ Description:         @lifted-base@ exports IO operations from the base library l
                      The package includes a copy of the @monad-peel@ testsuite written
                      by Anders Kaseorg The tests can be performed using @cabal test@.
 
-extra-source-files:  README.markdown, NEWS
-
 extra-source-files: include/inlinable.h
 
 --------------------------------------------------------------------------------

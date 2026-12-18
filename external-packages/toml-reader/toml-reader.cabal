@@ -16,10 +16,6 @@ maintainer:     Brandon Chinn <brandonchinn178@gmail.com>
 license:        BSD3
 license-file:   LICENSE.md
 build-type:     Simple
-extra-source-files:
-    README.md
-    CHANGELOG.md
-    test/specs/TOML/__snapshots__/ErrorSpec.snap.md
 
 source-repository head
   type: git

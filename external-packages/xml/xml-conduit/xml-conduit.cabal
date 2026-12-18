@@ -12,8 +12,6 @@ category:        XML, Conduit
 stability:       Stable
 build-type:      Custom
 homepage:        http://github.com/snoyberg/xml
-extra-source-files: README.md
-                    ChangeLog.md
 tested-with:     GHC >=8.0 && <9.12
 
 custom-setup

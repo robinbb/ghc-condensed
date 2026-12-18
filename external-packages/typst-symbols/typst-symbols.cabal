@@ -12,7 +12,6 @@ maintainer:         jgm@berkeley.edu
 copyright:          Copyright 2023 John MacFarlane
 category:           Text
 build-type:         Simple
-extra-doc-files:    CHANGELOG.md
 
 source-repository head
   type:       git

@@ -1,5 +1,0 @@
-resolver: nightly-2025-09-01
-
-packages:
-- .
-- examples

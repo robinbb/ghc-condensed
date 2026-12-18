@@ -13,9 +13,6 @@ synopsis:           A fast logging system
 description:        A fast logging system for Haskell
 category:           System
 build-type:         Simple
-extra-source-files:
-    README.md
-    ChangeLog.md
 
 source-repository head
     type:     git

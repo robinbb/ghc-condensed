@@ -23,10 +23,6 @@ description:
 
 category:           Testing
 build-type:         Simple
-extra-source-files:
-  README.md
-  CREDITS.md
-  CHANGELOG.md
 
 source-repository head
   type:     git

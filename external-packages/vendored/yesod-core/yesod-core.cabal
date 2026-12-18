@@ -12,15 +12,12 @@ cabal-version:   >= 1.10
 build-type:      Simple
 homepage:        http://www.yesodweb.com/
 extra-source-files:
-  test/YesodCoreTest.hs
-  test/YesodCoreTest/*.hs
-  test/YesodCoreTest/JsLoaderSites/Bottom.hs
-  test/en.msg
-  test/test.hs
-  test/fixtures/routes_with_line_continuations.yesodroutes
-  ChangeLog.md
-  README.md
-  docs/split-route-compilation.md
+    test/YesodCoreTest.hs
+    test/YesodCoreTest/*.hs
+    test/YesodCoreTest/JsLoaderSites/Bottom.hs
+    test/en.msg
+    test/test.hs
+    test/fixtures/routes_with_line_continuations.yesodroutes
 
 library
     default-language: Haskell2010

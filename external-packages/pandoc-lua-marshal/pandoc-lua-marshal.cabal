@@ -22,8 +22,6 @@ maintainer:          Albert Krewinkel <albert@zeitkraut.de>
 copyright:           © 2017-2026 Albert Krewinkel, John MacFarlane
 category:            Foreign
 build-type:          Simple
-extra-doc-files:     README.md
-                   , CHANGELOG.md
 tested-with:         GHC == 9.6
                    , GHC == 9.8
                    , GHC == 9.10

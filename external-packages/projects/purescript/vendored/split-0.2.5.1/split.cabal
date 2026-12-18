@@ -29,7 +29,8 @@ Synopsis:            Combinator library for splitting lists.
 License:             BSD3
 License-file:        LICENSE
 Copyright:           (c) Brent Yorgey, Louis Wasserman 2008-2012
-Extra-source-files:  README.md, test/Properties.hs, CHANGES
+Extra-source-files:
+    test/Properties.hs
 Author:              Brent Yorgey
 Maintainer:          byorgey@gmail.com
 Category:            List

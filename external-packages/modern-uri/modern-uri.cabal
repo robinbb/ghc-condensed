@@ -12,9 +12,6 @@ synopsis:        Modern library for working with URIs
 description:     Modern library for working with URIs.
 category:        Text
 build-type:      Simple
-extra-doc-files:
-    CHANGELOG.md
-    README.md
 
 source-repository head
     type:     git

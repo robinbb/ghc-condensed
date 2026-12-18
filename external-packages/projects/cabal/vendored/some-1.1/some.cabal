@@ -30,8 +30,6 @@ tested-with:
    || ==9.12.2
    || ==9.14.1
 
-extra-doc-files: ChangeLog.md
-
 flag newtype-unsafe
   description:
     Use implementation using @newtype@ and unsafe @Any@, instead of GADT

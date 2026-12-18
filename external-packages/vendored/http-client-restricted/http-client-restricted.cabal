@@ -8,7 +8,6 @@ License-File: LICENSE
 License: MIT
 Build-Type: Simple
 Category: Network
-Extra-Source-Files: CHANGELOG
 Synopsis: restricting the servers that http-client will use
 Description: Addition to the http-client and http-client-tls
  libraries, that restricts the HTTP servers that can be used.

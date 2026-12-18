@@ -10,7 +10,6 @@ Description:            Cross-platform File handling for Unix\/Mac\/Windows
 Homepage:               http://github.com/kazu-yamamoto/easy-file
 Category:               System
 Build-Type:             Simple
-Extra-Doc-Files:        ChangeLog.md README.md
 
 Tested-With:
   GHC == 9.14.1

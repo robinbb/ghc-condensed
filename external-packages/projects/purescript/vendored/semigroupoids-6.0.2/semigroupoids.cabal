@@ -28,13 +28,9 @@ tested-with:   GHC == 8.0.2
 build-type:    Simple
 synopsis:      Semigroupoids: Category sans id
 extra-source-files:
-  .gitignore
-  .vim.custom
-  README.markdown
-  CHANGELOG.markdown
-  img/classes.dot
-extra-doc-files:
-  img/classes.svg
+    .gitignore
+    .vim.custom
+    img/classes.dot
 
 description:
   Provides a wide array of (semi)groupoids and operations for working with them.

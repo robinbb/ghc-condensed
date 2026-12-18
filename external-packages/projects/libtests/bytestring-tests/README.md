@@ -1,1 +1,0 @@
-../../../../libraries/bytestring/README.md

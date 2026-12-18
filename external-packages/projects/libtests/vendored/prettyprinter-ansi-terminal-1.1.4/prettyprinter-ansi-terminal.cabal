@@ -6,9 +6,8 @@ synopsis:            ANSI terminal backend for the »prettyprinter« package.
 description:         See README.md
 license:             BSD2
 license-file:        LICENSE.md
-extra-source-files:  README.md
-                   , misc/version-compatibility-macros.h
-                   , CHANGELOG.md
+extra-source-files:
+    misc/version-compatibility-macros.h
 author:              David Luposchainsky
 maintainer:          Simon Jakobi <simon.jakobi@gmail.com>, David Luposchainsky <dluposchainsky at google>
 bug-reports:         http://github.com/quchen/prettyprinter/issues

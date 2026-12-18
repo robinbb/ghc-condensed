@@ -6,7 +6,6 @@ synopsis:            Levenshtein and restricted Damerau-Levenshtein edit distanc
 description:         Optimized edit distances for fuzzy matching, including Levenshtein and restricted Damerau-Levenshtein algorithms.
 license:             BSD3
 license-File:        LICENSE
-extra-source-files:  README.md
 author:              Max Bolingbroke <batterseapower@hotmail.com>
 copyright:           (c) 2008-2013 Maximilian Bolinbroke
 maintainer:          Oleg Grenrus <oleg.grenrus@iki.fi>

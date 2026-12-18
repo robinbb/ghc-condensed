@@ -23,25 +23,6 @@ copyright:           (c) 2012-2017 Paolo Capriotti <paolo@capriotti.io>
 category:            System, CLI, Options, Parsing
 build-type:          Simple
 cabal-version:       >= 1.10
-extra-source-files:  CHANGELOG.md
-                     README.md
-                     tests/alt.err.txt
-                     tests/cabal.err.txt
-                     tests/carry.err.txt
-                     tests/commands.err.txt
-                     tests/commands_header.err.txt
-                     tests/commands_header_full.err.txt
-                     tests/dropback.err.txt
-                     tests/hello.err.txt
-                     tests/helponempty.err.txt
-                     tests/helponemptysub.err.txt
-                     tests/long_equals.err.txt
-                     tests/formatting.err.txt
-                     tests/formatting-long-subcommand.err.txt
-                     tests/nested.err.txt
-                     tests/optional.err.txt
-                     tests/nested_optional.err.txt
-                     tests/subparsers.err.txt
 
 homepage:            https://github.com/pcapriotti/optparse-applicative
 bug-reports:         https://github.com/pcapriotti/optparse-applicative/issues

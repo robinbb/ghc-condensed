@@ -21,7 +21,9 @@ maintainer:          jgm@berkeley.edu
 copyright:           2019 John MacFarlane
 category:            Text
 build-type:          Simple
-extra-source-files:  emoji.json, src/Text/emojis.inc, README.md, changelog.md
+extra-source-files:
+    emoji.json
+    src/Text/emojis.inc
 cabal-version:       >=1.10
 
 library

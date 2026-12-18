@@ -11,7 +11,6 @@ author:             C. McCann, Oleg Grenrus
 maintainer:         Oleg Grenrus <oleg.grenrus@iki.fi>
 category:           Data, These
 build-type:         Simple
-extra-source-files: CHANGELOG.md
 description:
   The major use of @These@ of this is provided by the @align@ member of
   @Semialign@ class, representing a generalized notion of "zipping with padding"

@@ -21,15 +21,11 @@ homepage:           https://github.com/jonascarpay/js-chart#readme
 bug-reports:        https://github.com/jonascarpay/js-chart/issues
 tested-with:        GHC ==8.0 || ==8.2 || ==8.4 || ==8.6 || ==8.8 || ==8.10
 extra-source-files: javascript/chart.js-2.9.4.tgz
-extra-doc-files:
-  CHANGELOG.md
-  README.md
 
 data-dir:           javascript
 data-files:
-  Chart.bundle.min.js
-  Chart.min.js
-  Chart.min.css
+    Chart.bundle.min.js
+    Chart.min.js
 
 source-repository head
   type:     git

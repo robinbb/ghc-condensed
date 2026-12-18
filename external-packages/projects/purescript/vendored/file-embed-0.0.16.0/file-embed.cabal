@@ -13,9 +13,10 @@ stability:       Stable
 cabal-version:   >= 1.10
 build-type:      Simple
 homepage:        https://github.com/snoyberg/file-embed
-extra-source-files: test/main.hs, test/sample/foo, test/sample/bar/baz,
-                    ChangeLog.md
-                    README.md
+extra-source-files:
+    test/main.hs
+    test/sample/foo
+    test/sample/bar/baz
 
 library
     default-language: Haskell2010

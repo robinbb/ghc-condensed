@@ -86,14 +86,12 @@ Build-Type:          Simple
 Cabal-Version:       >=1.10
 Stability:           Stable
 extra-source-files:
-  test/requests/dalvik-request
-  test/json
-  test/json.gz
-  test/noprecompress
-  test/test.html
-  test/sample.hs
-  ChangeLog.md
-  README.md
+    test/requests/dalvik-request
+    test/json
+    test/json.gz
+    test/noprecompress
+    test/test.html
+    test/sample.hs
 
 flag build-example
   description:        Build example executable.

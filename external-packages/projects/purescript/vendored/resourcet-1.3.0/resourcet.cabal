@@ -10,7 +10,6 @@ Category:            Data, Conduit
 Build-type:          Simple
 Cabal-version:       >=1.10
 Homepage:            http://github.com/snoyberg/conduit
-extra-source-files:  ChangeLog.md, README.md
 
 Library
   default-language:    Haskell2010

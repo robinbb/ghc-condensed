@@ -18,14 +18,9 @@ maintainer:          John MacFarlane <jgm@berkeley.edu>
 copyright:           2021 John MacFarlane
 category:            Text
 build-type:          Simple
-extra-doc-files:     README.md
-                     CHANGELOG.md
-extra-source-files:  stack.yaml
-                     data/allkeys.txt
-                     data/UnicodeData.txt
-                     data/tailorings/*.txt
-                     data/cjk/*.txt
-                     test/uca-collation-test/*.txt
+extra-source-files:
+    stack.yaml
+    data/tailorings/*.txt
 tested-with:         GHC == 8.4.4
                      GHC == 8.6.5
                      GHC == 8.8.3

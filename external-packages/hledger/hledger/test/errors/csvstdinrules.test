@@ -1,4 +1,0 @@
-$$$  sh csvstdinrules.sh
->>>2 /hledger: Error: please use --rules when reading CSV from stdin
-/
->>>= 1

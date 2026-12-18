@@ -18,8 +18,6 @@ description:
   We recommend putting other instances directly into their defining packages.
   The @indexed-traversable@ package is light, having only GHC boot libraries
   as its dependencies.
-
-extra-source-files: Changelog.md
 tested-with:
   GHC ==8.6.5
    || ==8.8.4

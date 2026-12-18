@@ -16,9 +16,6 @@ cabal-version:      >=1.10
 build-type:         Simple
 homepage:           http://www.yesodweb.com/book/persistent
 bug-reports:        https://github.com/yesodweb/persistent/issues
-extra-source-files:
-  ChangeLog.md
-  README.md
 
 library
   default-language:   Haskell2010

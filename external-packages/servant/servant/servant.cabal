@@ -22,8 +22,6 @@ copyright:
 build-type:         Simple
 tested-with:        GHC ==9.2.8 || ==9.4.8 || ==9.6.6 || ==9.8.4 || ==9.10.1 || ==9.12.1
 
-extra-source-files: CHANGELOG.md
-
 source-repository head
   type:     git
   location: http://github.com/haskell-servant/servant.git

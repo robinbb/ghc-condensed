@@ -40,7 +40,6 @@ homepage:            https://github.com/haskell/network-uri
 bug-reports:         https://github.com/haskell/network-uri/issues
 license:             BSD3
 license-file:        LICENSE
-extra-source-files:  README.md, CHANGELOG.md
 maintainer:          ezra@ezrakilty.net
 category:            Network
 build-type:          Simple

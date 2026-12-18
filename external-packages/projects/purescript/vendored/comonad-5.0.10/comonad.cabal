@@ -29,13 +29,11 @@ tested-with:   GHC == 8.0.2
              , GHC == 9.12.2
              , GHC == 9.14.1
 extra-source-files:
-  .gitignore
-  .hlint.yaml
-  .vim.custom
-  coq/Store.v
-  README.markdown
-  CHANGELOG.markdown
-  examples/History.hs
+    .gitignore
+    .hlint.yaml
+    .vim.custom
+    coq/Store.v
+    examples/History.hs
 
 flag containers
   description:

@@ -9,7 +9,6 @@ Synopsis:               Word8 library
 Description:            Word8 library to be used with Data.ByteString
 Category:               Data
 Build-Type:             Simple
-Extra-Doc-Files:        ChangeLog.md
 Tested-With:            GHC == 9.2.8
                       , GHC == 9.4.8
                       , GHC == 9.6.7

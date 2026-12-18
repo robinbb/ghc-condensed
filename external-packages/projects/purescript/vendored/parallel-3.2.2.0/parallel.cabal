@@ -44,9 +44,6 @@ description:
     To understand the principles behind the library, see
     <https://simonmar.github.io/bib/papers/strategies.pdf Seq no more: Better Strategies for Parallel Haskell>.
 
-
-extra-source-files: changelog.md
-
 source-repository head
     type:     git
     location: https://github.com/haskell/parallel.git

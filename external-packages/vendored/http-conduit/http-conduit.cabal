@@ -12,14 +12,13 @@ category:        Web, Conduit
 stability:       Stable
 build-type:      Simple
 homepage:        https://github.com/snoyberg/http-client
-extra-source-files: test/main.hs
-                  , test/CookieTest.hs
-                  , multipart-example.bin
-                  , nyan.gif
-                  , certificate.pem
-                  , key.pem
-                  , README.md
-                  , ChangeLog.md
+extra-source-files:
+    test/main.hs
+    test/CookieTest.hs
+    multipart-example.bin
+    nyan.gif
+    certificate.pem
+    key.pem
 
 flag aeson
   manual: True

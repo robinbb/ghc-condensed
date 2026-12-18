@@ -9,7 +9,6 @@ synopsis:      Network byte order utilities
 description:   Peek and poke functions for network byte order.
 category:      Network
 build-type:    Simple
-extra-source-files: ChangeLog.md
 
 source-repository head
     type:     git

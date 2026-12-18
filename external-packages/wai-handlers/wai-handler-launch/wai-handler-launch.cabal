@@ -9,7 +9,6 @@ Maintainer:          michael@snoyman.com
 Category:            Web
 Build-type:          Simple
 Cabal-version:       >=1.6
-extra-source-files:  README.md ChangeLog.md
 
 Library
     Exposed-modules: Network.Wai.Handler.Launch

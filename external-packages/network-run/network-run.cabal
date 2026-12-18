@@ -9,7 +9,6 @@ synopsis:           Simple network runner library
 description:        Simple functions to run network clients and servers.
 category:           Network
 build-type:         Simple
-extra-doc-files:    CHANGELOG.md
 
 source-repository head
     type:     git

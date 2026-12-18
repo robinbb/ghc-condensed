@@ -39,7 +39,6 @@ maintainer:          Alexey Radkov, Andreas Abel
 category:            Network
 build-type:          Configure
 bug-reports:         https://github.com/haskell-hvr/resolv/issues
-extra-doc-files:     ChangeLog.md
 
 extra-source-files:  cbits/hs_resolv.h
                      cbits/hs_resolv_config.h.in

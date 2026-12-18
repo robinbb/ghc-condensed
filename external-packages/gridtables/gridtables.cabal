@@ -14,8 +14,6 @@ author:              Albert Krewinkel
 maintainer:          Albert Krewinkel <albert@zeitkraut.de>
 copyright:           © 2022-2026 Posit Software, PBC
 category:            Text
-extra-doc-files:     README.md
-                   , CHANGELOG.md
 tested-with:         GHC == 8.10.7
                    , GHC == 9.0
                    , GHC == 9.2

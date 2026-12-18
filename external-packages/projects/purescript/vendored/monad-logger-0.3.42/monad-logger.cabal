@@ -16,9 +16,6 @@ maintainer:     michael@snoyman.com
 license:        MIT
 license-file:   LICENSE
 build-type:     Simple
-extra-source-files:
-    ChangeLog.md
-    README.md
 
 source-repository head
   type: git

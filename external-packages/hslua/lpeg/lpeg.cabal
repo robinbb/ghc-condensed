@@ -16,10 +16,9 @@ copyright:           © 2007-2019 Lua.org, PUC-Rio;
                      © 2021-2026 Albert Krewinkel
 category:            Foreign
 build-type:          Simple
-extra-source-files:  cbits/lpeg-1.1.0/*.h
-                   , cbits/re.h
-                   , README.md
-                   , CHANGELOG.md
+extra-source-files:
+    cbits/lpeg-1.1.0/*.h
+    cbits/re.h
 tested-with:         GHC == 9.6
                    , GHC == 9.8
                    , GHC == 9.10

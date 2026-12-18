@@ -12,9 +12,8 @@ maintainer:         Julian Ospald <hasufell@posteo.de>
 license:            MIT
 license-file:       cbits/License
 build-type:         Simple
-extra-doc-files:    README.md
-                    CHANGELOG.md
-                    cbits/License
+extra-doc-files:
+    cbits/License
 
 source-repository head
   type:     git

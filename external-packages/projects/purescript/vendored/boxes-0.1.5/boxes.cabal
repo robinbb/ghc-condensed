@@ -6,7 +6,8 @@ description:         A pretty-printing library for laying out text in
 category:            Text
 license:             BSD3
 license-file:        LICENSE
-extra-source-files:  CHANGES, README.md, include/boxes.h
+extra-source-files:
+    include/boxes.h
 
 author:              Brent Yorgey
 maintainer:          David Feuer <David.Feuer@gmail.com>

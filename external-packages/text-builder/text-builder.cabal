@@ -42,9 +42,7 @@ copyright: (c) 2017, Nikita Volkov
 license: MIT
 license-file: LICENSE
 extra-doc-files:
-  CHANGELOG.md
-  LICENSE
-  README.md
+    LICENSE
 
 source-repository head
   type: git

@@ -44,20 +44,9 @@ description:
 
 build-type:    Simple
 extra-source-files:
-  .gitignore
-  .hlint.yaml
-  .vim.custom
-  README.markdown
-  CHANGELOG.markdown
-  doc/proof/Control/Comonad/Cofree/*.md
-  doc/proof/Control/Comonad/Trans/Cofree/*.md
-  examples/free-examples.cabal
-  examples/LICENSE
-  examples/*.hs
-  examples/*.lhs
-extra-doc-files:
-  examples/*.hs
-  examples/*.lhs
+    .gitignore
+    .hlint.yaml
+    .vim.custom
 
 source-repository head
   type: git

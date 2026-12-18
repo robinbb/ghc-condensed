@@ -34,7 +34,8 @@ description:      Provides functions available in later versions of @base@ to
                   @<https://github.com/haskell-compat/base-compat/blob/master/base-compat/README.markdown#dependencies here>@
                   for a more comprehensive list of differences between
                   @base-compat@ and @base-compat-batteries@.
-extra-source-files: CHANGES.markdown, README.markdown
+extra-source-files:
+    README.markdown
 tested-with:        GHC == 8.0.2
                   , GHC == 8.2.2
                   , GHC == 8.4.4

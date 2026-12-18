@@ -29,10 +29,7 @@ build-type:     Simple
 tested-with:
     ghc==9.6.7, ghc==9.8.4, ghc==9.10.2, ghc==9.12.4
 extra-source-files:
-    CHANGES.md
-    README.md
     hledger-ui.1
-    hledger-ui.txt
     hledger-ui.info
 
 source-repository head

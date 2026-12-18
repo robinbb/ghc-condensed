@@ -14,8 +14,6 @@ Category:       Data
 Synopsis:       Primitive memory-related operations
 Build-Type:     Simple
 Description:    This package provides various primitive memory-related operations.
-
-Extra-Source-Files: changelog.md
                     test/*.hs
                     test/LICENSE
 

@@ -9,7 +9,9 @@ Author:              Michael Snoyman
 Maintainer:          michael@snoyman.com
 Category:            Web, Text, Conduit
 Build-type:          Simple
-Extra-source-files:  test/main.hs README.md ChangeLog.md LICENSE-tagstream-conduit
+Extra-source-files:
+    test/main.hs
+    LICENSE-tagstream-conduit
 Cabal-version:       >=1.10
 
 Library

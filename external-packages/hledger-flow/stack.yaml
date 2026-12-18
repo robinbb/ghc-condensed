@@ -1,5 +1,0 @@
-# Pick a resolver from https://www.stackage.org/
-resolver: lts-24.65
-
-packages:
-- .

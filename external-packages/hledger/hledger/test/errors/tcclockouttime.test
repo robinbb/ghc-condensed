@@ -1,3 +1,0 @@
-$$$ hledger check -f tcclockouttime.timeclock
->>>2 /This clockout is earlier than the clockin./
->>>= 1

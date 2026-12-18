@@ -118,8 +118,6 @@ extra-source-files:
   CHANGELOG.markdown
   README.markdown
   SUPPORT.markdown
-extra-doc-files:
-  images/*.png
 
 source-repository head
   type: git

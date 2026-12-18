@@ -1,5 +1,0 @@
-- ignore:
-    name: Use camelCase
-    within:
-    - Time.Format
-    - Time.Types

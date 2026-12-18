@@ -24,22 +24,8 @@ tested-with:    GHC==8.0.2
               , GHC==9.2.1
 build-type:     Simple
 extra-source-files:
-    Changelog.md
-    MAINTAINING.md
-    NOTES.md
-    README.md
     download-ucd-files.sh
-    benchmark/README.md
     benchmark/NormalizeFile.hs
-    benchmark/data/AllChars.txt
-    benchmark/data/Deutsch.txt
-    benchmark/data/Devanagari.txt
-    benchmark/data/English.txt
-    benchmark/data/Japanese.txt
-    benchmark/data/Korean.txt
-    benchmark/data/Vietnamese.txt
-    test/data/NormalizationTest.txt
-    test/data/extra/NormalizationTest.txt
 
 source-repository head
   type: git

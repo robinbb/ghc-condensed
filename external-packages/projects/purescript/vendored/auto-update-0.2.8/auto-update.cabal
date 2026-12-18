@@ -9,8 +9,6 @@ author:              Michael Snoyman
 maintainer:          michael@snoyman.com
 category:            Control
 build-type:          Simple
-extra-source-files:  README.md
-                     ChangeLog.md
 cabal-version:       >=1.10
 
 library

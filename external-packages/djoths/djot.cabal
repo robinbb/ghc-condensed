@@ -13,7 +13,6 @@ maintainer:         jgm@berkeley.edu
 copyright:          Copyright (C) 2024 John MacFarlane
 category:           Text
 build-type:         Simple
-extra-doc-files:    CHANGELOG.md
 extra-source-files: test/*.test
                     benchmark/m.dj
 

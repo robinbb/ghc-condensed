@@ -13,9 +13,6 @@ copyright:      2020 Tocqueville Group
 license:        MPL-2.0
 license-file:   LICENSE
 build-type:     Simple
-extra-source-files:
-    README.md
-    CHANGELOG.md
 
 source-repository head
   type: git

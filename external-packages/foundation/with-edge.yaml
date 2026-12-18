@@ -1,6 +1,0 @@
-resolver: lts-13.5
-packages:
-- foundation
-- edge
-extra-deps:
-- basement

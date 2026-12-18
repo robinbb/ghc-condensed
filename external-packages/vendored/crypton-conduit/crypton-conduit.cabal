@@ -17,7 +17,6 @@ Stability:           experimental
 Build-Type:          Simple
 Homepage:            https://github.com/psibi/crypton-conduit
 Cabal-Version:       >= 1.10
-Extra-source-files:  README.md CHANGELOG.md
 
 Library
   Exposed-modules:   Crypto.Cipher.ChaChaPoly1305.Conduit

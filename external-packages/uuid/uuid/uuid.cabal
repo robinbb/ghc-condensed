@@ -32,7 +32,6 @@ description:
 
 homepage:           https://github.com/haskell-hvr/uuid
 bug-reports:        https://github.com/haskell-hvr/uuid/issues
-extra-source-files: CHANGES.md
 
 source-repository head
   type:     git

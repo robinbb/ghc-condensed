@@ -28,8 +28,6 @@ Category:            Data, Network
 Build-type:          Simple
 Cabal-version:       >= 1.8
 
-Extra-source-files:  CHANGELOG.md
-
 Source-repository head
   Type: git
   Location: https://github.com/sjakobi/bsb-http-chunked.git

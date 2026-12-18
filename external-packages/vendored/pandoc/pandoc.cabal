@@ -208,12 +208,8 @@ data-files:
                  citeproc/biblatex-localization/*.lbx.strings
                  -- documentation
                  MANUAL.txt, COPYRIGHT
-extra-doc-files: changelog.md,
-                 AUTHORS.md,
-                 INSTALL.md,
-                 README.md,
-                 CONTRIBUTING.md,
-                 BUGS
+extra-doc-files:
+    INSTALL.md
 extra-source-files:
                  -- tests
                  test/bodybg.gif

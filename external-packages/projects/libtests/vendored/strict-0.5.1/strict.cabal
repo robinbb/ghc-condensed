@@ -61,7 +61,6 @@ copyright:
 homepage:           https://github.com/haskell-strict/strict
 cabal-version:      >=1.10
 build-type:         Simple
-extra-source-files: CHANGELOG.md
 tested-with:
   GHC ==8.6.5
    || ==8.8.4

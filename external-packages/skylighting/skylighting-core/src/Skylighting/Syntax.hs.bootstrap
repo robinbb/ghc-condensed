@@ -1,6 +1,0 @@
-module Skylighting.Syntax (syntaxMap) where
-import Data.Map
-import Skylighting.Types
-
-syntaxMap :: Data.Map.Map String Syntax
-syntaxMap = empty

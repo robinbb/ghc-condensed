@@ -16,7 +16,6 @@ description:
 author:             Oleg Grenrus <oleg.grenrus@iki.fi>
 maintainer:         Oleg Grenrus <oleg.grenrus@iki.fi>
 build-type:         Simple
-extra-source-files: CHANGELOG.md
 tested-with:
     GHC ==8.6.5
      || ==8.8.4

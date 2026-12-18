@@ -43,9 +43,6 @@ description:
 extra-source-files:
     Data/Generics/Uniplate/Internal/DataInc.hs
     Data/Generics/Uniplate/Internal/OperationsInc.hs
-extra-doc-files:
-    README.md
-    CHANGES.txt
 tested-with: GHC==8.10, GHC==8.8, GHC==8.6, GHC==8.4, GHC==8.2, GHC==8.0
 
 source-repository head

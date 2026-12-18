@@ -19,9 +19,6 @@ bug-reports:        https://github.com/ndmitchell/js-dgtable/issues
 tested-with:        GHC==8.6.4, GHC==8.4.4, GHC==8.2.2, GHC==8.0.2, GHC==7.10.3
 extra-source-files:
     javascript/jquery.dgtable.js
-extra-doc-files:
-    CHANGES.txt
-    README.md
 
 data-dir: javascript
 data-files:

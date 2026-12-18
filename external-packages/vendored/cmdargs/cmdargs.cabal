@@ -30,9 +30,6 @@ description:
     see <http://www.faqs.org/docs/artu/ch10s05.html>.
 bug-reports:        https://github.com/ndmitchell/cmdargs/issues
 homepage:           https://github.com/ndmitchell/cmdargs#readme
-extra-doc-files:
-    README.md
-    CHANGES.txt
 tested-with:        GHC==9.2, GHC==9.0, GHC==8.10, GHC==8.8, GHC==8.6, GHC==8.4, GHC==8.2, GHC==8.0
 
 source-repository head

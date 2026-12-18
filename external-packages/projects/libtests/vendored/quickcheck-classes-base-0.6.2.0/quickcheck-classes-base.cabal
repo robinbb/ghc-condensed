@@ -29,7 +29,6 @@ maintainer: andrew.thaddeus@gmail.com
 copyright: 2019 Andrew Martin
 category: Testing
 build-type: Simple
-extra-source-files: changelog.md
 
 flag unary-laws
   description:

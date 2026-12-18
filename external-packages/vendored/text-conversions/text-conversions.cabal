@@ -11,9 +11,7 @@ maintainer: Alexis King <lexi.lambda@gmail.com>
 license: ISC
 license-file: LICENSE
 extra-source-files:
-  README.md
-  CHANGELOG.md
-  LICENSE
+    LICENSE
 
 homepage: https://github.com/cjdev/text-conversions
 bug-reports: https://github.com/cjdev/text-conversions/issues

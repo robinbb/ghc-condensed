@@ -29,8 +29,6 @@ tested-with:
    GHC == 8.2.2
    GHC == 8.0.2
 
-extra-source-files:    CHANGES.md
-
 source-repository head
   type:     git
   location: https://github.com/hvr/newtype.git

@@ -55,8 +55,6 @@ Description:
  * <http://hackage.haskell.org/package/wreq wreq>
  .
 
-Extra-Source-Files: CHANGES
-
 tested-with:
   GHC == 9.14.1
   GHC == 9.12.2

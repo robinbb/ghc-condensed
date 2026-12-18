@@ -9,7 +9,6 @@ license-file:        LICENSE
 maintainer:          Mateusz Kowalczyk <fuuzetsu@fuuzetsu.co.uk>, Roman Cheplyaka <roma@ro-che.info>
 homepage:            https://github.com/feuerbach/temporary
 build-type:          Simple
-extra-source-files:  CHANGELOG.md
 
 source-repository head
   type:     git

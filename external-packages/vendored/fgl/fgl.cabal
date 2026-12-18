@@ -13,8 +13,6 @@ description:
     Original website can be found at <http://web.engr.oregonstate.edu/~erwig/fgl/haskell>.
 cabal-version: >= 1.10
 build-type:    Simple
-extra-source-files:
-               ChangeLog
 
 tested-with:   GHC == 8.0.2, GHC == 8.2.2, GHC == 8.4.4,
                GHC == 8.6.5, GHC == 8.8.4, GHC == 8.10.7, GHC == 9.0.2,

@@ -14,11 +14,9 @@ synopsis:      Adjunctions and representable functors
 description:   Adjunctions and representable functors.
 build-type:    Simple
 extra-source-files:
-  .gitignore
-  .vim.custom
-  HLint.hs
-  CHANGELOG.markdown
-  README.markdown
+    .gitignore
+    .vim.custom
+    HLint.hs
 tested-with:   GHC == 8.0.2
              , GHC == 8.2.2
              , GHC == 8.4.4

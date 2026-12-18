@@ -11,7 +11,6 @@ synopsis:           Efficient network recv
 description:        Network recv based on buffer pools
 category:           Network
 build-type:         Simple
-extra-source-files: ChangeLog.md
 
 library
     exposed-modules:  Network.Socket.BufferPool

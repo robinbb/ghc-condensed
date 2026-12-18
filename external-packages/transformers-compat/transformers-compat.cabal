@@ -37,16 +37,11 @@ tested-with:   GHC == 8.0.2
              , GHC == 9.12.2
              , GHC == 9.14.1
 extra-source-files:
-  .ghci
-  .gitignore
-  .hlint.yaml
-  .vim.custom
-  config
-  tests/*.hs
-  tests/LICENSE
-  tests/transformers-compat-tests.cabal
-  README.markdown
-  CHANGELOG.markdown
+    .ghci
+    .gitignore
+    .hlint.yaml
+    .vim.custom
+    config
 
 source-repository head
   type: git

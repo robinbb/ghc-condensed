@@ -12,9 +12,6 @@ synopsis:        HTTP client library
 description:     HTTP client library.
 category:        Network, Web
 build-type:      Simple
-data-files:
-    httpbin-data/utf8.html
-    httpbin-data/robots.txt
 
 extra-doc-files:
     CHANGELOG.md

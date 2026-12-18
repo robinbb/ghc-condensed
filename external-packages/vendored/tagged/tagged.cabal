@@ -13,7 +13,8 @@ copyright:      2009-2015 Edward A. Kmett
 description:    Haskell 98 phantom types to avoid unsafely passing dummy arguments.
 build-type:     Simple
 cabal-version:  >= 1.10
-extra-source-files: .hlint.yaml CHANGELOG.markdown README.markdown
+extra-source-files:
+    .hlint.yaml
 tested-with:
   GHC == 8.0.2
   GHC == 8.2.2

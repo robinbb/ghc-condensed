@@ -19,9 +19,6 @@ copyright:      Vincent Hanquez <vincent@snarc.org>
 license:        BSD3
 license-file:   LICENSE
 build-type:     Simple
-extra-doc-files:
-    CHANGELOG.md
-    README.md
 
 source-repository head
   type: git

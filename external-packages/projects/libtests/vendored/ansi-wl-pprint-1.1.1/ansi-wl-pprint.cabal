@@ -12,7 +12,6 @@ It has been enhanced with support for ANSI terminal colored output using the [an
 }
 license:             BSD3
 license-file:        LICENSE
-extra-source-files:  README.md Changelog.md
 author:              Daan Leijen, Max Bolingbroke
 maintainer:          Edward Kmett <ekmett@gmail.com>
 bug-reports:         http://github.com/ekmett/ansi-wl-pprint/issues

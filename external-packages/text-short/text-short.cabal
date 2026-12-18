@@ -27,8 +27,6 @@ tested-with:
    || ==9.12.2
    || ==9.14.1
 
-extra-source-files: ChangeLog.md
-
 source-repository head
   type:     git
   location: https://github.com/hvr/text-short.git

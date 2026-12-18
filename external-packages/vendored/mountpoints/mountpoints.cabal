@@ -15,9 +15,8 @@ Description:
  .
  Works on: Linux, BSD, Mac OS X, Android
 Extra-Source-Files:
- cbits/libmounts.h
- CHANGELOG
- LGPL-2.1
+    cbits/libmounts.h
+    LGPL-2.1
 
 Library
   GHC-Options: -Wall

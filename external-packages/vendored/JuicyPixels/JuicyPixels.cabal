@@ -29,9 +29,6 @@ tested-with:
   GHC == 8.2.2
   GHC == 8.0.2
 
-extra-doc-files: changelog, docimages/*.png, docimages/*.svg, README.md
-extra-doc-files: docimages/*.png, docimages/*.svg
-
 Source-Repository head
     Type:      git
     Location:  git://github.com/Twinside/Juicy.Pixels.git

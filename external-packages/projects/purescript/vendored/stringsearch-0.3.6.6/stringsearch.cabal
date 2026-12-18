@@ -51,7 +51,6 @@ Build-type:          Simple
 
 -- Extra files to be distributed with the package, such as examples or
 -- a README.
-Extra-source-files:  CHANGES
 
 Tested-with:         GHC == 6.10.4, GHC == 6.12.3, GHC == 7.0.2,
                      GHC == 7.0.4, GHC == 7.2.1

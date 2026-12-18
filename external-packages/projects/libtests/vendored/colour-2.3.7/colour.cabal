@@ -14,7 +14,6 @@ Description:         This package provides a data type for colours and transpare
                      Various colour spaces are supported.
                      A module of colour names ("Data.Colour.Names") is provided.
 Tested-with:         GHC == 9.10.3
-data-files:          README CHANGELOG
 
 Library
   default-language:  Haskell98

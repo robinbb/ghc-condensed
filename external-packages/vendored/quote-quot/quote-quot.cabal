@@ -19,9 +19,6 @@ description:
 
 category:           Math, Numerical
 build-type:         Simple
-extra-doc-files:
-  changelog.md
-  README.md
 
 source-repository head
   type:     git

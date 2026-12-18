@@ -28,11 +28,9 @@ tested-with:   GHC == 8.0.2
              , GHC == 9.12.2
              , GHC == 9.14.1
 extra-source-files:
-  .hlint.yaml
-  .vim.custom
-  config
-  CHANGELOG.markdown
-  README.markdown
+    .hlint.yaml
+    .vim.custom
+    config
 
 source-repository head
   type: git

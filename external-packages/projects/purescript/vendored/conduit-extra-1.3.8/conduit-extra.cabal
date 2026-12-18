@@ -16,8 +16,6 @@ extra-source-files:
     test/random
     test/filesystem/*.txt
     test/filesystem/bin/*.txt
-    ChangeLog.md
-    README.md
 
 Library
   default-language:    Haskell2010

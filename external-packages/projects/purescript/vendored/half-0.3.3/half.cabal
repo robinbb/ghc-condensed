@@ -17,8 +17,6 @@ category: Numeric
 build-type: Simple
 extra-source-files:
     .gitignore
-    README.markdown
-    CHANGELOG.markdown
 
 tested-with:   GHC == 8.0.2
              , GHC == 8.2.2

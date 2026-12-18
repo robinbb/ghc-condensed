@@ -30,7 +30,8 @@ description:
   .
   \[1] <https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/glasgow_exts.html#unicode-syntax>
 
-extra-source-files: LICENSE, README.markdown
+extra-source-files:
+    LICENSE
 
 source-repository head
   type:     git

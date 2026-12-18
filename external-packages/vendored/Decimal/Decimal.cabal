@@ -15,7 +15,8 @@ Description:         A decimal number has an integer mantissa and a negative
                     of decimal places in the value.
 tested-with:         GHC==8.2.2, GHC==8.10.4
 homepage:            https://github.com/PaulJohnson/Haskell-Decimal
-extra-doc-files:     LICENSE.txt, README.md, changelog.md
+extra-doc-files:
+    LICENSE.txt
 
 library
   build-depends:

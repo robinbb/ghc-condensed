@@ -19,8 +19,6 @@ category:           Web, Yesod
 build-type:         Simple
 extra-source-files:
     attic/hex
-    ChangeLog.md
-    README.md
     test/head-response
     test/inputFile
 

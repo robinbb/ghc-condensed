@@ -36,10 +36,6 @@ Tested-With:
      || ==9.12.2
      || ==9.14.1
 Build-Type:    Simple
-Extra-Doc-Files:
-    AUTHORS
-    ChangeLog
-    README.md
 Extra-Source-Files:
     cbits/HsOpenSSL.h
     cbits/mutex.h

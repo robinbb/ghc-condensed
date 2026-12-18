@@ -29,8 +29,6 @@ build-type:     Simple
 tested-with:
     ghc==9.6.7, ghc==9.8.4, ghc==9.10.2, ghc==9.12.4
 extra-source-files:
-    CHANGES.md
-    README.md
     bench/10000x1000x10.journal
     shell-completion/hledger-completion.bash
     test/unittest.hs

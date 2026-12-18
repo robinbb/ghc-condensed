@@ -35,9 +35,6 @@ License-File:        LICENSE
 Author:              John MacFarlane, Matthew Pickering
 Maintainer:          jgm@berkeley.edu
 Homepage:            http://github.com/jgm/texmath
-Extra-doc-files:     README.md
-                     changelog.md
-                     man/man1/texmath.1
 Extra-source-files:  man/texmath.1.md
                      man/Makefile
                      server/texmath.html

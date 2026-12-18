@@ -44,9 +44,6 @@ extra-source-files:
   src/Data/Vault/ST/backends/IORef.hs
   src/Data/Vault/ST/ST.h
   test/Data/Vault/Spec.h
-extra-doc-files:
-  CHANGELOG.md
-  README.md
 
 source-repository head
   type:     git

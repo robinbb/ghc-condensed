@@ -38,9 +38,6 @@ description:
   below.
   .
   (A note on naming: in Greek mythology, Aeson was the father of Jason.)
-extra-doc-files:
-  README.markdown
-  changelog.md
 extra-source-files:
   *.yaml
   benchmarks/json-data/*.json

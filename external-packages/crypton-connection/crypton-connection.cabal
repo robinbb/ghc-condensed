@@ -18,8 +18,6 @@ Category:            Network
 stability:           experimental
 Cabal-Version:       >=1.10
 Homepage:            https://github.com/kazu-yamamoto/crypton-connection
-extra-source-files:  README.md
-                     CHANGELOG.md
 
 Library
   Default-Language:  Haskell2010

@@ -17,9 +17,6 @@ description:
     and takes amortized linear time.
 
 category:        Text
-extra-doc-files:
-    changelog.md
-    README.md
 
 source-repository head
     type:     git

@@ -13,10 +13,8 @@ Bug-Reports:    https://github.com/dmwit/encoding/issues
 Cabal-Version:	2.0
 Build-Type:	Simple
 Extra-Source-Files:
-  CHANGELOG
-  README.md
-  system_encoding.h
-  system_encoding.c
+    system_encoding.h
+    system_encoding.c
 
 Flag generate-encodings
   description: Generate encodings.

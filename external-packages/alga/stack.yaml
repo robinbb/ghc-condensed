@@ -1,4 +1,0 @@
-resolver: nightly-2025-03-01 # ghc-9.8.1
-
-ghc-options:
-  '$everything': -haddock

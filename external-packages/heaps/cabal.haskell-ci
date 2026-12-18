@@ -1,5 +1,0 @@
-no-tests-no-benchmarks: False
-unconstrained:          False
-docspec:                True
--- irc-channels:           irc.freenode.org#haskell-lens
-irc-if-in-origin-repo:  True

@@ -17,9 +17,6 @@ copyright:      2017-2020 FP Complete
 license:        MIT
 license-file:   LICENSE
 build-type:     Simple
-extra-source-files:
-    README.md
-    ChangeLog.md
 
 library
   exposed-modules:

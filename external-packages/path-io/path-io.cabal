@@ -12,9 +12,6 @@ synopsis:        Interface to ‘directory’ package for users of ‘path’
 description:     Interface to ‘directory’ package for users of ‘path’.
 category:        System, Filesystem
 build-type:      Simple
-extra-doc-files:
-    CHANGELOG.md
-    README.md
 
 source-repository head
     type:     git

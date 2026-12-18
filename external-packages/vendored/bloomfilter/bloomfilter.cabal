@@ -12,9 +12,12 @@ synopsis:        Pure and impure Bloom Filter implementations.
 category:        Data
 stability:       provisional
 build-type:      Simple
-extra-source-files: README.markdown CHANGELOG.md
-                 cbits/lookup3.c cbits/lookup3.h
-                 examples/Makefile examples/SpellChecker.hs examples/Words.hs
+extra-source-files:
+    cbits/lookup3.c
+    cbits/lookup3.h
+    examples/Makefile
+    examples/SpellChecker.hs
+    examples/Words.hs
 tested-with:
   GHC == 9.2.1
   GHC == 9.0.1

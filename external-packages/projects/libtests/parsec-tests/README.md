@@ -1,1 +1,0 @@
-../../../../libraries/parsec/README.md

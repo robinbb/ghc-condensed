@@ -10,7 +10,6 @@ synopsis:           HTTP Date parser/formatter
 description:        Fast parser and formatter for HTTP Date
 category:           Network, Web
 build-type:         Simple
-extra-doc-files:    ChangeLog.md
 
 source-repository head
     type:     git
