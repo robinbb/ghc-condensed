@@ -84,17 +84,15 @@ redundant or ambiguous code (the unused-code family is done). The flags
 on by default leave the tree clean, so their work is the testsuite and the
 corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
-- `-Wview-pattern-signatures`: `f (g -> p :: t)`, which proposal 281
-  reparses; the fix is parentheses. On by default.
 - `-Wunrecognised-modifiers` and `-Wdeprecated-pragmas`: a modifier of an
   unexpected kind (`a %True -> a`), and a SPECIALISE pragma with several
   comma-separated signatures; the pair of the pragma errors. On by
   default.
-- `-Wincomplete-export-warnings` (a name deprecated through some export
-  paths only), `-Wimplicit-rhs-quantification` (a type synonym's
-  right-hand side quantifying a variable its head does not bind, on by
-  default) and `-Wunticked-promoted-constructors` (a promoted constructor
-  written without its tick): measure first.
+- `-Wincomplete-export-warnings`: a name deprecated through some export
+  paths only. Measure first.
+- `-Wunticked-promoted-constructors`: a promoted data constructor written
+  without its tick (`Proxy True` for `Proxy 'True`), which names the type
+  of the same name when one is in scope. Off by default; measure first.
 - `-Wterm-variable-capture`: an implicitly quantified type variable named
   like a term variable in scope, which RequiredTypeArguments reads as the
   term; 137 tree and 1,257 corpus sites on 2026-12-03.
@@ -206,6 +204,11 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Won't Do
 
+- `-Wimplicit-rhs-quantification`: a type synonym whose right-hand side
+  quantifies a variable its head does not bind; skipped at the user's
+  choice (2026-12-18).
+- `-Wview-pattern-signatures`: `f (g -> p :: t)`, which proposal 281
+  reparses; skipped at the user's choice (2026-12-18).
 - `-Wmissing-home-modules`: real build hygiene with a near-zero count,
   cheap whenever a batch runs; left as is for now (2026-12-14).
 - `-Wdodgy-foreign-imports` is already in `-Wdefault`: nothing to do
