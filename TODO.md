@@ -1,5 +1,41 @@
 # To Do
 
+## Dead code (2026-12-19)
+
+The removals exist to make code dead, and dead code is deleted when it is
+certainly dead (the `SpecSig` route, left behind by the multi-signature
+SPECIALISE error, was the first case). Three passes, in order, each ending
+in a report of what it found and removed, by quantity (names,
+constructors, lines, files).
+
+Roots: the compiler's own testsuite does not keep code alive, since its
+tests set out to exercise every path and feature; the corpus is the test
+of liveness. Every finding is classed as (a) dead even with the testsuite
+as roots, or (b) dead only when the testsuite is not a root. Each batch of
+deletions is verified by a build and the testsuite (a test whose subject
+was deleted goes with it) and the corpus tiers.
+
+- Leftovers of the fork's removals, without a full analysis: for each
+  removal commit since the fork point, the names on its deleted lines
+  whose definitions remain, and their remaining references; a name with
+  none, or used only in patterns (a constructor never built), is a
+  leftover, followed transitively.
+- A weeder-driven tool over the whole compiler (`compiler/`, `ghc/` and
+  the in-tree programs linking the `ghc` library), using what weeder does
+  out of the box: reachability of top-level declarations over HIE files
+  from configured roots. The HIE files must be in this compiler's format
+  (the stage-1 library is compiled by the bootstrap compiler, so a
+  one-shot typecheck with `-fwrite-ide-info`, as
+  `tools/scan-hie-compiler.rb` does); the corpus has a weeder built with
+  this compiler. Report.
+- A new HIE-driven tool that finds the roots and collects the garbage:
+  reachability as weeder does it, plus what weeder misses: a data
+  constructor used only in patterns (never built, so every branch on it is
+  dead), a record field never read, a diagnostic never raised. Builders
+  outside the source (derived `Read`, `Data` and `Generic` instances,
+  Template Haskell, `Binary` decoding of interface files) count as uses.
+  Report.
+
 ## Failing tests (2026-12-16)
 
 Tests that fail now and did not fail on the fork's first test run (taken as
