@@ -25,7 +25,7 @@ module GHC.Core.Type (
         mkTyVarTy, mkTyVarTys, getTyVar, getTyVar_maybe, repGetTyVar_maybe,
         getCastedTyVar_maybe, tyVarKind, varType,
 
-        mkAppTy, mkAppTys, splitAppTy, splitAppTys,
+        mkAppTy, mkAppTys, splitAppTy, splitAppTys, splitAppTysNoView,
         splitAppTy_maybe, splitAppTyNoView_maybe, tcSplitAppTyNoView_maybe,
 
         mkFunTy, mkVisFunTy,
@@ -883,6 +883,24 @@ splitAppTys ty = split' ty ty []
         (TyConApp tc [], tys)
 
     split' orig_ty _ args  = (orig_ty, args)
+
+-- | Like 'splitAppTys', but doesn't look through type synonyms
+splitAppTysNoView :: HasDebugCallStack => Type -> (Type, [Type])
+splitAppTysNoView ty = split' ty []
+  where
+    split' (AppTy ty' arg) args = split' ty' (arg:args)
+    split' (TyConApp tc tc_args) args
+      = let n | tyConMustBeSaturated tc = tyConArity tc
+              | otherwise               = 0
+            (tc_args1, tc_args2) = splitAt n tc_args
+        in
+        (TyConApp tc tc_args1, tc_args2 ++ args)
+    split' (FunTy af w ty1 ty2) args
+      | Just (tc, tys) <- funTyConAppTy_maybe af w ty1 ty2
+      = assert (null args )
+        (TyConApp tc [], tys)
+
+    split' ty'' args = (ty'', args)
 
 
 {- *********************************************************************

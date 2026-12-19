@@ -39,6 +39,7 @@ module GHC.Types.SrcLoc (
         interactiveSrcSpan,
         srcLocSpan, realSrcLocSpan,
         combineSrcSpans,
+        srcSpanFirstCharacter,
 
         -- ** Deconstructing SrcSpan
         srcSpanStart, srcSpanEnd,
@@ -557,6 +558,20 @@ combineBufSpans span1 span2 = BufSpan start end
     start = min (bufSpanStart span1) (bufSpanStart span2)
     end   = max (bufSpanEnd   span1) (bufSpanEnd   span2)
 
+
+-- | Convert a SrcSpan into one that represents only its first character
+srcSpanFirstCharacter :: SrcSpan -> SrcSpan
+srcSpanFirstCharacter l@(UnhelpfulSpan {}) = l
+srcSpanFirstCharacter l@(GeneratedSrcSpan {}) = l
+srcSpanFirstCharacter (RealSrcSpan span' mbspan) =
+    RealSrcSpan (mkRealSrcSpan loc1 loc2) (fmap mkBufSpan mbspan)
+  where
+    loc1@(SrcLoc f l c) = realSrcSpanStart span'
+    loc2 = SrcLoc f l (c+1)
+    mkBufSpan bspan =
+      let bpos1@(BufPos i) = bufSpanStart bspan
+          bpos2 = BufPos (i+1)
+      in BufSpan bpos1 bpos2
 
 {-
 ************************************************************************

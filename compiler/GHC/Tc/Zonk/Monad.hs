@@ -6,7 +6,8 @@
 -- See Note [Module structure for zonking] in GHC.Tc.Zonk.Type.
 module GHC.Tc.Zonk.Monad
   ( -- * The 'ZonkM' monad, a stripped down 'TcM' for zonking
-    ZonkM, data ZonkM, ZonkGblEnv(..), getZonkGblEnv, getZonkTcLevel
+    ZonkM, data ZonkM, runZonkM
+  , ZonkGblEnv(..), getZonkGblEnv, getZonkTcLevel
 
    -- ** Logging within 'ZonkM'
   , traceZonk
@@ -53,6 +54,9 @@ type ZonkM = StrictReaderT ZonkGblEnv IO
 pattern ZonkM :: forall a. (ZonkGblEnv -> IO a) -> ZonkM a
 pattern ZonkM m = StrictReaderT m
 
+runZonkM :: ZonkM a -> ZonkGblEnv -> IO a
+runZonkM = runStrictReaderT
+{-# INLINE runZonkM #-}
 
 getZonkGblEnv :: ZonkM ZonkGblEnv
 getZonkGblEnv = ZonkM return

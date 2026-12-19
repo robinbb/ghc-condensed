@@ -105,7 +105,7 @@ module GHC.Types.Name.Reader (
         Parent(..), ParentGRE(..), greParent_maybe,
         mkParent, availParent,
         ImportSpec(..), ImpDeclSpec(..), ImpItemSpec(..),
-        importSpecLoc, importSpecModule, bestImport,
+        importSpecLoc, importSpecModule, isExplicitItem, bestImport,
 
         -- * Utils
         opIsAt,
@@ -2184,6 +2184,9 @@ importSpecLoc (ImpSpec _    item)   = is_iloc item
 importSpecModule :: ImportSpec -> ModuleName
 importSpecModule = moduleName . is_mod . is_decl
 
+isExplicitItem :: ImpItemSpec -> Bool
+isExplicitItem ImpAll                        = False
+isExplicitItem (ImpSome {is_explicit = exp'}) = exp'
 
 pprNameProvenance :: GlobalRdrEltX info -> SDoc
 -- ^ Print out one place where the name was define/imported

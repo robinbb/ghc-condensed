@@ -59,7 +59,7 @@ module GHC.Utils.Misc (
         replaceAt, dropTail, capitalise,
 
         -- * Sorting
-        sortWith, nubSort,
+        sortWith, minWith, nubSort,
 
         -- * Comparisons
         isEqual,
@@ -151,6 +151,7 @@ import qualified Data.IntMap as IM
 import qualified Data.Set as Set
 
 import Data.Time
+import qualified Data.List.NonEmpty as NE
 
 {-
 ************************************************************************
@@ -491,7 +492,7 @@ changeLast []     _  = panic "changeLast"
 changeLast [_]    x  = [x]
 changeLast (x:xs) x' = x : changeLast xs x'
 
--- | Like @expectJust msg . nonEmpty@; a better alternative to 'Data.List.NonEmpty.fromList'.
+-- | Like @expectJust msg . nonEmpty@; a better alternative to 'NE.fromList'.
 expectNonEmpty :: HasCallStack => [a] -> NonEmpty a
 -- always enable the call stack to get the location even on non-debug builds
 {-# INLINE expectNonEmpty #-}
@@ -562,6 +563,8 @@ isSortedBy cmp = sorted
 ************************************************************************
 -}
 
+minWith :: Ord b => (a -> b) -> [a] -> a
+minWith get_key xs = NE.head (expectNonEmpty (sortWith get_key xs))
 
 nubSort :: Ord a => [a] -> [a]
 nubSort = Set.toAscList . Set.fromList

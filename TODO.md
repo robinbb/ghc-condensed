@@ -15,6 +15,11 @@ as roots, or (b) dead only when the testsuite is not a root. Each batch of
 deletions is verified by a build and the testsuite (a test whose subject
 was deleted goes with it) and the corpus tiers.
 
+- Leftovers of the fork's removals, without a full analysis: for each
+  removal commit since the fork point, the names on its deleted lines
+  whose definitions remain, and their remaining references; a name with
+  none, or used only in patterns (a constructor never built), is a
+  leftover, followed transitively.
 - A weeder-driven tool over the whole compiler (`compiler/`, `ghc/` and
   the in-tree programs linking the `ghc` library), using what weeder does
   out of the box: reachability of top-level declarations over HIE files
@@ -128,16 +133,6 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Done
 
-- Dead-code pass 1, the leftovers of the fork's removals, landed
-  2026-12-19 (`tools/dead/leftovers.rb`, `delete.rb`): the names on the
-  lines the fork's 98 compiler commits deleted, still defined and with no
-  reference left, followed transitively. Class (a) deleted: 51 names (48
-  values, 3 JS pattern synonyms in 2 modules) and what the build then
-  found (a tuple-bound `shallowCosFV`, six imports), 37 files, -354 +54
-  lines. Class (b) kept for the user's decision: `deltaPos`
-  (check-exact), `getRichTokenStream` with `getModuleSourceAndFlags` (one
-  ghc-api test), `mkNamePprCtxForModule` (dump-decls). A text pass cannot
-  see a constructor matched but never built; pass 3 is for that.
 - `-Wdeprecated-pragmas` landed 2026-12-19 at the user's request, split
   from `-Wunrecognised-modifiers`: a SPECIALISE pragma with several
   comma-separated signatures is a parse error with no flag (GHC-73026).

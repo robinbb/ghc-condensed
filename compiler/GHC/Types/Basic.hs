@@ -60,7 +60,7 @@ module GHC.Types.Basic (
 
         OccInfo(..), noOccInfo, seqOccInfo, zapFragileOccInfo, isOneOcc,
         isDeadOcc, isStrongLoopBreaker, isWeakLoopBreaker, isManyOccs,
-        isNoOccInfo, strongLoopBreaker,
+        isNoOccInfo, strongLoopBreaker, weakLoopBreaker,
 
         InsideLam(..),
         BranchCount, oneBranch,
@@ -859,8 +859,9 @@ instance Outputable TailCallInfo where
   ppr _                     = empty
 
 -----------------
-strongLoopBreaker :: OccInfo
+strongLoopBreaker, weakLoopBreaker :: OccInfo
 strongLoopBreaker = IAmALoopBreaker False NoTailCallInfo
+weakLoopBreaker   = IAmALoopBreaker True  NoTailCallInfo
 
 isWeakLoopBreaker :: OccInfo -> Bool
 isWeakLoopBreaker (IAmALoopBreaker{}) = True

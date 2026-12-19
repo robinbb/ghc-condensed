@@ -15,7 +15,7 @@ module GHC.HsToCore.Utils (
         firstPat, shiftEqns, combineEqnRhss,
 
         MatchResult (..), CaseAlt(..),
-        cantFailMatchResult,
+        cantFailMatchResult, alwaysFailMatchResult,
         extractMatchResult, combineMatchResults,
         adjustMatchResultDs,
         shareFailureHandler,
@@ -213,6 +213,8 @@ matchCanFail :: MatchResult a -> Bool
 matchCanFail (MR_Fallible {})  = True
 matchCanFail (MR_Infallible {}) = False
 
+alwaysFailMatchResult :: MatchResult CoreExpr
+alwaysFailMatchResult = MR_Fallible $ \fail' -> return fail'
 
 cantFailMatchResult :: CoreExpr -> MatchResult CoreExpr
 cantFailMatchResult expr = MR_Infallible $ return expr
@@ -981,8 +983,8 @@ mkBinaryTickBox ixT ixF e = do
        return $ mkIfThenElse e trueBox falseBox
 
 
--- *******************************************************************
 
+-- *******************************************************************
 
 {- Note [decideBangHood]
 ~~~~~~~~~~~~~~~~~~~~~~~~

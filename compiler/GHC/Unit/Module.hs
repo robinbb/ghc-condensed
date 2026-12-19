@@ -37,6 +37,7 @@ module GHC.Unit.Module
     , moduleIsDefinite
     , HasModule(..)
     , ContainsModule(..)
+    , installedModuleEq
     ) where
 
 import GHC.Prelude
@@ -73,6 +74,13 @@ class ContainsModule t where
 
 class HasModule m where
     getModule :: m Module
+
+
+-- | Test if a 'Module' corresponds to a given 'InstalledModule',
+-- modulo instantiation.
+installedModuleEq :: InstalledModule -> Module -> Bool
+installedModuleEq imod mod' =
+    fst (getModuleInstantiation mod') == imod
 
 
 {-

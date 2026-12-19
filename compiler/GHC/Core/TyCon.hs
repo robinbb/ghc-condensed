@@ -53,6 +53,7 @@ module GHC.Core.TyCon(
         tyConMustBeSaturated,
         isPromotedDataCon, isPromotedDataCon_maybe,
         isDataKindsPromotedDataCon,
+        isLiftedTypeKindTyConName,
         isTauTyCon, isFamFreeTyCon, isForgetfulSynTyCon,
 
         isBoxedDataTyCon,
@@ -741,8 +742,8 @@ instance NFData TyConBndrVis where
   rnf (NamedTCB vis) = rnf vis
 
 
-{- *********************************************************************
 
+{- *********************************************************************
 *                                                                      *
                The TyCon type
 *                                                                      *
@@ -2678,6 +2679,8 @@ isDataKindsPromotedDataCon (TyCon { tyConDetails = details })
               = not (isTypeDataCon dc)
   | otherwise = False
 
+isLiftedTypeKindTyConName :: Name -> Bool
+isLiftedTypeKindTyConName = (`hasKey` liftedTypeKindTyConKey)
 
 -- | Identifies implicit tycons that, in particular, do not go into interface
 -- files (because they are implicitly reconstructed when the interface is

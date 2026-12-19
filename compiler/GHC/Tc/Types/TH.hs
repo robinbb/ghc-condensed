@@ -11,6 +11,8 @@ module GHC.Tc.Types.TH (
   , topSpliceLevel
   , thLevelIndex
   , topLevelIndex
+  , spliceLevelIndex
+  , quoteLevelIndex
   ) where
 
 import GHC.Prelude

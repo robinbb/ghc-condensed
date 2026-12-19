@@ -17,6 +17,7 @@ module GHC.Types.Hint (
   , suggestExtensionWithInfo
   , suggestExtensions
   , suggestExtensionsWithInfo
+  , suggestAnyExtension
   , suggestAnyExtensionWithInfo
   , useExtensionInOrderTo
   , starKindHints
@@ -115,9 +116,11 @@ suggestExtensions exts = SuggestExtension (SuggestExtensions empty exts)
 suggestExtensionsWithInfo :: SDoc -> [LangExt.Extension] -> GhcHint
 suggestExtensionsWithInfo extraInfo exts = SuggestExtension (SuggestExtensions extraInfo exts)
 
+-- | Suggests to enable /any/ extension in the list.
+suggestAnyExtension :: [LangExt.Extension] -> GhcHint
+suggestAnyExtension exts = SuggestExtension (SuggestAnyExtension empty exts)
 
--- | Suggests to enable /any/ extension in the list, with extra info for
--- the user.
+-- | Like 'suggestAnyExtension' but allows supplying extra info for the user.
 suggestAnyExtensionWithInfo :: SDoc -> [LangExt.Extension] -> GhcHint
 suggestAnyExtensionWithInfo extraInfo exts = SuggestExtension (SuggestAnyExtension extraInfo exts)
 

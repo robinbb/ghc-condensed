@@ -31,7 +31,7 @@ module GHC.Hs.Pat (
 
         mkPrefixConPat, mkCharLitPat, mkNilPat,
 
-        isSimplePat,
+        isSimplePat, isPatSyn,
         isBangedLPat,
         gParPat, patNeedsParens, parenthesizePat,
         isIrrefutableHsPat,
@@ -727,6 +727,9 @@ isBoringHsPat = goL
            CoPat _ pat _      -> go pat
            ExpansionPat _ pat -> go pat
 
+isPatSyn :: LPat GhcTc -> Bool
+isPatSyn (L _ (ConPat {pat_con = L _ (PatSynCon{})})) = True
+isPatSyn _ = False
 
 {- Note [Irrefutability of ConPat]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

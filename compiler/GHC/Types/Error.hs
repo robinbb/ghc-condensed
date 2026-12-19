@@ -47,6 +47,7 @@ module GHC.Types.Error
    , suggestExtensionWithInfo
    , suggestExtensions
    , suggestExtensionsWithInfo
+   , suggestAnyExtension
    , suggestAnyExtensionWithInfo
    , useExtensionInOrderTo
    , noHints

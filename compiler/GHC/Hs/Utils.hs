@@ -59,8 +59,8 @@ module GHC.Hs.Utils(
   mkHsCharPrimLit,
 
   -- * Patterns
-  mkNPat, nlVarPat, nlLitPat, nlConVarPat, nlConPat,
-  nlInfixConPat, nlNullaryConPat, nlWildConPat, nlWildPat,
+  mkNPat, nlVarPat, nlLitPat, nlConVarPat, nlConVarPatName, nlConPat,
+  nlConPatName, nlInfixConPat, nlNullaryConPat, nlWildConPat, nlWildPat,
   nlWildPatName, nlTuplePat, mkParPat, nlParPat,
 
   -- * Types
@@ -94,7 +94,7 @@ module GHC.Hs.Utils(
 
   -- * Collecting implicit binders
   ImplicitFieldBinders(..),
-  hsValBindsImplicits, lPatImplicits,
+  lStmtsImplicits, hsValBindsImplicits, lPatImplicits,
   lHsRecFieldsImplicits
   ) where
 
@@ -478,6 +478,8 @@ nlHsVarApps f xs = noLocA (foldl' mk (mkHsVar (noLocA f))
 nlConVarPat :: RdrName -> [RdrName] -> LPat GhcPs
 nlConVarPat con vars = nlConPat con (map nlVarPat vars)
 
+nlConVarPatName :: Name -> [Name] -> LPat GhcRn
+nlConVarPatName con vars = nlConPatName con (map nlVarPat vars)
 
 nlInfixConPat :: RdrName -> LPat GhcPs -> LPat GhcPs -> LPat GhcPs
 nlInfixConPat con l r = noLocA $ ConPat
@@ -494,6 +496,12 @@ nlConPat con pats = noLocA $ ConPat
   , pat_args = PrefixCon noExtField (map (parenthesizePat appPrec) pats)
   }
 
+nlConPatName :: Name -> [LPat GhcRn] -> LPat GhcRn
+nlConPatName con pats = noLocA $ ConPat
+  { pat_con_ext = noExtField
+  , pat_con = noLocA (noUserRdr con)
+  , pat_args = PrefixCon noExtField (map (parenthesizePat appPrec) pats)
+  }
 
 nlNullaryConPat :: RdrName -> LPat GhcPs
 nlNullaryConPat con = noLocA $ ConPat
@@ -1703,6 +1711,26 @@ data ImplicitFieldBinders
                              -- (in practice, always a singleton: see Note [Collecting implicit binders])
                          }
 
+lStmtsImplicits :: forall idR body . IsPass idR => [LStmtLR GhcRn (GhcPass idR) (LocatedA (body (GhcPass idR)))]
+                -> [(SrcSpan, [ImplicitFieldBinders])]
+lStmtsImplicits = hs_lstmts
+  where
+    hs_lstmts :: forall idR' body' . IsPass idR' => [LStmtLR GhcRn (GhcPass idR') (LocatedA (body' (GhcPass idR')))]
+              -> [(SrcSpan, [ImplicitFieldBinders])]
+    hs_lstmts = concatMap (hs_stmt . unLoc)
+
+    hs_stmt :: forall idR'' body'' . IsPass idR'' => StmtLR GhcRn (GhcPass idR'') (LocatedA (body'' (GhcPass idR'')))
+            -> [(SrcSpan, [ImplicitFieldBinders])]
+    hs_stmt (BindStmt _ pat _) = lPatImplicits pat
+    hs_stmt (LetStmt _ binds)     = hs_local_binds binds
+    hs_stmt (BodyStmt {})         = []
+    hs_stmt (LastStmt {})         = []
+    hs_stmt (ParStmt _ xs _ _)    = hs_lstmts [s | ParStmtBlock _ ss _ _ <- toList xs , s <- ss]
+    hs_stmt (TransStmt { trS_stmts = stmts }) = hs_lstmts stmts
+
+    hs_local_binds (HsValBinds _ val_binds') = hsValBindsImplicits val_binds'
+    hs_local_binds (HsIPBinds {})           = []
+    hs_local_binds (EmptyLocalBinds _)      = []
 
 hsValBindsImplicits :: HsValBindsLR GhcRn (GhcPass idR)
                     -> [(SrcSpan, [ImplicitFieldBinders])]

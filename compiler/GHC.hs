@@ -231,9 +231,9 @@ module GHC (
         isImplicitId, isDeadBinder,
         isExportedId, isLocalId, isGlobalId,
         isRecordSelector,
-        isFCallId, isClassOpId_maybe,
-        isDataConWorkId,
-        isDeadEndId,
+        isPrimOpId, isFCallId, isClassOpId_maybe,
+        isDataConWorkId, idDataCon,
+        isDeadEndId, isDictonaryId,
         recordSelectorTyCon,
 
         -- ** Type constructors
@@ -323,7 +323,7 @@ module GHC (
 
         -- * Token stream manipulations
         Token,
-        getRichTokenStream,
+        getTokenStream, getRichTokenStream,
         showRichTokenStream, addSourceToTokens,
 
         -- * Pure interface to the parser
@@ -406,6 +406,7 @@ import GHC.Utils.Panic
 import GHC.Utils.Logger
 import GHC.Utils.Fingerprint
 
+import GHC.Core.Predicate
 import GHC.Core.Type  hiding( typeKind )
 import GHC.Core.TyCon
 import GHC.Core.TyCo.Ppr   ( pprForAll )
@@ -1508,6 +1509,8 @@ compileCore simplify fn = do
           cm_safe    = safe_mode
          }
 
+isDictonaryId :: Id -> Bool
+isDictonaryId id' = isDictTy (idType id')
 
 -- | Looks up a global name: that is, any top-level name in any
 -- visible module.  Unlike 'lookupName', lookupGlobalName does not use
@@ -1607,9 +1610,23 @@ getModuleSourceAndFlags m = do
         source <- hGetStringBuffer sourceFile
         return (sourceFile, source, ms_hspp_opts m)
 
--- | Return module source as a token stream, comments included, with the
--- source text of each token. This function allows reconstructing the source
--- completely with 'showRichTokenStream'.
+
+-- | Return module source as token stream, including comments.
+--
+-- A 'Module' can be turned into a 'ModSummary' using 'getModSummary' if
+-- your session is fully initialised.
+-- Throws a 'GHC.Driver.Env.SourceError' on parse error.
+getTokenStream :: ModSummary -> IO [Located Token]
+getTokenStream mod' = do
+  (sourceFile, source, dflags) <- getModuleSourceAndFlags mod'
+  let startLoc = mkRealSrcLoc (mkFastString sourceFile) 1 1
+  case lexTokenStream (initParserOpts dflags) source startLoc of
+    POk _ ts    -> return ts
+    PFailed pst -> throwErrors (initSourceErrorContext dflags) (GhcPsMessage <$> getPsErrorMessages pst)
+
+-- | Give even more information on the source than 'getTokenStream'
+-- This function allows reconstructing the source completely with
+-- 'showRichTokenStream'.
 getRichTokenStream :: ModSummary -> IO [(Located Token, String)]
 getRichTokenStream mod' = do
   (sourceFile, source, dflags) <- getModuleSourceAndFlags mod'

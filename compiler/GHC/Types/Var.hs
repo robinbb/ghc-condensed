@@ -53,7 +53,7 @@ module GHC.Types.Var (
         mkGlobalVar, mkLocalVar, mkExportedLocalVar, mkCoVar,
         idInfo, idDetails,
         lazySetIdInfo, setIdDetails, globaliseId,
-        setIdExported, setIdMult,
+        setIdExported, setIdNotExported, setIdMult,
         updateIdTypeButNotMult,
         updateIdTypeAndMult, updateIdTypeAndMultM,
 
@@ -1134,8 +1134,8 @@ See also Note [Required, Specified, and Inferred for types] in GHC.Tc.TyCl
 -}
 
 
-{-
 
+{-
 ************************************************************************
 *                                                                      *
 *                 Type and kind variables                              *
@@ -1266,6 +1266,11 @@ setIdExported id'@(Id { idScope = LocalId {} }) = id' { idScope = LocalId Export
 setIdExported id'@(Id { idScope = GlobalId })   = id'
 setIdExported tv                               = pprPanic "setIdExported" (ppr tv)
 
+setIdNotExported :: Id -> Id
+-- ^ We can only do this to LocalIds
+setIdNotExported id'@(Id {}) = assert (isLocalId id') $
+                              id' { idScope = LocalId NotExported }
+setIdNotExported id' = pprPanic "setIdNotExported" (ppr id')
 
 -----------------------
 updateIdTypeButNotMult :: (Type -> Type) -> Id -> Id

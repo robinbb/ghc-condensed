@@ -56,6 +56,8 @@ module GHC.Tc.Types(
         topLevel, topAnnLevel, topSpliceLevel,
         ThLevelIndex,
         topLevelIndex,
+        spliceLevelIndex,
+        quoteLevelIndex,
 
         thLevelIndex,
 
@@ -67,7 +69,7 @@ module GHC.Tc.Types(
         TcSigInfo(..), TcIdSig(..),
         TcCompleteSig(..), TcPartialSig(..), TcPatSynSig(..),
         TcIdSigInst(..),
-        isPartialSig, hasCompleteSig, tcSigInfoName,
+        isPartialSig, hasCompleteSig, tcSigInfoName, tcIdSigLoc,
         completeSigPolyId_maybe,
 
         -- Misc other types

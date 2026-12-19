@@ -18,7 +18,7 @@ module GHC.IfaceToCore (
         tcIfaceAnnotations, tcIfaceCompleteMatches,
         tcIfaceExpr,    -- Desired by HERMIT (#7683)
         tcIfaceGlobal,
-        tcTopIfaceBindings,
+        tcIfaceOneShot, tcTopIfaceBindings,
         tcIfaceImport,
         hydrateCgBreakInfo
  ) where
@@ -2048,6 +2048,9 @@ tcUnfoldingRhs is_compulsory toplvl name expr
       -- It's OK to use nonDetEltsUFM here because we immediately forget
       -- the ordering by creating a set
 
+tcIfaceOneShot :: IfaceOneShot -> OneShotInfo
+tcIfaceOneShot IfaceNoOneShot = NoOneShotInfo
+tcIfaceOneShot IfaceOneShot = OneShotLam
 
 {-
 ************************************************************************
