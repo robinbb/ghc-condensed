@@ -54,9 +54,6 @@ module GHC.JS.JStg.Syntax
   , data String
   , data Var
   , data PreInc
-  , data PostInc
-  , data PreDec
-  , data PostDec
   -- * Utility
   , SaneDouble(..)
   , data Func
@@ -167,17 +164,6 @@ pattern New x = UOpExpr NewOp x
 pattern PreInc :: JStgExpr -> JStgExpr
 pattern PreInc x = UOpExpr PreIncOp x
 
--- | pattern synonym for postfix increment @x++@
-pattern PostInc :: JStgExpr -> JStgExpr
-pattern PostInc x = UOpExpr PostIncOp x
-
--- | pattern synonym for prefix decrement @--x@
-pattern PreDec :: JStgExpr -> JStgExpr
-pattern PreDec x = UOpExpr PreDecOp x
-
--- | pattern synonym for postfix decrement @--x@
-pattern PostDec :: JStgExpr -> JStgExpr
-pattern PostDec x = UOpExpr PostDecOp x
 
 -- | pattern synonym for logical not @!@
 pattern Not :: JStgExpr -> JStgExpr

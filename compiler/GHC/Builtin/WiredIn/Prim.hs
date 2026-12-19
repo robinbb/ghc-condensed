@@ -20,8 +20,6 @@ module GHC.Builtin.WiredIn.Prim(
         alphaTyVars, alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar,
         alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec,
         alphaTys, alphaTy, betaTy, gammaTy, deltaTy,
-        alphaTyVarsUnliftedRep, alphaTyVarUnliftedRep,
-        alphaTysUnliftedRep, alphaTyUnliftedRep,
         runtimeRep1TyVar, runtimeRep2TyVar, runtimeRep3TyVar,
         runtimeRep1TyVarInf, runtimeRep2TyVarInf,
         runtimeRep1Ty, runtimeRep2Ty, runtimeRep3Ty,
@@ -110,7 +108,7 @@ module GHC.Builtin.WiredIn.Prim(
 import GHC.Prelude
 
 import {-# SOURCE #-} GHC.Builtin.WiredIn.Types
-  ( runtimeRepTy, levityTy, unboxedTupleKind, liftedTypeKind, unliftedTypeKind
+  ( runtimeRepTy, levityTy, unboxedTupleKind, liftedTypeKind
   , boxedRepDataConTyCon, vecRepDataConTyCon
   , liftedRepTy, unliftedRepTy, zeroBitRepTy
   , intRepDataConTy
@@ -480,16 +478,6 @@ alphaTys = mkTyVarTys alphaTyVars
 alphaTy, betaTy, gammaTy, deltaTy :: Type
 (alphaTy, betaTy, gammaTy, deltaTy) = case alphaTys of { alphaTy':betaTy':gammaTy':deltaTy':_ -> (alphaTy', betaTy', gammaTy', deltaTy'); _ -> error "alphaTy: unexpected value" }
 
-alphaTyVarsUnliftedRep :: [TyVar]
-alphaTyVarsUnliftedRep = mkTemplateTyVars $ repeat unliftedTypeKind
-
-alphaTyVarUnliftedRep :: TyVar
-alphaTyVarUnliftedRep = case alphaTyVarsUnliftedRep of { alphaTyVarUnliftedRep':_ -> alphaTyVarUnliftedRep'; _ -> error "alphaTyVarUnliftedRep: unexpected value" }
-
-alphaTysUnliftedRep :: [Type]
-alphaTysUnliftedRep = mkTyVarTys alphaTyVarsUnliftedRep
-alphaTyUnliftedRep :: Type
-alphaTyUnliftedRep = case alphaTysUnliftedRep of { alphaTyUnliftedRep':_ -> alphaTyUnliftedRep'; _ -> error "alphaTyUnliftedRep: unexpected value" }
 
 runtimeRep1TyVar, runtimeRep2TyVar, runtimeRep3TyVar :: TyVar
 (runtimeRep1TyVar, runtimeRep2TyVar, runtimeRep3TyVar)
@@ -1169,7 +1157,6 @@ We just need to have something to put on that last line. You probably
 don't need to worry about it.
 
 
-
 Note [The State# TyCon]
 ~~~~~~~~~~~~~~~~~~~~~~~
 State# is the primitive, unlifted type of states.  It has one type parameter,
@@ -1182,6 +1169,7 @@ where s is a type variable. The only purpose of the type parameter is to
 keep different state threads separate.  It is represented by nothing at all.
 
 The type parameter to State# is intended to keep separate threads separate.
+
 Even though this parameter is not used in the definition of State#, it is
 given role Nominal to enforce its intended use.
 -}

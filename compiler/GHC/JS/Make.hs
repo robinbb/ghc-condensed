@@ -84,7 +84,7 @@ module GHC.JS.Make
   -- $intro_funcs
   , jString
   , jLam, jLam', jFunction, jFunctionSized, jFunction'
-  , jVar, jVars, jFor, jForIn, jForEachIn, jTryCatchFinally
+  , jVar, jVars, jForIn, jForEachIn, jTryCatchFinally
   -- * Combinators
   -- $combinators
   , (||=), (|=), (.==.), (.===.), (.!=.), (.!==.), (.!)
@@ -346,22 +346,6 @@ jForEachIn :: JStgExpr -> (JStgExpr -> JStgStat) -> JSM JStgStat
 jForEachIn e f = do i     <- newIdent
                     return $ decl i `mappend` ForInStat True i e (f (ValExpr $! JVar i))
 
--- | Create a 'for' statement given a function for initialization, a predicate
--- to step to, a step and a body
--- Usage:
---
--- @ jFor (|= zero_) (.<. Int 65536) preIncrS
---        (\j -> ...something with the counter j...)@
---
-jFor :: (JStgExpr -> JStgStat) -- ^ initialization function
-     -> (JStgExpr -> JStgExpr) -- ^ predicate
-     -> (JStgExpr -> JStgStat) -- ^ step function
-     -> (JStgExpr -> JStgStat) -- ^ body
-     -> JSM JStgStat
-jFor init pred' step body = do id' <- newIdent
-                               let i = ValExpr (JVar id')
-                               return
-                                 $ decl id' `mappend` ForStat (init i) (pred' i) (step i) (body i)
 
 -- | As with "jForIn" but creating a \"for each in\" statement.
 jTryCatchFinally :: (Ident -> JStgStat) -> (Ident -> JStgStat) -> (Ident -> JStgStat) -> JSM JStgStat
@@ -706,7 +690,6 @@ instance Fractional JStgExpr where
     fromRational x = ValExpr (JDouble (realToFrac x))
 
 
-
 --------------------------------------------------------------------------------
 -- New Identifiers
 --------------------------------------------------------------------------------
@@ -723,6 +706,7 @@ class JVarMagic a where
 -- functions that have different arities. Thus with it, we can have only one
 -- @jFunction@ which is polymorphic over its arity, instead of 'jFunction2',
 -- 'jFunction3' and so on.
+
 class JSArgument args where
   argList :: args -> [Ident]
   args :: JSM args

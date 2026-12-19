@@ -22,7 +22,7 @@ module GHC.Data.Bag (
         mapBagM, mapBagM_, lookupBag,
         flatMapBagM, flatMapBagPairM,
         mapAndUnzipBagM, mapAccumBagLM,
-        anyBagM, filterBagM
+        anyBagM
     ) where
 
 import GHC.Prelude
@@ -31,7 +31,6 @@ import GHC.Exts ( IsList(..) )
 import GHC.Utils.Outputable
 import GHC.Utils.Misc
 import GHC.Utils.Monad
-import Control.Monad
 import Data.Data
 import Data.Maybe( mapMaybe )
 import Data.List ( partition, mapAccumL )
@@ -109,20 +108,6 @@ filterBag pred' (TwoBags b1 b2) = sat1 `unionBags` sat2
           sat2 = filterBag pred' b2
 filterBag pred' (ListBag vs)    = listToBag (filter pred' (toList vs))
 
-filterBagM :: Monad m => (a -> m Bool) -> Bag a -> m (Bag a)
-filterBagM _    EmptyBag = return EmptyBag
-filterBagM pred' b@(UnitBag val) = do
-  flag <- pred' val
-  if flag then return b
-          else return EmptyBag
-filterBagM pred' (TwoBags b1 b2) = do
-  sat1 <- filterBagM pred' b1
-  sat2 <- filterBagM pred' b2
-  return (sat1 `unionBags` sat2)
-filterBagM pred' (ListBag vs) = do
-  sat <- filterM pred' (toList vs)
-  return (listToBag sat)
-{-# INLINEABLE filterBagM #-}
 
 lookupBag :: Eq a => a -> Bag (a,b) -> Maybe b
 lookupBag _ EmptyBag        = Nothing

@@ -26,7 +26,7 @@ module GHC.Types.Name.Set (
 
         -- ** Manipulating defs and uses
         emptyDUs, usesOnly, mkDUs, plusDU,
-        findUses, duDefs, duUses, allUses,
+        findUses, duUses, allUses,
 
         -- * Non-CAFfy names
         NonCaffySet(..)
@@ -178,11 +178,6 @@ mkDUs pairs = toOL [(Just defs, uses) | (defs,uses) <- pairs]
 plusDU :: DefUses -> DefUses -> DefUses
 plusDU = appOL
 
-duDefs :: DefUses -> Defs
-duDefs dus = foldr get emptyNameSet dus
-  where
-    get (Nothing, _u1) d2 = d2
-    get (Just d1, _u1) d2 = d1 `unionNameSet` d2
 
 allUses :: DefUses -> Uses
 -- ^ Just like 'duUses', but 'Defs' are not eliminated from the 'Uses' returned

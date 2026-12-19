@@ -22,7 +22,7 @@ module GHC.CmmToAsm.CFG
     , getCfgNodes, hasNode
 
     -- Loop Information
-    , loopMembers, loopLevels, loopInfo
+    , loopMembers, loopInfo
 
     --Construction/Misc
     , getCfg, getCfgProc, pprEdgeWeights, sanityCheckCfg
@@ -791,10 +791,6 @@ loopMembers cfg =
     setLevel (AcyclicSCC bid) m = mapInsert bid False m
     setLevel (CyclicSCC bids) m = foldl' (\m' k -> mapInsert k True m') m bids
 
-loopLevels :: CFG -> BlockId -> LabelMap Int
-loopLevels cfg root = liLevels loopInfos
-    where
-      loopInfos = loopInfo cfg root
 
 data LoopInfo = LoopInfo
   { liBackEdges :: [(Edge)] -- ^ List of back edges

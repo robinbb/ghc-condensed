@@ -21,9 +21,9 @@ module GHC.Tc.Utils.Monad(
   updTopFlags,
   getEnvs, setEnvs, updEnvs, restoreEnvs,
   xoptM, doptM, goptM, woptM,
-  setXOptM, setGOptM, setWOptM,
-  unsetXOptM, unsetGOptM, unsetWOptM,
-  whenDOptM, whenGOptM, whenWOptM,
+  setXOptM, setGOptM,
+  unsetGOptM, unsetWOptM,
+  whenDOptM, whenGOptM,
   whenXOptM, unlessXOptM,
   getGhcMode,
   withoutDynamicNow,
@@ -660,11 +660,6 @@ setXOptM flag = updTopFlags (\dflags -> xopt_set dflags flag)
 setGOptM :: GeneralFlag -> TcRnIf gbl lcl a -> TcRnIf gbl lcl a
 setGOptM flag = updTopFlags (\dflags -> gopt_set dflags flag)
 
-setWOptM :: WarningFlag -> TcRnIf gbl lcl a -> TcRnIf gbl lcl a
-setWOptM flag = updTopFlags (\dflags -> wopt_set dflags flag)
-
-unsetXOptM :: LangExt.Extension -> TcRnIf gbl lcl a -> TcRnIf gbl lcl a
-unsetXOptM flag = updTopFlags (\dflags -> xopt_unset dflags flag)
 
 unsetGOptM :: GeneralFlag -> TcRnIf gbl lcl a -> TcRnIf gbl lcl a
 unsetGOptM flag = updTopFlags (\dflags -> gopt_unset dflags flag)
@@ -684,10 +679,6 @@ whenGOptM flag thing_inside = do b <- goptM flag
                                  when b thing_inside
 {-# INLINE whenGOptM #-} -- see Note [INLINE conditional tracing utilities]
 
-whenWOptM :: WarningFlag -> TcRnIf gbl lcl () -> TcRnIf gbl lcl ()
-whenWOptM flag thing_inside = do b <- woptM flag
-                                 when b thing_inside
-{-# INLINE whenWOptM #-} -- see Note [INLINE conditional tracing utilities]
 
 whenXOptM :: LangExt.Extension -> TcRnIf gbl lcl () -> TcRnIf gbl lcl ()
 whenXOptM flag thing_inside = do b <- xoptM flag

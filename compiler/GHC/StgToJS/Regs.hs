@@ -9,7 +9,6 @@ module GHC.StgToJS.Regs
   , r1, r2, r3, r4
   , data R1, data R2, data R3, data R4
   , regsFromR1
-  , regsFromR2
   , regsFromTo
   , jsRegsFrom
   , jsRegsFromR1
@@ -139,9 +138,6 @@ minHighReg = case maxLowReg of
 regsFromR1 :: [StgReg]
 regsFromR1 = regsFromTo R1 maxReg ++ repeat (panic "StgToJS: code requires too many registers")
 
--- | List of registers, starting from R2
-regsFromR2 :: [StgReg]
-regsFromR2 = NE.tail (expectNonEmpty regsFromR1)
 
 -- | List of registers, starting from R1 as JStgExpr
 jsRegsFromR1 :: [JStgExpr]

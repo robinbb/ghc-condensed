@@ -10,7 +10,6 @@ import Data.String (fromString)
 
 import GHC.Prelude
 
-import GHC.Types.SrcLoc
 import GHC.Unit.Module
 import Language.Haskell.Syntax.Module.Name (HsModuleName)
 import GHC.Utils.Outputable
@@ -81,29 +80,6 @@ eqDiff a b
   | a == b = []
   | otherwise = [hsep [ppr a, "and", ppr b, "do not match"]]
 
-validAst :: HieAST a -> Either SDoc ()
-validAst (Node _ span' children) = do
-  checkContainment children
-  checkSorted children
-  mapM_ validAst children
-  where
-    checkSorted [] = return ()
-    checkSorted [_] = return ()
-    checkSorted (x:y:xs)
-      | nodeSpan x `leftOf` nodeSpan y = checkSorted (y:xs)
-      | otherwise = Left $ hsep
-          [ ppr $ nodeSpan x
-          , "is not to the left of"
-          , ppr $ nodeSpan y
-          ]
-    checkContainment [] = return ()
-    checkContainment (x:xs)
-      | span' `containsSpan` (nodeSpan x) = checkContainment xs
-      | otherwise = Left $ hsep
-          [ ppr $ span'
-          , "does not contain"
-          , ppr $ nodeSpan x
-          ]
 
 -- | Look for any identifiers which occur outside of their supposed scopes.
 -- Returns a list of error messages.

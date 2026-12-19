@@ -9,7 +9,7 @@ module GHC.Tc.Types.BasicTypes (
   , TcCompleteSig(..), TcPartialSig(..), TcPatSynSig(..)
   , TcIdSigInst(..)
   , isPartialSig, hasCompleteSig
-  , tcSigInfoName, tcIdSigLoc, completeSigPolyId_maybe
+  , tcSigInfoName, completeSigPolyId_maybe
 
   -- * TcTyThing
   , TcTyThing(..)
@@ -283,9 +283,6 @@ tcSigInfoName (TcIdSig (TcCompleteSig sig)) = idName (sig_bndr sig)
 tcSigInfoName (TcIdSig (TcPartialSig  sig)) = psig_name sig
 tcSigInfoName (TcPatSynSig sig)             = patsig_name sig
 
-tcIdSigLoc :: TcIdSig -> SrcSpan
-tcIdSigLoc (TcCompleteSig sig) = sig_loc sig
-tcIdSigLoc (TcPartialSig  sig) = psig_loc sig
 
 completeSigPolyId_maybe :: TcSigInfo -> Maybe TcId
 completeSigPolyId_maybe (TcIdSig (TcCompleteSig sig)) = Just (sig_bndr sig)

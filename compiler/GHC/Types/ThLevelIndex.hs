@@ -22,8 +22,4 @@ decThLevelIndex (ThLevelIndex i) = ThLevelIndex (i - 1)
 topLevelIndex :: ThLevelIndex
 topLevelIndex = ThLevelIndex 0
 
-spliceLevelIndex :: ThLevelIndex
-spliceLevelIndex = decThLevelIndex topLevelIndex
 
-quoteLevelIndex :: ThLevelIndex
-quoteLevelIndex = incThLevelIndex topLevelIndex

@@ -103,7 +103,6 @@ module GHC.Builtin.WiredIn.Types (
 
         -- * Kinds
         typeSymbolKindCon, typeSymbolKind,
-        isLiftedTypeKindTyConName,
         typeToTypeKind,
         liftedRepTyCon, unliftedRepTyCon,
         tYPETyCon, tYPETyConName, tYPEKind,

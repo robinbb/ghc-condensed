@@ -51,12 +51,12 @@ module GHC.Types.Id (
         -- ** Modifying an Id
         setIdName, setIdUnique, GHC.Types.Id.setIdType, setIdMult,
         updateIdTypeButNotMult, updateIdTypeAndMult, updateIdTypeAndMultM,
-        setIdExported, setIdNotExported,
+        setIdExported,
         globaliseId, localiseId,
         setIdInfo, lazySetIdInfo, modifyIdInfo, maybeModifyIdInfo,
         zapLamIdInfo, floatifyIdDemandInfo, zapIdUsageInfo, zapIdUsageEnvInfo,
         zapIdUsedOnceInfo, zapIdTailCallInfo,
-        zapFragileIdInfo, zapIdDmdSig, zapStableUnfolding,
+        zapFragileIdInfo, zapStableUnfolding,
         transferPolyIdInfo, scaleIdBy, scaleVarBy,
 
         -- ** Predicates on Ids
@@ -64,17 +64,14 @@ module GHC.Types.Id (
         isStrictId,
         isExportedId, isLocalId, isGlobalId,
         isRecordSelector, isNaughtyRecordSelector,
-        isPatSynRecordSelector,
-        isDataConRecordSelector,
         isClassOpId,
         isClassOpId_maybe, isDFunId,
-        isPrimOpId, isPrimOpId_maybe,
+        isPrimOpId_maybe,
         isFCallId, isFCallId_maybe,
         isDataConWorkId, isDataConWorkId_maybe,
-        isDataConWrapId, isDataConWrapId_maybe, dataConWrapUnfolding_maybe,
+        isDataConWrapId, dataConWrapUnfolding_maybe,
         isDataConId, isDataConId_maybe,
-        idDataCon,
-        isConLikeId, isWorkerLikeId, isDeadEndId, idIsFrom,
+        isConLikeId, isWorkerLikeId, isDeadEndId,
         hasNoBinding,
 
         -- ** Join variables
@@ -87,7 +84,7 @@ module GHC.Types.Id (
         idInlineActivation, setInlineActivation, idRuleMatchInfo,
 
         -- ** One-shot lambdas
-        setOneShotLambda, clearOneShotLambda,
+        setOneShotLambda,
         updOneShotInfo, setIdOneShotInfo,
 
         -- ** Reading 'IdInfo' fields
@@ -107,9 +104,7 @@ module GHC.Types.Id (
         setIdCallArity,
 
         setIdSpecialisation,
-        setIdCafInfo,
         setIdOccInfo, zapIdOccInfo,
-        setIdLFInfo,
 
         setIdDemandInfo,
         setIdDmdSig,
@@ -162,7 +157,6 @@ import GHC.Types.Unique.Supply
 
 import GHC.Stg.EnforceEpt.TagSig
 
-import GHC.Unit.Module
 import {-# SOURCE #-} GHC.Builtin.PrimOps (PrimOp)
 import GHC.Builtin.Uniques (mkBuiltinUnique)
 
@@ -237,8 +231,6 @@ setIdType id' ty = seqType ty `seq` Var.setVarType id' ty
 setIdExported :: Id -> Id
 setIdExported = Var.setIdExported
 
-setIdNotExported :: Id -> Id
-setIdNotExported = Var.setIdNotExported
 
 localiseId :: Id -> Id
 -- Make an Id with the same unique and type as the
@@ -466,9 +458,6 @@ recordSelectorTyCon_maybe id'
 
 isRecordSelector        :: Id -> Bool
 isNaughtyRecordSelector :: Id -> Bool
-isPatSynRecordSelector  :: Id -> Bool
-isDataConRecordSelector  :: Id -> Bool
-isPrimOpId              :: Id -> Bool
 isFCallId               :: Id -> Bool
 isDataConWorkId         :: Id -> Bool
 isDataConWrapId         :: Id -> Bool
@@ -479,19 +468,11 @@ isClassOpId_maybe       :: Id -> Maybe Class
 isPrimOpId_maybe        :: Id -> Maybe PrimOp
 isFCallId_maybe         :: Id -> Maybe ForeignCall
 isDataConWorkId_maybe   :: Id -> Maybe DataCon
-isDataConWrapId_maybe   :: Id -> Maybe DataCon
 
 isRecordSelector id' = case Var.idDetails id' of
                         RecSelId {}     -> True
                         _               -> False
 
-isDataConRecordSelector id' = case Var.idDetails id' of
-                        RecSelId {sel_tycon = RecSelData _} -> True
-                        _                                   -> False
-
-isPatSynRecordSelector id' = case Var.idDetails id' of
-                        RecSelId {sel_tycon = RecSelPatSyn _} -> True
-                        _                                     -> False
 
 isNaughtyRecordSelector id' = case Var.idDetails id' of
                         RecSelId { sel_naughty = n } -> n
@@ -505,9 +486,6 @@ isClassOpId_maybe id' = case Var.idDetails id' of
                         ClassOpId cls _ -> Just cls
                         _other          -> Nothing
 
-isPrimOpId id' = case Var.idDetails id' of
-                        PrimOpId {} -> True
-                        _           -> False
 
 isDFunId id' = case Var.idDetails id' of
                         DFunId {} -> True
@@ -537,9 +515,6 @@ isDataConWrapId id' = case Var.idDetails id' of
                         DataConWrapId _ -> True
                         _               -> False
 
-isDataConWrapId_maybe id' = case Var.idDetails id' of
-                        DataConWrapId con -> Just con
-                        _                 -> Nothing
 
 dataConWrapUnfolding_maybe :: Id -> Maybe CoreExpr
 dataConWrapUnfolding_maybe id'
@@ -588,11 +563,6 @@ idJoinPointHood id'
                 _                   -> NotJoinPoint
  | otherwise = NotJoinPoint
 
-idDataCon :: Id -> DataCon
--- ^ Get from either the worker or the wrapper 'Id' to the 'DataCon'. Currently used only in the desugarer.
---
--- INVARIANT: @idDataCon (dataConWrapId d) = d@: remember, 'dataConWrapId' can return either the wrapper or the worker
-idDataCon id' = isDataConId_maybe id' `orElse` pprPanic "idDataCon" (ppr id')
 
 hasNoBinding :: Id -> Bool
 -- ^ Returns @True@ of an 'Id' which may not have a
@@ -645,8 +615,6 @@ isImplicitId id'
                 -- it carries version info for the instance decl
         _               -> False
 
-idIsFrom :: Module -> Id -> Bool
-idIsFrom mod' id' = nameIsLocalOrFrom mod' (idName id')
 
 isDeadBinder :: Id -> Bool
 isDeadBinder bndr | isId bndr = isDeadOcc (idOccInfo bndr)
@@ -747,8 +715,6 @@ idCprSig id' = cprSigInfo (idInfo id')
 setIdCprSig :: Id -> CprSig -> Id
 setIdCprSig id' sig = modifyIdInfo (\info -> setCprSigInfo info sig) id'
 
-zapIdDmdSig :: Id -> Id
-zapIdDmdSig id' = modifyIdInfo (`setDmdSigInfo` nopSig) id'
 
 -- | `isStrictId` says whether either
 --   (a) the 'Id' has a strict demand placed on it or
@@ -913,8 +879,6 @@ setIdSpecialisation id' spec_info = modifyIdInfo (`setRuleInfo` spec_info) id'
 idCafInfo :: Id -> CafInfo
 idCafInfo id' = cafInfo (idInfo id')
 
-setIdCafInfo :: Id -> CafInfo -> Id
-setIdCafInfo id' caf_info = modifyIdInfo (`setCafInfo` caf_info) id'
 
         ---------------------------------
         -- Lambda form info
@@ -922,8 +886,6 @@ setIdCafInfo id' caf_info = modifyIdInfo (`setCafInfo` caf_info) id'
 idLFInfo_maybe :: Id -> Maybe LambdaFormInfo
 idLFInfo_maybe = lfInfo . idInfo
 
-setIdLFInfo :: Id -> LambdaFormInfo -> Id
-setIdLFInfo id' lf = modifyIdInfo (`setLFInfo` lf) id'
 
         ---------------------------------
         -- Occurrence INFO
@@ -975,8 +937,6 @@ idOneShotInfo id' = oneShotInfo (idInfo id')
 setOneShotLambda :: Id -> Id
 setOneShotLambda id' = modifyIdInfo (`setOneShotInfo` OneShotLam) id'
 
-clearOneShotLambda :: Id -> Id
-clearOneShotLambda id' = modifyIdInfo (`setOneShotInfo` NoOneShotInfo) id'
 
 setIdOneShotInfo :: Id -> OneShotInfo -> Id
 setIdOneShotInfo id' one_shot = modifyIdInfo (`setOneShotInfo` one_shot) id'

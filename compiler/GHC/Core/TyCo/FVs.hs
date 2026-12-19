@@ -3,7 +3,7 @@
 module GHC.Core.TyCo.FVs
   (     -- Shallow
         shallowTyCoVarsOfType, shallowTyCoVarsOfTypes,
-        shallowTyCoVarsOfCo, shallowTyCoVarsOfCos,
+        shallowTyCoVarsOfCo,
 
         -- Deep
         tyCoVarsOfType, tyCoVarsOfTypes, tyCoVarsOfTypesList,
@@ -329,14 +329,11 @@ shallowTyCoVarsOfTypes tys = runTyCoVars (shallowTypesFV tys)
 shallowTyCoVarsOfCo :: Coercion -> TyCoVarSet
 shallowTyCoVarsOfCo co = runTyCoVars (shallowCoFV co)
 
-shallowTyCoVarsOfCos :: [Coercion] -> TyCoVarSet
-shallowTyCoVarsOfCos cos' = runTyCoVars (shallowCosFV cos')
 
 shallowTypeFV  :: Type       -> TyCoFV
 shallowTypesFV :: [Type]     -> TyCoFV
 shallowCoFV    :: Coercion   -> TyCoFV
-shallowCosFV   :: [Coercion] -> TyCoFV
-(shallowTypeFV, shallowTypesFV, shallowCoFV, shallowCosFV)
+(shallowTypeFV, shallowTypesFV, shallowCoFV, _)
    = foldTyCo shallowTcvFolder
 
 shallowTcvFolder :: TyCoFolder TyCoFV
@@ -947,9 +944,9 @@ almost_devoid_co_var_of_types (ty:tys) cv
   && almost_devoid_co_var_of_types tys cv
 
 
-
 {-
 %************************************************************************
+
 %*                                                                      *
         Free tyvars, but with visible/invisible info
 %*                                                                      *
@@ -1089,10 +1086,10 @@ inj_vars_of_type look_under_tfs = go
       = mapUnionFV go tys
 
 
-
 {- *********************************************************************
 *                                                                      *
                  Invisible vars
+
 *                                                                      *
 ********************************************************************* -}
 
