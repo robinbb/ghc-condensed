@@ -2413,20 +2413,6 @@ data TcRnMessage where
   -}
   TcRnUnexpectedPragmas :: !Id -> !(NE.NonEmpty (LSig GhcRn)) -> TcRnMessage
 
-  {-| TcRnNonOverloadedSpecialisePragma is a warning for a specialise pragma being
-     placed on a definition that is not overloaded.
-
-     Example(s):
-     {-# SPECIALISE foo :: Bool -> Bool #-}
-     foo :: Bool -> Bool
-     foo = id
-
-    Test cases: simplCore/should_compile/T8537
-                typecheck/should_compile/T10504
-  -}
-  TcRnNonOverloadedSpecialisePragma :: !(LIdP GhcRn) -> TcRnMessage
-    -- NB: this constructor is deprecated and will be removed in GHC 9.18 (#25540)
-
   {-| TcRnSpecialiseNotVisible is a warning that occurs when the subject of a
      SPECIALISE pragma has a definition that is not visible from the current module.
 
@@ -5884,7 +5870,6 @@ data HsDocContext
   | ReifyInstancesCtx
   | ClassInstanceCtx (LHsType GhcRn)
   | ClassMethodSigCtx (LocatedN RdrName)  -- ^ Class method signature
-  | SpecialiseSigCtx (LocatedN RdrName)   -- ^ SPECIALISE signature
   | PatSynSigCtx [LocatedN RdrName]       -- ^ Pattern synonym signature
 
   -- | Escape hatch, for GHC plugins and other GHC API users.

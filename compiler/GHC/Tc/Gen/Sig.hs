@@ -9,7 +9,7 @@
 module GHC.Tc.Gen.Sig(
        TcSigInfo(..), TcIdSig(..), TcSigFun,
 
-       isPartialSig, hasCompleteSig, tcSigInfoName, tcIdSigLoc,
+       isPartialSig, hasCompleteSig, tcSigInfoName, 
        completeSigPolyId_maybe, isCompleteHsSig,
        lhsSigWcTypeContextSpan, lhsSigTypeContextSpan,
 
@@ -589,7 +589,6 @@ mkPragEnv sigs binds
     prs = mapMaybe get_sig sigs
 
     get_sig :: LSig GhcRn -> Maybe (Name, LSig GhcRn)
-    get_sig sig@(L _ (SpecSig _ (L _ nm) _ _)) = Just (nm, add_arity nm sig)
     get_sig sig@(L _ (SpecSigE nm _ _ _))      = Just (nm, add_arity nm sig)
     get_sig sig@(L _ (InlineSig _ (L _ nm) _)) = Just (nm, add_arity nm sig)
     get_sig sig@(L _ (SCCFunSig _ (L _ nm) _)) = Just (nm, sig)
@@ -606,7 +605,6 @@ mkPragEnv sigs binds
 
 addInlinePragArity :: VisArity -> LSig GhcRn -> LSig GhcRn
 addInlinePragArity ar (L l (InlineSig x nm inl))  = L l (InlineSig x nm (add_inl_arity ar inl))
-addInlinePragArity ar (L l (SpecSig x nm ty inl)) = L l (SpecSig x nm ty (add_inl_arity ar inl))
 addInlinePragArity ar (L l (SpecSigE n x e inl))  = L l (SpecSigE n x e (add_inl_arity ar inl))
 addInlinePragArity _ sig = sig
 
@@ -690,16 +688,13 @@ Generally:
    - a specialised binding $sfoo = rhs @Float
    - a rewrite rule like   RULE "USPEC foo" foo @Float = $sfoo
 
-There are two major routes:
+There are two routes:
 
-* Old form
-  - Handled by `SpecSig` and `SpecPrag`
-  - Deals with SPECIALISE pragmas have multiple signatures
-       {-# SPECIALISE f :: Int -> Int, Float -> Float #-}
-  - See Note [Handling old-form SPECIALISE pragmas]
-  - Deprecated, to be removed in GHC 9.18 as per #25540.
+* SPECIALISE instance pragmas
+  - Handled by `SpecInstSig` and `SpecPrag`
+  - See Note [Handling SPECIALISE instance pragmas]
 
-* New form, described in GHC Proposal #493
+* SPECIALISE pragmas on functions, described in GHC Proposal #493
   - Handled by `SpecSigE` and `SpecPragE`
   - Deals with SPECIALISE pragmas which may have value arguments
        {-# SPECIALISE f @Int 3 #-}
@@ -828,9 +823,11 @@ This is done in three parts.
   You might worry about the wasted work from failed attempts to fully-solve, but
   it is seldom repeated (because the constraint solver seldom iterates much).
 
-Note [Handling old-form SPECIALISE pragmas]
+Note [Handling SPECIALISE instance pragmas]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-NB: this code path is deprecated, and is scheduled to be removed in GHC 9.18, as per #25440.
+This route serves SPECIALISE instance pragmas (`tcSpecInst` in
+GHC.Tc.TyCl.Instance), whose dictionary function plays the part of `f`
+below.
 We check that
    (forall a b. Num a => a -> b -> a)
       is more polymorphic than
@@ -920,7 +917,7 @@ Some wrinkles
           f_spec = <f rhs> Int dNumInt
 
           RULE: forall d. f Int d = f_spec
-      You can see this discarding happening in tcSpecPrag
+      You can see this discarding happening in tcSpecWrapper
 
 3. Note that the HsWrapper can transform *any* function with the right
    type prefix
@@ -929,26 +926,6 @@ Some wrinkles
    useful: we use the same wrapper to transform each of the class ops, as
    well as the dict.  That's what goes on in GHC.Tc.TyCl.Instance.mk_meth_spec_prags
 
-Note [SPECIALISE pragmas]
-~~~~~~~~~~~~~~~~~~~~~~~~~
-There is no point in a SPECIALISE pragma for a non-overloaded function:
-   reverse :: [a] -> [a]
-   {-# SPECIALISE reverse :: [Int] -> [Int] #-}
-
-But SPECIALISE INLINE *can* make sense for GADTS:
-   data Arr e where
-     ArrInt :: !Int -> ByteArray# -> Arr Int
-     ArrPair :: !Int -> Arr e1 -> Arr e2 -> Arr (e1, e2)
-
-   (!:) :: Arr e -> Int -> e
-   {-# SPECIALISE INLINE (!:) :: Arr Int -> Int -> Int #-}
-   {-# SPECIALISE INLINE (!:) :: Arr (a, b) -> Int -> (a, b) #-}
-   (ArrInt _ ba)     !: (I# i) = I# (indexIntArray# ba i)
-   (ArrPair _ a1 a2) !: i      = (a1 !: i, a2 !: i)
-
-When (!:) is specialised it becomes non-recursive, and can usefully
-be inlined.  Scary!  So we only warn for SPECIALISE *without* INLINE
-for a non-overloaded function.
 -}
 
 tcSpecPrags :: Id -> [LSig GhcRn]
@@ -974,30 +951,6 @@ tcSpecPrags poly_id prag_sigs
 
 --------------
 tcSpecPrag :: TcId -> Sig GhcRn -> TcM [TcSpecPrag]
-tcSpecPrag poly_id prag@(SpecSig _ fun_name hs_tys inl)
--- See Note [Handling old-form SPECIALISE pragmas]
---
--- The Name fun_name in the SpecSig may not be the same as that of the poly_id
--- Example: SPECIALISE for a class method: the Name in the SpecSig is
---          for the selector Id, but the poly_id is something like $cop
--- However we want to use fun_name in the error message, since that is
--- what the user wrote (#8537)
-  = addErrCtxt (SpecPragmaCtxt prag) $
-    do  { warnIf (not (isOverloadedTy poly_ty || isInlinePragma inl)) $
-                 TcRnNonOverloadedSpecialisePragma fun_name
-                    -- Note [SPECIALISE pragmas]
-        ; spec_prags <- mapM tc_one hs_tys
-        ; traceTc "tcSpecPrag" (ppr poly_id $$ nest 2 (vcat (map ppr spec_prags)))
-        ; return spec_prags }
-  where
-    name      = idName poly_id
-    poly_ty   = idType poly_id
-
-    tc_one hs_ty
-      = do { spec_ty <- tcHsSigType   (FunSigCtxt name NoRRC) hs_ty
-           ; wrap    <- tcSpecWrapper (FunSigCtxt name (lhsSigTypeContextSpan hs_ty)) poly_ty spec_ty
-           ; return (SpecPrag poly_id wrap (tcInlinePragma inl)) }
-
 tcSpecPrag poly_id (SpecSigE nm rule_bndrs spec_e inl)
   -- For running commentary, see Note [Handling new-form SPECIALISE pragmas]
   = do { -- (1) Typecheck the expression, spec_e, capturing its constraints
@@ -1066,14 +1019,14 @@ tcSpecPrag _ prag = pprPanic "tcSpecPrag" (ppr prag)
 --------------
 tcSpecWrapper :: UserTypeCtxt -> TcType -> TcType -> TcM HsWrapper
 -- A simpler variant of tcSubType, used for SPECIALISE pragmas
--- See Note [Handling old-form SPECIALISE pragmas], wrinkle 1
+-- See Note [Handling SPECIALISE instance pragmas], wrinkle 1
 tcSpecWrapper ctxt poly_ty spec_ty
   = do { (sk_wrap, inst_wrap)
                <- tcSkolemise ctxt spec_ty $ \spec_tau ->
                   do { (inst_wrap, tau) <- topInstantiate orig poly_ty
                      ; _ <- unifyType Nothing spec_tau tau
                             -- Deliberately ignore the evidence
-                            -- See Note [Handling old-form SPECIALISE pragmas],
+                            -- See Note [Handling SPECIALISE instance pragmas],
                             --   wrinkle (2)
                      ; return inst_wrap }
        ; return (sk_wrap <.> inst_wrap) }
@@ -1114,7 +1067,6 @@ tcImpSpec this_mod prag
   | otherwise
   = return []
   where
-    is_spec_prag (SpecSig _ (L _ nm) _ _) = Just nm
     is_spec_prag (SpecSigE nm _ _ _)      = Just nm
     is_spec_prag _                        = Nothing
 

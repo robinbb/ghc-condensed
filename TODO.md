@@ -120,10 +120,8 @@ redundant or ambiguous code (the unused-code family is done). The flags
 on by default leave the tree clean, so their work is the testsuite and the
 corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
-- `-Wunrecognised-modifiers` and `-Wdeprecated-pragmas`: a modifier of an
-  unexpected kind (`a %True -> a`), and a SPECIALISE pragma with several
-  comma-separated signatures; the pair of the pragma errors. On by
-  default.
+- `-Wunrecognised-modifiers`: a modifier of an unexpected kind
+  (`a %True -> a`). On by default.
 - `-Wincomplete-export-warnings`: a name deprecated through some export
   paths only. Measure first.
 - `-Wunticked-promoted-constructors`: a promoted data constructor written
@@ -135,6 +133,13 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Done
 
+- `-Wdeprecated-pragmas` landed 2026-12-19 at the user's request, split
+  from `-Wunrecognised-modifiers`: a SPECIALISE pragma with several
+  comma-separated signatures is a parse error with no flag (GHC-73026).
+  The parser was the only producer of the AST's `SpecSig`, which went with
+  every case on it and the non-overloaded warning (GHC-35827). Built and
+  checked by hand; the testsuite and the tiers were skipped at the user's
+  choice.
 - `-Wunicode-bidirectional-format-characters` landed 2026-12-18 at the
   user's request, outside the list: an explicit bidirectional formatting
   character anywhere in a source file is an error with no flag, thrown

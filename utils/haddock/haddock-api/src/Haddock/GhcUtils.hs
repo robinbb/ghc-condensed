@@ -102,7 +102,6 @@ filterLSigNames :: (IdP (GhcPass p) -> Bool) -> LSig (GhcPass p) -> Maybe (LSig 
 filterLSigNames p (L loc sig) = L loc <$> (filterSigNames p sig)
 
 filterSigNames :: (IdP (GhcPass p) -> Bool) -> Sig (GhcPass p) -> Maybe (Sig (GhcPass p))
-filterSigNames p orig@(SpecSig _ n _ _) = ifTrueJust (p $ unLoc n) orig
 filterSigNames p orig@(InlineSig _ n _) = ifTrueJust (p $ unLoc n) orig
 filterSigNames p (FixSig _ (FixitySig _ ns_spec ns ty)) =
   case filter (p . unLoc) ns of
@@ -135,7 +134,6 @@ sigNameNoLoc' :: forall pass w. UnXRec pass => w -> Sig pass -> [IdP pass]
 sigNameNoLoc' _ (TypeSig _ _ ns _) = map (unXRec @pass) ns
 sigNameNoLoc' _ (ClassOpSig _ _ ns _) = map (unXRec @pass) ns
 sigNameNoLoc' _ (PatSynSig _ ns _) = map (unXRec @pass) ns
-sigNameNoLoc' _ (SpecSig _ n _ _) = [unXRec @pass n]
 sigNameNoLoc' _ (InlineSig _ n _) = [unXRec @pass n]
 sigNameNoLoc' _ (FixSig _ (FixitySig _ _ ns _)) = map (unXRec @pass) ns
 sigNameNoLoc' _ _ = []

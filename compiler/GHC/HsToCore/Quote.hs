@@ -1015,8 +1015,6 @@ rep_sig (L loc (ClassOpSig _ is_deflt nms ty))
   | otherwise    = mapM (rep_ty_sig sigDOcc (locA loc) ty) nms
 rep_sig (L loc (FixSig _ fix_sig))   = rep_fix_d (locA loc) fix_sig
 rep_sig (L loc (InlineSig _ nm ispec))= rep_inline nm ispec (locA loc)
-rep_sig (L loc (SpecSig _ nm tys ispec))
-  = concatMapM (\t -> rep_specialise nm t ispec (locA loc)) tys
 rep_sig (L loc (SpecSigE _nm bndrs expr ispec))
   = fmap (\ d -> [(locA loc, d)]) $
     rep_specialiseE bndrs expr ispec
@@ -1131,18 +1129,6 @@ rep_inline_phases (InlinePragma { inl_act = act, inl_inline = inl })
                 -- SPECIALISE INLINE
                 else Just <$> repInline inl
        ; return (inl', phases) }
-
-rep_specialise :: LocatedN Name -> LHsSigType GhcRn -> InlinePragma GhcRn
-               -> SrcSpan
-               -> MetaM [(SrcSpan, Core (M TH.Dec))]
-rep_specialise nm ty ispec loc
-  -- Old form SPECIALISE pragmas
-  = do { nm1 <- lookupLOcc nm
-       ; ty1 <- repHsSigType ty
-       ; (inl, phases) <- rep_inline_phases ispec
-       ; pragma <- repPragSpec nm1 ty1 inl phases
-       ; return [(loc, pragma)]
-       }
 
 rep_specialiseE :: RuleBndrs GhcRn -> LHsExpr GhcRn -> InlinePragma GhcRn
                 -> MetaM (Core (M TH.Dec))
@@ -2782,17 +2768,6 @@ repPragInl (MkC nm) (MkC inline) (MkC rm) (MkC phases)
 
 repPragOpaque :: Core TH.Name -> MetaM (Core (M TH.Dec))
 repPragOpaque (MkC nm) = krep2 pragOpaqueDOcc [nm]
-
-repPragSpec :: Core TH.Name -> Core (M TH.Type) -> Maybe (Core (TH.Inline))
-            -> Core TH.Phases
-            -> MetaM (Core (M TH.Dec))
-repPragSpec nm ty mb_inl phases
-  = do { var  <- repVar nm
-       ; expr <- repSigExp var ty
-       ; elt_ty <- wrapName tyVarBndrUnitTyConOcc
-       ; let ty_bndrs = coreNothing' (mkListTy elt_ty)
-       ; tm_bndrs <- coreListM ruleBndrTyConOcc []
-       ; repPragSpecE ty_bndrs tm_bndrs expr mb_inl phases }
 
 repPragSpecE :: Core (Maybe [M (TH.TyVarBndr ())]) -> Core [(M TH.RuleBndr)]
              -> Core (M TH.Exp)

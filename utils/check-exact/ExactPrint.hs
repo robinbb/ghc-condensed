@@ -2748,22 +2748,13 @@ instance ExactPrint (Sig GhcPs) where
     c' <- markEpToken c
     return (InlineSig (o', c', act') ln' inl)
 
-  exact (SpecSig (AnnSpecSig o c dc act) ln typs inl) = do
-    o' <- markAnnOpen'' o (inlinePragmaSource inl) "{-# SPECIALISE" -- Note: may be {-# SPECIALISE_INLINE
-    act' <- markActivation act (inlinePragmaActivation inl)
-    ln' <- markAnnotated ln
-    dc' <- traverse markEpUniToken dc
-    typs' <- mapM markAnnotated typs
-    c' <- markEpToken c
-    return (SpecSig (AnnSpecSig o' c' dc' act') ln' typs' inl)
-
-  exact (SpecSigE (AnnSpecSig o c dc act) bndrs expr inl) = do
+  exact (SpecSigE (AnnSpecSig o c act) bndrs expr inl) = do
     o' <- markAnnOpen'' o (inlinePragmaSource inl) "{-# SPECIALISE" -- Note: may be {-# SPECIALISE_INLINE
     act' <- markActivation act (inlinePragmaActivation inl)
     bndrs' <- markAnnotated bndrs
     expr' <- markAnnotated expr
     c' <- markEpToken c
-    return (SpecSigE (AnnSpecSig o' c' dc act') bndrs' expr' inl)
+    return (SpecSigE (AnnSpecSig o' c' act') bndrs' expr' inl)
 
   exact (SpecInstSig ((o,i,c),src) typ) = do
     o' <- markAnnOpen'' o src "{-# SPECIALISE"

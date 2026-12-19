@@ -751,6 +751,21 @@ class dictionary away, such as ``{-# SPECIALISE foo :: Int -> Int #-}`` for
 ``foo :: a -> a``, is accepted, since instantiating the type alone can let
 the simplifier remove dead branches.
 
+.. _specialise-multiple-signatures:
+
+.. index::
+   single: SPECIALISE pragma, several signatures
+
+A SPECIALISE pragma with several comma-separated type signatures, such as
+``{-# SPECIALISE foo :: Int -> Int, Double -> Double #-}``, is an error.
+Write one pragma per signature: ::
+
+    {-# SPECIALISE foo :: Int -> Int #-}
+    {-# SPECIALISE foo :: Double -> Double #-}
+
+The same holds for ``SPECIALISE INLINE`` and for a pragma that specialises
+an expression (``{-# SPECIALISE foo 3 :: Int -> Int #-}``).
+
 Lexical syntax and comments
 ===========================
 

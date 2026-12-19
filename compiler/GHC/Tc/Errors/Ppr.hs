@@ -1120,10 +1120,6 @@ instance Diagnostic TcRnMessage where
       -> mkSimpleDecorated $
            hang (text "Discarding unexpected pragmas for" <+> ppr poly_id)
               2 (vcat (map (ppr . getLoc) $ NE.toList bad_sigs))
-    TcRnNonOverloadedSpecialisePragma fun_name
-       -> mkSimpleDecorated $
-            text "SPECIALISE pragma for non-overloaded function"
-              <+> quotes (ppr fun_name)
     TcRnSpecialiseNotVisible name
       -> mkSimpleDecorated $
          text "You cannot SPECIALISE" <+> quotes (ppr name)
@@ -2244,8 +2240,6 @@ instance Diagnostic TcRnMessage where
       -> WarningWithoutFlag
     TcRnUnexpectedPragmas{}
       -> WarningWithoutFlag
-    TcRnNonOverloadedSpecialisePragma{}
-      -> WarningWithoutFlag
     TcRnSpecialiseNotVisible{}
       -> WarningWithoutFlag
     TcRnPragmaWarning{pragma_warning_msg}
@@ -2862,8 +2856,6 @@ instance Diagnostic TcRnMessage where
     TcRnMultipleInlinePragmas{}
       -> noHints
     TcRnUnexpectedPragmas{}
-      -> noHints
-    TcRnNonOverloadedSpecialisePragma{}
       -> noHints
     TcRnSpecialiseNotVisible name
       -> [SuggestSpecialiseVisibilityHints name]
@@ -5878,7 +5870,6 @@ pprHsDocContext ReifyInstancesCtx      = text "GHC.Tc.Gen.Splice.reifyInstances"
 pprHsDocContext (ClassInstanceCtx inst_ty) =
   text "the instance declaration for" <+> quotes (ppr inst_ty)
 pprHsDocContext (ClassMethodSigCtx name) = text "a class method signature for" <+> quotes (ppr name)
-pprHsDocContext (SpecialiseSigCtx name) = text "a SPECIALISE signature for" <+> quotes (ppr name)
 pprHsDocContext (PatSynSigCtx vs) =
   text "a pattern synonym signature for" <+> ppr_sig_bndrs vs
 

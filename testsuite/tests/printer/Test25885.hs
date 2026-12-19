@@ -66,5 +66,6 @@ $( [d| baz :: Num a => a -> a
 
 {-# SPECIALISE tyEq :: Typeable c => Proxy c -> Proxy c -> Float #-}
 
-{-# SPECIALISE foo :: Float -> Float,
+{-# SPECIALISE foo :: Float -> Float #-}
+{-# SPECIALISE foo ::
                       Double -> Double #-}

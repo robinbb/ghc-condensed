@@ -422,14 +422,14 @@ data PsMessage
    -- @{-# SPECIALISE foo 3 :: Float -> Float; Double -> Double #-}
    | PsErrSpecExprMultipleTypeAscription
 
-   -- | 'PsWarnSpecMultipleTypeAscription' is a warning that occurs when
-   -- a user uses the old-form SPECIALISE pragma syntax with
-   -- multiple type signatures, e.g.
+   -- | 'PsErrSpecMultipleTypeAscription' is an error that occurs when
+   -- a SPECIALISE pragma on a function name has several type signatures,
+   -- e.g.
    --
-   -- @{-# SPECIALISE bar :: Float -> Float; Double -> Double #-}
+   -- @{-# SPECIALISE bar :: Float -> Float, Double -> Double #-}
    --
-   -- This constructor is deprecated and will be removed in GHC 9.18.
-   | PsWarnSpecMultipleTypeAscription
+   -- Test case: SpecMultipleTys
+   | PsErrSpecMultipleTypeAscription
 
    deriving Generic
 

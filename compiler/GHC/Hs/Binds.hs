@@ -725,7 +725,6 @@ type instance XPatSynSig        (GhcPass _) = AnnSig
 type instance XClassOpSig       (GhcPass _) = AnnSig
 type instance XFixSig           (GhcPass _) = ((EpaLocation, Maybe EpaLocation), SourceText)
 type instance XInlineSig        (GhcPass _) = (EpaLocation, EpToken "#-}", ActivationAnn)
-type instance XSpecSig          (GhcPass _) = AnnSpecSig
 type instance XSpecInstSig      (GhcPass _) = ((EpaLocation, EpToken "instance", EpToken "#-}"), SourceText)
 type instance XMinimalSig       (GhcPass _) = ((EpaLocation, EpToken "#-}"), SourceText)
 type instance XSCCFunSig        (GhcPass _) = ((EpaLocation, EpToken "#-}"), SourceText)
@@ -747,12 +746,11 @@ data AnnSpecSig
   = AnnSpecSig {
       ass_open   :: EpaLocation,
       ass_close  :: EpToken "#-}",
-      ass_dcolon :: Maybe TokDcolon, -- Only for old SpecSig, remove when it goes
       ass_act    :: ActivationAnn
     } deriving Data
 
 instance NoAnn AnnSpecSig where
-  noAnn = AnnSpecSig noAnn noAnn noAnn noAnn
+  noAnn = AnnSpecSig noAnn noAnn noAnn
 
 data ActivationAnn
   = ActivationAnn {
@@ -800,7 +798,7 @@ type LTcSpecPrag = Located TcSpecPrag
 -- This data type is used to communicate between the typechecker and
 -- the desugarer.
 data TcSpecPrag
-  -- | Old-form specialise pragma
+  -- | A SPECIALISE instance pragma
   = SpecPrag
       Id
       -- ^ 'Id' to be specialised
@@ -808,7 +806,7 @@ data TcSpecPrag
       -- ^ wrapper that specialises the polymorphic function
       (InlinePragma GhcTc)
       -- ^ inlining spec for the specialised function
-   -- | New-form specialise pragma
+   -- | A SPECIALISE pragma on a function
    | SpecPragE
      { spe_fn_nm :: Name
        -- ^ 'Name' of the 'Id' being specialised
@@ -849,15 +847,6 @@ ppr_sig (ClassOpSig _ is_deflt vars ty)
   | is_deflt                 = text "default" <+> pprVarSig (map unLoc vars) (ppr ty)
   | otherwise                = pprVarSig (map unLoc vars) (ppr ty)
 ppr_sig (FixSig _ fix_sig)   = ppr fix_sig
-
-ppr_sig (SpecSig _ var ty inl@(InlinePragma { inl_inline = spec }))
-  = pragSrcBrackets srcTxt pragmaSrc $
-    pprSpec (unLoc var) (interpp'SP ty) inl
-    where
-      srcTxt = inlinePragmaSource inl
-      pragmaSrc = case spec of
-        NoUserInlinePrag -> "{-# " ++ extractSpecPragName srcTxt
-        _                -> "{-# " ++ extractSpecPragName srcTxt  ++ "_INLINE"
 
 ppr_sig (SpecSigE _ bndrs spec_e inl@(InlinePragma { inl_inline = spec }))
   = pragSrcBrackets srcTxt pragmaSrc $
@@ -912,7 +901,6 @@ hsSigDoc (PatSynSig {})         = text "pattern synonym signature"
 hsSigDoc (ClassOpSig _ is_deflt _ _)
  | is_deflt                     = text "default type signature"
  | otherwise                    = text "class method signature"
-hsSigDoc (SpecSig _ _ _ inl)    = (inlinePragmaName . inl_inline $ inl) <+> text "pragma"
 hsSigDoc (SpecSigE _ _ _ inl)   = (inlinePragmaName . inl_inline $ inl) <+> text "pragma"
 hsSigDoc (InlineSig _ _ prag)   = (inlinePragmaName . inl_inline $ prag) <+> text "pragma"
 -- Using the 'inlinePragmaName' function ensures that the pragma name for any

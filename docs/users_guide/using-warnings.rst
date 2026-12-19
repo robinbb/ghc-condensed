@@ -320,20 +320,6 @@ always recognised.
     When a name or package is not found in scope, make suggestions for
     the name or package you might have meant instead.
 
-.. ghc-flag:: -Wdeprecated-pragmas
-    :shortdesc: warn about deprecated pragmas
-    :type: dynamic
-    :reverse: -Wno-deprecated-pragmas
-    :category:
-
-    :since: 9.14
-
-    :default: on
-
-    Emits a warning when using a deprecated form of a SPECIALISE pragma which
-    uses multiple comma-separated type signatures (deprecated and scheduled
-    to be removed in GHC 9.18).
-
 .. ghc-flag:: -Wmissed-specialisations
     :shortdesc: warn when specialisation of an imported, overloaded function
         fails.

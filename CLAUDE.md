@@ -1739,6 +1739,21 @@ corpus found only T20263 and three corpus data files no compiler reads
 (texmath, typst-hs and pandoc test and translation data). The flag was in
 `-Wdefault` and set nowhere.
 
+A SPECIALISE pragma with several comma-separated type signatures is an error
+with no flag (2026-12-19, `DELETED-WARNINGS.md`): `{-# SPECIALISE f :: Int
+-> Int, Double -> Double #-}` stops the module in the parser (GHC-73026,
+`PsErrSpecMultipleTypeAscription`, fatal, under `-w` too), as the expression
+form already did (GHC-62037); the fix is one pragma per signature. The
+parser builds `SpecSigE` for a single signature and was the only producer of
+`SpecSig`, so that constructor is gone with every case on it (renamer,
+typechecker, quote, HIE, printers, haddock-api, check-exact), `AnnSpecSig`'s
+`ass_dcolon`, `SpecialiseSigCtx` and the non-overloaded warning (GHC-35827,
+outdated); `SpecPrag` and its Note remain for SPECIALISE instance pragmas. A
+text scan for a comma at bracket depth 0 after a SPECIALISE pragma's `::` is
+the record (the flag was in `-Wdefault`): stringsearch's KnuthMorrisPratt
+(both copies) and two printer tests; haskell-src-exts's own parser examples
+keep the form as data.
+
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;
 `DELETED-WARNINGS.md`, "Changed defaults"): a `-package` or `-package-id`

@@ -970,7 +970,7 @@ dsSpec :: CoreExpr   -- RHS to be specialised
        -> TcSpecPrag
        -> DsM (Maybe (OrdList (Id,CoreExpr), CoreRule))
 dsSpec poly_rhs (SpecPrag poly_id spec_co spec_inl)
-  -- SpecPrag case: See Note [Handling old-form SPECIALISE pragmas] in GHC.Tc.Gen.Sig
+  -- SpecPrag case: See Note [Handling SPECIALISE instance pragmas] in GHC.Tc.Gen.Sig
   | (spec_bndrs, spec_app) <- collectHsWrapBinders spec_co
                -- spec_co looks like
                --         \spec_bndrs. [] spec_args

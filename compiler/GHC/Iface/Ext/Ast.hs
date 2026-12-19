@@ -1780,10 +1780,6 @@ instance HiePass p => ToHie (SigContext (LocatedA (Sig (GhcPass p)))) where
         InlineSig _ name _ ->
           [ toHie $ (C Use) name
           ]
-        SpecSig _ name typs _ ->
-          [ toHie $ (C Use) name
-          , toHie $ map (TS (ResolvedScopes [])) typs
-          ]
         SpecSigE _ bndrs spec_e _ ->
           [ toHieRuleBndrs (locA sp) (mkScope spec_e) bndrs
           , toHie spec_e

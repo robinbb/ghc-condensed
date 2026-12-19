@@ -2359,7 +2359,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnIncompleteExportWarnings -> warnSpec x
   Opt_WarnDefaultedExceptionContext -> warnSpec x
   Opt_WarnViewPatternSignatures -> warnSpec x
-  Opt_WarnDeprecatedPragmas -> warnSpec x
   Opt_WarnUnrecognisedModifiers -> warnSpec x
   Opt_WarnSemaphoreOpenFailure -> warnSpec x
   Opt_WarnDefaultedCallStack -> warnSpec x

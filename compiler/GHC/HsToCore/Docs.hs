@@ -334,7 +334,6 @@ sigNameNoLoc _   (TypeSig    _ _     ns _)     = map (unXRec @a) ns
 sigNameNoLoc _   (ClassOpSig _ False ns _)     = map (unXRec @a) ns
 sigNameNoLoc env (ClassOpSig _ True  ns _)     = mapMaybe (lookupOccEnv env . mkDefaultMethodOcc . occName) $ map (unXRec @a) ns
 sigNameNoLoc _   (PatSynSig  _   ns _)         = map (unXRec @a) ns
-sigNameNoLoc _   (SpecSig    _   n _ _)        = [unXRec @a n]
 sigNameNoLoc _   (InlineSig  _   n _)          = [unXRec @a n]
 sigNameNoLoc _   (FixSig _ (FixitySig _ _ ns _)) = map (unXRec @a) ns
 sigNameNoLoc _   _                             = []

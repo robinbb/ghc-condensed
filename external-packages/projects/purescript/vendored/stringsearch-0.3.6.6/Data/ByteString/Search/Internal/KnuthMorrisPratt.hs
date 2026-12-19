@@ -186,8 +186,8 @@ matchSL pat = search . L.toChunks
 --                                  Worker                                  --
 ------------------------------------------------------------------------------
 
-{-# SPECIALISE matcher :: Bool -> S.ByteString -> [S.ByteString] -> [Int],
-                          Bool -> S.ByteString -> [S.ByteString] -> [Int64] #-}
+{-# SPECIALISE matcher :: Bool -> S.ByteString -> [S.ByteString] -> [Int] #-}
+{-# SPECIALISE matcher :: Bool -> S.ByteString -> [S.ByteString] -> [Int64] #-}
 matcher :: Integral a => Bool -> S.ByteString -> [S.ByteString] -> [a]
 matcher _ !pat
   | S.null pat =  (0 :) . go 0

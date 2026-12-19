@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**61 warning flags deleted.**
+**62 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -1046,6 +1046,23 @@ flag it gives:
 - Notes: No source in the tree or the corpus held such a character; the
   check precedes parsing, so a text scan is the record. A literal writes the
   character as an escape.
+
+`-Wdeprecated-pragmas`
+
+- Deleted: 2026-12-19.
+- Now: Error, no flag. A SPECIALISE pragma on a function name with several
+  comma-separated type signatures stops the module in the parser; one
+  pragma per signature is the form.
+- Codes: `PsWarnSpecMultipleTypeAscription`, renamed
+  `PsErrSpecMultipleTypeAscription`: GHC-73026, an error.
+  `TcRnNonOverloadedSpecialisePragma`: GHC-35827, outdated.
+- Groups: `-Wdefault`.
+- Files: compiler 20, utils 2, docs 2, testsuite 8, CLAUDE.md, TODO.md; corpus 4
+  (`lib/strip.rb`, `manifest.yaml`, stringsearch in 2 copies).
+- Lines: +95 −262, net −167.
+- Notes: The parser was the only producer of the AST's `SpecSig`, which
+  goes with its renamer, typechecker, quote, HIE and printer cases and
+  GHC-35827's warning.
 
 ## Changed defaults
 

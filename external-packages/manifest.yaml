@@ -8653,6 +8653,9 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings; the purescript copy carries
     the same edit.
+    Later hunk: a SPECIALISE pragma with several signatures is an error in
+    this compiler, so Internal/KnuthMorrisPratt.hs gives matcher one pragma
+    per signature; the purescript copy carries the same edit.
 - name: tabular
   version: 0.2.2.8
   tier: 2

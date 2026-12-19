@@ -482,9 +482,9 @@ instance Diagnostic PsMessage where
       -> mkSimpleDecorated $
            text "SPECIALISE expression doesn't support multiple type ascriptions"
 
-    PsWarnSpecMultipleTypeAscription
+    PsErrSpecMultipleTypeAscription
       -> mkSimpleDecorated $
-           text "SPECIALISE pragmas with multiple type ascriptions are deprecated, and will be removed in GHC 9.18"
+           text "SPECIALISE pragma doesn't support multiple type ascriptions"
 
   diagnosticReason  = \case
     PsUnknownMessage m                            -> diagnosticReason m
@@ -585,7 +585,7 @@ instance Diagnostic PsMessage where
     PsErrIllegalOrPat{}                           -> ErrorWithoutFlag
     PsErrTypeSyntaxInPat{}                        -> ErrorWithoutFlag
     PsErrSpecExprMultipleTypeAscription{}         -> ErrorWithoutFlag
-    PsWarnSpecMultipleTypeAscription{}            -> WarningWithFlag Opt_WarnDeprecatedPragmas
+    PsErrSpecMultipleTypeAscription{}             -> ErrorWithoutFlag
 
   diagnosticHints = \case
     PsUnknownMessage m                            -> diagnosticHints m
@@ -734,7 +734,7 @@ instance Diagnostic PsMessage where
     PsErrIllegalOrPat{}                           -> [suggestExtension LangExt.OrPatterns]
     PsErrTypeSyntaxInPat{}                        -> noHints
     PsErrSpecExprMultipleTypeAscription {}        -> [SuggestSplittingIntoSeveralSpecialisePragmas]
-    PsWarnSpecMultipleTypeAscription{}            -> [SuggestSplittingIntoSeveralSpecialisePragmas]
+    PsErrSpecMultipleTypeAscription{}             -> [SuggestSplittingIntoSeveralSpecialisePragmas]
 
   diagnosticCode = constructorCode @GHC
 

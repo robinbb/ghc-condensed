@@ -900,10 +900,6 @@ data WarningFlag =
    | Opt_WarnInconsistentFlags                       -- ^ @since 9.8
    | Opt_WarnDefaultedExceptionContext               -- ^ @since 9.10
    | Opt_WarnViewPatternSignatures                   -- ^ @since 9.12
-   | Opt_WarnDeprecatedPragmas                       -- ^ @since 9.14
-       -- ^ @since 9.14, scheduled to be removed in 9.18
-       --
-       -- See Note [Quantifying over equalities in RULES] in GHC.Tc.Gen.Sig
    | Opt_WarnUnrecognisedModifiers                   -- ^ @since 10.0
    | Opt_WarnSemaphoreOpenFailure                   -- Since 10.0.1
    | Opt_WarnDefaultedCallStack                      -- ^ @since 10.2
@@ -967,7 +963,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnInconsistentFlags                       -> "inconsistent-flags" :| []
   Opt_WarnDefaultedExceptionContext               -> "defaulted-exception-context" :| []
   Opt_WarnViewPatternSignatures                   -> "view-pattern-signatures" :| []
-  Opt_WarnDeprecatedPragmas                       -> "deprecated-pragmas" :| []
   Opt_WarnUnrecognisedModifiers                   -> "unrecognised-modifiers" :| []
   Opt_WarnSemaphoreOpenFailure                   -> "semaphore-open-failure" :| []
   Opt_WarnDefaultedCallStack                      -> "defaulted-callstack" :| []
@@ -1085,7 +1080,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnTypeEqualityOutOfScope,
         Opt_WarnImplicitRhsQuantification, -- was in -Wcompat since 9.8, enabled by default since 9.14, to turn into a hard error in 10.2 (#25911)
         Opt_WarnViewPatternSignatures,
-        Opt_WarnDeprecatedPragmas,
         Opt_WarnUnrecognisedModifiers,
         Opt_WarnSemaphoreOpenFailure,
         Opt_WarnTrustworthySafe,

@@ -1131,21 +1131,6 @@ renameSig _ (SpecInstSig (_, src) ty)
   where
     doc = SpecInstSigCtx
 
--- {-# SPECIALISE #-} pragmas can refer to imported Ids
--- so, in the top-level case (when mb_names is Nothing)
--- we use lookupOccRn.  If there's both an imported and a local 'f'
--- then the SPECIALISE pragma is ambiguous, unlike all other signatures
-renameSig ctxt sig@(SpecSig _ v tys inl)
-  = do  { new_v <- case ctxt of
-                     TopSigCtxt {} -> lookupLocatedOccRn WL_TermVariable v
-                     _             -> lookupSigOccRn ctxt sig v
-        ; (new_ty, fvs) <- foldM do_one ([],emptyFNs) tys
-        ; return (SpecSig noAnn new_v new_ty (inl `setInlinePragmaSaturation` AnySaturation), fvs) }
-  where
-    do_one (tys',fvs) ty
-      = do { (new_ty, fvs_ty) <- rnHsSigType (SpecialiseSigCtx v) TypeLevel ty
-           ; return ( new_ty:tys', fvs_ty `plusFN` fvs) }
-
 renameSig _ctxt (SpecSigE _ bndrs spec_e inl)
   = do { fn_rdr  <- checkSpecESigShape spec_e
        ; fn_name <- lookupOccRn WL_TermVariable fn_rdr  -- Checks that the head isn't forall-bound
@@ -1248,7 +1233,6 @@ okHsSig ctxt (L _ sig)
      (InlineSig {}, HsBootCtxt {}) -> False
      (InlineSig {}, _)             -> True
 
-     (SpecSig {},  ctxt') -> ok_spec_ctxt ctxt'
      (SpecSigE {}, ctxt'') -> ok_spec_ctxt ctxt''
 
      (SpecInstSig {}, InstDeclCtxt {}) -> True

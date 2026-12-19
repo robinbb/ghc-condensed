@@ -1039,9 +1039,8 @@ checkRuleTyVarBndrNames bndrs
                           PsErrParseErrorOnInput occ
     check _ = panic "checkRuleTyVarBndrNames"
 
--- | Deal with both old-form and new-form specialise pragmas, using the new
--- 'SpecSigE' form unless there are multiple comma-separated type signatures,
--- in which case we use the old-form.
+-- | Build a specialise pragma in the 'SpecSigE' form. Several
+-- comma-separated type signatures are an error.
 --
 -- See Note [Overview of SPECIALISE pragmas] in GHC.Tc.Gen.Sig.
 mkSpecSig :: InlinePragma GhcPs
@@ -1070,14 +1069,11 @@ mkSpecSig inl_prag activation_anns m_rule_binds expr m_sigtypes_ascr
                        (ExprWithTySig colon_ann expr (mkHsWildCardBndrs sigtype)))
                     inl_prag
 
-        -- So we must have the old form  {# SPECIALISE f :: ty1, ty2, ty3 #-}
-        -- Use the old SpecSig route
+        -- Several signatures, e.g. {-# SPECIALISE f :: ty1, ty2, ty3 #-}
         | Nothing <- m_rule_binds
-        , L _ (HsVar _ var) <- expr
-        -> do addPsMessage sigs_loc PsWarnSpecMultipleTypeAscription
-              pure $
-                SpecSig (activation_anns {ass_dcolon = Just colon_ann })
-                        var sigtype_list inl_prag
+        , L _ (HsVar {}) <- expr
+        -> addFatalError $
+             mkPlainErrorMsgEnvelope sigs_loc PsErrSpecMultipleTypeAscription
 
         | otherwise ->
             addFatalError $
@@ -3519,7 +3515,6 @@ addModifiersToDecl (L lMods mods') semis (L (EpAnn lDecl anns1 cs1) topDecl) = d
       ClassOpSig{}       -> forbidden decl
       FixSig{}           -> forbidden decl
       InlineSig{}        -> forbidden decl
-      SpecSig{}          -> forbidden decl
       SpecSigE{}         -> forbidden decl
       SpecInstSig{}      -> forbidden decl
       MinimalSig{}       -> forbidden decl

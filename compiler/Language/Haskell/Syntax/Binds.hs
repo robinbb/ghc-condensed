@@ -358,19 +358,7 @@ data Sig pass
                 (LIdP pass)         -- Function name
                 (InlinePragma pass) -- Never defaultInlinePragma
 
-        -- | An old-form specialisation pragma
-        --
-        -- > {-# SPECIALISE f :: Int -> Int #-}
-        --
-        -- NB: this constructor is deprecated and will be removed in GHC 9.18 (#25540)
-  | SpecSig     (XSpecSig pass)
-                (LIdP pass)         -- Specialise a function or datatype  ...
-                [LHsSigType pass]   -- ... to these types
-                (InlinePragma pass) -- The pragma on SPECIALISE_INLINE form.
-                                    -- If it's just defaultInlinePragma, then we said
-                                    --    SPECIALISE, not SPECIALISE_INLINE
-
-        -- | A new-form specialisation pragma (see GHC Proposal #493)
+        -- | A specialisation pragma (see GHC Proposal #493)
         --   e.g.  {-# SPECIALISE f @Int 1 :: Int -> Int #-}
         --   See Note [Overview of SPECIALISE pragmas]
   | SpecSigE    (XSpecSigE pass)
@@ -435,7 +423,6 @@ isTypeLSig (unXRec @p -> XSig {})       = True
 isTypeLSig _                    = False
 
 isSpecLSig :: forall p. UnXRec p => LSig p -> Bool
-isSpecLSig (unXRec @p -> SpecSig {})  = True
 isSpecLSig (unXRec @p -> SpecSigE {}) = True
 isSpecLSig _                          = False
 
@@ -445,7 +432,6 @@ isSpecInstLSig _                      = False
 
 isPragLSig :: forall p. UnXRec p => LSig p -> Bool
 -- Identifies pragmas
-isPragLSig (unXRec @p -> SpecSig {})   = True
 isPragLSig (unXRec @p -> SpecSigE {})  = True
 isPragLSig (unXRec @p -> InlineSig {}) = True
 isPragLSig (unXRec @p -> SCCFunSig {}) = True

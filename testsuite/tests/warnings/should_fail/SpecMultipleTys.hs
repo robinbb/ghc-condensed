@@ -5,9 +5,6 @@ import Prelude (fromInteger)
 
 import Prelude (Double, Float, Num((*), (+)))
 
--- NB: this program should be rejected starting from GHC 9.18.
--- See GHC ticket #25540.
-
 foo :: Num a => a -> a
 foo x = 2 * ( x + 1 )
 

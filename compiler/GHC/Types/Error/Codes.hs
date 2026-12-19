@@ -356,7 +356,7 @@ type family GhcDiagnosticCode c = n | n -> c where
   GhcDiagnosticCode "PsErrIllegalOrPat"                             = 29847
   GhcDiagnosticCode "PsErrTypeSyntaxInPat"                          = 32181
   GhcDiagnosticCode "PsErrSpecExprMultipleTypeAscription"           = 62037
-  GhcDiagnosticCode "PsWarnSpecMultipleTypeAscription"              = 73026
+  GhcDiagnosticCode "PsErrSpecMultipleTypeAscription"               = 73026
   GhcDiagnosticCode "PsWarnPatternNamespaceSpecifier"               = Outdated 68383
 
   -- Driver diagnostic codes
@@ -558,7 +558,7 @@ type family GhcDiagnosticCode c = n | n -> c where
   GhcDiagnosticCode "TcRnTooManyTyArgsInConPattern"                 = Outdated 01629
   GhcDiagnosticCode "TcRnMultipleInlinePragmas"                     = 96665
   GhcDiagnosticCode "TcRnUnexpectedPragmas"                         = 88293
-  GhcDiagnosticCode "TcRnNonOverloadedSpecialisePragma"             = 35827
+  GhcDiagnosticCode "TcRnNonOverloadedSpecialisePragma"             = Outdated 35827
   GhcDiagnosticCode "TcRnSpecialiseNotVisible"                      = 85337
   GhcDiagnosticCode "TcRnDifferentExportWarnings"                   = 92878
   GhcDiagnosticCode "TcRnIncompleteExportWarnings"                  = 94721
