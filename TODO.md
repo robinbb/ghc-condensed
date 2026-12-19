@@ -102,11 +102,14 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 ## Done
 
 - `-Wnoncanonical-monoid-instances` landed 2026-12-18 as 500185296f and
-  `-Wnoncanonical-monad-instances` after it, both untested at the user's
-  choice: a noncanonical `mappend`, `return` or `(>>)`, and a `(<>)`,
-  `pure` or `(*>)` defined through one, are errors with no flag; the
-  fork's `isEtaAliasMG` also catches the eta-expanded backwards forms,
-  which loop. The testsuite and the corpus tiers are still to run for both.
+  `-Wnoncanonical-monad-instances` as f3acfa22fd, both committed untested at
+  the user's choice: a noncanonical `mappend`, `return` or `(>>)`, and a
+  `(<>)`, `pure` or `(*>)` defined through one, are errors with no flag; the
+  fork's `isEtaAliasMG` also catches the eta-expanded backwards forms, which
+  loop. Verified the same day on both: the testsuite gave 11,773 expected
+  passes, 107 expected failures and nothing unexpected (577 s), and tiers 1
+  to 3 on a fresh dist took 710 s, 1,582 s and 1,386 s, every known failure
+  failing for its recorded reason.
 - The cabal-testsuite hang landed 2026-12-18 as 7a39d6aaa8: GHCi's
   recursive exception handler re-reported a failed write on the same
   broken stderr forever; the harness stops its GHCi servers with SIGINT
