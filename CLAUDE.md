@@ -1727,6 +1727,18 @@ files and 52 corpus ones (50 by the strip, two libtests wrappers by
 `intree.rb`), each an unrecognised flag now; Cabal-tests' parser fixtures
 and zinza's template fixtures keep it as data.
 
+A Unicode explicit bidirectional formatting character (U+202A to U+202E,
+U+2066 to U+2069) anywhere in a source file is an error with no flag
+(2026-12-18, `DELETED-WARNINGS.md`): in code, comments and literals alike,
+in the text the parser reads (after CPP and unlit), under `-w` too
+(GHC-03272, `PsErrBidirectionalFormatChars`, thrown in
+GHC.Driver.Main.Passes before the parse, so a module with one shows nothing
+else). A literal writes the character as an escape (`"\x202E"`). The check
+precedes parsing, so a text scan is the record: `rg` over the tree and the
+corpus found only T20263 and three corpus data files no compiler reads
+(texmath, typst-hs and pandoc test and translation data). The flag was in
+`-Wdefault` and set nowhere.
+
 An unused package is an error by default (`-Wunused-packages`, kept as a
 flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;
 `DELETED-WARNINGS.md`, "Changed defaults"): a `-package` or `-package-id`

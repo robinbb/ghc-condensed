@@ -99,6 +99,14 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Done
 
+- `-Wunicode-bidirectional-format-characters` landed 2026-12-18 at the
+  user's request, outside the list: an explicit bidirectional formatting
+  character anywhere in a source file is an error with no flag, thrown
+  before the parse (GHC-03272), and rejected-code.rst lists the nine
+  characters. The testsuite gave 11,773 expected passes, 107 expected
+  failures and nothing unexpected (529 s), and tiers 1 to 3 on a fresh
+  dist took 709 s, 1,579 s and 1,382 s, every known failure failing for
+  its recorded reason.
 - `-Wnoncanonical-monoid-instances` landed 2026-12-18 as 500185296f and
   `-Wnoncanonical-monad-instances` as f3acfa22fd, both committed untested at
   the user's choice: a noncanonical `mappend`, `return` or `(>>)`, and a

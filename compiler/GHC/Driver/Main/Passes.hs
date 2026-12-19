@@ -216,15 +216,14 @@ hscParse' mod_summary
 
       let loc = mkRealSrcLoc (mkFastString src_filename) 1 1
 
-      let diag_opts = initDiagOpts dflags
-      when (wopt Opt_WarnUnicodeBidirectionalFormatCharacters dflags) $ do
-        case checkBidirectionFormatChars (PsLoc loc (BufPos 0)) buf of
-          Nothing -> pure ()
-          Just chars@((eloc,chr,_) :| _) ->
-            let span' = mkSrcSpanPs $ mkPsSpan eloc (advancePsLoc eloc chr)
-            in logDiagnostics $ singleMessage $
-                 mkPlainMsgEnvelope diag_opts span' $
-                 GhcPsMessage $ PsWarnBidirectionalFormatChars chars
+      case checkBidirectionFormatChars (PsLoc loc (BufPos 0)) buf of
+        Nothing -> pure ()
+        Just chars@((eloc,chr,_) :| _) -> do
+          sec <- getSourceErrorContext
+          let span' = mkSrcSpanPs $ mkPsSpan eloc (advancePsLoc eloc chr)
+          throwErrorsWithWarnings sec $ singleMessage $
+            mkPlainErrorMsgEnvelope span' $
+            GhcPsMessage $ PsErrBidirectionalFormatChars chars
 
       let parseMod | HsigFile == ms_hsc_src mod_summary
                    = parseSignature

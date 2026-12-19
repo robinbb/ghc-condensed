@@ -765,6 +765,44 @@ locations"). A tab inside a comment, a string or a character literal is not
 code and is accepted. Replacing a tab in layout with spaces up to the next
 multiple of eight columns keeps the layout.
 
+.. _bidirectional-format-characters:
+
+.. index::
+   single: Unicode; bidirectional formatting characters
+   single: bidirectional formatting characters, error
+
+A Unicode explicit bidirectional formatting character anywhere in a source
+file is an error: in code, in a comment and in a string or character literal
+alike. Such a character changes the order in which an editor, a terminal or
+a code review tool displays the text around it, but not the order in which
+GHC reads it, so a program can look different from what it does: code can
+appear to sit outside a comment that in fact contains it, or a string can
+appear to end before text that is in fact part of it. The characters are the
+nine of the explicit formatting category of the `Unicode Bidirectional
+Algorithm <https://www.unicode.org/reports/tr9/#Bidirectional_Character_Types>`_:
+
+========== ======================================
+Code point Name
+========== ======================================
+U+202A     LEFT-TO-RIGHT EMBEDDING (LRE)
+U+202B     RIGHT-TO-LEFT EMBEDDING (RLE)
+U+202C     POP DIRECTIONAL FORMATTING (PDF)
+U+202D     LEFT-TO-RIGHT OVERRIDE (LRO)
+U+202E     RIGHT-TO-LEFT OVERRIDE (RLO)
+U+2066     LEFT-TO-RIGHT ISOLATE (LRI)
+U+2067     RIGHT-TO-LEFT ISOLATE (RLI)
+U+2068     FIRST STRONG ISOLATE (FSI)
+U+2069     POP DIRECTIONAL ISOLATE (PDI)
+========== ======================================
+
+The error names the first such character and its offset in the file, and
+lists the offsets of the others. A string or character literal that must
+hold one writes it as an escape, ``"\x202E"`` or ``'\x2067'``. The check
+reads the text the parser reads, after the C preprocessor and the literate
+script filter, so a character in a branch that CPP drops or in the prose of
+a literate file is not seen. Other right-to-left text, such as Arabic or
+Hebrew letters in a string or a comment, is accepted.
+
 .. _operator-whitespace-ext-conflict:
 
 .. index::

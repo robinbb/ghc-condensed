@@ -18,7 +18,7 @@ test('CaretDiagnostics1',
 test('WExpectedNoArgError', normal, compile_fail, ['-W='])
 test('CaretDiagnostics2', normal, compile_fail, ['-fdiagnostics-show-caret'])
 test('Colour', normal, compile_fail, ['-fdiagnostics-color=always'])
-test('T20263', normal, compile_fail, ['-Wunicode-bidirectional-format-characters -Werror'])
+test('T20263', normal, compile_fail, ['-w'])
 test('WarningCategory1', [extra_files(['WarningCategory1.hs', 'WarningCategory1_B.hs', 'WarningCategoryModule.hs'])], multimod_compile_fail, ['WarningCategory1', '-v0 -Werror'])
 test('WarningCategory2', [extra_files(['WarningCategory1.hs', 'WarningCategory1_B.hs', 'WarningCategoryModule.hs'])], multimod_compile_fail, ['WarningCategory1', '-v0 -Wall -Werror -Wno-x-harmless -Wwarn=x-mostly-harmless -Werror=x-dangerous'])
 test('WarningCategory3', [extra_files(['WarningCategory1.hs', 'WarningCategory1_B.hs', 'WarningCategoryModule.hs'])], multimod_compile, ['WarningCategory1', '-v0 -Wall -Werror -Wno-extended-warnings'])

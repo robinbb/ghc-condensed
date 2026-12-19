@@ -2351,7 +2351,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnOperatorWhitespace -> warnSpec x
   Opt_WarnImplicitLift -> warnSpec x
   Opt_WarnMissingExportedPatternSynonymSignatures -> warnSpec x
-  Opt_WarnUnicodeBidirectionalFormatCharacters -> warnSpec x
   Opt_WarnTypeEqualityOutOfScope -> warnSpec x
   Opt_WarnTypeEqualityRequiresOperators -> warnSpec x
   Opt_WarnTermVariableCapture -> warnSpec x

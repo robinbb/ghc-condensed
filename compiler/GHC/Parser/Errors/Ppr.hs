@@ -52,7 +52,7 @@ instance Diagnostic PsMessage where
        -> mkSimpleDecorated $
             text "Multiple Haddock comments for a single entity are not allowed." $$
             text "Make the extra one an ordinary comment, or merge the two."
-    PsWarnBidirectionalFormatChars ((loc,_,desc) :| xs)
+    PsErrBidirectionalFormatChars ((loc,_,desc) :| xs)
       -> mkSimpleDecorated $
             text "A unicode bidirectional formatting character" <+> parens (text desc)
          $$ text "was found at offset" <+> ppr (bufPos (psBufPos loc)) <+> text "in the file"
@@ -489,7 +489,7 @@ instance Diagnostic PsMessage where
   diagnosticReason  = \case
     PsUnknownMessage m                            -> diagnosticReason m
     PsHeaderMessage  m                            -> psHeaderMessageReason m
-    PsWarnBidirectionalFormatChars{}              -> WarningWithFlag Opt_WarnUnicodeBidirectionalFormatCharacters
+    PsErrBidirectionalFormatChars{}               -> ErrorWithoutFlag
     PsWarnTab{}                                   -> ErrorWithoutFlag
     PsErrOperatorWhitespaceExtConflict{}          -> ErrorWithoutFlag
     PsWarnOperatorWhitespace{}                    -> WarningWithFlag Opt_WarnOperatorWhitespace
@@ -590,7 +590,7 @@ instance Diagnostic PsMessage where
   diagnosticHints = \case
     PsUnknownMessage m                            -> diagnosticHints m
     PsHeaderMessage  m                            -> psHeaderMessageHints m
-    PsWarnBidirectionalFormatChars{}              -> noHints
+    PsErrBidirectionalFormatChars{}               -> noHints
     PsWarnTab{}                                   -> [SuggestUseSpaces]
     PsErrOperatorWhitespaceExtConflict OperatorWhitespaceSymbol_TightInfixDot
                                                   -> [SuggestUseWhitespaceAround "." OperatorWhitespaceOccurrence_TightInfix]

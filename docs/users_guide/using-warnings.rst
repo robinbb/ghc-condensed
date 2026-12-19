@@ -53,7 +53,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wdodgy-foreign-imports`
         * :ghc-flag:`-Wunsupported-llvm-version`
         * :ghc-flag:`-Wmissed-extra-shared-lib`
-        * :ghc-flag:`-Wunicode-bidirectional-format-characters`
         * :ghc-flag:`-Wtype-equality-requires-operators`
         * :ghc-flag:`-Wtype-equality-out-of-scope`
         * :ghc-flag:`-Wbadly-levelled-types`
@@ -1081,22 +1080,6 @@ always recognised.
     :since: 8.8
 
     Does nothing.
-
-.. ghc-flag:: -Wunicode-bidirectional-format-characters
-    :shortdesc: warn about the usage of unicode bidirectional layout override characters
-    :type: dynamic
-    :category:
-
-    :since: 9.0.2
-
-    Explicit unicode bidirectional formatting characters can cause source code
-    to be rendered misleadingly in many viewers. We warn if any such character
-    is present in the source.
-
-    Specifically, the characters disallowed by this warning
-    are those which are a part of the 'Explicit Formatting`
-    category of the `Unicode Bidirectional Character Type Listing
-    <https://www.unicode.org/reports/tr9/#Bidirectional_Character_Types>`_
 
 .. ghc-flag:: -Wtype-equality-out-of-scope
     :shortdesc: warn when type equality ``a ~ b`` is used despite being out of scope

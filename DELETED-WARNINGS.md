@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**60 warning flags deleted.**
+**61 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -1029,6 +1029,23 @@ flag it gives:
 - Notes: The flag was set positively in Hadrian and many cabal files, each
   an unrecognised flag now. A should_fail test is made canonical, since
   the renamer's error would pre-empt its own.
+
+`-Wunicode-bidirectional-format-characters`
+
+- Deleted: 2026-12-18.
+- Now: Error, no flag. A Unicode explicit bidirectional formatting character
+  (U+202A to U+202E, U+2066 to U+2069) anywhere in the text the parser
+  reads, comments and literals included, stops the module before it is
+  parsed.
+- Codes: `PsWarnBidirectionalFormatChars`, renamed
+  `PsErrBidirectionalFormatChars`: GHC-03272, an error.
+- Groups: `-Wdefault`.
+- Files: compiler 6, docs 2, testsuite 2, CLAUDE.md, TODO.md; corpus 1
+  (`lib/strip.rb`).
+- Lines: +82 −41, net +41.
+- Notes: No source in the tree or the corpus held such a character; the
+  check precedes parsing, so a text scan is the record. A literal writes the
+  character as an escape.
 
 ## Changed defaults
 

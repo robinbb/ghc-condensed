@@ -890,7 +890,6 @@ data WarningFlag =
    | Opt_WarnMissingKindSignatures                   -- ^ @since 9.2
    | Opt_WarnMissingPolyKindSignatures               -- ^ @since 9.8
    | Opt_WarnMissingExportedPatternSynonymSignatures -- ^ @since 9.2
-   | Opt_WarnUnicodeBidirectionalFormatCharacters    -- ^ @since 9.0.2
    | Opt_WarnTypeEqualityOutOfScope                  -- ^ @since 9.4
    | Opt_WarnTypeEqualityRequiresOperators           -- ^ @since 9.4
    | Opt_WarnTermVariableCapture                     -- ^ @since 9.8
@@ -958,7 +957,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnOperatorWhitespace                      -> "operator-whitespace" :| []
   Opt_WarnImplicitLift                            -> "implicit-lift" :| []
   Opt_WarnMissingExportedPatternSynonymSignatures -> "missing-exported-pattern-synonym-signatures" :| []
-  Opt_WarnUnicodeBidirectionalFormatCharacters    -> "unicode-bidirectional-format-characters" :| []
   Opt_WarnTypeEqualityOutOfScope                  -> "type-equality-out-of-scope" :| []
   Opt_WarnTypeEqualityRequiresOperators           -> "type-equality-requires-operators" :| []
   Opt_WarnMissingRoleAnnotations                  -> "missing-role-annotations" :| []
@@ -1081,7 +1079,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnUnsupportedLlvmVersion,
         Opt_WarnMissedExtraSharedLib,
         Opt_WarnSpaceAfterBang,
-        Opt_WarnUnicodeBidirectionalFormatCharacters,
         Opt_WarnBadlyLevelledTypes,
         Opt_WarnTypeEqualityRequiresOperators,
         Opt_WarnInconsistentFlags,
@@ -1091,8 +1088,8 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnDeprecatedPragmas,
         Opt_WarnUnrecognisedModifiers,
         Opt_WarnSemaphoreOpenFailure,
-        Opt_WarnTrustworthySafe, -- in -Wall upstream; on by default in this fork since 2026-12-13
-        Opt_WarnUnusedPackages -- on, and an error, by default in this fork; see standardFatalWarnings
+        Opt_WarnTrustworthySafe,
+        Opt_WarnUnusedPackages
       ]
 
 -- | Warnings that are errors unless specified otherwise: @-Wwarn=⟨flag⟩@

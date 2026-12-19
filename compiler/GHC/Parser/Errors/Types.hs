@@ -71,13 +71,18 @@ data PsMessage
     -}
    | PsHeaderMessage !PsHeaderMessage
 
-   {-| PsWarnBidirectionalFormatChars is a warning (controlled by the -Wwarn-bidirectional-format-characters flag)
-   that occurs when unicode bi-directional format characters are found within in a file
+   {-| PsErrBidirectionalFormatChars is an error that occurs when Unicode
+   explicit bidirectional formatting characters (U+202A to U+202E, U+2066 to
+   U+2069) are found anywhere in a file, comments and string literals
+   included, since they can make the source render differently from how it
+   parses.
 
    The 'PsLoc' contains the exact position in the buffer the character occurred, and the
    string contains a description of the character.
+
+   Test case: T20263
    -}
-   | PsWarnBidirectionalFormatChars (NonEmpty (PsLoc, Char, String))
+   | PsErrBidirectionalFormatChars (NonEmpty (PsLoc, Char, String))
 
    {-| PsWarnTab is an error that occurs when tabulations (tabs) are found
        in the code of a file; the
