@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= h(page.title) %> - <%= h(site_title) %></title>
+<link rel="stylesheet" href="<%= page.root %>assets/style.css">
+<link rel="stylesheet" href="<%= page.root %>assets/highlight.css">
+<link rel="alternate" type="text/markdown" href="<%= File.basename(page.path) %>">
+<%- if search -%>
+<link rel="stylesheet" href="<%= page.root %>pagefind/pagefind-ui.css">
+<script src="<%= page.root %>pagefind/pagefind-ui.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  new PagefindUI({ element: '#search', showSubResults: true });
+});
+</script>
+<%- end -%>
+</head>
+<body>
+<header class="site-header">
+<a class="site-title" href="<%= page.root %>index.html"><%= h(site_title) %></a>
+<%- if search -%>
+<div id="search"></div>
+<%- end -%>
+</header>
+<div class="layout">
+<nav class="site-nav" aria-label="Contents">
+<%= nav %>
+</nav>
+<main data-pagefind-body>
+<h1><%= h(page.title) %></h1>
+<%- if page.stub? -%>
+<p class="stub">This page is a stub: it holds the fork's record of the
+change only.</p>
+<%- end -%>
+<%= body %>
+</main>
+<%- unless toc.empty? -%>
+<nav class="toc" aria-label="On this page">
+<h2>On this page</h2>
+<ul>
+<%- toc.each do |id, text| -%>
+<li><a href="#<%= h(id) %>"><%= h(text) %></a></li>
+<%- end -%>
+</ul>
+</nav>
+<%- end -%>
+</div>
+<footer class="site-footer">
+<p><a href="<%= File.basename(page.path) %>">This page as Markdown</a>.
+<%= h(license) %>. <%= h(build_info) %></p>
+<%- unless checked_with.empty? -%>
+<p>Examples checked with: <%= checked_with.map { |v| h(v) }.join('; ') %>.</p>
+<%- end -%>
+</footer>
+</body>
+</html>

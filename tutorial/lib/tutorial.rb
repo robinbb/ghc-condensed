@@ -1,0 +1,321 @@
+# frozen_string_literal: true
+
+# Shared code of the tutorial's scripts (build, check, stubs): the site
+# configuration, the pages with their pandoc ASTs, the examples that the
+# pages define, and the results of the last check.
+
+require 'digest'
+require 'etc'
+require 'json'
+require 'open3'
+require 'shellwords'
+require 'yaml'
+
+Encoding.default_external = Encoding::UTF_8
+Encoding.default_internal = Encoding::UTF_8
+
+module Tutorial
+  ROOT = File.expand_path('..', __dir__)
+  REPO = File.dirname(ROOT)
+  PAGES = File.join(ROOT, 'pages')
+  WORK = File.join(ROOT, '_work')
+  SITE = File.join(ROOT, '_site')
+  RESULTS = File.join(WORK, 'results.json')
+
+  # The compilers that check every example: the attribute that states the
+  # expected verdict, and the name that the pages use.
+  COMPILERS = { 'ghc' => 'GHC', 'fork' => 'ghc-condensed' }.freeze
+
+  class Error < StandardError; end
+
+  module_function
+
+  # Makes a Tutorial::Error end the script with a one-line message and no
+  # backtrace: such an error is a fault in the pages, not in the script.
+  def report_errors(script)
+    at_exit do
+      if $!.is_a?(Error)
+        warn "#{script}: #{$!.message}"
+        exit!(1)
+      end
+    end
+  end
+
+  def config
+    @config ||= YAML.safe_load_file(File.join(ROOT, 'site.yaml'))
+  end
+
+  def pandoc(input, from:, to:, args: [])
+    out, err, status = Open3.capture3('pandoc', '--from', from, '--to', to,
+                                      *args, stdin_data: input)
+    raise Error, "pandoc --from #{from} --to #{to}: #{err}" unless status.success?
+
+    out
+  end
+
+  # Maps the block over the items on up to `jobs` threads, keeping the order.
+  # An exception in a worker is raised again by the join.
+  def parallel_map(items, jobs: Etc.nprocessors, &blk)
+    queue = Queue.new
+    items.each_with_index { |item, i| queue << [item, i] }
+    results = Array.new(items.size)
+    workers = Array.new([[jobs, items.size].min, 1].max) do
+      Thread.new do
+        Thread.current.report_on_exception = false # the join raises it
+        while (job = (queue.pop(true) rescue nil))
+          results[job[1]] = blk.call(job[0])
+        end
+      end
+    end
+    workers.each(&:join)
+    results
+  end
+
+  # -- Pages ---------------------------------------------------------------
+
+  Page = Struct.new(:path, :meta, :ast, :generated, keyword_init: true) do
+    def title = meta.fetch('title')
+    def summary = meta['summary']
+    def stub? = meta['status'] == 'stub'
+    def flag = meta['flag']
+    def root = '../' * path.count('/')
+    def html_path = "#{path.delete_suffix('.md')}.html"
+  end
+
+  FRONT_MATTER = /\A---\n(.*?)\n---\n/m
+
+  def parse_page(path, text, generated: false)
+    m = FRONT_MATTER.match(text) or raise Error, "#{path}: no front matter"
+    meta = YAML.safe_load(m[1]) || {}
+    raise Error, "#{path}: no title in the front matter" unless meta['title']
+
+    Array(meta['codes']).each do |c|
+      raise Error, "#{path}: #{c.inspect} is not a code GHC-nnnnn" unless c.to_s.match?(CODE)
+    end
+    ast = JSON.parse(pandoc(m.post_match, from: 'markdown', to: 'json'))
+    Page.new(path:, meta:, ast:, generated:)
+  end
+
+  def load_pages
+    paths = Dir.glob('**/*.md', base: PAGES).sort
+    parallel_map(paths) { |p| parse_page(p, File.read(File.join(PAGES, p))) }
+  end
+
+  # -- The pandoc AST ------------------------------------------------------
+
+  BLOCKS = %w[Plain Para LineBlock CodeBlock RawBlock BlockQuote OrderedList
+              BulletList DefinitionList Header HorizontalRule Table Figure
+              Div].freeze
+
+  def block?(node) = node.is_a?(Hash) && BLOCKS.include?(node['t'])
+
+  # Yields every node that has a type, in document order (a parent before
+  # its children).
+  def each_node(node, &blk)
+    case node
+    when Array then node.each { |x| each_node(x, &blk) }
+    when Hash
+      blk.call(node) if node.key?('t')
+      each_node(node['c'], &blk) if node.key?('c')
+    end
+  end
+
+  def map_children(node)
+    node.key?('c') ? node.merge('c' => yield(node['c'])) : node
+  end
+
+  # Rebuilds every list of blocks: the block is given each block, its
+  # children already rebuilt, and returns a block or an array of blocks to
+  # put in its place. Leaf blocks are given in document order.
+  def map_blocks(node, &blk)
+    case node
+    when Array
+      if !node.empty? && node.all? { |x| block?(x) }
+        node.flat_map do |b|
+          r = blk.call(map_children(b) { |c| map_blocks(c, &blk) })
+          r.is_a?(Array) ? r : [r]
+        end
+      else
+        node.map { |x| map_blocks(x, &blk) }
+      end
+    when Hash then map_children(node) { |c| map_blocks(c, &blk) }
+    else node
+    end
+  end
+
+  # Rebuilds every node that has a type, children first.
+  def map_nodes(node, &blk)
+    case node
+    when Array then node.map { |x| map_nodes(x, &blk) }
+    when Hash
+      n = map_children(node) { |c| map_nodes(c, &blk) }
+      n.key?('t') ? blk.call(n) : n
+    else node
+    end
+  end
+
+  def text(str)
+    str.split(/( )/).reject(&:empty?).map do |w|
+      w == ' ' ? { 't' => 'Space' } : { 't' => 'Str', 'c' => w }
+    end
+  end
+
+  def code(str) = { 't' => 'Code', 'c' => [['', [], []], str] }
+  def strong(inlines) = { 't' => 'Strong', 'c' => inlines }
+  def link(inlines, url) = { 't' => 'Link', 'c' => [['', [], []], inlines, [url, '']] }
+  def para(inlines) = { 't' => 'Para', 'c' => inlines }
+  def raw_html(str) = { 't' => 'RawBlock', 'c' => ['html', str] }
+
+  def code_block(str, classes = [])
+    { 't' => 'CodeBlock', 'c' => [['', classes, []], str] }
+  end
+
+  def div(blocks, id: '', classes: [])
+    { 't' => 'Div', 'c' => [[id, classes, []], blocks] }
+  end
+
+  # The plain text of inlines.
+  def stringify(node)
+    case node
+    when Array then node.map { |x| stringify(x) }.join
+    when Hash
+      case node['t']
+      when 'Str' then node['c']
+      when 'Space', 'SoftBreak', 'LineBreak' then ' '
+      when 'Code', 'Math', 'RawInline' then node['c'][1]
+      when 'Link', 'Image', 'Span', 'Cite' then stringify(node['c'][1])
+      when 'Quoted' then "\u201c#{stringify(node['c'][1])}\u201d"
+      when 'Note' then ''
+      else stringify(node['c'] || [])
+      end
+    else ''
+    end
+  end
+
+  # -- Examples ------------------------------------------------------------
+
+  CODE = /\AGHC-\d{5}\z/
+  NAME = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
+
+  # An expected verdict: 'ok' or 'fail', and for a failure the diagnostic
+  # codes that the compiler must report (it may report others as well).
+  Expect = Struct.new(:outcome, :codes) do
+    def to_s = codes.empty? ? outcome : "#{outcome}:#{codes.join(',')}"
+  end
+
+  def parse_expect(str, where)
+    case str
+    when 'ok' then Expect.new('ok', [])
+    when 'fail' then Expect.new('fail', [])
+    when /\Afail:(GHC-\d{5}(?:,GHC-\d{5})*)\z/ then Expect.new('fail', $1.split(','))
+    else
+      raise Error, "#{where}: an expectation is ok, fail or " \
+                   "fail:GHC-nnnnn[,GHC-nnnnn...], not #{str.inspect}"
+    end
+  end
+
+  Example = Struct.new(:name, :page, :variants, keyword_init: true)
+
+  # One version of an example (conventionally 'before' or 'after'): its
+  # files, each the concatenation of its blocks, the expected verdicts, and
+  # its code blocks in document order, each with its position among the
+  # page's example blocks.
+  Variant = Struct.new(:name, :files, :expect, :run, :options, :blocks,
+                       keyword_init: true) do
+    def digest = Digest::SHA256.hexdigest(JSON.generate([files.to_a, options, run]))
+    def anchor(example) = "example-#{example}-#{name}"
+    def visible = blocks.reject { |b| b[:hidden] }
+  end
+
+  def default_file(text)
+    m = /^module\s+([A-Z][\w.']*)/.match(text)
+    m ? "#{m[1].tr('.', '/')}.hs" : 'Main.hs'
+  end
+
+  # The examples of all pages, by name. Raises on any inconsistency, so that
+  # check and build agree on what the pages say.
+  def collect_examples(pages)
+    examples = {}
+    pages.each do |page|
+      seq = 0
+      each_node(page.ast['blocks']) do |node|
+        next unless node['t'] == 'CodeBlock'
+
+        (_, classes, kvs), text = node['c']
+        attrs = kvs.to_h
+        next unless attrs.key?('example')
+
+        add_block(examples, page, attrs, classes, text, node, seq)
+        seq += 1
+      end
+    end
+    examples.each_value do |ex|
+      ex.variants.each_value do |v|
+        v.options ||= []
+        missing = COMPILERS.keys - v.expect.keys
+        next if missing.empty?
+
+        raise Error, "#{ex.page}: example #{ex.name}, variant #{v.name}: " \
+                     "no expected verdict for #{missing.join(' or ')}"
+      end
+    end
+    examples
+  end
+
+  def add_block(examples, page, attrs, classes, text, node, seq)
+    name = attrs['example']
+    vname = attrs.fetch('variant', 'main')
+    where = "#{page.path}: example #{name}, variant #{vname}"
+    [name, vname].each do |n|
+      raise Error, "#{where}: #{n.inspect} is not lower-case words joined by hyphens" unless NAME.match?(n)
+    end
+    ex = (examples[name] ||= Example.new(name:, page: page.path, variants: {}))
+    raise Error, "#{where}: the example is already defined in #{ex.page}" unless ex.page == page.path
+
+    v = (ex.variants[vname] ||= Variant.new(name: vname, files: {}, expect: {},
+                                            run: false, options: nil, blocks: []))
+    file = attrs['file'] || default_file(text)
+    raise Error, "#{where}: #{file.inspect} is not a relative path inside the example" if
+      file.start_with?('/') || file.split('/').include?('..')
+
+    v.files[file] = v.files.key?(file) ? "#{v.files[file]}\n#{text}\n" : "#{text}\n"
+    COMPILERS.each_key do |c|
+      next unless attrs.key?(c)
+
+      e = parse_expect(attrs[c], where)
+      raise Error, "#{where}: two different expected verdicts for #{c}" if v.expect[c] && v.expect[c] != e
+
+      v.expect[c] = e
+    end
+    v.run ||= attrs['run'] == 'yes'
+    if attrs.key?('ghc-options')
+      opts = Shellwords.split(attrs['ghc-options'])
+      raise Error, "#{where}: two different ghc-options" if v.options && v.options != opts
+
+      v.options = opts
+    end
+    v.blocks << { seq:, block: node, hidden: classes.include?('hidden') }
+  end
+
+  # -- Results -------------------------------------------------------------
+
+  def load_results
+    File.exist?(RESULTS) ? JSON.parse(File.read(RESULTS)) : { 'examples' => {} }
+  end
+
+  # The variant's recorded result, or nil when none was recorded for its
+  # current text.
+  def result(results, example, variant)
+    r = results.dig('examples', example.name, 'variants', variant.name)
+    r if r && r['digest'] == variant.digest
+  end
+
+  # :pass, :mismatch or :unchecked, for one compiler.
+  def status(results, example, variant, compiler)
+    case result(results, example, variant)&.dig(compiler, 'verdict')
+    when 'pass' then :pass
+    when 'mismatch' then :mismatch
+    else :unchecked
+    end
+  end
+end

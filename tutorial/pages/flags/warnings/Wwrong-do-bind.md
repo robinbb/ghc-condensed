@@ -1,0 +1,22 @@
+---
+title: "-Wwrong-do-bind"
+flag: "-Wwrong-do-bind"
+kind: warning
+status: stub
+summary: >-
+  Deleted warning flag. Now: Error, no flag.
+codes:
+  - GHC-08838
+  - GHC-81995
+---
+
+The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
+root:
+
+- Deleted: 2026-12-13.
+- Now: Error, no flag.
+- Codes: `DsWrongDoBind`: GHC-08838 (a `do` statement discarding an action
+  of the block's own monad, `do { return (return 3); blah }`), an error with
+  the warning's message, checked before GHC-81995 now that both are always
+  on, so the nested shape keeps its own code.
+- Groups: `-Wdefault`.

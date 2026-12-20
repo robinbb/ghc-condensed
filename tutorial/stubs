@@ -1,0 +1,129 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Writes a stub page under pages/flags/ for each language extension and
+# warning flag that DELETED-EXTENSIONS.md and DELETED-WARNINGS.md record,
+# holding the fields of the record that concern a reader. An existing page
+# is left alone, since a stub is rewritten by hand (and then loses
+# `status: stub`); --force rewrites the pages that are still stubs. Run it
+# after a removal adds an entry to either file.
+
+require_relative 'lib/tutorial'
+require 'fileutils'
+require 'optparse'
+
+T = Tutorial
+T.report_errors('stubs')
+
+force = false
+OptionParser.new do |o|
+  o.banner = 'Usage: stubs [--force]'
+  o.on('--force', 'Rewrite the pages that are still stubs') { force = true }
+end.parse!
+
+Entry = Struct.new(:name, :kind, :fields, :source, keyword_init: true)
+
+# The entries of one record file: a line holding only `Name`, then a list of
+# `- Field: value` items whose continuation lines are indented. The `##`
+# headings set the kind of the entries after them.
+def entries(file, kind, headings)
+  list = []
+  current = nil
+  field = nil
+  File.foreach(File.join(T::REPO, file), chomp: true) do |line|
+    if (m = /\A## (.*)\z/.match(line))
+      kind = headings.fetch(m[1]) { raise T::Error, "#{file}: unknown heading #{m[1].inspect}" }
+      current = nil
+    elsif (m = /\A`([^`]+)`\z/.match(line))
+      current = Entry.new(name: m[1], kind:, fields: {}, source: file)
+      list << current
+    elsif current && (m = /\A- ([A-Z][\w-]*): (.*)\z/.match(line))
+      field = m[1]
+      current.fields[field] = m[2]
+    elsif current && field && line.start_with?('  ')
+      current.fields[field] += " #{line.strip}"
+    end
+  end
+  list
+end
+
+extensions = entries('DELETED-EXTENSIONS.md', 'extension', {})
+warnings = entries('DELETED-WARNINGS.md', 'warning',
+                   'Changed defaults' => 'changed-default',
+                   'Deleted warning categories' => 'category')
+
+# The fields a reader needs, in order; the others (Lines, Files) concern the
+# fork's maintenance.
+SHOWN = {
+  'extension' => %w[Category Hard-coded Editions Stability Notes],
+  'warning' => %w[Deleted Now Codes Groups],
+  'changed-default' => %w[Changed Now Codes Groups],
+  'category' => %w[Deleted Now Codes Groups]
+}.freeze
+
+def first_sentence(text)
+  s = text[/\A.*?\.(?=\s|\z)/] || text
+  s.length > 160 ? "#{s[0, 157].rstrip}..." : s
+end
+
+def summary(entry)
+  f = entry.fields
+  case entry.kind
+  when 'extension'
+    state = { 'On' => 'hard-coded on', 'Off' => 'hard-coded off' }[f['Hard-coded'].to_s.delete_suffix('.')]
+    state ? "Deleted language extension, #{state}." : 'Deleted language extension.'
+  when 'warning' then "Deleted warning flag. Now: #{first_sentence(f['Now'].to_s)}"
+  when 'changed-default' then "Default changed. Now: #{first_sentence(f['Now'].to_s)}"
+  else "Deleted warning category. Now: #{first_sentence(f['Now'].to_s)}"
+  end
+end
+
+# The words of a text, a code span with spaces counting as one word, since
+# a line never breaks inside a code span.
+def words_of(text)
+  text.split(' ').each_with_object([]) do |w, words|
+    if words.last&.count('`')&.odd? then words[-1] += " #{w}" else words << w end
+  end
+end
+
+# Wraps the text at 76 columns: the first line begins with `first`, the
+# others with `rest`, each followed by a space before the words.
+def wrap(text, first, rest)
+  lines = []
+  line = +first
+  count = 0
+  words_of(text).each do |word|
+    if count.positive? && line.length + 1 + word.length > 76
+      lines << line
+      line = +rest
+      count = 0
+    end
+    line << " #{word}"
+    count += 1
+  end
+  (lines << line).join("\n")
+end
+
+written = 0
+(extensions + warnings).each do |e|
+  dir = e.kind == 'extension' ? 'extensions' : 'warnings'
+  path = File.join(T::PAGES, 'flags', dir, "#{e.name.delete_prefix('-')}.md")
+  next if File.exist?(path) && !(force && File.read(path).match?(/^status: stub$/))
+
+  codes = e.fields.fetch('Codes', '').scan(/GHC-\d{5}/).uniq
+  front = +"---\ntitle: #{JSON.generate(e.name)}\nflag: #{JSON.generate(e.name)}\n"
+  front << "kind: #{e.kind}\nstatus: stub\nsummary: >-\n#{wrap(summary(e), ' ', ' ')}\n"
+  front << "codes:\n#{codes.map { |c| "  - #{c}" }.join("\n")}\n" unless codes.empty?
+  body = SHOWN.fetch(e.kind).filter_map { |f| wrap("#{f}: #{e.fields[f]}", '-', ' ') if e.fields[f] }
+  FileUtils.mkdir_p(File.dirname(path))
+  File.write(path, <<~MD)
+    #{front}---
+
+    The fork's record of this change, from `#{e.source}` at the fork's
+    root:
+
+    #{body.join("\n")}
+  MD
+  written += 1
+end
+puts "stubs: #{written} pages written, of #{extensions.size} extensions and #{warnings.size} flags recorded."
