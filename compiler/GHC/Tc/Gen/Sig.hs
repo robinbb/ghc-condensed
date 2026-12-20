@@ -9,7 +9,7 @@
 module GHC.Tc.Gen.Sig(
        TcSigInfo(..), TcIdSig(..), TcSigFun,
 
-       isPartialSig, hasCompleteSig, tcSigInfoName, 
+       isPartialSig, hasCompleteSig, tcSigInfoName,
        completeSigPolyId_maybe, isCompleteHsSig,
        lhsSigWcTypeContextSpan, lhsSigTypeContextSpan,
 

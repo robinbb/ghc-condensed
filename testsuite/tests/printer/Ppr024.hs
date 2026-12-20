@@ -22,8 +22,8 @@ x `f` y = x
 g x = x + if True then 1 else 2
 h x = x + 1::Int
 
-{-# SPECIALISe j :: Int -> Int
-                  , Integer -> Integer #-}
+{-# SPECIALISe j :: Int -> Int #-}
+{-# SPECIALISe j :: Integer -> Integer #-}
 
 j n = n + 1
 
