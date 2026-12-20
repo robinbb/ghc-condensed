@@ -79,6 +79,7 @@ import Distribution.Simple.Utils
 import Distribution.System
   ( Platform
   )
+import Distribution.Verbosity (verbosityLevel)
 import Distribution.Version
   ( thisVersion
   )
@@ -182,7 +183,7 @@ getFreezePkgs
     where
       sanityCheck :: [PackageSpecifier UnresolvedSourcePackage] -> IO ()
       sanityCheck pkgSpecifiers = do
-        when (not . null $ [n | n@(NamedPackage _ _) <- pkgSpecifiers]) $
+        unless (null [n | n@(NamedPackage _ _) <- pkgSpecifiers]) $
           dieWithException verbosity UnexpectedNamedPkgSpecifiers
         when (length pkgSpecifiers /= 1) $
           dieWithException verbosity UnexpectedSourcePkgSpecifiers
@@ -234,7 +235,7 @@ planPackages
           . setStrongFlags strongFlags
           . setAllowBootLibInstalls allowBootLibInstalls
           . setOnlyConstrained onlyConstrained
-          . setSolverVerbosity verbosity
+          . setSolverVerbosity (verbosityLevel verbosity)
           . addConstraints
             [ let pkg = pkgSpecifierTarget pkgSpecifier
                   pc =

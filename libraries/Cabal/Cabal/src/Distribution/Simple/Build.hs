@@ -21,6 +21,7 @@ module Distribution.Simple.Build
   ( -- * Build
     build
   , build_setupHooks
+  , buildComponent
 
     -- * Repl
   , repl
@@ -29,6 +30,8 @@ module Distribution.Simple.Build
 
     -- * Build preparation
   , preBuildComponent
+  , runPreBuildHooks
+  , builtinPreBuildHooks
   , AutogenFile (..)
   , AutogenFileContents
   , writeBuiltinAutogenFiles
@@ -47,6 +50,7 @@ module Distribution.Simple.Build
 
 import Distribution.Compat.Prelude
 import Distribution.Utils.Generic
+import Prelude ()
 
 import Distribution.Types.ComponentLocalBuildInfo
 import Distribution.Types.ComponentRequestedSpec
@@ -86,6 +90,7 @@ import Distribution.Simple.BuildPaths
 import Distribution.Simple.BuildTarget
 import Distribution.Simple.BuildToolDepends
 import Distribution.Simple.Configure
+import Distribution.Simple.Errors
 import Distribution.Simple.Flag
 import Distribution.Simple.LocalBuildInfo
 import Distribution.Simple.PreProcess
@@ -99,9 +104,8 @@ import Distribution.Simple.Setup.Common
 import Distribution.Simple.Setup.Config
 import Distribution.Simple.Setup.Repl
 import Distribution.Simple.SetupHooks.Internal
-  ( BuildHooks (..)
-  , BuildingWhat (..)
-  , noBuildHooks
+  ( BuildingWhat (..)
+  , buildingWhatVerbosity
   )
 import qualified Distribution.Simple.SetupHooks.Internal as SetupHooks
 import qualified Distribution.Simple.SetupHooks.Rule as SetupHooks
@@ -121,8 +125,7 @@ import Distribution.Compat.Graph (IsNode (..))
 import Control.Monad
 import qualified Data.ByteString.Lazy as LBS
 import qualified Data.Map as Map
-import Distribution.Simple.Errors
-import System.Directory (doesFileExist, removeFile)
+
 import System.FilePath (takeDirectory)
 
 -- -----------------------------------------------------------------------------
@@ -138,10 +141,17 @@ build
   -> [PPSuffixHandler]
   -- ^ preprocessors to run before compiling
   -> IO ()
-build = build_setupHooks noBuildHooks
+build pkg lbi flags pps =
+  void $ build_setupHooks noHooks defaultVerbosityHandles pkg lbi flags pps
+  where
+    noHooks = (const $ return [], const $ return ())
 
 build_setupHooks
-  :: BuildHooks
+  :: ( SetupHooks.PreBuildComponentInputs -> IO [SetupHooks.MonitorFilePath]
+     , SetupHooks.PostBuildComponentInputs -> IO ()
+     )
+  -- ^ build hooks
+  -> VerbosityHandles
   -> PackageDescription
   -- ^ Mostly information from the .cabal file
   -> LocalBuildInfo
@@ -150,15 +160,20 @@ build_setupHooks
   -- ^ Flags that the user passed to build
   -> [PPSuffixHandler]
   -- ^ preprocessors to run before compiling
-  -> IO ()
+  -> IO [SetupHooks.MonitorFilePath]
 build_setupHooks
-  (BuildHooks{preBuildComponentRules = mbPbcRules, postBuildComponentHook = mbPostBuild})
+  (preBuildHook, postBuildHook)
+  verbHandles
   pkg_descr
   lbi
   flags
   suffixHandlers = do
+    let verbosity = mkVerbosity verbHandles (fromFlag $ buildVerbosity flags)
+        distPref = fromFlag $ buildDistPref flags
     checkSemaphoreSupport verbosity (compiler lbi) flags
+
     targets <- readTargetInfos verbosity pkg_descr lbi (buildTargets flags)
+
     let componentsToBuild = neededTargetsInBuildOrder' pkg_descr lbi (map nodeKey targets)
     info verbosity $
       "Component build order: "
@@ -183,7 +198,7 @@ build_setupHooks
     curDir <- absoluteWorkingDirLBI lbi
 
     -- Now do the actual building
-    (\f -> foldM_ f (installedPkgs lbi) componentsToBuild) $ \index target -> do
+    (mons, _) <- (\f -> foldM f ([], installedPkgs lbi) componentsToBuild) $ \(monsAcc, index) target -> do
       let comp = targetComponent target
           clbi = targetCLBI target
           bi = componentBuildInfo comp
@@ -195,24 +210,14 @@ build_setupHooks
               , withPackageDB = withPackageDB lbi ++ [internalPackageDB]
               , installedPkgs = index
               }
-          runPreBuildHooks :: LocalBuildInfo -> TargetInfo -> IO ()
-          runPreBuildHooks lbi2 tgt =
-            let inputs =
-                  SetupHooks.PreBuildComponentInputs
-                    { SetupHooks.buildingWhat = BuildNormal flags
-                    , SetupHooks.localBuildInfo = lbi2
-                    , SetupHooks.targetInfo = tgt
-                    }
-             in for_ mbPbcRules $ \pbcRules -> do
-                  (ruleFromId, _mons) <- SetupHooks.computeRules verbosity inputs pbcRules
-                  SetupHooks.executeRules verbosity lbi2 tgt ruleFromId
-      preBuildComponent runPreBuildHooks verbosity lbi' target
+          pbci = SetupHooks.PreBuildComponentInputs (BuildNormal flags) lbi' target
+      mons <- preBuildComponent (preBuildHook pbci) verbosity lbi' target
       let numJobs = buildNumJobs flags
       par_strat <-
         toFlag <$> case buildUseSemaphore flags of
           Flag sem_name -> case numJobs of
             Flag{} -> do
-              warn verbosity $ "Ignoring -j due to --semaphore"
+              warn verbosity "Ignoring -j due to --semaphore"
               return $ UseSem sem_name
             NoFlag -> return $ UseSem sem_name
           NoFlag -> return $ case numJobs of
@@ -220,6 +225,7 @@ build_setupHooks
             NoFlag -> Serial
       mb_ipi <-
         buildComponent
+          verbHandles
           flags
           par_strat
           pkg_descr
@@ -234,19 +240,16 @@ build_setupHooks
               , SetupHooks.localBuildInfo = lbi'
               , SetupHooks.targetInfo = target
               }
-      for_ mbPostBuild ($ postBuildInputs)
-      return (maybe index (Index.insert `flip` index) mb_ipi)
+      postBuildHook postBuildInputs
+      return (monsAcc <> mons, maybe index (`Index.insert` index) mb_ipi)
 
-    return ()
-    where
-      distPref = fromFlag (buildDistPref flags)
-      verbosity = fromFlag (buildVerbosity flags)
+    return mons
 
 -- | Check for conditions that would prevent the build from succeeding.
 checkSemaphoreSupport
   :: Verbosity -> Compiler -> BuildFlags -> IO ()
 checkSemaphoreSupport verbosity comp flags = do
-  unless (jsemSupported comp || (isNothing (flagToMaybe (buildUseSemaphore flags)))) $
+  unless (jsemSupported comp || isNothing (flagToMaybe (buildUseSemaphore flags))) $
     dieWithException verbosity CheckSemaphoreSupport
 
 -- | Write available build information for 'LocalBuildInfo' to disk.
@@ -296,10 +299,9 @@ dumpBuildInfo verbosity distPref dumpBuildInfoFlag pkg_descr lbi flags = do
           ++ unlines warns
     LBS.writeFile buildInfoFile buildInfoText
 
-  when (not shouldDumpBuildInfo) $ do
+  unless shouldDumpBuildInfo $
     -- Remove existing build-info.json as it might be outdated now.
-    exists <- doesFileExist buildInfoFile
-    when exists $ removeFile buildInfoFile
+    removeFileForcibly buildInfoFile
   where
     buildInfoFile = interpretSymbolicPathLBI lbi $ buildInfoPref distPref
     shouldDumpBuildInfo = fromFlagOrDefault NoDumpBuildInfo dumpBuildInfoFlag == DumpBuildInfo
@@ -324,11 +326,21 @@ repl
   -- ^ preprocessors to run before compiling
   -> [String]
   -> IO ()
-repl = repl_setupHooks noBuildHooks
+repl pkg lbi flags pps args =
+  void $
+    repl_setupHooks
+      (const $ return [])
+      defaultVerbosityHandles
+      pkg
+      lbi
+      flags
+      pps
+      args
 
 repl_setupHooks
-  :: BuildHooks
-  -- ^ build hook
+  :: (SetupHooks.PreBuildComponentInputs -> IO [SetupHooks.MonitorFilePath])
+  -- ^ pre-build hook
+  -> VerbosityHandles
   -> PackageDescription
   -- ^ Mostly information from the .cabal file
   -> LocalBuildInfo
@@ -338,25 +350,26 @@ repl_setupHooks
   -> [PPSuffixHandler]
   -- ^ preprocessors to run before compiling
   -> [String]
-  -> IO ()
+  -> IO [SetupHooks.MonitorFilePath]
 repl_setupHooks
-  (BuildHooks{preBuildComponentRules = mbPbcRules})
+  preBuildHook
+  verbHandles
   pkg_descr
   lbi
   flags
   suffixHandlers
   args = do
     let distPref = fromFlag (replDistPref flags)
-        verbosity = fromFlag (replVerbosity flags)
+        verbosity = mkVerbosity verbHandles $ fromFlag (replVerbosity flags)
 
     target <-
-      readTargetInfos verbosity pkg_descr lbi args >>= \r -> case r of
+      readTargetInfos verbosity pkg_descr lbi args >>= \case
         -- This seems DEEPLY questionable.
         [] -> case allTargetsInBuildOrder' pkg_descr lbi of
           (target : _) -> return target
-          [] -> dieWithException verbosity $ FailedToDetermineTarget
+          [] -> dieWithException verbosity FailedToDetermineTarget
         [target] -> return target
-        _ -> dieWithException verbosity $ NoMultipleTargets
+        _ -> dieWithException verbosity NoMultipleTargets
     let componentsToBuild = neededTargetsInBuildOrder' pkg_descr lbi [nodeKey target]
     debug verbosity $
       "Component build order: "
@@ -383,27 +396,19 @@ repl_setupHooks
                     (componentBuildInfo comp)
                     (withPrograms lbi')
               }
-        runPreBuildHooks :: LocalBuildInfo -> TargetInfo -> IO ()
-        runPreBuildHooks lbi2 tgt =
-          let inputs =
-                SetupHooks.PreBuildComponentInputs
-                  { SetupHooks.buildingWhat = BuildRepl flags
-                  , SetupHooks.localBuildInfo = lbi2
-                  , SetupHooks.targetInfo = tgt
-                  }
-           in for_ mbPbcRules $ \pbcRules -> do
-                (ruleFromId, _mons) <- SetupHooks.computeRules verbosity inputs pbcRules
-                SetupHooks.executeRules verbosity lbi2 tgt ruleFromId
+        pbci lbi' tgt = SetupHooks.PreBuildComponentInputs (BuildRepl flags) lbi' tgt
 
-    -- build any dependent components
-    sequence_
-      [ do
-        let clbi = targetCLBI subtarget
-            comp = targetComponent subtarget
-        lbi' <- lbiForComponent comp lbi
-        preBuildComponent runPreBuildHooks verbosity lbi' subtarget
+    -- build any dependent components and collect their monitored file paths
+    depMonitors <- fmap concat $ for (safeInit componentsToBuild) $ \subtarget -> do
+      let clbi = targetCLBI subtarget
+          comp = targetComponent subtarget
+      lbi' <- lbiForComponent comp lbi
+      monitors <- preBuildComponent (preBuildHook (pbci lbi' subtarget)) verbosity lbi' subtarget
+
+      _mb_ipi <-
         buildComponent
-          (mempty{buildCommonFlags = mempty{setupVerbosity = toFlag verbosity}})
+          verbHandles
+          (mempty{buildCommonFlags = mempty{setupVerbosity = toFlag $ verbosityFlags verbosity}})
           NoFlag
           pkg_descr
           lbi'
@@ -411,15 +416,20 @@ repl_setupHooks
           comp
           clbi
           distPref
-      | subtarget <- safeInit componentsToBuild
-      ]
+
+      return monitors
 
     -- REPL for target components
     let clbi = targetCLBI target
         comp = targetComponent target
     lbi' <- lbiForComponent comp lbi
-    preBuildComponent runPreBuildHooks verbosity lbi' target
+
+    targetMonitors <-
+      preBuildComponent (preBuildHook (pbci lbi' target)) verbosity lbi' target
+
     replComponent flags verbosity pkg_descr lbi' suffixHandlers comp clbi distPref
+
+    return (depMonitors <> targetMonitors)
 
 -- | Start an interpreter without loading any package files.
 startInterpreter
@@ -436,7 +446,8 @@ startInterpreter verbosity programDb comp platform packageDBs =
     _ -> dieWithException verbosity REPLNotSupported
 
 buildComponent
-  :: BuildFlags
+  :: VerbosityHandles
+  -> BuildFlags
   -> Flag ParStrat
   -> PackageDescription
   -> LocalBuildInfo
@@ -445,13 +456,14 @@ buildComponent
   -> ComponentLocalBuildInfo
   -> SymbolicPath Pkg (Dir Dist)
   -> IO (Maybe InstalledPackageInfo)
-buildComponent flags _ _ _ _ (CTest TestSuite{testInterface = TestSuiteUnsupported tt}) _ _ =
-  dieWithException (fromFlag $ buildVerbosity flags) $
+buildComponent verbHandles flags _ _ _ _ (CTest TestSuite{testInterface = TestSuiteUnsupported tt}) _ _ =
+  dieWithException (mkVerbosity verbHandles $ fromFlag $ buildVerbosity flags) $
     NoSupportBuildingTestSuite tt
-buildComponent flags _ _ _ _ (CBench Benchmark{benchmarkInterface = BenchmarkUnsupported tt}) _ _ =
-  dieWithException (fromFlag $ buildVerbosity flags) $
+buildComponent verbHandles flags _ _ _ _ (CBench Benchmark{benchmarkInterface = BenchmarkUnsupported tt}) _ _ =
+  dieWithException (mkVerbosity verbHandles $ fromFlag $ buildVerbosity flags) $
     NoSupportBuildingBenchMark tt
 buildComponent
+  verbHandles
   flags
   numJobs
   pkg_descr
@@ -468,7 +480,7 @@ buildComponent
   distPref =
     do
       inplaceDir <- absoluteWorkingDirLBI lbi0
-      let verbosity = fromFlag $ buildVerbosity flags
+      let verbosity = mkVerbosity verbHandles $ fromFlag $ buildVerbosity flags
       let (pkg, lib, libClbi, lbi, ipi, exe, exeClbi) =
             testSuiteLibV09AsLibAndExe pkg_descr test clbi lbi0 inplaceDir distPref
       preprocessComponent pkg_descr comp lbi clbi False verbosity suffixHandlers
@@ -482,7 +494,7 @@ buildComponent
         (maybeComponentInstantiatedWith clbi)
       let libbi = libBuildInfo lib
           lib' = lib{libBuildInfo = addSrcDir (addExtraOtherModules libbi generatedExtras) genDir}
-      buildLib flags numJobs pkg lbi lib' libClbi
+      buildLib verbHandles flags numJobs pkg lbi lib' libClbi
       -- NB: need to enable multiple instances here, because on 7.10+
       -- the package name is the same as the library, and we still
       -- want the registration to go through.
@@ -504,6 +516,7 @@ buildComponent
       buildExe verbosity numJobs pkg_descr lbi exe' exeClbi
       return Nothing -- Can't depend on test suite
 buildComponent
+  verbHandles
   flags
   numJobs
   pkg_descr
@@ -513,7 +526,7 @@ buildComponent
   clbi
   distPref =
     do
-      let verbosity = fromFlag $ buildVerbosity flags
+      let verbosity = mkVerbosity verbHandles $ fromFlag $ buildVerbosity flags
       preprocessComponent pkg_descr comp lbi clbi False verbosity suffixHandlers
       extras <- preprocessExtras verbosity comp lbi
       setupMessage'
@@ -532,18 +545,17 @@ buildComponent
                         flip addExtraCmmSources extras $
                           flip addExtraCxxSources extras $
                             flip addExtraCSources extras $
-                              flip addExtraJsSources extras $
-                                libbi
+                              addExtraJsSources libbi extras
                   }
 
-          buildLib flags numJobs pkg_descr lbi lib' clbi
+          buildLib verbHandles flags numJobs pkg_descr lbi lib' clbi
 
           let oneComponentRequested (OneComponentRequestedSpec _) = True
               oneComponentRequested _ = False
           -- Don't register inplace if we're only building a single component;
           -- it's not necessary because there won't be any subsequent builds
           -- that need to tag us
-          if (not (oneComponentRequested (componentEnabledSpec lbi)))
+          if not (oneComponentRequested (componentEnabledSpec lbi))
             then do
               -- Register the library in-place, so exes can depend
               -- on internally defined libraries.
@@ -561,7 +573,7 @@ buildComponent
                     lib'
                     lbi
                     clbi
-              debug verbosity $ "Registering inplace:\n" ++ (IPI.showInstalledPackageInfo installedPkgInfo)
+              debug verbosity $ "Registering inplace:\n" ++ IPI.showInstalledPackageInfo installedPkgInfo
               registerPackage
                 verbosity
                 (compiler lbi)
@@ -595,6 +607,10 @@ buildComponent
               exe' = exe{buildInfo = addExtraCSources ebi extras}
           buildExe verbosity numJobs pkg_descr lbi exe' clbi
           return Nothing
+#if __GLASGOW_HASKELL__ < 811
+-- silence pattern-match warnings prior to GHC 9.0
+        _ -> error "impossible"
+#endif
 
 generateCode
   :: [String]
@@ -606,8 +622,8 @@ generateCode
   -> Verbosity
   -> IO (SymbolicPath Pkg (Dir Source), [ModuleName.ModuleName])
 generateCode codeGens nm pdesc bi lbi clbi verbosity = do
-  when (not . null $ codeGens) $ createDirectoryIfMissingVerbose verbosity True $ i tgtDir
-  (\x -> (tgtDir, x)) . concat <$> mapM go codeGens
+  unless (null codeGens) $ createDirectoryIfMissingVerbose verbosity True $ i tgtDir
+  (tgtDir,) . concat <$> mapM go codeGens
   where
     allLibs = (maybe id (:) $ library pdesc) (subLibraries pdesc)
     dependencyLibs = filter (const True) allLibs -- intersect with componentPackageDeps of clbi
@@ -616,6 +632,7 @@ generateCode codeGens nm pdesc bi lbi clbi verbosity = do
     mbWorkDir = mbWorkDirLBI lbi
     i = interpretSymbolicPath mbWorkDir -- See Note [Symbolic paths] in Distribution.Utils.Path
     tgtDir = buildDir lbi </> makeRelativePathEx (nm' </> nm' ++ "-gen")
+    verbLevel = verbosityLevel verbosity
     go :: String -> IO [ModuleName.ModuleName]
     go codeGenProg =
       fmap fromString . lines
@@ -626,7 +643,7 @@ generateCode codeGens nm pdesc bi lbi clbi verbosity = do
           (withPrograms lbi)
           ( map interpretSymbolicPathCWD (tgtDir : srcDirs)
               ++ ( "--"
-                    : GHC.renderGhcOptions (compiler lbi) (hostPlatform lbi) (GHC.componentGhcOptions verbosity lbi bi clbi tgtDir)
+                    : GHC.renderGhcOptions (compiler lbi) (hostPlatform lbi) (GHC.componentGhcOptions verbLevel lbi bi clbi tgtDir)
                  )
           )
 
@@ -710,7 +727,7 @@ replComponent
     extras <- preprocessExtras verbosity comp lbi
     let libbi = libBuildInfo lib
         lib' = lib{libBuildInfo = libbi{cSources = cSources libbi ++ extras}}
-    replLib replFlags pkg lbi lib' libClbi
+    replLib (verbosityHandles verbosity) replFlags pkg lbi lib' libClbi
 replComponent
   replFlags
   verbosity
@@ -721,29 +738,34 @@ replComponent
   clbi
   _ =
     do
+      let verbHandles = verbosityHandles verbosity
       preprocessComponent pkg_descr comp lbi clbi False verbosity suffixHandlers
       extras <- preprocessExtras verbosity comp lbi
       case comp of
         CLib lib -> do
           let libbi = libBuildInfo lib
               lib' = lib{libBuildInfo = libbi{cSources = cSources libbi ++ extras}}
-          replLib replFlags pkg_descr lbi lib' clbi
+          replLib verbHandles replFlags pkg_descr lbi lib' clbi
         CFLib flib ->
-          replFLib replFlags pkg_descr lbi flib clbi
+          replFLib verbHandles replFlags pkg_descr lbi flib clbi
         CExe exe -> do
           let ebi = buildInfo exe
               exe' = exe{buildInfo = ebi{cSources = cSources ebi ++ extras}}
-          replExe replFlags pkg_descr lbi exe' clbi
+          replExe verbHandles replFlags pkg_descr lbi exe' clbi
         CTest test@TestSuite{testInterface = TestSuiteExeV10{}} -> do
           let exe = testSuiteExeV10AsExe test
           let ebi = buildInfo exe
               exe' = exe{buildInfo = ebi{cSources = cSources ebi ++ extras}}
-          replExe replFlags pkg_descr lbi exe' clbi
+          replExe verbHandles replFlags pkg_descr lbi exe' clbi
         CBench bm@Benchmark{benchmarkInterface = BenchmarkExeV10{}} -> do
           let exe = benchmarkExeV10asExe bm
           let ebi = buildInfo exe
               exe' = exe{buildInfo = ebi{cSources = cSources ebi ++ extras}}
-          replExe replFlags pkg_descr lbi exe' clbi
+          replExe verbHandles replFlags pkg_descr lbi exe' clbi
+#if __GLASGOW_HASKELL__ < 811
+-- silence pattern-match warnings prior to GHC 9.0
+        _ -> error "impossible"
+#endif
 
 ----------------------------------------------------
 -- Shared code for buildComponent and replComponent
@@ -861,13 +883,12 @@ testSuiteLibV09AsLibAndExe
       -- that exposes the relevant test suite library.
       deps =
         (IPI.installedUnitId ipi, mungedId ipi)
-          : ( filter
-                ( \(_, x) ->
-                    let name = prettyShow $ mungedName x
-                     in name == "Cabal" || name == "base"
-                )
-                (componentPackageDeps clbi)
+          : filter
+            ( \(_, x) ->
+                let name = prettyShow $ mungedName x
+                 in name == "Cabal" || name == "base"
             )
+            (componentPackageDeps clbi)
       exeClbi =
         ExeComponentLocalBuildInfo
           { -- TODO: this is a hack, but as long as this is unique
@@ -896,7 +917,7 @@ createInternalPackageDB
 createInternalPackageDB verbosity lbi distPref = do
   existsAlready <- doesPackageDBExist dbPath
   when existsAlready $ deletePackageDB dbPath
-  createPackageDB verbosity (compiler lbi) (withPrograms lbi) False dbPath
+  createPackageDB verbosity (compiler lbi) (withPrograms lbi) dbPath
   return (SpecificPackageDB dbRelPath)
   where
     dbRelPath = internalPackageDBPath lbi distPref
@@ -948,17 +969,18 @@ addInternalBuildTools pwd pkg lbi bi progs =
 -- TODO: build separate libs in separate dirs so that we can build
 -- multiple libs, e.g. for 'LibTest' library-style test suites
 buildLib
-  :: BuildFlags
+  :: VerbosityHandles
+  -> BuildFlags
   -> Flag ParStrat
   -> PackageDescription
   -> LocalBuildInfo
   -> Library
   -> ComponentLocalBuildInfo
   -> IO ()
-buildLib flags numJobs pkg_descr lbi lib clbi =
-  let verbosity = fromFlag $ buildVerbosity flags
+buildLib verbHandles flags numJobs pkg_descr lbi lib clbi =
+  let verbosity = mkVerbosity verbHandles $ fromFlag $ buildVerbosity flags
    in case compilerFlavor (compiler lbi) of
-        GHC -> GHC.buildLib flags numJobs pkg_descr lbi lib clbi
+        GHC -> GHC.buildLib verbHandles flags numJobs pkg_descr lbi lib clbi
         GHCJS -> GHCJS.buildLib verbosity numJobs pkg_descr lbi lib clbi
         UHC -> UHC.buildLib verbosity pkg_descr lbi lib clbi
         _ -> dieWithException verbosity BuildingNotSupportedWithCompiler
@@ -996,33 +1018,35 @@ buildExe verbosity numJobs pkg_descr lbi exe clbi =
     _ -> dieWithException verbosity BuildingNotSupportedWithCompiler
 
 replLib
-  :: ReplFlags
+  :: VerbosityHandles
+  -> ReplFlags
   -> PackageDescription
   -> LocalBuildInfo
   -> Library
   -> ComponentLocalBuildInfo
   -> IO ()
-replLib replFlags pkg_descr lbi lib clbi =
-  let verbosity = fromFlag $ replVerbosity replFlags
+replLib verbHandles replFlags pkg_descr lbi lib clbi =
+  let verbosity = mkVerbosity verbHandles (fromFlag $ replVerbosity replFlags)
       opts = replReplOptions replFlags
    in case compilerFlavor (compiler lbi) of
         -- 'cabal repl' doesn't need to support 'ghc --make -j', so we just pass
         -- NoFlag as the numJobs parameter.
-        GHC -> GHC.replLib replFlags NoFlag pkg_descr lbi lib clbi
+        GHC -> GHC.replLib verbHandles replFlags NoFlag pkg_descr lbi lib clbi
         GHCJS -> GHCJS.replLib (replOptionsFlags opts) verbosity NoFlag pkg_descr lbi lib clbi
         _ -> dieWithException verbosity REPLNotSupported
 
 replExe
-  :: ReplFlags
+  :: VerbosityHandles
+  -> ReplFlags
   -> PackageDescription
   -> LocalBuildInfo
   -> Executable
   -> ComponentLocalBuildInfo
   -> IO ()
-replExe flags pkg_descr lbi exe clbi =
-  let verbosity = fromFlag $ replVerbosity flags
+replExe verbHandles flags pkg_descr lbi exe clbi =
+  let verbosity = mkVerbosity verbHandles $ fromFlag $ replVerbosity flags
    in case compilerFlavor (compiler lbi) of
-        GHC -> GHC.replExe flags NoFlag pkg_descr lbi exe clbi
+        GHC -> GHC.replExe verbHandles flags NoFlag pkg_descr lbi exe clbi
         GHCJS ->
           GHCJS.replExe
             (replOptionsFlags $ replReplOptions flags)
@@ -1035,16 +1059,17 @@ replExe flags pkg_descr lbi exe clbi =
         _ -> dieWithException verbosity REPLNotSupported
 
 replFLib
-  :: ReplFlags
+  :: VerbosityHandles
+  -> ReplFlags
   -> PackageDescription
   -> LocalBuildInfo
   -> ForeignLib
   -> ComponentLocalBuildInfo
   -> IO ()
-replFLib flags pkg_descr lbi exe clbi =
-  let verbosity = fromFlag $ replVerbosity flags
+replFLib verbHandles flags pkg_descr lbi exe clbi =
+  let verbosity = mkVerbosity verbHandles (fromFlag $ replVerbosity flags)
    in case compilerFlavor (compiler lbi) of
-        GHC -> GHC.replFLib flags NoFlag pkg_descr lbi exe clbi
+        GHC -> GHC.replFLib verbHandles flags NoFlag pkg_descr lbi exe clbi
         _ -> dieWithException verbosity REPLNotSupported
 
 -- | Runs 'componentInitialBuildSteps' on every configured component.
@@ -1105,20 +1130,53 @@ componentInitialBuildSteps _distPref pkg_descr lbi clbi verbosity = do
 -- | Creates the autogenerated files for a particular configured component,
 -- and runs the pre-build hook.
 preBuildComponent
-  :: (LocalBuildInfo -> TargetInfo -> IO ())
+  :: IO r
   -- ^ pre-build hook
   -> Verbosity
   -> LocalBuildInfo
   -- ^ Configuration information
   -> TargetInfo
-  -> IO ()
+  -> IO r
 preBuildComponent preBuildHook verbosity lbi tgt = do
   let pkg_descr = localPkgDescr lbi
       clbi = targetCLBI tgt
       compBuildDir = interpretSymbolicPathLBI lbi $ componentBuildDir lbi clbi
   createDirectoryIfMissingVerbose verbosity True compBuildDir
   writeBuiltinAutogenFiles verbosity pkg_descr lbi clbi
-  preBuildHook lbi tgt
+  preBuildHook
+
+-- | Compute and execute 'PreBuildComponentRules', returning the monitored
+-- files declared by the rules.
+runPreBuildHooks
+  :: VerbosityHandles
+  -> SetupHooks.PreBuildComponentInputs
+  -> SetupHooks.PreBuildComponentRules
+  -> IO [SetupHooks.MonitorFilePath]
+runPreBuildHooks
+  verbHandles
+  pbci@( SetupHooks.PreBuildComponentInputs
+          { SetupHooks.buildingWhat = what
+          , SetupHooks.localBuildInfo = lbi
+          , SetupHooks.targetInfo = tgt
+          }
+        )
+  pbcRules = do
+    let verbosity = mkVerbosity verbHandles $ buildingWhatVerbosity what
+    (rules, mons) <- SetupHooks.computeRules verbosity pbci pbcRules
+    SetupHooks.executeRules verbosity lbi tgt rules
+    return mons
+
+-- | Built-in pre-build 'SetupHooks' for a given 'BuildType'.
+builtinPreBuildHooks
+  :: BuildType
+  -> SetupHooks.PreBuildComponentInputs
+  -> IO [SetupHooks.MonitorFilePath]
+builtinPreBuildHooks _ =
+  -- NB: currently there are no built-in pre-build hooks.
+  --
+  -- In the future, we may want to migrate built-in preprocessors (such as
+  -- @hsc2hs@, @alex@, @happy@) to pre-build hooks.
+  const (return [])
 
 -- | Generate and write to disk all built-in autogenerated files
 -- for the specified component. These files will be put in the

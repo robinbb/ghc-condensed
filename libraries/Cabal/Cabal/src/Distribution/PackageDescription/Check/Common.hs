@@ -25,6 +25,7 @@ import Distribution.Compat.NonEmptySet (toNonEmpty)
 import Distribution.Package
 import Distribution.PackageDescription
 import Distribution.PackageDescription.Check.Monad
+import Distribution.Simple.Utils (ordNub)
 import Distribution.Utils.Generic (isAscii)
 import Distribution.Version
 
@@ -60,7 +61,7 @@ type AssocDep = (UnqualComponentName, [Dependency])
 -- be used together with checkPVP. Important: usually “base” or “Cabal”,
 -- as the error is slightly different.
 -- Note that `partitionDeps` will also filter out dependencies which are
--- already present in a inherithed fashion (e.g. an exe which imports the
+-- already present in a inherited fashion (e.g. an exe which imports the
 -- main library will not need to specify upper bounds on shared dependencies,
 -- hence we do not return those).
 --
@@ -79,7 +80,7 @@ partitionDeps ads ns ds = do
     -- shared targets that match
     fads = filter (flip elem dqs . fst) ads
     -- the names of such targets
-    inName = nub $ map fst fads :: [UnqualComponentName]
+    inName = ordNub $ map fst fads :: [UnqualComponentName]
     -- the dependencies of such targets
     inDep = concatMap snd fads :: [Dependency]
 

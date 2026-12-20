@@ -18,7 +18,7 @@ GenericPackageDescription {
     sourceRepos = [],
     synopsis =
     "Package description parser interprets curly braces in the description field",
-    description = concat
+    description = T.concat
       [
         "Here is some C code:\n",
         "\n",
@@ -61,11 +61,11 @@ GenericPackageDescription {
           buildTools = [],
           buildToolDepends = [],
           cppOptions = [],
-          jsppOptions = [],
           asmOptions = [],
           cmmOptions = [],
           ccOptions = [],
           cxxOptions = [],
+          jsppOptions = [],
           ldOptions = [],
           hsc2hsOptions = [],
           pkgconfigDepends = [],
@@ -117,7 +117,6 @@ GenericPackageDescription {
           customFieldsBI = [],
           targetBuildDepends = [],
           mixins = []}},
-      condTreeConstraints = [],
       condTreeComponents = []},
   condSubLibraries = [],
   condForeignLibs = [],

@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE RecordWildCards #-}
@@ -10,6 +11,7 @@ module Distribution.Client.ProjectConfig
   , ProjectConfigToParse (..)
   , ProjectConfigBuildOnly (..)
   , ProjectConfigShared (..)
+  , ProjectConfigSkeleton
   , ProjectConfigProvenance (..)
   , PackageConfig (..)
   , MapLast (..)
@@ -39,6 +41,12 @@ module Distribution.Client.ProjectConfig
   , readSourcePackageCabalFile
   , readSourcePackageCabalFile'
   , CabalFileParseError (..)
+  , readProjectFileSkeleton
+  , ProjectFileParser (..)
+  , readProjectFileSkeletonLegacy
+  , readProjectFileSkeletonParsec
+  , readProjectFileSkeletonFallback
+  , readProjectFileSkeletonCompare
 
     -- * Packages within projects
   , ProjectPackageLocation (..)
@@ -66,10 +74,14 @@ module Distribution.Client.ProjectConfig
   , maxNumFetchJobs
   ) where
 
+import Data.Bifunctor (second)
 import Distribution.Client.Compat.Prelude hiding (empty)
+import Distribution.Parsec.Source
 import Distribution.Simple.Utils
   ( createDirectoryIfMissingVerbose
+  , debug
   , dieWithException
+  , info
   , maybeExit
   , notice
   , noticeDoc
@@ -78,12 +90,14 @@ import Distribution.Simple.Utils
   , warn
   )
 import Text.PrettyPrint (cat, colon, comma, empty, hsep, nest, quotes, render, text, vcat)
+import Prelude ()
 
 import Distribution.Client.Glob
   ( isTrivialRootedGlob
   )
 import Distribution.Client.JobControl
 import Distribution.Client.ProjectConfig.Legacy
+import qualified Distribution.Client.ProjectConfig.Parsec as Parsec
 import Distribution.Client.ProjectConfig.Types
 import Distribution.Client.RebuildMonad
 import Distribution.Client.VCS
@@ -94,6 +108,7 @@ import Distribution.Client.VCS
   , syncSourceRepos
   , validateSourceRepos
   )
+import Distribution.Fields.ParseResult
 
 import Distribution.Client.BuildReports.Types
   ( ReportLevel (..)
@@ -105,9 +120,11 @@ import Distribution.Client.Config
 import Distribution.Client.DistDirLayout
   ( CabalDirLayout (..)
   , DistDirLayout (..)
+  , ProjectFileKey (..)
   , ProjectRoot (..)
   , defaultProjectFile
   )
+import Distribution.Client.Errors.Parser
 import Distribution.Client.GlobalFlags
   ( RepoContext (..)
   , withRepoContext'
@@ -120,7 +137,6 @@ import Distribution.Client.HttpUtils
   , transportCheckHttps
   )
 import Distribution.Client.Types
-import Distribution.Client.Utils.Parsec (renderParseError)
 
 import Distribution.Solver.Types.ConstraintSource
 import Distribution.Solver.Types.PackageConstraint
@@ -152,11 +168,6 @@ import qualified Distribution.Deprecated.ProjectParseUtils as OldParser
   ( ProjectParseResult (..)
   )
 import Distribution.Fields
-  ( PError
-  , PWarning
-  , runParseResult
-  , showPWarning
-  )
 import Distribution.Package
 import Distribution.PackageDescription.Parsec
   ( parseGenericPackageDescription
@@ -204,9 +215,6 @@ import Distribution.Utils.NubList
   ( fromNubList
   )
 import Distribution.Verbosity
-  ( modifyVerbosity
-  , verbose
-  )
 import Distribution.Version
 
 import qualified Codec.Archive.Tar as Tar
@@ -234,8 +242,8 @@ import System.Directory
   , doesFileExist
   , doesPathExist
   , getCurrentDirectory
-  , getDirectoryContents
   , getHomeDirectory
+  , listDirectory
   , pathIsSymbolicLink
   )
 import System.FilePath hiding (combine)
@@ -244,6 +252,7 @@ import System.IO
   , withBinaryFile
   )
 
+import Distribution.Client.ProjectConfig.Import
 import Distribution.Deprecated.ProjectParseUtils (ProjectParseError (..), ProjectParseWarning)
 import Distribution.Solver.Types.ProjectConfigPath
 
@@ -255,7 +264,7 @@ import Distribution.Solver.Types.ProjectConfigPath
 -- 'PackageName'. This returns the configuration that applies to all local
 -- packages plus any package-specific configuration for this package.
 lookupLocalPackageConfig
-  :: (Semigroup a, Monoid a)
+  :: Monoid a
   => (PackageConfig -> a)
   -> ProjectConfig
   -> PackageName
@@ -530,7 +539,7 @@ resolveBuildTimeSettings
       --
       buildSettingLogVerbosity :: Verbosity
       buildSettingLogVerbosity
-        | overrideVerbosity = modifyVerbosity (max verbose) verbosity
+        | overrideVerbosity = modifyVerbosityFlags makeVerbose verbosity
         | otherwise = verbosity
 
       overrideVerbosity :: Bool
@@ -550,7 +559,7 @@ resolveNumJobsSetting
 resolveNumJobsSetting projectConfigUseSemaphore projectConfigNumJobs =
   if fromFlag projectConfigUseSemaphore
     then UseSem (determineNumJobs projectConfigNumJobs)
-    else case (determineNumJobs projectConfigNumJobs) of
+    else case determineNumJobs projectConfigNumJobs of
       1 -> Serial
       n -> NumJobs (Just n)
 
@@ -601,8 +610,7 @@ findProjectRoot verbosity mprojectDir mprojectFile = do
 
           getProjectRootUsability file >>= \case
             ProjectRootUsabilityPresentAndUsable ->
-              uncurry projectRoot
-                =<< first dropTrailingPathSeparator . splitFileName <$> canonicalizePath file
+              uncurry projectRoot . first dropTrailingPathSeparator . splitFileName =<< canonicalizePath file
             ProjectRootUsabilityNotPresent ->
               left (BadProjectRootExplicitFileNotFound file)
             ProjectRootUsabilityPresentAndUnusable ->
@@ -749,35 +757,37 @@ withProjectOrGlobalConfig' with without = do
 -- file if any, plus other global config.
 readProjectConfig
   :: Verbosity
+  -> ProjectFileParser
   -> HttpTransport
   -> Flag Bool
   -- ^ @--ignore-project@
   -> Flag FilePath
   -> DistDirLayout
   -> Rebuild ProjectConfigSkeleton
-readProjectConfig verbosity _ (Flag True) configFileFlag _ = do
+readProjectConfig verbosity _ _ (Flag True) configFileFlag _ = do
   global <- singletonProjectConfigSkeleton <$> readGlobalConfig verbosity configFileFlag
   return (global <> singletonProjectConfigSkeleton defaultImplicitProjectConfig)
-readProjectConfig verbosity httpTransport _ configFileFlag distDirLayout = do
+readProjectConfig verbosity parserOption httpTransport _ configFileFlag distDirLayout = do
   global <- singletonProjectConfigSkeleton <$> readGlobalConfig verbosity configFileFlag
-  local <- readProjectLocalConfigOrDefault verbosity httpTransport distDirLayout
-  freeze <- readProjectLocalFreezeConfig verbosity httpTransport distDirLayout
-  extra <- readProjectLocalExtraConfig verbosity httpTransport distDirLayout
+  local <- readProjectLocalConfigOrDefault verbosity parserOption httpTransport distDirLayout
+  freeze <- readProjectLocalFreezeConfig verbosity parserOption httpTransport distDirLayout
+  extra <- readProjectLocalExtraConfig verbosity parserOption httpTransport distDirLayout
   return (global <> local <> freeze <> extra)
 
 -- | Reads an explicit @cabal.project@ file in the given project root dir,
 -- or returns the default project config for an implicitly defined project.
 readProjectLocalConfigOrDefault
   :: Verbosity
+  -> ProjectFileParser
   -> HttpTransport
   -> DistDirLayout
   -> Rebuild ProjectConfigSkeleton
-readProjectLocalConfigOrDefault verbosity httpTransport distDirLayout = do
-  let projectFile = distProjectFile distDirLayout ""
+readProjectLocalConfigOrDefault verbosity parserOption httpTransport distDirLayout = do
+  let projectFile = distProjectFile distDirLayout ProjectFileKeyMain
   usesExplicitProjectRoot <- liftIO $ doesFileExist projectFile
   if usesExplicitProjectRoot
     then do
-      readProjectFileSkeleton verbosity httpTransport distDirLayout "" "project file"
+      readProjectFileSkeleton parserOption verbosity httpTransport distDirLayout ProjectFileKeyMain
     else do
       monitorFiles [monitorNonExistentFile projectFile]
       return (singletonProjectConfigSkeleton defaultImplicitProjectConfig)
@@ -790,63 +800,211 @@ defaultImplicitProjectConfig =
     , projectConfigProvenance = Set.singleton Implicit
     }
 
+-- | A human readable description of the project file.
+extensionDescription :: ProjectFileKey -> String
+extensionDescription = \case
+  ProjectFileKeyMain -> "project file"
+  ProjectFileKeyLocal -> "project local configuration file"
+  ProjectFileKeyFreeze -> "project freeze file"
+
 -- | Reads a @cabal.project.local@ file in the given project root dir,
 -- or returns empty. This file gets written by @cabal configure@, or in
 -- principle can be edited manually or by other tools.
 readProjectLocalExtraConfig
   :: Verbosity
+  -> ProjectFileParser
   -> HttpTransport
   -> DistDirLayout
   -> Rebuild ProjectConfigSkeleton
-readProjectLocalExtraConfig verbosity httpTransport distDirLayout =
+readProjectLocalExtraConfig verbosity parserOption httpTransport distDirLayout =
   readProjectFileSkeleton
+    parserOption
     verbosity
     httpTransport
     distDirLayout
-    "local"
-    "project local configuration file"
+    ProjectFileKeyLocal
 
 -- | Reads a @cabal.project.freeze@ file in the given project root dir,
 -- or returns empty. This file gets written by @cabal freeze@, or in
 -- principle can be edited manually or by other tools.
 readProjectLocalFreezeConfig
   :: Verbosity
+  -> ProjectFileParser
   -> HttpTransport
   -> DistDirLayout
   -> Rebuild ProjectConfigSkeleton
-readProjectLocalFreezeConfig verbosity httpTransport distDirLayout =
+readProjectLocalFreezeConfig verbosity parserOption httpTransport distDirLayout =
   readProjectFileSkeleton
+    parserOption
     verbosity
     httpTransport
     distDirLayout
-    "freeze"
-    "project freeze file"
+    ProjectFileKeyFreeze
 
 -- | Reads a named extended (with imports and conditionals) config file in the given project root dir, or returns empty.
-readProjectFileSkeleton :: Verbosity -> HttpTransport -> DistDirLayout -> String -> String -> Rebuild ProjectConfigSkeleton
-readProjectFileSkeleton
+-- This function is generic and can be used with the legacy or parsec parser, or a combination of both.
+readProjectFileSkeletonGen :: Verbosity -> HttpTransport -> DistDirLayout -> ProjectFileKey -> (FilePath -> IO ProjectConfigSkeleton) -> Rebuild ProjectConfigSkeleton
+readProjectFileSkeletonGen
   verbosity
-  httpTransport
-  DistDirLayout{distProjectFile, distDownloadSrcDirectory}
-  extensionName
-  extensionDescription = do
-    exists <- liftIO $ doesFileExist extensionFile
-    if exists
-      then do
-        monitorFiles [monitorFileHashed extensionFile]
-        pcs <- liftIO readExtensionFile
-        monitorFiles $ map monitorFileHashed (projectConfigPathRoot <$> projectSkeletonImports pcs)
-        pure pcs
-      else do
-        monitorFiles [monitorNonExistentFile extensionFile]
-        return mempty
+  _
+  DistDirLayout{distProjectFile, distProjectRootDirectory}
+  key
+  parseConfig =
+    do
+      exists <- liftIO $ doesFileExist extensionFile
+      if exists
+        then do
+          monitorLog $ "Monitor existing: " ++ fileWithAbsolute extensionFile
+          monitorFiles [monitorFileHashed extensionFile]
+          pcs <- liftIO $ parseConfig extensionFile
+          let paths =
+                [ currentProjectConfigPath path
+                | (Nothing, path) <- projectSkeletonImports pcs
+                ]
+          for_ paths $ \p -> do
+            monitorLog $ "Monitor imported: " ++ fileWithAbsolute p
+          monitorFiles $ monitorFileHashed <$> paths
+          return pcs
+        else do
+          monitorLog $ "Monitor nonexistent: " ++ fileWithAbsolute extensionFile
+          monitorFiles [monitorNonExistentFile extensionFile]
+          return mempty
     where
-      extensionFile = distProjectFile extensionName
+      monitorLog = liftIO . info verbosity
+      extensionFile = distProjectFile key
 
-      readExtensionFile =
-        reportParseResult verbosity extensionDescription extensionFile
-          =<< parseProject extensionFile distDownloadSrcDirectory httpTransport verbosity . ProjectConfigToParse
-          =<< BS.readFile extensionFile
+      fileWithAbsolute f
+        | isAbsolute f = f
+        | otherwise = f ++ " (" ++ makeAbsolute f ++ ")"
+
+      makeAbsolute f
+        | isAbsolute f = f
+        | otherwise = distProjectRootDirectory </> f
+
+-- There are 3 different variants of the project parsing function.
+-- 1. readProjectFileSkeletonLegacy: always uses the legacy parser
+-- 2. readProjectFileSkeletonParsec: always uses the parsec parser
+-- 3. readProjectFileSkeletonFallback: uses the parsec parser, but if that fails, it falls back to the legacy parser.
+-- 4. readProjectFileSkeletonCompare: Run both parsers, and compare the results to check they are the same.
+--
+--
+-- correspondingly there are two "pure" functions to attempt to parse a project
+-- file using the "legacy" or "parsec" parser.
+--
+-- 1. parseProjectFileSkeletonLegacy: parses a project file using the legacy parser
+-- 2. parseProjectFileSkeletonParsec: parses a project file using the parsec parser
+--
+-- Errors are handled in each case by
+--
+-- 1. reportParseResult: reports legacy parse errors to the user
+-- 2. reportParseResultParsec: reports parsec parse errors to the user
+
+readProjectFileSkeleton :: ProjectFileParser -> Verbosity -> HttpTransport -> DistDirLayout -> ProjectFileKey -> Rebuild ProjectConfigSkeleton
+readProjectFileSkeleton option =
+  case option of
+    LegacyParser -> readProjectFileSkeletonLegacy
+    ParsecParser -> readProjectFileSkeletonParsec
+    FallbackParser -> readProjectFileSkeletonFallback
+    CompareParser -> readProjectFileSkeletonCompare
+
+-- | Read a project file using the legacy parser.
+readProjectFileSkeletonLegacy :: Verbosity -> HttpTransport -> DistDirLayout -> ProjectFileKey -> Rebuild ProjectConfigSkeleton
+readProjectFileSkeletonLegacy verbosity httpTransport distDirLayout key = do
+  readProjectFileSkeletonGen verbosity httpTransport distDirLayout key $ \fp -> do
+    debug verbosity "Reading project file using the legacy parser"
+    parseProjectFileSkeletonLegacy verbosity httpTransport distDirLayout key fp
+      >>= liftIO . reportParseResult verbosity (extensionDescription key) fp
+
+-- | Read a project file using the parsec parser, but if that fails, it falls back to the legacy parser.
+readProjectFileSkeletonFallback :: Verbosity -> HttpTransport -> DistDirLayout -> ProjectFileKey -> Rebuild ProjectConfigSkeleton
+readProjectFileSkeletonFallback verbosity httpTransport distDirLayout key = do
+  readProjectFileSkeletonGen verbosity httpTransport distDirLayout key $ \fp -> do
+    debug verbosity "Reading project file using the fallback parser"
+    (res, bs) <- parseProjectFileSkeletonParsec verbosity httpTransport distDirLayout key fp
+    let (_, pres) = runParseResult res
+    case pres of
+      -- 1. Successful parse with parsec parser, handle the result as normal.
+      Right{} -> liftIO $ reportParseResultParsec verbosity fp bs res
+      -- 2. The parse failed with the parsec parser, fallback to the legacy parser.
+      Left{} -> do
+        lres <- parseProjectFileSkeletonLegacy verbosity httpTransport distDirLayout key fp
+        case lres of
+          -- 3a. The legacy parser worked, but the parsec parser failed!
+          -- Report a warning to the user that this happened.
+          OldParser.ProjectParseOk{} -> do
+            warn verbosity "The new parsec parser failed, but the legacy parser worked. This is unexpected, please report this as a bug.\nThe legacy parser will be removed in the next major version."
+            liftIO $ reportParseResult verbosity (extensionDescription key) fp lres
+          -- 3b. The legacy parser failed as well, report the original error.
+          OldParser.ProjectParseFailed{} -> do
+            liftIO $ reportParseResultParsec verbosity fp bs res
+
+-- | Read a project file using the parsec parser.
+readProjectFileSkeletonParsec :: Verbosity -> HttpTransport -> DistDirLayout -> ProjectFileKey -> Rebuild ProjectConfigSkeleton
+readProjectFileSkeletonParsec verbosity httpTransport distDirLayout key = do
+  readProjectFileSkeletonGen verbosity httpTransport distDirLayout key $ \fp -> do
+    debug verbosity "Reading project file using the parsec parser"
+    (res, bs) <- parseProjectFileSkeletonParsec verbosity httpTransport distDirLayout key fp
+    liftIO $ reportParseResultParsec verbosity fp bs res
+
+readProjectFileSkeletonCompare :: Verbosity -> HttpTransport -> DistDirLayout -> ProjectFileKey -> Rebuild ProjectConfigSkeleton
+readProjectFileSkeletonCompare verbosity httpTransport distDirLayout key = do
+  readProjectFileSkeletonGen verbosity httpTransport distDirLayout key $ \fp -> do
+    debug verbosity "Reading project file using the comparative parser"
+    (pres, bs) <- parseProjectFileSkeletonParsec verbosity httpTransport distDirLayout key fp
+    lres <- parseProjectFileSkeletonLegacy verbosity httpTransport distDirLayout key fp
+    let (_, ppres) = runParseResult pres
+    case (lres, ppres) of
+      -- 1. Both succeed, compare the results
+      (OldParser.ProjectParseOk _ lpcs, Right ppcs) -> do
+        unless (lpcs == ppcs) (dieWithException verbosity $ LegacyAndParsecParseResultsDiffer fp (show lpcs) (show ppcs))
+        liftIO $ reportParseResultParsec verbosity fp bs pres
+      -- 2. The legacy parser failed, but the parsec parser succeeded.
+      -- Report a warning to the user that this happened.
+      (OldParser.ProjectParseFailed{}, Right{}) -> do
+        warn verbosity "The legacy parser failed, but the new parsec parser worked. This is unexpected, please report this as a bug.\nThe legacy parser will be removed in the next major version."
+        liftIO $ reportParseResult verbosity (extensionDescription key) fp lres
+      -- 3. The legacy parser succeeded, but the parsec parser failed.
+      -- Report a warning to the user that this happened.
+      (OldParser.ProjectParseOk{}, Left{}) -> do
+        warn verbosity "The new parsec parser failed, but the legacy parser worked. This is unexpected, please report this as a bug.\nThe legacy parser will be removed in the next major version."
+        liftIO $ reportParseResult verbosity (extensionDescription key) fp lres
+      (OldParser.ProjectParseFailed{}, Left{}) -> do
+        -- 4. Both failed, report the original error. We don't check that the same errors are reported.
+        liftIO $ reportParseResultParsec verbosity fp bs pres
+
+reportParseResultParsec
+  :: Verbosity
+  -> FilePath
+  -> BS.ByteString
+  -> Parsec.ParseResult ProjectFileSource a
+  -> IO a
+reportParseResultParsec verbosity fpath _ pr = do
+  let (warnings, result) = runParseResult pr
+  case result of
+    Right x -> do
+      let sortKey p = (pwarningSource p, pwarningPosition (pwarning p))
+          sortedWarnings = sortBy (comparing sortKey) warnings
+      reportProjectParseWarnings verbosity fpath (map (showPWarningWithSource . fmap renderProjectFileSource) sortedWarnings)
+      return x
+    Left (_, errors) -> do
+      dieWithException verbosity $ ProjectConfigParseFailure $ ProjectConfigParseError errors warnings
+
+-- | Reads a named extended (with imports and conditionals) config file in the given project root dir, or returns empty.
+parseProjectFileSkeletonLegacy :: Verbosity -> HttpTransport -> DistDirLayout -> ProjectFileKey -> FilePath -> IO (OldParser.ProjectParseResult ProjectConfigSkeleton)
+parseProjectFileSkeletonLegacy verbosity httpTransport distDirLayout _ extensionFile = do
+  bs <- BS.readFile extensionFile
+  res <- parseProject extensionFile (distDownloadSrcDirectory distDirLayout) httpTransport verbosity $ ProjectConfigToParse bs
+  case res of
+    x@(OldParser.ProjectParseOk _ skeleton) -> reportDuplicateImports verbosity skeleton >> pure x
+    x@OldParser.ProjectParseFailed{} -> pure x
+
+parseProjectFileSkeletonParsec :: Verbosity -> HttpTransport -> DistDirLayout -> ProjectFileKey -> FilePath -> IO (Parsec.ParseResult ProjectFileSource ProjectConfigSkeleton, BS.ByteString)
+parseProjectFileSkeletonParsec verbosity httpTransport distDirLayout _ extensionFile = do
+  bs <- BS.readFile extensionFile
+  res <- Parsec.parseProject extensionFile (distDownloadSrcDirectory distDirLayout) httpTransport verbosity $ ProjectConfigToParse bs
+  case snd $ runParseResult res of
+    (Right skeleton) -> reportDuplicateImports verbosity skeleton >> pure (res, bs)
+    Left{} -> pure (res, bs)
 
 -- | Render the 'ProjectConfig' format.
 --
@@ -859,12 +1017,12 @@ showProjectConfig =
 -- | Write a @cabal.project.local@ file in the given project root dir.
 writeProjectLocalExtraConfig :: DistDirLayout -> ProjectConfig -> IO ()
 writeProjectLocalExtraConfig DistDirLayout{distProjectFile} =
-  writeProjectConfigFile (distProjectFile "local")
+  writeProjectConfigFile (distProjectFile ProjectFileKeyLocal)
 
 -- | Write a @cabal.project.freeze@ file in the given project root dir.
 writeProjectLocalFreezeConfig :: DistDirLayout -> ProjectConfig -> IO ()
 writeProjectLocalFreezeConfig DistDirLayout{distProjectFile} =
-  writeProjectConfigFile (distProjectFile "freeze")
+  writeProjectConfigFile (distProjectFile ProjectFileKeyFreeze)
 
 -- | Write in the @cabal.project@ format to the given file.
 writeProjectConfigFile :: FilePath -> ProjectConfig -> IO ()
@@ -875,27 +1033,31 @@ writeProjectConfigFile file =
 readGlobalConfig :: Verbosity -> Flag FilePath -> Rebuild ProjectConfig
 readGlobalConfig verbosity configFileFlag = do
   config <- liftIO (loadConfig verbosity configFileFlag)
-  configFile <- liftIO (getConfigFilePath configFileFlag)
+  configFile <- liftIO (getConfigFilePath verbosity configFileFlag)
   monitorFiles [monitorFileHashed configFile]
   return (convertLegacyGlobalConfig config)
 
-reportProjectParseWarnings :: Verbosity -> FilePath -> [ProjectParseWarning] -> IO ()
-reportProjectParseWarnings verbosity projectFile warnings =
-  unless (null warnings) $
-    let msgs =
-          [ OldParser.showPWarning pFilename w
-          | (p, w) <- warnings
-          , let pFilename = fst $ unconsProjectConfigPath p
-          ]
-     in noticeDoc verbosity $
-          vcat
-            [ (text "Warnings found while parsing the project file" <> comma) <+> (text (takeFileName projectFile) <> colon)
-            , cat [nest 1 $ text "-" <+> text m | m <- ordNub msgs]
-            ]
+reportProjectParseWarningsLegacy :: Verbosity -> FilePath -> [ProjectParseWarning] -> IO ()
+reportProjectParseWarningsLegacy verbosity projectFile warnings =
+  let msgs =
+        [ OldParser.showPWarning pFilename w
+        | (p, w) <- warnings
+        , let pFilename = fst $ unconsProjectConfigPath p
+        ]
+   in reportProjectParseWarnings verbosity projectFile msgs
+
+reportProjectParseWarnings :: Verbosity -> FilePath -> [String] -> IO ()
+reportProjectParseWarnings verbosity projectFile msgs =
+  unless (null msgs) $
+    noticeDoc verbosity $
+      vcat
+        [ (text "Warnings found while parsing the project file" <> comma) <+> (text (takeFileName projectFile) <> colon)
+        , cat [nest 1 $ text "-" <+> text m | m <- ordNub msgs]
+        ]
 
 reportParseResult :: Verbosity -> String -> FilePath -> OldParser.ProjectParseResult ProjectConfigSkeleton -> IO ProjectConfigSkeleton
 reportParseResult verbosity _filetype projectFile (OldParser.ProjectParseOk warnings x) = do
-  reportProjectParseWarnings verbosity projectFile warnings
+  reportProjectParseWarningsLegacy verbosity projectFile warnings
   return x
 reportParseResult verbosity filetype projectFile (OldParser.ProjectParseFailed (ProjectParseError snippet rootOrImportee err)) = do
   let (line, msg) = OldParser.locatedErrorMsg err
@@ -904,7 +1066,7 @@ reportParseResult verbosity filetype projectFile (OldParser.ProjectParseFailed (
         maybe
           (projectFile, empty)
           ( \p ->
-              ( fst $ unconsProjectConfigPath p
+              ( currentProjectConfigPath p
               , if isTopLevelConfigPath p then empty else docProjectConfigPath p
               )
           )
@@ -956,7 +1118,7 @@ data BadPackageLocation
 
 data BadPackageLocationMatch
   = BadLocUnexpectedFile String
-  | BadLocNonexistantFile String
+  | BadLocNonexistentFile String
   | BadLocDirNoCabalFile String
   | BadLocDirManyCabalFiles String
   deriving (Show)
@@ -1049,7 +1211,7 @@ renderBadPackageLocationMatch bplm = case bplm of
       ++ "' is not recognised. The "
       ++ "supported file targets are .cabal files, .tar.gz tarballs or package "
       ++ "directories (i.e. directories containing a .cabal file)."
-  BadLocNonexistantFile pkglocstr ->
+  BadLocNonexistentFile pkglocstr ->
     "The package location '" ++ pkglocstr ++ "' does not exist."
   BadLocDirNoCabalFile pkglocstr ->
     "The package directory '"
@@ -1142,28 +1304,29 @@ findProjectPackages
       checkIsFileGlobPackage pkglocstr =
         case simpleParsec pkglocstr of
           Nothing -> return Nothing
-          Just glob -> liftM Just $ do
-            matches <- matchFileGlob glob
-            case matches of
-              []
-                | isJust (isTrivialRootedGlob glob) ->
-                    return
-                      ( Left
-                          ( BadPackageLocationFile
-                              (BadLocNonexistantFile pkglocstr)
-                          )
-                      )
-              [] -> return (Left (BadLocGlobEmptyMatch pkglocstr))
-              _ -> do
-                (failures, pkglocs) <-
-                  partitionEithers
-                    <$> traverse checkFilePackageMatch matches
-                return $! case (failures, pkglocs) of
-                  ([failure], [])
-                    | isJust (isTrivialRootedGlob glob) ->
-                        Left (BadPackageLocationFile failure)
-                  (_, []) -> Left (BadLocGlobBadMatches pkglocstr failures)
-                  _ -> Right pkglocs
+          Just glob ->
+            Just <$> do
+              matches <- matchFileGlob glob
+              case matches of
+                []
+                  | isJust (isTrivialRootedGlob glob) ->
+                      return
+                        ( Left
+                            ( BadPackageLocationFile
+                                (BadLocNonexistentFile pkglocstr)
+                            )
+                        )
+                [] -> return (Left (BadLocGlobEmptyMatch pkglocstr))
+                _ -> do
+                  (failures, pkglocs) <-
+                    partitionEithers
+                      <$> traverse checkFilePackageMatch matches
+                  return $! case (failures, pkglocs) of
+                    ([failure], [])
+                      | isJust (isTrivialRootedGlob glob) ->
+                          Left (BadPackageLocationFile failure)
+                    (_, []) -> Left (BadLocGlobBadMatches pkglocstr failures)
+                    _ -> Right pkglocs
 
       checkIsSingleFilePackage pkglocstr = do
         let filename = distProjectRootDirectory </> pkglocstr
@@ -1217,7 +1380,7 @@ findProjectPackages
             | isFile ->
                 return (Left (BadLocUnexpectedFile pkglocstr))
             | parentDirExists ->
-                return (Left (BadLocNonexistantFile pkglocstr))
+                return (Left (BadLocNonexistentFile pkglocstr))
             | otherwise ->
                 return (Left (BadLocUnexpectedFile pkglocstr))
 
@@ -1386,10 +1549,10 @@ fetchAndReadSourcePackageRemoteTarball
     { distDownloadSrcDirectory
     }
   getTransport
-  tarballUri =
+  tarballUri = do
     -- The tarball download is expensive so we use another layer of file
     -- monitor to avoid it whenever possible.
-    rerunIfChanged verbosity monitor tarballUri $ do
+    r <- rerunIfChanged verbosity monitor tarballUri $ do
       -- Download
       transport <- getTransport
       liftIO $ do
@@ -1403,12 +1566,13 @@ fetchAndReadSourcePackageRemoteTarball
         return ()
 
       -- Read
-      monitorFiles [monitorFile tarballFile]
       let location = RemoteTarballPackage tarballUri tarballFile
       liftIO $
         fmap (mkSpecificSourcePackage location)
           . uncurry (readSourcePackageCabalFile verbosity)
           =<< extractTarballPackageCabalFile tarballFile
+    monitorFiles [monitorFile tarballFile]
+    pure r
     where
       tarballStem :: FilePath
       tarballStem =
@@ -1543,7 +1707,7 @@ syncAndReadSourcePackagesRemoteRepos
               repoPaths
 
           mapGroup :: Ord k => [(k, v)] -> [(k, NonEmpty v)]
-          mapGroup = Map.toList . Map.fromListWith (<>) . map (\(k, v) -> (k, pure v))
+          mapGroup = Map.toList . Map.fromListWith (<>) . map (second pure)
 
           -- The repos in a group are given distinct names by simple enumeration
           -- foo, foo-2, foo-3 etc
@@ -1560,7 +1724,7 @@ syncAndReadSourcePackagesRemoteRepos
         let packageDir :: FilePath
             packageDir = maybe repoPath (repoPath </>) (srpSubdir repo)
 
-        entries <- liftIO $ getDirectoryContents packageDir
+        entries <- liftIO $ listDirectory packageDir
         -- TODO: dcoutts 2018-06-23: wrap exceptions
         case filter (\e -> takeExtension e == ".cabal") entries of
           [] -> liftIO $ throwIO $ NoCabalFileFound packageDir
@@ -1600,43 +1764,6 @@ mkSpecificSourcePackage location pkg =
       , srcpkgDescrOverride = Nothing
       }
 
--- | Errors reported upon failing to parse a @.cabal@ file.
-data CabalFileParseError
-  = CabalFileParseError
-      FilePath
-      -- ^ @.cabal@ file path
-      BS.ByteString
-      -- ^ @.cabal@ file contents
-      (NonEmpty PError)
-      -- ^ errors
-      (Maybe Version)
-      -- ^ We might discover the spec version the package needs
-      [PWarning]
-      -- ^ warnings
-
--- | Manual instance which skips file contents
-instance Show CabalFileParseError where
-  showsPrec d (CabalFileParseError fp _ es mv ws) =
-    showParen (d > 10) $
-      showString "CabalFileParseError"
-        . showChar ' '
-        . showsPrec 11 fp
-        . showChar ' '
-        . showsPrec 11 ("" :: String)
-        . showChar ' '
-        . showsPrec 11 es
-        . showChar ' '
-        . showsPrec 11 mv
-        . showChar ' '
-        . showsPrec 11 ws
-
-instance Exception CabalFileParseError where
-  displayException = renderCabalFileParseError
-
-renderCabalFileParseError :: CabalFileParseError -> String
-renderCabalFileParseError (CabalFileParseError filePath contents errors _ warnings) =
-  renderParseError filePath contents errors warnings
-
 -- | Wrapper for the @.cabal@ file parser. It reports warnings on higher
 -- verbosity levels and throws 'CabalFileParseError' on failure.
 readSourcePackageCabalFile
@@ -1657,10 +1784,10 @@ readSourcePackageCabalFile'
   -> BS.ByteString
   -> IO GenericPackageDescription
 readSourcePackageCabalFile' logWarnings pkgfilename content =
-  case runParseResult (parseGenericPackageDescription content) of
+  case runParseResult (withSource (PCabalFile (pkgfilename, content)) $ parseGenericPackageDescription content) of
     (warnings, Right pkg) -> do
       unless (null warnings) $
-        logWarnings (formatWarnings warnings)
+        logWarnings (formatWarnings . map (fmap renderCabalFileSource) $ warnings)
       return pkg
     (warnings, Left (mspecVersion, errors)) ->
       throwIO $ CabalFileParseError pkgfilename content errors mspecVersion warnings
@@ -1669,7 +1796,7 @@ readSourcePackageCabalFile' logWarnings pkgfilename content =
       "The package description file "
         ++ pkgfilename
         ++ " has warnings: "
-        ++ unlines (map (showPWarning pkgfilename) warnings)
+        ++ unlines (map showPWarningWithSource warnings)
 
 -- | When looking for a package's @.cabal@ file we can find none, or several,
 -- both of which are failures.

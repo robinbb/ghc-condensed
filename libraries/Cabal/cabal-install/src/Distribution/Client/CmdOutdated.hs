@@ -19,6 +19,7 @@ module Distribution.Client.CmdOutdated
 where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import qualified Data.Set as Set
 import Distribution.Client.Config
@@ -262,17 +263,16 @@ outdatedAction flags targetStrings globalFlags =
               deps
               sourcePkgDb
               (ListOutdatedSettings ignorePred minorPred)
-      when (not quiet) $
+      unless quiet $
         showResult verbosity outdatedDeps simpleOutput
-      if exitCode && (not . null $ outdatedDeps)
-        then exitFailure
-        else return ()
+      when (exitCode && (not . null $ outdatedDeps)) exitFailure
   where
     OutdatedFlags{..} = extraFlags flags
     verbosity =
-      if quiet
-        then silent
-        else fromFlagOrDefault normal (setupVerbosity (configCommonFlags (configFlags flags)))
+      mkVerbosity defaultVerbosityHandles $
+        if quiet
+          then silent
+          else fromFlagOrDefault normal (setupVerbosity (configCommonFlags (configFlags flags)))
     freezeFile = fromFlagOrDefault False outdatedFreezeFile
     newFreezeFile = fromFlagOrDefault False outdatedNewFreezeFile
     simpleOutput = fromFlagOrDefault False outdatedSimpleOutput
@@ -280,14 +280,14 @@ outdatedAction flags targetStrings globalFlags =
     exitCode = fromFlagOrDefault quiet outdatedExitCode
     ignorePred =
       let ignoreSet = S.fromList outdatedIgnore
-       in \pkgname -> pkgname `S.member` ignoreSet
+       in (`S.member` ignoreSet)
     minorPred = case outdatedMinor of
       Nothing -> const False
       Just IgnoreMajorVersionBumpsNone -> const False
       Just IgnoreMajorVersionBumpsAll -> const True
       Just (IgnoreMajorVersionBumpsSome pkgs) ->
         let minorSet = S.fromList pkgs
-         in \pkgname -> pkgname `S.member` minorSet
+         in (`S.member` minorSet)
 
 reportOutdatedTargetProblem :: Verbosity -> [TargetProblem'] -> IO a
 reportOutdatedTargetProblem verbosity problems =
@@ -299,7 +299,7 @@ showResult :: Verbosity -> [OutdatedDependency] -> Bool -> IO ()
 showResult verbosity outdatedDeps simpleOutput =
   if not . null $ outdatedDeps
     then do
-      when (not simpleOutput) $
+      unless simpleOutput $
         notice verbosity "Outdated dependencies:"
       if simpleOutput
         then -- Simple output just prints package names, one per line
@@ -321,7 +321,7 @@ showResult verbosity outdatedDeps simpleOutput =
         pkgGroups =
           Map.fromListWith
             (Map.unionWith (++))
-            [ (pkg, (Map.singleton comp [d]))
+            [ (pkg, Map.singleton comp [d])
             | (pkg, comp, d) <- pkgCompDeps
             ]
        in
@@ -395,7 +395,7 @@ type OutdatedDependency = OutdatedDependencyX Version
 -- | Convert a list of 'UserConstraint's to a 'Dependency' list.
 userConstraintsToDependencies :: [(UserConstraint, ConstraintSource)] -> [CandidateOutdatedDependency]
 userConstraintsToDependencies ucnstrs =
-  mapMaybe (\(uc, src) -> fmap (flip mkCandidateOutdatedDependency (ConfigSource src)) (packageConstraintToDependency . userToPackageConstraint $ uc)) ucnstrs
+  mapMaybe (\(uc, src) -> fmap (`mkCandidateOutdatedDependency` ConfigSource src) (packageConstraintToDependency . userToPackageConstraint $ uc)) ucnstrs
 
 -- | Read the list of dependencies from the freeze file.
 depsFromFreezeFile :: Verbosity -> IO [CandidateOutdatedDependency]
@@ -494,7 +494,7 @@ listOutdated deps sourceDb (ListOutdatedSettings ignorePred minorPred) =
 selectPackageTargetsForOutdated
   :: TargetSelector
   -> [AvailableTarget k]
-  -> Either (TargetProblem') [k]
+  -> Either TargetProblem' [k]
 selectPackageTargetsForOutdated targetSelector targets
   -- No targets available at all is an error
   | null targets = Left (TargetProblemNoTargets targetSelector)
@@ -506,7 +506,7 @@ selectPackageTargetsForOutdated targetSelector targets
 selectComponentTargetForOutdated
   :: SubComponentTarget
   -> AvailableTarget k
-  -> Either (TargetProblem') k
+  -> Either TargetProblem' k
 selectComponentTargetForOutdated subtarget target =
   selectComponentTargetBasic subtarget target
 
@@ -522,7 +522,7 @@ depsFromLocalPackages verbosity ctx targetSelectors = do
         selectComponentTargetForOutdated
         (localPackages ctx)
         targetSelectors
-  fmap concat <$> forM (localPackages ctx) $ \pkg -> case pkg of
+  fmap concat <$> forM (localPackages ctx) $ \case
     SpecificSourcePackage pkg' -> do
       -- Find the package in the resolved targets
       let pkgId = packageId pkg'

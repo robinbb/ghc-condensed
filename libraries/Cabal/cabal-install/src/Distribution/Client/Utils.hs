@@ -13,7 +13,6 @@ module Distribution.Client.Utils
   , withExtraPathEnv
   , determineNumJobs
   , numberOfProcessors
-  , removeExistingFile
   , withTempFileName
   , makeAbsoluteToCwd
   , makeRelativeToCwd
@@ -44,6 +43,7 @@ module Distribution.Client.Utils
   ) where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import qualified Control.Exception as Exception
   ( finally
@@ -68,7 +68,7 @@ import Distribution.Client.Errors
 import Distribution.Compat.Environment
 import Distribution.Compat.Time (getModTime)
 import Distribution.Simple.Setup (Flag, data Flag, data NoFlag)
-import Distribution.Simple.Utils (dieWithException, findPackageDesc, noticeNoWrap)
+import Distribution.Simple.Utils (dieWithException, findPackageDesc, noticeNoWrap, removeFileForcibly)
 import Distribution.Utils.Path
   ( CWD
   , FileOrDir (..)
@@ -87,8 +87,7 @@ import System.Directory
   ( canonicalizePath
   , doesDirectoryExist
   , doesFileExist
-  , getDirectoryContents
-  , removeFile
+  , listDirectory
   )
 import qualified System.Directory as Directory
 import System.FilePath
@@ -101,10 +100,13 @@ import System.IO
   )
 import System.IO.Unsafe (unsafePerformIO)
 
+import qualified Data.Set as Set
 import Data.Time (utcToLocalTime)
 import Data.Time.Calendar (toGregorian)
 import Data.Time.Clock.POSIX (getCurrentTime)
 import Data.Time.LocalTime (getCurrentTimeZone, localDay)
+import Distribution.Simple.PackageDescription (readGenericPackageDescription)
+import Distribution.Types.GenericPackageDescription (GenericPackageDescription)
 import GHC.Conc.Sync (getNumProcessors)
 import GHC.IO.Encoding
   ( TextEncoding (TextEncoding)
@@ -116,9 +118,6 @@ import GHC.IO.Encoding.Failure
   )
 import qualified System.Directory as Dir
 import qualified System.IO.Error as IOError
-import qualified Data.Set as Set
-import Distribution.Simple.PackageDescription (readGenericPackageDescription)
-import Distribution.Types.GenericPackageDescription (GenericPackageDescription)
 
 -- | Generic merging utility. For sorted input lists this is a full outer join.
 mergeBy :: forall a b. (a -> b -> Ordering) -> [a] -> [b] -> [MergeResult a b]
@@ -135,26 +134,18 @@ mergeBy cmp = merge
 
 data MergeResult a b = OnlyInLeft a | InBoth a b | OnlyInRight b
 
-duplicates :: Ord a => [a] -> [[a]]
+duplicates :: Ord a => [a] -> [NonEmpty a]
 duplicates = duplicatesBy compare
 
-duplicatesBy :: forall a. (a -> a -> Ordering) -> [a] -> [[a]]
-duplicatesBy cmp = filter moreThanOne . groupBy eq . sortBy cmp
+duplicatesBy :: forall a. (a -> a -> Ordering) -> [a] -> [NonEmpty a]
+duplicatesBy cmp = mapMaybe moreThanOne . groupBy eq . sortBy cmp
   where
     eq :: a -> a -> Bool
     eq a b = case cmp a b of
       EQ -> True
       _ -> False
-    moreThanOne (_ : _ : _) = True
-    moreThanOne _ = False
-
--- | Like 'removeFile', but does not throw an exception when the file does not
--- exist.
-removeExistingFile :: FilePath -> IO ()
-removeExistingFile path = do
-  exists <- doesFileExist path
-  when exists $
-    removeFile path
+    moreThanOne (x : xs@(_ : _)) = Just (x :| xs)
+    moreThanOne _ = Nothing
 
 -- | A variant of 'withTempFile' that only gives us the file name, and while
 -- it will clean up the file afterwards, it's lenient if the file is
@@ -167,7 +158,7 @@ withTempFileName
 withTempFileName tmpDir template action =
   Safe.bracket
     (openTempFile tmpDir template)
-    (\(name, _) -> removeExistingFile name)
+    (\(name, _) -> removeFileForcibly name)
     (\(name, h) -> hClose h >> action name)
 
 -- | Executes the action with an environment variable set to some
@@ -234,6 +225,7 @@ logDirChange l (Just d) m = do
 -- program, so unsafePerformIO is safe here.
 numberOfProcessors :: Int
 numberOfProcessors = unsafePerformIO getNumProcessors
+{-# NOINLINE numberOfProcessors #-}
 
 -- | Determine the number of jobs to use given the value of the '-j' flag.
 determineNumJobs :: Flag (Maybe Int) -> Int
@@ -300,7 +292,7 @@ filePathToByteString p =
     conv :: Word32 -> [Word8] -> [Word8]
     conv w32 rest = b0 : b1 : b2 : b3 : rest
       where
-        b0 = fromIntegral $ w32
+        b0 = fromIntegral w32
         b1 = fromIntegral $ w32 `shiftR` 8
         b2 = fromIntegral $ w32 `shiftR` 16
         b3 = fromIntegral $ w32 `shiftR` 24
@@ -327,16 +319,18 @@ byteStringToFilePath bs
 
 -- | Workaround for the inconsistent behaviour of 'canonicalizePath'. Always
 -- throws an error if the path refers to a non-existent file.
-{- FOURMOLU_DISABLE -}
 tryCanonicalizePath :: FilePath -> IO FilePath
 tryCanonicalizePath path = do
   ret <- canonicalizePath path
   exists <- liftM2 (||) (doesFileExist ret) (Dir.doesDirectoryExist ret)
   unless exists $
-    IOError.ioError $ IOError.mkIOError IOError.doesNotExistErrorType "canonicalizePath"
-                        Nothing (Just ret)
+    IOError.ioError $
+      IOError.mkIOError
+        IOError.doesNotExistErrorType
+        "canonicalizePath"
+        Nothing
+        (Just ret)
   return ret
-{- FOURMOLU_ENABLE -}
 
 -- | A non-throwing wrapper for 'canonicalizePath'. If 'canonicalizePath' throws
 -- an exception, returns the path argument unmodified.
@@ -502,12 +496,9 @@ listFilesInside test dir = ifNotM (test $ dropTrailingPathSeparator dir) (pure [
 listFilesRecursive :: FilePath -> IO [FilePath]
 listFilesRecursive = listFilesInside (const $ pure True)
 
--- | From System.Directory.Extra
---   https://hackage.haskell.org/package/extra-1.7.9
 listContents :: FilePath -> IO [FilePath]
-listContents dir = do
-  xs <- getDirectoryContents dir
-  pure $ sort [dir </> x | x <- xs, not $ all (== '.') x]
+listContents dir =
+  map (dir </>) . sort <$> listDirectory dir
 
 -- | From Control.Monad.Extra
 --   https://hackage.haskell.org/package/extra-1.7.9

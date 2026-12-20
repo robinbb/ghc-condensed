@@ -10,9 +10,6 @@ module Distribution.Client.CmdUpdate
 import Control.Exception
 import Distribution.Client.Compat.Prelude
 
-import Distribution.Client.Compat.Directory
-  ( setModificationTime
-  )
 import Distribution.Client.FetchUtils
   ( downloadIndex
   )
@@ -53,8 +50,6 @@ import Distribution.Client.ProjectOrchestration
 import Distribution.Client.Setup
   ( GlobalFlags
   , RepoContext (..)
-  , UpdateFlags
-  , defaultUpdateFlags
   )
 import Distribution.Client.Types
   ( RemoteRepo (..)
@@ -73,7 +68,11 @@ import Distribution.Simple.Utils
   )
 import Distribution.Verbosity
   ( lessVerbose
+  , modifyVerbosityFlags
   , normal
+  )
+import System.Directory
+  ( setModificationTime
   )
 
 import qualified Data.Maybe as Unsafe (fromJust)
@@ -100,8 +99,7 @@ updateCommand =
     , commandSynopsis = "Updates list of known packages."
     , commandUsage = usageAlternatives "v2-update" ["[FLAGS] [REPOS]"]
     , commandDescription = Just $ \_ ->
-        wrapText $
-          "For all known remote repositories, download the package list."
+        wrapText "For all known remote repositories, download the package list."
     , commandNotes = Just $ \pname ->
         "REPO has the format <repo-id>[,<index-state>] where index-state follows\n"
           ++ "the same format and syntax that is supported by the --index-state flag.\n\n"
@@ -177,7 +175,7 @@ updateAction flags@NixStyleFlags{..} extraArgs globalFlags = do
       unless (null updateRepoRequests) $ do
         let remoteRepoNames = map repoName repos
             unknownRepos =
-              [ r | (UpdateRequest r _) <- updateRepoRequests, not (r `elem` remoteRepoNames)
+              [ r | (UpdateRequest r _) <- updateRepoRequests, r `notElem` remoteRepoNames
               ]
         unless (null unknownRepos) $
           dieWithException verbosity $
@@ -210,7 +208,7 @@ updateAction flags@NixStyleFlags{..} extraArgs globalFlags = do
       unless (null reposToUpdate) $ do
         jobCtrl <- newParallelJobControl (length reposToUpdate)
         traverse_
-          (spawnJob jobCtrl . updateRepo verbosity defaultUpdateFlags repoCtxt)
+          (spawnJob jobCtrl . updateRepo verbosity repoCtxt)
           reposToUpdate
         traverse_ (\_ -> collectJob jobCtrl) reposToUpdate
   where
@@ -218,19 +216,14 @@ updateAction flags@NixStyleFlags{..} extraArgs globalFlags = do
     cliConfig = commandLineFlagsToProjectConfig globalFlags flags mempty -- ClientInstallFlags, not needed here
     globalConfigFlag = projectConfigConfigFile (projectConfigShared cliConfig)
 
-updateRepo
-  :: Verbosity
-  -> UpdateFlags
-  -> RepoContext
-  -> (Repo, RepoIndexState)
-  -> IO ()
-updateRepo verbosity _updateFlags repoCtxt (repo, indexState) = do
-  transport <- repoContextGetTransport repoCtxt
+updateRepo :: Verbosity -> RepoContext -> (Repo, RepoIndexState) -> IO ()
+updateRepo verbosity repoCtxt (repo, indexState) = do
   case repo of
     RepoLocalNoIndex{} -> do
       let index = RepoIndex repoCtxt repo
       updatePackageIndexCacheFile verbosity index
     RepoRemote{..} -> do
+      transport <- repoContextGetTransport repoCtxt
       downloadResult <-
         downloadIndex
           transport
@@ -248,7 +241,7 @@ updateRepo verbosity _updateFlags repoCtxt (repo, indexState) = do
     RepoSecure{} -> repoContextWithSecureRepo repoCtxt repo $ \repoSecure -> do
       let index = RepoIndex repoCtxt repo
       -- NB: This may be a NoTimestamp if we've never updated before
-      current_ts <- currentIndexTimestamp (lessVerbose verbosity) index
+      current_ts <- currentIndexTimestamp (modifyVerbosityFlags lessVerbose verbosity) index
       -- NB: always update the timestamp, even if we didn't actually
       -- download anything
       writeIndexTimestamp index indexState
@@ -280,7 +273,7 @@ updateRepo verbosity _updateFlags repoCtxt (repo, indexState) = do
       -- This resolves indexState (which could be HEAD) into a timestamp
       -- This could be null but should not be, since the above guarantees
       -- we have an updated index.
-      new_ts <- currentIndexTimestamp (lessVerbose verbosity) index
+      new_ts <- currentIndexTimestamp (modifyVerbosityFlags lessVerbose verbosity) index
 
       noticeNoWrap verbosity $
         "The index-state is set to " ++ prettyShow (IndexStateTime new_ts) ++ "."

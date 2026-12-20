@@ -1,15 +1,15 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Distribution.Solver.Modular.Validate (validateTree) where
 
-import Control.Monad ((>>=), (>>))
-
-import Data.List ((++))
+import Data.List (
+                  (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (const, flip, ($), (.))
 import Data.Functor (Functor, (<$>))
-import Control.Monad (Monad(return), (=<<))
+import Control.Monad (Monad((>>), (>>=), return),
+                      (=<<))
 import Control.Applicative (Applicative(pure))
 import Data.Traversable (Traversable(traverse))
 import Data.Eq (Eq((/=), (==)))
@@ -579,7 +579,7 @@ extendRequiredComponents eqpn available = foldM extendSingle
 validateTree :: CompilerInfo -> Index -> Maybe PkgConfigDb -> Tree d c -> Tree d c
 validateTree cinfo idx pkgConfigDb t = runValidate (validate t) VS {
     supportedExt        = maybe (const True) -- if compiler has no list of extensions, we assume everything is supported
-                                (\ es -> let s = S.fromList es in \ x -> S.member x s)
+                                (\ es -> let s = S.fromList es in (`S.member` s))
                                 (compilerInfoExtensions cinfo)
   , supportedLang       = maybe (const True)
                                 (flip L.elem) -- use list lookup because language list is small and no Ord instance

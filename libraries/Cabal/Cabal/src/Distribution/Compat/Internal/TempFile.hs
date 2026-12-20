@@ -15,7 +15,8 @@ import Data.List ((++))
 import Data.Either (Either(Left, Right))
 import Data.Bool (otherwise)
 import Data.Function (($))
-import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Word (Word)
 import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (FilePath, IO)
@@ -23,10 +24,11 @@ import Prelude (Num((+)), ioError)
 
 import Distribution.Compat.Exception
 
+import GHC.IORef (IORef, atomicModifyIORef'_, newIORef)
 import System.FilePath ((</>))
-
 import System.IO (Handle, openBinaryTempFile, openBinaryTempFileWithDefaultPermissions, openTempFile)
 import System.IO.Error (isAlreadyExistsError)
+import System.IO.Unsafe (unsafePerformIO)
 import System.Posix.Internals (c_getpid)
 
 #if defined(mingw32_HOST_OS) || defined(ghcjs_HOST_OS)
@@ -41,17 +43,21 @@ openNewBinaryFile = openBinaryTempFileWithDefaultPermissions
 createTempDirectory :: FilePath -> String -> IO FilePath
 createTempDirectory dir template = do
   pid <- c_getpid
-  findTempName pid
-  where
-    findTempName x = do
-      let relpath = template ++ "-" ++ show x
-          dirpath = dir </> relpath
-      r <- tryIO $ mkPrivateDir dirpath
-      case r of
-        Right _ -> return relpath
-        Left e
-          | isAlreadyExistsError e -> findTempName (x + 1)
-          | otherwise -> ioError e
+  let findTempName = do
+        (counter, _) <- atomicModifyIORef'_ tempDirectoryCounter (+ 1)
+        let relpath = template ++ "-" ++ show pid ++ show counter
+            dirpath = dir </> relpath
+        r <- tryIO $ mkPrivateDir dirpath
+        case r of
+          Right _ -> pure relpath
+          Left e
+            | isAlreadyExistsError e -> findTempName
+            | otherwise -> ioError e
+  findTempName
+
+tempDirectoryCounter :: IORef Word
+tempDirectoryCounter = unsafePerformIO $ newIORef 0
+{-# NOINLINE tempDirectoryCounter #-}
 
 mkPrivateDir :: String -> IO ()
 #if defined(mingw32_HOST_OS) || defined(ghcjs_HOST_OS)

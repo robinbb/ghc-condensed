@@ -1,0 +1,129 @@
+# Revision history for ghc-tags-core
+
+## 1.0.0.0 -- 2026-10-28
+
+- **Breaking**: `getGhcTags` and `hsDeclsToGhcTags` now require a leading
+  `Filter` argument. Pass `RemoveTerms` for the previous behaviour (suppress
+  term/function tags that have a type signature in the same binding group) or
+  `RetainAll` to keep both.
+
+- Respect class exports for associated family instances and defaults, and direct
+  exports of associated families. Name default equations after their family,
+  retaining their left-hand-side location, and check data constructors separately.
+
+- Use class member exports for default methods and instance methods, including
+  instance signatures. Keep nested local bindings private, even when their names
+  match exported methods.
+
+- Classify pattern synonym signatures as type signatures, retaining their type
+  metadata. Suppress pattern definition tags when a signature exists in the same
+  binding group, as for functions, and retain unsigned pattern definitions.
+
+- Add `addQualifiedTags` to retain ordinary tags and add aliases prefixed by
+  their defining module, preserving declaration metadata and module tags.
+
+- Reconcile signatures and definitions within their AST binding groups, keeping
+  unsigned bindings with the same name in other scopes and visiting nested bindings
+  even when the enclosing definition is replaced by its signature.
+
+- Filter redundant type constructors by name and source file, independently of
+  adjacency, then stably sort the surviving tags in the requested output order.
+
+- Filter redundant functions at a signature's source location, retaining its
+  metadata and keeping declarations from different files separate.
+
+- Deduplicate non-streaming tag updates within equal comparison groups using
+  ordered sets, avoiding a quadratic scan across the entire tags file while
+  preserving distinct metadata and tag order.
+
+- Check the parent type or class when marking members as exported through a
+  wildcard export, keeping unrelated constructors, fields and methods private.
+
+- Add recovering ctags and etags parsers that return skipped-line diagnostics
+  alongside valid records, including records after damaged lines or sections.
+  Keep strict file parsers and prevent ctags names and paths spanning lines.
+
+- Match complete module paths when replacing tags, preserving files with matching
+  filename or directory suffixes.
+
+## 0.6.2.0 -- 2026-03-08
+
+- `GHC-9.14` support.
+- `GHC-9.12` support.
+
+## 0.6.1.1 -- 2024-07-21
+
+- `GHC-9.10` support.
+
+## 0.6.1.0 -- 2024-02-11
+
+- `GHC-9.8` support; droppped support of `GHC-{8.10, 9.0, 9.2}`.
+
+## 0.6.0.0 -- 2023-05-01
+
+- `GHC-9.6` support; dropped support of `GHC-8.8`.
+
+## 0.5.0.0
+
+- Removed dependency on `pipes` package, some functionality moved to
+  `ghc-tags-pipes` package.
+
+## 0.4.2.2
+
+- Added `Ord` instances: `TagDefinition`, `TagFields`, `Tag`
+
+## 0.4.2.1
+
+- Changed the `ghc` cabal flag in `ghc-tags-core` into `ghc-lib` flag.
+
+## 0.4.2.0
+
+* Added `ghc` cabal flag, when not set, `ghc-tags-core` will be build with
+  `ghc-lib` instead of `ghc` library.  By default `ghc-tags-core` is built with
+  `ghc` library.
+
+## 0.4.0.0
+
+* Record tags for instance methods.
+* Added instance method tag field which records instance head
+* Changed `Semigroup` instance for `TagFields` (a left biased monoid isomorphic
+  with `Map` monoid instance, rather than the free monoid)
+* Added `Semigroup` instance for `Tag` type (a left biased monoid)
+* Changed `TagKind` type: not indexed by `TAG_KIND`
+* Added `CTagMap` and `ETagMap` with parsers & formatters (for used by
+  `ghc-tag`)
+
+## 0.3.1.1 -- 2022-08-05
+
+* Support `GHC-9.4`
+
+## 0.2.4.0 -- 2020-09-08
+
+* Type family and data type family kind contains all bound type variables (with
+  their kind if they are given)
+* Type family instances: include the resulting type
+* Data type family instances: include the resulting kind
+* Data constructor tags cary the contstructor declaration 
+
+## 0.2.3.0 -- 2020-08-07
+
+* Added `hsDeclsToGhcTags`.
+* Type signatures for class method.
+
+## 0.2.0.0 -- 2020-04-12
+
+* Use `Text` to represent file names; Parsers are using `ByteString` as input
+  rather than `Text`, which allows to normalise `FilePath` when parsing data
+  using `filepath-bytestring` library.
+
+## 0.1.0.0 -- 2020-03-24
+
+* Normalise 'tagFilePath' for tags which are returned by the parsers.
+* Added `GhcTag`, some of the constructor contains type level information which
+  is used to form `CTagFields`.
+* Added ctag [pseudo header](https://docs.ctags.io/en/latest/man/ctags-client-tools.7.html#pseudo-tags) parser
+
+## 0.2.4.1 -- 2021-03-15
+
+* Support `GHC-9.0`
+* vim-plugin: better parser of ghc-pkg output

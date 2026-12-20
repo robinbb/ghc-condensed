@@ -19,6 +19,7 @@ module UnitTests.Distribution.Client.ArbitraryInstances
   ) where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import Data.Char (isLetter)
 import Data.List ((\\))
@@ -108,8 +109,7 @@ instance Arbitrary URI where
 
 instance Arbitrary URIAuth where
   arbitrary =
-    URIAuth
-      <$> pure "" -- no password as this does not roundtrip
+    pure (URIAuth "") -- no password as this does not roundtrip
       <*> arbitraryURIToken
       <*> arbitraryURIPort
 
@@ -147,7 +147,7 @@ instance Arbitrary ShortToken where
   arbitrary =
     ShortToken
       <$> ( shortListOf1 5 (choose ('#', '~'))
-              `suchThat` (all (`notElem` "{}"))
+              `suchThat` all (`notElem` "{}")
               `suchThat` (not . ("[]" `isPrefixOf`))
           )
 
@@ -317,7 +317,7 @@ instance Arbitrary a => Arbitrary (OptionalStanzaMap a) where
   arbitrary = do
     x1 <- arbitrary
     x2 <- arbitrary
-    return $ optStanzaTabulate $ \x -> case x of
+    return $ optStanzaTabulate $ \case
       TestStanzas -> x1
       BenchStanzas -> x2
 
@@ -384,9 +384,8 @@ instance Arbitrary Glob where
       take
         (max 1 sz)
         [ pure GlobDirTrailing
-        , GlobFile <$> (getGlobPieces <$> arbitrary)
-        , GlobDir
-            <$> (getGlobPieces <$> arbitrary)
+        , GlobFile . getGlobPieces <$> arbitrary
+        , (GlobDir . getGlobPieces <$> arbitrary)
             <*> resize (sz `div` 2) arbitrary
         ]
 
@@ -418,6 +417,11 @@ instance Arbitrary GlobPieces where
 mergeLiterals :: [GlobPiece] -> [GlobPiece]
 mergeLiterals (Literal a : Literal b : ps) = mergeLiterals (Literal (a ++ b) : ps)
 mergeLiterals (Union as : ps) = Union (map mergeLiterals as) : mergeLiterals ps
+-- Two consecutive wildcards are semantically equivalent to a single one, but
+-- would syntactically produce a recursive wildcard when pretty-printed, so
+-- whenever we end up generating two or more consecutive wildcards, we merge
+-- them together to avoid this problem.
+mergeLiterals (WildCard : WildCard : ps) = mergeLiterals (WildCard : ps)
 mergeLiterals (p : ps) = p : mergeLiterals ps
 mergeLiterals [] = []
 

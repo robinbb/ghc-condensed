@@ -41,6 +41,16 @@ module GhcWrap
       FileUtils.rm_f(link)
       File.symlink(target, link)
     end
+    # An installed compiler has ghc-pkg-VERSION beside ghc as well, and
+    # doctest's cabal-doctest finds ghc-pkg by that name; Hadrian's bin
+    # directory has the plain name only.
+    version = IO.popen([real, '--numeric-version'], &:read).strip
+    link = File.join(bin, "ghc-pkg-#{version}")
+    target = File.join(File.dirname(real), 'ghc-pkg')
+    unless File.symlink?(link) && File.readlink(link) == target
+      FileUtils.rm_f(link)
+      File.symlink(target, link)
+    end
     wrapper = File.join(bin, 'ghc')
     text = script(real)
     File.write(wrapper, text) unless File.file?(wrapper) && File.read(wrapper) == text

@@ -63,11 +63,11 @@ GenericPackageDescription {
           buildTools = [],
           buildToolDepends = [],
           cppOptions = [],
-          jsppOptions = [],
           asmOptions = [],
           cmmOptions = [],
           ccOptions = [],
           cxxOptions = [],
+          jsppOptions = [],
           ldOptions = [],
           hsc2hsOptions = [],
           pkgconfigDepends = [],
@@ -131,23 +131,6 @@ GenericPackageDescription {
               (OrLaterVersion (mkVersion [0]))
               mainLibSet],
           mixins = []}},
-      condTreeConstraints = [
-        Dependency
-          (PackageName "base")
-          (IntersectVersionRanges
-            (OrLaterVersion
-              (mkVersion [4, 10]))
-            (EarlierVersion
-              (mkVersion [4, 11])))
-          mainLibSet,
-        Dependency
-          (PackageName "containers")
-          (OrLaterVersion (mkVersion [0]))
-          mainLibSet,
-        Dependency
-          (PackageName "ghc-prim")
-          (OrLaterVersion (mkVersion [0]))
-          mainLibSet],
       condTreeComponents = [
         CondBranch {
           condBranchCondition =
@@ -166,11 +149,11 @@ GenericPackageDescription {
                 buildTools = [],
                 buildToolDepends = [],
                 cppOptions = [],
-                jsppOptions = [],
                 asmOptions = [],
                 cmmOptions = [],
                 ccOptions = [],
                 cxxOptions = [],
+                jsppOptions = [],
                 ldOptions = [],
                 hsc2hsOptions = [],
                 pkgconfigDepends = [],
@@ -221,11 +204,6 @@ GenericPackageDescription {
                     (OrLaterVersion (mkVersion [0]))
                     mainLibSet],
                 mixins = []}},
-            condTreeConstraints = [
-              Dependency
-                (PackageName "Win32")
-                (OrLaterVersion (mkVersion [0]))
-                mainLibSet],
             condTreeComponents = []},
           condBranchIfFalse = Nothing}]},
   condSubLibraries = [
@@ -248,11 +226,11 @@ GenericPackageDescription {
             buildTools = [],
             buildToolDepends = [],
             cppOptions = [],
-            jsppOptions = [],
             asmOptions = [],
             cmmOptions = [],
             ccOptions = [],
             cxxOptions = [],
+            jsppOptions = [],
             ldOptions = [],
             hsc2hsOptions = [],
             pkgconfigDepends = [],
@@ -316,23 +294,6 @@ GenericPackageDescription {
                 (OrLaterVersion (mkVersion [0]))
                 mainLibSet],
             mixins = []}},
-        condTreeConstraints = [
-          Dependency
-            (PackageName "base")
-            (IntersectVersionRanges
-              (OrLaterVersion
-                (mkVersion [4, 10]))
-              (EarlierVersion
-                (mkVersion [4, 11])))
-            mainLibSet,
-          Dependency
-            (PackageName "containers")
-            (OrLaterVersion (mkVersion [0]))
-            mainLibSet,
-          Dependency
-            (PackageName "ghc-prim")
-            (OrLaterVersion (mkVersion [0]))
-            mainLibSet],
         condTreeComponents = [
           CondBranch {
             condBranchCondition =
@@ -353,11 +314,11 @@ GenericPackageDescription {
                   buildTools = [],
                   buildToolDepends = [],
                   cppOptions = [],
-                  jsppOptions = [],
                   asmOptions = [],
                   cmmOptions = [],
                   ccOptions = [],
                   cxxOptions = [],
+                  jsppOptions = [],
                   ldOptions = [],
                   hsc2hsOptions = [],
                   pkgconfigDepends = [],
@@ -408,11 +369,6 @@ GenericPackageDescription {
                       (OrLaterVersion (mkVersion [0]))
                       mainLibSet],
                   mixins = []}},
-              condTreeConstraints = [
-                Dependency
-                  (PackageName "Win32")
-                  (OrLaterVersion (mkVersion [0]))
-                  mainLibSet],
               condTreeComponents = []},
             condBranchIfFalse = Nothing}]}],
   condForeignLibs = [],
@@ -432,11 +388,11 @@ GenericPackageDescription {
             buildTools = [],
             buildToolDepends = [],
             cppOptions = [],
-            jsppOptions = [],
             asmOptions = [],
             cmmOptions = [],
             ccOptions = [],
             cxxOptions = [],
+            jsppOptions = [],
             ldOptions = [],
             hsc2hsOptions = [],
             pkgconfigDepends = [],
@@ -500,23 +456,6 @@ GenericPackageDescription {
                 mainLibSet],
             mixins = []},
           testCodeGenerators = []},
-        condTreeConstraints = [
-          Dependency
-            (PackageName "base")
-            (IntersectVersionRanges
-              (OrLaterVersion
-                (mkVersion [4, 10]))
-              (EarlierVersion
-                (mkVersion [4, 11])))
-            mainLibSet,
-          Dependency
-            (PackageName "containers")
-            (OrLaterVersion (mkVersion [0]))
-            mainLibSet,
-          Dependency
-            (PackageName "HUnit")
-            (OrLaterVersion (mkVersion [0]))
-            mainLibSet],
         condTreeComponents = [
           CondBranch {
             condBranchCondition =
@@ -535,11 +474,11 @@ GenericPackageDescription {
                   buildTools = [],
                   buildToolDepends = [],
                   cppOptions = [],
-                  jsppOptions = [],
                   asmOptions = [],
                   cmmOptions = [],
                   ccOptions = [],
                   cxxOptions = [],
+                  jsppOptions = [],
                   ldOptions = [],
                   hsc2hsOptions = [],
                   pkgconfigDepends = [],
@@ -591,11 +530,6 @@ GenericPackageDescription {
                       mainLibSet],
                   mixins = []},
                 testCodeGenerators = []},
-              condTreeConstraints = [
-                Dependency
-                  (PackageName "Win32")
-                  (OrLaterVersion (mkVersion [0]))
-                  mainLibSet],
               condTreeComponents = []},
             condBranchIfFalse = Nothing},
           CondBranch {
@@ -615,11 +549,11 @@ GenericPackageDescription {
                   buildTools = [],
                   buildToolDepends = [],
                   cppOptions = [],
-                  jsppOptions = [],
                   asmOptions = [],
                   cmmOptions = [],
                   ccOptions = [],
                   cxxOptions = [],
+                  jsppOptions = [],
                   ldOptions = [],
                   hsc2hsOptions = [],
                   pkgconfigDepends = [],
@@ -671,11 +605,6 @@ GenericPackageDescription {
                       mainLibSet],
                   mixins = []},
                 testCodeGenerators = []},
-              condTreeConstraints = [
-                Dependency
-                  (PackageName "Win32")
-                  (OrLaterVersion (mkVersion [0]))
-                  mainLibSet],
               condTreeComponents = []},
             condBranchIfFalse = Nothing},
           CondBranch {
@@ -695,11 +624,11 @@ GenericPackageDescription {
                   buildTools = [],
                   buildToolDepends = [],
                   cppOptions = [],
-                  jsppOptions = [],
                   asmOptions = [],
                   cmmOptions = [],
                   ccOptions = [],
                   cxxOptions = [],
+                  jsppOptions = [],
                   ldOptions = [],
                   hsc2hsOptions = [],
                   pkgconfigDepends = [],
@@ -747,7 +676,6 @@ GenericPackageDescription {
                   targetBuildDepends = [],
                   mixins = []},
                 testCodeGenerators = []},
-              condTreeConstraints = [],
               condTreeComponents = []},
             condBranchIfFalse = Nothing}]}],
   condBenchmarks = []}

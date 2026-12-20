@@ -12,6 +12,8 @@ module Packages (
     runGhc, semaphoreCompat, stm, templateHaskell, thLift, thQuasiquoter, terminfo, text, time, timeout,
     transformers, unlit, unix, win32, xhtml,
     lintersCommon, lintNotes, lintCodes, lintCommitMsg, lintSubmoduleRefs, lintWhitespace,
+    cabalInstallPackages, isCabalInstallPackage,
+    http, async, atomicCounter, base16Bytestring, base64Bytestring, cryptohashSha256, directoryOspathStreaming, echo, ed25519, editDistance, hackageSecurity, hashable, network, networkUri, openBrowser, random, regexBase, regexPosix, resolv, safeExceptions, splitmix, tar, thCompat, unorderedContainers, zlib, cabalInstallSolver, hooksExe, cabalInstall, cabalInstallBin,
     ghcPackages, isGhcPackage,
 
     -- * Package information
@@ -43,6 +45,7 @@ ghcPackages =
     , timeout
     , lintersCommon
     , lintNotes, lintCodes, lintCommitMsg, lintSubmoduleRefs, lintWhitespace ]
+    ++ cabalInstallPackages
 
 -- TODO: Optimise by switching to sets of packages.
 isGhcPackage :: Package -> Bool
@@ -135,6 +138,49 @@ unix                = lib  "unix"
 win32               = lib  "Win32"
 xhtml               = lib  "xhtml"
 
+-- | cabal-install, which Hadrian builds into the stage's bin directory, and
+-- the libraries it needs beyond the boot packages (the cabal project's
+-- dependencies, absorbed into libraries/).
+cabalInstallPackages :: [Package]
+cabalInstallPackages = [ http, async, atomicCounter, base16Bytestring, base64Bytestring, cryptohashSha256, directoryOspathStreaming, echo, ed25519, editDistance, hackageSecurity, hashable, network, networkUri, openBrowser, random, regexBase, regexPosix, resolv, safeExceptions, splitmix, tar, thCompat, unorderedContainers, zlib, cabalInstallSolver, hooksExe, cabalInstall, cabalInstallBin ]
+
+-- | Is the package one of cabal-install's, which are built against and
+-- registered in their own package database? See Note [The cabal-install
+-- package database] in "Context".
+isCabalInstallPackage :: Package -> Bool
+isCabalInstallPackage = (`elem` cabalInstallPackages)
+
+http, async, atomicCounter, base16Bytestring, base64Bytestring, cryptohashSha256, directoryOspathStreaming, echo, ed25519, editDistance, hackageSecurity, hashable, network, networkUri, openBrowser, random, regexBase, regexPosix, resolv, safeExceptions, splitmix, tar, thCompat, unorderedContainers, zlib, cabalInstallSolver, hooksExe, cabalInstall, cabalInstallBin :: Package
+http                     = lib  "HTTP"
+async                    = lib  "async"
+atomicCounter            = lib  "atomic-counter"
+base16Bytestring         = lib  "base16-bytestring"
+base64Bytestring         = lib  "base64-bytestring"
+cryptohashSha256         = lib  "cryptohash-sha256"
+directoryOspathStreaming = lib  "directory-ospath-streaming"
+echo                     = lib  "echo"
+ed25519                  = lib  "ed25519"
+editDistance             = lib  "edit-distance"
+hackageSecurity          = lib  "hackage-security"
+hashable                 = lib  "hashable"
+network                  = lib  "network"
+networkUri               = lib  "network-uri"
+openBrowser              = lib  "open-browser"
+random                   = lib  "random"
+regexBase                = lib  "regex-base"
+regexPosix               = lib  "regex-posix"
+resolv                   = lib  "resolv"
+safeExceptions           = lib  "safe-exceptions"
+splitmix                 = lib  "splitmix"
+tar                      = lib  "tar"
+thCompat                 = lib  "th-compat"
+unorderedContainers      = lib  "unordered-containers"
+zlib                     = lib  "zlib"
+cabalInstallSolver       = lib  "cabal-install-solver" `setPath` "libraries/Cabal/cabal-install-solver"
+hooksExe                 = lib  "hooks-exe"       `setPath` "libraries/Cabal/hooks-exe"
+cabalInstall             = lib  "cabal-install"   `setPath` "libraries/Cabal/cabal-install"
+cabalInstallBin          = util "cabal-install-bin"
+
 lintersCommon       = lib     "linters-common"      `setPath` "linters/linters-common"
 lintNotes           = linter  "lint-notes"
 lintCodes           = linter  "lint-codes"
@@ -189,6 +235,7 @@ programBasename package
       | package == ghc          = "ghc"
       | package == ghciWrapper  = "ghci" -- See Note [Hadrian's ghci-wrapper package]
       | package == hpcBin       = "hpc"
+      | package == cabalInstallBin = "cabal"
       | otherwise               = pkgName package
 
 -- | The 'FilePath' to a program executable in a given 'Context'.

@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE RecordWildCards #-}
+{-# LANGUAGE TupleSections #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 -- simplifier goes nuts otherwise
@@ -20,7 +21,6 @@ import Data.Function (id, ($), (.))
 import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
@@ -44,7 +44,6 @@ import System.IO.Unsafe (unsafePerformIO)
 import Distribution.Deprecated.ParseUtils
 import qualified Distribution.Deprecated.ReadP as Parse
 
-import Distribution.Compiler
 import Distribution.Package
 import Distribution.PackageDescription
 import qualified Distribution.Simple.InstallDirs as InstallDirs
@@ -53,7 +52,6 @@ import Distribution.Simple.Program.Types
 import Distribution.Simple.Utils (toUTF8BS)
 import Distribution.System (OS (Windows), buildOS)
 import Distribution.Types.PackageVersionConstraint
-import Distribution.Version
 
 import Distribution.Parsec
 import Distribution.Pretty
@@ -65,7 +63,7 @@ import Distribution.Client.Targets
 import Distribution.Client.Types
 import Distribution.Client.Types.SourceRepo
 import Distribution.Utils.NubList
-import Distribution.Verbosity (silent)
+import Distribution.Verbosity
 
 import Distribution.Solver.Types.ConstraintSource
 import Distribution.Solver.Types.PackageConstraint
@@ -91,16 +89,10 @@ tests =
       , testProperty "buildonly" prop_roundtrip_legacytypes_buildonly
       , testProperty "specific" prop_roundtrip_legacytypes_specific
       ]
-        ++
-        -- a couple tests seem to trigger a RTS fault in ghc-7.6 and older
-        -- unclear why as of yet
-        concat
-          [ [ testProperty "shared" prop_roundtrip_legacytypes_shared
-            , testProperty "local" prop_roundtrip_legacytypes_local
-            , testProperty "all" prop_roundtrip_legacytypes_all
-            ]
-          | not usingGhc76orOlder
-          ]
+        ++ [ testProperty "shared" prop_roundtrip_legacytypes_shared
+           , testProperty "local" prop_roundtrip_legacytypes_local
+           , testProperty "all" prop_roundtrip_legacytypes_all
+           ]
   , testGroup
       "individual parser tests"
       [ testProperty "package location" prop_parsePackageLocationTokenQ
@@ -120,11 +112,6 @@ tests =
   , testGetProjectRootUsability
   , testFindProjectRoot
   ]
-  where
-    usingGhc76orOlder =
-      case buildCompilerId of
-        CompilerId GHC v -> v < mkVersion [7, 7]
-        _ -> False
 
 testGetProjectRootUsability :: TestTree
 testGetProjectRootUsability =
@@ -193,17 +180,17 @@ testFindProjectRoot =
 
     test name wrap projectDir projectFile validate =
       testCaseSteps name $ \step -> fromMaybe id wrap $ do
-        result <- findProjectRoot silent projectDir projectFile
+        result <- findProjectRoot (mkVerbosity defaultVerbosityHandles silent) projectDir projectFile
         _ <- validate result
 
         when (isRight result) $ do
           for_ projectDir $ \path -> do
             step "missing project dir"
-            fails =<< findProjectRoot silent (missing path) projectFile
+            fails =<< findProjectRoot (mkVerbosity defaultVerbosityHandles silent) (missing path) projectFile
 
           for_ projectFile $ \path -> do
             step "missing project file"
-            fails =<< findProjectRoot silent projectDir (missing path)
+            fails =<< findProjectRoot (mkVerbosity defaultVerbosityHandles silent) projectDir (missing path)
 
     cd d = Just (withCurrentDirectory d)
 
@@ -394,7 +381,7 @@ prop_roundtrip_printparse_specific config =
 -- | Helper to parse a given string
 --
 -- Succeeds only if there is a unique complete parse
-runReadP :: Parse.ReadP a a -> String -> Maybe a
+runReadP :: Parse.ReadP a -> String -> Maybe a
 runReadP parser s = case [x | (x, "") <- Parse.readP_to_S parser s] of
   [x'] -> Just x'
   _ -> Nothing
@@ -436,8 +423,7 @@ prop_roundtrip_printparse_RelaxDeps' rdep =
 
 instance Arbitrary ProjectConfig where
   arbitrary =
-    ProjectConfig
-      <$> (map getPackageLocationString <$> arbitrary)
+    (ProjectConfig . map getPackageLocationString <$> arbitrary)
       <*> (map getPackageLocationString <$> arbitrary)
       <*> shortListOf 3 arbitrary
       <*> arbitrary
@@ -476,9 +462,8 @@ instance Arbitrary ProjectConfig where
         , projectConfigProvenance = x6'
         , projectConfigLocalPackages = x7'
         , projectConfigSpecificPackage =
-            ( MapMappend
-                (fmap getNonMEmpty x8')
-            )
+            MapMappend
+              (fmap getNonMEmpty x8')
         , projectConfigAllPackages = x9'
         }
       | ((x0', x1', x2', x3'), (x4', x5', x6', x7', x8', x9')) <-
@@ -624,6 +609,7 @@ instance Arbitrary ProjectConfigShared where
     projectConfigConfigFile <- arbitraryFlag arbitraryShortToken
     projectConfigProjectDir <- arbitraryFlag arbitraryShortToken
     projectConfigProjectFile <- arbitraryFlag arbitraryShortToken
+    projectConfigProjectFileParser <- arbitraryFlag arbitrary
     projectConfigIgnoreProject <- arbitrary
     projectConfigHcFlavor <- arbitrary
     projectConfigHcPath <- arbitraryFlag arbitraryShortToken
@@ -660,7 +646,7 @@ instance Arbitrary ProjectConfigShared where
     where
       arbitraryConstraints :: Gen [(UserConstraint, ConstraintSource)]
       arbitraryConstraints =
-        fmap (\uc -> (uc, projectConfigConstraintSource)) <$> arbitrary
+        fmap (,projectConfigConstraintSource) <$> arbitrary
       fixInstallDirs x = x{InstallDirs.includedir = mempty, InstallDirs.mandir = mempty, InstallDirs.flibdir = mempty}
 
   shrink ProjectConfigShared{..} =
@@ -670,6 +656,7 @@ instance Arbitrary ProjectConfigShared where
         <*> shrinker projectConfigConfigFile
         <*> shrinker projectConfigProjectDir
         <*> shrinker projectConfigProjectFile
+        <*> shrinker projectConfigProjectFileParser
         <*> shrinker projectConfigIgnoreProject
         <*> shrinker projectConfigHcFlavor
         <*> shrinkerAla (fmap NonEmpty) projectConfigHcPath
@@ -704,25 +691,27 @@ instance Arbitrary ProjectConfigShared where
         <*> shrinker projectConfigMultiRepl
     where
       preShrink_Constraints = map fst
-      postShrink_Constraints = map (\uc -> (uc, projectConfigConstraintSource))
+      postShrink_Constraints = map (,projectConfigConstraintSource)
 
 projectConfigConstraintSource :: ConstraintSource
 projectConfigConstraintSource = ConstraintSourceProjectConfig nullProjectConfigPath
+
+instance Arbitrary ProjectFileParser where
+  arbitrary = elements [ParsecParser, LegacyParser, FallbackParser, CompareParser]
 
 instance Arbitrary ProjectConfigProvenance where
   arbitrary = elements [Implicit, Explicit (ProjectConfigPath $ "cabal.project" :| [])]
 
 instance Arbitrary PackageConfig where
   arbitrary =
-    PackageConfig
-      <$> ( MapLast . Map.fromList
-              <$> shortListOf
-                10
-                ( (,)
-                    <$> arbitraryProgramName
-                    <*> arbitraryShortToken
-                )
+    ( PackageConfig . MapLast . Map.fromList
+        <$> shortListOf
+          10
+          ( (,)
+              <$> arbitraryProgramName
+              <*> arbitraryShortToken
           )
+    )
       <*> ( MapMappend . Map.fromList
               <$> shortListOf
                 10
@@ -732,6 +721,7 @@ instance Arbitrary PackageConfig where
                 )
           )
       <*> (toNubList <$> listOf arbitraryShortToken)
+      <*> arbitrary
       <*> arbitrary
       <*> arbitrary
       <*> arbitrary
@@ -797,7 +787,7 @@ instance Arbitrary PackageConfig where
       arbitraryProgramName =
         elements
           [ programName prog
-          | (prog, _) <- knownPrograms (defaultProgramDb)
+          | (prog, _) <- knownPrograms defaultProgramDb
           ]
 
   shrink
@@ -809,6 +799,7 @@ instance Arbitrary PackageConfig where
       , packageConfigVanillaLib = x04
       , packageConfigSharedLib = x05
       , packageConfigStaticLib = x42
+      , packageConfigBytecodeLib = x43
       , packageConfigDynExe = x06
       , packageConfigFullyStaticExe = x50
       , packageConfigProf = x07
@@ -848,7 +839,7 @@ instance Arbitrary PackageConfig where
       , packageConfigHaddockInternal = x36
       , packageConfigHaddockCss = x37
       , packageConfigHaddockLinkedSource = x38
-      , packageConfigHaddockQuickJump = x43
+      , packageConfigHaddockQuickJump = x59
       , packageConfigHaddockHscolourCss = x39
       , packageConfigHaddockContents = x40
       , packageConfigHaddockForHackage = x41
@@ -874,6 +865,7 @@ instance Arbitrary PackageConfig where
         , packageConfigVanillaLib = x04'
         , packageConfigSharedLib = x05'
         , packageConfigStaticLib = x42'
+        , packageConfigBytecodeLib = x43'
         , packageConfigDynExe = x06'
         , packageConfigFullyStaticExe = x50'
         , packageConfigProf = x07'
@@ -913,7 +905,7 @@ instance Arbitrary PackageConfig where
         , packageConfigHaddockInternal = x36'
         , packageConfigHaddockCss = fmap getNonEmpty x37'
         , packageConfigHaddockLinkedSource = x38'
-        , packageConfigHaddockQuickJump = x43'
+        , packageConfigHaddockQuickJump = x59'
         , packageConfigHaddockHscolourCss = fmap getNonEmpty x39'
         , packageConfigHaddockContents = x40'
         , packageConfigHaddockForHackage = x41'
@@ -932,14 +924,14 @@ instance Arbitrary PackageConfig where
         , packageConfigBenchmarkOptions = x52'
         }
       | ( ( (x00', x01', x02', x03', x04')
-            , (x05', x42', x06', x50', x07', x08', x08_1', x09')
+            , (x05', x42', x43', x06', x50', x07', x08', x08_1', x09')
             , (x10', x11', x12', x13', x14')
             , (x15', x16', x53', x17', x18', x19')
             )
           , ( (x20', x20_1', x21', x22', x23', x24')
               , (x25', x26', x27', x27_1', x28', x29')
               , (x30', x31', x32', (x33', x33_1'), x34')
-              , (x35', x36', x37', x38', x43', x39')
+              , (x35', x36', x37', x38', x59', x39')
               , (x40', x41')
               , (x44', x45', x46', x47', x48', x49', x51', x52', x54', x55')
               , x56'
@@ -950,7 +942,7 @@ instance Arbitrary PackageConfig where
           shrink
             (
               ( (preShrink_Paths x00, preShrink_Args x01, x02, x03, x04)
-              , (x05, x42, x06, x50, x07, x08, x08_1, x09)
+              , (x05, x42, x43, x06, x50, x07, x08, x08_1, x09)
               , (x10, x11, map NonEmpty x12, x13, x14)
               ,
                 ( x15
@@ -965,7 +957,7 @@ instance Arbitrary PackageConfig where
               ( (x20, x20_1, x21, x22, x23, x24)
               , (x25, x26, x27, x27_1, x28, x29)
               , (x30, x31, x32, (x33, x33_1), x34)
-              , (x35, x36, fmap NonEmpty x37, x38, x43, fmap NonEmpty x39)
+              , (x35, x36, fmap NonEmpty x37, x38, x59, fmap NonEmpty x39)
               , (x40, x41)
               , (x44, x45, x46, x47, x48, x49, x51, x52, x54, x55)
               , x56

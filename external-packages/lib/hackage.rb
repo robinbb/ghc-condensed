@@ -20,6 +20,11 @@ module Hackage
     ghc-platform ghc-toolchain template-haskell-lift
     template-haskell-quasiquoter Win32 haddock-api haddock-library
     libffi-clib system-cxx-std-lib
+    HTTP async atomic-counter base16-bytestring base64-bytestring
+    cryptohash-sha256 directory-ospath-streaming echo ed25519 edit-distance
+    hackage-security hashable network network-uri open-browser random
+    regex-base regex-posix resolv safe-exceptions splitmix tar th-compat
+    unordered-containers zlib cabal-install cabal-install-solver hooks-exe
   ].to_set.freeze
 
   # Test dependencies that use the GHC API and break on development

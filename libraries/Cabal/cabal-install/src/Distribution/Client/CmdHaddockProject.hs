@@ -105,7 +105,9 @@ import Distribution.Types.UnitId (unUnitId)
 import Distribution.Types.Version (mkVersion)
 import Distribution.Types.VersionRange (orLaterVersion)
 import Distribution.Verbosity as Verbosity
-  ( normal
+  ( defaultVerbosityHandles
+  , mkVerbosity
+  , normal
   )
 
 import Distribution.Client.Errors
@@ -212,120 +214,121 @@ haddockProjectAction flags _extraArgs globalFlags = do
       -- Copy haddocks to the destination folder
       --
 
-      packageInfos <- fmap (nub . concat) $ for pkgs $ \pkg ->
-        case pkg of
-          Left package | localStyle -> do
-            let packageName = unPackageName (pkgName $ sourcePackageId package)
-                destDir = outputDir </> packageName
-            fmap catMaybes $ for (haddockInterfaces package) $ \interfacePath -> do
-              let docDir = takeDirectory interfacePath
-              a <- doesFileExist interfacePath
-              case a of
-                True -> do
-                  copyDirectoryRecursive verbosity docDir destDir
-                  return $ Just $ Right (packageName, interfacePath, Hidden)
-                False -> return Nothing
-          Left _ -> return []
-          Right package ->
-            case elabLocalToProject package of
-              True -> do
-                let distDirParams = elabDistDirParams sharedConfig' package
-                    pkg_descr = elabPkgDescription package
-
-                    packageName = pkgName $ elabPkgSourceId package
-                    unitId = elabUnitId package
-                    packageDir = haddockDirName ForDevelopment pkg_descr
-                    destDir = outputDir </> packageDir
-                    interfacePath = destDir </> haddockPath pkg_descr
-
-                    buildDir = distBuildDirectory distLayout distDirParams
-                    docDir =
-                      buildDir
-                        </> "doc"
-                        </> "html"
-                        </> packageDir
-
-                a <- doesDirectoryExist docDir
-                if a
-                  then do
-                    copyDirectoryRecursive verbosity docDir destDir
-                    let infos :: [(String, FilePath, Visibility)]
-                        infos =
-                          (unPackageName packageName, interfacePath, Visible)
-                            : [ (sublibDirPath, sublibInterfacePath, Visible)
-                              | lib <- subLibraries pkg_descr
-                              , let sublibDirPath = haddockLibraryDirPath ForDevelopment pkg_descr lib
-                                    sublibInterfacePath =
-                                      outputDir
-                                        </> sublibDirPath
-                                        </> haddockLibraryPath pkg_descr lib
-                              ]
-                            ++ [ (testPath, testInterfacePath, Visible)
-                               | test <- testSuites pkg_descr
-                               , let testPath = haddockTestDirPath ForDevelopment pkg_descr test
-                                     testInterfacePath =
-                                      outputDir
-                                        </> testPath
-                                        </> haddockPath pkg_descr
-                               ]
-                            ++ [ (benchPath, benchInterfacePath, Visible)
-                               | bench <- benchmarks pkg_descr
-                               , let benchPath = haddockBenchmarkDirPath ForDevelopment pkg_descr bench
-                                     benchInterfacePath =
-                                      outputDir
-                                        </> benchPath
-                                        </> haddockPath pkg_descr
-                               ]
-                    infos' <-
-                      mapM
-                        ( \x@(_, path, _) -> do
-                            e <- doesFileExist path
-                            return $
-                              if e
-                                then Right x
-                                else Left path
-                        )
-                        infos
-                    return infos'
-                  else do
-                    warn
-                      verbosity
-                      ( "haddocks of "
-                          ++ unUnitId unitId
-                          ++ " not found in the store"
-                      )
-                    return []
-              False
-                | not localStyle ->
-                    return []
-              False -> do
-                let pkg_descr = elabPkgDescription package
-                    unitId = unUnitId (elabUnitId package)
-                    packageDir =
-                      storePackageDirectory
-                        (cabalStoreDirLayout cabalLayout)
-                        (pkgConfigCompiler sharedConfig')
-                        (elabUnitId package)
-                    -- TODO: use `InstallDirTemplates`
-                    docDir = packageDir </> "share" </> "doc" </> "html"
-                    destDir = outputDir </> haddockDirName ForDevelopment pkg_descr
-                    interfacePath = destDir </> haddockPath pkg_descr
-                a <- doesDirectoryExist docDir
+      packageInfos <- fmap (nub . concat) $
+        for pkgs $
+          \case
+            Left package | localStyle -> do
+              let packageName = unPackageName (pkgName $ sourcePackageId package)
+                  destDir = outputDir </> packageName
+              fmap catMaybes $ for (haddockInterfaces package) $ \interfacePath -> do
+                let docDir = takeDirectory interfacePath
+                a <- doesFileExist interfacePath
                 case a of
                   True -> do
                     copyDirectoryRecursive verbosity docDir destDir
-                    -- non local packages will be hidden in haddock's
-                    -- generated contents page
-                    return [Right (unitId, interfacePath, Hidden)]
-                  False -> do
-                    return [Left unitId]
+                    return $ Just $ Right (packageName, interfacePath, Hidden)
+                  False -> return Nothing
+            Left _ -> return []
+            Right package ->
+              case elabLocalToProject package of
+                True -> do
+                  let distDirParams = elabDistDirParams sharedConfig' package
+                      pkg_descr = elabPkgDescription package
+
+                      packageName = pkgName $ elabPkgSourceId package
+                      unitId = elabUnitId package
+                      packageDir = haddockDirName ForDevelopment pkg_descr
+                      destDir = outputDir </> packageDir
+                      interfacePath = destDir </> haddockPath pkg_descr
+
+                      buildDir = distBuildDirectory distLayout distDirParams
+                      docDir =
+                        buildDir
+                          </> "doc"
+                          </> "html"
+                          </> packageDir
+
+                  a <- doesDirectoryExist docDir
+                  if a
+                    then do
+                      copyDirectoryRecursive verbosity docDir destDir
+                      let infos :: [(String, FilePath, Visibility)]
+                          infos =
+                            (unPackageName packageName, interfacePath, Visible)
+                              : [ (sublibDirPath, sublibInterfacePath, Visible)
+                                | lib <- subLibraries pkg_descr
+                                , let sublibDirPath = haddockLibraryDirPath ForDevelopment pkg_descr lib
+                                      sublibInterfacePath =
+                                        outputDir
+                                          </> sublibDirPath
+                                          </> haddockLibraryPath pkg_descr lib
+                                ]
+                              ++ [ (testPath, testInterfacePath, Visible)
+                                 | test <- testSuites pkg_descr
+                                 , let testPath = haddockTestDirPath ForDevelopment pkg_descr test
+                                       testInterfacePath =
+                                        outputDir
+                                          </> testPath
+                                          </> haddockPath pkg_descr
+                                 ]
+                              ++ [ (benchPath, benchInterfacePath, Visible)
+                                 | bench <- benchmarks pkg_descr
+                                 , let benchPath = haddockBenchmarkDirPath ForDevelopment pkg_descr bench
+                                       benchInterfacePath =
+                                        outputDir
+                                          </> benchPath
+                                          </> haddockPath pkg_descr
+                                 ]
+                      infos' <-
+                        mapM
+                          ( \x@(_, path, _) -> do
+                              e <- doesFileExist path
+                              return $
+                                if e
+                                  then Right x
+                                  else Left path
+                          )
+                          infos
+                      return infos'
+                    else do
+                      warn
+                        verbosity
+                        ( "haddocks of "
+                            ++ unUnitId unitId
+                            ++ " not found in the store"
+                        )
+                      return []
+                False
+                  | not localStyle ->
+                      return []
+                False -> do
+                  let pkg_descr = elabPkgDescription package
+                      unitId = unUnitId (elabUnitId package)
+                      packageDir =
+                        storePackageDirectory
+                          (cabalStoreDirLayout cabalLayout)
+                          (pkgConfigCompiler sharedConfig')
+                          (elabUnitId package)
+                      -- TODO: use `InstallDirTemplates`
+                      docDir = packageDir </> "share" </> "doc" </> "html"
+                      destDir = outputDir </> haddockDirName ForDevelopment pkg_descr
+                      interfacePath = destDir </> haddockPath pkg_descr
+                  a <- doesDirectoryExist docDir
+                  case a of
+                    True -> do
+                      copyDirectoryRecursive verbosity docDir destDir
+                      -- non local packages will be hidden in haddock's
+                      -- generated contents page
+                      return [Right (unitId, interfacePath, Hidden)]
+                    False -> do
+                      return [Left unitId]
 
       --
       -- generate index, content, etc.
       --
 
       let (missingHaddocks, packageInfos') = partitionEithers packageInfos
-      when (not (null missingHaddocks)) $ do
+      unless (null missingHaddocks) $ do
         warn verbosity "missing haddocks for some packages from the store"
         -- Show the package list if `-v1` is passed; it's usually a long list.
         -- One needs to add `package` stantza in `cabal.project` file for
@@ -358,7 +361,9 @@ haddockProjectAction flags _extraArgs globalFlags = do
     -- build all packages with appropriate haddock flags
     commonFlags = haddockProjectCommonFlags flags
 
-    verbosity = fromFlagOrDefault normal (setupVerbosity commonFlags)
+    verbosity =
+      mkVerbosity defaultVerbosityHandles $
+        fromFlagOrDefault normal (setupVerbosity commonFlags)
 
     haddockFlags =
       defaultHaddockFlags
@@ -416,7 +421,7 @@ haddockProjectAction flags _extraArgs globalFlags = do
     -- provide location of the documentation of dependencies.
     localStyle =
       let hackage = fromFlagOrDefault False (haddockProjectHackage flags)
-          location = fromFlagOrDefault False (const True <$> haddockProjectHtmlLocation flags)
+          location = fromFlagOrDefault False (True <$ haddockProjectHtmlLocation flags)
        in not hackage && not location
 
     reportTargetProblems :: Show x => [x] -> IO a

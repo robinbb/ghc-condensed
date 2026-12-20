@@ -11,7 +11,7 @@ import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Either (Either(Left, Right))
-import Data.Bool (not, otherwise, (&&))
+import Data.Bool (otherwise, (&&))
 import Data.Function (($), (.))
 import Control.Monad (Monad(return), (=<<))
 import Data.Eq (Eq((==)))
@@ -28,7 +28,7 @@ import Distribution.Verbosity
 
 import Control.Concurrent (threadDelay)
 import Control.Exception (throwIO, try)
-import Control.Monad (when)
+import Control.Monad (unless, when)
 import Control.Monad.Catch ( bracket, MonadMask)
 import Control.Monad.IO.Class
 
@@ -56,7 +56,7 @@ withTestDir' verbosity tempFileOpts template action = do
     (liftIO
       -- This ensures that the temp files are not deleted at the end of the test.
       -- It replicates the behavior of @withTempDirectoryEx@.
-      . when (not (optKeepTempFiles tempFileOpts))
+      . unless (optKeepTempFiles tempFileOpts)
       -- This is the bit that helps with Windows deleting all files.
       . removeDirectoryRecursiveHack verbosity
       )
@@ -76,7 +76,7 @@ removeDirectoryRecursiveHack :: Verbosity -> FilePath -> IO ()
 removeDirectoryRecursiveHack verbosity dir | isWindows = go 1
   where
     isWindows = System.Info.os == "mingw32"
-    limit = 3
+    limit = 5
 
     go :: Int -> IO ()
     go n = do
@@ -88,7 +88,7 @@ removeDirectoryRecursiveHack verbosity dir | isWindows = go 1
               threadDelay 1000000
               go (n + 1)
 
-          -- but if we hit the limt warn and fail.
+          -- but if we hit the limit warn and fail.
           | isPermissionError e -> do
               warn verbosity $
                 "Windows file locking hack: hit the retry limit "
@@ -106,30 +106,4 @@ removeDirectoryRecursiveHack verbosity dir | isWindows = go 1
                 ++ show n
                 ++ " times to remove "
                 ++ dir
-removeDirectoryRecursiveHack _ dir = removeDirectoryRecursive dir
-
-#if !(MIN_VERSION_directory(1,2,7))
--- A simplified version that ought to work for our use case here, and does
--- not rely on directory internals.
-removePathForcibly :: FilePath -> IO ()
-removePathForcibly path = do
-    makeRemovable path `catchIOError` \ _ -> pure ()
-    isDir <- doesDirectoryExist path
-    if isDir
-       then do
-         entries <- getDirectoryContents path
-         sequence_
-           [ removePathForcibly (path </> entry)
-           | entry <- entries, entry /= ".", entry /= ".." ]
-         removeDirectory path
-       else
-         removeFile path
-  where
-    makeRemovable :: FilePath -> IO ()
-    makeRemovable p =
-      setPermissions p emptyPermissions {
-        readable   = True,
-        searchable = True,
-        writable   = True
-      }
-#endif
+removeDirectoryRecursiveHack _ dir = removePathForcibly dir

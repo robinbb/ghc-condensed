@@ -230,6 +230,9 @@ packageArgs = do
 
         , package unix ? builder (Cabal Flags) ? arg "+os-string"
         , package directory ? builder (Cabal Flags) ? arg "+os-string"
+        -- One component per package: the library, the executable comes from
+        -- utils/cabal-install-bin.
+        , package cabalInstall ? builder (Cabal Flags) ? arg "lib-only"
         , package win32 ? builder (Cabal Flags) ? arg "+os-string"
 
         -------------------------------- haddock -------------------------------

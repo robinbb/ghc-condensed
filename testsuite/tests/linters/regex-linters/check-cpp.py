@@ -16,6 +16,13 @@ ABSORBED_LIBRARIES = {
     'pretty', 'process', 'semaphore-compat', 'stm',
     'template-haskell-lift', 'template-haskell-quasiquoter', 'terminfo', 'text',
     'time', 'transformers', 'unix', 'xhtml',
+    'HTTP', 'async', 'atomic-counter', 'base16-bytestring',
+    'base64-bytestring', 'cryptohash-sha256', 'directory-ospath-streaming', 'echo',
+    'ed25519', 'edit-distance', 'hackage-security', 'hashable',
+    'network', 'network-uri', 'open-browser', 'random',
+    'regex-base', 'regex-posix', 'resolv', 'safe-exceptions',
+    'splitmix', 'tar', 'th-compat', 'unordered-containers',
+    'zlib',
 }
 ABSORBED_UTILS = {'hpc', 'hsc2hs'}
 

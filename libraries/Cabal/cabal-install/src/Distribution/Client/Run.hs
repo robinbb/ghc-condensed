@@ -1,7 +1,3 @@
------------------------------------------------------------------------------
-
------------------------------------------------------------------------------
-
 -- |
 -- Module      :  Distribution.Client.Run
 -- Maintainer  :  cabal-devel@haskell.org
@@ -12,6 +8,7 @@ module Distribution.Client.Run (run, splitRunArgs)
 where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import Distribution.Types.LocalBuildInfo (componentNameTargets')
 import Distribution.Types.TargetInfo (targetCLBI)
@@ -78,7 +75,7 @@ splitRunArgs verbosity lbi args =
             " Interpreting all parameters to `run` as a parameter to"
               ++ " the default executable."
       -- If there is a warning, print it together with the addition.
-      warn verbosity `traverse_` fmap (++ addition) maybeWarning
+      traverse_ (warn verbosity . (++ addition)) maybeWarning
       return (exe, xs)
   where
     pkg_descr = localPkgDescr lbi
@@ -92,7 +89,7 @@ splitRunArgs verbosity lbi args =
     whichExecutable = case (enabledExes, args) of
       ([], _) -> Left "Couldn't find any enabled executables."
       ([exe], []) -> return (False, exe, [])
-      ([exe], (x : xs))
+      ([exe], x : xs)
         | x == unUnqualComponentName (exeName exe) -> return (True, exe, xs)
         | otherwise -> return (False, exe, args)
       (_, []) ->
@@ -100,7 +97,7 @@ splitRunArgs verbosity lbi args =
           "This package contains multiple executables. "
             ++ "You must pass the executable name as the first argument "
             ++ "to 'cabal run'."
-      (_, (x : xs)) ->
+      (_, x : xs) ->
         case find (\exe -> unUnqualComponentName (exeName exe) == x) enabledExes of
           Nothing -> Left $ "No executable named '" ++ x ++ "'."
           Just exe -> return (True, exe, xs)

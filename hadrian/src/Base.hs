@@ -35,6 +35,7 @@ module Base (
     buildTargetFile, hostTargetFile, targetTargetFile,
     ghcLibDeps, haddockDeps,
     relativePackageDbPath, packageDbPath, packageDbStamp, mingwStamp,
+    relativeCabalInstallDbPath, cabalInstallDbPath,
     systemCxxStdLibConf, systemCxxStdLibConfPath
     , PackageDbLoc(..), Inplace(..)
 
@@ -117,6 +118,19 @@ shakeFilesDir = "hadrian"
 relativePackageDbPath :: PackageDbLoc -> FilePath
 relativePackageDbPath (PackageDbLoc stage Final) = stageString stage-/- "lib/package.conf.d"
 relativePackageDbPath (PackageDbLoc stage Inplace) = stageString stage -/- "inplace/package.conf.d"
+
+-- | Path to the package database of the libraries only cabal-install needs,
+-- relative to the build root: beside the stage's package database, so that
+-- the @${pkgroot}@ paths of its entries resolve to the same directories.
+-- See Note [The cabal-install package database] in "Context".
+relativeCabalInstallDbPath :: PackageDbLoc -> FilePath
+relativeCabalInstallDbPath (PackageDbLoc stage Final) = stageString stage -/- "lib/cabal-install.conf.d"
+relativeCabalInstallDbPath (PackageDbLoc stage Inplace) = stageString stage -/- "inplace/cabal-install.conf.d"
+
+-- | Path to the package database of the libraries only cabal-install needs,
+-- including the build root.
+cabalInstallDbPath :: PackageDbLoc -> Action FilePath
+cabalInstallDbPath db_loc = buildRoot <&> (-/- relativeCabalInstallDbPath db_loc)
 
 -- See Note [Inplace vs Final package databases]
 data PackageDbLoc = PackageDbLoc { db_stage :: Stage, db_inplace :: Inplace }

@@ -1,5 +1,7 @@
 {-# OPTIONS_GHC
                 -Wno-deprecations #-} --FIXME
+{-# OPTIONS_GHC
+                -Wno-deprecations #-} --FIXME
 module UnitTests.Distribution.Version (versionTests, prop_isAnyVersion1, prop_isAnyVersion2, prop_isNoVersion, prop_isSpecificVersion1, prop_isSpecificVersion2, prop_parse_disp1, prop_parse_disp2, prop_parse_disp3, prop_parse_disp4, prop_parse_disp5, displayRaw) where
 
 import Distribution.Compat.Prelude.Internal
@@ -193,7 +195,7 @@ prop_anyVersion v' =
 
 prop_noVersion :: Version -> Bool
 prop_noVersion v' =
-  withinRange v' noVersion == False
+  not (withinRange v' noVersion)
 
 prop_thisVersion :: Version -> Version -> Bool
 prop_thisVersion v v' =
@@ -377,7 +379,7 @@ prop_parse_disp4 :: VersionRange -> Property
 prop_parse_disp4 vr =
   let a = Just vr
       -- annotated: without the monomorphism restriction `b` generalises
-      b = (simpleParsec (prettyShow vr)) :: Maybe VersionRange
+      b = simpleParsec (prettyShow vr) :: Maybe VersionRange
   in
    counterexample ("Expected: " ++ show a) $
    counterexample ("But got: " ++ show b) $

@@ -19,9 +19,7 @@ module Distribution.Client.CmdInstall
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Distribution.Compat.Directory
-  ( doesPathExist
-  )
+import Prelude ()
 
 import Distribution.Client.CmdErrorMessages
 import Distribution.Client.CmdSdist
@@ -215,6 +213,7 @@ import Distribution.Utils.Generic
   )
 import Distribution.Verbosity
   ( lessVerbose
+  , modifyVerbosityFlags
   , normal
   )
 
@@ -235,10 +234,10 @@ import System.Directory
   , createDirectoryIfMissing
   , doesDirectoryExist
   , doesFileExist
+  , doesPathExist
   , getTemporaryDirectory
   , makeAbsolute
-  , removeDirectory
-  , removeFile
+  , removePathForcibly
   )
 import System.FilePath
   ( takeBaseName
@@ -328,7 +327,7 @@ installCommand =
     }
   where
     -- install doesn't take installDirs flags, since it always installs into the store in a fixed way.
-    notInstallDirOpt x = not $ optionName x `elem` installDirOptNames
+    notInstallDirOpt x = optionName x `notElem` installDirOptNames
     installDirOptNames = map optionName installDirsOptions
 
 -- | The @install@ command actually serves four different needs. It installs:
@@ -459,7 +458,7 @@ installAction flags@NixStyleFlags{extraFlags, configFlags, installFlags, project
   -- temporary dist directory.
   globalTmp <- getTemporaryDirectory
 
-  withTempDirectory verbosity globalTmp "cabal-install." $ \tmpDir -> do
+  withTempDirectory globalTmp "cabal-install." $ \tmpDir -> do
     distDirLayout <- establishDummyDistDirLayout verbosity config tmpDir
 
     uriSpecs <-
@@ -592,7 +591,7 @@ withProject verbosity cliConfig targetStrings installLibs = do
           concatMap (targetPkgNames $ localPackages baseCtx) targetSelectors
   return (pkgSpecs, targetSelectors, config)
   where
-    reducedVerbosity = lessVerbose verbosity
+    reducedVerbosity = modifyVerbosityFlags lessVerbose verbosity
 
     -- We take the targets and try to parse them as package ids (with name and version).
     -- The ones who don't parse will have to be resolved in the project context.
@@ -622,7 +621,7 @@ resolveTargetSelectorsInProjectBaseContext
   -> Maybe ComponentKindFilter
   -> IO ([PackageSpecifier UnresolvedSourcePackage], [TargetSelector])
 resolveTargetSelectorsInProjectBaseContext verbosity baseCtx targetStrings targetFilter = do
-  let reducedVerbosity = lessVerbose verbosity
+  let reducedVerbosity = modifyVerbosityFlags lessVerbose verbosity
 
   sourcePkgDb <-
     projectConfigWithBuilderRepoContext
@@ -851,7 +850,7 @@ partitionToKnownTargetsAndHackagePackages verbosity pkgDb elaboratedPlan targetS
               dieWithException verbosity $ UnknownPackage (unPackageName hn) (("- " ++) . unPackageName . fst <$> xs)
         _ -> return ()
 
-      when (not . null $ errs') $ reportBuildTargetProblems verbosity errs'
+      unless (null errs') $ reportBuildTargetProblems verbosity errs'
 
       let
         targetSelectors' = flip filter targetSelectors $ \case
@@ -990,7 +989,7 @@ installLibraries
               . take 1
               . sortBy (comparing (Down . fst))
               . PI.lookupPackageName installedIndex
-          globalLatest = concat (getLatest <$> globalPackages)
+          globalLatest = concatMap getLatest globalPackages
           globalEntries = GhcEnvFilePackageId . installedUnitId <$> globalLatest
           baseEntries =
             GhcEnvFileClearPackageDbStack : fmap GhcEnvFilePackageDb packageDbs
@@ -1058,10 +1057,7 @@ warnIfNoExes verbosity buildCtx =
     targets = concat $ Map.elems $ targetsMap buildCtx
     components = fst <$> targets
     selectors = concatMap (NE.toList . snd) targets
-    noExes = null $ catMaybes $ exeMaybe <$> components
-
-    exeMaybe (ComponentTarget (CExeName exe) _) = Just exe
-    exeMaybe _ = Nothing
+    noExes = not $ any (isJust . exeMaybe) components
 
 -- | Return the package specifiers and non-global environment file entries.
 getEnvSpecsAndNonGlobalEntries
@@ -1130,6 +1126,10 @@ symlink
       (mkFinalExeName exe)
       (mkExeName exe)
 
+exeMaybe :: ComponentTarget -> Maybe UnqualComponentName
+exeMaybe (ComponentTarget (CExeName exe) _) = Just exe
+exeMaybe _ = Nothing
+
 -- |
 -- -- * When 'InstallCheckOnly', warn if install would fail overwrite policy
 --      checks but don't install anything.
@@ -1151,9 +1151,7 @@ installCheckUnitExes
           then traverse_ installAndWarn exes
           else traverse_ warnAbout (zip symlinkables exes)
     where
-      exes = catMaybes $ (exeMaybe . fst) <$> components
-      exeMaybe (ComponentTarget (CExeName exe) _) = Just exe
-      exeMaybe _ = Nothing
+      exes = mapMaybe (exeMaybe . fst) components
 
       warnAbout (True, _) = return ()
       warnAbout (False, exe) = dieWithException verbosity $ InstallUnitExes (errorMessage installDir exe)
@@ -1235,14 +1233,9 @@ installBuiltExe
     where
       source = sourceDir </> exeName
       destination = installdir </> finalExeName
-      remove = do
-        isDir <- doesDirectoryExist destination
-        if isDir
-          then removeDirectory destination
-          else removeFile destination
       copy = copyFile source destination >> pure True
       overwrite :: IO Bool
-      overwrite = remove >> copy
+      overwrite = removePathForcibly destination >> copy
       maybeOverwrite :: IO Bool
       maybeOverwrite =
         promptRun

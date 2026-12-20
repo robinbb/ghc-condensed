@@ -53,7 +53,9 @@ Library
     -- these extra libraries are not needed to build/install the server
     -- but they do need to be installed if you want to use GHCi or
     -- Template Haskell afterwards
-    Extra-Libraries:   ssl
+    -- pkgconfig-depends, not upstream's Extra-Libraries: ssl, so that the
+    -- registration records OpenSSL's library directory
+    pkgconfig-depends: libssl
 --    if !os(darwin)
 --        Extra-Libraries: cryptopp
 

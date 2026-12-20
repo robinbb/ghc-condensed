@@ -8,7 +8,7 @@ where
 import Prelude (fromInteger)
 
 import Data.List ((++))
-import Data.Maybe (Maybe(Nothing))
+import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
@@ -18,6 +18,7 @@ import Data.Int (Int)
 import Data.Proxy
 
 import Test.Tasty.Options
+import Text.Show (show)
 
 {-------------------------------------------------------------------------------
   Test options
@@ -41,7 +42,8 @@ instance IsOption OptionShowSolverLog where
 newtype OptionMtimeChangeDelay = OptionMtimeChangeDelay Int
 
 instance IsOption OptionMtimeChangeDelay where
-  defaultValue = OptionMtimeChangeDelay 0
+  defaultValue = OptionMtimeChangeDelay 10000
+  showDefaultValue (OptionMtimeChangeDelay v) = Just (show v)
   parseValue = fmap OptionMtimeChangeDelay . safeRead
   optionName = return "mtime-change-delay"
   optionHelp =

@@ -1,4 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE TypeApplications #-}
 -----------------------------------------------------------------------------
 {-
 Work around this warning:
@@ -32,8 +33,7 @@ libraries/Cabal/Distribution/Simple.hs:78:0:
 -- simple software.
 --
 -- The original idea was that there could be different build systems that all
--- presented the same compatible command line interfaces. There is still a
--- "Distribution.Make" system but in practice no packages use it.
+-- presented the same compatible command line interfaces.
 module Distribution.Simple
   ( module Distribution.Package
   , module Distribution.Version
@@ -45,6 +45,7 @@ module Distribution.Simple
   , defaultMain
   , defaultMainNoRead
   , defaultMainArgs
+  , defaultMainArgsWithHandles
 
     -- * Customization
   , UserHooks (..)
@@ -58,15 +59,32 @@ module Distribution.Simple
 
     -- ** Standard sets of hooks
   , simpleUserHooks
+  , simpleUserHooksWithHandles
   , autoconfUserHooks
   , autoconfSetupHooks
   , emptyUserHooks
+
+    -- ** Simple actions (library interface)
+  , configureAction
+  , buildAction
+  , replAction
+  , installAction
+  , copyAction
+  , haddockAction
+  , cleanAction
+  , sdistAction
+  , hscolourAction
+  , registerAction
+  , unregisterAction
+  , testAction
+  , benchAction
   ) where
 
 import Control.Exception (try)
 
 import Distribution.Compat.Prelude
 import Distribution.Compat.ResponseFile (expandResponse)
+import Prelude ()
 
 -- local
 
@@ -110,13 +128,9 @@ import Language.Haskell.Extension
 
 -- Base
 import Data.List (unionBy, (\\))
-import System.Directory
-  ( doesDirectoryExist
-  , doesFileExist
-  , removeDirectoryRecursive
-  , removeFile
-  )
+import System.Directory (removePathForcibly)
 import System.Environment (getArgs, getProgName)
+import System.IO (hPutStr, hPutStrLn)
 
 -- | A simple implementation of @main@ for a Cabal setup script.
 -- It reads the package description file using IO, and performs the
@@ -129,12 +143,17 @@ defaultMain = getArgs >>= defaultMainHelper simpleUserHooks
 defaultMainArgs :: [String] -> IO ()
 defaultMainArgs = defaultMainHelper simpleUserHooks
 
-defaultMainWithSetupHooks :: SetupHooks -> IO ()
-defaultMainWithSetupHooks setup_hooks =
-  getArgs >>= defaultMainWithSetupHooksArgs setup_hooks
+-- | A version of 'defaultMainArgs' that allows passing explicit verbosity handles.
+defaultMainArgsWithHandles :: VerbosityHandles -> [String] -> IO ()
+defaultMainArgsWithHandles verbHandles =
+  defaultMainHelperWithHandles verbHandles simpleUserHooks
 
-defaultMainWithSetupHooksArgs :: SetupHooks -> [String] -> IO ()
-defaultMainWithSetupHooksArgs setupHooks =
+defaultMainWithSetupHooks :: SetupHooks -> IO ()
+defaultMainWithSetupHooks setupHooks =
+  getArgs >>= defaultMainWithSetupHooksArgs setupHooks defaultVerbosityHandles
+
+defaultMainWithSetupHooksArgs :: SetupHooks -> VerbosityHandles -> [String] -> IO ()
+defaultMainWithSetupHooksArgs setupHooks verbHandles =
   defaultMainHelper $
     simpleUserHooks
       { confHook = setup_confHook
@@ -146,13 +165,24 @@ defaultMainWithSetupHooksArgs setupHooks =
       , hscolourHook = setup_hscolourHook
       }
   where
+    preBuildHook =
+      case SetupHooks.preBuildComponentRules (SetupHooks.buildHooks setupHooks) of
+        Nothing -> const $ return []
+        Just pbcRules -> \pbci -> runPreBuildHooks verbHandles pbci pbcRules
+    postBuildHook =
+      case SetupHooks.postBuildComponentHook (SetupHooks.buildHooks setupHooks) of
+        Nothing -> const $ return ()
+        Just hk -> hk
+
     setup_confHook
       :: (GenericPackageDescription, HookedBuildInfo)
       -> ConfigFlags
       -> IO LocalBuildInfo
-    setup_confHook =
+    setup_confHook p =
       configure_setupHooks
         (SetupHooks.configureHooks setupHooks)
+        p
+        verbHandles
 
     setup_buildHook
       :: PackageDescription
@@ -161,12 +191,14 @@ defaultMainWithSetupHooksArgs setupHooks =
       -> BuildFlags
       -> IO ()
     setup_buildHook pkg_descr lbi hooks flags =
-      build_setupHooks
-        (SetupHooks.buildHooks setupHooks)
-        pkg_descr
-        lbi
-        flags
-        (allSuffixHandlers hooks)
+      void $
+        build_setupHooks
+          (preBuildHook, postBuildHook)
+          verbHandles
+          pkg_descr
+          lbi
+          flags
+          (allSuffixHandlers hooks)
 
     setup_copyHook
       :: PackageDescription
@@ -177,6 +209,7 @@ defaultMainWithSetupHooksArgs setupHooks =
     setup_copyHook pkg_descr lbi _hooks flags =
       install_setupHooks
         (SetupHooks.installHooks setupHooks)
+        verbHandles
         pkg_descr
         lbi
         flags
@@ -190,6 +223,7 @@ defaultMainWithSetupHooksArgs setupHooks =
     setup_installHook =
       defaultInstallHook_setupHooks
         (SetupHooks.installHooks setupHooks)
+        verbHandles
 
     setup_replHook
       :: PackageDescription
@@ -199,13 +233,15 @@ defaultMainWithSetupHooksArgs setupHooks =
       -> [String]
       -> IO ()
     setup_replHook pkg_descr lbi hooks flags args =
-      repl_setupHooks
-        (SetupHooks.buildHooks setupHooks)
-        pkg_descr
-        lbi
-        flags
-        (allSuffixHandlers hooks)
-        args
+      void $
+        repl_setupHooks
+          preBuildHook
+          verbHandles
+          pkg_descr
+          lbi
+          flags
+          (allSuffixHandlers hooks)
+          args
 
     setup_haddockHook
       :: PackageDescription
@@ -214,12 +250,14 @@ defaultMainWithSetupHooksArgs setupHooks =
       -> HaddockFlags
       -> IO ()
     setup_haddockHook pkg_descr lbi hooks flags =
-      haddock_setupHooks
-        (SetupHooks.buildHooks setupHooks)
-        pkg_descr
-        lbi
-        (allSuffixHandlers hooks)
-        flags
+      void $
+        haddock_setupHooks
+          preBuildHook
+          verbHandles
+          pkg_descr
+          lbi
+          (allSuffixHandlers hooks)
+          flags
 
     setup_hscolourHook
       :: PackageDescription
@@ -228,12 +266,14 @@ defaultMainWithSetupHooksArgs setupHooks =
       -> HscolourFlags
       -> IO ()
     setup_hscolourHook pkg_descr lbi hooks flags =
-      hscolour_setupHooks
-        (SetupHooks.buildHooks setupHooks)
-        pkg_descr
-        lbi
-        (allSuffixHandlers hooks)
-        flags
+      void $
+        hscolour_setupHooks
+          preBuildHook
+          verbHandles
+          pkg_descr
+          lbi
+          (allSuffixHandlers hooks)
+          flags
 
 -- | A customizable version of 'defaultMain'.
 defaultMainWithHooks :: UserHooks -> IO ()
@@ -274,38 +314,59 @@ defaultMainWithHooksNoReadArgs hooks pkg_descr =
 -- getting 'CommandParse' data back, which is then pattern-matched into
 -- IO actions for execution, with arguments applied by the parser.
 defaultMainHelper :: UserHooks -> Args -> IO ()
-defaultMainHelper hooks args = topHandler $ do
-  args' <- expandResponse args
-  command <- commandsRun (globalCommand commands) commands args'
-  case command of
-    CommandHelp help -> printHelp help
-    CommandList opts -> printOptionsList opts
-    CommandErrors errs -> printErrors errs
-    CommandReadyToGo (globalFlags, commandParse) ->
-      case commandParse of
-        _
-          | fromFlag (globalVersion globalFlags) -> printVersion
-          | fromFlag (globalNumericVersion globalFlags) -> printNumericVersion
-        CommandHelp help -> printHelp help
-        CommandList opts -> printOptionsList opts
-        CommandErrors errs -> printErrors errs
-        CommandReadyToGo action -> action globalFlags
+defaultMainHelper = defaultMainHelperWithHandles defaultVerbosityHandles
+
+-- | A version of 'defaultMainHelper' that allows setting the logging handles.
+defaultMainHelperWithHandles :: VerbosityHandles -> UserHooks -> Args -> IO ()
+defaultMainHelperWithHandles verbHandles hooks args =
+  topHandler (isUserException (Proxy @(VerboseException CabalException))) $ do
+    args' <- expandResponse args
+    command <- commandsRun (globalCommand commands) commands args'
+    case command of
+      CommandHelp help -> printHelp help
+      CommandList opts -> printOptionsList opts
+      CommandErrors errs -> printErrors errs
+      CommandReadyToGo (globalFlags, commandParse) ->
+        case commandParse of
+          _
+            | fromFlag (globalVersion globalFlags) -> printVersion
+            | fromFlag (globalFullVersion globalFlags) -> printFullVersion
+            | fromFlag (globalNumericVersion globalFlags) -> printNumericVersion
+          CommandHelp help -> printHelp help
+          CommandList opts -> printOptionsList opts
+          CommandErrors errs -> printErrors errs
+          CommandReadyToGo action -> action globalFlags
   where
-    printHelp help = getProgName >>= putStr . help
-    printOptionsList = putStr . unlines
+    outHandle = vStdoutHandle verbHandles
+    printHelp help = getProgName >>= hPutStr outHandle . help
+    printOptionsList = hPutStr outHandle . unlines
     printErrors errs = do
-      putStr (intercalate "\n" errs)
+      hPutStr outHandle (intercalate "\n" errs)
       exitWith (ExitFailure 1)
-    printNumericVersion = putStrLn $ prettyShow cabalVersion
+    printNumericVersion =
+      hPutStrLn outHandle $ prettyShow cabalVersion
     printVersion =
-      putStrLn $
+      hPutStrLn outHandle $
         "Cabal library version "
           ++ prettyShow cabalVersion
-
+    printFullVersion =
+      hPutStrLn outHandle $
+        "Cabal library version "
+          ++ prettyShow cabalVersion
+          ++ cabalGitInfo'
+          ++ "\nwith "
+          ++ cabalCompilerInfo
+    cabalGitInfo'
+      | null cabalGitInfo = []
+      | otherwise = ' ' : cabalGitInfo
     progs = addKnownPrograms (hookedPrograms hooks) defaultProgramDb
-    addAction :: CommandUI flags -> (GlobalFlags -> UserHooks -> flags -> [String] -> IO res) -> Command (GlobalFlags -> IO ())
+    addAction
+      :: CommandUI flags
+      -> (VerbosityHandles -> GlobalFlags -> UserHooks -> flags -> [String] -> IO res)
+      -> Command (GlobalFlags -> IO ())
     addAction cmd action =
-      cmd `commandAddAction` \flags as globalFlags -> void $ action globalFlags hooks flags as
+      cmd `commandAddAction` \flags as globalFlags ->
+        void $ action verbHandles globalFlags hooks flags as
     commands :: [Command (GlobalFlags -> IO ())]
     commands =
       [ configureCommand progs `addAction` configureAction
@@ -334,8 +395,8 @@ allSuffixHandlers hooks =
     overridesPP :: [PPSuffixHandler] -> [PPSuffixHandler] -> [PPSuffixHandler]
     overridesPP = unionBy (\x y -> fst x == fst y)
 
-configureAction :: GlobalFlags -> UserHooks -> ConfigFlags -> Args -> IO LocalBuildInfo
-configureAction globalFlags hooks flags args = do
+configureAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> ConfigFlags -> Args -> IO LocalBuildInfo
+configureAction verbHandles globalFlags hooks flags args = do
   distPref <- findDistPrefOrDefault (setupDistPref $ configCommonFlags flags)
   let commonFlags = configCommonFlags flags
       commonFlags' =
@@ -349,7 +410,7 @@ configureAction globalFlags hooks flags args = do
           { configCommonFlags = commonFlags'
           }
       mbWorkDir = flagToMaybe $ setupWorkingDir commonFlags'
-      verbosity = fromFlag $ setupVerbosity commonFlags'
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity commonFlags')
 
   -- See docs for 'HookedBuildInfo'
   pbi <- preConf hooks args flags'
@@ -397,17 +458,18 @@ confPkgDescr hooks verbosity cwd mb_path = do
       return (Just pdfile, descr)
 
 getCommonFlags
-  :: GlobalFlags
+  :: VerbosityHandles
+  -> GlobalFlags
   -> UserHooks
   -> CommonSetupFlags
   -> Args
   -> IO (LocalBuildInfo, CommonSetupFlags)
-getCommonFlags globalFlags hooks commonFlags args = do
+getCommonFlags verbHandles globalFlags hooks commonFlags args = do
   distPref <- findDistPrefOrDefault (setupDistPref commonFlags)
-  let verbosity = fromFlag $ setupVerbosity commonFlags
+  let verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity commonFlags)
   lbi <- getBuildConfig globalFlags hooks verbosity distPref
   let common' = configCommonFlags $ configFlags lbi
-  return $
+  return
     ( lbi
     , commonFlags
         { setupDistPref = toFlag distPref
@@ -420,11 +482,11 @@ getCommonFlags globalFlags hooks commonFlags args = do
         }
     )
 
-buildAction :: GlobalFlags -> UserHooks -> BuildFlags -> Args -> IO ()
-buildAction globalFlags hooks flags args = do
+buildAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> BuildFlags -> Args -> IO ()
+buildAction verbHandles globalFlags hooks flags args = do
   let common = buildCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{buildCommonFlags = common'}
 
   progs <-
@@ -444,11 +506,11 @@ buildAction globalFlags hooks flags args = do
     flags'
     args
 
-replAction :: GlobalFlags -> UserHooks -> ReplFlags -> Args -> IO ()
-replAction globalFlags hooks flags args = do
+replAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> ReplFlags -> Args -> IO ()
+replAction verbHandles globalFlags hooks flags args = do
   let common = replCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{replCommonFlags = common'}
   progs <-
     reconfigurePrograms
@@ -472,11 +534,11 @@ replAction globalFlags hooks flags args = do
   replHook hooks pkg_descr lbi' hooks flags' args
   postRepl hooks args flags' pkg_descr lbi'
 
-hscolourAction :: GlobalFlags -> UserHooks -> HscolourFlags -> Args -> IO ()
-hscolourAction globalFlags hooks flags args = do
+hscolourAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> HscolourFlags -> Args -> IO ()
+hscolourAction verbHandles globalFlags hooks flags args = do
   let common = hscolourCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (_lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (_lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{hscolourCommonFlags = common'}
       distPref = fromFlag $ setupDistPref common'
 
@@ -490,11 +552,11 @@ hscolourAction globalFlags hooks flags args = do
     flags'
     args
 
-haddockAction :: GlobalFlags -> UserHooks -> HaddockFlags -> Args -> IO ()
-haddockAction globalFlags hooks flags args = do
+haddockAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> HaddockFlags -> Args -> IO ()
+haddockAction verbHandles globalFlags hooks flags args = do
   let common = haddockCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{haddockCommonFlags = common'}
 
   progs <-
@@ -514,10 +576,10 @@ haddockAction globalFlags hooks flags args = do
     flags'
     args
 
-cleanAction :: GlobalFlags -> UserHooks -> CleanFlags -> Args -> IO ()
-cleanAction globalFlags hooks flags args = do
+cleanAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> CleanFlags -> Args -> IO ()
+cleanAction verbHandles globalFlags hooks flags args = do
   let common = cleanCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
   distPref <- findDistPrefOrDefault (setupDistPref common)
   elbi <- tryGetBuildConfig globalFlags hooks verbosity distPref
   let common' =
@@ -562,11 +624,11 @@ cleanAction globalFlags hooks flags args = do
   cleanHook hooks pkg_descr () hooks flags'
   postClean hooks args flags' pkg_descr ()
 
-copyAction :: GlobalFlags -> UserHooks -> CopyFlags -> Args -> IO ()
-copyAction globalFlags hooks flags args = do
+copyAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> CopyFlags -> Args -> IO ()
+copyAction verbHandles globalFlags hooks flags args = do
   let common = copyCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (_lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (_lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{copyCommonFlags = common'}
       distPref = fromFlag $ setupDistPref common'
   hookedAction
@@ -579,11 +641,11 @@ copyAction globalFlags hooks flags args = do
     flags'
     args
 
-installAction :: GlobalFlags -> UserHooks -> InstallFlags -> Args -> IO ()
-installAction globalFlags hooks flags args = do
+installAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> InstallFlags -> Args -> IO ()
+installAction verbHandles globalFlags hooks flags args = do
   let common = installCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (_lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (_lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{installCommonFlags = common'}
       distPref = fromFlag $ setupDistPref common'
   hookedAction
@@ -597,20 +659,20 @@ installAction globalFlags hooks flags args = do
     args
 
 -- Since Cabal-3.4 UserHooks are completely ignored
-sdistAction :: GlobalFlags -> UserHooks -> SDistFlags -> Args -> IO ()
-sdistAction _globalFlags _hooks flags _args = do
+sdistAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> SDistFlags -> Args -> IO ()
+sdistAction verbHandles _globalFlags _hooks flags _args = do
   let mbWorkDir = flagToMaybe $ sDistWorkingDir flags
   (_, ppd) <- confPkgDescr emptyUserHooks verbosity mbWorkDir Nothing
   let pkg_descr = flattenPackageDescription ppd
-  sdist pkg_descr flags srcPref knownSuffixHandlers
+  sdist verbHandles pkg_descr flags srcPref knownSuffixHandlers
   where
-    verbosity = fromFlag (setupVerbosity $ sDistCommonFlags flags)
+    verbosity = mkVerbosity verbHandles $ fromFlag (setupVerbosity $ sDistCommonFlags flags)
 
-testAction :: GlobalFlags -> UserHooks -> TestFlags -> Args -> IO ()
-testAction globalFlags hooks flags args = do
+testAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> TestFlags -> Args -> IO ()
+testAction verbHandles globalFlags hooks flags args = do
   let common = testCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (_lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (_lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{testCommonFlags = common'}
       distPref = fromFlag $ setupDistPref common'
   hookedActionWithArgs
@@ -623,11 +685,11 @@ testAction globalFlags hooks flags args = do
     flags'
     args
 
-benchAction :: GlobalFlags -> UserHooks -> BenchmarkFlags -> Args -> IO ()
-benchAction globalFlags hooks flags args = do
+benchAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> BenchmarkFlags -> Args -> IO ()
+benchAction verbHandles globalFlags hooks flags args = do
   let common = benchmarkCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (_lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (_lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{benchmarkCommonFlags = common'}
       distPref = fromFlag $ setupDistPref common'
   hookedActionWithArgs
@@ -640,11 +702,11 @@ benchAction globalFlags hooks flags args = do
     flags'
     args
 
-registerAction :: GlobalFlags -> UserHooks -> RegisterFlags -> Args -> IO ()
-registerAction globalFlags hooks flags args = do
+registerAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> RegisterFlags -> Args -> IO ()
+registerAction verbHandles globalFlags hooks flags args = do
   let common = registerCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (_lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (_lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{registerCommonFlags = common'}
       distPref = fromFlag $ setupDistPref common'
   hookedAction
@@ -657,11 +719,11 @@ registerAction globalFlags hooks flags args = do
     flags'
     args
 
-unregisterAction :: GlobalFlags -> UserHooks -> RegisterFlags -> Args -> IO ()
-unregisterAction globalFlags hooks flags args = do
+unregisterAction :: VerbosityHandles -> GlobalFlags -> UserHooks -> RegisterFlags -> Args -> IO ()
+unregisterAction verbHandles globalFlags hooks flags args = do
   let common = registerCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
-  (_lbi, common') <- getCommonFlags globalFlags hooks common args
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  (_lbi, common') <- getCommonFlags verbHandles globalFlags hooks common args
   let flags' = flags{registerCommonFlags = common'}
       distPref = fromFlag $ setupDistPref common'
   hookedAction
@@ -751,14 +813,14 @@ sanityCheckHookedBuildInfo
   verbosity
   (PackageDescription{library = Nothing})
   (Just _, _) =
-    dieWithException verbosity $ NoLibraryForPackage
+    dieWithException verbosity NoLibraryForPackage
 sanityCheckHookedBuildInfo verbosity pkg_descr (_, hookExes)
-  | exe1 : _ <- nonExistant =
+  | exe1 : _ <- nonExistent =
       dieWithException verbosity $ SanityCheckHookedBuildInfo exe1
   where
-    pkgExeNames = nub (map exeName (executables pkg_descr))
-    hookExeNames = nub (map fst hookExes)
-    nonExistant = hookExeNames \\ pkgExeNames
+    pkgExeNames = ordNub (map exeName (executables pkg_descr))
+    hookExeNames = ordNub (map fst hookExes)
+    nonExistent = hookExeNames \\ pkgExeNames
 sanityCheckHookedBuildInfo _ _ _ = return ()
 
 -- | Try to read the 'localBuildInfoFile'
@@ -819,18 +881,18 @@ getBuildConfig globalFlags hooks verbosity distPref = do
               , configCommonFlags =
                   (configCommonFlags cFlags)
                     { -- Use the current, not saved verbosity level:
-                      setupVerbosity = Flag verbosity
+                      setupVerbosity = Flag $ verbosityFlags verbosity
                     }
               }
-      configureAction globalFlags hooks cFlags' (extraConfigArgs lbi)
+      configureAction (verbosityHandles verbosity) globalFlags hooks cFlags' (extraConfigArgs lbi)
 
 -- --------------------------------------------------------------------------
 -- Cleaning
 
-clean :: PackageDescription -> CleanFlags -> IO ()
-clean pkg_descr flags = do
+clean :: VerbosityHandles -> PackageDescription -> CleanFlags -> IO ()
+clean verbHandles pkg_descr flags = do
   let common = cleanCommonFlags flags
-      verbosity = fromFlag (setupVerbosity common)
+      verbosity = mkVerbosity verbHandles (fromFlag (setupVerbosity common))
       distPref = fromFlagOrDefault defaultDistPref $ setupDistPref common
       mbWorkDir = flagToMaybe $ setupWorkingDir common
       i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
@@ -845,23 +907,14 @@ clean pkg_descr flags = do
 
   -- remove the whole dist/ directory rather than tracking exactly what files
   -- we created in there.
-  chattyTry "removing dist/" $ do
-    exists <- doesDirectoryExist distPath
-    when exists (removeDirectoryRecursive distPath)
+  chattyTry verbosity "removing dist/" $ do
+    removePathForcibly distPath
 
   -- Any extra files the user wants to remove
-  traverse_ (removeFileOrDirectory . i) (extraTmpFiles pkg_descr)
+  traverse_ (removePathForcibly . i) (extraTmpFiles pkg_descr)
 
   -- If the user wanted to save the config, write it back
   traverse_ (writePersistBuildConfig mbWorkDir distPref) maybeConfig
-  where
-    removeFileOrDirectory :: FilePath -> IO ()
-    removeFileOrDirectory fname = do
-      isDir <- doesDirectoryExist fname
-      isFile <- doesFileExist fname
-      if isDir
-        then removeDirectoryRecursive fname
-        else when isFile $ removeFile fname
 
 -- --------------------------------------------------------------------------
 -- Default hooks
@@ -869,28 +922,38 @@ clean pkg_descr flags = do
 -- | Hooks that correspond to a plain instantiation of the
 -- \"simple\" build system
 simpleUserHooks :: UserHooks
-simpleUserHooks =
+simpleUserHooks = simpleUserHooksWithHandles defaultVerbosityHandles
+
+-- | A version of 'simpleUserHooks' that allows setting custom logging handles.
+simpleUserHooksWithHandles :: VerbosityHandles -> UserHooks
+simpleUserHooksWithHandles verbHandles =
   emptyUserHooks
-    { confHook = configure
+    { confHook = \p -> configure_setupHooks SetupHooks.noConfigureHooks p verbHandles
     , postConf = finalChecks
-    , buildHook = defaultBuildHook
-    , replHook = defaultReplHook
-    , copyHook = \desc lbi _ f -> install desc lbi f
+    , buildHook = defaultBuildHook verbHandles
+    , replHook = defaultReplHook verbHandles
+    , copyHook = \desc lbi _ f -> install_setupHooks SetupHooks.noInstallHooks verbHandles desc lbi f
     , -- 'install' has correct 'copy' behavior with params
-      instHook = defaultInstallHook
-    , testHook = defaultTestHook
-    , benchHook = defaultBenchHook
-    , cleanHook = \p _ _ f -> clean p f
-    , hscolourHook = \p l h f -> hscolour p l (allSuffixHandlers h) f
-    , haddockHook = \p l h f -> haddock p l (allSuffixHandlers h) f
-    , regHook = defaultRegHook
-    , unregHook = \p l _ f -> unregister p l f
+      instHook = defaultInstallHook verbHandles
+    , testHook = defaultTestHook verbHandles
+    , benchHook = defaultBenchHook verbHandles
+    , cleanHook = \p _ _ f -> clean verbHandles p f
+    , hscolourHook = \p l h f -> void $ hscolour_setupHooks noBuildHooks verbHandles p l (allSuffixHandlers h) f
+    , haddockHook = \p l h f -> void $ haddock_setupHooks noBuildHooks verbHandles p l (allSuffixHandlers h) f
+    , regHook = defaultRegHook verbHandles
+    , unregHook = \p l _ f -> unregisterWithHandles verbHandles p l f
     }
   where
+    noBuildHooks pbci@(SetupHooks.PreBuildComponentInputs{SetupHooks.localBuildInfo = lbi}) =
+      builtinPreBuildHooks
+        (buildType (localPkgDescr lbi))
+        pbci
     finalChecks _args flags pkg_descr lbi =
-      checkForeignDeps pkg_descr lbi (lessVerbose verbosity)
+      checkForeignDeps pkg_descr lbi (modifyVerbosityFlags lessVerbose verbosity)
       where
-        verbosity = fromFlag (setupVerbosity $ configCommonFlags flags)
+        verbosity =
+          mkVerbosity verbHandles $
+            fromFlag (setupVerbosity $ configCommonFlags flags)
 
 -- | Basic autoconf 'UserHooks':
 --
@@ -927,9 +990,10 @@ autoconfUserHooks =
     defaultPostConf args flags pkg_descr lbi =
       do
         let common = configCommonFlags flags
-            verbosity = fromFlag $ setupVerbosity common
+            verbosity = mkVerbosity defaultVerbosityHandles (fromFlag $ setupVerbosity common)
             mbWorkDir = flagToMaybe $ setupWorkingDir common
         runConfigureScript
+          defaultVerbosityHandles
           flags
           (flagAssignment lbi)
           (withPrograms lbi)
@@ -947,7 +1011,7 @@ autoconfUserHooks =
       -> IO HookedBuildInfo
     readHookWithArgs get_common_flags _args flags = do
       let common = get_common_flags flags
-          verbosity = fromFlag (setupVerbosity common)
+          verbosity = mkVerbosity defaultVerbosityHandles (fromFlag (setupVerbosity common))
           mbWorkDir = flagToMaybe $ setupWorkingDir common
           distPref = setupDistPref common
       dist_dir <- findDistPrefOrDefault distPref
@@ -960,7 +1024,7 @@ autoconfUserHooks =
       -> IO HookedBuildInfo
     readHook get_common_flags args flags = do
       let common = get_common_flags flags
-          verbosity = fromFlag (setupVerbosity common)
+          verbosity = mkVerbosity defaultVerbosityHandles (fromFlag (setupVerbosity common))
           mbWorkDir = flagToMaybe $ setupWorkingDir common
           distPref = setupDistPref common
       noExtraFlags args
@@ -1004,7 +1068,7 @@ autoconfSetupHooks =
               , LBC.hostPlatform = plat
               }
           }
-        ) = runConfigureScript cfg flags progs plat
+        ) = runConfigureScript defaultVerbosityHandles cfg flags progs plat
 
     pre_conf_comp
       :: SetupHooks.PreConfComponentInputs
@@ -1019,7 +1083,7 @@ autoconfSetupHooks =
           , SetupHooks.component = component
           }
         ) = do
-        let verbosity = fromFlag $ configVerbosity cfg
+        let verbosity = mkVerbosity defaultVerbosityHandles (fromFlag $ configVerbosity cfg)
             mbWorkDir = flagToMaybe $ configWorkingDir cfg
             distPref = configDistPref cfg
         dist_dir <- findDistPrefOrDefault distPref
@@ -1040,48 +1104,52 @@ autoconfSetupHooks =
             }
 
 defaultTestHook
-  :: Args
+  :: VerbosityHandles
+  -> Args
   -> PackageDescription
   -> LocalBuildInfo
   -> UserHooks
   -> TestFlags
   -> IO ()
-defaultTestHook args pkg_descr localbuildinfo _ flags =
-  test args pkg_descr localbuildinfo flags
+defaultTestHook verbHandles args pkg_descr localbuildinfo _ flags =
+  test args verbHandles pkg_descr localbuildinfo flags
 
 defaultBenchHook
-  :: Args
+  :: VerbosityHandles
+  -> Args
   -> PackageDescription
   -> LocalBuildInfo
   -> UserHooks
   -> BenchmarkFlags
   -> IO ()
-defaultBenchHook args pkg_descr localbuildinfo _ flags =
-  bench args pkg_descr localbuildinfo flags
+defaultBenchHook verbHandles args pkg_descr localbuildinfo _ flags =
+  bench args verbHandles pkg_descr localbuildinfo flags
 
 defaultInstallHook
-  :: PackageDescription
-  -> LocalBuildInfo
-  -> UserHooks
-  -> InstallFlags
-  -> IO ()
-defaultInstallHook =
-  defaultInstallHook_setupHooks SetupHooks.noInstallHooks
-
-defaultInstallHook_setupHooks
-  :: SetupHooks.InstallHooks
+  :: VerbosityHandles
   -> PackageDescription
   -> LocalBuildInfo
   -> UserHooks
   -> InstallFlags
   -> IO ()
-defaultInstallHook_setupHooks inst_hooks pkg_descr localbuildinfo _ flags = do
+defaultInstallHook verbHandles =
+  defaultInstallHook_setupHooks SetupHooks.noInstallHooks verbHandles
+
+defaultInstallHook_setupHooks
+  :: SetupHooks.InstallHooks
+  -> VerbosityHandles
+  -> PackageDescription
+  -> LocalBuildInfo
+  -> UserHooks
+  -> InstallFlags
+  -> IO ()
+defaultInstallHook_setupHooks inst_hooks verbHandles pkg_descr localbuildinfo _ flags = do
   let copyFlags =
         defaultCopyFlags
           { copyDest = installDest flags
           , copyCommonFlags = installCommonFlags flags
           }
-  install_setupHooks inst_hooks pkg_descr localbuildinfo copyFlags
+  install_setupHooks inst_hooks verbHandles pkg_descr localbuildinfo copyFlags
   let registerFlags =
         defaultRegisterFlags
           { regInPlace = installInPlace flags
@@ -1089,38 +1157,60 @@ defaultInstallHook_setupHooks inst_hooks pkg_descr localbuildinfo _ flags = do
           , registerCommonFlags = installCommonFlags flags
           }
   when (hasLibs pkg_descr) $
-    register pkg_descr localbuildinfo registerFlags
+    registerWithHandles verbHandles pkg_descr localbuildinfo registerFlags
 
 defaultBuildHook
-  :: PackageDescription
+  :: VerbosityHandles
+  -> PackageDescription
   -> LocalBuildInfo
   -> UserHooks
   -> BuildFlags
   -> IO ()
-defaultBuildHook pkg_descr localbuildinfo hooks flags =
-  build pkg_descr localbuildinfo flags (allSuffixHandlers hooks)
+defaultBuildHook verbHandles pkg_descr localbuildinfo hooks flags =
+  void $
+    build_setupHooks
+      (builtinPreBuildHooks (buildType pkg_descr), const $ pure ())
+      verbHandles
+      pkg_descr
+      localbuildinfo
+      flags
+      (allSuffixHandlers hooks)
 
 defaultReplHook
-  :: PackageDescription
+  :: VerbosityHandles
+  -> PackageDescription
   -> LocalBuildInfo
   -> UserHooks
   -> ReplFlags
   -> [String]
   -> IO ()
-defaultReplHook pkg_descr localbuildinfo hooks flags args =
-  repl pkg_descr localbuildinfo flags (allSuffixHandlers hooks) args
+defaultReplHook verbHandles pkg_descr localbuildinfo hooks flags args =
+  void $
+    repl_setupHooks
+      (builtinPreBuildHooks (buildType pkg_descr))
+      verbHandles
+      pkg_descr
+      localbuildinfo
+      flags
+      (allSuffixHandlers hooks)
+      args
 
 defaultRegHook
-  :: PackageDescription
+  :: VerbosityHandles
+  -> PackageDescription
   -> LocalBuildInfo
   -> UserHooks
   -> RegisterFlags
   -> IO ()
-defaultRegHook pkg_descr localbuildinfo _ flags =
-  if hasLibs pkg_descr
-    then register pkg_descr localbuildinfo flags
-    else
+defaultRegHook verbHandles pkg_descr localbuildinfo _ flags
+  | hasLibs pkg_descr =
+      registerWithHandles verbHandles pkg_descr localbuildinfo flags
+  | otherwise =
       setupMessage
-        (fromFlag (setupVerbosity $ registerCommonFlags flags))
+        verbosity
         "Package contains no library to register:"
         (packageId pkg_descr)
+  where
+    verbosity =
+      mkVerbosity verbHandles $
+        fromFlag (setupVerbosity $ registerCommonFlags flags)

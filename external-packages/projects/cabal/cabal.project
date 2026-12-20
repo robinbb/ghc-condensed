@@ -8,8 +8,7 @@ packages:
   Cabal-tree-diff
   buildinfo-reference-generator
   cabal-benchmarks
-  cabal-install
-  cabal-install-solver
+  cabal-install-tests
   cabal-testsuite
   cabal-validate
   solver-benchmarks
@@ -21,8 +20,7 @@ optional-packages: vendored/*/*.cabal
 tests: False
 benchmarks: False
 index-state: 2026-11-10T18:10:59Z
-allow-newer: *:Cabal, *:Cabal-syntax, *:Win32, *:array, *:base, *:binary, *:bytestring, *:containers, *:deepseq, *:directory, *:exceptions, *:file-io, *:filepath, *:ghc, *:ghc-bignum, *:ghc-boot, *:ghc-boot-th, *:ghc-compact, *:ghc-experimental, *:ghc-heap, *:ghc-internal, *:ghc-platform, *:ghc-prim, *:ghc-toolchain, *:ghci, *:haddock-api, *:haddock-library, *:haskeline, *:hpc, *:integer-gmp, *:libffi-clib, *:mtl, *:os-string, *:parsec, *:pretty, *:process, *:rts, *:semaphore-compat, *:stm, *:system-cxx-std-lib, *:template-haskell, *:template-haskell-lift, *:template-haskell-quasiquoter, *:terminfo, *:text, *:time, *:transformers, *:unix, *:xhtml
-constraints: any.semaphore-compat ==1.0.0
+allow-newer: *:Cabal, *:Cabal-syntax, *:HTTP, *:Win32, *:array, *:async, *:atomic-counter, *:base, *:base16-bytestring, *:base64-bytestring, *:binary, *:bytestring, *:cabal-install, *:cabal-install-solver, *:containers, *:cryptohash-sha256, *:deepseq, *:directory, *:directory-ospath-streaming, *:echo, *:ed25519, *:edit-distance, *:exceptions, *:file-io, *:filepath, *:ghc, *:ghc-bignum, *:ghc-boot, *:ghc-boot-th, *:ghc-compact, *:ghc-experimental, *:ghc-heap, *:ghc-internal, *:ghc-platform, *:ghc-prim, *:ghc-toolchain, *:ghci, *:hackage-security, *:haddock-api, *:haddock-library, *:hashable, *:haskeline, *:hooks-exe, *:hpc, *:integer-gmp, *:libffi-clib, *:mtl, *:network, *:network-uri, *:open-browser, *:os-string, *:parsec, *:pretty, *:process, *:random, *:regex-base, *:regex-posix, *:resolv, *:rts, *:safe-exceptions, *:semaphore-compat, *:splitmix, *:stm, *:system-cxx-std-lib, *:tar, *:template-haskell, *:template-haskell-lift, *:template-haskell-quasiquoter, *:terminfo, *:text, *:th-compat, *:time, *:transformers, *:unix, *:unordered-containers, *:xhtml, *:zlib
 
 package Cabal-tests
   tests: True
@@ -30,7 +28,7 @@ package Cabal-tests
 package cabal-benchmarks
   tests: True
 
-package cabal-install
+package cabal-install-tests
   tests: True
   flags: -git-rev
 

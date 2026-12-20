@@ -15,10 +15,9 @@
 -- file for a project.
 module Distribution.Client.Init (initCmd) where
 
-import Control.Monad ((>>), (>>=))
-
 import Data.Bool (Bool(False), otherwise)
-import Control.Monad ((=<<))
+import Control.Monad (Monad((>>), (>>=)),
+                      (=<<))
 import System.IO (IO)
 
 import Distribution.Client.IndexUtils
@@ -61,5 +60,5 @@ initCmd v packageDBs repoCtxt comp progdb initFlags = do
       | fromFlagOrDefault False (simpleProject initFlags) =
           Simple.createProject
       | otherwise = case interactive initFlags of
-          Flag False -> NonInteractive.createProject comp
+          Flag False -> NonInteractive.createProject
           _ -> Interactive.createProject

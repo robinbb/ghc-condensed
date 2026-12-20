@@ -281,7 +281,7 @@ depLibraryPaths
         | (uid, _) <- componentPackageDeps clbi
         , -- Test that it's internal
         sub_target <- allTargetsInBuildOrder' pkgDescr lbi
-        , componentUnitId (targetCLBI (sub_target)) == uid
+        , componentUnitId (targetCLBI sub_target) == uid
         ]
       internalLibs =
         [ getLibDir (targetCLBI sub_target)
@@ -315,7 +315,7 @@ depLibraryPaths
     -- because you never have any internal libraries in this case;
     -- they're all external.
     let external_ipkgs = filter is_external (allPackages installed)
-        is_external ipkg = not (installedUnitId ipkg `elem` internalDeps)
+        is_external ipkg = installedUnitId ipkg `notElem` internalDeps
         -- First look for dynamic libraries in `dynamic-library-dirs`, and use
         -- `library-dirs` as a fall back.
         getDynDir pkg = case Installed.libraryDynDirs pkg of
@@ -468,7 +468,7 @@ substPathTemplate
   (LocalBuildInfo{compiler = comp, hostPlatform = plat})
   uid =
     fromPathTemplate
-      . (InstallDirs.substPathTemplate env)
+      . InstallDirs.substPathTemplate env
     where
       env =
         initialPathTemplateEnv

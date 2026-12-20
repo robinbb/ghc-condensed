@@ -169,9 +169,14 @@ configurePackage context@Context {..} = do
     -- system-cxx-std-lib is magic.. it doesn't have a cabal file or source code, so we have
     -- to treat it specially as `pkgConfFile` uses `readPackageData` to compute the version.
     systemCxxStdLib <- sequence [ systemCxxStdLibConfPath (PackageDbLoc stage iplace) | needSystemCxxStdLib ]
+    -- The package databases themselves: a cabal-install package's own one may
+    -- hold none of its dependencies yet. See Note [The cabal-install package
+    -- database] in "Context".
+    dbStamps <- map (-/- packageDbStamp) <$> packageDbsFor package (PackageDbLoc stage iplace)
     need $ extraPreConfigureDeps
             ++ deps
             ++ systemCxxStdLib
+            ++ dbStamps
 
     -- Figure out what hooks we need.
     let configureFile = replaceFileName (pkgCabalFile package) "configure"
@@ -229,7 +234,7 @@ copyPackage context@Context {..} = do
     putProgressInfo $ "| Copy package " ++ quote (pkgName package)
     gpd <- pkgGenericDescription package
     ctxPath   <- Context.contextPath context
-    pkgDbPath <- packageDbPath (PackageDbLoc stage iplace)
+    pkgDbPath <- packageDbFor package (PackageDbLoc stage iplace)
     verbosity <- getVerbosity
     let v = shakeVerbosityToCabalFlag verbosity
     traced "cabal-copy" $
@@ -259,7 +264,7 @@ resolveContextData context@Context {..} = do
     -- from the local build info @lbi@.
     pdi <- liftIO $ getHookedBuildInfo [pkgPath package, cPath -/- "build"]
 
-    pkgDbPath <- packageDbPath (PackageDbLoc stage iplace)
+    pkgDbPath <- packageDbFor package (PackageDbLoc stage iplace)
     let pd'  = C.updatePackageDescription pdi (C.localPkgDescr lbi)
         lbi' = lbi { C.localPkgDescr = pd' }
 
@@ -395,7 +400,7 @@ registerPackage rs context = do
     setupConfig <- pkgSetupConfigFile context
     need [setupConfig] -- This triggers 'configurePackage'
     pd <- packageDescription <$> readContextData context
-    db_path <- packageDbPath (PackageDbLoc (stage context) (iplace context))
+    db_path <- packageDbFor (package context) (PackageDbLoc (stage context) (iplace context))
     pid <- pkgUnitId (stage context) (package context)
     -- Note: the @cPath@ is ignored. The path that's used is the 'buildDir' path
     -- from the local build info @lbi@.

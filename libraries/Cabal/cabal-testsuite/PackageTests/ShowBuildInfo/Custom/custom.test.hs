@@ -18,15 +18,18 @@ main = setupTest $ do
           [l, e] -> (l, e)
           _ -> error "expected a library and an executable"
 
-    assertComponentPure libBI defCompAssertion
-      { modules = ["MyLib"]
-      , compType = "lib"
-      , sourceDirs = ["src"]
-      }
+    assertComponentPure
+      libBI
+      defCompAssertion
+        { modules = ["MyLib"]
+        , compType = "lib"
+        , sourceDirs = ["src"]
+        }
 
-    assertComponentPure exeBI defCompAssertion
-      { sourceFiles = ["Main.hs"]
-      , compType = "exe"
-      , sourceDirs = ["app"]
-      }
-
+    assertComponentPure
+      exeBI
+      defCompAssertion
+        { sourceFiles = ["Main.hs"]
+        , compType = "exe"
+        , sourceDirs = ["app"]
+        }

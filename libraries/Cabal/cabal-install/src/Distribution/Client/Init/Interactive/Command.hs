@@ -65,6 +65,7 @@ import Distribution.Version (Version)
 
 import Distribution.License (knownLicenses)
 import Distribution.Parsec (simpleParsec')
+import Distribution.Verbosity (verbosityFlags)
 import Language.Haskell.Extension (Language (..))
 
 -- | Main driver for interactive prompt code.
@@ -106,7 +107,7 @@ createProject v pkgIx srcDb initFlags = do
           doOverwrite
           isMinimal
           cs
-          v
+          (verbosityFlags v)
           pkgDir
           pkgType
           pkgName
@@ -465,7 +466,7 @@ languagePrompt flags pkgType = getLanguage flags $ do
     promptList
       ("Choose a language for your " ++ pkgType)
       [h2010, h98, ghc2021, ghc2024]
-      (DefaultPrompt (maybe h2010 id lastChosenLanguage))
+      (DefaultPrompt (fromMaybe h2010 lastChosenLanguage))
       Nothing
       True
 

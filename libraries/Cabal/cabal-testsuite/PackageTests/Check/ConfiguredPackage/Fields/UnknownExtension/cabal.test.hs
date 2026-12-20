@@ -1,6 +1,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
--- Uknown extension.
+-- Unknown extension.
 main = cabalTest $
   fails $ cabal "check" []

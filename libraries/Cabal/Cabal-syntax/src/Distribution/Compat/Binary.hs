@@ -8,12 +8,13 @@ import Data.Either (Either(Left, Right), either)
 import Data.Tuple (snd)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (Monad(return))
 import Data.String (String)
 import System.IO (FilePath, IO)
 
 import Control.Exception (ErrorCall (..), catch, evaluate)
 import Data.ByteString.Lazy (ByteString)
+import Data.Functor ((<&>))
 
 import Data.Binary
 
@@ -23,6 +24,6 @@ decodeFileOrFail' f = either (Left . snd) Right `fmap` decodeFileOrFail f
 
 decodeOrFailIO :: Binary a => ByteString -> IO (Either String a)
 decodeOrFailIO bs =
-  catch (evaluate (decode bs) >>= return . Right) handler
+  catch (evaluate (decode bs) <&> Right) handler
   where
     handler (ErrorCall str) = return $ Left str

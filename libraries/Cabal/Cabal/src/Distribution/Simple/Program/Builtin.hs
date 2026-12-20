@@ -60,6 +60,9 @@ import qualified Data.Map as Map
 
 -- ------------------------------------------------------------
 
+-- NOTE: if you modify the list of builtin programs below, also update documentation in
+-- the Cabal manual: option `--with-PROG` described in doc/setup-commands.rst
+
 -- | The default list of programs.
 -- These programs are typically used internally to Cabal.
 builtinPrograms :: [Program]
@@ -101,20 +104,7 @@ ghcProgram =
     }
   where
     ghcPostConf _verbosity ghcProg = do
-      let setLanguageEnv prog =
-            prog
-              { programOverrideEnv =
-                  ("LANGUAGE", Just "en")
-                    : programOverrideEnv ghcProg
-              }
-
-          ignorePackageEnv prog = prog{programDefaultArgs = "-package-env=-" : programDefaultArgs prog}
-
-          -- Only the 7.8 branch seems to be affected. Fixed in 7.8.4.
-          affectedVersionRange =
-            intersectVersionRanges
-              (laterVersion $ mkVersion [7, 8, 0])
-              (earlierVersion $ mkVersion [7, 8, 4])
+      let ignorePackageEnv prog = prog{programDefaultArgs = "-package-env=-" : programDefaultArgs prog}
 
           canIgnorePackageEnv = orLaterVersion $ mkVersion [8, 4, 4]
 
@@ -124,14 +114,9 @@ ghcProgram =
         maybe
           ghcProg
           ( \v ->
-              -- By default, ignore GHC_ENVIRONMENT variable of any package environmnet
+              -- By default, ignore GHC_ENVIRONMENT variable of any package environment
               -- files. See #10759
-              applyWhen (withinRange v canIgnorePackageEnv) ignorePackageEnv
-              -- Workaround for https://gitlab.haskell.org/ghc/ghc/-/issues/8825
-              -- (spurious warning on non-english locales)
-              $
-                applyWhen (withinRange v affectedVersionRange) setLanguageEnv $
-                  ghcProg
+              applyWhen (withinRange v canIgnorePackageEnv) ignorePackageEnv ghcProg
           )
           (programVersion ghcProg)
 
@@ -243,7 +228,10 @@ stripProgram :: Program
 stripProgram =
   (simpleProgram "strip")
     { programFindVersion = \verbosity ->
-        findProgramVersion "--version" stripExtractVersion (lessVerbose verbosity)
+        findProgramVersion
+          "--version"
+          stripExtractVersion
+          (modifyVerbosityFlags lessVerbose verbosity)
     }
 
 hsc2hsProgram :: Program
@@ -363,7 +351,7 @@ tarProgram =
             -- Some versions of tar don't support '--help'.
             `catchIO` (\_ -> return "")
         let k = "Supports --format"
-            v = if ("--format" `isInfixOf` tarHelpOutput) then "YES" else "NO"
+            v = if "--format" `isInfixOf` tarHelpOutput then "YES" else "NO"
             m = Map.insert k v (programProperties tarProg)
         return $ tarProg{programProperties = m}
     }

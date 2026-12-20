@@ -22,8 +22,7 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 main =
-  cabalTest $ withShorterPathForNewBuildStore .
-    withDelay $ do
+  cabalTest $ withShorterPathForNewBuildStore $ do
         storeDir <- testStoreDir <$> getTestEnv
         writeSourceFile "issue5782/src/Module.hs" "module Module where\nf = \"AAA\""
         recordMode DoNotRecord $

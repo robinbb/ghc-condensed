@@ -29,6 +29,7 @@ module Distribution.Simple.Setup.Copy
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
+import Prelude ()
 
 import Distribution.ReadE
 import Distribution.Simple.Command hiding (boolOpt, boolOpt')
@@ -53,7 +54,7 @@ data CopyFlags = CopyFlags
   deriving (Show, Generic)
 
 pattern CopyCommonFlags
-  :: Flag Verbosity
+  :: Flag VerbosityFlags
   -> Flag (SymbolicPath Pkg (Dir Dist))
   -> Flag (SymbolicPath CWD (Dir Pkg))
   -> Flag (SymbolicPath Pkg File)
@@ -107,12 +108,13 @@ copyCommand =
           ++ " copy foo       "
           ++ "    A component (i.e. lib, exe, test suite)"
     , commandUsage =
-        usageAlternatives "copy" $
+        usageAlternatives
+          "copy"
           [ "[FLAGS]"
           , "COMPONENTS [FLAGS]"
           ]
     , commandDefaultFlags = defaultCopyFlags
-    , commandOptions = \showOrParseArgs -> case showOrParseArgs of
+    , commandOptions = \case
         ShowArgs ->
           filter
             ( (`notElem` ["target-package-db"])
@@ -140,7 +142,7 @@ copyOptions showOrParseArgs =
         ( reqArg
             "DIR"
             (succeedReadE (Flag . CopyTo))
-            (\f -> case f of Flag (CopyTo p) -> [p]; _ -> [])
+            (\case Flag (CopyTo p) -> [p]; _ -> [])
         )
     , option
         ""
@@ -155,7 +157,7 @@ copyOptions showOrParseArgs =
         ( reqArg
             "DATABASE"
             (succeedReadE (Flag . CopyToDb))
-            (\f -> case f of Flag (CopyToDb p) -> [p]; _ -> [])
+            (\case Flag (CopyToDb p) -> [p]; _ -> [])
         )
     ]
 

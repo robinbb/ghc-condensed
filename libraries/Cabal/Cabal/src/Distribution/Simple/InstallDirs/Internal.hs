@@ -13,6 +13,7 @@ data PathComponent
   deriving (Eq, Ord, Generic)
 
 instance Binary PathComponent
+instance NFData PathComponent
 instance Structured PathComponent
 
 data PathTemplateVariable
@@ -26,6 +27,8 @@ data PathTemplateVariable
     LibsubdirVar
   | -- | The @$dynlibdir@ path variable
     DynlibdirVar
+  | -- | The @$bytecodelibdir@ path variable
+    BytecodelibdirVar
   | -- | The @$datadir@ path variable
     DatadirVar
   | -- | The @$datasubdir@ path variable
@@ -66,6 +69,7 @@ data PathTemplateVariable
   deriving (Eq, Ord, Generic)
 
 instance Binary PathTemplateVariable
+instance NFData PathTemplateVariable
 instance Structured PathTemplateVariable
 
 instance Show PathTemplateVariable where
@@ -75,6 +79,7 @@ instance Show PathTemplateVariable where
   show LibdirVar = "libdir"
   show LibsubdirVar = "libsubdir"
   show DynlibdirVar = "dynlibdir"
+  show BytecodelibdirVar = "bytecodelibdir"
   show DatadirVar = "datadir"
   show DatasubdirVar = "datasubdir"
   show DocdirVar = "docdir"
@@ -108,6 +113,7 @@ instance Read PathTemplateVariable where
         , ("libdir", LibdirVar)
         , ("libsubdir", LibsubdirVar)
         , ("dynlibdir", DynlibdirVar)
+        , ("bytecodelibdir", BytecodelibdirVar)
         , ("datadir", DatadirVar)
         , ("datasubdir", DatasubdirVar)
         , ("docdir", DocdirVar)

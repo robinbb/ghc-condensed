@@ -56,6 +56,7 @@ data TestShowDetails = Never | Failures | Always | Streaming | Direct
   deriving (Eq, Ord, Enum, Bounded, Generic, Show)
 
 instance Binary TestShowDetails
+instance NFData TestShowDetails
 instance Structured TestShowDetails
 
 knownTestShowDetails :: [TestShowDetails]
@@ -81,7 +82,7 @@ instance Monoid TestShowDetails where
   mappend = (<>)
 
 instance Semigroup TestShowDetails where
-  a <> b = if a < b then b else a
+  a <> b = max a b
 
 data TestFlags = TestFlags
   { testCommonFlags :: !CommonSetupFlags
@@ -97,7 +98,7 @@ data TestFlags = TestFlags
   deriving (Show, Generic)
 
 pattern TestCommonFlags
-  :: Flag Verbosity
+  :: Flag VerbosityFlags
   -> Flag (SymbolicPath Pkg (Dir Dist))
   -> Flag (SymbolicPath CWD (Dir Pkg))
   -> Flag (SymbolicPath Pkg File)
@@ -127,8 +128,8 @@ defaultTestFlags :: TestFlags
 defaultTestFlags =
   TestFlags
     { testCommonFlags = defaultCommonSetupFlags
-    , testHumanLog = toFlag $ toPathTemplate $ "$pkgid-$test-suite.log"
-    , testMachineLog = toFlag $ toPathTemplate $ "$pkgid.log"
+    , testHumanLog = toFlag $ toPathTemplate "$pkgid-$test-suite.log"
+    , testMachineLog = toFlag $ toPathTemplate "$pkgid.log"
     , testShowDetails = toFlag Direct
     , testKeepTix = toFlag False
     , testWrapper = NoFlag
@@ -233,7 +234,7 @@ testOptions' showOrParseArgs =
     , option
         []
         ["fail-when-no-test-suites"]
-        ("Exit with failure when no test suites are found.")
+        "Exit with failure when no test suites are found."
         testFailWhenNoTestSuites
         (\v flags -> flags{testFailWhenNoTestSuites = v})
         trueArg

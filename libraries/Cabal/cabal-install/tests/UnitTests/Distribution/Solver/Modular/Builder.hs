@@ -7,6 +7,7 @@ import Data.Int (Int)
 
 import Distribution.Solver.Modular.Builder
 
+import Data.Bifunctor (second)
 import Test.Tasty
 import Test.Tasty.QuickCheck
 
@@ -18,7 +19,7 @@ tests =
 -- | Simpler splits implementation
 splits' :: [a] -> [(a, [a])]
 splits' [] = []
-splits' (x : xs) = (x, xs) : map (\(y, ys) -> (y, x : ys)) (splits' xs)
+splits' (x : xs) = (x, xs) : map (second (x :)) (splits' xs)
 
 splitsTest :: [Int] -> Property
 splitsTest xs = splits' xs === splits xs

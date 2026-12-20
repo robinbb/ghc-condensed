@@ -2,7 +2,6 @@
 module UnitTests.Distribution.Client.Get (tests) where
 
 import Prelude (fromInteger)
-
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
@@ -10,8 +9,6 @@ import Data.Bool (Bool(False, True))
 import Data.Function (($))
 import Text.Show (Show(show))
 import System.IO (IO, writeFile)
-import Prelude (undefined)
-
 import Distribution.Client.Get
 
 import Distribution.Client.Types.SourceRepo (SourceRepositoryPackage (..))
@@ -48,7 +45,7 @@ tests =
   ]
 
 verbosity :: Verbosity
-verbosity = Verbosity.silent -- for debugging try verbose
+verbosity = Verbosity.mkVerbosity Verbosity.defaultVerbosityHandles Verbosity.silent -- for debugging try verbose
 
 pkgidfoo :: PackageId
 pkgidfoo = PackageIdentifier (mkPackageName "foo") (mkVersion [1, 0])
@@ -215,4 +212,4 @@ assertException action = do
     Right _ ->
       assertFailure $
         "expected exception of type "
-          ++ show (typeOf (undefined :: e))
+          ++ show (typeRep (Proxy :: Proxy e))

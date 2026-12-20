@@ -353,7 +353,11 @@ library
     -- the curve and field code compile to no conditional jumps at either
     -- level, and what -O3 adds in cbits/crypton_powm.c is loop control over
     -- limb counts, which are public.
-    cc-options:       -std=gnu99 -O3
+    -- gnu11, not upstream's gnu99: Cabal 3.18 passes cc-options to every
+    -- GHC invocation, so the C stubs GHC writes for the library's capi
+    -- imports are compiled with it too, and the RTS headers they include
+    -- require C11.
+    cc-options:       -std=gnu11 -O3
     c-sources:
         cbits/curve25519/x25519.c
         cbits/crypton_modinv.c

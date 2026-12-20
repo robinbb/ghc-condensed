@@ -1,4 +1,3 @@
-
 -----------------------------------------------------------------------------
 
 -----------------------------------------------------------------------------
@@ -25,6 +24,7 @@ module Distribution.Client.BuildReports.Storage
   ) where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import Distribution.Client.BuildReports.Anonymous (BuildReport, newBuildReport, showBuildReport)
 import qualified Distribution.Client.BuildReports.Anonymous as BuildReport
@@ -89,14 +89,15 @@ storeAnonymous reports =
     separate
       :: [(BuildReport, Maybe Repo)]
       -> [(Repo, [BuildReport])]
-    separate =
-      map (\case rs@((_, repo, _) : _) -> (repo, [r | (r, _, _) <- rs])
-                 _ -> error "map: unexpected value")
-        . map (concatMap toList)
-        . L.groupBy (equating (repoName' . head))
-        . sortBy (comparing (repoName' . head))
-        . groupBy (equating repoName')
-        . onlyRemote
+    separate xs =
+      [ (repo, [r | (r, _, _) <- rs])
+      | rs@((_, repo, _) : _) <-
+          map (concatMap toList)
+            . L.groupBy (equating (repoName' . head))
+            . sortBy (comparing (repoName' . head))
+            . groupBy (equating repoName')
+            $ onlyRemote xs
+      ]
 
     repoName' (_, _, rrepo) = remoteRepoName rrepo
 
@@ -147,11 +148,10 @@ storeLocal cinfo templates reports platform =
             cinfo
             platform
 
-    groupByFileName =
-      map (\case grp@((filename, _) : _) -> (filename, map snd grp)
-                 _ -> error "groupByFileName: unexpected value")
-        . L.groupBy (equating fst)
-        . sortBy (comparing fst)
+    groupByFileName xs =
+      [ (filename, map snd grp)
+      | grp@((filename, _) : _) <- L.groupBy (equating fst) $ sortBy (comparing fst) xs
+      ]
 
 -- ------------------------------------------------------------
 

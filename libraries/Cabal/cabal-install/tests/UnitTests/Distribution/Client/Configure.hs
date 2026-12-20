@@ -11,7 +11,6 @@ import Data.Monoid (Monoid(mempty))
 
 import Distribution.Client.CmdConfigure
 
-import Control.Monad
 import qualified Data.Map as Map
 import Distribution.Client.NixStyleOptions
 import Distribution.Client.ProjectConfig.Types
@@ -19,11 +18,13 @@ import Distribution.Client.ProjectFlags
 import Distribution.Client.Setup
 import Distribution.Simple
 import Distribution.Simple.Flag
+import Distribution.Simple.Utils (removeFileForcibly)
 import Distribution.Verbosity
 import System.Directory
 import System.FilePath
 import Test.Tasty
 import Test.Tasty.HUnit
+import Control.Monad ((>>=), (>>))
 
 tests :: [TestTree]
 tests =
@@ -116,9 +117,7 @@ configureTests =
                 }
             backup = projectDir </> "cabal.project.local~"
 
-        exists <- doesFileExist backup
-        when exists $
-          removeFile backup
+        removeFileForcibly backup
 
         _ <- configureAction' flags [] defaultGlobalFlags
 

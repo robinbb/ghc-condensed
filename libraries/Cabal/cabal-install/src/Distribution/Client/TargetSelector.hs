@@ -2,7 +2,7 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
--- TODO
+{-# LANGUAGE ViewPatterns #-}
 
 -----------------------------------------------------------------------------
 
@@ -42,6 +42,7 @@ module Distribution.Client.TargetSelector
   ) where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import Distribution.Client.Types
   ( PackageLocation (..)
@@ -97,7 +98,12 @@ import Control.Arrow ((&&&))
 import Control.Monad hiding
   ( mfilter
   )
+import Data.Bifunctor (second)
+#if MIN_VERSION_base(4,20,0)
 import Data.Functor as UZ (unzip)
+#else
+import qualified Data.List.NonEmpty as UZ (unzip)
+#endif
 import Data.List
   ( stripPrefix
   )
@@ -157,8 +163,8 @@ import qualified Prelude (foldr1)
 
 -- ------------------------------------------------------------
 
--- | A target selector is expression selecting a set of components (as targets
--- for a actions like @build@, @run@, @test@ etc). A target selector
+-- | A target selector is an expression selecting a set of components (as targets
+-- for actions like @build@, @run@, @test@ etc). A target selector
 -- corresponds to the user syntax for referring to targets on the command line.
 --
 -- From the users point of view a target can be many things: packages, dirs,
@@ -250,7 +256,7 @@ readTargetSelectors
 readTargetSelectors = readTargetSelectorsWith defaultDirActions
 
 readTargetSelectorsWith
-  :: (Applicative m, Monad m)
+  :: Monad m
   => DirActions m
   -> [PackageSpecifier (SourcePackage (PackageLocation a))]
   -> Maybe ComponentKindFilter
@@ -318,7 +324,7 @@ parseTargetString :: String -> Maybe TargetString
 parseTargetString =
   readPToMaybe parseTargetApprox
   where
-    parseTargetApprox :: Parse.ReadP r TargetString
+    parseTargetApprox :: Parse.ReadP TargetString
     parseTargetApprox =
       ( do
           a <- tokenQEnd
@@ -383,7 +389,7 @@ parseTargetString =
     tokenQ0 = parseHaskellString <++ token0
     tokenEnd = Parse.munch1 (/= ':')
     tokenQEnd = parseHaskellString <++ tokenEnd
-    parseHaskellString :: Parse.ReadP r String
+    parseHaskellString :: Parse.ReadP String
     parseHaskellString = Parse.readS_to_P reads
 
 -- | Render a 'TargetString' back as the external syntax. This is mainly for
@@ -447,7 +453,7 @@ noFileStatus :: FileStatus
 noFileStatus = FileStatusNotExists False
 
 getTargetStringFileStatus
-  :: (Applicative m, Monad m)
+  :: Monad m
   => DirActions m
   -> TargetString
   -> m TargetStringFileStatus
@@ -757,9 +763,7 @@ disambiguateTargetSelectors matcher matchInput exactMatch matchResults =
           Left
             ( originalMatch
             , [ (forgetFileStatus rendering, matches)
-              | rendering <- matchRenderings
-              , let (m, matches) = (\case { Match m' _ matches' -> (m', matches'); _ -> error "results: unexpected value" }) $
-                      memoisedMatches Map.! rendering
+              | rendering@((memoisedMatches Map.!?) -> Just (Match m _ matches)) <- matchRenderings
               , m /= Inexact
               ]
             )
@@ -803,7 +807,7 @@ reportTargetSelectorProblems verbosity problems = do
         $ map
           ( \(rendering, matches) ->
               ( showTargetString rendering
-              , (map (\match -> showTargetSelector match ++ " (" ++ showTargetSelectorKind match ++ ")") matches)
+              , map (\match -> showTargetSelector match ++ " (" ++ showTargetSelectorKind match ++ ")") matches
               )
           )
           renderingsAndMatches
@@ -820,7 +824,7 @@ reportTargetSelectorProblems verbosity problems = do
     targets ->
       dieWithException verbosity $
         NoSuchTargetSelectorErr $
-          map (\(target, nosuch) -> (showTargetString target, nosuch)) targets
+          map (first showTargetString) targets
 
   case [(t, ts) | TargetSelectorAmbiguous t ts <- problems] of
     [] -> return ()
@@ -830,7 +834,7 @@ reportTargetSelectorProblems verbosity problems = do
           map
             ( \(target, amb) ->
                 ( showTargetString target
-                , (map (\(ut, bt) -> (showTargetString ut, showTargetSelectorKind bt)) amb)
+                , map (\(ut, bt) -> (showTargetString ut, showTargetSelectorKind bt)) amb
                 )
             )
             targets
@@ -1099,12 +1103,9 @@ syntaxForm1File ps =
   -- all the other forms we don't require that.
   syntaxForm1 render $ \str1 fstatus1 ->
     expecting "file" str1 $ do
-      (pkgfile, kpkg) <-
+      (pkgfile, KnownPackage{pinfoId, pinfoComponents}) <-
         -- always returns the KnownPackage case
         matchPackageDirectoryPrefix ps fstatus1
-      let (pinfoId, pinfoComponents) = case kpkg of
-            KnownPackage{pinfoId = i, pinfoComponents = c} -> (i, c)
-            _ -> error "syntaxForm1File: unexpected value"
       orNoThingIn "package" (prettyShow (packageName pinfoId)) $ do
         (filepath, c) <- matchComponentFile pinfoComponents pkgfile
         return (TargetComponent pinfoId (cinfoName c) (FileTarget filepath))
@@ -1129,7 +1130,7 @@ syntaxForm2MetaAll =
       [TargetStringFileStatus2 "" noFileStatus "all"]
     render _ = []
 
--- | Syntax:  all : filer
+-- | Syntax:  all : filter
 --
 -- > cabal build all:tests
 syntaxForm2AllFilter :: Syntax
@@ -1143,7 +1144,7 @@ syntaxForm2AllFilter =
       [TargetStringFileStatus2 "all" noFileStatus (dispF kfilter)]
     render _ = []
 
--- | Syntax:  package : filer
+-- | Syntax:  package : filter
 --
 -- > cabal build foo:tests
 syntaxForm2PackageFilter :: [KnownPackage] -> Syntax
@@ -1717,47 +1718,41 @@ syntaxForm3 :: Renderer -> Match3 -> Syntax
 syntaxForm4 :: Renderer -> Match4 -> Syntax
 syntaxForm5 :: Renderer -> Match5 -> Syntax
 syntaxForm7 :: Renderer -> Match7 -> Syntax
-syntaxForm1 render f =
-  Syntax QL1 match render
+syntaxForm1 render f = Syntax QL1 match render
   where
-    match = \case (TargetStringFileStatus1 str1 fstatus1) ->
-                   f str1 fstatus1
-                  _ -> error "match: unexpected value"
+    match = \case
+      TargetStringFileStatus1 str1 fstatus1 -> f str1 fstatus1
+      _ -> mzero
 
-syntaxForm2 render f =
-  Syntax QL2 match render
+syntaxForm2 render f = Syntax QL2 match render
   where
-    match = \case (TargetStringFileStatus2 str1 fstatus1 str2) ->
-                   f str1 fstatus1 str2
-                  _ -> error "match: unexpected value"
+    match = \case
+      TargetStringFileStatus2 str1 fstatus1 str2 -> f str1 fstatus1 str2
+      _ -> mzero
 
-syntaxForm3 render f =
-  Syntax QL3 match render
+syntaxForm3 render f = Syntax QL3 match render
   where
-    match = \case (TargetStringFileStatus3 str1 fstatus1 str2 str3) ->
-                   f str1 fstatus1 str2 str3
-                  _ -> error "match: unexpected value"
+    match = \case
+      TargetStringFileStatus3 str1 fstatus1 str2 str3 -> f str1 fstatus1 str2 str3
+      _ -> mzero
 
-syntaxForm4 render f =
-  Syntax QLFull match render
+syntaxForm4 render f = Syntax QLFull match render
   where
-    match (TargetStringFileStatus4 str1 str2 str3 str4) =
-      f str1 str2 str3 str4
-    match _ = mzero
+    match = \case
+      TargetStringFileStatus4 str1 str2 str3 str4 -> f str1 str2 str3 str4
+      _ -> mzero
 
-syntaxForm5 render f =
-  Syntax QLFull match render
+syntaxForm5 render f = Syntax QLFull match render
   where
-    match (TargetStringFileStatus5 str1 str2 str3 str4 str5) =
-      f str1 str2 str3 str4 str5
-    match _ = mzero
+    match = \case
+      TargetStringFileStatus5 str1 str2 str3 str4 str5 -> f str1 str2 str3 str4 str5
+      _ -> mzero
 
-syntaxForm7 render f =
-  Syntax QLFull match render
+syntaxForm7 render f = Syntax QLFull match render
   where
-    match (TargetStringFileStatus7 str1 str2 str3 str4 str5 str6 str7) =
-      f str1 str2 str3 str4 str5 str6 str7
-    match _ = mzero
+    match = \case
+      TargetStringFileStatus7 str1 str2 str3 str4 str5 str6 str7 -> f str1 str2 str3 str4 str5 str6 str7
+      _ -> mzero
 
 dispP :: Package p => p -> String
 dispP = prettyShow . packageName
@@ -1835,7 +1830,7 @@ emptyKnownTargets = KnownTargets [] [] [] [] [] []
 
 getKnownTargets
   :: forall m a
-   . (Applicative m, Monad m)
+   . Monad m
   => DirActions m
   -> [PackageSpecifier (SourcePackage (PackageLocation a))]
   -> m KnownTargets
@@ -1871,7 +1866,7 @@ getKnownTargets dirActions@DirActions{..} pkgs = do
       [c | KnownPackage{pinfoComponents} <- ps, c <- pinfoComponents]
 
 collectKnownPackageInfo
-  :: (Applicative m, Monad m)
+  :: Monad m
   => DirActions m
   -> PackageSpecifier (SourcePackage (PackageLocation a))
   -> m KnownPackage
@@ -2185,7 +2180,7 @@ matchComponentKindAndName cs ckind str =
     (map render cs)
     $ increaseConfidenceFor
     $ matchInexactly
-      (\(ck, cn) -> (ck, caseFold cn))
+      (second caseFold)
       (\c -> (cinfoKind c, cinfoStrName c))
       cs
       (ckind, str)
@@ -2288,7 +2283,7 @@ matchComponentModuleFile cs str = do
 -- | Compare two filepaths for equality using DirActions' canonicalizePath
 -- to normalize AND canonicalize filepaths before comparison.
 compareFilePath
-  :: (Applicative m, Monad m)
+  :: Monad m
   => DirActions m
   -> FilePath
   -> FilePath
@@ -2389,6 +2384,9 @@ instance MonadPlus Match where
   mzero = empty
   mplus = matchPlus
 
+instance MonadFail Match where
+  fail _ = mzero
+
 (</>) :: Match a -> Match a -> Match a
 (</>) = matchPlusShadowing
 
@@ -2400,8 +2398,8 @@ infixl 3 </>
 --
 -- This operator is associative, has unit 'mzero' and is also commutative.
 matchPlus :: Match a -> Match a -> Match a
-matchPlus a@(Match _ _ _) (NoMatch _ _) = a
-matchPlus (NoMatch _ _) b@(Match _ _ _) = b
+matchPlus a@Match{} NoMatch{} = a
+matchPlus NoMatch{} b@Match{} = b
 matchPlus a@(NoMatch d_a ms_a) b@(NoMatch d_b ms_b)
   | d_a > d_b = a -- We only really make use of the depth in the NoMatch case.
   | d_a < d_b = b
@@ -2498,10 +2496,7 @@ data MaybeAmbiguous a
 -- | A primitive matcher that looks up a value in a finite 'Map'. The
 -- value must match exactly.
 matchExactly :: Ord k => (a -> k) -> [a] -> (k -> Match a)
-matchExactly key xs =
-  \k -> case Map.lookup k m of
-    Nothing -> mzero
-    Just ys -> exactMatches ys
+matchExactly key xs = \k -> maybe mzero exactMatches (Map.lookup k m)
   where
     m = Map.fromListWith (++) [(key x, [x]) | x <- xs]
 
@@ -2522,9 +2517,7 @@ matchInexactly
 matchInexactly cannonicalise key xs =
   \k -> case Map.lookup k m of
     Just ys -> exactMatches ys
-    Nothing -> case Map.lookup (cannonicalise k) m' of
-      Just ys -> inexactMatches ys
-      Nothing -> mzero
+    Nothing -> maybe mzero inexactMatches (Map.lookup (cannonicalise k) m')
   where
     m = Map.fromListWith (++) [(key x, [x]) | x <- xs]
 

@@ -103,7 +103,7 @@ module Distribution.Client.ProjectOrchestration
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Distribution.Compat.Directory
+import System.Directory
   ( makeAbsolute
   )
 
@@ -293,10 +293,7 @@ establishProjectBaseContextWithRoot verbosity cliConfig projectRoot currentComma
         } = projectConfigShared projectConfig
 
       mlogsDir = Setup.flagToMaybe projectConfigLogsDir
-  mstoreDir <-
-    sequenceA $
-      makeAbsolute
-        <$> Setup.flagToMaybe projectConfigStoreDir
+  mstoreDir <- traverse makeAbsolute (Setup.flagToMaybe projectConfigStoreDir)
 
   cabalDirLayout <- mkCabalDirLayout mstoreDir mlogsDir
 
@@ -307,8 +304,10 @@ establishProjectBaseContextWithRoot verbosity cliConfig projectRoot currentComma
           projectConfig
 
   -- https://github.com/haskell/cabal/issues/6013
+  -- https://github.com/haskell/cabal/issues/7401
+  let projPath = distProjectFile distDirLayout ProjectFileKeyMain
   when (null (projectPackages projectConfig) && null (projectPackagesOptional projectConfig)) $
-    warn verbosity "There are no packages or optional-packages in the project"
+    dieWithException verbosity (ProjectConfigNoPackages projPath)
 
   return
     ProjectBaseContext
@@ -468,7 +467,7 @@ runProjectBuildPhase
     where
       previousBuildOutcomes :: BuildStatusMap -> BuildOutcomes
       previousBuildOutcomes =
-        Map.mapMaybe $ \status -> case status of
+        Map.mapMaybe $ \case
           BuildStatusUpToDate buildSuccess -> Just (Right buildSuccess)
           -- TODO: [nice to have] record build failures persistently
           _ -> Nothing
@@ -579,7 +578,7 @@ uniqueTargetSelectors = ordNub . allTargetSelectors
 
 -- | Resolve targets from a solver result.
 --
--- This is a convenience wrapper around 'resolveTargetsFromSolver' that takes an
+-- This is a convenience wrapper around 'resolveTargets' that takes an
 -- 'ElaboratedInstallPlan' directly, rather than requiring the caller to
 -- construct the 'AvailableTargetIndexes' first.
 resolveTargetsFromSolver
@@ -595,7 +594,7 @@ resolveTargetsFromSolver
        -> Either (TargetProblem err) k
      )
   -> ElaboratedInstallPlan
-  -> Maybe (SourcePackageDb)
+  -> Maybe SourcePackageDb
   -> [TargetSelector]
   -> Either [TargetProblem err] TargetsMap
 resolveTargetsFromSolver selectPackageTargets selectComponentTarget installPlan sourceDb targetSelectors =
@@ -679,7 +678,7 @@ resolveTargets
        -> Either (TargetProblem err) k
      )
   -> AvailableTargetIndexes u
-  -> Maybe (SourcePackageDb)
+  -> Maybe SourcePackageDb
   -> [TargetSelector]
   -> Either [TargetProblem err] (TargetsMapX u)
 resolveTargets
@@ -780,7 +779,7 @@ resolveTargets
         -> [(b, ComponentName)]
         -> [(b, ComponentTarget)]
       componentTargets subtarget =
-        map (fmap (\cname -> ComponentTarget cname subtarget))
+        map (fmap (`ComponentTarget` subtarget))
 
       selectComponentTargets
         :: SubComponentTarget
@@ -853,7 +852,7 @@ availableTargetIndexes installPlan = AvailableTargetIndexes{..}
     availableTargetsByPackageNameAndComponentName =
       Map.mapKeysWith
         (++)
-        (\(pkgid, cname) -> (packageName pkgid, cname))
+        (first packageName)
         availableTargetsByPackageIdAndComponentName
 
     availableTargetsByPackageNameAndUnqualComponentName
@@ -952,7 +951,7 @@ availableTargetIndexesFromSourcePackages pkgSpecifiers = AvailableTargetIndexes{
     availableTargetsByPackageNameAndComponentName =
       Map.mapKeysWith
         (++)
-        (\(pkgid, cname) -> (packageName pkgid, cname))
+        (first packageName)
         availableTargetsByPackageIdAndComponentName
 
     availableTargetsByPackageNameAndUnqualComponentName
@@ -1015,7 +1014,7 @@ selectBuildableTargetsWith' p =
   (fmap . map) forgetTargetDetail . unzip . zipBuildableTargetsWith p
 
 forgetTargetDetail :: AvailableTarget k -> AvailableTarget ()
-forgetTargetDetail = fmap (const ())
+forgetTargetDetail = void
 
 forgetTargetsDetail :: [AvailableTarget k] -> [AvailableTarget ()]
 forgetTargetsDetail = map forgetTargetDetail
@@ -1117,11 +1116,11 @@ printPlan
       pkgs = InstallPlan.executionOrder elaboratedPlan
 
       ifVerbose s
-        | verbosity >= verbose = s
+        | verbosityLevel verbosity >= Verbose = s
         | otherwise = ""
 
       ifNormal s
-        | verbosity >= verbose = ""
+        | verbosityLevel verbosity >= Verbose = ""
         | otherwise = s
 
       wouldWill
@@ -1131,9 +1130,10 @@ printPlan
       showPkgAndReason :: ElaboratedReadyPackage -> String
       showPkgAndReason (ReadyPackage elab) =
         unwords $
-          filter (not . null) $
+          filter
+            (not . null)
             [ " -"
-            , if verbosity >= deafening
+            , if verbosityLevel verbosity >= Deafening
                 then prettyShow (installedUnitId elab)
                 else prettyShow (packageId elab)
             , case elabBuildStyle elab of
@@ -1186,9 +1186,10 @@ printPlan
                 verbosity
                 Nothing -- omit working directory
                 (makeSymbolicPath "$builddir")
+                (setupHsConfigureArgs elab)
                 buildSettingKeepTempFiles
             fullConfigureFlags =
-              runIdentity $
+              runIdentity
                 ( setupHsConfigureFlags
                     (\_ -> return (error "unused"))
                     elaboratedPlan
@@ -1301,7 +1302,7 @@ writeBuildReports settings buildContext plan buildOutcomes = do
               Right br -> case buildResultTests br of
                 TestsNotTried -> BuildReports.NotTried
                 TestsOk -> BuildReports.Ok
-         in Just $ (BuildReports.BuildReport (packageId pkg) os arch (compilerId comp) cabalInstallID (elabFlagAssignment pkg) (map (packageId . fst) $ elabLibDependencies pkg) installOutcome docsOutcome testsOutcome, getRepo . elabPkgSourceLocation $ pkg) -- TODO handle failure log files?
+         in Just (BuildReports.BuildReport (packageId pkg) os arch (compilerId comp) cabalInstallID (elabFlagAssignment pkg) (map (packageId . fst) $ elabLibDependencies pkg) installOutcome docsOutcome testsOutcome, getRepo . elabPkgSourceLocation $ pkg) -- TODO handle failure log files?
       fromPlanPackage _ _ = Nothing
       buildReports = mapMaybe (\x -> fromPlanPackage x (InstallPlan.lookupBuildOutcome x buildOutcomes)) $ InstallPlan.toList plan
 
@@ -1345,14 +1346,14 @@ dieOnBuildFailures verbosity currentCommand plan buildOutcomes
         unlines
           [ case failureClassification of
             ShowBuildSummaryAndLog reason _
-              | verbosity > normal ->
+              | verbosityLevel verbosity > Normal ->
                   renderFailureDetail mentionDepOf pkg reason
               | otherwise ->
                   renderFailureSummary mentionDepOf pkg reason
                     ++ ". See the build log above for details."
             ShowBuildSummaryOnly reason ->
               renderFailureDetail mentionDepOf pkg reason
-          | let mentionDepOf = verbosity <= normal
+          | let mentionDepOf = verbosityLevel verbosity <= Normal
           , (pkg, failureClassification) <- failuresClassification
           ]
   where
@@ -1367,7 +1368,7 @@ dieOnBuildFailures verbosity currentCommand plan buildOutcomes
       [ (pkg, classifyBuildFailure failure)
       | (pkgid, failure) <- failures
       , case buildFailureReason failure of
-          DependentFailed{} -> verbosity > normal
+          DependentFailed{} -> verbosityLevel verbosity > Normal
           _ -> True
       , InstallPlan.Configured pkg <-
           maybeToList (InstallPlan.lookup plan pkgid)
@@ -1496,9 +1497,9 @@ dieOnBuildFailures verbosity currentCommand plan buildOutcomes
     renderDependencyOf pkgid =
       case ultimateDeps pkgid of
         [] -> ""
-        (p1 : []) ->
+        [p1] ->
           " (which is required by " ++ elabPlanPackageName verbosity p1 ++ ")"
-        (p1 : p2 : []) ->
+        [p1, p2] ->
           " (which is required by "
             ++ elabPlanPackageName verbosity p1
             ++ " and "

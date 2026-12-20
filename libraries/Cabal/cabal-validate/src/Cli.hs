@@ -217,6 +217,7 @@ resolveOpts opts = do
               , optional (rawRunLibSuite opts && not (null (rawExtraCompilers opts))) LibSuiteExtras
               , optional (rawRunCliTests opts && not (rawLibOnly opts)) CliTests
               , optional (rawRunCliSuite opts && not (rawLibOnly opts)) CliSuite
+              , optional (rawRunSolverTests opts) SolverTests
               , optionals (rawSolverBenchmarks opts) [SolverBenchmarksTests, SolverBenchmarksRun]
               ]
 
@@ -230,6 +231,7 @@ resolveOpts opts = do
             , "Cabal-QuickCheck"
             , "Cabal-tree-diff"
             , "Cabal-described"
+            , "cabal-install-solver"
             ]
           , optionals
               (not (rawLibOnly opts))
@@ -262,8 +264,8 @@ resolveOpts opts = do
         maybe
           -- If neither `--hide-successes` or `--no-hide-successes` was given, then
           -- only `--hide-successes` if `--quiet` is given.
-          (optional (rawVerbosity opts <= Quiet) "--hide-successes")
-          (\hideSuccesses -> optional hideSuccesses "--hide-successes")
+          ((rawVerbosity opts <= Quiet) `optional` "--hide-successes")
+          (`optional` "--hide-successes")
           (rawTastyHideSuccesses opts)
           ++ maybe
             []
@@ -322,6 +324,7 @@ data RawOpts = RawOpts
   , rawRunCliTests :: Bool
   , rawRunLibSuite :: Bool
   , rawRunCliSuite :: Bool
+  , rawRunSolverTests :: Bool
   , rawSolverBenchmarks :: Bool
   , rawHackageTests :: HackageTests
   }
@@ -436,6 +439,11 @@ rawOptsParser =
       False
       "run-cli-suite"
       ( help "Run `cabal-testsuite` with the `cabal-install` executable"
+      )
+    <*> boolOption
+      True
+      "run-solver-tests"
+      ( help "Run `cabal-install-solver` tests"
       )
     <*> boolOption
       False

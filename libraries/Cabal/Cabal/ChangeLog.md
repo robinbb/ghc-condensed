@@ -1,4 +1,10 @@
-# 3.16.1.0 [Artem Pelenitsyn](mailto:a@pelenitsyn.top) November 2025
+# 3.18.2.0 [Francesco Ariis](mailto:fa-ml@ariis.it) September 2026
+* See https://github.com/haskell/cabal/blob/master/release-notes/Cabal-3.18.2.0.md
+
+# 3.18.1.0 [Artem Pelenitsyn](mailto:a@pelenitsyn.top) July 2026
+* See https://github.com/haskell/cabal/blob/master/release-notes/Cabal-3.18.1.0.md
+
+# 3.16.1.0 [Artem Pelenitsyn](mailto:a@pelenitsyn.top) December 2025
 * See https://github.com/haskell/cabal/blob/master/release-notes/Cabal-3.16.1.0.md
 
 # 3.16.0.0 [Artem Pelenitsyn](mailto:a@pelenitsyn.top) July 2025
@@ -589,7 +595,7 @@
   * Support module thinning and renaming (#2038).
   * Add a new license type: UnspecifiedLicense (#2141).
   * Remove support for Hugs and nhc98 (#2168).
-  * Invoke `tar` with `--formar ustar` if possible in `sdist` (#1903).
+  * Invoke `tar` with `--format ustar` if possible in `sdist` (#1903).
   * Replace `--enable-library-coverage` with `--enable-coverage`, which
   enables program coverage for all components (#1945).
   * Suggest that `ExitFailure 9` is probably due to memory

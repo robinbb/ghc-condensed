@@ -51,11 +51,11 @@ GenericPackageDescription {
           buildTools = [],
           buildToolDepends = [],
           cppOptions = [],
-          jsppOptions = [],
           asmOptions = [],
           cmmOptions = [],
           ccOptions = [],
           cxxOptions = [],
+          jsppOptions = [],
           ldOptions = [],
           hsc2hsOptions = [],
           pkgconfigDepends = [],
@@ -116,20 +116,6 @@ GenericPackageDescription {
                       (UnqualComponentName
                         "sublib")]))],
           mixins = []}},
-      condTreeConstraints = [
-        Dependency
-          (PackageName "base")
-          (OrLaterVersion (mkVersion [0]))
-          mainLibSet,
-        Dependency
-          (PackageName "issue")
-          (OrLaterVersion (mkVersion [0]))
-          (NonEmptySet.fromNonEmpty
-            (NE.fromList
-              [
-                LSubLibName
-                  (UnqualComponentName
-                    "sublib")]))],
       condTreeComponents = []},
   condSubLibraries = [
     _×_
@@ -149,11 +135,11 @@ GenericPackageDescription {
             buildTools = [],
             buildToolDepends = [],
             cppOptions = [],
-            jsppOptions = [],
             asmOptions = [],
             cmmOptions = [],
             ccOptions = [],
             cxxOptions = [],
+            jsppOptions = [],
             ldOptions = [],
             hsc2hsOptions = [],
             pkgconfigDepends = [],
@@ -201,7 +187,6 @@ GenericPackageDescription {
             customFieldsBI = [],
             targetBuildDepends = [],
             mixins = []}},
-        condTreeConstraints = [],
         condTreeComponents = []}],
   condForeignLibs = [],
   condExecutables = [],

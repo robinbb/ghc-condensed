@@ -16,14 +16,20 @@ module Distribution.Simple.Build.PackageInfoModule
   ) where
 
 import Distribution.Compat.Prelude
+import Prelude ()
 
 import Distribution.Package
-import Distribution.PackageDescription
-import Distribution.Simple.Compiler
-import Distribution.Simple.LocalBuildInfo
-import Distribution.Utils.ShortText
-import Distribution.Version
-import Language.Haskell.Extension
+  ( PackageName
+  , packageName
+  , packageVersion
+  , unPackageName
+  )
+import Distribution.Simple.Compiler (compilerExtensions)
+import Distribution.Simple.LocalBuildInfo (LocalBuildInfo, compiler)
+import Language.Haskell.Extension (Extension (..), KnownExtension (..))
+import Distribution.Types.PackageDescription (PackageDescription (..))
+import Distribution.Types.Version (versionNumbers)
+import Distribution.Utils.ShortText (fromShortText)
 
 import qualified Distribution.Simple.Build.PackageInfoModule.Z as Z
 

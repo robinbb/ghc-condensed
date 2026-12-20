@@ -1,3 +1,4 @@
+{-# LANGUAGE MultiWayIf #-}
 
 -----------------------------------------------------------------------------
 
@@ -26,6 +27,7 @@ module Distribution.Simple.UHC
   ) where
 
 import Distribution.Compat.Prelude
+import Prelude ()
 
 import Distribution.InstalledPackageInfo
 import Distribution.Package hiding (installedUnitId)
@@ -73,6 +75,7 @@ configure verbosity hcPath progdb = do
           , compilerLanguages = uhcLanguages
           , compilerExtensions = uhcLanguageExtensions
           , compilerProperties = Map.empty
+          , compilerWiredInUnitIds = Nothing
           }
       compPlatform = Nothing
   return (comp, compPlatform, progdb')
@@ -116,18 +119,17 @@ getInstalledPackages verbosity comp mbWorkDir packagedbs progdb = do
   let compilerid = compilerId comp
   systemPkgDir <- getGlobalPackageDir verbosity progdb
   userPkgDir <- getUserPackageDir
-  let pkgDirs = nub (concatMap (packageDbPaths userPkgDir systemPkgDir mbWorkDir) packagedbs)
+  let pkgDirs = ordNub (concatMap (packageDbPaths userPkgDir systemPkgDir mbWorkDir) packagedbs)
   -- putStrLn $ "pkgdirs: " ++ show pkgDirs
   pkgs <-
-    liftM (map addBuiltinVersions . concat) $
-      traverse
-        (\d -> getDirectoryContents d >>= filterM (isPkgDir (prettyShow compilerid) d))
+    map addBuiltinVersions . concat
+      <$> traverse
+        (\d -> listDirectory d >>= filterM (isPkgDir (prettyShow compilerid) d))
         pkgDirs
   -- putStrLn $ "pkgs: " ++ show pkgs
   let iPkgs =
         map mkInstalledPackageInfo $
-          concatMap parsePackage $
-            pkgs
+          concatMap parsePackage pkgs
   -- putStrLn $ "installed pkgs: " ++ show iPkgs
   return (fromList iPkgs)
 
@@ -226,9 +228,7 @@ buildLib verbosity pkg_descr lbi lib clbi = do
           -- source files
           -- suboptimal: UHC does not understand module names, so
           -- we replace periods by path separators
-          ++ map
-            (map (\c -> if c == '.' then pathSeparator else c))
-            (map prettyShow (allLibModules lib clbi))
+          ++ map (map (\c -> if c == '.' then pathSeparator else c) . prettyShow) (allLibModules lib clbi)
 
   runUhcProg uhcArgs
 
@@ -261,7 +261,7 @@ buildExe verbosity _pkg_descr lbi exe clbi = do
           -- output file
           ++ ["--output", u $ buildDir lbi </> makeRelativePathEx (prettyShow (exeName exe))]
           -- main source module
-          ++ [u $ srcMainPath]
+          ++ [u srcMainPath]
   runUhcProg uhcArgs
 
 constructUHCCmdLine
@@ -274,14 +274,7 @@ constructUHCCmdLine
   -> Verbosity
   -> [String]
 constructUHCCmdLine user system lbi bi clbi odir verbosity =
-  -- verbosity
-  ( if verbosity >= deafening
-      then ["-v4"]
-      else
-        if verbosity >= normal
-          then []
-          else ["-v0"]
-  )
+  vFlags
     ++ hcOptions UHC bi
     -- flags for language extensions
     ++ languageToFlags (compiler lbi) (defaultLanguage bi)
@@ -293,7 +286,7 @@ constructUHCCmdLine user system lbi bi clbi odir verbosity =
     ++ ["--package=" ++ prettyShow (mungedName pkgid) | (_, pkgid) <- componentPackageDeps clbi]
     -- search paths
     ++ ["-i" ++ u odir]
-    ++ ["-i" ++ u l | l <- nub (hsSourceDirs bi)]
+    ++ ["-i" ++ u l | l <- ordNub (hsSourceDirs bi)]
     ++ ["-i" ++ u (autogenComponentModulesDir lbi clbi)]
     ++ ["-i" ++ u (autogenPackageModulesDir lbi)]
     -- cpp options
@@ -308,6 +301,11 @@ constructUHCCmdLine user system lbi bi clbi odir verbosity =
        )
   where
     u = interpretSymbolicPathCWD -- See Note [Symbolic paths] in Distribution.Utils.Path
+    vFlags =
+      if
+          | verbosityLevel verbosity >= Deafening -> ["-v4"]
+          | verbosityLevel verbosity < Normal -> ["-v0"]
+          | otherwise -> []
 
 uhcPackageDbOptions :: FilePath -> FilePath -> PackageDBStack -> [String]
 uhcPackageDbOptions user system db =
@@ -324,11 +322,12 @@ installLib
   -> FilePath
   -> FilePath
   -> FilePath
+  -> FilePath
   -> PackageDescription
   -> Library
   -> ComponentLocalBuildInfo
   -> IO ()
-installLib verbosity _lbi targetDir _dynlibTargetDir builtDir pkg _library _clbi = do
+installLib verbosity _lbi targetDir _dynlibTargetDir _bytecodeTargetDir builtDir pkg _library _clbi = do
   -- putStrLn $ "dest:  " ++ targetDir
   -- putStrLn $ "built: " ++ builtDir
   installDirectoryContents verbosity (builtDir </> prettyShow (packageId pkg)) targetDir

@@ -358,6 +358,20 @@ regenerate the parser and lexer for the same check.
 - Never run cabal by hand inside a `dist/` directory, and never add a
   package the compiler's global database already provides at the same
   version.
+- Hadrian builds cabal-install into `stage1/bin/cabal`, and the corpus
+  runs that cabal. Its libraries (HTTP, async, hashable, network, random,
+  unordered-containers, zlib and the rest of `cabalInstallPackages`) are
+  registered in their own database, `stage1/lib/cabal-install.conf.d`,
+  not in the global one: every compilation reads the global database (the
+  closure there cost about 2 MB of allocation each, 19 testsuite metrics),
+  and cabal's solver prefers an installed package (Note [The
+  cabal-install package database] in `hadrian/src/Context.hs`). The
+  corpus uses them as installed packages: `check.rb` and `add.rb` pass
+  `--package-db` to cabal, `typecheck.rb` passes it to ghc, and the
+  database's cache is part of the dist digest. Hadrian's Shake database
+  from before the split asks for the old entries and races two
+  registrations of one library: an older build root needs its
+  `hadrian/.shake.database` moved aside once (a full rebuild).
 - Two standalone projects test in-tree code with the corpus driver:
   `libtests` (tier 1; the libraries' and utilities' cabal test suites and
   benchmarks, through wrapper packages `<lib>-tests` that

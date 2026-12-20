@@ -68,9 +68,7 @@ module Distribution.Utils.Structured
   , typeName
   ) where
 
-import Prelude (fromInteger)
-
-import Control.Monad ((>>))
+import Data.Eq ((==))
 
 import Data.List (concat)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -80,10 +78,10 @@ import Data.Bool (Bool, otherwise)
 import Data.Char (Char)
 import Data.Function (id, ($), (.))
 import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail), (=<<))
+import Control.Monad (Monad(return), MonadFail(fail), (=<<), (>>=), (>>))
 import Control.Applicative (Applicative(pure))
 import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord, Ordering)
 import Data.Int (Int)
 import Data.String (String)
@@ -91,8 +89,9 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mconcat))
 import Text.Show (Show(show))
 import System.IO (FilePath, IO)
-import Prelude (Double, Float, Integer, undefined, type (~))
+import Prelude (Double, Float, Integer, undefined, type (~), fromInteger)
 
+import Data.Functor ((<&>))
 import Data.Int (Int16, Int32, Int64, Int8)
 import Data.List.NonEmpty (NonEmpty)
 import Data.Proxy (Proxy (..))
@@ -106,8 +105,8 @@ import Control.Exception (ErrorCall (..), catch, evaluate)
 import GHC.Generics
 
 import qualified Data.ByteString as BS
+import qualified Data.ByteString.Builder as Builder
 import qualified Data.ByteString.Lazy as LBS
-import qualified Data.ByteString.Builder      as Builder
 import qualified Data.IntMap as IM
 import qualified Data.IntSet as IS
 import qualified Data.Map as Map
@@ -127,7 +126,8 @@ import Data.Typeable (TypeRep, Typeable, typeRep)
 
 import Distribution.Utils.MD5
 
-import Data.Monoid (Last)
+import qualified Data.Monoid as Monoid
+import qualified Data.Semigroup as Semigroup
 
 import qualified Data.Foldable
 
@@ -218,7 +218,7 @@ structureBuilder s0 = State.evalState (go s0) Map.empty
 
     part (cn, s) = do
       s' <- traverse go s
-      return $ Data.Monoid.mconcat [Builder.stringUtf8 cn, mconcat s']
+      return $ Monoid.mconcat [Builder.stringUtf8 cn, Monoid.mconcat s']
 
     insert :: TypeRep -> Map.Map String (NonEmpty TypeRep) -> Maybe (Map.Map String (NonEmpty TypeRep))
     insert tr m = case Map.lookup trShown m of
@@ -246,7 +246,7 @@ structureBuilder s0 = State.evalState (go s0) Map.empty
 -- @since 3.2.0.0
 class Typeable a => Structured a where
   structure :: Proxy a -> Structure
-  default structure :: (Generic a, GStructured (Rep a)) => Proxy a -> Structure
+  default structure :: GStructured (Rep a) => Proxy a -> Structure
   structure = genericStructure
 
   -- This member is hidden. It's there to precalc
@@ -290,7 +290,7 @@ structuredDecode lbs = snd (Binary.decode lbs :: (Tag a, a))
 
 structuredDecodeOrFailIO :: (Binary.Binary a, Structured a) => LBS.ByteString -> IO (Either String a)
 structuredDecodeOrFailIO bs =
-  catch (evaluate (structuredDecode bs) >>= return . Right) handler
+  catch (evaluate (structuredDecode bs) <&> Right) handler
   where
     handler (ErrorCall str) = return $ Left str
 
@@ -351,7 +351,7 @@ containerStructure _ =
 -------------------------------------------------------------------------------
 
 -- | Derive 'structure' generically.
-genericStructure :: forall a. (Typeable a, Generic a, GStructured (Rep a)) => Proxy a -> Structure
+genericStructure :: forall a. (Typeable a, GStructured (Rep a)) => Proxy a -> Structure
 genericStructure _ = gstructured (typeRep (Proxy :: Proxy a)) (Proxy :: Proxy (Rep a)) 0
 
 -- | Used to implement 'genericStructure'.
@@ -429,7 +429,8 @@ instance Structured Float where structure = nominalStructure
 instance Structured Double where structure = nominalStructure
 
 instance Structured a => Structured (Maybe a)
-instance Structured a => Structured (Last a)
+instance Structured a => Structured (Semigroup.Last a)
+instance Structured a => Structured (Monoid.Last a)
 instance (Structured a, Structured b) => Structured (Either a b)
 instance Structured a => Structured (Ratio a) where structure = containerStructure
 instance Structured a => Structured [a] where structure = containerStructure

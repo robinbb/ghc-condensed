@@ -35,6 +35,7 @@ import System.Random
 
 import Test.Tasty
 import Test.Tasty.ExpectedFailure
+import Test.Tasty.HUnit (assertEqual, testCase)
 import Test.Tasty.QuickCheck
 import UnitTests.Distribution.Client.ArbitraryInstances
 
@@ -68,6 +69,12 @@ tests mtimeChange =
           [ testProperty "check VCS test framework" prop_framework_git
           , testProperty "cloneSourceRepo" prop_cloneRepo_git
           , testProperty "syncSourceRepos" prop_syncRepos_git
+          , testCase "syncSourceRepos, shallow, distinct tags" $
+              unit_syncRepos_git fileUri NotShared ["tag-one", "tag-two"]
+          , testCase "syncSourceRepos, shallow, repeated tag" $
+              unit_syncRepos_git fileUri NotShared ["tag-two", "tag-two"]
+          , testCase "syncSourceRepos, not shallow, distinct tags" $
+              unit_syncRepos_git id Shared ["tag-one", "tag-two"]
           ]
     , --
       ignoreTestBecause "for the moment they're not yet working" $
@@ -249,7 +256,7 @@ testSetup vcs mkVCSTestDriver repoRecipe theTest = do
 
     return result
   where
-    verbosity = silent
+    verbosity = mkVerbosity defaultVerbosityHandles silent
 
 -- ------------------------------------------------------------
 
@@ -281,7 +288,7 @@ prop_framework vcs mkVCSTestDriver repoRecipe =
         Right checkoutCloneTo -> do
           checkoutCloneTo tagname destRepoPath
           checkExpectedWorkingState vcsIgnoreFiles destRepoPath expectedState
-          removeDirectoryRecursiveHack silent destRepoPath
+          removeDirectoryRecursiveHack (mkVerbosity defaultVerbosityHandles silent) destRepoPath
       where
         destRepoPath = tmpdir </> "dest"
 
@@ -315,7 +322,7 @@ prop_cloneRepo vcs mkVCSTestDriver repoRecipe =
             , srpSubdir = []
             , srpCommand = []
             }
-    verbosity = silent
+    verbosity = mkVerbosity defaultVerbosityHandles silent
 
 -- ------------------------------------------------------------
 
@@ -354,7 +361,7 @@ prop_syncRepos
             syncTargetSetIterations
             seed
     where
-      verbosity = silent
+      verbosity = mkVerbosity defaultVerbosityHandles silent
 
       getRepoDirs :: RepoDirSet -> [FilePath]
       getRepoDirs (RepoDirSet n) =
@@ -416,6 +423,79 @@ checkSyncRepos
             destRepoPath
             (mkStdGen seed)
 
+-- | Whether the checkouts after the first one are expected to borrow the first
+-- one's object store through @git clone --reference@.
+data ObjectSharing = Shared | NotShared
+  deriving (Eq, Show)
+
+-- | Sync several checkouts of one repository, as a @cabal.project@ with more
+-- than one @source-repository-package@ stanza for the same location does.
+--
+-- 'prop_syncRepos_git' cannot cover this: it gives every stanza its own
+-- repository, so the sharing between checkouts of one repository never comes
+-- into play. How the location is spelled decides whether it can: over a URI
+-- git honours @--depth@ and the checkouts are shallow, and git rejects a
+-- shallow repository as the argument of @git clone --reference@ (#12296); for
+-- a plain local path git ignores @--depth@, so the first checkout is a
+-- complete repository and can be shared.
+unit_syncRepos_git
+  :: (FilePath -> String)
+  -- ^ How to spell the repository location.
+  -> ObjectSharing
+  -- ^ What that spelling implies for the later checkouts.
+  -> [TagName]
+  -> IO ()
+unit_syncRepos_git mkLocation expectedSharing tags =
+  testSetup vcsGit vcsTestDriverGit recipe $
+    \VCSTestDriver{vcsVCS, vcsRepoRoot, vcsIgnoreFiles} tmpdir repoState -> do
+      let destPaths = [tmpdir </> ("dest" ++ show i) | i <- [1 :: Int ..]]
+          repoAt tag =
+            SourceRepositoryPackage
+              { srpType = vcsRepoType vcsVCS
+              , srpLocation = mkLocation vcsRepoRoot
+              , srpTag = Just tag
+              , srpBranch = Nothing
+              , srpSubdir = Proxy
+              , srpCommand = []
+              }
+          syncTargets = zip tags destPaths
+      _ <-
+        execRebuild "root-unused" $
+          syncSourceRepos verbosity vcsVCS [(repoAt tag, dest) | (tag, dest) <- syncTargets]
+      sequence_
+        [ checkExpectedWorkingState vcsIgnoreFiles dest (allTags repoState Map.! tag)
+        | (tag, dest) <- syncTargets
+        ]
+      sequence_
+        [ do
+          borrows <- doesFileExist (dest </> ".git" </> "objects" </> "info" </> "alternates")
+          assertEqual
+            ("object sharing of " ++ dest)
+            expectedSharing
+            (if borrows then Shared else NotShared)
+        | dest <- drop 1 (map snd syncTargets)
+        ]
+  where
+    verbosity = mkVerbosity defaultVerbosityHandles silent
+
+    recipe :: RepoRecipe 'SubmodulesNotSupported
+    recipe =
+      WithoutBranchingSupport $
+        NonBranchingRepoRecipe
+          [ TaggedCommits "tag-one" [Commit [Left (FileUpdate ("file" </> "A") "one")]]
+          , TaggedCommits "tag-two" [Commit [Left (FileUpdate ("file" </> "B") "two")]]
+          ]
+
+-- | Git treats a plain local path and a @file://@ URI differently: the former
+-- takes a shortcut that ignores @--depth@.
+fileUri :: FilePath -> String
+fileUri path = "file://" ++ root ++ map toPosixSeparator path
+  where
+    root = case buildOS of
+      Windows -> "/"
+      _ -> ""
+    toPosixSeparator c = if isPathSeparator c then '/' else c
+
 pickSyncTargetSets
   :: RepoType
   -> RepoState
@@ -452,7 +532,7 @@ instance Arbitrary RepoDirSet where
   arbitrary =
     sized $ \n ->
       oneof $
-        [RepoDirSet <$> pure 1]
+        [pure (RepoDirSet 1)]
           ++ [RepoDirSet <$> choose (2, 5) | n >= 3]
   shrink (RepoDirSet n) =
     [RepoDirSet i | i <- shrink n, i > 0]
@@ -737,14 +817,14 @@ getDirectoryContentsRecursive
   -> FilePath
   -> IO [(FilePath, Bool)]
 getDirectoryContentsRecursive ignore dir0 dir = do
-  entries <- getDirectoryContents (dir0 </> dir)
+  entries <- listDirectory (dir0 </> dir)
   entries' <-
     sequence
       [ do
         isdir <- doesDirectoryExist (dir0 </> dir </> entry)
         return (dir </> entry, isdir)
       | entry <- entries
-      , not (isPrefixOf "." entry)
+      , not ("." `isPrefixOf` entry)
       , (dir </> entry) `Set.notMember` ignore
       ]
   let subdirs = [d | (d, True) <- entries']
@@ -823,8 +903,7 @@ execCommit vcsDriver@VCSTestDriver{..} (Commit fileUpdates) = do
 
 execFileUpdate :: CreateRepoAction FileUpdate
 execFileUpdate VCSTestDriver{..} (FileUpdate filename content) = do
-  isDir <- liftIO $ doesDirectoryExist (vcsRepoRoot </> filename)
-  liftIO . when isDir $ removeDirectoryRecursive (vcsRepoRoot </> filename)
+  liftIO $ removePathForcibly (vcsRepoRoot </> filename)
   liftIO $ writeFile (vcsRepoRoot </> filename) content
   state <- State.get -- existing state, not updated
   liftIO $ vcsAddFile state filename
@@ -926,8 +1005,7 @@ vcsTestDriverGit
           when destExists $ gitQuiet ["rm", "--force", dest]
           -- If there is an old submodule git dir with the same name, remove it.
           -- It most likely has a different URL and `git submodule add` will fai.
-          submoduleGitDirExists <- doesDirectoryExist $ submoduleGitDir dest
-          when submoduleGitDirExists $ removeDirectoryRecursive (submoduleGitDir dest)
+          removePathForcibly (submoduleGitDir dest)
           gitQuiet ["submodule", "add", source, dest]
           gitQuiet ["submodule", "update", "--init", "--recursive", "--force"]
       , vcsSwitchBranch = \RepoState{allBranches} branchname -> do
@@ -988,7 +1066,7 @@ vcsTestDriverGit
       gitQuiet [] = git []
       gitQuiet (cmd : args) = git (cmd : verboseArg ++ args)
 
-      verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+      verboseArg = ["--quiet" | Verbosity.verbosityLevel verbosity < Verbosity.Normal]
 
       submoduleGitDir path = repoRoot </> ".git" </> "modules" </> path
 
@@ -999,7 +1077,7 @@ vcsTestDriverGit
         dotGitModulesExists <- doesDirectoryExist dotGitModulesPath
         when dotGitModulesExists $ do
           git $ ["submodule", "deinit", "--force", "--all"] ++ verboseArg
-          removeDirectoryRecursive dotGitModulesPath
+          removePathForcibly dotGitModulesPath
 
       updateSubmodulesAndCleanup = do
         gitModulesExists <- doesFileExist gitModulesPath
@@ -1067,7 +1145,7 @@ vcsTestDriverPijul
       , vcsRepoRoot = repoRoot
       , vcsIgnoreFiles = Set.empty
       , vcsInit =
-          pijul $ ["init"]
+          pijul ["init"]
       , vcsAddFile = \_ filename ->
           pijul ["add", filename]
       , vcsSubmoduleDriver = \_ ->
@@ -1075,7 +1153,7 @@ vcsTestDriverPijul
       , vcsAddSubmodule = \_ _ _ ->
           fail "vcsAddSubmodule: pijul does not support submodules"
       , vcsCommitChanges = \_state -> do
-          pijul $
+          pijul
             [ "record"
             , "-a"
             , "-m 'a patch'"
@@ -1091,9 +1169,9 @@ vcsTestDriverPijul
       , vcsSwitchBranch = \_ branchname -> do
           --        unless (branchname `Map.member` allBranches) $
           --          pijul ["from-branch", branchname]
-          pijul $ ["checkout", branchname]
+          pijul ["checkout", branchname]
       , vcsCheckoutTag = Left $ \tagname ->
-          pijul $ ["checkout", tagname]
+          pijul ["checkout", tagname]
       }
     where
       gitInvocation args =
@@ -1148,4 +1226,4 @@ vcsTestDriverHg
           }
       hg = runProgramInvocation verbosity . hgInvocation
       hg' = getProgramInvocationOutput verbosity . hgInvocation
-      verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+      verboseArg = ["--quiet" | Verbosity.verbosityLevel verbosity < Verbosity.Normal]

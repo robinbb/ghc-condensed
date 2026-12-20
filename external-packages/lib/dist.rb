@@ -11,6 +11,15 @@ require 'digest'
 module Dist
   module_function
 
+  # The package database of the libraries Hadrian builds for cabal-install
+  # beside the compiler's global one (Note [The cabal-install package
+  # database] in hadrian/src/Context.hs). The corpus uses them as installed
+  # packages, as it uses the boot libraries, so every cabal and ghc call of
+  # its tools passes this database on top of the global one.
+  def cabal_install_db(build_root)
+    File.join(build_root, 'stage1', 'lib', 'cabal-install.conf.d')
+  end
+
   def key(build_root)
     ghc = File.join(build_root, 'stage1', 'bin', 'ghc')
     cache = File.join(build_root, 'stage1', 'lib', 'package.conf.d', 'package.cache')
@@ -26,6 +35,8 @@ module Dist
     digest << File.binread(ghc)
     digest << File.binread(libs.first)
     digest << File.binread(cache)
+    private_cache = File.join(cabal_install_db(build_root), 'package.cache')
+    digest << File.binread(private_cache) if File.exist?(private_cache)
     digest.hexdigest[0, 12]
   end
 

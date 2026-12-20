@@ -1,9 +1,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
+{-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
 module Distribution.Client.CmdLegacy (legacyCmd, legacyWrapperCmd, newCmd) where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import Distribution.Client.Sandbox
   ( findSavedDistPref
@@ -11,7 +13,8 @@ import Distribution.Client.Sandbox
   )
 import qualified Distribution.Client.Setup as Client
 import Distribution.Client.SetupWrapper
-  ( SetupScriptOptions (..)
+  ( SetupRunnerArgs (NotInLibrary)
+  , SetupScriptOptions (..)
   , defaultSetupScriptOptions
   , setupWrapper
   )
@@ -21,7 +24,10 @@ import Distribution.Simple.Utils
   ( wrapText
   )
 import Distribution.Verbosity
-  ( normal
+  ( VerbosityFlags
+  , defaultVerbosityHandles
+  , mkVerbosity
+  , normal
   )
 
 import Control.Exception
@@ -32,7 +38,7 @@ import qualified Data.Text as T
 -- Tweaked versions of code from Main.
 regularCmd :: HasVerbosity flags => CommandUI flags -> (flags -> [String] -> globals -> IO action) -> CommandSpec (globals -> IO action)
 regularCmd ui action =
-  CommandSpec ui ((flip commandAddAction) (\flags extra globals -> action flags extra globals)) NormalCommand
+  CommandSpec ui (`commandAddAction` (\flags extra globals -> action flags extra globals)) NormalCommand
 
 wrapperCmd
   :: Monoid flags
@@ -40,7 +46,7 @@ wrapperCmd
   -> (flags -> Setup.CommonSetupFlags)
   -> CommandSpec (Client.GlobalFlags -> IO ())
 wrapperCmd ui getCommonFlags =
-  CommandSpec ui (\ui' -> wrapperAction ui' getCommonFlags) NormalCommand
+  CommandSpec ui (`wrapperAction` getCommonFlags) NormalCommand
 
 wrapperAction
   :: Monoid flags
@@ -54,7 +60,9 @@ wrapperAction command getCommonFlags =
       }
     $ \flags extraArgs globalFlags -> do
       let common = getCommonFlags flags
-          verbosity' = Setup.fromFlagOrDefault normal (Setup.setupVerbosity common)
+          verbosity' =
+            mkVerbosity defaultVerbosityHandles $
+              Setup.fromFlagOrDefault normal (Setup.setupVerbosity common)
           mbWorkDir = Setup.flagToMaybe $ Setup.setupWorkingDir common
 
       load <- try (loadConfigOrSandboxConfig verbosity' globalFlags)
@@ -76,13 +84,14 @@ wrapperAction command getCommonFlags =
         getCommonFlags
         (const (return flags))
         (const extraArgs)
+        NotInLibrary
 
 --
 
 class HasVerbosity a where
-  verbosity :: a -> Verbosity
+  verbosity :: a -> VerbosityFlags
 
-instance HasVerbosity (Setup.Flag Verbosity) where
+instance HasVerbosity (Setup.Flag VerbosityFlags) where
   verbosity = Setup.fromFlagOrDefault normal
 
 instance HasVerbosity a => HasVerbosity (a, b) where
@@ -160,7 +169,7 @@ legacyWrapperCmd ui commonFlags = toLegacyCmd (wrapperCmd ui commonFlags)
 newCmd :: CommandUI flags -> (flags -> [String] -> globals -> IO action) -> [CommandSpec (globals -> IO action)]
 newCmd origUi@CommandUI{..} action = [cmd defaultUi, cmd newUi, cmd origUi]
   where
-    cmd ui = CommandSpec ui (flip commandAddAction action) NormalCommand
+    cmd ui = CommandSpec ui (`commandAddAction` action) NormalCommand
 
     newMsg = T.unpack . T.replace "v2-" "new-" . T.pack
     newUi =

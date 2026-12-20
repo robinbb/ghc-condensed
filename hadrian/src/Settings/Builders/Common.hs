@@ -48,11 +48,12 @@ cWarnings = mconcat
 
 packageDatabaseArgs :: Args
 packageDatabaseArgs = do
+    pkg <- getPackage
     loc <- getPackageDbLoc
-    dbPath <- expr (packageDbPath loc)
-    expr (need [dbPath -/- packageDbStamp])
+    dbPaths <- expr (packageDbsFor pkg loc)
+    expr (need [dbPath -/- packageDbStamp | dbPath <- dbPaths])
     prefix <- ifM (builder Ghc) (return "-package-db ") (return "--package-db=")
-    arg $ prefix ++ dbPath
+    mconcat [ arg $ prefix ++ dbPath | dbPath <- dbPaths ]
 
 bootPackageDatabaseArgs :: Args
 bootPackageDatabaseArgs = do

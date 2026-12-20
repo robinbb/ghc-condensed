@@ -5,9 +5,7 @@
 CABALBUILD := cabal build
 CABALRUN   := cabal run
 
-# We have to avoid allow-newer.
-# SEE: https://github.com/haskell/cabal/issues/6859
-DOCTEST := cabal doctest --allow-newer=False
+DOCTEST := cabal doctest
 
 # default rules
 
@@ -32,7 +30,9 @@ FORMAT_DIRS := \
 	Cabal \
 	Cabal-syntax \
 	cabal-install \
-	cabal-validate
+	cabal-testsuite/src \
+	cabal-validate \
+	Cabal-tests/exes
 
 FORMAT_DIRS_TODO := \
 	Cabal-QuickCheck \
@@ -46,12 +46,20 @@ FORMAT_DIRS_TODO := \
 	cabal-dev-scripts \
 	cabal-install-solver \
 	cabal-testsuite/main \
-	cabal-testsuite/src \
 	cabal-testsuite/static \
 	solver-benchmarks
 
+.PHONY: check
+check:
+	@cd Cabal && cabal check | grep -q "No errors or warnings could be found in the package."
+	@cd cabal-install && cabal check | grep -q "No errors or warnings could be found in the package."
+	@cd Cabal-syntax && cabal check | grep -q "No errors or warnings could be found in the package."
+	@cd Cabal-hooks && cabal check | grep -q "No errors or warnings could be found in the package."
+	@cd hooks-exe && cabal check | grep -q "No errors or warnings could be found in the package."
+	@cd cabal-install-solver && cabal check | grep -q "No errors or warnings could be found in the package."
+
 .PHONY: style-todo
-style-todo: ## Configured for fourmolu, avoiding GHC parser failures
+style-todo: ## Configured for fourmolu, avoiding GHC parser failures.
 	@fourmolu -q $(FORMAT_DIRS_TODO) > /dev/null
 
 .PHONY: style
@@ -87,7 +95,7 @@ lint-json: ## Run HLint in JSON mode.
 # local checks
 
 .PHONY: checks
-checks: whitespace users-guide-typos markdown-typos style lint-json  ## Run all local checks; whitespace, typos, style, and lint.
+checks: whitespace users-guide-typos markdown-typos style lint-json  ## Run all local checks: whitespace, typos, style, and lint.
 
 # source generation: SPDX
 
@@ -100,7 +108,7 @@ SPDX_EXCEPTION_HS:=Cabal-syntax/src/Distribution/SPDX/LicenseExceptionId.hs
 .PHONY: spdx
 spdx : $(SPDX_LICENSE_HS) $(SPDX_EXCEPTION_HS)
 
-SPDX_LICENSE_VERSIONS:=3.0 3.2 3.6 3.9 3.10 3.16 3.23 3.25 3.26
+SPDX_LICENSE_VERSIONS:=3.0 3.2 3.6 3.9 3.10 3.16 3.23 3.25 3.26 3.28
 
 $(SPDX_LICENSE_HS) : templates/SPDX.LicenseId.template.hs cabal-dev-scripts/src/GenUtils.hs cabal-dev-scripts/src/GenSPDX.hs license-list-data/licenses-3.0.json license-list-data/licenses-3.2.json
 	cabal run --builddir=dist-newstyle-meta --project-file=cabal.meta.project gen-spdx -- templates/SPDX.LicenseId.template.hs $(SPDX_LICENSE_VERSIONS:%=license-list-data/licenses-%.json) $(SPDX_LICENSE_HS)
@@ -152,20 +160,21 @@ ghcid-cli: ## Run ghcid for the cabal-install executable.
 
 .PHONY: doctest
 doctest: ## Run doctests.
+	cabal --numeric-version
 	cd Cabal-syntax && $(DOCTEST)
 	cd Cabal-described && $(DOCTEST)
 	cd Cabal && $(DOCTEST)
 	cd cabal-install-solver && $(DOCTEST)
 	cd cabal-install && $(DOCTEST)
 
-# This is not run as part of validate.sh (we need hackage-security, which is tricky to get).
-.PHONY: doctest-cli
-doctest-cli :
-	doctest -D__DOCTEST__ --fast cabal-install/src cabal-install-solver/src cabal-install-solver/src-assertion
-
+# If we pin and periodically bump the version of doctest, we get more
+# reproducible testing. Initially we pinned to doctest-0.25.0 to avoid failures
+# with doctest-0.24.3 but `cabal install doctest` depends on index state that
+# itself gets bumped when `cabal update --ignore-project` is run.
+# SEE: https://github.com/haskell/cabal/issues/11493#issuecomment-4615438425
 .PHONY: doctest-install
 doctest-install: ## Install doctest tool needed for running doctests.
-	cabal install doctest --overwrite-policy=always --ignore-project --flag cabal-doctest
+	cabal install doctest-0.25.0 --overwrite-policy=always --ignore-project --flag cabal-doctest
 
 # tests
 
@@ -189,7 +198,7 @@ custom-setup-tests :
 hackage-parsec-tests :
 	$(CABALRUN) hackage-tests -- parsec +RTS -s -qg -I0 -A64M -N${THREADS} -RTS ${TEST}
 
-.PHONY: hackage-rountrip-tests
+.PHONY: hackage-roundtrip-tests
 hackage-roundtrip-tests :
 	$(CABALRUN) hackage-tests -- roundtrip +RTS -s -qg -I0 -A64M -N${THREADS} -RTS ${TEST}
 
@@ -267,17 +276,55 @@ tags: ## Generate editor tags, vim ctags and emacs etags.
 # bootstrapping
 ##############################################################################
 
+BOOT_GHCUP := $(shell ghcup --version 2>/dev/null)
+BOOT_NIX := $(shell nix-shell --version 2>/dev/null)
+CABALCONF := $(shell if test -f $$HOME/.config/cabal/config; then echo CABAL_CONFIG=$$HOME/.config/cabal/config; fi)
+
 bootstrap-json-%: phony
-	cabal build --project-file=cabal.bootstrap.project --with-compiler=ghc-$* --dry-run cabal-install:exe:cabal
-	cp dist-newstyle/cache/plan.json bootstrap/linux-$*.plan.json
+	ghcup install ghc "$*" --no-verbose --no-guess-version
+	$(MAKE) "bootstrap-subr-$*"
+
+# "subroutine", make style
+bootstrap-subr-%: phony
+	rm -rf dist-bootstrap
+	$(CABALBUILD) --distdir=dist-bootstrap --project-file=cabal.bootstrap.project --with-compiler=ghc-$* --dry-run \
+		cabal-install:exe:cabal
+	cp dist-bootstrap/cache/plan.json bootstrap/linux-$*.plan.json
 	@# -v0 to avoid build output on stdout
-	cd bootstrap && cabal run -v0 cabal-bootstrap-gen -- linux-$*.plan.json \
+	cd bootstrap && $(CABALCONF) $(CABALRUN) -v0 cabal-bootstrap-gen -- linux-$*.plan.json \
 		| python3 -m json.tool > linux-$*.json
 
-BOOTSTRAP_GHC_VERSIONS := 9.2.8 9.4.8 9.6.7 9.8.4 9.10.2 9.12.2
+BOOTSTRAP_GHC_VERSIONS := 9.6.7 9.8.4 9.10.3 9.12.4
 
 .PHONY: bootstrap-jsons
-bootstrap-jsons: $(BOOTSTRAP_GHC_VERSIONS:%=bootstrap-json-%)
+bootstrap-jsons: ## Generate bootstrap JSONs for Linux (autodetects method).
+ifeq ($(BOOT_GHCUP), )
+ifeq ($(BOOT_NIX), )
+	@echo If you do not have the following ghc versions, you will need to install them manually.
+	@echo They can be obtained from https://downloads.haskell.org/ghc.
+	@echo "   " $(BOOTSTRAP_GHC_VERSIONS)
+	$(MAKE) bootstrap-jsons-no-dl
+else
+	$(MAKE) bootstrap-jsons-nix
+endif
+else
+	$(MAKE) bootstrap-jsons-ghcup
+endif
+
+.PHONY: bootstrap-jsons-no-dl
+bootstrap-jsons-no-dl: $(BOOTSTRAP_GHC_VERSIONS:%=bootstrap-subr-%) ## Generate bootstrap JSONs for Linux using existing ghcs.
+
+.PHONY: bootstrap-jsons-nix
+bootstrap-jsons-nix: ## Generate bootstrap JSONs for Linux using Nix-provided ghcs.
+	cd ./bootstrap && $(CABALCONF) ./generate_bootstrap_plans
+
+.PHONY: bootstrap-jsons-ghcup
+bootstrap-jsons-ghcup: $(BOOTSTRAP_GHC_VERSIONS:%=bootstrap-json-%) ## Generate bootstrap JSONs for Linux using ghcup.
+
+# this lets the Nix bootstrap script use the Makefile's definitions instead of hardcoding them itself
+.PHONY: bootstrap-jsons-nix-helper
+bootstrap-jsons-nix-helper:
+	@echo "$(BOOTSTRAP_GHC_VERSIONS)"
 
 # documentation
 ##############################################################################
@@ -286,22 +333,18 @@ bootstrap-jsons: $(BOOTSTRAP_GHC_VERSIONS:%=bootstrap-json-%)
 users-guide: ## Build the users guide.
 	$(MAKE) -C doc users-guide
 
-.PHONY: users-guide-requirements
-users-guide-requirements: ## Install the requirements for building the users guide.
-	$(MAKE) -C doc users-guide-requirements
-
 ifeq ($(shell uname), Darwin)
 PROCS := $(shell sysctl -n hw.logicalcpu)
 else
 PROCS := $(shell nproc)
 endif
 
-PHONY: help
+.PHONY: help
 help: ## Show the commented targets.
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 	sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
-PHONY: help-banner
+.PHONY: help-banner
 help-banner: ## Show the help banner.
 	@echo "===================================================================="
 	@echo "§ all                  make with no arguments also shows this banner"
@@ -309,24 +352,32 @@ help-banner: ## Show the help banner.
 	@echo "===================================================================="
 
 .PHONY: typos-install
-typos-install: ## Install typos-cli for typos target using cargo
+typos-install: ## Install typos-cli for typos target using cargo.
 	cargo install typos-cli
 
 GREP_EXCLUDE := grep -v -E 'dist-|cabal-testsuite|python-'
 FIND_NAMED := find . -type f -name
 
+.PHONY: hs-typos
+hs-typos: ## Find typos in Haskell source files: .hs, .cabal, etc.
+	typos --config .typos-srcs.toml --force-exclude
+
+.PHONY: hs-fix-typos
+hs-fix-typos: ## Fix typos in Haskell source files: .hs, .cabal, etc.
+	typos --config .typos-srcs.toml --write-changes --force-exclude
+
 .PHONY: users-guide-typos
-users-guide-typos: ## Find typos in users guide
-	cd doc && $(FIND_NAMED) '*.rst' | xargs typos
+users-guide-typos: ## Find typos in users guide.
+	cd doc && $(FIND_NAMED) '*.rst' | xargs typos --config ../.typos-docs.toml --force-exclude
 
 .PHONY: users-guide-fix-typos
-users-guide-fix-typos: ## Fix typos in users guide
-	cd doc && $(FIND_NAMED) '*.rst' | xargs typos --write-changes
+users-guide-fix-typos: ## Fix typos in users guide.
+	cd doc && $(FIND_NAMED) '*.rst' | xargs typos --config ../.typos-docs.toml --write-changes --force-exclude
 
 .PHONY: markdown-typos
-markdown-typos: ## Find typos in markdown files
-	$(FIND_NAMED) '*.md' | $(GREP_EXCLUDE) | xargs typos
+markdown-typos: ## Find typos in markdown files.
+	$(FIND_NAMED) '*.md' | $(GREP_EXCLUDE) | xargs typos --config .typos-docs.toml --force-exclude
 
 .PHONY: markdown-fix-typos
-markdown-fix-typos: ## Fix typos in markdown files
-	$(FIND_NAMED) '*.md' | $(GREP_EXCLUDE) | xargs typos --write-changes
+markdown-fix-typos: ## Fix typos in markdown files.
+	$(FIND_NAMED) '*.md' | $(GREP_EXCLUDE) | xargs typos --config .typos-docs.toml --write-changes --force-exclude

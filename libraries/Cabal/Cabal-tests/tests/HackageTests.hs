@@ -1,12 +1,8 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE CPP                 #-}
-#if !MIN_VERSION_deepseq(1,4,0)
-{-# OPTIONS_GHC -Wno-orphans #-}
-#endif
 
 module Main where
 
-import Distribution.Compat.Semigroup
 import Prelude.Compat
 
 import Control.Applicative                         (many, (<**>), (<|>))
@@ -20,7 +16,21 @@ import Data.Monoid                                 (Sum (..))
 import Distribution.PackageDescription.Check       (PackageCheck (..), checkPackage)
 import Distribution.PackageDescription.PrettyPrint (showGenericPackageDescription)
 import Distribution.PackageDescription.Quirks      (patchQuirks)
+import Distribution.PackageDescription
+  ( GenericPackageDescription(GenericPackageDescription)
+  , packageDescription
+  , gpdScannedVersion
+  , genPackageFlags
+  , condLibrary
+  , condSubLibraries
+  , condForeignLibs
+  , condExecutables
+  , condTestSuites
+  , condBenchmarks
+  )
 import Distribution.Simple.Utils                   (fromUTF8BS, toUTF8BS)
+import Distribution.Fields.ParseResult
+import Distribution.Parsec.Source
 import Numeric                                     (showFFloat)
 import System.Directory                            (getXdgDirectory, XdgDirectory(XdgCache, XdgConfig), getAppUserDataDirectory, doesDirectoryExist)
 import System.Environment                          (lookupEnv)
@@ -49,7 +59,7 @@ import qualified Distribution.Types.PackageDescription.Lens        as L
 -- import qualified Distribution.Types.BuildInfo.Lens                 as L
 
 #ifdef MIN_VERSION_tree_diff
-import Data.TreeDiff                 (ediff)
+import Data.TreeDiff                 (ToExpr, ediff)
 import Data.TreeDiff.Instances.Cabal ()
 import Data.TreeDiff.Pretty          (ansiWlEditExprCompact)
 #endif
@@ -149,7 +159,7 @@ readFieldTest fpath bs = case Parsec.readFields bs' of
 parseParsecTest :: Bool -> FilePath -> B.ByteString -> IO ParsecResult
 parseParsecTest keepGoing fpath bs = do
     let (warnings, result) = Parsec.runParseResult $
-                             Parsec.parseGenericPackageDescription bs
+                             withSource (PCabalFile (fpath, bs)) $ Parsec.parseGenericPackageDescription bs
 
     let w | null warnings = 0
           | otherwise     = 1
@@ -160,10 +170,10 @@ parseParsecTest keepGoing fpath bs = do
             return (ParsecResult 1 w 0)
 
         Left (_, errors) | keepGoing -> do
-            traverse_ (putStrLn . Parsec.showPError fpath) errors
+            traverse_ (putStrLn . Parsec.showPErrorWithSource . fmap renderCabalFileSource) errors
             return (ParsecResult 1 w 1)
                          | otherwise -> do
-            traverse_ (putStrLn . Parsec.showPError fpath) errors
+            traverse_ (putStrLn . Parsec.showPErrorWithSource . fmap renderCabalFileSource) errors
             exitFailure
 
 -- | A hook to make queries on Hackage
@@ -185,7 +195,7 @@ instance Monoid ParsecResult where
     mappend = (<>)
 
 instance NFData ParsecResult where
-    rnf (ParsecResult _ _ _) = ()
+    rnf ParsecResult{} = ()
 
 -------------------------------------------------------------------------------
 -- Check test
@@ -194,7 +204,7 @@ instance NFData ParsecResult where
 parseCheckTest :: FilePath -> B.ByteString -> IO CheckResult
 parseCheckTest fpath bs = do
     let (warnings, parsec) = Parsec.runParseResult $
-                             Parsec.parseGenericPackageDescription bs
+                             withSource (PCabalFile (fpath, bs)) $ Parsec.parseGenericPackageDescription bs
     case parsec of
         Right gpd -> do
             let checks = checkPackage gpd
@@ -207,7 +217,7 @@ parseCheckTest fpath bs = do
             -- one for file, many checks
             return (CheckResult 1 (w warnings) 0 0 0 0 0 0 <> foldMap toCheckResult checks)
         Left (_, errors) -> do
-            traverse_ (putStrLn . Parsec.showPError fpath) errors
+            traverse_ (putStrLn . Parsec.showPErrorWithSource . fmap renderCabalFileSource) errors
             exitFailure
 
 -- checkCppFlags :: BuildInfo -> IO BuildInfo
@@ -252,7 +262,25 @@ roundtripTest testFieldsTransform fpath bs = do
     let y = y0 & L.packageDescription . L.description .~ mempty
     let x = x0 & L.packageDescription . L.description .~ mempty
 
-    assertEqual' bs' x y
+    -- Note: The pattern matching is to ensure this doesn't go unnoticed when new fields are added.
+#ifdef MIN_VERSION_tree_diff
+    let checkField :: (Eq a, ToExpr a) => (GenericPackageDescription -> a) -> IO ()
+#else
+    let checkField :: (Eq a, Show a) => (GenericPackageDescription -> a) -> IO ()
+#endif
+        checkField field = assertEqual' bs' (field x) (field y)
+    let !(GenericPackageDescription _ _ _ _ _ _ _ _ _) = x0
+    sequence_
+      [ checkField packageDescription
+      , checkField gpdScannedVersion
+      , checkField genPackageFlags
+      , checkField condLibrary
+      , checkField condSubLibraries
+      , checkField condForeignLibs
+      , checkField condExecutables
+      , checkField condTestSuites
+      , checkField condBenchmarks
+      ]
 
     -- fromParsecField, "shallow" parser/pretty roundtrip
     when testFieldsTransform $
@@ -282,6 +310,11 @@ roundtripTest testFieldsTransform fpath bs = do
         print err
         exitFailure
 
+#ifdef MIN_VERSION_tree_diff
+    assertEqual' :: (Eq a, ToExpr a) => String -> a -> a -> IO ()
+#else
+    assertEqual' :: (Eq a, Show a) => String -> a -> a -> IO ()
+#endif
     assertEqual' bs' x y = unless (x == y || fpath == "ixset/1.0.4/ixset.cabal") $ do
         putStrLn fpath
 #ifdef MIN_VERSION_tree_diff
@@ -301,7 +334,7 @@ roundtripTest testFieldsTransform fpath bs = do
 {- FOURMOLU_DISABLE -}
     parse phase c = do
         let (_, x') = Parsec.runParseResult $
-                      Parsec.parseGenericPackageDescription c
+                      withSource (PCabalFile (fpath, c)) $ Parsec.parseGenericPackageDescription c
         case x' of
             Right gpd -> pure gpd
             Left (_, errs) -> do
@@ -393,7 +426,7 @@ main = join (O.execParser opts)
     indexPredicate :: Maybe Tar.EpochTime -> (k -> Bool) -> (Tar.EpochTime -> k -> Bool)
     indexPredicate Nothing k = const k
     indexPredicate (Just indexDate) k =
-        \e -> if (e <= indexDate) then k else const False
+        \e -> if e <= indexDate then k else const False
 
     mkPredicate :: [String] -> Maybe Tar.EpochTime -> (Tar.EpochTime -> FilePath -> Bool)
     mkPredicate [] idx = indexPredicate idx (const True)
@@ -442,16 +475,7 @@ fieldLinesToString fieldLines =
 -- | We assume that monoid is commutative.
 --
 -- First we chunk input (as single cabal file is little work)
-foldIO :: forall a m. (Monoid m, NFData m) => (a -> IO m) -> [a] -> IO m
+foldIO :: forall a m. (Monoid m) => (a -> IO m) -> [a] -> IO m
 foldIO f = go mempty where
     go !acc [] = acc
     go !acc (x:xs) = go (mappend acc (f x)) xs
-
--------------------------------------------------------------------------------
--- Orphans
--------------------------------------------------------------------------------
-
-#if !MIN_VERSION_deepseq(1,4,0)
-instance NFData a => NFData (Sum a) where
-    rnf (Sum a)  = rnf a
-#endif

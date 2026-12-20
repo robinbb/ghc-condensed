@@ -32,7 +32,7 @@ GenericPackageDescription {
     synopsis =
     "The Wadler/Leijen Pretty Printer",
     description =
-    concat
+    T.concat
       [
         "This is a pretty printing library based on Wadler's paper \"A Prettier\n",
         "Printer\".  See the haddocks for full info.  This version allows the\n",
@@ -72,11 +72,11 @@ GenericPackageDescription {
           buildTools = [],
           buildToolDepends = [],
           cppOptions = [],
-          jsppOptions = [],
           asmOptions = [],
           cmmOptions = [],
           ccOptions = [],
           cxxOptions = [],
+          jsppOptions = [],
           ldOptions = [],
           hsc2hsOptions = [],
           pkgconfigDepends = [],
@@ -132,16 +132,6 @@ GenericPackageDescription {
                 (mkVersion [0, 1, 0, 0]))
               mainLibSet],
           mixins = []}},
-      condTreeConstraints = [
-        Dependency
-          (PackageName "base")
-          (EarlierVersion (mkVersion [5]))
-          mainLibSet,
-        Dependency
-          (PackageName "str-sig")
-          (OrLaterVersion
-            (mkVersion [0, 1, 0, 0]))
-          mainLibSet],
       condTreeComponents = []},
   condSubLibraries = [],
   condForeignLibs = [],
@@ -161,11 +151,11 @@ GenericPackageDescription {
             buildTools = [],
             buildToolDepends = [],
             cppOptions = [],
-            jsppOptions = [],
             asmOptions = [],
             cmmOptions = [],
             ccOptions = [],
             cxxOptions = [],
+            jsppOptions = [],
             ldOptions = [],
             hsc2hsOptions = [],
             pkgconfigDepends = [],
@@ -227,20 +217,6 @@ GenericPackageDescription {
                 (OrLaterVersion (mkVersion [0]))
                 mainLibSet],
             mixins = []}},
-        condTreeConstraints = [
-          Dependency
-            (PackageName "base")
-            (EarlierVersion (mkVersion [5]))
-            mainLibSet,
-          Dependency
-            (PackageName "str-string")
-            (OrLaterVersion
-              (mkVersion [0, 1, 0, 0]))
-            mainLibSet,
-          Dependency
-            (PackageName "wl-pprint-indef")
-            (OrLaterVersion (mkVersion [0]))
-            mainLibSet],
         condTreeComponents = []}],
   condTestSuites = [],
   condBenchmarks = []}

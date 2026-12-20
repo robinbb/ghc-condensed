@@ -1,5 +1,63 @@
 # To Do
 
+## cabal-install from the tree (2026-12-19)
+
+A detour from the GHC API tools item below, at the user's request: the
+corpus builds are driven by the nix shell's cabal-install 3.16.1.0, built
+by nixpkgs' GHC, while cabal-install is a crucial Haskell package that
+should be built by this compiler and used here. doctest 0.25.0.2's option
+tests expect cabal-install 3.18's `repl` options.
+
+- Move `libraries/Cabal` (lib:Cabal, Cabal-syntax, cabal-install,
+  cabal-install-solver, Cabal-hooks, hooks-exe, cabal-testsuite and the
+  rest) from 3.16.1.0 to 3.18.2.0, upstream's change applied over the
+  fork's edits; lib:Cabal is a boot library built at stage 0 by GHC 9.14.1
+  and at stage 1, so Hadrian, the testsuite and the corpus's tier-2 `cabal`
+  project follow.
+- Hadrian builds cabal-install into `stage1/bin`, like haddock and hsc2hs.
+  Its dependency closure outside `libraries/` comes into the tree as
+  libraries (about 25: HTTP, async, atomic-counter, base16-bytestring,
+  base64-bytestring, cryptohash-sha256, directory-ospath-streaming, echo,
+  ed25519, edit-distance, hackage-security, hashable, network,
+  network-uri, open-browser, random, regex-base, regex-posix, resolv,
+  safe-exceptions, splitmix, tar, th-compat, unordered-containers, zlib;
+  network and resolv are build-type Configure, zlib needs C zlib), stripped
+  and made to compile with this compiler.
+- The corpus builds (`check.rb`, `add.rb` and the test suites that run
+  `cabal` from the PATH) use `stage1/bin/cabal` instead of the nix shell's;
+  Hadrian's own build keeps the nix one.
+- State, uncommitted (2026-12-19 evening): all three done and the Hadrian
+  build passes (`stage1/bin/cabal --version` is 3.18.2.0). The 14 corpus
+  packages the global database now provides at the same version (async,
+  base16-bytestring, base64-bytestring, edit-distance, hashable, network,
+  network-uri, regex-base, regex-posix, safe-exceptions, splitmix,
+  th-compat, unordered-containers, zlib) moved from the corpus into
+  `libraries/` with their tests, and random 1.3.1 with them (the user's
+  choice: test them through libtests wrappers); the cabal project tests
+  cabal-install through a `cabal-install-tests` wrapper, its harness runs
+  `{cabal}`, the Hadrian-built one, and its freeze is redone for 3.18 (four
+  new private copies, os-release fetched by hand during a Hackage outage).
+  Left: tier runs 1 to 3 (cabal-testsuite's 440 new fixture files), the
+  testsuite, the warnings baseline (the new libraries' -Wall warnings), the
+  records (CLAUDE.md, the corpus README, the commit messages).
+- State (2026-12-20): the testsuite and tiers 1 to 3 ran
+  and their failures are fixed: cabal-testsuite fails only its three
+  recorded GHC.Essentials tests; haddock-test, cabal06 (Cabal 3.18 prints
+  `--print-ipid` through `notice`, silent under -v0: printed at every
+  verbosity again), T4437, pkg_bytecode accepted; doctest needed the
+  directories of fastcgi's, magic's and happstack-server-tls's C libraries
+  in their registrations (`pkgconfig-depends`); persistent-sqlite's SQLite
+  is C11. cabal-install's closure in the compiler's global package
+  database cost every compilation about 2 MB of allocation (19 metrics)
+  and made cabal's solver prefer it, so Hadrian registers it in a database
+  of its own, `stage1/lib/cabal-install.conf.d` (Note [The cabal-install
+  package database] in `hadrian/src/Context.hs`), which the corpus tools
+  pass to cabal (`--package-db`) and typecheck.rb to ghc; the fixtures
+  accepted for the installed hashable and async are upstream's again.
+  libdir's size stays +29.9 percent (cabal-install's libraries are
+  installed whichever database lists them): `Metric Increase: libdir` in
+  the commit. Committed; left: the shake hang (Failing tests).
+
 ## Dead code (2026-12-19)
 
 The removals exist to make code dead, and dead code is deleted when it is
@@ -15,6 +73,31 @@ as roots, or (b) dead only when the testsuite is not a root. Each batch of
 deletions is verified by a build and the testsuite (a test whose subject
 was deleted goes with it) and the corpus tiers.
 
+- GHC API tools in the corpus, first: every module of the ghc library is
+  exposed, so every exported name is GHC API, and the corpus held no user
+  of it but weeder (one of Hackage's 183 direct dependents of ghc). Add
+  hie-bios, doctest and ghc-tags-core to tier 1 as roots, ported to the
+  fork (they link the ghc library, whose extensions, AST and flags the
+  fork has changed), with the corpus built and tested before and after,
+  and a report of the categories of change they needed. Their uses then
+  keep GHC API names alive; pass 1 (committed as 063a525a8a, reverted in
+  2560746927 for this) runs again after it. State, committed with the
+  cabal-install item (2026-12-20): the "before" tiers ran clean (715,
+  1,579, 1,385 s); the three tools and their closure are in tier 1 (19
+  packages moved down from tiers 2 and 3); doctest passes under the tree's
+  cabal-install 3.18, hie-bios fails 11 of 127 tests (the next item),
+  ghc-tags-core builds; the "after" tiers ran clean but for the shake
+  hang (1,553, 1,870, 1,780 s). Left: the report of the categories of
+  change the tools needed.
+- The unused-packages error misfires in a multi-unit session: a home unit
+  with no modules in the module graph gets every one of its packages
+  reported (`warnUnusedPackages` in GHC.Driver.Make counts only the
+  imports of the unit's modules in the graph), so hie-bios's multi-repl
+  loads fail (`ghc --make -unit @a -unit @b` with a target in `a` only
+  reproduces it). Exempt such a unit; a compiler change with its own
+  build, testsuite and tiers, after the tools item (the user's choice,
+  2026-12-19). Until then the manifest records hie-bios as
+  `test-failure` (11 of 127 tests); the fix sets it back to `ok`.
 - Leftovers of the fork's removals, without a full analysis: for each
   removal commit since the fork point, the names on its deleted lines
   whose definitions remain, and their remaining references; a name with
@@ -42,6 +125,18 @@ Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
 first; the cabal-testsuite items join its pending repair commit.
 
+- Open (2026-12-20): shake's command test hangs under `check.rb`: no
+  child process, memory doubling to the scope's cap (17.8 GB uncapped),
+  after the fifth "Timed out in 2.00s" of its `-j4` build. 9 of 11 runs
+  through check.rb hung, none of 8 run from a shell with the same cabal
+  commands, environment and order; stdin, the output directory's state,
+  PATH, the nix shell, the preceding basic test and signal dispositions
+  ruled out. It began on 2026-12-19, when hashable, random and
+  unordered-containers moved to the `libraries/` versions (the stale
+  random 1.2.1.3 of that day was not the cause). Next: a heap profile or
+  eventlog of the hung process, or shake's test against the old versions.
+  Run the tiers in a memory scope meanwhile (`systemd-run --user --scope
+  -p MemoryMax=48G -p MemorySwapMax=0`).
 - Done (2026-12-16): the tests that need an external site, found by
   running tiers 1 to 3 in a loopback-only network namespace against the
   online run, are gone or not run (the user's choices): cabal-testsuite's

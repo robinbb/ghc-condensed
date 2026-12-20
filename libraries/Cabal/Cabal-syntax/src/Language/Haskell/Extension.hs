@@ -63,7 +63,7 @@ data Language
 instance Binary Language
 instance Structured Language
 
-instance NFData Language where rnf = genericRnf
+instance NFData Language
 
 -- | List of known (supported) languages for GHC, oldest first.
 knownLanguages :: [Language]
@@ -119,7 +119,7 @@ data Extension
 instance Binary Extension
 instance Structured Extension
 
-instance NFData Extension where rnf = genericRnf
+instance NFData Extension
 
 -- | Known Haskell language extensions, including deprecated and undocumented
 -- ones.
@@ -555,12 +555,22 @@ data KnownExtension
   | -- | Allow use of or-pattern syntax, condensing multiple patterns
     -- into a single one.
     OrPatterns
+  | -- | Along with 'ImplicitStagePersistence', this gives fine-grained control
+    -- over which modules are needed at each stage of execution.
+    ExplicitLevelImports
+  | -- | Allow identifiers to be used at different levels than where they’re
+    -- defined, using path-based persistence.
+    ImplicitStagePersistence
+  | -- | Enable qualified string literals.
+    QualifiedStrings
+  | -- | Enable modifier syntax.
+    Modifiers
   deriving (Generic, Show, Read, Eq, Ord, Enum, Bounded, Data)
 
 instance Binary KnownExtension
 instance Structured KnownExtension
 
-instance NFData KnownExtension where rnf = genericRnf
+instance NFData KnownExtension
 
 -- | Extensions that have been deprecated, possibly paired with another
 -- extension that replaces it.

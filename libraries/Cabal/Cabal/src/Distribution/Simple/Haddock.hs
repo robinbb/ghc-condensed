@@ -28,15 +28,16 @@ module Distribution.Simple.Haddock
   ) where
 
 import Distribution.Compat.Prelude
+import Prelude ()
 
 import qualified Distribution.Simple.GHC as GHC
 import qualified Distribution.Simple.GHCJS as GHCJS
 
 -- local
 
+import Data.Semigroup (All (..), Any (..))
 import Distribution.Backpack (OpenModule)
 import Distribution.Backpack.DescribeUnitId
-import Distribution.Compat.Semigroup (All (..), Any (..))
 import Distribution.InstalledPackageInfo (InstalledPackageInfo)
 import qualified Distribution.InstalledPackageInfo as InstalledPackageInfo
 import qualified Distribution.ModuleName as ModuleName
@@ -49,6 +50,9 @@ import Distribution.Simple.BuildPaths
 import Distribution.Simple.BuildTarget
 import Distribution.Simple.Compiler
 import Distribution.Simple.Errors
+import Distribution.Simple.FileMonitor.Types
+  ( MonitorFilePath
+  )
 import Distribution.Simple.Flag
 import Distribution.Simple.Glob (matchDirFileGlob)
 import Distribution.Simple.InstallDirs
@@ -61,12 +65,9 @@ import qualified Distribution.Simple.Program.HcPkg as HcPkg
 import Distribution.Simple.Program.ResponseFile
 import Distribution.Simple.Register
 import Distribution.Simple.Setup
-import Distribution.Simple.SetupHooks.Internal
-  ( BuildHooks (..)
-  , noBuildHooks
-  )
 import qualified Distribution.Simple.SetupHooks.Internal as SetupHooks
-import qualified Distribution.Simple.SetupHooks.Rule as SetupHooks
+  ( PreBuildComponentInputs (..)
+  )
 import Distribution.Simple.Utils
 import Distribution.System
 import Distribution.Types.ComponentLocalBuildInfo
@@ -81,9 +82,8 @@ import qualified Distribution.Utils.ShortText as ShortText
 import Distribution.Verbosity
 import Distribution.Version
 
-import Control.Monad
 import Data.Bool (bool)
-import Data.Either (rights)
+import Data.Either (lefts, rights)
 import System.Directory (doesDirectoryExist, doesFileExist)
 import System.FilePath (isAbsolute, normalise)
 import System.IO (hClose, hPutStrLn, hSetEncoding, utf8)
@@ -221,17 +221,28 @@ haddock
   -> [PPSuffixHandler]
   -> HaddockFlags
   -> IO ()
-haddock = haddock_setupHooks noBuildHooks
+haddock pkg lbi suffixHandlers flags =
+  void $
+    haddock_setupHooks
+      (const $ return [])
+      defaultVerbosityHandles
+      pkg
+      lbi
+      suffixHandlers
+      flags
 
 haddock_setupHooks
-  :: BuildHooks
+  :: (SetupHooks.PreBuildComponentInputs -> IO [MonitorFilePath])
+  -- ^ pre-build hook
+  -> VerbosityHandles
   -> PackageDescription
   -> LocalBuildInfo
   -> [PPSuffixHandler]
   -> HaddockFlags
-  -> IO ()
+  -> IO [MonitorFilePath]
 haddock_setupHooks
   _
+  verbHandles
   pkg_descr
   _
   _
@@ -240,18 +251,22 @@ haddock_setupHooks
         && not (fromFlag $ haddockExecutables haddockFlags)
         && not (fromFlag $ haddockTestSuites haddockFlags)
         && not (fromFlag $ haddockBenchmarks haddockFlags)
-        && not (fromFlag $ haddockForeignLibs haddockFlags) =
-        warn (fromFlag $ setupVerbosity $ haddockCommonFlags haddockFlags) $
+        && not (fromFlag $ haddockForeignLibs haddockFlags) = do
+        warn verb $
           "No documentation was generated as this package does not contain "
             ++ "a library. Perhaps you want to use the --executables, --tests,"
             ++ " --benchmarks or --foreign-libraries flags."
+        return []
+    where
+      verb = mkVerbosity verbHandles $ fromFlag $ haddockVerbosity haddockFlags
 haddock_setupHooks
-  (BuildHooks{preBuildComponentRules = mbPbcRules})
+  preBuildHook
+  verbHandles
   pkg_descr
   lbi
   suffixes
   flags' = do
-    let verbosity = fromFlag $ haddockVerbosity flags
+    let verbosity = mkVerbosity verbHandles (fromFlag $ haddockVerbosity flags)
         mbWorkDir = flagToMaybe $ haddockWorkingDir flags
         comp = compiler lbi
         platform = hostPlatform lbi
@@ -302,17 +317,19 @@ haddock_setupHooks
     -- support '--hyperlinked-sources'.
     let using_hscolour = flag haddockLinkedSource && version < mkVersion [2, 17]
     when using_hscolour $
-      hscolour'
-        noBuildHooks
-        -- NB: we are not passing the user BuildHooks here,
-        -- because we are already running the pre/post build hooks
-        -- for Haddock.
-        (warn verbosity)
-        haddockTarget
-        pkg_descr
-        lbi
-        suffixes
-        (defaultHscolourFlags `mappend` haddockToHscolour flags)
+      void $
+        hscolour'
+          (const $ return [])
+          -- NB: we are not passing the user BuildHooks here,
+          -- because we are already running the pre/post build hooks
+          -- for Haddock.
+          verbHandles
+          (warn verbosity)
+          haddockTarget
+          pkg_descr
+          lbi
+          suffixes
+          (defaultHscolourFlags `mappend` haddockToHscolour flags)
 
     targets <- readTargetInfos verbosity pkg_descr lbi (haddockTargets flags)
 
@@ -325,7 +342,7 @@ haddock_setupHooks
     internalPackageDB <-
       createInternalPackageDB verbosity lbi (flag $ setupDistPref . haddockCommonFlags)
 
-    (\f -> foldM_ f (installedPkgs lbi) targets') $ \index target -> do
+    (mons, _mbIPI) <- (\f -> foldM f ([], installedPkgs lbi) targets') $ \(monsAcc, index) target -> do
       curDir <- absoluteWorkingDirLBI lbi
       let
         component = targetComponent target
@@ -340,24 +357,14 @@ haddock_setupHooks
             , installedPkgs = index
             }
 
-        runPreBuildHooks :: LocalBuildInfo -> TargetInfo -> IO ()
-        runPreBuildHooks lbi2 tgt =
-          let inputs =
-                SetupHooks.PreBuildComponentInputs
-                  { SetupHooks.buildingWhat = BuildHaddock flags
-                  , SetupHooks.localBuildInfo = lbi2
-                  , SetupHooks.targetInfo = tgt
-                  }
-           in for_ mbPbcRules $ \pbcRules -> do
-                (ruleFromId, _mons) <- SetupHooks.computeRules verbosity inputs pbcRules
-                SetupHooks.executeRules verbosity lbi2 tgt ruleFromId
+        pbci = SetupHooks.PreBuildComponentInputs (BuildHaddock flags) lbi' target
 
       -- See Note [Hi Haddock Recompilation Avoidance]
       reusingGHCCompilationArtifacts verbosity tmpFileOpts mbWorkDir lbi bi clbi version $ \haddockArtifactsDirs -> do
-        preBuildComponent runPreBuildHooks verbosity lbi' target
+        mons <- preBuildComponent (preBuildHook pbci) verbosity lbi' target
         preprocessComponent pkg_descr component lbi' clbi False verbosity suffixes
         let
-          doExe com = case (compToExe com) of
+          doExe com = case compToExe com of
             Just exe -> do
               exeArgs <-
                 fromExecutable
@@ -433,7 +440,7 @@ haddock_setupHooks
 
             debug verbosity $
               "Registering inplace:\n"
-                ++ (InstalledPackageInfo.showInstalledPackageInfo ipi)
+                ++ InstalledPackageInfo.showInstalledPackageInfo ipi
 
             registerPackage
               verbosity
@@ -524,13 +531,15 @@ haddock_setupHooks
                 benchArgs
             return index
 
-        return ipi
+        return (monsAcc ++ mons, ipi)
 
     for_ (extraDocFiles pkg_descr) $ \fpath -> do
       files <- matchDirFileGlob verbosity (specVersion pkg_descr) mbWorkDir fpath
       let targetDir = Dir $ unDir' (argOutputDir commonArgs) </> haddockDirName haddockTarget pkg_descr
       for_ files $
         copyFileToCwd verbosity mbWorkDir (unDir targetDir)
+
+    return mons
 
 -- | Execute 'Haddock' configured with 'HaddocksFlags'.  It is used to build
 -- index and contents for documentation of multiple packages.
@@ -545,7 +554,7 @@ createHaddockIndex
 createHaddockIndex verbosity programDb comp platform mbWorkDir flags = do
   let args = fromHaddockProjectFlags flags
       tmpFileOpts =
-        commonSetupTempFileOptions $ haddockProjectCommonFlags $ flags
+        commonSetupTempFileOptions $ haddockProjectCommonFlags flags
   (haddockProg, _version) <-
     getHaddockProg verbosity programDb comp args (Flag True)
   runHaddock verbosity mbWorkDir tmpFileOpts comp platform haddockProg False args
@@ -586,7 +595,7 @@ fromFlags env flags =
     , argBaseUrl = haddockBaseUrl flags
     , argResourcesDir = haddockResourcesDir flags
     , argVerbose =
-        maybe mempty (Any . (>= deafening))
+        maybe mempty (Any . (>= Deafening) . vLevel)
           . flagToMaybe
           $ setupVerbosity commonFlags
     , argOutput =
@@ -620,7 +629,7 @@ fromPackageDescription :: HaddockTarget -> PackageDescription -> HaddockArgs
 fromPackageDescription _haddockTarget pkg_descr =
   mempty
     { argInterfaceFile = Flag $ haddockPath pkg_descr
-    , argPackageName = Flag $ packageId $ pkg_descr
+    , argPackageName = Flag $ packageId pkg_descr
     , argOutputDir = Dir $ "doc" </> "html"
     , argPrologue =
         Flag $
@@ -638,7 +647,7 @@ fromPackageDescription _haddockTarget pkg_descr =
       | otherwise = ": " ++ ShortText.fromShortText (synopsis pkg_descr)
 
 componentGhcOptions
-  :: Verbosity
+  :: VerbosityLevel
   -> LocalBuildInfo
   -> BuildInfo
   -> ComponentLocalBuildInfo
@@ -701,7 +710,7 @@ mkHaddockArgs
 mkHaddockArgs verbosity (tmpObjDir, tmpHiDir, tmpStubDir) lbi clbi htmlTemplate inFiles bi = do
   let
     vanillaOpts' =
-      componentGhcOptions normal lbi bi clbi (buildDir lbi)
+      componentGhcOptions Normal lbi bi clbi (buildDir lbi)
     vanillaOpts =
       vanillaOpts'
         { -- See Note [Hi Haddock Recompilation Avoidance]
@@ -1013,7 +1022,7 @@ getInterfaces
   -> IO HaddockArgs
 getInterfaces verbosity lbi clbi htmlTemplate = do
   (packageFlags, warnings) <- haddockPackageFlags verbosity lbi clbi htmlTemplate
-  traverse_ (warn (verboseUnmarkOutput verbosity)) warnings
+  traverse_ (warn (modifyVerbosityFlags verboseUnmarkOutput verbosity)) warnings
   return $
     mempty
       { argInterfaces = packageFlags
@@ -1059,12 +1068,12 @@ reusingGHCCompilationArtifacts
   -> IO r
 reusingGHCCompilationArtifacts verbosity tmpFileOpts mbWorkDir lbi bi clbi version act
   | version >= mkVersion [2, 28, 0] = do
-      withTempDirectoryCwdEx verbosity tmpFileOpts mbWorkDir (distPrefLBI lbi) "haddock-objs" $ \tmpObjDir ->
-        withTempDirectoryCwdEx verbosity tmpFileOpts mbWorkDir (distPrefLBI lbi) "haddock-his" $ \tmpHiDir -> do
+      withTempDirectoryCwdEx tmpFileOpts mbWorkDir (distPrefLBI lbi) "haddock-objs" $ \tmpObjDir ->
+        withTempDirectoryCwdEx tmpFileOpts mbWorkDir (distPrefLBI lbi) "haddock-his" $ \tmpHiDir -> do
           -- Re-use ghc's interface and obj files, but first copy them to
           -- somewhere where it is safe if haddock overwrites them
           let
-            vanillaOpts = componentGhcOptions normal lbi bi clbi (buildDir lbi)
+            vanillaOpts = componentGhcOptions Normal lbi bi clbi (buildDir lbi)
             i = interpretSymbolicPath mbWorkDir
             copyDir getGhcDir tmpDir = do
               let ghcDir = i $ fromFlag $ getGhcDir vanillaOpts
@@ -1079,7 +1088,7 @@ reusingGHCCompilationArtifacts verbosity tmpFileOpts mbWorkDir lbi bi clbi versi
 
           act (tmpObjDir, tmpHiDir, fromFlag $ ghcOptHiDir vanillaOpts)
   | otherwise = do
-      withTempDirectoryCwdEx verbosity tmpFileOpts mbWorkDir (distPrefLBI lbi) "tmp" $
+      withTempDirectoryCwdEx tmpFileOpts mbWorkDir (distPrefLBI lbi) "tmp" $
         \tmpFallback -> act (tmpFallback, tmpFallback, tmpFallback)
 
 -- ------------------------------------------------------------------------------
@@ -1231,9 +1240,7 @@ renderPureArgs version comp platform args =
                 [ "--source-module=" ++ m
                 , "--source-entity=" ++ e
                 ]
-                  ++ if isVersion 2 14
-                    then ["--source-entity-line=" ++ l]
-                    else []
+                  ++ ["--source-entity-line=" ++ l | isVersion 2 14]
             )
             . flagToMaybe
             . argLinkSource
@@ -1245,7 +1252,7 @@ renderPureArgs version comp platform args =
     , bool [] ["--gen-index"] . fromFlagOrDefault False . argGenIndex $ args
     , maybe [] ((: []) . ("--base-url=" ++)) . flagToMaybe . argBaseUrl $ args
     , bool [verbosityFlag] [] . getAny . argVerbose $ args
-    , map (\o -> case o of Hoogle -> "--hoogle"; Html -> "--html")
+    , map (\case Hoogle -> "--hoogle"; Html -> "--html")
         . fromFlagOrDefault []
         . argOutput
         $ args
@@ -1255,11 +1262,10 @@ renderPureArgs version comp platform args =
         []
         ( (: [])
             . ("--title=" ++)
-            . ( bool
-                  id
-                  (++ " (internal documentation)")
-                  (getAny $ argIgnoreExports args)
-              )
+            . bool
+              id
+              (++ " (internal documentation)")
+              (getAny $ argIgnoreExports args)
         )
         . flagToMaybe
         . argTitle
@@ -1270,10 +1276,10 @@ renderPureArgs version comp platform args =
         flagToMaybe (argGhcLibDir args) -- error if Nothing?
     , -- https://github.com/haskell/haddock/pull/547
       [ "--reexport=" ++ prettyShow r
-      | r <- argReexports args
-      , isVersion 2 19
+      | isVersion 2 19
+      , r <- argReexports args
       ]
-    , argTargets $ args
+    , argTargets args
     , maybe [] ((: []) . (resourcesDirFlag ++)) . flagToMaybe . argResourcesDir $ args
     , -- Do not re-direct compilation output to a temporary directory (--no-tmp-comp-dir)
       -- We pass this option by default to haddock to avoid recompilation
@@ -1307,13 +1313,7 @@ renderPureArgs version comp platform args =
                       | otherwise ->
                           ""
                 ]
-              , if haddockSupportsVisibility
-                  then
-                    [ case visibility of
-                        Visible -> "visible"
-                        Hidden -> "hidden"
-                    ]
-                  else []
+              , [case visibility of Visible -> "visible"; Hidden -> "hidden" | haddockSupportsVisibility]
               , [i]
               ]
           )
@@ -1364,7 +1364,7 @@ haddockPackagePaths ipkgs mkHtmlPath = do
               Just htmlPath -> do
                 let hypSrcPath = htmlPath </> defaultHyperlinkedSourceDirectory
                 hypSrcExists <- doesDirectoryExist hypSrcPath
-                return $
+                return
                   ( Just (fixFileUrl htmlPath)
                   , if hypSrcExists
                       then Just (fixFileUrl hypSrcPath)
@@ -1381,7 +1381,7 @@ haddockPackagePaths ipkgs mkHtmlPath = do
       , pkgName pkgid `notElem` noHaddockWhitelist
       ]
 
-  let missing = [pkgid | Left pkgid <- interfaces]
+  let missing = lefts interfaces
       warning =
         "The following packages have no Haddock documentation "
           ++ "installed. No links will be generated to these packages: "
@@ -1391,7 +1391,7 @@ haddockPackagePaths ipkgs mkHtmlPath = do
   return (flags, if null missing then Nothing else Just warning)
   where
     -- Don't warn about missing documentation for these packages. See #1231.
-    noHaddockWhitelist = map mkPackageName ["rts"]
+    noHaddockWhitelist = [mkPackageName "rts"]
 
     -- Actually extract interface and HTML paths from an 'InstalledPackageInfo'.
     interfaceAndHtmlPath
@@ -1470,20 +1470,32 @@ hscolour
   -> [PPSuffixHandler]
   -> HscolourFlags
   -> IO ()
-hscolour = hscolour_setupHooks noBuildHooks
+hscolour pkg lbi pps flags =
+  void $
+    hscolour_setupHooks
+      (const $ return [])
+      defaultVerbosityHandles
+      pkg
+      lbi
+      pps
+      flags
 
 hscolour_setupHooks
-  :: BuildHooks
+  :: (SetupHooks.PreBuildComponentInputs -> IO [MonitorFilePath])
+  -- ^ pre-build hook
+  -> VerbosityHandles
   -> PackageDescription
   -> LocalBuildInfo
   -> [PPSuffixHandler]
   -> HscolourFlags
-  -> IO ()
-hscolour_setupHooks setupHooks =
-  hscolour' setupHooks dieNoVerbosity ForDevelopment
+  -> IO [MonitorFilePath]
+hscolour_setupHooks preBuildHook verbHandles =
+  hscolour' preBuildHook verbHandles dieNoVerbosity ForDevelopment
 
 hscolour'
-  :: BuildHooks
+  :: (SetupHooks.PreBuildComponentInputs -> IO [MonitorFilePath])
+  -- ^ pre-build hook
+  -> VerbosityHandles
   -> (String -> IO ())
   -- ^ Called when the 'hscolour' exe is not found.
   -> HaddockTarget
@@ -1491,24 +1503,28 @@ hscolour'
   -> LocalBuildInfo
   -> [PPSuffixHandler]
   -> HscolourFlags
-  -> IO ()
+  -> IO [MonitorFilePath]
 hscolour'
-  (BuildHooks{preBuildComponentRules = mbPbcRules})
+  preBuildHook
+  verbHandles
   onNoHsColour
   haddockTarget
   pkg_descr
   lbi
   suffixes
   flags =
-    either (\excep -> onNoHsColour $ exceptionMessage excep) (\(hscolourProg, _, _) -> go hscolourProg)
+    either noHsColourPath (\(hscolourProg, _, _) -> go hscolourProg)
       =<< lookupProgramVersion
         verbosity
         hscolourProgram
         (orLaterVersion (mkVersion [1, 8]))
         (withPrograms lbi)
     where
+      noHsColourPath excep = do
+        onNoHsColour $ exceptionMessage excep
+        return []
       common = hscolourCommonFlags flags
-      verbosity = fromFlag $ setupVerbosity common
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
       distPref = fromFlag $ setupDistPref common
       mbWorkDir = mbWorkDirLBI lbi
       i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
@@ -1516,7 +1532,7 @@ hscolour'
       u :: SymbolicPath Pkg to -> FilePath
       u = interpretSymbolicPathCWD
 
-      go :: ConfiguredProgram -> IO ()
+      go :: ConfiguredProgram -> IO [MonitorFilePath]
       go hscolourProg = do
         warn verbosity $
           "the 'cabal hscolour' command is deprecated in favour of 'cabal "
@@ -1528,23 +1544,22 @@ hscolour'
           i $
             hscolourPref haddockTarget distPref pkg_descr
 
-        withAllComponentsInBuildOrder pkg_descr lbi $ \comp clbi -> do
-          let tgt = TargetInfo clbi comp
-              runPreBuildHooks :: LocalBuildInfo -> TargetInfo -> IO ()
-              runPreBuildHooks lbi2 target =
-                let inputs =
-                      SetupHooks.PreBuildComponentInputs
-                        { SetupHooks.buildingWhat = BuildHscolour flags
-                        , SetupHooks.localBuildInfo = lbi2
-                        , SetupHooks.targetInfo = target
-                        }
-                 in for_ mbPbcRules $ \pbcRules -> do
-                      (ruleFromId, _mons) <- SetupHooks.computeRules verbosity inputs pbcRules
-                      SetupHooks.executeRules verbosity lbi2 tgt ruleFromId
-          preBuildComponent runPreBuildHooks verbosity lbi tgt
-          preprocessComponent pkg_descr comp lbi clbi False verbosity suffixes
+        let targets = allTargetsInBuildOrder' pkg_descr lbi
+
+            -- 'foldM' with arguments flipped for readability
+            forFoldM acc xs f = foldM f acc xs
+
+        forFoldM [] targets $ \monsAcc target -> do
           let
-            doExe com = case (compToExe com) of
+            comp = targetComponent target
+            clbi = targetCLBI target
+            pbci = SetupHooks.PreBuildComponentInputs (BuildHscolour flags) lbi target
+
+          mons <- preBuildComponent (preBuildHook pbci) verbosity lbi target
+          preprocessComponent pkg_descr comp lbi clbi False verbosity suffixes
+
+          let
+            doExe com = case compToExe com of
               Just exe -> do
                 let outputDir :: SymbolicPathX 'AllowAbsolute Pkg c3
                     outputDir =
@@ -1554,6 +1569,8 @@ hscolour'
               Nothing -> do
                 warn verbosity "Unsupported component, skipping..."
                 return ()
+
+          -- Execute the component-specific hscolour actions
           case comp of
             CLib lib -> do
               let outputDir :: SymbolicPathX 'AllowAbsolute Pkg c3
@@ -1571,6 +1588,8 @@ hscolour'
             CExe _ -> when (fromFlag (hscolourExecutables flags)) $ doExe comp
             CTest _ -> when (fromFlag (hscolourTestSuites flags)) $ doExe comp
             CBench _ -> when (fromFlag (hscolourBenchmarks flags)) $ doExe comp
+
+          return (monsAcc <> mons)
 
       stylesheet = flagToMaybe (hscolourCSS flags)
 

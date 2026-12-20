@@ -18,7 +18,7 @@ import Test.Cabal.Server
 import Test.Cabal.Monad
 import Test.Cabal.TestCode
 
-import Distribution.Verbosity        (normal, verbose, Verbosity)
+import Distribution.Verbosity
 import Distribution.Simple.Utils     (getDirectoryContentsRecursive)
 import Distribution.Simple.Program
 import Distribution.Utils.Path       (getSymbolicPath)
@@ -70,7 +70,7 @@ Where are these environments specified:
 1. The build-depends on `cabal-tests` executable in `cabal-testsuite.cabal`
 2. The build-depends of `test-runtime-deps` executable in `cabal-testsuite.cabal`
    These dependencies are injected in a special module (`Test.Cabal.ScriptEnv0`) which
-   then is consulted in `Test.Cabal.Monad` in order to pass the right environmnet.
+   then is consulted in `Test.Cabal.Monad` in order to pass the right environment.
    This is the mechanism by which the `./Setup` tests have access to the in-tree
    `Cabal`, `Cabal-syntax` and `Cabal-hooks` libraries.
 3. No specification, only the `GlobalPackageDb` is available (see
@@ -169,15 +169,15 @@ buildCabalLibsProject projString verb mbGhc dir = do
       , "--project-file=" ++ dir </> "cabal.project-test"
       , "build"
       , "-w", programPath ghc
-      , "Cabal", "Cabal-syntax", "Cabal-hooks"
+      , "Cabal", "Cabal-syntax", "Cabal-hooks", "hooks-exe"
       ] ) { progInvokeCwd = Just dir })
 
   -- Determine the path to the packagedb in the store for this ghc version
-  storesByGhc <- getDirectoryContents storeRoot
+  storesByGhc <- listDirectory storeRoot
   case filter (prettyShow pv `isInfixOf`) storesByGhc of
     [] -> return [final_package_db]
     storeForGhc:_ -> do
-      let storePackageDB = (storeRoot </> storeForGhc </> "package.db")
+      let storePackageDB = storeRoot </> storeForGhc </> "package.db"
       return [storePackageDB, final_package_db]
 
 
@@ -202,7 +202,8 @@ buildCabalLibsSpecific ver verb mbGhc builddir_rel = do
 buildCabalLibsIntree :: String -> Verbosity -> Maybe FilePath -> FilePath -> IO [FilePath]
 buildCabalLibsIntree root verb mbGhc builddir_rel = do
   dir <- canonicalizePath (builddir_rel </> "intree")
-  buildCabalLibsProject ("packages: " ++ root </> "Cabal" ++ " " ++ root </> "Cabal-syntax" ++ " " ++ root </> "Cabal-hooks") verb mbGhc dir
+  let libs = [ "Cabal", "Cabal-syntax", "Cabal-hooks", "hooks-exe" ]
+  buildCabalLibsProject ("packages: " ++ unwords ( map ( root </> ) libs ) ) verb mbGhc dir
 
 main :: IO ()
 main = do
@@ -213,7 +214,9 @@ main = do
 
     -- Parse arguments.  N.B. 'helper' adds the option `--help`.
     args <- execParser $ info (mainArgParser <**> helper) mempty
-    let verbosity = if mainArgVerbose args then verbose else normal
+    let verbosity =
+          mkVerbosity defaultVerbosityHandles $
+            if mainArgVerbose args then verbose else normal
         testPattern = Tasty.lookupOption @Tasty.TestPattern (mainTastyArgs args)
 
     pkg_dbs <-
@@ -252,7 +255,7 @@ main = do
     dist_dir <- case mainArgDistDir args of
                   Just dist_dir -> return dist_dir
                   Nothing -> getSymbolicPath <$> guessDistDir
-    when (verbosity >= verbose) $
+    when (verbosityLevel verbosity >= Verbose) $
         hPutStrLn stderr $ "Using dist dir: " ++ dist_dir
     -- Get ready to go!
     senv <- mkScriptEnv verbosity
@@ -292,7 +295,7 @@ main = do
             test_scripts <- if null user_paths
                                 then findTests
                                 else return user_paths
-            -- NB: getDirectoryContentsRecursive is lazy IO, but it
+            -- NB: listDirectory is lazy IO, but it
             -- doesn't handle directories disappearing gracefully. Fix
             -- this!
             (single_tests, multi_tests) <- evaluate (partitionTests testPattern test_scripts)
@@ -334,7 +337,7 @@ main = do
                       case mb_work of
                           Nothing -> return ()
                           Just path -> do
-                              when (verbosity >= verbose) $
+                              when (verbosityLevel verbosity >= Verbose) $
                                   logMeta $ "Running " ++ path
                               start <- getTime
                               r <- runTest (runOnServer server) path
@@ -404,9 +407,9 @@ main = do
               then logAll "OK"
               else do
                   unless (null unexpected_passes) . logAll $
-                      "UNEXPECTED OK: " ++ intercalate " " unexpected_passes
+                      "UNEXPECTED OK: " ++ unwords unexpected_passes
                   unless (null unexpected_fails) . logAll $
-                      "UNEXPECTED FAIL: " ++ intercalate " " unexpected_fails
+                      "UNEXPECTED FAIL: " ++ unwords unexpected_fails
                   exitFailure
 
 findTests :: IO [FilePath]
@@ -442,7 +445,7 @@ outputThread verbosity chan log_handle = go ""
             ServerLogMsg t msg -> do
                 let ls = lines msg
                     pre s c
-                        | verbosity >= verbose
+                        | verbosityLevel verbosity >= Verbose
                         -- Didn't use printf as GHC 7.4
                         -- doesn't understand % 7s.
                         = replicate (7 - length s) ' ' ++ s ++ " " ++ c : " "

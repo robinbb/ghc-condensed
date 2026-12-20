@@ -18,7 +18,7 @@ GenericPackageDescription {
     bugReports = "",
     sourceRepos = [],
     synopsis = "",
-    description = concat
+    description = T.concat
       [
         "* foo\n",
         "\n",
@@ -63,11 +63,11 @@ GenericPackageDescription {
           buildTools = [],
           buildToolDepends = [],
           cppOptions = [],
-          jsppOptions = [],
           asmOptions = [],
           cmmOptions = [],
           ccOptions = [],
           cxxOptions = [],
+          jsppOptions = [],
           ldOptions = [],
           hsc2hsOptions = [],
           pkgconfigDepends = [],
@@ -115,7 +115,6 @@ GenericPackageDescription {
           customFieldsBI = [],
           targetBuildDepends = [],
           mixins = []}},
-      condTreeConstraints = [],
       condTreeComponents = []},
   condSubLibraries = [],
   condForeignLibs = [],

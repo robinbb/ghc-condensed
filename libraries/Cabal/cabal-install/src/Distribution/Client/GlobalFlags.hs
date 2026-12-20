@@ -77,6 +77,7 @@ import qualified Hackage.Security.Util.Pretty as Sec
 -- | Flags that apply at the top level, not to any sub-command.
 data GlobalFlags = GlobalFlags
   { globalVersion :: Flag Bool
+  , globalFullVersion :: Flag Bool
   , globalNumericVersion :: Flag Bool
   , globalConfigFile :: Flag FilePath
   , globalConstraintsFile :: Flag FilePath
@@ -89,8 +90,6 @@ data GlobalFlags = GlobalFlags
   , globalIgnoreExpiry :: Flag Bool
   -- ^ Ignore security expiry dates
   , globalHttpTransport :: Flag String
-  , globalNix :: Flag Bool
-  -- ^ Integrate with Nix
   , globalStoreDir :: Flag FilePath
   , globalProgPathExtra :: NubList FilePath
   -- ^ Extra program path used for packagedb lookups in a global context (i.e. for http transports)
@@ -101,6 +100,7 @@ defaultGlobalFlags :: GlobalFlags
 defaultGlobalFlags =
   GlobalFlags
     { globalVersion = Flag False
+    , globalFullVersion = Flag False
     , globalNumericVersion = Flag False
     , globalConfigFile = mempty
     , globalConstraintsFile = mempty
@@ -111,7 +111,6 @@ defaultGlobalFlags =
     , globalLogsDir = mempty
     , globalIgnoreExpiry = Flag False
     , globalHttpTransport = mempty
-    , globalNix = Flag False
     , globalStoreDir = mempty
     , globalProgPathExtra = mempty
     }

@@ -71,6 +71,7 @@ import qualified Text.PrettyPrint as Disp
 data HaddockTarget = ForHackage | ForDevelopment deriving (Eq, Show, Generic)
 
 instance Binary HaddockTarget
+instance NFData HaddockTarget
 instance Structured HaddockTarget
 
 instance Pretty HaddockTarget where
@@ -111,7 +112,7 @@ data HaddockFlags = HaddockFlags
   deriving (Show, Generic)
 
 pattern HaddockCommonFlags
-  :: Flag Verbosity
+  :: Flag VerbosityFlags
   -> Flag (SymbolicPath Pkg (Dir Dist))
   -> Flag (SymbolicPath CWD (Dir Pkg))
   -> Flag (SymbolicPath Pkg File)
@@ -173,7 +174,8 @@ haddockCommand =
         "Requires the program haddock, version 2.x.\n"
     , commandNotes = Nothing
     , commandUsage =
-        usageAlternatives "haddock" $
+        usageAlternatives
+          "haddock"
           [ "[FLAGS]"
           , "COMPONENTS [FLAGS]"
           ]
@@ -199,8 +201,7 @@ haddockCommand =
   where
     progDb =
       addKnownProgram haddockProgram $
-        addKnownProgram ghcProgram $
-          emptyProgramDb
+        addKnownProgram ghcProgram emptyProgramDb
 
 haddockOptions :: ShowOrParseArgs -> [OptionField HaddockFlags]
 haddockOptions showOrParseArgs =
@@ -468,7 +469,8 @@ haddockProjectCommand =
         "Requires the program haddock, version 2.26.\n"
     , commandNotes = Nothing
     , commandUsage =
-        usageAlternatives "haddock-project" $
+        usageAlternatives
+          "haddock-project"
           [ "[FLAGS]"
           , "COMPONENTS [FLAGS]"
           ]
@@ -494,8 +496,7 @@ haddockProjectCommand =
   where
     progDb =
       addKnownProgram haddockProgram $
-        addKnownProgram ghcProgram $
-          emptyProgramDb
+        addKnownProgram ghcProgram emptyProgramDb
 
 haddockProjectOptions :: ShowOrParseArgs -> [OptionField HaddockProjectFlags]
 haddockProjectOptions showOrParseArgs =
@@ -506,10 +507,7 @@ haddockProjectOptions showOrParseArgs =
     [ option
         ""
         ["hackage"]
-        ( concat
-            [ "A short-cut option to build documentation linked to hackage."
-            ]
-        )
+        "A short-cut option to build documentation linked to hackage."
         haddockProjectHackage
         (\v flags -> flags{haddockProjectHackage = v})
         trueArg

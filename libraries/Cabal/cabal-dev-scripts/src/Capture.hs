@@ -4,7 +4,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax (NameFlavour (..), Name (..))
-import Control.Monad.IO.Class
 
 import Data.Generics as SYB
 

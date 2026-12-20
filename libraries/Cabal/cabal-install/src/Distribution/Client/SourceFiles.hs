@@ -12,6 +12,7 @@
 -- we cannot "see" easily.
 module Distribution.Client.SourceFiles (needElaboratedConfiguredPackage) where
 
+import Control.Monad ((>=>))
 import Control.Monad.IO.Class
 
 import Distribution.Client.ProjectPlanning.Types
@@ -38,7 +39,8 @@ import Distribution.Utils.Path
 import Distribution.ModuleName
 
 import Distribution.Client.Compat.Prelude
-import Distribution.Verbosity (normal)
+import Distribution.Verbosity (defaultVerbosityHandles, mkVerbosity, normal)
+import Prelude ()
 
 import System.FilePath
 
@@ -80,7 +82,9 @@ needComponent pkg_descr comp =
     CBench bench -> needBenchmark pkg_descr bench
 
 needSetup :: Rebuild ()
-needSetup = findFirstFileMonitored id ["Setup.hs", "Setup.lhs"] >> return ()
+needSetup = do
+  void $ findFirstFileMonitored id ["Setup.hs", "Setup.lhs"]
+  void $ findFirstFileMonitored id ["SetupHooks.hs", "SetupHooks.lhs"]
 
 needLibrary :: PackageDescription -> Library -> Rebuild ()
 needLibrary
@@ -172,7 +176,12 @@ needBuildInfo pkg_descr bi modules = do
   expandedExtraSrcFiles <- liftIO $
     fmap concat . for (extraSrcFiles pkg_descr) $
       \fpath ->
-        matchDirFileGlobWithDie normal (\_ _ -> return []) (specVersion pkg_descr) (Just $ makeSymbolicPath root) fpath
+        matchDirFileGlobWithDie
+          (mkVerbosity defaultVerbosityHandles normal)
+          (\_ _ -> return [])
+          (specVersion pkg_descr)
+          (Just $ makeSymbolicPath root)
+          fpath
   traverse_ needIfExists $
     concat
       [ map getSymbolicPath $ cSources bi
@@ -180,11 +189,13 @@ needBuildInfo pkg_descr bi modules = do
       , map getSymbolicPath $ jsSources bi
       , map getSymbolicPath $ cmmSources bi
       , map getSymbolicPath $ asmSources bi
-      , map getSymbolicPath $ expandedExtraSrcFiles
+      , map getSymbolicPath expandedExtraSrcFiles
       ]
-  for_ (fmap getSymbolicPath $ installIncludes bi) $ \f ->
-    findFileMonitored ("." : fmap getSymbolicPath (includeDirs bi)) f
-      >>= maybe (return ()) need
+  for_
+    (fmap getSymbolicPath $ installIncludes bi)
+    ( findFileMonitored ("." : fmap getSymbolicPath (includeDirs bi))
+        >=> maybe (return ()) need
+    )
   where
     findNeededModules :: [Suffix] -> Rebuild ()
     findNeededModules exts =

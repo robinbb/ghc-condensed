@@ -1,4 +1,6 @@
+{-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
+{-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Distribution.Client.CmdInstall.ClientInstallFlags
@@ -6,9 +8,13 @@ module Distribution.Client.CmdInstall.ClientInstallFlags
   , ClientInstallFlags (..)
   , defaultClientInstallFlags
   , clientInstallOptions
+  , clientInstallFlagsGrammar
   ) where
 
 import Distribution.Client.Compat.Prelude
+import Distribution.Compat.Lens (Lens')
+import Distribution.FieldGrammar
+import Prelude ()
 
 import Distribution.ReadE
   ( parsecToReadE
@@ -34,6 +40,7 @@ import Distribution.Client.Types.InstallMethod
 import Distribution.Client.Types.OverwritePolicy
   ( OverwritePolicy (..)
   )
+import Distribution.Client.Utils.Parsec
 
 import qualified Distribution.Compat.CharParsing as P
 
@@ -54,6 +61,7 @@ instance Semigroup ClientInstallFlags where
   (<>) = gmappend
 
 instance Binary ClientInstallFlags
+instance NFData ClientInstallFlags
 instance Structured ClientInstallFlags
 
 defaultClientInstallFlags :: ClientInstallFlags
@@ -113,6 +121,25 @@ clientInstallOptions _ =
       $ reqArg "DIR" (succeedReadE Flag) flagToList
   ]
 
+clientInstallFlagsGrammar
+  :: ( FieldGrammar c g
+     , c (Identity (Flag Bool))
+     , c (Flag' FilePathNT FilePath)
+     , c (Identity (Flag OverwritePolicy))
+     , c (Identity (Flag InstallMethod))
+     )
+  => g ClientInstallFlags ClientInstallFlags
+clientInstallFlagsGrammar =
+  ClientInstallFlags
+    <$> optionalFieldDef "lib" cinstInstallLibsLens mempty
+    <*> ( optionalFieldDefAla "package-env" (alaFlag FilePathNT) cinstEnvironmentPathLens mempty
+            <* optionalFieldDefAla "env" (alaFlag FilePathNT) cinstEnvironmentPathLens mempty
+        )
+    <*> optionalFieldDef "overwrite-policy" cinstOverwritePolicyLens mempty
+    <*> optionalFieldDef "install-method" cinstInstallMethodLens mempty
+    <*> optionalFieldDefAla "installdir" (alaFlag FilePathNT) cinstInstalldirLens mempty
+{-# SPECIALIZE clientInstallFlagsGrammar :: ParsecFieldGrammar' ClientInstallFlags #-}
+
 parsecInstallMethod :: CabalParsing m => m InstallMethod
 parsecInstallMethod = do
   name <- P.munch1 isAlpha
@@ -120,3 +147,23 @@ parsecInstallMethod = do
     "copy" -> pure InstallMethodCopy
     "symlink" -> pure InstallMethodSymlink
     _ -> P.unexpected $ "InstallMethod: " ++ name
+
+cinstInstallLibsLens :: Lens' ClientInstallFlags (Flag Bool)
+cinstInstallLibsLens f c = fmap (\x -> c{cinstInstallLibs = x}) (f (cinstInstallLibs c))
+{-# INLINEABLE cinstInstallLibsLens #-}
+
+cinstEnvironmentPathLens :: Lens' ClientInstallFlags (Flag FilePath)
+cinstEnvironmentPathLens f c = fmap (\x -> c{cinstEnvironmentPath = x}) (f (cinstEnvironmentPath c))
+{-# INLINEABLE cinstEnvironmentPathLens #-}
+
+cinstOverwritePolicyLens :: Lens' ClientInstallFlags (Flag OverwritePolicy)
+cinstOverwritePolicyLens f c = fmap (\x -> c{cinstOverwritePolicy = x}) (f (cinstOverwritePolicy c))
+{-# INLINEABLE cinstOverwritePolicyLens #-}
+
+cinstInstallMethodLens :: Lens' ClientInstallFlags (Flag InstallMethod)
+cinstInstallMethodLens f c = fmap (\x -> c{cinstInstallMethod = x}) (f (cinstInstallMethod c))
+{-# INLINEABLE cinstInstallMethodLens #-}
+
+cinstInstalldirLens :: Lens' ClientInstallFlags (Flag FilePath)
+cinstInstalldirLens f c = fmap (\x -> c{cinstInstalldir = x}) (f (cinstInstalldir c))
+{-# INLINEABLE cinstInstalldirLens #-}

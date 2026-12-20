@@ -55,9 +55,11 @@ in its own project file and build directory.
   directory. The solver is the authority: if `cabal build --dry-run`
 wants something from Hackage, it is added here. A package that the
 compiler's own global package database already provides at the same
-version is never added: cabal gives local packages the same
-`-inplace` unit-id suffix that Hadrian gives in-tree ones, so the two
-copies would be indistinguishable to cabal's rebuild logic. At a
+version is never added, nor one of the libraries Hadrian builds for
+cabal-install (`stage1/lib/cabal-install.conf.d`, which `check.rb` and
+`add.rb` pass to cabal with `--package-db`): cabal gives local packages
+the same `-inplace` unit-id suffix that Hadrian gives in-tree ones, so
+the two copies would be indistinguishable to cabal's rebuild logic. At a
 different version it is fine (the corpus holds Hackage's
 haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
 - **Roots and deps.** A *root* is a package chosen for coverage; its
@@ -133,8 +135,10 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   `libtests` project (tier 1) holds the cabal test suites and benchmarks
   of the in-tree libraries and utilities, which no other harness
   compiles, and the `cabal` project (tier 2) holds the packages of the
-  in-tree Cabal repository (cabal-install, Cabal-tests, cabal-testsuite
-  and the rest; Cabal and Cabal-syntax come from the compiler). Their
+  in-tree Cabal repository (Cabal-tests, cabal-testsuite and the rest;
+  Cabal and Cabal-syntax come from the compiler, cabal-install from the
+  database of its libraries, below, through the `cabal-install-tests`
+  wrapper). Their
   manifest entries carry `source: {tree: DIR}`, and `intree.rb` links
   each one at its path; `add.rb --fetch` neither fetches nor strips them
   (the tree is stripped as a whole). A library the compiler ships cannot

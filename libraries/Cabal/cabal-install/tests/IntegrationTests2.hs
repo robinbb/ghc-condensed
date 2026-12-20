@@ -7,6 +7,7 @@
 module Main where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import Distribution.Client.DistDirLayout
 import Distribution.Client.HttpUtils
@@ -39,17 +40,11 @@ import qualified Distribution.Client.CmdRepl as CmdRepl
 import qualified Distribution.Client.CmdRun as CmdRun
 import qualified Distribution.Client.CmdTest as CmdTest
 
-import Distribution.Client.Config (SavedConfig (savedGlobalFlags), createDefaultConfigFile, loadConfig)
-import Distribution.Client.GlobalFlags
-  ( GlobalFlags
-  , globalNix
-  )
-import Distribution.Client.Setup (globalCommand)
+import Distribution.Client.Config (createDefaultConfigFile)
 import Distribution.InstalledPackageInfo (InstalledPackageInfo)
 import Distribution.ModuleName (ModuleName)
 import Distribution.Package
 import Distribution.PackageDescription
-import Distribution.Simple.Command
 import Distribution.Simple.Compiler
 import qualified Distribution.Simple.Flag as Flag
 import Distribution.Simple.Setup (HaddockFlags (..), defaultHaddockFlags, toFlag)
@@ -57,7 +52,6 @@ import Distribution.System
 import Distribution.Text
 import Distribution.Utils.Path (unsafeMakeSymbolicPath)
 import Distribution.Version
-import IntegrationTests2.CPP
 
 import Data.List (isInfixOf)
 import qualified Data.Map as Map
@@ -70,6 +64,7 @@ import System.Directory
 import System.Environment (setEnv)
 import System.FilePath
 import System.IO (hPutStrLn, stderr)
+import qualified System.Info
 
 import Data.Tagged (Tagged (..))
 import Test.Tasty
@@ -82,9 +77,10 @@ import Test.Tasty.Runners
 import System.IO.Silently
 
 import qualified Data.ByteString as BS
-import Data.Maybe (fromJust)
-import Distribution.Simple.Flag (Flag, data Flag, data NoFlag)
+import Distribution.Simple.Flag (data Flag)
+import Distribution.Simple.Utils (removeFileForcibly)
 import Distribution.Types.ParStrat
+import Distribution.Verbosity
 
 main :: IO ()
 main = do
@@ -92,7 +88,7 @@ main = do
   cwd <- getCurrentDirectory
   let configDir = cwd </> basedir </> "config" </> "cabal-config"
   setEnv "CABAL_DIR" configDir
-  removeDirectoryRecursive configDir <|> return ()
+  removePathForcibly configDir <|> return ()
   createDirectoryIfMissing True configDir
   -- A config file without a repository: the tests plan local packages
   -- only and run without network access, so no package index is fetched
@@ -101,7 +97,7 @@ main = do
   defaultMainWithIngredients
     (defaultIngredients ++ [includingOptions projectConfigOptionDescriptions])
     ( localOption (NumThreads 1) $ withProjectConfig $ \config ->
-        sequentialTestGroup
+        dependentTestGroup
           "Integration tests (internal)"
           AllFinish
           (tests config)
@@ -124,19 +120,23 @@ silentTest = wrapTest silentHelper
           else res
 
 testCase :: String -> Assertion -> TestTree
-testCase desc action = (T.testCase desc action)
+testCase desc action = T.testCase desc action
 
 tests :: ProjectConfig -> [TestTree]
 tests config =
   -- TODO: tests for:
   -- \* normal success
   -- \* dry-run tests with changes
-  [ sequentialTestGroup "Discovery and planning" AllFinish $
+  [ dependentTestGroup
+      "Discovery and planning"
+      AllFinish
       [ testCase "no package" (testExceptionInFindingPackage config)
       , testCase "no package2" (testExceptionInFindingPackage2 config)
       , testCase "proj conf1" (testExceptionInProjectConfig config)
       ]
-  , sequentialTestGroup "Target selectors" AllFinish $
+  , dependentTestGroup
+      "Target selectors"
+      AllFinish
       [ testCaseSteps "valid" testTargetSelectors
       , testCase "bad syntax" testTargetSelectorBadSyntax
       , testCaseSteps "ambiguous syntax" testTargetSelectorAmbiguous
@@ -152,7 +152,9 @@ tests config =
       , testCaseSteps "problems (bench)" (testTargetProblemsBench config)
       , testCaseSteps "problems (haddock)" (testTargetProblemsHaddock config)
       ]
-  , sequentialTestGroup "Exceptions during building (local inplace)" AllFinish $
+  , dependentTestGroup
+      "Exceptions during building (local inplace)"
+      AllFinish
       [ testCase "configure" (testExceptionInConfigureStep config)
       , testCase "build" (testExceptionInBuildStep config)
       --    , testCase "register"   testExceptionInRegisterStep
@@ -161,25 +163,25 @@ tests config =
     -- TODO: need to check we can build sub-libs, foreign libs and exes
     -- components for non-local packages / packages in the store.
 
-    sequentialTestGroup "Successful builds" AllFinish $
+    dependentTestGroup "Successful builds" AllFinish $
       [ testCaseSteps "Setup script styles" (testSetupScriptStyles config)
       , testCase "keep-going" (testBuildKeepGoing config)
       ]
-        ++ if isMingw32
-          then -- disabled because https://github.com/haskell/cabal/issues/6272
-            []
-          else
-            [ testCase "local tarball" (testBuildLocalTarball config)
-            ]
-  , sequentialTestGroup "Regression tests" AllFinish $
+        ++
+        -- disabled because https://github.com/haskell/cabal/issues/6272
+        [testCase "local tarball" (testBuildLocalTarball config) | System.Info.os /= "mingw32"]
+  , dependentTestGroup
+      "Regression tests"
+      AllFinish
       [ testCase "issue #3324" (testRegressionIssue3324 config)
       , testCase "program options scope all" (testProgramOptionsAll config)
       , testCase "program options scope local" (testProgramOptionsLocal config)
       , testCase "program options scope specific" (testProgramOptionsSpecific config)
       ]
-  , sequentialTestGroup "Flag tests" AllFinish $
-      [ testCase "Test Nix Flag" testNixFlags
-      , testCase "Test Config options for commented options" testConfigOptionComments
+  , dependentTestGroup
+      "Flag tests"
+      AllFinish
+      [ testCase "Test Config options for commented options" testConfigOptionComments
       , testCase "Test Ignore Project Flag" testIgnoreProjectFlag
       ]
   ]
@@ -642,7 +644,7 @@ testTargetSelectorAmbiguous reportSubCase = do
               , condSubLibraries = []
               , condForeignLibs = []
               , condExecutables =
-                  [ (exeName exe, CondNode exe [] [])
+                  [ (exeName exe, CondNode exe [])
                   | exe <- exes
                   ]
               , condTestSuites = []
@@ -837,7 +839,7 @@ testTargetProblemsBuild config reportSubCase = do
       CmdBuild.selectPackageTargets
       CmdBuild.selectComponentTarget
       [mkTargetPackage "p-0.1"]
-      [ ("p-0.1-inplace", (CLibName LMainLibName))
+      [ ("p-0.1-inplace", CLibName LMainLibName)
       , ("p-0.1-inplace-a-benchmark", CBenchName "a-benchmark")
       , ("p-0.1-inplace-a-testsuite", CTestName "a-testsuite")
       , ("p-0.1-inplace-an-exe", CExeName "an-exe")
@@ -863,7 +865,7 @@ testTargetProblemsBuild config reportSubCase = do
       CmdBuild.selectPackageTargets
       CmdBuild.selectComponentTarget
       [mkTargetPackage "p-0.1"]
-      [ ("p-0.1-inplace", (CLibName LMainLibName))
+      [ ("p-0.1-inplace", CLibName LMainLibName)
       , ("p-0.1-inplace-an-exe", CExeName "an-exe")
       , ("p-0.1-inplace-libp", CFLibName "libp")
       ]
@@ -1038,7 +1040,7 @@ testTargetProblemsRepl config reportSubCase = do
       (CmdRepl.selectPackageTargets (CmdRepl.MultiReplDecision Nothing False))
       CmdRepl.selectComponentTarget
       [TargetPackage TargetExplicitNamed ["p-0.1"] Nothing]
-      [("p-0.1-inplace", (CLibName LMainLibName))]
+      [("p-0.1-inplace", CLibName LMainLibName)]
     -- When we select the package with an explicit filter then we get those
     -- components even though we did not explicitly enable tests/benchmarks
     assertProjectDistinctTargets
@@ -1360,7 +1362,7 @@ testTargetProblemsTest config reportSubCase = do
             [ (CTestName "a-testsuite", "TestModule")
             , (CBenchName "a-benchmark", "BenchModule")
             , (CExeName "an-exe", "ExeModule")
-            , ((CLibName LMainLibName), "P")
+            , (CLibName LMainLibName, "P")
             ]
          ]
       ++ [ ( const
@@ -1514,7 +1516,7 @@ testTargetProblemsBench config reportSubCase = do
             [ (CTestName "a-testsuite", "TestModule")
             , (CBenchName "a-benchmark", "BenchModule")
             , (CExeName "an-exe", "ExeModule")
-            , ((CLibName LMainLibName), "P")
+            , (CLibName LMainLibName, "P")
             ]
          ]
       ++ [ ( const
@@ -1591,7 +1593,7 @@ testTargetProblemsHaddock config reportSubCase = do
         (CmdHaddock.selectPackageTargets haddockFlags)
         CmdHaddock.selectComponentTarget
         [mkTargetPackage "p-0.1"]
-        [ ("p-0.1-inplace", (CLibName LMainLibName))
+        [ ("p-0.1-inplace", CLibName LMainLibName)
         , ("p-0.1-inplace-a-benchmark", CBenchName "a-benchmark")
         , ("p-0.1-inplace-a-testsuite", CTestName "a-testsuite")
         , ("p-0.1-inplace-an-exe", CExeName "an-exe")
@@ -1607,7 +1609,7 @@ testTargetProblemsHaddock config reportSubCase = do
         (CmdHaddock.selectPackageTargets haddockFlags)
         CmdHaddock.selectComponentTarget
         [mkTargetPackage "p-0.1"]
-        [("p-0.1-inplace", (CLibName LMainLibName))]
+        [("p-0.1-inplace", CLibName LMainLibName)]
 
   reportSubCase "requested component kinds"
   -- When we selecting the package with an explicit filter then it does not
@@ -1638,7 +1640,7 @@ testTargetProblemsHaddock config reportSubCase = do
 
 assertProjectDistinctTargets
   :: forall err
-   . (Eq err, Show err)
+   . Show err
   => ElaboratedInstallPlan
   -> (forall k. TargetSelector -> [AvailableTarget k] -> Either (TargetProblem err) [k])
   -> (forall k. SubComponentTarget -> AvailableTarget k -> Either (TargetProblem err) k)
@@ -1794,23 +1796,18 @@ testSetupScriptStyles config reportSubCase = do
 
   plan0@(_, _, sharedConfig) <- planProject testdir1 config
 
-  let isOSX (Platform _ OSX) = True
-      isOSX _ = False
-      compilerVer = compilerVersion (pkgConfigCompiler sharedConfig)
+  let compilerVer = compilerVersion (pkgConfigCompiler sharedConfig)
   -- Skip the Custom tests when the shipped Cabal library is buggy
-  unless
-    ( (isOSX (pkgConfigPlatform sharedConfig) && (compilerVer < mkVersion [7, 10]))
-        -- 9.10 ships Cabal 3.12.0.0 affected by #9940
-        || (mkVersion [9, 10] <= compilerVer && compilerVer < mkVersion [9, 11])
-    )
-    $ do
+  -- 9.10 ships Cabal 3.12.0.0 affected by #9940
+  unless (mkVersion [9, 10] <= compilerVer && compilerVer < mkVersion [9, 11]) $
+    do
       (plan1, res1) <- executePlan plan0
       pkg1 <- expectPackageInstalled plan1 res1 pkgidA
       elabSetupScriptStyle pkg1 @?= SetupCustomExplicitDeps
       hasDefaultSetupDeps pkg1 @?= Just False
       marker1 <- readFile (basedir </> testdir1 </> "marker")
       marker1 @?= "ok"
-      removeFile (basedir </> testdir1 </> "marker")
+      removeFileForcibly (basedir </> testdir1 </> "marker")
 
       -- implicit deps implies 'Cabal < 2' which conflicts w/ GHC 8.2 or later
       when (compilerVersion (pkgConfigCompiler sharedConfig) < mkVersion [8, 2]) $ do
@@ -1821,7 +1818,7 @@ testSetupScriptStyles config reportSubCase = do
         hasDefaultSetupDeps pkg2 @?= Just True
         marker2 <- readFile (basedir </> testdir2 </> "marker")
         marker2 @?= "ok"
-        removeFile (basedir </> testdir2 </> "marker")
+        removeFileForcibly (basedir </> testdir2 </> "marker")
 
       reportSubCase (show SetupNonCustomInternalLib)
       (plan3, res3) <- executePlan =<< planProject testdir3 config
@@ -1903,7 +1900,7 @@ testRegressionIssue3324 config = when (buildOS /= Windows) $ do
   -- add the missing dep, now it should work
   let qcabal = basedir </> testdir </> "q" </> "q.cabal"
   withFileFinallyRestore qcabal $ do
-    tryFewTimes $ BS.appendFile qcabal ("  build-depends: p\n")
+    tryFewTimes $ BS.appendFile qcabal "  build-depends: p\n"
     (plan2, res2) <- executePlan =<< planProject testdir config
     _ <- expectPackageInstalled plan2 res2 "p-0.1"
     _ <- expectPackageInstalled plan2 res2 "q-0.1"
@@ -1979,7 +1976,7 @@ testProgramOptionsSpecific config0 = do
 
   assertEqual
     "q"
-    (Nothing)
+    Nothing
     (getProgArgs packages "q")
   assertEqual
     "p"
@@ -2010,9 +2007,21 @@ getProgArgs :: [ElaboratedConfiguredPackage] -> String -> Maybe [String]
 getProgArgs [] _ = Nothing
 getProgArgs (elab : pkgs) name
   | pkgName (elabPkgSourceId elab) == mkPackageName name =
-      Map.lookup "ghc" (elabProgramArgs elab)
+      removeHideAllPackages $ Map.lookup "ghc" (elabProgramArgs elab)
   | otherwise =
       getProgArgs pkgs name
+  where
+    removeHideAllPackages mbArgs =
+      -- Filter out "-hide-all-packages", as we pass that by default
+      -- to GHC invocations in order to avoid it picking up environment files.
+      -- See https://github.com/haskell/cabal/issues/4010
+      case filter (/= "-hide-all-packages") <$> mbArgs of
+        Just args'
+          | null args' ->
+              Nothing
+          | otherwise ->
+              Just args'
+        Nothing -> Nothing
 
 ---------------------------------
 -- Test utils to plan and build
@@ -2060,18 +2069,18 @@ configureProject testdir cliConfig = do
   -- ended in an exception (as we leave the files to help with debugging).
   cleanProject testdir
 
-  httpTransport <- configureTransport verbosity [] Nothing
+  httpTransport <- configureTransport testVerbosity [] Nothing
 
   (projectConfig, localPackages) <-
     rebuildProjectConfig
-      verbosity
+      testVerbosity
       httpTransport
       distDirLayout
       cliConfig
 
   let buildSettings =
         resolveBuildTimeSettings
-          verbosity
+          testVerbosity
           cabalDirLayout
           projectConfig
 
@@ -2101,7 +2110,7 @@ planProject testdir cliConfig = do
 
   (elaboratedPlan, _, elaboratedShared, _, _) <-
     rebuildInstallPlan
-      verbosity
+      testVerbosity
       distDirLayout
       cabalDirLayout
       projectConfig
@@ -2149,7 +2158,7 @@ executePlan
 
     buildOutcomes <-
       rebuildTargets
-        verbosity
+        testVerbosity
         config
         distDirLayout
         (cabalStoreDirLayout cabalDirLayout)
@@ -2162,16 +2171,14 @@ executePlan
     return (elaboratedPlan'', buildOutcomes)
 
 cleanProject :: FilePath -> IO ()
-cleanProject testdir = do
-  alreadyExists <- doesDirectoryExist distDir
-  when alreadyExists $ removePathForcibly distDir
+cleanProject testdir = removePathForcibly distDir
   where
     projectRoot = ProjectRootImplicit (basedir </> testdir)
     distDirLayout = defaultDistDirLayout projectRoot Nothing Nothing
     distDir = distDirectory distDirLayout
 
-verbosity :: Verbosity
-verbosity = minBound -- normal --verbose --maxBound --minBound
+testVerbosity :: Verbosity
+testVerbosity = mkVerbosity defaultVerbosityHandles silent
 
 -------------------------------------------
 -- Tasty integration to adjust the config
@@ -2359,35 +2366,6 @@ tryFewTimes action = go (3 :: Int)
       threadDelay 10000
       go (n - 1)
 
-testNixFlags :: Assertion
-testNixFlags = do
-  let gc = globalCommand []
-  -- changing from the v1 to v2 build command does not change whether the "--enable-nix" flag
-  -- sets the globalNix param of the GlobalFlags type to True even though the v2 command doesn't use it
-  let nixEnabledFlags = getFlags gc . commandParseArgs gc True $ ["--enable-nix", "build"]
-  let nixDisabledFlags = getFlags gc . commandParseArgs gc True $ ["--disable-nix", "build"]
-  let nixDefaultFlags = getFlags gc . commandParseArgs gc True $ ["build"]
-  True @=? isJust nixDefaultFlags
-  True @=? isJust nixEnabledFlags
-  True @=? isJust nixDisabledFlags
-  Just True @=? (fromFlag . globalNix . fromJust $ nixEnabledFlags)
-  Just False @=? (fromFlag . globalNix . fromJust $ nixDisabledFlags)
-  Nothing @=? (fromFlag . globalNix . fromJust $ nixDefaultFlags)
-
-  -- Config file options
-  trueConfig <- loadConfig verbosity (Flag (basedir </> "nix-config/nix-true"))
-  falseConfig <- loadConfig verbosity (Flag (basedir </> "nix-config/nix-false"))
-
-  Just True @=? (fromFlag . globalNix . savedGlobalFlags $ trueConfig)
-  Just False @=? (fromFlag . globalNix . savedGlobalFlags $ falseConfig)
-  where
-    fromFlag :: Flag Bool -> Maybe Bool
-    fromFlag (Flag x) = Just x
-    fromFlag NoFlag = Nothing
-    getFlags :: CommandUI GlobalFlags -> CommandParse (GlobalFlags -> GlobalFlags, [String]) -> Maybe GlobalFlags
-    getFlags cui (CommandReadyToGo (mkflags, _)) = Just . mkflags . commandDefaultFlags $ cui
-    getFlags _ _ = Nothing
-
 -- Tests whether config options are commented or not
 testConfigOptionComments :: Assertion
 testConfigOptionComments = do
@@ -2413,7 +2391,7 @@ testConfigOptionComments = do
 
   cwd <- getCurrentDirectory
   let configFile = cwd </> basedir </> "config" </> "default-config"
-  _ <- createDefaultConfigFile verbosity [] configFile
+  _ <- createDefaultConfigFile testVerbosity [] configFile
   defaultConfigFile <- readFile configFile
 
   let
@@ -2455,7 +2433,6 @@ testConfigOptionComments = do
 
   "-- ignore-expiry" `assertHasCommentLine` "ignore-expiry"
   "-- http-transport" `assertHasCommentLine` "http-transport"
-  "-- nix" `assertHasCommentLine` "nix"
   "-- store-dir" `assertHasCommentLine` "store-dir"
   "-- active-repositories" `assertHasCommentLine` "active-repositories"
   "-- local-no-index-repo" `assertHasCommentLine` "local-no-index-repo"
@@ -2557,7 +2534,6 @@ testConfigOptionComments = do
   "-- username" `assertHasCommentLine` "username"
   "-- password" `assertHasCommentLine` "password"
   "-- password-command" `assertHasCommentLine` "password-command"
-  "-- builddir" `assertHasCommentLine` "builddir"
 
   "  -- hoogle" `assertHasCommentLine` "hoogle"
   "  -- html" `assertHasCommentLine` "html"
@@ -2651,7 +2627,8 @@ testConfigOptionComments = do
 
 testIgnoreProjectFlag :: Assertion
 testIgnoreProjectFlag = do
-  -- Coverage flag should be false globally by default (~/.cabal folder)
+  -- Coverage flag should be false globally by default.
+  -- This should be covered by the vanilla config file created in `main`.
   (_, _, prjConfigGlobal, _, _) <- configureProject testdir ignoreSetConfig
   let globalCoverageFlag = packageConfigCoverage . projectConfigLocalPackages $ prjConfigGlobal
   False @=? Flag.fromFlagOrDefault False globalCoverageFlag
@@ -2664,3 +2641,4 @@ testIgnoreProjectFlag = do
     emptyConfig = mempty
     ignoreSetConfig :: ProjectConfig
     ignoreSetConfig = mempty{projectConfigShared = mempty{projectConfigIgnoreProject = Flag True}}
+

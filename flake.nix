@@ -37,8 +37,9 @@
         in {
           buildInputs = with pkgs; [ zlib SDL2 openssl fcgi file ];
           # fsatrace: shake's test suite traces commands through it, as its
-          # own CI does.
-          nativeBuildInputs = with pkgs; [ pkg-config fsatrace ];
+          # own CI does. groff: cabal-testsuite's Manpage test pipes `cabal
+          # man --raw` through nroff, which the system profile need not have.
+          nativeBuildInputs = with pkgs; [ pkg-config fsatrace groff ];
         };
 
       mkShell = system: extra:

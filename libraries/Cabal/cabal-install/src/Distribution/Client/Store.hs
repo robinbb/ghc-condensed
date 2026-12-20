@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 
@@ -31,23 +30,13 @@ import Distribution.Simple.Compiler (Compiler (..))
 import Distribution.Simple.Utils
   ( debug
   , info
+  , withFileLock
   , withTempDirectory
   )
-import Distribution.Verbosity
-  ( silent
-  )
 
-import Control.Exception
 import qualified Data.Set as Set
 import System.Directory
 import System.FilePath
-
-#ifdef MIN_VERSION_lukko
-import Lukko
-#else
-import System.IO (openFile, IOMode(ReadWriteMode), hClose)
-import GHC.IO.Handle.Lock (LockMode (ExclusiveLock), hLock, hTryLock, hUnlock)
-#endif
 
 -- $concurrency
 --
@@ -213,7 +202,7 @@ newStoreEntry
             -- Atomically rename the temp dir to the final store entry location.
             renameDirectory incomingEntryDir finalEntryDir
             for_ otherFiles $ \file -> do
-              let finalStoreFile = storeDirectory compiler </> makeRelative (normalise $ incomingTmpDir </> (dropDrive (storeDirectory compiler))) file
+              let finalStoreFile = storeDirectory compiler </> makeRelative (normalise $ incomingTmpDir </> dropDrive (storeDirectory compiler)) file
               createDirectoryIfMissing True (takeDirectory finalStoreFile)
               renameFile file finalStoreFile
 
@@ -232,7 +221,7 @@ withTempIncomingDir
   -> IO a
 withTempIncomingDir StoreDirLayout{storeIncomingDirectory} compiler action = do
   createDirectoryIfMissing True incomingDir
-  withTempDirectory silent incomingDir "new" action
+  withTempDirectory incomingDir "new" action
   where
     incomingDir = storeIncomingDirectory compiler
 
@@ -249,39 +238,10 @@ withIncomingUnitIdLock
   compiler
   unitid
   action =
-    bracket takeLock releaseLock (\_hnd -> action)
+    withFileLock verbosity (storeIncomingLock compiler unitid) waitMsg action
     where
       compid = compilerId compiler
-#ifdef MIN_VERSION_lukko
-      takeLock
-          | fileLockingSupported = do
-              fd <- fdOpen (storeIncomingLock compiler unitid)
-              gotLock <- fdTryLock fd ExclusiveLock
-              unless gotLock  $ do
-                  info verbosity $ "Waiting for file lock on store entry "
-                                ++ prettyShow compid </> prettyShow unitid
-                  fdLock fd ExclusiveLock
-              return fd
-
-          -- if there's no locking, do nothing. Be careful on AIX.
-          | otherwise = return undefined -- :(
-
-      releaseLock fd
-          | fileLockingSupported = do
-              fdUnlock fd
-              fdClose fd
-          | otherwise = return ()
-#else
-      takeLock = do
-        h <- openFile (storeIncomingLock compiler unitid) ReadWriteMode
-        -- First try non-blocking, but if we would have to wait then
-        -- log an explanation and do it again in blocking mode.
-        gotlock <- hTryLock h ExclusiveLock
-        unless gotlock $ do
-          info verbosity $ "Waiting for file lock on store entry "
-                        ++ prettyShow compid </> prettyShow unitid
-          hLock h ExclusiveLock
-        return h
-
-      releaseLock h = hUnlock h >> hClose h
-#endif
+      waitMsg =
+        "Waiting for file lock on store entry "
+          ++ prettyShow compid
+          </> prettyShow unitid

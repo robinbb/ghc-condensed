@@ -1,9 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE CPP #-}
-
------------------------------------------------------------------------------
-
------------------------------------------------------------------------------
+{-# LANGUAGE TupleSections #-}
 
 -- | Separate module for HTTP actions, using a proxy server if one exists.
 module Distribution.Client.HttpUtils
@@ -240,11 +236,7 @@ downloadURI transport verbosity uri path = do
       _ <- P.string "#sha256="
       str <- some P.hexDigit
       let bs = Base16.decode (BS8.pack str)
-#if MIN_VERSION_base16_bytestring(1,0,0)
       either fail return bs
-#else
-      return (fst bs)
-#endif
 
 ------------------------------------------------------------------------------
 -- Utilities for repo url management
@@ -548,7 +540,7 @@ curlTransport prog =
             , "--form"
             , "package=@" ++ path
             , "--write-out"
-            , "\n%{http_code}"
+            , "%{http_code}"
             , "--user-agent"
             , userAgent
             , "--silent"
@@ -574,7 +566,7 @@ curlTransport prog =
             , "--data-binary"
             , "@" ++ path
             , "--write-out"
-            , "\n%{http_code}"
+            , "%{http_code}"
             , "--user-agent"
             , userAgent
             , "--silent"
@@ -596,21 +588,21 @@ curlTransport prog =
       (code, err, _etag) <- parseResponse verbosity uri resp ""
       return (code, err)
 
-    -- on success these curl invocations produces an output like "200"
-    -- and on failure it has the server error response first
+    -- On success these curl invocations produce an output like "200" (or body ending in "200"),
+    -- and on failure it has the server error response first followed by the HTTP status code.
+    -- The --write-out option appends the 3-digit HTTP status code directly to
+    -- the response body (e.g. "<body>200"). We extract the last 3 characters as the status code.
     parseResponse :: Verbosity -> URI -> String -> String -> IO (Int, String, Maybe ETag)
     parseResponse verbosity uri resp headers =
-      let codeerr =
-            case reverse (lines resp) of
-              (codeLine : rerrLines) ->
-                case readMaybe (trim codeLine) of
-                  Just i ->
-                    let errstr = mkErrstr rerrLines
-                     in Just (i, errstr)
-                  Nothing -> Nothing
-              [] -> Nothing
+      let respLen = length resp
+          codeerr
+            | respLen >= 3
+            , let (body, codeStr) = splitAt (respLen - 3) resp
+            , Just code <- readMaybe codeStr =
+                Just (code, mkErrstr body)
+            | otherwise = Nothing
 
-          mkErrstr = unlines . reverse . dropWhile (all isSpace)
+          mkErrstr = unlines . reverse . dropWhile (all isSpace) . reverse . lines
 
           mb_etag :: Maybe ETag
           mb_etag =
@@ -643,7 +635,7 @@ wgetTransport prog =
               ++ " Note that the 'plain-http' transport doesn't"
               ++ " support HTTPS.\n"
 
-      when (hasRangeHeader) $ warn verbosity warningMsg
+      when hasRangeHeader $ warn verbosity warningMsg
       (code, etag') <- parseOutput verbosity uri resp
       return (code, etag')
       where
@@ -660,7 +652,7 @@ wgetTransport prog =
               ]
             ++ [ "--header=" ++ show name ++ ": " ++ value
                | hdr@(Header name value) <- reqHeaders
-               , (not (isRangeHeader hdr))
+               , not (isRangeHeader hdr)
                ]
 
         -- wget doesn't support range requests.
@@ -783,8 +775,8 @@ powershellTransport prog =
         runPowershellScript verbosity $
           webclientScript
             (escape (show uri))
-            ( ("$targetStream = New-Object -TypeName System.IO.FileStream -ArgumentList " ++ (escape destPath) ++ ", Create")
-                : (setupHeaders ((useragentHeader : etagHeader) ++ reqHeaders))
+            ( ("$targetStream = New-Object -TypeName System.IO.FileStream -ArgumentList " ++ escape destPath ++ ", Create")
+                : setupHeaders ((useragentHeader : etagHeader) ++ reqHeaders)
             )
             [ "$response = $request.GetResponse()"
             , "$responseStream = $response.GetResponseStream()"
@@ -808,8 +800,8 @@ powershellTransport prog =
         parseResponse :: String -> IO (HttpCode, Maybe ETag)
         parseResponse x =
           case lines $ trim x of
-            (code : etagv : _) -> fmap (\c -> (c, Just etagv)) $ parseCode code x
-            (code : _) -> fmap (\c -> (c, Nothing)) $ parseCode code x
+            (code : etagv : _) -> (,Just etagv) <$> parseCode code x
+            (code : _) -> (,Nothing) <$> parseCode code x
             _ -> statusParseFail verbosity uri x
         parseCode :: String -> String -> IO HttpCode
         parseCode code x = case readMaybe code of
@@ -1015,7 +1007,7 @@ plainHttpTransport =
                 HdrContentType
                 ("multipart/form-data; boundary=" ++ boundary)
             , Header HdrContentLength (show (LBS8.length body))
-            , Header HdrAccept ("text/plain")
+            , Header HdrAccept "text/plain"
             ]
               ++ maybeToList (authTokenHeader auth)
           req =

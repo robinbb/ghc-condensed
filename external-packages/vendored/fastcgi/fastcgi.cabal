@@ -24,4 +24,6 @@ library
      Network.FastCGI
   ghc-options: -Wall
   includes: fcgiapp.h
-  extra-libraries: fcgi
+  -- pkgconfig-depends, not upstream's extra-libraries: fcgi, so that the
+  -- registration records the library's directory for GHCi
+  pkgconfig-depends: fcgi

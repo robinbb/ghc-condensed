@@ -11,6 +11,7 @@ data VerbosityLevel = Silent | Normal | Verbose | Deafening
   deriving (Generic, Show, Read, Eq, Ord, Enum, Bounded)
 
 instance Binary VerbosityLevel
+instance NFData VerbosityLevel
 instance Structured VerbosityLevel
 
 data VerbosityFlag
@@ -25,4 +26,5 @@ data VerbosityFlag
   deriving (Generic, Show, Read, Eq, Ord, Enum, Bounded)
 
 instance Binary VerbosityFlag
+instance NFData VerbosityFlag
 instance Structured VerbosityFlag

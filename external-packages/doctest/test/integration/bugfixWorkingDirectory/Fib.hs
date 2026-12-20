@@ -1,0 +1,14 @@
+module Fib where
+
+import Prelude (
+                Num(fromInteger),
+                undefined)
+
+-- | Calculate Fibonacci number of given 'Num'.
+--
+-- >>> bar
+-- 10
+fib :: (Num t, Num t1) => t -> t1
+fib _ = undefined
+
+bar = 10

@@ -65,7 +65,16 @@ OptionParser.new do |o|
   o.on('--no-rewrite', 'After --fetch, leave the fetched modules without listed Prelude imports') { opts[:rewrite] = false }
 end.parse!
 names = ARGV
+$build_root = opts[:build_root]
 abort 'add.rb: no package names given' if names.empty? && !opts[:refresh] && !opts[:fetch] && !opts[:freeze]
+
+# The cabal-install that Hadrian builds with the compiler, not the one on
+# the PATH.
+def cabal_bin
+  bin = File.join(File.expand_path($build_root, REPO), 'stage1', 'bin', 'cabal')
+  abort "add.rb: #{bin} not found; run hadrian/build with --build-root #{$build_root}" unless File.executable?(bin)
+  bin
+end
 
 def run(*cmd, chdir: REPO)
   out, err, st = Open3.capture3(*cmd, chdir: chdir)
@@ -193,7 +202,7 @@ def vendor_sdist(name, version)
   target = File.join(dest, name)
   return target if Dir.exist?(target)
 
-  run!('cabal', 'get', "#{name}-#{version}", '--destdir', dest, chdir: ROOT)
+  run!(cabal_bin, 'get', "#{name}-#{version}", '--destdir', dest, chdir: ROOT)
   FileUtils.mv(File.join(dest, "#{name}-#{version}"), target)
   target
 end
@@ -235,7 +244,7 @@ def vendor_private(project, name, version)
   target = File.join(dest, "#{name}-#{version}")
   return target if Dir.exist?(target)
 
-  run!('cabal', 'get', "#{name}-#{version}", '--destdir', dest, chdir: ROOT)
+  run!(cabal_bin, 'get', "#{name}-#{version}", '--destdir', dest, chdir: ROOT)
   target
 end
 
@@ -575,9 +584,10 @@ if opts[:freeze]
     exec #{ghc} "$@"
   SH
   File.chmod(0o755, wrapper)
-  run!('cabal', 'freeze', '--offline', "--project-file=#{solve}",
+  run!(cabal_bin, 'freeze', '--offline', "--project-file=#{solve}",
        "--builddir=#{freeze_dir}",
-       "--with-compiler=#{wrapper}", "--with-hc-pkg=#{ghc_pkg}", chdir: dir)
+       "--with-compiler=#{wrapper}", "--with-hc-pkg=#{ghc_pkg}",
+       "--package-db=#{Dist.cabal_install_db(build_root)}", chdir: dir)
   own = entries.map { |e| e['name'] }
   block = File.read("#{solve}.freeze")[/^constraints:(.*?)(?=^\S|\z)/m, 1].to_s
   FileUtils.rm_f([solve, "#{solve}.freeze"])

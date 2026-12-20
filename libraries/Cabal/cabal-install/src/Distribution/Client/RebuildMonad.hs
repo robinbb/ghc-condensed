@@ -65,7 +65,7 @@ import qualified Distribution.Client.Glob as Glob (matchFileGlob)
 import Distribution.Client.JobControl
 import Distribution.Simple.PreProcess.Types (Suffix (..))
 
-import Distribution.Simple.Utils (debug)
+import Distribution.Simple.Utils (debug, ordNub)
 
 import Control.Concurrent.MVar (MVar, modifyMVar, newMVar)
 import Control.Monad
@@ -217,12 +217,11 @@ delayInitSharedResource action = do
   where
     getOrInitResource :: MVar (Maybe a) -> IO a
     getOrInitResource var =
-      modifyMVar var $ \mx ->
-        case mx of
-          Just x -> return (Just x, x)
-          Nothing -> do
-            x <- action
-            return (Just x, x)
+      modifyMVar var $ \case
+        Just x -> return (Just x, x)
+        Nothing -> do
+          x <- action
+          return (Just x, x)
 
 -- | Much like 'delayInitSharedResource' but for a keyed set of resources.
 --
@@ -266,7 +265,7 @@ getDirectoryContentsMonitored :: FilePath -> Rebuild [FilePath]
 getDirectoryContentsMonitored dir = do
   exists <- monitorDirectoryStatus dir
   if exists
-    then liftIO $ getDirectoryContents dir
+    then liftIO $ listDirectory dir
     else return []
 
 createDirectoryMonitored :: Bool -> FilePath -> Rebuild ()
@@ -328,8 +327,8 @@ findFileWithExtensionMonitored extensions searchPath baseName =
   findFirstFileMonitored
     id
     [ path </> baseName <.> ext
-    | path <- nub searchPath
-    , Suffix ext <- nub extensions
+    | path <- ordNub searchPath
+    , Suffix ext <- ordNub extensions
     ]
 
 -- | Like 'findFirstFile', but in the 'Rebuild' monad.
@@ -350,5 +349,5 @@ findFileMonitored searchPath fileName =
   findFirstFileMonitored
     id
     [ path </> fileName
-    | path <- nub searchPath
+    | path <- ordNub searchPath
     ]

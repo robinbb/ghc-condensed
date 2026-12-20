@@ -55,6 +55,8 @@ import Distribution.Simple.Utils
 import Distribution.Utils.Path
 import Distribution.Verbosity
   ( Verbosity
+  , defaultVerbosityHandles
+  , mkVerbosity
   , silent
   )
 
@@ -84,7 +86,7 @@ matchGlob root glob =
         GlobMatchesDirectory a -> Just a
         GlobMissingDirectory{} -> Nothing
     )
-    <$> runDirFileGlob silent Nothing root glob
+    <$> runDirFileGlob (mkVerbosity defaultVerbosityHandles silent) Nothing root glob
 
 -- | Match a globbing pattern against a file path component
 matchGlobPieces :: GlobPieces -> String -> Bool
@@ -383,7 +385,7 @@ runDirFileGlob verbosity mspec rawRoot pat = do
       Nothing -> if matchGlobPieces glob str then Just (GlobMatch ()) else Nothing
 
     go (GlobFile glob) dir = do
-      entries <- getDirectoryContents (root </> dir)
+      entries <- listDirectory (root </> dir)
       catMaybes
         <$> mapM
           ( \s -> do
@@ -414,7 +416,7 @@ runDirFileGlob verbosity mspec rawRoot pat = do
           )
           entries
     go (GlobDir glob globPath) dir = do
-      entries <- getDirectoryContents (root </> dir)
+      entries <- listDirectory (root </> dir)
       subdirs <-
         filterM
           ( \subdir ->
@@ -434,10 +436,7 @@ runDirFileGlob verbosity mspec rawRoot pat = do
         then pure [GlobMatchesDirectory filepath]
         else do
           exist <- doesFileExist (root </> filepath)
-          pure $
-            if exist
-              then [GlobMatch filepath]
-              else []
+          pure [GlobMatch filepath | exist]
     Right variablePattern -> do
       debug verbosity $ "Expanding glob '" ++ show (pretty pat) ++ "' in directory '" ++ root ++ "'."
       directoryExists <- doesDirectoryExist (root </> joinedPrefix)

@@ -1,4 +1,5 @@
 {-# LANGUAGE PatternGuards #-}
+{-# LANGUAGE TupleSections #-}
 
 -- | See <https://github.com/ezyang/ghc-proposals/blob/backpack/proposals/0000-backpack.rst>
 module Distribution.Backpack.ReadyComponent
@@ -13,6 +14,7 @@ module Distribution.Backpack.ReadyComponent
   ) where
 
 import Distribution.Compat.Prelude hiding ((<>))
+import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Backpack.LinkedComponent
@@ -208,7 +210,7 @@ instance Functor InstM where
      in (f x, s')
 
 instance Applicative InstM where
-  pure a = InstM $ \s -> (a, s)
+  pure a = InstM (a,)
   InstM f <*> InstM x = InstM $ \s ->
     let (f', s') = f s
         (x', s'') = x s'
@@ -400,11 +402,9 @@ toReadyComponents pid_map subst0 comps =
       -- Top-level instantiation per subst0
       | not (Map.null subst0)
       , [lc] <- filter lc_public (Map.elems cmap) =
-          do
-            _ <- instantiateUnitId (lc_cid lc) subst0
-            return ()
+          void $ instantiateUnitId (lc_cid lc) subst0
       | otherwise =
           forM_ (Map.elems cmap) $ \lc ->
             if null (lc_insts lc)
-              then instantiateUnitId (lc_cid lc) Map.empty >> return ()
-              else indefiniteUnitId (lc_cid lc) >> return ()
+              then void $ instantiateUnitId (lc_cid lc) Map.empty
+              else void $ indefiniteUnitId (lc_cid lc)

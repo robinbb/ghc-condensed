@@ -183,7 +183,7 @@ failIfErrs :: UnifyM s ()
 failIfErrs = do
   env <- getUnifEnv
   errs <- liftST $ readSTRef (unify_errs env)
-  when (not (null errs)) failM
+  unless (null errs) failM
 
 tryM :: UnifyM s a -> UnifyM s (Maybe a)
 tryM m =
@@ -532,9 +532,7 @@ convertInclude
               <+> vcat (map pretty (v : vs))
           return v
 
-    let req_rename_fn k = case Map.lookup k req_rename of
-          Nothing -> k
-          Just v -> v
+    let req_rename_fn k = Map.findWithDefault k k req_rename
 
     -- Requirement substitution.
     --

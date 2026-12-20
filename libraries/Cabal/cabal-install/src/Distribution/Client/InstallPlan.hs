@@ -15,7 +15,20 @@
 -- Stability   :  provisional
 -- Portability :  portable
 --
--- Package installation plan
+-- Package installation plan.
+--
+-- === Warning
+--
+-- 'ConfiguredPackage', 'GenericReadyPackage' and 'GenericPlanPackage'
+-- intentionally have no 'Distribution.Package.PackageInstalled' instance.
+--
+-- @PackageInstalled@ returns only library dependencies, but for a package that
+-- isn't yet installed we know many more kinds of dependencies (setup
+-- dependencies, exe, test-suite, benchmark, ..). Any functions that operate on
+-- dependencies in @cabal-install@ should consider what to do with these
+-- dependencies; if we give a @PackageInstalled@ instance it would be too easy
+-- to get this wrong (and, for instance, call graph traversal functions from
+-- @Cabal@ rather than from @cabal-install@).
 module Distribution.Client.InstallPlan
   ( InstallPlan
   , GenericInstallPlan
@@ -154,21 +167,18 @@ import qualified Distribution.Compat.Graph as Graph
 -- have problems with inconsistent dependencies.
 -- On the other hand it is true that every closed sub plan is valid.
 
--- | Packages in an install plan
---
--- NOTE: 'ConfiguredPackage', 'GenericReadyPackage' and 'GenericPlanPackage'
--- intentionally have no 'PackageInstalled' instance. `This is important:
--- PackageInstalled returns only library dependencies, but for package that
--- aren't yet installed we know many more kinds of dependencies (setup
--- dependencies, exe, test-suite, benchmark, ..). Any functions that operate on
--- dependencies in cabal-install should consider what to do with these
--- dependencies; if we give a 'PackageInstalled' instance it would be too easy
--- to get this wrong (and, for instance, call graph traversal functions from
--- Cabal rather than from cabal-install). Instead, see 'PackageInstalled'.
+-- | Packages in an install plan, either pre-existing installed `ipkg` packages
+-- or source `srcpkg` packages.
 data GenericPlanPackage ipkg srcpkg
-  = PreExisting ipkg
-  | Configured srcpkg
-  | Installed srcpkg
+  = -- | A package that is already installed. These have fixed dependencies
+    -- having already been built.
+    PreExisting ipkg
+  | -- | A package that is not yet installed but is configured and constrained
+    -- in its dependencies.
+    Configured srcpkg
+  | -- | An installed package that is also available as a source package meaning
+    -- that it could be re-installed if required.
+    Installed srcpkg
   deriving (Eq, Show, Generic)
 
 displayGenericPlanPackage :: (IsUnit ipkg, IsUnit srcpkg) => GenericPlanPackage ipkg srcpkg -> String
@@ -685,8 +695,7 @@ ready
   => GenericInstallPlan ipkg srcpkg
   -> ([GenericReadyPackage srcpkg], Processing)
 ready plan =
-  assert (processingInvariant plan processing) $
-    (readyPackages, processing)
+  assert (processingInvariant plan processing) (readyPackages, processing)
   where
     !processing =
       Processing
@@ -716,7 +725,8 @@ completed
   -> ([GenericReadyPackage srcpkg], Processing)
 completed plan (Processing processingSet completedSet failedSet) pkgid =
   assert (pkgid `Set.member` processingSet) $
-    assert (processingInvariant plan processing') $
+    assert
+      (processingInvariant plan processing')
       ( map asReadyPackage newlyReady
       , processing'
       )
@@ -756,7 +766,8 @@ failed plan (Processing processingSet completedSet failedSet) pkgid =
         -- but note that some newlyFailed may already be in the failed set
         -- since one package can depend on two packages that both fail and
         -- so would be in the rev-dep closure for both.
-        assert (processingInvariant plan processing') $
+        assert
+          (processingInvariant plan processing')
           ( map asConfiguredPackage (drop 1 newlyFailed)
           , processing'
           )
@@ -779,9 +790,9 @@ processingInvariant
   -> Bool
 processingInvariant plan (Processing processingSet completedSet failedSet) =
   -- All the packages in the three sets are actually in the graph
-  assert (Foldable.all (flip Graph.member (planGraph plan)) processingSet)
-    $ assert (Foldable.all (flip Graph.member (planGraph plan)) completedSet)
-    $ assert (Foldable.all (flip Graph.member (planGraph plan)) failedSet)
+  assert (Foldable.all (`Graph.member` planGraph plan) processingSet)
+    $ assert (Foldable.all (`Graph.member` planGraph plan) completedSet)
+    $ assert (Foldable.all (`Graph.member` planGraph plan) failedSet)
     $
     -- The processing, completed and failed sets are disjoint from each other
     assert (noIntersection processingSet completedSet)
@@ -1066,7 +1077,7 @@ problems graph =
        | pkg <- Foldable.toList graph
        , Just pkg' <-
           map
-            (flip Graph.lookup graph)
+            (`Graph.lookup` graph)
             (nodeNeighbors pkg)
        , not (stateDependencyRelation pkg pkg')
        ]

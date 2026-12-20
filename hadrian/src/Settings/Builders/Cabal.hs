@@ -233,17 +233,28 @@ withBuilderKey b = case b of
 withBuilderArgs :: Builder -> Args
 withBuilderArgs b = case b of
     Ghc _ stage -> do
-      top   <- expr topDirectory
-      pkgDb <- expr $ packageDbPath (PackageDbLoc stage Inplace)
+      top    <- expr topDirectory
+      pkg    <- getPackage
+      pkgDbs <- expr $ packageDbsFor pkg (PackageDbLoc stage Inplace)
       -- GHC starts with a nonempty package DB stack, so we need to tell it
       -- to empty the stack first for it to truly consider only the package
       -- DB we explicitly provide. See #17468.
       notStage0 ? arg ("--ghc-option=-no-global-package-db") <>
-                  arg ("--ghc-option=-package-db=" ++ top -/- pkgDb)
+                  mconcat [ arg ("--ghc-option=-package-db=" ++ top -/- pkgDb)
+                          | pkgDb <- pkgDbs ]
     GhcPkg _ stage -> do
-      top   <- expr topDirectory
-      pkgDb <- expr $ packageDbPath (PackageDbLoc stage Inplace)
-      notStage0 ? arg ("--ghc-pkg-option=--global-package-db=" ++ top -/- pkgDb)
+      top    <- expr topDirectory
+      pkg    <- getPackage
+      pkgDbs <- expr $ packageDbsFor pkg (PackageDbLoc stage Inplace)
+      -- ghc-pkg's global database is the stage's; a cabal-install package's
+      -- own database is a specific one on top of it, where Cabal also
+      -- resolves the package's dependencies.
+      -- See Note [The cabal-install package database] in "Context".
+      case pkgDbs of
+          pkgDb : private ->
+              notStage0 ? (arg ("--ghc-pkg-option=--global-package-db=" ++ top -/- pkgDb)
+                           <> mconcat [ arg ("--package-db=" ++ top -/- db) | db <- private ])
+          [] -> error "withBuilderArgs: no package database"
     _          -> return [] -- no arguments
 
 -- | Expression 'with Alex' appends "--with-alex=/path/to/alex" and needs Alex.

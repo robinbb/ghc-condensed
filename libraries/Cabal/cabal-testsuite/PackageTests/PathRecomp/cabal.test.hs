@@ -2,11 +2,12 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import qualified Control.Monad.IO.Class as IO
 import System.Environment (getEnvironment)
+import Data.Maybe (fromMaybe)
 
 main = cabalTest $ recordMode DoNotRecord $ do
     -- First run cabal repl with the normal PATH
     env <- IO.liftIO getEnvironment
-    let originalPath = maybe "" id (lookup "PATH" env)
+    let originalPath = fromMaybe "" (lookup "PATH" env)
 
     -- Run repl with original PATH
     cabalWithStdin "repl" ["lib:PathRecomp"] "" >>= assertOutputContains "module loaded"

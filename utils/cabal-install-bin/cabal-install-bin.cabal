@@ -1,0 +1,15 @@
+cabal-version:      2.4
+name:               cabal-install-bin
+version:            3.18.2.0
+synopsis:           The cabal program, built by Hadrian
+description:
+    The executable of libraries/Cabal/cabal-install, whose package Hadrian
+    builds as a library: Hadrian builds one component per package, as for
+    ghc-toolchain-bin (#23690).
+
+executable cabal
+    main-is:          Main.hs
+    hs-source-dirs:   ../../libraries/Cabal/cabal-install/main
+    ghc-options:      -Wall -rtsopts -threaded
+    build-depends:    base, cabal-install
+    default-language: Haskell2010

@@ -24,9 +24,6 @@ module Distribution.Client.Get
 
 import Distribution.Client.Compat.Prelude hiding (get)
 import Distribution.Client.Types.SourceRepo (SourceRepoProxy, SourceRepositoryPackage (..), srpToProxy)
-import Distribution.Compat.Directory
-  ( listDirectory
-  )
 import Distribution.Package
   ( PackageId
   , packageId
@@ -82,6 +79,7 @@ import System.Directory
   ( createDirectoryIfMissing
   , doesDirectoryExist
   , doesFileExist
+  , listDirectory
   )
 import System.FilePath
   ( addTrailingPathSeparator
@@ -133,8 +131,7 @@ get verbosity repoCtxt globalFlags getFlags userTargets = do
   if onlyPkgDescr
     then do
       when useSourceRepo $
-        warn verbosity $
-          "Ignoring --source-repository for --only-package-description"
+        warn verbosity "Ignoring --source-repository for --only-package-description"
 
       mapM_ (unpackOnlyPkgDescr verbosity prefix) pkgs
     else

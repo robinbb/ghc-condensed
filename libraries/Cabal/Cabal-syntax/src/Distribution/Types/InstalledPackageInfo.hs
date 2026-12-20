@@ -71,6 +71,7 @@ data InstalledPackageInfo = InstalledPackageInfo
   , libraryDirs :: [FilePath]
   , libraryDirsStatic :: [FilePath]
   , libraryDynDirs :: [FilePath]
+  , libraryBytecodeDirs :: [FilePath]
   -- ^ overrides 'libraryDirs'
   , dataDir :: FilePath
   , hsLibraries :: [String]
@@ -97,7 +98,7 @@ data InstalledPackageInfo = InstalledPackageInfo
 instance Binary InstalledPackageInfo
 instance Structured InstalledPackageInfo
 
-instance NFData InstalledPackageInfo where rnf = genericRnf
+instance NFData InstalledPackageInfo
 
 instance Package.HasMungedPackageId InstalledPackageInfo where
   mungedId = mungedPackageId
@@ -158,6 +159,7 @@ emptyInstalledPackageInfo =
     , hsLibraries = []
     , extraLibraries = []
     , extraLibrariesStatic = []
+    , libraryBytecodeDirs = []
     , extraGHCiLibraries = []
     , includeDirs = []
     , includes = []

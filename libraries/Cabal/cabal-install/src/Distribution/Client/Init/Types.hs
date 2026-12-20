@@ -80,7 +80,8 @@ import Distribution.Fields.Pretty
 import Distribution.ModuleName
 import qualified Distribution.Package as P
 import Distribution.Simple.Setup (Flag)
-import Distribution.Verbosity (silent)
+import qualified Distribution.Simple.Utils as P
+import Distribution.Verbosity (VerbosityFlags, VerbosityLevel (..), verbosityLevel)
 import Distribution.Version
 import Language.Haskell.Extension (Extension, Language (..))
 import qualified System.IO
@@ -128,7 +129,7 @@ data InitFlags = InitFlags
   , initializeTestSuite :: Flag Bool
   , testDirs :: Flag [String]
   , initHcPath :: Flag FilePath
-  , initVerbosity :: Flag Verbosity
+  , initVerbosity :: Flag VerbosityFlags
   , overwrite :: Flag Bool
   }
   deriving (Eq, Show, Generic)
@@ -208,7 +209,7 @@ data WriteOpts = WriteOpts
   { _optOverwrite :: Bool
   , _optMinimal :: Bool
   , _optNoComments :: Bool
-  , _optVerbosity :: Verbosity
+  , _optVerbosity :: VerbosityFlags
   , _optPkgDir :: FilePath
   , _optPkgType :: PackageType
   , _optPkgName :: P.PackageName
@@ -298,7 +299,7 @@ sessionState = PromptIO ask
 
 runPromptIO :: PromptIO a -> IO a
 runPromptIO (PromptIO pio) =
-  (Data.IORef.newIORef newSessionState) >>= (runReaderT pio)
+  Data.IORef.newIORef newSessionState >>= runReaderT pio
 
 type Inputs = NonEmpty String
 
@@ -340,7 +341,6 @@ class Monad m => Interactive m where
   readFile :: FilePath -> m String
   getCurrentDirectory :: m FilePath
   getHomeDirectory :: m FilePath
-  getDirectoryContents :: FilePath -> m [FilePath]
   listDirectory :: FilePath -> m [FilePath]
   doesDirectoryExist :: FilePath -> m Bool
   doesFileExist :: FilePath -> m Bool
@@ -370,10 +370,10 @@ class Monad m => Interactive m where
 
   -- session state functions
   getLastChosenLanguage :: m (Maybe String)
-  setLastChosenLanguage :: (Maybe String) -> m ()
+  setLastChosenLanguage :: Maybe String -> m ()
 
 newtype SessionState = SessionState
-  { lastChosenLanguage :: (Maybe String)
+  { lastChosenLanguage :: Maybe String
   }
 
 newSessionState :: SessionState
@@ -384,7 +384,6 @@ instance Interactive PromptIO where
   readFile = liftIO <$> P.readFile
   getCurrentDirectory = liftIO P.getCurrentDirectory
   getHomeDirectory = liftIO P.getHomeDirectory
-  getDirectoryContents = liftIO <$> P.getDirectoryContents
   listDirectory = liftIO <$> P.listDirectory
   doesDirectoryExist = liftIO <$> P.doesDirectoryExist
   doesFileExist = liftIO <$> P.doesFileExist
@@ -402,14 +401,14 @@ instance Interactive PromptIO where
   putStr = liftIO <$> P.putStr
   putStrLn = liftIO <$> P.putStrLn
   createDirectory = liftIO <$> P.createDirectory
-  removeDirectory = liftIO <$> P.removeDirectoryRecursive
+  removeDirectory = liftIO <$> P.removePathForcibly
   writeFile a b = liftIO $ P.writeFile a b
-  removeExistingFile = liftIO <$> P.removeExistingFile
+  removeExistingFile = liftIO <$> P.removeFileForcibly
   copyFile a b = liftIO $ P.copyFile a b
   renameDirectory a b = liftIO $ P.renameDirectory a b
   hFlush = liftIO <$> System.IO.hFlush
   message q severity msg
-    | q == silent = pure ()
+    | verbosityLevel q == Silent = pure ()
     | otherwise = putStrLn $ "[" ++ displaySeverity severity ++ "] " ++ msg
   break = return False
   throwPrompt = liftIO <$> throwM
@@ -432,7 +431,6 @@ instance Interactive PurePrompt where
   getHomeDirectory = popAbsolute
 
   -- expects stack input of form "[\"foo\", \"bar\", \"baz\"]"
-  getDirectoryContents !_ = popList
   listDirectory !_ = popList
   doesDirectoryExist !_ = popBool
   doesFileExist !_ = popBool
@@ -500,7 +498,7 @@ checkInvalidPath :: String -> a -> PurePrompt a
 checkInvalidPath path act =
   -- The check below is done this way so it's easier to append
   -- more invalid paths in the future, if necessary
-  if path `elem` ["."]
+  if path == "."
     then throwPrompt $ BreakException $ "Invalid path: " ++ path
     else return act
 

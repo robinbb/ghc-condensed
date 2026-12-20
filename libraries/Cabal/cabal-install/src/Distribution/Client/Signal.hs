@@ -6,10 +6,9 @@ module Distribution.Client.Signal
   )
 where
 
-import Control.Monad ((>>=))
-
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (($))
+import Control.Monad (Monad((>>=)))
 import Text.Show (Show(show))
 import System.IO (IO)
 

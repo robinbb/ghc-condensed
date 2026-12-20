@@ -57,7 +57,7 @@ data BuildFlags = BuildFlags
   deriving (Read, Show, Generic)
 
 pattern BuildCommonFlags
-  :: Flag Verbosity
+  :: Flag VerbosityFlags
   -> Flag (SymbolicPath Pkg (Dir Dist))
   -> Flag (SymbolicPath CWD (Dir Pkg))
   -> Flag (SymbolicPath Pkg File)
@@ -124,7 +124,8 @@ buildCommand progDb =
       --        ++ "  " ++ pname ++ " build foo:Foo.Bar\n"
       --        ++ "  " ++ pname ++ " build testsuite1:Foo/Bar.hs\n"
       commandUsage =
-        usageAlternatives "build" $
+        usageAlternatives
+          "build"
           [ "[FLAGS]"
           , "COMPONENTS [FLAGS]"
           ]
@@ -141,18 +142,17 @@ buildOptions progDb showOrParseArgs =
     buildCommonFlags
     (\c f -> f{buildCommonFlags = c})
     showOrParseArgs
-    ( [ optionNumJobs
-          buildNumJobs
-          (\v flags -> flags{buildNumJobs = v})
-      , option
-          []
-          ["semaphore"]
-          "semaphore"
-          buildUseSemaphore
-          (\v flags -> flags{buildUseSemaphore = v})
-          (reqArg' "SEMAPHORE" Flag flagToList)
-      ]
-    )
+    [ optionNumJobs
+        buildNumJobs
+        (\v flags -> flags{buildNumJobs = v})
+    , option
+        []
+        ["semaphore"]
+        "Use the specified semaphore identifier so GHC can compile components in parallel"
+        buildUseSemaphore
+        (\v flags -> flags{buildUseSemaphore = v})
+        (reqArg' "SEMAPHORE" Flag flagToList)
+    ]
     ++ programDbPaths
       progDb
       showOrParseArgs

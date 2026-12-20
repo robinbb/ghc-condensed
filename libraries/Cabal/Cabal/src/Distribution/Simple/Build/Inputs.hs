@@ -21,11 +21,9 @@ module Distribution.Simple.Build.Inputs
   )
 where
 
-import Control.Monad ((>>=))
-
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function ((.))
-import Control.Monad (Monad(return))
+import Control.Monad (Monad(return), (>>=))
 
 import Distribution.Simple.Compiler
 import Distribution.Simple.Setup hiding
@@ -50,7 +48,7 @@ data PreBuildComponentInputs = PreBuildComponentInputs
   }
 
 -- | Get the @'Verbosity'@ from the context the component being built is in.
-buildVerbosity :: PreBuildComponentInputs -> Verbosity
+buildVerbosity :: PreBuildComponentInputs -> VerbosityFlags
 buildVerbosity = buildingWhatVerbosity . buildingWhat
 
 -- | Get the @'Component'@ being built.

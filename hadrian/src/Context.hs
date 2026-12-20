@@ -11,8 +11,13 @@ module Context (
     pkgLibraryFile,
     pkgConfFile, pkgStampFile, resourcePath, objectPath, contextPath, getContextPath, libPath, distDir,
     distDynDir,
-    haddockStatsFilesDir, ensureConfigured, autogenPath, rtsContext, rtsBuildPath
+    haddockStatsFilesDir, ensureConfigured, autogenPath, rtsContext, rtsBuildPath,
+
+    -- * Package databases
+    packageDbFor, packageDbsFor, unitConfFile
     ) where
+
+import Data.Char (isDigit)
 
 import Base
 import Context.Path
@@ -85,6 +90,7 @@ autogenPath context@Context {..}
     | isLibrary package = autogen "build"
     | package == ghc    = autogen "build/ghc"
     | package == hpcBin = autogen "build/hpc"
+    | package == cabalInstallBin = autogen "build/cabal"
     | package == ghciWrapper = autogen "build/ghci"
                                -- See Note [Hadrian's ghci-wrapper package]
     | otherwise         = autogen $ "build" -/- pkgName package
@@ -159,7 +165,7 @@ pkgLibraryFile context@Context {..} = do
 pkgConfFile :: Context -> Action FilePath
 pkgConfFile Context {..} = do
     pid  <- pkgUnitId stage package
-    dbPath <- packageDbPath (PackageDbLoc stage iplace)
+    dbPath <- packageDbFor package (PackageDbLoc stage iplace)
     return $ dbPath -/- pid <.> "conf"
 
 -- | Path to the stamp file for a given 'Context'. The stamp file records if
@@ -191,3 +197,48 @@ resourcePath context src = do
     path <- buildPath context
     let extension = drop 1 $ takeExtension src
     return (path -/- extension -/- src)
+
+{- Note [The cabal-install package database]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Hadrian builds cabal-install (the stage's bin/cabal, 'cabalInstallBin') and
+the libraries it needs beyond the boot packages ('cabalInstallPackages').
+Those libraries are registered in a package database of their own,
+lib/cabal-install.conf.d beside the stage's lib/package.conf.d (and
+inplace/cabal-install.conf.d beside inplace/package.conf.d), not in the
+stage's database. That database is the compiler's global package database:
+every compilation reads it, so cabal-install's closure there cost every
+invocation about 2 MB of allocation (19 compile-time metrics of the
+testsuite moved), and cabal's solver prefers an installed package to a
+project's own version of it. Only the cabal-install packages are built
+against both databases ('packageDbsFor'); each package registers in one
+('packageDbFor'). Sitting beside the stage's database, the private one has
+the same ${pkgroot}, so the paths of its entries resolve to the same
+library directories.
+-}
+
+-- | The package database a package registers in.
+-- See Note [The cabal-install package database].
+packageDbFor :: Package -> PackageDbLoc -> Action FilePath
+packageDbFor pkg
+    | isCabalInstallPackage pkg = cabalInstallDbPath
+    | otherwise                 = packageDbPath
+
+-- | The package databases a package is built against, the stage's first.
+-- See Note [The cabal-install package database].
+packageDbsFor :: Package -> PackageDbLoc -> Action [FilePath]
+packageDbsFor pkg loc = do
+    db <- packageDbPath loc
+    if isCabalInstallPackage pkg
+        then (\private -> [db, private]) <$> cabalInstallDbPath loc
+        else return [db]
+
+-- | The registration file of a unit, given its id (@hashable-1.5.1.0-inplace@),
+-- in the package database its package registers in.
+unitConfFile :: PackageDbLoc -> String -> Action FilePath
+unitConfFile loc unitId = (-/- unitId <.> "conf") <$> db
+  where
+    db | any ownsUnit cabalInstallPackages = cabalInstallDbPath loc
+       | otherwise                         = packageDbPath loc
+    ownsUnit p = case stripPrefix (pkgName p ++ "-") unitId of
+        Just (c:_) -> isDigit c
+        _          -> False

@@ -52,6 +52,7 @@
 module Distribution.FieldGrammar.Parsec
   ( ParsecFieldGrammar
   , parseFieldGrammar
+  , parseFieldGrammarCheckingStanzas
   , fieldGrammarKnownFieldList
 
     -- * Auxiliary
@@ -62,12 +63,15 @@ module Distribution.FieldGrammar.Parsec
   , runFieldParser
   , runFieldParser'
   , fieldLinesToStream
+  , freeTextIgnoreDotlineVers
   ) where
 
+import Distribution.Compat.Lens (ALens')
 import Distribution.Compat.Newtype
 import Distribution.Compat.Prelude
 import Distribution.Utils.Generic (fromUTF8BS)
 import Distribution.Utils.String (trim)
+import Prelude ()
 
 import qualified Data.ByteString as BS
 import qualified Data.List.NonEmpty as NE
@@ -109,24 +113,35 @@ data Section ann = MkSection !(Name ann) [SectionArg ann] [Field ann]
 data ParsecFieldGrammar s a = ParsecFG
   { fieldGrammarKnownFields :: !(Set FieldName)
   , fieldGrammarKnownPrefixes :: !(Set FieldName)
-  , fieldGrammarParser :: !(CabalSpecVersion -> Fields Position -> ParseResult a)
+  , fieldGrammarParser :: forall src. (CabalSpecVersion -> Fields Position -> ParseResult src a)
   }
   deriving (Functor)
 
-parseFieldGrammar :: CabalSpecVersion -> Fields Position -> ParsecFieldGrammar s a -> ParseResult a
+parseFieldGrammar :: CabalSpecVersion -> Fields Position -> ParsecFieldGrammar s a -> ParseResult src a
 parseFieldGrammar v fields grammar = do
-  for_ (Map.toList (Map.filterWithKey isUnknownField fields)) $ \(name, nfields) ->
+  for_ (Map.toList (Map.filterWithKey (isUnknownField grammar) fields)) $ \(name, nfields) ->
     for_ nfields $ \(MkNamelessField pos _) ->
       parseWarning pos PWTUnknownField $ "Unknown field: " ++ show name
   -- TODO: fields allowed in this section
 
   -- parse
   fieldGrammarParser grammar v fields
-  where
-    isUnknownField k _ =
-      not $
-        k `Set.member` fieldGrammarKnownFields grammar
-          || any (`BS.isPrefixOf` k) (fieldGrammarKnownPrefixes grammar)
+
+isUnknownField :: ParsecFieldGrammar s a -> FieldName -> [NamelessField Position] -> Bool
+isUnknownField grammar k _ =
+  not $
+    k `Set.member` fieldGrammarKnownFields grammar
+      || any (`BS.isPrefixOf` k) (fieldGrammarKnownPrefixes grammar)
+
+-- | Parse a ParsecFieldGrammar and check for fields that should be stanzas.
+parseFieldGrammarCheckingStanzas :: CabalSpecVersion -> Fields Position -> ParsecFieldGrammar s a -> Set BS.ByteString -> ParseResult src a
+parseFieldGrammarCheckingStanzas v fields grammar sections = do
+  for_ (Map.toList (Map.filterWithKey (isUnknownField grammar) fields)) $ \(name, nfields) ->
+    for_ nfields $ \(MkNamelessField pos _) ->
+      if name `Set.member` sections
+        then parseFailure pos $ "'" ++ fromUTF8BS name ++ "' is a stanza, not a field. Remove the trailing ':' to parse a stanza."
+        else parseWarning pos PWTUnknownField $ "Unknown field: " ++ show name
+  fieldGrammarParser grammar v fields
 
 fieldGrammarKnownFieldList :: ParsecFieldGrammar s a -> [FieldName]
 fieldGrammarKnownFieldList = Set.toList . fieldGrammarKnownFields
@@ -142,7 +157,7 @@ instance Applicative (ParsecFieldGrammar s) where
       (\v fields -> f'' v fields <*> x'' v fields)
   {-# INLINE (<*>) #-}
 
-warnMultipleSingularFields :: FieldName -> [NamelessField Position] -> ParseResult ()
+warnMultipleSingularFields :: FieldName -> [NamelessField Position] -> ParseResult src ()
 warnMultipleSingularFields _ [] = pure ()
 warnMultipleSingularFields fn (x : xs) = do
   let pos = namelessFieldAnn x
@@ -153,8 +168,12 @@ warnMultipleSingularFields fn (x : xs) = do
 instance FieldGrammar Parsec ParsecFieldGrammar where
   blurFieldGrammar _ (ParsecFG s s' parser) = ParsecFG s s' parser
 
+  uniqueFieldAla :: forall b a s. (Parsec b, Newtype a b) => FieldName -> (a -> b) -> ALens' s a -> ParsecFieldGrammar s a
   uniqueFieldAla fn _pack _extract = ParsecFG (Set.singleton fn) Set.empty parser
     where
+      parser :: CabalSpecVersion ->
+                Map BS.ByteString [NamelessField Position] ->
+                ParseResult src a
       parser v fields = case Map.lookup fn fields of
         Nothing -> parseFatalFailure zeroPos $ show fn ++ " field missing"
         Just [] -> parseFatalFailure zeroPos $ show fn ++ " field missing"
@@ -163,11 +182,16 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
           warnMultipleSingularFields fn xs
           NE.last <$> traverse (parseOne v) (y :| ys)
 
+      parseOne :: CabalSpecVersion -> NamelessField Position ->
+                  ParseResult src a
       parseOne v (MkNamelessField pos fls) =
         unpack' _pack <$> runFieldParser pos parsec v fls
 
   booleanFieldDef fn _extract def = ParsecFG (Set.singleton fn) Set.empty parser
     where
+      parser :: CabalSpecVersion ->
+                Map BS.ByteString [NamelessField Position] ->
+                ParseResult src Bool
       parser v fields = case Map.lookup fn fields of
         Nothing -> pure def
         Just [] -> pure def
@@ -176,10 +200,16 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
           warnMultipleSingularFields fn xs
           NE.last <$> traverse (parseOne v) (y :| ys)
 
+      parseOne :: Parsec x => CabalSpecVersion -> NamelessField Position ->
+                  ParseResult src x
       parseOne v (MkNamelessField pos fls) = runFieldParser pos parsec v fls
 
+  optionalFieldAla :: forall b a s. (Parsec b, Newtype a b) => FieldName -> (a -> b) -> ALens' s (Maybe a) -> ParsecFieldGrammar s (Maybe a)
   optionalFieldAla fn _pack _extract = ParsecFG (Set.singleton fn) Set.empty parser
     where
+      parser :: CabalSpecVersion ->
+                Map BS.ByteString [NamelessField Position] ->
+                ParseResult src (Maybe a)
       parser v fields = case Map.lookup fn fields of
         Nothing -> pure Nothing
         Just [] -> pure Nothing
@@ -188,12 +218,18 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
           warnMultipleSingularFields fn xs
           NE.last <$> traverse (parseOne v) (y :| ys)
 
+      parseOne :: CabalSpecVersion -> NamelessField Position ->
+                  ParseResult src (Maybe a)
       parseOne v (MkNamelessField pos fls)
         | null fls = pure Nothing
         | otherwise = Just . unpack' _pack <$> runFieldParser pos parsec v fls
 
+  optionalFieldDefAla :: forall b a s. (Parsec b, Newtype a b, Eq a) => FieldName -> (a -> b) -> ALens' s a -> a -> ParsecFieldGrammar s a
   optionalFieldDefAla fn _pack _extract def = ParsecFG (Set.singleton fn) Set.empty parser
     where
+      parser :: CabalSpecVersion ->
+                Map BS.ByteString [NamelessField Position] ->
+                ParseResult src a
       parser v fields = case Map.lookup fn fields of
         Nothing -> pure def
         Just [] -> pure def
@@ -202,12 +238,17 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
           warnMultipleSingularFields fn xs
           NE.last <$> traverse (parseOne v) (y :| ys)
 
+      parseOne :: CabalSpecVersion -> NamelessField Position ->
+                  ParseResult src a
       parseOne v (MkNamelessField pos fls)
         | null fls = pure def
         | otherwise = unpack' _pack <$> runFieldParser pos parsec v fls
 
   freeTextField fn _ = ParsecFG (Set.singleton fn) Set.empty parser
     where
+      parser :: CabalSpecVersion ->
+                Map BS.ByteString [NamelessField Position] ->
+                ParseResult src (Maybe [Char])
       parser v fields = case Map.lookup fn fields of
         Nothing -> pure Nothing
         Just [] -> pure Nothing
@@ -216,13 +257,18 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
           warnMultipleSingularFields fn xs
           NE.last <$> traverse (parseOne v) (y :| ys)
 
+      parseOne :: Applicative f => CabalSpecVersion ->
+                  NamelessField Position -> f (Maybe [Char])
       parseOne v (MkNamelessField pos fls)
         | null fls = pure Nothing
-        | v >= CabalSpecV3_0 = pure (Just (fieldlinesToFreeText3 pos fls))
+        | v >= freeTextIgnoreDotlineVers = pure (Just (fieldlinesToFreeText3 pos fls))
         | otherwise = pure (Just (fieldlinesToFreeText fls))
 
   freeTextFieldDef fn _ = ParsecFG (Set.singleton fn) Set.empty parser
     where
+      parser :: CabalSpecVersion ->
+                Map BS.ByteString [NamelessField Position] ->
+                ParseResult src [Char]
       parser v fields = case Map.lookup fn fields of
         Nothing -> pure ""
         Just [] -> pure ""
@@ -231,14 +277,19 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
           warnMultipleSingularFields fn xs
           NE.last <$> traverse (parseOne v) (y :| ys)
 
+      parseOne :: Applicative f => CabalSpecVersion ->
+                  NamelessField Position -> f [Char]
       parseOne v (MkNamelessField pos fls)
         | null fls = pure ""
-        | v >= CabalSpecV3_0 = pure (fieldlinesToFreeText3 pos fls)
+        | v >= freeTextIgnoreDotlineVers = pure (fieldlinesToFreeText3 pos fls)
         | otherwise = pure (fieldlinesToFreeText fls)
 
   -- freeTextFieldDefST = defaultFreeTextFieldDefST
   freeTextFieldDefST fn _ = ParsecFG (Set.singleton fn) Set.empty parser
     where
+      parser :: CabalSpecVersion ->
+                Map BS.ByteString [NamelessField Position] ->
+                ParseResult src ShortText.ShortText
       parser v fields = case Map.lookup fn fields of
         Nothing -> pure mempty
         Just [] -> pure mempty
@@ -247,19 +298,27 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
           warnMultipleSingularFields fn xs
           NE.last <$> traverse (parseOne v) (y :| ys)
 
+      parseOne :: Applicative f => CabalSpecVersion ->
+                  NamelessField Position -> f ShortText.ShortText
       parseOne v (MkNamelessField pos fls) = case fls of
         [] -> pure mempty
         [FieldLine _ bs] -> pure (ShortText.unsafeFromUTF8BS bs)
         _
-          | v >= CabalSpecV3_0 -> pure (ShortText.toShortText $ fieldlinesToFreeText3 pos fls)
+          | v >= freeTextIgnoreDotlineVers -> pure (ShortText.toShortText $ fieldlinesToFreeText3 pos fls)
           | otherwise -> pure (ShortText.toShortText $ fieldlinesToFreeText fls)
 
+  monoidalFieldAla :: forall b a s. (Parsec b, Monoid a, Newtype a b) => FieldName -> (a -> b) -> ALens' s a -> ParsecFieldGrammar s a
   monoidalFieldAla fn _pack _extract = ParsecFG (Set.singleton fn) Set.empty parser
     where
+      parser :: Traversable t => CabalSpecVersion ->
+                Map BS.ByteString (t (NamelessField Position)) ->
+                ParseResult src a
       parser v fields = case Map.lookup fn fields of
         Nothing -> pure mempty
         Just xs -> foldMap (unpack' _pack) <$> traverse (parseOne v) xs
 
+      parseOne :: Parsec x => CabalSpecVersion -> NamelessField Position ->
+                  ParseResult src x
       parseOne v (MkNamelessField pos fls) = runFieldParser pos parsec v fls
 
   prefixedFields fnPfx _extract = ParsecFG mempty (Set.singleton fnPfx) (\_ fs -> pure (parser fs))
@@ -267,6 +326,7 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
       parser :: Fields Position -> [(String, String)]
       parser values = reorder $ concatMap convert $ filter match $ Map.toList values
 
+      match :: (BS.ByteString, b) -> Bool
       match (fn, _) = fnPfx `BS.isPrefixOf` fn
       convert (fn, fields) =
         [ (pos, (fromUTF8BS fn, trim $ fromUTF8BS $ fieldlinesToBS fls))
@@ -275,8 +335,11 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
       -- hack: recover the order of prefixed fields
       reorder = map snd . sortBy (comparing fst)
 
+  availableSince :: forall s a. CabalSpecVersion -> a -> ParsecFieldGrammar s a -> ParsecFieldGrammar s a
   availableSince vs def (ParsecFG names prefixes parser) = ParsecFG names prefixes parser'
     where
+      parser' :: CabalSpecVersion ->
+                 Map FieldName [NamelessField Position] -> ParseResult src a
       parser' v values
         | v >= vs = parser v values
         | otherwise = do
@@ -288,8 +351,11 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
 
             pure def
 
+  availableSinceWarn :: forall s a. CabalSpecVersion -> ParsecFieldGrammar s a -> ParsecFieldGrammar s a
   availableSinceWarn vs (ParsecFG names prefixes parser) = ParsecFG names prefixes parser'
     where
+      parser' :: CabalSpecVersion ->
+                 Map FieldName [NamelessField Position] -> ParseResult src a
       parser' v values
         | v >= vs = parser v values
         | otherwise = do
@@ -302,8 +368,11 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
             parser v values
 
   -- todo we know about this field
+  deprecatedSince :: forall s a. CabalSpecVersion -> String -> ParsecFieldGrammar s a -> ParsecFieldGrammar s a
   deprecatedSince vs msg (ParsecFG names prefixes parser) = ParsecFG names prefixes parser'
     where
+      parser' :: CabalSpecVersion ->
+                 Map FieldName [NamelessField Position] -> ParseResult src a
       parser' v values
         | v >= vs = do
             let deprecatedFields = Map.intersection values $ Map.fromSet (const ()) names
@@ -315,8 +384,11 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
             parser v values
         | otherwise = parser v values
 
+  removedIn :: forall s a. CabalSpecVersion -> String -> ParsecFieldGrammar s a -> ParsecFieldGrammar s a
   removedIn vs msg (ParsecFG names prefixes parser) = ParsecFG names prefixes parser'
     where
+      parser' :: CabalSpecVersion ->
+                 Map FieldName [NamelessField Position] -> ParseResult src a
       parser' v values
         | v >= vs = do
             let msg' = if null msg then "" else ' ' : msg
@@ -346,7 +418,7 @@ instance FieldGrammar Parsec ParsecFieldGrammar where
 -- Parsec
 -------------------------------------------------------------------------------
 
-runFieldParser' :: [Position] -> ParsecParser a -> CabalSpecVersion -> FieldLineStream -> ParseResult a
+runFieldParser' :: [Position] -> ParsecParser a -> CabalSpecVersion -> FieldLineStream -> ParseResult src a
 runFieldParser' inputPoss p v str = case P.runParser p' [] "<field>" str of
   Right (pok, ws) -> do
     traverse_ (\(PWarning t pos w) -> parseWarning (mapPosition pos) t w) ws
@@ -375,7 +447,7 @@ runFieldParser' inputPoss p v str = case P.runParser p' [] "<field>" str of
         go n (Position row col : _) | n <= 0 = Position row (col + pcol - 1)
         go n (_ : ps) = go (n - 1) ps
 
-runFieldParser :: Position -> ParsecParser a -> CabalSpecVersion -> [FieldLine Position] -> ParseResult a
+runFieldParser :: Position -> ParsecParser a -> CabalSpecVersion -> [FieldLine Position] -> ParseResult src a
 runFieldParser pp p v ls = runFieldParser' poss p v (fieldLinesToStream ls)
   where
     poss = map (\(FieldLine pos _) -> pos) ls ++ [pp] -- add "default" position
@@ -394,6 +466,11 @@ fieldlinesToFreeText fls = intercalate "\n" (map go fls)
       | otherwise = s
       where
         s = trim (fromUTF8BS bs)
+
+-- | Cabal version where we switch from the old free text parser that had
+-- special logic for "dotlines" to a new parser that has no such logic.
+freeTextIgnoreDotlineVers :: CabalSpecVersion
+freeTextIgnoreDotlineVers = CabalSpecV3_0
 
 fieldlinesToFreeText3 :: Position -> [FieldLine Position] -> String
 fieldlinesToFreeText3 _ [] = ""

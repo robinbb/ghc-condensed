@@ -5,7 +5,7 @@ import qualified Data.ByteString as BS
 -- import qualified Crypto.Hash.SHA256 as SHA256
 
     -- Note: we cannot simply use `expectBroken` or `skip` or similar
-    -- becuase this test fails on imports (see #8357).
+    -- because this test fails on imports (see #8357).
 
 main = cabalTest $ do
     cabal "v2-sdist" ["deterministic"]

@@ -124,8 +124,7 @@ runProgramInvocation
     , progInvokeEnv = []
     , progInvokeCwd = Nothing
     , progInvokeInput = Nothing
-    } =
-    rawSystemExit verbosity Nothing path args
+    } = rawSystemExit verbosity Nothing path args
 runProgramInvocation
   verbosity
   ProgramInvocation
@@ -256,9 +255,7 @@ getFullEnvironment
   -> IO [(String, String)]
 getFullEnvironment overrides = do
   menv <- getEffectiveEnvironment overrides
-  case menv of
-    Just env -> return env
-    Nothing -> getEnvironment
+  maybe getEnvironment return menv
 
 -- | Like the unix xargs program. Useful for when we've got very long command
 -- lines that might overflow an OS limit on command line length and so you

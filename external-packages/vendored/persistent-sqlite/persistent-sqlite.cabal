@@ -103,7 +103,9 @@ library
     include-dirs:     cbits
     includes:         sqlite3.h
     install-includes: sqlite3.h
-    cc-options:       -fPIC -std=c99
+    -- C11 for upstream's C99: Cabal 3.18 passes cc-options to every GHC
+    -- call, and the RTS headers its C stubs include require C11
+    cc-options:       -fPIC -std=c11
 
   if flag(full-text-search)
     cc-options:

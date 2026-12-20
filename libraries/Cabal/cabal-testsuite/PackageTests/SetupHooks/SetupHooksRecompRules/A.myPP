@@ -1,0 +1,2 @@
+import Prelude (Bool (True))
+a = True

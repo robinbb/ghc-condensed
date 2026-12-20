@@ -40,9 +40,10 @@ module Distribution.Simple.Setup.Config
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
+import Prelude ()
 
+import Data.Semigroup (Last (..))
 import qualified Distribution.Compat.CharParsing as P
-import Distribution.Compat.Semigroup (Last' (..), Option' (..))
 import Distribution.Compat.Stack
 import Distribution.Compiler
 import Distribution.ModuleName
@@ -86,7 +87,7 @@ data ConfigFlags = ConfigFlags
     -- because the type of configure is constrained by the UserHooks.
     -- when we change UserHooks next we should pass the initial
     -- ProgramDb directly and not via ConfigFlags
-    configPrograms_ :: Option' (Last' ProgramDb)
+    configPrograms_ :: Maybe (Last ProgramDb)
   -- ^ All programs that
   --  @cabal@ may run
   , configProgramPaths :: [(String, FilePath)]
@@ -110,6 +111,8 @@ data ConfigFlags = ConfigFlags
   -- ^ Build shared library
   , configStaticLib :: Flag Bool
   -- ^ Build static library
+  , configBytecodeLib :: Flag Bool
+  -- ^ Build bytecode library
   , configDynExe :: Flag Bool
   -- ^ Enable dynamic linking of the
   --  executables.
@@ -233,7 +236,7 @@ data ConfigFlags = ConfigFlags
   deriving (Generic, Read, Show)
 
 pattern ConfigCommonFlags
-  :: Flag Verbosity
+  :: Flag VerbosityFlags
   -> Flag (SymbolicPath Pkg (Dir Dist))
   -> Flag (SymbolicPath CWD (Dir Pkg))
   -> Flag (SymbolicPath Pkg File)
@@ -263,10 +266,7 @@ instance Structured ConfigFlags
 -- 'error' if internal invariant is violated.
 configPrograms :: WithCallStack (ConfigFlags -> ProgramDb)
 configPrograms =
-  fromMaybe (error "FIXME: remove configPrograms")
-    . fmap getLast'
-    . getOption'
-    . configPrograms_
+  maybe (error "FIXME: remove configPrograms") getLast . configPrograms_
 
 instance Eq ConfigFlags where
   (==) a b =
@@ -282,6 +282,7 @@ instance Eq ConfigFlags where
       && equal configProfLib
       && equal configSharedLib
       && equal configStaticLib
+      && equal configBytecodeLib
       && equal configDynExe
       && equal configFullyStaticExe
       && equal configProfExe
@@ -325,7 +326,7 @@ instance Eq ConfigFlags where
       && equal configCoverageFor
       && equal configIgnoreBuildTools
     where
-      equal :: Eq x => (ConfigFlags -> x) -> Bool
+      equal :: Eq a => (ConfigFlags -> a) -> Bool
       equal f = on (==) f a b
 
 {- FOURMOLU_DISABLE -}
@@ -333,12 +334,13 @@ defaultConfigFlags :: ProgramDb -> ConfigFlags
 defaultConfigFlags progDb =
   emptyConfigFlags
     { configCommonFlags = defaultCommonSetupFlags
-    , configPrograms_ = Option' (Just (Last' progDb))
+    , configPrograms_ = Just (Last progDb)
     , configHcFlavor = maybe NoFlag Flag defaultCompilerFlavor
     , configVanillaLib = Flag True
     , configProfLib = NoFlag
     , configSharedLib = NoFlag
     , configStaticLib = NoFlag
+    , configBytecodeLib = NoFlag
     , configDynExe = Flag False
     , configFullyStaticExe = Flag False
     , configProfExe = NoFlag
@@ -497,6 +499,13 @@ configureOptions showOrParseArgs =
           (boolOpt [] [])
        , option
           ""
+          ["library-bytecode"]
+          "Bytecode library"
+          configBytecodeLib
+          (\v flags -> flags{configBytecodeLib = v})
+          (boolOpt [] [])
+       , option
+          ""
           ["executable-dynamic"]
           "Executable dynamic linking"
           configDynExe
@@ -561,7 +570,7 @@ configureOptions showOrParseArgs =
           [ optArgDef'
               "n"
               (show NoOptimisation, Flag . flagToOptimisationLevel)
-              ( \f -> case f of
+              ( \case
                   Flag NoOptimisation -> []
                   Flag NormalOptimisation -> [Nothing]
                   Flag MaximumOptimisation -> [Just "2"]
@@ -583,7 +592,7 @@ configureOptions showOrParseArgs =
           [ optArg'
               "n"
               (Flag . flagToDebugInfoLevel)
-              ( \f -> case f of
+              ( \case
                   Flag NoDebugInfo -> []
                   Flag MinimalDebugInfo -> [Just "1"]
                   Flag NormalDebugInfo -> [Nothing]
@@ -887,15 +896,6 @@ configureOptions showOrParseArgs =
 readPackageDbList :: String -> [Maybe PackageDB]
 readPackageDbList str = [readPackageDb str]
 
--- | Parse a PackageDB stack entry
---
--- @since 3.7.0.0
-readPackageDb :: String -> Maybe PackageDB
-readPackageDb "clear" = Nothing
-readPackageDb "global" = Just GlobalPackageDB
-readPackageDb "user" = Just UserPackageDB
-readPackageDb other = Just (SpecificPackageDB (makeSymbolicPath other))
-
 showPackageDbList :: [Maybe PackageDB] -> [String]
 showPackageDbList = map showPackageDb
 
@@ -994,6 +994,13 @@ installDirsOptions =
       "installation directory for dynamic libraries"
       dynlibdir
       (\v flags -> flags{dynlibdir = v})
+      installDirArg
+  , option
+      ""
+      ["bytecodelibdir"]
+      "installation directory for bytecode libraries"
+      bytecodelibdir
+      (\v flags -> flags{bytecodelibdir = v})
       installDirArg
   , option
       ""

@@ -79,6 +79,7 @@ import Distribution.Simple.Utils
   )
 import Distribution.Verbosity
   ( normal
+  , verbosityFlags
   )
 
 -------------------------------------------------------------------------------
@@ -233,7 +234,7 @@ pathAction flags@NixStyleFlags{extraFlags = pathFlags'} cliTargetStrings globalF
               , pathDirectories = Flag [minBound .. maxBound]
               }
           else pathFlags'
-  when (not $ null cliTargetStrings) $
+  unless (null cliTargetStrings) $
     dieWithException verbosity CmdPathAcceptsNoTargets
   when (buildSettingDryRun (buildSettings baseCtx)) $
     dieWithException verbosity CmdPathCommandDoesn'tSupportDryRun
@@ -255,7 +256,7 @@ pathAction flags@NixStyleFlags{extraFlags = pathFlags'} cliTargetStrings globalF
         pure $ Just compilerInfo'
 
   paths <- for (fromFlagOrDefault [] $ pathDirectories pathFlags) $ \p -> do
-    t <- getPathLocation baseCtx p
+    t <- getPathLocation verbosity baseCtx p
     pure (pathName p, t)
 
   let pathOutputs =
@@ -270,27 +271,27 @@ pathAction flags@NixStyleFlags{extraFlags = pathFlags'} cliTargetStrings globalF
         KeyValue -> do
           showAsKeyValuePair pathOutputs
 
-  putStr $ withOutputMarker verbosity output
+  putStr $ withOutputMarker (verbosityFlags verbosity) output
   where
     verbosity = cfgVerbosity normal flags
 
 -- | Find the FilePath location for common configuration paths.
 --
 -- TODO: this should come from a common source of truth to avoid code path divergence
-getPathLocation :: ProjectBaseContext -> ConfigPath -> IO FilePath
-getPathLocation _ ConfigPathCacheHome =
+getPathLocation :: Verbosity -> ProjectBaseContext -> ConfigPath -> IO FilePath
+getPathLocation _ _ ConfigPathCacheHome =
   defaultCacheHome
-getPathLocation baseCtx ConfigPathRemoteRepoCache =
+getPathLocation _ baseCtx ConfigPathRemoteRepoCache =
   pure $ buildSettingCacheDir (buildSettings baseCtx)
-getPathLocation baseCtx ConfigPathLogsDir =
+getPathLocation _ baseCtx ConfigPathLogsDir =
   pure $ cabalLogsDirectory (cabalDirLayout baseCtx)
-getPathLocation baseCtx ConfigPathStoreDir =
+getPathLocation _ baseCtx ConfigPathStoreDir =
   fromFlagOrDefault
     defaultStoreDir
     (pure <$> projectConfigStoreDir (projectConfigShared (projectConfig baseCtx)))
-getPathLocation baseCtx ConfigPathConfigFile =
-  getConfigFilePath (projectConfigConfigFile (projectConfigShared (projectConfig baseCtx)))
-getPathLocation baseCtx ConfigPathInstallDir =
+getPathLocation verbosity baseCtx ConfigPathConfigFile =
+  getConfigFilePath verbosity (projectConfigConfigFile (projectConfigShared (projectConfig baseCtx)))
+getPathLocation _ baseCtx ConfigPathInstallDir =
   fromFlagOrDefault
     defaultInstallPath
     (pure <$> cinstInstalldir (projectConfigClientInstallFlags $ projectConfigBuildOnly (projectConfig baseCtx)))
@@ -356,7 +357,7 @@ showAsJson pathOutputs =
 
     pathsJson = Json.object $ map (\(k, v) -> k .= Json.String v) (pathOutputsConfigPaths pathOutputs)
    in
-    mergeJsonObjects $
+    mergeJsonObjects
       [ cabalInstallJson
       , compilerInfoJson
       , pathsJson
@@ -393,9 +394,7 @@ compilerInfoToJson pci =
 showAsKeyValuePair :: PathOutputs -> String
 showAsKeyValuePair pathOutputs =
   let
-    cInfo = case pathOutputsCompilerInfo pathOutputs of
-      Nothing -> []
-      Just pci -> compilerInfoToKeyValue pci
+    cInfo = maybe [] compilerInfoToKeyValue (pathOutputsCompilerInfo pathOutputs)
 
     paths = pathOutputsConfigPaths pathOutputs
 

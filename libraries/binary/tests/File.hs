@@ -24,7 +24,6 @@ import           System.FilePath           ((</>))
 import           Test.HUnit
 
 import           Distribution.Simple.Utils (withTempDirectory)
-import           Distribution.Verbosity    (silent)
 
 import           Data.Binary
 
@@ -44,7 +43,7 @@ exampleData = make bytes
 readWriteTest :: Test
 readWriteTest = TestCase $ do
   tmpDir <- getTemporaryDirectory
-  withTempDirectory silent tmpDir "foo-dir" $ \dir -> do
+  withTempDirectory tmpDir "foo-dir" $ \dir -> do
     let fn = dir </> "foo.bin"
     encodeFile fn exampleData
     content <- decodeFile fn

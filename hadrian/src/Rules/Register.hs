@@ -87,13 +87,17 @@ registerPackageRules :: [(Resource, Int)] -> Stage -> Inplace -> Rules ()
 registerPackageRules rs stage iplace = do
     root <- buildRootRules
 
-    -- Initialise the package database.
-    root -/- relativePackageDbPath (PackageDbLoc stage iplace) -/- packageDbStamp %> \stamp -> do
+    -- Initialise the package databases: the stage's, and cabal-install's
+    -- own, which a cabal-install package's context selects.
+    -- See Note [The cabal-install package database] in "Context".
+    forM_ [ (relativePackageDbPath, compiler)
+          , (relativeCabalInstallDbPath, cabalInstall) ] $ \(dbPath, dbPkg) ->
+      root -/- dbPath (PackageDbLoc stage iplace) -/- packageDbStamp %> \stamp -> do
         -- This command initialises the package.cache file to avoid a race where
         -- a package gets registered but there's not a package.cache file (which
         -- leads to errors in GHC).
         buildWithResources rs $
-            target (Context stage compiler vanilla iplace) (GhcPkg Recache stage) [] []
+            target (Context stage dbPkg vanilla iplace) (GhcPkg Recache stage) [] []
         writeFileLinesAtomic stamp []
 
     -- Special rule for registering system-cxx-std-lib
@@ -102,8 +106,9 @@ registerPackageRules rs stage iplace = do
         buildWithResources rs $
             target (Context stage compiler vanilla iplace) (GhcPkg Recache stage) [] []
 
-    -- Register a package.
-    root -/- relativePackageDbPath (PackageDbLoc stage iplace) -/- "*.conf" %> \conf -> do
+    -- Register a package, in the stage's package database or in cabal-install's.
+    forM_ [relativePackageDbPath, relativeCabalInstallDbPath] $ \dbPath ->
+     root -/- dbPath (PackageDbLoc stage iplace) -/- "*.conf" %> \conf -> do
         historyDisable
 
         pkgName <- getPackageNameFromConfFile conf
@@ -140,7 +145,7 @@ buildConfFinal rs context@Context {..} _conf = do
     ensureConfigured context
     ways <- interpretInContext context (getLibraryWays <> if package `elem` [rts, libffi] then getRtsWays else mempty)
     stamps <- mapM pkgStampFile [ context { way = w } | w <- Set.toList ways ]
-    confs <- mapM (\pkgId -> packageDbPath (PackageDbLoc stage Final) <&> (-/- pkgId <.> "conf")) depPkgIds
+    confs <- mapM (unitConfFile (PackageDbLoc stage Final)) depPkgIds
     -- Important to need these together to avoid introducing a linearisation. This is not the most critical place
     -- though because needing the stamp file, will cause all dependent object files to be built anyway (even if other packages)
     -- so the .conf file being needed will probably not have to build so much (only stuff which is not use transitively). It's
@@ -202,7 +207,7 @@ buildConfInplace :: [(Resource, Int)] -> Context -> FilePath -> Action ()
 buildConfInplace rs context@Context {..} _conf = do
     depPkgIds <- cabalDependencies context
     ensureConfigured context
-    need =<< mapM (\pkgId -> packageDbPath (PackageDbLoc stage Inplace) <&> (-/- pkgId <.> "conf")) depPkgIds
+    need =<< mapM (unitConfFile (PackageDbLoc stage Inplace)) depPkgIds
 
     path <- buildPath context
 

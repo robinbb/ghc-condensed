@@ -1,3 +1,4 @@
+{-# LANGUAGE TupleSections #-}
 
 -----------------------------------------------------------------------------
 
@@ -23,6 +24,7 @@ module Distribution.Simple.BuildPaths
   , haddockPref
   , autogenPackageModulesDir
   , autogenComponentModulesDir
+  , preBuildRulesCacheFile
   , autogenPathsModuleName
   , autogenPackageInfoModuleName
   , cppHeaderName
@@ -38,6 +40,7 @@ module Distribution.Simple.BuildPaths
   , mkSharedLibName
   , mkProfSharedLibName
   , mkStaticLibName
+  , mkBytecodeLibName
   , mkGenericSharedBundledLibName
   , exeExtension
   , objExtension
@@ -59,6 +62,7 @@ module Distribution.Simple.BuildPaths
   ) where
 
 import Distribution.Compat.Prelude
+import Prelude ()
 
 import Data.List (stripPrefix)
 import Distribution.Compiler
@@ -153,6 +157,15 @@ autogenPackageModulesDir lbi = buildDir lbi </> makeRelativePathEx "global-autog
 -- particular component.
 autogenComponentModulesDir :: LocalBuildInfo -> ComponentLocalBuildInfo -> SymbolicPath Pkg (Dir Source)
 autogenComponentModulesDir lbi clbi = componentBuildDir lbi clbi </> makeRelativePathEx "autogen"
+
+-- | The path to the pre-build rules cache file for a component, used to
+-- compute rule staleness across runs.
+preBuildRulesCacheFile
+  :: LocalBuildInfo
+  -> ComponentLocalBuildInfo
+  -> SymbolicPath Pkg File
+preBuildRulesCacheFile lbi clbi =
+  componentBuildDir lbi clbi </> makeRelativePathEx "setup-hooks-rules.cache"
 
 -- NB: Look at 'checkForeignDeps' for where a simplified version of this
 -- has been copy-pasted.
@@ -316,8 +329,8 @@ getSourceFiles
   -> [SymbolicPathX allowAbsolute Pkg (Dir Source)]
   -> [ModuleName.ModuleName]
   -> IO [(ModuleName.ModuleName, SymbolicPathX allowAbsolute Pkg File)]
-getSourceFiles verbosity mbWorkDir dirs modules = flip traverse modules $ \m ->
-  fmap ((,) m) $
+getSourceFiles verbosity mbWorkDir dirs modules = for modules $ \m ->
+  fmap (m,) $
     findFileCwdWithExtension
       mbWorkDir
       builtinHaskellSuffixes
@@ -403,6 +416,9 @@ mkStaticLibName platform (CompilerId compilerFlavor compilerVersion) lib =
   "lib" ++ getHSLibraryName lib ++ "-" ++ comp <.> staticLibExtension platform
   where
     comp = prettyShow compilerFlavor ++ prettyShow compilerVersion
+
+mkBytecodeLibName :: CompilerId -> UnitId -> String
+mkBytecodeLibName _comp lib = getHSLibraryName lib <.> ".bytecodelib"
 
 -- | Create a library name for a bundled shared library from a given name.
 -- This matches the naming convention for shared libraries as implemented in

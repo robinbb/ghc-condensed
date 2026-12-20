@@ -17,6 +17,7 @@ packages:
   base-compat/base-compat
   base-orphans
   bifunctors
+  bitvec
   blaze-builder
   blaze-html
   blaze-markup
@@ -24,18 +25,25 @@ packages:
   call-stack
   character-ps
   clock
+  co-log-core
+  code-page
   comonad
+  conduit/resourcet
   constraints
   contravariant
+  cryptohash-sha1
   data-fix
   distributive
+  doctest
   enclosed-exceptions
   extra
+  filelock
   filepattern
   free
   generic-deriving
   generic-lens/generic-lens-core
   generically
+  ghc-paths
   glob
   happstack-static-routing
   haskell-filesystem/system-filepath
@@ -43,6 +51,7 @@ packages:
   haskell-src-exts
   haskell-src-meta/haskell-src-meta
   heaps
+  hie-bios
   hsc2hs
   hslogger
   hslua/hslua
@@ -73,10 +82,11 @@ packages:
   lifted-async
   lifted-base
   list-tries
+  logging-facade
   logict
   megaparsec
+  mockery
   network-bsd
-  network-uri
   optics/indexed-profunctors
   parser-combinators
   prettyprinter/prettyprinter
@@ -86,22 +96,22 @@ packages:
   quickcheck-io
   quickcheck-unicode
   reflection
-  regex-base
-  regex-posix
   regex-tdfa
   safe
   scientific
   semigroupoids
   shake
   shellcheck
-  splitmix
+  silently
+  streaming-commons
+  stringbuilder
   syb
+  tasty-expected-failure
   tasty-golden
   temporary
   terminal-size
   text-short
   th-abstraction
-  th-compat
   th-expand-syns
   th-lift
   th-orphans
@@ -112,31 +122,34 @@ packages:
   toml-reader
   transformers-base
   transformers-compat
+  unbounded-delays
   unix-compat
-  unordered-containers
   utf8-string
   uuid/uuid-types
+  vector-algorithms
   vector/vector
   vector/vector-stream
   vendored/ChasingBottoms
   vendored/QuickCheck
-  vendored/async
-  vendored/base16-bytestring
-  vendored/base64-bytestring
   vendored/case-insensitive
   vendored/colour
+  vendored/conduit
+  vendored/conduit-extra
   vendored/dlist
   vendored/fgl
   vendored/file-embed
+  vendored/foldl
   vendored/generic-lens
+  vendored/ghc-tags-core
   vendored/happstack-lite
   vendored/happstack-server
   vendored/happy
   vendored/happy-lib
-  vendored/hashable
   vendored/html
+  vendored/libyaml
+  vendored/libyaml-clib
   vendored/monad-control
-  vendored/network
+  vendored/mono-traversable
   vendored/nothunks
   vendored/old-locale
   vendored/old-time
@@ -145,10 +158,10 @@ packages:
   vendored/pretty-show
   vendored/primitive
   vendored/quickcheck-classes-base
-  vendored/random
   vendored/sendfile
   vendored/shakespeare
   vendored/smallcheck
+  vendored/split
   vendored/strict
   vendored/tagged
   vendored/tasty
@@ -158,12 +171,13 @@ packages:
   vendored/tasty-smallcheck
   vendored/time-compat
   vendored/typed-process
+  vendored/unliftio
   vendored/unliftio-core
   vendored/witherable
   vendored/xml
   weeder
   wherefrom-compat
-  zlib/zlib
+  yaml/yaml
 
 tests: False
 benchmarks: False
@@ -200,6 +214,12 @@ package case-insensitive
 package clock
   tests: True
 
+package conduit
+  tests: True
+
+package conduit-extra
+  tests: True
+
 package constraints
   tests: True
 
@@ -207,6 +227,9 @@ package distributive
   tests: True
 
 package dlist
+  tests: True
+
+package doctest
   tests: True
 
 package extra
@@ -221,13 +244,13 @@ package generic-deriving
 package happstack-server
   tests: True
 
-package hashable
-  tests: True
-
 package haskell-src-exts
   tests: True
 
 package haskell-src-meta
+  tests: True
+
+package hie-bios
   tests: True
 
 package hslogger
@@ -251,10 +274,7 @@ package logict
 package lua
   tests: True
 
-package network
-  tests: True
-
-package network-uri
+package mono-traversable
   tests: True
 
 package optparse-applicative
@@ -264,6 +284,9 @@ package primitive
   tests: True
 
 package reflection
+  tests: True
+
+package resourcet
   tests: True
 
 package scientific
@@ -278,7 +301,10 @@ package shakespeare
 package shelly
   tests: True
 
-package splitmix
+package split
+  tests: True
+
+package streaming-commons
   tests: True
 
 package syb
@@ -288,9 +314,6 @@ package tasty-quickcheck
   tests: True
 
 package th-abstraction
-  tests: True
-
-package th-compat
   tests: True
 
 package th-expand-syns
@@ -305,17 +328,14 @@ package th-orphans
 package typed-process
   tests: True
 
-package unordered-containers
+package utf8-string
   tests: True
 
-package utf8-string
+package vector-algorithms
   tests: True
 
 package weeder
   tests: True
 
 package witherable
-  tests: True
-
-package zlib
   tests: True

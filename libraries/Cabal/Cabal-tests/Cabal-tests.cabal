@@ -1,7 +1,7 @@
 cabal-version: 2.2
 name:          Cabal-tests
 version:       3
-copyright:     2003-2025, Cabal Development Team (see AUTHORS file)
+copyright:     2003-2026, Cabal Development Team (see AUTHORS file)
 license:       BSD-3-Clause
 license-file:  LICENSE
 author:        Cabal Development Team <cabal-devel@haskell.org>
@@ -48,6 +48,7 @@ test-suite unit-tests
     UnitTests.Distribution.Utils.Generic
     UnitTests.Distribution.Utils.Json
     UnitTests.Distribution.Utils.NubList
+    UnitTests.Distribution.Utils.Path
     UnitTests.Distribution.Utils.ShortText
     UnitTests.Distribution.Utils.Structured
     UnitTests.Distribution.Version
@@ -55,7 +56,7 @@ test-suite unit-tests
   main-is:          UnitTests.hs
   build-depends:
     , array
-    , base                >=4.13    && <5
+    , base                >=4.17    && <5
     , bytestring
     , Cabal
     , Cabal-described
@@ -63,7 +64,7 @@ test-suite unit-tests
     , Cabal-QuickCheck
     , containers
     , Diff                >=0.4   && <0.6
-    , directory
+    , directory           >=1.2.7
     , filepath
     , pretty
     , QuickCheck          >=2.14  && <2.15
@@ -145,7 +146,7 @@ test-suite hackage-tests
     , Cabal
     , Cabal-syntax
     , Cabal-tree-diff
-    , deepseq
+    , deepseq >= 1.4
     , directory
     , filepath
     , time
@@ -195,8 +196,15 @@ test-suite no-thunks-test
     , tasty        >=1.2.3 && <1.6
     , tasty-hunit
 
-  -- this is test is buildable on old GHCs
-  -- but it doesn't do anything.
-  if impl(ghc >=8.6)
-    build-depends:
-      , nothunks >=0.1.1.0 && <0.4
+  build-depends:
+    , nothunks >=0.1.1.0 && <0.4
+
+executable ghc-supported-extensions
+  hs-source-dirs:   exes
+  main-is:          GhcSupportedExtensions.hs
+  build-depends:
+    , base
+    , Cabal
+
+  ghc-options:      -Wall
+  default-language: Haskell2010

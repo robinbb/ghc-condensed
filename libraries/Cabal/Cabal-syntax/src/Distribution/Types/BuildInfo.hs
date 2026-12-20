@@ -25,6 +25,7 @@ import Distribution.Utils.Path
 
 import Distribution.Compiler
 import Distribution.ModuleName
+import Distribution.Utils.Generic (ordNub)
 import Language.Haskell.Extension
 
 -- Consider refactoring into executable and library versions.
@@ -147,7 +148,7 @@ data BuildInfo = BuildInfo
 
 instance Binary BuildInfo
 instance Structured BuildInfo
-instance NFData BuildInfo where rnf = genericRnf
+instance NFData BuildInfo
 
 instance Monoid BuildInfo where
   mempty =
@@ -258,8 +259,8 @@ instance Semigroup BuildInfo where
     where
       combine :: Monoid t => (BuildInfo -> t) -> t
       combine field = field a `mappend` field b
-      combineNub :: Eq a => (BuildInfo -> [a]) -> [a]
-      combineNub field = nub (combine field)
+      combineNub :: Ord a => (BuildInfo -> [a]) -> [a]
+      combineNub field = ordNub (combine field)
       combineMby :: MonadPlus m => (BuildInfo -> m a) -> m a
       combineMby field = field b `mplus` field a
 

@@ -3,7 +3,7 @@
 module Distribution.Simple.GHC.Build.Modules
   ( buildHaskellModules
   , BuildWay (..)
-  , buildWayPrefix
+  , buildWayObjectExtension
   , componentInputs
   ) where
 
@@ -19,6 +19,7 @@ import Distribution.Pretty
 import Distribution.Simple.Build.Inputs
 import Distribution.Simple.BuildWay
 import Distribution.Simple.Compiler
+import Distribution.Simple.Errors (CabalException (StandaloneBytecodeNotSupportedYet))
 import Distribution.Simple.GHC.Build.Utils
 import qualified Distribution.Simple.GHC.Internal as Internal
 import qualified Distribution.Simple.Hpc as Hpc
@@ -38,6 +39,7 @@ import Distribution.Types.TestSuite
 import Distribution.Types.TestSuiteInterface
 import Distribution.Utils.NubList
 import Distribution.Utils.Path
+import Distribution.Verbosity (VerbosityHandles, mkVerbosity, verbosityLevel)
 import System.FilePath ()
 
 {-
@@ -49,7 +51,7 @@ There are multiple ways in which we may want to build our Haskell modules:
   * The dynamic/shared way (-dynamic)
   * The profiled way (-prof)
 
-For libraries, we may /want/ to build modules in all three ways, or in any combination, depending on user options.
+For libraries, we may /want/ to build modules in all ways, or in any combination, depending on user options.
 For executables, we just /want/ to build the executable in the requested way.
 
 In practice, however, we may /need/ to build modules in additional ways beyonds the ones that were requested.
@@ -107,6 +109,8 @@ buildHaskellModules
   -- has already been created.
   -> [BuildWay]
   -- ^ The set of needed build ways according to user options
+  -> VerbosityHandles
+  -- ^ Logging handles
   -> PreBuildComponentInputs
   -- ^ The context and component being built in it.
   -> IO (BuildWay -> GhcOptions)
@@ -114,11 +118,11 @@ buildHaskellModules
   -- invocation used to compile the component in that 'BuildWay'.
   -- This can be useful in, eg, a linker invocation, in which we want to use the
   -- same options and list the same inputs as those used for building.
-buildHaskellModules numJobs ghcProg mbMainFile inputModules buildTargetDir neededLibWays pbci = do
+buildHaskellModules numJobs ghcProg mbMainFile inputModules buildTargetDir neededLibWays verbHandles pbci = do
   -- See Note [Building Haskell Modules accounting for TH]
 
   let
-    verbosity = buildVerbosity pbci
+    verbosity = mkVerbosity verbHandles $ buildVerbosity pbci
     isLib = buildIsLib pbci
     clbi = buildCLBI pbci
     lbi = localBuildInfo pbci
@@ -126,6 +130,9 @@ buildHaskellModules numJobs ghcProg mbMainFile inputModules buildTargetDir neede
     what = buildingWhat pbci
     comp = buildCompiler pbci
     i = interpretSymbolicPathLBI lbi -- See Note [Symbolic paths] in Distribution.Utils.Path
+    neededLibWaysSet = Set.fromList neededLibWays
+
+    withBytecode = withBytecodeLib lbi
 
     -- If this component will be loaded into a repl, we don't compile the modules at all.
     forRepl
@@ -163,7 +170,7 @@ buildHaskellModules numJobs ghcProg mbMainFile inputModules buildTargetDir neede
     -- We define the base opts which are shared across different build ways in
     -- 'buildHaskellModules'
     baseOpts way =
-      (Internal.componentGhcOptions verbosity lbi bi clbi buildTargetDir)
+      Internal.componentGhcOptions (verbosityLevel verbosity) lbi bi clbi buildTargetDir
         `mappend` mempty
           { ghcOptMode = toFlag GhcModeMake
           , -- Previously we didn't pass -no-link when building libs,
@@ -176,23 +183,33 @@ buildHaskellModules numJobs ghcProg mbMainFile inputModules buildTargetDir neede
           , ghcOptInputFiles = toNubListR hsMains
           , ghcOptInputScripts = toNubListR scriptMains
           , ghcOptExtra = buildWayExtraHcOptions way GHC bi
-          , ghcOptHiSuffix = optSuffixFlag (buildWayPrefix way) "hi"
-          , ghcOptObjSuffix = optSuffixFlag (buildWayPrefix way) "o"
+          , ghcOptHiSuffix = needsWaySuffixFlag (buildWayInterfaceExtension way) "hi"
+          , ghcOptObjSuffix = needsWaySuffixFlag (buildWayObjectExtension "o" way) "o"
           , ghcOptHPCDir = hpcdir (buildWayHpcWay way) -- maybe this should not be passed for vanilla?
           }
       where
-        optSuffixFlag "" _ = NoFlag
-        optSuffixFlag pre x = toFlag (pre ++ x)
+        needsWaySuffixFlag x y = if x == y then NoFlag else toFlag x
+
+    -- Bytecode objects are attached to an existing native way; see
+    -- doc/internal/bytecode-libraries.md for the companion-way rules.
+    bytecodeToo p = if p then toFlag GhcByteCodeAndObjectCode else NoFlag
+
+    hasWay way = way `Set.member` neededLibWaysSet
 
     -- For libs we don't pass -static when building static, leaving it
     -- implicit. We should just always pass -static, but we don't want to
     -- change behaviour when doing the refactor.
-    staticOpts = (baseOpts StaticWay){ghcOptDynLinkMode = if isLib then NoFlag else toFlag GhcStaticOnly}
+    staticOpts =
+      (baseOpts StaticWay)
+        { ghcOptDynLinkMode = if isLib then NoFlag else toFlag GhcStaticOnly
+        , ghcOptObjectMode = bytecodeToo (withBytecode && not (hasWay DynWay))
+        }
     dynOpts =
       (baseOpts DynWay)
         { ghcOptDynLinkMode = toFlag GhcDynamicOnly -- use -dynamic
         , -- TODO: Does it hurt to set -fPIC for executables?
           ghcOptFPic = toFlag True -- use -fPIC
+        , ghcOptObjectMode = bytecodeToo withBytecode
         }
     profOpts =
       (baseOpts ProfWay)
@@ -219,9 +236,10 @@ buildHaskellModules numJobs ghcProg mbMainFile inputModules buildTargetDir neede
     dynTooOpts =
       (baseOpts StaticWay)
         { ghcOptDynLinkMode = toFlag GhcStaticAndDynamic -- use -dynamic-too
-        , ghcOptDynHiSuffix = toFlag (buildWayPrefix DynWay ++ "hi")
-        , ghcOptDynObjSuffix = toFlag (buildWayPrefix DynWay ++ "o")
+        , ghcOptDynHiSuffix = toFlag (buildWayInterfaceExtension DynWay)
+        , ghcOptDynObjSuffix = toFlag (buildWayObjectExtension "o" DynWay)
         , ghcOptHPCDir = hpcdir Hpc.Dyn
+        , ghcOptObjectMode = bytecodeToo withBytecode
         -- Should we pass hcSharedOpts in the -dynamic-too ghc invocation?
         -- (Note that `baseOtps StaticWay = hcStaticOptions`, not hcSharedOpts)
         }
@@ -236,8 +254,8 @@ buildHaskellModules numJobs ghcProg mbMainFile inputModules buildTargetDir neede
             Internal.profDetailLevelFlag
               (if isLib then True else False)
               ((if isLib then withProfLibDetail else withProfExeDetail) lbi)
-        , ghcOptDynHiSuffix = toFlag (buildWayPrefix ProfDynWay ++ "hi")
-        , ghcOptDynObjSuffix = toFlag (buildWayPrefix ProfDynWay ++ "o")
+        , ghcOptDynHiSuffix = toFlag (buildWayInterfaceExtension ProfDynWay)
+        , ghcOptDynObjSuffix = toFlag (buildWayObjectExtension "o" ProfDynWay)
         , ghcOptHPCDir = hpcdir Hpc.ProfDyn
         -- Should we pass hcSharedOpts in the -dynamic-too ghc invocation?
         -- (Note that `baseOtps StaticWay = hcStaticOptions`, not hcSharedOpts)
@@ -251,12 +269,16 @@ buildHaskellModules numJobs ghcProg mbMainFile inputModules buildTargetDir neede
       ProfWay -> profOpts
       ProfDynWay -> profDynOpts
 
+  when
+    ( withBytecode
+        && not (hasWay StaticWay || hasWay DynWay)
+    )
+    $ dieWithException verbosity StandaloneBytecodeNotSupportedYet
+
   -- If there aren't modules, or if we're loading the modules in repl, don't build.
   unless (forRepl || (isNothing mbMainFile && null inputModules)) $ liftIO $ do
     -- See Note [Building Haskell Modules accounting for TH]
     let
-      neededLibWaysSet = Set.fromList neededLibWays
-
       -- If we need both static and dynamic, use dynamic-too instead of
       -- compiling twice (if we support it)
       useDynamicToo =
@@ -361,12 +383,14 @@ buildWayExtraHcOptions = \case
 componentInputs
   :: SymbolicPath Pkg (Dir Artifacts)
   -- ^ Target build dir
+  -> VerbosityHandles
+  -- ^ Logging handles
   -> PD.PackageDescription
   -> PreBuildComponentInputs
   -- ^ The context and component being built in it.
   -> IO (Maybe (SymbolicPath Pkg File), [ModuleName])
   -- ^ The main input file, and the Haskell modules
-componentInputs buildTargetDir pkg_descr pbci =
+componentInputs buildTargetDir verbHandles pkg_descr pbci =
   case component of
     CLib lib ->
       pure (Nothing, allLibModules lib clbi)
@@ -381,7 +405,7 @@ componentInputs buildTargetDir pkg_descr pbci =
     CTest TestSuite{} -> error "testSuiteExeV10AsExe: wrong kind"
     CBench Benchmark{} -> error "benchmarkExeV10asExe: wrong kind"
   where
-    verbosity = buildVerbosity pbci
+    verbosity = mkVerbosity verbHandles $ buildVerbosity pbci
     component = buildComponent pbci
     clbi = buildCLBI pbci
     mbWorkDir = mbWorkDirLBI $ localBuildInfo pbci

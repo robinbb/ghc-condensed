@@ -3,25 +3,23 @@
 module Test.Cabal.Workdir where
 
 import Control.Monad ((>>=))
-
 import Data.Function (($))
 import Data.Functor ((<$>))
 import Control.Monad (Monad(return), (=<<))
 import System.IO (IO)
-
-import Distribution.Simple.Setup
 import Distribution.Simple.Configure
+import Distribution.Simple.Setup
 import Distribution.Utils.Path
-  ( FileOrDir(..)
+  ( Dist
+  , FileOrDir (..)
   , Pkg
-  , Dist
   , SymbolicPath
-  , makeSymbolicPath
   , getSymbolicPath
+  , makeSymbolicPath
   )
 
 import System.Directory
-import System.Environment ( getExecutablePath )
+import System.Environment (getExecutablePath)
 import System.FilePath
 
 -- | Guess what the dist directory of a running executable is,
@@ -30,10 +28,10 @@ import System.FilePath
 -- if the executable has been installed somewhere else.
 guessDistDir :: IO (SymbolicPath Pkg (Dir Dist))
 guessDistDir = do
-    exe_path <- canonicalizePath =<< getExecutablePath
-    let dist0 = dropFileName exe_path </> ".." </> ".."
-    b <- doesFileExist (dist0 </> "setup-config")
-    if b
+  exe_path <- canonicalizePath =<< getExecutablePath
+  let dist0 = dropFileName exe_path </> ".." </> ".."
+  b <- doesFileExist (dist0 </> "setup-config")
+  if b
     then do
       cwd <- getCurrentDirectory
       dist1 <- canonicalizePath dist0

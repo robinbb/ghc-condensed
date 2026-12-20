@@ -1,20 +1,18 @@
 {- FOURMOLU_DISABLE -}
 {-# LANGUAGE DeriveGeneric #-}
 module Distribution.Simple.Build.PathsModule.Z (render, Z(..)) where
-import Control.Monad ((>>))
 import Data.Bool (Bool)
 import Data.Function (($))
-import Control.Monad (Monad(return))
+import Control.Monad (Monad(return), (>>))
 import Data.String (String)
 import System.IO (FilePath)
 import Distribution.ZinzaPrelude
 data Z
     = Z {zPackageName :: PackageName,
          zVersionDigits :: String,
-         zSupportsCpp :: Bool,
-         zSupportsNoRebindableSyntax :: Bool,
          zAbsolute :: Bool,
          zRelocatable :: Bool,
+         zSupportsNoRebindableSyntax :: Bool,
          zIsWindows :: Bool,
          zIsI386 :: Bool,
          zIsX8664 :: Bool,
@@ -31,12 +29,7 @@ data Z
     deriving Generic
 render :: Z -> String
 render z_root = execWriter $ do
-  if (zSupportsCpp z_root)
-  then do
-    tell "{-# LANGUAGE CPP #-}\n"
-    return ()
-  else do
-    return ()
+  tell "{-# LANGUAGE CPP #-}\n"
   if (zSupportsNoRebindableSyntax z_root)
   then do
     tell "{-# LANGUAGE NoRebindableSyntax #-}\n"
@@ -51,15 +44,6 @@ render z_root = execWriter $ do
     return ()
   else do
     return ()
-  if (zSupportsCpp z_root)
-  then do
-    tell "#if __GLASGOW_HASKELL__ >= 810\n"
-    tell "{-# OPTIONS_GHC -Wno-prepositive-qualified-module #-}\n"
-    tell "#endif\n"
-    return ()
-  else do
-    return ()
-  tell "{-# OPTIONS_GHC -Wno-missing-import-lists #-}\n"
   tell "{-# OPTIONS_GHC -w #-}\n"
   tell "\n"
   tell "{-|\n"
@@ -102,6 +86,7 @@ render z_root = execWriter $ do
   tell "import Prelude\n"
   if (zSupportsNoRebindableSyntax z_root)
   then do
+    tell "{-# LANGUAGE NoRebindableSyntax #-}\n"
     return ()
   else do
     return ()
@@ -113,25 +98,8 @@ render z_root = execWriter $ do
   else do
     return ()
   tell "\n"
-  if (zSupportsCpp z_root)
-  then do
-    tell "#if defined(VERSION_base)\n"
-    tell "\n"
-    tell "#if MIN_VERSION_base(4,0,0)\n"
-    tell "catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a\n"
-    tell "#else\n"
-    tell "catchIO :: IO a -> (Exception.Exception -> IO a) -> IO a\n"
-    tell "#endif\n"
-    tell "\n"
-    tell "#else\n"
-    tell "catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a\n"
-    tell "#endif\n"
-    tell "catchIO = Exception.catch\n"
-    return ()
-  else do
-    tell "catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a\n"
-    tell "catchIO = Exception.catch\n"
-    return ()
+  tell "catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a\n"
+  tell "catchIO = Exception.catch\n"
   tell "\n"
   tell "-- |The package version.\n"
   tell "version :: Version\n"

@@ -10,18 +10,25 @@ packages:
   file-io-tests
   filepath-tests
   haddock-library-tests
+  hashable-tests
   haskeline-tests
   hpc-bin
   hsc2hs-tests
+  network-tests
+  network-uri-tests
   os-string-tests
   parsec-tests
   pretty-tests
   process-tests
   semaphore-compat-tests
+  splitmix-tests
   stm-testsuite
   text-tests
+  th-compat-tests
   time-tests
   unix-tests
+  unordered-containers-tests
+  zlib-tests
 
 -- Private copies of the dependencies, at the versions recorded in
 -- cabal.project.freeze; `add.rb --fetch` vendors them.
@@ -30,7 +37,7 @@ optional-packages: vendored/*/*.cabal
 tests: False
 benchmarks: False
 index-state: 2026-11-10T18:10:59Z
-allow-newer: *:Cabal, *:Cabal-syntax, *:Win32, *:array, *:base, *:binary, *:bytestring, *:containers, *:deepseq, *:directory, *:exceptions, *:file-io, *:filepath, *:ghc, *:ghc-bignum, *:ghc-boot, *:ghc-boot-th, *:ghc-compact, *:ghc-experimental, *:ghc-heap, *:ghc-internal, *:ghc-platform, *:ghc-prim, *:ghc-toolchain, *:ghci, *:haddock-api, *:haddock-library, *:haskeline, *:hpc, *:integer-gmp, *:libffi-clib, *:mtl, *:os-string, *:parsec, *:pretty, *:process, *:rts, *:semaphore-compat, *:stm, *:system-cxx-std-lib, *:template-haskell, *:template-haskell-lift, *:template-haskell-quasiquoter, *:terminfo, *:text, *:time, *:transformers, *:unix, *:xhtml
+allow-newer: *:Cabal, *:Cabal-syntax, *:HTTP, *:Win32, *:array, *:async, *:atomic-counter, *:base, *:base16-bytestring, *:base64-bytestring, *:binary, *:bytestring, *:cabal-install, *:cabal-install-solver, *:containers, *:cryptohash-sha256, *:deepseq, *:directory, *:directory-ospath-streaming, *:echo, *:ed25519, *:edit-distance, *:exceptions, *:file-io, *:filepath, *:ghc, *:ghc-bignum, *:ghc-boot, *:ghc-boot-th, *:ghc-compact, *:ghc-experimental, *:ghc-heap, *:ghc-internal, *:ghc-platform, *:ghc-prim, *:ghc-toolchain, *:ghci, *:hackage-security, *:haddock-api, *:haddock-library, *:hashable, *:haskeline, *:hooks-exe, *:hpc, *:integer-gmp, *:libffi-clib, *:mtl, *:network, *:network-uri, *:open-browser, *:os-string, *:parsec, *:pretty, *:process, *:random, *:regex-base, *:regex-posix, *:resolv, *:rts, *:safe-exceptions, *:semaphore-compat, *:splitmix, *:stm, *:system-cxx-std-lib, *:tar, *:template-haskell, *:template-haskell-lift, *:template-haskell-quasiquoter, *:terminfo, *:text, *:th-compat, *:time, *:transformers, *:unix, *:unordered-containers, *:xhtml, *:zlib
 
 package binary-tests
   tests: True
@@ -63,6 +70,9 @@ package filepath-tests
 package haddock-library-tests
   tests: True
 
+package hashable-tests
+  tests: True
+
 package haskeline-tests
   tests: True
 
@@ -70,6 +80,12 @@ package hpc-bin
   tests: True
 
 package hsc2hs-tests
+  tests: True
+
+package network-tests
+  tests: True
+
+package network-uri-tests
   tests: True
 
 package os-string-tests
@@ -90,11 +106,17 @@ package semaphore-compat-tests
   tests: True
   flags: +build-testing
 
+package splitmix-tests
+  tests: True
+
 package stm-testsuite
   tests: True
 
 package text-tests
   benchmarks: True
+
+package th-compat-tests
+  tests: True
 
 package time-tests
   tests: True
@@ -103,3 +125,9 @@ package time-tests
 package unix-tests
   tests: True
   flags: +os-string
+
+package unordered-containers-tests
+  tests: True
+
+package zlib-tests
+  tests: True

@@ -58,7 +58,6 @@ library
     DeriveFunctor
 
   other-extensions:
-    ImpredicativeTypes
     LinearTypes
 
 executable my-executable

@@ -46,6 +46,7 @@ git cborg af8d40a7203a333741b1bda33da4067762003e03 cborg-0.2.10.0
 git character-ps edaa756059d0ec390c7c44c741cd94b9e4f5903b v0.1
 git citeproc ccc46ddaa84bb7e0b79f5689935df9dbdac4f3c9 0.14.2
 git clock dd4fcc6a4aaa4fa9916747eb7449b0bfc58f8490 0.8.4
+git co-log-core a76dc79d539c2d79dd1567ef36b54f089b5ba556 v0.3.2.7
 git code-page a5aee0987cf273fb54794b6a356d061342f5eb75 0.2.1
 git commonmark-hs a66fbb2d282fdf647065c832f18db607a5af1b17 0.3.0.2
 git comonad 56f225ed5a7d0e3bd7668055658c335d59e6bfb8 v5.0.10
@@ -71,6 +72,7 @@ git distributive a3a83d2572946cdcbca9f4fd07ecbf8398656b0a v0.6.3
 git djoths 9be19f9eca84209936f29d1b9b4715be04aabc7f 0.1.4.3
 git doclayout 6a7890acba8605c925db1d5edba90422a356ef0a 0.6
 git doctemplates a6b217b01a3c6de0767105868cfdb9e79014811c 0.11.1
+git doctest 3c3b7067bf58cfb6d2e8b8084b60b60085f25579 0.25.0.2
 git edit-distance 66f7c95329ca4d03a08a37d962ef33bdf2af379c v0.2.2.1
 git either 2688bd67dbd372f9a37a86a15866682da93f1dc3 v5.0.3
 git email-validate-hs 714cdf59853810f43c0ef0bb070cc04cd1be6bcf v2.3.2.21
@@ -88,6 +90,7 @@ git generic-deriving 1e1993a47d12b326d72ec313a8d3f91d53d6f279 1.14.7
 git generic-lens 93e921156783173762d91c1e398c089eecf7849f 2.3.0.0
 git generically ef13dc7f527fd97c27a3881096747fa325601550 v0.1.1
 git generics-sop cf02a9cd23117b0620ed6ff1eb274ce5b7ce93e4 generics-sop-0.5.1.4
+git ghc-paths f9054786cdadcdf23f7b50d0bb02e0ca278793f4 0.1.0.12
 git gitrev 450a7abf444260e95791649489705e54650c0232 1.3.1
 git glob bda7f00e8915fc48b854dffafb50c5281f350ae3 0.10.2
 git gridtables 98f6773c0b14d8ccc355d51965694b7051700f74 v0.1.1.1
@@ -103,6 +106,7 @@ git haskell-lexer 3fa63b7e9f90a396ddb9c9e4818c748546b6b692 1.2.1
 git haskell-src-exts bf2917aa8b3352d614fe2417ad497286605bc17e 1.24.0
 git haskell-src-meta 87d71ea737ac9f69ea7c34e661e5636427d65994 0.8.16
 git heaps a336e92079b20115661d9084ca5def57bfcda27f v0.4.1
+git hie-bios 79b71a85bf9f29d3e95f9abb43de65aba545e553 release-0.21.0
 git hinotify 87d6fd65e4d652579ac95c470d67d8907c6b5475 0.4.2
 git hledger 33fa849e7ae841968bd21c427094c4fb4a4ec38d 1.52.4,hledger-1.52.4,hledger-lib-1.52.4,hledger-ui-1.52.4,hledger-web-1.52.4
 git hledger-flow 8e0f68de29815d8c0768f411f798d181932dce52 v0.18.0
@@ -143,6 +147,7 @@ git lifted-async c9de416af7166e63b9626379aeeedbeeb4f9ba81 v0.11.0
 git lifted-base 1dc01ed915af2f19522b93cf69e68e2cbd498573 0.2.3.12
 git linear 1b24c4d449e0253985671086b405468200c700a2 v1.23.3
 git list-tries c1a0a5b8979a0e188e1759eb4ab4d2647ca3e265 0.6.7.1
+git logging-facade 9f06fbd458323a259c68ca37c85ed7fbae6a505b 0.3.1
 git logict 22227efc382a852d1bcedfc86c46412b640a6b84 0.8.2.0
 git lrucache 14992f1361cffb25652f4420f94438931f064890 1.2.0.1
 git math-functions 0e3634caf3447713f2e8206ddfbd8fb97018f4cc 0.3.4.4
@@ -151,6 +156,7 @@ git microlens 7d509d465c54dba45b182f9c60452b3b3aa71d1a microlens-0.5.0.0,microle
 git microstache 8ae8257a655140976755e58dc2fc3c5792f8bcd0 v1.0.3.1
 git mime-mail c7bdfc22b2abd8054ca0bb1350032fea773278ad mime-mail-0.5.2
 git missingh c9b8db87432eb35c580f06c6e6645a7070ba0946 v1.6.0.3
+git mockery ea8dd887ec8e44afff53e039f0d82374050bac10 0.3.5
 git modern-uri f366bf7701b361949849f1401ab5c02048b8bcaa 0.3.6.1
 git mtl-compat 60c10ad7b99b4660dcf35d948b1577f6c6eef2b8 0.2.2
 git multipart 934d90bcbae434b839de1fbe8c746e3aae2510de 0.2.1
@@ -202,9 +208,11 @@ git splitmix 419c763825d6e0dceb266ef64e9cbcb7e07a481f v0.1.3.2
 git statistics 9045465fd16c13a7573270fd5ddf7c496df4e7a1 0.16.5.0
 git stm-chans 2a280230ef6c9e1c3c41f21418084fcb1b921233 v3.0.0.11
 git streaming-commons ca45d29704d1da3e4246ab5b8b377477a8319632 v0.2.3.1
+git stringbuilder 33cebbb3903a6daa2e52d157713af25c4c1b51cc 0.5.1
 git syb 29b3b6062f58a30f5d65848d0ee4e89d64d71b43 syb-0.7.4
 git tabular 5ebee5e54c72220618e584607e6f5db7a70b9529 0.2.2.8
 git tagsoup 909becd3d1d15b1c83134195b22c7b91dfeccf28 v0.14.8
+git tasty-expected-failure 33b71e694b954e35c05859fff3ca886d8cfe5bfe 0.12.3
 git tasty-golden b07df68c7590f4121622b09e60fa6503bbe4d57b v2.3.6
 git tasty-hedgehog 3d46b53a00b39722627a7697cff93240f21d4cb1 1.4.0.2
 git tasty-tap cf8d6e63ecc6bcaac8b91f395b532f04ad7ebecd 0.1.0
@@ -284,6 +292,7 @@ sdist projects/cabal/vendored/bifunctors-5.6.3 bifunctors-5.6.3 revision 1
 sdist projects/cabal/vendored/bitvec-1.1.6.0 bitvec-1.1.6.0 revision 0
 sdist projects/cabal/vendored/boring-0.2.2.1 boring-0.2.2.1 revision 1
 sdist projects/cabal/vendored/call-stack-0.4.0 call-stack-0.4.0 revision 0
+sdist projects/cabal/vendored/case-insensitive-1.2.2.0 case-insensitive-1.2.2.0 revision 0
 sdist projects/cabal/vendored/character-ps-0.1 character-ps-0.1 revision 0
 sdist projects/cabal/vendored/charset-0.3.12 charset-0.3.12 revision 0
 sdist projects/cabal/vendored/clock-0.8.4 clock-0.8.4 revision 0
@@ -315,6 +324,7 @@ sdist projects/cabal/vendored/indexed-traversable-instances-0.1.2.1 indexed-trav
 sdist projects/cabal/vendored/integer-conversion-0.1.1 integer-conversion-0.1.1 revision 2
 sdist projects/cabal/vendored/integer-logarithms-1.0.5 integer-logarithms-1.0.5 revision 0
 sdist projects/cabal/vendored/math-functions-0.3.4.4 math-functions-0.3.4.4 revision 0
+sdist projects/cabal/vendored/megaparsec-9.8.3 megaparsec-9.8.3 revision 0
 sdist projects/cabal/vendored/mtl-compat-0.2.2 mtl-compat-0.2.2 revision 0
 sdist projects/cabal/vendored/mwc-random-0.15.3.0 mwc-random-0.15.3.0 revision 0
 sdist projects/cabal/vendored/network-3.2.12.0 network-3.2.12.0 revision 0
@@ -323,7 +333,9 @@ sdist projects/cabal/vendored/network-wait-0.2.0.0 network-wait-0.2.0.0 revision
 sdist projects/cabal/vendored/nothunks-0.3.2 nothunks-0.3.2 revision 0
 sdist projects/cabal/vendored/open-browser-0.3.0.1 open-browser-0.3.0.1 revision 0
 sdist projects/cabal/vendored/optparse-applicative-0.19.0.0 optparse-applicative-0.19.0.0 revision 1
+sdist projects/cabal/vendored/os-release-1.0.2.1 os-release-1.0.2.1 revision 0
 sdist projects/cabal/vendored/parallel-3.3.0.0 parallel-3.3.0.0 revision 1
+sdist projects/cabal/vendored/parser-combinators-1.3.1 parser-combinators-1.3.1 revision 0
 sdist projects/cabal/vendored/parsers-0.12.12 parsers-0.12.12 revision 1
 sdist projects/cabal/vendored/pretty-show-1.10 pretty-show-1.10 revision 0
 sdist projects/cabal/vendored/prettyprinter-1.7.2 prettyprinter-1.7.2 revision 0
@@ -440,6 +452,7 @@ sdist projects/libtests/vendored/math-functions-0.3.4.4 math-functions-0.3.4.4 r
 sdist projects/libtests/vendored/microstache-1.0.3.1 microstache-1.0.3.1 revision 1
 sdist projects/libtests/vendored/mwc-random-0.15.3.0 mwc-random-0.15.3.0 revision 0
 sdist projects/libtests/vendored/network-uri-2.6.4.2 network-uri-2.6.4.2 revision 1
+sdist projects/libtests/vendored/nothunks-0.3.2 nothunks-0.3.2 revision 0
 sdist projects/libtests/vendored/optparse-applicative-0.18.1.0 optparse-applicative-0.18.1.0 revision 1
 sdist projects/libtests/vendored/parallel-3.3.0.0 parallel-3.3.0.0 revision 1
 sdist projects/libtests/vendored/parsers-0.12.12 parsers-0.12.12 revision 1
@@ -488,6 +501,7 @@ sdist projects/libtests/vendored/vector-algorithms-0.9.1.0 vector-algorithms-0.9
 sdist projects/libtests/vendored/vector-binary-instances-0.2.5.2 vector-binary-instances-0.2.5.2 revision 5
 sdist projects/libtests/vendored/vector-stream-0.1.0.1 vector-stream-0.1.0.1 revision 4
 sdist projects/libtests/vendored/vector-th-unbox-0.2.2 vector-th-unbox-0.2.2 revision 9
+sdist projects/libtests/vendored/wherefrom-compat-0.2.0.0 wherefrom-compat-0.2.0.0 revision 5
 sdist projects/libtests/vendored/witherable-0.5 witherable-0.5 revision 2
 sdist projects/libtests/vendored/xml-1.3.14 xml-1.3.14 revision 2
 sdist projects/libtests/vendored/zlib-0.7.1.1 zlib-0.7.1.1 revision 1
@@ -677,6 +691,7 @@ sdist vendored/filepath-bytestring filepath-bytestring-1.5.2.0.5 revision 0
 sdist vendored/foldl foldl-1.4.18 revision 2
 sdist vendored/fsnotify fsnotify-0.4.4.0 revision 0
 sdist vendored/generic-lens generic-lens-2.3.0.0 revision 0
+sdist vendored/ghc-tags-core ghc-tags-core-1.0.0.0 revision 0
 sdist vendored/git-annex git-annex-10.20261026 revision 0
 sdist vendored/git-lfs git-lfs-1.2.5 revision 0
 sdist vendored/githash githash-0.1.7.0 revision 0

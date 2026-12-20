@@ -60,10 +60,9 @@ import qualified Distribution.Simple.InstallDirs as InstallDirs
 import Distribution.Simple.Setup
   ( ConfigFlags (..)
   , flagToMaybe
-  , fromFlag
   , fromFlagOrDefault
   )
-import Distribution.Simple.Utils (info, withTempDirectory)
+import Distribution.Simple.Utils (info, removeFileForcibly, withTempDirectory)
 import Distribution.System
   ( Platform
   )
@@ -74,8 +73,10 @@ import Distribution.Types.UnqualComponentName
 
 import System.Directory
   ( canonicalizePath
+  , createFileLink
+  , getSymbolicLinkTarget
   , getTemporaryDirectory
-  , removeFile
+  , pathIsSymbolicLink
   )
 import System.FilePath
   ( isAbsolute
@@ -93,7 +94,7 @@ import System.IO.Error
   , isDoesNotExistError
   )
 
-import Distribution.Client.Compat.Directory (createFileLink, getSymbolicLinkTarget, pathIsSymbolicLink)
+import Distribution.Client.Config (defaultUserInstall)
 import Distribution.Client.Init.Prompt (promptYesNo)
 import Distribution.Client.Init.Types (DefaultPrompt (MandatoryPrompt), runPromptIO)
 import Distribution.Client.Types.OverwritePolicy
@@ -216,7 +217,7 @@ symlinkBinaries
         defaultDirs <-
           InstallDirs.defaultInstallDirs
             compilerFlavor
-            (fromFlag (configUserInstall configFlags))
+            (fromFlagOrDefault defaultUserInstall (configUserInstall configFlags))
             (PackageDescription.hasLibs pkg)
         let templateDirs =
               InstallDirs.combineInstallDirs
@@ -319,7 +320,7 @@ symlinkBinary inputs@Symlink{publicBindir, privateBindir, publicName, privateNam
     mkLink = True <$ createFileLink (relativeBindir </> privateName) (publicBindir </> publicName)
 
     rmLink :: IO Bool
-    rmLink = True <$ removeFile (publicBindir </> publicName)
+    rmLink = True <$ removeFileForcibly (publicBindir </> publicName)
 
     overwrite :: IO Bool
     overwrite = rmLink *> mkLink
@@ -393,7 +394,7 @@ makeRelative a b =
 trySymlink :: Verbosity -> IO Bool
 trySymlink verbosity = do
   tmp <- getTemporaryDirectory
-  withTempDirectory verbosity tmp "cabal-symlink-test" $ \tmpDirPath -> do
+  withTempDirectory tmp "cabal-symlink-test" $ \tmpDirPath -> do
     let from = tmpDirPath </> "file.txt"
     let to = tmpDirPath </> "file2.txt"
 
@@ -404,7 +405,7 @@ trySymlink verbosity = do
     let create :: IO Bool
         create = do
           createFileLink from to
-          info verbosity $ "Symlinking seems to work"
+          info verbosity "Symlinking seems to work"
           return True
 
     create `catchIO` \exc -> do

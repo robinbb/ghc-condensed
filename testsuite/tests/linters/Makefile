@@ -77,6 +77,31 @@ whitespace:
 				libraries/transformers\
 				libraries/unix\
 				libraries/xhtml\
+				libraries/HTTP\
+				libraries/async\
+				libraries/atomic-counter\
+				libraries/base16-bytestring\
+				libraries/base64-bytestring\
+				libraries/cryptohash-sha256\
+				libraries/directory-ospath-streaming\
+				libraries/echo\
+				libraries/ed25519\
+				libraries/edit-distance\
+				libraries/hackage-security\
+				libraries/hashable\
+				libraries/network\
+				libraries/network-uri\
+				libraries/open-browser\
+				libraries/random\
+				libraries/regex-base\
+				libraries/regex-posix\
+				libraries/resolv\
+				libraries/safe-exceptions\
+				libraries/splitmix\
+				libraries/tar\
+				libraries/th-compat\
+				libraries/unordered-containers\
+				libraries/zlib\
 				nofib\
 				tools\
 				external-packages/projects\

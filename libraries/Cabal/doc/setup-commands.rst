@@ -201,8 +201,11 @@ files of a package:
     name of a program that can be found on the program search path. For
     example: ``--with-ghc=ghc-6.6.1`` or
     ``--with-cpphs=/usr/local/bin/cpphs``. The full list of accepted
-    programs is not enumerated in this user guide. Rather, run
-    ``cabal install --help`` to view the list.
+    programs is as follows:
+    ``alex``, ``ar``, ``c2hs``, ``cpphs``, ``doctest``, ``gcc``, ``ghc``,
+    ``ghc-pkg``, ``ghcjs``, ``ghcjs-pkg``, ``haddock``, ``happy``,
+    ``hpc``, ``hsc2hs``, ``hscolour``, ``jhc``, ``ld``, ``pkg-config``,
+    ``runghc``, ``strip``, ``tar``, ``uhc``.
 
 .. option:: --PROG-options=OPTS
 
@@ -285,6 +288,17 @@ package:
     variables: ``$prefix``, ``$bindir``, ``$libdir``, ``$pkgid``, ``$pkg``,
     ``$version``, ``$compiler``, ``$os``, ``$arch``, ``$abi``,
     ``$abitag``
+
+.. option:: --bytecodelibdir=DIR
+
+    Bytecode libraries are installed here.
+
+    By default, this is set to ``$libdir/$libsubdir``.
+
+    In the simple build system, *dir* may contain the following path
+    variables: ``$prefix``, ``$bindir``, ``$libdir``, ``$libsubdir``,
+    ``$pkgid``, ``$pkg``, ``$version``, ``$compiler``, ``$os``,
+    ``$arch``, ``$abi``, ``$abitag``
 
 .. option:: --libexecdir=DIR
 
@@ -412,6 +426,8 @@ $libsubdir
     As above but for :option:`--libsubdir`
 $dynlibdir
     As above but for :option:`--dynlibdir`
+$bytecodelibdir
+    As above but for :option:`--bytecodelibdir`
 $datadir
     As above but for :option:`--datadir`
 $datasubdir
@@ -471,6 +487,9 @@ For the simple build system, the following defaults apply:
     * - :option:`--dynlibdir`
       - ``$libdir/$abi``
       - ``$libdir\$abi``
+    * - :option:`--bytecodelibdir`
+      - ``$libdir/$libsubdir``
+      - ``$libdir\$libsubdir``
     * - :option:`--libexecdir`
       - ``$prefix/libexec``
       - ``$prefix\$pkgid``
@@ -514,7 +533,8 @@ particularly useful: it means the user can choose the install location
 bake the path into the binary when it is built.
 
 In order to achieve this, we require that for an executable on Windows,
-all of ``$bindir``, ``$libdir``, ``$dynlibdir``, ``$datadir`` and ``$libexecdir`` begin
+all of ``$bindir``, ``$libdir``, ``$dynlibdir``, ``$bytecodelibdir``,
+``$datadir`` and ``$libexecdir`` begin
 with ``$prefix``. If this is not the case then the compiled executable
 will have baked-in all absolute paths.
 
@@ -766,6 +786,21 @@ Miscellaneous options
     Not all platforms support GHCi and indeed on some platforms, trying
     to build GHCi libs fails. In such cases this flag can be used as a
     workaround.
+
+.. option:: --enable-library-bytecode
+
+    Build bytecode libraries (``.bytecodelib`` files) in addition to the
+    usual object and shared libraries. This can be useful when combined with `-fprefer-byte-code`
+    in order to also use bytecode for library dependencies. Installed
+    bytecode libraries are placed in :option:`--bytecodelibdir`.
+
+    Bytecode libraries currently require GHC 9.15 or later. When used
+    with older compilers the flag is ignored and a warning is emitted.
+
+.. option:: --disable-library-bytecode
+
+   Do not build bytcode libraries.
+
 
 .. option:: --enable-split-objs
 
@@ -1042,6 +1077,35 @@ This command takes the following options:
     specified at the build step are in addition not in replacement of
     any options specified at the configure step.
 
+.. option:: -j[NUM], --jobs[=NUM]
+
+    :default: ``$ncpus`` (the number of CPUs)
+
+    Run ``NUM`` jobs simultaneously when building.
+
+    :option:`--jobs` is ignored when :option:`--semaphore` is present.
+
+.. option:: --semaphore=SEMAPHORE
+
+    :since: 3.12.0.0
+
+    This option causes Cabal to control parallelism by using the specified
+    semaphore.
+
+    GHC 9.8.1 and later can act as a jobserver client, which enables two or more
+    GHC processes running at once to share system resources with each other,
+    communicating via a semaphore.
+
+    The expected use is that the system controlling the build (e.g.
+    ``cabal-install``, ``stack``, ``nix`` or ``buck2``) (a jobserver) creates or
+    obtains a semaphore using the ``semaphore-compat`` library. It then passes
+    the semaphore to jobserver clients in order to control the amount of
+    parallelism. This is done by passing the corresponding semaphore identifier
+    to Cabal via the ``--semaphore`` option.
+
+    For more information, see
+    `semaphore-compat <https://hackage.haskell.org/package/semaphore-compat>`_.
+
 .. _setup-haddock:
 
 runhaskell Setup.hs haddock
@@ -1062,6 +1126,11 @@ This command takes the following options:
     database for searching. This is equivalent to running Haddock_
     with the ``--hoogle`` flag.
 
+.. option:: --html
+
+    Generate Haddock_ documentation in HTML format (the default). This is
+    equivalent to running Haddock_ with the ``--html`` flag.
+
 .. option:: --html-location=url
 
     Specify a template for the location of HTML documentation for
@@ -1079,6 +1148,12 @@ This command takes the following options:
     Here the argument is quoted to prevent substitution by the shell. If
     this option is omitted, the location for each package is obtained
     using the package tool (e.g. ``ghc-pkg``).
+
+.. option:: --contents-location=url
+
+    Specify a template for the location for the contents page. The substitutions
+    (`see listing <#paths-in-the-simple-build-system>`__) are applied to the
+    template to obtain a location for each package.
 
 .. option:: --executables
 
@@ -1107,6 +1182,10 @@ This command takes the following options:
     generate HTML documentation. Each entity shown in the documentation is
     linked to its definition in the colourised code.
 
+.. option:: --quickjump
+
+    Generate an index for interactive navigation of Haddock_ documentation.
+
 .. option:: --hscolour-css=path
 
     The argument *path* denotes a CSS file, which is passed to HsColour_ as in
@@ -1114,6 +1193,16 @@ This command takes the following options:
     ::
 
         $ runhaskell Setup.hs hscolour --css=*path*
+
+.. option:: --for-hackage
+
+    Sets flags to generate Haddock_ documentation that is suitable for upload to
+    Hackage.
+
+    Equivalent to setting :option:`--hoogle`, :option:`--html`,
+    :option:`--html-location` equal to ``/package/$pkg-$version/docs``,
+    :option:`--contents-location` equal to ``/package/$pkg-$version``,
+    :option:`--hyperlink-source`, and :option:`--quickjump`.
 
 .. _setup-hscolour:
 

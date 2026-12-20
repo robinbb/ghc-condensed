@@ -8,6 +8,17 @@ import Distribution.Verbosity
 import System.FilePath
 import System.Exit
 
+-- Cabal 3.17 made the verbosity constants flags, which mkVerbosity turns
+-- into the Verbosity the logging functions take, and withTempDirectory
+-- lost its verbosity argument.
+#if MIN_VERSION_Cabal(3,17,0)
+verbose_ :: Verbosity
+verbose_ = mkVerbosity defaultVerbosityHandles normal
+#else
+verbose_ :: Verbosity
+verbose_ = normal
+#endif
+
 main = defaultMainWithHooks hk
  where
  hk = simpleUserHooks { buildHook = \pd lbi uh bf -> do
@@ -21,10 +32,14 @@ main = defaultMainWithHooks hk
 
 compileCheck :: FilePath -> String -> String -> String -> IO Bool
 compileCheck cc testName message sourceCode = do
+#if MIN_VERSION_Cabal(3,17,0)
+    withTempDirectory "" testName $ \tmpDir -> do
+#else
     withTempDirectory normal "" testName $ \tmpDir -> do
+#endif
         writeFile (tmpDir ++ "/" ++ testName ++ ".c") sourceCode
-        ec <- myRawSystemExitCode normal cc [tmpDir </> testName ++ ".c", "-o", tmpDir ++ "/a","-no-hs-main"]
-        notice normal $ message ++ show (ec == ExitSuccess)
+        ec <- myRawSystemExitCode verbose_ cc [tmpDir </> testName ++ ".c", "-o", tmpDir ++ "/a","-no-hs-main"]
+        notice verbose_ $ message ++ show (ec == ExitSuccess)
         return (ec == ExitSuccess)
 
 addOptions :: [String] -> [String] -> LocalBuildInfo -> LocalBuildInfo

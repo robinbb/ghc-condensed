@@ -5,41 +5,49 @@ import Settings.Builders.Common
 ghcPkgBuilderArgs :: Args
 ghcPkgBuilderArgs = mconcat
     [ builder (GhcPkg Recache) ? do
-        loc <- getPackageDbLoc
-        pkgDb     <- expr $ packageDbPath loc
+        pkgDbs    <- getPackageDbs
         -- Confusingly calls recache rather than init because shake "creates"
         -- the package db by virtue of creating the path to it, so we just recache
         -- to create the package.cache file.
-        mconcat [ use_db pkgDb, arg "recache" ]
+        mconcat [ use_dbs pkgDbs, arg "recache" ]
 
     , builder (GhcPkg Copy) ? do
         verbosity <- expr getVerbosity
-        loc <- getPackageDbLoc
-        pkgDb     <- expr $ packageDbPath loc
-        mconcat [ use_db pkgDb
+        pkgDbs    <- getPackageDbs
+        mconcat [ use_dbs pkgDbs
                 , arg "register"
                 , verbosity < Verbose ? arg "-v0"
                 ]
     , builder (GhcPkg Unregister) ? do
         verbosity <- expr getVerbosity
-        loc <- getPackageDbLoc
-        pkgDb     <- expr $ packageDbPath loc
-        mconcat [ use_db pkgDb
+        pkgDbs    <- getPackageDbs
+        mconcat [ use_dbs pkgDbs
                 , arg "unregister"
                 , arg "--force"
                 , verbosity < Verbose ? arg "-v0"
                 ]
     , builder (GhcPkg Update) ? do
         verbosity <- expr getVerbosity
-        loc <- getPackageDbLoc
-        pkgDb     <- expr $ packageDbPath loc
-        mconcat [ notM stage0 ? use_db pkgDb
+        pkgDbs    <- getPackageDbs
+        mconcat [ notM stage0 ? use_dbs pkgDbs
                 , arg "update"
                 , arg "--force"
                 , verbosity < Verbose ? arg "-v0"
                 , bootPackageDatabaseArgs
                 , arg =<< getInput ] ]
     where
+        getPackageDbs = do
+            pkg <- getPackage
+            loc <- getPackageDbLoc
+            expr $ packageDbsFor pkg loc
+        -- A cabal-install package's own database goes on top of the
+        -- stage's, which the commands below then act on.
+        -- See Note [The cabal-install package database] in "Context".
+        use_dbs dbs = case dbs of
+            db : private -> mconcat
+                [ use_db db
+                , mconcat [ arg ("--package-db=" ++ d) | d <- private ] ]
+            [] -> error "ghcPkgBuilderArgs: no package database"
         use_db db = mconcat
             -- We use ghc-pkg's --global-package-db to manipulate our databases.
             -- We can't use --package-db (at least with stage0's ghc-pkg)

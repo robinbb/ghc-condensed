@@ -1,6 +1,7 @@
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
+{-# LANGUAGE TupleSections #-}
 
 -----------------------------------------------------------------------------
 
@@ -28,6 +29,19 @@
 module Distribution.Simple.Configure
   ( configure
   , configure_setupHooks
+  , computePackageInfo
+  , computePackageInfoFromIndex
+  , configureFinal
+  , runPreConfPackageHook
+  , runPostConfPackageHook
+  , runPreConfComponentHook
+  , configurePackage
+  , PackageInfo (..)
+  , mkProgramDb
+  , finalCheckPackage
+  , configureComponents
+  , mkPromisedDepsSet
+  , combinedConstraints
   , writePersistBuildConfig
   , getConfigStateFile
   , getPersistBuildConfig
@@ -49,6 +63,9 @@ module Distribution.Simple.Configure
   , configCompilerAuxEx
   , configCompilerProgDb
   , computeEffectiveProfiling
+  , adjustBuildOptions
+  , buildOptionsAdjustmentWarnings
+  , adjustBuildOptionsAndWarn
   , ccLdOptionsBuildInfo
   , checkForeignDeps
   , interpretPackageDbFlags
@@ -59,6 +76,7 @@ module Distribution.Simple.Configure
 
 import Control.Monad
 import Distribution.Compat.Prelude
+import Prelude ()
 
 import Distribution.Backpack.Configure
 import Distribution.Backpack.ConfiguredComponent (newPackageDepsBehaviour)
@@ -72,7 +90,7 @@ import Distribution.InstalledPackageInfo (InstalledPackageInfo)
 import qualified Distribution.InstalledPackageInfo as IPI
 import Distribution.Package
 import Distribution.PackageDescription
-import Distribution.PackageDescription.Check hiding (doesFileExist)
+import Distribution.PackageDescription.Check hiding (doesFileExist, listDirectory)
 import Distribution.PackageDescription.Configuration
 import Distribution.PackageDescription.PrettyPrint
 import Distribution.Simple.BuildTarget
@@ -131,10 +149,6 @@ import Data.List
   )
 import qualified Data.List.NonEmpty as NEL
 import qualified Data.Map as Map
-import Distribution.Compat.Directory
-  ( doesPathExist
-  , listDirectory
-  )
 import Distribution.Compat.Environment (lookupEnv)
 import Distribution.Parsec
   ( simpleParsec
@@ -152,7 +166,8 @@ import System.Directory
   ( canonicalizePath
   , createDirectoryIfMissing
   , doesFileExist
-  , removeFile
+  , doesPathExist
+  , listDirectory
   )
 import System.FilePath
   ( isAbsolute
@@ -309,7 +324,7 @@ maybeGetPersistBuildConfig
   -- ^ The @dist@ directory path.
   -> IO (Maybe LocalBuildInfo)
 maybeGetPersistBuildConfig mbWorkDir =
-  liftM (either (const Nothing) Just) . tryGetPersistBuildConfig mbWorkDir
+  fmap (either (const Nothing) Just) . tryGetPersistBuildConfig mbWorkDir
 
 -- | After running configure, output the 'LocalBuildInfo' to the
 -- 'localBuildInfoFile'.
@@ -420,7 +435,7 @@ findDistPref
   -- ^ override \"dist\" prefix
   -> IO (SymbolicPath Pkg (Dir Dist))
 findDistPref defDistPref overrideDistPref = do
-  envDistPref <- liftM parseEnvDistPref (lookupEnv "CABAL_BUILDDIR")
+  envDistPref <- parseEnvDistPref <$> lookupEnv "CABAL_BUILDDIR"
   return $ fromFlagOrDefault defDistPref (mappend envDistPref overrideDistPref)
   where
     parseEnvDistPref env =
@@ -441,111 +456,247 @@ findDistPrefOrDefault
 findDistPrefOrDefault = findDistPref defaultDistPref
 
 -- | Perform the \"@.\/setup configure@\" action.
---  Returns the @.setup-config@ file.
+--
+-- Returns the @LocalBuildInfo@, also writing it to the @setup-config@ file.
 configure
   :: (GenericPackageDescription, HookedBuildInfo)
   -> ConfigFlags
   -> IO LocalBuildInfo
-configure = configure_setupHooks noConfigureHooks
+configure p cfg = do
+  lbi <- configure_setupHooks noConfigureHooks p defaultVerbosityHandles cfg
+  -- Write the 'LocalBuildInfo' to the @setup-config@ file.
+  --
+  -- NB: the shared 'configure_setupHooks'/'configureFinal' functions deliberately
+  -- don't include this logic, as it is the responsibility of each top-level
+  -- configure entry point.
+  let distPref = fromFlag $ configDistPref cfg
+      mbWorkDir = flagToMaybe $ configWorkingDir cfg
+  writePersistBuildConfig mbWorkDir distPref lbi
+  return lbi
 
+-- | Run the @Cabal@ library configure phase.
+--
+-- NB: this function does /not/ persist the resulting 'LocalBuildInfo' to the
+-- @setup-config@ file; that is the responsibility of callers.
 configure_setupHooks
   :: ConfigureHooks
   -> (GenericPackageDescription, HookedBuildInfo)
+  -> VerbosityHandles
   -> ConfigFlags
   -> IO LocalBuildInfo
 configure_setupHooks
-  (ConfigureHooks{preConfPackageHook, postConfPackageHook, preConfComponentHook})
+  confHooks@(ConfigureHooks{preConfPackageHook})
   (g_pkg_descr, hookedBuildInfo)
+  verbHandles
   cfg = do
-    -- Cabal pre-configure
-    let verbosity = fromFlag (configVerbosity cfg)
-        distPref = fromFlag $ configDistPref cfg
-        mbWorkDir = flagToMaybe $ configWorkingDir cfg
-    (lbc0, comp, platform, enabledComps) <- preConfigurePackage cfg g_pkg_descr
+    (lbc0, comp, platform, enabledComps) <- preConfigurePackage verbHandles cfg g_pkg_descr
 
     -- Package-wide pre-configure hook
     lbc1 <-
-      case preConfPackageHook of
-        Nothing -> return lbc0
-        Just pre_conf -> do
-          let programDb0 = LBC.withPrograms lbc0
-              programDb0' = programDb0{unconfiguredProgs = Map.empty}
-              input =
-                SetupHooks.PreConfPackageInputs
-                  { SetupHooks.configFlags = cfg
-                  , SetupHooks.localBuildConfig = lbc0{LBC.withPrograms = programDb0'}
-                  , -- Unconfigured programs are not supplied to the hook,
-                    -- as these cannot be passed over a serialisation boundary
-                    -- (see the "Binary ProgramDb" instance).
-                    SetupHooks.compiler = comp
-                  , SetupHooks.platform = platform
-                  }
-          SetupHooks.PreConfPackageOutputs
-            { SetupHooks.buildOptions = opts1
-            , SetupHooks.extraConfiguredProgs = progs1
-            } <-
-            pre_conf input
-          -- The package-wide pre-configure hook returns BuildOptions that
-          -- overrides the one it was passed in, as well as an update to
-          -- the ProgramDb in the form of new configured programs to add
-          -- to the program database.
-          return $
-            lbc0
-              { LBC.withBuildOptions = opts1
-              , LBC.withPrograms =
-                  updateConfiguredProgs
-                    (`Map.union` progs1)
-                    programDb0
-              }
+      maybe
+        (return lbc0)
+        (runPreConfPackageHook cfg comp platform lbc0)
+        preConfPackageHook
 
     -- Cabal package-wide configure
-    (lbc2, pbd2, pkg_info) <-
-      finalizeAndConfigurePackage cfg lbc1 g_pkg_descr comp platform enabledComps
+    (allConstraints, pkgInfo) <-
+      computePackageInfo verbHandles cfg lbc1 g_pkg_descr comp
+    (packageDbs, pkg_descr0, flags) <-
+      finalizePackageDescription
+        verbHandles
+        cfg
+        g_pkg_descr
+        comp
+        platform
+        enabledComps
+        allConstraints
+        pkgInfo
 
-    -- Package-wide post-configure hook
-    for_ postConfPackageHook $ \postConfPkg -> do
-      let input =
-            SetupHooks.PostConfPackageInputs
-              { SetupHooks.localBuildConfig = lbc2
-              , SetupHooks.packageBuildDescr = pbd2
-              }
-      postConfPkg input
+    configureFinal
+      verbHandles
+      confHooks
+      hookedBuildInfo
+      cfg
+      lbc1
+      (g_pkg_descr, pkg_descr0)
+      flags
+      enabledComps
+      comp
+      platform
+      packageDbs
+      pkgInfo
 
-    -- Per-component pre-configure hook
-    pkg_descr <- do
-      let pkg_descr2 = LBC.localPkgDescr pbd2
-      applyComponentDiffs
-        verbosity
-        ( \c -> for preConfComponentHook $ \computeDiff -> do
-            let input =
-                  SetupHooks.PreConfComponentInputs
-                    { SetupHooks.localBuildConfig = lbc2
-                    , SetupHooks.packageBuildDescr = pbd2
-                    , SetupHooks.component = c
-                    }
-            SetupHooks.PreConfComponentOutputs
-              { SetupHooks.componentDiff = diff
-              } <-
-              computeDiff input
-            return diff
-        )
-        pkg_descr2
-    let pbd3 = pbd2{LBC.localPkgDescr = pkg_descr}
+configureFinal
+  :: VerbosityHandles
+  -> ConfigureHooks
+  -> HookedBuildInfo
+  -> ConfigFlags
+  -> LBC.LocalBuildConfig
+  -> (GenericPackageDescription, PackageDescription)
+  -> FlagAssignment
+  -> ComponentRequestedSpec
+  -> Compiler
+  -> Platform
+  -> PackageDBStack
+  -> PackageInfo
+  -> IO LocalBuildInfo
+configureFinal
+  verbHandles
+  (ConfigureHooks{postConfPackageHook, preConfComponentHook})
+  hookedBuildInfo
+  cfg
+  lbc0
+  (gpkgDescr, pkgDescr0)
+  flags
+  enabledComps
+  comp
+  platform
+  packageDbs
+  pkgInfo@PackageInfo
+    { installedPackageSet = installedPkgSet
+    , promisedDepsSet = promisedDeps
+    } =
+    do
+      let verbosity = mkVerbosity verbHandles (fromFlag (configVerbosity cfg))
 
-    -- Cabal per-component configure
-    externalPkgDeps <- finalCheckPackage g_pkg_descr pbd3 hookedBuildInfo pkg_info
-    lbi <- configureComponents lbc2 pbd3 pkg_info externalPkgDeps
+      -- Apply compiler capability checks to the incoming build options
+      -- (idempotent).
+      lbc1 <- do
+        let opts = LBC.withBuildOptions lbc0
+        opts' <- adjustBuildOptionsAndWarn verbosity comp (LBC.withPrograms lbc0) opts
+        return lbc0{LBC.withBuildOptions = opts'}
 
-    writePersistBuildConfig mbWorkDir distPref lbi
+      -- Cabal package-wide configure
+      (lbc2, pbd2) <-
+        configurePackage verbHandles cfg lbc1 pkgDescr0 flags enabledComps comp platform packageDbs
 
-    return lbi
+      -- Package-wide post-configure hook
+      for_ postConfPackageHook $ runPostConfPackageHook lbc2 pbd2
+
+      -- Per-component pre-configure hooks
+      pkgDescr <- do
+        let pkgDescr2 = LBC.localPkgDescr pbd2
+        applyComponentDiffs
+          verbosity
+          (for preConfComponentHook . runPreConfComponentHook lbc2 pbd2)
+          pkgDescr2
+      let pbd3 = pbd2{LBC.localPkgDescr = pkgDescr}
+
+      -- Cabal per-component configure
+      finalCheckPackage verbHandles gpkgDescr pbd3 hookedBuildInfo
+
+      let
+        use_external_internal_deps =
+          case enabledComps of
+            OneComponentRequestedSpec{} -> True
+            ComponentRequestedSpec{} -> False
+      -- The list of 'InstalledPackageInfo' recording the selected
+      -- dependencies on external packages.
+      --
+      -- Invariant: For any package name, there is at most one package
+      -- in externalPackageDeps which has that name.
+      --
+      -- NB: The dependency selection is global over ALL components
+      -- in the package (similar to how allConstraints and
+      -- requiredDepsMap are global over all components).  In particular,
+      -- if *any* component (post-flag resolution) has an unsatisfiable
+      -- dependency, we will fail.  This can sometimes be undesirable
+      -- for users, see #1786 (benchmark conflicts with executable),
+      --
+      -- In the presence of Backpack, these package dependencies are
+      -- NOT complete: they only ever include the INDEFINITE
+      -- dependencies.  After we apply an instantiation, we'll get
+      -- definite references which constitute extra dependencies.
+      -- (Why not have cabal-install pass these in explicitly?
+      -- For one it's deterministic; for two, we need to associate
+      -- them with renamings which would require a far more complicated
+      -- input scheme than what we have today.)
+      externalPkgDeps <-
+        selectDependencies
+          verbosity
+          use_external_internal_deps
+          pkgInfo
+          pkgDescr
+          enabledComps
+      configureComponents verbHandles lbc2 pbd3 installedPkgSet promisedDeps externalPkgDeps
+
+runPreConfPackageHook
+  :: ConfigFlags
+  -> Compiler
+  -> Platform
+  -> LBC.LocalBuildConfig
+  -> (SetupHooks.PreConfPackageInputs -> IO SetupHooks.PreConfPackageOutputs)
+  -> IO LBC.LocalBuildConfig
+runPreConfPackageHook cfg comp platform lbc0 pre_conf = do
+  let programDb0 = LBC.withPrograms lbc0
+      programDb0' = programDb0{unconfiguredProgs = Map.empty}
+      input =
+        SetupHooks.PreConfPackageInputs
+          { SetupHooks.configFlags = cfg
+          , SetupHooks.localBuildConfig = lbc0{LBC.withPrograms = programDb0'}
+          , -- Unconfigured programs are not supplied to the hook,
+            -- as these cannot be passed over a serialisation boundary
+            -- (see the "Binary ProgramDb" instance).
+            SetupHooks.compiler = comp
+          , SetupHooks.platform = platform
+          }
+  SetupHooks.PreConfPackageOutputs
+    { SetupHooks.buildOptions = opts1
+    , SetupHooks.extraConfiguredProgs = progs1
+    } <-
+    pre_conf input
+  -- The package-wide pre-configure hook returns a 'BuildOptions' that
+  -- overrides the one it was passed in, as well as an update to
+  -- the 'ProgramDb' in the form of new configured programs to add
+  -- to the program database.
+  return $
+    lbc0
+      { LBC.withBuildOptions = opts1
+      , LBC.withPrograms =
+          updateConfiguredProgs
+            (`Map.union` progs1)
+            programDb0
+      }
+
+runPostConfPackageHook
+  :: LBC.LocalBuildConfig
+  -> LBC.PackageBuildDescr
+  -> (SetupHooks.PostConfPackageInputs -> IO ())
+  -> IO ()
+runPostConfPackageHook lbc2 pbd2 postConfPkg =
+  let input =
+        SetupHooks.PostConfPackageInputs
+          { SetupHooks.localBuildConfig = lbc2
+          , SetupHooks.packageBuildDescr = pbd2
+          }
+   in postConfPkg input
+
+runPreConfComponentHook
+  :: LBC.LocalBuildConfig
+  -> LBC.PackageBuildDescr
+  -> Component
+  -> (SetupHooks.PreConfComponentInputs -> IO SetupHooks.PreConfComponentOutputs)
+  -> IO SetupHooks.ComponentDiff
+runPreConfComponentHook lbc pbd c hook = do
+  let input =
+        SetupHooks.PreConfComponentInputs
+          { SetupHooks.localBuildConfig = lbc
+          , SetupHooks.packageBuildDescr = pbd
+          , SetupHooks.component = c
+          }
+  SetupHooks.PreConfComponentOutputs
+    { SetupHooks.componentDiff = diff
+    } <-
+    hook input
+  return diff
 
 preConfigurePackage
-  :: ConfigFlags
+  :: VerbosityHandles
+  -> ConfigFlags
   -> GenericPackageDescription
   -> IO (LBC.LocalBuildConfig, Compiler, Platform, ComponentRequestedSpec)
-preConfigurePackage cfg g_pkg_descr = do
-  let verbosity = fromFlag $ configVerbosity cfg
+preConfigurePackage verbHandles cfg g_pkg_descr = do
+  let verbosity = mkVerbosity verbHandles (fromFlag $ configVerbosity cfg)
 
   -- Determine the component we are configuring, if a user specified
   -- one on the command line.  We use a fake, flattened version of
@@ -580,9 +731,8 @@ preConfigurePackage cfg g_pkg_descr = do
 
   -- Make a data structure describing what components are enabled.
   let enabled :: ComponentRequestedSpec
-      enabled = case mb_cname of
-        Just cname -> OneComponentRequestedSpec cname
-        Nothing ->
+      enabled =
+        maybe
           ComponentRequestedSpec
             { -- The flag name (@--enable-tests@) is a
               -- little bit of a misnomer, because
@@ -592,9 +742,10 @@ preConfigurePackage cfg g_pkg_descr = do
               -- @buildable: False@ might make it
               -- not possible to enable.
               testsRequested = fromFlag (configTests cfg)
-            , benchmarksRequested =
-                fromFlag (configBenchmarks cfg)
+            , benchmarksRequested = fromFlag (configBenchmarks cfg)
             }
+          OneComponentRequestedSpec
+          mb_cname
   -- Some sanity checks related to enabling components.
   when
     ( isJust mb_cname
@@ -605,7 +756,7 @@ preConfigurePackage cfg g_pkg_descr = do
   checkDeprecatedFlags verbosity cfg
   checkExactConfiguration verbosity g_pkg_descr cfg
 
-  programDbPre <- mkProgramDb cfg (configPrograms cfg)
+  programDbPre <- mkProgramDb verbHandles cfg (configPrograms cfg)
   -- comp:            the compiler we're building with
   -- compPlatform:    the platform we're building for
   -- programDb:  location and args of all programs we're
@@ -619,7 +770,7 @@ preConfigurePackage cfg g_pkg_descr = do
       (flagToMaybe (configHcPath cfg))
       (flagToMaybe (configHcPkg cfg))
       programDbPre
-      (lessVerbose verbosity)
+      (modifyVerbosityFlags lessVerbose verbosity)
 
   -- Where to build the package
   let builddir :: SymbolicPath Pkg (Dir Build) -- e.g. dist/build
@@ -628,74 +779,42 @@ preConfigurePackage cfg g_pkg_descr = do
   -- NB: create this directory now so that all configure hooks get
   -- to see it. (In practice, the Configure build-type needs it before
   -- the postConfPackageHook runs.)
-  createDirectoryIfMissingVerbose (lessVerbose verbosity) True $
+  createDirectoryIfMissingVerbose (modifyVerbosityFlags lessVerbose verbosity) True $
     interpretSymbolicPath mbWorkDir builddir
 
-  lbc <- computeLocalBuildConfig cfg comp programDb00
+  lbc <- computeLocalBuildConfig verbHandles cfg comp programDb00
   return (lbc, comp, compPlatform, enabled)
 
 computeLocalBuildConfig
-  :: ConfigFlags
+  :: VerbosityHandles
+  -> ConfigFlags
   -> Compiler
   -> ProgramDb
   -> IO LBC.LocalBuildConfig
-computeLocalBuildConfig cfg comp programDb = do
+computeLocalBuildConfig verbHandles cfg comp programDb = do
   let common = configCommonFlags cfg
-      verbosity = fromFlag $ setupVerbosity common
-  -- Decide if we're going to compile with split sections.
-  split_sections :: Bool <-
-    if not (fromFlag $ configSplitSections cfg)
-      then return False
-      else case compilerFlavor comp of
-        GHC
-          | compilerVersion comp >= mkVersion [8, 0] ->
-              return True
-        GHCJS ->
-          return True
-        _ -> do
-          warn
-            verbosity
-            ( "this compiler does not support "
-                ++ "--enable-split-sections; ignoring"
-            )
-          return False
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+  rawBuildOptions <- buildOptionsFromConfigFlags verbosity cfg comp
+  buildOptions <- adjustBuildOptionsAndWarn verbosity comp programDb rawBuildOptions
+  return $
+    LBC.LocalBuildConfig
+      { extraConfigArgs = []
+      , -- Currently configure does not
+        -- take extra args, but if it
+        -- did they would go here.
+        withPrograms = programDb
+      , withBuildOptions = buildOptions
+      }
 
-  -- Decide if we're going to compile with split objects.
-  split_objs :: Bool <-
-    if not (fromFlag $ configSplitObjs cfg)
-      then return False
-      else case compilerFlavor comp of
-        _ | split_sections ->
-          do
-            warn
-              verbosity
-              ( "--enable-split-sections and "
-                  ++ "--enable-split-objs are mutually "
-                  ++ "exclusive; ignoring the latter"
-              )
-            return False
-        GHC ->
-          return True
-        GHCJS ->
-          return True
-        _ -> do
-          warn
-            verbosity
-            ( "this compiler does not support "
-                ++ "--enable-split-objs; ignoring"
-            )
-          return False
-
-  -- Basically yes/no/unknown.
-  let linkerSupportsRelocations :: Maybe Bool
-      linkerSupportsRelocations =
-        case lookupProgramByName "ld" programDb of
-          Nothing -> Nothing
-          Just ld ->
-            case Map.lookup "Supports relocatable output" $ programProperties ld of
-              Just "YES" -> Just True
-              Just "NO" -> Just False
-              _other -> Nothing
+-- | Compute a default 'LBC.BuildOptions' from 'ConfigFlags', applying
+-- compiler-specific defaults but without compiler capability checks
+-- (see 'adjustBuildOptionsAndWarn' for that).
+buildOptionsFromConfigFlags
+  :: Verbosity
+  -> ConfigFlags
+  -> Compiler
+  -> IO LBC.BuildOptions
+buildOptionsFromConfigFlags verbosity cfg comp = do
   let ghciLibByDefault =
         case compilerId comp of
           CompilerId GHC _ ->
@@ -707,21 +826,10 @@ computeLocalBuildConfig cfg comp programDb = do
             -- rely on them. By the time that bug was fixed, ghci had
             -- been changed to read shared libraries instead of archive
             -- files (see next code block).
-            not (GHC.compilerBuildWay comp `elem` [DynWay, ProfDynWay])
+            GHC.compilerBuildWay comp `notElem` [DynWay, ProfDynWay]
           CompilerId GHCJS _ ->
             not (GHCJS.isDynamic comp)
           _ -> False
-
-  withGHCiLib_ <-
-    case fromFlagOrDefault ghciLibByDefault (configGHCiLib cfg) of
-      -- NOTE: If linkerSupportsRelocations is Nothing this may still fail if the
-      -- linker does not support -r.
-      True | not (fromMaybe True linkerSupportsRelocations) -> do
-        warn verbosity $
-          "--enable-library-for-ghci is not supported with the current"
-            ++ "  linker; ignoring..."
-        return False
-      v -> return v
 
   let sharedLibsByDefault
         | fromFlag (configDynExe cfg) =
@@ -747,6 +855,10 @@ computeLocalBuildConfig cfg comp programDb = do
         -- build a static library (all dependent libraries rolled
         -- into a huge .a archive) via GHCs -staticlib flag.
         fromFlagOrDefault False $ configStaticLib cfg
+
+      -- See doc/internal/bytecode-libraries.md for the end-to-end story.
+      withBytecodeLib_ =
+        fromFlagOrDefault False $ configBytecodeLib cfg
 
       withDynExe_ = fromFlag $ configDynExe cfg
 
@@ -775,75 +887,191 @@ computeLocalBuildConfig cfg comp programDb = do
   strip_lib <- strip_libexe "library" configStripLibs
   strip_exe <- strip_libexe "executable" configStripExes
 
-  let buildOptions =
-        setCoverage . setProfiling $
-          LBC.BuildOptions
-            { withVanillaLib = fromFlag $ configVanillaLib cfg
-            , withSharedLib = withSharedLib_
-            , withStaticLib = withStaticLib_
-            , withDynExe = withDynExe_
-            , withFullyStaticExe = withFullyStaticExe_
-            , withProfLib = False
-            , withProfLibShared = False
-            , withProfLibDetail = ProfDetailNone
-            , withProfExe = False
-            , withProfExeDetail = ProfDetailNone
-            , withOptimization = fromFlag $ configOptimization cfg
-            , withDebugInfo = fromFlag $ configDebugInfo cfg
-            , withGHCiLib = withGHCiLib_
-            , splitSections = split_sections
-            , splitObjs = split_objs
-            , stripExes = strip_exe
-            , stripLibs = strip_lib
-            , exeCoverage = False
-            , libCoverage = False
-            , relocatable = fromFlagOrDefault False $ configRelocatable cfg
-            }
-
-  -- Dynamic executable, but no shared vanilla libraries
-  when (LBC.withDynExe buildOptions && not (LBC.withProfExe buildOptions) && not (LBC.withSharedLib buildOptions)) $
-    warn verbosity $
-      "Executables will use dynamic linking, but a shared library "
-        ++ "is not being built. Linking will fail if any executables "
-        ++ "depend on the library."
-
-  -- Profiled dynamic executable, but no shared profiling libraries
-  when (LBC.withDynExe buildOptions && LBC.withProfExe buildOptions && not (LBC.withProfLibShared buildOptions)) $
-    warn verbosity $
-      "Executables will use profiled dynamic linking, but a profiled shared library "
-        ++ "is not being built. Linking will fail if any executables "
-        ++ "depend on the library."
-
   return $
-    LBC.LocalBuildConfig
-      { extraConfigArgs = [] -- Currently configure does not
-      -- take extra args, but if it
-      -- did they would go here.
-      , withPrograms = programDb
-      , withBuildOptions = buildOptions
-      }
+    setCoverage . setProfiling $
+      LBC.BuildOptions
+        { withVanillaLib = fromFlag $ configVanillaLib cfg
+        , withSharedLib = withSharedLib_
+        , withStaticLib = withStaticLib_
+        , withBytecodeLib = withBytecodeLib_
+        , withDynExe = withDynExe_
+        , withFullyStaticExe = withFullyStaticExe_
+        , withProfLib = False
+        , withProfLibShared = False
+        , withProfLibDetail = ProfDetailNone
+        , withProfExe = False
+        , withProfExeDetail = ProfDetailNone
+        , withOptimization = fromFlag $ configOptimization cfg
+        , withDebugInfo = fromFlag $ configDebugInfo cfg
+        , withGHCiLib = fromFlagOrDefault ghciLibByDefault (configGHCiLib cfg)
+        , splitSections = fromFlagOrDefault False $ configSplitSections cfg
+        , splitObjs = fromFlagOrDefault False $ configSplitObjs cfg
+        , stripExes = strip_exe
+        , stripLibs = strip_lib
+        , exeCoverage = False
+        , libCoverage = False
+        , relocatable = fromFlagOrDefault False $ configRelocatable cfg
+        }
+
+-- | Adjust 'LBC.BuildOptions' to be compatible with the given 'Compiler' and
+-- 'ProgramDb'.
+--
+-- See also 'adjustBuildOptionsAndWarn', which additionally informs the user
+-- of unavailable requested features via warning messages.
+adjustBuildOptions :: Compiler -> ProgramDb -> LBC.BuildOptions -> LBC.BuildOptions
+adjustBuildOptions comp programDb opts =
+  opts
+    { LBC.splitSections = splitSec
+    , LBC.splitObjs = splitObj
+    , LBC.withGHCiLib = ghciLib
+    , LBC.withBytecodeLib = bytecodeLib
+    , LBC.exeCoverage = exeCov
+    , LBC.libCoverage = libCov
+    }
+  where
+    splitSec
+      | not (LBC.splitSections opts) = False
+      | GHC <- compilerFlavor comp
+      , compilerVersion comp >= mkVersion [8, 0] =
+          True
+      | GHCJS <- compilerFlavor comp = True
+      | otherwise = False -- not supported by this compiler
+    splitObj
+      | not (LBC.splitObjs opts) = False
+      | splitSec = False -- mutually exclusive with split-sections
+      | GHC <- compilerFlavor comp = True
+      | GHCJS <- compilerFlavor comp = True
+      | otherwise = False -- not supported by this compiler
+    linkerSupportsRelocations :: Maybe Bool
+    linkerSupportsRelocations =
+      case lookupProgramByName "ld" programDb of
+        Nothing -> Nothing
+        Just ld ->
+          case Map.lookup "Supports relocatable output" $ programProperties ld of
+            Just "YES" -> Just True
+            Just "NO" -> Just False
+            _other -> Nothing
+
+    ghciLib
+      | LBC.withGHCiLib opts
+      , not (fromMaybe True linkerSupportsRelocations) =
+          False
+      | otherwise = LBC.withGHCiLib opts
+
+    bytecodeLib
+      | LBC.withBytecodeLib opts
+      , not (bytecodeArtifactsSupported comp) =
+          False
+      | otherwise = LBC.withBytecodeLib opts
+
+    exeCov
+      | LBC.exeCoverage opts, not (coverageSupported comp) = False
+      | otherwise = LBC.exeCoverage opts
+
+    libCov
+      | LBC.libCoverage opts, not (coverageSupported comp) = False
+      | otherwise = LBC.libCoverage opts
+
+-- | Warnings to emit after downgrading 'LBC.BuildOptions' when the
+-- compiler (or another toolchain program) doesn't support a requested feature.
+buildOptionsAdjustmentWarnings
+  :: Compiler
+  -> LBC.BuildOptions
+  -- ^ original options
+  -> LBC.BuildOptions
+  -- ^ adjusted options (result of 'adjustBuildOptions')
+  -> [String]
+buildOptionsAdjustmentWarnings comp opts0 opts1 =
+  [ "This compiler does not support bytecode libraries; ignoring --enable-library-bytecode"
+  | LBC.withBytecodeLib opts0
+  , not (LBC.withBytecodeLib opts1)
+  ]
+    ++ [ "this compiler does not support --enable-split-sections; ignoring"
+       | LBC.splitSections opts0
+       , not (LBC.splitSections opts1)
+       ]
+    ++ [ if LBC.splitSections opts1
+        then
+          "--enable-split-sections and --enable-split-objs are mutually "
+            ++ "exclusive; ignoring the latter"
+        else "this compiler does not support --enable-split-objs; ignoring"
+       | LBC.splitObjs opts0
+       , not (LBC.splitObjs opts1)
+       ]
+    ++ [ "--enable-library-for-ghci is not supported with the current"
+        ++ "  linker; ignoring..."
+       | LBC.withGHCiLib opts0
+       , not (LBC.withGHCiLib opts1)
+       ]
+    ++ [ "The compiler "
+        ++ showCompilerId comp
+        ++ " does not support "
+        ++ "program coverage. Program coverage has been disabled."
+       | LBC.exeCoverage opts0
+       , not (LBC.exeCoverage opts1)
+       ]
+
+-- | Like 'adjustBuildOptions', but includes warnings for downgraded
+-- build options.
+adjustBuildOptionsAndWarn
+  :: Verbosity
+  -> Compiler
+  -> ProgramDb
+  -> LBC.BuildOptions
+  -> IO LBC.BuildOptions
+adjustBuildOptionsAndWarn verbosity comp programDb opts0 = do
+  let opts1 = adjustBuildOptions comp programDb opts0
+  mapM_ (warn verbosity) (buildOptionsAdjustmentWarnings comp opts0 opts1)
+
+  -- Also warn for any inconsistencies found in BuildOptions.
+  when
+    ( LBC.withDynExe opts1
+        && not (LBC.withProfExe opts1)
+        && not (LBC.withSharedLib opts1)
+    )
+    $ warn verbosity
+    $ "Executables will use dynamic linking, but a shared library "
+      ++ "is not being built. Linking will fail if any executables "
+      ++ "depend on the library."
+  when
+    ( LBC.withDynExe opts1
+        && LBC.withProfExe opts1
+        && not (LBC.withProfLibShared opts1)
+    )
+    $ warn verbosity
+    $ "Executables will use profiled dynamic linking, but a profiled shared library "
+      ++ "is not being built. Linking will fail if any executables "
+      ++ "depend on the library."
+  return opts1
 
 data PackageInfo = PackageInfo
   { internalPackageSet :: Set LibraryName
+  -- ^ Libraries internal to the package
   , promisedDepsSet :: Map (PackageName, ComponentName) PromisedComponent
+  -- ^ Collection of components that are promised, i.e. are not installed already.
+  --
+  -- See 'PromisedDependency' for more details.
   , installedPackageSet :: InstalledPackageIndex
+  -- ^ Installed packages
   , requiredDepsMap :: Map (PackageName, ComponentName) InstalledPackageInfo
+  -- ^ Packages for which we have been given specific deps to use
   }
 
 configurePackage
-  :: ConfigFlags
+  :: VerbosityHandles
+  -> ConfigFlags
   -> LBC.LocalBuildConfig
   -> PackageDescription
   -> FlagAssignment
   -> ComponentRequestedSpec
   -> Compiler
   -> Platform
-  -> ProgramDb
   -> PackageDBStack
   -> IO (LBC.LocalBuildConfig, LBC.PackageBuildDescr)
-configurePackage cfg lbc0 pkg_descr00 flags enabled comp platform programDb0 packageDbs = do
+configurePackage verbHandles cfg lbc0 pkg_descr00 flags enabled comp platform packageDbs = do
   let common = configCommonFlags cfg
-      verbosity = fromFlag $ setupVerbosity common
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+      programDb0 = LBC.withPrograms lbc0
 
       -- add extra include/lib dirs as specified in cfg
       pkg_descr0 = addExtraIncludeLibDirsFromConfigFlags pkg_descr00 cfg
@@ -879,12 +1107,12 @@ configurePackage cfg lbc0 pkg_descr00 flags enabled comp platform programDb0 pac
             let unknownBuildTools =
                   [ buildTool
                   | buildTool <- buildTools bi
-                  , Nothing == desugarBuildTool pkg_descr0 buildTool
+                  , isNothing (desugarBuildTool pkg_descr0 buildTool)
                   ]
             externBuildToolDeps ++ unknownBuildTools
 
   programDb1 <-
-    configureAllKnownPrograms (lessVerbose verbosity) programDb0
+    configureAllKnownPrograms (modifyVerbosityFlags lessVerbose verbosity) programDb0
       >>= configureRequiredPrograms verbosity requiredBuildTools
 
   (pkg_descr2, programDb2) <-
@@ -903,7 +1131,7 @@ configurePackage cfg lbc0 pkg_descr00 flags enabled comp platform programDb0 pac
     defaultInstallDirs'
       use_external_internal_deps
       (compilerFlavor comp)
-      (fromFlag (configUserInstall cfg))
+      (fromFlagOrDefault True (configUserInstall cfg))
       (hasLibs pkg_descr2)
   let
     installDirs =
@@ -932,17 +1160,16 @@ configurePackage cfg lbc0 pkg_descr00 flags enabled comp platform programDb0 pac
 
   return (lbc, pbd)
 
-finalizeAndConfigurePackage
-  :: ConfigFlags
+computePackageInfo
+  :: VerbosityHandles
+  -> ConfigFlags
   -> LBC.LocalBuildConfig
   -> GenericPackageDescription
   -> Compiler
-  -> Platform
-  -> ComponentRequestedSpec
-  -> IO (LBC.LocalBuildConfig, LBC.PackageBuildDescr, PackageInfo)
-finalizeAndConfigurePackage cfg lbc0 g_pkg_descr comp platform enabled = do
+  -> IO ([PackageVersionConstraint], PackageInfo)
+computePackageInfo verbHandles cfg lbc0 g_pkg_descr comp = do
   let common = configCommonFlags cfg
-      verbosity = fromFlag $ setupVerbosity common
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
       mbWorkDir = flagToMaybe $ setupWorkingDir common
 
   let programDb0 = LBC.withPrograms lbc0
@@ -950,21 +1177,33 @@ finalizeAndConfigurePackage cfg lbc0 g_pkg_descr comp platform enabled = do
       packageDbs :: PackageDBStack
       packageDbs =
         interpretPackageDbFlags
-          (fromFlag (configUserInstall cfg))
+          (fromFlagOrDefault True (configUserInstall cfg))
           (configPackageDBs cfg)
 
   -- The InstalledPackageIndex of all installed packages
   installedPackageSet :: InstalledPackageIndex <-
     getInstalledPackages
-      (lessVerbose verbosity)
+      (modifyVerbosityFlags lessVerbose verbosity)
       comp
       mbWorkDir
       packageDbs
       programDb0
+  computePackageInfoFromIndex verbHandles cfg g_pkg_descr installedPackageSet
 
-  -- The set of package names which are "shadowed" by internal
-  -- packages, and which component they map to
-  let internalPackageSet :: Set LibraryName
+-- | Like 'computePackageInfo' but takes a given 'InstalledPackageIndex'
+-- instead of needing to query the @hc-pkg@ program to obtain it.
+computePackageInfoFromIndex
+  :: VerbosityHandles
+  -> ConfigFlags
+  -> GenericPackageDescription
+  -> InstalledPackageIndex
+  -> IO ([PackageVersionConstraint], PackageInfo)
+computePackageInfoFromIndex verbHandles cfg g_pkg_descr installedPackageSet = do
+  let common = configCommonFlags cfg
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+      -- The set of package names which are "shadowed" by internal
+      -- packages, and which component they map to
+      internalPackageSet :: Set LibraryName
       internalPackageSet = getInternalLibraries g_pkg_descr
 
   -- Some sanity checks related to dynamic/static linking.
@@ -995,13 +1234,36 @@ finalizeAndConfigurePackage cfg lbc0 g_pkg_descr comp platform enabled = do
 
   let
     promisedDepsSet = mkPromisedDepsSet (configPromisedDependencies cfg)
-    pkg_info =
-      PackageInfo
+  return
+    ( allConstraints
+    , PackageInfo
         { internalPackageSet
         , promisedDepsSet
         , installedPackageSet
         , requiredDepsMap
         }
+    )
+
+finalizePackageDescription
+  :: VerbosityHandles
+  -> ConfigFlags
+  -> GenericPackageDescription
+  -> Compiler
+  -> Platform
+  -> ComponentRequestedSpec
+  -> [PackageVersionConstraint]
+  -> PackageInfo
+  -> IO (PackageDBStack, PackageDescription, FlagAssignment)
+finalizePackageDescription verbHandles cfg g_pkg_descr comp platform enabled allConstraints pkgInfo = do
+  let common = configCommonFlags cfg
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
+
+  -- What package database(s) to use
+  let packageDbs :: PackageDBStack
+      packageDbs =
+        interpretPackageDbFlags
+          (fromFlagOrDefault True (configUserInstall cfg))
+          (configPackageDBs cfg)
 
   -- pkg_descr:   The resolved package description, that does not contain any
   --              conditionals, because we have an assignment for
@@ -1024,7 +1286,7 @@ finalizeAndConfigurePackage cfg lbc0 g_pkg_descr comp platform enabled = do
   ( pkg_descr0 :: PackageDescription
     , flags :: FlagAssignment
     ) <-
-    configureFinalizedPackage
+    finalizePackageDescription2
       verbosity
       cfg
       enabled
@@ -1034,27 +1296,12 @@ finalizeAndConfigurePackage cfg lbc0 g_pkg_descr comp platform enabled = do
           (fromFlagOrDefault False (configExactConfiguration cfg))
           (fromFlagOrDefault False (configAllowDependingOnPrivateLibs cfg))
           (packageName g_pkg_descr)
-          installedPackageSet
-          internalPackageSet
-          promisedDepsSet
-          requiredDepsMap
+          pkgInfo
       )
       comp
       platform
       g_pkg_descr
-
-  (lbc, pbd) <-
-    configurePackage
-      cfg
-      lbc0
-      pkg_descr0
-      flags
-      enabled
-      comp
-      platform
-      programDb0
-      packageDbs
-  return (lbc, pbd, pkg_info)
+  return (packageDbs, pkg_descr0, flags)
 
 addExtraIncludeLibDirsFromConfigFlags
   :: PackageDescription -> ConfigFlags -> PackageDescription
@@ -1106,12 +1353,13 @@ addExtraIncludeLibDirsFromConfigFlags pkg_descr cfg =
         }
 
 finalCheckPackage
-  :: GenericPackageDescription
+  :: VerbosityHandles
+  -> GenericPackageDescription
   -> LBC.PackageBuildDescr
   -> HookedBuildInfo
-  -> PackageInfo
-  -> IO ([PreExistingComponent], [ConfiguredPromisedComponent])
+  -> IO ()
 finalCheckPackage
+  verbHandles
   g_pkg_descr
   ( LBC.PackageBuildDescr
       { configFlags = cfg
@@ -1121,16 +1369,11 @@ finalCheckPackage
       , componentEnabledSpec = enabled
       }
     )
-  hookedBuildInfo
-  (PackageInfo{internalPackageSet, promisedDepsSet, installedPackageSet, requiredDepsMap}) =
+  hookedBuildInfo =
     do
       let common = configCommonFlags cfg
-          verbosity = fromFlag $ setupVerbosity common
+          verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
           cabalFileDir = packageRoot common
-          use_external_internal_deps =
-            case enabled of
-              OneComponentRequestedSpec{} -> True
-              ComponentRequestedSpec{} -> False
 
       checkCompilerProblems verbosity comp pkg_descr enabled
       checkPackageProblems
@@ -1146,70 +1389,39 @@ finalCheckPackage
       -- Check languages and extensions
       -- TODO: Move this into a helper function.
       let langlist =
-            nub $
-              catMaybes $
-                map
-                  defaultLanguage
-                  (enabledBuildInfos pkg_descr enabled)
+            ordNub $
+              mapMaybe defaultLanguage (enabledBuildInfos pkg_descr enabled)
       let langs = unsupportedLanguages comp langlist
-      when (not (null langs)) $
+      unless (null langs) $
         dieWithException verbosity $
-          UnsupportedLanguages (packageId g_pkg_descr) (compilerId comp) (map prettyShow langs)
+          UnsupportedLanguages (packageId pkg_descr) (compilerId comp) (map prettyShow langs)
       let extlist =
-            nub $
+            ordNub $
               concatMap
                 allExtensions
                 (enabledBuildInfos pkg_descr enabled)
       let exts = unsupportedExtensions comp extlist
-      when (not (null exts)) $
+      unless (null exts) $
         dieWithException verbosity $
-          UnsupportedLanguageExtension (packageId g_pkg_descr) (compilerId comp) (map prettyShow exts)
+          UnsupportedLanguageExtension (packageId pkg_descr) (compilerId comp) (map prettyShow exts)
 
       -- Check foreign library build requirements
       let flibs = [flib | CFLib flib <- enabledComponents pkg_descr enabled]
       let unsupportedFLibs = unsupportedForeignLibs comp compPlatform flibs
-      when (not (null unsupportedFLibs)) $
+      unless (null unsupportedFLibs) $
         dieWithException verbosity $
           CantFindForeignLibraries unsupportedFLibs
 
-      -- The list of 'InstalledPackageInfo' recording the selected
-      -- dependencies on external packages.
-      --
-      -- Invariant: For any package name, there is at most one package
-      -- in externalPackageDeps which has that name.
-      --
-      -- NB: The dependency selection is global over ALL components
-      -- in the package (similar to how allConstraints and
-      -- requiredDepsMap are global over all components).  In particular,
-      -- if *any* component (post-flag resolution) has an unsatisfiable
-      -- dependency, we will fail.  This can sometimes be undesirable
-      -- for users, see #1786 (benchmark conflicts with executable),
-      --
-      -- In the presence of Backpack, these package dependencies are
-      -- NOT complete: they only ever include the INDEFINITE
-      -- dependencies.  After we apply an instantiation, we'll get
-      -- definite references which constitute extra dependencies.
-      -- (Why not have cabal-install pass these in explicitly?
-      -- For one it's deterministic; for two, we need to associate
-      -- them with renamings which would require a far more complicated
-      -- input scheme than what we have today.)
-      configureDependencies
-        verbosity
-        use_external_internal_deps
-        internalPackageSet
-        promisedDepsSet
-        installedPackageSet
-        requiredDepsMap
-        pkg_descr
-        enabled
-
 configureComponents
-  :: LBC.LocalBuildConfig
+  :: VerbosityHandles
+  -> LBC.LocalBuildConfig
   -> LBC.PackageBuildDescr
-  -> PackageInfo
+  -> InstalledPackageIndex
+  -> Map (PackageName, ComponentName) PromisedComponent
   -> ([PreExistingComponent], [ConfiguredPromisedComponent])
   -> IO LocalBuildInfo
 configureComponents
+  verbHandles
   lbc@(LBC.LocalBuildConfig{withPrograms = programDb})
   pbd0@( LBC.PackageBuildDescr
           { configFlags = cfg
@@ -1218,11 +1430,12 @@ configureComponents
           , componentEnabledSpec = enabled
           }
         )
-  (PackageInfo{promisedDepsSet, installedPackageSet})
+  installedPackageSet
+  promisedDepsSet
   externalPkgDeps =
     do
       let common = configCommonFlags cfg
-          verbosity = fromFlag $ setupVerbosity common
+          verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
           use_external_internal_deps =
             case enabled of
               OneComponentRequestedSpec{} -> True
@@ -1358,6 +1571,7 @@ configureComponents
       dirinfo "Executables" (bindir dirs) (bindir relative)
       dirinfo "Libraries" (libdir dirs) (libdir relative)
       dirinfo "Dynamic Libraries" (dynlibdir dirs) (dynlibdir relative)
+      dirinfo "Bytecode Libraries" (bytecodelibdir dirs) (bytecodelibdir relative)
       dirinfo "Private executables" (libexecdir dirs) (libexecdir relative)
       dirinfo "Data files" (datadir dirs) (datadir relative)
       dirinfo "Documentation" (docdir dirs) (docdir relative)
@@ -1376,16 +1590,17 @@ mkPromisedDepsSet comps = Map.fromList [((packageName pn, CLibName ln), p) | p@(
 -- | Adds the extra program paths from the flags provided to @configure@ as
 -- well as specified locations for certain known programs and their default
 -- arguments.
-mkProgramDb :: ConfigFlags -> ProgramDb -> IO ProgramDb
-mkProgramDb cfg initialProgramDb = do
+mkProgramDb :: VerbosityHandles -> ConfigFlags -> ProgramDb -> IO ProgramDb
+mkProgramDb verbHandles cfg initialProgramDb = do
   programDb <-
     modifyProgramSearchPath (getProgramSearchPath initialProgramDb ++) -- We need to have the paths to programs installed by build-tool-depends before all other paths
-      <$> prependProgramSearchPath (fromFlagOrDefault normal (configVerbosity cfg)) searchpath [] initialProgramDb
+      <$> prependProgramSearchPath verbosity searchpath [] initialProgramDb
   pure
     . userSpecifyArgss (configProgramArgs cfg)
     . userSpecifyPaths (configProgramPaths cfg)
     $ programDb
   where
+    verbosity = mkVerbosity verbHandles $ fromFlagOrDefault normal (configVerbosity cfg)
     searchpath = fromNubList (configProgramPathExtra cfg)
 
 -- Note. We try as much as possible to _prepend_ rather than postpend the extra-prog-path
@@ -1438,7 +1653,7 @@ checkExactConfiguration verbosity pkg_descr0 cfg =
     let cmdlineFlags = map fst (unFlagAssignment (configConfigurationsFlags cfg))
         allFlags = map flagName . genPackageFlags $ pkg_descr0
         diffFlags = allFlags \\ cmdlineFlags
-    when (not . null $ diffFlags) $
+    unless (null diffFlags) $
       dieWithException verbosity $
         FlagsNotSpecified diffFlags
 
@@ -1470,23 +1685,19 @@ dependencySatisfiable
   -> Bool
   -- ^ allow depending on private libs?
   -> PackageName
-  -> InstalledPackageIndex
-  -- ^ installed set
-  -> Set LibraryName
-  -- ^ library components
-  -> Map (PackageName, ComponentName) PromisedComponent
-  -> Map (PackageName, ComponentName) InstalledPackageInfo
-  -- ^ required dependencies
+  -> PackageInfo
   -> (Dependency -> DependencySatisfaction)
 dependencySatisfiable
   use_external_internal_deps
   exact_config
   allow_private_deps
   pn
-  installedPackageSet
-  packageLibraries
-  promisedDeps
-  requiredDepsMap
+  PackageInfo
+    { internalPackageSet = packageLibraries
+    , promisedDepsSet = promisedDeps
+    , installedPackageSet
+    , requiredDepsMap
+    }
   (Dependency depName vr sublibs)
     | exact_config =
         -- When we're given '--exact-configuration', we assume that all
@@ -1535,12 +1746,12 @@ dependencySatisfiable
          in if null $ PackageIndex.matchingDependencies vr allVersions
               then
                 if null eligibleVersions
-                  then Unsatisfied $ MissingPackage
+                  then Unsatisfied MissingPackage
                   else Unsatisfied $ WrongVersion eligibleVersions
               else Satisfied
 
       internalDepSatisfiable =
-        let missingLibraries = (NES.toSet sublibs) `Set.difference` packageLibraries
+        let missingLibraries = NES.toSet sublibs `Set.difference` packageLibraries
          in case nonEmpty $ Set.toList missingLibraries of
               Nothing -> Satisfied
               Just missingLibraries' -> Unsatisfied $ MissingLibrary missingLibraries'
@@ -1581,7 +1792,7 @@ dependencySatisfiable
 -- | Finalize a generic package description.
 --
 -- The workhorse is 'finalizePD'.
-configureFinalizedPackage
+finalizePackageDescription2
   :: Verbosity
   -> ConfigFlags
   -> ComponentRequestedSpec
@@ -1593,7 +1804,7 @@ configureFinalizedPackage
   -> Platform
   -> GenericPackageDescription
   -> IO (PackageDescription, FlagAssignment)
-configureFinalizedPackage
+finalizePackageDescription2
   verbosity
   cfg
   enabled
@@ -1649,25 +1860,17 @@ checkCompilerProblems verbosity comp pkg_descr enabled = do
     $ dieWithException verbosity CompilerDoesn'tSupportBackpack
 
 -- | Select dependencies for the package.
-configureDependencies
+selectDependencies
   :: Verbosity
   -> UseExternalInternalDeps
-  -> Set LibraryName
-  -> Map (PackageName, ComponentName) PromisedComponent
-  -> InstalledPackageIndex
-  -- ^ installed packages
-  -> Map (PackageName, ComponentName) InstalledPackageInfo
-  -- ^ required deps
+  -> PackageInfo
   -> PackageDescription
   -> ComponentRequestedSpec
   -> IO ([PreExistingComponent], [ConfiguredPromisedComponent])
-configureDependencies
+selectDependencies
   verbosity
   use_external_internal_deps
-  packageLibraries
-  promisedDeps
-  installedPackageSet
-  requiredDepsMap
+  pkgInfo
   pkg_descr
   enableSpec = do
     let failedDeps :: [FailedDependency]
@@ -1675,15 +1878,12 @@ configureDependencies
         (failedDeps, allPkgDeps) =
           partitionEithers $
             concat
-              [ fmap (\s -> (dep, s)) <$> status
+              [ fmap (dep,) <$> status
               | dep <- enabledBuildDepends pkg_descr enableSpec
               , let status =
                       selectDependency
                         (package pkg_descr)
-                        packageLibraries
-                        promisedDeps
-                        installedPackageSet
-                        requiredDepsMap
+                        pkgInfo
                         use_external_internal_deps
                         dep
               ]
@@ -1937,15 +2137,7 @@ data DependencyResolution
 selectDependency
   :: PackageId
   -- ^ Package id of current package
-  -> Set LibraryName
-  -- ^ package libraries
-  -> Map (PackageName, ComponentName) PromisedComponent
-  -- ^ Set of components that are promised, i.e. are not installed already. See 'PromisedDependency' for more details.
-  -> InstalledPackageIndex
-  -- ^ Installed packages
-  -> Map (PackageName, ComponentName) InstalledPackageInfo
-  -- ^ Packages for which we have been given specific deps to
-  -- use
+  -> PackageInfo
   -> UseExternalInternalDeps
   -- ^ Are we configuring a
   -- single component?
@@ -1953,10 +2145,13 @@ selectDependency
   -> [Either FailedDependency DependencyResolution]
 selectDependency
   pkgid
-  internalIndex
-  promisedIndex
-  installedIndex
-  requiredDepsMap
+  ( PackageInfo
+      { internalPackageSet = internalIndex
+      , promisedDepsSet = promisedIndex
+      , installedPackageSet = installedIndex
+      , requiredDepsMap
+      }
+    )
   use_external_internal_deps
   (Dependency dep_pkgname vr libs) =
     -- If the dependency specification matches anything in the internal package
@@ -2063,7 +2258,7 @@ getInstalledPackages verbosity comp mbWorkDir packageDBs progdb = do
   -- do not check empty packagedbs (ghc-pkg would error out)
   packageDBs' <- filterM packageDBExists packageDBs
   case compilerFlavor comp of
-    GHC -> GHC.getInstalledPackages verbosity comp mbWorkDir packageDBs' progdb
+    GHC -> GHC.getInstalledPackages verbosity mbWorkDir packageDBs' progdb
     GHCJS -> GHCJS.getInstalledPackages verbosity mbWorkDir packageDBs' progdb
     UHC -> UHC.getInstalledPackages verbosity comp mbWorkDir packageDBs' progdb
     flv ->
@@ -2132,7 +2327,7 @@ getInstalledPackagesMonitorFiles verbosity comp mbWorkDir packageDBs progdb plat
 -- | Looks up the 'InstalledPackageInfo' of the given 'UnitId's from the
 -- 'PackageDBStack' in the 'LocalBuildInfo'.
 getInstalledPackagesById
-  :: (Exception (VerboseException exception), Show exception, Typeable exception)
+  :: Exception (VerboseException exception)
   => Verbosity
   -> LocalBuildInfo
   -> (UnitId -> exception)
@@ -2189,7 +2384,7 @@ combinedConstraints
       , Map (PackageName, ComponentName) InstalledPackageInfo
       )
 combinedConstraints constraints dependencies installedPackages = do
-  when (not (null badComponentIds)) $
+  unless (null badComponentIds) $
     Left $
       CombinedConstraints (dispDependencies badComponentIds)
 
@@ -2359,7 +2554,7 @@ configurePkgconfigPackages verbosity pkg_descr progdb enabled
   | otherwise = do
       (_, _, progdb') <-
         requireProgramVersion
-          (lessVerbose verbosity)
+          (modifyVerbosityFlags lessVerbose verbosity)
           pkgConfigProgram
           (orLaterVersion $ mkVersion [0, 9, 0])
           progdb
@@ -2382,7 +2577,7 @@ configurePkgconfigPackages verbosity pkg_descr progdb enabled
     allpkgs = concatMap pkgconfigDepends (enabledBuildInfos pkg_descr enabled)
     pkgconfig =
       getDbProgramOutput
-        (lessVerbose verbosity)
+        (modifyVerbosityFlags lessVerbose verbosity)
         pkgConfigProgram
         progdb
 
@@ -2432,7 +2627,7 @@ configurePkgconfigPackages verbosity pkg_descr progdb enabled
     pkgconfigBuildInfo :: [PkgconfigDependency] -> IO BuildInfo
     pkgconfigBuildInfo [] = return mempty
     pkgconfigBuildInfo pkgdeps = do
-      let pkgs = nub [prettyShow pkg | PkgconfigDependency pkg _ <- pkgdeps]
+      let pkgs = ordNub [prettyShow pkg | PkgconfigDependency pkg _ <- pkgdeps]
       ccflags <- pkgconfig ("--cflags" : pkgs)
       ldflags <- pkgconfig ("--libs" : pkgs)
       ldflags_static <- pkgconfig ("--libs" : "--static" : pkgs)
@@ -2453,8 +2648,8 @@ ccLdOptionsBuildInfo cflags ldflags ldflags_static =
   let (includeDirs', cflags') = partition ("-I" `isPrefixOf`) cflags
       (extraLibs', ldflags') = partition ("-l" `isPrefixOf`) ldflags
       (extraLibDirs', ldflags'') = partition ("-L" `isPrefixOf`) ldflags'
-      (extraLibsStatic') = filter ("-l" `isPrefixOf`) ldflags_static
-      (extraLibDirsStatic') = filter ("-L" `isPrefixOf`) ldflags_static
+      extraLibsStatic' = filter ("-l" `isPrefixOf`) ldflags_static
+      extraLibDirsStatic' = filter ("-L" `isPrefixOf`) ldflags_static
    in mempty
         { includeDirs = map (makeSymbolicPath . drop 2) includeDirs'
         , extraLibs = map (drop 2) extraLibs'
@@ -2469,12 +2664,13 @@ ccLdOptionsBuildInfo cflags ldflags ldflags_static =
 -- Determining the compiler details
 
 configCompilerAuxEx
-  :: ConfigFlags
+  :: VerbosityHandles
+  -> ConfigFlags
   -> IO (Compiler, Platform, ProgramDb)
-configCompilerAuxEx cfg = do
-  programDb <- mkProgramDb cfg defaultProgramDb
+configCompilerAuxEx verbHandles cfg = do
+  programDb <- mkProgramDb verbHandles cfg defaultProgramDb
   let common = configCommonFlags cfg
-      verbosity = fromFlag $ setupVerbosity common
+      verbosity = mkVerbosity verbHandles (fromFlag $ setupVerbosity common)
   configCompilerEx
     (flagToMaybe $ configHcFlavor cfg)
     (flagToMaybe $ configHcPath cfg)
@@ -2575,14 +2771,10 @@ checkForeignDeps pkg lbi verbosity =
     -- in either the generated (most likely by `configure`)
     -- build directory (e.g. `dist/build`) or in the source directory.
     --
-    -- If it exists in both, we'll remove the one in the source
-    -- directory, as the generated should take precedence.
+    -- If it exists in both, issue a warning, because C compilers are
+    -- not guaranteed to pick the correct one and there appears to be
+    -- no way to control which is picked.
     --
-    -- C compilers like to prefer source local relative includes,
-    -- so the search paths provided to the compiler via -I are
-    -- ignored if the included file can be found relative to the
-    -- including file.  As such we need to take drastic measures
-    -- and delete the offending file in the source directory.
     checkDuplicateHeaders = do
       let relIncDirs = filter (not . isAbsolute) (collectField (fmap getSymbolicPath . includeDirs))
           isHeader = isSuffixOf ".h"
@@ -2599,9 +2791,7 @@ checkForeignDeps pkg lbi verbosity =
             ++ (getSymbolicPath (buildDir lbi) </> hdr)
             ++ " and "
             ++ (baseDir </> hdr)
-            ++ "; removing "
-            ++ (baseDir </> hdr)
-        removeFile (baseDir </> hdr)
+            ++ ". Which one the C compiler will use is unspecified."
 
     findOffendingHdr =
       ifBuildsWith
@@ -2640,7 +2830,6 @@ checkForeignDeps pkg lbi verbosity =
     baseDir = packageRoot common
 
     -- See Note [Symbolic paths] in Distribution.Utils.Path
-    i :: SymbolicPathX allowAbsolute Pkg to -> FilePath
     i = interpretSymbolicPathLBI lbi
     mbWorkDir = mbWorkDirLBI lbi
 
@@ -2765,7 +2954,7 @@ checkPackageProblems verbosity dir gpkg pkg = do
       (errors, warnings) =
         partitionEithers (M.mapMaybe classEW $ pureChecks ++ ioChecks)
   if null errors
-    then traverse_ (warn verbosity) (map ppPackageCheck warnings)
+    then traverse_ (warn verbosity . ppPackageCheck) warnings
     else dieWithException verbosity $ CheckPackageProblems (map ppPackageCheck errors)
   where
     -- Classify error/warnings. Left: error, Right: warning.
@@ -2808,7 +2997,7 @@ checkRelocatable verbosity pkg lbi =
     -- and RPATH, make sure you add your OS to RPATH-support list of:
     -- Distribution.Simple.GHC.getRPaths
     checkOS =
-      unless (os `elem` [OSX, Linux]) $
+      unless (os `elem` [OSX, Linux, FreeBSD]) $
         dieWithException verbosity $
           NoOSSupport os "relocatable builds"
       where
@@ -2816,7 +3005,7 @@ checkRelocatable verbosity pkg lbi =
 
     -- Check if the Compiler support relocatable builds
     checkCompiler =
-      unless (compilerFlavor comp `elem` [GHC]) $
+      unless (compilerFlavor comp == GHC) $
         dieWithException verbosity $
           NoCompilerSupport (show comp)
       where
@@ -2826,7 +3015,7 @@ checkRelocatable verbosity pkg lbi =
     packagePrefixRelative =
       unless (relativeInstallDirs installDirs) $
         dieWithException verbosity $
-          InstallDirsNotPrefixRelative (installDirs)
+          InstallDirsNotPrefixRelative installDirs
       where
         -- NB: should be good enough to check this against the default
         -- component ID, but if we wanted to be strictly correct we'd
@@ -2835,22 +3024,20 @@ checkRelocatable verbosity pkg lbi =
         p = prefix installDirs
         relativeInstallDirs (InstallDirs{..}) =
           all
-            isJust
-            ( fmap
-                (stripPrefix p)
-                [ bindir
-                , libdir
-                , dynlibdir
-                , libexecdir
-                , includedir
-                , datadir
-                , docdir
-                , mandir
-                , htmldir
-                , haddockdir
-                , sysconfdir
-                ]
-            )
+            (isJust . stripPrefix p)
+            [ bindir
+            , libdir
+            , dynlibdir
+            , bytecodelibdir
+            , libexecdir
+            , includedir
+            , datadir
+            , docdir
+            , mandir
+            , htmldir
+            , haddockdir
+            , sysconfdir
+            ]
 
     -- Check if the library dirs of the dependencies that are in the package
     -- database to which the package is installed are relative to the
@@ -2860,7 +3047,7 @@ checkRelocatable verbosity pkg lbi =
       traverse_ (doCheck $ getSymbolicPath pkgr) ipkgs
       where
         doCheck pkgr ipkg
-          | maybe False (== pkgr) (IPI.pkgRoot ipkg) =
+          | Just pkgr == IPI.pkgRoot ipkg =
               for_ (IPI.libraryDirs ipkg) $ \libdir -> do
                 -- When @prefix@ is not under @pkgroot@,
                 -- @shortRelativePath prefix pkgroot@ will return a path with
@@ -2894,12 +3081,7 @@ checkForeignLibSupported :: Compiler -> Platform -> ForeignLib -> Maybe String
 checkForeignLibSupported comp platform flib = go (compilerFlavor comp)
   where
     go :: CompilerFlavor -> Maybe String
-    go GHC
-      | compilerVersion comp < mkVersion [7, 8] =
-          unsupported
-            [ "Building foreign libraries is only supported with GHC >= 7.8"
-            ]
-      | otherwise = goGhcPlatform platform
+    go GHC = goGhcPlatform platform
     go _ =
       unsupported
         [ "Building foreign libraries is currently only supported with ghc"

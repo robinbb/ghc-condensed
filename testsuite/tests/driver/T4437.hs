@@ -45,7 +45,7 @@ check title expected got
 
 -- See Note [Adding a language extension] in compiler/GHC/Driver/Session.hs.
 expectedGhcOnlyExtensions :: [String]
-expectedGhcOnlyExtensions = [ "Modifiers", "LazyFieldAnnotations" ]
+expectedGhcOnlyExtensions = [ "LazyFieldAnnotations" ]
 
 expectedCabalOnlyExtensions :: [String]
 expectedCabalOnlyExtensions = ["Generics",
@@ -119,5 +119,8 @@ expectedCabalOnlyExtensions = ["Generics",
                                "TypeFamilies",
                                "GADTs",
                                "GADTSyntax",
-                               "ExistentialQuantification"
+                               "ExistentialQuantification",
+                               "ExplicitLevelImports",
+                               "ImplicitStagePersistence",
+                               "QualifiedStrings"
                               ]

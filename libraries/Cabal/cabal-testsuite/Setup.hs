@@ -1,4 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
+{-# LANGUAGE CPP #-}
 module Main (main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
@@ -22,7 +23,11 @@ main :: IO ()
 main = defaultMainWithHooks simpleUserHooks
     { confHook = \args flags -> do
         lbi <- confHook simpleUserHooks args flags
+#if MIN_VERSION_Cabal(3,17,0)
+        generateScriptEnvModule lbi (mkVerbosity defaultVerbosityHandles (fromFlagOrDefault silent (configVerbosity flags)))
+#else
         generateScriptEnvModule lbi (fromFlagOrDefault minBound (configVerbosity flags))
+#endif
         pure lbi
     }
 
@@ -43,7 +48,10 @@ generateScriptEnvModule lbi verbosity = do
       , "import Distribution.Types.ModuleRenaming"
       , "import Distribution.Simple.Program.Db"
       , "import Distribution.Backpack (OpenUnitId)"
+#if !MIN_VERSION_Cabal(3,17,0)
+      -- the shown compiler value's properties
       , "import Data.Map (fromList)"
+#endif
       , "import Data.String (IsString(..))"
       , "import Distribution.Utils.Path"
       , ""
@@ -58,7 +66,19 @@ generateScriptEnvModule lbi verbosity = do
       , "lbiPlatform = " ++ show (hostPlatform lbi)
       , ""
       , "lbiCompiler :: Compiler"
+      -- We added a new field to compiler so we need to be careful
+      -- to make sure that it is always defined,
+      -- even if the test suite is being built with an older Cabal
+#if MIN_VERSION_Cabal(3,17,0)
+      -- A compiler that reports its wired-in unit ids shows them through
+      -- PackageName, whose constructor Cabal does not export, so the
+      -- value is read back as lbiPackages is.
+      , "lbiCompiler = read " ++ show (show (compiler lbi))
+#elif MIN_VERSION_Cabal(3,15,0)
       , "lbiCompiler = " ++ show (compiler lbi)
+#else
+      , "lbiCompiler = " ++ init (show (compiler lbi)) ++ ", compilerWiredInUnitIds = Nothing}"
+#endif
       , ""
       , "lbiPackages :: [(OpenUnitId, ModuleRenaming)]"
       , "lbiPackages = read " ++ show (show (cabalTestsPackages lbi))

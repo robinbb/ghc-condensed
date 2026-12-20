@@ -139,25 +139,6 @@ packages:
     git: https://github.com/phadej/assoc.git
     tag: v1.1.1
   tests: false
-- name: async
-  version: 2.2.6
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/async
-  source:
-    sdist: async-2.2.6
-  note: no tag for 2.2.6 in https://github.com/simonmar/async.git
-  tests: false
-  patched: >-
-    Later hunk: a do statement that discards a value is an error in this
-    compiler, so 4 such statements in 4 modules discard the result
-    explicitly, 4 under void, the imports adjusted; the cabal, libtests,
-    purescript copies carry the same edit.
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    2 modules lose the Typeable of their deriving clauses and standalone
-    declarations (and the import it alone used); the cabal, libtests,
-    purescript copies carry the same edit.
 - name: attoparsec
   version: 0.14.4
   tier: 1
@@ -259,37 +240,6 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the libtests copy carries
     the same edit.
-- name: base16-bytestring
-  version: 1.0.2.0
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/base16-bytestring
-  source:
-    sdist: base16-bytestring-1.0.2.0
-  note: no tag for 1.0.2.0 in https://github.com/haskell/base16-bytestring.git
-  tests: false
-- name: base64-bytestring
-  version: 1.2.1.0
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/base64-bytestring
-  source:
-    sdist: base64-bytestring-1.2.1.0
-  note: no tag for 1.2.1.0 in https://github.com/haskell/base64-bytestring.git
-  tests: false
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category (also its copies under
-    projects/*/vendored/).
-    Later hunk: a local binding without a type signature is generalised only
-    when every free variable it mentions is closed in this compiler
-    (MonoLocalBinds is hard-coded on), so the `fromIntegral` of
-    Data.ByteString.Base64.Internal that a now-monomorphic local makes an
-    identity, an error here, is dropped; the cabal copy carries the same
-    edit.
 - name: bifunctors
   version: 5.6.3
   tier: 1
@@ -1186,32 +1136,6 @@ packages:
     so 6 modules rename their inner bindings; the cabal, libtests,
     purescript copies carry the same edit.
 
-- name: hashable
-  version: 1.5.1.0
-  tier: 1
-  role: root
-  expected: ok
-  path: vendored/hashable
-  source:
-    sdist: hashable-1.5.1.0
-  note: no source repository listed
-  tests: true
-  patched: >-
-    deliberate exception to the no-modification rule: adds ghc-bignum to build-depends
-    for GHC >= 9.13, whose base no longer re-exports GHC.Num.BigNat, GHC.Num.Integer
-    and GHC.Num.Natural.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'hashable-examples' loses ghc-prim, which no module of it imports; the test-suite 'hashable-tests' loses ghc-prim, which no module of it imports; the test-suite 'hashable-tests' loses filepath, whose version macros alone its sources used (resolved for filepath-1.5.4.0 in tests/Properties.hs); the libtests copy carries the same edit
-    Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 2 dead definitions of tests/Properties.hs
-    join the export list.
-    Later hunk: -Wtrustworthy-safe is on by default in this compiler, so the
-    module marked Trustworthy that it infers Safe is marked Safe (Safe also
-    makes the instances safe-overlap ones, which the tier runs check); the
-    cabal, libtests, purescript copies carry the same edit.
-    Later hunk: an unused type variable of a family instance is an error in
-    this compiler, so 1 module has a wildcard for its; the cabal, purescript
-    copies carry the same edit.
-
 - name: haskeline-tests
   version: 0.8.4.1
   tier: 1
@@ -2100,21 +2024,6 @@ packages:
     deliberate exception to the no-modification rule: kind annotations written
     with * are spelt Type, since this compiler no longer reads * as a kind.
     Later hunk: an unused package is an error in this compiler, so the library loses transformers-compat, which no module of it imports; the PureScript copy carries the same edit
-- name: network
-  version: 3.2.12.0
-  tier: 1
-  role: root
-  expected: ok
-  path: vendored/network
-  source:
-    sdist: network-3.2.12.0
-  note: 'not a git repository: https://github.com/haskell/network.git'
-  tests: true
-  patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'spec' loses HUnit, which no module of it imports
-    Later hunk: an identity conversion is an error in this compiler, so 4
-    modules lose their fromIntegral, realToFrac, toInteger or toRational
-    calls at one type; the cabal, purescript copies carry the same edit.
 - name: network-bsd
   version: 2.8.1.0
   tier: 1
@@ -2136,32 +2045,6 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
-- name: network-uri
-  version: 2.6.4.2
-  tier: 1
-  role: root
-  expected: ok
-  path: network-uri
-  source:
-    git: https://github.com/haskell/network-uri.git
-    tag: v2.6.4.2
-  tests: true
-  patched: >-
-    a pattern binding or a lambda whose pattern can fail is an error in this
-    compiler, so the matches of tests/uri001.hs get an error alternative
-    Later hunk: this compiler's base has no head, tail, init or last, so
-    their uses are written with Data.List.NonEmpty through nonEmpty, the
-    error written out, and the flags go with the category
-    (also its copies under projects/*/vendored/).
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    1 module loses the Typeable of its deriving clauses and standalone
-    declarations (and the import it alone used); the cabal, libtests,
-    purescript copies carry the same edit.
-    Later hunk: an identity conversion is an error in this compiler, so 1
-    module loses its fromIntegral, realToFrac, toInteger or toRational calls
-    at one type; the cabal, libtests, purescript copies carry the same edit.
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings.
 - name: nothunks
   version: 0.3.2
   tier: 1
@@ -2574,26 +2457,6 @@ packages:
     tag: 1.0.1.0
   tests: false
   note: test dependency of attoparsec
-- name: random
-  version: 1.3.1
-  tier: 1
-  role: root
-  expected: ok
-  path: vendored/random
-  source:
-    sdist: random-1.3.1
-  tests: false
-  patched: >-
-    the cabal file loses -Wincomplete-uni-patterns, a flag this compiler
-    lacks; the cabal, libtests, PureScript copies carry the same edit Later
-    hunk: this compiler's base has no head, tail, init or last, so their
-    uses are written with Data.List.NonEmpty through nonEmpty, the error
-    written out, and the -Wno-x-partial flags go with the category (also its
-    copies under projects/*/vendored/).
-  reason: >-
-    test suite spec creates a dependency cycle: it needs tasty-smallcheck and
-    tasty, tasty needs optparse-applicative, whose tests need QuickCheck, which
-    needs random
 - name: reflection
   version: 2.1.9
   tier: 1
@@ -2616,37 +2479,6 @@ packages:
     under the branch that uses it; the copies under projects/*/vendored/
     carry the same edit.
 
-- name: regex-base
-  version: 0.94.0.3
-  tier: 1
-  role: dep
-  expected: ok
-  path: regex-base
-  source:
-    git: https://github.com/haskell-hvr/regex-base.git
-    tag: v0.94.0.3
-  tests: false
-  patched: >-
-    a pattern binding or a lambda whose pattern can fail is an error in this
-    compiler, so the matches of src/Text/Regex/Base/Context.hs get an error
-    alternative; the cabal, libtests, PureScript copies carry the same edit
-    Later hunk: a binding that shadows another is an error in this compiler,
-    so 1 module renames its inner bindings; the cabal, libtests, purescript
-    copies carry the same edit.
-- name: regex-posix
-  version: 0.96.0.2
-  tier: 1
-  role: dep
-  expected: ok
-  path: regex-posix
-  source:
-    git: https://github.com/haskell-hvr/regex-posix.git
-    tag: v0.96.0.2
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the 5 tight or prefix
-    dots (f.g, (.f)) of 5 files take spaces, since this compiler rejects a
-    prefix or tight infix dot outside OverloadedRecordDot
 - name: regex-tdfa
   version: 1.3.2.7
   tier: 1
@@ -3100,20 +2932,6 @@ packages:
     declarations (and the import it alone used).
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings.
-- name: splitmix
-  version: 0.1.3.2
-  tier: 1
-  role: root
-  expected: ok
-  path: splitmix
-  source:
-    git: https://github.com/haskellari/splitmix.git
-    tag: v0.1.3.2
-  tests: true
-  patched: >-
-    this compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the -Wno-x-partial flags go with the category.
 - name: StateVar
   version: 1.2.2
   tier: 1
@@ -3473,22 +3291,6 @@ packages:
     so 4 modules rename their inner bindings; the cabal, libtests,
     purescript copies carry the same edit.
 
-- name: th-compat
-  version: 0.1.7
-  tier: 1
-  role: root
-  expected: test-build-failure
-  path: th-compat
-  source:
-    git: https://github.com/haskell-compat/th-compat.git
-    tag: 0.1.7
-  tests: true
-  reason: >-
-    unsafeQToQuote fails at splice time on qRunQ, the method th-compat 0.1.7
-    predates (the abstract Q of upstream GHC 10.1, 7bf9e3c51c) and now defines as
-    its error call, so this is an upstream incompatibility, not this fork's
-  patched: >-
-    deliberate exception to the no-modification rule: an instance that leaves out a method is an error in this compiler, so the Quasi instance of QuoteToQuasi gets qRunQ, the qtqError call its other unsupported methods are; the cabal, libtests and PureScript copies carry the same edit
 - name: th-expand-syns
   version: 0.4.12.0
   tier: 1
@@ -3733,35 +3535,6 @@ packages:
     sdist: unliftio-core-0.2.1.0
   note: no source repository listed
   tests: false
-- name: unordered-containers
-  version: 0.2.21
-  tier: 1
-  role: root
-  expected: ok
-  path: unordered-containers
-  source:
-    git: https://github.com/haskell-unordered-containers/unordered-containers.git
-    tag: v0.2.21
-  tests: true
-  patched: >-
-    a pattern binding or a lambda whose pattern can fail is an error in this
-    compiler, so the matches of tests/Properties/HashMapLazy.hs,
-    tests/Properties/HashSet.hs get an error alternative; the cabal,
-    libtests, PureScript copies carry the same edit Later hunk: this
-    compiler's base has no head, tail, init or last, so their uses are
-    written with Data.List.NonEmpty through nonEmpty, the error written out,
-    and the flags go with the category (also its copies under
-    projects/*/vendored/).
-    Later hunk: the `pattern` namespace specifier of an import or export
-    list is a parse error in this compiler, so 4 such items in 2 modules say
-    `data` instead; the cabal, libtests, purescript copies carry the same
-    edit.
-    Later hunk: an identity conversion is an error in this compiler, so 1
-    module loses its fromIntegral, realToFrac, toInteger or toRational calls
-    at one type.
-    Later hunk: a strictness flag on an unlifted field is an error in this
-    compiler, so the two array fields of Data.HashMap.Internal.Array lose
-    their bangs; the cabal, libtests, purescript copies carry the same edit.
 - name: utf8-string
   version: 1.0.2
   tier: 1
@@ -3931,32 +3704,6 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the libtests copy carries
-    the same edit.
-- name: zlib
-  version: 0.7.1.1
-  tier: 1
-  role: root
-  expected: ok
-  path: zlib/zlib
-  source:
-    git: https://github.com/haskell/zlib.git
-    tag: 0.7.1.1
-  tests: true
-  patched: >-
-    deliberate exception to the no-modification rule: the test suite's
-    large-chunk length is an Int64, since the where-bound length defaulted
-    into ambiguity without the monomorphism restriction, which this compiler
-    no longer has Later hunk: this compiler's base has no head, tail, init
-    or last, so their uses are written with Data.List.NonEmpty through
-    nonEmpty, the error written out, and the -Wno-x-partial flags go with
-    the category (also its copies under projects/*/vendored/).
-    Later hunk: a local binding without a type signature is generalised only
-    when every free variable it mentions is closed in this compiler
-    (MonoLocalBinds is hard-coded on), so the local bindings of
-    Codec.Compression.Zlib.Internal and Test that are used at more than one
-    type, or passed where a polymorphic argument is expected, take
-    signatures, with a forall on the enclosing signature where theirs
-    mention its type variables; the cabal, libtests, purescript copies carry
     the same edit.
 - name: acid-state
   version: 0.17.0
@@ -4391,7 +4138,7 @@ packages:
   tests: false
 - name: bitvec
   version: 1.1.6.0
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: bitvec
@@ -4591,15 +4338,16 @@ packages:
     tree: libraries/Cabal/Cabal-hooks
   tests: false
   note: package of the in-tree Cabal repository, linked by intree.rb
-- name: cabal-install
-  version: 3.16.1.0
+- name: cabal-install-tests
+  version: 3.18.2.0
   tier: 2
   role: root
   expected: ok
-  path: projects/cabal/cabal-install
+  path: projects/cabal/cabal-install-tests
   project: cabal
   source:
     tree: libraries/Cabal/cabal-install
+    wrapper: true
   tests: true
   patched: >-
     an unused local binding is an error in this compiler, so the project's
@@ -4635,22 +4383,9 @@ packages:
     constructors; the copies under projects/*/vendored/ carry the same edit.
   flags: "-git-rev"
   note: >-
-    git-rev off: the fork's Cabal is not a git checkout of its own; semaphore-compat
-    pinned at 1.0.0, the API it is written for (the tree ships 2.0.1, whose API
-    differs), vendored as a private copy
-  constraints: any.semaphore-compat ==1.0.0
+    git-rev off: the fork's Cabal is not a git checkout of its own; the
+    library is the global one Hadrian builds (wrapper written by intree.rb)
 
-- name: cabal-install-solver
-  version: 3.16.1.0
-  tier: 2
-  role: root
-  expected: ok
-  path: projects/cabal/cabal-install-solver
-  project: cabal
-  source:
-    tree: libraries/Cabal/cabal-install-solver
-  tests: false
-  note: package of the in-tree Cabal repository, linked by intree.rb
 - name: Cabal-QuickCheck
   version: 3.16.0.0
   tier: 2
@@ -4695,22 +4430,30 @@ packages:
     - "--builddir"
     - "{pkgbuilddir}"
     - "--with-cabal"
-    - "{bin:cabal-install:exe:cabal}"
+    - "{cabal}"
     - "--with-ghc"
     - "{ghc}"
     - "-j"
     - "{jobs}"
     - "--hide-successes"
+  env:
+    CI: 'true'
   note: >-
     the Cabal repository's integration tests, run by its cabal-tests executable
-    against the cabal built here (test_exec), as cabal-validate runs them: --builddir
-    is the package's own build directory, where its setup helper lives
+    against the cabal Hadrian builds (test_exec), as cabal-validate runs them:
+    --builddir is the package's own build directory, where its setup helper lives.
+    CI is set, as on upstream's runners, which makes its four flakyIfCI tests
+    flaky: ConcurrentStorePackageDb asserts that ten concurrent builds contended
+    for the store lock, which they did alone and not under the tier's load
+    (2026-12-20), and Terminate is upstream's #8416
   reason: >-
-    2 of its 607 integration tests fail and 17 are skipped (2026-12-16; both
-    failed on 2026-11-28 among 17): Backpack/Indef2 and
-    MultiRepl/ReexportedModule, whose libraries depend on no base and so
-    cannot load the implicitly imported GHC.Essentials, upstream GHC's
-    behaviour
+    3 of its 660 integration tests fail and 20 are skipped (2026-12-20, Cabal
+    3.18.2.0; under CI the two NewUpdate index-state tests, skipped for want of
+    hackage-repo-tool, report as flaky failures): Backpack/Indef2, MultiRepl/ReexportedModule and SetupHooks/T11331,
+    whose libraries depend on no base and so cannot load the implicitly imported
+    GHC.Essentials, upstream GHC's behaviour (the first two since 2026-11-28;
+    T11331, new in 3.18, builds its fancy-hooks package against a fake Cabal
+    without base)
 
 - name: Cabal-tree-diff
   version: 3.16.0.0
@@ -5035,7 +4778,7 @@ packages:
     read them; tabs in comments and strings stay.
 - name: conduit
   version: 1.3.6.1
-  tier: 2
+  tier: 1
   role: root
   expected: ok
   path: vendored/conduit
@@ -5083,7 +4826,7 @@ packages:
     Semigroup instance's (<>) being the same operation.
 - name: conduit-extra
   version: 1.3.8
-  tier: 2
+  tier: 1
   role: root
   expected: ok
   path: vendored/conduit-extra
@@ -5326,6 +5069,9 @@ packages:
     calls at one type.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings.
+    Later hunk: the library's cc-options say -std=gnu11 for upstream's
+    gnu99, since Cabal 3.18 passes cc-options to every GHC invocation and
+    the RTS headers in the C stubs of the capi imports require C11.
 
 - name: crypton-asn1-encoding
   version: 0.10.0
@@ -5892,9 +5638,14 @@ packages:
   patched: >-
     a dodgy import is an error in this compiler, so catch leaves the Prelude
     hiding clause of FastCGI.hsc, Prelude not exporting it
+    Later hunk: the library names libfcgi with pkgconfig-depends: fcgi for
+    upstream's extra-libraries: fcgi, as happstack-server-tls names
+    OpenSSL: without the directory in the registration GHCi could not load
+    libfcgi.so in a session exposing the package (doctest's tests in the
+    tier-2 project printed the loader's warning).
 - name: filelock
   version: 0.1.1.9
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: filelock
@@ -5904,7 +5655,7 @@ packages:
   tests: false
 - name: foldl
   version: 1.4.18
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: vendored/foldl
@@ -6187,6 +5938,12 @@ packages:
     compiler, so 2 such statements in 1 module discard the result
     explicitly, 2 bound to a wildcard (_ <- e), the imports adjusted; the
     cabal file loses -Wno-unused-do-bind, a flag this compiler lacks.
+    Later hunk: the library names OpenSSL with pkgconfig-depends: libssl
+    for upstream's Extra-Libraries: ssl, kept for GHCi, since the nix
+    shell's linker flags find the library without the registration
+    recording its directory, and GHCi then could not load libssl.so in a
+    session exposing the package (doctest's tests printed the loader's
+    warning).
 - name: hashtables
   version: 1.4.2
   tier: 2
@@ -6745,8 +6502,13 @@ packages:
   source:
     sdist: HsOpenSSL-0.11.7.11
   note: >-
-    no tag for 0.11.7.11 in https://github.com/haskell-cryptography/HsOpenSSL.git
+    no tag for 0.11.7.11 in https://github.com/haskell-cryptography/HsOpenSSL.git;
+    built with use-pkg-config, since the nix shell's linker flags find OpenSSL
+    without the registration recording its directory, and GHCi then could not
+    load libssl.so in a session exposing the package (doctest's tests in tier
+    2 printed the loader's warning)
   tests: true
+  flags: "+use-pkg-config"
   patched: >-
     Later hunk: a derived Typeable instance is an error in this compiler, so
     8 modules lose the Typeable of their deriving clauses and standalone
@@ -7126,7 +6888,7 @@ packages:
     so 1 module renames its inner bindings.
 - name: libyaml
   version: 0.1.4
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: vendored/libyaml
@@ -7140,7 +6902,7 @@ packages:
     declarations (and the import it alone used).
 - name: libyaml-clib
   version: 0.2.5
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: vendored/libyaml-clib
@@ -7512,7 +7274,7 @@ packages:
     the same edit.
 - name: mono-traversable
   version: 1.0.21.0
-  tier: 2
+  tier: 1
   role: root
   expected: ok
   path: vendored/mono-traversable
@@ -8136,7 +7898,7 @@ packages:
     and the flags go with the category.
 - name: resourcet
   version: 1.3.0
-  tier: 2
+  tier: 1
   role: root
   expected: ok
   path: conduit/resourcet
@@ -8201,25 +7963,6 @@ packages:
     here, is dropped too.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
-- name: safe-exceptions
-  version: 0.1.7.4
-  tier: 2
-  role: dep
-  expected: ok
-  path: safe-exceptions
-  source:
-    git: https://github.com/fpco/safe-exceptions.git
-    tag: safe-exceptions-0.1.7.4
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the cabal copy carries the same edit.
-    Later hunk: an unused pattern variable is an error in this compiler, so
-    Safe writes the pattern variables nothing uses as wildcards; the cabal
-    copy carries the same edit
-    Later hunk: a derived Typeable instance is an error in this compiler, so
-    2 modules lose the Typeable of their deriving clauses and standalone
-    declarations (and the import it alone used); the cabal copy carries the
-    same edit.
 - name: safecopy
   version: 0.10.4.3
   tier: 2
@@ -8395,7 +8138,7 @@ packages:
   tests: false
 - name: silently
   version: 1.2.5.4
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: silently
@@ -8566,7 +8309,7 @@ packages:
 
 - name: split
   version: 0.2.5.1
-  tier: 2
+  tier: 1
   role: root
   expected: ok
   path: vendored/split
@@ -8601,7 +8344,7 @@ packages:
     the same edit.
 - name: streaming-commons
   version: 0.2.3.1
-  tier: 2
+  tier: 1
   role: root
   expected: ok
   path: streaming-commons
@@ -9151,7 +8894,7 @@ packages:
     deleted; the purescript copy carries the same edit.
 - name: unliftio
   version: 0.2.25.1
-  tier: 2
+  tier: 1
   role: root
   expected: ok
   path: vendored/unliftio
@@ -9188,7 +8931,7 @@ packages:
     1), the imports adjusted.
 - name: vector-algorithms
   version: 0.9.1.0
-  tier: 2
+  tier: 1
   role: root
   expected: ok
   path: vector-algorithms
@@ -9593,7 +9336,7 @@ packages:
     purescript copy carries the same edit
 - name: yaml
   version: 0.11.11.2
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: yaml/yaml
@@ -9875,7 +9618,7 @@ packages:
     the fork purescript pins in its cabal.project; the Hackage release is unmaintained
 - name: code-page
   version: 0.2.1
-  tier: 3
+  tier: 1
   role: dep
   expected: ok
   path: code-page
@@ -9917,7 +9660,7 @@ packages:
   tests: false
 - name: cryptohash-sha1
   version: 0.11.101.0
-  tier: 3
+  tier: 1
   role: dep
   expected: ok
   path: cryptohash-sha1
@@ -10034,33 +9777,6 @@ packages:
     git: https://github.com/redneb/disk-free-space.git
     tag: v0.1.0.1
   tests: false
-- name: edit-distance
-  version: 0.2.2.1
-  tier: 3
-  role: dep
-  expected: ok
-  path: edit-distance
-  source:
-    git: https://github.com/phadej/edit-distance.git
-    tag: v0.2.2.1
-  tests: false
-  patched: >-
-    deliberate exception to the no-modification rule: the `| False` forcing
-    clauses of foldl'3k and foldl'5k in Text.EditDistance.Bits become bang
-    patterns on the live equations, since this compiler rejects a redundant
-    clause (the vendored copies under projects/cabal and projects/purescript
-    the same). Later hunk: an unused package is an error in this compiler,
-    so the library loses random, which no module of it imports; the cabal,
-    PureScript copies carry the same edit Later hunk: this compiler's base
-    has no head, tail, init or last, so their uses are written with
-    Data.List.NonEmpty through nonEmpty, the error written out, and the
-    -Wno-x-partial flags go with the category (also its copies under
-    projects/*/vendored/).
-    Later hunk: -Wtrustworthy-safe is on by default in this compiler, so the
-    module marked Trustworthy that it infers Safe is marked Safe (Safe also
-    makes the instances safe-overlap ones, which the tier runs check); the
-    cabal, purescript copies carry the same edit.
-
 - name: fdo-notify
   version: 0.3.1
   tier: 3
@@ -10310,6 +10026,12 @@ packages:
     sdist: magic-1.1
   note: no source repository listed
   tests: false
+  patched: >-
+    the library names libmagic with pkgconfig-depends: libmagic for
+    upstream's Extra-Libraries: magic, as happstack-server-tls names
+    OpenSSL: without the directory in the registration GHCi could not load
+    libmagic.so in a session exposing the package (doctest's tests run in
+    the tier-3 project too).
 - name: microstache
   version: 1.0.3.1
   tier: 3
@@ -10375,6 +10097,9 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: the bundled SQLite is compiled with -std=c11 for
+    upstream's c99, since Cabal 3.18 passes cc-options to every GHC
+    invocation and the RTS headers in the C stubs require C11.
 
 - name: purescript
   version: 0.15.16
@@ -10722,7 +10447,7 @@ packages:
     declarations (and the import it alone used).
 - name: unbounded-delays
   version: 0.1.1.1
-  tier: 3
+  tier: 1
   role: dep
   expected: ok
   path: unbounded-delays
@@ -10797,3 +10522,202 @@ packages:
   patched: >-
     depends on ram instead of memory: crypton 2.x takes its Data.ByteArray classes
     from ram, so the ByteArrayAccess instance of Digest comes from there
+- name: hie-bios
+  version: 0.21.0
+  tier: 1
+  role: root
+  expected: test-failure
+  path: hie-bios
+  source:
+    git: https://github.com/haskell/hie-bios.git
+    tag: release-0.21.0
+  tests: true
+  reason: >-
+    11 of 127 tests fail, every multi-unit load (LoadUnitsInferred,
+    LoadUnitsFromCradle, implicit-cabal-deep-project-with-context): the
+    unused-packages error reports every package of a home unit that has
+    no modules in the session, a defect of this compiler's check
+    (warnUnusedPackages in GHC.Driver.Make), listed in TODO.md
+- name: doctest
+  version: 0.25.0.2
+  tier: 1
+  role: root
+  expected: ok
+  path: doctest
+  source:
+    git: https://github.com/sol/doctest.git
+    tag: 0.25.0.2
+  tests: true
+- name: ghc-tags-core
+  version: 1.0.0.0
+  tier: 1
+  role: root
+  expected: ok
+  path: vendored/ghc-tags-core
+  source:
+    sdist: ghc-tags-core-1.0.0.0
+  note: no source repository listed
+  tests: false
+- name: co-log-core
+  version: 0.3.2.7
+  tier: 1
+  role: dep
+  expected: ok
+  path: co-log-core
+  source:
+    git: https://github.com/co-log/co-log-core.git
+    tag: v0.3.2.7
+  tests: false
+- name: tasty-expected-failure
+  version: 0.12.3
+  tier: 1
+  role: dep
+  expected: ok
+  path: tasty-expected-failure
+  source:
+    git: https://github.com/nomeata/tasty-expected-failure.git
+    tag: 0.12.3
+  tests: false
+- name: ghc-paths
+  version: 0.1.0.12
+  tier: 1
+  role: dep
+  expected: ok
+  path: ghc-paths
+  source:
+    git: https://github.com/simonmar/ghc-paths.git
+    tag: 0.1.0.12
+  tests: false
+- name: mockery
+  version: 0.3.5
+  tier: 1
+  role: dep
+  expected: ok
+  path: mockery
+  source:
+    git: https://github.com/hspec/mockery.git
+    tag: 0.3.5
+  tests: false
+- name: stringbuilder
+  version: 0.5.1
+  tier: 1
+  role: dep
+  expected: ok
+  path: stringbuilder
+  source:
+    git: https://github.com/sol/stringbuilder.git
+    tag: 0.5.1
+  tests: false
+- name: logging-facade
+  version: 0.3.1
+  tier: 1
+  role: dep
+  expected: ok
+  path: logging-facade
+  source:
+    git: https://github.com/sol/logging-facade.git
+    tag: 0.3.1
+  tests: false
+- name: hashable-tests
+  version: 1.5.1.0
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/hashable-tests
+  project: libtests
+  source:
+    tree: libraries/hashable
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree hashable, a dependency of the cabal-install
+    Hadrian builds (wrapper written by intree.rb)
+- name: network-tests
+  version: 3.2.12.0
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/network-tests
+  project: libtests
+  source:
+    tree: libraries/network
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree network, a dependency of the cabal-install
+    Hadrian builds (wrapper written by intree.rb)
+- name: network-uri-tests
+  version: 2.6.4.2
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/network-uri-tests
+  project: libtests
+  source:
+    tree: libraries/network-uri
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree network-uri, a dependency of the cabal-install
+    Hadrian builds (wrapper written by intree.rb)
+- name: splitmix-tests
+  version: 0.1.3.2
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/splitmix-tests
+  project: libtests
+  source:
+    tree: libraries/splitmix
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree splitmix, a dependency of the cabal-install
+    Hadrian builds (wrapper written by intree.rb)
+- name: th-compat-tests
+  version: 0.1.7
+  tier: 1
+  role: root
+  expected: test-build-failure
+  path: projects/libtests/th-compat-tests
+  project: libtests
+  source:
+    tree: libraries/th-compat
+    wrapper: true
+  tests: true
+  reason: >-
+    unsafeQToQuote fails at splice time on qRunQ, the method th-compat 0.1.7
+    predates (the abstract Q of upstream GHC 10.1, 7bf9e3c51c) and now
+    defines as its error call, so this is an upstream incompatibility, not
+    this fork's
+  note: >-
+    cabal test suites of the in-tree th-compat, a dependency of the cabal-install
+    Hadrian builds (wrapper written by intree.rb)
+- name: unordered-containers-tests
+  version: 0.2.21
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/unordered-containers-tests
+  project: libtests
+  source:
+    tree: libraries/unordered-containers
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree unordered-containers, a dependency of the cabal-install
+    Hadrian builds (wrapper written by intree.rb)
+- name: zlib-tests
+  version: 0.7.1.1
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/zlib-tests
+  project: libtests
+  source:
+    tree: libraries/zlib
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree zlib, a dependency of the cabal-install
+    Hadrian builds (wrapper written by intree.rb)

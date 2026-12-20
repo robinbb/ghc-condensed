@@ -2,13 +2,12 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import System.Directory
 import Distribution.Simple.Utils
-import Distribution.Verbosity
 
 -- Test cabal init when git is not installed
 main = do
   skipIfWindows "Might fail on windows."
   tmp <- getTemporaryDirectory
-  withTempDirectory normal tmp "bin" $
+  withTempDirectory tmp "bin" $
     \bin -> cabalTest $
       do
         ghc_path <- programPathM ghcProgram

@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 
 module Distribution.Compat.NonEmptySet
   ( NonEmptySet
@@ -26,10 +25,9 @@ module Distribution.Compat.NonEmptySet
   , map
   ) where
 
-import Control.Monad ((>>=))
-import Prelude (fromInteger)
-import Prelude (Bool (..), Eq, Maybe (..), Ord (..), Read, Show (..), String, error, otherwise, return, showParen, showString, ($), (++), (.))
+import Prelude (Bool (..), Eq, Maybe (..), Ord (..), Read, Show (..), String, error, otherwise, return, showParen, showString, ($), (++), (.), fromInteger, (>>=))
 
+import Control.Applicative (empty)
 import Control.DeepSeq (NFData (..))
 import Data.Data (Data)
 import Data.List.NonEmpty (NonEmpty (..))
@@ -40,8 +38,6 @@ import qualified Data.Set as Set
 
 import Distribution.Compat.Binary (Binary (..))
 import Distribution.Utils.Structured
-
-import Control.Applicative (empty)
 
 -- | @since 3.4.0.0
 newtype NonEmptySet a = NES (Set.Set a)
@@ -57,15 +53,13 @@ instance Show a => Show (NonEmptySet a) where
       showString "fromNonEmpty "
         . showsPrec 11 (toNonEmpty s)
 
-{- FOURMOLU_DISABLE -}
 instance Binary a => Binary (NonEmptySet a) where
   put (NES s) = put s
   get = do
-      xs <- get
-      if Set.null xs
+    xs <- get
+    if Set.null xs
       then empty
       else return (NES xs)
-{- FOURMOLU_ENABLE -}
 
 instance Structured a => Structured (NonEmptySet a) where
   structure = containerStructure
@@ -141,13 +135,12 @@ member x (NES xs) = Set.member x xs
 -- Map
 -------------------------------------------------------------------------------
 
-{- FOURMOLU_DISABLE -}
 map
-    :: ( Ord b
-       )
-    => (a -> b) -> NonEmptySet a -> NonEmptySet b
+  :: Ord b
+  => (a -> b)
+  -> NonEmptySet a
+  -> NonEmptySet b
 map f (NES x) = NES (Set.map f x)
-{- FOURMOLU_ENABLE -}
 
 -------------------------------------------------------------------------------
 -- Internal

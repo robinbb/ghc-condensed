@@ -1,0 +1,10 @@
+cabal-version: 2.4
+name: fancy-hooks
+version: 1.0
+library
+  default-language: Haskell2010
+  -- Cabal-good: a plain Cabal took the compiler's own when it is newer
+  -- than 3.16.777, as the in-tree Cabal 3.18 is
+  build-depends: Cabal == 3.16.777.0
+  exposed-modules: FancyHooks
+  hs-source-dirs: src

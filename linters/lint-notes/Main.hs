@@ -81,7 +81,17 @@ main = do
               "libraries/semaphore-compat/", "libraries/stm/", "libraries/template-haskell-lift/",
               "libraries/template-haskell-quasiquoter/", "libraries/terminfo/", "libraries/text/",
               "libraries/time/", "libraries/transformers/", "libraries/unix/",
-              "libraries/xhtml/", "utils/hpc/", "utils/hsc2hs/", "nofib/",
+              "libraries/xhtml/",
+              "libraries/HTTP/", "libraries/async/", "libraries/atomic-counter/",
+              "libraries/base16-bytestring/", "libraries/base64-bytestring/", "libraries/cryptohash-sha256/",
+              "libraries/directory-ospath-streaming/", "libraries/echo/", "libraries/ed25519/",
+              "libraries/edit-distance/", "libraries/hackage-security/", "libraries/hashable/",
+              "libraries/network/", "libraries/network-uri/", "libraries/open-browser/",
+              "libraries/random/", "libraries/regex-base/", "libraries/regex-posix/",
+              "libraries/resolv/", "libraries/safe-exceptions/", "libraries/splitmix/",
+              "libraries/tar/", "libraries/th-compat/", "libraries/unordered-containers/",
+              "libraries/zlib/",
+              "utils/hpc/", "utils/hsc2hs/", "nofib/",
               "external-packages/" ]
             excluded f = f `elem` excludeList || any (`isPrefixOf` f) absorbedLibraries
         files <- lines <$> readProcess "git" ["ls-tree", "--name-only", "-r", "HEAD"] ""

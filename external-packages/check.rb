@@ -139,7 +139,11 @@ build_root = File.expand_path(opts[:build_root], REPO)
 ghc = File.join(build_root, 'stage1', 'bin', 'ghc')
 ghc_pkg = File.join(build_root, 'stage1', 'bin', 'ghc-pkg')
 pkg_cache = File.join(build_root, 'stage1', 'lib', 'package.conf.d', 'package.cache')
-[ghc, ghc_pkg, pkg_cache].each do |f|
+# The cabal-install that Hadrian builds with the compiler drives the builds,
+# not the one on the PATH.
+CABAL = File.join(build_root, 'stage1', 'bin', 'cabal')
+CABAL_INSTALL_DB = Dist.cabal_install_db(build_root)
+[ghc, ghc_pkg, pkg_cache, CABAL, CABAL_INSTALL_DB].each do |f|
   abort "check.rb: #{f} not found; run hadrian/build first" unless File.exist?(f)
 end
 
@@ -178,8 +182,9 @@ ENV['PATH'] = "#{File.dirname(ghc)}:#{ENV['PATH']}"
 # the project, which in this corpus is every package; a measurement run
 # adds -ddump-minimal-imports to each compilation that way.
 def cabal_common(project, builddir, ghc, ghc_pkg, ghc_options = nil)
-  cmd = ['cabal', '--offline', "--project-file=#{project}", "--builddir=#{builddir}",
+  cmd = [CABAL, '--offline', "--project-file=#{project}", "--builddir=#{builddir}",
          "--with-compiler=#{ghc}", "--with-hc-pkg=#{ghc_pkg}",
+         "--package-db=#{CABAL_INSTALL_DB}",
          '--write-ghc-environment-files=always']
   cmd << "--ghc-options=#{ghc_options}" if ghc_options
   cmd
@@ -354,13 +359,14 @@ if opts[:tests]
       test_status[name] = 'skipped'
       next
     end
-    # {ghc}, {ghc-pkg}, {builddir}, {pkgbuilddir} (the package's own build
-    # directory under it), {jobs} and {bin:PKG:exe:NAME} (the path cabal
-    # list-bin prints) are expanded in env values and test_exec arguments.
+    # {ghc}, {ghc-pkg}, {cabal} (the cabal Hadrian builds), {builddir},
+    # {pkgbuilddir} (the package's own build directory under it), {jobs}
+    # and {bin:PKG:exe:NAME} (the path cabal list-bin prints) are expanded
+    # in env values and test_exec arguments.
     common = entry_common[name]
     expand = lambda do |arg|
       arg.to_s.gsub(/\{bin:([^}]+)\}/) { `#{(common + ['list-bin', Regexp.last_match(1)]).shelljoin}`.strip }
-         .gsub('{ghc}', ghc).gsub('{ghc-pkg}', ghc_pkg)
+         .gsub('{ghc}', ghc).gsub('{ghc-pkg}', ghc_pkg).gsub('{cabal}', CABAL)
          .gsub('{builddir}', entry_builddir[name]).gsub('{jobs}', opts[:jobs].to_s)
          .gsub('{pkgbuilddir}') { Dir.glob(File.join(entry_builddir[name], 'build', '*', 'ghc-*', "#{name}-*")).first.to_s }
     end

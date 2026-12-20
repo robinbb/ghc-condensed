@@ -20,11 +20,16 @@ module Distribution.Parsec
     -- ** Warnings
   , PWarnType (..)
   , PWarning (..)
+  , PWarningWithSource (..)
+  , PSource (..)
   , showPWarning
+  , showPWarningWithSource
 
     -- ** Errors
   , PError (..)
+  , PErrorWithSource (..)
   , showPError
+  , showPErrorWithSource
 
     -- * Position
   , Position (..)
@@ -51,18 +56,21 @@ module Distribution.Parsec
 
 import Data.ByteString (ByteString)
 import Data.Char (digitToInt, intToDigit)
+import Data.Functor (($>))
 import Data.List (transpose)
 import Distribution.CabalSpecVersion
 import Distribution.Compat.Prelude
-import Distribution.Parsec.Error (PError (..), showPError)
+import Distribution.Parsec.Error (PError (..), PErrorWithSource (..), showPError, showPErrorWithSource)
+
+import Data.Monoid (Last (..))
 import Distribution.Parsec.FieldLineStream (FieldLineStream, fieldLineStreamFromBS, fieldLineStreamFromString)
 import Distribution.Parsec.Position (Position (..), incPos, retPos, showPos, zeroPos)
-import Distribution.Parsec.Warning (PWarnType (..), PWarning (..), showPWarning)
+import Distribution.Parsec.Warning
 import Numeric (showIntAtBase)
 
+import qualified Control.Monad.Fail as Fail
 import qualified Distribution.Compat.CharParsing as P
 import qualified Distribution.Compat.DList as DList
-import qualified Distribution.Compat.MonadFail as Fail
 import qualified Text.Parsec as Parsec
 
 -------------------------------------------------------------------------------
@@ -242,13 +250,19 @@ instance Parsec Bool where
       postprocess str
         | str == "True" = pure True
         | str == "False" = pure False
-        | lstr == "true" = parsecWarning PWTBoolCase caseWarning *> pure True
-        | lstr == "false" = parsecWarning PWTBoolCase caseWarning *> pure False
+        | lstr == "true" = parsecWarning PWTBoolCase caseWarning $> True
+        | lstr == "false" = parsecWarning PWTBoolCase caseWarning $> False
         | otherwise = fail $ "Not a boolean: " ++ str
         where
           lstr = map toLower str
           caseWarning =
             "Boolean values are case sensitive, use 'True' or 'False'."
+
+instance Parsec a => Parsec (Last a) where
+  parsec = parsecLast
+
+parsecLast :: (Parsec a, CabalParsing m) => m (Last a)
+parsecLast = (Last . Just <$> parsec) <|> pure mempty
 
 -- | @[^ ,]@
 parsecToken :: CabalParsing m => m String

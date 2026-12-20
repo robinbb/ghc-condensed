@@ -42,7 +42,7 @@ preBuildRules inputs = do
 -- it imports, so 'preBuildRules' ties the knot with 'mfix'.
 preBuildRulesFrom :: PreBuildComponentInputs -> Map.Map ModuleName RuleId -> RulesM (Map.Map ModuleName RuleId)
 preBuildRulesFrom (PreBuildComponentInputs { buildingWhat = what, localBuildInfo = lbi, targetInfo = tgt }) modToRuleId = do
-  let verbosity = buildingWhatVerbosity what
+  let verbosityFlags = buildingWhatVerbosity what
       clbi = targetCLBI tgt
       autogenDir = autogenComponentModulesDir lbi clbi
       buildDir = componentBuildDir lbi clbi
@@ -72,7 +72,8 @@ preBuildRulesFrom (PreBuildComponentInputs { buildingWhat = what, localBuildInfo
 computeC2HsDepsAction :: C2HsDepsInput -> IO ([Dependency], [ModuleName])
 computeC2HsDepsAction (C2HsDepsInput {..}) = do
   importLine : _srcLines <- lines <$> readFile (getSymbolicPath $ inDir </> moduleNameSymbolicPath modNm <.> "myChs")
-  let imports :: [ModuleName]
+  let verbosity = mkVerbosity defaultVerbosityHandles verbosityFlags
+      imports :: [ModuleName]
       imports
         | "imports:" `isPrefixOf` importLine
         = map fromString $ words $ drop 8 importLine
@@ -90,6 +91,7 @@ computeC2HsDepsAction (C2HsDepsInput {..}) = do
 runC2HsAction :: C2HsInput -> [ModuleName] -> IO ()
 runC2HsAction (C2HsInput {..}) importModNms = do
   let modPath = moduleNameSymbolicPath modNm
+      verbosity = mkVerbosity defaultVerbosityHandles verbosityFlags
   warn verbosity $ "Running C2Hs on " ++ modName modNm ++ ".myChs.\n C2Hs dependencies: " ++ modNames importModNms
   _importLine : srcLines <- lines <$> readFile (getSymbolicPath $ inDir </> modPath <.> "myChs")
 
@@ -101,7 +103,7 @@ runC2HsAction (C2HsInput {..}) importModNms = do
 -- | Input to C2Hs dependency computation
 data C2HsDepsInput
   = C2HsDepsInput
-  { verbosity :: Verbosity
+  { verbosityFlags :: VerbosityFlags
   , inDir :: SymbolicPath Pkg (Dir Source)
   , modNm :: ModuleName
   , ruleIds :: Map.Map ModuleName RuleId
@@ -112,7 +114,7 @@ data C2HsDepsInput
 -- | Input to C2Hs command
 data C2HsInput
   = C2HsInput
-  { verbosity :: Verbosity
+  { verbosityFlags :: VerbosityFlags
   , modNm :: ModuleName
   , inDir :: SymbolicPath Pkg (Dir Source)
   , hsDir :: SymbolicPath Pkg (Dir Source)

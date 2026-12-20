@@ -1,0 +1,2 @@
+import Prelude (Bool (False))
+b = False

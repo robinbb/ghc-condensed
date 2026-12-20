@@ -11,6 +11,7 @@ module Distribution.Client.ScriptUtils
   , withContextAndSelectors
   , AcceptNoTargets (..)
   , TargetContext (..)
+  , TargetsAction
   , updateContextAndWriteProjectFile
   , updateContextAndWriteProjectFile'
   , fakeProjectSourcePackage
@@ -55,9 +56,9 @@ import Distribution.Client.ProjectConfig
   , withGlobalConfig
   , withProjectOrGlobalConfig
   )
+import Distribution.Client.ProjectConfig.Import (ProjectConfigSkeleton, reportDuplicateImports)
 import Distribution.Client.ProjectConfig.Legacy
-  ( ProjectConfigSkeleton
-  , instantiateProjectConfigSkeletonFetchingCompiler
+  ( instantiateProjectConfigSkeletonFetchingCompiler
   , parseProject
   )
 import Distribution.Client.ProjectConfig.Types (ProjectConfigToParse (..))
@@ -88,6 +89,9 @@ import Distribution.Client.Types
 import Distribution.Compiler
   ( CompilerId (..)
   , perCompilerFlavorToList
+  )
+import qualified Distribution.Deprecated.ProjectParseUtils as OldParser
+  ( ProjectParseResult (..)
   )
 import Distribution.FieldGrammar
   ( parseFieldGrammar
@@ -129,7 +133,6 @@ import Distribution.Simple.Utils
   ( createDirectoryIfMissingVerbose
   , createTempDirectory
   , dieWithException
-  , handleDoesNotExist
   , readUTF8File
   , warn
   , writeUTF8File
@@ -196,7 +199,7 @@ import System.Directory
   ( canonicalizePath
   , doesFileExist
   , getTemporaryDirectory
-  , removeDirectoryRecursive
+  , removePathForcibly
   )
 import System.FilePath
   ( makeRelative
@@ -267,6 +270,9 @@ data TargetContext
     ScriptContext FilePath Executable
   deriving (Eq, Show)
 
+-- | An action working with selected targets within a context.
+type TargetsAction targets a = TargetContext -> ProjectBaseContext -> targets -> IO a
+
 -- | Determine whether the targets represent regular targets or a script
 -- and return the proper context and target selectors.
 -- Die with an error message if selectors are valid as neither regular targets or as a script.
@@ -287,8 +293,7 @@ withContextAndSelectors
   -- ^ Global flags.
   -> CurrentCommand
   -- ^ Current Command (usually for error reporting).
-  -> (TargetContext -> ProjectBaseContext -> [TargetSelector] -> IO b)
-  -- ^ The body of your command action.
+  -> TargetsAction [TargetSelector] b
   -> IO b
 withContextAndSelectors verbosity noTargets kind flags@NixStyleFlags{..} targetStrings globalFlags cmd act =
   withTemporaryTempDirectory $ \mkTmpDir -> do
@@ -324,7 +329,7 @@ withContextAndSelectors verbosity noTargets kind flags@NixStyleFlags{..} targetS
             | TargetString1 script <- t -> scriptOrError script err
           Left err@(TargetSelectorExpected t _ _ : _)
             | TargetString1 script <- t -> scriptOrError script err
-          Left err@(MatchingInternalError _ _ _ : _) -- Handle ':' in middle of script name.
+          Left err@(MatchingInternalError{} : _) -- Handle ':' in middle of script name.
             | [script] <- targetStrings -> scriptOrError script err
           Left err -> reportTargetSelectorProblems verbosity err
           Right sels -> return (tc, ctx, sels)
@@ -372,13 +377,13 @@ withContextAndSelectors verbosity noTargets kind flags@NixStyleFlags{..} targetS
           projectCfgSkeleton <- readProjectBlockFromScript verbosity httpTransport (distDirLayout ctx) (takeFileName script) scriptContents
 
           createDirectoryIfMissingVerbose verbosity True (distProjectCacheDirectory $ distDirLayout ctx)
-          (compiler, platform@(Platform arch os), _) <- runRebuild projectRoot $ configureCompiler verbosity (distDirLayout ctx) (fst (ignoreConditions projectCfgSkeleton) <> projectConfig ctx)
+          (compiler, platform@(Platform arch os), _) <- runRebuild projectRoot $ configureCompiler verbosity (distDirLayout ctx) (snd (ignoreConditions projectCfgSkeleton) <> projectConfig ctx)
 
           (projectCfg, _) <- instantiateProjectConfigSkeletonFetchingCompiler (pure (os, arch, compiler)) mempty projectCfgSkeleton
 
           let ctx' = ctx & lProjectConfig %~ (<> projectCfg)
 
-              build_dir = distBuildDirectory (distDirLayout ctx') $ (scriptDistDirParams script) ctx' compiler platform
+              build_dir = distBuildDirectory (distDirLayout ctx') $ scriptDistDirParams script ctx' compiler platform
               exePath = build_dir </> "bin" </> scriptExeFileName script
               exePathRel = makeRelative (normalise projectRoot) exePath
 
@@ -405,7 +410,7 @@ withTemporaryTempDirectory act = newEmptyMVar >>= \m -> bracket (getMkTmp m) (rm
       let tmpDir = tmpBaseDir </> tmpRelDir
       putMVar m tmpDir
       return tmpDir
-    rmTmp m _ = tryTakeMVar m >>= maybe (return ()) (handleDoesNotExist () . removeDirectoryRecursive)
+    rmTmp m _ = tryTakeMVar m >>= maybe (return ()) removePathForcibly
 
 scriptComponentName :: IsString s => FilePath -> s
 scriptComponentName scriptPath = fromString cname
@@ -471,14 +476,14 @@ updateContextAndWriteProjectFile ctx scriptPath scriptExecutable = do
     sourcePackage =
       fakeProjectSourcePackage projectRoot
         & lSrcpkgDescription . L.condExecutables
-          .~ [(scriptComponentName scriptPath, CondNode executable (targetBuildDepends $ buildInfo executable) [])]
+          .~ [(scriptComponentName scriptPath, CondNode executable [])]
     executable =
       scriptExecutable
         & L.modulePath .~ absScript
 
   updateContextAndWriteProjectFile' ctx sourcePackage
 
-parseScriptBlock :: BS.ByteString -> ParseResult Executable
+parseScriptBlock :: BS.ByteString -> ParseResult src Executable
 parseScriptBlock str =
   case readFields str of
     Right fs -> do
@@ -520,9 +525,12 @@ readProjectBlockFromScript :: Verbosity -> HttpTransport -> DistDirLayout -> Str
 readProjectBlockFromScript verbosity httpTransport DistDirLayout{distDownloadSrcDirectory} scriptName str = do
   case extractScriptBlock "project" str of
     Left _ -> return mempty
-    Right x ->
-      reportParseResult verbosity "script" scriptName
-        =<< parseProject scriptName distDownloadSrcDirectory httpTransport verbosity (ProjectConfigToParse x)
+    Right bs -> do
+      res <- parseProject scriptName distDownloadSrcDirectory httpTransport verbosity (ProjectConfigToParse bs)
+      case res of
+        OldParser.ProjectParseOk _ skeleton -> reportDuplicateImports verbosity skeleton
+        OldParser.ProjectParseFailed{} -> pure ()
+      reportParseResult verbosity "script" scriptName res
 
 -- | Extract the first encountered script metadata block started end
 -- terminated by the tokens

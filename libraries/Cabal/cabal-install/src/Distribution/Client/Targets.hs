@@ -80,6 +80,7 @@ import Distribution.PackageDescription
 import Distribution.Simple.Utils
   ( dieWithException
   , lowercase
+  , ordNub
   )
 import Distribution.Types.Flag
   ( parsecFlagAssignmentNonEmpty
@@ -162,16 +163,13 @@ data UserTarget
 
 readUserTargets :: Verbosity -> [String] -> IO [UserTarget]
 readUserTargets verbosity targetStrs = do
-  (problems, targets) <-
-    liftM
-      partitionEithers
-      (traverse readUserTarget targetStrs)
+  (problems, targets) <- partitionEithers <$> traverse readUserTarget targetStrs
   reportUserTargetProblems verbosity problems
   return targets
 
 data UserTargetProblem
   = UserTargetUnexpectedFile String
-  | UserTargetNonexistantFile String
+  | UserTargetNonexistentFile String
   | UserTargetUnexpectedUriScheme String
   | UserTargetUnrecognisedUri String
   | UserTargetUnrecognised String
@@ -208,7 +206,7 @@ readUserTarget targetstr =
             | isFile =
                 Just (Left (UserTargetUnexpectedFile filename))
             | parentDirExists =
-                Just (Left (UserTargetNonexistantFile filename))
+                Just (Left (UserTargetNonexistentFile filename))
             | otherwise =
                 Nothing
       return result
@@ -240,10 +238,10 @@ reportUserTargetProblems verbosity problems = do
     [] -> return ()
     target ->
       dieWithException verbosity $ ReportUserTargetProblems target
-  case [target | UserTargetNonexistantFile target <- problems] of
+  case [target | UserTargetNonexistentFile target <- problems] of
     [] -> return ()
     target ->
-      dieWithException verbosity $ ReportUserTargerNonexistantFile target
+      dieWithException verbosity $ ReportUserTargetNonexistentFile target
 
   case [target | UserTargetUnexpectedFile target <- problems] of
     [] -> return ()
@@ -557,7 +555,7 @@ disambiguatePackageName
   -> PackageName
   -> MaybeAmbiguous PackageName
 disambiguatePackageName (PackageNameEnv pkgNameLookup) name =
-  case nub (pkgNameLookup name) of
+  case ordNub (pkgNameLookup name) of
     [] -> None
     names -> case find (name ==) names of
       Just name' -> Unambiguous name'
@@ -607,6 +605,7 @@ data UserQualifier
   deriving (Eq, Show, Generic)
 
 instance Binary UserQualifier
+instance NFData UserQualifier
 instance Structured UserQualifier
 
 -- | Version of 'ConstraintScope' that a user may specify on the
@@ -621,6 +620,7 @@ data UserConstraintScope
   deriving (Eq, Show, Generic)
 
 instance Binary UserConstraintScope
+instance NFData UserConstraintScope
 instance Structured UserConstraintScope
 
 fromUserQualifier :: UserQualifier -> Qualifier
@@ -641,6 +641,7 @@ data UserConstraint
   deriving (Eq, Show, Generic)
 
 instance Binary UserConstraint
+instance NFData UserConstraint
 instance Structured UserConstraint
 
 userConstraintPackageName :: UserConstraint -> PackageName

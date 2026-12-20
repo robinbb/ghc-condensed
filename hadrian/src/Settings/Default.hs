@@ -191,6 +191,7 @@ stagedPackages stage = do
         , if winTarget then win32 else unix
         , runGhc
         ]
+      , cabalInstallPackages
       , when (winTarget && not cross)
         [ -- See Note [Hadrian's ghci-wrapper package]
           ghciWrapper

@@ -99,6 +99,7 @@ import Distribution.Client.Compat.Prelude hiding (get)
 import Distribution.Client.Types.AllowNewer (AllowNewer (..), AllowOlder (..), RelaxDeps (..))
 import Distribution.Client.Types.Credentials (Password (..), Token (..), Username (..))
 import Distribution.Client.Types.Repo (LocalRepo (..), RemoteRepo (..))
+import Distribution.Client.Types.RepoName
 import Distribution.Client.Types.WriteGhcEnvironmentFilesPolicy
 
 import Distribution.Client.BuildReports.Types
@@ -223,7 +224,9 @@ import Distribution.Types.UnqualComponentName
   ( unqualComponentNameToPackageName
   )
 import Distribution.Verbosity
-  ( lessVerbose
+  ( VerbosityFlags
+  , defaultVerbosityHandles
+  , lessVerbose
   , normal
   , verboseNoFlags
   , verboseNoTimestamp
@@ -485,6 +488,13 @@ globalCommand commands =
           trueArg
       , option
           []
+          ["full-version"]
+          "Print full version information with git revision (if available) and compiler"
+          globalFullVersion
+          (\v flags -> flags{globalFullVersion = v})
+          trueArg
+      , option
+          []
           ["numeric-version"]
           "Print just the version number"
           globalNumericVersion
@@ -511,32 +521,6 @@ globalCommand commands =
           globalHttpTransport
           (\v flags -> flags{globalHttpTransport = v})
           (reqArgFlag "HttpTransport")
-      , multiOption
-          "nix"
-          globalNix
-          (\v flags -> flags{globalNix = v})
-          [ optArg'
-              "(True or False)"
-              (maybeToFlag . (readMaybe =<<))
-              ( \case
-                  Flag True -> [Just "enable"]
-                  Flag False -> [Just "disable"]
-                  NoFlag -> []
-              )
-              ""
-              ["nix"] -- Must be empty because we need to return PP.empty from viewAsFieldDescr
-              "[DEPRECATED] Nix integration: run commands through nix-shell if a 'shell.nix' file exists (default is False)"
-          , noArg
-              (Flag True)
-              []
-              ["enable-nix"]
-              "[DEPRECATED] Enable Nix integration: run commands through nix-shell if a 'shell.nix' file exists"
-          , noArg
-              (Flag False)
-              []
-              ["disable-nix"]
-              "[DEPRECATED] Disable Nix integration"
-          ]
       , option
           []
           ["store-dir", "storedir"]
@@ -692,7 +676,7 @@ filterConfigureFlags' :: ConfigFlags -> Version -> ConfigFlags
 filterConfigureFlags' flags cabalLibVersion
   -- NB: we expect the latest version to be the most common case,
   -- so test it first.
-  | cabalLibVersion >= mkVersion [3, 13, 0] = flags_latest
+  | cabalLibVersion >= mkVersion [3, 17, 0] = flags_latest
   -- The naming convention is that flags_version gives flags with
   -- all flags *introduced* in version eliminated.
   -- It is NOT the latest version of Cabal library that
@@ -715,6 +699,7 @@ filterConfigureFlags' flags cabalLibVersion
   | cabalLibVersion < mkVersion [3, 7, 0] = flags_3_7_0
   | cabalLibVersion < mkVersion [3, 11, 0] = flags_3_11_0
   | cabalLibVersion < mkVersion [3, 13, 0] = flags_3_13_0
+  | cabalLibVersion < mkVersion [3, 17, 0] = flags_3_17_0
   | otherwise = error "the impossible just happened" -- see first guard
   where
     flags_latest =
@@ -726,6 +711,12 @@ filterConfigureFlags' flags cabalLibVersion
           configConstraints = []
         }
 
+    flags_3_17_0 =
+      flags_latest
+        { configBytecodeLib = NoFlag
+        , configInstallDirs = (configInstallDirs flags){bytecodelibdir = NoFlag}
+        }
+
     flags_3_13_0 =
       let scrubVersion pc =
             pc
@@ -733,7 +724,7 @@ filterConfigureFlags' flags cabalLibVersion
                   (promisedComponentPackage pc){pkgVersion = nullVersion}
               }
        in -- Earlier Cabal versions don't understand about ..
-          flags_latest
+          flags_3_17_0
             { -- Building profiled shared libraries
               configProfShared = NoFlag
             , configIgnoreBuildTools = NoFlag
@@ -780,7 +771,7 @@ filterConfigureFlags' flags cabalLibVersion
                       cid
                 convertToLegacyInternalDep (GivenComponent pn LMainLibName cid) =
                   Just $ GivenComponent pn LMainLibName cid
-             in catMaybes $ convertToLegacyInternalDep <$> configDependencies flags
+             in mapMaybe convertToLegacyInternalDep (configDependencies flags)
         , -- Cabal < 2.5 doesn't know about '--allow-depending-on-private-libs'.
           configAllowDependingOnPrivateLibs = NoFlag
         , -- Cabal < 2.5 doesn't know about '--enable/disable-executable-static'.
@@ -893,6 +884,7 @@ configCompilerAux' :: ConfigFlags -> IO (Compiler, Platform, ProgramDb)
 configCompilerAux' configFlags = do
   let commonFlags = configCommonFlags configFlags
   configCompilerAuxEx
+    defaultVerbosityHandles
     configFlags
       { -- FIXME: make configCompilerAux use a sensible verbosity
         configCommonFlags =
@@ -1012,7 +1004,7 @@ configureExOptions _showOrParseArgs src =
   , option
       []
       ["allow-older"]
-      ("Ignore lower bounds in all dependencies or DEPS")
+      "Ignore lower bounds in all dependencies or DEPS"
       (fmap unAllowOlder . configAllowOlder)
       (\v flags -> flags{configAllowOlder = fmap AllowOlder v})
       ( optArg
@@ -1024,7 +1016,7 @@ configureExOptions _showOrParseArgs src =
   , option
       []
       ["allow-newer"]
-      ("Ignore upper bounds in all dependencies or DEPS")
+      "Ignore upper bounds in all dependencies or DEPS"
       (fmap unAllowNewer . configAllowNewer)
       (\v flags -> flags{configAllowNewer = fmap AllowNewer v})
       ( optArg
@@ -1078,10 +1070,10 @@ relaxDepsParser = do
           ++ "packages to use newer versions."
     else return . Just . RelaxDepsSome . toList $ rs
 
-relaxDepsPrinter :: (Maybe RelaxDeps) -> [Maybe String]
+relaxDepsPrinter :: Maybe RelaxDeps -> [Maybe String]
 relaxDepsPrinter Nothing = []
 relaxDepsPrinter (Just RelaxDepsAll) = [Nothing]
-relaxDepsPrinter (Just (RelaxDepsSome pkgs)) = map (Just . prettyShow) $ pkgs
+relaxDepsPrinter (Just (RelaxDepsSome pkgs)) = map (Just . prettyShow) pkgs
 
 instance Monoid ConfigExFlags where
   mempty = gmempty
@@ -1136,8 +1128,7 @@ buildCommand =
             ++ "Affected by configuration options, see `v1-configure`.\n"
     , commandDefaultFlags = commandDefaultFlags parent
     , commandUsage =
-        usageAlternatives "v1-build" $
-          ["[FLAGS]", "COMPONENTS [FLAGS]"]
+        usageAlternatives "v1-build" ["[FLAGS]", "COMPONENTS [FLAGS]"]
     , commandOptions = commandOptions parent
     , commandNotes = Just $ \pname ->
         "Examples:\n"
@@ -1413,7 +1404,7 @@ data FetchFlags = FetchFlags
   , fetchOnlyConstrained :: Flag OnlyConstrained
   , fetchTests :: Flag Bool
   , fetchBenchmarks :: Flag Bool
-  , fetchVerbosity :: Flag Verbosity
+  , fetchVerbosity :: Flag VerbosityFlags
   }
 
 defaultFetchFlags :: FetchFlags
@@ -1546,7 +1537,7 @@ data FreezeFlags = FreezeFlags
   , freezeStrongFlags :: Flag StrongFlags
   , freezeAllowBootLibInstalls :: Flag AllowBootLibInstalls
   , freezeOnlyConstrained :: Flag OnlyConstrained
-  , freezeVerbosity :: Flag Verbosity
+  , freezeVerbosity :: Flag VerbosityFlags
   }
 
 defaultFreezeFlags :: FreezeFlags
@@ -1676,7 +1667,7 @@ genBoundsCommand =
 -- ------------------------------------------------------------
 
 data CheckFlags = CheckFlags
-  { checkVerbosity :: Flag Verbosity
+  { checkVerbosity :: Flag VerbosityFlags
   , checkIgnore :: [CheckExplanationIDString]
   }
   deriving (Show)
@@ -1728,7 +1719,7 @@ checkOptions' _showOrParseArgs =
 -- ------------------------------------------------------------
 
 data UpdateFlags = UpdateFlags
-  { updateVerbosity :: Flag Verbosity
+  { updateVerbosity :: Flag VerbosityFlags
   , updateIndexState :: Flag TotalIndexState
   }
   deriving (Generic)
@@ -1753,7 +1744,7 @@ cleanCommand =
         "Usage: " ++ pname ++ " v1-clean [FLAGS]\n"
     }
 
-formatCommand :: CommandUI (Flag Verbosity)
+formatCommand :: CommandUI (Flag VerbosityFlags)
 formatCommand =
   CommandUI
     { commandName = "format"
@@ -1823,7 +1814,8 @@ data ReportFlags = ReportFlags
   { reportToken :: Flag Token
   , reportUsername :: Flag Username
   , reportPassword :: Flag Password
-  , reportVerbosity :: Flag Verbosity
+  , reportVerbosity :: Flag VerbosityFlags
+  , reportRepoName :: Flag RepoName
   }
   deriving (Generic)
 
@@ -1834,6 +1826,7 @@ defaultReportFlags =
     , reportUsername = mempty
     , reportPassword = mempty
     , reportVerbosity = toFlag normal
+    , reportRepoName = mempty
     }
 
 reportCommand :: CommandUI ReportFlags
@@ -1882,6 +1875,13 @@ reportCommand =
                 (toFlag . Password)
                 (flagToList . fmap unPassword)
             )
+        , option
+            ['R']
+            ["repository"]
+            "Package repository to upload to."
+            reportRepoName
+            (\v flags -> flags{reportRepoName = v})
+            (reqArg' "REPOSITORY" (toFlag . RepoName) (flagToList . fmap unRepoName))
         ]
     }
 
@@ -1905,7 +1905,8 @@ data GetFlags = GetFlags
   , getIndexState :: Flag TotalIndexState
   , getActiveRepos :: Flag ActiveRepos
   , getSourceRepository :: Flag (Maybe RepoKind)
-  , getVerbosity :: Flag Verbosity
+  , getVerbosity :: Flag VerbosityFlags
+  , getRepoName :: Flag RepoName
   }
   deriving (Generic)
 
@@ -1919,6 +1920,7 @@ defaultGetFlags =
     , getActiveRepos = mempty
     , getSourceRepository = mempty
     , getVerbosity = toFlag normal
+    , getRepoName = mempty
     }
 
 getCommand :: CommandUI GetFlags
@@ -2001,6 +2003,13 @@ getCommand =
             getPristine
             (\v flags -> flags{getPristine = v})
             trueArg
+        , option
+            ['R']
+            ["repository"]
+            "Package repository to fetch from."
+            getRepoName
+            (\v flags -> flags{getRepoName = v})
+            (reqArg' "REPOSITORY" (toFlag . RepoName) (flagToList . fmap unRepoName))
         ]
     }
 
@@ -2059,7 +2068,7 @@ data ListFlags = ListFlags
   { listInstalled :: Flag Bool
   , listSimpleOutput :: Flag Bool
   , listCaseInsensitive :: Flag Bool
-  , listVerbosity :: Flag Verbosity
+  , listVerbosity :: Flag VerbosityFlags
   , listPackageDBs :: [Maybe PackageDB]
   , listHcPath :: Flag FilePath
   }
@@ -2169,7 +2178,7 @@ instance Semigroup ListFlags where
 -- ------------------------------------------------------------
 
 data InfoFlags = InfoFlags
-  { infoVerbosity :: Flag Verbosity
+  { infoVerbosity :: Flag VerbosityFlags
   , infoPackageDBs :: [Maybe PackageDB]
   }
   deriving (Generic)
@@ -2390,7 +2399,7 @@ installCommand =
           ++ pname
           ++ " v1-install haddock --bindir=$HOME/hask-bin/ --datadir=$HOME/hask-data/\n"
           ++ "  "
-          ++ (map (const ' ') pname)
+          ++ map (const ' ') pname
           ++ "                         "
           ++ "    Change installation destination\n"
     , commandDefaultFlags = (mempty, mempty, mempty, mempty, mempty, mempty)
@@ -2447,8 +2456,7 @@ haddockCommand :: CommandUI HaddockFlags
 haddockCommand =
   Cabal.haddockCommand
     { commandUsage =
-        usageAlternatives "v1-haddock" $
-          ["[FLAGS]", "COMPONENTS [FLAGS]"]
+        usageAlternatives "v1-haddock" ["[FLAGS]", "COMPONENTS [FLAGS]"]
     }
 
 filterHaddockArgs :: [String] -> Version -> [String]
@@ -2625,7 +2633,7 @@ installOptions showOrParseArgs =
       ( reqArg
           "DATABASE"
           (succeedReadE (Flag . Cabal.CopyToDb))
-          (\f -> case f of Flag (Cabal.CopyToDb p) -> [p]; _ -> [])
+          (\case Flag (Cabal.CopyToDb p) -> [p]; _ -> [])
       )
   ]
     ++ optionSolverFlags
@@ -2876,7 +2884,8 @@ data UploadFlags = UploadFlags
   , uploadUsername :: Flag Username
   , uploadPassword :: Flag Password
   , uploadPasswordCmd :: Flag [String]
-  , uploadVerbosity :: Flag Verbosity
+  , uploadVerbosity :: Flag VerbosityFlags
+  , uploadRepoName :: Flag RepoName
   }
   deriving (Generic)
 
@@ -2890,6 +2899,7 @@ defaultUploadFlags =
     , uploadPassword = mempty
     , uploadPasswordCmd = mempty
     , uploadVerbosity = toFlag normal
+    , uploadRepoName = mempty
     }
 
 uploadCommand :: CommandUI UploadFlags
@@ -2974,6 +2984,13 @@ uploadCommand =
                 )
                 (flagElim [] (pure . unwords . fmap show))
             )
+        , option
+            ['R']
+            ["repository"]
+            "Package repository to upload to."
+            uploadRepoName
+            (\v flags -> flags{uploadRepoName = v})
+            (reqArg' "REPOSITORY" (toFlag . RepoName) (flagToList . fmap unRepoName))
         ]
     }
 
@@ -2999,12 +3016,12 @@ initCommand =
         wrapText $
           "Create a .cabal, CHANGELOG.md, minimal initial Haskell code and optionally a LICENSE file.\n"
             ++ "\n"
-            ++ "Calling init with no arguments runs interactive mode, "
+            ++ "Calling init with no arguments runs interactive mode by default, "
             ++ "which will try to guess as much as possible and prompt you for the rest.\n"
             ++ "Non-interactive mode can be invoked by the -n/--non-interactive flag, "
-            ++ "which will let you specify the options via flags and will use the defaults for the rest.\n"
-            ++ "It is also possible to call init with a single argument, which denotes the project's desired "
-            ++ "root directory.\n"
+            ++ "which will let you specify the options via flags and will either use the defaults for the rest, "
+            ++ "or attempt to infer sensible defaults from your local development environment (e.g. $PATH).\n"
+            ++ "For a basic simple project with minimal prompting and sensible defaults, issue the --simple flag.\n"
     , commandNotes = Nothing
     , commandUsage = \pname ->
         "Usage: " ++ pname ++ " init [PROJECT ROOT] [FLAGS]\n"
@@ -3017,7 +3034,10 @@ initOptions _ =
   [ option
       ['i']
       ["interactive"]
-      "interactive mode."
+      ( "Interactive mode. Creates a prompt tree for project creation. \n"
+          ++ "If -n/--non-interactive is issued, a simple project with inferred defaults \n"
+          ++ "is created. If --simple is issued, then sensible defaults will be chosen as well."
+      )
       IT.interactive
       (\v flags -> flags{IT.interactive = v})
       (boolOpt' (['i'], ["interactive"]) (['n'], ["non-interactive"]))
@@ -3373,7 +3393,8 @@ copyCommand =
           ++ " v1-copy foo       "
           ++ "    A component (i.e. lib, exe, test suite)"
     , commandUsage =
-        usageAlternatives "v1-copy" $
+        usageAlternatives
+          "v1-copy"
           [ "[FLAGS]"
           , "COMPONENTS [FLAGS]"
           ]
@@ -3473,7 +3494,7 @@ instance Semigroup ActAsSetupFlags where
 -- ------------------------------------------------------------
 
 data UserConfigFlags = UserConfigFlags
-  { userConfigVerbosity :: Flag Verbosity
+  { userConfigVerbosity :: Flag VerbosityFlags
   , userConfigForce :: Flag Bool
   , userConfigAppendLines :: Flag [String]
   }

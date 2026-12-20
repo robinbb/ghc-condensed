@@ -235,7 +235,11 @@ present.each do |m|
   mirrored << m
 end
 macros = File.join(autogen, 'cabal_macros.h')
-argv = ['--make', '-fno-code', '-fforce-recomp', '-fkeep-going', '-hide-all-packages', '-package-db', db, *deps,
+# cabal-install's own libraries, which the corpus uses as installed packages
+# (lib/dist.rb, Dist.cabal_install_db), below the dist's store
+cabal_install_db = File.join(File.dirname(File.dirname(GHC)), 'lib', 'cabal-install.conf.d')
+argv = ['--make', '-fno-code', '-fforce-recomp', '-fkeep-going', '-hide-all-packages',
+        *(File.directory?(cabal_install_db) ? ['-package-db', cabal_install_db] : []), '-package-db', db, *deps,
         "-i#{mirror}", *srcdirs.map { |d| "-i#{File.join(src, d)}" }, "-i#{build}", "-i#{autogen}",
         *(File.file?(macros) ? ['-optP-include', "-optP#{macros}"] : []), "-I#{autogen}", "-I#{build}", *incs,
         *exts, *cpp, '-w', *flags, '-outputdir', odir, *present, *(main_file ? [main_file] : [])]

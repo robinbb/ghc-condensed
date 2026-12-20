@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 
@@ -36,6 +35,7 @@ module Distribution.Client.VCS
   ) where
 
 import Distribution.Client.Compat.Prelude
+import Prelude ()
 
 import Distribution.Client.RebuildMonad
   ( MonitorFilePath
@@ -69,13 +69,16 @@ import Distribution.Types.SourceRepo
   , RepoType (..)
   )
 import Distribution.Verbosity as Verbosity
-  ( normal
+  ( VerbosityLevel (..)
+  , verbosityLevel
   )
 import Distribution.Version
   ( mkVersion
   )
 
-
+import Control.Concurrent
+  ( threadDelay
+  )
 import Control.Exception
   ( throw
   , try
@@ -89,7 +92,6 @@ import qualified Data.Map as Map
 import System.Directory
   ( doesDirectoryExist
   , doesFileExist
-  , removeDirectoryRecursive
   , removePathForcibly
   )
 import System.FilePath
@@ -323,7 +325,7 @@ vcsBzr =
           Nothing -> []
           Just tag -> ["-r", "tag:" ++ tag]
         verboseArg :: [String]
-        verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+        verboseArg = ["--quiet" | verbosityLevel verbosity < Verbosity.Normal]
 
     vcsSyncRepos
       :: Verbosity
@@ -376,7 +378,7 @@ vcsDarcs =
           Nothing -> []
           Just tag -> ["-t", tag]
         verboseArg :: [String]
-        verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+        verboseArg = ["--quiet" | verbosityLevel verbosity < Verbosity.Normal]
 
     vcsSyncRepos
       :: Verbosity
@@ -404,7 +406,7 @@ vcsDarcs =
               pure ()
         Left e | not (isDoesNotExistError e) -> throw e
         _ -> do
-          removeDirectoryRecursive localDir `catch` liftA2 unless isDoesNotExistError throw
+          removePathForcibly localDir
           darcs (takeDirectory localDir) cloneArgs
       where
         darcs :: FilePath -> [String] -> IO ()
@@ -428,7 +430,7 @@ vcsDarcs =
           Nothing -> []
           Just tag -> ["-t" ++ tag]
         verboseArg :: [String]
-        verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+        verboseArg = ["--quiet" | verbosityLevel verbosity < Verbosity.Normal]
 
 darcsProgram :: Program
 darcsProgram =
@@ -481,7 +483,7 @@ vcsGit =
           Just b -> ["--branch", b]
           Nothing -> []
         resetArgs tag = "reset" : verboseArg ++ ["--hard", tag, "--"]
-        verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+        verboseArg = ["--quiet" | verbosityLevel verbosity < Verbosity.Normal]
 
     -- Note: No --depth=1 for vcsCloneRepo since that is used for `cabal get -s`,
     -- whereas `vcsSyncRepo` is used for source-repository-package where we do want shallow clones.
@@ -497,13 +499,20 @@ vcsGit =
       gitProg
       ((primaryRepo, primaryLocalDir) : secondaryRepos) = do
         vcsSyncRepo verbosity gitProg primaryRepo primaryLocalDir Nothing
+        -- Each of the `secondaryRepos` clones the primary checkout as
+        -- `git clone --reference`, so that the group shares one object store.
+        -- But git refuses to reference a shallow clone, so only pass it on
+        -- when git's own marker `.git/shallow` is absent.
+        -- Fixes #12296.
+        primaryIsShallow <- doesFileExist (primaryLocalDir </> ".git" </> "shallow")
+        let peer = if primaryIsShallow then Nothing else Just primaryLocalDir
         sequence_
-          [ vcsSyncRepo verbosity gitProg repo localDir (Just primaryLocalDir)
+          [ vcsSyncRepo verbosity gitProg repo localDir peer
           | (repo, localDir) <- secondaryRepos
           ]
         return
           [ monitorDirectoryExistence dir
-          | dir <- (primaryLocalDir : map snd secondaryRepos)
+          | dir <- primaryLocalDir : map snd secondaryRepos
           ]
 
     -- NOTE: Repositories are cloned once, but can be synchronized multiple times.
@@ -525,18 +534,15 @@ vcsGit =
       dotGitModulesExists <- doesDirectoryExist dotGitModulesPath
       when dotGitModulesExists $ do
         git localDir $ ["submodule", "deinit", "--force", "--all"] ++ verboseArg
-        if buildOS == Windows
-          then do
-            -- Windows can't delete some git files #10182
-            void $
-              Process.createProcess_ "attrib" $
-                Process.shell $
-                  "attrib -s -h -r " <> dotGitModulesPath <> "\\*.* /s /d"
-
-            catch
-              (removePathForcibly dotGitModulesPath)
-              (\e -> if isPermissionError e then removePathForcibly dotGitModulesPath else throw e)
-          else removeDirectoryRecursive dotGitModulesPath
+        -- Windows can't delete some git files #10182
+        when (buildOS == Windows) $
+          void $
+            Process.createProcess_ "attrib" $
+              Process.shell $
+                "attrib -s -h -r " <> dotGitModulesPath <> "\\*.* /s /d"
+        catch
+          (removePathForcibly dotGitModulesPath)
+          (\e -> if isPermissionError e then threadDelay 1000 >> removePathForcibly dotGitModulesPath else throw e)
 
       -- If we want a particular branch or tag, fetch it.
       ref <- case srpBranch `mplus` srpTag of
@@ -568,7 +574,7 @@ vcsGit =
           --    containing the commit that was just fetched. This feels a bit
           --    nasty but seems to work reliably, even if nothing was fetched.
           --    (That is, deleting `FETCH_HEAD` and re-running a `git fetch`
-          --    command will succesfully recreate the `FETCH_HEAD` ref.)
+          --    command will successfully recreate the `FETCH_HEAD` ref.)
           --
           -- Option 2 is what Cabal has done historically, and we're keeping it
           -- for now. Option 1 is possible but seems to have little benefit.
@@ -591,7 +597,7 @@ vcsGit =
         git localDir $ ["submodule", "update", "--force", "--init", "--recursive"] ++ verboseArg
         git localDir $ ["submodule", "foreach", "--recursive"] ++ verboseArg ++ ["git clean -ffxdq"]
 
-      git localDir $ ["clean", "-ffxdq"]
+      git localDir ["clean", "-ffxdq"]
       where
         git :: FilePath -> [String] -> IO ()
         git cwd args =
@@ -609,7 +615,7 @@ vcsGit =
           where
             loc = srpLocation
 
-        verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+        verboseArg = ["--quiet" | verbosityLevel verbosity < Verbosity.Normal]
 
 gitProgram :: Program
 gitProgram =
@@ -621,16 +627,15 @@ gitProgram =
           -- or annoyingly "git version 2.17.1.windows.2" yes, really
           (_ : _ : ver : _) ->
             intercalate "."
-              . takeWhile (all isNum)
+              . takeWhile (all isDigit)
               . split
               $ ver
           _ -> ""
     }
   where
-    isNum c = c >= '0' && c <= '9'
-    isTypical c = isNum c || c == '.'
+    isTypical c = isDigit c || c == '.'
     split cs = case break (== '.') cs of
-      (chunk, []) -> chunk : []
+      (chunk, []) -> [chunk]
       (chunk, _ : rest) -> chunk : split rest
 
 -- | VCS driver for Mercurial.
@@ -664,7 +669,7 @@ vcsHg =
         tagArgs = case srpTag repo of
           Just t -> ["--rev", t]
           Nothing -> []
-        verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+        verboseArg = ["--quiet" | verbosityLevel verbosity < Verbosity.Normal]
 
     vcsSyncRepos
       :: Verbosity
@@ -683,7 +688,7 @@ vcsHg =
           ]
         return
           [ monitorDirectoryExistence dir
-          | dir <- (primaryLocalDir : map snd secondaryRepos)
+          | dir <- primaryLocalDir : map snd secondaryRepos
           ]
     vcsSyncRepo verbosity hgProg repo localDir = do
       exists <- doesDirectoryExist localDir
@@ -699,9 +704,9 @@ vcsHg =
               { progInvokeCwd = Just cwd
               }
         cloneArgs =
-          ["clone", "--noupdate", (srpLocation repo), localDir]
+          ["clone", "--noupdate", srpLocation repo, localDir]
             ++ verboseArg
-        verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+        verboseArg = ["--quiet" | verbosityLevel verbosity < Verbosity.Normal]
         checkoutArgs =
           ["checkout", "--clean"]
             ++ tagArgs
@@ -740,7 +745,7 @@ vcsSvn =
       [programInvocation prog checkoutArgs]
       where
         checkoutArgs = ["checkout", srcuri, destdir] ++ verboseArg
-        verboseArg = ["--quiet" | verbosity < Verbosity.normal]
+        verboseArg = ["--quiet" | verbosityLevel verbosity < Verbosity.Normal]
     -- TODO: branch or tag?
 
     vcsSyncRepos
@@ -877,7 +882,7 @@ vcsPijul =
           ]
         return
           [ monitorDirectoryExistence dir
-          | dir <- (primaryLocalDir : map snd secondaryRepos)
+          | dir <- primaryLocalDir : map snd secondaryRepos
           ]
 
     vcsSyncRepo verbosity pijulProg SourceRepositoryPackage{..} localDir peer = do
@@ -916,5 +921,4 @@ pijulProgram =
           _ -> ""
     }
   where
-    isNum c = c >= '0' && c <= '9'
-    isTypical c = isNum c || c == '.'
+    isTypical c = isDigit c || c == '.'

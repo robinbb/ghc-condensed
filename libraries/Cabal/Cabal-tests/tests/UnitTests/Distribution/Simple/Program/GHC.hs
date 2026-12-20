@@ -3,7 +3,7 @@ module UnitTests.Distribution.Simple.Program.GHC (tests) where
 import Prelude (fromInteger)
 
 import Data.List (unlines, (++))
-import Data.Maybe (Maybe(Just))
+import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Control.Monad (Monad(return))
@@ -66,6 +66,7 @@ tests = testGroup "Distribution.Simple.Program.GHC"
                       , compilerLanguages = []
                       , compilerExtensions = []
                       , compilerProperties = Map.singleton "Support parallel --make" "YES"
+                      , compilerWiredInUnitIds = Nothing
                       })
                   (Platform X86_64 Linux)
                   (mempty { ghcOptNumJobs = Flag (NumJobs (Just 4)) })

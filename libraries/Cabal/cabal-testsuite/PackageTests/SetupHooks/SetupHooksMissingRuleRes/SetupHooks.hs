@@ -8,7 +8,6 @@ import Data.String (fromString)
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Distribution.Simple.SetupHooks
-import Distribution.Utils.Path (makeRelativePathEx)
 
 import qualified Data.List.NonEmpty as NE ( NonEmpty(..) )
 

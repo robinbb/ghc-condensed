@@ -1,4 +1,6 @@
-Extra-Libraries: magic
+-- pkgconfig-depends, not upstream's Extra-Libraries: magic, so that the
+-- registration records the library's directory for GHCi
+pkgconfig-depends: libmagic
 -- End detected settings section.  Everything below here should not
 -- need editing.
 Name: magic

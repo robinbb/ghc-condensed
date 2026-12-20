@@ -8,33 +8,33 @@
 
 -- | Project configuration, implementation in terms of legacy types.
 module Distribution.Client.ProjectConfig.Legacy
-  ( -- Project config skeletons
+  ( -- * Skeletons
     ProjectConfigSkeleton
-  , parseProject
   , instantiateProjectConfigSkeletonFetchingCompiler
   , instantiateProjectConfigSkeletonWithCompiler
   , singletonProjectConfigSkeleton
-  , projectSkeletonImports
 
-    -- * Project config in terms of legacy types
-  , LegacyProjectConfig
+    -- * Parsing
+  , parseProject
   , parseLegacyProjectConfig
+
+    -- * Legacy Configuration
+  , LegacyProjectConfig
   , showLegacyProjectConfig
 
-    -- * Conversion to and from legacy config types
+    -- * Conversions
   , commandLineFlagsToProjectConfig
   , convertLegacyProjectConfig
   , convertLegacyGlobalConfig
   , convertToLegacyProjectConfig
 
-    -- * Internals, just for tests
+    -- * Internals
+
+    -- | These functions are exposed just for tests.
   , parsePackageLocationTokenQ
   , renderPackageLocationToken
   ) where
 
-import Control.Monad (mapM_, sequence)
-
-import Data.Coerce (coerce)
 import Distribution.Client.Compat.Prelude
 
 import Distribution.Types.Flag (FlagName, parsecFlagAssignment)
@@ -57,12 +57,13 @@ import Distribution.Client.CmdInstall.ClientInstallFlags
   , defaultClientInstallFlags
   )
 
-import Distribution.Compat.Lens (toListOf, view)
+import Distribution.Compat.Lens (toListOf)
 
 import Distribution.Solver.Types.ConstraintSource
 import Distribution.Solver.Types.ProjectConfigPath
 
 import Distribution.Client.NixStyleOptions (NixStyleFlags (..))
+import Distribution.Client.ProjectConfig.Import (ProjectConfigSkeleton, cyclicalImportMsg, fetchImport, untrimmedUriImportMsg)
 import Distribution.Client.ProjectFlags (ProjectFlags (..), defaultProjectFlags, projectFlagsOptions)
 import Distribution.Client.Setup
   ( ConfigExFlags (..)
@@ -139,7 +140,7 @@ import Distribution.Types.CondTree
   , CondTree (..)
   , ignoreConditions
   , mapTreeConds
-  , traverseCondTreeC
+  , mapTreeData
   , traverseCondTreeV
   )
 import Distribution.Types.SourceRepo (RepoType)
@@ -148,7 +149,6 @@ import Distribution.Utils.NubList
   , overNubList
   , toNubList
   )
-import Distribution.Utils.String (trim)
 
 import Distribution.Client.HttpUtils
 import Distribution.Client.ParseUtils
@@ -199,30 +199,27 @@ import qualified Data.ByteString.Char8 as BS
 import Data.Functor ((<&>))
 import qualified Data.Map as Map
 import qualified Data.Set as Set
-import Network.URI (URI (..), nullURIAuth, parseURI)
-import System.Directory (createDirectoryIfMissing, makeAbsolute)
-import System.FilePath (isAbsolute, isPathSeparator, makeValid, splitFileName, (</>))
+import Network.URI (URI (..), nullURIAuth)
+import System.Directory (makeAbsolute)
+import System.FilePath (splitFileName)
 import Text.PrettyPrint
   ( Doc
   , render
   , ($+$)
   )
 import qualified Text.PrettyPrint as Disp
+import Control.Monad (sequence, mapM_)
 
 ------------------------------------------------------------------
 -- Handle extended project config files with conditionals and imports.
 --
 
--- | ProjectConfigSkeleton is a tree of conditional blocks and imports wrapping a config. It can be finalized by providing the conditional resolution info
--- and then resolving and downloading the imports
-type ProjectConfigSkeleton = CondTree ConfVar [ProjectConfigPath] ProjectConfig
-
 singletonProjectConfigSkeleton :: ProjectConfig -> ProjectConfigSkeleton
-singletonProjectConfigSkeleton x = CondNode x mempty mempty
+singletonProjectConfigSkeleton x = CondNode (mempty, x) mempty
 
 instantiateProjectConfigSkeletonFetchingCompiler :: Monad m => m (OS, Arch, Compiler) -> FlagAssignment -> ProjectConfigSkeleton -> m (ProjectConfig, Maybe Compiler)
 instantiateProjectConfigSkeletonFetchingCompiler fetch flags skel
-  | null (toListOf traverseCondTreeV skel) = pure (fst (ignoreConditions skel), Nothing)
+  | null (toListOf traverseCondTreeV skel) = pure (ignoreConditions $ mapTreeData snd skel, Nothing)
   | otherwise = do
       (os, arch, comp) <- fetch
       let conf = instantiateProjectConfigSkeletonWithCompiler os arch (compilerInfo comp) flags skel
@@ -231,22 +228,14 @@ instantiateProjectConfigSkeletonFetchingCompiler fetch flags skel
 instantiateProjectConfigSkeletonWithCompiler :: OS -> Arch -> CompilerInfo -> FlagAssignment -> ProjectConfigSkeleton -> ProjectConfig
 instantiateProjectConfigSkeletonWithCompiler os arch impl _flags skel = go $ mapTreeConds (fst . simplifyWithSysParams os arch impl) skel
   where
-    go
-      :: CondTree
-          FlagName
-          [ProjectConfigPath]
-          ProjectConfig
-      -> ProjectConfig
-    go (CondNode l _imps ts) =
+    go :: CondTree FlagName ([(Maybe URI, ProjectConfigPath)], ProjectConfig) -> ProjectConfig
+    go (CondNode (_, l) ts) =
       let branches = concatMap processBranch ts
        in l <> mconcat branches
     processBranch (CondBranch cnd t mf) = case cnd of
       (Lit True) -> [go t]
-      (Lit False) -> maybe ([]) ((: []) . go) mf
+      (Lit False) -> maybe [] ((: []) . go) mf
       _ -> error $ "unable to process condition: " ++ show cnd -- TODO it would be nice if there were a pretty printer
-
-projectSkeletonImports :: ProjectConfigSkeleton -> [ProjectConfigPath]
-projectSkeletonImports = view traverseCondTreeC
 
 -- | Parses a project from its root config file, typically cabal.project.
 parseProject
@@ -264,8 +253,10 @@ parseProject rootPath cacheDir httpTransport verbosity configToParse =
     projectDir <- makeAbsolute dir
     projectPath <- canonicalizeConfigPath projectDir (ProjectConfigPath $ projectFileName :| [])
     parseProjectSkeleton cacheDir httpTransport verbosity projectDir projectPath configToParse
-    -- NOTE: Reverse the warnings so they are in line number order.
-    <&> \case ProjectParseOk ws x -> ProjectParseOk (reverse ws) x; x -> x
+    <&> \case
+      -- NOTE: Reverse the warnings so they are in line number order.
+      ProjectParseOk ws skeleton -> ProjectParseOk (reverse ws) skeleton
+      x@ProjectParseFailed{} -> x
 
 parseProjectSkeleton
   :: FilePath
@@ -297,9 +288,10 @@ parseProjectSkeleton cacheDir httpTransport verbosity projectDir source (Project
             when
               (isUntrimmedUriConfigPath importLocPath)
               (noticeDoc verbosity $ untrimmedUriImportMsg (Disp.text "Warning:") importLocPath)
-            let fs = (\z -> CondNode z [normLocPath] mempty) <$> fieldsToConfig normSource (reverse acc)
-            res <- parseProjectSkeleton cacheDir httpTransport verbosity projectDir importLocPath . ProjectConfigToParse =<< fetchImportConfig normLocPath
+            let parser = parseProjectSkeleton cacheDir httpTransport verbosity projectDir importLocPath
+            (mbUri, res) <- fetchImport parser cacheDir httpTransport verbosity projectDir normLocPath
             rest <- go [] xs
+            let fs = (\z -> CondNode ([(mbUri, normLocPath)], z) mempty) <$> fieldsToConfig normSource (reverse acc)
             pure . fmap mconcat . sequence $ [projectParse Nothing normSource fs, res, rest]
       (ParseUtils.Section l "if" p xs') -> do
         normSource <- canonicalizeConfigPath projectDir source
@@ -307,7 +299,7 @@ parseProjectSkeleton cacheDir httpTransport verbosity projectDir source (Project
         let fs = singletonProjectConfigSkeleton <$> fieldsToConfig source (reverse acc)
         (elseClauses, rest) <- parseElseClauses xs
         let condNode =
-              (\c pcs e -> CondNode mempty mempty [CondBranch c pcs e])
+              (\c pcs e -> CondNode mempty [CondBranch c pcs e])
                 <$>
                 -- we rewrap as as a section so the readFields lexer of the conditional parser doesn't get confused
                 ( let s = "if(" <> p <> ")"
@@ -332,14 +324,14 @@ parseProjectSkeleton cacheDir httpTransport verbosity projectDir source (Project
         subpcs <- go [] xs'
         (elseClauses, rest) <- parseElseClauses xs
         let condNode =
-              (\c pcs e -> CondNode mempty mempty [CondBranch c pcs e])
+              (\c pcs e -> CondNode mempty [CondBranch c pcs e])
                 <$> ( let s = "elif(" <> p <> ")"
                        in projectParse (Just s) normSource (adaptParseError l (parseConditionConfVarFromClause $ BS.pack s))
                     )
                 <*> subpcs
                 <*> elseClauses
         pure (Just <$> condNode, rest)
-      _ -> (\r -> (pure Nothing, r)) <$> go [] x
+      _ -> (pure Nothing,) <$> go [] x
 
     -- We want a normalized path for @fieldsToConfig@. This eventually surfaces
     -- in solver rejection messages and build messages "this build was affected
@@ -364,23 +356,6 @@ parseProjectSkeleton cacheDir httpTransport verbosity projectDir source (Project
         addWarnings (ProjectParseOk ws' x') = ProjectParseOk (ws' ++ ((p,) <$> ws)) x'
         addWarnings x' = x'
     liftPR p _ (ParseFailed e) = pure $ projectParseFail Nothing (Just p) e
-
-    fetchImportConfig :: ProjectConfigPath -> IO BS.ByteString
-    fetchImportConfig (ProjectConfigPath (pci :| _)) = do
-      debug verbosity $ "fetching import: " ++ pci
-      fetch pci
-
-    fetch :: FilePath -> IO BS.ByteString
-    fetch pci = case parseURI $ trim pci of
-      Just uri -> do
-        let fp = cacheDir </> map (\x -> if isPathSeparator x then '_' else x) (makeValid $ show uri)
-        createDirectoryIfMissing True cacheDir
-        _ <- downloadURI httpTransport verbosity uri fp
-        BS.readFile fp
-      Nothing ->
-        BS.readFile $
-          if isAbsolute pci then pci else coerce projectDir </> pci
-
     modifiesCompiler :: ProjectConfig -> Bool
     modifiesCompiler pc = isSet projectConfigHcFlavor || isSet projectConfigHcPath || isSet projectConfigHcPkg
       where
@@ -388,13 +363,13 @@ parseProjectSkeleton cacheDir httpTransport verbosity projectDir source (Project
         isSet f = f (projectConfigShared pc) /= NoFlag
 
     sanityWalkPCS :: Bool -> ProjectConfigSkeleton -> ProjectParseResult ProjectConfigSkeleton
-    sanityWalkPCS underConditional t@(CondNode d (listToMaybe -> c) comps)
+    sanityWalkPCS underConditional t@(CondNode (fmap snd . listToMaybe -> c, d) comps)
       | underConditional && modifiesCompiler d =
           projectParseFail Nothing c $ ParseUtils.FromString "Cannot set compiler in a conditional clause of a cabal project file" Nothing
       | otherwise =
           mapM_ sanityWalkBranch comps >> pure t
 
-    sanityWalkBranch :: CondBranch ConfVar [ProjectConfigPath] ProjectConfig -> ProjectParseResult ()
+    sanityWalkBranch :: CondBranch ConfVar ([(Maybe URI, ProjectConfigPath)], ProjectConfig) -> ProjectParseResult ()
     sanityWalkBranch (CondBranch _c t f) = traverse_ (sanityWalkPCS True) f >> sanityWalkPCS True t >> pure ()
 
 ------------------------------------------------------------------
@@ -771,6 +746,7 @@ convertLegacyAllPackageFlags globalFlags configFlags configExFlags installFlags 
       { flagProjectDir = projectConfigProjectDir
       , flagProjectFile = projectConfigProjectFile
       , flagIgnoreProject = projectConfigIgnoreProject
+      , flagProjectFileParser = projectConfigProjectFileParser
       } = projectFlags
 
 -- | Helper used by other conversion functions that returns the
@@ -798,6 +774,7 @@ convertLegacyPerPackageFlags
         , configProfLib = packageConfigProfLib
         , configSharedLib = packageConfigSharedLib
         , configStaticLib = packageConfigStaticLib
+        , configBytecodeLib = packageConfigBytecodeLib
         , configDynExe = packageConfigDynExe
         , configFullyStaticExe = packageConfigFullyStaticExe
         , configProfExe = packageConfigProfExe
@@ -983,6 +960,7 @@ convertToLegacySharedConfig
       globalFlags =
         GlobalFlags
           { globalVersion = mempty
+          , globalFullVersion = mempty
           , globalNumericVersion = mempty
           , globalConfigFile = projectConfigConfigFile
           , globalConstraintsFile = mempty
@@ -993,7 +971,6 @@ convertToLegacySharedConfig
           , globalLogsDir = projectConfigLogsDir
           , globalIgnoreExpiry = projectConfigIgnoreExpiry
           , globalHttpTransport = projectConfigHttpTransport
-          , globalNix = mempty
           , globalStoreDir = projectConfigStoreDir
           , globalProgPathExtra = projectConfigProgPathExtra
           }
@@ -1001,7 +978,7 @@ convertToLegacySharedConfig
       commonFlags =
         mempty
           { setupVerbosity = projectConfigVerbosity
-          , setupDistPref = fmap makeSymbolicPath $ projectConfigDistDir
+          , setupDistPref = fmap makeSymbolicPath projectConfigDistDir
           , setupKeepTempFiles = projectConfigKeepTempFiles
           }
 
@@ -1070,6 +1047,7 @@ convertToLegacySharedConfig
           { flagProjectDir = projectConfigProjectDir
           , flagProjectFile = projectConfigProjectFile
           , flagIgnoreProject = projectConfigIgnoreProject
+          , flagProjectFileParser = projectConfigProjectFileParser
           }
 
 convertToLegacyAllPackageConfig :: ProjectConfig -> LegacyPackageConfig
@@ -1147,6 +1125,7 @@ convertToLegacyAllPackageConfig
           , configAllowDependingOnPrivateLibs = mempty
           , configCoverageFor = mempty
           , configIgnoreBuildTools = mempty
+          , configBytecodeLib = mempty
           }
 
       haddockFlags =
@@ -1179,6 +1158,7 @@ convertToLegacyPerPackageConfig PackageConfig{..} =
         , configProfLib = packageConfigProfLib
         , configSharedLib = packageConfigSharedLib
         , configStaticLib = packageConfigStaticLib
+        , configBytecodeLib = packageConfigBytecodeLib
         , configDynExe = packageConfigDynExe
         , configFullyStaticExe = packageConfigFullyStaticExe
         , configProfExe = packageConfigProfExe
@@ -1199,13 +1179,13 @@ convertToLegacyPerPackageConfig PackageConfig{..} =
         , configSplitObjs = packageConfigSplitObjs
         , configStripExes = packageConfigStripExes
         , configStripLibs = packageConfigStripLibs
-        , configExtraLibDirs = fmap makeSymbolicPath $ packageConfigExtraLibDirs
-        , configExtraLibDirsStatic = fmap makeSymbolicPath $ packageConfigExtraLibDirsStatic
-        , configExtraFrameworkDirs = fmap makeSymbolicPath $ packageConfigExtraFrameworkDirs
+        , configExtraLibDirs = fmap makeSymbolicPath packageConfigExtraLibDirs
+        , configExtraLibDirsStatic = fmap makeSymbolicPath packageConfigExtraLibDirsStatic
+        , configExtraFrameworkDirs = fmap makeSymbolicPath packageConfigExtraFrameworkDirs
         , configConstraints = mempty
         , configDependencies = mempty
         , configPromisedDependencies = mempty
-        , configExtraIncludeDirs = fmap makeSymbolicPath $ packageConfigExtraIncludeDirs
+        , configExtraIncludeDirs = fmap makeSymbolicPath packageConfigExtraIncludeDirs
         , configIPID = mempty
         , configCID = mempty
         , configDeterministic = mempty
@@ -1345,18 +1325,18 @@ legacyProjectConfigFieldDescrs constraintSrc =
 -- allow http urls which don't parse as globs, and possibly some
 -- system-dependent file paths. So we parse fairly liberally as a token, but
 -- we allow @,@ inside matched @{}@ braces.
-parsePackageLocationTokenQ :: ReadP r String
+parsePackageLocationTokenQ :: ReadP String
 parsePackageLocationTokenQ =
   parseHaskellString
     Parse.<++ parsePackageLocationToken
   where
-    parsePackageLocationToken :: ReadP r String
+    parsePackageLocationToken :: ReadP String
     parsePackageLocationToken = fmap fst (Parse.gather outerTerm)
       where
         outerTerm = alternateEither1 outerToken (braces innerTerm)
         innerTerm = alternateEither innerToken (braces innerTerm)
-        outerToken = Parse.munch1 outerChar >> return ()
-        innerToken = Parse.munch1 innerChar >> return ()
+        outerToken = void $ Parse.munch1 outerChar
+        innerToken = void $ Parse.munch1 innerChar
         outerChar c = not (isSpace c || c == '{' || c == '}' || c == ',')
         innerChar c = not (isSpace c || c == '{' || c == '}')
         braces = Parse.between (Parse.char '{') (Parse.char '}')
@@ -1367,7 +1347,7 @@ parsePackageLocationTokenQ =
       , alternate1PQs
       , alternateQsP
       , alternate1QsP
-        :: ReadP r () -> ReadP r () -> ReadP r ()
+        :: ReadP () -> ReadP () -> ReadP ()
 
     alternateEither1 p q = alternate1PQs p q +++ alternate1QsP q p
     alternateEither p q = alternateEither1 p q +++ return ()
@@ -1443,7 +1423,7 @@ legacySharedConfigFieldDescrs constraintSrc =
           [ commaNewLineListFieldParsec
               "constraints"
               (pretty . fst)
-              (fmap (\constraint -> (constraint, constraintSrc)) parsec)
+              (fmap (,constraintSrc) parsec)
               configExConstraints
               (\v conf -> conf{configExConstraints = v})
           , commaNewLineListFieldParsec
@@ -1582,6 +1562,7 @@ legacyPackageConfigFieldDescrs =
         , "library-vanilla"
         , "library-profiling"
         , "library-vanilla"
+        , "library-bytecode"
         , "shared"
         , "static"
         , "executable-dynamic"
@@ -1719,7 +1700,7 @@ legacyPackageConfigFieldDescrs =
         $ let name = "build-info"
            in FieldDescr
                 name
-                ( \f -> case f of
+                ( \case
                     Flag NoDumpBuildInfo -> Disp.text "False"
                     Flag DumpBuildInfo -> Disp.text "True"
                     _ -> Disp.empty
@@ -1747,7 +1728,7 @@ legacyPackageConfigFieldDescrs =
         $ let name = "optimization"
            in FieldDescr
                 name
-                ( \f -> case f of
+                ( \case
                     Flag NoOptimisation -> Disp.text "False"
                     Flag NormalOptimisation -> Disp.text "True"
                     Flag MaximumOptimisation -> Disp.text "2"
@@ -1772,7 +1753,7 @@ legacyPackageConfigFieldDescrs =
         let name = "debug-info"
          in FieldDescr
               name
-              ( \f -> case f of
+              ( \case
                   Flag NoDebugInfo -> Disp.text "False"
                   Flag MinimalDebugInfo -> Disp.text "1"
                   Flag NormalDebugInfo -> Disp.text "True"
@@ -1804,7 +1785,6 @@ legacyPackageConfigFieldDescrs =
 
 legacyPackageConfigFGSectionDescrs
   :: ( FieldGrammar c g
-     , Applicative (g SourceRepoList)
      , c (Identity RepoType)
      , c (List NoCommaFSep FilePathNT String)
      , c (NonEmpty' NoCommaFSep Token String)
@@ -1836,7 +1816,6 @@ legacyPackageConfigSectionDescrs =
 
 packageRepoSectionDescr
   :: ( FieldGrammar c g
-     , Applicative (g SourceRepoList)
      , c (Identity RepoType)
      , c (List NoCommaFSep FilePathNT String)
      , c (NonEmpty' NoCommaFSep Token String)
@@ -1846,7 +1825,7 @@ packageRepoSectionDescr =
   FGSectionDescr
     { fgSectionName = "source-repository-package"
     , fgSectionGrammar = sourceRepositoryPackageGrammar
-    , fgSectionGet = map (\x -> ("", x)) . legacyPackagesRepo
+    , fgSectionGet = map ("",) . legacyPackagesRepo
     , fgSectionSet =
         \lineno unused pkgrepo projconf -> do
           unless (null unused) $
@@ -2102,5 +2081,5 @@ monoidFieldParsec name showF readF get' set =
 showTokenQ :: String -> Doc
 showTokenQ "" = Disp.empty
 showTokenQ x@('-' : '-' : _) = Disp.text (show x)
-showTokenQ x@('.' : []) = Disp.text (show x)
+showTokenQ x@['.'] = Disp.text (show x)
 showTokenQ x = showToken x

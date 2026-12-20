@@ -20,15 +20,16 @@ module Distribution.Simple.Build.PathsModule
   ) where
 
 import Distribution.Compat.Prelude
+import Prelude ()
 
 import Distribution.Package
 import Distribution.PackageDescription
 import Distribution.Simple.Compiler
 import Distribution.Simple.LocalBuildInfo
+import Language.Haskell.Extension (Extension (..), KnownExtension (..))
 import Distribution.Simple.Utils (shortRelativePath)
 import Distribution.System
 import Distribution.Version
-import Language.Haskell.Extension
 
 import qualified Distribution.Simple.Build.PathsModule.Z as Z
 
@@ -44,10 +45,9 @@ generatePathsModule pkg_descr lbi clbi =
     Z.Z
       { Z.zPackageName = packageName pkg_descr
       , Z.zVersionDigits = show $ versionNumbers $ packageVersion pkg_descr
-      , Z.zSupportsCpp = supports_cpp
-      , Z.zSupportsNoRebindableSyntax = supports_rebindable_syntax
       , Z.zAbsolute = absolute
       , Z.zRelocatable = relocatable lbi
+      , Z.zSupportsNoRebindableSyntax = supports_rebindable_syntax
       , Z.zIsWindows = isWindows
       , Z.zIsI386 = buildArch == I386
       , Z.zIsX8664 = buildArch == X86_64
@@ -63,17 +63,10 @@ generatePathsModule pkg_descr lbi clbi =
       , Z.zSysconfdir = zSysconfdir
       }
   where
-    supports_cpp = supports_language_pragma
     -- The compiler must know the extension: GHC forks that have deleted it
     -- reject the pragma.
     supports_rebindable_syntax =
       any ((== EnableExtension RebindableSyntax) . fst) (compilerExtensions (compiler lbi))
-    supports_language_pragma = ghc_newer_than (mkVersion [6, 6, 1])
-
-    ghc_newer_than minVersion =
-      case compilerCompatVersion GHC (compiler lbi) of
-        Nothing -> False
-        Just version -> version `withinRange` orLaterVersion minVersion
 
     -- In several cases we cannot make relocatable installations
     absolute =

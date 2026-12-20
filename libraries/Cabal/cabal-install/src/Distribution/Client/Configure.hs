@@ -40,7 +40,8 @@ import Distribution.Client.Setup
   , filterConfigureFlags
   )
 import Distribution.Client.SetupWrapper
-  ( SetupScriptOptions (..)
+  ( SetupRunnerArgs (NotInLibrary)
+  , SetupScriptOptions (..)
   , defaultSetupScriptOptions
   , setupWrapper
   )
@@ -128,6 +129,7 @@ import Distribution.Version
   )
 
 import Distribution.Client.Errors
+import Distribution.Verbosity (verbosityFlags, verbosityLevel)
 
 -- | Choose the Cabal version such that the setup scripts compiled against this
 -- version will support the given command-line flags. Currently, it implements no
@@ -201,6 +203,7 @@ configure
           configCommonFlags
           (const (return configFlags))
           (const extraArgs)
+          NotInLibrary
       Right installPlan0 ->
         let installPlan = InstallPlan.configureInstallPlan configFlags installPlan0
          in case fst (InstallPlan.ready installPlan) of
@@ -244,7 +247,6 @@ configure
               (flagToMaybe (configCabalVersion configExFlags))
           )
           Nothing
-          False
 
       logMsg message rest = debug verbosity message >> rest
 
@@ -256,7 +258,6 @@ configureSetupScript
   -> SymbolicPath Pkg (Dir Dist)
   -> VersionRange
   -> Maybe Lock
-  -> Bool
   -> InstalledPackageIndex
   -> Maybe ReadyPackage
   -> SetupScriptOptions
@@ -268,7 +269,6 @@ configureSetupScript
   distPref
   cabalVersion
   lock
-  forceExternal
   index
   mpkg =
     SetupScriptOptions
@@ -286,7 +286,6 @@ configureSetupScript
       , useExtraEnvOverrides = []
       , setupCacheLock = lock
       , useWin32CleanHack = False
-      , forceExternalSetupMethod = forceExternal
       , -- If we have explicit setup dependencies, list them; otherwise, we give
         -- the empty list of dependencies; ideally, we would fix the version of
         -- Cabal here, so that we no longer need the special case for that in
@@ -460,7 +459,7 @@ planLocalPackage
           -- package database and executables never show up in the
           -- installed package index
           . setSolveExecutables (SolveExecutables False)
-          . setSolverVerbosity verbosity
+          . setSolverVerbosity (verbosityLevel verbosity)
           $ standardInstallPolicy
             installedPkgIndex
             -- NB: We pass in an *empty* source package database,
@@ -504,6 +503,7 @@ configurePackage
       configCommonFlags
       (return . configureFlags)
       (const extraArgs)
+      NotInLibrary
     where
       gpkg :: PkgDesc.GenericPackageDescription
       gpkg = srcpkgDescription spkg
@@ -513,7 +513,7 @@ configurePackage
           configFlags
             { configCommonFlags =
                 (configCommonFlags configFlags)
-                  { setupVerbosity = toFlag verbosity
+                  { setupVerbosity = toFlag $ verbosityFlags verbosity
                   , setupWorkingDir = maybeToFlag $ useWorkingDir scriptOptions
                   }
             , configIPID =

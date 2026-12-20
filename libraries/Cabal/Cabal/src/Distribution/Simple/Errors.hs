@@ -49,10 +49,10 @@ data CabalException
   | -- | @NoLibraryFound@ has been downgraded to a warning, and is therefore no longer emitted.
     NoLibraryFound
   | CompilerNotInstalled CompilerFlavor
-  | CantFindIncludeFile String
+  | CantFindIncludeFile String [String]
   | UnsupportedTestSuite String
   | UnsupportedBenchMark String
-  | NoIncludeFileFound String
+  | NoIncludeFileFound String [String]
   | NoModuleFound ModuleName [Suffix]
   | RegMultipleInstancePkg
   | SuppressingChecksOnFile
@@ -96,8 +96,7 @@ data CabalException
   | AmbiguousBuildTarget [(String, [(String, String)])]
   | CheckBuildTargets String
   | VersionMismatchGHC FilePath Version FilePath Version
-  | CheckPackageDbStackPost76
-  | CheckPackageDbStackPre76
+  | CheckPackageDbStack
   | GlobalPackageDbSpecifiedFirst
   | CantInstallForeignLib
   | NoSupportForPreProcessingTest TestType
@@ -170,6 +169,7 @@ data CabalException
   | MissingCoveredInstalledLibrary UnitId
   | SetupHooksException SetupHooksException
   | MultiReplDoesNotSupportComplexReexportedModules PackageName ComponentName
+  | StandaloneBytecodeNotSupportedYet
   deriving (Show)
 
 exceptionCode :: CabalException -> Int
@@ -229,8 +229,8 @@ exceptionCode e = case e of
   AmbiguousBuildTarget{} -> 7865
   CheckBuildTargets{} -> 4733
   VersionMismatchGHC{} -> 4000
-  CheckPackageDbStackPost76{} -> 3000
-  CheckPackageDbStackPre76{} -> 5640
+  CheckPackageDbStack{} -> 3000
+  -- Retired: CheckPackageDbStackPre76{} -> 5640
   GlobalPackageDbSpecifiedFirst{} -> 2345
   CantInstallForeignLib{} -> 8221
   NoSupportForPreProcessingTest{} -> 3008
@@ -304,6 +304,7 @@ exceptionCode e = case e of
   SetupHooksException err ->
     setupHooksExceptionCode err
   MultiReplDoesNotSupportComplexReexportedModules{} -> 9355
+  StandaloneBytecodeNotSupportedYet -> 9356
 
 versionRequirement :: VersionRange -> String
 versionRequirement range
@@ -318,10 +319,10 @@ exceptionMessage e = case e of
   NoBenchMark bmName -> "no such benchmark: " ++ bmName
   NoLibraryFound -> "No executables and no library found. Nothing to do."
   CompilerNotInstalled compilerFlavor -> "installing with " ++ prettyShow compilerFlavor ++ "is not implemented"
-  CantFindIncludeFile file -> "can't find include file " ++ file
+  CantFindIncludeFile file sd -> "can't find include file " ++ file ++ " in any of the search dirs " ++ intercalate ", " sd
   UnsupportedTestSuite test_type -> "Unsupported test suite type: " ++ test_type
   UnsupportedBenchMark benchMarkType -> "Unsupported benchmark type: " ++ benchMarkType
-  NoIncludeFileFound f -> "can't find include file " ++ f
+  NoIncludeFileFound f sd -> "can't find include file " ++ f ++ " in any of the search dirs " ++ intercalate ", " sd
   NoModuleFound m suffixes ->
     "Could not find module: "
       ++ prettyShow m
@@ -468,13 +469,9 @@ exceptionMessage e = case e of
       ++ ghcPkgProgPath
       ++ " is version "
       ++ prettyShow ghcPkgVersion
-  CheckPackageDbStackPost76 ->
+  CheckPackageDbStack ->
     "If the global package db is specified, it must be "
       ++ "specified first and cannot be specified multiple times"
-  CheckPackageDbStackPre76 ->
-    "With current ghc versions the global package db is always used "
-      ++ "and must be listed first. This ghc limitation is lifted in GHC 7.6,"
-      ++ "see https://gitlab.haskell.org/ghc/ghc/-/issues/5977"
   GlobalPackageDbSpecifiedFirst ->
     "If the global package db is specified, it must be "
       ++ "specified first and cannot be specified multiple times"
@@ -804,3 +801,8 @@ exceptionMessage e = case e of
       ++ prettyShow pname
       ++ " a module renaming was found.\n"
       ++ "Multi-repl does not work with complicated reexported-modules until GHC-9.12."
+  StandaloneBytecodeNotSupportedYet ->
+    unlines
+      [ "The ecosystem doesn't support building packages with just bytecode libraries yet."
+      , "If you have run into this error, please comment on issue #<TODO>"
+      ]

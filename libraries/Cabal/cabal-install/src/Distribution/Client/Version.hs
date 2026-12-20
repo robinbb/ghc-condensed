@@ -6,12 +6,19 @@
 -- | Provides the version number of @cabal-install@.
 module Distribution.Client.Version
   ( cabalInstallVersion
-  , cabalInstallGitInfo
+  , cabalInstallGitInfo, cabalInstallCompilerInfo
   ) where
 
+import Data.List (concat,
+                  map)
 import Data.String (String)
+import Text.Show (Show(show))
 
+import Data.List (intercalate)
+import qualified Data.Version as DV
+import qualified Distribution.Compat.SysInfo as SIC
 import Distribution.Version
+import qualified System.Info as SI
 
 import qualified Paths_cabal_install as PackageInfo
 
@@ -31,8 +38,22 @@ cabalInstallVersion :: Version
 cabalInstallVersion = mkVersion' PackageInfo.version
 
 -- |
+-- `cabal-install` compiler information.
+cabalInstallCompilerInfo :: String
+cabalInstallCompilerInfo =
+  concat
+    [ SI.compilerName
+    , " "
+    , intercalate "." (map show (DV.versionBranch SIC.fullCompilerVersion))
+    , " on "
+    , SI.os
+    , " "
+    , SI.arch
+    ]
+
+-- |
 -- `cabal-install` Git information. Only filled in if built in a Git tree in
--- developmnent mode and Template Haskell is available.
+-- development mode and Template Haskell is available.
 cabalInstallGitInfo :: String
 #ifdef GIT_REV
 cabalInstallGitInfo = if giHash' == ""
@@ -40,16 +61,16 @@ cabalInstallGitInfo = if giHash' == ""
                         else concat [ "(commit "
                                     , giHash'
                                     , branchInfo
-                                    , ", "
-                                    , either (const "") giCommitDate gi'
+                                    , either (const "") ((", " ++) . giCommitDate) gi'
                                     , ")"
                                     ]
   where
     gi' = $$tGitInfoCwdTry
     giHash' = take 7 . either (const "") giHash $ gi'
+    branch = either id giBranch gi'
     branchInfo | isLeft gi' = ""
-               | either id giBranch gi' == "master" = ""
-               | otherwise = " on " <> either id giBranch gi'
+               | branch == "master" = ""
+               | otherwise = " on " <> branch
 #else
 cabalInstallGitInfo = ""
 #endif

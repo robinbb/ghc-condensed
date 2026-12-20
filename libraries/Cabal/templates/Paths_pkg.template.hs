@@ -1,6 +1,4 @@
-{% if supportsCpp %}
 {-# LANGUAGE CPP #-}
-{% endif %}
 {% if supportsNoRebindableSyntax %}
 {-# LANGUAGE NoRebindableSyntax #-}
 {% else %}
@@ -10,10 +8,6 @@
 {% if not absolute %}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {% endif %}
-{% if supportsCpp %}
-{-# OPTIONS_GHC -Wno-prepositive-qualified-module #-}
-{% endif %}
-{-# OPTIONS_GHC -Wno-missing-import-lists #-}
 {-# OPTIONS_GHC -w #-}
 
 {-|
@@ -52,19 +46,8 @@ import Prelude
 import System.Environment (getExecutablePath)
 {% endif %}
 
-{% if supportsCpp %}
-#if defined(VERSION_base)
-
-catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a
-
-#else
-catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a
-#endif
-catchIO = Exception.catch
-{% else %}
 catchIO :: IO a -> (Exception.IOException -> IO a) -> IO a
 catchIO = Exception.catch
-{% endif %}
 
 -- |The package version.
 version :: Version

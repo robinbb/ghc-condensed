@@ -1,7 +1,7 @@
-cabal-version: 3.6
+cabal-version: 3.8
 name:          Cabal
-version:       3.16.1.0
-copyright:     2003-2025, Cabal Development Team (see AUTHORS file)
+version:       3.18.2.0
+copyright:     2003-2026, Cabal Development Team (see AUTHORS file)
 license:       BSD-3-Clause
 license-file:  LICENSE
 author:        Cabal Development Team <cabal-devel@haskell.org>
@@ -13,7 +13,7 @@ description:
   The Haskell Common Architecture for Building Applications and
   Libraries: a framework defining a common interface for authors to more
   easily build their Haskell applications in a portable way.
-  .
+
   The Haskell Cabal is part of a larger infrastructure for distributing,
   organizing, and cataloging Haskell libraries and tools.
 category:       Distribution
@@ -39,24 +39,28 @@ library
   hs-source-dirs: src
 
   build-depends:
-    , Cabal-syntax ^>= 3.16.1.0
+    , Cabal-syntax ^>= 3.18
     , array      >= 0.4.0.1  && < 0.6
-    , base       >= 4.13     && < 5
-    , bytestring >= 0.10.0.0 && < 0.13
-    , containers >= 0.5.0.0  && < 0.9
-    , deepseq    >= 1.3.0.1  && < 1.7
-    , directory  >= 1.2      && < 1.4
-    , filepath   >= 1.3.0.1  && < 1.6
+    , base       >= 4.17     && < 5
+    , bytestring >= 0.10.8   && < 0.13
+    , containers >= 0.5.8.2  && < 0.9
+    , deepseq    >= 1.4      && < 1.7
+    , directory  >= 1.2.7    && < 1.4
+    , filepath   >= 1.4.2    && < 1.6
     , pretty     >= 1.1.1    && < 1.2
-    , process    >= 1.2.1.0  && < 1.7
-    , time       >= 1.4.0.1  && < 1.16
+    , process    >= 1.6.20.0 && < 1.6.24 || == 1.6.26.0 || >= 1.6.26.2 && < 1.7
+    , time       >= 1.4.0.1  && < 1.17
 
   if os(windows)
     build-depends:
-      , Win32 >= 2.3.0.0 && < 2.15
+      , Win32 >= 2.4.0.0 && < 2.15
   else
     build-depends:
       , unix  >= 2.8.6.0 && < 2.9
+
+  if os(darwin)
+    build-depends:
+      , process >= 1.6.29.0
 
   if flag(git-rev)
     build-depends:
@@ -84,16 +88,14 @@ library
     Distribution.Utils.LogProgress
     Distribution.Utils.MapAccum
     Distribution.Compat.CreatePipe
-    Distribution.Compat.Directory
     Distribution.Compat.Environment
-    Distribution.Compat.FilePath
     Distribution.Compat.Internal.TempFile
     Distribution.Compat.ResponseFile
     Distribution.Compat.Prelude.Internal
     Distribution.Compat.Process
     Distribution.Compat.Stack
+    Distribution.Compat.SysInfo
     Distribution.Compat.Time
-    Distribution.Make
     Distribution.PackageDescription.Check
     Distribution.ReadE
     Distribution.Simple
@@ -155,6 +157,7 @@ library
     Distribution.Simple.UHC
     Distribution.Simple.UserHooks
     Distribution.Simple.SetupHooks.Errors
+    Distribution.Simple.SetupHooks.HooksMain
     Distribution.Simple.SetupHooks.Internal
     Distribution.Simple.SetupHooks.Rule
     Distribution.Simple.Utils
@@ -187,7 +190,6 @@ library
     Distribution.Compat.Exception,
     Distribution.Compat.Graph,
     Distribution.Compat.Lens,
-    Distribution.Compat.MonadFail,
     Distribution.Compat.Newtype,
     Distribution.Compat.NonEmptySet,
     Distribution.Compat.Parsing,
@@ -321,9 +323,7 @@ library
 
   -- Parsec parser-related modules
   build-depends:
-    -- transformers-0.4.0.0 doesn't have record syntax e.g. for Identity
-    -- See also https://github.com/ekmett/transformers-compat/issues/35
-    , transformers (>= 0.3      && < 0.4) || (>=0.4.1.0 && <0.7)
+    , transformers  >= 0.5.6    && < 0.7
     , mtl           >= 2.1      && < 2.4
     , parsec        >= 3.1.13.0 && < 3.2
 
@@ -338,7 +338,6 @@ library
     Distribution.Compat.Async
     Distribution.Compat.CopyFile
     Distribution.Compat.GetShortPathName
-    Distribution.Compat.SnocList
     Distribution.GetOpt
     Distribution.Lex
     Distribution.PackageDescription.Check.Common

@@ -34,6 +34,8 @@ import Text.PrettyPrint hiding (render, (<>))
 import qualified Text.PrettyPrint as PP
 import Text.Regex.Posix.ByteString (WrapError)
 
+import Distribution.Client.Errors.Parser
+
 data CabalInstallException
   = UnpackGet
   | NotTarballDir FilePath
@@ -58,7 +60,7 @@ data CabalInstallException
   | UnableToPerformInplaceUpdate
   | EmptyValuePagerEnvVariable
   | FileDoesntExist FilePath
-  | ParseError
+  | CabalCheckParseError CabalFileParseError
   | CabalFileNotFound FilePath
   | FindOpenProgramLocationErr String
   | PkgConfParseFailed String
@@ -116,7 +118,7 @@ data CabalInstallException
   | BenchActionException
   | RenderBenchTargetProblem [String]
   | ReportUserTargetProblems [String]
-  | ReportUserTargerNonexistantFile [String]
+  | ReportUserTargetNonexistentFile [String]
   | ReportUserTargetUnexpectedFile [String]
   | ReportUserTargetUnexpectedUriScheme [String]
   | ReportUserTargetUnrecognisedUri [String]
@@ -184,6 +186,10 @@ data CabalInstallException
   | CmdPathAcceptsNoTargets
   | CmdPathCommandDoesn'tSupportDryRun
   | GenBoundsDoesNotSupportScript FilePath
+  | LegacyAndParsecParseResultsDiffer FilePath String String
+  | CabalFileParseFailure CabalFileParseError
+  | ProjectConfigParseFailure ProjectConfigParseError
+  | ProjectConfigNoPackages FilePath
   deriving (Show)
 
 exceptionCodeCabalInstall :: CabalInstallException -> Int
@@ -211,7 +217,7 @@ exceptionCodeCabalInstall e = case e of
   UnableToPerformInplaceUpdate{} -> 7032
   EmptyValuePagerEnvVariable{} -> 7033
   FileDoesntExist{} -> 7034
-  ParseError{} -> 7035
+  CabalCheckParseError{} -> 7035
   CabalFileNotFound{} -> 7036
   FindOpenProgramLocationErr{} -> 7037
   PkgConfParseFailed{} -> 7038
@@ -269,7 +275,7 @@ exceptionCodeCabalInstall e = case e of
   BenchActionException{} -> 7092
   RenderBenchTargetProblem{} -> 7093
   ReportUserTargetProblems{} -> 7094
-  ReportUserTargerNonexistantFile{} -> 7095
+  ReportUserTargetNonexistentFile{} -> 7095
   ReportUserTargetUnexpectedFile{} -> 7096
   ReportUserTargetUnexpectedUriScheme{} -> 7097
   ReportUserTargetUnrecognisedUri{} -> 7098
@@ -337,6 +343,10 @@ exceptionCodeCabalInstall e = case e of
   CmdPathAcceptsNoTargets{} -> 7161
   CmdPathCommandDoesn'tSupportDryRun -> 7163
   GenBoundsDoesNotSupportScript{} -> 7164
+  LegacyAndParsecParseResultsDiffer{} -> 7165
+  CabalFileParseFailure{} -> 7166
+  ProjectConfigParseFailure{} -> 7167
+  ProjectConfigNoPackages{} -> 7168
 
 exceptionMessageCabalInstall :: CabalInstallException -> String
 exceptionMessageCabalInstall e = case e of
@@ -375,7 +385,7 @@ exceptionMessageCabalInstall e = case e of
   UnableToPerformInplaceUpdate -> "local project file has conditional and/or import logic, unable to perform and automatic in-place update"
   EmptyValuePagerEnvVariable -> "man: empty value of the PAGER environment variable"
   FileDoesntExist fpath -> "Error Parsing: file \"" ++ fpath ++ "\" doesn't exist. Cannot continue."
-  ParseError -> "parse error"
+  CabalCheckParseError err -> renderCabalFileParseError err
   CabalFileNotFound cabalFile -> "Package .cabal file not found in the tarball: " ++ cabalFile
   FindOpenProgramLocationErr err -> err
   PkgConfParseFailed perror ->
@@ -402,7 +412,7 @@ exceptionMessageCabalInstall e = case e of
       ++ msg
       ++ "The package index or index cache is probably "
       ++ "corrupt. Running cabal update might fix it."
-  ReadIndexCache paths -> show (paths)
+  ReadIndexCache paths -> show paths
   ConfigStateFileException err -> err
   UploadAction -> "the 'upload' command expects at least one .tar.gz archive."
   UploadActionDocumentation ->
@@ -517,7 +527,7 @@ exceptionMessageCabalInstall e = case e of
       ++ " - package names, e.g. 'pkgname', 'pkgname-1.0.1', 'pkgname < 2.0'\n"
       ++ " - cabal files 'pkgname.cabal' or package directories 'pkgname/'\n"
       ++ " - package tarballs 'pkgname.tar.gz' or 'http://example.com/pkgname.tar.gz'"
-  ReportUserTargerNonexistantFile target ->
+  ReportUserTargetNonexistentFile target ->
     unlines
       [ "The file does not exist '" ++ name ++ "'."
       | name <- target
@@ -700,22 +710,18 @@ exceptionMessageCabalInstall e = case e of
                   ]
           ]
       | (target, nosuch) <- targets
-      , let groupByContainer =
-              map
-                ( \case g@((inside, _, _, _) : _) ->
-                         ( inside
-                         , [ (thing, got, alts)
-                           | (_, thing, got, alts) <- g
-                           ]
-                         )
-                        _ -> error "exceptionMessageCabalInstall: unexpected value"
-                )
-                . groupBy ((==) `on` (\(x, _, _, _) -> x))
-                . sortBy (compare `on` (\(x, _, _, _) -> x))
       ]
     where
       mungeThing "file" = "file target"
       mungeThing thing = thing
+      groupByContainer xs =
+        [ ( inside
+          , [ (thing, got, alts)
+            | (_, thing, got, alts) <- g
+            ]
+          )
+        | g@((inside, _, _, _) : _) <- groupBy ((==) `on` (\(x, _, _, _) -> x)) $ sortBy (compare `on` (\(x, _, _, _) -> x)) xs
+        ]
   TargetSelectorAmbiguousErr targets ->
     unlines
       [ "Ambiguous target '"
@@ -825,7 +831,7 @@ exceptionMessageCabalInstall e = case e of
     "--enable-benchmarks was specified, but benchmarks can't "
       ++ "be enabled in a remote package"
   UnknownPackage hn name ->
-    concat $
+    concat
       [ "Unknown package \""
       , hn
       , "\". "
@@ -862,6 +868,26 @@ exceptionMessageCabalInstall e = case e of
     "The 'path' command doesn't support the flag '--dry-run'."
   GenBoundsDoesNotSupportScript{} ->
     "The 'gen-bounds' command does not support script targets."
+  LegacyAndParsecParseResultsDiffer _fp legacyParsec parsec ->
+    unlines
+      [ "The legacy and parsec parsers produced different results for the project file. This is unexpected, please report this as a bug."
+      , "The legacy parser will be removed in the next major version."
+      , "Legacy parse result:"
+      , legacyParsec
+      , "Parsec parse result:"
+      , parsec
+      ]
+  CabalFileParseFailure cbfError ->
+    renderCabalFileParseError cbfError
+  ProjectConfigParseFailure pcfError ->
+    renderProjectConfigParseError pcfError
+  ProjectConfigNoPackages configPath ->
+    concat
+      [ "The project config '"
+      , configPath
+      , "' requires at least one of the fields 'packages' "
+      , "or 'optional-packages', but neither was specified."
+      ]
 
 instance Exception (VerboseException CabalInstallException) where
   displayException :: VerboseException CabalInstallException -> [Char]

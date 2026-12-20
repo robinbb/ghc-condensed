@@ -1,13 +1,15 @@
+{-# LANGUAGE NamedFieldPuns #-}
 {-# OPTIONS_GHC -freduction-depth=0 #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Data.TreeDiff.Instances.Cabal () where
 
 import Data.Bool (otherwise)
-import Data.Function (($), (.))
+import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Text.Show (Show)
 
 import Data.TreeDiff
+import qualified Data.TreeDiff.OMap as OMap
 
 import Data.TreeDiff.Instances.CabalLanguage ()
 import Data.TreeDiff.Instances.CabalSPDX ()
@@ -33,7 +35,6 @@ import Distribution.Types.PackageVersionConstraint
 import Distribution.Types.UnitId                   (DefUnitId, UnitId)
 import Distribution.Utils.NubList                  (NubList)
 import Distribution.Utils.Path                     (SymbolicPathX)
-import Distribution.Utils.ShortText                (ShortText, fromShortText)
 import Distribution.Verbosity
 import Distribution.Verbosity.Internal
 
@@ -43,9 +44,9 @@ import qualified Distribution.Compat.NonEmptySet as NES
 -- instances
 -------------------------------------------------------------------------------
 
-instance (Eq a, Show a) => ToExpr (Condition a) where toExpr = defaultExprViaShow
-instance (Show a, ToExpr b, ToExpr c, Show b, Show c, Eq a, Eq c, Eq b) => ToExpr (CondTree a b c)
-instance (Show a, ToExpr b, ToExpr c, Show b, Show c, Eq a, Eq c, Eq b) => ToExpr (CondBranch a b c)
+instance (Show a) => ToExpr (Condition a) where toExpr = defaultExprViaShow
+instance (Show a, ToExpr c, Show c, Eq a, Eq c) => ToExpr (CondTree a c)
+instance (Show a, ToExpr c, Show c, Eq a, Eq c) => ToExpr (CondBranch a c)
 instance (ToExpr a) => ToExpr (NubList a)
 instance ToExpr a => ToExpr (NES.NonEmptySet a) where
     toExpr xs = App "NonEmptySet.fromNonEmpty" [toExpr $ NES.toNonEmpty xs]
@@ -60,6 +61,35 @@ instance ToExpr Dependency where
 instance ToExpr (SymbolicPathX allowAbs from to)
 
 instance ToExpr a => ToExpr (InstallDirs a)
+
+-- Note: The pattern matching is to ensure this doesn't go unnoticed when new fields are added.
+instance ToExpr GenericPackageDescription where
+  toExpr
+    ( GenericPackageDescription
+      { packageDescription
+      , gpdScannedVersion
+      , genPackageFlags
+      , condLibrary
+      , condSubLibraries
+      , condForeignLibs
+      , condExecutables
+      , condTestSuites
+      , condBenchmarks
+      }
+    ) = Rec
+          "GenericPackageDescription"
+          ( OMap.fromList
+              [ ("packageDescription", toExpr packageDescription)
+              , ("gpdScannedVersion", toExpr gpdScannedVersion)
+              , ("genPackageFlags", toExpr genPackageFlags)
+              , ("condLibrary", toExpr condLibrary)
+              , ("condSubLibraries", toExpr condSubLibraries)
+              , ("condForeignLibs", toExpr condForeignLibs)
+              , ("condExecutables", toExpr condExecutables)
+              , ("condTestSuites", toExpr condTestSuites)
+              , ("condBenchmarks", toExpr condBenchmarks)
+              ]
+          )
 
 instance ToExpr AbiDependency
 instance ToExpr AbiHash
@@ -85,7 +115,6 @@ instance ToExpr FlagName
 instance ToExpr ForeignLib
 instance ToExpr ForeignLibOption
 instance ToExpr ForeignLibType
-instance ToExpr GenericPackageDescription
 instance ToExpr HaddockTarget
 instance ToExpr IncludeRenaming
 instance ToExpr InstalledPackageInfo
@@ -126,8 +155,6 @@ instance ToExpr TestSuiteInterface
 instance ToExpr TestType
 instance ToExpr UnitId
 instance ToExpr UnqualComponentName
-instance ToExpr Verbosity
+instance ToExpr VerbosityFlags
 instance ToExpr VerbosityFlag
 instance ToExpr VerbosityLevel
-
-instance ToExpr ShortText where toExpr = toExpr . fromShortText

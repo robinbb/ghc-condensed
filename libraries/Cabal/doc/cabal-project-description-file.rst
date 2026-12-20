@@ -80,6 +80,17 @@ cabal.project files or v1-style cabal.config freeze files. As a usage example:
 
     import: /absolutepath/some-project.project
 
+.. warning::
+
+    Conditionals are resolved *last*, irrespective of their lexical position.
+
+    ::
+
+        if true-condition
+            optimization: True
+        optimization: False
+        -- Enables optimization since conditionals are resolved last.
+
 Using conditionals will force cabal to find a ghc to derive
 architecture and version information from, which will force some
 commands (update, sdist) to require ghc present where otherwise it
@@ -410,6 +421,22 @@ package, and thus apply globally:
     look for the file relative to the current working directory,
     and then for the parent directory, until the project file is
     found or we have hit the top of the user's home directory.
+
+    This option can only be specified from the command line.
+
+.. _cmdoption-project-file-parser:
+.. option:: --project-file-parser=PARSER
+
+    :since: 3.18
+
+    Specifies the parser to use for reading the project file. The available
+    parsers are:
+
+    * ``legacy`` - the old parser (will be removed in a future release)
+    * ``default`` - the default parser (uses ``fallback`` unless compiled with ``-f+legacy-comparison``)
+    * ``parsec`` - the new parser using Parsec
+    * ``fallback`` - the new parser using Parsec, but falling back to the old parser if it fails
+    * ``compare`` - the new parser using Parsec, but comparing the results with the old parser
 
     This option can only be specified from the command line.
 
@@ -754,6 +781,13 @@ The following settings control the behavior of the dependency solver:
     then version 1.0 of package X won't be found in any case, because X is
     present in my-repository only in version 2.0, and the :override forbids
     searching for other versions of X further up the list.
+
+    There is one exception: if all versions of a package in the overriding
+    repository are deprecated (i.e. excluded by that repository's
+    ``preferred-versions``), :override falls back to merge semantics for that
+    package, so versions from earlier repositories remain visible. This avoids
+    a situation where a fully-deprecated override inadvertently hides all
+    usable versions of a package.
 
     :override has no effect for package names that aren't present in the
     overriding repository.
@@ -1232,6 +1266,25 @@ Dynamic linking options
 
     The command line variant of this flag is
     ``--enable-library-for-ghci`` and ``--disable-library-for-ghci``.
+
+.. cfg-field:: library-bytecode: boolean
+               --enable-library-bytecode
+               --disable-library-bytecode
+    :synopsis: Build bytecode libraries.
+
+    :default: False
+
+    Build bytecode libraries (``.bytecodelib`` artifacts) alongside the
+    normal object code libraries. Bytecode libraries are useful when you
+    need to force ``ghci`` to run in bytecode mode, for example by
+    passing ``-fprefer-byte-code``. This option currently requires GHC
+    9.15 or newer; older compilers ignore the flag.
+
+    Profiled bytecode libraries are not currently supported. Bytecode files are always
+    produced alongside a vanilla object format.
+
+    The command line variant of this flag is
+    ``--enable-library-bytecode`` and ``--disable-library-bytecode``.
 
 .. cfg-field:: relocatable:
                --relocatable
@@ -1824,7 +1877,7 @@ Advanced global configuration options
     ``--build-summary=TEMPLATE``.
 
 Undocumented fields: ``root-cmd``, ``symlink-bindir``, ``build-log``,
-``remote-build-reporting``, ``report-planned-failure``, ``offline``.
+``remote-build-reporting``, ``report-planning-failure``, ``offline``.
 
 Advanced solver options
 ^^^^^^^^^^^^^^^^^^^^^^^

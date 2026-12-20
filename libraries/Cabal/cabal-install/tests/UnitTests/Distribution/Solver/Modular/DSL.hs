@@ -1,5 +1,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE TupleSections #-}
 
 -- | DSL for testing the modular solver
 module UnitTests.Distribution.Solver.Modular.DSL
@@ -48,6 +49,7 @@ module UnitTests.Distribution.Solver.Modular.DSL
 
 import Distribution.Solver.Compat.Prelude
 import Distribution.Utils.Generic
+import Prelude ()
 
 -- base
 import Control.Arrow (second)
@@ -74,11 +76,15 @@ import qualified Distribution.Verbosity as C
 import qualified Distribution.Version as C
 import Language.Haskell.Extension (Extension (..), Language (..))
 
+import qualified Distribution.Compat.Lens as L
+import qualified Distribution.Types.BuildInfo.Lens as L
+
 -- cabal-install
 import Distribution.Client.Dependency
 import qualified Distribution.Client.SolverInstallPlan as CI.SolverInstallPlan
 import Distribution.Client.Types
 
+import Data.Foldable (fold)
 import Distribution.Solver.Types.ComponentDeps (ComponentDeps)
 import qualified Distribution.Solver.Types.ComponentDeps as CD
 import Distribution.Solver.Types.ConstraintSource
@@ -93,6 +99,7 @@ import Distribution.Solver.Types.Settings
 import Distribution.Solver.Types.SolverPackage
 import Distribution.Solver.Types.SourcePackage
 import Distribution.Solver.Types.Variable
+import Distribution.Types.UnitId (UnitId)
 
 {-------------------------------------------------------------------------------
   Example package database DSL
@@ -387,9 +394,9 @@ exInst pn v hash deps = ExInst pn v hash (map exInstHash deps)
 -- these packages.
 type ExampleDb = [Either ExampleInstalled ExampleAvailable]
 
-type DependencyTree a = C.CondTree C.ConfVar [C.Dependency] a
+type DependencyTree a = C.CondTree C.ConfVar a
 
-type DependencyComponent a = C.CondBranch C.ConfVar [C.Dependency] a
+type DependencyComponent a = C.CondBranch C.ConfVar a
 
 exDbPkgs :: ExampleDb -> [ExamplePkgName]
 exDbPkgs = map (either exInstName exAvName)
@@ -409,7 +416,7 @@ exAvSrcPkg ex =
             usedFlags :: Map ExampleFlagName C.PackageFlag
             usedFlags = Map.fromList [(fn, mkDefaultFlag fn) | fn <- names]
               where
-                names = extractFlags $ CD.flatDeps (exAvDeps ex)
+                names = extractFlags $ fold (exAvDeps ex)
          in -- 'declaredFlags' overrides 'usedFlags' to give flags non-default settings:
             Map.elems $ declaredFlags `Map.union` usedFlags
 
@@ -586,37 +593,38 @@ exAvSrcPkg ex =
     extractFlags deps = concatMap go (depsExampleDependencies deps)
       where
         go :: ExampleDependency -> [ExampleFlagName]
-        go (ExAny _) = []
-        go (ExFix _ _) = []
-        go (ExRange _ _ _) = []
-        go (ExSubLibAny _ _) = []
-        go (ExSubLibFix _ _ _) = []
-        go (ExBuildToolAny _ _) = []
-        go (ExBuildToolFix _ _ _) = []
-        go (ExLegacyBuildToolAny _) = []
-        go (ExLegacyBuildToolFix _ _) = []
+        go ExAny{} = []
+        go ExFix{} = []
+        go ExRange{} = []
+        go ExSubLibAny{} = []
+        go ExSubLibFix{} = []
+        go ExBuildToolAny{} = []
+        go ExBuildToolFix{} = []
+        go ExLegacyBuildToolAny{} = []
+        go ExLegacyBuildToolFix{} = []
         go (ExFlagged f a b) = f : extractFlags a ++ extractFlags b
-        go (ExExt _) = []
-        go (ExLang _) = []
-        go (ExPkg _) = []
+        go ExExt{} = []
+        go ExLang{} = []
+        go ExPkg{} = []
 
     -- Convert 'Dependencies' into a tree of a specific component type, using
     -- the given top level component and function for creating a component at
     -- any level.
     mkTopLevelCondTree
       :: forall a
-       . Semigroup a
+       . (Semigroup a, L.HasBuildInfo a)
       => a
       -> (C.LibraryVisibility -> C.BuildInfo -> a)
       -> Dependencies
       -> DependencyTree a
     mkTopLevelCondTree defaultTopLevel mkComponent deps =
-      let condNode = mkCondTree mkComponent deps
+      let condNode :: DependencyTree a
+          condNode = mkCondTree mkComponent deps
        in condNode{C.condTreeData = defaultTopLevel <> C.condTreeData condNode}
 
     -- Convert 'Dependencies' into a tree of a specific component type, using
     -- the given function to generate each component.
-    mkCondTree :: (C.LibraryVisibility -> C.BuildInfo -> a) -> Dependencies -> DependencyTree a
+    mkCondTree :: forall a. L.HasBuildInfo a => (C.LibraryVisibility -> C.BuildInfo -> a) -> Dependencies -> DependencyTree a
     mkCondTree mkComponent deps =
       let (libraryDeps, exts, mlang, pcpkgs, buildTools, legacyBuildTools) = splitTopLevel (depsExampleDependencies deps)
           (directDeps, flaggedDeps) = splitDeps libraryDeps
@@ -642,11 +650,7 @@ exAvSrcPkg ex =
               , C.buildable = depsIsBuildable deps
               }
        in C.CondNode
-            { C.condTreeData = component
-            , -- TODO: Arguably, build-tools dependencies should also
-              -- effect constraints on conditional tree. But no way to
-              -- distinguish between them
-              C.condTreeConstraints = map mkDirect directDeps
+            { C.condTreeData = L.set L.targetBuildDepends (map mkDirect directDeps) component
             , C.condTreeComponents = map (mkFlagged mkComponent) flaggedDeps
             }
 
@@ -654,7 +658,9 @@ exAvSrcPkg ex =
     mkDirect (dep, name, vr) = C.Dependency (C.mkPackageName dep) vr (NonEmptySet.singleton name)
 
     mkFlagged
-      :: (C.LibraryVisibility -> C.BuildInfo -> a)
+      :: forall a
+       . L.HasBuildInfo a
+      => (C.LibraryVisibility -> C.BuildInfo -> a)
       -> (ExampleFlagName, Dependencies, Dependencies)
       -> DependencyComponent a
     mkFlagged mkComponent (f, a, b) =
@@ -714,7 +720,7 @@ exAvSrcPkg ex =
       _ -> False
 
 mkSimpleVersion :: ExamplePkgVersion -> C.Version
-mkSimpleVersion n = C.mkVersion [n, 0, 0]
+mkSimpleVersion n = C.mkVersion [n]
 
 mkSimplePkgconfigVersion :: ExamplePkgVersion -> C.PkgconfigVersion
 mkSimplePkgconfigVersion = C.versionToPkgconfigVersion . mkSimpleVersion
@@ -750,7 +756,7 @@ exAvPkgId :: ExampleAvailable -> C.PackageIdentifier
 exAvPkgId ex =
   C.PackageIdentifier
     { pkgName = C.mkPackageName (exAvName ex)
-    , pkgVersion = C.mkVersion [exAvVersion ex, 0, 0]
+    , pkgVersion = C.mkVersion [exAvVersion ex]
     }
 
 exInstInfo :: ExampleInstalled -> IPI.InstalledPackageInfo
@@ -765,7 +771,7 @@ exInstPkgId :: ExampleInstalled -> C.PackageIdentifier
 exInstPkgId ex =
   C.PackageIdentifier
     { pkgName = C.mkPackageName (exInstName ex)
-    , pkgVersion = C.mkVersion [exInstVersion ex, 0, 0]
+    , pkgVersion = C.mkVersion [exInstVersion ex]
     }
 
 exAvIdx :: [ExampleAvailable] -> CI.PackageIndex.PackageIndex UnresolvedSourcePackage
@@ -780,6 +786,8 @@ exResolve
   -> Maybe [Extension]
   -- List of languages supported by the compiler, or Nothing if unknown.
   -> Maybe [Language]
+  -> Maybe [(C.PackageName, UnitId)]
+  -- ^ List of units that are wired in to the compiler
   -> Maybe PC.PkgConfigDb
   -> [ExamplePkgName]
   -> Maybe Int
@@ -803,6 +811,7 @@ exResolve
   db
   exts
   langs
+  wiredInUnitIds
   pkgConfigDb
   targets
   mbj
@@ -828,6 +837,7 @@ exResolve
         defaultCompiler
           { C.compilerInfoExtensions = exts
           , C.compilerInfoLanguages = langs
+          , C.compilerInfoWiredInUnitIds = wiredInUnitIds
           }
       (inst, avai) = partitionEithers db
       instIdx = exInstIdx inst
@@ -863,7 +873,7 @@ exResolve
                                 setEnableBackjumping enableBj $
                                   setSolveExecutables solveExes $
                                     setGoalOrder goalOrder $
-                                      setSolverVerbosity verbosity $
+                                      setSolverVerbosity (C.verbosityLevel verbosity) $
                                         standardInstallPolicy instIdx avaiIdx targets'
       toLpc pc = LabeledPackageConstraint pc ConstraintSourceUnknown
 
@@ -880,7 +890,7 @@ exResolve
 extractInstallPlan
   :: CI.SolverInstallPlan.SolverInstallPlan
   -> [(ExamplePkgName, ExamplePkgVersion)]
-extractInstallPlan = catMaybes . map confPkg . CI.SolverInstallPlan.toList
+extractInstallPlan = mapMaybe confPkg . CI.SolverInstallPlan.toList
   where
     confPkg :: CI.SolverInstallPlan.SolverPlanPackage -> Maybe (String, Int)
     confPkg (CI.SolverInstallPlan.Configured pkg) = srcPkg pkg
@@ -889,7 +899,7 @@ extractInstallPlan = catMaybes . map confPkg . CI.SolverInstallPlan.toList
     srcPkg :: SolverPackage UnresolvedPkgLoc -> Maybe (String, Int)
     srcPkg cpkg =
       let C.PackageIdentifier pn ver = C.packageId (solverPkgSource cpkg)
-       in (\vn -> (C.unPackageName pn, vn)) <$> safeHead (C.versionNumbers ver)
+       in (C.unPackageName pn,) <$> safeHead (C.versionNumbers ver)
 
 {-------------------------------------------------------------------------------
   Auxiliary

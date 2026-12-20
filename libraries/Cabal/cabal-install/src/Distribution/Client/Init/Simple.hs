@@ -11,14 +11,14 @@ module Distribution.Client.Init.Simple
   , genSimpleTestTarget
   ) where
 
-import Control.Monad ((>>=))
-
-import Data.List (any, (++))
+import Data.List (any,
+                  (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), not, otherwise)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return), (=<<))
+import Control.Monad (Monad((>>=), return),
+                      (=<<))
 import Data.Eq (Eq((==)))
 import Data.Monoid (Monoid(mempty))
 
@@ -56,7 +56,7 @@ createProject v pkgIx _srcDb initFlags = do
           doOverwrite
           isMinimal
           cs
-          v
+          (verbosityFlags v)
           pkgDir
           pkgType
           pkgName
@@ -123,7 +123,7 @@ createProject v pkgIx _srcDb initFlags = do
 genSimplePkgDesc :: Interactive m => InitFlags -> m PkgDescription
 genSimplePkgDesc flags = mkPkgDesc <$> currentDirPkgName
   where
-    defaultExtraDoc = Just $ Set.singleton defaultChangelog
+    defaultExtraDoc = Just $ Set.fromList [defaultChangelog, defaultReadme]
 
     extractExtraDoc [] = defaultExtraDoc
     extractExtraDoc fs = Just $ Set.fromList fs

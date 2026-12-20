@@ -2,11 +2,9 @@
 
 module Distribution.Simple.Build.PackageInfoModule.Z (render, Z (..)) where
 
-import Control.Monad ((>>))
-
 import Data.Bool (Bool)
 import Data.Function (($))
-import Control.Monad (Monad(return))
+import Control.Monad (Monad(return), (>>))
 import Data.String (String)
 import Text.Show (Show(show))
 
@@ -32,7 +30,6 @@ render z_root = execWriter $ do
       tell "{-# LANGUAGE NoOverloadedStrings #-}\n"
       tell "{-# LANGUAGE NoOverloadedLists #-}\n"
       return ()
-  tell "{-# OPTIONS_GHC -Wno-missing-import-lists #-}\n"
   tell "{-# OPTIONS_GHC -w #-}\n"
   tell "\n"
   tell "{-|\n"

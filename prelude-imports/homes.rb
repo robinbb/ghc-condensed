@@ -42,6 +42,15 @@ HOMES = %w[
 # export list does not say which namespace a name lives in.
 TYPE_OPERATORS = %w[~].freeze
 
+# Prelude exports the preamble never offers: an `if` whose ifThenElse is
+# not in scope keeps the built-in meaning (homes-rebindable.txt), so no
+# line brings it in.
+NOT_OFFERED = %w[ifThenElse].freeze
+
+# The compiler's modules whose whole import provides the Prelude's names
+# too (lib/homes.rb reads the line).
+REEXPORTERS = %w[GHC.Prelude GHC.Prelude.Basic].freeze
+
 opts = { ghc: nil, also: nil, out: File.join(__dir__, 'homes.txt') }
 OptionParser.new do |o|
   o.banner = 'Usage: homes.rb --ghc GHC [--also GHC] [-o FILE]'
@@ -134,7 +143,7 @@ end
 # Keys are [parent_occ, child_occ_or_nil]; a form is :parent (the key is
 # the parent itself), :child (exported under its parent) or :plain.
 def homes_for(compiler, homes)
-  prelude = compiler.exports('Prelude')
+  prelude = compiler.exports('Prelude').reject { |p, _, _| NOT_OFFERED.include?(occ(p)) }
   provided = Hash.new { |h, k| h[k] = {} }
   order = []
   prelude.each do |parent, _exported, children|
@@ -197,6 +206,7 @@ lines << '# the home exports the child without its parent). Prelude is always la
 lines << "# Compiler: GHC #{main.version} (#{main.ghc})"
 lines << "# Agreeing compiler: GHC #{also.version} (#{also.ghc})" if also
 lines << "# Priority: #{HOMES.join(' ')}"
+lines << "# Reexports Prelude: #{REEXPORTERS.join(' ')}"
 dropped.uniq.each { |d| lines << "# Dropped: #{d}" }
 TYPE_OPERATORS.each { |t| lines << "# Type operator: #{t}" }
 order.each do |key|

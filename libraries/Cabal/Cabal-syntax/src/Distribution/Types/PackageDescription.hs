@@ -151,7 +151,7 @@ data PackageDescription = PackageDescription
 instance Binary PackageDescription
 instance Structured PackageDescription
 
-instance NFData PackageDescription where rnf = genericRnf
+instance NFData PackageDescription
 
 instance Package PackageDescription where
   packageId = package
@@ -440,10 +440,7 @@ lookupComponent pkg (CBenchName name) =
   fmap CBench $ find ((name ==) . benchmarkName) (benchmarks pkg)
 
 getComponent :: PackageDescription -> ComponentName -> Component
-getComponent pkg cname =
-  case lookupComponent pkg cname of
-    Just cpnt -> cpnt
-    Nothing -> missingComponent
+getComponent pkg cname = fromMaybe missingComponent (lookupComponent pkg cname)
   where
     missingComponent =
       error $

@@ -29,6 +29,7 @@ module Distribution.Simple.Setup.Install
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
+import Prelude ()
 
 import Distribution.ReadE
 import Distribution.Simple.Command hiding (boolOpt, boolOpt')
@@ -57,7 +58,7 @@ data InstallFlags = InstallFlags
   deriving (Show, Generic)
 
 pattern InstallCommonFlags
-  :: Flag Verbosity
+  :: Flag VerbosityFlags
   -> Flag (SymbolicPath Pkg (Dir Dist))
   -> Flag (SymbolicPath CWD (Dir Pkg))
   -> Flag (SymbolicPath Pkg File)
@@ -164,7 +165,7 @@ installOptions =
       ( reqArg
           "DATABASE"
           (succeedReadE (Flag . CopyToDb))
-          (\f -> case f of Flag (CopyToDb p) -> [p]; _ -> [])
+          (\case Flag (CopyToDb p) -> [p]; _ -> [])
       )
   ]
 

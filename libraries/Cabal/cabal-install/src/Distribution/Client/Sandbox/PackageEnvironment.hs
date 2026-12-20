@@ -1,4 +1,5 @@
 {-# LANGUAGE DeriveGeneric #-}
+{-# LANGUAGE TupleSections #-}
 
 -----------------------------------------------------------------------------
 
@@ -170,7 +171,7 @@ pkgEnvFieldDescrs src =
   [ commaNewLineListFieldParsec
       "constraints"
       (pretty . fst)
-      ((\pc -> (pc, src)) `fmap` parsec)
+      ((,src) `fmap` parsec)
       ( sortConstraints
           . configExConstraints
           . savedConfigureExFlags
@@ -343,7 +344,7 @@ showPackageEnvironment pkgEnv = showPackageEnvironmentWithComments Nothing pkgEn
 -- | Pretty-print the package environment with default values for empty fields
 -- commented out (just like the default Cabal config file).
 showPackageEnvironmentWithComments
-  :: (Maybe PackageEnvironment)
+  :: Maybe PackageEnvironment
   -> PackageEnvironment
   -> String
 showPackageEnvironmentWithComments mdefPkgEnv pkgEnv =

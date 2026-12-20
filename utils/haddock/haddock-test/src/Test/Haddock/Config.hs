@@ -200,7 +200,7 @@ loadConfig ccfg dcfg flags files = do
 
     -- Perhaps Haddock knows where you can find GHC?
     queriedGhcPath <- do
-      p <- maybe (error "init: empty list") NE.init . NE.nonEmpty <$> rawSystemStdout normal cfgHaddockPath ["--print-ghc-path"]
+      p <- maybe (error "init: empty list") NE.init . NE.nonEmpty <$> rawSystemStdout verbosity cfgHaddockPath ["--print-ghc-path"]
       exists <- doesFileExist p
       pure $ if exists then Just p else Nothing
 
@@ -257,6 +257,11 @@ printVersions env haddockPath = do
     void $ waitForSuccess "Failed to run `haddock --ghc-version`" stderr handleGhc
 
 
+-- | Cabal's normal verbosity, reporting on the standard handles.
+verbosity :: Verbosity
+verbosity = mkVerbosity defaultVerbosityHandles normal
+
+
 baseDependencies :: FilePath -> Maybe FilePath -> IO [String]
 baseDependencies ghcPath ghcPkgPath = do
     -- The 'getInstalledPackages' crashes if used when "GHC_PACKAGE_PATH" is
@@ -264,9 +269,9 @@ baseDependencies ghcPath ghcPkgPath = do
     -- consequences of unsetting it - but looks like it works (for now).
     unsetEnv "GHC_PACKAGE_PATH"
 
-    (comp, _, cfg) <- configure normal (Just ghcPath) ghcPkgPath
+    (_, _, cfg) <- configure verbosity (Just ghcPath) ghcPkgPath
         defaultProgramDb
-    pkgIndex <- getInstalledPackages normal comp Nothing [GlobalPackageDB] cfg
+    pkgIndex <- getInstalledPackages verbosity Nothing [GlobalPackageDB] cfg
     let
       pkgs =
         [ "array"

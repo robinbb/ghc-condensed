@@ -47,6 +47,7 @@ packages:
   character-ps
   citeproc
   clock
+  co-log-core
   code-page
   commonmark-hs/commonmark
   commonmark-hs/commonmark-extensions
@@ -77,7 +78,7 @@ packages:
   djoths
   doclayout
   doctemplates
-  edit-distance
+  doctest
   either
   email-validate-hs
   emojis
@@ -95,6 +96,7 @@ packages:
   generically
   generics-sop/generics-sop
   generics-sop/sop-core
+  ghc-paths
   gitrev
   glob
   gridtables
@@ -109,6 +111,7 @@ packages:
   haskell-src-exts
   haskell-src-meta/haskell-src-meta
   heaps
+  hie-bios
   hinotify
   hledger-flow
   hledger-iadd
@@ -174,6 +177,7 @@ packages:
   lifted-base
   linear
   list-tries
+  logging-facade
   logict
   lrucache
   math-functions
@@ -185,6 +189,7 @@ packages:
   microlens/microlens-th
   microstache
   missingh
+  mockery
   modern-uri
   mtl-compat
   multipart
@@ -192,7 +197,6 @@ packages:
   network-bsd
   network-info
   network-run
-  network-uri
   optics/indexed-profunctors
   pandoc-lua-marshal
   pandoc-types
@@ -214,14 +218,11 @@ packages:
   quickcheck-unicode
   raw-strings-qq
   reflection
-  regex-base
   regex-compat
-  regex-posix
   regex-tdfa
   req
   retry
   safe
-  safe-exceptions
   safecopy
   scientific
   semigroupoids
@@ -241,13 +242,14 @@ packages:
   skylighting/skylighting-format-latex
   skylighting/skylighting-format-typst
   some
-  splitmix
   statistics
   stm-chans
   streaming-commons
+  stringbuilder
   syb
   tabular
   tagsoup
+  tasty-expected-failure
   tasty-golden
   tasty-hedgehog
   tasty-tap
@@ -259,7 +261,6 @@ packages:
   text-short
   text-zipper
   th-abstraction
-  th-compat
   th-expand-syns
   th-lift
   th-lift-instances
@@ -282,7 +283,6 @@ packages:
   uniplate
   unix-compat
   unix-time
-  unordered-containers
   utf8-string
   uuid/uuid
   uuid/uuid-types
@@ -303,13 +303,10 @@ packages:
   vendored/SHA
   vendored/SafeSemaphore
   vendored/ap-normalize
-  vendored/async
   vendored/auto-update
   vendored/barbies
   vendored/base16
-  vendored/base16-bytestring
   vendored/base64
-  vendored/base64-bytestring
   vendored/bimap
   vendored/blake3
   vendored/bloomfilter
@@ -350,6 +347,7 @@ packages:
   vendored/foldl
   vendored/fsnotify
   vendored/generic-lens
+  vendored/ghc-tags-core
   vendored/git-annex
   vendored/git-lfs
   vendored/githash
@@ -362,7 +360,6 @@ packages:
   vendored/happstack-server-tls
   vendored/happy
   vendored/happy-lib
-  vendored/hashable
   vendored/hashtables
   vendored/hjsmin
   vendored/hledger-ui
@@ -391,7 +388,6 @@ packages:
   vendored/monad-loops
   vendored/mono-traversable
   vendored/mountpoints
-  vendored/network
   vendored/network-byte-order
   vendored/network-control
   vendored/nothunks
@@ -409,7 +405,6 @@ packages:
   vendored/quickcheck-classes-base
   vendored/quote-quot
   vendored/ram
-  vendored/random
   vendored/recv
   vendored/sandi
   vendored/sdl2
@@ -482,7 +477,6 @@ packages:
   yamlet
   yamlet/yamlet-aeson
   zip-archive
-  zlib/zlib
 
 tests: False
 benchmarks: False
@@ -494,6 +488,7 @@ package HUnit
 
 package HsOpenSSL
   tests: True
+  flags: +use-pkg-config
 
 package MissingH
   tests: True
@@ -582,6 +577,9 @@ package distributive
 package dlist
   tests: True
 
+package doctest
+  tests: True
+
 package either
   tests: True
 
@@ -612,9 +610,6 @@ package hakyll
 package happstack-server
   tests: True
 
-package hashable
-  tests: True
-
 package hashtables
   tests: True
 
@@ -625,6 +620,9 @@ package haskell-src-meta
   tests: True
 
 package hedgehog
+  tests: True
+
+package hie-bios
   tests: True
 
 package hledger
@@ -693,12 +691,6 @@ package microlens-th
 package mono-traversable
   tests: True
 
-package network
-  tests: True
-
-package network-uri
-  tests: True
-
 package optparse-applicative
   tests: True
 
@@ -747,9 +739,6 @@ package skylighting-core
 package split
   tests: True
 
-package splitmix
-  tests: True
-
 package streaming-commons
   tests: True
 
@@ -766,9 +755,6 @@ package texmath
   tests: True
 
 package th-abstraction
-  tests: True
-
-package th-compat
   tests: True
 
 package th-expand-syns
@@ -793,9 +779,6 @@ package typst
   tests: True
 
 package unix-time
-  tests: True
-
-package unordered-containers
   tests: True
 
 package utf8-string
@@ -838,7 +821,4 @@ package xmlhtml
   tests: True
 
 package zip-archive
-  tests: True
-
-package zlib
   tests: True
