@@ -1,0 +1,148 @@
+/* The tutorial's stylesheet. Syntax colours are in highlight.css, which
+   the build generates from pandoc's default style. */
+
+:root {
+  --text: #1d1f21;
+  --muted: #5c6166;
+  --rule: #d8dadd;
+  --accent: #1f5fa8;
+  --code-bg: #f6f7f8;
+  --note-bg: #fdf7e3;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 17px/1.6 var(--font);
+}
+
+a { color: var(--accent); }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-title {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#search { flex: 0 1 28rem; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 46rem) 13rem;
+  gap: 2.5rem;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.site-nav, .toc {
+  font-size: 0.9rem;
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+}
+
+.site-nav h2, .toc h2 {
+  margin: 1rem 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-nav ul, .toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li, .toc li { margin: 0.2rem 0; }
+
+.site-nav a, .toc a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav a[aria-current] { font-weight: 600; }
+
+main h1 { margin-top: 0; line-height: 1.25; }
+
+code { font-family: var(--mono); font-size: 0.9em; }
+
+div.sourceCode, pre {
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border-radius: 4px;
+}
+
+div.sourceCode pre { margin: 0; padding: 0; }
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.4; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre > code.sourceCode > span > a:first-child::before { text-decoration: none; }
+
+.example-caption {
+  margin-top: 1.5rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+  font-size: 0.95rem;
+}
+
+.example-caption p { margin: 0; }
+
+details.output {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.9rem;
+}
+
+details.output summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+details.output pre {
+  margin-top: 0.25rem;
+  background: var(--note-bg);
+}
+
+.stub {
+  padding: 0.5rem 0.75rem;
+  background: var(--note-bg);
+  border-radius: 4px;
+}
+
+table { border-collapse: collapse; }
+th, td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--rule); }
+
+.site-footer {
+  padding: 1rem 1.5rem 2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 75rem) {
+  .layout { grid-template-columns: 14rem minmax(0, 46rem); }
+  .toc { display: none; }
+}
+
+@media (max-width: 50rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .site-nav { position: static; }
+}

@@ -1,0 +1,372 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Builds the tutorial's site into _site/: an HTML page and a Markdown copy
+# of each page under pages/, two generated index pages (flags and
+# diagnostic codes), llms.txt, llms-full.txt and rules.json for agents, and
+# a Pagefind search index when pagefind is on the PATH. The examples'
+# verdicts, messages and output come from _work/results.json, which ./check
+# writes; --strict refuses to build while an example is unchecked, stale
+# or failing, as a published build must.
+
+require_relative 'lib/tutorial'
+require 'cgi'
+require 'erb'
+require 'fileutils'
+require 'optparse'
+
+T = Tutorial
+T.report_errors('build')
+
+strict = false
+search = true
+OptionParser.new do |o|
+  o.banner = 'Usage: build [--strict] [--no-search]'
+  o.on('--strict', 'Fail unless every example is checked and passes') { strict = true }
+  o.on('--no-search', 'Skip the Pagefind index') { search = false }
+end.parse!
+search &&= ENV['PATH'].split(':').any? { |d| File.executable?(File.join(d, 'pagefind')) }
+
+CONFIG = T.config
+pages = T.load_pages
+EXAMPLES = T.collect_examples(pages)
+RESULTS = T.load_results
+
+# -- Verification state ----------------------------------------------------
+
+problems = EXAMPLES.values.flat_map do |ex|
+  list = ex.variants.values.flat_map do |v|
+    T::COMPILERS.filter_map do |c, cname|
+      s = T.status(RESULTS, ex, v, c)
+      "#{ex.name}/#{v.name}: #{cname} #{s}" unless s == :pass
+    end
+  end
+  list << "#{ex.name}: the runs differ" if RESULTS.dig('examples', ex.name, 'same_output') == false
+  list
+end
+if strict && !problems.empty?
+  abort "build: --strict, and not every example is checked and passing:\n  #{problems.join("\n  ")}"
+end
+
+# -- Generated pages -------------------------------------------------------
+
+Ref = Struct.new(:page, :anchor, :example, :variant)
+codes = Hash.new { |h, k| h[k] = [] }
+treated = Hash.new { |h, k| h[k] = [] }
+by_path = pages.to_h { |pg| [pg.path, pg] }
+pages.each do |pg|
+  Array(pg.meta['codes']).each { |c| codes[c] << Ref.new(pg, nil, nil, nil) }
+  Array(pg.meta['flags']).each { |f| treated[f] << pg } unless pg.flag
+end
+EXAMPLES.each_value do |ex|
+  ex.variants.each_value do |v|
+    v.expect.each_value do |e|
+      e.codes.each { |c| codes[c] << Ref.new(by_path[ex.page], v.anchor(ex.name), ex.name, v.name) }
+    end
+  end
+end
+
+KINDS = [['extension', 'Deleted language extensions'],
+         ['warning', 'Deleted warning flags'],
+         ['changed-default', 'Flags with a changed default'],
+         ['category', 'Deleted warning categories']].freeze
+
+flags_md = +<<~MD
+  ---
+  title: Deleted and changed flags
+  summary: Every language extension and warning flag that ghc-condensed deleted or changed, with a page for each.
+  ---
+
+  Each entry links to the page of one language extension or warning flag
+  that ghc-condensed has deleted, or whose default it has changed, and to
+  the chapters that treat the rewrites it calls for.
+MD
+KINDS.each do |kind, heading|
+  list = pages.select { |pg| pg.flag && pg.meta['kind'] == kind }.sort_by { |pg| pg.flag.downcase }
+  next if list.empty?
+
+  flags_md << "\n## #{heading}\n\n"
+  list.each do |pg|
+    line = +"- [`#{pg.flag}`](#{pg.path.delete_prefix('flags/')})"
+    line << ": #{pg.summary}" if pg.summary
+    elsewhere = treated[pg.flag]
+    line << " Treated in #{elsewhere.map { |t| "[#{t.title}](../#{t.path})" }.join(', ')}." unless elsewhere.empty?
+    flags_md << line << "\n"
+  end
+end
+
+codes_md = +<<~MD
+  ---
+  title: Index of diagnostic codes
+  summary: Each diagnostic code that the tutorial treats, with the pages and examples that treat it.
+  ---
+
+  Each heading is a diagnostic code that ghc-condensed reports, as it
+  appears in brackets in the compiler's message, and lists the pages and
+  the examples that treat it.
+MD
+codes.keys.sort.each do |c|
+  codes_md << "\n## #{c} {##{c}}\n\n"
+  codes[c].uniq { |r| [r.page.path, r.anchor] }.each do |r|
+    target = r.anchor ? "#{r.page.path}##{r.anchor}" : r.page.path
+    codes_md << "- [#{r.page.title}](#{target})#{r.example ? " (example `#{r.example}`, #{r.variant})" : ''}\n"
+  end
+end
+
+generated = { 'flags/index.md' => flags_md, 'codes.md' => codes_md }
+generated.each_key { |p| raise T::Error, "pages/#{p} is generated; delete it" if by_path.key?(p) }
+generated = T.parallel_map(generated.to_a) { |path, md| T.parse_page(path, md, generated: true) }
+ALL = pages + generated
+BY_PATH = ALL.to_h { |pg| [pg.path, pg] }
+
+# -- Rendering -------------------------------------------------------------
+
+def names(compilers) = compilers.map { |c| T::COMPILERS[c] }.join(' and ')
+
+def verdict_inlines(compiler, expect, root)
+  inl = T.text("#{T::COMPILERS[compiler]} #{expect.outcome == 'ok' ? 'accepts' : 'rejects'} it")
+  return inl if expect.codes.empty?
+
+  links = expect.codes.map { |c| T.link([T.code(c)], "#{root}codes.md##{c}") }
+  inl + T.text(' with ') + links.each_with_index.flat_map { |l, i| i.zero? ? [l] : T.text(', ') + [l] }
+end
+
+def caption(ex, v, page, anchor, target)
+  inl = if v.name == 'main'
+          [T.strong(T.text('Example ') + [T.code(ex.name)] + T.text('.')), { 't' => 'Space' }]
+        else
+          [T.strong(T.text("#{v.name.capitalize}.")), { 't' => 'Space' }] +
+            T.text('Example ') + [T.code(ex.name)] + T.text(': ')
+        end
+  T::COMPILERS.each_key.with_index do |c, i|
+    inl += T.text('; ') unless i.zero?
+    inl += verdict_inlines(c, v.expect[c], page.root)
+  end
+  inl += T.text('. ')
+  by = T::COMPILERS.keys.group_by { |c| T.status(RESULTS, ex, v, c) }
+  notes = []
+  notes << "The check against #{names(by[:mismatch])} FAILED." if by[:mismatch]
+  notes << "Checked against #{names(by[:pass])}." if by[:pass] && by[:pass].size < T::COMPILERS.size
+  notes << 'Both verdicts are checked.' if by[:pass]&.size == T::COMPILERS.size
+  notes << "Not yet checked against #{names(by[:unchecked])}." if by[:unchecked]
+  inl += T.text(notes.join(' '))
+  if target == :html
+    [T.div([T.para(inl)], id: anchor || '', classes: ['example-caption'])]
+  else
+    [T.para(inl)]
+  end
+end
+
+def output_blocks(label, text, target)
+  if target == :html
+    [T.raw_html(%(<details class="output" open><summary>#{CGI.escapeHTML(label)}</summary>)),
+     T.code_block(text, ['output']), T.raw_html('</details>')]
+  else
+    [T.para(T.text(label)), T.code_block(text, ['output'])]
+  end
+end
+
+def notes(ex, v, target)
+  r = T.result(RESULTS, ex, v) or return []
+  out = []
+  T::COMPILERS.each do |c, cname|
+    rc = r[c]
+    next if rc.nil? || rc['verdict'] == 'unchecked'
+    next if v.expect[c].outcome == 'ok' && rc['verdict'] == 'pass'
+
+    diag = rc['diagnostics'].to_s.rstrip
+    out.concat(output_blocks("#{cname} reports:", diag, target)) unless diag.empty?
+  end
+  run = T::COMPILERS.keys.reverse.filter_map { |c| r.dig(c, 'run') }.first
+  if run
+    label = run['exit'].zero? ? 'It prints:' : "It exits with status #{run['exit']}, printing:"
+    out.concat(output_blocks(label, run['stdout'], target))
+  end
+  out
+end
+
+def variant_blocks(ex, v, page, target, anchor:)
+  vis = v.visible
+  return [] if vis.empty?
+
+  caption(ex, v, page, anchor, target) + vis.map { |b| b[:block] } + notes(ex, v, target)
+end
+
+def included(name, page, target)
+  ex = EXAMPLES[name] or raise T::Error, "#{page.path}: include of an unknown example #{name}"
+  home = BY_PATH.fetch(ex.page)
+  intro = T.text('The example ') + [T.code(ex.name)] + T.text(' is defined in ') +
+          [T.link(T.text(home.title), "#{page.root}#{home.path}")] + T.text('.')
+  ex.variants.values.reduce([T.para(intro)]) do |acc, v|
+    acc + variant_blocks(ex, v, page, target, anchor: nil)
+  end
+end
+
+def html_url(url)
+  return url if url.match?(/\A[a-z][a-z0-9+.-]*:/i) || url.start_with?('#', '/')
+
+  path, frag = url.split('#', 2)
+  return url unless path.end_with?('.md')
+
+  "#{path.delete_suffix('.md')}.html#{frag ? "##{frag}" : ''}"
+end
+
+def check_links(page, blocks)
+  T.each_node(blocks) do |n|
+    next unless n['t'] == 'Link'
+
+    url = n['c'][2][0]
+    next if url.match?(/\A[a-z][a-z0-9+.-]*:/i) || url.start_with?('#', '/')
+
+    path = url.split('#', 2).first
+    next unless path.end_with?('.md')
+
+    resolved = File.expand_path(path, "/#{File.dirname(page.path)}").delete_prefix('/')
+    raise T::Error, "#{page.path}: a link to #{url}, which is no page" unless BY_PATH.key?(resolved)
+  end
+end
+
+def render(page, target)
+  seq = -1
+  blocks = T.map_blocks(page.ast['blocks']) do |b|
+    attrs = b['t'] == 'CodeBlock' || b['t'] == 'Div' ? b['c'][0][2].to_h : {}
+    if b['t'] == 'CodeBlock' && attrs.key?('example')
+      seq += 1
+      ex = EXAMPLES.fetch(attrs['example'])
+      v = ex.variants.fetch(attrs.fetch('variant', 'main'))
+      entry = v.blocks.find { |e| e[:seq] == seq }
+      next [] if entry[:hidden]
+
+      vis = v.visible
+      out = vis.first.equal?(entry) ? caption(ex, v, page, v.anchor(ex.name), target) : []
+      out << b
+      out += notes(ex, v, target) if vis.last.equal?(entry)
+      out
+    elsif b['t'] == 'Div' && attrs.key?('include')
+      included(attrs['include'], page, target)
+    else
+      b
+    end
+  end
+  check_links(page, blocks) if target == :html
+  blocks = T.map_nodes(blocks) { |n| n['t'] == 'Link' ? link_to_html(n) : n } if target == :html
+  JSON.generate(page.ast.merge('blocks' => blocks))
+end
+
+def link_to_html(node)
+  attr, inlines, (url, title) = node['c']
+  node.merge('c' => [attr, inlines, [html_url(url), title]])
+end
+
+# -- Writing ---------------------------------------------------------------
+
+def h(str) = CGI.escapeHTML(str.to_s)
+
+NAV = CONFIG.fetch('nav').map do |section|
+  [section.fetch('section'), section.fetch('pages').map { |p| BY_PATH[p] or raise T::Error, "site.yaml: no page #{p}" }]
+end
+
+def nav_html(page)
+  NAV.map do |section, list|
+    items = list.map do |pg|
+      current = pg.equal?(page) ? ' aria-current="page"' : ''
+      %(<li><a href="#{page.root}#{pg.html_path}"#{current}>#{h(pg.title)}</a></li>)
+    end
+    %(<h2>#{h(section)}</h2>\n<ul>\n#{items.join("\n")}\n</ul>)
+  end.join("\n")
+end
+
+def toc(page)
+  page.ast['blocks'].filter_map do |b|
+    next unless b['t'] == 'Header' && b['c'][0] == 2
+
+    [b['c'][1][0], T.stringify(b['c'][2])]
+  end
+end
+
+commit = Open3.capture2('git', '-C', T::ROOT, 'rev-parse', '--short', 'HEAD').first.strip
+dirty = !Open3.capture2('git', '-C', T::ROOT, 'status', '--porcelain', '--', '.').first.empty?
+BUILD_INFO = "Built from commit #{commit}#{dirty ? ' with local changes' : ''}."
+CHECKED_WITH = (RESULTS['compilers'] || {}).values.filter_map do |c|
+  "#{c['name']} #{c['version']}" if c['version']
+end
+
+TEMPLATE = ERB.new(File.read(File.join(T::ROOT, 'templates/page.html.erb')), trim_mode: '-')
+
+FileUtils.rm_rf(T::SITE)
+FileUtils.mkdir_p(T::SITE)
+FileUtils.cp_r(File.join(T::ROOT, 'assets'), T::SITE)
+File.write(File.join(T::SITE, 'assets/highlight.css'),
+           T.pandoc("```haskell\nx\n```\n", from: 'markdown', to: 'html5',
+                                             args: ['--standalone', '--template',
+                                                    File.join(T::ROOT, 'templates/highlight.css')]))
+
+markdown = T.parallel_map(ALL) do |page|
+  body = T.pandoc(render(page, :html), from: 'json', to: 'html5')
+  md = T.pandoc(render(page, :markdown), from: 'json', to: 'gfm', args: ['--wrap=preserve'])
+  stub = page.stub? ? "*This page is a stub: it holds the fork's record of the change only.*\n\n" : ''
+  md = "# #{page.title}\n\n#{stub}#{md}"
+  html = TEMPLATE.result_with_hash(page:, body:, nav: nav_html(page), toc: toc(page),
+                                   site_title: CONFIG.fetch('title'), search:,
+                                   build_info: BUILD_INFO, checked_with: CHECKED_WITH,
+                                   license: CONFIG.fetch('license'))
+  out = File.join(T::SITE, page.html_path)
+  FileUtils.mkdir_p(File.dirname(out))
+  File.write(out, html)
+  File.write(File.join(T::SITE, page.path), md)
+  md
+end
+MARKDOWN = ALL.zip(markdown).to_h { |pg, md| [pg.path, md] }
+
+# -- Files for agents ------------------------------------------------------
+
+base = CONFIG['base_url'].to_s
+base = "#{base}/" unless base.empty? || base.end_with?('/')
+flag_pages = ALL.select(&:flag).sort_by { |pg| [KINDS.index { |k, _| k == pg.meta['kind'] } || KINDS.size, pg.flag.downcase] }
+entry = ->(pg) { "- [#{pg.title}](#{base}#{pg.path})#{pg.summary ? ": #{pg.summary}" : ''}" }
+
+llms = +"# #{CONFIG.fetch('title')}\n\n> #{CONFIG.fetch('summary')}\n\n"
+llms << <<~TXT
+  Every link below is the Markdown copy of a page; the HTML page has the
+  same path with `.html`. `llms-full.txt` holds every page in one file, and
+  `rules.json` maps each diagnostic code and each deleted or changed flag to
+  the pages and checked examples that treat it, with the examples' files.
+TXT
+NAV.each { |section, list| llms << "\n## #{section}\n\n#{list.map(&entry).join("\n")}\n" }
+llms << "\n## Deleted and changed flags\n\n#{flag_pages.map(&entry).join("\n")}\n"
+File.write(File.join(T::SITE, 'llms.txt'), llms)
+
+order = (NAV.flat_map { |_, list| list } + flag_pages + ALL).uniq
+full = order.map { |pg| "<!-- #{base}#{pg.path} -->\n\n#{MARKDOWN[pg.path].rstrip}\n" }
+File.write(File.join(T::SITE, 'llms-full.txt'), full.join("\n"))
+
+rules = {
+  'title' => CONFIG['title'],
+  'build' => BUILD_INFO,
+  'compilers' => RESULTS['compilers'] || {},
+  'codes' => codes.keys.sort.to_h do |c|
+    refs = codes[c].uniq { |r| [r.page.path, r.anchor] }
+    [c, refs.map { |r| { 'page' => r.page.path, 'anchor' => r.anchor, 'example' => r.example,
+                         'variant' => r.variant }.compact }]
+  end,
+  'flags' => flag_pages.to_h do |pg|
+    [pg.flag, { 'kind' => pg.meta['kind'], 'page' => pg.path, 'summary' => pg.summary,
+                'codes' => Array(pg.meta['codes']), 'treated_in' => treated[pg.flag].map(&:path) }]
+  end,
+  'examples' => EXAMPLES.to_h do |name, ex|
+    [name, { 'page' => ex.page, 'variants' => ex.variants.to_h do |vname, v|
+      [vname, { 'anchor' => v.anchor(name), 'files' => v.files, 'options' => v.options, 'run' => v.run,
+                'expect' => v.expect.transform_values(&:to_s),
+                'status' => T::COMPILERS.keys.to_h { |c| [c, T.status(RESULTS, ex, v, c).to_s] } }]
+    end }]
+  end
+}
+File.write(File.join(T::SITE, 'rules.json'), "#{JSON.pretty_generate(rules)}\n")
+
+if search
+  system('pagefind', '--site', T::SITE, '--quiet', exception: true)
+else
+  puts 'build: pagefind is not on the PATH, so the site has no search index.'
+end
+puts "build: #{ALL.size} pages, #{EXAMPLES.size} examples, into #{T::SITE}."
+puts "build: #{problems.size} example verdicts are not checked and passing." unless problems.empty?

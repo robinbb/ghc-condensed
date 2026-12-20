@@ -1,0 +1,166 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Checks the tutorial's examples. Each variant's files are written under
+# _work/examples/NAME/VARIANT/src, compiled there with the reference GHC
+# and with ghc-condensed, and run where the page says `run=yes`; each
+# outcome is compared with the page's expected verdict, and everything
+# (verdicts, diagnostic codes, the compilers' messages, the programs'
+# output) is recorded in _work/results.json, which ./build reads. Within one
+# example, every run must print the same output and exit the same way.
+# A compiler that is not given is skipped, and its verdicts stay unchecked.
+# Exits 1 when an outcome differs from its expectation.
+
+require_relative 'lib/tutorial'
+require 'fileutils'
+require 'optparse'
+
+T = Tutorial
+T.report_errors('check')
+
+default_fork = File.join(T::REPO, '_build-lateccs/stage1/bin/ghc')
+compilers = {
+  'ghc' => ENV.fetch('TUTORIAL_GHC', nil),
+  'fork' => ENV['TUTORIAL_FORK'] || (File.executable?(default_fork) ? default_fork : nil)
+}
+only = nil
+jobs = Etc.nprocessors
+timeout = 10
+OptionParser.new do |o|
+  o.banner = 'Usage: check [--ghc PATH] [--fork PATH] [--only NAME,...] [-j N]'
+  o.on('--ghc PATH', 'The reference GHC (default: $TUTORIAL_GHC)') { |p| compilers['ghc'] = p }
+  o.on('--fork PATH', 'ghc-condensed (default: $TUTORIAL_FORK, else the ' \
+                      "tree's _build-lateccs/stage1/bin/ghc)") { |p| compilers['fork'] = p }
+  o.on('--only NAMES', Array, 'Check these examples only') { |n| only = n }
+  o.on('-j N', Integer, 'Parallel jobs (default: the number of processors)') { |n| jobs = n }
+  o.on('--timeout SECONDS', Integer, 'Time limit of a run (default: 10)') { |n| timeout = n }
+end.parse!
+
+compilers.each do |c, path|
+  next unless path
+  abort "check: #{T::COMPILERS[c]} is not an executable: #{path}" unless File.executable?(path)
+
+  compilers[c] = File.expand_path(path)
+end
+
+abort 'check: neither compiler is given (see --help)' if compilers.values.none?
+
+# The commit that --info names is recorded when the build is configured, so
+# a compiler rebuilt since may include later changes.
+identities = compilers.to_h do |c, path|
+  id = { 'name' => T::COMPILERS[c], 'path' => path }
+  if path
+    id['version'] = Open3.capture2(path, '--numeric-version').first.strip
+    id['configured_at'] = Open3.capture2(path, '--info').first[/"Project Git commit id","(\h+)"/, 1]
+  end
+  [c, id]
+end
+
+pages = T.load_pages
+examples = T.collect_examples(pages)
+unless only.nil?
+  unknown = only - examples.keys
+  abort "check: no example named #{unknown.join(', ')}" unless unknown.empty?
+end
+
+def verdict(expect, exit_code, codes)
+  ok = if expect.outcome == 'ok'
+         exit_code.zero?
+       else
+         !exit_code.zero? && (expect.codes - codes).empty?
+       end
+  ok ? 'pass' : 'mismatch'
+end
+
+# Compiles the variant in dir with one compiler and runs it if asked.
+def compile(dir, compiler, path, variant, timeout)
+  return { 'verdict' => 'unchecked' } unless path
+
+  out = File.join(dir, compiler)
+  FileUtils.rm_rf(out)
+  FileUtils.mkdir_p(out)
+  sources = variant.files.keys.select { |f| f.end_with?('.hs', '.lhs') }
+  args = [path, '--make', '-fdiagnostics-color=never', '-package-env', '-',
+          '-outputdir', out, *variant.options]
+  args += variant.run ? ['-o', File.join(out, 'program')] : ['-no-link']
+  _, stderr, status = Open3.capture3(*args, *sources, chdir: File.join(dir, 'src'))
+  codes = stderr.scan(/\[(GHC-\d{5})\]/).flatten.uniq
+  result = { 'verdict' => verdict(variant.expect[compiler], status.exitstatus || 1, codes),
+             'exit' => status.exitstatus, 'codes' => codes, 'diagnostics' => stderr }
+  if variant.run && status.success?
+    stdout, err, run = Open3.capture3('timeout', timeout.to_s, File.join(out, 'program'),
+                                      chdir: File.join(dir, 'src'))
+    result['run'] = { 'stdout' => stdout, 'stderr' => err, 'exit' => run.exitstatus }
+  end
+  result
+end
+
+jobs_list = examples.values.select { |ex| only.nil? || only.include?(ex.name) }.flat_map do |ex|
+  ex.variants.values.map { |v| [ex, v] }
+end
+
+checked = T.parallel_map(jobs_list, jobs:) do |ex, v|
+  dir = File.join(T::WORK, 'examples', ex.name, v.name)
+  FileUtils.rm_rf(File.join(dir, 'src'))
+  v.files.each do |file, text|
+    path = File.join(dir, 'src', file)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, text)
+  end
+  r = { 'digest' => v.digest }
+  T::COMPILERS.each_key { |c| r[c] = compile(dir, c, compilers[c], v, timeout) }
+  [ex, v, r]
+end
+
+# A compiler that was not given keeps the verdicts recorded for it, where
+# the variant has not changed since, and the identity that it had then.
+old = T.load_results
+results = {
+  'compilers' => identities.to_h do |c, id|
+    [c, id['path'] ? id : (old.dig('compilers', c) || id)]
+  end,
+  'examples' => only.nil? ? {} : old['examples'].slice(*examples.keys)
+}
+checked.each do |ex, v, r|
+  previous = old.dig('examples', ex.name, 'variants', v.name)
+  if previous && previous['digest'] == r['digest']
+    T::COMPILERS.each_key { |c| r[c] = previous[c] if compilers[c].nil? && previous[c] }
+  end
+  entry = (results['examples'][ex.name] ||= { 'variants' => {} })
+  entry['variants'][v.name] = r
+end
+
+failures = 0
+checked.map(&:first).uniq.each do |ex|
+  entry = results['examples'][ex.name]
+  entry['variants'].select! { |name, _| ex.variants.key?(name) }
+  runs = entry['variants'].values.flat_map { |r| T::COMPILERS.keys.filter_map { |c| r.dig(c, 'run') } }
+  outputs = runs.map { |run| [run['stdout'], run['exit']] }.uniq
+  entry['same_output'] = outputs.size <= 1
+  unless entry['same_output']
+    failures += 1
+    puts "MISMATCH #{ex.name}: the runs do not all print the same output and exit the same way"
+  end
+  entry['variants'].each do |vname, r|
+    marks = T::COMPILERS.map { |c, cname| "#{cname}: #{r[c]['verdict']}" }.join(', ')
+    bad = T::COMPILERS.keys.any? { |c| r[c]['verdict'] == 'mismatch' }
+    failures += 1 if bad
+    puts format('%-8s %s/%s (%s)', bad ? 'MISMATCH' : 'ok', ex.name, vname, marks)
+    next unless bad
+
+    T::COMPILERS.each do |c, cname|
+      next unless r[c]['verdict'] == 'mismatch'
+
+      puts "  #{cname} expected #{ex.variants[vname].expect[c]}, exited #{r[c]['exit']} " \
+           "reporting #{r[c]['codes'].empty? ? 'no code' : r[c]['codes'].join(', ')}"
+      puts r[c]['diagnostics'].gsub(/^/, '    ') unless r[c]['diagnostics'].empty?
+    end
+  end
+end
+
+FileUtils.mkdir_p(T::WORK)
+File.write(T::RESULTS, "#{JSON.pretty_generate(results)}\n")
+skipped = compilers.reject { |_, p| p }.keys.map { |c| T::COMPILERS[c] }
+puts "#{skipped.join(' and ')} not given: those verdicts stay unchecked." unless skipped.empty?
+puts "#{checked.size} variants checked, #{failures} mismatches."
+exit(failures.zero? ? 0 : 1)

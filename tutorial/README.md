@@ -1,0 +1,120 @@
+# The tutorial
+
+This directory holds a tutorial on porting Haskell programs from GHC 10 to
+ghc-condensed, and the scripts that check its examples and build it into a
+static site. `DESIGN.md` records the decisions behind it and the questions
+still open; this file says how to write pages and how to build the site.
+
+## Layout
+
+```
+pages/          the pages, in pandoc Markdown, each with YAML front matter
+  transformations/  the chapters, by kind of rewrite
+  flags/        a page per deleted or changed flag, written first by ./stubs
+templates/      the HTML page template (ERB) and the highlighting template
+assets/         the stylesheet, copied into the site
+lib/            the Ruby code that the scripts share
+site.yaml       the title, summary, licence line and navigation
+stubs           writes stub pages for flags from the fork's records
+check           compiles and runs the examples, writes _work/results.json
+build           builds the site into _site/
+_work/          the examples' files, builds and results (ignored by git)
+_site/          the built site (ignored by git)
+```
+
+## Building
+
+The tools come from a Nix shell defined in the repository's flake:
+
+```
+nix develop .#tutorial          # pandoc, Ruby, Pagefind
+tutorial/stubs                  # after a removal adds a record
+tutorial/check --fork PATH --ghc PATH
+tutorial/build
+pagefind --site tutorial/_site --serve
+```
+
+`check` takes the two compilers from `--ghc` and `--fork`, or from the
+environment variables `TUTORIAL_GHC` and `TUTORIAL_FORK`; without `--fork`
+it uses `_build-lateccs/stage1/bin/ghc` of this tree when that exists. A
+compiler that is not given is skipped: it keeps the verdicts recorded for
+it where the example has not changed since, and its other verdicts stay
+unchecked. With neither compiler, `check` refuses to run. The reference
+GHC is not built yet (`DESIGN.md`, "Open questions"). Both
+compilers link outside the Nix shell as well. `--only NAME,...` checks
+some examples only, and keeps the recorded results of the others.
+
+`build` reads `_work/results.json`, so run `check` first: a verdict whose
+example has changed since the check counts as unchecked. `build --strict`
+fails unless every verdict is checked and passing, and is the build to
+publish. Pagefind's search works only over HTTP, hence `--serve`.
+
+## Pages
+
+A page is a Markdown file under `pages/` in pandoc's dialect, wrapped at 76
+columns, with YAML front matter:
+
+| Field     | Meaning                                                                    |
+| --------- | -------------------------------------------------------------------------- |
+| `title`   | The page's title (required); the page has no `#` heading of its own.       |
+| `summary` | One or two sentences, shown in `llms.txt` and the indices.                 |
+| `flags`   | The deleted or changed flags that the page treats, by name.                |
+| `codes`   | The diagnostic codes that the page treats, as `GHC-nnnnn`.                 |
+| `flag`    | On a flag's page only: the flag that it describes.                         |
+| `kind`    | On a flag's page: `extension`, `warning`, `changed-default` or `category`. |
+| `status`  | `stub` for a page that still holds only the fork's record.                 |
+
+A page joins the navigation through `site.yaml`; the pages of flags are
+listed by the generated `flags/index.md` instead. Link to another page by
+its Markdown path (`[Patterns](patterns.md)`): the build turns the link into
+one to the HTML page, keeps it in the Markdown copy, and fails on a link to
+a page that does not exist.
+
+## Examples
+
+A fenced code block with an `example` attribute is part of an example,
+which `check` compiles and the build annotates:
+
+````
+```{.haskell example=incomplete-equation variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+module Main (main) where
+...
+```
+````
+
+| Attribute     | Meaning                                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `example`     | The example's name: lower-case words joined by hyphens, unique across the site.                                                                           |
+| `variant`     | The version of the example, usually `before` or `after` (default `main`).                                                                                 |
+| `ghc`, `fork` | The expected verdict of each compiler: `ok`, `fail`, or `fail:GHC-nnnnn[,GHC-nnnnn]`, the codes that its messages must include. Each variant states both. |
+| `file`        | The file that the block belongs to; by default the module's path from its `module` header, or `Main.hs`.                                                  |
+| `run`         | `yes` to link and run the variant; every run of an example must print the same output and exit the same way.                                              |
+| `ghc-options` | Options for both compilers, as one shell-quoted string.                                                                                                   |
+
+Blocks of one variant with the same `file` are joined in order, so prose
+can come between the parts of one module. A block with the class `.hidden`
+is checked but not shown, for a module that the example needs and the
+reader does not. A variant is compiled with `ghc --make` over its `.hs`
+files; other files (a `.cabal` file, an Alex or Happy source) are written
+beside them but are not built yet.
+
+To show an example that another page defines, write a fenced div:
+
+```
+::: {include=incomplete-equation}
+:::
+```
+
+## Conventions
+
+- Every example's module imports the Prelude with an item list, naming the
+  names that its syntax uses (`fromInteger` for an integer literal), and
+  imports nothing that it does not use: ghc-condensed rejects both
+  omissions, and GHC accepts the result.
+- A `before` variant is a program that GHC accepts, written as a GHC user
+  would write it, except for the import list when the example is not about
+  imports.
+- Run both variants (`run=yes`) whenever the rewrite claims to keep the
+  program's behaviour.
+- Never write a compiler's message into the prose by hand: the build shows
+  the captured message under the example.
