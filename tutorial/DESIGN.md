@@ -4,7 +4,7 @@ The tutorial teaches readers, above all agents, how to rewrite a Haskell
 program that GHC 10 and its tools (Cabal, Alex, Happy) accept so that
 ghc-condensed accepts it too. It aims to visit every kind of change that
 the fork calls for at least once, with examples, explained. This file
-records the decisions taken on 2026-12-20 and their reasons.
+records the decisions taken since 2026-12-20 and their reasons.
 
 ## Decisions
 
@@ -74,8 +74,98 @@ records the decisions taken on 2026-12-20 and their reasons.
     which CC licences are not meant, and fall under the repository's
     licence.
 
+11. **Chapters by concept, flag names in an appendix.** The chapters are
+    organised by concept and written in the order of "Writing order"
+    below (decided 2026-12-21). What is only the name of a flag (a
+    deleted extension named in a `LANGUAGE` pragma, a deleted warning
+    flag or a `-fwarn-` spelling, an unrecognised or misplaced pragma) is
+    treated in an appendix, "Pragmas and options", beside the flags'
+    pages, although a porter meets those errors first: such a chapter
+    would touch most concepts without ordering them.
+
+## Writing order
+
+The chapters come roughly in the order in which a porter meets the
+errors, since a module stops at the first phase that fails (lexer,
+renamer, typechecker, pattern-match checker), and within a phase the
+changes that the corpus meets most often come first. A phase may add
+sections to a chapter that an earlier phase began. The implicit Prelude is
+left out for now (see "Open questions").
+
+0.  **Style.** Imports and exports and Patterns are finished first, as the
+    model chapters that agents will imitate, with a Guide page on the
+    porting loop: compile, read the diagnostic code, find its page,
+    rewrite, compile again.
+
+1.  **What most programs meet.**
+    - Source text: tabs.
+    - Imports and exports: the names that literals, `do` and negation
+      need; unused and dodgy imports; dodgy and duplicate exports; the
+      `pattern` namespace.
+    - Library changes: `head`, `tail`, `init` and `last`.
+    - A worked port in the Guide: one small program, from its first error
+      to a clean build.
+
+2.  **The renamer, mostly** (unused top-level definitions are found after
+    typechecking).
+    - Names and bindings: shadowing, unused pattern variables, unused
+      top-level definitions, unused local bindings, unused `forall`
+      binders, unused type patterns, record wildcards that bind nothing,
+      pattern bindings that bind no variable.
+
+3.  **The typechecker.**
+    - `do` notation: discarded results.
+    - Classes and instances: derived `Typeable`, missing methods,
+      non-canonical instances, deriving without a strategy.
+    - Types and signatures: local signatures under MonoLocalBinds,
+      bindings that generalise without the monomorphism restriction,
+      identity conversions, deep subsumption, `Type` for `*`, kind
+      signatures where CUSKs served.
+    - Records: missing fields, updates that only a type disambiguates.
+
+4.  **The pattern-match checker.**
+    - Patterns: redundant matches, inaccessible code and the model limit,
+      beside incomplete matches.
+    - Records: selectors and updates that may fail.
+
+5.  **Removed syntax and rare errors.**
+    - Source text: layout without NondecreasingIndentation, bidirectional
+      formatting characters.
+    - `do` notation: ApplicativeDo, RecursiveDo, QualifiedDo.
+    - Patterns: n+k patterns.
+    - Syntax and literals: Arrows, datatype contexts, NumDecimals,
+      QualifiedStrings, overflowed literals, empty enumerations.
+    - Imports and exports: level imports.
+    - Classes and instances: overlapping and incoherent instances.
+    - Optimisation pragmas: rules, SPECIALISE and UNPACK pragmas,
+      strictness flags on unlifted fields.
+
+6.  **Build tools**, once the checker builds more than `ghc --make` (see
+    "Open questions"): Cabal package descriptions, Alex lexers, Happy
+    grammars.
+
+7.  **The appendix**, "Pragmas and options": deleted extension names in
+    `LANGUAGE` pragmas, deleted warning flags and the `-fwarn-` spellings,
+    unrecognised and misplaced pragmas.
+
+The flags' pages are not scheduled apart: a chapter counts as done only
+when no flag page that it covers is still a stub. Of the 62 extensions, 45
+were hard-coded on or were no-ops, and for most of them the rewrite is the
+pragma's deletion, so their pages are drafted in batches from one model
+page; the exceptions, which change a program's meaning and get a full page
+with their chapter, are RebindableSyntax, MonoLocalBinds,
+ScopedTypeVariables, DuplicateRecordFields, MultilineStrings,
+ImpredicativeTypes, PolyKinds and ExplicitNamespaces.
+
+The frequencies are the corpus's, which leans towards libraries; a port of
+a few ordinary applications would show whether their errors rank alike.
+
 ## Open questions
 
+- **The implicit Prelude.** Its behaviour in the fork is expected to
+  change, so the tutorial does not extend its treatment for now; the
+  section of the Imports and exports chapter that covers it, with its
+  example `implicit-prelude`, is revised when the behaviour changes.
 - **Examples beyond `ghc --make`.** A Cabal package, an Alex lexer or a
   Happy grammar needs a build of its own (`cabal build` against each
   compiler, with the corpus's patched alex and happy); the attribute that

@@ -1,7 +1,8 @@
 ---
 title: Transformations
 summary: >-
-  The chapters of rewrites, by kind of edit, written and planned.
+  The chapters of rewrites, by concept, in the order in which they are
+  written.
 ---
 
 Each chapter gathers the rewrites of one kind: the change that the fork
@@ -11,16 +12,43 @@ that both compilers accept it.
 
 ## Chapters
 
-- [Imports and exports](imports.md): the Prelude is never imported
-  implicitly, and syntax uses the names in scope.
-- [Patterns](patterns.md): every match must cover every case.
+The chapters are listed in the order in which they are written, roughly
+the order in which a porter meets the errors. Two are begun; the others
+are planned.
 
-## Planned chapters
+1.  Source text: tabs, layout without NondecreasingIndentation,
+    bidirectional formatting characters.
+2.  [Imports and exports](imports.md) (begun): the names that literals,
+    `do` and negation need, unused and dodgy imports, dodgy and duplicate
+    exports, the `pattern` namespace, level imports.
+3.  Library changes: `head`, `tail`, `init` and `last`.
+4.  Names and bindings: shadowing, unused pattern variables, unused
+    top-level definitions, unused local bindings, unused `forall` binders,
+    unused type patterns, record wildcards that bind nothing, pattern
+    bindings that bind no variable.
+5.  `do` notation: discarded results, ApplicativeDo, RecursiveDo,
+    QualifiedDo.
+6.  Classes and instances: derived `Typeable`, missing methods,
+    non-canonical instances, deriving without a strategy, overlapping and
+    incoherent instances.
+7.  Types and signatures: local signatures, bindings that generalise
+    without the monomorphism restriction, identity conversions, deep
+    subsumption, `Type` for `*`, kind signatures where CUSKs served.
+8.  Records: missing fields, updates that only a type disambiguates,
+    selectors and updates that may fail.
+9.  [Patterns](patterns.md) (begun): incomplete and redundant matches,
+    inaccessible code, the model limit, n+k patterns.
+10. Syntax and literals: Arrows, datatype contexts, NumDecimals,
+    QualifiedStrings, overflowed literals, empty enumerations.
+11. Optimisation pragmas: rules, SPECIALISE and UNPACK pragmas, strictness
+    flags on unlifted fields.
+12. Build tools: Cabal package descriptions, Alex lexers and Happy
+    grammars.
 
-- Names and bindings: unused bindings, shadowing, local signatures.
-- Types and signatures: quantification, kinds, signatures.
-- Classes and instances: methods, canonical definitions, deriving.
-- Records: construction, selection and update.
-- Syntax and literals: the deleted syntactic extensions.
-- Pragmas and options: pragmas, `OPTIONS_GHC` and warning flags.
-- Build tools: Cabal package descriptions, Alex lexers and Happy grammars.
+## Appendix
+
+Pragmas and options (planned): deleted extension names in `LANGUAGE`
+pragmas, deleted warning flags and the `-fwarn-` spellings, unrecognised
+and misplaced pragmas. It sits with the [flags' pages](../flags/index.md)
+and the [index of codes](../codes.md), which say what changed flag by flag
+and code by code, and link to the chapters.
