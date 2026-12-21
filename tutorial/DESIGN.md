@@ -39,7 +39,8 @@ records the decisions taken on 2026-12-20 and their reasons.
 4.  **The reference compiler is the fork point.** "GHC 10" means GHC built
     from commit `3d326d7d28`, the fork point (in-tree version 10.1): it is
     the baseline against which every deletion was measured, and nixpkgs
-    has no GHC 10.
+    has no GHC 10. It was first built on 2026-12-20 (README.md, "The
+    reference compiler").
 
 5.  **Captured messages are shown.** Under each failing example the page
     shows the fork's message as the check captured it, so that the text on
@@ -75,11 +76,6 @@ records the decisions taken on 2026-12-20 and their reasons.
 
 ## Open questions
 
-- **The reference compiler is not built.** It needs a worktree at
-  `3d326d7d28` and a Hadrian build into a build root of its own (about 20
-  minutes); whether the fork point builds with the current Nix shell's
-  bootstrap compiler (9.14.1) is unverified. Until then every GHC verdict
-  is unchecked, and `build --strict` fails.
 - **Examples beyond `ghc --make`.** A Cabal package, an Alex lexer or a
   Happy grammar needs a build of its own (`cabal build` against each
   compiler, with the corpus's patched alex and happy); the attribute that

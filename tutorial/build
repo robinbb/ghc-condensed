@@ -25,7 +25,9 @@ OptionParser.new do |o|
   o.on('--strict', 'Fail unless every example is checked and passes') { strict = true }
   o.on('--no-search', 'Skip the Pagefind index') { search = false }
 end.parse!
-search &&= ENV['PATH'].split(':').any? { |d| File.executable?(File.join(d, 'pagefind')) }
+pagefind = ENV['PATH'].split(':').any? { |d| File.executable?(File.join(d, 'pagefind')) }
+puts 'build: pagefind is not on the PATH, so the site has no search index.' if search && !pagefind
+search &&= pagefind
 
 CONFIG = T.config
 pages = T.load_pages
@@ -363,10 +365,6 @@ rules = {
 }
 File.write(File.join(T::SITE, 'rules.json'), "#{JSON.pretty_generate(rules)}\n")
 
-if search
-  system('pagefind', '--site', T::SITE, '--quiet', exception: true)
-else
-  puts 'build: pagefind is not on the PATH, so the site has no search index.'
-end
+system('pagefind', '--site', T::SITE, '--quiet', exception: true) if search
 puts "build: #{ALL.size} pages, #{EXAMPLES.size} examples, into #{T::SITE}."
 puts "build: #{problems.size} example verdicts are not checked and passing." unless problems.empty?
