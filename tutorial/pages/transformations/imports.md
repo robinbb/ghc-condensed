@@ -5,7 +5,8 @@ summary: >-
   literal patterns and do blocks use the names in scope; each module lists
   what it takes from the Prelude, including the names that its syntax
   needs. Every import is used, every import and export item means what
-  it says, and pattern synonyms are named with `data`.
+  it says, pattern synonyms are named with `data`, and no import has a
+  level.
 flags:
   - ImplicitPrelude
   - RebindableSyntax
@@ -15,6 +16,8 @@ flags:
   - -Wduplicate-exports
   - -Wpattern-namespace-specifier
   - ExplicitNamespaces
+  - ExplicitLevelImports
+  - ImplicitStagePersistence
 codes:
   - GHC-76037
   - GHC-66111
@@ -24,6 +27,7 @@ codes:
   - GHC-75356
   - GHC-47854
   - GHC-58481
+  - GHC-46537
 ---
 
 The renamer resolves each name in a module against what the module
@@ -585,3 +589,95 @@ GHC's `-Werror=pattern-namespace-specifier` makes its warning about the
 keyword an error. The code differs, `GHC-68383` where the fork reports a
 parse error, but the rewrite is the same: GHC accepts `data` under the
 option, as the *after* variant's caption shows.
+
+## Level imports
+
+Under ExplicitLevelImports, a module that uses Template Haskell says at each
+import whether the names serve in a splice (`import splice Gen`) or in a
+quotation (`import quote Gen`). ghc-condensed deletes the extension and both
+modifiers. An imported name may be used at any level, as in GHC without the
+extension.
+
+```{.haskell example=level-import variant=before ghc=ok staging-options="-XNoExplicitLevelImports" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE TemplateHaskell #-}
+module Gen (answer) where
+
+import Language.Haskell.TH (Exp, Q)
+import Prelude ((+))
+
+answer :: Q Exp
+answer = [| 40 + 2 |]
+```
+
+```{.haskell example=level-import variant=before ghc=ok staging-options="-XNoExplicitLevelImports" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE ExplicitLevelImports, TemplateHaskell #-}
+module Main (main) where
+
+import splice Gen (answer)
+import Prelude (IO, Int, fromInteger, print)
+
+main :: IO ()
+main = print ($(answer) :: Int)
+```
+
+Without the pragma, the modifier is a parse error in both compilers.
+
+```{.haskell example=level-import variant=halfway staging-options="-XNoExplicitLevelImports" ghc-staged=fail:GHC-58481 fork=fail:GHC-58481}
+{-# LANGUAGE TemplateHaskell #-}
+module Gen (answer) where
+
+import Language.Haskell.TH (Exp, Q)
+import Prelude ((+))
+
+answer :: Q Exp
+answer = [| 40 + 2 |]
+```
+
+```{.haskell example=level-import variant=halfway staging-options="-XNoExplicitLevelImports" ghc-staged=fail:GHC-58481 fork=fail:GHC-58481}
+{-# LANGUAGE TemplateHaskell #-}
+module Main (main) where
+
+import splice Gen (answer)
+import Prelude (IO, Int, fromInteger, print)
+
+main :: IO ()
+main = print ($(answer) :: Int)
+```
+
+The rewrite deletes the modifier. When a module imports the same names both
+ways, one import is enough, and the second must go, since it is redundant
+([A name imported twice](#a-name-imported-twice)).
+
+```{.haskell example=level-import variant=after staging-options="-XNoExplicitLevelImports" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE TemplateHaskell #-}
+module Gen (answer) where
+
+import Language.Haskell.TH (Exp, Q)
+import Prelude ((+))
+
+answer :: Q Exp
+answer = [| 40 + 2 |]
+```
+
+```{.haskell example=level-import variant=after staging-options="-XNoExplicitLevelImports" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE TemplateHaskell #-}
+module Main (main) where
+
+import Gen (answer)
+import Prelude (IO, Int, fromInteger, print)
+
+main :: IO ()
+main = print ($(answer) :: Int)
+```
+
+ImplicitStagePersistence is the other half of the same design: it lets a
+name be used at any level, and ExplicitLevelImports turned it off.
+ghc-condensed has it on for good, so a pragma that names
+`NoImplicitStagePersistence` is deleted, and nothing else changes.
+
+### Staging with GHC
+
+ExplicitLevelImports is in no edition, so deleting the pragma makes GHC
+reject the modifiers with the fork's code, `GHC-58481`.
+`-XNoExplicitLevelImports` serves against an `-X` option of a build tool,
+and `-XImplicitStagePersistence` against one that turned that extension off.

@@ -23,6 +23,7 @@ nav:
       - second-worked-port.md
       - third-worked-port.md
       - fourth-worked-port.md
+      - fifth-worked-port.md
   - section: Transformations
     pages:
       - transformations/index.md
@@ -35,6 +36,8 @@ nav:
       - transformations/types.md
       - transformations/records.md
       - transformations/patterns.md
+      - transformations/syntax.md
+      - transformations/pragmas.md
   - section: Reference
     pages:
       - flags/index.md

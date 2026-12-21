@@ -3,13 +3,16 @@ title: Classes and instances
 summary: >-
   An instance says what it must and nothing that is implied: a missing
   method, a non-canonical Monad or Monoid instance, a derived Typeable
-  and a deriving clause that leaves its strategy open are errors.
+  and a deriving clause that leaves its strategy open are errors, and an
+  instance overlaps another only by its own pragma.
 flags:
   - -Wderiving-typeable
   - -Wmissing-methods
   - -Wnoncanonical-monad-instances
   - -Wnoncanonical-monoid-instances
   - -Wderiving-defaults
+  - OverlappingInstances
+  - IncoherentInstances
 codes:
   - GHC-90584
   - GHC-06201
@@ -17,6 +20,8 @@ codes:
   - GHC-22705
   - GHC-50928
   - GHC-20042
+  - GHC-43085
+  - GHC-46537
 ---
 
 GHC accepts several instance declarations that it warns about: one that
@@ -349,6 +354,178 @@ main = putStrLn (label (Age 3))
 
 GHC's `-Werror=deriving-defaults` makes its warning an error with the fork's
 code, `GHC-20042`.
+
+## Overlapping instances
+
+Two instances overlap when both match a type, as `Name a` and `Name Bool`
+both match `Name Bool`. GHC takes the more specific one if the instances
+allow it. OverlappingInstances, long deprecated, allowed it for every
+instance of a module. ghc-condensed deletes the extension: an instance
+overlaps only by its own pragma.
+
+```{.haskell example=overlapping-instances variant=before ghc=ok staging-options="-XNoIncoherentInstances" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE OverlappingInstances #-}
+module Main (main) where
+
+import Prelude (Bool (True), IO, String, putStrLn, (>>))
+
+class Name a where
+  name :: a -> String
+
+instance Name a where
+  name _ = "something"
+
+instance Name Bool where
+  name _ = "a truth value"
+
+main :: IO ()
+main = putStrLn (name True) >> putStrLn (name 'x')
+```
+
+Without the extension the choice is an error, `GHC-43085`, in both
+compilers. It is reported where the instance is used, not where it is
+declared, so a library can compile and leave the error to the modules that
+use it.
+
+```{.haskell example=overlapping-instances variant=halfway staging-options="-XNoIncoherentInstances" ghc-staged=fail:GHC-43085 fork=fail:GHC-43085}
+module Main (main) where
+
+import Prelude (Bool (True), IO, String, putStrLn, (>>))
+
+class Name a where
+  name :: a -> String
+
+instance Name a where
+  name _ = "something"
+
+instance Name Bool where
+  name _ = "a truth value"
+
+main :: IO ()
+main = putStrLn (name True) >> putStrLn (name 'x')
+```
+
+The rewrite marks the general instance `OVERLAPPABLE`, which lets any more
+specific instance win. Its counterpart, `OVERLAPPING`, on the specific
+instance does the same for that one instance, and serves when the general
+instance is in a module that you cannot change.
+
+```{.haskell example=overlapping-instances variant=after staging-options="-XNoIncoherentInstances" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (Bool (True), IO, String, putStrLn, (>>))
+
+class Name a where
+  name :: a -> String
+
+instance {-# OVERLAPPABLE #-} Name a where
+  name _ = "something"
+
+instance Name Bool where
+  name _ = "a truth value"
+
+main :: IO ()
+main = putStrLn (name True) >> putStrLn (name 'x')
+```
+
+The extension marked every instance of the module, in both ways. A module
+with many instances that overlap each other can say exactly that with
+`{-# OVERLAPS #-}` on each of them.
+
+### Staging with GHC
+
+OverlappingInstances is in no edition, so deleting the pragma is the whole
+of the staging: GHC then gives the fork's error. There is no option to
+recommend against an `-X` option of a build tool, since GHC deprecates
+`-XNoOverlappingInstances` itself; delete the option where it is written.
+
+## Incoherent instances
+
+IncoherentInstances went further. In the example, `describe` works for a
+list of any element type, so GHC cannot know whether `Name [Bool]` is the
+instance that a caller needs. Under the extension it takes `Name [a]` all
+the same, and `describe [True]` and `name [True]` give different answers.
+ghc-condensed deletes the extension.
+
+```{.haskell example=incoherent-instances variant=before ghc=ok staging-options="-XNoIncoherentInstances" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE IncoherentInstances #-}
+module Main (main) where
+
+import Prelude (Bool (True), IO, String, putStrLn, (>>))
+
+class Name a where
+  name :: a -> String
+
+instance Name [a] where
+  name _ = "a list"
+
+instance Name [Bool] where
+  name _ = "truth values"
+
+describe :: [a] -> String
+describe xs = name xs
+
+main :: IO ()
+main = putStrLn (describe [True]) >> putStrLn (name [True])
+```
+
+Without it, both uses are errors.
+
+```{.haskell example=incoherent-instances variant=halfway staging-options="-XNoIncoherentInstances" ghc-staged=fail:GHC-43085 fork=fail:GHC-43085}
+module Main (main) where
+
+import Prelude (Bool (True), IO, String, putStrLn, (>>))
+
+class Name a where
+  name :: a -> String
+
+instance Name [a] where
+  name _ = "a list"
+
+instance Name [Bool] where
+  name _ = "truth values"
+
+describe :: [a] -> String
+describe xs = name xs
+
+main :: IO ()
+main = putStrLn (describe [True]) >> putStrLn (name [True])
+```
+
+The rewrite that keeps the program's behaviour marks the specific instance
+`INCOHERENT`, which lets GHC and the fork pass over it.
+
+```{.haskell example=incoherent-instances variant=after staging-options="-XNoIncoherentInstances" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (Bool (True), IO, String, putStrLn, (>>))
+
+class Name a where
+  name :: a -> String
+
+instance Name [a] where
+  name _ = "a list"
+
+instance {-# INCOHERENT #-} Name [Bool] where
+  name _ = "truth values"
+
+describe :: [a] -> String
+describe xs = name xs
+
+main :: IO ()
+main = putStrLn (describe [True]) >> putStrLn (name [True])
+```
+
+A better program usually says what it needs,
+`describe :: Name [a] => [a] -> String`, with `OVERLAPPING` on the specific
+instance. The caller then chooses the instance, and `describe [True]` gives
+`truth values`. That changes the output, so make it a commit of its own.
+
+### Staging with GHC
+
+IncoherentInstances is in no edition, so deleting the pragma makes GHC give
+the fork's error. `-XNoIncoherentInstances` serves against an `-X` option of
+a build tool.
 
 ## Putting it together
 

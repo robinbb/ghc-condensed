@@ -5,13 +5,14 @@ summary: >-
   whatever its shape (equations, case alternatives, guards, lambdas,
   pattern bindings, lazy patterns), and is rewritten with the alternative
   that the program lacked. A clause that can never match, and a match too
-  large to check, are errors too.
+  large to check, are errors too, and there are no n+k patterns.
 flags:
   - -Wincomplete-patterns
   - -Wincomplete-uni-patterns
   - -Woverlapping-patterns
   - -Winaccessible-code
   - -fmax-pmcheck-models
+  - NPlusKPatterns
 codes:
   - GHC-62161
   - GHC-53633
@@ -21,6 +22,7 @@ codes:
   - GHC-61505
   - GHC-63397
   - GHC-46537
+  - GHC-07626
 ---
 
 GHC's pattern-match checker runs after the typechecker and reports a
@@ -708,6 +710,77 @@ GHC has no option that makes the limit an error.
 `-fmax-pmcheck-models=10000` gives it the fork's limit, so that GHC checks
 as precisely every match that the fork accepts; a match over the limit
 shows only in ghc-condensed.
+
+## n+k patterns
+
+An `n+k` pattern, `(n + 1)`, matches a number that is at least 1 and binds
+`n` to the number less 1. Haskell 2010 dropped the form; GHC keeps it under
+NPlusKPatterns, which the Haskell98 edition turns on. ghc-condensed deletes
+the extension.
+
+```{.haskell example=n-plus-k variant=before ghc=ok staging-options="-XNoNPlusKPatterns" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE NPlusKPatterns #-}
+module Main (main) where
+
+import Prelude
+  (IO, Int, error, fromInteger, print, (*), (+), (-), (==), (>=))
+
+factorial :: Int -> Int
+factorial 0 = 1
+factorial (n + 1) = (n + 1) * factorial n
+factorial _ = error "factorial: negative"
+
+main :: IO ()
+main = print (factorial 5)
+```
+
+Without the pragma the pattern is a parse error, `GHC-07626`, in both
+compilers.
+
+```{.haskell example=n-plus-k variant=halfway staging-options="-XNoNPlusKPatterns" ghc-staged=fail:GHC-07626 fork=fail:GHC-07626}
+module Main (main) where
+
+import Prelude
+  (IO, Int, error, fromInteger, print, (*), (+), (-), (==), (>=))
+
+factorial :: Int -> Int
+factorial 0 = 1
+factorial (n + 1) = (n + 1) * factorial n
+factorial _ = error "factorial: negative"
+
+main :: IO ()
+main = print (factorial 5)
+```
+
+The rewrite binds the whole number, tests it with a guard, and subtracts.
+The guard is part of the pattern's meaning: without it, a number below 1
+would no longer reach the later clauses.
+
+```{.haskell example=n-plus-k variant=after staging-options="-XNoNPlusKPatterns" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  (IO, Int, error, fromInteger, otherwise, print, (*), (-), (==), (>=))
+
+factorial :: Int -> Int
+factorial 0 = 1
+factorial m
+  | m >= 1 = m * factorial (m - 1)
+  | otherwise = error "factorial: negative"
+
+main :: IO ()
+main = print (factorial 5)
+```
+
+In the example `n + 1` was the number itself, so the rewrite names it `m`,
+and `n` becomes `m - 1`. The later clauses join the same equation as further
+guards.
+
+### Staging with GHC
+
+GHC's `-XNoNPlusKPatterns` turns the patterns off for a module whose edition
+is Haskell98. A pragma overrides the option, so delete the extension's name
+first.
 
 ## Putting it together
 

@@ -16,7 +16,7 @@ The chapters are listed in the order in which they are written, roughly
 the order in which a porter meets the errors. Those with a link are
 written or begun; the others are planned.
 
-1.  [Source text](source-text.md) (begun): tabs, layout without
+1.  [Source text](source-text.md): tabs, layout without
     NondecreasingIndentation, bidirectional formatting characters.
 2.  [Imports and exports](imports.md) (begun): the names that literals,
     `do` and negation need, unused and dodgy imports, dodgy and duplicate
@@ -26,9 +26,9 @@ written or begun; the others are planned.
     variables, unused top-level definitions, unused local bindings, unused
     `forall` binders, unused type patterns, record wildcards that bind
     nothing, pattern bindings that bind no variable.
-5.  [`do` notation](do-notation.md) (begun): discarded results,
+5.  [`do` notation](do-notation.md): discarded results,
     ApplicativeDo, RecursiveDo, QualifiedDo.
-6.  [Classes and instances](classes.md) (begun): derived `Typeable`,
+6.  [Classes and instances](classes.md): derived `Typeable`,
     missing methods, non-canonical instances, deriving without a strategy,
     overlapping and incoherent instances.
 7.  [Types and signatures](types.md): local signatures, type variables that
@@ -38,12 +38,13 @@ written or begun; the others are planned.
     polymorphic types inside other types.
 8.  [Records](records.md): missing fields, updates that only a type
     disambiguates, selectors and updates that may fail.
-9.  [Patterns](patterns.md) (begun): incomplete and redundant matches,
+9.  [Patterns](patterns.md): incomplete and redundant matches,
     inaccessible code, the model limit, n+k patterns.
-10. Syntax and literals: Arrows, datatype contexts, NumDecimals,
-    QualifiedStrings, overflowed literals, empty enumerations.
-11. Optimisation pragmas: rules, SPECIALISE and UNPACK pragmas, strictness
-    flags on unlifted fields.
+10. [Syntax and literals](syntax.md): Arrows, datatype contexts,
+    NumDecimals, QualifiedStrings, MultilineStrings, overflowed literals,
+    empty enumerations, operators with a space on one side.
+11. [Optimisation pragmas](pragmas.md): rules, SPECIALISE and UNPACK
+    pragmas, strictness flags on unlifted fields.
 12. Build tools: Cabal package descriptions, Alex lexers and Happy
     grammars.
 

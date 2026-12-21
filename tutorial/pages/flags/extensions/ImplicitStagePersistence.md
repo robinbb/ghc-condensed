@@ -2,19 +2,36 @@
 title: "ImplicitStagePersistence"
 flag: "ImplicitStagePersistence"
 kind: extension
-status: stub
 summary: >-
-  Deleted language extension, hard-coded on.
+  Deleted extension, hard-coded on: an imported or top-level name may be
+  used at any Template Haskell level.
+codes:
+  - GHC-46537
 staging:
   - "-XImplicitStagePersistence"
 ---
 
+## What changed
+
+Every edition of GHC includes ImplicitStagePersistence, and only
+`NoImplicitStagePersistence` or ExplicitLevelImports turned it off. In
+ghc-condensed the extension is deleted and its behaviour is always on. A
+program that compiles without it compiles with it too, so nothing but the
+name goes.
+
+## What to do
+
+- Delete the extension wherever it is named, in either form
+  (`ImplicitStagePersistence` or `NoImplicitStagePersistence`): in
+  `LANGUAGE` pragmas, where ghc-condensed rejects it as an unsupported
+  extension (`GHC-46537`), and in `-X` options, including a Cabal file's
+  `default-extensions`, where it is an unrecognised flag.
+
 ## Staging with GHC
 
-GHC's `-XImplicitStagePersistence` turns the extension on in every module,
-as the fork does. The `LANGUAGE` pragmas that name it can then be deleted.
-GHC cannot be made to reject them, so delete them before the move to
-ghc-condensed, which does.
+GHC's `-XImplicitStagePersistence` turns the extension back on where a build
+tool's option turned it off. A pragma in a module overrides the option, so
+delete such pragmas first.
 
 ## The fork's record
 
