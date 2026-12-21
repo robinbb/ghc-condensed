@@ -529,9 +529,12 @@ bindings are found by typechecking the regenerated parser with
 check above, after the nix happy and the same fix-ups).
 
 Use is transitive from the body (`findUses` in `rnLocalValBindsAndThen`): a
-binding nothing uses marks nothing used, so `_x = f y` leaves a let-bound
-`y` reported, and `!_ = e` or `_ = e` keeps none of the names in `e` alive;
-a bang-let kept for its effect goes into the body (``e `seq` ...``). A
+binding nothing uses marks nothing used, so `x = f y` leaves a let-bound `y`
+reported, and `!_ = e` or `_ = e` keeps none of the names in `e` alive; but
+a binding group with a name beginning with an underscore counts as used
+(`findUses` in GHC.Types.Name.Set), so `_x = f y` keeps `y` alive (measured
+2026-12-21; the record had said the opposite); a bang-let kept for its
+effect goes into the body (``e `seq` ...``). A
 compile_fail test whose subject is a dead binding loses its typechecker
 error to the renamer: underscore the binding and accept the shifted
 positions. A deleted dead binding may have fixed a type (T3207) or carried
@@ -726,42 +729,47 @@ in an hs-boot file only a definition without a parent is reported. Use is
 transitive from the roots (`findUses` from the exports in `tcg_dus`, plus
 `tcg_keep`): the exports, the bodies of instance declarations, rules and
 annotations. Measured with the built compiler: an instance that *defines* a
-method does not use it, a deriving clause does not keep the constructors
-(`addUsedDataCons` serves the import check only), an associated type
+method does not use it, a deriving clause keeps exactly the constructors
+its generated code names (a derived `Show` names every one, a derived `Eq`
+compares nullary constructors by tag and names none of them; measured
+2026-12-21, the record had said deriving keeps none), an associated type
 instance does use its family, and a use inside an unused binding counts for
-nothing, so `_x = f` keeps `f` dead. A spliced declaration is reported at
-its splice (brick's `suffixLenses`); a generated parser or lexer defines
-template bindings the grammar never uses, which `dropUnusedTemplateBindings`
-in `hadrian/src/Rules/Generate.hs` deletes per generated file (the names the
-build reported; `happyInTok` applies the `HappyAbsSyn` newtype constructor,
-which happy's note wants kept, instead of a synonym) and the corpus wrapper
-deletes from a generated module on the error's report; alex's injected
-`-fno-warn-unused-binds` pragma line goes the same way as its imports line.
-The check runs after the typechecker and masks nothing, so the measurement
-is a warning pass with the still-flagged compiler: `build-warnings/sweep.rb
---flag unused-top-binds --code 40910` (3,484 sites in 387 files of the test
-roots, 1,000 of them two renamer timing tests and 1,256 the hartel
-programs), the testsuite with `EXTRA_HC_OPTS=-Werror=unused-top-binds`
-(which Hadrian's RunTest reads; a `-w` in a test's flags hides the run's
-sites, nofib's, and the diffs show the error without the `error:` word), a
-corpus build through a wrapper root appending `-Wwarn -Wunused-top-binds`
-with tests (`tools/make-wrap-root-utb.rb`, `utb-sites.rb`: 685 sites
-in 91 files) and `tools/scan-corpus-utb.rb` for the modules a pragma
-or `-w` hid, then the edited tree verified under the same harness to zero
-before the compiler changed. The fix by shape: a module with an export list
-exports the dead names on the list's closing line (a type exported
-abstractly becomes `T(..)`), a `(main)` list with many dead names goes, a
-headerless run test loses the dead declaration group, a headerless test with
-an expected stderr underscores it, and a fixture whose point is an
-unexported name uses it from an instance body (the module-system tests,
-T25901's helpers), never from a deriving clause or an underscored binding;
-`rewrite-utb.rb` (not kept) did the mechanical shapes, blind to a header
-inside a block comment (dsrun006, nucleic2), to an `#include`d prelude
-reported through its includers (hartel's Fast2haskell.hs must not be edited)
-and to a closing line after a CPP branch whose last item ends in a comma,
-where its leading comma makes two (rere's LaTeX.hs, a parse error hidden
-behind blocked rows until 2026-12-13). Tests whose point was the warning are
-compile_fail.
+nothing, so `g = f` keeps `f` dead, unless the binding's name begins with
+an underscore: such a group counts as used, so `_x = f` keeps `f` alive. A
+spliced declaration is reported at its splice (brick's `suffixLenses`); a
+generated parser or lexer defines template bindings the grammar never uses,
+which `dropUnusedTemplateBindings` in `hadrian/src/Rules/Generate.hs`
+deletes per generated file (the names the build reported; `happyInTok`
+applies the `HappyAbsSyn` newtype constructor, which happy's note wants
+kept, instead of a synonym) and the corpus wrapper deletes from a generated
+module on the error's report; alex's injected `-fno-warn-unused-binds`
+pragma line goes the same way as its imports line. The check runs after the
+typechecker and masks nothing, so the measurement is a warning pass with the
+still-flagged compiler:
+`build-warnings/sweep.rb --flag unused-top-binds --code 40910` (3,484 sites
+in 387 files of the test roots, 1,000 of them two renamer timing tests and
+1,256 the hartel programs), the testsuite with
+`EXTRA_HC_OPTS=-Werror=unused-top-binds` (which Hadrian's RunTest reads; a
+`-w` in a test's flags hides the run's sites, nofib's, and the diffs show
+the error without the `error:` word), a corpus build through a wrapper root
+appending `-Wwarn -Wunused-top-binds` with tests
+(`tools/make-wrap-root-utb.rb`, `utb-sites.rb`: 685 sites in 91 files) and
+`tools/scan-corpus-utb.rb` for the modules a pragma or `-w` hid, then the
+edited tree verified under the same harness to zero before the compiler
+changed. The fix by shape: a module with an export list exports the dead
+names on the list's closing line (a type exported abstractly becomes
+`T(..)`), a `(main)` list with many dead names goes, a headerless run test
+loses the dead declaration group, a headerless test with an expected stderr
+underscores it, and a fixture whose point is an unexported name uses it from
+an instance body (the module-system tests, T25901's helpers; an underscored
+binding would do as well, a deriving clause only for a constructor its
+generated code names); `rewrite-utb.rb` (not kept) did the mechanical
+shapes, blind to a header inside a block comment (dsrun006, nucleic2), to an
+`#include`d prelude reported through its includers (hartel's Fast2haskell.hs
+must not be edited) and to a closing line after a CPP branch whose last item
+ends in a comma, where its leading comma makes two (rere's LaTeX.hs, a parse
+error hidden behind blocked rows until 2026-12-13). Tests whose point was
+the warning are compile_fail.
 
 The build and the testsuite run then found what the measurement could not: a
 ghci script uses the unexported top-level names of the module it loads, so a
