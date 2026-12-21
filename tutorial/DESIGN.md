@@ -86,14 +86,27 @@ records the decisions taken since 2026-12-20 and their reasons.
     pages, although a porter meets those errors first: such a chapter
     would touch most concepts without ordering them.
 
+12. **A port is staged with GHC.** Every section says which GHC options
+    make GHC behave as nearly as it can like the fork for its change
+    (`-Werror=` for a warning made an error, `-X` for an extension
+    hard-coded on), and its examples check GHC's verdicts under them. A
+    porter compiles the original code with all of them first and fixes
+    what GHC reports while the code still builds with GHC, then moves to
+    ghc-condensed for what GHC cannot approximate ("The porting loop";
+    decided 2026-12-21). The options are shown as command-line flags
+    only. Each flag page lists its options in a `staging` field, and
+    the generated page `staging.md` collects them.
+
 ## Writing order
 
 The chapters come roughly in the order in which a porter meets the
 errors, since a module stops at the first phase that fails (lexer,
 renamer, typechecker, pattern-match checker), and within a phase the
 changes that the corpus meets most often come first. A phase may add
-sections to a chapter that an earlier phase began. The implicit Prelude is
-left out for now (see "Open questions").
+sections to a chapter that an earlier phase began. Every section ends
+with its staging part (decision 12), written with the section, never
+after it. The implicit Prelude is left out for now (see "Open
+questions").
 
 0.  **Style.** Imports and exports and Patterns are finished first, as the
     model chapters that agents will imitate, with a Guide page on the

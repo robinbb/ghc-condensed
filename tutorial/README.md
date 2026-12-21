@@ -110,15 +110,17 @@ module Main (main) where
 ```
 ````
 
-| Attribute     | Meaning                                                                                                                                      |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `example`     | The example's name: lower-case words joined by hyphens, unique across the site.                                                              |
-| `variant`     | The version of the example, usually `before` or `after` (default `main`).                                                                    |
-| `fork`        | ghc-condensed's expected verdict, on every variant: `ok`, `fail`, or `fail:GHC-nnnnn[,GHC-nnnnn]`, the codes that its messages must include. |
-| `ghc`         | GHC's expected verdict, `ok`: on a `before` variant, and only there.                                                                         |
-| `file`        | The file that the block belongs to; by default the module's path from its `module` header, or `Main.hs`.                                     |
-| `run`         | `yes` to link and run the variant; every run of an example must print the same output and exit the same way.                                 |
-| `ghc-options` | Options for every compiler that judges the variant, as one shell-quoted string.                                                              |
+| Attribute         | Meaning                                                                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `example`         | The example's name: lower-case words joined by hyphens, unique across the site.                                                              |
+| `variant`         | The version of the example, usually `before` or `after` (default `main`).                                                                    |
+| `fork`            | ghc-condensed's expected verdict, on every variant: `ok`, `fail`, or `fail:GHC-nnnnn[,GHC-nnnnn]`, the codes that its messages must include. |
+| `ghc`             | GHC's expected verdict, `ok`: on a `before` variant, and only there.                                                                         |
+| `staging-options` | The GHC options that stage the example's change, as one shell-quoted string; the same on every block of the example.                         |
+| `ghc-staged`      | GHC's expected verdict under the staging options, on any variant; at least one variant of an example with `staging-options` has it.          |
+| `file`            | The file that the block belongs to; by default the module's path from its `module` header, or `Main.hs`.                                     |
+| `run`             | `yes` to link and run the variant; every run of an example must print the same output and exit the same way.                                 |
+| `ghc-options`     | Options for every compiler that judges the variant, as one shell-quoted string.                                                              |
 
 Blocks of one variant with the same `file` are joined in order, so prose
 can come between the parts of one module. A block with the class `.hidden`
@@ -183,6 +185,14 @@ that it treats ("Guards", "Lazy patterns") and keeps one order:
 3.  The rewrite, in a sentence or two, and the `after` variant.
 4.  The pitfalls, each with a `wrong` variant where the fork rejects the
     tempting rewrite.
+5.  "Staging with GHC", a `###` heading: the GHC options that make GHC
+    behave as nearly as it can like the fork for this change (`-Werror=`
+    for a warning made an error, `-X` for an extension hard-coded on), and
+    where GHC's verdict or code under them still differs. The section's
+    examples carry those options in `staging-options`, and a `ghc-staged`
+    verdict on each variant whose verdict under them the text relies on:
+    usually the `before` variant, rejected, and the `after` variant,
+    accepted. When GHC has no such option, the part says so.
 
 A table may summarise a section whose rule covers many shapes (the names
 that syntax needs), provided that every row has been checked with the
@@ -193,7 +203,13 @@ A flag's page, once written, loses its `status: stub` and has three
 sections: "What changed" (what GHC did with the flag and what the fork
 does instead), "What to do" (the chapter sections that rewrite its sites,
 and the flag's deletion from pragmas and options) with one example
-included from its chapter, and "The fork's record", kept from the stub.
+included from its chapter, "Staging with GHC" (the GHC options, which
+its `staging` field lists too, and the chapter section that checks them)
+and "The fork's record", kept from the stub. A stub proposes its
+`staging` options from the fork's record; the written page reviews
+them. The generated page `staging.md` collects every flag's options and
+the examples that check each, and `check` compiles a module with GHC
+under all of them at once, which must succeed without a word.
 The pages of `-Wincomplete-patterns`, `-Wincomplete-uni-patterns` and
 `-Woverlapping-patterns` are the models; `stubs --force` leaves a written
 page alone.

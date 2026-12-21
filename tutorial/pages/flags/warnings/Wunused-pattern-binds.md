@@ -8,6 +8,8 @@ summary: >-
 codes:
   - GHC-61367
   - GHC-93741
+staging:
+  - "-Werror=unused-pattern-binds"
 ---
 
 ## What changed
@@ -30,6 +32,15 @@ the flag is deleted and such a binding is an error, `GHC-61367`, under
 
 ::: {include=no-variable-binding}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=unused-pattern-binds` makes its warning an error with the
+fork's code, `GHC-61367`; the [Names and
+bindings](../../transformations/bindings.md) chapter's section "Pattern
+bindings that bind no variable" shows GHC's verdicts under it. A module's
+own `OPTIONS_GHC` pragma that turns the warning off overrides the option, so
+delete such pragmas first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

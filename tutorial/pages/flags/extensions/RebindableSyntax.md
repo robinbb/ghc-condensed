@@ -9,6 +9,8 @@ summary: >-
 codes:
   - GHC-46537
   - GHC-76037
+staging:
+  - "-XRebindableSyntax"
 ---
 
 ## What changed
@@ -34,6 +36,16 @@ named `ifThenElse` only when the module brings one into scope.
 
 ::: {include=literal-needs-frominteger}
 :::
+
+## Staging with GHC
+
+GHC's `-XRebindableSyntax` makes its syntax use the names in scope in every
+module, as the fork's does, and turns off the implicit import of the Prelude
+with it, so every module imports the Prelude and what its syntax uses. The
+[Imports and exports](../../transformations/imports.md) chapter's section
+"Syntax uses the names in scope" shows GHC's verdicts under it. Delete the
+extension's `LANGUAGE` pragmas before the move to ghc-condensed, which
+rejects them.
 
 ## The fork's record
 

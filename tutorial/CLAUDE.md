@@ -9,6 +9,11 @@ authoring guide, and `DESIGN.md` the decisions behind it. Rules:
   as GHC accepts it and carries both verdicts (`ghc=ok`); every other
   variant is code for ghc-condensed and carries its verdict alone
   (`README.md`, "Examples" and "Conventions").
+- Every section ends with "Staging with GHC": the GHC options that
+  approximate its change, checked by a `ghc-staged` verdict on its
+  examples, and where GHC still differs. Find GHC's real verdict and
+  code with `check`; never assume that they match the fork's. A written
+  flag page lists its options in its `staging` field.
 - State only what a check or the fork's records support. The records are
   `DELETED-EXTENSIONS.md`, `DELETED-WARNINGS.md` and the removal commits'
   messages; a claim about the fork's behaviour that none of them states is

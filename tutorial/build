@@ -38,13 +38,18 @@ RESULTS = T.load_results
 
 problems = EXAMPLES.values.flat_map do |ex|
   list = ex.variants.values.flat_map do |v|
-    v.compilers.filter_map do |c|
+    v.judges.filter_map do |c|
       s = T.status(RESULTS, ex, v, c)
-      "#{ex.name}/#{v.name}: #{T::COMPILERS[c]} #{s}" unless s == :pass
+      "#{ex.name}/#{v.name}: #{T.judge_name(v, c)} #{s}" unless s == :pass
     end
   end
   list << "#{ex.name}: the runs differ" if RESULTS.dig('examples', ex.name, 'same_output') == false
+  list << "#{ex.name}: staging-options #{ex.staging.join(' ')} name no option of a flag page" if
+    ex.staging && (ex.staging - T.staging_set(pages)).any?
   list
+end
+unless RESULTS.dig('staging_set', 'options') == T.staging_set(pages) && RESULTS.dig('staging_set', 'verdict') == 'pass'
+  problems << 'staging set: not checked, or GHC does not compile under it silently'
 end
 if strict && !problems.empty?
   abort "build: --strict, and not every example is checked and passing:\n  #{problems.join("\n  ")}"
@@ -115,7 +120,87 @@ codes.keys.sort.each do |c|
   end
 end
 
-generated = { 'flags/index.md' => flags_md, 'codes.md' => codes_md }
+# The staging page: every option the flag pages name, the examples whose
+# staged verdicts check each flag's options (an example counts when its
+# staging options include all of them and its staged verdicts pass), and
+# the changes GHC cannot approximate.
+STAGING = T.staging_set(pages)
+staging_checked = []
+EXAMPLES.each_value do |ex|
+  staged = ex.variants.values.select { |v| v.expect['staged'] }
+  next if staged.empty? || staged.any? { |v| T.status(RESULTS, ex, v, 'staged') != :pass }
+
+  staging_checked << [ex, staged.first]
+end
+set_status = RESULTS.dig('staging_set', 'options') == STAGING ? RESULTS.dig('staging_set', 'verdict') : nil
+# The options as one command line, packed into lines of at most 76 columns.
+STAGING_LINES = STAGING.each_with_object([+'ghc']) do |o, lines|
+  if lines.last.length + o.length + 3 > 76 then lines << "    #{o}" else lines[-1] << " #{o}" end
+end.join(" \\\n")
+flag_pages = pages.select(&:flag).sort_by { |pg| pg.flag.downcase.delete_prefix('-') }
+staging_md = +<<~MD
+  ---
+  title: Staging a port with GHC
+  summary: >-
+    The GHC options that make GHC behave as nearly as it can like
+    ghc-condensed, so that most of a port is done while GHC still builds
+    the code.
+  ---
+
+  These options make GHC reject, as nearly as it can, what ghc-condensed
+  rejects, and accept what it accepts. Compile the original code with them
+  and fix what GHC reports: each fix is one that the fork needs as well, and
+  the code goes on building with GHC meanwhile. [The porting
+  loop](porting.md) describes the two stages of a port, and each flag's page
+  explains its options.
+
+  ## Every option
+
+  Together, the flag pages name these options:
+
+  ```
+  #{STAGING_LINES}
+  ```
+
+MD
+staging_md << case set_status
+              when 'pass' then "The check compiles a module with GHC under all of them at once, without an error or a warning.\n"
+              when 'mismatch' then "The check FAILED to compile a module with GHC under all of them at once.\n"
+              else "The check has not yet compiled a module with GHC under all of them at once.\n"
+              end
+staging_md << <<~MD
+
+  An option is *checked* when an example's staged verdicts pass under it:
+  GHC with the option rejects the original program as the fork does, and
+  accepts the rewrite where the example says so. An option on a page that
+  is still a stub is proposed from the fork's record and not yet reviewed.
+
+  ## By flag
+
+  | Flag | Options | Checked by |
+  | ---- | ------- | ---------- |
+MD
+flag_pages.each do |pg|
+  opts = Array(pg.meta['staging'])
+  next if opts.empty?
+
+  flag = "[`#{pg.flag}`](#{pg.path})#{pg.meta['status'] == 'stub' ? ' (stub)' : ''}"
+  by = staging_checked.select { |ex, _| (opts - ex.staging).empty? }
+  checked = by.empty? ? 'not yet' : by.map { |ex, v| "[`#{ex.name}`](#{ex.page}##{v.anchor(ex.name)})" }.join(', ')
+  staging_md << "| #{flag} | #{opts.map { |o| "`#{o}`" }.join(' ')} | #{checked} |\n"
+end
+none = flag_pages.select { |pg| Array(pg.meta['staging']).empty? }
+staging_md << <<~MD
+
+  ## What GHC cannot approximate
+
+  For these changes GHC has no option that comes near the fork's
+  behaviour, so they are made after the move to ghc-condensed:
+
+  #{none.map { |pg| "- [`#{pg.flag}`](#{pg.path})#{pg.meta['status'] == 'stub' ? ' (stub)' : ''}" }.join("\n")}
+MD
+
+generated = { 'flags/index.md' => flags_md, 'codes.md' => codes_md, 'staging.md' => staging_md }
 generated.each_key { |p| raise T::Error, "pages/#{p} is generated; delete it" if by_path.key?(p) }
 generated = T.parallel_map(generated.to_a) { |path, md| T.parse_page(path, md, generated: true) }
 ALL = pages + generated
@@ -123,10 +208,21 @@ BY_PATH = ALL.to_h { |pg| [pg.path, pg] }
 
 # -- Rendering -------------------------------------------------------------
 
-def names(compilers) = compilers.map { |c| T::COMPILERS[c] }.join(' and ')
+def names(v, judges)
+  list = judges.map { |j| T.judge_name(v, j) }
+  list.size < 3 ? list.join(' and ') : "#{list[0..-2].join(', ')} and #{list[-1]}"
+end
 
-def verdict_inlines(compiler, expect, root)
-  inl = T.text("#{T::COMPILERS[compiler]} #{expect.outcome == 'ok' ? 'accepts' : 'rejects'} it")
+# A judge's name as inlines: the staged judge shows its options as code.
+def judge_inlines(v, judge)
+  return T.text(T.judge_name(v, judge)) unless judge == 'staged'
+
+  T.text('GHC with ') + [T.code(v.staging.join(' '))]
+end
+
+def verdict_inlines(v, judge, root)
+  expect = v.expect[judge]
+  inl = judge_inlines(v, judge) + T.text(" #{expect.outcome == 'ok' ? 'accepts' : 'rejects'} it")
   return inl if expect.codes.empty?
 
   links = expect.codes.map { |c| T.link([T.code(c)], "#{root}codes.md##{c}") }
@@ -140,16 +236,20 @@ def caption(ex, v, page, anchor, target)
           [T.strong(T.text("#{v.name.capitalize}.")), { 't' => 'Space' }] +
             T.text('Example ') + [T.code(ex.name)] + T.text(': ')
         end
-  v.compilers.each_with_index do |c, i|
+  v.judges.each_with_index do |c, i|
     inl += T.text('; ') unless i.zero?
-    inl += verdict_inlines(c, v.expect[c], page.root)
+    inl += verdict_inlines(v, c, page.root)
   end
   inl += T.text('. ')
-  by = v.compilers.group_by { |c| T.status(RESULTS, ex, v, c) }
+  by = v.judges.group_by { |c| T.status(RESULTS, ex, v, c) }
   notes = []
-  notes << "The check against #{names(by[:mismatch])} FAILED." if by[:mismatch]
-  notes << "Checked against #{names(by[:pass])}." if by[:pass]
-  notes << "Not yet checked against #{names(by[:unchecked])}." if by[:unchecked]
+  notes << "The check against #{names(v, by[:mismatch])} FAILED." if by[:mismatch]
+  if by[:pass]&.size == v.judges.size && v.judges.size > 1
+    notes << 'Every verdict is checked.'
+  elsif by[:pass]
+    notes << "Checked against #{names(v, by[:pass])}."
+  end
+  notes << "Not yet checked against #{names(v, by[:unchecked])}." if by[:unchecked]
   inl += T.text(notes.join(' '))
   if target == :html
     [T.div([T.para(inl)], id: anchor || '', classes: ['example-caption'])]
@@ -170,8 +270,8 @@ end
 def notes(ex, v, target)
   r = T.result(RESULTS, ex, v) or return []
   out = []
-  v.compilers.each do |c|
-    cname = T::COMPILERS[c]
+  v.judges.each do |c|
+    cname = T.judge_name(v, c)
     rc = r[c]
     next if rc.nil? || rc['verdict'] == 'unchecked'
     next if v.expect[c].outcome == 'ok' && rc['verdict'] == 'pass'
@@ -179,7 +279,7 @@ def notes(ex, v, target)
     diag = rc['diagnostics'].to_s.rstrip
     out.concat(output_blocks("#{cname} reports:", diag, target)) unless diag.empty?
   end
-  run = v.compilers.reverse.filter_map { |c| r.dig(c, 'run') }.first
+  run = v.judges.reverse.filter_map { |c| r.dig(c, 'run') }.first
   if run
     label = run['exit'].zero? ? 'It prints:' : "It exits with status #{run['exit']}, printing:"
     out.concat(output_blocks(label, run['stdout'], target))
@@ -359,7 +459,8 @@ rules = {
     [name, { 'page' => ex.page, 'variants' => ex.variants.to_h do |vname, v|
       [vname, { 'anchor' => v.anchor(name), 'files' => v.files, 'options' => v.options, 'run' => v.run,
                 'expect' => v.expect.transform_values(&:to_s),
-                'status' => v.compilers.to_h { |c| [c, T.status(RESULTS, ex, v, c).to_s] } }]
+                'staging' => v.staging,
+                'status' => v.judges.to_h { |c| [c, T.status(RESULTS, ex, v, c).to_s] } }]
     end }]
   end
 }

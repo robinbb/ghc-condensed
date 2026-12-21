@@ -8,10 +8,20 @@ summary: >-
 codes:
   - GHC-95396
   - GHC-87502
+staging:
+  - "-Werror=inline-rule-shadowing"
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## Staging with GHC
+
+GHC's `-Werror=inline-rule-shadowing` turns the warning into an error, as
+the fork does. A module's own `OPTIONS_GHC` pragma that turns the warning
+off (`-Wno-inline-rule-shadowing`, `-w`) overrides it, so delete such
+pragmas first.
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-15.
 - Now: Error, no flag. A RULE whose head function, or a function applied in

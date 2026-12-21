@@ -8,10 +8,19 @@ summary: >-
 codes:
   - GHC-08838
   - GHC-81995
+staging:
+  - "-Werror=wrong-do-bind"
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## Staging with GHC
+
+GHC's `-Werror=wrong-do-bind` turns the warning into an error, as the fork
+does. A module's own `OPTIONS_GHC` pragma that turns the warning off
+(`-Wno-wrong-do-bind`, `-w`) overrides it, so delete such pragmas first.
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-13.
 - Now: Error, no flag.

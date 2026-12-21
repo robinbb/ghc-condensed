@@ -9,6 +9,8 @@ summary: >-
 codes:
   - GHC-58481
   - GHC-93741
+staging:
+  - "-Werror=pattern-namespace-specifier"
 ---
 
 ## What changed
@@ -31,6 +33,16 @@ leaving `-Wcompat` empty.
 
 ::: {include=pattern-namespace}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=pattern-namespace-specifier` makes its warning about the
+keyword an error, with its own code, `GHC-68383`, where the fork reports a
+parse error. The rewrite, `data`, is the same, and GHC accepts it under the
+option, as the [Imports and exports](../../transformations/imports.md)
+chapter's section "The `pattern` namespace" shows. A module's own
+`OPTIONS_GHC` pragma that turns the warning off overrides the option, so
+delete such pragmas first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

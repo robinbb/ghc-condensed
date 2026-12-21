@@ -45,7 +45,7 @@ under `-Wname-shadowing` (in `-Wall`); ghc-condensed rejects it,
 `GHC-63397`. A recursive helper whose argument repeats the outer
 function's is the commonest case.
 
-```{.haskell example=shadowing-local variant=before ghc=ok fork=fail:GHC-63397 run=yes}
+```{.haskell example=shadowing-local variant=before ghc=ok staging-options="-Werror=name-shadowing -Werror=unused-matches" ghc-staged=fail:GHC-63397 fork=fail:GHC-63397 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (+))
@@ -63,7 +63,7 @@ main = print (sumAll [1, 2, 3])
 The rewrite renames the inner binding, never the outer one, and every use
 of it within its scope.
 
-```{.haskell example=shadowing-local variant=after fork=ok run=yes}
+```{.haskell example=shadowing-local variant=after staging-options="-Werror=name-shadowing -Werror=unused-matches" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (+))
@@ -84,7 +84,7 @@ variables" below), but where the new name is used elsewhere too, nothing
 reports the stale use, and when the two bindings have the same type the
 program silently changes its meaning.
 
-```{.haskell example=shadowing-local variant=wrong fork=fail:GHC-40910}
+```{.haskell example=shadowing-local variant=wrong staging-options="-Werror=name-shadowing -Werror=unused-matches" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (+))
@@ -102,7 +102,7 @@ main = print (sumAll [1, 2, 3])
 A local name that repeats an imported one is shadowing too, when the
 import brings that name into scope unqualified.
 
-```{.haskell example=shadowing-import variant=before ghc=ok fork=fail:GHC-63397 run=yes}
+```{.haskell example=shadowing-import variant=before ghc=ok staging-options="-Werror=name-shadowing" ghc-staged=fail:GHC-63397 fork=fail:GHC-63397 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, String, length, lines, print, (+))
@@ -117,7 +117,7 @@ main :: IO ()
 main = print (countLines "a\nb" + countAll ["x"])
 ```
 
-```{.haskell example=shadowing-import variant=after fork=ok run=yes}
+```{.haskell example=shadowing-import variant=after staging-options="-Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, String, length, lines, print, (+))
@@ -132,6 +132,12 @@ main :: IO ()
 main = print (countLines "a\nb" + countAll ["x"])
 ```
 
+### Staging with GHC
+
+GHC's `-Werror=name-shadowing` makes its warning about shadowing an error
+with the fork's code, `GHC-63397`. The *wrong* variant's unused binding
+takes `-Werror=unused-matches` (see the next section).
+
 ## Unused pattern variables
 
 A variable that a pattern binds (in a function's equation, a lambda, a
@@ -141,7 +147,7 @@ error in ghc-condensed, `GHC-40910`. The rewrite is a wildcard, `_`, or a
 name with a leading underscore where the name says something worth
 keeping.
 
-```{.haskell example=unused-argument variant=before ghc=ok fork=fail:GHC-40910 run=yes}
+```{.haskell example=unused-argument variant=before ghc=ok staging-options="-Werror=unused-matches" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (*))
@@ -159,7 +165,7 @@ A wildcard is shorter than the name that it replaces, and here the line
 also opens a `let` block, whose first binding moves left with it. The
 block's other lines must move by as much, or the layout breaks.
 
-```{.haskell example=unused-argument variant=after fork=ok run=yes}
+```{.haskell example=unused-argument variant=after staging-options="-Werror=unused-matches" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (*))
@@ -178,7 +184,7 @@ the module with a parse error. The same trap waits wherever a rewrite
 changes the length of a line that opens a `do`, `let`, `where` or `of`
 block whose first item follows the keyword on that line.
 
-```{.haskell example=unused-argument variant=wrong fork=fail:GHC-58481}
+```{.haskell example=unused-argument variant=wrong staging-options="-Werror=unused-matches" ghc-staged=fail:GHC-58481 fork=fail:GHC-58481}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (*))
@@ -196,7 +202,7 @@ An as-pattern whose name is unused loses the name and keeps its pattern,
 `x@p` becoming `p`. In the example below the first equation also ignores
 its first argument.
 
-```{.haskell example=unused-as-pattern variant=before ghc=ok fork=fail:GHC-40910 run=yes}
+```{.haskell example=unused-as-pattern variant=before ghc=ok staging-options="-Werror=unused-matches" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print)
@@ -209,7 +215,7 @@ main :: IO ()
 main = print (firstOr 0 [5])
 ```
 
-```{.haskell example=unused-as-pattern variant=after fork=ok run=yes}
+```{.haskell example=unused-as-pattern variant=after staging-options="-Werror=unused-matches" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print)
@@ -222,6 +228,12 @@ main :: IO ()
 main = print (firstOr 0 [5])
 ```
 
+### Staging with GHC
+
+GHC's `-Werror=unused-matches` makes its warning about an unused pattern
+variable an error with the fork's code, `GHC-40910`. The layout trap of the
+*wrong* variant is a parse error under any options.
+
 ## Unused top-level definitions
 
 A top-level definition that the module neither exports nor uses is
@@ -233,7 +245,7 @@ unused too, and the fork reports both. A module without an export list
 exports everything, and never reports this error; a module without a
 header is `Main` exporting `main`.
 
-```{.haskell example=unused-top-level variant=before ghc=ok fork=fail:GHC-40910 run=yes}
+```{.haskell example=unused-top-level variant=before ghc=ok staging-options="-Werror=unused-top-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (*), (+))
@@ -254,7 +266,7 @@ main = print (double 4 + 1)
 The rewrite deletes the dead definitions, or exports them where they are
 meant for other modules.
 
-```{.haskell example=unused-top-level variant=after fork=ok run=yes}
+```{.haskell example=unused-top-level variant=after staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (*), (+))
@@ -270,7 +282,7 @@ A data constructor counts as used when an expression or a pattern
 mentions it. One that nothing mentions is unused, even when a wildcard
 would match it.
 
-```{.haskell example=unused-constructor variant=before ghc=ok fork=fail:GHC-40910 run=yes}
+```{.haskell example=unused-constructor variant=before ghc=ok staging-options="-Werror=unused-top-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
 module Main (main) where
 
 import Prelude (IO, String, putStrLn, (>>))
@@ -285,7 +297,7 @@ main :: IO ()
 main = putStrLn (run Start) >> putStrLn (run Stop)
 ```
 
-```{.haskell example=unused-constructor variant=after fork=ok run=yes}
+```{.haskell example=unused-constructor variant=after staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, String, putStrLn, (>>))
@@ -305,7 +317,7 @@ code names. A derived `Show` names every constructor, to print it, so
 with `deriving (Show)` the unused `Pause` is not reported, and deleting
 it would change what the instance can print.
 
-```{.haskell example=derived-show-keeps-constructor fork=ok run=yes}
+```{.haskell example=derived-show-keeps-constructor staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Show, String, putStrLn, (>>))
@@ -324,7 +336,7 @@ main = putStrLn (run Start) >> putStrLn (run Stop)
 A derived `Eq` compares constructors without fields by their position in
 the declaration, and names none of them, so it keeps nothing alive.
 
-```{.haskell example=derived-eq-keeps-nothing fork=fail:GHC-40910 run=yes}
+```{.haskell example=derived-eq-keeps-nothing staging-options="-Werror=unused-top-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
 module Main (main) where
 
 import Prelude (Eq, IO, String, putStrLn, (>>))
@@ -340,6 +352,13 @@ main :: IO ()
 main = putStrLn (run Start) >> putStrLn (run Stop)
 ```
 
+### Staging with GHC
+
+GHC's `-Werror=unused-top-binds` makes its warning about an unused top-level
+definition an error with the fork's code, `GHC-40910`. GHC counts uses as
+the fork does, a derived `Show` instance keeping its constructors alive
+included.
+
 ## Unused local bindings
 
 A `let` or `where` binding that nothing uses is reported by GHC under
@@ -347,7 +366,7 @@ A `let` or `where` binding that nothing uses is reported by GHC under
 `GHC-40910`. As with top-level definitions, a binding that only an unused
 binding uses is unused too: here `factor` serves only `scaled`.
 
-```{.haskell example=unused-local variant=before ghc=ok fork=fail:GHC-40910 run=yes}
+```{.haskell example=unused-local variant=before ghc=ok staging-options="-Werror=unused-local-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (*))
@@ -363,7 +382,7 @@ main :: IO ()
 main = print (scale 4)
 ```
 
-```{.haskell example=unused-local variant=after fork=ok run=yes}
+```{.haskell example=unused-local variant=after staging-options="-Werror=unused-local-binds" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (*))
@@ -380,6 +399,11 @@ main = print (scale 4)
 Renaming the dead binding `_scaled` also satisfies the fork, for both
 names, but keeps dead code; delete it unless it is there to be read.
 
+### Staging with GHC
+
+GHC's `-Werror=unused-local-binds` makes its warning about an unused local
+binding an error with the fork's code, `GHC-40910`.
+
 ## Unused `forall` binders
 
 A type variable that an explicit `forall` binds and that the rest of the
@@ -387,7 +411,7 @@ type never mentions is reported by GHC under `-Wunused-foralls` (in
 `-W`), and is an error in ghc-condensed, `GHC-54180`. The rewrite deletes
 the binder.
 
-```{.haskell example=unused-forall variant=before ghc=ok fork=fail:GHC-54180 run=yes}
+```{.haskell example=unused-forall variant=before ghc=ok staging-options="-Werror=unused-foralls" ghc-staged=fail:GHC-54180 fork=fail:GHC-54180 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print)
@@ -399,7 +423,7 @@ main :: IO ()
 main = print (same (3 :: Int))
 ```
 
-```{.haskell example=unused-forall variant=after fork=ok run=yes}
+```{.haskell example=unused-forall variant=after staging-options="-Werror=unused-foralls" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print)
@@ -415,6 +439,11 @@ A type variable cannot take an underscore in a `forall`, so a binder that
 the program needs for other reasons, such as a visible type application
 at its call sites, is used in the type instead, or declared elsewhere.
 
+### Staging with GHC
+
+GHC's `-Werror=unused-foralls` makes its warning about an unused binder an
+error with the fork's code, `GHC-54180`.
+
 ## Unused type patterns
 
 A type variable that the left-hand side of a type family equation, or of
@@ -429,7 +458,7 @@ under GHC. The fork has that extension always on and has deleted its
 name, so the pragma is the first thing that it rejects, `GHC-46537`, and
 it stops there.
 
-```{.haskell example=unused-type-pattern variant=before ghc=ok fork=fail:GHC-46537 run=yes}
+```{.haskell example=unused-type-pattern variant=before ghc=ok staging-options="-XTypeFamilies -Werror=unused-type-patterns" ghc-staged=fail:GHC-40910 fork=fail:GHC-46537 run=yes}
 {-# LANGUAGE TypeFamilies #-}
 
 module Main (main) where
@@ -452,7 +481,7 @@ With the pragma deleted
 ([TypeFamilies](../flags/extensions/TypeFamilies.md)), the fork reaches the
 equations, and reports the unused `e` of the second one.
 
-```{.haskell example=unused-type-pattern variant=halfway fork=fail:GHC-40910 run=yes}
+```{.haskell example=unused-type-pattern variant=halfway staging-options="-XTypeFamilies -Werror=unused-type-patterns" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe, String, fromInteger, print, putStrLn, (>>))
@@ -469,7 +498,7 @@ main :: IO ()
 main = putStrLn (firstOf ["a"]) >> print (3 :: Elem (Maybe ()))
 ```
 
-```{.haskell example=unused-type-pattern variant=after fork=ok run=yes}
+```{.haskell example=unused-type-pattern variant=after staging-options="-XTypeFamilies -Werror=unused-type-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe, String, fromInteger, print, putStrLn, (>>))
@@ -486,6 +515,15 @@ main :: IO ()
 main = putStrLn (firstOf ["a"]) >> print (3 :: Elem (Maybe ()))
 ```
 
+### Staging with GHC
+
+GHC's `-Werror=unused-type-patterns` makes its warning about an unused type
+pattern an error with the fork's code, `GHC-40910`, and `-XTypeFamilies`
+turns the extension on in every module, as the fork does. GHC accepts the
+pragma, so it reports the unused `e` of the *before* variant at once, and
+the pragma can then be deleted in any order: GHC no longer needs it, and the
+fork rejects it.
+
 ## Record wildcards
 
 Under RecordWildCards, a pattern `C {..}` binds a variable for each field
@@ -496,7 +534,7 @@ the `..` binds none at all; ghc-condensed rejects both, with `GHC-83475`
 and `GHC-15932`. The rewrite omits the `..`, which leaves `C {}` when
 nothing else is in the braces. Here `isConfig` uses none of the fields.
 
-```{.haskell example=unused-record-wildcard variant=before ghc=ok fork=fail:GHC-83475 run=yes}
+```{.haskell example=unused-record-wildcard variant=before ghc=ok staging-options="-Werror=unused-record-wildcards" ghc-staged=fail:GHC-83475 fork=fail:GHC-83475 run=yes}
 {-# LANGUAGE RecordWildCards #-}
 
 module Main (main) where
@@ -517,7 +555,7 @@ main = putStrLn (describe c) >> print (isConfig c)
     c = Config "a" 2
 ```
 
-```{.haskell example=unused-record-wildcard variant=after fork=ok run=yes}
+```{.haskell example=unused-record-wildcard variant=after staging-options="-Werror=unused-record-wildcards" ghc-staged=ok fork=ok run=yes}
 {-# LANGUAGE RecordWildCards #-}
 
 module Main (main) where
@@ -546,7 +584,7 @@ wildcard, but without it the fork would report `name` and `level`.
 A `..` after a pattern that already names every field binds nothing at
 all, which is `GHC-15932`; it goes in the same way.
 
-```{.haskell example=redundant-record-wildcard variant=before ghc=ok fork=fail:GHC-15932 run=yes}
+```{.haskell example=redundant-record-wildcard variant=before ghc=ok staging-options="-Werror=redundant-record-wildcards" ghc-staged=fail:GHC-15932 fork=fail:GHC-15932 run=yes}
 {-# LANGUAGE RecordWildCards #-}
 
 module Main (main) where
@@ -562,7 +600,7 @@ main :: IO ()
 main = print (total (Point 1 2))
 ```
 
-```{.haskell example=redundant-record-wildcard variant=after fork=ok run=yes}
+```{.haskell example=redundant-record-wildcard variant=after staging-options="-Werror=redundant-record-wildcards" ghc-staged=ok fork=ok run=yes}
 {-# LANGUAGE RecordWildCards #-}
 
 module Main (main) where
@@ -578,6 +616,12 @@ main :: IO ()
 main = print (total (Point 1 2))
 ```
 
+### Staging with GHC
+
+GHC's `-Werror=unused-record-wildcards` and
+`-Werror=redundant-record-wildcards` make these warnings errors with the
+fork's codes, `GHC-83475` and `GHC-15932`.
+
 ## Pattern bindings that bind no variable
 
 A pattern binding such as `() = e` or `Just _ = e` binds no variable, so
@@ -585,7 +629,7 @@ nothing ever demands it, and as a lazy binding it does nothing at all.
 GHC warns about it under `-Wunused-pattern-binds` (in `-W`), and
 ghc-condensed rejects it, `GHC-61367`.
 
-```{.haskell example=no-variable-binding variant=before ghc=ok fork=fail:GHC-61367 run=yes}
+```{.haskell example=no-variable-binding variant=before ghc=ok staging-options="-Werror=unused-pattern-binds" ghc-staged=fail:GHC-61367 fork=fail:GHC-61367 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (>>))
@@ -601,7 +645,7 @@ main = do
 
 The binding never ran, so deleting it keeps the program's behaviour.
 
-```{.haskell example=no-variable-binding variant=after fork=ok run=yes}
+```{.haskell example=no-variable-binding variant=after staging-options="-Werror=unused-pattern-binds" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print)
@@ -613,6 +657,11 @@ main = print (4 :: Int)
 Where the binding was meant as an assertion that should run, a bang
 makes it strict, which the fork accepts: `let !() = check 3`. That
 changes the program, since `check 3` is now evaluated.
+
+### Staging with GHC
+
+GHC's `-Werror=unused-pattern-binds` makes its warning about such a binding
+an error with the fork's code, `GHC-61367`.
 
 ## Putting it together
 

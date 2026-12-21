@@ -30,7 +30,7 @@ arguments' types; the program fails at run time if it meets a value that
 no equation matches. In ghc-condensed such a match is an error: the
 `-Wincomplete-patterns` flag is deleted, and its check always applies.
 
-```{.haskell example=incomplete-equation variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=incomplete-equation variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Just), fromInteger, print)
@@ -49,7 +49,7 @@ message. Only the exception differs (`ErrorCall` instead of
 `PatternMatchFail`), which matters only to a program that catches
 `PatternMatchFail`.
 
-```{.haskell example=incomplete-equation variant=after fork=ok run=yes}
+```{.haskell example=incomplete-equation variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Just, Nothing), error, fromInteger, print)
@@ -67,7 +67,7 @@ value, such as a bare variable or a wildcard: the new equation can never
 be reached, and a redundant match is an error of its own, `GHC-53633`
 (the deleted `-Woverlapping-patterns`).
 
-```{.haskell example=redundant-after-wildcard variant=wrong fork=fail:GHC-53633}
+```{.haskell example=redundant-after-wildcard variant=wrong staging-options="-Werror=overlapping-patterns" ghc-staged=fail:GHC-53633 fork=fail:GHC-53633}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Just, Nothing), error, fromInteger, print)
@@ -81,13 +81,20 @@ main :: IO ()
 main = print (orZero (Just 3))
 ```
 
+### Staging with GHC
+
+GHC's `-Werror=incomplete-patterns` makes its warning about equations that
+can fail an error with the fork's code, `GHC-62161`. A redundant equation,
+like the *wrong* variant's, takes `-Werror=overlapping-patterns`, with the
+fork's code, `GHC-53633`.
+
 ## Case alternatives
 
 The alternatives of a `case` are checked like equations, and so are those
 of a `\case` and the branches of a multi-way `if`. Here the program has a
 real answer for the missing constructor, so that answer is the rewrite.
 
-```{.haskell example=incomplete-case variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=incomplete-case variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Prelude (IO, Ordering (GT, LT), String, putStrLn)
@@ -101,7 +108,7 @@ main :: IO ()
 main = putStrLn (describe LT)
 ```
 
-```{.haskell example=incomplete-case variant=after fork=ok run=yes}
+```{.haskell example=incomplete-case variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Ordering (EQ, GT, LT), String, putStrLn)
@@ -116,6 +123,11 @@ main :: IO ()
 main = putStrLn (describe LT)
 ```
 
+### Staging with GHC
+
+`-Werror=incomplete-patterns` covers `case` alternatives too, with the
+fork's code, `GHC-62161`.
+
 ## Guards
 
 The checker does not evaluate a guard's condition, so a set of guards that
@@ -123,7 +135,7 @@ covers every value only by arithmetic, as `n > 0`, `n < 0` and `n == 0`
 do, is a match that can fail. The rewrite makes the last guard
 `otherwise`.
 
-```{.haskell example=incomplete-guards variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=incomplete-guards variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, negate, print, (<), (==), (>))
@@ -138,7 +150,7 @@ main :: IO ()
 main = print (sign 3)
 ```
 
-```{.haskell example=incomplete-guards variant=after fork=ok run=yes}
+```{.haskell example=incomplete-guards variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, negate, otherwise, print, (<), (>))
@@ -153,6 +165,11 @@ main :: IO ()
 main = print (sign 3)
 ```
 
+### Staging with GHC
+
+`-Werror=incomplete-patterns` covers guards too, with the fork's code,
+`GHC-62161`.
+
 ## Lambdas
 
 A lambda has one alternative, so a lambda whose pattern can fail (the
@@ -160,7 +177,7 @@ former `-Wincomplete-uni-patterns`) needs a second one: it becomes a
 `\case`, with a final alternative that calls `error`. A lambda with
 several arguments becomes a `\cases` in the same way.
 
-```{.haskell example=incomplete-lambda variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=incomplete-lambda variant=before ghc=ok staging-options="-Werror=incomplete-uni-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Just), fromInteger, map, print)
@@ -169,7 +186,7 @@ main :: IO ()
 main = print (map (\(Just n) -> n) [Just 1, Just (2 :: Int)])
 ```
 
-```{.haskell example=incomplete-lambda variant=after fork=ok run=yes}
+```{.haskell example=incomplete-lambda variant=after staging-options="-Werror=incomplete-uni-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -184,6 +201,12 @@ main = print (map unwrap [Just 1, Just (2 :: Int)])
       Nothing -> error "unwrap: Nothing"
 ```
 
+### Staging with GHC
+
+A lambda's pattern is a single match, which GHC checks under
+`-Wincomplete-uni-patterns`: `-Werror=incomplete-uni-patterns` makes its
+warning an error with the fork's code, `GHC-62161`.
+
 ## Pattern bindings
 
 A pattern binding such as `Just name = e` fails when `e` does not match,
@@ -191,7 +214,7 @@ and is a match that can fail too. The rewrite binds the variable to a
 `case` over the expression. When the pattern binds several variables,
 the `case` returns them in a tuple.
 
-```{.haskell example=incomplete-pattern-binding variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=incomplete-pattern-binding variant=before ghc=ok staging-options="-Werror=incomplete-uni-patterns -Werror=name-shadowing" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Prelude
@@ -207,7 +230,7 @@ main = do
   putStrLn name
 ```
 
-```{.haskell example=incomplete-pattern-binding variant=after fork=ok run=yes}
+```{.haskell example=incomplete-pattern-binding variant=after staging-options="-Werror=incomplete-uni-patterns -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -229,7 +252,7 @@ main = do
 The variable inside the `case` needs a name of its own. Reusing the bound
 name shadows it, and shadowing is an error in ghc-condensed, `GHC-63397`.
 
-```{.haskell example=incomplete-pattern-binding variant=wrong fork=fail:GHC-63397}
+```{.haskell example=incomplete-pattern-binding variant=wrong staging-options="-Werror=incomplete-uni-patterns -Werror=name-shadowing" ghc-staged=fail:GHC-63397 fork=fail:GHC-63397}
 module Main (main) where
 
 import Prelude
@@ -248,6 +271,12 @@ main = do
   putStrLn name
 ```
 
+### Staging with GHC
+
+`-Werror=incomplete-uni-patterns` covers pattern bindings, with the fork's
+code, `GHC-62161`, and `-Werror=name-shadowing` the *wrong* variant's
+shadowing, with the fork's code, `GHC-63397`.
+
 ## Lazy patterns
 
 A lazy pattern `~p` matches without evaluating its argument, and fails
@@ -256,7 +285,7 @@ laziness: the argument becomes a variable, and the match moves into a
 `where` binding, which is evaluated only when it is used. Here it never
 is, so both programs print `0`.
 
-```{.haskell example=incomplete-lazy-pattern variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=incomplete-lazy-pattern variant=before ghc=ok staging-options="-Werror=incomplete-uni-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Prelude
@@ -270,7 +299,7 @@ main :: IO ()
 main = print (orZero False Nothing)
 ```
 
-```{.haskell example=incomplete-lazy-pattern variant=after fork=ok run=yes}
+```{.haskell example=incomplete-lazy-pattern variant=after staging-options="-Werror=incomplete-uni-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -288,6 +317,11 @@ main :: IO ()
 main = print (orZero False Nothing)
 ```
 
+### Staging with GHC
+
+`-Werror=incomplete-uni-patterns` covers lazy patterns, with the fork's
+code, `GHC-62161`.
+
 ## Pattern synonyms
 
 The checker cannot see that a set of pattern synonyms covers a type, so a
@@ -295,7 +329,7 @@ match over them alone can fail as far as it knows. When the synonyms do
 cover the type, a `COMPLETE` pragma says so, and the match needs no other
 alternative.
 
-```{.haskell example=complete-pragma variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=complete-pragma variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Main (main) where
@@ -318,7 +352,7 @@ main :: IO ()
 main = print (area (Round 2))
 ```
 
-```{.haskell example=complete-pragma variant=after fork=ok run=yes}
+```{.haskell example=complete-pragma variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Main (main) where
@@ -346,3 +380,9 @@ main = print (area (Round 2))
 A `COMPLETE` pragma is a promise that the checker does not verify. One
 that lies brings back the failure at run time that the error exists to
 prevent, so write it only for synonyms that really cover the type.
+
+### Staging with GHC
+
+`-Werror=incomplete-patterns` covers matches on pattern synonyms, with the
+fork's code, `GHC-62161`, and GHC honours a `COMPLETE` pragma as the fork
+does.

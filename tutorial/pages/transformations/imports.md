@@ -93,7 +93,7 @@ instance, a string literal needs `fromString` in scope.
 An integer literal is `fromInteger` applied to the literal's value, so
 each one is reported until `fromInteger` is imported.
 
-```{.haskell example=literal-needs-frominteger variant=before ghc=ok fork=fail:GHC-76037 run=yes}
+```{.haskell example=literal-needs-frominteger variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, print, (+))
@@ -105,7 +105,7 @@ main = print (1 + 2 :: Int)
 The rewrite adds the name to the import list, as the fork's message
 suggests.
 
-```{.haskell example=literal-needs-frominteger variant=after fork=ok run=yes}
+```{.haskell example=literal-needs-frominteger variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (+))
@@ -118,7 +118,7 @@ A numeric literal in a pattern is compared with the argument by `(==)`,
 so a function that matches a literal needs `(==)` too, even when the
 module never compares anything itself.
 
-```{.haskell example=literal-pattern-needs-eq variant=before ghc=ok fork=fail:GHC-76037 run=yes}
+```{.haskell example=literal-pattern-needs-eq variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
 module Main (main) where
 
 import Prelude (Bool (False, True), IO, Int, fromInteger, print)
@@ -131,7 +131,7 @@ main :: IO ()
 main = print (isZero 0)
 ```
 
-```{.haskell example=literal-pattern-needs-eq variant=after fork=ok run=yes}
+```{.haskell example=literal-pattern-needs-eq variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (Bool (False, True), IO, Int, fromInteger, print, (==))
@@ -149,7 +149,7 @@ main = print (isZero 0)
 A `do` block is a chain of `(>>=)` and `(>>)`: a bind statement needs
 `(>>=)`, and any other statement but the last or a `let` needs `(>>)`.
 
-```{.haskell example=do-needs-then variant=before ghc=ok fork=fail:GHC-76037 run=yes}
+```{.haskell example=do-needs-then variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
 module Main (main) where
 
 import Prelude (IO, putStrLn)
@@ -160,7 +160,7 @@ main = do
   putStrLn "two"
 ```
 
-```{.haskell example=do-needs-then variant=after fork=ok run=yes}
+```{.haskell example=do-needs-then variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, putStrLn, (>>))
@@ -175,7 +175,7 @@ A bind statement whose pattern can fail calls `fail` when the value does
 not match, so it needs `fail` beside `(>>=)`. A pattern that cannot fail,
 such as a variable or a tuple, needs no `fail`.
 
-```{.haskell example=do-pattern-needs-fail variant=before ghc=ok fork=fail:GHC-76037 run=yes}
+```{.haskell example=do-pattern-needs-fail variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Just), fromInteger, print, pure, (>>=))
@@ -186,7 +186,7 @@ main = do
   print n
 ```
 
-```{.haskell example=do-pattern-needs-fail variant=after fork=ok run=yes}
+```{.haskell example=do-pattern-needs-fail variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -205,6 +205,15 @@ GHC does not use these names, so with `-Wunused-imports` it reports each
 of them as a redundant import. The warning is harmless, and the name must
 stay: ghc-condensed needs it.
 
+### Staging with GHC
+
+GHC's `-XRebindableSyntax` makes its syntax use the names in scope, as the
+fork's does, and turns off the implicit import of the Prelude with it. Under
+it, GHC rejects each *before* variant above with the fork's code,
+`GHC-76037`, and accepts each *after* variant even under
+`-Werror=unused-imports`: the names that the syntax uses then count as used,
+so GHC no longer calls their imports redundant.
+
 ## Unused imports
 
 GHC reports an unused import as a warning, under `-Wunused-imports` (in
@@ -214,7 +223,7 @@ for the names of an item list that the module does not use. The fork
 reports these once the module's names are resolved, and before it checks
 the module's patterns.
 
-```{.haskell example=unused-whole-import variant=before ghc=ok fork=fail:GHC-66111 run=yes}
+```{.haskell example=unused-whole-import variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-66111 fork=fail:GHC-66111 run=yes}
 module Main (main) where
 
 import Data.Char
@@ -226,7 +235,7 @@ main = putStrLn "hi"
 
 The rewrite deletes the import.
 
-```{.haskell example=unused-whole-import variant=after fork=ok run=yes}
+```{.haskell example=unused-whole-import variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, putStrLn)
@@ -238,7 +247,7 @@ main = putStrLn "hi"
 An item that the module does not use is deleted from its list, and the
 import goes if its list becomes empty.
 
-```{.haskell example=unused-import-item variant=before ghc=ok fork=fail:GHC-38856 run=yes}
+```{.haskell example=unused-import-item variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-38856 fork=fail:GHC-38856 run=yes}
 module Main (main) where
 
 import Data.List (nub, sort)
@@ -248,7 +257,7 @@ main :: IO ()
 main = print (sort [3, 1, 2 :: Int])
 ```
 
-```{.haskell example=unused-import-item variant=after fork=ok run=yes}
+```{.haskell example=unused-import-item variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Data.List (sort)
@@ -269,7 +278,7 @@ unqualified import to a qualified one, a whole import to an item list, a
 `T(..)` item to a listed name, and then the earlier import. Here both
 lists name `map`, the same function, and the Prelude's comes second.
 
-```{.haskell example=name-imported-twice variant=before ghc=ok fork=fail:GHC-38856 run=yes}
+```{.haskell example=name-imported-twice variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-38856 fork=fail:GHC-38856 run=yes}
 module Main (main) where
 
 import Data.List (map, sort)
@@ -281,7 +290,7 @@ main = print (sort (map (+ 1) [3, 1, 2 :: Int]))
 
 The rewrite deletes the item that the fork reports.
 
-```{.haskell example=name-imported-twice variant=after fork=ok run=yes}
+```{.haskell example=name-imported-twice variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Data.List (map, sort)
@@ -298,7 +307,7 @@ that the module uses, so a whole import of it is unused. An empty item
 list imports the instances alone, as the fork's message suggests. Here
 `Instances` defines the `Show` instance of `Shape`, which `print` uses.
 
-```{.haskell example=instances-only-import variant=before ghc=ok fork=fail:GHC-66111 run=yes}
+```{.haskell example=instances-only-import variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-66111 fork=fail:GHC-66111 run=yes}
 module Shapes (Shape (Circle, Square)) where
 
 import Prelude (Int)
@@ -306,7 +315,7 @@ import Prelude (Int)
 data Shape = Circle Int | Square Int
 ```
 
-```{.haskell example=instances-only-import variant=before ghc=ok fork=fail:GHC-66111 run=yes}
+```{.haskell example=instances-only-import variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-66111 fork=fail:GHC-66111 run=yes}
 module Instances () where
 
 import Prelude (Show (show), (++))
@@ -317,7 +326,7 @@ instance Show Shape where
   show (Square s) = "square " ++ show s
 ```
 
-```{.haskell example=instances-only-import variant=before ghc=ok fork=fail:GHC-66111 run=yes}
+```{.haskell example=instances-only-import variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-66111 fork=fail:GHC-66111 run=yes}
 module Main (main) where
 
 import Instances
@@ -328,7 +337,7 @@ main :: IO ()
 main = print (Circle 2)
 ```
 
-```{.haskell .hidden example=instances-only-import variant=after fork=ok run=yes}
+```{.haskell .hidden example=instances-only-import variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Shapes (Shape (Circle, Square)) where
 
 import Prelude (Int)
@@ -336,7 +345,7 @@ import Prelude (Int)
 data Shape = Circle Int | Square Int
 ```
 
-```{.haskell .hidden example=instances-only-import variant=after fork=ok run=yes}
+```{.haskell .hidden example=instances-only-import variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Instances () where
 
 import Prelude (Show (show), (++))
@@ -347,7 +356,7 @@ instance Show Shape where
   show (Square s) = "square " ++ show s
 ```
 
-```{.haskell example=instances-only-import variant=after fork=ok run=yes}
+```{.haskell example=instances-only-import variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Instances ()
@@ -357,6 +366,15 @@ import Shapes (Shape (Circle))
 main :: IO ()
 main = print (Circle 2)
 ```
+
+### Staging with GHC
+
+GHC's `-Werror=unused-imports` makes its warnings about unused imports
+errors with the fork's codes, `GHC-66111` for a whole import and `GHC-38856`
+for an item. Pair it with `-XRebindableSyntax`, as the examples above do, or
+GHC reports the imports of `fromInteger` and the other names that the syntax
+uses as unused ([Names that GHC calls
+unused](#names-that-ghc-calls-unused)).
 
 ## Dodgy imports
 
@@ -368,7 +386,7 @@ methods. `GHC-61689` reports a `hiding` clause that names something the
 module does not export, and `GHC-10237` a hidden child that its parent
 lacks.
 
-```{.haskell example=synonym-with-dotdot variant=before ghc=ok fork=fail:GHC-99623 run=yes}
+```{.haskell example=synonym-with-dotdot variant=before ghc=ok staging-options="-Werror=dodgy-imports" ghc-staged=fail:GHC-99623 fork=fail:GHC-99623 run=yes}
 module Main (main) where
 
 import Prelude (IO, String (..), putStrLn)
@@ -383,7 +401,7 @@ main = putStrLn greeting
 `String` is a synonym, with no constructors to import; the rewrite names
 it alone.
 
-```{.haskell example=synonym-with-dotdot variant=after fork=ok run=yes}
+```{.haskell example=synonym-with-dotdot variant=after staging-options="-Werror=dodgy-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, String, putStrLn)
@@ -398,7 +416,7 @@ main = putStrLn greeting
 A `hiding` clause often outlives the name that it hid: the Prelude
 exported `catch` long ago, and old modules still hide it.
 
-```{.haskell example=hiding-unexported variant=before ghc=ok fork=fail:GHC-61689 run=yes}
+```{.haskell example=hiding-unexported variant=before ghc=ok staging-options="-Werror=dodgy-imports" ghc-staged=fail:GHC-61689 fork=fail:GHC-61689 run=yes}
 module Main (main) where
 
 import Prelude hiding (catch)
@@ -410,7 +428,7 @@ main = print (length "abc")
 The rewrite deletes the name from the clause, and the clause if it
 becomes empty.
 
-```{.haskell example=hiding-unexported variant=after fork=ok run=yes}
+```{.haskell example=hiding-unexported variant=after staging-options="-Werror=dodgy-imports" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -418,6 +436,11 @@ import Prelude
 main :: IO ()
 main = print (length "abc")
 ```
+
+### Staging with GHC
+
+GHC's `-Werror=dodgy-imports` makes both warnings errors, with the fork's
+codes, `GHC-99623` and `GHC-61689`.
 
 ## Exports
 
@@ -429,7 +452,7 @@ entity that the list exports twice; ghc-condensed rejects both, with
 exports nothing, because `M` is imported qualified only or with an empty
 list, is an error as well, `GHC-64649`.
 
-```{.haskell example=synonym-export-with-dotdot variant=before ghc=ok fork=fail:GHC-75356 run=yes}
+```{.haskell example=synonym-export-with-dotdot variant=before ghc=ok staging-options="-Werror=dodgy-exports" ghc-staged=fail:GHC-75356 fork=fail:GHC-75356 run=yes}
 module Main (main, Name (..)) where
 
 import Prelude (IO, String, putStrLn)
@@ -440,7 +463,7 @@ main :: IO ()
 main = putStrLn ("hello" :: Name)
 ```
 
-```{.haskell example=synonym-export-with-dotdot variant=after fork=ok run=yes}
+```{.haskell example=synonym-export-with-dotdot variant=after staging-options="-Werror=dodgy-exports" ghc-staged=ok fork=ok run=yes}
 module Main (main, Name) where
 
 import Prelude (IO, String, putStrLn)
@@ -455,7 +478,7 @@ An entity counts as exported twice when one item names it and another
 covers it, as `Pretty (..)` covers the method `pretty`. The rewrite keeps
 one of the two.
 
-```{.haskell example=duplicate-export variant=before ghc=ok fork=fail:GHC-47854 run=yes}
+```{.haskell example=duplicate-export variant=before ghc=ok staging-options="-Werror=duplicate-exports" ghc-staged=fail:GHC-47854 fork=fail:GHC-47854 run=yes}
 module Main (main, Pretty (..), pretty) where
 
 import Prelude (Bool (False, True), IO, String, putStrLn)
@@ -471,7 +494,7 @@ main :: IO ()
 main = putStrLn (pretty True)
 ```
 
-```{.haskell example=duplicate-export variant=after fork=ok run=yes}
+```{.haskell example=duplicate-export variant=after staging-options="-Werror=duplicate-exports" ghc-staged=ok fork=ok run=yes}
 module Main (main, Pretty (..)) where
 
 import Prelude (Bool (False, True), IO, String, putStrLn)
@@ -487,6 +510,11 @@ main :: IO ()
 main = putStrLn (pretty True)
 ```
 
+### Staging with GHC
+
+GHC's `-Werror=dodgy-exports` and `-Werror=duplicate-exports` make these
+warnings errors, with the fork's codes, `GHC-75356` and `GHC-47854`.
+
 ## The `pattern` namespace
 
 GHC accepts the keyword `pattern` before a pattern synonym in an import or
@@ -496,7 +524,7 @@ syntax: the keyword is a parse error, `GHC-58481`. `data` takes its place;
 the ExplicitNamespaces extension, which allows it, is always on in the
 fork.
 
-```{.haskell example=pattern-namespace variant=before ghc=ok fork=fail:GHC-58481 run=yes}
+```{.haskell example=pattern-namespace variant=before ghc=ok staging-options="-Werror=pattern-namespace-specifier" ghc-staged=fail:GHC-68383 fork=fail:GHC-58481 run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Shapes (Shape (Circle), pattern Unit) where
@@ -510,7 +538,7 @@ pattern Unit :: Shape
 pattern Unit = Circle 1
 ```
 
-```{.haskell example=pattern-namespace variant=before ghc=ok fork=fail:GHC-58481 run=yes}
+```{.haskell example=pattern-namespace variant=before ghc=ok staging-options="-Werror=pattern-namespace-specifier" ghc-staged=fail:GHC-68383 fork=fail:GHC-58481 run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Main (main) where
@@ -522,7 +550,7 @@ main :: IO ()
 main = print Unit
 ```
 
-```{.haskell example=pattern-namespace variant=after fork=ok run=yes}
+```{.haskell example=pattern-namespace variant=after staging-options="-Werror=pattern-namespace-specifier" ghc-staged=ok fork=ok run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Shapes (Shape (Circle), data Unit) where
@@ -536,7 +564,7 @@ pattern Unit :: Shape
 pattern Unit = Circle 1
 ```
 
-```{.haskell example=pattern-namespace variant=after fork=ok run=yes}
+```{.haskell example=pattern-namespace variant=after staging-options="-Werror=pattern-namespace-specifier" ghc-staged=ok fork=ok run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Main (main) where
@@ -550,3 +578,10 @@ main = print Unit
 
 The synonym's definition matches the literal `1`, so `Shapes` imports
 `fromInteger` and `(==)` (see "Syntax uses the names in scope" above).
+
+### Staging with GHC
+
+GHC's `-Werror=pattern-namespace-specifier` makes its warning about the
+keyword an error. The code differs, `GHC-68383` where the fork reports a
+parse error, but the rewrite is the same: GHC accepts `data` under the
+option, as the *after* variant's caption shows.

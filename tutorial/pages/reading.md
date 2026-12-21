@@ -17,7 +17,11 @@ intermediate step of a longer rewrite, such as *halfway*. A caption
 precedes each variant. It names the example and states the verdict of each
 compiler that judges it: GHC and ghc-condensed for a *before* variant,
 which is the program as GHC accepts it, and ghc-condensed alone for every
-other variant, which is code written for the fork:
+other variant, which is code written for the fork. Most variants also
+have a verdict of GHC under the options that stage the section's change
+(*GHC with* `-Werror=tabs`, for example), which shows how nearly GHC can
+be made to behave like the fork ([The porting loop](porting.md)). A
+verdict is one of:
 
 - *accepts it*: the program compiles without error.
 - *rejects it with* `GHC-nnnnn`: compilation fails, and the compiler's
@@ -25,7 +29,7 @@ other variant, which is code written for the fork:
   [index of codes](codes.md).
 
 The caption then says whether those verdicts were checked when the page was
-built, and against which compiler. A verdict that has not been checked is a
+built, and against which compiler and options. A verdict that has not been checked is a
 claim of the author's, not yet a fact.
 
 After the code come the messages of a compiler that rejected the program,

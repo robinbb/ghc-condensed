@@ -10,6 +10,8 @@ codes:
   - GHC-53633
   - GHC-94210
   - GHC-93741
+staging:
+  - "-Werror=overlapping-patterns"
 ---
 
 ## What changed
@@ -34,6 +36,14 @@ is deleted, and these are errors, `GHC-53633` and `GHC-94210`, under
 
 ::: {include=redundant-after-wildcard}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=overlapping-patterns` makes its warning an error with the
+fork's code, `GHC-53633`; the [Patterns](../../transformations/patterns.md)
+chapter's section "A match that can fail" shows GHC's verdicts under it. A
+module's own `OPTIONS_GHC` pragma that turns the warning off overrides the
+option, so delete such pragmas first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

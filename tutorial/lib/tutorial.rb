@@ -26,6 +26,16 @@ module Tutorial
   # expected verdict, and the name that the pages use.
   COMPILERS = { 'ghc' => 'GHC', 'fork' => 'ghc-condensed' }.freeze
 
+  # The judges of a variant, in the order that captions name them: the
+  # compiler each runs and the attribute that states its expected verdict.
+  # 'staged' is GHC run with the example's staging options, which make it
+  # behave as nearly like the fork as GHC can.
+  JUDGES = {
+    'ghc' => { compiler: 'ghc', attr: 'ghc' },
+    'staged' => { compiler: 'ghc', attr: 'ghc-staged' },
+    'fork' => { compiler: 'fork', attr: 'fork' }
+  }.freeze
+
   class Error < StandardError; end
 
   module_function
@@ -216,20 +226,23 @@ module Tutorial
     end
   end
 
-  Example = Struct.new(:name, :page, :variants, keyword_init: true)
+  Example = Struct.new(:name, :page, :variants, :staging, keyword_init: true)
 
   # One version of an example (conventionally 'before' or 'after'): its
   # files, each the concatenation of its blocks, the expected verdicts, and
   # its code blocks in document order, each with its position among the
   # page's example blocks. A 'before' variant is the program as GHC accepts
   # it, so both compilers judge it; every other variant is code written for
-  # ghc-condensed, which alone judges it.
-  Variant = Struct.new(:name, :files, :expect, :run, :options, :blocks,
+  # ghc-condensed, which alone judges it. Any variant may also be judged by
+  # GHC with the example's staging options (`ghc-staged`).
+  Variant = Struct.new(:name, :files, :expect, :run, :options, :staging, :blocks,
                        keyword_init: true) do
-    def digest = Digest::SHA256.hexdigest(JSON.generate([files.to_a, options, run]))
+    def digest = Digest::SHA256.hexdigest(JSON.generate([files.to_a, options, staging, run]))
     def anchor(example) = "example-#{example}-#{name}"
     def visible = blocks.reject { |b| b[:hidden] }
-    def compilers = COMPILERS.keys & expect.keys
+    def judges = JUDGES.keys & expect.keys
+    # The options with which a judge compiles the variant.
+    def options_for(judge) = judge == 'staged' ? options + staging : options
     def original? = name == BEFORE
   end
 
@@ -265,6 +278,12 @@ module Tutorial
         elsif v.expect.key?('ghc')
           raise Error, "#{where}: only a before variant has a GHC verdict (ghc=)"
         end
+        v.staging = ex.staging || []
+        raise Error, "#{where}: ghc-staged needs the example's staging-options" if
+          v.expect['staged'] && ex.staging.nil?
+      end
+      if ex.staging && ex.variants.values.none? { |v| v.expect['staged'] }
+        raise Error, "#{ex.page}: example #{ex.name}: staging-options, but no variant has ghc-staged"
       end
     end
     examples
@@ -281,19 +300,25 @@ module Tutorial
     raise Error, "#{where}: the example is already defined in #{ex.page}" unless ex.page == page.path
 
     v = (ex.variants[vname] ||= Variant.new(name: vname, files: {}, expect: {},
-                                            run: false, options: nil, blocks: []))
+                                            run: false, options: nil, staging: nil, blocks: []))
     file = attrs['file'] || default_file(text)
     raise Error, "#{where}: #{file.inspect} is not a relative path inside the example" if
       file.start_with?('/') || file.split('/').include?('..')
 
     v.files[file] = v.files.key?(file) ? "#{v.files[file]}\n#{text}\n" : "#{text}\n"
-    COMPILERS.each_key do |c|
-      next unless attrs.key?(c)
+    JUDGES.each do |j, spec|
+      next unless attrs.key?(spec[:attr])
 
-      e = parse_expect(attrs[c], where)
-      raise Error, "#{where}: two different expected verdicts for #{c}" if v.expect[c] && v.expect[c] != e
+      e = parse_expect(attrs[spec[:attr]], where)
+      raise Error, "#{where}: two different expected verdicts for #{spec[:attr]}" if v.expect[j] && v.expect[j] != e
 
-      v.expect[c] = e
+      v.expect[j] = e
+    end
+    if attrs.key?('staging-options')
+      opts = Shellwords.split(attrs['staging-options'])
+      raise Error, "#{where}: two different staging-options in one example" if ex.staging && ex.staging != opts
+
+      ex.staging = opts
     end
     v.run ||= attrs['run'] == 'yes'
     if attrs.key?('ghc-options')
@@ -304,6 +329,26 @@ module Tutorial
     end
     v.blocks << { seq:, block: node, hidden: classes.include?('hidden') }
   end
+
+  # -- Staging ------------------------------------------------------------
+
+  # Every GHC option that a flag page names under `staging`, the extensions
+  # first: together they make GHC behave as nearly as it can like the fork.
+  def staging_set(pages)
+    opts = pages.select(&:flag).flat_map { |pg| Array(pg.meta['staging']) }.uniq
+    opts.sort_by { |o| [o.start_with?('-X') ? 0 : 1, o.downcase] }
+  end
+
+  # The module that check compiles with GHC under the whole staging set, to
+  # show that GHC accepts the options together.
+  STAGING_PROBE = <<~HS
+    module Main (main) where
+
+    import Prelude (IO, pure)
+
+    main :: IO ()
+    main = pure ()
+  HS
 
   # -- Results -------------------------------------------------------------
 
@@ -318,7 +363,12 @@ module Tutorial
     r if r && r['digest'] == variant.digest
   end
 
-  # :pass, :mismatch or :unchecked, for one compiler.
+  # The name of a judge, as the pages and the check's report give it.
+  def judge_name(variant, judge)
+    judge == 'staged' ? "GHC with #{variant.staging.join(' ')}" : COMPILERS[JUDGES[judge][:compiler]]
+  end
+
+  # :pass, :mismatch or :unchecked, for one judge.
   def status(results, example, variant, compiler)
     case result(results, example, variant)&.dig(compiler, 'verdict')
     when 'pass' then :pass

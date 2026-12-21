@@ -9,6 +9,9 @@ summary: >-
 codes:
   - GHC-40910
   - GHC-93741
+staging:
+  - "-XTypeFamilies"
+  - "-Werror=unused-type-patterns"
 ---
 
 ## What changed
@@ -37,6 +40,16 @@ name that begins with an underscore is never reported.
 
 ::: {include=unused-type-pattern}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=unused-type-patterns` makes its warning an error with the
+fork's code, `GHC-40910`, and `-XTypeFamilies` turns the extension on in
+every module, as the fork does, so that the `TypeFamilies` pragmas can be
+deleted; the [Names and bindings](../../transformations/bindings.md)
+chapter's section "Unused type patterns" shows GHC's verdicts under both. A
+module's own `OPTIONS_GHC` pragma that turns the warning off overrides the
+option, so delete such pragmas first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

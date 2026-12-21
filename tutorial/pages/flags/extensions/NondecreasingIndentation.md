@@ -5,10 +5,20 @@ kind: extension
 status: stub
 summary: >-
   Deleted language extension, hard-coded off.
+staging:
+  - "-XNoNondecreasingIndentation"
 ---
 
-The fork's record of this change, from `DELETED-EXTENSIONS.md` at the fork's
-root:
+## Staging with GHC
+
+GHC's `-XNoNondecreasingIndentation` turns the extension off, as the fork
+does, in every module that does not turn it on itself. Delete the
+`LANGUAGE` pragmas that name it, and GHC then rejects what the fork
+rejects.
+
+## The fork's record
+
+From `DELETED-EXTENSIONS.md` at the fork's root:
 
 - Category: Syntax.
 - Hard-coded: Off.

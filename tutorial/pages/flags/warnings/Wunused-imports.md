@@ -10,6 +10,9 @@ codes:
   - GHC-66111
   - GHC-38856
   - GHC-93741
+staging:
+  - "-XRebindableSyntax"
+  - "-Werror=unused-imports"
 ---
 
 ## What changed
@@ -34,6 +37,17 @@ that no cycle needs stays a warning, which no flag controls.
 
 ::: {include=unused-import-item}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=unused-imports` makes its warnings errors with the fork's
+codes, `GHC-66111` and `GHC-38856`. Pair it with `-XRebindableSyntax`, or
+GHC reports the imports of the names that the fork's syntax uses, such as
+`fromInteger`, as unused; the [Imports and
+exports](../../transformations/imports.md) chapter's section "Unused
+imports" shows GHC's verdicts under both. A module's own `OPTIONS_GHC`
+pragma that turns the warning off overrides the option, so delete such
+pragmas first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

@@ -8,6 +8,8 @@ summary: >-
 codes:
   - GHC-40910
   - GHC-93741
+staging:
+  - "-Werror=unused-matches"
 ---
 
 ## What changed
@@ -33,6 +35,15 @@ underscore, the fields that a `{..}` binds and derived code are exempt.
 
 ::: {include=unused-argument}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=unused-matches` makes its warning an error with the fork's
+code, `GHC-40910`; the [Names and
+bindings](../../transformations/bindings.md) chapter's section "Unused
+pattern variables" shows GHC's verdicts under it. A module's own
+`OPTIONS_GHC` pragma that turns the warning off overrides the option, so
+delete such pragmas first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 
