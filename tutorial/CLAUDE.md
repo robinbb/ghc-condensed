@@ -5,8 +5,8 @@ authoring guide, and `DESIGN.md` the decisions behind it. Rules:
 
 - Every program on a page is an example with both expected verdicts, and
   is checked: run `tutorial/check` on the examples that you add or change,
-  and do not hand in a page whose examples do not pass with ghc-condensed.
-  The GHC verdicts stay unchecked until the reference compiler is built.
+  and do not hand in a page whose examples do not pass with both
+  compilers (`README.md`, "The reference compiler").
 - State only what a check or the fork's records support. The records are
   `DELETED-EXTENSIONS.md`, `DELETED-WARNINGS.md` and the removal commits'
   messages; a claim about the fork's behaviour that none of them states is

@@ -8,7 +8,9 @@
 # (verdicts, diagnostic codes, the compilers' messages, the programs'
 # output) is recorded in _work/results.json, which ./build reads. Within one
 # example, every run must print the same output and exit the same way.
-# A compiler that is not given is skipped, and its verdicts stay unchecked.
+# The reference GHC defaults to ../ghc-reference/_build/stage1/bin/ghc
+# beside the repository; a compiler that is neither given nor found is
+# skipped, and its verdicts stay unchecked.
 # Exits 1 when an outcome differs from its expectation.
 
 require_relative 'lib/tutorial'
@@ -18,9 +20,10 @@ require 'optparse'
 T = Tutorial
 T.report_errors('check')
 
+default_ghc = File.join(File.dirname(T::REPO), 'ghc-reference/_build/stage1/bin/ghc')
 default_fork = File.join(T::REPO, '_build-lateccs/stage1/bin/ghc')
 compilers = {
-  'ghc' => ENV.fetch('TUTORIAL_GHC', nil),
+  'ghc' => ENV['TUTORIAL_GHC'] || (File.executable?(default_ghc) ? default_ghc : nil),
   'fork' => ENV['TUTORIAL_FORK'] || (File.executable?(default_fork) ? default_fork : nil)
 }
 only = nil
@@ -28,7 +31,8 @@ jobs = Etc.nprocessors
 timeout = 10
 OptionParser.new do |o|
   o.banner = 'Usage: check [--ghc PATH] [--fork PATH] [--only NAME,...] [-j N]'
-  o.on('--ghc PATH', 'The reference GHC (default: $TUTORIAL_GHC)') { |p| compilers['ghc'] = p }
+  o.on('--ghc PATH', 'The reference GHC (default: $TUTORIAL_GHC, else ' \
+                     '../ghc-reference/_build/stage1/bin/ghc)') { |p| compilers['ghc'] = p }
   o.on('--fork PATH', 'ghc-condensed (default: $TUTORIAL_FORK, else the ' \
                       "tree's _build-lateccs/stage1/bin/ghc)") { |p| compilers['fork'] = p }
   o.on('--only NAMES', Array, 'Check these examples only') { |n| only = n }
@@ -161,6 +165,6 @@ end
 FileUtils.mkdir_p(T::WORK)
 File.write(T::RESULTS, "#{JSON.pretty_generate(results)}\n")
 skipped = compilers.reject { |_, p| p }.keys.map { |c| T::COMPILERS[c] }
-puts "#{skipped.join(' and ')} not given: those verdicts stay unchecked." unless skipped.empty?
+puts "#{skipped.join(' and ')} neither given nor found: those verdicts stay unchecked." unless skipped.empty?
 puts "#{checked.size} variants checked, #{failures} mismatches."
 exit(failures.zero? ? 0 : 1)
