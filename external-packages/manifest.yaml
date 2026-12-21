@@ -10538,6 +10538,22 @@ packages:
     unused-packages error reports every package of a home unit that has
     no modules in the session, a defect of this compiler's check
     (warnUnusedPackages in GHC.Driver.Make), listed in TODO.md
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields. Later hunk: the `pattern` specifier of three export items is
+    `data` (a parse error otherwise); resolvedCradlesToCradle ties its knot
+    with mfix instead of `mdo` (RecursiveDo is off); two `last` calls take a
+    NonEmpty; the library loses containers and time, which no module
+    imports. Later hunk: upstream GHC 10.1 prints a diagnostic with
+    internalDebugPprMsgEnvelope (Logger.hs, under `__GLASGOW_HASKELL__ >=
+    1001`). Later hunk, tests: the version and libdir checks accept a
+    development compiler (a date after the version, a libdir without it);
+    the two tests of cabal-with-custom-setup-old are ignored, its custom
+    Setup needing a lib:Cabal before 3.16, none of which builds without
+    TypeSynonymInstances; fixture modules keep their unused imports as
+    `import M ()`.
 - name: doctest
   version: 0.25.0.2
   tier: 1
@@ -10548,6 +10564,22 @@ packages:
     git: https://github.com/sol/doctest.git
     tag: 0.25.0.2
   tests: true
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields; the cabal file loses NoImplicitPrelude from its
+    default-extensions and respells -fwarn-unused-packages and
+    -fno-warn-x-partial. Later hunk: seven calls of head, tail, init and
+    last, in four modules, take a NonEmpty; Extract.hs loses a deriving
+    Typeable. Later hunk: upstream GHC 10.1: HsDocString takes the pass
+    (`HsDocString GhcPs`, a local LDocString synonym), hsmodExports is not
+    located, and a SrcSpan can be a GeneratedSrcSpan (Location.hs). Later
+    hunk, tests: RunSpec expects the example lines the inserted imports
+    moved; fixture modules without an export list that only re-export an
+    import export it as `module M`, an unused fixture binding is `_fib`,
+    testCommentLocation exports its other two definitions, and Printf.hs
+    gets a catch-all equation.
 - name: ghc-tags-core
   version: 1.0.0.0
   tier: 1
@@ -10558,6 +10590,19 @@ packages:
     sdist: ghc-tags-core-1.0.0.0
   note: no source repository listed
   tests: false
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields; the cabal file loses -Widentities. Later hunk: the SpecSig
+    equation goes (this compiler deleted the constructor with
+    multi-signature SPECIALISE pragmas). Later hunk: upstream GHC 10.1,
+    under MIN_VERSION_GHC(10,1): TypeSig, IEThingAll and RecCon gain a
+    field, ValBinds holds VbBind and VbSig items, class and instance bodies
+    are read through partitionBindsAndSigs (HsNestedGroup), HsOpTy names its
+    operator, DataFamily and OpenTypeFamily take fields, StaticTarget loses
+    one, HsModule names its module through hsModuleName, a SrcSpan can be a
+    GeneratedSrcSpan, and an exported name's tag goes through rdrNameOcc.
 - name: co-log-core
   version: 0.3.2.7
   tier: 1
@@ -10568,6 +10613,15 @@ packages:
     git: https://github.com/co-log/co-log-core.git
     tag: v0.3.2.7
   tests: false
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields; the cabal file loses the deleted warning flags (-Widentities,
+    -Wincomplete-uni-patterns, -Wincomplete-record-updates,
+    -Winvalid-haddock, -Wredundant-strictness-flags, -Wforall-identifier).
+    Later hunk: the `pattern` specifier of four export items in Severity.hs
+    is `data`.
 - name: tasty-expected-failure
   version: 0.12.3
   tier: 1
@@ -10578,6 +10632,15 @@ packages:
     git: https://github.com/nomeata/tasty-expected-failure.git
     tag: 0.12.3
   tests: false
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields. Later hunk: a deriving Typeable goes, a `t` shadowing an outer
+    one is `t'`, the unused local helper `append` goes, and wrapTest's `go`
+    gains the `After` case its match lacked (an incomplete match is an
+    error).
+
 - name: ghc-paths
   version: 0.1.0.12
   tier: 1
@@ -10588,6 +10651,12 @@ packages:
     git: https://github.com/simonmar/ghc-paths.git
     tag: 0.1.0.12
   tests: false
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields. Later hunk: Setup.hs builds its Verbosity with Cabal 3.18's
+    mkVerbosity and loses its unused die helper and arguments.
 - name: mockery
   version: 0.3.5
   tier: 1
@@ -10598,6 +10667,11 @@ packages:
     git: https://github.com/hspec/mockery.git
     tag: 0.3.5
   tests: false
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields.
 - name: stringbuilder
   version: 0.5.1
   tier: 1
@@ -10608,6 +10682,12 @@ packages:
     git: https://github.com/sol/stringbuilder.git
     tag: 0.5.1
   tests: false
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields. Later hunk: BuilderM's Applicative defines pure and its Monad no
+    return (a noncanonical Monad instance is an error).
 - name: logging-facade
   version: 0.3.1
   tier: 1
@@ -10618,6 +10698,11 @@ packages:
     git: https://github.com/sol/logging-facade.git
     tag: 0.3.1
   tests: false
+  patched: >-
+    the Prelude preamble and the block of rebindable names where a module
+    uses them (no implicit Prelude, RebindableSyntax on), unused imports
+    trimmed, and the removed extensions stripped from pragmas and cabal
+    fields; -fno-warn-deprecations is -Wno-deprecations.
 - name: hashable-tests
   version: 1.5.1.0
   tier: 1

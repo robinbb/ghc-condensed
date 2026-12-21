@@ -87,8 +87,12 @@ was deleted goes with it) and the corpus tiers.
   packages moved down from tiers 2 and 3); doctest passes under the tree's
   cabal-install 3.18, hie-bios fails 11 of 127 tests (the next item),
   ghc-tags-core builds; the "after" tiers ran clean but for the shake
-  hang (1,553, 1,870, 1,780 s). Left: the report of the categories of
-  change the tools needed.
+  hang (1,553, 1,870, 1,780 s). Report given 2026-12-20: of 2,008 added
+  lines in the nine packages, 1,840 are the import rewrite; the hand edits
+  are known shapes of the fork's errors and removed syntax (about 35
+  sites), one deleted GHC API constructor (SpecSig, in ghc-tags-core) and
+  upstream GHC 10.1's API (about 17 sites, most in ghc-tags-core); the
+  manifest's `patched` notes record them per package.
 - The unused-packages error misfires in a multi-unit session: a home unit
   with no modules in the module graph gets every one of its packages
   reported (`warnUnusedPackages` in GHC.Driver.Make counts only the
