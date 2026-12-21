@@ -13,15 +13,15 @@ that both compilers accept it.
 ## Chapters
 
 The chapters are listed in the order in which they are written, roughly
-the order in which a porter meets the errors. Two are begun; the others
-are planned.
+the order in which a porter meets the errors. Those with a link are
+written or begun; the others are planned.
 
-1.  Source text: tabs, layout without NondecreasingIndentation,
-    bidirectional formatting characters.
+1.  [Source text](source-text.md) (begun): tabs, layout without
+    NondecreasingIndentation, bidirectional formatting characters.
 2.  [Imports and exports](imports.md) (begun): the names that literals,
     `do` and negation need, unused and dodgy imports, dodgy and duplicate
     exports, the `pattern` namespace, level imports.
-3.  Library changes: `head`, `tail`, `init` and `last`.
+3.  [Library changes](library.md): `head`, `tail`, `init` and `last`.
 4.  Names and bindings: shadowing, unused pattern variables, unused
     top-level definitions, unused local bindings, unused `forall` binders,
     unused type patterns, record wildcards that bind nothing, pattern

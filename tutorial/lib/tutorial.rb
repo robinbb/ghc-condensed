@@ -92,7 +92,8 @@ module Tutorial
     Array(meta['codes']).each do |c|
       raise Error, "#{path}: #{c.inspect} is not a code GHC-nnnnn" unless c.to_s.match?(CODE)
     end
-    ast = JSON.parse(pandoc(m.post_match, from: 'markdown', to: 'json'))
+    # --preserve-tabs: a tab in an example must reach the compilers.
+    ast = JSON.parse(pandoc(m.post_match, from: 'markdown', to: 'json', args: ['--preserve-tabs']))
     Page.new(path:, meta:, ast:, generated:)
   end
 

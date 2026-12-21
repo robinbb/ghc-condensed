@@ -19,10 +19,13 @@ nav:
       - index.md
       - reading.md
       - porting.md
+      - worked-port.md
   - section: Transformations
     pages:
       - transformations/index.md
+      - transformations/source-text.md
       - transformations/imports.md
+      - transformations/library.md
       - transformations/patterns.md
   - section: Reference
     pages:
