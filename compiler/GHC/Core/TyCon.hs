@@ -53,7 +53,6 @@ module GHC.Core.TyCon(
         tyConMustBeSaturated,
         isPromotedDataCon, isPromotedDataCon_maybe,
         isDataKindsPromotedDataCon,
-        isLiftedTypeKindTyConName,
         isTauTyCon, isFamFreeTyCon, isForgetfulSynTyCon,
 
         isBoxedDataTyCon,
@@ -2678,9 +2677,6 @@ isDataKindsPromotedDataCon (TyCon { tyConDetails = details })
   | PromotedDataCon { dataCon = dc } <- details
               = not (isTypeDataCon dc)
   | otherwise = False
-
-isLiftedTypeKindTyConName :: Name -> Bool
-isLiftedTypeKindTyConName = (`hasKey` liftedTypeKindTyConKey)
 
 -- | Identifies implicit tycons that, in particular, do not go into interface
 -- files (because they are implicitly reconstructed when the interface is

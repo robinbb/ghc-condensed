@@ -84,7 +84,7 @@ module GHC.JS.Make
   -- $intro_funcs
   , jString
   , jLam, jLam', jFunction, jFunctionSized, jFunction'
-  , jVar, jVars, jFor, jForIn, jForEachIn, jTryCatchFinally
+  , jVar, jVars
   -- * Combinators
   -- $combinators
   , (||=), (|=), (.==.), (.===.), (.!=.), (.!==.), (.!)
@@ -331,42 +331,6 @@ jFunction' name' body = FuncStat name' mempty <$> body
 
 jBlock :: Monoid a => [JSM a] -> JSM a
 jBlock =  fmap mconcat . sequence
-
--- | Create a 'for in' statement.
--- Usage:
---
--- @jForIn {expression} $ \x -> {block involving x}@
-jForIn :: JStgExpr -> (JStgExpr -> JStgStat) -> JSM JStgStat
-jForIn e f = do
-  i <- newIdent
-  return $ decl i `mappend` ForInStat False i e (f (ValExpr $! JVar i))
-
--- | As with "jForIn" but creating a \"for each in\" statement.
-jForEachIn :: JStgExpr -> (JStgExpr -> JStgStat) -> JSM JStgStat
-jForEachIn e f = do i     <- newIdent
-                    return $ decl i `mappend` ForInStat True i e (f (ValExpr $! JVar i))
-
--- | Create a 'for' statement given a function for initialization, a predicate
--- to step to, a step and a body
--- Usage:
---
--- @ jFor (|= zero_) (.<. Int 65536) preIncrS
---        (\j -> ...something with the counter j...)@
---
-jFor :: (JStgExpr -> JStgStat) -- ^ initialization function
-     -> (JStgExpr -> JStgExpr) -- ^ predicate
-     -> (JStgExpr -> JStgStat) -- ^ step function
-     -> (JStgExpr -> JStgStat) -- ^ body
-     -> JSM JStgStat
-jFor init pred' step body = do id' <- newIdent
-                               let i = ValExpr (JVar id')
-                               return
-                                 $ decl id' `mappend` ForStat (init i) (pred' i) (step i) (body i)
-
--- | As with "jForIn" but creating a \"for each in\" statement.
-jTryCatchFinally :: (Ident -> JStgStat) -> (Ident -> JStgStat) -> (Ident -> JStgStat) -> JSM JStgStat
-jTryCatchFinally c f f2 = do i <- newIdent
-                             return $ TryStat (c i) i (f i) (f2 i)
 
 -- | Convert a FastString to a Javascript String
 jString :: FastString -> JStgExpr

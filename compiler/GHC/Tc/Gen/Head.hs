@@ -11,7 +11,7 @@ module GHC.Tc.Gen.Head
        ( HsExprArg(..), HsExprLoc, TcPass(..), EWrap(..)
        , splitHsApps, rebuildHsApps
        , addArgWrap, isHsValArg, getFunSrcSpan
-       , leadingValArgs, isVisibleArg
+       , leadingValArgs
 
        , tcInferAppHead, tcInferAppHead_maybe
        , tcInferId, tcCheckId, tcInferConLike, obviousSig
@@ -238,11 +238,6 @@ leadingValArgs (ETypeArg {} : _)                 = []
 isValArg :: HsExprArg id -> Bool
 isValArg (EValArg {}) = True
 isValArg _            = False
-
-isVisibleArg :: HsExprArg id -> Bool
-isVisibleArg (EValArg {})  = True
-isVisibleArg (ETypeArg {}) = True
-isVisibleArg _             = False
 
 instance OutputableBndrId (XPass p) => Outputable (HsExprArg p) where
   ppr (EPrag _ p)                     = text "EPrag" <+> ppr p

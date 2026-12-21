@@ -28,7 +28,7 @@ module GHC.Core.Predicate (
   isIPPred_maybe,
 
   -- Evidence variables
-  DictId, isEvId, isDictId,
+  DictId, isEvId,
 
   -- * Well-scoped free variables
   scopedSort, tyCoVarsOfTypeWellScoped,
@@ -638,10 +638,6 @@ In both of these cases, we want to be sure, so we should be conservative:
 
 isEvId :: Var -> Bool
 isEvId var = isPredTy (varType var)
-
-isDictId :: Id -> Bool
-isDictId id' = isDictTy (varType id')
-
 
 {- *********************************************************************
 *                                                                      *

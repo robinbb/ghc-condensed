@@ -15,7 +15,7 @@ module GHC.HsToCore.Utils (
         firstPat, shiftEqns, combineEqnRhss,
 
         MatchResult (..), CaseAlt(..),
-        cantFailMatchResult, alwaysFailMatchResult,
+        cantFailMatchResult,
         extractMatchResult, combineMatchResults,
         adjustMatchResultDs,
         shareFailureHandler,
@@ -212,9 +212,6 @@ combineEqnRhss = pure . foldr1 combineMatchResults . fmap eqnMatchResult
 matchCanFail :: MatchResult a -> Bool
 matchCanFail (MR_Fallible {})  = True
 matchCanFail (MR_Infallible {}) = False
-
-alwaysFailMatchResult :: MatchResult CoreExpr
-alwaysFailMatchResult = MR_Fallible $ \fail' -> return fail'
 
 cantFailMatchResult :: CoreExpr -> MatchResult CoreExpr
 cantFailMatchResult expr = MR_Infallible $ return expr

@@ -3,7 +3,6 @@
 module GHC.Core.TyCo.FVs
   (     -- Shallow
         shallowTyCoVarsOfType, shallowTyCoVarsOfTypes,
-        shallowTyCoVarsOfCo, shallowTyCoVarsOfCos,
 
         -- Deep
         tyCoVarsOfType, tyCoVarsOfTypes, tyCoVarsOfTypesList,
@@ -326,17 +325,9 @@ shallowTyCoVarsOfType ty = runTyCoVars (shallowTypeFV ty)
 shallowTyCoVarsOfTypes :: [Type] -> TyCoVarSet
 shallowTyCoVarsOfTypes tys = runTyCoVars (shallowTypesFV tys)
 
-shallowTyCoVarsOfCo :: Coercion -> TyCoVarSet
-shallowTyCoVarsOfCo co = runTyCoVars (shallowCoFV co)
-
-shallowTyCoVarsOfCos :: [Coercion] -> TyCoVarSet
-shallowTyCoVarsOfCos cos' = runTyCoVars (shallowCosFV cos')
-
 shallowTypeFV  :: Type       -> TyCoFV
 shallowTypesFV :: [Type]     -> TyCoFV
-shallowCoFV    :: Coercion   -> TyCoFV
-shallowCosFV   :: [Coercion] -> TyCoFV
-(shallowTypeFV, shallowTypesFV, shallowCoFV, shallowCosFV)
+(shallowTypeFV, shallowTypesFV, _, _)
    = foldTyCo shallowTcvFolder
 
 shallowTcvFolder :: TyCoFolder TyCoFV

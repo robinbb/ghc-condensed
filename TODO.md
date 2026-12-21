@@ -102,11 +102,6 @@ was deleted goes with it) and the corpus tiers.
   the command line (Note [The unused-package check]); GHCi, `ghc -e` and
   GHC API programs are never checked. hie-bios passes all 127 tests and its
   row is `ok`.
-- Leftovers of the fork's removals, without a full analysis: for each
-  removal commit since the fork point, the names on its deleted lines
-  whose definitions remain, and their remaining references; a name with
-  none, or used only in patterns (a constructor never built), is a
-  leftover, followed transitively.
 - A weeder-driven tool over the whole compiler (`compiler/`, `ghc/` and
   the in-tree programs linking the `ghc` library), using what weeder does
   out of the box: reachability of top-level declarations over HIE files
@@ -232,6 +227,17 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Done
 
+- Dead-code pass 1, the leftovers of the fork's removals, landed again
+  2026-12-21 (`tools/dead/leftovers.rb`, `delete.rb`), after the GHC API
+  tools joined the corpus. Roots: everything the `GHC` module exports,
+  through its `module` re-exports (1,129 names), and the four corpus
+  packages that link `ghc`. Class (a) deleted: 49 names (46 values, 3 JS
+  pattern synonyms in 2 modules, 57 definitions), with a tuple-bound
+  `shallowCoFV` and `shallowCosFV` and five imports they orphaned: 35
+  files, -355 +32 lines. Class (b): none (the first run's four are live
+  through the `GHC` roots). Testsuite and tiers clean but for the shake
+  hang. A text pass cannot see a constructor matched but never built;
+  pass 3 is for that.
 - `-Wdeprecated-pragmas` landed 2026-12-19 at the user's request, split
   from `-Wunrecognised-modifiers`: a SPECIALISE pragma with several
   comma-separated signatures is a parse error with no flag (GHC-73026).

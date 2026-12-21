@@ -71,9 +71,6 @@ module GHC.JS.Syntax
   , data String
   , data Var
   , data PreInc
-  , data PostInc
-  , data PreDec
-  , data PostDec
   -- * Utility
   , SaneDouble(..)
   , var
@@ -173,18 +170,6 @@ pattern New x = UOpExpr NewOp x
 -- | pattern synonym for prefix increment @++x@
 pattern PreInc :: JExpr -> JExpr
 pattern PreInc x = UOpExpr PreIncOp x
-
--- | pattern synonym for postfix increment @x++@
-pattern PostInc :: JExpr -> JExpr
-pattern PostInc x = UOpExpr PostIncOp x
-
--- | pattern synonym for prefix decrement @--x@
-pattern PreDec :: JExpr -> JExpr
-pattern PreDec x = UOpExpr PreDecOp x
-
--- | pattern synonym for postfix decrement @--x@
-pattern PostDec :: JExpr -> JExpr
-pattern PostDec x = UOpExpr PostDecOp x
 
 -- | pattern synonym for logical not @!@
 pattern Not :: JExpr -> JExpr

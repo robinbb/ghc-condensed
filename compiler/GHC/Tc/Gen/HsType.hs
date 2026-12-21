@@ -51,7 +51,7 @@ module GHC.Tc.Gen.HsType (
         tcHsLiftedTypeNC, tcHsOpenTypeNC,
         tcInferLHsType, tcInferLHsTypeKind, tcInferLHsTypeUnsaturated,
         tcCheckLHsTypeInContext, tcCheckLHsType,
-        tcHsContext, tcLHsPredType,
+        tcHsContext,
 
         kindGeneralizeAll,
 
@@ -2140,9 +2140,6 @@ checkExpKind _rn_ty ty ki (Infer cell) = do
 tcHsContext :: Maybe (LHsContext GhcRn) -> TcM [PredType]
 tcHsContext Nothing    = return []
 tcHsContext (Just cxt) = tc_hs_context typeLevelMode cxt
-
-tcLHsPredType :: LHsType GhcRn -> TcM PredType
-tcLHsPredType pred' = tc_lhs_pred typeLevelMode pred'
 
 tc_hs_context :: TcTyMode -> LHsContext GhcRn -> TcM [PredType]
 tc_hs_context mode ctxt = mapM (tc_lhs_pred mode) (hsc_ctxt $ unLoc ctxt)

@@ -59,7 +59,7 @@ module GHC.Utils.Misc (
         replaceAt, dropTail, capitalise,
 
         -- * Sorting
-        sortWith, minWith, nubSort,
+        sortWith, nubSort,
 
         -- * Comparisons
         isEqual,
@@ -151,7 +151,6 @@ import qualified Data.IntMap as IM
 import qualified Data.Set as Set
 
 import Data.Time
-import qualified Data.List.NonEmpty as NE
 
 {-
 ************************************************************************
@@ -562,9 +561,6 @@ isSortedBy cmp = sorted
 *                                                                      *
 ************************************************************************
 -}
-
-minWith :: Ord b => (a -> b) -> [a] -> a
-minWith get_key xs = NE.head (expectNonEmpty (sortWith get_key xs))
 
 nubSort :: Ord a => [a] -> [a]
 nubSort = Set.toAscList . Set.fromList

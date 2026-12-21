@@ -1580,7 +1580,7 @@ mk_non_loop_breaker weak_fvs bndr
   | otherwise                  = bndr
   where
     occ'      = IAmALoopBreaker { occ_rules_only = True, occ_tail = tail_info }
-                -- weakLoopBreaker with the tail-call info
+                -- a weak loop breaker with the tail-call info
     tail_info = tailCallInfo (idOccInfo bndr)
 
 ----------------------------------

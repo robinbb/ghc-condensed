@@ -81,7 +81,7 @@ import GHC.Types.Name.Reader
 import GHC.Types.Name.Occurrence  hiding  ( varName {- conflicts with Var.varName -} )
 import GHC.Types.Name     hiding  ( varName {- reexport from OccName, conflicts with Var.varName -} )
 import GHC.Types.Var
-import GHC.Types.Id       hiding  ( lazySetIdInfo, setIdExported, setIdNotExported {- all three conflict with Var -} )
+import GHC.Types.Id       hiding  ( lazySetIdInfo, setIdExported {- both conflict with Var -} )
 import GHC.Types.Id.Info
 
 -- Core
