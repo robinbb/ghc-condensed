@@ -14,11 +14,7 @@ module GHC.Utils.GlobalVars
    , unsafeHasNoDebugOutput
    , unsafeHasNoStateHack
 
-   , global
-   , consIORef
-   , globalM
    , sharedGlobal
-   , sharedGlobalM
    )
 where
 
@@ -54,7 +50,6 @@ name :: IORef (ty);                                            \
 name = sharedGlobalM (value) (accessor);                       \
 foreign import ccall unsafe saccessor                          \
   accessor :: Ptr (IORef a) -> IO (Ptr (IORef a));
-
 
 
 SHARED_GLOBAL_VAR( v_unsafeHasPprDebug
@@ -105,22 +100,9 @@ for globals that are shared between multiple copies of ghc packages.
 
 -- Global variables:
 
-global :: a -> IORef a
-global a = unsafePerformIO (newIORef a)
-
-consIORef :: IORef [a] -> a -> IO ()
-consIORef var x =
-  atomicModifyIORef' var (\xs -> (x:xs,()))
-
-globalM :: IO a -> IORef a
-globalM ma = unsafePerformIO (ma >>= newIORef)
 
 -- Shared global variables:
 
 sharedGlobal :: a -> (Ptr (IORef a) -> IO (Ptr (IORef a))) -> IORef a
 sharedGlobal a get_or_set = unsafePerformIO $
   newIORef a >>= flip sharedCAF get_or_set
-
-sharedGlobalM :: IO a -> (Ptr (IORef a) -> IO (Ptr (IORef a))) -> IORef a
-sharedGlobalM ma get_or_set = unsafePerformIO $
-  ma >>= newIORef >>= flip sharedCAF get_or_set

@@ -8,7 +8,7 @@
 
 module GHC.Cmm.Utils(
         -- CmmType
-        primRepCmmType, slotCmmType,
+        primRepCmmType,
         typeCmmType, typeForeignHint, primRepForeignHint,
 
         -- CmmLit
@@ -21,26 +21,24 @@ module GHC.Cmm.Utils(
         mkIntExpr, zeroExpr,
         mkLblExpr,
         cmmRegOff,  cmmOffset,  cmmLabelOff,  cmmOffsetLit,  cmmOffsetExpr,
-        cmmRegOffB, cmmOffsetB, cmmLabelOffB, cmmOffsetLitB, cmmOffsetExprB,
-        cmmRegOffW, cmmOffsetW, cmmLabelOffW, cmmOffsetLitW, cmmOffsetExprW,
+        cmmRegOffB, cmmOffsetB, cmmLabelOffB, cmmOffsetExprB,
+        cmmRegOffW, cmmOffsetW, cmmLabelOffW, cmmOffsetExprW,
         cmmIndex, cmmIndexExpr, cmmLoadIndex, cmmLoadIndexW,
         cmmLoadBWord, cmmLoadGCWord,
-        cmmNegate,
         cmmULtWord, cmmUGeWord, cmmUGtWord, cmmUShrWord,
-        cmmSLtWord,
         cmmNeWord, cmmEqWord,
         cmmOrWord, cmmAndWord,
-        cmmSubWord, cmmAddWord, cmmMulWord, cmmQuotWord,
+        cmmSubWord, cmmAddWord,
         cmmToWord,
 
         cmmMkAssign,
 
-        baseExpr, spExpr, hpExpr, spLimExpr, hpLimExpr,
+        baseExpr, spExpr, hpExpr, hpLimExpr,
         currentTSOExpr, currentNurseryExpr, cccsExpr,
         myCapabilityExpr,
 
         -- Tagging
-        cmmTagMask, cmmPointerMask, cmmUntag, cmmIsTagged, cmmIsNotTagged,
+        cmmTagMask, cmmPointerMask, cmmUntag, cmmIsTagged,
         cmmConstrTag1,
 
         -- Overlap and usage
@@ -64,7 +62,7 @@ module GHC.Cmm.Utils(
 import GHC.Prelude
 
 import GHC.Core.TyCon     ( PrimRep(..), PrimElemRep(..) )
-import GHC.Types.RepType  ( NvUnaryType, SlotTy (..), typePrimRepU )
+import GHC.Types.RepType  ( NvUnaryType, typePrimRepU )
 
 import GHC.Platform
 import GHC.Platform.Tag (tAG_MASK)
@@ -108,18 +106,6 @@ primRepCmmType platform = \case
    DoubleRep        -> f64
    VecRep len rep   -> vec len (primElemRepCmmType rep)
 
-slotCmmType :: Platform -> SlotTy -> CmmType
-slotCmmType platform = \case
-   PtrUnliftedSlot -> gcWord platform
-   PtrLiftedSlot   -> gcWord platform
-   WordSlot        -> bWord platform
-   Word8Slot       -> b8
-   Word16Slot      -> b16
-   Word32Slot      -> b32
-   Word64Slot      -> b64
-   FloatSlot       -> f32
-   DoubleSlot      -> f64
-   VecSlot l e     -> vec l (primElemRepCmmType e)
 
 primElemRepCmmType :: PrimElemRep -> CmmType
 primElemRepCmmType Int8ElemRep   = b8
@@ -310,8 +296,6 @@ cmmOffsetExprB = cmmOffsetExpr
 cmmLabelOffB :: CLabel -> ByteOff -> CmmLit
 cmmLabelOffB = cmmLabelOff
 
-cmmOffsetLitB :: CmmLit -> ByteOff -> CmmLit
-cmmOffsetLitB = cmmOffsetLit
 
 -----------------------
 -- The "W" variants take word offsets
@@ -327,8 +311,6 @@ cmmOffsetW platform e n = cmmOffsetB platform e (wordsToBytes platform n)
 cmmRegOffW :: Platform -> CmmReg -> WordOff -> CmmExpr
 cmmRegOffW platform reg wd_off = cmmRegOffB reg (wordsToBytes platform wd_off)
 
-cmmOffsetLitW :: Platform -> CmmLit -> WordOff -> CmmLit
-cmmOffsetLitW platform lit wd_off = cmmOffsetLitB lit (wordsToBytes platform wd_off)
 
 cmmLabelOffW :: Platform -> CLabel -> WordOff -> CmmLit
 cmmLabelOffW platform lbl wd_off = cmmLabelOffB lbl (wordsToBytes platform wd_off)
@@ -339,10 +321,9 @@ cmmLoadIndexW platform base off ty =
 
 -----------------------
 cmmULtWord, cmmUGeWord, cmmUGtWord, cmmUShrWord,
-  cmmSLtWord,
   cmmNeWord, cmmEqWord,
   cmmOrWord, cmmAndWord,
-  cmmSubWord, cmmAddWord, cmmMulWord, cmmQuotWord
+  cmmSubWord, cmmAddWord
   :: Platform -> CmmExpr -> CmmExpr -> CmmExpr
 cmmOrWord platform  e1 e2 = CmmMachOp (mo_wordOr platform)  [e1, e2]
 cmmAndWord platform e1 e2 = CmmMachOp (mo_wordAnd platform) [e1, e2]
@@ -351,18 +332,10 @@ cmmEqWord platform  e1 e2 = CmmMachOp (mo_wordEq platform)  [e1, e2]
 cmmULtWord platform e1 e2 = CmmMachOp (mo_wordULt platform) [e1, e2]
 cmmUGeWord platform e1 e2 = CmmMachOp (mo_wordUGe platform) [e1, e2]
 cmmUGtWord platform e1 e2 = CmmMachOp (mo_wordUGt platform) [e1, e2]
-cmmSLtWord platform e1 e2 = CmmMachOp (mo_wordSLt platform) [e1, e2]
 cmmUShrWord platform e1 e2 = CmmMachOp (mo_wordUShr platform) [e1, e2]
 cmmAddWord platform e1 e2 = CmmMachOp (mo_wordAdd platform) [e1, e2]
 cmmSubWord platform e1 e2 = CmmMachOp (mo_wordSub platform) [e1, e2]
-cmmMulWord platform e1 e2 = CmmMachOp (mo_wordMul platform) [e1, e2]
-cmmQuotWord platform e1 e2 = CmmMachOp (mo_wordUQuot platform) [e1, e2]
 
-cmmNegate :: Platform -> CmmExpr -> CmmExpr
-cmmNegate platform = \case
-   (CmmLit (CmmInt n rep))
-     -> CmmLit (CmmInt (-n) rep)
-   e -> CmmMachOp (MO_S_Neg (cmmExprWidth platform e)) [e]
 
 cmmToWord :: Platform -> CmmExpr -> CmmExpr
 cmmToWord platform e
@@ -392,14 +365,13 @@ cmmPointerMask platform = mkIntExpr platform (complement (tAG_MASK platform))
 
 -- Used to untag a possibly tagged pointer
 -- A static label need not be untagged
-cmmUntag, cmmIsTagged, cmmIsNotTagged, cmmConstrTag1 :: Platform -> CmmExpr -> CmmExpr
+cmmUntag, cmmIsTagged, cmmConstrTag1 :: Platform -> CmmExpr -> CmmExpr
 cmmUntag _ e@(CmmLit (CmmLabel _)) = e
 -- Default case
 cmmUntag platform e = cmmAndWord platform e (cmmPointerMask platform)
 
 -- Test if a closure pointer is untagged/tagged.
 cmmIsTagged platform e = cmmNeWord platform (cmmAndWord platform e (cmmTagMask platform)) (zeroExpr platform)
-cmmIsNotTagged platform e = cmmEqWord platform (cmmAndWord platform e (cmmTagMask platform)) (zeroExpr platform)
 
 -- Get constructor tag, but one based.
 cmmConstrTag1 platform e = cmmAndWord platform e (cmmTagMask platform)
@@ -569,10 +541,9 @@ blockTicks b = reverse $ foldBlockNodesF goStmt b []
 -- Access to common global registers
 
 baseExpr, spExpr, hpExpr, currentTSOExpr, currentNurseryExpr,
-  spLimExpr, hpLimExpr, cccsExpr, myCapabilityExpr :: Platform -> CmmExpr
+  hpLimExpr, cccsExpr, myCapabilityExpr :: Platform -> CmmExpr
 baseExpr           p = CmmReg $ baseReg           p
 spExpr             p = CmmReg $ spReg             p
-spLimExpr          p = CmmReg $ spLimReg          p
 hpExpr             p = CmmReg $ hpReg             p
 hpLimExpr          p = CmmReg $ hpLimReg          p
 currentTSOExpr     p = CmmReg $ currentTSOReg     p

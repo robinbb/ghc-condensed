@@ -91,17 +91,10 @@ module GHC.Data.Word64Map.Strict (
     , fromListWith
     , fromListWithKey
 
-    -- ** From Ascending Lists
-    , fromAscList
-    , fromAscListWith
-    , fromAscListWithKey
-    , fromDistinctAscList
-
     -- * Insertion
     , insert
     , insertWith
     , insertWithKey
-    , insertLookupWithKey
 
     -- * Deletion\/Update
     , delete
@@ -110,22 +103,16 @@ module GHC.Data.Word64Map.Strict (
     , update
     , updateWithKey
     , upsert
-    , updateLookupWithKey
     , alter
-    , alterF
 
     -- * Query
     -- ** Lookup
     , lookup
-    , (!?)
     , (!)
     , findWithDefault
     , member
     , notMember
     , lookupLT
-    , lookupGT
-    , lookupLE
-    , lookupGE
 
     -- ** Size
     , null
@@ -145,8 +132,6 @@ module GHC.Data.Word64Map.Strict (
     -- ** Difference
     , difference
     , (\\)
-    , differenceWith
-    , differenceWithKey
 
     -- ** Intersection
     , intersection
@@ -156,9 +141,6 @@ module GHC.Data.Word64Map.Strict (
     -- ** Disjoint
     , disjoint
 
-    -- ** Compose
-    , compose
-
     -- ** Universal combining function
     , mergeWithKey
 
@@ -166,15 +148,8 @@ module GHC.Data.Word64Map.Strict (
     -- ** Map
     , map
     , mapWithKey
-    , traverseWithKey
     , traverseWithKey_
-    , traverseMaybeWithKey
-    , mapAccum
-    , mapAccumWithKey
-    , mapAccumRWithKey
     , mapKeys
-    , mapKeysWith
-    , mapKeysMonotonic
 
     -- * Folds
     , foldr
@@ -186,7 +161,6 @@ module GHC.Data.Word64Map.Strict (
     -- ** Strict folds
     , foldr'
     , foldl'
-    , foldrWithKey'
     , foldlWithKey'
 
     -- * Conversion
@@ -210,40 +184,13 @@ module GHC.Data.Word64Map.Strict (
     , partition
     , partitionWithKey
 
-    , takeWhileAntitone
-    , dropWhileAntitone
-    , spanAntitone
-
     , mapMaybe
     , mapMaybeWithKey
-    , mapEither
-    , mapEitherWithKey
 
     , split
-    , splitLookup
-    , splitRoot
-
-    -- * Submap
-    , isSubmapOf, isSubmapOfBy
-    , isProperSubmapOf, isProperSubmapOfBy
 
     -- * Min\/Max
     , lookupMin
-    , lookupMax
-    , findMin
-    , findMax
-    , deleteMin
-    , deleteMax
-    , deleteFindMin
-    , deleteFindMax
-    , updateMin
-    , updateMax
-    , updateMinWithKey
-    , updateMaxWithKey
-    , minView
-    , maxView
-    , minViewWithKey
-    , maxViewWithKey
     ) where
 
 import GHC.Data.Word64Map.Strict.Internal

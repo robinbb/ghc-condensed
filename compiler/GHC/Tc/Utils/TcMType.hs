@@ -18,7 +18,6 @@ module GHC.Tc.Utils.TcMType (
   newFlexiTyVar,
   newNamedFlexiTyVar,
   newFlexiTyVarTy,              -- Kind -> TcM TcType
-  newFlexiTyVarTys,             -- Int -> Kind -> TcM [TcType]
   newOpenFlexiTyVar, newOpenFlexiTyVarTy, newOpenTypeKind,
   newOpenFlexiFRRTyVarTy,
   newMetaKindVar, newMetaKindVars,
@@ -40,7 +39,7 @@ module GHC.Tc.Utils.TcMType (
   emitWantedEqs, emitNewExprHole,
   newTcEvBinds, newNoTcEvBinds, addTcEvBind,
 
-  newCoercionHole, fillCoercionHole, isFilledCoercionHole,
+  newCoercionHole, fillCoercionHole,
   checkCoercionHole,
 
   newImplication,
@@ -49,17 +48,16 @@ module GHC.Tc.Utils.TcMType (
   -- Instantiation
   newMetaTyVars, newMetaTyVarX, newMetaTyVarsX,
   newMetaTyVarTyVarX,
-  newTyVarTyVar, cloneTyVarTyVar,
-  newPatTyVar, newSkolemTyVar, newWildCardX,
+  newPatTyVar, newSkolemTyVar,
 
   --------------------------------
   -- Expected types
   ExpType(..), ExpSigmaType, ExpRhoType,
   mkCheckExpType, newInferExpType, newInferExpTypeFRR,
-  runInfer, runInferRho, runInferSigma, runInferKind, runInferRhoFRR, runInferSigmaFRR,
+  runInfer, runInferRho, runInferKind, runInferRhoFRR, runInferSigmaFRR,
   readExpType, readExpType_maybe, readScaledExpType,
   expTypeToType, scaledExpTypeToType, adjustExpTypeForCaseBranches,
-  checkingExpType_maybe, checkingExpType,
+  checkingExpType_maybe,
   inferResultToType, ensureMonoType, promoteTcType,
 
   --------------------------------
@@ -516,13 +514,6 @@ See also Note [TcLevel of ExpType] above, and
 Note [fillInferResult] in GHC.Tc.Utils.Unify.
 -}
 
--- | Infer a type using a fresh ExpType
--- See also Note [ExpType] in "GHC.Tc.Utils.TcMType"
---
--- Use 'runInferFRR' if you require the type to have a fixed
--- runtime representation.
-runInferSigma :: (ExpSigmaType -> TcM a) -> TcM (a, TcSigmaType)
-runInferSigma = runInfer IIF_Sigma IFRR_Any
 
 runInferRho :: (ExpRhoType -> TcM a) -> TcM (a, TcRhoType)
 runInferRho = runInfer IIF_DeepRho IFRR_Any
@@ -747,29 +738,6 @@ newSkolemTyVar skol_info name kind
   = do { lvl <- getTcLevel
        ; return (mkTcTyVar name kind (SkolemTv skol_info lvl False)) }
 
-newTyVarTyVar :: Name -> Kind -> TcM TcTyVar
--- See Note [TyVarTv]
--- Does not clone a fresh unique
-newTyVarTyVar name kind
-  = do { details <- newMetaDetails TyVarTv
-       ; let tyvar = mkTcTyVar name kind details
-       ; traceTc "newTyVarTyVar" (ppr tyvar)
-       ; return tyvar }
-
-cloneTyVarTyVar :: Name -> Kind -> TcM TcTyVar
--- See Note [TyVarTv]
--- Clones a fresh unique
-cloneTyVarTyVar name kind
-  = do { details <- newMetaDetails TyVarTv
-       ; uniq <- newUnique
-       ; let name' = name `setNameUnique` uniq
-             tyvar = mkTcTyVar name' kind details
-         -- Don't use cloneMetaTyVar, which makes a SystemName
-         -- We want to keep the original more user-friendly Name
-         -- In practical terms that means that in error messages,
-         -- when the Name is tidied we get 'a' rather than 'a0'
-       ; traceTc "cloneTyVarTyVar" (ppr tyvar)
-       ; return tyvar }
 
 -- | Create a new metavariable, of the given kind, which can only be unified
 -- with a concrete type.
@@ -940,8 +908,6 @@ newFlexiTyVarTy kind = do
     tc_tyvar <- newFlexiTyVar kind
     return (mkTyVarTy tc_tyvar)
 
-newFlexiTyVarTys :: Int -> Kind -> TcM [TcType]
-newFlexiTyVarTys n kind = replicateM n (newFlexiTyVarTy kind)
 
 newOpenTypeKind :: TcM TcKind
 newOpenTypeKind
@@ -1001,10 +967,6 @@ newMetaTyVarTyVarX :: Subst -> TyVar -> TcM (Subst, TcTyVar)
 -- Just like newMetaTyVarX, but make a TyVarTv
 newMetaTyVarTyVarX = new_meta_tv_x TyVarTv
 
-newWildCardX :: Subst -> TyVar -> TcM (Subst, TcTyVar)
-newWildCardX subst tv
-  = do { new_tv <- newAnonMetaTyVar TauTv (substTy subst (tyVarKind tv))
-       ; return (extendTvSubstWithClone subst tv new_tv, new_tv) }
 
 new_meta_tv_x :: MetaInfo -> Subst -> TyVar -> TcM (Subst, TcTyVar)
 new_meta_tv_x info subst tv

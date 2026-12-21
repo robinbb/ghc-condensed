@@ -24,7 +24,6 @@
 
 module GHC.StgToJS.Rts.Rts
   ( rts
-  , assignRegs
   )
 where
 
@@ -291,26 +290,6 @@ loadRegs = mconcat <$> mapM mkLoad [1..32]
 -- | Assign registers R1 ... Rn in descending order, that is assign Rn first.
 -- This function uses the 'hdLoads' array to construct functions which set
 -- the registers.
-
--- | JS payload which defines an array of function symbols that set N registers
--- from M parameters. For example, h$l4 compiles to:
--- @
---    function h$l4(x1, x2, x3, x4) {
---      h$r4 = x1;
---      h$r3 = x2;
---      h$r2 = x3;
---      h$r1 = x4;
---    };
--- @
-assignRegs :: StgToJSConfig -> [JStgExpr] -> JStgStat
-assignRegs _ [] = mempty
-assignRegs s xs
-  | l <= 32 && not (csInlineLoadRegs s)
-      = ApplStat (ValExpr (JVar $ hdLoads ! l)) (reverse xs)
-  | otherwise = mconcat . reverse $
-      zipWith (\r ex -> toJExpr r |= ex) (take l regsFromR1) xs
-  where
-    l = length xs
 
 
 -- | JS payload to declare return variables.

@@ -19,7 +19,7 @@ module GHC.Types.Id.Make (
         mkFCallId,
 
         wrapNewTypeBody, wrapFamInstBody,
-        DataConBoxer(..), vanillaDataConBoxer,
+        DataConBoxer(..),
         mkDataConRep, mkDataConWorkId,
         DataConBangOpts (..), BangOpts (..),
 
@@ -687,9 +687,6 @@ newtype DataConBoxer = DCB ([Type] -> [Var] -> UniqSM ([Var], [CoreBind]))
                        -- Bind these src-level vars, returning the
                        -- rep-level vars to bind in the pattern
 
-vanillaDataConBoxer :: DataConBoxer
--- No transformation on arguments needed
-vanillaDataConBoxer = DCB (\_tys args -> return (args, []))
 
 {-
 Note [Inline partially-applied constructor wrappers]
@@ -1570,7 +1567,6 @@ shouldUnpackArgTy platform bang_opts prag fam_envs arg_ty
     -- (Product types, we do. Empty types are weeded out by unpackable_type_datacons.)
     is_sum (_:_:_) = True
     is_sum _       = False
-
 
 
 unpackable_type_datacons :: Type -> Maybe [DataCon]

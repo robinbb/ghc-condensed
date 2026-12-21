@@ -4,7 +4,6 @@
 -}
 
 
-
 module GHC.Iface.Syntax (
         module GHC.Iface.Type,
 
@@ -25,7 +24,6 @@ module GHC.Iface.Syntax (
         IfaceCompleteMatch(..),
         IfaceLFInfo(..), IfaceTopBndrInfo(..),
         IfaceImport(..),
-        ifImpModule,
         ImpIfaceList(..), IfaceExport,
 
         -- * Binding names
@@ -38,7 +36,7 @@ module GHC.Iface.Syntax (
         fromIfaceWarnings,
         fromIfaceWarningTxt,
         -- Free Names
-        freeNamesIfDecl, freeNamesIfRule, freeNamesIfFamInst,
+        freeNamesIfDecl, freeNamesIfRule,
         freeNamesIfConDecls,
 
         -- Pretty printing
@@ -135,9 +133,6 @@ data ImpIfaceList
   | ImpIfaceEverythingBut ![Name]
   | ImpIfaceDependOnly -- ^ see 'GHC.Tc.Types.ImpUserDependOnly'
 
--- | Extract the imported module from an IfaceImport
-ifImpModule :: IfaceImport -> Module
-ifImpModule (IfaceImport declSpec _) = is_mod declSpec
 
 instance Binary IfaceImport where
   put_ bh (IfaceImport declSpec ifaceList) = do
@@ -2230,11 +2225,6 @@ freeNamesIfRule (IfaceRule { ifRuleBndrs = bs, ifRuleHead = f
     fnList freeNamesIfExpr es &&&
     freeNamesIfExpr rhs
 
-freeNamesIfFamInst :: IfaceFamInst -> NameSet
-freeNamesIfFamInst (IfaceFamInst { ifFamInstFam = famName
-                                 , ifFamInstAxiom = axName })
-  = unitNameSet famName &&&
-    unitNameSet axName
 
 freeNamesIfaceTyConParent :: IfaceTyConParent -> NameSet
 freeNamesIfaceTyConParent IfNoParent = emptyNameSet

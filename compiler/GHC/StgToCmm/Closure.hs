@@ -26,7 +26,7 @@ module GHC.StgToCmm.Closure (
         mkApLFInfo, importedIdLFInfo, mkLFArgument, mkLFLetNoEscape,
         mkLFStringLit,
         lfDynTag,
-        isLFThunk, isLFReEntrant, lfUpdatable,
+        isLFThunk, lfUpdatable,
 
         -- * Used by other modules
         CgLoc(..), CallMethod(..),
@@ -49,15 +49,13 @@ module GHC.StgToCmm.Closure (
         -- ** Predicates
         -- These are really just functions on LambdaFormInfo
         closureUpdReqd,
-        closureReEntrant, closureFunInfo,
-        isToplevClosure,
+        closureFunInfo,
 
         blackHoleOnEntry,  -- Needs LambdaFormInfo and SMRep
         isStaticClosure,   -- Needs SMPre
 
         -- * InfoTables
         mkDataConInfoTable,
-        cafBlackHoleInfoTable,
         indStaticInfoTable,
         staticClosureNeedsLink,
         mkClosureInfoTableLabel
@@ -346,9 +344,6 @@ isLFThunk :: LambdaFormInfo -> Bool
 isLFThunk (LFThunk {})  = True
 isLFThunk _ = False
 
-isLFReEntrant :: LambdaFormInfo -> Bool
-isLFReEntrant (LFReEntrant {}) = True
-isLFReEntrant _                = False
 
 -----------------------------------------------------------------------------
 --                Choosing SM reps
@@ -800,9 +795,6 @@ lfUpdatable :: LambdaFormInfo -> Bool
 lfUpdatable (LFThunk _ _ upd _ _)  = upd
 lfUpdatable _ = False
 
-closureReEntrant :: ClosureInfo -> Bool
-closureReEntrant (ClosureInfo { closureLFInfo = LFReEntrant {} }) = True
-closureReEntrant _ = False
 
 closureFunInfo :: ClosureInfo -> Maybe (RepArity, ArgDescr)
 closureFunInfo (ClosureInfo { closureLFInfo = lf_info }) = lfFunInfo lf_info
@@ -815,12 +807,6 @@ funTag :: Platform -> ClosureInfo -> DynTag
 funTag platform (ClosureInfo { closureLFInfo = lf_info })
     = lfDynTag platform lf_info
 
-isToplevClosure :: ClosureInfo -> Bool
-isToplevClosure (ClosureInfo { closureLFInfo = lf_info })
-  = case lf_info of
-      LFReEntrant TopLevel _ _ _ -> True
-      LFThunk TopLevel _ _ _ _   -> True
-      _other                     -> False
 
 --------------------------------------
 --   Label generation
@@ -952,13 +938,6 @@ mkDataConInfoTable profile data_con mn is_static ptr_wds nonptr_wds
 -- We need a black-hole closure info to pass to @allocDynClosure@ when we
 -- want to allocate the black hole on entry to a CAF.
 
-cafBlackHoleInfoTable :: CmmInfoTable
-cafBlackHoleInfoTable
-  = CmmInfoTable { cit_lbl  = mkCAFBlackHoleInfoTableLabel
-                 , cit_rep  = blackHoleRep
-                 , cit_prof = NoProfilingInfo
-                 , cit_srt  = Nothing
-                 , cit_clo  = Nothing }
 
 indStaticInfoTable :: CmmInfoTable
 indStaticInfoTable

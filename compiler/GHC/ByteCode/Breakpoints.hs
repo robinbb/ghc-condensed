@@ -24,8 +24,7 @@ module GHC.ByteCode.Breakpoints
   , getInternalBreak
 
     -- ** Source-level information operations
-  , getBreakLoc, getBreakVars, getBreakDecls, getBreakCCS
-  , getBreakSourceId, getBreakSourceMod
+  , getBreakLoc, getBreakVars, getBreakDecls, getBreakSourceId, getBreakSourceMod
 
     -- * Utils
   , seqInternalModBreaks
@@ -37,7 +36,6 @@ import GHC.Prelude
 import GHC.Types.SrcLoc
 import GHC.Types.Name.Occurrence
 import Control.DeepSeq
-import qualified Data.ByteString.Short as SBS
 import Data.IntMap.Strict (IntMap)
 import qualified Data.IntMap.Strict as IM
 
@@ -236,9 +234,6 @@ getBreakVars = getBreakXXX modBreaks_vars
 getBreakDecls :: (Module -> IO ModBreaks) -> InternalBreakpointId -> InternalModBreaks -> IO [String]
 getBreakDecls = getBreakXXX modBreaks_decls
 
--- | Get the cost centre info for this breakpoint
-getBreakCCS :: (Module -> IO ModBreaks) -> InternalBreakpointId -> InternalModBreaks -> IO (SBS.ShortByteString, SBS.ShortByteString)
-getBreakCCS = getBreakXXX modBreaks_ccs
 
 -- | Internal utility to access a ModBreaks field at a particular breakpoint index
 --

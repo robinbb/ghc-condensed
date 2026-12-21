@@ -11,7 +11,6 @@
 -- ----------------------------------------------------------------------------
 
 module GHC.Utils.Fingerprint (
-        readHexFingerprint,
         fingerprintByteString,
         -- * Re-exported from GHC.Fingerprint
         Fingerprint(..), fingerprint0,
@@ -26,19 +25,12 @@ import GHC.Prelude.Basic
 
 import Foreign
 import GHC.IO
-import Numeric          ( readHex )
 
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Unsafe as BS
 
 import GHC.Fingerprint
 
--- useful for parsing the output of 'md5sum', should we want to do that.
-readHexFingerprint :: String -> Fingerprint
-readHexFingerprint s = Fingerprint w1 w2
- where (s1,s2) = splitAt 16 s
-       w1 = case readHex s1 of { [(w1',"")] -> w1'; _ -> error "readHexFingerprint: unexpected value" }
-       w2 = case readHex (take 16 s2) of { [(w2',"")] -> w2'; _ -> error "readHexFingerprint: unexpected value" }
 
 fingerprintByteString :: BS.ByteString -> Fingerprint
 fingerprintByteString bs = unsafeDupablePerformIO $

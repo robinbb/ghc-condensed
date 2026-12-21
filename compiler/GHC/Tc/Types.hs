@@ -53,7 +53,7 @@ module GHC.Tc.Types(
 
         -- Template Haskell
         ThLevel(..), SpliceType(..), SpliceOrBracket(..), PendingStuff(..),
-        topLevel, topAnnLevel, topSpliceLevel,
+        topLevel,
         ThLevelIndex,
         topLevelIndex,
 
@@ -84,8 +84,6 @@ module GHC.Tc.Types(
 
         runningTcMPlugins,
         tcMPluginsRunActions,
-        tcMPluginsPostTcActions,
-        tcMPluginsShutdownActions,
 
         -- Constraint solver plugins
         TcPlugin(..),
@@ -99,7 +97,7 @@ module GHC.Tc.Types(
         FillDefaulting,
 
         -- Role annotations
-        RoleAnnotEnv, emptyRoleAnnotEnv, mkRoleAnnotEnv,
+        RoleAnnotEnv, mkRoleAnnotEnv,
         lookupRoleAnnot, getRoleAnnots,
 
         -- Linting
@@ -751,7 +749,6 @@ bootExports boot =
       in availsToNameSet exports
 
 
-
 {- Note [Tracking unused binding and imports]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 We gather three sorts of usage information
@@ -1140,8 +1137,6 @@ mkRoleAnnotEnv role_annot_decls
        -- Some of the role annots will be unbound;
        -- we don't wish to include these
 
-emptyRoleAnnotEnv :: RoleAnnotEnv
-emptyRoleAnnotEnv = emptyNameEnv
 
 lookupRoleAnnot :: RoleAnnotEnv -> Name -> Maybe (LRoleAnnotDecl GhcRn)
 lookupRoleAnnot = lookupNameEnv
@@ -1271,10 +1266,6 @@ emptyRunningTcMPlugins =
 
 tcMPluginsRunActions :: RunningTcMPlugins -> TcMPluginsRun
 tcMPluginsRunActions = rtcmp_run
-tcMPluginsPostTcActions :: RunningTcMPlugins -> TcMPluginsPostTc
-tcMPluginsPostTcActions = rtcmp_post_tc
-tcMPluginsShutdownActions :: RunningTcMPlugins -> TcMPluginsShutdown
-tcMPluginsShutdownActions = rtcmp_shutdown
 
 -- | Retrieve the 'TcM' plugins from a 'TcMPluginsState'.
 --

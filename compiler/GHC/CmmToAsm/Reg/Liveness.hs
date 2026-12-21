@@ -17,14 +17,13 @@ module GHC.CmmToAsm.Reg.Liveness (
         LiveInfo (..),
         LiveBasicBlock,
 
-        mapBlockTop,    mapBlockTopM,   mapSCCM,
-        mapGenBlockTop, mapGenBlockTopM,
+        mapBlockTopM,   mapSCCM,
+        mapGenBlockTopM,
         mapLiveCmmDecl, pprLiveCmmDecl,
         stripLive,
         stripLiveBlock,
         slurpConflicts,
         slurpReloadCoalesce,
-        eraseDeltasLive,
         patchEraseLive,
         patchRegsLiveInstr,
         reverseBlocksInTops,
@@ -264,18 +263,6 @@ instance OutputableP Platform LiveInfo where
         $$ text "# liveSlotsOnEntry = " <> ppr liveSlotsOnEntry
 
 
-
-
--- | map a function across all the basic blocks in this code
---
-mapBlockTop
-        :: (LiveBasicBlock instr -> LiveBasicBlock instr)
-        -> LiveCmmDecl statics instr -> LiveCmmDecl statics instr
-
-mapBlockTop f cmm
-        = evalState (mapBlockTopM (\x -> return $ f x) cmm) ()
-
-
 -- | map a function across all the basic blocks in this code (monadic version)
 --
 mapBlockTopM
@@ -298,15 +285,6 @@ mapSCCM f (AcyclicSCC x)
 mapSCCM f (CyclicSCC xs)
  = do   xs'     <- mapM f xs
         return  $ CyclicSCC xs'
-
-
--- map a function across all the basic blocks in this code
-mapGenBlockTop
-        :: (GenBasicBlock             i -> GenBasicBlock            i)
-        -> (GenCmmDecl d h (ListGraph i) -> GenCmmDecl d h (ListGraph i))
-
-mapGenBlockTop f cmm
-        = evalState (mapGenBlockTopM (\x -> return $ f x) cmm) ()
 
 
 -- | map a function across all the basic blocks in this code (monadic version)
@@ -586,19 +564,6 @@ stripLiveBlock config (BasicBlock i lis)
 
 
 -- | Erase Delta instructions.
-
-eraseDeltasLive
-        :: Instruction instr
-        => LiveCmmDecl statics instr
-        -> LiveCmmDecl statics instr
-
-eraseDeltasLive cmm
-        = mapBlockTop eraseBlock cmm
- where
-        eraseBlock (BasicBlock id' lis)
-                = BasicBlock id'
-                $ filter (\(LiveInstr i _) -> not $ isJust $ takeDeltaInstr i)
-                $ lis
 
 
 -- | Patch the registers in this code according to this register mapping.
@@ -926,7 +891,6 @@ livenessSCCs platform blockmap done
               where a' = mapToList a
                     b' = mapToList b
                     -- See Note [Unique Determinism and code generation]
-
 
 
 -- | Annotate a basic block with register liveness information.

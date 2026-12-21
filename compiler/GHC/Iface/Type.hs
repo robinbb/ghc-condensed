@@ -35,7 +35,7 @@ module GHC.Iface.Type (
         mkIfaceTyConKind,
         ifaceForAllSpecToBndrs, ifaceForAllSpecToBndr,
 
-        ifForAllBndrVar, ifForAllBndrName, ifaceBndrName,
+        ifaceBndrName,
         ifTyConBinderVar, ifTyConBinderName,
 
         -- Binary utilities
@@ -64,10 +64,9 @@ module GHC.Iface.Type (
 
         suppressIfaceInvisibles,
         visibleTypeVarOccurencies,
-        stripIfaceInvisVars,
         stripInvisArgs,
 
-        mkIfaceTySubst, substIfaceTyVar, substIfaceAppArgs, inDomIfaceTySubst,
+        mkIfaceTySubst, substIfaceTyVar, substIfaceAppArgs,
 
         many_ty, pprTypeArrow
     ) where
@@ -99,7 +98,6 @@ import GHC.Utils.Misc
 import GHC.Utils.Panic
 import {-# SOURCE #-} GHC.Tc.Utils.TcType ( isMetaTyVar, isTyConableTyVar )
 
-import Data.Maybe (isJust)
 import Data.Proxy
 import qualified Data.Semigroup as Semi
 import Data.Word (Word8)
@@ -729,18 +727,6 @@ suppressIfaceInvisibles
       is_inferred_bndr = isInferredTyConBinder . fst
       is_invisible_bndr = isInvisibleTyConBinder . fst
 
-stripIfaceInvisVars :: PrintExplicitKinds -> [IfaceTyConBinder] -> [IfaceTyConBinder]
-stripIfaceInvisVars (PrintExplicitKinds True)  tyvars = tyvars
-stripIfaceInvisVars (PrintExplicitKinds False) tyvars
-  = filterOut isInvisibleTyConBinder tyvars
-
--- | Extract an 'IfaceBndr' from an 'IfaceForAllBndr'.
-ifForAllBndrVar :: IfaceForAllBndr -> IfaceBndr
-ifForAllBndrVar = binderVar
-
--- | Extract the variable name from an 'IfaceForAllBndr'.
-ifForAllBndrName :: IfaceForAllBndr -> IfLclName
-ifForAllBndrName fab = ifaceBndrName (ifForAllBndrVar fab)
 
 -- | Extract an 'IfaceBndr' from an 'IfaceTyConBinder'.
 ifTyConBinderVar :: IfaceTyConBinder -> IfaceBndr
@@ -802,9 +788,6 @@ mkIfaceTySubst :: [(IfLclName,IfaceType)] -> IfaceTySubst
 -- See Note [Substitution on IfaceType]
 mkIfaceTySubst eq_spec = mkFsEnv (map (first ifLclNameFS) eq_spec)
 
-inDomIfaceTySubst :: IfaceTySubst -> IfaceTvBndr -> Bool
--- See Note [Substitution on IfaceType]
-inDomIfaceTySubst subst (fs, _) = isJust (lookupFsEnv subst (ifLclNameFS fs))
 
 substIfaceType :: IfaceTySubst -> IfaceType -> IfaceType
 -- See Note [Substitution on IfaceType]
@@ -2340,7 +2323,6 @@ instance Binary IfaceAppArgs where
 --  instance (Eq a, Eq b, Eq c, Eq d, Eq e, Eq f, Eq g, Eq h, Eq i,
 --            Eq j, Eq k, Eq l) =>
 --           Eq (a, b, c, d, e, f, g, h, i, j, k, l)
-
 
 
 -- | Prints "(C a, D b) =>", including the arrow.

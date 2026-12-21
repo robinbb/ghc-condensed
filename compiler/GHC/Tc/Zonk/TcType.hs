@@ -22,8 +22,7 @@ module GHC.Tc.Zonk.TcType
   , zonkCo
 
     -- *** FreeVars
-  , zonkTcTypeAndFV, zonkTyCoVarsAndFV, zonkTyCoVarsAndFVList
-  , zonkDTyCoVarSetAndFV
+  , zonkTyCoVarsAndFV, zonkTyCoVarsAndFVList
 
     -- ** Zonking 'CoVar's and 'Id's
   , zonkId, zonkCoVar, zonkTyCoVar, zonkTyCoVarKind, zonkTyCoVarBndrKind
@@ -38,7 +37,7 @@ module GHC.Tc.Zonk.TcType
   , zonkCoHoleSet, zonkCtCoHoleSet, zonkCtEvCoHoleSet
 
     -- * Coercion holes
-  , isFilledCoercionHole, unpackCoercionHole, unpackCoercionHole_maybe
+  , unpackCoercionHole_maybe
 
     -- * Tidying
   , tcInitTidyEnv, tcInitOpenTidyEnv
@@ -46,8 +45,7 @@ module GHC.Tc.Zonk.TcType
 
     -- ** Zonk & tidy
   , zonkTidyTcType, zonkTidyTcTypes, zonkTidyHsCtxt
-  , zonkTidyOrigin, zonkTidyOrigins
-  , zonkTidyFRRInfos
+  , zonkTidyOrigin, zonkTidyFRRInfos
 
     -- * Writing to metavariables
   , writeMetaTyVar, writeMetaTyVarRef
@@ -96,7 +94,6 @@ import GHC.Data.Pair
 import GHC.IORef (readIORef)
 
 import Data.Semigroup
-import Data.Maybe
 
 {- *********************************************************************
 *                                                                      *
@@ -304,15 +301,6 @@ zonkInvisTVBinder (Bndr tv spec) = do { tv' <- zonkTcTyVarToTcTyVar tv
 *                                                                      *
 ********************************************************************* -}
 
-zonkTcTypeAndFV :: TcType -> ZonkM DTyCoVarSet
--- Zonk a type and take its free variables
--- With kind polymorphism it can be essential to zonk *first*
--- so that we find the right set of free variables.  Eg
---    forall k1. forall (a:k2). a
--- where k2:=k1 is in the substitution.  We don't want
--- k2 to look free in this type!
-zonkTcTypeAndFV ty
-  = tyCoVarsOfTypeDSet <$> zonkTcType ty
 
 zonkTyCoVar :: TyCoVar -> ZonkM TcType
 -- Works on TyVars and TcTyVars
@@ -332,9 +320,6 @@ zonkTyCoVarsAndFV tycovars
   -- the ordering by turning it into a nondeterministic set and the order
   -- of zonking doesn't matter for determinism.
 
-zonkDTyCoVarSetAndFV :: DTyCoVarSet -> ZonkM DTyCoVarSet
-zonkDTyCoVarSetAndFV tycovars
-  = mkDVarSet <$> (zonkTyCoVarsAndFVList $ dVarSetElems tycovars)
 
 -- Takes a list of TyCoVars, zonks them and returns a
 -- deterministically ordered list of their free variables.
@@ -619,19 +604,6 @@ instance Monoid UnfilledCoercionHoleMonoid where
 ************************************************************************
 -}
 
--- | Is a coercion hole filled in?
-isFilledCoercionHole :: CoercionHole -> ZonkM Bool
-isFilledCoercionHole (CH { ch_ref = ref })
-  = isJust <$> readTcRef ref
-
--- | Retrieve the contents of a coercion hole. Panics if the hole
--- is unfilled
-unpackCoercionHole :: CoercionHole -> ZonkM Coercion
-unpackCoercionHole hole
-  = do { contents <- unpackCoercionHole_maybe hole
-       ; case contents of
-           Just (CPH { cph_co = co }) -> return co
-           Nothing -> pprPanic "Unfilled coercion hole" (ppr hole) }
 
 -- | Retrieve the contents of a coercion hole, if it is filled
 unpackCoercionHole_maybe :: CoercionHole -> ZonkM (Maybe CoercionPlusHoles)
@@ -727,8 +699,6 @@ zonkTidyOrigin env (WantedSuperclassOrigin pty orig)
        ; return (env2, WantedSuperclassOrigin pty' orig') }
 zonkTidyOrigin env orig = return (env, orig)
 
-zonkTidyOrigins :: TidyEnv -> [CtOrigin] -> ZonkM (TidyEnv, [CtOrigin])
-zonkTidyOrigins = mapAccumLM zonkTidyOrigin
 
 zonkTidyFRRInfos :: TidyEnv
                  -> [FixedRuntimeRepErrorInfo]
@@ -842,4 +812,3 @@ zonkExpType env (Infer ir@(IR { ir_ref = ref }))
             Nothing -> pprPanic "zonkTidyHsCtxt PatSigErrCtxt" (ppr ir)
             Just ty -> do { (env', ty') <- zonkTidyTcType env ty
                           ; return (env', Check ty') } }
-

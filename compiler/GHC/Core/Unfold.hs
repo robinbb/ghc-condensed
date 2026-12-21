@@ -16,7 +16,6 @@ find, unsurprisingly, a Core expression.
 -}
 
 
-
 module GHC.Core.Unfold (
         Unfolding, UnfoldingGuidance,   -- Abstract types
 
@@ -28,7 +27,7 @@ module GHC.Core.Unfold (
         UnfoldingOpts (..), defaultUnfoldingOpts,
         updateCreationThreshold, updateUseThreshold,
         updateFunAppDiscount, updateDictDiscount,
-        updateVeryAggressive, updateCaseScaling,
+        updateCaseScaling,
         updateCaseThreshold, updateReportPrefix,
 
         inlineBoringOk, calcUnfoldingGuidance,
@@ -138,9 +137,6 @@ updateFunAppDiscount n opts = opts { unfoldingFunAppDiscount = n }
 
 updateDictDiscount :: Int -> UnfoldingOpts -> UnfoldingOpts
 updateDictDiscount n opts = opts { unfoldingDictDiscount = n }
-
-updateVeryAggressive :: Bool -> UnfoldingOpts -> UnfoldingOpts
-updateVeryAggressive n opts = opts { unfoldingVeryAggressive = n }
 
 
 updateCaseThreshold :: Int -> UnfoldingOpts -> UnfoldingOpts

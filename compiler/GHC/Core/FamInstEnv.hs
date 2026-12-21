@@ -4,12 +4,12 @@
 
 module GHC.Core.FamInstEnv (
         FamInst(..), FamFlavor(..), famInstAxiom, famInstTyCon, famInstRHS,
-        famInstsRepTyCons, famInstRepTyCon_maybe, dataFamInstRepTyCon,
+        famInstsRepTyCons, dataFamInstRepTyCon,
         pprFamInst, pprFamInsts, orphNamesOfFamInst,
         mkImportedFamInst, mkLocalFamInst,
 
         FamInstEnvs, FamInstEnv, emptyFamInstEnv, emptyFamInstEnvs,
-        unionFamInstEnv, extendFamInstEnv, extendFamInstEnvList,
+        extendFamInstEnv, extendFamInstEnvList,
         famInstEnvElts, famInstEnvSize, familyInstances, familyNameInstances,
 
         -- * CoAxioms
@@ -199,12 +199,6 @@ famInstTyCon = coAxiomTyCon . famInstAxiom
 famInstsRepTyCons :: [FamInst] -> [TyCon]
 famInstsRepTyCons fis = [tc | FamInst { fi_flavor = DataFamilyInst tc } <- fis]
 
--- Extracts the TyCon for this *data* (or newtype) instance
-famInstRepTyCon_maybe :: FamInst -> Maybe TyCon
-famInstRepTyCon_maybe fi
-  = case fi_flavor fi of
-       DataFamilyInst tycon -> Just tycon
-       SynFamilyInst        -> Nothing
 
 dataFamInstRepTyCon :: FamInst -> TyCon
 dataFamInstRepTyCon fi
@@ -451,9 +445,6 @@ familyNameInstances (pkg_fie, home_fie) fam_nm
     get :: FamInstEnv -> [FamInst]
     get (FamIE _ env) = lookupRM [RML_KnownTc fam_nm] env
 
--- | Makes no particular effort to detect conflicts.
-unionFamInstEnv :: FamInstEnv -> FamInstEnv -> FamInstEnv
-unionFamInstEnv (FamIE sa a) (FamIE sb b) = FamIE (sa + sb) (a `unionRM` b)
 
 extendFamInstEnvList :: FamInstEnv -> [FamInst] -> FamInstEnv
 extendFamInstEnvList inst_env fis = foldl' extendFamInstEnv inst_env fis

@@ -145,9 +145,6 @@ lookupInfo env (StgVarArg var)
 lookupInfo _ (StgLitArg {})
   = TagEPT
 
-isDunnoSig :: TagSig -> Bool
-isDunnoSig (TagVal TagDunno) = True
-isDunnoSig _                 = False
 
 -- | Extend the tag environment.
 extendSigEnv :: TagEnv p -> [(Id,TagSig)] -> TagEnv p

@@ -8,19 +8,18 @@ module GHC.Tc.Utils.Env(
 
         -- Instance environment, and InstInfo type
         InstInfo(..), iDFunId, pprInstInfoDetails,
-        simpleInstInfoClsTy, simpleInstInfoTy, simpleInstInfoTyCon,
         InstBindings(..),
 
         -- Global environment
         tcExtendGlobalEnv, tcExtendTyConEnv,
         tcExtendGlobalEnvImplicit, syncTypeEnvKnotVars,
         tcExtendGlobalValEnv, tcTyThBinders,
-        tcLookupLocatedGlobal, tcLookupGlobal, tcLookupGlobalOnly,
+        tcLookupGlobal, tcLookupGlobalOnly,
         tcLookupTyCon, tcLookupClass,
         tcLookupDataCon, tcLookupPatSyn, tcLookupConLike,
         tcLookupRecSelParent,
-        tcLookupLocatedGlobalId, tcLookupLocatedTyCon,
-        tcLookupLocatedClass, tcLookupAxiom,
+        tcLookupLocatedTyCon,
+        tcLookupLocatedClass,
         tcLookupImported_maybe,
         lookupGlobal, lookupGlobal_maybe, lookupKnownKeyGlobal,
         addTypecheckedBinds, addEvBinds, addTopEvBinds,
@@ -30,7 +29,7 @@ module GHC.Tc.Utils.Env(
         tcLookupKnownKeyClass, tcLookupKnownKeyId,
         tcLookupKnownOccTyCon, tcLookupKnownOccClass,
         tcLookupKnownOccDataCon, tcLookupKnownOccId,
-        rnLookupKnownKeyName, rnLookupKnownKeyRdr, getKnownKeySource,
+        getKnownKeySource,
 
         -- Local environment
         tcExtendKindEnv, tcExtendKindEnvList,
@@ -40,12 +39,11 @@ module GHC.Tc.Utils.Env(
         tcExtendBinderStack, tcExtendLocalTypeEnv,
         isTypeClosedLetBndr,
 
-        tcLookup, tcLookupLocated, tcLookupLocalIds,
+        tcLookup, tcLookupLocalIds,
         tcLookupId, tcLookupIdMaybe, tcLookupTyVar,
         tcLookupTcTyCon,
         tcLookupLcl_maybe,
-        getInLocalScope,
-        wrongThingErr, pprBinders,
+        wrongThingErr,
 
         tcAddDataFamConPlaceholders, tcAddPatSynPlaceholders, tcAddKindSigPlaceholders,
         getTypeSigNames,
@@ -55,14 +53,13 @@ module GHC.Tc.Utils.Env(
         tcLookupInstance, tcGetInstEnvs,
 
         -- Rules
-        tcExtendRules,
 
         -- Defaults
         tcGetDefaultTys,
 
         -- Template Haskell stuff
         LevelCheckReason(..),
-        tcMetaTy, tcMetaKnownOccTy,
+        tcMetaKnownOccTy,
         thLevelIndex, isBrackLevel,
 
         -- New Ids
@@ -105,7 +102,6 @@ import GHC.Core.ConLike
 import GHC.Core.TyCon
 import GHC.Core.TyCo.Rep
 import GHC.Core.Type
-import GHC.Core.Coercion.Axiom
 import GHC.Core.Class
 
 
@@ -255,11 +251,6 @@ span of the Name.
 -}
 
 
-tcLookupLocatedGlobal :: LocatedA Name -> TcM TyThing
--- c.f. GHC.IfaceToCore.tcIfaceGlobal
-tcLookupLocatedGlobal name
-  = addLocM tcLookupGlobal name
-
 tcLookupGlobal :: Name -> TcM TyThing
 -- The Name is almost always an ExternalName, but not always:
 -- In GHCi, we may make command-line bindings (ghci> let x = True)
@@ -346,15 +337,6 @@ tcLookupClass = get_class . tcLookupGlobal
 tcLookupTyCon :: Name -> TcM TyCon
 tcLookupTyCon = get_tycon . tcLookupGlobal
 
-tcLookupAxiom :: Name -> TcM (CoAxiom Branched)
-tcLookupAxiom name = do
-    thing <- tcLookupGlobal name
-    case thing of
-        ACoAxiom ax -> return ax
-        _           -> wrongThingErr WrongThingAxiom (AGlobal thing) name
-
-tcLookupLocatedGlobalId :: LocatedA Name -> TcM Id
-tcLookupLocatedGlobalId = addLocM tcLookupId
 
 tcLookupLocatedClass :: LocatedA Name -> TcM Class
 tcLookupLocatedClass = addLocM tcLookupClass
@@ -506,13 +488,6 @@ tcMetaKnownOccTy occ
   = do { tc <- tcLookupKnownOccTyCon occ
        ; return (mkTyConTy tc) }
 
-tcMetaTy :: Name -> TcM Type
--- Given the name of a Template Haskell data type,
--- return the type
--- E.g. given the name "Expr" return the type "Expr"
-tcMetaTy tc_name
-  = do { t <- tcLookupTyCon tc_name
-       ; return (mkTyConTy t) }
 
 getKnownKeySource :: TcRn KnownEntitySource
 -- Used by both renamer and typechecker and renamer
@@ -556,13 +531,6 @@ tcrn_wrapper do_the_lookup
 ------------------------------------------------------
 -- Known-key functions
 
-rnLookupKnownKeyRdr :: HasDebugCallStack => KnownKey -> RnM RdrName
-rnLookupKnownKeyRdr uniq
-  = do { nm <- rnLookupKnownKeyName uniq
-       ; return (nameRdrName nm) }
-
-rnLookupKnownKeyName :: HasDebugCallStack => KnownKey -> RnM Name
-rnLookupKnownKeyName = tcrn_wrapper . lookupKnownKeyName
 
 tcLookupKnownKeyGlobal :: HasDebugCallStack => KnownKey -> TcM TyThing
 tcLookupKnownKeyGlobal = tcrn_wrapper . lookupKnownKeyThing
@@ -724,8 +692,6 @@ tcExtendRecEnv gbl_stuff thing_inside
 ************************************************************************
 -}
 
-tcLookupLocated :: LocatedA Name -> TcM TcTyThing
-tcLookupLocated = addLocM tcLookup
 
 tcLookupLcl_maybe :: Name -> TcM (Maybe TcTyThing)
 tcLookupLcl_maybe name
@@ -787,10 +753,6 @@ tcLookupTcTyCon name = do
         ATcTyCon tc -> return tc
         _           -> pprPanic "tcLookupTcTyCon" (ppr name)
 
-
-getInLocalScope :: TcM (Name -> Bool)
-getInLocalScope = do { lcl_env <- getLclTypeEnv
-                     ; return (`elemNameEnv` lcl_env) }
 
 tcExtendKindEnvList :: [(Name, TcTyThing)] -> TcM r -> TcM r
 -- Used only during kind checking, for TcThings that are
@@ -1069,16 +1031,6 @@ lookup of A won't fail.
 ************************************************************************
 -}
 
-tcExtendRules :: [LRuleDecl GhcTc] -> TcM a -> TcM a
-        -- Just pop the new rules into the EPS and envt resp
-        -- All the rules come from an interface file, not source
-        -- Nevertheless, some may be for this module, if we read
-        -- its interface instead of its source code
-tcExtendRules lcl_rules thing_inside
- = do { env <- getGblEnv
-      ; let
-          env' = env { tcg_rules = lcl_rules ++ tcg_rules env }
-      ; setGblEnv env' thing_inside }
 
 {-
 ************************************************************************
@@ -1252,18 +1204,6 @@ pprInstInfoDetails info
     details (InstBindings { ib_pragmas = p, ib_binds = b }) =
       pprDeclList (pprLHsBindsForUser b p)
 
-simpleInstInfoClsTy :: InstInfo a -> (Class, Type)
-simpleInstInfoClsTy info = case instanceHead (iSpec info) of
-                           (_, cls, [ty]) -> (cls, ty)
-                           _ -> panic "simpleInstInfoClsTy"
-
-simpleInstInfoTy :: InstInfo a -> Type
-simpleInstInfoTy info = snd (simpleInstInfoClsTy info)
-
-simpleInstInfoTyCon :: InstInfo a -> TyCon
-  -- Gets the type constructor for a simple instance declaration,
-  -- i.e. one of the form       instance (...) => C (T a b c) where ...
-simpleInstInfoTyCon inst = tcTyConAppTyCon (simpleInstInfoTy inst)
 
 -- | Make a name for the dict fun for an instance decl.  It's an *external*
 -- name, like other top-level names, and hence must be made with
@@ -1355,11 +1295,6 @@ up using is not dependent on the modules compiled before the current one.
 ************************************************************************
 -}
 
-pprBinders :: [Name] -> SDoc
--- Used in error messages
--- Use quotes for a single one; they look a bit "busy" for several
-pprBinders [bndr] = quotes (ppr bndr)
-pprBinders bndrs  = pprWithCommas ppr bndrs
 
 notFound :: WithUserRdr GlobalRdrElt -> TcM TyThing
 notFound (WithUserRdr rdr gre)

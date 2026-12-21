@@ -5,7 +5,6 @@ The simplifier utilities
 -}
 
 
-
 module GHC.Core.Opt.Simplify.Utils (
         -- Rebuilding
         rebuildLam, mkCase, prepareAlts,
@@ -23,9 +22,9 @@ module GHC.Core.Opt.Simplify.Utils (
         -- The continuation type
         SimplCont(..), DupFlag(..), FromWhat(..),
         StaticEnv(..),
-        isSimplified, contIsStop,
+        contIsStop,
         contIsDupable, contResultType, contHoleType, contHoleScaling,
-        contIsTrivial, contArgs, contIsRhs, mkBottomCont,
+        contArgs, contIsRhs, mkBottomCont,
         hasArgs, countArgs, contOutArgs, dropContArgs,
         mkBoringStop, mkRhsStop, mkLazyArgStop,
         interestingCallContext,
@@ -239,9 +238,6 @@ okToDupSE :: StaticEnv -> Bool
 okToDupSE (Simplified dup)  = okToDup dup
 okToDupSE (UnSimplified {}) = False
 
-isSimplified :: StaticEnv -> Bool
-isSimplified (Simplified {})   = True
-isSimplified (UnSimplified {}) = False
 
 perhapsSubstTy :: StaticEnv -> Type -> Type
 perhapsSubstTy (Simplified {})    ty = ty
@@ -502,11 +498,6 @@ contIsDupable (CastIt { sc_cont = k })     = contIsDupable k
 contIsDupable (TickIt _ k)                 = contIsDupable k
 
 -------------------
-contIsTrivial :: SimplCont -> Bool
-contIsTrivial (Stop {})                                         = True
-contIsTrivial (ApplyToTy { sc_cont = k })                       = contIsTrivial k
-contIsTrivial (CastIt { sc_cont = k })                          = contIsTrivial k
-contIsTrivial _                                                 = False
 
 -------------------
 contStop :: SimplCont -> SimplCont

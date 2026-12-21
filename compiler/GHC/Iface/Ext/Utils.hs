@@ -289,10 +289,6 @@ getNameBinding n asts = do
   (_,msp) <- getNameScopeAndBinding n asts
   msp
 
-getNameScope :: Name -> M.Map HiePath (HieAST a) -> Maybe [Scope]
-getNameScope n asts = do
-  (scopes,_) <- getNameScopeAndBinding n asts
-  return scopes
 
 getNameBindingInClass
   :: Name
@@ -349,19 +345,6 @@ flattenAst :: HieAST a -> [HieAST a]
 flattenAst n =
   n : concatMap flattenAst (nodeChildren n)
 
-smallestContainingSatisfying
-  :: Span
-  -> (HieAST a -> Bool)
-  -> HieAST a
-  -> Maybe (HieAST a)
-smallestContainingSatisfying sp cond node
-  | nodeSpan node `containsSpan` sp = getFirst $ mconcat
-      [ foldMap (First . smallestContainingSatisfying sp cond) $
-          nodeChildren node
-      , First $ if cond node then Just node else Nothing
-      ]
-  | sp `containsSpan` nodeSpan node = Nothing
-  | otherwise = Nothing
 
 selectLargestContainedBy :: Span -> HieAST a -> Maybe (HieAST a)
 selectLargestContainedBy sp node
@@ -386,10 +369,6 @@ definedInAsts asts n = case nameSrcSpan n of
   GeneratedSrcSpan (OrigSpan sp) -> M.member (HiePath (srcSpanFile sp)) asts
   _ -> False
 
-getEvidenceBindDeps :: ContextInfo -> [Name]
-getEvidenceBindDeps (EvidenceVarBind (EvLetBind xs) _ _) =
-  getEvBindDeps xs
-getEvidenceBindDeps _ = []
 
 isEvidenceBind :: ContextInfo -> Bool
 isEvidenceBind EvidenceVarBind{} = True

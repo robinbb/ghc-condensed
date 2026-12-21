@@ -18,7 +18,7 @@ module GHC.Tc.Gen.Head
        , tyConOf, tyConOfET
        , nonBidirectionalErr
 
-       , pprArgInst, addFunResCtxt ) where
+       , addFunResCtxt ) where
 
 import {-# SOURCE #-} GHC.Tc.Gen.Expr( tcExpr, tcCheckPolyExprNC, tcPolyLExprSig )
 
@@ -60,7 +60,6 @@ import GHC.Types.Id
 import GHC.Types.Name
 import GHC.Types.Name.Reader
 import GHC.Types.SrcLoc
-import GHC.Types.Error
 
 import GHC.Builtin.KnownOccs
 import GHC.Builtin.KnownKeys
@@ -249,23 +248,11 @@ instance OutputableBndrId (XPass p) => Outputable (HsExprArg p) where
     = hang (text "EValArgQL" <+> ppr fun)
          2 (vcat [ ppr args, text "ea_ql_ty:" <+> ppr ty ])
 
-pprArgInst :: HsExprArg 'TcpInst -> SDoc
--- Ugh!  A special version for 'TcpInst, se we can print the arg_ty of EValArg
-pprArgInst (EPrag _ p)                     = text "EPrag" <+> ppr p
-pprArgInst (ETypeArg { ea_hs_ty = hs_ty }) = char '@' <> ppr hs_ty
-pprArgInst (EWrap wrap)                    = ppr wrap
-pprArgInst (EValArg { ea_arg = arg, ea_arg_ty = ty })
-  = hang (text "EValArg" <+> ppr arg)
-       2 (text "arg_ty" <+> ppr ty)
-pprArgInst (EValArgQL { eaql_tc_fun = fun, eaql_args = args, eaql_res_rho = ty})
-  = hang (text "EValArgQL" <+> ppr fun)
-       2 (vcat [ vcat (map pprArgInst args), text "ea_ql_ty:" <+> ppr ty ])
 
 instance Outputable EWrap where
   ppr (EPar _)      = text "EPar"
   ppr (EHsWrap w)   = text "EHsWrap" <+> ppr w
   ppr (EExpand _ _) = text "EExpand"  -- No Outputable instance for HsCtxt yet
-
 
 
 {- *********************************************************************

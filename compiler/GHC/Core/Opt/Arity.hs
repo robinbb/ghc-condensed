@@ -35,7 +35,6 @@ module GHC.Core.Opt.Arity
    , isStateHackType
 
    -- * Lambdas
-   , zapLamBndrs
 
 
    -- ** Join points
@@ -409,24 +408,6 @@ The test simplCore/should_compile/T3722 is an excellent example.
                   Zapping lambda binders
 *                                                                      *
 ********************************************************************* -}
-
-zapLamBndrs :: FullArgCount -> [Var] -> [Var]
--- If (\xyz. t) appears under-applied to only two arguments,
--- we must zap the occ-info on x,y, because they appear (in 't') under the \z.
--- See Note [Occurrence analysis for lambda binders] in GHc.Core.Opt.OccurAnal
---
--- NB: both `arg_count` and `bndrs` include both type and value args/bndrs
-zapLamBndrs arg_count bndrs
-  | no_need_to_zap = bndrs
-  | otherwise      = zap_em arg_count bndrs
-  where
-    no_need_to_zap = all isOneShotBndr (drop arg_count bndrs)
-
-    zap_em :: FullArgCount -> [Var] -> [Var]
-    zap_em 0 bs = bs
-    zap_em _ [] = []
-    zap_em n (b:bs) | isTyVar b = b              : zap_em (n-1) bs
-                    | otherwise = zapLamIdInfo b : zap_em (n-1) bs
 
 
 {- *********************************************************************

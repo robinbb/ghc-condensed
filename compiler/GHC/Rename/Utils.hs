@@ -10,20 +10,20 @@ module GHC.Rename.Utils (
         checkDupRdrNames, checkShadowedRdrNames,
         checkDupNames, checkDupAndShadowedNames, dupNamesErr,
         checkTupSize, checkCTupSize,
-        addFvRn, mapFvRn, mapMaybeFvRn,
+        mapFvRn, mapMaybeFvRn,
         warnUnusedMatches, warnUnusedTypePatterns,
         warnUnusedTopBinds, warnUnusedLocalBinds,
         DeprecationWarnings(..), warnIfDeprecated,
         checkUnusedRecordWildcard,
         badQualBndrErr, typeAppErr, badFieldConErr,
-        wrapGenSpan, wrapGenSpan', wrapNoSpan, genHsVar, genLHsVar, genHsApp, genHsApps, genHsApps', genHsExpApps,
+        wrapGenSpan, wrapGenSpan', genHsVar, genLHsVar, genHsApp, genHsApps, genHsApps', genHsExpApps,
         genLHsApp, genAppType,
         genLHsLit, genHsIntegralLit, genHsTyLit, genSimpleConPat,
         genVarPat, genWildPat,
         genSimpleFunBind, genFunBind,
         genHsLamDoExp, genHsCaseAltDoExp, genSimpleMatch, genHsLet,
 
-        mkExpandedRn, mkExpandedExpr, mkExpandedStmt, mkExpandedLExpr, mkExpandedTc, mkExpandedExprTc,
+        mkExpandedRn, mkExpandedExpr, mkExpandedStmt, mkExpandedTc, mkExpandedExprTc,
 
         mkRnSyntaxExpr,
 
@@ -331,10 +331,6 @@ addNoNestedForallsContextsErr ctxt what lty =
 ************************************************************************
 -}
 
--- A useful utility
-addFvRn :: FreeNames -> RnM (thing, FreeNames) -> RnM (thing, FreeNames)
-addFvRn fvs1 thing_inside = do { (res, fvs2) <- thing_inside
-                               ; return (res, fvs1 `plusFN` fvs2) }
 
 mapFvRn :: Traversable f => (a -> RnM (b, FreeNames)) -> f a -> RnM (f b, FreeNames)
 mapFvRn f xs = do
@@ -698,12 +694,6 @@ wrapGenSpan' s x = case s of
   UnhelpfulSpan{} -> wrapGenSpan x
 
 
-wrapNoSpan :: (HasAnnotation an) => a -> GenLocated an a
--- Wrap something in a "noSrcSpan"
--- See Note [Rebindable syntax and XXExprGhcRn]
-wrapNoSpan x = L (noAnnSrcSpan noSrcSpan) x
-
-
 -- | Make a 'SyntaxExpr' from a 'Name' (the "rn" is because this is used in the
 -- renamer).
 mkRnSyntaxExpr :: Name -> SyntaxExprRn
@@ -820,11 +810,6 @@ mkExpandedExpr
   -> HsExpr GhcRn         -- ^ suitably wrapped 'XXExprGhcRn'
 mkExpandedExpr oExpr eExpr = mkExpandedRn (ExprCtxt oExpr) (wrapGenSpan eExpr)
 
-mkExpandedLExpr
-  :: HsExpr GhcRn         -- ^ source expression context
-  -> LHsExpr GhcRn         -- ^ expanded expression
-  -> HsExpr GhcRn         -- ^ suitably wrapped 'XXExprGhcRn'
-mkExpandedLExpr oExpr eExpr = mkExpandedRn (ExprCtxt oExpr) eExpr
 
 -- | Build an expression using the extension constructor `XExpr`,
 --   and the two components of the expansion: original do stmt and

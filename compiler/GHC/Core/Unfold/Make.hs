@@ -4,8 +4,6 @@ module GHC.Core.Unfold.Make
    ( noUnfolding
    , mkUnfolding
    , mkCoreUnfolding
-   , mkFinalUnfolding
-   , mkFinalUnfolding'
    , mkSimpleUnfolding
    , mkWorkerUnfolding
    , mkInlineUnfoldingWithArity, mkInlineUnfoldingNoArity
@@ -30,7 +28,7 @@ import GHC.Types.Basic
 import GHC.Types.Id
 import GHC.Types.Id.Info
 import GHC.Types.InlinePragma
-import GHC.Types.Demand ( DmdSig, isDeadEndSig )
+import GHC.Types.Demand ( isDeadEndSig )
 
 import GHC.Utils.Outputable
 import GHC.Utils.Misc
@@ -41,24 +39,6 @@ import Data.Maybe ( fromMaybe )
 -- the very simple optimiser is used to optimise unfoldings
 import {-# SOURCE #-} GHC.Core.SimpleOpt
 
-
-
-mkFinalUnfolding :: UnfoldingOpts -> UnfoldingSource -> DmdSig -> CoreExpr -> Unfolding
--- "Final" in the sense that this is a GlobalId that will not be further
--- simplified; so the unfolding should be occurrence-analysed
-mkFinalUnfolding opts src strict_sig expr = mkFinalUnfolding' opts src strict_sig expr Nothing
-
--- See Note [Tying the 'CoreUnfolding' knot] for why interfaces need
--- to pass a precomputed 'UnfoldingCache'
-mkFinalUnfolding' :: UnfoldingOpts -> UnfoldingSource -> DmdSig -> CoreExpr -> Maybe UnfoldingCache -> Unfolding
--- "Final" in the sense that this is a GlobalId that will not be further
--- simplified; so the unfolding should be occurrence-analysed
-mkFinalUnfolding' opts src strict_sig expr
-  = mkUnfolding opts src
-                True {- Top level -}
-                (isDeadEndSig strict_sig)
-                False {- Not a join point -}
-                expr
 
 -- | Same as 'mkCompulsoryUnfolding' but simplifies the unfolding first
 mkCompulsoryUnfolding' :: SimpleOpts -> CoreExpr -> Unfolding

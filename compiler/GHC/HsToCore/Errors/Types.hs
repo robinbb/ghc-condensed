@@ -181,8 +181,6 @@ data DsMessage
 
   deriving Generic
 
--- The positional number of the argument for an expression (first, second, third, etc)
-newtype DsArgNum = DsArgNum Int
 
 -- | Why TemplateHaskell rejected the splice. Used in the 'DsNotYetHandledByTH'
 -- constructor of a 'DsMessage'.

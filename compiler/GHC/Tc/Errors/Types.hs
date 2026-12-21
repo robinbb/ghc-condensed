@@ -4,7 +4,6 @@ module GHC.Tc.Errors.Types (
   -- * Main types
     TcRnMessage(..)
   , TcRnMessageOpts(..)
-  , mkTcRnUnknownMessage
   , TcRnMessageDetailed(..), ErrInfo(..)
   , TypeDataForbids(..)
   , FixedRuntimeRepProvenance(..)
@@ -32,7 +31,6 @@ module GHC.Tc.Errors.Types (
   , deriveAnyClassEnabled
   , DeriveInstanceBadConstructor(..)
   , HasWildcard(..)
-  , hasWildcard
   , BadAnonWildcardContext(..)
   , SoleExtraConstraintWildcardAllowed(..)
   , DeriveGenericsErrReason(..)
@@ -84,7 +82,7 @@ module GHC.Tc.Errors.Types (
   , UnsupportedCallConvention(..)
   , ExpectedBackends
   , ArgOrResult(..)
-  , MatchArgsContext(..), MatchArgBadMatches(..)
+  , MatchArgBadMatches(..)
   , PragmaWarningInfo(..)
   , EmptyStatementGroupErrReason(..)
   , UnexpectedStatement(..)
@@ -241,7 +239,6 @@ import GHC.Exception.Type (SomeException)
 
 import           Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NE
-import           Data.Typeable (Typeable)
 import qualified GHC.Boot.TH.Syntax as TH
 import Data.Map.Strict (Map)
 
@@ -309,14 +306,6 @@ data TcRnMessageDetailed
         -- ^ main error payload
   deriving Generic
 
-mkTcRnUnknownMessage :: (Diagnostic a, Typeable a, DiagnosticOpts a ~ NoDiagnosticOpts, DiagnosticHint a ~ DiagnosticHint TcRnMessage)
-                     => a -> TcRnMessage
-mkTcRnUnknownMessage diag = TcRnUnknownMessage (mkSimpleUnknownDiagnostic diag)
-  -- Please don't use this function inside the GHC codebase;
-  -- it mainly exists for users of the GHC API, such as plugins.
-  --
-  -- If you need to emit a new error message in the typechecker,
-  -- you should add a new constructor to 'TcRnMessage' instead.
 
 -- | An error which might arise during typechecking/renaming.
 data TcRnMessage where
@@ -4466,9 +4455,6 @@ data HasWildcard
   | NoHasWildcard
   deriving Eq
 
-hasWildcard :: Bool -> HasWildcard
-hasWildcard True  = YesHasWildcard
-hasWildcard False = NoHasWildcard
 
 -- | A context in which we don't allow anonymous wildcards.
 data BadAnonWildcardContext
@@ -5878,12 +5864,6 @@ data HsDocContext
   -- if you need to add a new renamer error context.
   | GenericCtx SDoc
 
--- | Context for a mismatch in the number of arguments
-data MatchArgsContext
-  = EquationArgs
-      !Name -- ^ Name of the function
-  | PatternArgs
-      !HsMatchContextRn -- ^ Pattern match specifics
 
 -- | The information necessary to report mismatched
 -- numbers of arguments in a match group.

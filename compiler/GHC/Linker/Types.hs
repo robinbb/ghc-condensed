@@ -16,7 +16,6 @@ module GHC.Linker.Types
    , emptyBytecodeLoaderState
    , emptyBytecodeState
    , modifyHomePackageBytecodeState
-   , modifyExternalPackageBytecodeState
    , modifyBytecodeLoaderState
    , lookupNameBytecodeState
    , lookupBreakArrayBytecodeState
@@ -31,13 +30,10 @@ module GHC.Linker.Types
    , LinkerEnv(..)
    , emptyLinkerEnv
    , ClosureEnv
-   , emptyClosureEnv
    , extendClosureEnv
    , LinkedBreaks(..)
    , emptyLinkedBreaks
    , LinkableSet
-   , mkLinkableSet
-   , unionLinkableSet
    , ObjFile
    , SptEntry(..)
    , LibrarySpec(..)
@@ -54,16 +50,10 @@ module GHC.Linker.Types
    , LinkableObjectSort (..)
    , linkableIsNativeCodeOnly
    , linkableObjs
-   , linkableLibs
    , linkableFiles
    , linkableBCOs
-   , linkablePartBCOs
    , linkableModuleByteCodes
-   , linkableNativeParts
-   , linkablePartitionParts
-   , linkablePartPath
    , isNativeCode
-   , isNativeLib
    , linkableFilterByteCode
    , linkableFilterNative
    , partitionLinkables
@@ -271,9 +261,6 @@ type BytecodeLoaderStateTraverser m = BytecodeLoaderState -> (BytecodeState -> m
 modifyHomePackageBytecodeState :: BytecodeLoaderState -> (BytecodeState -> BytecodeState) -> BytecodeLoaderState
 modifyHomePackageBytecodeState bls f = runIdentity $ traverseHomePackageBytecodeState bls (return . f)
 
--- | Only update the external package bytecode state.
-modifyExternalPackageBytecodeState :: BytecodeLoaderState -> (BytecodeState -> BytecodeState) -> BytecodeLoaderState
-modifyExternalPackageBytecodeState bls f = runIdentity $ traverseExternalPackageBytecodeState bls (return . f)
 
 -- | Effectfully update the home package bytecode state.
 traverseHomePackageBytecodeState :: Monad m => BytecodeLoaderState -> (BytecodeState -> m BytecodeState) -> m BytecodeLoaderState
@@ -326,8 +313,6 @@ emptyLinkerEnv = LinkerEnv
 
 type ClosureEnv = NameEnv (Name, ForeignHValue)
 
-emptyClosureEnv :: ClosureEnv
-emptyClosureEnv = emptyNameEnv
 
 extendClosureEnv :: ClosureEnv -> [(Name,ForeignHValue)] -> ClosureEnv
 extendClosureEnv cl_env pairs
@@ -398,18 +383,6 @@ type LinkableUsage = LinkableWith (NonEmpty LinkablePartUsage)
 
 type LinkableSet = ModuleEnv
 
-mkLinkableSet :: [Linkable] -> LinkableSet Linkable
-mkLinkableSet ls = mkModuleEnv [(linkableModule l, l) | l <- ls]
-
--- | Union of LinkableSets.
---
--- In case of conflict, keep the most recent Linkable (as per linkableTime)
-unionLinkableSet :: LinkableSet (LinkableWith a) -> LinkableSet (LinkableWith a) -> LinkableSet (LinkableWith a)
-unionLinkableSet = plusModuleEnv_C go
-  where
-    go l1 l2
-      | linkableTime l1 > linkableTime l2 = l1
-      | otherwise = l2
 
 instance Outputable a => Outputable (LinkableWith a) where
   ppr (Linkable when_made mod' parts)
@@ -494,21 +467,11 @@ linkableBCOs l = [ gbc_compiled_byte_code gbc | DotGBC gbc <- NE.toList (linkabl
 linkableModuleByteCodes :: Linkable -> [ModuleByteCode]
 linkableModuleByteCodes l = [ mbc | DotGBC mbc <- NE.toList (linkableParts l) ]
 
--- | List the native linkable parts (.o/.so/.dll) of a linkable
-linkableNativeParts :: Linkable -> [LinkablePart]
-linkableNativeParts l = NE.filter isNativeCode (linkableParts l)
-
--- | Split linkable parts into (native code parts, BCOs parts)
-linkablePartitionParts :: Linkable -> ([LinkablePart],[LinkablePart])
-linkablePartitionParts l = NE.partition isNativeCode (linkableParts l)
 
 -- | List the native objects (.o) of a linkable
 linkableObjs :: Linkable -> [FilePath]
 linkableObjs l = concatMap linkablePartObjectPaths (linkableParts l)
 
--- | List the native libraries (.so/.dll) of a linkable
-linkableLibs :: Linkable -> [LinkablePart]
-linkableLibs l = NE.filter isNativeLib (linkableParts l)
 
 -- | List the paths of the native objects and libraries (.o/.so/.dll)
 linkableFiles :: Linkable -> [FilePath]
@@ -524,21 +487,6 @@ isNativeCode = \case
   DotDLL {}       -> True
   DotGBC {}       -> False
 
--- | Is the part a native library? (.so/.dll)
-isNativeLib :: LinkablePart -> Bool
-isNativeLib = \case
-  DotO {}         -> False
-  DotA {}         -> True
-  DotDLL {}       -> True
-  DotGBC {}       -> False
-
--- | Get the FilePath of linkable part (if applicable)
-linkablePartPath :: LinkablePart -> Maybe FilePath
-linkablePartPath = \case
-  DotO fn _       -> Just fn
-  DotA fn         -> Just fn
-  DotDLL fn       -> Just fn
-  DotGBC {}       -> Nothing
 
 -- | Return the paths of all object code files (.o, .a, .so) contained in this
 -- 'LinkablePart'.
@@ -557,13 +505,6 @@ linkablePartObjectPaths = \case
   DotDLL _ -> []
   DotGBC bco -> gbc_foreign_files bco
 
--- | Retrieve the compiled byte-code from the linkable part.
---
--- Contrary to linkableBCOs, this includes byte-code from LazyBCOs.
-linkablePartBCOs :: LinkablePart -> [CompiledByteCode]
-linkablePartBCOs = \case
-  DotGBC bco -> [gbc_compiled_byte_code bco]
-  _          -> []
 
 linkableFilter :: (LinkablePart -> [LinkablePart]) -> Linkable -> Maybe Linkable
 linkableFilter f linkable = do

@@ -9,7 +9,7 @@ module GHC.Rename.HsType (
         -- Type related stuff
         rnHsType, rnLHsType, rnLHsTypes, rnContext, rnMaybeContext,
         rnModifier, rnModifierWith,
-        rnModifierContext, rnModifiersContext, rnModifiersContextAndWarn,
+        rnModifiersContext, rnModifiersContextAndWarn,
         rnLHsKind, rnLHsTypeArgs,
         rnHsSigType, rnHsWcType, rnHsModifiedFunArrWith,
         HsPatSigTypeScoping(..), rnHsSigWcType, rnHsPatSigType, rnHsPatSigKind,
@@ -439,8 +439,6 @@ isRnKindLevel (RTKE { rtke_level = KindLevel }) = True
 isRnKindLevel _                                 = False
 
 --------------
-rnModifierContext :: HsDocContext -> LHsModifier GhcPs -> RnM (LHsModifier GhcRn, FreeNames)
-rnModifierContext ctxt = rnModifier (mkTyKiEnv ctxt TypeLevel RnTypeBody)
 
 rnModifiersContext :: HsDocContext -> [LHsModifier GhcPs] -> RnM ([LHsModifier GhcRn], FreeNames)
 rnModifiersContext ctxt = rnModifiers (mkTyKiEnv ctxt TypeLevel RnTypeBody)
@@ -851,7 +849,6 @@ wildCardsAllowed env
        HsTypeCtx {}        -> True
        StandaloneKindSigCtx {} -> False  -- See Note [Wildcards in standalone kind signatures] in "GHC.Hs.Decls"
        _                   -> False
-
 
 
 notInKinds :: RnTyKiEnv

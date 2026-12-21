@@ -4,7 +4,6 @@
 module GHC.Core.RoughMap
   ( -- * RoughMatchTc
     RoughMatchTc(..)
-  , isRoughWildcard
   , typeToRoughMatchTc
   , RoughMatchLookupTc(..)
   , typeToRoughMatchLookupTc
@@ -22,7 +21,6 @@ module GHC.Core.RoughMap
   , filterRM
   , filterMatchingRM
   , elemsRM
-  , sizeRM
   , foldRM
   , unionRM
   ) where
@@ -304,9 +302,6 @@ roughMatchTcToLookup :: RoughMatchTc -> RoughMatchLookupTc
 roughMatchTcToLookup (RM_KnownTc n) = RML_KnownTc n
 roughMatchTcToLookup RM_WildCard = RML_WildCard
 
-isRoughWildcard :: RoughMatchTc -> Bool
-isRoughWildcard RM_WildCard  = True
-isRoughWildcard (RM_KnownTc {}) = False
 
 roughMatchTcs :: [Type] -> [RoughMatchTc]
 roughMatchTcs tys = map typeToRoughMatchTc tys
@@ -515,22 +510,3 @@ foldRM f = go
            known
         )
         empty'
-
-nonDetStrictFoldRM :: (b -> a -> b) -> b -> RoughMap a -> b
-nonDetStrictFoldRM f = go
-  where
-    -- N.B. local worker ensures that the loop can be specialised to the fold
-    -- function.
-    go !z RMEmpty = z
-    go  z rm@(RM{}) =
-      foldl'
-        f
-        (nonDetStrictFoldDNameEnv
-           (flip go)
-           (go z (rm_wild rm))
-           (rm_known rm)
-        )
-        (rm_empty rm)
-
-sizeRM :: RoughMap a -> Int
-sizeRM = nonDetStrictFoldRM (\acc _ -> acc + 1) 0

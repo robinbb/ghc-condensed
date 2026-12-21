@@ -35,7 +35,6 @@ module GHC.Driver.Main.Hsc
         -- * Low-level exports for hooks(?)
     , hscSimpleIface
     , hscSimpleIface'
-    , writeInterfaceOnlyMode
     , genModDetails
 
     ) where
@@ -44,7 +43,6 @@ import GHC.Prelude
 
 import GHC.Driver.Plugins
 import GHC.Driver.Session
-import GHC.Driver.Backend
 import GHC.Driver.Env
 import GHC.Driver.Env.KnotVars
 import GHC.Driver.Errors
@@ -96,7 +94,6 @@ import Control.Monad
 import Data.IORef
 import GHC.Unit.Module.WholeCoreBindings
 import System.IO
-
 
 
 {- **********************************************************************
@@ -283,7 +280,6 @@ dumpIfaceStats hsc_env = do
     logDumpMsg logger "Interface statistics" (ifaceStats eps)
 
 
-
 --------------------------------------------------------------
 -- NoRecomp handlers
 --------------------------------------------------------------
@@ -357,14 +353,8 @@ hscGetSafeMode tcg_env = do
     liftIO $ finalSafeMode dflags tcg_env
 
 
-
 {- **********************************************************************
 %*                                                                      *
         Statistics on reading interfaces
 %*                                                                      *
 %********************************************************************* -}
-
-writeInterfaceOnlyMode :: DynFlags -> Bool
-writeInterfaceOnlyMode dflags =
- gopt Opt_WriteInterface dflags &&
- not (backendGeneratesCode (backend dflags))

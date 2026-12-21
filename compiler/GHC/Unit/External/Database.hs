@@ -3,7 +3,6 @@ module GHC.Unit.External.Database (
   ExternalUnitDatabases,
   emptyExternalUnitDatabases,
   insertExternalUnitDatabases,
-  deleteExternalUnitDatabases,
   lookupExternalUnitDatabases,
   -- * 'UnitDatabase' and how to merge them.
   UnitDatabase (..),
@@ -79,12 +78,6 @@ insertExternalUnitDatabases unit_db eud =
         Map.insert (normalisedUnitDatabaseKey unit_db) unit_db (eud_cachedDatabases eud)
     }
 
-deleteExternalUnitDatabases :: OsPath -> ExternalUnitDatabases unit -> ExternalUnitDatabases unit
-deleteExternalUnitDatabases unit_db_path eud =
-  ExternalUnitDatabases
-    { eud_cachedDatabases =
-        Map.delete (normalisedUnitDatabaseKeyOsPath unit_db_path) (eud_cachedDatabases eud)
-    }
 
 lookupExternalUnitDatabases :: OsPath -> ExternalUnitDatabases unit -> Maybe (UnitDatabase unit)
 lookupExternalUnitDatabases key eud =

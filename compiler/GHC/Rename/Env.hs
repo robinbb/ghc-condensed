@@ -12,11 +12,10 @@ module GHC.Rename.Env (
 
         lookupLocatedTopBndrRnN, lookupTopBndrRn,
 
-        lookupLocatedOccRn, lookupLocatedOccRnGRE, lookupLocatedOccRnConstr, lookupLocatedOccRnRecField,
-        lookupLocatedOccRnNone,
+        lookupLocatedOccRn, lookupLocatedOccRnGRE, lookupLocatedOccRnConstr,
         lookupOccRn, lookupOccRnGRE, lookupOccRn_maybe, lookupSameOccRn_maybe,
         lookupLocalOccRn_maybe, lookupInfoOccRn,
-        lookupLocalOccThLvl_maybe, lookupLocalOccRn,
+        lookupLocalOccRn,
         lookupTypeOccRn, lookupOccRnNone,
         lookupGlobalOccRn_maybe,
         rnLookupKnownOccName,
@@ -66,7 +65,6 @@ import GHC.Types.Name.Reader
 import GHC.Tc.Errors.Types
 import GHC.Tc.Errors.Ppr (pprScopeError)
 import GHC.Tc.Utils.Env
-import GHC.Tc.Types.LclEnv
 import GHC.Tc.Utils.Monad
 import GHC.Parser.PostProcess ( setRdrNameSpace )
 
@@ -96,7 +94,6 @@ import GHC.Types.TyThing ( tyThingGREInfo )
 import GHC.Types.SrcLoc as SrcLoc
 import GHC.Types.Name
 import GHC.Types.Name.Set
-import GHC.Types.Name.Env
 import GHC.Types.Avail
 import GHC.Types.Hint
 import GHC.Types.CompleteMatch
@@ -1042,13 +1039,6 @@ lookupLocatedOccRnConstr :: GenLocated (EpAnn ann) RdrName
                          -> TcRn (GenLocated (EpAnn ann) Name)
 lookupLocatedOccRnConstr = wrapLocMA lookupOccRnConstr
 
-lookupLocatedOccRnRecField :: GenLocated (EpAnn ann) RdrName
-                           -> TcRn (GenLocated (EpAnn ann) Name)
-lookupLocatedOccRnRecField = wrapLocMA lookupOccRnRecField
-
-lookupLocatedOccRnNone :: GenLocated (EpAnn ann) RdrName
-                       -> TcRn (GenLocated (EpAnn ann) Name)
-lookupLocatedOccRnNone = wrapLocMA lookupOccRnNone
 
 lookupLocalOccRn_maybe :: RdrName -> RnM (Maybe Name)
 -- Just look in the local environment
@@ -1056,11 +1046,6 @@ lookupLocalOccRn_maybe rdr_name
   = do { local_env <- getLocalRdrEnv
        ; return (lookupLocalRdrEnv local_env rdr_name) }
 
-lookupLocalOccThLvl_maybe :: Name -> RnM (Maybe (TopLevelFlag, ThLevelIndex))
--- Just look in the local environment
-lookupLocalOccThLvl_maybe name
-  = do { lcl_env <- getLclEnv
-       ; return (lookupNameEnv (getLclEnvThBndrs lcl_env) name) }
 
 -- | lookupOccRn looks up an occurrence of a RdrName, and uses its argument to
 -- determine what kind of suggestions should be displayed if it is not in scope
@@ -1115,10 +1100,6 @@ In all other cases we just use this additional lookup for better
 error messaging (See Note [Promotion]).
 -}
 
--- lookupOccRnRecField looks up an occurrence of a RdrName and displays
--- record fields as suggestions if it is not in scope
-lookupOccRnRecField :: RdrName -> RnM Name
-lookupOccRnRecField = lookupOccRn WL_RecField
 
 -- lookupOccRnRecField looks up an occurrence of a RdrName and displays
 -- no suggestions if it is not in scope
@@ -2505,4 +2486,3 @@ in_single_complete_match con_nm = go
       = True
       | otherwise
       = go comps
-

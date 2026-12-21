@@ -24,9 +24,9 @@ module GHC.Tc.Utils.Instantiate (
      newOverloadedLit, mkOverLit,
 
      newClsInst, newFamInst,
-     tcGetInsts, tcGetInstEnvs, getOverlapFlag,
+     tcGetInstEnvs, getOverlapFlag,
      tcExtendLocalInstEnv,
-     instCallConstraints, newKnownOccMethod, newKnownKeyMethod,
+     instCallConstraints, newKnownOccMethod,
 
      -- Simple functions over evidence variables
      tyCoVarsOfWC,
@@ -111,11 +111,6 @@ newKnownOccMethod origin occ ty_args
   = do { id' <- tcLookupKnownOccId occ
        ; finish_nkko origin id' ty_args }
 
-newKnownKeyMethod  -- Same as newKnownOccMethod, but with a KnownKey
-  :: HasDebugCallStack => CtOrigin -> KnownKey -> [TcRhoType]-> TcM (HsExpr GhcTc)
-newKnownKeyMethod origin key ty_args
-  = do { id' <- tcLookupKnownKeyId key
-       ; finish_nkko origin id' ty_args }
 
 finish_nkko :: HasDebugCallStack => CtOrigin -> Id -> [TcRhoType] -> TcM (HsExpr GhcTc)
 finish_nkko origin id' ty_args
@@ -844,9 +839,6 @@ getOverlapFlag overlap_mode_prag
 
         ; return $ final_overlap_flag }
 
-tcGetInsts :: TcM [ClsInst]
--- Gets the local class instances.
-tcGetInsts = fmap tcg_insts getGblEnv
 
 newClsInst :: Maybe (OverlapMode GhcTc)   -- User pragma
            -> Name -> [TyVar] -> ThetaType

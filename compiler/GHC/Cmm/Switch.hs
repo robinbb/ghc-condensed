@@ -1,7 +1,7 @@
 module GHC.Cmm.Switch (
      SwitchTargets,
      mkSwitchTargets,
-     switchTargetsCases, switchTargetsDefault, switchTargetsRange, switchTargetsSigned,
+     switchTargetsCases, switchTargetsDefault, switchTargetsRange,
      mapSwitchTargets, mapSwitchTargetsA, switchTargetsToTable, switchTargetsFallThrough,
      switchTargetsToList, eqSwitchTargetWith,
 
@@ -153,9 +153,6 @@ switchTargetsDefault (SwitchTargets _ _ mbdef _) = mbdef
 switchTargetsRange :: SwitchTargets -> (Integer, Integer)
 switchTargetsRange (SwitchTargets _ range _ _) = range
 
--- | Return whether this is used for a signed value
-switchTargetsSigned :: SwitchTargets -> Bool
-switchTargetsSigned (SwitchTargets signed _ _ _) = signed
 
 -- | switchTargetsToTable creates a dense jump table, usable for code generation.
 --
@@ -438,7 +435,6 @@ buildTree _ (p,[]) = p
 buildTree signed sl = IfLT signed m (buildTree signed sl1) (buildTree signed sl2)
   where
     (sl1, m, sl2) = divideSL sl
-
 
 
 --

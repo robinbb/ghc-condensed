@@ -102,14 +102,6 @@ was deleted goes with it) and the corpus tiers.
   the command line (Note [The unused-package check]); GHCi, `ghc -e` and
   GHC API programs are never checked. hie-bios passes all 127 tests and its
   row is `ok`.
-- A weeder-driven tool over the whole compiler (`compiler/`, `ghc/` and
-  the in-tree programs linking the `ghc` library), using what weeder does
-  out of the box: reachability of top-level declarations over HIE files
-  from configured roots. The HIE files must be in this compiler's format
-  (the stage-1 library is compiled by the bootstrap compiler, so a
-  one-shot typecheck with `-fwrite-ide-info`, as
-  `tools/scan-hie-compiler.rb` does); the corpus has a weeder built with
-  this compiler. Report.
 - A new HIE-driven tool that finds the roots and collects the garbage:
   reachability as weeder does it, plus what weeder misses: a data
   constructor used only in patterns (never built, so every branch on it is
@@ -224,9 +216,34 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 - `-Wterm-variable-capture`: an implicitly quantified type variable named
   like a term variable in scope, which RequiredTypeArguments reads as the
   term; 137 tree and 1,257 corpus sites on 2026-12-03.
+- An underscored binding keeps alive what it uses (2026-12-21): `findUses`
+  in GHC.Types.Name.Set treats a binding group with a name beginning with
+  `_` as used (b820793f61, 2003), so `_x = f y` keeps `f` and `y` alive at
+  the top level and in a `let` or `where`, and one underscore hides a
+  whole tree of dead code from the unused-binding errors. The user's guide
+  defines a used variable as one exported or in the right-hand side of a
+  binding of a used variable, which an underscore only exempts from the
+  report. Candidate: keep the exemption for the underscored name, but
+  count nothing its right-hand side mentions as used. Not a flag; measure
+  the blast radius first (tests, corpus and compiler bindings that keep a
+  helper alive this way).
 
 ## Done
 
+- Dead-code pass 2, weeder over the compiler, landed 2026-12-21
+  (`tools/dead/hie.rb`, `weed.rb`, `weed-delete.rb`). Roots, the user's
+  choice: `ghc`'s `main`, the exports of `GHC` and of the plugin API
+  (`GHC.Plugins`, `GHC.Tc.Plugin`, `GHC.Driver.Plugins`), every instance,
+  and the in-tree and corpus programs that link `ghc`; a text check covers
+  weeder's blind spots (`#include`d tables, inactive CPP branches,
+  pattern-synonym bodies). Class (a) deleted: 1,034 declarations in two
+  rounds (245 in the copied libraries, 9 by hand), which emptied the
+  module GHC.CmmToAsm.Reg.Graph.Coalesce: 230 files, -6,900 +375 lines.
+  The register tables of the AArch64, RISC-V and LoongArch code
+  generators stay whole; class (b), 33 declarations used only by tests,
+  stays at the user's choice. Hadrian now computes the unused `happyOutN`
+  accessors of the generated parser. Testsuite and tiers clean but for
+  the shake hang.
 - Dead-code pass 1, the leftovers of the fork's removals, landed again
   2026-12-21 (`tools/dead/leftovers.rb`, `delete.rb`), after the GHC API
   tools joined the corpus. Roots: everything the `GHC` module exports,

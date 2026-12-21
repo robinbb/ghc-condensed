@@ -5,18 +5,14 @@
 module GHC.Llvm.Ppr (
 
     -- * Top level LLVM objects.
-    ppLlvmModule,
     ppLlvmComments,
     ppLlvmComment,
     ppLlvmGlobals,
     ppLlvmGlobal,
-    ppLlvmAliases,
     ppLlvmAlias,
     ppLlvmMetas,
     ppLlvmMeta,
-    ppLlvmFunctionDecls,
     ppLlvmFunctionDecl,
-    ppLlvmFunctions,
     ppLlvmFunction,
 
     ppVar,
@@ -43,18 +39,6 @@ import GHC.Types.Unique
 --------------------------------------------------------------------------------
 -- * Top Level Print functions
 --------------------------------------------------------------------------------
-
--- | Print out a whole LLVM module.
-ppLlvmModule :: IsDoc doc => LlvmCgConfig -> LlvmModule -> doc
-ppLlvmModule opts (LlvmModule comments aliases meta globals decls funcs)
-  = ppLlvmComments comments $$ newLine
-    $$ ppLlvmAliases aliases $$ newLine
-    $$ ppLlvmMetas opts meta $$ newLine
-    $$ ppLlvmGlobals opts globals $$ newLine
-    $$ ppLlvmFunctionDecls decls $$ newLine
-    $$ ppLlvmFunctions opts funcs
-{-# SPECIALIZE ppLlvmModule :: LlvmCgConfig -> LlvmModule -> SDoc #-}
-{-# SPECIALIZE ppLlvmModule :: LlvmCgConfig -> LlvmModule -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 
 -- | Print out a multi-line comment, can be inside a function or on its own
@@ -105,12 +89,6 @@ ppLlvmGlobal opts (LMGlobal var val) = pprPanic "ppLlvmGlobal" $
 {-# SPECIALIZE ppLlvmGlobal :: LlvmCgConfig -> LMGlobal -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 
--- | Print out a list of LLVM type aliases.
-ppLlvmAliases :: IsDoc doc => [LlvmAlias] -> doc
-ppLlvmAliases tys = lines_ $ map ppLlvmAlias tys
-{-# SPECIALIZE ppLlvmAliases :: [LlvmAlias] -> SDoc #-}
-{-# SPECIALIZE ppLlvmAliases :: [LlvmAlias] -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
-
 -- | Print out an LLVM type alias.
 ppLlvmAlias :: IsLine doc => LlvmAlias -> doc
 ppLlvmAlias (name, ty)
@@ -137,12 +115,6 @@ ppLlvmMeta _opts (MetaNamed n m)
 {-# SPECIALIZE ppLlvmMeta :: LlvmCgConfig -> MetaDecl -> SDoc #-}
 {-# SPECIALIZE ppLlvmMeta :: LlvmCgConfig -> MetaDecl -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
-
--- | Print out a list of function definitions.
-ppLlvmFunctions :: IsDoc doc => LlvmCgConfig -> LlvmFunctions -> doc
-ppLlvmFunctions opts funcs = vcat $ map (ppLlvmFunction opts) funcs
-{-# SPECIALIZE ppLlvmFunctions :: LlvmCgConfig -> LlvmFunctions -> SDoc #-}
-{-# SPECIALIZE ppLlvmFunctions :: LlvmCgConfig -> LlvmFunctions -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 -- | Print out a function definition.
 ppLlvmFunction :: IsDoc doc => LlvmCgConfig -> LlvmFunction -> doc
@@ -184,11 +156,6 @@ ppLlvmFunctionHeader (LlvmFunctionDecl n l c r varg p a) args
 {-# SPECIALIZE ppLlvmFunctionHeader :: LlvmFunctionDecl -> [LMString] -> SDoc #-}
 {-# SPECIALIZE ppLlvmFunctionHeader :: LlvmFunctionDecl -> [LMString] -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
--- | Print out a list of function declaration.
-ppLlvmFunctionDecls :: IsDoc doc => LlvmFunctionDecls -> doc
-ppLlvmFunctionDecls decs = vcat $ map ppLlvmFunctionDecl decs
-{-# SPECIALIZE ppLlvmFunctionDecls :: LlvmFunctionDecls -> SDoc #-}
-{-# SPECIALIZE ppLlvmFunctionDecls :: LlvmFunctionDecls -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 -- | Print out a function declaration.
 -- Declarations define the function type but don't define the actual body of

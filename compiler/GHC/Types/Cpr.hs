@@ -6,8 +6,8 @@
 -- "GHC.Core.Opt.CprAnal" and "GHC.Core.Opt.WorkWrap.Utils"
 -- are its primary customers via 'GHC.Types.Id.idCprSig'.
 module GHC.Types.Cpr (
-    Cpr (ConCpr), topCpr, botCpr, flatConCpr, asConCpr,
-    CprType (..), topCprType, botCprType, flatConCprType,
+    Cpr (ConCpr), topCpr, botCpr, asConCpr,
+    CprType (..), topCprType, botCprType,
     lubCprType, applyCprTy, abstractCprTy, trimCprTy,
     UnpackConFieldsResult (..), unpackConFieldsCpr,
     CprSig (..), topCprSig, isTopCprSig, mkCprSigForArity, mkCprSig,
@@ -76,8 +76,6 @@ topCpr = TopCpr
 botCpr :: Cpr
 botCpr = BotCpr
 
-flatConCpr :: ConTag -> Cpr
-flatConCpr t = FlatConCpr t
 
 trimCpr :: Cpr -> Cpr
 trimCpr BotCpr = botCpr
@@ -116,8 +114,6 @@ topCprType = CprType 0 topCpr
 botCprType :: CprType
 botCprType = CprType 0 botCpr
 
-flatConCprType :: ConTag -> CprType
-flatConCprType con_tag = CprType { ct_arty = 0, ct_cpr = flatConCpr con_tag }
 
 lubCprType :: CprType -> CprType -> CprType
 lubCprType ty1@(CprType n1 cpr1) ty2@(CprType n2 cpr2)

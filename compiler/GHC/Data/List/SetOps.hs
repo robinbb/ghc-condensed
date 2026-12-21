@@ -7,15 +7,14 @@
 -}
 
 
-
 -- | Set-like operations on lists
 --
 -- Avoid using them as much as possible
 module GHC.Data.List.SetOps (
-        unionLists, unionListsOrd, minusList,
+        unionListsOrd, minusList,
 
         -- Association lists
-        Assoc, assoc, assocMaybe, assocUsing, assocDefault, assocDefaultUsing,
+        Assoc, assoc, assocMaybe, assocDefaultUsing,
 
         -- Duplicate handling
         hasNoDups, removeDups, removeDupsOn, nubOrdBy, findDupsEq,
@@ -54,7 +53,6 @@ getNth xs n = assertPpr (xs `lengthExceeds` n) (ppr n $$ ppr xs) $
 -}
 
 
-
 -- | Combines the two lists while keeping their order, placing the first argument
 -- first in the result.
 --
@@ -68,20 +66,6 @@ unionListsOrd xs ys
     in (filter (\e -> not $ S.member e set_ys) xs) ++ ys
 {-# INLINABLE unionListsOrd #-} -- Ensure the function can be specialized.
 
--- | Assumes that the arguments contain no duplicates
-unionLists :: (HasDebugCallStack, Outputable a, Eq a) => [a] -> [a] -> [a]
--- We special case some reasonable common patterns.
-unionLists xs [] = xs
-unionLists [] ys = ys
-unionLists [x] ys
-  | isIn "unionLists" x ys = ys
-  | otherwise = x:ys
-unionLists xs [y]
-  | isIn "unionLists" y xs = xs
-  | otherwise = y:xs
-unionLists xs ys
-  = warnPprTrace (lengthExceeds xs 100 || lengthExceeds ys 100) "unionLists" (ppr xs $$ ppr ys) $
-    [x | x <- xs, isn'tIn "unionLists" x ys] ++ ys
 
 -- | Calculate the set difference of two lists. This is
 -- /O((m + n) log n)/, where we subtract a list of /n/ elements
@@ -125,8 +109,6 @@ Inefficient finite maps based on association lists and equality.
 type Assoc a b = [(a,b)]
 
 assoc             :: (Eq a) => String -> Assoc a b -> a -> b
-assocDefault      :: (Eq a) => b -> Assoc a b -> a -> b
-assocUsing        :: (a -> a -> Bool) -> String -> Assoc a b -> a -> b
 -- | Lookup key, fail gracefully using Nothing if not found.
 assocMaybe        :: (Eq a) => Assoc a b -> a -> Maybe b
 assocDefaultUsing :: (a -> a -> Bool) -> b -> Assoc a b -> a -> b
@@ -137,8 +119,6 @@ assocDefaultUsing eq deflt ((k,v) : rest) key
   | otherwise  = assocDefaultUsing eq deflt rest key
 
 assoc crash_msg         list key = assocDefaultUsing (==) (panic ("Failed in assoc: " ++ crash_msg)) list key
-assocDefault deflt      list key = assocDefaultUsing (==) deflt list key
-assocUsing eq crash_msg list key = assocDefaultUsing eq (panic ("Failed in assoc: " ++ crash_msg)) list key
 
 assocMaybe alist key
   = lookup' alist

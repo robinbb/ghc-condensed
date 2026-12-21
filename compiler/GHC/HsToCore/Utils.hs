@@ -21,7 +21,7 @@ module GHC.HsToCore.Utils (
         shareFailureHandler,
         dsHandleMonadicFailure,
         mkCoLetMatchResult, mkViewMatchResult, mkGuardedMatchResult,
-        matchCanFail, mkEvalMatchResult,
+        mkEvalMatchResult,
         mkCoPrimCaseMatchResult, mkDataConCase, mkCoSynCaseMatchResult,
         wrapBind, wrapBinds, bindMatchId,
 
@@ -209,9 +209,6 @@ combineEqnRhss = pure . foldr1 combineMatchResults . fmap eqnMatchResult
 
 -- Functions on MatchResult CoreExprs
 
-matchCanFail :: MatchResult a -> Bool
-matchCanFail (MR_Fallible {})  = True
-matchCanFail (MR_Infallible {}) = False
 
 cantFailMatchResult :: CoreExpr -> MatchResult CoreExpr
 cantFailMatchResult expr = MR_Infallible $ return expr
@@ -978,7 +975,6 @@ mkBinaryTickBox ixT ixF e = do
        let trueBox  = Tick (HpcTick this_mod ixT) (Var trueDataConId)
            falseBox = Tick (HpcTick this_mod ixF) (Var falseDataConId)
        return $ mkIfThenElse e trueBox falseBox
-
 
 
 -- *******************************************************************

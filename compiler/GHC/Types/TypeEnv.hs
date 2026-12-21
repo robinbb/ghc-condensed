@@ -15,13 +15,11 @@ module GHC.Types.TypeEnv
    , typeEnvPatSyns
    , typeEnvDataCons
    , typeEnvCoAxioms
-   , typeEnvClasses
    )
 where
 
 import GHC.Prelude
 
-import GHC.Core.Class
 import GHC.Core.Coercion.Axiom
 import GHC.Core.ConLike
 import GHC.Core.DataCon
@@ -45,7 +43,6 @@ typeEnvCoAxioms :: TypeEnv -> [CoAxiom Branched]
 typeEnvIds      :: TypeEnv -> [Id]
 typeEnvPatSyns  :: TypeEnv -> [PatSyn]
 typeEnvDataCons :: TypeEnv -> [DataCon]
-typeEnvClasses  :: TypeEnv -> [Class]
 lookupTypeEnv   :: TypeEnv -> Name -> Maybe TyThing
 
 emptyTypeEnv        = emptyNameEnv
@@ -55,8 +52,6 @@ typeEnvCoAxioms env = [ax | ACoAxiom ax <- typeEnvElts env]
 typeEnvIds      env = [id' | AnId id'     <- typeEnvElts env]
 typeEnvPatSyns  env = [ps | AConLike (PatSynCon ps) <- typeEnvElts env]
 typeEnvDataCons env = [dc | AConLike (RealDataCon dc) <- typeEnvElts env]
-typeEnvClasses  env = [cl | tc <- typeEnvTyCons env,
-                            Just cl <- [tyConClass_maybe tc]]
 
 mkTypeEnv :: [TyThing] -> TypeEnv
 mkTypeEnv things = extendTypeEnvList emptyTypeEnv things

@@ -30,17 +30,10 @@ colReset = colCustom "0"
 colBold :: PprColour
 colBold = colCustom ";1"
 
-colBlackFg :: PprColour
-colBlackFg = colCustom "30"
 
 colRedFg :: PprColour
 colRedFg = colCustom "31"
 
-colGreenFg :: PprColour
-colGreenFg = colCustom "32"
-
-colYellowFg :: PprColour
-colYellowFg = colCustom "33"
 
 colBlueFg :: PprColour
 colBlueFg = colCustom "34"
@@ -48,11 +41,6 @@ colBlueFg = colCustom "34"
 colMagentaFg :: PprColour
 colMagentaFg = colCustom "35"
 
-colCyanFg :: PprColour
-colCyanFg = colCustom "36"
-
-colWhiteFg :: PprColour
-colWhiteFg = colCustom "37"
 
 data Scheme =
   Scheme

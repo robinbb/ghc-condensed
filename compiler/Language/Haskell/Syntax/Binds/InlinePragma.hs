@@ -7,7 +7,6 @@ module Language.Haskell.Syntax.Binds.InlinePragma
     InlinePragma(..)
     -- *** Queries
   , isAnyInlinePragma
-  , isInlinablePragma
   , isInlinePragma
   , isNoInlinePragma
   , isOpaquePragma
@@ -234,10 +233,6 @@ isInlinePragma = queryInlineSpec $ \case
   Inline -> True
   _      -> False
 
-isInlinablePragma :: InlinePragma p -> Bool
-isInlinablePragma = queryInlineSpec $ \case
-  Inlinable -> True
-  _         -> False
 
 isNoInlinePragma :: InlinePragma p -> Bool
 isNoInlinePragma = queryInlineSpec $ \case

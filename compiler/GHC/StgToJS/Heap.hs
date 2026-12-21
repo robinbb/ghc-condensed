@@ -6,16 +6,10 @@ module GHC.StgToJS.Heap
   , infoFunArity
   , isObject
   , isThunk
-  , isThunk'
   , isBlackhole
   , isFun
   , isFun'
-  , isPap
   , isPap'
-  , isCon
-  , isCon'
-  , conTag
-  , conTag'
   , closureInfo
   , closureMeta
   , closureField1
@@ -68,9 +62,6 @@ closureCC_ = "cc"
 infoClosureType_ :: FastString
 infoClosureType_ = "t"
 
--- | Infotable tag field name
-infoConTag_ :: FastString
-infoConTag_ = "a"
 
 -- | Infotable arity field name
 infoFunArity_ :: FastString
@@ -96,8 +87,6 @@ isObject c = typeOf c .===. String "object"
 isThunk :: JStgExpr -> JStgExpr
 isThunk c = closureType c .===. toJExpr Thunk
 
-isThunk' :: JStgExpr -> JStgExpr
-isThunk' f = infoClosureType f .===. toJExpr Thunk
 
 isBlackhole :: JStgExpr -> JStgExpr
 isBlackhole c = closureType c .===. toJExpr Blackhole
@@ -108,23 +97,10 @@ isFun c = closureType c .===. toJExpr Fun
 isFun' :: JStgExpr -> JStgExpr
 isFun' f = infoClosureType f .===. toJExpr Fun
 
-isPap :: JStgExpr -> JStgExpr
-isPap c = closureType c .===. toJExpr Pap
 
 isPap' :: JStgExpr -> JStgExpr
 isPap' f = infoClosureType f .===. toJExpr Pap
 
-isCon :: JStgExpr -> JStgExpr
-isCon c = closureType c .===. toJExpr Con
-
-isCon' :: JStgExpr -> JStgExpr
-isCon' f = infoClosureType f .===. toJExpr Con
-
-conTag :: JStgExpr -> JStgExpr
-conTag = conTag' . closureInfo
-
-conTag' :: JStgExpr -> JStgExpr
-conTag' f = f .^ infoConTag_
 
 -- | Get closure infotable
 closureInfo :: JStgExpr -> JStgExpr

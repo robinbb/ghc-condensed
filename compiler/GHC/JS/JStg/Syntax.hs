@@ -58,7 +58,6 @@ module GHC.JS.JStg.Syntax
   , SaneDouble(..)
   , data Func
   , global
-  , local
   ) where
 
 import GHC.Prelude
@@ -313,7 +312,3 @@ instance NFData AOp
 -- | construct a JS reference, intended to refer to a global name
 global :: FastString -> JStgExpr
 global = Var . name
-
--- | construct a JS reference, intended to refer to a local name
-local :: FastString -> JStgExpr
-local = Var . name

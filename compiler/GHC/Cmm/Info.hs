@@ -2,7 +2,6 @@
 module GHC.Cmm.Info (
   mkEmptyContInfoTable,
   cmmToRawCmm,
-  srtEscape,
 
   -- info table accessors
   closureInfoPtr,
@@ -25,7 +24,6 @@ module GHC.Cmm.Info (
   maxStdInfoTableSizeW,
   maxRetInfoTableSizeW,
   stdInfoTableSizeB,
-  conInfoTableSizeB,
   stdSrtBitmapOffset,
   stdClosureTypeOffset,
   stdPtrsOffset, stdNonPtrsOffset
@@ -440,9 +438,6 @@ newStringLit bytes
 
 -- Misc utils
 
--- | Value of the srt field of an info table when using an StgLargeSRT
-srtEscape :: Platform -> StgHalfWord
-srtEscape platform = toStgHalfWord platform (-1)
 
 -------------------------------------------------------------------------
 --
@@ -611,6 +606,3 @@ stdPtrsOffset profile = stdInfoTableSizeB profile - 2 * profileWordSizeInBytes p
 stdNonPtrsOffset :: Profile -> ByteOff
 stdNonPtrsOffset profile = stdInfoTableSizeB profile - 2 * profileWordSizeInBytes profile
                                                      + halfWordSize (profilePlatform profile)
-
-conInfoTableSizeB :: Profile -> Int
-conInfoTableSizeB profile = stdInfoTableSizeB profile + profileWordSizeInBytes profile

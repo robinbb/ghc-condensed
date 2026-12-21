@@ -1,17 +1,9 @@
 -- Character classification
 
 module GHC.Parser.CharClass
-        ( is_ident      -- Char# -> Bool
-        , is_symbol     -- Char# -> Bool
-        , is_any        -- Char# -> Bool
-        , is_space      -- Char# -> Bool
-        , is_lower      -- Char# -> Bool
-        , is_upper      -- Char# -> Bool
-        , is_digit      -- Char# -> Bool
-        , is_alphanum   -- Char# -> Bool
+        ( is_space      -- Char# -> Bool
 
-        , is_decdigit, is_hexdigit, is_octdigit, is_bindigit
-        , hexDigit, octDecDigit
+        , is_decdigit, is_hexdigit, is_octdigit, hexDigit, octDecDigit
         ) where
 
 import GHC.Prelude
@@ -38,16 +30,8 @@ cDigit  = 64
 is_ctype :: Word8 -> Char -> Bool
 is_ctype mask c = c <= '\127' && (charType c .&. mask) /= 0
 
-is_ident, is_symbol, is_any, is_space, is_lower, is_upper, is_digit,
-    is_alphanum :: Char -> Bool
-is_ident  = is_ctype cIdent
-is_symbol = is_ctype cSymbol
-is_any    = is_ctype cAny
+is_space :: Char -> Bool
 is_space  = is_ctype cSpace
-is_lower  = is_ctype cLower
-is_upper  = is_ctype cUpper
-is_digit  = is_ctype cDigit
-is_alphanum = is_ctype (cLower+cUpper+cDigit)
 
 -- Utils
 
@@ -71,8 +55,6 @@ is_hexdigit c
 is_octdigit :: Char -> Bool
 is_octdigit c = c >= '0' && c <= '7'
 
-is_bindigit :: Char -> Bool
-is_bindigit c = c == '0' || c == '1'
 
 to_lower :: Char -> Char
 to_lower c

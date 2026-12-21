@@ -16,7 +16,7 @@ module GHC.Core.Opt.Simplify.Monad (
 
         -- Counting
         SimplCount, tick, freeTick, checkedTick,
-        getSimplCount, zeroSimplCount, pprSimplCount,
+        zeroSimplCount, pprSimplCount,
         plusSimplCount, isZeroSimplCount
     ) where
 
@@ -226,8 +226,6 @@ newJoinId bndrs body_ty
 ************************************************************************
 -}
 
-getSimplCount :: SimplM SimplCount
-getSimplCount = SM (\_st_env sc -> return (sc, sc))
 
 tick :: Tick -> SimplM ()
 tick t = SM (\st_env sc -> let

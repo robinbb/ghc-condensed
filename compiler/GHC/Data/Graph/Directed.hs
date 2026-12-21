@@ -12,8 +12,6 @@ module GHC.Data.Graph.Directed (
         topologicalSortG,
         verticesG, edgesG, hasVertexG,
         reachablesG,
-        transposeG, outgoingG,
-        emptyG,
 
         findCycle,
 
@@ -346,10 +344,6 @@ topologicalSortG :: Graph node -> [node]
 topologicalSortG graph = map (gr_vertex_to_node graph) result
   where result = {-# SCC "Digraph.topSort" #-} G.topSort (gr_int_graph graph)
 
-outgoingG :: Graph node -> node -> [node]
-outgoingG graph from = map (gr_vertex_to_node graph) result
-  where from_vertex = expectJust (gr_node_to_vertex graph from)
-        result = gr_int_graph graph ! from_vertex
 
 -- | Given a list of roots, return all reachable nodes in topological order.
 -- Implemented using a depth-first traversal.
@@ -361,18 +355,6 @@ reachablesG graph froms = map (gr_vertex_to_node graph) result
 
 hasVertexG :: Graph node -> node -> Bool
 hasVertexG graph node = isJust $ gr_node_to_vertex graph node
-
-transposeG :: Graph node -> Graph node
-transposeG graph = Graph (G.transposeG (gr_int_graph graph))
-                         (gr_vertex_to_node graph)
-                         (gr_node_to_vertex graph)
-
-emptyG :: Graph node -> Bool
-emptyG g = graphEmpty (gr_int_graph g)
-
-graphEmpty :: G.Graph -> Bool
-graphEmpty g = lo > hi
-  where (lo, hi) = bounds g
 
 
 {-
@@ -481,4 +463,3 @@ graphFromVerticesAndAdjacency vertices edges = Graph graph vertex_node (key_vert
                                   expectJust $ key_vertex b)
         reduced_edges = map key_vertex_pair edges
         graph = G.buildG bounds' reduced_edges
-

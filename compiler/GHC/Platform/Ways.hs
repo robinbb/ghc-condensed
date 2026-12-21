@@ -47,7 +47,6 @@ module GHC.Platform.Ways
    , hostIsDynamic
    , hostIsThreaded
    , hostIsDebugged
-   , hostIsTracing
    )
 where
 
@@ -239,14 +238,6 @@ hostIsDebugged :: Bool
 hostIsDebugged = rtsIsDebugged_ /= 0
 
 foreign import ccall unsafe "rts_isDebugged" rtsIsDebugged_ :: Int
-
--- | Consult the RTS to find whether it is tracing.
-hostIsTracing :: Bool
-hostIsTracing = rtsIsTracing_ /= 0
-
-foreign import ccall unsafe "rts_isTracing" rtsIsTracing_ :: Int
-
-
 
 
 -- | Host ways.

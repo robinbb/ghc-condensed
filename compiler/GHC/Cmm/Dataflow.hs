@@ -14,10 +14,9 @@ module GHC.Cmm.Dataflow
   ( C, O, Block
   , lastNode, entryLabel
   , foldNodesBwdOO
-  , foldRewriteNodesBwdOO
   , DataflowLattice(..), OldFact(..), NewFact(..), JoinedFact(..)
   , TransferFun, RewriteFun
-  , Fact, FactBase
+  , FactBase
   , getFact, mkFactBase
   , analyzeCmmFwd, analyzeCmmBwd
   , rewriteCmmBwd
@@ -42,9 +41,6 @@ import GHC.Cmm.Dataflow.Block
 import GHC.Cmm.Dataflow.Graph
 import GHC.Cmm.Dataflow.Label
 
-type family   Fact (x :: Extensibility) f :: Type
-type instance Fact C f = FactBase f
-type instance Fact O f = f
 
 newtype OldFact a = OldFact a
 
@@ -413,37 +409,5 @@ foldNodesBwdOO funOO = go
     go BNil f = f
 {-# INLINABLE foldNodesBwdOO #-}
 
--- | Folds backward over all the nodes of an open-open block and allows
--- rewriting them. The accumulator is both the block of nodes and @f@ (usually
--- dataflow facts).
--- Strict in both accumulated parts.
-foldRewriteNodesBwdOO
-    :: forall f node.
-       (node O O -> f -> UniqDSM (Block node O O, f))
-    -> Block node O O
-    -> f
-    -> UniqDSM (Block node O O, f)
-foldRewriteNodesBwdOO rewriteOO initBlock initFacts = go initBlock initFacts
-  where
-    go (BCons node1 block1) !fact1 = (rewriteOO node1 `comp` go block1) fact1
-    go (BSnoc block1 node1) !fact1 = (go block1 `comp` rewriteOO node1) fact1
-    go (BCat blockA1 blockB1) !fact1 = (go blockA1 `comp` go blockB1) fact1
-    go (BMiddle node') !fact1 = rewriteOO node' fact1
-    go BNil !fact = return (BNil, fact)
-
-    comp rew1 rew2 = \f1 -> do
-        (b, f2) <- rew2 f1
-        (a, !f3) <- rew1 f2
-        let !c = joinBlocksOO a b
-        return (c, f3)
-    {-# INLINE comp #-}
-{-# INLINABLE foldRewriteNodesBwdOO #-}
-
-joinBlocksOO :: Block n O O -> Block n O O -> Block n O O
-joinBlocksOO BNil b = b
-joinBlocksOO b BNil = b
-joinBlocksOO (BMiddle n) b = blockCons n b
-joinBlocksOO b (BMiddle n) = blockSnoc b n
-joinBlocksOO b1 b2 = BCat b1 b2
 
 type IntHeap = IntSet

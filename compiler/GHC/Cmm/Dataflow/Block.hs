@@ -22,12 +22,9 @@ module GHC.Cmm.Dataflow.Block
     , foldBlockNodesB
     , foldBlockNodesB3
     , foldBlockNodesF
-    , isEmptyBlock
     , lastNode
     , mapBlock
-    , mapBlock'
     , mapBlock3'
-    , replaceFirstNode
     , replaceLastNode
     ) where
 
@@ -85,11 +82,6 @@ data Block n e x where
 -- Simple operations on Blocks
 
 -- Predicates
-
-isEmptyBlock :: Block n e x -> Bool
-isEmptyBlock BNil       = True
-isEmptyBlock (BCat l r) = isEmptyBlock l && isEmptyBlock r
-isEmptyBlock _          = False
 
 
 -- Building
@@ -169,9 +161,6 @@ blockFromList = foldr BCons BNil
 
 -- Modifying
 
-replaceFirstNode :: Block n C x -> n C O -> Block n C x
-replaceFirstNode (BlockCO _ b)   f = BlockCO f b
-replaceFirstNode (BlockCC _ b n) f = BlockCC f b n
 
 replaceLastNode :: Block n x C -> n O C -> Block n x C
 replaceLastNode (BlockOC   b _) n = BlockOC b n
@@ -240,9 +229,6 @@ mapBlock f (BCat b1 b2)    = BCat    (mapBlock f b1) (mapBlock f b2)
 mapBlock f (BSnoc b n)     = BSnoc   (mapBlock f b)  (f n)
 mapBlock f (BCons n b)     = BCons   (f n)  (mapBlock f b)
 
--- | A strict 'mapBlock'
-mapBlock' :: (forall e' x'. n e' x' -> n' e' x') -> (Block n e x -> Block n' e x)
-mapBlock' f = mapBlock3' (f, f, f)
 
 -- | map over a block, with different functions to apply to first nodes,
 -- middle nodes and last nodes respectively.  The map is strict.
@@ -315,4 +301,3 @@ foldBlockNodesB3 (ff, fm, fl) = block
         cat' f f' = f . f'
 
 foldBlockNodesB f = foldBlockNodesB3 (f, f, f)
-

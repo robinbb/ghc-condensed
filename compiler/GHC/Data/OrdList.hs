@@ -12,10 +12,10 @@
 -- appended in linear time.
 module GHC.Data.OrdList (
         OrdList, data NilOL, data ConsOL, data SnocOL,
-        nilOL, isNilOL, unitOL, appOL, consOL, snocOL, concatOL, lastOL,
+        nilOL, isNilOL, unitOL, appOL, consOL, snocOL, concatOL,
         headOL,
-        mapOL, mapOL', fromOL, toOL, foldrOL, foldlOL,
-        partitionOL, reverseOL, fromOLReverse, strictlyEqOL, strictlyOrdOL
+        mapOL', fromOL, toOL, foldrOL, foldlOL,
+        partitionOL, fromOLReverse, strictlyEqOL, strictlyOrdOL
 ) where
 
 import GHC.Prelude
@@ -73,7 +73,6 @@ consOL   :: a           -> OrdList a -> OrdList a
 appOL    :: OrdList a   -> OrdList a -> OrdList a
 concatOL :: [OrdList a] -> OrdList a
 headOL   :: OrdList a   -> a
-lastOL   :: OrdList a   -> a
 lengthOL :: OrdList a   -> Int
 
 nilOL        = None
@@ -139,12 +138,6 @@ headOL (Cons a _)  = a
 headOL (Snoc as _) = headOL as
 headOL (Two as _)  = headOL as
 
-lastOL None        = panic "lastOL"
-lastOL (One a)     = a
-lastOL (Many as)   = NE.last as
-lastOL (Cons _ as) = lastOL as
-lastOL (Snoc _ a)  = a
-lastOL (Two _ as)  = lastOL as
 
 lengthOL None        = 0
 lengthOL (One _)     = 1
@@ -182,8 +175,6 @@ fromOLReverse a = go a []
         go (Two a2 b)  acc = go b (go a2 acc)
         go (Many xs)  acc = reverse (NE.toList xs) ++ acc
 
-mapOL :: (a -> b) -> OrdList a -> OrdList b
-mapOL = fmap
 
 mapOL' :: (a->b) -> OrdList a -> OrdList b
 mapOL' _ None        = None
@@ -242,13 +233,6 @@ toOL [] = None
 toOL [x] = One x
 toOL (x : xs) = Many (x :| xs)
 
-reverseOL :: OrdList a -> OrdList a
-reverseOL None = None
-reverseOL (One x) = One x
-reverseOL (Cons a b) = Snoc (reverseOL b) a
-reverseOL (Snoc a b) = Cons b (reverseOL a)
-reverseOL (Two a b)  = Two (reverseOL b) (reverseOL a)
-reverseOL (Many xs)  = Many (NE.reverse xs)
 
 -- | Compare not only the values but also the structure of two lists
 strictlyEqOL :: Eq a => OrdList a   -> OrdList a -> Bool

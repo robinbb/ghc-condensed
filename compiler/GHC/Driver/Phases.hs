@@ -8,7 +8,7 @@
 
 module GHC.Driver.Phases (
    Phase(..),
-   happensBefore, eqPhase, isStopLn,
+   happensBefore, eqPhase,
    startPhase,
    phaseInputExt,
 
@@ -28,12 +28,10 @@ module GHC.Driver.Phases (
 
    isHaskellishTarget,
 
-   isHaskellishFilename,
    isHaskellSrcFilename,
    isHaskellSigFilename,
    isObjectFilename,
    isBytecodeFilename,
-   isCishFilename,
    isDynLibFilename,
    isHaskellUserSrcFilename,
    isSourceFilename,
@@ -113,9 +111,6 @@ instance Outputable Phase where
 anyHsc :: Phase
 anyHsc = Hsc (panic "anyHsc")
 
-isStopLn :: Phase -> Bool
-isStopLn StopLn = True
-isStopLn _      = False
 
 eqPhase :: Phase -> Phase -> Bool
 -- Equality of constructors, ignoring the HscSource field
@@ -311,14 +306,11 @@ isHaskellishTarget (_,Just phase) =
   phase `notElem` [ As True, As False, Cc, Cobjc, Cobjcxx, CmmCpp, Cmm, Js
                   , StopLn]
 
-isHaskellishFilename, isHaskellSrcFilename, isCishFilename,
+isHaskellSrcFilename,
     isHaskellUserSrcFilename, isSourceFilename, isHaskellSigFilename,
     isBytecodeFilename
  :: FilePath -> Bool
--- takeExtension return .foo, so we drop 1 to get rid of the .
-isHaskellishFilename     f = isHaskellishSuffix     (drop 1 $ takeExtension f)
 isHaskellSrcFilename     f = isHaskellSrcSuffix     (drop 1 $ takeExtension f)
-isCishFilename           f = isCishSuffix           (drop 1 $ takeExtension f)
 isHaskellUserSrcFilename f = isHaskellUserSrcSuffix (drop 1 $ takeExtension f)
 isSourceFilename         f = isSourceSuffix         (drop 1 $ takeExtension f)
 isHaskellSigFilename     f = isHaskellSigSuffix     (drop 1 $ takeExtension f)

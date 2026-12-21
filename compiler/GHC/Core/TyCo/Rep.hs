@@ -92,7 +92,7 @@ module GHC.Core.TyCo.Rep (
         mkForAllTy, mkForAllTys, mkInvisForAllTys,
         mkPiTy, mkPiTys,
         mkVisFunTyMany, mkVisFunTysMany,
-        nonDetCmpTyLit, cmpTyLit,
+        nonDetCmpTyLit,
 
         -- * Functions over coercions
         pickLR,
@@ -255,9 +255,6 @@ data TyLit
 nonDetCmpTyLit :: TyLit -> TyLit -> Ordering
 nonDetCmpTyLit = cmpTyLitWith NonDetFastString
 
--- Slower than nonDetCmpTyLit but deterministic
-cmpTyLit :: TyLit -> TyLit -> Ordering
-cmpTyLit = cmpTyLitWith LexicalFastString
 
 {-# INLINE cmpTyLitWith #-}
 cmpTyLitWith :: Ord r => (FastString -> r) -> TyLit -> TyLit -> Ordering
@@ -2005,7 +2002,6 @@ Other notes about CoercionHole and HoleCo:
        See also Note [Wanteds rewrite Wanteds: rewriter-sets]
        esp (WRW6), in GHC.Tc.Types.Constraint
 -}
-
 
 
 {- *********************************************************************

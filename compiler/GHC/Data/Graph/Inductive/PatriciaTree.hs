@@ -20,7 +20,6 @@
 
 module GHC.Data.Graph.Inductive.PatriciaTree
     ( Gr
-    , UGr
     )
     where
 
@@ -50,7 +49,6 @@ newtype Gr a b = Gr (GraphRep a b)
 type GraphRep a b = IntMap (Context' a b)
 type Context' a b = (IntMap [b], a, IntMap [b])
 
-type UGr = Gr () ()
 
 ----------------------------------------------------------------------
 -- CLASS INSTANCES
@@ -207,7 +205,6 @@ fastNEMap fn fe (Gr g) = Gr (IM.map f g)
   where
     f :: Context' a b -> Context' c d
     f (ps, a, ss) = (IM.map (map fe) ps, fn a, IM.map (map fe) ss)
-
 
 
 ----------------------------------------------------------------------

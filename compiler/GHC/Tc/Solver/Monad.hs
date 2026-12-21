@@ -34,7 +34,7 @@ module GHC.Tc.Solver.Monad (
     stopWithStage, nopStage,
 
     -- Tracing etc
-    panicTcS, traceTcS, tryEarlyAbortTcS,
+    traceTcS, tryEarlyAbortTcS,
     traceFireTcS, bumpStepCountTcS, csTraceTcS,
     wrapErrTcS, wrapWarnTcS,
 
@@ -80,15 +80,12 @@ module GHC.Tc.Solver.Monad (
     getSafeOverlapFailures,
 
     -- Inert solved dictionaries
-    getSolvedDicts, setSolvedDicts,
     updSolvedDicts, lookupSolvedDict,
 
     -- Irreds
-    foldIrreds,
 
     -- The family application cache
     lookupFamAppInert, lookupFamAppCache, extendFamAppCache,
-    pprKicked,
 
     -- Instantiation
     instDFunType,
@@ -97,13 +94,12 @@ module GHC.Tc.Solver.Monad (
     wrapUnifier, wrapUnifierAndEmit, uPairsTcM,
 
     -- MetaTyVars
-    newFlexiTcSTy, instFlexiX, instFlexiXTcM,
-    cloneMetaTyVar,
+    instFlexiXTcM,
     tcInstSkolTyVarsX,
 
     TcLevel,
-    isFilledMetaTyVar_maybe, isFilledMetaTyVar, isUnfilledMetaTyVar,
-    zonkTyCoVarsAndFV, zonkTcType, zonkTcTypes, zonkTcTyVar, zonkCo,
+    isFilledMetaTyVar_maybe, isUnfilledMetaTyVar,
+    zonkTcType, zonkCo,
     zonkTyCoVarsAndFVList,
     zonkSimples, zonkWC,
     zonkTyCoVarKind,
@@ -667,13 +663,6 @@ of writing (March 2025), this would require wiring in the ExceptionAnnotation
 class, as well as SomeExceptionAnnotation, which is a data type with existentials.
 -}
 
-getSolvedDicts :: TcS (DictMap DictCt)
-getSolvedDicts = do { ics <- getInertSet; return (inert_solved_dicts ics) }
-
-setSolvedDicts :: DictMap DictCt -> TcS ()
-setSolvedDicts solved_dicts
-  = updInertSet $ \ ics ->
-    ics { inert_solved_dicts = solved_dicts }
 
 {- *********************************************************************
 *                                                                      *
@@ -1086,13 +1075,11 @@ wrapWarnTcS :: TcM a -> TcS a
 -- There's no static check; it's up to the user
 wrapWarnTcS = wrapTcS
 
-panicTcS  :: SDoc -> TcS a
 failTcS   :: TcRnMessage -> TcS a
 warnTcS, addErrTcS :: TcRnMessage -> TcS ()
 failTcS      = wrapTcS . TcM.failWith
 warnTcS msg  = wrapTcS (TcM.addDiagnostic msg)
 addErrTcS    = wrapTcS . TcM.addErr
-panicTcS doc = pprPanic "GHC.Tc.Solver.Monad" doc
 
 tryEarlyAbortTcS :: TcS ()
 -- Abort (fail in the monad) if the mode is TcSEarlyAbort
@@ -1588,7 +1575,6 @@ checkCrossLevelClsInst reason bind_lvls use_lvl_idx
   | otherwise = TcM.addErrTc (TcRnBadlyLevelled reason bind_lvls use_lvl_idx Nothing ErrorWithoutFlag)
 
 
-
 -- | Returns the ThLevel of evidence for the solved constraint (if it has evidence)
 -- See Note [Well-levelled instance evidence]
 checkWellLevelledInstanceWhat :: HasCallStack => InstanceWhat -> TcS (Maybe (Set.Set ThLevelIndex))
@@ -1666,14 +1652,10 @@ pprEq ty1 ty2 = pprParendType ty1 <+> char '~' <+> pprParendType ty2
 isFilledMetaTyVar_maybe :: TcTyVar -> TcS (Maybe Type)
 isFilledMetaTyVar_maybe tv = wrapTcS (TcM.isFilledMetaTyVar_maybe tv)
 
-isFilledMetaTyVar :: TcTyVar -> TcS Bool
-isFilledMetaTyVar tv = wrapTcS (TcM.isFilledMetaTyVar tv)
 
 isUnfilledMetaTyVar :: TcTyVar -> TcS Bool
 isUnfilledMetaTyVar tv = wrapTcS $ TcM.isUnfilledMetaTyVar tv
 
-zonkTyCoVarsAndFV :: TcTyCoVarSet -> TcS TcTyCoVarSet
-zonkTyCoVarsAndFV tvs = liftZonkTcS (TcM.zonkTyCoVarsAndFV tvs)
 
 zonkTyCoVarsAndFVList :: [TcTyCoVar] -> TcS [TcTyCoVar]
 zonkTyCoVarsAndFVList tvs = liftZonkTcS (TcM.zonkTyCoVarsAndFVList tvs)
@@ -1684,11 +1666,6 @@ zonkCo = wrapTcS . fmap TcM.liftZonkM TcM.zonkCo
 zonkTcType :: TcType -> TcS TcType
 zonkTcType ty = liftZonkTcS (TcM.zonkTcType ty)
 
-zonkTcTypes :: [TcType] -> TcS [TcType]
-zonkTcTypes tys = liftZonkTcS (TcM.zonkTcTypes tys)
-
-zonkTcTyVar :: TcTyVar -> TcS TcType
-zonkTcTyVar tv = liftZonkTcS (TcM.zonkTcTyVar tv)
 
 zonkSimples :: Cts -> TcS Cts
 zonkSimples cts = liftZonkTcS (TcM.zonkSimples cts)
@@ -1700,9 +1677,6 @@ zonkTyCoVarKind :: TcTyCoVar -> TcS TcTyCoVar
 zonkTyCoVarKind tv = liftZonkTcS (TcM.zonkTyCoVarKind tv)
 
 ----------------------------
-pprKicked :: Int -> SDoc
-pprKicked 0 = empty
-pprKicked n = parens (int n <+> text "kicked out")
 
 
 {- *********************************************************************
@@ -1913,14 +1887,6 @@ instDFunType :: DFunId -> [DFunInstType] -> TcS ([TcType], TcThetaType)
 instDFunType dfun_id inst_tys
   = wrapTcS $ TcM.instDFunType dfun_id inst_tys
 
-newFlexiTcSTy :: Kind -> TcS TcType
-newFlexiTcSTy knd = wrapTcS (TcM.newFlexiTyVarTy knd)
-
-cloneMetaTyVar :: TcTyVar -> TcS TcTyVar
-cloneMetaTyVar tv = wrapTcS (TcM.cloneMetaTyVar tv)
-
-instFlexiX :: Subst -> [TKVar] -> TcS ([TcTyVar], Subst)
-instFlexiX subst tvs = wrapTcS (instFlexiXTcM subst tvs)
 
 instFlexiXTcM :: Subst -> [TKVar] -> TcM ([TcTyVar], Subst)
 -- Makes fresh tyvar, extends the substitution, and the in-scope set

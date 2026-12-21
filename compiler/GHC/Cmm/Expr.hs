@@ -15,15 +15,14 @@ module GHC.Cmm.Expr
 
     , DefinerOfRegs, UserOfRegs
     , foldRegsDefd, foldRegsUsed
-    , foldLocalRegsDefd, foldLocalRegsUsed
+    , foldLocalRegsUsed
 
     , RegSet, LocalRegSet, GlobalRegSet
     , emptyRegSet, elemRegSet, extendRegSet, deleteFromRegSet, mkRegSet
-    , plusRegSet, minusRegSet, timesRegSet, sizeRegSet, nullRegSet
+    , plusRegSet, sizeRegSet, nullRegSet
     , regSetToList
 
     , isTrivialCmmExpr
-    , hasNoGlobalRegs
     , isLit
     , isComparisonExpr
 
@@ -309,13 +308,6 @@ isTrivialCmmExpr (CmmReg _)         = True
 isTrivialCmmExpr (CmmRegOff _ _)    = True
 isTrivialCmmExpr (CmmStackSlot _ _) = panic "isTrivialCmmExpr CmmStackSlot"
 
-hasNoGlobalRegs :: CmmExpr -> Bool
-hasNoGlobalRegs (CmmLoad e _ _)            = hasNoGlobalRegs e
-hasNoGlobalRegs (CmmMachOp _ es)           = all hasNoGlobalRegs es
-hasNoGlobalRegs (CmmLit _)                 = True
-hasNoGlobalRegs (CmmReg (CmmLocal _))      = True
-hasNoGlobalRegs (CmmRegOff (CmmLocal _) _) = True
-hasNoGlobalRegs _                          = False
 
 isLit :: CmmExpr -> Bool
 isLit (CmmLit _) = True
@@ -348,7 +340,7 @@ elemRegSet              :: Ord r => r -> RegSet r -> Bool
 extendRegSet            :: Ord r => RegSet r -> r -> RegSet r
 deleteFromRegSet        :: Ord r => RegSet r -> r -> RegSet r
 mkRegSet                :: Ord r => [r] -> RegSet r
-minusRegSet, plusRegSet, timesRegSet :: Ord r => RegSet r -> RegSet r -> RegSet r
+plusRegSet :: Ord r => RegSet r -> RegSet r -> RegSet r
 sizeRegSet              :: RegSet r -> Int
 regSetToList            :: RegSet r -> [r]
 
@@ -358,9 +350,7 @@ elemRegSet       = Set.member
 extendRegSet     = flip Set.insert
 deleteFromRegSet = flip Set.delete
 mkRegSet         = Set.fromList
-minusRegSet      = Set.difference
 plusRegSet       = Set.union
-timesRegSet      = Set.intersection
 sizeRegSet       = Set.size
 regSetToList     = Set.toList
 
@@ -374,9 +364,6 @@ foldLocalRegsUsed = foldRegsUsed
 class Ord r => DefinerOfRegs r a where
   foldRegsDefd :: Platform -> (b -> r -> b) -> b -> a -> b
 
-foldLocalRegsDefd :: DefinerOfRegs LocalReg a
-                  => Platform -> (b -> LocalReg -> b) -> b -> a -> b
-foldLocalRegsDefd = foldRegsDefd
 
 instance UserOfRegs LocalReg CmmReg where
     foldRegsUsed _ f z (CmmLocal reg) = f z reg

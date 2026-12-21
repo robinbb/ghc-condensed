@@ -3,12 +3,11 @@
 
 {-# LANGUAGE CPP                        #-}
 
-module GHC.Stg.EnforceEpt.Rewrite (rewriteTopBinds, rewriteOpApp)
+module GHC.Stg.EnforceEpt.Rewrite (rewriteTopBinds)
 where
 
 import GHC.Prelude
 
-import GHC.Builtin.PrimOps ( PrimOp(..) )
 import GHC.Types.Basic     ( CbvMark (..), isMarkedCbv
                            , TopLevelFlag(..), isTopLevel )
 import GHC.Types.Id
@@ -476,31 +475,6 @@ rewriteApp (StgApp f args)
 rewriteApp (StgApp f args) = return $ StgApp f args
 rewriteApp _ = panic "Impossible"
 
-{-
-Note [Rewriting primop arguments]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Given an application `op# x y`, is it worth applying `rewriteArg` to
-`x` and `y`?  All that will do will be to set the `tagSig` for that
-occurrence of `x` and `y` to record whether it is evaluated and
-properly tagged. For the vast majority of primops that's a waste of
-time: the argument is an `Int#` or something.
-
-But code generation for `seq#` and the `dataToTag#` ops /does/ consult that
-tag, to statically avoid generating an eval.  All three do so via `cgIdApp`,
-which in turn uses `getCallMethod` which looks at the `tagSig`.
-
-So for these we should call `rewriteArgs`.
-
--}
-
-rewriteOpApp :: InferStgExpr -> RM TgStgExpr
-rewriteOpApp (StgOpApp op args res_ty) = case op of
-  op'@(StgPrimOp primOp)
-    | primOp == DataToTagSmallOp || primOp == DataToTagLargeOp
-    -- see Note [Rewriting primop arguments]
-    -> (StgOpApp op') <$!> rewriteArgs args <*> pure res_ty
-  _ -> pure $! StgOpApp op args res_ty
-rewriteOpApp _ = panic "Impossible"
 
 -- `mkSeq` x x' e generates `case x of x' -> e`
 -- We could also substitute x' for x in e but that's so rarely beneficial

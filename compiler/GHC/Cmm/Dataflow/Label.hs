@@ -18,10 +18,7 @@ module GHC.Cmm.Dataflow.Label
     , setUnions
     , setDifference
     , setIntersection
-    , setIsSubsetOf
     , setFilter
-    , setFoldl
-    , setFoldr
     , setFromList
     , setElems
     -- * Map
@@ -41,22 +38,17 @@ module GHC.Cmm.Dataflow.Label
     , mapUnion
     , mapUnions
     , mapUnionWithKey
-    , mapDifference
-    , mapIntersection
-    , mapIsSubmapOf
     , mapMap
     , mapMapWithKey
     , mapFoldl
     , mapFoldr
     , mapFoldlWithKey
-    , mapFoldMapWithKey
     , mapFilter
     , mapFilterWithKey
     , mapElems
     , mapKeys
     , mapToList
     , mapFromList
-    , mapFromListWith
     , mapMapMaybe
     ) where
 
@@ -143,19 +135,10 @@ setDifference (LS x) (LS y) = LS (S.difference x y)
 setIntersection :: LabelSet -> LabelSet -> LabelSet
 setIntersection (LS x) (LS y) = LS (S.intersection x y)
 
-setIsSubsetOf :: LabelSet -> LabelSet -> Bool
-setIsSubsetOf (LS x) (LS y) = S.isSubsetOf x y
 
 setFilter :: (Label -> Bool) -> LabelSet -> LabelSet
 setFilter f (LS s) = LS (S.filter (f . mkHooplLabel) s)
 
-{-# INLINE setFoldl #-}
-setFoldl :: (t -> Label -> t) -> t -> LabelSet -> t
-setFoldl k z (LS s) = S.foldl (\a v -> k a (mkHooplLabel v)) z s
-
-{-# INLINE setFoldr #-}
-setFoldr :: (Label -> t -> t) -> t -> LabelSet -> t
-setFoldr k z (LS s) = S.foldr (\v a -> k (mkHooplLabel v) a) z s
 
 {-# INLINE setElems #-}
 setElems :: LabelSet -> [Label]
@@ -222,14 +205,6 @@ mapUnions = foldl1WithDefault' mapEmpty mapUnion
 mapUnionWithKey :: (Label -> v -> v -> v) -> LabelMap v -> LabelMap v -> LabelMap v
 mapUnionWithKey f (LM x) (LM y) = LM (M.unionWithKey (f . mkHooplLabel) x y)
 
-mapDifference :: LabelMap v -> LabelMap b -> LabelMap v
-mapDifference (LM x) (LM y) = LM (M.difference x y)
-
-mapIntersection :: LabelMap v -> LabelMap b -> LabelMap v
-mapIntersection (LM x) (LM y) = LM (M.intersection x y)
-
-mapIsSubmapOf :: Eq a => LabelMap a -> LabelMap a -> Bool
-mapIsSubmapOf (LM x) (LM y) = M.isSubmapOf x y
 
 mapMap :: (a -> v) -> LabelMap a -> LabelMap v
 mapMap f (LM m) = LM (M.map f m)
@@ -249,8 +224,6 @@ mapFoldr k z (LM m) = M.foldr k z m
 mapFoldlWithKey :: (t -> Label -> b -> t) -> t -> LabelMap b -> t
 mapFoldlWithKey k z (LM m) = M.foldlWithKey (\a v -> k a (mkHooplLabel v)) z m
 
-mapFoldMapWithKey :: Monoid m => (Label -> t -> m) -> LabelMap t -> m
-mapFoldMapWithKey f (LM m) = M.foldMapWithKey (\k v -> f (mkHooplLabel k) v) m
 
 {-# INLINEABLE mapFilter #-}
 mapFilter :: (v -> Bool) -> LabelMap v -> LabelMap v
@@ -276,8 +249,6 @@ mapToList (LM m) = coerce $ M.toList m
 mapFromList :: [(Label, v)] -> LabelMap v
 mapFromList assocs = LM (M.fromList [(lblToUnique k, v) | (k, v) <- assocs])
 
-mapFromListWith :: (v -> v -> v) -> [(Label, v)] -> LabelMap v
-mapFromListWith f assocs = LM (M.fromListWith f [(lblToUnique k, v) | (k, v) <- assocs])
 
 mapMapMaybe :: (a -> Maybe b) -> LabelMap a -> LabelMap b
 mapMapMaybe f (LM m) = LM (M.mapMaybe f m)

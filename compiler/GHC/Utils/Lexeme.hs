@@ -11,8 +11,8 @@ module GHC.Utils.Lexeme (
           -- represents; these functions do /not/ check that the identifier
           -- is valid.
 
-        isLexCon, isLexVar, isLexId, isLexSym,
-        isLexConId, isLexConSym, isLexVarId, isLexVarSym,
+        isLexCon, isLexSym,
+        isLexConId, isLexConSym, isLexVarSym,
         startsVarSym, startsVarId, startsConSym, startsConId,
 
           -- * Validating identifiers
@@ -57,13 +57,11 @@ this is the case in isLexVarSym by only classifying a name as a symbol
 if all its characters are symbols, not just its first one.
 -}
 
-isLexCon,   isLexVar,    isLexId,    isLexSym    :: FastString -> Bool
-isLexConId, isLexConSym, isLexVarId, isLexVarSym :: FastString -> Bool
+isLexCon, isLexSym :: FastString -> Bool
+isLexConId, isLexConSym, isLexVarSym :: FastString -> Bool
 
 isLexCon cs = isLexConId  cs || isLexConSym cs
-isLexVar cs = isLexVarId  cs || isLexVarSym cs
 
-isLexId  cs = isLexConId  cs || isLexVarId  cs
 isLexSym cs = isLexConSym cs || isLexVarSym cs
 
 -------------
@@ -71,9 +69,6 @@ isLexConId cs = case unpackFS cs of     -- Prefix type or data constructors
   []  -> False                  --      e.g. "Foo", "[]", "(,)"
   c:_ -> cs == fsLit "[]" || startsConId c
 
-isLexVarId cs = case unpackFS cs of     -- Ordinary prefix identifiers
-  []  -> False                  --      e.g. "x", "_x"
-  c:_ -> startsVarId c
 
 isLexConSym cs = case unpackFS cs of    -- Infix type or data constructors
   []  -> False                  --      e.g. ":-:", ":", "->"

@@ -9,7 +9,7 @@
   -- beneficial SpecConstr to fire in the rest of the module.
 
 module GHC.Tc.Solver.Rewrite(
-   rewrite, rewriteForErrors, rewriteArgsNom,
+   rewrite, rewriteForErrors,
    rewriteType
  ) where
 
@@ -271,26 +271,6 @@ rewriteForErrors ev ty
            NomEq -> result
            ReprEq -> (mkSubRedn redn, rewriters) }
 
--- See Note [Rewriting]
-rewriteArgsNom :: CtEvidence -> TyCon -> [TcType]
-               -> TcS (Reductions, CoHoleSet)
--- Externally-callable, hence runRewrite
--- Rewrite a vector of types all at once; in fact they are
--- always the arguments of type family or class, so
---      ctEvFlavour ev = Nominal
--- and we want to rewrite all at nominal role
--- The kind passed in is the kind of the type family or class, call it T
--- The kind of T args must be constant (i.e. not depend on the args)
---
--- Final return value returned which Wanteds rewrote another Wanted
--- See Note [Wanteds rewrite Wanteds: rewriter-sets] in GHC.Tc.Types.Constraint
-rewriteArgsNom ev tc tys
-  = do { traceTcS "rewrite_args {" (vcat (map ppr tys))
-       ; (ArgsReductions redns@(Reductions _ tys') kind_co, rewriters)
-           <- runRewriteCtEv ev (rewrite_args_tc tc Nothing tys)
-       ; massert (isReflMCo kind_co)
-       ; traceTcS "rewrite }" (vcat (map ppr tys'))
-       ; return (redns, rewriters) }
 
 -- | Rewrite a type w.r.t. nominal equality. This is useful to rewrite
 -- a type w.r.t. any givens. It does not do type-family reduction. This

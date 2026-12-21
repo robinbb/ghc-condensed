@@ -5,21 +5,20 @@
 -}
 
 
-
 module GHC.Core.Opt.Simplify.Env (
         -- * The simplifier mode
         SimplMode(..), updMode, smPlatform,
 
         -- * Environments
-        SimplEnv(..), pprSimplEnv,   -- Temp not abstract
+        SimplEnv(..), -- Temp not abstract
         SimplPhase(..), isActive, simplStartPhase, simplEndPhase,
-        seArityOpts, seCaseCase, seCaseFolding, seCaseMerge, seCastSwizzle,
-        seDoEtaReduction, seEtaExpand, seFloatEnable, seInline, seNames,
+        seArityOpts, seCaseCase, seCastSwizzle,
+        seDoEtaReduction, seEtaExpand, seFloatEnable, seInline,
         seOptCoercionOpts, sePhase, sePlatform, sePreInline,
-        seRuleOpts, seRules, seUnfoldingOpts,
+        seRuleOpts, seUnfoldingOpts,
         mkSimplEnv, extendIdSubst, extendCvIdSubst,
         extendTvSubst, extendCvSubst,
-        zapSubstEnv, setSubstEnv, bumpCaseDepth,
+        zapSubstEnv, bumpCaseDepth,
         getInScope, setInScopeFromE, setInScopeFromF,
         setInScopeSet, modifyInScope, addNewInScopeIds,
         getSimplRules, enterRecGroupRHSs,
@@ -33,14 +32,13 @@ module GHC.Core.Opt.Simplify.Env (
         -- * Simplifying 'Id' binders
         simplNonRecBndr, simplNonRecJoinBndr, simplRecBndrs, simplRecJoinBndrs,
         simplBinder, simplBinders,
-        substTy, substTyVar, getFullSubst, getTCvSubst,
-        substCo, substCoVar,
+        substTy, getFullSubst, getTCvSubst,
 
         -- * Floats
         SimplFloats(..), emptyFloats, isEmptyFloats, mkRecFloats,
         mkFloatBind, addLetFloats, addJoinFloats, addFloats,
         extendFloats, wrapFloats,
-        isEmptyJoinFloats, isEmptyLetFloats,
+        isEmptyLetFloats,
         doFloatFromRhs, getTopFloatBinds,
 
         -- * LetFloats
@@ -78,7 +76,6 @@ import GHC.Types.Var.Set
 import GHC.Types.Id as Id
 import GHC.Types.InlinePragma ( ActivationGhc, CompilerPhase, isActiveInPhase )
 import GHC.Types.Basic
-import GHC.Types.Unique.FM      ( pprUniqFM )
 
 import GHC.Data.OrdList
 import GHC.Data.Graph.UnVar
@@ -225,11 +222,6 @@ seArityOpts env = sm_arity_opts (seMode env)
 seCaseCase :: SimplEnv -> Bool
 seCaseCase env = sm_case_case (seMode env)
 
-seCaseFolding :: SimplEnv -> Bool
-seCaseFolding env = sm_case_folding (seMode env)
-
-seCaseMerge :: SimplEnv -> Bool
-seCaseMerge env = sm_case_merge (seMode env)
 
 seCastSwizzle :: SimplEnv -> Bool
 seCastSwizzle env = sm_cast_swizzle (seMode env)
@@ -246,8 +238,6 @@ seFloatEnable env = sm_float_enable (seMode env)
 seInline :: SimplEnv -> Bool
 seInline env = sm_inline (seMode env)
 
-seNames :: SimplEnv -> [String]
-seNames env = sm_names (seMode env)
 
 seOptCoercionOpts :: SimplEnv -> OptCoercionOpts
 seOptCoercionOpts env = sm_co_opt_opts (seMode env)
@@ -264,8 +254,6 @@ sePreInline env = sm_pre_inline (seMode env)
 seRuleOpts :: SimplEnv -> RuleOpts
 seRuleOpts env = sm_rule_opts (seMode env)
 
-seRules :: SimplEnv -> Bool
-seRules env = sm_rules (seMode env)
 
 seUnfoldingOpts :: SimplEnv -> UnfoldingOpts
 seUnfoldingOpts env = sm_uf_opts (seMode env)
@@ -455,20 +443,6 @@ isEmptyFloats (SimplFloats { sfLetFloats  = LetFloats fs _
   = assertPpr (isNilOL js) (ppr js ) $
     isNilOL fs
 
-pprSimplEnv :: SimplEnv -> SDoc
--- Used for debugging; selective
-pprSimplEnv env
-  = vcat [text "TvSubst:" <+> ppr (seTvSubst env),
-          text "CvSubst:" <+> ppr (seCvSubst env),
-          text "IdSubst:" <+> id_subst_doc,
-          text "InScope:" <+> in_scope_vars_doc
-    ]
-  where
-   id_subst_doc = pprUniqFM ppr (seIdSubst env)
-   in_scope_vars_doc = pprVarSet (getInScopeVars (seInScope env))
-                                 (vcat . map ppr_one)
-   ppr_one v | isId v = ppr v <+> ppr (idUnfolding v)
-             | otherwise = ppr v
 
 type SimplIdSubst = IdEnv SimplSR -- IdId |--> OutExpr
         -- See Note [Extending the IdSubstEnv] in GHC.Core.Subst
@@ -732,8 +706,6 @@ zapSubstEnv env@(SimplEnv { seInlineDepth = n })
   = env { seTvSubst = emptyVarEnv, seCvSubst = emptyVarEnv, seIdSubst = emptyVarEnv
         , seInlineDepth = n+1 }
 
-setSubstEnv :: SimplEnv -> TvSubstEnv -> CvSubstEnv -> SimplIdSubst -> SimplEnv
-setSubstEnv env tvs cvs ids = env { seTvSubst = tvs, seCvSubst = cvs, seIdSubst = ids }
 
 {-
 ************************************************************************
@@ -859,8 +831,6 @@ isEmptyLetFloats (LetFloats fs _) = isNilOL fs
 emptyJoinFloats :: JoinFloats
 emptyJoinFloats = nilOL
 
-isEmptyJoinFloats :: JoinFloats -> Bool
-isEmptyJoinFloats = isNilOL
 
 unitLetFloat :: OutBind -> LetFloats
 -- This key function constructs a singleton float with the right form
@@ -1377,8 +1347,6 @@ getFullSubst in_scope (SimplEnv { seIdSubst = id_env, seTvSubst = tv_env, seCvSu
 substTy :: HasDebugCallStack => SimplEnv -> Type -> Type
 substTy env ty = Type.substTy (getTCvSubst env) ty
 
-substTyVar :: SimplEnv -> TyVar -> Type
-substTyVar env tv = Type.substTyVar (getTCvSubst env) tv
 
 substTyVarBndr :: SimplEnv -> TyVar -> (SimplEnv, TyVar)
 substTyVarBndr env tv
@@ -1386,8 +1354,6 @@ substTyVarBndr env tv
         (Subst in_scope' _ tv_env' cv_env', tv')
            -> (env { seInScope = in_scope', seTvSubst = tv_env', seCvSubst = cv_env' }, tv')
 
-substCoVar :: SimplEnv -> CoVar -> Coercion
-substCoVar env tv = Coercion.substCoVar (getTCvSubst env) tv
 
 substCoVarBndr :: SimplEnv -> CoVar -> (SimplEnv, CoVar)
 substCoVarBndr env cv
@@ -1395,8 +1361,6 @@ substCoVarBndr env cv
         (Subst in_scope' _ tv_env' cv_env', cv')
            -> (env { seInScope = in_scope', seTvSubst = tv_env', seCvSubst = cv_env' }, cv')
 
-substCo :: SimplEnv -> Coercion -> Coercion
-substCo env co = Coercion.substCo (getTCvSubst env) co
 
 ------------------
 substIdType :: SimplEnv -> Id -> Id

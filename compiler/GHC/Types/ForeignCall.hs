@@ -73,8 +73,6 @@ module GHC.Types.ForeignCall (
   -- * General sub-types
   -- ** CCallConv
   CCallConv(..),
-  -- *** Default construction
-  defaultCCallConv,
   -- *** Pretty-printing
   ccallConvAttribute,
   -- ** CLabelString
@@ -157,8 +155,6 @@ isDynamicTarget :: CCallTarget p -> Bool
 isDynamicTarget DynamicTarget{} = True
 isDynamicTarget _               = False
 
-defaultCCallConv :: CCallConv
-defaultCCallConv = CCallConv
 
 {-
 Generate the gcc attribute corresponding to the given

@@ -30,11 +30,7 @@ module GHC.Utils.Logger
     -- ** Hooks
     , popLogHook
     , pushLogHook
-    , popJsonLogHook
-    , pushJsonLogHook
-    , popDumpHook
     , pushDumpHook
-    , popTraceHook
     , pushTraceHook
     , makeThreadSafe
 
@@ -74,7 +70,6 @@ module GHC.Utils.Logger
     -- * Tracing
     , defaultTraceAction
     , putTraceMsg
-    , loggerTraceFlushUpdate
     , loggerTraceFlush
     , logTraceMsg
     )
@@ -108,8 +103,6 @@ import Control.Concurrent.MVar
 import System.IO.Unsafe
 import Debug.Trace (trace)
 import GHC.Platform.Ways
-import qualified Data.List.NonEmpty as NE
-import GHC.Utils.Misc (expectNonEmpty)
 
 ---------------------------------------------------------------
 -- Log flags
@@ -250,11 +243,6 @@ data Logger = Logger
         -- ^ Logger flags
     }
 
--- | Set the trace flushing function
---
--- The currently set trace flushing function is passed to the updating function
-loggerTraceFlushUpdate :: Logger -> (IO () -> IO ()) -> Logger
-loggerTraceFlushUpdate logger upd = logger { trace_flush = upd (trace_flush logger) }
 
 -- | Calls the trace flushing function
 loggerTraceFlush :: Logger -> IO ()
@@ -309,34 +297,16 @@ popLogHook logger = case log_hook logger of
     []   -> panic "popLogHook: empty hook stack"
     _:hs -> logger { log_hook = hs }
 
--- | Push a json log hook
-pushJsonLogHook :: (LogJsonAction -> LogJsonAction) -> Logger -> Logger
-pushJsonLogHook h logger = logger { json_log_hook = h:json_log_hook logger }
-
-popJsonLogHook :: Logger -> Logger
-popJsonLogHook logger = case json_log_hook logger of
-    []   -> panic "popJsonLogHook: empty hook stack"
-    _:hs -> logger { json_log_hook = hs}
 
 -- | Push a dump hook
 pushDumpHook :: (DumpAction -> DumpAction) -> Logger -> Logger
 pushDumpHook h logger = logger { dump_hook = h:dump_hook logger }
 
--- | Pop a dump hook
-popDumpHook :: Logger -> Logger
-popDumpHook logger = case dump_hook logger of
-    []   -> panic "popDumpHook: empty hook stack"
-    _:hs -> logger { dump_hook = hs }
 
 -- | Push a trace hook
 pushTraceHook :: (forall a. TraceAction a -> TraceAction a) -> Logger -> Logger
 pushTraceHook h logger = logger { trace_hook = h:trace_hook logger }
 
--- | Pop a trace hook
-popTraceHook :: Logger -> Logger
-popTraceHook logger = case trace_hook logger of
-    [] -> panic "popTraceHook: empty hook stack"
-    _  -> logger { trace_hook = NE.tail (expectNonEmpty (trace_hook logger)) }
 
 -- | Make the logger thread-safe
 makeThreadSafe :: Logger -> IO Logger
@@ -573,7 +543,6 @@ chooseDumpFile logflags ways flag
     setDir f = case log_dump_dir logflags of
                  Just d  -> d </> f
                  Nothing ->       f
-
 
 
 -- | Default action for 'traceAction' hook

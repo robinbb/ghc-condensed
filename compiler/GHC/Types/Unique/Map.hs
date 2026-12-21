@@ -15,34 +15,23 @@ module GHC.Types.Unique.Map (
     addToUniqMap,
     addListToUniqMap,
     addToUniqMap_C,
-    addToUniqMap_Acc,
-    addToUniqMap_L,
-    alterUniqMap,
-    addListToUniqMap_C,
-    adjustUniqMap,
     delFromUniqMap,
-    delListFromUniqMap,
     plusUniqMap,
     plusUniqMap_C,
     plusMaybeUniqMap_C,
     plusUniqMapList,
     plusUniqMapListWith,
     minusUniqMap,
-    intersectUniqMap,
     intersectUniqMap_C,
-    disjointUniqMap,
     mapUniqMap,
     filterUniqMap,
     filterWithKeyUniqMap,
-    partitionUniqMap,
-    sizeUniqMap,
     elemUniqMap,
     nonDetKeysUniqMap,
     nonDetEltsUniqMap,
     lookupUniqMap,
     lookupWithDefaultUniqMap,
     anyUniqMap,
-    allUniqMap,
     nonDetUniqMapToList,
     nonDetUniqMapToKeySet,
     nonDetFoldUniqMap
@@ -123,66 +112,10 @@ addToUniqMap_C :: Uniquable k
 addToUniqMap_C f (UniqMap m) k v = UniqMap $
     addToUFM_C (liftC f) m k (k, v)
 
-addToUniqMap_Acc :: Uniquable k
-                 => (b -> a -> a)
-                 -> (b -> a)
-                 -> UniqMap k a
-                 -> k
-                 -> b
-                 -> UniqMap k a
-addToUniqMap_Acc exi new (UniqMap m) k0 v0 = UniqMap $
-    addToUFM_Acc (\b (k, v) -> (k, exi b v))
-                 (\b -> (k0, new b))
-                 m k0 v0
-
--- | Add an element, returns previous lookup result and new map. If
--- old element doesn't exist, add the passed element directly,
--- otherwise compute the element to add using the passed function.
-addToUniqMap_L :: Uniquable k
-               => (k -> a -> a -> a) -- key,old,new
-               -> k
-               -> a -- new
-               -> UniqMap k a
-               -> (Maybe a, UniqMap k a)
-addToUniqMap_L f k v (UniqMap m) = case addToUFM_L
-  (\_k (_, _o) (_, _n) -> (_k, f _k _o _n))
-  k
-  (k, v)
-  m of
-  (_maybe, _ufm) -> (snd <$> _maybe, UniqMap _ufm)
-
-alterUniqMap :: Uniquable k
-             => (Maybe a -> Maybe a)
-             -> UniqMap k a
-             -> k
-             -> UniqMap k a
-alterUniqMap f (UniqMap m) k = UniqMap $
-    alterUFM (fmap (k,) . f . fmap snd) m k
-
-addListToUniqMap_C
-    :: Uniquable k
-    => (a -> a -> a)
-    -> UniqMap k a
-    -> [(k, a)]
-    -> UniqMap k a
-addListToUniqMap_C f (UniqMap m) kvs = UniqMap $
-    addListToUFM_C (liftC f) m
-        [(k,(k,v)) | (k,v) <- kvs]
-
-adjustUniqMap
-    :: Uniquable k
-    => (a -> a)
-    -> UniqMap k a
-    -> k
-    -> UniqMap k a
-adjustUniqMap f (UniqMap m) k = UniqMap $
-    adjustUFM (\(_,v) -> (k,f v)) m k
 
 delFromUniqMap :: Uniquable k => UniqMap k a -> k -> UniqMap k a
 delFromUniqMap (UniqMap m) k = UniqMap $ delFromUFM m k
 
-delListFromUniqMap :: Uniquable k => UniqMap k a -> [k] -> UniqMap k a
-delListFromUniqMap (UniqMap m) ks = UniqMap $ delListFromUFM m ks
 
 plusUniqMap :: UniqMap k a -> UniqMap k a -> UniqMap k a
 plusUniqMap (UniqMap m1) (UniqMap m2) = UniqMap $ plusUFM m1 m2
@@ -208,16 +141,11 @@ plusUniqMapListWith f xs = UniqMap $ plusUFMListWith go (coerce xs)
 minusUniqMap :: UniqMap k a -> UniqMap k b -> UniqMap k a
 minusUniqMap (UniqMap m1) (UniqMap m2) = UniqMap $ minusUFM m1 m2
 
-intersectUniqMap :: UniqMap k a -> UniqMap k b -> UniqMap k a
-intersectUniqMap (UniqMap m1) (UniqMap m2) = UniqMap $ intersectUFM m1 m2
 
 -- | Intersection with a combining function.
 intersectUniqMap_C :: (a -> b -> c) -> UniqMap k a -> UniqMap k b -> UniqMap k c
 intersectUniqMap_C f (UniqMap m1) (UniqMap m2) = UniqMap $ intersectUFM_C (\(k, a) (_, b) -> (k, f a b)) m1 m2
-{-# INLINE intersectUniqMap #-}
 
-disjointUniqMap :: UniqMap k a -> UniqMap k b -> Bool
-disjointUniqMap (UniqMap m1) (UniqMap m2) = disjointUFM m1 m2
 
 mapUniqMap :: (a -> b) -> UniqMap k a -> UniqMap k b
 mapUniqMap f (UniqMap m) = UniqMap $ mapUFM (fmap f) m -- (,) k instance
@@ -228,12 +156,6 @@ filterUniqMap f (UniqMap m) = UniqMap $ filterUFM (f . snd) m
 filterWithKeyUniqMap :: (k -> a -> Bool) -> UniqMap k a -> UniqMap k a
 filterWithKeyUniqMap f (UniqMap m) = UniqMap $ filterUFM (uncurry f) m
 
-partitionUniqMap :: (a -> Bool) -> UniqMap k a -> (UniqMap k a, UniqMap k a)
-partitionUniqMap f (UniqMap m) =
-    coerce $ partitionUFM (f . snd) m
-
-sizeUniqMap :: UniqMap k a -> Int
-sizeUniqMap (UniqMap m) = sizeUFM m
 
 elemUniqMap :: Uniquable k => k -> UniqMap k a -> Bool
 elemUniqMap k (UniqMap m) = elemUFM k m
@@ -247,8 +169,6 @@ lookupWithDefaultUniqMap (UniqMap m) a k = fromMaybe a (fmap snd (lookupUFM m k)
 anyUniqMap :: (a -> Bool) -> UniqMap k a -> Bool
 anyUniqMap f (UniqMap m) = anyUFM (f . snd) m
 
-allUniqMap :: (a -> Bool) -> UniqMap k a -> Bool
-allUniqMap f (UniqMap m) = allUFM (f . snd) m
 
 nonDetUniqMapToList :: UniqMap k a -> [(k, a)]
 nonDetUniqMapToList (UniqMap m) = nonDetEltsUFM m

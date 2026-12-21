@@ -31,7 +31,7 @@ module GHC.Driver.Make (
         IsBootInterface(..), mkNodeKey,
 
         ModNodeKey, ModNodeKeyWithUid(..),
-        ModNodeMap(..), emptyModNodeMap, modNodeMapElems, modNodeMapLookup, modNodeMapInsert, modNodeMapSingleton, modNodeMapUnionWith,
+        ModNodeMap(..),
 
         -- * Re-exports from Downsweep
         checkHomeUnitsClosed,
@@ -406,8 +406,6 @@ newIfaceCache = do
       }
 
 
-
-
 -- | Try to load the program.  See 'LoadHowMuch' for the different modes.
 --
 -- This function implements the core of GHC's @--make@ mode.  It preprocesses,
@@ -768,7 +766,6 @@ load' mhmi_cache how_much diag_wrapper mHscMessage mod_graph = do
                               [ms | (ModuleNodeCompile ms) <- (flattenSCCs (filterToposortToModules  mg2_with_srcimps))]
 
 
-
       -- before we unload anything, make sure we don't leave an old
       -- interactive context around pointing to dead bindings.  Also,
       -- write an empty HPT to allow the old HPT to be GC'd.
@@ -807,7 +804,6 @@ load' mhmi_cache how_much diag_wrapper mHscMessage mod_graph = do
         Succeeded -> do
             liftIO $ debugTraceMsg logger 2 (text "Upsweep completely successful.")
             loadFinish upsweep_ok
-
 
 
 -- | Finish up after a load.
@@ -1078,8 +1074,6 @@ getDependencies direct_deps build_map =
   strictMap (expectJust . flip M.lookup build_map) direct_deps
 
 type BuildM a = StateT BuildLoopState IO a
-
-
 
 
 -- | Given the build plan, creates a graph which indicates where each NodeKey should
@@ -1451,23 +1445,6 @@ topSortModules drop_hs_boot_nodes summaries mb_root_mod
 newtype ModNodeMap a = ModNodeMap { unModNodeMap :: Map.Map ModNodeKey a }
   deriving (Functor, Traversable, Foldable)
 
-emptyModNodeMap :: ModNodeMap a
-emptyModNodeMap = ModNodeMap Map.empty
-
-modNodeMapInsert :: ModNodeKey -> a -> ModNodeMap a -> ModNodeMap a
-modNodeMapInsert k v (ModNodeMap m) = ModNodeMap (Map.insert k v m)
-
-modNodeMapElems :: ModNodeMap a -> [a]
-modNodeMapElems (ModNodeMap m) = Map.elems m
-
-modNodeMapLookup :: ModNodeKey -> ModNodeMap a -> Maybe a
-modNodeMapLookup k (ModNodeMap m) = Map.lookup k m
-
-modNodeMapSingleton :: ModNodeKey -> a -> ModNodeMap a
-modNodeMapSingleton k v = ModNodeMap (M.singleton k v)
-
-modNodeMapUnionWith :: (a -> a -> a) -> ModNodeMap a -> ModNodeMap a -> ModNodeMap a
-modNodeMapUnionWith f (ModNodeMap m) (ModNodeMap n) = ModNodeMap (M.unionWith f m n)
 
 -- | If there are {-# SOURCE #-} imports between strongly connected
 -- components in the topological sort, then those imports can
@@ -1550,7 +1527,6 @@ noHsFileErr loc path
   -}
 
 
-
 cyclicModuleErr :: [ModuleGraphNode] -> MsgEnvelope GhcMessage
 -- From a strongly connected component we find
 -- a single cycle to report
@@ -1622,8 +1598,6 @@ wrapAction msg_wrapper hsc_env k = do
                         Just (err :: SomeAsyncException) -> throwIO err
                         _ -> reportError lcl_logger neverQualify emptyDiagOpts noSrcSpan (text (show exc))
         return Nothing
-
-
 
 
 executeInstantiationNode :: Int

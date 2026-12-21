@@ -2,7 +2,7 @@
 module GHC.Core.Reduction
   (
      -- * Reductions
-     Reduction(..), ReductionN, ReductionR, HetReduction(..),
+     Reduction(..), ReductionN, HetReduction(..),
      Reductions(..),
      mkReduction, mkReductions, mkHetReduction, coercionRedn,
      isReflRedn,
@@ -12,7 +12,7 @@ module GHC.Core.Reduction
      mkReflRedn, mkGReflRightRedn, mkGReflRightMRedn,
      mkGReflLeftRedn, mkGReflLeftMRedn,
      mkAppRedn, mkAppRedns, mkFunRedn,
-     mkForAllRedn, mkHomoForAllRedn, mkTyConAppRedn, mkClassPredRedn,
+     mkForAllRedn, mkHomoForAllRedn, mkTyConAppRedn,
      mkProofIrrelRedn, mkReflCoRedn,
      homogeniseHetRedn,
      unzipRedns,
@@ -25,9 +25,7 @@ module GHC.Core.Reduction
 
 import GHC.Prelude
 
-import GHC.Core.Class      ( Class(classTyCon) )
 import GHC.Core.Coercion
-import GHC.Core.Predicate  ( mkClassPred )
 import GHC.Core.TyCon      ( TyCon )
 import GHC.Core.Type
 
@@ -164,8 +162,6 @@ instance Outputable Reduction where
 -- | A 'Reduction' in which the 'Coercion' has 'Nominal' role.
 type ReductionN = Reduction
 
--- | A 'Reduction' in which the 'Coercion' has 'Representational' role.
-type ReductionR = Reduction
 
 -- | Turn a 'Coercion' into a 'Reduction'
 -- by inspecting the RHS type of the coercion.
@@ -440,13 +436,6 @@ mkTyConAppRedn role tc (Reductions cos' tys)
   = mkReduction (mkTyConAppCo role tc cos') (mkTyConApp tc tys)
 {-# INLINE mkTyConAppRedn #-}
 
--- | Reduce the arguments of a 'Class' 'TyCon'.
-mkClassPredRedn :: Class -> Reductions -> Reduction
-mkClassPredRedn cls (Reductions cos' tys)
-  = mkReduction
-      (mkTyConAppCo Nominal (classTyCon cls) cos')
-      (mkClassPred cls tys)
-{-# INLINE mkClassPredRedn #-}
 
 -- | Obtain 'Reductions' from a list of 'Reduction's by unzipping.
 unzipRedns :: [Reduction] -> Reductions

@@ -221,10 +221,6 @@ getStatType (LMAdd         t _) = getStatType t
 getStatType (LMSub         t _) = getStatType t
 getStatType (LMComment       _) = error "Can't call getStatType on LMComment!"
 
--- | Return the 'LlvmLinkageType' for a 'LlvmVar'
-getLink :: LlvmVar -> LlvmLinkageType
-getLink (LMGlobalVar _ _ l _ _ _) = l
-getLink _                         = Internal
 
 -- | Add a pointer indirection to the supplied type. 'LMLabel' and 'LMVoid'
 -- cannot be lifted.
@@ -248,12 +244,6 @@ pLower (LMPointer x) = x
 pLower x  = pprPanic "llvmGen(pLower)"
             $ ppr x <+> text " is a unlowerable type, need a pointer"
 
--- | Lower a variable of 'LMPointer' type.
-pVarLower :: LlvmVar -> LlvmVar
-pVarLower (LMGlobalVar s t l x a c) = LMGlobalVar s (pLower t) l x a c
-pVarLower (LMLocalVar  s t        ) = LMLocalVar  s (pLower t)
-pVarLower (LMNLocalVar s t        ) = LMNLocalVar s (pLower t)
-pVarLower (LMLitVar    _          ) = error $ "Can't lower a literal type!"
 
 -- | Test if the given 'LlvmType' is an integer
 isInt :: LlvmType -> Bool
@@ -278,10 +268,6 @@ isVector :: LlvmType -> Bool
 isVector (LMVector {}) = True
 isVector _             = False
 
--- | Test if a 'LlvmVar' is global.
-isGlobal :: LlvmVar -> Bool
-isGlobal (LMGlobalVar _ _ _ _ _ _) = True
-isGlobal _                         = False
 
 -- | Width in bits of an 'LlvmType', returns 0 if not applicable
 llvmWidthInBits :: Platform -> LlvmType -> Int
@@ -320,11 +306,8 @@ llvmWidthInBits platform = \case
 -- ** Shortcut for Common Types
 --
 
-i128, i64, i32, i16, i8, i1, i8Ptr :: LlvmType
-i128  = LMInt 128
-i64   = LMInt  64
+i32, i8, i1, i8Ptr :: LlvmType
 i32   = LMInt  32
-i16   = LMInt  16
 i8    = LMInt   8
 i1    = LMInt   1
 i8Ptr = pLift i8
@@ -357,7 +340,6 @@ data LlvmFunctionDecl = LlvmFunctionDecl {
   }
   deriving (Eq)
 
-type LlvmFunctionDecls = [LlvmFunctionDecl]
 
 type LlvmParameter = (LlvmType, [LlvmParamAttr])
 

@@ -6,7 +6,7 @@ module Rules.Generate (
 
 import Development.Shake.FilePath
 import qualified Data.ByteString.Char8 as BS
-import Data.Char (isAlphaNum)
+import Data.Char (isAlphaNum, isDigit)
 import qualified Data.Set as Set
 import Base
 import BindistConfig
@@ -396,21 +396,26 @@ wildcardUnusedBinders file = do
 -- rules), and happy's coerce mode defines a @happyOut@ accessor for every
 -- nonterminal whether or not an action reads it; a top-level binding that
 -- is neither exported nor used is an error in this compiler
--- (DELETED-WARNINGS.md). The names the build reported are listed per
--- generated file and their declaration groups deleted: the signature, the
+-- (DELETED-WARNINGS.md). The template names the build reported are listed
+-- per generated file, the unused accessors of a parser are found in it (a
+-- @happyOutN@ named on no line but its own: the numbering follows the
+-- grammar, so a fixed list broke when a @%name@ went), and their
+-- declaration groups deleted: the signature, the
 -- equations with their continuation lines, an INLINE pragma, or the name's
 -- entry in a comma-separated signature. A changed grammar or generator
 -- version shows up the same way as for the imports above.
 dropUnusedTemplateBindings :: Builder -> FilePath -> Action ()
 dropUnusedTemplateBindings builder file = do
-    let names = [ BS.pack n | (b, suffix, ns) <- table, b == builder, suffix `isSuffixOf` file, n <- ns ]
-    unless (null names) $ do
-        src <- liftIO $ BS.readFile file
-        liftIO $ BS.writeFile file (BS.unlines (go names (BS.lines src)))
+    src <- liftIO $ BS.readFile file
+    let ls = BS.lines src
+        names = [ BS.pack n | (b, suffix, ns) <- table, b == builder, suffix `isSuffixOf` file, n <- ns ]
+             ++ (if builder == Happy then unusedAccessors ls else [])
+    unless (null names) $
+        liftIO $ BS.writeFile file (BS.unlines (go names ls))
   where
     table =
       [ ( Happy, "compiler/build/GHC/Parser.hs"
-        , [ "happyOut27", "happyOut37", "happyOut38", "happyOut335" ] ++ happyTemplate )
+        , happyTemplate )
       , ( Happy, "compiler/build/GHC/Cmm/Parser.hs", happyTemplate )
       , ( Alex, "compiler/build/GHC/Parser/Lexer.hs"
         , [ "alex_tab_size", "alexScan", "alexPrevCharIs", "alexPrevCharIsOneOf" ] )
@@ -427,6 +432,12 @@ dropUnusedTemplateBindings builder file = do
                     , "happyDontSeq" ]
     isIdChar c = isAlphaNum c || c == '_' || c == '\''
     firstWord = BS.takeWhile isIdChar
+    isAccessor n = BS.pack "happyOut" `BS.isPrefixOf` n && BS.length n > 8 && BS.all isDigit (BS.drop 8 n)
+    unusedAccessors ls =
+      let defined = Set.fromList [ w | l <- ls, let w = firstWord l, isAccessor w ]
+          ownLine l = firstWord l `Set.member` defined || BS.pack "{-# INLINE happyOut" `BS.isPrefixOf` l
+          used = Set.fromList [ w | l <- ls, not (ownLine l), w <- BS.splitWith (not . isIdChar) l, isAccessor w ]
+      in Set.toList (defined `Set.difference` used)
     pragmasOf n = [ BS.concat [BS.pack "{-# ", p, BS.pack " ", n, BS.pack " #-}"] | p <- map BS.pack ["INLINE", "NOINLINE", "INLINABLE"] ]
     continuation l = BS.take 1 l `elem` [BS.pack " ", BS.pack "\t"]
     strip = BS.dropWhile (== ' ') . BS.dropWhileEnd (== ' ')

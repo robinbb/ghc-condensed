@@ -94,17 +94,10 @@ module GHC.Data.Word64Map.Strict.Internal (
     , fromListWith
     , fromListWithKey
 
-    -- ** From Ascending Lists
-    , fromAscList
-    , fromAscListWith
-    , fromAscListWithKey
-    , fromDistinctAscList
-
     -- * Insertion
     , insert
     , insertWith
     , insertWithKey
-    , insertLookupWithKey
 
     -- * Deletion\/Update
     , delete
@@ -113,22 +106,16 @@ module GHC.Data.Word64Map.Strict.Internal (
     , update
     , updateWithKey
     , upsert
-    , updateLookupWithKey
     , alter
-    , alterF
 
     -- * Query
     -- ** Lookup
     , lookup
-    , (!?)
     , (!)
     , findWithDefault
     , member
     , notMember
     , lookupLT
-    , lookupGT
-    , lookupLE
-    , lookupGE
 
     -- ** Size
     , null
@@ -148,8 +135,6 @@ module GHC.Data.Word64Map.Strict.Internal (
     -- ** Difference
     , difference
     , (\\)
-    , differenceWith
-    , differenceWithKey
 
     -- ** Intersection
     , intersection
@@ -159,9 +144,6 @@ module GHC.Data.Word64Map.Strict.Internal (
     -- ** Disjoint
     , disjoint
 
-    -- ** Compose
-    , compose
-
     -- ** Universal combining function
     , mergeWithKey
 
@@ -169,15 +151,8 @@ module GHC.Data.Word64Map.Strict.Internal (
     -- ** Map
     , map
     , mapWithKey
-    , traverseWithKey
     , traverseWithKey_
-    , traverseMaybeWithKey
-    , mapAccum
-    , mapAccumWithKey
-    , mapAccumRWithKey
     , mapKeys
-    , mapKeysWith
-    , mapKeysMonotonic
 
     -- * Folds
     , foldr
@@ -189,7 +164,6 @@ module GHC.Data.Word64Map.Strict.Internal (
     -- ** Strict folds
     , foldr'
     , foldl'
-    , foldrWithKey'
     , foldlWithKey'
 
     -- * Conversion
@@ -213,40 +187,13 @@ module GHC.Data.Word64Map.Strict.Internal (
     , partition
     , partitionWithKey
 
-    , takeWhileAntitone
-    , dropWhileAntitone
-    , spanAntitone
-
     , mapMaybe
     , mapMaybeWithKey
-    , mapEither
-    , mapEitherWithKey
 
     , split
-    , splitLookup
-    , splitRoot
-
-    -- * Submap
-    , isSubmapOf, isSubmapOfBy
-    , isProperSubmapOf, isProperSubmapOfBy
 
     -- * Min\/Max
     , lookupMin
-    , lookupMax
-    , findMin
-    , findMax
-    , deleteMin
-    , deleteMax
-    , deleteFindMin
-    , deleteFindMax
-    , updateMin
-    , updateMax
-    , updateMinWithKey
-    , updateMaxWithKey
-    , minView
-    , maxView
-    , minViewWithKey
-    , maxViewWithKey
     ) where
 
 import GHC.Prelude.Basic hiding
@@ -256,8 +203,6 @@ import qualified GHC.Data.Word64Map.Internal as L
 import GHC.Data.Word64Map.Internal
   ( Word64Map (..)
   , Key
-  , mask
-  , branchMask
   , nomatch
   , zero
   , natFromInt
@@ -266,17 +211,12 @@ import GHC.Data.Word64Map.Internal
   , binCheckLeft
   , binCheckRight
   , link
-  , linkWithMask
-
   , (\\)
   , (!)
-  , (!?)
   , empty
   , assocs
   , filter
   , filterWithKey
-  , findMin
-  , findMax
   , foldMapWithKey
   , foldr
   , foldl
@@ -285,52 +225,28 @@ import GHC.Data.Word64Map.Internal
   , foldlWithKey
   , foldrWithKey
   , foldlWithKey'
-  , foldrWithKey'
   , keysSet
   , mergeWithKey'
-  , compose
   , delete
-  , deleteMin
-  , deleteMax
-  , deleteFindMax
-  , deleteFindMin
   , difference
   , elems
   , intersection
   , disjoint
-  , isProperSubmapOf
-  , isProperSubmapOfBy
-  , isSubmapOf
-  , isSubmapOfBy
   , lookup
-  , lookupLE
-  , lookupGE
   , lookupLT
-  , lookupGT
   , lookupMin
-  , lookupMax
-  , minView
-  , maxView
-  , minViewWithKey
-  , maxViewWithKey
   , keys
   , mapKeys
-  , mapKeysMonotonic
   , member
   , notMember
   , null
   , partition
   , partitionWithKey
-  , takeWhileAntitone
-  , dropWhileAntitone
-  , spanAntitone
   , restrictKeys
   , size
   , sizeAtMost
   , compareSize
   , split
-  , splitLookup
-  , splitRoot
   , toAscList
   , toDescList
   , toList
@@ -341,7 +257,6 @@ import GHC.Data.Word64Map.Internal
   )
 import qualified GHC.Data.Word64Set.Internal as Word64Set
 import GHC.Utils.Containers.Internal.BitUtil
-import GHC.Utils.Containers.Internal.StrictPair
 import qualified Data.Foldable as Foldable
 
 {--------------------------------------------------------------------
@@ -459,20 +374,6 @@ insertWithKey f !k x t =
 -- > insertLookup 5 "x" (fromList [(5,"a"), (3,"b")]) == (Just "a", fromList [(3, "b"), (5, "x")])
 -- > insertLookup 7 "x" (fromList [(5,"a"), (3,"b")]) == (Nothing,  fromList [(3, "b"), (5, "a"), (7, "x")])
 
-insertLookupWithKey :: (Key -> a -> a -> a) -> Key -> a -> Word64Map a -> (Maybe a, Word64Map a)
-insertLookupWithKey f0 !k0 x0 t0 = toPair $ go f0 k0 x0 t0
-  where
-    go f k x t =
-      case t of
-        Bin p m l r
-          | nomatch k p m -> Nothing :*: link k (singleton k x) p t
-          | zero k m      -> let (found :*: l') = go f k x l in (found :*: Bin p m l' r)
-          | otherwise     -> let (found :*: r') = go f k x r in (found :*: Bin p m l r')
-        Tip ky y
-          | k==ky         -> (Just y :*: (Tip k $! f k x y))
-          | otherwise     -> (Nothing :*: link k (singleton k x) ky t)
-        Nil -> Nothing :*: (singleton k x)
-
 
 {--------------------------------------------------------------------
   Deletion
@@ -572,23 +473,6 @@ upsert f !k Nil = Tip k $! f Nothing
 -- > updateLookupWithKey f 7 (fromList [(5,"a"), (3,"b")]) == (Nothing,  fromList [(3, "b"), (5, "a")])
 -- > updateLookupWithKey f 3 (fromList [(5,"a"), (3,"b")]) == (Just "b", singleton 5 "a")
 
-updateLookupWithKey ::  (Key -> a -> Maybe a) -> Key -> Word64Map a -> (Maybe a,Word64Map a)
-updateLookupWithKey f0 !k0 t0 = toPair $ go f0 k0 t0
-  where
-    go f k t =
-      case t of
-        Bin p m l r
-          | nomatch k p m -> (Nothing :*: t)
-          | zero k m      -> let (found :*: l') = go f k l in (found :*: binCheckLeft p m l' r)
-          | otherwise     -> let (found :*: r') = go f k r in (found :*: binCheckRight p m l r')
-        Tip ky y
-          | k==ky         -> case f k y of
-                               Just !y' -> (Just y :*: Tip ky y')
-                               Nothing  -> (Just y :*: Nil)
-          | otherwise     -> (Nothing :*: t)
-        Nil -> (Nothing :*: Nil)
-
-
 
 -- | \(O(\min(n,W))\). The expression (@'alter' f k map@) alters the value @x@ at @k@, or absence thereof.
 -- 'alter' can be used to insert, delete, or update a value in an 'Word64Map'.
@@ -641,15 +525,6 @@ alter f !k t =
 --
 -- @since 0.5.8
 
-alterF :: Functor f
-       => (Maybe a -> f (Maybe a)) -> Key -> Word64Map a -> f (Word64Map a)
--- This implementation was modified from 'Control.Lens.At'.
-alterF f k m = (<$> f mv) $ \fres ->
-  case fres of
-    Nothing -> maybe m (const (delete k m)) mv
-    Just !v' -> insert k v' m
-  where mv = lookup k m
-
 
 {--------------------------------------------------------------------
   Union
@@ -691,9 +566,6 @@ unionWithKey f m1 m2
 -- > differenceWith f (fromList [(5, "a"), (3, "b")]) (fromList [(5, "A"), (3, "B"), (7, "C")])
 -- >     == singleton 3 "b:B"
 
-differenceWith :: (a -> b -> Maybe a) -> Word64Map a -> Word64Map b -> Word64Map a
-differenceWith f m1 m2
-  = differenceWithKey (\_ x y -> f x y) m1 m2
 
 -- | \(O(n+m)\). Difference with a combining function. When two equal keys are
 -- encountered, the combining function is applied to the key and both values.
@@ -704,9 +576,6 @@ differenceWith f m1 m2
 -- > differenceWithKey f (fromList [(5, "a"), (3, "b")]) (fromList [(5, "A"), (3, "B"), (10, "C")])
 -- >     == singleton 3 "3:b|B"
 
-differenceWithKey :: (Key -> a -> b -> Maybe a) -> Word64Map a -> Word64Map b -> Word64Map a
-differenceWithKey f m1 m2
-  = mergeWithKey f id (const Nil) m1 m2
 
 {--------------------------------------------------------------------
   Intersection
@@ -789,48 +658,23 @@ mergeWithKey f g1 g2 = mergeWithKey' bin combine g1 g2
 -- > updateMinWithKey (\ k a -> Just ((show k) ++ ":" ++ a)) (fromList [(5,"a"), (3,"b")]) == fromList [(3,"3:b"), (5,"a")]
 -- > updateMinWithKey (\ _ _ -> Nothing)                     (fromList [(5,"a"), (3,"b")]) == singleton 5 "a"
 
-updateMinWithKey :: (Key -> a -> Maybe a) -> Word64Map a -> Word64Map a
-updateMinWithKey f t =
-  case t of Bin p m l r | m < 0 -> binCheckRight p m l (go f r)
-            _ -> go f t
-  where
-    go f' (Bin p m l r) = binCheckLeft p m (go f' l) r
-    go f' (Tip k y) = case f' k y of
-                        Just !y' -> Tip k y'
-                        Nothing -> Nil
-    go _ Nil = error "updateMinWithKey Nil"
 
 -- | \(O(\log n)\). Update the value at the maximal key.
 --
 -- > updateMaxWithKey (\ k a -> Just ((show k) ++ ":" ++ a)) (fromList [(5,"a"), (3,"b")]) == fromList [(3,"b"), (5,"5:a")]
 -- > updateMaxWithKey (\ _ _ -> Nothing)                     (fromList [(5,"a"), (3,"b")]) == singleton 3 "b"
 
-updateMaxWithKey :: (Key -> a -> Maybe a) -> Word64Map a -> Word64Map a
-updateMaxWithKey f t =
-  case t of Bin p m l r | m < 0 -> binCheckLeft p m (go f l) r
-            _ -> go f t
-  where
-    go f' (Bin p m l r) = binCheckRight p m l (go f' r)
-    go f' (Tip k y) = case f' k y of
-                        Just !y' -> Tip k y'
-                        Nothing -> Nil
-    go _ Nil = error "updateMaxWithKey Nil"
 
 -- | \(O(\log n)\). Update the value at the maximal key.
 --
 -- > updateMax (\ a -> Just ("X" ++ a)) (fromList [(5,"a"), (3,"b")]) == fromList [(3, "b"), (5, "Xa")]
 -- > updateMax (\ _ -> Nothing)         (fromList [(5,"a"), (3,"b")]) == singleton 3 "b"
 
-updateMax :: (a -> Maybe a) -> Word64Map a -> Word64Map a
-updateMax f = updateMaxWithKey (const f)
 
 -- | \(O(\log n)\). Update the value at the minimal key.
 --
 -- > updateMin (\ a -> Just ("X" ++ a)) (fromList [(5,"a"), (3,"b")]) == fromList [(3, "Xb"), (5, "a")]
 -- > updateMin (\ _ -> Nothing)         (fromList [(5,"a"), (3,"b")]) == singleton 5 "a"
-
-updateMin :: (a -> Maybe a) -> Word64Map a -> Word64Map a
-updateMin f = updateMinWithKey (const f)
 
 
 {--------------------------------------------------------------------
@@ -893,35 +737,6 @@ mapWithKey f t
   mapWithKey (\k a -> f (g k a)) xs
  #-}
 
--- | \(O(n)\).
--- @'traverseWithKey' f s == 'fromList' <$> 'traverse' (\(k, v) -> (,) k <$> f k v) ('toList' m)@
--- That is, behaves exactly like a regular 'traverse' except that the traversing
--- function also has access to the key associated with a value.
---
--- > traverseWithKey (\k v -> if odd k then Just (succ v) else Nothing) (fromList [(1, 'a'), (5, 'e')]) == Just (fromList [(1, 'b'), (5, 'f')])
--- > traverseWithKey (\k v -> if odd k then Just (succ v) else Nothing) (fromList [(2, 'c')])           == Nothing
-traverseWithKey :: Applicative t => (Key -> a -> t b) -> Word64Map a -> t (Word64Map b)
-traverseWithKey f = go
-  where
-    go Nil = pure Nil
-    go (Tip k v) = (\ !v' -> Tip k v') <$> f k v
-    go (Bin p m l r)
-      | m < 0     = liftA2 (flip (Bin p m)) (go r) (go l)
-      | otherwise = liftA2 (Bin p m) (go l) (go r)
-{-# INLINE traverseWithKey #-}
-
--- | \(O(n)\). Traverse keys\/values and collect the 'Just' results.
---
--- @since 0.6.4
-traverseMaybeWithKey
-  :: Applicative f => (Key -> a -> f (Maybe b)) -> Word64Map a -> f (Word64Map b)
-traverseMaybeWithKey f = go
-    where
-    go Nil           = pure Nil
-    go (Tip k x)     = maybe Nil (Tip k $!) <$> f k x
-    go (Bin p m l r)
-      | m < 0     = liftA2 (flip (bin p m)) (go r) (go l)
-      | otherwise = liftA2 (bin p m) (go l) (go r)
 
 -- | \(O(n)\). The function @'mapAccum'@ threads an accumulating
 -- argument through the map in ascending order of keys.
@@ -929,8 +744,6 @@ traverseMaybeWithKey f = go
 -- > let f a b = (a ++ b, b ++ "X")
 -- > mapAccum f "Everything: " (fromList [(5,"a"), (3,"b")]) == ("Everything: ba", fromList [(3, "bX"), (5, "aX")])
 
-mapAccum :: (a -> b -> (a,c)) -> a -> Word64Map b -> (a,Word64Map c)
-mapAccum f = mapAccumWithKey (\a' _ x -> f a' x)
 
 -- | \(O(n)\). The function @'mapAccumWithKey'@ threads an accumulating
 -- argument through the map in ascending order of keys.
@@ -938,49 +751,6 @@ mapAccum f = mapAccumWithKey (\a' _ x -> f a' x)
 -- > let f a k b = (a ++ " " ++ (show k) ++ "-" ++ b, b ++ "X")
 -- > mapAccumWithKey f "Everything:" (fromList [(5,"a"), (3,"b")]) == ("Everything: 3-b 5-a", fromList [(3, "bX"), (5, "aX")])
 
-mapAccumWithKey :: (a -> Key -> b -> (a,c)) -> a -> Word64Map b -> (a,Word64Map c)
-mapAccumWithKey f a t
-  = mapAccumL f a t
-
--- | \(O(n)\). The function @'mapAccumL'@ threads an accumulating
--- argument through the map in ascending order of keys.  Strict in
--- the accumulating argument and the both elements of the
--- result of the function.
-mapAccumL :: (a -> Key -> b -> (a,c)) -> a -> Word64Map b -> (a,Word64Map c)
-mapAccumL f0 a0 t0 = toPair $ go f0 a0 t0
-  where
-    go f a t
-      = case t of
-          Bin p m l r
-            | m < 0 ->
-                let (a1 :*: r') = go f a r
-                    (a2 :*: l') = go f a1 l
-                in (a2 :*: Bin p m l' r')
-            | otherwise ->
-                let (a1 :*: l') = go f a l
-                    (a2 :*: r') = go f a1 r
-                in (a2 :*: Bin p m l' r')
-          Tip k x     -> let !(a',!x') = f a k x in (a' :*: Tip k x')
-          Nil         -> (a :*: Nil)
-
--- | \(O(n)\). The function @'mapAccumRWithKey'@ threads an accumulating
--- argument through the map in descending order of keys.
-mapAccumRWithKey :: (a -> Key -> b -> (a,c)) -> a -> Word64Map b -> (a,Word64Map c)
-mapAccumRWithKey f0 a0 t0 = toPair $ go f0 a0 t0
-  where
-    go f a t
-      = case t of
-          Bin p m l r
-            | m < 0 ->
-              let (a1 :*: l') = go f a l
-                  (a2 :*: r') = go f a1 r
-              in (a2 :*: Bin p m l' r')
-            | otherwise ->
-              let (a1 :*: r') = go f a r
-                  (a2 :*: l') = go f a1 l
-              in (a2 :*: Bin p m l' r')
-          Tip k x     -> let !(a',!x') = f a k x in (a' :*: Tip k x')
-          Nil         -> (a :*: Nil)
 
 -- | \(O(n \log n)\).
 -- @'mapKeysWith' c f s@ is the map obtained by applying @f@ to each key of @s@.
@@ -992,8 +762,6 @@ mapAccumRWithKey f0 a0 t0 = toPair $ go f0 a0 t0
 -- > mapKeysWith (++) (\ _ -> 1) (fromList [(1,"b"), (2,"a"), (3,"d"), (4,"c")]) == singleton 1 "cdab"
 -- > mapKeysWith (++) (\ _ -> 3) (fromList [(1,"b"), (2,"a"), (3,"d"), (4,"c")]) == singleton 3 "cdab"
 
-mapKeysWith :: (a -> a -> a) -> (Key->Key) -> Word64Map a -> Word64Map a
-mapKeysWith c f = fromListWith c . foldrWithKey (\k x xs -> (f k, x) : xs) []
 
 {--------------------------------------------------------------------
   Filter
@@ -1028,9 +796,6 @@ mapMaybeWithKey _ Nil = Nil
 -- > mapEither (\ a -> Right a) (fromList [(5,"a"), (3,"b"), (1,"x"), (7,"z")])
 -- >     == (empty, fromList [(5,"a"), (3,"b"), (1,"x"), (7,"z")])
 
-mapEither :: (a -> Either b c) -> Word64Map a -> (Word64Map b, Word64Map c)
-mapEither f m
-  = mapEitherWithKey (\_ x -> f x) m
 
 -- | \(O(n)\). Map keys\/values and separate the 'Left' and 'Right' results.
 --
@@ -1041,18 +806,6 @@ mapEither f m
 -- > mapEitherWithKey (\_ a -> Right a) (fromList [(5,"a"), (3,"b"), (1,"x"), (7,"z")])
 -- >     == (empty, fromList [(1,"x"), (3,"b"), (5,"a"), (7,"z")])
 
-mapEitherWithKey :: (Key -> a -> Either b c) -> Word64Map a -> (Word64Map b, Word64Map c)
-mapEitherWithKey f0 t0 = toPair $ go f0 t0
-  where
-    go f (Bin p m l r)
-      = bin p m l1 r1 :*: bin p m l2 r2
-      where
-        (l1 :*: l2) = go f l
-        (r1 :*: r2) = go f r
-    go f (Tip k x) = case f k x of
-      Left !y  -> (Tip k y :*: Nil)
-      Right !z -> (Nil :*: Tip k z)
-    go _ Nil = (Nil :*: Nil)
 
 {--------------------------------------------------------------------
   Conversions
@@ -1127,9 +880,6 @@ fromListWithKey f xs
 -- > fromAscList [(3,"b"), (5,"a")]          == fromList [(3, "b"), (5, "a")]
 -- > fromAscList [(3,"b"), (5,"a"), (5,"b")] == fromList [(3, "b"), (5, "b")]
 
-fromAscList :: [(Key,a)] -> Word64Map a
-fromAscList = fromMonoListWithKey Nondistinct (\_ x _ -> x)
-{-# NOINLINE fromAscList #-}
 
 -- | \(O(n)\). Build a map from a list of key\/value pairs where
 -- the keys are in ascending order, with a combining function on equal keys.
@@ -1137,9 +887,6 @@ fromAscList = fromMonoListWithKey Nondistinct (\_ x _ -> x)
 --
 -- > fromAscListWith (++) [(3,"b"), (5,"a"), (5,"b")] == fromList [(3, "b"), (5, "ba")]
 
-fromAscListWith :: (a -> a -> a) -> [(Key,a)] -> Word64Map a
-fromAscListWith f = fromMonoListWithKey Nondistinct (\_ x y -> f x y)
-{-# NOINLINE fromAscListWith #-}
 
 -- | \(O(n)\). Build a map from a list of key\/value pairs where
 -- the keys are in ascending order, with a combining function on equal keys.
@@ -1147,9 +894,6 @@ fromAscListWith f = fromMonoListWithKey Nondistinct (\_ x y -> f x y)
 --
 -- > fromAscListWith (++) [(3,"b"), (5,"a"), (5,"b")] == fromList [(3, "b"), (5, "ba")]
 
-fromAscListWithKey :: (Key -> a -> a -> a) -> [(Key,a)] -> Word64Map a
-fromAscListWithKey f = fromMonoListWithKey Nondistinct f
-{-# NOINLINE fromAscListWithKey #-}
 
 -- | \(O(n)\). Build a map from a list of key\/value pairs where
 -- the keys are in ascending order and all distinct.
@@ -1157,9 +901,6 @@ fromAscListWithKey f = fromMonoListWithKey Nondistinct f
 --
 -- > fromDistinctAscList [(3,"b"), (5,"a")] == fromList [(3, "b"), (5, "a")]
 
-fromDistinctAscList :: [(Key,a)] -> Word64Map a
-fromDistinctAscList = fromMonoListWithKey Distinct (\_ x _ -> x)
-{-# NOINLINE fromDistinctAscList #-}
 
 -- | \(O(n)\). Build a map from a list of key\/value pairs with monotonic keys
 -- and a combining function.
@@ -1167,58 +908,3 @@ fromDistinctAscList = fromMonoListWithKey Distinct (\_ x _ -> x)
 -- The precise conditions under which this function works are subtle:
 -- For any branch mask, keys with the same prefix w.r.t. the branch
 -- mask must occur consecutively in the list.
-
-fromMonoListWithKey :: Distinct -> (Key -> a -> a -> a) -> [(Key,a)] -> Word64Map a
-fromMonoListWithKey distinct f = go
-  where
-    go []              = Nil
-    go ((kx,vx) : zs1) = addAll' kx vx zs1
-
-    -- `addAll'` collects all keys equal to `kx` into a single value,
-    -- and then proceeds with `addAll`.
-    addAll' !kx vx []
-        = Tip kx $! vx
-    addAll' !kx vx ((ky,vy) : zs)
-        | Nondistinct <- distinct, kx == ky
-        = let !v = f kx vy vx in addAll' ky v zs
-        -- inlined: | otherwise = addAll kx (Tip kx $! vx) (ky : zs)
-        | m <- branchMask kx ky
-        , Inserted ty zs' <- addMany' m ky vy zs
-        = addAll kx (linkWithMask m ky ty {-kx-} (Tip kx $! vx)) zs'
-
-    -- for `addAll` and `addMany`, kx is /a/ key inside the tree `tx`
-    -- `addAll` consumes the rest of the list, adding to the tree `tx`
-    addAll !_kx !tx []
-        = tx
-    addAll !kx !tx ((ky,vy) : zs)
-        | m <- branchMask kx ky
-        , Inserted ty zs' <- addMany' m ky vy zs
-        = addAll kx (linkWithMask m ky ty {-kx-} tx) zs'
-
-    -- `addMany'` is similar to `addAll'`, but proceeds with `addMany'`.
-    addMany' !_m !kx vx []
-        = Inserted (Tip kx $! vx) []
-    addMany' !m !kx vx zs0@((ky,vy) : zs)
-        | Nondistinct <- distinct, kx == ky
-        = let !v = f kx vy vx in addMany' m ky v zs
-        -- inlined: | otherwise = addMany m kx (Tip kx $! vx) (ky : zs)
-        | mask kx m /= mask ky m
-        = Inserted (Tip kx $! vx) zs0
-        | mxy <- branchMask kx ky
-        , Inserted ty zs' <- addMany' mxy ky vy zs
-        = addMany m kx (linkWithMask mxy ky ty {-kx-} (Tip kx $! vx)) zs'
-
-    -- `addAll` adds to `tx` all keys whose prefix w.r.t. `m` agrees with `kx`.
-    addMany !_m !_kx tx []
-        = Inserted tx []
-    addMany !m !kx tx zs0@((ky,vy) : zs)
-        | mask kx m /= mask ky m
-        = Inserted tx zs0
-        | mxy <- branchMask kx ky
-        , Inserted ty zs' <- addMany' mxy ky vy zs
-        = addMany m kx (linkWithMask mxy ky ty {-kx-} tx) zs'
-{-# INLINE fromMonoListWithKey #-}
-
-data Inserted a = Inserted !(Word64Map a) ![(Key,a)]
-
-data Distinct = Distinct | Nondistinct

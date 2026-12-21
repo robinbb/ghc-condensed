@@ -2,11 +2,9 @@
 
 module GHC.Types.Name.Shape
    ( NameShape(..)
-   , emptyNameShape
    , mkNameShape
    , extendNameShape
    , nameShapeExports
-   , substNameShape
    , maybeSubstNameShape
    )
 where
@@ -56,8 +54,6 @@ import Control.Monad
 -- and {A.g} to impl:C.g
 
 
-
-
 -- The 'NameShape' type is defined in GHC.Tc.Types, because GHC.Tc.Types
 -- needs to refer to NameShape, and having GHC.Tc.Types import
 -- NameShape (even by SOURCE) would cause a large number of
@@ -73,11 +69,6 @@ data NameShape = NameShape {
 -- NB: substitution functions need 'HscEnv' since they need the name cache
 -- to allocate new names if we change the 'Module' of a 'Name'
 
--- | Create an empty 'NameShape' (i.e., the renaming that
--- would occur with an implementing module with no exports)
--- for a specific hole @mod_name@.
-emptyNameShape :: ModuleName -> NameShape
-emptyNameShape mod_name = NameShape mod_name [] emptyOccEnv
 
 -- | Create a 'NameShape' corresponding to an implementing
 -- module for the hole @mod_name@ that exports a list of 'AvailInfo's.
@@ -127,15 +118,6 @@ extendNameShape hsc_env ns as =
 nameShapeExports :: NameShape -> [AvailInfo]
 nameShapeExports = ns_exports
 
--- | Given a 'Name', substitute it according to the 'NameShape' implied
--- substitution, i.e. map @{A.T}@ to @M.T@, if the implementing module
--- exports @M.T@.
-substNameShape :: NameShape -> Name -> Name
-substNameShape ns n | nameModule n == ns_module ns
-                    , Just n' <- lookupOccEnv (ns_map ns) (occName n)
-                    = n'
-                    | otherwise
-                    = n
 
 -- | Like 'substNameShape', but returns @Nothing@ if no substitution
 -- works.

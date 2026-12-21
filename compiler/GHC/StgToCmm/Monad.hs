@@ -23,7 +23,7 @@ module GHC.StgToCmm.Monad (
 
         newTemp,
 
-        getCmm, aGraphToGraph, getPlatform, getProfile,
+        getCmm, getPlatform, getProfile,
         getCodeR, getCode, getCodeScoped, getHeapUsage,
         getContext,
 
@@ -885,8 +885,3 @@ mkCmmCall f results actuals updfr_off
 
 -- ----------------------------------------------------------------------------
 -- turn CmmAGraph into CmmGraph, for making a new proc.
-
-aGraphToGraph :: CmmAGraphScoped -> FCode DCmmGraph
-aGraphToGraph stmts
-  = do  { l <- newBlockId
-        ; return (labelAGraph l stmts) }

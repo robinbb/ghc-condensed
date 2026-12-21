@@ -26,7 +26,6 @@
 module GHC.Parser
    ( parseModule, parseSignature, parseImport, parseStatement, parseBackpack
    , parseDeclaration, parseExpression, parsePattern
-   , parseTypeSignature
    , parseStmt, parseIdentifier
    , parseType, parseHeader
    , parseModuleNoHaddock
@@ -746,8 +745,6 @@ TH_QQUASIQUOTE  { L _ (ITqQuasiQuote _) }
 
 %monad { P } { >>= } { return }
 %lexer { (lexer True) } { L _ ITeof }
-  -- Replace 'lexer' above with 'lexerDbg'
-  -- to dump the tokens fed to the parser.
 %tokentype { (Located Token) }
 
 -- Exported parsers
@@ -758,7 +755,6 @@ TH_QQUASIQUOTE  { L _ (ITqQuasiQuote _) }
 %name parseDeclaration topdecl
 %name parseExpression exp
 %name parsePattern pat
-%name parseTypeSignature sigdecl
 %name parseStmt   maybe_stmt
 %name parseIdentifier  identifier
 %name parseType ktype

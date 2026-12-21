@@ -19,10 +19,10 @@ module GHC.Core.InstEnv (
         InstEnvs(..), VisibleOrphanModules, InstEnv,
         LookupInstanceErrReason (..),
         mkInstEnv, emptyInstEnv, unionInstEnv, extendInstEnv,
-        filterInstEnv, deleteFromInstEnv, deleteDFunFromInstEnv,
+        filterInstEnv, deleteFromInstEnv,
         anyInstEnv,
         identicalClsInstHead,
-        extendInstEnvList, lookupUniqueInstEnv, lookupInstEnv, instEnvElts, instEnvClasses, mapInstEnv,
+        extendInstEnvList, lookupUniqueInstEnv, lookupInstEnv, instEnvElts, instEnvClasses,
         memberInstEnv,
         instIsVisible,
         classInstances, instanceBindFun,
@@ -525,20 +525,11 @@ anyInstEnv :: (ClsInst -> Bool) -> InstEnv -> Bool
 anyInstEnv pred' (InstEnv rm)
   = foldRM (\x rest -> pred' x || rest) False rm
 
-mapInstEnv :: (ClsInst -> ClsInst) -> InstEnv -> InstEnv
-mapInstEnv f (InstEnv rm) = InstEnv (f <$> rm)
 
 deleteFromInstEnv :: InstEnv -> ClsInst -> InstEnv
 deleteFromInstEnv (InstEnv rm) ins_item@(ClsInst { is_tcs = tcs })
   = InstEnv $ filterMatchingRM (not . identicalClsInstHead ins_item) tcs rm
 
-deleteDFunFromInstEnv :: InstEnv -> DFunId -> InstEnv
--- Delete a specific instance fron an InstEnv
-deleteDFunFromInstEnv (InstEnv rm) dfun
-  = InstEnv $ filterMatchingRM (not . same_dfun) [RM_KnownTc (className cls)] rm
-  where
-    (_, _, cls, _) = tcSplitDFunTy (idType dfun)
-    same_dfun (ClsInst { is_dfun = dfun' }) = dfun == dfun'
 
 identicalClsInstHead :: ClsInst -> ClsInst -> Bool
 -- ^ True when when the instance heads are the same

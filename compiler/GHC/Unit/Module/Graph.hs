@@ -18,7 +18,6 @@ module GHC.Unit.Module.Graph
      ModuleGraph(..)
    , emptyMG
    , mkModuleGraph
-   , mkModuleGraphChecked
 
    -- * Invariant checking
    , checkModuleGraph
@@ -42,12 +41,10 @@ module GHC.Unit.Module.Graph
    , moduleNodeInfoUnitId
    , moduleNodeInfoMnwib
    , moduleNodeInfoModuleName
-   , moduleNodeInfoModNodeKeyWithUid
    , moduleNodeInfoHscSource
    , moduleNodeInfoLocation
    , isBootModuleNodeInfo
     -- * Module graph operations
-   , lengthMG
    , isEmptyMG
     -- ** 'ModSummary' operations
     --
@@ -225,13 +222,6 @@ emptyMG = ModuleGraph [] (graphReachability emptyGraph, const Nothing)
 mkModuleGraph :: [ModuleGraphNode] -> ModuleGraph
 mkModuleGraph = foldr (flip extendMG) emptyMG
 
--- | A version of mkModuleGraph that checks the module graph for invariants.
-mkModuleGraphChecked :: [ModuleGraphNode] -> Either [ModuleGraphInvariantError] ModuleGraph
-mkModuleGraphChecked nodes =
-  let mg = mkModuleGraph nodes
-  in case checkModuleGraph mg of
-       [] -> Right mg
-       errors -> Left errors
 
 --------------------------------------------------------------------------------
 -- * Module Graph Nodes
@@ -367,10 +357,6 @@ moduleNodeInfoModule :: ModuleNodeInfo -> Module
 moduleNodeInfoModule (ModuleNodeFixed key _) = mnkToModule key
 moduleNodeInfoModule (ModuleNodeCompile ms) = ms_mod ms
 
--- | Extract the ModNodeKeyWithUid from a ModuleNodeInfo
-moduleNodeInfoModNodeKeyWithUid :: ModuleNodeInfo -> ModNodeKeyWithUid
-moduleNodeInfoModNodeKeyWithUid (ModuleNodeFixed key _) = key
-moduleNodeInfoModNodeKeyWithUid (ModuleNodeCompile ms) = msKey ms
 
 -- | Extract the HscSource from a ModuleNodeInfo, if we can determine it.
 moduleNodeInfoHscSource :: ModuleNodeInfo -> Maybe HscSource
@@ -454,9 +440,6 @@ instance Ord ModuleGraphNode where
 --------------------------------------------------------------------------------
 -- * Module Graph operations
 --------------------------------------------------------------------------------
--- | Returns the number of nodes in a 'ModuleGraph'
-lengthMG :: ModuleGraph -> Int
-lengthMG = length . mg_mss
 
 isEmptyMG :: ModuleGraph -> Bool
 isEmptyMG = null . mg_mss
@@ -832,4 +815,3 @@ extendMG ModuleGraph{..} node =
     }
   where
     new_mss = node : mg_mss
-

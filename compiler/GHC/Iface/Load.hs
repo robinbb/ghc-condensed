@@ -38,7 +38,6 @@ module GHC.Iface.Load (
         WhereFrom(..),
         ModuleLookupScope(..),
 
-        pprModIfaceSimple,
         ifaceStats, pprModIface, showIface,
 
         getGhcPrimIface,
@@ -348,7 +347,6 @@ lookupKnownKeysMap kk_map key = case lookupUFM kk_map key of
           2 (text "Better to use the wired-in name directly")
     | otherwise
     -> Failed (MissingKnownKey1 key)
-
 
 
 -- | Check that the known-key map covers the whole of 'knownKeyTable', with
@@ -1298,8 +1296,6 @@ load_dynamic_too hooks logger name_cache dflags wanted_mod iface loc = do
           --((text "Failed to load dynamic interface file for" <+> ppr wanted_mod <> colon) $$ err))
 
 
-
-
 read_file :: Hooks -> Logger -> NameCache -> DynFlags
           -> Module -> FilePath
           -> IO (MaybeErr ReadInterfaceError (ModIface, FilePath))
@@ -1569,13 +1565,6 @@ showIface logger dflags unit_state name_cache filename = do
       $ withPprStyle (mkDumpStyle name_ppr_ctx)
       $ pprModIface unit_state iface
 
--- | Show a ModIface but don't display details; suitable for ModIfaces stored in
--- the EPT.
-pprModIfaceSimple :: UnitState -> ModIface -> SDoc
-pprModIfaceSimple unit_state iface =
-    ppr (mi_module iface)
-    $$ pprDeps unit_state (mi_deps iface)
-    $$ nest 2 (vcat (map pprExport (mi_exports iface)))
 
 -- | Show a ModIface
 --
@@ -1686,5 +1675,3 @@ instance Outputable WhereFrom where
   ppr (ImportByUser NotBoot)               = empty
   ppr ImportBySystem                       = text "{- SYSTEM -}"
   ppr ImportByPlugin                       = text "{- PLUGIN -}"
-
-

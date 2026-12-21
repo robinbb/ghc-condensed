@@ -12,12 +12,12 @@ Wired-in knowledge about primitive types
 module GHC.Builtin.WiredIn.Prim(
         mkTemplateKindVar, mkTemplateKindVars,
         mkTemplateTyVars, mkTemplateTyVarsFrom,
-        mkTemplateKiTyVars, mkTemplateKiTyVar,
+        mkTemplateKiTyVar,
 
         mkTemplateTyConBinders, mkTemplateKindTyConBinders,
         mkTemplateAnonTyConBinders,
 
-        alphaTyVars, alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar,
+        alphaTyVars, alphaTyVar, betaTyVar,
         alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec,
         alphaTys, alphaTy, betaTy, gammaTy, deltaTy,
         runtimeRep1TyVar, runtimeRep2TyVar, runtimeRep3TyVar,
@@ -30,7 +30,7 @@ module GHC.Builtin.WiredIn.Prim(
         alphaConstraintTyVar, alphaConstraintTy,
 
         openAlphaTyVar, openBetaTyVar, openGammaTyVar,
-        openAlphaTyVarSpec, openBetaTyVarSpec, openGammaTyVarSpec,
+        openAlphaTyVarSpec, openBetaTyVarSpec,
         openAlphaTy, openBetaTy, openGammaTy,
 
         levPolyAlphaTyVar, levPolyBetaTyVar,
@@ -81,7 +81,7 @@ module GHC.Builtin.WiredIn.Prim(
         bcoPrimTyCon,                   bcoPrimTy,
         weakPrimTyCon,                  mkWeakPrimTy,
         threadIdPrimTyCon,              threadIdPrimTy,
-        stackSnapshotPrimTyCon,         stackSnapshotPrimTy,
+        stackSnapshotPrimTyCon,
         promptTagPrimTyCon,             mkPromptTagPrimTy,
 
         int8PrimTyCon,          int8PrimTy, int8PrimTyConName,
@@ -411,21 +411,6 @@ mkTemplateTyConBinders kind_var_kinds mk_anon_arg_kinds
     anon_kinds = mk_anon_arg_kinds (mkTyVarTys (binderVars kv_bndrs))
     tv_bndrs   = mkTemplateAnonTyConBindersFrom (length kv_bndrs) anon_kinds
 
-mkTemplateKiTyVars
-    :: [Kind]                -- [k1, .., kn]   Kinds of kind-forall'd vars
-    -> ([Kind] -> [Kind])    -- Arg is [kv1:k1, ..., kvn:kn]
-                             --     same length as first arg
-                             -- Result is anon arg kinds [ak1, .., akm]
-    -> [TyVar]   -- [kv1:k1, ..., kvn:kn, av1:ak1, ..., avm:akm]
--- Example: if you want the tyvars for
---   forall (r::RuntimeRep) (a::TYPE r) (b::Type). blah
--- call mkTemplateKiTyVars [RuntimeRep] (\[r] -> [TYPE r, Type])
-mkTemplateKiTyVars kind_var_kinds mk_arg_kinds
-  = kv_bndrs ++ tv_bndrs
-  where
-    kv_bndrs   = mkTemplateKindVars kind_var_kinds
-    anon_kinds = mk_arg_kinds (mkTyVarTys kv_bndrs)
-    tv_bndrs   = mkTemplateTyVarsFrom (length kv_bndrs) anon_kinds
 
 mkTemplateKiTyVar
     :: Kind                  -- [k1, .., kn]   Kind of kind-forall'd var
@@ -458,8 +443,8 @@ mkTemplateAnonTyConBindersFrom n kinds
 alphaTyVars :: [TyVar]
 alphaTyVars = mkTemplateTyVars $ repeat liftedTypeKind
 
-alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar :: TyVar
-(alphaTyVar, betaTyVar, gammaTyVar, deltaTyVar) = case alphaTyVars of { alphaTyVar':betaTyVar':gammaTyVar':deltaTyVar':_ -> (alphaTyVar', betaTyVar', gammaTyVar', deltaTyVar'); _ -> error "alphaTyVar: unexpected value" }
+alphaTyVar, betaTyVar :: TyVar
+(alphaTyVar, betaTyVar) = case alphaTyVars of { alphaTyVar':betaTyVar':_ -> (alphaTyVar', betaTyVar'); _ -> error "alphaTyVar: unexpected value" }
 
 alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec :: TyVarBinder
 (alphaTyVarSpec, betaTyVarSpec, gammaTyVarSpec, deltaTyVarSpec) = case mkTyVarBinders Specified alphaTyVars of { alphaTyVarSpec':betaTyVarSpec':gammaTyVarSpec':deltaTyVarSpec':_ -> (alphaTyVarSpec', betaTyVarSpec', gammaTyVarSpec', deltaTyVarSpec'); _ -> error "alphaTyVarSpec: unexpected value" }
@@ -503,10 +488,9 @@ openAlphaTyVar, openBetaTyVar, openGammaTyVar :: TyVar
       [a, b, c] -> (a, b, c)
       _ -> panic "openTyVars"
 
-openAlphaTyVarSpec, openBetaTyVarSpec, openGammaTyVarSpec :: TyVarBinder
+openAlphaTyVarSpec, openBetaTyVarSpec :: TyVarBinder
 openAlphaTyVarSpec = mkTyVarBinder Specified openAlphaTyVar
 openBetaTyVarSpec  = mkTyVarBinder Specified openBetaTyVar
-openGammaTyVarSpec = mkTyVarBinder Specified openGammaTyVar
 
 openAlphaTy, openBetaTy, openGammaTy :: Type
 openAlphaTy = mkTyVarTy openAlphaTyVar
@@ -1156,7 +1140,6 @@ We just need to have something to put on that last line. You probably
 don't need to worry about it.
 
 
-
 Note [The State# TyCon]
 ~~~~~~~~~~~~~~~~~~~~~~~
 State# is the primitive, unlifted type of states.  It has one type parameter,
@@ -1373,9 +1356,6 @@ compactPrimTy = mkTyConTy compactPrimTyCon
 
 stackSnapshotPrimTyCon :: TyCon
 stackSnapshotPrimTyCon = pcPrimTyCon0 stackSnapshotPrimTyConName unliftedRepTy
-
-stackSnapshotPrimTy :: Type
-stackSnapshotPrimTy = mkTyConTy stackSnapshotPrimTyCon
 
 
 {-

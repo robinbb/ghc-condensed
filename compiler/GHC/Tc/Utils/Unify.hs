@@ -12,7 +12,7 @@ module GHC.Tc.Utils.Unify (
   tcSubType, tcSubTypeSigma, tcSubTypePat, tcSubTypeApp, tcSubTypeHoleFit,
   addSubTypeCtxt,
   tcSubTypeAmbiguity, tcSubMult,
-  checkConstraints, checkTvConstraints,
+  checkConstraints,
   buildImplicationFor, buildTvImplication, emitResidualTvConstraint,
 
   -- Skolemisation
@@ -505,15 +505,6 @@ checkConstraints skol_info skol_tvs given thing_inside
                  ; res <- thing_inside
                  ; return (emptyTcEvBinds, res) } }
 
-checkTvConstraints :: SkolemInfo
-                   -> [TcTyVar]          -- Skolem tyvars
-                   -> TcM result
-                   -> TcM result
-
-checkTvConstraints skol_info skol_tvs thing_inside
-  = do { (tclvl, wanted, result) <- pushLevelAndCaptureConstraints thing_inside
-       ; emitResidualTvConstraint skol_info skol_tvs tclvl wanted
-       ; return result }
 
 emitResidualTvConstraint :: SkolemInfo -> [TcTyVar]
                          -> TcLevel -> WantedConstraints -> TcM ()
@@ -4620,7 +4611,6 @@ promote_meta_tyvar info dest_lvl occ_tv
        ; liftZonkM $ writeMetaTyVar occ_tv (mkTyVarTy new_tv)
        ; traceTc "promoteTyVar" (ppr occ_tv <+> text "-->" <+> ppr new_tv)
        ; return (mkTyVarTy new_tv) } } }
-
 
 
 -------------------------

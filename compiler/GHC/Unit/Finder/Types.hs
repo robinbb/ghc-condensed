@@ -1,7 +1,5 @@
 module GHC.Unit.Finder.Types
    ( FinderCache (..)
-   , FinderCacheState
-   , FileCacheState
    , FindResult (..)
    , InstalledFindResult (..)
    , FinderOpts(..)
@@ -11,7 +9,6 @@ where
 import GHC.Prelude
 import GHC.Unit
 import GHC.Data.OsPath
-import qualified Data.Map as M
 import GHC.Types.Unique.Map
 import GHC.Fingerprint
 import GHC.Platform.Ways
@@ -20,13 +17,6 @@ import GHC.Unit.Env
 import GHC.Data.FastString
 import GHC.Types.Unique.Set
 
--- | The 'FinderCache' maps modules to the result of
--- searching for that module. It records the results of searching for
--- modules along the search path. On @:load@, we flush the entire
--- contents of this cache.
---
-type FinderCacheState = InstalledModuleEnv InstalledFindResult
-type FileCacheState   = M.Map FilePath Fingerprint
 data FinderCache = FinderCache { flushFinderCaches :: UnitEnv -> IO ()
                                -- ^ remove all the home modules from the cache; package modules are
                                -- assumed to not move around during a session; also flush the file hash

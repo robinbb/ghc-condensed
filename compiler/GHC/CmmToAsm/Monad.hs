@@ -17,7 +17,6 @@ module GHC.CmmToAsm.Monad (
         NatM, -- instance Monad
         initNat,
         addImportNat,
-        addNodeBetweenNat,
         addImmediateSuccessorNat,
         updateCfgNat,
         getUniqueNat,
@@ -254,25 +253,6 @@ updateCfgNat :: (CFG -> CFG) -> NatM ()
 updateCfgNat f
         = NatM $ \ st -> let !cfg' = f (natm_cfg st)
                          in ((), st { natm_cfg = cfg'})
-
--- | Record that we added a block between `from` and `old`.
-addNodeBetweenNat :: BlockId -> BlockId -> BlockId -> NatM ()
-addNodeBetweenNat from between to
- = do   weights <- getCfgWeights
-        let jmpWeight = fromIntegral (uncondWeight weights)
-        updateCfgNat (updateCfg jmpWeight from between to)
-  where
-    -- When transforming A -> B to A -> A' -> B
-    -- A -> A' keeps the old edge info while
-    -- A' -> B gets the info for an unconditional
-    -- jump.
-    updateCfg weight from' between' old m
-        | Just info <- getEdgeInfo from' old m
-        = addEdge from' between' info .
-          addWeightEdge between' old weight .
-          delEdge from' old $ m
-        | otherwise
-        = pprPanic "Failed to update cfg: Untracked edge" (ppr (from',to))
 
 
 -- | Place `succ` after `block` and change any edges

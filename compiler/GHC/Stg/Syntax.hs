@@ -36,7 +36,7 @@ module GHC.Stg.Syntax (
         TgStgTopBinding, TgStgBinding, TgStgExpr, TgStgRhs, TgStgAlt,
 
         -- a set of synonyms for the lambda lifting parameterisation
-        LlStgTopBinding, LlStgBinding, LlStgExpr, LlStgRhs, LlStgAlt,
+        LlStgBinding, LlStgExpr, LlStgRhs, LlStgAlt,
 
         -- a set of synonyms to distinguish in- and out variants
         InStgArg,  InStgTopBinding,  InStgBinding,  InStgExpr,  InStgRhs,  InStgAlt,
@@ -58,7 +58,7 @@ module GHC.Stg.Syntax (
         -- ppr
         StgPprOpts(..),
         panicStgPprOpts, shortStgPprOpts,
-        pprStgArg, pprStgExpr, pprStgRhs, pprStgBinding, pprStgAlt,
+        pprStgArg, pprStgExpr, pprStgRhs, pprStgAlt,
         pprGenStgTopBinding, pprStgTopBinding,
         pprGenStgTopBindings, pprStgTopBindings
     ) where
@@ -537,7 +537,6 @@ type StgExpr       = GenStgExpr       'Vanilla
 type StgRhs        = GenStgRhs        'Vanilla
 type StgAlt        = GenStgAlt        'Vanilla
 
-type LlStgTopBinding = GenStgTopBinding 'LiftLams
 type LlStgBinding    = GenStgBinding    'LiftLams
 type LlStgExpr       = GenStgExpr       'LiftLams
 type LlStgRhs        = GenStgRhs        'LiftLams
@@ -777,8 +776,6 @@ pprGenStgTopBindings :: (OutputablePass pass) => StgPprOpts -> [GenStgTopBinding
 pprGenStgTopBindings opts binds
   = vcat $ intersperse blankLine (map (pprGenStgTopBinding opts) binds)
 
-pprStgBinding :: OutputablePass pass => StgPprOpts -> GenStgBinding pass -> SDoc
-pprStgBinding = pprGenStgBinding
 
 pprStgTopBinding :: OutputablePass pass => StgPprOpts -> GenStgTopBinding pass -> SDoc
 pprStgTopBinding = pprGenStgTopBinding

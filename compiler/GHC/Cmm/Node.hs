@@ -9,7 +9,7 @@ module GHC.Cmm.Node (
      ForeignConvention(..), ForeignTarget(..), foreignTargetHints,
      CmmReturnInfo(..),
      mapExp, mapExpDeep, wrapRecExp, foldExp, foldExpDeep, wrapRecExpf,
-     mapExpM, mapExpDeepM, wrapRecExpM, mapSuccessors, mapCollectSuccessors,
+     mapSuccessors,
 
      -- * Tick scopes
      CmmTickScope(..), isTickSubScope, combineTickScopes,
@@ -22,7 +22,6 @@ import GHC.Cmm.CLabel
 import GHC.Cmm.Expr
 import GHC.Cmm.Switch
 import GHC.Data.FastString
-import GHC.Data.Pair
 import GHC.Types.ForeignCall
 import GHC.Utils.Outputable
 import GHC.Runtime.Heap.Layout
@@ -37,7 +36,7 @@ import GHC.Cmm.Dataflow.Label
 import Data.Foldable (toList)
 import Data.Functor.Classes (liftCompare)
 import Data.Maybe
-import Data.List (tails,sortBy)
+import Data.List (sortBy)
 import GHC.Types.Unique (nonDetCmpUnique)
 import GHC.Utils.Constants (debugIsOn)
 
@@ -697,54 +696,6 @@ mapExpDeep f = mapExp $ wrapRecExp f
 ------------------------------------------------------------------------
 -- mapping Expr in GHC.Cmm.Node, but not performing allocation if no changes
 
-mapForeignTargetM :: (CmmExpr -> Maybe CmmExpr) -> ForeignTarget -> Maybe ForeignTarget
-mapForeignTargetM f (ForeignTarget e c) = (\x -> ForeignTarget x c) `fmap` f e
-mapForeignTargetM _ (PrimTarget _)      = Nothing
-
-wrapRecExpM :: (CmmExpr -> Maybe CmmExpr) -> (CmmExpr -> Maybe CmmExpr)
--- (wrapRecExpM f e) first recursively applies itself to sub-expressions of e
---                   then  gives f a chance to rewrite the resulting expression
-wrapRecExpM f n@(CmmMachOp op es)       = maybe (f n) (f . CmmMachOp op)    (mapListM (wrapRecExpM f) es)
-wrapRecExpM f n@(CmmLoad addr ty align) = maybe (f n) (\addr' -> f $ CmmLoad addr' ty align) (wrapRecExpM f addr)
-wrapRecExpM f e                         = f e
-
-mapExpM :: (CmmExpr -> Maybe CmmExpr) -> CmmNode e x -> Maybe (CmmNode e x)
-mapExpM _ (CmmEntry{})              = Nothing
-mapExpM _ (CmmComment _)            = Nothing
-mapExpM _ (CmmTick _)               = Nothing
-mapExpM f (CmmUnwind regs)          = CmmUnwind `fmap` mapM (\(r,e) -> mapM f e >>= \e' -> pure (r,e')) regs
-mapExpM f (CmmAssign r e)           = CmmAssign r `fmap` f e
-mapExpM f (CmmStore addr e align)   = (\ (Pair addr' e') -> CmmStore addr' e' align) `fmap` traverse f (Pair addr e)
-mapExpM _ (CmmBranch _)             = Nothing
-mapExpM f (CmmCondBranch e ti fi l) = (\x -> CmmCondBranch x ti fi l) `fmap` f e
-mapExpM f (CmmSwitch e tbl)         = (\x -> CmmSwitch x tbl)       `fmap` f e
-mapExpM f (CmmCall tgt mb_id r o i s) = (\x -> CmmCall x mb_id r o i s) `fmap` f tgt
-mapExpM f (CmmUnsafeForeignCall tgt fs as)
-    = case mapForeignTargetM f tgt of
-        Just tgt' -> Just (CmmUnsafeForeignCall tgt' fs (mapListJ f as))
-        Nothing   -> (\xs -> CmmUnsafeForeignCall tgt fs xs) `fmap` mapListM f as
-mapExpM f (CmmForeignCall tgt fs as succ ret_args updfr intrbl)
-    = case mapForeignTargetM f tgt of
-        Just tgt' -> Just (CmmForeignCall tgt' fs (mapListJ f as) succ ret_args updfr intrbl)
-        Nothing   -> (\xs -> CmmForeignCall tgt fs xs succ ret_args updfr intrbl) `fmap` mapListM f as
-
--- share as much as possible
-mapListM :: (a -> Maybe a) -> [a] -> Maybe [a]
-mapListM f xs = let (b, r) = mapListT f xs
-                in if b then Just r else Nothing
-
-mapListJ :: (a -> Maybe a) -> [a] -> [a]
-mapListJ f xs = snd (mapListT f xs)
-
-mapListT :: (a -> Maybe a) -> [a] -> (Bool, [a])
-mapListT f xs = foldr g (False, []) (zip3 (tails xs) xs (map f xs))
-    where g (_,   y, Nothing) (True, ys)  = (True,  y:ys)
-          g (_,   _, Just y)  (True, ys)  = (True,  y:ys)
-          g (ys', _, Nothing) (False, _)  = (False, ys')
-          g (_,   _, Just y)  (False, ys) = (True,  y:ys)
-
-mapExpDeepM :: (CmmExpr -> Maybe CmmExpr) -> CmmNode e x -> Maybe (CmmNode e x)
-mapExpDeepM f = mapExpM $ wrapRecExpM f
 
 -----------------------------------
 -- folding Expr in GHC.Cmm.Node
@@ -786,23 +737,6 @@ mapSuccessors f (CmmCondBranch p y n l) = CmmCondBranch p (f y) (f n) l
 mapSuccessors f (CmmSwitch e ids)       = CmmSwitch e (mapSwitchTargets f ids)
 mapSuccessors _ n = n
 
-mapCollectSuccessors :: forall a. (Label -> (Label,a)) -> CmmNode O C
-                     -> (CmmNode O C, [a])
-mapCollectSuccessors f (CmmBranch bid)
-  = let (bid', acc) = f bid in (CmmBranch bid', [acc])
-mapCollectSuccessors f (CmmCondBranch p y n l)
-  = let (bidt, acct) = f y
-        (bidf, accf) = f n
-    in  (CmmCondBranch p bidt bidf l, [accf, acct])
-mapCollectSuccessors f (CmmSwitch e ids)
-  = let lbls = switchTargetsToList ids :: [Label]
-        lblMap = mapFromList $ zip lbls (map f lbls) :: LabelMap (Label, a)
-    in ( CmmSwitch e
-          (mapSwitchTargets
-            (\l -> fst $ mapFindWithDefault (error "impossible") l lblMap) ids)
-          , map snd (mapElems lblMap)
-        )
-mapCollectSuccessors _ n = (n, [])
 
 -- -----------------------------------------------------------------------------
 

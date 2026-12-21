@@ -1,6 +1,5 @@
 module GHC.Iface.Errors
-  ( badIfaceFile
-  , cannotFindInterface
+  ( cannotFindInterface
   , cantFindInstalledErr
   , cannotFindModule
   ) where
@@ -16,16 +15,11 @@ import GHC.Prelude
 import GHC.Unit
 import GHC.Unit.Env
 import GHC.Unit.Finder.Types
-import GHC.Utils.Outputable as Outputable
 import GHC.Iface.Errors.Types
 
 -- -----------------------------------------------------------------------------
 -- Error messages
 
-badIfaceFile :: String -> SDoc -> SDoc
-badIfaceFile file err
-  = vcat [text "Bad interface file:" <+> text file,
-          nest 4 err]
 
 cannotFindInterface :: UnitState -> Maybe HomeUnit -> Profile
                     -> ModuleName -> InstalledFindResult -> MissingInterfaceError
@@ -72,7 +66,6 @@ cantFindInstalledErr unit_state mhome_unit profile mod_name find_result
          MissingPackageWayFiles build pkg files
        | otherwise
        = MissingPackageFiles pkg files
-
 
 
 cannotFindModule :: HscEnv -> ModuleName -> FindResult -> MissingInterfaceError

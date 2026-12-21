@@ -74,8 +74,6 @@ module GHC.JS.Syntax
   -- * Utility
   , SaneDouble(..)
   , var
-  , true_
-  , false_
   ) where
 
 import GHC.Prelude
@@ -318,11 +316,3 @@ instance NFData AOp
 -- | construct a JS variable reference
 var :: FastString -> JExpr
 var = Var . name
-
--- | The JS literal 'true'
-true_ :: JExpr
-true_ = ValExpr (JBool True)
-
--- | The JS literal 'false'
-false_ :: JExpr
-false_ = ValExpr (JBool False)

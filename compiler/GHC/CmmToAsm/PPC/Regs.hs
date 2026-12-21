@@ -14,7 +14,6 @@ module GHC.CmmToAsm.PPC.Regs (
 
         -- immediates
         Imm(..),
-        strImmLit,
         litToImm,
 
         -- addressing modes
@@ -23,7 +22,6 @@ module GHC.CmmToAsm.PPC.Regs (
 
         -- registers
         spRel,
-        argRegs,
         allArgRegs,
         callClobberedRegs,
         allMachRegNos,
@@ -123,7 +121,6 @@ regDotColor reg
         RcFloatOrVector -> text "red"
 
 
-
 -- immediates ------------------------------------------------------------------
 data Imm
         = ImmInt        Int
@@ -140,10 +137,6 @@ data Imm
         | HA Imm        {- high halfword adjusted -}
         | HIGHERA Imm
         | HIGHESTA Imm
-
-
-strImmLit :: FastString -> Imm
-strImmLit s = ImmLit s
 
 
 litToImm :: CmmLit -> Imm
@@ -195,22 +188,6 @@ spRel :: Platform
       -> AddrMode
 
 spRel platform n = AddrRegImm sp (ImmInt (n * platformWordSizeInBytes platform))
-
-
--- argRegs is the set of regs which are read for an n-argument call to C.
--- For archs which pass all args on the stack (x86), is empty.
--- Sparc passes up to the first 6 args in regs.
-argRegs :: RegNo -> [Reg]
-argRegs 0 = []
-argRegs 1 = map regSingle [3]
-argRegs 2 = map regSingle [3,4]
-argRegs 3 = map regSingle [3..5]
-argRegs 4 = map regSingle [3..6]
-argRegs 5 = map regSingle [3..7]
-argRegs 6 = map regSingle [3..8]
-argRegs 7 = map regSingle [3..9]
-argRegs 8 = map regSingle [3..10]
-argRegs _ = panic "MachRegs.argRegs(powerpc): don't know about >8 arguments!"
 
 
 allArgRegs :: [Reg]

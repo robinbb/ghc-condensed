@@ -16,7 +16,7 @@ module GHC.Core.Opt.WorkWrap.Utils
    , mkAbsentFiller
    , isWorkerSmallEnough, dubiousDataConInstArgTys
    , boringSplit, usefulSplit, workWrapArity
-   , canUnboxType, canUnboxTyCon
+   , canUnboxTyCon
    )
 where
 
@@ -665,12 +665,6 @@ canUnboxResult fam_envs ty cpr
     -- See Note [non-algebraic or open body type warning]
     open_body_ty_warning = warnPprTrace True "canUnboxResult: non-algebraic or open body type" (ppr ty) Nothing
 
-
-
-canUnboxType :: HasDebugCallStack => Type -> Maybe [DataCon]
-canUnboxType arg_ty = case tyConAppTyCon_maybe arg_ty of
-                        Just tc -> canUnboxTyCon tc
-                        Nothing -> Nothing
 
 canUnboxTyCon :: HasDebugCallStack => TyCon -> Maybe [DataCon]
 -- True for

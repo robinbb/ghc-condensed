@@ -11,10 +11,8 @@
 
 module GHC.Llvm (
         -- * Modules, Functions and Blocks
-        LlvmModule(..),
 
         LlvmFunction(..), LlvmFunctionDecl(..),
-        LlvmFunctions, LlvmFunctionDecls,
         LlvmStatement(..), LlvmExpression(..),
         LlvmBlocks, LlvmBlock(..), LlvmBlockId,
         LlvmParamAttr(..), LlvmParameter,
@@ -38,7 +36,7 @@ module GHC.Llvm (
         LMConst(..),
 
         -- ** Some basic types
-        i64, i32, i16, i8, i1, i8Ptr, llvmWord, llvmWordPtr,
+        i32, i8, i1, i8Ptr, llvmWord, llvmWordPtr,
 
         -- ** Metadata types
         MetaExpr(..), MetaAnnot(..), MetaDecl(..), MetaId(..),
@@ -48,15 +46,15 @@ module GHC.Llvm (
         moduleFlagToMetaExpr,
 
         -- ** Operations on the type system.
-        isGlobal, getLitType, getVarType,
-        getLink, getStatType, pVarLift, pVarLower,
+        getLitType, getVarType,
+        getStatType, pVarLift,
         pLift, pLower, isInt, isFloat, isPointer, isVector, llvmWidthInBits,
 
         -- * Pretty Printing
         ppVar, ppLit, ppTypeLit, ppName, ppPlainName,
-        ppLlvmModule, ppLlvmComments, ppLlvmComment, ppLlvmGlobals,
-        ppLlvmGlobal, ppLlvmFunctionDecls, ppLlvmFunctionDecl, ppLlvmFunctions,
-        ppLlvmFunction, ppLlvmAlias, ppLlvmAliases, ppLlvmMetas, ppLlvmMeta,
+        ppLlvmComments, ppLlvmComment, ppLlvmGlobals,
+        ppLlvmGlobal, ppLlvmFunctionDecl,
+        ppLlvmFunction, ppLlvmAlias, ppLlvmMetas, ppLlvmMeta,
 
     ) where
 

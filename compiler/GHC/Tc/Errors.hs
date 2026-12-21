@@ -5,7 +5,7 @@ module GHC.Tc.Errors(
        warnDefaulting,
 
        -- * GHC API helper functions
-       solverReportMsg_ExpectedActuals, mismatchMsg_ExpectedActuals
+       mismatchMsg_ExpectedActuals
   ) where
 
 import GHC.Prelude
@@ -541,7 +541,6 @@ reportBadTelescope ctxt env (ForAllSkol telescope) skols
 
 reportBadTelescope _ _ skol_info skols
   = pprPanic "reportBadTelescope" (ppr skol_info $$ ppr skols)
-
 
 
 mkErrorItems :: SolverReportErrCtxt -> [Ct] -> TcM [ErrorItem]
@@ -1171,7 +1170,6 @@ mkUserTypeErrorReporter ctxt
   = mapM_ $ \item -> do { let err = important ctxt $ mkUserTypeError item
                         ; maybeReportError ctxt (item :| []) err
                         ; addSolverDeferredBinding err item }
-
 
 
 mkUserTypeError :: ErrorItem -> TcSolverReportMsg
@@ -3020,19 +3018,6 @@ are created by in GHC.Runtime.Heap.Inspect.zonkRTTIType.
 *                                                                      *
 **********************************************************************-}
 
--- | If the 'TcSolverReportMsg' is a type mismatch between
--- an actual and an expected type, return the actual and expected types
--- (in that order).
---
--- Prefer using this over manually inspecting the 'TcSolverReportMsg' datatype
--- if you just want this information, as the datatype itself is subject to change
--- across GHC versions.
-solverReportMsg_ExpectedActuals :: TcSolverReportMsg -> Maybe (Type, Type)
-solverReportMsg_ExpectedActuals
-  = \case
-    Mismatch { mismatchMsg = mismatch_msg } ->
-      mismatchMsg_ExpectedActuals mismatch_msg
-    _ -> Nothing
 
 -- | Filter the list by the given predicate, but if that would be empty,
 -- just give back the original list.

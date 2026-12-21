@@ -7,7 +7,6 @@ module GHC.Types.Fixity
    , minPrecedence
    , defaultFixity
    , negateFixity
-   , funTyFixity
    , compareFixity
    )
 where
@@ -25,10 +24,9 @@ minPrecedence = 0
 defaultFixity :: Fixity
 defaultFixity = Fixity maxPrecedence InfixL
 
-negateFixity, funTyFixity :: Fixity
+negateFixity :: Fixity
 -- Wired-in fixities
 negateFixity = Fixity 6 InfixL  -- Fixity of unary negate
-funTyFixity  = Fixity (-1) InfixR  -- Fixity of '->', see #15235
 
 {-
 Consider

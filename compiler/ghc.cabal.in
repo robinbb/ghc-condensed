@@ -289,7 +289,6 @@ Library
         GHC.CmmToAsm.Ppr
         GHC.CmmToAsm.Reg.Graph
         GHC.CmmToAsm.Reg.Graph.Base
-        GHC.CmmToAsm.Reg.Graph.Coalesce
         GHC.CmmToAsm.Reg.Graph.Spill
         GHC.CmmToAsm.Reg.Graph.SpillClean
         GHC.CmmToAsm.Reg.Graph.SpillCost

@@ -25,7 +25,7 @@ module GHC.Utils.Binary
     {-type-}  ReadBinHandle, WriteBinHandle,
     SymbolTable, Dictionary,
 
-   BinData(..), dataHandle, handleData,
+   BinData(..),
    unsafeUnpackBinBuffer,
 
    openBinMem,
@@ -36,19 +36,15 @@ module GHC.Utils.Binary
    seekBinReaderRel,
    tellBinReader,
    tellBinWriter,
-   castBin,
    withBinBuffer,
-   freezeWriteHandle,
    shrinkBinBuffer,
-   thawReadHandle,
 
-   foldGet, foldGet',
+   foldGet',
 
    writeBinMem,
    readBinMem,
-   readBinMemN,
 
-   putAt, getAt,
+   putAt,
    putAtRel,
    forwardPut, forwardPut_, forwardGet,
    forwardPutRel, forwardPutRel_, forwardGetRel,
@@ -83,7 +79,7 @@ module GHC.Utils.Binary
    ReaderUserData, getReaderUserData, setReaderUserData, noReaderUserData,
    WriterUserData, getWriterUserData, setWriterUserData, noWriterUserData,
    mkWriterUserData, mkReaderUserData,
-   newReadState, newWriteState,
+   newReadState,
    addReaderToUserData, addWriterToUserData,
    findUserDataReader, findUserDataWriter,
    -- * Binary Readers & Writers
@@ -108,8 +104,7 @@ module GHC.Utils.Binary
    -- * Newtypes for types that have canonically more than one valid encoding
    BindingName(..),
    simpleBindingNameWriter,
-   simpleBindingNameReader,
-   FullBinData(..), freezeBinHandle, thawBinHandle, putFullBinData,
+   FullBinData(..), freezeBinHandle, putFullBinData,
    BinArray,
 
    -- * FingerprintWithValue
@@ -222,13 +217,6 @@ instance Binary BinData where
         copyBytes dest orig sz
     return (BinData sz dat)
 
-dataHandle :: BinData -> IO ReadBinHandle
-dataHandle (BinData size bin) = do
-  ixr <- newFastMutInt 0
-  return (ReadBinMem noReaderUserData ixr size bin)
-
-handleData :: WriteBinHandle -> IO BinData
-handleData (WriteBinMem _ ixr _ binr) = BinData <$> readFastMutInt ixr <*> readIORef binr
 
 ---------------------------------------------------------------
 -- FullBinData
@@ -278,13 +266,6 @@ freezeBinHandle (ReadBinMem user_data ixr sz binr) (BinPtr start) = do
   ix <- readFastMutInt ixr
   pure (FullBinData user_data start ix sz binr)
 
--- | Turn the 'FullBinData' into a 'ReadBinHandle', setting the 'ReadBinHandle'
--- offset to the start of the 'FullBinData' and restore the 'ReaderUserData' that was
--- obtained from 'freezeBinHandle'.
-thawBinHandle :: FullBinData -> IO ReadBinHandle
-thawBinHandle (FullBinData user_data ix _end sz ba) = do
-  ixr <- newFastMutInt ix
-  return $ ReadBinMem user_data ixr sz ba
 
 ---------------------------------------------------------------
 -- BinHandle
@@ -396,8 +377,6 @@ data RelBin a = RelBin
 newtype RelBinPtr a = RelBinPtr (Bin a)
   deriving (Eq, Ord, Show, Bounded)
 
-castBin :: Bin a -> Bin b
-castBin (BinPtr i) = BinPtr i
 
 -- | Read a relative offset location and wrap it in 'RelBin'.
 --
@@ -443,8 +422,6 @@ putAt bh p x = do seekBinWriter bh p; put_ bh x; return ()
 putAtRel :: WriteBinHandle -> Bin (RelBinPtr a) -> Bin a -> IO ()
 putAtRel bh from to = putAt bh from (makeRelativeBin $ toRelBin from to)
 
-getAt  :: Binary a => ReadBinHandle -> Bin a -> IO a
-getAt bh p = do seekBinReader bh p; get bh
 
 openBinMem :: Int -> IO WriteBinHandle
 openBinMem size
@@ -461,20 +438,6 @@ openBinMem size
     , wbm_arr_r = arr_r
     }
 
--- | Freeze the given 'WriteBinHandle' and turn it into an equivalent 'ReadBinHandle'.
---
--- The current offset of the 'WriteBinHandle' is maintained in the new 'ReadBinHandle'.
-freezeWriteHandle :: WriteBinHandle -> IO ReadBinHandle
-freezeWriteHandle wbm = do
-  rbm_off_r <- newFastMutInt =<< readFastMutInt (wbm_off_r wbm)
-  rbm_sz_r <- readFastMutInt (wbm_sz_r wbm)
-  rbm_arr_r <- readIORef (wbm_arr_r wbm)
-  pure $ ReadBinMem
-    { rbm_userData = noReaderUserData
-    , rbm_off_r = rbm_off_r
-    , rbm_sz_r = rbm_sz_r
-    , rbm_arr_r = rbm_arr_r
-    }
 
 -- | Copy the BinBuffer to a new BinBuffer which is exactly the right size.
 -- This performs a copy of the underlying buffer.
@@ -487,17 +450,6 @@ shrinkBinBuffer :: WriteBinHandle -> IO ReadBinHandle
 shrinkBinBuffer bh = withBinBuffer bh $ \bs -> do
   unsafeUnpackBinBuffer (copy bs)
 
-thawReadHandle :: ReadBinHandle -> IO WriteBinHandle
-thawReadHandle rbm = do
-  wbm_off_r <- newFastMutInt =<< readFastMutInt (rbm_off_r rbm)
-  wbm_sz_r <- newFastMutInt (rbm_sz_r rbm)
-  wbm_arr_r <- newIORef (rbm_arr_r rbm)
-  pure $ WriteBinMem
-    { wbm_userData = noWriterUserData
-    , wbm_off_r = wbm_off_r
-    , wbm_sz_r = wbm_sz_r
-    , wbm_arr_r = wbm_arr_r
-    }
 
 tellBinWriter :: WriteBinHandle -> IO (Bin a)
 tellBinWriter (WriteBinMem _ r _ _) = do ix <- readFastMutInt r; return (BinPtr ix)
@@ -552,14 +504,6 @@ readBinMem filename = do
     let filesize = fromIntegral filesize'
     readBinMem_ filesize h
 
-readBinMemN :: Int -> FilePath -> IO (Maybe ReadBinHandle)
-readBinMemN size filename = do
-  withBinaryFile filename ReadMode $ \h -> do
-    filesize' <- hFileSize h
-    let filesize = fromIntegral filesize'
-    if filesize < size
-      then pure Nothing
-      else Just <$> readBinMem_ size h
 
 readBinMem_ :: Int -> Handle -> IO ReadBinHandle
 readBinMem_ filesize h = do
@@ -595,21 +539,6 @@ expandBin (WriteBinMem _ _ sz_r arr_r) !off = do
       | otherwise
       = getSize (sz * 2)
 
-foldGet
-  :: Binary a
-  => Word -- n elements
-  -> ReadBinHandle
-  -> b -- initial accumulator
-  -> (Word -> a -> b -> IO b)
-  -> IO b
-foldGet n bh init_b f = go 0 init_b
-  where
-    go i b
-      | i == n    = return b
-      | otherwise = do
-          a <- get bh
-          b' <- f i a b
-          go (i+1) b'
 
 foldGet'
   :: Binary a
@@ -1457,8 +1386,6 @@ newtype BindingName = BindingName { getBindingName :: Name }
 simpleBindingNameWriter :: BinaryWriter Name -> BinaryWriter BindingName
 simpleBindingNameWriter = coerce
 
-simpleBindingNameReader :: BinaryReader Name -> BinaryReader BindingName
-simpleBindingNameReader = coerce
 
 -- | Existential for 'BinaryWriter' with a type witness.
 data SomeBinaryWriter = forall a . SomeBinaryWriter (Refl.TypeRep a) (BinaryWriter a)
@@ -1599,18 +1526,6 @@ newReadState get_name get_fs =
     , mkSomeBinaryReader $ mkReader get_fs
     ]
 
-newWriteState :: (WriteBinHandle -> Name -> IO ())
-                 -- ^ how to serialize non-binding 'Name's
-              -> (WriteBinHandle -> Name -> IO ())
-                 -- ^ how to serialize binding 'Name's
-              -> (WriteBinHandle -> FastString -> IO ())
-              -> WriterUserData
-newWriteState put_non_binding_name put_binding_name put_fs =
-  mkWriterUserData
-    [ mkSomeBinaryWriter $ mkWriter (\bh name -> put_binding_name bh (getBindingName name))
-    , mkSomeBinaryWriter $ mkWriter put_non_binding_name
-    , mkSomeBinaryWriter $ mkWriter put_fs
-    ]
 
 -- ----------------------------------------------------------------------------
 -- Types for lookup and deduplication tables.
@@ -2557,5 +2472,3 @@ instance Binary TypeOrConstraint where
     0 -> pure TypeLike
     1 -> pure ConstraintLike
     _ -> panic "TypeOrConstraint.get: invalid value"
-
-

@@ -40,7 +40,6 @@ module GHC.Unit.Env
     ( UnitEnv (..)
     , initUnitEnv
     , ueEPS -- Not really needed, get directly type families and rule base!
-    , ueEUD
     , ueUI
     , updateHug
     -- * Unit Env helper functions
@@ -52,7 +51,6 @@ module GHC.Unit.Env
     , ue_unitHomeUnit
     , ue_unitHomeUnit_maybe
     , ue_updateHomeUnitEnv
-    , ue_all_home_unit_ids
     , ue_unsafeHomeUnit
 
     -- * HUG Re-export
@@ -96,22 +94,17 @@ module GHC.Unit.Env
     --
     -- | The @hug@ prefix means the function returns only things found in home
     -- units.
-    , hugCompleteSigs
     , hugAllInstances
     , hugAllAnns
 
-    -- * Legacy API
     --
     -- | This API is deprecated!
-    , ue_units
     )
 where
 
 import GHC.Prelude
-import qualified Data.Set as Set
 
 import GHC.Unit.External
-import GHC.Unit.External.Database
 import GHC.Unit.External.Index
 import GHC.Unit.State
 import GHC.Unit.Home
@@ -131,7 +124,6 @@ import GHC.Utils.Outputable
 import GHC.Utils.Panic
 
 import GHC.Types.Annotations
-import GHC.Types.CompleteMatch
 import GHC.Core.InstEnv
 import GHC.Core.FamInstEnv
 
@@ -148,10 +140,6 @@ hugAllInstances = HUG.allInstances . ue_home_unit_graph
 hugAllAnns :: UnitEnv -> IO AnnEnv
 hugAllAnns = HUG.allAnns . ue_home_unit_graph
 
--- | Get all 'CompleteMatches' (arising from COMPLETE pragmas) present across
--- all home units.
-hugCompleteSigs :: UnitEnv -> IO CompleteMatches
-hugCompleteSigs = HUG.allCompleteSigs . ue_home_unit_graph
 
 --------------------------------------------------------------------------------
 -- UnitEnv
@@ -191,8 +179,6 @@ data UnitEnv = UnitEnv
 ueEPS :: UnitEnv -> IO ExternalPackageState
 ueEPS = eucEPS . ue_eps
 
-ueEUD :: UnitEnv -> IO (ExternalUnitDatabases UnitId)
-ueEUD = readExternalUnitDatabases . ue_uic
 
 ueUI :: UnitEnv -> IO UnitIndex
 ueUI = readUnitIndex . ue_uic
@@ -360,8 +346,6 @@ ue_updateHomeUnitEnv f uid e = e
   { ue_home_unit_graph = HUG.unitEnv_adjust f uid $ ue_home_unit_graph e
   }
 
-ue_all_home_unit_ids :: UnitEnv -> Set.Set UnitId
-ue_all_home_unit_ids = HUG.allUnits . ue_home_unit_graph
 
 -- | Rename a unit id in the internal unit env.
 --
@@ -482,8 +466,3 @@ in order to allow users to offset their own relative paths.
 --------------------------------------------------------------------------------
 -- * Legacy API
 --------------------------------------------------------------------------------
-
-{-# DEPRECATED ue_units "Renamed to ue_homeUnitState because of confusion between units(tate) and unit(s) plural" #-}
-ue_units :: HasDebugCallStack => UnitEnv -> UnitState
-ue_units = ue_homeUnitState
-

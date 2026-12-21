@@ -10,8 +10,8 @@
 module GHC.Tc.Deriv.Utils (
         DerivM, DerivEnv(..),
         DerivSpec(..), pprDerivSpec, setDerivSpecTheta, zonkDerivSpec,
-        DerivSpecMechanism(..), derivSpecMechanismToStrategy, isDerivSpecStock,
-        isDerivSpecNewtype, isDerivSpecAnyClass,
+        DerivSpecMechanism(..), isDerivSpecStock,
+        isDerivSpecNewtype,
         isDerivSpecVia, zonkDerivSpecMechanism,
         DerivContext(..), OriginativeDerivStatus(..), StockGenFns(..),
         isStandaloneDeriv, isStandaloneWildcardDeriv,
@@ -292,14 +292,8 @@ data DerivSpecMechanism
       -- ^ The @via@ type
     }
 
--- | Convert a 'DerivSpecMechanism' to its corresponding 'DerivStrategy'.
-derivSpecMechanismToStrategy :: DerivSpecMechanism -> DerivStrategy GhcTc
-derivSpecMechanismToStrategy DerivSpecStock{}      = StockStrategy noExtField
-derivSpecMechanismToStrategy DerivSpecNewtype{}    = NewtypeStrategy noExtField
-derivSpecMechanismToStrategy DerivSpecAnyClass     = AnyclassStrategy noExtField
-derivSpecMechanismToStrategy (DerivSpecVia{dsm_via_ty = t}) = ViaStrategy t
 
-isDerivSpecStock, isDerivSpecNewtype, isDerivSpecAnyClass, isDerivSpecVia
+isDerivSpecStock, isDerivSpecNewtype, isDerivSpecVia
   :: DerivSpecMechanism -> Bool
 isDerivSpecStock (DerivSpecStock{}) = True
 isDerivSpecStock _                  = False
@@ -307,8 +301,6 @@ isDerivSpecStock _                  = False
 isDerivSpecNewtype (DerivSpecNewtype{}) = True
 isDerivSpecNewtype _                    = False
 
-isDerivSpecAnyClass DerivSpecAnyClass = True
-isDerivSpecAnyClass _                 = False
 
 isDerivSpecVia (DerivSpecVia{}) = True
 isDerivSpecVia _                = False

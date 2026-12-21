@@ -24,13 +24,13 @@ module GHC.Tc.Utils.Monad(
   setXOptM, setGOptM,
   unsetGOptM, unsetWOptM,
   whenDOptM, whenGOptM,
-  whenXOptM, unlessXOptM,
+  unlessXOptM,
   getGhcMode,
   withoutDynamicNow,
   getEpsVar,
   getEps,
   updateEps, updateEps_,
-  getHpt, getEpsAndHug,
+  getEpsAndHug,
 
   -- * Initialising TcM plugins
   TcMPluginHandling(..),
@@ -48,28 +48,26 @@ module GHC.Tc.Utils.Monad(
   traceTc, traceRn, traceOptTcRn, dumpOptTcRn,
   dumpTcRn,
   getNamePprCtx,
-  printForUserTcRn,
   traceIf, traceOptIf,
-  debugTc,
 
   -- * Typechecker global environment
   getIsGHCi,
-  tcHscSource, tcIsHsBootOrSig, tcIsHsig, tcSelfBootInfo, getGlobalRdrEnv,
+  tcHscSource, tcIsHsBootOrSig, getGlobalRdrEnv,
   getRdrEnvs, getImports,
   getFixityEnv, extendFixityEnv,
   getDeclaredDefaultTys,
-  addDependentFiles, addDependentDirectories,
+  addDependentFiles,
 
   -- * Error management
-  getSrcSpanM, getRealSrcSpanM, setSrcSpan, setSrcSpanA, addLocM,
+  getSrcSpanM, setSrcSpan, setSrcSpanA, addLocM,
   inGeneratedCode,
-  wrapLocM, wrapLocFstM, wrapLocFstMA, wrapLocSndM, wrapLocSndMA, wrapLocM_,
+  wrapLocM, wrapLocFstMA, wrapLocSndMA,
   wrapLocMA_,wrapLocMA,
   getErrsVar, setErrsVar,
   addErr, captureMessagesTcM,
   failWith, failAt,
   addErrAt, addErrs,
-  checkErr, checkErrAt,
+  checkErr,
   addMessages,
   discardWarnings, mkDetailedMessage,
 
@@ -77,7 +75,7 @@ module GHC.Tc.Utils.Monad(
   tcCollectingUsage, tcScalingUsage, tcEmitBindingUsage,
 
   -- * Shared error message stuff: renamer and typechecker
-  recoverM, mapAndRecoverM, mapAndReportM, foldAndRecoverM,
+  recoverM, mapAndRecoverM, mapAndReportM,
   attemptM, tryTc,
   askErrsFound, discardErrs,
   tryTcDiscardingErrs,
@@ -95,12 +93,12 @@ module GHC.Tc.Utils.Monad(
   addErrTcM,
   failWithTc, failWithTcM,
   checkTc, checkTcM,
-  checkJustTc, checkJustTcM,
+  checkJustTc,
   failIfTc, failIfTcM,
   tidyErrCtxt,
   addTcRnDiagnostic, addDetailedDiagnostic,
-  mkTcRnMessage, reportDiagnostic, reportDiagnostics,
-  warnIf, diagnosticTc, diagnosticTcM,
+  mkTcRnMessage, reportDiagnostic,
+  warnIf, diagnosticTc,
   addDiagnosticTc, addDiagnosticTcM, addDiagnostic, addDiagnosticAt,
 
   -- * Type constraints
@@ -112,13 +110,12 @@ module GHC.Tc.Utils.Monad(
   getConstraintVar, setConstraintVar,
   emitConstraints, emitSimple, emitSimples,
   emitImplication, emitImplications, ensureReflMultiplicityCo,
-  emitDelayedErrors, emitHole, emitHoles, emitNotConcreteError,
+  emitDelayedErrors, emitHole, emitNotConcreteError,
   discardConstraints, captureConstraints, tryCaptureConstraints,
   pushLevelAndCaptureConstraints,
   pushTcLevelM_, pushTcLevelM,
   getTcLevel, setTcLevel, isTouchableTcM,
-  getLclTypeEnv, setLclTypeEnv,
-  traceTcConstraints,
+  getLclTypeEnv,
   emitNamedTypeHole, IsExtraConstraint(..), emitAnonTypeHole,
   fillCoercionHole,
 
@@ -146,7 +143,7 @@ module GHC.Tc.Utils.Monad(
   forkM,
   setImplicitEnvM,
 
-  withException, withIfaceErr,
+  withIfaceErr,
 
   -- * Stuff for cost centres.
   getCCIndexM, getCCIndexTcM,
@@ -187,7 +184,6 @@ import GHC.Unit
 import GHC.Unit.Env
 import GHC.Unit.External
 import GHC.Unit.Module.Warnings
-import GHC.Unit.Home.PackageTable
 
 import GHC.Core.UsageEnv
 import GHC.Core.Coercion ( isReflCo )
@@ -678,10 +674,6 @@ whenGOptM flag thing_inside = do b <- goptM flag
                                  when b thing_inside
 {-# INLINE whenGOptM #-} -- see Note [INLINE conditional tracing utilities]
 
-whenXOptM :: LangExt.Extension -> TcRnIf gbl lcl () -> TcRnIf gbl lcl ()
-whenXOptM flag thing_inside = do b <- xoptM flag
-                                 when b thing_inside
-{-# INLINE whenXOptM #-} -- see Note [INLINE conditional tracing utilities]
 
 unlessXOptM :: LangExt.Extension -> TcRnIf gbl lcl () -> TcRnIf gbl lcl ()
 unlessXOptM flag thing_inside = do b <- xoptM flag
@@ -725,21 +717,11 @@ updateEps_ :: (ExternalPackageState -> ExternalPackageState)
            -> TcRnIf gbl lcl ()
 updateEps_ upd_fn = updateEps (\eps -> (upd_fn eps, ()))
 
-getHpt :: TcRnIf gbl lcl HomePackageTable
-getHpt = do { env <- getTopEnv; return (hsc_HPT env) }
 
 getEpsAndHug :: TcRnIf gbl lcl (ExternalPackageState, HomeUnitGraph)
 getEpsAndHug = do { env <- getTopEnv; eps <- liftIO $ hscEPS env
                   ; return (eps, hsc_HUG env) }
 
--- | A convenient wrapper for taking a @MaybeErr SDoc a@ and throwing
--- an exception if it is an error.
-withException :: MonadIO m => SDocContext -> m (MaybeErr SDoc a) -> m a
-withException ctx do_this = do
-    r <- do_this
-    case r of
-        Failed err -> liftIO $ throwGhcExceptionIO (ProgramError (renderWithContext ctx err))
-        Succeeded result -> return result
 
 withIfaceErr :: MonadIO m => SDocContext -> m (MaybeErr MissingInterfaceError a) -> m a
 withIfaceErr ctx do_this = do
@@ -1121,12 +1103,6 @@ getNamePprCtx
        ; hsc_env <- getTopEnv
        ; return $ mkNamePprCtx ptc (hsc_unit_env hsc_env) rdr_env }
 
--- | Like logInfoTcRn, but for user consumption
-printForUserTcRn :: SDoc -> TcRn ()
-printForUserTcRn doc = do
-    logger <- getLogger
-    name_ppr_ctx <- getNamePprCtx
-    liftIO (printOutputForUser logger name_ppr_ctx doc)
 
 {-
 traceIf works in the TcRnIf monad, where no RdrEnv is
@@ -1164,11 +1140,6 @@ tcIsHsBootOrSig = isHsBootOrSig <$> tcHscSource
 tcHscSource :: TcRn HscSource
 tcHscSource = do { env <- getGblEnv; return (tcg_src env)}
 
-tcIsHsig :: TcRn Bool
-tcIsHsig = do { env <- getGblEnv; return (isHsigFile (tcg_src env)) }
-
-tcSelfBootInfo :: TcRn SelfBootInfo
-tcSelfBootInfo = do { env <- getGblEnv; return (tcg_self_boot env) }
 
 getGlobalRdrEnv :: TcRn GlobalRdrEnv
 getGlobalRdrEnv = do { env <- getGblEnv; return (tcg_rdr_env env) }
@@ -1196,11 +1167,6 @@ addDependentFiles fs = do
   dep_files <- readTcRef ref
   writeTcRef ref (fs ++ dep_files)
 
-addDependentDirectories :: [FilePath] -> TcRn ()
-addDependentDirectories ds = do
-  ref <- fmap tcg_dependent_dirs getGblEnv
-  dep_dirs <- readTcRef ref
-  writeTcRef ref (ds ++ dep_dirs)
 
 {-
 ************************************************************************
@@ -1213,10 +1179,6 @@ addDependentDirectories ds = do
 getSrcSpanM :: TcRn SrcSpan
         -- Avoid clash with Name.getSrcLoc
 getSrcSpanM = do { env <- getLclEnv; return (RealSrcSpan (getLclEnvLoc env) Strict.Nothing) }
-
-getRealSrcSpanM :: TcRn RealSrcSpan
-        -- Avoid clash with Name.getSrcLoc
-getRealSrcSpanM = do { env <- getLclEnv; return $ getLclEnvLoc env }
 
 
 -- See Note [Error contexts in generated code]
@@ -1258,11 +1220,6 @@ wrapLocMA :: (a -> TcM b) -> GenLocated (EpAnn ann) a -> TcRn (GenLocated (EpAnn
 wrapLocMA fn (L loc a) = setSrcSpanA loc $ do { b <- fn a
                                               ; return (L loc b) }
 
-wrapLocFstM :: (a -> TcM (b,c)) -> Located a -> TcM (Located b, c)
-wrapLocFstM fn (L loc a) =
-  setSrcSpan loc $ do
-    (b,c) <- fn a
-    return (L loc b, c)
 
 -- Possible instantiations:
 --    wrapLocFstMA :: (a -> TcM (b,c)) -> LocatedA    a -> TcM (LocatedA    b, c)
@@ -1275,11 +1232,6 @@ wrapLocFstMA fn (L loc a) =
     (b,c) <- fn a
     return (L loc b, c)
 
-wrapLocSndM :: (a -> TcM (b, c)) -> Located a -> TcM (b, Located c)
-wrapLocSndM fn (L loc a) =
-  setSrcSpan loc $ do
-    (b,c) <- fn a
-    return (b, L loc c)
 
 -- Possible instantiations:
 --    wrapLocSndMA :: (a -> TcM (b, c)) -> LocatedA    a -> TcM (b, LocatedA    c)
@@ -1292,8 +1244,6 @@ wrapLocSndMA fn (L loc a) =
     (b,c) <- fn a
     return (b, L loc c)
 
-wrapLocM_ :: (a -> TcM ()) -> Located a -> TcM ()
-wrapLocM_ fn (L loc a) = setSrcSpan loc (fn a)
 
 wrapLocMA_ :: (a -> TcM ()) -> LocatedA a -> TcM ()
 wrapLocMA_ fn (L loc a) = setSrcSpan (locA loc) (fn a)
@@ -1338,8 +1288,6 @@ checkErr :: Bool -> TcRnMessage -> TcRn ()
 -- Add the error if the bool is False
 checkErr ok msg = unless ok (addErr msg)
 
-checkErrAt :: SrcSpan -> Bool -> TcRnMessage -> TcRn ()
-checkErrAt loc ok msg = unless ok (addErrAt loc msg)
 
 addMessages :: Messages TcRnMessage -> TcRn ()
 addMessages msgs1
@@ -1389,8 +1337,6 @@ mkTcRnMessage loc msg
          diag_opts <- initDiagOpts <$> getDynFlags ;
          return $ mkMsgEnvelope diag_opts loc name_ppr_ctx msg }
 
-reportDiagnostics :: [MsgEnvelope TcRnMessage] -> TcM ()
-reportDiagnostics = mapM_ reportDiagnostic
 
 reportDiagnostic :: MsgEnvelope TcRnMessage -> TcRn ()
 reportDiagnostic msg
@@ -1742,14 +1688,6 @@ mapAndReportM f xs
        ; when (any isNothing mb_rs) failM
        ; return [r | Just r <- mb_rs] }
 
--- | The accumulator is not updated if the action fails
-foldAndRecoverM :: (b -> a -> TcRn b) -> b -> [a] -> TcRn b
-foldAndRecoverM _ acc []     = return acc
-foldAndRecoverM f acc (x:xs) =
-                          do { mb_r <- attemptM (f acc x)
-                             ; case mb_r of
-                                Nothing   -> foldAndRecoverM f acc xs
-                                Just acc' -> foldAndRecoverM f acc' xs  }
 
 -----------------------
 tryTc :: TcRn a -> TcRn (Maybe a, Messages TcRnMessage)
@@ -1962,8 +1900,6 @@ checkTcM False err = failWithTcM err
 checkJustTc :: TcRnMessage -> Maybe a -> TcM a
 checkJustTc err = maybe (failWithTc err) pure
 
-checkJustTcM :: (TidyEnv, TcRnMessage) -> Maybe a -> TcM a
-checkJustTcM err = maybe (failWithTcM err) pure
 
 failIfTc :: Bool -> TcRnMessage -> TcM ()         -- Check that the boolean is false
 failIfTc False _   = return ()
@@ -1988,11 +1924,6 @@ diagnosticTc should_report warn_msg
   | should_report = addDiagnosticTc warn_msg
   | otherwise     = return ()
 
--- | Display a diagnostic if a condition is met.
-diagnosticTcM :: Bool -> (TidyEnv, TcRnMessage) -> TcM ()
-diagnosticTcM should_report warn_msg
-  | should_report = addDiagnosticTcM warn_msg
-  | otherwise     = return ()
 
 -- | Display a diagnostic in the current context.
 addDiagnosticTc :: TcRnMessage -> TcM ()
@@ -2096,10 +2027,6 @@ mAX_CONTEXTS = 3
 
 -- debugTc is useful for monadic debugging code
 
-debugTc :: TcM () -> TcM ()
-debugTc thing
- | debugIsOn = thing
- | otherwise = return ()
 
 {-
 ************************************************************************
@@ -2289,11 +2216,6 @@ emitHole hole
        ; lie_var <- getConstraintVar
        ; updTcRef lie_var (`addHoles` unitBag hole) }
 
-emitHoles :: Bag Hole -> TcM ()
-emitHoles holes'
-  = do { traceTc "emitHoles" (ppr holes')
-       ; lie_var <- getConstraintVar
-       ; updTcRef lie_var (`addHoles` holes') }
 
 emitNotConcreteError :: NotConcreteError -> TcM ()
 emitNotConcreteError err
@@ -2352,19 +2274,6 @@ isTouchableTcM tv
 getLclTypeEnv :: TcM TcTypeEnv
 getLclTypeEnv = do { env <- getLclEnv; return (getLclEnvTypeEnv env) }
 
-setLclTypeEnv :: TcLclEnv -> TcM a -> TcM a
--- Set the local type envt, but do *not* disturb other fields,
--- notably the lie_var
-setLclTypeEnv lcl_env thing_inside
-  = updLclEnv (setLclEnvTypeEnv (getLclEnvTypeEnv lcl_env)) thing_inside
-
-traceTcConstraints :: String -> TcM ()
-traceTcConstraints msg
-  = do { lie_var <- getConstraintVar
-       ; lie     <- readTcRef lie_var
-       ; traceOptTcRn Opt_D_dump_tc_trace $
-         hang (text (msg ++ ": LIE:")) 2 (ppr lie)
-       }
 
 data IsExtraConstraint = YesExtraConstraint
                        | NoExtraConstraint

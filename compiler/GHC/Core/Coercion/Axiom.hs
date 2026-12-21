@@ -7,12 +7,11 @@ module GHC.Core.Coercion.Axiom (
        BranchFlag, Branched, Unbranched, BranchIndex, Branches(..),
        manyBranches, unbranched,
        fromBranches, numBranches,
-       mapAccumBranches,
 
        CoAxiom(..), CoAxBranch(..),
 
        toBranchedAxiom, toUnbranchedAxiom,
-       coAxiomName, coAxiomArity, coAxiomBranches,
+       coAxiomName, coAxiomBranches,
        coAxiomTyCon, isImplicitCoAxiom, coAxiomNumPats,
        coAxiomNthBranch, coAxiomSingleBranch_maybe, coAxiomRole,
        coAxiomSingleBranch, coAxBranchTyVars, coAxBranchCoVars,
@@ -49,7 +48,6 @@ import Data.Typeable ( Typeable )
 import GHC.Types.SrcLoc
 import qualified Data.Data as Data
 import Data.Array
-import Data.List ( mapAccumL )
 
 {-
 Note [Coercion axiom branches]
@@ -173,17 +171,6 @@ branchesNth (MkBranches arr) n = arr ! n
 
 numBranches :: Branches br -> Int
 numBranches (MkBranches arr) = snd (bounds arr) + 1
-
--- | The @[CoAxBranch]@ passed into the mapping function is a list of
--- all previous branches, reversed
-mapAccumBranches :: ([CoAxBranch] -> CoAxBranch -> CoAxBranch)
-                  -> Branches br -> Branches br
-mapAccumBranches f (MkBranches arr)
-  = MkBranches (listArray (bounds arr) (snd $ mapAccumL go [] (elems arr)))
-  where
-    go :: [CoAxBranch] -> CoAxBranch -> ([CoAxBranch], CoAxBranch)
-    go prev_branches cur_branch = ( cur_branch : prev_branches
-                                  , f prev_branches cur_branch )
 
 
 {-
@@ -315,11 +302,6 @@ toUnbranchedAxiom ax@(CoAxiom { co_ax_branches = branches })
 coAxiomNumPats :: CoAxiom br -> Int
 coAxiomNumPats = length . coAxBranchLHS . (flip coAxiomNthBranch 0)
 
-coAxiomArity :: CoAxiom br -> BranchIndex -> Arity
-coAxiomArity ax index'
-  = length tvs + length cvs
-  where
-    CoAxBranch { cab_tvs = tvs, cab_cvs = cvs } = coAxiomNthBranch ax index'
 coAxiomName :: CoAxiom br -> Name
 coAxiomName = co_ax_name
 
@@ -745,4 +727,3 @@ trivialBuiltInClosedTyFam =
     { bctfMatchFam = []
     , bctfInteract = []
     }
-

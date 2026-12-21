@@ -12,7 +12,7 @@ module GHC.Driver.Monad (
         -- * 'Ghc' monad stuff
         GhcMonad(..),
         Ghc(..),
-        GhcT(..), liftGhcT,
+        GhcT(..),
         reflectGhc, reifyGhc,
         getSessionDynFlags,
         liftIO,
@@ -23,8 +23,6 @@ module GHC.Driver.Monad (
         modifyLogger,
         pushLogHookM,
         popLogHookM,
-        pushJsonLogHookM,
-        popJsonLogHookM,
         putLogMsgM,
         putMsgM,
         withTimingM,
@@ -124,11 +122,6 @@ pushLogHookM = modifyLogger . pushLogHook
 popLogHookM :: GhcMonad m => m ()
 popLogHookM  = modifyLogger popLogHook
 
-pushJsonLogHookM :: GhcMonad m => (LogJsonAction -> LogJsonAction) -> m ()
-pushJsonLogHookM = modifyLogger . pushJsonLogHook
-
-popJsonLogHookM :: GhcMonad m => m ()
-popJsonLogHookM = modifyLogger popJsonLogHook
 
 -- | Put a log message
 putMsgM :: GhcMonad m => SDoc -> m ()
@@ -213,8 +206,6 @@ newtype GhcT (m :: K.Type -> K.Type) a = GhcT { unGhcT :: Session -> m a }
   deriving stock (Functor)
   deriving (Applicative, Monad, MonadFail, MonadFix, MonadThrow, MonadCatch, MonadMask, MonadIO) via (ReaderT Session m)
 
-liftGhcT :: m a -> GhcT m a
-liftGhcT m = GhcT $ \_ -> m
 
 instance MonadIO m => HasDynFlags (GhcT m) where
   getDynFlags = GhcT $ \(Session r) -> liftM hsc_dflags (liftIO $ readIORef r)

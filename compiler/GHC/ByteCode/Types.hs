@@ -14,8 +14,7 @@ module GHC.ByteCode.Types
   , BCOByteArray(..), mkBCOByteArray
   , FFIInfo(..)
   , RegBitmap(..)
-  , NativeCallType(..), NativeCallInfo(..), voidTupleReturnInfo, voidPrimCallInfo
-  , mAX_SMALL_TUPLE_CTOI
+  , NativeCallType(..), NativeCallInfo(..), voidTupleReturnInfo, mAX_SMALL_TUPLE_CTOI
   , ByteOff(..), WordOff(..), HalfWord(..)
   , UnlinkedBCO(..), BCOPtr(..), BCONPtr(..)
   , ItblEnv, ItblPtr(..)
@@ -188,8 +187,6 @@ instance Outputable NativeCallInfo where
 voidTupleReturnInfo :: NativeCallInfo
 voidTupleReturnInfo = NativeCallInfo NativeTupleReturn 0 emptyRegSet 0
 
-voidPrimCallInfo :: NativeCallInfo
-voidPrimCallInfo = NativeCallInfo NativePrimCall 0 emptyRegSet 0
 
 -- | Maximum nativeCallStackSpillSize for which we use a small
 -- stg_ctoi_tN frame (no old_spill slot, no TSO access) instead of

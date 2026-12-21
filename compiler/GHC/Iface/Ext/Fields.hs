@@ -2,14 +2,6 @@ module GHC.Iface.Ext.Fields
    ( ExtensibleFields (..)
    , FieldName
    , emptyExtensibleFields
-   -- * Reading
-   , readField
-   , readFieldWith
-   -- * Writing
-   , writeField
-   , writeFieldWith
-   -- * Deletion
-   , deleteField
    )
 where
 
@@ -69,26 +61,6 @@ emptyExtensibleFields = ExtensibleFields Map.empty
 --------------------------------------------------------------------------------
 -- | Reading
 
-readField :: Binary a => FieldName -> ExtensibleFields -> IO (Maybe a)
-readField name = readFieldWith name get
-
-readFieldWith :: FieldName -> (ReadBinHandle -> IO a) -> ExtensibleFields -> IO (Maybe a)
-readFieldWith name read' fields = sequence $ ((read' =<<) . dataHandle) <$>
-  Map.lookup name (getExtensibleFields fields)
 
 --------------------------------------------------------------------------------
 -- | Writing
-
-writeField :: Binary a => FieldName -> a -> ExtensibleFields -> IO ExtensibleFields
-writeField name x = writeFieldWith name (`put_` x)
-
-writeFieldWith :: FieldName -> (WriteBinHandle -> IO ()) -> ExtensibleFields -> IO ExtensibleFields
-writeFieldWith name write fields = do
-  bh <- openBinMem (1024 * 1024)
-  write bh
-  --
-  bd <- handleData bh
-  return $ ExtensibleFields (Map.insert name bd $ getExtensibleFields fields)
-
-deleteField :: FieldName -> ExtensibleFields -> ExtensibleFields
-deleteField name (ExtensibleFields fs) = ExtensibleFields $ Map.delete name fs

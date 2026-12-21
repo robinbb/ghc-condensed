@@ -1,6 +1,5 @@
 module GHCi.UI.Print
-  ( printForUserNeverQualify
-  , printForUserGlobalRdrEnv
+  ( printForUserGlobalRdrEnv
   , printForUser
   , printForUserPartWay
   , printError
@@ -30,11 +29,6 @@ import System.IO
 
 import GHCi.UI.Exception
 
-
-printForUserNeverQualify :: GhcMonad m => SDoc -> m ()
-printForUserNeverQualify doc = do
-  dflags <- GHC.getInteractiveDynFlags
-  liftIO $ Ppr.printForUser dflags stdout neverQualify AllTheWay doc
 
 printForUserGlobalRdrEnv :: (GhcMonad m, Outputable info)
                          => Maybe (GlobalRdrEnvX info) -> SDoc -> m ()

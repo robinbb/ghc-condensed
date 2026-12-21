@@ -5,23 +5,22 @@ module GHC.Tc.Types.CtLoc (
   CtLoc(..), ctLocSpan, ctLocEnv, ctLocLevel, ctLocOrigin,
   ctLocTypeOrKind_maybe, toInvisibleLoc,
   ctLocDepth, bumpCtLocDepth, resetCtLocDepth,
-  isGivenLoc, mkGivenLoc, mkKindEqLoc,
-  setCtLocOrigin, updateCtLocOrigin, setCtLocEnv, setCtLocSpan,
+  mkGivenLoc, mkKindEqLoc,
+  setCtLocOrigin, updateCtLocOrigin, setCtLocEnv,
   pprCtLoc, adjustCtLoc, adjustCtLocTyConBinder,
 
   -- * CtLocEnv
   CtLocEnv(..),
-  getCtLocEnvLoc, setCtLocEnvLoc, setCtLocRealLoc,
+  getCtLocEnvLoc, setCtLocEnvLoc,
   getCtLocEnvLvl, setCtLocEnvLvl,
-  ctLocEnvInGeneratedCode,
 
   -- * SubGoalDepth
-  SubGoalDepth, initialSubGoalDepth, maxSubGoalDepth,
+  SubGoalDepth, initialSubGoalDepth,
   bumpSubGoalDepth, subGoalDepthExceeded,
 
   -- * Explanations
   CtExplanations(..), ctLocExplanations, updCtLocExplanations,
-  outOfScopeNT, stuckDataFamApp, nullCtExplanations,
+  outOfScopeNT, stuckDataFamApp,
 
   -- * RoleExplanation
   RoleExplanation(..),
@@ -40,8 +39,8 @@ import GHC.Tc.Utils.TcType
 import GHC.Types.Basic( IntWithInf, mkIntWithInf, TypeOrKind(..) )
 import GHC.Types.SrcLoc
 import GHC.Types.Name.Reader
-import GHC.Types.Unique.Map ( UniqMap, emptyUniqMap, plusUniqMap_C, unitUniqMap, isNullUniqMap )
-import GHC.Types.Unique.Set ( UniqSet, emptyUniqSet, unionUniqSets, unitUniqSet, isEmptyUniqSet )
+import GHC.Types.Unique.Map ( UniqMap, emptyUniqMap, plusUniqMap_C, unitUniqMap )
+import GHC.Types.Unique.Set ( UniqSet, emptyUniqSet, unionUniqSets, unitUniqSet )
 
 import GHC.Core.DataCon ( DataCon )
 import GHC.Core.TyCon
@@ -117,8 +116,6 @@ initialSubGoalDepth = SubGoalDepth 0
 bumpSubGoalDepth :: SubGoalDepth -> SubGoalDepth
 bumpSubGoalDepth (SubGoalDepth n) = SubGoalDepth (n + 1)
 
-maxSubGoalDepth :: SubGoalDepth -> SubGoalDepth -> SubGoalDepth
-maxSubGoalDepth (SubGoalDepth n) (SubGoalDepth m) = SubGoalDepth (n `max` m)
 
 subGoalDepthExceeded :: IntWithInf -> SubGoalDepth -> Bool
 subGoalDepthExceeded reductionDepth (SubGoalDepth d)
@@ -257,9 +254,6 @@ stuckDataFamApp :: TyCon -> [Type] -> CtExplanations
 stuckDataFamApp tc tys =
   mempty { ctexpl_stuckDataFamApps = unitUniqMap tc (NE.singleton tys) }
 
-nullCtExplanations :: CtExplanations -> Bool
-nullCtExplanations (CtExplanations a b c) =
-  null a && isEmptyUniqSet b && isNullUniqMap c
 
 instance Outputable CtExplanations where
   ppr (CtExplanations ns cs dfs) =
@@ -397,8 +391,6 @@ ctLocSpan (CtLoc { ctl_env = lcl}) = getCtLocEnvLoc lcl
 ctLocTypeOrKind_maybe :: CtLoc -> Maybe TypeOrKind
 ctLocTypeOrKind_maybe = ctl_t_or_k
 
-setCtLocSpan :: CtLoc -> RealSrcSpan -> CtLoc
-setCtLocSpan ctl@(CtLoc { ctl_env = lcl }) loc = setCtLocEnv ctl (setCtLocRealLoc lcl loc)
 
 bumpCtLocDepth :: CtLoc -> CtLoc
 bumpCtLocDepth loc@(CtLoc { ctl_depth = d }) = loc { ctl_depth = bumpSubGoalDepth d }
@@ -416,8 +408,6 @@ updateCtLocOrigin ctl@(CtLoc { ctl_origin = orig }) upd
 setCtLocEnv :: CtLoc -> CtLocEnv -> CtLoc
 setCtLocEnv ctl env = ctl { ctl_env = env }
 
-isGivenLoc :: CtLoc -> Bool
-isGivenLoc loc = isGivenOrigin (ctLocOrigin loc)
 
 pprCtLoc :: CtLoc -> SDoc
 -- "arising from ... at ..."
@@ -455,8 +445,6 @@ getCtLocEnvLvl = ctl_tclvl
 setCtLocEnvLvl :: CtLocEnv -> TcLevel -> CtLocEnv
 setCtLocEnvLvl env lvl = env { ctl_tclvl = lvl }
 
-setCtLocRealLoc :: CtLocEnv -> RealSrcSpan -> CtLocEnv
-setCtLocRealLoc env ss = env { ctl_loc = ss }
 
 setCtLocEnvLoc :: CtLocEnv -> SrcSpan -> CtLocEnv
 -- See Note [Error contexts in generated code]
@@ -468,6 +456,3 @@ setCtLocEnvLoc env loc
   = env { ctl_in_gen_code = True }
   | otherwise
   = env
-
-ctLocEnvInGeneratedCode :: CtLocEnv -> Bool
-ctLocEnvInGeneratedCode = ctl_in_gen_code

@@ -10,7 +10,7 @@
 
 module GHC.Core.Map.Expr (
    -- * Maps over Core expressions
-   CoreMap, emptyCoreMap, extendCoreMap, lookupCoreMap, foldCoreMap,
+   CoreMap, emptyCoreMap, extendCoreMap, lookupCoreMap,
    -- * Alpha equality
    eqDeBruijnExpr, eqCoreExpr,
    -- * 'TrieMap' class reexports
@@ -304,8 +304,6 @@ lookupCoreMap cm e = lookupTM e cm
 extendCoreMap :: CoreMap a -> CoreExpr -> a -> CoreMap a
 extendCoreMap m e v = alterTM e (\_ -> Just v) m
 
-foldCoreMap :: (a -> b -> b) -> b -> CoreMap a -> b
-foldCoreMap k z m = foldTM k m z
 
 emptyCoreMap :: CoreMap a
 emptyCoreMap = emptyTM

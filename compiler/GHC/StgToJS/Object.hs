@@ -43,7 +43,6 @@ module GHC.StgToJS.Object
   , getObjectBlocks
   , readObjectBlocks
   , readObjectBlockInfo
-  , isGlobalBlock
   , Object(..)
   , IndexEntry(..)
   , LocatedBlockInfo (..)
@@ -144,7 +143,6 @@ wasmHeader :: B.ByteString
 wasmHeader = unsafePerformIO $ B.unsafePackAddressLen 4 "\0asm"#
 
 
-
 ------------------------------------------------
 -- HS objects
 --
@@ -229,12 +227,6 @@ data BlockDeps = BlockDeps
   -- , blockForeignImported :: [ForeignRef]
   }
 
--- | we use the convention that the first block (0) is a module-global block
--- that's always included when something from the module is loaded. everything
--- in a module implicitly depends on the global block. The global block itself
--- can't have dependencies
-isGlobalBlock :: BlockId -> Bool
-isGlobalBlock n = n == 0
 
 -- | Exported Functions
 data ExportedFun = ExportedFun
@@ -712,7 +704,6 @@ splitOnComma s = cons $ case break (== ',') s of
                                                     _:s''   -> splitOnComma s'')
   where
     cons ~(h, t)        =  h : t
-
 
 
 -- | Get the JS option pragmas from .js files

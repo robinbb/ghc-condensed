@@ -3,7 +3,7 @@
 module GHC.Cmm (
      -- * Cmm top-level datatypes
      DCmmGroup,
-     CmmProgram, CmmGroup, CmmGroupSRTs, RawCmmGroup, GenCmmGroup,
+     CmmGroup, CmmGroupSRTs, RawCmmGroup, GenCmmGroup,
      CmmDecl, DCmmDecl, CmmDeclSRTs, GenCmmDecl(..),
      CmmDataDecl, cmmDataDeclCmmDecl, DCmmGraph,
      CmmGraph, GenCmmGraph, GenGenCmmGraph(..),
@@ -67,7 +67,6 @@ import qualified Data.ByteString as BS
 -- Section-splitting follows suit and makes one .text subsection for each
 -- CmmGroup.
 
-type CmmProgram = [CmmGroup]
 
 type GenCmmGroup d h g = [GenCmmDecl d h g]
 -- | Cmm group after STG generation

@@ -17,8 +17,7 @@ equal to g, but twice as expensive and large.
 module GHC.Data.Graph.UnVar
     ( UnVarSet
     , emptyUnVarSet, mkUnVarSet, unionUnVarSet, unionUnVarSets
-    , extendUnVarSet, extendUnVarSetList, delUnVarSet, delUnVarSetList
-    , elemUnVarSet, isEmptyUnVarSet
+    , extendUnVarSet, extendUnVarSetList, delUnVarSet, elemUnVarSet, isEmptyUnVarSet
     , UnVarGraph
     , emptyUnVarGraph
     , unionUnVarGraph, unionUnVarGraphs
@@ -67,8 +66,6 @@ isEmptyUnVarSet (UnVarSet s) = S.null s
 delUnVarSet :: UnVarSet -> Var -> UnVarSet
 delUnVarSet (UnVarSet s) v = UnVarSet $ k v `S.delete` s
 
-delUnVarSetList :: UnVarSet -> [Var] -> UnVarSet
-delUnVarSetList s vs = s `minusUnVarSet` mkUnVarSet vs
 
 minusUnVarSet :: UnVarSet -> UnVarSet -> UnVarSet
 minusUnVarSet (UnVarSet s) (UnVarSet s') = UnVarSet $ s `S.difference` s'

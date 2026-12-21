@@ -44,8 +44,6 @@
 
 module GHC.JS.Ppr
   ( renderJs
-  , renderPrefixJs
-  , renderPrefixJs'
   , JsToDoc(..)
   , defaultRenderJs
   , RenderJs(..)
@@ -109,14 +107,6 @@ defaultRenderJs = RenderJs defRenderJsS defRenderJsE defRenderJsV defRenderJsI
 jsToDoc :: JsToDoc a => a -> SDoc
 jsToDoc = jsToDocR defaultRenderJs
 
--- | Render a syntax tree as a pretty-printable document, using a given prefix
--- to all generated names. Use this with distinct prefixes to ensure distinct
--- generated names between independent calls to render(Prefix)Js.
-renderPrefixJs :: (JsToDoc a) => a -> SDoc
-renderPrefixJs = renderPrefixJs' defaultRenderJs
-
-renderPrefixJs' :: (JsToDoc a, JsRender doc) => RenderJs doc -> a -> doc
-renderPrefixJs' r = jsToDocR r
 
 --------------------------------------------------------------------------------
 --                            Code Generator

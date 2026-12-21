@@ -3327,8 +3327,6 @@ thenFDBs (FDB { fdb_binds = dbs1, fdb_bndrs = bs1 })
         , fdb_bndrs = bs1  `unionVarSet` bs2 }
 
 -----------------------------
-_dictBindBndrs :: OrdList DictBind -> [Id]
-_dictBindBndrs dbs = foldr ((++) . bindersOf . db_bind) [] dbs
 
 -- | Construct a 'DictBind' from a 'CoreBind'
 mkDB :: CoreBind -> DictBind

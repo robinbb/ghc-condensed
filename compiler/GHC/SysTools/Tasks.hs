@@ -20,7 +20,6 @@ module GHC.SysTools.Tasks
   , runLlvmOpt
   , runLlvmLlc
   , runLlvmAs
-  , runEmscripten
   , figureLlvmVersion
   , runMergeObjects
   , runAr
@@ -333,12 +332,6 @@ runLlvmAs logger dflags args = traceSystoolCommand logger "llvm-as" $ do
       args1 = map Option (getOpts dflags opt_las)
   runSomething logger "LLVM assembler" p (args0 ++ args1 ++ args)
 
-
-runEmscripten :: Logger -> DynFlags -> [Option] -> IO ()
-runEmscripten logger dflags args = traceSystoolCommand logger "emcc" $ do
-  let (p,args0) = pgm_a dflags
-      args1     = args0 ++ args
-  runSomething logger "Emscripten" p args1
 
 -- | Figure out which version of LLVM we are running this session
 figureLlvmVersion :: Logger -> DynFlags -> IO (Maybe LlvmVersion)

@@ -2,13 +2,11 @@
 
 module GHC.Tc.Solver.InertSet (
     -- * The work list
-    WorkList(..), isEmptyWorkList, emptyWorkList,
+    WorkList(..), emptyWorkList,
     extendWorkListNonEq, extendWorkListCt,
-    extendWorkListCts, extendWorkListCtList,
+    extendWorkListCts,
     extendWorkListEq, extendWorkListChildEqs,
     extendWorkListRewrittenEqs,
-    appendWorkList,
-    workListSize,
 
     -- * The inert set
     InertSet(..),
@@ -22,7 +20,7 @@ module GHC.Tc.Solver.InertSet (
     InertEqs,
     foldTyEqs, delEq, findEq,
     partitionInertEqs, partitionFunEqs, transformAndPartitionTyVarEqs,
-    filterInertEqs, filterFunEqs, transformAndPartitionFunEqs,
+    transformAndPartitionFunEqs,
     foldFunEqs, addEqToCans,
 
     -- * Inert Dicts
@@ -30,7 +28,7 @@ module GHC.Tc.Solver.InertSet (
     addSolvedDict, lookupSolvedDict, lookupInertDict,
 
     -- * Inert Irreds
-    InertIrreds, delIrred, addIrreds, addIrred, foldIrreds,
+    InertIrreds, delIrred, addIrreds, addIrred,
     findMatchingIrreds, updIrreds, addIrredToCans,
 
     -- * Kick-out
@@ -185,18 +183,6 @@ isNominalEqualityCt ct
   | otherwise
   = False
 
-appendWorkList :: WorkList -> WorkList -> WorkList
-appendWorkList
-    (WL { wl_eqs_N = eqs1_N, wl_eqs_X = eqs1_X, wl_rw_eqs = rw_eqs1, wl_rest = rest1 })
-    (WL { wl_eqs_N = eqs2_N, wl_eqs_X = eqs2_X, wl_rw_eqs = rw_eqs2, wl_rest = rest2 })
-   = WL { wl_eqs_N   = eqs1_N   ++ eqs2_N
-        , wl_eqs_X   = eqs1_X   ++ eqs2_X
-        , wl_rw_eqs  = rw_eqs1  ++ rw_eqs2
-        , wl_rest    = rest1    ++ rest2 }
-
-workListSize :: WorkList -> Int
-workListSize (WL { wl_eqs_N = eqs_N, wl_eqs_X = eqs_X, wl_rw_eqs = rw_eqs, wl_rest = rest })
-  = length eqs_N + length eqs_X + length rw_eqs + length rest
 
 extendWorkListEq :: CoHoleSet -> Ct -> WorkList -> WorkList
 extendWorkListEq rewriters ct
@@ -266,16 +252,10 @@ extendWorkListCt ct wl
     ev = ctEvidence ct
     rewriters = ctEvRewriters ev
 
-extendWorkListCtList :: [Ct] -> WorkList -> WorkList
-extendWorkListCtList cts wl = foldr extendWorkListCt wl cts
 
 extendWorkListCts :: Cts -> WorkList -> WorkList
 extendWorkListCts cts wl = foldr extendWorkListCt wl cts
 
-isEmptyWorkList :: WorkList -> Bool
-isEmptyWorkList (WL { wl_eqs_N = eqs_N, wl_eqs_X = eqs_X
-                    , wl_rw_eqs = rw_eqs, wl_rest = rest })
-  = null eqs_N && null eqs_X && null rw_eqs && null rest
 
 emptyWorkList :: WorkList
 emptyWorkList = WL { wl_eqs_N = [], wl_eqs_X = []
@@ -1397,16 +1377,6 @@ addInertEqs :: EqCt -> InertEqs -> InertEqs
 addInertEqs eq_ct@(EqCt { eq_lhs = TyVarLHS tv }) eqs = addTyEq eqs tv eq_ct
 addInertEqs other _ = pprPanic "extendInertEqs" (ppr other)
 
--- | Filter InertEqs according to a predicate
-filterInertEqs :: (EqCt -> Bool) -> InertEqs -> InertEqs
-filterInertEqs f = mapMaybeDVarEnv g
-  where
-    g xs =
-      let filtered = filter f xs
-      in
-        if null filtered
-        then Nothing
-        else Just filtered
 
 ------------------------
 
@@ -1450,15 +1420,6 @@ addFunEqs :: EqCt -> InertFunEqs -> InertFunEqs
 addFunEqs eq_ct@(EqCt { eq_lhs = TyFamLHS tc args }) fun_eqs
   = addCanFunEq fun_eqs tc args eq_ct
 addFunEqs other _ = pprPanic "extendFunEqs" (ppr other)
-
--- | Filter entries in InertFunEqs that satisfy the predicate
-filterFunEqs :: (EqCt -> Bool) -> InertFunEqs -> InertFunEqs
-filterFunEqs f = mapMaybeTcAppMap g
-  where
-    g xs | null filtered = Nothing
-         | otherwise     = Just filtered
-         where
-           filtered = filter f xs
 
 
 {- *********************************************************************
@@ -1535,8 +1496,6 @@ delIrred (IrredCt { ir_ev = ev }) ics
     ev_id = ctEvEvId ev
     keep (IrredCt { ir_ev = ev' }) = ev_id /= ctEvEvId ev'
 
-foldIrreds :: (IrredCt -> b -> b) -> InertIrreds -> b -> b
-foldIrreds k irreds z = foldr k z irreds
 
 findMatchingIrreds :: InertIrreds -> CtEvidence
                    -> (Bag (IrredCt, SwapFlag), InertIrreds)
@@ -2186,4 +2145,3 @@ Wrong!  The level-check ensures that the inner implicit parameter wins.
 (Actually I think that the order in which the work-list is processed means
 that this chain of events won't happen, but that's very fragile.)
 -}
-

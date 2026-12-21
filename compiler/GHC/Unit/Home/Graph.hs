@@ -45,15 +45,10 @@ module GHC.Unit.Home.Graph
   , allInstances
   , allFamInstances
   , allAnns
-  , allCompleteSigs
 
   -- * Utilities
   , hugSCCs
   , hugFromList
-
-  -- ** Printing
-  , pprHomeUnitGraph
-  , pprHomeUnitEnv
 
   -- * Auxiliary internal structure
   , UnitEnvGraph(..)
@@ -91,15 +86,8 @@ import GHC.Data.Maybe
 import GHC.Data.Graph.Directed
 
 import GHC.Types.Annotations
-import GHC.Types.CompleteMatch
 import GHC.Core.InstEnv
 
-
--- | Get all 'CompleteMatches' (arising from COMPLETE pragmas) present across
--- all home units.
-allCompleteSigs :: HomeUnitGraph -> IO CompleteMatches
-allCompleteSigs hug = foldr go (pure []) hug where
-  go hue = liftA2 (++) (hptCompleteSigs (homeUnitEnv_hpt hue))
 
 -- | Find all the instance declarations (of classes and families) from
 -- the Home Package Table filtered by the provided predicate function.
@@ -362,16 +350,3 @@ hugSCCs hug = sccs where
 
 hugFromList :: [(UnitId, HomeUnitEnv)] -> HomeUnitGraph
 hugFromList = UnitEnvGraph . Map.fromList
-
-pprHomeUnitGraph :: HomeUnitGraph -> IO SDoc
-pprHomeUnitGraph unitEnv = do
-  docs <- mapM (\(k, v) -> pprHomeUnitEnv k v) $ Map.assocs $ unitEnv_graph unitEnv
-  return $ vcat docs
-
-pprHomeUnitEnv :: UnitId -> HomeUnitEnv -> IO SDoc
-pprHomeUnitEnv uid env = do
-  hptDoc <- pprHPT $ homeUnitEnv_hpt env
-  return $
-    ppr uid <+> text "(flags:" <+> ppr (homeUnitId_ $ homeUnitEnv_dflags env) <> text "," <+> ppr (fmap homeUnitId $ homeUnitEnv_home_unit env) <> text ")" <+> text "->"
-    $$ nest 4 hptDoc
-

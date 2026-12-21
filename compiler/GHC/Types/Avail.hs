@@ -14,7 +14,6 @@ module GHC.Types.Avail (
     availSubordinateNames,
     stableAvailCmp,
     plusAvail,
-    trimAvail,
     filterAvail,
     filterAvails,
     nubAvails,
@@ -38,7 +37,7 @@ import GHC.Utils.Constants (debugIsOn)
 import Control.DeepSeq
 import Data.Data ( Data )
 import Data.Functor.Classes ( liftCompare )
-import Data.List ( find, sortBy )
+import Data.List ( sortBy )
 import qualified Data.Semigroup as S
 import qualified Data.List.NonEmpty as NE
 import GHC.Utils.Misc (expectNonEmpty)
@@ -197,12 +196,6 @@ plusAvail (AvailTC n1 (s1:ss1)) (AvailTC n2 (s2:ss2))
        (False,False) -> AvailTC n1 ((s1:ss1) `unionListsOrd` (s2:ss2))
 plusAvail a1 a2 = pprPanic "GHC.Rename.Env.plusAvail" (hsep [ppr a1,ppr a2])
 
--- | trims an 'AvailInfo' to keep only a single name
-trimAvail :: AvailInfo -> Name -> AvailInfo
-trimAvail avail@(Avail {})         _ = avail
-trimAvail avail@(AvailTC n ns) m = case find (== m) ns of
-    Just c  -> AvailTC n [c]
-    Nothing -> pprPanic "trimAvail" (hsep [ppr avail, ppr m])
 
 -- | filters 'AvailInfo's by the given predicate
 filterAvails  :: (Name -> Bool) -> [AvailInfo] -> [AvailInfo]

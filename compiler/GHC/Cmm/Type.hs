@@ -1,6 +1,6 @@
 module GHC.Cmm.Type
     ( CmmType   -- Abstract
-    , b8, b16, b32, b64, b128, b256, b512, f32, f64, bWord, bHalfWord, gcWord
+    , b8, b16, b32, b64, f32, f64, bWord, bHalfWord, gcWord
     , cInt
     , cmmBits, cmmFloat
     , typeWidth, setCmmTypeWidth
@@ -18,14 +18,11 @@ module GHC.Cmm.Type
     , rEP_CostCentreStack_mem_alloc
     , rEP_CostCentreStack_scc_count
     , rEP_StgEntCounter_allocs
-    , rEP_StgEntCounter_allocd
 
     , ForeignHint(..)
 
     , Length
-    , vec, vec2, vec4, vec8, vec16
-    , vec2f64, vec2b64, vec4f32, vec4b32, vec8b16, vec16b8
-    , cmmVec
+    , vec, cmmVec
     , vecLength, vecElemType
     , isVecType
 
@@ -126,14 +123,11 @@ cmmFloat = CmmType FloatCat
 
 -------- Common CmmTypes ------------
 -- Floats and words of specific widths
-b8, b16, b32, b64, b128, b256, b512, f32, f64 :: CmmType
+b8, b16, b32, b64, f32, f64 :: CmmType
 b8     = cmmBits W8
 b16    = cmmBits W16
 b32    = cmmBits W32
 b64    = cmmBits W64
-b128   = cmmBits W128
-b256   = cmmBits W256
-b512   = cmmBits W512
 f32    = cmmFloat W32
 f64    = cmmFloat W64
 
@@ -334,19 +328,6 @@ vec l (CmmType cat' w) = CmmType (VecCat l cat') vecw
     vecw :: Width
     vecw = widthFromBytes (l*widthInBytes w)
 
-vec2, vec4, vec8, vec16 :: CmmType -> CmmType
-vec2  = vec 2
-vec4  = vec 4
-vec8  = vec 8
-vec16 = vec 16
-
-vec2f64, vec2b64, vec4f32, vec4b32, vec8b16, vec16b8 :: CmmType
-vec2f64 = vec 2 f64
-vec2b64 = vec 2 b64
-vec4f32 = vec 4 f32
-vec4b32 = vec 4 b32
-vec8b16 = vec 8 b16
-vec16b8 = vec 16 b8
 
 cmmVec :: Int -> CmmType -> CmmType
 cmmVec n (CmmType cat' w) =
@@ -410,10 +391,6 @@ rEP_StgEntCounter_allocs platform
     = cmmBits (widthFromBytes (pc_REP_StgEntCounter_allocs pc))
     where pc = platformConstants platform
 
-rEP_StgEntCounter_allocd :: Platform -> CmmType
-rEP_StgEntCounter_allocd platform
-    = cmmBits (widthFromBytes (pc_REP_StgEntCounter_allocd pc))
-    where pc = platformConstants platform
 
 -------------------------------------------------------------------------
 {-      Note [Signed vs unsigned]

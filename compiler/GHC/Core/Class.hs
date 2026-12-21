@@ -4,13 +4,12 @@
 -- The @Class@ datatype
 
 
-
 module GHC.Core.Class (
         Class,
         ClassOpItem,
         ClassATItem(..), TyFamEqnValidityInfo(..),
         ClassMinimalDef,
-        DefMethInfo, pprDefMethInfo,
+        DefMethInfo,
 
         FunDep, pprFundeps, pprFunDep,
 
@@ -30,7 +29,6 @@ import GHC.Prelude
 
 import {-# SOURCE #-} GHC.Core.TyCon    ( TyCon )
 import {-# SOURCE #-} GHC.Core.TyCo.Rep ( Type, PredType )
-import {-# SOURCE #-} GHC.Core.TyCo.Ppr ( pprType )
 import GHC.Hs.Extension (GhcRn)
 import GHC.Types.Var
 import GHC.Types.Name
@@ -398,11 +396,6 @@ instance NamedThing Class where
 instance Outputable Class where
     ppr c = ppr (getName c)
 
-pprDefMethInfo :: DefMethInfo -> SDoc
-pprDefMethInfo Nothing                  = empty   -- No default method
-pprDefMethInfo (Just (n, VanillaDM))    = text "Default method" <+> ppr n
-pprDefMethInfo (Just (n, GenericDM ty)) = text "Generic default method"
-                                          <+> ppr n <+> dcolon <+> pprType ty
 
 pprFundeps :: Outputable a => [FunDep a] -> SDoc
 pprFundeps []  = empty

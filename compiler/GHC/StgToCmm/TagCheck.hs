@@ -9,7 +9,7 @@
 -----------------------------------------------------------------------------
 
 module GHC.StgToCmm.TagCheck
-  ( emitTagAssertion, emitArgTagCheck, checkArg, whenCheckTags,
+  ( emitTagAssertion, checkArg, whenCheckTags,
     checkArgStatic, checkFunctionArgTags,checkConArgsStatic,checkConArgsDyn) where
 
 #include "ClosureTypes.h"
@@ -128,15 +128,6 @@ needsArgTag closure fail' lpass = do
   emit $ mkBranch lpass
 
 
-emitArgTagCheck :: SDoc -> [CbvMark] -> [Id] -> FCode ()
-emitArgTagCheck info marks args = whenCheckTags $ do
-  mod' <- getModuleName
-  let cbv_args = filter (isBoxedType . idType) $ filterByList (map isMarkedCbv marks) args
-  forM_ cbv_args $ \arg -> do
-    cginfo <- getCgIdInfo arg
-    let msg = showPprUnsafe (text "Untagged arg:" <> (ppr mod') <> char ':' <> info <+> ppr arg)
-    emitTagAssertion msg (idInfoToAmode cginfo)
-
 taggedCgInfo :: CgIdInfo -> Bool
 taggedCgInfo cg_info
   = case lf of
@@ -174,4 +165,3 @@ checkArgStatic msg MarkedStrict arg = whenCheckTags $
       if taggedCgInfo info
           then return ()
           else pprPanic "Arg not tagged as expected" (ppr msg <+> ppr arg)
-

@@ -17,7 +17,6 @@ module GHC.Tc.Types.LclEnv (
   , setLclEnvBinderStack
   , setLclEnvErrCtxt
   , setLclEnvThLevel
-  , setLclEnvTypeEnv
   , modifyLclEnvTcLevel
 
   , setLclEnvHsCtxt
@@ -140,8 +139,6 @@ getLclEnvThBndrs = tcl_th_bndrs . tcl_lcl_ctxt
 getLclEnvTypeEnv :: TcLclEnv -> TcTypeEnv
 getLclEnvTypeEnv = tcl_env . tcl_lcl_ctxt
 
-setLclEnvTypeEnv :: TcTypeEnv -> TcLclEnv -> TcLclEnv
-setLclEnvTypeEnv ty_env = modifyLclCtxt (\env -> env { tcl_env = ty_env})
 
 setLclEnvTcLevel :: TcLevel -> TcLclEnv -> TcLclEnv
 setLclEnvTcLevel lvl = modifyLclCtxt (\env -> env {tcl_tclvl = lvl })
@@ -207,7 +204,6 @@ modifyLclCtxt upd env =
   in env { tcl_lcl_ctxt = res }
 
 
-
 type TcTypeEnv = NameEnv TcTyThing
 
 type ThBindEnv = NameEnv (TopLevelFlag, ThLevelIndex)
@@ -218,5 +214,3 @@ type ThBindEnv = NameEnv (TopLevelFlag, ThLevelIndex)
    --
    -- Nota bene: a ThLevel of 'outerLevel' is *not* the same as being
    -- bound at top level!  See Note [Template Haskell levels] in GHC.Tc.Gen.Splice
-
-

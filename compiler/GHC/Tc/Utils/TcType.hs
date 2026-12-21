@@ -21,20 +21,20 @@ module GHC.Tc.Utils.TcType (
   -- Types
   TcType, TcSigmaType, TcTypeFRR, TcSigmaTypeFRR,
   TcRhoType, TcRhoTypeFRR, TcTauType, TcPredType, TcThetaType,
-  TcTyVar, TcTyVarSet, TcDTyVarSet, TcTyCoVarSet, TcDTyCoVarSet,
-  TcKind, TcCoVar, TcTyCoVar, TcTyVarBinder, TcInvisTVBinder, TcReqTVBinder,
+  TcTyVar, TcTyVarSet, TcTyCoVarSet,
+  TcKind, TcTyCoVar, TcTyVarBinder, TcInvisTVBinder, TcReqTVBinder,
   TcTyCon, MonoTcTyCon, PolyTcTyCon, TcTyConBinder, KnotTied,
 
   ExpType(..), ExpKind, InferResult(..), InferInstFlag(..), InferFRRFlag(..),
   ExpTypeFRR, ExpSigmaType, ExpSigmaTypeFRR,
   ExpRhoType, ExpRhoTypeFRR,
   mkCheckExpType, getCheckExpType,
-  checkingExpType_maybe, checkingExpType,
+  checkingExpType_maybe,
 
   ExpPatType(..), mkCheckExpFunPatTy, mkInvisExpPatType,
-  isVisibleExpPatType, isExpFunPatType,
+  isVisibleExpPatType,
 
-  SyntaxOpType(..), synKnownType, mkSynFunTys,
+  SyntaxOpType(..), synKnownType,
 
   --------------------------------
   -- TcLevel
@@ -50,12 +50,12 @@ module GHC.Tc.Utils.TcType (
   isImmutableTyVar, isSkolemTyVar, isMetaTyVar,  isMetaTyVarTy, isTyVarTy,
   tcIsTcTyVar, isTyVarTyVar, isOverlappableTyVar,  isTyConableTyVar,
   ConcreteTvOrigin(..), isConcreteTyVar_maybe, isConcreteTyVar,
-  isConcreteTyVarTy, isConcreteTyVarTy_maybe, concreteInfo_maybe,
+  isConcreteTyVarTy_maybe,
   ConcreteTyVars, noConcreteTyVars,
   isAmbiguousTyVar, isCycleBreakerTyVar, metaTyVarRef, metaTyVarInfo,
-  isFlexi, isIndirect, isRuntimeUnkSkol,
+  isFlexi, isRuntimeUnkSkol,
   isQLInstTyVar, isRuntimeUnkTyVar,
-  metaTyVarTcLevel, setMetaTyVarTcLevel, metaTyVarTcLevel_maybe,
+  setMetaTyVarTcLevel,
   isTouchableMetaTyVar, isPromotableMetaTyVar,
   findDupTyVarTvs, mkTyVarNamePairs,
 
@@ -72,11 +72,11 @@ module GHC.Tc.Utils.TcType (
   tcSplitForAllReqTVBinders, tcSplitForAllInvisTVBinders,
   tcSplitPiTys, tcSplitPiTy_maybe, tcSplitForAllTyVarBinders,
   tcSplitPhiTy, tcSplitPredFunTy_maybe,
-  tcSplitFunTy_maybe, tcSplitFunTys, tcFunArgTy, tcFunResultTy, tcFunResultTyN,
+  tcSplitFunTy_maybe, tcSplitFunTys, tcFunResultTy,
   tcSplitFunTysN,
   tcSplitTyConApp, tcSplitTyConApp_maybe,
-  tcTyConAppTyCon, tcTyConAppTyCon_maybe, tcTyConAppArgs,
-  tcSplitAppTy_maybe, tcSplitAppTy, tcSplitAppTys, tcSplitAppTyNoView_maybe,
+  tcTyConAppTyCon_maybe, tcTyConAppArgs,
+  tcSplitAppTy_maybe, tcSplitAppTy, tcSplitAppTyNoView_maybe,
   tcSplitSigmaTy, tcSplitSigmaTyBndrs, tcSplitNestedSigmaTys, tcSplitIOType_maybe,
 
   ---------------------------------
@@ -128,9 +128,9 @@ module GHC.Tc.Utils.TcType (
   pSizeZero, pSizeOne,
   pSizeType, pSizeTypeX, pSizeTypes,
   pSizeClassPred, pSizeClassPredX,
-  pSizeTyConApp, pSizeHead,
+  pSizeHead,
   noMoreTyVars, allDistinctTyVars,
-  TypeSize, sizeType, sizeTypes, scopedSort,
+  TypeSize, sizeTypes, scopedSort,
   isTerminatingClass, isStuckTypeFamily,
 
   --------------------------------
@@ -188,10 +188,9 @@ module GHC.Tc.Utils.TcType (
   noFreeVarsOfType,
 
   --------------------------------
-  pprKind, pprParendKind, pprSigmaType,
+  pprKind, pprSigmaType,
   pprType, pprParendType, pprTypeApp,
   pprTheta, pprParendTheta, pprThetaArrowTy, pprClassPred,
-  pprTCvBndr, pprTCvBndrs,
 
   ---------------------------------
   -- argument visibility
@@ -340,8 +339,6 @@ for coercion variables--on the variable. Failing to do so led to
 GHC #12785.
 -}
 
--- See Note [TcTyVars and TyVars in the typechecker]
-type TcCoVar = CoVar    -- Used only during type inference
 type TcType = Type      -- A TcType can have mutable type variables
 type TcTyCoVar = Var    -- Either a TcTyVar or a CoVar
 
@@ -388,8 +385,6 @@ type TcTauType      = TcType
 type TcKind         = Kind
 type TcTyVarSet     = TyVarSet
 type TcTyCoVarSet   = TyCoVarSet
-type TcDTyVarSet    = DTyVarSet
-type TcDTyCoVarSet  = DTyCoVarSet
 
 
 {- *********************************************************************
@@ -501,11 +496,6 @@ checkingExpType_maybe :: ExpType -> Maybe TcType
 checkingExpType_maybe (Check ty) = Just ty
 checkingExpType_maybe (Infer {}) = Nothing
 
--- | Returns the expected type when in checking mode.
---   Panics if in inference mode.
-checkingExpType :: ExpType -> TcType
-checkingExpType (Check ty)    = ty
-checkingExpType et@(Infer {}) = pprPanic "checkingExpType" (ppr et)
 
 -- Expected type of a pattern in a lambda or a function left-hand side.
 data ExpPatType =
@@ -522,9 +512,6 @@ isVisibleExpPatType :: ExpPatType -> Bool
 isVisibleExpPatType (ExpForAllPatTy (Bndr _ vis)) = isVisibleForAllTyFlag vis
 isVisibleExpPatType (ExpFunPatTy {})              = True
 
-isExpFunPatType :: ExpPatType -> Bool
-isExpFunPatType ExpFunPatTy{}    = True
-isExpFunPatType ExpForAllPatTy{} = False
 
 instance Outputable ExpPatType where
   ppr (ExpFunPatTy t) = ppr t
@@ -565,10 +552,6 @@ infixr 0 `SynFun`
 -- | Like 'SynType' but accepts a regular TcType
 synKnownType :: TcType -> SyntaxOpType
 synKnownType = SynType . mkCheckExpType
-
--- | Like 'mkFunTys' but for 'SyntaxOpType'
-mkSynFunTys :: [SyntaxOpType] -> ExpType -> SyntaxOpType
-mkSynFunTys arg_tys res_ty = foldr SynFun (SynType res_ty) arg_tys
 
 
 {-
@@ -1321,19 +1304,12 @@ isConcreteTyVar_maybe tv
   | otherwise
   = Nothing
 
-concreteInfo_maybe :: MetaInfo -> Maybe ConcreteTvOrigin
-concreteInfo_maybe (ConcreteTv conc_orig) = Just conc_orig
-concreteInfo_maybe _                      = Nothing
 
 -- | Is this type variable a concrete type variable, i.e.
 -- it is a metavariable with 'ConcreteTv' 'MetaInfo'?
 isConcreteTyVar :: TcTyVar -> Bool
 isConcreteTyVar = isJust . isConcreteTyVar_maybe
 
--- | Is this type concrete type variable, i.e.
--- a metavariable with 'ConcreteTv' 'MetaInfo'?
-isConcreteTyVarTy :: TcType -> Bool
-isConcreteTyVarTy = isJust . isConcreteTyVarTy_maybe
 
 -- | Is this type a concrete type variable? If so, return
 -- the associated 'TcTyVar' and 'ConcreteTvOrigin'.
@@ -1356,17 +1332,6 @@ isTouchableInfo info
   | GivenCycleBreakerTv <- info = False
   | otherwise                   = True
 
-metaTyVarTcLevel :: TcTyVar -> TcLevel
-metaTyVarTcLevel tv
-  = case tcTyVarDetails tv of
-      MetaTv { mtv_tclvl = tclvl } -> tclvl
-      _ -> pprPanic "metaTyVarTcLevel" (ppr tv)
-
-metaTyVarTcLevel_maybe :: TcTyVar -> Maybe TcLevel
-metaTyVarTcLevel_maybe tv
-  = case tcTyVarDetails tv of
-      MetaTv { mtv_tclvl = tclvl } -> Just tclvl
-      _                            -> Nothing
 
 metaTyVarRef :: TyVar -> IORef MetaDetails
 metaTyVarRef tv
@@ -1386,12 +1351,10 @@ isTyVarTyVar tv
         MetaTv { mtv_info = TyVarTv } -> True
         _                             -> False
 
-isFlexi, isIndirect :: MetaDetails -> Bool
+isFlexi :: MetaDetails -> Bool
 isFlexi Flexi = True
 isFlexi _     = False
 
-isIndirect (Indirect _) = True
-isIndirect _            = False
 
 isRuntimeUnkSkol :: TyVar -> Bool
 -- Called only in GHC.Tc.Errors; see Note [Runtime skolems] there
@@ -1646,11 +1609,6 @@ doing so is the Right Thing although subsumption does not.
 -}
 
 -----------------------
-tcTyConAppTyCon :: Type -> TyCon
-tcTyConAppTyCon ty
-  = case tcTyConAppTyCon_maybe ty of
-      Just tc -> tc
-      Nothing -> pprPanic "tcTyConAppTyCon" (pprType ty)
 
 -- | Like 'tcRepSplitTyConApp_maybe', but only returns the 'TyCon'.
 tcTyConAppTyCon_maybe :: Type -> Maybe TyCon
@@ -1709,19 +1667,10 @@ tcSplitFunTysN n ty
 tcSplitFunTy :: Type -> (Scaled Type, Type)
 tcSplitFunTy  ty = expectJust (tcSplitFunTy_maybe ty)
 
-tcFunArgTy :: Type -> Scaled Type
-tcFunArgTy ty = fst (tcSplitFunTy ty)
 
 tcFunResultTy :: Type -> Type
 tcFunResultTy ty = snd (tcSplitFunTy ty)
 
--- | Strips off n *visible* arguments and returns the resulting type
-tcFunResultTyN :: HasDebugCallStack => Arity -> Type -> Type
-tcFunResultTyN n ty
-  | Right (_, res_ty) <- tcSplitFunTysN n ty
-  = res_ty
-  | otherwise
-  = pprPanic "tcFunResultTyN" (ppr n <+> ppr ty)
 
 -----------------------
 tcSplitAppTy_maybe :: Type -> Maybe (Type, Type)
@@ -1733,13 +1682,6 @@ tcSplitAppTy ty = case tcSplitAppTy_maybe ty of
                     Just stuff -> stuff
                     Nothing    -> pprPanic "tcSplitAppTy" (pprType ty)
 
-tcSplitAppTys :: Type -> (Type, [Type])
-tcSplitAppTys ty
-  = go ty []
-  where
-    go ty'' args = case tcSplitAppTy_maybe ty'' of
-                   Just (ty', arg) -> go ty' (arg:args)
-                   Nothing         -> (ty'',args)
 
 -----------------------
 tcIsTyVarTy :: Type -> Bool
@@ -2389,8 +2331,6 @@ pSizeTypeX _   (CoercionTy {})           = pSizeOne
 pSizeTypesX :: VarSet -> PatersonSize -> [Type] -> PatersonSize
 pSizeTypesX bvs sz tys = foldr (addPSize . pSizeTypeX bvs) sz tys
 
-pSizeTyConApp :: TyCon -> [Type] -> PatersonSize
-pSizeTyConApp = pSizeTyConAppX emptyVarSet
 
 pSizeTyConAppX :: VarSet -> TyCon -> [Type] -> PatersonSize
 -- Open question: do we count all args, or just the visible ones?
@@ -2459,9 +2399,6 @@ allDistinctTyVars tkvs (ty : tys)
 -----------------------
 type TypeSize = IntWithInf
 
-sizeType :: Type -> TypeSize
--- Size of a type: the number of variables and constructors
-sizeType ty = toTypeSize (pSizeType ty)
 
 sizeTypes :: [Type] -> TypeSize
 sizeTypes tys = toTypeSize (foldr (addPSize . pSizeType) pSizeZero tys)

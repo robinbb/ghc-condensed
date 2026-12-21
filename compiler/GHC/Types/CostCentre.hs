@@ -1,8 +1,8 @@
 module GHC.Types.CostCentre (
         -- All abstract except to friend: ParseIface.y
         CostCentre(..), CcName, CCFlavour,
-        mkCafFlavour, mkExprCCFlavour, mkDeclCCFlavour, mkHpcCCFlavour,
-        mkLateCCFlavour, mkCallerCCFlavour,
+        mkExprCCFlavour, mkDeclCCFlavour, mkHpcCCFlavour,
+        mkLateCCFlavour,
         getAllCAFsCC,
 
         pprCostCentre,
@@ -15,7 +15,7 @@ module GHC.Types.CostCentre (
 
         mkUserCC, mkAutoCC, mkAllCafsCC,
         mkSingletonCCS,
-        isCafCCS, isCafCC, isSccCountCC, sccAbleCC, ccFromThisModule,
+        isCafCC, ccFromThisModule,
 
         pprCostCentreCore,
         costCentreUserName, costCentreUserNameFS,
@@ -83,9 +83,6 @@ data CCFlavour = CafCC -- ^ Auto-generated top-level thunk, they all go into the
                | IndexedCC !IndexedCCFlavour !CostCentreIndex -- ^ Explicitly annotated expression
                deriving (Eq, Ord, Data)
 
--- Construct a CC flavour
-mkCafFlavour :: CCFlavour
-mkCafFlavour = CafCC
 mkExprCCFlavour :: CostCentreIndex -> CCFlavour
 mkExprCCFlavour idx = IndexedCC ExprCC idx
 mkDeclCCFlavour :: CostCentreIndex -> CCFlavour
@@ -94,8 +91,6 @@ mkHpcCCFlavour :: CostCentreIndex -> CCFlavour
 mkHpcCCFlavour idx = IndexedCC HpcCC idx
 mkLateCCFlavour :: CostCentreIndex -> CCFlavour
 mkLateCCFlavour idx = IndexedCC LateCC idx
-mkCallerCCFlavour :: CostCentreIndex -> CCFlavour
-mkCallerCCFlavour idx = IndexedCC CallerCC idx
 
 -- | Extract the index from a flavour
 flavourIndex :: CCFlavour -> Int
@@ -142,15 +137,6 @@ isCafCC (AllCafsCC {})                  = True
 isCafCC (NormalCC {cc_flavour = CafCC}) = True
 isCafCC _                               = False
 
--- | Is this a cost-centre which records scc counts
-isSccCountCC :: CostCentre -> Bool
-isSccCountCC cc | isCafCC cc  = False
-                | otherwise   = True
-
--- | Is this a cost-centre which can be sccd ?
-sccAbleCC :: CostCentre -> Bool
-sccAbleCC cc | isCafCC cc = False
-             | otherwise  = True
 
 ccFromThisModule :: CostCentre -> Module -> Bool
 ccFromThisModule cc m = cc_mod cc == m
@@ -236,9 +222,6 @@ isCurrentCCS :: CostCentreStack -> Bool
 isCurrentCCS CurrentCCS                 = True
 isCurrentCCS _                          = False
 
-isCafCCS :: CostCentreStack -> Bool
-isCafCCS (SingletonCCS cc)              = isCafCC cc
-isCafCCS _                              = False
 
 maybeSingletonCCS :: CostCentreStack -> Maybe CostCentre
 maybeSingletonCCS (SingletonCCS cc)     = Just cc
@@ -418,4 +401,3 @@ getAllCAFsCC this_mod =
       all_cafs_ccs = mkSingletonCCS all_cafs_cc
     in
       (all_cafs_cc, all_cafs_ccs)
-

@@ -65,7 +65,6 @@ module GHC.Driver.Backend
    , BackendName
 
 
-
      -- * Properties of back ends
    , backendDescription
    , backendWritesFiles
@@ -80,16 +79,13 @@ module GHC.Driver.Backend
    , backendHasNativeSwitch
    , backendPrimitiveImplementation
    , backendSimdValidity
-   , backendSupportsEmbeddedBlobs
    , backendNeedsPlatformNcgSupport
    , backendSupportsUnsplitProcPoints
    , backendSwappableWithViaC
    , backendUnregisterisedAbiOnly
    , backendGeneratesHc
-   , backendSptIsDynamic
    , backendSupportsBreakpoints
    , backendForcesOptimization0
-   , backendNeedsFullWays
    , backendSupportsHpc
    , backendSupportsCImport
    , backendSupportsCExport
@@ -98,7 +94,6 @@ module GHC.Driver.Backend
    , backendUseJSLinker
    , backendPostHscPipeline
    , backendNormalSuccessorPhase
-   , backendName
    , backendInfoTableMapValidity
    , backendValidityOfCImport
    , backendValidityOfCExport
@@ -328,8 +323,6 @@ noBackend = Named NoBackend
 ---------------------------------------------------------------------------------
 
 
-
-
 -- | This enumeration type specifies how the back end wishes GHC's
 -- primitives to be implemented.  (Module "GHC.StgToCmm.Prim" provides
 -- a generic implementation of every primitive, but some primitives,
@@ -414,7 +407,6 @@ data DefunctionalizedCDefs
               -- LLVM version.
 
 ---------------------------------------------------------------------------------
-
 
 
 -- | An informal description of the back end, for use in
@@ -581,16 +573,6 @@ backendSimdValidity (Named JavaScript)  = NotValid $ unlines ["SIMD vector instr
 backendSimdValidity (Named Bytecode) = NotValid $ unlines ["SIMD vector instructions require using the NCG or the LLVM backend."]
 backendSimdValidity (Named NoBackend)   = NotValid $ unlines ["SIMD vector instructions require using the NCG or the LLVM backend."]
 
--- | This flag says whether the back end supports large
--- binary blobs.  See Note [Embedding large binary blobs]
--- in "GHC.CmmToAsm.Ppr".
-backendSupportsEmbeddedBlobs :: Backend -> Bool
-backendSupportsEmbeddedBlobs (Named NCG)         = True
-backendSupportsEmbeddedBlobs (Named LLVM)        = False
-backendSupportsEmbeddedBlobs (Named ViaC)        = False
-backendSupportsEmbeddedBlobs (Named JavaScript)  = False
-backendSupportsEmbeddedBlobs (Named Bytecode) = False
-backendSupportsEmbeddedBlobs (Named NoBackend)   = False
 
 -- | This flag tells the compiler driver that the back end
 -- does not support every target platform; it supports
@@ -658,17 +640,6 @@ backendGeneratesHc (Named JavaScript)  = False
 backendGeneratesHc (Named Bytecode) = False
 backendGeneratesHc (Named NoBackend)   = False
 
--- | This flag says whether SPT (static pointer table)
--- entries will be inserted dynamically if needed.  If
--- this flag is `False`, then "GHC.Iface.Tidy" should emit C
--- stubs that initialize the SPT entries.
-backendSptIsDynamic :: Backend -> Bool
-backendSptIsDynamic (Named NCG)         = False
-backendSptIsDynamic (Named LLVM)        = False
-backendSptIsDynamic (Named ViaC)        = False
-backendSptIsDynamic (Named JavaScript)  = False
-backendSptIsDynamic (Named Bytecode) = True
-backendSptIsDynamic (Named NoBackend)   = False
 
 -- | If this flag is unset, then the driver ignores the flag @-fbreak-points@,
 -- since backends other than the interpreter tend to panic on breakpoints.
@@ -704,17 +675,6 @@ backendForcesOptimization0 (Named JavaScript)  = False
 backendForcesOptimization0 (Named Bytecode) = True
 backendForcesOptimization0 (Named NoBackend)   = False
 
--- | I don't understand exactly how this works.  But if
--- this flag is set *and* another condition is met, then
--- @ghc/Main.hs@ will alter the `DynFlags` so that all the
--- `hostFullWays` are asked for.  It is set only for the interpreter.
-backendNeedsFullWays :: Backend -> Bool
-backendNeedsFullWays (Named NCG)         = False
-backendNeedsFullWays (Named LLVM)        = False
-backendNeedsFullWays (Named ViaC)        = False
-backendNeedsFullWays (Named JavaScript)  = False
-backendNeedsFullWays (Named Bytecode) = True
-backendNeedsFullWays (Named NoBackend)   = False
 
 -- | This flag says whether the back end supports Haskell
 -- Program Coverage (HPC). If not, the compiler driver
@@ -843,18 +803,6 @@ backendNormalSuccessorPhase (Named JavaScript)  = StopLn
 backendNormalSuccessorPhase (Named Bytecode) = StopLn
 backendNormalSuccessorPhase (Named NoBackend)   = StopLn
 
--- | Name of the back end, if any.  Used to migrate legacy
--- clients of the GHC API.  Code within the GHC source
--- tree should not refer to a back end's name.
-backendName :: Backend -> BackendName
-backendName (Named NCG)  = NCG
-backendName (Named LLVM) = LLVM
-backendName (Named ViaC) = ViaC
-backendName (Named JavaScript)  = JavaScript
-backendName (Named Bytecode) = Bytecode
-backendName (Named NoBackend)   = NoBackend
-
-
 
 -- | A list of all back ends.  They are ordered as we wish them to
 -- appear when they are enumerated in error messages.
@@ -884,8 +832,6 @@ backendValidityOfCExport backend =
         IsValid
     else
         NotValid $ filter backendSupportsCExport allBackends
-
-
 
 
 {-

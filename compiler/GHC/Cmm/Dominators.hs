@@ -14,7 +14,6 @@ module GHC.Cmm.Dominators
 
   -- * Utility functions on dominator sets
   , dominatorsMember
-  , intersectDominators
   )
 where
 
@@ -63,7 +62,6 @@ instance Outputable DominatorSet where
   ppr (ImmediateDominator l parent) = ppr l <+> text "->" <+> ppr parent
 
 
-
 -- | Reverse postorder number of a node in a CFG
 newtype RPNum = RPNum Int
   deriving (Eq, Ord)
@@ -77,7 +75,6 @@ instance Outputable RPNum where
    -- using `(<>)` would conflict with Semigroup
 
 
-
 dominatorsMember :: Label -> DominatorSet -> Bool
 -- ^ Use to tell if the given label is in the given
 -- dominator set.  Which is to say, does the bloc
@@ -88,19 +85,6 @@ dominatorsMember :: Label -> DominatorSet -> Bool
 -- but uses space efficiently.
 dominatorsMember lbl (ImmediateDominator l p) = l == lbl || dominatorsMember lbl p
 dominatorsMember _   EntryNode = False
-
-
--- | Intersect two dominator sets to produce a third dominator set.
--- This function takes time linear in the size of the sets.
--- As such it is inefficient and should be used only for things
--- like visualizations or linters.
-intersectDominators :: DominatorSet -> DominatorSet -> DominatorSet
-intersectDominators ds ds' = commonPrefix (revDoms ds []) (revDoms ds' []) EntryNode
-  where revDoms EntryNode prev = prev
-        revDoms (ImmediateDominator lbl doms) prev = revDoms doms (lbl:prev)
-        commonPrefix (a:as) (b:bs) doms
-            | a == b = commonPrefix as bs (ImmediateDominator a doms)
-        commonPrefix _ _ doms = doms
 
 
 -- | The result of dominator analysis.  Also includes a reverse

@@ -21,7 +21,7 @@ mkPreludeMiscIdUnique  :: Int -> Unique
 
 mkPseudoUniqueE, mkBuiltinUnique :: Int -> Unique
 
-mkRegSingleUnique, mkRegPairUnique, mkRegSubUnique, mkRegClassUnique :: Int -> Unique
+mkRegSingleUnique, mkRegSubUnique, mkRegClassUnique :: Int -> Unique
 
 initExitJoinUnique :: Unique
 

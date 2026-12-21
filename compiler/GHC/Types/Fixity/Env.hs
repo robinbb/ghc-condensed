@@ -1,7 +1,6 @@
 module GHC.Types.Fixity.Env
    ( FixityEnv
    , FixItem (..)
-   , emptyFixityEnv
    , lookupFixity
    , mkIfaceFixCache
    , emptyIfaceFixCache
@@ -26,8 +25,6 @@ data FixItem = FixItem OccName Fixity
 instance Outputable FixItem where
   ppr (FixItem occ fix) = ppr fix <+> ppr occ
 
-emptyFixityEnv :: FixityEnv
-emptyFixityEnv = emptyNameEnv
 
 lookupFixity :: FixityEnv -> Name -> Fixity
 lookupFixity env n = case lookupNameEnv env n of

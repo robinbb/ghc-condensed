@@ -8,23 +8,22 @@ Monadery used in desugaring
 
 module GHC.HsToCore.Monad (
         DsM, mapM, mapAndUnzipM,
-        initDs, initDsTc, initTcDsForSolver, initDsWithModGuts, fixDs,
+        initDs, initDsTc, initTcDsForSolver,
         foldlM, foldrM, whenGOptM, unsetGOptM, unsetWOptM, xoptM, goptM,
         Applicative(..),(<$>),
 
-        duplicateLocalDs, newSysLocalDs, newSysLocalsDs,
+        newSysLocalDs, newSysLocalsDs,
         newSysLocalMDs, newSysLocalsMDs, newFailLocalMDs,
-        newUniqueId, newPredVarDs, newStaticId,
+        newUniqueId, newStaticId,
         getSrcSpanDs, putSrcSpanDs, putSrcSpanDsA,
         mkNamePprCtxDs,
         newUnique,
         UniqSupply, newUniqueSupply,
-        getGhcModeDs, dsGetFamInstEnvs, dsGetGlobalRdrEnv,
+        dsGetFamInstEnvs, dsGetGlobalRdrEnv,
         getCCIndexDsM,
 
         -- Looking up in the environment
         dsLookupGlobal, dsLookupGlobalId, dsLookupTyCon,
-        dsLookupDataCon, dsLookupConLike,
         dsLookupKnownKeyTyCon, dsLookupKnownKeyDataCon, dsLookupKnownKeyId,
         dsLookupKnownKeyName, dsLookupKnownOccName, dsGetKnownKeySource,
         dsLookupKnownOccId, dsLookupKnownOccTyCon, dsLookupKnownOccDataCon,
@@ -45,18 +44,18 @@ module GHC.HsToCore.Monad (
         dsGetCompleteMatches,
 
         -- Warnings and errors
-        DsWarning, diagnosticDs, errDsCoreExpr,
-        failWithDs, failDs, discardWarningsDs,
+        diagnosticDs, errDsCoreExpr,
+        failWithDs, discardWarningsDs,
 
         -- Data types
         DsMatchContext(..),
         EquationInfo(..), EquationInfoNE, prependPats, mkEqnInfo, eqnMatchResult,
         MatchId(..), mkMatchId, castMatchId,
         matchIdExpr, matchIdType, matchIdMult, matchIdScaledType,
-        MatchResult (..), runMatchResult, DsWrapper, idDsWrapper,
+        MatchResult (..), runMatchResult, DsWrapper, idDsWrapper
 
         -- Trace injection
-        pprRuntimeTrace
+
     ) where
 
 import GHC.Prelude
@@ -64,7 +63,6 @@ import GHC.Prelude
 import GHC.Driver.Env
 import GHC.Driver.Env.KnotVars
 import GHC.Driver.DynFlags
-import GHC.Driver.Ppr
 import GHC.Driver.Config.Diagnostic
 
 import GHC.Hs
@@ -77,7 +75,6 @@ import GHC.Core.FamInstEnv
 import GHC.Core
 import GHC.Core.Coercion ( MCoercionR, MCoercion(..), coercionRKind, mkTransMCo )
 import GHC.Core.Make  ( unitExpr )
-import GHC.Core.Utils ( exprType )
 import GHC.Core.DataCon
 import GHC.Core.ConLike
 import GHC.Core.TyCon
@@ -89,8 +86,6 @@ import GHC.Iface.Load
 
 import GHC.Tc.Utils.Monad
 
-import GHC.Builtin.KnownOccs (traceIdOcc)
-import GHC.Builtin.KnownKeys
 import GHC.Builtin.Modules (usesEssentialsModule)
 
 import GHC.Data.FastString
@@ -98,7 +93,6 @@ import GHC.Data.FastString
 import GHC.Unit.Env
 import GHC.Unit.External
 import GHC.Unit.Module
-import GHC.Unit.Module.ModGuts
 
 import GHC.Types.Name.Reader
 import GHC.Types.SourceFile
@@ -111,7 +105,6 @@ import GHC.Types.Unique.Supply
 import GHC.Types.Name
 import GHC.Types.Name.Env
 import GHC.Types.Name.Ppr
-import GHC.Types.Literal ( mkLitString )
 import GHC.Types.CostCentre.State
 import GHC.Types.TyThing
 import GHC.Types.Error
@@ -344,14 +337,6 @@ in which the binder does not have a fixed RuntimeRep.
 ************************************************************************
 -}
 
--- Compatibility functions
-fixDs :: (a -> DsM a) -> DsM a
-fixDs    = fixM
-
-type DsWarning = (SrcSpan, SDoc)
-        -- Not quite the same as a WarnMsg, we have an SDoc here
-        -- and we'll do the name_ppr_ctx stuff later on to turn it
-        -- into a Doc.
 
 -- | Run a 'DsM' action inside the 'TcM' monad.
 initDsTc :: DsM a -> TcM (Messages DsMessage, Maybe a)
@@ -456,37 +441,6 @@ runDs hsc_env (ds_gbl, ds_lcl) thing_inside
        ; return (msgs, final_res)
        }
 
--- | Run a 'DsM' action in the context of an existing 'ModGuts'
-initDsWithModGuts :: HscEnv -> ModGuts -> DsM a -> IO (Messages DsMessage, Maybe a)
-initDsWithModGuts hsc_env (ModGuts { mg_module = this_mod, mg_binds = binds
-                                   , mg_tcs = tycons, mg_fam_insts = fam_insts
-                                   , mg_patsyns = patsyns, mg_rdr_env = rdr_env
-                                   , mg_fam_inst_env = fam_inst_env
-                                   , mg_complete_matches = local_complete_matches
-                          }) thing_inside
-  = do { cc_st_var        <- newIORef newCostCentreState
-       ; next_wrapper_num <- newIORef emptyModuleEnv
-       ; msg_var          <- newIORef emptyMessages
-       ; statics_var      <- newIORef nilOL
-       ; known_key_maps_var <- newIORef Nothing
-       ; eps <- liftIO $ hscEPS hsc_env
-       ; let unit_env = hsc_unit_env hsc_env
-             type_env = typeEnvFromEntities ids tycons patsyns fam_insts
-             ptc = initPromotionTickContext (hsc_dflags hsc_env)
-             bindsToIds (NonRec v _)   = [v]
-             bindsToIds (Rec    binds') = map fst binds'
-             ids = concatMap bindsToIds binds
-       ; ds_complete_matches <- traverse (lookupCompleteMatch type_env hsc_env) =<<
-            localAndImportedCompleteMatches local_complete_matches eps
-       ; let
-            tcm_plugins = emptyTcMPluginsRun
-            envs  = mkDsEnvs unit_env this_mod rdr_env type_env
-                             fam_inst_env tcm_plugins ptc
-                             msg_var cc_st_var statics_var
-                             next_wrapper_num known_key_maps_var
-                             ds_complete_matches
-       ; runDs hsc_env envs thing_inside
-       }
 
 initTcDsForSolver :: HasDebugCallStack => TcM a -> DsM a
 -- Spin up a TcM context so that we can run the constraint solver
@@ -621,14 +575,6 @@ newStaticId rhs_ty
        ; let name = mkSystemVarName uniq (mkFastString "static_ptr")
        ; return (mkExportedVanillaId name rhs_ty) }
 
-duplicateLocalDs :: Id -> DsM Id
-duplicateLocalDs old_local
-  = do  { uniq <- newUnique
-        ; return (setIdUnique old_local uniq) }
-
-newPredVarDs :: PredType -> DsM Var
-newPredVarDs
- = mkSysLocalOrCoVarM (fsLit "ds") ManyTy  -- like newSysLocalDs, but we allow covars
 
 newSysLocalMDs, newFailLocalMDs :: Type -> DsM Id
 -- Implicitly have ManyTy multiplicity, hence the "M"
@@ -649,8 +595,6 @@ We can also reach out and either set/grab location information from
 the @SrcSpan@ being carried around.
 -}
 
-getGhcModeDs :: DsM GhcMode
-getGhcModeDs =  getDynFlags >>= return . ghcMode
 
 -- | Get the current pattern match oracle state. See 'dsl_nablas'.
 getPmNablas :: DsM LdiNablas
@@ -720,8 +664,6 @@ failWithDs msg
   = do  { diagnosticDs msg
         ; failM }
 
-failDs :: DsM a
-failDs = failM
 
 mkNamePprCtxDs :: DsM NamePprCtx
 mkNamePprCtxDs = ds_name_ppr_ctx <$> getGblEnv
@@ -830,12 +772,6 @@ dsLookupGlobalId name = tyThingId <$> dsLookupGlobal name
 dsLookupTyCon :: Name -> DsM TyCon
 dsLookupTyCon name = tyThingTyCon <$> dsLookupGlobal name
 
-dsLookupDataCon :: Name -> DsM DataCon
-dsLookupDataCon name = tyThingDataCon <$> dsLookupGlobal name
-
-dsLookupConLike :: Name -> DsM ConLike
-dsLookupConLike name = tyThingConLike <$> dsLookupGlobal name
-
 
 {- *********************************************************************
 *                                                                      *
@@ -881,33 +817,6 @@ discardWarningsDs thing_inside
 
         ; return result }
 
--- | Inject a trace message into the compiled program. Whereas
--- pprTrace prints out information *while compiling*, pprRuntimeTrace
--- captures that information and causes it to be printed *at runtime*
--- using Debug.Trace.trace.
---
---   pprRuntimeTrace hdr doc expr
---
--- will produce an expression that looks like
---
---   trace (hdr + doc) expr
---
--- When using this to debug a module that Debug.Trace depends on,
--- it is necessary to import {-# SOURCE #-} Debug.Trace () in that
--- module. We could avoid this inconvenience by wiring in Debug.Trace.trace,
--- but that doesn't seem worth the effort and maintenance cost.
-pprRuntimeTrace :: String   -- ^ header
-                -> SDoc     -- ^ information to output
-                -> CoreExpr -- ^ expression
-                -> DsM CoreExpr
-pprRuntimeTrace str doc expr = do
-  traceId <- dsLookupKnownOccId traceIdOcc
-  unpackCStringId <- dsLookupKnownKeyId unpackCStringIdKey
-  dflags <- getDynFlags
-  let message :: CoreExpr
-      message = App (Var unpackCStringId) $
-                Lit $ mkLitString $ showSDoc dflags (hang (text str) 4 doc)
-  return $ mkApps (Var traceId) [Type (exprType expr), message, expr]
 
 -- | See 'getCCIndexM'.
 getCCIndexDsM :: FastString -> DsM CostCentreIndex

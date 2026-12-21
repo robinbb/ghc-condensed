@@ -10,10 +10,8 @@ module GHC.Utils.Monad
         , MonadFix(..)
         , MonadIO(..)
 
-        , zipWith3M, zipWith3M_, zipWith4M, zipWith5M, zipWithAndUnzipM
-        , zipWith3MNE
-        , mapAndUnzipM, mapAndUnzip3M, mapAndUnzip4M, mapAndUnzip5M
-        , mapAccumLM
+        , zipWith3M, zipWith4M, zipWith5M, zipWithAndUnzipM
+        , mapAndUnzipM, mapAndUnzip3M, mapAndUnzip4M, mapAccumLM
         , mapSndM
         , concatMapM
         , mapMaybeM
@@ -21,7 +19,6 @@ module GHC.Utils.Monad
         , foldlM, foldlM_, foldrM, foldMapM
         , whenM, unlessM
         , filterOutM
-        , partitionM
         ) where
 
 -------------------------------------------------------------------------------
@@ -34,8 +31,8 @@ import Control.Monad
 import Control.Monad.Fix
 import Control.Monad.IO.Class
 import Control.Monad.Trans.State.Strict (StateT (..))
-import Data.Foldable (sequenceA_, foldlM, foldrM)
-import Data.List (unzip4, unzip5, zipWith4, zipWith5)
+import Data.Foldable (foldlM, foldrM)
+import Data.List (unzip4, zipWith4, zipWith5)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Monoid (Ap (Ap, getAp))
 import Data.Tuple (swap)
@@ -77,11 +74,8 @@ zipWith3M :: Monad m => (a -> b -> c -> m d) -> [a] -> [b] -> [c] -> m [d]
 -- See Note [Inline @zipWithNM@ functions] above.
 zipWith3M f xs ys zs = sequenceA (zipWith3 f xs ys zs)
 
-zipWith3M_ :: Monad m => (a -> b -> c -> m d) -> [a] -> [b] -> [c] -> m ()
-{-# INLINE zipWith3M_ #-}
 -- Inline so that fusion with 'zipWith3' and 'sequenceA' has a chance to fire.
 -- See  Note [Inline @zipWithNM@ functions] above.
-zipWith3M_ f xs ys zs = sequenceA_ (zipWith3 f xs ys zs)
 
 zipWith4M :: Monad m => (a -> b -> c -> d -> m e)
           -> [a] -> [b] -> [c] -> [d] -> m [e]
@@ -106,14 +100,6 @@ zipWithAndUnzipM f (x:xs) (y:ys)
        ; return (c:cs, d:ds) }
 zipWithAndUnzipM _ _ _ = return ([], [])
 
--- | 'zipWith3M' for 'NonEmpty' lists.
-zipWith3MNE :: Monad m
-            => (a -> b -> c -> m d)
-            -> NonEmpty a -> NonEmpty b -> NonEmpty c -> m (NonEmpty d)
-zipWith3MNE f ~(x :| xs) ~(y :| ys) ~(z :| zs)
-  = do { w  <- f x y z
-       ; ws <- zipWith3M f xs ys zs
-       ; return $ w :| ws }
 
 {-
 
@@ -151,11 +137,8 @@ mapAndUnzip4M :: Monad m => (a -> m (b,c,d,e)) -> [a] -> m ([b],[c],[d],[e])
 -- See Note [Inline @mapAndUnzipNM@ functions] above.
 mapAndUnzip4M f xs =  unzip4 <$> traverse f xs
 
-mapAndUnzip5M :: Monad m => (a -> m (b,c,d,e,f)) -> [a] -> m ([b],[c],[d],[e],[f])
-{-# INLINE mapAndUnzip5M #-}
 -- Inline so that fusion with 'unzip5' and 'traverse' has a chance to fire.
 -- See Note [Inline @mapAndUnzipNM@ functions] above.
-mapAndUnzip5M f xs =  unzip5 <$> traverse f xs
 
 -- TODO: mapAccumLM is used in many places. Surely most of
 -- these don't actually want to be lazy. We should add a strict
@@ -255,13 +238,6 @@ filterOutM :: (Applicative m) => (a -> m Bool) -> [a] -> m [a]
 filterOutM p =
   foldr (\ x -> liftA2 (\ flg -> if flg then id else (x:)) (p x)) (pure [])
 
--- | Monadic version of @partition@
-partitionM :: Monad m => (a -> m Bool) -> [a] -> m ([a], [a])
-partitionM _ [] = pure ([], [])
-partitionM f (x:xs) = do
-    res <- f x
-    (as,bs) <- partitionM f xs
-    pure ([x | res]++as, [x | not res]++bs)
 
 {- Note [The one-shot state monad trick]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

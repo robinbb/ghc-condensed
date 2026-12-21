@@ -10,9 +10,7 @@
 module GHC.Types.TyThing.Ppr (
         pprTyThing,
         pprTyThingInContext,
-        pprTyThingLoc,
         pprTyThingInContextLoc,
-        pprTyThingHdr,
         pprFamInst
   ) where
 
@@ -127,17 +125,7 @@ pprFamInst (FamInst { fi_flavor = SynFamilyInst, fi_axiom = axiom
        2 (equals <+> ppr rhs)
 
 ----------------------------
--- | Pretty-prints a 'TyThing' with its defining location.
-pprTyThingLoc :: TyThing -> SDoc
-pprTyThingLoc tyThing
-  = showWithLoc (pprDefinedAt (getName tyThing))
-                (pprTyThing showToHeader tyThing)
 
--- | Pretty-prints the 'TyThing' header. For functions and data constructors
--- the function is equivalent to 'pprTyThing' but for type constructors
--- and classes it prints only the header part of the declaration.
-pprTyThingHdr :: TyThing -> SDoc
-pprTyThingHdr = pprTyThing showToHeader
 
 -- | Pretty-prints a 'TyThing' in context: that is, if the entity
 -- is a data constructor, record selector, or class method, then

@@ -13,7 +13,7 @@ module GHC.Runtime.Heap.Layout (
 
         StgWord, fromStgWord, toStgWord,
         StgHalfWord, fromStgHalfWord, toStgHalfWord,
-        halfWordSize, halfWordSizeInBits,
+        halfWordSize,
 
         -- * Closure representation
         SMRep(..), -- CmmInfo sees the rep; no one else does
@@ -22,7 +22,7 @@ module GHC.Runtime.Heap.Layout (
         ConstrDescription,
 
         -- ** Construction
-        mkHeapRep, blackHoleRep, indStaticRep, mkStackRep, mkRTSRep, arrPtrsRep,
+        mkHeapRep, indStaticRep, mkStackRep, mkRTSRep, arrPtrsRep,
         smallArrPtrsRep, arrWordsRep,
 
         -- ** Predicates
@@ -138,8 +138,6 @@ instance Outputable StgHalfWord where
 halfWordSize :: Platform -> ByteOff
 halfWordSize platform = platformWordSizeInBytes platform `div` 2
 
-halfWordSizeInBits :: Platform -> Int
-halfWordSizeInBits platform = platformWordSizeInBits platform `div` 2
 
 {-
 ************************************************************************
@@ -253,8 +251,6 @@ mkRTSRep = RTSRep
 mkStackRep :: [Bool] -> SMRep
 mkStackRep liveness = StackRep liveness
 
-blackHoleRep :: SMRep
-blackHoleRep = HeapRep False 0 0 BlackHole
 
 indStaticRep :: SMRep
 indStaticRep = HeapRep True 1 0 IndStatic

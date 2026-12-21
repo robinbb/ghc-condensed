@@ -8,12 +8,9 @@ module GHC.Types.DefaultEnv
    , unitDefaultEnv
    , lookupDefaultEnv
    , lookupDefaultEnv_Directly
-   , filterDefaultEnv
    , defaultList
-   , plusDefaultEnv
    , mkDefaultEnv
    , insertDefaultEnv
-   , isHaskell2010Default
    )
 where
 
@@ -95,11 +92,6 @@ instance Outputable DefaultProvenance where
   ppr DP_Builtin         = text "built-in"
   ppr (DP_Imported mod')  = ppr mod'
 
-isHaskell2010Default :: DefaultProvenance -> Bool
-isHaskell2010Default = \case
-  DP_Local { defaultDeclH98 = isH98 } -> isH98
-  DP_Builtin -> True
-  DP_Imported {} -> False
 
 -- | Defaulting type assignments for the given class.
 data ClassDefaults
@@ -142,11 +134,6 @@ lookupDefaultEnv env = lookupDefaultEnv_Directly env . nameUnique
 lookupDefaultEnv_Directly :: DefaultEnv -> Unique -> Maybe ClassDefaults
 lookupDefaultEnv_Directly = lookupUFM_Directly
 
-filterDefaultEnv :: (ClassDefaults -> Bool) -> DefaultEnv -> DefaultEnv
-filterDefaultEnv = filterNameEnv
-
-plusDefaultEnv :: DefaultEnv -> DefaultEnv -> DefaultEnv
-plusDefaultEnv = plusNameEnv
 
 -- | Create a 'DefaultEnv' from a list of (Name, ClassDefaults) pairs
 -- it is useful if we don't want to poke into the 'ClassDefaults' structure

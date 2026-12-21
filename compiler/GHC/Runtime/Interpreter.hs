@@ -14,7 +14,6 @@ module GHC.Runtime.Interpreter
   , evalIO
   , evalString
   , evalStringToIOString
-  , mallocData
   , createBCOs
   , addSptEntry
   , addHpcModule
@@ -107,7 +106,6 @@ import Control.Monad
 import Control.Monad.IO.Class
 import Control.Monad.Catch as MC (mask)
 import Data.Binary
-import Data.ByteString (ByteString)
 import qualified Data.ByteString.Short as SBS
 import qualified GHC.Exts.Heap as Heap
 import GHC.Stack.CCS (CostCentre,CostCentreStack)
@@ -349,11 +347,6 @@ evalStringToIOString interp fhv str =
   liftIO $ withForeignRef fhv $ \fhv' ->
     interpCmd interp (EvalStringToString fhv' str) >>= fromEvalResult
 
-
--- | Allocate and store the given bytes in memory, returning a pointer
--- to the memory in the remote process.
-mallocData :: Interp -> ByteString -> IO (RemotePtr ())
-mallocData interp bs = interpCmd interp (MallocData bs)
 
 mkCostCentres :: Interp -> FastString -> [(SBS.ShortByteString, SBS.ShortByteString)] -> IO [RemotePtr CostCentre]
 mkCostCentres interp mod' ccs = do

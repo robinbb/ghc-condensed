@@ -9,8 +9,8 @@
 --
 module GHC.Data.BooleanFormula (
         module Language.Haskell.Syntax.BooleanFormula,
-        isFalse, isTrue,
-        bfMap, bfTraverse,
+        isTrue,
+        bfTraverse,
         eval, simplify, isUnsatisfied,
         implies, impliesAtom,
         pprBooleanFormula, pprBooleanFormulaNice, pprBooleanFormulaNormal
@@ -55,17 +55,6 @@ instance BooleanFormulaDefault (GhcPass p) where
 -- but becuase LBooleanFormula is a type synonym such a constraint is
 -- impossible.
 
--- BooleanFormula can't be an instance of functor because it can't lift
--- arbitrary functions `a -> b`, only functions of type `LIdP a -> LIdP b`
--- ditto for Traversable.
-bfMap :: (LIdP (GhcPass p) -> LIdP (GhcPass p'))
-      -> BooleanFormula (GhcPass p) -> BooleanFormula (GhcPass p')
-bfMap f = go
-  where
-    go (Var    x a  ) = Var    x $ f a
-    go (And    x bfs) = And    x $ map (fmap go) bfs
-    go (Or     x bfs) = Or     x $ map (fmap go) bfs
-    go (Parens x bf ) = Parens x $ fmap go bf
 
 bfTraverse  :: Applicative f
             => (LIdP (GhcPass p) -> f (LIdP (GhcPass p')))
@@ -77,7 +66,6 @@ bfTraverse f = go
     go (And    x bfs) = And    x <$> traverse @[] (traverse go) bfs
     go (Or     x bfs) = Or     x <$> traverse @[] (traverse go) bfs
     go (Parens x bf ) = Parens x <$> traverse go bf
-
 
 
 {-
@@ -118,9 +106,6 @@ We don't show a ridiculous error message like
 -- Evaluation and simplification
 ----------------------------------------------------------------------
 
-isFalse :: BooleanFormula (GhcPass p) -> Bool
-isFalse (Or _ []) = True
-isFalse _ = False
 
 isTrue :: BooleanFormula (GhcPass p) -> Bool
 isTrue (And _ []) = True

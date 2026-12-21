@@ -4,7 +4,7 @@
 -- for scalar floating-point values that are separate from all vector registers.
 module GHC.Platform.Reg.Class.Separate
   ( RegClass ( RcInteger, RcFloat, RcVector )
-  , pprRegClass, allRegClasses
+  , allRegClasses
   )
 
 where
@@ -12,7 +12,6 @@ where
 import Data.Eq ((==))
 import Prelude (fromInteger)
 
-import GHC.Utils.Outputable ( SDoc, text )
 import GHC.Platform.Reg.Class ( RegClass(..) )
 
 pattern RcInteger, RcFloat, RcVector :: RegClass
@@ -21,11 +20,6 @@ pattern RcFloat   = RegClass 1
 pattern RcVector  = RegClass 2
 {-# COMPLETE RcInteger, RcFloat, RcVector #-}
 
-pprRegClass :: RegClass -> SDoc
-pprRegClass = \case
-  RcInteger -> text "I"
-  RcFloat   -> text "F"
-  RcVector  -> text "V"
 
 allRegClasses :: [RegClass]
 allRegClasses = [RcInteger, RcFloat, RcVector]

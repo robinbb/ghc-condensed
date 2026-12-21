@@ -122,14 +122,10 @@ hdPapGen = global hdPapGenStr
 hdPapGenStr :: FastString
 hdPapGenStr = fsLit "h$pap_gen"
 
-hdSetReg :: JStgExpr
-hdSetReg = global hdSetRegStr
 
 hdSetRegStr :: FastString
 hdSetRegStr = fsLit "h$setReg"
 
-hdGetReg :: JStgExpr
-hdGetReg = global hdGetRegStr
 
 hdGetRegStr :: FastString
 hdGetRegStr = fsLit "h$getReg"
@@ -182,8 +178,6 @@ hdBlackHoleLNE = global (identFS hdBlackHoleLNEStr)
 hdBlackHoleLNEStr :: Ident
 hdBlackHoleLNEStr = name "h$bh_lne"
 
-hdClosureTypeName :: JStgExpr
-hdClosureTypeName = global (identFS hdClosureTypeNameStr)
 
 hdClosureTypeNameStr :: Ident
 hdClosureTypeNameStr = name "h$closureTypeName"
@@ -206,8 +200,6 @@ hdUpdFrame = global (identFS hdUpdFrameStr)
 hdUpdFrameStr :: Ident
 hdUpdFrameStr = name $ fsLit "h$upd_frame"
 
-hdCSel :: JStgExpr
-hdCSel = global hdCSelStr
 
 hdCSelStr :: FastString
 hdCSelStr = "h$c_sel_"
@@ -227,8 +219,6 @@ hdApGenStr = name "h$ap_gen"
 hdApGenFastStr :: Ident
 hdApGenFastStr = name $ fsLit $ unpackFS (identFS hdApGenStr) ++ "_fast"
 
-hdLog :: JStgExpr
-hdLog = global hdLogStr
 
 hdLogStr :: FastString
 hdLogStr = fsLit "h$log"
@@ -272,8 +262,6 @@ hdUnboxEntry = global (identFS hdUnboxEntryStr)
 hdUnboxEntryStr :: Ident
 hdUnboxEntryStr = name "h$unbox_e"
 
-hdMaskFrame :: JStgExpr
-hdMaskFrame = global (identFS hdMaskFrameStr)
 
 hdMaskFrameStr :: Ident
 hdMaskFrameStr = name "h$maskFrame"
@@ -281,8 +269,6 @@ hdMaskFrameStr = name "h$maskFrame"
 hdUnMaskFrameStr :: Ident
 hdUnMaskFrameStr = name "h$unmaskFrame"
 
-hdReturnF :: JStgExpr
-hdReturnF = global (identFS hdReturnFStr)
 
 hdReturnFStr :: Ident
 hdReturnFStr = name "h$returnf"
@@ -290,8 +276,6 @@ hdReturnFStr = name "h$returnf"
 hdResumeEntryStr :: Ident
 hdResumeEntryStr = name "h$resume_e"
 
-hdFlushStdout :: JStgExpr
-hdFlushStdout = global (identFS hdFlushStdoutStr)
 
 hdFlushStdoutStr :: Ident
 hdFlushStdoutStr = name "h$flushStdout"
@@ -302,14 +286,10 @@ hdFlushStdoutEntry = global (identFS hdFlushStdoutEntryStr)
 hdFlushStdoutEntryStr :: Ident
 hdFlushStdoutEntryStr = name "h$flushStdout_e"
 
-hdRunIOEntry :: JStgExpr
-hdRunIOEntry = global (identFS hdRunIOEntryStr)
 
 hdRunIOEntryStr :: Ident
 hdRunIOEntryStr = name "h$runio_e"
 
-hdReduce :: JStgExpr
-hdReduce = global (identFS hdReduceStr)
 
 hdReduceStr :: Ident
 hdReduceStr = name "h$reduce"
@@ -317,26 +297,18 @@ hdReduceStr = name "h$reduce"
 hdThrowStr :: FastString
 hdThrowStr = fsLit "h$throw"
 
-hdRaiseAsyncFrame :: JStgExpr
-hdRaiseAsyncFrame = global (identFS hdRaiseAsyncFrameStr)
 
 hdRaiseAsyncFrameStr :: Ident
 hdRaiseAsyncFrameStr = name "h$raiseAsync_frame"
 
-hdRaiseAsyncEntry :: JStgExpr
-hdRaiseAsyncEntry = global (identFS hdRaiseAsyncEntryStr)
 
 hdRaiseAsyncEntryStr :: Ident
 hdRaiseAsyncEntryStr = name "h$raiseAsync_e"
 
-hdRaiseEntry :: JStgExpr
-hdRaiseEntry = global (identFS hdRaiseEntryStr)
 
 hdRaiseEntryStr :: Ident
 hdRaiseEntryStr = name "h$raise_e"
 
-hdKeepAliveEntry :: JStgExpr
-hdKeepAliveEntry = global (identFS hdKeepAliveEntryStr)
 
 hdKeepAliveEntryStr :: Ident
 hdKeepAliveEntryStr = name "h$keepAlive_e"
@@ -347,8 +319,6 @@ hdSelect2Return = global (identFS hdSelect2ReturnStr)
 hdSelect2ReturnStr :: Ident
 hdSelect2ReturnStr = name "h$select2_ret"
 
-hdSelect2Entry :: JStgExpr
-hdSelect2Entry = global (identFS hdSelect2EntryStr)
 
 hdSelect2EntryStr :: Ident
 hdSelect2EntryStr = name "h$select2_e"
@@ -431,8 +401,6 @@ hdTrueEntry = name "h$true_e"
 hdFalseEntry :: Ident
 hdFalseEntry = name "h$false_e"
 
-hdDoneMainEntry :: JStgExpr
-hdDoneMainEntry = global (identFS hdDoneMainEntryStr)
 
 hdDoneMainEntryStr :: Ident
 hdDoneMainEntryStr = name "h$doneMain_e"
@@ -552,8 +520,6 @@ hdMkForeignCallback = global $ fsLit "h$mkForeignCallback"
 hdTraceForeign :: JStgExpr
 hdTraceForeign = global $ fsLit "h$traceForeign"
 
-hdBuildObject :: JStgExpr
-hdBuildObject = global hdBuildObjectStr
 
 hdBuildObjectStr :: FastString
 hdBuildObjectStr = fsLit "h$buildObject"
@@ -741,8 +707,6 @@ hdAtomicallyEntryStr = name $ fsLit "h$atomically_e"
 hdAtomicallyStr :: FastString
 hdAtomicallyStr = "h$atomically"
 
-hdStgResumeRetryEntry :: JStgExpr
-hdStgResumeRetryEntry = global (identFS hdStgResumeRetryEntryStr)
 
 hdStgResumeRetryEntryStr :: Ident
 hdStgResumeRetryEntryStr = name $ fsLit "h$stmResumeRetry_e"
@@ -753,8 +717,6 @@ hdStmCommitTransactionStr = fsLit "h$stmCommitTransaction"
 hdStmValidateTransactionStr :: FastString
 hdStmValidateTransactionStr = "h$stmValidateTransaction"
 
-hdStmCatchRetryEntry :: JStgExpr
-hdStmCatchRetryEntry = global (identFS hdStmCatchRetryEntryStr)
 
 hdStmCatchRetryEntryStr :: Ident
 hdStmCatchRetryEntryStr = name $ fsLit "h$stmCatchRetry_e"
@@ -765,8 +727,6 @@ hdStmRetryStr = fsLit "h$stmRetry"
 hdStmCatchRetryStr :: FastString
 hdStmCatchRetryStr = fsLit "h$stmCatchRetry"
 
-hdStmCatchEntry :: JStgExpr
-hdStmCatchEntry = global (identFS hdStmCatchEntryStr)
 
 hdCatchStmStr :: FastString
 hdCatchStmStr = fsLit "h$catchStm"
@@ -774,14 +734,10 @@ hdCatchStmStr = fsLit "h$catchStm"
 hdStmCatchEntryStr :: Ident
 hdStmCatchEntryStr = name $ fsLit "h$catchStm_e"
 
-hdRetryInterrupted :: JStgExpr
-hdRetryInterrupted = global (identFS hdRetryInterruptedStr)
 
 hdRetryInterruptedStr :: Ident
 hdRetryInterruptedStr = name $ fsLit "h$retryInterrupted"
 
-hdMaskUnintFrame :: JStgExpr
-hdMaskUnintFrame = global (identFS hdMaskUnintFrameStr)
 
 hdMaskUnintFrameStr :: Ident
 hdMaskUnintFrameStr = name $ fsLit "h$maskUnintFrame"
@@ -792,8 +748,6 @@ hdReschedule = global (identFS hdRescheduleStr)
 hdRescheduleStr :: Ident
 hdRescheduleStr = name $ fsLit "h$reschedule"
 
-hdRestoreThread :: JStgExpr
-hdRestoreThread = global (identFS hdRestoreThreadStr)
 
 hdRestoreThreadStr :: Ident
 hdRestoreThreadStr = name $ fsLit "h$restoreThread"
@@ -839,8 +793,6 @@ hdClearCCSStr = "h$clearCCS"
 hdRestoreCCSStr :: FastString
 hdRestoreCCSStr = fsLit "h$restoreCCS"
 
-hdSetCcsEntry :: JStgExpr
-hdSetCcsEntry = global (identFS hdSetCcsEntryStr)
 
 hdSetCcsEntryStr :: Ident
 hdSetCcsEntryStr = name $ fsLit "h$setCcs_e"
@@ -872,20 +824,14 @@ arguments = global argumentsStr
 argumentsStr :: FastString
 argumentsStr = fsLit "arguments"
 
-hdReportHeapOverflow :: JStgExpr
-hdReportHeapOverflow = global (identFS hdReportHeapOverflowStr)
 
 hdReportHeapOverflowStr :: Ident
 hdReportHeapOverflowStr = name $ fsLit "h$reportHeapOverflow"
 
-hdReportStackOverflow :: JStgExpr
-hdReportStackOverflow = global (identFS hdReportStackOverflowStr)
 
 hdReportStackOverflowStr :: Ident
 hdReportStackOverflowStr = name $ fsLit "h$reportStackOverflow"
 
-hdDumpRes :: JStgExpr
-hdDumpRes = global (identFS hdDumpResStr)
 
 hdDumpResStr :: Ident
 hdDumpResStr = name $ fsLit "h$dumpRes"
@@ -1203,8 +1149,6 @@ hdPStr = fsLit "h$p"
 hdDStr :: FastString
 hdDStr = fsLit "h$d"
 
-hdDiStr :: FastString
-hdDiStr = fsLit "h$di"
 
 hdStcStr :: FastString
 hdStcStr = fsLit "h$stc"

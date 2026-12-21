@@ -6,14 +6,13 @@
 -}
 
 
-
 module GHC.Core.PatSyn (
         -- * Main data types
         PatSyn(..), PatSynMatcher, PatSynBuilder, mkPatSyn,
 
         -- ** Type deconstruction
         patSynName, patSynArity, patSynVisArity,
-        patSynIsInfix, patSynResultType,
+        patSynIsInfix,
         isVanillaPatSyn,
         patSynArgs,
         patSynMatcher, patSynBuilder,
@@ -472,8 +471,6 @@ patSynMatcher = psMatcher
 patSynBuilder :: PatSyn -> PatSynBuilder
 patSynBuilder = psBuilder
 
-patSynResultType :: PatSyn -> Type
-patSynResultType = psResultTy
 
 patSynInstArgTys :: PatSyn -> [Type] -> [Type]
 -- Return the types of the argument patterns

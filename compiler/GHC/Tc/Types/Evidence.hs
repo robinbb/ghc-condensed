@@ -18,20 +18,18 @@ module GHC.Tc.Types.Evidence (
   EvBindsState(..), emptyEvBindsState, unionEvBindsState, addNeededEvIdsEBS,
   EvBindsMap(..), emptyEvBindsMap, extendEvBinds, unionEvBindsMap,
   lookupEvBind, evBindMapBinds,
-  foldEvBindsMap, nonDetStrictFoldEvBindsMap,
+  foldEvBindsMap,
   filterEvBindsMap,
   isEmptyEvBindsMap,
-  evBindMapToVarSet,
   varSetMinusEvBindsMap,
   EvBindInfo(..), EvBind(..), emptyTcEvBinds, isEmptyTcEvBinds, mkGivenEvBind, mkWantedEvBind,
-  evBindVar, isCoEvBindsVar,
+  isCoEvBindsVar,
 
   -- * EvTerm (already a CoreExpr)
   EvTerm(..), EvExpr,
   evId, evCoercion, evCast, evCastE, evDFunApp,  evDictApp, evSelector, evDelayedError,
-  mkEvScSelectors, evTypeable,
+  evTypeable,
   evWrapIPE, evUnwrapIPE, evUnaryDictAppE,
-  mkEvCast,
   nestedEvIdsOfTerm, evTermFVs,
 
   evTermCoercion, evTermCoercion_maybe,
@@ -43,13 +41,13 @@ module GHC.Tc.Types.Evidence (
   HoleExprRef(..),
 
   -- * TcCoercion
-  TcCoercion, TcCoercionR, TcCoercionN, TcCoercionP, CoercionHole,
-  TcMCoercion, TcMCoercionN, TcMCoercionR,
+  TcCoercion, TcCoercionR, TcCoercionN, CoercionHole,
+  TcMCoercionN, TcMCoercionR,
   Role(..), LeftOrRight(..), pickLR,
   maybeSymCo,
 
   -- * QuoteWrapper
-  QuoteWrapper(..), applyQuoteWrapper, quoteWrapperTyVarTy
+  QuoteWrapper(..), applyQuoteWrapper
   ) where
 
 import GHC.Prelude
@@ -67,12 +65,10 @@ import GHC.Core.TyCon
 import GHC.Core.Make    ( mkWildCase, mkRuntimeErrorApp, tYPE_ERROR_ID )
 import GHC.Core.Class   ( classTyCon )
 import GHC.Core.DataCon ( dataConWrapId )
-import GHC.Core.Class (Class, classSCSelId )
+import GHC.Core.Class (Class )
 import GHC.Core.FVs
 import GHC.Core.InstEnv ( CanonicalEvidence(..) )
 
-import GHC.Types.Unique.DFM
-import GHC.Types.Unique.FM
 import GHC.Types.Name( isInternalName )
 import GHC.Types.Var
 import GHC.Types.Id( idType )
@@ -118,8 +114,6 @@ kosher free variables.
 type TcCoercion   = Coercion
 type TcCoercionN  = CoercionN    -- A Nominal          coercion ~N
 type TcCoercionR  = CoercionR    -- A Representational coercion ~R
-type TcCoercionP  = CoercionP    -- a phantom coercion
-type TcMCoercion  = MCoercion
 type TcMCoercionN = MCoercionN  -- nominal
 type TcMCoercionR = MCoercionR  -- representational
 
@@ -656,7 +650,6 @@ optSubTypeHsWrapper wrap
       OneSubMult w -> not (anyFreeVarsOfType (== v) w)
 
 
-
 pushWpLet :: TcEvBinds -> [HsWrapper] -> [HsWrapper]
 -- See if we can transform
 --    WpLet binds <.> w1 <.> .. <.> wn   -->   w1' <.> .. <.> wn'
@@ -854,18 +847,11 @@ evBindMapBinds = foldEvBindsMap consBag emptyBag
 foldEvBindsMap :: (EvBind -> a -> a) -> a -> EvBindsMap -> a
 foldEvBindsMap k z bs = foldDVarEnv k z (ev_bind_varenv bs)
 
--- See Note [Deterministic UniqFM] to learn about nondeterminism.
--- If you use this please provide a justification why it doesn't introduce
--- nondeterminism.
-nonDetStrictFoldEvBindsMap :: (EvBind -> a -> a) -> a -> EvBindsMap -> a
-nonDetStrictFoldEvBindsMap k z bs = nonDetStrictFoldDVarEnv k z (ev_bind_varenv bs)
 
 filterEvBindsMap :: (EvBind -> Bool) -> EvBindsMap -> EvBindsMap
 filterEvBindsMap k (EvBindsMap { ev_bind_varenv = env })
   = EvBindsMap { ev_bind_varenv = filterDVarEnv k env }
 
-evBindMapToVarSet :: EvBindsMap -> VarSet
-evBindMapToVarSet (EvBindsMap dve) = unsafeUFMToUniqSet (mapUFM evBindVar (udfmToUfm dve))
 
 varSetMinusEvBindsMap :: VarSet -> EvBindsMap -> VarSet
 varSetMinusEvBindsMap vs (EvBindsMap dve) = vs `uniqSetMinusUDFM` dve
@@ -887,8 +873,6 @@ data EvBind
            , eb_info :: EvBindInfo
     }
 
-evBindVar :: EvBind -> EvVar
-evBindVar = eb_lhs
 
 mkWantedEvBind :: EvVar -> CanonicalEvidence -> EvTerm -> EvBind
 mkWantedEvBind ev c tm = EvBind { eb_info = EvBindWanted c, eb_lhs = ev, eb_rhs = tm }
@@ -927,10 +911,6 @@ evId = Var
 evCoercion :: TcCoercion -> EvTerm
 evCoercion co = EvExpr (Coercion co)
 
-{-# DEPRECATED mkEvCast "Please use evCast instead" #-}
--- We had gotten duplicate functions; let's get rid of mkEvCast in due course
-mkEvCast :: EvExpr -> TcCoercion -> EvTerm
-mkEvCast = evCast
 
 evCast :: EvExpr -> TcCoercion -> EvTerm
 evCast et tc = EvExpr (evCastE et tc)
@@ -1267,17 +1247,6 @@ Wrinkles
   See Note [Warn about defaulted CallStacks] in GHC.Tc.Solver.Dict.
 -}
 
-mkEvScSelectors         -- Assume   class (..., D ty, ...) => C a b
-  :: Class -> [TcType]  -- C ty1 ty2
-  -> [(TcPredType,      -- D ty[ty1/a,ty2/b]
-       EvExpr)          -- :: C ty1 ty2 -> D ty[ty1/a,ty2/b]
-     ]
-mkEvScSelectors cls tys
-   = zipWith mk_pr (immSuperClasses cls tys) [0..]
-  where
-    mk_pr pred' i = (pred', Var sc_sel_id `mkTyApps` tys)
-      where
-        sc_sel_id  = classSCSelId cls i -- Zero-indexed
 
 emptyTcEvBinds :: TcEvBinds
 emptyTcEvBinds = EvBinds emptyBag
@@ -1480,8 +1449,6 @@ instance Outputable EvTypeable where
 --
 data QuoteWrapper = QuoteWrapper EvVar Type deriving Data.Data
 
-quoteWrapperTyVarTy :: QuoteWrapper -> Type
-quoteWrapperTyVarTy (QuoteWrapper _ t) = t
 
 -- | Convert the QuoteWrapper into a normal HsWrapper which can be used to
 -- apply its contents.

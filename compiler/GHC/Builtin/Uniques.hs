@@ -36,8 +36,7 @@ module GHC.Builtin.Uniques
     , mkPreludeCoAxiomUnique
     , mkBoxingTyConUnique, boxingDataConUnique
 
-    , mkRegSingleUnique, mkRegPairUnique, mkRegClassUnique, mkRegSubUnique
-    , mkCostCentreUnique
+    , mkRegSingleUnique, mkRegClassUnique, mkRegSubUnique
 
     , varNSUnique, dataNSUnique, tvNSUnique, tcNSUnique
     , mkFldNSUnique, isFldNSUnique
@@ -407,14 +406,11 @@ mkPseudoUniqueE, mkBuiltinUnique :: Int -> Unique
 mkBuiltinUnique i = mkUniqueInt BuiltinTag i
 mkPseudoUniqueE i = mkUniqueInt PseudoTag i -- used in NCG spiller to create spill VirtualRegs
 
-mkRegSingleUnique, mkRegPairUnique, mkRegSubUnique, mkRegClassUnique :: Int -> Unique
+mkRegSingleUnique, mkRegSubUnique, mkRegClassUnique :: Int -> Unique
 mkRegSingleUnique = mkUniqueInt RegSingleTag
 mkRegSubUnique    = mkUniqueInt RegSubTag
-mkRegPairUnique   = mkUniqueInt RegPairTag
 mkRegClassUnique  = mkUniqueInt RegClassTag
 
-mkCostCentreUnique :: Int -> Unique
-mkCostCentreUnique = mkUniqueInt CostCentreTag
 
 varNSUnique, dataNSUnique, tvNSUnique, tcNSUnique :: Unique
 varNSUnique    = mkUnique VarNSTag 0

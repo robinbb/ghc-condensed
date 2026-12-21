@@ -25,7 +25,7 @@ module GHC.HsToCore.Pmc.Solver.Types (
         CompleteMatch, ResidualCompleteMatches(..), getRcm, isRcmInitialised,
 
         -- ** Representations for Literals and AltCons
-        PmLit(..), PmLitValue(..), PmAltCon(..), pmLitType, pmAltConType,
+        PmLit(..), PmLitValue(..), PmAltCon(..),
         isPmAltConMatchStrict, pmAltConImplBangs,
 
         -- *** PmAltConSet
@@ -53,7 +53,6 @@ import GHC.Types.Name
 import GHC.Core.DataCon
 import GHC.Core.ConLike
 import GHC.Utils.Outputable
-import GHC.Utils.Panic.Plain
 import GHC.Utils.Misc (lastMaybe)
 import GHC.Data.Maybe
 import GHC.Core.Type
@@ -484,9 +483,6 @@ eqPmLitValue v1 v2 = go v1 v2
       | s1 == s2                                 = Equal
     go _                    _                    = PossiblyOverlap
 
--- | Type of a 'PmLit'
-pmLitType :: PmLit -> Type
-pmLitType (PmLit ty _) = ty
 
 -- | Undecidable equality for values represented by 'ConLike's.
 -- See Note [Undecidable Equality for PmAltCons].
@@ -584,10 +580,6 @@ eqPmAltCon _                  _                  = PossiblyOverlap
 instance Eq PmAltCon where
   a == b = eqPmAltCon a b == Equal
 
--- | Type of a 'PmAltCon'
-pmAltConType :: PmAltCon -> [Type] -> Type
-pmAltConType (PmAltLit lit)     _arg_tys = assert (null _arg_tys ) $ pmLitType lit
-pmAltConType (PmAltConLike con) arg_tys  = conLikeResTy con arg_tys
 
 -- | Is a match on this constructor forcing the match variable?
 -- True of data constructors, literals and pattern synonyms (#17357), but not of

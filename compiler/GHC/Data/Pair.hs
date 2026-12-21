@@ -4,13 +4,8 @@ Traversable instances.
 -}
 
 
-
 module GHC.Data.Pair
    ( Pair(..)
-   , unPair
-   , toPair
-   , swap
-   , pLiftFst, pLiftSnd
    , unzipPairs
    )
 where
@@ -43,20 +38,6 @@ instance (Semi.Semigroup a, Monoid a) => Monoid (Pair a) where
 instance Outputable a => Outputable (Pair a) where
   ppr (Pair a b) = ppr a <+> char '~' <+> ppr b
 
-unPair :: Pair a -> (a,a)
-unPair (Pair x y) = (x,y)
-
-toPair :: (a,a) -> Pair a
-toPair (x,y) = Pair x y
-
-swap :: Pair a -> Pair a
-swap (Pair x y) = Pair y x
-
-pLiftFst :: (a -> a) -> Pair a -> Pair a
-pLiftFst f (Pair a b) = Pair (f a) b
-
-pLiftSnd :: (a -> a) -> Pair a -> Pair a
-pLiftSnd f (Pair a b) = Pair a (f b)
 
 unzipPairs :: [Pair a] -> ([a], [a])
 unzipPairs [] = ([], [])

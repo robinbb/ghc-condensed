@@ -83,20 +83,18 @@ module GHC.JS.Make
   -- * Introduction functions
   -- $intro_funcs
   , jString
-  , jLam, jLam', jFunction, jFunctionSized, jFunction'
+  , jFunction, jFunctionSized, jFunction'
   , jVar, jVars
   -- * Combinators
   -- $combinators
-  , (||=), (|=), (.==.), (.===.), (.!=.), (.!==.), (.!)
+  , (||=), (|=), (.===.), (.!=.), (.!==.), (.!)
   , (.>.), (.>=.), (.<.), (.<=.)
   , (.<<.), (.>>.), (.>>>.)
   , (.|.), (.||.), (.&&.)
-  , if_, if10, if01, ifS, ifBlockS, jBlock, jIf
-  , jwhenS
+  , if_, if10, if01, ifS, ifBlockS, jBlock, jwhenS
   , app, appS, returnS
-  , loop, loopBlockS
-  , preIncrS, postIncrS
-  , preDecrS, postDecrS
+  , loop, preIncrS, postIncrS
+  , postDecrS
   , off8, off16, off32, off64
   , mask8, mask16
   , signExtend8, signExtend16
@@ -105,9 +103,6 @@ module GHC.JS.Make
   , declAssignAll
   , nullStat, (.^)
   -- ** Hash combinators
-  , jhEmpty
-  , jhSingle
-  , jhAdd
   , jhFromList
   -- * Literals
   -- $literals
@@ -255,20 +250,6 @@ expr2stat _ = nullStat
 -- Introduction functions are functions that map values or terms in the Haskell
 -- domain to the JS EDSL domain
 
--- | Create a new anonymous function. The result is a 'GHC.JS.Syntax.JExpr'
--- expression.
--- Usage:
---
--- > jLam $ \x -> jVar x + one_
--- > jLam $ \f -> (jLam $ \x -> (f `app` (x `app` x))) `app` (jLam $ \x -> (f `app` (x `app` x)))
-jLam :: JSArgument args => (args -> JSM JStgStat) -> JSM JStgExpr
-jLam body = do xs <- args
-               ValExpr . JFunc (argList xs) <$> body xs
-
--- | Special case of @jLam@ where the anonymous function requires no fresh
--- arguments.
-jLam' :: JStgStat -> JStgExpr
-jLam' body = ValExpr $ JFunc mempty body
 
 -- | Introduce only one new variable into scope for the duration of the
 -- enclosed expression. The result is a block statement. Usage:
@@ -340,17 +321,6 @@ jString = toJExpr
 decl :: Ident -> JStgStat
 decl i = DeclStat i Nothing
 
--- | The empty JS HashMap
-jhEmpty :: M.Map k JStgExpr
-jhEmpty = M.empty
-
--- | A singleton JS HashMap
-jhSingle :: (Ord k, ToJExpr a) => k -> a -> M.Map k JStgExpr
-jhSingle k v = jhAdd k v jhEmpty
-
--- | insert a key-value pair into a JS HashMap
-jhAdd :: (Ord k, ToJExpr a) => k -> a -> M.Map k JStgExpr -> M.Map k JStgExpr
-jhAdd  k v m = M.insert k (toJExpr v) m
 
 -- | Construct a JS HashMap from a list of key-value pairs
 jhFromList :: [(FastString, JStgExpr)] -> JVal
@@ -369,13 +339,12 @@ nullStat = BlockStat []
 -- EDSL domain.
 
 -- | JS infix Equality operators
-(.==.), (.===.), (.!=.), (.!==.) :: JStgExpr -> JStgExpr -> JStgExpr
-(.==.)  = InfixExpr EqOp
+(.===.), (.!=.), (.!==.) :: JStgExpr -> JStgExpr -> JStgExpr
 (.===.) = InfixExpr StrictEqOp
 (.!=.)  = InfixExpr NeqOp
 (.!==.) = InfixExpr StrictNeqOp
 
-infixl 6 .==., .===., .!=., .!==.
+infixl 6 .===., .!=., .!==.
 
 -- | JS infix Ord operators
 (.>.), (.>=.), (.<.), (.<=.) :: JStgExpr -> JStgExpr -> JStgExpr
@@ -418,13 +387,6 @@ if_ e1 e2 e3 = IfExpr e1 e2 e3
 ifS :: JStgExpr -> JStgStat -> JStgStat -> JStgStat
 ifS e s1 s2 = IfStat e s1 s2
 
-
--- | Version of a JS if-expression which admits monadic actions in its branches
-jIf :: JStgExpr -> JSM JStgStat -> JSM JStgStat -> JSM JStgStat
-jIf e ma mb = do
-  !a <- ma
-  !b <- mb
-  pure $ IfStat e a b
 
 -- | A when-statement as syntactic sugar via `ifS`
 --
@@ -473,13 +435,6 @@ loop initial test body_ = jVar $ \i ->
                , WhileStat False (test i) body
                ]
 
--- | "for" loop with increment at end of body
-loopBlockS :: JStgExpr -> (JStgExpr -> JStgExpr) -> (JStgExpr -> [JStgStat]) -> JSM JStgStat
-loopBlockS initial test body = jVar $ \i ->
-  return $
-  mconcat [ i |= initial
-          , WhileStat False (test i) (mconcat (body i))
-          ]
 
 -- | Prefix-increment a 'JStgExpr'
 preIncrS :: JStgExpr -> JStgStat
@@ -489,9 +444,6 @@ preIncrS x = UOpStat PreIncOp x
 postIncrS :: JStgExpr -> JStgStat
 postIncrS x = UOpStat PostIncOp x
 
--- | Prefix-decrement a 'JStgExpr'
-preDecrS :: JStgExpr -> JStgStat
-preDecrS x = UOpStat PreDecOp x
 
 -- | Postfix-decrement a 'JStgExpr'
 postDecrS :: JStgExpr -> JStgStat
@@ -668,7 +620,6 @@ instance Num JStgExpr where
 instance Fractional JStgExpr where
     x / y = InfixExpr DivOp x y
     fromRational x = ValExpr (JDouble (realToFrac x))
-
 
 
 --------------------------------------------------------------------------------

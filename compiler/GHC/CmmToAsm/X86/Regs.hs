@@ -16,7 +16,6 @@ module GHC.CmmToAsm.X86.Regs (
 
         -- registers
         spRel,
-        argRegs,
         allArgRegs,
         allIntArgRegs,
         callClobberedRegs,
@@ -190,7 +189,6 @@ spRel platform n
 -- allocator.
 
 
-
 firstxmm :: RegNo
 firstxmm  = 16
 
@@ -212,11 +210,6 @@ xmmregnos wordSize = [firstxmm .. lastxmm wordSize]
 floatregnos :: Platform -> [RegNo]
 floatregnos platform = xmmregnos (platformWordSize platform)
 
--- argRegs is the set of regs which are read for an n-argument call to C.
--- For archs which pass all args on the stack (x86), is empty.
--- Sparc passes up to the first 6 args in regs.
-argRegs :: RegNo -> [Reg]
-argRegs _       = panic "MachRegs.argRegs(x86): should not be used!"
 
 -- | The complete set of machine registers.
 allMachRegNos :: Platform -> [RegNo]
@@ -263,8 +256,6 @@ esi   = regSingle 4
 edi   = regSingle 5
 ebp   = regSingle 6
 esp   = regSingle 7
-
-
 
 
 {-
@@ -347,8 +338,6 @@ xmm :: RegNo -> Reg
 xmm n = regSingle (firstxmm+n)
 
 
-
-
 -- | these are the regs which we cannot assume stay alive over a C call.
 callClobberedRegs       :: Platform -> [Reg]
 -- caller-saves registers
@@ -405,4 +394,3 @@ allocatableRegs :: Platform -> [RealReg]
 allocatableRegs platform
    = let isFree i = freeReg platform i
      in  map RealRegSingle $ filter isFree (allMachRegNos platform)
-

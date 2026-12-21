@@ -10,19 +10,13 @@ workaround we use these two functions which are not inlined, on 32 bit systems
 and if compiled with versions before GHC 9.9, thus preventing the panics.
 -}
 
-module GHC.Utils.Unique (sameUnique, anyOfUnique) where
+module GHC.Utils.Unique (anyOfUnique) where
 
 #include "MachDeps.h"
-
-import Data.Eq ((==))
 
 import GHC.Prelude.Basic (Bool, Foldable(elem))
 import GHC.Types.Unique (Unique, Uniquable (getUnique))
 
-
-{-# INLINE sameUnique #-}
-sameUnique :: Uniquable a => a -> a -> Bool
-sameUnique x y = getUnique x == getUnique y
 
 {-# INLINE anyOfUnique #-}
 anyOfUnique :: Uniquable a => a -> [Unique] -> Bool

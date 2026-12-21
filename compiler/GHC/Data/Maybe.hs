@@ -7,14 +7,13 @@ module GHC.Data.Maybe (
         module Data.Maybe,
 
         MaybeErr(..), -- Instance of Monad
-        failME, isSuccess,
+        isSuccess,
 
         orElse,
         firstJust, firstJusts, firstJustsM,
         firstRight,
         whenIsJust,
         expectJust,
-        rightToMaybe,
 
         -- * MaybeT
         MaybeT(..), liftMaybeT, tryMaybeT
@@ -79,9 +78,6 @@ whenIsJust = for_
 orElse :: Maybe a -> a -> a
 orElse = flip fromMaybe
 
-rightToMaybe :: Either a b -> Maybe b
-rightToMaybe (Left _)  = Nothing
-rightToMaybe (Right x) = Just x
 
 -- | Return the first 'Right' value in the list.
 --
@@ -133,6 +129,3 @@ instance Monad (MaybeErr err) where
 isSuccess :: MaybeErr err val -> Bool
 isSuccess (Succeeded {}) = True
 isSuccess (Failed {})    = False
-
-failME :: err -> MaybeErr err val
-failME e = Failed e

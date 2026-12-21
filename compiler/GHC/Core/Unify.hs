@@ -5,7 +5,7 @@
 module GHC.Core.Unify (
         tcMatchTy, tcMatchTyKi,
         tcMatchTys, tcMatchTyKis,
-        tcMatchTyX, tcMatchTysX, tcMatchTyKisX,
+        tcMatchTyX, tcMatchTyKisX,
         tcMatchTyX_BM, ruleMatchTyKiX,
 
         -- Side-effect free unification
@@ -638,15 +638,6 @@ tcMatchTyKis :: HasDebugCallStack
 tcMatchTyKis tys1 tys2
   = tc_match_tys alwaysBindTv CheckOuterKinds tys1 tys2
 
--- | Like 'tcMatchTys', but extending a substitution
--- See also Note [tcMatchTy vs tcMatchTyKi]
-tcMatchTysX :: HasDebugCallStack
-            => Subst          -- ^ Substitution to extend
-            -> [Type]         -- ^ Template
-            -> [Type]         -- ^ Target
-            -> Maybe Subst    -- ^ One-shot substitution
-tcMatchTysX subst tys1 tys2
-  = tc_match_tys_x alwaysBindTv IgnoreOuterKinds subst tys1 tys2
 
 -- | Like 'tcMatchTyKis', but extending a substitution
 -- See also Note [tcMatchTy vs tcMatchTyKi]

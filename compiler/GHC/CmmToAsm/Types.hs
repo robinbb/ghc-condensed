@@ -1,6 +1,5 @@
 module GHC.CmmToAsm.Types
-   ( NatCmm
-   , NatCmmDecl
+   ( NatCmmDecl
    , NatBasicBlock
    , GenBasicBlock(..)
    , blockId
@@ -13,14 +12,6 @@ where
 import GHC.Cmm.Dataflow.Label
 import GHC.Cmm
 
-
--- Our flavours of the Cmm types
--- Type synonyms for Cmm populated with native code
-type NatCmm instr
-        = GenCmmGroup
-                RawCmmStatics
-                (LabelMap RawCmmStatics)
-                (ListGraph instr)
 
 type NatCmmDecl statics instr
         = GenCmmDecl

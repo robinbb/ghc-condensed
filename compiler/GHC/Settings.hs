@@ -21,14 +21,11 @@ module GHC.Settings
   , sGlobalPackageDatabasePath
   , sLdSupportsCompactUnwind
   , sLdSupportsFilelist
-  , sMergeObjsSupportsResponseFiles
   , sLdIsGnuLd
   , sGccSupportsNoPie
   , sArSupportsDashL
   , sPgm_L
   , sPgm_P
-  , sPgm_JSP
-  , sPgm_CmmP
   , sPgm_F
   , sPgm_c
   , sPgm_cxx
@@ -38,8 +35,6 @@ module GHC.Settings
   , sPgm_lm
   , sPgm_windres
   , sPgm_ar
-  , sPgm_otool
-  , sPgm_install_name_tool
   , sPgm_ranlib
   , sPgm_lo
   , sPgm_lc
@@ -240,8 +235,6 @@ sLdSupportsCompactUnwind :: Settings -> Bool
 sLdSupportsCompactUnwind = toolSettings_ldSupportsCompactUnwind . sToolSettings
 sLdSupportsFilelist :: Settings -> Bool
 sLdSupportsFilelist = toolSettings_ldSupportsFilelist . sToolSettings
-sMergeObjsSupportsResponseFiles :: Settings -> Bool
-sMergeObjsSupportsResponseFiles = toolSettings_mergeObjsSupportsResponseFiles . sToolSettings
 sLdIsGnuLd :: Settings -> Bool
 sLdIsGnuLd = toolSettings_ldIsGnuLd . sToolSettings
 sGccSupportsNoPie :: Settings -> Bool
@@ -253,10 +246,6 @@ sPgm_L :: Settings -> String
 sPgm_L = toolSettings_pgm_L . sToolSettings
 sPgm_P :: Settings -> (String, [Option])
 sPgm_P = toolSettings_pgm_P . sToolSettings
-sPgm_JSP :: Settings -> (String, [Option])
-sPgm_JSP = toolSettings_pgm_JSP . sToolSettings
-sPgm_CmmP :: Settings -> (String, [Option])
-sPgm_CmmP = toolSettings_pgm_CmmP . sToolSettings
 sPgm_F :: Settings -> String
 sPgm_F = toolSettings_pgm_F . sToolSettings
 sPgm_c :: Settings -> String
@@ -275,10 +264,6 @@ sPgm_windres :: Settings -> String
 sPgm_windres = toolSettings_pgm_windres . sToolSettings
 sPgm_ar :: Settings -> String
 sPgm_ar = toolSettings_pgm_ar . sToolSettings
-sPgm_otool :: Settings -> String
-sPgm_otool = toolSettings_pgm_otool . sToolSettings
-sPgm_install_name_tool :: Settings -> String
-sPgm_install_name_tool = toolSettings_pgm_install_name_tool . sToolSettings
 sPgm_ranlib :: Settings -> String
 sPgm_ranlib = toolSettings_pgm_ranlib . sToolSettings
 sPgm_lo :: Settings -> (String, [Option])

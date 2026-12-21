@@ -1010,14 +1010,10 @@ d31 = opRegNo 63
 fitsInNbits :: Int -> Int -> Bool
 fitsInNbits n i = (-1 `shiftL` (n - 1)) <= i && i <= (1 `shiftL` (n - 1) - 1)
 
-isUnsignOp :: Int -> Bool
-isUnsignOp i = (i >= 0)
 
 isNbitEncodeable :: Int -> Integer -> Bool
 isNbitEncodeable n i = let shift' = n - 1 in (-1 `shiftL` shift') <= i && i < (1 `shiftL` shift')
 
-isEncodeableInWidth :: Width -> Integer -> Bool
-isEncodeableInWidth = isNbitEncodeable . widthInBits
 
 isIntOp :: Operand -> Bool
 isIntOp = not . isFloatOp
@@ -1044,9 +1040,3 @@ widthFromOpReg (OpReg W16 _) = W16
 widthFromOpReg (OpReg W32 _) = W32
 widthFromOpReg (OpReg W64 _) = W64
 widthFromOpReg _ = W64
-
-ldFormat :: Format -> Format
-ldFormat f
-  | f `elem` [II8, II16, II32, II64] = II64
-  | f `elem` [FF32, FF64] = FF64
-  | otherwise = pprPanic "unsupported ldFormat: " (text $ show f)

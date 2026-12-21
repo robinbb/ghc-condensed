@@ -5,7 +5,7 @@
 module GHC.Tc.Types.Constraint (
         -- Constraints
         Xi, Ct(..), Cts,
-        singleCt, listToCts, ctsElts, consCts, snocCts, extendCtsList,
+        singleCt, ctsElts, consCts, extendCtsList,
         isEmptyCts, emptyCts, andCts, ctsPreds,
         isPendingScDictCt, isPendingScDict, pendingScDict_maybe,
         superClassesMightHelp, getPendingWantedScs,
@@ -13,8 +13,8 @@ module GHC.Tc.Types.Constraint (
         userTypeError_maybe, containsUserTypeError,
         isUnsatisfiableCt_maybe,
         ctEvidence, updCtEvidence,
-        ctLoc, ctPred, ctFlavour, ctEqRel, ctOrigin,
-        ctRewriters, ctHasNoRewriters, wantedCtHasNoRewriters,
+        ctLoc, ctPred, ctFlavour, ctOrigin,
+        ctHasNoRewriters, wantedCtHasNoRewriters,
         ctEvId, wantedEvId_maybe, mkTcEqPredLikeEv,
         mkNonCanonical, mkGivens,
         tyCoVarsOfCt, tyCoVarsOfCts,
@@ -23,8 +23,8 @@ module GHC.Tc.Types.Constraint (
 
         -- Particular forms of constraint
         EqCt(..),    eqCtEvidence, eqCtLHS,
-        DictCt(..),  dictCtEvidence, dictCtPred,
-        IrredCt(..), irredCtEvidence, mkIrredCt, ctIrredCt, irredCtPred,
+        DictCt(..),  dictCtEvidence,
+        IrredCt(..), irredCtEvidence, ctIrredCt, irredCtPred,
 
         -- QCInst
         QCInst(..), pendingScInst_maybe,
@@ -34,14 +34,13 @@ module GHC.Tc.Types.Constraint (
 
         CtIrredReason(..), isInsolubleReason,
 
-        CheckTyEqResult, CheckTyEqProblem, cteProblem, cterClearOccursCheck,
+        CheckTyEqResult, CheckTyEqProblem, cteProblem,
         cteOK, cteImpredicative, cteTypeFamily,
-        cteInsolubleOccurs, cteSolubleOccurs, cterSetOccursCheckSoluble,
+        cteInsolubleOccurs, cteSolubleOccurs,
         cteConcrete, cteSkolemEscape,
-        impredicativeProblem, insolubleOccursProblem, solubleOccursProblem,
+        impredicativeProblem,
 
-        cterHasNoProblem, cterHasProblem, cterHasOnlyProblem, cterHasOnlyProblems,
-        cterRemoveProblem, cterHasOccursCheck, cterFromKind,
+        cterHasNoProblem, cterHasProblem,
 
         -- Equality left-hand sides, re-exported from GHC.Core.Predicate
         CanEqLHS(..), canEqLHS_maybe, canTyFamEqLHS_maybe,
@@ -52,7 +51,7 @@ module GHC.Tc.Types.Constraint (
         DelayedError(..), NotConcreteError(..),
 
         WantedConstraints(..), insolubleWC, emptyWC, isEmptyWC,
-        isSolvedWC, andWC, unionsWC, mkSimpleWC, mkImplicWC,
+        isSolvedWC, andWC, mkSimpleWC, mkImplicWC,
         addInsols, dropMisleading, addSimples, addImplics, addHoles,
         addNotConcreteError, addMultiplicityCoercionError, addDelayedErrors,
         tyCoVarsOfWC, tyCoVarsOfWCList,
@@ -66,19 +65,18 @@ module GHC.Tc.Types.Constraint (
         HasGivenEqs(..), checkImplicationInvariants,
 
         -- CtLocEnv
-        CtLocEnv(..), setCtLocEnvLoc, setCtLocEnvLvl, getCtLocEnvLoc, getCtLocEnvLvl, ctLocEnvInGeneratedCode,
+        CtLocEnv(..), setCtLocEnvLoc, setCtLocEnvLvl, getCtLocEnvLoc, getCtLocEnvLvl,
 
         -- CtEvidence
         CtEvidence(..), TcEvDest(..),
         isWanted, isGiven,
-        ctEvPred, ctEvLoc, ctEvOrigin, ctEvEqRel,
+        ctEvPred, ctEvLoc,
         ctEvExpr, ctEvTerm,
         ctEvCoercion, wantedCtEvCoercion, givenCtEvCoercion,
         ctEvEvId, wantedCtEvEvId,
         ctEvRewriters, ctEvCoHoleSet, setWantedCtEvRewriters,
-        ctEvUnique, tcEvDestUnique,
         ctEvRewriteRole, ctEvRewriteEqRel, setCtEvPredType, setCtEvLoc,
-        tyCoVarsOfCtEvList, tyCoVarsOfCtEv, tyCoVarsOfCtEvsList,
+        tyCoVarsOfCtEv,
 
         -- CtEvidence constructors
         GivenCtEvidence(..), WantedCtEvidence(..),
@@ -89,10 +87,9 @@ module GHC.Tc.Types.Constraint (
         addRewriter, unitCoHoleSet, unionCoHoleSet, delCoHoleSet,
         CoercionPlusHoles(..), rewriterSetFromCts, mkReflCPH,
 
-        wrapType,
 
         CtFlavour(..), ctEvFlavour,
-        CtFlavourRole, ctEvFlavourRole, ctFlavourRole, eqCtFlavourRole,
+        CtFlavourRole, eqCtFlavourRole,
         eqCanRewrite, eqCanRewriteFR,
 
         -- Pretty printing
@@ -228,8 +225,6 @@ data DictCt   -- e.g.  Num ty
 dictCtEvidence :: DictCt -> CtEvidence
 dictCtEvidence = di_ev
 
-dictCtPred :: DictCt -> TcPredType
-dictCtPred (DictCt { di_cls = cls, di_tys = tys }) = mkClassPred cls tys
 
 instance Outputable DictCt where
   ppr dict = ppr (CDictCan dict)
@@ -322,8 +317,6 @@ data IrredCt    -- These stand for yet-unusable predicates
   = IrredCt { ir_ev     :: CtEvidence   -- See Note [Ct/evidence invariant]
             , ir_reason :: CtIrredReason }
 
-mkIrredCt :: CtIrredReason -> CtEvidence -> Ct
-mkIrredCt reason ev = CIrredCan (IrredCt { ir_ev = ev, ir_reason = reason })
 
 irredCtEvidence :: IrredCt -> CtEvidence
 irredCtEvidence = ir_ev
@@ -561,50 +554,14 @@ cteSkolemEscape    = CTEP (bit 6)   -- Skolem escape e.g.  alpha[2] ~ b[sk,4]
 cteProblem :: CheckTyEqProblem -> CheckTyEqResult
 cteProblem (CTEP mask) = CTER mask
 
-impredicativeProblem, insolubleOccursProblem, solubleOccursProblem :: CheckTyEqResult
+impredicativeProblem :: CheckTyEqResult
 impredicativeProblem   = cteProblem cteImpredicative
-insolubleOccursProblem = cteProblem cteInsolubleOccurs
-solubleOccursProblem   = cteProblem cteSolubleOccurs
 
-occurs_mask :: Word8
-occurs_mask = insoluble_mask .|. soluble_mask
-  where
-    CTEP insoluble_mask = cteInsolubleOccurs
-    CTEP soluble_mask   = cteSolubleOccurs
 
 -- | Check whether a 'CheckTyEqResult' has a 'CheckTyEqProblem'
 cterHasProblem :: CheckTyEqResult -> CheckTyEqProblem -> Bool
 CTER bits `cterHasProblem` CTEP mask = (bits .&. mask) /= 0
 
--- | Check whether a 'CheckTyEqResult' has one 'CheckTyEqProblem' and no other
-cterHasOnlyProblem :: CheckTyEqResult -> CheckTyEqProblem -> Bool
-CTER bits `cterHasOnlyProblem` CTEP mask = bits == mask
-
-cterHasOnlyProblems :: CheckTyEqResult -> CheckTyEqResult -> Bool
-CTER bits `cterHasOnlyProblems` CTER mask = (bits .&. complement mask) == 0
-
-cterRemoveProblem :: CheckTyEqResult -> CheckTyEqProblem -> CheckTyEqResult
-cterRemoveProblem (CTER bits) (CTEP mask) = CTER (bits .&. complement mask)
-
-cterHasOccursCheck :: CheckTyEqResult -> Bool
-cterHasOccursCheck (CTER bits) = (bits .&. occurs_mask) /= 0
-
-cterClearOccursCheck :: CheckTyEqResult -> CheckTyEqResult
-cterClearOccursCheck (CTER bits) = CTER (bits .&. complement occurs_mask)
-
--- | Mark a 'CheckTyEqResult' as not having an insoluble occurs-check: any occurs
--- check under a type family or in a representation equality is soluble.
-cterSetOccursCheckSoluble :: CheckTyEqResult -> CheckTyEqResult
-cterSetOccursCheckSoluble (CTER bits)
-  = CTER $ ((bits .&. insoluble_mask) `shift` 1) .|. (bits .&. complement insoluble_mask)
-  where
-    CTEP insoluble_mask = cteInsolubleOccurs
-
--- | Retain only information about occurs-check failures, because only that
--- matters after recurring into a kind.
-cterFromKind :: CheckTyEqResult -> CheckTyEqResult
-cterFromKind (CTER bits)
-  = CTER (bits .&. occurs_mask)
 
 cterIsInsoluble :: CheckTyEqResult -> Bool
 cterIsInsoluble (CTER bits) = (bits .&. mask) /= 0
@@ -714,8 +671,6 @@ ctPred :: Ct -> PredType
 -- See Note [Ct/evidence invariant]
 ctPred ct = ctEvPred (ctEvidence ct)
 
-ctRewriters :: Ct -> CoHoleSet
-ctRewriters = ctEvRewriters . ctEvidence
 
 ctEvId :: HasDebugCallStack => Ct -> EvVar
 -- The evidence Id for this Ct
@@ -748,9 +703,6 @@ mkTcEqPredLikeEv ev
 ctFlavour :: Ct -> CtFlavour
 ctFlavour = ctEvFlavour . ctEvidence
 
--- | Get the equality relation for the given 'Ct'
-ctEqRel :: Ct -> EqRel
-ctEqRel = ctEvEqRel . ctEvidence
 
 instance Outputable Ct where
   ppr ct = ppr (ctEvidence ct) <+> parens pp_sort
@@ -809,10 +761,6 @@ tyCoVarsOfCtEv = tyCoVarsOfType . ctEvPred
 tyCoVarsOfCtList :: Ct -> [TcTyCoVar]
 tyCoVarsOfCtList = tyCoVarsOfTypeList . ctPred
 
--- | Returns free variables of constraints as a deterministically ordered
--- list. See Note [Deterministic FV] in GHC.Types.Var.FV.
-tyCoVarsOfCtEvList :: CtEvidence -> [TcTyCoVar]
-tyCoVarsOfCtEvList = tyCoVarsOfTypeList . ctEvPred
 
 -- | Returns free variables of a bag of constraints as a non-deterministic
 -- set. See Note [Deterministic FV] in "GHC.Utils.FV".
@@ -824,11 +772,6 @@ tyCoVarsOfCts = dVarSetToVarSet . runTyCoVarsDSet . tcvs_of_cts
 tyCoVarsOfCtsList :: Cts -> [TcTyCoVar]
 tyCoVarsOfCtsList = dVarSetElems . tyCoVarsOfThingsDSet ctPred
 
--- | Returns free variables of a bag of constraints as a deterministically
--- ordered list. See Note [Deterministic FV] in GHC.Types.Var.FV.
-tyCoVarsOfCtEvsList :: [CtEvidence] -> [TcTyCoVar]
-tyCoVarsOfCtEvsList = dVarSetElems . runTyCoVarsDSet
-                      . mapUnionFV (deepDetTypeFV . ctEvPred)
 
 -- | Returns free variables of WantedConstraints as a non-deterministic
 -- set. See Note [Deterministic FV] in "GHC.Types.Var.FV".
@@ -990,8 +933,6 @@ singleCt = unitBag
 andCts :: Cts -> Cts -> Cts
 andCts = unionBags
 
-listToCts :: [Ct] -> Cts
-listToCts = listToBag
 
 ctsElts :: Cts -> [Ct]
 ctsElts = bagToList
@@ -999,8 +940,6 @@ ctsElts = bagToList
 consCts :: Ct -> Cts -> Cts
 consCts = consBag
 
-snocCts :: Cts -> Ct -> Cts
-snocCts = snocBag
 
 extendCtsList :: Cts -> [Ct] -> Cts
 extendCtsList cts xs | null xs   = cts
@@ -1073,8 +1012,6 @@ andWC (WC { wc_simple = f1, wc_impl = i1, wc_errors = e1 })
        , wc_impl   = i1 `unionBags` i2
        , wc_errors = e1 `unionBags` e2 }
 
-unionsWC :: [WantedConstraints] -> WantedConstraints
-unionsWC = foldr andWC emptyWC
 
 addSimples :: WantedConstraints -> Bag Ct -> WantedConstraints
 addSimples wc cts
@@ -2181,11 +2118,6 @@ pprEvVarWithType :: EvVar -> SDoc
 pprEvVarWithType v = ppr v <+> dcolon <+> pprType (evVarPred v)
 
 
-
-wrapType :: Type -> [TyVar] -> [PredType] -> Type
-wrapType ty skols givens = mkSpecForAllTys skols $ mkPhiTy givens ty
-
-
 {-
 ************************************************************************
 *                                                                      *
@@ -2308,12 +2240,6 @@ ctEvLoc :: CtEvidence -> CtLoc
 ctEvLoc (CtGiven (GivenCt { ctev_loc = loc }))  = loc
 ctEvLoc (CtWanted (WantedCt { ctev_loc = loc })) = loc
 
-ctEvOrigin :: CtEvidence -> CtOrigin
-ctEvOrigin = ctLocOrigin . ctEvLoc
-
--- | Get the equality relation relevant for a 'CtEvidence'
-ctEvEqRel :: HasDebugCallStack => CtEvidence -> EqRel
-ctEvEqRel = predTypeEqRel . ctEvPred
 
 -- | Get the rewrite-role relevant for a 'CtEvidence'
 -- See Note [The rewrite-role of a constraint]
@@ -2402,16 +2328,10 @@ ctEvEvId (CtGiven (GivenCt { ctev_evar = ev })) = ev
 wantedCtEvEvId :: WantedCtEvidence -> EvVar
 wantedCtEvEvId (WantedCt { ctev_dest = dest }) = tcEvDestVar dest
 
-ctEvUnique :: CtEvidence -> Unique
-ctEvUnique (CtGiven (GivenCt { ctev_evar = ev }))     = varUnique ev
-ctEvUnique (CtWanted (WantedCt { ctev_dest = dest })) = tcEvDestUnique dest
 
 tcEvDestVar :: TcEvDest -> EvVar
 tcEvDestVar (EvVarDest ev_var) = ev_var
 tcEvDestVar (HoleDest co_hole) = coHoleCoVar co_hole
-
-tcEvDestUnique :: TcEvDest -> Unique
-tcEvDestUnique dest = varUnique (tcEvDestVar dest)
 
 
 setCtEvLoc :: CtEvidence -> CtLoc -> CtEvidence
@@ -2493,25 +2413,12 @@ ctEvFlavour (CtGiven {})  = Given
 -- Note [Flavours with roles] in GHC.Tc.Solver.InertSet
 type CtFlavourRole = (CtFlavour, EqRel)
 
--- | Extract the flavour, role, and boxity from a 'CtEvidence'
-ctEvFlavourRole :: HasDebugCallStack => CtEvidence -> CtFlavourRole
-ctEvFlavourRole ev = (ctEvFlavour ev, ctEvRewriteEqRel ev)
 
 -- | Extract the flavour and role from a 'Ct'
 eqCtFlavourRole :: EqCt -> CtFlavourRole
 eqCtFlavourRole (EqCt { eq_ev = ev, eq_eq_rel = eq_rel })
   = (ctEvFlavour ev, eq_rel)
 
-dictCtFlavourRole :: DictCt -> CtFlavourRole
-dictCtFlavourRole (DictCt { di_ev = ev })
-  = (ctEvFlavour ev, NomEq)
-
--- | Extract the flavour and role from a 'Ct'
-ctFlavourRole :: HasDebugCallStack => Ct -> CtFlavourRole
--- Uses short-cuts for the Role field, for special cases
-ctFlavourRole (CDictCan di_ct) = dictCtFlavourRole di_ct
-ctFlavourRole (CEqCan eq_ct)   = eqCtFlavourRole eq_ct
-ctFlavourRole ct               = ctEvFlavourRole (ctEvidence ct)
 
 {- Note [eqCanRewrite]
 ~~~~~~~~~~~~~~~~~~~~~~

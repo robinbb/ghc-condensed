@@ -19,7 +19,6 @@ module GHC.Utils.TmpFs
     , newTempName
     , newTempLibName
     , newTempSubDir
-    , withSystemTempDirectory
     , withTempDirectory
     )
 where
@@ -449,17 +448,6 @@ getProcessID = System.Posix.Internals.c_getpid >>= return . fromIntegral
 #endif
 
 -- The following three functions are from the `temporary` package.
-
--- | Create and use a temporary directory in the system standard temporary
--- directory.
---
--- Behaves exactly the same as 'withTempDirectory', except that the parent
--- temporary directory will be that returned by 'getTemporaryDirectory'.
-withSystemTempDirectory :: String   -- ^ Directory name template. See 'openTempFile'.
-                        -> (FilePath -> IO a) -- ^ Callback that can use the directory
-                        -> IO a
-withSystemTempDirectory template action =
-  getTemporaryDirectory >>= \tmpDir -> withTempDirectory tmpDir template action
 
 
 -- | Create and use a temporary directory.

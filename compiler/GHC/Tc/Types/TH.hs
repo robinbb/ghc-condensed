@@ -7,8 +7,6 @@ module GHC.Tc.Types.TH (
   , PendingStuff(..)
   , ThLevelIndex
   , topLevel
-  , topAnnLevel
-  , topSpliceLevel
   , thLevelIndex
   , topLevelIndex
   ) where
@@ -85,10 +83,8 @@ pattern UntypedBrack lvl tc_ref = Brack lvl (RnPending tc_ref)
 pattern TypedBrack :: ThLevel -> ThLevel
 pattern TypedBrack lvl <- Brack lvl (isTypedPending -> True)
 
-topLevel, topAnnLevel, topSpliceLevel :: ThLevel
+topLevel :: ThLevel
 topLevel       = Comp
-topAnnLevel    = Splice Untyped Comp
-topSpliceLevel = Splice Untyped Comp
 
 
 instance Outputable ThLevel where
@@ -124,4 +120,3 @@ set 'RunSplice' when renaming or typechecking the splice, where 'Splice',
 'Brack' or 'Comp' are used instead.
 
 -}
-

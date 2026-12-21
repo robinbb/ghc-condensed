@@ -8,13 +8,13 @@ module GHC.Core.TyCo.Ppr
 
         -- * Pretty-printing types
         pprType, pprParendType, pprTidiedType, pprPrecType, pprPrecTypeX,
-        pprTypeApp, pprTCvBndr, pprTCvBndrs,
+        pprTypeApp,
         pprSigmaType,
         pprTheta, pprParendTheta, pprForAll, pprUserForAll,
         pprTyVar, pprTyVars,
         pprThetaArrowTy, pprClassPred,
-        pprKind, pprParendKind, pprTyLit,
-        pprDataCons, pprWithInvisibleBitsWhen,
+        pprKind, pprTyLit,
+        pprWithInvisibleBitsWhen,
         pprWithTYPE, pprSourceTyCon,
 
 
@@ -29,9 +29,6 @@ import GHC.Prelude
 import {-# SOURCE #-} GHC.CoreToIface
    ( toIfaceTypeX, toIfaceTyLit, toIfaceForAllTyBndrs
    , toIfaceTyCon, toIfaceTcArgs, toIfaceCoercionX )
-
-import {-# SOURCE #-} GHC.Core.DataCon
-   ( dataConFullSig , dataConUserTyVarBinders, DataCon )
 
 import GHC.Core.Type ( pickyIsLiftedTypeKind, data OneTy, data ManyTy,
                        splitForAllReqTyBinders, splitForAllInvisTyBinders )
@@ -108,9 +105,8 @@ tidyToIfaceTypeStyX env ty sty
 pprTyLit :: TyLit -> SDoc
 pprTyLit = pprIfaceTyLit . toIfaceTyLit
 
-pprKind, pprParendKind :: Kind -> SDoc
+pprKind :: Kind -> SDoc
 pprKind       = pprType
-pprParendKind = pprParendType
 
 tidyToIfaceType :: Type -> IfaceType
 tidyToIfaceType = tidyToIfaceTypeX emptyTidyEnv
@@ -184,11 +180,6 @@ pprForAll tvs = pprIfaceForAll (toIfaceForAllTyBndrs tvs)
 pprUserForAll :: [ForAllTyBinder] -> SDoc
 pprUserForAll = pprUserIfaceForAll . toIfaceForAllTyBndrs
 
-pprTCvBndrs :: [ForAllTyBinder] -> SDoc
-pprTCvBndrs tvs = sep (map pprTCvBndr tvs)
-
-pprTCvBndr :: ForAllTyBinder -> SDoc
-pprTCvBndr = pprTyVar . binderVar
 
 pprTyVars :: [TyVar] -> SDoc
 pprTyVars tvs = sep (map pprTyVar tvs)
@@ -320,21 +311,6 @@ remember to parenthesise the operator, thus
 
 See #2766.
 -}
-
-pprDataCons :: TyCon -> SDoc
-pprDataCons = sepWithVBars . fmap pprDataConWithArgs . tyConDataCons
-  where
-    sepWithVBars [] = empty
-    sepWithVBars docs = sep (punctuate (space <> vbar) docs)
-
-pprDataConWithArgs :: DataCon -> SDoc
-pprDataConWithArgs dc = sep [forAllDoc, thetaDoc, ppr dc <+> argsDoc]
-  where
-    (_univ_tvs, _ex_tvs, _eq_spec, theta, arg_tys, _res_ty) = dataConFullSig dc
-    user_bndrs = dataConUserTyVarBinders dc
-    forAllDoc  = pprUserForAll user_bndrs
-    thetaDoc   = pprThetaArrowTy theta
-    argsDoc    = hsep (fmap pprParendType (map scaledThing arg_tys))
 
 
 pprTypeApp :: TyCon -> [Type] -> SDoc

@@ -23,7 +23,6 @@ module GHC.Driver.Main.Compile
     , hscCompileCmmFile
     , hscGenHardCode
 
-    , hscInteractive
     , mkCgInteractiveGuts
     , CgInteractiveGuts(..)
     , generateAndWriteByteCodeLinkable
@@ -740,22 +739,6 @@ data CgInteractiveGuts = CgInteractiveGuts { cgi_module :: Module
 mkCgInteractiveGuts :: CgGuts -> CgInteractiveGuts
 mkCgInteractiveGuts CgGuts{cg_module, cg_binds, cg_tycons, cg_foreign, cg_foreign_files, cg_modBreaks, cg_spt_entries, cg_hpc_info}
   = CgInteractiveGuts cg_module cg_binds cg_tycons cg_foreign cg_foreign_files cg_modBreaks cg_spt_entries cg_hpc_info
-
-
-hscInteractive :: HscEnv
-               -> CgInteractiveGuts
-               -> ModLocation
-               -> IO (Maybe FilePath, CompiledByteCode) -- ^ .c stub path (if any) and ByteCode
-hscInteractive hsc_env cgguts location = do
-    comp_bc <- hscGenerateByteCode hsc_env cgguts location
-
-    let dflags = hsc_dflags hsc_env
-    let logger = hsc_logger hsc_env
-    let tmpfs  = hsc_tmpfs hsc_env
-    ------------------ Create f-x-dynamic C-side stuff -----
-    (_istub_h_exists, istub_c_exists)
-        <- outputForeignStubs logger tmpfs dflags (hsc_units hsc_env) (cgi_module cgguts) location (cgi_foreign cgguts)
-    return (istub_c_exists, comp_bc)
 
 
 -- | Generate 'CompiledByteCode' (only) for a given module.

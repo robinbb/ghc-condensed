@@ -10,7 +10,6 @@ module GHC.CmmToAsm.Reg.Regs (
         unionRegsMaxFmt,
         unionManyRegsMaxFmt,
         intersectRegsMaxFmt,
-        shrinkingRegs,
         mapRegs,
         elemRegs, lookupReg,
 
@@ -90,17 +89,6 @@ intersectRegsMaxFmt :: Regs -> Regs -> Regs
 intersectRegsMaxFmt = coerce $ strictIntersectUniqSets_C maxRegWithFormat
   -- Don't build up thunks when combining with 'maxRegWithFormat'
 
--- | Computes the set of registers in both arguments whose size is smaller in
--- the second argument than in the first.
-shrinkingRegs :: Regs -> Regs -> Regs
-shrinkingRegs = coerce $ minusUniqSet_C f
-  where
-    f :: RegWithFormat -> RegWithFormat -> Maybe RegWithFormat
-    f (RegWithFormat _ fmt1) r2@(RegWithFormat _ fmt2)
-      | fmt2 < fmt1
-      = Just r2
-      | otherwise
-      = Nothing
 
 -- | Map a function that may change the 'Unique' of the register,
 -- which entails going via lists.

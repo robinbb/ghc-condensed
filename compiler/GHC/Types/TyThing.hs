@@ -18,7 +18,6 @@ module GHC.Types.TyThing
    , tyThingTyCon
    , tyThingCoAxiom
    , tyThingDataCon
-   , tyThingConLike
    , tyThingId
    )
 where
@@ -102,7 +101,6 @@ tyThingCategory (ACoAxiom _) = "coercion axiom"
 tyThingCategory (AnId   _)   = "identifier"
 tyThingCategory (AConLike (RealDataCon _)) = "data constructor"
 tyThingCategory (AConLike (PatSynCon _))  = "pattern synonym"
-
 
 
 {-
@@ -379,15 +377,9 @@ tyThingDataCon :: HasDebugCallStack => TyThing -> DataCon
 tyThingDataCon (AConLike (RealDataCon dc)) = dc
 tyThingDataCon other                       = pprPanic "tyThingDataCon" (ppr other)
 
--- | Get the 'ConLike' from a 'TyThing' if it is a data constructor thing.
--- Panics otherwise
-tyThingConLike :: HasDebugCallStack => TyThing -> ConLike
-tyThingConLike (AConLike dc) = dc
-tyThingConLike other         = pprPanic "tyThingConLike" (ppr other)
 
 -- | Get the 'Id' from a 'TyThing' if it is a id *or* data constructor thing. Panics otherwise
 tyThingId :: HasDebugCallStack => TyThing -> Id
 tyThingId (AnId id')                   = id'
 tyThingId (AConLike (RealDataCon dc)) = dataConWrapId dc
 tyThingId other                       = pprPanic "tyThingId" (ppr other)
-

@@ -18,7 +18,7 @@ module GHC.Types.Literal.Floating
   , truncateLitFloating, decodeLitFloating
   , encodeLitFloat, encodeLitDouble
 
-  , isZeroLF, isPositiveZeroLF, isPositiveLF, isOneLF, isFiniteLF
+  , isZeroLF, isPositiveZeroLF, isOneLF, isFiniteLF
   , isPositiveZero, litFloatingIsNonStandardNaN
   ) where
 
@@ -249,15 +249,6 @@ isFiniteLF v = case v of
   LitFloatingD d -> not (isInfinite d || isNaN d)
   LitFloatingR _ -> True
 
--- | Is this a positive floating-point value?
---
--- Handles negative zero, infinities and signed NaNs.
-isPositiveLF :: LitFloating -> Bool
-isPositiveLF v =
-  case v of
-    LitFloatingF f -> not $ testBit (castFloatToWord32  f) 31
-    LitFloatingD d -> not $ testBit (castDoubleToWord64 d) 63
-    LitFloatingR q -> q >= 0
 
 -- Constant folding helpers for LitFloating
 

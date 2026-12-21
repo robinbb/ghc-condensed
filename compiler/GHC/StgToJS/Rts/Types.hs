@@ -23,11 +23,8 @@ import Data.String (fromString)
 import GHC.Prelude
 
 import GHC.JS.Make
-import GHC.JS.JStg.Monad
 import GHC.JS.JStg.Syntax
 
-import GHC.StgToJS.Regs
-import GHC.StgToJS.Symbols
 import GHC.StgToJS.Types
 
 --------------------------------------------------------------------------------
@@ -50,23 +47,3 @@ assertRts s ex m | csAssertRts s = jwhenS (UOpExpr NotOp ex) (appS "throw" [toJE
 -- | name of the closure 'c'
 clName :: JStgExpr -> JStgExpr
 clName c = c .^ "n"
-
--- | Type name of the closure 'c'
-clTypeName :: JStgExpr -> JStgExpr
-clTypeName c = app "h$closureTypeName" [c .^ "t"]
-
--- number of  arguments (arity & 0xff = arguments, arity >> 8 = number of registers)
-stackFrameSize :: JStgExpr -- ^ assign frame size to this
-               -> JStgExpr -- ^ stack frame header function
-               -> JSM JStgStat -- ^ size of the frame, including header
-stackFrameSize tgt f' =
-  jIf (f' .===. hdApGen) -- h$ap_gen is special
-    (pure $ tgt |= (stack .! (sp - 1) .>>. 8) + 2)
-    (jVar (\tag ->
-              return $ mconcat
-              [tag |= f' .^ "size"
-              , ifS (tag .<. 0)              -- if tag is less than 0
-                (tgt |= stack .! (sp - 1))   -- set target to stack pointer - 1
-                (tgt |= mask8 tag + 1)       -- else set to mask'd tag + 1
-              ]
-          ))

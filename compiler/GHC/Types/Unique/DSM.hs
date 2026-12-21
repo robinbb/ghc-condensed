@@ -23,8 +23,6 @@ module GHC.Types.Unique.DSM
   -- ** UniqDSMT operations
   , runUDSMT
   , withDUS
-  , hoistUDSMT
-  , liftUDSMT
 
   -- ** Tags
   , setTagUDSMT
@@ -222,14 +220,6 @@ withDUS f = UDSMT $ \us -> do
   (a, us') <- liftIO (f us)
   return (a, us')
 
--- | Change the monad underyling an applied @UniqDSMT@, i.e. transform a
--- @UniqDSMT m@ into a @UniqDSMT n@ given @m ~> n@.
-hoistUDSMT :: (forall x. m x -> n x) -> UniqDSMT m a -> UniqDSMT n a
-hoistUDSMT nt (UDSMT m) = UDSMT $ \s -> nt (m s)
-
--- | Lift a monadic action @m a@ into an @UniqDSMT m a@
-liftUDSMT :: Functor m => m a -> UniqDSMT m a
-liftUDSMT m = UDSMT $ \s -> (,s) <$> m
 
 --------------------------------------------------------------------------------
 -- MonadUniqDSM

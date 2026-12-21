@@ -12,7 +12,7 @@ module GHC.Tc.Zonk.Type (
         -- * Zonking
         -- | For a description of "zonking", see Note [What is zonking?].
         ZonkTcM,
-        zonkTopDecls, zonkTopExpr, zonkTopLExpr,
+        zonkTopDecls, zonkTopLExpr,
         zonkTopBndrs,
         zonkTyVarBindersX, zonkTyVarBinderX,
         zonkTyBndrX, zonkTyBndrsX,
@@ -638,8 +638,6 @@ zonkCoreBndrsX :: [Var] -> ZonkBndrTcM [Var]
 zonkCoreBndrsX = traverse zonkCoreBndrX
 {-# INLINE zonkCoreBndrsX #-} -- See Note [Inlining ZonkBndrT computations]
 
-zonkTopExpr :: HsExpr GhcTc -> TcM (HsExpr GhcTc)
-zonkTopExpr e = initZonkEnv DefaultFlexi $ zonkExpr e
 
 zonkTopLExpr :: LHsExpr GhcTc -> TcM (LHsExpr GhcTc)
 zonkTopLExpr e = initZonkEnv DefaultFlexi $ zonkLExpr e

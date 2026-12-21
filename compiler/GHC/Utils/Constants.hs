@@ -3,8 +3,6 @@
 module GHC.Utils.Constants
   ( debugIsOn
   , ghciSupported
-  , isWindowsHost
-  , isDarwinHost
   )
 where
 
@@ -36,16 +34,12 @@ debugIsOn = True
 debugIsOn = False
 #endif
 
-isWindowsHost :: Bool
 #if defined(mingw32_HOST_OS)
 isWindowsHost = True
 #else
-isWindowsHost = False
 #endif
 
-isDarwinHost :: Bool
 #if defined(darwin_HOST_OS)
 isDarwinHost = True
 #else
-isDarwinHost = False
 #endif

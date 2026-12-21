@@ -2,7 +2,7 @@ module GHC.Cmm.MachOp
     ( MachOp(..)
     , pprMachOp, isCommutableMachOp, isAssociativeMachOp
     , isComparisonMachOp, maybeIntComparison, machOpResultType
-    , machOpArgReps, maybeInvertComparison, isFloatComparison
+    , machOpArgReps, maybeInvertComparison
 
     -- MachOp builders
     , mo_wordAdd, mo_wordSub, mo_wordEq, mo_wordNe,mo_wordMul, mo_wordSQuot
@@ -11,10 +11,8 @@ module GHC.Cmm.MachOp
     , mo_wordULe, mo_wordUGt, mo_wordULt
     , mo_wordAnd, mo_wordOr, mo_wordXor, mo_wordNot
     , mo_wordShl, mo_wordSShr, mo_wordUShr
-    , mo_u_8To32, mo_s_8To32, mo_u_16To32, mo_s_16To32
-    , mo_u_8ToWord, mo_s_8ToWord, mo_u_16ToWord, mo_s_16ToWord
-    , mo_u_32ToWord, mo_s_32ToWord
-    , mo_32To8, mo_32To16, mo_WordTo8, mo_WordTo16, mo_WordTo32, mo_WordTo64
+    , mo_u_8ToWord, mo_u_32ToWord, mo_s_32ToWord
+    , mo_WordTo8, mo_WordTo32, mo_WordTo64
 
     -- CallishMachOp
     , CallishMachOp(..), callishMachOpHints
@@ -254,13 +252,10 @@ mo_wordAdd, mo_wordSub, mo_wordEq, mo_wordNe,mo_wordMul, mo_wordSQuot
     , mo_wordSGe, mo_wordSLe, mo_wordSGt, mo_wordSLt, mo_wordUGe
     , mo_wordULe, mo_wordUGt, mo_wordULt
     , mo_wordAnd, mo_wordOr, mo_wordXor, mo_wordNot, mo_wordShl, mo_wordSShr, mo_wordUShr
-    , mo_u_8ToWord, mo_s_8ToWord, mo_u_16ToWord, mo_s_16ToWord, mo_u_32ToWord, mo_s_32ToWord
-    , mo_WordTo8, mo_WordTo16, mo_WordTo32, mo_WordTo64
+    , mo_u_8ToWord, mo_u_32ToWord, mo_s_32ToWord
+    , mo_WordTo8, mo_WordTo32, mo_WordTo64
     :: Platform -> MachOp
 
-mo_u_8To32, mo_s_8To32, mo_u_16To32, mo_s_16To32
-    , mo_32To8, mo_32To16
-    :: MachOp
 
 mo_wordAdd      platform = MO_Add (wordWidth platform)
 mo_wordSub      platform = MO_Sub (wordWidth platform)
@@ -291,25 +286,14 @@ mo_wordShl      platform = MO_Shl (wordWidth platform)
 mo_wordSShr     platform = MO_S_Shr (wordWidth platform)
 mo_wordUShr     platform = MO_U_Shr (wordWidth platform)
 
-mo_u_8To32               = MO_UU_Conv W8 W32
-mo_s_8To32               = MO_SS_Conv W8 W32
-mo_u_16To32              = MO_UU_Conv W16 W32
-mo_s_16To32              = MO_SS_Conv W16 W32
 
 mo_u_8ToWord    platform = MO_UU_Conv W8  (wordWidth platform)
-mo_s_8ToWord    platform = MO_SS_Conv W8  (wordWidth platform)
-mo_u_16ToWord   platform = MO_UU_Conv W16 (wordWidth platform)
-mo_s_16ToWord   platform = MO_SS_Conv W16 (wordWidth platform)
 mo_s_32ToWord   platform = MO_SS_Conv W32 (wordWidth platform)
 mo_u_32ToWord   platform = MO_UU_Conv W32 (wordWidth platform)
 
 mo_WordTo8      platform = MO_UU_Conv (wordWidth platform) W8
-mo_WordTo16     platform = MO_UU_Conv (wordWidth platform) W16
 mo_WordTo32     platform = MO_UU_Conv (wordWidth platform) W32
 mo_WordTo64     platform = MO_UU_Conv (wordWidth platform) W64
-
-mo_32To8                 = MO_UU_Conv W32 W8
-mo_32To16                = MO_UU_Conv W32 W16
 
 
 -- ----------------------------------------------------------------------------
@@ -409,16 +393,6 @@ maybeIntComparison mop =
     MO_U_Lt w  -> Just w
     _ -> Nothing
 
-isFloatComparison :: MachOp -> Bool
-isFloatComparison mop =
-  case mop of
-    MO_F_Eq {} -> True
-    MO_F_Ne {} -> True
-    MO_F_Ge {} -> True
-    MO_F_Le {} -> True
-    MO_F_Gt {} -> True
-    MO_F_Lt {} -> True
-    _other     -> False
 
 -- Note [Inverting conditions]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~

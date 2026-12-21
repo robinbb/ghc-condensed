@@ -28,16 +28,10 @@
 -}
 
 module GHC.CmmToAsm.CFG.Dominators (
-   Node,Path,Edge
+   Node,Edge
   ,Graph,Rooted
-  ,idom,ipdom
-  ,domTree,pdomTree
-  ,dom,pdom
-  ,pddfs,rpddfs
-  ,fromAdj,fromEdges
-  ,toAdj,toEdges
-  ,asTree,asCGraph
-  ,parents,ancestors
+  ,idom,domTree,fromEdges
+  ,asTree
 ) where
 
 import GHC.Prelude
@@ -70,22 +64,12 @@ type CNode       = Int
 type CGraph      = IntMap IntSet
 
 type Node     = Word64
-type Path     = [Node]
 type Edge     = (Node, Node)
 type Graph    = Word64Map Word64Set
 type Rooted   = (Node, Graph)
 
 -----------------------------------------------------------------------------
 
--- | /Dominators/.
--- Complexity as for @idom@
-dom :: Rooted -> [(Node, Path)]
-dom = ancestors . domTree
-
--- | /Post-dominators/.
--- Complexity as for @idom@.
-pdom :: Rooted -> [(Node, Path)]
-pdom = ancestors . pdomTree
 
 -- | /Dominator tree/.
 -- Complexity as for @idom@.
@@ -95,13 +79,6 @@ domTree a@(r,_) =
       tg = fromEdges (fmap swap is)
   in asTree (r,tg)
 
--- | /Post-dominator tree/.
--- Complexity as for @idom@.
-pdomTree :: Rooted -> Tree Node
-pdomTree a@(r,_) =
-  let is = filter ((/=r) . fst) (ipdom a)
-      tg = fromEdges (fmap swap is)
-  in asTree (r,tg)
 
 -- | /Immediate dominators/.
 -- /O(|E|*alpha(|E|,|V|))/, where /alpha(m,n)/ is
@@ -113,20 +90,9 @@ pdomTree a@(r,_) =
 idom :: Rooted -> [(Node,Node)]
 idom rg = runST (evalS idomM =<< initEnv (pruneReach rg))
 
--- | /Immediate post-dominators/.
--- Complexity as for @idom@.
-ipdom :: Rooted -> [(Node,Node)]
-ipdom rg = runST (evalS idomM =<< initEnv (pruneReach (second predGW rg)))
 
 -----------------------------------------------------------------------------
 
--- | /Post-dominated depth-first search/.
-pddfs :: Rooted -> [Node]
-pddfs = reverse . rpddfs
-
--- | /Reverse post-dominated depth-first search/.
-rpddfs :: Rooted -> [Node]
-rpddfs = concat . levels . pdomTree
 
 -----------------------------------------------------------------------------
 
@@ -438,17 +404,10 @@ writes a xs = forM_ xs (\(i,x) -> (a.=x) i)
 (!) :: Monoid a => IntMap a -> Int -> a
 (!) g n = maybe mempty id (IM.lookup n g)
 
-fromAdj :: [(Node, [Node])] -> Graph
-fromAdj = WM.fromList . fmap (second WS.fromList)
 
 fromEdges :: [Edge] -> Graph
 fromEdges = collectW WS.union fst (WS.singleton . snd)
 
-toAdj :: Graph -> [(Node, [Node])]
-toAdj = fmap (second WS.toList) . WM.toList
-
-toEdges :: Graph -> [Edge]
-toEdges = concatMap (uncurry (fmap . (,))) . toAdj
 
 predG :: CGraph -> CGraph
 predG g = IM.unionWith IS.union (go g) g0
@@ -459,14 +418,6 @@ predG g = IM.unionWith IS.union (go g) g0
                         m
                        (IS.toList a))
 
-predGW :: Graph -> Graph
-predGW g = WM.unionWith WS.union (go g) g0
-  where g0 = fmap (const mempty) g
-        go = flip WM.foldrWithKey mempty (\i a m ->
-                foldl' (\m' p -> WM.insertWith mappend p
-                                      (WS.singleton i) m')
-                        m
-                       (WS.toList a))
 
 pruneReach :: Rooted -> Rooted
 pruneReach (r,g) = (r,g2)
@@ -478,25 +429,6 @@ pruneReach (r,g) = (r,g2)
             . filter ((`WS.member`is) . fst)
             . WM.toList $ g
 
-tip :: Tree a -> (a, [Tree a])
-tip (Node a ts) = (a, ts)
-
-parents :: Tree a -> [(a, a)]
-parents (Node i xs) = p i xs
-        ++ concatMap parents xs
-  where p i' = fmap (flip (,) i' . rootLabel)
-
-ancestors :: Tree a -> [(a, [a])]
-ancestors = go []
-  where go acc (Node i xs)
-          = let acc' = i:acc
-            in p acc' xs ++ concatMap (go acc') xs
-        p is = fmap (flip (,) is . rootLabel)
-
-asCGraph :: Tree Node -> Rooted
-asCGraph t@(Node a _) = let g = go t in (a, fromAdj g)
-  where go (Node a' ts) = let as = (fst . unzip . fmap tip) ts
-                          in (a', as) : concatMap go ts
 
 asTree :: Rooted -> Tree Node
 asTree (r,g) = let go a = Node a (fmap go ((WS.toList . f) a))

@@ -10,7 +10,7 @@
 
 module GHC.Utils.Error (
         -- * Basic types
-        Validity'(..), Validity, andValid, allValid, getInvalids,
+        Validity'(..), andValid, allValid, getInvalids,
         Severity(..),
 
         -- * Messages
@@ -39,15 +39,13 @@ module GHC.Utils.Error (
 
         mkPlainError,
         mkPlainDiagnostic,
-        mkDecoratedError,
-        mkDecoratedDiagnostic,
         noHints,
 
         -- * Utilities
         getCaretDiagnostic,
 
         -- * Issuing messages during compilation
-        putMsg, printInfoForUser, printOutputForUser,
+        putMsg, printOutputForUser,
         logInfo, logOutput,
         fatalErrorMsg,
         compilationProgressMsg,
@@ -238,8 +236,6 @@ data Validity' a
   | NotValid a   -- ^ A problem, and some indication of why
   deriving Functor
 
--- | Monomorphic version of @Validity'@ specialised for 'SDoc's.
-type Validity = Validity' SDoc
 
 andValid :: Validity' a -> Validity' a -> Validity' a
 andValid IsValid v = v
@@ -484,9 +480,6 @@ debugTraceMsg logger val msg =
 putMsg :: Logger -> SDoc -> IO ()
 putMsg logger msg = logInfo logger (withPprStyle defaultUserStyle msg)
 
-printInfoForUser :: Logger -> NamePprCtx -> SDoc -> IO ()
-printInfoForUser logger name_ppr_ctx msg
-  = logInfo logger (withUserStyle name_ppr_ctx AllTheWay msg)
 
 printOutputForUser :: Logger -> NamePprCtx -> SDoc -> IO ()
 printOutputForUser logger name_ppr_ctx msg

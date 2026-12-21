@@ -11,7 +11,7 @@ module GHC.Core.Predicate (
   -- Equality predicates
   EqRel(..), eqRelRole,
   isEqPred, isReprEqPred, isEqClassPred, isCoVarType,
-  getEqPredTys, getEqPredTys_maybe, getEqPredRole,
+  getEqPredTys, getEqPredTys_maybe,
   predTypeEqRel, pprPredType,
   mkNomEqPred, mkReprEqPred, mkEqPred, mkEqPredRole,
 
@@ -22,7 +22,7 @@ module GHC.Core.Predicate (
   classMethodTy, classMethodInstTy,
 
   -- Implicit parameters
-  couldBeIPLike, mightMentionIP, isIPTyCon, isIPClass, decomposeIPPred,
+  couldBeIPLike, mightMentionIP, isIPClass, decomposeIPPred,
   isCallStackTy, isCallStackPred, isCallStackPredTy,
   isExceptionContextPred, isExceptionContextTy,
   isIPPred_maybe,
@@ -380,9 +380,6 @@ getEqPredTys_maybe ty
         | tc `hasKey` eqReprPrimTyConKey -> Just (Representational, ty1, ty2)
       _ -> Nothing
 
-getEqPredRole :: PredType -> Role
--- Precondition: the PredType is (s ~#N t) or (s ~#R t)
-getEqPredRole ty = eqRelRole (predTypeEqRel ty)
 
 -- | Get the equality relation relevant for a pred type
 -- Returns NomEq for dictionary predicates, etc
@@ -410,9 +407,6 @@ pprPredType pred'
 
 -- --------------------- Nomal implicit-parameter predicates ---------------
 
-isIPTyCon :: TyCon -> Bool
-isIPTyCon tc = tc `hasKey` ipClassKey
-  -- Class and its corresponding TyCon have the same Unique
 
 isIPClass :: Class -> Bool
 isIPClass cls = cls `hasKey` ipClassKey
@@ -803,4 +797,3 @@ eqCanEqLHS (TyVarLHS tv1) (TyVarLHS tv2) = tv1 == tv2
 eqCanEqLHS (TyFamLHS fam_tc1 fam_args1) (TyFamLHS fam_tc2 fam_args2)
   = tcEqTyConApps fam_tc1 fam_args1 fam_tc2 fam_args2
 eqCanEqLHS _ _ = False
-

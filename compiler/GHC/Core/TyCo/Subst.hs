@@ -5,7 +5,6 @@ Type and Coercion - friends' interface
 -}
 
 
-
 -- | Substitution into types and coercions.
 module GHC.Core.TyCo.Subst
   (
@@ -15,8 +14,8 @@ module GHC.Core.TyCo.Subst
 
         emptyIdSubstEnv, emptyTvSubstEnv, emptyCvSubstEnv, composeTCvSubst,
         emptySubst, mkEmptySubst, isEmptyTvSubst, isEmptyTCvSubst, isEmptySubst,
-        mkSubst, mkTCvSubst, mkTvSubst, mkCvSubst, mkIdSubst,
-        getTvSubstEnv, getIdSubstEnv,
+        mkSubst, mkTCvSubst, mkTvSubst, mkCvSubst,
+        getTvSubstEnv,
         getCvSubstEnv, substInScopeSet, setInScope, getSubstRangeTyCoFVs,
         isInScope, elemSubst, notElemSubst, zapSubst,
         extendSubstInScope, extendSubstInScopeList, extendSubstInScopeSet,
@@ -282,8 +281,6 @@ mkSubst = Subst
 mkTCvSubst :: InScopeSet -> TvSubstEnv -> CvSubstEnv -> Subst
 mkTCvSubst in_scope tvs cvs = Subst in_scope emptyIdSubstEnv tvs cvs
 
-mkIdSubst :: InScopeSet -> IdSubstEnv -> Subst
-mkIdSubst in_scope ids = Subst in_scope ids emptyTvSubstEnv emptyCvSubstEnv
 
 mkTvSubst :: InScopeSet -> TvSubstEnv -> Subst
 -- ^ Make a TCvSubst with specified tyvar subst and empty covar subst
@@ -293,8 +290,6 @@ mkCvSubst :: InScopeSet -> CvSubstEnv -> Subst
 -- ^ Make a TCvSubst with specified covar subst and empty tyvar subst
 mkCvSubst in_scope cenv = Subst in_scope emptyIdSubstEnv emptyTvSubstEnv cenv
 
-getIdSubstEnv :: Subst -> IdSubstEnv
-getIdSubstEnv (Subst _ ids _ _) = ids
 
 getTvSubstEnv :: Subst -> TvSubstEnv
 getTvSubstEnv (Subst _ _ tenv _) = tenv

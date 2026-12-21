@@ -13,7 +13,7 @@
 
 module GHC.Data.Unboxed (
   MaybeUB(JustUB, NothingUB),
-  fmapMaybeUB, fromMaybeUB, apMaybeUB, maybeUB,
+  fmapMaybeUB,
   traverseMaybeUB
   ) where
 
@@ -40,21 +40,11 @@ pattern NothingUB = MaybeUB (# (# #) | #)
 
 {-# COMPLETE NothingUB, JustUB #-}
 
-fromMaybeUB :: a -> MaybeUB a -> a
-fromMaybeUB d NothingUB = d
-fromMaybeUB _ (JustUB x) = x
-
-apMaybeUB :: MaybeUB (a -> b) -> MaybeUB a -> MaybeUB b
-apMaybeUB (JustUB f) (JustUB x) = JustUB (f x)
-apMaybeUB _ _ = NothingUB
 
 fmapMaybeUB :: (a -> b) -> MaybeUB a -> MaybeUB b
 fmapMaybeUB _f NothingUB = NothingUB
 fmapMaybeUB f (JustUB x) = JustUB $ f x
 
-maybeUB :: b -> (a -> b) -> MaybeUB a -> b
-maybeUB _def f (JustUB x) = f x
-maybeUB def _f NothingUB = def
 
 toMaybe :: MaybeUB a -> Maybe a
 toMaybe NothingUB = Nothing

@@ -3,7 +3,6 @@ module GHC.Types.Name.Cache
   ( NameCache (..)
   , newNameCache
   , newNameCacheWith
-  , initNameCache
   , takeUniqFromNameCache
   , updateNameCache'
   , updateNameCache
@@ -164,9 +163,6 @@ newNameCacheWith ut nc = NameCache (uniqueTag ut) <$> newMVar nc
 -- | This takes a tag for uniques to be generated and the list of knownKeyNames
 -- These must be initialized properly to ensure that names generated from this
 -- NameCache do not conflict with known key names.
-{-# DEPRECATED initNameCache "Use `newNameCache` or `newNameCacheWith` instead" #-}
-initNameCache :: UniqueTag -> [Name] -> IO NameCache
-initNameCache c names = newNameCacheWith c (initOrigNames names)
 
 initOrigNames :: [Name] -> OrigNameCache
 initOrigNames names = foldl' extendOrigNameCache' emptyModuleEnv names

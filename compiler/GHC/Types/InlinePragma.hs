@@ -33,7 +33,6 @@ module GHC.Types.InlinePragma
     -- *** Queries
   , isAnyInlinePragma
   , isDefaultInlinePragma
-  , isInlinablePragma
   , isInlinePragma
   , isNoInlinePragma
   , isOpaquePragma
@@ -41,8 +40,6 @@ module GHC.Types.InlinePragma
   , setInlinePragmaSource
   , setInlinePragmaSaturation
   , setInlinePragmaActivation
-  , setInlinePragmaSpec
-  , setInlinePragmaRuleMatchInfo
     -- *** GHC pass conversions
   , tcInlinePragma
     -- *** Pretty-printing
@@ -95,7 +92,7 @@ module GHC.Types.InlinePragma
     -- *** Queries
   , isActiveInPhase
   , latestPhase, earliestPhase
-  , laterThanPhase, nextPhase
+  , nextPhase
   ) where
 
 import GHC.Prelude
@@ -116,9 +113,7 @@ import Language.Haskell.Syntax.Extension
 -- infixl so you can say (prag `set` a `set` b)
 infixl 1 `setInlinePragmaActivation`,
          `setInlinePragmaSaturation`,
-         `setInlinePragmaRuleMatchInfo`,
-         `setInlinePragmaSource`,
-         `setInlinePragmaSpec`
+         `setInlinePragmaSource`
 
 -- | The arity /at which to/ inline a function.
 -- This may differ from the function's syntactic arity.
@@ -275,9 +270,6 @@ setInlinePragmaActivation ::
   InlinePragma (GhcPass p) -> ActivationGhc -> InlinePragma (GhcPass p)
 setInlinePragmaActivation prag activation = prag { inl_act = activation }
 
-setInlinePragmaRuleMatchInfo ::
-  InlinePragma (GhcPass p) -> RuleMatchInfo -> InlinePragma (GhcPass p)
-setInlinePragmaRuleMatchInfo prag info = prag { inl_rule = info }
 
 setInlinePragmaSaturation :: forall p q. (IsPass p, XInlinePragma (GhcPass q) ~ XInlinePragmaGhc)
   => InlinePragma (GhcPass p) -> InlineSaturation -> InlinePragma (GhcPass q)
@@ -286,9 +278,6 @@ setInlinePragmaSaturation prag sat =
          , inl_act = inl_act prag
          }
 
-setInlinePragmaSpec ::
-  InlinePragma (GhcPass p) -> InlineSpec -> InlinePragma (GhcPass p)
-setInlinePragmaSpec prag spec = prag { inl_inline = spec }
 
 tcInlinePragma :: InlinePragma GhcRn -> InlinePragma GhcTc
 tcInlinePragma prag@(InlinePragma { inl_ext = src }) =
@@ -427,16 +416,6 @@ latestPhase InitialPhase p2           = p2
 latestPhase FinalPhase   _            = FinalPhase
 latestPhase p1           InitialPhase = p1
 latestPhase _            FinalPhase   = FinalPhase
-
--- | @p1 `laterThanOrEqualPhase` p2@ computes whether @p1@ happens (strictly)
--- after @p2@.
-laterThanPhase :: CompilerPhase -> CompilerPhase -> Bool
-p1 `laterThanPhase` p2 = toNum p1 < toNum p2
-  where
-    toNum :: CompilerPhase -> Int
-    toNum InitialPhase = maxBound
-    toNum (Phase i)    = i
-    toNum FinalPhase   = minBound
 
 isActiveInPhase :: CompilerPhase -> ActivationGhc -> Bool
 isActiveInPhase InitialPhase act = activeInInitialPhase act

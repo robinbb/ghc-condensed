@@ -17,10 +17,10 @@ Printing of Core syntax
 
 module GHC.Core.Ppr (
         pprCoreExpr, pprParendExpr,
-        pprCoreBinding, pprCoreBindings, pprCoreAlt,
-        pprCoreBindingWithSize, pprCoreBindingsWithSize,
+        pprCoreBindings, pprCoreAlt,
+        pprCoreBindingsWithSize,
         sortCoreBindingsForDump,
-        pprCoreBinder, pprCoreBinders, pprId, pprIds,
+        pprCoreBinder, pprCoreBinders,
         pprRule, pprRules, pprOptCo,
         pprOcc, pprOccWithTick
     ) where
@@ -67,18 +67,14 @@ import qualified Data.ByteString.Short as SBS
 -}
 
 pprCoreBindings :: OutputableBndr b => [Bind b] -> SDoc
-pprCoreBinding  :: OutputableBndr b => Bind b  -> SDoc
 pprCoreExpr     :: OutputableBndr b => Expr b  -> SDoc
 pprParendExpr   :: OutputableBndr b => Expr b  -> SDoc
 
 pprCoreBindings = pprTopBinds noAnn
-pprCoreBinding  = pprTopBind noAnn
 
 pprCoreBindingsWithSize :: [CoreBind] -> SDoc
-pprCoreBindingWithSize  :: CoreBind  -> SDoc
 
 pprCoreBindingsWithSize = pprTopBinds sizeAnn
-pprCoreBindingWithSize = pprTopBind sizeAnn
 
 {- Note [Stable Core dump order]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -598,12 +594,6 @@ pprKindedTyVarBndr :: TyVar -> SDoc
 pprKindedTyVarBndr tyvar
   = text "@" <> pprTyVar tyvar
 
--- pprId x prints x :: ty
-pprId :: Id -> SDoc
-pprId x = ppr x <+> dcolon <+> ppr (idType x)
-
-pprIds :: [Id] -> SDoc
-pprIds xs = sep (map pprId xs)
 
 -- pprIdBndr does *not* print the type
 -- When printing any Id binder in debug mode, we print its inline pragma and one-shot-ness

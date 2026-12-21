@@ -32,13 +32,11 @@ module GHC.Unit.Home.PackageTable
 
     -- * Extending the HPT
   , addHomeModInfoToHpt
-  , addHomeModInfosToHpt
 
     -- * Restrict the HPT
   , restrictHpt
 
     -- * Queries about home modules
-  , hptCompleteSigs
   , hptAllInstances
   , hptAllFamInstances
   , hptAllAnnotations
@@ -50,9 +48,6 @@ module GHC.Unit.Home.PackageTable
     -- ** Memory dangerous queries
   , concatHpt
 
-    -- * Utilities
-  , pprHPT
-
     -- * Internals
     --
     -- | These provide access to the internals of the HomePackageTable to
@@ -63,13 +58,11 @@ module GHC.Unit.Home.PackageTable
     -- In GHC itself these should be avoided, and other uses should justify why
     -- it is not sufficient to go through the intended insert-only API.
   , hptInternalTableRef
-  , hptInternalTableFromRef
 
     -- * Legacy API
     --
     -- | This API is deprecated and meant to be removed.
   , addToHpt
-  , addListToHpt
   ) where
 
 import GHC.Prelude
@@ -81,14 +74,12 @@ import qualified Data.Set as Set
 import GHC.Core.FamInstEnv
 import GHC.Core.InstEnv
 import GHC.Types.Annotations
-import GHC.Types.CompleteMatch
 import GHC.Types.Unique.DFM
 import GHC.Unit.Home.ModInfo
 import GHC.Unit.Module
 import GHC.Unit.Module.Deps
 import GHC.Unit.Module.ModDetails
 import GHC.Unit.Module.ModIface
-import GHC.Utils.Outputable
 import GHC.Types.Unique (getUnique, getKey)
 import qualified GHC.Data.Word64Set as W64
 
@@ -163,9 +154,6 @@ addToHpt HPT{table=hptr} mn hmi = do
   -- If the key already existed in the map, this insertion is overwriting
   -- the HMI of a previously loaded module (likely in rehydration).
 
--- | 'addHomeModInfoToHpt' for multiple module infos.
-addHomeModInfosToHpt :: HomePackageTable -> [HomeModInfo] -> IO ()
-addHomeModInfosToHpt hpt = mapM_ (flip addHomeModInfoToHpt hpt)
 
 -- | Thin each HPT variable to only contain keys from the given dependencies.
 -- This is used at the end of upsweep to make sure that only completely successfully loaded
@@ -181,19 +169,11 @@ restrictHpt HPT{table=hptr} hmis =
       hmi_mod hmi = moduleName (mi_module (hm_iface hmi))
   in atomicModifyIORef' hptr (\hpt -> (udfmRestrictKeysSet hpt (W64.fromList key_set), ()))
 
-{-# DEPRECATED addListToHpt "Deprecated in favour of 'addHomeModInfosToHpt', as the module at which a 'HomeModInfo' is inserted should always be derived from the 'HomeModInfo' itself." #-}
--- After deprecation cycle, remove.
-addListToHpt :: HomePackageTable -> [(ModuleName, HomeModInfo)] -> IO ()
-addListToHpt hpt = mapM_ (uncurry (addToHpt hpt))
 
 ----------------------------------------------------------------------------------
 ---- * Queries
 ----------------------------------------------------------------------------------
 
--- | Get all 'CompleteMatches' (arising from COMPLETE pragmas) present in all
--- modules from this unit's HPT.
-hptCompleteSigs :: HomePackageTable -> IO CompleteMatches
-hptCompleteSigs = concatHpt (md_complete_matches . hm_details)
 
 -- | Find all the instance declarations (of classes and families) from this Home Package Table
 hptAllInstances :: HomePackageTable -> IO (InstEnv, [FamInst])
@@ -248,21 +228,6 @@ hptCollectHomeModInfo HPT{table} = do
 -- * Utilities
 --------------------------------------------------------------------------------
 
--- | Pretty print a 'HomePackageTable'.
---
--- Make sure you really do need to print the whole HPT before infusing too much
--- code with IO.
---
--- For instance, in the HUG, it suffices to print the unit-keys present in the
--- unit map in failed lookups.
-pprHPT :: HomePackageTable -> IO SDoc
--- A bit arbitrary for now
-pprHPT HPT{table=hptr} = do
-  hpt <- readIORef hptr
-  return $!
-    pprUDFM hpt $ \hms ->
-      vcat [ ppr (mi_module (hm_iface hm))
-           | hm <- hms ]
 
 ----------------------------------------------------------------------------------
 -- THE TYPE OF FOOTGUNS WE DON'T WANT TO EXPOSE
@@ -310,12 +275,3 @@ concatHpt f HPT{table} = do
 -- Use with care.
 hptInternalTableRef :: HomePackageTable -> IORef (DModuleNameEnv HomeModInfo)
 hptInternalTableRef = table
-
--- | Construct a HomePackageTable from the IORef.
--- Use with care, only if you can really justify going around the intended insert-only API.
-hptInternalTableFromRef :: IORef (DModuleNameEnv HomeModInfo) -> IO HomePackageTable
-hptInternalTableFromRef ref = do
-  return HPT {
-    table = ref
-  }
-

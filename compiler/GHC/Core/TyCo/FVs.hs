@@ -1,12 +1,8 @@
 {-# LANGUAGE MultiWayIf #-}
 
 module GHC.Core.TyCo.FVs
-  (     -- Shallow
-        shallowTyCoVarsOfType, shallowTyCoVarsOfTypes,
-
-        -- Deep
+  (     -- Deep
         tyCoVarsOfType, tyCoVarsOfTypes, tyCoVarsOfTypesList,
-        tyCoVarsOfThings,
         tyCoVarsOfCo, tyCoVarsOfCos, tyCoVarsOfMCo,
         tyCoVarsOfTyVarEnv, tyCoVarsOfCoVarEnv, tyCoVarsOfQuant,
         deepTcvFolder, deepTypeFV, deepTypesFV, deepCoFV,
@@ -28,7 +24,7 @@ module GHC.Core.TyCo.FVs
         univCoDepsDeepCoVars, univCoDepsHasHoles,
 
         -- Selective
-        someTyCoVarsOfType, someTyCoVarsOfTypes,
+        someTyCoVarsOfTypes,
 
         -- CoVars only
         coVarsOfType, coVarsOfTypes,
@@ -47,7 +43,7 @@ module GHC.Core.TyCo.FVs
 
         -- Any and No Free vars
         anyFreeVarsOfType, anyFreeVarsOfTypes, anyFreeVarsOfCo,
-        noFreeVarsOfType, noFreeVarsOfTypes, noFreeVarsOfCo,
+        noFreeVarsOfType, noFreeVarsOfTypes,
 
         -- * Free type constructors
         tyConsOfType, tyConsOfTypes,
@@ -236,11 +232,6 @@ tyCoVarsOfMCo (MCo co) = tyCoVarsOfCo co
 tyCoVarsOfCos :: [Coercion] -> TyCoVarSet
 tyCoVarsOfCos cos' = runTyCoVars (deepCosFV cos')
 
-tyCoVarsOfThings :: Foldable t => (a -> Type) -> t a -> TyCoVarSet
--- Works over a collection of things from which we can extract a type
--- See Note [Computing deep free variables]
-tyCoVarsOfThings get_ty things
-  = runTyCoVars $ mapUnionFV (deepTypeFV . get_ty) things
 
 -- | Returns free variables of types, including kind variables as
 -- a non-deterministic set. For type synonyms it does /not/ expand the
@@ -310,43 +301,6 @@ deepUnitFV fvs_of_type
                                            `extendVarSet` v
                     -- Left-to-right: add the kind variables to the
                     --                accumulator before v itself
-
-{- *********************************************************************
-*                                                                      *
-          Shallow free variables
-          See Note [Shallow and deep free variables]
-*                                                                      *
-********************************************************************* -}
-
-shallowTyCoVarsOfType :: Type -> TyCoVarSet
--- See Note [Shallow and deep free variables]
-shallowTyCoVarsOfType ty = runTyCoVars (shallowTypeFV ty)
-
-shallowTyCoVarsOfTypes :: [Type] -> TyCoVarSet
-shallowTyCoVarsOfTypes tys = runTyCoVars (shallowTypesFV tys)
-
-shallowTypeFV  :: Type       -> TyCoFV
-shallowTypesFV :: [Type]     -> TyCoFV
-(shallowTypeFV, shallowTypesFV, _, _)
-   = foldTyCo shallowTcvFolder
-
-shallowTcvFolder :: TyCoFolder TyCoFV
-shallowTcvFolder = TyCoFolder { tcf_view = noView  -- See Note [Free vars and synonyms]
-                              , tcf_tyvar = do_tcv, tcf_covar = do_tcv
-                              , tcf_hole  = do_hole, tcf_lit = const mempty
-                              , tcf_tycobinder = addBndrFV }
-  where
-    do_tcv = shallowUnitFV
-    do_hole _  = mempty   -- Ignore coercion holes
-
-shallowUnitFV :: TyCoVar -> TyCoFV
-shallowUnitFV v
-  = MkFV (\bvs -> EndoOS (do_it bvs))
-  where
-    do_it bvs acc | v `elemVarSet` bvs = acc
-                  | v `elemVarSet` acc = acc
-                  | otherwise          = acc `extendVarSet` v
-
 
 {- *********************************************************************
 *                                                                      *
@@ -612,9 +566,6 @@ deepDetUnitFV fvs_of_type
 *                                                                      *
 ********************************************************************* -}
 
-someTyCoVarsOfType :: (TyCoVar -> Bool) -> Type -> [TyCoVar]
-someTyCoVarsOfType interesting
-  = runFVSelectiveList interesting . shallowSelTypeFV
 
 someTyCoVarsOfTypes :: (TyCoVar -> Bool) -> [Type] -> [TyCoVar]
 someTyCoVarsOfTypes interesting
@@ -627,7 +578,7 @@ shallowSelTypeFV :: Type -> SelectiveDFV
 
 selectiveTcvFolder :: TyCoFolder SelectiveDFV
 -- This one takes an `InterestingVarFun`, and returns shallow free vars
--- See `shallowTcvFolder` for the general pattern
+-- See `deepTcvFolder` for the general pattern
 selectiveTcvFolder
   = TyCoFolder { tcf_view  = noView  -- See Note [Free vars and synonyms]
                , tcf_tyvar = shallowSelUnitFV, tcf_covar = shallowSelUnitFV
@@ -938,7 +889,6 @@ almost_devoid_co_var_of_types (ty:tys) cv
   && almost_devoid_co_var_of_types tys cv
 
 
-
 {-
 %************************************************************************
 %*                                                                      *
@@ -1080,7 +1030,6 @@ inj_vars_of_type look_under_tfs = go
       = mapUnionFV go tys
 
 
-
 {- *********************************************************************
 *                                                                      *
                  Invisible vars
@@ -1194,8 +1143,6 @@ noFreeVarsOfType ty = not $ runAny (const True) (afv_type ty)
 noFreeVarsOfTypes :: [Type] -> Bool
 noFreeVarsOfTypes tys = not $ runAny (const True) (afv_types tys)
 
-noFreeVarsOfCo :: Coercion -> Bool
-noFreeVarsOfCo co = not $ runAny (const True) (afv_co co)
 
 {-
 ************************************************************************

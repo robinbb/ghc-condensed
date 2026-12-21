@@ -4,7 +4,6 @@ module GHC.Cmm.Dataflow.Graph
     , Graph'(..)
     , NonLocal(..)
     , addBlock
-    , bodyList
     , bodyToBlockList
     , emptyBody
     , labelsDefined
@@ -46,8 +45,6 @@ instance NonLocal n => NonLocal (Block n) where
 emptyBody :: Body' LabelMap block n
 emptyBody = mapEmpty
 
-bodyList :: Body' LabelMap block n -> [(Label,block n C C)]
-bodyList body = mapToList body
 
 bodyToBlockList :: Body LabelMap n -> [Block n C C]
 bodyToBlockList body = mapElems body

@@ -14,7 +14,6 @@
 module GHC.Hs.Dump (
         -- * Dumping ASTs
         showAstData,
-        showAstDataFull,
         BlankSrcSpan(..),
         BlankEpAnnotations(..),
     ) where
@@ -49,9 +48,6 @@ data BlankSrcSpan = BlankSrcSpan | BlankSrcSpanFile | NoBlankSrcSpan
 data BlankEpAnnotations = BlankEpAnnotations | NoBlankEpAnnotations
                   deriving (Eq,Show)
 
--- | Show the full AST as the compiler sees it.
-showAstDataFull :: Data a => a -> SDoc
-showAstDataFull = showAstData NoBlankSrcSpan NoBlankEpAnnotations
 
 -- | Show a GHC syntax tree. This parameterised because it is also used for
 -- comparing ASTs in ppr roundtripping tests, where the SrcSpan's are blanked
@@ -453,7 +449,6 @@ ext1 :: (Data a, Typeable t)
      -> (forall d. Data d => c (t d))
      -> c a
 ext1 def ext = maybe def id (dataCast1 ext)
-
 
 
 -- | Flexible type extension

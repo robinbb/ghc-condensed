@@ -47,7 +47,6 @@ module GHC.Unit.External.Index (
   initUnitIndexCache,
   readUnitIndex,
   modifyUnitIndexCache,
-  clearUnitIndexCache,
   cacheExternalUnitDatabase,
   readExternalUnitDatabases,
   readExternalUnitDatabase,
@@ -56,7 +55,6 @@ module GHC.Unit.External.Index (
   emptyUnitIndex,
   wiringMap,
   unwiringMap,
-  globalUnits,
   externalUnitDatabases,
   setWireMap,
   wireMapExists,
@@ -142,9 +140,6 @@ modifyUnitIndexCache :: UnitIndexCache -> (UnitIndex -> UnitIndex) -> IO ()
 modifyUnitIndexCache uic f =
   IORef.modifyIORef' (uic_index uic) f
 
-clearUnitIndexCache :: UnitIndexCache -> IO ()
-clearUnitIndexCache uic =
-  modifyUnitIndexCache uic (const emptyUnitIndex)
 
 cacheExternalUnitDatabase :: UnitIndexCache -> UnitDatabase UnitId -> IO ()
 cacheExternalUnitDatabase uic db =
@@ -211,16 +206,6 @@ unwiringMap = ui_unwireMap
 externalUnitDatabases :: UnitIndex -> ExternalUnitDatabases UnitId
 externalUnitDatabases = ui_externalUnitDatabases
 
--- | Access the global map of fully-resolved 'UnitInfo's.
---
--- A 'UnitInfo' is fully-resolved, if its dependencies were updated to reference the
--- wired-in packages (e.g., 'wiringMap') and the wired-in packages are updated.
--- Further, the 'UnitInfo' is based on the 'ExternalUnitDatabases' results, resolving
--- variables such as @${pkgroot}@ in paths.
---
--- See Note [Sharing 'UnitInfo's across the 'UnitEnv'] for why this is helpful.
-globalUnits :: UnitIndex -> GlobalUnitInfoMap
-globalUnits = ui_unitInfoMap
 
 emptyUnitIndex :: UnitIndex
 emptyUnitIndex = UnitIndex

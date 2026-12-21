@@ -53,7 +53,7 @@
 {-# OPTIONS_GHC -funbox-strict-fields #-}
 
 module GHC.Parser.Lexer (
-   Token(..), lexer, lexerDbg,
+   Token(..), lexer,
    ParserOpts(..), mkParserOpts,
    PState (..), initParserState, initPragState,
    P(..), ParseResult(POk, PFailed),
@@ -75,7 +75,6 @@ module GHC.Parser.Lexer (
    getEofPos,
    commentToAnnotation,
    HdkComment(..),
-   warnopt,
    addPsMessage
   ) where
 
@@ -91,7 +90,6 @@ import Data.List.NonEmpty ( NonEmpty(..) )
 import qualified Data.List.NonEmpty as NE
 import Data.Maybe
 import Data.Word
-import Debug.Trace (trace)
 
 import GHC.Data.EnumSet as EnumSet
 
@@ -132,7 +130,6 @@ import Language.Haskell.Syntax.Text
 import GHC.Parser.CharClass
 
 import GHC.Parser.Annotation
-import GHC.Driver.Flags
 import GHC.Parser.Errors.Basic
 import GHC.Parser.Errors.Types
 import GHC.Parser.Errors.Ppr ()
@@ -2290,10 +2287,6 @@ pattern PFailed s = PR (# | s #)
 
 {-# COMPLETE POk, PFailed #-}
 
--- | Test whether a 'WarningFlag' is set
-warnopt :: WarningFlag -> ParserOpts -> Bool
-warnopt f options = f `EnumSet.member` pWarningFlags options
-
 -- | Parser options.
 --
 -- See 'mkParserOpts' to construct this.
@@ -2302,9 +2295,6 @@ data ParserOpts = ParserOpts
   , pDiagOpts       :: !DiagOpts
     -- ^ Options to construct diagnostic messages.
   }
-
-pWarningFlags :: ParserOpts -> EnumSet WarningFlag
-pWarningFlags opts = diag_warning_flags (pDiagOpts opts)
 
 -- | Haddock comment as produced by the lexer. These are accumulated in 'PState'
 -- and then processed in "GHC.Parser.PostProcess.Haddock". The location of the
@@ -2885,7 +2875,7 @@ lexError e = do
 -- This is the top-level function: called from the parser each time a
 -- new token is to be read from the input.
 
-lexer, lexerDbg :: Bool -> (Located Token -> P a) -> P a
+lexer :: Bool -> (Located Token -> P a) -> P a
 
 lexer queueComments cont = do
   (L span' tok) <- lexToken
@@ -2894,11 +2884,6 @@ lexer queueComments cont = do
   if (queueComments && isComment tok)
     then queueComment (L (psRealSpan span') tok) >> lexer queueComments cont
     else cont (L (mkSrcSpanPs span') tok)
-
--- Use this instead of 'lexer' in GHC.Parser to dump the tokens for debugging.
-lexerDbg queueComments cont = lexer queueComments contDbg
-  where
-    contDbg tok = trace ("token: " ++ show (unLoc tok)) (cont tok)
 
 #ifdef MIN_TOOL_VERSION_alex
 #if !MIN_TOOL_VERSION_alex(3,5,2)

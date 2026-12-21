@@ -109,7 +109,7 @@ module GHC.StgToCmm.Ticky (
   tickyKnownCallTooFewArgs, tickyKnownCallExact, tickyKnownCallExtraArgs,
   tickySlowCall, tickySlowCallPat,
 
-  tickyTagged, tickyUntagged, tickyTagSkip
+  tickyTagged, tickyTagSkip
   ) where
 
 import GHC.Prelude
@@ -681,7 +681,6 @@ tickyDynAlloc mb_id rep lf = ifTicky $ do
      | otherwise      -> panic "How is this heap object not a con, thunk, or fun?"
 
 
-
 tickyAllocHeap ::
   Bool -> -- is this a genuine allocation? As opposed to
           -- GHC.StgToCmm.Layout.adjustHpBackwards
@@ -754,11 +753,6 @@ tickyStackCheck = ifTicky $ bumpTickyCounter (fsLit "STK_CHK_ctr")
 tickyTagged :: FCode ()
 tickyTagged         = ifTickyTag $ bumpTickyCounter (fsLit "TAG_TAGGED_pred")
 
--- | Pass a boolean expr indicating if tag was present.
-tickyUntagged :: CmmExpr -> FCode ()
-tickyUntagged e     = do
-    ifTickyTag $ bumpTickyCounter (fsLit "TAG_UNTAGGED_pred")
-    ifTickyTag $ bumpTickyCounterByE (fsLit "TAG_UNTAGGED_miss") e
 
 -- | Called when for `case v of ...` we can avoid entering v based on
 -- tag inference information.

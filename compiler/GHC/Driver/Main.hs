@@ -55,7 +55,6 @@ module GHC.Driver.Main
     , hscCompileCmmFile
     , hscGenHardCode
 
-    , hscInteractive
     , mkCgInteractiveGuts
     , CgInteractiveGuts
     , generateAndWriteByteCodeLinkable
@@ -84,7 +83,7 @@ module GHC.Driver.Main
     , hscGetModuleInterface
     , hscRnImportDecls
     , hscTcRnLookupRdrName
-    , hscStmt, hscParseStmtWithLocation, hscStmtWithLocation, hscParsedStmt
+    , hscParseStmtWithLocation, hscParsedStmt
     , hscParseDeclsWithLocation, hscParsedDecls
     , hscParseModuleWithLocation
     , hscTcExpr, TcRnExprMode(..), hscImport, hscKcType
@@ -105,7 +104,6 @@ module GHC.Driver.Main
     , dumpIfaceStats
     , ioMsgMaybe
     , showModuleIndex
-    , writeInterfaceOnlyMode
     , genModDetails
     ) where
 

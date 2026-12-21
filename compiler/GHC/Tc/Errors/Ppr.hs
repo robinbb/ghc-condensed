@@ -11,7 +11,6 @@ module GHC.Tc.Errors.Ppr
   , pprScopeError
   , pprHsCtxt
   --
-  , tidySkolemInfo
   , tidySkolemInfoAnon
   --
   , pprHsDocContext
@@ -5535,9 +5534,6 @@ message for constraints that originate in generated code.
 *                                                                      *
 **********************************************************************-}
 
-
-tidySkolemInfo :: TidyEnv -> SkolemInfo -> SkolemInfo
-tidySkolemInfo env (SkolemInfo u sk_anon) = SkolemInfo u (tidySkolemInfoAnon env sk_anon)
 
 ----------------
 tidySkolemInfoAnon :: TidyEnv -> SkolemInfoAnon -> SkolemInfoAnon

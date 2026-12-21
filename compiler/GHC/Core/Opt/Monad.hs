@@ -58,7 +58,7 @@ import GHC.Utils.Outputable as Outputable
 import GHC.Utils.Logger
 import GHC.Utils.Monad
 
-import GHC.Data.IOEnv hiding     ( liftIO, failM, failWithM )
+import GHC.Data.IOEnv hiding     ( liftIO, failM )
 import qualified GHC.Data.IOEnv  as IOEnv
 
 import GHC.Runtime.Context ( InteractiveContext )

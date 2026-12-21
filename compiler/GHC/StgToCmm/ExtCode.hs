@@ -29,7 +29,7 @@ module GHC.StgToCmm.ExtCode (
 
         code,
         emit, emitLabel, emitAssign, emitStore,
-        getCode, getCodeR, getCodeScoped,
+        getCode, getCodeScoped,
         emitOutOfLine,
         withUpdFrameOff, getUpdFrameOff,
         getProfile, getPlatform, getContext
@@ -245,10 +245,6 @@ getCode (EC ec) = EC $ \c e s -> do
   ((s',_), gr) <- F.getCodeR (ec c e s)
   return (s', gr)
 
-getCodeR :: CmmParse a -> CmmParse (a, CmmAGraph)
-getCodeR (EC ec) = EC $ \c e s -> do
-  ((s', r), gr) <- F.getCodeR (ec c e s)
-  return (s', (r,gr))
 
 getCodeScoped :: CmmParse a -> CmmParse (a, CmmAGraphScoped)
 getCodeScoped (EC ec) = EC $ \c e s -> do

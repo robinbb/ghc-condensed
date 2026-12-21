@@ -9,10 +9,6 @@ module GHC.Data.Graph.Directed.Reachability
   -- * Reachability queries
   , allReachable, allReachableMany
   , isReachable, isReachableMany
-
-  -- * Debugging
-  , reachabilityIndexMembers
-
   )
   where
 
@@ -39,9 +35,6 @@ data ReachabilityIndex node = ReachabilityIndex {
     to_vertex :: node -> Maybe Vertex
 }
 
---
-reachabilityIndexMembers :: ReachabilityIndex node -> [node]
-reachabilityIndexMembers (ReachabilityIndex index from_vert _) = map from_vert (IM.keys index)
 
 --------------------------------------------------------------------------------
 -- * Construction

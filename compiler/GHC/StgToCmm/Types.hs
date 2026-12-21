@@ -6,7 +6,6 @@ module GHC.StgToCmm.Types
   , ModuleLFInfos
   , StandardFormInfo (..)
   , DoSCCProfiling
-  , DoExtDynRefs
   ) where
 
 import GHC.Prelude
@@ -260,4 +259,3 @@ instance Outputable StandardFormInfo where
 --                Gaining sight in a sea of blindness
 --------------------------------------------------------------------------------
 type DoSCCProfiling = Bool
-type DoExtDynRefs   = Bool

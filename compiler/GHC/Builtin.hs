@@ -6,7 +6,6 @@
 -}
 
 
-
 -- | The @GHC.Builtin@ interface to the compiler's prelude knowledge.
 --
 -- This module serves as the central gathering point for names which the
@@ -35,7 +34,7 @@ module GHC.Builtin (
         itName, mkUnboundName, isUnboundName,
 
         -- * Class categories
-        isNumericClass, isStandardClass,
+        isNumericClass,
         numericClassKeys, fractionalClassKeys, standardClassKeys,
         derivableClassKeys, interactiveClassKeys
 
@@ -576,9 +575,8 @@ checkKnownKeys keys
 checkKnownKeys keys = keys
 #endif
 
-isNumericClass, isStandardClass :: Class -> Bool
+isNumericClass :: Class -> Bool
 isNumericClass     clas = classKey clas `is_elem` numericClassKeys
-isStandardClass    clas = classKey clas `is_elem` standardClassKeys
 
 is_elem :: Eq a => a -> [a] -> Bool
 is_elem = isIn "is_X_Class"

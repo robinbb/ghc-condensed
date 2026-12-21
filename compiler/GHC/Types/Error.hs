@@ -12,7 +12,6 @@ module GHC.Types.Error
    , addMessage
    , unionMessages
    , unionManyMessages
-   , filterMessages
    , MsgEnvelope (..)
 
    -- * Classifying Messages
@@ -24,14 +23,11 @@ module GHC.Types.Error
    , UnknownDiagnosticFor
    , mkSimpleUnknownDiagnostic
    , mkUnknownDiagnostic
-   , embedUnknownDiagnostic
    , DiagnosticMessage (..)
    , DiagnosticReason (WarningWithFlag, ..)
    , ResolvedDiagnosticReason(..)
    , mkPlainDiagnostic
    , mkPlainError
-   , mkDecoratedDiagnostic
-   , mkDecoratedError
 
    , pprDiagnostic
 
@@ -45,9 +41,6 @@ module GHC.Types.Error
    , LanguageExtensionHint(..)
    , suggestExtension
    , suggestExtensionWithInfo
-   , suggestExtensions
-   , suggestExtensionsWithInfo
-   , suggestAnyExtensionWithInfo
    , useExtensionInOrderTo
    , noHints
 
@@ -193,9 +186,6 @@ unionMessages (Messages msgs1) (Messages msgs2) =
 unionManyMessages :: Foldable f => f (Messages e) -> Messages e
 unionManyMessages = fold
 
-filterMessages :: (MsgEnvelope e -> Bool) -> Messages e -> Messages e
-filterMessages f (Messages msgs) =
-  Messages (filterBag f msgs)
 
 -- | A 'DecoratedSDoc' is isomorphic to a '[SDoc]' but it carries the
 -- invariant that the input '[SDoc]' needs to be rendered /decorated/ into its
@@ -313,9 +303,6 @@ mkUnknownDiagnostic :: (Typeable a, Diagnostic a) =>
   a -> UnknownDiagnosticFor a
 mkUnknownDiagnostic = UnknownDiagnostic id id
 
--- | Embed a more complicated diagnostic which requires a potentially different options type.
-embedUnknownDiagnostic :: (Diagnostic a, Typeable a) => (opts -> DiagnosticOpts a) -> a -> UnknownDiagnostic opts (DiagnosticHint a)
-embedUnknownDiagnostic f = UnknownDiagnostic f id
 
 --------------------------------------------------------------------------------
 
@@ -358,13 +345,6 @@ mkPlainDiagnostic rea hints doc = DiagnosticMessage (mkSimpleDecorated doc) rea 
 mkPlainError :: [GhcHint] -> SDoc -> DiagnosticMessage
 mkPlainError hints doc = DiagnosticMessage (mkSimpleDecorated doc) ErrorWithoutFlag hints
 
--- | Create a 'DiagnosticMessage' from a list of bulleted SDocs and a 'DiagnosticReason'
-mkDecoratedDiagnostic :: DiagnosticReason -> [GhcHint] -> [SDoc] -> DiagnosticMessage
-mkDecoratedDiagnostic rea hints docs = DiagnosticMessage (mkDecorated docs) rea hints
-
--- | Create an error 'DiagnosticMessage' from a list of bulleted SDocs
-mkDecoratedError :: [GhcHint] -> [SDoc] -> DiagnosticMessage
-mkDecoratedError hints docs = DiagnosticMessage (mkDecorated docs) ErrorWithoutFlag hints
 
 -- | The reason /why/ a 'Diagnostic' was emitted in the first place.
 -- Diagnostic messages are born within GHC with a very precise reason, which

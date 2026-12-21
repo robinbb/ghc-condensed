@@ -4,15 +4,13 @@ module GHC.Cmm.Graph
   , mkLabel, mkMiddle, mkLast, outOfLine
   , lgraphOfAGraph, labelAGraph
 
-  , stackStubExpr
   , mkNop, mkAssign, mkStore
-  , mkUnsafeCall, mkFinalCall, mkCallReturnsTo
+  , mkUnsafeCall, mkCallReturnsTo
   , mkJumpReturnsTo
   , mkJump, mkJumpExtra
   , mkRawJump
   , mkCbranch, mkSwitch
   , mkReturn, mkComment, mkCallEntry, mkBranch
-  , mkUnwind
   , copyInOflow, copyOutOflow
   , noExtraStack
   , toCall, Transfer(..)
@@ -32,7 +30,6 @@ import GHC.Cmm.Dataflow.Block
 import GHC.Cmm.Dataflow.Graph
 import GHC.Cmm.Dataflow.Label
 import GHC.Data.FastString
-import GHC.Types.ForeignCall
 import GHC.Data.OrdList
 import GHC.Runtime.Heap.Layout (ByteOff)
 import GHC.Types.Unique.DSM
@@ -141,7 +138,6 @@ flattenCmmAGraph id' (stmts_t, tscope) =
       flatten1 stmts (blockJoinHead (CmmEntry id2 tscp) emptyBlock) blocks
 
 
-
 ---------- AGraph manipulation
 
 (<*>)          :: CmmAGraph -> CmmAGraph -> CmmAGraph
@@ -236,12 +232,6 @@ mkReturn profile e actuals updfr_off =
 mkBranch        :: BlockId -> CmmAGraph
 mkBranch bid     = mkLast (CmmBranch bid)
 
-mkFinalCall   :: Profile
-              -> CmmExpr -> CCallConv -> [CmmExpr] -> UpdFrameOffset
-              -> CmmAGraph
-mkFinalCall profile f _ actuals updfr_off =
-  lastWithArgs profile Call Old NativeDirectCall actuals updfr_off $
-    toCall f Nothing updfr_off 0
 
 mkCallReturnsTo :: Profile -> CmmExpr -> Convention -> [CmmExpr]
                 -> BlockId
@@ -268,24 +258,14 @@ mkJumpReturnsTo profile f callConv actuals ret_lbl ret_off updfr_off =
 mkUnsafeCall  :: ForeignTarget -> [CmmFormal] -> [CmmActual] -> CmmAGraph
 mkUnsafeCall t fs as = mkMiddle $ CmmUnsafeForeignCall t fs as
 
--- | Construct a 'CmmUnwind' node for the given register and unwinding
--- expression.
-mkUnwind     :: GlobalReg -> CmmExpr -> CmmAGraph
-mkUnwind r e  = mkMiddle $ CmmUnwind [(r, Just e)]
 
 --------------------------------------------------------------------------
-
-
 
 
 -- Why are we inserting extra blocks that simply branch to the successors?
 -- Because in addition to the branch instruction, @mkBranch@ will insert
 -- a necessary adjustment to the stack pointer.
 
-
--- For debugging purposes, we can stub out dead stack slots:
-stackStubExpr :: Width -> CmmExpr
-stackStubExpr w = CmmLit (CmmInt 0 w)
 
 -- When we copy in parameters, we usually want to put overflow
 -- parameters on the stack, but sometimes we want to pass the

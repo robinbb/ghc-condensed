@@ -14,13 +14,13 @@ module GHC.Tc.Gen.HsType (
         tcHsSigType, tcHsSigWcType,
         tcHsPartialSigType,
         tcStandaloneKindSig,
-        funsSigCtxt, addSigCtxt, pprSigCtxt,
+        funsSigCtxt, addSigCtxt,
 
         tcHsClsInstType,
         tcDefaultDeclClass, tcHsDeriv, tcDerivStrategy,
         tcHsTypeApp,
         UserTypeCtxt(..),
-        bindImplicitTKBndrs_Tv, bindImplicitTKBndrs_Skol,
+        bindImplicitTKBndrs_Skol,
             bindImplicitTKBndrs_Q_Tv, bindImplicitTKBndrs_Q_Skol,
         bindExplicitTKBndrs_Tv, bindExplicitTKBndrs_Skol,
             bindExplicitTKBndrs_Q_Tv, bindExplicitTKBndrs_Q_Skol,
@@ -47,8 +47,6 @@ module GHC.Tc.Gen.HsType (
         SAKS_or_CUSK(..),
         ContextKind(..),
         kcDeclHeader, checkForDuplicateScopedTyVars,
-        tcHsLiftedType,   tcHsOpenType,
-        tcHsLiftedTypeNC, tcHsOpenTypeNC,
         tcInferLHsType, tcInferLHsTypeKind, tcInferLHsTypeUnsaturated,
         tcCheckLHsTypeInContext, tcCheckLHsType,
         tcHsContext,
@@ -107,7 +105,6 @@ import GHC.Builtin.KnownKeys
 import GHC.Builtin.WiredIn.Types
 import GHC.Builtin.WiredIn.Prim
 
-import GHC.Types.Error
 import GHC.Types.Name.Env
 import GHC.Types.Name.Reader
 import GHC.Types.Var
@@ -363,19 +360,6 @@ addSigCtxt ctxt hs_ty thing_inside
       UserLHsSigType ty -> getLocA ty
       UserLHsType ty    -> getLocA ty
 
-pprSigCtxt :: Outputable hs_ty => UserTypeCtxt -> LocatedA hs_ty -> SDoc
--- (pprSigCtxt ctxt <extra> <type>)
--- prints    In the type signature for 'f':
---              f :: <type>
--- The <extra> is either empty or "the ambiguity check for"
-pprSigCtxt ctxt hs_ty
-  | Just n <- isSigMaybe ctxt
-  = hang (text "In the type signature:")
-       2 (pprPrefixOcc n <+> dcolon <+> ppr hs_ty)
-
-  | otherwise
-  = hang (text "In" <+> pprUserTypeCtxt ctxt <> colon)
-       2 (ppr hs_ty)
 
 tcHsSigWcType :: UserTypeCtxt -> LHsSigWcType GhcRn -> TcM Type
 -- This one is used when we have a LHsSigWcType, but in
@@ -494,7 +478,6 @@ tc_lhs_sig_type skol_info full_hs_ty@(L loc (HsSig { sig_bndrs = hs_outer_bndrs
     err_ctx exp_kind tidy_env
       = do { (tidy_env2, exp_kind') <- zonkTidyTcType tidy_env exp_kind
            ; return (tidy_env2, UninfTyCtx_Sig exp_kind' full_hs_ty) }
-
 
 
 {- Note [Escaping kind in type signatures]
@@ -865,15 +848,7 @@ common cases.
 -}
 
 ---------------------------
-tcHsOpenType, tcHsLiftedType,
-  tcHsOpenTypeNC, tcHsLiftedTypeNC :: LHsType GhcRn -> TcM TcType
--- Used for type signatures
--- Do not do validity checking
-tcHsOpenType   hs_ty = addTypeCtxt hs_ty $ tcHsOpenTypeNC hs_ty
-tcHsLiftedType hs_ty = addTypeCtxt hs_ty $ tcHsLiftedTypeNC hs_ty
 
-tcHsOpenTypeNC   hs_ty = do { ek <- newOpenTypeKind; tcCheckLHsType hs_ty ek }
-tcHsLiftedTypeNC hs_ty = tcCheckLHsType hs_ty liftedTypeKind
 
 -- Like tcCheckLHsType, but takes an expected kind
 tcCheckLHsTypeInContext :: LHsType GhcRn -> ContextKind -> TcM TcType
@@ -2346,7 +2321,6 @@ addTypeCtxt (L _ (HsWildCardTy _)) thing = thing   -- "In the type '_'" just isn
 addTypeCtxt ty thing = addErrCtxt (TypeCtxt ty) thing
 
 
-
 {- *********************************************************************
 *                                                                      *
                 Type-variable binders
@@ -3751,9 +3725,8 @@ tcImplicitTKBndrsX skol_mode skol_info bndrs thing_inside
 bindImplicitTKBndrs_Skol,
   bindImplicitTKBndrs_Q_Skol :: SkolemInfo -> [Name] -> TcM a -> TcM ([TcTyVar], a)
 
-bindImplicitTKBndrs_Tv, bindImplicitTKBndrs_Q_Tv :: [Name] -> TcM a -> TcM ([TcTyVar], a)
+bindImplicitTKBndrs_Q_Tv :: [Name] -> TcM a -> TcM ([TcTyVar], a)
 bindImplicitTKBndrs_Skol skol_info = bindImplicitTKBndrsX (smVanilla { sm_clone = True, sm_tvtv = SMDSkolemTv skol_info })
-bindImplicitTKBndrs_Tv   = bindImplicitTKBndrsX (smVanilla { sm_clone = True, sm_tvtv = SMDTyVarTv })
 bindImplicitTKBndrs_Q_Skol skol_info = bindImplicitTKBndrsX (smVanilla { sm_clone = False, sm_parent = True, sm_tvtv = SMDSkolemTv skol_info })
 bindImplicitTKBndrs_Q_Tv = bindImplicitTKBndrsX (smVanilla { sm_clone = False, sm_parent = True, sm_tvtv = SMDTyVarTv })
 

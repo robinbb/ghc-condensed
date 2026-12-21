@@ -27,7 +27,7 @@ module GHC.Tc.Types.Origin (
   FixedRuntimeRepOrigin(..),
   FixedRuntimeRepContext(..),
   pprFixedRuntimeRepContext,
-  StmtOrigin(..), ArgPos(..),
+  StmtOrigin(..),
   mkFRRUnboxedTuple, mkFRRUnboxedSum,
 
   -- ** FixedRuntimeRep origin for rep-poly 'Id's
@@ -1289,12 +1289,6 @@ instance Outputable StmtOrigin where
   ppr MonadComprehension = text "monad comprehension"
   ppr DoNotation         = quotes ( text "do" ) <+> text "statement"
 
--- | The position of an argument (to be reported in an error message).
-data ArgPos
-  = ArgPosInvis
-    -- ^ Invisible argument: don't report its position to the user.
-  | ArgPosVis !Int
-    -- ^ Visible argument in i-th position.
 
 {- *********************************************************************
 *                                                                      *
@@ -1422,7 +1416,6 @@ pprRepPolyId id' nm = id_desc <+> quotes (ppr nm)
       RepPolySum      {} -> text "the unboxed sum constructor"
       RepPolyTuple    {} -> text "the unboxed tuple constructor"
       RepPolyFunction {} -> empty
-
 
 
 {- *********************************************************************

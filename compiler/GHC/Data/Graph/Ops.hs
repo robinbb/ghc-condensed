@@ -5,14 +5,12 @@
 module GHC.Data.Graph.Ops
    ( addNode
    , delNode
-   , getNode
    , lookupNode
    , modNode
 
    , size
    , union
 
-   , addConflict
    , delConflict
    , addConflicts
 
@@ -20,14 +18,12 @@ module GHC.Data.Graph.Ops
    , delCoalesce
 
    , addExclusion
-   , addExclusions
 
    , addPreference
    , coalesceNodes
    , coalesceGraph
    , freezeNode
    , freezeOneInGraph
-   , freezeAllInGraph
    , scanGraph
    , setColor
    , validateGraph
@@ -56,18 +52,6 @@ lookupNode
 
 lookupNode graph k
         = lookupUFM (graphMap graph) k
-
-
--- | Get a node from the graph, throwing an error if it's not there
-getNode
-        :: Uniquable k
-        => Graph k cls color
-        -> k -> Node k cls color
-
-getNode graph k
- = case lookupUFM (graphMap graph) k of
-        Just node       -> node
-        Nothing         -> panic "ColorOps.getNode: not found"
 
 
 -- | Add a node to the graph, linking up its edges
@@ -160,25 +144,6 @@ union   graph1 graph2
         { graphMap              = plusUFM (graphMap graph1) (graphMap graph2) }
 
 
--- | Add a conflict between nodes to the graph, creating the nodes required.
---      Conflicts are virtual regs which need to be colored differently.
-addConflict
-        :: Uniquable k
-        => (k, cls) -> (k, cls)
-        -> Graph k cls color -> Graph k cls color
-
-addConflict (u1, c1) (u2, c2)
- = let  addNeighbor u c u'
-                = adjustWithDefaultUFM
-                        (\node -> node { nodeConflicts = addOneToUniqSet (nodeConflicts node) u' })
-                        (newNode u c)  { nodeConflicts = unitUniqSet u' }
-                        u
-
-   in   graphMapModify
-        ( addNeighbor u1 c1 u2
-        . addNeighbor u2 c2 u1)
-
-
 -- | Delete a conflict edge. k1 -> k2
 --      returns Nothing if the node isn't in the graph
 delConflict
@@ -241,14 +206,6 @@ addExclusion u getClass color
                 (\node -> node                  { nodeExclusions = addOneToUniqSet (nodeExclusions node) color })
                 (newNode u (getClass u))        { nodeExclusions = unitUniqSet color }
                 u
-
-addExclusions
-        :: (Uniquable k, Uniquable color)
-        => k -> (k -> cls) -> [color]
-        -> Graph k cls color -> Graph k cls color
-
-addExclusions u getClass colors graph
-        = foldr (addExclusion u getClass) graph colors
 
 
 -- | Add a coalescence edge to the graph, creating nodes if required.
@@ -538,21 +495,6 @@ freezeOneInGraph graph
              , True)
 
 
--- | Freeze all the nodes in the graph
---      for debugging the iterative allocator.
---
-freezeAllInGraph
-        :: (Uniquable k)
-        => Graph k cls color
-        -> Graph k cls color
-
-freezeAllInGraph graph
-        = foldr freezeNode graph
-                $ map nodeId
-                $ nonDetEltsUFM $ graphMap graph
-                -- See Note [Unique Determinism and code generation]
-
-
 -- | Find all the nodes in the graph that meet some criteria
 --
 scanGraph
@@ -640,7 +582,6 @@ checkNode graph node
         = True
 
 
-
 -- | Slurp out a map of how many nodes had a certain number of conflict neighbours
 
 slurpNodeConflictCount
@@ -695,4 +636,3 @@ adjustUFM_C f k map'
  = case lookupUFM map' k of
         Nothing -> map'
         Just a  -> addToUFM map' k (f a)
-

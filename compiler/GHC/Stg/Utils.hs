@@ -2,10 +2,9 @@
 
 module GHC.Stg.Utils
     ( mkStgAltTypeFromStgAlts
-    , bindersOf, bindersOfX, bindersOfTop, bindersOfTopBinds
+    , bindersOf, bindersOfTop, bindersOfTopBinds
 
     , stripStgTicksTop, stripStgTicksTopE
-    , idArgs
 
     , mkUnarisedId, mkUnarisedIds
 
@@ -97,9 +96,6 @@ bindersOf :: BinderP a ~ Id => GenStgBinding a -> [Id]
 bindersOf (StgNonRec binder _) = [binder]
 bindersOf (StgRec pairs)       = [binder | (binder, _) <- pairs]
 
-bindersOfX :: GenStgBinding a -> [BinderP a]
-bindersOfX (StgNonRec binder _) = [binder]
-bindersOfX (StgRec pairs)       = [binder | (binder, _) <- pairs]
 
 bindersOfTop :: BinderP a ~ Id => GenStgTopBinding a -> [Id]
 bindersOfTop (StgTopLifted bind) = bindersOf bind
@@ -110,8 +106,6 @@ bindersOfTopBinds :: BinderP a ~ Id => [GenStgTopBinding a] -> [Id]
 -- bindersOfTopBinds binds = mapUnionVarSet (mkVarSet . bindersOfTop) binds
 bindersOfTopBinds binds = foldr ((++) . bindersOfTop) [] binds
 
-idArgs :: [StgArg] -> [Id]
-idArgs args = [v | StgVarArg v <- args]
 
 -- | Strip ticks of a given type from an STG expression.
 stripStgTicksTop :: (StgTickish -> Bool) -> GenStgExpr p -> ([StgTickish], GenStgExpr p)
@@ -176,4 +170,3 @@ isAddrRep :: PrimOrVoidRep -> Bool
 isAddrRep (NVRep AddrRep)      = True
 isAddrRep (NVRep (BoxedRep _)) = True -- FIXME: not true for JavaScript
 isAddrRep _                    = False
-

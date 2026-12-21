@@ -71,14 +71,14 @@ module GHC.Utils.Ppr (
 
         -- ** Converting values into documents
         char, text, ftext, ptext, ztext, sizedText, zeroWidthText, emptyText,
-        int, integer, float, double, rational, hex,
+        integer, hex,
 
         -- ** Simple derived documents
-        semi, comma, colon, space, equals, ellipsis,
-        lparen, rparen, lbrack, rbrack, lbrace, rbrace,
+        semi, comma, space, equals, ellipsis,
+        lparen, lbrace, rbrace,
 
         -- ** Wrapping documents in delimiters
-        parens, brackets, braces, quotes, squotes, quote, doubleQuotes,
+        parens, brackets, braces, quotes, quote,
         maybeParens,
 
         -- ** Combining documents
@@ -106,7 +106,7 @@ module GHC.Utils.Ppr (
         fullRender, txtPrinter,
 
         -- ** GHC-specific rendering
-        printDoc, printDoc_,
+        printDoc_,
         bufLeftRender, printLeftRender -- performance hack
 
   ) where
@@ -415,25 +415,17 @@ indentation k0 < (k-s), it is translated out-of-page, causing
 
 semi   :: Doc -- ^ A ';' character
 comma  :: Doc -- ^ A ',' character
-colon  :: Doc -- ^ A ':' character
 space  :: Doc -- ^ A space character
 equals :: Doc -- ^ A '=' character
 lparen :: Doc -- ^ A '(' character
-rparen :: Doc -- ^ A ')' character
-lbrack :: Doc -- ^ A '[' character
-rbrack :: Doc -- ^ A ']' character
 lbrace :: Doc -- ^ A '{' character
 rbrace :: Doc -- ^ A '}' character
 ellipsis :: Doc -- ^ A '...' ellipsis
 semi   = char ';'
 comma  = char ','
-colon  = char ':'
 space  = char ' '
 equals = char '='
 lparen = char '('
-rparen = char ')'
-lbrack = char '['
-rbrack = char ']'
 lbrace = char '{'
 rbrace = char '}'
 ellipsis = text "..."
@@ -442,17 +434,9 @@ spaceText, nlText :: TextDetails
 spaceText = Chr ' '
 nlText    = Chr '\n'
 
-int      :: Int      -> Doc -- ^ @int n = text (show n)@
 integer  :: Integer  -> Doc -- ^ @integer n = text (show n)@
-float    :: Float    -> Doc -- ^ @float n = text (show n)@
-double   :: Double   -> Doc -- ^ @double n = text (show n)@
-rational :: Rational -> Doc -- ^ @rational n = text (show n)@
 hex      :: Integer  -> Doc -- ^ See Note [Print Hexadecimal Literals]
-int      n = text (show n)
 integer  n = text (show n)
-float    n = text (show n)
-double   n = text (show n)
-rational n = text (show n)
 hex      n = text ('0' : 'x' : padded)
     where
     str = showHex n ""
@@ -464,13 +448,9 @@ parens       :: Doc -> Doc -- ^ Wrap document in @(...)@
 brackets     :: Doc -> Doc -- ^ Wrap document in @[...]@
 braces       :: Doc -> Doc -- ^ Wrap document in @{...}@
 quotes       :: Doc -> Doc -- ^ Wrap document in @\`...\'@
-squotes      :: Doc -> Doc -- ^ Wrap document in @\'...\'@
 quote        :: Doc -> Doc
-doubleQuotes :: Doc -> Doc -- ^ Wrap document in @\"...\"@
 quotes p       = char '`' <> p <> char '\''
-squotes p      = char '\'' <> p <> char '\''
 quote p        = char '\'' <> p
-doubleQuotes p = char '"' <> p <> char '"'
 parens p       = char '(' <> p <> char ')'
 brackets p     = char '[' <> p <> char ']'
 braces p       = char '{' <> p <> char '}'
@@ -1088,9 +1068,6 @@ display m !page_width !ribbon_width txt end doc
     lay 0 doc
     }}
 
-printDoc :: Mode -> Int -> Handle -> Doc -> IO ()
--- printDoc adds a newline to the end
-printDoc mode cols hdl doc = printDoc_ mode cols hdl (doc $$ text "")
 
 {- Note [putSpaces optimizations]
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -7,9 +7,6 @@ module GHC.Driver.Errors.Types (
   , DriverMessages, PsMessage(PsHeaderMessage)
   , WarningMessages
   , ErrorMessages
-  , WarnMsg
-  -- * Constructors
-  , ghcUnknownMessage
   -- * Utility functions
   , hoistTcRnMessage
   , hoistDsMessage
@@ -19,7 +16,6 @@ module GHC.Driver.Errors.Types (
 import GHC.Prelude
 
 import Data.Bifunctor
-import Data.Typeable
 
 import GHC.Driver.DynFlags (DynFlags, PackageArg, gopt, ReexportedModule)
 import GHC.Driver.Flags (GeneralFlag (Opt_BuildingCabalPackage))
@@ -48,10 +44,6 @@ type WarningMessages = Messages GhcMessage
 -- | A collection of error messages.
 -- /INVARIANT/: Each 'GhcMessage' in the collection should have 'SevError' severity.
 type ErrorMessages   = Messages GhcMessage
-
--- | A single warning message.
--- /INVARIANT/: It must have 'SevWarning' severity.
-type WarnMsg         = MsgEnvelope GhcMessage
 
 
 {- Note [GhcMessage]
@@ -104,14 +96,6 @@ data GhcMessageOpts = GhcMessageOpts { psMessageOpts :: DiagnosticOpts PsMessage
                                      , driverMessageOpts :: DiagnosticOpts DriverMessage
                                      }
 
--- | Creates a new 'GhcMessage' out of any diagnostic. This function is also
--- provided to ease the integration of #18516 by allowing diagnostics to be
--- wrapped into the general (but structured) 'GhcMessage' type, so that the
--- conversion can happen gradually. This function should not be needed within
--- GHC, as it would typically be used by plugin or library authors (see
--- comment for the 'GhcUnknownMessage' type constructor)
-ghcUnknownMessage :: (DiagnosticOpts a ~ NoDiagnosticOpts, DiagnosticHint a ~ DiagnosticHint GhcMessage, Diagnostic a, Typeable a) => a -> GhcMessage
-ghcUnknownMessage = GhcUnknownMessage . mkSimpleUnknownDiagnostic
 
 -- | Abstracts away the frequent pattern where we are calling 'ioMsgMaybe' on
 -- the result of 'IO (Messages TcRnMessage, a)'.

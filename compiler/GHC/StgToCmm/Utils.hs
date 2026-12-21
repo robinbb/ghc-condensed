@@ -23,19 +23,18 @@ module GHC.StgToCmm.Utils (
         callerSaves, callerSaveVolatileRegs, get_GlobalReg_addr,
         callerSaveGlobalReg, callerRestoreGlobalReg,
 
-        cmmAndWord, cmmOrWord, cmmNegate, cmmEqWord, cmmNeWord,
-        cmmUGtWord, cmmSubWord, cmmMulWord, cmmAddWord, cmmUShrWord,
+        cmmAndWord, cmmOrWord, cmmEqWord, cmmNeWord,
+        cmmUGtWord, cmmSubWord, cmmAddWord, cmmUShrWord,
         cmmOffsetExprW, cmmOffsetExprB,
         cmmRegOffW, cmmRegOffB,
         cmmLabelOffW, cmmLabelOffB,
         cmmOffsetW, cmmOffsetB,
-        cmmOffsetLitW, cmmOffsetLitB,
         cmmLoadIndexW,
         cmmConstrTag1,
 
         cmmUntag, cmmIsTagged,
 
-        addToMem, addToMemE, addToMemLblE, addToMemLbl,
+        addToMem, addToMemE, addToMemLbl,
         emitAtomicRead, emitAtomicWrite,
 
         -- * Update remembered set operations
@@ -102,8 +101,6 @@ import qualified Data.Semigroup (Semigroup(..))
 addToMemLbl :: CmmType -> CLabel -> Int -> CmmAGraph
 addToMemLbl rep lbl = addToMem rep (CmmLit (CmmLabel lbl))
 
-addToMemLblE :: CmmType -> CLabel -> CmmExpr -> CmmAGraph
-addToMemLblE rep lbl = addToMemE rep (CmmLit (CmmLabel lbl))
 
 -- | @addToMem rep ptr n@ adds @n@ to the integer pointed-to by @ptr@.
 addToMem :: CmmType     -- rep of the counter

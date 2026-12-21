@@ -73,12 +73,6 @@ module GHC.Data.Word64Map.Lazy (
     , fromListWith
     , fromListWithKey
 
-    -- ** From Ascending Lists
-    , fromAscList
-    , fromAscListWith
-    , fromAscListWithKey
-    , fromDistinctAscList
-
     -- * Insertion
     , insert
     , insertWith
@@ -92,23 +86,17 @@ module GHC.Data.Word64Map.Lazy (
     , update
     , updateWithKey
     , upsert
-    , updateLookupWithKey
     , alter
     , alterLookup
-    , alterF
 
     -- * Query
     -- ** Lookup
     , WM.lookup
-    , (!?)
     , (!)
     , findWithDefault
     , member
     , notMember
     , lookupLT
-    , lookupGT
-    , lookupLE
-    , lookupGE
 
     -- ** Size
     , WM.null
@@ -139,9 +127,6 @@ module GHC.Data.Word64Map.Lazy (
     -- ** Disjoint
     , disjoint
 
-    -- ** Compose
-    , compose
-
     -- ** Universal combining function
     , mergeWithKey
 
@@ -152,12 +137,7 @@ module GHC.Data.Word64Map.Lazy (
     , traverseWithKey
     , traverseWithKey_
     , traverseMaybeWithKey
-    , mapAccum
-    , mapAccumWithKey
-    , mapAccumRWithKey
     , mapKeys
-    , mapKeysWith
-    , mapKeysMonotonic
 
     -- * Folds
     , WM.foldr
@@ -169,7 +149,6 @@ module GHC.Data.Word64Map.Lazy (
     -- ** Strict folds
     , foldr'
     , foldl'
-    , foldrWithKey'
     , foldlWithKey'
 
     -- * Conversion
@@ -193,40 +172,13 @@ module GHC.Data.Word64Map.Lazy (
     , partition
     , partitionWithKey
 
-    , takeWhileAntitone
-    , dropWhileAntitone
-    , spanAntitone
-
     , mapMaybe
     , mapMaybeWithKey
-    , mapEither
-    , mapEitherWithKey
 
     , split
-    , splitLookup
-    , splitRoot
-
-    -- * Submap
-    , isSubmapOf, isSubmapOfBy
-    , isProperSubmapOf, isProperSubmapOfBy
 
     -- * Min\/Max
     , lookupMin
-    , lookupMax
-    , findMin
-    , findMax
-    , deleteMin
-    , deleteMax
-    , deleteFindMin
-    , deleteFindMax
-    , updateMin
-    , updateMax
-    , updateMinWithKey
-    , updateMaxWithKey
-    , minView
-    , maxView
-    , minViewWithKey
-    , maxViewWithKey
     ) where
 
 import GHC.Data.Word64Map.Internal as WM

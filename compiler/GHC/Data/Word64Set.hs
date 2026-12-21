@@ -66,8 +66,6 @@ module GHC.Data.Word64Set (
             , empty
             , singleton
             , fromList
-            , fromAscList
-            , fromDistinctAscList
 
             -- * Insertion
             , insert
@@ -81,15 +79,9 @@ module GHC.Data.Word64Set (
             -- * Query
             , member
             , notMember
-            , lookupLT
-            , lookupGT
-            , lookupLE
-            , lookupGE
             , WS.null
             , size
             , isSubsetOf
-            , isProperSubsetOf
-            , disjoint
 
             -- * Combine
             , union
@@ -102,36 +94,18 @@ module GHC.Data.Word64Set (
             , WS.filter
             , partition
 
-            , takeWhileAntitone
-            , dropWhileAntitone
-            , spanAntitone
-
             , split
-            , splitMember
-            , splitRoot
 
             -- * Map
             , WS.map
-            , mapMonotonic
 
             -- * Folds
             , WS.foldr
             , WS.foldl
             -- ** Strict folds
-            , foldr'
             , foldl'
             -- ** Legacy folds
             , fold
-
-            -- * Min\/Max
-            , findMin
-            , findMax
-            , deleteMin
-            , deleteMax
-            , deleteFindMin
-            , deleteFindMax
-            , maxView
-            , minView
 
             -- * Conversion
 
@@ -140,11 +114,6 @@ module GHC.Data.Word64Set (
             , toList
             , toAscList
             , toDescList
-
-            -- * Debugging
-            , showTree
-            , showTreeWith
-
             ) where
 
 import GHC.Data.Word64Set.Internal as WS

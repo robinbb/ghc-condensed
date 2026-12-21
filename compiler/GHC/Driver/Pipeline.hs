@@ -17,7 +17,7 @@ module GHC.Driver.Pipeline (
 
    -- * Interfaces for the compilation manager (interpreted/batch-mode)
    preprocess,
-   compileOne, compileOne',
+   compileOne',
    compileForeign, compileEmptyStub,
 
    -- * Linking
@@ -211,16 +211,6 @@ preprocess hsc_env input_fn mb_input_buf mb_phase =
 --
 -- NB.  No old interface can also mean that the source has changed.
 
-
-compileOne :: HscEnv
-           -> ModSummary      -- ^ summary for module being compiled
-           -> Int             -- ^ module N ...
-           -> Int             -- ^ ... of M
-           -> Maybe ModIface  -- ^ old interface, if we have one
-           -> HomeModLinkable  -- ^ old linkable, if we have one
-           -> IO HomeModInfo   -- ^ the complete HomeModInfo, if successful
-
-compileOne = compileOne' (Just batchMsg)
 
 compileOne' :: Maybe Messager
             -> HscEnv
@@ -503,7 +493,6 @@ checkLinkablesUpToDate hsc_env mHscMessager home_mods pkg_deps staticLink linkin
               else action linkables >> debugTraceMsg logger 3 (text "link: done")
 
 
-
 -- | Check that all modules have a linkable given by the selector, either return all these linkables or an error
 -- indicating which modules are missing a linkable.
 checkAllModulesHaveLinkable :: (HomeModLinkable -> Maybe Linkable) -> [HomeModInfo] -> Either [Module] [Linkable]
@@ -520,11 +509,6 @@ checkAllModulesHaveLinkable selector home_mods =
           -- 4. Has no linkable, and some so far don't
           (Nothing, Left ms) -> go rest (Left (mi_module (hm_iface hmi) : ms))
   in go home_mods (Right [])
-
-
-
-
-
 
 
 linkJSBinary :: Logger -> TmpFs -> FinderCache -> DynFlags -> UnitEnv -> [FilePath] -> [UnitId] -> IO ()
@@ -765,7 +749,6 @@ compileEmptyStub dflags hsc_env basename location mod_name = do
       _ <- runPipeline (hsc_hooks hsc_env) pipeline
       pure ()
     Nothing -> panic $ "backendCodeOutput: " ++ show (backend dflags) ++ " doesn't support code output"
-
 
 
 {- Environment Initialisation -}

@@ -140,11 +140,10 @@ composeIdOcc         = mkVarOcc "."
 mapIdOcc             = mkVarOcc "map"
 foldrListIdOcc       = mkVarOcc "foldrList"
 
-guardMIdOcc, joinMIdOcc, mzipIdOcc, apAClassOpOcc, failMClassOpOcc, fmapClassOpOcc,
+guardMIdOcc, mzipIdOcc, apAClassOpOcc, failMClassOpOcc, fmapClassOpOcc,
   fromIntegerClassOpOcc, ifThenElseIdOcc,
   fromRationalClassOpOcc, mkRationalBase2IdOcc, mkRationalBase10IdOcc :: KnownOcc
 guardMIdOcc            = mkVarOcc "guard"
-joinMIdOcc             = mkVarOcc "join"
 mzipIdOcc              = mkVarOcc "mzip"
 apAClassOpOcc          = mkVarOcc "<*>"
 fmapClassOpOcc         = mkVarOcc "fmap"
@@ -156,12 +155,8 @@ mkRationalBase2IdOcc   = mkVarOcc "mkRationalBase2"
 mkRationalBase10IdOcc  = mkVarOcc "mkRationalBase10"
 
 -- Some known-occ data types and their constructors
-eitherTyConOcc, leftDataConOcc, rightDataConOcc, voidTyConOcc, rationalTyConOcc,
+rationalTyConOcc,
   nonEmptyTyConOcc :: KnownOcc
-eitherTyConOcc   = mkTcOcc "Either"
-leftDataConOcc   = mkDataOcc "Left"
-rightDataConOcc  = mkDataOcc "Right"
-voidTyConOcc     = mkTcOcc "Void"
 rationalTyConOcc = mkTcOcc "Rational"
 nonEmptyTyConOcc = mkTcOcc "NonEmpty"
 
@@ -282,8 +277,6 @@ metaSelDataConOcc              = mkDataOcc "MetaSel"
 runMainIOOcc :: KnownOcc
 runMainIOOcc = mkVarOcc "runMainIO"
 
-traceIdOcc :: KnownOcc
-traceIdOcc = mkVarOcc "trace"
 
 assertErrorIdOcc :: KnownOcc
 assertErrorIdOcc = mkVarOcc "assertError"
@@ -356,7 +349,7 @@ minBound_RDR  = knownVarOccRdrName "minBound"
 maxBound_RDR  = knownVarOccRdrName "maxBound"
 
 times_RDR, plus_RDR, and_RDR, not_RDR,
-  range_RDR, inRange_RDR, index_RDR,
+  range_RDR, inRange_RDR,
   unsafeIndex_RDR, unsafeRangeSize_RDR :: RdrName
 times_RDR           = knownVarOccRdrName "*"
 plus_RDR            = knownVarOccRdrName "+"
@@ -364,7 +357,6 @@ and_RDR             = knownVarOccRdrName "&&"
 not_RDR             = knownVarOccRdrName "not"
 range_RDR           = knownVarOccRdrName "range"
 inRange_RDR         = knownVarOccRdrName "inRange"
-index_RDR           = knownVarOccRdrName "index"
 unsafeIndex_RDR     = knownVarOccRdrName "unsafeIndex"
 unsafeRangeSize_RDR = knownVarOccRdrName "unsafeRangeSize"
 
@@ -511,19 +503,15 @@ compare_RDR = knownVarOccRdrName "compare"
 returnM_RDR :: RdrName
 returnM_RDR = knownKeyRdrName returnMClassOpKey
 
-boolTyCon_RDR, false_RDR, true_RDR, intTyCon_RDR, charTyCon_RDR, stringTyCon_RDR,
-    intDataCon_RDR, listTyCon_RDR, consDataCon_RDR,
+boolTyCon_RDR, false_RDR, true_RDR, stringTyCon_RDR,
+    intDataCon_RDR,
     ltTag_RDR, eqTag_RDR, gtTag_RDR :: RdrName
 -- These are all wired-in
 boolTyCon_RDR   = nameRdrName boolTyConName
 false_RDR       = nameRdrName falseDataConName
 true_RDR        = nameRdrName trueDataConName
-intTyCon_RDR    = nameRdrName intTyConName
-charTyCon_RDR   = nameRdrName charTyConName
 stringTyCon_RDR = nameRdrName stringTyConName
 intDataCon_RDR  = nameRdrName intDataConName
-listTyCon_RDR   = nameRdrName listTyConName
-consDataCon_RDR = nameRdrName consDataConName
 ltTag_RDR       = nameRdrName ordLTDataConName
 eqTag_RDR       = nameRdrName ordEQDataConName
 gtTag_RDR       = nameRdrName ordGTDataConName
@@ -571,9 +559,6 @@ u1DataCon_RDR, par1DataCon_RDR, rec1DataCon_RDR,
   prodDataCon_RDR, comp1DataCon_RDR,
   unPar1_RDR, unRec1_RDR, unK1_RDR, unComp1_RDR,
   from_RDR, from1_RDR, to_RDR, to1_RDR,
-  datatypeName_RDR, moduleName_RDR, packageName_RDR, isNewtypeName_RDR,
-  conName_RDR, conFixity_RDR, conIsRecord_RDR, selName_RDR,
-  leftAssocDataCon_RDR, rightAssocDataCon_RDR, notAssocDataCon_RDR,
   uAddrDataCon_RDR, uCharDataCon_RDR, uDoubleDataCon_RDR,
   uFloatDataCon_RDR, uIntDataCon_RDR, uWordDataCon_RDR,
   uAddrHash_RDR, uCharHash_RDR, uDoubleHash_RDR,
@@ -601,18 +586,6 @@ from1_RDR = knownVarOccRdrName "from1"
 to_RDR    = knownVarOccRdrName "to"
 to1_RDR   = knownVarOccRdrName "to1"
 
-datatypeName_RDR  = knownVarOccRdrName "datatypeName"
-moduleName_RDR    = knownVarOccRdrName "moduleName"
-packageName_RDR   = knownVarOccRdrName "packageName"
-isNewtypeName_RDR = knownVarOccRdrName "isNewtype"
-selName_RDR       = knownVarOccRdrName "selName"
-conName_RDR       = knownVarOccRdrName "conName"
-conFixity_RDR     = knownVarOccRdrName "conFixity"
-conIsRecord_RDR   = knownVarOccRdrName "conIsRecord"
-
-leftAssocDataCon_RDR  = knownOccRdrName leftAssociativeDataConOcc
-rightAssocDataCon_RDR = knownOccRdrName rightAssociativeDataConOcc
-notAssocDataCon_RDR   = knownOccRdrName notAssociativeDataConOcc
 
 uAddrDataCon_RDR   = knownDataOccRdrName "UAddr"
 uCharDataCon_RDR   = knownDataOccRdrName "UChar"
@@ -629,7 +602,7 @@ uIntHash_RDR    = knownFieldOccRdrName "UInt"    "uInt#"
 uWordHash_RDR   = knownFieldOccRdrName "UWord"   "uWord#"
 
 readList_RDR, readListDefault_RDR, readListPrec_RDR, readListPrecDefault_RDR,
-    readPrec_RDR, parens_RDR, choose_RDR, lexP_RDR, expectP_RDR :: RdrName
+    readPrec_RDR, parens_RDR, choose_RDR, expectP_RDR :: RdrName
 readList_RDR            = knownVarOccRdrName "readList"
 readListDefault_RDR     = knownVarOccRdrName "readListDefault"
 readListPrec_RDR        = knownVarOccRdrName "readListPrec"
@@ -637,7 +610,6 @@ readListPrecDefault_RDR = knownVarOccRdrName "readListPrecDefault"
 readPrec_RDR            = knownVarOccRdrName "readPrec"
 parens_RDR              = knownVarOccRdrName "parens"
 choose_RDR              = knownVarOccRdrName "choose"
-lexP_RDR                = knownVarOccRdrName "lexP"
 expectP_RDR             = knownVarOccRdrName "expectP"
 
 readField_RDR, readFieldHash_RDR, readSymField_RDR :: RdrName
@@ -691,9 +663,6 @@ as_RDRsInf = [ mkVarUnqual (mkFastString ("a"++show i)) | i <- Inf.enumFrom (1::
 bs_RDRsInf = [ mkVarUnqual (mkFastString ("b"++show i)) | i <- Inf.enumFrom (1::Int) ]
 cs_RDRsInf = [ mkVarUnqual (mkFastString ("c"++show i)) | i <- Inf.enumFrom (1::Int) ]
 
-as_VarsInf, bs_VarsInf :: Infinite (LHsExpr GhcPs)
-as_VarsInf = fmap nlHsVar as_RDRsInf
-bs_VarsInf = fmap nlHsVar bs_RDRsInf
 
 as_RDRs, bs_RDRs, cs_RDRs :: [RdrName]
 as_RDRs = Inf.toList as_RDRsInf

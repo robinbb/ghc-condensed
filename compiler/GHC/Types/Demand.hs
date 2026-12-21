@@ -38,7 +38,7 @@ module GHC.Types.Demand (
     -- *** Demands used in PrimOp signatures
     lazyApply1Dmd, lazyApply2Dmd, strictOnceApply1Dmd, strictManyApply1Dmd,
     -- ** Other @Demand@ operations
-    oneifyCard, oneifyDmd, strictifyDmd, strictifyDictDmd, lazifyDmd, floatifyDmd,
+    oneifyCard, strictifyDmd, strictifyDictDmd, lazifyDmd, floatifyDmd,
     peelCallDmd, peelManyCalls, mkCalledOnceDmd, mkCalledOnceDmds, strictCallArity,
     mkWorkerDemand, subDemandIfEvaluated,
     -- ** Extracting one-shot information
@@ -51,7 +51,7 @@ module GHC.Types.Demand (
 
     -- * Demand environments
     DmdEnv(..), addVarDmdEnv, mkTermDmdEnv, nopDmdEnv, plusDmdEnv, plusDmdEnvs,
-    lubDmdEnv, multDmdEnv, reuseEnv,
+    multDmdEnv, reuseEnv,
 
     -- * Demand types
     DmdType(..), dmdTypeDepth,
@@ -65,7 +65,7 @@ module GHC.Types.Demand (
     DmdSig(..), mkDmdSigForArity, mkClosedDmdSig, mkVanillaDmdSig,
     splitDmdSig, dmdSigDmdEnv, hasDemandEnvSig,
     nopSig, botSig, isNopSig, isBottomingSig, isDeadEndSig, isDeadEndAppSig,
-    trimBoxityDmdSig, transferArgBoxityDmdSig,
+    transferArgBoxityDmdSig,
 
     -- ** Handling arity adjustments
     prependArgsDmdSig, etaConvertDmdSig,
@@ -366,10 +366,6 @@ boxedWins :: Boxity -> Boxity -> Boxity
 boxedWins Unboxed Unboxed = Unboxed
 boxedWins _       !_      = Boxed
 
-_unboxedWins :: Boxity -> Boxity -> Boxity
--- See Note [unboxedWins]
-_unboxedWins Boxed Boxed = Boxed
-_unboxedWins _     !_    = Unboxed
 
 lubBoxity :: Boxity -> Boxity -> Boxity
 -- See Note [Boxity analysis] for the lattice.
@@ -529,8 +525,7 @@ pattern C_0N = Card 0b111
 
 {-# COMPLETE C_00, C_01, C_0N, C_10, C_11, C_1N :: Card #-}
 
-_botCard, topCard :: Card
-_botCard = C_10
+topCard :: Card
 topCard = C_0N
 
 -- | True <=> lower bound is 1.
@@ -1048,11 +1043,6 @@ lazyApply1Dmd = C_01 :* mkCall C_11 topSubDmd
 lazyApply2Dmd :: Demand
 lazyApply2Dmd = C_01 :* mkCall C_11 (mkCall C_11 topSubDmd)
 
--- | Make a 'Demand' evaluated at-most-once.
-oneifyDmd :: Demand -> Demand
-oneifyDmd AbsDmd    = AbsDmd
-oneifyDmd BotDmd    = BotDmd
-oneifyDmd (n :* sd) = oneifyCard n :* sd
 
 -- | Make a 'Demand' evaluated at-least-once (e.g. strict).
 strictifyDmd :: Demand -> Demand
@@ -1858,8 +1848,6 @@ combineDmdEnv f (DE fv1 d1) (DE fv2 d2)
   = DE (plusVarEnv_CD f fv1 (defaultFvDmd d1) fv2 (defaultFvDmd d2))
        (lubDivergence d1 d2)
 
-lubDmdEnv :: DmdEnv -> DmdEnv -> DmdEnv
-lubDmdEnv = combineDmdEnv lubDmd
 
 addVarDmdEnv :: DmdEnv -> Id -> Demand -> DmdEnv
 addVarDmdEnv env@(DE fvs div') id' dmd
@@ -2396,8 +2384,6 @@ trimBoxityDmdType :: DmdType -> DmdType
 trimBoxityDmdType (DmdType env ds) =
   DmdType (trimBoxityDmdEnv env) (map trimBoxity ds)
 
-trimBoxityDmdSig :: DmdSig -> DmdSig
-trimBoxityDmdSig = coerce trimBoxityDmdType
 
 -- | Transfers the boxity of the left arg to the demand structure of the right
 -- arg. This only makes sense if applied to new and old demands of the same

@@ -982,9 +982,6 @@ data Operand
         | OpScalarAsVec Width Reg -- scalar as a vector lane: <vn>.<width>[0]
         deriving (Eq, Show)
 
--- Smart constructors
-opReg :: Width -> Reg -> Operand
-opReg = OpReg
 
 sp, ip0 :: Operand
 sp  = OpReg W64 (RegReal (RealRegSingle 31))
@@ -1067,17 +1064,3 @@ d28 = OpReg W64 (RegReal (RealRegSingle 60))
 d29 = OpReg W64 (RegReal (RealRegSingle 61))
 d30 = OpReg W64 (RegReal (RealRegSingle 62))
 d31 = OpReg W64 (RegReal (RealRegSingle 63))
-
-opRegUExt :: Width -> Reg -> Operand
-opRegUExt W64 r = OpRegExt W64 r EUXTX 0
-opRegUExt W32 r = OpRegExt W32 r EUXTW 0
-opRegUExt W16 r = OpRegExt W16 r EUXTH 0
-opRegUExt W8  r = OpRegExt W8  r EUXTB 0
-opRegUExt w  _r = pprPanic "opRegUExt" (ppr w)
-
-opRegSExt :: Width -> Reg -> Operand
-opRegSExt W64 r = OpRegExt W64 r ESXTX 0
-opRegSExt W32 r = OpRegExt W32 r ESXTW 0
-opRegSExt W16 r = OpRegExt W16 r ESXTH 0
-opRegSExt W8  r = OpRegExt W8  r ESXTB 0
-opRegSExt w  _r = pprPanic "opRegSExt" (ppr w)

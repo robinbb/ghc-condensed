@@ -26,26 +26,6 @@ data LlvmBlock = LlvmBlock {
 
 type LlvmBlocks = [LlvmBlock]
 
--- | An LLVM Module. This is a top level container in LLVM.
-data LlvmModule = LlvmModule  {
-    -- | Comments to include at the start of the module.
-    modComments  :: [LMString],
-
-    -- | LLVM Alias type definitions.
-    modAliases   :: [LlvmAlias],
-
-    -- | LLVM meta data.
-    modMeta      :: [MetaDecl],
-
-    -- | Global variables to include in the module.
-    modGlobals   :: [LMGlobal],
-
-    -- | LLVM Functions used in this module but defined in other modules.
-    modFwdDecls  :: LlvmFunctionDecls,
-
-    -- | LLVM Functions defined in this module.
-    modFuncs     :: LlvmFunctions
-  }
 
 -- | An LLVM Function
 data LlvmFunction = LlvmFunction {
@@ -68,7 +48,6 @@ data LlvmFunction = LlvmFunction {
     funcBody      :: LlvmBlocks
   }
 
-type LlvmFunctions = [LlvmFunction]
 
 type SingleThreaded = Bool
 
@@ -348,4 +327,3 @@ data LlvmExpression
   | MExpr [MetaAnnot] LlvmExpression
 
   deriving (Eq)
-

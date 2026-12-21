@@ -34,7 +34,6 @@ module GHC.Types.Unique.DFM (
         delFromUDFM,
         delListFromUDFM,
         adjustUDFM,
-        adjustUDFM_Directly,
         upsertUDFM,
         alterUDFM,
         alterUDFM_L,
@@ -42,32 +41,30 @@ module GHC.Types.Unique.DFM (
         mapMaybeUDFM,
         mapMUDFM,
         plusUDFM,
-        plusUDFM_C, plusUDFM_CK,
+        plusUDFM_C,
         lookupUDFM, lookupUDFM_Directly,
         elemUDFM,
-        foldUDFM, foldWithKeyUDFM,
+        foldUDFM,
         eltsUDFM,
-        filterUDFM, filterUDFM_Directly,
+        filterUDFM,
         isNullUDFM,
         sizeUDFM,
         intersectUDFM, udfmIntersectUFM,
-        disjointUDFM, disjointUdfmUfm,
+        disjointUDFM,
         equalKeysUDFM,
         minusUDFM,
         listToUDFM, listToUDFM_Directly,
-        listToUDFM_C_Directly,
         udfmMinusUFM, ufmMinusUDFM,
         partitionUDFM,
         udfmRestrictKeys,
         udfmRestrictKeysSet,
         anyUDFM, allUDFM,
-        pprUniqDFM, pprUDFM,
+        pprUniqDFM,
 
         udfmToList,
         udfmToUfm,
         nonDetStrictFoldUDFM,
         unsafeCastUDFMKey,
-        alwaysUnsafeUfmToUdfm,
     ) where
 
 import GHC.Prelude
@@ -81,7 +78,7 @@ import Data.Data
 import Data.Functor.Classes (Eq1 (..))
 import Data.List (sortBy)
 import Data.Function (on)
-import GHC.Types.Unique.FM (UniqFM, nonDetUFMToList, ufmToIntMap, unsafeIntMapToUFM)
+import GHC.Types.Unique.FM (UniqFM, ufmToIntMap, unsafeIntMapToUFM)
 import GHC.Data.SmallArray
 import GHC.Exts (State#, build)
 import GHC.ST (ST(..), runST)
@@ -254,11 +251,6 @@ addListToUDFM_Directly_C
 addListToUDFM_Directly_C f = foldl' (\m (k, v) -> addToUDFM_C_Directly f m k v)
 {-# INLINEABLE addListToUDFM_Directly_C #-}
 
--- | Like 'addListToUDFM_Directly_C' but also passes the unique key to the combine function
-addListToUDFM_Directly_CK
-  :: (Unique -> elt -> elt -> elt) -> UniqDFM key elt -> [(Unique,elt)] -> UniqDFM key elt
-addListToUDFM_Directly_CK f = foldl' (\m (k, v) -> addToUDFM_C_Directly (f k) m k v)
-{-# INLINEABLE addListToUDFM_Directly_CK #-}
 
 delFromUDFM :: Uniquable key => UniqDFM key elt -> key -> UniqDFM key elt
 delFromUDFM (UDFM m i) k = UDFM (M.delete (getKey $ getUnique k) m) i
@@ -269,14 +261,6 @@ plusUDFM_C f udfml@(UDFM _ i) udfmr@(UDFM _ j)
   -- to insert the smaller one into the bigger one
   | i > j = insertUDFMIntoLeft_C f udfml udfmr
   | otherwise = insertUDFMIntoLeft_C f udfmr udfml
-
--- | Like 'plusUDFM_C' but the combine function also receives the unique key
-plusUDFM_CK :: (Unique -> elt -> elt -> elt) -> UniqDFM key elt -> UniqDFM key elt -> UniqDFM key elt
-plusUDFM_CK f udfml@(UDFM _ i) udfmr@(UDFM _ j)
-  -- we will use the upper bound on the tag as a proxy for the set size,
-  -- to insert the smaller one into the bigger one
-  | i > j = insertUDFMIntoLeft_CK f udfml udfmr
-  | otherwise = insertUDFMIntoLeft_CK f udfmr udfml
 
 
 -- Note [Overflow on plusUDFM]
@@ -327,11 +311,6 @@ insertUDFMIntoLeft_C
 insertUDFMIntoLeft_C f udfml udfmr =
   addListToUDFM_Directly_C f udfml $ udfmToList udfmr
 
--- | Like 'insertUDFMIntoLeft_C', but the merge function also receives the unique key
-insertUDFMIntoLeft_CK
-  :: (Unique -> elt -> elt -> elt) -> UniqDFM key elt -> UniqDFM key elt -> UniqDFM key elt
-insertUDFMIntoLeft_CK f udfml udfmr =
-  addListToUDFM_Directly_CK f udfml $ udfmToList udfmr
 
 lookupUDFM :: Uniquable key => UniqDFM key elt -> key -> Maybe elt
 lookupUDFM (UDFM m _i) k = taggedFst `fmap` M.lookup (getKey $ getUnique k) m
@@ -361,13 +340,7 @@ fold_udfm k z m ub
   | usePigeonholeSort m ub = foldr k z (pigeonholeSort ub (\_ tv -> tv) m)
   | otherwise              = foldr k z (map taggedFst (sort_it m))
 
--- | Like 'foldUDFM' but the function also receives a key.
---
--- See Note [Cost of deterministic iteration].
-foldWithKeyUDFM :: (Unique -> elt -> a -> a) -> a -> UniqDFM key elt -> a
-{-# INLINE foldWithKeyUDFM #-}
 -- This INLINE was copied from foldUDFM
-foldWithKeyUDFM k z m = foldr (uncurry k) z (udfmToList m)
 
 -- | Performs a nondeterministic strict fold over the UniqDFM.
 -- It's O(n), same as the corresponding function on `UniqFM`.
@@ -488,10 +461,6 @@ pigeonholeSort ub mk m = build gen
 filterUDFM :: (elt -> Bool) -> UniqDFM key elt -> UniqDFM key elt
 filterUDFM p (UDFM m i) = UDFM (M.filter (\(TaggedVal v _) -> p v) m) i
 
-filterUDFM_Directly :: (Unique -> elt -> Bool) -> UniqDFM key elt -> UniqDFM key elt
-filterUDFM_Directly p (UDFM m i) = UDFM (M.filterWithKey p' m) i
-  where
-  p' k (TaggedVal v _) = p (mkUniqueGrimily k) v
 
 udfmRestrictKeys :: UniqDFM key elt -> UniqDFM key elt2 -> UniqDFM key elt
 udfmRestrictKeys (UDFM a i) (UDFM b _) = UDFM (M.restrictKeys a (M.keysSet b)) i
@@ -542,8 +511,6 @@ udfmIntersectUFM (UDFM x i) y = UDFM (M.intersection x (ufmToIntMap y)) i
 disjointUDFM :: UniqDFM key elt -> UniqDFM key elt -> Bool
 disjointUDFM (UDFM x _i) (UDFM y _j) = M.disjoint x y
 
-disjointUdfmUfm :: UniqDFM key elt -> UniqFM key elt2 -> Bool
-disjointUdfmUfm (UDFM x _i) y = M.disjoint x (ufmToIntMap y)
 
 minusUDFM :: UniqDFM key elt1 -> UniqDFM key elt2 -> UniqDFM key elt1
 minusUDFM (UDFM x i) (UDFM y _j) = UDFM (M.difference x y) i
@@ -578,16 +545,11 @@ listToUDFM = foldl' (\m (k, v) -> addToUDFM m k v) emptyUDFM
 listToUDFM_Directly :: [(Unique, elt)] -> UniqDFM key elt
 listToUDFM_Directly = foldl' (\m (u, v) -> addToUDFM_Directly m u v) emptyUDFM
 
-listToUDFM_C_Directly :: (elt -> elt -> elt) -> [(Unique, elt)] -> UniqDFM key elt
-listToUDFM_C_Directly f = foldl' (\m (u, v) -> addToUDFM_C_Directly f m u v) emptyUDFM
 
 -- | Apply a function to a particular element
 adjustUDFM :: Uniquable key => (elt -> elt) -> UniqDFM key elt -> key -> UniqDFM key elt
 adjustUDFM f (UDFM m i) k = UDFM (M.adjust (fmap f) (getKey $ getUnique k) m) i
 
--- | Apply a function to a particular element
-adjustUDFM_Directly :: (elt -> elt) -> UniqDFM key elt -> Unique -> UniqDFM key elt
-adjustUDFM_Directly f (UDFM m i) k = UDFM (M.adjust (fmap f) (getKey k) m) i
 
 -- | The expression (@'alterUDFM' f map k@) alters value x at k, or absence
 -- thereof. 'alterUDFM' can be used to insert, delete, or update a value in
@@ -677,10 +639,6 @@ anyUDFM p (UDFM m _i) = M.foldr ((||) . p . taggedFst) False m
 allUDFM :: (elt -> Bool) -> UniqDFM key elt -> Bool
 allUDFM p (UDFM m _i) = M.foldr ((&&) . p . taggedFst) True m
 
--- This should not be used in committed code, provided for convenience to
--- make ad-hoc conversions when developing
-alwaysUnsafeUfmToUdfm :: UniqFM key elt -> UniqDFM key elt
-alwaysUnsafeUfmToUdfm = listToUDFM_Directly . nonDetUFMToList
 
 -- | Cast the key domain of a UniqFM.
 --
@@ -700,9 +658,3 @@ pprUniqDFM ppr_elt ufm
   = brackets $ fsep $ punctuate comma $
     [ ppr uq <+> text ":->" <+> ppr_elt elt
     | (uq, elt) <- udfmToList ufm ]
-
-pprUDFM :: UniqDFM key a    -- ^ The things to be pretty printed
-       -> ([a] -> SDoc) -- ^ The pretty printing function to use on the elements
-       -> SDoc          -- ^ 'SDoc' where the things have been pretty
-                        -- printed
-pprUDFM ufm pp = pp (eltsUDFM ufm)

@@ -10,13 +10,13 @@
 module GHC.CmmToLlvm.Base (
 
         LlvmCmmDecl, LlvmBasicBlock,
-        LiveGlobalRegs, LiveGlobalRegUses,
-        LlvmUnresData, LlvmData, UnresLabel, UnresStatic,
+        LiveGlobalRegUses,
+        LlvmData,
 
         LlvmM,
         runLlvm, withClearVars, varLookup, varInsert,
         markStackReg, checkStackReg,
-        funLookup, funInsert, getLlvmVer,
+        funLookup, funInsert,
         dumpIfSetLlvm, renderLlvm, markUsedVar, getUsedVars,
         ghcInternalFunctions, getPlatform, getConfig,
 
@@ -24,7 +24,7 @@ module GHC.CmmToLlvm.Base (
         setUniqMeta, getUniqMeta, liftIO, liftUDSMT,
 
         cmmToLlvmType, widthToLlvmFloat, widthToLlvmInt, llvmFunTy,
-        llvmFunSig, llvmFunArgs, llvmStdFunAttrs, llvmFunAlign, llvmInfAlign,
+        llvmFunSig, llvmFunArgs, llvmStdFunAttrs, llvmFunAlign,
         llvmPtrBits, tysToParams, llvmFunSection, padLiveArgs, isFPR,
 
         lookupRegUse,
@@ -74,23 +74,12 @@ import qualified Control.Monad.IO.Class as IO
 type LlvmCmmDecl = GenCmmDecl [LlvmData] (Maybe RawCmmStatics) (ListGraph LlvmStatement)
 type LlvmBasicBlock = GenBasicBlock LlvmStatement
 
--- | Global registers live on proc entry
-type LiveGlobalRegs = [GlobalReg]
 type LiveGlobalRegUses = [GlobalRegUse]
 
--- | Unresolved code.
--- Of the form: (data label, data type, unresolved data)
-type LlvmUnresData = (CLabel, Section, LlvmType, [UnresStatic])
 
 -- | Top level LLVM Data (globals and type aliases)
 type LlvmData = ([LMGlobal], [LlvmType])
 
--- | An unresolved Label.
---
--- Labels are unresolved when we haven't yet determined if they are defined in
--- the module we are currently compiling, or an external one.
-type UnresLabel  = CmmLit
-type UnresStatic = Either UnresLabel LlvmStatic
 
 -- ----------------------------------------------------------------------------
 -- * Type translations
@@ -142,9 +131,6 @@ llvmFunSig' live lbl link
 llvmFunAlign :: Platform -> LMAlign
 llvmFunAlign platform = Just (platformWordSizeInBytes platform)
 
--- | Alignment to use for into tables
-llvmInfAlign :: Platform -> LMAlign
-llvmInfAlign platform = Just (platformWordSizeInBytes platform)
 
 -- | Section to use for a function
 llvmFunSection :: LlvmCgConfig -> LMString -> LMSection
@@ -387,9 +373,6 @@ getMetaUniqueId :: LlvmM MetaId
 getMetaUniqueId = LlvmM $ \env ->
     return (envFreshMeta env, env { envFreshMeta = succ $ envFreshMeta env })
 
--- | Get the LLVM version we are generating code for
-getLlvmVer :: LlvmM LlvmVersion
-getLlvmVer = getEnv envVersion
 
 -- | Dumps the document if the corresponding flag has been set by the user
 dumpIfSetLlvm :: DumpFlag -> String -> DumpFormat -> Outp.SDoc -> LlvmM ()

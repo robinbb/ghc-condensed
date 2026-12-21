@@ -15,7 +15,6 @@ module GHC.CoreToIface
     , toIfaceTyVar
       -- * Types
     , toIfaceType, toIfaceTypeX
-    , toIfaceKind
     , toIfaceTcArgs
     , toIfaceTyCon
     , toIfaceTyCon_name
@@ -180,8 +179,6 @@ toIfaceForAllTyBndrX fr (Bndr v vis) = Bndr (toIfaceBndrX fr v) (IfaceForAllTyFl
 ************************************************************************
 -}
 
-toIfaceKind :: Type -> IfaceType
-toIfaceKind = toIfaceType
 
 ---------------------
 toIfaceType :: Type -> IfaceType
@@ -717,7 +714,6 @@ toIfaceVar v
     ty   = idType v
     noinline_id | isConstraintKind (typeKind ty) = noinlineConstraintIdName
                 | otherwise                      = noinlineIdName
-
 
 
 ---------------------

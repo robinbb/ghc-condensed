@@ -10,7 +10,7 @@ module GHC.Platform.Reg (
         Reg(..),
         regSingle,
         realRegSingle,
-        isRealReg,      takeRealReg,
+        isRealReg,
         isVirtualReg,   takeVirtualReg,
 
         VirtualReg(..),
@@ -20,10 +20,7 @@ module GHC.Platform.Reg (
         getHiVRegFromLo,
 
         RealReg(..),
-        regNosOfRealReg,
-        realRegsAlias,
-
-        liftPatchFnToRegReg
+        realRegsAlias
 )
 
 where
@@ -159,11 +156,6 @@ instance Outputable RealReg where
          = case reg of
                 RealRegSingle i         -> text "%r"  <> int i
 
-regNosOfRealReg :: RealReg -> [RegNo]
-regNosOfRealReg rr
- = case rr of
-        RealRegSingle r1        -> [r1]
-
 
 realRegsAlias :: RealReg -> RealReg -> Bool
 realRegsAlias rr1 rr2 =
@@ -212,12 +204,6 @@ isRealReg reg
         RegReal _       -> True
         RegVirtual _    -> False
 
-takeRealReg :: Reg -> Maybe RealReg
-takeRealReg reg
- = case reg of
-        RegReal rr      -> Just rr
-        _               -> Nothing
-
 
 isVirtualReg :: Reg -> Bool
 isVirtualReg reg
@@ -230,13 +216,3 @@ takeVirtualReg reg
  = case reg of
         RegReal _       -> Nothing
         RegVirtual vr   -> Just vr
-
-
--- | The patch function supplied by the allocator maps VirtualReg to RealReg
---      regs, but sometimes we want to apply it to plain old Reg.
---
-liftPatchFnToRegReg  :: (VirtualReg -> RealReg) -> (Reg -> Reg)
-liftPatchFnToRegReg patchF reg
- = case reg of
-        RegVirtual vr   -> RegReal (patchF vr)
-        RegReal _       -> reg

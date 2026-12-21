@@ -28,7 +28,7 @@ module GHC.Parser.PostProcess (
         setRdrNameSpace,
         fromSpecTyVarBndr, fromSpecTyVarBndrs,
         annBinds,
-        stmtsAnchor, stmtsLoc,
+        stmtsLoc,
         addModifiersToDecl,
 
         cvBindGroup,
@@ -334,7 +334,6 @@ mkDataFamInst loc new_or_data cType (mcxt, bndrs, tycl_hdr)
                           , feqn_rhs    = defn })))) }
 
 
-
 mkTyFamInst :: SrcSpan
             -> TyFamInstEqn GhcPs
             -> EpToken "type"
@@ -474,13 +473,6 @@ patch_layout :: AnnListLayout -> AnnListLayout
 patch_layout (AnnListLayout _) = AnnListNoLayout
 patch_layout lo = lo
 
--- | The anchor for a stmtlist is based on either the location or
--- the first semicolon annotion.
-stmtsAnchor :: Located (OrdList (EpToken tok),a) -> Maybe EpaLocation
-stmtsAnchor (L (RealSrcSpan l mb) ((ConsOL (EpTok (EpaSpan (RealSrcSpan r rb))) _), _))
-  = Just $ widenAnchorS (EpaSpan (RealSrcSpan l mb)) (RealSrcSpan r rb)
-stmtsAnchor (L (RealSrcSpan l mb) _) = Just $ EpaSpan (RealSrcSpan l mb)
-stmtsAnchor _ = Nothing
 
 stmtsLoc :: Located (OrdList (EpToken tok),a) -> SrcSpan
 stmtsLoc (L l ((ConsOL aa _), _))
@@ -918,7 +910,6 @@ data_con_ty_con dc
   = Unqual (setOccNameSpace tcClsName (getOccName dc))
 
 
-
 {- Note [setRdrNameSpace for wired-in names]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 In GHC.Types, which declares (:), we have
@@ -1249,7 +1240,6 @@ importDeclQualifiedStyle mPre mPost =
     (Nothing, Just post) -> pure (Just post, QualifiedPost)
     (Just pre, Nothing) -> pure (Just pre, QualifiedPre)
     (Nothing, Nothing) -> pure (Nothing, NotQualified)
-
 
 
 -- -------------------------------------------------------------------------
@@ -2915,7 +2905,6 @@ mkImport cconv safety (L loc sLit, v, ty) (timport, td) =
           , fd_fi     = spec
           , fd_modifiers = []
           }
-
 
 
 -- the string "foo" is ambiguous: either a header or a C identifier.  The

@@ -6,7 +6,6 @@ import GHC.Prelude
 
 import GHC.Types.Id
 import GHC.Types.Var.Env
-import GHC.Utils.Monad.StrictState
 
 import GHC.Utils.Outputable
 import GHC.Utils.Misc
@@ -49,9 +48,6 @@ substBndr id' (Subst in_scope env)
       | no_change = delVarEnv env id'
       | otherwise = extendVarEnv env id' new_id
 
--- | @substBndrs = runState . traverse (state . substBndr)@
-substBndrs :: Traversable f => f Id -> Subst -> (f Id, Subst)
-substBndrs = runState . traverse (state . substBndr)
 
 -- | Substitutes an occurrence of an identifier for its counterpart recorded
 -- in the 'Subst'.
