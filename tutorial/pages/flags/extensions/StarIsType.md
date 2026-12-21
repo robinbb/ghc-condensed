@@ -2,18 +2,41 @@
 title: "StarIsType"
 flag: "StarIsType"
 kind: extension
-status: stub
 summary: >-
-  Deleted language extension, hard-coded off.
+  Deleted extension, hard-coded off: `*` is an ordinary type operator, and
+  the kind of types is `Type`.
+codes:
+  - GHC-24180
+  - GHC-46537
 staging:
   - "-XNoStarIsType"
 ---
 
+## What changed
+
+Under StarIsType, which every edition of GHC includes, `*` in a type or a
+kind means `Type`. In ghc-condensed the extension is deleted and `*` is an
+ordinary type operator, which a kind such as `* -> *` uses without its
+operands: an error, `GHC-24180`.
+
+## What to do
+
+- Write `Type`, imported from `Data.Kind`, as the [Types and
+  signatures](../../transformations/types.md) chapter shows in its section
+  "`Type` for `*`".
+- Delete the extension wherever it is named, in either form (`StarIsType` or
+  `NoStarIsType`): in `LANGUAGE` pragmas, where ghc-condensed rejects it as
+  an unsupported extension (`GHC-46537`), and in `-X` options, including a
+  Cabal file's `default-extensions`, where it is an unrecognised flag.
+
+::: {include=star-kind}
+:::
+
 ## Staging with GHC
 
-GHC's `-XNoStarIsType` turns the extension off, as the fork does, in every
-module that does not turn it on itself. Delete the `LANGUAGE` pragmas that
-name it, and GHC then rejects what the fork rejects.
+GHC's `-XNoStarIsType` turns the extension off, and GHC then gives the
+fork's error, `GHC-24180`. A `StarIsType` pragma in a module overrides the
+option: delete it.
 
 ## The fork's record
 

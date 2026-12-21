@@ -26,16 +26,17 @@ written or begun; the others are planned.
     variables, unused top-level definitions, unused local bindings, unused
     `forall` binders, unused type patterns, record wildcards that bind
     nothing, pattern bindings that bind no variable.
-5.  `do` notation: discarded results, ApplicativeDo, RecursiveDo,
-    QualifiedDo.
-6.  Classes and instances: derived `Typeable`, missing methods,
-    non-canonical instances, deriving without a strategy, overlapping and
-    incoherent instances.
-7.  Types and signatures: local signatures, bindings that generalise
-    without the monomorphism restriction, identity conversions, deep
-    subsumption, `Type` for `*`, kind signatures where CUSKs served.
-8.  Records: missing fields, updates that only a type disambiguates,
-    selectors and updates that may fail.
+5.  [`do` notation](do-notation.md) (begun): discarded results,
+    ApplicativeDo, RecursiveDo, QualifiedDo.
+6.  [Classes and instances](classes.md) (begun): derived `Typeable`,
+    missing methods, non-canonical instances, deriving without a strategy,
+    overlapping and incoherent instances.
+7.  [Types and signatures](types.md) (begun): local signatures, bindings
+    that generalise without the monomorphism restriction, identity
+    conversions, deep subsumption, `Type` for `*`, kind signatures where
+    CUSKs served.
+8.  [Records](records.md) (begun): missing fields, updates that only a type
+    disambiguates, selectors and updates that may fail.
 9.  [Patterns](patterns.md) (begun): incomplete and redundant matches,
     inaccessible code, the model limit, n+k patterns.
 10. Syntax and literals: Arrows, datatype contexts, NumDecimals,

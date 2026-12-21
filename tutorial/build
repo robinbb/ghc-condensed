@@ -192,10 +192,12 @@ end
 none = flag_pages.select { |pg| Array(pg.meta['staging']).empty? }
 staging_md << <<~MD
 
-  ## What GHC cannot approximate
+  ## Flags without a staging option
 
-  For these changes GHC has no option that comes near the fork's
-  behaviour, so they are made after the move to ghc-condensed:
+  For most of these flags only the name is gone, so there is nothing to
+  stage but the deletion of the name. For the others GHC has no option
+  that comes near the fork's behaviour, and the change is made after the
+  move to ghc-condensed. Each flag's page says which.
 
   #{none.map { |pg| "- [`#{pg.flag}`](#{pg.path})#{pg.meta['status'] == 'stub' ? ' (stub)' : ''}" }.join("\n")}
 MD

@@ -10,9 +10,9 @@ staging: []
 
 ## Staging with GHC
 
-No GHC option is known to approximate this change. GHC still accepts what
-the fork rejects here, so this change is made after the move to
-ghc-condensed.
+The name was a deprecated alias of `NamedFieldPuns`, which is still an
+extension of ghc-condensed. Write that name in its place, which GHC accepts
+as well.
 
 ## The fork's record
 

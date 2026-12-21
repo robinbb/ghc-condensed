@@ -2,19 +2,37 @@
 title: "-Wsimplifiable-class-constraints"
 flag: "-Wsimplifiable-class-constraints"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Gone.
+  Deleted warning flag. The check is gone: it warned only without
+  MonoLocalBinds, which is always on.
 codes:
-  - GHC-62412
+  - GHC-93741
 staging: []
 ---
 
+## What changed
+
+In GHC, `-Wsimplifiable-class-constraints`, on by default, warns about a
+class constraint in a signature that an instance could simplify, such as
+`Eq [a]`, in a module without MonoLocalBinds. ghc-condensed has
+MonoLocalBinds always on, so the warning could never fire, and it went with
+its flag.
+
+## What to do
+
+- Nothing in the program: The warning concerned programs that
+  NoMonoLocalBinds let through, and that extension is off for good, so there
+  is no rewrite.
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
 ## Staging with GHC
 
-No GHC option is known to approximate this change. GHC still accepts what
-the fork rejects here, so this change is made after the move to
-ghc-condensed.
+There is nothing to stage beyond
+[MonoLocalBinds](../extensions/MonoLocalBinds.md): GHC's `-XMonoLocalBinds`
+silences the warning, as the fork does.
 
 ## The fork's record
 

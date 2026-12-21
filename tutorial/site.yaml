@@ -21,6 +21,7 @@ nav:
       - staging.md
       - worked-port.md
       - second-worked-port.md
+      - third-worked-port.md
   - section: Transformations
     pages:
       - transformations/index.md
@@ -28,6 +29,10 @@ nav:
       - transformations/imports.md
       - transformations/library.md
       - transformations/bindings.md
+      - transformations/do-notation.md
+      - transformations/classes.md
+      - transformations/types.md
+      - transformations/records.md
       - transformations/patterns.md
   - section: Reference
     pages:

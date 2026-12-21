@@ -5,14 +5,16 @@ kind: extension
 status: stub
 summary: >-
   Deleted language extension.
-staging: []
+staging:
+  - "-XRankNTypes"
 ---
 
 ## Staging with GHC
 
-No GHC option is known to approximate this change. GHC still accepts what
-the fork rejects here, so this change is made after the move to
-ghc-condensed.
+The name was a deprecated alias of `RankNTypes`, whose own
+[page](RankNTypes.md) says how the fork treats it. GHC's `-XRankNTypes`
+gives GHC the fork's behaviour; delete the alias from pragmas and options
+before the move to ghc-condensed, which rejects it.
 
 ## The fork's record
 

@@ -2,19 +2,44 @@
 title: "MonoLocalBinds"
 flag: "MonoLocalBinds"
 kind: extension
-status: stub
 summary: >-
-  Deleted language extension, hard-coded on.
+  Deleted extension, hard-coded on: a local binding without a signature that
+  mentions a variable of the enclosing function has one type, not one for
+  each use.
+codes:
+  - GHC-83865
+  - GHC-46537
 staging:
   - "-XMonoLocalBinds"
 ---
 
+## What changed
+
+Under MonoLocalBinds, a local binding without a signature is generalised
+only if every variable that it mentions is closed. GHC2024 includes the
+extension, and GADTs and TypeFamilies imply it in GHC; the older editions
+leave it off. In ghc-condensed the extension is deleted and its behaviour is
+always on.
+
+## What to do
+
+- Give a local binding that is used at two types a signature, as the [Types
+  and signatures](../../transformations/types.md) chapter shows in its
+  section "Local bindings used at two types".
+- Delete the extension wherever it is named, in either form
+  (`MonoLocalBinds` or `NoMonoLocalBinds`): in `LANGUAGE` pragmas, where
+  ghc-condensed rejects it as an unsupported extension (`GHC-46537`), and in
+  `-X` options, including a Cabal file's `default-extensions`, where it is
+  an unrecognised flag.
+
+::: {include=local-signature}
+:::
+
 ## Staging with GHC
 
-GHC's `-XMonoLocalBinds` turns the extension on in every module, as the
-fork does. The `LANGUAGE` pragmas that name it can then be deleted. GHC
-cannot be made to reject them, so delete them before the move to
-ghc-condensed, which does.
+GHC's `-XMonoLocalBinds` turns the extension on for a module of an older
+edition, and GHC then reports what the fork reports. A `NoMonoLocalBinds`
+pragma in a module overrides the option, so delete such pragmas first.
 
 ## The fork's record
 
