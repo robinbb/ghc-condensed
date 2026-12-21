@@ -164,8 +164,9 @@ questions").
     grammars.
 
 7.  **The appendix**, "Pragmas and options": deleted extension names in
-    `LANGUAGE` pragmas, deleted warning flags and the `-fwarn-` spellings,
-    unrecognised and misplaced pragmas.
+    `LANGUAGE` pragmas, old names, deleted warning flags and the `-fwarn-`
+    spellings, unrecognised and misplaced pragmas, documentation comments
+    that attach to nothing, and options whose default changed.
 
 The flags' pages are not scheduled apart: a chapter counts as done only
 when no flag page that it covers is still a stub. Of the 62 extensions, 45

@@ -128,7 +128,9 @@ main = print (size Nothing)
 ```
 
 Delete such pragmas, and every option that turns a warning off, at the
-start of the staging stage. GHC then reports what the pragma hid.
+start of the staging stage. GHC then reports what the pragma hid. The
+appendix [Pragmas and options](pragmas-and-options.md) treats the names
+and the spellings to look for.
 
 ```{.haskell example=pragma-overrides-staging variant=halfway ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where

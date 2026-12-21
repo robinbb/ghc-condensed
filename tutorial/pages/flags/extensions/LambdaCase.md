@@ -2,19 +2,41 @@
 title: "LambdaCase"
 flag: "LambdaCase"
 kind: extension
-status: stub
 summary: >-
-  Deleted language extension, hard-coded on.
+  Deleted extension, hard-coded on: `\case` and `\cases` are always
+  expressions with alternatives.
+codes:
+  - GHC-88464
+  - GHC-46537
 staging:
   - "-XLambdaCase"
 ---
 
+## What changed
+
+LambdaCase adds the expressions `\case` and `\cases`. GHC2024 includes it.
+In ghc-condensed the extension is deleted and its behaviour is always on. A
+program that did not have the extension changes only if it has a lambda
+whose first variable is called `cases`.
+
+## What to do
+
+- Give a lambda's variable called `cases` another name, as the appendix
+  [Pragmas and options](../../pragmas-and-options.md) shows in its section
+  "A name that turns syntax on".
+- Delete the extension wherever it is named, in either form (`LambdaCase` or
+  `NoLambdaCase`): in `LANGUAGE` pragmas, where ghc-condensed rejects it as
+  an unsupported extension (`GHC-46537`), and in `-X` options, including a
+  Cabal file's `default-extensions`, where it is an unrecognised flag.
+
+::: {include=variable-named-cases}
+:::
+
 ## Staging with GHC
 
-GHC's `-XLambdaCase` turns the extension on in every module, as the fork
-does. The `LANGUAGE` pragmas that name it can then be deleted. GHC cannot
-be made to reject them, so delete them before the move to ghc-condensed,
-which does.
+GHC's `-XLambdaCase` turns the extension on for a module that does not have
+it. Delete the extension's `LANGUAGE` pragmas before the move to
+ghc-condensed, which rejects them.
 
 ## The fork's record
 

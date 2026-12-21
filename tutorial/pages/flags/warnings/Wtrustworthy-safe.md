@@ -2,21 +2,31 @@
 title: "-Wtrustworthy-safe"
 flag: "-Wtrustworthy-safe"
 kind: changed-default
-status: stub
 summary: >-
-  Default changed. Now: On by default (`-Wdefault`; upstream has it in
-  `-Wall`): a module marked `Trustworthy` that safe inference finds `Safe`
-  warns under plain flags; `-Wno-trustw...
+  Changed default. The warning about a module marked Trustworthy that is
+  Safe is on by default.
 codes:
   - GHC-19244
-staging: []
+staging:
+  - "-Wtrustworthy-safe"
 ---
+
+## What changed
+
+`-Wtrustworthy-safe` warns, with `GHC-19244`, about a module that is marked
+`Trustworthy` although the compiler can infer that it is safe. In GHC the
+warning is in `-Wall`; in ghc-condensed it is on by default. It remains a
+warning, and only a module of the editions Haskell98 and Haskell2010 can
+meet it.
+
+## What to do
+
+- Nothing, for the program to compile. To silence the warning, mark the
+  module `Safe`, or give the option `-Wno-trustworthy-safe`.
 
 ## Staging with GHC
 
-No GHC option is known to approximate this change. GHC still accepts what
-the fork rejects here, so this change is made after the move to
-ghc-condensed.
+GHC's `-Wtrustworthy-safe` turns the warning on, as the fork does.
 
 ## The fork's record
 

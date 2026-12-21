@@ -2,19 +2,33 @@
 title: "GADTSyntax"
 flag: "GADTSyntax"
 kind: extension
-status: stub
 summary: >-
-  Deleted language extension, hard-coded on.
+  Deleted extension, hard-coded on: a data type may be declared by the
+  signatures of its constructors.
+codes:
+  - GHC-46537
 staging:
   - "-XGADTSyntax"
 ---
 
+## What changed
+
+GADTSyntax allows the form `data T a where`. GHC2021 and GHC2024 include it.
+In ghc-condensed the extension is deleted and its behaviour is always on. A
+program needs no rewrite for it.
+
+## What to do
+
+- Delete the extension wherever it is named, in either form (`GADTSyntax` or
+  `NoGADTSyntax`): in `LANGUAGE` pragmas, where ghc-condensed rejects it as
+  an unsupported extension (`GHC-46537`), and in `-X` options, including a
+  Cabal file's `default-extensions`, where it is an unrecognised flag.
+
 ## Staging with GHC
 
-GHC's `-XGADTSyntax` turns the extension on in every module, as the fork
-does. The `LANGUAGE` pragmas that name it can then be deleted. GHC cannot
-be made to reject them, so delete them before the move to ghc-condensed,
-which does.
+GHC's `-XGADTSyntax` turns the extension on for a module that does not have
+it. Delete the extension's `LANGUAGE` pragmas before the move to
+ghc-condensed, which rejects them.
 
 ## The fork's record
 

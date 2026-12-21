@@ -2,16 +2,33 @@
 title: "-Wsemigroup"
 flag: "-Wsemigroup"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Gone.
-staging: []
+  Deleted warning flag. The flag did nothing in GHC any more, so only its
+  name is gone.
+codes:
+  - GHC-93741
+staging:
+  - "-Werror=deprecated-flags"
 ---
+
+## What changed
+
+In GHC the flag `-Wsemigroup` is deprecated and controls no check:
+`Semigroup` is now a superclass of `Monoid`. In ghc-condensed the name is
+gone, and no program is affected.
+
+## What to do
+
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
 
 ## Staging with GHC
 
-There is nothing to stage: the fork rejects only the name, so delete it
-from pragmas, options and Cabal files before the move to ghc-condensed.
+GHC's `-Werror=deprecated-flags` makes its warning about the deprecated name
+an error, `GHC-53692`, as the appendix [Pragmas and
+options](../../pragmas-and-options.md) shows in its section "Old names".
 
 ## The fork's record
 

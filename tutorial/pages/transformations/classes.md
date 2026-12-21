@@ -363,7 +363,7 @@ allow it. OverlappingInstances, long deprecated, allowed it for every
 instance of a module. ghc-condensed deletes the extension: an instance
 overlaps only by its own pragma.
 
-```{.haskell example=overlapping-instances variant=before ghc=ok staging-options="-XNoIncoherentInstances" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+```{.haskell example=overlapping-instances variant=before ghc=ok staging-options="-Werror=deprecated-flags" ghc-staged=fail:GHC-53692 fork=fail:GHC-46537 run=yes}
 {-# LANGUAGE OverlappingInstances #-}
 module Main (main) where
 
@@ -387,7 +387,7 @@ compilers. It is reported where the instance is used, not where it is
 declared, so a library can compile and leave the error to the modules that
 use it.
 
-```{.haskell example=overlapping-instances variant=halfway staging-options="-XNoIncoherentInstances" ghc-staged=fail:GHC-43085 fork=fail:GHC-43085}
+```{.haskell example=overlapping-instances variant=halfway staging-options="-Werror=deprecated-flags" ghc-staged=fail:GHC-43085 fork=fail:GHC-43085}
 module Main (main) where
 
 import Prelude (Bool (True), IO, String, putStrLn, (>>))
@@ -410,7 +410,7 @@ specific instance win. Its counterpart, `OVERLAPPING`, on the specific
 instance does the same for that one instance, and serves when the general
 instance is in a module that you cannot change.
 
-```{.haskell example=overlapping-instances variant=after staging-options="-XNoIncoherentInstances" ghc-staged=ok fork=ok run=yes}
+```{.haskell example=overlapping-instances variant=after staging-options="-Werror=deprecated-flags" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (Bool (True), IO, String, putStrLn, (>>))
@@ -434,10 +434,11 @@ with many instances that overlap each other can say exactly that with
 
 ### Staging with GHC
 
-OverlappingInstances is in no edition, so deleting the pragma is the whole
-of the staging: GHC then gives the fork's error. There is no option to
-recommend against an `-X` option of a build tool, since GHC deprecates
-`-XNoOverlappingInstances` itself; delete the option where it is written.
+OverlappingInstances is in no edition, and GHC deprecates its name.
+`-Werror=deprecated-flags` makes GHC reject the pragma, `GHC-53692`, and
+once the pragma is deleted GHC gives the fork's error for the instances. GHC
+deprecates `-XNoOverlappingInstances` too, so delete an `-X` option where it
+is written.
 
 ## Incoherent instances
 
