@@ -4,12 +4,26 @@ summary: >-
   The Prelude is never imported implicitly, and literals, negation,
   literal patterns and do blocks use the names in scope; each module lists
   what it takes from the Prelude, including the names that its syntax
-  needs.
+  needs. Every import is used, every import and export item means what
+  it says, and pattern synonyms are named with `data`.
 flags:
   - ImplicitPrelude
   - RebindableSyntax
+  - -Wunused-imports
+  - -Wdodgy-imports
+  - -Wdodgy-exports
+  - -Wduplicate-exports
+  - -Wpattern-namespace-specifier
+  - ExplicitNamespaces
 codes:
   - GHC-76037
+  - GHC-66111
+  - GHC-38856
+  - GHC-99623
+  - GHC-61689
+  - GHC-75356
+  - GHC-47854
+  - GHC-58481
 ---
 
 The renamer resolves each name in a module against what the module
@@ -190,3 +204,349 @@ main = do
 GHC does not use these names, so with `-Wunused-imports` it reports each
 of them as a redundant import. The warning is harmless, and the name must
 stay: ghc-condensed needs it.
+
+## Unused imports
+
+GHC reports an unused import as a warning, under `-Wunused-imports` (in
+`-W`). ghc-condensed reports it as an error, under `-w` too: `GHC-66111`
+for a whole import from which the module uses nothing, and `GHC-38856`
+for the names of an item list that the module does not use. The fork
+reports these once the module's names are resolved, and before it checks
+the module's patterns.
+
+```{.haskell example=unused-whole-import variant=before ghc=ok fork=fail:GHC-66111 run=yes}
+module Main (main) where
+
+import Data.Char
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "hi"
+```
+
+The rewrite deletes the import.
+
+```{.haskell example=unused-whole-import variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "hi"
+```
+
+An item that the module does not use is deleted from its list, and the
+import goes if its list becomes empty.
+
+```{.haskell example=unused-import-item variant=before ghc=ok fork=fail:GHC-38856 run=yes}
+module Main (main) where
+
+import Data.List (nub, sort)
+import Prelude (IO, Int, fromInteger, print)
+
+main :: IO ()
+main = print (sort [3, 1, 2 :: Int])
+```
+
+```{.haskell example=unused-import-item variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.List (sort)
+import Prelude (IO, Int, fromInteger, print)
+
+main :: IO ()
+main = print (sort [3, 1, 2 :: Int])
+```
+
+An import that only one branch of a CPP conditional uses goes inside that
+branch, since the other configurations of the module see it unused.
+
+### A name imported twice
+
+When two imports bring the same entity into scope, GHC counts each use for
+one of them only, and the other import's item is unused. It prefers an
+unqualified import to a qualified one, a whole import to an item list, a
+`T(..)` item to a listed name, and then the earlier import. Here both
+lists name `map`, the same function, and the Prelude's comes second.
+
+```{.haskell example=name-imported-twice variant=before ghc=ok fork=fail:GHC-38856 run=yes}
+module Main (main) where
+
+import Data.List (map, sort)
+import Prelude (IO, Int, fromInteger, map, print, (+))
+
+main :: IO ()
+main = print (sort (map (+ 1) [3, 1, 2 :: Int]))
+```
+
+The rewrite deletes the item that the fork reports.
+
+```{.haskell example=name-imported-twice variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.List (map, sort)
+import Prelude (IO, Int, fromInteger, print, (+))
+
+main :: IO ()
+main = print (sort (map (+ 1) [3, 1, 2 :: Int]))
+```
+
+### Imports kept for their instances
+
+A module imported only for the instances that it defines provides no name
+that the module uses, so a whole import of it is unused. An empty item
+list imports the instances alone, as the fork's message suggests. Here
+`Instances` defines the `Show` instance of `Shape`, which `print` uses.
+
+```{.haskell example=instances-only-import variant=before ghc=ok fork=fail:GHC-66111 run=yes}
+module Shapes (Shape (Circle, Square)) where
+
+import Prelude (Int)
+
+data Shape = Circle Int | Square Int
+```
+
+```{.haskell example=instances-only-import variant=before ghc=ok fork=fail:GHC-66111 run=yes}
+module Instances () where
+
+import Prelude (Show (show), (++))
+import Shapes (Shape (Circle, Square))
+
+instance Show Shape where
+  show (Circle r) = "circle " ++ show r
+  show (Square s) = "square " ++ show s
+```
+
+```{.haskell example=instances-only-import variant=before ghc=ok fork=fail:GHC-66111 run=yes}
+module Main (main) where
+
+import Instances
+import Prelude (IO, fromInteger, print)
+import Shapes (Shape (Circle))
+
+main :: IO ()
+main = print (Circle 2)
+```
+
+```{.haskell .hidden example=instances-only-import variant=after ghc=ok fork=ok run=yes}
+module Shapes (Shape (Circle, Square)) where
+
+import Prelude (Int)
+
+data Shape = Circle Int | Square Int
+```
+
+```{.haskell .hidden example=instances-only-import variant=after ghc=ok fork=ok run=yes}
+module Instances () where
+
+import Prelude (Show (show), (++))
+import Shapes (Shape (Circle, Square))
+
+instance Show Shape where
+  show (Circle r) = "circle " ++ show r
+  show (Square s) = "square " ++ show s
+```
+
+```{.haskell example=instances-only-import variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Instances ()
+import Prelude (IO, fromInteger, print)
+import Shapes (Shape (Circle))
+
+main :: IO ()
+main = print (Circle 2)
+```
+
+## Dodgy imports
+
+GHC warns, under `-Wdodgy-imports` (in `-W`), about an import item that
+cannot mean what it seems to say; ghc-condensed rejects it, under `-w`
+too. `GHC-99623` reports a `T(..)` item for a type that has nothing to
+bring along: a type synonym, a type imported abstractly, a class without
+methods. `GHC-61689` reports a `hiding` clause that names something the
+module does not export, and `GHC-10237` a hidden child that its parent
+lacks.
+
+```{.haskell example=synonym-with-dotdot variant=before ghc=ok fork=fail:GHC-99623 run=yes}
+module Main (main) where
+
+import Prelude (IO, String (..), putStrLn)
+
+greeting :: String
+greeting = "hello"
+
+main :: IO ()
+main = putStrLn greeting
+```
+
+`String` is a synonym, with no constructors to import; the rewrite names
+it alone.
+
+```{.haskell example=synonym-with-dotdot variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, String, putStrLn)
+
+greeting :: String
+greeting = "hello"
+
+main :: IO ()
+main = putStrLn greeting
+```
+
+A `hiding` clause often outlives the name that it hid: the Prelude
+exported `catch` long ago, and old modules still hide it.
+
+```{.haskell example=hiding-unexported variant=before ghc=ok fork=fail:GHC-61689 run=yes}
+module Main (main) where
+
+import Prelude hiding (catch)
+
+main :: IO ()
+main = print (length "abc")
+```
+
+The rewrite deletes the name from the clause, and the clause if it
+becomes empty.
+
+```{.haskell example=hiding-unexported variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+
+main :: IO ()
+main = print (length "abc")
+```
+
+## Exports
+
+The export list has the same two kinds of error. GHC warns, under
+`-Wdodgy-exports` (in `-W`), about a `T(..)` item with nothing to export
+along with `T`, and, under `-Wduplicate-exports` (on by default), about an
+entity that the list exports twice; ghc-condensed rejects both, with
+`GHC-75356` and `GHC-47854`, under `-w` too. A `module M` item that
+exports nothing, because `M` is imported qualified only or with an empty
+list, is an error as well, `GHC-64649`.
+
+```{.haskell example=synonym-export-with-dotdot variant=before ghc=ok fork=fail:GHC-75356 run=yes}
+module Main (main, Name (..)) where
+
+import Prelude (IO, String, putStrLn)
+
+type Name = String
+
+main :: IO ()
+main = putStrLn ("hello" :: Name)
+```
+
+```{.haskell example=synonym-export-with-dotdot variant=after ghc=ok fork=ok run=yes}
+module Main (main, Name) where
+
+import Prelude (IO, String, putStrLn)
+
+type Name = String
+
+main :: IO ()
+main = putStrLn ("hello" :: Name)
+```
+
+An entity counts as exported twice when one item names it and another
+covers it, as `Pretty (..)` covers the method `pretty`. The rewrite keeps
+one of the two.
+
+```{.haskell example=duplicate-export variant=before ghc=ok fork=fail:GHC-47854 run=yes}
+module Main (main, Pretty (..), pretty) where
+
+import Prelude (Bool (False, True), IO, String, putStrLn)
+
+class Pretty a where
+  pretty :: a -> String
+
+instance Pretty Bool where
+  pretty True = "yes"
+  pretty False = "no"
+
+main :: IO ()
+main = putStrLn (pretty True)
+```
+
+```{.haskell example=duplicate-export variant=after ghc=ok fork=ok run=yes}
+module Main (main, Pretty (..)) where
+
+import Prelude (Bool (False, True), IO, String, putStrLn)
+
+class Pretty a where
+  pretty :: a -> String
+
+instance Pretty Bool where
+  pretty True = "yes"
+  pretty False = "no"
+
+main :: IO ()
+main = putStrLn (pretty True)
+```
+
+## The `pattern` namespace
+
+GHC accepts the keyword `pattern` before a pattern synonym in an import or
+export list, and warns about it under `-Wpattern-namespace-specifier` (in
+`-Wcompat`), suggesting `data` instead. ghc-condensed no longer has that
+syntax: the keyword is a parse error, `GHC-58481`. `data`, which the
+ExplicitNamespaces extension allows and both compilers accept, takes its
+place.
+
+```{.haskell example=pattern-namespace variant=before ghc=ok fork=fail:GHC-58481 run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Shapes (Shape (Circle), pattern Unit) where
+
+import Prelude (Int, Show, fromInteger, (==))
+
+data Shape = Circle Int
+  deriving (Show)
+
+pattern Unit :: Shape
+pattern Unit = Circle 1
+```
+
+```{.haskell example=pattern-namespace variant=before ghc=ok fork=fail:GHC-58481 run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (main) where
+
+import Prelude (IO, print)
+import Shapes (pattern Unit)
+
+main :: IO ()
+main = print Unit
+```
+
+```{.haskell example=pattern-namespace variant=after ghc=ok fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Shapes (Shape (Circle), data Unit) where
+
+import Prelude (Int, Show, fromInteger, (==))
+
+data Shape = Circle Int
+  deriving (Show)
+
+pattern Unit :: Shape
+pattern Unit = Circle 1
+```
+
+```{.haskell example=pattern-namespace variant=after ghc=ok fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (main) where
+
+import Prelude (IO, print)
+import Shapes (data Unit)
+
+main :: IO ()
+main = print Unit
+```
+
+The synonym's definition matches the literal `1`, so `Shapes` imports
+`fromInteger` and `(==)` (see "Syntax uses the names in scope" above).

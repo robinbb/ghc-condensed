@@ -2,17 +2,39 @@
 title: "-Wx-partial"
 flag: "-Wx-partial"
 kind: category
-status: stub
 summary: >-
-  Deleted warning category. Now: The functions the category warned about are
-  gone: `head`, `tail`, `init` and `last` are not in `GHC.Internal.List`, so
-  not in `Prelude`, `Data.List`, `GHC.Li...
+  Deleted warning category, with the functions that it warned about:
+  `head`, `tail`, `init` and `last` are gone from the Prelude and
+  `Data.List`.
 codes:
-  - GHC-63394
+  - GHC-61689
+  - GHC-88464
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, the `x-partial` warning category (on by default) warns about uses
+of `head` and `tail`, which fail on an empty list. ghc-condensed removes
+the functions themselves, with `init` and `last`: they are not in
+`Prelude`, `Data.List`, `GHC.List` or `GHC.OldList`. An import item that
+names one is an error, `GHC-61689`, and a use under a whole import a name
+not in scope, `GHC-88464`.
+
+## What to do
+
+- Rewrite each use with `Data.List.NonEmpty`, with a pattern match, or, for
+  `tail`, with `drop 1` where an empty result is right, as the
+  [Library changes](../../transformations/library.md) chapter shows.
+- No module defines the category any more. `-Wx-partial` and
+  `-Wno-x-partial` are still accepted, as every `-Wx-⟨category⟩` is, and
+  control nothing, so they can be deleted.
+
+::: {include=head-of-list}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-10.
 - Now: The functions the category warned about are gone: `head`, `tail`,

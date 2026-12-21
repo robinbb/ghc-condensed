@@ -2,13 +2,40 @@
 title: "ExplicitNamespaces"
 flag: "ExplicitNamespaces"
 kind: extension
-status: stub
 summary: >-
-  Deleted language extension, hard-coded on.
+  Deleted extension, hard-coded on: the keywords `type` and `data` are
+  always accepted before a name in import and export lists, fixity
+  declarations, pragmas, expressions and patterns.
+codes:
+  - GHC-46537
+  - GHC-58481
 ---
 
-The fork's record of this change, from `DELETED-EXTENSIONS.md` at the fork's
-root:
+## What changed
+
+ExplicitNamespaces allows the keywords `type` and `data` before a name, to
+say which namespace the name belongs to. GHC2024 enables it, and so do
+TypeFamilies and TypeOperators. In ghc-condensed the extension is deleted
+and its behaviour is always on, so the keywords are accepted in import
+and export lists, fixity declarations, pragmas, expressions and patterns.
+The older keyword `pattern` in import and export lists is gone.
+
+## What to do
+
+- Write `data` where an import or export list wrote `pattern`, as the
+  [Imports and exports](../../transformations/imports.md) chapter shows in
+  its section "The `pattern` namespace".
+- Delete the extension wherever it is named: in `LANGUAGE` pragmas, where
+  ghc-condensed rejects it as an unsupported extension (`GHC-46537`), and in
+  `-X` options, including a Cabal file's `default-extensions`, where it is
+  an unrecognised flag.
+
+::: {include=pattern-namespace}
+:::
+
+## The fork's record
+
+From `DELETED-EXTENSIONS.md` at the fork's root:
 
 - Category: Syntax.
 - Hard-coded: On.

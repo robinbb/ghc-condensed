@@ -2,19 +2,42 @@
 title: "-Wunused-imports"
 flag: "-Wunused-imports"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag; the SOURCE-import case a
-  warning no flag controls.
+  Deleted warning flag. An import from which a module uses nothing, and
+  an import item that it does not use, are errors, GHC-66111 and
+  GHC-38856, whatever the flags.
 codes:
   - GHC-66111
   - GHC-38856
-  - GHC-88907
-  - GHC-52986
+  - GHC-93741
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, `-Wunused-imports` (in `-W`) warns about an import from which the
+module uses nothing and about the items of an import list that it does
+not use. In ghc-condensed the flag is deleted, and both are errors,
+`GHC-66111` and `GHC-38856`, under `-w` too. A `{-# SOURCE #-}` import
+that no cycle needs stays a warning, which no flag controls.
+
+## What to do
+
+- Delete the unused import, or the unused item. Keep an import that the
+  module needs only for its instances as `import M ()`, and of a name
+  imported twice, delete the item that the fork reports. The
+  [Imports and exports](../../transformations/imports.md) chapter shows
+  each, in its section "Unused imports".
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
+::: {include=unused-import-item}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-11-30.
 - Now: Error, no flag; the SOURCE-import case a warning no flag controls.
