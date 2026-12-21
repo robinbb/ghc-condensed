@@ -151,11 +151,13 @@ questions").
     - `do` notation: ApplicativeDo, RecursiveDo, QualifiedDo.
     - Patterns: n+k patterns.
     - Syntax and literals: Arrows, datatype contexts, NumDecimals,
-      QualifiedStrings, overflowed literals, empty enumerations.
+      QualifiedStrings, MultilineStrings, overflowed literals, empty
+      enumerations, operators with a space on one side.
     - Imports and exports: level imports.
     - Classes and instances: overlapping and incoherent instances.
-    - Optimisation pragmas: rules, SPECIALISE and UNPACK pragmas,
-      strictness flags on unlifted fields.
+    - Optimisation pragmas: rules, SPECIALISE pragmas (useless ones, and
+      those with several types) and UNPACK pragmas, strictness flags on
+      unlifted fields.
 
 6.  **Build tools**, once the checker builds more than `ghc --make` (see
     "Open questions"): Cabal package descriptions, Alex lexers, Happy

@@ -2,17 +2,42 @@
 title: "OverlappingInstances"
 flag: "OverlappingInstances"
 kind: extension
-status: stub
 summary: >-
-  Deleted language extension, hard-coded off.
+  Deleted extension, hard-coded off: an instance overlaps another only by
+  its own pragma.
+codes:
+  - GHC-43085
+  - GHC-46537
 staging: []
 ---
 
+## What changed
+
+OverlappingInstances, which GHC deprecates, let every instance of a module
+overlap others. In ghc-condensed the extension is deleted, and an instance
+overlaps only by its own `OVERLAPPING`, `OVERLAPPABLE` or `OVERLAPS` pragma,
+which GHC accepts too.
+
+## What to do
+
+- Mark the instances, as the [Classes and
+  instances](../../transformations/classes.md) chapter shows in its section
+  "Overlapping instances".
+- Delete the extension wherever it is named, in either form
+  (`OverlappingInstances` or `NoOverlappingInstances`): in `LANGUAGE`
+  pragmas, where ghc-condensed rejects it as an unsupported extension
+  (`GHC-46537`), and in `-X` options, including a Cabal file's
+  `default-extensions`, where it is an unrecognised flag.
+
+::: {include=overlapping-instances}
+:::
+
 ## Staging with GHC
 
-No GHC option is known to approximate this change. GHC still accepts what
-the fork rejects here, so this change is made after the move to
-ghc-condensed.
+The extension is in no edition, so GHC has it off too unless a pragma, a
+Cabal file or an option names it: delete those, and GHC rejects what the
+fork rejects. GHC deprecates `-XNoOverlappingInstances`, so delete an `-X`
+option where it is written.
 
 ## The fork's record
 

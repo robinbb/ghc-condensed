@@ -2,18 +2,41 @@
 title: "QualifiedStrings"
 flag: "QualifiedStrings"
 kind: extension
-status: stub
 summary: >-
-  Deleted language extension, hard-coded off.
+  Deleted extension, hard-coded off: `M."text"` is not a literal.
+codes:
+  - GHC-47082
+  - GHC-46537
 staging:
   - "-XNoQualifiedStrings"
 ---
 
+## What changed
+
+Under QualifiedStrings, `M."text"` calls the `fromString` of the module `M`.
+In ghc-condensed the extension is deleted, and the text is a constructor
+`M`, an operator `.` and a string.
+
+## What to do
+
+- Call the module's `fromString`, as the [Syntax and
+  literals](../../transformations/syntax.md) chapter shows in its section
+  "Qualified string literals".
+- Delete the extension wherever it is named, in either form
+  (`QualifiedStrings` or `NoQualifiedStrings`): in `LANGUAGE` pragmas, where
+  ghc-condensed rejects it as an unsupported extension (`GHC-46537`), and in
+  `-X` options, including a Cabal file's `default-extensions`, where it is
+  an unrecognised flag.
+
+::: {include=qualified-string}
+:::
+
 ## Staging with GHC
 
-GHC's `-XNoQualifiedStrings` turns the extension off, as the fork does, in
-every module that does not turn it on itself. Delete the `LANGUAGE` pragmas
-that name it, and GHC then rejects what the fork rejects.
+The extension is in no edition, so GHC has it off too unless a pragma, a
+Cabal file or an option names it: delete those, and GHC rejects what the
+fork rejects. `-XNoQualifiedStrings` serves against an `-X` option of a
+build tool; a module's own pragma overrides it.
 
 ## The fork's record
 
