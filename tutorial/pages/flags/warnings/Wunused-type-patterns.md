@@ -2,15 +2,45 @@
 title: "-Wunused-type-patterns"
 flag: "-Wunused-type-patterns"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag.
+  Deleted warning flag. A type variable that a type family equation's
+  or instance's patterns bind and its right-hand side does not use is an
+  error, GHC-40910, whatever the flags.
 codes:
   - GHC-40910
+  - GHC-93741
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, `-Wunused-type-patterns` (outside `-Wall`) warns about a type
+variable bound by the patterns of a type family or data family instance (a
+`type instance`, a `data instance`, an equation of a closed family, an
+associated instance) that the right-hand side does not use. In
+ghc-condensed the flag is deleted and such a variable is an error,
+`GHC-40910`, under `-w` too. A variable that occurs twice in the patterns,
+or the class variable of an associated instance, counts as used, and a
+name that begins with an underscore is never reported.
+
+## What to do
+
+- Replace the variable with a wildcard, `_`, as the
+  [Names and bindings](../../transformations/bindings.md) chapter shows in
+  its section "Unused type patterns", after deleting the module's
+  `TypeFamilies` pragma, which the fork rejects first. A variable that an
+  explicit `forall` binds takes a name that begins with an underscore
+  instead, since a wildcard cannot be a `forall` binder.
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
+::: {include=unused-type-pattern}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-14.
 - Now: Error, no flag. A type variable bound by the patterns of a type

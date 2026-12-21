@@ -8,7 +8,7 @@ summary: >-
 Each chapter gathers the rewrites of one kind: the change that the fork
 makes, how to recognise a program that it affects (usually by the
 diagnostic code that the fork reports), and how to rewrite that program so
-that both compilers accept it.
+that ghc-condensed accepts it.
 
 ## Chapters
 
@@ -22,10 +22,10 @@ written or begun; the others are planned.
     `do` and negation need, unused and dodgy imports, dodgy and duplicate
     exports, the `pattern` namespace, level imports.
 3.  [Library changes](library.md): `head`, `tail`, `init` and `last`.
-4.  Names and bindings: shadowing, unused pattern variables, unused
-    top-level definitions, unused local bindings, unused `forall` binders,
-    unused type patterns, record wildcards that bind nothing, pattern
-    bindings that bind no variable.
+4.  [Names and bindings](bindings.md): shadowing, unused pattern
+    variables, unused top-level definitions, unused local bindings, unused
+    `forall` binders, unused type patterns, record wildcards that bind
+    nothing, pattern bindings that bind no variable.
 5.  `do` notation: discarded results, ApplicativeDo, RecursiveDo,
     QualifiedDo.
 6.  Classes and instances: derived `Typeable`, missing methods,

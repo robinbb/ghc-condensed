@@ -38,9 +38,9 @@ RESULTS = T.load_results
 
 problems = EXAMPLES.values.flat_map do |ex|
   list = ex.variants.values.flat_map do |v|
-    T::COMPILERS.filter_map do |c, cname|
+    v.compilers.filter_map do |c|
       s = T.status(RESULTS, ex, v, c)
-      "#{ex.name}/#{v.name}: #{cname} #{s}" unless s == :pass
+      "#{ex.name}/#{v.name}: #{T::COMPILERS[c]} #{s}" unless s == :pass
     end
   end
   list << "#{ex.name}: the runs differ" if RESULTS.dig('examples', ex.name, 'same_output') == false
@@ -140,16 +140,15 @@ def caption(ex, v, page, anchor, target)
           [T.strong(T.text("#{v.name.capitalize}.")), { 't' => 'Space' }] +
             T.text('Example ') + [T.code(ex.name)] + T.text(': ')
         end
-  T::COMPILERS.each_key.with_index do |c, i|
+  v.compilers.each_with_index do |c, i|
     inl += T.text('; ') unless i.zero?
     inl += verdict_inlines(c, v.expect[c], page.root)
   end
   inl += T.text('. ')
-  by = T::COMPILERS.keys.group_by { |c| T.status(RESULTS, ex, v, c) }
+  by = v.compilers.group_by { |c| T.status(RESULTS, ex, v, c) }
   notes = []
   notes << "The check against #{names(by[:mismatch])} FAILED." if by[:mismatch]
-  notes << "Checked against #{names(by[:pass])}." if by[:pass] && by[:pass].size < T::COMPILERS.size
-  notes << 'Both verdicts are checked.' if by[:pass]&.size == T::COMPILERS.size
+  notes << "Checked against #{names(by[:pass])}." if by[:pass]
   notes << "Not yet checked against #{names(by[:unchecked])}." if by[:unchecked]
   inl += T.text(notes.join(' '))
   if target == :html
@@ -171,7 +170,8 @@ end
 def notes(ex, v, target)
   r = T.result(RESULTS, ex, v) or return []
   out = []
-  T::COMPILERS.each do |c, cname|
+  v.compilers.each do |c|
+    cname = T::COMPILERS[c]
     rc = r[c]
     next if rc.nil? || rc['verdict'] == 'unchecked'
     next if v.expect[c].outcome == 'ok' && rc['verdict'] == 'pass'
@@ -179,7 +179,7 @@ def notes(ex, v, target)
     diag = rc['diagnostics'].to_s.rstrip
     out.concat(output_blocks("#{cname} reports:", diag, target)) unless diag.empty?
   end
-  run = T::COMPILERS.keys.reverse.filter_map { |c| r.dig(c, 'run') }.first
+  run = v.compilers.reverse.filter_map { |c| r.dig(c, 'run') }.first
   if run
     label = run['exit'].zero? ? 'It prints:' : "It exits with status #{run['exit']}, printing:"
     out.concat(output_blocks(label, run['stdout'], target))
@@ -359,7 +359,7 @@ rules = {
     [name, { 'page' => ex.page, 'variants' => ex.variants.to_h do |vname, v|
       [vname, { 'anchor' => v.anchor(name), 'files' => v.files, 'options' => v.options, 'run' => v.run,
                 'expect' => v.expect.transform_values(&:to_s),
-                'status' => T::COMPILERS.keys.to_h { |c| [c, T.status(RESULTS, ex, v, c).to_s] } }]
+                'status' => v.compilers.to_h { |c| [c, T.status(RESULTS, ex, v, c).to_s] } }]
     end }]
   end
 }

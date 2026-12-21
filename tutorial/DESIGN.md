@@ -28,13 +28,16 @@ records the decisions taken since 2026-12-20 and their reasons.
     replace the Ruby driver later without touching a page.
 
 3.  **Examples are checked in place.** The code lives in the pages, as
-    literate code does; `check` extracts it, compiles each variant with
-    both compilers, compares the outcome with the page's expected verdicts,
-    and records the messages and the output. The approach follows the
-    TypeScript handbook's checked samples and Scala's mdoc, whose failing
-    blocks carry their expected errors. A plain literate Haskell file
-    cannot serve: it is one module, and a page holds many programs, some
-    of which must fail.
+    literate code does; `check` extracts it, compiles each `before` variant
+    with both compilers and every other variant with ghc-condensed alone,
+    compares the outcome with the page's expected verdicts, and records the
+    messages and the output. A port targets the fork: the rewritten code is
+    not meant to compile with GHC, which rejects, for one, a type family
+    whose module has lost its `TypeFamilies` pragma (decided 2026-12-21).
+    The approach follows the TypeScript handbook's checked samples and
+    Scala's mdoc, whose failing blocks carry their expected errors. A plain
+    literate Haskell file cannot serve: it is one module, and a page holds
+    many programs, some of which must fail.
 
 4.  **The reference compiler is the fork point.** "GHC 10" means GHC built
     from commit `3d326d7d28`, the fork point (in-tree version 10.1): it is

@@ -52,7 +52,7 @@ main = print (size Nothing)
 With `fromInteger` imported, the module gets as far as the pattern-match
 checker, which reports that `size` has no equation for `Just`.
 
-```{.haskell example=two-phases variant=halfway ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=two-phases variant=halfway fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Nothing), fromInteger, print)
@@ -64,10 +64,10 @@ main :: IO ()
 main = print (size Nothing)
 ```
 
-The second rewrite adds the missing equation, and both compilers accept
+The second rewrite adds the missing equation, and ghc-condensed accepts
 the module.
 
-```{.haskell example=two-phases variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=two-phases variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Just, Nothing), fromInteger, print)
@@ -86,12 +86,18 @@ does. Across modules, `ghc --make` stops at the first module that fails,
 unless it is given `-fkeep-going`, and a Cabal build stops at the first
 failing module of each component.
 
-## Every step is a program that GHC accepts
+## The port leaves GHC behind
 
-Every rewrite in this tutorial produces a program that both compilers
-accept: the build checks each *after* variant against GHC and
-ghc-condensed alike. A port can therefore proceed one error at a time in
-the original code base, and each intermediate state still builds with
-GHC. A rewrite that adds an alternative for a case that the program never
-meets keeps the program's behaviour; where the tutorial claims so, it runs
-both variants and compares their output.
+A port produces a program for ghc-condensed. The check judges each
+*before* variant with both compilers, since it is the program as GHC
+accepts it, and every rewritten variant with ghc-condensed alone. A ported
+program is not meant to compile with GHC, and the tutorial does not check
+whether it does: some rewrites delete what GHC needs, such as the
+`LANGUAGE` pragma of an extension that the fork has hard-coded on. A port
+therefore belongs on a branch of its own, not in a code base that must go
+on building with GHC.
+
+What the port keeps is the program's behaviour. A rewrite that adds an
+alternative for a case that the program never meets changes nothing that
+it does; where the tutorial claims so, it runs the original with GHC and
+the rewrite with ghc-condensed and compares their output.

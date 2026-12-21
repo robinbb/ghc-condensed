@@ -10,12 +10,14 @@ summary: >-
 
 An example is a small, complete program. Most examples come in two
 variants: *before*, a program that GHC accepts and ghc-condensed rejects,
-and *after*, the same program rewritten so that both compilers accept it.
+and *after*, the same program rewritten so that ghc-condensed accepts it.
 Some examples have other variants: *wrong*, a tempting rewrite that
 ghc-condensed rejects too, shown so that it is not made, or an
 intermediate step of a longer rewrite, such as *halfway*. A caption
-precedes each variant. It names the example and states each compiler's
-verdict:
+precedes each variant. It names the example and states the verdict of each
+compiler that judges it: GHC and ghc-condensed for a *before* variant,
+which is the program as GHC accepts it, and ghc-condensed alone for every
+other variant, which is code written for the fork:
 
 - *accepts it*: the program compiles without error.
 - *rejects it with* `GHC-nnnnn`: compilation fails, and the compiler's
@@ -28,9 +30,10 @@ claim of the author's, not yet a fact.
 
 After the code come the messages of a compiler that rejected the program,
 exactly as it printed them, and, for a program that the tutorial runs, its
-output. When both variants of an example are run, the check requires that
-they print the same output and exit in the same way: the rewrite has not
-changed what the program does.
+output. When the variants of an example are run, the check requires that
+they all print the same output and exit in the same way, GHC's build of
+the original as much as the fork's build of the rewrite: the rewrite has
+not changed what the program does.
 
 ## Why every example imports the Prelude
 

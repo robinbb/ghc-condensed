@@ -2,15 +2,38 @@
 title: "-Wunused-pattern-binds"
 flag: "-Wunused-pattern-binds"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag.
+  Deleted warning flag. A pattern binding that binds no variable, such as
+  `() = e`, is an error, GHC-61367, whatever the flags.
 codes:
   - GHC-61367
+  - GHC-93741
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, `-Wunused-pattern-binds` (in `-W`) warns about a pattern binding
+that binds no variable, which, being lazy, does nothing. In ghc-condensed
+the flag is deleted and such a binding is an error, `GHC-61367`, under
+`-w` too. A lone `_`, a banged binding and a splice are exempt.
+
+## What to do
+
+- Delete the binding, or, where it was meant to run as an assertion, make it
+  strict with a bang, as the
+  [Names and bindings](../../transformations/bindings.md) chapter shows in
+  its section "Pattern bindings that bind no variable".
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
+::: {include=no-variable-binding}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-05.
 - Now: Error, no flag.

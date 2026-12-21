@@ -110,14 +110,15 @@ module Main (main) where
 ```
 ````
 
-| Attribute     | Meaning                                                                                                                                                   |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `example`     | The example's name: lower-case words joined by hyphens, unique across the site.                                                                           |
-| `variant`     | The version of the example, usually `before` or `after` (default `main`).                                                                                 |
-| `ghc`, `fork` | The expected verdict of each compiler: `ok`, `fail`, or `fail:GHC-nnnnn[,GHC-nnnnn]`, the codes that its messages must include. Each variant states both. |
-| `file`        | The file that the block belongs to; by default the module's path from its `module` header, or `Main.hs`.                                                  |
-| `run`         | `yes` to link and run the variant; every run of an example must print the same output and exit the same way.                                              |
-| `ghc-options` | Options for both compilers, as one shell-quoted string.                                                                                                   |
+| Attribute     | Meaning                                                                                                                                      |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `example`     | The example's name: lower-case words joined by hyphens, unique across the site.                                                              |
+| `variant`     | The version of the example, usually `before` or `after` (default `main`).                                                                    |
+| `fork`        | ghc-condensed's expected verdict, on every variant: `ok`, `fail`, or `fail:GHC-nnnnn[,GHC-nnnnn]`, the codes that its messages must include. |
+| `ghc`         | GHC's expected verdict, `ok`: on a `before` variant, and only there.                                                                         |
+| `file`        | The file that the block belongs to; by default the module's path from its `module` header, or `Main.hs`.                                     |
+| `run`         | `yes` to link and run the variant; every run of an example must print the same output and exit the same way.                                 |
+| `ghc-options` | Options for every compiler that judges the variant, as one shell-quoted string.                                                              |
 
 Blocks of one variant with the same `file` are joined in order, so prose
 can come between the parts of one module. A block with the class `.hidden`
@@ -142,8 +143,13 @@ To show an example that another page defines, write a fenced div:
 - A `before` variant is a program that GHC accepts, written as a GHC user
   would write it, except for the import list when the example is not about
   imports.
-- Run both variants (`run=yes`) whenever the rewrite claims to keep the
-  program's behaviour.
+- Only a `before` variant has a GHC verdict. Every other variant is code
+  written for ghc-condensed, which alone judges it: do not shape a rewrite
+  so that GHC accepts it too, and do not say in the prose what GHC makes
+  of it.
+- Run every variant that compiles (`run=yes`) whenever the rewrite claims
+  to keep the program's behaviour: GHC's build of the `before` variant and
+  the fork's build of the `after` variant must then print the same output.
 - Name the variants `before` and `after`; `wrong` for a tempting rewrite
   that ghc-condensed rejects too, shown so that it is not made; and a
   plain word such as `halfway` for an intermediate step. The caption

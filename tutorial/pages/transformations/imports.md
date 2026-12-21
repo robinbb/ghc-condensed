@@ -53,7 +53,7 @@ module uses. A list, not a whole `import Prelude`: an import that brings
 nothing into use is an error in ghc-condensed, and the list also says which
 names a later edit may remove.
 
-```{.haskell example=implicit-prelude variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=implicit-prelude variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, length, print)
@@ -105,7 +105,7 @@ main = print (1 + 2 :: Int)
 The rewrite adds the name to the import list, as the fork's message
 suggests.
 
-```{.haskell example=literal-needs-frominteger variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=literal-needs-frominteger variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (+))
@@ -131,7 +131,7 @@ main :: IO ()
 main = print (isZero 0)
 ```
 
-```{.haskell example=literal-pattern-needs-eq variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=literal-pattern-needs-eq variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (Bool (False, True), IO, Int, fromInteger, print, (==))
@@ -160,7 +160,7 @@ main = do
   putStrLn "two"
 ```
 
-```{.haskell example=do-needs-then variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=do-needs-then variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, putStrLn, (>>))
@@ -186,7 +186,7 @@ main = do
   print n
 ```
 
-```{.haskell example=do-pattern-needs-fail variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=do-pattern-needs-fail variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -226,7 +226,7 @@ main = putStrLn "hi"
 
 The rewrite deletes the import.
 
-```{.haskell example=unused-whole-import variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=unused-whole-import variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, putStrLn)
@@ -248,7 +248,7 @@ main :: IO ()
 main = print (sort [3, 1, 2 :: Int])
 ```
 
-```{.haskell example=unused-import-item variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=unused-import-item variant=after fork=ok run=yes}
 module Main (main) where
 
 import Data.List (sort)
@@ -281,7 +281,7 @@ main = print (sort (map (+ 1) [3, 1, 2 :: Int]))
 
 The rewrite deletes the item that the fork reports.
 
-```{.haskell example=name-imported-twice variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=name-imported-twice variant=after fork=ok run=yes}
 module Main (main) where
 
 import Data.List (map, sort)
@@ -328,7 +328,7 @@ main :: IO ()
 main = print (Circle 2)
 ```
 
-```{.haskell .hidden example=instances-only-import variant=after ghc=ok fork=ok run=yes}
+```{.haskell .hidden example=instances-only-import variant=after fork=ok run=yes}
 module Shapes (Shape (Circle, Square)) where
 
 import Prelude (Int)
@@ -336,7 +336,7 @@ import Prelude (Int)
 data Shape = Circle Int | Square Int
 ```
 
-```{.haskell .hidden example=instances-only-import variant=after ghc=ok fork=ok run=yes}
+```{.haskell .hidden example=instances-only-import variant=after fork=ok run=yes}
 module Instances () where
 
 import Prelude (Show (show), (++))
@@ -347,7 +347,7 @@ instance Show Shape where
   show (Square s) = "square " ++ show s
 ```
 
-```{.haskell example=instances-only-import variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=instances-only-import variant=after fork=ok run=yes}
 module Main (main) where
 
 import Instances ()
@@ -383,7 +383,7 @@ main = putStrLn greeting
 `String` is a synonym, with no constructors to import; the rewrite names
 it alone.
 
-```{.haskell example=synonym-with-dotdot variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=synonym-with-dotdot variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, String, putStrLn)
@@ -410,7 +410,7 @@ main = print (length "abc")
 The rewrite deletes the name from the clause, and the clause if it
 becomes empty.
 
-```{.haskell example=hiding-unexported variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=hiding-unexported variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -440,7 +440,7 @@ main :: IO ()
 main = putStrLn ("hello" :: Name)
 ```
 
-```{.haskell example=synonym-export-with-dotdot variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=synonym-export-with-dotdot variant=after fork=ok run=yes}
 module Main (main, Name) where
 
 import Prelude (IO, String, putStrLn)
@@ -471,7 +471,7 @@ main :: IO ()
 main = putStrLn (pretty True)
 ```
 
-```{.haskell example=duplicate-export variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=duplicate-export variant=after fork=ok run=yes}
 module Main (main, Pretty (..)) where
 
 import Prelude (Bool (False, True), IO, String, putStrLn)
@@ -492,9 +492,9 @@ main = putStrLn (pretty True)
 GHC accepts the keyword `pattern` before a pattern synonym in an import or
 export list, and warns about it under `-Wpattern-namespace-specifier` (in
 `-Wcompat`), suggesting `data` instead. ghc-condensed no longer has that
-syntax: the keyword is a parse error, `GHC-58481`. `data`, which the
-ExplicitNamespaces extension allows and both compilers accept, takes its
-place.
+syntax: the keyword is a parse error, `GHC-58481`. `data` takes its place;
+the ExplicitNamespaces extension, which allows it, is always on in the
+fork.
 
 ```{.haskell example=pattern-namespace variant=before ghc=ok fork=fail:GHC-58481 run=yes}
 {-# LANGUAGE PatternSynonyms #-}
@@ -522,7 +522,7 @@ main :: IO ()
 main = print Unit
 ```
 
-```{.haskell example=pattern-namespace variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=pattern-namespace variant=after fork=ok run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Shapes (Shape (Circle), data Unit) where
@@ -536,7 +536,7 @@ pattern Unit :: Shape
 pattern Unit = Circle 1
 ```
 
-```{.haskell example=pattern-namespace variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=pattern-namespace variant=after fork=ok run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Main (main) where
