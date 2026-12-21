@@ -2,16 +2,31 @@
 title: "-Wwarnings-deprecations"
 flag: "-Wwarnings-deprecations"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Gone.
+  Deleted warning flag, the old name of `-Wdeprecations`, which stays.
+codes:
+  - GHC-93741
 staging: []
 ---
 
+## What changed
+
+In GHC `-Wwarnings-deprecations` is a second spelling of `-Wdeprecations`,
+the flag for `WARNING` and `DEPRECATED` pragmas. ghc-condensed has the
+current name alone, and the warning is unchanged.
+
+## What to do
+
+- Write `-Wdeprecations` in its place, as the appendix [Pragmas and
+  options](../../pragmas-and-options.md) shows in its section "Old names",
+  wherever the old name stands: in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
 ## Staging with GHC
 
-There is nothing to stage: the fork rejects only the name, so delete it
-from pragmas, options and Cabal files before the move to ghc-condensed.
+GHC accepts both spellings without a word, so there is nothing to stage.
+Search the source and the build files for the old one.
 
 ## The fork's record
 

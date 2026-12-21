@@ -9,6 +9,7 @@ codes:
   - GHC-46537
 staging:
   - "-XNoRecursiveDo"
+  - "-Werror=deprecated-flags"
 ---
 
 ## What changed
@@ -28,10 +29,10 @@ ghc-condensed has neither name, and no recursive `do` blocks.
 
 ## Staging with GHC
 
-The extension is in no edition, so GHC has it off too unless a pragma, a
-Cabal file or an option names it: delete those, and GHC rejects what the
-fork rejects. The option for the current name, `-XNoRecursiveDo`, serves
-against an `-X` option of a build tool; a module's own pragma overrides it.
+GHC's `-Werror=deprecated-flags` makes its warning about the deprecated name
+an error, `GHC-53692`. With the pragma gone, GHC reports the `rec` statement
+as the fork does. `-XNoRecursiveDo` serves against an `-X` option of a build
+tool; a module's own pragma overrides it.
 
 ## The fork's record
 

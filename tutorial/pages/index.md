@@ -60,7 +60,10 @@ code:
 
 ## Status
 
-The tutorial has only begun. Most pages about flags are stubs, which hold
-the fork's record of the change and nothing more, and most chapters are not
-yet written. The fork itself still changes: each page applies to the
-version of ghc-condensed named at the foot of the page.
+Every change to the language and to the warnings has its section and its
+examples, and every deleted or changed flag its page. Two things are
+missing. The chapter on the build tools (Cabal, Alex and Happy) is not
+written, and the treatment of the implicit Prelude is provisional, since the
+fork's behaviour there is expected to change; the page of ImplicitPrelude
+still holds only the fork's record. The fork itself still changes: each page
+applies to the version of ghc-condensed named at the foot of the page.

@@ -2,22 +2,36 @@
 title: "-Wunused-packages"
 flag: "-Wunused-packages"
 kind: changed-default
-status: stub
 summary: >-
-  Default changed. Now: On, and an error, by default;
-  `-Wwarn=unused-packages` (or a bare `-Wwarn`) makes it a warning,
-  `-Wno-unused-packages` turns it off.
+  Changed default. A package that the options name and no module uses is an
+  error, GHC-42258, unless an option says otherwise.
 codes:
   - GHC-42258
 staging:
   - "-Werror=unused-packages"
 ---
 
+## What changed
+
+`-Wunused-packages` reports a package that is named by `-package` or
+`-package-id`, as Cabal names each entry of `build-depends`, and used by no
+module. In GHC it is off by default. In ghc-condensed it is on by default,
+and an error, `GHC-42258`. The flag stays: `-Wwarn=unused-packages` makes
+the error a warning, and `-Wno-unused-packages` turns it off.
+
+## What to do
+
+- Delete the option, or the entry of `build-depends`, as the appendix
+  [Pragmas and options](../../pragmas-and-options.md) shows in its section
+  "Packages that no module uses".
+
+::: {include=unused-package}
+:::
+
 ## Staging with GHC
 
-GHC's `-Werror=unused-packages` turns the warning into an error, as the
-fork does. A module's own `OPTIONS_GHC` pragma that turns the warning off
-(`-Wno-unused-packages`, `-w`) overrides it, so delete such pragmas first.
+GHC's `-Werror=unused-packages` gives GHC the fork's default, with the
+fork's code, `GHC-42258`.
 
 ## The fork's record
 

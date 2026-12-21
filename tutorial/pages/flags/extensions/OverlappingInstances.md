@@ -8,7 +8,8 @@ summary: >-
 codes:
   - GHC-43085
   - GHC-46537
-staging: []
+staging:
+  - "-Werror=deprecated-flags"
 ---
 
 ## What changed
@@ -34,10 +35,10 @@ which GHC accepts too.
 
 ## Staging with GHC
 
-The extension is in no edition, so GHC has it off too unless a pragma, a
-Cabal file or an option names it: delete those, and GHC rejects what the
-fork rejects. GHC deprecates `-XNoOverlappingInstances`, so delete an `-X`
-option where it is written.
+GHC's `-Werror=deprecated-flags` makes its warning about the deprecated name
+an error, `GHC-53692`. With the pragma gone, GHC gives the fork's error,
+`GHC-43085`. GHC deprecates `-XNoOverlappingInstances` too, so delete an
+`-X` option where it is written.
 
 ## The fork's record
 

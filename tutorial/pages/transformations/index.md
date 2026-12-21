@@ -50,8 +50,10 @@ written or begun; the others are planned.
 
 ## Appendix
 
-Pragmas and options (planned): deleted extension names in `LANGUAGE`
-pragmas, deleted warning flags and the `-fwarn-` spellings, unrecognised
-and misplaced pragmas. It sits with the [flags' pages](../flags/index.md)
-and the [index of codes](../codes.md), which say what changed flag by flag
-and code by code, and link to the chapters.
+[Pragmas and options](../pragmas-and-options.md): deleted extension names in
+`LANGUAGE` pragmas, old names, deleted warning flags and the `-fwarn-`
+spellings, unrecognised and misplaced pragmas, documentation comments that
+document nothing, and options whose default changed. It sits with the
+[flags' pages](../flags/index.md) and the [index of codes](../codes.md),
+which say what changed flag by flag and code by code, and link to the
+chapters.

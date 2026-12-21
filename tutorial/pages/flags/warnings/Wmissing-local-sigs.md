@@ -2,16 +2,37 @@
 title: "-Wmissing-local-sigs"
 flag: "-Wmissing-local-sigs"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Gone.
-staging: []
+  Deleted warning flag, the old name of `-Wmissing-local-signatures`, which
+  stays.
+codes:
+  - GHC-93741
+staging:
+  - "-Werror=deprecated-flags"
 ---
+
+## What changed
+
+In GHC `-Wmissing-local-sigs` is a deprecated name of
+`-Wmissing-local-signatures`. ghc-condensed has the current name alone, and
+the warning is unchanged.
+
+## What to do
+
+- Write `-Wmissing-local-signatures` in its place, as the appendix [Pragmas
+  and options](../../pragmas-and-options.md) shows in its section "Old
+  names", wherever the old name stands: in `OPTIONS_GHC` pragmas, in
+  `ghc-options` fields and on command lines. ghc-condensed rejects a warning
+  flag that it does not know, with `GHC-93741`.
+
+::: {include=old-warning-name}
+:::
 
 ## Staging with GHC
 
-There is nothing to stage: the fork rejects only the name, so delete it
-from pragmas, options and Cabal files before the move to ghc-condensed.
+GHC's `-Werror=deprecated-flags` makes its warning about the deprecated name
+an error, `GHC-53692`, as the appendix [Pragmas and
+options](../../pragmas-and-options.md) shows in its section "Old names".
 
 ## The fork's record
 
