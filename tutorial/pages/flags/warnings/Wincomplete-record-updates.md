@@ -2,21 +2,45 @@
 title: "-Wincomplete-record-updates"
 flag: "-Wincomplete-record-updates"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag.
+  Deleted warning flag. A record update that may fail is an error,
+  GHC-62161, whatever the flags.
 codes:
   - GHC-62161
+  - GHC-93741
 staging:
   - "-Werror=incomplete-record-updates"
 ---
 
+## What changed
+
+In GHC, `-Wincomplete-record-updates` (in `-Wall`) warns about an update of
+a field that not every constructor of its type has, where the pattern-match
+checker cannot rule the other constructors out. In ghc-condensed the flag is
+deleted and such an update is an error, `GHC-62161`, the code of every match
+that can fail, under `-w` too.
+
+## What to do
+
+- Match on the constructors before the update, as the
+  [Records](../../transformations/records.md) chapter shows in its section
+  "Updates that may fail".
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
+::: {include=partial-update}
+:::
+
 ## Staging with GHC
 
-GHC's `-Werror=incomplete-record-updates` turns the warning into an error,
-as the fork does. A module's own `OPTIONS_GHC` pragma that turns the
-warning off (`-Wno-incomplete-record-updates`, `-w`) overrides it, so
-delete such pragmas first.
+GHC's `-Werror=incomplete-record-updates` makes its warning an error with
+the fork's code, `GHC-62161`; the
+[Records](../../transformations/records.md) chapter's section "Updates that
+may fail" shows GHC's verdicts under it. A module's own `OPTIONS_GHC` pragma
+that turns the warning off overrides the option, so delete such pragmas
+first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

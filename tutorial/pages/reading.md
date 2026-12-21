@@ -29,8 +29,8 @@ verdict is one of:
   [index of codes](codes.md).
 
 The caption then says whether those verdicts were checked when the page was
-built, and against which compiler and options. A verdict that has not been checked is a
-claim of the author's, not yet a fact.
+built, and against which compiler and options. A verdict that has not been
+checked is a claim of the author's, not yet a fact.
 
 After the code come the messages of a compiler that rejected the program,
 exactly as it printed them, and, for a program that the tutorial runs, its

@@ -4,24 +4,33 @@ summary: >-
   Every match must cover every case. A match that can fail is an error,
   whatever its shape (equations, case alternatives, guards, lambdas,
   pattern bindings, lazy patterns), and is rewritten with the alternative
-  that the program lacked.
+  that the program lacked. A clause that can never match, and a match too
+  large to check, are errors too.
 flags:
   - -Wincomplete-patterns
   - -Wincomplete-uni-patterns
   - -Woverlapping-patterns
+  - -Winaccessible-code
+  - -fmax-pmcheck-models
 codes:
   - GHC-62161
   - GHC-53633
+  - GHC-94210
+  - GHC-40564
+  - GHC-28129
+  - GHC-61505
   - GHC-63397
+  - GHC-46537
 ---
 
 GHC's pattern-match checker runs after the typechecker and reports a
 match that can fail as a warning, when asked to (`-Wincomplete-patterns`
 and `-Wincomplete-uni-patterns`, both in `-Wall`). In ghc-condensed a
 match that can fail is an error, `GHC-62161`, for every shape on this
-page, and `-w` does not silence it. The checker
-reports only once the module has no error from an earlier phase, so these
-errors often appear late in a port ([The porting loop](../porting.md)).
+page, and `-w` does not silence it. A clause that can never match is an
+error as well. The checker reports only once the module has no error from an
+earlier phase, so these errors often appear late in a port
+([The porting loop](../porting.md)).
 
 ## A match that can fail
 
@@ -65,7 +74,7 @@ main = print (fromJust' (Just 3))
 Do not add the missing case after an equation whose pattern matches every
 value, such as a bare variable or a wildcard: the new equation can never
 be reached, and a redundant match is an error of its own, `GHC-53633`
-(the deleted `-Woverlapping-patterns`).
+("Redundant matches", below).
 
 ```{.haskell example=redundant-after-wildcard variant=wrong staging-options="-Werror=overlapping-patterns" ghc-staged=fail:GHC-53633 fork=fail:GHC-53633}
 module Main (main) where
@@ -386,3 +395,322 @@ prevent, so write it only for synonyms that really cover the type.
 `-Werror=incomplete-patterns` covers matches on pattern synonyms, with the
 fork's code, `GHC-62161`, and GHC honours a `COMPLETE` pragma as the fork
 does.
+
+## Redundant matches
+
+A clause that earlier clauses leave nothing to match can never run. GHC
+warns about it by default (`-Woverlapping-patterns`); in ghc-condensed it is
+an error, `GHC-53633`. In the example the clauses are in the wrong order:
+`size 0` never reaches the second.
+
+```{.haskell example=redundant-clause variant=before ghc=ok staging-options="-Werror=overlapping-patterns" ghc-staged=fail:GHC-53633 fork=fail:GHC-53633 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, putStrLn, (==))
+
+size :: Int -> String
+size _ = "many"
+size 0 = "none"
+
+main :: IO ()
+main = putStrLn (size 0)
+```
+
+The rewrite that keeps the program's behaviour deletes the clause, and with
+it whatever only the clause used, here the import of `(==)`, which a literal
+pattern needs. If the author meant the clause to run, it belongs before the
+wildcard. The program then prints something else: that is a repair of the
+program, made in a commit of its own.
+
+```{.haskell example=redundant-clause variant=after staging-options="-Werror=overlapping-patterns" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, putStrLn)
+
+size :: Int -> String
+size _ = "many"
+
+main :: IO ()
+main = putStrLn (size 0)
+```
+
+### A right-hand side that is never reached
+
+Some clauses never run their right-hand side and still do something: they
+force an argument. GHC and ghc-condensed give those a code of their own,
+`GHC-94210`. Here the guard `False` switches the first clause off, but its
+pattern `()` still evaluates the argument.
+
+```{.haskell example=inaccessible-rhs variant=before ghc=ok staging-options="-Werror=overlapping-patterns" ghc-staged=fail:GHC-94210 fork=fail:GHC-94210 run=yes}
+module Main (main) where
+
+import Prelude (Bool (False), IO, Int, fromInteger, print)
+
+
+value :: () -> Int
+value () | False = 1
+value _ = 3
+
+main :: IO ()
+main = print (value ())
+```
+
+Deleting the clause alone would make the function lazier. The rewrite keeps
+the pattern that forces the argument.
+
+```{.haskell example=inaccessible-rhs variant=after staging-options="-Werror=overlapping-patterns" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print)
+
+value :: () -> Int
+value () = 3
+
+main :: IO ()
+main = print (value ())
+```
+
+### Staging with GHC
+
+GHC's `-Werror=overlapping-patterns` makes both warnings errors with the
+fork's codes, `GHC-53633` and `GHC-94210`.
+
+## Inaccessible code
+
+A pattern can be impossible by its type. `number` takes a `Value Int`, and
+the constructor `Truth` only ever makes a `Value Bool`. GHC's typechecker
+warns about such a match by default (`-Winaccessible-code`), and
+ghc-condensed makes it an error, `GHC-40564`.
+
+```{.haskell example=impossible-constructor variant=before ghc=ok staging-options="-Werror=inaccessible-code" ghc-staged=fail:GHC-40564 fork=fail:GHC-40564 run=yes}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (Bool (True), IO, Int, fromInteger, print, (>>))
+
+data Value :: Type -> Type where
+  Number :: Int -> Value Int
+  Truth :: Bool -> Value Bool
+
+number :: Value Int -> Int
+number (Number n) = n
+number (Truth _) = 0
+
+truth :: Value Bool -> Bool
+truth (Truth b) = b
+
+main :: IO ()
+main = print (number (Number 3)) >> print (truth (Truth True))
+```
+
+The clause is deleted. The checker knows from the type that the remaining
+clauses cover every case, so nothing takes its place.
+
+```{.haskell example=impossible-constructor variant=after staging-options="-Werror=inaccessible-code" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (Bool (True), IO, Int, fromInteger, print, (>>))
+
+data Value :: Type -> Type where
+  Number :: Int -> Value Int
+  Truth :: Bool -> Value Bool
+
+number :: Value Int -> Int
+number (Number n) = n
+
+truth :: Value Bool -> Bool
+truth (Truth b) = b
+
+main :: IO ()
+main = print (number (Number 3)) >> print (truth (Truth True))
+```
+
+### An overlapped type family equation
+
+The same flag covers an equation of a closed type family that earlier
+equations overlap. In ghc-condensed it is an error, `GHC-28129`, after the
+`TypeFamilies` pragma has gone (`GHC-46537`).
+
+```{.haskell example=overlapped-equation variant=before ghc=ok staging-options="-XTypeFamilies -Werror=inaccessible-code" ghc-staged=fail:GHC-28129 fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE TypeFamilies #-}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (Bool, Char, IO, Int, fromInteger, print)
+
+type family Elem (a :: Type) :: Type where
+  Elem a = a
+  Elem Bool = Char
+
+x :: Elem Int
+x = 3
+
+main :: IO ()
+main = print x
+```
+
+```{.haskell example=overlapped-equation variant=halfway staging-options="-XTypeFamilies -Werror=inaccessible-code" ghc-staged=fail:GHC-28129 fork=fail:GHC-28129}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (Bool, Char, IO, Int, fromInteger, print)
+
+type family Elem (a :: Type) :: Type where
+  Elem a = a
+  Elem Bool = Char
+
+x :: Elem Int
+x = 3
+
+main :: IO ()
+main = print x
+```
+
+The equation is deleted. As with clauses, one that was meant to apply
+belongs before the general one, which changes the program's types.
+
+```{.haskell example=overlapped-equation variant=after staging-options="-XTypeFamilies -Werror=inaccessible-code" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (IO, Int, fromInteger, print)
+
+type family Elem (a :: Type) :: Type where
+  Elem a = a
+
+x :: Elem Int
+x = 3
+
+main :: IO ()
+main = print x
+```
+
+### Staging with GHC
+
+GHC's `-Werror=inaccessible-code` makes both warnings errors with the fork's
+codes, `GHC-40564` and `GHC-28129`. A type family also needs
+`-XTypeFamilies` once its pragma is gone.
+
+## Matches too large to check
+
+To check a match, the compiler keeps a set of models: the ways in which a
+value can still have matched nothing. `-fmax-pmcheck-models` limits their
+number. At its limit, 30 by default, GHC goes on with an approximation, and
+says so only when that finds something to report. ghc-condensed never
+approximates. Its default limit is 10,000, and a match that needs more is an
+error, `GHC-61505`.
+
+Clauses with several guards are the usual cause. Each clause of `rate` can
+fail at its first guard or at its second, which doubles the models: fourteen
+clauses need 16,384.
+
+```{.haskell example=model-limit variant=before ghc=ok staging-options="-fmax-pmcheck-models=10000" ghc-staged=ok fork=fail:GHC-61505 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, otherwise, print, (>))
+
+rate :: Int -> Int -> Int
+rate a b
+  | a > 1, b > 2 = 1
+  | a > 2, b > 4 = 2
+  | a > 3, b > 6 = 3
+  | a > 4, b > 8 = 4
+  | a > 5, b > 10 = 5
+  | a > 6, b > 12 = 6
+  | a > 7, b > 14 = 7
+  | a > 8, b > 16 = 8
+  | a > 9, b > 18 = 9
+  | a > 10, b > 20 = 10
+  | a > 11, b > 22 = 11
+  | a > 12, b > 24 = 12
+  | a > 13, b > 26 = 13
+  | a > 14, b > 28 = 14
+  | otherwise = 0
+
+main :: IO ()
+main = print (rate 5 9)
+```
+
+Joining the guards of each clause with `(&&)` leaves one way to fail per
+clause, and one model where there were 16,384. The program does the same.
+
+```{.haskell example=model-limit variant=after staging-options="-fmax-pmcheck-models=10000" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, otherwise, print, (&&), (>))
+
+rate :: Int -> Int -> Int
+rate a b
+  | a > 1 && b > 2 = 1
+  | a > 2 && b > 4 = 2
+  | a > 3 && b > 6 = 3
+  | a > 4 && b > 8 = 4
+  | a > 5 && b > 10 = 5
+  | a > 6 && b > 12 = 6
+  | a > 7 && b > 14 = 7
+  | a > 8 && b > 16 = 8
+  | a > 9 && b > 18 = 9
+  | a > 10 && b > 20 = 10
+  | a > 11 && b > 22 = 11
+  | a > 12 && b > 24 = 12
+  | a > 13 && b > 26 = 13
+  | a > 14 && b > 28 = 14
+  | otherwise = 0
+
+main :: IO ()
+main = print (rate 5 9)
+```
+
+Where the match cannot be simplified, the module raises the limit. The check
+then takes the time and memory that the models need.
+
+```{.haskell example=model-limit variant=raised staging-options="-fmax-pmcheck-models=10000" ghc-staged=ok fork=ok run=yes}
+{-# OPTIONS_GHC -fmax-pmcheck-models=20000 #-}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, otherwise, print, (>))
+
+rate :: Int -> Int -> Int
+rate a b
+  | a > 1, b > 2 = 1
+  | a > 2, b > 4 = 2
+  | a > 3, b > 6 = 3
+  | a > 4, b > 8 = 4
+  | a > 5, b > 10 = 5
+  | a > 6, b > 12 = 6
+  | a > 7, b > 14 = 7
+  | a > 8, b > 16 = 8
+  | a > 9, b > 18 = 9
+  | a > 10, b > 20 = 10
+  | a > 11, b > 22 = 11
+  | a > 12, b > 24 = 12
+  | a > 13, b > 26 = 13
+  | a > 14, b > 28 = 14
+  | otherwise = 0
+
+main :: IO ()
+main = print (rate 5 9)
+```
+
+Other causes, and their rewrites:
+
+- A long function whose clauses call for different tests: split it into
+  functions of a few clauses each, every one falling through to the next.
+- A string literal in a pattern, which is checked character by character:
+  compare the string in a guard.
+- A function in the `where` of a large match, which inherits the models of
+  the clauses above it: move it to the top level.
+
+### Staging with GHC
+
+GHC has no option that makes the limit an error.
+`-fmax-pmcheck-models=10000` gives it the fork's limit, so that GHC checks
+as precisely every match that the fork accepts; a match over the limit
+shows only in ghc-condensed.
+
+## Putting it together
+
+[A fourth worked port](../fourth-worked-port.md) takes one program through
+the errors of this chapter together with those of the chapters around it, in
+the rounds in which the fork reports them.
