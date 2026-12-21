@@ -31,10 +31,11 @@ written or begun; the others are planned.
 6.  [Classes and instances](classes.md) (begun): derived `Typeable`,
     missing methods, non-canonical instances, deriving without a strategy,
     overlapping and incoherent instances.
-7.  [Types and signatures](types.md) (begun): local signatures, bindings
-    that generalise without the monomorphism restriction, identity
-    conversions, deep subsumption, `Type` for `*`, kind signatures where
-    CUSKs served.
+7.  [Types and signatures](types.md): local signatures, type variables that
+    are now in scope, bindings that generalise without the monomorphism
+    restriction, identity conversions, deep subsumption, `Type` for `*`,
+    kind signatures where CUSKs served, kinds that are now generalised,
+    polymorphic types inside other types.
 8.  [Records](records.md) (begun): missing fields, updates that only a type
     disambiguates, selectors and updates that may fail.
 9.  [Patterns](patterns.md) (begun): incomplete and redundant matches,

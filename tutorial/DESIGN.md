@@ -133,10 +133,11 @@ questions").
     - `do` notation: discarded results.
     - Classes and instances: derived `Typeable`, missing methods,
       non-canonical instances, deriving without a strategy.
-    - Types and signatures: local signatures under MonoLocalBinds,
-      bindings that generalise without the monomorphism restriction,
-      identity conversions, deep subsumption, `Type` for `*`, kind
-      signatures where CUSKs served.
+    - Types and signatures: local signatures under MonoLocalBinds, type
+      variables that ScopedTypeVariables brings into scope, bindings that
+      generalise without the monomorphism restriction, identity
+      conversions, deep subsumption, `Type` for `*`, kind signatures where
+      CUSKs served, kinds that PolyKinds generalises, impredicative types.
     - Records: missing fields, updates that only a type disambiguates.
 
 4.  **The pattern-match checker.**
