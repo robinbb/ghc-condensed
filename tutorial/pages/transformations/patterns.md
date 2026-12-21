@@ -1,21 +1,34 @@
 ---
 title: Patterns
 summary: >-
-  Every match must cover every case; a match that can fail is an error,
-  rewritten with the alternative that the program lacked.
+  Every match must cover every case. A match that can fail is an error,
+  whatever its shape (equations, case alternatives, guards, lambdas,
+  pattern bindings, lazy patterns), and is rewritten with the alternative
+  that the program lacked.
 flags:
   - -Wincomplete-patterns
+  - -Wincomplete-uni-patterns
+  - -Woverlapping-patterns
 codes:
   - GHC-62161
+  - GHC-53633
+  - GHC-63397
 ---
+
+GHC's pattern-match checker runs after the typechecker and reports a
+match that can fail as a warning, when asked to (`-Wincomplete-patterns`
+and `-Wincomplete-uni-patterns`, both in `-Wall`). In ghc-condensed a
+match that can fail is an error, `GHC-62161`, for every shape on this
+page, and `-w` does not silence it. The checker
+reports only once the module has no error from an earlier phase, so these
+errors often appear late in a port ([The porting loop](../porting.md)).
 
 ## A match that can fail
 
 GHC accepts a function whose equations do not cover every value of their
 arguments' types; the program fails at run time if it meets a value that
-no equation matches. In ghc-condensed such a match is an error,
-`GHC-62161`, whatever the flags: the `-Wincomplete-patterns` flag is
-deleted.
+no equation matches. In ghc-condensed such a match is an error: the
+`-Wincomplete-patterns` flag is deleted, and its check always applies.
 
 ```{.haskell example=incomplete-equation variant=before ghc=ok fork=fail:GHC-62161 run=yes}
 module Main (main) where
@@ -32,7 +45,9 @@ main = print (fromJust' (Just 3))
 The rewrite adds the missing case. When the program has a real answer for
 it, that answer is the rewrite. When it has none, the new equation calls
 `error`, which does what the failed match did: the program stops with a
-message.
+message. Only the exception differs (`ErrorCall` instead of
+`PatternMatchFail`), which matters only to a program that catches
+`PatternMatchFail`.
 
 ```{.haskell example=incomplete-equation variant=after ghc=ok fork=ok run=yes}
 module Main (main) where
@@ -47,6 +62,287 @@ main :: IO ()
 main = print (fromJust' (Just 3))
 ```
 
-Do not add the missing case after an equation whose pattern is a bare
-variable: that equation already matches every value, so the new one is
-redundant, which is an error of its own in ghc-condensed.
+Do not add the missing case after an equation whose pattern matches every
+value, such as a bare variable or a wildcard: the new equation can never
+be reached, and a redundant match is an error of its own, `GHC-53633`
+(the deleted `-Woverlapping-patterns`).
+
+```{.haskell example=redundant-after-wildcard variant=wrong ghc=ok fork=fail:GHC-53633}
+module Main (main) where
+
+import Prelude (IO, Int, Maybe (Just, Nothing), error, fromInteger, print)
+
+orZero :: Maybe Int -> Int
+orZero (Just n) = n
+orZero _ = 0
+orZero Nothing = error "orZero: Nothing"
+
+main :: IO ()
+main = print (orZero (Just 3))
+```
+
+## Case alternatives
+
+The alternatives of a `case` are checked like equations, and so are those
+of a `\case` and the branches of a multi-way `if`. Here the program has a
+real answer for the missing constructor, so that answer is the rewrite.
+
+```{.haskell example=incomplete-case variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Prelude (IO, Ordering (GT, LT), String, putStrLn)
+
+describe :: Ordering -> String
+describe o = case o of
+  LT -> "less"
+  GT -> "greater"
+
+main :: IO ()
+main = putStrLn (describe LT)
+```
+
+```{.haskell example=incomplete-case variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Ordering (EQ, GT, LT), String, putStrLn)
+
+describe :: Ordering -> String
+describe o = case o of
+  LT -> "less"
+  EQ -> "equal"
+  GT -> "greater"
+
+main :: IO ()
+main = putStrLn (describe LT)
+```
+
+## Guards
+
+The checker does not evaluate a guard's condition, so a set of guards that
+covers every value only by arithmetic, as `n > 0`, `n < 0` and `n == 0`
+do, is a match that can fail. The rewrite makes the last guard
+`otherwise`.
+
+```{.haskell example=incomplete-guards variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, negate, print, (<), (==), (>))
+
+sign :: Int -> Int
+sign n
+  | n > 0 = 1
+  | n < 0 = -1
+  | n == 0 = 0
+
+main :: IO ()
+main = print (sign 3)
+```
+
+```{.haskell example=incomplete-guards variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, negate, otherwise, print, (<), (>))
+
+sign :: Int -> Int
+sign n
+  | n > 0 = 1
+  | n < 0 = -1
+  | otherwise = 0
+
+main :: IO ()
+main = print (sign 3)
+```
+
+## Lambdas
+
+A lambda has one alternative, so a lambda whose pattern can fail (the
+former `-Wincomplete-uni-patterns`) needs a second one: it becomes a
+`\case`, with a final alternative that calls `error`. A lambda with
+several arguments becomes a `\cases` in the same way.
+
+```{.haskell example=incomplete-lambda variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, Maybe (Just), fromInteger, map, print)
+
+main :: IO ()
+main = print (map (\(Just n) -> n) [Just 1, Just (2 :: Int)])
+```
+
+```{.haskell example=incomplete-lambda variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( IO, Int, Maybe (Just, Nothing), error, fromInteger, map, print
+  )
+
+main :: IO ()
+main = print (map unwrap [Just 1, Just (2 :: Int)])
+  where
+    unwrap = \case
+      Just n -> n
+      Nothing -> error "unwrap: Nothing"
+```
+
+## Pattern bindings
+
+A pattern binding such as `Just name = e` fails when `e` does not match,
+and is a match that can fail too. The rewrite binds the variable to a
+`case` over the expression. When the pattern binds several variables,
+the `case` returns them in a tuple.
+
+```{.haskell example=incomplete-pattern-binding variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Prelude
+  ( IO, Int, Maybe (Just), String, fromInteger, lookup, putStrLn
+  )
+
+table :: [(Int, String)]
+table = [(1, "one"), (2, "two")]
+
+main :: IO ()
+main = do
+  let Just name = lookup 2 table
+  putStrLn name
+```
+
+```{.haskell example=incomplete-pattern-binding variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( IO, Int, Maybe (Just, Nothing), String, error, fromInteger, lookup
+  , putStrLn
+  )
+
+table :: [(Int, String)]
+table = [(1, "one"), (2, "two")]
+
+main :: IO ()
+main = do
+  let name = case lookup 2 table of
+        Just found -> found
+        Nothing -> error "no entry for 2"
+  putStrLn name
+```
+
+The variable inside the `case` needs a name of its own. Reusing the bound
+name shadows it, and shadowing is an error in ghc-condensed, `GHC-63397`.
+
+```{.haskell example=incomplete-pattern-binding variant=wrong ghc=ok fork=fail:GHC-63397}
+module Main (main) where
+
+import Prelude
+  ( IO, Int, Maybe (Just, Nothing), String, error, fromInteger, lookup
+  , putStrLn
+  )
+
+table :: [(Int, String)]
+table = [(1, "one"), (2, "two")]
+
+main :: IO ()
+main = do
+  let name = case lookup 2 table of
+        Just name -> name
+        Nothing -> error "no entry for 2"
+  putStrLn name
+```
+
+## Lazy patterns
+
+A lazy pattern `~p` matches without evaluating its argument, and fails
+only when a variable that it binds is used. The rewrite keeps that
+laziness: the argument becomes a variable, and the match moves into a
+`where` binding, which is evaluated only when it is used. Here it never
+is, so both programs print `0`.
+
+```{.haskell example=incomplete-lazy-pattern variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Prelude
+  ( Bool (False), IO, Int, Maybe (Just, Nothing), fromInteger, print
+  )
+
+orZero :: Bool -> Maybe Int -> Int
+orZero useIt ~(Just n) = if useIt then n else 0
+
+main :: IO ()
+main = print (orZero False Nothing)
+```
+
+```{.haskell example=incomplete-lazy-pattern variant=after ghc=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( Bool (False), IO, Int, Maybe (Just, Nothing), error, fromInteger, print
+  )
+
+orZero :: Bool -> Maybe Int -> Int
+orZero useIt m = if useIt then n else 0
+  where
+    n = case m of
+      Just found -> found
+      Nothing -> error "orZero: Nothing"
+
+main :: IO ()
+main = print (orZero False Nothing)
+```
+
+## Pattern synonyms
+
+The checker cannot see that a set of pattern synonyms covers a type, so a
+match over them alone can fail as far as it knows. When the synonyms do
+cover the type, a `COMPLETE` pragma says so, and the match needs no other
+alternative.
+
+```{.haskell example=complete-pragma variant=before ghc=ok fork=fail:GHC-62161 run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, (*))
+
+data Shape = Circle Int | Square Int
+
+pattern Round :: Int -> Shape
+pattern Round r = Circle r
+
+pattern Boxy :: Int -> Shape
+pattern Boxy s = Square s
+
+area :: Shape -> Int
+area (Round r) = 3 * r * r
+area (Boxy s) = s * s
+
+main :: IO ()
+main = print (area (Round 2))
+```
+
+```{.haskell example=complete-pragma variant=after ghc=ok fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, (*))
+
+data Shape = Circle Int | Square Int
+
+pattern Round :: Int -> Shape
+pattern Round r = Circle r
+
+pattern Boxy :: Int -> Shape
+pattern Boxy s = Square s
+
+{-# COMPLETE Round, Boxy #-}
+
+area :: Shape -> Int
+area (Round r) = 3 * r * r
+area (Boxy s) = s * s
+
+main :: IO ()
+main = print (area (Round 2))
+```
+
+A `COMPLETE` pragma is a promise that the checker does not verify. One
+that lies brings back the failure at run time that the error exists to
+prevent, so write it only for synonyms that really cover the type.
