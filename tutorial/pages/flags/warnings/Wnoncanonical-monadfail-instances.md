@@ -10,9 +10,8 @@ staging: []
 
 ## Staging with GHC
 
-No GHC option is known to approximate this change. GHC still accepts what
-the fork rejects here, so this change is made after the move to
-ghc-condensed.
+There is nothing to stage: the fork rejects only the name, so delete it
+from pragmas, options and Cabal files before the move to ghc-condensed.
 
 ## The fork's record
 

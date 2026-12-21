@@ -51,6 +51,14 @@ extensions = entries('DELETED-EXTENSIONS.md', 'extension', {})
 warnings = entries('DELETED-WARNINGS.md', 'warning',
                    'Changed defaults' => 'changed-default',
                    'Deleted warning categories' => 'category')
+DELETED = extensions.to_h { |e| [e.name, e] }
+
+# The extension that a deprecated name was another spelling of, or nil.
+def alias_of(entry)
+  return unless entry.kind == 'extension'
+
+  entry.fields['Notes'].to_s[/(?:alias|spelling) of (\w+)\.?\z/, 1]
+end
 
 # The fields a reader needs, in order; the others (Lines, Files) concern the
 # fork's maintenance.
@@ -119,6 +127,9 @@ STAGING_OVERRIDES = {
 def staging(entry)
   return STAGING_OVERRIDES[entry.name] if STAGING_OVERRIDES.key?(entry.name)
 
+  target = alias_of(entry)
+  return DELETED[target] ? staging(DELETED[target]) : [] if target
+
   f = entry.fields
   case entry.kind
   when 'extension'
@@ -133,9 +144,32 @@ def staging(entry)
   end
 end
 
-def staging_text(opts)
+# True when the fork changed nothing but the flag's name: a deprecated or
+# no-op flag whose check, if any, is gone.
+def name_only?(entry)
+  f = entry.fields
+  f['Now'].to_s.start_with?('Gone') || f['Hard-coded'].to_s.start_with?('N/A')
+end
+
+def staging_text(opts, entry)
   o = opts.first
-  if opts.empty?
+  target = alias_of(entry)
+  if target && !DELETED[target]
+    return "The name was a deprecated alias of `#{target}`, which is still " \
+           'an extension of ghc-condensed. Write that name in its place, ' \
+           'which GHC accepts as well.'
+  elsif target
+    return "The name was a deprecated alias of `#{target}`, whose own " \
+           "[page](#{target}.md) says how the fork treats it. GHC's " \
+           "`#{o}` gives GHC the fork's behaviour; delete the alias from " \
+           'pragmas and options before the move to ghc-condensed, which ' \
+           'rejects it.'
+  end
+  if opts.empty? && name_only?(entry)
+    'There is nothing to stage: the fork rejects only the name, so ' \
+      'delete it from pragmas, options and Cabal files before the move ' \
+      'to ghc-condensed.'
+  elsif opts.empty?
     'No GHC option is known to approximate this change. GHC still ' \
       'accepts what the fork rejects here, so this change is made after ' \
       'the move to ghc-condensed.'
@@ -175,7 +209,7 @@ written = 0
 
     ## Staging with GHC
 
-    #{wrap(staging_text(opts), '', '').delete_prefix(' ').gsub("\n ", "\n")}
+    #{wrap(staging_text(opts, e), '', '').delete_prefix(' ').gsub("\n ", "\n")}
 
     ## The fork's record
 

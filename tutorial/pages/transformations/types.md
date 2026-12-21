@@ -1,0 +1,372 @@
+---
+title: Types and signatures
+summary: >-
+  Fewer types are inferred, and more must be written: a local binding used
+  at two types, an ambiguous top-level binding, an identity conversion, a
+  function that deep subsumption converted, the kind star and a complete
+  kind signature each take a rewrite.
+flags:
+  - MonoLocalBinds
+  - -Wgadt-mono-local-binds
+  - -Wsimplifiable-class-constraints
+  - MonomorphismRestriction
+  - -Widentities
+  - DeepSubsumption
+  - StarIsType
+  - CUSKs
+  - StandaloneKindSignatures
+codes:
+  - GHC-83865
+  - GHC-39999
+  - GHC-04214
+  - GHC-24180
+  - GHC-25897
+  - GHC-46537
+---
+
+GHC's language editions differ in how much they infer. ghc-condensed fixes
+the choice for every module, whatever edition it names, mostly as GHC2024
+makes it. A module of an older edition, or one whose pragmas turn an
+extension on or off, may then no longer typecheck. The answer is nearly
+always a signature.
+
+## Local bindings used at two types
+
+A local binding without a signature that mentions a variable of the function
+around it has one type in ghc-condensed, not a type for each use:
+MonoLocalBinds is always on. GHC2024 includes the extension; GHC2021,
+Haskell2010 and Haskell98 do not, so a module of those editions may rely on
+its absence. In the example, `tag` mentions `n` and is used at `Bool` and at
+`Char`, a type error in ghc-condensed, `GHC-83865`.
+
+```{.haskell example=local-signature variant=before ghc=ok staging-options="-XMonoLocalBinds" ghc-staged=fail:GHC-83865 fork=fail:GHC-83865 run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude
+  (Bool (True), IO, Int, String, fromInteger, print, show, (++))
+
+describe :: Int -> (String, String)
+describe n = (tag True, tag 'x')
+  where
+    tag x = show x ++ "#" ++ show n
+
+main :: IO ()
+main = print (describe 3)
+```
+
+A signature gives the binding its general type again. The message reports a
+use that does not fit, not the binding, so look for the binding's definition
+first.
+
+```{.haskell example=local-signature variant=after staging-options="-XMonoLocalBinds" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude
+  (Bool (True), IO, Int, Show, String, fromInteger, print, show, (++))
+
+describe :: Int -> (String, String)
+describe n = (tag True, tag 'x')
+  where
+    tag :: Show a => a -> String
+    tag x = show x ++ "#" ++ show n
+
+main :: IO ()
+main = print (describe 3)
+```
+
+A signature that must name a type variable of the enclosing function needs
+that function's signature to bind it with an explicit `forall`. A binding
+that mentions no variable of the enclosing function is generalised as
+before.
+
+### Staging with GHC
+
+GHC's `-XMonoLocalBinds` turns the extension on in a module of an older
+edition, and GHC then gives the fork's error, `GHC-83865`. A module's own
+`NoMonoLocalBinds` pragma overrides the option: delete it first, as
+ghc-condensed rejects it (`GHC-46537`).
+
+## Top-level bindings that were kept monomorphic
+
+A binding without arguments and without a signature, such as
+`numbers = map read (words "1 2 3")`, falls under the monomorphism
+restriction in GHC: its type is not generalised over a class constraint but
+fixed by its uses in the module. Here `sum numbers + (0 :: Int)` makes
+`numbers` a list of `Int`, and `length numbers` relies on that. In
+ghc-condensed the restriction is always off: `numbers` has the type
+`Read a => [a]`, so nothing says at which type `length numbers` reads, an
+ambiguous type, `GHC-39999`.
+
+```{.haskell example=monomorphic-binding variant=before ghc=ok staging-options="-XNoMonomorphismRestriction" ghc-staged=fail:GHC-39999 fork=fail:GHC-39999 run=yes}
+module Main (main) where
+
+import Prelude
+  (IO, Int, fromInteger, length, map, print, read, sum, words, (+), (>>))
+
+numbers = map read (words "1 2 3")
+
+main :: IO ()
+main = do
+  print (sum numbers + (0 :: Int))
+  print (length numbers)
+```
+
+The rewrite writes the type that the restriction inferred.
+
+```{.haskell example=monomorphic-binding variant=after staging-options="-XNoMonomorphismRestriction" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  (IO, Int, fromInteger, length, map, print, read, sum, words, (+), (>>))
+
+numbers :: [Int]
+numbers = map read (words "1 2 3")
+
+main :: IO ()
+main = do
+  print (sum numbers + (0 :: Int))
+  print (length numbers)
+```
+
+Two effects raise no error, and a signature prevents both:
+
+- A generalised constant is computed again at each use, since it is a
+  function of its class's dictionary. A signature with a fixed type keeps it
+  shared.
+- A use whose type nothing else fixes may take a default type, `Integer` or
+  `Double`, where the restriction had made it, say, `Int`. The program's
+  output can then change. `-Wtype-defaults` reports where a default was
+  taken.
+
+### Staging with GHC
+
+GHC's `-XNoMonomorphismRestriction` turns the restriction off, and GHC then
+gives the fork's error, `GHC-39999`. Add `-Wtype-defaults` while staging, to
+see the uses that now take a default type.
+
+## Identity conversions
+
+A call of `fromIntegral`, `realToFrac`, `toInteger` or `toRational` that
+converts a type to itself does nothing. GHC reports it under `-Widentities`,
+which is off by default and not in `-Wall`; ghc-condensed makes it an error,
+`GHC-04214`.
+
+```{.haskell example=identity-conversion variant=before ghc=ok staging-options="-Werror=identities" ghc-staged=fail:GHC-04214 fork=fail:GHC-04214 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, fromIntegral, length, print, (*))
+
+area :: [Int] -> Int
+area xs = fromIntegral (length xs) * 2
+
+main :: IO ()
+main = print (area [1, 2, 3])
+```
+
+The conversion is deleted, and its import with it if nothing else uses it.
+
+```{.haskell example=identity-conversion variant=after staging-options="-Werror=identities" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, length, print, (*))
+
+area :: [Int] -> Int
+area xs = length xs * 2
+
+main :: IO ()
+main = print (area [1, 2, 3])
+```
+
+Where CPP makes the two types equal in one configuration only, keep the
+conversion in the branch that needs it.
+
+### Staging with GHC
+
+GHC's `-Werror=identities` makes its warning an error with the fork's code,
+`GHC-04214`.
+
+## Functions that deep subsumption converted
+
+Haskell2010 and Haskell98 turn DeepSubsumption on: GHC then accepts a
+function of the type `Int -> forall a. a -> (Int, a)` where one of the type
+`Int -> String -> (Int, String)` is wanted, by eta-expanding it silently.
+GHC2021 and GHC2024 do not, and neither does ghc-condensed, whatever the
+edition: the types do not match, `GHC-83865`.
+
+```{.haskell example=deep-subsumption variant=before ghc=ok staging-options="-XNoDeepSubsumption" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE DeepSubsumption #-}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, print)
+
+label :: Int -> forall a. a -> (Int, a)
+label n x = (n, x)
+
+apply :: (Int -> String -> (Int, String)) -> (Int, String)
+apply f = f 1 "one"
+
+main :: IO ()
+main = print (apply label)
+```
+
+ghc-condensed rejects the pragma first (`GHC-46537`). With the pragma
+deleted, it reports the argument.
+
+```{.haskell example=deep-subsumption variant=halfway staging-options="-XNoDeepSubsumption" ghc-staged=fail:GHC-83865 fork=fail:GHC-83865}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, print)
+
+label :: Int -> forall a. a -> (Int, a)
+label n x = (n, x)
+
+apply :: (Int -> String -> (Int, String)) -> (Int, String)
+apply f = f 1 "one"
+
+main :: IO ()
+main = print (apply label)
+```
+
+The rewrite writes the eta-expansion that GHC inserted.
+
+```{.haskell example=deep-subsumption variant=after staging-options="-XNoDeepSubsumption" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, print)
+
+label :: Int -> forall a. a -> (Int, a)
+label n x = (n, x)
+
+apply :: (Int -> String -> (Int, String)) -> (Int, String)
+apply f = f 1 "one"
+
+main :: IO ()
+main = print (apply (\n -> label n))
+```
+
+### Staging with GHC
+
+GHC's `-XNoDeepSubsumption` turns the extension off for a package whose
+default language is Haskell2010 or Haskell98. A `DeepSubsumption` pragma in
+a module overrides the option, as the *before* variant shows: delete such
+pragmas, and GHC then gives the fork's error, `GHC-83865`.
+
+## `Type` for `*`
+
+`*` in a kind meant the kind of types, and in ghc-condensed it is an
+ordinary type operator: StarIsType is always off. A kind that uses `*` for
+types is an operator without its operands, an error, `GHC-24180`.
+
+```{.haskell example=star-kind variant=before ghc=ok staging-options="-XNoStarIsType" ghc-staged=fail:GHC-24180 fork=fail:GHC-24180 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, Maybe (Just), fromInteger, print)
+
+newtype Wrap (f :: * -> *) a = Wrap (f a)
+
+unwrap :: Wrap f a -> f a
+unwrap (Wrap x) = x
+
+main :: IO ()
+main = print (unwrap (Wrap (Just (3 :: Int))))
+```
+
+The kind is written `Type`, from `Data.Kind`.
+
+```{.haskell example=star-kind variant=after staging-options="-XNoStarIsType" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (IO, Int, Maybe (Just), fromInteger, print)
+
+newtype Wrap (f :: Type -> Type) a = Wrap (f a)
+
+unwrap :: Wrap f a -> f a
+unwrap (Wrap x) = x
+
+main :: IO ()
+main = print (unwrap (Wrap (Just (3 :: Int))))
+```
+
+### Staging with GHC
+
+GHC's `-XNoStarIsType` makes GHC read `*` as the fork does, and reject it
+with the fork's code, `GHC-24180`.
+
+## Kind signatures where a complete declaration served
+
+Haskell2010 and Haskell98 turn CUSKs on: a declaration whose type variables
+all carry kinds is then taken as its own kind signature, which lets it use
+itself at another kind. ghc-condensed never does: CUSKs is always off, as in
+GHC2021 and GHC2024. In the example, a `Rose` at any kind `k` contains a
+`Rose Maybe Int`, whose `k` is `Type`.
+
+```{.haskell example=complete-kind variant=before ghc=ok staging-options="-XNoCUSKs" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE CUSKs #-}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (IO, Int, Maybe (Just), fromInteger, print, (+))
+
+data Rose (f :: k -> Type) (a :: k) = Leaf (f a) | Wide (Rose Maybe Int)
+
+main :: IO ()
+main = print (size (Wide (Leaf (Just 3)) :: Rose Maybe Int))
+  where
+    size :: Rose f a -> Int
+    size (Leaf _) = 1
+    size (Wide r) = 1 + size r
+```
+
+With the pragma deleted, `k` is fixed by the declaration's own body, and the
+recursive use does not fit it, `GHC-25897`.
+
+```{.haskell example=complete-kind variant=halfway staging-options="-XNoCUSKs" ghc-staged=fail:GHC-25897 fork=fail:GHC-25897}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (IO, Int, Maybe (Just), fromInteger, print, (+))
+
+data Rose (f :: k -> Type) (a :: k) = Leaf (f a) | Wide (Rose Maybe Int)
+
+main :: IO ()
+main = print (size (Wide (Leaf (Just 3)) :: Rose Maybe Int))
+  where
+    size :: Rose f a -> Int
+    size (Leaf _) = 1
+    size (Wide r) = 1 + size r
+```
+
+A standalone kind signature states the kind, and the declaration's variables
+then need no annotations.
+
+```{.haskell example=complete-kind variant=after staging-options="-XNoCUSKs" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Kind (Type)
+import Prelude (IO, Int, Maybe (Just), fromInteger, print, (+))
+
+type Rose :: forall k. (k -> Type) -> k -> Type
+data Rose f a = Leaf (f a) | Wide (Rose Maybe Int)
+
+main :: IO ()
+main = print (size (Wide (Leaf (Just 3)) :: Rose Maybe Int))
+  where
+    size :: Rose f a -> Int
+    size (Leaf _) = 1
+    size (Wide r) = 1 + size r
+```
+
+### Staging with GHC
+
+GHC's `-XNoCUSKs` turns the extension off for a package whose default
+language is Haskell2010 or Haskell98. A `CUSKs` pragma in a module overrides
+the option: delete it, and GHC then gives the fork's error, `GHC-25897`.
+
+## Putting it together
+
+[A third worked port](../third-worked-port.md) takes one program through
+errors of this chapter together with those of its neighbours, in the rounds
+in which the fork reports them.
