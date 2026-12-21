@@ -198,8 +198,9 @@ flag it gives:
   message in the contexts the flag covered: the equations of a function, the
   alternatives of a `case`, `\case`, `\cases` or multi-way if, and the
   guards of a pattern binding. The same code stayed a warning under
-  `-Wincomplete-uni-patterns` (deleted 2026-12-07) and stays one under
-  `-Wincomplete-record-updates`.
+  `-Wincomplete-uni-patterns` (deleted 2026-12-07) and
+  `-Wincomplete-record-updates` (deleted 2026-12-09), and is an error in
+  every context now.
 - Groups: `-W` (`-Wextra`).
 - Files: compiler 8, libraries 16, utils 11, hadrian 1, nofib 184, testsuite
   559, docs 5, CLAUDE.md; corpus 108.
@@ -215,8 +216,8 @@ flag it gives:
 - Now: Error, no flag.
 - Codes: GHC-62161, `DsNonExhaustivePatterns`, an error with the warning's
   message in the contexts the flag covered: a lambda, a pattern binding and
-  a lazy pattern. The same code stays a warning only under
-  `-Wincomplete-record-updates`.
+  a lazy pattern. The same code stayed a warning under
+  `-Wincomplete-record-updates` until its deletion on 2026-12-09.
 - Groups: `-Wall`.
 - Files: compiler 45, libraries 29, utils 10, hadrian 2, nofib 61, testsuite
   98, docs 3, CLAUDE.md; corpus 342.
