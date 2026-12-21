@@ -1031,6 +1031,7 @@ dontLeakTheHUG thing_inside = do
         pure $
           hsc_env
                 {  hsc_targets      = panic "cleanTopEnv: hsc_targets"
+                ,  hsc_declared_targets = panic "cleanTopEnv: hsc_declared_targets"
                 ,  hsc_IC           = panic "cleanTopEnv: hsc_IC"
                 ,  hsc_type_env_vars = case maybe_type_vars of
                                            Just vars -> vars

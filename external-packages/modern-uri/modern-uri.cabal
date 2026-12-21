@@ -53,7 +53,7 @@ library
         text >=0.2 && <2.1
 
     if flag(dev)
-        ghc-options: -Wall -Werror -Wpartial-fields -Wunused-packages
+        ghc-options: -Wall -Werror -Wpartial-fields
 
     else
         ghc-options: -O2 -Wall

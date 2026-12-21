@@ -1,3 +1,5 @@
 module Q where
 import P
+-- impl fills the signature H through mixins
+import H ()
 out = z

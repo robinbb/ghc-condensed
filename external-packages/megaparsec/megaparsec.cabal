@@ -71,8 +71,7 @@ library
 
     if flag(dev)
         ghc-options:
-            -Wall -Werror -Wredundant-constraints -Wpartial-fields
-            -Wunused-packages -haddock
+            -Wall -Werror -Wredundant-constraints -Wpartial-fields -haddock
 
     else
         ghc-options: -O2 -Wall

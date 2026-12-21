@@ -58,7 +58,6 @@ common ghc-options
     -Wall -Wcompat -Wpartial-fields -Wredundant-constraints
     -fhide-source-paths -fdicts-strict
     -Wno-unticked-promoted-constructors
-    -Wunused-packages
 
 library
   import:          extensions

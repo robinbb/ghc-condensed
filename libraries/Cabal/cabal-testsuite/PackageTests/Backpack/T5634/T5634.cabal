@@ -8,8 +8,6 @@ library
     build-depends: base, impl, sig-with-th
     hs-source-dirs: .
     mixins: sig-with-th requires (Sig as Impl)
-    -- impl fills sig-with-th's signature; no module imports it
-    ghc-options: -Wno-unused-packages
     signatures: Unused
     exposed-modules: Go
 

@@ -17,10 +17,6 @@ warning into an error. Reverse this with ``-Wwarn`` to make all warnings
 non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
 Code that no flag lets through is described in :ref:`rejected-code`. A
 module that fails to compile still reports its warnings, beside the errors.
-One warning keeps its flag but is an error unless told
-otherwise: :ghc-flag:`-Wunused-packages` is on and fatal by default,
-``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a warning and
-``-Wno-unused-packages`` turns it off.
 
 
 Warning groups
@@ -58,7 +54,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wbadly-levelled-types`
         * :ghc-flag:`-Winconsistent-flags`
         * :ghc-flag:`-Wimplicit-rhs-quantification`
-        * :ghc-flag:`-Wunused-packages`
         * :ghc-flag:`-Wtrustworthy-safe`
 
 .. ghc-flag:: -W
@@ -998,34 +993,6 @@ always recognised.
     that may fail (see :ref:`incomplete record updates
     <incomplete-record-updates>`); this warning reports the definition
     site.
-
-.. ghc-flag:: -Wunused-packages
-    :shortdesc: warn when package is requested on command line, but not needed.
-    :type: dynamic
-    :reverse: -Wno-unused-packages
-    :category:
-
-    :since: 8.10
-
-    The option :ghc-flag:`-Wunused-packages` reports packages, specified on
-    the command line via :ghc-flag:`-package ⟨pkg⟩` or
-    :ghc-flag:`-package-id ⟨unit-id⟩`, that no module of the compilation
-    imports a module of (a package loaded as a plugin with
-    :ghc-flag:`-fplugin=⟨module⟩` counts as imported). In this compiler it
-    is on by default and an error: a ``cabal`` component whose
-    ``build-depends`` names a package none of its modules import fails to
-    build, as does a package whose Hadrian dependency step (``ghc -M``)
-    names one. ``-Wwarn=unused-packages`` (or a bare ``-Wwarn``) makes it a
-    warning, ``-Wno-unused-packages`` turns it off. The check runs in
-    ``--make`` and ``-M`` mode only, so a module compiled on its own is
-    never checked, and a package a package environment file exposes is
-    never reported, since such a file lists a whole project's packages.
-
-    This warning interacts poorly with GHCi because most invocations will pass
-    a large number of ``-package`` arguments on the initial load. Therefore if
-    you modify the targets using ``:load`` or ``:cd`` then the warning will be
-    silently disabled if it's enabled (see :ghc-ticket:`21110`).
-
 
 .. ghc-flag:: -Woperator-whitespace
     :shortdesc: warn on prefix, suffix, and tight infix uses of infix operators

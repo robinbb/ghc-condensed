@@ -41,7 +41,6 @@ library
     if flag(dev)
         ghc-options:
             -Wall -Werror -Wredundant-constraints -Wpartial-fields
-            -Wunused-packages
 
     else
         ghc-options: -O2 -Wall

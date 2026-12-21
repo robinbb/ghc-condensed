@@ -13,7 +13,7 @@
 --
 -- -----------------------------------------------------------------------------
 module GHC.Driver.Make (
-        depanal, depanalE, depanalPartial,
+        depanal, depanalE, depanalPartial, setDeclaredTargets,
         load, loadWithCache, load', AnyGhcDiagnostic, LoadHowMuch(..), ModIfaceCache(..), noIfaceCache, newIfaceCache,
 
         downsweep,
@@ -179,7 +179,12 @@ depanalE diag_wrapper msg excluded_mods allow_dup_roots = do
               unknown_module_err <- warnUnknownModules (hscSetActiveUnitId k hsc_env') (homeUnitEnv_dflags hue) mod_graph
 
               let unused_home_mod_err = warnMissingHomeModules (homeUnitEnv_dflags hue) (hsc_targets hsc_env') mod_graph
-                  unused_pkg_err = warnUnusedPackages (homeUnitEnv_units hue) (homeUnitEnv_dflags hue) mod_graph
+                  -- See Note [The unused-package check]
+                  unused_pkg_err
+                    | declaredComplete hsc_env' k
+                    = checkUnusedPackages (homeUnitEnv_units hue) (homeUnitEnv_dflags hue) mod_graph
+                    | otherwise
+                    = emptyMessages
 
 
               return $ errs' `unionMessages` unused_home_mod_err
@@ -452,8 +457,10 @@ loadWithCache cache diag_wrapper how_much = do
 -- actually loaded packages. All the packages, specified on command line,
 -- but never loaded, are probably unused dependencies.
 
-warnUnusedPackages :: UnitState -> DynFlags -> ModuleGraph -> DriverMessages
-warnUnusedPackages us dflags mod_graph =
+-- | The unused-package check of one home unit, which must be complete.
+-- See Note [The unused-package check].
+checkUnusedPackages :: UnitState -> DynFlags -> ModuleGraph -> DriverMessages
+checkUnusedPackages us dflags mod_graph =
     let diag_opts = initDiagOpts dflags
 
         home_mod_sum = filter (\ms -> homeUnitId_ dflags == ms_unitid ms) (mgModSummaries mod_graph)
@@ -502,14 +509,59 @@ warnUnusedPackages us dflags mod_graph =
 
         unusedArgs = sortOn (\(u,_,_,_) -> u) $ mapMaybe resolve (explicitUnits us)
 
-        warn = singleMessage $ mkPlainMsgEnvelope diag_opts noSrcSpan (DriverUnusedPackages (homeUnitId_ dflags) unusedArgs)
+        err = singleMessage $ mkPlainMsgEnvelope diag_opts noSrcSpan (DriverUnusedPackages (homeUnitId_ dflags) unusedArgs)
 
         isVirtUnit VirtUnit{} = True
         isVirtUnit _          = False
 
     in if null unusedArgs
         then emptyMessages
-        else warn
+        else err
+
+-- | Set the session's targets as the ones its command line declared
+-- (@ghc --make@, @ghc -M@), which makes its home units subject to the
+-- unused-package check. See Note [The unused-package check].
+setDeclaredTargets :: GhcMonad m => [Target] -> m ()
+setDeclaredTargets targets =
+  modifySession (\h -> h { hsc_targets = targets, hsc_declared_targets = Just targets })
+
+-- | Is the home unit complete in this session: are the targets the ones
+-- the command line declared, and is one of them the unit's?
+-- See Note [The unused-package check].
+declaredComplete :: HscEnv -> UnitId -> Bool
+declaredComplete hsc_env uid = case hsc_declared_targets hsc_env of
+    Just declared -> map key declared == map key (hsc_targets hsc_env)
+                     && any ((== uid) . targetUnitId) declared
+    Nothing       -> False
+  where
+    key t = (targetId t, targetUnitId t)
+
+{- Note [The unused-package check]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A package named with -package or -package-id that no module of a home unit
+imports a module of is an error (GHC-42258, 'DriverUnusedPackages'), with no
+flag to ask for it or to turn it off, and not even -w silences it. The check
+concludes from the absence of an import, so it judges a home unit only when
+the unit's modules in the graph are all of them:
+
+  * the session's targets are the ones its command line declared: ghc --make
+    and ghc -M record them ('setDeclaredTargets'), as cabal and Hadrian
+    call them with every module of a component; and
+  * one of those targets is the unit's (a -unit with no targets is not
+    checked).
+
+Every other session is not checked: GHCi, ghc -e and runghc, whose prompt
+may import any package at any time, and a program that sets its own targets
+through the GHC API (hie-bios loading one file of a project, or a file into
+a unit it does not belong to). There the imports of the modules not loaded
+are unknown, not absent.
+
+A package is used if a module of the unit imports one of its modules (an
+empty import, `import M ()`, counts), if it is loaded as a plugin, or if
+the unit re-exports one of its modules (-reexported-module). A package a
+package environment file exposes, an indefinite unit instantiated on the
+fly, and a package with no exposed modules are never reported.
+-}
 
 -- | A ModuleGraphNode which also has a hs-boot file, and the list of nodes on any
 -- path from module to its boot file.

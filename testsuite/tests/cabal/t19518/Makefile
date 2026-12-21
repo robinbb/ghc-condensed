@@ -4,7 +4,7 @@ include $(TOP)/mk/test.mk
 
 SETUP = ../Setup -v0
 
-# This test is for package reexports and -Wunused-packages working together
+# This test is for package reexports and the unused-package check working together
 #   1. install p
 #   2. install q (reexporting p modules)
 #   3. install r (using reexports from q)
@@ -29,7 +29,7 @@ t19518: clean
 	cd q && $(SETUP) register
 	# build r
 	cd r && $(SETUP) clean
-	cd r && $(SETUP) configure $(CABAL_MINIMAL_BUILD) --with-ghc='$(TEST_HC)' --with-hc-pkg='$(GHC_PKG)' --ghc-options='$(TEST_HC_OPTS) -Wunused-packages' --package-db=../tmp.d --prefix='$(PWD)/$$pkgid'
+	cd r && $(SETUP) configure $(CABAL_MINIMAL_BUILD) --with-ghc='$(TEST_HC)' --with-hc-pkg='$(GHC_PKG)' --ghc-options='$(TEST_HC_OPTS)' --package-db=../tmp.d --prefix='$(PWD)/$$pkgid'
 	cd r && $(SETUP) build
 	cd r && $(SETUP) copy
 	cd r && $(SETUP) register

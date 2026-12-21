@@ -1396,6 +1396,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-aeson
   version: 2.3.2
   tier: 1
@@ -1415,6 +1417,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-classes
   version: 2.3.2
   tier: 1
@@ -1438,6 +1442,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-core
   version: 2.3.2.1
   tier: 1
@@ -1462,6 +1468,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-marshalling
   version: 2.3.2
   tier: 1
@@ -1483,6 +1491,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-objectorientation
   version: 2.5.0
   tier: 1
@@ -1504,6 +1514,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-packaging
   version: 2.4.1
   tier: 1
@@ -1523,6 +1535,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-typing
   version: 0.2.0
   tier: 1
@@ -1544,6 +1558,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hspec
   version: 2.11.18
   tier: 1
@@ -1987,6 +2003,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: megaparsec
   version: 9.8.3
   tier: 1
@@ -2009,6 +2027,9 @@ packages:
     and the flags go with the category.
     Later hunk: the cabal files lose -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag); the cabal copy
+    carries the same edit.
   tests: false
 - name: monad-control
   version: 1.0.3.1
@@ -2207,6 +2228,9 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag); the cabal copy
+    carries the same edit.
 - name: pretty-show
   version: '1.10'
   tier: 1
@@ -3110,6 +3134,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: tasty-hunit
   version: 0.10.2
   tier: 1
@@ -3442,6 +3468,8 @@ packages:
     in this compiler, so 1 module makes its instances canonical: a return or
     (>>) deleted, its body moved into pure or (*>) where that was defined
     through it, or Applicative derived beside a derived Monad.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
   reason: test suite needs skeletest, whose dependency closure (recover-rtti, sop-core) is outside the corpus
 - name: transformers-base
   version: 0.4.6.1
@@ -4181,6 +4209,8 @@ packages:
     Brick.Widgets.Table that are used at more than one type, or passed where
     a polymorphic argument is expected, take signatures, with a forall on
     the enclosing signature where theirs mention its type variables.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 
 - name: bsb-http-chunked
   version: 0.0.0.4
@@ -4714,6 +4744,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: commonmark-extensions
   version: 0.2.7.3
   tier: 2
@@ -4740,6 +4772,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: commonmark-pandoc
   version: 0.3.0.2
   tier: 2
@@ -4756,6 +4790,8 @@ packages:
     on it became unsatisfiable
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: concurrent-output
   version: 1.10.21
   tier: 2
@@ -5799,6 +5835,8 @@ packages:
     lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: haddock-library
   version: 1.11.0
   tier: 2
@@ -6344,6 +6382,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-list
   version: 1.1.4
   tier: 2
@@ -6363,6 +6403,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-module-doclayout
   version: 1.2.1.1
   tier: 2
@@ -6395,6 +6437,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-module-system
   version: 1.3.0
   tier: 2
@@ -6414,6 +6458,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-module-text
   version: 1.2.0
   tier: 2
@@ -6433,6 +6479,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-module-version
   version: 1.2.0.1
   tier: 2
@@ -6452,6 +6500,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-module-zip
   version: 1.2.1
   tier: 2
@@ -6471,6 +6521,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: hslua-repl
   version: 0.1.2
   tier: 2
@@ -6493,6 +6545,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: HsOpenSSL
   version: 0.11.7.11
   tier: 2
@@ -6799,6 +6853,8 @@ packages:
     -Wincomplete-uni-patterns, a flag this compiler lacks
     Later hunk: the cabal file loses -Winvalid-haddock, a flag this compiler
     lacks.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: jmacro
   version: 0.6.18
   tier: 2
@@ -6967,6 +7023,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: lrucache
   version: 1.2.0.1
   tier: 2
@@ -7237,6 +7295,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: monad-logger
   version: 0.3.42
   tier: 2
@@ -7499,6 +7559,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -7520,6 +7582,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: pandoc-lua-engine
   version: 0.5.4.2
   tier: 2
@@ -7552,6 +7616,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: pandoc-lua-marshal
   version: 0.3.2.1
   tier: 2
@@ -7587,6 +7653,8 @@ packages:
     (*>), and an Applicative pure or (*>) defined through them, are errors
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: pandoc-types
   version: 1.23.1.2
   tier: 2
@@ -7651,6 +7719,8 @@ packages:
     this compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: path-pieces
   version: 0.2.1
   tier: 2
@@ -7882,6 +7952,8 @@ packages:
     declarations (and the import it alone used).
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: resource-pool
   version: 0.5.1.0
   tier: 2
@@ -8080,6 +8152,8 @@ packages:
     declarations (and the import it alone used).
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 7 modules have wildcards for theirs.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: servant-server
   version: 0.20.3.0
   tier: 2
@@ -8103,6 +8177,8 @@ packages:
     declarations (and the import it alone used).
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: SHA
   version: 1.6.4.4
   tier: 2
@@ -8196,6 +8272,9 @@ packages:
     sdist: skylighting-0.15.0.1
   note: vendored on request
   tests: false
+  patched: >-
+    The cabal file loses -Wunused-packages, a flag this compiler lacks (an
+    unused package is an error with no flag).
 - name: skylighting-core
   version: 0.15.0.1
   tier: 2
@@ -8215,6 +8294,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: skylighting-format-ansi
   version: '0.1'
   tier: 2
@@ -8229,6 +8310,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: skylighting-format-blaze-html
   version: 0.1.2.2
   tier: 2
@@ -8239,6 +8322,9 @@ packages:
     git: https://github.com/jgm/skylighting.git
     tag: 0.15.0.1
   tests: false
+  patched: >-
+    The cabal file loses -Wunused-packages, a flag this compiler lacks (an
+    unused package is an error with no flag).
 - name: skylighting-format-context
   version: 0.1.0.2
   tier: 2
@@ -8249,6 +8335,9 @@ packages:
     git: https://github.com/jgm/skylighting.git
     tag: 0.15.0.1
   tests: false
+  patched: >-
+    The cabal file loses -Wunused-packages, a flag this compiler lacks (an
+    unused package is an error with no flag).
 - name: skylighting-format-latex
   version: '0.1'
   tier: 2
@@ -8259,6 +8348,9 @@ packages:
     git: https://github.com/jgm/skylighting.git
     tag: 0.15.0.1
   tests: false
+  patched: >-
+    The cabal file loses -Wunused-packages, a flag this compiler lacks (an
+    unused package is an error with no flag).
 - name: skylighting-format-typst
   version: '0.1'
   tier: 2
@@ -8269,6 +8361,9 @@ packages:
     git: https://github.com/jgm/skylighting.git
     tag: 0.15.0.1
   tests: false
+  patched: >-
+    The cabal file loses -Wunused-packages, a flag this compiler lacks (an
+    unused package is an error with no flag).
 - name: solver-benchmarks
   version: '3'
   tier: 2
@@ -10298,6 +10393,8 @@ packages:
     compiler lacks.
     Later hunk: a binding that shadows another is an error in this compiler
     and -Wno-name-shadowing is gone with the flag, so 12 files drop it.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: servant-client-core
   version: 0.20.3.0
   tier: 3
@@ -10322,6 +10419,8 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: socks
   version: 0.6.1
   tier: 3
@@ -10526,18 +10625,12 @@ packages:
   version: 0.21.0
   tier: 1
   role: root
-  expected: test-failure
+  expected: ok
   path: hie-bios
   source:
     git: https://github.com/haskell/hie-bios.git
     tag: release-0.21.0
   tests: true
-  reason: >-
-    11 of 127 tests fail, every multi-unit load (LoadUnitsInferred,
-    LoadUnitsFromCradle, implicit-cabal-deep-project-with-context): the
-    unused-packages error reports every package of a home unit that has
-    no modules in the session, a defect of this compiler's check
-    (warnUnusedPackages in GHC.Driver.Make), listed in TODO.md
   patched: >-
     the Prelude preamble and the block of rebindable names where a module
     uses them (no implicit Prelude, RebindableSyntax on), unused imports
@@ -10579,7 +10672,12 @@ packages:
     moved; fixture modules without an export list that only re-export an
     import export it as `module M`, an unused fixture binding is `_fib`,
     testCommentLocation exports its other two definitions, and Printf.hs
-    gets a catch-all equation.
+    gets a catch-all equation. Later hunk: doctest passes no
+    -Wno-unused-packages to GHC, a flag this compiler lacks (Extract.hs;
+    Interpreter.hs loses the branch for GHC 8.10 to 9.2); its GHC API
+    sessions are never checked.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: ghc-tags-core
   version: 1.0.0.0
   tier: 1
@@ -10603,6 +10701,8 @@ packages:
     operator, DataFamily and OpenTypeFamily take fields, StaticTarget loses
     one, HsModule names its module through hsModuleName, a SrcSpan can be a
     GeneratedSrcSpan, and an exported name's tag goes through rdrNameOcc.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: co-log-core
   version: 0.3.2.7
   tier: 1
@@ -10622,6 +10722,8 @@ packages:
     -Winvalid-haddock, -Wredundant-strictness-flags, -Wforall-identifier).
     Later hunk: the `pattern` specifier of four export items in Severity.hs
     is `data`.
+    Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
+    lacks (an unused package is an error with no flag).
 - name: tasty-expected-failure
   version: 0.12.3
   tier: 1

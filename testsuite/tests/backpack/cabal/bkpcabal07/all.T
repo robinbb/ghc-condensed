@@ -4,7 +4,7 @@ else:
    cleanup = 'CLEANUP=0'
 
 test('bkpcabal07',
-     [extra_files(['bkpcabal07.cabal', 'Setup.hs', 'M.hs', 'P.hsig']),
+     [extra_files(['bkpcabal07.cabal', 'Setup.hs', 'M.hs', 'indef/']),
       js_broken(22349),
       when(opsys('mingw32'), skip)],
      run_command,

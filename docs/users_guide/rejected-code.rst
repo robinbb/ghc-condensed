@@ -84,6 +84,31 @@ or a named default declaration twice. The same entity exported by two
 class and as its associated type (``C(..), T(..)``), is accepted: see
 ``Note [Exporting duplicate declarations]`` in ``GHC.Tc.Gen.Export``.
 
+.. _unused-packages:
+
+.. index::
+   single: unused packages
+   single: packages, unused
+
+A package named on the command line that the component does not use is an
+error. When ``ghc --make`` or ``ghc -M`` compiles a component, which is how
+``cabal`` builds one, each package of a ``-package`` or ``-package-id``
+flag (a ``build-depends`` entry, for ``cabal``) must be used by a module of
+the component: one of its modules is imported (an empty import ``import
+M ()`` counts, which is the way to record a dependency that serves
+otherwise, such as a package filling a Backpack signature), it provides a
+plugin (``-fplugin``), or the component re-exports one of its modules
+(``-reexported-module``). The error names the component (GHC-42258).
+
+The rule needs every module of the component in the compilation, so it
+holds only there: for the targets the command line gives, each unit of a
+multi-unit session with at least one of them. GHCi, ``ghc -e``,
+``runghc`` and programs that choose their own targets through the GHC API
+are not checked, since what the modules not loaded import is unknown. A
+package a package environment file exposes is never reported, since such a
+file lists a whole project's packages, nor is a package without exposed
+modules, which serves its C code or link flags.
+
 Scope
 =====
 

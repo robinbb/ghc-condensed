@@ -491,7 +491,6 @@ common common-options
                     -Wmissing-signatures
                     -fhide-source-paths
                     -Wmissing-export-lists
-                    -Wunused-packages
 
 
   if os(windows)

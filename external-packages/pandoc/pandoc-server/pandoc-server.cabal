@@ -30,7 +30,6 @@ common common-options
                     -fhide-source-paths
                     -- -Wmissing-export-lists
 
-  ghc-options:    -Wunused-packages
 
 
   if os(windows)

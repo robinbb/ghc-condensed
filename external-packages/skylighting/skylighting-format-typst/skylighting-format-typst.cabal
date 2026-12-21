@@ -30,4 +30,3 @@ library
   default-language:    Haskell2010
   ghc-options:         -Wall
   ghc-options:       -fhide-source-paths
-  ghc-options:      -Wunused-packages

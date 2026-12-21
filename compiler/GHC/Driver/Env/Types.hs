@@ -73,6 +73,12 @@ data HscEnv
         hsc_targets :: [Target],
                 -- ^ The targets (or roots) of the current session
 
+        hsc_declared_targets :: Maybe [Target],
+                -- ^ The targets the command line declared (@ghc --make@,
+                -- @ghc -M@), against which the unused-package check judges a
+                -- home unit complete; 'Nothing' in every other session.
+                -- See Note [The unused-package check] in "GHC.Driver.Make".
+
         hsc_IC :: InteractiveContext,
                 -- ^ The context for evaluating interactive statements
 

@@ -1049,11 +1049,24 @@ lookupModuleWithSuggestions pkgs
 --
 -- Not necessarily the unit the module is defined in: could be a re-export.
 --
--- Currently only used for @-Wunused-packages@.
+-- Currently only used for the unused-package check (Note [The unused-package
+-- check] in "GHC.Driver.Make").
 lookupModulePackage :: UnitState -> UnresolvedImport PkgQual -> Maybe [UnitInfo]
 lookupModulePackage pkgs imp =
   case lookupModuleWithSuggestions' pkgs (moduleNameProvidersMap pkgs) scope mn mfs of
-    LookupFound _ (orig_unit, origin) ->
+    LookupFound _ (orig_unit, origin) -> provider orig_unit origin
+
+    -- An ambiguous import is an error of its own; every unit it could mean
+    -- is used, so that the unused-package check adds nothing to it.
+    LookupMultiple rs ->
+      Just $ concat
+        [ units | (m, origin) <- rs
+                , Just orig_unit <- [lookupUnit pkgs (moduleUnit m)]
+                , Just units <- [provider orig_unit origin] ]
+
+    _ -> Nothing
+  where
+    provider orig_unit origin =
       case origin of
         ModOrigin {fromOrigUnit, fromExposedReexport, fromPackageFlag} ->
           case fromOrigUnit of
@@ -1073,9 +1086,6 @@ lookupModulePackage pkgs imp =
         ModHidden {} -> pure [orig_unit]
 
         ModUnusable {} -> Nothing
-
-    _ -> Nothing
-  where
     scope = unresolvedImportLookupScope (ui_origin imp)
     mn = unLoc (ui_mod_name imp)
     mfs = ui_pkg_qual imp

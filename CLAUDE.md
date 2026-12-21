@@ -274,37 +274,37 @@ regenerate the parser and lexer for the same check.
 - cabal-testsuite's fixtures and `.test.hs` drivers are compiled by this
   compiler at test time (the drivers in GHCi sessions), so every flagless
   error reaches them, and they are no tree file the build or the sweep sees:
-  the harness is the measurement (`check.rb --tier 2 --only
-  cabal-install,cabal-testsuite`, about two minutes; cabal-install builds
-  the `cabal` it runs). `tools/cts-sites.rb` maps a run's errors back to the
-  fixture files, `cts-fix.rb` fixes the mechanical shapes and
-  `cts-unused-pkgs.rb` the unused packages. An unused import of a fixture's
-  own module, or a package's only import, is trimmed to an empty import,
-  never deleted: `import M ()` keeps the module graph and the package use a
-  test may be about (MonitorCabalFiles' `import P` was the failure its
-  broken cabal file must show), as `--home-empty` does for the testsuite; an
-  unused import of a library module goes. A dependency that only fills a
-  Backpack signature keeps `-Wno-unused-packages` in its stanza, the
-  bkpcabal08 precedent. A golden output can record a source line
-  (SetupHooks' `rulesSrcLoc`), so an inserted import moves it. The tests
-  that needed an external site are gone (2026-12-16, the user's choice:
-  tests run without network access): the two that cloned a git repository
-  from GitHub (postCheckoutCommand, CleanSourceRepositoryPackage) and the
-  three that imported a stackage.org cabal.config (ProjectImport's
+  the harness is the measurement
+  (`check.rb --tier 2 --only cabal-install,cabal-testsuite`, about two
+  minutes; cabal-install builds the `cabal` it runs). `tools/cts-sites.rb`
+  maps a run's errors back to the fixture files, `cts-fix.rb` fixes the
+  mechanical shapes and `cts-unused-pkgs.rb` the unused packages. An unused
+  import of a fixture's own module, or a package's only import, is trimmed
+  to an empty import, never deleted: `import M ()` keeps the module graph
+  and the package use a test may be about (MonitorCabalFiles' `import P` was
+  the failure its broken cabal file must show), as `--home-empty` does for
+  the testsuite; an unused import of a library module goes. A dependency
+  that only fills a Backpack signature is imported empty (`import H ()`;
+  bkpcabal01, T5634). A golden output can record a source line (SetupHooks'
+  `rulesSrcLoc`), so an inserted import moves it. The tests that needed an
+  external site are gone (2026-12-16, the user's choice: tests run without
+  network access): the two that cloned a git repository from GitHub
+  (postCheckoutCommand, CleanSourceRepositoryPackage) and the three that
+  imported a stackage.org cabal.config (ProjectImport's
   DedupUsingConfigFromSimple, DedupUsingConfigFromComplex and
   UntrimmedImport), and in cabal-install's own suites the unit tests' git
   clone of zlib and integration-tests2's `cabal update` and haddock-project
-  test. The harness stops each test's `ghc --interactive` server with
-  SIGINT to the process group, which GHCi swallows; a process between
-  them that dies of it leaves GHCi's stderr a pipe without a reader, and
-  GHCi re-reported each failed write forever, an orphan holding the
-  harness's output pipe that grew without bound (49, 27, 30 and 13 GB
-  between 2026-12-15 and 2026-12-18) and ignored SIGTERM. Fixed in GHCi's
-  exception handler, which writes once and exits 1 on EPIPE (test
-  GhciBrokenStderr), and the corpus wrapper execs the compiler for
-  `--interactive` (7a39d6aaa8). A test row's log in `dist/*/logs` is
-  overwritten by the next run of that root: read the tier's console log
-  before rerunning, as it names a configure-step race.
+  test. The harness stops each test's `ghc --interactive` server with SIGINT
+  to the process group, which GHCi swallows; a process between them that
+  dies of it leaves GHCi's stderr a pipe without a reader, and GHCi
+  re-reported each failed write forever, an orphan holding the harness's
+  output pipe that grew without bound (49, 27, 30 and 13 GB between
+  2026-12-15 and 2026-12-18) and ignored SIGTERM. Fixed in GHCi's exception
+  handler, which writes once and exits 1 on EPIPE (test GhciBrokenStderr),
+  and the corpus wrapper execs the compiler for `--interactive`
+  (7a39d6aaa8). A test row's log in `dist/*/logs` is overwritten by the next
+  run of that root: read the tier's console log before rerunning, as it
+  names a configure-step race.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
   recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared
@@ -1768,68 +1768,58 @@ the record (the flag was in `-Wdefault`): stringsearch's KnuthMorrisPratt
 (both copies) and two printer tests; haskell-src-exts's own parser examples
 keep the form as data.
 
-An unused package is an error by default (`-Wunused-packages`, kept as a
-flag: `-Wwarn=unused-packages` makes it a warning, `-Wno-` turns it off;
-`DELETED-WARNINGS.md`, "Changed defaults"): a `-package` or `-package-id`
-flag naming a package no module of the `--make` or `-M` invocation imports a
-module of stops the run at dependency analysis, before any module compiles.
-That is every cabal component (cabal passes `-hide-all-packages` and one
-`-package-id` per `build-depends` entry) and every stage-1 package's Hadrian
-dependency step (`FindHsDependencies`, `ghc -M`); a one-shot compilation is
-never checked, nor the stage-0 copies the bootstrap compiler builds. A
-package loaded with `-fplugin` counts as used (`warnUnusedPackages` in
-GHC.Driver.Make, the fork's addition); one needed only for a cabal
-`reexported-modules` field does not, and its library imports a re-exported
-module empty (template-haskell's `import GHC.Internal.TH.Syntax ()`, whose
-ghc-internal dependency is a Hadrian workaround; neither a cabal
-`ghc-options` nor `ghcWarningsArgs` reaches the `-M` step, so no in-tree
-component can opt down there; `runghc` and `ghc-pkg` are edited in their
-`.cabal.in`). The message names the home unit (the fork's addition), so a
-diagnostic in a log of parallel builds (Hadrian's and the corpus's `-j`
-interleave jobs) is attributable; `warnings.rb` never sees one (no source
-location). GHCi turns the check off at every `:load`, the startup load
-included, and whenever `:set -package` changes the package flags (upstream's
-#21110); only `:set -Wunused-packages` followed by `:reload` checks, so no
-ghci test is affected but T21110. Cabal's `Setup` passes `-w -v0` to the
-compiler below its normal verbosity, so a `Setup -v0` build checks nothing
-unless the cabal file's `ghc-options` turn the warning back on (t18567's
-`-Wunused-packages`, or a `-Wall`, which now contains it); cabal-install at
-its default verbosity passes no `-w`, and a custom `Setup.hs` is compiled
-with every package of its `setup-depends` (the home unit is then `main`), so
-that stanza must name only what the script imports. A home unit's
-`-reexported-module` counts the module's package as used, and an indefinite
-Backpack dependency instantiated on the fly (a `VirtUnit`) is exempt; a
-dependency on a definite instantiated unit still has to be imported
-(bkpcabal08 opts out), as does one used only for a C header in its
-`include-dirs` (T16521's process) or only through a same-name re-export of
-another dependency (T22333's my-exe). A package a GHC environment file
-exposes is never reported (`exposeEnvPackageId` names its flag
-`-package-env`): the corpus writes `.ghc.environment.*` for the tests that
-run `ghc` themselves (alex's), and such a file lists every package of the
-plan. The in-tree sites are measured without a build from
-`_build-lateccs/stage1/**/.dependencies.mk` (the `.hi` paths
+An unused package is an error with no flag (2026-12-20,
+`DELETED-WARNINGS.md`; on by default from 2026-12-08): a `-package` or
+`-package-id` flag naming a package no module of a complete home unit
+imports a module of stops the run at dependency analysis, before any module
+compiles, under `-w` too (GHC-42258, naming the home unit). A unit is
+complete only when the session's targets are the ones `ghc --make` or
+`ghc -M` took from the command line (`setDeclaredTargets`, recorded in
+`hsc_declared_targets`) and one of them is the unit's (Note [The
+unused-package check] in GHC.Driver.Make): every cabal component (cabal
+passes `-hide-all-packages`, one `-package-id` per `build-depends` entry and
+every module) and every stage-1 package's Hadrian dependency step
+(`FindHsDependencies`, `ghc -M`). GHCi, `ghc -e`, `runghc` and GHC API
+programs that set their own targets (hie-bios loads one file of a project,
+or a file into a unit it does not belong to) are never checked, nor a
+`-unit` without targets, a one-shot compilation or the stage-0 copies the
+bootstrap compiler builds. A package is used if a module imports one of its
+modules (`import M ()` counts, the way to record any other use: a Backpack
+signature's filler, `import H ()` beside `mixins: impl (H)`; a package
+serving a C header, T16521's `import System.Process ()`; a re-export cabal
+records in the registration but does not pass as `-reexported-module`,
+bkpcabal07's `import Prelude ()` in a signature, T22333's `import LibB ()`),
+if it provides an `-fplugin`, or if the unit re-exports one of its modules
+with `-reexported-module` (template-haskell's
+`import GHC.Internal.TH.Syntax ()` covers its Hadrian dependency on
+ghc-internal); an ambiguous import uses every unit it could mean (cabal05
+keeps its single error). A package a GHC environment file exposes
+(`exposeEnvPackageId` names its flag `-package-env`), an indefinite unit
+instantiated on the fly and a package without exposed modules are never
+reported. Cabal's `Setup -v0` passes `-w`, which hid ten testsuite tests'
+unused packages until the error ignored it (bkpcabal01, bkpcabal07, T14304,
+cabal04, cabal05, cabal06, cabal08, cabal09, recompTHpackage, T22333): a TH
+quotation needs no template-haskell dependency here. A custom `Setup.hs` is
+compiled with every package of its `setup-depends`, so that stanza names
+only what the script imports. The in-tree sites are measured without a build
+from `_build-lateccs/stage1/**/.dependencies.mk` (the `.hi` paths
 `-include-pkg-deps` writes, after CPP) against the `/* package */` blocks of
 the component's `cabal_macros.h`
 (`build-warnings/intree-unused-packages.rb`); a platform-conditional use
 (haskeline's and runghc's `process`, process's `directory` and `filepath`,
-Windows only) gets an `if os(windows)` guard, not a removal. The testsuite's
-sites are the tests whose all.T or Makefile names a package; the corpus's
-are found by a build only: a warning-mode build through a wrapper root whose
-`ghc` appends `-Wwarn -Wunused-packages` (`check.rb --all --no-tests`, one
-pass, since the check precedes compilation and nothing fails), then
+Windows only) gets an `if os(windows)` guard, not a removal. The corpus's
+sites were measured on 2026-12-08 by a warning-mode build through a wrapper
+root appending `-Wwarn -Wunused-packages` (`tools/make-wrap-root-upk.rb`,
+which overrides `-w` and needs a compiler from before the removal), then
 `external-packages/trim-deps.rb` on its logs and the dist's plan.json files,
-which drops the entries from the component's stanza and resolves the three
-kinds the check cannot see: a dependency used only through its version
-macros has every `MIN_VERSION_x(..)` resolved for the version the corpus
-pins and is then dropped, one in a shared `common` stanza moves into the
-stanzas of the components that import it, one kept for `reexported-modules`
-gets `import M ()` of a re-exported module in the library's first module; no
-component opts down. It writes the actions for the manifest notes. A custom
-`Setup.hs` (unit `main`) and a dependency a test fixture needs at run time
-(cabal-testsuite's test-runtime-deps, imported empty) are hand edits.
-Cabal's `-w` under `Setup -v0` and the parallel build's interleaving are why
-the message names the home unit, and the interleaving can also cut into a
-block, so `trim-deps.rb` takes a block's parts from anywhere on a line.
+which drops the entries from the component's stanza and resolves the kinds
+the check cannot see: a dependency used only through its version macros has
+every `MIN_VERSION_x(..)` resolved for the version the corpus pins and is
+then dropped, one in a shared `common` stanza moves into the stanzas of the
+components that import it, one kept for `reexported-modules` gets
+`import M ()` of a re-exported module in the library's first module. Now the
+build is the measurement: the error stops a component, so a tier run finds
+one site per component and round.
 
 ## Removing an extension
 

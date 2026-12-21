@@ -1,7 +1,5 @@
 :set -package ghc -package template-haskell
 :l T21110.hs
-:set -Wunused-packages
--- Warning about not using template-haskell
+-- No unused-package error: GHCi is never checked
 :r
--- No warning
 :l T21110A.hs

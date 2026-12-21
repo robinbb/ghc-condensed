@@ -1,0 +1,3 @@
+signature P where
+-- indef re-exports base's Prelude
+import Prelude ()

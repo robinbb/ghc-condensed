@@ -40,7 +40,7 @@ common ghc-options
     -Wredundant-constraints
     -fhide-source-paths -fshow-hole-constraints
     -Wno-unticked-promoted-constructors
-    -fdicts-strict -Wunused-packages -funbox-strict-fields
+    -fdicts-strict -funbox-strict-fields
     -Wmissing-home-modules
 
   build-depends:

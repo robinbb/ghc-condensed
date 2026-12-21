@@ -164,13 +164,7 @@ extract :: [String] -> IO [Module (Located String)]
 extract args = do
   packageDBArgs <- getPackageDBArgs
   let
-    args' = args ++
-#if __GLASGOW_HASKELL__ >= 810
-      -- `ghci` ignores unused packages in certain situation.  This ensures
-      -- that we don't fail in situations where `ghci` would not.
-      "-Wno-unused-packages" :
-#endif
-      packageDBArgs
+    args' = args ++ packageDBArgs
 
   mods <- parse args'
   let docs = map (fmap (fmap convertDosLineEndings) . extractFromModule) mods

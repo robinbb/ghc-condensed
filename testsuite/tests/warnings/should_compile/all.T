@@ -41,7 +41,7 @@ test('UnusedPackages', [ normalise_version('bytestring')
 
 test('T23212', [normalise_version('ghc-prim')
                ], multimod_compile,
-    ['T23212', '-v0 -package=ghc-prim -Werror -Wunused-packages'])
+    ['T23212', '-v0 -package=ghc-prim -Werror'])
 
 test('T18402', normal, compile_fail, [''])
 

@@ -21,7 +21,6 @@ common warnings
     -Wall
     -Wcompat
     -Wno-unticked-promoted-constructors
-    -Wunused-packages
 
 -- Library imported by cabal-install to interface with an external
 -- hooks executable.

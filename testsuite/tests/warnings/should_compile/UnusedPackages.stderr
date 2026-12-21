@@ -1,4 +1,4 @@
-<no location info>: error: [GHC-42258] [-Wunused-packages (in -Wdefault), Werror=unused-packages]
+<no location info>: error: [GHC-42258]
     The following packages were specified via -package or -package-id flags,
     but were not needed for compilation of ‘main’:
       - bytestring-0.12.2.0 (exposed by flag -package bytestring)

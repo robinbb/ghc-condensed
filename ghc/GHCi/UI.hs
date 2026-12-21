@@ -729,11 +729,7 @@ installInteractiveHomeUnits dflags = do
   -- See Note [Changing language extensions for interactive evaluation] #10857
 
   let
-    dflags0' = xopt_set_unlessExplSpec LangExt.ExtendedDefaultRules xopt_set dflags
-    -- Disable warnings about unused packages
-    -- It doesn't matter for the interactive session.
-    -- See Note [No unused package warnings for the interactive session]
-    dflags0 = wopt_unset dflags0' Opt_WarnUnusedPackages
+    dflags0 = xopt_set_unlessExplSpec LangExt.ExtendedDefaultRules xopt_set dflags
 
     -- Trivial '-package-id <uid>' flag
     homeUnitPkgFlag uid =
@@ -3542,21 +3538,6 @@ setOptions wds =
       -- then, dynamic flags
       when (not (null minus_opts)) $ newDynFlags False minus_opts
 
--- Note [No unused package warnings for the interactive session]
--- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
---
--- The interactive session (also called "interactive-prompt" occassionally) should not
--- report unused packages, as it will essentially always report packages
--- as unused.
--- The "interactive-prompt" doesn't contain any 'Module's, so most packages
--- are unused.
--- As this would flood the user with warnings they can't do anything about,
--- we decide to unconditionally turn off the warning 'Opt_WarnUnusedPackages'.
---
--- Unused packages in GHCi are still reported via the 'interactive-session' unit.
--- See Note [Multiple Home Units aware GHCi] for an explanation about the
--- "interactive-prompt" and 'interactive-session' unit.
-
 -- | 'newDynFlags' adds the given user options to the session.
 --
 -- If 'True' is passed, we add the options only to the interactive 'DynFlags'.
@@ -3642,18 +3623,12 @@ addToProgramDynFlags lopts = do
     -- Currently, the interactive 'DynFlags' have additional restrictions,
     -- for example modifying package flags is not supported!
     -- The interactive 'DynFlags' get normalised to uphold this restriction.
-    -- As a special precaution, we also don't want to report unusued packages warnings
-    -- for the interactive session.
-    -- See Note [No unused package warnings for the interactive session]
     --
     -- See Note [Multiple Home Units aware GHCi] for details about how
     -- the interactive session is structured.
     newFlags' <-
       if uid == interactiveGhciUnitId
-        then do
-          -- See Note [No unused package warnings for the interactive session]
-          let icdflags1 = wopt_unset newFlags Opt_WarnUnusedPackages
-          GHC.normaliseInteractiveDynFlags logger icdflags1
+        then GHC.normaliseInteractiveDynFlags logger newFlags
         else
           pure newFlags
     pure (homeUnitEnv { homeUnitEnv_dflags = newFlags' })
@@ -4905,15 +4880,6 @@ clearHPTs = do
     hug' <- traverse pruneHomeUnitEnv $ hsc_HUG hsc_env
     pure $ discardMG $ discardIC $ hscUpdateHUG (const hug') hsc_env
 
--- The unused package warning doesn't make sense once the targets get out of
--- sync with the package flags. See #21110
--- Therefore if it's turned on, the warnings are issued until the module context
--- changes (via :load or :cd), at which stage the package flags are not going to change
--- but the loaded modules will probably not use all the specified packages so the
--- warning becomes spurious. At that point the warning is silently disabled.
-disableUnusedPackages :: GhciMonad m => m ()
-disableUnusedPackages = newDynFlags False ["-Wno-unused-packages"]
-
 deleteBreak :: GhciMonad m => Int -> m ()
 deleteBreak identity = do
    st <- getGHCiState
@@ -5145,5 +5111,4 @@ wantNameFromInterpretedModule noCanDo str and_then =
 clearCaches :: GhciMonad m => m ()
 clearCaches = discardActiveBreakPoints
               >> discardInterfaceCache
-              >> disableUnusedPackages
               >> clearHPTs

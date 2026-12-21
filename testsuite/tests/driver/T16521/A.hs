@@ -3,6 +3,8 @@
 module A where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+-- process is a dependency for its header, processFlags.h
+import System.Process ()
 
 #include "a.h"
 #include "b.h"

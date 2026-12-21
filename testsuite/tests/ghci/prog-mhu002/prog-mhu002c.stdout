@@ -17,7 +17,6 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
-  -Wno-unused-packages
 === :set
 options currently set: none.
 Unit ID: a-0.0.0
@@ -38,7 +37,6 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
-  -Wno-unused-packages
 Unit ID: b-0.0.0
 base language is: GHC2021
 with the following modifiers:
@@ -57,7 +55,6 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
-  -Wno-unused-packages
 Unit ID: c-0.0.0
 base language is: GHC2021
 with the following modifiers:
@@ -76,7 +73,6 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
-  -Wno-unused-packages
 Unit ID: d-0.0.0
 base language is: GHC2021
 with the following modifiers:
@@ -95,4 +91,3 @@ other dynamic, non-language, flag settings:
   -finteractive-error-hints
   -fbreak-points
 warning settings:
-  -Wno-unused-packages

@@ -329,6 +329,6 @@ test('T24839', [unless(arch('x86_64') or arch('aarch64'), skip), extra_files(["t
 test('t25150', [extra_files(["t25150"])], multimod_compile, ['Main.hs', '-v0 -working-dir t25150/dir a.c'])
 test('T25382', normal, makefile_test, [])
 test('T26018', req_c, makefile_test, [])
-test('T24120', normal, compile, ['-Wunused-packages -hide-all-packages -package base -package system-cxx-std-lib'])
+test('T24120', normal, multimod_compile, ['T24120', '-v0 -hide-all-packages -package base -package system-cxx-std-lib'])
 test('T26551', [extra_files(['T26551.hs'])], makefile_test, [])
 test('T26435', [only_ways(['llvm'])], warn_and_run, ['-finfo-table-map'])

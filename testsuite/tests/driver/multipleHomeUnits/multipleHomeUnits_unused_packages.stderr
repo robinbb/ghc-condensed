@@ -1,0 +1,5 @@
+<no location info>: error: [GHC-42258]
+    The following packages were specified via -package or -package-id flags,
+    but were not needed for compilation of ‘unused-mods’:
+      - containers-0.8.1 (exposed by flag -package containers)
+

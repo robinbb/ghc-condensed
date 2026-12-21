@@ -31,7 +31,6 @@ library
     , commonmark-extensions >= 0.2.5 && < 0.3
     , pandoc-types >= 1.21 && < 1.24
     , text
-  ghc-options:      -Wunused-packages
   ghc-options:  -fwrite-ide-info -hiedir=.hie
   exposed-modules:
       Commonmark.Pandoc

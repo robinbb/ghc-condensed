@@ -2347,7 +2347,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
     -> depWarnSpec x "bang patterns can no longer be written with a space"
   Opt_WarnPartialFields -> warnSpec x
   Opt_WarnPrepositiveQualifiedModule -> warnSpec x
-  Opt_WarnUnusedPackages -> warnSpec x
   Opt_WarnOperatorWhitespace -> warnSpec x
   Opt_WarnImplicitLift -> warnSpec x
   Opt_WarnMissingExportedPatternSynonymSignatures -> warnSpec x
@@ -3048,7 +3047,8 @@ exposePackageId p =
     parsePackageFlag "-package-id" parseUnitArg p : packageFlags s })
 -- A package environment file exposes every package of a project; the
 -- flag is named after the file so that the unused-package check can
--- leave those packages alone (see warnUnusedPackages in GHC.Driver.Make).
+-- leave those packages alone (see Note [The unused-package check] in
+-- GHC.Driver.Make).
 exposeEnvPackageId :: String -> DynP ()
 exposeEnvPackageId p =
   upd (\s -> s{ packageFlags =

@@ -48,7 +48,6 @@ common common-options
                     -Wpartial-fields
                     -Wmissing-signatures
                     -fhide-source-paths
-                    -Wunused-packages
 
   if os(windows)
     cpp-options:      -D_WINDOWS

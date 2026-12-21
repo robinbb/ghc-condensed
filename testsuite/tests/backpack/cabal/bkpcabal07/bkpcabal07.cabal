@@ -8,6 +8,7 @@ build-type:          Simple
 
 library indef
   signatures: P
+  hs-source-dirs: indef
   reexported-modules: Prelude
   build-depends: base
   default-language: Haskell2010

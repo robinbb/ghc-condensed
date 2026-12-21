@@ -113,3 +113,13 @@ test('T25122',
     [ extra_files(
         [ 'T25122', 'unitSame1', 'unitSame2'])
     ], multiunit_compile, [['unitSame1', 'unitSame2'], '-v0 -fhide-source-paths -Werror -Wmissing-home-modules'])
+
+# The unused-package check judges a complete home unit only (Note [The
+# unused-package check] in GHC.Driver.Make): unit unused-mods, whose target U
+# imports nothing from containers, is reported; unit unused-nomods, with no
+# target on its command line, is not, since what it imports is unknown.
+# -no-link: a unit without modules is linked as an executable, and has no main.
+test('multipleHomeUnits_unused_packages',
+    [ extra_files(['unused-pkgs/', 'unitUnusedMods', 'unitUnusedNoMods'])
+    ], multiunit_compile_fail,
+    [['unitUnusedMods', 'unitUnusedNoMods'], '-fhide-source-paths -no-link'])

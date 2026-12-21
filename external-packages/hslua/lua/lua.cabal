@@ -87,7 +87,6 @@ common common-options
                        -Wpartial-fields
                        -Wredundant-constraints
                        -fhide-source-paths
-  ghc-options:         -Wunused-packages
 
   if flag(lua_32bits)
     cc-options:          -DLUA_32BITS

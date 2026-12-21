@@ -12,7 +12,6 @@ Library
     Extensions:     CPP
     Build-Depends:
         base,
-        template-haskell,
         ghc >= 6.11
     Exposed-Modules:
         Simple.Plugin

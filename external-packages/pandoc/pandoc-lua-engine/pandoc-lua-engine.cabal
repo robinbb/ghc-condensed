@@ -49,7 +49,6 @@ common common-options
                        -Wmissing-signatures
                        -fhide-source-paths
 
-  ghc-options:         -Wunused-packages
 
 
 library

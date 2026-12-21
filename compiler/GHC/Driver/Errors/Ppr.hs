@@ -322,7 +322,7 @@ instance Diagnostic DriverMessage where
     DriverUnknownReexportedModules {}
       -> ErrorWithoutFlag
     DriverUnusedPackages{}
-      -> WarningWithFlag Opt_WarnUnusedPackages
+      -> ErrorWithoutFlag
     DriverUnnecessarySourceImports{}
       -> WarningWithoutFlag
     DriverDuplicatedModuleDeclaration{}

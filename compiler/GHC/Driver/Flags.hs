@@ -21,7 +21,6 @@ module GHC.Driver.Flags
    , smallestWarningGroupsForCategory
 
    , standardWarnings
-   , standardFatalWarnings
    , minusWOpts
    , minusWallOpts
    , minusWeverythingOpts
@@ -882,7 +881,6 @@ data WarningFlag =
    | Opt_WarnSpaceAfterBang
    | Opt_WarnMissingDerivingStrategies               -- ^ @since 8.8
    | Opt_WarnPrepositiveQualifiedModule              -- ^ @since 8.10
-   | Opt_WarnUnusedPackages                          -- ^ @since 8.10
    | Opt_WarnInferredSafeImports                     -- ^ @since 8.10
    | Opt_WarnMissingSafeHaskellMode                  -- ^ @since 8.10
    | Opt_WarnOperatorWhitespace                      -- ^ @since 9.2
@@ -949,7 +947,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnSpaceAfterBang                          -> "missing-space-after-bang" :| []
   Opt_WarnPartialFields                           -> "partial-fields" :| []
   Opt_WarnPrepositiveQualifiedModule              -> "prepositive-qualified-module" :| []
-  Opt_WarnUnusedPackages                          -> "unused-packages" :| []
   Opt_WarnOperatorWhitespace                      -> "operator-whitespace" :| []
   Opt_WarnImplicitLift                            -> "implicit-lift" :| []
   Opt_WarnMissingExportedPatternSynonymSignatures -> "missing-exported-pattern-synonym-signatures" :| []
@@ -1082,16 +1079,8 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnViewPatternSignatures,
         Opt_WarnUnrecognisedModifiers,
         Opt_WarnSemaphoreOpenFailure,
-        Opt_WarnTrustworthySafe,
-        Opt_WarnUnusedPackages
+        Opt_WarnTrustworthySafe
       ]
-
--- | Warnings that are errors unless specified otherwise: @-Wwarn=⟨flag⟩@
--- (or @-Wno-error=⟨flag⟩@, or a bare @-Wwarn@) makes one a warning again,
--- @-Wno-⟨flag⟩@ turns it off.
-standardFatalWarnings :: [WarningFlag]
-standardFatalWarnings -- see Note [Documenting warning flags]
-    = [ Opt_WarnUnusedPackages ]
 
 -- | Things you get with @-W@.
 minusWOpts :: [WarningFlag]

@@ -43,7 +43,6 @@ common common-options
                        -fhide-source-paths
   ghc-options:       -Wmissing-deriving-strategies
 
-  ghc-options:       -Wunused-packages
 
 
 library

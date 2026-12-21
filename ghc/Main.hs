@@ -27,6 +27,7 @@ import GHC.Driver.Session
 import GHC.Driver.Ppr
 import GHC.Driver.Pipeline  ( oneShot )
 import GHC.Driver.MakeFile  ( doMkDependHS )
+import GHC.Driver.Make      ( setDeclaredTargets )
 import GHC.Driver.Backpack  ( doBackpack )
 import GHC.Driver.Plugins
 import GHC.Driver.Config.Logger (initLogFlags)
@@ -328,7 +329,7 @@ doMake units targets = do
     [] -> return ()
     _  -> do
       targets' <- mapM (\(src, uid, phase) -> GHC.guessTarget src uid phase) hs_srcs
-      GHC.setTargets targets'
+      setDeclaredTargets targets'
       ok_flag <- GHC.load LoadAllTargets
       when (failed ok_flag) (liftIO $ exitWith (ExitFailure 1))
 

@@ -106,4 +106,3 @@ library
   ghc-options:
     -Wall
     -Wcompat
-    -Wunused-packages

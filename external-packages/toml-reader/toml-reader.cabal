@@ -34,7 +34,7 @@ library
       Paths_toml_reader
   hs-source-dirs:
       src
-  ghc-options: -Wall -Wcompat -Wunused-packages
+  ghc-options: -Wall -Wcompat
   build-depends:
       base >=4.15 && <5
     , containers

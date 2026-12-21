@@ -169,7 +169,6 @@ library
     , transformers
   default-language: Haskell2010
   if impl(ghc >= 9.0)
-    ghc-options: -Wunused-packages
   if impl(ghc >= 9.8)
     ghc-options: -Wno-x-partial
 
@@ -188,7 +187,6 @@ executable cabal-doctest
     , doctest
   default-language: Haskell2010
   if impl(ghc >= 9.0)
-    ghc-options: -Wunused-packages
   if impl(ghc >= 9.8)
     ghc-options: -Wno-x-partial
   if flag(cabal-doctest)
@@ -211,7 +209,6 @@ executable doctest
     , doctest
   default-language: Haskell2010
   if impl(ghc >= 9.0)
-    ghc-options: -Wunused-packages
   if impl(ghc >= 9.8)
     ghc-options: -Wno-x-partial
 
@@ -299,6 +296,5 @@ test-suite spec
     , transformers
   default-language: Haskell2010
   if impl(ghc >= 9.0)
-    ghc-options: -Wunused-packages
   if impl(ghc >= 9.8)
     ghc-options: -Wno-x-partial

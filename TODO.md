@@ -85,7 +85,7 @@ was deleted goes with it) and the corpus tiers.
   cabal-install item (2026-12-20): the "before" tiers ran clean (715,
   1,579, 1,385 s); the three tools and their closure are in tier 1 (19
   packages moved down from tiers 2 and 3); doctest passes under the tree's
-  cabal-install 3.18, hie-bios fails 11 of 127 tests (the next item),
+  cabal-install 3.18, hie-bios passes since the unused-packages fix,
   ghc-tags-core builds; the "after" tiers ran clean but for the shake
   hang (1,553, 1,870, 1,780 s). Report given 2026-12-20: of 2,008 added
   lines in the nine packages, 1,840 are the import rewrite; the hand edits
@@ -93,15 +93,15 @@ was deleted goes with it) and the corpus tiers.
   sites), one deleted GHC API constructor (SpecSig, in ghc-tags-core) and
   upstream GHC 10.1's API (about 17 sites, most in ghc-tags-core); the
   manifest's `patched` notes record them per package.
-- The unused-packages error misfires in a multi-unit session: a home unit
-  with no modules in the module graph gets every one of its packages
-  reported (`warnUnusedPackages` in GHC.Driver.Make counts only the
-  imports of the unit's modules in the graph), so hie-bios's multi-repl
-  loads fail (`ghc --make -unit @a -unit @b` with a target in `a` only
-  reproduces it). Exempt such a unit; a compiler change with its own
-  build, testsuite and tiers, after the tools item (the user's choice,
-  2026-12-19). Until then the manifest records hie-bios as
-  `test-failure` (11 of 127 tests); the fix sets it back to `ok`.
+- Done (2026-12-20): the unused-packages error misfired in a multi-unit
+  session and wherever a program loads only some of a unit's modules (a
+  unit with no modules in the graph, or a file loaded into a unit it does
+  not belong to, both in hie-bios). The user's choice: `-Wunused-packages`
+  is deleted, the check an error with no flag that judges only a complete
+  home unit, whose targets are the ones `ghc --make` or `ghc -M` took from
+  the command line (Note [The unused-package check]); GHCi, `ghc -e` and
+  GHC API programs are never checked. hie-bios passes all 127 tests and its
+  row is `ok`.
 - Leftovers of the fork's removals, without a full analysis: for each
   removal commit since the fork point, the names on its deleted lines
   whose definitions remain, and their remaining references; a name with

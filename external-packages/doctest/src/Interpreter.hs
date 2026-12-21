@@ -50,9 +50,6 @@ withInterpreter (command, flags) action = do
         xTemplateHaskell
       , "-fdiagnostics-color=never"
       , "-fno-diagnostics-show-caret"
-#if __GLASGOW_HASKELL__ >= 810 && __GLASGOW_HASKELL__ < 904
-      , "-Wno-unused-packages"
-#endif
 #if __GLASGOW_HASKELL__ >= 910
       , "-fprint-error-index-links=never"
 #endif

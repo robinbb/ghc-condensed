@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**62 warning flags deleted.**
+**63 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -1064,6 +1064,23 @@ flag it gives:
   goes with its renamer, typechecker, quote, HIE and printer cases and
   GHC-35827's warning.
 
+`-Wunused-packages`
+
+- Deleted: 2026-12-20 (an error by default since 2026-12-08).
+- Now: Error, no flag, for a complete home unit: the targets `ghc --make`
+  or `ghc -M` took from the command line, each unit with one of them.
+  GHCi, `ghc -e`, `runghc` and GHC API programs are never checked.
+- Codes: GHC-42258, `DriverUnusedPackages`, an error naming the home unit.
+- Groups: none.
+- Files: compiler 11, ghc 2, libraries 8, utils 3, testsuite 41, docs 2,
+  tools 1, CLAUDE.md, TODO.md; corpus 56 (51 cabal files, doctest's two
+  modules, a libtests wrapper, `lib/strip.rb`, `manifest.yaml`).
+- Lines: +362 −264, net +98 (the Note on the rule, the manifest-note
+  tool and the regression test).
+- Notes: A dependency used otherwise than through an import (a Backpack
+  signature's filler) is imported empty; plugins, re-exported modules,
+  environment files and on-the-fly instantiations are never reported.
+
 ## Changed defaults
 
 A flag kept, with its default changed; the fields are as above, with
@@ -1089,25 +1106,6 @@ A flag kept, with its default changed; the fields are as above, with
 - Notes: Three shapes defeat any limit: a guard chain or view-pattern
   table, a string literal pattern (expanded per character), a where-bound
   match inheriting its equation's uncovered set; five modules carry pragmas.
-
-`-Wunused-packages`
-
-- Changed: 2026-12-08.
-- Now: On, and an error, by default; `-Wwarn=unused-packages` (or a bare
-  `-Wwarn`) makes it a warning, `-Wno-unused-packages` turns it off.
-- Codes: GHC-42258, `DriverUnusedPackages`, kept; a package loaded with
-  `-fplugin`, re-exported with `-reexported-module` or exposed by a package
-  environment file is not reported, an indefinite Backpack dependency
-  neither, and the message names the home unit.
-- Groups: `-Wdefault`.
-- Files: compiler 6, libraries 19, utils 7, testsuite 22, docs 1,
-  build-warnings 3, README.md, CLAUDE.md; corpus 255 (253 package files,
-  `manifest.yaml`, `trim-deps.rb`).
-- Lines: +568 −143, net +425 (243 of the added lines are the two
-  measurement tools and the report under `build-warnings/`).
-- Notes: Checked in `--make` and `-M` only (cabal components, Hadrian's
-  dependency step), never one-shot. A re-export-only dependency is imported
-  empty, a macro-only one resolved; only three testsuite fixtures opt out.
 
 `-Wtrustworthy-safe`
 

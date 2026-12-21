@@ -39,7 +39,6 @@ common common-options
   ghc-options:         -Wmissing-home-modules
   ghc-options:         -fhide-source-paths
                        -Wpartial-fields
-  ghc-options:         -Wunused-packages
 
 
 library

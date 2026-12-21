@@ -33,7 +33,6 @@ common common-options
                        -Wpartial-fields
                        -Wredundant-constraints
                        -fhide-source-paths
-  ghc-options:         -Wunused-packages
 
 
 library
