@@ -32,9 +32,12 @@ that the text on the page is the text that a reader will meet.
 
 ## How the tutorial is organised
 
-- [Transformations](transformations/index.md): chapters by kind of edit
-  (imports, bindings, patterns, types, classes, records, syntax, pragmas,
-  and the build tools), each a sequence of rewrites with their examples.
+- [The porting loop](porting.md): how to work through a module's errors,
+  one diagnostic code at a time.
+- [Transformations](transformations/index.md): chapters by concept
+  (source text, imports, bindings, types, classes, records, patterns,
+  syntax, and the build tools), each a sequence of rewrites with their
+  examples, and an appendix on pragmas and options.
 - [Deleted and changed flags](flags/index.md): a page for each language
   extension and warning flag that the fork deleted or whose default it
   changed, linking to the chapters that treat it.

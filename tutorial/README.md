@@ -144,5 +144,50 @@ To show an example that another page defines, write a fenced div:
   imports.
 - Run both variants (`run=yes`) whenever the rewrite claims to keep the
   program's behaviour.
+- Name the variants `before` and `after`; `wrong` for a tempting rewrite
+  that ghc-condensed rejects too, shown so that it is not made; and a
+  plain word such as `halfway` for an intermediate step. The caption
+  capitalises the name.
+- Keep the lines of an example within 76 columns. A long import list
+  takes the leading-comma form:
+
+  ```
+  import Prelude
+    ( IO, Int, Maybe (Just, Nothing), String, error, fromInteger, lookup
+    , putStrLn
+    )
+  ```
+
+- Where a rewrite must supply a case that the program lacks, give the
+  program's real answer when it has one, and otherwise an `error` call
+  whose message names the function, which does what the failed match did.
 - Never write a compiler's message into the prose by hand: the build shows
   the captured message under the example.
+
+## Chapters and sections
+
+`pages/transformations/imports.md` and `patterns.md` are the models. A
+chapter opens with a paragraph on the mechanism that it treats and on
+when the fork reports it. Each section is titled by the shape of code
+that it treats ("Guards", "Lazy patterns") and keeps one order:
+
+1.  What GHC does with that code and what ghc-condensed does, with the
+    diagnostic code and the deleted flag, if any.
+2.  The `before` variant.
+3.  The rewrite, in a sentence or two, and the `after` variant.
+4.  The pitfalls, each with a `wrong` variant where the fork rejects the
+    tempting rewrite.
+
+A table may summarise a section whose rule covers many shapes (the names
+that syntax needs), provided that every row has been checked with the
+compilers. The page's `flags` and `codes` fields list every flag and
+code that its sections treat, `wrong` variants' codes included.
+
+A flag's page, once written, loses its `status: stub` and has three
+sections: "What changed" (what GHC did with the flag and what the fork
+does instead), "What to do" (the chapter sections that rewrite its sites,
+and the flag's deletion from pragmas and options) with one example
+included from its chapter, and "The fork's record", kept from the stub.
+The pages of `-Wincomplete-patterns`, `-Wincomplete-uni-patterns` and
+`-Woverlapping-patterns` are the models; `stubs --force` leaves a written
+page alone.

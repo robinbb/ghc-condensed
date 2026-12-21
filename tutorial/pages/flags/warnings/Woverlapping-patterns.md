@@ -2,16 +2,42 @@
 title: "-Woverlapping-patterns"
 flag: "-Woverlapping-patterns"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag.
+  Deleted warning flag. A clause that earlier clauses make unreachable is
+  an error, GHC-53633, and a right-hand side that the checker proves
+  inaccessible is one too, GHC-94210, whatever the flags.
 codes:
   - GHC-53633
   - GHC-94210
+  - GHC-93741
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, `-Woverlapping-patterns` (on by default) warns about a clause
+that earlier clauses make unreachable, and about a right-hand side that
+the pattern-match checker proves inaccessible. In ghc-condensed the flag
+is deleted, and these are errors, `GHC-53633` and `GHC-94210`, under
+`-w` too.
+
+## What to do
+
+- Delete the clause that can never be reached. When a missing case was
+  added after a clause that already matches every value, move it before
+  that clause or drop it, as the
+  [Patterns](../../transformations/patterns.md) chapter explains in its
+  section "A match that can fail".
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that
+  it does not know, with `GHC-93741`.
+
+::: {include=redundant-after-wildcard}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-05.
 - Now: Error, no flag.

@@ -11,8 +11,11 @@ summary: >-
 An example is a small, complete program. Most examples come in two
 variants: *before*, a program that GHC accepts and ghc-condensed rejects,
 and *after*, the same program rewritten so that both compilers accept it.
-A caption precedes each variant. It names the example and states each
-compiler's verdict:
+Some examples have other variants: *wrong*, a tempting rewrite that
+ghc-condensed rejects too, shown so that it is not made, or an
+intermediate step of a longer rewrite, such as *halfway*. A caption
+precedes each variant. It names the example and states each compiler's
+verdict:
 
 - *accepts it*: the program compiles without error.
 - *rejects it with* `GHC-nnnnn`: compilation fails, and the compiler's

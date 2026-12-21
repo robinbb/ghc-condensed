@@ -2,15 +2,41 @@
 title: "-Wincomplete-patterns"
 flag: "-Wincomplete-patterns"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag.
+  Deleted warning flag. A function, `case`, `\case`, `\cases` or
+  multi-way `if` whose alternatives can fail is an error, GHC-62161,
+  whatever the flags.
 codes:
   - GHC-62161
+  - GHC-93741
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, `-Wincomplete-patterns` (in `-W`, and so in `-Wall`) warns about
+a function whose equations, or a `case`, `\case`, `\cases` or multi-way
+`if` whose alternatives, do not cover every value; the program fails at
+run time on a value that none of them matches. In ghc-condensed the flag
+is deleted and such a match is an error, `GHC-62161`, under `-w` too.
+
+## What to do
+
+- Give each such match the alternative that it lacks: the program's
+  real answer when it has one, and otherwise a call of `error`. The
+  [Patterns](../../transformations/patterns.md) chapter shows the shapes,
+  in its sections "A match that can fail", "Case alternatives" and
+  "Guards".
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that
+  it does not know, with `GHC-93741`.
+
+::: {include=incomplete-equation}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-06.
 - Now: Error, no flag.
