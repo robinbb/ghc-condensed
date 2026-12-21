@@ -2,25 +2,30 @@
 title: Types and signatures
 summary: >-
   Fewer types are inferred, and more must be written: a local binding used
-  at two types, an ambiguous top-level binding, an identity conversion, a
-  function that deep subsumption converted, the kind star and a complete
-  kind signature each take a rewrite.
+  at two types, a type variable that an instance head now binds, an
+  ambiguous top-level binding, an identity conversion, a function that deep
+  subsumption converted, the kind star, a complete kind signature and a
+  kind that is now generalised each take a rewrite.
 flags:
   - MonoLocalBinds
   - -Wgadt-mono-local-binds
   - -Wsimplifiable-class-constraints
+  - ScopedTypeVariables
   - MonomorphismRestriction
   - -Widentities
   - DeepSubsumption
   - StarIsType
   - CUSKs
   - StandaloneKindSignatures
+  - PolyKinds
+  - ImpredicativeTypes
 codes:
   - GHC-83865
   - GHC-39999
   - GHC-04214
   - GHC-24180
   - GHC-25897
+  - GHC-63397
   - GHC-46537
 ---
 
@@ -87,6 +92,110 @@ GHC's `-XMonoLocalBinds` turns the extension on in a module of an older
 edition, and GHC then gives the fork's error, `GHC-83865`. A module's own
 `NoMonoLocalBinds` pragma overrides the option: delete it first, as
 ghc-condensed rejects it (`GHC-46537`).
+
+## Type variables that are now in scope
+
+ScopedTypeVariables is always on in ghc-condensed, as it is in GHC2021 and
+GHC2024; Haskell2010 and Haskell98 leave it off. A type variable of a class
+or instance head is then in scope in the methods, and so is one that a
+signature binds with an explicit `forall`. A local signature that uses the
+same name no longer means "any type" but that very type. In the example,
+`size` was written for a list of anything. Its `a` is now the instance's
+`a`, and the list of strings does not fit it, `GHC-25897`.
+
+```{.haskell example=scoped-variable variant=before ghc=ok staging-options="-XScopedTypeVariables" ghc-staged=fail:GHC-25897 fork=fail:GHC-25897 run=yes}
+{-# LANGUAGE Haskell2010 #-}
+module Main (main) where
+
+import Prelude
+  (Bool (False, True), IO, Int, String, length, map, print, show, (++))
+
+class Pretty a where
+  pretty :: a -> String
+
+instance Pretty Bool where
+  pretty True = "yes"
+  pretty False = "no"
+
+instance Pretty a => Pretty [a] where
+  pretty xs = show (size (map pretty xs)) ++ " items"
+    where
+      size :: [a] -> Int
+      size ys = length ys
+
+main :: IO ()
+main = print (pretty [True, False])
+```
+
+The rewrite gives the local signature a variable of its own.
+
+```{.haskell example=scoped-variable variant=after staging-options="-XScopedTypeVariables" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE Haskell2010 #-}
+module Main (main) where
+
+import Prelude
+  (Bool (False, True), IO, Int, String, length, map, print, show, (++))
+
+class Pretty a where
+  pretty :: a -> String
+
+instance Pretty Bool where
+  pretty True = "yes"
+  pretty False = "no"
+
+instance Pretty a => Pretty [a] where
+  pretty xs = show (size (map pretty xs)) ++ " items"
+    where
+      size :: [b] -> Int
+      size ys = length ys
+
+main :: IO ()
+main = print (pretty [True, False])
+```
+
+### A second `forall` of the same name
+
+A local signature with a `forall` of its own does mean any type, but its
+variable shadows the outer one, and shadowing is an error in ghc-condensed,
+`GHC-63397` ([Shadowing](bindings.md)). The rewrite is the same: another
+name for the inner variable.
+
+```{.haskell example=nested-forall variant=before ghc=ok staging-options="-XScopedTypeVariables -Werror=name-shadowing" ghc-staged=fail:GHC-63397 fork=fail:GHC-63397 run=yes}
+module Main (main) where
+
+import Prelude (Bool (True), IO, String, print)
+
+pair :: forall a. a -> (a, String)
+pair x = (x, same "s")
+  where
+    same :: forall a. a -> a
+    same y = y
+
+main :: IO ()
+main = print (pair True)
+```
+
+```{.haskell example=nested-forall variant=after staging-options="-XScopedTypeVariables -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (Bool (True), IO, String, print)
+
+pair :: forall a. a -> (a, String)
+pair x = (x, same "s")
+  where
+    same :: forall b. b -> b
+    same y = y
+
+main :: IO ()
+main = print (pair True)
+```
+
+### Staging with GHC
+
+GHC's `-XScopedTypeVariables` turns the extension on in a module of an older
+edition, and GHC then gives the fork's error, `GHC-25897`. Beside it,
+`-Werror=name-shadowing` reports a nested `forall` of the same name with the
+fork's code, `GHC-63397`.
 
 ## Top-level bindings that were kept monomorphic
 
@@ -364,6 +473,109 @@ main = print (size (Wide (Leaf (Just 3)) :: Rose Maybe Int))
 GHC's `-XNoCUSKs` turns the extension off for a package whose default
 language is Haskell2010 or Haskell98. A `CUSKs` pragma in a module overrides
 the option: delete it, and GHC then gives the fork's error, `GHC-25897`.
+
+## Kinds that are now generalised
+
+PolyKinds is always on in ghc-condensed, as it is in GHC2021 and GHC2024.
+Haskell2010 and Haskell98 leave it off, and there a type parameter that a
+declaration does not use has the kind `Type`. With PolyKinds its kind is
+left open. In the example, `Tag` takes a type of any kind `k`, so the
+instance needs a `Typeable k` that nothing supplies, `GHC-39999`.
+
+```{.haskell example=generalised-kind variant=before ghc=ok staging-options="-XPolyKinds" ghc-staged=fail:GHC-39999 fork=fail:GHC-39999 run=yes}
+{-# LANGUAGE Haskell2010 #-}
+module Main (main) where
+
+import Data.Typeable (Typeable, typeOf)
+import Prelude (IO, Int, String, putStrLn, show)
+
+data Tag a = Tag
+
+class Describe a where
+  describe :: a -> String
+
+instance Typeable a => Describe (Tag a) where
+  describe t = show (typeOf t)
+
+main :: IO ()
+main = putStrLn (describe (Tag :: Tag Int))
+```
+
+The rewrite writes the kind that the older edition took by default, at the
+declaration.
+
+```{.haskell example=generalised-kind variant=after staging-options="-XPolyKinds" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE Haskell2010 #-}
+module Main (main) where
+
+import Data.Kind (Type)
+import Data.Typeable (Typeable, typeOf)
+import Prelude (IO, Int, String, putStrLn, show)
+
+data Tag (a :: Type) = Tag
+
+class Describe a where
+  describe :: a -> String
+
+instance Typeable a => Describe (Tag a) where
+  describe t = show (typeOf t)
+
+main :: IO ()
+main = putStrLn (describe (Tag :: Tag Int))
+```
+
+When the type comes from a package that you do not control, write the kind
+in the instance head instead, `Describe (Tag (a :: Type))`. `Tag` itself
+then keeps its open kind, and what `typeOf` shows for it includes the kind,
+`Tag Type Int`, where the program printed `Tag Int`. The parameters
+to look at are those that a declaration never uses, or uses only as the
+argument of another parameter; `Typeable` constraints, deriving clauses and
+`hs-boot` files are where the open kind shows.
+
+### Staging with GHC
+
+GHC's `-XPolyKinds` turns the extension on in a module of an older edition,
+and GHC then gives the fork's error, `GHC-39999`.
+
+## Polymorphic types inside other types
+
+ImpredicativeTypes lets a `forall` stand under any type constructor, as in
+`Maybe (forall a. a -> a)`. No edition of GHC includes it, and in
+ghc-condensed it is always on. It accepts more programs and asks for no
+rewrite; a module that enables it only loses the pragma, which ghc-condensed
+rejects, `GHC-46537`.
+
+```{.haskell example=impredicative variant=before ghc=ok staging-options="-XImpredicativeTypes" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE ImpredicativeTypes #-}
+module Main (main) where
+
+import Prelude (Bool (True), IO, Maybe (Just, Nothing), print)
+
+apply :: Maybe (forall a. a -> a) -> (Bool, Bool)
+apply (Just f) = (f True, f True)
+apply Nothing = (True, True)
+
+main :: IO ()
+main = print (apply (Just (\x -> x)))
+```
+
+```{.haskell example=impredicative variant=after staging-options="-XImpredicativeTypes" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (Bool (True), IO, Maybe (Just, Nothing), print)
+
+apply :: Maybe (forall a. a -> a) -> (Bool, Bool)
+apply (Just f) = (f True, f True)
+apply Nothing = (True, True)
+
+main :: IO ()
+main = print (apply (Just (\x -> x)))
+```
+
+### Staging with GHC
+
+GHC's `-XImpredicativeTypes` turns the extension on in every module, so the
+pragmas can be deleted while GHC still builds the program.
 
 ## Putting it together
 
