@@ -5,10 +5,19 @@ kind: extension
 status: stub
 summary: >-
   Deleted language extension, hard-coded off.
+staging:
+  - "-XNoNumDecimals"
 ---
 
-The fork's record of this change, from `DELETED-EXTENSIONS.md` at the fork's
-root:
+## Staging with GHC
+
+GHC's `-XNoNumDecimals` turns the extension off, as the fork does, in every
+module that does not turn it on itself. Delete the `LANGUAGE` pragmas that
+name it, and GHC then rejects what the fork rejects.
+
+## The fork's record
+
+From `DELETED-EXTENSIONS.md` at the fork's root:
 
 - Category: Literals.
 - Hard-coded: Off.

@@ -9,6 +9,8 @@ summary: >-
 codes:
   - GHC-61689
   - GHC-88464
+staging:
+  - "-Werror=x-partial"
 ---
 
 ## What changed
@@ -31,6 +33,16 @@ not in scope, `GHC-88464`.
 
 ::: {include=head-of-list}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=x-partial` makes its warning about `head`, `tail`, `init` and
+`last` an error, `GHC-63394`. GHC reports each use, where the fork reports
+the import item that names the function, or a use under a whole import of
+the Prelude; the rewrites are the same, as the [Library
+changes](../../transformations/library.md) chapter shows. A module's own
+`OPTIONS_GHC` pragma that turns the warning off overrides the option, so
+delete such pragmas first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

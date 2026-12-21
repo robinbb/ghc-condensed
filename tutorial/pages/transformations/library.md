@@ -26,7 +26,7 @@ use under a whole import is a name not in scope, `GHC-88464`. The
 functions of the same names in `Data.List.NonEmpty`, `Data.Text`,
 `Data.ByteString` and other libraries are unaffected.
 
-```{.haskell example=head-of-list variant=before ghc=ok fork=fail:GHC-61689 run=yes}
+```{.haskell example=head-of-list variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, head, print)
@@ -40,7 +40,7 @@ The general rewrite goes through `Data.List.NonEmpty`, whose `head`,
 `NE.nonEmpty` returns `Nothing` for an empty list, and `maybe` turns that
 case into the error that the old function raised, written out.
 
-```{.haskell example=head-of-list variant=after fork=ok run=yes}
+```{.haskell example=head-of-list variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import qualified Data.List.NonEmpty as NE
@@ -60,7 +60,7 @@ The same shape serves the other three: `NE.tail`, `NE.init` and
 A use often sits where the code has just tested the list. A pattern
 match states the test and the access at once, and needs no error at all.
 
-```{.haskell example=head-by-pattern variant=before ghc=ok fork=fail:GHC-61689 run=yes}
+```{.haskell example=head-by-pattern variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, head, null, print)
@@ -72,7 +72,7 @@ main :: IO ()
 main = print (firstOr 0 [7, 8])
 ```
 
-```{.haskell example=head-by-pattern variant=after fork=ok run=yes}
+```{.haskell example=head-by-pattern variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print)
@@ -94,7 +94,7 @@ or whose program is better served by an empty result than by an error.
 Elsewhere it changes what the program does, and the `NE.tail` form keeps
 the failure.
 
-```{.haskell example=tail-by-drop variant=before ghc=ok fork=fail:GHC-61689 run=yes}
+```{.haskell example=tail-by-drop variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, tail)
@@ -103,7 +103,7 @@ main :: IO ()
 main = print (tail [1, 2, 3 :: Int])
 ```
 
-```{.haskell example=tail-by-drop variant=after fork=ok run=yes}
+```{.haskell example=tail-by-drop variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, drop, fromInteger, print)
@@ -111,3 +111,11 @@ import Prelude (IO, Int, drop, fromInteger, print)
 main :: IO ()
 main = print (drop 1 [1, 2, 3 :: Int])
 ```
+
+### Staging with GHC
+
+GHC's `-Werror=x-partial` makes its warning about these four functions an
+error, `GHC-63394`. GHC reports each use, where the fork reports the import
+item that names the function (`GHC-61689`), or, under a whole import of the
+Prelude, the use itself as a name not in scope (`GHC-88464`). The rewrites
+are the same, and GHC accepts each *after* variant under the option.

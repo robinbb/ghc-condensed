@@ -9,6 +9,8 @@ summary: >-
 codes:
   - GHC-63397
   - GHC-93741
+staging:
+  - "-Werror=name-shadowing"
 ---
 
 ## What changed
@@ -35,6 +37,15 @@ exempt.
 
 ::: {include=shadowing-local}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=name-shadowing` makes its warning an error with the fork's
+code, `GHC-63397`; the [Names and
+bindings](../../transformations/bindings.md) chapter's section "Shadowing"
+shows GHC's verdicts under it. A module's own `OPTIONS_GHC` pragma that
+turns the warning off overrides the option, so delete such pragmas first
+([The porting loop](../../porting.md)).
 
 ## The fork's record
 

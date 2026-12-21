@@ -9,6 +9,8 @@ summary: >-
 codes:
   - GHC-46537
   - GHC-58481
+staging:
+  - "-XExplicitNamespaces"
 ---
 
 ## What changed
@@ -32,6 +34,13 @@ The older keyword `pattern` in import and export lists is gone.
 
 ::: {include=pattern-namespace}
 :::
+
+## Staging with GHC
+
+GHC2024, GHC's default language, includes the extension, and
+`-XExplicitNamespaces` turns it on for a package that names an older
+language. Delete the extension's `LANGUAGE` pragmas before the move to
+ghc-condensed, which rejects them.
 
 ## The fork's record
 

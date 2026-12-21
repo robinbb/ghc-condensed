@@ -9,10 +9,18 @@ summary: >-
   warns under plain flags; `-Wno-trustw...
 codes:
   - GHC-19244
+staging: []
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## Staging with GHC
+
+No GHC option is known to approximate this change. GHC still accepts what
+the fork rejects here, so this change is made after the move to
+ghc-condensed.
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Changed: 2026-12-13.
 - Now: On by default (`-Wdefault`; upstream has it in `-Wall`): a module

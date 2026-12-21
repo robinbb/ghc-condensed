@@ -25,7 +25,7 @@ The two lines of `main`'s `do` block are indented with tabs. The lexer
 reports the first and counts the second, and nothing else in the module
 is examined yet.
 
-```{.haskell example=worked-port variant=before ghc=ok fork=fail:GHC-94817 run=yes}
+```{.haskell example=worked-port variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=tabs -Werror=dodgy-imports -Werror=unused-imports -Werror=incomplete-patterns -Werror=x-partial" ghc-staged=fail:GHC-94817,GHC-99623,GHC-38856,GHC-62161,GHC-63394 fork=fail:GHC-94817 run=yes}
 module Main (main) where
 
 import Data.Char (isSpace, toUpper)
@@ -64,7 +64,7 @@ With the tabs gone, the fork resolves the module's imports, and reports
 two errors at once. `String (..)` names a type synonym, which has no
 constructors to import, and `head` is no longer in the Prelude.
 
-```{.haskell example=worked-port variant=second fork=fail:GHC-99623,GHC-61689 run=yes}
+```{.haskell example=worked-port variant=second staging-options="-XRebindableSyntax -Werror=tabs -Werror=dodgy-imports -Werror=unused-imports -Werror=incomplete-patterns -Werror=x-partial" ghc-staged=fail:GHC-99623,GHC-38856,GHC-62161,GHC-63394 fork=fail:GHC-99623,GHC-61689 run=yes}
 module Main (main) where
 
 import Data.Char (isSpace, toUpper)
@@ -105,7 +105,7 @@ list now fits on one line.
 With every name resolved, the fork reports the import of `isSpace`, which
 nothing uses.
 
-```{.haskell example=worked-port variant=third fork=fail:GHC-38856 run=yes}
+```{.haskell example=worked-port variant=third staging-options="-XRebindableSyntax -Werror=tabs -Werror=dodgy-imports -Werror=unused-imports -Werror=incomplete-patterns -Werror=x-partial" ghc-staged=fail:GHC-38856,GHC-62161 fork=fail:GHC-38856 run=yes}
 module Main (main) where
 
 import Data.Char (isSpace, toUpper)
@@ -142,7 +142,7 @@ The module now typechecks, and the fork checks its patterns: `kind` has no
 alternative for an empty line. The program has an answer for it, since a
 blank line, like a comment, holds no setting.
 
-```{.haskell example=worked-port variant=fourth fork=fail:GHC-62161 run=yes}
+```{.haskell example=worked-port variant=fourth staging-options="-XRebindableSyntax -Werror=tabs -Werror=dodgy-imports -Werror=unused-imports -Werror=incomplete-patterns -Werror=x-partial" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Data.Char (toUpper)
@@ -174,7 +174,7 @@ main = do
 The rewrite adds that alternative ([Patterns](transformations/patterns.md)),
 and ghc-condensed accepts the module.
 
-```{.haskell example=worked-port variant=after fork=ok run=yes}
+```{.haskell example=worked-port variant=after staging-options="-XRebindableSyntax -Werror=tabs -Werror=dodgy-imports -Werror=unused-imports -Werror=incomplete-patterns -Werror=x-partial" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Data.Char (toUpper)
@@ -204,3 +204,14 @@ main = do
   mapM_ (putStrLn . describe) (lines config)
 ```
 
+## Staging the same port with GHC
+
+Under the staging options of the chapters concerned, as the captions name
+them, GHC finds the same faults, but not in the same rounds. A warning that
+the options make an error does not stop its phase, so GHC's first
+compilation reports them all at once: the tab, the dodgy import, the unused
+import, the match that can fail, and the use of `head`, which GHC reports
+where it is used (`GHC-63394`) and the fork where it is imported. Each
+round's rewrite then removes its own errors from GHC's list, and GHC accepts
+the module where the fork does. With GHC, the whole port can be done in one
+round, in the original code base.

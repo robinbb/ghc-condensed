@@ -11,6 +11,8 @@ codes:
   - GHC-34992
   - GHC-31584
   - GHC-93741
+staging:
+  - "-Werror=duplicate-exports"
 ---
 
 ## What changed
@@ -34,6 +36,15 @@ given twice and `GHC-31584` for a named default given twice.
 
 ::: {include=duplicate-export}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=duplicate-exports` makes its warning an error with the fork's
+code, `GHC-47854`; the [Imports and
+exports](../../transformations/imports.md) chapter's section "Exports" shows
+GHC's verdicts under it. A module's own `OPTIONS_GHC` pragma that turns the
+warning off overrides the option, so delete such pragmas first ([The porting
+loop](../../porting.md)).
 
 ## The fork's record
 

@@ -11,6 +11,8 @@ codes:
   - GHC-64649
   - GHC-09224
   - GHC-93741
+staging:
+  - "-Werror=dodgy-exports"
 ---
 
 ## What changed
@@ -36,6 +38,15 @@ for a `type ..` or `data ..` wildcard that matches nothing.
 
 ::: {include=synonym-export-with-dotdot}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=dodgy-exports` makes its warning an error with the fork's
+code, `GHC-75356`; the [Imports and
+exports](../../transformations/imports.md) chapter's section "Exports" shows
+GHC's verdicts under it. A module's own `OPTIONS_GHC` pragma that turns the
+warning off overrides the option, so delete such pragmas first ([The porting
+loop](../../porting.md)).
 
 ## The fork's record
 

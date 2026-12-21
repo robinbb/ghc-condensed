@@ -9,10 +9,18 @@ summary: >-
   pattern-match checker never continues wi...
 codes:
   - GHC-61505
+staging: []
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## Staging with GHC
+
+No GHC option is known to approximate this change. GHC still accepts what
+the fork rejects here, so this change is made after the move to
+ghc-condensed.
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Changed: 2026-12-09.
 - Now: 10,000 by default (GHC's 30), and a match that needs more models than

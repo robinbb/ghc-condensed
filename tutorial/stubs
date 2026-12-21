@@ -104,6 +104,58 @@ def wrap(text, first, rest)
   (lines << line).join("\n")
 end
 
+# The GHC options that make GHC behave as nearly as it can like the fork
+# for this entry, proposed from the record: a warning that became an error
+# is made one, and an extension is set as the fork hard-codes it. Each
+# written page reviews them; the summary page shows which an example checks.
+# Entries whose record misleads the proposal, with the options to use and
+# the reason.
+STAGING_OVERRIDES = {
+  # GHC deprecates -XNoOverlappingInstances: the extension "need not be
+  # disabled", since OVERLAPPING pragmas replaced it.
+  'OverlappingInstances' => []
+}.freeze
+
+def staging(entry)
+  return STAGING_OVERRIDES[entry.name] if STAGING_OVERRIDES.key?(entry.name)
+
+  f = entry.fields
+  case entry.kind
+  when 'extension'
+    case f['Hard-coded'].to_s.delete_suffix('.')
+    when 'On' then ["-X#{entry.name}"]
+    when 'Off' then ["-XNo#{entry.name}"]
+    else []
+    end
+  when 'warning', 'changed-default'
+    f['Now'].to_s.match?(/\A(Error|On, and an error)/) ? ["-Werror=#{entry.name.delete_prefix('-W')}"] : []
+  else []
+  end
+end
+
+def staging_text(opts)
+  o = opts.first
+  if opts.empty?
+    'No GHC option is known to approximate this change. GHC still ' \
+      'accepts what the fork rejects here, so this change is made after ' \
+      'the move to ghc-condensed.'
+  elsif o.start_with?('-Werror=')
+    "GHC's `#{o}` turns the warning into an error, as the fork does. A " \
+      "module's own `OPTIONS_GHC` pragma that turns the warning off " \
+      "(`-Wno-#{o.delete_prefix('-Werror=')}`, `-w`) overrides it, so " \
+      'delete such pragmas first.'
+  elsif o.start_with?('-XNo')
+    "GHC's `#{o}` turns the extension off, as the fork does, in every " \
+      'module that does not turn it on itself. Delete the `LANGUAGE` ' \
+      'pragmas that name it, and GHC then rejects what the fork rejects.'
+  else
+    "GHC's `#{o}` turns the extension on in every module, as the fork " \
+      'does. The `LANGUAGE` pragmas that name it can then be deleted. ' \
+      'GHC cannot be made to reject them, so delete them before the move ' \
+      'to ghc-condensed, which does.'
+  end
+end
+
 written = 0
 (extensions + warnings).each do |e|
   dir = e.kind == 'extension' ? 'extensions' : 'warnings'
@@ -114,13 +166,20 @@ written = 0
   front = +"---\ntitle: #{JSON.generate(e.name)}\nflag: #{JSON.generate(e.name)}\n"
   front << "kind: #{e.kind}\nstatus: stub\nsummary: >-\n#{wrap(summary(e), ' ', ' ')}\n"
   front << "codes:\n#{codes.map { |c| "  - #{c}" }.join("\n")}\n" unless codes.empty?
+  opts = staging(e)
+  front << (opts.empty? ? "staging: []\n" : "staging:\n#{opts.map { |o| "  - #{JSON.generate(o)}" }.join("\n")}\n")
   body = SHOWN.fetch(e.kind).filter_map { |f| wrap("#{f}: #{e.fields[f]}", '-', ' ') if e.fields[f] }
   FileUtils.mkdir_p(File.dirname(path))
   File.write(path, <<~MD)
     #{front}---
 
-    The fork's record of this change, from `#{e.source}` at the fork's
-    root:
+    ## Staging with GHC
+
+    #{wrap(staging_text(opts), '', '').delete_prefix(' ').gsub("\n ", "\n")}
+
+    ## The fork's record
+
+    From `#{e.source}` at the fork's root:
 
     #{body.join("\n")}
   MD

@@ -8,6 +8,8 @@ summary: >-
 codes:
   - GHC-62161
   - GHC-93741
+staging:
+  - "-Werror=incomplete-uni-patterns"
 ---
 
 ## What changed
@@ -32,6 +34,15 @@ ghc-condensed the flag is deleted and such a pattern is an error,
 
 ::: {include=incomplete-lambda}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=incomplete-uni-patterns` makes its warning an error with the
+fork's code, `GHC-62161`; the [Patterns](../../transformations/patterns.md)
+chapter's sections on lambdas, pattern bindings and lazy patterns shows
+GHC's verdicts under it. A module's own `OPTIONS_GHC` pragma that turns the
+warning off overrides the option, so delete such pragmas first ([The porting
+loop](../../porting.md)).
 
 ## The fork's record
 

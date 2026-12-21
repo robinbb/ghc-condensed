@@ -8,6 +8,8 @@ summary: >-
 codes:
   - GHC-83475
   - GHC-93741
+staging:
+  - "-Werror=unused-record-wildcards"
 ---
 
 ## What changed
@@ -30,6 +32,15 @@ ghc-condensed the flag is deleted and such a wildcard is an error,
 
 ::: {include=unused-record-wildcard}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=unused-record-wildcards` makes its warning an error with the
+fork's code, `GHC-83475`; the [Names and
+bindings](../../transformations/bindings.md) chapter's section "Record
+wildcards" shows GHC's verdicts under it. A module's own `OPTIONS_GHC`
+pragma that turns the warning off overrides the option, so delete such
+pragmas first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

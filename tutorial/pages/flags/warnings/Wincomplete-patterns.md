@@ -9,6 +9,8 @@ summary: >-
 codes:
   - GHC-62161
   - GHC-93741
+staging:
+  - "-Werror=incomplete-patterns"
 ---
 
 ## What changed
@@ -33,6 +35,14 @@ is deleted and such a match is an error, `GHC-62161`, under `-w` too.
 
 ::: {include=incomplete-equation}
 :::
+
+## Staging with GHC
+
+GHC's `-Werror=incomplete-patterns` makes its warning an error with the
+fork's code, `GHC-62161`; the [Patterns](../../transformations/patterns.md)
+chapter shows GHC's verdicts under it. A module's own `OPTIONS_GHC` pragma
+that turns the warning off overrides the option, so delete such pragmas
+first ([The porting loop](../../porting.md)).
 
 ## The fork's record
 

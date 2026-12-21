@@ -7,10 +7,20 @@ summary: >-
   Deleted warning flag. Now: Error, no flag.
 codes:
   - GHC-40091
+staging:
+  - "-Werror=unusable-unpack-pragmas"
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## Staging with GHC
+
+GHC's `-Werror=unusable-unpack-pragmas` turns the warning into an error, as
+the fork does. A module's own `OPTIONS_GHC` pragma that turns the warning
+off (`-Wno-unusable-unpack-pragmas`, `-w`) overrides it, so delete such
+pragmas first.
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-15.
 - Now: Error, no flag. An `{-# UNPACK #-}` pragma GHC cannot honour, on a

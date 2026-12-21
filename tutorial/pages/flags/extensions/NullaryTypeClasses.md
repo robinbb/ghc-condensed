@@ -5,10 +5,18 @@ kind: extension
 status: stub
 summary: >-
   Deleted language extension.
+staging: []
 ---
 
-The fork's record of this change, from `DELETED-EXTENSIONS.md` at the fork's
-root:
+## Staging with GHC
+
+No GHC option is known to approximate this change. GHC still accepts what
+the fork rejects here, so this change is made after the move to
+ghc-condensed.
+
+## The fork's record
+
+From `DELETED-EXTENSIONS.md` at the fork's root:
 
 - Category: Classes & Instances.
 - Hard-coded: N/A.

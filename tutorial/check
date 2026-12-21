@@ -3,10 +3,12 @@
 
 # Checks the tutorial's examples. Each variant's files are written under
 # _work/examples/NAME/VARIANT/src and compiled there with ghc-condensed, a
-# `before` variant also with the reference GHC, and run where the page says
-# `run=yes`; each outcome is compared with the page's expected verdict, and
-# everything (verdicts, diagnostic codes, the compilers' messages, the
-# programs' output) is recorded in _work/results.json, which ./build reads.
+# `before` variant also with the reference GHC, a variant with `ghc-staged`
+# also with the reference GHC under the example's staging options, and run
+# where the page says `run=yes`; each outcome is compared with the page's
+# expected verdict, and everything (verdicts, diagnostic codes, the
+# compilers' messages, the programs' output) is recorded in
+# _work/results.json, which ./build reads.
 # Within one example, every run must print the same output and exit the
 # same way, so the rewritten program behaves as the original did.
 # The reference GHC defaults to ../ghc-reference/_build/stage1/bin/ghc
@@ -77,20 +79,20 @@ def verdict(expect, exit_code, codes)
   ok ? 'pass' : 'mismatch'
 end
 
-# Compiles the variant in dir with one compiler and runs it if asked.
-def compile(dir, compiler, path, variant, timeout)
+# Compiles the variant in dir as one judge does, and runs it if asked.
+def compile(dir, judge, path, variant, timeout)
   return { 'verdict' => 'unchecked' } unless path
 
-  out = File.join(dir, compiler)
+  out = File.join(dir, judge)
   FileUtils.rm_rf(out)
   FileUtils.mkdir_p(out)
   sources = variant.files.keys.select { |f| f.end_with?('.hs', '.lhs') }
   args = [path, '--make', '-fdiagnostics-color=never', '-package-env', '-',
-          '-outputdir', out, *variant.options]
+          '-outputdir', out, *variant.options_for(judge)]
   args += variant.run ? ['-o', File.join(out, 'program')] : ['-no-link']
   _, stderr, status = Open3.capture3(*args, *sources, chdir: File.join(dir, 'src'))
   codes = stderr.scan(/\[(GHC-\d{5})\]/).flatten.uniq
-  result = { 'verdict' => verdict(variant.expect[compiler], status.exitstatus || 1, codes),
+  result = { 'verdict' => verdict(variant.expect[judge], status.exitstatus || 1, codes),
              'exit' => status.exitstatus, 'codes' => codes, 'diagnostics' => stderr }
   if variant.run && status.success?
     stdout, err, run = Open3.capture3('timeout', timeout.to_s, File.join(out, 'program'),
@@ -113,7 +115,7 @@ checked = T.parallel_map(jobs_list, jobs:) do |ex, v|
     File.write(path, text)
   end
   r = { 'digest' => v.digest }
-  v.compilers.each { |c| r[c] = compile(dir, c, compilers[c], v, timeout) }
+  v.judges.each { |j| r[j] = compile(dir, j, compilers[T::JUDGES[j][:compiler]], v, timeout) }
   [ex, v, r]
 end
 
@@ -129,7 +131,7 @@ results = {
 checked.each do |ex, v, r|
   previous = old.dig('examples', ex.name, 'variants', v.name)
   if previous && previous['digest'] == r['digest']
-    v.compilers.each { |c| r[c] = previous[c] if compilers[c].nil? && previous[c] }
+    v.judges.each { |j| r[j] = previous[j] if compilers[T::JUDGES[j][:compiler]].nil? && previous[j] }
   end
   entry = (results['examples'][ex.name] ||= { 'variants' => {} })
   entry['variants'][v.name] = r
@@ -139,7 +141,7 @@ failures = 0
 checked.map(&:first).uniq.each do |ex|
   entry = results['examples'][ex.name]
   entry['variants'].select! { |name, _| ex.variants.key?(name) }
-  runs = entry['variants'].values.flat_map { |r| T::COMPILERS.keys.filter_map { |c| r.dig(c, 'run') } }
+  runs = entry['variants'].values.flat_map { |r| T::JUDGES.keys.filter_map { |j| r.dig(j, 'run') } }
   outputs = runs.map { |run| [run['stdout'], run['exit']] }.uniq
   entry['same_output'] = outputs.size <= 1
   unless entry['same_output']
@@ -147,22 +149,52 @@ checked.map(&:first).uniq.each do |ex|
     puts "MISMATCH #{ex.name}: the runs do not all print the same output and exit the same way"
   end
   entry['variants'].each do |vname, r|
-    judges = ex.variants[vname].compilers
-    marks = judges.map { |c| "#{T::COMPILERS[c]}: #{r[c]['verdict']}" }.join(', ')
+    v = ex.variants[vname]
+    judges = v.judges
+    marks = judges.map { |j| "#{T.judge_name(v, j)}: #{r[j]['verdict']}" }.join(', ')
     bad = judges.any? { |c| r[c]['verdict'] == 'mismatch' }
     failures += 1 if bad
     puts format('%-8s %s/%s (%s)', bad ? 'MISMATCH' : 'ok', ex.name, vname, marks)
     next unless bad
 
     judges.each do |c|
-      cname = T::COMPILERS[c]
+      cname = T.judge_name(v, c)
       next unless r[c]['verdict'] == 'mismatch'
 
-      puts "  #{cname} expected #{ex.variants[vname].expect[c]}, exited #{r[c]['exit']} " \
+      puts "  #{cname} expected #{v.expect[c]}, exited #{r[c]['exit']} " \
            "reporting #{r[c]['codes'].empty? ? 'no code' : r[c]['codes'].join(', ')}"
       puts r[c]['diagnostics'].gsub(/^/, '    ') unless r[c]['diagnostics'].empty?
     end
   end
+end
+
+# GHC under every staging option at once: the options must be valid
+# together, and GHC must compile the probe without a word (a deprecated
+# option warns). Kept from the previous check when GHC is not given and the set
+# has not changed.
+set = T.staging_set(pages)
+results['staging_set'] =
+  if compilers['ghc']
+    dir = File.join(T::WORK, 'staging-set')
+    FileUtils.rm_rf(dir)
+    FileUtils.mkdir_p(File.join(dir, 'out'))
+    File.write(File.join(dir, 'Main.hs'), T::STAGING_PROBE)
+    _, stderr, status = Open3.capture3(compilers['ghc'], '--make', '-fdiagnostics-color=never',
+                                       '-package-env', '-', '-outputdir', 'out', '-no-link',
+                                       *set, 'Main.hs', chdir: dir)
+    clean = status.success? && stderr.strip.empty?
+    { 'options' => set, 'verdict' => clean ? 'pass' : 'mismatch', 'diagnostics' => stderr }
+  elsif old.dig('staging_set', 'options') == set
+    old['staging_set']
+  else
+    { 'options' => set, 'verdict' => 'unchecked' }
+  end
+case results['staging_set']['verdict']
+when 'pass' then puts "ok       staging set (GHC compiles the probe silently under all #{set.size} options)"
+when 'mismatch'
+  failures += 1
+  puts "MISMATCH staging set: GHC does not compile the probe silently under the #{set.size} options"
+  puts results['staging_set']['diagnostics'].gsub(/^/, '    ')
 end
 
 FileUtils.mkdir_p(T::WORK)

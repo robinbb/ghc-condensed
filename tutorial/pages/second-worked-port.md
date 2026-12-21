@@ -27,7 +27,7 @@ pattern variable `name` in `inStock`, three integer literals without
 `fromInteger` in scope, the unused `where` binding `doubled` in `label`,
 and the argument `lines` of `report`, which shadows the imported function.
 
-```{.haskell example=second-worked-port variant=before ghc=ok fork=fail:GHC-40910,GHC-76037,GHC-63397 run=yes}
+```{.haskell example=second-worked-port variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-matches -Werror=unused-local-binds -Werror=name-shadowing -Werror=unused-imports -Werror=unused-top-binds -Werror=incomplete-patterns" ghc-staged=fail:GHC-76037 fork=fail:GHC-40910,GHC-76037,GHC-63397 run=yes}
 module Main (main) where
 
 import Data.Char (isDigit, toUpper)
@@ -84,7 +84,7 @@ unused at the top level: the import of `isDigit`, which nothing ever
 used; the import of `(*)`, which only `doubled` used; and `itemCount`,
 which nothing calls.
 
-```{.haskell example=second-worked-port variant=second fork=fail:GHC-38856,GHC-40910 run=yes}
+```{.haskell example=second-worked-port variant=second staging-options="-XRebindableSyntax -Werror=unused-matches -Werror=unused-local-binds -Werror=name-shadowing -Werror=unused-imports -Werror=unused-top-binds -Werror=incomplete-patterns" ghc-staged=fail:GHC-38856,GHC-40910,GHC-62161 fork=fail:GHC-38856,GHC-40910 run=yes}
 module Main (main) where
 
 import Data.Char (isDigit, toUpper)
@@ -132,7 +132,7 @@ The rewrites delete the two import items and the definition
 import unused, and the next compilation reports it. A deletion can always
 do this; compiling again is how the port finds out.
 
-```{.haskell example=second-worked-port variant=third fork=fail:GHC-38856 run=yes}
+```{.haskell example=second-worked-port variant=third staging-options="-XRebindableSyntax -Werror=unused-matches -Werror=unused-local-binds -Werror=name-shadowing -Werror=unused-imports -Werror=unused-top-binds -Werror=incomplete-patterns" ghc-staged=fail:GHC-38856,GHC-62161 fork=fail:GHC-38856 run=yes}
 module Main (main) where
 
 import Data.Char (toUpper)
@@ -174,7 +174,7 @@ The module now passes every earlier phase, and the checker finds that the
 guards of `inStock` can all fail: `count > 0` and `count == 0` leave out
 the negative counts, which `read` can produce.
 
-```{.haskell example=second-worked-port variant=fourth fork=fail:GHC-62161 run=yes}
+```{.haskell example=second-worked-port variant=fourth staging-options="-XRebindableSyntax -Werror=unused-matches -Werror=unused-local-binds -Werror=name-shadowing -Werror=unused-imports -Werror=unused-top-binds -Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Data.Char (toUpper)
@@ -212,7 +212,7 @@ The last guard becomes `otherwise` ([Guards](transformations/patterns.md)),
 which leaves `(==)` unused, so the same rewrite deletes it from the
 import list. ghc-condensed now accepts the module.
 
-```{.haskell example=second-worked-port variant=after fork=ok run=yes}
+```{.haskell example=second-worked-port variant=after staging-options="-XRebindableSyntax -Werror=unused-matches -Werror=unused-local-binds -Werror=name-shadowing -Werror=unused-imports -Werror=unused-top-binds -Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Data.Char (toUpper)
@@ -246,3 +246,12 @@ main :: IO ()
 main = mapM_ putStrLn (report (lines stock))
 ```
 
+## Staging the same port with GHC
+
+Under the staging options of the chapters concerned, as the captions name
+them, GHC's first compilation reports only the missing `fromInteger`: a name
+not in scope is an error to GHC as well, and it stops the renamer before the
+warnings beside it are reported. The fork reports all four kinds of error
+there, since all four are errors to it. From the second round on, GHC
+reports what the fork reports, and the guards that can fail as well, since a
+warning does not stop its phase. GHC accepts the module where the fork does.
