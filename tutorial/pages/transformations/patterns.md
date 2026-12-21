@@ -49,7 +49,7 @@ message. Only the exception differs (`ErrorCall` instead of
 `PatternMatchFail`), which matters only to a program that catches
 `PatternMatchFail`.
 
-```{.haskell example=incomplete-equation variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=incomplete-equation variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Just, Nothing), error, fromInteger, print)
@@ -67,7 +67,7 @@ value, such as a bare variable or a wildcard: the new equation can never
 be reached, and a redundant match is an error of its own, `GHC-53633`
 (the deleted `-Woverlapping-patterns`).
 
-```{.haskell example=redundant-after-wildcard variant=wrong ghc=ok fork=fail:GHC-53633}
+```{.haskell example=redundant-after-wildcard variant=wrong fork=fail:GHC-53633}
 module Main (main) where
 
 import Prelude (IO, Int, Maybe (Just, Nothing), error, fromInteger, print)
@@ -101,7 +101,7 @@ main :: IO ()
 main = putStrLn (describe LT)
 ```
 
-```{.haskell example=incomplete-case variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=incomplete-case variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Ordering (EQ, GT, LT), String, putStrLn)
@@ -138,7 +138,7 @@ main :: IO ()
 main = print (sign 3)
 ```
 
-```{.haskell example=incomplete-guards variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=incomplete-guards variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, negate, otherwise, print, (<), (>))
@@ -169,7 +169,7 @@ main :: IO ()
 main = print (map (\(Just n) -> n) [Just 1, Just (2 :: Int)])
 ```
 
-```{.haskell example=incomplete-lambda variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=incomplete-lambda variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -207,7 +207,7 @@ main = do
   putStrLn name
 ```
 
-```{.haskell example=incomplete-pattern-binding variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=incomplete-pattern-binding variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -229,7 +229,7 @@ main = do
 The variable inside the `case` needs a name of its own. Reusing the bound
 name shadows it, and shadowing is an error in ghc-condensed, `GHC-63397`.
 
-```{.haskell example=incomplete-pattern-binding variant=wrong ghc=ok fork=fail:GHC-63397}
+```{.haskell example=incomplete-pattern-binding variant=wrong fork=fail:GHC-63397}
 module Main (main) where
 
 import Prelude
@@ -270,7 +270,7 @@ main :: IO ()
 main = print (orZero False Nothing)
 ```
 
-```{.haskell example=incomplete-lazy-pattern variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=incomplete-lazy-pattern variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude
@@ -318,7 +318,7 @@ main :: IO ()
 main = print (area (Round 2))
 ```
 
-```{.haskell example=complete-pragma variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=complete-pragma variant=after fork=ok run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Main (main) where

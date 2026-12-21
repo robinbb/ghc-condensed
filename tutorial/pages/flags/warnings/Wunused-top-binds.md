@@ -2,15 +2,42 @@
 title: "-Wunused-top-binds"
 flag: "-Wunused-top-binds"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag.
+  Deleted warning flag. A top-level definition that the module neither
+  exports nor uses is an error, GHC-40910, whatever the flags.
 codes:
   - GHC-40910
+  - GHC-93741
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, `-Wunused-top-binds` (in `-W`) warns about a top-level definition
+that the module neither exports nor uses: a function or a variable, a type
+or a class, a data constructor, a record field, a class method. In
+ghc-condensed the flag is deleted and such a definition is an error,
+`GHC-40910`, under `-w` too. Use is counted from the exports, so a
+definition that only an unused one uses is unused too. A module without
+an export list exports everything and is never affected, and a name that
+begins with an underscore is never reported. `-Wunused-binds`, of which
+this flag was the last member, is gone as well.
+
+## What to do
+
+- Delete the definition, or export it where other modules are meant to use
+  it, as the [Names and bindings](../../transformations/bindings.md) chapter
+  shows in its section "Unused top-level definitions".
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
+::: {include=unused-top-level}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-13.
 - Now: Error, no flag.

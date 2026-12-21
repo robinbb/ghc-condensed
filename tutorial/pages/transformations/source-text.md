@@ -42,7 +42,7 @@ eight, plus one: here, column 9. The rewrite replaces each tab in code
 with the spaces that reach that same column, so that the layout and every
 column that a message reports stay the same.
 
-```{.haskell example=tab-in-layout variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=tab-in-layout variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, putStrLn, (>>))
@@ -56,9 +56,9 @@ main = do
 Do not replace a tab with an editor's usual indentation of two or four
 spaces when other lines of the same block are indented with spaces: the
 lines no longer line up, and the layout changes. Here the second line now
-continues the first, and both compilers reject the result.
+continues the first, and ghc-condensed rejects the result.
 
-```{.haskell example=tab-in-layout variant=wrong ghc=fail:GHC-83865 fork=fail:GHC-83865}
+```{.haskell example=tab-in-layout variant=wrong fork=fail:GHC-83865}
 module Main (main) where
 
 import Prelude (IO, putStrLn, (>>))

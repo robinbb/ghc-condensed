@@ -40,7 +40,7 @@ The general rewrite goes through `Data.List.NonEmpty`, whose `head`,
 `NE.nonEmpty` returns `Nothing` for an empty list, and `maybe` turns that
 case into the error that the old function raised, written out.
 
-```{.haskell example=head-of-list variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=head-of-list variant=after fork=ok run=yes}
 module Main (main) where
 
 import qualified Data.List.NonEmpty as NE
@@ -72,7 +72,7 @@ main :: IO ()
 main = print (firstOr 0 [7, 8])
 ```
 
-```{.haskell example=head-by-pattern variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=head-by-pattern variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print)
@@ -103,7 +103,7 @@ main :: IO ()
 main = print (tail [1, 2, 3 :: Int])
 ```
 
-```{.haskell example=tail-by-drop variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=tail-by-drop variant=after fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, Int, drop, fromInteger, print)

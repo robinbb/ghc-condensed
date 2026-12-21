@@ -2,15 +2,43 @@
 title: "-Wname-shadowing"
 flag: "-Wname-shadowing"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag.
+  Deleted warning flag. A binding that gives an enclosing local binding, a
+  top-level definition or an unqualified import's name a new meaning is an
+  error, GHC-63397, whatever the flags.
 codes:
   - GHC-63397
+  - GHC-93741
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, `-Wname-shadowing` (in `-Wall`) warns about a binding that shadows
+another: a local binding, a pattern variable, a type variable of an
+explicit `forall` or a rule binder named like an enclosing local binding,
+a top-level definition or a name imported unqualified. In ghc-condensed
+the flag is deleted and such a binding is an error, `GHC-63397`, under
+`-w` too. A name that begins with an underscore, a variable named like a
+record field under NamedFieldPuns or RecordWildCards, and derived code are
+exempt.
+
+## What to do
+
+- Rename the inner binding, never the outer one, and every use of it within
+  its scope, as the [Names and bindings](../../transformations/bindings.md)
+  chapter shows in its section "Shadowing". A use left with the old name
+  silently refers to the outer binding.
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
+::: {include=shadowing-local}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-17.
 - Now: Error, no flag. A local binding, a pattern variable, a type variable

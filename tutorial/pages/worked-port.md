@@ -64,7 +64,7 @@ With the tabs gone, the fork resolves the module's imports, and reports
 two errors at once. `String (..)` names a type synonym, which has no
 constructors to import, and `head` is no longer in the Prelude.
 
-```{.haskell example=worked-port variant=second ghc=ok fork=fail:GHC-99623,GHC-61689 run=yes}
+```{.haskell example=worked-port variant=second fork=fail:GHC-99623,GHC-61689 run=yes}
 module Main (main) where
 
 import Data.Char (isSpace, toUpper)
@@ -105,7 +105,7 @@ list now fits on one line.
 With every name resolved, the fork reports the import of `isSpace`, which
 nothing uses.
 
-```{.haskell example=worked-port variant=third ghc=ok fork=fail:GHC-38856 run=yes}
+```{.haskell example=worked-port variant=third fork=fail:GHC-38856 run=yes}
 module Main (main) where
 
 import Data.Char (isSpace, toUpper)
@@ -142,7 +142,7 @@ The module now typechecks, and the fork checks its patterns: `kind` has no
 alternative for an empty line. The program has an answer for it, since a
 blank line, like a comment, holds no setting.
 
-```{.haskell example=worked-port variant=fourth ghc=ok fork=fail:GHC-62161 run=yes}
+```{.haskell example=worked-port variant=fourth fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
 import Data.Char (toUpper)
@@ -172,9 +172,9 @@ main = do
 ```
 
 The rewrite adds that alternative ([Patterns](transformations/patterns.md)),
-and both compilers accept the module.
+and ghc-condensed accepts the module.
 
-```{.haskell example=worked-port variant=after ghc=ok fork=ok run=yes}
+```{.haskell example=worked-port variant=after fork=ok run=yes}
 module Main (main) where
 
 import Data.Char (toUpper)

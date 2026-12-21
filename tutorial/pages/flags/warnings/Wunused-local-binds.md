@@ -2,15 +2,38 @@
 title: "-Wunused-local-binds"
 flag: "-Wunused-local-binds"
 kind: warning
-status: stub
 summary: >-
-  Deleted warning flag. Now: Error, no flag.
+  Deleted warning flag. A `let` or `where` binding that nothing uses is an
+  error, GHC-40910, whatever the flags.
 codes:
   - GHC-40910
+  - GHC-93741
 ---
 
-The fork's record of this change, from `DELETED-WARNINGS.md` at the fork's
-root:
+## What changed
+
+In GHC, `-Wunused-local-binds` (in `-W`) warns about a `let` or `where`
+binding, or a variable of a local pattern binding, that nothing uses. In
+ghc-condensed the flag is deleted and such a binding is an error,
+`GHC-40910`, under `-w` too. A binding that only an unused binding uses is
+unused too, and a name that begins with an underscore is never reported.
+
+## What to do
+
+- Delete the binding, with those that only it used, as the
+  [Names and bindings](../../transformations/bindings.md) chapter shows in
+  its section "Unused local bindings".
+- Delete the flag wherever it is named, in any spelling (with `-Wno-`,
+  `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
+  fields and on command lines. ghc-condensed rejects a warning flag that it
+  does not know, with `GHC-93741`.
+
+::: {include=unused-local}
+:::
+
+## The fork's record
+
+From `DELETED-WARNINGS.md` at the fork's root:
 
 - Deleted: 2026-12-04.
 - Now: Error, no flag.

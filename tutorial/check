@@ -2,12 +2,13 @@
 # frozen_string_literal: true
 
 # Checks the tutorial's examples. Each variant's files are written under
-# _work/examples/NAME/VARIANT/src, compiled there with the reference GHC
-# and with ghc-condensed, and run where the page says `run=yes`; each
-# outcome is compared with the page's expected verdict, and everything
-# (verdicts, diagnostic codes, the compilers' messages, the programs'
-# output) is recorded in _work/results.json, which ./build reads. Within one
-# example, every run must print the same output and exit the same way.
+# _work/examples/NAME/VARIANT/src and compiled there with ghc-condensed, a
+# `before` variant also with the reference GHC, and run where the page says
+# `run=yes`; each outcome is compared with the page's expected verdict, and
+# everything (verdicts, diagnostic codes, the compilers' messages, the
+# programs' output) is recorded in _work/results.json, which ./build reads.
+# Within one example, every run must print the same output and exit the
+# same way, so the rewritten program behaves as the original did.
 # The reference GHC defaults to ../ghc-reference/_build/stage1/bin/ghc
 # beside the repository; a compiler that is neither given nor found is
 # skipped, and its verdicts stay unchecked.
@@ -112,7 +113,7 @@ checked = T.parallel_map(jobs_list, jobs:) do |ex, v|
     File.write(path, text)
   end
   r = { 'digest' => v.digest }
-  T::COMPILERS.each_key { |c| r[c] = compile(dir, c, compilers[c], v, timeout) }
+  v.compilers.each { |c| r[c] = compile(dir, c, compilers[c], v, timeout) }
   [ex, v, r]
 end
 
@@ -128,7 +129,7 @@ results = {
 checked.each do |ex, v, r|
   previous = old.dig('examples', ex.name, 'variants', v.name)
   if previous && previous['digest'] == r['digest']
-    T::COMPILERS.each_key { |c| r[c] = previous[c] if compilers[c].nil? && previous[c] }
+    v.compilers.each { |c| r[c] = previous[c] if compilers[c].nil? && previous[c] }
   end
   entry = (results['examples'][ex.name] ||= { 'variants' => {} })
   entry['variants'][v.name] = r
@@ -146,13 +147,15 @@ checked.map(&:first).uniq.each do |ex|
     puts "MISMATCH #{ex.name}: the runs do not all print the same output and exit the same way"
   end
   entry['variants'].each do |vname, r|
-    marks = T::COMPILERS.map { |c, cname| "#{cname}: #{r[c]['verdict']}" }.join(', ')
-    bad = T::COMPILERS.keys.any? { |c| r[c]['verdict'] == 'mismatch' }
+    judges = ex.variants[vname].compilers
+    marks = judges.map { |c| "#{T::COMPILERS[c]}: #{r[c]['verdict']}" }.join(', ')
+    bad = judges.any? { |c| r[c]['verdict'] == 'mismatch' }
     failures += 1 if bad
     puts format('%-8s %s/%s (%s)', bad ? 'MISMATCH' : 'ok', ex.name, vname, marks)
     next unless bad
 
-    T::COMPILERS.each do |c, cname|
+    judges.each do |c|
+      cname = T::COMPILERS[c]
       next unless r[c]['verdict'] == 'mismatch'
 
       puts "  #{cname} expected #{ex.variants[vname].expect[c]}, exited #{r[c]['exit']} " \

@@ -13,9 +13,10 @@ diagnostics that such flags controlled are now errors that no flag can turn
 off. A program that GHC accepts may therefore be one that ghc-condensed
 rejects.
 
-This tutorial teaches how to rewrite such a program so that both compilers
-accept it: its modules, and the files of the tools that build it (Cabal
-package descriptions, Alex lexers and Happy grammars). It aims to visit
+This tutorial teaches how to rewrite such a program so that ghc-condensed
+accepts it: its modules, and the files of the tools that build it (Cabal
+package descriptions, Alex lexers and Happy grammars). The result is a
+program for the fork, not one that serves both compilers. It aims to visit
 every kind of change that the fork calls for at least once, each with
 examples. It is written for human readers and, above all, for agents that
 port code.

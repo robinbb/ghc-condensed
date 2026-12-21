@@ -196,6 +196,7 @@ module Tutorial
   # -- Examples ------------------------------------------------------------
 
   CODE = /\AGHC-\d{5}\z/
+  BEFORE = 'before'
   NAME = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
 
   # An expected verdict: 'ok' or 'fail', and for a failure the diagnostic
@@ -220,12 +221,16 @@ module Tutorial
   # One version of an example (conventionally 'before' or 'after'): its
   # files, each the concatenation of its blocks, the expected verdicts, and
   # its code blocks in document order, each with its position among the
-  # page's example blocks.
+  # page's example blocks. A 'before' variant is the program as GHC accepts
+  # it, so both compilers judge it; every other variant is code written for
+  # ghc-condensed, which alone judges it.
   Variant = Struct.new(:name, :files, :expect, :run, :options, :blocks,
                        keyword_init: true) do
     def digest = Digest::SHA256.hexdigest(JSON.generate([files.to_a, options, run]))
     def anchor(example) = "example-#{example}-#{name}"
     def visible = blocks.reject { |b| b[:hidden] }
+    def compilers = COMPILERS.keys & expect.keys
+    def original? = name == BEFORE
   end
 
   def default_file(text)
@@ -253,11 +258,13 @@ module Tutorial
     examples.each_value do |ex|
       ex.variants.each_value do |v|
         v.options ||= []
-        missing = COMPILERS.keys - v.expect.keys
-        next if missing.empty?
-
-        raise Error, "#{ex.page}: example #{ex.name}, variant #{v.name}: " \
-                     "no expected verdict for #{missing.join(' or ')}"
+        where = "#{ex.page}: example #{ex.name}, variant #{v.name}"
+        raise Error, "#{where}: no expected verdict for ghc-condensed (fork=)" unless v.expect['fork']
+        if v.original?
+          raise Error, "#{where}: a before variant needs ghc=ok" unless v.expect['ghc']&.outcome == 'ok'
+        elsif v.expect.key?('ghc')
+          raise Error, "#{where}: only a before variant has a GHC verdict (ghc=)"
+        end
       end
     end
     examples
