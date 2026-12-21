@@ -2,17 +2,24 @@
 title: Records
 summary: >-
   A record is built with all its fields and updated through fields that
-  identify its type: a missing field and an update that only a type
-  annotation disambiguates are errors.
+  identify its type: a missing field, an update that only a type
+  annotation disambiguates, and a selector or an update that may fail are
+  errors.
 flags:
   - -Wmissing-fields
   - -Wambiguous-fields
+  - -Wincomplete-record-selectors
+  - -Wincomplete-record-updates
   - DuplicateRecordFields
   - DisambiguateRecordFields
 codes:
   - GHC-20125
   - GHC-02256
   - GHC-46537
+  - GHC-17335
+  - GHC-86894
+  - GHC-62161
+  - GHC-40910
 ---
 
 ghc-condensed lets the types of one module share field names, as GHC does
@@ -151,8 +158,184 @@ GHC's `-XDuplicateRecordFields` turns the extension on in every module, and
 `GHC-02256`. The `DuplicateRecordFields` pragmas can then be deleted at any
 point: GHC accepts them, and only the fork rejects them.
 
+## Selectors that may fail
+
+The selector of a field that not every constructor has, such as `radius`
+here, fails at run time on the other constructors. GHC warns about its use
+under `-Wincomplete-record-selectors` (in `-Wall`); ghc-condensed makes it
+an error, `GHC-17335`. A use where the checker can see that the value has
+the field is accepted: `side s` in `corner` comes after a clause that takes
+the circles. A selector passed as a function, as in `map radius`, is always
+reported.
+
+```{.haskell example=partial-selector variant=before ghc=ok staging-options="-Werror=incomplete-record-selectors" ghc-staged=fail:GHC-17335 fork=fail:GHC-17335 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, map, print, sum, (+))
+
+data Shape = Circle { radius :: Int } | Square { side :: Int }
+
+radii :: [Shape] -> [Int]
+radii shapes = map radius shapes
+
+corner :: Shape -> Int
+corner (Circle _) = 0
+corner s = side s
+
+main :: IO ()
+main = print (sum (radii [Circle 2, Circle 3]) + corner (Square 4))
+```
+
+The rewrite writes the selector out as a function that covers every
+constructor, with a call of `error` where the selector failed.
+
+```{.haskell example=partial-selector variant=after staging-options="-Werror=incomplete-record-selectors" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, error, fromInteger, map, print, sum, (+))
+
+data Shape = Circle { radius :: Int } | Square { side :: Int }
+
+radiusOf :: Shape -> Int
+radiusOf (Circle { radius = r }) = r
+radiusOf _ = error "radius: not a circle"
+
+radii :: [Shape] -> [Int]
+radii shapes = map radiusOf shapes
+
+corner :: Shape -> Int
+corner (Circle _) = 0
+corner s = side s
+
+main :: IO ()
+main = print (sum (radii [Circle 2, Circle 3]) + corner (Square 4))
+```
+
+The pattern names the field, `Circle { radius = r }`, for a reason. With a
+positional pattern nothing uses the name `radius` any more, and unless the
+module exports the field, that is an error of its own, `GHC-40910`.
+
+```{.haskell example=partial-selector variant=positional staging-options="-Werror=incomplete-record-selectors" ghc-staged=ok fork=fail:GHC-40910}
+module Main (main) where
+
+import Prelude (IO, Int, error, fromInteger, map, print, sum, (+))
+
+data Shape = Circle { radius :: Int } | Square { side :: Int }
+
+radiusOf :: Shape -> Int
+radiusOf (Circle r) = r
+radiusOf _ = error "radius: not a circle"
+
+radii :: [Shape] -> [Int]
+radii shapes = map radiusOf shapes
+
+corner :: Shape -> Int
+corner (Circle _) = 0
+corner s = side s
+
+main :: IO ()
+main = print (sum (radii [Circle 2, Circle 3]) + corner (Square 4))
+```
+
+Where the value has just been tested, a match in place of the test and the
+selector is shorter than a helper.
+
+### A `HasField` constraint
+
+A field reached through a `HasField` constraint, as `getField` does it, is
+reported where the constraint is solved, with the typechecker's code,
+`GHC-86894`.
+
+```{.haskell example=partial-hasfield variant=before ghc=ok staging-options="-Werror=incomplete-record-selectors" ghc-staged=fail:GHC-86894 fork=fail:GHC-86894 run=yes}
+module Main (main) where
+
+import GHC.Records (HasField (getField))
+import Prelude (IO, Int, fromInteger, print)
+
+data Shape = Circle { radius :: Int } | Square
+
+measure :: HasField "radius" r Int => r -> Int
+measure r = getField @"radius" r
+
+main :: IO ()
+main = print [measure (Circle 2)]
+```
+
+A function on the type itself replaces the constraint.
+
+```{.haskell example=partial-hasfield variant=after staging-options="-Werror=incomplete-record-selectors" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, error, fromInteger, print)
+
+data Shape = Circle { radius :: Int } | Square
+
+measure :: Shape -> Int
+measure (Circle { radius = r }) = r
+measure Square = error "radius: not a circle"
+
+main :: IO ()
+main = print [measure (Circle 2)]
+```
+
+### Staging with GHC
+
+GHC's `-Werror=incomplete-record-selectors` makes both warnings errors with
+the fork's codes, `GHC-17335` and `GHC-86894`.
+
+## Updates that may fail
+
+An update of a field that not every constructor has fails at run time on the
+others. GHC reports it under `-Wincomplete-record-updates` (in `-Wall`);
+ghc-condensed makes it an error with the code of every match that can fail,
+`GHC-62161`.
+
+```{.haskell example=partial-update variant=before ghc=ok staging-options="-Werror=incomplete-record-updates" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, Show, fromInteger, print)
+
+data Shape = Circle { radius :: Int } | Dot
+  deriving (Show)
+
+resize :: Int -> Shape -> Shape
+resize n s = s { radius = n }
+
+main :: IO ()
+main = print [resize 5 (Circle 2), Dot]
+```
+
+A match before the update takes the other constructors, with a call of
+`error` where the update failed. `Circle{}` matches the constructor whatever
+its fields.
+
+```{.haskell example=partial-update variant=after staging-options="-Werror=incomplete-record-updates" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, Show, error, fromInteger, print)
+
+data Shape = Circle { radius :: Int } | Dot
+  deriving (Show)
+
+resize :: Int -> Shape -> Shape
+resize n s@Circle{} = s { radius = n }
+resize _ Dot = error "resize: a dot has no radius"
+
+main :: IO ()
+main = print [resize 5 (Circle 2), Dot]
+```
+
+If such a value should pass through unchanged, `resize _ Dot = Dot` says so;
+it is a change to the program.
+
+### Staging with GHC
+
+GHC's `-Werror=incomplete-record-updates` makes its warning an error with
+the fork's code, `GHC-62161`.
+
 ## Putting it together
 
 [A third worked port](../third-worked-port.md) takes one program through
 errors of this chapter together with those of its neighbours, in the rounds
-in which the fork reports them.
+in which the fork reports them, and
+[a fourth](../fourth-worked-port.md) does so for the fields that may fail.

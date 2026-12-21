@@ -36,7 +36,7 @@ written or begun; the others are planned.
     restriction, identity conversions, deep subsumption, `Type` for `*`,
     kind signatures where CUSKs served, kinds that are now generalised,
     polymorphic types inside other types.
-8.  [Records](records.md) (begun): missing fields, updates that only a type
+8.  [Records](records.md): missing fields, updates that only a type
     disambiguates, selectors and updates that may fail.
 9.  [Patterns](patterns.md) (begun): incomplete and redundant matches,
     inaccessible code, the model limit, n+k patterns.
