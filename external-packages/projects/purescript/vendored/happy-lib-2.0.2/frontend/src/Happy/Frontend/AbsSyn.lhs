@@ -12,6 +12,7 @@ Here is the abstract syntax of the language we parse.
 >       getTokenType, getTokenSpec, getParserNames, getLexer,
 >       getImportedIdentity, getMonad, getError,
 >       getPrios, getPrioNames, getExpect, getErrorHandlerType,
+>       getTokenComplete,
 >       getAttributes, getAttributetype,
 >       Rule(..), Prod(..), Term(..), Prec(..)
 >  ) where
@@ -74,6 +75,7 @@ generate some error messages.
 >       | TokenName     String (Maybe String) Bool -- %name/%partial (True <=> %partial)
 >       | TokenLexer    String String           -- %lexer
 >       | TokenErrorHandlerType String          -- %errorhandlertype
+>       | TokenComplete                         -- %token.complete
 >       | TokenImportedIdentity                                 -- %importedidentity
 >       | TokenMonad    String String String String -- %monad
 >       | TokenNonassoc [String]                -- %nonassoc
@@ -147,6 +149,12 @@ generate some error messages.
 >               [t] -> Just t
 >               []  -> Nothing
 >               _   -> error "multiple error directives"
+
+> getTokenComplete :: [Directive t] -> Bool
+> getTokenComplete ds
+>       = case [ () | TokenComplete <- ds ] of
+>               [] -> False
+>               _  -> True
 
 > getErrorHandlerType :: [Directive t] -> ErrorHandlerType
 > getErrorHandlerType ds

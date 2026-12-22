@@ -4,12 +4,14 @@ First thing to declare is the name of your parser,
 and the type of the tokens the parser reads.
 
 > {
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Data.Char
 > }
 
 > %name calc Exp
 > %partial term Term
 > %tokentype { Token }
+> %token.complete
 
 The parser will be of type [Token] -> ?, where ? is determined by the
 production rules.  Now we declare all the possible tokens:
@@ -82,7 +84,7 @@ All parsers must declair this function,
 which is called when an error is detected.
 Note that currently we do no error recovery.
 
-> happyError tks = error "Parse error"
+> happyError _ = error "Parse error"
 
 Now we declare the datastructure that we are parsing.
 
@@ -121,6 +123,7 @@ The datastructure for the tokens...
 > lexer ('/':cs) = TokenDiv : lexer cs
 > lexer ('(':cs) = TokenOB : lexer cs
 > lexer (')':cs) = TokenCB : lexer cs
+> lexer _ = error "lexer: unexpected input"
 
 > lexNum cs = TokenInt (read num) : lexer rest
 >       where (num,rest) = span isDigit cs

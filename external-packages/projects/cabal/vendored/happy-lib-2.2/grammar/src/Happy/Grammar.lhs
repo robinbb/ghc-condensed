@@ -141,6 +141,10 @@ The Grammar data type.
 >               error_expected    :: ErrorExpectedMode
 >                 -- ^ Error handler specified in `error_handler` takes
 >                 -- a `[String]` carrying the pretty-printed expected tokens
+>             , token_complete    :: Bool
+>                 -- ^ `\%token.complete`: the `\%token` patterns cover every
+>                 -- value of the token type, so the token conversion needs no
+>                 -- catch-all alternative, which would be a redundant match
 >       }
 
 -----------------------------------------------------------------------------

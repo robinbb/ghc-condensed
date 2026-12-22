@@ -610,6 +610,9 @@ package hakyll
 package happstack-server
   tests: True
 
+package happy
+  tests: True
+
 package hashtables
   tests: True
 

@@ -1,5 +1,10 @@
+> {
+> import Prelude  -- prelude-imports: no dump; list the names by hand
+> }
+
 > %name parse
 > %tokentype { Token }
+> %token.complete
 > %token Int { TokenInt }
 > %%
 

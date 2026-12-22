@@ -3,33 +3,16 @@
 -- For ancient GHC 7.0.4
 module Main where
 
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (break, concat, elem, length, map, null, take,
-                  takeWhile, unlines, words, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn, readFile, writeFile)
-import Prelude (Num((-)), error)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Char
 import Control.Monad (when)
 import System.Exit
-import System.Environment (getProgName)
-import Data.List (isPrefixOf)
 }
 
 %name parseFoo
 %tokentype { Token }
+%token.complete
 %errorhandlertype explist
 %error { handleErrorExpList }
 
@@ -64,7 +47,7 @@ data Token
 
 handleErrorExpList :: ([Token], [String]) -> ParseM a
 handleErrorExpList ([], _) = throwError $ ParseError Nothing
-handleErrorExpList (ts, explist) = throwError $ ParseError $ Just $ (head ts, explist)
+handleErrorExpList (t : _, explist) = throwError $ ParseError $ Just $ (t, explist)
 
 lexer :: String -> [Token]
 lexer [] = []
@@ -81,10 +64,10 @@ main = do
   test "T S" $ Left (ParseError (Just (TokenSucc,["'Z'"])))
 
   where
-    test inp exp = do
+    test inp exp' = do
       putStrLn $ "testing " ++ inp
       let tokens = lexer inp
-      when (parseFoo tokens /= exp) $ do
+      when (parseFoo tokens /= exp') $ do
         print (parseFoo tokens)
         exitWith (ExitFailure 1)
 

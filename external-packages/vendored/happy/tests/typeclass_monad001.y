@@ -3,22 +3,7 @@
 {
 module Main where
 
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.List (break, concat, elem, length, map, null, take,
-                  takeWhile, unlines, words, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import Prelude (Num((-)), error)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import System.IO
 import Data.Char
@@ -26,6 +11,7 @@ import Data.Char
 
 %name calc
 %tokentype { Token }
+%token.complete
 
 %token  num             { TokenNum $$ }
         '+'             { TokenPlus }
@@ -99,13 +85,14 @@ lexer ('/':cs) = TokenDiv : lexer cs
 lexer ('^':cs) = TokenExp : lexer cs
 lexer ('(':cs) = TokenOB : lexer cs
 lexer (')':cs) = TokenCB : lexer cs
+lexer _ = error "lexer: unexpected input"
 
 lexNum cs = TokenNum (read num) : lexer rest
         where (num,rest) = span isNum cs
               isNum c = isDigit c || c == '.'
 
 
-happyError tokens = liftIO (ioError (userError "parse error"))
+happyError _ = liftIO (ioError (userError "parse error"))
 
 -- vendored in parts of mtl
 

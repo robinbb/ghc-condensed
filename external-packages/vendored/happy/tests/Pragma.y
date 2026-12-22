@@ -1,22 +1,7 @@
 {-# OPTIONS_HAPPY --ghc --array --coerce --strict #-}
 
 {
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (break, concat, elem, length, map, null, take,
-                  takeWhile, unlines, words, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn, readFile, writeFile)
-import Prelude (Num((-)), error)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char
 }
 
@@ -66,6 +51,7 @@ lexer (c:cs) | c `elem` "+*-()"
 
 lexer (c:cs) | isDigit c
  = let (yes,no) = span isDigit cs in AnInt (read $ c:yes) : lexer no
+lexer _ = error "lexer: unexpected input"
 
 happyError _ = error "Parse error"
 

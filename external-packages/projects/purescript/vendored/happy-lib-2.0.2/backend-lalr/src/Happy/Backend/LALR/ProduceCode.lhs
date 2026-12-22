@@ -41,9 +41,15 @@ The code generator.
 > import Data.Array.MArray         ( MArray(..), freeze, readArray, writeArray )
 > import Data.Array.IArray         ( Array, IArray(..), (!), array, assocs, elems )
 > import qualified Data.List.NonEmpty as NE
+> import Happy.Backend.LALR.Prune ( Piece(..) )
 
 %-----------------------------------------------------------------------------
-Produce the complete output file.
+Produce the complete output file, but for the template: the grammar's own
+code, the imports to inject and the generated code, apart, so that
+Happy.Backend.LALR.Prune can leave out the generated declarations and the
+imports that the module does not use. Under %token.complete the %token
+patterns cover every token, and the dispatch writes no catch-all, which
+would be a redundant match.
 
 > produceParser :: Grammar                      -- grammar info
 >               -> Pragmas                      -- pragmas supplied in the .y-file
@@ -51,10 +57,11 @@ Produce the complete output file.
 >               -> GotoTable                    -- goto table
 >               -> [String]                     -- language extensions
 >               -> Maybe String                 -- module header
+>               -> [String]                     -- imports to inject
 >               -> Maybe String                 -- module trailer
 >               -> Bool                         -- use coercions
 >               -> Bool                         -- strict parser
->               -> String
+>               -> [Piece]
 
 > produceParser (Grammar
 >               { productions = prods
@@ -77,15 +84,21 @@ Produce the complete output file.
 >               , token_type = token_type'
 >               , error_handler = error_handler'
 >               , error_sig = error_sig'
+>               , token_complete = token_complete'
 >               })
->               action goto lang_exts module_header module_trailer
+>               action goto lang_exts module_header injected module_trailer
 >               coerce strict
->     = ( top_opts
->       . maybestr module_header . nl
->       . str comment
+>     = [ Code ((top_opts . maybestr module_header . nl) "")
+>       , Imports injected
+>       , Code comment
 >               -- comment goes *after* the module header, so that we
 >               -- don't screw up any OPTIONS pragmas in the header.
->       . produceAbsSynDecl . nl
+>       , Template [] (generated "")
+>       , Code ((nl . maybestr module_trailer . nl) "")
+>       ]
+>  where
+>    generated
+>       = produceAbsSynDecl . nl
 >       . produceExpListPerState
 >       . produceActionTable
 >       . produceReductions
@@ -94,10 +107,8 @@ Produce the complete output file.
 >       . produceMonadStuff
 >       . produceEntries
 >       . produceStrict strict
->       . produceAttributes attributes' attributetype' . nl
->       . maybestr module_trailer . nl
->       ) ""
->  where
+>       . produceAttributes attributes' attributetype'
+
 >    n_starts = length starts'
 >    token = brack token_type'
 >
@@ -412,7 +423,7 @@ The token conversion function.
 >       . str "let cont i = " . doAction . str " sts stk tks in\n" . indent
 >       . str "case tk of {\n" . indent
 >       . interleave (";\n" ++ indentStr) (map doToken token_rep)
->       . str "_ -> happyError' ((tk:tks), [])\n" . indent
+>       . (if token_complete' then id else str "_ -> happyError' ((tk:tks), [])\n" . indent)
 >       . str "}\n\n"
 >       . str "happyError_ explist " . eofTok . str " tk tks = happyError' (tks, explist)\n"
 >       . str "happyError_ explist _ tk tks = happyError' ((tk:tks), explist)\n";
@@ -430,7 +441,7 @@ The token conversion function.
 >       . str (eof' ++ " -> ")
 >       . eofAction "tk" . str ";\n" . indent
 >       . interleave (";\n" ++ indentStr) (map doToken token_rep)
->       . str "_ -> happyError' (tk, [])\n" . indent
+>       . (if token_complete' then id else str "_ -> happyError' (tk, [])\n" . indent)
 >       . str "})\n\n"
 >       . str "happyError_ explist " . eofTok . str " tk = happyError' (tk, explist)\n"
 >       . str "happyError_ explist _ tk = happyError' (tk, explist)\n";
@@ -758,7 +769,7 @@ directive determines the API of the provided function.
 >                              ErrorHandlerTypeDefault -> str "(\\(tokens, _) -> " . str h . str " tokens)"
 >               Nothing -> case lexer' of
 >                               Nothing -> str "(\\(tokens, _) -> happyError tokens)"
->                               Just _  -> str "(\\(tokens, explist) -> happyError)"
+>                               Just _  -> str "(\\_ -> happyError)"
 
 >    reduceArrElem n
 >      = str "" . indent . str "(" . shows n . str " , "

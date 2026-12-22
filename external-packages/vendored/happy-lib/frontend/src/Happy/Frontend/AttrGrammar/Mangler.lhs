@@ -133,7 +133,7 @@ manipulation and let binding goop
 >                     , attrUpdates
 >                     ]
 >
->        formattedConditions = concat $ intersperse " Prelude.++ " $ localConditions : (map (\i -> "happyConditions_"++(show i)) prods)
+>        formattedConditions = concat $ intersperse " Happy_Prelude.++ " $ localConditions : (map (\i -> "happyConditions_"++(show i)) prods)
 >        localConditions = "["++(concat $ intersperse ", " $ map formatCondition conditions)++"]"
 >        formatCondition (MkAgConditional toks) = formatTokens toks
 

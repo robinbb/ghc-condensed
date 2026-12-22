@@ -5,11 +5,13 @@ Test for monadic Happy Parsers, Simon Marlow 1996.
 > {-# OPTIONS_GHC -fglasgow-exts #-}
 > -- -fglasgow-exts required because P is a type synonym, and Happy uses it
 > -- unsaturated.
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Data.Char
 > }
 
 > %name calc
 > %tokentype { Token }
+> %token.complete
 
 > %monad { P } { thenP } { returnP }
 > %lexer { lexer } { TokenEOF }
@@ -30,7 +32,7 @@ Test for monadic Happy Parsers, Simon Marlow 1996.
 > %%
 
 > Exp :: {Exp}
->     : let var '=' Exp in Exp  {% \s l -> ParseOk (Let l $2 $4 $6) }
+>     : let var '=' Exp in Exp  {% \_ l -> ParseOk (Let l $2 $4 $6) }
 >     | Exp1                    { Exp1 $1 }
 > 
 > Exp1 :: {Exp1}
@@ -67,11 +69,11 @@ The monad serves three purposes:
 > thenP :: P a -> (a -> P b) -> P b
 > m `thenP` k = \s l -> 
 >       case m s l of
->               ParseFail s -> ParseFail s
+>               ParseFail s' -> ParseFail s'
 >               ParseOk a -> k a s l
 
 > returnP :: a -> P a
-> returnP a = \s l -> ParseOk a
+> returnP a = \_ _ -> ParseOk a
 
 -----------------------------------------------------------------------------
 
@@ -115,6 +117,7 @@ The datastructure for the tokens...
 >       ('/':cs) -> cont TokenDiv cs
 >       ('(':cs) -> cont TokenOB cs
 >       (')':cs) -> cont TokenCB cs
+>       _ -> error "lexer: unexpected input"
 >  where
 >       lexNum cs = cont (TokenInt (read num)) rest
 >               where (num,rest) = span isDigit cs
@@ -127,7 +130,7 @@ The datastructure for the tokens...
 > runCalc :: String -> Exp
 > runCalc s = case calc s 1 of
 >               ParseOk e -> e
->               ParseFail s -> error s
+>               ParseFail s' -> error s'
 
 -----------------------------------------------------------------------------
 The following functions should be defined for all parsers.
@@ -141,7 +144,7 @@ The next function is called when a parse error is detected.  It has
 the same type as the top-level parse function.
 
 > -- happyError :: Parse
-> happyError = \s i -> error (
+> happyError = \_ i -> error (
 >       "Parse error in line " ++ show (i::Int) ++ "\n")
 
 -----------------------------------------------------------------------------

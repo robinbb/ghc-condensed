@@ -28,7 +28,7 @@ import Data.Maybe (Maybe(Just))
 import Data.Either (Either)
 import Data.Tuple (uncurry)
 import Data.Function ((.))
-import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Control.Applicative (Applicative(pure))
 import Data.Traversable (Traversable(traverse))
 import Data.String (String)
 
@@ -37,7 +37,7 @@ import Data.List.NonEmpty qualified as NonEmpty
 import Data.Text (Text)
 import Toml.Syntax.Lexer (Context(..), Token(..))
 import Toml.Syntax.ParserUtils
-import Toml.Syntax.Position (Located(Located, locThing), Position)
+import Toml.Syntax.Position (Located(Located), Position)
 import Toml.Syntax.Position (startPos)
 import Toml.Syntax.Types (Expr(..), Key, Val(..), SectionKind(..))
 

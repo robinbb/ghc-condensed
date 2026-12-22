@@ -243,8 +243,6 @@ happyError = failP "parse error"
 -- -----------------------------------------------------------------------------
 -- Utils
 
-digit c = ord c - ord '0'
-
 repeat_rng :: Int -> Maybe (Maybe Int) -> (RExp->RExp)
 repeat_rng n (Nothing) re = foldr (:%%) Eps (replicate n re)
 repeat_rng n (Just Nothing) re = foldr (:%%) (Star re) (replicate n re)

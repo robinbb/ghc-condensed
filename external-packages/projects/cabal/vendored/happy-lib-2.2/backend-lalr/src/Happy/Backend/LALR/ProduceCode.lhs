@@ -41,9 +41,13 @@ The code generator.
 > import Data.Array.MArray         ( MArray(..), freeze, readArray, writeArray )
 > import Data.Array.IArray         ( Array, IArray(..), (!), array, assocs, elems )
 > import qualified Data.List.NonEmpty as NE
+> import Happy.Backend.LALR.Prune ( Piece(..) )
 
 %-----------------------------------------------------------------------------
-Produce the complete output file.
+Produce the complete output file, but for the template: the grammar's own
+code, the imports to inject and the generated code, apart, so that
+Happy.Backend.LALR.Prune can leave out the generated declarations and the
+imports that the module does not use.
 
 > produceParser :: Grammar String               -- grammar info
 >               -> Maybe AttributeGrammarExtras
@@ -52,10 +56,11 @@ Produce the complete output file.
 >               -> GotoTable                    -- goto table
 >               -> [String]                     -- language extensions
 >               -> Maybe String                 -- module header
+>               -> [String]                     -- imports to inject
 >               -> Maybe String                 -- module trailer
 >               -> Bool                         -- use coercions
 >               -> Bool                         -- strict parser
->               -> String
+>               -> [Piece]
 
 > produceParser (Grammar
 >               { productions = prods
@@ -77,15 +82,21 @@ Produce the complete output file.
 >               , token_type = token_type'
 >               , error_handler = error_handler'
 >               , error_expected = error_expected'
+>               , token_complete = token_complete'
 >               })
->               action goto lang_exts module_header module_trailer
+>               action goto lang_exts module_header injected module_trailer
 >               coerce strict
->     = ( top_opts
->       . maybestr module_header . nl
->       . str comment
+>     = [ Code ((top_opts . maybestr module_header . nl) "")
+>       , Imports injected
+>       , Code comment
 >               -- comment goes *after* the module header, so that we
 >               -- don't screw up any OPTIONS pragmas in the header.
->       . produceAbsSynDecl . nl
+>       , Template [] (generated "")
+>       , Code ((nl . maybestr module_trailer . nl) "")
+>       ]
+>  where
+>    generated
+>       = produceAbsSynDecl . nl
 >       . produceTokToStringList
 >       . produceActionTable
 >       . produceReductions
@@ -97,10 +108,7 @@ Produce the complete output file.
 >       . (case mAg of
 >            Nothing -> id
 >            Just ag -> produceAttributes ag)
->       . nl
->       . maybestr module_trailer . nl
->       ) ""
->  where
+
 >    n_starts = length starts'
 >    token = brack token_type'
 >
@@ -272,6 +280,7 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >       . str ")"
 >       . (if monad_pass_token then str " tk" else id)
 >       . str "\n" . indent . str ") (\\r -> happyReturn (" . this_absSynCon . str " r))"
+>       . catchAll " _ _"
 
 >     | specReduceFun lt
 >       = mkReductionHdr id ("happySpecReduce_" ++ show lt)
@@ -296,6 +305,7 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >          ( this_absSynCon . str "\n" . indent . indent . str " "
 >          . char '(' . str code'. str "\n" . indent . str ") `HappyStk` happyRest"
 >          )
+>       . catchAll " _"
 
 >       where
 >               (code', is_monad_prod, monad_pass_token, monad_reduce)
@@ -325,6 +335,14 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >                       . reductionFun . strspace
 >
 >               reductionFun = str "happyReduction_" . shows i
+
+Without coercions a used value is matched by its HappyAbsSyn constructor,
+so the match can fail and needs a catch-all, which a match of wildcards
+alone would make redundant.
+
+>               catchAll args
+>                 | coerce || null vars_used = id
+>                 | otherwise = nl . reductionFun . str args . str " = notHappyAtAll "
 >
 >               tokPatterns
 >                | coerce = reverse [ if n `elem` vars_used then mkDummyVar n else char '_'
@@ -388,10 +406,13 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 The token conversion function.
 
 >    produceTokenConverter
->       = str "happyTerminalToTok term = case term of {\n" . indent
+>       = str "happyTerminalToTok happy_term = case happy_term of {\n" . indent
 >       . (case lexer' of Just (_, eof') -> str eof' . str " -> " . eofTok . str ";\n" . indent; _ -> id)
 >       . interleave (";\n" ++ indentStr) (map doToken token_rep)
->       . str "_ -> -1#;\n" . indent . str "}\n" -- token number -1# (INVALID_TOK) signals an invalid token
+>       . (if token_complete' then id else str "_ -> -1#;\n" . indent)
+>       . str "}\n" -- token number -1# (INVALID_TOK) signals an invalid token;
+>                     -- under %token.complete the patterns cover every token,
+>                     -- and a catch-all would be a redundant match
 >       . str "{-# NOINLINE happyTerminalToTok #-}\n"
 >       . str "\n" .
 >       (case lexer' of {

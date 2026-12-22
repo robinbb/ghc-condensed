@@ -12,6 +12,7 @@ Here is the abstract syntax of the language we parse.
 >       getTokenType, getTokenSpec, getParserNames, getLexer,
 >       getImportedIdentity, getMonad, ErrorHandlerInfo(..), getError,
 >       getPrios, getPrioNames, getExpect, getErrorExpectedMode,
+>       getTokenComplete,
 >       getAttributes, getAttributetype, getAttributeGrammarExtras,
 >       parseTokenSpec,
 >       Rule(..), Prod(..), Term(..), Prec(..),
@@ -92,6 +93,7 @@ generate some error messages.
 >       | TokenExpect   Int                     -- %expect
 >       | TokenError    String (Maybe String)   -- %error
 >       | TokenErrorExpected                    -- %error.expected
+>       | TokenComplete                         -- %token.complete
 >       | TokenErrorHandlerType String          -- %errorhandlertype
 >       | TokenAttributetype String             -- %attributetype
 >       | TokenAttribute String String          -- %attribute
@@ -174,6 +176,9 @@ generate some error messages.
 >   = NoExpected
 >   where
 >     old_directive = [ a | (TokenErrorHandlerType a) <- ds ]
+
+> getTokenComplete :: Eq t => [Directive t] -> Bool
+> getTokenComplete ds = TokenComplete `elem` ds
 
 > getAttributes :: [Directive t] -> [(String, String)]
 > getAttributes ds

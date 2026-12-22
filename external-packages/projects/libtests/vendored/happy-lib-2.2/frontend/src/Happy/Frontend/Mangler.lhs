@@ -284,6 +284,7 @@ Get the token specs in terms of Names.
 >               lexer             = getLexer dirs,
 >               error_handler     = getError dirs,
 >               error_expected    = getErrorExpectedMode dirs,
+>               token_complete    = getTokenComplete dirs,
 >               token_type        = getTokenType dirs,
 >               expect            = getExpect dirs
 >       })

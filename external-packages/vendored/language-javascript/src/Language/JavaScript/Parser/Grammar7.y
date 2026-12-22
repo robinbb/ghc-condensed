@@ -19,12 +19,8 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (error)
 
-import Data.Char
 import Data.Functor (($>))
 import Language.JavaScript.Parser.Lexer
-import Language.JavaScript.Parser.ParserMonad
-import Language.JavaScript.Parser.SrcLocation
-import Language.JavaScript.Parser.Token
 import qualified Language.JavaScript.Parser.AST as AST
 
 }

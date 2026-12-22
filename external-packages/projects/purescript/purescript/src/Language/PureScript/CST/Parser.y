@@ -20,12 +20,11 @@ import Data.String (fromString)
 
 import Prelude hiding (lex)
 
-import Control.Monad ((<=<), when)
+import Control.Monad (when)
 import Data.Bifunctor (second)
-import Data.Foldable (foldl', for_, toList)
+import Data.Foldable (for_, toList)
 import qualified Data.List.NonEmpty as NE
 import Data.Text (Text)
-import Data.Traversable (for, sequence)
 import Language.PureScript.CST.Errors
 import Language.PureScript.CST.Flatten (flattenType)
 import Language.PureScript.CST.Lexer
@@ -64,6 +63,7 @@ import Language.PureScript.PSString (PSString)
 %partial parseClassNameAndFundeps classNameAndFundeps
 %partial parseBinderAndArrow binderAndArrow
 %tokentype { SourceToken }
+%token.complete
 %monad { Parser }
 %error { parseError }
 %lexer { lexer } { SourceToken _ TokEof }

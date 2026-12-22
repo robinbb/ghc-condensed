@@ -60,6 +60,7 @@ The lexer.
 >       | TokSpecId_Expect      -- %expect
 >       | TokSpecId_Error       -- %error
 >       | TokSpecId_ErrorExpected -- %error.expected
+>       | TokSpecId_TokenComplete -- %token.complete
 >       | TokSpecId_ErrorHandlerType -- %errorhandlertype
 >       | TokSpecId_Attributetype -- %attributetype
 >       | TokSpecId_Attribute   -- %attribute
@@ -120,6 +121,8 @@ followed by a special identifier.
 >       '%':rest -> cont (TokenKW TokDoublePercent) rest
 >       't':'o':'k':'e':'n':'t':'y':'p':'e':rest | end_of_id rest ->
 >               cont (TokenKW TokSpecId_TokenType) rest
+>       't':'o':'k':'e':'n':'.':'c':'o':'m':'p':'l':'e':'t':'e':rest | end_of_id rest ->
+>               cont (TokenKW TokSpecId_TokenComplete) rest
 >       't':'o':'k':'e':'n':rest | end_of_id rest ->
 >               cont (TokenKW TokSpecId_Token) rest
 >       'n':'a':'m':'e':rest | end_of_id rest ->

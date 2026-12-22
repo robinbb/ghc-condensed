@@ -244,6 +244,9 @@ package generic-deriving
 package happstack-server
   tests: True
 
+package happy
+  tests: True
+
 package haskell-src-exts
   tests: True
 

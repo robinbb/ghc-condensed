@@ -53,11 +53,6 @@ extra-doc-files:
         ChangeLog.md
         README.md
 
-extra-source-files:
-        frontend/bootstrap.sh
-        frontend/boot-src/Parser.ly
-        frontend/boot-src/AttrGrammarParser.ly
-
 data-dir: data
 
 data-files:
@@ -132,8 +127,9 @@ library backend-lalr
   import: common-stanza
   hs-source-dirs:      backend-lalr/src
   exposed-modules:     Happy.Backend.LALR,
-                       Happy.Backend.LALR.ProduceCode
-  build-depends:       base < 5, array, grammar, tabular
+                       Happy.Backend.LALR.ProduceCode,
+                       Happy.Backend.LALR.Prune
+  build-depends:       base < 5, array, containers, grammar, tabular
 
 library backend-glr
   import: common-stanza
@@ -157,6 +153,7 @@ library
                        Happy.Tabular.NameSet,
                        Happy.Backend.LALR,
                        Happy.Backend.LALR.ProduceCode,
+                       Happy.Backend.LALR.Prune,
                        Happy.Backend.GLR,
                        Happy.Backend.GLR.ProduceCode
   build-depends: base >= 4.9 && < 5,

@@ -2,13 +2,15 @@ This module demonstrates a Happy bug (in version <= 1.10).
 
 > {
 > module Main where
-> import System.IO
+>
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Control.Exception as Exception
 > }
 > 
 > %name parse
 > 
 > %tokentype { Tok }
+> %token.complete
 > %token
 >       '+'  { Plus }
 >       '-'  { Minus }
@@ -54,8 +56,8 @@ trying the code out with Hugs. (Hugs didn't like the code
 generated with GHC extensions, -gac.)
 
 > main = do
->   Exception.try (print test1 >> fail "Test failed.") :: IO (Either ErrorCall ())
->   Exception.try (print test2 >> fail "Test failed.") :: IO (Either ErrorCall ())
+>   _ <- Exception.try (print test1 >> fail "Test failed.") :: IO (Either ErrorCall ())
+>   _ <- Exception.try (print test2 >> fail "Test failed.") :: IO (Either ErrorCall ())
 >   Exception.try (print test3 >> fail "Test failed.") :: IO (Either ErrorCall ())
 
 > }

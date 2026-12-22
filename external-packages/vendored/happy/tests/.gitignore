@@ -1,0 +1,11 @@
+# What tests/Makefile generates (its CLEAN_FILES).
+*.n.hs
+*.c.hs
+*.d.hs
+*.info
+*.hi
+*.o
+*.bin
+*.exe
+*.run.stdout
+*.run.stderr

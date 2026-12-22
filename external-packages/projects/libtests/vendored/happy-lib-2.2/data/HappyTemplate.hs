@@ -25,7 +25,7 @@ data Happy_IntList = HappyCons Happy_Int Happy_IntList
 #  define MK_ERROR_TOKEN(i)   (Happy_GHC_Exts.unsafeCoerce# (Happy_GHC_Exts.I# i))
 #  define MK_TOKEN(x)         (happyInTok (x))
 #else
-#  define GET_ERROR_TOKEN(x)  (case x of { HappyErrorToken (Happy_GHC_Exts.I# err_i) -> err_i })
+#  define GET_ERROR_TOKEN(x)  (case x of { HappyErrorToken (Happy_GHC_Exts.I# err_i) -> err_i; _ -> case notHappyAtAll of { Happy_GHC_Exts.I# err_i -> err_i } })
 #  define MK_ERROR_TOKEN(i)   (HappyErrorToken (Happy_GHC_Exts.I# i))
 #  define MK_TOKEN(x)         (HappyTerminal (x))
 #endif
@@ -125,12 +125,12 @@ happyIndexOffAddr (HappyA# arr) off =
 #endif
 
 happyIndexRuleArr :: Happy_Int -> (# Happy_Int, Happy_Int #)
-happyIndexRuleArr r = (# nt, len #)
+happyIndexRuleArr r = (# nt, rule_len #)
   where
     !(Happy_GHC_Exts.I# n_starts) = happy_n_starts
     offs = TIMES(MINUS(r,n_starts),2#)
     nt = happyIndexOffAddr happyRuleArr offs
-    len = happyIndexOffAddr happyRuleArr PLUS(offs,1#)
+    rule_len = happyIndexOffAddr happyRuleArr PLUS(offs,1#)
 
 data HappyAddr = HappyA# Happy_GHC_Exts.Addr#
 
@@ -418,9 +418,9 @@ happyResume i0 tk0 st0 sts0 stk0 = pop_items [] st0 sts0 stk0
 
 happySimulateReduce r st sts =
   DEBUG_TRACE("simulate reduction of rule " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# r) Happy_Prelude.++ ", ")
-  let (# nt, len #) = happyIndexRuleArr r in
-  DEBUG_TRACE("nt " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# nt) Happy_Prelude.++ ", len: " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# len) Happy_Prelude.++ ", new_st ")
-  let !(sts1@(HappyCons st1 _)) = happyDrop len (HappyCons st sts)
+  let (# nt, rule_len #) = happyIndexRuleArr r in
+  DEBUG_TRACE("nt " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# nt) Happy_Prelude.++ ", len: " Happy_Prelude.++ Happy_Prelude.show (Happy_GHC_Exts.I# rule_len) Happy_Prelude.++ ", new_st ")
+  let !(sts1@(HappyCons st1 _)) = happyDrop rule_len (HappyCons st sts)
       new_st = happyIndexGotoTable nt st1 in
   DEBUG_TRACE(Happy_Prelude.show (Happy_GHC_Exts.I# new_st) Happy_Prelude.++ ".\n")
   (HappyCons new_st sts1)
@@ -483,8 +483,10 @@ happyTcHack _ y = y
 -- otherwise it emits
 --      happySeq = happyDontSeq
 
-happyDoSeq, happyDontSeq :: a -> b -> b
+happyDoSeq :: a -> b -> b
 happyDoSeq   a b = a `Happy_GHC_Exts.seq` b
+
+happyDontSeq :: a -> b -> b
 happyDontSeq _ b = b
 
 -----------------------------------------------------------------------------

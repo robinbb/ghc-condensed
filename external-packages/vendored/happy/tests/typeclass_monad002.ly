@@ -5,11 +5,13 @@ Test for monadic Happy Parsers, Simon Marlow 1996.
 > {-# OPTIONS_GHC -fglasgow-exts #-}
 > -- -fglasgow-exts required because P is a type synonym, and Happy uses it
 > -- unsaturated.
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Data.Char
 > }
 
 > %name calc
 > %tokentype { Token }
+> %token.complete
 
 > %monad { (Monad m) } { P m } { thenP } { returnP }
 > %lexer { lexer } { TokenEOF }
@@ -30,7 +32,7 @@ Test for monadic Happy Parsers, Simon Marlow 1996.
 > %%
 
 > Exp :: {Exp}
->     : let var '=' Exp in Exp  {% \s l -> return (ParseOk (Let l $2 $4 $6)) }
+>     : let var '=' Exp in Exp  {% \_ l -> return (ParseOk (Let l $2 $4 $6)) }
 >     | Exp1                    { Exp1 $1 }
 >
 > Exp1 :: {Exp1}
@@ -69,11 +71,11 @@ The monad serves three purposes:
 >   do
 >     res <- m s l
 >     case res of
->       ParseFail s -> return (ParseFail s)
+>       ParseFail s' -> return (ParseFail s')
 >       ParseOk a -> k a s l
 
 > returnP :: Monad m => a -> P m a
-> returnP a = \s l -> return (ParseOk a)
+> returnP a = \_ _ -> return (ParseOk a)
 
 -----------------------------------------------------------------------------
 
@@ -117,6 +119,7 @@ The datastructure for the tokens...
 >       ('/':cs) -> cont TokenDiv cs
 >       ('(':cs) -> cont TokenOB cs
 >       (')':cs) -> cont TokenCB cs
+>       _ -> error "lexer: unexpected input"
 >  where
 >       lexNum cs = cont (TokenInt (read num)) rest
 >               where (num,rest) = span isDigit cs
@@ -132,7 +135,7 @@ The datastructure for the tokens...
 >     res <- calc s 1
 >     case res of
 >       ParseOk e -> return e
->       ParseFail s -> error s
+>       ParseFail s' -> error s'
 
 -----------------------------------------------------------------------------
 The following functions should be defined for all parsers.
@@ -146,7 +149,7 @@ The next function is called when a parse error is detected.  It has
 the same type as the top-level parse function.
 
 > happyError :: P m a
-> happyError = \s i -> error (
+> happyError = \_ i -> error (
 >       "Parse error in line " ++ show (i::Int) ++ "\n")
 
 -----------------------------------------------------------------------------
@@ -160,18 +163,18 @@ Here we test our parser.
 >       (Exp1 (Plus (Plus (Term (Factor (Int 1)))
 >             (Factor (Int 2))) (Factor (Int 3)))) ->
 >         do
->           res <- runCalc "1 * 2 + 3"
->           case res of
+>           res' <- runCalc "1 * 2 + 3"
+>           case res' of
 >             (Exp1 (Plus (Term (Times (Factor (Int 1)) (Int 2)))
 >                   (Factor (Int 3)))) ->
 >               do
->                 res <- runCalc "1 + 2 * 3"
->                 case res of
+>                 res'' <- runCalc "1 + 2 * 3"
+>                 case res'' of
 >                   (Exp1 (Plus (Term (Factor (Int 1)))
 >                         (Times (Factor (Int 2)) (Int 3)))) ->
 >                     do
->                       res <- runCalc "let x = 2 in x * (x - 2)"
->                       case res of
+>                       res1 <- runCalc "let x = 2 in x * (x - 2)"
+>                       case res1 of
 >                         (Let 1 "x" (Exp1 (Term (Factor (Int 2))))
 >                                    (Exp1 (Term (Times (Factor (Var "x"))
 >                                    (Brack (Exp1 (Minus (Term (Factor (Var "x")))

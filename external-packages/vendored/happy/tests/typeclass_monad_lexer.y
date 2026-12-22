@@ -2,28 +2,14 @@
 {-# LANGUAGE FunctionalDependencies #-}
 -- For ancient GHC 7.0.4
 {-# LANGUAGE UndecidableInstances #-}
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (break, concat, elem, length, map, null, take,
-                  takeWhile, unlines, words, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
-import Data.Bool (Bool, not, otherwise, (&&))
-import Data.Function (($))
-import Control.Monad (Monad(return, (>>), (>>=)))
-import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((>)))
-import Data.String (String)
-import Text.Show (Show(show))
-import System.IO (IO, putStr, putStrLn, readFile, writeFile)
-import Prelude (Num((-)), error)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (liftM, ap)
 import Control.Applicative as A
 }
 
 %name parse exp
 %tokentype { Token }
+%token.complete
 %error { parseError }
 %monad { (MonadIO m) } { Parser m }
 %lexer { lexer } { EOF }
@@ -57,9 +43,9 @@ neg :: { AST }
 
 atom :: { AST }
      : ID
-       { let Id str = $1 in Var str }
+       { case $1 of { Id str -> Var str; _ -> error "not an Id" } }
      | NUM
-       { let Num n = $1 in Lit n }
+       { case $1 of { Num n -> Lit n; _ -> error "not a Num" } }
      | LPAREN exp RPAREN
        { $2 }
 
@@ -154,11 +140,10 @@ instance Monad m => Functor (StateT s m) where
     fmap = liftM
 
 instance Monad m => A.Applicative (StateT s m) where
-    pure = return
+    pure x = StateT $ \s -> return (x, s)
     (<*>) = ap
 
 instance Monad m => Monad (StateT s m) where
-    return x = StateT $ \s -> return (x, s)
     m >>= k = StateT $ \s0 -> do
         (x, s1) <- runStateT m s0
         runStateT (k x) s1
@@ -179,11 +164,10 @@ instance Monad m => Functor (ExceptT e m) where
     fmap = liftM
 
 instance Monad m => A.Applicative (ExceptT e m) where
-    pure = return
+    pure = ExceptT . return . Right
     (<*>) = ap
 
 instance Monad m => Monad (ExceptT e m) where
-    return = ExceptT . return . Right
     m >>= k = ExceptT $ do
         x <- runExceptT m
         case x of

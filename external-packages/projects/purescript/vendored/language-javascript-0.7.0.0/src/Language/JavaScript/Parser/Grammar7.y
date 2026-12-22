@@ -21,12 +21,8 @@ import Prelude (Integral(mod), Num((*), (+), (-)), error, seq)
 import qualified Prelude (Bool(..), Int, Maybe(Nothing, Just), String,
                           concatMap, map, zip, (!!))
 
-import Data.Char
 import Data.Functor (($>))
 import Language.JavaScript.Parser.Lexer
-import Language.JavaScript.Parser.ParserMonad
-import Language.JavaScript.Parser.SrcLocation
-import Language.JavaScript.Parser.Token
 import qualified Language.JavaScript.Parser.AST as AST
 
 }

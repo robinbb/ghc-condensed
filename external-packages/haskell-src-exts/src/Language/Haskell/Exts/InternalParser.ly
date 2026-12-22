@@ -32,16 +32,14 @@
 >
 > import Language.Haskell.Exts.Syntax hiding ( Type(..), Exp(..), Asst(..), XAttr(..), FieldUpdate(..) )
 > import qualified Data.List.NonEmpty as NE
-> import Language.Haskell.Exts.Syntax ( Type, Exp, Asst )
+> import Language.Haskell.Exts.Syntax ( Type, Exp )
 > import Language.Haskell.Exts.ParseMonad
 > import Language.Haskell.Exts.InternalLexer
 > import Language.Haskell.Exts.ParseUtils
-> import Language.Haskell.Exts.Fixity
 > import Language.Haskell.Exts.SrcLoc
 > import Language.Haskell.Exts.Extension
 
-> import Control.Monad ( liftM, (<=<), when )
-> import Control.Applicative ( (<$>) )
+> import Control.Monad ( liftM, when )
 > import Data.Maybe
 > #if MIN_VERSION_base(4,11,0)
 > import Prelude hiding ((<>))
@@ -2264,7 +2262,6 @@ Exported as partial parsers:
 > infixl 6 <>
 
 > nIS = noInfoSpan
-> iS = infoSpan
 
 > mparseDecl :: P (Decl SrcSpanInfo)
 > mparseDecl = do

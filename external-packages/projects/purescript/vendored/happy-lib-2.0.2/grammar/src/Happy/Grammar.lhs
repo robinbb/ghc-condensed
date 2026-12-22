@@ -106,7 +106,11 @@ The Grammar data type.
 >               expect            :: Maybe Int,
 >               lexer             :: Maybe (String,String),
 >               error_handler     :: Maybe String,
->               error_sig         :: ErrorHandlerType
+>               error_sig         :: ErrorHandlerType,
+>               token_complete    :: Bool
+>                 -- ^ `\%token.complete`: the `\%token` patterns cover every
+>                 -- value of the token type, so the token dispatch needs no
+>                 -- catch-all alternative, which would be a redundant match
 >       }
 
 -----------------------------------------------------------------------------

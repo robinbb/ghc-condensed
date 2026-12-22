@@ -1,18 +1,30 @@
+-- -----------------------------------------------------------------------------
+-- happy's parser of grammar files: generated once by this happy (happy
+-- -agc) from the former frontend/boot-src/Parser.ly, and the source since:
+-- the package ships it generated, which spares a build the bootstrap of a
+-- parser generator that needs a parser. Edit this module directly.
+-- -----------------------------------------------------------------------------
 {-# OPTIONS_GHC -w #-}
-{-# OPTIONS -XMagicHash -XBangPatterns -cpp #-}
-{-# OPTIONS_GHC -XPartialTypeSignatures #-}
+{-# LANGUAGE CPP #-}
+{-# LANGUAGE MagicHash #-}
+{-# LANGUAGE BangPatterns #-}
+{-# LANGUAGE PatternGuards #-}
+{-# LANGUAGE NoStrictData #-}
+#if __GLASGOW_HASKELL__ >= 710
+{-# LANGUAGE PartialTypeSignatures #-}
+#endif
 {-# OPTIONS_GHC -w #-}
 module Happy.Frontend.Parser (ourParser) where
 import Prelude (fromInteger)
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
-import Data.Bool (Bool(False, True))
+import Data.Bool (Bool(False, True), otherwise)
 import Control.Monad (Monad(return, (>>=)))
 import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Integral(mod), Num((*), (+), (-)), error, seq)
-import qualified Prelude (Bool(..), Int, Monad(return, (>>=)), String,
-                          concatMap, map, otherwise, zip, (!!))
+import qualified Prelude (Bool(..), Int, Maybe(..), Monad(return, (>>=)), String,
+                          concatMap, map, zip, (!!))
 import Happy.Frontend.ParseMonad.Class
 import Happy.Frontend.ParseMonad
 import Happy.Frontend.AbsSyn
@@ -20,11 +32,14 @@ import Happy.Frontend.Lexer
 import qualified Data.Array as Happy_Data_Array
 import qualified Data.Bits as Bits
 import qualified GHC.Exts as Happy_GHC_Exts
-
--- parser produced by Happy Version 1.20.1.1
+-- parser produced by Happy Version 2.2
 
 newtype HappyAbsSyn  = HappyAbsSyn HappyAny
+#if __GLASGOW_HASKELL__ >= 607
 type HappyAny = Happy_GHC_Exts.Any
+#else
+type HappyAny = forall a . a
+#endif
 newtype HappyWrap4 = HappyWrap4 (BookendedAbsSyn)
 happyIn4 :: (BookendedAbsSyn) -> (HappyAbsSyn )
 happyIn4 x = Happy_GHC_Exts.unsafeCoerce# (HappyWrap4 x)
@@ -174,40 +189,37 @@ happyOutTok x = Happy_GHC_Exts.unsafeCoerce# x
 
 
 happyExpList :: HappyAddr
-happyExpList = HappyA# "\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\xff\xf3\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\xff\xf3\x41\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x08\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x08\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x20\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x20\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x28\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x60\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
+happyExpList = HappyA# "\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\xfc\xcf\x0f\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\xc0\xff\xfc\x20\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x10\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x0a\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xc0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x10\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x18\x00\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x20\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\x01\x00\x00\x00\x00\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
 
 {-# NOINLINE happyExpListPerState #-}
 happyExpListPerState st =
     token_strs_expected
-  where token_strs = ["error","%dummy","%start_ourParser","parser","core_parser","rules","rule","params","comma_ids","prods","prod","term","terms","terms_rev","comma_terms","prec","tokInfos","tokInfo","optStart","tokenSpecs","tokenSpec","ids","optCode","id","spec_tokentype","spec_token","spec_name","spec_partial","spec_lexer","spec_imported_identity","spec_monad","spec_nonassoc","spec_left","spec_right","spec_prec","spec_shift","spec_expect","spec_error","spec_errorhandlertype","spec_attribute","spec_attributetype","code","int","\":\"","\";\"","\"::\"","\"%%\"","\"|\"","\"(\"","\")\"","\",\"","%eof"]
-        bit_start = st Prelude.* 52
-        bit_end = (st Prelude.+ 1) Prelude.* 52
+  where token_strs = ["error","%dummy","%start_ourParser","parser","core_parser","rules","rule","params","comma_ids","prods","prod","term","terms","terms_rev","comma_terms","prec","tokInfos","tokInfo","optStart","tokenSpecs","tokenSpec","ids","optCode","id","spec_tokentype","spec_token","spec_name","spec_partial","spec_lexer","spec_imported_identity","spec_monad","spec_nonassoc","spec_left","spec_right","spec_prec","spec_shift","spec_expect","spec_error","spec_errorhandlertype","spec_tokencomplete","spec_attribute","spec_attributetype","code","int","\":\"","\";\"","\"::\"","\"%%\"","\"|\"","\"(\"","\")\"","\",\"","%eof"]
+        bit_start = st               Prelude.* 53
+        bit_end   = (st Prelude.+ 1) Prelude.* 53
         read_bit = readArrayBit happyExpList
         bits = Prelude.map read_bit [bit_start..bit_end Prelude.- 1]
-        bits_indexed = Prelude.zip bits [0..51]
+        bits_indexed = Prelude.zip bits [0..52]
         token_strs_expected = Prelude.concatMap f bits_indexed
         f (Prelude.False, _) = []
         f (Prelude.True, nr) = [token_strs Prelude.!! nr]
 
 happyActOffsets :: HappyAddr
-happyActOffsets = HappyA# "\x01\x00\x01\x00\x24\x00\x00\x00\xf9\xff\x32\x00\xff\xff\x00\x00\x37\x00\x4e\x00\x4f\x00\x50\x00\x3f\x00\x00\x00\x40\x00\x53\x00\x53\x00\x53\x00\x41\x00\x43\x00\x56\x00\x57\x00\x46\x00\x00\x00\x47\x00\x00\x00\x00\x00\x00\x00\x00\x00\x5a\x00\x00\x00\x00\x00\x49\x00\x4a\x00\x5d\x00\x5d\x00\x00\x00\x5e\x00\x4d\x00\x00\x00\x00\x00\x60\x00\x00\x00\x60\x00\x00\x00\x48\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x51\x00\x00\x00\x00\x00\x52\x00\xfe\xff\x62\x00\x00\x00\x15\x00\x00\x00\x65\x00\x54\x00\x00\x00\x0a\x00\x00\x00\x55\x00\x00\x00\x3a\x00\x67\x00\x58\x00\x00\x00\x68\x00\x00\x00\x69\x00\x00\x00\x59\x00\x6a\x00\x00\x00\x6c\x00\x5b\x00\x6e\x00\x00\x00\x6e\x00\x00\x00\x00\x00\x5f\x00\x00\x00\x27\x00\x00\x00\x70\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
+happyActOffsets = HappyA# "\x30\x00\x00\x00\x30\x00\x00\x00\x1f\x00\x00\x00\x00\x00\x00\x00\x0e\x00\x00\x00\x36\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\x00\x3e\x00\x00\x00\x1d\x00\x00\x00\x50\x00\x00\x00\x52\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x41\x00\x00\x00\x55\x00\x00\x00\x55\x00\x00\x00\x55\x00\x00\x00\x42\x00\x00\x00\x44\x00\x00\x00\x58\x00\x00\x00\x00\x00\x00\x00\x59\x00\x00\x00\x47\x00\x00\x00\x00\x00\x00\x00\x48\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x5c\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x4a\x00\x00\x00\x4b\x00\x00\x00\x5f\x00\x00\x00\x5f\x00\x00\x00\x00\x00\x00\x00\x60\x00\x00\x00\x4e\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x62\x00\x00\x00\x00\x00\x00\x00\x62\x00\x00\x00\x00\x00\x00\x00\x49\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x51\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x53\x00\x00\x00\x2d\x00\x00\x00\x65\x00\x00\x00\x00\x00\x00\x00\x18\x00\x00\x00\x00\x00\x00\x00\x67\x00\x00\x00\x56\x00\x00\x00\x00\x00\x00\x00\x0a\x00\x00\x00\x00\x00\x00\x00\x4f\x00\x00\x00\x00\x00\x00\x00\x3a\x00\x00\x00\x6a\x00\x00\x00\x54\x00\x00\x00\x00\x00\x00\x00\x6b\x00\x00\x00\x00\x00\x00\x00\x6c\x00\x00\x00\x00\x00\x00\x00\x5a\x00\x00\x00\x6f\x00\x00\x00\x00\x00\x00\x00\x70\x00\x00\x00\x5d\x00\x00\x00\x71\x00\x00\x00\x00\x00\x00\x00\x71\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x5e\x00\x00\x00\x00\x00\x00\x00\x2c\x00\x00\x00\x00\x00\x00\x00\x73\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
 
 happyGotoOffsets :: HappyAddr
-happyGotoOffsets = HappyA# "\x12\x00\x61\x00\x0b\x00\x00\x00\x00\x00\x63\x00\x6b\x00\x00\x00\x00\x00\x38\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x66\x00\x6d\x00\x6f\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x71\x00\x00\x00\x00\x00\x00\x00\x00\x00\x64\x00\x73\x00\x00\x00\x3b\x00\x00\x00\x00\x00\x00\x00\x4b\x00\x00\x00\x74\x00\x00\x00\x76\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x77\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x72\x00\x75\x00\x00\x00\x00\x00\x00\x00\x00\x00\x39\x00\x00\x00\x00\x00\x00\x00\x00\x00\x1a\x00\x00\x00\x31\x00\x00\x00\x36\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x78\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
-
-happyAdjustOffset :: Happy_GHC_Exts.Int# -> Happy_GHC_Exts.Int#
-happyAdjustOffset off = off
+happyGotoOffsets = HappyA# "\x0c\x00\x00\x00\x63\x00\x00\x00\x2a\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x64\x00\x00\x00\x6d\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x3b\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x66\x00\x00\x00\x68\x00\x00\x00\x6e\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x72\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x74\x00\x00\x00\x76\x00\x00\x00\x00\x00\x00\x00\x3d\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x4d\x00\x00\x00\x00\x00\x00\x00\x79\x00\x00\x00\x00\x00\x00\x00\x75\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x78\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0d\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x7a\x00\x00\x00\x77\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x2b\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x33\x00\x00\x00\x00\x00\x00\x00\x38\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x7f\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
 
 happyDefActions :: HappyAddr
-happyDefActions = HappyA# "\xc8\xff\x00\x00\x00\x00\xc9\xff\x00\x00\xc8\xff\x00\x00\xe3\xff\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xde\xff\x00\x00\xca\xff\xca\xff\xca\xff\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xd2\xff\x00\x00\xd3\xff\xd4\xff\xd5\xff\xd7\xff\xca\xff\xd6\xff\xd8\xff\xdc\xff\x00\x00\xcf\xff\xcf\xff\xe1\xff\xcd\xff\x00\x00\xe2\xff\xe4\xff\x00\x00\xfe\xff\xfd\xff\xfb\xff\xf6\xff\xcc\xff\xce\xff\xe0\xff\xd0\xff\xdf\xff\xdd\xff\xdb\xff\xcb\xff\xd1\xff\xda\xff\x00\x00\x00\x00\xfc\xff\x00\x00\xf5\xff\xec\xff\x00\x00\xd9\xff\x00\x00\xf8\xff\xf2\xff\xeb\xff\xe5\xff\xed\xff\xef\xff\xf7\xff\x00\x00\xf4\xff\x00\x00\xea\xff\x00\x00\x00\x00\xe6\xff\xec\xff\x00\x00\xec\xff\xfa\xff\xec\xff\xf3\xff\xe7\xff\xf0\xff\xe9\xff\x00\x00\xee\xff\x00\x00\xf1\xff\xf9\xff\xe8\xff"#
+happyDefActions = HappyA# "\xc7\xff\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\xc8\xff\xff\xff\x00\x00\x00\x00\xc7\xff\xff\xff\x00\x00\x00\x00\xe3\xff\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xde\xff\xff\xff\x00\x00\x00\x00\xc9\xff\xff\xff\xc9\xff\xff\xff\xc9\xff\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xd2\xff\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\xd1\xff\xff\xff\x00\x00\x00\x00\xd3\xff\xff\xff\xd4\xff\xff\xff\xd5\xff\xff\xff\xd7\xff\xff\xff\xc9\xff\xff\xff\xd6\xff\xff\xff\xd8\xff\xff\xff\xdc\xff\xff\xff\x00\x00\x00\x00\xce\xff\xff\xff\xce\xff\xff\xff\xe1\xff\xff\xff\xcc\xff\xff\xff\x00\x00\x00\x00\xe2\xff\xff\xff\xe4\xff\xff\xff\x00\x00\x00\x00\xfe\xff\xff\xff\xfd\xff\xff\xff\xfb\xff\xff\xff\xf6\xff\xff\xff\xcb\xff\xff\xff\xcd\xff\xff\xff\xe0\xff\xff\xff\xcf\xff\xff\xff\xdf\xff\xff\xff\xdd\xff\xff\xff\xdb\xff\xff\xff\xca\xff\xff\xff\xd0\xff\xff\xff\xda\xff\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\xfc\xff\xff\xff\x00\x00\x00\x00\xf5\xff\xff\xff\xec\xff\xff\xff\x00\x00\x00\x00\xd9\xff\xff\xff\x00\x00\x00\x00\xf8\xff\xff\xff\xf2\xff\xff\xff\xeb\xff\xff\xff\xe5\xff\xff\xff\xed\xff\xff\xff\xef\xff\xff\xff\xf7\xff\xff\xff\x00\x00\x00\x00\xf4\xff\xff\xff\x00\x00\x00\x00\xea\xff\xff\xff\x00\x00\x00\x00\x00\x00\x00\x00\xe6\xff\xff\xff\xec\xff\xff\xff\x00\x00\x00\x00\xec\xff\xff\xff\xfa\xff\xff\xff\xec\xff\xff\xff\xf3\xff\xff\xff\xe7\xff\xff\xff\xf0\xff\xff\xff\xe9\xff\xff\xff\x00\x00\x00\x00\xee\xff\xff\xff\x00\x00\x00\x00\xf1\xff\xff\xff\xf9\xff\xff\xff\xe8\xff\xff\xff"#
 
 happyCheck :: HappyAddr
-happyCheck = HappyA# "\xff\xff\x02\x00\x03\x00\x04\x00\x05\x00\x06\x00\x07\x00\x08\x00\x09\x00\x0a\x00\x0b\x00\x01\x00\x01\x00\x0e\x00\x0f\x00\x10\x00\x11\x00\x12\x00\x00\x00\x15\x00\x13\x00\x17\x00\x1d\x00\x18\x00\x0d\x00\x0e\x00\x06\x00\x07\x00\x08\x00\x09\x00\x0a\x00\x15\x00\x06\x00\x07\x00\x08\x00\x09\x00\x0a\x00\x13\x00\x02\x00\x03\x00\x04\x00\x05\x00\x06\x00\x07\x00\x08\x00\x09\x00\x0a\x00\x0b\x00\x1b\x00\x1c\x00\x0e\x00\x0f\x00\x10\x00\x11\x00\x12\x00\x06\x00\x07\x00\x08\x00\x09\x00\x0a\x00\x06\x00\x07\x00\x08\x00\x09\x00\x0a\x00\x08\x00\x1b\x00\x1c\x00\x0b\x00\x13\x00\x0c\x00\x0d\x00\x10\x00\x11\x00\x13\x00\x10\x00\x11\x00\x02\x00\x03\x00\x01\x00\x01\x00\x01\x00\x13\x00\x13\x00\x01\x00\x14\x00\x13\x00\x01\x00\x01\x00\x13\x00\x13\x00\x01\x00\x13\x00\x13\x00\x01\x00\x01\x00\x13\x00\x01\x00\x1a\x00\x01\x00\x13\x00\x13\x00\x01\x00\x13\x00\x01\x00\x01\x00\x01\x00\x01\x00\x13\x00\x01\x00\x19\x00\x01\x00\x15\x00\x01\x00\x1a\x00\x0f\x00\x13\x00\x16\x00\x13\x00\x03\x00\x12\x00\x0e\x00\x04\x00\xff\xff\x05\x00\x08\x00\x0c\x00\x12\x00\x08\x00\x12\x00\x0f\x00\x12\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff"#
+happyCheck = HappyA# "\xff\xff\xff\xff\x02\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x05\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\x09\x00\x00\x00\x0a\x00\x00\x00\x0b\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x0e\x00\x00\x00\x0f\x00\x00\x00\x10\x00\x00\x00\x11\x00\x00\x00\x12\x00\x00\x00\x13\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\x09\x00\x00\x00\x0a\x00\x00\x00\x19\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\x09\x00\x00\x00\x0a\x00\x00\x00\x01\x00\x00\x00\x13\x00\x00\x00\x16\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x04\x00\x00\x00\x05\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\x09\x00\x00\x00\x0a\x00\x00\x00\x0b\x00\x00\x00\x01\x00\x00\x00\x1e\x00\x00\x00\x0e\x00\x00\x00\x0f\x00\x00\x00\x10\x00\x00\x00\x11\x00\x00\x00\x12\x00\x00\x00\x13\x00\x00\x00\x08\x00\x00\x00\x1c\x00\x00\x00\x1d\x00\x00\x00\x0b\x00\x00\x00\x0d\x00\x00\x00\x0e\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\x09\x00\x00\x00\x0a\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x08\x00\x00\x00\x09\x00\x00\x00\x0a\x00\x00\x00\x16\x00\x00\x00\x14\x00\x00\x00\x18\x00\x00\x00\x0c\x00\x00\x00\x0d\x00\x00\x00\x1c\x00\x00\x00\x1d\x00\x00\x00\x14\x00\x00\x00\x10\x00\x00\x00\x11\x00\x00\x00\x10\x00\x00\x00\x11\x00\x00\x00\x02\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x15\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x14\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x1b\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x1a\x00\x00\x00\x14\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x14\x00\x00\x00\x1b\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x16\x00\x00\x00\x01\x00\x00\x00\x17\x00\x00\x00\x13\x00\x00\x00\x13\x00\x00\x00\x12\x00\x00\x00\x04\x00\x00\x00\x12\x00\x00\x00\x0e\x00\x00\x00\x03\x00\x00\x00\x05\x00\x00\x00\xff\xff\xff\xff\x08\x00\x00\x00\x12\x00\x00\x00\xff\xff\xff\xff\xff\xff\xff\xff\x0f\x00\x00\x00\x12\x00\x00\x00\x0f\x00\x00\x00\x0c\x00\x00\x00\x08\x00\x00\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff"#
 
 happyTable :: HappyAddr
-happyTable = HappyA# "\x00\x00\x09\x00\x0a\x00\x0b\x00\x0c\x00\x0d\x00\x0e\x00\x0f\x00\x10\x00\x11\x00\x12\x00\x51\x00\x05\x00\x13\x00\x14\x00\x15\x00\x16\x00\x17\x00\x04\x00\x3e\x00\x04\x00\x3f\x00\xff\xff\x2a\x00\x06\x00\x07\x00\x41\x00\x42\x00\x43\x00\x44\x00\x45\x00\x52\x00\x54\x00\x42\x00\x43\x00\x44\x00\x45\x00\x02\x00\x09\x00\x0a\x00\x0b\x00\x0c\x00\x0d\x00\x0e\x00\x0f\x00\x10\x00\x11\x00\x12\x00\x48\x00\x49\x00\x13\x00\x14\x00\x15\x00\x16\x00\x17\x00\x52\x00\x42\x00\x43\x00\x44\x00\x45\x00\x5c\x00\x42\x00\x43\x00\x44\x00\x45\x00\x57\x00\x5a\x00\x5b\x00\x58\x00\x04\x00\x4e\x00\x4f\x00\x24\x00\x25\x00\x28\x00\x2f\x00\x25\x00\x2b\x00\x2c\x00\x27\x00\x24\x00\x23\x00\x22\x00\x21\x00\x1e\x00\x1c\x00\x1b\x00\x1a\x00\x19\x00\x18\x00\x37\x00\x1e\x00\x35\x00\x34\x00\x32\x00\x27\x00\x2f\x00\x2e\x00\x3a\x00\x3d\x00\x38\x00\x40\x00\x47\x00\x41\x00\x47\x00\x4a\x00\x47\x00\x56\x00\x57\x00\x47\x00\x50\x00\x47\x00\x54\x00\x47\x00\x4b\x00\x32\x00\x02\x00\x5c\x00\x2a\x00\x3a\x00\x1f\x00\x28\x00\x38\x00\x00\x00\x3b\x00\x4b\x00\x4c\x00\x1e\x00\x5d\x00\x1c\x00\x30\x00\x35\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
+happyTable = HappyA# "\x00\x00\x00\x00\x09\x00\x00\x00\x0a\x00\x00\x00\x0b\x00\x00\x00\x0c\x00\x00\x00\x0d\x00\x00\x00\x0e\x00\x00\x00\x0f\x00\x00\x00\x10\x00\x00\x00\x11\x00\x00\x00\x12\x00\x00\x00\x52\x00\x00\x00\x04\x00\x00\x00\x13\x00\x00\x00\x14\x00\x00\x00\x15\x00\x00\x00\x16\x00\x00\x00\x17\x00\x00\x00\x18\x00\x00\x00\x42\x00\x00\x00\x43\x00\x00\x00\x44\x00\x00\x00\x45\x00\x00\x00\x46\x00\x00\x00\x2b\x00\x00\x00\x55\x00\x00\x00\x43\x00\x00\x00\x44\x00\x00\x00\x45\x00\x00\x00\x46\x00\x00\x00\x28\x00\x00\x00\x02\x00\x00\x00\x53\x00\x00\x00\x09\x00\x00\x00\x0a\x00\x00\x00\x0b\x00\x00\x00\x0c\x00\x00\x00\x0d\x00\x00\x00\x0e\x00\x00\x00\x0f\x00\x00\x00\x10\x00\x00\x00\x11\x00\x00\x00\x12\x00\x00\x00\x05\x00\x00\x00\xff\xff\xff\xff\x13\x00\x00\x00\x14\x00\x00\x00\x15\x00\x00\x00\x16\x00\x00\x00\x17\x00\x00\x00\x18\x00\x00\x00\x58\x00\x00\x00\x49\x00\x00\x00\x4a\x00\x00\x00\x59\x00\x00\x00\x06\x00\x00\x00\x07\x00\x00\x00\x53\x00\x00\x00\x43\x00\x00\x00\x44\x00\x00\x00\x45\x00\x00\x00\x46\x00\x00\x00\x5d\x00\x00\x00\x43\x00\x00\x00\x44\x00\x00\x00\x45\x00\x00\x00\x46\x00\x00\x00\x3f\x00\x00\x00\x04\x00\x00\x00\x40\x00\x00\x00\x4f\x00\x00\x00\x50\x00\x00\x00\x5b\x00\x00\x00\x5c\x00\x00\x00\x04\x00\x00\x00\x25\x00\x00\x00\x26\x00\x00\x00\x30\x00\x00\x00\x26\x00\x00\x00\x2c\x00\x00\x00\x2d\x00\x00\x00\x25\x00\x00\x00\x29\x00\x00\x00\x24\x00\x00\x00\x23\x00\x00\x00\x22\x00\x00\x00\x1f\x00\x00\x00\x1d\x00\x00\x00\x1c\x00\x00\x00\x1b\x00\x00\x00\x1a\x00\x00\x00\x19\x00\x00\x00\x38\x00\x00\x00\x1f\x00\x00\x00\x36\x00\x00\x00\x35\x00\x00\x00\x33\x00\x00\x00\x28\x00\x00\x00\x30\x00\x00\x00\x2f\x00\x00\x00\x3b\x00\x00\x00\x39\x00\x00\x00\x3e\x00\x00\x00\x41\x00\x00\x00\x48\x00\x00\x00\x51\x00\x00\x00\x42\x00\x00\x00\x48\x00\x00\x00\x4b\x00\x00\x00\x48\x00\x00\x00\x58\x00\x00\x00\x4c\x00\x00\x00\x57\x00\x00\x00\x48\x00\x00\x00\x48\x00\x00\x00\x55\x00\x00\x00\x48\x00\x00\x00\x5d\x00\x00\x00\x02\x00\x00\x00\x2b\x00\x00\x00\x20\x00\x00\x00\x39\x00\x00\x00\x1f\x00\x00\x00\x29\x00\x00\x00\x3b\x00\x00\x00\x3c\x00\x00\x00\x00\x00\x00\x00\x4c\x00\x00\x00\x1d\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x33\x00\x00\x00\x36\x00\x00\x00\x31\x00\x00\x00\x4d\x00\x00\x00\x5e\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"#
 
-happyReduceArr = Happy_Data_Array.array (1, 55) [
+happyReduceArr = Happy_Data_Array.array (1, 56) [
         (1 , happyReduce_1),
         (2 , happyReduce_2),
         (3 , happyReduce_3),
@@ -262,9 +274,9 @@ happyReduceArr = Happy_Data_Array.array (1, 55) [
         (52 , happyReduce_52),
         (53 , happyReduce_53),
         (54 , happyReduce_54),
-        (55 , happyReduce_55)
+        (55 , happyReduce_55),
+        (56 , happyReduce_56)
         ]
-
 
 happyReduce_1 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_1 = happySpecReduce_3  0# happyReduction_1
@@ -316,9 +328,9 @@ happyReduction_5 (happy_x_6 `HappyStk`
         happy_x_2 `HappyStk`
         happy_x_1 `HappyStk`
         happyRest)
-         = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+         = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
-        case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) ->
+        case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) -> 
         case happyOut10 happy_x_6 of { (HappyWrap10 happy_var_6) -> 
         happyIn7
                  (Rule happy_var_1 happy_var_2 happy_var_6 (Just happy_var_4)
@@ -334,9 +346,9 @@ happyReduction_6 (happy_x_7 `HappyStk`
         happy_x_2 `HappyStk`
         happy_x_1 `HappyStk`
         happyRest)
-         = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+         = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
-        case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) ->
+        case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) -> 
         case happyOut10 happy_x_7 of { (HappyWrap10 happy_var_7) -> 
         happyIn7
                  (Rule happy_var_1 happy_var_2 happy_var_7 (Just happy_var_4)
@@ -349,7 +361,7 @@ happyReduction_7 (happy_x_4 `HappyStk`
         happy_x_2 `HappyStk`
         happy_x_1 `HappyStk`
         happyRest)
-         = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+         = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
         case happyOut10 happy_x_4 of { (HappyWrap10 happy_var_4) -> 
         happyIn7
@@ -375,7 +387,7 @@ happyReduction_9  =  happyIn8
 happyReduce_10 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_10 = happySpecReduce_1  5# happyReduction_10
 happyReduction_10 happy_x_1
-         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
         happyIn9
                  ([happy_var_1]
         ); _ -> notHappyAtAll}
@@ -386,7 +398,7 @@ happyReduction_11 happy_x_3
         _
         happy_x_1
          =  case happyOut9 happy_x_1 of { (HappyWrap9 happy_var_1) -> 
-        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokId) ->
+        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokId) -> 
         happyIn9
                  (happy_var_3 : happy_var_1
         ); _ -> notHappyAtAll}}
@@ -419,7 +431,7 @@ happyReduction_14 (_ `HappyStk`
         _) _
          = happyThen ((case happyOut13 happy_x_1 of { (HappyWrap13 happy_var_1) -> 
         case happyOut16 happy_x_2 of { (HappyWrap16 happy_var_2) -> 
-        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) -> 
         ( lineP >>= \l -> return (Prod happy_var_1 happy_var_3 l happy_var_2)); _ -> notHappyAtAll}}})
         ) (\r -> happyReturn (happyIn11 r))
 
@@ -431,14 +443,14 @@ happyReduction_15 (happy_x_3 `HappyStk`
         _) _
          = happyThen ((case happyOut13 happy_x_1 of { (HappyWrap13 happy_var_1) -> 
         case happyOut16 happy_x_2 of { (HappyWrap16 happy_var_2) -> 
-        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) -> 
         ( lineP >>= \l -> return (Prod happy_var_1 happy_var_3 l happy_var_2)); _ -> notHappyAtAll}}})
         ) (\r -> happyReturn (happyIn11 r))
 
 happyReduce_16 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_16 = happySpecReduce_1  8# happyReduction_16
 happyReduction_16 happy_x_1
-         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
         happyIn12
                  (App happy_var_1 []
         ); _ -> notHappyAtAll}
@@ -450,7 +462,7 @@ happyReduction_17 (_ `HappyStk`
         _ `HappyStk`
         happy_x_1 `HappyStk`
         happyRest)
-         = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+         = case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
         case happyOut15 happy_x_3 of { (HappyWrap15 happy_var_3) -> 
         happyIn12
                  (App happy_var_1 (reverse happy_var_3)
@@ -511,7 +523,7 @@ happyReduce_24 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_24 = happySpecReduce_2  12# happyReduction_24
 happyReduction_24 happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) -> 
         happyIn16
                  (PrecId happy_var_2
         ); _ -> notHappyAtAll}
@@ -551,7 +563,7 @@ happyReduce_29 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_29 = happySpecReduce_2  14# happyReduction_29
 happyReduction_29 happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
         happyIn18
                  (TokenType happy_var_2
         ); _ -> notHappyAtAll}
@@ -570,7 +582,7 @@ happyReduce_31 = happySpecReduce_3  14# happyReduction_31
 happyReduction_31 happy_x_3
         happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) -> 
         case happyOut19 happy_x_3 of { (HappyWrap19 happy_var_3) -> 
         happyIn18
                  (TokenName happy_var_2 happy_var_3 False
@@ -581,7 +593,7 @@ happyReduce_32 = happySpecReduce_3  14# happyReduction_32
 happyReduction_32 happy_x_3
         happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) -> 
         case happyOut19 happy_x_3 of { (HappyWrap19 happy_var_3) -> 
         happyIn18
                  (TokenName happy_var_2 happy_var_3 True
@@ -599,8 +611,8 @@ happyReduce_34 = happySpecReduce_3  14# happyReduction_34
 happyReduction_34 happy_x_3
         happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
-        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
+        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) -> 
         happyIn18
                  (TokenLexer happy_var_2 happy_var_3
         ); _ -> notHappyAtAll}; _ -> notHappyAtAll}
@@ -609,7 +621,7 @@ happyReduce_35 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_35 = happySpecReduce_2  14# happyReduction_35
 happyReduction_35 happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
         happyIn18
                  (TokenMonad "()" happy_var_2 "Prelude.>>=" "Prelude.return"
         ); _ -> notHappyAtAll}
@@ -619,8 +631,8 @@ happyReduce_36 = happySpecReduce_3  14# happyReduction_36
 happyReduction_36 happy_x_3
         happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
-        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
+        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) -> 
         happyIn18
                  (TokenMonad happy_var_2 happy_var_3 "Prelude.>>=" "Prelude.return"
         ); _ -> notHappyAtAll}; _ -> notHappyAtAll}
@@ -632,12 +644,12 @@ happyReduction_37 (happy_x_4 `HappyStk`
         happy_x_2 `HappyStk`
         _ `HappyStk`
         happyRest)
-         = case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
-        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
-        case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) ->
+         = case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
+        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) -> 
+        case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) -> 
         happyIn18
                  (TokenMonad "()" happy_var_2 happy_var_3 happy_var_4
-        ); _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll} `HappyStk` happyRest
+        ) `HappyStk` happyRest; _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll}
 
 happyReduce_38 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_38 = happyReduce 5# 14# happyReduction_38
@@ -647,13 +659,13 @@ happyReduction_38 (happy_x_5 `HappyStk`
         happy_x_2 `HappyStk`
         _ `HappyStk`
         happyRest)
-         = case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
-        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
-        case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) ->
-        case happyOutTok happy_x_5 of { (TokenInfo happy_var_5 TokCodeQuote) ->
+         = case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
+        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) -> 
+        case happyOutTok happy_x_4 of { (TokenInfo happy_var_4 TokCodeQuote) -> 
+        case happyOutTok happy_x_5 of { (TokenInfo happy_var_5 TokCodeQuote) -> 
         happyIn18
                  (TokenMonad happy_var_2 happy_var_3 happy_var_4 happy_var_5
-        ); _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll} `HappyStk` happyRest
+        ) `HappyStk` happyRest; _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll}; _ -> notHappyAtAll}
 
 happyReduce_39 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_39 = happySpecReduce_2  14# happyReduction_39
@@ -686,7 +698,7 @@ happyReduce_42 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_42 = happySpecReduce_2  14# happyReduction_42
 happyReduction_42 happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenNum happy_var_2  TokNum) ->
+         =  case happyOutTok happy_x_2 of { (TokenNum happy_var_2  TokNum) -> 
         happyIn18
                  (TokenExpect happy_var_2
         ); _ -> notHappyAtAll}
@@ -695,7 +707,7 @@ happyReduce_43 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_43 = happySpecReduce_2  14# happyReduction_43
 happyReduction_43 happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
         happyIn18
                  (TokenError happy_var_2
         ); _ -> notHappyAtAll}
@@ -704,48 +716,55 @@ happyReduce_44 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> H
 happyReduce_44 = happySpecReduce_2  14# happyReduction_44
 happyReduction_44 happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) -> 
         happyIn18
                  (TokenErrorHandlerType happy_var_2
         ); _ -> notHappyAtAll}
 
 happyReduce_45 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_45 = happySpecReduce_2  14# happyReduction_45
-happyReduction_45 happy_x_2
+happyReduce_45 = happySpecReduce_1  14# happyReduction_45
+happyReduction_45 _
+         =  happyIn18
+                 (TokenComplete
+        )
+
+happyReduce_46 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_46 = happySpecReduce_2  14# happyReduction_46
+happyReduction_46 happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
         happyIn18
                  (TokenAttributetype happy_var_2
         ); _ -> notHappyAtAll}
 
-happyReduce_46 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_46 = happySpecReduce_3  14# happyReduction_46
-happyReduction_46 happy_x_3
+happyReduce_47 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_47 = happySpecReduce_3  14# happyReduction_47
+happyReduction_47 happy_x_3
         happy_x_2
         _
-         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) ->
-        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) ->
+         =  case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokId) -> 
+        case happyOutTok happy_x_3 of { (TokenInfo happy_var_3 TokCodeQuote) -> 
         happyIn18
                  (TokenAttribute happy_var_2 happy_var_3
         ); _ -> notHappyAtAll}; _ -> notHappyAtAll}
 
-happyReduce_47 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_47 = happySpecReduce_1  15# happyReduction_47
-happyReduction_47 happy_x_1
-         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+happyReduce_48 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_48 = happySpecReduce_1  15# happyReduction_48
+happyReduction_48 happy_x_1
+         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
         happyIn19
                  (Just happy_var_1
         ); _ -> notHappyAtAll}
 
-happyReduce_48 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_48 = happySpecReduce_0  15# happyReduction_48
-happyReduction_48  =  happyIn19
+happyReduce_49 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_49 = happySpecReduce_0  15# happyReduction_49
+happyReduction_49  =  happyIn19
                  (Nothing
         )
 
-happyReduce_49 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_49 = happySpecReduce_2  16# happyReduction_49
-happyReduction_49 happy_x_2
+happyReduce_50 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_50 = happySpecReduce_2  16# happyReduction_50
+happyReduction_50 happy_x_2
         happy_x_1
          =  case happyOut21 happy_x_1 of { (HappyWrap21 happy_var_1) -> 
         case happyOut20 happy_x_2 of { (HappyWrap20 happy_var_2) -> 
@@ -753,51 +772,51 @@ happyReduction_49 happy_x_2
                  (happy_var_1:happy_var_2
         )}}
 
-happyReduce_50 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_50 = happySpecReduce_1  16# happyReduction_50
-happyReduction_50 happy_x_1
+happyReduce_51 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_51 = happySpecReduce_1  16# happyReduction_51
+happyReduction_51 happy_x_1
          =  case happyOut21 happy_x_1 of { (HappyWrap21 happy_var_1) -> 
         happyIn20
                  ([happy_var_1]
         )}
 
-happyReduce_51 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_51 = happySpecReduce_2  17# happyReduction_51
-happyReduction_51 happy_x_2
+happyReduce_52 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_52 = happySpecReduce_2  17# happyReduction_52
+happyReduction_52 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
-        case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) ->
+         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
+        case happyOutTok happy_x_2 of { (TokenInfo happy_var_2 TokCodeQuote) -> 
         happyIn21
                  ((happy_var_1,happy_var_2)
         ); _ -> notHappyAtAll}; _ -> notHappyAtAll}
 
-happyReduce_52 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_52 = happySpecReduce_2  18# happyReduction_52
-happyReduction_52 happy_x_2
+happyReduce_53 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_53 = happySpecReduce_2  18# happyReduction_53
+happyReduction_53 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) ->
+         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokId) -> 
         case happyOut22 happy_x_2 of { (HappyWrap22 happy_var_2) -> 
         happyIn22
                  (happy_var_1 : happy_var_2
         )}; _ -> notHappyAtAll}
 
-happyReduce_53 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_53 = happySpecReduce_0  18# happyReduction_53
-happyReduction_53  =  happyIn22
+happyReduce_54 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_54 = happySpecReduce_0  18# happyReduction_54
+happyReduction_54  =  happyIn22
                  ([]
         )
 
-happyReduce_54 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_54 = happySpecReduce_1  19# happyReduction_54
-happyReduction_54 happy_x_1
-         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokCodeQuote) ->
+happyReduce_55 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_55 = happySpecReduce_1  19# happyReduction_55
+happyReduction_55 happy_x_1
+         =  case happyOutTok happy_x_1 of { (TokenInfo happy_var_1 TokCodeQuote) -> 
         happyIn23
                  (Just happy_var_1
         ); _ -> notHappyAtAll}
 
-happyReduce_55 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
-happyReduce_55 = happySpecReduce_0  19# happyReduction_55
-happyReduction_55  =  happyIn23
+happyReduce_56 :: () => Happy_GHC_Exts.Int# -> Token -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
+happyReduce_56 = happySpecReduce_0  19# happyReduction_56
+happyReduction_56  =  happyIn23
                  (Nothing
         )
 
@@ -805,8 +824,8 @@ happyNewToken action sts stk
         = lexTokenP(\tk -> 
         let cont i = happyDoAction i tk action sts stk in
         case tk of {
-        TokenEOF -> happyDoAction 29# tk action sts stk;
-        TokenInfo _ TokId -> cont 1#;
+        TokenEOF -> happyDoAction 30# tk action sts stk;
+        TokenInfo _happy_dollar_dollar TokId -> cont 1#;
         TokenKW      TokSpecId_TokenType -> cont 2#;
         TokenKW      TokSpecId_Token -> cont 3#;
         TokenKW      TokSpecId_Name -> cont 4#;
@@ -822,22 +841,23 @@ happyNewToken action sts stk
         TokenKW      TokSpecId_Expect -> cont 14#;
         TokenKW      TokSpecId_Error -> cont 15#;
         TokenKW      TokSpecId_ErrorHandlerType -> cont 16#;
-        TokenKW      TokSpecId_Attribute -> cont 17#;
-        TokenKW      TokSpecId_Attributetype -> cont 18#;
-        TokenInfo _ TokCodeQuote -> cont 19#;
-        TokenNum _  TokNum -> cont 20#;
-        TokenKW      TokColon -> cont 21#;
-        TokenKW      TokSemiColon -> cont 22#;
-        TokenKW      TokDoubleColon -> cont 23#;
-        TokenKW      TokDoublePercent -> cont 24#;
-        TokenKW      TokBar -> cont 25#;
-        TokenKW      TokParenL -> cont 26#;
-        TokenKW      TokParenR -> cont 27#;
-        TokenKW      TokComma -> cont 28#;
+        TokenKW      TokSpecId_TokenComplete -> cont 17#;
+        TokenKW      TokSpecId_Attribute -> cont 18#;
+        TokenKW      TokSpecId_Attributetype -> cont 19#;
+        TokenInfo _happy_dollar_dollar TokCodeQuote -> cont 20#;
+        TokenNum _happy_dollar_dollar  TokNum -> cont 21#;
+        TokenKW      TokColon -> cont 22#;
+        TokenKW      TokSemiColon -> cont 23#;
+        TokenKW      TokDoubleColon -> cont 24#;
+        TokenKW      TokDoublePercent -> cont 25#;
+        TokenKW      TokBar -> cont 26#;
+        TokenKW      TokParenL -> cont 27#;
+        TokenKW      TokParenR -> cont 28#;
+        TokenKW      TokComma -> cont 29#;
         _ -> happyError' (tk, [])
         })
 
-happyError_ explist 29# tk = happyError' (tk, explist)
+happyError_ explist 30# tk = happyError' (tk, explist)
 happyError_ explist _ tk = happyError' (tk, explist)
 
 happyThen :: () => P a -> (a -> P b) -> P b
@@ -857,7 +877,7 @@ happyThen1 = happyThen
 happyReturn1 :: () => a -> P a
 happyReturn1 = happyReturn
 happyError' :: () => ((Token), [Prelude.String]) -> P a
-happyError' tk = (\(_, _) -> happyError) tk
+happyError' tk = (\_ -> happyError) tk
 ourParser = happySomeParser where
  happySomeParser = happyThen (happyParse 0#) (\x -> happyReturn (let {(HappyWrap4 x') = happyOut4 x} in x'))
 
@@ -866,84 +886,32 @@ happySeq = happyDontSeq
 
 happyError :: P a
 happyError = failP (\l -> show l ++ ": Parse error\n")
-{-# LINE 1 "templates/GenericTemplate.hs" #-}
+#define HAPPY_COERCE 1
 -- $Id: GenericTemplate.hs,v 1.26 2005/01/14 14:47:22 simonmar Exp $
 
 
-
-
-
-
-
-
-
-
-
-
+-- Get WORDS_BIGENDIAN (if defined)
+#include "MachDeps.h"
 
 -- Do not remove this comment. Required to fix CPP parsing when using GCC and a clang-compiled alex.
-#define LT(n,m) ((Happy_GHC_Exts.tagToEnum# (n Happy_GHC_Exts.<# m)) :: Prelude.Bool)
-#define GTE(n,m) ((Happy_GHC_Exts.tagToEnum# (n Happy_GHC_Exts.>=# m)) :: Prelude.Bool)
-#define EQ(n,m) ((Happy_GHC_Exts.tagToEnum# (n Happy_GHC_Exts.==# m)) :: Prelude.Bool)
+#  define LT(n,m) ((Happy_GHC_Exts.tagToEnum# (n Happy_GHC_Exts.<# m)) :: Prelude.Bool)
+#  define GTE(n,m) ((Happy_GHC_Exts.tagToEnum# (n Happy_GHC_Exts.>=# m)) :: Prelude.Bool)
+#  define EQ(n,m) ((Happy_GHC_Exts.tagToEnum# (n Happy_GHC_Exts.==# m)) :: Prelude.Bool)
+#define PLUS(n,m) (n Happy_GHC_Exts.+# m)
+#define MINUS(n,m) (n Happy_GHC_Exts.-# m)
+#define TIMES(n,m) (n Happy_GHC_Exts.*# m)
+#define NEGATE(n) (Happy_GHC_Exts.negateInt# (n))
 
+type Happy_Int = Happy_GHC_Exts.Int#
+data Happy_IntList = HappyCons Happy_Int Happy_IntList
 
+#define ERROR_TOK 0#
 
+#  define GET_ERROR_TOKEN(x)  (case Happy_GHC_Exts.unsafeCoerce# x of { (Happy_GHC_Exts.I# err_i) -> err_i })
+#  define MK_ERROR_TOKEN(i)   (Happy_GHC_Exts.unsafeCoerce# (Happy_GHC_Exts.I# i))
+#  define MK_TOKEN(x)         (happyInTok (x))
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-data Happy_IntList = HappyCons Happy_GHC_Exts.Int# Happy_IntList
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#  define DEBUG_TRACE(s)    {- nothing -}
 
 infixr 9 `HappyStk`
 data HappyStk a = HappyStk a (HappyStk a)
@@ -959,160 +927,157 @@ happyParse start_state = happyNewToken start_state notHappyAtAll notHappyAtAll
 -- If the current token is ERROR_TOK, it means we've just accepted a partial
 -- parse (a %partial parser).  We must ignore the saved token on the top of
 -- the stack in this case.
-happyAccept 0# _ _ _ (_ `HappyStk` ans `HappyStk` _) =
+happyAccept ERROR_TOK _ _ _ (_ `HappyStk` ans `HappyStk` _) =
         happyReturn1 ans
-happyAccept j _ st _ (HappyStk ans _) = 
+happyAccept j _ st _ (HappyStk ans _) =
         (happyTcHack j (happyTcHack st)) (happyReturn1 ans)
 
 -----------------------------------------------------------------------------
 -- Arrays only: do the next action
 
+happyDoAction i tk st =
+  DEBUG_TRACE("state: " ++ show (Happy_GHC_Exts.I# st) ++
+              ",\ttoken: " ++ show (Happy_GHC_Exts.I# i) ++
+              ",\taction: ")
+  case happyDecodeAction (happyNextAction i st) of
+    HappyFail             -> DEBUG_TRACE("failing.\n")
+                             happyFail (happyExpListPerState (Happy_GHC_Exts.I# st)) i tk st
+    HappyAccept           -> DEBUG_TRACE("accept.\n")
+                             happyAccept i tk st
+    HappyReduce rule      -> DEBUG_TRACE("reduce (rule " ++ show (Happy_GHC_Exts.I# rule) ++ ")")
+                             (happyReduceArr Happy_Data_Array.! (Happy_GHC_Exts.I# rule)) i tk st
+    HappyShift  new_state -> DEBUG_TRACE("shift, enter state " ++ show (Happy_GHC_Exts.I# new_state) ++ "\n")
+                             happyShift new_state i tk st
 
+{-# INLINE happyNextAction #-}
+happyNextAction i st = case happyIndexActionTable i st of
+  Just (Happy_GHC_Exts.I# act) -> act
+  Nothing                      -> happyIndexOffAddr happyDefActions st
 
-happyDoAction i tk st
-        = {- nothing -}
-          case action of
-                0#           -> {- nothing -}
-                                     happyFail (happyExpListPerState ((Happy_GHC_Exts.I# (st)) :: Prelude.Int)) i tk st
-                -1#          -> {- nothing -}
-                                     happyAccept i tk st
-                n | LT(n,(0# :: Happy_GHC_Exts.Int#)) -> {- nothing -}
-                                                   (happyReduceArr Happy_Data_Array.! rule) i tk st
-                                                   where rule = (Happy_GHC_Exts.I# ((Happy_GHC_Exts.negateInt# ((n Happy_GHC_Exts.+# (1# :: Happy_GHC_Exts.Int#))))))
-                n                 -> {- nothing -}
-                                     happyShift new_state i tk st
-                                     where new_state = (n Happy_GHC_Exts.-# (1# :: Happy_GHC_Exts.Int#))
-   where off    = happyAdjustOffset (indexShortOffAddr happyActOffsets st)
-         off_i  = (off Happy_GHC_Exts.+# i)
-         check  = if GTE(off_i,(0# :: Happy_GHC_Exts.Int#))
-                  then EQ(indexShortOffAddr happyCheck off_i, i)
-                  else Prelude.False
-         action
-          | check     = indexShortOffAddr happyTable off_i
-          | Prelude.otherwise = indexShortOffAddr happyDefActions st
-
-
-
-
-indexShortOffAddr (HappyA# arr) off =
-        Happy_GHC_Exts.narrow16Int# i
+{-# INLINE happyIndexActionTable #-}
+happyIndexActionTable i st
+  | GTE(off, 0#), EQ(happyIndexOffAddr happyCheck off, i)
+  = Prelude.Just (Happy_GHC_Exts.I# (happyIndexOffAddr happyTable off))
+  | otherwise
+  = Prelude.Nothing
   where
-        i = Happy_GHC_Exts.word2Int# (Happy_GHC_Exts.or# (Happy_GHC_Exts.uncheckedShiftL# high 8#) low)
-        high = Happy_GHC_Exts.int2Word# (Happy_GHC_Exts.ord# (Happy_GHC_Exts.indexCharOffAddr# arr (off' Happy_GHC_Exts.+# 1#)))
-        low  = Happy_GHC_Exts.int2Word# (Happy_GHC_Exts.ord# (Happy_GHC_Exts.indexCharOffAddr# arr off'))
-        off' = off Happy_GHC_Exts.*# 2#
+    off = PLUS(happyIndexOffAddr happyActOffsets st, i)
 
+data HappyAction
+  = HappyFail
+  | HappyAccept
+  | HappyReduce Happy_Int -- rule number
+  | HappyShift Happy_Int  -- new state
 
+{-# INLINE happyDecodeAction #-}
+happyDecodeAction :: Happy_Int -> HappyAction
+happyDecodeAction  0#                        = HappyFail
+happyDecodeAction -1#                        = HappyAccept
+happyDecodeAction action | LT(action, 0#)    = HappyReduce NEGATE(PLUS(action, 1#))
+                         | otherwise         = HappyShift MINUS(action, 1#)
 
+{-# INLINE happyIndexGotoTable #-}
+happyIndexGotoTable nt st = happyIndexOffAddr happyTable off
+  where
+    off = PLUS(happyIndexOffAddr happyGotoOffsets st, nt)
 
-
+{-# INLINE happyIndexOffAddr #-}
+happyIndexOffAddr :: HappyAddr -> Happy_Int -> Happy_Int
+happyIndexOffAddr (HappyA# arr) off =
+  Happy_GHC_Exts.int32ToInt# -- qualified import because it doesn't exist on older GHC's
+#ifdef WORDS_BIGENDIAN
+  -- The CI of `alex` tests this code path
+  (Happy_GHC_Exts.word32ToInt32# (Happy_GHC_Exts.wordToWord32# (Happy_GHC_Exts.byteSwap32# (Happy_GHC_Exts.word32ToWord# (Happy_GHC_Exts.int32ToWord32#
+#endif
+  (Happy_GHC_Exts.indexInt32OffAddr# arr off)
+#ifdef WORDS_BIGENDIAN
+  )))))
+#endif
 
 readArrayBit arr bit =
-    Bits.testBit (Happy_GHC_Exts.I# (indexShortOffAddr arr ((unbox_int bit) `Happy_GHC_Exts.iShiftRA#` 4#))) (bit `Prelude.mod` 16)
+    Bits.testBit (Happy_GHC_Exts.I# (happyIndexOffAddr arr ((unbox_int bit) `Happy_GHC_Exts.iShiftRA#` 5#))) (bit `Prelude.mod` 32)
   where unbox_int (Happy_GHC_Exts.I# x) = x
 
-
-
-
-
-
 data HappyAddr = HappyA# Happy_GHC_Exts.Addr#
-
-
------------------------------------------------------------------------------
--- HappyState data type (not arrays)
-
-
-
-
-
-
-
-
-
-
-
-
 
 -----------------------------------------------------------------------------
 -- Shifting a token
 
-happyShift new_state 0# tk st sts stk@(x `HappyStk` _) =
-     let i = (case Happy_GHC_Exts.unsafeCoerce# x of { (Happy_GHC_Exts.I# (err_i)) -> err_i }) in
---     trace "shifting the error token" $
-     happyDoAction i tk new_state (HappyCons (st) (sts)) (stk)
+happyShift new_state ERROR_TOK tk st sts stk@(x `HappyStk` _) =
+     let i = GET_ERROR_TOKEN(x) in
+-- trace "shifting the error token" $
+     happyDoAction i tk new_state (HappyCons st sts) stk
 
 happyShift new_state _ tk st sts stk =
-     happyNewToken new_state (HappyCons (st) (sts)) ((happyInTok (tk))`HappyStk`stk)
+     happyNewToken new_state (HappyCons st sts) (MK_TOKEN(tk) `HappyStk` stk)
 
 -- happyReduce is specialised for the common cases.
 
-happySpecReduce_0 _ _ 0# tk st sts stk
-     = happyFail [] 0# tk st sts stk
-happySpecReduce_0 nt fn j tk st@((_)) sts stk
-     = happyGoto nt j tk st (HappyCons (st) (sts)) (fn `HappyStk` stk)
+happySpecReduce_0 _ _ ERROR_TOK tk st sts stk
+     = happyFail [] ERROR_TOK tk st sts stk
+happySpecReduce_0 nt fn j tk st sts stk
+     = happyGoto nt j tk st (HappyCons st sts) (fn `HappyStk` stk)
 
-happySpecReduce_1 _ _ 0# tk st sts stk
-     = happyFail [] 0# tk st sts stk
-happySpecReduce_1 nt fn j tk _ sts@((HappyCons (st@(_)) (_))) (v1`HappyStk`stk')
+happySpecReduce_1 _ _ ERROR_TOK tk st sts stk
+     = happyFail [] ERROR_TOK tk st sts stk
+happySpecReduce_1 nt fn j tk _ sts@(HappyCons st _) (v1 `HappyStk` stk')
      = let r = fn v1 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happySpecReduce_2 _ _ 0# tk st sts stk
-     = happyFail [] 0# tk st sts stk
-happySpecReduce_2 nt fn j tk _ (HappyCons (_) (sts@((HappyCons (st@(_)) (_))))) (v1`HappyStk`v2`HappyStk`stk')
+happySpecReduce_2 _ _ ERROR_TOK tk st sts stk
+     = happyFail [] ERROR_TOK tk st sts stk
+happySpecReduce_2 nt fn j tk _
+  (HappyCons _ sts@(HappyCons st _))
+  (v1 `HappyStk` v2 `HappyStk` stk')
      = let r = fn v1 v2 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happySpecReduce_3 _ _ 0# tk st sts stk
-     = happyFail [] 0# tk st sts stk
-happySpecReduce_3 nt fn j tk _ (HappyCons (_) ((HappyCons (_) (sts@((HappyCons (st@(_)) (_))))))) (v1`HappyStk`v2`HappyStk`v3`HappyStk`stk')
+happySpecReduce_3 _ _ ERROR_TOK tk st sts stk
+     = happyFail [] ERROR_TOK tk st sts stk
+happySpecReduce_3 nt fn j tk _
+  (HappyCons _ (HappyCons _ sts@(HappyCons st _)))
+  (v1 `HappyStk` v2 `HappyStk` v3 `HappyStk` stk')
      = let r = fn v1 v2 v3 in
        happySeq r (happyGoto nt j tk st sts (r `HappyStk` stk'))
 
-happyReduce _ _ _ 0# tk st sts stk
-     = happyFail [] 0# tk st sts stk
+happyReduce _ _ _ ERROR_TOK tk st sts stk
+     = happyFail [] ERROR_TOK tk st sts stk
 happyReduce k nt fn j tk _ sts stk
-     = case happyDrop (k Happy_GHC_Exts.-# (1# :: Happy_GHC_Exts.Int#)) sts of
-         sts1@((HappyCons (st1@(_)) (_))) ->
-                let r = fn stk in  -- it doesn't hurt to always seq here...
+     = case happyDrop MINUS(k,(1# :: Happy_Int)) sts of
+         sts1@(HappyCons st1 _) ->
+                let r = fn stk in -- it doesn't hurt to always seq here...
                 happyDoSeq r (happyGoto nt j tk st1 sts1 r)
 
-happyMonadReduce _ _ _ 0# tk st sts stk
-     = happyFail [] 0# tk st sts stk
+happyMonadReduce _ _ _ ERROR_TOK tk st sts stk
+     = happyFail [] ERROR_TOK tk st sts stk
 happyMonadReduce k nt fn j tk st sts stk =
-      case happyDrop k (HappyCons (st) (sts)) of
-        sts1@((HappyCons (st1@(_)) (_))) ->
+      case happyDrop k (HappyCons st sts) of
+        sts1@(HappyCons st1 _) ->
           let drop_stk = happyDropStk k stk in
-          happyThen1 (fn stk tk) (\r -> happyGoto nt j tk st1 sts1 (r `HappyStk` drop_stk))
+          happyThen1 (fn stk tk)
+                     (\r -> happyGoto nt j tk st1 sts1 (r `HappyStk` drop_stk))
 
-happyDrop 0# l = l
-happyDrop n (HappyCons (_) (t)) = happyDrop (n Happy_GHC_Exts.-# (1# :: Happy_GHC_Exts.Int#)) t
+happyDrop 0# l               = l
+happyDrop n  (HappyCons _ t) = happyDrop MINUS(n,(1# :: Happy_Int)) t
 
-happyDropStk 0# l = l
-happyDropStk n (_ `HappyStk` xs) = happyDropStk (n Happy_GHC_Exts.-# (1#::Happy_GHC_Exts.Int#)) xs
+happyDropStk 0# l                 = l
+happyDropStk n  (_ `HappyStk` xs) = happyDropStk MINUS(n,(1#::Happy_Int)) xs
 
 -----------------------------------------------------------------------------
 -- Moving to a new state after a reduction
 
-
-happyGoto nt j tk st = 
-   {- nothing -}
+happyGoto nt j tk st =
+   DEBUG_TRACE(", goto state " ++ show (Happy_GHC_Exts.I# new_state) ++ "\n")
    happyDoAction j tk new_state
-   where off = happyAdjustOffset (indexShortOffAddr happyGotoOffsets st)
-         off_i = (off Happy_GHC_Exts.+# nt)
-         new_state = indexShortOffAddr happyTable off_i
-
-
-
+  where new_state = happyIndexGotoTable nt st
 
 -----------------------------------------------------------------------------
 -- Error recovery (ERROR_TOK is the error token)
 
 -- parse error if we are in recovery and we fail again
-happyFail explist 0# tk _ _ (x `HappyStk` _) =
-     let i = (case Happy_GHC_Exts.unsafeCoerce# x of { (Happy_GHC_Exts.I# (err_i)) -> err_i }) in
---      trace "failing" $ 
+happyFail explist ERROR_TOK tk _ _ (x `HappyStk` _) =
+     let i = GET_ERROR_TOKEN(x) in
+--      trace "failing" $
         happyError_ explist i tk
 
 {-  We don't need state discarding for our restricted implementation of
@@ -1120,17 +1085,17 @@ happyFail explist 0# tk _ _ (x `HappyStk` _) =
     for now --SDM
 
 -- discard a state
-happyFail  ERROR_TOK tk old_st CONS(HAPPYSTATE(action),sts) 
-                                                (saved_tok `HappyStk` _ `HappyStk` stk) =
+happyFail  ERROR_TOK tk old_st (HappyCons action sts)
+                               (saved_tok `HappyStk` _ `HappyStk` stk) =
 --      trace ("discarding state, depth " ++ show (length stk))  $
-        DO_ACTION(action,ERROR_TOK,tk,sts,(saved_tok`HappyStk`stk))
+        happyDoAction ERROR_TOK tk action sts (saved_tok`HappyStk`stk)
 -}
 
 -- Enter error recovery: generate an error token,
 --                       save the old token and carry on.
-happyFail _ i tk (action) sts stk =
---      trace "entering error recovery" $
-        happyDoAction 0# tk action sts ((Happy_GHC_Exts.unsafeCoerce# (Happy_GHC_Exts.I# (i))) `HappyStk` stk)
+happyFail _ i tk action sts stk =
+-- trace "entering error recovery" $
+        happyDoAction ERROR_TOK tk action sts (MK_ERROR_TOKEN(i) `HappyStk` stk)
 
 -- Internal happy errors:
 
@@ -1140,14 +1105,12 @@ notHappyAtAll = Prelude.error "Internal Happy error\n"
 -----------------------------------------------------------------------------
 -- Hack to get the typechecker to accept our action functions
 
-
-happyTcHack :: Happy_GHC_Exts.Int# -> a -> a
+happyTcHack :: Happy_Int -> a -> a
 happyTcHack _ y = y
 {-# INLINE happyTcHack #-}
 
-
 -----------------------------------------------------------------------------
--- Seq-ing.  If the --strict flag is given, then Happy emits 
+-- Seq-ing.  If the --strict flag is given, then Happy emits
 --      happySeq = happyDoSeq
 -- otherwise it emits
 --      happySeq = happyDontSeq
@@ -1160,7 +1123,6 @@ happyDontSeq _ b = b
 -- Don't inline any functions from the template.  GHC has a nasty habit
 -- of deciding to inline happyGoto everywhere, which increases the size of
 -- the generated parser quite a bit.
-
 
 {-# NOINLINE happyDoAction #-}
 {-# NOINLINE happyTable #-}

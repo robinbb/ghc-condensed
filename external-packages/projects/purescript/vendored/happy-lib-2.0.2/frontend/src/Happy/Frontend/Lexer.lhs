@@ -50,6 +50,7 @@ The lexer.
 >       | TokSpecId_Name        -- %name
 >       | TokSpecId_Partial     -- %partial
 >       | TokSpecId_ErrorHandlerType    -- %errorhandlertype
+>       | TokSpecId_TokenComplete       -- %token.complete
 >       | TokSpecId_Lexer       -- %lexer
 >       | TokSpecId_ImportedIdentity -- %importedidentity
 >       | TokSpecId_Monad       -- %monad
@@ -115,6 +116,8 @@ followed by a special identifier.
 > lexPercent :: (Token -> Pfunc a) -> [Char] -> Int -> ParseResult a
 > lexPercent cont s = case s of
 >       '%':rest -> cont (TokenKW TokDoublePercent) rest
+>       't':'o':'k':'e':'n':'.':'c':'o':'m':'p':'l':'e':'t':'e':rest ->
+>               cont (TokenKW TokSpecId_TokenComplete) rest
 >       't':'o':'k':'e':'n':'t':'y':'p':'e':rest ->
 >               cont (TokenKW TokSpecId_TokenType) rest
 >       't':'o':'k':'e':'n':rest ->
