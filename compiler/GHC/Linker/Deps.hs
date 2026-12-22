@@ -34,8 +34,6 @@ import GHC.Unit.Finder
 import GHC.Unit.Module
 import GHC.Unit.Home.ModInfo
 
-import GHC.Iface.Errors.Types
-
 import GHC.Utils.Misc
 import qualified GHC.Unit.Home.Graph as HUG
 import GHC.Data.Maybe
@@ -53,7 +51,6 @@ data LinkDepsOpts = LinkDepsOpts
   , ldUnitEnv     :: !UnitEnv
   , ldPprOpts     :: !SDocContext                   -- ^ Rendering options for error messages
   , ldUseByteCode :: !Bool                          -- ^ Use bytecode rather than objects
-  , ldMsgOpts     :: !(DiagnosticOpts IfaceMessage) -- ^ Options for diagnostics
   , ldWays        :: !Ways                          -- ^ Enabled ways
   , ldFinderCache :: !FinderCache
   , ldFinderOpts  :: !FinderOpts
@@ -208,8 +205,6 @@ get_link_deps opts pls maybe_normal_osuf span' mods = do
                                 <> quotes (text new_file) $$ while_linking_expr
                    else return (DotO new_file ModuleObject)
               DotO file ForeignObject -> pure (DotO file ForeignObject)
-              DotA fp    -> panic ("adjust_ul DotA " ++ show fp)
-              DotDLL fp  -> panic ("adjust_ul DotDLL " ++ show fp)
               DotGBC {}  -> pure part
 
 

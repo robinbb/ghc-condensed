@@ -34,7 +34,6 @@ import GHC.Types.Unique
 import GHC.Builtin.Uniques
 import GHC.Platform.Reg.Class
 import qualified GHC.Platform.Reg.Class.Unified   as Unified
-import qualified GHC.Platform.Reg.Class.Separate  as Separate
 import qualified GHC.Platform.Reg.Class.NoVectors as NoVectors
 import GHC.Platform.ArchOS
 
@@ -99,22 +98,18 @@ classOfVirtualReg arch vr
         VirtualRegI{} ->
           case regArch of
             Unified   ->   Unified.RcInteger
-            Separate  ->  Separate.RcInteger
             NoVectors -> NoVectors.RcInteger
         VirtualRegHi{} ->
           case regArch of
             Unified   ->   Unified.RcInteger
-            Separate  ->  Separate.RcInteger
             NoVectors -> NoVectors.RcInteger
         VirtualRegD{} ->
           case regArch of
             Unified   ->   Unified.RcFloatOrVector
-            Separate  ->  Separate.RcFloat
             NoVectors -> NoVectors.RcFloat
         VirtualRegV128{} ->
           case regArch of
             Unified   ->  Unified.RcFloatOrVector
-            Separate  -> Separate.RcVector
             NoVectors -> pprPanic "classOfVirtualReg VirtualRegV128"
                            ( text "arch:" <+> text ( show arch ) )
   where

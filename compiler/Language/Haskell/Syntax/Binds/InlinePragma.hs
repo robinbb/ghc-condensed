@@ -56,7 +56,6 @@ data InlinePragma pass                      -- Note [InlinePragma]
                                             -- See Note [inl_inline and inl_act]
       , inl_rule   :: !RuleMatchInfo        -- Should the function be treated like a constructor?
     }
-  | XInlinePragma !(XXInlinePragma pass)
 
 deriving instance ( Eq (XXActivation pass)
                   , Eq (XInlinePragma pass)
@@ -66,7 +65,6 @@ instance ( NFData (XInlinePragma p)
          , NFData (XXInlinePragma p)
          , NFData (XXActivation p)) => NFData (InlinePragma p) where
   rnf (InlinePragma x a b c) = rnf x `seq` rnf a `seq` rnf b `seq` rnf c
-  rnf (XInlinePragma x) = rnf x
 
 -- | Inline Specification
 data InlineSpec -- What the user's INLINE pragma looked like
@@ -252,7 +250,6 @@ isOpaquePragma = queryInlineSpec $ \case
   _      -> False
 
 queryInlineSpec :: (InlineSpec -> Bool) -> InlinePragma p -> Bool
-queryInlineSpec _ (XInlinePragma _) = False
 queryInlineSpec f (InlinePragma { inl_inline = line }) = f line
 
 -- | Compilation phase number, as can be written by users in INLINE pragmas,

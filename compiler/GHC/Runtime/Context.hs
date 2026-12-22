@@ -330,9 +330,6 @@ data InteractiveContext
              -- ^ The function that is used for printing results
              -- of expressions in ghci and -e mode.
 
-         ic_cwd :: Maybe FilePath,
-             -- ^ virtual CWD of the program
-
          ic_plugins :: !Plugins
              -- ^ Cache of loaded plugins. We store them here to avoid having to
              -- load them every time we switch to the interactive context.
@@ -369,7 +366,6 @@ emptyInteractiveContext dflags
        ic_int_print  = ExactOcc printIdOcc,   -- System.IO.print by default
        ic_default    = emptyDefaultEnv,
        ic_resume     = [],
-       ic_cwd        = Nothing,
        ic_plugins    = emptyPlugins
        }
 

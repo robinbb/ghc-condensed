@@ -175,7 +175,7 @@ assignClosure t Closure{..} = BlockStat
       Nothing -> mempty
       Just cc -> closureCC t |= cc
 
-data CopyCC = CopyCC | DontCopyCC
+data CopyCC = DontCopyCC
 
 copyClosure :: CopyCC -> JStgExpr -> JStgExpr -> JStgStat
 copyClosure copy_cc t s = BlockStat
@@ -185,7 +185,6 @@ copyClosure copy_cc t s = BlockStat
   , closureMeta   t |= closureMeta   s
   ] <> case copy_cc of
       DontCopyCC -> mempty
-      CopyCC     -> closureCC t |= closureCC s
 
 mkClosure :: JStgExpr -> [JStgExpr] -> JStgExpr -> Maybe JStgExpr -> Closure
 mkClosure info fields meta cc = Closure

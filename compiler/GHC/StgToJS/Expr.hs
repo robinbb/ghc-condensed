@@ -1032,7 +1032,6 @@ allVars (ValExpr v) = case v of
   (JInt {})  -> []
   (JDouble {}) -> []
   (JStr {}) -> []
-  (JRegEx {}) -> []
   (JBool {}) -> []
   (JFunc is _s) -> is
 allVars (InfixExpr _op lh rh) = allVars lh ++ allVars rh

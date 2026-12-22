@@ -192,13 +192,11 @@ data RecompReason
   | ModuleRemoved (UnitId, ModuleName)
   | ModuleAdded (UnitId, ModuleName)
   | ModuleChangedRaw ModuleName
-  | ModuleChangedIface ModuleName
   | ModuleChangedBytecode ModuleName
   | FileChanged FilePath
   | DirChanged FilePath
   | CustomReason String
   | FlagsChanged
-  | LinkFlagsChanged
   | OptimFlagsChanged
   | HpcFlagsChanged
   | MissingBytecode
@@ -227,7 +225,6 @@ instance Outputable RecompReason where
     SigsMergeChanged         -> text "Signatures to merge in changed"
     ModuleChanged m          -> ppr m <+> text "changed"
     ModuleChangedRaw m       -> ppr m <+> text "changed (raw)"
-    ModuleChangedIface m     -> ppr m <+> text "changed (interface)"
     ModuleChangedBytecode m     -> ppr m <+> text "changed (bytecode)"
     ModuleRemoved (_uid, m)   -> ppr m <+> text "removed"
     ModuleAdded (_uid, m)     -> ppr m <+> text "added"
@@ -235,7 +232,6 @@ instance Outputable RecompReason where
     DirChanged dp            -> text "Contents of" <+> text dp <+> text "changed"
     CustomReason s           -> text s
     FlagsChanged             -> text "Flags changed"
-    LinkFlagsChanged         -> text "Flags changed"
     OptimFlagsChanged        -> text "Optimisation flags changed"
     HpcFlagsChanged          -> text "HPC flags changed"
     MissingBytecode          -> text "Missing bytecode"
@@ -284,7 +280,7 @@ checkOldIface hsc_env mod_summary maybe_iface
             "Checking old interface for " ++
               (showPpr dflags $ ms_mod mod_summary) ++
               " (use -ddump-hi-diffs for more details)"
-        initIfaceCheck (text "checkOldIface") hsc_env $
+        initIfaceCheck hsc_env $
             check_old_iface hsc_env mod_summary maybe_iface
 
 check_old_iface

@@ -39,7 +39,6 @@ addCallerCostCentres guts = do
   let env :: Env
       env = Env
         { thisModule = mg_module guts
-        , ccState = newCostCentreState
         , countEntries = gopt Opt_ProfCountEntries dflags
         , revParents = []
         , filters = filters
@@ -98,7 +97,6 @@ getCCIndex' name = state (getCCIndex name)
 data Env = Env
   { thisModule  :: Module
   , countEntries :: !Bool
-  , ccState     :: CostCentreState
   , revParents  :: [Id]
   , filters     :: [CallerCcFilter]
   }

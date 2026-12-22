@@ -30,8 +30,6 @@ instance Outputable RegClass where
 data RegArch
   -- | Floating-point and vector registers are unified (e.g. X86, AArch64).
   = Unified
-  -- | Floating-point and vector registers are separate (e.g. RISC-V).
-  | Separate
   -- | No vector registers.
   | NoVectors
   deriving ( Eq, Ord, Show )

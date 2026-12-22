@@ -10,7 +10,6 @@ import GHC.Prelude
 import GHC.Platform.Reg
 import GHC.Platform.Reg.Class
 import qualified GHC.Platform.Reg.Class.Unified   as Unified
-import qualified GHC.Platform.Reg.Class.Separate  as Separate
 import qualified GHC.Platform.Reg.Class.NoVectors as NoVectors
 
 import GHC.CmmToAsm.Config
@@ -92,7 +91,6 @@ allFreeRegs plat fr = foldMap (\rcls -> frGetFreeRegs rcls fr) allRegClasses
     allRegClasses =
       case registerArch (platformArch plat) of
         Unified   ->   Unified.allRegClasses
-        Separate  ->  Separate.allRegClasses
         NoVectors -> NoVectors.allRegClasses
 
 maxSpillSlots :: NCGConfig -> Int

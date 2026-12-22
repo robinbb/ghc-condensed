@@ -2056,14 +2056,12 @@ checkSkolInfoAnon sk1 sk2 = go sk1 sk2
     go (InstSkol {})        (InstSkol {})        = True
     go (MethSkol n1 d1)     (MethSkol n2 d2)     = n1==n2 && d1==d2
     go FamInstSkol          FamInstSkol          = True
-    go BracketSkol          BracketSkol          = True
     go (RuleSkol n1)        (RuleSkol n2)        = n1==n2
     go (SpecESkol n1)       (SpecESkol n2)       = n1==n2
     go (PatSkol c1 _)       (PatSkol c2 _)       = getName c1 == getName c2
        -- Too tedious to compare the HsMatchContexts
     go (UnifyForAllSkol t1) (UnifyForAllSkol t2) = t1 `tcEqType` t2
     go ReifySkol            ReifySkol            = True
-    go RuntimeUnkSkol       RuntimeUnkSkol       = True
     go (UnkSkol _)          (UnkSkol _)          = True
 
     -------- Three slightly strange special cases --------

@@ -161,12 +161,8 @@ wasmHeader = unsafePerformIO $ B.unsafePackAddressLen 4 "\0asm"#
 
 -- | A HS object file
 data Object = Object
-  { objModuleName    :: !ModuleName
-    -- ^ name of the module
-  , objHandle        :: !ReadBinHandle
+  { objHandle        :: !ReadBinHandle
     -- ^ BinHandle that can be used to read the ObjBlocks
-  , objPayloadOffset :: !(Bin ObjBlock)
-    -- ^ Offset of the payload (units)
   , objBlockInfo     :: !BlockInfo
     -- ^ Information about blocks
   , objIndex         :: !Index
@@ -204,13 +200,11 @@ instance Outputable BlockInfo where
 data BlockLocation
   = ObjectFile  FilePath       -- ^ In an object file at path
   | ArchiveFile FilePath       -- ^ In a Ar file at path
-  | InMemory    String Object  -- ^ In memory
 
 instance Outputable BlockLocation where
   ppr = \case
     ObjectFile fp  -> hsep [text "ObjectFile", text fp]
     ArchiveFile fp -> hsep [text "ArchiveFile", text fp]
-    InMemory s o   -> hsep [text "InMemory", text s, ppr (objModuleName o)]
 
 -- | A @BlockRef@ is a pair of a module and the index of the block in the
 -- object file
@@ -334,20 +328,17 @@ getObjectHeader bh = do
 
 
 -- | Parse object body. Must be called after a successful getObjectHeader
-getObjectBody :: ReadBinHandle -> ModuleName -> IO Object
-getObjectBody bh0 mod_name = do
+getObjectBody :: ReadBinHandle -> IO Object
+getObjectBody bh0 = do
   -- Read the string table
   dict <- forwardGet bh0 (getDictionary bh0)
   let bh = setReaderUserData bh0 $ newReadState (panic "No name allowed") (getDictFastString dict)
 
   block_info  <- get bh
   idx         <- forwardGet bh (get bh)
-  payload_pos <- tellBinReader bh
 
   pure $ Object
-    { objModuleName    = mod_name
-    , objHandle        = bh
-    , objPayloadOffset = payload_pos
+    { objHandle        = bh
     , objBlockInfo     = block_info
     , objIndex         = idx
     }
@@ -357,7 +348,7 @@ getObject :: ReadBinHandle -> IO (Maybe Object)
 getObject bh = do
   getObjectHeader bh >>= \case
     Left _err      -> pure Nothing
-    Right mod_name -> Just <$> getObjectBody bh mod_name
+    Right _        -> Just <$> getObjectBody bh
 
 -- | Read object from file
 --

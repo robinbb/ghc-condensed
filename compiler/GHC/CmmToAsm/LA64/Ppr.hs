@@ -252,7 +252,6 @@ pprDataImm _ (ImmInt i)     = int i
 pprDataImm _ (ImmInteger i) = integer i
 pprDataImm p (ImmCLbl l)    = pprAsmLabel p l
 pprDataImm p (ImmIndex l i) = pprAsmLabel p l <> char '+' <> int i
-pprDataImm _ (ImmLit s)     = ftext s
 pprDataImm _ (ImmFloat f)   = float f
 pprDataImm _ (ImmDouble d)  = double d
 
@@ -411,8 +410,6 @@ pprInstr platform instr = case instr of
   LOCATION file line' col _name
     -> line (text "\t.loc" <+> int file <+> int line' <+> int col)
   DELTA d   -> dualDoc (asmComment $ text "\tdelta = " <> int d) empty
-  NEWBLOCK _ -> panic "PprInstr: NEWBLOCK"
-  LDATA _ _ -> panic "PprInstr: NEWBLOCK"
 
   -- Pseudo Instructions -------------------------------------------------------
 
@@ -1156,11 +1153,9 @@ pprInstr platform instr = case instr of
     DBAR 0b10010: release
     DBAR 0b10000: seqcst
 -}
-        pprBarrierType Hint0 = text "0x0"
         pprBarrierType HintSeqcst  = text "0x10"
         pprBarrierType HintRelease = text "0x12"
         pprBarrierType HintAcquire = text "0x14"
-        pprBarrierType Hint700 = text "0x700"
         floatPrecission o | isSingleOp o = text "s"
                           | isDoubleOp o = text "d"
                           | otherwise  = pprPanic "Impossible floating point precission: " (pprOp platform o)

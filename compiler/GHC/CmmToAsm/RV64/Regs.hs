@@ -3,7 +3,6 @@ module GHC.CmmToAsm.RV64.Regs where
 import GHC.Cmm
 import GHC.Cmm.CLabel (CLabel)
 import GHC.CmmToAsm.Format
-import GHC.Data.FastString
 import GHC.Platform
 import GHC.Platform.Reg
 import GHC.Platform.Reg.Class
@@ -147,7 +146,6 @@ data Imm
   = ImmInt Int
   | ImmInteger Integer -- Sigh.
   | ImmCLbl CLabel -- AbstractC Label (with baggage)
-  | ImmLit FastString
   | ImmIndex CLabel Int
   | ImmFloat !Float
   | ImmDouble !Double

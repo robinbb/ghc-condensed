@@ -54,16 +54,12 @@ type SingleThreaded = Bool
 -- | LLVM ordering types for synchronization purposes. (Introduced in LLVM
 -- 3.0). Please see the LLVM documentation for a better description.
 data LlvmSyncOrdering
-  -- | Some partial order of operations exists.
-  = SyncUnord
   -- | A single total order for operations at a single address exists.
-  | SyncMonotonic
+  = SyncMonotonic
   -- | Acquire synchronization operation.
   | SyncAcquire
   -- | Release synchronization operation.
   | SyncRelease
-  -- | Acquire + Release synchronization operation.
-  | SyncAcqRel
   -- | Full sequential Consistency operation.
   | SyncSeqCst
   deriving (Show, Eq)
@@ -78,10 +74,6 @@ data LlvmAtomicOp
   | LAO_Nand
   | LAO_Or
   | LAO_Xor
-  | LAO_Max
-  | LAO_Min
-  | LAO_Umax
-  | LAO_Umin
   deriving (Show, Eq)
 
 -- | Llvm Statements
@@ -110,18 +102,6 @@ data LlvmStatement
       * targetFalse: label to branch to if cond is false
   -}
   | BranchIf LlvmVar LlvmVar LlvmVar
-
-  {- |
-    Comment
-    Plain comment.
-  -}
-  | Comment [LMString]
-
-  {- |
-    Set a label on this position.
-      * name: Identifier of this label, unique for this module
-  -}
-  | MkLabel LlvmBlockId
 
   {- |
     Store variable value in pointer ptr. If value is of type t then ptr must
@@ -221,13 +201,6 @@ data LlvmExpression
   | Shuffle LlvmVar LlvmVar [Int]
 
   {- |
-    Allocate amount * sizeof(tp) bytes on the heap
-      * tp:     LlvmType to reserve room for
-      * amount: The nr of tp's which must be allocated
-  -}
-  | Malloc LlvmType Int
-
-  {- |
     Load the value at location ptr
   -}
   | Load LlvmVar LMAlign
@@ -286,40 +259,6 @@ data LlvmExpression
                    NoUnwind, ReadOnly and ReadNone are valid here.
   -}
   | Call LlvmCallType LlvmVar [LlvmVar] [LlvmFuncAttr]
-
-  {- |
-    Call a function as above but potentially taking metadata as arguments.
-      * tailJumps: CallType to signal if the function should be tail called
-      * fnptrval:  An LLVM value containing a pointer to a function to be
-                   invoked. Can be indirect. Should be LMFunction type.
-      * args:      Arguments that may include metadata.
-      * attrs:     A list of function attributes for the call. Only NoReturn,
-                   NoUnwind, ReadOnly and ReadNone are valid here.
-  -}
-  | CallM LlvmCallType LlvmVar [MetaExpr] [LlvmFuncAttr]
-
-  {- |
-    Merge variables from different basic blocks which are predecessors of this
-    basic block in a new variable of type tp.
-      * tp:         type of the merged variable, must match the types of the
-                    predecessor variables.
-      * predecessors: A list of variables and the basic block that they originate
-                      from.
-  -}
-  | Phi LlvmType [(LlvmVar,LlvmVar)]
-
-  {- |
-    Inline assembly expression. Syntax is very similar to the style used by GCC.
-      * assembly:    Actual inline assembly code.
-      * constraints: Operand constraints.
-      * return ty:   Return type of function.
-      * vars:        Any variables involved in the assembly code.
-      * sideeffect:  Does the expression have side effects not visible from the
-                     constraints list.
-      * alignstack:  Should the stack be conservatively aligned before this
-                     expression is executed.
-  -}
-  | Asm LMString LMString LlvmType [LlvmVar] Bool Bool
 
   {- |
     A LLVM expression with metadata attached to it.

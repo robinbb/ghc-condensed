@@ -230,9 +230,7 @@ instance Binary BinData where
 -- Additionally, the byte array slice can be put into a 'WriteBinHandle' without extra
 -- conversions via 'putFullBinData'.
 data FullBinData = FullBinData
-  { fbd_readerUserData :: ReaderUserData
-  -- ^ 'ReaderUserData' that can be used to resume reading.
-  , fbd_off_s :: {-# UNPACK #-} !Int
+  { fbd_off_s :: {-# UNPACK #-} !Int
   -- ^ start offset
   , fbd_off_e :: {-# UNPACK #-} !Int
   -- ^ end offset
@@ -243,15 +241,15 @@ data FullBinData = FullBinData
 
 -- Equality and Ord assume that two distinct buffers are different, even if they compare the same things.
 instance Eq FullBinData where
-  (FullBinData _ b c d e) == (FullBinData _ b1 c1 d1 e1) = b == b1 && c == c1 && d == d1 && e == e1
+  (FullBinData b c d e) == (FullBinData b1 c1 d1 e1) = b == b1 && c == c1 && d == d1 && e == e1
 
 instance Ord FullBinData where
-  compare (FullBinData _ b c d e) (FullBinData _ b1 c1 d1 e1) =
+  compare (FullBinData b c d e) (FullBinData b1 c1 d1 e1) =
     compare b b1 `mappend` compare c c1 `mappend` compare d d1 `mappend` compare e e1
 
 -- | Write the 'FullBinData' slice into the 'WriteBinHandle'.
 putFullBinData :: WriteBinHandle -> FullBinData -> IO ()
-putFullBinData bh (FullBinData _ o1 o2 _sz ba) = do
+putFullBinData bh (FullBinData o1 o2 _sz ba) = do
   let sz = o2 - o1
   putPrim bh sz $ \dest ->
     unsafeWithForeignPtr (ba `plusForeignPtr` o1) $ \orig ->
@@ -262,9 +260,9 @@ putFullBinData bh (FullBinData _ o1 o2 _sz ba) = do
 -- 'FullBinData' stores a slice starting from the 'Bin a' location to the current
 -- offset of the 'ReadBinHandle'.
 freezeBinHandle :: ReadBinHandle -> Bin a -> IO FullBinData
-freezeBinHandle (ReadBinMem user_data ixr sz binr) (BinPtr start) = do
+freezeBinHandle (ReadBinMem _ ixr sz binr) (BinPtr start) = do
   ix <- readFastMutInt ixr
-  pure (FullBinData user_data start ix sz binr)
+  pure (FullBinData start ix sz binr)
 
 
 ---------------------------------------------------------------

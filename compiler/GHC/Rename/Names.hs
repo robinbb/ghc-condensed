@@ -416,7 +416,6 @@ rnImportDecl this_mod
             return (Nothing, ImpUserDependOnly, emptyGlobalRdrEnv, emptyGlobalRdrEnv)
           UserWrittenImport     -> filter_imports
           ImplicitPreludeImport -> filter_imports
-          PluginImport          -> filter_imports
 
       let is_hiding | Just (EverythingBut,_) <- imp_details = True
                     | otherwise                             = False

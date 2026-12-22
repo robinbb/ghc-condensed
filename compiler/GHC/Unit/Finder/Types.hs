@@ -14,7 +14,6 @@ import GHC.Fingerprint
 import GHC.Platform.Ways
 import GHC.Unit.Env
 
-import GHC.Data.FastString
 import GHC.Types.Unique.Set
 
 data FinderCache = FinderCache { flushFinderCaches :: UnitEnv -> IO ()
@@ -95,7 +94,6 @@ data FinderOpts = FinderOpts
       -- ^ If we encounter unknown modules, should we suggest modules
       -- that have a similar name.
   , finder_workingDirectory :: Maybe OsPath
-  , finder_thisPackageName  :: Maybe FastString
   , finder_hiddenModules    :: !(UniqSet ModuleName)
   , finder_reexportedModules :: !(UniqMap ModuleName ModuleName) -- Reverse mapping, if you are looking for this name then look for this module.
   , finder_hieDir :: Maybe OsPath

@@ -510,7 +510,7 @@ abiHash strs = do
     -- MP: loadUserInterface is inefficient here since we will never find a cached
     -- interface. computeInterface is probably better.
     let get_iface modl = loadUserInterface NotBoot (text "abiHash") modl
-    ifaces <- initIfaceCheck (text "abiHash") hsc_env $ mapM get_iface mods
+    ifaces <- initIfaceCheck hsc_env $ mapM get_iface mods
 
     bh <- openBinMem (3*1024) -- just less than a block
     put_ bh hiVersion

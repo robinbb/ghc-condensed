@@ -130,9 +130,7 @@ initReadNameTable cache = do
 
 data HieFileResult
   = HieFileResult
-  { hie_file_result_version :: Integer
-  , hie_file_result_ghc_version :: ByteString
-  , hie_file_result :: HieFile
+  { hie_file_result :: HieFile
   }
 
 type HieHeader = (Integer, ByteString)
@@ -150,7 +148,7 @@ readHieFileWithVersion readVersion name_cache file = do
   if readVersion (hieVersion', ghcVersion')
   then do
     hieFile <- readHieFileContents bh0 name_cache
-    return $ Right (HieFileResult hieVersion' ghcVersion' hieFile)
+    return $ Right (HieFileResult hieFile)
   else return $ Left (hieVersion', ghcVersion')
 
 
@@ -161,7 +159,7 @@ readHieFile name_cache file = do
 
   bh0 <- readBinMem file
 
-  (readHieVersion, ghcVersion') <- readHieFileHeader file bh0
+  (readHieVersion, _) <- readHieFileHeader file bh0
 
   -- Check if the versions match
   when (readHieVersion /= hieVersion) $
@@ -172,7 +170,7 @@ readHieFile name_cache file = do
                     , "but got", show readHieVersion
                     ]
   hieFile <- readHieFileContents bh0 name_cache
-  return $ HieFileResult hieVersion ghcVersion' hieFile
+  return $ HieFileResult hieFile
 
 readBinLine :: ReadBinHandle -> IO ByteString
 readBinLine bh = BS.pack . reverse <$> loop []

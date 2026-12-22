@@ -433,7 +433,6 @@ data CtLocEnv = CtLocEnv { ctl_ctxt :: !ErrCtxtStack
                          , ctl_loc :: !RealSrcSpan
                          , ctl_bndrs :: !TcBinderStack
                          , ctl_tclvl :: !TcLevel
-                         , ctl_in_gen_code :: !Bool
                          , ctl_rdr :: !LocalRdrEnv }
 
 getCtLocEnvLoc :: CtLocEnv -> RealSrcSpan
@@ -450,9 +449,9 @@ setCtLocEnvLoc :: CtLocEnv -> SrcSpan -> CtLocEnv
 -- See Note [Error contexts in generated code]
 -- for the ctl_in_gen_code manipulation
 setCtLocEnvLoc env (RealSrcSpan loc _)
-  = env { ctl_loc = loc, ctl_in_gen_code = False }
+  = env { ctl_loc = loc }
 setCtLocEnvLoc env loc
   | isGeneratedSrcSpan loc
-  = env { ctl_in_gen_code = True }
+  = env
   | otherwise
   = env

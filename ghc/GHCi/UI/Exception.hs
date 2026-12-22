@@ -351,7 +351,6 @@ data GhciCommandMessage
   | GhciModuleError GhciModuleError
   -- others
   | GhciArgumentParseError SDoc
-  | GhciCommandNotSupportedInMultiMode
   | GhciInvalidArgumentString String
   | GhciFileNotFound String
   | GhciCommandSyntaxError String
@@ -363,13 +362,11 @@ data GhciCommandMessage
      { ghciUnknownFlag :: !String
      , ghciUnknownFlagSuggestions :: [String]
      }
-  | GhciNoSetEditor
   deriving Generic
 
 -- | Hints that may be given by a 'GhciCommandMessage'
 data GhciCommandHint
   = SuggestHelp
-  | UseSetEditor
   | SuggestOverwrite
   | DidYouMean (NonEmpty String)
 
@@ -380,8 +377,6 @@ instance Outputable GhciCommandHint where
     DidYouMean (sugg :| rest)
       | [] <- rest -> "did you mean" <+> text sugg
       | otherwise  -> "did you mean one of" <> colon <+> nest 2 (hsep (map text (sugg : rest)))
-    UseSetEditor
-      -> use "set editor"
     SuggestOverwrite
       -> use "def!" <+> "to overwrite"
     where use cmd = "Use" <+> quotes (colon <> cmd)
@@ -396,8 +391,6 @@ instance Diagnostic GhciCommandMessage where
     -- this can be improved with better/generic argument parsing
     GhciArgumentParseError ape
       -> ape
-    GhciCommandNotSupportedInMultiMode
-      -> "Command is not supported (yet) in multi-mode"
     -- In the future it would be better for toArgs to have a proper error type
     -- which could be used here and also help with reporting OPTIONS_GHC pragma errors better.
     GhciInvalidArgumentString str
@@ -416,8 +409,6 @@ instance Diagnostic GhciCommandMessage where
       -> "Unrecognised flag" <> colon <+> text flag
     GhciPromptCallError err'
       -> "Error while calling prompt function" <> colon $$ nest 2 (quotes $ text err')
-    GhciNoSetEditor
-      -> "Editor not set"
 
   -- this might change in the future when we add more GHCi diagnostics
   diagnosticReason = \case
@@ -426,8 +417,6 @@ instance Diagnostic GhciCommandMessage where
     GhciModuleError err
       -> diagnosticReason err
     GhciArgumentParseError{}
-      -> ErrorWithoutFlag
-    GhciCommandNotSupportedInMultiMode{}
       -> ErrorWithoutFlag
     GhciInvalidArgumentString{}
       -> ErrorWithoutFlag
@@ -445,8 +434,6 @@ instance Diagnostic GhciCommandMessage where
       -> ErrorWithoutFlag
     GhciUnknownFlag{}
       -> ErrorWithoutFlag
-    GhciNoSetEditor{}
-      -> ErrorWithoutFlag
 
   diagnosticHints = \case
     GhciMacroError err
@@ -454,8 +441,6 @@ instance Diagnostic GhciCommandMessage where
     GhciModuleError err
       -> diagnosticHints err
     GhciArgumentParseError{}
-      -> []
-    GhciCommandNotSupportedInMultiMode{}
       -> []
     GhciInvalidArgumentString{}
       -> []
@@ -475,8 +460,6 @@ instance Diagnostic GhciCommandMessage where
       -> case suggs of
            []   -> []
            x:xs -> [DidYouMean (x :| xs)]
-    GhciNoSetEditor{}
-      -> [UseSetEditor]
 
   diagnosticCode = \case
     GhciMacroError  err -> diagnosticCode err
@@ -501,7 +484,7 @@ type family GhciDiagnosticCode c = n | n -> c where
   GhciDiagnosticCode "GhciUnknownCommand"                 = 54713
   GhciDiagnosticCode "GhciNoLastCommandAvailable"         = 29130
   GhciDiagnosticCode "GhciUnknownFlag"                    = 15670
-  GhciDiagnosticCode "GhciNoSetEditor"                    = 34086
+  GhciDiagnosticCode "GhciNoSetEditor"                    = Outdated 34086
   GhciDiagnosticCode "GhciMacroInvalidStart"              = 64996
   GhciDiagnosticCode "GhciMacroAlreadyDefined"            = 93909
   GhciDiagnosticCode "GhciMacroNotDefined"                = 40561

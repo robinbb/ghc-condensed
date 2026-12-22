@@ -719,11 +719,6 @@ instance Diagnostic TcRnMessage where
            header = text "Fields of" <+> quotes (ppr con) <+>
                     text "not initialised" <>
                     if null fields then empty else colon
-    TcRnFieldUpdateInvalidType prs
-      -> mkSimpleDecorated $
-           hang (text "Record update for insufficiently polymorphic field"
-                   <> plural prs <> colon)
-              2 (vcat [ ppr f <+> dcolon <+> ppr ty | (f,ty) <- prs ])
     TcRnMissingStrictFields con fields
       -> mkSimpleDecorated $ vcat [header, nest 2 rest]
          where
@@ -1130,16 +1125,6 @@ instance Diagnostic TcRnMessage where
         sep [ hang (text "In the use of")
                  2 (pprDFunId pwarn_dfunid)
             , ppr pwarn_ctorig
-            , pprWarningTxtForMsg pragma_warning_msg
-         ]
-    TcRnPragmaWarning
-      { pragma_warning_info = PragmaWarningDefault{pwarn_class, pwarn_impmod}
-      , pragma_warning_msg }
-      -> mkSimpleDecorated $
-        sep [ sep [ text "In the use of class"
-                    <+> ppr pwarn_class
-                    <+> text "defaults imported from"
-                    <+> ppr pwarn_impmod <> colon ]
             , pprWarningTxtForMsg pragma_warning_msg
          ]
     TcRnPragmaWarning {pragma_warning_info, pragma_warning_msg}
@@ -2105,8 +2090,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnMissingFields{}
       -> ErrorWithoutFlag
-    TcRnFieldUpdateInvalidType{}
-      -> ErrorWithoutFlag
     TcRnMissingStrictFields{}
       -> ErrorWithoutFlag
     TcRnBadRecordUpdate{}
@@ -2729,8 +2712,6 @@ instance Diagnostic TcRnMessage where
     TcRnAmbiguousRecordUpdate{}
       -> noHints
     TcRnMissingFields{}
-      -> noHints
-    TcRnFieldUpdateInvalidType{}
       -> noHints
     TcRnMissingStrictFields{}
       -> noHints
@@ -5594,9 +5575,6 @@ pprSkols ctxt zonked_ty_vars
              , no_msg
              , prettyCallStackDoc cs
              ]
-    pp_one (RuntimeUnkSkol, tvs)
-      = hang (pprQuotedList tvs)
-           2 (is_or_are tvs "an" "unknown runtime")
     pp_one (skol_info, tvs)
       = vcat [ hang (pprQuotedList tvs)
                   2 (is_or_are tvs "a"  "rigid" <+> text "bound by")
@@ -5842,7 +5820,6 @@ inHsDocContext :: HsDocContext -> SDoc
 inHsDocContext ctxt = text "In" <+> pprHsDocContext ctxt
 
 pprHsDocContext :: HsDocContext -> SDoc
-pprHsDocContext (GenericCtx doc)      = doc
 pprHsDocContext (TypeSigCtx vs)       = text "the type signature for" <+> ppr_sig_bndrs vs
 pprHsDocContext (StandaloneKindSigCtx v)= text "the standalone kind signature for" <+> quotes (ppr v)
 pprHsDocContext PatCtx                = text "a pattern type-signature"
@@ -5970,12 +5947,9 @@ pprWrongThingSort :: WrongThingSort -> SDoc
 pprWrongThingSort =
   text . \case
     WrongThingType -> "type"
-    WrongThingDataCon -> "data constructor"
     WrongThingPatSyn -> "pattern synonym"
     WrongThingConLike -> "constructor-like thing"
     WrongThingClass -> "class"
-    WrongThingTyCon -> "type constructor"
-    WrongThingAxiom -> "axiom"
 
 pprUninferrableTyVarCtx :: UninferrableTyVarCtx -> SDoc
 pprUninferrableTyVarCtx = \case
@@ -7061,10 +7035,6 @@ pprTHSyntaxError = mkSimpleDecorated . \case
           IsSplice -> case splice_type of
             Typed   -> (text "Typed splices"  , text "untyped brackets")
             Untyped -> (text "Untyped splices", text "typed brackets")
-          IsBracket ->
-            case splice_type of
-            Typed   -> (text "Untyped brackets", text "typed splices")
-            Untyped -> (text "Typed brackets"  , text "untyped splices")
   NestedTHBrackets ->
     text "Template Haskell brackets cannot be nested" <+>
     text "(without intervening splices)"
@@ -7107,9 +7077,6 @@ pprTHReifyError = \case
 
 pprTypedTHError :: TypedTHError -> DecoratedSDoc
 pprTypedTHError = \case
-  SplicePolymorphicLocalVar ident
-    -> mkSimpleDecorated $
-         text "Can't splice the polymorphic local variable" <+> quotes (ppr ident)
   TypedTHWithPolyType ty
     -> mkSimpleDecorated $
       vcat [ text "Illegal polytype:" <+> ppr ty
@@ -7208,7 +7175,6 @@ thReifyErrorReason = \case
 
 typedTHErrorReason :: TypedTHError -> DiagnosticReason
 typedTHErrorReason = \case
-  SplicePolymorphicLocalVar {} -> ErrorWithoutFlag
   TypedTHWithPolyType {}       -> ErrorWithoutFlag
 
 spliceFailedReason :: SpliceFailReason -> DiagnosticReason
@@ -7268,7 +7234,6 @@ thReifyErrorHints = \case
 
 typedTHErrorHints :: TypedTHError -> [GhcHint]
 typedTHErrorHints = \case
-  SplicePolymorphicLocalVar {} -> noHints
   TypedTHWithPolyType {}       -> noHints
 
 spliceFailedHints :: SpliceFailReason -> [GhcHint]
@@ -7607,13 +7572,6 @@ pprHsCtxt = \case
     text "In the pattern synonym:" <+> ppr ps
   PatSynRecSelExportCtxt _ps sel ->
     text "In the pattern synonym record selector:" <+> ppr sel
-
-  SyntaxNameCtxt name orig ty loc ->
-    vcat [ text "when checking that" <+> quotes (ppr name)
-                    <+> text "(needed by a syntactic construct)"
-         , nest 2 (text "has the required type:"
-                   <+> ppr ty)
-         , nest 2 (sep [ppr orig, text "at" <+> ppr loc])]
 
   AnnCtxt ann ->
     hang (text "In the annotation:") 2 (ppr ann)

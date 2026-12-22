@@ -190,10 +190,8 @@ data ThRejectionReason
   | ThForeignLabel !CLabelString
   | ThForeignExport !(LForeignDecl GhcRn)
   | ThMinimalPragmas
-  | ThSCCPragmas
   | ThNoUserInline
   | ThExoticFormOfType !(HsType GhcRn)
-  | ThAmbiguousRecordSelectors !(HsExpr GhcRn)
   | ThMonadComprehensionSyntax !(HsExpr GhcRn)
   | ThCostCentres !(HsExpr GhcRn)
   | ThExpressionForm !(HsExpr GhcRn)

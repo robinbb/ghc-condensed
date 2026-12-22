@@ -181,8 +181,6 @@ instance Diagnostic DriverMessage where
       -> mkSimpleDecorated (text "Can't find" <+> text hsFilePath)
     DriverStaticPointersNotSupported
       -> mkSimpleDecorated (text "StaticPointers is not supported in GHCi interactive expressions.")
-    DriverBackpackModuleNotFound modname
-      -> mkSimpleDecorated (text "module" <+> ppr modname <+> text "was not found")
     DriverUserDefinedRuleIgnored (HsRule { rd_name = n })
       -> mkSimpleDecorated $
             text "Rule \"" <> ppr (unLoc n) <> text "\" ignored" $+$
@@ -337,8 +335,6 @@ instance Diagnostic DriverMessage where
       -> ErrorWithoutFlag
     DriverStaticPointersNotSupported
       -> WarningWithoutFlag
-    DriverBackpackModuleNotFound{}
-      -> ErrorWithoutFlag
     DriverUserDefinedRuleIgnored{}
       -> WarningWithoutFlag
     DriverMixedSafetyImport{}
@@ -413,8 +409,6 @@ instance Diagnostic DriverMessage where
     DriverFileNotFound{}
       -> noHints
     DriverStaticPointersNotSupported
-      -> noHints
-    DriverBackpackModuleNotFound{}
       -> noHints
     DriverUserDefinedRuleIgnored{}
       -> noHints

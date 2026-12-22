@@ -1033,16 +1033,11 @@ mkResultVar = ResultVar id
 waitResult :: ResultVar a -> MaybeT IO a
 waitResult (ResultVar f var) = MaybeT (fmap f <$> readMVar var)
 
-data BuildResult = BuildResult { _resultOrigin :: ResultOrigin
-                               , resultVar    :: ResultVar (Maybe HomeModInfo)
+data BuildResult = BuildResult { resultVar    :: ResultVar (Maybe HomeModInfo)
                                }
 
 -- The origin of this result var, useful for debugging
-data ResultOrigin = NoLoop | Loop ResultLoopOrigin deriving (Show)
-
-data ResultLoopOrigin = Initialise | Rehydrated | Finalised deriving (Show)
-
-mkBuildResult :: ResultOrigin -> ResultVar (Maybe HomeModInfo) -> BuildResult
+mkBuildResult :: ResultVar (Maybe HomeModInfo) -> BuildResult
 mkBuildResult = BuildResult
 
 
@@ -1118,7 +1113,7 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
       case plan' of
         -- If there was no cycle, then typecheckLoop is not necessary
         SingleModule m -> do
-          one_plan <- buildSingleModule Nothing NoLoop m
+          one_plan <- buildSingleModule Nothing m
           (cycle', all_plans) <- buildLoop plans
           return (cycle', one_plan : all_plans)
 
@@ -1134,10 +1129,9 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
         UnresolvedCycle ns -> return (Just ns, [])
 
     buildSingleModule :: Maybe [NodeKey]  -- Modules we need to rehydrate before compiling this module
-                      -> ResultOrigin
                       -> ModuleGraphNode          -- The node we are compiling
                       -> BuildM MakeAction
-    buildSingleModule rehydrate_nodes origin mod' = do
+    buildSingleModule rehydrate_nodes mod' = do
       !build_map <- getBuildMap
       -- 1. Get the direct dependencies of this module
       let direct_deps = mgNodeDependencies False mod'
@@ -1177,33 +1171,33 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
 
       res_var <- liftIO newEmptyMVar
       let result_var = mkResultVar res_var
-      setModulePipeline (mkNodeKey mod') (mkBuildResult origin result_var)
+      setModulePipeline (mkNodeKey mod') (mkBuildResult result_var)
       return $! (MakeAction build_action res_var)
 
 
     buildOneLoopyModule :: ModuleGraphNodeWithBootFile -> BuildM [MakeAction]
     buildOneLoopyModule (ModuleGraphNodeWithBootFile mn deps) = do
-      ma <- buildSingleModule (Just deps) (Loop Initialise) mn
+      ma <- buildSingleModule (Just deps) mn
       -- Rehydration (1) from Note [Hydrating Modules], "Loops with multiple boot files"
-      rehydrate_action <- rehydrateAction Rehydrated ((GWIB (mkNodeKey mn) IsBoot) : (map (\d -> GWIB d NotBoot) deps))
+      rehydrate_action <- rehydrateAction ((GWIB (mkNodeKey mn) IsBoot) : (map (\d -> GWIB d NotBoot) deps))
       return $ [ma, rehydrate_action]
 
 
     buildModuleLoop :: [Either ModuleGraphNode ModuleGraphNodeWithBootFile] -> BuildM [MakeAction]
     buildModuleLoop ms = do
-      build_modules <- concatMapM (either (fmap (:[]) <$> buildSingleModule Nothing (Loop Initialise)) buildOneLoopyModule) ms
+      build_modules <- concatMapM (either (fmap (:[]) <$> buildSingleModule Nothing) buildOneLoopyModule) ms
       let extract (Left mn) = GWIB (mkNodeKey mn) NotBoot
           extract (Right (ModuleGraphNodeWithBootFile mn _)) = GWIB (mkNodeKey mn) IsBoot
       let loop_mods = map extract ms
       -- Rehydration (2) from Note [Hydrating Modules], "Loops with multiple boot files"
       -- Fixes the space leak described in that note.
-      rehydrate_action <- rehydrateAction Finalised loop_mods
+      rehydrate_action <- rehydrateAction loop_mods
 
       return $ build_modules ++ [rehydrate_action]
 
     -- An action which rehydrates the given keys
-    rehydrateAction :: ResultLoopOrigin -> [GenWithIsBoot NodeKey] -> BuildM MakeAction
-    rehydrateAction origin deps = do
+    rehydrateAction :: [GenWithIsBoot NodeKey] -> BuildM MakeAction
+    rehydrateAction deps = do
       !build_map <- getBuildMap
       res_var <- liftIO newEmptyMVar
       let loop_unit :: UnitId
@@ -1233,11 +1227,11 @@ interpretBuildPlan hug mhmi_cache old_hpt plan = do
 
           update_module_pipeline (m, i) =
             case gwib_isBoot m of
-              NotBoot -> setModulePipeline (gwib_mod m) (mkBuildResult (Loop origin) (fanout i))
+              NotBoot -> setModulePipeline (gwib_mod m) (mkBuildResult (fanout i))
               IsBoot -> do
-                setModulePipeline (gwib_mod m) (mkBuildResult (Loop origin) (fanout i))
+                setModulePipeline (gwib_mod m) (mkBuildResult (fanout i))
                 -- SPECIAL: Anything outside the loop needs to see A rather than A.hs-boot
-                setModulePipeline (boot_key (gwib_mod m)) (mkBuildResult (Loop origin) (fanout i))
+                setModulePipeline (boot_key (gwib_mod m)) (mkBuildResult (fanout i))
 
       let deps_i = zip deps [0..]
       mapM_ update_module_pipeline deps_i
@@ -1702,7 +1696,7 @@ rehydrate hsc_env hmis = do
   -- modules are looked up in HPT when it is forced. If we didn't "reset" the
   -- ModDetails, modules in a loop would refer the wrong (hs-boot) definitions
   -- (as explained in Note [Rehydrating Modules]).
-  mds <- initIfaceCheck (text "rehydrate") hsc_env $
+  mds <- initIfaceCheck hsc_env $
             mapM (typecheckIface . hm_iface) hmis
   let new_mods = [ hmi{ hm_details = details }
                  | (hmi,details) <- zip hmis mds

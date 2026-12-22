@@ -952,9 +952,6 @@ extractBlocks ar_state lbi blocks = do
       obj <- readArObject ar_state mod' a
       us <- getObjectBlocks obj blocks
       pure (collectCode us)
-    InMemory _n obj -> do
-      us <- getObjectBlocks obj blocks
-      pure (collectCode us)
   where
     mod'           = bi_module (lbi_info lbi)
     newline       = BC.pack "\n"
@@ -1002,7 +999,7 @@ readArObject ar_cache mod' ar_file = do
               | mod_name /= moduleName mod'
               -> go_entries es -- not the module we're looking for
               | otherwise
-              -> getObjectBody bh mod_name -- found it
+              -> getObjectBody bh -- found it
 
   go_entries entries
 
@@ -1107,8 +1104,8 @@ loadArchiveBlockInfo ar_cache archives = do
           bh <- unsafeUnpackBinBuffer bs
           getObjectHeader bh >>= \case
             Left _         -> pure Nothing -- not a valid object entry
-            Right mod_name -> do
-              obj <- getObjectBody bh mod_name
+            Right _        -> do
+              obj <- getObjectBody bh
               let !info = objBlockInfo obj
               pure $ Just (LocatedBlockInfo (ArchiveFile ar_file) info)
 

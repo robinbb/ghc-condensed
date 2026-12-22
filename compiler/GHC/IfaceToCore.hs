@@ -507,17 +507,15 @@ typecheckIfacesForMerging mod' ifaces tc_env_vars =
 -- and want to check if the implementation fills the signature.
 --
 -- This needs to operate slightly differently than 'typecheckIface'
--- because (1) we have a 'NameShape', from the exports of the
--- implementing module, which we will use to give our top-level
--- declarations the correct 'Name's even when the implementor
--- provided them with a reexport, and (2) we have to deal with
--- DFun silliness (see Note [rnIfaceNeverExported])
-typecheckIfaceForInstantiate :: NameShape -> ModIface -> IfM lcl ModDetails
-typecheckIfaceForInstantiate nsubst iface
+-- because we have to deal with DFun silliness (see Note
+-- [rnIfaceNeverExported]). The interface was renamed with the
+-- implementing module's 'NameShape' beforehand ('tcRnModIface').
+typecheckIfaceForInstantiate :: ModIface -> IfM lcl ModDetails
+typecheckIfaceForInstantiate iface
   | let iface_mod = mi_semantic_module iface
-  = initIfaceLclWithSubst iface_mod
-                          (text "typecheckIfaceForInstantiate")
-                          (mi_boot iface) nsubst $ do
+  = initIfaceLcl iface_mod
+                 (text "typecheckIfaceForInstantiate")
+                 (mi_boot iface) $ do
     ignore_prags <- goptM Opt_IgnoreInterfacePragmas
     -- See Note [Resolving never-exported Names] in GHC.IfaceToCore
     type_env <- fixM $ \type_env ->

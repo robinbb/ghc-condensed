@@ -41,6 +41,5 @@ initInterpOpts dflags = do
     , interpFinderOpts  = initFinderOpts dflags
     , interpVerbosity = verbosity dflags
     , interpLdConfig = configureLd dflags
-    , interpCcConfig = configureCc dflags
     , interpExecutableLinkOpts = initExecutableLinkOpts dflags Dynamic
     }

@@ -318,7 +318,7 @@ compileWholeCoreBindings hsc_env type_env wcb = do
           hsc_type_env_vars =
             knotVarsFromModuleEnv (mkModuleEnv [(wcb_module, types_var)])
         }
-      initIfaceCheck (text "l") tc_env $
+      initIfaceCheck tc_env $
         typecheckWholeCoreBindings types_var wcb
 
     decode_foreign =

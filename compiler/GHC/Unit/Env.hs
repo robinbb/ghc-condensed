@@ -163,9 +163,6 @@ data UnitEnv = UnitEnv
     , ue_platform  :: !Platform
         -- ^ Platform
 
-    , ue_namever   :: !GhcNameVersion
-        -- ^ GHC name/version (used for dynamic library suffix)
-
     , ue_uic :: {-# UNPACK #-} !UnitIndexCache
         -- ^ Global index of already processed external units.
         -- Shares state over all 'UnitState's in the 'HomeUnitGraph'.
@@ -185,7 +182,7 @@ ueUI = readUnitIndex . ue_uic
 
 
 initUnitEnv :: UnitId -> HomeUnitGraph -> GhcNameVersion -> Platform -> IO UnitEnv
-initUnitEnv cur_unit hug namever platform = do
+initUnitEnv cur_unit hug _namever platform = do
   eps <- initExternalUnitCache
   uic <- initUnitIndexCache
   return $ UnitEnv
@@ -194,7 +191,6 @@ initUnitEnv cur_unit hug namever platform = do
     , ue_module_graph    = emptyMG
     , ue_current_unit    = cur_unit
     , ue_platform        = platform
-    , ue_namever         = namever
     , ue_uic      = uic
     }
 

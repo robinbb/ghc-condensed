@@ -414,12 +414,6 @@ data LinkablePart
       -- should not be adapted to the interpreter's way. Used for foreign stubs
       -- loaded from interfaces.
 
-  | DotA FilePath
-      -- ^ Static archive file (.a)
-
-  | DotDLL FilePath
-      -- ^ Dynamically linked library file (.so, .dll, .dylib)
-
   | DotGBC
       -- ^ A byte-code object, lives only in memory.
       ModuleByteCode
@@ -450,8 +444,6 @@ instance Outputable LinkablePart where
       pprSort = \case
         ModuleObject -> empty
         ForeignObject -> brackets (text "foreign")
-  ppr (DotA path)       = text "DotA" <+> text path
-  ppr (DotDLL path)     = text "DotDLL" <+> text path
   ppr (DotGBC bco)      = text "DotGBC" <+> ppr bco
 
 -- | Return true if the linkable only consists of native code (no BCO)
@@ -483,8 +475,6 @@ linkableFiles l = concatMap linkablePartNativePaths (NE.toList (linkableParts l)
 isNativeCode :: LinkablePart -> Bool
 isNativeCode = \case
   DotO {}         -> True
-  DotA {}         -> True
-  DotDLL {}       -> True
   DotGBC {}       -> False
 
 
@@ -493,16 +483,12 @@ isNativeCode = \case
 linkablePartNativePaths :: LinkablePart -> [FilePath]
 linkablePartNativePaths = \case
   DotO fn _       -> [fn]
-  DotA fn         -> [fn]
-  DotDLL fn       -> [fn]
   DotGBC {}       -> []
 
 -- | Return the paths of all object files (.o) contained in this 'LinkablePart'.
 linkablePartObjectPaths :: LinkablePart -> [FilePath]
 linkablePartObjectPaths = \case
   DotO fn _ -> [fn]
-  DotA _ -> []
-  DotDLL _ -> []
   DotGBC bco -> gbc_foreign_files bco
 
 
@@ -514,8 +500,6 @@ linkableFilter f linkable = do
 linkablePartNative :: LinkablePart -> [LinkablePart]
 linkablePartNative u = case u of
   DotO {}  -> [u]
-  DotA {} -> [u]
-  DotDLL {} -> [u]
   DotGBC bco -> [DotO f ForeignObject | f <- gbc_foreign_files bco]
 
 linkablePartByteCode :: LinkablePart -> [LinkablePart]
@@ -583,8 +567,6 @@ mkLinkableUsage lnk =
     go :: Module -> LinkablePart -> LinkablePartUsage
     go m lnkPart = case lnkPart of
       DotO fn _ -> mkFileLinkablePartUsage m fn (linkablePartObjectPaths lnkPart)
-      DotA fn -> mkFileLinkablePartUsage m fn (linkablePartObjectPaths lnkPart)
-      DotDLL fn -> mkFileLinkablePartUsage m fn (linkablePartObjectPaths lnkPart)
       DotGBC mbc -> mkByteCodeLinkablePartUsage m (gbc_hash mbc) (linkablePartObjectPaths lnkPart)
 
 mkLinkablesUsage :: [Linkable] -> [LinkableUsage]

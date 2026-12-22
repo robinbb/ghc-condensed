@@ -236,4 +236,3 @@ pprBooleanFormulaNormal = go
     go (Or _ [])    = keyword $ text "FALSE"
     go (Or _ xs)    = fsep $ intersperse vbar (map (go . unLoc) xs)
     go (Parens _ x) = parens (go $ unLoc x)
-    go (XBooleanFormula _) = text "XBooleanFormula"

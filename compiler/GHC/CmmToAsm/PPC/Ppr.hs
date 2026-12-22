@@ -249,7 +249,6 @@ pprImm platform = \case
           lo16 = fromInteger (i .&. 0xffff) :: Int16
 
    LO i              -> pprImm platform i <> text "@l"
-   HI i              -> pprImm platform i <> text "@h"
    HA (ImmInt i)     -> pprImm platform (HA (ImmInteger (toInteger i)))
    HA (ImmInteger i) -> pprImm platform (ImmInteger ha16)
         where

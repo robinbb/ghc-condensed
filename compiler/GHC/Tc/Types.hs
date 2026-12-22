@@ -384,10 +384,6 @@ data RewriteEnv
 
 data IfGblEnv
   = IfGblEnv {
-        -- Some information about where this environment came from;
-        -- useful for debugging.
-        if_doc :: SDoc,
-
         -- The type environment for the module being compiled,
         -- in case the interface refers back to it via a reference that
         -- was originally a hi-boot file.
@@ -419,8 +415,6 @@ data IfLclEnv
                 -- Where the interface came from:
                 --      .hi file, or GHCi state, or ext core
                 -- plus which bit is currently being examined
-
-        if_nsubst :: Maybe NameShape,
 
         -- This field is used to make sure "implicit" declarations
         -- (anything that cannot be exported in mi_exports) get
@@ -670,9 +664,6 @@ data TcGblEnv
         -- in the declarations for a single GHCi command.
         -- For the latter, see Note [The interactive package] in
         -- GHC.Runtime.Context
-        tcg_tr_module :: Maybe Id,   -- Id for $trModule :: GHC.Unit.Module
-                                             -- for which every module has a top-level defn
-                                             -- except in GHCi in which case we have Nothing
         tcg_binds     :: LHsBinds GhcTc,     -- Value bindings in this module
         tcg_sigs      :: NameSet,            -- ...Top-level names that *lack* a signature
         tcg_imp_specs :: [LTcSpecPrag],      -- ...SPECIALISE prags for imported Ids
@@ -691,10 +682,6 @@ data TcGblEnv
 
         tcg_self_boot :: SelfBootInfo,       -- ^ Whether this module has a
                                              -- corresponding hi-boot file
-
-        tcg_main      :: Maybe Name,         -- ^ The Name of the main
-                                             -- function, if this module is
-                                             -- the main module.
 
         tcg_safe_infer :: TcRef Bool,
         -- ^ Has the typechecker inferred this module as -XSafe (Safe Haskell)?

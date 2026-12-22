@@ -185,17 +185,13 @@ data JSState = JSState
 -- | NodeJs configuration
 data NodeJsSettings = NodeJsSettings
   { nodeProgram         :: FilePath        -- ^ location of node.js program
-  , nodePath            :: Maybe FilePath  -- ^ value of NODE_PATH environment variable (search path for Node modules; GHCJS used to provide some)
   , nodeExtraArgs       :: [String]        -- ^ extra arguments to pass to node.js
-  , nodeKeepAliveMaxMem :: Integer         -- ^ keep node.js (TH, GHCJSi) processes alive if they don't use more than this
   }
 
 defaultNodeJsSettings :: NodeJsSettings
 defaultNodeJsSettings = NodeJsSettings
   { nodeProgram         = "node"
-  , nodePath            = Nothing
   , nodeExtraArgs       = []
-  , nodeKeepAliveMaxMem = 536870912
   }
 
 

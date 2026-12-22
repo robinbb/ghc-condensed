@@ -122,11 +122,7 @@ newtype SymName = SymName FastString
   deriving (Ord) via LexicalFastString
 
 data SymVisibility
-  = -- | Not defined in the current compilation unit.
-    --
-    -- @[ undefined binding=global vis=default ]@
-    SymUndefined
-  | -- | Defined, not visible to other compilation units.
+  = -- | Defined, not visible to other compilation units.
     --
     -- @[ binding=local vis=default ]@
     SymStatic
@@ -215,9 +211,7 @@ data Signage = Signed | Unsigned
 -- can make the codegen logic work on both wasm32/wasm64 in a
 -- type-safe manner.
 data WasmInstr :: WasmType -> [WasmType] -> [WasmType] -> Type where
-  WasmComment :: String -> WasmInstr w pre pre
   WasmNop :: WasmInstr w pre pre
-  WasmDrop :: WasmInstr w (t : pre) pre
   WasmUnreachable :: WasmInstr w pre post
   WasmConst :: WasmTypeTag t -> Integer -> WasmInstr w pre (t : pre)
   WasmSymConst :: SymName -> WasmInstr w pre (w : pre)

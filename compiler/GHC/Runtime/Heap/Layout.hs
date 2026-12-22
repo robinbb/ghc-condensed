@@ -188,7 +188,6 @@ data ClosureTypeInfo
   | Fun           FunArity ArgDescr
   | Thunk
   | ThunkSelector SelectorOffset
-  | BlackHole
   | IndStatic
   deriving (Eq, Ord)
 
@@ -284,7 +283,6 @@ isConRep _                        = False
 isThunkRep :: SMRep -> Bool
 isThunkRep (HeapRep _ _ _ Thunk)           = True
 isThunkRep (HeapRep _ _ _ ThunkSelector{}) = True
-isThunkRep (HeapRep _ _ _ BlackHole)       = True
 isThunkRep (HeapRep _ _ _ IndStatic)       = True
 isThunkRep _                               = False
 
@@ -400,7 +398,6 @@ closureTypeHdrSize :: Profile -> ClosureTypeInfo -> WordOff
 closureTypeHdrSize profile ty = case ty of
                   Thunk           -> thunkHdrSize profile
                   ThunkSelector{} -> thunkHdrSize profile
-                  BlackHole       -> thunkHdrSize profile
                   IndStatic       -> thunkHdrSize profile
                   _               -> fixedHdrSizeW profile
         -- All thunks use thunkHdrSize, even if they are non-updatable.
@@ -471,7 +468,6 @@ rtsClosureType rep
 
       HeapRep True _ _ Fun{}      -> FUN_STATIC
       HeapRep True _ _ Thunk      -> THUNK_STATIC
-      HeapRep False _ _ BlackHole -> BLACKHOLE
       HeapRep False _ _ IndStatic -> IND_STATIC
 
       StackRep _ -> STACK
@@ -572,5 +568,4 @@ pprTypeInfo (ThunkSelector offset)
   = text "ThunkSel" <+> ppr offset
 
 pprTypeInfo Thunk     = text "Thunk"
-pprTypeInfo BlackHole = text "BlackHole"
 pprTypeInfo IndStatic = text "IndStatic"

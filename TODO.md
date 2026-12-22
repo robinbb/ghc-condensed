@@ -102,13 +102,6 @@ was deleted goes with it) and the corpus tiers.
   the command line (Note [The unused-package check]); GHCi, `ghc -e` and
   GHC API programs are never checked. hie-bios passes all 127 tests and its
   row is `ok`.
-- A new HIE-driven tool that finds the roots and collects the garbage:
-  reachability as weeder does it, plus what weeder misses: a data
-  constructor used only in patterns (never built, so every branch on it is
-  dead), a record field never read, a diagnostic never raised. Builders
-  outside the source (derived `Read`, `Data` and `Generic` instances,
-  Template Haskell, `Binary` decoding of interface files) count as uses.
-  Report.
 
 ## Failing tests (2026-12-16)
 
@@ -230,6 +223,22 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Done
 
+- Dead-code pass 3, an HIE garbage collector over the compiler, landed
+  2026-12-21 (`tools/dead/HieUses.hs`, `garbage.rb`,
+  `garbage-delete.rb`): a data constructor that nothing builds, with every
+  branch on it, and a record field that nothing reads; a diagnostic never
+  raised is such a constructor. Builders outside the source, measured:
+  derived `Read`, `Enum` and `Ix` build every constructor, derived
+  `Bounded` the first and the last, derived `Data` only `Role`'s (the
+  parser's one `fromConstr`), `Generic` none; the exports of `GHC` and of
+  the plugin API count as builders and readers, and the four
+  `UnknownMessage` hooks stay as API, the user's choices. Deleted in two
+  rounds, a third finding none: 142 constructors (4 by hand), 33 fields
+  with their writes, 6 declarations the first round left unreachable, the
+  module GHC.CmmToAsm.Reg.Graph.Base, and 4 diagnostic codes made
+  `Outdated`: 113 files, -1,049 +112 lines. Kept: fields read only by
+  derived instances (20) and class (b) (13 constructors), the user's
+  choices. Testsuite and tiers clean but for the shake hang.
 - Dead-code pass 2, weeder over the compiler, landed 2026-12-21
   (`tools/dead/hie.rb`, `weed.rb`, `weed-delete.rb`). Roots, the user's
   choice: `ghc`'s `main`, the exports of `GHC` and of the plugin API

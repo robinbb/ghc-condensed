@@ -251,7 +251,6 @@ pprImm _ (ImmInt i)     = int i
 pprImm _ (ImmInteger i) = integer i
 pprImm p (ImmCLbl l)    = pprAsmLabel p l
 pprImm p (ImmIndex l i) = pprAsmLabel p l <> char '+' <> int i
-pprImm _ (ImmLit s)     = ftext s
 
 -- TODO: See pprIm below for why this is a bad idea!
 pprImm _ (ImmFloat f)
@@ -305,18 +304,11 @@ pprIm platform im = case im of
 pprExt :: IsLine doc => ExtMode -> doc
 pprExt EUXTB = text "uxtb"
 pprExt EUXTH = text "uxth"
-pprExt EUXTW = text "uxtw"
-pprExt EUXTX = text "uxtx"
-pprExt ESXTB = text "sxtb"
-pprExt ESXTH = text "sxth"
-pprExt ESXTW = text "sxtw"
-pprExt ESXTX = text "sxtx"
 
 pprShift :: IsLine doc => ShiftMode -> doc
 pprShift SLSL = text "lsl"
 pprShift SLSR = text "lsr"
 pprShift SASR = text "asr"
-pprShift SROR = text "ror"
 pprShift SMSL = text "msl"
 
 pprOp :: IsLine doc => Platform -> Operand -> doc
@@ -703,7 +695,6 @@ pprBcond c = text "b." <> pprCond c
 
 pprCond :: IsLine doc => Cond -> doc
 pprCond c = case c of
-  ALWAYS -> text "al" -- Always
   EQ     -> text "eq" -- Equal
   NE     -> text "ne" -- Not Equal
 
@@ -717,18 +708,9 @@ pprCond c = case c of
   UGE    -> text "hs" -- Carry set/unsigned higher or same ; Greater than or equal, or unordered
   UGT    -> text "hi" -- Unsigned higher                   ; Greater than, or unordered
 
-  -- NEVER  -> text "nv" -- Never
-  VS     -> text "vs" -- Overflow                          ; Unordered (at least one NaN operand)
-  VC     -> text "vc" -- No overflow                       ; Not unordered
-
   -- Ordered variants.  Respecting NaN.
   OLT    -> text "mi"
   OLE    -> text "ls"
   OGE    -> text "ge"
   OGT    -> text "gt"
 
-  -- Unordered
-  UOLT   -> text "lt"
-  UOLE   -> text "le"
-  UOGE   -> text "pl"
-  UOGT   -> text "hi"

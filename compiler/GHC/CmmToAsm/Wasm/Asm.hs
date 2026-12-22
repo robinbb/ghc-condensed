@@ -239,9 +239,7 @@ asmFromAlignmentSpec Unaligned = ":p2align=0"
 
 asmTellWasmInstr :: WasmTypeTag w -> WasmInstr w pre post -> WasmAsmM ()
 asmTellWasmInstr ty_word instr = case instr of
-  WasmComment c -> asmTellLine $ stringUtf8 $ "# " <> c
   WasmNop -> mempty
-  WasmDrop -> asmTellLine "drop"
   WasmUnreachable -> asmTellLine "unreachable"
   WasmConst TagI32 i -> asmTellLine $ "i32.const " <> integerDec i
   WasmConst TagI64 i -> asmTellLine $ "i64.const " <> integerDec i

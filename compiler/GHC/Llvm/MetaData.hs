@@ -106,13 +106,6 @@ data MetaDecl
 ----------------------------------------------------------------
 data ModuleFlagBehavior
   = MFBError
-  | MFBWarning
-  | MFBRequire
-  | MFBOverride
-  | MFBAppend
-  | MFBAppendUnique
-  | MFBMax
-  | MFBMin
 
 moduleFlagBehaviorToMetaExpr :: ModuleFlagBehavior -> MetaExpr
 moduleFlagBehaviorToMetaExpr mfb =
@@ -120,13 +113,6 @@ moduleFlagBehaviorToMetaExpr mfb =
   where
     n = case mfb of
       MFBError -> 1
-      MFBWarning -> 2
-      MFBRequire -> 3
-      MFBOverride -> 4
-      MFBAppend -> 5
-      MFBAppendUnique -> 6
-      MFBMax -> 7
-      MFBMin -> 8
 
 data ModuleFlag = ModuleFlag { mfBehavior :: ModuleFlagBehavior
                              , mfName :: LMString

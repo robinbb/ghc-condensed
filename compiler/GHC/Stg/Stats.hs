@@ -41,7 +41,6 @@ data CounterType
   | PrimitiveApps
   | LetNoEscapes
   | StgCases
-  | FreeVariables
   | ConstructorBinds Bool{-True<=>top-level-}
   | ReEntrantBinds   Bool{-ditto-}
   | SingleEntryBinds Bool{-ditto-}
@@ -86,7 +85,6 @@ showStgStats prog
     s PrimitiveApps           = "PrimitiveApps              "
     s LetNoEscapes            = "LetNoEscapes               "
     s StgCases                = "StgCases                   "
-    s FreeVariables           = "FreeVariables              "
     s (ConstructorBinds True) = "ConstructorBinds_Top       "
     s (ReEntrantBinds True)   = "ReEntrantBinds_Top         "
     s (SingleEntryBinds True) = "SingleEntryBinds_Top       "

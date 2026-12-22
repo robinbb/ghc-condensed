@@ -908,9 +908,6 @@ pprInstr platform i = case i of
 -- PUSHA -> text "\tpushal"
 -- POPA  -> text "\tpopal"
 
-   NOP
-      -> line $ text "\tnop"
-
    CLTD II8
       -> line $ text "\tcbtw"
 
@@ -1324,9 +1321,7 @@ pprInstr platform i = case i of
        ]
 
    pprFMAPermutation :: FMAPermutation -> Line doc
-   pprFMAPermutation FMA132 = text "132"
    pprFMAPermutation FMA213 = text "213"
-   pprFMAPermutation FMA231 = text "231"
 
    pprOpOp :: Line doc -> Format -> Operand -> Operand -> doc
    pprOpOp name format op1 op2

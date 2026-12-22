@@ -951,7 +951,6 @@ style = Style { lineLength = 100, ribbonsPerLine = 1.5, mode = PageMode False }
 
 -- | Rendering mode.
 data Mode = PageMode { asciiSpace :: Bool }    -- ^ Normal
-          | ZigZagMode   -- ^ With zig-zag cuts
           | LeftMode     -- ^ No indentation, infinitely long lines
           | OneLineMode  -- ^ All on one line
 
@@ -992,16 +991,13 @@ fullRender OneLineMode _ _ txt end doc
 fullRender LeftMode    _ _ txt end doc
   = easyDisplay nlText first txt end (reduceDoc doc)
 
-fullRender m lineLen ribbons txt rest doc
-  = display m lineLen ribbonLen txt rest doc'
+fullRender _ lineLen ribbons txt rest doc
+  = display txt rest doc'
   where
-    doc' = best bestLineLen ribbonLen (reduceDoc doc)
+    doc' = best lineLen ribbonLen (reduceDoc doc)
 
-    bestLineLen, ribbonLen :: Int
+    ribbonLen :: Int
     ribbonLen   = round (fromIntegral lineLen / ribbons)
-    bestLineLen = case m of
-                      ZigZagMode -> maxBound
-                      _          -> lineLen
 
 easyDisplay :: TextDetails
              -> (Doc -> Doc -> Doc)
@@ -1021,30 +1017,14 @@ easyDisplay nlSpaceText choose txt end
     lay (Above {})         = error "easyDisplay Above"
     lay (Beside {})        = error "easyDisplay Beside"
 
-display :: Mode -> Int -> Int -> (TextDetails -> a -> a) -> a -> Doc -> a
-display m !page_width !ribbon_width txt end doc
-  = case page_width - ribbon_width of { gap_width ->
-    case gap_width `quot` 2 of { shift' ->
-    let
+display :: (TextDetails -> a -> a) -> a -> Doc -> a
+display txt end doc
+  = let
         lay k _            | k `seq` False = undefined
         lay k (Nest k1 p)  = lay (k + k1) p
         lay _ Empty        = end
         lay k (NilAbove p) = nlText `txt` lay k p
-        lay k (TextBeside s sl p)
-            = case m of
-                    ZigZagMode |  k >= gap_width
-                               -> nlText `txt` (
-                                  Str (replicate shift' '/') `txt` (
-                                  nlText `txt`
-                                  lay1 (k - shift') s sl p ))
-
-                               |  k < 0
-                               -> nlText `txt` (
-                                  Str (replicate shift' '\\') `txt` (
-                                  nlText `txt`
-                                  lay1 (k + shift') s sl p ))
-
-                    _ -> lay1 k s sl p
+        lay k (TextBeside s sl p) = lay1 k s sl p
         lay _ (Above {})   = error "display lay Above"
         lay _ (Beside {})  = error "display lay Beside"
         lay _ NoDoc        = error "display lay NoDoc"
@@ -1066,7 +1046,6 @@ display m !page_width !ribbon_width txt end doc
         indent !n r                = RStr n ' ' `txt` r
     in
     lay 0 doc
-    }}
 
 
 {- Note [putSpaces optimizations]

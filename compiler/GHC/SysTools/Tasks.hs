@@ -146,9 +146,7 @@ cc_filter = doFilter where
 
 -- | See the Note [Preprocessing invocations]
 data SourceCodePreprocessor
-  = SCPCpp
-    -- ^ Use the ordinary C preprocessor
-  | SCPHsCpp
+  = SCPHsCpp
     -- ^ Use the Haskell C preprocessor (don't remove C comments, don't break on names including single quotes)
   | SCPJsCpp
     -- ^ Use the JavaScript preprocessor (don't remove jsdoc and multiline comments)
@@ -197,7 +195,6 @@ runSourceCodePreprocessor logger tmpfs dflags preprocessor args =
     cAndCmmOpt dflags' =  opt_CmmP dflags' ++ cmmG0 ++ optCFiltered dflags'
     (logger_name, pgm_getter, opt_getter, readable_name)
       = case preprocessor of
-        SCPCpp -> ("cpp", pgm_cpp, opt_c, "C pre-processor")
         SCPHsCpp -> ("hs-cpp", pgm_P, opt_P, "Haskell C pre-processor")
         SCPJsCpp -> ("js-cpp", pgm_JSP, opt_JSP, "JavaScript C pre-processor")
         SCPCmmCpp -> ("cmm-cpp", pgm_CmmP, cAndCmmOpt, "C-- C pre-processor")
@@ -209,7 +206,6 @@ runSourceCodePreprocessor logger tmpfs dflags preprocessor args =
 
     runSomething'
       = case preprocessor of
-        SCPCpp -> runSomethingResponseFileCpp
         SCPHsCpp -> runSomethingFilteredOther
         SCPJsCpp -> runSomethingFilteredOther
         SCPCmmCpp -> runSomethingResponseFileCpp

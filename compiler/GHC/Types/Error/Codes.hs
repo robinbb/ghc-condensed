@@ -371,7 +371,7 @@ type family GhcDiagnosticCode c = n | n -> c where
   GhcDiagnosticCode "DriverUnexpectedSignature"                     = 66004
   GhcDiagnosticCode "DriverFileNotFound"                            = 49196
   GhcDiagnosticCode "DriverStaticPointersNotSupported"              = 77799
-  GhcDiagnosticCode "DriverBackpackModuleNotFound"                  = 19971
+  GhcDiagnosticCode "DriverBackpackModuleNotFound"                  = Outdated 19971
   GhcDiagnosticCode "DriverUserDefinedRuleIgnored"                  = 56147
   GhcDiagnosticCode "DriverMixedSafetyImport"                       = 70172
   GhcDiagnosticCode "DriverCannotLoadInterfaceFile"                 = 37141
@@ -503,7 +503,7 @@ type family GhcDiagnosticCode c = n | n -> c where
   GhcDiagnosticCode "TcRnAmbiguousFieldInUpdate"                    = Outdated 56428
   GhcDiagnosticCode "TcRnAmbiguousRecordUpdate"                     = 02256
   GhcDiagnosticCode "TcRnMissingFields"                             = 20125
-  GhcDiagnosticCode "TcRnFieldUpdateInvalidType"                    = 63055
+  GhcDiagnosticCode "TcRnFieldUpdateInvalidType"                    = Outdated 63055
   GhcDiagnosticCode "TcRnMissingStrictFields"                       = 95909
   GhcDiagnosticCode "TcRnStaticFormNotClosed"                       = 88431
   GhcDiagnosticCode "TcRnIllegalStaticExpression"                   = 23800
@@ -953,7 +953,7 @@ type family GhcDiagnosticCode c = n | n -> c where
 
   -- TH errors
   GhcDiagnosticCode "TypedTHWithPolyType"                           = 94642
-  GhcDiagnosticCode "SplicePolymorphicLocalVar"                     = 06568
+  GhcDiagnosticCode "SplicePolymorphicLocalVar"                     = Outdated 06568
   GhcDiagnosticCode "SpliceThrewException"                          = 87897
   GhcDiagnosticCode "InvalidTopDecl"                                = 52886
   GhcDiagnosticCode "NonExactName"                                  = 77923

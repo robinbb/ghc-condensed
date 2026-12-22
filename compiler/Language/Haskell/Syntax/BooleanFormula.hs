@@ -28,7 +28,6 @@ data BooleanFormula p
        | And    (XBFAnd p)    [LBooleanFormula p]
        | Or     (XBFOr p)     [LBooleanFormula p]
        | Parens (XBFParens p) (LBooleanFormula p)
-       | XBooleanFormula !(XXBooleanFormula p)
 
 class BooleanFormulaDefault p where
    bfAnnAnd :: XBFAnd p

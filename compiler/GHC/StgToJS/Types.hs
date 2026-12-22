@@ -84,8 +84,6 @@ data StgToJSConfig = StgToJSConfig
   -- flags
   { csInlinePush      :: !Bool
   , csInlineBlackhole :: !Bool
-  , csInlineLoadRegs  :: !Bool
-  , csInlineEnter     :: !Bool
   , csInlineAlloc     :: !Bool
   , csPrettyRender    :: !Bool
   , csTraceRts        :: !Bool
@@ -308,7 +306,6 @@ data LinkableUnit = LinkableUnit
   , luPseudoIdDeps :: [Unique]      -- ^ pseudo-id identifiers this unit depends on (fixme)
   , luOtherDeps    :: [OtherSymb]   -- ^ symbols not from a haskell id that this unit depends on
   , luRequired     :: Bool          -- ^ always link this unit
-  , luForeignRefs  :: [ForeignJSRef]
   }
 
 -- | one toplevel block in the object file

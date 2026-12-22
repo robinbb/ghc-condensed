@@ -11,12 +11,6 @@ data Cond
 -- ISA condition
   = EQ  -- beq
   | NE  -- bne
-  | LT  -- blt
-  | GE  -- bge
-  | LTU  -- bltu
-  | GEU  -- bgeu
-  | EQZ  -- beqz
-  | NEZ  -- bnez
 -- Extra Logical condition
   | SLT -- LT
   | SLE

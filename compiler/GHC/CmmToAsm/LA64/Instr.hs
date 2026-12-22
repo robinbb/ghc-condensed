@@ -198,8 +198,6 @@ regUsageOfInstr platform instr = case instr of
   FSQRT dst src            -> usage (regOp src, regOp dst)
   FMA _ dst src1 src2 src3 -> usage (regOp src1 ++ regOp src2 ++ regOp src3, regOp dst)
 
-  _ -> panic $ "regUsageOfInstr: " ++ instrCon instr
-
   where
         -- filtering the usage is necessary, otherwise the register
         -- allocator will try to allocate pre-defined fixed stg
@@ -382,8 +380,6 @@ patchRegsOfInstr instr env = case instr of
     FABS o1 o2          -> FABS  (patchOp o1)  (patchOp o2)
     FSQRT o1 o2         -> FSQRT  (patchOp o1)  (patchOp o2)
     FMA s o1 o2 o3 o4   -> FMA s (patchOp o1)  (patchOp o2)  (patchOp o3)  (patchOp o4)
-
-    _                   -> panic $ "patchRegsOfInstr: " ++ instrCon instr
     where
         -- TODO:
         patchOp :: Operand -> Operand
@@ -526,9 +522,7 @@ isMetaInstr instr =
     COMMENT {} -> True
     MULTILINE_COMMENT {} -> True
     LOCATION {} -> True
-    NEWBLOCK {} -> True
     DELTA {} -> True
-    LDATA {} -> True
     PUSH_STACK_FRAME -> True
     POP_STACK_FRAME -> True
     _ -> False
@@ -654,17 +648,9 @@ data Instr
     -- location pseudo-op (file, line, col, name)
     | LOCATION Int Int Int LexicalFastString
 
-    -- start a new basic block.  Useful during codegen, removed later.
-    -- Preceding instruction should be a jump, as per the invariants
-    -- for a BasicBlock (see Cmm).
-    | NEWBLOCK BlockId
-
     -- specify current stack offset for benefit of subsequent passes.
     -- This carries a BlockId so it can be used in unwinding information.
     | DELTA   Int
-
-    -- | Static data spat out during code generation.
-    | LDATA Section RawCmmStatics
 
     | PUSH_STACK_FRAME
     | POP_STACK_FRAME
@@ -783,9 +769,7 @@ data Instr
     | FMA FMASign Operand Operand Operand Operand
 
 data BarrierType
-  = Hint0
-  | Hint700
-  | HintAcquire
+  = HintAcquire
   | HintRelease
   | HintSeqcst
   deriving (Eq, Show)
@@ -797,9 +781,7 @@ instrCon i =
       MULTILINE_COMMENT{} -> "COMMENT"
       ANN{} -> "ANN"
       LOCATION{} -> "LOCATION"
-      NEWBLOCK{} -> "NEWBLOCK"
       DELTA{} -> "DELTA"
-      LDATA {} -> "LDATA"
       PUSH_STACK_FRAME{} -> "PUSH_STACK_FRAME"
       POP_STACK_FRAME{} -> "POP_STACK_FRAME"
 

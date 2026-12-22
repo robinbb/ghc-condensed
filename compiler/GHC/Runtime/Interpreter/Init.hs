@@ -41,7 +41,6 @@ data InterpOpts = InterpOpts
   , interpWays :: Ways
   , interpNameVer :: GhcNameVersion
   , interpLdConfig :: LdConfig
-  , interpCcConfig :: CcConfig
   , interpJsInterp :: FilePath
   , interpTmpDir :: TempDir
   , interpFinderOpts :: FinderOpts

@@ -214,13 +214,6 @@ data DriverMessage where
   -}
   DriverStaticPointersNotSupported :: DriverMessage
 
-  {-| DriverBackpackModuleNotFound occurs when Backpack can't find a particular module
-      during its dependency analysis.
-
-     Test cases: -
-  -}
-  DriverBackpackModuleNotFound :: !ModuleName -> DriverMessage
-
   {-| DriverUserDefinedRuleIgnored is a warning that occurs when user-defined rules
       are ignored. This typically happens when Safe Haskell.
 

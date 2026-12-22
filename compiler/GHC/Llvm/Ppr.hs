@@ -5,8 +5,6 @@
 module GHC.Llvm.Ppr (
 
     -- * Top level LLVM objects.
-    ppLlvmComments,
-    ppLlvmComment,
     ppLlvmGlobals,
     ppLlvmGlobal,
     ppLlvmAlias,
@@ -39,19 +37,6 @@ import GHC.Types.Unique
 --------------------------------------------------------------------------------
 -- * Top Level Print functions
 --------------------------------------------------------------------------------
-
-
--- | Print out a multi-line comment, can be inside a function or on its own
-ppLlvmComments :: IsDoc doc => [LMString] -> doc
-ppLlvmComments comments = lines_ $ map ppLlvmComment comments
-{-# SPECIALIZE ppLlvmComments :: [LMString] -> SDoc #-}
-{-# SPECIALIZE ppLlvmComments :: [LMString] -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
-
--- | Print out a comment, can be inside a function or on its own
-ppLlvmComment :: IsLine doc => LMString -> doc
-ppLlvmComment com = semi <+> ftext com
-{-# SPECIALIZE ppLlvmComment :: LMString -> SDoc #-}
-{-# SPECIALIZE ppLlvmComment :: LMString -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 
 -- | Print out a list of global mutable variable definitions
@@ -141,8 +126,6 @@ ppLlvmFunction opts fun =
 ppLlvmFunctionHeader :: IsLine doc => LlvmFunctionDecl -> [LMString] -> doc
 ppLlvmFunctionHeader (LlvmFunctionDecl n l c r varg p a) args
   = let varg' = case varg of
-                      VarArgs | null p    -> text "..."
-                              | otherwise -> text ", ..."
                       _otherwise          -> text ""
         align = case a of
                      Just a' -> text " align " <> int a'
@@ -186,16 +169,10 @@ ppLlvmBlocks opts blocks = vcat $ map (ppLlvmBlock opts) blocks
 -- It must be part of a function definition.
 ppLlvmBlock :: IsDoc doc => LlvmCgConfig -> LlvmBlock -> doc
 ppLlvmBlock opts (LlvmBlock blockId stmts) =
-  let isLabel (MkLabel _) = True
-      isLabel _           = False
-      (block, rest)       = break isLabel stmts
-      ppRest = case rest of
-        MkLabel id':xs -> ppLlvmBlock opts (LlvmBlock id' xs)
-        _             -> empty
-  in vcat $
+  vcat $
       line (ppLlvmBlockLabel blockId)
-      : map (ppLlvmStatement opts) block
-      ++ [ empty , ppRest ]
+      : map (ppLlvmStatement opts) stmts
+      ++ [ empty , empty ]
 {-# SPECIALIZE ppLlvmBlock :: LlvmCgConfig -> LlvmBlock -> SDoc #-}
 {-# SPECIALIZE ppLlvmBlock :: LlvmCgConfig -> LlvmBlock -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
@@ -215,8 +192,6 @@ ppLlvmStatement opts stmt =
         Fence       st ord        -> ind $ ppFence st ord
         Branch      target        -> ind $ ppBranch opts target
         BranchIf    cond ifT ifF  -> ind $ ppBranchIf opts cond ifT ifF
-        Comment     comments      -> ppLlvmComments comments
-        MkLabel     label         -> line $ ppLlvmBlockLabel label
         Store       value ptr align metas
                                   -> ind $ ppStore opts value ptr align metas
         Switch      scrut def tgs -> ppSwitch opts scrut def tgs
@@ -235,7 +210,6 @@ ppLlvmExpression opts expr
         Alloca     tp amount        -> ppAlloca opts tp amount
         LlvmOp     op left right    -> ppMachOp opts op left right
         Call       tp fp args attrs -> ppCall opts tp fp (map MetaVar args) attrs
-        CallM      tp fp args attrs -> ppCall opts tp fp args attrs
         Cast       op from to       -> ppCast opts op from to
         Compare    op left right    -> ppCmpOp opts op left right
         Extract    vec idx          -> ppExtract opts vec idx
@@ -245,11 +219,8 @@ ppLlvmExpression opts expr
         GetElemPtr inb ptr indexes  -> ppGetElementPtr opts inb ptr indexes
         Load       ptr align        -> ppLoad opts ptr align
         ALoad      ord st ptr       -> ppALoad opts ord st ptr
-        Malloc     tp amount        -> ppMalloc opts tp amount
         AtomicRMW  aop tgt src ordering -> ppAtomicRMW opts aop tgt src ordering
         CmpXChg    addr old new s_ord f_ord -> ppCmpXChg opts addr old new s_ord f_ord
-        Phi        tp predecessors  -> ppPhi opts tp predecessors
-        Asm        asm c ty v se sk -> ppAsm opts asm c ty v se sk
         MExpr      meta expr'        -> ppMetaAnnotExpr opts meta expr'
 {-# SPECIALIZE ppLlvmExpression :: LlvmCgConfig -> LlvmExpression -> SDoc #-}
 {-# SPECIALIZE ppLlvmExpression :: LlvmCgConfig -> LlvmExpression -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
@@ -293,7 +264,6 @@ ppCall opts ct fptr args attrs = case fptr of
                 ppValues = ppCallParams opts (map snd params) args
                 ppArgTy  = ppCommaJoin (ppLlvmType . fst) params <>
                            (case argTy of
-                               VarArgs   -> text ", ..."
                                FixedArgs -> empty)
                 fnty = space <> lparen <> ppArgTy <> rparen
                 attrDoc = ppSpaceJoin ppLlvmFuncAttr attrs
@@ -350,11 +320,9 @@ ppFence st ord =
 {-# SPECIALIZE ppFence :: Bool -> LlvmSyncOrdering -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 ppSyncOrdering :: IsLine doc => LlvmSyncOrdering -> doc
-ppSyncOrdering SyncUnord     = text "unordered"
 ppSyncOrdering SyncMonotonic = text "monotonic"
 ppSyncOrdering SyncAcquire   = text "acquire"
 ppSyncOrdering SyncRelease   = text "release"
-ppSyncOrdering SyncAcqRel    = text "acq_rel"
 ppSyncOrdering SyncSeqCst    = text "seq_cst"
 {-# SPECIALIZE ppSyncOrdering :: LlvmSyncOrdering -> SDoc #-}
 {-# SPECIALIZE ppSyncOrdering :: LlvmSyncOrdering -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
@@ -367,10 +335,6 @@ ppAtomicOp LAO_And  = text "and"
 ppAtomicOp LAO_Nand = text "nand"
 ppAtomicOp LAO_Or   = text "or"
 ppAtomicOp LAO_Xor  = text "xor"
-ppAtomicOp LAO_Max  = text "max"
-ppAtomicOp LAO_Min  = text "min"
-ppAtomicOp LAO_Umax = text "umax"
-ppAtomicOp LAO_Umin = text "umin"
 {-# SPECIALIZE ppAtomicOp :: LlvmAtomicOp -> SDoc #-}
 {-# SPECIALIZE ppAtomicOp :: LlvmAtomicOp -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
@@ -436,13 +400,6 @@ ppCast opts op from to
 {-# SPECIALIZE ppCast :: LlvmCgConfig -> LlvmCastOp -> LlvmVar -> LlvmType -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 
-ppMalloc :: IsLine doc => LlvmCgConfig -> LlvmType -> Int -> doc
-ppMalloc opts tp amount =
-  let amount' = LMLitVar $ LMIntLit (toInteger amount) i32
-  in text "malloc" <+> ppLlvmType tp <> comma <+> ppVar opts amount'
-{-# SPECIALIZE ppMalloc :: LlvmCgConfig -> LlvmType -> Int -> SDoc #-}
-{-# SPECIALIZE ppMalloc :: LlvmCgConfig -> LlvmType -> Int -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
-
 ppAlloca :: IsLine doc => LlvmCgConfig -> LlvmType -> Int -> doc
 ppAlloca opts tp amount =
   let amount' = LMLitVar $ LMIntLit (toInteger amount) i32
@@ -480,14 +437,6 @@ ppBranchIf opts cond trueT falseT
 {-# SPECIALIZE ppBranchIf :: LlvmCgConfig -> LlvmVar -> LlvmVar -> LlvmVar -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 
-ppPhi :: IsLine doc => LlvmCgConfig -> LlvmType -> [(LlvmVar,LlvmVar)] -> doc
-ppPhi opts tp preds =
-  let ppPreds (val, label) = brackets $ ppName opts val <> comma <+> ppName opts label
-  in text "phi" <+> ppLlvmType tp <+> hsep (punctuate comma $ map ppPreds preds)
-{-# SPECIALIZE ppPhi :: LlvmCgConfig -> LlvmType -> [(LlvmVar,LlvmVar)] -> SDoc #-}
-{-# SPECIALIZE ppPhi :: LlvmCgConfig -> LlvmType -> [(LlvmVar,LlvmVar)] -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
-
-
 ppSwitch :: IsDoc doc => LlvmCgConfig -> LlvmVar -> LlvmVar -> [(LlvmVar,LlvmVar)] -> doc
 ppSwitch opts scrut dflt targets =
   let ppTarget  (val, lab) = text "  " <> ppVar opts val <> comma <+> ppVar opts lab
@@ -499,19 +448,6 @@ ppSwitch opts scrut dflt targets =
 {-# SPECIALIZE ppSwitch :: LlvmCgConfig -> LlvmVar -> LlvmVar -> [(LlvmVar,LlvmVar)] -> SDoc #-}
 {-# SPECIALIZE ppSwitch :: LlvmCgConfig -> LlvmVar -> LlvmVar -> [(LlvmVar,LlvmVar)] -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
-
-ppAsm :: IsLine doc => LlvmCgConfig -> LMString -> LMString -> LlvmType -> [LlvmVar] -> Bool -> Bool -> doc
-ppAsm opts asm constraints rty vars sideeffect alignstack =
-  let asm'  = doubleQuotes $ ftext asm
-      cons  = doubleQuotes $ ftext constraints
-      rty'  = ppLlvmType rty
-      vars' = lparen <+> ppCommaJoin (ppVar opts) vars <+> rparen
-      side  = if sideeffect then text "sideeffect" else empty
-      align = if alignstack then text "alignstack" else empty
-  in text "call" <+> rty' <+> text "asm" <+> side <+> align <+> asm' <> comma
-        <+> cons <> vars'
-{-# SPECIALIZE ppAsm :: LlvmCgConfig -> LMString -> LMString -> LlvmType -> [LlvmVar] -> Bool -> Bool -> SDoc #-}
-{-# SPECIALIZE ppAsm :: LlvmCgConfig -> LMString -> LMString -> LlvmType -> [LlvmVar] -> Bool -> Bool -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 ppExtract :: IsLine doc => LlvmCgConfig -> LlvmVar -> LlvmVar -> doc
 ppExtract opts vec idx =
@@ -635,10 +571,8 @@ ppTypeLit' attrs opts l = ppLlvmType (getLitType l) <+> ppSpaceJoin ppLlvmParamA
 
 ppStatic :: IsLine doc => LlvmCgConfig -> LlvmStatic -> doc
 ppStatic opts st = case st of
-  LMComment       s -> text "; " <> ftext s
   LMStaticLit   l   -> ppTypeLit opts l
   LMUninitType    t -> ppLlvmType t <> text " undef"
-  LMStaticStr   s t -> ppLlvmType t <> text " c\"" <> ftext s <> text "\\00\""
   LMStaticArray d t -> ppLlvmType t <> text " [" <> ppCommaJoin (ppStatic opts) d <> char ']'
   LMStaticStruc d t -> ppLlvmType t <> text "<{" <> ppCommaJoin (ppStatic opts) d <> text "}>"
   LMStaticStrucU d t -> ppLlvmType t <> text "{" <> ppCommaJoin (ppStatic opts) d <> text "}"

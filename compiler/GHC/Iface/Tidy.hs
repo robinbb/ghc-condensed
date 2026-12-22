@@ -44,7 +44,6 @@ import GHC.Tc.Types
 import GHC.Tc.Utils.Env
 
 import GHC.Core
-import GHC.Core.Unfold
 import GHC.Core.FVs
 import GHC.Core.Tidy
 import GHC.Core.Seq         ( seqBinds )
@@ -374,7 +373,6 @@ data UnfoldingExposure
 data TidyOpts = TidyOpts
   { opt_name_cache        :: !NameCache
   , opt_collect_ccs       :: !Bool -- ^ Always true if we compile with -prof
-  , opt_unfolding_opts    :: !UnfoldingOpts
   , opt_expose_unfoldings :: !UnfoldingExposure
       -- ^ Which unfoldings to expose
   , opt_trim_ids :: !Bool

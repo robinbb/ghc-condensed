@@ -452,14 +452,6 @@ reportImplic ctxt implic@(Implic { ic_skols  = tvs
                                  , ic_status = status, ic_info = info
                                  , ic_env    = ct_loc_env
                                  , ic_tclvl  = tc_lvl })
-  | BracketSkol <- info
-  , not insoluble
-  = return ()        -- For Template Haskell brackets report only
-                     -- definite errors. The whole thing will be re-checked
-                     -- later when we plug it in, and meanwhile there may
-                     -- certainly be un-satisfied constraints
-
-  | otherwise
   = do { traceTc "reportImplic" $ vcat
            [ text "tidy env:"   <+> ppr (cec_tidy ctxt)
            , text "skols:     " <+> pprTyVars tvs
@@ -473,7 +465,6 @@ reportImplic ctxt implic@(Implic { ic_skols  = tvs
        -- Report redundant (unused) constraints
        ; warnRedundantConstraints ctxt' ct_loc_env info' dead_givens }
   where
-    insoluble    = isInsolubleStatus status
     (env1, tvs') = tidyVarBndrs (cec_tidy ctxt) $
                    scopedSort tvs
         -- scopedSort: the ic_skols may not be in dependency order

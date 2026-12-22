@@ -97,7 +97,7 @@ genDependencyData mod' units = do
       oneDep :: LinkableUnit
              -> Int
              -> StateT DependencyDataCache G (Int, BlockDeps, Bool, [ExportedFun])
-      oneDep (LinkableUnit _ idExports otherExports idDeps pseudoIdDeps otherDeps req _frefs) n = do
+      oneDep (LinkableUnit _ idExports otherExports idDeps pseudoIdDeps otherDeps req) n = do
         (edi, bdi) <- partitionWithM (lookupIdFun n) idDeps
         (edo, bdo) <- partitionWithM lookupOtherFun otherDeps
         (edp, bdp) <- partitionWithM (lookupPseudoIdFun n) pseudoIdDeps

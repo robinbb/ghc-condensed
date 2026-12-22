@@ -166,7 +166,6 @@ genUnits m ss tycons spt_entries foreign_stubs = do
                   , luPseudoIdDeps = []
                   , luOtherDeps    = []
                   , luRequired     = False
-                  , luForeignRefs  = []
                   }
         pure lu
 
@@ -198,7 +197,6 @@ genUnits m ss tycons spt_entries foreign_stubs = do
                   , luPseudoIdDeps = unique_deps
                   , luOtherDeps    = []
                   , luRequired     = True
-                  , luForeignRefs  = []
                   }
         pure lu
 
@@ -235,7 +233,6 @@ genUnits m ss tycons spt_entries foreign_stubs = do
                         , luPseudoIdDeps = []
                         , luOtherDeps    = []
                         , luRequired     = False
-                        , luForeignRefs  = []
                         }
               pure (Just lu)
             _ -> panic "generateBlock: invalid size"
@@ -283,7 +280,6 @@ mkLinkableUnitFromGroup tl exported_ids id_deps required = do
             , luPseudoIdDeps = []
             , luOtherDeps    = S.toList extraDeps
             , luRequired     = required
-            , luForeignRefs  = fRefs
             }
 
 -- | variable prefix for the nth block in module

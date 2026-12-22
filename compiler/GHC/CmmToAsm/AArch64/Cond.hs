@@ -36,8 +36,7 @@ import GHC.Prelude hiding (EQ)
 -- sle: interprets the operands as signed values and yields true if op1 is less than or equal to op2.
 
 data Cond
-    = ALWAYS -- b.al
-    | EQ     -- b.eq
+    = EQ     -- b.eq
     | NE     -- b.ne
     -- signed
     | SLT    -- b.lt
@@ -54,11 +53,6 @@ data Cond
     | OLE    -- b.ls
     | OGE    -- b.ge
     | OGT    -- b.gt
-    -- unordered
-    | UOLT   -- b.lt
-    | UOLE   -- b.le
-    | UOGE   -- b.pl
-    | UOGT   -- b.hi
     -- others
     -- NEVER -- b.nv
              -- I removed never. According to the ARM spec:
@@ -67,6 +61,4 @@ data Cond
              -- This can only lead to disaster. Better to not have it than someone
              -- using it assuming it actually means never.
 
-    | VS     -- oVerflow set
-    | VC     -- oVerflow clear
     deriving Eq

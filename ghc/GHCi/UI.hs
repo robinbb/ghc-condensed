@@ -2290,7 +2290,7 @@ instancesCmd s = do
 -- :load, :add, :unadd, :reload
 
 -- these are mainly used for displaying a more informative response
-data LoadType = Add !Int | Unadd !Int | Load | Reload | Check
+data LoadType = Add !Int | Unadd !Int | Load | Reload
 
 isReload :: LoadType -> Bool
 isReload Reload = True
@@ -2656,7 +2656,6 @@ modulesLoadedMsg ok mods load_type = do
       Load    -> if none_loaded
                    then "unloaded all modules"
                    else n_mods num_mods "loaded"
-      Check   -> n_mods 1 "checked"
       Add   n -> n_mods n "added"
       Unadd n -> n_mods n "unadded"
     n_mods amount action = speakNOf amount "module" <+> action

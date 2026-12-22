@@ -21,8 +21,6 @@ initStgToJSConfig dflags = StgToJSConfig
   -- flags
   { csInlinePush      = False
   , csInlineBlackhole = False
-  , csInlineLoadRegs  = False
-  , csInlineEnter     = False
   , csInlineAlloc     = False
   , csPrettyRender    = gopt Opt_DisableJsMinifier dflags
   , csTraceRts        = False

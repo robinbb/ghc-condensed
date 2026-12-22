@@ -22,7 +22,7 @@ import GHC.Hs.Extension
 import GHC.Parser.Annotation ( LocatedN, SrcSpanAnnA )
 
 import GHC.Tc.Errors.Types.PromotionErr ( TermLevelUseCtxt )
-import {-# SOURCE #-} GHC.Tc.Types.Origin   ( CtOrigin, ExpectedFunTyCtxt )
+import {-# SOURCE #-} GHC.Tc.Types.Origin   ( ExpectedFunTyCtxt )
 import GHC.Tc.Utils.TcType   ( TcType, TcTyCon, ExpType )
 
 import GHC.Types.Basic       ( TyConFlavour )
@@ -323,8 +323,6 @@ data HsCtxt
   -- | In patten of the do statement. (c.f. MonadFailErrors)
   | StmtErrCtxtPat (LPat GhcRn)
 
-  -- | In an rebindable syntax expression.
-  | SyntaxNameCtxt !(HsExpr GhcRn) !CtOrigin !TcType !SrcSpan
   -- | In a RULE.
   | RuleCtxt !FastString
   -- | In a subtype check.

@@ -269,7 +269,6 @@ pprDataImm _ (ImmInt i) = int i
 pprDataImm _ (ImmInteger i) = integer i
 pprDataImm p (ImmCLbl l) = pprAsmLabel p l
 pprDataImm p (ImmIndex l i) = pprAsmLabel p l <> char '+' <> int i
-pprDataImm _ (ImmLit s) = ftext s
 pprDataImm _ (ImmFloat f) = float f
 pprDataImm _ (ImmDouble d) = double d
 pprDataImm p (ImmConstantSum a b) = pprDataImm p a <> char '+' <> pprDataImm p b
@@ -412,10 +411,6 @@ pprReg w r = case r of
 pprRm :: IsLine doc => RoundingMode -> doc
 pprRm Rne = text "rne"
 pprRm Rtz = text "rtz"
-pprRm Rdn = text "rdn"
-pprRm Rup = text "rup"
-pprRm Rmm = text "rmm"
-pprRm Dyn = text "dyn"
 
 -- | Single precission `Operand` (floating-point)
 isSingleOp :: Operand -> Bool
@@ -468,7 +463,6 @@ pprInstr platform instr = case instr of
     line (text "\t.loc" <+> int file <+> int line' <+> int col)
   DELTA d -> dualDoc (asmComment $ text "\tdelta = " <> int d) empty
   NEWBLOCK _ -> panic "PprInstr: NEWBLOCK"
-  LDATA _ _ -> panic "pprInstr: LDATA"
   PUSH_STACK_FRAME ->
     lines_
       [ text "\taddi sp, sp, -16",
@@ -690,7 +684,6 @@ pprInstr platform instr = case instr of
   instr' -> panic $ "RV64.pprInstr - Unknown instruction: " ++ instrCon instr'
   where
     op2 op o1 o2 = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2
-    op2rm op o1 o2 Dyn = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2
     op2rm op o1 o2 rm = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2 <> comma <+> pprRm rm
     op3 op o1 o2 o3 = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2 <> comma <+> pprOp platform o3
     op4 op o1 o2 o3 o4 = line $ op <+> pprOp platform o1 <> comma <+> pprOp platform o2 <> comma <+> pprOp platform o3 <> comma <+> pprOp platform o4

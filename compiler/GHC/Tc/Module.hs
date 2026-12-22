@@ -1978,8 +1978,7 @@ generateMainBinding tcg_env main_name = do
                     mkHsDictLet ev_binds main_expr
           ; main_bind = mkVarBind root_main_id rhs }
 
-    ; return (tcg_env { tcg_main  = Just main_name
-                      , tcg_binds = tcg_binds tcg_env
+    ; return (tcg_env { tcg_binds = tcg_binds tcg_env
                                     ++ [main_bind]
                       , tcg_dus   = tcg_dus tcg_env
                                     `plusDU` usesOnly (unitFN main_name) })

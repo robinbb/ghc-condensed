@@ -87,17 +87,13 @@ data JStgStat
   | ReturnStat JStgExpr                         -- ^ Return
   | IfStat     JStgExpr JStgStat JStgStat       -- ^ If
   | WhileStat  Bool JStgExpr JStgStat           -- ^ While, bool is "do" when True
-  | ForStat    JStgStat JStgExpr JStgStat JStgStat -- ^ For
-  | ForInStat  Bool Ident JStgExpr JStgStat     -- ^ For-in, bool is "each' when True
   | SwitchStat JStgExpr [(JStgExpr, JStgStat)] JStgStat  -- ^ Switch
   | TryStat    JStgStat Ident JStgStat JStgStat          -- ^ Try
   | BlockStat  [JStgStat]                       -- ^ Blocks
   | ApplStat   JStgExpr [JStgExpr]              -- ^ Application
   | UOpStat UOp JStgExpr                        -- ^ Unary operators
   | AssignStat JStgExpr AOp JStgExpr            -- ^ Binding form: @foo = bar@
-  | LabelStat JsLabel JStgStat                  -- ^ Statement Labels, makes me nostalgic for qbasic
   | BreakStat (Maybe JsLabel)                   -- ^ Break
-  | ContinueStat (Maybe JsLabel)                -- ^ Continue
   | FuncStat   !Ident [Ident] JStgStat          -- ^ an explicit function definition
   deriving (Eq, Generic)
 
@@ -242,7 +238,6 @@ data JVal
   | JDouble  SaneDouble                 -- ^ A Double
   | JInt     Integer                    -- ^ A BigInt
   | JStr     FastString                 -- ^ A String
-  | JRegEx   FastString                 -- ^ A Regex
   | JBool    Bool                       -- ^ A Boolean
   | JHash    (UniqMap FastString JStgExpr) -- ^ A JS HashMap: @{"foo": 0}@
   | JFunc    [Ident] JStgStat              -- ^ A function

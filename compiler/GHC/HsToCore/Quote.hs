@@ -101,8 +101,6 @@ data MetaWrappers = MetaWrappers {
     , monadWrapper :: CoreExpr -> CoreExpr
       -- Apply the container typed variable `m` to the argument type `T` to get `m T`.
     , metaTy :: Type -> Type
-      -- Information about the wrappers which be printed to be inspected
-    , _debugWrappers :: (HsWrapper, HsWrapper, Type)
       -- MkStringIds to make exprs with mStringExprFSWith
     , mkStringsMeta :: MkStringIds
     }
@@ -138,10 +136,9 @@ mkMetaWrappers q@(QuoteWrapper quote_var_raw m_var) = do
           monadWrapper = mkWpEvApps [EvExpr $ mkCoreApps (Var monad_sel) [m_ty, quote_var]] <.>
                             mkWpTyApps [m_var]
           tyWrapper t = mkAppTy m_var t
-          debug = (quoteWrapper, monadWrapper, m_var)
       dsHsWrapper quoteWrapper $ \q_f -> do {
       dsHsWrapper monadWrapper $ \m_f -> do {
-      return (MetaWrappers q_f m_f tyWrapper debug mk_strs) } }
+      return (MetaWrappers q_f m_f tyWrapper mk_strs) } }
 
 -- Turn A into m A
 wrapName :: KnownOcc -> MetaM Type

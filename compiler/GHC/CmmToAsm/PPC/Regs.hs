@@ -133,7 +133,6 @@ data Imm
         | ImmConstantSum Imm Imm
         | ImmConstantDiff Imm Imm
         | LO Imm
-        | HI Imm
         | HA Imm        {- high halfword adjusted -}
         | HIGHERA Imm
         | HIGHESTA Imm

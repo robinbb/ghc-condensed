@@ -167,7 +167,7 @@ rnDepModules sel mods = do
         -- This mistake was bug #15594.
         let mod' = renameHoleModule (hsc_units hsc_env) hmap mod''
         if isHoleModule mod''
-          then do iface <- liftIO . initIfaceCheck (text "rnDepModule") hsc_env
+          then do iface <- liftIO . initIfaceCheck hsc_env
                                   $ loadSysInterface (text "rnDepModule") mod'
                   return (mod' : sel (mi_deps iface))
           else return [mod']
@@ -188,7 +188,6 @@ initRnIface hsc_env iface insts nsubst do_this = do
     let hsubst = listToUFM insts
         rn_mod = renameHoleModule (hsc_units hsc_env) hsubst
         env = ShIfEnv {
-            sh_if_module = rn_mod (mi_module iface),
             sh_if_semantic_module = rn_mod (mi_semantic_module iface),
             sh_if_hole_subst = listToUFM insts,
             sh_if_shape = nsubst,
@@ -204,10 +203,6 @@ initRnIface hsc_env iface insts nsubst do_this = do
 
 -- | Environment for 'ShIfM' monads.
 data ShIfEnv = ShIfEnv {
-        -- What we are renaming the ModIface to.  It assumed that
-        -- the original mi_module of the ModIface is
-        -- @generalizeModule (mi_module iface)@.
-        sh_if_module :: Module,
         -- The semantic module that we are renaming to
         sh_if_semantic_module :: Module,
         -- Cached hole substitution, e.g.
@@ -341,7 +336,7 @@ rnIfaceGlobal n = do
                         -- Pull out the local guy!!
                         then mkHomeModule home_unit (moduleName m')
                         else m'
-            iface <- liftIO . initIfaceCheck (text "rnIfaceGlobal") hsc_env
+            iface <- liftIO . initIfaceCheck hsc_env
                             $ loadSysInterface (text "rnIfaceGlobal") m''
             let nsubst = mkNameShape (moduleName m) (mi_exports iface)
             case maybeSubstNameShape nsubst n of

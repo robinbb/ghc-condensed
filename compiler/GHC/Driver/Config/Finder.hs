@@ -7,7 +7,6 @@ import GHC.Prelude
 
 import GHC.Driver.DynFlags
 import GHC.Unit.Finder.Types
-import GHC.Data.FastString
 import GHC.Data.OsPath
 import GHC.Types.Unique.Map
 
@@ -20,7 +19,6 @@ initFinderOpts flags = FinderOpts
   , finder_ways = ways flags
   , finder_enableSuggestions = gopt Opt_HelpfulErrors flags
   , finder_workingDirectory = fmap unsafeEncodeUtf $ workingDirectory flags
-  , finder_thisPackageName  = mkFastString <$> thisPackageName flags
   , finder_hiddenModules = hiddenModules flags
   , finder_reexportedModules = listToUniqMap [(known_as, is_as) | ReexportedModule is_as known_as <- reverse (reexportedModules flags)]
   , finder_hieDir = fmap unsafeEncodeUtf $ hieDir flags

@@ -198,7 +198,6 @@ data Instr
         | BTS         Format Operand{- ^ bit offset (imm/reg) -} Operand
         -- | Bit complement
         | BTC         Format Operand{- ^ bit offset (imm/reg) -} Operand
-        | NOP
 
 
         -- We need to support the FSTP (x87 store and pop) instruction
@@ -418,7 +417,7 @@ data Operand
         | OpAddr AddrMode       -- memory reference
 
 -- NB: As of 2023 we only use the FMA213 permutation.
-data FMAPermutation = FMA132 | FMA213 | FMA231
+data FMAPermutation = FMA213
 
 -- | Returns which registers are read and written as a (read, written)
 -- pair.
@@ -517,7 +516,6 @@ regUsageOfInstr platform instr
     CALL (Left _)  params   -> mkRU params (map mkFmt $ callClobberedRegs platform)
     CALL (Right reg) params -> mkRU (mk addrFmt reg:params) (map mkFmt $ callClobberedRegs platform)
     CLTD   fmt          -> mkRU [mk fmt eax] [mk fmt edx]
-    NOP                 -> mkRU [] []
 
     X87Store _fmt  dst -> mkRUR (use_EA dst [])
 
@@ -869,7 +867,6 @@ patchRegsOfInstr platform instr env
     FETCHGOT reg        -> FETCHGOT (env reg)
     FETCHPC  reg        -> FETCHPC  (env reg)
 
-    NOP                 -> instr
     COMMENT _           -> instr
     LOCATION {}         -> instr
     UNWIND {}           -> instr

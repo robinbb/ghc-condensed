@@ -1638,19 +1638,6 @@ data TcRnMessage where
   -}
   TcRnMissingFields :: ConLike -> [(FieldLabelString, TcType)] -> TcRnMessage
 
-  {-| TcRnFieldUpdateInvalidType is an error occurring when an updated field's
-      type mentions something that is outside the universally quantified variables
-      of the data constructor, such as an existentially quantified type.
-
-      Example(s):
-      data X = forall a. MkX { f :: a }
-      x = (MkX ()) { f = False }
-
-      Test cases: patsyn/should_fail/records-exquant
-                  typecheck/should_fail/T3323
-  -}
-  TcRnFieldUpdateInvalidType :: [(FieldLabelString,TcType)] -> TcRnMessage
-
   {-| TcRnMissingStrictFields is an error occurring when a record field marked
      as strict is omitted when constructing said record.
 
@@ -5517,7 +5504,6 @@ Any other case would not have resulted in BadImportAvailTyCon.
 data Subordinate
   = MethodOfClass          -- ^ A method of a class
   | AssociatedTypeOfClass  -- ^ An associated type of a class
-  | FieldOfConstructor     -- ^ A field of a constructor
 
   deriving Generic
 
@@ -5527,8 +5513,6 @@ pprSubordinate parent_nm = \case
     text "method of class" <+> quotes (ppr parent_nm)
   AssociatedTypeOfClass  ->
     text "associated type of class" <+> quotes (ppr parent_nm)
-  FieldOfConstructor ->
-    text "field of constructor" <+> quotes (ppr parent_nm)
 
 -- | Some form of @"not in scope"@ error. See also the 'OutOfScopeHole'
 -- constructor of 'HoleError'.
@@ -5858,12 +5842,6 @@ data HsDocContext
   | ClassMethodSigCtx (LocatedN RdrName)  -- ^ Class method signature
   | PatSynSigCtx [LocatedN RdrName]       -- ^ Pattern synonym signature
 
-  -- | Escape hatch, for GHC plugins and other GHC API users.
-  --
-  -- Not for use within GHC; add a new constructor to 'HsDocContext'
-  -- if you need to add a new renamer error context.
-  | GenericCtx SDoc
-
 
 -- | The information necessary to report mismatched
 -- numbers of arguments in a match group.
@@ -5881,8 +5859,6 @@ data PragmaWarningInfo
                         , pwarn_impmod :: ModuleName }
   | PragmaWarningInstance { pwarn_dfunid :: DFunId
                           , pwarn_ctorig :: CtOrigin }
-  | PragmaWarningDefault { pwarn_class :: TyCon
-                         , pwarn_impmod :: ModuleName }
 
 
 -- | The context for an "empty statement group" error.
@@ -5945,12 +5921,9 @@ data HsigShapeMismatchReason =
 
 data WrongThingSort
   = WrongThingType
-  | WrongThingDataCon
   | WrongThingPatSyn
   | WrongThingConLike
   | WrongThingClass
-  | WrongThingTyCon
-  | WrongThingAxiom
 
 data LevelCheckReason
   = LevelCheckInstance !InstanceWhat !PredType
@@ -6055,11 +6028,9 @@ data BadEmptyCaseReason
 -- Used for reporting errors in `TcRnIllegalKind`.
 data HsTypeOrSigType p
   = HsType    (HsType p)
-  | HsSigType (HsSigType p)
 
 instance OutputableBndrId p => Outputable (HsTypeOrSigType (GhcPass p)) where
   ppr (HsType ty) = ppr ty
-  ppr (HsSigType sig_ty) = ppr sig_ty
 
 -- | A wrapper around HsTyVarBndr.
 -- Used for reporting errors in `TcRnUnusedQuantifiedTypeVar`.
@@ -6560,16 +6531,6 @@ data AddTopDeclsError
   deriving Generic
 
 data TypedTHError
-  = {-| SplicePolymorphicLocalVar is the error that occurs when the expression
-        inside typed Template Haskell brackets is a polymorphic local variable.
-
-        Example(s):
-        x = \(y :: forall a. a -> a) -> [|| y ||]
-
-       Test cases: quotes/T10384
-    -}
-    SplicePolymorphicLocalVar !Id
-
     {-| TypedTHWithPolyType is an error that signifies the illegal use
         of a polytype in a typed Template Haskell expression.
 
@@ -6579,7 +6540,7 @@ data TypedTHError
 
        Test cases: th/T11452
     -}
-  | TypedTHWithPolyType !TcType
+  = TypedTHWithPolyType !TcType
   deriving Generic
 
 data SpliceFailReason

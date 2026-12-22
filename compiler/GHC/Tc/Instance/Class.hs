@@ -128,7 +128,6 @@ instanceReturnsDictCon :: InstanceWhat -> Bool
 instanceReturnsDictCon (TopLevInstance {}) = True
 instanceReturnsDictCon BuiltinInstance     = True
 instanceReturnsDictCon BuiltinTypeableInstance {} = True
-instanceReturnsDictCon BuiltinEqInstance   = False
 instanceReturnsDictCon LocalInstance       = False
 
 matchGlobalInst :: DynFlags

@@ -43,7 +43,6 @@ initTidyOpts hsc_env guts = do
   pure $ TidyOpts
     { opt_name_cache        = hsc_NC hsc_env
     , opt_collect_ccs       = ways dflags `hasWay` WayProf
-    , opt_unfolding_opts    = unfoldingOpts dflags
     , opt_expose_unfoldings = if | gopt Opt_OmitInterfacePragmas dflags -> ExposeNone
                                  | gopt Opt_ExposeAllUnfoldings dflags  -> ExposeAll
                                  | gopt Opt_ExposeOverloadedUnfoldings dflags  -> ExposeOverloaded

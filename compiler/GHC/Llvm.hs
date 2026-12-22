@@ -52,7 +52,7 @@ module GHC.Llvm (
 
         -- * Pretty Printing
         ppVar, ppLit, ppTypeLit, ppName, ppPlainName,
-        ppLlvmComments, ppLlvmComment, ppLlvmGlobals,
+        ppLlvmGlobals,
         ppLlvmGlobal, ppLlvmFunctionDecl,
         ppLlvmFunction, ppLlvmAlias, ppLlvmMetas, ppLlvmMeta,
 

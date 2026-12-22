@@ -127,14 +127,10 @@ instance Diagnostic DsMessage where
                -> mkMsg "Foreign export" (ppr decl)
              ThMinimalPragmas
                -> mkMsg "MINIMAL pragmas" empty
-             ThSCCPragmas
-               -> mkMsg "SCC pragmas" empty
              ThNoUserInline
                -> mkMsg "NOUSERINLINE" empty
              ThExoticFormOfType ty
                -> mkMsg "Exotic form of type" (ppr ty)
-             ThAmbiguousRecordSelectors e
-               -> mkMsg "Ambiguous record selectors" (ppr e)
              ThMonadComprehensionSyntax e
                -> mkMsg "monad comprehension and [: :]" (ppr e)
              ThCostCentres e

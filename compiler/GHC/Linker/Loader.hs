@@ -648,7 +648,6 @@ initLinkDepsOpts hsc_env = opts
             , ldFinderCache = hsc_FC hsc_env
             , ldFinderOpts  = initFinderOpts dflags
             , ldUseByteCode = gopt Opt_UseBytecodeRatherThanObjects dflags
-            , ldMsgOpts     = initIfaceMessageOpts dflags
             , ldWays        = ways dflags
             , ldGetDependencies = get_reachable_nodes hsc_env
             , ldLoadByteCode

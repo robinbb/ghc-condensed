@@ -389,7 +389,6 @@ isMetaInstr instr =
     COMMENT {} -> True
     MULTILINE_COMMENT {} -> True
     LOCATION {} -> True
-    LDATA {} -> True
     NEWBLOCK {} -> True
     DELTA {} -> True
     PUSH_STACK_FRAME -> True
@@ -503,8 +502,6 @@ data Instr
     ANN SDoc Instr
   | -- | Location pseudo-op @.loc@ (file, line, col, name)
     LOCATION Int Int Int LexicalFastString
-  | -- | Static data spat out during code generation.
-    LDATA Section RawCmmStatics
   | -- | Start a new basic block.
     --
     -- Useful during codegen, removed later. Preceding instruction should be a
@@ -643,14 +640,6 @@ data RoundingMode
     Rne
   | -- | Round toward zero
     Rtz
-  | -- | Round downward (toward negative infinity)
-    Rdn
-  | -- | Round upward (toward positive infinity)
-    Rup
-  | -- | Round to nearest, ties to max magnitude
-    Rmm
-  | -- | Dynamic rounding mode
-    Dyn
 
 instrCon :: Instr -> String
 instrCon i =
@@ -659,7 +648,6 @@ instrCon i =
     MULTILINE_COMMENT {} -> "COMMENT"
     ANN {} -> "ANN"
     LOCATION {} -> "LOCATION"
-    LDATA {} -> "LDATA"
     NEWBLOCK {} -> "NEWBLOCK"
     DELTA {} -> "DELTA"
     PUSH_STACK_FRAME {} -> "PUSH_STACK_FRAME"

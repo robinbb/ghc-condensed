@@ -956,12 +956,11 @@ data Target
 -- Extension
 -- {Unsigned|Signed}XT{Byte|Half|Word|Doube}
 data ExtMode
-    = EUXTB | EUXTH | EUXTW | EUXTX
-    | ESXTB | ESXTH | ESXTW | ESXTX
+    = EUXTB | EUXTH
     deriving (Eq, Show)
 
 data ShiftMode
-    = SLSL | SLSR | SASR | SROR | SMSL
+    = SLSL | SLSR | SASR | SMSL
     deriving (Eq, Show)
 
 

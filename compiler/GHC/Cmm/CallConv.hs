@@ -249,11 +249,9 @@ realArgRegsCover platform argRegs
   where
     wantFP = case registerArch (platformArch platform) of
       Unified   -> argRegs == SCALAR_ARG_REGS
-      Separate  -> argRegs >= SCALAR_ARG_REGS
       NoVectors -> argRegs >= SCALAR_ARG_REGS
     mbMkVecReg = case registerArch (platformArch platform) of
       Unified   -> mb_xyzmm
-      Separate  -> mb_xyzmm
       NoVectors -> Nothing
     mb_xyzmm = case argRegs of
       V16_ARG_REGS -> Just XmmReg

@@ -466,7 +466,6 @@ addUnit u = do
 
     let unit_env = UnitEnv
           { ue_platform  = targetPlatform dflags
-          , ue_namever   = ghcNameVersion dflags
           , ue_current_unit = homeUnitId home_unit
 
           , ue_home_unit_graph =

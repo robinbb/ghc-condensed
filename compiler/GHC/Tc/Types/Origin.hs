@@ -162,8 +162,6 @@ data SkolemInfoAnon
   | RuleSkol RuleName   -- The LHS of a RULE
   | SpecESkol Name      -- A SPECIALISE pragma
 
-  | BracketSkol         -- Template Haskell bracket
-
   | UnifyForAllSkol     -- We are unifying two for-all types
        TcType           -- The instantiated type *inside* the forall
 
@@ -173,8 +171,6 @@ data SkolemInfoAnon
                         -- as any variable in a GADT datacon decl
 
   | ReifySkol           -- Bound during Template Haskell reification
-
-  | RuntimeUnkSkol      -- Runtime skolem from the GHCi debugger      #14628
 
   | UnkSkol CallStack
 
@@ -227,7 +223,6 @@ pprSkolInfo (InstSkol (IsQC {}) sz) = vcat [ text "a quantified constraint"
 pprSkolInfo (MethSkol name d) = text "the" <+> ppWhen d (text "default")
                                            <+> text "method declaration for" <+> ppr name
 pprSkolInfo FamInstSkol       = text "a family instance declaration"
-pprSkolInfo BracketSkol       = text "a Template Haskell bracket"
 pprSkolInfo (RuleSkol name)   = text "the RULE" <+> pprRuleName name
 pprSkolInfo (SpecESkol name)  = text "a SPECIALISE pragma for" <+> quotes (ppr name)
 pprSkolInfo (PatSkol cl mc)   = sep [ pprPatSkolInfo cl
@@ -240,7 +235,6 @@ pprSkolInfo (TyConSkol flav name) = text "the" <+> ppr flav <+> text "declaratio
 pprSkolInfo (DataConSkol name)    = text "the type signature for" <+> quotes (ppr name)
 pprSkolInfo ReifySkol             = text "the type being reified"
 
-pprSkolInfo RuntimeUnkSkol     = text "Unknown type from GHCi runtime"
 pprSkolInfo StaticFormSkol     = text "a static expression"
 pprSkolInfo DefaultSkol        = text "a constraint being defaulted"
 
@@ -377,7 +371,6 @@ data CtOrigin
 
   | OccurrenceOf Name          -- ^ Occurrence of an overloaded identifier
   | OccurrenceOfRecSel (LocatedN RdrName) -- ^ Occurrence of a record selector
-  | AppOrigin                  -- ^ An application of some kind
 
   | SpecPragOrigin UserTypeCtxt    -- ^ Specialisation pragma for
                                    -- function or instance
@@ -428,7 +421,6 @@ data CtOrigin
 
   -- | A overloaded record field projection like @.fld@ or @.fld1.fld2.fld@.
   | RecordFieldProjectionOrigin (FieldLabelStrings GhcRn)
-  | TupleOrigin         -- (..,..)
   | ExprSigOrigin       -- e :: ty
   | PatSigOrigin        -- p :: ty
   | PatOrigin           -- Instantiating a polytyped pattern at a constructor
@@ -436,7 +428,6 @@ data CtOrigin
         (PatSynBind GhcRn GhcRn) -- Information about the pattern synonym, in
                                  -- particular the name and the right-hand side
   | RecordUpdOrigin
-  | ViewPatOrigin
 
   -- | 'ScOrigin' is used only for the Wanted constraints for the
   --   superclasses of an instance declaration.
@@ -466,11 +457,6 @@ data CtOrigin
   | MCompPatOrigin (LPat GhcRn) -- Arising from a failable pattern in a
                                 -- monad comprehension
   | AnnOrigin           -- An annotation
-
-  | FunDepOrigin        -- A functional dependency.
-       -- We don't need auxiliary info because fundep constraints
-       -- never show up in errors.  See (SOLVE-FD) in
-       -- Note [Overview of functional dependencies in type inference]
 
   | ExprHoleOrigin (Maybe RdrName)   -- from an expression hole
   | TypeHoleOrigin OccName   -- from a type hole (partial type signature)
@@ -779,7 +765,6 @@ pprCtOriginBriefly = ppr_br  -- ppr_br is a local function with a short name!
 ppr_br :: CtOrigin -> SDoc
 ppr_br (OccurrenceOf name)   = hsep [text "a use of", quotes (ppr name)]
 ppr_br (OccurrenceOfRecSel name) = hsep [text "a use of", quotes (ppr name)]
-ppr_br AppOrigin             = text "an application"
 ppr_br (IPOccOrigin name)    = hsep [text "a use of implicit parameter", quotes (ppr name)]
 ppr_br (PushedCallStackOrigin fs) = hsep [text "a use of", quotes (ftext fs)]
 ppr_br (OverLabelOrigin l)   = hsep [text "the overloaded label"
@@ -788,14 +773,12 @@ ppr_br (RecordUpdOrigin {})  = text "a record update"
 ppr_br ExprSigOrigin         = text "an expression type signature"
 ppr_br PatSigOrigin          = text "a pattern type signature"
 ppr_br PatOrigin             = text "a pattern"
-ppr_br ViewPatOrigin         = text "a view pattern"
 ppr_br (LiteralOrigin lit)   = hsep [text "the literal", quotes (ppr lit)]
 ppr_br (ArithSeqOrigin seq')  = hsep [text "the arithmetic sequence", quotes (ppr seq')]
 ppr_br SectionOrigin         = text "an operator section"
 ppr_br (RecordFieldProjectionOrigin p) = text "the record selector" <+> quotes (ppr p)
 ppr_br (GetFieldOrigin f)    = hsep [text "selecting the field", quotes (ppr f)]
 ppr_br AssocFamPatOrigin     = text "the LHS of a family instance"
-ppr_br TupleOrigin           = text "a tuple"
 ppr_br NegateOrigin          = text "a use of syntactic negation"
 ppr_br (ScOrigin IsClsInst _) = text "the superclasses of an instance declaration"
 ppr_br (ScOrigin (IsQC {}) _) = text "the head of a quantified constraint"
@@ -813,7 +796,6 @@ ppr_br PatCheckOrigin        = text "a pattern-match completeness check"
 ppr_br ListOrigin            = text "an overloaded list"
 ppr_br IfThenElseOrigin      = text "an if-then-else expression"
 ppr_br StaticOrigin          = text "a static form"
-ppr_br FunDepOrigin          = text "a functional dependency"  -- Never appears in errors
 ppr_br (UsageEnvironmentOf x) = hsep [text "multiplicity of", quotes (ppr x)]
 ppr_br (OmittedFieldOrigin Nothing) = text "an omitted anonymous field"
 ppr_br (OmittedFieldOrigin (Just fl)) = hsep [text "omitted field" <+> quotes (ppr fl)]
@@ -886,7 +868,6 @@ foldMapCtOrigin f = go
         GivenSCOrigin {} -> f orig
         OccurrenceOf {} -> f orig
         OccurrenceOfRecSel {} -> f orig
-        AppOrigin {} -> f orig
         SpecPragOrigin {} -> f orig
         TypeEqOrigin {}-> f orig
         IPOccOrigin {} -> f orig
@@ -899,13 +880,11 @@ foldMapCtOrigin f = go
         SectionOrigin {} -> f orig
         GetFieldOrigin {} -> f orig
         RecordFieldProjectionOrigin {} -> f orig
-        TupleOrigin {} -> f orig
         ExprSigOrigin {} -> f orig
         PatSigOrigin {} -> f orig
         PatOrigin {} -> f orig
         ProvCtxtOrigin {} -> f orig
         RecordUpdOrigin {} -> f orig
-        ViewPatOrigin {} -> f orig
         DerivOrigin {} -> f orig
         DerivOriginDC {} -> f orig
         DerivOriginCoerce {}  -> f orig
@@ -915,7 +894,6 @@ foldMapCtOrigin f = go
         MCompOrigin {} -> f orig
         MCompPatOrigin {} -> f orig
         AnnOrigin {} -> f orig
-        FunDepOrigin {} -> f orig
         ExprHoleOrigin {} -> f orig
         TypeHoleOrigin {} -> f orig
         PatCheckOrigin {} -> f orig
@@ -1193,10 +1171,6 @@ data FixedRuntimeRepContext
 data RepPolyId
   -- | A representation-polymorphic 'PrimOp'.
   = RepPolyPrimOp
-  -- | An unboxed tuple constructor.
-  | RepPolyTuple
-  -- | An unboxed sum constructor.
-  | RepPolySum
   -- | An unspecified representation-polymorphic function,
   -- e.g. a pseudo-op such as 'coerce'.
   | RepPolyFunction
@@ -1413,8 +1387,6 @@ pprRepPolyId id' nm = id_desc <+> quotes (ppr nm)
   where
     id_desc = case id' of
       RepPolyPrimOp   {} -> text "the primop"
-      RepPolySum      {} -> text "the unboxed sum constructor"
-      RepPolyTuple    {} -> text "the unboxed tuple constructor"
       RepPolyFunction {} -> empty
 
 
@@ -1563,10 +1535,8 @@ pprExpectedFunTyHerald (FRRRepPolyUnliftedNewtype dc)
 type SafeOverlapping = Bool
 
 data InstanceWhat  -- How did we solve this constraint?
-  = BuiltinEqInstance    -- Built-in solver for (t1 ~ t2), (t1 ~~ t2), Coercible t1 t2
-                         -- See GHC.Tc.Solver.InertSet Note [Solved dictionaries]
 
-  | BuiltinTypeableInstance TyCon   -- Built-in solver for Typeable (T t1 .. tn)
+  = BuiltinTypeableInstance TyCon   -- Built-in solver for Typeable (T t1 .. tn)
                          -- See Note [Well-levelled instance evidence]
 
   | BuiltinInstance      -- Built-in solver for (C t1 .. tn) where C is
@@ -1585,7 +1555,6 @@ data InstanceWhat  -- How did we solve this constraint?
 instance Outputable InstanceWhat where
   ppr BuiltinInstance   = text "a built-in instance"
   ppr BuiltinTypeableInstance {} = text "a built-in typeable instance"
-  ppr BuiltinEqInstance = text "a built-in equality instance"
   ppr LocalInstance     = text "a locally-quantified instance"
   ppr (TopLevInstance { iw_dfun_id = dfun })
       = hang (text "instance" <+> pprSigmaType (idType dfun))

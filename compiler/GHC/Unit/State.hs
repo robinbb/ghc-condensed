@@ -87,7 +87,6 @@ import GHC.Driver.DynFlags
 import GHC.Types.UnresolvedImport
 
 import GHC.Platform
-import GHC.Platform.Ways
 
 import GHC.Unit.Database
 import GHC.Unit.Home
@@ -177,7 +176,6 @@ import Data.Set qualified as Set
 -- | Unit configuration
 data UnitConfig = UnitConfig
    { unitConfigPlatformArchOS :: !ArchOS        -- ^ Platform arch and OS
-   , unitConfigWays           :: !Ways          -- ^ Ways to use
 
    , unitConfigAllowVirtual   :: !Bool          -- ^ Allow virtual units
       -- ^ Do we allow the use of virtual units instantiated on-the-fly (see
@@ -232,7 +230,6 @@ initUnitConfig dflags home_units =
    in UnitConfig
       { unitConfigPlatformArchOS = platformArchOS (targetPlatform dflags)
       , unitConfigProgramName    = programName dflags
-      , unitConfigWays           = ways dflags
       , unitConfigAllowVirtual   = allow_virtual_units
 
       , unitConfigGlobalDB       = globalPackageDatabasePath dflags

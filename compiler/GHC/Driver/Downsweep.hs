@@ -1492,8 +1492,7 @@ summariseFile hsc_env' home_unit summ_cache_ref src_fn mb_phase maybe_buf
           addHomeModuleToFinder fc home_unit' pi_mod_name location hsc_src
 
         liftIO $ makeNewModSummary hsc_env $ MakeNewModSummary
-            { nms_src_fn = src_fn'
-            , nms_src_hash = src_hash
+            { nms_src_hash = src_hash
             , nms_hsc_src = hsc_src
             , nms_location = location
             , nms_mod = mod'
@@ -1741,8 +1740,7 @@ summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env loc
                      $ DriverUnexpectedSignature pi_mod_name (checkBuildingCabalPackage dflags) instantiations
 
           liftIO $ makeNewModSummary hsc_env $ MakeNewModSummary
-              { nms_src_fn = src_fn
-              , nms_src_hash = src_hash
+              { nms_src_hash = src_hash
               , nms_hsc_src = hsc_src
               , nms_location = location'
               , nms_mod = mod''
@@ -1759,8 +1757,7 @@ summariseModuleWithSource home_unit summ_cache_ref is_boot maybe_buf hsc_env loc
 -- code more readable, not exported.
 data MakeNewModSummary
   = MakeNewModSummary
-      { nms_src_fn :: FilePath
-      , nms_src_hash :: Fingerprint
+      { nms_src_hash :: Fingerprint
       , nms_hsc_src :: HscSource
       , nms_location :: ModLocation
       , nms_mod :: Module

@@ -29,8 +29,6 @@ identsS = \case
   ReturnStat e       -> identsE e
   IfStat e s1 s2     -> identsE e ++ identsS s1 ++ identsS s2
   WhileStat _ e s    -> identsE e ++ identsS s
-  ForStat init p step body -> identsS init ++ identsE p ++ identsS step ++ identsS body
-  ForInStat _ i e s  -> [i] ++ identsE e ++ identsS s
   SwitchStat e xs s  -> identsE e ++ concatMap traverseCase xs ++ identsS s
                            where traverseCase (e',s') = identsE e' ++ identsS s'
   TryStat s1 i s2 s3 -> identsS s1 ++ [i] ++ identsS s2 ++ identsS s3
@@ -38,9 +36,7 @@ identsS = \case
   ApplStat e es      -> identsE e ++ concatMap identsE es
   UOpStat _op e      -> identsE e
   AssignStat e1 _op e2 -> identsE e1 ++ identsE e2
-  LabelStat _l s     -> identsS s
   BreakStat{}        -> []
-  ContinueStat{}     -> []
   FuncStat i args body -> [i] ++ args ++ identsS body
 
 {-# INLINE identsE #-}
@@ -62,7 +58,6 @@ identsV = \case
   JDouble{}    -> []
   JInt{}       -> []
   JStr{}       -> []
-  JRegEx{}     -> []
   JBool{}      -> []
   JHash m      -> concatMap identsE (nonDetEltsUniqMap m)
   JFunc args s -> args ++ identsS s
@@ -77,9 +72,6 @@ jStgStatToJS  = \case
   ReturnStat e          -> JS.ReturnStat $ jStgExprToJS e
   IfStat c t e          -> JS.IfStat (jStgExprToJS c) (jStgStatToJS t) (jStgStatToJS e)
   WhileStat is_do c e   -> JS.WhileStat is_do (jStgExprToJS c) (jStgStatToJS e)
-  ForStat init p step body -> JS.ForStat  (jStgStatToJS init) (jStgExprToJS p)
-                                           (jStgStatToJS step) (jStgStatToJS body)
-  ForInStat is_each i iter body -> JS.ForInStat (is_each) i (jStgExprToJS iter) (jStgStatToJS body)
   SwitchStat struct ps def -> JS.SwitchStat
                               (jStgExprToJS struct)
                               (map (\(p1, p2) -> (jStgExprToJS p1, jStgStatToJS p2)) ps)
@@ -89,9 +81,7 @@ jStgStatToJS  = \case
   ApplStat rator rand   -> JS.ApplStat (jStgExprToJS rator) $ map jStgExprToJS rand
   UOpStat  rator rand   -> JS.UOpStat (jStgUOpToJS rator) (jStgExprToJS rand)
   AssignStat lhs op rhs -> JS.AssignStat (jStgExprToJS lhs) (jStgAOpToJS op) (jStgExprToJS rhs)
-  LabelStat lbl stmt    -> JS.LabelStat lbl (jStgStatToJS stmt)
   BreakStat m_l         -> JS.BreakStat $! m_l
-  ContinueStat m_l      -> JS.ContinueStat $! m_l
   FuncStat i args body  -> JS.FuncStat i args $ jStgStatToJS body
 
 jStgExprToJS :: JStgExpr -> JS.JExpr
@@ -111,7 +101,6 @@ jStgValToJS = \case
   JDouble d -> JS.JDouble d
   JInt i    -> JS.JInt   i
   JStr s    -> JS.JStr   s
-  JRegEx f  -> JS.JRegEx f
   JBool b   -> JS.JBool  b
   JHash m   -> JS.JHash $ mapUniqMapM satHash m
     where

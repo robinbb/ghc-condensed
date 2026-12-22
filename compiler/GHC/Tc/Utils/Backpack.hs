@@ -982,9 +982,9 @@ checkImplements impl_mod req_mod@(Module uid mod_name) = do
       -- STEP 4: Now that the export is complete, rename the interface...
       sig_iface <- tcRnModIface insts (Just nsubst) isig_iface
 
-      -- STEP 5: ...and typecheck it.  (Note that in both cases, the nsubst
-      -- lets us determine how top-level identifiers should be handled.)
-      sig_details <- initIfaceTcRn $ typecheckIfaceForInstantiate nsubst sig_iface
+      -- STEP 5: ...and typecheck it.  (The nsubst of the renaming
+      -- determines how top-level identifiers are handled.)
+      sig_details <- initIfaceTcRn $ typecheckIfaceForInstantiate sig_iface
 
       -- STEP 6: Check that it's sufficient
       tcg_env <- getGblEnv

@@ -3313,7 +3313,6 @@ data LintLocInfo
   | CaseTy CoreExpr     -- The type field of a case expression
                         -- with this scrutinee
   | IdTy Id             -- The type field of an Id binder
-  | AnExpr CoreExpr     -- Some expression
   | ImportedUnfolding SrcLoc -- Some imported unfolding (ToDo: say which)
   | TopLevelBindings
   | InType Type         -- Inside a type
@@ -3716,9 +3715,6 @@ dumpLoc (BodyOfLetRec [])
 
 dumpLoc (BodyOfLetRec bs@(b:_))
   = ( getSrcLoc b, text "In the body of a letrec with binders" <+> pp_binders bs)
-
-dumpLoc (AnExpr e)
-  = (noSrcLoc, text "In the expression:" <+> ppr e)
 
 dumpLoc (CaseAlt (Alt con args _))
   = (noSrcLoc, text "In a case alternative:" <+> parens (ppr con <+> pp_binders args))

@@ -135,7 +135,6 @@ module GHC.Tc.Utils.Monad(
   initIfaceTcRn,
   initIfaceCheck,
   initIfaceLcl,
-  initIfaceLclWithSubst,
   initIfaceLoad,
   initIfaceLoadModule,
   getIfModule,
@@ -419,7 +418,6 @@ initTcGblEnv hsc_env hsc_src keep_rn_syntax mod' loc =
                              then Just []
                              else maybe_rn_syntax []
           , tcg_rn_decls            = maybe_rn_syntax emptyRnGroup
-          , tcg_tr_module           = Nothing
           , tcg_binds               = emptyLHsBinds
           , tcg_imp_specs           = []
           , tcg_sigs                = emptyNameSet
@@ -438,7 +436,6 @@ initTcGblEnv hsc_env hsc_src keep_rn_syntax mod' loc =
           , tcg_zany_n              = zany_n_var
           , tcg_keep                = keep_var
           , tcg_hdr_info            = (Nothing,Nothing)
-          , tcg_main                = Nothing
           , tcg_self_boot           = NoSelfBoot
           , tcg_safe_infer          = infer_var
           , tcg_safe_infer_reasons  = infer_reasons_var
@@ -1482,7 +1479,6 @@ mkCtLocEnv lcl_env =
            , ctl_ctxt  = getLclEnvErrCtxt lcl_env
            , ctl_loc = getLclEnvLoc lcl_env
            , ctl_tclvl = getLclEnvTcLevel lcl_env
-           , ctl_in_gen_code = lclEnvInGeneratedCode lcl_env
            , ctl_rdr = getLclEnvRdrEnv lcl_env
            }
 
@@ -2435,7 +2431,6 @@ mkIfLclEnv mod' loc boot
                    = IfLclEnv { if_mod     = mod',
                                 if_loc     = loc,
                                 if_boot    = boot,
-                                if_nsubst  = Nothing,
                                 if_implicits_env = Nothing,
                                 if_tv_env  = emptyFsEnv,
                                 if_id_env  = emptyFsEnv }
@@ -2454,8 +2449,7 @@ initIfaceTcRn thing_inside
               -- we DEFINITELY do not want to knot tie.
               is_instantiate = fromMaybe False (isHomeUnitInstantiating <$> mhome_unit)
 
-              if_env = IfGblEnv { if_doc = text "initIfaceTcRn"
-                                , if_rec_types = if is_instantiate
+              if_env = IfGblEnv { if_rec_types = if is_instantiate
                                                  then emptyKnotVars
                                                  else readTcRef <$> knot_vars }
 
@@ -2466,7 +2460,6 @@ initIfaceTcRn thing_inside
 initIfaceLoad :: HscEnv -> IfG a -> IO a
 initIfaceLoad hsc_env do_this
  = do let gbl_env = IfGblEnv {
-                        if_doc = text "initIfaceLoad",
                         if_rec_types = emptyKnotVars
                     }
       initTcRnIf IfaceTag (hsc_env { hsc_type_env_vars = emptyKnotVars }) gbl_env () do_this
@@ -2477,17 +2470,15 @@ initIfaceLoad hsc_env do_this
 initIfaceLoadModule :: HscEnv -> Module -> IfG a -> IO a
 initIfaceLoadModule hsc_env this_mod do_this
  = do let gbl_env = IfGblEnv {
-                        if_doc = text "initIfaceLoadModule",
                         if_rec_types = readTcRef <$> knotVarsWithout this_mod (hsc_type_env_vars hsc_env)
                     }
       initTcRnIf IfaceTag hsc_env gbl_env () do_this
 
-initIfaceCheck :: SDoc -> HscEnv -> IfG a -> IO a
+initIfaceCheck :: HscEnv -> IfG a -> IO a
 -- Used when checking the up-to-date-ness of the old Iface
 -- Initialise the environment with no useful info at all
-initIfaceCheck doc hsc_env do_this
+initIfaceCheck hsc_env do_this
  = do let gbl_env = IfGblEnv {
-                        if_doc = text "initIfaceCheck" <+> doc,
                         if_rec_types = readTcRef <$> hsc_type_env_vars hsc_env
                     }
       initTcRnIf IfaceTag hsc_env gbl_env () do_this
@@ -2495,13 +2486,6 @@ initIfaceCheck doc hsc_env do_this
 initIfaceLcl :: Module -> SDoc -> IsBootInterface -> IfL a -> IfM lcl a
 initIfaceLcl mod' loc_doc hi_boot_file thing_inside
   = setLclEnv (mkIfLclEnv mod' loc_doc hi_boot_file) thing_inside
-
--- | Initialize interface typechecking, but with a 'NameShape'
--- to apply when typechecking top-level 'OccName's (see
--- 'lookupIfaceTop')
-initIfaceLclWithSubst :: Module -> SDoc -> IsBootInterface -> NameShape -> IfL a -> IfM lcl a
-initIfaceLclWithSubst mod' loc_doc hi_boot_file nsubst thing_inside
-  = setLclEnv ((mkIfLclEnv mod' loc_doc hi_boot_file) { if_nsubst = Just nsubst }) thing_inside
 
 getIfModule :: IfL Module
 getIfModule = do { env <- getLclEnv; return (if_mod env) }

@@ -26,7 +26,7 @@ import GHC.Types.ThLevelIndex
 ---------------------------
 
 data SpliceType = Typed | Untyped
-data SpliceOrBracket = IsSplice | IsBracket
+data SpliceOrBracket = IsSplice
 
 data ThLevel    -- See Note [Template Haskell state diagram]
                 -- and Note [Template Haskell levels] in GHC.Tc.Gen.Splice

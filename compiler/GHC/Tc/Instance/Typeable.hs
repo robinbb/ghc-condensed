@@ -14,7 +14,6 @@ module GHC.Tc.Instance.Typeable (
 where
 
 import GHC.Prelude
-import GHC.Platform
 
 import GHC.Hs
 
@@ -540,8 +539,7 @@ ghcTypesTypeableTyCons = [ runtimeRepTyCon, levityTyCon
                          , vecCountTyCon, vecElemTyCon ]
 
 data TypeableStuff
-    = Stuff { platform       :: Platform        -- ^ Target platform
-            , trTyConDataCon :: DataCon         -- ^ of @TyCon@
+    = Stuff { trTyConDataCon :: DataCon         -- ^ of @TyCon@
             , trNameLit      :: FastString -> LHsExpr GhcTc
                                                 -- ^ To construct @TrName@s
               -- The various TyCon and DataCons of KindRep
@@ -560,7 +558,6 @@ data TypeableStuff
 -- | Collect various tidbits which we'll need to generate TyCon representations.
 collect_stuff :: TcM TypeableStuff
 collect_stuff = do
-    platform               <- targetPlatform <$> getDynFlags
     trTyConDataCon         <- tcLookupKnownOccDataCon trTyConDataConOcc
     kindRepTyCon           <- tcLookupKnownOccTyCon   kindRepTyConOcc
     kindRepTyConAppDataCon <- tcLookupKnownOccDataCon kindRepTyConAppDataConOcc

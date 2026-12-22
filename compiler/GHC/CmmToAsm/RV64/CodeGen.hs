@@ -137,8 +137,6 @@ mkBlocks ::
   ([Instr], [GenBasicBlock Instr], [GenCmmDecl RawCmmStatics h g])
 mkBlocks (NEWBLOCK id') (instrs, blocks, statics) =
   ([], BasicBlock id' instrs : blocks, statics)
-mkBlocks (LDATA sec dat) (instrs, blocks, statics) =
-  (instrs, blocks, CmmData sec dat : statics)
 mkBlocks instr (instrs, blocks, statics) =
   (instr : instrs, blocks, statics)
 
@@ -2116,7 +2114,6 @@ makeFarBranches {- only used when debugging -} _platform statics basic_blocks = 
       DELTA {} -> 0
       -- At this point there should be no NEWBLOCK in the instruction stream (pos, mapInsert bid pos m)
       NEWBLOCK {} -> panic "mkFarBranched - Unexpected"
-      LDATA {} -> panic "mkFarBranched - Unexpected"
       PUSH_STACK_FRAME -> 4
       POP_STACK_FRAME -> 4
       ADD {} -> 1

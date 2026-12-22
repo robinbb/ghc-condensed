@@ -704,7 +704,6 @@ setUnitDynFlagsNoCheck uid dflags1 = do
 
   let unit_env0 = unit_env
         { ue_platform        = targetPlatform dflags
-        , ue_namever         = ghcNameVersion dflags
         }
 
   -- if necessary, change the key for the currently active unit
@@ -790,7 +789,6 @@ setProgramDynFlags_ invalidate_needed dflags = do
         let dflags1 = homeUnitEnv_dflags $ HUG.unitEnv_lookup (ue_currentUnit old_unit_env) home_unit_graph
         let unit_env = UnitEnv
               { ue_platform        = targetPlatform dflags1
-              , ue_namever         = ghcNameVersion dflags1
               , ue_home_unit_graph = home_unit_graph
               , ue_current_unit    = ue_currentUnit old_unit_env
               , ue_module_graph    = ue_module_graph old_unit_env
@@ -848,7 +846,6 @@ setProgramHUG_ invalidate_needed new_hug0 = do
       let dflags1 = homeUnitEnv_dflags $ HUG.unitEnv_lookup (ue_currentUnit unit_env0) home_unit_graph
       let unit_env = UnitEnv
             { ue_platform        = targetPlatform dflags1
-            , ue_namever         = ghcNameVersion dflags1
             , ue_home_unit_graph = home_unit_graph
             , ue_current_unit    = ue_currentUnit unit_env0
             , ue_eps             = ue_eps unit_env0

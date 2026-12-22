@@ -121,7 +121,6 @@ import GHC.CmmToAsm.Format
 import GHC.CmmToAsm.Types
 import GHC.Platform.Reg
 import GHC.Platform.Reg.Class (RegArch (..), registerArch)
-import qualified GHC.Platform.Reg.Class.Separate  as Separate
 import qualified GHC.Platform.Reg.Class.Unified   as Unified
 import qualified GHC.Platform.Reg.Class.NoVectors as NoVectors
 
@@ -760,7 +759,6 @@ clobberRegs clobbered
         let allRegClasses =
                case registerArch (platformArch platform) of
                  Unified   ->   Unified.allRegClasses
-                 Separate  ->  Separate.allRegClasses
                  NoVectors -> NoVectors.allRegClasses
             allFreeRegs' = foldMap (\ rc -> frGetFreeRegs rc freeregs) allRegClasses
 
