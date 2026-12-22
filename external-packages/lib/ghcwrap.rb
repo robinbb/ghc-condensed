@@ -4,15 +4,13 @@ require 'fileutils'
 require 'rbconfig'
 
 # The corpus hands cabal a wrapper around the compiler that heals the
-# generated code a build makes, which this compiler rejects:
-# alex and happy write a fixed block of imports into every lexer and parser,
-# and an unused import is an error in this compiler, so when a compilation
-# fails with nothing but unused-import errors in a generated module, the
-# wrapper trims those imports from the generated file (prelude-imports/
-# unused.rb) and compiles once more; and the alex on the PATH, which
-# generates alex's own lexer, writes an OPTIONS_GHC pragma with
-# -fno-warn-unused-imports, a flag this compiler rejects, so a removed
-# warning flag in a generated module's pragma is dropped the same way.
+# parsers happy generates, which this compiler rejects:
+# happy writes a fixed block of imports and template definitions into every
+# parser, and an unused import or top-level binding is an error in this
+# compiler, so when a compilation fails with nothing but such errors in a
+# generated module, the wrapper deletes them from the generated file (the
+# imports through prelude-imports/unused.rb) and compiles once more. The
+# corpus alex writes only what a lexer uses, so a lexer needs no healing.
 # happy also ends the token case of every parser with a wildcard
 # alternative, and a redundant match is an error in this compiler, so
 # when a grammar's token patterns cover every token the wrapper deletes
@@ -58,10 +56,9 @@ module GhcWrap
       #!#{RbConfig.ruby}
       # frozen_string_literal: true
       # Written by external-packages/lib/ghcwrap.rb (see there): runs the
-      # compiler, and when the compilation fails with nothing but
-      # unused-import errors, removed warning flags or happy's unreachable
-      # wildcard alternative in alex- or happy-generated modules, heals those
-      # files and runs it again.
+      # compiler, and when the compilation fails with nothing but unused
+      # imports and bindings or the unreachable wildcard alternative in
+      # happy-generated modules, heals those files and runs it again.
 
       # Run the compiler, passing its output through and keeping its stderr.
       # Its stdin and stdout are the wrapper's own: GHCi reads its commands
@@ -79,17 +76,16 @@ module GhcWrap
         [status, err]
       end
 
-      # A file alex or happy wrote: only those are healed (alex_base rather
-      # than alex_tab_size alone, which a heal may have deleted).
+      # A file happy wrote: only those are healed.
       def generated?(f)
-        File.file?(f) && ((text = File.read(f)).include?('alex_base') || text.include?('alex_tab_size') || text.include?('-- parser produced by Happy'))
+        File.file?(f) && File.read(f).include?('-- parser produced by Happy')
       end
 
       # Up to five rounds: a module that waited on a failing one gets its
       # turn only after that one is healed.
       # The rest of a deleted block: its indented lines, and a CPP directive
-      # whose next non-directive line is indented (alex's wrapper template
-      # keeps its #ifdefs inside a definition, runAlex's user-state field).
+      # whose next non-directive line is indented (happy's template keeps
+      # #ifdefs inside a definition, happyIndexOffAddr's WORDS_BIGENDIAN).
       def block_end(lines, i)
         while i < lines.size
           if lines[i] =~ /\\A[ \\t]/
@@ -105,10 +101,10 @@ module GhcWrap
         end
         i
       end
-      # An unused import reported at a grammar (.x, .y) through the LINE
-      # pragma of the lexer or parser generated from it: a template-only
-      # import the fork's import pass listed (uncurry for alex's utf8Encode),
-      # unused once the template binding is deleted. The site moves to the
+      # An unused import reported at a grammar (.y, .ly) through the LINE
+      # pragma of the parser generated from it: a template-only import the
+      # fork's import pass listed in the grammar's header, unused once the
+      # template binding is deleted. The site moves to the
       # generated file, found under the -i directories by the pragma naming
       # the grammar, at the physical line the pragma maps the reported one to;
       # trim_file still checks the quoted source line there.
@@ -123,7 +119,7 @@ module GhcWrap
       end
 
       def remap_grammar_site(s)
-        return false if s['path'].start_with?('/') || s['path'] !~ /\\.(x|y|ly)\\z/
+        return false if s['path'].start_with?('/') || s['path'] !~ /\\.(y|ly)\\z/
         dirs = ghc_args.filter_map { |a| a[/\\A-i(.+)\\z/, 1] } + ['.']
         base = File.basename(s['path']).sub(/\\.[^.]+\\z/, '')
         dirs.each do |d|
@@ -152,7 +148,7 @@ module GhcWrap
         false
       end
 
-      HEALED = %w[66111 38856 93741 04924 53633 40910 04214].freeze
+      HEALED = %w[66111 38856 53633 40910].freeze
       # A GHCi session (cabal-testsuite's servers, cabal repl) heals nothing,
       # so the compiler replaces the wrapper: a wrapper between them dies of
       # the SIGINT a harness sends the process group to stop a session, which
@@ -164,36 +160,6 @@ module GhcWrap
         codes = err.scan(/^\\S+:\\d+:\\d+(?:-\\d+)?: error: \\[GHC-(\\d+)\\]/).flatten
         exit(status.exitstatus || 1) if codes.empty? || !(codes - HEALED).empty?
         healed = []
-        # a warning flag this compiler lacks, or the -fno-warn- spelling it no
-        # longer has (GHC-04924), in the OPTIONS_GHC pragma of a generated
-        # module: the alex on the PATH writes -fno-warn-unused-imports
-        err.scan(/^(\\S+):(\\d+):\\d+(?:-\\d+)?: error: \\[GHC-(?:93741|04924)\\]\\n[ \\t]*(?:unrecognised warning flag|Unknown flag in  \\{-# OPTIONS_GHC #-\\} pragma): (\\S+)/).each do |path, line, flag|
-          f = File.expand_path(path, Dir.pwd)
-          next unless generated?(f)
-          lines = File.readlines(f)
-          i = line.to_i - 1
-          next unless lines[i]&.include?(flag)
-          l = lines[i].sub(/[ \\t]*\#{Regexp.escape(flag)}(?=[ \\t#])/, '')
-          l = "\\n" if l.match?(/\\A\\{-#\\s*OPTIONS_GHC\\s*#-\\}\\s*\\z/)
-          lines[i] = l
-          File.write(f, lines.join)
-          healed << "\#{flag} from \#{File.basename(f)}"
-        end
-        # an identity conversion (GHC-04214, an error in this compiler) in a
-        # generated module: alex's template writes `case fromIntegral c of`
-        # for every lexer, an identity when the lexer's alexGetByte yields
-        # an Int, so the call goes from the generated line
-        err.scan(/^(\\S+):(\\d+):\\d+(?:-\\d+)?: error: \\[GHC-04214\\]/).each do |path, line|
-          f = File.expand_path(path, Dir.pwd)
-          next unless generated?(f)
-          lines = File.readlines(f)
-          i = line.to_i - 1
-          l = lines[i]&.sub(/(?<![\\w'.])(?:fromIntegral|realToFrac|toInteger|toRational)\\s+(?=[A-Za-z_(])/, '')
-          next if l.nil? || l == lines[i]
-          lines[i] = l
-          File.write(f, lines.join)
-          healed << "an identity conversion from \#{File.basename(f)}"
-        end
         # the wildcard alternative happy writes at the end of the token case,
         # redundant when the grammar's token patterns cover every token: a
         # redundant match is an error in this compiler
@@ -207,9 +173,9 @@ module GhcWrap
           File.write(f, lines.join)
           healed << "the wildcard token alternative of \#{File.basename(f)}"
         end
-        # a template binding the generated code never uses (alex's left-context
-        # predicates, happy's happyFmap1, the happyOut accessor of a nonterminal
-        # no action reads): an unexported, unused top-level binding is an error
+        # a template binding the generated code never uses (happy's
+        # happyFmap1, the happyOut accessor of a nonterminal no action
+        # reads): an unexported, unused top-level binding is an error
         # in this compiler, so its declaration group goes (the signature, the
         # equations with their continuation lines, an INLINE pragma, its entry
         # in a comma-separated signature); happy's coerce mode also declares
@@ -231,12 +197,12 @@ module GhcWrap
               kept = parts - [name]
               out << "\#{kept.join(', ')} :: \#{ty}" unless kept.empty?
               changed = true; i += 1
-            elsif kind.nil? && (l[/\\A[A-Za-z0-9_']+/] == name || l =~ /\\A\\(?[A-Za-z0-9_']+\\s+`\#{Regexp.escape(name)}`\\s/ || l =~ /\\A\\{-#\\s*(?:NO)?INLIN(?:E|ABLE)\\s+\#{Regexp.escape(name)}\\s*#-\\}\\s*\\z/)
-              # a plain, an infix (alex's `andBegin`) or a pragma line of the name
+            elsif kind.nil? && (l[/\\A[A-Za-z0-9_']+/] == name || l =~ /\\A\\{-#\\s*(?:NO)?INLIN(?:E|ABLE)\\s+\#{Regexp.escape(name)}\\s*#-\\}\\s*\\z/)
+              # a plain or a pragma line of the name
               changed = true; i += 1
               i = block_end(lines, i)
             elsif kind.to_s.start_with?('type') && l =~ /\\A(?:type|newtype|data)\\s+\#{Regexp.escape(name)}(?![A-Za-z0-9_'])/
-              # a type synonym of the wrapper template (alex's Byte)
+              # a type or newtype declaration of the template
               changed = true; i += 1
               i = block_end(lines, i)
             else
@@ -254,7 +220,7 @@ module GhcWrap
           sites.each do |s|
             next if generated?(File.expand_path(s['path'].start_with?('/') ? s['path'] : File.join(s['dir'], s['path'])))
             next if remap_grammar_site(s)
-            $stderr.puts "ghc-wrapper: no generated file maps \#{s['path']}:\#{s['line']} (cwd \#{Dir.pwd}; -i \#{ghc_args.grep(/\\A-i./).join(' ')})" if s['path'] =~ /\\.(x|y|ly)\\z/
+            $stderr.puts "ghc-wrapper: no generated file maps \#{s['path']}:\#{s['line']} (cwd \#{Dir.pwd}; -i \#{ghc_args.grep(/\\A-i./).join(' ')})" if s['path'] =~ /\\.(y|ly)\\z/
           end
           by_file = sites.group_by { |s| File.expand_path(s['path'].start_with?('/') ? s['path'] : File.join(s['dir'], s['path'])) }
           if !by_file.empty? && by_file.keys.all? { |f| generated?(f) }

@@ -200,7 +200,8 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   `cabal` commands work in this directory too. Do not edit by hand.
 - `check.rb`: the driver described above. It hands cabal the compiler
   through a wrapper written by `lib/ghcwrap.rb` into `dist/<digest>/bin/`,
-  which heals the lexers and parsers alex and happy generate (see there).
+  which heals the parsers happy generates (see there); the corpus alex
+  writes lexers that need no healing.
   The `Paths_<pkg>` and `PackageInfo_<pkg>` modules need no healing: every
   cabal and custom Setup here links the in-tree Cabal, whose template
   writes `NoOverloadedStrings` and `NoOverloadedLists` instead of

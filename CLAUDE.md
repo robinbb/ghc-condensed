@@ -120,13 +120,12 @@ Read first:
   file, the lines the build reported unused and alex's
   `-fno-warn-unused-imports` pragma line (delete the generated file for the
   table to apply), and the corpus wrapper (`lib/ghcwrap.rb`) trims them from
-  a generated module itself when a compilation fails on nothing else, and
-  likewise drops a removed warning flag from a generated module's
-  OPTIONS_GHC pragma (the alex on the PATH, which generates alex's own
-  lexer, writes `-fno-warn-unused-imports`; an unrecognised flag is an
-  error), and deletes the wildcard alternative happy writes at the end of
-  every parser's token case when the grammar's token patterns cover every
-  token (purescript's CST parser; a redundant match is an error). A corpus
+  a happy-generated module itself when a compilation fails on nothing else
+  (the corpus alex writes only the imports and definitions a lexer uses,
+  since 2026-12-22, so the wrapper heals no lexer), and deletes the
+  wildcard alternative happy writes at the end of every parser's token
+  case when the grammar's token patterns cover every token (purescript's
+  CST parser; a redundant match is an error). A corpus
   package that runs happy at build time must name it in
   `build-tool-depends`, or cabal takes the unpatched happy on the nix PATH
   (alex's cabal file carries the field). alex injects only CPP and
@@ -741,8 +740,9 @@ generated parser or lexer defines template bindings the grammar never uses,
 which `dropUnusedTemplateBindings` in `hadrian/src/Rules/Generate.hs`
 deletes per generated file (the names the build reported; `happyInTok`
 applies the `HappyAbsSyn` newtype constructor, which happy's note wants
-kept, instead of a synonym) and the corpus wrapper deletes from a generated
-module on the error's report; alex's injected `-fno-warn-unused-binds`
+kept, instead of a synonym) and the corpus wrapper deletes from a
+happy-generated module on the error's report (the corpus alex leaves them
+out since 2026-12-22); alex's injected `-fno-warn-unused-binds`
 pragma line goes the same way as its imports line. The check runs after the
 typechecker and masks nothing, so the measurement is a warning pass with the
 still-flagged compiler:
@@ -790,7 +790,8 @@ not render, so no ref changed); and `--only=` with a name that is not a test
 found a type-level operator in an export list (`type (<&>)`), a benchmark
 stanza whose only use of a package was dead, which the unused-packages check
 then reports, and the corpus wrapper's generated-file test keyed on
-`alex_tab_size`, which its own first heal deletes (now `alex_base`); and
+`alex_tab_size`, which its own first heal deletes (then `alex_base`; the
+wrapper heals happy output alone since 2026-12-22); and
 alex's own test suite, which compiles its lexers through the wrapper with
 `-Wall -Werror` once alex builds, taught the heal the template's type
 synonym (`type Byte`) and its infix definition (`` `andBegin` ``), a
@@ -1277,8 +1278,8 @@ generated file is deleted (the four stage-1 compiler lexers, Cabal-syntax's
 Lexer.hs, and the autogen `Paths_*.hs` with its directory's
 `cabal_macros.h`); the stage-0 copies keep the old spelling until a clean
 build, since the bootstrap compiler accepts it. The corpus alex copies write
-`-Wno-` themselves, and the corpus wrapper heals GHC-04924 in a generated
-module as it heals GHC-93741. `lib/strip.rb` rewrites the old spellings,
+`-Wno-` themselves (`-Wno-missing-signatures` alone since 2026-12-22), so
+the corpus wrapper heals no flag. `lib/strip.rb` rewrites the old spellings,
 `-Wnot` and the alias in corpus pragmas and cabal options (`OLD_SPELLING`,
 `RENAMED_WARNINGS`); hspec-discover's generated Spec header is edited in
 both copies, and `intree.rb` is rerun after a library's cabal file changes.
