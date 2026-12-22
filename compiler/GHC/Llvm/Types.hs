@@ -80,8 +80,8 @@ ppLlvmType t = case t of
   LMStruct tys   -> text "<{" <> ppCommaJoin ppLlvmType tys <> text "}>"
   LMStructU tys  -> text "{" <> ppCommaJoin ppLlvmType tys <> text "}"
   LMAlias (s,_)  -> char '%' <> ftext s
-  LMFunction (LlvmFunctionDecl _ _ _ r varg p _)
-    -> ppLlvmType r <+> lparen <> ppParams varg p <> rparen
+  LMFunction (LlvmFunctionDecl _ _ _ r p _)
+    -> ppLlvmType r <+> lparen <> ppParams p <> rparen
 {-# SPECIALIZE ppLlvmType :: LlvmType -> SDoc #-}
 {-# SPECIALIZE ppLlvmType :: LlvmType -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
@@ -94,17 +94,12 @@ ppLlvmTypeShort t = case t of
   LMVector l t' -> "v" ++ show l ++ ppLlvmTypeShort t'
   _ -> pprPanic "ppLlvmTypeShort" (ppLlvmType t)
 
-ppVarArgsEllipsis :: IsLine doc => LlvmParameterListType -> [LlvmParameter] -> doc
-ppVarArgsEllipsis list_type _
-  = case list_type of
-      FixedArgs           -> text ""
+ppParams :: IsLine doc => [LlvmParameter] -> doc
+ppParams p
+  = ppCommaJoin ppLlvmType (map fst p)
 
-ppParams :: IsLine doc => LlvmParameterListType -> [LlvmParameter] -> doc
-ppParams varg p
-  = ppCommaJoin ppLlvmType (map fst p) <> ppVarArgsEllipsis varg p
-
-{-# SPECIALIZE ppParams :: LlvmParameterListType -> [LlvmParameter] -> SDoc #-}
-{-# SPECIALIZE ppParams :: LlvmParameterListType -> [LlvmParameter] -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
+{-# SPECIALIZE ppParams :: [LlvmParameter] -> SDoc #-}
+{-# SPECIALIZE ppParams :: [LlvmParameter] -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
 -- | An LLVM section definition. If Nothing then let LLVM decide the section
 type LMSection = Maybe LMString
@@ -317,8 +312,6 @@ data LlvmFunctionDecl = LlvmFunctionDecl {
         funcCc        :: LlvmCallConvention,
         -- | Type of the returned value
         decReturnType :: LlvmType,
-        -- | Indicates if this function uses varargs
-        decVarargs    :: LlvmParameterListType,
         -- | Parameter types and attributes
         decParams     :: [LlvmParameter],
         -- | Function align value, must be power of 2
@@ -429,13 +422,6 @@ ppLlvmCallConvention CC_Ccc       = text "ccc"
 ppLlvmCallConvention CC_Ghc       = text "ghccc"
 {-# SPECIALIZE ppLlvmCallConvention :: LlvmCallConvention -> SDoc #-}
 {-# SPECIALIZE ppLlvmCallConvention :: LlvmCallConvention -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
-
-
--- | Functions can have a fixed amount of parameters, or a variable amount.
-data LlvmParameterListType
-  -- Fixed amount of arguments.
-  = FixedArgs
-  deriving (Eq,Show)
 
 
 -- | Linkage type of a symbol.

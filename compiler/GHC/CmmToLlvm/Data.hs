@@ -127,7 +127,7 @@ genGlobalLabelArray var_nm clbls = do
         in LMStaticStrucU [prio, fn, null'] entry_ty
 
     arr_var = LMGlobalVar var_nm arr_ty Appending Nothing Nothing Global
-    mkFunTy lbl = LMFunction $ LlvmFunctionDecl lbl ExternallyVisible CC_Ccc LMVoid FixedArgs [] Nothing
+    mkFunTy lbl = LMFunction $ LlvmFunctionDecl lbl ExternallyVisible CC_Ccc LMVoid [] Nothing
     entry_ty = LMStructU [i32, LMPointer $ mkFunTy $ fsLit "placeholder", LMPointer i8]
     arr_ty = LMArray (length clbls) entry_ty
 

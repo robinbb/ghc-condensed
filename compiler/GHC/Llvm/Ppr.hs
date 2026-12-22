@@ -124,10 +124,8 @@ ppLlvmFunction opts fun =
 
 -- | Print out a function definition header.
 ppLlvmFunctionHeader :: IsLine doc => LlvmFunctionDecl -> [LMString] -> doc
-ppLlvmFunctionHeader (LlvmFunctionDecl n l c r varg p a) args
-  = let varg' = case varg of
-                      _otherwise          -> text ""
-        align = case a of
+ppLlvmFunctionHeader (LlvmFunctionDecl n l c r p a) args
+  = let align = case a of
                      Just a' -> text " align " <> int a'
                      Nothing -> empty
         args' = zipWith (\(ty,p') n' -> ppLlvmType ty <+> ppSpaceJoin ppLlvmParamAttr p' <+> char '%'
@@ -135,7 +133,7 @@ ppLlvmFunctionHeader (LlvmFunctionDecl n l c r varg p a) args
                    p
                    args
     in ppLlvmLinkageType l <+> ppLlvmCallConvention c <+> ppLlvmType r <+> char '@' <> ftext n <> lparen <>
-        hsep (punctuate comma args') <> varg' <> rparen <> align
+        hsep (punctuate comma args') <> rparen <> align
 {-# SPECIALIZE ppLlvmFunctionHeader :: LlvmFunctionDecl -> [LMString] -> SDoc #-}
 {-# SPECIALIZE ppLlvmFunctionHeader :: LlvmFunctionDecl -> [LMString] -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 
@@ -144,16 +142,15 @@ ppLlvmFunctionHeader (LlvmFunctionDecl n l c r varg p a) args
 -- Declarations define the function type but don't define the actual body of
 -- the function.
 ppLlvmFunctionDecl :: IsDoc doc => LlvmFunctionDecl -> doc
-ppLlvmFunctionDecl (LlvmFunctionDecl n l c r varg p a)
-  = let varg' = ppVarArgsEllipsis varg p
-        align = case a of
+ppLlvmFunctionDecl (LlvmFunctionDecl n l c r p a)
+  = let align = case a of
                      Just a' -> text " align" <+> int a'
                      Nothing -> empty
         args = hcat $ intersperse (comma <> space) $
                   map (\(t,a'') -> ppLlvmType t <+> ppSpaceJoin ppLlvmParamAttr a'') p
     in lines_
         [ text "declare" <+> ppLlvmLinkageType l <+> ppLlvmCallConvention c
-          <+> ppLlvmType r <+> char '@' <> ftext n <> lparen <> args <> varg' <> rparen <> align
+          <+> ppLlvmType r <+> char '@' <> ftext n <> lparen <> args <> rparen <> align
         , empty]
 {-# SPECIALIZE ppLlvmFunctionDecl :: LlvmFunctionDecl -> SDoc #-}
 {-# SPECIALIZE ppLlvmFunctionDecl :: LlvmFunctionDecl -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
@@ -259,12 +256,10 @@ ppCall opts ct fptr args attrs = case fptr of
                 ++ "local var of pointer function type."
 
     where
-        ppCall' (LlvmFunctionDecl _ _ cc ret argTy params _) =
+        ppCall' (LlvmFunctionDecl _ _ cc ret params _) =
             let tc = if ct == TailCall then text "tail " else empty
                 ppValues = ppCallParams opts (map snd params) args
-                ppArgTy  = ppCommaJoin (ppLlvmType . fst) params <>
-                           (case argTy of
-                               FixedArgs -> empty)
+                ppArgTy  = ppCommaJoin (ppLlvmType . fst) params
                 fnty = space <> lparen <> ppArgTy <> rparen
                 attrDoc = ppSpaceJoin ppLlvmFuncAttr attrs
             in  tc <> text "call" <+> ppLlvmCallConvention cc <+> ppLlvmType ret

@@ -24,7 +24,7 @@ module GHC.Llvm (
         LlvmSyncOrdering(..),
 
         -- * Call Handling
-        LlvmCallConvention(..), LlvmCallType(..), LlvmParameterListType(..),
+        LlvmCallConvention(..), LlvmCallType(..),
         LlvmLinkageType(..), LlvmFuncAttr(..),
 
         -- * Operations and Comparisons

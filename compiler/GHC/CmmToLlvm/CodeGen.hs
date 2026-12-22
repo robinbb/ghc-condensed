@@ -183,7 +183,7 @@ getInstrinct2 _ _ = error "getInstrinct2: Non-function type!"
 getInstrinct :: LMString -> LlvmType -> [LlvmType] -> LlvmM ExprData
 getInstrinct fname retTy parTys =
     let funSig = LlvmFunctionDecl fname ExternallyVisible CC_Ccc retTy
-                    FixedArgs (tysToParams parTys) Nothing
+                    (tysToParams parTys) Nothing
         fty = LMFunction funSig
     in getInstrinct2 fname fty
 
@@ -219,7 +219,7 @@ genCall t@(PrimTarget (MO_Prefetch_Data localityInt)) [] args
   | 0 <= localityInt && localityInt <= 3 = runStmtsDecls $ do
     let argTy = [i8Ptr, i32, i32, i32]
         funTy = \name -> LMFunction $ LlvmFunctionDecl name ExternallyVisible
-                             CC_Ccc LMVoid FixedArgs (tysToParams argTy) Nothing
+                             CC_Ccc LMVoid (tysToParams argTy) Nothing
 
     let (_, arg_hints) = foreignTargetHints t
     let args_hints' = zip args arg_hints
@@ -336,7 +336,7 @@ genCall t@(PrimTarget op) [] args
         argTy | MO_Memset _ <- op = [i8Ptr, i8,    llvmWord platform, i32] ++ isVolTy
               | otherwise         = [i8Ptr, i8Ptr, llvmWord platform, i32] ++ isVolTy
         funTy = \name -> LMFunction $ LlvmFunctionDecl name ExternallyVisible
-                             CC_Ccc LMVoid FixedArgs (tysToParams argTy) Nothing
+                             CC_Ccc LMVoid (tysToParams argTy) Nothing
 
     let (_, arg_hints) = foreignTargetHints t
     let args_hints = zip args arg_hints
@@ -550,7 +550,7 @@ genCall target res args = do
     let retTy = ret_type ress_hints
     let argTy = map arg_type args_hints
     let funTy = \name -> LMFunction $ LlvmFunctionDecl name ExternallyVisible
-                             lmconv retTy FixedArgs argTy (llvmFunAlign platform)
+                             lmconv retTy argTy (llvmFunAlign platform)
 
     argVars <- arg_varsW args_hints ([], nilOL, [])
     fptr    <- getFunPtrW funTy target
