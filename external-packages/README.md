@@ -199,14 +199,12 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   generated from the manifest by `check.rb`; committed so that plain
   `cabal` commands work in this directory too. Do not edit by hand.
 - `check.rb`: the driver described above. It hands cabal the compiler
-  through a wrapper written by `lib/ghcwrap.rb` into `dist/<digest>/bin/`:
-  stock cabal-install writes `{-# LANGUAGE NoRebindableSyntax #-}` into
-  every generated `Paths_<pkg>` and `PackageInfo_<pkg>` module, which this
-  compiler rejects, and the wrapper rewrites the generated modules in the
-  autogen directories a compilation names before running the compiler: the
-  pragma becomes `NoOverloadedStrings` and `NoOverloadedLists`, so that the
-  module's literals, which rebind to what is in scope, need no `fromString`
-  or `fromListN` import (the in-tree Cabal writes them that way itself).
+  through a wrapper written by `lib/ghcwrap.rb` into `dist/<digest>/bin/`,
+  which heals the lexers and parsers alex and happy generate (see there).
+  The `Paths_<pkg>` and `PackageInfo_<pkg>` modules need no healing: every
+  cabal and custom Setup here links the in-tree Cabal, whose template
+  writes `NoOverloadedStrings` and `NoOverloadedLists` instead of
+  `NoRebindableSyntax` for a compiler without that extension.
 - `add.rb`: adds packages. `lib/hackage.rb` reads the local Hackage
   index (cached in `dist/hackage-index.cache`); `lib/manifest.rb` reads
   and writes the manifest.

@@ -3,14 +3,8 @@
 require 'fileutils'
 require 'rbconfig'
 
-# Stock cabal-install writes `{-# LANGUAGE NoRebindableSyntax #-}` into
-# every Paths_<pkg> and PackageInfo_<pkg> module it generates for a GHC
-# newer than 7.0.1 (Distribution.Simple.Build.PathsModule decides by
-# version; the in-tree Cabal consults the compiler's extension list), and
-# this compiler rejects the name. The corpus therefore hands cabal a
-# wrapper around the compiler that replaces the line in the generated
-# modules of every autogen directory a compilation names, then runs the
-# compiler. The wrapper also heals the other generated code a build makes:
+# The corpus hands cabal a wrapper around the compiler that heals the
+# generated code a build makes, which this compiler rejects:
 # alex and happy write a fixed block of imports into every lexer and parser,
 # and an unused import is an error in this compiler, so when a compilation
 # fails with nothing but unused-import errors in a generated module, the
@@ -63,34 +57,11 @@ module GhcWrap
     <<~RUBY
       #!#{RbConfig.ruby}
       # frozen_string_literal: true
-      # Written by external-packages/lib/ghcwrap.rb (see there): replaces the
-      # NoRebindableSyntax pragma cabal writes into the generated modules of
-      # the autogen directories named below, runs the compiler, and when the
-      # compilation fails with nothing but unused-import errors, removed
-      # warning flags or happy's unreachable wildcard alternative in alex- or
-      # happy-generated modules, heals those files and runs it again.
-      PRAGMA = /^\\{-#\\s*LANGUAGE\\s+NoRebindableSyntax\\s*#-\\}[ \\t]*\\n/
-      words = ARGV.flat_map do |a|
-        if a.start_with?('@') && File.file?(a[1..])
-          File.readlines(a[1..], chomp: true).map { |l| l.strip.sub(/\\A(["'])(.*)\\1\\z/, '\\\\2') }
-        else
-          [a]
-        end
-      end
-      dirs = words.flat_map { |w| w.sub(/\\A-i/, '').split(':') }
-                  .select { |d| File.basename(d) == 'autogen' && File.directory?(d) }.uniq
-      dirs.each do |d|
-        Dir.glob(File.join(d, '{Paths,PackageInfo}_*.hs')).each do |f|
-          text = File.read(f)
-          next unless text.match?(PRAGMA)
-          # the module's literals rebind to what is in scope: the Prelude import
-          # has the names, and the overloaded literal extensions a package may
-          # enable by default are switched off here, so no fromString or
-          # fromListN import is needed (an unused import is an error)
-          text = text.sub(PRAGMA, "{-# LANGUAGE NoOverloadedStrings #-}\\n{-# LANGUAGE NoOverloadedLists #-}\\n")
-          File.write(f, text)
-        end
-      end
+      # Written by external-packages/lib/ghcwrap.rb (see there): runs the
+      # compiler, and when the compilation fails with nothing but
+      # unused-import errors, removed warning flags or happy's unreachable
+      # wildcard alternative in alex- or happy-generated modules, heals those
+      # files and runs it again.
 
       # Run the compiler, passing its output through and keeping its stderr.
       # Its stdin and stdout are the wrapper's own: GHCi reads its commands
