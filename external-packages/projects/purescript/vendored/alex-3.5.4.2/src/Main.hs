@@ -9,14 +9,14 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, maybe)
+import Prelude (fromInteger, maybe, snd)
 
 import Data.List (concat, elem, length, map, null, reverse, take,
                   unlines, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
-import Data.Bool (otherwise, (||))
-import Data.Function (($), (.))
+import Data.Bool (not, otherwise, (||))
+import Data.Function (id, ($), (.))
 import Control.Monad (Monad(return, (>>), (>>=)), mapM_, (=<<))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
@@ -37,6 +37,7 @@ import ParseMonad            ( runP, Warning(..) )
 import Parser
 import Scan
 import Util                  ( hline )
+import Prune                 ( Piece(..), render, exportsAll )
 import Paths_alex            ( version, getDataDir )
 
 import Control.Exception     ( bracketOnError )
@@ -198,25 +199,13 @@ alex cli file basename script = do
        _ | null encodingsCli -> dieAlex "conflicting %encoding directives"
          | otherwise -> dieAlex "--latin1 flag conflicts with %encoding directive"
 
-     mapM_ (hPutStrLn out_h) (optsToInject target cli)
-     injectCode maybe_header file out_h
-
-     hPutStr out_h (importsToInject target cli)
-
-     -- add the wrapper, if necessary
-     case wrapperCppDefs scheme of
-       Nothing -> return ()
+     -- the wrapper, if necessary
+     let wrapperDefs = maybe [] id (wrapperCppDefs scheme)
+     wrapper <- case wrapperCppDefs scheme of
+       Nothing -> return []
        Just cppDefs -> do
-         let wrapper_name = template_dir ++ "/AlexWrappers.hs"
-         mapM_ (hPutStrLn out_h)
-           [ unwords ["#define", i, "1"]
-           | i <- cppDefs ]
-         str <- alexReadFile wrapper_name
-         hPutStr out_h str
-
-     -- Inject the tab size
-     hPutStrLn out_h $ "alex_tab_size :: Int"
-     hPutStrLn out_h $ "alex_tab_size = " ++ show (tab_size :: Int)
+         str <- alexReadFile (template_dir ++ "/AlexWrappers.hs")
+         return [ Code (defines cppDefs), Template cppDefs str ]
 
      let dfa = scanner2dfa encoding scanner_final scs
          min_dfa = minimizeDFA dfa
@@ -234,21 +223,25 @@ alex cli file basename script = do
      put_info (infoDFA 1 nm dfa "")
      put_info "\nMinimized DFA"
      put_info (infoDFA 1 nm min_dfa "")
-     hPutStr out_h (outputDFA target 1 nm scheme min_dfa "")
+     -- the template
+     let cppDefs = templateCppDefs target encoding usespreds cli
+     tmplt <- alexReadFile $ template_dir ++ "/AlexTemplate.hs"
 
-     hPutStr out_h (sc_hdr "")
-     hPutStr out_h (actions "")
-
-     -- add the template
-     do
-       let cppDefs = templateCppDefs target encoding usespreds cli
-       mapM_ (hPutStrLn out_h)
-         [ unwords ["#define", i, "1"]
-         | i <- cppDefs ]
-       tmplt <- alexReadFile $ template_dir ++ "/AlexTemplate.hs"
-       hPutStr out_h tmplt
-
-     injectCode maybe_footer file out_h
+     -- the template declarations and imports the lexer does not use are
+     -- left out (Prune): an unused one is an error in this compiler
+     hPutStr out_h $ render (not (exportsAll (maybe "" snd maybe_header))) $
+       [ Code (unlines (optsToInject target cli))
+       , Code (codeBlock maybe_header file)
+       , Imports (importsToInject target cli)
+       ] ++ wrapper ++
+       [ Template [] ("alex_tab_size :: Int\nalex_tab_size = " ++ show (tab_size :: Int) ++ "\n")
+       , Code (outputDFA target 1 nm scheme min_dfa "")
+       , Template [] (sc_hdr "")
+       , Code (actions "")
+       , Code (defines cppDefs)
+       , Template (wrapperDefs ++ cppDefs) tmplt
+       , Code (codeBlock maybe_footer file)
+       ]
 
      hClose out_h
      finish_info
@@ -373,12 +366,15 @@ getScheme directives =
           | otherwise -> dieAlex ("unknown wrapper type " ++ single)
         _many -> dieAlex "multiple %wrapper directives"
 
--- inject some code, and add a {-# LINE #-} pragma at the top
-injectCode :: Maybe (AlexPosn,Code) -> FilePath -> Handle -> IO ()
-injectCode Nothing _ _ = return ()
-injectCode (Just (AlexPn _ ln _,code)) filename hdl = do
-  hPutStrLn hdl ("{-# LINE " ++ show ln ++ " \"" ++ filename ++ "\" #-}")
-  hPutStrLn hdl code
+-- a header or footer, with a LINE pragma pointing at it in the .x file
+codeBlock :: Maybe (AlexPosn,Code) -> FilePath -> String
+codeBlock Nothing _ = ""
+codeBlock (Just (AlexPn _ ln _,code)) filename =
+  "{-# LINE " ++ show ln ++ " \"" ++ filename ++ "\" #-}\n" ++ code ++ "\n"
+
+-- the #define lines of Alex's macros
+defines :: [String] -> String
+defines ds = unlines [ unwords ["#define", d, "1"] | d <- ds ]
 
 optsToInject :: Target -> [CLIFlags] -> [String]
 optsToInject target _ = concat
@@ -396,16 +392,15 @@ optNoWarnings :: [String]
 optNoWarnings =
   map (("{-# OPTIONS_GHC -Wno-" ++) . (++ " #-}")) -- -fno-warn- is gone here
     [ "missing-signatures"
-    , "tabs"
-    -- not unused-binds: an unused top-level binding is an error with no
-    -- flag in this compiler, and the wrapper deletes a dead template
-    -- binding from the generated lexer
-    -- not unused-imports: this compiler has no such flag (an unused import
-    -- is an error), and the wrapper trims the generated lexer's imports
+    -- not tabs: a tab in code is an error with no flag in this compiler,
+    -- and the generated code has none
+    -- not unused-binds nor unused-imports: both are errors with no flag in
+    -- this compiler, and the generated lexer leaves out the template
+    -- declarations and imports it does not use (Prune)
     ]
 
-importsToInject :: Target -> [CLIFlags] -> String
-importsToInject _ cli = unlines $
+importsToInject :: Target -> [CLIFlags] -> [String]
+importsToInject _ cli =
   always_imports ++ debug_imports ++ glaexts_import
   where
         glaexts_import | OptGhcTarget `elem` cli    = import_glaexts

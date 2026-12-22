@@ -28,7 +28,7 @@ import Data.Function ((.))
 import Data.Functor (Functor(fmap, (<$)), (<$>))
 import Data.Ord (Ord((<), (>=)))
 import Data.String (String)
-import Prelude (error, fromIntegral, seq)
+import Prelude (Enum(fromEnum), error, seq)
 
 import Data.Text (Text)
 import Data.Text qualified as Text

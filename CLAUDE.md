@@ -1094,10 +1094,11 @@ an explicit Prelude import; a composition's `. f` goes before a following
 operator is considered, a mapping with the conversion and the operator after
 them, each the tier runs' lesson) and drops an import item the file no
 longer uses; a CPP macro instantiated at several types (binary's
-`PUTSUM(Word64)`) and a generator template serving several types (alex's
-`case fromIntegral c of`, an identity only for a lexer whose `alexGetByte`
-yields `Int`) are written out by hand or healed in the generated module by
-the corpus wrapper.
+`PUTSUM(Word64)`) is written out by hand, and a generator template serving
+several types takes a conversion that is never an identity (alex's byte
+conversion is `fromEnum` since 2026-12-22: its `fromIntegral` was `Int ->
+Int` for a lexer whose `alexGetByte` yields `Int`, which the corpus wrapper
+healed).
 
 An unused type pattern is an error with no flag as well (2026-12-15,
 `DELETED-WARNINGS.md`): a type variable bound by the patterns of a type

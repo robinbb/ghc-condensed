@@ -1,10 +1,13 @@
+-- -----------------------------------------------------------------------------
+-- Alex's own lexer: the scanner of .x files and the token type the parser
+-- reads. Generated once by this Alex from the former src/Scan.x, and the
+-- source since: upstream ships the generated module in its source
+-- distribution, which spares a build the bootstrap of a lexer generator
+-- that needs a lexer. Edit this module directly.
+-- -----------------------------------------------------------------------------
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
-{-# LINE 13 "src/Scan.x" #-}
-{-# LANGUAGE CPP #-}
-
--- Switch off partiality warning about 'head' and 'tail'
 
 module Scan (lexer, AlexPosn(..), Token(..), Tkn(..), tokPosn, multiplicity) where
 
@@ -21,7 +24,7 @@ import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<), (>=)))
 import Data.String (String)
 import Text.Show (Show(show))
-import Prelude (Num((*), (+), (-)), error, fromIntegral, seq)
+import Prelude (Enum(fromEnum), Num((*), (+), (-)), error, seq)
 
 import Data.Char
 import ParseMonad
@@ -278,9 +281,11 @@ alex_actions = Data.Array.array (0 :: Int, 45)
   ]
 
 
-afterstartcodes,multiplicity,startcodes :: Int
+afterstartcodes :: Int
 afterstartcodes = 1
+multiplicity :: Int
 multiplicity = 2
+startcodes :: Int
 startcodes = 3
 alex_action_0 = skip
 alex_action_1 = string
@@ -322,7 +327,6 @@ alex_action_28 = special `andBegin` 0
 -- -----------------------------------------------------------------------------
 -- INTERNALS and main scanner engine
 
-#ifdef ALEX_GHC
 #  define ILIT(n) n#
 #  define IBOX(n) (I# (n))
 #  define FAST_INT Int#
@@ -337,20 +341,7 @@ alex_action_28 = special `andBegin` 0
 #  define TIMES(n,m) (n *# m)
 #  define NEGATE(n) (negateInt# (n))
 #  define IF_GHC(x) (x)
-#else
-#  define ILIT(n) (n)
-#  define IBOX(n) (n)
-#  define FAST_INT Int
-#  define GTE(n,m) (n >= m)
-#  define EQ(n,m) (n == m)
-#  define PLUS(n,m) (n + m)
-#  define MINUS(n,m) (n - m)
-#  define TIMES(n,m) (n * m)
-#  define NEGATE(n) (negate (n))
-#  define IF_GHC(x)
-#endif
 
-#ifdef ALEX_GHC
 data AlexAddr = AlexA# Addr#
 -- Do not remove this comment. Required to fix CPP parsing when using GCC and a clang-compiled alex.
 
@@ -365,11 +356,7 @@ alexIndexInt16OffAddr (AlexA# arr) off =
 #ifdef WORDS_BIGENDIAN
   )))))
 #endif
-#else
-alexIndexInt16OffAddr = (Data.Array.!)
-#endif
 
-#ifdef ALEX_GHC
 {-# INLINE alexIndexInt32OffAddr #-}
 alexIndexInt32OffAddr :: AlexAddr -> Int# -> Int#
 alexIndexInt32OffAddr (AlexA# arr) off =
@@ -381,16 +368,9 @@ alexIndexInt32OffAddr (AlexA# arr) off =
 #ifdef WORDS_BIGENDIAN
   )))))
 #endif
-#else
-alexIndexInt32OffAddr = (Data.Array.!)
-#endif
 
-#ifdef ALEX_GHC
 -- GHC >= 503, unsafeAt is available from Data.Array.Base.
 quickIndex = unsafeAt
-#else
-quickIndex = (Data.Array.!)
-#endif
 
 -- -----------------------------------------------------------------------------
 -- Main lexing routines
@@ -415,26 +395,14 @@ alexScanUser user__ input__ IBOX(sc)
   (AlexNone, input__') ->
     case alexGetByte input__ of
       Nothing ->
-#ifdef ALEX_DEBUG
-                                   Debug.Trace.trace ("End of input.") $
-#endif
                                    AlexEOF
       Just _ ->
-#ifdef ALEX_DEBUG
-                                   Debug.Trace.trace ("Error.") $
-#endif
                                    AlexError input__'
 
   (AlexLastSkip input__'' len, _) ->
-#ifdef ALEX_DEBUG
-    Debug.Trace.trace ("Skipping.") $
-#endif
     AlexSkip input__'' len
 
   (AlexLastAcc k input__''' len, _) ->
-#ifdef ALEX_DEBUG
-    Debug.Trace.trace ("Accept.") $
-#endif
     AlexToken input__''' len ((Data.Array.!) alex_actions k)
 
 
@@ -450,10 +418,7 @@ alex_scan_tkn user__ orig_input len input__ s last_acc =
   case alexGetByte input__ of
      Nothing -> (new_acc, input__)
      Just (c, new_input) ->
-#ifdef ALEX_DEBUG
-      Debug.Trace.trace ("State: " ++ show IBOX(s) ++ ", char: " ++ show c ++ " " ++ (show . Data.Char.chr . fromIntegral) c) $
-#endif
-      case fromIntegral c of { IBOX(ord_c) ->
+      case fromEnum c of { IBOX(ord_c) ->
         let
                 base   = alexIndexInt32OffAddr alex_base s
                 offset = PLUS(base,ord_c)
@@ -469,20 +434,14 @@ alex_scan_tkn user__ orig_input len input__ s last_acc =
                 -- on an error, we want to keep the input *before* the
                 -- character that failed, not after.
             _ -> alex_scan_tkn user__ orig_input
-#ifdef ALEX_LATIN1
-                   PLUS(len,ILIT(1))
-                   -- issue 119: in the latin1 encoding, *each* byte is one character
-#else
                    (if c < 0x80 || c >= 0xC0 then PLUS(len,ILIT(1)) else len)
                    -- note that the length is increased ONLY if this is the 1st byte in a char encoding)
-#endif
                    new_input new_s new_acc
       }
   where
         check_accs (AlexAccNone) = last_acc
         check_accs (AlexAcc a  ) = AlexLastAcc a input__ IBOX(len)
         check_accs (AlexAccSkip) = AlexLastSkip  input__ IBOX(len)
-#ifndef ALEX_NOPRED
         check_accs (AlexAccPred a predx rest)
            | predx user__ orig_input IBOX(len) input__
            = AlexLastAcc a input__ IBOX(len)
@@ -493,7 +452,6 @@ alex_scan_tkn user__ orig_input len input__ s last_acc =
            = AlexLastSkip input__ IBOX(len)
            | otherwise
            = check_accs rest
-#endif
 
 data AlexLastAcc
   = AlexNone
@@ -504,20 +462,10 @@ data AlexAcc user
   = AlexAccNone
   | AlexAcc Int
   | AlexAccSkip
-#ifndef ALEX_NOPRED
   | AlexAccPred Int (AlexAccPred user) (AlexAcc user)
   | AlexAccSkipPred (AlexAccPred user) (AlexAcc user)
 
 type AlexAccPred user = user -> AlexInput -> Int -> AlexInput -> Bool
-
--- -----------------------------------------------------------------------------
--- Predicates on a rule
-
-
---alexPrevCharIsPred :: Char -> AlexAccPred _
-
-
---alexPrevCharIsOneOfPred :: Array Char Bool -> AlexAccPred _
 
 --alexRightContext :: Int -> AlexAccPred _
 alexRightContext IBOX(sc) user__ _ _ input__ =
@@ -527,8 +475,6 @@ alexRightContext IBOX(sc) user__ _ _ input__ =
         -- TODO: there's no need to find the longest
         -- match when checking the right context, just
         -- the first match will do.
-#endif
-{-# LINE 91 "src/Scan.x" #-}
 -- -----------------------------------------------------------------------------
 -- Token type
 

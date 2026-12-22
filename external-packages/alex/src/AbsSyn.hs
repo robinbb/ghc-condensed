@@ -331,15 +331,14 @@ encodeStartCodes scan = (scan', 0 : map snd name_code_pairs, sc_hdr)
         mk_sc (nm,_) = (nm, if nm=="0" then 0
                                        else fromJust (Map.lookup nm code_map))
 
+        -- one signature per start code, so that Prune can leave out a
+        -- start code the lexer's code never names
         sc_hdr tl =
                 case name_code_pairs of
                   [] -> tl
-                  (nm,_):rst -> "\n" ++ nm ++ foldr f t rst
-                        where
-                        f (nm', _) t' = "," ++ nm' ++ t'
-                        t = " :: Int\n" ++ foldr fmt_sc tl name_code_pairs
+                  _ -> "\n" ++ foldr fmt_sc tl name_code_pairs
                 where
-                fmt_sc (nm,sc) t = nm ++ " = " ++ show sc ++ "\n" ++ t
+                fmt_sc (nm,sc) t = nm ++ " :: Int\n" ++ nm ++ " = " ++ show sc ++ "\n" ++ t
 
         code_map = Map.fromList name_code_pairs
 

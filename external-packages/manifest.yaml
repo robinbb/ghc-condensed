@@ -3855,6 +3855,23 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the purescript copy carries the
     same edit.
+    Later hunk: an unused top-level binding and an unused import are errors
+    in this compiler, so alex writes only what a lexer uses: the new
+    src/Prune.hs resolves the templates' ALEX_ conditionals, keeps the
+    template declarations and start-code constants the lexer's code reaches
+    (every one in a module that exports everything; each start code has a
+    signature of its own for that) and the imports the kept code and the
+    lexer's code use and the lexer's own imports do not already provide;
+    and the -Wno-tabs pragma goes, a flag this compiler lacks. An identity
+    conversion is an error too, so the template converts a byte with
+    fromEnum, not fromIntegral, which is Int -> Int for a lexer whose
+    alexGetByte yields Int (toml-parser); a lexer that imports Prelude by
+    item list names fromEnum. Both test suites pass with no repair by the
+    corpus wrapper. src/Scan.hs, generated once by
+    this alex, is the source of alex's own lexer, as in upstream's source
+    distributions: src/Scan.x, its placeholder src/Scan.x.boot and the
+    Makefile's sdist steps for them are gone, so a build runs no alex. The
+    purescript copy carries the same edit.
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -8816,6 +8833,9 @@ packages:
     Later hunk: an unrecognised pragma is an error in this compiler, HLINT's
     excepted, which is what the flag hid here, so 1 module loses
     -Wno-unrecognised-pragmas, a flag this compiler lacks.
+    Later hunk: alex's template converts a byte with fromEnum now (see
+    alex), so the lexer imports fromEnum from Prelude in place of
+    fromIntegral, which nothing else in it uses.
 - name: typst
   version: 0.12.1
   tier: 2
@@ -10111,6 +10131,10 @@ packages:
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: alex leaves out what a lexer does not use now (see alex),
+    so the lexer's header loses its imports of uncurry and (.), which only
+    template code used, and imports fromEnum, which the template's byte
+    conversion uses; the purescript copy carries the same edit.
 - name: magic
   version: '1.1'
   tier: 3
@@ -10339,6 +10363,9 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 3 modules rename their inner bindings; the purescript copy carries
     the same edit.
+    Later hunk: the private alex-3.5.4.2 copy carries alex's edit (see
+    alex): src/Prune.hs, the new src/Main.hs and src/Scan.hs, and no
+    src/Scan.x.boot.
 
 - name: SafeSemaphore
   version: 0.10.1
