@@ -3,18 +3,8 @@
 Record puns
 -----------
 
-.. extension:: NamedFieldPuns
-    :shortdesc: Allow record field punning syntax.
-
-    :since: 6.10.1
-
-    :status: Included in :extension:`GHC2024`, :extension:`GHC2021`
-
-    Allow use of record puns.
-
-Record puns are enabled by the language extension :extension:`NamedFieldPuns`.
-
-When using records, it is common to write a pattern that binds a
+Record puns are always available. When using records, it is common to
+write a pattern that binds a
 variable with the same name as a record field, such as: ::
 
     data C = C {a :: Int}

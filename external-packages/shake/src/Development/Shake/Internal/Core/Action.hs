@@ -1,4 +1,4 @@
-{-# LANGUAGE RecordWildCards, NamedFieldPuns, ConstraintKinds, TupleSections #-}
+{-# LANGUAGE RecordWildCards, ConstraintKinds, TupleSections #-}
 
 module Development.Shake.Internal.Core.Action(
     actionOnException, actionFinally, actionBracket, actionCatch, actionRetry,

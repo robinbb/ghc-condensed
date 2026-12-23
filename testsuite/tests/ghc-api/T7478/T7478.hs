@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE NamedFieldPuns #-}
 module Main (main) where
 
 import Control.Monad (fail, (>>=), (>>))

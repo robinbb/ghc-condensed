@@ -6,7 +6,6 @@ Print some statistics for the journal.
 
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module Hledger.Cli.Commands.Stats (

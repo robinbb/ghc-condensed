@@ -93,7 +93,6 @@ common language
     DeriveLift
     MagicHash
     MultiWayIf
-    NamedFieldPuns
     PatternSynonyms
     StandaloneDeriving
     TupleSections

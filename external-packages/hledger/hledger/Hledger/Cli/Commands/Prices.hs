@@ -1,6 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell   #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Hledger.Cli.Commands.Prices (
   pricesmode

@@ -1,6 +1,5 @@
 -- Copyright Corey O'Connor<coreyoconnor@gmail.com>
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 -- | Transforms an image into rows of operations.
 module Graphics.Vty.PictureToSpans

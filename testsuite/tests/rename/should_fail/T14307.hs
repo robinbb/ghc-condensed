@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 
 module T14307 where
 

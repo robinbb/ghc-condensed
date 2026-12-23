@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 
 module GHC.Toolchain.Tools.Cxx
     ( Cxx(..)

@@ -1,4 +1,4 @@
-{-# LANGUAGE RecordWildCards, PatternGuards, NamedFieldPuns #-}
+{-# LANGUAGE RecordWildCards, PatternGuards #-}
 {-# LANGUAGE ConstraintKinds, TypeOperators, TupleSections, ViewPatterns #-}
 
 module Development.Shake.Internal.Core.Build(

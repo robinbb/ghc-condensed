@@ -10,7 +10,6 @@
 -- an additional wrapper being added to any value placed inside a box.
 -- This can be removed once our boot compiler is no longer affected by #25212
 {-# OPTIONS_GHC -fno-prof-late  #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 module GHC.Internal.Heap.Closures (
     -- * Closures

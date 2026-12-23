@@ -28,7 +28,6 @@ docs:
        language extensions:
          ForeignFunctionInterface
          BangPatterns
-         NamedFieldPuns
          DoAndIfThenElse
          ConstraintKinds
          StandaloneDeriving

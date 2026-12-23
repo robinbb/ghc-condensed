@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, NamedFieldPuns, PatternGuards #-}
+{-# LANGUAGE ImplicitParams, PatternGuards #-}
 
 spec :: Spec
 spec = do

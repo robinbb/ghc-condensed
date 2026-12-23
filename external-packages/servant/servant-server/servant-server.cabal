@@ -48,7 +48,6 @@ common extensions
     EmptyDataDecls
     FunctionalDependencies
     GeneralizedNewtypeDeriving
-    NamedFieldPuns
     OverloadedLabels
     OverloadedStrings
     PackageImports

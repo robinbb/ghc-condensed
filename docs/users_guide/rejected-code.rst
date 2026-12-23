@@ -131,8 +131,7 @@ example: ::
 
 both stop the module; the fix is another name for the inner binding (``f'``,
 ``xs``). A name beginning with an underscore is never reported, and neither
-is a variable named like a record field when :extension:`NamedFieldPuns` or
-:extension:`RecordWildCards` is on, since a pun binds exactly such a
+is a variable named like a record field, since a pun binds exactly such a
 variable. A statement at the GHCi prompt may rebind an earlier binding or an
 imported name, as a top-level definition may; the bindings inside it are
 checked. The code of a derived instance is not checked.

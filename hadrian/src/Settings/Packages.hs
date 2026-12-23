@@ -98,6 +98,7 @@ packageArgs = do
         , stage0Ghc ? arg "-XTypeFamilies"
         , stage0Ghc ? arg "-XGADTs"
         , stage0Ghc ? arg "-XExistentialQuantification"
+        , stage0Ghc ? arg "-XNamedFieldPuns"
         , stage0Ghc ? arg "-XNoMonomorphismRestriction"
         , stage0Ghc ? arg "-XExplicitNamespaces"
         , stage0Ghc ? arg "-XNoImplicitPrelude"

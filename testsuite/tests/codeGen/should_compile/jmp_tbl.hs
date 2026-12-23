@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 
 {-
 This funny module was reduced from a failing build of stage2 using

@@ -1,5 +1,5 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE GeneralizedNewtypeDeriving, ConstraintKinds, NamedFieldPuns #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, ConstraintKinds #-}
 {-# LANGUAGE TypeOperators #-}
 
 module Development.Shake.Internal.Core.Rules(

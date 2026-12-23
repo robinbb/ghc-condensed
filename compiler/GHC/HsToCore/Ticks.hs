@@ -341,8 +341,8 @@ addTickLHsBind (L pos (funBind@(FunBind { fun_id = L _ id', fun_matches = matche
 
 -- Note [Record-selector ticks]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
--- Users expect (see #17834) that accessing a record field by its name using
--- NamedFieldPuns or RecordWildCards will mark it as covered. This is very
+-- Users expect (see #17834) that accessing a record field by its name through
+-- a pun or RecordWildCards will mark it as covered. This is very
 -- reasonable, because otherwise the use of those two language features will
 -- produce unnecessary noise in coverage reports, distracting from real
 -- coverage problems.
@@ -1271,8 +1271,8 @@ class CollectBinders a where
   collectBinds :: a -> [Id]
 
 -- | Variant of 'CollectBinders' which collects information on which locals
--- are bound to record fields (currently only via 'RecordWildCards' or
--- 'NamedFieldPuns') to enable better coverage support for record selectors.
+-- are bound to record fields (currently only via 'RecordWildCards' or a
+-- record pun) to enable better coverage support for record selectors.
 --
 -- See Note [Record-selector ticks].
 class CollectFldBinders a where

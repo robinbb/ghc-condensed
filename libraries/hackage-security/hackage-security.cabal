@@ -135,7 +135,6 @@ library
   default-extensions:  DefaultSignatures
                        DeriveFunctor
                        GeneralizedNewtypeDeriving
-                       NamedFieldPuns
                        PatternSynonyms
                        RecordWildCards
                        StandaloneDeriving

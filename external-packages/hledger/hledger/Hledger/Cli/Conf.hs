@@ -2,7 +2,6 @@
 Read extra CLI arguments from a hledger config file.
 -}
 
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE MultiWayIf #-}
 
 module Hledger.Cli.Conf (

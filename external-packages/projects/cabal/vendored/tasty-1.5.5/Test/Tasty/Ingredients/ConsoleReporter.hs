@@ -1,5 +1,5 @@
 -- vim:fdm=marker
-{-# LANGUAGE BangPatterns, ImplicitParams, CApiFFI, NamedFieldPuns #-}
+{-# LANGUAGE BangPatterns, ImplicitParams, CApiFFI #-}
 -- | Console reporter ingredient.
 --
 -- @since 0.11.3

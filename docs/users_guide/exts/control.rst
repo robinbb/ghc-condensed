@@ -82,7 +82,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`ForeignFunctionInterface`
      * :extension:`GeneralisedNewtypeDeriving`
      * :extension:`ImportQualifiedPost`
-     * :extension:`NamedFieldPuns`
      * :extension:`NamedWildCards`
      * :extension:`PatternGuards`
      * :extension:`PostfixOperators`
@@ -119,7 +118,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`ForeignFunctionInterface`
      * :extension:`GeneralisedNewtypeDeriving`
      * :extension:`ImportQualifiedPost`
-     * :extension:`NamedFieldPuns`
      * :extension:`NamedWildCards`
      * :extension:`PatternGuards`
      * :extension:`PostfixOperators`

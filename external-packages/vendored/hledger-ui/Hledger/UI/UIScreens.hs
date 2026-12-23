@@ -11,7 +11,6 @@
 -- Drawing and event-handling code is elsewhere, in per-screen modules.
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Hledger.UI.UIScreens
 (screenUpdate

@@ -8,7 +8,6 @@ tags.
 -}
 
 {-# LANGUAGE MultiWayIf        #-}
-{-# LANGUAGE NamedFieldPuns    #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Hledger.Data.Transaction

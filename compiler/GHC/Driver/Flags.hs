@@ -118,7 +118,6 @@ extensionName = \case
   LangExt.OverloadedLists -> "OverloadedLists"
   LangExt.OrPatterns -> "OrPatterns"
   LangExt.RecordWildCards -> "RecordWildCards"
-  LangExt.NamedFieldPuns -> "NamedFieldPuns"
   LangExt.ViewPatterns -> "ViewPatterns"
   LangExt.DoAndIfThenElse -> "DoAndIfThenElse"
   LangExt.BlockArguments -> "BlockArguments"

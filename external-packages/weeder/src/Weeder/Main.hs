@@ -1,5 +1,4 @@
 {-# language BlockArguments #-}
-{-# language NamedFieldPuns #-}
 {-# language OverloadedStrings #-}
 {-# language RecordWildCards #-}
 

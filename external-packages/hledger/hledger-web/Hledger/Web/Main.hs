@@ -19,7 +19,6 @@ If not, see <https://www.gnu.org/licenses/>.
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MultiWayIf #-}
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Hledger.Web.Main where

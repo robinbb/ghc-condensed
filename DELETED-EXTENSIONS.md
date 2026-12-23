@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**62 language extensions deleted.**
+**63 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -433,6 +433,17 @@ The entries below are alphabetical. For each extension it gives:
 - Stability: Stable.
 - Notes: A class may have any number of parameters. Standard practice;
   GHC2021 enables it.
+
+`NamedFieldPuns`
+
+- Category: Syntax.
+- Hard-coded: On.
+- Editions: GHC2021, GHC2024.
+- Lines: +163 −470, net −307.
+- Stability: Stable.
+- Notes: A field may always be punned, `C {x}` for `C {x = x}`, in
+  construction, patterns and updates, and a binding named like a field
+  never counts as shadowing. In GHC2021; RecordPuns was its alias.
 
 `NondecreasingIndentation`
 

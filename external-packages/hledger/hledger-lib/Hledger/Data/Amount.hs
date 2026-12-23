@@ -42,7 +42,6 @@ with similar amounts since it mostly ignores costss and commodity exchange rates
 {-# LANGUAGE CPP  #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {-# LANGUAGE RecordWildCards    #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Hledger.Data.Amount (
   -- * Commodity

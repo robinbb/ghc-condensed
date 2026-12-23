@@ -264,8 +264,6 @@ instance Diagnostic TcRnMessage where
            hang (text "Pattern synonyms do not support linear fields (GHC #18806):") 2 (ppr ty)
     TcRnEmptyRecordUpdate
       -> mkSimpleDecorated $ text "Empty record update"
-    TcRnIllegalFieldPunning fld
-      -> mkSimpleDecorated $ text "Illegal use of punning for field" <+> quotes (ppr fld)
     TcRnIllegalWildcardsInRecord fld_part
       -> mkSimpleDecorated $ text "Illegal `..' in record" <+> pprRecordFieldPart fld_part
     TcRnIllegalWildcardInType mb_name bad
@@ -1245,8 +1243,6 @@ instance Diagnostic TcRnMessage where
         vcat [text "No explicit implementation for"
               ,nest 2 $ pprBooleanFormulaNice mindef
              ]
-    TcRnNoFieldPunsRecordDot -> mkSimpleDecorated $
-      text "For this to work enable NamedFieldPuns"
     TcRnIllegalStaticExpression e -> mkSimpleDecorated $
         text "Illegal static expression:" <+> ppr e
     TcRnListComprehensionDuplicateBinding n -> mkSimpleDecorated $
@@ -1966,8 +1962,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnEmptyRecordUpdate
       -> ErrorWithoutFlag
-    TcRnIllegalFieldPunning{}
-      -> ErrorWithoutFlag
     TcRnIllegalWildcardsInRecord{}
       -> ErrorWithoutFlag
     TcRnIllegalWildcardInType{}
@@ -2262,8 +2256,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnUnsatisfiedMinimalDef{}
       -> ErrorWithoutFlag
-    TcRnNoFieldPunsRecordDot{}
-      -> ErrorWithoutFlag
     TcRnListComprehensionDuplicateBinding{}
       -> ErrorWithoutFlag
     TcRnEmptyStmtsGroup{}
@@ -2556,8 +2548,6 @@ instance Diagnostic TcRnMessage where
       -> noHints
     TcRnEmptyRecordUpdate{}
       -> noHints
-    TcRnIllegalFieldPunning{}
-      -> [suggestExtension LangExt.NamedFieldPuns]
     TcRnIllegalWildcardsInRecord{}
       -> [suggestExtension LangExt.RecordWildCards]
     TcRnIllegalWildcardInType{}
@@ -2876,8 +2866,6 @@ instance Diagnostic TcRnMessage where
     TcRnOrPatBindsVariables{}
       -> noHints
     TcRnUnsatisfiedMinimalDef{}
-      -> noHints
-    TcRnNoFieldPunsRecordDot{}
       -> noHints
     TcRnListComprehensionDuplicateBinding{}
       -> noHints

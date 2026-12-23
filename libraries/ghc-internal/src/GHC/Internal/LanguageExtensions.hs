@@ -56,7 +56,6 @@ data Extension
    | OverloadedStrings
    | OverloadedLists
    | RecordWildCards
-   | NamedFieldPuns
    | ViewPatterns
    | OrPatterns
    | DoAndIfThenElse

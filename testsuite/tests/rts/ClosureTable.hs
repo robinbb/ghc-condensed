@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE GeneralisedNewtypeDeriving #-}
 
 module Main where

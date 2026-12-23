@@ -72,7 +72,7 @@ toExtension e = case e of
   Exts.TypeOperators              -> Just TH.TypeOperators
   Exts.ParallelArrays             -> Nothing
   Exts.RecordWildCards            -> Just TH.RecordWildCards
-  Exts.RecordPuns                 -> Just TH.NamedFieldPuns
+  Exts.RecordPuns                 -> Nothing
   Exts.DisambiguateRecordFields   -> Nothing
   Exts.OverloadedStrings          -> Just TH.OverloadedStrings
   Exts.GADTs                      -> Nothing
@@ -177,7 +177,6 @@ fromExtension e = case e of
   TH.OverloadedStrings                 -> Just Exts.OverloadedStrings
   TH.OverloadedLists                   -> Nothing
   TH.RecordWildCards                   -> Just Exts.RecordWildCards
-  TH.NamedFieldPuns                    -> Just Exts.RecordPuns
   TH.UnliftedDatatypes -> Nothing
   TH.LinearTypes -> Nothing
   TH.LexicalNegation -> Nothing

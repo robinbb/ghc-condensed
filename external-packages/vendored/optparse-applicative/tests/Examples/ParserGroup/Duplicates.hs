@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Examples.ParserGroup.Duplicates (opts, main) where
 

@@ -10,7 +10,6 @@ related utilities used by hledger commands.
 {-# LANGUAGE PackageImports      #-}
 {-# LANGUAGE TemplateHaskell     #-}
 {-# LANGUAGE TypeOperators       #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Hledger.Cli.CliOptions (
   progname,

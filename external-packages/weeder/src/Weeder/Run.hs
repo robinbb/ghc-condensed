@@ -1,6 +1,5 @@
 {-# language RecordWildCards #-}
 {-# language BlockArguments #-}
-{-# language NamedFieldPuns #-}
 
 module Weeder.Run ( runWeeder, Weed(..), DeclarationWeed(..), DeadRoot(..), formatWeed ) where
 

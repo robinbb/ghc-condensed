@@ -34,7 +34,6 @@ These checks are a necessary evil/stopgap; long term, automate/replace/remove th
 
 -- {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE OverloadedStrings #-}
--- {-# LANGUAGE NamedFieldPuns #-}
 -- {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TemplateHaskell #-}
 

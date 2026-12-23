@@ -1,7 +1,3 @@
-T1972.hs:15:3: error: [GHC-63397]
-    This binding for ‘name’ shadows the existing binding
-      defined at T1972.hs:12:19
-
 T1972.hs:17:3: error: [GHC-63397]
     This binding for ‘mapAccumL’ shadows the existing bindings
       imported from ‘Data.List’ at T1972.hs:10:19-27

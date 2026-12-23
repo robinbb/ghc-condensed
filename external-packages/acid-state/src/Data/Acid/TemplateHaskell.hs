@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, CPP, NamedFieldPuns #-}
+{-# LANGUAGE TemplateHaskell, CPP #-}
 
 {- Holy crap this code is messy. -}
 module Data.Acid.TemplateHaskell where

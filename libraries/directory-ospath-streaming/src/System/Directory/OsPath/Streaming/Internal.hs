@@ -6,7 +6,6 @@
 
 {-# LANGUAGE BangPatterns   #-}
 {-# LANGUAGE MagicHash      #-}
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE UnboxedTuples  #-}
 
 module System.Directory.OsPath.Streaming.Internal

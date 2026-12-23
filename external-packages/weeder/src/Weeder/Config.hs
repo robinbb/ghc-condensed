@@ -3,7 +3,6 @@
 {-# language RecordWildCards #-}
 {-# language PatternSynonyms #-}
 {-# language DeriveTraversable #-}
-{-# language NamedFieldPuns #-}
 
 module Weeder.Config
   ( -- * Config

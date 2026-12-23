@@ -983,7 +983,7 @@ flag it gives:
   of an explicit `forall` or a rule binder that has the name of an
   enclosing local binding, a top-level definition or an unqualified import
   stops the module. Exempt: an underscore name, a variable named like a
-  record field under NamedFieldPuns or RecordWildCards, a GHCi prompt
+  record field (puns always on since 2026-12-23), a GHCi prompt
   statement's own binders, derived code.
 - Codes: `TcRnShadowedName`: GHC-63397, an error.
 - Groups: `-Wall`.

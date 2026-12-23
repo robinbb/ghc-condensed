@@ -94,7 +94,6 @@ common defaults
     EmptyDataDecls
     GeneralizedNewtypeDeriving
     ImportQualifiedPost
-    NamedFieldPuns
     PatternGuards
     PatternSynonyms
     RecordWildCards

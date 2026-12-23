@@ -792,8 +792,7 @@ rnHsRecFields
 -- This is used for record construction and pattern-matching, but not updates.
 
 rnHsRecFields ctxt mk_arg (HsRecFields { rec_flds = flds, rec_dotdot = dotdot })
-  = do { pun_ok      <- xoptM LangExt.NamedFieldPuns
-       ; flds1  <- mapM (rn_fld pun_ok rec_con) flds
+  = do { flds1  <- mapM (rn_fld rec_con) flds
        ; mapM_ (addErr . dupFieldErr ctxt) dup_flds
        ; dotdot_flds <- rn_dotdot dotdot rec_con flds1
        ; let all_flds | null dotdot_flds = flds1
@@ -805,11 +804,10 @@ rnHsRecFields ctxt mk_arg (HsRecFields { rec_flds = flds, rec_dotdot = dotdot })
                 HsRecFieldPat con -> con
                 HsRecFieldUpd     -> panic "rnHsRecFields: record update"
 
-    rn_fld :: Bool
-           -> WithUserRdr Name
+    rn_fld :: WithUserRdr Name
            -> LHsRecField GhcPs (LocatedA arg)
            -> RnM (LHsRecField GhcRn (LocatedA arg))
-    rn_fld pun_ok parent (L l
+    rn_fld parent (L l
                            (HsFieldBind
                               { hfbLHS = L loc (FieldOcc _ (L ll lbl))
                               , hfbRHS = arg
@@ -817,12 +815,8 @@ rnHsRecFields ctxt mk_arg (HsRecFields { rec_flds = flds, rec_dotdot = dotdot })
       = do { sel <- setSrcSpanA loc $ lookupRecFieldOcc parent lbl
            ; let arg_rdr = mkRdrUnqual $ recFieldToVarOcc $ occName sel
                  -- Discard any module qualifier (#11662)
-           ; arg' <- if pun
-                     then do { checkErr pun_ok $
-                                TcRnIllegalFieldPunning (L (locA loc) arg_rdr)
-                             ; return $ L (l2l loc) $
-                                 mk_arg (locA loc) arg_rdr }
-                     else return arg
+           ; let arg' | pun       = L (l2l loc) $ mk_arg (locA loc) arg_rdr
+                      | otherwise = arg
            ; return $ L l $
                HsFieldBind
                  { hfbAnn = noAnn
@@ -901,9 +895,7 @@ rnHsRecUpdFields
     :: [LHsRecUpdField GhcPs GhcPs]
     -> RnM (XLHsRecUpdLabels GhcRn, [LHsRecUpdField GhcRn GhcRn], FreeNames)
 rnHsRecUpdFields flds
-  = do { pun_ok <- xoptM LangExt.NamedFieldPuns
-
-       -- Check for an empty record update:  e {}
+  = do { -- Check for an empty record update:  e {}
        -- NB: don't complain about e { .. }, because rn_dotdot has done that already
        ; case flds of
           { [] -> failWithTc TcRnEmptyRecordUpdate
@@ -935,7 +927,7 @@ rnHsRecUpdFields flds
                        )
 
         -- Rename each field.
-        ; (upd_flds, fvs') <- rn_flds pun_ok mb_unambig_lbls flds
+        ; (upd_flds, fvs') <- rn_flds mb_unambig_lbls flds
         ; let all_fvs = fvs `plusFN` fvs'
         ; return (possible_parents, upd_flds, all_fvs) } } }
 
@@ -958,22 +950,20 @@ rnHsRecUpdFields flds
       is_PS (PatSynName  {}) = True
       is_PS (DataConName {}) = False
 
-      rn_flds :: Bool -> Maybe [FieldLabel]
+      rn_flds :: Maybe [FieldLabel]
               -> [LHsRecUpdField GhcPs GhcPs]
               -> RnM ([LHsRecUpdField GhcRn GhcRn], FreeNames)
-      rn_flds _ _ [] = return ([], emptyFNs)
-      rn_flds pun_ok mb_unambig_lbls
+      rn_flds _ [] = return ([], emptyFNs)
+      rn_flds mb_unambig_lbls
               ((L l (HsFieldBind { hfbLHS = L loc (FieldOcc _ f)
                                  , hfbRHS = arg
                                  , hfbPun = pun })):flds'')
         = do { let lbl = unLoc f
-             ; (arg' :: LHsExpr GhcPs) <- if pun
-                       then do { setSrcSpanA loc $
-                                 checkErr pun_ok (TcRnIllegalFieldPunning (L (locA loc) lbl))
-                                 -- Discard any module qualifier (#11662)
-                               ; let arg_rdr = mkRdrUnqual (rdrNameOcc lbl)
-                               ; return (L (l2l loc) (mkHsVarWithUserRdr lbl (L (l2l loc) arg_rdr))) }
-                       else return arg
+                   -- Discard any module qualifier (#11662)
+                   arg_rdr = mkRdrUnqual (rdrNameOcc lbl)
+                   arg' :: LHsExpr GhcPs
+                   arg' | pun       = L (l2l loc) (mkHsVarWithUserRdr lbl (L (l2l loc) arg_rdr))
+                        | otherwise = arg
              ; (arg'', fvs) <- rnLExpr arg'
              ; let lbl' :: FieldOcc GhcRn
                    lbl' = case mb_unambig_lbls of
@@ -989,7 +979,7 @@ rnHsRecUpdFields flds
                                            , hfbLHS = L (l2l loc) lbl'
                                            , hfbRHS = arg''
                                            , hfbPun = pun })
-             ; (flds', fvs') <- rn_flds pun_ok ((NE.tail . expectNonEmpty) <$> mb_unambig_lbls) flds''
+             ; (flds', fvs') <- rn_flds ((NE.tail . expectNonEmpty) <$> mb_unambig_lbls) flds''
              ; return (fld' : flds', fvs `plusFN` fvs') }
 
 getFieldIds :: [LHsRecField GhcRn arg] -> [Name]

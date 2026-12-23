@@ -1,5 +1,4 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE NamedFieldPuns #-}
 module Test.Hspec.Core.Formatters.V1.Internal (
 -- * Formatters
   silent

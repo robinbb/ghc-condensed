@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE CPP #-}
 
 #if !(MIN_VERSION_transformers(0,6,0))

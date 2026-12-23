@@ -32,7 +32,7 @@ module Strip
     InstanceSigs KindSignatures
     LambdaCase ListTuplePuns MonoLocalBinds MonomorphismRestriction
     MultilineStrings
-    MultiParamTypeClasses NondecreasingIndentation NPlusKPatterns
+    MultiParamTypeClasses NamedFieldPuns NondecreasingIndentation NPlusKPatterns
     NullaryTypeClasses NumDecimals NumericUnderscores OverlappingInstances
     ParallelArrays ParallelListComp PatternSignatures PolyKinds QualifiedDo
     QualifiedStrings RankNTypes RebindableSyntax RecursiveDo RelaxedPolyRec

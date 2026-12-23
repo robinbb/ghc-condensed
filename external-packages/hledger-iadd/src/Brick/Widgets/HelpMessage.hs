@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedStrings, NamedFieldPuns, ConstraintKinds #-}
+{-# LANGUAGE OverloadedStrings, ConstraintKinds #-}
 module Brick.Widgets.HelpMessage
        ( HelpWidget
        , Title

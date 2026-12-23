@@ -5,7 +5,6 @@ others can be called only via the check command.
 -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Hledger.Data.JournalChecks (
   journalStrictChecks,

@@ -8,7 +8,6 @@ look up the date or description there.
 -}
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Hledger.Data.Posting (

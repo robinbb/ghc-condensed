@@ -1,6 +1,6 @@
 {-# LANGUAGE DeriveGeneric, StandaloneDeriving,
     GeneralizedNewtypeDeriving, RecordWildCards,
-    CPP, NamedFieldPuns #-}
+    CPP #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 -- |

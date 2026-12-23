@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TemplateHaskell #-}

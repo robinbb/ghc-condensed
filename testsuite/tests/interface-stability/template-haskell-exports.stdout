@@ -156,7 +156,6 @@ module Language.Haskell.TH where
     | OverloadedStrings
     | OverloadedLists
     | RecordWildCards
-    | NamedFieldPuns
     | ViewPatterns
     | OrPatterns
     | DoAndIfThenElse
@@ -708,7 +707,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | OverloadedStrings
     | OverloadedLists
     | RecordWildCards
-    | NamedFieldPuns
     | ViewPatterns
     | OrPatterns
     | DoAndIfThenElse
@@ -1394,7 +1392,6 @@ module Language.Haskell.TH.Syntax where
     | OverloadedStrings
     | OverloadedLists
     | RecordWildCards
-    | NamedFieldPuns
     | ViewPatterns
     | OrPatterns
     | DoAndIfThenElse

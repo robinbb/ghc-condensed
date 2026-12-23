@@ -64,7 +64,7 @@ source-repository head
 
 common common-stanza
   default-language:    Haskell98
-  default-extensions:  CPP, MagicHash, NamedFieldPuns
+  default-extensions:  CPP, MagicHash
   ghc-options: -Wall
 
 library grammar

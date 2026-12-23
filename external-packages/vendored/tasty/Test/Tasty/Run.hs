@@ -1,6 +1,6 @@
 -- | Running tests
 {-# LANGUAGE CPP,
-             RecordWildCards, NamedFieldPuns #-}
+             RecordWildCards #-}
 module Test.Tasty.Run
   ( Status(..)
   , StatusMap

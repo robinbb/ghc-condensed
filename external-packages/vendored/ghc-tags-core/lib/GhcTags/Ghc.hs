@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE NamedFieldPuns      #-}
 
 #if MIN_VERSION_GHC(8,10)
 #define GHC_IMPORT(NAME) GHC.Hs.NAME

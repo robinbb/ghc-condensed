@@ -5,7 +5,6 @@ The @codes@ command lists the codes seen in transactions, in the order parsed.
 -}
 
 {-# LANGUAGE MultiWayIf #-}
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 

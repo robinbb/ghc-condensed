@@ -154,13 +154,15 @@ AC_DEFUN([FIND_GHC_TOOLCHAIN_BIN],[
                 AC_MSG_ERROR([maxLlvmVersionExcl ($hs_max_llvm) in utils/ghc-toolchain/src/GHC/Toolchain/Program.hs must equal LlvmMaxVersion ($LlvmMaxVersion) in configure.ac])
 
             # Compile ghc-toolchain. The bootstrap compiler builds it under
-            # Haskell2010, and the sources use \case and the namespace
-            # keywords without naming LambdaCase or ExplicitNamespaces,
-            # which this compiler has removed and hard-coded on (the same
-            # flags as hadrian/cabal.project's stanzas for these packages).
+            # Haskell2010, and the sources use \case, the namespace keywords
+            # and record puns without naming LambdaCase, ExplicitNamespaces
+            # or NamedFieldPuns, which this compiler has removed and
+            # hard-coded on (the same flags as hadrian/cabal.project's
+            # stanzas for these packages).
             "$GHC" -v0 \
                 -ilibraries/ghc-platform/src -iutils/ghc-toolchain/src \
                 -XNoImplicitPrelude -XLambdaCase -XExplicitNamespaces \
+                -XNamedFieldPuns \
                 -odir actmp-ghc-toolchain -hidir actmp-ghc-toolchain \
                 -package-env=- \
                 utils/ghc-toolchain/exe/Main.hs -o acghc-toolchain || AC_MSG_ERROR([Could not compile ghc-toolchain])

@@ -533,11 +533,7 @@ rnExpr (RecordUpd { rupd_expr = L l expr, rupd_flds = rbinds })
 
       -- 'OverloadedRecordUpdate' is in effect. Record dot update desugaring.
       OverloadedRecUpdFields { olRecUpdFields = flds } ->
-        do { let punnedFields = [fld | (L _ fld) <- flds, hfbPun fld]
-           ; punsEnabled <- xoptM LangExt.NamedFieldPuns
-           ; unless (null punnedFields || punsEnabled) $
-               addErr TcRnNoFieldPunsRecordDot
-           ; (getField, fv_getField) <- lookupSyntaxName getFieldClassOpOcc
+        do { (getField, fv_getField) <- lookupSyntaxName getFieldClassOpOcc
            ; (setField, fv_setField) <- lookupSyntaxName setFieldClassOpOcc
            ; (e, fv_e) <- rnExpr expr
            ; (us, fv_us) <- rnHsUpdProjs flds

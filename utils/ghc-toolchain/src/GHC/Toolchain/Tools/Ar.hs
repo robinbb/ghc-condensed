@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module GHC.Toolchain.Tools.Ar (Ar(..), findAr) where

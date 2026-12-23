@@ -1330,6 +1330,9 @@ packages:
     `ExistentialQuantification` to `Nothing` and drops the reverse mappings.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 3 modules rename their inner bindings.
+    Later hunk: nor `NamedFieldPuns`, so Extensions.hs maps
+    haskell-src-exts's `RecordPuns` to `Nothing` and drops the reverse
+    mapping.
 - name: heaps
   version: 0.4.1
   tier: 1

@@ -1,5 +1,4 @@
 {-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies, TypeApplications #-}
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate #-}
 import Prelude

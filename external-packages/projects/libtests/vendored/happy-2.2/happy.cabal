@@ -147,7 +147,7 @@ executable happy
                  happy-lib == 2.2
 
   default-language: Haskell98
-  default-extensions: CPP, MagicHash, NamedFieldPuns
+  default-extensions: CPP, MagicHash
   ghc-options: -Wall
   other-modules:
         Paths_happy

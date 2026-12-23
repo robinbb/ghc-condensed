@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module GHC.Toolchain.Tools.Readelf (Readelf(..), findReadelf) where

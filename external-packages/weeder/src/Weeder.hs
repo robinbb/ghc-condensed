@@ -1,7 +1,6 @@
 {-# language BlockArguments #-}
 {-# language DeriveGeneric #-}
 {-# language DeriveAnyClass #-}
-{-# language NamedFieldPuns #-}
 {-# language OverloadedLabels #-}
 {-# language OverloadedStrings #-}
 {-# language TupleSections #-}

@@ -1402,7 +1402,6 @@ languageExtensions (Just GHC2021)
        LangExt.EmptyDataDeriving,
        LangExt.GeneralizedNewtypeDeriving,
        LangExt.ImportQualifiedPost,
-       LangExt.NamedFieldPuns,
        LangExt.NamedWildCards,
        LangExt.PostfixOperators,
        LangExt.StandaloneDeriving,

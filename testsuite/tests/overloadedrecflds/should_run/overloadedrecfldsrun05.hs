@@ -1,7 +1,7 @@
--- Test that duplicate record fields work with NamedFieldPuns and
+-- Test that duplicate record fields work with record puns and
 -- RecordWildCards
 
-{-# LANGUAGE NamedFieldPuns, RecordWildCards #-}
+{-# LANGUAGE RecordWildCards #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

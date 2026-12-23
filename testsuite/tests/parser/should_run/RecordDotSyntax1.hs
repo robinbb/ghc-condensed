@@ -1,5 +1,4 @@
 {-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies, TypeApplications #-}
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate #-}
 -- For "higher kinded data" test.
@@ -114,8 +113,8 @@ main = do
 
   -- A "punned update" is an expression like 'r{ a.b }' (where it is
   -- understood that 'b' is a variable binding in the environment of
-  -- the field update - enabled only when the extension
-  -- 'NamedFieldPuns' is in effect).
+  -- the field update). Record puns are always available, in updates as
+  -- in construction and patterns.
   putStrLn "-- punned updates:"
   let quux = 102; baz = Quux { quux }; bar = Baz { baz }; foo = Bar { bar } -- Foo { foo = Bar { bar = Baz { baz = Quux { quux = 102 } } } }
   print $ a{ foo.bar.baz.quux } -- Foo { foo = Bar { bar = Baz { baz = Quux { quux = 102 } } } }

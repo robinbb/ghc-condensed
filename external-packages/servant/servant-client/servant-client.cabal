@@ -42,7 +42,6 @@ common extensions
     DerivingVia
     FunctionalDependencies
     GeneralizedNewtypeDeriving
-    NamedFieldPuns
     OverloadedLabels
     OverloadedStrings
     PackageImports

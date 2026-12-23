@@ -1667,8 +1667,8 @@ variable, a type variable of an explicit `forall` (a nested `forall a.`
 inside a signature whose `a` is implicitly bound counts) or a rule binder
 named like an enclosing local binding, a top-level definition or an
 unqualified import, under `-w` too. Exempt are an underscore name, a
-variable named like a record field under NamedFieldPuns or
-RecordWildCards (`is_shadowed_gre`), the binders of a GHCi prompt
+variable named like a record field (puns are always on since
+2026-12-23), the binders of a GHCi prompt
 statement (`let x = 2` after `let x = 1`; Note [Shadowing at the GHCi
 prompt] in GHC.Rename.Bind, the bindings inside still checked) and derived
 code (the `tcl_in_derived_code` bit). The fix is a new name for the inner

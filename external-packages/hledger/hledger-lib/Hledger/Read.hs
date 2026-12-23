@@ -79,7 +79,6 @@ This is used by the import command.
 --- ** language
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE PackageImports      #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 --- ** exports
 module Hledger.Read (

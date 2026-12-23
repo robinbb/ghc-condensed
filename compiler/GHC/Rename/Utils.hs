@@ -69,7 +69,6 @@ import Control.Monad
 import GHC.Settings.Constants ( mAX_TUPLE_SIZE, mAX_CTUPLE_SIZE )
 import GHC.Unit.Module
 import GHC.Iface.Load
-import qualified GHC.LanguageExtensions as LangExt
 import Language.Haskell.Syntax.Text
 
 import qualified Data.List.NonEmpty as NE
@@ -176,7 +175,7 @@ checkShadowedOccs (global_env,local_env) get_loc_occ ns
         | startsWithUnderscore occ = return ()  -- Do not report shadowing for "_x"
                                                 -- See #3262
         | Just n' <- mb_local = complain (ShadowedNameProvenanceLocal (nameSrcLoc n'))
-        | otherwise = do { gres' <- filterM is_shadowed_gre gres
+        | otherwise = do { let gres' = filterOut isRecFldGRE gres
                          ; when (not . null $ gres') $ complain (ShadowedNameProvenanceGlobal gres') }
         where
           (loc,occ) = get_loc_occ n
@@ -186,15 +185,6 @@ checkShadowedOccs (global_env,local_env) get_loc_occ ns
                 -- we don't find any GREs that are in scope qualified-only
 
           complain provenance = addDiagnosticAt loc (TcRnShadowedName occ provenance)
-
-    is_shadowed_gre :: GlobalRdrElt -> RnM Bool
-        -- Returns False for record selectors that are shadowed, when
-        -- punning or wild-cards are on (cf #2723)
-    is_shadowed_gre gre | isRecFldGRE gre
-        = do { dflags <- getDynFlags
-             ; return $ not (xopt LangExt.NamedFieldPuns dflags
-                             || xopt LangExt.RecordWildCards dflags) }
-    is_shadowed_gre _other = return True
 
 -------------------------------------
 -- | Throw an error message if a user attempts to quantify an inferred type

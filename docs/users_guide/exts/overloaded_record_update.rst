@@ -20,7 +20,7 @@ Example:
 .. code-block:: haskell
 
   {-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies, TypeApplications #-}
-  {-# LANGUAGE NamedFieldPuns, RecordWildCards #-}
+  {-# LANGUAGE RecordWildCards #-}
   {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate #-}
 
   import Prelude

@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Examples.ParserGroup.Basic (opts, main) where
 

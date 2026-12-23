@@ -2,7 +2,6 @@
 
 {-# LANGUAGE CPP               #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Hledger.UI.UIUtils (
    borderDepthStr

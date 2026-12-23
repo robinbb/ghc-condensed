@@ -1,4 +1,4 @@
-{-# LANGUAGE RecordWildCards, NamedFieldPuns #-}
+{-# LANGUAGE RecordWildCards #-}
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))

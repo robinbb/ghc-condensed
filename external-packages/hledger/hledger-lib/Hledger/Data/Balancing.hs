@@ -2,7 +2,6 @@
 Functions for ensuring transactions and journals are balanced.
 -}
 
-{-# LANGUAGE NamedFieldPuns      #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE PackageImports      #-}
 {-# LANGUAGE TemplateHaskell     #-}

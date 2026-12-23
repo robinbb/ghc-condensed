@@ -121,7 +121,6 @@ library
   hs-source-dirs:
       src
   default-extensions:
-      NamedFieldPuns
       RecordWildCards
       DeriveFunctor
 
@@ -177,7 +176,6 @@ executable cabal-doctest
   other-modules:
       Paths_doctest
   default-extensions:
-      NamedFieldPuns
       RecordWildCards
       DeriveFunctor
 
@@ -200,7 +198,6 @@ executable doctest
       Paths_doctest
   ghc-options: -Wall -threaded
   default-extensions:
-      NamedFieldPuns
       RecordWildCards
       DeriveFunctor
 
@@ -265,7 +262,6 @@ test-suite spec
       test
       src
   default-extensions:
-      NamedFieldPuns
       RecordWildCards
       DeriveFunctor
 

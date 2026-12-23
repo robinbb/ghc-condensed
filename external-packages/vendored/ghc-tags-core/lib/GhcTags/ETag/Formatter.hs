@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns   #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 -- | Simple etags formatter. See <https://en.wikipedia.org/wiki/Ctags#Etags>
 --

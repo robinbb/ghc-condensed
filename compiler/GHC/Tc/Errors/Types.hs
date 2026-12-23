@@ -629,20 +629,6 @@ data TcRnMessage where
   -}
   TcRnEmptyRecordUpdate :: TcRnMessage
 
-  {-| TcRnIllegalFieldPunning is an error that occurs whenever
-      field punning is used without the 'NamedFieldPuns' extension enabled.
-
-      Examples(s):
-
-      data Foo = Foo { a :: Int }
-
-      foo :: Foo -> Int
-      foo Foo{a} = a  -- Not ok, punning used without extension.
-
-     Test cases: parser/should_fail/RecordDotSyntaxFail12
-  -}
-  TcRnIllegalFieldPunning :: !(Located RdrName) -> TcRnMessage
-
   {-| TcRnIllegalWildcardsInRecord is an error that occurs whenever
       wildcards (..) are used in a record without the relevant
       extension being enabled.
@@ -2671,16 +2657,6 @@ data TcRnMessage where
          ghci/scripts/ghci019
   -}
   TcRnUnsatisfiedMinimalDef :: ClassMinimalDef -> TcRnMessage
-
-  {-| TcRnNoFieldPunsRecordDot is an error triggered by the use of record field puns
-      in an overloaded record update without enabling NamedFieldPuns.
-
-      Example(s):
-      print $ a{ foo.bar.baz.quux }
-
-     Test cases: parser/should_fail/RecordDotSyntaxFail12
-  -}
-  TcRnNoFieldPunsRecordDot :: TcRnMessage
 
   {-| TcRnIllegalStaticExpression is an error thrown when user creates a static
       pointer via TemplateHaskell without enabling the StaticPointers extension.

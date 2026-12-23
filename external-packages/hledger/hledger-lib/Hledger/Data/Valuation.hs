@@ -5,7 +5,6 @@ looking up historical market prices (exchange rates) between commodities.
 
 -}
 
-{-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE DeriveGeneric #-}

@@ -1,4 +1,3 @@
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Distribution.Client.CmdGenBounds
   ( genBounds

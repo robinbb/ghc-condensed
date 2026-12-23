@@ -1,5 +1,4 @@
 -- Copyright 2009-2010 Corey O'Connor
-{-# LANGUAGE NamedFieldPuns #-}
 -- | A Vty program makes 'Picture's from 'Image's. This module provides
 -- the core constructors for creating, combining, and modifying
 -- 'Image's.

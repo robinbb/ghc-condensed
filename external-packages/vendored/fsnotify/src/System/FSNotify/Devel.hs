@@ -14,7 +14,6 @@
 --  return ()
 -- @
 
-{-# LANGUAGE NamedFieldPuns #-}
 
 module System.FSNotify.Devel (
   treeExtAny

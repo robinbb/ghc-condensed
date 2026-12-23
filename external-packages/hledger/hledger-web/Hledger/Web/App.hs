@@ -5,7 +5,6 @@ and then Application.hs completes the job.
 -}
 
 {-# OPTIONS_GHC -Wno-orphans  #-}
-{-# LANGUAGE NamedFieldPuns        #-}
 {-# LANGUAGE OverloadedStrings     #-}
 {-# LANGUAGE QuasiQuotes           #-}
 {-# LANGUAGE TemplateHaskell       #-}

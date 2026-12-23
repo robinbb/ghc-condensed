@@ -4,7 +4,6 @@ New common report types, used by the BudgetReport for now, perhaps all reports l
 {-# LANGUAGE DeriveAnyClass #-}
 {-# LANGUAGE DeriveFunctor  #-}
 {-# LANGUAGE DeriveGeneric  #-}
-{-# LANGUAGE NamedFieldPuns #-}
 
 module Hledger.Reports.ReportTypes
 ( PeriodicReport(..)
