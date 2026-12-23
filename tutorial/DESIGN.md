@@ -160,8 +160,8 @@ questions").
       unlifted fields.
 
 6.  **Build tools**, once the checker builds more than `ghc --make` (see
-    "Proposal for phase 6"): Cabal package descriptions, Alex lexers,
-    Happy grammars.
+    "Proposal for phase 6" and its "Outcome"): Cabal package
+    descriptions, Alex lexers, Happy grammars.
 
 7.  **The appendix**, "Pragmas and options": deleted extension names in
     `LANGUAGE` pragmas, old names, deleted warning flags and the `-fwarn-`
@@ -359,15 +359,48 @@ with an example before it is written.
 4. A seventh worked port: a small package with a lexer and a parser,
    taken from the stock tools to a clean build.
 
+### Outcome
+
+Done on 2026-12-22, in the order of work above, with these differences
+from the proposal:
+
+- `tools` builds alex and happy with `cabal build`, not `cabal install`:
+  the corpus's packages are pruned, so their source distributions fail
+  (`Cabal-6661`, a missing `CHANGELOG.md`). The programs read their
+  templates through their `Paths_` modules, so `tools` copies each
+  package's data files to the directory that those modules name.
+- The stock tools come from the `tutorial` shell of the flake, which now
+  has cabal-install 3.16.1.0, alex 3.5.4.2 and happy 2.1.7.
+- Each judge of a cabal example has its own `CABAL_DIR`, with an empty
+  configuration that names no repository, and its own build directory.
+  Messages show the build directory as `dist-newstyle`, and the
+  response file that cabal-install hands to `ghc` as `<response file>`.
+- `run=NAME` was not needed: a run takes the executable that
+  `cabal list-bin` names, so a package that is run has one.
+- The probe package builds with the fork's tools once each generated
+  module's header imports the Prelude (the fork's RebindableSyntax
+  leaves the template's code without it) and its grammar, whose tokens
+  cover the token type, has `%token.complete`.
+- The open point of "Changes to `check`", item 4, is settled: a deleted
+  extension's name, in either field, fails in the solver (`Cabal-7107`);
+  a deleted warning flag in `ghc-options` is `GHC-93741`, and an old
+  spelling of a kept flag a usage error with no code, after which
+  cabal-install reports `Cabal-7125`.
+- Left out: a component without `default-language`, which builds the
+  same with both compilers; a dependency used only through its
+  `MIN_VERSION_` macros or kept for `reexported-modules`; alex's
+  identity `fromIntegral` and happy's one-alternative `case`, which the
+  fork's tools no longer write.
+- The chapters are Package descriptions, Alex lexers and Happy grammars;
+  the seventh worked port takes a package with a lexer and a parser
+  through eight rounds.
+
 ## Open questions
 
 - **The implicit Prelude.** Its behaviour in the fork is expected to
   change, so the tutorial does not extend its treatment for now; the
   section of the Imports and exports chapter that covers it, with its
   example `implicit-prelude`, is revised when the behaviour changes.
-- **Examples beyond `ghc --make`.** A Cabal package, an Alex lexer or a
-  Happy grammar needs a build of its own; "Proposal for phase 6" below
-  designs it and lists the decisions that it needs.
 - **The title.** "Porting Haskell to GHC-Condensed" is a working title, set
   in `site.yaml`.
 - **Hosting and address.** Unchosen; `base_url` in `site.yaml` makes the

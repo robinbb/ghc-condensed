@@ -41,6 +41,13 @@ Every section of the [transformations](transformations/index.md) says how
 to stage its change with GHC, and its examples check that claim: their
 captions give GHC's verdict under those options beside the fork's.
 
+A package built with cabal-install moves to the fork's tools before any of
+its modules change: the fork's cabal-install, alex and happy write modules
+that the fork accepts, and the stock ones do not ([Package
+descriptions](transformations/packages.md)). cabal-install reports some
+errors itself, before the compiler sees a module, with a code of its own,
+`Cabal-nnnn`, which the index of codes lists beside GHC's.
+
 ## Why a fixed module reports new errors
 
 GHC checks a module in phases: it parses the module, resolves its names
