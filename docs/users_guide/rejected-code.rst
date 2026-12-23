@@ -160,10 +160,12 @@ is regarded as "used" if
 -  It appears in the right hand side of a binding that binds at least one
    used name, or in an instance declaration, a rule or an annotation.
 
-The constructors of a type with a deriving clause, and the record fields a
-derived ``Read``, ``Show`` or ``Generic`` instance needs, count as used. In
-an ``hs-boot`` file only a definition without a parent is reported. For
-example: ::
+A binding whose name starts with an underscore is used only when something
+references it, like any other: its name is not reported, but what only its
+right-hand side mentions is unused. The constructors of a type with a
+deriving clause, and the record fields a derived ``Read``, ``Show`` or
+``Generic`` instance needs, count as used. In an ``hs-boot`` file only a
+definition without a parent is reported. For example: ::
 
     module A (f) where
     f = t rhs1     -- No error: f is exported
@@ -172,6 +174,8 @@ example: ::
     h = rhs2       -- Error: h is only used in the right-hand side
                    -- of another unused binding
     _w = True      -- No error: _w starts with an underscore
+    _v = k         -- No error: _v starts with an underscore
+    k = rhs4       -- Error: k is only used by _v, which is not used
 
 .. _unused-local-binds:
 
@@ -182,8 +186,11 @@ example: ::
 A local binding that nothing uses is an error. A let- or where-bound
 function or variable, or a variable of a local pattern binding, that
 nothing uses stops the module. A name beginning with an underscore is never
-reported, which is the way to keep such a binding; at the GHCi prompt a
-statement's binders count as used.
+reported, which is the way to keep such a binding, but it makes nothing in
+its group used: in ``let !_y = g x; g z = z + 1 in x``, ``g`` is unused,
+strict as ``_y`` is, and an effect wanted from ``g x`` is written in the
+body (``g x `seq` x``). At the GHCi prompt a statement's binders count as
+used.
 
 .. _unused-pattern-binds:
 

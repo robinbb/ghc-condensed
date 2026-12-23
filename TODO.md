@@ -1,195 +1,15 @@
 # To Do
 
-## cabal-install from the tree (2026-12-19)
-
-A detour from the GHC API tools item below, at the user's request: the
-corpus builds are driven by the nix shell's cabal-install 3.16.1.0, built
-by nixpkgs' GHC, while cabal-install is a crucial Haskell package that
-should be built by this compiler and used here. doctest 0.25.0.2's option
-tests expect cabal-install 3.18's `repl` options.
-
-- Move `libraries/Cabal` (lib:Cabal, Cabal-syntax, cabal-install,
-  cabal-install-solver, Cabal-hooks, hooks-exe, cabal-testsuite and the
-  rest) from 3.16.1.0 to 3.18.2.0, upstream's change applied over the
-  fork's edits; lib:Cabal is a boot library built at stage 0 by GHC 9.14.1
-  and at stage 1, so Hadrian, the testsuite and the corpus's tier-2 `cabal`
-  project follow.
-- Hadrian builds cabal-install into `stage1/bin`, like haddock and hsc2hs.
-  Its dependency closure outside `libraries/` comes into the tree as
-  libraries (about 25: HTTP, async, atomic-counter, base16-bytestring,
-  base64-bytestring, cryptohash-sha256, directory-ospath-streaming, echo,
-  ed25519, edit-distance, hackage-security, hashable, network,
-  network-uri, open-browser, random, regex-base, regex-posix, resolv,
-  safe-exceptions, splitmix, tar, th-compat, unordered-containers, zlib;
-  network and resolv are build-type Configure, zlib needs C zlib), stripped
-  and made to compile with this compiler.
-- The corpus builds (`check.rb`, `add.rb` and the test suites that run
-  `cabal` from the PATH) use `stage1/bin/cabal` instead of the nix shell's;
-  Hadrian's own build keeps the nix one.
-- State, uncommitted (2026-12-19 evening): all three done and the Hadrian
-  build passes (`stage1/bin/cabal --version` is 3.18.2.0). The 14 corpus
-  packages the global database now provides at the same version (async,
-  base16-bytestring, base64-bytestring, edit-distance, hashable, network,
-  network-uri, regex-base, regex-posix, safe-exceptions, splitmix,
-  th-compat, unordered-containers, zlib) moved from the corpus into
-  `libraries/` with their tests, and random 1.3.1 with them (the user's
-  choice: test them through libtests wrappers); the cabal project tests
-  cabal-install through a `cabal-install-tests` wrapper, its harness runs
-  `{cabal}`, the Hadrian-built one, and its freeze is redone for 3.18 (four
-  new private copies, os-release fetched by hand during a Hackage outage).
-  Left: tier runs 1 to 3 (cabal-testsuite's 440 new fixture files), the
-  testsuite, the warnings baseline (the new libraries' -Wall warnings), the
-  records (CLAUDE.md, the corpus README, the commit messages).
-- State (2026-12-20): the testsuite and tiers 1 to 3 ran
-  and their failures are fixed: cabal-testsuite fails only its three
-  recorded GHC.Essentials tests; haddock-test, cabal06 (Cabal 3.18 prints
-  `--print-ipid` through `notice`, silent under -v0: printed at every
-  verbosity again), T4437, pkg_bytecode accepted; doctest needed the
-  directories of fastcgi's, magic's and happstack-server-tls's C libraries
-  in their registrations (`pkgconfig-depends`); persistent-sqlite's SQLite
-  is C11. cabal-install's closure in the compiler's global package
-  database cost every compilation about 2 MB of allocation (19 metrics)
-  and made cabal's solver prefer it, so Hadrian registers it in a database
-  of its own, `stage1/lib/cabal-install.conf.d` (Note [The cabal-install
-  package database] in `hadrian/src/Context.hs`), which the corpus tools
-  pass to cabal (`--package-db`) and typecheck.rb to ghc; the fixtures
-  accepted for the installed hashable and async are upstream's again.
-  libdir's size stays +29.9 percent (cabal-install's libraries are
-  installed whichever database lists them): `Metric Increase: libdir` in
-  the commit. Committed; left: the shake hang (Failing tests).
-
-## Dead code (2026-12-19)
-
-The removals exist to make code dead, and dead code is deleted when it is
-certainly dead (the `SpecSig` route, left behind by the multi-signature
-SPECIALISE error, was the first case). Three passes, in order, each ending
-in a report of what it found and removed, by quantity (names,
-constructors, lines, files).
-
-Roots: the compiler's own testsuite does not keep code alive, since its
-tests set out to exercise every path and feature; the corpus is the test
-of liveness. Every finding is classed as (a) dead even with the testsuite
-as roots, or (b) dead only when the testsuite is not a root. Each batch of
-deletions is verified by a build and the testsuite (a test whose subject
-was deleted goes with it) and the corpus tiers.
-
-- GHC API tools in the corpus, first: every module of the ghc library is
-  exposed, so every exported name is GHC API, and the corpus held no user
-  of it but weeder (one of Hackage's 183 direct dependents of ghc). Add
-  hie-bios, doctest and ghc-tags-core to tier 1 as roots, ported to the
-  fork (they link the ghc library, whose extensions, AST and flags the
-  fork has changed), with the corpus built and tested before and after,
-  and a report of the categories of change they needed. Their uses then
-  keep GHC API names alive; pass 1 (committed as 063a525a8a, reverted in
-  2560746927 for this) runs again after it. State, committed with the
-  cabal-install item (2026-12-20): the "before" tiers ran clean (715,
-  1,579, 1,385 s); the three tools and their closure are in tier 1 (19
-  packages moved down from tiers 2 and 3); doctest passes under the tree's
-  cabal-install 3.18, hie-bios passes since the unused-packages fix,
-  ghc-tags-core builds; the "after" tiers ran clean but for the shake
-  hang (1,553, 1,870, 1,780 s). Report given 2026-12-20: of 2,008 added
-  lines in the nine packages, 1,840 are the import rewrite; the hand edits
-  are known shapes of the fork's errors and removed syntax (about 35
-  sites), one deleted GHC API constructor (SpecSig, in ghc-tags-core) and
-  upstream GHC 10.1's API (about 17 sites, most in ghc-tags-core); the
-  manifest's `patched` notes record them per package.
-- Done (2026-12-20): the unused-packages error misfired in a multi-unit
-  session and wherever a program loads only some of a unit's modules (a
-  unit with no modules in the graph, or a file loaded into a unit it does
-  not belong to, both in hie-bios). The user's choice: `-Wunused-packages`
-  is deleted, the check an error with no flag that judges only a complete
-  home unit, whose targets are the ones `ghc --make` or `ghc -M` took from
-  the command line (Note [The unused-package check]); GHCi, `ghc -e` and
-  GHC API programs are never checked. hie-bios passes all 127 tests and its
-  row is `ok`.
-
 ## Failing tests (2026-12-16)
 
 Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
-first; the cabal-testsuite items join its pending repair commit.
+first.
 
-- Fixed (2026-12-22): shake's command test hung
-  under `check.rb` (no child process, memory growing to the scope's cap)
-  from 2026-12-19. Cause, each step measured: `cabal test` gives the test
-  a `<pkg>_datadir` variable for every local package of the project, 162
-  more in the tier-1 project than in shake's closure alone; shake's `env`
-  test passes the whole environment to `process`, whose
-  `withCEnvironment` nested one allocation per variable; shake's suite
-  links `-with-rtsopts=-K1K`, which 322 variables overflow; and the
-  runtime defers a masked thread's stack overflow without growing its
-  stack, so the thread livelocks (GHC 9.14.1 too). Not the cause: the
-  Hadrian-built hashable, random, splitmix and unordered-containers
-  (cabal-built copies hung 3 of 3), cabal 3.18 itself, the environment's
-  size in bytes, base's `nubOrdBy`. Fixed in `process` (constant stack
-  for the environment and the arguments; test ProcessLargeEnvMasked);
-  the upstream reports and the runtime's behaviour are described in
-  `UPSTREAM-process-livelock.md`. Verified: testsuite 11,774 expected
-  passes, nothing unexpected (540 s); tiers 1 to 3 on a fresh dist 784,
-  1,818 and 1,732 s with no unexpected result, shake passing in 32 to
-  34 s.
-- Done (2026-12-16): the tests that need an external site, found by
-  running tiers 1 to 3 in a loopback-only network namespace against the
-  online run, are gone or not run (the user's choices): cabal-testsuite's
-  two GitHub clones and three stackage.org imports deleted; cabal-install's
-  zlib clone, `cabal update`, haddock-project test and problems (common)
-  (which needed Hackage's filepath) deleted, its integration tests given a
-  config without a repository; http-client runs spec-nonet only, without
-  its two redirects to example.com (`test_suites`, `test_runs`);
-  http-client-tls is built, not run. dbus's TCP tests need a configured
-  interface only.
-- Done, pending the cabal-testsuite commit (2026-12-16; 17 failures to 5):
-  the SetupHooks goldens shifted to the moved `rules` lines; `mdo` replaced
-  by `mfix` over the forward-referenced rule identifiers, C2HsRules' two
-  actions lifted to the top level (a static form names top-level bindings
-  only, upstream since proposal 732), its myChs inputs and RuleOrdering's
-  generated modules given the imports they now need;
-  SetupHooksMissingRuleRes' `action` given a signature; Includes3's
-  signature given its kinds; ReexportedModule's PackageB back to upstream's
-  import list.
-- Done, pending the same commit: postCheckoutCommand and
-  NewBuild/CmdClean/CleanSourceRepositoryPackage clone ekmett/void (v0.7.4
-  for the first; Haskell98, base only) in place of bytestring 0.10.9.0 and
-  haskell-hvr/Only, whose cabal files name removed extensions, which the
-  solver rejects (the user's choice over accepting the failures or teaching
-  Cabal the hard-coded-on extensions). 17 failures to 3.
 - cabal-testsuite, Backpack Indef2 and MultiRepl/ReexportedModule: a library
   without `base` cannot load the implicitly imported `GHC.Essentials`,
   upstream GHC's behaviour since before the fork point; acceptable unless
   fixed upstream.
-- Done, built and verified (2026-12-16): T5634 passes with the loader fix
-  (`loadDLLs` loads in list order); bytestring-tests pass with the lazy
-  `breakEnd`; binary-tests pass with the prim TyCon fingerprints from
-  GHC.Types (new test TypeablePrimTyConFingerprint; T16980 and T18263
-  accepted, uniques one lower).
-- Done: the other expected-failure rows fail for reasons outside the
-  compiler. clock's `properFraction` for Seconds returns `s+1` for every
-  negative second count, so `truncate` of exactly -1 s is 0 (its own bug;
-  the fork changed only its imports and a Storable peek's Int64-to-Int64
-  conversions); attoparsec's t_iter meets text 2.1.4 decoding continuation
-  bytes as leaders; haddock-library-tests' four fixtures are upstream's
-  named failures; th-compat predates the abstract Q (7bf9e3c51c, before the
-  fork point); cabal-install's haddock-project test solves against Hackage
-  (async-1.4); pandoc's two citeproc tests follow the newer citeproc
-  allow-newer admits (failing since 2026-11-22); http-client-tls hits
-  badssl.com; the three unsolvable rows are solver conflicts.
-- Done: fresh tiers 1 to 3 on the pending tree (718, 1,638, 1,465 s);
-  unix-tests passed; haskeline-tests' pty test failed once in tier 1 on its
-  20 ms read window (passed on three reruns).
-- Done: pandoc hid two more failures since 2026-11-30: the import pass
-  (7479554caa) put the Prelude preamble into the .hs files its org tests
-  include as text (6466-*.hs, 3510-src.hs); restored to pristine.
-- Done (2026-12-16): audit of the files the import pass of 7479554caa
-  edited. Against the dist's .hi files and the cabal files' module paths,
-  370 edited files are compiled by no component of a built package; all
-  but pandoc's five are examples, benchmarks, tools, Win32 modules and dead
-  code, which need the imports if ever built, and two unread
-  extra-source-files. No other test reads one as text; the tier results
-  agree. CLAUDE.md notes the trap beside `add.rb --fetch`.
-- Done: cabal-testsuite's three ProjectImport tests that fetch a
-  stackage.org cabal.config failed on HTTP 502/522 in the tier runs and
-  while the site stayed down; committed over them with the user's
-  permission (2026-12-16).
 
 ## Removals
 
@@ -206,30 +26,57 @@ redundant or ambiguous code (the unused-code family is done). The flags
 on by default leave the tree clean, so their work is the testsuite and the
 corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
-- `-Wunrecognised-modifiers`: a modifier of an unexpected kind
-  (`a %True -> a`). On by default.
-- `-Wincomplete-export-warnings`: a name deprecated through some export
-  paths only. Measure first.
-- `-Wunticked-promoted-constructors`: a promoted data constructor written
-  without its tick (`Proxy True` for `Proxy 'True`), which names the type
-  of the same name when one is in scope. Off by default; measure first.
 - `-Wterm-variable-capture`: an implicitly quantified type variable named
   like a term variable in scope, which RequiredTypeArguments reads as the
   term; 137 tree and 1,257 corpus sites on 2026-12-03.
-- An underscored binding keeps alive what it uses (2026-12-21): `findUses`
-  in GHC.Types.Name.Set treats a binding group with a name beginning with
-  `_` as used (b820793f61, 2003), so `_x = f y` keeps `f` and `y` alive at
-  the top level and in a `let` or `where`, and one underscore hides a
-  whole tree of dead code from the unused-binding errors. The user's guide
-  defines a used variable as one exported or in the right-hand side of a
-  binding of a used variable, which an underscore only exempts from the
-  report. Candidate: keep the exemption for the underscored name, but
-  count nothing its right-hand side mentions as used. Not a flag; measure
-  the blast radius first (tests, corpus and compiler bindings that keep a
-  helper alive this way).
 
 ## Done
 
+- The underscored-binding rule landed 2026-12-23: a binding group counts
+  as used only if one of its names is referenced, so an unreferenced `_x`
+  is still never reported but no longer keeps alive what it mentions
+  (`findUses` in GHC.Types.Name.Set; GHC counted any group with an
+  underscored name as used), whatever its strictness, and the error names
+  the unused underscored binding that mentions the reported name. Measured
+  first with a compiler that logged what the rule would lose: nothing in
+  the tree, the testsuite or nofib, 9 names in 3 corpus places, fixed:
+  hspec-core's `_ignoreUnusedWarning` and the function only it used,
+  lens's hunit `Shape`, whose constructors only its `makePrisms` prisms
+  mentioned (no exemption for spliced names, the user's choice), and
+  hashable's instance checks, which now mention only `hash`. Tests
+  UnderscoreUses1 to 3. Testsuite 11,777 expected passes, nothing
+  unexpected (542 s); tiers on a fresh dist 782, 1,837 and 1,774 s, every
+  known failure for its recorded reason.
+- The shake hang landed 2026-12-22 as 740c575a94. shake's command test
+  hung from 2026-12-19: its `env` test passes the whole environment, which
+  `cabal test` fills with a `<pkg>_datadir` per local package, to
+  `process`, whose nested allocation per variable overflowed the suite's
+  `-K1K` stack inside a mask, where the runtime defers the overflow and
+  the thread livelocks (GHC 9.14.1 too). `process` now builds the
+  environment and argument arrays in constant stack (test
+  ProcessLargeEnvMasked); `UPSTREAM-process-livelock.md` describes the
+  fixes and reports upstream would need. Testsuite 11,774 expected passes,
+  nothing unexpected (540 s); tiers on a fresh dist 784, 1,818 and
+  1,732 s.
+- The unused-packages check landed 2026-12-20 as dccc5b61ae:
+  `-Wunused-packages` is deleted, and the check, an error with no flag,
+  judges only a complete home unit, whose targets `ghc --make` or `ghc -M`
+  took from the command line (Note [The unused-package check]); it had
+  misfired in hie-bios's multi-unit and partial sessions. GHCi, `ghc -e`
+  and GHC API programs are never checked; hie-bios passes its 127 tests.
+- cabal-install from the tree landed 2026-12-20 as 2e13cb128a, with the
+  GHC API tools. `libraries/Cabal` moved from 3.16.1.0 to 3.18.2.0;
+  Hadrian builds cabal-install into `stage1/bin`, its closure in-tree
+  libraries registered in a database of their own,
+  `stage1/lib/cabal-install.conf.d` (Note [The cabal-install package
+  database]), since in the global one they cost every compilation about
+  2 MB of allocation; the corpus builds with that cabal. 14 corpus
+  packages and random moved into `libraries/`, tested through libtests
+  wrappers; libdir grew 29.9 percent (`Metric Increase: libdir`).
+  hie-bios, doctest and ghc-tags-core joined tier 1 as roots, so that
+  their GHC API uses keep names alive for the dead-code passes: of their
+  2,008 added lines 1,840 are the import rewrite, and the manifest
+  records the rest (c122ff3535).
 - Dead-code pass 3, an HIE garbage collector over the compiler, landed
   2026-12-21 (`tools/dead/HieUses.hs`, `garbage.rb`,
   `garbage-delete.rb`): a data constructor that nothing builds, with every
@@ -271,6 +118,24 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
   through the `GHC` roots). Testsuite and tiers clean but for the shake
   hang. A text pass cannot see a constructor matched but never built;
   pass 3 is for that.
+- The dead-code passes were listed 2026-12-19 (07f0533607): code the
+  removals make dead is deleted when it is certainly dead. The corpus is
+  the test of liveness, not the compiler's testsuite, which sets out to
+  exercise every path; each finding is class (a), dead even with the
+  testsuite as roots, or (b), dead only without it, and each batch is
+  verified by a build, the testsuite and the tiers.
+- The failing tests listed 2026-12-16 were repaired that day
+  (be7bf5b5e7, d714436686, 2070496623, 391e77e495): cabal-testsuite from
+  17 failures to the three `GHC.Essentials` ones under Failing tests
+  (SetupHooks goldens, `mfix` for `mdo`, clones of ekmett/void for
+  repositories whose cabal files name removed extensions), T5634 by the
+  loader fix, bytestring's lazy `breakEnd`, binary's prim TyCon
+  fingerprints, pandoc's org fixtures restored from the import pass; the
+  tests that need an external site went or are not run (9fb2608738). The
+  other expected-failure rows fail for reasons outside the compiler:
+  clock's `properFraction`, attoparsec's t_iter against text 2.1.4,
+  haddock-library's four upstream fixtures, th-compat's abstract Q,
+  pandoc's two citeproc tests, the three unsolvable rows.
 - `-Wdeprecated-pragmas` landed 2026-12-19 at the user's request, split
   from `-Wunrecognised-modifiers`: a SPECIALISE pragma with several
   comma-separated signatures is a parse error with no flag (GHC-73026).
@@ -391,6 +256,20 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 ## Won't Do
 
+- `-Wunrecognised-modifiers`, `-Wincomplete-export-warnings` and
+  `-Wunticked-promoted-constructors` stay warnings, the user's choice
+  (2026-12-23), after a measurement stopped before the corpus build
+  finished. Unrecognised modifiers: none in the tree, 48 in the test
+  roots, all in the modifier tests themselves (Modifiers,
+  ModifiersSuggestLinear, Modifier1Linear, T18888); as an error every
+  modifier but a multiplicity would be rejected, declaration modifiers
+  included. Incomplete export warnings: 2 in the tree, base's GHC.Num,
+  whose types `Integer` and `Natural` are exported undeprecated beside
+  their deprecated constructors by design; 2 in the test roots, the
+  flag's test ExportWarnings6 and ExportWarnings_base, a helper of
+  ExportWarnings1 to 5. Unticked promoted constructors: 3,480 in 426
+  test-root files (T8095 1,004). The corpus showed none of the first
+  two in tier 3's packages.
 - `-Wimplicit-rhs-quantification`: a type synonym whose right-hand side
   quantifies a variable its head does not bind; skipped at the user's
   choice (2026-12-18).

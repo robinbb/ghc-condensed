@@ -22,7 +22,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Double, Floating(sqrt), Integral(mod), Num((+)), Real,
-                RealFrac(round), error, undefined)
+                RealFrac(round), error)
 
 import Data.Hashable (Hashable, hash, hashByteArray, hashPtr,
          Hashed, hashed, unhashed, hashWithSalt)
@@ -281,15 +281,15 @@ fromStrict :: B.ByteString -> BL.ByteString
 fromStrict = BL.fromStrict
 
 ------------------------------------------------------------------------
--- test that instances exist
-
-instanceExists :: Hashable a => a -> ()
-instanceExists _ = ()
-
+-- test that instances exist: each binding typechecks only if the instance
+-- does, and uses only imported names, since a binding named with an
+-- underscore that nothing references makes nothing it mentions used
 
 #ifdef MIN_VERSION_os_string
-_os1, _os2, _os3 :: ()
-_os1 = instanceExists (undefined :: OS.OsString)
-_os2 = instanceExists (undefined :: OS.WindowsString)
-_os3 = instanceExists (undefined :: OS.PosixString)
+_os1 :: OS.OsString -> Int
+_os1 = hash
+_os2 :: OS.WindowsString -> Int
+_os2 = hash
+_os3 :: OS.PosixString -> Int
+_os3 = hash
 #endif

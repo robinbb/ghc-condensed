@@ -428,7 +428,7 @@ rnLocalValBindsAndThen check_shadow binds@(ValBinds _ vbinds) thing_inside
         ; mapM_ (\(loc, ns) ->
                     checkUnusedRecordWildcard loc real_uses (Just ns))
                 rec_uses
-        ; warnUnusedLocalBinds bound_names
+        ; warnUnusedLocalBinds dus bound_names
                                       (real_uses `unionNameSet` implicit_uses)
 
         ; let

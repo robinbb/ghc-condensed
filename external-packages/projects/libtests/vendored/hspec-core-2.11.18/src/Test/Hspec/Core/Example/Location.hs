@@ -49,8 +49,6 @@ locationFromSomeException = someExceptionContext >>> locationFromExceptionContex
 locationFromExceptionContext :: ExceptionContext -> Maybe Location
 locationFromExceptionContext = displayExceptionContext >>> parseBacktraces
 
-_ignoreUnusedWarning = (parseBacktraces, locationFromAssertionFailed)
-
 parseBacktraces :: String -> Maybe Location
 parseBacktraces =
       lines
@@ -63,13 +61,10 @@ locationFromNoMethodError e = case fromException e of
   Just (NoMethodError s) -> listToMaybe (words s) >>= parseSourceSpan
   Nothing -> Nothing
 
-locationFromAssertionFailed :: SomeException -> Maybe Location
-locationFromAssertionFailed e = case fromException e of
-  Just (AssertionFailed loc) -> parseAssertionFailed loc
-  Nothing -> Nothing
-
+#ifdef TEST
 parseAssertionFailed :: String -> Maybe Location
 parseAssertionFailed loc = parseCallStack (lines loc) <|> parseSourceSpan loc
+#endif
 
 locationFromErrorCall :: SomeException -> Maybe Location
 locationFromErrorCall e = case fromException e of

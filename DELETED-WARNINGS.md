@@ -397,8 +397,8 @@ flag it gives:
   `manifest.yaml`, `strip.rb`, `ghcwrap.rb`).
 - Lines: +1450 −1785, net −335.
 - Notes: Use is transitive from the exports, instance bodies, rules and
-  annotations; a method definition and a deriving clause use nothing. A
-  generated parser's dead template bindings are deleted after generation.
+  annotations, never from an unreferenced `_x` (2026-12-23). A generated
+  parser's dead template bindings are deleted after generation.
 
 `-Whi-shadowing`
 

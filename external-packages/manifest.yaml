@@ -1676,6 +1676,12 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; -Wno-name-shadowing is gone with
     the flag, so 1 file drops it; the libtests copy carries the same edit.
+    Later hunk: a binding named with an underscore that nothing references
+    makes nothing it mentions used in this compiler, so
+    Test.Hspec.Core.Example.Location loses _ignoreUnusedWarning and
+    locationFromAssertionFailed, which only it used, and
+    parseAssertionFailed moves under the TEST conditional that exports it;
+    the libtests copy carries the same edit.
 - name: hspec-discover
   version: 2.11.18
   tier: 1
@@ -1937,7 +1943,11 @@ packages:
     that are used at more than one type, or passed where a polymorphic
     argument is expected, take signatures, with a forall on the enclosing
     signature where theirs mention its type variables; the purescript copy
-    carries the same edit.
+    carries the same edit. Later hunk: a binding named with an underscore
+    that nothing references makes nothing it mentions used in this
+    compiler, and makePrisms names its prisms so, so the hunit test's
+    Shape, whose constructors only its unused prisms mentioned, goes with
+    its makePrisms.
 
 - name: lifted-async
   version: 0.11.0

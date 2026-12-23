@@ -1,0 +1,8 @@
+UnderscoreUses2.hs:10:12: error: [GHC-40910]
+    Defined but not used: ‘g1’
+    It is mentioned by ‘_y’, which is not used either
+
+UnderscoreUses2.hs:15:12: error: [GHC-40910]
+    Defined but not used: ‘g2’
+    It is mentioned by ‘_y’, which is not used either
+

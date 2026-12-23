@@ -3690,11 +3690,15 @@ data TcRnMessage where
       ds053, mc10, overloadedrecfldsfail05, overloadedrecfldsfail06, prog018,
       read014, rn040, rn041, rn047, rn063, T13839, T13839a, T13919, T17171b,
       T17a, T17b, T17d, T17e, T18470, T1972, t22391, t22391j, T2497, T3371,
-      T3449, T7145b, T7336, TH_recover_warns, unused_haddock, WarningGroups,
-      werror
+      T3449, T7145b, T7336, TH_recover_warns, UnderscoreUses1,
+      UnderscoreUses2, unused_haddock, WarningGroups, werror
   -}
   TcRnUnusedName :: !OccName -- ^ The unused name
                  -> !UnusedNameProv -- ^ The provenance of the name
+                 -> ![Name]
+                    -- ^ The unused bindings named with an underscore
+                    -- that mention it: such a name is never reported,
+                    -- but does not make what it mentions used
                  -> TcRnMessage
 
   {-| TcRnQualifiedBinder is an error indicating that a qualified name

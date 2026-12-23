@@ -532,11 +532,13 @@ check above, after the nix happy and the same fix-ups).
 
 Use is transitive from the body (`findUses` in `rnLocalValBindsAndThen`): a
 binding nothing uses marks nothing used, so `x = f y` leaves a let-bound `y`
-reported, and `!_ = e` or `_ = e` keeps none of the names in `e` alive; but
-a binding group with a name beginning with an underscore counts as used
-(`findUses` in GHC.Types.Name.Set), so `_x = f y` keeps `y` alive (measured
-2026-12-21; the record had said the opposite); a bang-let kept for its
-effect goes into the body (``e `seq` ...``). A
+reported, and `!_ = e` or `_ = e` keeps none of the names in `e` alive,
+nor does `_x = e` or `!_x = e` since 2026-12-23: an underscore keeps a
+name from being reported but no longer makes its group used (`findUses`
+in GHC.Types.Name.Set; GHC's rule, measured 2026-12-21, kept `y` alive
+through `_x = f y`), and the error then names the unused `_x` that
+mentions the reported name; a bang-let kept for its effect goes into the
+body (``e `seq` ...``). A
 compile_fail test whose subject is a dead binding loses its typechecker
 error to the renamer: underscore the binding and accept the shifted
 positions. A deleted dead binding may have fixed a type (T3207) or carried
@@ -736,8 +738,12 @@ its generated code names (a derived `Show` names every one, a derived `Eq`
 compares nullary constructors by tag and names none of them; measured
 2026-12-21, the record had said deriving keeps none), an associated type
 instance does use its family, and a use inside an unused binding counts for
-nothing, so `g = f` keeps `f` dead, unless the binding's name begins with
-an underscore: such a group counts as used, so `_x = f` keeps `f` alive. A
+nothing, so `g = f` keeps `f` dead, and so does `_x = f` unless something
+references `_x` (since 2026-12-23; GHC counted an underscored group as
+used, which a measurement found in three corpus places: hspec-core's
+`_ignoreUnusedWarning`, the `_Ctor` prisms lens's `makePrisms` generates,
+with no exemption for spliced names, and hashable's instance checks, which
+now mention only imported names). A
 spliced declaration is reported at its splice (brick's `suffixLenses`); a
 generated parser or lexer defines template bindings the grammar never uses,
 which `dropUnusedTemplateBindings` in `hadrian/src/Rules/Generate.hs`

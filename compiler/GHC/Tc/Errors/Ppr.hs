@@ -1722,9 +1722,9 @@ instance Diagnostic TcRnMessage where
     TcRnUnusedRecordWildcard _
       -> mkSimpleDecorated $
          text "No variables bound in the record wildcard match are used"
-    TcRnUnusedName name reason
+    TcRnUnusedName name reason users
       -> mkSimpleDecorated $
-         pprUnusedName name reason
+         pprUnusedName name reason users
     TcRnQualifiedBinder rdr_name
       -> mkSimpleDecorated $
          text "Qualified name in binding position:" <+> ppr rdr_name
@@ -2430,7 +2430,7 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnUnusedRecordWildcard{}
       -> ErrorWithoutFlag
-    TcRnUnusedName _ prov
+    TcRnUnusedName _ prov _
       -> case prov of
         UnusedNameTopDecl -> ErrorWithoutFlag
         UnusedNameTypePattern -> ErrorWithoutFlag
@@ -6133,12 +6133,18 @@ pprUnusedImport decl = \case
       UnusedImportWildcard ns_spec ->
         ppr ns_spec <+> text ".."
 
-pprUnusedName :: OccName -> UnusedNameProv -> SDoc
-pprUnusedName name reason =
+pprUnusedName :: OccName -> UnusedNameProv -> [Name] -> SDoc
+pprUnusedName name reason users =
   sep [ msg <> colon
       , nest 2 $ pprNonVarNameSpace (occNameSpace name)
                  <+> quotes (ppr name)]
+  $$ mentioned
   where
+    mentioned
+      | null users = empty
+      | otherwise  = text "It is mentioned by" <+> pprQuotedList users
+                       <> text ", which" <+> isOrAre users
+                       <+> text "not used either"
     msg = case reason of
       UnusedNameTopDecl ->
         defined

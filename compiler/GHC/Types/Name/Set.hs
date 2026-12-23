@@ -197,6 +197,11 @@ findUses :: DefUses -> Uses -> Uses
 -- ^ Given some 'DefUses' and some 'Uses', find all the uses, transitively.
 -- The result is a superset of the input 'Uses'; and includes things defined
 -- in the input 'DefUses' (but only if they are used)
+--
+-- A group is used only when one of its names is: a name beginning with an
+-- underscore is never reported, but does not make its group used, so what
+-- only an unused @_x@ mentions is unused too (GHC treated such a group as
+-- used).
 findUses dus uses
   = foldr get uses dus
   where
@@ -204,9 +209,6 @@ findUses dus uses
         = rhs_uses `unionNameSet` uses'
     get (Just defs, rhs_uses) uses''
         | defs `intersectsNameSet` uses''         -- Used
-        || nameSetAny (startsWithUnderscore . nameOccName) defs
-                -- At least one starts with an "_",
-                -- so treat the group as used
         = rhs_uses `unionNameSet` uses''
         | otherwise     -- No def is used
         = uses''

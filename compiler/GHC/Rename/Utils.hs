@@ -12,7 +12,7 @@ module GHC.Rename.Utils (
         checkTupSize, checkCTupSize,
         mapFvRn, mapMaybeFvRn,
         warnUnusedMatches, warnUnusedTypePatterns,
-        warnUnusedTopBinds, warnUnusedLocalBinds,
+        warnUnusedTopBinds, warnUnusedLocalBinds, underscoredUsers,
         DeprecationWarnings(..), warnIfDeprecated,
         checkUnusedRecordWildcard,
         badQualBndrErr, typeAppErr, badFieldConErr,
@@ -64,6 +64,7 @@ import GHC.Data.List.SetOps ( removeDupsOn )
 import GHC.Data.Maybe ( whenIsJust )
 import GHC.Driver.DynFlags
 import GHC.Data.Bag ( mapBagM, headMaybe )
+import GHC.Data.OrdList ( fromOL )
 import Control.Monad
 import GHC.Settings.Constants ( mAX_TUPLE_SIZE, mAX_CTUPLE_SIZE )
 import GHC.Unit.Module
@@ -351,8 +352,19 @@ mapMaybeFvRn f (Just x) = do { (y, fvs) <- f x; return (Just y, fvs) }
 ************************************************************************
 -}
 
-warnUnusedTopBinds :: [GlobalRdrElt] -> RnM ()
-warnUnusedTopBinds gres
+-- | The bindings named with an underscore, none of whose names is in
+-- @used@, whose right-hand sides mention the given name: the unused users
+-- the unused-binding error names (see 'findUses').
+underscoredUsers :: DefUses -> NameSet -> Name -> [Name]
+underscoredUsers dus used name
+  = [ user | (Just defs, rhs_uses) <- fromOL dus
+           , name `elemNameSet` rhs_uses
+           , not (defs `intersectsNameSet` used)
+           , user <- nameSetElemsStable defs
+           , startsWithUnderscore (nameOccName user) ]
+
+warnUnusedTopBinds :: (Name -> [Name]) -> [GlobalRdrElt] -> RnM ()
+warnUnusedTopBinds users gres
     = do env <- getGblEnv
          let isBoot = isHsBootFile $ tcg_src env
          let noParent gre = case greParent gre of
@@ -366,7 +378,7 @@ warnUnusedTopBinds gres
              -- and forget to export it, we really DO want to warn.
              gres' = if isBoot then filter noParent gres
                                else                 gres
-         warnUnusedGREs gres'
+         warnUnusedGREs users gres'
 
 
 -- | Reports a record wildcard that binds no variable, or none that is
@@ -446,15 +458,20 @@ deprecateUsedRecordWildcard dotdot_fields_binders fvs
           warnIfDeprecated AllDeprecationWarnings [gre]
 
 
-warnUnusedLocalBinds, warnUnusedMatches, warnUnusedTypePatterns
-  :: [Name] -> FreeNames -> RnM ()
-warnUnusedLocalBinds   = check_unused UnusedNameLocalBind
+-- | Reports the unused binders of a local binding group, given its
+-- 'DefUses' for the users that 'underscoredUsers' names.
+warnUnusedLocalBinds :: DefUses -> [Name] -> FreeNames -> RnM ()
+warnUnusedLocalBinds dus bound_names used_names
+  = warnUnused UnusedNameLocalBind (underscoredUsers dus used_names)
+               (filterOut (`elemNameSet` used_names) bound_names)
+
+warnUnusedMatches, warnUnusedTypePatterns :: [Name] -> FreeNames -> RnM ()
 warnUnusedMatches      = check_unused UnusedNameMatch
 warnUnusedTypePatterns = check_unused UnusedNameTypePattern
 
 check_unused :: UnusedNameProv -> [Name] -> FreeNames -> RnM ()
 check_unused prov bound_names used_names
-  = warnUnused prov (filterOut (`elemNameSet` used_names) bound_names)
+  = warnUnused prov (const []) (filterOut (`elemNameSet` used_names) bound_names)
 
 {-
 ************************************************************************
@@ -561,26 +578,24 @@ warnIfExportDeprecated gre@(GRE { gre_imp = iss })
 
 -------------------------
 --      Helpers
-warnUnusedGREs :: [GlobalRdrElt] -> RnM ()
-warnUnusedGREs gres = mapM_ warnUnusedGRE gres
+warnUnusedGREs :: (Name -> [Name]) -> [GlobalRdrElt] -> RnM ()
+warnUnusedGREs users gres = mapM_ (warnUnusedGRE users) gres
 
 -- NB the Names must not be the names of record fields!
-warnUnused :: UnusedNameProv -> [Name] -> RnM ()
-warnUnused prov names =
-  mapM_ (\ nm -> warnUnused1 prov nm (nameOccName nm)) names
+warnUnused :: UnusedNameProv -> (Name -> [Name]) -> [Name] -> RnM ()
+warnUnused prov users names =
+  mapM_ (\ nm -> warnUnused1 prov users nm (nameOccName nm)) names
 
-warnUnused1 :: UnusedNameProv -> Name -> OccName -> RnM ()
-warnUnused1 prov child child_occ
+warnUnused1 :: UnusedNameProv -> (Name -> [Name]) -> Name -> OccName -> RnM ()
+warnUnused1 prov users child child_occ
   = when (reportable child child_occ) $
-    warn_unused_name prov (nameSrcSpan child) child_occ
-
-warn_unused_name :: UnusedNameProv -> SrcSpan -> OccName -> RnM ()
-warn_unused_name prov span' child_occ =
-  addDiagnosticAt span' (TcRnUnusedName child_occ prov)
+    addDiagnosticAt (nameSrcSpan child)
+                    (TcRnUnusedName child_occ prov (users child))
 
 -- Only local GREs reach here (reportUnusedNames filters on isLocalGRE).
-warnUnusedGRE :: GlobalRdrElt -> RnM ()
-warnUnusedGRE gre = warnUnused1 UnusedNameTopDecl (greName gre) (greOccName gre)
+warnUnusedGRE :: (Name -> [Name]) -> GlobalRdrElt -> RnM ()
+warnUnusedGRE users gre
+  = warnUnused1 UnusedNameTopDecl users (greName gre) (greOccName gre)
 
 -- | Should we report the fact that this 'Name' is unused? The
 -- 'OccName' may differ from 'nameOccName' for a record field.

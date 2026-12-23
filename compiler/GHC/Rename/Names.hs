@@ -34,7 +34,7 @@ import GHC.Driver.Ppr
 
 import GHC.Rename.Env
 import GHC.Rename.Fixity
-import GHC.Rename.Utils ( warnUnusedTopBinds )
+import GHC.Rename.Utils ( warnUnusedTopBinds, underscoredUsers )
 import GHC.Rename.Unbound
 import qualified GHC.Rename.Unbound as Unbound
 
@@ -1812,7 +1812,8 @@ reportUnusedNames gbl_env hsc_src
   = do  { keep <- readTcRef (tcg_keep gbl_env)
         ; traceRn "RUN" (ppr (tcg_dus gbl_env))
         ; warnUnusedImportDecls gbl_env hsc_src
-        ; warnUnusedTopBinds $ unused_locals keep
+        ; warnUnusedTopBinds (underscoredUsers (tcg_dus gbl_env) (used_names keep))
+                             (unused_locals keep)
         ; warnMissingSignatures gbl_env
         ; warnMissingKindSignatures gbl_env }
   where
