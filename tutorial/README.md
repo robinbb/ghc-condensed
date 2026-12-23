@@ -15,6 +15,7 @@ templates/      the HTML page template (ERB) and the highlighting template
 assets/         the stylesheet, copied into the site
 lib/            the Ruby code that the scripts share
 site.yaml       the title, summary, licence line and navigation
+codes.yaml      a description of each code on the index of codes
 stubs           writes stub pages for flags from the fork's records
 tools           builds the fork's alex and happy into _work/tools/
 check           compiles and runs the examples, writes _work/results.json
@@ -102,7 +103,7 @@ columns, with YAML front matter:
 | `title`   | The page's title (required); the page has no `#` heading of its own.       |
 | `summary` | One or two sentences, shown in `llms.txt` and the indices.                 |
 | `flags`   | The deleted or changed flags that the page treats, by name.                |
-| `codes`   | The diagnostic codes that the page treats, as `GHC-nnnnn`.                 |
+| `codes`   | The diagnostic codes that the page treats, as `GHC-nnnnn` or `Cabal-nnnn`. |
 | `flag`    | On a flag's page only: the flag that it describes.                         |
 | `kind`    | On a flag's page: `extension`, `warning`, `changed-default` or `category`. |
 | `status`  | `stub` for a page that still holds only the fork's record.                 |
@@ -228,6 +229,14 @@ A table may summarise a section whose rule covers many shapes (the names
 that syntax needs), provided that every row has been checked with the
 compilers. The page's `flags` and `codes` fields list every flag and
 code that its sections treat, `wrong` variants' codes included.
+
+Every code that a page or an example names has an entry in `codes.yaml`,
+which the index of codes and `rules.json` show: a description of what the
+code reports in ghc-condensed, in one or two sentences, and
+`ghc_only: true` for a code that only GHC reports. The file's header
+gives the rules. `build --strict` refuses a code without an entry, an
+entry for a code that nothing names, and a `ghc_only` mark that the
+examples' verdicts contradict.
 
 A flag's page, once written, loses its `status: stub` and has three
 sections: "What changed" (what GHC did with the flag and what the fork

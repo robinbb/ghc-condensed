@@ -65,13 +65,41 @@ pages.each do |pg|
   Array(pg.meta['codes']).each { |c| codes[c] << Ref.new(pg, nil, nil, nil) }
   Array(pg.meta['flags']).each { |f| treated[f] << pg } unless pg.flag
 end
+# The judges whose expected verdicts name each code, to check codes.yaml's
+# ghc_only marks against.
+judged = Hash.new { |h, k| h[k] = [] }
 EXAMPLES.each_value do |ex|
   ex.variants.each_value do |v|
-    v.expect.each_value do |e|
-      e.codes.each { |c| codes[c] << Ref.new(by_path[ex.page], v.anchor(ex.name), ex.name, v.name) }
+    v.expect.each do |judge, e|
+      e.codes.each do |c|
+        codes[c] << Ref.new(by_path[ex.page], v.anchor(ex.name), ex.name, v.name)
+        judged[c] << judge
+      end
     end
   end
 end
+
+# codes.yaml describes each code on the index; a code without a
+# description, a description of a code that nothing names, and a ghc_only
+# mark that the verdicts contradict are problems, which --strict refuses.
+CODE_INFO = YAML.safe_load_file(File.join(T::ROOT, 'codes.yaml'))
+code_problems = []
+codes.each_key do |c|
+  info = CODE_INFO[c]
+  next code_problems << "#{c}: no description in codes.yaml" unless info&.dig('description')
+
+  fork = judged[c].include?('fork')
+  if info['ghc_only'] && fork
+    code_problems << "#{c}: ghc_only in codes.yaml, but an example expects ghc-condensed to report it"
+  elsif !info['ghc_only'] && !fork && !judged[c].empty?
+    code_problems << "#{c}: only GHC's verdicts name it, but codes.yaml does not mark it ghc_only"
+  end
+end
+(CODE_INFO.keys - codes.keys).each { |c| code_problems << "#{c}: described in codes.yaml, but no page or example names it" }
+if strict && !code_problems.empty?
+  abort "build: --strict, and the index of codes does not match codes.yaml:\n  #{code_problems.join("\n  ")}"
+end
+code_problems.each { |p| warn "build: #{p}" }
 
 KINDS = [['extension', 'Deleted language extensions'],
          ['warning', 'Deleted warning flags'],
@@ -108,12 +136,27 @@ codes_md = +<<~MD
   summary: Each diagnostic code that the tutorial treats, with the pages and examples that treat it.
   ---
 
-  Each heading is a diagnostic code that ghc-condensed reports, as it
-  appears in brackets in the compiler's message, and lists the pages and
-  the examples that treat it.
+  Each heading is a diagnostic code, as it appears in brackets in a
+  message: `GHC-nnnnn` for the compiler's, `Cabal-nnnn` for
+  cabal-install's. Under it are what the code reports in ghc-condensed and
+  the pages and the examples that treat it. A code marked *GHC only* is one
+  that only GHC reports, as a warning or under a staging option, where
+  ghc-condensed reports another code or nothing.
 MD
+# Fills a paragraph to 76 columns, breaking only at a space outside a code
+# span, so that the Markdown copy reads well in an editor.
+def fill(text)
+  text.scan(/(?:`[^`]*`|\S)+/).each_with_object([+'']) do |word, lines|
+    lines << +'' if !lines.last.empty? && lines.last.length + 1 + word.length > 76
+    lines.last << (lines.last.empty? ? word : " #{word}")
+  end.join("\n")
+end
+
 codes.keys.sort.each do |c|
   codes_md << "\n## #{c} {##{c}}\n\n"
+  if (info = CODE_INFO[c]) && info['description']
+    codes_md << fill("#{info['ghc_only'] ? '*GHC only.* ' : ''}#{info['description'].strip}") << "\n\n"
+  end
   codes[c].uniq { |r| [r.page.path, r.anchor] }.each do |r|
     target = r.anchor ? "#{r.page.path}##{r.anchor}" : r.page.path
     codes_md << "- [#{r.page.title}](#{target})#{r.example ? " (example `#{r.example}`, #{r.variant})" : ''}\n"
@@ -476,8 +519,10 @@ rules = {
   'tools' => RESULTS['tools'] || {},
   'codes' => codes.keys.sort.to_h do |c|
     refs = codes[c].uniq { |r| [r.page.path, r.anchor] }
-    [c, refs.map { |r| { 'page' => r.page.path, 'anchor' => r.anchor, 'example' => r.example,
-                         'variant' => r.variant }.compact }]
+    info = CODE_INFO[c] || {}
+    [c, { 'description' => info['description']&.strip, 'ghc_only' => info['ghc_only'] == true,
+          'refs' => refs.map { |r| { 'page' => r.page.path, 'anchor' => r.anchor, 'example' => r.example,
+                                     'variant' => r.variant }.compact } }.compact]
   end,
   'flags' => flag_pages.to_h do |pg|
     [pg.flag, { 'kind' => pg.meta['kind'], 'page' => pg.path, 'summary' => pg.summary,

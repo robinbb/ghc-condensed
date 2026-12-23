@@ -1,0 +1,404 @@
+# The descriptions of the index of diagnostic codes (codes.md), one per
+# code that a page or an example names.  build reads this file; with
+# --strict, a code on the index without a description, or a description
+# of a code that nothing names, is an error.
+#
+# description: one or two sentences, Markdown, on what the code reports
+#   in ghc-condensed: the fault, not the message, which pages quote.
+# ghc_only: true for a code that only GHC reports (a warning or a
+#   staging option's error that the fork has retired or never had).
+#   build checks it against the checked verdicts: a ghc_only code that
+#   the fork reports, or another code that only GHC reports, is an error.
+
+Cabal-7107:
+  description: >-
+    cabal-install's solver found no build plan. In this tutorial, because
+    a component names an extension that the compiler does not support, in
+    `default-extensions` or `other-extensions`, or because the stock
+    cabal-install does not accept the fork's Cabal library for a custom
+    setup script.
+
+Cabal-7125:
+  description: >-
+    cabal-install reports that a component failed to build. The
+    compiler's message before it gives the cause, and may have no code of
+    its own, as for an old spelling of a warning flag in `ghc-options`.
+
+GHC-02256:
+  description: >-
+    A record update whose fields belong to more than one type in scope,
+    which only the type of the update disambiguates.
+
+GHC-03272:
+  description: >-
+    A Unicode bidirectional formatting character, anywhere in the source
+    file: code, comments or literals.
+
+GHC-04214:
+  description: >-
+    A conversion that converts a type to itself: `fromIntegral`,
+    `realToFrac`, `toInteger` or `toRational` at a type `T -> T`.
+
+GHC-04924:
+  description: >-
+    An `OPTIONS_GHC` pragma names an option that the compiler does not
+    know at all, such as an old `-fwarn-` or `-fno-warn-` spelling of a
+    warning flag. A deleted `-W` flag there is `GHC-93741`.
+
+GHC-05641:
+  description: >-
+    Under `-haddock`, a second documentation comment for the same
+    declaration or argument.
+
+GHC-06201:
+  description: >-
+    An instance leaves out a method of its class's minimal complete
+    definition.
+
+GHC-07626:
+  description: >-
+    A parse error in a pattern. In this tutorial, syntax of a deleted
+    extension read without it: a `rec` block, an n+k pattern, or a nested
+    block that relied on NondecreasingIndentation.
+
+GHC-08585:
+  description: >-
+    An instance leaves out an associated type that has no default.
+
+GHC-08838:
+  description: >-
+    A `do` statement discards a value that is itself an action of the
+    block's monad.
+
+GHC-09224:
+  description: >-
+    A `type ..` or `data ..` wildcard in an export list that matches
+    nothing.
+
+GHC-10190:
+  description: >-
+    An arithmetic sequence of literals whose bounds make it empty.
+
+GHC-10237:
+  description: >-
+    An import's `hiding` clause names a child that its parent does not
+    have.
+
+GHC-15932:
+  description: >-
+    A record wildcard, `..`, that binds no variable, since the pattern
+    names every field or the constructor has none.
+
+GHC-17335:
+  description: >-
+    A record selector applied where it may fail: its field is not in
+    every constructor, and the argument may be one without it.
+
+GHC-19244:
+  description: >-
+    A module marked `Trustworthy` that the compiler can infer to be
+    `Safe`. A warning, which ghc-condensed shows by default.
+
+GHC-20042:
+  description: >-
+    A deriving clause without a strategy, for a class that stock deriving
+    cannot handle, which leaves the choice between DeriveAnyClass and
+    GeneralizedNewtypeDeriving to the compiler.
+
+GHC-20125:
+  description: >-
+    A record construction that leaves out a field.
+
+GHC-22705:
+  description: >-
+    A noncanonical `Applicative` or `Monad` instance: `return` or `(>>)`
+    defined otherwise than as `pure` or `(*>)`, or `pure` or `(*>)`
+    defined through them.
+
+GHC-24180:
+  description: >-
+    An operator applied to too few arguments. In this tutorial, `*` used
+    as the kind of types, which is an ordinary type operator in
+    ghc-condensed.
+
+GHC-25897:
+  description: >-
+    A rigid type variable that does not match a type. In this tutorial, a
+    local signature's type variable that ScopedTypeVariables now binds to
+    the enclosing signature's, or a kind that a declaration fixes by its own
+    body now that CUSKs is gone.
+
+GHC-28007:
+  description: >-
+    A `LANGUAGE`, `OPTIONS_GHC` or `OPTIONS_HADDOCK` pragma after the
+    module header.
+
+GHC-28129:
+  description: >-
+    An equation of a closed type family that earlier equations overlap,
+    so that it can never be used.
+
+GHC-31584:
+  description: >-
+    A named default given twice in an export list.
+
+GHC-34992:
+  description: >-
+    A namespace wildcard given twice in an export list.
+
+GHC-38524:
+  description: >-
+    A `SPECIALISE` pragma for a function marked `NOINLINE`, which the
+    compiler cannot act on.
+
+GHC-38856:
+  description: >-
+    An import item that nothing in the module uses.
+
+GHC-39999:
+  description: >-
+    No instance for a constraint. In this tutorial, chiefly one that a
+    deleted extension had solved or avoided: a type that the monomorphism
+    restriction had fixed, a kind that PolyKinds now leaves open, a literal
+    that NumDecimals read as an integer, a `do` block that ApplicativeDo
+    had desugared without `Monad`.
+
+GHC-40091:
+  description: >-
+    An `UNPACK` pragma that the compiler cannot honour.
+
+GHC-40280:
+  ghc_only: true
+  description: >-
+    GHC's error for a qualified `do` block, `M.do`, in a module without
+    QualifiedDo. ghc-condensed has deleted the extension, and takes `M.do`
+    for a name.
+
+GHC-40564:
+  description: >-
+    A pattern whose constructor brings a contradiction into scope, so
+    that its right-hand side can never be reached.
+
+GHC-40910:
+  description: >-
+    A name that is defined and not used: a pattern variable, a local or
+    top-level binding, a data constructor, a field or a type pattern
+    variable. A name beginning with an underscore is exempt.
+
+GHC-42044:
+  description: >-
+    A pragma whose name the compiler does not recognise.
+
+GHC-42258:
+  description: >-
+    A package given with `-package` or `-package-id`, as cabal-install
+    gives every `build-depends` entry, that no module of the unit
+    imports.
+
+GHC-43085:
+  description: >-
+    Overlapping instances: more than one instance matches a constraint,
+    and no pragma on them settles which.
+
+GHC-46537:
+  description: >-
+    A `LANGUAGE` pragma names an extension, or its `No` form, that the
+    compiler does not support: one that ghc-condensed has deleted.
+
+GHC-47082:
+  description: >-
+    An operator whose spacing would mean something else were an extension
+    on, such as a tight `.` under OverloadedRecordDot.
+
+GHC-47854:
+  description: >-
+    An export list names an entity twice, in two items or in one item and
+    another that covers it.
+
+GHC-50928:
+  description: >-
+    A noncanonical `Monoid` or `Semigroup` instance: `mappend` defined
+    otherwise than as `(<>)`, or `(<>)` defined through `mappend`.
+
+GHC-51876:
+  description: >-
+    A `module M` item given twice in an export list.
+
+GHC-53522:
+  description: >-
+    A rewrite rule whose left-hand side needs equality constraints that
+    the compiler cannot quantify over.
+
+GHC-53633:
+  description: >-
+    A redundant pattern match: a clause or an alternative that earlier
+    ones make unreachable.
+
+GHC-53692:
+  ghc_only: true
+  description: >-
+    GHC's warning, or under `-Werror=deprecated-flags` its error, for a
+    deprecated name of an extension or a flag, which ghc-condensed has
+    dropped altogether.
+
+GHC-54180:
+  description: >-
+    A type variable that an explicit `forall` binds and the rest of the
+    type never mentions.
+
+GHC-55666:
+  description: >-
+    A strictness flag, `!`, on a field of unlifted type.
+
+GHC-58481:
+  description: >-
+    A parse error. In this tutorial, chiefly syntax that a deleted
+    extension allowed: arrow notation, level imports, or the `pattern`
+    keyword in an import or export list.
+
+GHC-61367:
+  description: >-
+    A pattern binding that binds no variable, such as `() = e`.
+
+GHC-61505:
+  description: >-
+    A match that needs more models than `-fmax-pmcheck-models` allows,
+    which the pattern-match checker cannot check precisely.
+
+GHC-61689:
+  description: >-
+    An import's `hiding` clause names something that the module does not
+    export.
+
+GHC-62161:
+  description: >-
+    A pattern match that can fail: equations, alternatives, guards, a
+    lambda, a pattern binding or a record update that does not cover
+    every value.
+
+GHC-63394:
+  ghc_only: true
+  description: >-
+    GHC's warning, or under `-Werror=x-partial` its error, for a use of
+    `head` or `tail`. ghc-condensed's libraries do not define them, nor
+    `init` and `last`.
+
+GHC-63397:
+  description: >-
+    A binding that shadows another: a local binding, a pattern variable
+    or a type variable named like an enclosing binding, a top-level
+    definition or an unqualified import.
+
+GHC-64649:
+  description: >-
+    A `module M` item in an export list that exports nothing, since `M` is
+    imported qualified only or with an empty list.
+
+GHC-66111:
+  description: >-
+    An import declaration of which nothing is used.
+
+GHC-68383:
+  ghc_only: true
+  description: >-
+    GHC's warning for the `pattern` namespace specifier in an import or
+    export list. ghc-condensed has deleted the syntax, and reports a parse
+    error instead.
+
+GHC-71444:
+  description: >-
+    A laziness flag, `~`, on a field of unlifted type.
+
+GHC-73026:
+  description: >-
+    A `SPECIALISE` pragma with several comma-separated type signatures.
+
+GHC-75356:
+  description: >-
+    A `T(..)` item in an export list whose `T` has no constructors, fields
+    or methods to bring along.
+
+GHC-76037:
+  description: >-
+    A name not in scope. In this tutorial, chiefly a name that syntax
+    needs, such as `fromInteger` for a literal or `>>=` for `do`, which
+    ghc-condensed looks up in scope.
+
+GHC-81995:
+  description: >-
+    A `do` statement, other than the last, that discards a value whose
+    type is not `()`.
+
+GHC-83475:
+  description: >-
+    A record wildcard, `..`, none of whose variables the right-hand side
+    uses.
+
+GHC-83865:
+  description: >-
+    A type mismatch. In this tutorial, chiefly a local binding that no
+    longer generalises (MonoLocalBinds), or a function that only deep
+    subsumption made fit the type wanted.
+
+GHC-86894:
+  description: >-
+    A `HasField` constraint, or record dot syntax, solved for a field
+    that not every constructor has, where the argument may be one without
+    it.
+
+GHC-87429:
+  description: >-
+    A datatype context, such as `data Ord a => Set a`.
+
+GHC-87502:
+  description: >-
+    A rewrite rule that may never fire, because a rule for one of its
+    argument functions might fire first.
+
+GHC-88464:
+  description: >-
+    A variable or data constructor not in scope. In this tutorial, chiefly
+    a use of `head`, `tail`, `init` or `last`, which ghc-condensed's
+    libraries do not define.
+
+GHC-90584:
+  description: >-
+    `Typeable` in a deriving clause or a standalone deriving declaration,
+    though every type has its instance already.
+
+GHC-93315:
+  description: >-
+    A `SPECIALISE` pragma for a class method's selector, which the
+    compiler cannot act on.
+
+GHC-93741:
+  description: >-
+    A warning flag that the compiler does not recognise, on the command
+    line or in an `OPTIONS_GHC` pragma: in this tutorial, a deleted one.
+
+GHC-94210:
+  description: >-
+    A right-hand side that the pattern-match checker proves can never be
+    reached, such as one under a guard that is always false.
+
+GHC-94458:
+  description: >-
+    Under `-haddock`, a documentation comment that attaches to nothing.
+
+GHC-94817:
+  description: >-
+    A tab character in code; a tab in a comment or a literal is allowed.
+
+GHC-95396:
+  description: >-
+    A rewrite rule that may never fire, because the function at its head
+    or one of its argument functions might be inlined first.
+
+GHC-97441:
+  description: >-
+    An integral literal that does not fit the type it is used at.
+
+GHC-99623:
+  description: >-
+    A `T(..)` item in an import list whose `T` has no constructors, fields
+    or methods to bring along.
