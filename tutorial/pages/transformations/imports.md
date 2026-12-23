@@ -227,13 +227,112 @@ main :: IO ()
 main = putStrLn (describe (String "abc"))
 ```
 
+### A package without Prelude imports
+
+A package written for GHC rarely imports the Prelude, and the fork
+reports the names that a module lacks only once the modules that it
+imports compile. A port that writes one list per build therefore takes a
+round for every layer of the package's modules. The compiler can write
+the lists instead:
+
+1. Give each module that does not import the Prelude a whole
+   `import Prelude`, after its other imports. The fork accepts a whole
+   import that the module uses, and the module's meaning stays. In a
+   module that uses none of the Prelude's names, such as one that only
+   re-exports other modules, the import is unused, `GHC-66111`: delete it.
+2. Port the rest of the package. To see the errors of all its modules at
+   once, compile them with the fork's `ghc --make -fno-code -fkeep-going`
+   and the component's options: its source directories with `-i`, and
+   its extensions and CPP options. For an Alex or Happy source, add the
+   directory where cabal-install writes the generated module. The renamer
+   reports all the names that a module lacks in one pass, and a module
+   whose imports fail is skipped until they compile ([The porting
+   loop](../porting.md#why-a-fixed-module-reports-new-errors)).
+3. Once every module compiles, compile them once more with
+   `-ddump-minimal-imports -dumpdir DIR`. For each module `M`, GHC writes
+   `DIR/M.imports`: the module's imports as lists of the names that it
+   uses, in the forms that a list needs, a method under its class
+   (`Num(fromInteger)`) and a constructor under its type (`Bool(True)`).
+4. Replace each whole `import Prelude` with the dump's line for it,
+   leaving out `ifThenElse` ([Syntax uses the names in
+   scope](#syntax-uses-the-names-in-scope)). The list of a generated
+   module goes in the header of its `.x` or `.y` file.
+
+The order in step 1 matters. Where two whole imports provide the same
+name, the dump credits it to the earlier one.
+
+```{.haskell example=prelude-from-dump variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
+module Main (main) where
+
+import Data.List
+
+longest :: [String] -> Int
+longest xs = maximum (0 : map length xs)
+
+main :: IO ()
+main = print (longest (sortOn length ["ab", "c", "def"]))
+```
+
+With a whole `import Prelude` after `import Data.List`, the module
+compiles, and the dump's line for the Prelude names only what the Prelude
+alone provides.
+
+```{.haskell example=prelude-from-dump variant=halfway ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.List
+import Prelude
+
+longest :: [String] -> Int
+longest xs = maximum (0 : map length xs)
+
+main :: IO ()
+main = print (longest (sortOn length ["ab", "c", "def"]))
+```
+
+With the whole `import Prelude` first, the dump's line for it names
+`length`, `map` and `maximum` as well, which `Data.List` also exports.
+Once the Prelude import is a list, the compiler credits those names to
+the whole `import Data.List`, and the fork reports the list's items as
+redundant, `GHC-38856`.
+
+```{.haskell example=prelude-from-dump variant=wrong ghc-staged=fail:GHC-38856 fork=fail:GHC-38856}
+module Main (main) where
+
+import Data.List
+import Prelude (Foldable (length, maximum), IO, Int, Num (fromInteger), String, map, print)
+
+longest :: [String] -> Int
+longest xs = maximum (0 : map length xs)
+
+main :: IO ()
+main = print (longest (sortOn length ["ab", "c", "def"]))
+```
+
+The rewrite deletes the redundant items, which leaves the line that the
+dump writes when the whole Prelude import comes last.
+
+```{.haskell example=prelude-from-dump variant=after ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.List
+import Prelude (IO, Int, Num (fromInteger), String, print)
+
+longest :: [String] -> Int
+longest xs = maximum (0 : map length xs)
+
+main :: IO ()
+main = print (longest (sortOn length ["ab", "c", "def"]))
+```
+
 ### Staging with GHC
 
 GHC's `-XRebindableSyntax` turns off the implicit import of the Prelude,
 and GHC then rejects each *before* variant of this section with the
 fork's code, `GHC-76037`. The faults of a written list are GHC's errors
-as well, and GHC reports each *wrong* and *halfway* variant with the
-fork's codes.
+as well, and GHC reports each *wrong* variant, and the *halfway* variant
+of `instance-methods`, with the fork's codes; a redundant item, under
+`-Werror=unused-imports`.
 
 ## Syntax uses the names in scope
 
