@@ -456,14 +456,13 @@ the two, or make one of them ordinary.
 GHC's `-Werror=invalid-haddock`, together with `-haddock`, makes its warning
 an error with the fork's codes.
 
-## Options whose default changed
-
-### Packages that no module uses
+## Packages that no module uses
 
 GHC can warn about a package that is named by `-package` or `-package-id`
-and used by no module (`-Wunused-packages`), and does not by default.
-ghc-condensed has the flag, and has it on and as an error, `GHC-42258`. This
-example's *before* variant is compiled with `-package containers`.
+and used by no module (`-Wunused-packages`), and does not by default. In
+ghc-condensed such a package is an error, `GHC-42258`, under `-w` too, and
+the flag is deleted. This example's *before* variant is compiled with
+`-package containers`.
 
 ```{.haskell example=unused-package variant=before ghc=ok staging-options="-Werror=unused-packages" ghc-staged=fail:GHC-42258 ghc-options="-package containers" fork=fail:GHC-42258 run=yes}
 module Main (main) where
@@ -487,9 +486,21 @@ main = putStrLn "done"
 ```
 
 Cabal passes such an option for each entry of `build-depends`, so there the
-rewrite deletes the entry. This is one of the few errors of the fork with a
-flag: `-Wwarn=unused-packages` makes it a warning, and
-`-Wno-unused-packages` turns it off.
+rewrite deletes the entry. Delete the flag as well, in any spelling,
+wherever it is named, as for the other [deleted warning
+flags](#deleted-warning-flags).
+
+The fork judges a home unit only when it knows all of the unit's modules:
+when `ghc --make` or `ghc -M` took the unit's targets from the command line,
+which is the case for every component that Cabal builds. GHCi, `ghc -e`,
+`runghc` and programs that use the GHC API are never checked.
+
+### Staging with GHC
+
+GHC's `-Werror=unused-packages` makes its warning an error with the fork's
+code, `GHC-42258`.
+
+## Options whose default changed
 
 ### Modules marked Trustworthy
 
@@ -508,5 +519,5 @@ may now lower it.
 
 ### Staging with GHC
 
-GHC's `-Werror=unused-packages`, `-Wtrustworthy-safe` and
-`-fmax-pmcheck-models=10000` give GHC the fork's defaults.
+GHC's `-Wtrustworthy-safe` and `-fmax-pmcheck-models=10000` give GHC the
+fork's defaults.
