@@ -119,14 +119,15 @@ Read first:
   `dropUnusedTemplateImports` beside it holds, per generator and generated
   file, the lines the build reported unused and alex's
   `-fno-warn-unused-imports` pragma line (delete the generated file for the
-  table to apply), and the corpus wrapper (`lib/ghcwrap.rb`) trims them from
-  a happy-generated module itself when a compilation fails on nothing else
-  (the corpus alex writes only the imports and definitions a lexer uses,
-  since 2026-12-22, so the wrapper heals no lexer), and deletes the
-  wildcard alternative happy writes at the end of every parser's token
-  case when the grammar's token patterns cover every token (purescript's
-  CST parser; a redundant match is an error). A corpus
-  package that runs happy at build time must name it in
+  table to apply). The corpus copies of alex and happy write only the
+  imports and definitions a lexer or parser uses (2026-12-22, their
+  `Prune` modules), and happy's `%token.complete`, a fork directive,
+  leaves out the wildcard alternative of the token case for a grammar
+  whose token patterns cover every token (purescript's CST parser; a
+  redundant match is an error), so the corpus repairs no generated module:
+  the ghc wrapper that did is gone, and `lib/ghcbin.rb` links the
+  compiler's tools into the dist. A corpus package that runs happy at
+  build time must name it in
   `build-tool-depends`, or cabal takes the unpatched happy on the nix PATH
   (alex's cabal file carries the field). alex injects only CPP and
   MagicHash.
@@ -266,10 +267,11 @@ regenerate the parser and lexer for the same check.
   tests (an identity rewrite valid in one CPP configuration only),
   attoparsec's and http-client-tls's (do-bind and record-update errors in
   test code), and containers-tests and haddock-library-tests had never
-  compiled here at all. The corpus `ghc` wrapper must pass stdin through:
-  from 2026-11-30 it closed it, every GHCi session cabal-testsuite's harness
-  drives died at once, and the crash read as that root's known test failure
-  for two weeks.
+  compiled here at all. Anything put between cabal and the compiler must
+  pass stdin through: from 2026-11-30 the corpus `ghc` wrapper (gone since
+  2026-12-22) closed it, every GHCi session cabal-testsuite's harness
+  drives died at once, and the crash read as that root's known test
+  failure for two weeks.
 - cabal-testsuite's fixtures and `.test.hs` drivers are compiled by this
   compiler at test time (the drivers in GHCi sessions), so every flagless
   error reaches them, and they are no tree file the build or the sweep sees:
@@ -300,8 +302,9 @@ regenerate the parser and lexer for the same check.
   output pipe that grew without bound (49, 27, 30 and 13 GB between
   2026-12-15 and 2026-12-18) and ignored SIGTERM. Fixed in GHCi's exception
   handler, which writes once and exits 1 on EPIPE (test GhciBrokenStderr),
-  and the corpus wrapper execs the compiler for `--interactive`
-  (7a39d6aaa8). A test row's log in `dist/*/logs` is overwritten by the next
+  and the corpus wrapper then replaced itself with the compiler for
+  `--interactive` (7a39d6aaa8; the dist's `ghc` execs the compiler since
+  2026-12-22). A test row's log in `dist/*/logs` is overwritten by the next
   run of that root: read the tier's console log before rerunning, as it
   names a configure-step race.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
@@ -740,9 +743,9 @@ generated parser or lexer defines template bindings the grammar never uses,
 which `dropUnusedTemplateBindings` in `hadrian/src/Rules/Generate.hs`
 deletes per generated file (the names the build reported; `happyInTok`
 applies the `HappyAbsSyn` newtype constructor, which happy's note wants
-kept, instead of a synonym) and the corpus wrapper deletes from a
-happy-generated module on the error's report (the corpus alex leaves them
-out since 2026-12-22); alex's injected `-fno-warn-unused-binds`
+kept, instead of a synonym) and the corpus alex and happy leave out
+(since 2026-12-22; the corpus wrapper had deleted them on the error's
+report); alex's injected `-fno-warn-unused-binds`
 pragma line goes the same way as its imports line. The check runs after the
 typechecker and masks nothing, so the measurement is a warning pass with the
 still-flagged compiler:
@@ -790,24 +793,18 @@ not render, so no ref changed); and `--only=` with a name that is not a test
 found a type-level operator in an export list (`type (<&>)`), a benchmark
 stanza whose only use of a package was dead, which the unused-packages check
 then reports, and the corpus wrapper's generated-file test keyed on
-`alex_tab_size`, which its own first heal deletes (then `alex_base`; the
-wrapper heals happy output alone since 2026-12-22); and
-alex's own test suite, which compiles its lexers through the wrapper with
-`-Wall -Werror` once alex builds, taught the heal the template's type
-synonym (`type Byte`) and its infix definition (`` `andBegin` ``), a
-definition's inner `#ifdef` (runAlex's user-state field), and had one
-grammar with dead user code (default_typeclass.x exports everything). An
-import the fork's import pass listed for a template binding becomes
-unused once the wrapper deletes that binding, and is reported at the
-grammar through its LINE pragma, needed in the first round and dead in
-the second (language-javascript's `Data.Tuple (uncurry)` and
-`Data.Function ((.))` for `utf8Encode`): the wrapper maps such a site
-through the pragma to the generated file, found under the `-i`
-directories, and trims it there (`remap_grammar_site`), the grammar
-unchanged; cabal hands ghc its arguments in a response file (`@file`),
-so the wrapper reads that file before looking at them (`ghc_args`), and
-GHC quotes the generated file's physical line under the grammar's line
-number, so the remapped site drops the quoted text. `check.rb --only` takes
+`alex_tab_size`, which its own first heal deleted (then `alex_base`; the
+wrapper, which healed generated lexers and parsers, is gone since
+2026-12-22, the corpus alex and happy writing modules this compiler
+accepts); and alex's own test suite, which compiles its lexers with
+`-Wall -Werror` once alex builds, and had one grammar with dead user
+code (default_typeclass.x exports everything). An import the fork's
+import pass listed in a grammar's header for a template binding was
+unused once that binding went, and is reported at the grammar through
+its LINE pragma (language-javascript's `Data.Tuple (uncurry)` and
+`Data.Function ((.))` for `utf8Encode`), GHC quoting the generated
+file's physical line under the grammar's line number: the grammar's
+header is where it is fixed. `check.rb --only` takes
 roots only and silently ignores a dependency's name: verify a dependency
 through a root that needs it (hjsmin for language-javascript). A test
 whose fixture is dead code by design (weeder's
@@ -1279,10 +1276,11 @@ Lexer.hs, and the autogen `Paths_*.hs` with its directory's
 `cabal_macros.h`); the stage-0 copies keep the old spelling until a clean
 build, since the bootstrap compiler accepts it. The corpus alex copies write
 `-Wno-` themselves (`-Wno-missing-signatures` alone since 2026-12-22), so
-the corpus wrapper heals no flag. `lib/strip.rb` rewrites the old spellings,
-`-Wnot` and the alias in corpus pragmas and cabal options (`OLD_SPELLING`,
-`RENAMED_WARNINGS`); hspec-discover's generated Spec header is edited in
-both copies, and `intree.rb` is rerun after a library's cabal file changes.
+no corpus lexer needs a flag respelt. `lib/strip.rb` rewrites the old
+spellings, `-Wnot` and the alias in corpus pragmas and cabal options
+(`OLD_SPELLING`, `RENAMED_WARNINGS`); hspec-discover's generated Spec
+header is edited in both copies, and `intree.rb` is rerun after a
+library's cabal file changes.
 Cabal's `normaliseGhcArgs` tables and Cabal-tests' parser fixtures keep the
 old spellings as data about other compilers. Still deprecated and kept:
 `-Wauto-orphans`, `-Wspace-after-bang` and the `-specializations` spellings.
