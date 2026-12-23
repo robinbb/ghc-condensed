@@ -39,18 +39,6 @@ passes.
     (`alexGetChar`, and `alexInputPrevChar` where the lexer defines it),
     which are then unused, `GHC-40910`.
 
-- **Patterns** (Patterns, "A match that can fail" and "Pattern
-  bindings"):
-  - Add an example of a pattern binding that binds several variables,
-    rewritten to a `case` that returns them in a tuple, and say how to keep
-    the point at which it fails under lazy evaluation.
-  - Say that the added `error` alternative raises an `ErrorCall`, where
-    the failed match raised a `PatternMatchFail` (or a failed selector a
-    `RecSelError`): the exit status stays, but the message on standard
-    error changes, and a handler for the old exception no longer catches
-    it. hscolour's `-acss` mode met this on input whose last line is the
-    annotations marker.
-
 - **Smaller gaps:**
   - Names and bindings, "Shadowing": when the inner binding repeats the
     definition that it shadows (hscolour's local
