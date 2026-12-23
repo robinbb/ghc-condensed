@@ -16,6 +16,7 @@ assets/         the stylesheet, copied into the site
 lib/            the Ruby code that the scripts share
 site.yaml       the title, summary, licence line and navigation
 stubs           writes stub pages for flags from the fork's records
+tools           builds the fork's alex and happy into _work/tools/
 check           compiles and runs the examples, writes _work/results.json
 build           builds the site into _site/
 _work/          the examples' files, builds and results (ignored by git)
@@ -27,8 +28,9 @@ _site/          the built site (ignored by git)
 The tools come from a Nix shell defined in the repository's flake:
 
 ```
-nix develop .#tutorial          # pandoc, Ruby, Pagefind
+nix develop .#tutorial          # pandoc, Ruby, Pagefind, stock tools
 tutorial/stubs                  # after a removal adds a record
+tutorial/tools [--fork PATH]    # after the fork or its tools change
 tutorial/check [--fork PATH] [--ghc PATH]
 tutorial/build
 pagefind --site tutorial/_site --serve
@@ -44,6 +46,19 @@ example has not changed since, and its other verdicts stay unchecked. With
 neither compiler, `check` refuses to run. Both compilers link outside the
 Nix shell as well. `--only NAME,...` checks some examples only, and keeps
 the recorded results of the others.
+
+The examples built with cabal-install (`build=cabal`, below) need two sets
+of build tools. The stock set is the cabal-install, alex and happy of the
+Nix shell, found on the `PATH`. The fork's set is the cabal-install that
+Hadrian builds beside the fork's `ghc`, and the corpus's alex and happy,
+which `tools` builds with the fork, offline, into a directory of
+`_work/tools/` named by a digest of the fork's `ghc`, its package
+database, its cabal-install and the tools' sources; it does nothing when
+that directory is complete. `check` takes each tool from an option
+(`--cabal`, `--alex`, `--happy`, and `--fork-cabal` and so on), an
+environment variable (`TUTORIAL_CABAL`, `TUTORIAL_FORK_ALEX`, ...) or
+these defaults; a judge whose tools are missing leaves its verdict
+unchecked, and `check` says to run `tools`.
 
 `build` reads `_work/results.json`, so run `check` first: a verdict whose
 example has changed since the check counts as unchecked. `build --strict`
@@ -110,24 +125,39 @@ module Main (main) where
 ```
 ````
 
-| Attribute         | Meaning                                                                                                                                      |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `example`         | The example's name: lower-case words joined by hyphens, unique across the site.                                                              |
-| `variant`         | The version of the example, usually `before` or `after` (default `main`).                                                                    |
-| `fork`            | ghc-condensed's expected verdict, on every variant: `ok`, `fail`, or `fail:GHC-nnnnn[,GHC-nnnnn]`, the codes that its messages must include. |
-| `ghc`             | GHC's expected verdict, `ok`: on a `before` variant, and only there.                                                                         |
-| `staging-options` | The GHC options that stage the example's change, as one shell-quoted string; the same on every block of the example.                         |
-| `ghc-staged`      | GHC's expected verdict under the staging options, on any variant; at least one variant of an example with `staging-options` has it.          |
-| `file`            | The file that the block belongs to; by default the module's path from its `module` header, or `Main.hs`.                                     |
-| `run`             | `yes` to link and run the variant; every run of an example must print the same output and exit the same way.                                 |
-| `ghc-options`     | Options for every compiler that judges the variant, as one shell-quoted string.                                                              |
+| Attribute         | Meaning                                                                                                                                                                                        |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `example`         | The example's name: lower-case words joined by hyphens, unique across the site.                                                                                                                |
+| `variant`         | The version of the example, usually `before` or `after` (default `main`).                                                                                                                      |
+| `fork`            | ghc-condensed's expected verdict, on every variant: `ok`, `fail`, or `fail:` and the codes that its messages must include (`GHC-nnnnn`, or cabal-install's `Cabal-nnnn`), separated by commas. |
+| `ghc`             | GHC's expected verdict, `ok`: on a `before` variant, and only there.                                                                                                                           |
+| `staging-options` | The GHC options that stage the example's change, as one shell-quoted string; the same on every block of the example.                                                                           |
+| `ghc-staged`      | GHC's expected verdict under the staging options, on any variant; at least one variant of an example with `staging-options` has it.                                                            |
+| `file`            | The file that the block belongs to; by default the module's path from its `module` header, or `Main.hs`.                                                                                       |
+| `run`             | `yes` to link and run the variant; every run of an example must print the same output and exit the same way.                                                                                   |
+| `ghc-options`     | Options for every compiler that judges the variant, as one shell-quoted string.                                                                                                                |
+| `build`           | `cabal` to build the example with cabal-install (default `ghc`, `ghc --make`); the same on every block of the example.                                                                         |
+| `tools`           | For `build=cabal`: the set of build tools of the variant, `stock` or `fork` (default `stock` for `before`, `fork` for every other variant).                                                    |
 
 Blocks of one variant with the same `file` are joined in order, so prose
 can come between the parts of one module. A block with the class `.hidden`
 is checked but not shown, for a module that the example needs and the
 reader does not. A variant is compiled with `ghc --make` over its `.hs`
-files; other files (a `.cabal` file, an Alex or Happy source) are written
-beside them but are not built yet.
+files, and other files are written beside them.
+
+A variant of an example with `build=cabal` is a package: exactly one
+`.cabal` file at its top, given with `file=` like every block that is not
+a module of its own (an Alex `.x` or Happy `.y` file, `Setup.hs`). `check`
+builds it with `cabal build all`, offline, with an empty configuration
+that names no package repository, so that only the compiler's own
+packages are available, and with the variant's tools; the judge's options
+reach the compiler through `--ghc-options`, which applies to the
+package's components and not to its setup script. A cabal.project file
+of the variant's own is used; otherwise `check` writes one. A run takes
+the executable that `cabal list-bin` names, so the package has one. The
+messages are shown with the build directory as `dist-newstyle` and with
+the response file that cabal-install hands to `ghc` as `<response file>`.
+The page names each file above its first block.
 
 To show an example that another page defines, write a fenced div:
 

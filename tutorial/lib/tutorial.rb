@@ -36,9 +36,54 @@ module Tutorial
     'fork' => { compiler: 'fork', attr: 'fork' }
   }.freeze
 
+  # The compilers that check uses when neither an option nor an environment
+  # variable names one: the reference GHC beside the repository's checkout,
+  # and this tree's ghc-condensed.
+  DEFAULT_COMPILERS = {
+    'ghc' => File.join(File.dirname(REPO), 'ghc-reference/_build/stage1/bin/ghc'),
+    'fork' => File.join(REPO, '_build-lateccs/stage1/bin/ghc')
+  }.freeze
+
+  # The build tools of an example built with cabal (build=cabal), and the
+  # two sets of them: the stock tools of the Nix shell, and the fork's (the
+  # cabal-install that Hadrian builds beside the fork's ghc, and the corpus's
+  # alex and happy, which ./tools builds with the fork).
+  TOOLS = %w[cabal alex happy].freeze
+  TOOL_SETS = %w[stock fork].freeze
+
+  # The packages that ./tools builds, from the corpus, and the executables
+  # that it takes from them.
+  TOOL_SOURCES = {
+    'alex' => 'external-packages/alex',
+    'happy' => 'external-packages/vendored/happy',
+    'happy-lib' => 'external-packages/vendored/happy-lib'
+  }.freeze
+  TOOL_EXES = %w[alex happy].freeze
+
   class Error < StandardError; end
 
   module_function
+
+  # The directory into which ./tools builds alex and happy for the fork:
+  # _work/tools/DIGEST, the digest covering the fork's ghc, its global
+  # package database, its cabal-install and the tools' sources, so that a
+  # change to any of them asks for a new build.
+  def fork_tools_dir(fork)
+    bin = File.dirname(fork)
+    db = Open3.capture2(fork, '--print-global-package-db').first.strip
+    d = Digest::SHA256.new
+    [fork, File.join(db, 'package.cache'), File.join(bin, 'cabal')].each do |f|
+      d << f << "\0" << (File.exist?(f) ? Digest::SHA256.file(f).hexdigest : 'missing') << "\0"
+    end
+    TOOL_SOURCES.each_value do |dir|
+      files = Open3.capture2('git', '-C', REPO, 'ls-files', '-z', '--', dir).first.split("\0").sort
+      files.each do |f|
+        path = File.join(REPO, f)
+        d << f << "\0" << (File.file?(path) ? Digest::SHA256.file(path).hexdigest : 'missing') << "\0"
+      end
+    end
+    File.join(WORK, 'tools', d.hexdigest[0, 12])
+  end
 
   # Makes a Tutorial::Error end the script with a one-line message and no
   # backtrace: such an error is a fault in the pages, not in the script.
@@ -205,7 +250,9 @@ module Tutorial
 
   # -- Examples ------------------------------------------------------------
 
-  CODE = /\AGHC-\d{5}\z/
+  # A diagnostic code: GHC's, or one that cabal-install reports itself.
+  CODE = /\A(?:GHC-\d{5}|Cabal-\d{4})\z/
+  CODE_IN_TEXT = /\[((?:GHC-\d{5})|(?:Cabal-\d{4}))\]/
   BEFORE = 'before'
   NAME = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
 
@@ -219,14 +266,19 @@ module Tutorial
     case str
     when 'ok' then Expect.new('ok', [])
     when 'fail' then Expect.new('fail', [])
-    when /\Afail:(GHC-\d{5}(?:,GHC-\d{5})*)\z/ then Expect.new('fail', $1.split(','))
+    when /\Afail:((?:GHC-\d{5}|Cabal-\d{4})(?:,(?:GHC-\d{5}|Cabal-\d{4}))*)\z/
+      Expect.new('fail', $1.split(','))
     else
       raise Error, "#{where}: an expectation is ok, fail or " \
-                   "fail:GHC-nnnnn[,GHC-nnnnn...], not #{str.inspect}"
+                   "fail:CODE[,CODE...] (GHC-nnnnn or Cabal-nnnn), not #{str.inspect}"
     end
   end
 
-  Example = Struct.new(:name, :page, :variants, :staging, keyword_init: true)
+  # How an example is built: 'ghc' (ghc --make over its .hs files) or
+  # 'cabal' (cabal build over the package that its one .cabal file describes).
+  BUILDS = %w[ghc cabal].freeze
+
+  Example = Struct.new(:name, :page, :variants, :staging, :build, keyword_init: true)
 
   # One version of an example (conventionally 'before' or 'after'): its
   # files, each the concatenation of its blocks, the expected verdicts, and
@@ -235,9 +287,17 @@ module Tutorial
   # it, so both compilers judge it; every other variant is code written for
   # ghc-condensed, which alone judges it. Any variant may also be judged by
   # GHC with the example's staging options (`ghc-staged`).
+  # An example built with cabal also names, per variant, the set of build
+  # tools (TOOL_SETS) that builds it: by default the stock tools for a
+  # `before` variant and the fork's for every other.
   Variant = Struct.new(:name, :files, :expect, :run, :options, :staging, :blocks,
-                       keyword_init: true) do
-    def digest = Digest::SHA256.hexdigest(JSON.generate([files.to_a, options, staging, run]))
+                       :build, :tools, keyword_init: true) do
+    def digest
+      key = [files.to_a, options, staging, run]
+      key += [build, tools] if build == 'cabal'
+      Digest::SHA256.hexdigest(JSON.generate(key))
+    end
+    def cabal? = build == 'cabal'
     def anchor(example) = "example-#{example}-#{name}"
     def visible = blocks.reject { |b| b[:hidden] }
     def judges = JUDGES.keys & expect.keys
@@ -279,6 +339,14 @@ module Tutorial
           raise Error, "#{where}: only a before variant has a GHC verdict (ghc=)"
         end
         v.staging = ex.staging || []
+        v.build = ex.build || 'ghc'
+        if v.cabal?
+          v.tools ||= v.original? ? 'stock' : 'fork'
+          n = v.files.keys.count { |f| f.end_with?('.cabal') && !f.include?('/') }
+          raise Error, "#{where}: build=cabal needs exactly one .cabal file at the top, not #{n}" unless n == 1
+        elsif v.tools
+          raise Error, "#{where}: tools= is for an example built with cabal (build=cabal)"
+        end
         raise Error, "#{where}: ghc-staged needs the example's staging-options" if
           v.expect['staged'] && ex.staging.nil?
       end
@@ -301,6 +369,20 @@ module Tutorial
 
     v = (ex.variants[vname] ||= Variant.new(name: vname, files: {}, expect: {},
                                             run: false, options: nil, staging: nil, blocks: []))
+    if attrs.key?('build')
+      b = attrs['build']
+      raise Error, "#{where}: build= is #{BUILDS.join(' or ')}, not #{b.inspect}" unless BUILDS.include?(b)
+      raise Error, "#{where}: two different build= in one example" if ex.build && ex.build != b
+
+      ex.build = b
+    end
+    if attrs.key?('tools')
+      t = attrs['tools']
+      raise Error, "#{where}: tools= is #{TOOL_SETS.join(' or ')}, not #{t.inspect}" unless TOOL_SETS.include?(t)
+      raise Error, "#{where}: two different tools= in one variant" if v.tools && v.tools != t
+
+      v.tools = t
+    end
     file = attrs['file'] || default_file(text)
     raise Error, "#{where}: #{file.inspect} is not a relative path inside the example" if
       file.start_with?('/') || file.split('/').include?('..')
@@ -327,7 +409,7 @@ module Tutorial
 
       v.options = opts
     end
-    v.blocks << { seq:, block: node, hidden: classes.include?('hidden') }
+    v.blocks << { seq:, block: node, hidden: classes.include?('hidden'), file: }
   end
 
   # -- Staging ------------------------------------------------------------

@@ -60,11 +60,17 @@
         # Adds the tools needed to build the user's guide and haddocks.
         docs = mkShell system { withDocs = true; };
         # The tutorial's site (tutorial/README.md): pandoc, Ruby and
-        # Pagefind only. Checking its examples needs a built compiler,
-        # which links outside this shell as well.
+        # Pagefind, and the stock cabal-install, alex and happy that the
+        # examples built with cabal start from. Checking the examples
+        # needs a built compiler, which links outside this shell as well.
         tutorial =
           let pkgs = ghc-nix.inputs.nixpkgs.legacyPackages.${system};
-          in pkgs.mkShell { packages = with pkgs; [ pandoc pagefind ruby ]; };
+          in pkgs.mkShell {
+            packages = with pkgs; [
+              pandoc pagefind ruby cabal-install haskellPackages.alex
+              haskellPackages.happy
+            ];
+          };
       });
     };
 }

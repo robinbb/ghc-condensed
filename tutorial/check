@@ -14,6 +14,11 @@
 # The reference GHC defaults to ../ghc-reference/_build/stage1/bin/ghc
 # beside the repository; a compiler that is neither given nor found is
 # skipped, and its verdicts stay unchecked.
+# An example with build=cabal is built instead by cabal build, offline,
+# with the build tools of its variant's set: the stock cabal-install, alex
+# and happy of the Nix shell, or the fork's (its cabal-install beside its
+# ghc, and the alex and happy that ./tools builds). A judge whose tools are
+# missing leaves its verdict unchecked.
 # Exits 1 when an outcome differs from its expectation.
 
 require_relative 'lib/tutorial'
@@ -23,12 +28,13 @@ require 'optparse'
 T = Tutorial
 T.report_errors('check')
 
-default_ghc = File.join(File.dirname(T::REPO), 'ghc-reference/_build/stage1/bin/ghc')
-default_fork = File.join(T::REPO, '_build-lateccs/stage1/bin/ghc')
 compilers = {
-  'ghc' => ENV['TUTORIAL_GHC'] || (File.executable?(default_ghc) ? default_ghc : nil),
-  'fork' => ENV['TUTORIAL_FORK'] || (File.executable?(default_fork) ? default_fork : nil)
+  'ghc' => ENV['TUTORIAL_GHC'] || (File.executable?(T::DEFAULT_COMPILERS['ghc']) ? T::DEFAULT_COMPILERS['ghc'] : nil),
+  'fork' => ENV['TUTORIAL_FORK'] || (File.executable?(T::DEFAULT_COMPILERS['fork']) ? T::DEFAULT_COMPILERS['fork'] : nil)
 }
+# The build tools named by options, by set and tool; the others come from
+# the environment (TUTORIAL_CABAL, TUTORIAL_FORK_ALEX, ...) or the defaults.
+tool_options = T::TOOL_SETS.to_h { |set| [set, {}] }
 only = nil
 jobs = Etc.nprocessors
 timeout = 10
@@ -38,6 +44,13 @@ OptionParser.new do |o|
                      '../ghc-reference/_build/stage1/bin/ghc)') { |p| compilers['ghc'] = p }
   o.on('--fork PATH', 'ghc-condensed (default: $TUTORIAL_FORK, else the ' \
                       "tree's _build-lateccs/stage1/bin/ghc)") { |p| compilers['fork'] = p }
+  T::TOOL_SETS.each do |set|
+    T::TOOLS.each do |tool|
+      opt = set == 'stock' ? tool : "fork-#{tool}"
+      o.on("--#{opt} PATH", "The #{set} #{tool} (default: $TUTORIAL_#{opt.upcase.tr('-', '_')}, else " \
+                            "#{set == 'stock' ? 'the PATH' : 'see ./tools'})") { |p| tool_options[set][tool] = p }
+    end
+  end
   o.on('--only NAMES', Array, 'Check these examples only') { |n| only = n }
   o.on('-j N', Integer, 'Parallel jobs (default: the number of processors)') { |n| jobs = n }
   o.on('--timeout SECONDS', Integer, 'Time limit of a run (default: 10)') { |n| timeout = n }
@@ -70,6 +83,44 @@ unless only.nil?
   abort "check: no example named #{unknown.join(', ')}" unless unknown.empty?
 end
 
+# The build tools of each set, by tool: a path, or nil when the tool is
+# missing (a judge that needs it then stays unchecked).
+def find_on_path(name)
+  ENV.fetch('PATH', '').split(':').map { |d| File.join(d, name) }.find { |p| File.executable?(p) }
+end
+
+tools = {}
+if examples.values.any? { |ex| ex.build == 'cabal' && (only.nil? || only.include?(ex.name)) }
+  fork_bin = compilers['fork'] && File.dirname(compilers['fork'])
+  fork_tools = compilers['fork'] && File.join(T.fork_tools_dir(compilers['fork']), 'bin')
+  tools = T::TOOL_SETS.to_h do |set|
+    [set, T::TOOLS.to_h do |tool|
+      env = ENV["TUTORIAL_#{set == 'stock' ? '' : 'FORK_'}#{tool.upcase}"]
+      default = if set == 'stock' then find_on_path(tool)
+                elsif tool == 'cabal' then fork_bin && File.join(fork_bin, 'cabal')
+                else fork_tools && File.join(fork_tools, tool)
+                end
+      path = tool_options[set][tool] || env || default
+      [tool, path && File.executable?(path) ? File.expand_path(path) : nil]
+    end]
+  end
+  tools.each do |set, by_tool|
+    missing = by_tool.select { |_, p| p.nil? }.keys
+    next if missing.empty?
+
+    hint = set == 'fork' && missing != ['cabal'] ? ' (run tutorial/tools)' : ''
+    puts "The #{set} #{missing.join(' and ')} not found#{hint}: those verdicts stay unchecked."
+  end
+end
+
+def tool_version(path)
+  out, = Open3.capture2e(path, '--numeric-version')
+  v = out.strip
+  return v if v.match?(/\A[\d.]+\z/)
+
+  Open3.capture2e(path, '--version').first[/\d+(?:\.\d+)+/]
+end
+
 def verdict(expect, exit_code, codes)
   ok = if expect.outcome == 'ok'
          exit_code.zero?
@@ -80,8 +131,9 @@ def verdict(expect, exit_code, codes)
 end
 
 # Compiles the variant in dir as one judge does, and runs it if asked.
-def compile(dir, judge, path, variant, timeout)
+def compile(dir, judge, path, variant, timeout, tools)
   return { 'verdict' => 'unchecked' } unless path
+  return compile_cabal(dir, judge, path, variant, timeout, tools) if variant.cabal?
 
   out = File.join(dir, judge)
   FileUtils.rm_rf(out)
@@ -91,12 +143,55 @@ def compile(dir, judge, path, variant, timeout)
           '-outputdir', out, *variant.options_for(judge)]
   args += variant.run ? ['-o', File.join(out, 'program')] : ['-no-link']
   _, stderr, status = Open3.capture3(*args, *sources, chdir: File.join(dir, 'src'))
-  codes = stderr.scan(/\[(GHC-\d{5})\]/).flatten.uniq
+  codes = stderr.scan(T::CODE_IN_TEXT).flatten.uniq
   result = { 'verdict' => verdict(variant.expect[judge], status.exitstatus || 1, codes),
              'exit' => status.exitstatus, 'codes' => codes, 'diagnostics' => stderr }
   if variant.run && status.success?
     stdout, err, run = Open3.capture3('timeout', timeout.to_s, File.join(out, 'program'),
                                       chdir: File.join(dir, 'src'))
+    result['run'] = { 'stdout' => stdout, 'stderr' => err, 'exit' => run.exitstatus }
+  end
+  result
+end
+
+# Builds the variant's package with cabal, as one judge does: offline,
+# with a configuration of its own that names no package repository, so
+# that only the compiler's own packages are available, and with the
+# variant's set of tools. The build directory's path in the messages is
+# shown as cabal's default, dist-newstyle.
+def compile_cabal(dir, judge, path, variant, timeout, tools)
+  set = tools[variant.tools] || {}
+  return { 'verdict' => 'unchecked', 'tools' => variant.tools } if T::TOOLS.any? { |t| set[t].nil? }
+
+  out = File.join(dir, judge)
+  FileUtils.rm_rf(out)
+  cabal_dir = File.join(out, 'cabal')
+  FileUtils.mkdir_p(cabal_dir)
+  File.write(File.join(cabal_dir, 'config'), '')
+  src = File.join(dir, 'src')
+  root = if variant.files.key?('cabal.project') then src
+         else
+           File.write(File.join(out, 'cabal.project'), "packages: ../src\nactive-repositories: :none\n")
+           out
+         end
+  build_dir = File.join(out, 'dist-newstyle')
+  hc_pkg = File.join(File.dirname(path), 'ghc-pkg')
+  common = ['--offline', '-v0', "--builddir=#{build_dir}", "--with-compiler=#{path}",
+            "--with-hc-pkg=#{hc_pkg}", "--with-alex=#{set['alex']}", "--with-happy=#{set['happy']}"]
+  env = { 'CABAL_DIR' => cabal_dir }
+  opts = variant.options_for(judge).map { |o| "--ghc-options=#{o}" }
+  stdout, stderr, status = Open3.capture3(env, set['cabal'], 'build', *common, *opts, 'all', chdir: root)
+  # cabal-install hands ghc its arguments in a response file with a fresh
+  # temporary name, which a message about an option names.
+  messages = (stdout + stderr).gsub(build_dir, 'dist-newstyle').gsub("#{src}/", '')
+                              .gsub(%r{\S*/ghc\d+-\d+\.rsp}, '<response file>')
+  codes = messages.scan(T::CODE_IN_TEXT).flatten.uniq
+  result = { 'verdict' => verdict(variant.expect[judge], status.exitstatus || 1, codes),
+             'exit' => status.exitstatus, 'codes' => codes, 'diagnostics' => messages,
+             'tools' => variant.tools }
+  if variant.run && status.success?
+    exe, = Open3.capture2(env, set['cabal'], 'list-bin', *common, *opts, 'all', chdir: root)
+    stdout, err, run = Open3.capture3('timeout', timeout.to_s, exe.strip, chdir: src)
     result['run'] = { 'stdout' => stdout, 'stderr' => err, 'exit' => run.exitstatus }
   end
   result
@@ -115,7 +210,7 @@ checked = T.parallel_map(jobs_list, jobs:) do |ex, v|
     File.write(path, text)
   end
   r = { 'digest' => v.digest }
-  v.judges.each { |j| r[j] = compile(dir, j, compilers[T::JUDGES[j][:compiler]], v, timeout) }
+  v.judges.each { |j| r[j] = compile(dir, j, compilers[T::JUDGES[j][:compiler]], v, timeout, tools) }
   [ex, v, r]
 end
 
@@ -125,6 +220,12 @@ old = T.load_results
 results = {
   'compilers' => identities.to_h do |c, id|
     [c, id['path'] ? id : (old.dig('compilers', c) || id)]
+  end,
+  'tools' => T::TOOL_SETS.to_h do |set|
+    [set, T::TOOLS.to_h do |tool|
+      p = tools.dig(set, tool)
+      [tool, p ? { 'path' => p, 'version' => tool_version(p) } : old.dig('tools', set, tool)]
+    end.compact]
   end,
   'examples' => only.nil? ? {} : old['examples'].slice(*examples.keys)
 }
