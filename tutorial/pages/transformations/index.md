@@ -45,8 +45,13 @@ written or begun; the others are planned.
     empty enumerations, operators with a space on one side.
 11. [Optimisation pragmas](pragmas.md): rules, SPECIALISE and UNPACK
     pragmas, strictness flags on unlifted fields.
-12. Build tools: Cabal package descriptions, Alex lexers and Happy
-    grammars.
+12. [Package descriptions](packages.md): the fork's cabal-install and the
+    modules that it writes, extension names, warning flags and unused
+    dependencies in a description, custom setup scripts.
+13. [Alex lexers](alex.md): the fork's alex, the Prelude that a lexer's
+    header imports, the lexer's own code.
+14. [Happy grammars](happy.md): the fork's happy, the Prelude that a
+    grammar's header imports, `%token.complete`, the grammar's own code.
 
 ## Appendix
 
