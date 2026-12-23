@@ -108,7 +108,11 @@ Within one phase, the compiler may report several errors at once, as the
 [imports chapter](transformations/imports.md)'s first literal example
 does. Across modules, `ghc --make` stops at the first module that fails,
 unless it is given `-fkeep-going`, and a Cabal build stops at the first
-failing module of each component.
+failing module of each component. For a package whose modules do not
+import the Prelude, which is where most of a port's first errors come
+from, [A package without Prelude
+imports](transformations/imports.md#a-package-without-prelude-imports)
+writes every module's list at once.
 
 ## A module's own options come last
 
