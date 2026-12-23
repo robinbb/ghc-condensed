@@ -6,6 +6,8 @@ summary: >-
   Deleted extension, hard-coded on: every data type is also a kind.
 codes:
   - GHC-46537
+  - GHC-83865
+  - GHC-56753
 staging:
   - "-XDataKinds"
 ---
@@ -14,7 +16,13 @@ staging:
 
 DataKinds promotes data types to kinds, and their constructors to types.
 GHC2024 includes it. In ghc-condensed the extension is deleted and its
-behaviour is always on. A program needs no rewrite for it.
+behaviour is always on. A program needs no rewrite for it, but a port
+meets one of its effects: where a data constructor named like a type is in
+scope, the type's name means the constructor when the type is not
+imported, so a Prelude import that leaves out `String` beside a
+constructor `String` gives a kind error, `GHC-83865`, or `GHC-56753`,
+where a name out of scope was expected ([Imports and
+exports](../../transformations/imports.md#what-the-list-holds)).
 
 ## What to do
 

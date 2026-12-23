@@ -14,9 +14,10 @@ Cabal-7107:
   description: >-
     cabal-install's solver found no build plan. In this tutorial, because
     a component names an extension that the compiler does not support, in
-    `default-extensions` or `other-extensions`, or because the stock
-    cabal-install does not accept the fork's Cabal library for a custom
-    setup script.
+    `default-extensions` or `other-extensions`; because a component names
+    a tool in `build-tool-depends` (or `build-tools`) that no available
+    package provides; or because the stock cabal-install does not accept
+    the fork's Cabal library for a custom setup script.
 
 Cabal-7125:
   description: >-
@@ -146,6 +147,11 @@ GHC-34992:
   description: >-
     A namespace wildcard given twice in an export list.
 
+GHC-35373:
+  description: >-
+    An import item names a data constructor on its own, such as `True`; a
+    constructor goes under its type, `Bool (True)`.
+
 GHC-38524:
   description: >-
     A `SPECIALISE` pragma for a function marked `NOINLINE`, which the
@@ -246,9 +252,21 @@ GHC-54180:
     A type variable that an explicit `forall` binds and the rest of the
     type never mentions.
 
+GHC-54721:
+  description: >-
+    An instance defines a method that is not in scope, typically because
+    the import list names the class without its methods: `Show` where
+    `Show (show)` is needed.
+
 GHC-55666:
   description: >-
     A strictness flag, `!`, on a field of unlifted type.
+
+GHC-56753:
+  description: >-
+    A data constructor used where it cannot be. In this tutorial, a type
+    left out of an import list, in the declaration of a type that has a
+    constructor of the same name, which the name then means.
 
 GHC-58481:
   description: >-
@@ -337,8 +355,10 @@ GHC-83475:
 GHC-83865:
   description: >-
     A type mismatch. In this tutorial, chiefly a local binding that no
-    longer generalises (MonoLocalBinds), or a function that only deep
-    subsumption made fit the type wanted.
+    longer generalises (MonoLocalBinds), a function that only deep
+    subsumption made fit the type wanted, or a type left out of an import
+    list where a data constructor of the same name is in scope, which the
+    name then means: a kind error.
 
 GHC-86894:
   description: >-

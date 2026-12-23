@@ -16,6 +16,7 @@ assets/         the stylesheet, copied into the site
 lib/            the Ruby code that the scripts share
 site.yaml       the title, summary, licence line and navigation
 codes.yaml      a description of each code on the index of codes
+TODO.md         gaps found by test ports, still to fix
 stubs           writes stub pages for flags from the fork's records
 tools           builds the fork's alex and happy into _work/tools/
 check           compiles and runs the examples, writes _work/results.json
