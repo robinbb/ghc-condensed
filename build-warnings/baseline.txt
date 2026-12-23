@@ -1,5 +1,12 @@
-# Warnings in build-efa.log, extracted 2026-11-22 at 959f17b7c3
-compiler/GHC/Driver/Main/Passes.hs:1415:45: warning: [GHC-63394] [-Wx-internalPprMessages] In the use of ‘internalPprMessages’
+# Warnings in build.log, extracted 2026-12-23 at 8b26e8b590; stage-0 sites and the fixed GHC-54201 sites left out
+compiler/GHC/Driver/Main/Passes.hs:1418:45: warning: [GHC-63394] [-Wx-internalPprMessages] In the use of ‘internalPprMessages’
 happy:0:0: warning: unused terminals: 1
+libraries/Cabal/cabal-install/src/Distribution/Client/ProjectConfig/Types.hs:527:10: warning: [GHC-68441] [-Wdeprecations] In the use of
+libraries/HTTP/Network/BufferType.hs:113:28: warning: [GHC-68441] [-Wdeprecations] In the use of ‘hGetLine’ (imported from Data.ByteString):
+libraries/HTTP/Network/BufferType.hs:138:35: warning: [GHC-68441] [-Wdeprecations] In the use of ‘hGetLine’ (imported from Data.ByteString):
+libraries/cryptohash-sha256/src/Crypto/Hash/SHA256.hs:144:19: warning: [GHC-68441] [-Wdeprecations] In the use of ‘memcpy’
+libraries/cryptohash-sha256/src/Crypto/Hash/SHA256.hs:336:53: warning: [GHC-68441] [-Wdeprecations] In the use of ‘memcpy’
+libraries/directory-ospath-streaming/src/System/Directory/OsPath/Streaming/Internal/Raw.hs:125:32: warning: [GHC-39361] [-Wdefaulted-callstack] Defaulting to the empty call stack
 libraries/ghc-boot-th/GHC/Boot/TH/Ppr.hs:1:14: warning: [GHC-19244] [-Wtrustworthy-safe] ‘GHC.Boot.TH.Ppr’ is marked as Trustworthy but has been inferred as safe!
 libraries/ghc-internal/src/GHC/Internal/LanguageExtensions.hs:11:34: warning: [GHC-19244] [-Wtrustworthy-safe] ‘GHC.Internal.LanguageExtensions’ is marked as Trustworthy but has been inferred as safe!
+libraries/network/Network/Socket/Posix/HostName.hsc:29:59: warning: [GHC-18042] [-Wtype-defaults] • Defaulting the type variable ‘a0’ to type ‘ghc-internal-10.100.0:GHC.Internal.Bignum.Integer.Integer’ in the following constraints
