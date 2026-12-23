@@ -326,7 +326,7 @@ instance Eq ConfigFlags where
       && equal configCoverageFor
       && equal configIgnoreBuildTools
     where
-      equal :: Eq a => (ConfigFlags -> a) -> Bool
+      equal :: Eq a' => (ConfigFlags -> a') -> Bool
       equal f = on (==) f a b
 
 {- FOURMOLU_DISABLE -}

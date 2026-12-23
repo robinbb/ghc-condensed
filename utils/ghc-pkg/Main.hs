@@ -808,7 +808,7 @@ getPkgDatabases verbosity mode use_user use_cache expand_vars my_flags = do
               Nothing -> if db_path `notElem` flag_db_names
                 then (, Nothing) <$> readDatabase db_path
                 else do
-                  let hasPkg :: PackageDB mode -> Bool
+                  let hasPkg :: PackageDB mode' -> Bool
                       hasPkg = not . null . findPackage pkgarg . packages
 
                       openRo (e::IOError) = do

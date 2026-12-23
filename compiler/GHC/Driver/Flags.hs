@@ -1094,7 +1094,8 @@ minusWallOpts
         Opt_WarnMissingSignatures,
         Opt_WarnOrphans,
         Opt_WarnMissingPatternSynonymSignatures,
-        Opt_WarnIncompleteExportWarnings
+        Opt_WarnIncompleteExportWarnings,
+        Opt_WarnTermVariableCapture
       ]
 
 -- | Things you get with @-Weverything@, i.e. *all* known warnings flags.

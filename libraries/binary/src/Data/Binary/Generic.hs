@@ -96,7 +96,7 @@ instance ( GSumGet  a, GSumGet  b
       where
         size = unTagged (sumSize :: Tagged (a :+: b) Word64)
 
-sizeError :: Show size => String -> size -> error
+sizeError :: Show size => String -> size -> error'
 sizeError s size =
     error $ "Can't " ++ s ++ " a type with " ++ show size ++ " constructors"
 

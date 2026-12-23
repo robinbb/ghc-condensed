@@ -151,7 +151,7 @@ pprUsage usage@UsageHomeModuleBytecode{}
                                , ppr (usg_unit_id usage)
                                , ppr (usg_bytecode_hash usage)]
 
-pprUsageImport :: Outputable mod => mod -> Fingerprint -> IsSafeImport -> SDoc
+pprUsageImport :: Outputable mod'' => mod'' -> Fingerprint -> IsSafeImport -> SDoc
 pprUsageImport mod' hash safe
   = hsep [ text "import", pp_safe, ppr mod'
          , ppr hash ]

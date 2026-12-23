@@ -88,21 +88,21 @@ type RewriteFun' (n :: Extensibility -> Extensibility -> Type) f =
     Block n C C -> FactBase f -> UniqDSM (Block n C C, FactBase f)
 
 analyzeCmmBwd, analyzeCmmFwd
-    :: (NonLocal node)
+    :: (NonLocal node')
     => DataflowLattice f
-    -> TransferFun' node f
-    -> GenCmmGraph node
+    -> TransferFun' node' f
+    -> GenCmmGraph node'
     -> FactBase f
     -> FactBase f
 analyzeCmmBwd = analyzeCmm Bwd
 analyzeCmmFwd = analyzeCmm Fwd
 
 analyzeCmm
-    :: (NonLocal node)
+    :: (NonLocal node')
     => Direction
     -> DataflowLattice f
-    -> TransferFun' node f
-    -> GenCmmGraph node
+    -> TransferFun' node' f
+    -> GenCmmGraph node'
     -> FactBase f
     -> FactBase f
 analyzeCmm dir lattice transfer cmmGraph initFact =
@@ -155,22 +155,22 @@ fixpointAnalysis direction lattice do_block entry blockmap = loop start
     loop _ !fbase1 = fbase1
 
 rewriteCmmBwd
-    :: (NonLocal node)
+    :: (NonLocal node')
     => DataflowLattice f
-    -> RewriteFun' node f
-    -> GenCmmGraph node
+    -> RewriteFun' node' f
+    -> GenCmmGraph node'
     -> FactBase f
-    -> UniqDSM (GenCmmGraph node, FactBase f)
+    -> UniqDSM (GenCmmGraph node', FactBase f)
 rewriteCmmBwd = rewriteCmm Bwd
 
 rewriteCmm
-    :: (NonLocal node)
+    :: (NonLocal node')
     => Direction
     -> DataflowLattice f
-    -> RewriteFun' node f
-    -> GenCmmGraph node
+    -> RewriteFun' node' f
+    -> GenCmmGraph node'
     -> FactBase f
-    -> UniqDSM (GenCmmGraph node, FactBase f)
+    -> UniqDSM (GenCmmGraph node', FactBase f)
 rewriteCmm dir lattice rwFun cmmGraph initFact = {-# SCC rewriteCmm #-} do
     let entry = g_entry cmmGraph
         hooplGraph = g_graph cmmGraph
@@ -312,7 +312,7 @@ sortBlocks direction entry blockmap =
 -- * for a backward analysis we need to re-analyze all the predecessors, but
 -- * for a forward analysis, we only need to re-analyze the current block
 --   (and that will in turn propagate facts into its successors).
-mkDepBlocks :: NonLocal node => Direction -> [Block node C C] -> LabelMap IntSet
+mkDepBlocks :: NonLocal node' => Direction -> [Block node' C C] -> LabelMap IntSet
 mkDepBlocks Fwd blocks = go blocks 0 mapEmpty
   where
     go []     !_ !dep_map = dep_map
@@ -399,7 +399,7 @@ mkFactBase lattice = foldl' add mapEmpty
 
 -- | Folds backward over all nodes of an open-open block.
 -- Strict in the accumulator.
-foldNodesBwdOO :: (node O O -> f -> f) -> Block node O O -> f -> f
+foldNodesBwdOO :: (node' O O -> f -> f) -> Block node' O O -> f -> f
 foldNodesBwdOO funOO = go
   where
     go (BCat b1 b2) f = go b1 $! go b2 f

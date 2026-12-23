@@ -905,8 +905,8 @@ addTickHsRecordBinds (HsRecFields x fields dd)
   = do  { fields' <- mapM addTickHsRecField fields
         ; return (HsRecFields x fields' dd) }
 
-addTickHsRecField :: LHsFieldBind GhcTc id (LHsExpr GhcTc)
-                  -> TM (LHsFieldBind GhcTc id (LHsExpr GhcTc))
+addTickHsRecField :: LHsFieldBind GhcTc id'' (LHsExpr GhcTc)
+                  -> TM (LHsFieldBind GhcTc id'' (LHsExpr GhcTc))
 addTickHsRecField (L l (HsFieldBind x id' expr pun))
         = do { expr' <- addTickLHsExpr expr
              ; return (L l (HsFieldBind x id' expr' pun)) }

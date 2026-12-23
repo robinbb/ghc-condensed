@@ -259,9 +259,9 @@ instance Semigroup BuildInfo where
     where
       combine :: Monoid t => (BuildInfo -> t) -> t
       combine field = field a `mappend` field b
-      combineNub :: Ord a => (BuildInfo -> [a]) -> [a]
+      combineNub :: Ord a' => (BuildInfo -> [a']) -> [a']
       combineNub field = ordNub (combine field)
-      combineMby :: MonadPlus m => (BuildInfo -> m a) -> m a
+      combineMby :: MonadPlus m => (BuildInfo -> m a') -> m a'
       combineMby field = field b `mplus` field a
 
 emptyBuildInfo :: BuildInfo

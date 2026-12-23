@@ -2279,7 +2279,7 @@ mergeA
       EQL -> binA p1 (go l1 l2) (go r1 r2)
       NOM -> linkA (unPrefix p1) (g1t t1) (unPrefix p2) (g2t t2)
 
-    subsingletonBy :: Functor f => (Key -> a -> f (Maybe c)) -> Key -> a -> f (IntMap c)
+    subsingletonBy :: Functor f'' => (Key -> a -> f'' (Maybe c)) -> Key -> a -> f'' (IntMap c)
     subsingletonBy gk k x = maybe Nil (Tip k) <$> gk k x
     {-# INLINE subsingletonBy #-}
 
@@ -2301,10 +2301,10 @@ mergeA
     -- A variant of 'link_' which makes sure to execute side-effects
     -- in the right order.
     linkA
-        :: Applicative f
-        => Int -> f (IntMap a)
-        -> Int -> f (IntMap a)
-        -> f (IntMap a)
+        :: Applicative f''
+        => Int -> f'' (IntMap a)
+        -> Int -> f'' (IntMap a)
+        -> f'' (IntMap a)
     linkA k1 t1 k2 t2
       | i2w k1 < i2w k2 = binA p t1 t2
       | otherwise = binA p t2 t1
@@ -2315,11 +2315,11 @@ mergeA
     -- A variant of 'bin' that ensures that effects for negative keys are executed
     -- first.
     binA
-        :: Applicative f
+        :: Applicative f''
         => Prefix
-        -> f (IntMap a)
-        -> f (IntMap a)
-        -> f (IntMap a)
+        -> f'' (IntMap a)
+        -> f'' (IntMap a)
+        -> f'' (IntMap a)
     binA p a b
       | signBranch p = liftA2 (flip (bin p)) b a
       | otherwise = liftA2 (bin p) a b

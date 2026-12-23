@@ -309,7 +309,7 @@ enforceManualFlags pcs = go
 
               -- Prune flag values that are not the default and do not match any
               -- of the constraints.
-              restrictToggling :: Eq a => a -> [a] -> a -> Tree d c -> Tree d c
+              restrictToggling :: Eq a => a -> [a] -> a -> Tree d' c -> Tree d' c
               restrictToggling flagDefault constraintVals flagVal r =
                   if flagVal `elem` constraintVals || flagVal == flagDefault
                   then r

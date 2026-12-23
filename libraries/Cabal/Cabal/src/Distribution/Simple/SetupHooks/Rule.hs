@@ -853,8 +853,8 @@ ruleExecCmd
   scope
   DynamicRuleCommands
     { dynamicRuleInstances = instsPtr
-    , dynamicRuleCommand = cmd :: CommandData scope arg (depsRes -> IO ())
-    , dynamicDeps = _ :: DynDepsCmd scope depsArg depsRes
+    , dynamicRuleCommand = cmd :: CommandData scope' arg (depsRes -> IO ())
+    , dynamicDeps = _ :: DynDepsCmd scope' depsArg depsRes
     , dynamicRuleTypeRep = tr
     }
   mbDepsResBinary =

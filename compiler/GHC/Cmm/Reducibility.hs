@@ -58,8 +58,8 @@ data Reducibility = Reducible | Irreducible
 -- be bundled with a dominator analysis and a reverse postorder
 -- numbering, as these results are needed to perform the test.
 
-reducibility :: NonLocal node
-             => GraphWithDominators node
+reducibility :: NonLocal node'
+             => GraphWithDominators node'
              -> Reducibility
 reducibility gwd =
     if all goodBlock blockmap then Reducible else Irreducible

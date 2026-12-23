@@ -440,17 +440,17 @@ andBegin :: AlexAction result -> Int -> AlexAction result
   action input__ len
 
 #ifdef ALEX_MONAD
-token :: (AlexInput -> Int -> token) -> AlexAction token
+token :: (AlexInput -> Int -> token') -> AlexAction token'
 token t input__ len = return (t input__ len)
 #endif
 
 #ifdef ALEX_MONAD_BYTESTRING
-token :: (AlexInput -> Int64 -> token) -> AlexAction token
+token :: (AlexInput -> Int64 -> token') -> AlexAction token'
 token t input__ len = return (t input__ len)
 #endif
 
 #ifdef ALEX_MONAD_STRICT_TEXT
-token :: (AlexInput -> Int -> token) -> AlexAction token
+token :: (AlexInput -> Int -> token') -> AlexAction token'
 token t input__ len = return (t input__ len)
 #endif
 

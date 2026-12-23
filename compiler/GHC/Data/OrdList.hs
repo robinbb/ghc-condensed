@@ -167,7 +167,7 @@ fromOL a = go a []
 fromOLReverse :: OrdList a -> [a]
 fromOLReverse a = go a []
         -- acc is already in reverse order
-  where go :: OrdList a -> [a] -> [a]
+  where go :: OrdList a''' -> [a'''] -> [a''']
         go None       acc = acc
         go (One a')    acc = a' : acc
         go (Cons a'' b) acc = go b (a'' : acc)

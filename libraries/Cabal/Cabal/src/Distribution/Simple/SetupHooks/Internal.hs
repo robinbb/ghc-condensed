@@ -943,8 +943,8 @@ executeRulesUserOrSystem scope runDepsCmdData runCmdData verbosity lbi tgtInfo a
     -- declared in the autogen-modules field)? If so, return the appropriate
     -- demand graph vertex (conceptually a leaf vertex).
     isLeafRule
-      :: (RuleId, RuleData scope)
-      -> Either (NotDemandedRuleReasons scope) Graph.Vertex
+      :: (RuleId, RuleData scope')
+      -> Either (NotDemandedRuleReasons scope') Graph.Vertex
     isLeafRule (rId, r@Rule{results = ruleOutputLocs})
       | let
           normOuts = fmap normaliseLocation ruleOutputLocs

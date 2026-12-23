@@ -133,7 +133,7 @@ rc_depends rc = ordNub $
         (instc_includes instc)
         ++ instc_insts_deps instc
   where
-    toMungedPackageId :: Pretty id => ComponentInclude id rn -> MungedPackageId
+    toMungedPackageId :: Pretty id' => ComponentInclude id' rn -> MungedPackageId
     toMungedPackageId ci =
       computeCompatPackageId
         (ci_pkgid ci)

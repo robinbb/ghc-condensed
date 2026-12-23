@@ -17,7 +17,7 @@ data Progress step fail done = Step step (Progress step fail done)
                              | Done done
   deriving (Functor)
 
-step :: step -> Progress step fail ()
+step :: step'' -> Progress step'' fail'' ()
 step s = Step s (Done ())
 
 -- | Consume a 'Progress' calculation. Much like 'foldr' for lists but with two
@@ -27,24 +27,24 @@ step s = Step s (Done ())
 --
 -- > foldProgress (flip const) Left Right
 --
-foldProgress :: (step -> a -> a) -> (fail -> a) -> (done -> a)
-             -> Progress step fail done -> a
+foldProgress :: (step'' -> a -> a) -> (fail'' -> a) -> (done -> a)
+             -> Progress step'' fail'' done -> a
 foldProgress step' fail' done' = fold
   where fold (Step s p) = step' s (fold p)
         fold (Fail f)   = fail' f
         fold (Done r)   = done' r
 
-instance Monad (Progress step fail) where
+instance Monad (Progress step'' fail'') where
   return   = pure
   p >>= f  = foldProgress Step Fail f p
 
-instance MonadFail (Progress step String) where
+instance MonadFail (Progress step'' String) where
   fail = Fail
 
-instance Applicative (Progress step fail) where
+instance Applicative (Progress step'' fail'') where
   pure a  = Done a
   p <*> x = foldProgress Step Fail (`fmap` x) p
 
-instance Monoid fail => Alternative (Progress step fail) where
+instance Monoid fail'' => Alternative (Progress step'' fail'') where
   empty   = Fail mempty
   p <|> q = foldProgress Step (const q) Done p

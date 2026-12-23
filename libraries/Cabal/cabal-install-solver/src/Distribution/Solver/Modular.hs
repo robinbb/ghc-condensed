@@ -201,7 +201,7 @@ solve' sc cinfo idx pkgConfigDB pprefs gcs pns =
 
     printFullLog = solverVerbosity sc >= Verbose
 
-    messages :: Progress step fail done -> [step]
+    messages :: Progress step fail' done -> [step]
     messages = foldProgress (:) (const []) (const [])
 
 mkStringMsg :: String -> SummarizedMessage

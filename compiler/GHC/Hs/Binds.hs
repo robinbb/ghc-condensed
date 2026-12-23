@@ -941,7 +941,7 @@ pragSrcBrackets :: SourceText -> String -> SDoc -> SDoc
 pragSrcBrackets (SourceText src) _   doc = ftext src <+> doc <+> text "#-}"
 pragSrcBrackets NoSourceText     alt doc = text alt <+> doc <+> text "#-}"
 
-pprVarSig :: (OutputableBndr id) => [id] -> SDoc -> SDoc
+pprVarSig :: (OutputableBndr id''') => [id'''] -> SDoc -> SDoc
 pprVarSig vars pp_ty = sep [pprvars <+> dcolon, nest 2 pp_ty]
   where
     pprvars = hsep $ punctuate comma (map pprPrefixOcc vars)

@@ -1794,10 +1794,10 @@ mergeA
     -- A variant of 'link_' which makes sure to execute side-effects
     -- in the right order.
     linkA
-        :: Applicative f
-        => Prefix -> f (Word64Map a)
-        -> Prefix -> f (Word64Map a)
-        -> f (Word64Map a)
+        :: Applicative f''
+        => Prefix -> f'' (Word64Map a)
+        -> Prefix -> f'' (Word64Map a)
+        -> f'' (Word64Map a)
     linkA p1 t1 p2 t2
       | zero p1 m = binA p m t1 t2
       | otherwise = binA p m t2 t1
@@ -1809,12 +1809,12 @@ mergeA
     -- A variant of 'bin' that ensures that effects for negative keys are executed
     -- first.
     binA
-        :: Applicative f
+        :: Applicative f''
         => Prefix
         -> Mask
-        -> f (Word64Map a)
-        -> f (Word64Map a)
-        -> f (Word64Map a)
+        -> f'' (Word64Map a)
+        -> f'' (Word64Map a)
+        -> f'' (Word64Map a)
     binA p m a b
       | m < 0     = liftA2 (flip (bin p m)) b a
       | otherwise = liftA2       (bin p m)  a b

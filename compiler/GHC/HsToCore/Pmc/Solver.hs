@@ -1529,7 +1529,7 @@ compareConLikeTestability (RealDataCon a) (RealDataCon b) = mconcat
   , comparing unlifted_or_strict_fields
   ] a b
   where
-    fast_length :: [a] -> Int
+    fast_length :: [a'] -> Int
     fast_length xs = atLength length 6 xs 5 -- @min 6 (length xs)@, but O(1)
 
     -- An upper bound on the number of strict or unlifted fields. Approximate in

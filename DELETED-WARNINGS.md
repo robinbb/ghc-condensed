@@ -1125,6 +1125,22 @@ A flag kept, with its default changed; the fields are as above, with
   corpus modules that warned are marked Safe, but for eight with RULES,
   which Safe drops.
 
+`-Wterm-variable-capture`
+
+- Changed: 2026-12-23.
+- Now: In `-Wall` (upstream in no group): a type variable a signature
+  quantifies implicitly under the name of a term variable in scope warns
+  under `-Wall`, since RequiredTypeArguments reads such a name as the term.
+- Codes: GHC-54201, `TcRnCapturedTermName`, kept; its bracket says
+  `(in -Wall)`.
+- Groups: `-Wall` (was none).
+- Files: compiler 23, libraries 20, utils 3, testsuite 12, docs 1, tools
+  2; corpus 3 (alex's wrapper template in both copies, `manifest.yaml`).
+- Lines: +388 −235, net +153 (the two tools; the renames are one for one).
+- Notes: `tools/rename-tvc.rb` renames a signature's variable to a primed
+  name; an instance head's or a pattern signature's variable scopes wider,
+  so those took hand edits. Hadrian's `-Wall` makes the build the count.
+
 ## Deleted warning categories
 
 A warning category is a name a `WARNING in "x-name"` pragma gives and a

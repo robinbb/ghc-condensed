@@ -204,7 +204,7 @@ convGPD os arch cinfo constraints strfl solveExes pn
                     benchs)
        ++ maybe []  (convSetupBuildInfo pn) (setupBuildInfo pkg)
 
-    addStanza :: Stanza -> DependencyReason pn -> DependencyReason pn
+    addStanza :: Stanza -> DependencyReason pn'' -> DependencyReason pn''
     addStanza s (DependencyReason pn' fs ss) = DependencyReason pn' fs (S.insert s ss)
 
     --  A too-new specVersion is turned into a global 'FailReason'
@@ -516,7 +516,7 @@ convBranch flags dr pkg os arch cinfo pn fds comp getInfo solveExes (CondBranch 
       where
         matchImpl (CompilerId cf' cv) = cf == cf' && checkVR cvr cv
 
-    addFlagToDependencyReason :: FlagName -> FlagValue -> DependencyReason pn -> DependencyReason pn
+    addFlagToDependencyReason :: FlagName -> FlagValue -> DependencyReason pn'' -> DependencyReason pn''
     addFlagToDependencyReason fn v (DependencyReason pn' fs ss) =
         DependencyReason pn' (M.insert fn v fs) ss
 
@@ -531,7 +531,7 @@ convBranch flags dr pkg os arch cinfo pn fds comp getInfo solveExes (CondBranch 
     -- dependencies below this point have been generated using 'convLibDep'.
     --
     -- WARNING: This is quadratic!
-    extractCommon :: Eq pn => FlaggedDeps pn -> FlaggedDeps pn -> FlaggedDeps pn
+    extractCommon :: Eq pn'' => FlaggedDeps pn'' -> FlaggedDeps pn'' -> FlaggedDeps pn''
     extractCommon ps ps' =
         -- Union the DependencyReasons, because the extracted dependency can be
         -- avoided by removing the dependency from either side of the

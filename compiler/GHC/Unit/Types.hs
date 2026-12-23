@@ -715,7 +715,7 @@ data GenWithIsBoot mod = GWIB
   -- IsBootInterface: this is assumed to perform filtering of non-boot modules,
   -- e.g. in GHC.Driver.Env.hptModulesBelow
 
-instance NFData mod => NFData (GenWithIsBoot mod) where
+instance NFData m => NFData (GenWithIsBoot m) where
   rnf (GWIB mod' isBoot) = rnf mod' `seq` rnf isBoot `seq` ()
 
 type ModuleNameWithIsBoot = GenWithIsBoot ModuleName

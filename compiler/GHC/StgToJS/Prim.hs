@@ -1364,7 +1364,7 @@ rsa1 _ rs as = badArity rs as
 -- example, the prefetching primops do not make sense on the JS platform because
 -- we do not have enough control over memory to provide any kind of prefetching
 -- mechanism. Hence, these are NoOps.
-noOp :: Foldable f => f a -> f a -> JSM PrimRes
+noOp :: Foldable f''' => f''' a -> f''' a -> JSM PrimRes
 noOp = const . const . pure $ PrimInline mempty
 
 -- tuple returns

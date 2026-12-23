@@ -265,7 +265,7 @@ jVar f = jVars $ \(MkSolo only_one) -> f only_one
 -- statement. Usage:
 --
 -- @jVars $ \(x,y) -> mconcat [ x |= one_,  y |= two_,  x + y]@
-jVars :: (JSArgument args) => (args -> JSM JStgStat) -> JSM JStgStat
+jVars :: (JSArgument args'') => (args'' -> JSM JStgStat) -> JSM JStgStat
 jVars f = do as   <- args
              body <- f as
              return $ mconcat $ fmap decl (argList as) ++ [body]
@@ -282,9 +282,9 @@ jVars f = do as   <- args
 -- an example of a two argument function from the Rts
 -- > jFunction (global "h$bh_lne") (\(x, frameSize) -> bhLneStats s x frameSize)
 jFunction
-  :: (JSArgument args)
+  :: (JSArgument args'')
   => Ident                  -- ^ global name
-  -> (args -> JSM JStgStat) -- ^ function body, input is locally unique generated variables
+  -> (args'' -> JSM JStgStat) -- ^ function body, input is locally unique generated variables
   -> JSM JStgStat
 jFunction name' body = do
   func_args <- args

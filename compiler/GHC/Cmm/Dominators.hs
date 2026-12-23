@@ -151,7 +151,7 @@ graphWithDominators g = GraphWithDominators (reachable rpblocks g) dmap rpmap
 
             dmap = mapFromList $ zipWith (\lbl i -> (lbl, domSet i)) rplabels' [0..]
 
-reachable :: NonLocal node => [Block node C C] -> GenCmmGraph node -> GenCmmGraph node
+reachable :: NonLocal node' => [Block node' C C] -> GenCmmGraph node' -> GenCmmGraph node'
 reachable blocks g = g { g_graph = GMany NothingO blockmap NothingO }
   where blockmap = mapFromList [(entryLabel b, b) | b <- blocks]
 
@@ -166,7 +166,7 @@ graphMap (CmmGraph { g_graph = GMany NothingO blockmap NothingO }) = blockmap
 -- | Use `gwdRPNumber` on the result of the dominator analysis to get
 -- a mapping from the `Label` of each reachable block to the reverse
 -- postorder number of that block.
-gwdRPNumber :: HasDebugCallStack => GraphWithDominators node -> Label -> RPNum
+gwdRPNumber :: HasDebugCallStack => GraphWithDominators node' -> Label -> RPNum
 gwdRPNumber g l = findLabelIn l (gwd_rpnumbering g)
 
 findLabelIn :: HasDebugCallStack => Label -> LabelMap a -> a
@@ -180,10 +180,10 @@ findLabelIn lbl = mapFindWithDefault failed lbl
 -- implementation is space-efficient: intersecting dominator
 -- sets share the representation of their intersection.
 
-gwdDominatorsOf :: HasDebugCallStack => GraphWithDominators node -> Label -> DominatorSet
+gwdDominatorsOf :: HasDebugCallStack => GraphWithDominators node' -> Label -> DominatorSet
 gwdDominatorsOf g lbl = findLabelIn lbl (gwd_dominators g)
 
-gwdDominatorTree :: GraphWithDominators node -> Tree.Tree Label
+gwdDominatorTree :: GraphWithDominators node' -> Tree.Tree Label
 gwdDominatorTree gwd = subtreeAt (g_entry (gwd_graph gwd))
   where subtreeAt label = Tree.Node label $ map subtreeAt $ children label
         children l = mapFindWithDefault [] l child_map

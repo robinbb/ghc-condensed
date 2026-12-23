@@ -98,8 +98,8 @@ data SomeNat    = forall n. KnownNat n    => SomeNat    (Proxy n)
 --
 -- @since base-4.10.0.0
 someNatVal :: Natural -> SomeNat
-someNatVal n = withSomeSNat n (\(sn :: SNat n) ->
-               withKnownNat sn (SomeNat @n Proxy))
+someNatVal n = withSomeSNat n (\(sn :: SNat n') ->
+               withKnownNat sn (SomeNat @n' Proxy))
 
 {-
 Note [NOINLINE withSomeSNat]

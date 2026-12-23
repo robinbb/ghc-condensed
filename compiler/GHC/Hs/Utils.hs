@@ -226,25 +226,25 @@ mkLocatedList ms = case nonEmpty ms of
     Nothing -> noLocA []
     Just ms1 -> L (noAnnSrcSpan $ locA $ combineLocsA (NE.head ms1) (NE.last ms1)) ms
 
-mkHsApp :: LHsExpr (GhcPass id) -> LHsExpr (GhcPass id) -> LHsExpr (GhcPass id)
+mkHsApp :: LHsExpr (GhcPass id'') -> LHsExpr (GhcPass id'') -> LHsExpr (GhcPass id'')
 mkHsApp e1 e2 = addCLocA e1 e2 (HsApp noExtField e1 e2)
 
 mkHsAppWith
-  :: (LHsExpr (GhcPass id) -> LHsExpr (GhcPass id) -> HsExpr (GhcPass id) -> LHsExpr (GhcPass id))
-  -> LHsExpr (GhcPass id)
-  -> LHsExpr (GhcPass id)
-  -> LHsExpr (GhcPass id)
+  :: (LHsExpr (GhcPass id'') -> LHsExpr (GhcPass id'') -> HsExpr (GhcPass id'') -> LHsExpr (GhcPass id''))
+  -> LHsExpr (GhcPass id'')
+  -> LHsExpr (GhcPass id'')
+  -> LHsExpr (GhcPass id'')
 mkHsAppWith mkLocated e1 e2 = mkLocated e1 e2 (HsApp noExtField e1 e2)
 
 mkHsApps
-  :: LHsExpr (GhcPass id) -> [LHsExpr (GhcPass id)] -> LHsExpr (GhcPass id)
+  :: LHsExpr (GhcPass id'') -> [LHsExpr (GhcPass id'')] -> LHsExpr (GhcPass id'')
 mkHsApps = mkHsAppsWith addCLocA
 
 mkHsAppsWith
- :: (LHsExpr (GhcPass id) -> LHsExpr (GhcPass id) -> HsExpr (GhcPass id) -> LHsExpr (GhcPass id))
- -> LHsExpr (GhcPass id)
- -> [LHsExpr (GhcPass id)]
- -> LHsExpr (GhcPass id)
+ :: (LHsExpr (GhcPass id'') -> LHsExpr (GhcPass id'') -> HsExpr (GhcPass id'') -> LHsExpr (GhcPass id''))
+ -> LHsExpr (GhcPass id'')
+ -> [LHsExpr (GhcPass id'')]
+ -> LHsExpr (GhcPass id'')
 mkHsAppsWith mkLocated = foldl' (mkHsAppWith mkLocated)
 
 mkHsAppType :: LHsExpr GhcRn -> LHsWcType GhcRn -> LHsExpr GhcRn
@@ -311,7 +311,7 @@ nlHsTyApps fun_id tys xs = foldl' nlHsApp (nlHsTyApp fun_id tys) xs
 --------- Adding parens ---------
 -- | Wrap in parens if @'hsExprNeedsParens' appPrec@ says it needs them
 -- So @f x@ becomes @(f x)@, but @3@ stays as @3@.
-mkLHsPar :: IsPass id => LHsExpr (GhcPass id) -> LHsExpr (GhcPass id)
+mkLHsPar :: IsPass id'' => LHsExpr (GhcPass id'') -> LHsExpr (GhcPass id'')
 mkLHsPar = parenthesizeHsExpr appPrec
 
 mkParPat :: IsPass p => LPat (GhcPass p) -> LPat (GhcPass p)
@@ -461,7 +461,7 @@ nlVarPat n = noLocA (VarPat noExtField (noLocA n))
 nlLitPat :: HsLit GhcPs -> LPat GhcPs
 nlLitPat l = noLocA (LitPat noExtField l)
 
-nlHsApp :: IsPass id => LHsExpr (GhcPass id) -> LHsExpr (GhcPass id) -> LHsExpr (GhcPass id)
+nlHsApp :: IsPass id'' => LHsExpr (GhcPass id'') -> LHsExpr (GhcPass id'') -> LHsExpr (GhcPass id'')
 nlHsApp f x = noLocA (HsApp noExtField f (mkLHsPar x))
 
 nlHsApps :: IsSrcSpanAnn p a

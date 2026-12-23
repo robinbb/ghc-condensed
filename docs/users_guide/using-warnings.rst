@@ -88,6 +88,7 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Worphans`
         * :ghc-flag:`-Wtype-defaults`
         * :ghc-flag:`-Wincomplete-export-warnings`
+        * :ghc-flag:`-Wterm-variable-capture`
 
 .. ghc-flag:: -Weverything
     :shortdesc: enable all warnings supported by GHC

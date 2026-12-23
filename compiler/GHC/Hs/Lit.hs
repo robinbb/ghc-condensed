@@ -207,7 +207,7 @@ overLitType (OverLit OverLitTc{ ol_type = ty } _) = ty
 hsOverLitNeedsParens :: PprPrec -> HsOverLit (GhcPass p) -> Bool
 hsOverLitNeedsParens p (OverLit { ol_val = olv }) = go olv
   where
-    go :: OverLitVal (GhcPass p) -> Bool
+    go :: OverLitVal (GhcPass p'') -> Bool
     go (HsIntegral x)   = p > topPrec && il_neg x
     go (HsFractional x) = p > topPrec && fl_neg x
     go (HsIsString {})  = False

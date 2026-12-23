@@ -92,7 +92,7 @@ forceMatch :: (Graph gr)
            => Node -> gr s b -> (Context s b, gr s b)
 forceMatch node g = case match node g of (Just c, g') -> (c, g')
                                          _ -> panicDump node g
- where panicDump :: Graph gr => Node -> gr s b -> any
+ where panicDump :: Graph gr => Node -> gr s b -> any'
        panicDump k _g =
          panic $ "GHC.Data.Graph.Collapse failed to match node " ++ show k
 

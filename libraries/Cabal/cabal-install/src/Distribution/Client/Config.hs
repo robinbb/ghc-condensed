@@ -318,7 +318,7 @@ instance Semigroup SavedConfig where
       -- special-casing just for SavedConfig.
 
       -- NB: the signature prevents us from using 'combine' on lists.
-      combine' :: (SavedConfig -> flags) -> (flags -> Flag a) -> Flag a
+      combine' :: (SavedConfig -> flags) -> (flags -> Flag a'') -> Flag a''
       combine' field subfield =
         (subfield . field $ a) `mappend` (subfield . field $ b)
 
@@ -330,7 +330,7 @@ instance Semigroup SavedConfig where
       combineMonoid field subfield =
         (subfield . field $ a) `mappend` (subfield . field $ b)
 
-      lastNonEmpty' :: (SavedConfig -> flags) -> (flags -> [a]) -> [a]
+      lastNonEmpty' :: (SavedConfig -> flags) -> (flags -> [a'']) -> [a'']
       lastNonEmpty' field subfield =
         let a' = subfield . field $ a
             b' = subfield . field $ b
@@ -339,7 +339,7 @@ instance Semigroup SavedConfig where
               _ -> b'
 
       lastNonMempty'
-        :: (Eq a, Monoid a) => (SavedConfig -> flags) -> (flags -> a) -> a
+        :: (Eq a'', Monoid a'') => (SavedConfig -> flags) -> (flags -> a'') -> a''
       lastNonMempty' field subfield =
         let a' = subfield . field $ a
             b' = subfield . field $ b
@@ -347,8 +347,8 @@ instance Semigroup SavedConfig where
 
       lastNonEmptyNL'
         :: (SavedConfig -> flags)
-        -> (flags -> NubList a)
-        -> NubList a
+        -> (flags -> NubList a'')
+        -> NubList a''
       lastNonEmptyNL' field subfield =
         let a' = subfield . field $ a
             b' = subfield . field $ b

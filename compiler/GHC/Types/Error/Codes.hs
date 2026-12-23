@@ -1316,10 +1316,10 @@ instance (GDiagnosticCodes namespace seen f, GDiagnosticCodes namespace seen g) 
 
 -- Discard metadata we don't need.
 instance GDiagnosticCode namespace f
-      => GDiagnosticCode namespace (M1 i ('MetaData nm mod pkg nt) f) where
+      => GDiagnosticCode namespace (M1 i ('MetaData nm mod' pkg nt) f) where
   gdiagnosticCode (M1 x) = gdiagnosticCode @namespace @f x
 instance GDiagnosticCodes namespace seen f
-      => GDiagnosticCodes namespace seen (M1 i ('MetaData nm mod pkg nt) f) where
+      => GDiagnosticCodes namespace seen (M1 i ('MetaData nm mod' pkg nt) f) where
   gdiagnosticCodes = gdiagnosticCodes @namespace @seen @f
 
 -- | Decide whether to pick the left or right branch

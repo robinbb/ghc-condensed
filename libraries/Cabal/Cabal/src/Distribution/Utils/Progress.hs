@@ -30,11 +30,11 @@ data Progress step fail done
   deriving (Functor)
 
 -- | Emit a step and then continue.
-stepProgress :: step -> Progress step fail ()
+stepProgress :: step -> Progress step fail' ()
 stepProgress step = Step step (Done ())
 
 -- | Fail the computation.
-failProgress :: fail -> Progress step fail done
+failProgress :: fail' -> Progress step fail' done
 failProgress err = Fail err
 
 -- | Consume a 'Progress' calculation. Much like 'foldr' for lists but with two
@@ -45,9 +45,9 @@ failProgress err = Fail err
 -- > foldProgress (flip const) Left Right
 foldProgress
   :: (step -> a -> a)
-  -> (fail -> a)
+  -> (fail' -> a)
   -> (done -> a)
-  -> Progress step fail done
+  -> Progress step fail' done
   -> a
 foldProgress step err done = fold
   where
@@ -55,14 +55,14 @@ foldProgress step err done = fold
     fold (Fail f) = err f
     fold (Done r) = done r
 
-instance Monad (Progress step fail) where
+instance Monad (Progress step fail') where
   return = pure
   p >>= f = foldProgress Step Fail f p
 
-instance Applicative (Progress step fail) where
+instance Applicative (Progress step fail') where
   pure a = Done a
   p <*> x = foldProgress Step Fail (`fmap` x) p
 
-instance Monoid fail => Alternative (Progress step fail) where
+instance Monoid fail' => Alternative (Progress step fail') where
   empty = Fail Mon.mempty
   p <|> q = foldProgress Step (const q) Done p

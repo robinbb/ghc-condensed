@@ -1515,7 +1515,7 @@ mkNegAppRn neg_arg neg_name
   = assert (not_op_app (unLoc neg_arg)) $
     return (NegApp noExtField neg_arg neg_name)
 
-not_op_app :: HsExpr id -> Bool
+not_op_app :: HsExpr id' -> Bool
 not_op_app (OpApp {}) = False
 not_op_app _          = True
 

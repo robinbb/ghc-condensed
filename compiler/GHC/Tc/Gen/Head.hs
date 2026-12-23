@@ -223,7 +223,7 @@ getFunSrcSpan (EWrap (EExpand l _)             : _)    = return (locA l)
 getFunSrcSpan (EWrap (EHsWrap {})              : args) = getFunSrcSpan args
 
 --------------------
-isHsValArg :: HsExprArg id -> Bool
+isHsValArg :: HsExprArg id''' -> Bool
 isHsValArg (EValArg {}) = True
 isHsValArg _            = False
 
@@ -234,7 +234,7 @@ leadingValArgs (EWrap {}    : args)              = leadingValArgs args
 leadingValArgs (EPrag {}    : args)              = leadingValArgs args
 leadingValArgs (ETypeArg {} : _)                 = []
 
-isValArg :: HsExprArg id -> Bool
+isValArg :: HsExprArg id''' -> Bool
 isValArg (EValArg {}) = True
 isValArg _            = False
 

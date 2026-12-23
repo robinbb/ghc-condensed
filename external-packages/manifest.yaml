@@ -3936,6 +3936,11 @@ packages:
     are gone. The purescript copy loses its Parser.y.boot, the grammar of
     its checked-in Parser.hs, which the fork's edits had reached only by
     hand, and with it its build-tool-depends on happy.
+    Later hunk: -Wterm-variable-capture is in -Wall in this compiler, and
+    the monad wrappers' `token` signature named its type variable after
+    the function, which alex's test suite compiles with -Werror: the
+    template (data/AlexWrappers.hs) names it `token'`; the purescript copy
+    carries the same edit.
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -10445,6 +10450,8 @@ packages:
     Later hunk: the private alex-3.5.4.2 copy carries alex's edit (see
     alex): no src/Parser.y.boot, its checked-in src/Parser.hs the source,
     and no build-tool-depends on happy.
+    Later hunk: the private alex-3.5.4.2 copy's wrapper template names the
+    `token` signature's type variable `token'` (see alex).
 
 - name: SafeSemaphore
   version: 0.10.1

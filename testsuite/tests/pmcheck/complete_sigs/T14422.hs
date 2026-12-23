@@ -6,12 +6,12 @@ module T14422 where
 class C f where
   foo :: f a -> ()
 
-pattern P :: C f => f a
+pattern P :: C f' => f' a
 pattern P <- (foo -> ())
 
 {-# COMPLETE P #-}
 
-f :: C f => f a -> ()
+f :: C f' => f' a -> ()
 f P = () -- A complete match
 
 -- But we also have to be able to constrain applicability of a COMPLETE sig.
@@ -20,14 +20,14 @@ f P = () -- A complete match
 class D f where
   bar :: f a -> ()
 
-pattern Q :: D f => f a
+pattern Q :: D f' => f' a
 pattern Q <- (bar -> ())
 
 instance D [] where
   bar _ = ()
 {-# COMPLETE Q :: [] #-}
 
-g :: D f => f a -> ()
+g :: D f' => f' a -> ()
 g Q = () -- Should warn! The sig shouldn't apply in a polymorphic context.
 
 h :: [a] -> ()
@@ -40,6 +40,6 @@ class D f => E f where
 -- Commented out, because it's invalid syntax ATM.
 -- {-# COMPLETE Q :: E f => f a #-}
 
-i :: E f => f a -> ()
+i :: E f' => f' a -> ()
 i Q = () -- Would be a complete match with GHC proposal #400
 

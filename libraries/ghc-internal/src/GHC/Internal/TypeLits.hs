@@ -146,8 +146,8 @@ someNatVal n
 --
 -- @since base-4.7.0.0
 someSymbolVal :: String -> SomeSymbol
-someSymbolVal s = withSomeSSymbol s (\(ss :: SSymbol s) ->
-                  withKnownSymbol ss (SomeSymbol @s Proxy))
+someSymbolVal s = withSomeSSymbol s (\(ss :: SSymbol s') ->
+                  withKnownSymbol ss (SomeSymbol @s' Proxy))
 
 -- | @since base-4.7.0.0
 instance Eq SomeSymbol where
@@ -170,8 +170,8 @@ instance Read SomeSymbol where
 --
 -- @since base-4.16.0.0
 someCharVal :: Char -> SomeChar
-someCharVal c = withSomeSChar c (\(sc :: SChar c) ->
-                withKnownChar sc (SomeChar @c Proxy))
+someCharVal c = withSomeSChar c (\(sc :: SChar c') ->
+                withKnownChar sc (SomeChar @c' Proxy))
 
 instance Eq SomeChar where
   SomeChar x == SomeChar y = charVal x == charVal y

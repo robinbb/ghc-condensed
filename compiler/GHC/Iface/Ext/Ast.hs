@@ -1088,8 +1088,8 @@ instance (Data (HsModifier (GhcPass p)), HiePass p) => ToHie (PScoped (LocatedA 
       contextify (RecCon x r) = RecCon x $ RC RecFieldMatch $ contextify_rec r
       contextify_rec (HsRecFields x fds a) = HsRecFields x (map go scoped_fds) a
         where
-          go :: RScoped (LocatedA (HsFieldBind id a1))
-                      -> LocatedA (HsFieldBind id (PScoped a1)) -- AZ
+          go :: RScoped (LocatedA (HsFieldBind id' a1))
+                      -> LocatedA (HsFieldBind id' (PScoped a1)) -- AZ
           go (RS fscope (L spn (HsFieldBind x' lbl pat pun))) =
             L spn $ HsFieldBind x' lbl (PS rsp scope fscope pat) pun
           scoped_fds = listScopes pscope fds

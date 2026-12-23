@@ -1067,9 +1067,9 @@ cvtl e = wrapLA (cvt e)
       | otherwise       = go cvtLit (HsLit noExtField)
                              (hsLitNeedsParens appPrec)
       where
-        go :: (Lit -> CvtM (l GhcPs))
-           -> (l GhcPs -> HsExpr GhcPs)
-           -> (l GhcPs -> Bool)
+        go :: (Lit -> CvtM (l''' GhcPs))
+           -> (l''' GhcPs -> HsExpr GhcPs)
+           -> (l''' GhcPs -> Bool)
            -> CvtM (HsExpr GhcPs)
         go cvt_lit mk_expr is_compound_lit = do
           l' <- cvt_lit l
