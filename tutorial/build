@@ -243,6 +243,10 @@ def caption(ex, v, page, anchor, target)
     inl += verdict_inlines(v, c, page.root)
   end
   inl += T.text('. ')
+  if v.cabal?
+    inl += T.text('Built by ') + [T.code('cabal build')] +
+           T.text(" with the #{v.tools == 'fork' ? "fork\u2019s" : 'stock'} tools. ")
+  end
   by = v.judges.group_by { |c| T.status(RESULTS, ex, v, c) }
   notes = []
   notes << "The check against #{names(v, by[:mismatch])} FAILED." if by[:mismatch]
@@ -289,11 +293,20 @@ def notes(ex, v, target)
   out
 end
 
+# A package built with cabal has files of several kinds: each file is
+# named above its first visible block.
+def file_label(v, entry)
+  return [] unless v.cabal? && v.visible.find { |b| b[:file] == entry[:file] }.equal?(entry)
+
+  [T.para([T.code(entry[:file])] + T.text(":"))]
+end
+
 def variant_blocks(ex, v, page, target, anchor:)
   vis = v.visible
   return [] if vis.empty?
 
-  caption(ex, v, page, anchor, target) + vis.map { |b| b[:block] } + notes(ex, v, target)
+  caption(ex, v, page, anchor, target) + vis.flat_map { |b| file_label(v, b) + [b[:block]] } +
+    notes(ex, v, target)
 end
 
 def included(name, page, target)
@@ -343,6 +356,7 @@ def render(page, target)
 
       vis = v.visible
       out = vis.first.equal?(entry) ? caption(ex, v, page, v.anchor(ex.name), target) : []
+      out += file_label(v, entry)
       out << b
       out += notes(ex, v, target) if vis.last.equal?(entry)
       out
@@ -391,8 +405,19 @@ end
 commit = Open3.capture2('git', '-C', T::ROOT, 'rev-parse', '--short', 'HEAD').first.strip
 dirty = !Open3.capture2('git', '-C', T::ROOT, 'status', '--porcelain', '--', '.').first.empty?
 BUILD_INFO = "Built from commit #{commit}#{dirty ? ' with local changes' : ''}."
+TOOL_NAMES = { 'cabal' => 'cabal-install', 'alex' => 'alex', 'happy' => 'happy' }.freeze
 CHECKED_WITH = (RESULTS['compilers'] || {}).values.filter_map do |c|
   "#{c['name']} #{c['version']}" if c['version']
+end
+# The build tools, named only when an example is built with cabal.
+if EXAMPLES.values.any? { |ex| ex.build == 'cabal' }
+  T::TOOL_SETS.each do |set|
+    list = T::TOOLS.filter_map do |t|
+      v = RESULTS.dig('tools', set, t, 'version')
+      "#{TOOL_NAMES[t]} #{v}" if v
+    end
+    CHECKED_WITH << "the #{set == 'fork' ? "fork\u2019s" : 'stock'} tools #{list.join(', ')}" unless list.empty?
+  end
 end
 
 TEMPLATE = ERB.new(File.read(File.join(T::ROOT, 'templates/page.html.erb')), trim_mode: '-')
@@ -448,6 +473,7 @@ rules = {
   'title' => CONFIG['title'],
   'build' => BUILD_INFO,
   'compilers' => RESULTS['compilers'] || {},
+  'tools' => RESULTS['tools'] || {},
   'codes' => codes.keys.sort.to_h do |c|
     refs = codes[c].uniq { |r| [r.page.path, r.anchor] }
     [c, refs.map { |r| { 'page' => r.page.path, 'anchor' => r.anchor, 'example' => r.example,
@@ -460,6 +486,7 @@ rules = {
   'examples' => EXAMPLES.to_h do |name, ex|
     [name, { 'page' => ex.page, 'variants' => ex.variants.to_h do |vname, v|
       [vname, { 'anchor' => v.anchor(name), 'files' => v.files, 'options' => v.options, 'run' => v.run,
+                'build' => v.build, 'tools' => v.tools,
                 'expect' => v.expect.transform_values(&:to_s),
                 'staging' => v.staging,
                 'status' => v.judges.to_h { |c| [c, T.status(RESULTS, ex, v, c).to_s] } }]

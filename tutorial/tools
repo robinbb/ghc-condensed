@@ -1,0 +1,109 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Builds the fork's alex and happy, which the examples built with cabal
+# (build=cabal, tools=fork) run: the corpus's copies, which write lexers and
+# parsers that ghc-condensed accepts as they are, built by the fork's
+# cabal-install and ghc-condensed, offline, in a project of their own under
+# _work/tools/DIGEST (see Tutorial.fork_tools_dir), where check finds them.
+#
+# The programs read their templates at run time from the data directory
+# that their Paths_ modules name, which an install fills; cabal install
+# cannot be used, since the corpus's packages are pruned and their source
+# distributions fail, so the script copies each package's data files to
+# that directory itself.
+#
+# Does nothing when the directory holds both programs already, unless
+# --force is given.
+
+require_relative 'lib/tutorial'
+require 'fileutils'
+require 'optparse'
+
+T = Tutorial
+T.report_errors('tools')
+
+fork = ENV['TUTORIAL_FORK'] || T::DEFAULT_COMPILERS['fork']
+force = false
+OptionParser.new do |o|
+  o.banner = 'Usage: tools [--fork PATH] [--force]'
+  o.on('--fork PATH', 'ghc-condensed (default: $TUTORIAL_FORK, else the ' \
+                      "tree's _build-lateccs/stage1/bin/ghc)") { |p| fork = p }
+  o.on('--force', 'Build again even when the tools exist') { force = true }
+end.parse!
+
+abort "tools: ghc-condensed is not an executable: #{fork}" unless File.executable?(fork)
+fork = File.expand_path(fork)
+bin_dir = File.dirname(fork)
+cabal = File.join(bin_dir, 'cabal')
+ghc_pkg = File.join(bin_dir, 'ghc-pkg')
+abort "tools: no cabal-install beside ghc-condensed: #{cabal}" unless File.executable?(cabal)
+
+dir = T.fork_tools_dir(fork)
+bin = File.join(dir, 'bin')
+if !force && T::TOOL_EXES.all? { |t| File.executable?(File.join(bin, t)) }
+  puts "tools: up to date in #{dir}"
+  exit
+end
+
+FileUtils.rm_rf(dir)
+project = File.join(dir, 'project')
+cabal_dir = File.join(dir, 'cabal')
+[project, cabal_dir, bin].each { |d| FileUtils.mkdir_p(d) }
+# An empty configuration names no package repository, so nothing reaches
+# the network and cabal warns about no missing index.
+File.write(File.join(cabal_dir, 'config'), '')
+packages = T::TOOL_SOURCES.values.map { |d| File.join(T::REPO, d) }
+File.write(File.join(project, 'cabal.project'),
+           "packages:\n#{packages.map { |p| "  #{p}\n" }.join}active-repositories: :none\n")
+
+env = { 'CABAL_DIR' => cabal_dir }
+common = ['--offline', "--with-compiler=#{fork}", "--with-hc-pkg=#{ghc_pkg}"]
+targets = T::TOOL_EXES.map { |t| "exe:#{t}" }
+log = File.join(dir, 'build.log')
+puts "tools: building #{T::TOOL_EXES.join(' and ')} with #{fork}"
+out, status = Open3.capture2e(env, cabal, 'build', *common, *targets, chdir: project)
+File.write(log, out)
+abort "tools: the build failed; see #{log}" unless status.success?
+
+T::TOOL_EXES.each do |t|
+  path, st = Open3.capture2(env, cabal, 'list-bin', *common, "exe:#{t}", chdir: project)
+  abort "tools: cabal list-bin exe:#{t} failed" unless st.success?
+  FileUtils.cp(path.strip, File.join(bin, t))
+end
+
+# The data files of a package: its data-dir and the data-files that exist.
+# A file that the description lists and the corpus pruned is left out (the
+# GLR templates of happy-lib, which only happy --glr reads).
+def data_files(cabal_file)
+  text = File.read(cabal_file)
+  data_dir = text[/^data-dir:\s*(\S+)/i, 1] || '.'
+  list = text[/^data-files:[ \t]*(.*(?:\n[ \t]+.*)*)/i, 1].to_s
+  [data_dir, list.split(/[\s,]+/).reject(&:empty?)]
+end
+
+T::TOOL_SOURCES.each do |pkg, src|
+  src = File.join(T::REPO, src)
+  data_dir, files = data_files(File.join(src, "#{pkg}.cabal"))
+  next if files.empty?
+
+  paths = Dir.glob(File.join(project, 'dist-newstyle', '**', "Paths_#{pkg.tr('-', '_')}.hs"))
+  target = paths.filter_map { |p| File.read(p)[/^datadir\s*=\s*"([^"]+)"/, 1] }.uniq
+  abort "tools: no single data directory for #{pkg} in its Paths_ modules" unless target.size == 1
+
+  files.each do |f|
+    from = File.join(src, data_dir, f)
+    next unless File.file?(from)
+
+    to = File.join(target.first, f)
+    FileUtils.mkdir_p(File.dirname(to))
+    FileUtils.cp(from, to)
+  end
+end
+
+T::TOOL_EXES.each do |t|
+  version, st = Open3.capture2e(File.join(bin, t), '--version')
+  abort "tools: #{t} --version failed: #{version}" unless st.success?
+  puts "tools: #{version.lines.first.strip}"
+end
+puts "tools: built into #{dir}"
