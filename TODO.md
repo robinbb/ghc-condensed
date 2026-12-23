@@ -26,12 +26,21 @@ redundant or ambiguous code (the unused-code family is done). The flags
 on by default leave the tree clean, so their work is the testsuite and the
 corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
-- `-Wterm-variable-capture`: an implicitly quantified type variable named
-  like a term variable in scope, which RequiredTypeArguments reads as the
-  term; 137 tree and 1,257 corpus sites on 2026-12-03.
+None open.
 
 ## Done
 
+- `-Wterm-variable-capture` landed 2026-12-23 as 8b26e8b590, in `-Wall`
+  only, not as an error (the user's choice): 174 tree sites renamed to a
+  primed variable (`tools/rename-tvc.rb`; instance heads and pattern
+  signatures by hand), and alex's wrapper template, since alex's tests
+  and containers-tests compile with `-Wall -Werror`.
+- `NamedFieldPuns` landed 2026-12-23 as 1ea302058d, hard-coded on: a
+  field may always be punned, and a binding named like a field never
+  counts as shadowing. Verified with the item above: testsuite 11,776
+  expected passes, nothing unexpected (571 s); tiers on a fresh dist 785,
+  1,827 and 1,757 s, every known failure for its recorded reason. The
+  warnings baseline was refreshed after both (dd6ef998ba).
 - The underscored-binding rule landed 2026-12-23: a binding group counts
   as used only if one of its names is referenced, so an unreferenced `_x`
   is still never reported but no longer keeps alive what it mentions
