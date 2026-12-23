@@ -160,8 +160,8 @@ questions").
       unlifted fields.
 
 6.  **Build tools**, once the checker builds more than `ghc --make` (see
-    "Open questions"): Cabal package descriptions, Alex lexers, Happy
-    grammars.
+    "Proposal for phase 6"): Cabal package descriptions, Alex lexers,
+    Happy grammars.
 
 7.  **The appendix**, "Pragmas and options": deleted extension names in
     `LANGUAGE` pragmas, old names, deleted warning flags and the `-fwarn-`
@@ -180,6 +180,185 @@ ImpredicativeTypes, PolyKinds and ExplicitNamespaces.
 The frequencies are the corpus's, which leans towards libraries; a port of
 a few ordinary applications would show whether their errors rank alike.
 
+## Proposal for phase 6
+
+Proposed on 2026-12-21; its three decisions were taken the same day (see
+"Decisions"), and the generator fixes that the first one asked for were
+made on master on 2026-12-22. Phase 6 needs examples that cabal-install
+builds, running Alex and Happy, while `check` builds with `ghc --make`
+alone.
+
+### What the probes showed
+
+Two packages were built on 2026-12-21 with the Nix shell's tools
+(cabal-install 3.16.1.0, alex 3.5.4.2 and happy 2.1.7, none patched),
+offline, from a project file whose `active-repositories` is `:none`, and
+with a `CABAL_DIR` of their own:
+
+- cabal-install builds without a package index, and accepts both
+  compilers. It warns about the missing index and about compiler
+  versions that it does not know, but these warnings do not stop it.
+- A package whose executable lists `Paths_demo` builds with GHC, and fails
+  with the fork. cabal-install writes `{-# LANGUAGE NoRebindableSyntax
+  #-}` into that module, and the fork rejects the name (GHC-46537). The
+  in-tree Cabal (3.18.2.0) writes `NoOverloadedStrings` and
+  `NoOverloadedLists` instead for a compiler that lacks the extension, and
+  a package with both modules compiles when the cabal-install that
+  Hadrian builds from it drives the build (master's 0860459926).
+- A package with an Alex lexer (the `basic` wrapper) and a Happy grammar
+  builds with GHC. With the fork, the generated lexer fails on four
+  `-fno-warn-` options in its `OPTIONS_GHC` pragmas (GHC-04924), and the
+  generated parser on `TypeSynonymInstances` in its `LANGUAGE` pragma
+  (GHC-46537). Both errors stop the modules at their headers, so the
+  fork has not judged the generated code itself yet.
+
+In the last two cases the porter's sources are not at fault: a tool wrote
+the code that fails. A port must therefore change tools as well as
+sources, and the tutorial must say which tools to use.
+
+### What the chapters would treat
+
+The items come from the fork's records (`DELETED-EXTENSIONS.md`,
+`DELETED-WARNINGS.md`, the `patched` notes of the corpus manifest and the
+repository's `CLAUDE.md`). As in the other chapters, each one is checked
+with an example before it is written.
+
+- **Package descriptions.**
+  - Deleted extension names in `default-extensions` and
+    `other-extensions`.
+  - Deleted warning flags and `-fwarn-` spellings in `ghc-options`.
+  - An unused `build-depends` entry. It is an error with no flag
+    (GHC-42258) for a home unit whose targets came from the command
+    line, which every cabal component is. Three cases are hard: a
+    dependency used only through its `MIN_VERSION_` macros, one in a
+    `common` stanza that a component does not import, and one kept for
+    `reexported-modules`.
+  - A custom `Setup.hs` whose `setup-depends` names more than it
+    imports.
+  - A component without `default-language`, which Cabal compiles as
+    Haskell98.
+  - The `Paths_` and `PackageInfo_` modules.
+
+- **Alex lexers.**
+  - The pragmas that alex writes.
+  - The template's imports that a lexer leaves unused.
+  - The template's `fromIntegral`, an identity conversion when
+    `alexGetByte` yields `Int`.
+  - The code of the `.x` file itself. It meets every rule of the earlier
+    chapters, and its errors are reported at the grammar's lines through
+    `LINE` pragmas.
+
+- **Happy grammars.**
+  - The `LANGUAGE` pragmas that happy injects.
+  - A token's payload matched by a one-alternative `case`, which is a
+    match that can fail.
+  - The wildcard token alternative, which is redundant when the
+    grammar's tokens cover every constructor.
+  - Template bindings and reduction binders left unused.
+  - The grammar's own code, such as `head` and `tail`, or shadowing in
+    `>>= \ $1 ->`.
+
+### Changes to `check`
+
+1. **A `build=cabal` attribute**, the same on every block of an example
+   (default `ghc`). A variant of such an example has exactly one `.cabal`
+   file, given by `file=`. It is built by `cabal build` in its own
+   directory, with these settings:
+   - `--offline`;
+   - `--with-compiler` and `--with-hc-pkg` for the judge's compiler;
+   - a `--builddir` for each judge;
+   - a `CABAL_DIR` that belongs to `check`, under `_work`;
+   - a `cabal.project` that `check` writes (`packages: .` and
+     `active-repositories: :none`), unless the variant has its own.
+
+   Dependencies are limited to the compilers' boot packages. This keeps
+   the build offline and the store empty.
+
+2. **A `tools` attribute on each variant**, `stock` or `fork`:
+   - `stock` means the cabal-install, alex and happy of the Nix shell;
+   - `fork` means the tools that the fork prescribes ("Decisions",
+     item 1).
+
+   The default is `stock` for `before` and `fork` for every other
+   variant. A `halfway` variant with `tools=fork` and the original
+   sources therefore isolates the change of tools from the changes to the
+   sources. `check` finds the tools as it finds the compilers: from
+   options (`--cabal`, `--alex`, `--happy`, and the same with `fork-`),
+   then environment variables, then defaults. A judge whose tools are
+   missing is `unchecked`, not failed. The tools' versions go into
+   `results.json`, and the footer names them beside the compilers.
+
+3. **Options.** `ghc-options` and `staging-options` reach the compiler
+   through cabal's `--ghc-options`, which applies to local packages
+   only. All three judges therefore build the same package.
+
+4. **Verdicts.** Codes are read as they are now. In addition, `Cabal-nnnn`
+   codes may appear in `fail:` lists, beside `GHC-nnnnn`, for the errors
+   that cabal-install reports itself; the probe's failed build ended
+   with one, Cabal-7125. Whether a deleted name in `other-extensions` or
+   `ghc-options` has a code of its own is not yet checked.
+
+5. **Runs.** `cabal list-bin` names the executable, which `check` then
+   runs as it does now. A package with several executables names the
+   one to run with `run=NAME`.
+
+6. **Paths in messages.** A message about a generated module names its
+   path under the build directory, which is `check`'s own directory. The
+   page shows the path from the component's `build/` or `autogen/`
+   directory onwards.
+
+### Decisions
+
+1. **A port uses the fork's tools** (decided 2026-12-21): the corpus's
+   patched alex 3.5.4.2 and happy 2.2 (with happy-lib), and the
+   cabal-install 3.18.2.0 that Hadrian builds from the in-tree Cabal into
+   `stage1/bin`. Since 2026-12-22 the two generators write lexers and
+   parsers that the fork accepts as they are (master's bcdc0b0cfb and
+   f934e515ad):
+   - a `Prune` module in each keeps only the template code and the
+     imports that the grammar's code reaches;
+   - happy's new `%token.complete` directive says that the grammar's
+     `%token` patterns cover the token type, and happy then writes no
+     catch-all alternative for it.
+
+   The corpus's wrapper around `ghc`, which had repaired the generated
+   modules after a failed compilation, is gone (3f72425ec1):
+   `external-packages/lib/ghcbin.rb` now writes a `ghc` script that only
+   execs the compiler. Hadrian still repairs the compiler's own lexers
+   and parsers, which it generates with the Nix shell's stock alex and
+   happy, in `hadrian/src/Rules/Generate.hs` (`dropRemovedPragmas`,
+   `dropUnusedTemplateImports`, `tokenCasesCatchAll`,
+   `wildcardUnusedBinders`, `dropUnusedTemplateBindings`); a reader's
+   build does not go through Hadrian.
+
+2. **A script builds the fork's tools for `check`** (decided
+   2026-12-21). A new script, `tutorial/tools`, builds alex and happy
+   once with the fork, offline, from the corpus's sources and in a project
+   of its own, into `_work/tools/<digest>`, where `check` finds them. The
+   fork's cabal-install needs no such step: it is in the compiler's
+   `bin` directory. `check` itself never builds tools.
+
+3. **Readers have the fork's tools** (decided 2026-12-21). The chapters
+   assume that a reader has the fork's cabal-install, alex and happy, as
+   they have its compiler. The fork ships no binaries yet, but it will;
+   until then a reader builds the tools from the fork's sources, as they
+   build its compiler.
+
+### Order of work
+
+1. The generator fixes, so that the output of alex and happy needs no
+   repair. Done on master on 2026-12-22 ("Decisions", item 1); the
+   corpus's test suites of alex and happy pass without the wrapper.
+2. `check` and `tools` as above, and the "Examples" section of
+   `README.md` with its table. The first check of `tools` is the probe
+   package, built with the fork's tools and the fork's `ghc`.
+3. The three chapters, each with its staging part: `-Werror=` options in
+   `ghc-options`, and `-Werror=deprecated-flags` for old names. The
+   appendix found that no GHC option rejects a `-fno-warn-` spelling, so
+   GHC probably cannot stage a change of generators.
+4. A seventh worked port: a small package with a lexer and a parser,
+   taken from the stock tools to a clean build.
+
 ## Open questions
 
 - **The implicit Prelude.** Its behaviour in the fork is expected to
@@ -187,9 +366,8 @@ a few ordinary applications would show whether their errors rank alike.
   section of the Imports and exports chapter that covers it, with its
   example `implicit-prelude`, is revised when the behaviour changes.
 - **Examples beyond `ghc --make`.** A Cabal package, an Alex lexer or a
-  Happy grammar needs a build of its own (`cabal build` against each
-  compiler, with the corpus's patched alex and happy); the attribute that
-  selects it is not designed yet.
+  Happy grammar needs a build of its own; "Proposal for phase 6" below
+  designs it and lists the decisions that it needs.
 - **The title.** "Porting Haskell to GHC-Condensed" is a working title, set
   in `site.yaml`.
 - **Hosting and address.** Unchosen; `base_url` in `site.yaml` makes the
