@@ -63,7 +63,8 @@ records the decisions taken since 2026-12-20 and their reasons.
 8.  **Outputs for agents.** Every page has a Markdown copy at the same
     path; `llms.txt` lists the pages, `llms-full.txt` holds them all, and
     `rules.json` maps each diagnostic code and flag to the pages and
-    examples that treat it, with each example's files and verdicts.
+    examples that treat it, with each example's files and verdicts, and
+    gives each code's description from `codes.yaml`.
 
 9.  **Where it lives.** The tutorial is developed on the `tutorial` branch
     until the checker works with both compilers, then merged into
@@ -405,9 +406,6 @@ from the proposal:
   in `site.yaml`.
 - **Hosting and address.** Unchosen; `base_url` in `site.yaml` makes the
   links of `llms.txt` absolute once it is.
-- **Codes' descriptions.** The index of codes lists pages only; a short
-  description of each code (from `GHC.Types.Error.Codes` or the error
-  message index) would help a reader who arrives with an error.
 - **Search of flag names.** Pagefind splits words at hyphens, so a search
   for `-Wunused-imports` may match loosely; its `--include-characters`
   option may fix that.
