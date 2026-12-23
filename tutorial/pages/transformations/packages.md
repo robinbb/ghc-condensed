@@ -156,6 +156,189 @@ GHC accepts `NoRebindableSyntax`, so no GHC option stages this change. It
 is a change of tool, not of source: build with the fork's cabal-install
 before anything else in the port.
 
+## Build tools in the description
+
+A component with an Alex or Happy source may name the tools in its
+`build-tool-depends` field (`alex:alex`, `happy:happy`). The field names a
+package, not a program: cabal-install's solver must find a package that
+provides the executable, and add it to the build plan. Where no such
+package is available, as in this tutorial's builds, which run offline with
+only the compiler's own packages, the solver stops with `Cabal-7107` and
+names the tool as an unknown package, before anything is compiled.
+
+```{.cabal example=tool-field variant=wrong build=cabal file=tokens.cabal fork=fail:Cabal-7107}
+cabal-version: 3.0
+name:          tokens
+version:       0.1
+build-type:    Simple
+
+executable tokens
+  main-is:            Main.hs
+  hs-source-dirs:     src
+  other-modules:      Lexer
+  build-depends:      base, array
+  build-tool-depends: alex:alex
+  default-language:   Haskell2010
+```
+
+```{.haskell example=tool-field variant=wrong file=src/Lexer.x}
+{
+module Lexer (Token (..), lexer) where
+
+import Prelude
+}
+
+%wrapper "basic"
+
+$digit = 0-9
+$alpha = [a-z]
+
+tokens :-
+  $white+  ;
+  $digit+  { \s -> TNum (read s) }
+  $alpha+  { \s -> TWord s }
+  \+       { \_ -> TPlus }
+
+{
+data Token = TNum Int | TWord String | TPlus
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = alexScanTokens
+}
+```
+
+```{.haskell example=tool-field variant=wrong file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Prelude (IO, mapM_, print)
+
+main :: IO ()
+main = mapM_ print (lexer "sum + 42")
+```
+
+The older field `build-tools`, which `cabal-version: 3.0` removed, is read
+the same way.
+```{.cabal example=tool-field variant=legacy file=tokens.cabal fork=fail:Cabal-7107}
+cabal-version: 2.4
+name:          tokens
+version:       0.1
+build-type:    Simple
+
+executable tokens
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer
+  build-depends:    base, array
+  build-tools:      alex
+  default-language: Haskell2010
+```
+
+```{.haskell .hidden example=tool-field variant=legacy file=src/Lexer.x}
+{
+module Lexer (Token (..), lexer) where
+
+import Prelude
+}
+
+%wrapper "basic"
+
+$digit = 0-9
+$alpha = [a-z]
+
+tokens :-
+  $white+  ;
+  $digit+  { \s -> TNum (read s) }
+  $alpha+  { \s -> TWord s }
+  \+       { \_ -> TPlus }
+
+{
+data Token = TNum Int | TWord String | TPlus
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = alexScanTokens
+}
+```
+
+```{.haskell .hidden example=tool-field variant=legacy file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Prelude (IO, mapM_, print)
+
+main :: IO ()
+main = mapM_ print (lexer "sum + 42")
+```
+
+The rewrite deletes the field. cabal-install still runs alex for every
+`.x` file and happy for every `.y` file that a component lists, taking the
+programs from its `--with-alex` and `--with-happy` options, which name the
+fork's tools.
+```{.cabal example=tool-field variant=after file=tokens.cabal fork=ok run=yes}
+cabal-version: 3.0
+name:          tokens
+version:       0.1
+build-type:    Simple
+
+executable tokens
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+```{.haskell .hidden example=tool-field variant=after file=src/Lexer.x}
+{
+module Lexer (Token (..), lexer) where
+
+import Prelude
+}
+
+%wrapper "basic"
+
+$digit = 0-9
+$alpha = [a-z]
+
+tokens :-
+  $white+  ;
+  $digit+  { \s -> TNum (read s) }
+  $alpha+  { \s -> TWord s }
+  \+       { \_ -> TPlus }
+
+{
+data Token = TNum Int | TWord String | TPlus
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = alexScanTokens
+}
+```
+
+```{.haskell .hidden example=tool-field variant=after file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Prelude (IO, mapM_, print)
+
+main :: IO ()
+main = mapM_ print (lexer "sum + 42")
+```
+
+Where a package repository is configured, the solver may satisfy the field
+from it instead, with a tool built from the stock sources, which writes
+modules that the fork rejects ([Alex lexers](alex.md), [Happy
+grammars](happy.md)). Check which alex and happy the build plan names
+(`cabal build --dry-run` lists the packages that it builds) before you
+keep the field.
+
+### Staging with GHC
+
+No GHC option stages this change: the failure is cabal-install's, and it
+depends on where the tools come from, not on the compiler.
+
 ## Extension names in the description
 
 A description names extensions in two fields: `default-extensions`, which

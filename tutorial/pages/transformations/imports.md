@@ -10,6 +10,7 @@ summary: >-
 flags:
   - ImplicitPrelude
   - RebindableSyntax
+  - DataKinds
   - -Wunused-imports
   - -Wdodgy-imports
   - -Wdodgy-exports
@@ -28,6 +29,10 @@ codes:
   - GHC-47854
   - GHC-58481
   - GHC-46537
+  - GHC-54721
+  - GHC-35373
+  - GHC-83865
+  - GHC-56753
 ---
 
 The renamer resolves each name in a module against what the module
@@ -66,6 +71,170 @@ main :: IO ()
 main = print (length "abc")
 ```
 
+### What the list holds
+
+The list names more than the functions that the module calls, and two of
+its forms are easy to miss. A data constructor goes under its type,
+`Bool (True)`; listed on its own, it is an error, `GHC-35373`. A class
+whose instances the module defines goes with the methods that those
+instances define, `Show (show)`: an instance defines only methods that
+are in scope, and the fork reports any other with `GHC-54721`.
+
+```{.haskell example=instance-methods variant=before ghc=ok staging-options="-XRebindableSyntax" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
+module Main (main) where
+
+data Light = Red | Green
+
+instance Show Light where
+  show Red = "red"
+  show Green = "green"
+
+main :: IO ()
+main = print (Red, True)
+```
+
+A list that names the constructor `True` on its own fails at the import,
+before anything else in the module is checked.
+
+```{.haskell example=instance-methods variant=wrong ghc-staged=fail:GHC-35373 fork=fail:GHC-35373}
+module Main (main) where
+
+import Prelude (IO, Show, True, print)
+
+data Light = Red | Green
+
+instance Show Light where
+  show Red = "red"
+  show Green = "green"
+
+main :: IO ()
+main = print (Red, True)
+```
+
+With `True` under its type, the import is valid, and the fork reaches the
+instance, whose method `show` the list leaves out.
+
+```{.haskell example=instance-methods variant=halfway ghc-staged=fail:GHC-54721 fork=fail:GHC-54721}
+module Main (main) where
+
+import Prelude (Bool (True), IO, Show, print)
+
+data Light = Red | Green
+
+instance Show Light where
+  show Red = "red"
+  show Green = "green"
+
+main :: IO ()
+main = print (Red, True)
+```
+
+```{.haskell example=instance-methods variant=after ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (Bool (True), IO, Show (show), print)
+
+data Light = Red | Green
+
+instance Show Light where
+  show Red = "red"
+  show Green = "green"
+
+main :: IO ()
+main = print (Red, True)
+```
+
+A type that the module names goes in the list as well, and a missing one
+is not always reported as a name out of scope. ghc-condensed promotes every
+data constructor to a type (DataKinds is hard-coded on), so where a
+constructor of the same name is in scope, a type's name that the list
+leaves out means the constructor. The fork then reports a kind error,
+`GHC-83865`, at the signature that uses the name.
+
+```{.haskell example=type-or-constructor variant=before ghc=ok staging-options="-XRebindableSyntax" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
+module Main (main) where
+
+data Kind = Number | String
+
+describe :: Kind -> String
+describe Number = "a number"
+describe String = "a string"
+
+main :: IO ()
+main = putStrLn (describe String)
+```
+
+```{.haskell example=type-or-constructor variant=wrong ghc-staged=fail:GHC-83865 fork=fail:GHC-83865}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+data Kind = Number | String
+
+describe :: Kind -> String
+describe Number = "a number"
+describe String = "a string"
+
+main :: IO ()
+main = putStrLn (describe String)
+```
+
+The rewrite is the missing item.
+
+```{.haskell example=type-or-constructor variant=after ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, String, putStrLn)
+
+data Kind = Number | String
+
+describe :: Kind -> String
+describe Number = "a number"
+describe String = "a string"
+
+main :: IO ()
+main = putStrLn (describe String)
+```
+
+Within the declaration of the constructor's own type, as in a field of
+that type, the same omission is reported as `GHC-56753` instead.
+
+```{.haskell example=type-in-own-declaration variant=before ghc=ok staging-options="-XRebindableSyntax" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
+module Main (main) where
+
+data Token = Number Int | String String
+
+describe :: Token -> String
+describe (Number n) = "number " ++ show n
+describe (String s) = "string " ++ s
+
+main :: IO ()
+main = putStrLn (describe (String "abc"))
+```
+
+```{.haskell example=type-in-own-declaration variant=wrong ghc-staged=fail:GHC-56753 fork=fail:GHC-56753}
+module Main (main) where
+
+import Prelude (IO, Int, putStrLn, show, (++))
+
+data Token = Number Int | String String
+
+describe :: Token -> String
+describe (Number n) = "number " ++ show n
+describe (String s) = "string " ++ s
+
+main :: IO ()
+main = putStrLn (describe (String "abc"))
+```
+
+### Staging with GHC
+
+GHC's `-XRebindableSyntax` turns off the implicit import of the Prelude,
+and GHC then rejects each *before* variant of this section with the
+fork's code, `GHC-76037`. The faults of a written list are GHC's errors
+as well, and GHC reports each *wrong* and *halfway* variant with the
+fork's codes.
+
 ## Syntax uses the names in scope
 
 ghc-condensed always applies RebindableSyntax: a piece of syntax that GHC
@@ -88,9 +257,13 @@ reports each missing name with `GHC-76037`, at the syntax that needs it.
 A `let` statement, a string literal or a string pattern, an arithmetic
 sequence (`[1 .. n]`) and a list comprehension need no name beyond those
 that they spell out, and neither does an `if`, unless the module brings a
-function named `ifThenElse` into scope, which the `if` then calls. The
-overloaded syntaxes behave like the table's: under OverloadedStrings, for
-instance, a string literal needs `fromString` in scope.
+function named `ifThenElse` into scope, which the `if` then calls. A whole
+`import Prelude` does so: the fork's Prelude exports an `ifThenElse` that
+chooses as `if` does, so the program's meaning stays. The list that
+`-ddump-minimal-imports` writes for such a module names `ifThenElse`;
+leave it out, since an `if` needs no item of its own. The overloaded
+syntaxes behave like the table's: under OverloadedStrings, for instance,
+a string literal needs `fromString` in scope.
 
 ### Literals
 
