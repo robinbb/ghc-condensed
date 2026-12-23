@@ -185,7 +185,9 @@ To show an example that another page defines, write a fenced div:
   to keep the program's behaviour: GHC's build of the `before` variant and
   the fork's build of the `after` variant must then print the same output.
 - Name the variants `before` and `after`; `wrong` for a tempting rewrite
-  that ghc-condensed rejects too, shown so that it is not made; and a
+  that ghc-condensed rejects too, shown so that it is not made; `changed`
+  for a rewrite that ghc-condensed accepts but that changes what the
+  program does, in an example of its own, since its run differs; and a
   plain word such as `halfway` for an intermediate step. The caption
   capitalises the name.
 - Keep the lines of an example within 76 columns. A long import list

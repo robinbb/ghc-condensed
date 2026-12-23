@@ -187,7 +187,10 @@ main = print (sum (radii [Circle 2, Circle 3]) + corner (Square 4))
 ```
 
 The rewrite writes the selector out as a function that covers every
-constructor, with a call of `error` where the selector failed.
+constructor, with a call of `error` where the selector failed. That call
+raises `ErrorCall`, where the selector raised `RecSelError`; where a
+handler catches the old exception, throw it instead, as [Patterns: Keeping
+the exception](patterns.md#keeping-the-exception) shows for a failed match.
 
 ```{.haskell example=partial-selector variant=after staging-options="-Werror=incomplete-record-selectors" ghc-staged=ok fork=ok run=yes}
 module Main (main) where

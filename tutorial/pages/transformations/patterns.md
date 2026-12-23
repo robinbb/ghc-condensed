@@ -55,10 +55,12 @@ main = print (fromJust' (Just 3))
 
 The rewrite adds the missing case. When the program has a real answer for
 it, that answer is the rewrite. When it has none, the new equation calls
-`error`, which does what the failed match did: the program stops with a
-message. Only the exception differs (`ErrorCall` instead of
-`PatternMatchFail`), which matters only to a program that catches
-`PatternMatchFail`.
+`error`, and the program stops where it stopped before, with the same exit
+status and the same standard output. The exception is not the same:
+`error` raises an `ErrorCall`, where the failed match raised a
+`PatternMatchFail`. The message on standard error changes with it, and a
+handler for `PatternMatchFail` no longer catches the failure ("Keeping the
+exception", below).
 
 ```{.haskell example=incomplete-equation variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
@@ -91,6 +93,86 @@ orZero Nothing = error "orZero: Nothing"
 main :: IO ()
 main = print (orZero (Just 3))
 ```
+
+### Keeping the exception
+
+A program that catches the failed match needs the old exception. In
+ghc-condensed a match raises `PatternMatchFail` only where a `COMPLETE`
+pragma claims more than its patterns cover, but `Control.Exception` still
+exports the type, and the new equation can throw it.
+
+```{.haskell example=caught-match-failure variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Control.Exception (PatternMatchFail (PatternMatchFail), handle)
+import Prelude
+  ( IO, Int, Maybe (Just, Nothing), fromInteger, print, putStrLn, (>>)
+  )
+
+fromJust' :: Maybe Int -> Int
+fromJust' (Just n) = n
+
+main :: IO ()
+main = do
+  print (fromJust' (Just 3))
+  handle
+    (\(PatternMatchFail _) -> putStrLn "no value")
+    (print (fromJust' Nothing))
+```
+
+With `error` in the new equation, the program compiles, but the handler
+no longer catches the failure, and the program stops after its first line.
+
+```{.haskell example=uncaught-error-call variant=changed staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Control.Exception (PatternMatchFail (PatternMatchFail), handle)
+import Prelude
+  ( IO, Int, Maybe (Just, Nothing), error, fromInteger, print, putStrLn
+  , (>>)
+  )
+
+fromJust' :: Maybe Int -> Int
+fromJust' (Just n) = n
+fromJust' Nothing = error "fromJust': Nothing"
+
+main :: IO ()
+main = do
+  print (fromJust' (Just 3))
+  handle
+    (\(PatternMatchFail _) -> putStrLn "no value")
+    (print (fromJust' Nothing))
+```
+
+The rewrite throws `PatternMatchFail` instead, with `throw`, and the
+handler catches it as before.
+
+```{.haskell example=caught-match-failure variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Control.Exception
+  (PatternMatchFail (PatternMatchFail), handle, throw)
+import Prelude
+  ( IO, Int, Maybe (Just, Nothing), fromInteger, print, putStrLn, (>>)
+  )
+
+fromJust' :: Maybe Int -> Int
+fromJust' (Just n) = n
+fromJust' Nothing = throw (PatternMatchFail "fromJust': Nothing")
+
+main :: IO ()
+main = do
+  print (fromJust' (Just 3))
+  handle
+    (\(PatternMatchFail _) -> putStrLn "no value")
+    (print (fromJust' Nothing))
+```
+
+Where nothing catches it, the exception's report on standard error is
+still not the old one: its message is the one that the `throw` gives, and
+its call stack names the place of the `throw`. A failed record selector
+raised `RecSelError`, which `Control.Exception` exports too ([Records:
+Selectors that may fail](records.md#selectors-that-may-fail)).
 
 ### Staging with GHC
 
@@ -280,6 +362,82 @@ main = do
         Just name -> name
         Nothing -> error "no entry for 2"
   putStrLn name
+```
+
+### Staging with GHC
+
+### Several variables
+
+A pattern binding that binds several variables is rewritten the same way:
+the `case` returns them in a tuple, and a pattern binding of the tuple
+takes them apart, which cannot fail. A pattern binding is lazy: its match
+runs when one of its variables is first used, not where the binding
+stands. Here the program prints its first line before it uses `first`,
+and the failed match then stops it.
+
+```{.haskell example=pattern-binding-tuple variant=before ghc=ok staging-options="-Werror=incomplete-uni-patterns -Werror=name-shadowing" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Prelude
+  ( IO, Int, Maybe (Just), String, fromInteger, lookup, putStrLn, (>>)
+  )
+
+table :: [(Int, String)]
+table = [(1, "one"), (2, "two")]
+
+main :: IO ()
+main = do
+  let (Just first, Just third) = (lookup 1 table, lookup 3 table)
+  putStrLn "looking up"
+  putStrLn first
+  putStrLn third
+```
+
+The tuple keeps the point at which the program fails, since the `case`
+too runs only when one of the variables is first used.
+
+```{.haskell example=pattern-binding-tuple variant=after staging-options="-Werror=incomplete-uni-patterns -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( IO, Int, Maybe (Just), String, error, fromInteger, lookup, putStrLn
+  , (>>)
+  )
+
+table :: [(Int, String)]
+table = [(1, "one"), (2, "two")]
+
+main :: IO ()
+main = do
+  let (first, third) = case (lookup 1 table, lookup 3 table) of
+        (Just one, Just three) -> (one, three)
+        _ -> error "no entry for 1 or 3"
+  putStrLn "looking up"
+  putStrLn first
+  putStrLn third
+```
+
+A `case` around the rest of the block does not keep it: the match runs
+at once, and the program stops before it prints anything.
+
+```{.haskell example=eager-case variant=changed staging-options="-Werror=incomplete-uni-patterns -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( IO, Int, Maybe (Just), String, error, fromInteger, lookup, putStrLn
+  , (>>)
+  )
+
+table :: [(Int, String)]
+table = [(1, "one"), (2, "two")]
+
+main :: IO ()
+main = case (lookup 1 table, lookup 3 table) of
+  (Just first, Just third) -> do
+    putStrLn "looking up"
+    putStrLn first
+    putStrLn third
+  _ -> error "no entry for 1 or 3"
 ```
 
 ### Staging with GHC
