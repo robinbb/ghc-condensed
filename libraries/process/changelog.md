@@ -2,6 +2,11 @@
 
 ## 1.6.30.0 *June 2026*
 
+* `createProcess` on POSIX passes the environment and the arguments to the
+  child with constant stack, where it nested one allocation per string: a
+  masked thread (as `createProcess` runs) that overflows its stack limit
+  livelocks, since the runtime defers the overflow without growing the
+  stack, so a program with a small `-K` hung on a large environment.
 * darwin: Allow posix_spawn_file_actions_addchdir to be missing when
   linking against process ([#377](https://github.com/haskell/process/pull/377))
 

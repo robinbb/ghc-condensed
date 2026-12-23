@@ -25,7 +25,8 @@ module System.Process.Posix
 
 import Prelude (fromInteger, negate)
 
-import Data.List (all, elem, foldr, map, (++))
+import Data.List (all, elem, foldr, length, map, (++))
+import Data.Ord (Ord((>=)))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool, otherwise, (||))
 import Data.Function (($))
@@ -111,9 +112,37 @@ translateInternal str
 -- Utils
 
 withCEnvironment :: [(String,String)] -> (Ptr CString  -> IO a) -> IO a
-withCEnvironment envir act =
-  let env' = map (\(name, val) -> name ++ ('=':val)) envir
-  in withMany withFilePath env' (\pEnv -> withArray0 nullPtr pEnv act)
+withCEnvironment envir =
+  withCStringArray0 (map (\(name, val) -> newFilePath (name ++ ('=':val))) envir)
+
+-- | Run an action with a null-terminated array of C strings, each allocated
+-- by one of the given actions and freed afterwards. Unlike nesting one
+-- 'withCString' per string ('withMany'), this uses constant stack in the
+-- number of strings. That matters because 'createProcess' runs masked, and
+-- the runtime defers a stack overflow in a masked thread without growing
+-- its stack, so the thread livelocks: shake's tests, which run with
+-- @-K1K@, hung on an environment of 322 variables.
+withCStringArray0 :: [IO CString] -> (Ptr CString -> IO a) -> IO a
+withCStringArray0 mks act =
+  allocaArray0 count $ \arr ->
+    mask $ \restore -> do
+      let fill !_ [] = return ()
+          fill !i (mk : rest) = do
+            p <- mk `onException` freeBelow arr i
+            pokeElemOff arr i p
+            fill (i + 1) rest
+      fill 0 mks
+      pokeElemOff arr count nullPtr
+      restore (act arr) `finally` freeBelow arr count
+  where
+    count = length mks
+
+-- | Free the first @k@ strings of an array.
+freeBelow :: Ptr CString -> Int -> IO ()
+freeBelow arr k = go 0
+  where
+    go !i | i >= k = return ()
+          | otherwise = peekElemOff arr i >>= free >> go (i + 1)
 
 -- -----------------------------------------------------------------------------
 -- POSIX runProcess with signal handling in the child
@@ -148,10 +177,7 @@ createProcess_Internal fun
    maybeWith withFilePath mb_cwd $ \pWorkDir ->
    maybeWith with mb_child_group $ \pChildGroup ->
    maybeWith with mb_child_user $ \pChildUser ->
-   withFilePath cmd $ \cmdstr ->
-   withMany withCString args $ \argstrs -> do
-   let cstrs = cmdstr : argstrs
-   withArray0 nullPtr cstrs $ \pargs -> do
+   withCStringArray0 (newFilePath cmd : map newCString args) $ \pargs -> do
 
      fdin  <- mbFd fun fd_stdin  mb_stdin
      fdout <- mbFd fun fd_stdout mb_stdout

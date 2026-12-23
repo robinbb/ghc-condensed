@@ -109,18 +109,25 @@ Tests that fail now and did not fail on the fork's first test run (taken as
 the fork point's state), or whose cause is open. Addressed one at a time,
 first; the cabal-testsuite items join its pending repair commit.
 
-- Open (2026-12-20): shake's command test hangs under `check.rb`: no
-  child process, memory doubling to the scope's cap (17.8 GB uncapped),
-  after the fifth "Timed out in 2.00s" of its `-j4` build. 9 of 11 runs
-  through check.rb hung, none of 8 run from a shell with the same cabal
-  commands, environment and order; stdin, the output directory's state,
-  PATH, the nix shell, the preceding basic test and signal dispositions
-  ruled out. It began on 2026-12-19, when hashable, random and
-  unordered-containers moved to the `libraries/` versions (the stale
-  random 1.2.1.3 of that day was not the cause). Next: a heap profile or
-  eventlog of the hung process, or shake's test against the old versions.
-  Run the tiers in a memory scope meanwhile (`systemd-run --user --scope
-  -p MemoryMax=48G -p MemorySwapMax=0`).
+- Fixed (2026-12-22): shake's command test hung
+  under `check.rb` (no child process, memory growing to the scope's cap)
+  from 2026-12-19. Cause, each step measured: `cabal test` gives the test
+  a `<pkg>_datadir` variable for every local package of the project, 162
+  more in the tier-1 project than in shake's closure alone; shake's `env`
+  test passes the whole environment to `process`, whose
+  `withCEnvironment` nested one allocation per variable; shake's suite
+  links `-with-rtsopts=-K1K`, which 322 variables overflow; and the
+  runtime defers a masked thread's stack overflow without growing its
+  stack, so the thread livelocks (GHC 9.14.1 too). Not the cause: the
+  Hadrian-built hashable, random, splitmix and unordered-containers
+  (cabal-built copies hung 3 of 3), cabal 3.18 itself, the environment's
+  size in bytes, base's `nubOrdBy`. Fixed in `process` (constant stack
+  for the environment and the arguments; test ProcessLargeEnvMasked);
+  the upstream reports and the runtime's behaviour are described in
+  `UPSTREAM-process-livelock.md`. Verified: testsuite 11,774 expected
+  passes, nothing unexpected (540 s); tiers 1 to 3 on a fresh dist 784,
+  1,818 and 1,732 s with no unexpected result, shake passing in 32 to
+  34 s.
 - Done (2026-12-16): the tests that need an external site, found by
   running tiers 1 to 3 in a loopback-only network namespace against the
   online run, are gone or not run (the user's choices): cabal-testsuite's

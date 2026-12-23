@@ -52,3 +52,13 @@ test('process011',
 
 test('T8343', [req_process], compile_and_run, [''])
 test('processT251', [omit_ghci, req_process], compile_and_run, [''])
+
+# createProcess with 2000 environment variables and 2000 arguments, masked,
+# under a 1 KB stack limit: process once nested one allocation per string,
+# and the runtime defers a masked thread's stack overflow, so it livelocked.
+test('ProcessLargeEnvMasked',
+     [only_ways(['normal', 'threaded1']),
+      when(opsys('mingw32'), skip),
+      js_skip,
+      req_process],
+     compile_and_run, ['-rtsopts -with-rtsopts=-K1K'])
