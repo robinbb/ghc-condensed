@@ -3917,6 +3917,12 @@ packages:
     Later hunk: happy writes only what a parser uses now (see happy-lib),
     and an unused top-level binding is an error, so src/Parser.y loses its
     dead digit.
+    Later hunk: src/Parser.y.boot, a placeholder no build reads (upstream
+    lists it so that its release recipe can ship the grammar under that
+    name beside a generated Parser.hs), and its extra-source-files entry
+    are gone. The purescript copy loses its Parser.y.boot, the grammar of
+    its checked-in Parser.hs, which the fork's edits had reached only by
+    hand, and with it its build-tool-depends on happy.
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -10423,6 +10429,9 @@ packages:
     (src/Language/PureScript/CST/Parser.y) declares %token.complete, its
     token patterns covering SourceToken, and loses its imports of (<=<),
     foldl', for and sequence, which nothing uses.
+    Later hunk: the private alex-3.5.4.2 copy carries alex's edit (see
+    alex): no src/Parser.y.boot, its checked-in src/Parser.hs the source,
+    and no build-tool-depends on happy.
 
 - name: SafeSemaphore
   version: 0.10.1

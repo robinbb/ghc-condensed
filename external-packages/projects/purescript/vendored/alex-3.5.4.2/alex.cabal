@@ -62,7 +62,6 @@ extra-source-files:
         examples/words.x
         examples/words_monad.x
         examples/words_posn.x
-        src/Parser.y.boot
         src/ghc_hooks.c
         tests/Makefile
         tests/simple.x
@@ -108,7 +107,6 @@ source-repository head
 executable alex
   hs-source-dirs: src
   main-is: Main.hs
-  build-tool-depends: happy:happy
 
   build-depends:
       base >= 4.9 && < 5
