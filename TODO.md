@@ -47,6 +47,22 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 None open.
 
+## Build
+
+- `HAVE_LIBZSTD` is defined twice in stage-0 modules that include the
+  bootstrap's `ghcconfig.h` or `MachDeps.h` (the Cmm lexer and parser): as
+  1 by `CPP-Options: -DHAVE_LIBZSTD` in `compiler/ghc.cabal.in`, since
+  configure found zstd, and as 0 by GHC 9.14.1's own `ghcautoconf.h`,
+  built without it. cpp warns, and GHC prints each warning under an
+  `error:` header: about 54 such lines in every build log that rebuilds
+  stage 0 (recorded since 2026-11-25). Harmless today, since the later 0
+  wins only in modules that do not test the macro (InfoTableProv tests
+  `defined(HAVE_LIBZSTD)`, true either way), but a stage-0 module that
+  tests `#if HAVE_LIBZSTD` after such an include would read 0. Stage 1
+  sees 1 from both sources and warns nothing. Open: drop the cabal
+  definition in favour of the rts header, or pass it only where the
+  bootstrap agrees; and whether GHC should label a cpp warning `error:`.
+
 ## Done
 
 - `-Wterm-variable-capture` landed 2026-12-23 as 8b26e8b590, in `-Wall`
