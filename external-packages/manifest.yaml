@@ -10738,12 +10738,22 @@ packages:
   version: 0.21.0
   tier: 1
   role: root
-  expected: ok
+  expected: flaky
   path: hie-bios
   source:
     git: https://github.com/haskell/hie-bios.git
     tag: release-0.21.0
   tests: true
+  reason: >-
+    bios-tests fails about one run in three (three of seven on 2026-12-23),
+    in two ways. The RTS aborts with "internal error: Compiling re_invalid
+    failed" (simple-bios-shell): initLinker_ in rts/Linker.c guards its
+    regcomp calls with a plain static int, which parallel GHC API sessions
+    in one process probably race on. Or cabal repl cannot start the
+    repl-wrapper script hie-bios has just written ("posix_spawnp: resource
+    busy (Text file busy)", custom cache dir): ETXTBSY while a child forked
+    concurrently still holds the script's write descriptor. Both are in
+    TODO.md
   patched: >-
     the Prelude preamble and the block of rebindable names where a module
     uses them (no implicit Prelude, RebindableSyntax on), unused imports

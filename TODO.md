@@ -10,6 +10,25 @@ first.
   without `base` cannot load the implicitly imported `GHC.Essentials`,
   upstream GHC's behaviour since before the fork point; acceptable unless
   fixed upstream.
+- hie-bios's bios-tests, `expected: flaky` since 2026-12-23 (three
+  failures in seven runs that day), fails in two ways:
+
+  - The RTS aborts with `internal error: Compiling re_invalid failed`
+    (simple-bios-shell). `initLinker_` in `rts/Linker.c` tests and sets
+    `linker_init_done`, a plain `static int`, before its `regcomp` calls,
+    so two GHC API sessions starting at once in one process can both
+    compile into the same `regex_t`, or one can go on before the other has
+    finished. The race is probable, not shown (GHC #13531 and #13607 are
+    related); a `pthread_once` or an atomic guard with the work under a
+    lock would close it, upstream code since before the fork point.
+  - cabal repl cannot start the repl-wrapper script hie-bios has just
+    written (`posix_spawnp: resource busy (Text file busy)`, custom cache
+    dir): ETXTBSY, since a child forked while the script was open for
+    writing still holds the descriptor. hie-bios's own code; a fix writes
+    the script once per content under a temporary name and renames it, or
+    retries the spawn.
+
+  When both are fixed, the manifest row goes back to `expected: ok`.
 
 ## Removals
 
