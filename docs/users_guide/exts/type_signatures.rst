@@ -11,5 +11,4 @@ Type signatures
     named_defaults
     kind_signatures
     scoped_type_variables
-    implicit_parameters
     partial_type_signatures

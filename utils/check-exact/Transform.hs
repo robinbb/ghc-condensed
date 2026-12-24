@@ -516,7 +516,6 @@ balanceCommentsMatch (L l (Match am mctxt pats (GRHSs xg grhss binds)))
 
 pushTrailingComments :: WithWhere -> EpAnnComments -> HsLocalBinds GhcPs -> (Bool, HsLocalBinds GhcPs)
 pushTrailingComments _ _cs b@EmptyLocalBinds{} = (False, b)
-pushTrailingComments _ _cs (HsIPBinds _ _) = error "TODO: pushTrailingComments:HsIPBinds"
 pushTrailingComments w cs lb@(HsValBinds (an,wt) _) = (True, HsValBinds (an',wt) vb)
   where
     decls = hsDeclsLocalBinds lb
@@ -1027,7 +1026,6 @@ replaceDeclsValbinds w b@(HsValBinds a _) new
         oldSpan = spanHsLocaLBinds b
         an = oldWhereAnnotation a w (realSrcSpan oldSpan)
       in (HsValBinds an (ValBinds noExtField (map wrapValBind new)))
-replaceDeclsValbinds _ (HsIPBinds {}) _new    = error "undefined replaceDecls HsIPBinds"
 replaceDeclsValbinds w (EmptyLocalBinds _) new
     = let an = newWhereAnnotation w
       in (HsValBinds an (ValBinds noExtField (map wrapValBind new)))

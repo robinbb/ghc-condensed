@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams #-}
+{-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE Trustworthy #-}
 
@@ -49,6 +49,8 @@ module GHC.Internal.Stack (
   ) where
 
 import GHC.Internal.Base
+import GHC.Internal.Classes.IP ( IP(ip) )
+import GHC.Internal.Magic.Dict ( WithDict(withDict) )
 import GHC.Internal.Show
 import GHC.Internal.Stack.CCS
 import GHC.Internal.Stack.Types
@@ -86,9 +88,9 @@ popCallStack stk = case stk of
 -- @since base-4.9.0.0
 callStack :: HasCallStack => CallStack
 callStack =
-  case ?callStack of
+  case ip @"callStack" of
     EmptyCallStack -> EmptyCallStack
-    _              -> popCallStack ?callStack
+    stk            -> popCallStack stk
 {-# INLINE callStack #-}
 
 -- | Perform some computation without adding new entries to the 'CallStack'.
@@ -100,8 +102,7 @@ withFrozenCallStack :: HasCallStack
 withFrozenCallStack do_this =
   -- we pop the stack before freezing it to remove
   -- withFrozenCallStack's call-site
-  let ?callStack = freezeCallStack (popCallStack callStack)
-  in do_this
+  withDict @HasCallStack (freezeCallStack (popCallStack callStack)) do_this
 
 -- | Explicitly bring the empty call stack into scope.
 --
@@ -117,8 +118,7 @@ withFrozenCallStack do_this =
 withEmptyCallStack :: (HasCallStack => a) -> a
 withEmptyCallStack do_this =
   -- See Note [Warn about defaulted CallStacks]
-  let ?callStack = emptyCallStack
-  in do_this
+  withDict @HasCallStack emptyCallStack do_this
 
 -- prettySrcLoc and prettyCallStack are defined here to avoid hs-boot
 -- files. See Note [Definition of CallStack]

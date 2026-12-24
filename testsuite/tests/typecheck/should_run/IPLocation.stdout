@@ -1,16 +1,16 @@
 
-CallStack (from ImplicitParams):
-  f1, called at IPLocation.hs:43:11 in main:Main
-CallStack (from ImplicitParams):
-  x, called at IPLocation.hs:25:8 in main:Main
-CallStack (from ImplicitParams):
-  x, called at IPLocation.hs:30:8 in main:Main
-  f4, called at IPLocation.hs:45:11 in main:Main
+CallStack (from HasCallStack):
+  f1, called at IPLocation.hs:42:11 in main:Main
+CallStack (from HasCallStack):
+  x, called at IPLocation.hs:23:8 in main:Main
+CallStack (from HasCallStack):
+  x, called at IPLocation.hs:28:8 in main:Main
+  f4, called at IPLocation.hs:44:11 in main:Main
+CallStack (from HasCallStack):
+  f6, called at IPLocation.hs:33:8 in main:Main
+  f6, called at IPLocation.hs:33:8 in main:Main
+  f6, called at IPLocation.hs:33:8 in main:Main
+  f6, called at IPLocation.hs:33:8 in main:Main
+  f6, called at IPLocation.hs:33:8 in main:Main
+  f6, called at IPLocation.hs:45:11 in main:Main
 
-CallStack (from ImplicitParams):
-  f6, called at IPLocation.hs:39:8 in main:Main
-  f6, called at IPLocation.hs:39:8 in main:Main
-  f6, called at IPLocation.hs:39:8 in main:Main
-  f6, called at IPLocation.hs:39:8 in main:Main
-  f6, called at IPLocation.hs:39:8 in main:Main
-  f6, called at IPLocation.hs:47:11 in main:Main

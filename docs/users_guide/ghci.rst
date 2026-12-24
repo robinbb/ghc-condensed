@@ -2032,10 +2032,6 @@ Limitations
    (e.g. main), stop at a breakpoint, and ask for the value of the CAF
    at the prompt again.
 
--  Implicit parameters (see :ref:`implicit-parameters`) are only
-   available at the scope of a breakpoint if there is an explicit type
-   signature.
-
 .. _ghci-invocation:
 
 Invoking GHCi

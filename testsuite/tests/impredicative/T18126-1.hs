@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, TypeApplications, QuantifiedConstraints #-}
+{-# LANGUAGE TypeApplications, QuantifiedConstraints #-}
 
 module Foo where
 
@@ -10,7 +10,7 @@ import Prelude (error)
 import Control.Monad
 import GHC.Stack
 
-wcs :: (?callStack :: CallStack) => ( (?callStack :: CallStack) => a ) -> a
+wcs :: HasCallStack => ( HasCallStack => a ) -> a
 wcs _ = error "urk"
 
 info :: IO ()

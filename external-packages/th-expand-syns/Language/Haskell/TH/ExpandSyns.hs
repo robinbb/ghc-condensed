@@ -97,8 +97,6 @@ warnIfDecIsTypeFamily = go
     go (PatSynD {}) = return ()
     go (PatSynSigD {}) = return ()
 
-    go (ImplicitParamBindD {}) = return ()
-
     go (KiSigD {}) = return ()
 
     go (DefaultD {}) = return ()
@@ -141,7 +139,6 @@ warnTypeFamiliesInType = go
     go WildCardT{} = return ()
     go UnboxedSumT{} = return ()
     go (AppKindT t k)       = go t >> go k
-    go (ImplicitParamT _ t) = go t
     go (ForallVisT tvbs body) = do
       mapM_ (go . tvKind) tvbs
       go body

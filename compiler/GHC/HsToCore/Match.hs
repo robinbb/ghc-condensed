@@ -1141,9 +1141,6 @@ viewLExprEq (e1,_) (e2,_) = lexp e1 e2
     exp' (XExpr (ExpandedThingTc (HSE _ x))) (XExpr (ExpandedThingTc (HSE _ x')))
       = lexp x x'
     exp' (HsVar _ i) (HsVar _ i') = i == i'
-    exp' (HsIPVar _ i) (HsIPVar _ i') =
-      -- the instance for IPName derives using the id, so follow the HsVar case
-      i == i'
     exp' (XExpr (ConLikeTc c)) (XExpr (ConLikeTc c')) = c == c'
     exp' (HsOverLit _ l) (HsOverLit _ l') =
         -- Overloaded lits are equal if they have the same type

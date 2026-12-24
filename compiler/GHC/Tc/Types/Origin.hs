@@ -47,7 +47,7 @@ import GHC.Tc.Types.ErrCtxt
 
 import GHC.Hs
 
-import GHC.Builtin.KnownKeys( getFieldClassOpKey )
+import GHC.Builtin.KnownKeys( getFieldClassOpKey, ipClassOpKey )
 
 import GHC.Core.DataCon
 import GHC.Core.ConLike
@@ -157,8 +157,6 @@ data SkolemInfoAnon
              -- The pattern MkT x will allocate an existential type
              -- variable for 'a'.
 
-  | IPSkol [HsIPName]   -- Binding site of an implicit parameter
-
   | RuleSkol RuleName   -- The LHS of a RULE
   | SpecESkol Name      -- A SPECIALISE pragma
 
@@ -213,8 +211,6 @@ pprSkolInfo :: SkolemInfoAnon -> SDoc
 pprSkolInfo (SigSkol cx ty _) = pprSigSkolInfo cx ty
 pprSkolInfo (SigTypeSkol cx)  = pprUserTypeCtxt cx
 pprSkolInfo (ForAllSkol tvs)  = text "an explicit forall" <+> ppr tvs
-pprSkolInfo (IPSkol ips)      = text "the implicit-parameter binding" <> plural ips <+> text "for"
-                                 <+> pprWithCommas ppr ips
 pprSkolInfo (DerivSkol pred')  = text "the deriving clause for" <+> quotes (ppr pred')
 pprSkolInfo (InstSkol IsClsInst sz) = vcat [ text "the instance declaration"
                                            , whenPprDebug (braces (ppr sz)) ]
@@ -398,13 +394,13 @@ data CtOrigin
       TcType TcType             -- lhs and rhs types
       CtOrigin                  -- CtOrigin of the original type equality
 
-  | IPOccOrigin  HsIPName       -- Occurrence of an implicit parameter
   | PushedCallStackOrigin FastString
       -- ^ The Wanted CallStack emitted by plan PUSH (see Note [Overview of
       -- implicit CallStacks] in GHC.Tc.Types.Evidence) when a call site for the
-      -- named function is pushed onto the call stack. Solved like
-      -- 'IPOccOrigin', but retains the function name so that
-      -- @-Wdefaulted-callstack@ can report which call had its stack defaulted.
+      -- named function is pushed onto the call stack. Solved like an
+      -- occurrence of the IP class's method 'ip', but retains the function name
+      -- so that @-Wdefaulted-callstack@ can report which call had its stack
+      -- defaulted.
       -- See Note [Warn about defaulted CallStacks] in GHC.Tc.Solver.Dict.
   | OverLabelOrigin FastString  -- Occurrence of an overloaded label
 
@@ -575,7 +571,6 @@ lexprCtOrigin (L _ e) = exprCtOrigin e
 exprCtOrigin :: HsExpr GhcRn -> CtOrigin
 exprCtOrigin (HsVar _ (L _ (WithUserRdr _ name))) = OccurrenceOf name
 exprCtOrigin (HsOverLabel _ l)  = OverLabelOrigin (mkFastStringShortText l)
-exprCtOrigin (HsIPVar _ ip)       = IPOccOrigin ip
 exprCtOrigin (HsOverLit _ lit)    = LiteralOrigin lit
 exprCtOrigin (HsLit {})           = Shouldn'tHappenOrigin "concrete literal"
 exprCtOrigin (HsLam _ _ ms)       = matchesCtOrigin ms
@@ -765,7 +760,6 @@ pprCtOriginBriefly = ppr_br  -- ppr_br is a local function with a short name!
 ppr_br :: CtOrigin -> SDoc
 ppr_br (OccurrenceOf name)   = hsep [text "a use of", quotes (ppr name)]
 ppr_br (OccurrenceOfRecSel name) = hsep [text "a use of", quotes (ppr name)]
-ppr_br (IPOccOrigin name)    = hsep [text "a use of implicit parameter", quotes (ppr name)]
 ppr_br (PushedCallStackOrigin fs) = hsep [text "a use of", quotes (ftext fs)]
 ppr_br (OverLabelOrigin l)   = hsep [text "the overloaded label"
                                     ,quotes (char '#' <> ppr l)]
@@ -870,7 +864,6 @@ foldMapCtOrigin f = go
         OccurrenceOfRecSel {} -> f orig
         SpecPragOrigin {} -> f orig
         TypeEqOrigin {}-> f orig
-        IPOccOrigin {} -> f orig
         PushedCallStackOrigin {} -> f orig
         OverLabelOrigin {} -> f orig
         LiteralOrigin {} -> f orig
@@ -946,9 +939,12 @@ isPushCallStackOrigin_maybe :: CtOrigin -> Maybe FastString
 -- See Note [Overview of implicit CallStacks] esp (CS1) in GHC.Tc.Types.Evidence
 isPushCallStackOrigin_maybe (GivenOrigin {})   = Nothing
 isPushCallStackOrigin_maybe (GivenSCOrigin {}) = Nothing
-isPushCallStackOrigin_maybe (IPOccOrigin {})   = Nothing
 isPushCallStackOrigin_maybe (PushedCallStackOrigin {}) = Nothing
-isPushCallStackOrigin_maybe (OccurrenceOf fun) = Just (occNameFS (getOccName fun))
+isPushCallStackOrigin_maybe (OccurrenceOf fun)
+  | fun `hasKey` ipClassOpKey                  = Nothing
+    -- (ip @"callStack") reads the given stack: see (CS8) in
+    -- Note [Overview of implicit CallStacks] in GHC.Tc.Types.Evidence
+  | otherwise                                  = Just (occNameFS (getOccName fun))
 isPushCallStackOrigin_maybe orig               = Just orig_fs
   -- This fall-through case is important to deal with call stacks
   --      that arise from rebindable syntax (#19919)

@@ -106,7 +106,6 @@ extensionName = \case
   LangExt.TemplateHaskell -> "TemplateHaskell"
   LangExt.TemplateHaskellQuotes -> "TemplateHaskellQuotes"    -- subset of TH supported by stage1, no splice
   LangExt.QuasiQuotes -> "QuasiQuotes"
-  LangExt.ImplicitParams -> "ImplicitParams"
   LangExt.AllowAmbiguousTypes -> "AllowAmbiguousTypes"
   LangExt.UnboxedTuples -> "UnboxedTuples"
   LangExt.UnboxedSums -> "UnboxedSums"
@@ -244,7 +243,6 @@ glasgowExtsFlags = [
            , LangExt.ForeignFunctionInterface
            , LangExt.FunctionalDependencies
            , LangExt.GeneralizedNewtypeDeriving
-           , LangExt.ImplicitParams
            , LangExt.LiberalTypeSynonyms
            , LangExt.MagicHash
            , LangExt.PatternGuards

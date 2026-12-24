@@ -42,7 +42,7 @@ toExtension e = case e of
   Exts.ExistentialQuantification  -> Nothing
   Exts.ScopedTypeVariables        -> Nothing
   Exts.PatternSignatures          -> Nothing
-  Exts.ImplicitParams             -> Just TH.ImplicitParams
+  Exts.ImplicitParams             -> Nothing
   Exts.FlexibleContexts           -> Nothing
   Exts.FlexibleInstances          -> Nothing
   Exts.EmptyDataDecls             -> Just TH.EmptyDataDecls
@@ -168,7 +168,6 @@ fromExtension e = case e of
   TH.TemplateHaskell                   -> Just Exts.TemplateHaskell
   TH.TemplateHaskellQuotes             -> Nothing
   TH.QuasiQuotes                       -> Just Exts.QuasiQuotes
-  TH.ImplicitParams                    -> Just Exts.ImplicitParams
   TH.AllowAmbiguousTypes               -> Nothing
   TH.UnboxedTuples                     -> Just Exts.UnboxedTuples
   TH.UnboxedSums                       -> Just Exts.UnboxedSums

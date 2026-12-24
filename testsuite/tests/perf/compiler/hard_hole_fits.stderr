@@ -26,307 +26,297 @@ hard_hole_fits.hs:20:35: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
           (bound at hard_hole_fits.hs:20:21)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:21:29: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
-    • Found hole: _ :: Int
-    • In an equation for ‘testMe’: testMe (HsIPVar _xv _hin) = _
-    • Relevant bindings include
-        _hin :: Language.Haskell.Syntax.Type.HsIPName
-          (bound at hard_hole_fits.hs:21:21)
-        _xv :: Language.Haskell.Syntax.Extension.XIPVar GhcPs
-          (bound at hard_hole_fits.hs:21:17)
-        testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
-
-hard_hole_fits.hs:22:33: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:21:33: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsOverLit _xole _hol) = _
     • Relevant bindings include
         _hol :: Language.Haskell.Syntax.Lit.HsOverLit GhcPs
-          (bound at hard_hole_fits.hs:22:25)
+          (bound at hard_hole_fits.hs:21:25)
         _xole :: Language.Haskell.Syntax.Extension.XOverLitE GhcPs
-          (bound at hard_hole_fits.hs:22:19)
+          (bound at hard_hole_fits.hs:21:19)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:23:27: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:22:27: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsLit _xle _hl) = _
     • Relevant bindings include
         _hl :: Language.Haskell.Syntax.Lit.HsLit GhcPs
-          (bound at hard_hole_fits.hs:23:20)
+          (bound at hard_hole_fits.hs:22:20)
         _xle :: Language.Haskell.Syntax.Extension.XLitE GhcPs
-          (bound at hard_hole_fits.hs:23:15)
+          (bound at hard_hole_fits.hs:22:15)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:24:39: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:23:39: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’:
           testMe (HsLam _xlc _lc_variant _mg) = _
     • Relevant bindings include
         _mg :: MatchGroup GhcPs (LHsExpr GhcPs)
-          (bound at hard_hole_fits.hs:24:32)
-        _lc_variant :: HsLamVariant (bound at hard_hole_fits.hs:24:20)
+          (bound at hard_hole_fits.hs:23:32)
+        _lc_variant :: HsLamVariant (bound at hard_hole_fits.hs:23:20)
         _xlc :: Language.Haskell.Syntax.Extension.XLam GhcPs
-          (bound at hard_hole_fits.hs:24:15)
+          (bound at hard_hole_fits.hs:23:15)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:25:31: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:24:31: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsApp _xa _gl _gl') = _
     • Relevant bindings include
-        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:25:23)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:25:19)
+        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:24:23)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:24:19)
         _xa :: Language.Haskell.Syntax.Extension.XApp GhcPs
-          (bound at hard_hole_fits.hs:25:15)
+          (bound at hard_hole_fits.hs:24:15)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:26:38: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:25:38: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’:
           testMe (HsAppType _xate _gl _hwcb) = _
     • Relevant bindings include
         _hwcb :: Language.Haskell.Syntax.Type.LHsWcType
                    (Language.Haskell.Syntax.Extension.NoGhcTc GhcPs)
-          (bound at hard_hole_fits.hs:26:29)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:26:25)
+          (bound at hard_hole_fits.hs:25:29)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:25:25)
         _xate :: Language.Haskell.Syntax.Extension.XAppTypeE GhcPs
-          (bound at hard_hole_fits.hs:26:19)
+          (bound at hard_hole_fits.hs:25:19)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:27:37: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:26:37: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’:
           testMe (OpApp _xoa _gl _gl' _gl2) = _
     • Relevant bindings include
-        _gl2 :: LHsExpr GhcPs (bound at hard_hole_fits.hs:27:29)
-        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:27:24)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:27:20)
+        _gl2 :: LHsExpr GhcPs (bound at hard_hole_fits.hs:26:29)
+        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:26:24)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:26:20)
         _xoa :: Language.Haskell.Syntax.Extension.XOpApp GhcPs
-          (bound at hard_hole_fits.hs:27:15)
+          (bound at hard_hole_fits.hs:26:15)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:28:32: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:27:32: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (NegApp _xna _gl _se) = _
     • Relevant bindings include
-        _se :: SyntaxExpr GhcPs (bound at hard_hole_fits.hs:28:25)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:28:21)
+        _se :: SyntaxExpr GhcPs (bound at hard_hole_fits.hs:27:25)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:27:21)
         _xna :: Language.Haskell.Syntax.Extension.XNegApp GhcPs
-          (bound at hard_hole_fits.hs:28:16)
+          (bound at hard_hole_fits.hs:27:16)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:29:26: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:28:26: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsPar _xp _ab) = _
     • Relevant bindings include
-        _ab :: LHsExpr GhcPs (bound at hard_hole_fits.hs:29:19)
+        _ab :: LHsExpr GhcPs (bound at hard_hole_fits.hs:28:19)
         _xp :: Language.Haskell.Syntax.Extension.XPar GhcPs
-          (bound at hard_hole_fits.hs:29:15)
+          (bound at hard_hole_fits.hs:28:15)
+        testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
+
+hard_hole_fits.hs:29:35: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+    • Found hole: _ :: Int
+    • In an equation for ‘testMe’: testMe (SectionL _xsl _gl _gl') = _
+    • Relevant bindings include
+        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:29:27)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:29:23)
+        _xsl :: Language.Haskell.Syntax.Extension.XSectionL GhcPs
+          (bound at hard_hole_fits.hs:29:18)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
 hard_hole_fits.hs:30:35: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
-    • In an equation for ‘testMe’: testMe (SectionL _xsl _gl _gl') = _
+    • In an equation for ‘testMe’: testMe (SectionR _xsr _gl _gl') = _
     • Relevant bindings include
         _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:30:27)
         _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:30:23)
-        _xsl :: Language.Haskell.Syntax.Extension.XSectionL GhcPs
+        _xsr :: Language.Haskell.Syntax.Extension.XSectionR GhcPs
           (bound at hard_hole_fits.hs:30:18)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:31:35: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
-    • Found hole: _ :: Int
-    • In an equation for ‘testMe’: testMe (SectionR _xsr _gl _gl') = _
-    • Relevant bindings include
-        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:31:27)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:31:23)
-        _xsr :: Language.Haskell.Syntax.Extension.XSectionR GhcPs
-          (bound at hard_hole_fits.hs:31:18)
-        testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
-
-hard_hole_fits.hs:32:41: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:31:41: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’:
           testMe (ExplicitTuple _xet _gls _box) = _
     • Relevant bindings include
         _box :: Language.Haskell.Syntax.Basic.Boxity
-          (bound at hard_hole_fits.hs:32:33)
-        _gls :: [HsTupArg GhcPs] (bound at hard_hole_fits.hs:32:28)
+          (bound at hard_hole_fits.hs:31:33)
+        _gls :: [HsTupArg GhcPs] (bound at hard_hole_fits.hs:31:28)
         _xet :: Language.Haskell.Syntax.Extension.XExplicitTuple GhcPs
-          (bound at hard_hole_fits.hs:32:23)
+          (bound at hard_hole_fits.hs:31:23)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:33:39: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:32:39: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’:
           testMe (ExplicitSum _xes _n _i _gl) = _
     • Relevant bindings include
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:33:32)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:32:32)
         _i :: Language.Haskell.Syntax.Basic.SumWidth
-          (bound at hard_hole_fits.hs:33:29)
+          (bound at hard_hole_fits.hs:32:29)
         _n :: Language.Haskell.Syntax.Basic.ConTag
-          (bound at hard_hole_fits.hs:33:26)
+          (bound at hard_hole_fits.hs:32:26)
         _xes :: Language.Haskell.Syntax.Extension.XExplicitSum GhcPs
-          (bound at hard_hole_fits.hs:33:21)
+          (bound at hard_hole_fits.hs:32:21)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
       Valid hole fits include
         _i :: Language.Haskell.Syntax.Basic.SumWidth
-          (bound at hard_hole_fits.hs:33:29)
+          (bound at hard_hole_fits.hs:32:29)
         _n :: Language.Haskell.Syntax.Basic.ConTag
-          (bound at hard_hole_fits.hs:33:26)
+          (bound at hard_hole_fits.hs:32:26)
 
-hard_hole_fits.hs:34:31: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:33:31: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsCase _xc _gl _mg) = _
     • Relevant bindings include
         _mg :: MatchGroup GhcPs (LHsExpr GhcPs)
-          (bound at hard_hole_fits.hs:34:24)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:34:20)
+          (bound at hard_hole_fits.hs:33:24)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:33:20)
         _xc :: Language.Haskell.Syntax.Extension.XCase GhcPs
-          (bound at hard_hole_fits.hs:34:16)
+          (bound at hard_hole_fits.hs:33:16)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:35:37: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:34:37: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsIf _xi _m_se _gl _gl') = _
     • Relevant bindings include
-        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:35:28)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:35:24)
-        _m_se :: LHsExpr GhcPs (bound at hard_hole_fits.hs:35:18)
+        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:34:28)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:34:24)
+        _m_se :: LHsExpr GhcPs (bound at hard_hole_fits.hs:34:18)
         _xi :: Language.Haskell.Syntax.Extension.XIf GhcPs
-          (bound at hard_hole_fits.hs:35:14)
+          (bound at hard_hole_fits.hs:34:14)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:36:32: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:35:32: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsMultiIf _xmi _gls) = _
     • Relevant bindings include
         _gls :: GHC.Internal.Base.NonEmpty (LGRHS GhcPs (LHsExpr GhcPs))
-          (bound at hard_hole_fits.hs:36:24)
+          (bound at hard_hole_fits.hs:35:24)
         _xmi :: Language.Haskell.Syntax.Extension.XMultiIf GhcPs
-          (bound at hard_hole_fits.hs:36:19)
+          (bound at hard_hole_fits.hs:35:19)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:37:31: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:36:31: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsLet _xl _gl _gl') = _
     • Relevant bindings include
-        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:37:23)
+        _gl' :: LHsExpr GhcPs (bound at hard_hole_fits.hs:36:23)
         _gl :: Language.Haskell.Syntax.Binds.HsLocalBinds GhcPs
-          (bound at hard_hole_fits.hs:37:19)
+          (bound at hard_hole_fits.hs:36:19)
         _xl :: Language.Haskell.Syntax.Extension.XLet GhcPs
-          (bound at hard_hole_fits.hs:37:15)
+          (bound at hard_hole_fits.hs:36:15)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:38:30: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:37:30: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsDo _xd _hsc _gl) = _
     • Relevant bindings include
         _gl :: Language.Haskell.Syntax.Extension.XRec
                  GhcPs [ExprLStmt GhcPs]
-          (bound at hard_hole_fits.hs:38:23)
-        _hsc :: HsDoFlavour (bound at hard_hole_fits.hs:38:18)
+          (bound at hard_hole_fits.hs:37:23)
+        _hsc :: HsDoFlavour (bound at hard_hole_fits.hs:37:18)
         _xd :: Language.Haskell.Syntax.Extension.XDo GhcPs
-          (bound at hard_hole_fits.hs:38:14)
+          (bound at hard_hole_fits.hs:37:14)
+        testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
+
+hard_hole_fits.hs:38:36: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+    • Found hole: _ :: Int
+    • In an equation for ‘testMe’: testMe (ExplicitList _xel _m_se) = _
+    • Relevant bindings include
+        _m_se :: [LHsExpr GhcPs] (bound at hard_hole_fits.hs:38:27)
+        _xel :: Language.Haskell.Syntax.Extension.XExplicitList GhcPs
+          (bound at hard_hole_fits.hs:38:22)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
 hard_hole_fits.hs:39:36: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
-    • In an equation for ‘testMe’: testMe (ExplicitList _xel _m_se) = _
+    • In an equation for ‘testMe’: testMe (RecordCon _xrc _gl _hrf) = _
     • Relevant bindings include
-        _m_se :: [LHsExpr GhcPs] (bound at hard_hole_fits.hs:39:27)
-        _xel :: Language.Haskell.Syntax.Extension.XExplicitList GhcPs
-          (bound at hard_hole_fits.hs:39:22)
+        _hrf :: HsRecordBinds GhcPs (bound at hard_hole_fits.hs:39:28)
+        _gl :: Language.Haskell.Syntax.Extension.XRec
+                 GhcPs (Language.Haskell.Syntax.Pat.ConLikeP GhcPs)
+          (bound at hard_hole_fits.hs:39:24)
+        _xrc :: Language.Haskell.Syntax.Extension.XRecordCon GhcPs
+          (bound at hard_hole_fits.hs:39:19)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
 hard_hole_fits.hs:40:36: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
-    • In an equation for ‘testMe’: testMe (RecordCon _xrc _gl _hrf) = _
+    • In an equation for ‘testMe’: testMe (RecordUpd _xru _gl _gls) = _
     • Relevant bindings include
-        _hrf :: HsRecordBinds GhcPs (bound at hard_hole_fits.hs:40:28)
-        _gl :: Language.Haskell.Syntax.Extension.XRec
-                 GhcPs (Language.Haskell.Syntax.Pat.ConLikeP GhcPs)
-          (bound at hard_hole_fits.hs:40:24)
-        _xrc :: Language.Haskell.Syntax.Extension.XRecordCon GhcPs
+        _gls :: LHsRecUpdFields GhcPs (bound at hard_hole_fits.hs:40:28)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:40:24)
+        _xru :: Language.Haskell.Syntax.Extension.XRecordUpd GhcPs
           (bound at hard_hole_fits.hs:40:19)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:41:36: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
-    • Found hole: _ :: Int
-    • In an equation for ‘testMe’: testMe (RecordUpd _xru _gl _gls) = _
-    • Relevant bindings include
-        _gls :: LHsRecUpdFields GhcPs (bound at hard_hole_fits.hs:41:28)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:41:24)
-        _xru :: Language.Haskell.Syntax.Extension.XRecordUpd GhcPs
-          (bound at hard_hole_fits.hs:41:19)
-        testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
-
-hard_hole_fits.hs:42:43: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:41:43: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’:
           testMe (ExprWithTySig _xewts _gl _hwcb) = _
     • Relevant bindings include
         _hwcb :: Language.Haskell.Syntax.Type.LHsSigWcType
                    (Language.Haskell.Syntax.Extension.NoGhcTc GhcPs)
-          (bound at hard_hole_fits.hs:42:34)
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:42:30)
+          (bound at hard_hole_fits.hs:41:34)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:41:30)
         _xewts :: Language.Haskell.Syntax.Extension.XExprWithTySig GhcPs
-          (bound at hard_hole_fits.hs:42:23)
+          (bound at hard_hole_fits.hs:41:23)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:43:37: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:42:37: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’:
           testMe (ArithSeq _xas _m_se _asi) = _
     • Relevant bindings include
-        _asi :: ArithSeqInfo GhcPs (bound at hard_hole_fits.hs:43:29)
+        _asi :: ArithSeqInfo GhcPs (bound at hard_hole_fits.hs:42:29)
         _m_se :: GHC.Internal.Maybe.Maybe (SyntaxExpr GhcPs)
-          (bound at hard_hole_fits.hs:43:23)
+          (bound at hard_hole_fits.hs:42:23)
         _xas :: Language.Haskell.Syntax.Extension.XArithSeq GhcPs
-          (bound at hard_hole_fits.hs:43:18)
+          (bound at hard_hole_fits.hs:42:18)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:44:35: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:43:35: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsTypedBracket _xb _hb) = _
     • Relevant bindings include
-        _hb :: LHsExpr GhcPs (bound at hard_hole_fits.hs:44:28)
+        _hb :: LHsExpr GhcPs (bound at hard_hole_fits.hs:43:28)
         _xb :: Language.Haskell.Syntax.Extension.XTypedBracket GhcPs
-          (bound at hard_hole_fits.hs:44:24)
+          (bound at hard_hole_fits.hs:43:24)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:45:37: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:44:37: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’:
           testMe (HsUntypedBracket _xb _hb) = _
     • Relevant bindings include
-        _hb :: HsQuote GhcPs (bound at hard_hole_fits.hs:45:30)
+        _hb :: HsQuote GhcPs (bound at hard_hole_fits.hs:44:30)
         _xb :: Language.Haskell.Syntax.Extension.XUntypedBracket GhcPs
-          (bound at hard_hole_fits.hs:45:26)
+          (bound at hard_hole_fits.hs:44:26)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:46:34: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:45:34: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsTypedSplice _xs _hs) = _
     • Relevant bindings include
-        _hs :: HsTypedSplice GhcPs (bound at hard_hole_fits.hs:46:27)
+        _hs :: HsTypedSplice GhcPs (bound at hard_hole_fits.hs:45:27)
         _xs :: Language.Haskell.Syntax.Extension.XTypedSplice GhcPs
-          (bound at hard_hole_fits.hs:46:23)
+          (bound at hard_hole_fits.hs:45:23)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:47:36: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:46:36: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsUntypedSplice _xs _hs) = _
     • Relevant bindings include
-        _hs :: HsUntypedSplice GhcPs (bound at hard_hole_fits.hs:47:29)
+        _hs :: HsUntypedSplice GhcPs (bound at hard_hole_fits.hs:46:29)
         _xs :: Language.Haskell.Syntax.Extension.XUntypedSplice GhcPs
-          (bound at hard_hole_fits.hs:47:25)
+          (bound at hard_hole_fits.hs:46:25)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 
-hard_hole_fits.hs:48:29: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+hard_hole_fits.hs:47:29: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘testMe’: testMe (HsStatic _xs _gl) = _
     • Relevant bindings include
-        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:48:22)
+        _gl :: LHsExpr GhcPs (bound at hard_hole_fits.hs:47:22)
         _xs :: Language.Haskell.Syntax.Extension.XStatic GhcPs
-          (bound at hard_hole_fits.hs:48:18)
+          (bound at hard_hole_fits.hs:47:18)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:18:1)
 

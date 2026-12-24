@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ImplicitParams #-}
 
 {-# LANGUAGE ConstraintKinds #-}
 #define HasCallStack_ HasCallStack =>

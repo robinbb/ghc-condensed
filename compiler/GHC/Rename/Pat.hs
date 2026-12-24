@@ -1342,10 +1342,6 @@ rn_ty_pat (HsParTy an ty) = do
   ty' <- rn_lty_pat ty
   pure (HsParTy an ty')
 
-rn_ty_pat (HsIParamTy an n ty) = do
-  ty' <- rn_lty_pat ty
-  pure (HsIParamTy an n ty')
-
 rn_ty_pat (HsDocTy an ty haddock_doc) = do
   ty' <- rn_lty_pat ty
   haddock_doc' <- liftRn $ rnLHsDoc haddock_doc

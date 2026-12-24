@@ -820,7 +820,6 @@ class ( HiePass (NoGhcTcPass p)
       , Data (HsLocalBinds (GhcPass p))
       , Data (FieldOcc (GhcPass p))
       , Data (HsTupArg (GhcPass p))
-      , Data (IPBind (GhcPass p))
       , Data (HsModifier (GhcPass p))
       , ToHie (Context (Located (IdGhcP p)))
       , ToHie (Context (Located (IdOccGhcP p)))
@@ -1195,7 +1194,6 @@ instance HiePass p => ToHie (LocatedA (HsExpr (GhcPass p))) where
              -- Patch up var location since typechecker removes it
         ]
       HsOverLabel {} -> []
-      HsIPVar _ _ -> []
       HsOverLit _ o ->
         [ toHie (L mspan o)
         ]
@@ -1410,16 +1408,6 @@ instance ( ToHie (LocatedA (body (GhcPass p)))
 instance HiePass p => ToHie (RScoped (HsLocalBinds (GhcPass p))) where
   toHie (RS scope binds) = concatM $ makeNode binds (spanHsLocaLBinds binds) : case binds of
       EmptyLocalBinds _ -> []
-      HsIPBinds _ ipbinds -> case ipbinds of
-        IPBinds evbinds xs -> let sc = combineScopes scope $ scopeHsLocaLBinds binds
-                                  sp :: SrcSpanAnnA
-                                  sp = noAnnSrcSpan $ spanHsLocaLBinds binds in
-          [
-            case hiePass @p of
-              HieTc -> toHie $ EvBindContext sc (getRealSpan $ locA sp) $ L sp evbinds
-              HieRn -> pure []
-          , toHie $ map (RS sc) xs
-          ]
       HsValBinds _ valBinds ->
         [
           toHie $ RS (combineScopes scope (scopeHsLocaLBinds binds))
@@ -1440,17 +1428,7 @@ scopeHsLocaLBinds (HsValBinds _ (XValBindsLR (HsVBG grps sigs)))
     sigsScope :: [Scope]
     sigsScope = map (mkScope . getLocA) sigs
 
-scopeHsLocaLBinds (HsIPBinds _ (IPBinds _ bs))
-  = foldr combineScopes NoScope (map (mkScope . getLoc) bs)
 scopeHsLocaLBinds (EmptyLocalBinds _) = NoScope
-
-instance HiePass p => ToHie (RScoped (LocatedA (IPBind (GhcPass p)))) where
-  toHie (RS scope (L sp bind@(IPBind v _ expr))) = concatM $ makeNodeA bind sp : case hiePass @p of
-    HieRn -> [toHie expr]
-    HieTc -> [ toHie $ C (EvidenceVarBind EvImplicitBind scope (getRealSpanA sp))
-                       $ L sp v
-             , toHie expr
-             ]
 
 instance HiePass p => ToHie (RScoped (HsValBindsLR (GhcPass p) (GhcPass p))) where
   toHie (RS sc v) = concatM $ case v of
@@ -1861,10 +1839,6 @@ instance ToHie (LocatedA (HsType GhcRn)) where
       HsParTy _ a ->
         [ toHie a
         ]
-      HsIParamTy _ ip ty ->
-        [ toHie ip
-        , toHie ty
-        ]
       HsKindSig _ a b ->
         [ toHie a
         , toHie b
@@ -1998,9 +1972,6 @@ instance (HiePass p, Data (IdGhcP p))
       Parens _ f ->
         [ toHie f
         ]
-
-instance ToHie (LocatedAn NoEpAnns HsIPName) where
-  toHie (L span' e) = makeNodeA e span'
 
 instance (HiePass p) => ToHie (LocatedA (HsUntypedSplice (GhcPass p))) where
   toHie (L span' sp) = concatM $ makeNodeA sp span' : case sp of

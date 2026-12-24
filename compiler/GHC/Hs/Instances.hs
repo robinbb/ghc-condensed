@@ -105,16 +105,6 @@ deriving instance Data (PatSynBind GhcPs GhcRn)
 deriving instance Data (PatSynBind GhcRn GhcRn)
 deriving instance Data (PatSynBind GhcTc GhcTc)
 
--- deriving instance (DataIdLR p p)   => Data (HsIPBinds p)
-deriving instance Data (HsIPBinds GhcPs)
-deriving instance Data (HsIPBinds GhcRn)
-deriving instance Data (HsIPBinds GhcTc)
-
--- deriving instance (DataIdLR p p)   => Data (IPBind p)
-deriving instance Data (IPBind GhcPs)
-deriving instance Data (IPBind GhcRn)
-deriving instance Data (IPBind GhcTc)
-
 -- deriving instance (DataIdLR p p)   => Data (Sig p)
 deriving instance Data (Sig GhcPs)
 deriving instance Data (Sig GhcRn)

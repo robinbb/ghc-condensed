@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ImplicitParams #-}
 -- | Unlifted "Control.Exception", with extra async exception safety
 -- and more helper functions.
 --
@@ -115,7 +114,7 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified Control.Exception.Safe as ESafe
 import Control.Exception.Safe (Handler(..))
 
-import GHC.Stack (prettySrcLoc)
+import GHC.Stack (prettySrcLoc, callStack)
 import GHC.Stack.Types (HasCallStack, CallStack, getCallStack)
 
 -- | Catch a synchronous (but not asynchronous) exception and recover from it.
@@ -530,14 +529,14 @@ uninterruptibleMask_ f = withRunInIO $ \run -> EUnsafe.uninterruptibleMask_ (run
 --
 -- @since 0.1.0.0
 throwString :: (MonadIO m, HasCallStack) => String -> m a
-throwString s = throwIO (StringException s ?callStack)
+throwString s = throwIO (StringException s callStack)
 
 -- | Smart constructor for a 'StringException' that deals with the
 -- call stack.
 --
 -- @since 0.1.0.0
 stringException :: HasCallStack => String -> StringException
-stringException s = StringException s ?callStack
+stringException s = StringException s callStack
 
 -- | Exception type thrown by 'throwString'.
 --

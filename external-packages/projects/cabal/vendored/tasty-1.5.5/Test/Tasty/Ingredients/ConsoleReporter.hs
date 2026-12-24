@@ -1,5 +1,5 @@
 -- vim:fdm=marker
-{-# LANGUAGE BangPatterns, ImplicitParams, CApiFFI #-}
+{-# LANGUAGE BangPatterns, CApiFFI #-}
 -- | Console reporter ingredient.
 --
 -- @since 0.11.3
@@ -153,11 +153,11 @@ approxMaxResultShortDescriptionWidth :: Int
 approxMaxResultShortDescriptionWidth = 20
 
 -- | Build the 'TestOutput' for a 'TestTree' and t'OptionSet'. The @colors@
--- ImplicitParam controls whether the output is colored.
+-- argument controls whether the output is colored.
 --
 -- @since 0.11.3
-buildTestOutput :: (?colors :: Bool) => OptionSet -> TestTree -> TestOutput
-buildTestOutput opts tree =
+buildTestOutput :: Bool -> OptionSet -> TestTree -> TestOutput
+buildTestOutput colors opts tree =
   let
     -- Do not retain the reference to the tree more than necessary
     !rawAlignment = computeAlignment opts tree
@@ -169,7 +169,7 @@ buildTestOutput opts tree =
     MinDurationToReport{minDurationMicros} = lookupOption opts
 
     runSingleTest
-      :: (IsTest t, ?colors :: Bool)
+      :: IsTest t
       => OptionSet -> TestName -> t -> Ap (Reader Level) TestOutput
     runSingleTest _opts name _test = Ap $ do
       level <- ask
@@ -206,7 +206,7 @@ buildTestOutput opts tree =
               clearLine
               withoutLineWrap $ do
                 putStr testNamePadded
-                infoOk msg
+                infoOk colors msg
               hFlush stdout
 
         printTestResult result = do
@@ -216,9 +216,9 @@ buildTestOutput opts tree =
           let
             printFn =
               case resultOutcome result of
-                Success -> ok
-                Failure TestDepFailed -> skipped
-                _ -> fail
+                Success -> ok colors
+                Failure TestDepFailed -> skipped colors
+                _ -> fail colors
             time = resultTime result
 
           withoutLineWrap $ do
@@ -233,10 +233,10 @@ buildTestOutput opts tree =
           printFn "\n"
 
           when (not $ null rDesc) $
-            (if resultSuccessful result then infoOk else infoFail) $
+            (if resultSuccessful result then infoOk colors else infoFail colors) $
               printf "%s%s\n" (indent $ level + 1) (formatDesc (level+1) rDesc)
           case resultDetailsPrinter result of
-            ResultDetailsPrinter action -> action level withConsoleFormat
+            ResultDetailsPrinter action -> action level (withConsoleFormat colors)
 
       return $ PrintTest name printTestName printTestProgress printTestResult
 
@@ -326,7 +326,7 @@ ppProgressOrResult statusVar ppProgress = go emptyProgress where
     )
 
 -- {{{
-consoleOutput :: (?colors :: Bool) => TestOutput -> StatusMap -> IO ()
+consoleOutput :: TestOutput -> StatusMap -> IO ()
 consoleOutput toutput smap =
   getTraversal . fst $ foldTestOutput foldTest foldHeading toutput smap
   where
@@ -344,7 +344,7 @@ consoleOutput toutput smap =
       , Any nonempty
       )
 
-consoleOutputHidingSuccesses :: (?colors :: Bool) => TestOutput -> StatusMap -> IO ()
+consoleOutputHidingSuccesses :: TestOutput -> StatusMap -> IO ()
 consoleOutputHidingSuccesses toutput smap =
   void . getApp $ foldTestOutput foldTest foldHeading toutput smap
   where
@@ -366,7 +366,7 @@ consoleOutputHidingSuccesses toutput smap =
     clearAboveLine = do cursorUpLine 1; clearThisLine
     clearThisLine = do clearLine; setCursorColumn 0
 
-streamOutputHidingSuccesses :: (?colors :: Bool) => TestOutput -> StatusMap -> IO ()
+streamOutputHidingSuccesses :: TestOutput -> StatusMap -> IO ()
 streamOutputHidingSuccesses toutput smap =
   void . flip evalStateT [] . getApp $
     foldTestOutput foldTest foldHeading toutput smap
@@ -432,31 +432,31 @@ computeStatistics = getApp . foldMap (\var -> Ap $
   (\r -> Statistics 1 (if resultSuccessful r then 0 else 1))
     <$> getResultFromTVar var)
 
-reportStatistics :: (?colors :: Bool) => Statistics -> IO ()
-reportStatistics st = case statFailures st of
-    0 -> ok $ printf "All %d tests passed" (statTotal st)
-    fs -> fail $ printf "%d out of %d tests failed" fs (statTotal st)
+reportStatistics :: Bool -> Statistics -> IO ()
+reportStatistics colors st = case statFailures st of
+    0 -> ok colors $ printf "All %d tests passed" (statTotal st)
+    fs -> fail colors $ printf "%d out of %d tests failed" fs (statTotal st)
 
 -- | @printStatistics@ reports test success/failure statistics and time it took
 -- to run. The 'Time' results is intended to be filled in by the 'TestReporter'
--- callback. The @colors@ ImplicitParam controls whether coloured output is
+-- callback. The @colors@ argument controls whether coloured output is
 -- used.
 --
 -- @since 0.11.3
-printStatistics :: (?colors :: Bool) => Statistics -> Time -> IO ()
-printStatistics st time = do
+printStatistics :: Bool -> Statistics -> Time -> IO ()
+printStatistics colors st time = do
   printf "\n"
-  reportStatistics st
+  reportStatistics colors st
   case statFailures st of
-    0 -> ok $ printf " (%.2fs)\n" time
-    _ -> fail $ printf " (%.2fs)\n" time
+    0 -> ok colors $ printf " (%.2fs)\n" time
+    _ -> fail colors $ printf " (%.2fs)\n" time
 
 -- | @printStatisticsNoTime@ reports test success/failure statistics
--- The @colors@ ImplicitParam controls whether coloured output is used.
+-- The @colors@ argument controls whether coloured output is used.
 --
 -- @since 0.12
-printStatisticsNoTime :: (?colors :: Bool) => Statistics -> IO ()
-printStatisticsNoTime st = reportStatistics st >> printf "\n"
+printStatisticsNoTime :: Bool -> Statistics -> IO ()
+printStatisticsNoTime colors st = reportStatistics colors st >> printf "\n"
 
 -- | Wait until
 --
@@ -598,14 +598,14 @@ consoleTestReporterWithHook hook = TestReporter consoleTestReporterOptions $
           hSetBuffering stdout LineBuffering
 
           let
-            ?colors = useColor whenColor isTermColor
+            colors = useColor whenColor isTermColor
 
           let
             -- 'buildTestOutput' is a pure function and cannot query 'hSupportsANSI' itself.
             -- We also would rather not pass @isTerm@ as an extra argument,
             -- since it's a breaking change, thus resorting to tweaking @opts@.
             opts' = changeOption (\(AnsiTricks x) -> AnsiTricks (x && isTerm)) opts
-            toutput = applyHook hook $ buildTestOutput opts' tree
+            toutput = applyHook hook $ buildTestOutput colors opts' tree
 
           case () of { _
             | hideSuccesses && isTerm && ansiTricks ->
@@ -617,7 +617,7 @@ consoleTestReporterWithHook hook = TestReporter consoleTestReporterOptions $
 
           return $ \time -> do
             stats <- computeStatistics smap
-            printStatistics stats time
+            printStatistics colors stats time
             return $ statFailures stats == 0
 
 -- | Do not print test results (see README for details).
@@ -825,21 +825,21 @@ stringWidth = length
 #endif
 
 -- (Potentially) colorful output
-ok, fail, skipped, infoOk, infoFail :: (?colors :: Bool) => String -> IO ()
-fail     = output failFormat
-ok       = output okFormat
-skipped  = output skippedFormat
+ok, fail, skipped, infoOk, infoFail :: Bool -> String -> IO ()
+fail     colors = output colors failFormat
+ok       colors = output colors okFormat
+skipped  colors = output colors skippedFormat
 -- Just default foreground color for 'infoOk'; do not apply 'infoOkFormat',
 -- because terminal's background could be white itself. See #298.
-infoOk   = putStr
-infoFail = output infoFailFormat
+infoOk   _      = putStr
+infoFail colors = output colors infoFailFormat
 
 output
-  :: (?colors :: Bool)
-  => ConsoleFormat
+  :: Bool
+  -> ConsoleFormat
   -> String
   -> IO ()
-output format = withConsoleFormat format . putStr
+output colors format = withConsoleFormat colors format . putStr
 
 -- | Run action with console configured for a specific output format
 --
@@ -850,9 +850,9 @@ output format = withConsoleFormat format . putStr
 -- while reusing the tasty formats and coloring logic.
 --
 -- @since 1.3.1
-withConsoleFormat :: (?colors :: Bool) => ConsoleFormatPrinter
-withConsoleFormat format action
-  | ?colors =
+withConsoleFormat :: Bool -> ConsoleFormatPrinter
+withConsoleFormat colors format action
+  | colors =
     (do
       setSGR
         [ SetColor Foreground (colorIntensity format) (color format)

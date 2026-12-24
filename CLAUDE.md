@@ -165,7 +165,13 @@ ruby external-packages/check.rb --tier N --build-root _build-lateccs
 - After changing an interface-format `Binary` instance (anything stored in
   `.hi` files: `GHC.Iface.Syntax`, `FieldLabel`, and so on) wipe
   `_build-lateccs/stage1` first. Stale `.hi` files pass the version check
-  and then panic with `Ix{Int}.index: Index ... out of range`.
+  and then panic with `Ix{Int}.index: Index ... out of range`. Likewise
+  after making an existing binder a known-key name (a new entry in
+  `knownKeyTable`): the recompilation check reads the old interface into
+  the name cache, the binder reuses that Name without its key, and the
+  known-key bit is not part of the fingerprint, so no dependent recompiles;
+  only a wiped `stage1` writes the key (the IP method `ip`, 2026-12-23,
+  whose read then pushed a spurious call-stack frame).
 - A new bootstrap compiler (`bootghc` in `flake.nix`) needs `./boot &&
   configure_ghc` again, since `hadrian/cfg/system.config` records the old
   compiler's path, and the build root's `hadrian/.shake.database`, `stage0/`
@@ -207,7 +213,13 @@ ruby external-packages/check.rb --tier N --build-root _build-lateccs
   committed before the suite runs. Size metrics named `*_dir` sit 6 to 17
   percent above the baseline because of the flavour's profiling objects;
   `*_so` is unchanged. A residency metric that was stable to 0.1 percent and
-  then jumps is a leak, not noise.
+  then jumps is a leak, not noise. The compiler the testsuite measures is
+  `_build-lateccs/stage1/bin/ghc`, built against the stage-1 libraries, so
+  a change to ghc-internal's code shows in compile-time metrics: binding a
+  call stack with `withDict` cost T9198 18 percent until its evidence was
+  made canonical (2026-12-23, (WD7) in Note [withDict]). A library change
+  reaches that compiler only once its modules recompile, which a new
+  compiler binary does not trigger: wipe `stage1` to measure it.
 - `RestartEventLogging(threaded1)` fails occasionally with an RTS assertion
   in `rts/Stats.c`; rerun before believing it.
 - The `codes` test (`testsuite/tests/diagnostic-codes`) insists that every

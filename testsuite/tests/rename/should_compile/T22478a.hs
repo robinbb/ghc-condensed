@@ -1,6 +1,5 @@
 {-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE UnboxedSums #-}
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeAbstractions #-}
 
@@ -65,9 +64,6 @@ fKindSig (MkP @(t :: k)) = (MkP @t, MkP @k)
 
 fForallTy :: T (forall a. a -> b) -> P b
 fForallTy (MkT @(forall a. a -> b)) = MkP @b
-
-fIParamTy :: T ((?t :: Type) => Int) -> P Type
-fIParamTy (MkT @((?t :: k) => Int)) = MkP @k
 
 fTyLit :: P "hello" -> ()
 fTyLit (MkP @"hello") = ()

@@ -496,7 +496,21 @@ instance Diagnostic TcRnMessage where
            text "Illegal tuple constraint:" <+> pprType ty
     TcRnIllegalImplicitParam ty
       -> mkSimpleDecorated $
-           text "Illegal implicit parameter" <+> quotes (pprType ty)
+           text "Illegal constraint" <+> quotes (ppr_ip ty) <+> text "in this context"
+      where
+        -- The checker sees the synonym expanded; name it as the user wrote it
+        ppr_ip pred'
+          | ClassPred cls tys <- classifyPredType pred'
+          , isJust (isCallStackPred cls tys)        = text "HasCallStack"
+          | ClassPred cls tys <- classifyPredType pred'
+          , isJust (isExceptionContextPred cls tys) = text "HasExceptionContext"
+          | otherwise                               = pprType pred'
+    TcRnIllegalIPConstraint ty
+      -> mkSimpleDecorated $
+           vcat [ text "Illegal constraint" <+> quotes (pprType ty)
+                , text "The class IP has two constraints only:"
+                  <+> quotes (text "HasCallStack") <+> text "and"
+                  <+> quotes (text "HasExceptionContext") ]
     TcRnIllegalConstraintSynonymOfKind kind
       -> mkSimpleDecorated $
            text "Illegal constraint synonym of kind:" <+> quotes (pprKind kind)
@@ -1622,9 +1636,6 @@ instance Diagnostic TcRnMessage where
     TcRnNegativeNumTypeLiteral tyLit
       -> mkSimpleDecorated $ text "Illegal literal in type (type literals must not be negative):" <+> ppr tyLit
 
-    TcRnIllegalKind ty_thing
-      -> mkSimpleDecorated $ text "Illegal kind:" <+> (ppr ty_thing)
-
     TcRnPrecedenceParsingError op1 op2
       -> mkSimpleDecorated $
            hang (text "Precedence parsing error")
@@ -2032,6 +2043,8 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnIllegalImplicitParam{}
       -> ErrorWithoutFlag
+    TcRnIllegalIPConstraint{}
+      -> ErrorWithoutFlag
     TcRnIllegalConstraintSynonymOfKind{}
       -> ErrorWithoutFlag
     TcRnOversaturatedVisibleKindArg{}
@@ -2382,8 +2395,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnNegativeNumTypeLiteral{}
       -> ErrorWithoutFlag
-    TcRnIllegalKind{}
-      -> ErrorWithoutFlag
     TcRnPrecedenceParsingError{}
       -> ErrorWithoutFlag
     TcRnSectionPrecedenceError{}
@@ -2626,6 +2637,8 @@ instance Diagnostic TcRnMessage where
     TcRnIllegalTupleConstraint{}
       -> [suggestExtension LangExt.ConstraintKinds]
     TcRnIllegalImplicitParam{}
+      -> noHints
+    TcRnIllegalIPConstraint{}
       -> noHints
     TcRnIllegalConstraintSynonymOfKind{}
       -> [suggestExtension LangExt.ConstraintKinds]
@@ -3002,8 +3015,6 @@ instance Diagnostic TcRnMessage where
     TcRnRoleAnnotationsDisabled{}
       -> [suggestExtension LangExt.RoleAnnotations]
     TcRnNegativeNumTypeLiteral{}
-      -> noHints
-    TcRnIllegalKind{}
       -> noHints
     TcRnPrecedenceParsingError{}
       -> noHints
@@ -3881,26 +3892,6 @@ pprTcSolverReportMsg _ (ExpectingMoreArguments n thing) =
     more
      | n == 1    = text "more argument to"
      | otherwise = text "more arguments to" -- n > 1
-pprTcSolverReportMsg ctxt (UnboundImplicitParams (item :| items)) =
-  let givens = getUsefulGivens ctxt item
-  in if null givens
-     then addArising (errorItemCtLoc item) $
-            sep [ text "Unbound implicit parameter" <> plural preds
-                , nest 2 (pprParendTheta preds) ]
-     else
-        let mismatch =
-              CouldNotDeduce
-                { cnd_user_givens   = givens
-                , cnd_wanted        = item :| items
-                , cnd_ea            = Nothing
-                , cnd_noBuiltin_msg = Nothing
-                }
-            invis_bits = mismatchInvisibleBits mismatch
-            ppr_msg = pprMismatchMsg ctxt mismatch
-        in
-          pprWithInvisibleBits invis_bits ppr_msg
-  where
-    preds = map errorItemPred (item : items)
 pprTcSolverReportMsg _ (AmbiguityPreventsSolvingCt item ambigs) =
   pprAmbiguityInfo (Ambiguity True ambigs) <+>
   pprArising (errorItemCtLoc item) $$
@@ -5189,8 +5180,6 @@ tcSolverReportMsgHints ctxt = \case
     -> noHints
   ExpectingMoreArguments {}
     -> noHints
-  UnboundImplicitParams {}
-    -> noHints
   AmbiguityPreventsSolvingCt {}
     -> noHints
   CannotResolveInstance { cannotResolve_noBuiltinMsg = mb_noBuiltin }
@@ -5897,8 +5886,6 @@ pprConversionFailReason = \case
     text "Multi-way if-expression with no alternatives"
   CasesExprWithoutAlts ->
     text "\\cases expression with no alternatives"
-  ImplicitParamsWithOtherBinds ->
-    text "Implicit parameters mixed with other bindings"
   InvalidCCallImpent from ->
     text (show from) <+> text "is not a valid ccall import entity"
   RecGadtNoCons ->
@@ -5911,8 +5898,6 @@ pprConversionFailReason = \case
   InvalidTyFamInstLHS lhs ->
     text "Invalid type family instance LHS:"
     <+> text (show lhs)
-  InvalidImplicitParamBinding ->
-    text "Implicit parameter binding only allowed in let or where"
   DefaultDataInstDecl adts ->
     (text "Default data instance declarations"
     <+> text "are not allowed:")

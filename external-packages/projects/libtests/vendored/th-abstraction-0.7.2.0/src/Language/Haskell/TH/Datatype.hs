@@ -1331,10 +1331,6 @@ resolveTypeSynonyms t =
          t1' <- resolveTypeSynonyms t1
          t2' <- resolveTypeSynonyms t2
          expandCon n (UInfixT t1' n t2')
-#if MIN_VERSION_template_haskell(2,15,0)
-       ImplicitParamT n t' -> do
-         ImplicitParamT n <$> resolveTypeSynonyms t'
-#endif
 #if MIN_VERSION_template_haskell(2,16,0)
        ForallVisT tvbs body ->
          ForallVisT `fmap` mapM resolve_tvb_syns tvbs
@@ -1661,8 +1657,6 @@ resolveInfixT (SigT t k)        = SigT <$> resolveInfixT t <*> resolveInfixT k
 resolveInfixT t@UInfixT{}       = resolveInfixT =<< resolveInfixT1 (gatherUInfixT t)
 #if MIN_VERSION_template_haskell(2,15,0)
 resolveInfixT (f `AppKindT` x)  = appKindT (resolveInfixT f) (resolveInfixT x)
-resolveInfixT (ImplicitParamT n t)
-                                = implicitParamT n $ resolveInfixT t
 #endif
 #if MIN_VERSION_template_haskell(2,16,0)
 resolveInfixT (ForallVisT vs t) = ForallVisT <$> traverse (traverseTVKind resolveInfixT) vs
@@ -1835,7 +1829,6 @@ freeVariablesWellScoped tys =
                  _      -> go_ty t `mappend` kSigs
 #if MIN_VERSION_template_haskell(2,15,0)
           go_ty (AppKindT t k) = go_ty t `mappend` go_ty k
-          go_ty (ImplicitParamT _ t) = go_ty t
 #endif
 #if MIN_VERSION_template_haskell(2,16,0)
           go_ty (ForallVisT tvbs t) =
@@ -1933,8 +1926,6 @@ instance TypeSubstitution Type where
       go (ParensT t)     = ParensT (go t)
 #if MIN_VERSION_template_haskell(2,15,0)
       go (AppKindT t k)  = AppKindT (go t) (go k)
-      go (ImplicitParamT n t)
-                         = ImplicitParamT n (go t)
 #endif
 #if MIN_VERSION_template_haskell(2,16,0)
       go (ForallVisT tvs t) =
@@ -1962,8 +1953,6 @@ instance TypeSubstitution Type where
       ParensT t'    -> freeVariables t'
 #if MIN_VERSION_template_haskell(2,15,0)
       AppKindT t'' k  -> freeVariables t'' `union` freeVariables k
-      ImplicitParamT _ t1
-                    -> freeVariables t1
 #endif
 #if MIN_VERSION_template_haskell(2,16,0)
       ForallVisT tvs t'

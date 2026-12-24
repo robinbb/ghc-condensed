@@ -129,7 +129,7 @@ canDictCt ev cls tys
          -- given CallStack.
 
          let new_loc = setCtLocOrigin loc (PushedCallStackOrigin fun_fs)
-                            -- PushedCallStackOrigin solves like IPOccOrigin, so
+                            -- PushedCallStackOrigin solves without pushing, so
                             -- this rule does not fire again, but retains fun_fs
                             -- for -Wdefaulted-callstack.
                             -- See Note [Overview of implicit CallStacks]
@@ -164,7 +164,7 @@ canDictCt ev cls tys
 
 {- *********************************************************************
 *                                                                      *
-*           Implicit parameters and call stacks
+*           Call stacks
 *                                                                      *
 ********************************************************************* -}
 
@@ -181,7 +181,7 @@ solveCallStack ev ev_cs
   where
     pred' = ctEvPred ev
 
--- Dictionary for CallStack implicit parameters
+-- Dictionary for HasCallStack
 evCallStack :: TcPredType -> EvCallStack -> TcS EvExpr
 -- See Note [Overview of implicit CallStacks] in GHC.Tc.Types.Evidence
 evCallStack _ EvCsEmpty
@@ -227,7 +227,7 @@ This can be just what you want; e.g. perhaps you selectively add some
 HasCallStack constraints to help you isolate the caller of a failing call to
 `head`. But it can also be a source of surprise if you want complete call
 stacks. Hence, `-Wdefaulted-callstack` reports every such defaulting point
-(including a bare use of an implicit parameter of type CallStack that defaults).
+(including a read of the given stack with `ip @"callStack"` that defaults).
 
 Examples:
 
@@ -241,14 +241,14 @@ Examples:
     where
       x = error "splat"   -- no warning either, even though `x` has no
                           -- HasCallStack constraint of its own: `good`'s
-                          -- HasCallStack brings a `?callStack` Given into scope
+                          -- HasCallStack brings a HasCallStack Given into scope
                           -- over the whole of `good`, including its where/let
                           -- bindings, so this call is solved from that Given
                           -- (it floats up to it) and extends `good`'s stack
 
   stk :: CallStack
-  stk = ?stk              -- -Wdefaulted-callstack fires: implicit parameters
-                          -- of type CallStack default too
+  stk = ip @"callStack"   -- -Wdefaulted-callstack fires: a read of the given
+                          -- stack defaults too (ghc-internal only)
 
 We emit the warning from `defaultCallStack` (in GHC.Tc.Solver.Default), the one
 and only place a CallStack is solved with the empty stack `EvCsEmpty`.
@@ -259,9 +259,9 @@ Givens, so a constraint that reaches it really is defaulted.
 The message renders the defaulted constraint's `CtOrigin` (just like
 `-Wdefaulted-exception-context`): for a function call (plan PUSH, see Note
 [Overview of implicit CallStacks] in GHC.Tc.Types.Evidence, point 2) that origin
-is `PushedCallStackOrigin fun_fs`, naming the called function; for a bare use of
-an implicit parameter of type `CallStack` it is `IPOccOrigin`. Either way the
-`CtLoc` points at the use site.
+is `PushedCallStackOrigin fun_fs`, naming the called function; for a read of
+the given stack with `ip @"callStack"` (ghc-internal only) it is `OccurrenceOf`
+the method `ip`. Either way the `CtLoc` points at the use site.
 
 In cases when a HasCallStack constraint cannot be supplied using a type
 signature (e.g. the body of `main` or a method in an instance of a class whose
@@ -324,43 +324,46 @@ But if we use EvNonCanonical here we get lots of
 without extra work)  So, hackily, we just say that HasCallStack and ExceptionContext
 are canonical, even though they aren't really.
 
-Note [Shadowing of implicit parameters]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-When we add a new /given/ implicit parameter to the inert set, it /replaces/
-any existing givens for the same implicit parameter.  This makes a difference
-in two places:
+Note [Shadowing of IP constraints]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+When we add a new /given/ IP constraint (HasCallStack, HasExceptionContext) to
+the inert set, it /replaces/ any existing givens for the same name.  This
+makes a difference in two places:
 
 * In `GHC.Tc.Solver.InertSet.solveOneFromTheOther`, be careful when we have
-   (?x :: ty) in the inert set and an identical (?x :: ty) as the work item.
+   HasCallStack in the inert set and an identical HasCallStack as the work item.
 
-* In `updInertDicts`, in this module, when adding [G] (?x :: ty), remove any
-  existing [G] (?x :: ty'), regardless of ty'.
+* In `updInertDicts`, in this module, when adding [G] IP "callStack" ty, remove
+  any existing [G] IP "callStack" ty', regardless of ty'.
 
 There are wrinkles:
 
 * Wrinkle (SIP1): we must be careful of superclasses (#14218).  Consider
-     f,g :: (?x::Int, C a) => a -> a
-     f v = let ?x = 4 in g v
+     f,g :: (HasCallStack, C a) => a -> a
+     f v = withDict @HasCallStack stk (g v)
 
-  The call to 'g' gives rise to a Wanted constraint (?x::Int, C a).
-  We must /not/ solve this from the Given (?x::Int, C a), because of
-  the intervening binding for (?x::Int).  #14218.
+  The call to 'g' gives rise to a Wanted constraint (HasCallStack, C a).
+  We must /not/ solve this from the Given (HasCallStack, C a), because of
+  the intervening binding for HasCallStack.  #14218.
 
-  We deal with this by arranging that when we add [G] (?x::ty) we /delete/
+  We deal with this by arranging that when we add [G] IP "callStack" ty we
+  /delete/
   * from the inert_cans, and
   * from the inert_solved_dicts
-  any existing [G] (?x::ty) /and/ any [G] D tys, where (D tys) has a superclass
-  with (?x::ty).  See Note [Local implicit parameters] in GHC.Core.Predicate.
+  any existing [G] IP "callStack" ty /and/ any [G] D tys, where (D tys) has a
+  superclass with IP "callStack" ty.  See Note [Local IP constraints] in
+  GHC.Core.Predicate.
 
-  An very important special case is constraint tuples like [G] (% ?x::ty, Eq a %).
+  An very important special case is constraint tuples like
+  [G] (% HasCallStack, Eq a %).
 
   But it could also happen for `class xx => D xx where ...` and the constraint
-  D (?x :: int); again see Note [Local implicit parameters].  This corner
-  (constraint-kinded variables instantiated with implicit parameter constraints)
+  D HasCallStack; again see Note [Local IP constraints].  This corner
+  (constraint-kinded variables instantiated with IP constraints)
   is not well explored.
 
   You might worry about whether deleting an /entire/ constraint just because
-  a distant superclass has an implicit parameter might make another Wanted for
+  a distant superclass is an IP constraint might make another Wanted for
   that constraint un-solvable.  Indeed so. But for constraint tuples it doesn't
   matter -- their entire payload is their superclasses.  And the other case is
   the ill-explored corner above.
@@ -372,16 +375,16 @@ There are wrinkles:
   as well as `inert_cans` (#23761).
 
   You might think that wouldn't be necessary, because an element of
-  `inert_solved_dicts` is never an implicit parameter (see
+  `inert_solved_dicts` is never an IP constraint (see
   Note [Solved dictionaries] in GHC.Tc.Solver.InertSet).
   While that is true, dictionaries in `inert_solved_dicts` may still have
-  implicit parameters as a /superclass/! For example:
+  IP constraints as a /superclass/! For example:
 
     class c => C c where ...
-    f :: C (?x::Int) => blah
+    f :: C HasCallStack => blah
 
-  Now (C (?x::Int)) has a superclass (?x::Int). This may look exotic, but it
-  happens particularly for constraint tuples, like `(% ?x::Int, Eq a %)`.
+  Now (C HasCallStack) has a superclass HasCallStack. This may look exotic, but
+  it happens particularly for constraint tuples, like `(% HasCallStack, Eq a %)`.
 
 * Wrinkle (SIP3)
   - Note that for the inert dictionaries, `inert_cans`, we must /only/ delete
@@ -390,85 +393,37 @@ There are wrinkles:
 
   - In contrast, the solved dictionaries, `inert_solved_dicts`, are really like
     Givens; they may be "inherited" from outer scopes, so we must delete any
-    solved dictionaries for this implicit parameter for /both/ Givens /and/
+    solved dictionaries for this IP constraint for /both/ Givens /and/
     Wanteds.
 
     Otherwise the new Given doesn't properly shadow those inherited solved
-    dictionaries. Test T23761 showed this up.
+    dictionaries (#23761).
 
-Example 1:
+Example:
 
-Suppose we have (typecheck/should_compile/ImplicitParamFDs)
-  flub :: (?x :: Int) => (Int, Integer)
-  flub = (?x, let ?x = 5 in ?x)
-When we are checking the last ?x occurrence, we guess its type to be a fresh
-unification variable alpha and emit an (IP "x" alpha) constraint. But the given
-(?x :: Int) has been translated to an IP "x" Int constraint, which has a
-functional dependency from the name to the type. So if that (?x::Int) is still
-in the inert set, we'd get a fundep interaction that tells us that alpha ~ Int,
-and we get a type error. This is bad.  The "replacement" semantics stops this
-happening.
+f :: HasCallStack => CallStack
+f = withDict @HasCallStack emptyCallStack callStack
 
-Example 2:
+The withDict generates an implication constraint of the form:
 
-f :: (?x :: Char) => Char
-f = let ?x = 'a' in ?x
-
-The "let ?x = ..." generates an implication constraint of the form:
-
-?x :: Char => ?x :: Char
+HasCallStack => HasCallStack
 
 Furthermore, the signature for `f` also generates an implication
 constraint, so we end up with the following nested implication:
 
-?x :: Char => (?x :: Char => ?x :: Char)
+HasCallStack => (HasCallStack => HasCallStack)
 
-Note that the wanted (?x :: Char) constraint may be solved in two incompatible
-ways: either by using the parameter from the signature, or by using the local
-definition.  Our intention is that the local definition should "shadow" the
-parameter of the signature.  The "replacement" semantics for implicit parameters
-does this.
+Note that the wanted HasCallStack constraint may be solved in two incompatible
+ways: either by using the given from the signature, or by using the local
+binding.  Our intention is that the local binding should "shadow" the given of
+the signature.  The "replacement" semantics for IP constraints does this.
 
-Example 3:
-
-Similarly, consider
-   f :: (?x::a) => Bool -> a
-
-   g v = let ?x::Int = 3
-         in (f v, let ?x::Bool = True in f v)
-
-This should probably be well typed, with
-   g :: Bool -> (Int, Bool)
-
-So the inner binding for ?x::Bool *overrides* the outer one.
-
-See ticket #17104 for a rather tricky example of this overriding
-behaviour.
-
-All this works for the normal cases but it has an odd side effect in
-some pathological programs like this:
-
-    -- This is accepted, the second parameter shadows
-    f1 :: (?x :: Int, ?x :: Char) => Char
-    f1 = ?x
-
-    -- This is rejected, the second parameter shadows
-    f2 :: (?x :: Int, ?x :: Char) => Int
-    f2 = ?x
-
-Both of these are actually wrong:  when we try to use either one,
-we'll get two incompatible wanted constraints (?x :: Int, ?x :: Char),
-which would lead to an error.
-
-I can think of two ways to fix this:
-
-  1. Simply disallow multiple constraints for the same implicit
-    parameter---this is never useful, and it can be detected completely
-    syntactically.
-
-  2. Move the shadowing machinery to the location where we nest
-     implications, and add some code here that will produce an
-     error if we get multiple givens for the same implicit parameter.
+The replacement semantics once also served constraints of one name and
+different types: an outer given whose type a functional dependency would have
+forced on an inner occurrence (#17104), and signatures with two constraints
+of one name at two types.  Each name now has a single payload type (Note [The
+two IP constraints] in GHC.Tc.Validity), so the givens of a name differ in
+their values only, and those cases cannot arise.
 -}
 
 
@@ -803,7 +758,7 @@ tryShortCutSolver dflags try_short_cut dict_w
   | try_short_cut
   , DictCt { di_ev = ev_w } <- dict_w
   , CtWanted (WantedCt { ctev_pred = pred_w }) <- ev_w
-  , not (couldBeIPLike pred_w)   -- Not for implicit parameters (#18627)
+  , not (couldBeIPLike pred_w)   -- Not for IP constraints (#18627)
 
   , gopt Opt_SolveConstantDicts dflags
               -- Enabled by the -fsolve-constant-dicts flag

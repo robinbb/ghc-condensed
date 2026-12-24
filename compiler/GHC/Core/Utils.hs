@@ -1993,7 +1993,7 @@ isExpandableApp fn n_val_args
         | otherwise          -> False
 
   where
-     -- See if all the arguments are PredTys (implicit params or classes)
+     -- See if all the arguments are PredTys (classes, IP constraints among them)
      -- If so we'll regard it as expandable; see Note [Expandable overloadings]
      all_args_are_preds = all_pred_args n_val_args (idType fn)
 

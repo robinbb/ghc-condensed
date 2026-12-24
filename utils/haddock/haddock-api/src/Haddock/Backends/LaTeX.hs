@@ -29,7 +29,6 @@ import qualified Data.Maybe as Maybe
 import qualified Data.Text as T
 import GHC hiding (HsTypeGhcPsExt (..), fromMaybeContext)
 import GHC.Core.Type (Specificity (..))
-import GHC.Data.FastString (unpackFS)
 import Language.Haskell.Syntax.Text (unpackHText)
 import GHC.Types.Name (getOccString, nameOccName, tidyNameOcc)
 import GHC.Types.Name.Occurrence
@@ -1328,7 +1327,6 @@ ppr_mono_ty (HsTupleTy _ con tys) u = tupleParens con (map (ppLType u) tys)
 ppr_mono_ty (HsSumTy _ tys) u = sumParens (map (ppLType u) tys)
 ppr_mono_ty (HsKindSig _ ty kind) u = parens (ppr_mono_lty ty u <+> dcolon u <+> ppLKind u kind)
 ppr_mono_ty (HsListTy _ ty) u = brackets (ppr_mono_lty ty u)
-ppr_mono_ty (HsIParamTy _ (L _ n) ty) u = ppIPName n <+> dcolon u <+> ppr_mono_lty ty u
 ppr_mono_ty (HsSpliceTy v _) _ = dataConCantHappen v
 ppr_mono_ty (XHsType (HsBangTy b ty)) u = ppBang b <> ppLParendType u ty
 ppr_mono_ty (XHsType HsRecTy{}) _ = text "{..}"
@@ -1411,9 +1409,6 @@ ppSymName name
 
 ppWcSymName :: Maybe Name -> LaTeX
 ppWcSymName = maybe (char '_') ppSymName
-
-ppIPName :: HsIPName -> LaTeX
-ppIPName = text . ('?' :) . unpackFS . hsIPNameFS
 
 ppOccName :: OccName -> LaTeX
 ppOccName = text . occNameString

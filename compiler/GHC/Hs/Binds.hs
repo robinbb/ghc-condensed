@@ -72,7 +72,6 @@ Global bindings (where clauses)
 -- one for the left and one for the right.
 
 type instance XHsValBinds      (GhcPass _) (GhcPass _) = (EpAnn AnnList, EpToken "where")
-type instance XHsIPBinds       (GhcPass _) (GhcPass _) = (EpAnn AnnList, EpToken "where")
 type instance XEmptyLocalBinds (GhcPass _) (GhcPass _) = NoExtField
 type instance XXHsLocalBindsLR (GhcPass _) (GhcPass _) = DataConCantHappen
 
@@ -440,7 +439,6 @@ Specifically,
 instance (OutputableBndrId pl, OutputableBndrId pr)
         => Outputable (HsLocalBindsLR (GhcPass pl) (GhcPass pr)) where
   ppr (HsValBinds _ bs)   = ppr bs
-  ppr (HsIPBinds _ bs)    = ppr bs
   ppr (EmptyLocalBinds _) = empty
 
 instance (OutputableBndrId pl, OutputableBndrId pr)
@@ -671,46 +669,6 @@ pprTicks pp_no_debug pp_when_debug
 
 instance Outputable (XRecGhc (IdGhcP p)) => Outputable (RecordPatSynField (GhcPass p)) where
     ppr (RecordPatSynField { recordPatSynField = v }) = ppr v
-
-{-
-************************************************************************
-*                                                                      *
-                Implicit parameter bindings
-*                                                                      *
-************************************************************************
--}
-
-type instance XIPBinds       GhcPs = NoExtField
-type instance XIPBinds       GhcRn = NoExtField
-type instance XIPBinds       GhcTc = TcEvBinds -- binds uses of the
-                                               -- implicit parameters
-
-
-type instance XXHsIPBinds    (GhcPass _) = DataConCantHappen
-
-isEmptyIPBindsPR :: HsIPBinds (GhcPass p) -> Bool
-isEmptyIPBindsPR (IPBinds _ is) = null is
-
-isEmptyIPBindsTc :: HsIPBinds GhcTc -> Bool
-isEmptyIPBindsTc (IPBinds ds is) = null is && isEmptyTcEvBinds ds
-
--- EPA annotations in GhcPs, dictionary Id in GhcTc
-type instance XCIPBind GhcPs = EpToken "="
-type instance XCIPBind GhcRn = NoExtField
-type instance XCIPBind GhcTc = Id
-type instance XXIPBind    (GhcPass _) = DataConCantHappen
-
-instance OutputableBndrId p
-       => Outputable (HsIPBinds (GhcPass p)) where
-  ppr (IPBinds ds bs) = pprDeeperList vcat (map ppr bs)
-                        $$ whenPprDebug (pprIfTc @p $ ppr ds)
-
-instance OutputableBndrId p => Outputable (IPBind (GhcPass p)) where
-  ppr (IPBind x (L _ ip) rhs) = name <+> equals <+> pprExpr (unLoc rhs)
-    where name = case ghcPass @p of
-            GhcPs -> pprBndr LetBind ip
-            GhcRn -> pprBndr LetBind ip
-            GhcTc -> pprBndr LetBind x
 
 {-
 ************************************************************************
@@ -1021,7 +979,6 @@ instance (OutputableBndrId p) => Outputable (RuleBndr (GhcPass p)) where
 -}
 
 type instance Anno (HsBindLR (GhcPass _) (GhcPass _)) = SrcSpanAnnA
-type instance Anno (IPBind (GhcPass _)) = SrcSpanAnnA
 type instance Anno (Sig (GhcPass _)) = SrcSpanAnnA
 type instance Anno (RuleBndr (GhcPass _)) = EpAnnCO
 

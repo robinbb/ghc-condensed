@@ -78,11 +78,6 @@ ppr015:
 	$(CHECK_PPR)   $(LIBDIR) Ppr015.hs
 	$(CHECK_EXACT) $(LIBDIR) Ppr015.hs
 
-.PHONY: ppr016
-ppr016:
-	$(CHECK_PPR)   $(LIBDIR) Ppr016.hs
-	$(CHECK_EXACT) $(LIBDIR) Ppr016.hs
-
 .PHONY: ppr017
 ppr017:
 	$(CHECK_PPR)   $(LIBDIR) Ppr017.hs

@@ -160,7 +160,7 @@ The errors that can be deferred are:
 
 - Out of scope term variables
 - Equality constraints; e.g. ``ord True`` gives rise to an insoluble equality constraint ``Char ~ Bool``, which can be deferred.
-- Type-class and implicit-parameter constraints
+- Type-class constraints
 
 All other type errors are reported immediately, and cannot be deferred; for
 example, an ill-kinded type signature, an instance declaration that is

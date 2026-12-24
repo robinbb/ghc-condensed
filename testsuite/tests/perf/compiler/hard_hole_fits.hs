@@ -18,7 +18,6 @@ testMe :: HsExpr GhcPs -> Int
 testMe (HsVar _a _b) = _
 testMe (HsHole _a) = _
 testMe (HsOverLabel _xol _m_ip) = _
-testMe (HsIPVar _xv _hin) = _
 testMe (HsOverLit _xole _hol) = _
 testMe (HsLit _xle _hl) = _
 testMe (HsLam _xlc _lc_variant _mg) = _

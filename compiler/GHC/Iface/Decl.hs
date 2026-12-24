@@ -295,7 +295,7 @@ classToIfaceDecl env clas
         where
                 -- Be careful when splitting the type, because of things
                 -- like         class Foo a where
-                --                op :: (?x :: String) => a -> a
+                --                op :: HasCallStack => a -> a
                 -- and          class Baz a where
                 --                op :: (Ord a) => a -> a
           (sel_tyvars, rho_ty) = splitForAllTyCoVars (idType sel_id)

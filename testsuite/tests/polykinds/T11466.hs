@@ -1,15 +1,16 @@
-{-# LANGUAGE ImplicitParams, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 
 module T11466 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.Stack (HasCallStack)
 
 -- This should be ok
-type Bla = ?x::Int
+type Bla = HasCallStack
 
 -- This should be ook
 f :: Bla => Int -> Int
-f y = ?x + y
+f y = y
 
 data T = T
 

@@ -1146,8 +1146,8 @@ All rather subtle; see #14584.
 Note [Add signature contexts as wanteds]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Consider this (#11016):
-  f2 :: (?x :: Int) => _
-  f2 = ?x
+  f2 :: HasExceptionContext => _
+  f2 = ip @"exceptionContext"     -- ghc-internal only
 
 or this
   class C a b | a -> b
@@ -1156,10 +1156,10 @@ or this
   f3 = g (3::Int)
 
 We'll use plan InferGen because there are holes in the type.  But:
- * For f2 we want to have the (?x :: Int) constraint floating around
+ * For f2 we want to have the HasExceptionContext constraint floating around
    so that the functional dependencies kick in.  Otherwise the
-   occurrence of ?x on the RHS produces constraint (?x :: alpha), and
-   we won't unify alpha:=Int.
+   occurrence of ip on the RHS produces constraint
+   (IP "exceptionContext" alpha), and we won't unify alpha:=ExceptionContext.
 
  * For f3 want the (C Int b) constraint from the partial signature
    to meet the (C Int beta) constraint we get from the call to g; again,
@@ -1946,8 +1946,8 @@ pickQuantifiablePreds qtvs theta
       = case classifyPredType pred' of
           ClassPred cls _
             | isIPClass cls
-            -> Just pred' -- Pick, say, (?x::Int) whether or not it mentions qtvs
-                         -- See Note [Inheriting implicit parameters]
+            -> Just pred' -- Pick, say, HasExceptionContext whether or not it
+                         -- mentions qtvs; see Note [Inheriting IP constraints]
 
           EqPred eq_rel ty1 ty2
             | predMentions qtvs pred'
@@ -1969,7 +1969,7 @@ growThetaTyVars theta tcvs
   where
     seed_tcvs = tcvs `unionVarSet` tyCoVarsOfTypes ips
     (ips, non_ips) = partition couldBeIPLike theta
-                         -- See Note [Inheriting implicit parameters]
+                         -- See Note [Inheriting IP constraints]
 
     mk_next :: VarSet -> VarSet -- Maps current set to newly-grown ones
     mk_next so_far = foldr (grow_one so_far) emptyVarSet non_ips
@@ -2017,8 +2017,8 @@ So which of the candidates should we pick to quantify over?  It's pretty easy:
   This is all very contrived, and probably just postponse type errors to
   the call site.  If that's what you want, write a type signature.
 
-* Implicit parameters is an exception to the "no quantified vars"
-  rule (see Note [Inheriting implicit parameters]) so we can't actually
+* IP constraints are an exception to the "no quantified vars"
+  rule (see Note [Inheriting IP constraints]) so we can't actually
   simply test this case first.
 
 * Finally, we may need to "box" equality predicates: if we want to quantify
@@ -2042,32 +2042,36 @@ to Coercible.
 This tiresome lifting is the reason that pick_me (in
 pickQuantifiablePreds) returns a Maybe rather than a Bool.
 
-Note [Inheriting implicit parameters]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Note [Inheriting IP constraints]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Consider this:
 
-        f x = (x::Int) + ?y
+        g :: HasExceptionContext => Int -> Int
+        f x = g (x::Int)
 
 where f is *not* a top-level binding.
-From the RHS of f we'll get the constraint (?y::Int).
+From the RHS of f we'll get the constraint HasExceptionContext.
 There are two types we might infer for f:
 
         f :: Int -> Int
 
-(so we get ?y from the context of f's definition), or
+(so we get the context from f's definition site), or
 
-        f :: (?y::Int) => Int -> Int
+        f :: HasExceptionContext => Int -> Int
 
 At first you might think the first was better, because then
-?y behaves like a free variable of the definition, rather than
+the context behaves like a free variable of the definition, rather than
 having to be passed at each call site.  But of course, the WHOLE
-IDEA is that ?y should be passed at each call site (that's what
-dynamic binding means) so we'd better infer the second.
+IDEA of an IP constraint is that its value is passed at each call site
+(that's what dynamic binding means) so we'd better infer the second.
+HasCallStack is the exception: it is never inferred, see (CS3) in
+Note [Overview of implicit CallStacks] in GHC.Tc.Types.Evidence.
 
-BOTTOM LINE: when *inferring types* you must quantify over implicit
-parameters, *even if* they don't mention the bound type variables.
-Reason: because implicit parameters, uniquely, have local instance
-declarations. See pickQuantifiablePreds.
+BOTTOM LINE: when *inferring types* you must quantify over IP
+constraints, *even if* they don't mention the bound type variables.
+Reason: because IP constraints, uniquely, have local instance
+declarations (withDict, a pattern match on SomeException).
+See pickQuantifiablePreds.
 
 Note [Quantification and partial signatures]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

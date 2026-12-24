@@ -101,7 +101,6 @@ module GHC.Tc.Errors.Types (
   , DisabledClassExtension(..)
   , BadInvisPatReason(..)
   , BadEmptyCaseReason(..)
-  , HsTypeOrSigType(..)
   , HsTyVarBndrExistentialFlag(..)
   , TySynCycleTyCons
   , BadImportKind(..)
@@ -1173,21 +1172,30 @@ data TcRnMessage where
   -}
   TcRnIllegalTupleConstraint :: !Type -> TcRnMessage
 
-  {-| TcRnIllegalImplicitParam is an error that occurs whenever an illegal implicit
-      parameter is specified.
+  {-| TcRnIllegalImplicitParam is an error that occurs whenever a constraint
+      of the IP class (HasCallStack, HasExceptionContext) is given where it
+      is not allowed.
 
       Examples(s):
-        type Bla = ?x::Int
         data T = T
-        instance Bla => Eq T
+        instance HasCallStack => Eq T
 
       Test cases: polykinds/T11466
                   typecheck/should_fail/T8912
-                  typecheck/should_fail/tcfail041
-                  typecheck/should_fail/tcfail211
-                  typecheck/should_fail/tcrun045
   -}
   TcRnIllegalImplicitParam :: !Type -> TcRnMessage
+
+  {-| TcRnIllegalIPConstraint is an error for a constraint of the IP class
+      other than HasCallStack (IP "callStack" CallStack) and
+      HasExceptionContext (IP "exceptionContext" ExceptionContext).
+      See Note [The two IP constraints] in GHC.Tc.Validity.
+
+      Examples(s):
+        f :: IP "x" Int => Int
+
+      Test cases: typecheck/should_fail/IPRestricted
+  -}
+  TcRnIllegalIPConstraint :: !Type -> TcRnMessage
 
   {-| TcRnIllegalConstraintSynonymOfKind is an error that occurs whenever an illegal constraint
       synonym of kind is specified.
@@ -2212,16 +2220,6 @@ data TcRnMessage where
     -> !AllowedDataResKind -- ^ allowed kind
     -> !Kind -- ^ the return kind
     -> !(Maybe SuggestUnliftedTypes) -- ^ suggested extension
-    -> TcRnMessage
-
-  {-| TcRnIllegalKind is used for various illegal kinds errors, such as an
-      implicit parameter in a kind.
-
-      Test cases: polykinds/IPKind
-  -}
-  TcRnIllegalKind
-    :: HsTypeOrSigType GhcPs
-            -- ^ The illegal kind
     -> TcRnMessage
 
   {-| TcRnClassKindNotConstraint is an error for a type class that has a kind that
@@ -5131,7 +5129,7 @@ getUsefulGivens (CEC {cec_encl = implics}) item
     -- EXCEPTION: when the insolubility comes from a fundep interaction
     --            between the constraint and a local Given, it's confusing
     --            NOT to show the Given.  Example:
-    --               [G] ?x::Int   [W] ?x::String
+    --               [G] HasExceptionContext   [W] IP "exceptionContext" String
     -- See Note [Insoluble fundeps] in GHC.Tc.Solver.FunDeps
     dont_show_local_givens
       | Just (InsolubleFunDepReason is_top) <- ei_m_reason item
@@ -5208,17 +5206,6 @@ data TcSolverReportMsg
   --
   -- Test case: T11563.
   | ExpectingMoreArguments Int TypedThing
-
-  -- | Trying to use an unbound implicit parameter.
-  --
-  -- Example:
-  --
-  --    foo :: Int
-  --    foo = ?param
-  --
-  -- Test case: tcfail130.
-  | UnboundImplicitParams
-      (NE.NonEmpty ErrorItem)
 
   -- | A constraint couldn't be solved because it contains
   -- ambiguous type variables.
@@ -6003,15 +5990,6 @@ data BadEmptyCaseReason
   | EmptyCaseDisallowedCtxt
   | EmptyCaseForall ForAllTyBinder
 
--- | Either `HsType p` or `HsSigType p`.
---
--- Used for reporting errors in `TcRnIllegalKind`.
-data HsTypeOrSigType p
-  = HsType    (HsType p)
-
-instance OutputableBndrId p => Outputable (HsTypeOrSigType (GhcPass p)) where
-  ppr (HsType ty) = ppr ty
-
 -- | A wrapper around HsTyVarBndr.
 -- Used for reporting errors in `TcRnUnusedQuantifiedTypeVar`.
 data HsTyVarBndrExistentialFlag = forall flag. OutputableBndrFlag flag 'Renamed =>
@@ -6571,9 +6549,6 @@ data SpliceFailReason
                  th/T3395
                  th/T7484
                  th/T7667a
-                 th/TH_implicitParamsErr1
-                 th/TH_implicitParamsErr2
-                 th/TH_implicitParamsErr3
                  th/TH_invalid_add_top_decl
   -}
   | RunSpliceFailure !RunSpliceFailReason
@@ -6606,13 +6581,11 @@ data ConversionFailReason
   | NonVarInInfixExpr
   | MultiWayIfWithoutAlts
   | CasesExprWithoutAlts
-  | ImplicitParamsWithOtherBinds
   | InvalidCCallImpent !String -- ^ Source
   | RecGadtNoCons
   | GadtNoCons
   | InvalidTypeInstanceHeader !TH.Type
   | InvalidTyFamInstLHS !TH.Type
-  | InvalidImplicitParamBinding
   | DefaultDataInstDecl ![LDataFamInstDecl GhcPs]
   | FunBindLacksEquations !TH.Name
   | EmptyGuard

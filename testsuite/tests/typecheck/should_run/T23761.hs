@@ -1,25 +1,30 @@
-{-# LANGUAGE ImplicitParams #-}
-
 module Main where
 
 import Prelude (fromInteger)
 
-import Data.Int (Int)
+import Data.List (map)
+import Data.Tuple (fst)
+import Data.String (String)
 import System.IO (IO, print)
 
 import Data.Kind ( Constraint )
+import GHC.Exts (withDict)
+import GHC.Stack (CallStack, HasCallStack, SrcLoc(SrcLoc), callStack, fromCallSiteList, getCallStack)
 
-type IPInt =
-  ( (?ipInt :: Int)
-  , ( () :: Constraint) -- Comment this out and main prints 7 instead of 3 on GHC 9.8
+type CS =
+  ( HasCallStack
+  , ( () :: Constraint) -- Comment this out and main used the outer stack on GHC 9.8
   )
 
-hasIPInt :: IPInt => Int
-hasIPInt = ?ipInt
+names :: CS => [String]
+names = map fst (getCallStack callStack)
 
-let_ipInt_7_in :: IPInt => (IPInt => r) -> r
-let_ipInt_7_in x = let ?ipInt = 7 in x
+stack :: String -> CallStack
+stack n = fromCallSiteList [(n, SrcLoc "p" "M" "f" 1 1 1 1)]
+
+with_seven_in :: CS => (CS => r) -> r
+with_seven_in x = withDict @HasCallStack (stack "seven") x
 
 main :: IO ()
-main = print (let ?ipInt = 3 in let_ipInt_7_in hasIPInt)
-  -- the 7 in 'let_ipInt_eq_7_in' should shadow the outer 3
+main = print (withDict @HasCallStack (stack "three") (with_seven_in names))
+  -- the "seven" stack bound in 'with_seven_in' should shadow the outer "three"

@@ -145,7 +145,7 @@ unambiguous. See Note [Impedance matching] in GHC.Tc.Gen.Bind.
 This test is very conveniently implemented by calling
     tcSubType <type> <type>
 This neatly takes account of the functional dependency stuff above,
-and implicit parameter (see Note [Implicit parameters and ambiguity]).
+and IP constraints (see Note [IP constraints and ambiguity]).
 And this is what checkAmbiguity does.
 
 Note [The squishiness of the ambiguity check]
@@ -208,24 +208,20 @@ Here the worker for f gets the type
         fw :: forall a. S a => Int -> (# Int, Int #)
 
 
-Note [Implicit parameters and ambiguity]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Note [IP constraints and ambiguity]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Only a *class* predicate can give rise to ambiguity
-An *implicit parameter* cannot.  For example:
-        foo :: (?x :: [a]) => Int
-        foo = length ?x
-is fine.  The call site will supply a particular 'x'
+An *IP constraint* cannot.  For example:
+        foo :: HasCallStack => Int
+        foo = length (getCallStack callStack)
+is fine.  The call site will supply a particular call stack.
 
-Furthermore, the type variables fixed by an implicit parameter
-propagate to the others.  E.g.
-        foo :: (Show a, ?x::[a]) => Int
-        foo = show (?x++?x)
-The type of foo looks ambiguous.  But it isn't, because at a call site
-we might have
-        let ?x = 5::Int in foo
-and all is well.  In effect, implicit parameters are, well, parameters,
-so we can take their type variables into account as part of the
-"tau-tvs" stuff.  This is done in the function 'GHC.Tc.Instance.FunDeps.grow'.
+Furthermore, the type variables fixed by an IP constraint would propagate
+to the others: in effect, IP constraints are, well, parameters, so we can
+take their type variables into account as part of the "tau-tvs" stuff.
+This is done in the function 'GHC.Tc.Instance.FunDeps.grow'.  The payload
+types of the two IP constraints GHC accepts (Note [The two IP constraints])
+are closed, so in practice there are none.
 -}
 
 checkAmbiguity :: UserTypeCtxt -> Type -> TcM ()
@@ -743,7 +739,7 @@ check_type ve@(ValidityEnv{ ve_tidy_env = env
         ; checkTcM (forAllAllowed rank) $
           let (env1, tidy_ty) = tidyOpenTypeX env ty
           in  (env1, TcRnForAllRankErr rank tidy_ty)
-                -- Reject e.g. (Maybe (?x::Int => Int)),
+                -- Reject e.g. (Maybe (HasCallStack => Int)),
                 -- with a decent error message
 
         ; checkConstraintsOK ve theta ty
@@ -755,8 +751,7 @@ check_type ve@(ValidityEnv{ ve_tidy_env = env
                 -- term (e.g., `f :: forall a -> a -> Maybe a`)
 
         ; check_valid_theta env' SigmaCtxt expand theta
-                -- Allow     type T = ?x::Int => Int -> Int
-                -- but not   type T = ?x::Int
+                -- Allow     type T = HasCallStack => Int -> Int
 
         ; check_type (ve{ve_tidy_env = env'}) tau
                 -- Allow foralls to right of arrow
@@ -1019,17 +1014,41 @@ wouldn't do.
 *                                                                      *
 ************************************************************************
 
-Note [Implicit parameters in instance decls]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Implicit parameters _only_ allowed in type signatures; not in instance
-decls, superclasses etc. The reason for not allowing implicit params in
-instances is a bit subtle.  If we allowed
-  instance (?x::Int, Eq a) => Foo [a] where ...
+Note [IP constraints in instance decls]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A constraint of the IP class (HasCallStack, HasExceptionContext) is
+_only_ allowed in type signatures; not in instance decls, superclasses
+etc. The reason for not allowing one in instances is a bit subtle.  If we
+allowed
+  instance (HasCallStack, Eq a) => Foo [a] where ...
 then when we saw
-     (e :: (?x::Int) => t)
-it would be unclear how to discharge all the potential uses of the ?x
+     (e :: HasCallStack => t)
+it would be unclear how to discharge all the potential uses of the stack
 in e.  For example, a constraint Foo [Int] might come out of e, and
-applying the instance decl would show up two uses of ?x.  #8912.
+applying the instance decl would show up two uses of it.  #8912.
+
+Note [The two IP constraints]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+GHC has no implicit parameters: there is no `?x` syntax, so no binding
+`let ?x = e`, occurrence `?x` or constraint `?x :: t`. The class IP of
+Note [IP: the class behind HasCallStack] in GHC.Internal.Classes.IP
+remains as the machinery of two constraints only,
+
+    HasCallStack        = IP "callStack" CallStack
+    HasExceptionContext = IP "exceptionContext" ExceptionContext
+
+and GHC rejects any other constraint of the class (TcRnIllegalIPConstraint),
+with any other name, any other payload type, or a name or payload that is a
+variable or a type family application, wherever a type has one but in the
+class's own method, `ip :: forall x a. IP x a => a`, whose type
+`checkValidClass` does not check;
+`withDict` binds no other (see (WD7) in Note [withDict] in
+GHC.Tc.Instance.Class). The class is exported from ghc-internal's
+GHC.Internal.Classes.IP and, for GHC's known-key lookup, from
+GHC.Essentials, so a module can still name it; this check is what keeps
+implicit parameters from coming back through it. A wanted of another name
+that an occurrence of the method `ip` raises has no given and no instance
+to solve it, so it is reported as an ordinary unsolved constraint.
 -}
 
 checkValidTheta :: UserTypeCtxt -> ThetaType -> TcM ()
@@ -1055,9 +1074,9 @@ check_valid_theta env ctxt expand theta
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 We look through constraint synonyms so that we can see the underlying
 constraint(s).  For example
-   type Foo = ?x::Int
+   type Foo = HasCallStack
    instance Foo => C T
-We should reject the instance because it has an implicit parameter in
+We should reject the instance because it has an IP constraint in
 the context.
 
 But we record, in 'under_syn', whether we have looked under a synonym
@@ -1178,6 +1197,8 @@ check_class_pred env ctxt pred' cls tys
 
   | isIPClass cls
   = do { check_arity
+       ; checkTcM (isBuiltinIPPred cls tys) (env, TcRnIllegalIPConstraint (tidyType env pred'))
+           -- See Note [The two IP constraints]
        ; checkTcM (okIPCtxt ctxt) (env, TcRnIllegalImplicitParam (tidyType env pred')) }
 
   | otherwise     -- Includes Coercible
@@ -1188,7 +1209,7 @@ check_class_pred env ctxt pred' cls tys
 
 -------------------------
 okIPCtxt :: UserTypeCtxt -> Bool
-  -- See Note [Implicit parameters in instance decls]
+  -- See Note [IP constraints in instance decls]
 okIPCtxt (FunSigCtxt {})        = True
 okIPCtxt (InfSigCtxt {})        = True
 okIPCtxt (ExprSigCtxt {})       = True
@@ -1200,7 +1221,7 @@ okIPCtxt (ForSigCtxt {})        = True  -- ??
 okIPCtxt (GhciCtxt {})          = True
 okIPCtxt SigmaCtxt              = True
 okIPCtxt (PatSynCtxt {})        = True
-okIPCtxt (TySynCtxt {})         = True   -- e.g.   type Blah = ?x::Int
+okIPCtxt (TySynCtxt {})         = True   -- e.g.   type Blah = HasCallStack
                                          -- #11466
 
 okIPCtxt (KindSigCtxt {})       = False

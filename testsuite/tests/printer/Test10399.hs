@@ -1,11 +1,8 @@
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE ConstraintKinds #-}
 module Test10399 where
-
-type MPI = ?mpi_secret :: MPISecret
 
 mkPoli = mkBila . map ((,,(),,()) <$> P.base <*> P.pos <*> P.form)
 

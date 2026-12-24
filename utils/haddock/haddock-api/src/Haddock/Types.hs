@@ -892,7 +892,6 @@ type instance XTupleTy DocNameI = EpAnn AnnParen
 type instance XSumTy DocNameI = EpAnn AnnParen
 type instance XOpTy DocNameI = EpAnn NoEpAnns
 type instance XParTy DocNameI = (EpToken "(", EpToken ")")
-type instance XIParamTy DocNameI = EpAnn NoEpAnns
 type instance XKindSig DocNameI = EpAnn NoEpAnns
 type instance XSpliceTy DocNameI = DataConCantHappen
 type instance XDocTy DocNameI = EpAnn NoEpAnns

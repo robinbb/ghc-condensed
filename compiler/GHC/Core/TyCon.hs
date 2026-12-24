@@ -1528,7 +1528,7 @@ There are a number of wrinkles
     and it'd add another case for (UCM4) to spot.
 
 (UCM6) In the constraint solver, when constructing evidence for a unary class
-    (e.g. implicit parameters, withDict) be careful to use
+    (e.g. HasCallStack, withDict) be careful to use
     - the data constructor to build it: see `evDictApp`, `evUnaryDictAppE`
     - the class op to take it apart: see `evUnwrapIP`
 
@@ -1561,7 +1561,7 @@ There are a number of wrinkles
 
   See `unary_class` in `GHC.Tc.TyCl.tcClassDecl1`
 
-(UCM11) When building evidence for classes (unary or not) and implicit parameters,
+(UCM11) When building evidence for classes (unary or not) and IP constraints,
   the constraint solver is careful to use functions that hide the precise
   evidence construction method.  Eg.g `evWrapIPE`.
 

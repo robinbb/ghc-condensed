@@ -128,11 +128,9 @@ it by freezing the ``CallStack`` that we pass to ``error``. ::
    CallStack (from HasCallStack):
      myHead, called at Bad.hs:12:7 in main:Bad
 
-**NOTE**: The intrepid user may notice that ``HasCallStack`` is just an
-alias for an implicit parameter ``?callStack :: CallStack``. This is an
-implementation detail and **should not** be considered part of the
-``CallStack`` API, we may decide to change the implementation in the
-future.
+**NOTE**: How ``HasCallStack`` is represented is an implementation detail
+and **should not** be considered part of the ``CallStack`` API, we may
+decide to change the implementation in the future.
 
 Compared with other sources of stack traces
 -------------------------------------------

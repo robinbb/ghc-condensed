@@ -1333,6 +1333,8 @@ packages:
     Later hunk: nor `NamedFieldPuns`, so Extensions.hs maps
     haskell-src-exts's `RecordPuns` to `Nothing` and drops the reverse
     mapping.
+    Later hunk: ImplicitParams is no longer a template-haskell Extension
+    constructor, so it maps to Nothing.
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -1951,6 +1953,11 @@ packages:
     compiler, and makePrisms names its prisms so, so the hunit test's
     Shape, whose constructors only its unused prisms mentioned, goes with
     its makePrisms.
+    Later hunk: template-haskell has no ImplicitParamT, ImplicitParamVarE or
+    ImplicitParamBindD any more, so Language.Haskell.TH.Lens loses the
+    _ImplicitParamT, _ImplicitParamVarE and _ImplicitParamBindD prisms (no
+    corpus package uses them) and the typeVarsEx and substType cases; the
+    purescript copy carries the same edit.
 
 - name: lifted-async
   version: 0.11.0
@@ -2628,6 +2635,9 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings; the purescript copy carries
     the same edit.
+    Later hunk: the dead OPTION 1 branch of Safe.Partial, a ?loc implicit
+    parameter this compiler cannot parse, is gone; the purescript copy carries
+    the same edit.
 - name: scientific
   version: 0.3.10.0
   tier: 1
@@ -3160,6 +3170,11 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the cabal, libtests copies carry
     the same edit.
+    Later hunk: this compiler has no implicit parameters, so the console
+    reporter passes its colour flag as an argument: buildTestOutput,
+    printStatistics, printStatisticsNoTime and withConsoleFormat take a Bool
+    first where they took ?colors (no corpus package calls them); the cabal and
+    libtests copies carry the same edit.
 - name: tasty-golden
   version: 2.3.6
   tier: 1
@@ -3371,6 +3386,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 4 modules rename their inner bindings; the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: template-haskell has no ImplicitParamT any more (this compiler
+    has no implicit parameters), so resolveTypeSynonyms, resolveInfixT, the
+    kind-signature collector, applySubstitution and freeVariables lose their
+    cases for it; the cabal, libtests and purescript copies carry the same edit.
 
 - name: th-expand-syns
   version: 0.4.12.0
@@ -3387,6 +3406,8 @@ packages:
     declares its variable at kind Type, which PolyKinds, always on in this compiler,
     would otherwise generalise, and testing/Main.hs splices StarT for the kind
     * in the quoted type it compares against, since StarIsType is off
+    Later hunk: template-haskell has no ImplicitParamT or ImplicitParamBindD any
+    more, so the traversals lose their cases for them.
 - name: th-lift
   version: 0.8.7
   tier: 1
@@ -4219,6 +4240,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 6 modules rename their inner bindings; the purescript copy carries
     the same edit.
+    Later hunk: Basement.Error.error read ?callstack, an implicit parameter no
+    given ever supplied, so its stack was always empty; with no implicit
+    parameters it passes emptyCallStack, the same value; the purescript copy
+    carries the same edit.
 
 - name: bimap
   version: 0.5.0
@@ -5680,6 +5705,10 @@ packages:
     calls at one type.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings.
+    Later hunk: this compiler has no implicit parameters, so every function of
+    System.IO.Encoding takes the encoding as its first argument where it took
+    ?enc, the module documentation shows the new form and the test suite passes
+    it.
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -6338,6 +6367,8 @@ packages:
     where theirs mention its type variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 5 modules rename their inner bindings.
+    Later hunk: encoding's System.IO.Encoding takes the encoding as an argument
+    (see encoding), so Hledger.Utils.IO passes it to hGetContents.
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -7301,6 +7332,8 @@ packages:
     head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: template-haskell has no ImplicitParamT any more, so typeVarsEx
+    loses its case for it.
 - name: mime-types
   version: 0.1.2.2
   tier: 2
@@ -9096,6 +9129,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     5 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: throwString and stringException read the call stack with
+    callStack instead of ?callStack, since this compiler has no implicit
+    parameters.
   reason: >-
     the hspec-discover preprocessor is expected on PATH and not declared as a
     build tool, so cabal does not provide it
@@ -10452,6 +10488,11 @@ packages:
     and no build-tool-depends on happy.
     Later hunk: the private alex-3.5.4.2 copy's wrapper template names the
     `token` signature's type variable `token'` (see alex).
+    Later hunk: the private protolude-0.3.5 copy's error reads the call stack
+    with callStack instead of ?callStack, since this compiler has no implicit
+    parameters; the private basement-0.0.16, safe-0.3.21, lens-5.3.6 and
+    th-abstraction-0.7.2.0 copies carry their packages' edits (see basement,
+    safe, lens, th-abstraction).
 
 - name: SafeSemaphore
   version: 0.10.1

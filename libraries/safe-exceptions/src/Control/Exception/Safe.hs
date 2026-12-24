@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ImplicitParams #-}
 -- | Please see the README.md file in the safe-exceptions repo for
 -- information on how to use this module. Relevant links:
 --
@@ -105,7 +104,7 @@ import Control.Monad (liftM, void)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Typeable (Typeable, cast)
 
-import GHC.Stack (prettySrcLoc)
+import GHC.Stack (prettySrcLoc, callStack)
 import GHC.Stack.Types (HasCallStack, CallStack, getCallStack)
 
 import GHC.Stack (withFrozenCallStack)
@@ -171,7 +170,7 @@ throwM = withFrozenCallStack throw
 --
 -- @since 0.1.5.0
 throwString :: (C.MonadThrow m, HasCallStack) => String -> m a
-throwString s = throwM (StringException s ?callStack)
+throwString s = throwM (StringException s callStack)
 
 -- | Exception type thrown by 'throwString'.
 --

@@ -41,7 +41,7 @@ module Language.Haskell.TH.Lib (
         normalB, guardedB, normalG, normalGE, patG, patGE, match, clause,
 
     -- *** Expressions
-        dyn, varE, unboundVarE, labelE, implicitParamVarE, conE, litE, staticE,
+        dyn, varE, unboundVarE, labelE, conE, litE, staticE,
         appE, appTypeE, uInfixE, parensE, infixE, infixApp, sectionL, sectionR,
         lamE, lam1E, lamCaseE, lamCasesE, tupE, unboxedTupE, unboxedSumE, condE,
         multiIfE, letE, caseE, appsE, listE, sigE, recConE, recUpdE, stringE,
@@ -63,7 +63,7 @@ module Language.Haskell.TH.Lib (
         infixT, uInfixT, promotedInfixT, promotedUInfixT,
         parensT, equalityT, listT, tupleT, unboxedTupleT, unboxedSumT,
         sigT, litT, wildCardT, promotedT, promotedTupleT, promotedNilT,
-        promotedConsT, implicitParamT,
+        promotedConsT,
     -- **** Type literals
     numTyLit, strTyLit, charTyLit,
     -- **** Strictness
@@ -131,9 +131,6 @@ module Language.Haskell.TH.Lib (
     -- **** Pattern Synonyms
     patSynD, patSynSigD, unidir, implBidir, explBidir, prefixPatSyn,
     infixPatSyn, recordPatSyn,
-
-    -- **** Implicit Parameters
-    implicitParamBindD,
 
     -- ** Reify
     thisModule,

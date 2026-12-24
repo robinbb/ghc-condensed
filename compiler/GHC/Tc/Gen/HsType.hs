@@ -1235,15 +1235,6 @@ tcHsType mode rn_ty@(HsExplicitTupleTy _ _ tys) exp_kind
   where
     arity = length tys
 
---------- Constraint types
-tcHsType mode rn_ty@(HsIParamTy _ (L _ n) ty) exp_kind
-  = do { massert (isTypeLevel (mode_tyki mode))
-       ; ty' <- tc_check_lhs_type mode ty liftedTypeKind
-       ; let n' = mkStrLitTy $ hsIPNameFS n
-       ; ipClass <- tcLookupKnownKeyClass ipClassKey
-       ; checkExpKind rn_ty (mkClassPred ipClass [n',ty'])
-                           constraintKind exp_kind }
-
 --------- Literals
 tcHsType _ rn_ty@(HsTyLit _ lit) exp_kind
   = tc_hs_lit_ty rn_ty lit exp_kind

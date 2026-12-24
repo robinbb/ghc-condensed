@@ -387,9 +387,6 @@ unboundVarE s = pure (UnboundVarE s)
 labelE :: Quote m => String -> m Exp
 labelE s = pure (LabelE s)
 
-implicitParamVarE :: Quote m => String -> m Exp
-implicitParamVarE n = pure (ImplicitParamVarE n)
-
 getFieldE :: Quote m => m Exp -> String -> m Exp
 getFieldE e f = do
   e' <- e
@@ -689,14 +686,6 @@ patSynSigD nm ty =
   do ty' <- ty
      pure $ PatSynSigD nm ty'
 
--- | Implicit parameter binding declaration. Can only be used in let
--- and where clauses which consist entirely of implicit bindings.
-implicitParamBindD :: Quote m => String -> m Exp -> m Dec
-implicitParamBindD n e =
-  do
-    e' <- e
-    pure $ ImplicitParamBindD n e'
-
 tySynEqn :: Quote m => (Maybe [m (TyVarBndr ())]) -> m Type -> m Type -> m TySynEqn
 tySynEqn mb_bndrs lhs rhs =
   do
@@ -837,12 +826,6 @@ equalityT = pure EqualityT
 
 wildCardT :: Quote m => m Type
 wildCardT = pure WildCardT
-
-implicitParamT :: Quote m => String -> m Type -> m Type
-implicitParamT n t
-  = do
-      t' <- t
-      pure $ ImplicitParamT n t'
 
 promotedT :: Quote m => Name -> m Type
 promotedT = pure . PromotedT
@@ -1099,7 +1082,6 @@ withDecDoc doc dec = do
     doc_loc (RoleAnnotD _ _)         = Nothing
     doc_loc (StandaloneDerivD _ _ _) = Nothing
     doc_loc (DefaultSigD _ _)        = Nothing
-    doc_loc (ImplicitParamBindD _ _) = Nothing
     doc_loc (DefaultD _)             = Nothing
 
 -- | Variant of 'withDecDoc' that applies the same documentation to

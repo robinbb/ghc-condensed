@@ -2621,7 +2621,6 @@ instance ExactPrint (GRHSs GhcPs (LocatedA (HsExpr GhcPs))) where
 
 instance ExactPrint (HsLocalBinds GhcPs) where
   getAnnotationEntry (HsValBinds (an,_) _) = fromAnn an
-  getAnnotationEntry (HsIPBinds{}) = NoEntryVal
   getAnnotationEntry (EmptyLocalBinds{}) = NoEntryVal
 
   setAnnotationAnchor (HsValBinds (an,w) a) anc ts cs = HsValBinds (setAnchorEpaL an anc ts cs, w) a
@@ -2645,12 +2644,6 @@ instance ExactPrint (HsLocalBinds GhcPs) where
                  return $ an1 { anns = (anns an1) { al_layout = AnnListLayout (EpaDelta ss dp []) }}
     return (HsValBinds (an2, w') valbinds')
 
-  exact (HsIPBinds (an,w) bs) = do
-    w' <- markEpToken w
-    (an2,bs') <- markAnnListA an $ \an0 -> do
-                           bs' <- markAnnotated bs
-                           return (an0, bs')
-    return (HsIPBinds (an2,w') bs')
   exact b@(EmptyLocalBinds _) = return b
 
 
@@ -2670,37 +2663,6 @@ instance ExactPrint (ValBind GhcPs GhcPs) where
 
   exact (VbBind b) = VbBind <$> markAnnotated b
   exact (VbSig  s) = VbSig  <$> markAnnotated s
-
--- ---------------------------------------------------------------------
-
-instance ExactPrint (HsIPBinds GhcPs) where
-  getAnnotationEntry = const NoEntryVal
-  setAnnotationAnchor a _ _ _ = a
-
-  exact (IPBinds x binds) = setLayoutBoth $ do
-      binds' <- mapM markAnnotated binds
-      return (IPBinds x binds')
-
--- ---------------------------------------------------------------------
-
-instance ExactPrint (IPBind GhcPs) where
-  getAnnotationEntry _ = NoEntryVal
-  setAnnotationAnchor a _ _ _ = a
-
-  exact (IPBind an lr rhs) = do
-    lr' <- markAnnotated lr
-    an0 <- markEpToken an
-    rhs' <- markAnnotated rhs
-    return (IPBind an0 lr' rhs')
-
-
--- ---------------------------------------------------------------------
-
-instance ExactPrint HsIPName where
-  getAnnotationEntry = const NoEntryVal
-  setAnnotationAnchor a _ _ _ = a
-
-  exact i@(HsIPName fs) = printStringAdvanceA ("?" ++ (unpackHText fs)) >> return i
 
 -- ---------------------------------------------------------------------
 
@@ -2944,9 +2906,6 @@ instance ExactPrint (HsExpr GhcPs) where
       NoSourceText   -> printStringAdvanceA (unpackHText l)  >> return ()
       SourceText txt -> printStringAdvanceA (unpackFS txt) >> return ()
     return x
-
-  exact x@(HsIPVar _ (HsIPName n))
-    = printStringAdvance ("?" ++ unpackHText n) >> return x
 
   exact x@(HsOverLit _an ol) = do
     case getOverloadedLiteralSourceText $ ol_val ol of
@@ -3913,11 +3872,6 @@ instance ExactPrint (HsType GhcPs) where
     ty' <- markAnnotated ty
     c' <- markEpToken c
     return (HsParTy (o',c') ty')
-  exact (HsIParamTy an n t) = do
-    n' <- markAnnotated n
-    an0 <- markEpUniToken an
-    t' <- markAnnotated t
-    return (HsIParamTy an0 n' t')
   exact (HsKindSig an ty k) = do
     ty' <- markAnnotated ty
     an0 <- markEpUniToken an

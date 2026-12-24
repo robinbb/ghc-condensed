@@ -578,7 +578,6 @@ addTickHsExpr :: HsExpr GhcTc -> TM (HsExpr GhcTc)
 addTickHsExpr e@(HsVar _ (L _ id')) =
     freeVar id' >> recSelTick id' >>= pure . maybe e wrap
   where wrap = foldr (\tick -> XExpr . HsTick tick . noLocA) e
-addTickHsExpr e@(HsIPVar {})            = return e
 addTickHsExpr e@(HsOverLit {})          = return e
 addTickHsExpr e@(HsOverLabel{})         = return e
 addTickHsExpr e@(HsLit {})              = return e
@@ -863,9 +862,6 @@ addTickHsLocalBinds :: HsLocalBinds GhcTc -> TM (HsLocalBinds GhcTc)
 addTickHsLocalBinds (HsValBinds x binds) =
         liftM (HsValBinds x)
                 (addTickHsValBinds binds)
-addTickHsLocalBinds (HsIPBinds x binds)  =
-        liftM (HsIPBinds x)
-                (addTickHsIPBinds binds)
 addTickHsLocalBinds (EmptyLocalBinds x)  = return (EmptyLocalBinds x)
 
 addTickHsValBinds :: HsValBindsLR GhcTc (GhcPass a)
@@ -877,17 +873,6 @@ addTickHsValBinds (XValBindsLR (HsVBG grps sigs)) = do
                       grps
         return $ XValBindsLR (HsVBG grps' sigs)
 addTickHsValBinds _ = panic "addTickHsValBinds"
-
-addTickHsIPBinds :: HsIPBinds GhcTc -> TM (HsIPBinds GhcTc)
-addTickHsIPBinds (IPBinds dictbinds ipbinds) =
-        liftM2 IPBinds
-                (return dictbinds)
-                (mapM (traverse (addTickIPBind)) ipbinds)
-
-addTickIPBind :: IPBind GhcTc -> TM (IPBind GhcTc)
-addTickIPBind (IPBind x nm e) =
-        liftM (IPBind x nm)
-               (addTickLHsExpr e)
 
 -- There is no location here, so we might need to use a context location??
 addTickSyntaxExpr :: SrcSpan -> SyntaxExpr GhcTc -> TM (SyntaxExpr GhcTc)
@@ -1325,7 +1310,6 @@ instance CollectFldBinders (Pat GhcTc) where
     go _ InvisPat{} = emptyVarEnv
 instance CollectFldBinders (HsLocalBinds GhcTc) where
   collectFldBinds (HsValBinds _ bnds) = collectFldBinds bnds
-  collectFldBinds HsIPBinds{} = emptyVarEnv
   collectFldBinds EmptyLocalBinds{} = emptyVarEnv
 instance CollectFldBinders (HsValBinds GhcTc) where
   collectFldBinds (ValBinds _ bnds) = collectFldBinds (val_binds bnds)

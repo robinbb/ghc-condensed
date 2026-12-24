@@ -37,7 +37,6 @@
 -fghci-history
 -fghci-sandbox
 -fhistory-size
--fimplicit-params
 -firrefutable-tuples
 -fmax-errors
 -fmax-pmcheck-iterations

@@ -89,7 +89,6 @@ dsLocalBinds :: HsLocalBinds GhcTc -> CoreExpr -> DsM CoreExpr
 dsLocalBinds (EmptyLocalBinds _)  body = return body
 dsLocalBinds b@(HsValBinds _ binds) body = putSrcSpanDs (spanHsLocaLBinds b) $
                                            dsValBinds binds body
-dsLocalBinds (HsIPBinds _ binds)  body = dsIPBinds  binds body
 
 -------------------------
 -- caller sets location
@@ -98,23 +97,6 @@ dsValBinds (XValBindsLR (HsVBG grps _)) body
   = do { dflags <- getDynFlags
        ; foldrM (ds_val_bind dflags) body grps }
 dsValBinds (ValBinds {})       _    = panic "dsValBinds ValBindsIn"
-
--------------------------
-dsIPBinds :: HsIPBinds GhcTc -> CoreExpr -> DsM CoreExpr
-dsIPBinds (IPBinds ev_binds ip_binds) body
-  = do  { dsTcEvBinds ev_binds $ \ ds_binds -> do
-        { let inner = mkCoreLets ds_binds body
-                -- The dict bindings may not be in
-                -- dependency order; hence Rec
-        ; foldrM ds_ip_bind inner ip_binds } }
-  where
-    ds_ip_bind :: LIPBind GhcTc -> CoreExpr -> DsM CoreExpr
-    -- Given (IPBind n s e), we have
-    --     n :: IP s ty, e :: ty
-    -- Use evWrapIP to convert `e` (the user-written RHS) to an IP dictionary
-    ds_ip_bind (L _ (IPBind n _ e)) body'
-      = do e' <- dsLExpr e
-           return (Let (NonRec n (evWrapIPE (idType n) e')) body')
 
 -------------------------
 -- caller sets location
@@ -562,7 +544,6 @@ dsExpr (HsUntypedSplice ext _) = dataConCantHappen ext
 -- HsSyn constructs that just shouldn't be here, because
 -- the renamer or typechecker removed them.  See GHC.Rename.Expr.
 -- Note [Handling overloaded and rebindable constructs]
-dsExpr (HsIPVar x _)      = dataConCantHappen x
 dsExpr (HsGetField x _ _) = dataConCantHappen x
 dsExpr (HsProjection x _) = dataConCantHappen x
 dsExpr (RecordUpd x _ _)  = dataConCantHappen x

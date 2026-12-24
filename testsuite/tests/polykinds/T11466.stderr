@@ -1,4 +1,4 @@
-
-T11466.hs:17:10: error: [GHC-75863]
-    • Illegal implicit parameter ‘?x::Int’
+T11466.hs:18:10: error: [GHC-75863]
+    • Illegal constraint ‘HasCallStack’ in this context
     • In the instance declaration for ‘Eq T’
+

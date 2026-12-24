@@ -38,12 +38,6 @@ The following syntax is stolen:
 
     Stolen by: :extension:`ForeignFunctionInterface`
 
-``?⟨varid⟩``
-    .. index::
-       single: implicit parameters
-
-    Stolen by: :extension:`ImplicitParams`
-
 ``[|``, ``[e|``, ``[p|``, ``[d|``, ``[t|``, ``[||``, ``[e||``
     .. index::
        single: Quasi-quotes

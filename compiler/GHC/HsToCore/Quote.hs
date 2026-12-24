@@ -1493,10 +1493,6 @@ repTy (HsTyLit _ lit) = do
                           lit' <- repTyLit lit
                           repTLit lit'
 repTy (HsWildCardTy _) = repTWildCard
-repTy (HsIParamTy _ n t) = do
-                             n' <- rep_implicit_param_name (unLoc n)
-                             t' <- repLTy t
-                             repTImplicitParam n' t'
 
 repTy ty                      = notHandled (ThExoticFormOfType ty)
 
@@ -1567,7 +1563,6 @@ repE (HsHole (HoleVar (L _ uv))) = do
   name <- repRdrName uv
   repUnboundVar name
 repE (HsHole HoleError) = panic "repE: HoleError"
-repE (HsIPVar _ n) = rep_implicit_param_name n >>= repImplicitParamVar
 repE (HsOverLabel _ s) = repOverLabel (mkFastStringShortText s)
 
         -- Remember, we're desugaring renamer output here, so
@@ -1934,13 +1929,6 @@ repBinds (EmptyLocalBinds _)
   = do  { core_list <- coreListM decTyConOcc []
         ; return ([], core_list) }
 
-repBinds (HsIPBinds _ (IPBinds _ decs))
- = do   { ips <- mapM rep_implicit_param_bind decs
-        ; core_list <- coreListM decTyConOcc
-                                (de_loc (sort_by_loc ips))
-        ; return ([], core_list)
-        }
-
 repBinds (HsValBinds _ decs)
  = do   { let { bndrs = hsScopedTvBinders decs ++ collectHsValBinders CollNoDictBinders decs }
                 -- No need to worry about detailed scopes within
@@ -1953,16 +1941,6 @@ repBinds (HsValBinds _ decs)
         ; core_list <- coreListM decTyConOcc
                                 (de_loc (sort_by_loc prs))
         ; return (ss, core_list) }
-
-rep_implicit_param_bind :: LIPBind GhcRn -> MetaM (SrcSpan, Core (M TH.Dec))
-rep_implicit_param_bind (L loc (IPBind _ (L _ n) (L _ rhs)))
- = do { name <- rep_implicit_param_name n
-      ; rhs' <- repE rhs
-      ; ipb <- repImplicitParamBind name rhs'
-      ; return (locA loc, ipb) }
-
-rep_implicit_param_name :: HsIPName -> MetaM (Core String)
-rep_implicit_param_name (HsIPName name) = lift $ coreStringLit (mkFastStringShortText name)
 
 rep_val_binds :: HsValBinds GhcRn -> MetaM [(SrcSpan, Core (M TH.Dec))]
 -- Assumes: all the binders of the binding are already in the meta-env
@@ -2592,9 +2570,6 @@ repSectionL (MkC x) (MkC y) = krep2 sectionLOcc [x,y]
 repSectionR :: Core (M TH.Exp) -> Core (M TH.Exp) -> MetaM (Core (M TH.Exp))
 repSectionR (MkC x) (MkC y) = krep2 sectionROcc [x,y]
 
-repImplicitParamVar :: Core String -> MetaM (Core (M TH.Exp))
-repImplicitParamVar (MkC x) = krep2 implicitParamVarEOcc [x]
-
 ------------ Right hand sides (guarded expressions) ----
 repGuarded :: Core [M (TH.Guard, TH.Exp)] -> MetaM (Core (M TH.Body))
 repGuarded (MkC pairs) = krep2 guardedBOcc [pairs]
@@ -2838,9 +2813,6 @@ repFunDep (MkC xs) (MkC ys) = rep2_nw funDepName [xs, ys]
 repProto :: KnownOcc -> Core TH.Name -> Core (M TH.Type) -> MetaM (Core (M TH.Dec))
 repProto mk_sig (MkC s) (MkC ty) = krep2 mk_sig [s, ty]
 
-repImplicitParamBind :: Core String -> Core (M TH.Exp) -> MetaM (Core (M TH.Dec))
-repImplicitParamBind (MkC n) (MkC e) = krep2 implicitParamBindDOcc [n, e]
-
 repCtxt :: Core [(M TH.Pred)] -> MetaM (Core (M TH.Cxt))
 repCtxt (MkC tys) = rep2 cxtName [tys]
 
@@ -2961,9 +2933,6 @@ repTLit (MkC lit) = rep2 litTName [lit]
 
 repTWildCard :: MetaM (Core (M TH.Type))
 repTWildCard = rep2 wildCardTName []
-
-repTImplicitParam :: Core String -> Core (M TH.Type) -> MetaM (Core (M TH.Type))
-repTImplicitParam (MkC n) (MkC e) = rep2 implicitParamTName [n, e]
 
 repTStar :: MetaM (Core (M TH.Type))
 repTStar = rep2 starKName []

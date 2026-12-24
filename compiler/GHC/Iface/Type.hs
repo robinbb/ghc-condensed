@@ -1776,13 +1776,7 @@ pprTyTcApp ctxt_prec tc tys =
     getPprDebug $ \debug ->
     getPprStyle $ \style ->
 
-    if | ifaceTyConName tc `hasKey` ipClassKey
-       , IA_Arg (IfaceLitTy (IfaceStrTyLit n))
-                (IfaceForAllTyFlag Required) (IA_Arg ty (IfaceForAllTyFlag Required) IA_Nil) <- tys
-       -> maybeParen ctxt_prec funPrec
-         $ char '?' <> ftext (getLexicalFastString n) <> dcolon <> ppr_ty topPrec ty
-
-       | IfaceTupleTyCon arity sort <- ifaceTyConSort info
+    if | IfaceTupleTyCon arity sort <- ifaceTyConSort info
        , not debug
        , arity == ifaceVisAppArgsLength tys
        -> ppr_tuple ctxt_prec sort (ifaceTyConIsPromoted info) tys

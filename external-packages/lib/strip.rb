@@ -17,7 +17,8 @@ module Strip
   # The extensions this compiler has removed. Their behaviour is fixed
   # (always on, or always off for CUSKs, StarIsType, DeepSubsumption,
   # NPlusKPatterns, NondecreasingIndentation, RecursiveDo, ApplicativeDo,
-  # QualifiedDo, NumDecimals, QualifiedStrings, Arrows and ImplicitPrelude),
+  # QualifiedDo, NumDecimals, QualifiedStrings, Arrows, ImplicitPrelude and
+  # ImplicitParams),
   # so dropping the name changes nothing the compiler could still do for the
   # package.
   REMOVED = %w[
@@ -27,7 +28,7 @@ module Strip
     DisambiguateRecordFields DoRec DuplicateRecordFields
     ExistentialQuantification ExplicitForAll ExplicitLevelImports
     ExplicitNamespaces FlexibleContexts FlexibleInstances GADTs GADTSyntax
-    HexFloatLiterals ImplicitPrelude
+    HexFloatLiterals ImplicitParams ImplicitPrelude
     ImplicitStagePersistence ImpredicativeTypes IncoherentInstances
     InstanceSigs KindSignatures
     LambdaCase ListTuplePuns MonoLocalBinds MonomorphismRestriction

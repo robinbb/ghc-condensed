@@ -1,4 +1,3 @@
-{-# LANGUAGE ImplicitParams #-}
 {-# OPTIONS_GHC -dcore-lint #-}
 module Main where
 
@@ -13,28 +12,24 @@ import Prelude (Num((-)))
 
 import GHC.Stack
 
-f0 = putStrLn $ prettyCallStack ?loc
+f0 = putStrLn $ prettyCallStack callStack
      -- should be empty
 
-f1 :: (?loc :: CallStack) => IO ()
-f1 = putStrLn $ prettyCallStack ?loc
+f1 :: HasCallStack => IO ()
+f1 = putStrLn $ prettyCallStack callStack
      -- should show the location of f1's call-site
 
-f3 :: ((?loc :: CallStack) => () -> IO ()) -> IO ()
+f3 :: (HasCallStack => () -> IO ()) -> IO ()
 f3 x = x ()
        -- the call-site for the functional argument should be added to the
        -- stack..
 
-f4 :: (?loc :: CallStack) => ((?loc :: CallStack) => () -> IO ()) -> IO ()
+f4 :: HasCallStack => (HasCallStack => () -> IO ()) -> IO ()
 f4 x = x ()
        -- as should the call-site for f4 itself
 
-f5 :: (?loc1 :: CallStack) => ((?loc2 :: CallStack) => () -> IO ()) -> IO ()
-f5 x = x ()
-       -- we only push new call-sites onto CallStacks with the name IP name
-
-f6 :: (?loc :: CallStack) => Int -> IO ()
-f6 0 = putStrLn $ prettyCallStack ?loc
+f6 :: HasCallStack => Int -> IO ()
+f6 0 = putStrLn $ prettyCallStack callStack
 f6 n = f6 (n-1)
        -- recursive functions add a SrcLoc for each recursive call
 
@@ -45,8 +40,7 @@ f7 = putStrLn (prettyCallStack $ id (\_ -> callStack) ())
 main :: IO ()
 main = do f0
           f1
-          f3 (\ () -> putStrLn $ prettyCallStack ?loc)
-          f4 (\ () -> putStrLn $ prettyCallStack ?loc)
-          f5 (\ () -> putStrLn $ prettyCallStack ?loc3)
+          f3 (\ () -> putStrLn $ prettyCallStack callStack)
+          f4 (\ () -> putStrLn $ prettyCallStack callStack)
           f6 5
           f7

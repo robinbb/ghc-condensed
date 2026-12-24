@@ -359,19 +359,19 @@ updInertDicts :: DictCt -> TcS ()
 updInertDicts dict_ct
   = do { traceTcS "Adding inert dict" (ppr dict_ct)
 
-       -- For Given implicit parameters (only), delete any existing
-       -- Givens for the same implicit parameter.
-       -- See Note [Shadowing of implicit parameters]
+       -- For Given IP constraints (only), delete any existing
+       -- Givens for the same name.
+       -- See Note [Shadowing of IP constraints]
        ; deleteGivenIPs dict_ct
 
        -- Add the new constraint to the inert set
        ; updInertCans (updDicts (addDict dict_ct)) }
 
 deleteGivenIPs :: DictCt -> TcS ()
--- Special magic when adding a Given implicit parameter to the inert set
--- For [G] ?x::ty, remove any existing /Givens/ mentioning ?x,
---    from /both/ inert_cans /and/ inert_solved_dicts (#23761)
--- See Note [Shadowing of implicit parameters]
+-- Special magic when adding a Given IP constraint to the inert set
+-- For [G] IP "callStack" ty, remove any existing /Givens/ mentioning
+--    "callStack", from /both/ inert_cans /and/ inert_solved_dicts (#23761)
+-- See Note [Shadowing of IP constraints]
 deleteGivenIPs (DictCt { di_cls = cls, di_ev = ev, di_tys = tys })
   | isGiven ev
   , Just (str_ty, _) <- isIPPred_maybe cls tys
@@ -384,7 +384,7 @@ deleteGivenIPs (DictCt { di_cls = cls, di_ev = ev, di_tys = tys })
     keep_can, keep_solved :: Type -> DictCt -> Bool
     -- keep_can: we keep an inert dictionary UNLESS
     --   (1) it is a Given
-    --   (2) it binds an implicit parameter (?str :: ty) for the given 'str'
+    --   (2) it binds an IP constraint (IP str ty) for the given 'str'
     --       regardless of 'ty', possibly via its superclasses
     -- The test is a bit conservative, hence `mightMentionIP` and `typesAreApart`
     -- See Note [Using typesAreApart when calling mightMentionIP]
@@ -392,7 +392,7 @@ deleteGivenIPs (DictCt { di_cls = cls, di_ev = ev, di_tys = tys })
     --
     -- keep_solved: same as keep_can, but for /all/ constraints not just Givens
     --
-    -- Why two functions?  See (SIP3) in Note [Shadowing of implicit parameters]
+    -- Why two functions?  See (SIP3) in Note [Shadowing of IP constraints]
     keep_can str (DictCt { di_ev = ev', di_cls = cls', di_tys = tys' })
       = not (isGiven ev'                -- (1)
           && mentions_ip str cls' tys')  -- (2)
@@ -400,7 +400,7 @@ deleteGivenIPs (DictCt { di_cls = cls, di_ev = ev, di_tys = tys })
       = not (mentions_ip str cls'' tys'')
 
     -- mentions_ip: the inert constraint might provide evidence
-    -- for an implicit parameter (?str :: ty) for the given 'str'
+    -- for an IP constraint (IP str ty) for the given 'str'
     mentions_ip str cls1 tys1
       = mightMentionIP (not . typesAreApart str) (const True) cls1 tys1
 
@@ -588,8 +588,8 @@ updSolvedDicts what dict_ct@(DictCt { di_cls = cls, di_tys = tys, di_ev = ev })
        ; let contains_callstack_or_exceptionCtx =
                mightMentionIP
                  (const True)
-                    -- NB: the name of the call-stack IP is irrelevant
-                    -- e.g (?foo :: CallStack) counts!
+                    -- NB: the name is not checked; GHC accepts only
+                    -- "callStack" with a CallStack payload anyway
                  (is_callstack <||> is_exceptionCtx)
                  cls tys
        -- See Note [Don't add HasCallStack constraints to the solved set]
@@ -624,15 +624,15 @@ to the solved set, or we might fail to accumulate the proper call stack, as was
 reported in #25529.
 
 Recall that HasCallStack constraints (and the related HasExceptionContext
-constraints) are implicit parameter constraints, and are accumulated as per
+constraints) are IP constraints, and are accumulated as per
 Note [Overview of implicit CallStacks] in GHC.Tc.Types.Evidence.
 
 When we solve a Wanted that contains a HasCallStack constraint, we don't want
 to cache the result, because re-using that solution means re-using the call-stack
 in a different context!
 
-See also Note [Shadowing of implicit parameters], which deals with a similar
-problem with Given implicit parameter constraints.
+See also Note [Shadowing of IP constraints], which deals with a similar
+problem with Given IP constraints.
 
 Note [Using isCallStackTy in mightMentionIP]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -642,7 +642,7 @@ constraint. We do this using the 'mentionsIP' function, but as per
 Note [Using typesAreApart when calling mightMentionIP] we don't want to simply do:
 
   mightMentionIP
-    (const True) -- (ignore the implicit parameter string)
+    (const True) -- (ignore the name)
     (isCallStackTy <||> isExceptionContextTy)
 
 because this does not account for e.g. a type family that reduces to CallStack.

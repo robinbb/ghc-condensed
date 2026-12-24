@@ -45,7 +45,6 @@ data Extension
    | TemplateHaskell
    | TemplateHaskellQuotes    -- subset of TH supported by stage1, no splice
    | QuasiQuotes
-   | ImplicitParams
    | AllowAmbiguousTypes
    | UnboxedTuples
    | UnboxedSums

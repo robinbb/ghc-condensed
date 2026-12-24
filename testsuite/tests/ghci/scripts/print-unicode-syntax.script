@@ -1,5 +1,5 @@
 :set -fprint-unicode-syntax
-:set -XImplicitParams -XMultiWayIf -XPatternSynonyms -XTemplateHaskell -XTypeFamilyDependencies
+:set -XMultiWayIf -XPatternSynonyms -XTemplateHaskell -XTypeFamilyDependencies
 
 ---------------------------------------
 -- Double-colon checks
@@ -8,8 +8,8 @@ import Data.Kind
 [d| type Foo :: Type |]
 
 :{
-foo :: (?imp :: Int) => Int
-foo = ?imp
+foo :: GHC.Stack.HasCallStack => Int
+foo = 0
 :}
 :t foo
 

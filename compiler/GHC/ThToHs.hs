@@ -160,11 +160,6 @@ wrapParLA add_par x = CvtM (\_ loc -> Right (add_par (L (noAnnSrcSpan loc) x), l
 wrapMsg :: ThingBeingConverted -> CvtM' ConversionFailReason a -> CvtM' RunSpliceFailReason a
 wrapMsg what = mapCvtMError (ConversionFail what)
 
-wrapL :: CvtM a -> CvtM (Located a)
-wrapL m = do
-  loc <- getL
-  fmap (L loc) m
-
 wrapGL :: HasAnnotation e => CvtM a -> CvtM (GenLocated e a)
 wrapGL m = do
   loc <- getL
@@ -476,12 +471,6 @@ cvtDec (TH.PatSynSigD nm ty)
        ; ty' <- cvtPatSynSigTy ty
        ; returnJustLA $ Hs.SigD noExtField $ PatSynSig noAnn [nm'] ty'}
 
--- Implicit parameter bindings are handled in cvtLocalDecs and
--- cvtImplicitParamBind. They are not allowed in any other scope, so
--- reaching this case indicates an error.
-cvtDec (TH.ImplicitParamBindD _ _)
-  = failWith InvalidImplicitParamBinding
-
 -- Convert a @data@ declaration.
 cvtDataDec :: TH.Cxt -> TH.Name -> [TH.TyVarBndr TH.BndrVis]
     -> Maybe TH.Kind -> [TH.Con] -> [TH.DerivClause]
@@ -663,10 +652,6 @@ is_datafam_inst (L loc (Hs.InstD  _ (DataFamInstD { dfid_inst = d })))
   = Left (L loc d)
 is_datafam_inst decl
   = Right decl
-
-is_ip_bind :: TH.Dec -> Either (String, TH.Exp) TH.Dec
-is_ip_bind (TH.ImplicitParamBindD n e) = Left (n, e)
-is_ip_bind decl             = Right decl
 
 ---------------------------------------------------
 --      Data types
@@ -1019,19 +1004,13 @@ cvtInlinePhases inline phases =
 
 cvtLocalDecs :: THDeclDescriptor -> [TH.Dec] -> CvtM (HsLocalBinds GhcPs)
 cvtLocalDecs declDescr ds
-  = case partitionWith is_ip_bind ds of
-      ([], []) -> return (EmptyLocalBinds noExtField)
-      ([], _) -> do
+  | null ds = return (EmptyLocalBinds noExtField)
+  | otherwise = do
         ds' <- cvtDecs ds
         let (binds, bads) = partitionWith is_valbind ds'
         for_ (nonEmpty bads) $ \ bad_decls ->
           failWith (IllegalDeclaration declDescr $ IllegalDecls bad_decls)
         return (HsValBinds noAnn (ValBinds noExtField binds))
-      (ip_binds, []) -> do
-        binds <- mapM (uncurry cvtImplicitParamBind) ip_binds
-        return (HsIPBinds noAnn (IPBinds noExtField binds))
-      ((_:_), (_:_)) ->
-        failWith ImplicitParamsWithOtherBinds
 
 is_valbind :: LHsDecl (GhcPass p) -> Either (ValBind (GhcPass p) (GhcPass p)) (LHsDecl (GhcPass p))
 is_valbind (L l (Hs.ValD _ b)) = Left (VbBind (L l b))
@@ -1045,12 +1024,6 @@ cvtClause ctxt (Clause ps body wheres)
         ; g'  <- cvtGuard body
         ; ds' <- cvtLocalDecs WhereClause wheres
         ; returnLA $ Hs.Match noExtField ctxt (noLocA pps) (GRHSs emptyComments g' ds') }
-
-cvtImplicitParamBind :: String -> TH.Exp -> CvtM (LIPBind GhcPs)
-cvtImplicitParamBind n e = do
-    n' <- wrapL (ipName n)
-    e' <- cvtl e
-    returnLA (IPBind noAnn (reLoc n') e')
 
 -------------------------------------------------------------------
 --              Expressions
@@ -1186,7 +1159,6 @@ cvtl e = wrapLA (cvt e)
                               { s' <- vcName s
                               ; wrapParLA mkHsVar s' }
     cvt (LabelE s)       = return $ HsOverLabel NoSourceText (packHText s)
-    cvt (ImplicitParamVarE n) = do { n' <- ipName n; return $ HsIPVar noExtField n' }
     cvt (GetFieldE exp' f) = do { e' <- cvtl exp'
                                ; return $ HsGetField noExtField e'
                                          (L noSrcSpanA (DotFieldOcc noAnn (L noSrcSpanA (FieldLabelString (packHText f))))) }
@@ -1856,12 +1828,6 @@ cvtTypeKind typeOrKind ty
              | otherwise ->
                    do { eq_tc <- returnLA eqTyCon_RDR
                       ; mk_apps (HsTyVar noAnn NotPromoted eq_tc) tys' }
-           ImplicitParamT n t
-             -> do { n' <- wrapL $ ipName n
-                   ; t' <- cvtType t
-                   ; returnLA (HsIParamTy noAnn (reLoc n') t')
-                   }
-
            _ -> failWith (MalformedType typeOrKind ty)
     }
 
@@ -2168,11 +2134,6 @@ fldName con n = cvtName (OccName.fieldName $ fsLit con) n
 
 fldNameN :: String -> TH.Name -> CvtM (LocatedN RdrName)
 fldNameN con n = wrapLN (fldName con n)
-
-ipName :: String -> CvtM HsIPName
-ipName n
-  = do { unless (okVarOcc n) (failWith (IllegalOccName OccName.varName n))
-       ; return (HsIPName (packHText n)) }
 
 cvtName :: OccName.NameSpace -> TH.Name -> CvtM RdrName
 cvtName ctxt_ns (TH.Name occ flavour)

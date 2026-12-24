@@ -1,10 +1,10 @@
-{-# LANGUAGE ImplicitParams #-}
 
 module Bug where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Kind (Type)
+import GHC.Stack (HasCallStack)
 
 type family St (a :: k) :: Type
 type family Ev (a :: k) :: Type -> Type
@@ -15,7 +15,7 @@ data T2 h g = C2 (h ())
 class (h ~ Ev g, s ~ St g) => Ren s h g
 
 f1 ::
-  (s ~ St h, Ren s h g, ?settings :: settings)
+  (s ~ St h, Ren s h g, HasCallStack)
   => (g v -> g ()) -> g v -> g ()
 f1 form = (\_ a -> a) (C1 (f2 {-@g-})) form
 

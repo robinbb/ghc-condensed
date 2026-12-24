@@ -439,7 +439,6 @@ fromSpecTyVarBndr (L loc (HsTvb xtv flag idp k)) = do
 annBinds :: EpToken "where" -> EpAnnComments -> HsLocalBinds GhcPs
   -> (HsLocalBinds GhcPs, Maybe EpAnnComments)
 annBinds w cs (HsValBinds an bs)  = (HsValBinds (add_where w (fst an) cs) bs, Nothing)
-annBinds w cs (HsIPBinds an bs)   = (HsIPBinds (add_where w (fst an) cs) bs, Nothing)
 annBinds _ cs  (EmptyLocalBinds x) = (EmptyLocalBinds x, Just cs)
 
 add_where :: EpToken "where" -> EpAnn AnnList -> EpAnnComments

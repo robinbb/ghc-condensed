@@ -1,6 +1,5 @@
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE CPP             #-}
-{-# LANGUAGE ImplicitParams  #-}
 
 -- | ConstraintKind synonym for marking partial functions
 module Safe.Partial(Partial) where
@@ -31,8 +30,6 @@ import GHC.Stack
 --   will ensure that they produce useful stack traces.
 #if OPTION == 0
 type Partial = (() :: Constraint)
-#elif OPTION == 1
-type Partial = (?loc :: CallStack)
 #else
 type Partial = HasCallStack
 #endif

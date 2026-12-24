@@ -147,7 +147,6 @@ instance HasTypeVars Type where
   typeVarsEx _ _ t@UnboxedSumT{}      = pure t
   typeVarsEx s f (AppKindT t k)       = AppKindT <$> typeVarsEx s f t
                                                  <*> typeVarsEx s f k
-  typeVarsEx s f (ImplicitParamT n t) = ImplicitParamT n <$> typeVarsEx s f t
   typeVarsEx s f (ForallVisT bs ty)   = ForallVisT bs <$> typeVarsEx s' f ty
        where s' = s `Set.union` setOf typeVars bs
   typeVarsEx _ _ t@MulArrowT{}        = pure t

@@ -1,6 +1,5 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE ImplicitParams #-}
 -- |
 -- Module      : GHC.Stack.Annotation.Experimental
 -- Description : Push annotation stack frames onto the Haskell call stack
@@ -205,7 +204,7 @@ annotateCallStack b = unsafePerformIO $ withFrozenCallStack $
 -- WARNING: forces the evaluation of @b@ to WHNF.
 annotateStackString :: forall b . HasCallStack => String -> b -> b
 annotateStackString ann =
-  annotateStack (StringAnnotation (callStackHeadSrcLoc ?callStack) ann)
+  annotateStack (StringAnnotation (callStackHeadSrcLoc callStack) ann)
 
 -- | @'annotateStackShow' showable b@ annotates the evaluation stack of @b@
 -- with the value @showable@.
@@ -216,7 +215,7 @@ annotateStackString ann =
 -- WARNING: forces the evaluation of @b@ to WHNF.
 annotateStackShow :: forall a b . (HasCallStack, Typeable a, Show a) => a -> b -> b
 annotateStackShow ann =
-  annotateStack (ShowAnnotation (callStackHeadSrcLoc ?callStack) ann)
+  annotateStack (ShowAnnotation (callStackHeadSrcLoc callStack) ann)
 
 -- | @'annotateStackIO' showable b@ annotates the evaluation stack of @b@
 -- with the value @showable@.
@@ -234,7 +233,7 @@ annotateStackIO ann (IO act) =
 -- information to stack traces.
 annotateStackStringIO :: forall b . HasCallStack => String -> IO b -> IO b
 annotateStackStringIO ann =
-  annotateStackIO (StringAnnotation (callStackHeadSrcLoc ?callStack) ann)
+  annotateStackIO (StringAnnotation (callStackHeadSrcLoc callStack) ann)
 
 -- | @'annotateStackShowIO' msg b@ annotates the evaluation stack of @b@
 -- with the value @msg@.
@@ -243,7 +242,7 @@ annotateStackStringIO ann =
 -- information to stack traces.
 annotateStackShowIO :: forall a b . (HasCallStack, Show a) => a -> IO b -> IO b
 annotateStackShowIO ann =
-  annotateStackIO (ShowAnnotation (callStackHeadSrcLoc ?callStack) ann)
+  annotateStackIO (ShowAnnotation (callStackHeadSrcLoc callStack) ann)
 
 -- | @'annotateCallStackIO' b@ annotates the evaluation stack of @b@ with the
 -- current 'callstack'.
@@ -252,4 +251,4 @@ annotateStackShowIO ann =
 -- information to stack traces.
 annotateCallStackIO :: HasCallStack => IO a -> IO a
 annotateCallStackIO =
-  annotateStackIO (CallStackAnnotation ?callStack)
+  annotateStackIO (CallStackAnnotation callStack)

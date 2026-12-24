@@ -67,7 +67,6 @@ module Language.Haskell.TH where
     | DefaultSigD Name Type
     | PatSynD Name PatSynArgs PatSynDir Pat
     | PatSynSigD Name PatSynType
-    | ImplicitParamBindD GHC.Internal.Base.String Exp
   type DecQ :: GHC.Internal.Types.Type
   type DecQ = Q Dec
   type DecidedStrictness :: GHC.Internal.Types.Type
@@ -118,7 +117,6 @@ module Language.Haskell.TH where
     | StaticE Exp
     | UnboundVarE Name
     | LabelE GHC.Internal.Base.String
-    | ImplicitParamVarE GHC.Internal.Base.String
     | GetFieldE Exp GHC.Internal.Base.String
     | ProjectionE (GHC.Internal.Base.NonEmpty GHC.Internal.Base.String)
     | TypedBracketE Exp
@@ -145,7 +143,6 @@ module Language.Haskell.TH where
     | TemplateHaskell
     | TemplateHaskellQuotes
     | QuasiQuotes
-    | ImplicitParams
     | AllowAmbiguousTypes
     | UnboxedTuples
     | UnboxedSums
@@ -361,7 +358,7 @@ module Language.Haskell.TH where
   type TyVarBndrVis :: GHC.Internal.Types.Type
   type TyVarBndrVis = TyVarBndr BndrVis
   type Type :: GHC.Internal.Types.Type
-  data Type = ForallT [TyVarBndr Specificity] Cxt Type | ForallVisT [TyVarBndr ()] Type | AppT Type Type | AppKindT Type Kind | SigT Type Kind | VarT Name | ConT Name | PromotedT Name | InfixT Type Name Type | UInfixT Type Name Type | PromotedInfixT Type Name Type | PromotedUInfixT Type Name Type | ParensT Type | TupleT GHC.Internal.Types.Int | UnboxedTupleT GHC.Internal.Types.Int | UnboxedSumT SumArity | ArrowT | MulArrowT | EqualityT | ListT | PromotedTupleT GHC.Internal.Types.Int | PromotedNilT | PromotedConsT | StarT | ConstraintT | LitT TyLit | WildCardT | ImplicitParamT GHC.Internal.Base.String Type
+  data Type = ForallT [TyVarBndr Specificity] Cxt Type | ForallVisT [TyVarBndr ()] Type | AppT Type Type | AppKindT Type Kind | SigT Type Kind | VarT Name | ConT Name | PromotedT Name | InfixT Type Name Type | UInfixT Type Name Type | PromotedInfixT Type Name Type | PromotedUInfixT Type Name Type | ParensT Type | TupleT GHC.Internal.Types.Int | UnboxedTupleT GHC.Internal.Types.Int | UnboxedSumT SumArity | ArrowT | MulArrowT | EqualityT | ListT | PromotedTupleT GHC.Internal.Types.Int | PromotedNilT | PromotedConsT | StarT | ConstraintT | LitT TyLit | WildCardT
   type TypeFamilyHead :: GHC.Internal.Types.Type
   data TypeFamilyHead = TypeFamilyHead Name [TyVarBndr BndrVis] FamilyResultSig (GHC.Internal.Maybe.Maybe InjectivityAnn)
   type TypeQ :: GHC.Internal.Types.Type
@@ -455,9 +452,6 @@ module Language.Haskell.TH where
   guardedB :: forall (m :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type). Quote m => [m (Guard, Exp)] -> m Body
   hoistCode :: forall (m :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type) (n :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type) (r :: GHC.Internal.Types.RuntimeRep) (a :: TYPE r). GHC.Internal.Base.Monad m => (forall x. m x -> n x) -> Code m a -> Code n a
   implBidir :: forall (m :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type). Quote m => m PatSynDir
-  implicitParamBindD :: forall (m :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type). Quote m => GHC.Internal.Base.String -> m Exp -> m Dec
-  implicitParamT :: forall (m :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type). Quote m => GHC.Internal.Base.String -> m Type -> m Type
-  implicitParamVarE :: forall (m :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type). Quote m => GHC.Internal.Base.String -> m Exp
   inferR :: Role
   inferredSpec :: Specificity
   infixApp :: forall (m :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type). Quote m => m Exp -> m Exp -> m Exp -> m Exp
@@ -696,7 +690,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | TemplateHaskell
     | TemplateHaskellQuotes
     | QuasiQuotes
-    | ImplicitParams
     | AllowAmbiguousTypes
     | UnboxedTuples
     | UnboxedSums
@@ -926,9 +919,6 @@ module Language.Haskell.TH.Lib where
   getFieldE :: forall (m :: Type -> Type). GHC.Internal.TH.Monad.Quote m => m GHC.Internal.TH.Syntax.Exp -> GHC.Internal.Base.String -> m GHC.Internal.TH.Syntax.Exp
   guardedB :: forall (m :: Type -> Type). GHC.Internal.TH.Monad.Quote m => [m (GHC.Internal.TH.Syntax.Guard, GHC.Internal.TH.Syntax.Exp)] -> m GHC.Internal.TH.Syntax.Body
   implBidir :: forall (m :: Type -> Type). GHC.Internal.TH.Monad.Quote m => m GHC.Internal.TH.Syntax.PatSynDir
-  implicitParamBindD :: forall (m :: Type -> Type). GHC.Internal.TH.Monad.Quote m => GHC.Internal.Base.String -> m GHC.Internal.TH.Syntax.Exp -> m GHC.Internal.TH.Syntax.Dec
-  implicitParamT :: forall (m :: Type -> Type). GHC.Internal.TH.Monad.Quote m => GHC.Internal.Base.String -> m GHC.Internal.TH.Syntax.Type -> m GHC.Internal.TH.Syntax.Type
-  implicitParamVarE :: forall (m :: Type -> Type). GHC.Internal.TH.Monad.Quote m => GHC.Internal.Base.String -> m GHC.Internal.TH.Syntax.Exp
   inferR :: GHC.Internal.TH.Syntax.Role
   inferredSpec :: GHC.Internal.TH.Syntax.Specificity
   infixApp :: forall (m :: Type -> Type). GHC.Internal.TH.Monad.Quote m => m GHC.Internal.TH.Syntax.Exp -> m GHC.Internal.TH.Syntax.Exp -> m GHC.Internal.TH.Syntax.Exp -> m GHC.Internal.TH.Syntax.Exp
@@ -1317,7 +1307,6 @@ module Language.Haskell.TH.Syntax where
     | DefaultSigD Name Type
     | PatSynD Name PatSynArgs PatSynDir Pat
     | PatSynSigD Name PatSynType
-    | ImplicitParamBindD GHC.Internal.Base.String Exp
   type DecidedStrictness :: GHC.Internal.Types.Type
   data DecidedStrictness = DecidedLazy | DecidedStrict | DecidedUnpack
   type DerivClause :: GHC.Internal.Types.Type
@@ -1356,7 +1345,6 @@ module Language.Haskell.TH.Syntax where
     | StaticE Exp
     | UnboundVarE Name
     | LabelE GHC.Internal.Base.String
-    | ImplicitParamVarE GHC.Internal.Base.String
     | GetFieldE Exp GHC.Internal.Base.String
     | ProjectionE (GHC.Internal.Base.NonEmpty GHC.Internal.Base.String)
     | TypedBracketE Exp
@@ -1381,7 +1369,6 @@ module Language.Haskell.TH.Syntax where
     | TemplateHaskell
     | TemplateHaskellQuotes
     | QuasiQuotes
-    | ImplicitParams
     | AllowAmbiguousTypes
     | UnboxedTuples
     | UnboxedSums
@@ -1600,7 +1587,7 @@ module Language.Haskell.TH.Syntax where
   type TyVarBndr :: GHC.Internal.Types.Type -> GHC.Internal.Types.Type
   data TyVarBndr flag = PlainTV Name flag | KindedTV Name flag Kind
   type Type :: GHC.Internal.Types.Type
-  data Type = ForallT [TyVarBndr Specificity] Cxt Type | ForallVisT [TyVarBndr ()] Type | AppT Type Type | AppKindT Type Kind | SigT Type Kind | VarT Name | ConT Name | PromotedT Name | InfixT Type Name Type | UInfixT Type Name Type | PromotedInfixT Type Name Type | PromotedUInfixT Type Name Type | ParensT Type | TupleT GHC.Internal.Types.Int | UnboxedTupleT GHC.Internal.Types.Int | UnboxedSumT SumArity | ArrowT | MulArrowT | EqualityT | ListT | PromotedTupleT GHC.Internal.Types.Int | PromotedNilT | PromotedConsT | StarT | ConstraintT | LitT TyLit | WildCardT | ImplicitParamT GHC.Internal.Base.String Type
+  data Type = ForallT [TyVarBndr Specificity] Cxt Type | ForallVisT [TyVarBndr ()] Type | AppT Type Type | AppKindT Type Kind | SigT Type Kind | VarT Name | ConT Name | PromotedT Name | InfixT Type Name Type | UInfixT Type Name Type | PromotedInfixT Type Name Type | PromotedUInfixT Type Name Type | ParensT Type | TupleT GHC.Internal.Types.Int | UnboxedTupleT GHC.Internal.Types.Int | UnboxedSumT SumArity | ArrowT | MulArrowT | EqualityT | ListT | PromotedTupleT GHC.Internal.Types.Int | PromotedNilT | PromotedConsT | StarT | ConstraintT | LitT TyLit | WildCardT
   type TypeFamilyHead :: GHC.Internal.Types.Type
   data TypeFamilyHead = TypeFamilyHead Name [TyVarBndr BndrVis] FamilyResultSig (GHC.Internal.Maybe.Maybe InjectivityAnn)
   type Uniq :: GHC.Internal.Types.Type

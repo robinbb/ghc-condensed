@@ -43,9 +43,9 @@ T23176.hs:8:1: error: [GHC-52083]
 
 T23176.hs:8:7: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘w :: TYPE (r0 s0)’
-      Where: ‘k_awb’ is an ambiguous type variable
-             ‘r_awc’ is an ambiguous type variable
-             ‘s_awd’ is an ambiguous type variable
+      Where: ‘k_aw7’ is an ambiguous type variable
+             ‘r_aw8’ is an ambiguous type variable
+             ‘s_aw9’ is an ambiguous type variable
              ‘w’ is a rigid type variable bound by
                the inferred type of g :: w
                at T23176.hs:8:1-42

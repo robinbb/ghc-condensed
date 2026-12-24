@@ -905,16 +905,17 @@ Note that
     implication.  E.g.
         forall a. Ord a => forall b. [W] Eq a
 
-  * We say "no" for implicit parameters.
-    we have [W] ?x::ty, expanding superclasses won't help:
-      - Superclasses can't be implicit parameters
-      - If we have a [G] ?x:ty2, then we'll have another unsolved
+  * We say "no" for IP constraints (HasCallStack, HasExceptionContext).
+    If we have [W] IP "callStack" ty, expanding superclasses won't help:
+      - Superclasses can't be IP constraints
+      - If we have a [G] IP "callStack" ty2, then we'll have another unsolved
         [W] ty ~ ty2 (from the functional dependency)
         which will trigger superclass expansion.
 
     It's a bit of a special case, but it's easy to do.  The runtime cost
     is low because the unsolved set is usually empty anyway (errors
-    aside), and the first non-implicit-parameter will terminate the search.
+    aside), and the first constraint not of the IP class will terminate the
+    search.
 
     The special case is worth it (#11480, comment:2) because it
     applies to CallStack constraints, which aren't type errors. If we have
@@ -1851,8 +1852,8 @@ We proceed by classifying the constraint:
   * ClassPred:
     * Never pick a CallStack constraint.
       See Note [Overview of implicit CallStacks]
-    * Always pick an implicit-parameter constraint.
-      Note [Inheriting implicit parameters]
+    * Always pick any other IP constraint (HasExceptionContext).
+      Note [Inheriting IP constraints]
     See wrinkle (W2)
 
   * EqPred: see Note [Quantifying over equality constraints]
@@ -2049,7 +2050,6 @@ checkSkolInfoAnon sk1 sk2 = go sk1 sk2
 
     go (ForAllSkol _)       (ForAllSkol _)       = True
 
-    go (IPSkol ips1)        (IPSkol ips2)        = ips1 == ips2
     go (DerivSkol pred1)    (DerivSkol pred2)    = pred1 `tcEqType` pred2
     go (TyConSkol f1 n1)    (TyConSkol f2 n2)    = f1==f2 && n1==n2
     go (DataConSkol n1)     (DataConSkol n2)     = n1==n2

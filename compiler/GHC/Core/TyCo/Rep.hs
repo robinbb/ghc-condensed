@@ -679,10 +679,10 @@ type KnotTied ty = ty
 -- Consider these examples:
 --
 -- > f :: (Eq a) => a -> Int
--- > g :: (?x :: Int -> Int) => a -> Int
+-- > g :: HasCallStack => a -> Int
 -- > h :: (r\l) => {r} => {l::Int | r}
 --
--- Here the @Eq a@ and @?x :: Int -> Int@ and @r\l@ are all called \"predicates\"
+-- Here the @Eq a@ and @HasCallStack@ and @r\l@ are all called \"predicates\"
 type PredType = Type
 
 -- | A collection of 'PredType's

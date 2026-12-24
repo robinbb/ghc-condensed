@@ -1,11 +1,11 @@
-{-# LANGUAGE ImplicitParams, PartialTypeSignatures #-}
+{-# LANGUAGE PartialTypeSignatures #-}
 
 module T11016 where
 
-import Data.Int (Int)
+import GHC.Stack (CallStack, HasCallStack, callStack)
 
-f1 :: (?x :: Int, _) => Int
-f1 = ?x
+f1 :: (HasCallStack, _) => CallStack
+f1 = callStack
 
-f2 :: (?x :: Int) => _
-f2 = ?x
+f2 :: HasCallStack => _
+f2 = callStack

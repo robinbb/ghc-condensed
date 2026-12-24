@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module Scopes where
@@ -22,14 +21,6 @@ data T = C { x :: Int, y :: Char }
 -- Verify that names generated from record construction
 -- have correct scope
 foo = C { x = 1 , y = 'a' }
-
--- Verify that implicit parameters have correct scope
-bar :: (?x :: Int) => Int
-bar = ?x + 1
-
-baz :: Int
-baz = bar + ?x
-  where ?x = 2
 
 -- Verify that variables bound in pattern
 -- synonyms have the correct scope

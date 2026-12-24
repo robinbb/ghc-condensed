@@ -1,5 +1,6 @@
+{-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE MagicHash, ImplicitParams #-}
+{-# LANGUAGE MagicHash #-}
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
@@ -28,7 +29,7 @@ import GHC.Internal.Types
 import GHC.Internal.Stack.Types
 import GHC.Internal.Magic
 import GHC.Internal.Prim
-import GHC.Internal.Classes.IP as Rebindable
+import GHC.Internal.Classes.IP ( IP(ip) )
 
 import {-# SOURCE #-} GHC.Internal.Exception
   ( errorCallWithCallStackException
@@ -39,10 +40,10 @@ error :: forall (r :: RuntimeRep). forall (a :: TYPE r).
          HasCallStack => [Char] -> a
 error s =
   -- See Note [Capturing the backtrace in throw] and Note [Hiding precise exception signature in throw]
-  let !se = noinline (errorCallWithCallStackException s ?callStack)
+  let !se = noinline (errorCallWithCallStackException s (ip @"callStack"))
   in raise# se
           -- Bleh, we should be using 'GHC.Internal.Stack.callStack' instead of
-          -- '?callStack' here, but 'GHC.Internal.Stack.callStack' depends on
+          -- reading the given stack with 'ip' here, but 'GHC.Internal.Stack.callStack' depends on
           -- 'GHC.Internal.Stack.popCallStack', which is partial and depends on
           -- 'error'.. Do as I say, not as I do.
 
@@ -82,7 +83,7 @@ undefined :: forall (r :: RuntimeRep). forall (a :: TYPE r).
 -- use raise# directly.
 undefined =
     -- See Note [Capturing the backtrace in throw] and Note [Hiding precise exception signature in throw]
-    let !se = noinline (errorCallWithCallStackException "Prelude.undefined" ?callStack)
+    let !se = noinline (errorCallWithCallStackException "Prelude.undefined" (ip @"callStack"))
     in raise# se
 
 -- | Used for compiler-generated error message;

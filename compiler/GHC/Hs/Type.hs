@@ -36,7 +36,6 @@ module GHC.Hs.Type (
         HsContext, LHsContext, HsContextDetails(..), fromMaybeContext, emptyContext,
         HsModifierOf(..), HsModifier, ModifierPrintsAs(..),
         HsLit(..),
-        HsIPName(..), hsIPNameFS,
         HsArg(..), numVisibleArgs, pprHsArgsApp,
         HsGadtTelescope(..),
         LHsTypeArg, lhsTypeArgSrcSpan,
@@ -119,7 +118,6 @@ import GHC.Core.Multiplicity( pprArrowWithModifiers )
 import GHC.Hs.Doc
 import GHC.Types.Basic
 import GHC.Types.SrcLoc
-import GHC.Data.FastString
 import GHC.Utils.Outputable
 import GHC.Utils.Misc (count)
 
@@ -338,9 +336,6 @@ mkEmptyWildCardBndrs :: thing -> HsWildCardBndrs GhcRn thing
 mkEmptyWildCardBndrs x = HsWC { hswc_body = x
                               , hswc_ext  = [] }
 
-hsIPNameFS :: HsIPName -> FastString
-hsIPNameFS (HsIPName n) = mkFastStringShortText n
-
 --------------------------------------------------
 
 type instance XTyVarBndr    (GhcPass _) = AnnTyVarBndr
@@ -456,7 +451,6 @@ type instance XTupleTy         (GhcPass _) = AnnParen
 type instance XSumTy           (GhcPass _) = AnnParen
 type instance XOpTy            (GhcPass _) = NoExtField
 type instance XParTy           (GhcPass _) = (EpToken "(", EpToken ")")
-type instance XIParamTy        (GhcPass _) = TokDcolon
 type instance XKindSig         (GhcPass _) = TokDcolon
 
 type instance XAppKindTy       GhcPs = EpToken "@"
@@ -1327,14 +1321,6 @@ instance (OutputableBndrId p)
        => Outputable (HsTyPat (GhcPass p)) where
     ppr (HsTP { hstp_body = ty }) = ppr ty
 
-instance Outputable HsIPName where
-    ppr (HsIPName n) = char '?' <> ppr n -- Ordinary implicit parameters
-
-instance OutputableBndr HsIPName where
-    pprBndr _ n   = ppr n         -- Simple for now
-    pprInfixOcc  n = ppr n
-    pprPrefixOcc n = ppr n
-
 instance (Outputable arg, Outputable rec)
          => Outputable (HsConDetails (GhcPass p) arg rec) where
   ppr (PrefixCon _ args) = text "PrefixCon:" <+> ppr args
@@ -1470,7 +1456,6 @@ ppr_mono_ty (HsSumTy _ tys)
 ppr_mono_ty (HsKindSig _ ty kind)
   = ppr_mono_lty ty <+> dcolon <+> ppr kind
 ppr_mono_ty (HsListTy _ ty)       = brackets (ppr_mono_lty ty)
-ppr_mono_ty (HsIParamTy _ n ty)   = (ppr n <+> dcolon <+> ppr_mono_lty ty)
 ppr_mono_ty (HsSpliceTy ext s)    =
     case ghcPass @p of
       GhcPs -> pprUntypedSplice True Nothing s
@@ -1558,7 +1543,6 @@ hsTypeNeedsParens p = go_hs_ty
     go_hs_ty (HsSumTy{})              = False
     go_hs_ty (HsKindSig{})            = p >= sigPrec
     go_hs_ty (HsListTy{})             = False
-    go_hs_ty (HsIParamTy{})           = p > topPrec
     go_hs_ty (HsSpliceTy{})           = False
     go_hs_ty (HsExplicitListTy{})     = False
     -- Special-case unary boxed tuple applications so that they are
@@ -1630,7 +1614,6 @@ type instance Anno (HsTyVarBndr _flag GhcRn) = SrcSpanAnnA
 type instance Anno (HsTyVarBndr _flag GhcTc) = SrcSpanAnnA
 
 type instance Anno (HsOuterTyVarBndrs _ (GhcPass _)) = SrcSpanAnnA
-type instance Anno HsIPName = EpAnnCO
 type instance Anno (HsConDeclRecField (GhcPass _)) = SrcSpanAnnA
 
 type instance Anno (FieldOcc (GhcPass _)) = SrcSpanAnnA

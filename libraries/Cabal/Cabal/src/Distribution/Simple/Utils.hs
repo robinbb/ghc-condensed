@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 #if MIN_VERSION_base(4,21,0)
-{-# LANGUAGE ImplicitParams #-}
 #endif
 #ifdef GIT_REV
 {-# LANGUAGE TemplateHaskell #-}
@@ -605,8 +604,8 @@ topHandlerWith is_user_exception cont prog = do
 -- | BC wrapper around 'Exception.displayException'.
 displaySomeExceptionWithContext :: SomeException -> String
 #if MIN_VERSION_base(4,21,0)
-displaySomeExceptionWithContext (SomeException e) =
-  case displayExceptionContext ?exceptionContext of
+displaySomeExceptionWithContext se@(SomeException e) =
+  case displayExceptionContext (Exception.someExceptionContext se) of
     "" -> msg
     dc -> msg ++ "\n\n" ++ dc
   where

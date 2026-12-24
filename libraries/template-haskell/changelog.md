@@ -19,8 +19,8 @@
     `ExplicitLevelImports`, `ImplicitStagePersistence`, `ListTuplePuns`,
     `ImplicitPrelude`, `RebindableSyntax`, `ImpredicativeTypes`,
     `MonoLocalBinds`, `TypeFamilies`, `GADTs`, `GADTSyntax`,
-    `ExistentialQuantification` and `NamedFieldPuns` constructors of
-    `Extension`.
+    `ExistentialQuantification`, `NamedFieldPuns` and `ImplicitParams`
+    constructors of `Extension`.
     GHC no longer has those extensions: there is one layout rule, every type
     has a `Typeable` instance, a data type declaration never has a context
     (a `DataD` or `NewtypeD` with one is refused), class methods may always
@@ -79,12 +79,19 @@
     families, data families and associated types may always be declared,
     and a data type may always be declared in GADT syntax, with
     constructors that refine its type parameters or are existential, and a
-    record field may always be punned, `C {x}` for `C {x = x}`.
+    record field may always be punned, `C {x}` for `C {x = x}`, and there
+    are no implicit parameters: `?x` is not syntax.
 
   * Remove the `MDoE` constructor of `Exp`, the `RecS` constructor of `Stmt`
     and the `mdoE` and `recS` functions of `Language.Haskell.TH.Lib`. With
     no recursive do-notation there is no `mdo` block, and with no arrow
     notation there is no `rec` block.
+
+  * Remove the `ImplicitParamVarE` constructor of `Exp`, the
+    `ImplicitParamBindD` constructor of `Dec`, the `ImplicitParamT`
+    constructor of `Type` and the `implicitParamVarE`, `implicitParamBindD`
+    and `implicitParamT` functions of `Language.Haskell.TH.Lib`. With no
+    implicit parameters there is no `?x`, `?x = e` or `?x :: t`.
 
   * `pprint` prints `StarT` as `Type` rather than `*`, since GHC no
     longer reads `*` as a kind.

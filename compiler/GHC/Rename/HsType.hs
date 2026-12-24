@@ -434,10 +434,6 @@ mkTyKiEnv cxt level what
  = RTKE { rtke_level = level, rtke_nwcs = emptyNameSet
         , rtke_what = what, rtke_ctxt = cxt }
 
-isRnKindLevel :: RnTyKiEnv -> Bool
-isRnKindLevel (RTKE { rtke_level = KindLevel }) = True
-isRnKindLevel _                                 = False
-
 --------------
 
 rnModifiersContext :: HsDocContext -> [LHsModifier GhcPs] -> RnM ([LHsModifier GhcRn], FreeNames)
@@ -656,11 +652,6 @@ rnHsTyKi env (HsAppKindTy _ ty k)
        ; (k', fvs2) <- rnLHsTyKi (env {rtke_level = KindLevel }) k
        ; return (HsAppKindTy noExtField ty' k', fvs1 `plusFN` fvs2) }
 
-rnHsTyKi env t@(HsIParamTy x n ty)
-  = do { notInKinds env t
-       ; (ty', fvs) <- rnLHsTyKi env ty
-       ; return (HsIParamTy x n ty', fvs) }
-
 rnHsTyKi _ (HsSpliceTy _ sp)
   = rnSpliceType sp
 
@@ -850,14 +841,6 @@ wildCardsAllowed env
        StandaloneKindSigCtx {} -> False  -- See Note [Wildcards in standalone kind signatures] in "GHC.Hs.Decls"
        _                   -> False
 
-
-notInKinds :: RnTyKiEnv
-           -> HsType GhcPs
-           -> RnM ()
-notInKinds env ty
-  | isRnKindLevel env
-  = addErr $ TcRnIllegalKind (HsType ty)
-notInKinds _ _ = return ()
 
 {- *****************************************************
 *                                                      *
@@ -2090,7 +2073,6 @@ extract_lty (L _ ty) acc
       HsFunTy _ m ty1 ty2         -> extract_lty ty1 $
                                      extract_hs_modified_fun_arr m $ -- See Note [Ordering of implicit variables]
                                      extract_lty ty2 acc
-      HsIParamTy _ _ ty3           -> extract_lty ty3 acc
       HsOpTy _ ty1 op ty2         -> extract_lty ty1 $
                                      extract_lty op $
                                      extract_lty ty2 acc

@@ -111,11 +111,11 @@ Wrinkles
   from fundeps, but that would require new evidence forms, and an extension to
   FC, so we don't do that right now (Dec 14).
 
-Note [FunDep and implicit parameter reactions]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Note [FunDep and IP constraint reactions]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Currently, our story of interacting two dictionaries (or a dictionary
-and top-level instances) for functional dependencies (including implicit
-parameters), is that we simply produce new Wanted equalities.  So for example
+and top-level instances) for functional dependencies (including IP
+constraints), is that we simply produce new Wanted equalities.  So for example
 
         class D a b | a -> b where ...
     Inert:
@@ -154,7 +154,7 @@ So we should simply output the functional dependency and add this guy
      [W] d2: C T beta Int
 Then it is solvable, but its very hard to detect this on the spot.
 
-It's exactly the same with implicit parameters, except that the
+It's exactly the same with IP constraints, except that the
 "aggressive" approach would be much easier to implement.
 
 Note [Deeper TcLevel for partial improvement unification variables]
@@ -348,10 +348,11 @@ Wrinkles:
   if the constraint X is outright insoluble becuase of /top-level/ equations.
   Then the Y part is just distracting.  But we /do/ want to report the Y part
   if insolublity comes from /local/ constraints.  Consider
-     [G] IP "x" Int
-     [W] IP "x" String
-  This generates the insoluble Int~String, but we don't want to say that
-  ?x::String is outright insoluble, only that we can't solve it from ?x::Int.
+     [G] IP "exceptionContext" ExceptionContext
+     [W] IP "exceptionContext" String
+  This generates the insoluble ExceptionContext~String, but we don't want to
+  say that the Wanted is outright insoluble, only that we can't solve it from
+  the Given.
 
   Hence the Bool parameter to InsolubleFunDepReason:
 
@@ -361,9 +362,9 @@ Wrinkles:
                    [W] F Bool ~ Char   -- Definitely insoluble
 
     False <=> Insolubility from /local/ constraints
-              e.g. [G] ?x::Int
-                   [W] ?x::String
-              We get an insoluble Int~String
+              e.g. [G] IP "exceptionContext" ExceptionContext
+                   [W] IP "exceptionContext" String
+              We get an insoluble ExceptionContext~String
 
 -}
 

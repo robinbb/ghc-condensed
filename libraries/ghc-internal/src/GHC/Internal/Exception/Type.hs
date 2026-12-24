@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams #-}
+{-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE Trustworthy #-}
@@ -48,6 +48,8 @@ module GHC.Internal.Exception.Type
        ) where
 
 import GHC.Internal.Base
+import GHC.Internal.Classes.IP ( IP(ip) )
+import GHC.Internal.Magic.Dict ( WithDict(withDict) )
 import GHC.Internal.Data.OldList (lines, unlines, null)
 import GHC.Internal.Data.Maybe
 import GHC.Internal.Data.Typeable as Typeable
@@ -62,14 +64,12 @@ A constraint used to propagate 'ExceptionContext's.
 GHC will automatically default any unsolved 'HasExceptionContext' constraints to an
 empty exception context, similarly to 'HasCallStack'.
 
-NOTE: The fact that @HasExceptionContext@ is defined as an implicit parameter is
-an implementation detail and __should not__ be considered a part of the API.
-It does however mean that any implicit parameter `?exceptionContext :: ExceptionContext`
-will be subject to defaulting, as described above.
+NOTE: How @HasExceptionContext@ is represented is an implementation detail and
+__should not__ be considered a part of the API.
 
 @since base-4.20.0.0
 -}
-type HasExceptionContext = (?exceptionContext :: ExceptionContext)
+type HasExceptionContext = IP "exceptionContext" ExceptionContext
 
 {- | @WhileHandling@ is used to annotate rethrow exceptions. By inspecting
  the @WhileHandling@ annotation, all the places the exception has been rethrow
@@ -101,7 +101,7 @@ data SomeException = forall e. (Exception e, HasExceptionContext) => SomeExcepti
 
 -- | View the 'ExceptionContext' of a 'SomeException'.
 someExceptionContext :: SomeException -> ExceptionContext
-someExceptionContext (SomeException _) = ?exceptionContext
+someExceptionContext (SomeException _) = ip @"exceptionContext"
 
 -- | Add more 'ExceptionContext' to a 'SomeException'.
 addExceptionContext :: ExceptionAnnotation a => a -> SomeException -> SomeException
@@ -110,8 +110,7 @@ addExceptionContext ann =
 
 mapExceptionContext :: (ExceptionContext -> ExceptionContext) -> SomeException -> SomeException
 mapExceptionContext f se@(SomeException e) =
-    let ?exceptionContext = f (someExceptionContext se)
-    in SomeException e
+    withDict @HasExceptionContext (f (someExceptionContext se)) (SomeException e)
 
 -- | @since 3.0
 instance Show SomeException where
@@ -217,8 +216,7 @@ class (Typeable e, Show e) => Exception e where
     toException   :: e -> SomeException
     fromException :: SomeException -> Maybe e
 
-    toException e = SomeException e
-      where ?exceptionContext = emptyExceptionContext
+    toException e = withDict @HasExceptionContext emptyExceptionContext (SomeException e)
     fromException (SomeException e) = cast e
 
     -- | Render this exception value in a human-friendly manner.
@@ -257,7 +255,7 @@ instance Exception SomeException where
 -- @since base-4.22
 displayExceptionWithInfo :: SomeException -> String
 displayExceptionWithInfo (SomeException e) =
-    case displayExceptionContext ?exceptionContext of
+    case displayExceptionContext (ip @"exceptionContext") of
       "" -> msg
       dc -> msg ++ "\n\n" ++ dc
     where
@@ -293,8 +291,7 @@ instance Exception a => Exception (ExceptionWithContext a) where
     toException (ExceptionWithContext ctxt e) =
         case toException e of
           SomeException c ->
-            let ?exceptionContext = ctxt
-            in SomeException c
+            withDict @HasExceptionContext ctxt (SomeException c)
     fromException se = do
         e <- fromException se
         return (ExceptionWithContext (someExceptionContext se) e)

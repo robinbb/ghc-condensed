@@ -1,8 +1,8 @@
+{-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE MagicHash
            , PatternSynonyms
   #-}
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# OPTIONS_HADDOCK not-home #-}
@@ -67,6 +67,7 @@ import GHC.Internal.Prim (raise#)
 import GHC.Internal.Show
 import GHC.Internal.Stack.Types
 import GHC.Internal.IO.Unsafe
+import GHC.Internal.Magic.Dict ( WithDict(withDict) )
 import {-# SOURCE #-} GHC.Internal.Stack (prettyCallStackLines, prettyCallStack, prettySrcLoc, withFrozenCallStack)
 import {-# SOURCE #-} GHC.Internal.Exception.Backtrace (collectExceptionAnnotation)
 import GHC.Internal.Exception.Context (SomeExceptionAnnotation(..))
@@ -201,7 +202,6 @@ errorCallException :: String -> SomeException
 errorCallException s = toException (ErrorCall s)
 
 errorCallWithCallStackException :: String -> CallStack -> SomeException
-errorCallWithCallStackException s stk = unsafeDupablePerformIO $ do
-    withFrozenCallStack $ toExceptionWithBacktrace (ErrorCall s)
-  where ?callStack = stk
+errorCallWithCallStackException s stk = unsafeDupablePerformIO $
+    withDict @HasCallStack stk (withFrozenCallStack (toExceptionWithBacktrace (ErrorCall s)))
 

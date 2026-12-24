@@ -44,14 +44,11 @@ Impredicative polymorphism means that
   instantiating ``($)`` impredicatively; GHC no longer needs the special
   typing rule it had for ``($)`` for many years.
 
-Note that the treatment of type-class constraints and implicit parameters
-remains entirely monomorphic.  Specifically:
+Note that the treatment of type-class constraints remains entirely
+monomorphic.  Specifically:
 
 - You cannot apply a type class to a polymorphic type. This is illegal:
   ``f :: C (forall a. a->a) => [a] -> [a]``
 
 - You cannot give an instance declaration with a polymorphic argument.
   This is illegal: ``instance C (forall a. a->a)``
-
-- An implicit parameter cannot have a polymorphic type:
-  ``g :: (?x :: forall a. a->a) => [a] -> [a]``

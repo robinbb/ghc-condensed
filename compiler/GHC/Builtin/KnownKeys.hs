@@ -224,8 +224,9 @@ knownKeyTable
     , (mkTcOcc  "Unsatisfiable", unsatisfiableClassKey)
     , (mkVarOcc "unsatisfiable", unsatisfiableIdKey)
 
-    -- Implicit Params
-    , (mkTcOcc "IP", ipClassKey)
+    -- The class behind HasCallStack and HasExceptionContext
+    , (mkTcOcc  "IP", ipClassKey)
+    , (mkVarOcc "ip", ipClassOpKey)
 
     -- Callstacks
     , (mkTcOcc "CallStack", callStackTyConKey)
@@ -456,9 +457,10 @@ semigroupClassKey, monoidClassKey :: KnownKey
 semigroupClassKey = mkPreludeClassUnique 47
 monoidClassKey    = mkPreludeClassUnique 48
 
--- Implicit Parameters
-ipClassKey :: KnownKey
-ipClassKey = mkPreludeClassUnique 49
+-- The class behind HasCallStack and HasExceptionContext, and its method
+ipClassKey, ipClassOpKey :: KnownKey
+ipClassKey   = mkPreludeClassUnique 49
+ipClassOpKey = mkPreludeMiscIdUnique 806
 
 -- Overloaded record fields
 hasFieldClassKey :: KnownKey

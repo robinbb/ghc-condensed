@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE MagicHash,
-             ImplicitParams #-}
+{-# LANGUAGE MagicHash #-}
 {-# OPTIONS_GHC -funbox-strict-fields #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
@@ -441,7 +440,7 @@ instance Show IOException where
          "" -> id
          _  -> showString " (" . showString s . showString ")")
 
-assertError :: (?callStack :: CallStack) => Bool -> a -> a
+assertError :: HasCallStack => Bool -> a -> a
 -- See Note [Overview of assertions] in GHC.Tc.Gen.Head
 assertError predicate v
   | predicate = v

@@ -666,7 +666,7 @@ If you write (assert pred x) then
 
   * But without `-fignore-asserts`, GHC rewrites it to (assertError pred e)
     and that is defined in GHC.Internal.IO.Exception as
-        assertError :: (?callStack :: CallStack) => Bool -> a -> a
+        assertError :: HasCallStack => Bool -> a -> a
     which does test the predicate and, if it is not True, throws an exception,
     capturing the CallStack.
 

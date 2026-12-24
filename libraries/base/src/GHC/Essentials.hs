@@ -74,8 +74,8 @@ module GHC.Essentials
     , DataToTag
     , dataToTag#
 
-    -- Implicit Params
-    , IP
+    -- The class behind HasCallStack and HasExceptionContext
+    , IP(ip)
 
     -- Other data types
     , Either(..)
@@ -218,7 +218,7 @@ module GHC.Essentials
          , pragSpecInstD, pragRuleD, pragCompleteD, pragAnnD, pragSCCFunD
          , pragSCCFunNamedD, dataInstD, newtypeInstD, tySynInstD, openTypeFamilyD
          , closedTypeFamilyD, dataFamilyD, infixLWithSpecD, infixRWithSpecD, infixNWithSpecD
-         , roleAnnotD, patSynD, patSynSigD, implicitParamBindD
+         , roleAnnotD, patSynD, patSynSigD
     , Lit, charL, stringL, integerL, intPrimL, wordPrimL, floatPrimL
          , doublePrimL, rationalL, stringPrimL, charPrimL
     , Pat, litP, varP, tupP, unboxedTupP, unboxedSumP, conP, infixP, tildeP
@@ -226,7 +226,7 @@ module GHC.Essentials
     , Exp, varE, conE, litE, appE, appTypeE, infixE, infixApp, sectionL, sectionR
          , lamE, lamCaseE, lamCasesE, tupE, unboxedTupE, unboxedSumE, condE, multiIfE
          , letE, caseE, doE, compE, fromE, fromThenE, fromToE, fromThenToE
-         , listE, sigE, recConE, recUpdE, staticE, unboundVarE, labelE, implicitParamVarE
+         , listE, sigE, recConE, recUpdE, staticE, unboundVarE, labelE
          , getFieldE, projectionE, typeE, forallE, forallVisE, constrainedE
     , TH.cxt
     , TH.noSourceUnpackedness, TH.sourceNoUnpack, TH.sourceUnpack
@@ -246,7 +246,7 @@ module GHC.Essentials
     , unboxedTupleT, unboxedSumT, arrowT, mulArrowT, listT
     , appT, appKindT, sigT, equalityT, litT, promotedT
     , promotedTupleT, promotedNilT, promotedConsT
-    , wildCardT, implicitParamT
+    , wildCardT
     , numTyLit, strTyLit, charTyLit
     , plainTV, kindedTV
     , plainBndrTV, kindedBndrTV
@@ -317,6 +317,7 @@ import GHC.Internal.Control.Arrow( arr, first, app, (|||) )
 import GHC.Internal.Desugar( (>>>) )  -- See Note [Tricky known-occ cases]
 import GHC.Internal.OverloadedLabels( fromLabel )
 import GHC.Internal.Records
+import GHC.Internal.Classes.IP( IP(..) )
 import GHC.Internal.Types as CS
   ( unpackCString# , unpackCStringUtf8#
   , unpackFoldrCString#, unpackFoldrCStringUtf8#, unpackAppendCString#

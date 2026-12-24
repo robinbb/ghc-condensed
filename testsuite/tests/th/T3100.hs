@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
-{-# LANGUAGE ImplicitParams, TemplateHaskell #-}
+{-# LANGUAGE TemplateHaskell #-}
 
 -- This test makes sure TH understands types where
 -- there is a predicate but no 'forall'

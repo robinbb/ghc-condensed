@@ -376,22 +376,6 @@ Ambiguity:
       2) if x then y else (f @z)
 -}
 
-{- Note [%shift: aexp2 -> ipvar]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Context:
-    aexp2 -> ipvar .
-    dbind -> ipvar . '=' exp
-
-Example:
-    let ?x = ...
-
-Ambiguity:
-    If we reduced, ?x would be parsed as the LHS of a normal binding,
-    eventually producing an error.
-
-    We shift, so it is parsed as the LHS of an implicit binding.
--}
-
 {- Note [%shift: aexp2 -> TH_TY_QUOTE]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Context:
@@ -706,7 +690,6 @@ are the most common patterns, rewritten as regular expressions for clarity:
 
  DO             { L _ ITdo }
 
- IPDUPVARID     { L _ (ITdupipvarid   _) }              -- GHC extension
  LABELVARID     { L _ (ITlabelvarid _ _) }
 
  CHAR           { L _ (ITchar   _ _) }
@@ -1810,7 +1793,6 @@ decllist_cls
 where_cls :: { Located ((EpToken "where", (EpToken "{", [EpToken ";"], EpToken "}"))
                        ,(OrdList (LHsDecl GhcPs))    -- Reversed
                        ,EpLayout) }
-                                -- No implicit parameters
                                 -- May have type declarations
         : 'where' decllist_cls          { sLL $1 $> ((epTok $1,fstOf3 $ unLoc $2)
                                              ,sndOf3 $ unLoc $2,thdOf3 $ unLoc $2) }
@@ -1850,7 +1832,6 @@ decllist_inst
 --
 where_inst :: { Located ((EpToken "where", (EpToken "{", EpToken "}", [EpToken ";"]))
                         , OrdList (LHsDecl GhcPs)) }   -- Reversed
-                                -- No implicit parameters
                                 -- May have type declarations
         : 'where' decllist_inst         { sLL $1 $> ((epTok $1,(fst $ unLoc $2))
                                              ,snd $ unLoc $2) }
@@ -1887,22 +1868,14 @@ decllist :: { Located (AnnList,Located (OrdList (LHsDecl GhcPs))) }
 -- Binding groups other than those of class and instance declarations
 --
 binds   ::  { Located (HsLocalBinds GhcPs) }
-                                         -- May have implicit parameters
                                                 -- No type declarations
         : decllist          {% do { let { (AnnList la p s, decls) = unLoc $1 }
                                   ; val_binds' <- cvBindGroup (unLoc $ decls)
                                   ; !cs <- getCommentsFor (gl $1)
                                   ; return (sL1 $1 $ HsValBinds (EpAnn (glR $1) (AnnList la p s) cs, noEpTok) val_binds')} }
 
-        | '{'            dbinds '}'     {% acs (comb3 $1 $2 $3) (\loc cs -> (L loc
-                                             $ HsIPBinds (EpAnn (spanAsAnchor (comb3 $1 $2 $3)) (AnnList AnnListBraces (ListBraces (epTok $1) (epTok $3)) []) cs, noEpTok) (IPBinds noExtField (reverse $ unLoc $2)))) }
-
-        |     vocurly    dbinds close   {% acs (gl $2) (\loc cs -> (L loc
-                                             $ HsIPBinds (EpAnn (glR $1) (AnnList (AnnListLayout $ glR $2) ListNone []) cs, noEpTok) (IPBinds noExtField (reverse $ unLoc $2)))) }
-
 
 wherebinds :: { Maybe (Located (HsLocalBinds GhcPs, Maybe EpAnnComments )) }
-                                                -- May have implicit parameters
                                                 -- No type declarations
         : 'where' binds                 {% do { r <- acs (comb2 $1 $>) (\loc cs ->
                                                 (L loc (annBinds (epTok $1) cs (unLoc $2))))
@@ -2225,7 +2198,6 @@ ctype   :: { LHsType GhcPs }
                                                      , hst_xqual = NoExtField
                                                      , hst_body = $3 })) }
 
-        | ipvar '::' ctype            {% amsA' (sLL $1 $> (HsIParamTy (epUniTok $2) (reLoc $1) $3)) }
         | type                        { $1 }
 
 ----------------------
@@ -3057,9 +3029,6 @@ aexp1   :: { ECP }
 aexp2   :: { ECP }
         : qvar                          { ECP $ mkHsVarPV $! $1 }
         | qcon                          { ECP $ mkHsVarPV $! $1 }
-        -- See Note [%shift: aexp2 -> ipvar]
-        | ipvar %shift                  {% fmap ecpFromExp
-                                           (ams1 $1 (HsIPVar NoExtField $! unLoc $1)) }
         | overloaded_label              {% fmap ecpFromExp
                                            (ams1 $1 (HsOverLabel (fst $! unLoc $1) (snd $! unLoc $1))) }
         | literal                       { ECP $ mkHsLitPV $! $1 }
@@ -3618,32 +3587,6 @@ fieldToUpdate
         | field       { sL1 $1 [sL1a $1 (DotFieldOcc (AnnFieldLabel Nothing) $1)] }
 
 -----------------------------------------------------------------------------
--- Implicit Parameter Bindings
-
-dbinds  :: { Located [LIPBind GhcPs] } -- reversed
-        : dbinds ';' dbind
-                      {% case unLoc $1 of
-                           [] -> panic "dbinds ';' dbind" -- never empty
-                           (h:t) -> do
-                             h' <- addTrailingSemiA h (epTok $2)
-                             return (let { this = $3; rest = h':t }
-                                in rest `seq` this `seq` sLL $1 $> (this : rest)) }
-        | dbinds ';'  {% case unLoc $1 of
-                           [] -> panic "dbinds ';'" -- never empty
-                           (h:t) -> do
-                             h' <- addTrailingSemiA h (epTok $2)
-                             return (sLZ $1 $> (h':t)) }
-        | dbind                        { let this = $1 in this `seq` (sL1 $1 [this]) }
---      | {- empty -}                  { [] }
-
-dbind   :: { LIPBind GhcPs }
-dbind   : ipvar '=' exp                {% runPV (unECP $3) >>= \ x3 ->
-                                          amsA' (sLL $1 x3 (IPBind (epTok $2) (reLoc $1) x3)) }
-
-ipvar   :: { Located HsIPName }
-        : IPDUPVARID            { sL1 $1 (HsIPName (getIPDUPVARID $1)) }
-
------------------------------------------------------------------------------
 -- Overloaded labels
 
 overloaded_label :: { Located (SourceText, HText) }
@@ -4132,8 +4075,6 @@ getQVARSYM        (L _ (ITqvarsym  x)) = x
 getQVARSYM        tok = unexpectedToken "getQVARSYM" tok
 getQCONSYM        (L _ (ITqconsym  x)) = x
 getQCONSYM        tok = unexpectedToken "getQCONSYM" tok
-getIPDUPVARID     (L _ (ITdupipvarid   x)) = x
-getIPDUPVARID     tok = unexpectedToken "getIPDUPVARID" tok
 getLABELVARID     (L _ (ITlabelvarid _ x)) = x
 getLABELVARID     tok = unexpectedToken "getLABELVARID" tok
 getCHAR           (L _ (ITchar   _ x)) = x

@@ -1847,8 +1847,6 @@ ppr_mono_ty (HsSumTy _ tys) u q _ =
 ppr_mono_ty (HsKindSig _ ty kind) u q e =
   ppr_mono_lty ty u q e <+> dcolon u <+> ppLKind u q kind
 ppr_mono_ty (HsListTy _ ty) u q _ = brackets (ppr_mono_lty ty u q HideEmptyContexts)
-ppr_mono_ty (HsIParamTy _ (L _ n) ty) u q _ =
-  ppIPName n <+> dcolon u <+> ppr_mono_lty ty u q HideEmptyContexts
 ppr_mono_ty (HsSpliceTy v _) _ _ _ = dataConCantHappen v
 ppr_mono_ty (XHsType (HsBangTy b ty)) u q _ =
   ppBang b +++ ppLParendType u q HideEmptyContexts ty

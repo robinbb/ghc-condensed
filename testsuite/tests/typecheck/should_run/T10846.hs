@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, PartialTypeSignatures #-}
+{-# LANGUAGE PartialTypeSignatures #-}
 
 module Main where
 
@@ -13,14 +13,14 @@ import System.IO (IO, putStrLn)
 
 import GHC.Stack
 
-f1 :: (?loc :: CallStack) => String
-f1 = show $ map (srcLocStartLine . snd) $ getCallStack ?loc
+f1 :: HasCallStack => String
+f1 = show $ map (srcLocStartLine . snd) $ getCallStack callStack
 
-f2 :: (?loc :: CallStack) => _
-f2 = show $ map (srcLocStartLine . snd) $ getCallStack ?loc
+f2 :: HasCallStack => _
+f2 = show $ map (srcLocStartLine . snd) $ getCallStack callStack
 
-f3 :: (?loc :: CallStack, _) => String
-f3 = show $ map (srcLocStartLine . snd) $ getCallStack ?loc
+f3 :: (HasCallStack, _) => String
+f3 = show $ map (srcLocStartLine . snd) $ getCallStack callStack
 
 main :: IO ()
 main = do

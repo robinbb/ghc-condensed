@@ -1,0 +1,8 @@
+IPRestrictedWithDict.hs:12:5: error: [GHC-39999]
+    • No instance for ‘GHC.Internal.Magic.Dict.WithDict
+                         (IP "x" Int) Int’
+        arising from a use of ‘withDict’
+    • In the expression: withDict @(IP "x" Int) (3 :: Int) (ip @"x")
+      In an equation for ‘h’:
+          h = withDict @(IP "x" Int) (3 :: Int) (ip @"x")
+

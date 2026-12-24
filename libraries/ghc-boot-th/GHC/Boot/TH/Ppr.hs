@@ -226,7 +226,6 @@ pprExp i (StaticE e) = parensIf (i >= appPrec) $
                          text "static"<+> pprExp appPrec e
 pprExp _ (UnboundVarE v) = pprName' Applied v
 pprExp _ (LabelE s) = text "#" <> text s
-pprExp _ (ImplicitParamVarE n) = text ('?' : n)
 pprExp _ (GetFieldE e f) = pprExp appPrec e <> text ('.': f)
 pprExp _ (ProjectionE xs) = parens $ hcat $ map ((char '.'<>) . text) $ toList xs
 pprExp _ (TypedBracketE e) = text "[||" <> ppr e <> text "||]"
@@ -484,8 +483,6 @@ ppr_dec _ (PatSynD name args dir pat)
                 | otherwise            = ppr pat
 ppr_dec _ (PatSynSigD name ty)
   = pprPatSynSig name ty
-ppr_dec _ (ImplicitParamBindD n e)
-  = hsep [text ('?' : n), text "=", ppr e]
 
 ppr_deriv_strategy :: DerivStrategy -> Doc
 ppr_deriv_strategy ds =
@@ -851,8 +848,6 @@ pprType p t@(UInfixT {})         = pprInfixT p t
 pprType p t@(PromotedInfixT {})  = pprInfixT p t
 pprType p t@(PromotedUInfixT {}) = pprInfixT p t
 pprType _ (ParensT t)            = parens (pprType noPrec t)
-pprType p (ImplicitParamT n ty) =
-  parensIf (p >= sigPrec) $ text ('?':n) <+> text "::" <+> pprType sigPrec ty
 pprType _ EqualityT              = text "(~)"
 pprType p (ForallT tvars ctxt ty) =
   parensIf (p >= funPrec) $ sep [pprForall tvars ctxt, pprType qualPrec ty]

@@ -470,8 +470,6 @@ reparenTypePrec = go
     go _ (HsExplicitTupleTy x p tys) = HsExplicitTupleTy x p (map reparenLType tys)
     go p (HsKindSig x ty kind) =
       paren p PREC_SIG $ HsKindSig x (goL PREC_SIG ty) (goL PREC_SIG kind)
-    go p (HsIParamTy x n ty) =
-      paren p PREC_SIG $ HsIParamTy x n (reparenLType ty)
     go p (HsForAllTy x tele ty) =
       paren p PREC_CTX $ HsForAllTy x (reparenHsForAllTelescope tele) (reparenLType ty)
     go p (HsQualTy x ctxt ty) =

@@ -1,4 +1,4 @@
-
 T8912.hs:9:10: error: [GHC-75863]
-    • Illegal implicit parameter ‘?imp::Int’
+    • Illegal constraint ‘HasCallStack’ in this context
     • In the instance declaration for ‘C [a]’
+

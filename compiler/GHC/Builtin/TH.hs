@@ -104,7 +104,7 @@ clauseOcc   = mkVarOcc "clause"
 varEOcc, conEOcc, litEOcc, appEOcc, appTypeEOcc, infixAppOcc, sectionLOcc,
   sectionROcc, lamEOcc, lamCaseEOcc, lamCasesEOcc, tupEOcc, unboxedTupEOcc,
   unboxedSumEOcc, condEOcc, multiIfEOcc, letEOcc, caseEOcc, doEOcc,
-  compEOcc, staticEOcc, unboundVarEOcc, labelEOcc, implicitParamVarEOcc,
+  compEOcc, staticEOcc, unboundVarEOcc, labelEOcc,
   getFieldEOcc, projectionEOcc, typeEOcc, forallEOcc, forallVisEOcc,
   constrainedEOcc :: KnownOcc
 varEOcc              = mkVarOcc "varE"
@@ -142,7 +142,6 @@ recUpdEOcc           = mkVarOcc "recUpdE"
 staticEOcc           = mkVarOcc "staticE"
 unboundVarEOcc       = mkVarOcc "unboundVarE"
 labelEOcc            = mkVarOcc "labelE"
-implicitParamVarEOcc = mkVarOcc "implicitParamVarE"
 getFieldEOcc         = mkVarOcc "getFieldE"
 projectionEOcc       = mkVarOcc "projectionE"
 typeEOcc             = mkVarOcc "typeE"
@@ -181,7 +180,7 @@ funDOcc, valDOcc, dataDOcc, newtypeDOcc, typeDataDOcc, tySynDOcc, classDOcc,
     dataInstDOcc, newtypeInstDOcc, tySynInstDOcc, dataFamilyDOcc,
     openTypeFamilyDOcc, closedTypeFamilyDOcc, infixLWithSpecDOcc,
     infixRWithSpecDOcc, infixNWithSpecDOcc, roleAnnotDOcc, patSynDOcc,
-    patSynSigDOcc, pragCompleteDOcc, implicitParamBindDOcc, pragOpaqueDOcc :: KnownOcc
+    patSynSigDOcc, pragCompleteDOcc, pragOpaqueDOcc :: KnownOcc
 funDOcc                         = mkVarOcc "funD"
 valDOcc                         = mkVarOcc "valD"
 dataDOcc                        = mkVarOcc "dataD"
@@ -218,7 +217,6 @@ infixNWithSpecDOcc              = mkVarOcc "infixNWithSpecD"
 roleAnnotDOcc                   = mkVarOcc "roleAnnotD"
 patSynDOcc                      = mkVarOcc "patSynD"
 patSynSigDOcc                   = mkVarOcc "patSynSigD"
-implicitParamBindDOcc           = mkVarOcc "implicitParamBindD"
 
 -- type Ctxt = ...
 cxtName :: KnownOcc
@@ -274,7 +272,7 @@ forallTName, forallVisTName, varTName, conTName, infixTName, tupleTName,
     unboxedTupleTName, unboxedSumTName, arrowTName, mulArrowTName, listTName,
     appTName, appKindTName, sigTName, equalityTName, litTName, promotedTName,
     promotedTupleTName, promotedNilTName, promotedConsTName,
-    wildCardTName, implicitParamTName :: KnownOcc
+    wildCardTName :: KnownOcc
 forallTName         = mkVarOcc "forallT"
 forallVisTName      = mkVarOcc "forallVisT"
 varTName            = mkVarOcc "varT"
@@ -296,7 +294,6 @@ promotedNilTName    = mkVarOcc "promotedNilT"
 promotedConsTName   = mkVarOcc "promotedConsT"
 wildCardTName       = mkVarOcc "wildCardT"
 infixTName          = mkVarOcc "infixT"
-implicitParamTName  = mkVarOcc "implicitParamT"
 
 -- data TyLit = ...
 numTyLitName, strTyLitName, charTyLitName :: KnownOcc

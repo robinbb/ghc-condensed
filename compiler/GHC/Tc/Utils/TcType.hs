@@ -255,7 +255,7 @@ sigma ::= forall tyvars. phi
         -- A sigma type is a qualified type
         --
         -- Note that even if 'tyvars' is empty, theta
-        -- may not be: e.g.   (?x::Int) => Int
+        -- may not be: e.g.   HasCallStack => Int
 
         -- Note that 'sigma' is in prenex form:
         -- all the foralls are at the front.
@@ -1638,10 +1638,10 @@ tcSplitFunTy_maybe (FunTy { ft_af = af, ft_mult = w, ft_arg = arg, ft_res = res 
   | isVisibleFunArg af = Just (Scaled w arg, res)
 tcSplitFunTy_maybe _   = Nothing
         -- Note the isVisibleFunArg guard
-        -- Consider     (?x::Int) => Bool
+        -- Consider     HasCallStack => Bool
         -- We don't want to treat this as a function type!
-        -- A concrete example is test tc230:
-        --      f :: () -> (?p :: ()) => () -> ()
+        -- A concrete example:
+        --      f :: () -> HasCallStack => () -> ()
         --
         --      g = f () ()
 
@@ -1959,7 +1959,7 @@ isSigmaTy :: TcType -> Bool
 -- isSigmaTy returns true of any type with /invisible/ quantifiers at the top:
 --     forall a. blah
 --     Eq a => blah
---     ?x::Int => blah
+--     HasCallStack => blah
 -- But NOT
 --     forall a -> blah
 isSigmaTy (ForAllTy (Bndr _ af) _)     = isInvisibleForAllTyFlag af
@@ -2168,7 +2168,7 @@ declaration.  See Note [Paterson conditions] in GHC.Tc.Validity.
 
 There are some wrinkles
 
-(PS1) Once we get into an implicit parameter or equality we
+(PS1) Once we get into an IP constraint or equality we
       can't get back to a class constraint, so it's safe
       to say "size 0".  See #4200.
 
@@ -2375,9 +2375,9 @@ isStuckTypeFamily tc
 -- See (PS1) in Note [The PatersonSize of a type]
 isTerminatingClass :: Class -> Bool
 isTerminatingClass cls
-  = isIPClass cls    -- Implicit parameter constraints always terminate because
-                     -- there are no instances for them --- they are only solved
-                     -- by "local instances" in expressions
+  = isIPClass cls    -- IP constraints always terminate because there are no
+                     -- instances for them --- they are only solved by "local
+                     -- instances" (givens) or defaulting
     || isEqualityClass cls
     || cls `hasKey` typeableClassKey
             -- Typeable constraints are bigger than they appear due

@@ -1,4 +1,3 @@
-{-# LANGUAGE ImplicitParams #-}
 module Test.Tester where
 
 import Data.Encoding
@@ -34,9 +33,9 @@ instance Testable EncodingTest where
           ]
     test (EncodingFileTest e src trg)
         = test $ do
-            str_src <- (let ?enc = e in readFile src)
+            str_src <- readFile e src
             _ <- LBS.readFile src
-            str_trg <- (let ?enc = UTF8 in readFile trg)
+            str_trg <- readFile UTF8 trg
             str_src @?= str_trg
             --bsrc @=? (encodeLazyByteString enc str_trg)
 

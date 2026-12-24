@@ -448,10 +448,6 @@ $unigraphic / { isSmartQuote } { smart_quote_error }
 }
 
 <0> {
-  \? @varid / { ifExtension IpBit } { skip_one_varid_text ITdupipvarid }
-}
-
-<0> {
   "#" $idchar+ / { ifExtension OverloadedLabelsBit } { skip_one_varid_src_text ITlabelvarid }
   "#" \" @stringchar* \" / { ifExtension OverloadedLabelsBit } { tok_quoted_label }
 }
@@ -865,7 +861,6 @@ data Token
   | ITqvarsym (FastString,FastString)
   | ITqconsym (FastString,FastString)
 
-  | ITdupipvarid            HText        -- GHC extension: implicit param: ?x
   | ITlabelvarid SourceText HText        -- Overloaded label: #x
                                          -- The SourceText is required because we can
                                          -- have a string literal as a label
@@ -1097,10 +1092,6 @@ layout_token t span' _buf _len _buf2 = pushLexState layout >> return (L span' t)
 
 idtoken :: (StringBuffer -> Int -> Token) -> Action
 idtoken f span' buf len _buf2 = return (L span' $! (f buf len))
-
-skip_one_varid_text :: (HText -> Token) -> Action
-skip_one_varid_text f span' buf len _buf2
-  = return (L span' $! f (lexemeToText (stepOn buf) (len-1)))
 
 skip_one_varid_src_text :: (SourceText -> HText -> Token) -> Action
 skip_one_varid_src_text f span' buf len _buf2
@@ -2515,7 +2506,6 @@ data ExtBits
   | CApiFfiBit
   | ThBit
   | ThQuotesBit
-  | IpBit
   | OverloadedLabelsBit -- #x overloaded labels
   | BangPatBit -- Tells the parser to understand bang-patterns
                -- (doesn't affect the lexer)
@@ -2584,7 +2574,6 @@ mkParserOpts extensionFlags diag_opts
       .|. ThBit                       `xoptBit` LangExt.TemplateHaskell
       .|. ThQuotesBit                 `xoptBit` LangExt.TemplateHaskellQuotes
       .|. QqBit                       `xoptBit` LangExt.QuasiQuotes
-      .|. IpBit                       `xoptBit` LangExt.ImplicitParams
       .|. OverloadedLabelsBit         `xoptBit` LangExt.OverloadedLabels
       .|. BangPatBit                  `xoptBit` LangExt.BangPatterns
       .|. MagicHashBit                `xoptBit` LangExt.MagicHash

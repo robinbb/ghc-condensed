@@ -23,7 +23,6 @@ module Haddock.Backends.Xhtml.Names
   , ppBinder'
   , ppModule
   , ppModuleRef
-  , ppIPName
   , linkId
   , Notation (..)
   , ppWrappedDocName
@@ -70,9 +69,6 @@ ppOccName = toHtml . occNameFS
 
 ppRdrName :: RdrName -> Html
 ppRdrName = ppOccName . rdrNameOcc
-
-ppIPName :: HsIPName -> Html
-ppIPName = toHtml . ("?" <>) . fastStringToText . hsIPNameFS
 
 ppUncheckedLink :: Qualification -> Wrap (ModuleName, OccName) -> Html
 ppUncheckedLink _ x = linkIdOcc' mdl (Just occ) << occHtml

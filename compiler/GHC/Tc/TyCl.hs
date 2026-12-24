@@ -70,6 +70,7 @@ import GHC.Core.Type
 import GHC.Core.TyCo.Rep   -- for checkValidRoles
 import GHC.Core.TyCo.Ppr( pprTyVars )
 import GHC.Core.Class
+import GHC.Core.Predicate ( isIPClass )
 import GHC.Core.Coercion.Axiom
 import GHC.Core.TyCon
 import GHC.Core.DataCon
@@ -4768,8 +4769,8 @@ Some notes:
   Similarly for associated types.
 
 * Painfully, we *don't* want to do this for classes.
-  Consider tcfail041:
-     class (?x::Int) => C a where ...
+  Consider
+     class HasCallStack => C a where ...
      instance C Int
   The class is invalid because of the superclass constraint.  But
   we still want it to look like a /class/, else the instance bleats
@@ -5247,7 +5248,9 @@ checkValidClass cls
       = setSrcSpan (getSrcSpan sel_id) $
         addErrCtxt (ClassOpCtxt sel_id op_ty) $ do
         { traceTc "class op type" (ppr op_ty)
-        ; checkValidType ctxt op_ty
+        ; unless (isIPClass cls) $  -- ip :: forall x a. IP x a => a quantifies
+            checkValidType ctxt op_ty -- over every name: see Note [The two IP
+                                      -- constraints] in GHC.Tc.Validity
                 -- This implements the ambiguity check, among other things
                 -- Example: tc223
                 --   class Error e => Game b mv e | b -> mv e where

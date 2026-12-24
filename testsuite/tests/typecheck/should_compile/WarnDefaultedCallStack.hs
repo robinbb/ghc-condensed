@@ -1,4 +1,3 @@
-{-# LANGUAGE ImplicitParams #-}
 module WarnDefaultedCallStack where
 
 import Data.Eq ((==))
@@ -30,10 +29,6 @@ topLevelExplicitEmptyCallStackNoWarning = withEmptyCallStack $ do
   where
     -- No enclosing CallStack, intCs warns.
     localWarns = intCs + localNoWarning
-
-    -- Implicit parameters of type CallStack also default.
-    _implicitWarns :: CallStack
-    _implicitWarns = ?other
 
     localNoWarning :: HasCallStack => Int
     localNoWarning = intCs + nestedNoWarning

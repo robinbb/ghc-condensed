@@ -17,9 +17,6 @@ arrow) have a very restricted syntax. They can only be:
 
 -  Class constraints, e.g. ``Show a``
 
--  :ghc-flag:`Implicit parameter <-XImplicitParams>` constraints, e.g.
-   ``?x::Int`` (with the :extension:`ImplicitParams` extension)
-
 -  :ref:`Equality constraints <equality-constraints>`, e.g. ``a ~ Int``
 
 With the :extension:`ConstraintKinds` extension, GHC becomes more liberal in what it
@@ -28,8 +25,7 @@ any *type* of the new kind ``Constraint`` can be used as a constraint.
 The following things have kind ``Constraint``:
 
 -  Anything which is already valid as a constraint without the flag:
-   saturated applications to type classes, implicit parameter and
-   equality constraints.
+   saturated applications to type classes and equality constraints.
 
 - Tuples, all of whose component types have kind ``Constraint``. So for example
   the type ``(Show a, Ord a)`` is of kind ``Constraint``.

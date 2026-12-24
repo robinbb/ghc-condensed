@@ -1288,10 +1288,10 @@ of why:
    This is surely confusing for users.
 
 (IIR2) Another reason.  Consider
-       f :: (?x :: Int) => a -> a
-       g y = let ?x = 3::Int in f
-   Here want to instantiate f's type so that the ?x::Int constraint
-  gets discharged by the enclosing implicit-parameter binding.
+       f :: HasExceptionContext => a -> a
+       g (SomeException _) = f
+   Here want to instantiate f's type so that the HasExceptionContext
+  constraint gets discharged by the given the pattern brings into scope.
 
 (IIR3) When inferring, we must deeply instantiate the types of data
   constructors. E.g

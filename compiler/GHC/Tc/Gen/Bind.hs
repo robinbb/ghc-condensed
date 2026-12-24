@@ -18,7 +18,6 @@ where
 import GHC.Prelude
 
 import {-# SOURCE #-} GHC.Tc.Gen.Match ( tcGRHSsPat, tcFunBindMatches )
-import {-# SOURCE #-} GHC.Tc.Gen.Expr  ( tcCheckMonoExpr )
 import {-# SOURCE #-} GHC.Tc.TyCl.PatSyn ( tcPatSynDecl, tcPatSynBuilderBind )
 
 import GHC.Types.Tickish (CoreTickish, GenTickish (..))
@@ -52,9 +51,8 @@ import GHC.Tc.Zonk.TcType
 import GHC.Core.Reduction ( Reduction(..) )
 import GHC.Core.Multiplicity
 import GHC.Core.FamInstEnv( normaliseType )
-import GHC.Core.Class   ( Class )
 import GHC.Core.Coercion( mkSymCo )
-import GHC.Core.Type (mkStrLitTy, mkCastTy)
+import GHC.Core.Type (mkCastTy)
 import GHC.Core.TyCo.Ppr( pprTyVars )
 import GHC.Core.TyCo.Tidy( tidyOpenTypeX )
 
@@ -76,7 +74,7 @@ import GHC.Utils.Misc
 import GHC.Types.Basic
 import GHC.Utils.Outputable as Outputable
 import GHC.Utils.Panic
-import GHC.Builtin.KnownKeys( ipClassKey, ioTyConKey )
+import GHC.Builtin.KnownKeys( ioTyConKey )
 import GHC.Types.Unique.Set
 
 import GHC.Data.Bag
@@ -225,30 +223,6 @@ tcLocalBinds (HsValBinds x (XValBindsLR (HsVBG grps sigs))) thing_inside
   = do  { (grps', thing) <- tcValBinds NotTopLevel grps sigs thing_inside
         ; return (HsValBinds x (XValBindsLR (HsVBG grps' sigs)), thing) }
 tcLocalBinds (HsValBinds _ (ValBinds {})) _ = panic "tcLocalBinds"
-
-tcLocalBinds (HsIPBinds x (IPBinds _ ip_binds)) thing_inside
-  = do  { ipClass <- tcLookupKnownKeyClass ipClassKey
-        ; (given_ips, ip_binds') <-
-            mapAndUnzipM (wrapLocSndMA (tc_ip_bind ipClass)) ip_binds
-
-        -- Add all the IP bindings as givens for the body of the 'let'
-        ; (ev_binds, result) <- checkConstraints (IPSkol ips)
-                                  [] given_ips thing_inside
-
-        ; return (HsIPBinds x (IPBinds ev_binds ip_binds') , result) }
-  where
-    ips = [ip | (L _ (IPBind _ (L _ ip) _)) <- ip_binds]
-
-        -- I wonder if we should do these one at a time
-        -- Consider     ?x = 4
-        --              ?y = ?x + 1
-    tc_ip_bind :: Class -> IPBind GhcRn -> TcM (DictId, IPBind GhcTc)
-    tc_ip_bind ipClass (IPBind _ l_name@(L _ ip) expr)
-       = do { ty <- newFlexiTyVarTy liftedTypeKind  -- see #24298
-            ; let p = mkStrLitTy $ hsIPNameFS ip
-            ; ip_id <- newDict ipClass [p, ty]
-            ; expr' <- tcCheckMonoExpr expr ty
-            ; return (ip_id, IPBind ip_id l_name expr') }
 
 tcValBinds :: TopLevelFlag
            -> [(RecFlag, LHsBinds GhcRn)] -> [LSig GhcRn]

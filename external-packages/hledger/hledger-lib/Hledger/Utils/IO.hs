@@ -4,7 +4,6 @@ pretty-printing haskell values, error reporting, time, files, command line parsi
 terminals, pager output, ANSI colour/styles, etc.
 -}
 
-{-# LANGUAGE ImplicitParams      #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE PackageImports      #-}
 {-# LANGUAGE MultiWayIf #-}
@@ -510,7 +509,7 @@ hGetContentsPortably Nothing h = do
   T.hGetContents h
 hGetContentsPortably (Just e) h =
   -- convert newlines manually, because Enc.hGetContents uses bytestring's hGetContents
-  T.replace "\r\n" "\n" . T.pack <$> let ?enc = e in Enc.hGetContents h
+  T.replace "\r\n" "\n" . T.pack <$> Enc.hGetContents e h
 
 -- | Create a handle from which the given text can be read. Its encoding will be UTF-8.
 textToHandle :: T.Text -> IO Handle

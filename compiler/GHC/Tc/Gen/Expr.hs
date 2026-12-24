@@ -61,7 +61,6 @@ import GHC.Core.Class(classTyCon)
 import GHC.Core.TyCon
 import GHC.Core.Type
 import GHC.Core.Coercion
-import GHC.Core.Predicate( decomposeIPPred )
 
 import GHC.Types.Basic
 import GHC.Types.Unique.FM
@@ -336,21 +335,6 @@ tcExpr (NegApp x expr neg_expr) res_ty
                        tcScalingUsage arg_mult $ tcCheckMonoExpr expr arg_ty
                       _ _ -> panic "tcExpr: unexpected value"
         ; return (NegApp x expr' neg_expr') }
-
-tcExpr e@(HsIPVar _ x) res_ty
-  = do { ip_ty <- newFlexiTyVarTy liftedTypeKind
-          -- Create a unification type variable of kind 'Type'.
-          -- (The type of an implicit parameter must have kind 'Type'.)
-       ; let ip_name = mkStrLitTy (hsIPNameFS x)
-             origin  = IPOccOrigin x
-       ; ip_class <- tcLookupKnownKeyClass ipClassKey
-       ; let ip_pred = mkClassPred ip_class [ip_name, ip_ty]
-       ; ip_dict <- emitWantedEvVar origin ip_pred
-       ; let (ip_op, _) = decomposeIPPred ip_pred
-             wrap = mkWpEvVarApps [ip_dict] <.> mkWpTyApps [ip_name, ip_ty]
-       ; tcWrapResult e
-               (mkHsWrap wrap (mkHsVar (noLocA ip_op)))
-               ip_ty res_ty }
 
 tcExpr e@(HsLam x lam_variant matches) res_ty
   = do { (wrap, matches') <- tcLambdaMatches e lam_variant matches [] res_ty

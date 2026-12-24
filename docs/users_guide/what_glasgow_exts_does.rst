@@ -8,7 +8,6 @@
  * :extension:`ForeignFunctionInterface`
  * :extension:`FunctionalDependencies`
  * :extension:`GeneralizedNewtypeDeriving`
- * :extension:`ImplicitParams`
  * :extension:`InterruptibleFFI`
  * :extension:`LiberalTypeSynonyms`
  * :extension:`MagicHash`

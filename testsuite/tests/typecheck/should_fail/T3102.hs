@@ -1,12 +1,12 @@
-{-# OPTIONS -XImplicitParams #-}
 module Bug where
 
 import Prelude (fromInteger)
 
 import Data.Int (Int)
 import Data.String (String)
+import GHC.Stack (HasCallStack)
 
-t :: forall a. ((?p :: Int) => a) -> String
+t :: forall a. (HasCallStack => a) -> String
 t _ = "Hello"
 
 f :: (forall a. a -> String) -> Int

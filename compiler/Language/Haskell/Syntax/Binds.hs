@@ -67,11 +67,6 @@ data HsLocalBindsLR idL idR
          -- The parser accepts them, however, leaving the
          -- renamer to report them
 
-  | HsIPBinds
-        (XHsIPBinds idL idR)
-        (HsIPBinds idR)
-      -- ^ Haskell Implicit Parameter Bindings
-
   | EmptyLocalBinds (XEmptyLocalBinds idL idR)
       -- ^ Empty Local Bindings
 
@@ -85,7 +80,6 @@ type LHsLocalBindsLR idL idR = XRec idL (HsLocalBindsLR idL idR)
 type HsValBinds id = HsValBindsLR id id
 
 -- | Haskell Value bindings with separate Left and Right identifier types
--- (not implicit parameters)
 -- Used for both top level and nested bindings
 -- May contain pattern synonym bindings
 data HsValBindsLR idL idR
@@ -266,35 +260,6 @@ val_binds_and_sigs binds = go binds [] []
     go [] bs ss = (reverse bs, reverse ss)
     go ((VbBind b):ds) bs ss = go ds (b:bs) ss
     go ((VbSig  s):ds) bs ss = go ds bs (s:ss)
-
-{-
-************************************************************************
-*                                                                      *
-                Implicit parameter bindings
-*                                                                      *
-************************************************************************
--}
-
--- | Haskell Implicit Parameter Bindings
-data HsIPBinds id
-  = IPBinds
-        (XIPBinds id)
-        [LIPBind id]
-        -- TcEvBinds       -- Only in typechecker output; binds
-        --                 -- uses of the implicit parameters
-  | XHsIPBinds !(XXHsIPBinds id)
-
-
--- | Located Implicit Parameter Binding
-type LIPBind id = XRec id (IPBind id)
-
--- | Implicit parameter bindings.
-data IPBind id
-  = IPBind
-        (XCIPBind id)
-        (XRec id HsIPName)
-        (LHsExpr id)
-  | XIPBind !(XXIPBind id)
 
 {-
 ************************************************************************

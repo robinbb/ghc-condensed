@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds   #-}
-{-# LANGUAGE ImplicitParams    #-}
 {-# LANGUAGE Trustworthy       #-}
 
 {-# OPTIONS_HADDOCK not-home #-}
@@ -50,7 +49,7 @@ import cycle,
 -}
 
 import GHC.Internal.Classes ( Eq( (==) ), (&&) )
-import GHC.Internal.Classes.IP as Rebindable
+import GHC.Internal.Classes.IP ( IP )
 import GHC.Internal.Types
 
 -- $setup
@@ -58,18 +57,17 @@ import GHC.Internal.Types
 -- >>> import GHC.Internal.Stack (prettyCallStack, callStack)
 
 ----------------------------------------------------------------------
--- Explicit call-stacks built via ImplicitParams
+-- Explicit call-stacks
 ----------------------------------------------------------------------
 
 -- | Request a CallStack.
 --
--- NOTE: The implicit parameter @?callStack :: CallStack@ is an
--- implementation detail and __should not__ be considered part of the
--- 'CallStack' API, we may decide to change the implementation in the
--- future.
+-- NOTE: The class behind this constraint is an implementation detail and
+-- __should not__ be considered part of the 'CallStack' API, we may decide to
+-- change the implementation in the future.
 --
 -- @since base-4.9.0.0
-type HasCallStack = (?callStack :: CallStack)
+type HasCallStack = IP "callStack" CallStack
 
 -- | 'CallStack's are a lightweight method of obtaining a
 -- partial call-stack at any point in the program.
@@ -127,11 +125,9 @@ type HasCallStack = (?callStack :: CallStack)
 -- function that was called, the 'SrcLoc' is the call-site. The list is
 -- ordered with the most recently called function at the head.
 --
--- NOTE: The intrepid user may notice that 'HasCallStack' is just an
--- alias for an implicit parameter @?callStack :: CallStack@. This is an
--- implementation detail and __should not__ be considered part of the
--- 'CallStack' API, we may decide to change the implementation in the
--- future.
+-- NOTE: How 'HasCallStack' is represented is an implementation detail and
+-- __should not__ be considered part of the 'CallStack' API, we may decide to
+-- change the implementation in the future.
 --
 -- @since base-4.8.1.0
 data CallStack

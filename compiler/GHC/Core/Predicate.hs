@@ -21,8 +21,8 @@ module GHC.Core.Predicate (
   getClassPredTys, getClassPredTys_maybe,
   classMethodTy, classMethodInstTy,
 
-  -- Implicit parameters
-  couldBeIPLike, mightMentionIP, isIPClass, decomposeIPPred,
+  -- The IP class: HasCallStack and HasExceptionContext
+  couldBeIPLike, mightMentionIP, isIPClass, isBuiltinIPPred, decomposeIPPred,
   isCallStackTy, isCallStackPred, isCallStackPredTy,
   isExceptionContextPred, isExceptionContextTy,
   isIPPred_maybe,
@@ -302,14 +302,14 @@ classMethodInstTy sel_id arg_tys
 
 {- Note [Type determines value]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Only specialise on non-impicit-parameter predicates, because these
+Only specialise on predicates that are not IP constraints, because these
 are the ones whose *type* determines their *value*.  In particular,
-with implicit params, the type args *don't* say what the value of the
-implicit param is!  See #7101.
+with HasCallStack, the type *doesn't* say what the value of the
+call stack is!  See #7101.
 
-So we treat implicit params just like ordinary arguments for the
+So we treat IP constraints just like ordinary arguments for the
 purposes of specialisation.  Note that we still want to specialise
-functions with implicit params if they have *other* dicts which are
+functions with IP constraints if they have *other* dicts which are
 class params; see #17930.
 
 It's also not always possible to infer that a type determines the value
@@ -401,18 +401,18 @@ pprPredType pred'
 
 {- *********************************************************************
 *                                                                      *
-              Implicit parameters
+              The IP class: HasCallStack and HasExceptionContext
 *                                                                      *
 ********************************************************************* -}
 
--- --------------------- Nomal implicit-parameter predicates ---------------
+-- --------------------- IP predicates ---------------------------------------
 
 
 isIPClass :: Class -> Bool
 isIPClass cls = cls `hasKey` ipClassKey
 
--- | Decomposes a predicate if it is an implicit parameter. Does not look in
--- superclasses. See also [Local implicit parameters].
+-- | Decomposes a predicate if it is an IP constraint. Does not look in
+-- superclasses. See also Note [Local IP constraints].
 isIPPred_maybe :: Class -> [Type] -> Maybe (Type, Type)
 isIPPred_maybe cls tys
   | isIPClass cls
@@ -433,9 +433,18 @@ decomposeIPPred ty
     (ip_op, tys)
   | otherwise = pprPanic "decomposeIP" (ppr ty)
 
+-- | Is this one of the two constraints of the IP class that GHC accepts,
+-- @IP "callStack" CallStack@ (HasCallStack) or
+-- @IP "exceptionContext" ExceptionContext@ (HasExceptionContext)?
+-- See Note [The two IP constraints] in GHC.Tc.Validity.
+isBuiltinIPPred :: Class -> [Type] -> Bool
+isBuiltinIPPred cls tys
+  =  isCallStackPred cls tys == Just (fsLit "callStack")
+  || isExceptionContextPred cls tys == Just (fsLit "exceptionContext")
+
 -- --------------------- ExceptionContext predicates --------------------------
 
--- | Is a 'PredType' an @ExceptionContext@ implicit parameter?
+-- | Is a 'PredType' an IP constraint with an @ExceptionContext@ payload?
 --
 -- If so, return the name of the parameter.
 isExceptionContextPred :: Class -> [Type] -> Maybe FastString
@@ -467,7 +476,7 @@ isCallStackPredTy ty
   | otherwise
   = False
 
--- | Is a 'PredType' a 'CallStack' implicit parameter?
+-- | Is a 'PredType' an IP constraint with a 'CallStack' payload?
 --
 -- If so, return the name of the parameter.
 isCallStackPred :: Class -> [Type] -> Maybe FastString
@@ -488,11 +497,11 @@ isCallStackTy ty
   = False
 
 -- --------------------- couldBeIPLike and mightMentionIP  --------------------------
---                 See Note [Local implicit parameters]
+--                 See Note [Local IP constraints]
 
 couldBeIPLike :: Type -> Bool
--- Is `pred`, or any of its superclasses, an implicit parameter?
--- See Note [Local implicit parameters]
+-- Is `pred`, or any of its superclasses, an IP constraint?
+-- See Note [Local IP constraints]
 couldBeIPLike pred'
   = might_mention_ip1 initIPRecTc (const True) (const True) pred'
 
@@ -506,7 +515,7 @@ mightMentionIP :: (Type -> Bool) -- ^ predicate on the string
 --      are both @True@,
 --    - or any superclass of @cls tys@ has this property.
 --
--- See Note [Local implicit parameters]
+-- See Note [Local IP constraints]
 mightMentionIP = might_mention_ip initIPRecTc
 
 might_mention_ip :: RecTcChecker -> (Type -> Bool) -> (Type -> Bool) -> Class -> [Type] -> Bool
@@ -532,35 +541,36 @@ might_mention_ip1 rec_clss str_cond ty_cond ty
 initIPRecTc :: RecTcChecker
 initIPRecTc = setRecTcMaxBound 1 initRecTc
 
-{- Note [Local implicit parameters]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-See also wrinkle (SIP1) in Note [Shadowing of implicit parameters] in
+{- Note [Local IP constraints]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+See also wrinkle (SIP1) in Note [Shadowing of IP constraints] in
 GHC.Tc.Solver.Dict.
 
 The function couldBeIPLike tells if this predicate, or any of its
-superclasses, is an implicit parameter.
+superclasses, is an IP constraint (HasCallStack, HasExceptionContext).
 
-Why are implicit parameters special?  Unlike normal classes, we can
-have local instances for implicit parameters, in the form of
-   let ?x = True in ...
+Why are IP constraints special?  Unlike normal classes, we can
+have local instances for them, in the form of
+   withDict @HasCallStack stk ...
+or the given a pattern match on SomeException brings into scope.
 So in various places we must be careful not to assume that any value
 of the right type will do; we must carefully look for the innermost binding.
-So couldBeIPLike checks whether this is an implicit parameter, or has
-a superclass that is an implicit parameter.
+So couldBeIPLike checks whether this is an IP constraint, or has
+a superclass that is an IP constraint.
 
 Several wrinkles
 
 * We must be careful with superclasses, as #18649 showed.  Haskell
-  doesn't allow an implicit parameter as a superclass
-    class (?x::a) => C a where ...
+  doesn't allow an IP constraint as a superclass
+    class HasCallStack => C a where ...
   but with a constraint tuple we might have
-     (% Eq a, ?x::Int %)
-  and /its/ superclasses, namely (Eq a) and (?x::Int), /do/ include an
-  implicit parameter.
+     (% Eq a, HasCallStack %)
+  and /its/ superclasses, namely (Eq a) and HasCallStack, /do/ include an
+  IP constraint.
 
   With ConstraintKinds this can apply to /any/ class, e.g.
      class sc => C sc where ...
-  Then (C (?x::Int)) has (?x::Int) as a superclass.  So we must
+  Then (C HasCallStack) has HasCallStack as a superclass.  So we must
   instantiate and check each superclass, one by one, in
   hasIPSuperClasses.
 
@@ -576,42 +586,42 @@ Several wrinkles
     () |> (g :: () ~ D [])
   and it's good to specialise f at this dictionary.
 
-So the question is: can an implicit parameter "hide inside" a
+So the question is: can an IP constraint "hide inside" a
 type-family constraint like (D a).  Well, no.  We don't allow
-        type instance D Maybe = ?x:Int
+        type instance D Maybe = HasCallStack
 Hence the umbrella 'otherwise' case in is_ip_like_pred.  See #7785.
 
 Small worries (Sept 20):
 * I don't see what stops us having that 'type instance'. Indeed I
   think nothing does.
 * I'm a little concerned about type variables; such a variable might
-  be instantiated to an implicit parameter.  I don't think this
+  be instantiated to an IP constraint.  I don't think this
   matters in the cases for which couldBeIPLike is used, and it's pretty
   obscure anyway.
 * The superclass hunt stops when it encounters the same class again,
   but in principle we could have the same class, differently instantiated,
-  and the second time it could have an implicit parameter
+  and the second time it could have an IP constraint
 I'm going to treat these as problems for another day. They are all exotic.
 
 Note [Using typesAreApart when calling mightMentionIP]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 We call 'mightMentionIP' in two situations:
 
-  (1) to check that a predicate does not contain any implicit parameters
+  (1) to check that a predicate does not contain any IP constraint
       IP str ty, for a fixed literal str and any type ty,
   (2) to check that a predicate does not contain any HasCallStack or
       HasExceptionContext constraints.
 
 In both of these cases, we want to be sure, so we should be conservative:
 
-  For (1), the predicate might contain an implicit parameter IP Str a, where
+  For (1), the predicate might contain an IP constraint IP Str a, where
   Str is a type family such as:
 
-    type family MyStr where MyStr = "abc"
+    type family MyStr where MyStr = "callStack"
 
   To safeguard against this (niche) situation, instead of doing a simple
   type equality check, we use 'typesAreApart'. This allows us to recognise
-  that 'IP MyStr a' contains an implicit parameter of the form 'IP "abc" ty'.
+  that 'IP MyStr a' contains an IP constraint of the form 'IP "callStack" ty'.
 
   For (2), we similarly might have
 
@@ -619,7 +629,7 @@ In both of these cases, we want to be sure, so we should be conservative:
 
   Again, here we use 'typesAreApart'. This allows us to see that
 
-    (?foo :: MyCallStack)
+    IP "callStack" MyCallStack
 
   is indeed a CallStack constraint, hidden under a type family.
 -}

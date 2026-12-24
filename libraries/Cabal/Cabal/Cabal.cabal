@@ -387,11 +387,11 @@ library
     DeriveGeneric
     DeriveTraversable
     GeneralizedNewtypeDeriving
-    ImplicitParams
     OverloadedStrings
     PatternSynonyms
     RecordWildCards
     StandaloneDeriving
     Trustworthy
+    TypeApplications
     TypeOperators
     UndecidableInstances

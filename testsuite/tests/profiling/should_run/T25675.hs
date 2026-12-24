@@ -1,5 +1,3 @@
-{-# LANGUAGE ImplicitParams #-}
-
 module Main where
 
 import Data.Tuple (snd)
@@ -7,6 +5,7 @@ import Data.Int (Int)
 import System.IO (IO, print)
 import Prelude (error)
 
+import GHC.Exts (withDict)
 import GHC.IsList
 import GHC.Stack
 
@@ -20,5 +19,5 @@ what =
 
 main :: IO ()
 main =
-  let ?callStack = fromList []
-   in print (what, what)
+  withDict @HasCallStack (fromList [])
+    (print (what, what))

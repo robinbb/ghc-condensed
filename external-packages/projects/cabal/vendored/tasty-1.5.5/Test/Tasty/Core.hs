@@ -1,6 +1,5 @@
 -- | Core types and definitions
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE TypeApplications #-}
 module Test.Tasty.Core
   ( FailureReason(..)

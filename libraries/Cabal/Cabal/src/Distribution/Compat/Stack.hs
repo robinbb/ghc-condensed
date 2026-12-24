@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams #-}
+{-# LANGUAGE TypeApplications #-}
 
 module Distribution.Compat.Stack
   ( WithCallStack
@@ -16,6 +16,7 @@ import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (error)
 
+import GHC.Exts (withDict)
 import GHC.Stack
 
 type WithCallStack a = HasCallStack => a
@@ -37,5 +38,5 @@ parentSrcLocPrefix =
 -- Yeah, this uses skivvy implementation details.
 withLexicalCallStack :: (a -> WithCallStack (IO b)) -> WithCallStack (a -> IO b)
 withLexicalCallStack f =
-  let stk = ?callStack
-   in \x -> let ?callStack = stk in f x
+  let stk = callStack
+   in \x -> withDict @HasCallStack stk (f x)

@@ -33,9 +33,6 @@
 -----------------------------------------------------------------------------
 
 module GHC.Internal.Classes(
-    -- * Implicit parameters
-    IP(..),
-
     -- * Equality and ordering
     -- | Do not import these classes from this module. Import them
     -- from @Prelude@ instead.
@@ -135,7 +132,6 @@ import GHC.Internal.Magic( dataToTag# )  -- For derived instances
 import GHC.Internal.Prim
 import GHC.Internal.Tuple
 import GHC.Internal.Types
-import GHC.Internal.Classes.IP
 
 infix  4  ==, /=, <, <=, >=, >
 infixr 3  &&

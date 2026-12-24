@@ -797,8 +797,6 @@ isInfixFunBind _ = False
 spanHsLocaLBinds :: forall p. IsPass p => HsLocalBinds (GhcPass p) -> SrcSpan
 spanHsLocaLBinds (EmptyLocalBinds _)
   = noSrcSpan
-spanHsLocaLBinds (HsIPBinds _ (IPBinds _ bs))
-  = get_bind_spans bs []
 spanHsLocaLBinds (HsValBinds _ (ValBinds _ binds))
   = get_bind_spans bs ss
     where
@@ -992,7 +990,6 @@ collectLocalBinders :: (IsPass idL, CollectPass (GhcPass idL))
 collectLocalBinders flag = \case
     HsValBinds _ binds -> collectHsIdBinders flag binds
                           -- No pattern synonyms here
-    HsIPBinds {}       -> []
     EmptyLocalBinds _  -> []
 
 collectHsIdBinders :: (IsPass idL, CollectPass (GhcPass idL))
@@ -1729,7 +1726,6 @@ lStmtsImplicits = hs_lstmts
     hs_stmt (TransStmt { trS_stmts = stmts }) = hs_lstmts stmts
 
     hs_local_binds (HsValBinds _ val_binds') = hsValBindsImplicits val_binds'
-    hs_local_binds (HsIPBinds {})           = []
     hs_local_binds (EmptyLocalBinds _)      = []
 
 hsValBindsImplicits :: HsValBindsLR GhcRn (GhcPass idR)

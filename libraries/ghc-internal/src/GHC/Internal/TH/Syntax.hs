@@ -885,7 +885,6 @@ data Exp
                                        -- it could either have a variable name
                                        -- or constructor name.
   | LabelE String                      -- ^ @{ #x }@ ( Overloaded label )
-  | ImplicitParamVarE String           -- ^ @{ ?x }@ ( Implicit parameter )
   | GetFieldE Exp String               -- ^ @{ exp.field }@ ( Overloaded Record Dot )
   | ProjectionE (NonEmpty String)      -- ^ @(.x)@ or @(.x.y)@ (Record projections)
   | TypedBracketE Exp                  -- ^ @[|| e ||]@
@@ -898,8 +897,6 @@ data Exp
 
 -- | A (field name, expression) pair. See 'RecConE' and 'RecUpdE'.
 type FieldExp = (Name,Exp)
-
--- Omitted: implicit parameters
 
 -- | A potentially guarded expression, as in function definitions or case
 -- alternatives.
@@ -1010,12 +1007,6 @@ data Dec
       -- pattern synonyms are supported. See 'PatSynArgs' for details
 
   | PatSynSigD Name PatSynType  -- ^ A pattern synonym's type signature.
-
-  | ImplicitParamBindD String Exp
-      -- ^ @{ ?x = expr }@
-      --
-      -- Implicit parameter binding declaration. Can only be used in let
-      -- and where clauses which consist entirely of implicit bindings.
   deriving( Show, Eq, Ord, Generic )
 
 -- | A way to specify a namespace to look in when GHC needs to find
@@ -1416,7 +1407,6 @@ data Type = ForallT [TyVarBndr Specificity] Cxt Type -- ^ @forall \<vars\>. \<ct
           | ConstraintT                    -- ^ @Constraint@
           | LitT TyLit                     -- ^ @0@, @1@, @2@, etc.
           | WildCardT                      -- ^ @_@
-          | ImplicitParamT String Type     -- ^ @?x :: t@
       deriving( Show, Eq, Ord, Generic )
 
 -- | The specificity of a type variable in a @forall ...@.

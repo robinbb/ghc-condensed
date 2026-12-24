@@ -322,9 +322,6 @@ data HsExpr p
   | HsOverLabel (XOverLabel p) HText
      -- ^ Overloaded label (Note [Overloaded labels] in GHC.OverloadedLabels)
 
-  | HsIPVar   (XIPVar p)
-              HsIPName   -- ^ Implicit parameter (not in use after typechecking)
-
   | HsOverLit (XOverLitE p)
               (HsOverLit p)  -- ^ Overloaded literals
   | HsLit     (XLitE p)

@@ -3090,7 +3090,7 @@ interestingDict env arg  -- Main Plan: use exprIsConApp_maybe
        -- that this would be the only case
        -> interestingDict env inner_arg
 
-       -- Check for an implicit parameter at the top
+       -- Check for an IP constraint at the top
        | Just (cls,_) <- getClassPredTys_maybe arg_ty
        , isIPClass cls      -- See (ID5)
        -> False
@@ -3193,14 +3193,14 @@ case we can clearly specialise. But there are wrinkles:
    1.2% for bspt, but mostly 0.0!  Average 0.1% increase in binary size.
 
 (ID4) We must be very careful not to specialise on a "dictionary" that is, or contains
-   an implicit parameter, because implicit parameters are emphatically not singleton
-   types.  See #25999:
-     useImplicit :: (?i :: Int) => Int
-     useImplicit = ?i + 1
+   an IP constraint (HasCallStack, HasExceptionContext), because those are
+   emphatically not singleton types.  See #25999:
+     useStack :: HasCallStack => String
+     useStack = prettyCallStack callStack
 
-     foo = let ?i = 1 in (useImplicit, let ?i = 2 in useImplicit)
-   Both calls to `useImplicit` are at type `?i::Int`, but they pass different values.
-   We must not specialise on implicit parameters!  Hence the call to `couldBeIPLike`
+     foo = (withDict @HasCallStack stk1 useStack, withDict @HasCallStack stk2 useStack)
+   Both calls to `useStack` are at type `HasCallStack`, but they pass different values.
+   We must not specialise on IP constraints!  Hence the call to `couldBeIPLike`
    in `definitely_not_ip_like`.
 
 (ID5) Suppose the argument is (e |> co).  Can we rely on `exprIsConApp_maybe` to deal
@@ -3210,10 +3210,10 @@ case we can clearly specialise. But there are wrinkles:
    through unfoldings (because there might be a cast inside), hence dealing with
    expandable unfoldings in `interestingDict` directly.
 
-   For the same reasons as in (ID4), we must take care to not allow an implicit
-   parameter to sneak through, so we must not unwrap the newtype cast for the
+   For the same reasons as in (ID4), we must take care to not allow an IP
+   constraint to sneak through, so we must not unwrap the newtype cast for the
    unary IP class; hence the `isIPClass` call.  (We don't need to call
-   `couldBeIPLike`, as implicit parameters hidden behind a type family are
+   `couldBeIPLike`, as IP constraints hidden behind a type family are
    detected by the recursive call to `interestingDict` on the argument inside the
    cast.)
 

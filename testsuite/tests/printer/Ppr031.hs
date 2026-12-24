@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, PatternGuards #-}
+{-# LANGUAGE PatternGuards #-}
 
 spec :: Spec
 spec = do
@@ -16,8 +16,8 @@ spec = do
           fromIntegral x `shiftL` 8 .|. fromIntegral y == z
 
 match s@Status{ pos, flips, captureAt, captureLen }
-  | isOne ?pat = ite (pos .>= strLen) __FAIL__ one
-  | otherwise = ite (pos + (toEnum $ minLen ?pat) .> strLen) __FAIL__ $ case ?pat of
-    POr ps -> choice flips $ map (\p -> \b -> let ?pat = p in match s{ flips = b }) ps
+  | isOne pat = ite (pos .>= strLen) __FAIL__ one
+  | otherwise = ite (pos + (toEnum $ minLen pat) .> strLen) __FAIL__ $ case pat of
+    POr ps -> choice flips $ map (\p -> \b -> let pat = p in match s{ flips = b }) ps
 
 foo = 1

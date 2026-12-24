@@ -110,7 +110,6 @@ module Language.Haskell.TH.Lens
   , _OpenTypeFamilyD
   , _PatSynD
   , _PatSynSigD
-  , _ImplicitParamBindD
   , _DefaultD
   , _TypeDataD
   -- ** PatSynDir Prisms
@@ -225,7 +224,6 @@ module Language.Haskell.TH.Lens
   , _StaticE
   , _UnboundVarE
   , _LabelE
-  , _ImplicitParamVarE
   , _GetFieldE
   , _ProjectionE
   , _LamCasesE
@@ -308,7 +306,6 @@ module Language.Haskell.TH.Lens
   , _ParensT
   , _WildCardT
   , _AppKindT
-  , _ImplicitParamT
   , _ForallVisT
   , _MulArrowT
   , _PromotedInfixT
@@ -496,7 +493,6 @@ instance HasTypeVars Type where
   typeVarsEx _ _ t@UnboxedSumT{}      = pure t
   typeVarsEx s f (AppKindT t k)       = AppKindT <$> typeVarsEx s f t
                                                  <*> typeVarsEx s f k
-  typeVarsEx s f (ImplicitParamT n t) = ImplicitParamT n <$> typeVarsEx s f t
   typeVarsEx s f (ForallVisT bs ty)   = ForallVisT bs <$> typeVarsEx s' f ty
        where s' = s `Set.union` setOf typeVars bs
   typeVarsEx _ _ t@MulArrowT{}        = pure t
@@ -566,7 +562,6 @@ instance SubstType Type where
   substType _ t@WildCardT{}        = t
   substType _ t@UnboxedSumT{}      = t
   substType m (AppKindT t k)       = AppKindT (substType m t) (substType m k)
-  substType m (ImplicitParamT n t) = ImplicitParamT n (substType m t)
   substType m (ForallVisT bs ty)   = ForallVisT bs (substType m' ty)
     where m' = foldrOf typeVars Map.delete m bs
   substType _ t@MulArrowT{}        = t
@@ -1071,14 +1066,6 @@ _PatSynSigD
   where
       reviewer (x, y) = PatSynSigD x y
       remitter (PatSynSigD x y) = Just (x, y)
-      remitter _ = Nothing
-
-_ImplicitParamBindD :: Prism' Dec (String, Exp)
-_ImplicitParamBindD
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = ImplicitParamBindD x y
-      remitter (ImplicitParamBindD x y) = Just (x, y)
       remitter _ = Nothing
 
 _DefaultD :: Prism' Dec [Type]
@@ -1816,14 +1803,6 @@ _LabelE
       remitter (LabelE x) = Just x
       remitter _ = Nothing
 
-_ImplicitParamVarE :: Prism' Exp String
-_ImplicitParamVarE
-  = prism' reviewer remitter
-  where
-      reviewer = ImplicitParamVarE
-      remitter (ImplicitParamVarE x) = Just x
-      remitter _ = Nothing
-
 _GetFieldE :: Prism' Exp (Exp, String)
 _GetFieldE
   = prism' reviewer remitter
@@ -2427,14 +2406,6 @@ _AppKindT
   where
       reviewer (x, y) = AppKindT x y
       remitter (AppKindT x y) = Just (x, y)
-      remitter _ = Nothing
-
-_ImplicitParamT :: Prism' Type (String, Type)
-_ImplicitParamT
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = ImplicitParamT x y
-      remitter (ImplicitParamT x y) = Just (x, y)
       remitter _ = Nothing
 
 _ForallVisT :: Prism' Type ([TyVarBndrUnit], Type)

@@ -2064,7 +2064,7 @@ solveOneFromTheOther ct_i ct_w
        | couldBeIPLike pred' = if lvl_w `strictlyDeeperThan` lvl_i then KeepWork  else KeepInert
        | otherwise          = if lvl_w `strictlyDeeperThan` lvl_i then KeepInert else KeepWork
        -- See Note [Replacement vs keeping] part (1)
-       -- For the couldBeIPLike case see Note [Shadowing of implicit parameters]
+       -- For the couldBeIPLike case see Note [Shadowing of IP constraints]
        --                               in GHC.Tc.Solver.Dict
 
      same_level_strategy -- Both Given
@@ -2092,9 +2092,9 @@ solveOneFromTheOther.
 
   1) Constraints come from different levels (different_level_strategy)
 
-      - For implicit parameters we want to keep the innermost (deepest)
+      - For IP constraints we want to keep the innermost (deepest)
         one, so that it overrides the outer one.
-        See Note [Shadowing of implicit parameters] in GHC.Tc.Solver.Dict
+        See Note [Shadowing of IP constraints] in GHC.Tc.Solver.Dict
 
       - For everything else, we want to keep the outermost one.  Reason: that
         makes it more likely that the inner one will turn out to be unused,
@@ -2125,23 +2125,20 @@ solveOneFromTheOther.
              - to avoid unnecessary munging of the inert set.
              - to cut off superclass loops; see Note [Superclass loops] in GHC.Tc.Solver.Dict
 
-Doing the level-check for implicit parameters, rather than making the work item
+Doing the level-check for IP constraints, rather than making the work item
 always override, is important.  Consider
 
-    data T a where { T1 :: (?x::Int) => T Int; T2 :: T a }
+    data T where { T1 :: HasExceptionContext => T; T2 :: T }
 
-    f :: (?x::a) => T a -> Int
-    f T1 = ?x
-    f T2 = 3
+    f :: HasExceptionContext => T -> ExceptionContext
+    f T1 = someContext
+    f T2 = emptyExceptionContext
 
-We have a [G] (?x::a) in the inert set, and at the pattern match on T1 we add
-two new givens in the work-list:  [G] (?x::Int)
-                                  [G] (a ~ Int)
-Now consider these steps
-  - process a~Int, kicking out (?x::a)
-  - process (?x::Int), the inner given, adding to inert set
-  - process (?x::a), the outer given, overriding the inner given
-Wrong!  The level-check ensures that the inner implicit parameter wins.
+We have the outer [G] HasExceptionContext of f's signature in the inert set,
+and at the pattern match on T1 we add the inner one to the work-list.  If the
+outer given were then processed again (say, after a kick-out) it would
+override the inner given were the work item always to win.
+Wrong!  The level-check ensures that the inner IP constraint wins.
 (Actually I think that the order in which the work-list is processed means
 that this chain of events won't happen, but that's very fragile.)
 -}

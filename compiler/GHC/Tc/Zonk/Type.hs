@@ -681,17 +681,6 @@ zonkLocalBinds (HsValBinds x (XValBindsLR (HsVBG binds sigs)))
   where
     go (r,b) = do { b' <- zonkRecMonoBinds b; return (r,b') }
 
-zonkLocalBinds (HsIPBinds x (IPBinds dict_binds binds )) = do
-    new_binds <- noBinders $ mapM (wrapLocZonkMA zonk_ip_bind) binds
-    extendIdZonkEnvRec [ n | (L _ (IPBind n _ _)) <- new_binds]
-    new_dict_binds <- zonkTcEvBinds dict_binds
-    return $ HsIPBinds x (IPBinds new_dict_binds new_binds)
-  where
-    zonk_ip_bind (IPBind dict_id n e)
-        = do dict_id' <- zonkIdBndr dict_id
-             e'       <- zonkLExpr e
-             return (IPBind dict_id' n e')
-
 ---------------------------------------------
 zonkRecMonoBinds :: LHsBinds GhcTc -> ZonkBndrTcM (LHsBinds GhcTc)
 zonkRecMonoBinds binds
@@ -933,8 +922,6 @@ zonkExpr (HsHole (h, her))
       = do updTcRefM ref zonkEvTerm
            ty'  <- zonkTcTypeToTypeX ty
            return (HER ref ty' u)
-
-zonkExpr (HsIPVar x _) = dataConCantHappen x
 
 zonkExpr (HsOverLabel x _) = dataConCantHappen x
 

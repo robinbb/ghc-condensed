@@ -50,7 +50,6 @@ import GHC.Builtin.KnownKeys
   ( boxedRepDataConKey
   , eqTyConKey
   , hasKey
-  , ipClassKey
   , liftedDataConKey
   , tYPETyConKey
   )
@@ -860,11 +859,6 @@ synifyType _ boundTvs (TyConApp tc tys) =
                   | otherwise ->
                       let tyop = noLocA $ HsTyVar noAnn IsPromoted (noLocA $ noUserRdr $ getName tc)
                       in noLocA $ HsOpTy noExtField hTy tyop tTy
-      -- ditto for implicit parameter tycons
-      | tc `hasKey` ipClassKey
-      , [name, ty] <- tys
-      , Just x <- isStrLitTy name =
-          noLocA $ HsIParamTy noAnn (noLocA $ HsIPName (fastStringToShortText x)) (synifyType WithinType boundTvs ty)
       -- and equalities
       | tc `hasKey` eqTyConKey
       , [ty1, ty2] <- tys =

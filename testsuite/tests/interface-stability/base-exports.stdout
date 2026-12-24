@@ -359,7 +359,7 @@ module Control.Exception.Backtrace where
   data BacktraceMechanism = CostCentreBacktrace | HasCallStackBacktrace | ExecutionBacktrace | IPEBacktrace
   type Backtraces :: Type
   data Backtraces = ...
-  collectBacktraces :: (?callStack::GHC.Internal.Stack.Types.CallStack) => GHC.Internal.Types.IO Backtraces
+  collectBacktraces :: GHC.Internal.Stack.Types.HasCallStack => GHC.Internal.Types.IO Backtraces
   displayBacktraces :: Backtraces -> GHC.Internal.Base.String
   getBacktraceMechanismState :: BacktraceMechanism -> GHC.Internal.Types.IO GHC.Internal.Types.Bool
   setBacktraceMechanismState :: BacktraceMechanism -> GHC.Internal.Types.Bool -> GHC.Internal.Types.IO ()
@@ -3381,11 +3381,6 @@ module GHC.Base where
     {-# MINIMAL fmap #-}
   type IO :: Type -> Type
   newtype IO a = IO (State# RealWorld -> (# State# RealWorld, a #))
-  type role IP nominal representational
-  type IP :: Symbol -> Type -> Constraint
-  class IP x a | x -> a where
-    ip :: a
-    {-# MINIMAL ip #-}
   type Int :: Type
   data Int = I# Int#
   type Int# :: TYPE IntRep
@@ -7868,7 +7863,7 @@ module GHC.IO.Exception where
   type SomeAsyncException :: Type
   data SomeAsyncException = forall e. GHC.Internal.Exception.Type.Exception e => SomeAsyncException e
   allocationLimitExceeded :: GHC.Internal.Exception.Type.SomeException
-  assertError :: forall a. (?callStack::GHC.Internal.Stack.Types.CallStack) => GHC.Internal.Types.Bool -> a -> a
+  assertError :: forall a. GHC.Internal.Stack.Types.HasCallStack => GHC.Internal.Types.Bool -> a -> a
   asyncExceptionFromException :: forall e. GHC.Internal.Exception.Type.Exception e => GHC.Internal.Exception.Type.SomeException -> GHC.Internal.Maybe.Maybe e
   asyncExceptionToException :: forall e. GHC.Internal.Exception.Type.Exception e => e -> GHC.Internal.Exception.Type.SomeException
   blockedIndefinitelyOnMVar :: GHC.Internal.Exception.Type.SomeException
@@ -9069,7 +9064,7 @@ module GHC.Stack where
   type CostCentreStack :: Type
   data CostCentreStack
   type HasCallStack :: Constraint
-  type HasCallStack = ?callStack::CallStack
+  type HasCallStack = GHC.Internal.Classes.IP.IP "callStack" CallStack
   type SrcLoc :: Type
   data SrcLoc = SrcLoc {srcLocPackage :: [GHC.Internal.Types.Char], srcLocModule :: [GHC.Internal.Types.Char], srcLocFile :: [GHC.Internal.Types.Char], srcLocStartLine :: {-# UNPACK #-} !GHC.Internal.Types.Int, srcLocStartCol :: {-# UNPACK #-} !GHC.Internal.Types.Int, srcLocEndLine :: {-# UNPACK #-} !GHC.Internal.Types.Int, srcLocEndCol :: {-# UNPACK #-} !GHC.Internal.Types.Int}
   callStack :: HasCallStack => CallStack
@@ -9131,7 +9126,7 @@ module GHC.Stack.Types where
   type CallStack :: Type
   data CallStack = EmptyCallStack | PushCallStack [GHC.Internal.Types.Char] SrcLoc CallStack | FreezeCallStack CallStack
   type HasCallStack :: Constraint
-  type HasCallStack = ?callStack::CallStack
+  type HasCallStack = GHC.Internal.Classes.IP.IP "callStack" CallStack
   type SrcLoc :: Type
   data SrcLoc = SrcLoc {srcLocPackage :: [GHC.Internal.Types.Char], srcLocModule :: [GHC.Internal.Types.Char], srcLocFile :: [GHC.Internal.Types.Char], srcLocStartLine :: {-# UNPACK #-} !GHC.Internal.Types.Int, srcLocStartCol :: {-# UNPACK #-} !GHC.Internal.Types.Int, srcLocEndLine :: {-# UNPACK #-} !GHC.Internal.Types.Int, srcLocEndCol :: {-# UNPACK #-} !GHC.Internal.Types.Int}
   emptyCallStack :: CallStack

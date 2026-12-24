@@ -440,6 +440,7 @@ matchWithDict [cls_ty, mty]
     -- Check that C is a class of the form
     -- `class C a_1 ... a_n where op :: meth_ty`
   , Just (cls, dict_dc) <- isUnaryClassTyCon_maybe dict_tc
+  , not (isIPClass cls) || isBuiltinIPPred cls dict_args  -- See (WD7)
   , [inst_meth_ty] <- dataConInstArgTys dict_dc dict_args
   = do { sv <- mkSysLocalM (fsLit "withDict_s") ManyTy mty
        ; k  <- mkSysLocalM (fsLit "withDict_k") ManyTy (mkInvisFunTy cls_ty openAlphaTy)
@@ -461,7 +462,9 @@ matchWithDict [cls_ty, mty]
 
        ; return $ OneInst { cir_new_theta   = [mkNomEqPred mty (scaledThing inst_meth_ty)]
                           , cir_mk_ev       = mk_ev
-                          , cir_canonical   = EvNonCanonical -- See (WD6) in Note [withDict]
+                          , cir_canonical   = if isIPClass cls
+                                              then EvCanonical    -- See (WD7)
+                                              else EvNonCanonical -- See (WD6) in Note [withDict]
                           , cir_what        = BuiltinInstance }
        }
 
@@ -609,6 +612,23 @@ Some further observations about `withDict`:
       overloaded function `f` (e.g. with a type such as `f :: Eq a => ...`).
 
       See test-case T21575b.
+
+(WD7) For the IP class, `withDict` binds HasCallStack and
+      HasExceptionContext only (ghc-internal binds a call stack and an
+      exception context with it); for any other constraint of the class
+      there is no WithDict instance, as Note [The two IP constraints] in
+      GHC.Tc.Validity requires. Otherwise `withDict @(IP "x" Int) 3 body`
+      would bind a constraint of a name and type of the user's choosing,
+      which GHC no longer allows.
+
+      For the two it does bind, the evidence is canonical, so the desugarer
+      wraps no nospec around it (WD6): `withDict @HasCallStack stk k` becomes
+      `k (stk |> co)`, which the simplifier beta-reduces, the Core that a
+      local binding of the constraint gave. The specialiser cannot then
+      common up two stacks, because it never specialises on a dictionary of
+      the IP class ((ID4) and (ID5) in GHC.Core.Opt.Specialise). With nospec
+      instead, withFrozenCallStack's continuation survived as a closure of
+      its own, which showed in late cost-centre backtraces (T27225).
 -}
 
 

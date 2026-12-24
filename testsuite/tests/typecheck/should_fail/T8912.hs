@@ -1,13 +1,13 @@
-{-# LANGUAGE ImplicitParams #-}
 module T8912 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.Stack (HasCallStack)
 
 class C a where
   toInt :: a -> Int
 
-instance (?imp :: Int) => C [a] where
-  toInt _ = ?imp
+instance HasCallStack => C [a] where
+  toInt _ = 0
 
 test :: Int
-test = let ?imp = 5 in toInt "Hello, world"
+test = toInt "Hello, world"

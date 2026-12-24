@@ -320,7 +320,6 @@ classify tok =
     ITqconid{} -> TkIdentifier
     ITqvarsym{} -> TkOperator
     ITqconsym{} -> TkOperator
-    ITdupipvarid{} -> TkUnknown
     ITlabelvarid{} -> TkUnknown
     ITchar{} -> TkChar
     ITstring{} -> TkString

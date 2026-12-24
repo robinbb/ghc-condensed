@@ -34,7 +34,7 @@
 
 module GHC.Types.Var (
         -- * The main data type and synonyms
-        Var, CoVar, Id, NcId, DictId, DFunId, EvVar, EqVar, EvId, IpId, JoinId,
+        Var, CoVar, Id, NcId, DictId, DFunId, EvVar, EqVar, EvId, JoinId,
         TyVar, TcTyVar, TypeVar, KindVar, TKVar, TyCoVar,
 
         -- * In and Out variants
@@ -175,7 +175,7 @@ type KindVar = Var     -- Definitely a kind variable
 
 -- See Note [Evidence: EvIds and CoVars]
 -- | Evidence Identifier
-type EvId   = Id        -- Term-level evidence: DictId, IpId, or CoVar
+type EvId   = Id        -- Term-level evidence: DictId or CoVar
 
 -- | Evidence Variable
 type EvVar  = EvId      -- ...historical name for EvId
@@ -185,9 +185,6 @@ type DFunId = Id        -- A dictionary function
 
 -- | Dictionary Identifier
 type DictId = EvId      -- A dictionary variable
-
--- | Implicit parameter Identifier
-type IpId   = EvId      -- A term-level implicit parameter
 
 -- | Equality Variable
 type EqVar  = EvId      -- Boxed equality evidence
@@ -217,9 +214,9 @@ type OutId      = Id
 {- Note [Evidence: EvIds and CoVars]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 * An EvId (evidence Id) is a term-level evidence variable
-  (dictionary, implicit parameter, or equality). Could be boxed or unboxed.
+  (dictionary, IP constraint, or equality). Could be boxed or unboxed.
 
-* DictId, IpId, and EqVar are synonyms when we know what kind of
+* DictId and EqVar are synonyms when we know what kind of
   evidence we are talking about.  For example, an EqVar has type (t1 ~ t2).
 
 * A CoVar is always an un-lifted coercion, of type (t1 ~# t2) or (t1 ~R# t2)

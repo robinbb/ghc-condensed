@@ -30,7 +30,6 @@ module GHC.Base
     , module GHC.Internal.Maybe
 
       -- * Equality and ordering
-    , IP(..)
     , Eq(..)
     , Ord(..)
       -- ** Monomorphic equality operators

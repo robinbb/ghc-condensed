@@ -227,9 +227,6 @@ type instance XOverLabel     GhcTc = DataConCantHappen
 
 type instance XVar           (GhcPass _) = NoExtField
 
-type instance XIPVar         GhcPs = NoExtField
-type instance XIPVar         GhcRn = NoExtField
-type instance XIPVar         GhcTc = DataConCantHappen
 type instance XOverLitE      (GhcPass _) = NoExtField
 type instance XLitE          (GhcPass _) = NoExtField
 type instance XLam           (GhcPass _) = EpAnnLam
@@ -800,7 +797,6 @@ ppr_expr e@(HsApp {})        = pprApp e
 ppr_expr e@(HsAppType {})    = pprApp e
 
 ppr_expr (HsVar _ (L _ v))   = pprPrefixOcc v
-ppr_expr (HsIPVar _ v)       = ppr v
 ppr_expr (HsLit _ lit)       = ppr lit
 ppr_expr (HsOverLit _ lit)   = ppr lit
 
@@ -1116,7 +1112,6 @@ hsExprNeedsParens prec = go
   where
     go :: HsExpr (GhcPass p) -> Bool
     go (HsVar{})                      = False
-    go (HsIPVar{})                    = False
     go (HsOverLabel{})                = False
     go (HsLit _ l)                    = hsLitNeedsParens prec l
     go (HsOverLit _ ol)               = hsOverLitNeedsParens prec ol
@@ -1209,7 +1204,6 @@ isAtomicHsExpr :: forall p. IsPass p => HsExpr (GhcPass p) -> Bool
 isAtomicHsExpr (HsVar {})        = True
 isAtomicHsExpr (HsLit {})        = True
 isAtomicHsExpr (HsOverLit {})    = True
-isAtomicHsExpr (HsIPVar {})      = True
 isAtomicHsExpr (HsOverLabel {})  = True
 isAtomicHsExpr (HsHole{})        = True
 isAtomicHsExpr (XExpr x)

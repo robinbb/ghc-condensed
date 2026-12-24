@@ -47,6 +47,22 @@ corpus; a one-pass measurement of the rest, as on 2026-12-03, comes first.
 
 None open.
 
+Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
+2026-12-23:
+
+- `MagicHash`: `#` after a name or literal (`x#`, `3#`, `"s"#`), needed by
+  ghc-internal and every library that uses primops, so off is out of
+  reach; on, `x#` is always one token, and code that writes the `#`
+  operator against a name (`a#b`) changes meaning. happy writes its
+  pragma into every parser (`dropRemovedPragmas` and the corpus happy-lib
+  copies). Measure the adjacent-`#` sites with the token stream first.
+- `LexicalNegation` and `NegativeLiterals`: under Haskell 2010 `f -1` is
+  `f - 1`, a classic silent bug; LexicalNegation on makes `-x` without a
+  space a prefix negation and `(- x)` a section, and NegativeLiterals goes
+  with it, subsumed. Every `x -1` without a space changes meaning: count
+  those with the token stream (the operator-whitespace tool of 2026-12-01)
+  before deciding.
+
 ## Build
 
 - `HAVE_LIBZSTD` is defined twice in stage-0 modules that include the
@@ -65,6 +81,15 @@ None open.
 
 ## Done
 
+- `ImplicitParams` landed 2026-12-24, hard-coded off: `?x` is not syntax
+  (binding, occurrence, constraint, Template Haskell constructors), the
+  users' guide chapter is gone, and the class IP remains only as
+  HasCallStack and HasExceptionContext, any other IP constraint an error
+  (GHC-87224). ghc-internal reads a stack with `ip @"callStack"` (a known
+  key, solved without a push) and binds one with `withDict`, whose
+  evidence is canonical for the class. Testsuite 11,716 expected passes,
+  nothing unexpected (415 s); tiers on a fresh dist 775, 1,806 and
+  1,753 s, every known failure for its recorded reason.
 - `-Wterm-variable-capture` landed 2026-12-23 as 8b26e8b590, in `-Wall`
   only, not as an error (the user's choice): 174 tree sites renamed to a
   primed variable (`tools/rename-tvc.rb`; instance heads and pattern

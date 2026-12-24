@@ -1,0 +1,10 @@
+IPRestricted.hs:8:6: error: [GHC-87224]
+    • Illegal constraint ‘IP "x" Int’
+      The class IP has two constraints only: ‘HasCallStack’ and ‘HasExceptionContext’
+    • In the type signature: f :: IP "x" Int => Int
+
+IPRestricted.hs:11:6: error: [GHC-87224]
+    • Illegal constraint ‘IP "callStack" Int’
+      The class IP has two constraints only: ‘HasCallStack’ and ‘HasExceptionContext’
+    • In the type signature: g :: IP "callStack" Int => Int
+

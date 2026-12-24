@@ -1,8 +1,8 @@
-
-T11016.hs:7:19: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T11016.hs:7:22: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found extra-constraints wildcard standing for ‘() :: Constraint’
-    • In the type signature: f1 :: (?x :: Int, _) => Int
+    • In the type signature: f1 :: (HasCallStack, _) => CallStack
 
-T11016.hs:10:22: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘Int’
-    • In the type signature: f2 :: (?x :: Int) => _
+T11016.hs:10:23: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘CallStack’
+    • In the type signature: f2 :: HasCallStack => _
+

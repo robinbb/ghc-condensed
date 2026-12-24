@@ -58,7 +58,6 @@ test('T5587', [ only_ways(['normal','optasm']), exit_code(1) ], compile_and_run,
 test('T5915', only_ways(['normal','optasm']), compile_and_run, [''])
 test('T5920', only_ways(['normal','optasm']), compile_and_run, [''])
 test('T5997', normal, compile_and_run, [''])
-test('T7101', normal, compile_and_run, [''])
 test('T7924', exit_code(1), compile_and_run, [''])
 
 # Run this test *without* optimisation too
@@ -114,7 +113,6 @@ test('T22448', normal, compile_and_run, ['-O1'])
 test('T22998', normal, compile_and_run, ['-O0 -fspecialise -dcore-lint'])
 test('T23184', normal, compile_and_run, ['-O'])
 test('T23134', normal, compile_and_run, ['-O0 -fcatch-nonexhaustive-cases'])
-test('T23289', normal, compile_and_run, [''])
 test('T23056', [only_ways(['ghci-opt'])], ghci_script, ['T23056.script'])
 test('T24725', normal, compile_and_run, ['-O -dcore-lint'])
 test('T25096', normal, compile_and_run, ['-O -dcore-lint'])

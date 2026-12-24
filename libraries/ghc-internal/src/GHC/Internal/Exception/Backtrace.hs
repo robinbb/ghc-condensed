@@ -1,4 +1,3 @@
-{-# LANGUAGE ImplicitParams #-}
 
 module GHC.Internal.Exception.Backtrace where
 
@@ -10,7 +9,7 @@ import GHC.Internal.Exception.Context
 import GHC.Internal.Maybe (Maybe(..))
 import GHC.Internal.Ptr
 import GHC.Internal.Data.Maybe (fromMaybe, mapMaybe)
-import GHC.Internal.Stack.Types as GHC.Stack (CallStack, HasCallStack)
+import GHC.Internal.Stack.Types as GHC.Stack (HasCallStack)
 import qualified GHC.Internal.Stack as HCS
 import qualified GHC.Internal.ExecutionStack.Internal as ExecStack
 import qualified GHC.Internal.Stack.CloneStack as CloneStack
@@ -166,12 +165,12 @@ collectExceptionAnnotation = HCS.withFrozenCallStack $ do
   ceaCollectExceptionAnnotationMechanism cea
 
 -- | Collect a set of 'Backtraces'.
-collectBacktraces :: (?callStack :: CallStack) => IO Backtraces
+collectBacktraces :: HasCallStack => IO Backtraces
 collectBacktraces = HCS.withFrozenCallStack $ do
     getEnabledBacktraceMechanisms >>= collectBacktraces'
 
 collectBacktraces'
-    :: (?callStack :: CallStack)
+    :: HasCallStack
     => EnabledBacktraceMechanisms -> IO Backtraces
 collectBacktraces' enabled = HCS.withFrozenCallStack $ do
     let collect :: BacktraceMechanism -> IO (Maybe a) -> IO (Maybe a)
@@ -190,7 +189,7 @@ collectBacktraces' enabled = HCS.withFrozenCallStack $ do
         return (Just stack)
 
     hcs <- collect HasCallStackBacktrace $ do
-        return (Just ?callStack)
+        return (Just HCS.callStack)
 
     return (Backtraces { btrCostCentre = ccs
                        , btrHasCallStack = hcs

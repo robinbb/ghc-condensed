@@ -154,7 +154,7 @@ pprEquation (FDEqns { fd_qtvs = qtvs, fd_eqs = pairs })
 {-
 Given a bunch of predicates that must hold, such as
 
-        C Int t1, C Int t2, C Bool t3, ?x::t4, ?x::t5
+        C Int t1, C Int t2, C Bool t3, IP "callStack" t4, IP "callStack" t5
 
 improve figures out what extra equations must hold.
 For example, if we have
@@ -576,19 +576,19 @@ closeWrtFunDeps preds fixed_tvs
                -- See Note [Equality superclasses]
 
             ClassPred cls tys | not (isIPClass cls)
-               -- isIPClass: see Note [closeWrtFunDeps ignores implicit parameters]
+               -- isIPClass: see Note [closeWrtFunDeps ignores IP constraints]
                               -> [ instFD fd cls_tvs tys
                                  | let (cls_tvs, cls_fds) = classTvsFds cls
                                  , fd <- cls_fds ]
             _ -> []
 
-{- Note [closeWrtFunDeps ignores implicit parameters]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Implicit params don't really determine a type variable (that is, we might have
-IP "c" Bool and IP "c" Int in different places within the same program), and
-skipping this causes implicit params to monomorphise too many variables; see
-Note [Inheriting implicit parameters] in GHC.Tc.Solver.  Skipping causes
-typecheck/should_compile/tc219 to fail.
+{- Note [closeWrtFunDeps ignores IP constraints]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The fundep of the IP class does not really determine a type variable: each
+binding site (a withDict, a pattern on SomeException) supplies its own given,
+so the class is not a function from name to type across the program, and
+using the fundep here would monomorphise too many variables; see
+Note [Inheriting IP constraints] in GHC.Tc.Solver.
 -}
 
 {- *********************************************************************

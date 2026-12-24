@@ -206,7 +206,6 @@ Test case: T25877.
 
 -- HsLocalBindsLR type families
 type family XHsValBinds      x x'
-type family XHsIPBinds       x x'
 type family XEmptyLocalBinds x x'
 type family XXHsLocalBindsLR x x'
 
@@ -225,14 +224,6 @@ type family XXHsBindsLR x x'
 -- PatSynBind type families
 type family XPSB x x'
 type family XXPatSynBind x x'
-
--- HsIPBinds type families
-type family XIPBinds    x
-type family XXHsIPBinds x
-
--- IPBind type families
-type family XCIPBind x
-type family XXIPBind x
 
 -- Sig type families
 type family XTypeSig          x
@@ -492,7 +483,6 @@ type family XVar            x
 type family XUnboundVar     x
 type family XRecSel         x
 type family XOverLabel      x
-type family XIPVar          x
 type family XOverLitE       x
 type family XLitE           x
 type family XLam            x
@@ -721,7 +711,6 @@ type family XTupleTy         x
 type family XSumTy           x
 type family XOpTy            x
 type family XParTy           x
-type family XIParamTy        x
 type family XKindSig         x
 type family XSpliceTy        x
 type family XDocTy           x

@@ -35,8 +35,6 @@ including a type-class context, is legal:
    declaration. For example, any of the ``f1, f2, f3, g1, g2`` above would
    be valid field type signatures.
 
--  As the type of an implicit parameter.
-
 -  In a pattern type signature (see :ref:`scoped-type-variables`).
 
 In particular, in ``data`` and ``newtype`` declarations the constructor

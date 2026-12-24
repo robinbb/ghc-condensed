@@ -205,7 +205,6 @@ library
     DeriveGeneric
     DeriveTraversable
     GeneralizedNewtypeDeriving
-    ImplicitParams
     OverloadedStrings
     PatternSynonyms
     RecordWildCards

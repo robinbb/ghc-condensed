@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TypeApplications #-}
 

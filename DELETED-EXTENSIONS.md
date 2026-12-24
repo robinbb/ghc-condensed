@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**63 language extensions deleted.**
+**64 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -299,6 +299,17 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: A floating-point literal may always be written in hexadecimal, as
   `0x1.8p3`. GHC2021 enables it; the only program it changes is one that
   meant `0x1.8` as the composition `0x1 . 8`.
+
+`ImplicitParams`
+
+- Category: Type Signatures.
+- Hard-coded: Off.
+- Editions: none.
+- Lines: +938 −3381, net −2443.
+- Stability: Stable.
+- Notes: There are no implicit parameters: `?x` is not syntax, in a binding,
+  an expression or a constraint. The class IP remains only as HasCallStack
+  and HasExceptionContext; any other IP constraint is an error (GHC-87224).
 
 `ImplicitPrelude`
 

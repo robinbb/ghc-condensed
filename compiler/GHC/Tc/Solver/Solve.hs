@@ -272,7 +272,8 @@ It is helpful not to iterate unless there is a chance of progress.  #8474 is
 an example:
 
   * There's a deeply-nested chain of implication constraints.
-       ?x:alpha => ?y1:beta1 => ... ?yn:betan => [W] ?x:Int
+       C T alpha => D1 beta1 => ... Dn betan => [W] C T Int
+    for a class C with a functional dependency (class C a b | a -> b).
 
   * From the innermost one we get a [W] alpha[1] ~ Int,
     so we can unify.

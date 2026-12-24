@@ -300,7 +300,6 @@ no_anon_wc_ty lty = go lty
       HsSumTy _ tys                  -> gos tys
       HsOpTy _ ty1 tyop ty2          -> go tyop && go ty1 && go ty2
       HsParTy _ ty4                   -> go ty4
-      HsIParamTy _ _ ty5              -> go ty5
       HsKindSig _ ty6 kind            -> go ty6 && go kind
       HsDocTy _ ty7 _                 -> go ty7
       HsExplicitListTy _ _ tys       -> gos tys

@@ -1,28 +1,35 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 
 module Main where
 
 import Prelude (fromInteger)
 
-import Data.Int (Int)
+import Data.List (map)
+import Data.Tuple (fst)
+import Data.String (String)
 import System.IO (IO, print)
+
+import GHC.Exts (withDict)
+import GHC.Stack (CallStack, HasCallStack, SrcLoc(SrcLoc), callStack, fromCallSiteList, getCallStack)
 
 class    c => IdCt c
 instance c => IdCt c
 
-type IPInt = IdCt (?ipInt :: Int)
+type CS = IdCt HasCallStack
 
-hasIPInt :: IPInt => Int
-hasIPInt = ?ipInt
+names :: CS => [String]
+names = map fst (getCallStack callStack)
 
-let_ipInt_eq_7_in :: IPInt => (IPInt => r) -> r
-let_ipInt_eq_7_in x = let ?ipInt = 7 in x
+stack :: String -> CallStack
+stack n = fromCallSiteList [(n, SrcLoc "p" "M" "f" 1 1 1 1)]
 
-test :: Int
-test = let ?ipInt = 3 in let_ipInt_eq_7_in hasIPInt
+with_seven_in :: CS => (CS => r) -> r
+with_seven_in x = withDict @HasCallStack (stack "seven") x
+
+test :: [String]
+test = withDict @HasCallStack (stack "three") (with_seven_in names)
 
 main :: IO ()
 main = print test
-  -- the 7 in 'let_ipInt_eq_7_in' should shadow the outer 3
+  -- the "seven" stack bound in 'with_seven_in' should shadow the outer "three"

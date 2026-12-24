@@ -1,12 +1,11 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE TypeOperators #-}
 
 module T12133 where
 
-import           GHC.Classes (IP(..))
+import           GHC.Stack (HasCallStack)
 import           Data.Kind (Constraint, Type)
 
 -- | From "Data.Constraint":
@@ -26,17 +25,17 @@ r \\ Sub Dict = r
 --
 --   * flatten the nested pairs of constraints into a triple of constraints
 --
---   * replace 'IP sym ty' with 'c9', where 'c9' is a new constraint variable.
+--   * replace 'HasCallStack' with 'c9', where 'c9' is a new constraint variable.
 --
 -- The error message is listed below.
-foo :: forall c1 c2 c3 sym ty
+foo :: forall c1 c2 c3
     .  (c1, c2) :- c3
-    -> (c1, (IP sym ty, c2)) :- (IP sym ty, c3)
+    -> (c1, (HasCallStack, c2)) :- (HasCallStack, c3)
 foo sp = ( Sub
---           :: ((c1, (IP sym ty, c2)) => Dict (IP sym ty, c3))
---              -> (c1, ((IP sym ty), c2)) :- (IP sym ty, c3)
+--           :: ((c1, (HasCallStack, c2)) => Dict (HasCallStack, c3))
+--              -> (c1, ((HasCallStack), c2)) :- (HasCallStack, c3)
          )
-         ( (Dict \\ sp) :: Dict (IP sym ty, c3) )
+         ( (Dict \\ sp) :: Dict (HasCallStack, c3) )
 
 {- Compiler error message:
 

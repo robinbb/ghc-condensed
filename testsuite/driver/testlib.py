@@ -3013,8 +3013,6 @@ def normalise_callstacks(s: str) -> str:
     s = re.sub(inLibrariesLoc_re,
                lambda m: '{0}:<line>:<column>'.format(normalise_slashes_(m.group(1))),
                s)
-    # Ignore the change in how we identify implicit call-stacks
-    s = s.replace('from ImplicitParams', 'from HasCallStack')
     if not opts.keep_prof_callstacks:
         # Don't output prof callstacks. Test output should be
         # independent from the WAY we run the test.

@@ -1,17 +1,11 @@
 {-# LANGUAGE ConstraintKinds #-}       -- For 'C'
  -- For nullary 'Trivial' class
-{-# LANGUAGE ImplicitParams #-}
 module Main where
-
-import Control.Monad ((>>))
-import Prelude (fromInteger)
 
 import Data.List (map)
 import Data.Tuple (fst)
 import Data.Function (($))
-import Data.Int (Int)
 import System.IO (IO, print)
-import Prelude (Num((+)))
 
 import qualified GHC.Stack as Ghc
 
@@ -27,17 +21,6 @@ callStack = print $ map fst (Ghc.getCallStack Ghc.callStack)
 f :: C => a -> IO ()
 f _ = callStack
 
-type C2 =  (?x::Int, ?y::Int)
-
-h1 :: C2 => Int -> IO ()
-h1 v = print (?x+v)
-
-h2 :: C2 => Int -> IO ()
-h2 v = let ?x = 0 in h1 v
-
-main = do { let { ?x = 3; ?y = 4 }  in h2 4
-            -- Should print 4+0 = 4
-
-          ; f "ugh"
+main = do { f "ugh"
             -- Should print @["callStack", "f"]@.
           }

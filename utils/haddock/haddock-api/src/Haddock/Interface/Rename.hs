@@ -409,7 +409,6 @@ renameType t = case t of
     w' <- renameModifiedFunArr w
     return (HsFunTy noAnn w' a' b')
   HsListTy _ ty -> return . (HsListTy noAnn) =<< renameLType ty
-  HsIParamTy _ n ty -> liftM (HsIParamTy noAnn n) (renameLType ty)
   -- Special-case unary boxed tuples so that they are pretty-printed as
   -- `Solo x`, not `(x)`
   HsTupleTy _ HsBoxedOrConstraintTuple [ty] -> do

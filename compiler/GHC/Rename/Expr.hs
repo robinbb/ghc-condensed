@@ -323,9 +323,6 @@ rnExpr (HsVar _ (L l v))
         }}}
 
 
-rnExpr (HsIPVar x v)
-  = return (HsIPVar x v, emptyFNs)
-
 rnExpr (HsHole h)
   = return (HsHole h, emptyFNs)
 
@@ -1224,7 +1221,7 @@ checkStmt ctxt (L _ stmt)
 emptyInvalid :: Validity' (Maybe LangExt.Extension)
 emptyInvalid = NotValid Nothing -- Invalid, and no extension to suggest
 
-okStmt, okDoStmt, okCompStmt, okParStmt
+okStmt, okDoStmt, okCompStmt
    :: DynFlags -> HsStmtContextRn
    -> Stmt GhcPs (LocatedA (body GhcPs)) -> Validity' (Maybe LangExt.Extension)
 -- Return Nothing if OK, (Just extra) if not ok
@@ -1233,7 +1230,7 @@ okStmt, okDoStmt, okCompStmt, okParStmt
 okStmt dflags ctxt stmt
   = case ctxt of
       PatGuard {}        -> okPatGuardStmt stmt
-      ParStmtCtxt ctxt'   -> okParStmt  dflags ctxt' stmt
+      ParStmtCtxt ctxt'   -> okStmt dflags ctxt' stmt
       HsDoStmt flavour   -> okDoFlavourStmt dflags flavour ctxt stmt
       TransStmtCtxt ctxt'' -> okStmt dflags ctxt'' stmt
 
@@ -1254,12 +1251,6 @@ okPatGuardStmt stmt
       BindStmt {} -> IsValid
       LetStmt {}  -> IsValid
       _           -> emptyInvalid
-
--------------
-okParStmt dflags ctxt stmt
-  = case stmt of
-      LetStmt _ (HsIPBinds {}) -> emptyInvalid
-      _                        -> okStmt dflags ctxt stmt
 
 ----------------
 okDoStmt _ _ stmt

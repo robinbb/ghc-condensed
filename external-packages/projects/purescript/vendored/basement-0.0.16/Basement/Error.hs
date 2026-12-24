@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE CPP #-}
 module Basement.Error
     ( error
@@ -12,8 +11,9 @@ import           Basement.Compat.CallStack
 
 import           GHC.Types (RuntimeRep)
 import           GHC.Exception (errorCallWithCallStackException)
+import           GHC.Stack (emptyCallStack)
 
 -- | stop execution and displays an error message
 error :: forall (r :: RuntimeRep) . forall (a :: TYPE r) . HasCallStack => String -> a
-error s = raise# (errorCallWithCallStackException (sToList s) ?callstack)
+error s = raise# (errorCallWithCallStackException (sToList s) emptyCallStack)
 

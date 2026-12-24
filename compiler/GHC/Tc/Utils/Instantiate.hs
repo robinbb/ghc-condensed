@@ -487,7 +487,7 @@ tcInstType :: ([TyVar] -> TcM (Subst, [TcTyVar]))
                 -- (type vars, preds (incl equalities), rho)
 tcInstType inst_tyvars id'
   | null tyvars   -- There may be overloading despite no type variables;
-                  --      (?x :: Int) => Int -> Int
+                  --      HasCallStack => Int -> Int
   = return ([], theta, tau)
   | otherwise
   = do { (subst, tyvars') <- inst_tyvars tyvars
@@ -503,7 +503,7 @@ tcInstTypeBndrs :: Type -> TcM ([(Name, InvisTVBinder)], TcThetaType, TcType)
 -- Instantiate the binders of a type signature with TyVarTvs
 tcInstTypeBndrs poly_ty
   | null tyvars   -- There may be overloading despite no type variables;
-                  --      (?x :: Int) => Int -> Int
+                  --      HasCallStack => Int -> Int
   = return ([], theta, tau)
   | otherwise
   = do { (subst, tyvars') <- mapAccumLM inst_invis_bndr emptySubst tyvars

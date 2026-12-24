@@ -999,7 +999,7 @@ data EvTypeable
     -- (see #10348)
   deriving Data.Data
 
--- | Evidence for @CallStack@ implicit parameters.
+-- | Evidence for @HasCallStack@ constraints.
 data EvCallStack
   -- See Note [Overview of implicit CallStacks]
   = EvCsEmpty
@@ -1078,7 +1078,7 @@ See #7238 and Note [Bind new Givens immediately] in GHC.Tc.Types.Constraint
 Note [EvBinds/EvTerm]
 ~~~~~~~~~~~~~~~~~~~~~
 How evidence is created and updated. Bindings for dictionaries,
-and coercions and implicit parameters are carried around in TcEvBinds
+and coercions and IP constraints are carried around in TcEvBinds
 which during constraint generation and simplification is always of the
 form (TcEvBinds ref). After constraint simplification is finished it
 will be transformed to t an (EvBinds ev_bag).
@@ -1101,33 +1101,35 @@ in the program source as runtime values, without any support
 from the RTS. We accomplish this by assigning a special meaning
 to constraints of type GHC.Stack.Types.HasCallStack, an alias
 
-  type HasCallStack = (?callStack :: CallStack)
+  type HasCallStack = IP "callStack" CallStack
 
-Implicit parameters of type GHC.Stack.Types.CallStack (the /name/ of the
-implicit parameter is not important, see (CS5) below) are solved as follows:
+for the class of Note [IP: the class behind HasCallStack] in
+GHC.Internal.Classes.IP. Such constraints are solved as follows:
 
-1. Plan NORMAL. Explicit, user-written occurrences of `?stk :: CallStack`, which
-   have IPOccOrigin, are solved directly from the given IP, just like any other
-   implicit-parameter constraint; see GHC.Tc.Solver.Dict.tryInertDicts. We can
+1. Plan NORMAL. A read of the given stack, (ip @"callStack"), which only
+   ghc-internal writes (in callStack, error and undefined), has CtOrigin
+   (OccurrenceOf ip) and is solved directly from the given, like any other
+   constraint of the IP class; see GHC.Tc.Solver.Dict.tryInertDicts. We can
    solve it from a Given or from another Wanted, if the two have the same type.
+   See (CS8).
 
-   For example, the occurrence of `?stk` in
+   For example, the occurrence of `ip` in
 
-     error :: (?stk :: CallStack) => String -> a
-     error s = raise (ErrorCall (s ++ prettyCallStack ?stk))
+     error :: HasCallStack => String -> a
+     error s = raise (ErrorCall (s ++ prettyCallStack (ip @"callStack")))
 
-   will be solved for the `?stk` in `error`s context as before.
+   will be solved for the HasCallStack in `error`s context.
 
 2. Plan PUSH.  A /function call/ with a CallStack constraint, such as
    a call to `foo` where
-        foo :: (?stk :: CallStack) => a
+        foo :: HasCallStack => a
    will give rise to a Wanted constraint
-        [W] d :: (?stk :: CallStack)    CtOrigin = OccurrenceOf "foo"
+        [W] d :: HasCallStack    CtOrigin = OccurrenceOf "foo"
 
    We do /not/ solve this constraint from Givens, or from other
    Wanteds.  Rather, have a built-in mechanism in that solves it thus:
         d := EvCsPushCall "foo" <details of call-site of `foo`> d2
-        [W] d2 :: (?stk :: CallStack)    CtOrigin = PushedCallStackOrigin "foo"
+        [W] d2 :: HasCallStack    CtOrigin = PushedCallStackOrigin "foo"
 
    That is, `d` is a call-stack that has the `foo` call-site pushed on top of
    `d2`, which can now be solved normally (as in (1) above).  This is done as follows:
@@ -1137,9 +1139,9 @@ implicit parameter is not important, see (CS5) below) are solved as follows:
 3. For a CallStack constraint, we choose how to solve it based on its CtOrigin:
 
      * solve it normally (plan NORMAL above)
-         - IPOccOrigin (discussed above)
+         - OccurrenceOf ip (discussed above)
          - PushedCallStackOrigin (the new Wanted emitted by plan PUSH; behaves
-           like IPOccOrigin but retains the function name for
+           like an occurrence of ip but retains the function name for
            -Wdefaulted-callstack, see Note [Warn about defaulted CallStacks])
          - GivenOrigin (see (CS1) below)
 
@@ -1155,11 +1157,11 @@ implicit parameter is not important, see (CS5) below) are solved as follows:
      undefinedNoStk :: a
      undefinedNoStk = error "undefined!"
 
-   Under the usual IP rules, the new wanted from rule (2) would be
-   insoluble as there's no given IP from which to solve it, so we
-   would get an "unbound implicit parameter" error.
+   Under the usual rules, the new wanted from rule (2) would be
+   insoluble as there's no given from which to solve it, so we
+   would get an unsolved-constraint error.
 
-   We don't ever want to emit an insoluble CallStack IP, so we add a
+   We don't ever want to emit an insoluble CallStack, so we add a
    defaulting pass to default any remaining wanted CallStacks to the
    empty CallStack with the evidence term
 
@@ -1217,22 +1219,13 @@ Wrinkles
   CallStack and SrcLoc are kept abstract so only GHC can construct new
   values.
 
-(CS5) We will automatically solve any wanted CallStack regardless of the
-  /name/ of the IP, i.e.
+(CS5) HasCallStack is the only call-stack constraint: GHC accepts no other
+  constraint of the IP class but HasExceptionContext (Note [The two IP
+  constraints] in GHC.Tc.Validity), so a wanted CallStack always names
+  "callStack", and a call site is always pushed onto the stack of the same
+  name.
 
-    f = show (?stk :: CallStack)
-    g = show (?loc :: CallStack)
-
-  are both valid. However, we will only push new SrcLocs onto existing
-  CallStacks when the IP names match, e.g. in
-
-    head :: (?loc :: CallStack) => [a] -> a
-    head [] = error (show (?stk :: CallStack))
-
-  the printed CallStack will NOT include head's call-site. This reflects the
-  standard scoping rules of implicit-parameters.
-
-(CS6) An EvCallStack term desugars to a CoreExpr of type `IP "some str" CallStack`.
+(CS6) An EvCallStack term desugars to a CoreExpr of type `IP "callStack" CallStack`.
   The desugarer will need to unwrap the IP newtype before pushing a new
   call-site onto a given stack (See GHC.HsToCore.Binds.dsEvCallStack)
 
@@ -1241,10 +1234,19 @@ Wrinkles
   (see GHC.Tc.Solver.Dict.canDictCt).
 
   This is a bit shady, but is how we ensure that the new wanted is solved like
-  a regular IP (isPushCallStackOrigin_maybe returns Nothing for it, as for
-  IPOccOrigin). Unlike IPOccOrigin it retains the called function's name, which
-  -Wdefaulted-callstack uses if the stack is ultimately defaulted to empty.
-  See Note [Warn about defaulted CallStacks] in GHC.Tc.Solver.Dict.
+  a read of the given stack (isPushCallStackOrigin_maybe returns Nothing for it,
+  as for an occurrence of ip). Unlike that occurrence it retains the called
+  function's name, which -Wdefaulted-callstack uses if the stack is ultimately
+  defaulted to empty. See Note [Warn about defaulted CallStacks] in
+  GHC.Tc.Solver.Dict.
+
+(CS8) An occurrence of the IP class's method `ip` (known key ipClassOpKey) is
+  the one function call that does not push: (ip @"callStack") reads the given
+  stack, as GHC.Internal.Stack.callStack must before it pops its own call site.
+  Without this clause in isPushCallStackOrigin_maybe the read would push an
+  `ip` frame. ghc-internal binds a new stack with (withDict @HasCallStack stk
+  body), whose given replaces any outer one as
+  Note [Shadowing of IP constraints] in GHC.Tc.Solver.Dict describes.
 -}
 
 

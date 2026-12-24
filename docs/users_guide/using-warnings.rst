@@ -1216,7 +1216,7 @@ always recognised.
 
 .. ghc-flag:: -Wdefaulted-exception-context
     :shortdesc: warn when an :base-ref:`Control.Exception.Context.ExceptionContext`
-                implicit parameter is defaulted to
+                constraint is defaulted to
                 :base-ref:`Control.Exception.Context.emptyExceptionContext`.
     :type: dynamic
     :reverse: -Wno-defaulted-exception-context
@@ -1249,8 +1249,7 @@ always recognised.
     :base-ref:`GHC.Stack.HasCallStack` constraints to help isolate the caller of
     a failing call to ``head``. But it can also be a source of surprise if the
     user wants complete call stacks. Hence, ``-Wdefaulted-callstack`` (off by
-    default) reports every such defaulting point (including a bare use of an
-    implicit parameter of type :base-ref:`GHC.Stack.CallStack` that defaults).
+    default) reports every such defaulting point.
 
     In cases when a :base-ref:`GHC.Stack.HasCallStack` constraint cannot be
     supplied using a type signature (e.g. the body of ``main`` or a method in an
