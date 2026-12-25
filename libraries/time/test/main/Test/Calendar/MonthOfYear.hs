@@ -2,7 +2,7 @@ module Test.Calendar.MonthOfYear (
     testMonthOfYear,
 ) where
 
-import Prelude (fromInteger)
+import Prelude (error, fromInteger)
 
 import Data.Function (($))
 import Data.Int (Int)
@@ -27,6 +27,7 @@ matchMonthOfYear m = case m of
     October -> 10
     November -> 11
     December -> 12
+    _ -> error "matchMonthOfYear: not a month"
 
 testMonthOfYear :: TestTree
 testMonthOfYear = testCase "MonthOfYear" $ for_ [1 .. 12] $ \m -> assertEqual (show m) m $ matchMonthOfYear m

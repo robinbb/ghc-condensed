@@ -777,6 +777,8 @@ rnIfacePatShape (IfPSCon dc tys ps) =
     IfPSCon <$> rnIfaceGlobal dc <*> mapM rnIfaceType tys <*> mapM rnIfacePatShape ps
 rnIfacePatShape (IfPSView n i ty p) =
     IfPSView <$> rnIfaceGlobal n <*> pure i <*> rnIfaceType ty <*> rnIfacePatShape p
+rnIfacePatShape (IfPSLitInt ty n i) = IfPSLitInt <$> rnIfaceType ty <*> pure n <*> pure i
+rnIfacePatShape (IfPSLitChar c)     = pure (IfPSLitChar c)
 
 rnIfaceClassOp :: Rename IfaceClassOp
 rnIfaceClassOp (IfaceClassOp n ty dm) =

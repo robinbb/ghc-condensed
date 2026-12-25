@@ -7,7 +7,7 @@ import GHC.CmmToAsm.Format
 import GHC.Platform
 import GHC.Platform.Reg
 import GHC.Platform.Reg.Class
-import GHC.Platform.Reg.Class.Separate
+import GHC.Platform.Reg.Class.NoVectors
 import GHC.Platform.Regs
 import GHC.Utils.Outputable
 import GHC.Utils.Panic
@@ -88,7 +88,7 @@ litToImm l = panic $ "LA64.Regs.litToImm: no match for " ++ show l
 {-# INLINE virtualRegSqueeze #-}
 virtualRegSqueeze :: RegClass -> VirtualReg -> Int
 virtualRegSqueeze cls vr
-  = case cls of
+  = case noVectorsClass cls of
     RcInteger ->
       case vr of
         VirtualRegI {} -> 1
@@ -98,15 +98,11 @@ virtualRegSqueeze cls vr
       case vr of
         VirtualRegD {} -> 1
         _other -> 0
-    RcVector ->
-      case vr of
-        VirtualRegV128 {} -> 1
-        _other -> 0
 
 {-# INLINE realRegSqueeze #-}
 realRegSqueeze :: RegClass -> RealReg -> Int
 realRegSqueeze cls rr =
-  case cls of
+  case noVectorsClass cls of
     RcInteger ->
       case rr of
         RealRegSingle regNo
@@ -122,13 +118,6 @@ realRegSqueeze cls rr =
           -> 0
           | otherwise
           -> 1
-    RcVector ->
-      case rr of
-        RealRegSingle regNo
-          | regNo > 63
-          -> 1
-          | otherwise
-          -> 0
 
 mkVirtualReg :: Unique -> Format -> VirtualReg
 mkVirtualReg u format
@@ -142,13 +131,12 @@ mkVirtualReg u format
 {-# INLINE classOfRealReg #-}
 classOfRealReg :: RealReg -> RegClass
 classOfRealReg (RealRegSingle i)
-   | i < 32 = RcInteger
-   | i > 63 = RcVector
-   | otherwise = RcFloat
+   | i < 32 = RcNoVectors RcInteger
+   | i > 63 = panic "LA64.classOfRealReg: no vector registers"
+   | otherwise = RcNoVectors RcFloat
 
 regDotColor :: RealReg -> SDoc
 regDotColor reg
- = case classOfRealReg reg of
+ = case noVectorsClass (classOfRealReg reg) of
         RcInteger       -> text "blue"
         RcFloat         -> text "red"
-        RcVector        -> text "green"

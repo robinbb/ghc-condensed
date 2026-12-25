@@ -4,6 +4,7 @@ module GHC.CmmToAsm.AArch64.Regs where
 import GHC.Prelude
 
 import GHC.Platform.Reg
+import GHC.Platform.Reg.Class (RegClass(..), unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 import GHC.CmmToAsm.Format
 
@@ -98,7 +99,7 @@ litToImm _                   = panic "AArch64.Regs.litToImm: no match"
 {-# INLINE virtualRegSqueeze #-}
 virtualRegSqueeze :: RegClass -> VirtualReg -> Int
 virtualRegSqueeze cls vr
- = case cls of
+ = case unifiedClass cls of
         RcInteger
          -> case vr of
                 VirtualRegI{}           -> 1
@@ -114,7 +115,7 @@ virtualRegSqueeze cls vr
 {-# INLINE realRegSqueeze #-}
 realRegSqueeze :: RegClass -> RealReg -> Int
 realRegSqueeze cls rr
- = case cls of
+ = case unifiedClass cls of
         RcInteger
          -> case rr of
                 RealRegSingle regNo
@@ -140,11 +141,11 @@ mkVirtualReg u format
 {-# INLINE classOfRealReg      #-}
 classOfRealReg :: RealReg -> RegClass
 classOfRealReg (RealRegSingle i)
-        | i < 32        = RcInteger
-        | otherwise     = RcFloatOrVector
+        | i < 32        = RcUnified RcInteger
+        | otherwise     = RcUnified RcFloatOrVector
 
 regDotColor :: RealReg -> SDoc
 regDotColor reg
- = case classOfRealReg reg of
+ = case unifiedClass (classOfRealReg reg) of
         RcInteger       -> text "blue"
         RcFloatOrVector -> text "red"

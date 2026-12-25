@@ -16,6 +16,7 @@ import GHC.CmmToAsm.Utils
 import GHC.CmmToAsm.Config
 import GHC.CmmToAsm.Reg.Target (targetClassOfReg)
 import GHC.Platform.Reg
+import GHC.Platform.Reg.Class (RegClass, unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 
 import GHC.Platform.Regs
@@ -191,7 +192,7 @@ regUsageOfInstr platform instr = case instr of
         usage (src, dst) = RU (map mkFmt $ filter (interesting platform) src)
                               (map mkFmt $ filter (interesting platform) dst)
         mkFmt (r, w) = RegWithFormat r fmt
-          where fmt = case targetClassOfReg platform r of
+          where fmt = case unifiedClass (targetClassOfReg platform r) of
                         RcInteger -> II64
                         RcFloatOrVector ->
                           if w == W128
@@ -203,7 +204,7 @@ regUsageOfInstr platform instr = case instr of
                       VirtualRegV128 {} -> W128
                       _ -> W64
         withMaxWidth r@(RegReal rr) = (r, w)
-          where w = case classOfRealReg rr of
+          where w = case unifiedClass (classOfRealReg rr) of
                       RcInteger -> W64
                       RcFloatOrVector -> W128
 

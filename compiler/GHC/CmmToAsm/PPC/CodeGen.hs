@@ -40,6 +40,7 @@ import GHC.CmmToAsm.Monad
 import GHC.CmmToAsm.PIC
 import GHC.CmmToAsm.Format
 import GHC.CmmToAsm.Config
+import GHC.Platform.Reg.Class (RegClass(..))
 import GHC.Platform.Reg.Class.Unified
 import GHC.Platform.Reg
 import GHC.CmmToAsm.Reg.Target
@@ -454,7 +455,7 @@ getRegister' _ platform (CmmLoad mem pk _)
  | not (isWord64 pk) = do
         Amode addr addr_code <- getAmode D mem
         let format = cmmTypeFormat pk
-        let code dst = assert ((targetClassOfReg platform dst == RcFloatOrVector) == isFloatType pk) $
+        let code dst = assert ((targetClassOfReg platform dst == RcUnified RcFloatOrVector) == isFloatType pk) $
                        addr_code `snocOL` LD format dst addr
         return (Any format code)
  | not (target32Bit platform) = do

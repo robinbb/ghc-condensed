@@ -515,6 +515,11 @@ decide the claim itself, and the pragma is either
         {-# COMPLETE L #-}
         f (L n) = n          -- f (Choice True 1) fails
 
+    A synonym of a literal is transparent, so a pragma over an Int
+    representation is decided as well, and usually false: twelve month
+    synonyms @pattern January = 1@ to @pattern December = 12@ of type Int
+    do not cover 13.
+
 Both are errors, DsUnnecessaryCompletePragma and DsFalseCompletePragma.
 'pmcCompletePragmas' decides each of the module's own pragmas
 ('tcg_complete_sigs') by checking a match group with one clause per member,

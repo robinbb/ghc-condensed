@@ -447,6 +447,8 @@ patSynToIfaceDecl ps
     to_if_shape (PSCon dc tys subs) = IfPSCon (getName dc) (map (tidyToIfaceType env2) tys)
                                               (map to_if_shape subs)
     to_if_shape (PSView n i ty p)   = IfPSView n i (tidyToIfaceType env2 ty) (to_if_shape p)
+    to_if_shape (PSLitInt ty n i)   = IfPSLitInt (tidyToIfaceType env2 ty) n i
+    to_if_shape (PSLitChar c)       = IfPSLitChar c
 
 {-
 ************************************************************************

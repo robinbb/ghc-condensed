@@ -52,6 +52,7 @@ import GHC.CmmToAsm.Types
 import GHC.CmmToAsm.Utils
 import GHC.CmmToAsm.Instr (RegUsage(..), noUsage)
 import GHC.Platform.Reg
+import GHC.Platform.Reg.Class (unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 
 import GHC.CmmToAsm.Config
@@ -788,7 +789,7 @@ regUsageOfInstr platform instr
     mk fmt r = RegWithFormat r fmt
 
     mkFmt :: Reg -> RegWithFormat
-    mkFmt r = RegWithFormat r $ case targetClassOfReg platform r of
+    mkFmt r = RegWithFormat r $ case unifiedClass (targetClassOfReg platform r) of
       RcInteger -> addrFmt
       RcFloatOrVector -> FF64
 

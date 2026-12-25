@@ -7,7 +7,7 @@ import GHC.CmmToAsm.LA64.Regs
 import GHC.Platform
 import GHC.Platform.Reg
 import GHC.Platform.Reg.Class
-import GHC.Platform.Reg.Class.Separate
+import GHC.Platform.Reg.Class.NoVectors
 import GHC.Stack
 import GHC.Utils.Outputable
 import GHC.Utils.Panic
@@ -42,10 +42,10 @@ initFreeRegs platform = foldl' (flip releaseReg) noFreeRegs (allocatableRegs pla
 
 -- | Get all free `RealReg`s (i.e. those where the corresponding bit is 1)
 getFreeRegs :: RegClass -> FreeRegs -> [RealReg]
-getFreeRegs cls (FreeRegs g f)
-  | RcInteger <- cls = go 0 g allocatableIntRegs
-  | RcFloat   <- cls = go 32 f allocatableDoubleRegs
-  | RcVector  <- cls = sorry "Linear.LA64.getFreeRegs: vector registers are not supported"
+getFreeRegs cls (FreeRegs g f) =
+  case noVectorsClass cls of
+    RcInteger -> go 0 g allocatableIntRegs
+    RcFloat   -> go 32 f allocatableDoubleRegs
   where
     go _ _ [] = []
     go off x (i : is)

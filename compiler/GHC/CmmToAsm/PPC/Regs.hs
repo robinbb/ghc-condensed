@@ -47,6 +47,7 @@ import GHC.Prelude
 import GHC.Data.FastString
 
 import GHC.Platform.Reg
+import GHC.Platform.Reg.Class (RegClass(..), unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 import GHC.CmmToAsm.Format
 
@@ -74,7 +75,7 @@ import Data.Int         ( Int8, Int16, Int32, Int64 )
 {-# INLINE virtualRegSqueeze #-}
 virtualRegSqueeze :: RegClass -> VirtualReg -> Int
 virtualRegSqueeze cls vr
- = case cls of
+ = case unifiedClass cls of
         RcInteger
          -> case vr of
                 VirtualRegI{}           -> 1
@@ -90,7 +91,7 @@ virtualRegSqueeze cls vr
 {-# INLINE realRegSqueeze #-}
 realRegSqueeze :: RegClass -> RealReg -> Int
 realRegSqueeze cls rr
- = case cls of
+ = case unifiedClass cls of
         RcInteger
          -> case rr of
                 RealRegSingle regNo
@@ -116,7 +117,7 @@ mkVirtualReg u format
 
 regDotColor :: RealReg -> SDoc
 regDotColor reg
- = case classOfRealReg reg of
+ = case unifiedClass (classOfRealReg reg) of
         RcInteger       -> text "blue"
         RcFloatOrVector -> text "red"
 
@@ -206,8 +207,8 @@ allMachRegNos   = [0..63]
 {-# INLINE classOfRealReg      #-}
 classOfRealReg :: RealReg -> RegClass
 classOfRealReg (RealRegSingle i)
-        | i < 32    = RcInteger
-        | otherwise = RcFloatOrVector
+        | i < 32    = RcUnified RcInteger
+        | otherwise = RcUnified RcFloatOrVector
 
 toRegNo :: Reg -> RegNo
 toRegNo (RegReal (RealRegSingle n)) = n

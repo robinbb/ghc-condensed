@@ -21,7 +21,8 @@ import GHC.Data.FastString (LexicalFastString)
 import GHC.Platform
 import GHC.Platform.Reg
 import GHC.Platform.Regs
-import GHC.Platform.Reg.Class.Separate
+import GHC.Platform.Reg.Class (noVectorsClass)
+import GHC.Platform.Reg.Class.NoVectors
 import GHC.Prelude
 import GHC.Stack
 import GHC.Types.Unique.DSM
@@ -128,10 +129,9 @@ regUsageOfInstr platform instr = case instr of
       -- this simple logic is OK.
     mkFmt r = RegWithFormat r fmt
       where
-        fmt = case cls of
+        fmt = case noVectorsClass cls of
                 RcInteger -> II64
                 RcFloat   -> FF64
-                RcVector  -> sorry "The RISCV64 NCG does not (yet) support vectors; please use -fllvm."
         cls = case r of
                 RegVirtual vr -> classOfVirtualReg (platformArch platform) vr
                 RegReal rr -> classOfRealReg rr

@@ -9,8 +9,6 @@ import GHC.Prelude
 
 import GHC.Platform.Reg
 import GHC.Platform.Reg.Class
-import qualified GHC.Platform.Reg.Class.Unified   as Unified
-import qualified GHC.Platform.Reg.Class.NoVectors as NoVectors
 
 import GHC.CmmToAsm.Config
 import GHC.Utils.Panic
@@ -86,12 +84,8 @@ instance FR LA64.FreeRegs where
     frReleaseReg = LA64.releaseReg
 
 allFreeRegs :: FR freeRegs => Platform -> freeRegs -> [RealReg]
-allFreeRegs plat fr = foldMap (\rcls -> frGetFreeRegs rcls fr) allRegClasses
-  where
-    allRegClasses =
-      case registerArch (platformArch plat) of
-        Unified   ->   Unified.allRegClasses
-        NoVectors -> NoVectors.allRegClasses
+allFreeRegs plat fr = foldMap (\rcls -> frGetFreeRegs rcls fr)
+                              (allRegClasses (registerArch (platformArch plat)))
 
 maxSpillSlots :: NCGConfig -> Int
 maxSpillSlots config = case platformArch (ncgPlatform config) of

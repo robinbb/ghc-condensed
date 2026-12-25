@@ -1673,6 +1673,10 @@ patSynShapeCts subst = go
       let ty' = substTy subst ty
       z <- mkPmId ty'
       (PhiCoreCt z (patSynViewExpr v i ty' y) :) <$> go z p
+    go y (PSLitInt ty n i) =
+      pure [PhiConCt y (PmAltLit (patSynLitIntPmLit (substTy subst ty) n i)) [] [] []]
+    go y (PSLitChar c) =
+      pure [PhiConCt y (PmAltLit (PmLit charTy (PmLitChar c))) [] [] []]
 
 -- | The substitution for the universal type variables of a 'ConLike' whose
 -- result type the given type instantiates, if it does.

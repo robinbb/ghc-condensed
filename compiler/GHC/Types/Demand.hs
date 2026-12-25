@@ -440,11 +440,21 @@ represented by the least significand bit (index 0).
 
 How does that help? Well, for one, lubCard just becomes
 
-  lubCard (Card a) (Card b) = Card (a .|. b)
+  lubCard a b = bitsCard (cardBits a .|. cardBits b)
 
 The other operations, 'plusCard' and 'multCard', become significantly more
 tricky, but immensely more compact. It's all straight-line code with a few bit
 twiddling instructions now!
+
+Card itself is an enumeration of the six intervals, so a match on it is
+exhaustive by its constructors. 'cardBits' maps each to its bit vector, and
+'bitsCard' maps a bit vector back; the operations produce only the bit
+vectors of intervals (the union, intersection, sum and product of two
+intervals is an interval), so the other two vectors of length 3, {n} and
+{0,n}, never reach 'bitsCard', whose last equation is a panic. A newtype
+over Int with a pattern synonym per interval would need a COMPLETE pragma,
+which the pattern-match checker rejects as false, since it sees through a
+synonym of a literal (Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc).
 
 Note [Algebraic specification for plusCard and multCard]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -489,7 +499,14 @@ here that says what they should compute.
 -- | Describes an interval of /evaluation cardinalities/.
 -- See Note [Evaluation cardinalities]
 -- See Note [Bit vector representation for Card]
-newtype Card = Card Int
+data Card
+  = C_10 -- ^ Bottom, {}. Pretty-printed as B.
+  | C_00 -- ^ Absent, {0}. Pretty-printed as A.
+  | C_11 -- ^ Strict and used once, {1}. Pretty-printed as 1.
+  | C_01 -- ^ Used at most once, {0,1}. Pretty-printed as M.
+  | C_1N -- ^ Strict and used (possibly) many times, {1,n}. Pretty-printed as S.
+  | C_0N -- ^ Every possible cardinality; the top element, {0,1,n}.
+         --   Pretty-printed as L.
   deriving Eq
 
 -- | A subtype of 'Card' for which the upper bound is never 0 (no 'C_00' or
@@ -504,26 +521,29 @@ type CardNonAbs = Card
 -- See 'Poly' for use sites and explanation.
 type CardNonOnce = Card
 
--- | Absent, {0}. Pretty-printed as A.
-pattern C_00 :: Card
-pattern C_00 = Card 0b001
--- | Bottom, {}. Pretty-printed as B.
-pattern C_10 :: Card
-pattern C_10 = Card 0b000
--- | Strict and used once, {1}. Pretty-printed as 1.
-pattern C_11 :: Card
-pattern C_11 = Card 0b010
--- | Used at most once, {0,1}. Pretty-printed as M.
-pattern C_01 :: Card
-pattern C_01 = Card 0b011
--- | Strict and used (possibly) many times, {1,n}. Pretty-printed as S.
-pattern C_1N :: Card
-pattern C_1N = Card 0b110
--- | Every possible cardinality; the top element, {0,1,n}. Pretty-printed as L.
-pattern C_0N :: Card
-pattern C_0N = Card 0b111
+-- | The set of cardinalities a 'Card' denotes, as a bit vector.
+-- See Note [Bit vector representation for Card]
+cardBits :: Card -> Int
+cardBits C_10 = 0b000
+cardBits C_00 = 0b001
+cardBits C_11 = 0b010
+cardBits C_01 = 0b011
+cardBits C_1N = 0b110
+cardBits C_0N = 0b111
+{-# INLINE cardBits #-}
 
-{-# COMPLETE C_00, C_01, C_0N, C_10, C_11, C_1N :: Card #-}
+-- | The 'Card' denoting a set of cardinalities. The operations below
+-- produce only the bit vectors of the six intervals.
+-- See Note [Bit vector representation for Card]
+bitsCard :: Int -> Card
+bitsCard 0b000 = C_10
+bitsCard 0b001 = C_00
+bitsCard 0b010 = C_11
+bitsCard 0b011 = C_01
+bitsCard 0b110 = C_1N
+bitsCard 0b111 = C_0N
+bitsCard b     = pprPanic "bitsCard" (int b)
+{-# INLINE bitsCard #-}
 
 topCard :: Card
 topCard = C_0N
@@ -531,17 +551,17 @@ topCard = C_0N
 -- | True <=> lower bound is 1.
 isStrict :: Card -> Bool
 -- See Note [Bit vector representation for Card]
-isStrict (Card c) = c .&. 0b001 == 0 -- simply check 0 bit is not set
+isStrict c = cardBits c .&. 0b001 == 0 -- simply check 0 bit is not set
 
 -- | True <=> upper bound is 0.
 isAbs :: Card -> Bool
 -- See Note [Bit vector representation for Card]
-isAbs (Card c) = c .&. 0b110 == 0 -- simply check 1 and n bit are not set
+isAbs c = cardBits c .&. 0b110 == 0 -- simply check 1 and n bit are not set
 
 -- | True <=> upper bound is 1.
 isAtMostOnce :: Card -> Bool
 -- See Note [Bit vector representation for Card]
-isAtMostOnce (Card c) = c .&. 0b100 == 0 -- simply check n bit is not set
+isAtMostOnce c = cardBits c .&. 0b100 == 0 -- simply check n bit is not set
 
 -- | Is this a 'CardNonAbs'?
 isCardNonAbs :: Card -> Bool
@@ -562,19 +582,21 @@ strictifyCard = glbCard C_1N
 -- | Denotes '∪' on 'Card'.
 lubCard :: Card -> Card -> Card
 -- See Note [Bit vector representation for Card]
-lubCard (Card a) (Card b) = Card (a .|. b) -- main point of the bit-vector encoding!
+lubCard a b = bitsCard (cardBits a .|. cardBits b) -- main point of the bit-vector encoding!
 
 -- | Denotes '∩' on 'Card'.
 glbCard :: Card -> Card -> Card
 -- See Note [Bit vector representation for Card]
-glbCard (Card a) (Card b) = Card (a .&. b)
+glbCard a b = bitsCard (cardBits a .&. cardBits b)
 
 -- | Denotes '+' on lower and upper bounds of 'Card'.
 plusCard :: Card -> Card -> Card
 -- See Note [Algebraic specification for plusCard and multCard]
-plusCard (Card a) (Card b)
-  = Card (bit0 .|. bit1 .|. bitN)
+plusCard ca cb
+  = bitsCard (bit0 .|. bit1 .|. bitN)
   where
+    a = cardBits ca
+    b = cardBits cb
     bit0 =  (a .&. b)                         .&. 0b001
     bit1 =  (a .|. b)                         .&. 0b010
     bitN = ((a .|. b) .|. shiftL (a .&. b) 1) .&. 0b100
@@ -582,9 +604,11 @@ plusCard (Card a) (Card b)
 -- | Denotes '*' on lower and upper bounds of 'Card'.
 multCard :: Card -> Card -> Card
 -- See Note [Algebraic specification for plusCard and multCard]
-multCard (Card a) (Card b)
-  = Card (bit0 .|. bit1 .|. bitN)
+multCard ca cb
+  = bitsCard (bit0 .|. bit1 .|. bitN)
   where
+    a = cardBits ca
+    b = cardBits cb
     bit0 = (a .|. b)                   .&. 0b001
     bit1 = (a .&. b)                   .&. 0b010
     bitN = (a .|. b) .&. shiftL bit1 1 .&. 0b100
@@ -911,7 +935,10 @@ maxCard :: Card -> Card -> Card
 -- Given Note [Bit vector representation for Card]:
 --   * bit 0 (strictness): take AND (glb) - 0 means strict, so 0 wins
 --   * bits 1,2 (usage): take OR (lub) - if either uses, result uses
-maxCard (Card a) (Card b) = Card ((a .&. b .&. 0b001) .|. ((a .|. b) .&. 0b110))
+maxCard ca cb = bitsCard ((a .&. b .&. 0b001) .|. ((a .|. b) .&. 0b110))
+  where
+    a = cardBits ca
+    b = cardBits cb
 
 -- | Takes the maximum of both the lower and upper bounds of two 'Demand's.
 -- Semantically, glb on lower (strictness) and lub on upper (usage).

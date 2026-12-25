@@ -54,7 +54,8 @@ import GHC.CmmToAsm.Config
 import GHC.Platform.Reg
 import GHC.CmmToAsm.Reg.Target (targetClassOfReg)
 import GHC.Platform
-import GHC.Platform.Reg.Class.Unified (RegClass(..))
+import GHC.Platform.Reg.Class (unifiedClass)
+import GHC.Platform.Reg.Class.Unified (UnifiedClass(..))
 
 -- Our intermediate code:
 import GHC.Types.Basic
@@ -4881,7 +4882,7 @@ genCCall64 addr conv dest_regs args = do
           -- NB: use 'targetClassOfRealReg' to compute whether this is an SSE
           -- register or not, as we may have decided to e.g. store a 64-bit
           -- integer in an xmm register.
-          case targetClassOfReg platform r of
+          case unifiedClass (targetClassOfReg platform r) of
             RcFloatOrVector -> True
             RcInteger       -> False
         nb_sse_regs_used = count is_sse_reg arg_regs_used

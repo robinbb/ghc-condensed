@@ -3,6 +3,7 @@ module GHC.CmmToAsm.Reg.Linear.AArch64 where
 import GHC.Prelude
 
 import GHC.CmmToAsm.AArch64.Regs
+import GHC.Platform.Reg.Class (RegClass, unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 import GHC.Platform.Reg
 
@@ -116,7 +117,7 @@ def CC_AArch64_GHC : CallingConv<[
 
 getFreeRegs :: RegClass -> FreeRegs -> [RealReg]
 getFreeRegs cls (FreeRegs g f) =
-  case cls of
+  case unifiedClass cls of
     RcFloatOrVector -> go 32 f 31
     -- x18 is a platform-reserved register for Win/Mac and free for Linux (See Note [Aarch64 Register x18 at Darwin and Windows])
     RcInteger       -> go  0 g 18

@@ -38,3 +38,4 @@ test('TransparentPatSyn03', [extra_files(['TransparentPatSyn03A.hs'])], multimod
 test('TransparentPatSyn04', normal, compile_fail, [''])
 test('TransparentPatSyn05', normal, compile_fail, [''])
 test('TransparentPatSyn06', normal, compile, [''])
+test('TransparentPatSyn07', normal, compile_fail, [''])

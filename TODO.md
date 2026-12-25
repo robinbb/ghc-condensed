@@ -66,18 +66,15 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 The COMPLETE pragma, step 2 (2026-12-24): step 1 made the checker see
 through transparent pattern synonyms, extension A let a transparent synonym
 provide constraints and its constructors bind dictionaries and GADT
-equalities, and a pragma all of whose members the checker sees through is
-an error, unnecessary or false. What is left names an opaque synonym, one
-the checker cannot decide:
+equalities, literals joined the shape, and a pragma all of whose members
+the checker sees through is an error, unnecessary or false. What is left
+names an opaque synonym, one the checker cannot decide:
 
 - view patterns that can fail: OrdList's `NilOL`, `ConsOL` and `SnocOL`,
   `Data.Sequence`'s `(:<|)` and `(:|>)`, text's `Empty`, `(:<)` and `(:>)`,
   time's `CommonEra` and `BeforeCommonEra`, Typeable's `Con`, `Con'` and
   `KindRepTypeLit`, integer-gmp's `Jp#` and `Jn#`, th-abstraction's
   `BndrInvis` (in a CPP branch no supported compiler takes);
-- literals: RegClass (three sets), Demand's `Card` and time's months, each
-  false over its representation type (`RegClass 3`, month 13); literals in
-  the shape would make all five errors, a decision for the user;
 - existentials: Typeable's `App` and foldl's `Fold1_` (extension B);
 - the testsuite's pragmas over opaque synonyms, the tests of the pragma
   itself, and exceptionsrun001's deliberate false claim over an opaque
@@ -104,6 +101,12 @@ would decide `App`, `Con` and `Con'`) remain for consideration.
 
 ## Done
 
+- Synonyms of integral and character literals are transparent
+  (2026-12-25): the five literal pragmas, false over their representation,
+  went with their representations. Demand's `Card` is a data type of six
+  constructors over its bit vectors, `RegClass` a sum of one enumeration
+  per register architecture (`Separate` merged into `NoVectors`, which RV64
+  and LoongArch were already), and time's month pragma is gone.
 - Unnecessary and false COMPLETE pragmas are errors, and extension A
   landed (2026-12-25): a transparent synonym may provide constraints and
   its constructors bind dictionaries and GADT equalities, so `SNat`,

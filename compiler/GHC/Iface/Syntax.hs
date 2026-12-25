@@ -269,6 +269,8 @@ data IfacePatShape
   | IfPSAs !Int IfacePatShape
   | IfPSCon IfExtName [IfaceType] [IfacePatShape]
   | IfPSView IfExtName Int IfaceType IfacePatShape
+  | IfPSLitInt IfaceType !Int Integer
+  | IfPSLitChar Char
 
 -- See also 'ClassBody'
 data IfaceClassBody
@@ -2017,6 +2019,8 @@ freeNamesIfPatShape (IfPSCon dc tys ss)  =
   unitNameSet dc &&& fnList freeNamesIfType tys &&& fnList freeNamesIfPatShape ss
 freeNamesIfPatShape (IfPSView n _ ty s)  =
   unitNameSet n &&& freeNamesIfType ty &&& freeNamesIfPatShape s
+freeNamesIfPatShape (IfPSLitInt ty _ _)  = freeNamesIfType ty
+freeNamesIfPatShape (IfPSLitChar _)      = emptyNameSet
 
 freeNamesIfClassBody :: IfaceClassBody -> NameSet
 freeNamesIfClassBody IfAbstractClass
@@ -2587,6 +2591,8 @@ instance Binary IfacePatShape where
     put_ bh (IfPSCon dc tys ps) = putByte bh 3 >> put_ bh dc >> put_ bh tys >> put_ bh ps
     put_ bh (IfPSView n i ty p) = putByte bh 4 >> put_ bh n >> put_ bh i >> put_ bh ty >> put_ bh p
     put_ bh (IfPSAs n p)        = putByte bh 5 >> put_ bh n >> put_ bh p
+    put_ bh (IfPSLitInt ty n i) = putByte bh 6 >> put_ bh ty >> put_ bh n >> put_ bh i
+    put_ bh (IfPSLitChar c)     = putByte bh 7 >> put_ bh c
     get bh = do
         h <- getByte bh
         case h of
@@ -2595,7 +2601,9 @@ instance Binary IfacePatShape where
             2 -> IfPSBang <$> get bh
             3 -> IfPSCon <$> get bh <*> get bh <*> get bh
             4 -> IfPSView <$> get bh <*> get bh <*> get bh <*> get bh
-            _ -> IfPSAs <$> get bh <*> get bh
+            5 -> IfPSAs <$> get bh <*> get bh
+            6 -> IfPSLitInt <$> get bh <*> get bh <*> get bh
+            _ -> IfPSLitChar <$> get bh
 
 instance Binary IfaceAxBranch where
     put_ bh (IfaceAxBranch a1 a2 a3 a4 a5 a6 a7) = do
@@ -3190,6 +3198,8 @@ instance NFData IfacePatShape where
   rnf (IfPSAs n p)        = rnf n `seq` rnf p
   rnf (IfPSCon dc tys ps) = rnf dc `seq` rnf tys `seq` rnf ps
   rnf (IfPSView n i ty p) = rnf n `seq` rnf i `seq` rnf ty `seq` rnf p
+  rnf (IfPSLitInt ty n i) = rnf ty `seq` rnf n `seq` rnf i
+  rnf (IfPSLitChar c)     = rnf c
 
 instance NFData IfaceAxBranch where
   rnf (IfaceAxBranch f1 f2 f3 f4 f5 f6 f7) =

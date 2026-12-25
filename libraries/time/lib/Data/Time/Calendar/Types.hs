@@ -31,7 +31,9 @@ pattern BeforeCommonEra n <-
 
 {-# COMPLETE CommonEra, BeforeCommonEra #-}
 
--- | Month of year, in range 1 (January) to 12 (December).
+-- | Month of year, in range 1 (January) to 12 (December). Since it is an
+-- 'Int', a match on the twelve month patterns needs a final alternative
+-- for the other values.
 type MonthOfYear = Int
 
 pattern January :: MonthOfYear
@@ -67,11 +69,8 @@ pattern October = 10
 pattern November :: MonthOfYear
 pattern November = 11
 
--- | The twelve 'MonthOfYear' patterns form a @COMPLETE@ set.
 pattern December :: MonthOfYear
 pattern December = 12
-
-{-# COMPLETE January, February, March, April, May, June, July, August, September, October, November, December #-}
 
 -- | Day of month, in range 1 to 31.
 type DayOfMonth = Int

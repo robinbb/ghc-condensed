@@ -15,7 +15,8 @@ import Data.Word
 import GHC.CmmToAsm.RV64.Regs
 import GHC.Platform
 import GHC.Platform.Reg
-import GHC.Platform.Reg.Class.Separate
+import GHC.Platform.Reg.Class (RegClass, noVectorsClass)
+import GHC.Platform.Reg.Class.NoVectors
 import GHC.Prelude
 import GHC.Stack
 import GHC.Utils.Outputable
@@ -64,11 +65,9 @@ initFreeRegs platform = foldl' (flip releaseReg) noFreeRegs (allocatableRegs pla
 -- | Get all free `RealReg`s (i.e. those where the corresponding bit is 1)
 getFreeRegs :: RegClass -> FreeRegs -> [RealReg]
 getFreeRegs cls (FreeRegs g f) =
-  case cls of
+  case noVectorsClass cls of
     RcInteger -> go 0 g allocatableIntRegs
     RcFloat -> go 32 f allocatableDoubleRegs
-    RcVector ->
-      sorry "Linear.RV64.getFreeRegs: vector registers are not supported"
 
   where
     go _ _ [] = []

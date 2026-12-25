@@ -8235,6 +8235,10 @@ packages:
     at one type.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: the four SYS clauses of decodeAudioFormat (SDL.Audio) go,
+    since each SYS format is the LSB or MSB one of the host byte order, so
+    an earlier clause always matches, and this compiler, which sees through
+    a pattern synonym of a literal, rejects a redundant clause.
 - name: serialise
   version: 0.2.6.1
   tier: 2

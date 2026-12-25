@@ -51,6 +51,7 @@ import GHC.Data.FastString
 
 import GHC.Platform.Regs
 import GHC.Platform.Reg
+import GHC.Platform.Reg.Class (RegClass(..), unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 
 import GHC.Cmm
@@ -68,7 +69,7 @@ import GHC.Types.Literal.Floating
 virtualRegSqueeze :: RegClass -> VirtualReg -> Int
 
 virtualRegSqueeze cls vr
- = case cls of
+ = case unifiedClass cls of
         RcInteger
          -> case vr of
                 VirtualRegI{}           -> 1
@@ -85,7 +86,7 @@ virtualRegSqueeze cls vr
 {-# INLINE realRegSqueeze #-}
 realRegSqueeze :: RegClass -> RealReg -> Int
 realRegSqueeze cls rr
- = case cls of
+ = case unifiedClass cls of
         RcInteger
          -> case rr of
                 RealRegSingle regNo
@@ -225,8 +226,8 @@ classOfRealReg :: Platform -> RealReg -> RegClass
 classOfRealReg platform reg
     = case reg of
         RealRegSingle i
-            | i <= lastint wordSize -> RcInteger
-            | i <= lastxmm wordSize -> RcFloatOrVector
+            | i <= lastint wordSize -> RcUnified RcInteger
+            | i <= lastxmm wordSize -> RcUnified RcFloatOrVector
             | otherwise             -> panic "X86.Reg.classOfRealReg registerSingle too high"
   where
     wordSize = platformWordSize platform

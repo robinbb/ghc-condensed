@@ -1068,8 +1068,8 @@ on all the specified patterns is total.
 The most common usage of ``COMPLETE`` pragmas is with opaque
 :ref:`pattern-synonyms`. The pattern match checker sees through a
 *transparent* pattern synonym, one defined only by data constructors,
-variables, wildcards, bang patterns, as-patterns, tuples, lists, view
-patterns that cannot fail (``(toGregorian -> (y, m, d))``) and other
+integral and character literals, variables, wildcards, bang patterns,
+as-patterns, tuples, lists, view patterns that cannot fail (``(toGregorian -> (y, m, d))``) and other
 transparent synonyms, with no existential type variable: it checks a match
 on such a synonym as a match on its definition. The synonym may provide
 constraints, and a constructor of its definition may bind a dictionary or a
@@ -1102,12 +1102,14 @@ itself. ``{-# COMPLETE LeftChoice, RightChoice #-}`` is *unnecessary*: the
 two synonyms cover ``Choice`` without it. ``{-# COMPLETE LeftChoice #-}``
 is *false*: the error names the value it misses, ``Choice True _``, which
 the pragma would otherwise let a match on ``LeftChoice`` alone miss at
-runtime. A set whose result type does not instantiate its type constructor
-at fresh type variables (a member ``pattern P :: Choice Int``) is not
-decided.
+runtime. Literals count too: twelve synonyms ``pattern January = 1`` to
+``pattern December = 12`` of type ``Int`` do not cover ``Int``, so their
+pragma is false, and a match on them needs a final alternative. A set
+whose result type does not instantiate its type constructor at fresh type
+variables (a member ``pattern P :: Choice Int``) is not decided.
 
-A synonym defined with a view pattern that can fail, a literal or an
-existential is opaque: the checker assumes that any match on it can fail, and only a
+A synonym defined with a view pattern that can fail, a string or
+fractional literal or an existential is opaque: the checker assumes that any match on it can fail, and only a
 catch-all case or a ``COMPLETE`` pragma makes a match on it complete. A
 ``COMPLETE`` pragma informs the checker that a function which matches on
 all the patterns it names is total: ::

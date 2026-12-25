@@ -116,6 +116,9 @@ data PatSynShape
                                         --   the view's result of this
                                         --   type; the n-th view of the
                                         --   synonym of that name
+  | PSLitInt Type !Int Integer          -- ^ An integral literal at this
+                                        --   type, negated n times
+  | PSLitChar Char                      -- ^ A character literal
 
 type PatSynMatcher = (Name, Type, Bool)
      -- Matcher function.
@@ -147,14 +150,16 @@ type PatSynBuilder = Maybe (Name, Type, Bool)
 {- Note [Transparent pattern synonyms]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 A pattern synonym is transparent when its definition is made of data
-constructors, variables, wildcards, bangs, as-patterns, tuples, lists and
-view patterns that cannot fail, where neither the data constructors nor
-the synonym bind an existential type variable:
+constructors, integral and character literals, variables, wildcards,
+bangs, as-patterns, tuples, lists and view patterns that cannot fail,
+where neither the data constructors nor the synonym bind an existential
+type variable:
 
     pattern Specified = Invisible SpecifiedSpec
     pattern P x y    <- Just (x, !y)
     pattern YMD y m d <- (toGregorian -> (y, m, d))
     pattern SNat     <- (knownNatInstance -> KnownNatInstance)
+    pattern January  = 1          -- January :: Int
 
 A data constructor may bind constraints, a dictionary or a GADT's
 equalities (@KnownNatInstance :: KnownNat n => KnownNatInstance n@), and
@@ -188,13 +193,23 @@ earlier field the representative, and 'representCoreExpr' (both in
 GHC.HsToCore.Pmc.Solver) keys an expression by the representatives of its
 variables, so the second @view_k y@ finds the first.
 
-A view pattern that can fail, a literal, a lazy pattern, an or-pattern or
-an existential type variable anywhere in the definition or the synonym's
-type makes the synonym opaque, and its 'psShape' Nothing: a view that can
-fail would be instantiated as a match that always might succeed, and no
-COMPLETE set naming it could be covered. A cast in the definition (a
-constructor pattern at a type family's type) is dropped, the cast being a
-nominal equality.
+An integral literal is 'PSLitInt', at its type (which may mention the
+universal type variables) and with the number of negations its pattern
+applies; at an occurrence it becomes the literal the desugaring of that
+'NPat' at the instantiated type produces
+('GHC.HsToCore.Pmc.Solver.Types.patSynLitIntPmLit': a plain literal at
+Int, Word, Integer, a rational at Float and Double, an overloaded one
+otherwise), so @January@ and a pattern @1@ constrain a variable alike. A
+character literal is 'PSLitChar'. A literal is refutable, and a literal
+over a rebindable @fromInteger@ stays opaque.
+
+A view pattern that can fail, a string or fractional literal, a lazy
+pattern, an or-pattern or an existential type variable anywhere in the
+definition or the synonym's type makes the synonym opaque, and its
+'psShape' Nothing: a view that can fail would be instantiated as a match
+that always might succeed, and no COMPLETE set naming it could be covered.
+A cast in the definition (a constructor pattern at a type family's type)
+is dropped, the cast being a nominal equality.
 
 The pattern-match checker sees through a transparent synonym, so that a
 match on transparent synonyms needs no COMPLETE pragma:
@@ -480,6 +495,8 @@ instance Outputable PatSynShape where
     ppr (PSAs n s)      = char '$' <> int n <> char '@' <> ppr s
     ppr (PSCon dc tys ss) = parens (sep (ppr dc : map pprParendType tys ++ map ppr ss))
     ppr (PSView n i ty s) = parens (text "view" <+> ppr n <+> int i <+> arrow <+> ppr s <+> dcolon <+> ppr ty)
+    ppr (PSLitInt ty n i) = parens (hcat (replicate n (char '-')) <> integer i <+> dcolon <+> ppr ty)
+    ppr (PSLitChar c)     = pprHsChar c
 
 instance Data.Data PatSyn where
     -- don't traverse?
@@ -608,6 +625,8 @@ patSynShapeIrrefutable (PSAs _ s)     = patSynShapeIrrefutable s
 patSynShapeIrrefutable (PSCon dc _ ss) =
   isSingleton (tyConDataCons (dataConTyCon dc)) && all patSynShapeIrrefutable ss
 patSynShapeIrrefutable (PSView _ _ _ s) = patSynShapeIrrefutable s
+patSynShapeIrrefutable (PSLitInt {})    = False
+patSynShapeIrrefutable (PSLitChar _)    = False
 
 
 patSynInstArgTys :: PatSyn -> [Type] -> [Type]

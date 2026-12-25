@@ -36,7 +36,7 @@ module GHC.HsToCore.Pmc.Solver.Types (
         PmEquality(..), eqPmAltCon,
 
         -- *** Operations on 'PmLit'
-        literalToPmLit, negatePmLit,
+        literalToPmLit, negatePmLit, patSynLitIntPmLit,
         pmLitAsStringLit, coreExprAsPmLit
 
     ) where
@@ -67,7 +67,8 @@ import GHC.Builtin.KnownOccs
 import GHC.Builtin.WiredIn.Types
 import GHC.Builtin.WiredIn.Prim
 import GHC.Tc.Solver.InertSet (InertSet, emptyInertSet)
-import GHC.Tc.Utils.TcType (isStringTy, topTcLevel)
+import GHC.Tc.Utils.TcType ( isStringTy, topTcLevel, isIntTy, isWordTy, isIntegerTy
+                           , isFloatTy, isDoubleTy )
 import GHC.Types.CompleteMatch
 import GHC.Types.SourceText
 import GHC.Hs.Extension (GhcTc)
@@ -672,6 +673,20 @@ negatePmLit (PmLit ty v) = PmLit ty <$> go v
     go (PmLitOverInt n i) = Just (PmLitOverInt (n+1) i)
     go (PmLitOverRat n r) = Just (PmLitOverRat (n+1) r)
     go _                  = Nothing
+
+-- | The literal of a transparent pattern synonym's integral literal, at
+-- the type of an occurrence and negated n times: what the desugaring of an
+-- integral 'NPat' at that type produces, so that the synonym and a literal
+-- pattern constrain a variable alike.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+patSynLitIntPmLit :: Type -> Int -> Integer -> PmLit
+patSynLitIntPmLit ty n i = iterate negate1 base !! n
+  where
+    base
+      | isIntTy ty || isWordTy ty || isIntegerTy ty = PmLit ty (PmLitInt i)
+      | isFloatTy ty || isDoubleTy ty               = PmLit ty (PmLitRat (fromInteger i))
+      | otherwise                                   = PmLit ty (PmLitOverInt 0 i)
+    negate1 l = expectJust (negatePmLit l)
 
 overloadPmLit :: Type -> PmLit -> Maybe PmLit
 overloadPmLit ty (PmLit _ v) = PmLit ty <$> go v

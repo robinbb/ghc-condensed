@@ -401,6 +401,12 @@ desugarPatSynShape x subst shape tagged_pats = do
       z <- mkPmId ty'
       (grds, vars) <- go z p
       pure (PmLet z (patSynViewExpr v i ty' y) `consGrdDag` grds, vars)
+    go y (PSLitInt ty n i) = do
+      grds <- mkPmLitGrds y (patSynLitIntPmLit (substTy subst ty) n i)
+      pure (grds, [])
+    go y (PSLitChar c) = do
+      grds <- mkPmLitGrds y (PmLit charTy (PmLitChar c))
+      pure (grds, [])
 
 desugarPatBind :: SrcSpan -> Id -> Pat GhcTc -> DsM (PmPatBind Pre)
 -- See 'GrdPatBind' for how this simply repurposes GrdGRHS.

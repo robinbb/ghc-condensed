@@ -2,6 +2,9 @@
 
 ## [1.15] - 2025-08-04
 
+- drop the COMPLETE pragma of the twelve MonthOfYear patterns: MonthOfYear
+  is Int, so the pragma was false (13 matched none of them), and a match on
+  the patterns needs a final alternative
 - support compiler / GHC backends (with CI):
   - JavaScript
   - WebAssembly

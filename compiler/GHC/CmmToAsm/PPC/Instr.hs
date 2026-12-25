@@ -41,6 +41,7 @@ import GHC.CmmToAsm.Instr (RegUsage(..), noUsage)
 import GHC.CmmToAsm.Format
 import GHC.CmmToAsm.Reg.Target
 import GHC.CmmToAsm.Config
+import GHC.Platform.Reg.Class (unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 import GHC.Platform.Reg
 
@@ -393,7 +394,7 @@ regUsageOfInstr platform instr
       -- As the PowerPC NCG does not currently support SIMD registers,
       -- this simple logic is OK.
     mkFmt r = RegWithFormat r fmt
-      where fmt = case targetClassOfReg platform r of
+      where fmt = case unifiedClass (targetClassOfReg platform r) of
                     RcInteger -> archWordFormat (target32Bit platform)
                     RcFloatOrVector -> FF64
     regAddr (AddrRegReg r1 r2) = [r1, r2]
@@ -560,7 +561,7 @@ mkSpillInstr config (RegWithFormat reg _fmt) delta slot
         off      = spillSlotToOffset platform slot
         arch     = platformArch platform
     in
-    let fmt = case targetClassOfReg platform reg of
+    let fmt = case unifiedClass (targetClassOfReg platform reg) of
                 RcInteger -> case arch of
                                 ArchPPC -> II32
                                 _       -> II64
@@ -584,7 +585,7 @@ mkLoadInstr config (RegWithFormat reg _fmt) delta slot
         off      = spillSlotToOffset platform slot
         arch     = platformArch platform
     in
-    let fmt = case targetClassOfReg platform reg of
+    let fmt = case unifiedClass (targetClassOfReg platform reg) of
                 RcInteger ->  case arch of
                                  ArchPPC -> II32
                                  _       -> II64

@@ -4,6 +4,7 @@ module GHC.CmmToAsm.Reg.Linear.X86_64 where
 import GHC.Prelude
 
 import GHC.CmmToAsm.X86.Regs
+import GHC.Platform.Reg.Class (RegClass, unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 import GHC.Platform.Reg
 import GHC.Platform
@@ -27,7 +28,7 @@ initFreeRegs platform
 
 getFreeRegs :: RegClass -> FreeRegs -> [RealReg] -- lazily
 getFreeRegs cls (FreeRegs f) =
-  case cls of
+  case unifiedClass cls of
     RcInteger ->
       [ RealRegSingle i
       | i <- intregnos PW8

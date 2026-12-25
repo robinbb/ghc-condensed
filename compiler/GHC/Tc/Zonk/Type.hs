@@ -1512,6 +1512,8 @@ zonkPatSyn
     zonk_shape (PSBang p)          = PSBang <$> zonk_shape p
     zonk_shape (PSAs n p)          = PSAs n <$> zonk_shape p
     zonk_shape (PSView n i ty p)   = PSView n i <$> zonkTcTypeToTypeX ty <*> zonk_shape p
+    zonk_shape (PSLitInt ty n i)   = (\ty' -> PSLitInt ty' n i) <$> zonkTcTypeToTypeX ty
+    zonk_shape (PSLitChar c)       = pure (PSLitChar c)
     zonk_shape p                   = return p
 
 {-

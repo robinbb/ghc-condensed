@@ -8,7 +8,7 @@ import GHC.Prelude
 
 import GHC.Platform.Reg.Class
 import qualified GHC.Platform.Reg.Class.Unified   as Unified
-import qualified GHC.Platform.Reg.Class.Separate  as Separate
+import qualified GHC.Platform.Reg.Class.NoVectors as NoVectors
 import GHC.Platform.Reg
 
 import GHC.Data.Graph.Base
@@ -111,26 +111,26 @@ trivColorable platform virtualRegSqueeze realRegSqueeze rc conflicts exclusions 
 allocatableRegs :: Arch -> RegClass -> Int
 allocatableRegs arch rc =
   case arch of
-    ArchX86 -> case rc of
+    ArchX86 -> case unifiedClass rc of
       Unified.RcInteger       -> 3
       Unified.RcFloatOrVector -> 8
         -- in x86 32bit mode sse2 there are only
         -- 8 XMM registers xmm0 ... xmm7
-    ArchX86_64    -> case rc of
+    ArchX86_64    -> case unifiedClass rc of
       Unified.RcInteger       -> 5
       Unified.RcFloatOrVector -> 10
         -- in x86_64 there are 16 XMM registers
         -- xmm0 .. xmm15, here 10 is a
         -- "don't need to solve conflicts" count that
         -- was chosen at some point in the past.
-    ArchPPC       -> case rc of
+    ArchPPC       -> case unifiedClass rc of
       Unified.RcInteger       -> 16
       Unified.RcFloatOrVector -> 26
-    ArchPPC_64 _  -> case rc of
+    ArchPPC_64 _  -> case unifiedClass rc of
       Unified.RcInteger       -> 15
       Unified.RcFloatOrVector -> 20
     ArchARM _ _ _ -> panic "trivColorable ArchARM"
-    ArchAArch64   -> case rc of
+    ArchAArch64   -> case unifiedClass rc of
       Unified.RcInteger       -> 17
         -- N.B. x18 is reserved by the platform on AArch64/Darwin
         -- 32 - Base - Sp - Hp - R1..R6 - SpLim - IP0 - SP - LR - FP - X18
@@ -143,15 +143,13 @@ allocatableRegs arch rc =
     ArchMipseb    -> panic "trivColorable ArchMipseb"
     ArchMipsel    -> panic "trivColorable ArchMipsel"
     ArchS390X     -> panic "trivColorable ArchS390X"
-    ArchRISCV64   -> case rc of
+    ArchRISCV64   -> case noVectorsClass rc of
       -- TODO for Sven Tennie
-      Separate.RcInteger -> 14
-      Separate.RcFloat   -> 20
-      Separate.RcVector  -> 20
-    ArchLoongArch64   -> case rc of
-      Separate.RcInteger -> 16
-      Separate.RcFloat   -> 24
-      Separate.RcVector  -> 24
+      NoVectors.RcInteger -> 14
+      NoVectors.RcFloat   -> 20
+    ArchLoongArch64   -> case noVectorsClass rc of
+      NoVectors.RcInteger -> 16
+      NoVectors.RcFloat   -> 24
     ArchJavaScript-> panic "trivColorable ArchJavaScript"
     ArchWasm32    -> panic "trivColorable ArchWasm32"
     ArchUnknown   -> panic "trivColorable ArchUnknown"

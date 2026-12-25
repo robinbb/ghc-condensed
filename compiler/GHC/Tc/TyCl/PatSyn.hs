@@ -68,7 +68,7 @@ import GHC.Driver.DynFlags ( getDynFlags, xopt_FieldSelectors )
 
 import qualified GHC.LanguageExtensions as LangExt
 
-import Data.Maybe( mapMaybe )
+import Data.Maybe( isJust, mapMaybe )
 import Control.Monad ( zipWithM, guard )
 import Data.List( partition, mapAccumL, elemIndex, sort )
 import Data.List.NonEmpty (NonEmpty, nonEmpty)
@@ -843,6 +843,8 @@ patSynShapeOf name args lpat
     shape_args (PSAs n p)      = n : shape_args p
     shape_args (PSCon _ _ ps)  = concatMap shape_args ps
     shape_args (PSView _ _ _ p) = shape_args p
+    shape_args (PSLitInt {})    = []
+    shape_args (PSLitChar _)    = []
 
     go :: [Id] -> Pat GhcTc -> Maybe PatSynShape
     go ids pat = case pat of
@@ -870,6 +872,10 @@ patSynShapeOf name args lpat
       SumPat tys p alt arity
         -> do { reps <- mapM (kindRep_maybe . typeKind) tys
               ; con (sumDataCon alt arity) (reps ++ tys) [Just p] }
+      NPat ty (L _ (OverLit { ol_val = HsIntegral il
+                            , ol_ext = OverLitTc { ol_rebindable = False } })) mb_neg _
+        -> Just (PSLitInt ty (if isJust mb_neg then 1 else 0) (il_value il))
+      LitPat _ (HsChar _ c) -> Just (PSLitChar c)
       ListPat elt_ty ps -> foldr (\p rest -> do { rest' <- rest
                                                  ; p' <- go ids (unLoc p)
                                                  ; return (PSCon consDataCon [elt_ty] [p', rest']) })
@@ -922,6 +928,8 @@ patSynShapeOf name args lpat
                                _       -> Nothing }
       PSCon dc tys ps -> PSCon dc (substTys subst tys) <$> mapM (inline subst args') ps
       PSView v i ty p -> PSView v i (substTy subst ty) <$> inline subst args' p
+      PSLitInt ty n i -> Just (PSLitInt (substTy subst ty) n i)
+      PSLitChar c     -> Just (PSLitChar c)
 
 {-
 ************************************************************************

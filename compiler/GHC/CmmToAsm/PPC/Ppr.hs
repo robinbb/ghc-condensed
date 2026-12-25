@@ -20,6 +20,7 @@ import GHC.CmmToAsm.PPC.Cond
 import GHC.CmmToAsm.Ppr
 import GHC.CmmToAsm.Format
 import GHC.Platform.Reg
+import GHC.Platform.Reg.Class (unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 import GHC.CmmToAsm.Reg.Target
 import GHC.CmmToAsm.Config
@@ -517,7 +518,7 @@ pprInstr platform instr = case instr of
     | reg1 == reg2 -> empty
     | otherwise    -> line $ hcat [
         char '\t',
-        case targetClassOfReg platform reg1 of
+        case unifiedClass (targetClassOfReg platform reg1) of
             RcInteger -> text "mr"
             RcFloatOrVector -> text "fmr",
         char '\t',

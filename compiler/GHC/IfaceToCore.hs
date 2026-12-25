@@ -948,6 +948,8 @@ tc_iface_decl _ _ (IfacePatSyn{ ifName = name
      tc_shape (IfPSCon dc tys ps) = PSCon <$> tcIfaceDataCon dc <*> mapM tcIfaceType tys
                                           <*> mapM tc_shape ps
      tc_shape (IfPSView n i ty p) = PSView n i <$> tcIfaceType ty <*> tc_shape p
+     tc_shape (IfPSLitInt ty n i) = (\ty' -> PSLitInt ty' n i) <$> tcIfaceType ty
+     tc_shape (IfPSLitChar c)     = return (PSLitChar c)
      tc_pr :: (IfExtName, Bool) -> IfL (Name, Type, Bool)
      tc_pr (nm, b) = do { id' <- forkM (ppr nm) (tcIfaceExtId nm)
                         ; return (nm, idType id', b) }

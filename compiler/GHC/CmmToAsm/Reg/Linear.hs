@@ -120,9 +120,7 @@ import GHC.CmmToAsm.Config
 import GHC.CmmToAsm.Format
 import GHC.CmmToAsm.Types
 import GHC.Platform.Reg
-import GHC.Platform.Reg.Class (RegArch (..), registerArch)
-import qualified GHC.Platform.Reg.Class.Unified   as Unified
-import qualified GHC.Platform.Reg.Class.NoVectors as NoVectors
+import GHC.Platform.Reg.Class (allRegClasses, registerArch)
 
 import GHC.Cmm.BlockId
 import GHC.Cmm.Dataflow.Label
@@ -756,11 +754,8 @@ clobberRegs clobbered
  = do   platform <- getPlatform
         freeregs <- getFreeRegsR
 
-        let allRegClasses =
-               case registerArch (platformArch platform) of
-                 Unified   ->   Unified.allRegClasses
-                 NoVectors -> NoVectors.allRegClasses
-            allFreeRegs' = foldMap (\ rc -> frGetFreeRegs rc freeregs) allRegClasses
+        let allFreeRegs' = foldMap (\ rc -> frGetFreeRegs rc freeregs)
+                                   (allRegClasses (registerArch (platformArch platform)))
 
         let extra_clobbered = [ r | r <- clobbered, r `elem` allFreeRegs' ]
 

@@ -4,6 +4,7 @@ module GHC.CmmToAsm.Reg.Linear.PPC where
 import GHC.Prelude
 
 import GHC.CmmToAsm.PPC.Regs
+import GHC.Platform.Reg.Class (RegClass, unifiedClass)
 import GHC.Platform.Reg.Class.Unified
 import GHC.Platform.Reg
 
@@ -42,7 +43,7 @@ initFreeRegs platform = foldl' (flip releaseReg) noFreeRegs (allocatableRegs pla
 
 getFreeRegs :: RegClass -> FreeRegs -> [RealReg]        -- lazily
 getFreeRegs cls (FreeRegs g f) =
-    case cls of
+    case unifiedClass cls of
       RcFloatOrVector -> go f (0x80000000) 63
       RcInteger       -> go g (0x80000000) 31
     where

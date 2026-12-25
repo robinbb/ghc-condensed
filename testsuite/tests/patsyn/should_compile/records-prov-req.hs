@@ -26,11 +26,11 @@ data A = A | B deriving (Show, Eq)
 
 -- The updates through ExNumPat's field after a match on the synonym:
 -- ExNumPat does not cover MkT 43 _, so the update alone may fail, an
--- error in this compiler
+-- error in this compiler. f3's scrutinee is MkT 42 A, which the checker
+-- sees ExNumPat match, so its case needs no other alternative.
 f3 :: T Int A
 f3 = case MkT 42 A of
   t@ExNumPat{} -> t { x = B }
-  _ -> error "f3: not an ExNumPat"
 
 f5 :: T Int A
 f5 = case ExNumPat A of

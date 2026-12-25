@@ -97,19 +97,19 @@ classOfVirtualReg arch vr
   = case vr of
         VirtualRegI{} ->
           case regArch of
-            Unified   ->   Unified.RcInteger
-            NoVectors -> NoVectors.RcInteger
+            Unified   ->   RcUnified Unified.RcInteger
+            NoVectors -> RcNoVectors NoVectors.RcInteger
         VirtualRegHi{} ->
           case regArch of
-            Unified   ->   Unified.RcInteger
-            NoVectors -> NoVectors.RcInteger
+            Unified   ->   RcUnified Unified.RcInteger
+            NoVectors -> RcNoVectors NoVectors.RcInteger
         VirtualRegD{} ->
           case regArch of
-            Unified   ->   Unified.RcFloatOrVector
-            NoVectors -> NoVectors.RcFloat
+            Unified   ->   RcUnified Unified.RcFloatOrVector
+            NoVectors -> RcNoVectors NoVectors.RcFloat
         VirtualRegV128{} ->
           case regArch of
-            Unified   ->  Unified.RcFloatOrVector
+            Unified   ->  RcUnified Unified.RcFloatOrVector
             NoVectors -> pprPanic "classOfVirtualReg VirtualRegV128"
                            ( text "arch:" <+> text ( show arch ) )
   where
