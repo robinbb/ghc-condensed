@@ -32,7 +32,6 @@ data ReleaseType = ReleaseEarly
                  | ReleaseExceptionWith E.SomeException
     deriving (Show)
 
-{-# COMPLETE ReleaseEarly, ReleaseNormal, ReleaseException #-}
 {-# DEPRECATED ReleaseException "Use `ReleaseExceptionWith`, which has the exception in the constructor. This pattern synonym hides the exception and can obscure problems." #-}
 pattern ReleaseException :: ReleaseType
 pattern ReleaseException <- ReleaseExceptionWith _

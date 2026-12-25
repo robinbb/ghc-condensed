@@ -50,7 +50,6 @@ data ZonkGblEnv
 -- see Note [Instances for StrictReaderT] in GHC.Utils.Monad.StrictReader
 type ZonkM = StrictReaderT ZonkGblEnv IO
 
-{-# COMPLETE ZonkM #-}
 pattern ZonkM :: forall a. (ZonkGblEnv -> IO a) -> ZonkM a
 pattern ZonkM m = StrictReaderT m
 

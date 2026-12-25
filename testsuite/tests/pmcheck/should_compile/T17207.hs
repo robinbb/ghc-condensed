@@ -10,7 +10,6 @@ data instance T () where
 
 pattern C :: T ()
 pattern C = B
-{-# COMPLETE A, C #-}
 
 g :: T () -> ()
 g A = ()

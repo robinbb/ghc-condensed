@@ -155,7 +155,6 @@ newtype FV env acc = MkFV' { runFV :: env -> acc }
   --     see for example GHC.Core.TyCo.FVs.afvFolder
 
 pattern MkFV :: (env -> acc) -> FV env acc
-{-# COMPLETE MkFV #-}
 pattern MkFV f <- MkFV' f
       where
         MkFV f = MkFV' (oneShot (\env -> env `seq` f env))

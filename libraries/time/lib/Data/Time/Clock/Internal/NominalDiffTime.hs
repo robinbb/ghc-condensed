@@ -51,8 +51,6 @@ pattern Nominal dt <- MkNominalDiffTime (realToFrac -> dt)
     where
         Nominal dt = MkNominalDiffTime $ realToFrac dt
 
-{-# COMPLETE Nominal #-}
-
 -- | Create a 'NominalDiffTime' from a number of seconds.
 --
 -- @since 1.9.1

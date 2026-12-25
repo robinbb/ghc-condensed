@@ -466,7 +466,6 @@ instance Functor LintM where
         (a, errs') -> (f a, errs')
 
 -- See Note [The one-shot state monad trick] in GHC.Utils.Monad
-{-# COMPLETE LintM #-}
 pattern LintM :: (LintReaderEnv
               -> [LintLocInfo]
               -> IdSet

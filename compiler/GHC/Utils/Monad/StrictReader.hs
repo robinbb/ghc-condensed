@@ -54,7 +54,6 @@ StrictReaderT is used for
 -}
 
 -- See Note [The one-shot state monad trick] in GHC.Utils.Monad
-{-# COMPLETE StrictReaderT #-}
 pattern StrictReaderT :: forall r m a. (r -> m a) -> StrictReaderT r m a
 pattern StrictReaderT m <- StrictReaderT' m
   where

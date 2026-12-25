@@ -38,8 +38,6 @@ pattern JustUB x = MaybeUB (# | x #)
 pattern NothingUB :: MaybeUB a
 pattern NothingUB = MaybeUB (# (# #) | #)
 
-{-# COMPLETE NothingUB, JustUB #-}
-
 
 fmapMaybeUB :: (a -> b) -> MaybeUB a -> MaybeUB b
 fmapMaybeUB _f NothingUB = NothingUB

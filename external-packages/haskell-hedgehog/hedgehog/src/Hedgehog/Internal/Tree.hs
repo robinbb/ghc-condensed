@@ -81,7 +81,6 @@ type Tree =
 pattern Tree :: NodeT Identity a -> Tree a
 pattern Tree node =
   TreeT (Identity node)
-{-# COMPLETE Tree #-}
 
 -- | An effectful tree, each node in the tree can have an effect before it is
 --   produced.
@@ -100,7 +99,6 @@ instance MonadBaseControl b m => MonadBaseControl b (TreeT m) where
 --
 type Node =
   NodeT Identity
-{-# COMPLETE Node #-}
 
 -- | Pattern to ease construction / deconstruction of pure nodes.
 --

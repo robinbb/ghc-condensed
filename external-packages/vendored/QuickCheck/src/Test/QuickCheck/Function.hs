@@ -649,7 +649,6 @@ instance Functor (Fun a) where
 -- >            || f "banana" == f "elephant"
 pattern Fn :: (a -> b) -> Fun a b
 pattern Fn f <- (applyFun -> f)
-{-# COMPLETE Fn #-}
 
 -- | A modifier for testing binary functions.
 --
@@ -657,12 +656,10 @@ pattern Fn f <- (applyFun -> f)
 -- > prop_zipWith (Fn2 f) xs ys = zipWith f xs ys == [ f x y | (x, y) <- zip xs ys]
 pattern Fn2 :: (a -> b -> c) -> Fun (a, b) c
 pattern Fn2 f <- (applyFun2 -> f)
-{-# COMPLETE Fn2 #-}
 
 -- | A modifier for testing ternary functions.
 pattern Fn3 :: (a -> b -> c -> d) -> Fun (a, b, c) d
 pattern Fn3 f <- (applyFun3 -> f)
-{-# COMPLETE Fn3 #-}
 
 -- | Create a `Fun` from a function representation and a default value (in case the function
 -- is partial).

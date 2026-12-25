@@ -159,7 +159,6 @@ There are three possibilities:
 type ZonkT :: (K.Type -> K.Type) -> K.Type -> K.Type
 type ZonkT = StrictReaderT ZonkEnv
 
-{-# COMPLETE ZonkT #-}
 pattern ZonkT :: forall m a. (ZonkEnv -> m a) -> ZonkT m a
 pattern ZonkT m = StrictReaderT m
 

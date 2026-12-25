@@ -60,7 +60,7 @@ import GHC.Tc.Zonk.TcType
 
 import GHC.Core.Coercion
 import GHC.Core.ConLike
-import GHC.Core.PatSyn (PatSyn(..))
+import GHC.Core.PatSyn (PatSyn(..), PatSynShape(..))
 import GHC.Core.TyCo.Ppr ( pprTyVar )
 import GHC.Core.Type
 import GHC.Core.TyCon
@@ -1482,6 +1482,7 @@ zonkPatSyn
      , psResultTy   = res_ty
      , psMatcher    = (matcherNm, matcherTy, matcherDummyArg)
      , psBuilder    = mbBuilder
+     , psShape      = mbShape
      }) =
   runZonkBndrT (zonkTyVarBindersX univ_tvs) $ \ univ_tvs' ->
   do { req_theta'  <- zonkTcTypesToTypesX req_theta
@@ -1493,6 +1494,7 @@ zonkPatSyn
      ; mbBuilder'  <- for mbBuilder $ \ (builderNm, builderTy, builderDummyArg) ->
                         do { builderTy' <- zonkTcTypeToTypeX builderTy
                            ; return (builderNm, builderTy', builderDummyArg) }
+     ; mbShape'    <- traverse zonk_shape mbShape
      ; return $
         ps
           { psArgs       = arg_tys'
@@ -1503,7 +1505,14 @@ zonkPatSyn
           , psResultTy   = res_ty'
           , psMatcher    = (matcherNm, matcherTy', matcherDummyArg)
           , psBuilder    = mbBuilder'
+          , psShape      = mbShape'
           } } }
+  where
+    zonk_shape (PSCon dc tys subs) = PSCon dc <$> zonkTcTypesToTypesX tys <*> traverse zonk_shape subs
+    zonk_shape (PSBang p)          = PSBang <$> zonk_shape p
+    zonk_shape (PSAs n p)          = PSAs n <$> zonk_shape p
+    zonk_shape (PSView n i ty p)   = PSView n i <$> zonkTcTypeToTypeX ty <*> zonk_shape p
+    zonk_shape p                   = return p
 
 {-
 ************************************************************************

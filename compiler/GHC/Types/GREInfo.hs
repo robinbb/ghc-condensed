@@ -228,6 +228,14 @@ data ConLikeInfo
       -- Used in 'GHC.Hs.Pat.isIrrefutableHsPat'.
     }
   | ConIsPatSyn
+    { conLikePatSynIrrefutable :: Bool
+      -- ^ Whether the synonym is transparent and irrefutable; for a synonym
+      -- of the module being renamed, judged from its parsed definition
+      -- ('GHC.Rename.Module.irrefutablePatSynDef').
+      --
+      -- Used in 'GHC.Rename.Env.irrefutableConLikeRn'.
+      -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+    }
   deriving stock Eq
   deriving Data
 
@@ -236,7 +244,8 @@ instance NFData ConInfo where
 
 instance NFData ConLikeInfo where
   rnf (ConIsData a) = rnf a
-  rnf ConIsPatSyn = ()
+  rnf (ConIsPatSyn _) = ()
+    -- Not forced: that would load the data constructors of its shape
 
 
 -- | Information about the record fields of a constructor.
@@ -280,7 +289,7 @@ instance Outputable ConInfo where
 
 instance Outputable ConLikeInfo where
   ppr (ConIsData cons) = text "ConIsData" <+> parens (ppr cons)
-  ppr ConIsPatSyn      = text "ConIsPatSyn"
+  ppr (ConIsPatSyn _)  = text "ConIsPatSyn"
 
 instance Outputable ConFieldInfo where
   ppr ConIsNullary = text "ConIsNullary"

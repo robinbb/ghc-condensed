@@ -1,4 +1,4 @@
 :set -XPatternSynonyms
 
 pattern Point{x, y} = (x, y)
-case (1, 2) of { p@Point{} -> p { x = 3 }; _ -> error "unreachable" }
+case (1, 2) of { p@Point{} -> p { x = 3 } }

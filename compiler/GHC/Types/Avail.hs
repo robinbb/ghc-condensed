@@ -95,7 +95,6 @@ instance Ord DetOrdAvails where
 -- | It's always safe to match on 'DetOrdAvails'
 pattern DetOrdAvails :: Avails -> DetOrdAvails
 pattern DetOrdAvails x <- DefinitelyDeterministicAvails x
-{-# COMPLETE DetOrdAvails #-}
 
 {- Note [Representing pattern synonym fields in AvailInfo]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

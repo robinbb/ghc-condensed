@@ -26,6 +26,11 @@ ghcWarningsArgs = do
     mconcat
         [ stage0 ? mconcat
         [ libraryPackage       ? pure [ "-Wno-deprecated-flags" ]
+          -- The bootstrap compiler cannot see through a transparent pattern
+          -- synonym, which needs no COMPLETE pragma here; the stage-1 and
+          -- stage-2 builds check every such match. See Note [Transparent
+          -- pattern synonyms] in GHC.Core.PatSyn.
+        , pure [ "-Wno-incomplete-patterns", "-Wno-incomplete-uni-patterns" ]
         , package terminfo     ? pure [ "-Wno-unused-imports"]
         , package transformers ? pure [ "-Wno-unused-imports" ]
           ]

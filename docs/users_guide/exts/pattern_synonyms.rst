@@ -263,9 +263,12 @@ synonyms, there is no restriction on the right-hand side pattern.
 
 Pattern synonyms cannot be defined recursively.
 
-:ref:`complete-pragma` can be specified in order to tell
-the pattern match exhaustiveness checker that a set of pattern synonyms is
-complete.
+The pattern match exhaustiveness checker sees through a transparent
+pattern synonym, one defined only by data constructors, variables,
+wildcards, bang patterns, as-patterns, tuples, lists and view patterns
+that cannot fail. For a set of opaque pattern synonyms,
+:ref:`complete-pragma` can be specified in order to tell the checker that
+the set is complete.
 
 .. _patsyn-impexp:
 

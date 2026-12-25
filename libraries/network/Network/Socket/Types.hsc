@@ -361,7 +361,6 @@ isSupportedSocketType = (/= UnsupportedSocketType)
 -- | Pattern for a general socket type.
 pattern GeneralSocketType    :: CInt -> SocketType
 pattern GeneralSocketType n  =  SocketType n
-{-# COMPLETE GeneralSocketType #-}
 -- The actual constructor is not exported, which keeps the internal
 -- representation private, but for all purposes other than 'coerce' the
 -- above pattern is just as good.
@@ -447,7 +446,6 @@ unpackFamily = Family
 -- @since 3.2.0.0
 pattern GeneralFamily      :: CInt -> Family
 pattern GeneralFamily n     = Family n
-{-# COMPLETE GeneralFamily #-}
 -- The actual constructor is not exported, which keeps the internal
 -- representation private, but for all purposes other than 'coerce' the
 -- above pattern is just as good.

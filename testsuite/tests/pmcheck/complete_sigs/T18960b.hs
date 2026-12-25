@@ -7,7 +7,6 @@ import Prelude (undefined)
 
 pattern P :: a -> a
 pattern P x = x
-{-# COMPLETE P :: () #-}
 
 bar :: ()
 bar = case undefined of

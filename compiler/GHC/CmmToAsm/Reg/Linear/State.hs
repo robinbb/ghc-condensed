@@ -57,7 +57,6 @@ type RA_Result freeRegs a = (# a, RA_State freeRegs #)
 
 pattern RA_Result :: a -> b -> (# b, a #)
 pattern RA_Result a b = (# b, a #)
-{-# COMPLETE RA_Result #-}
 
 -- | The register allocator monad type.
 newtype RegM freeRegs a

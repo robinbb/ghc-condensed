@@ -2146,7 +2146,6 @@ pattern UM :: (UMState -> UnifyResultM (UMState, a)) -> UM a
 pattern UM m <- UM' m
   where
     UM m = UM' (oneShot m)
-{-# COMPLETE UM #-}
 
 instance Functor UM where
   fmap f (UM m) = UM (\s -> fmap (\(s', v) -> (s', f v)) (m s))

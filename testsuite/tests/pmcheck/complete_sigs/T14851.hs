@@ -17,9 +17,7 @@ checkFun = undefined
 
 f x = case (x, True) of
           (X _, _) -> 5
-          _        -> 6
 
 g x = case x of
           (X _) -> 5
-          _     -> 6
 

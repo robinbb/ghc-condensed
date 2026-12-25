@@ -63,6 +63,26 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   those with the token stream (the operator-whitespace tool of 2026-12-01)
   before deciding.
 
+The COMPLETE pragma, step 2 (2026-12-24): step 1 made the checker see
+through transparent pattern synonyms and removed every pragma that became
+redundant. What is left names an opaque synonym, one the checker cannot
+decide:
+
+- view patterns that can fail: OrdList's `NilOL`, `ConsOL` and `SnocOL`,
+  Format's `IntegerFormat`, `Data.Sequence`'s `(:<|)` and `(:|>)`, text's
+  `Empty`, `(:<)` and `(:>)`, time's `CommonEra` and `BeforeCommonEra`,
+  Typeable's `App`, `Con` and `KindRepTypeLit`, integer-gmp's `Jp#` and
+  `Jn#`, th-abstraction's `BndrInvis`, fin's `SS'`;
+- literals: RegClass (three sets) and Demand's `Card`, false claims in
+  principle over a newtype of `Int`; time's months;
+- synonyms that provide a constraint or bind an existential: `TypeRep`,
+  `SSymbol`, `SChar`, `SNat`, foldl's `Fold1_`;
+- the testsuite's 64 pragmas, mostly tests of the pragma itself, and
+  exceptionsrun001's deliberate false claim.
+
+Options discussed: ban the pragma for opaque synonyms and give those APIs a
+view type or a real data type, or keep it there. Decide with the user.
+
 ## Build
 
 - `HAVE_LIBZSTD` is defined twice in stage-0 modules that include the
@@ -81,6 +101,14 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- Transparent pattern synonyms landed 2026-12-24 (step 1 of the COMPLETE
+  item): the checker sees through a synonym defined by constructors,
+  variables, wildcards, bangs, as-patterns, tuples, lists and views that
+  cannot fail, and every COMPLETE pragma that became redundant is gone (39
+  in the compiler, 36 in the libraries, 35 in the corpus and its copies,
+  20 in the testsuite). Testsuite 11,717 expected passes, nothing
+  unexpected; tiers on a fresh dist, every known failure for its recorded
+  reason.
 - `ImplicitParams` landed 2026-12-24, hard-coded off: `?x` is not syntax
   (binding, occurrence, constraint, Template Haskell constructors), the
   users' guide chapter is gone, and the class IP remains only as

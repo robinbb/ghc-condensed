@@ -80,6 +80,7 @@ import GHC.Unit.Module
 import GHC.Unit.Module.ModIface
 
 import GHC.Core.ConLike
+import GHC.Core.PatSyn ( patSynShape, patSynShapeIrrefutable )
 import GHC.Core.DataCon
 import GHC.Core.TyCon
 
@@ -2448,8 +2449,8 @@ irrefutableConLikeRn hsc_env rdr_env comps (WithUserRdr _ con_nm)
       case conLikeInfo conInfo of
         ConIsData { conLikeDataCons = tc_cons } ->
           length tc_cons == 1
-        ConIsPatSyn ->
-          in_single_complete_match con_nm comps
+        ConIsPatSyn { conLikePatSynIrrefutable = irref } ->
+          irref || in_single_complete_match con_nm comps
     go _ = False
 
 -- | Check irrefutability of the 'ConLike' in a 'ConPat GhcTc'
@@ -2464,7 +2465,8 @@ irrefutableConLikeTc :: NamedThing con
 irrefutableConLikeTc comps con =
   case con of
     RealDataCon dc -> length (tyConDataCons (dataConTyCon dc)) == 1
-    PatSynCon {}   -> in_single_complete_match con_nm comps
+    PatSynCon ps   -> maybe False patSynShapeIrrefutable (patSynShape ps)
+                   || in_single_complete_match con_nm comps
   where
     con_nm = conLikeName con
 

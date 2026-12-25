@@ -5,7 +5,6 @@ module Main where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)
-import Prelude (error)
 
 import Data.Function (($))
 import Data.Int (Int)
@@ -29,7 +28,7 @@ addCallStack :: HasCallStack => a -> (CallStack, a)
 addCallStack x = (callStack, x)
 
 someAnnotatedValue :: (CallStack, Int)
-someAnnotatedValue = let annotated = case 10 of { Annotated annotated' -> annotated'; _ -> error "someAnnotatedValue: unexpected value" } in annotated
+someAnnotatedValue = let annotated = case 10 of { Annotated annotated' -> annotated' } in annotated
 
 
 main :: IO ()

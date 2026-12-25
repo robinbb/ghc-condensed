@@ -3047,7 +3047,6 @@ pattern LintM m <- LintM' m
   where
     LintM m = LintM' (oneShot $ \env -> oneShot $ \we -> m env we)
     -- LintM m = LintM' (oneShot $ oneShot m)
-{-# COMPLETE LintM #-}
 
 instance Functor (LintM) where
   fmap f (LintM m) = LintM $ \e w -> mapLResult f (m e w)
@@ -3066,7 +3065,6 @@ type LResult a = (# MaybeUB a, WarnsAndErrs #)
 
 pattern LResult :: MaybeUB a -> WarnsAndErrs -> LResult a
 pattern LResult m w = (# m, w #)
-{-# COMPLETE LResult #-}
 
 mapLResult :: (a1 -> a2) -> LResult a1 -> LResult a2
 mapLResult f (LResult r w) = LResult (fmapMaybeUB f r) w

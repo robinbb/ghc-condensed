@@ -54,8 +54,6 @@ import qualified GHC.Internal.Bignum.BigNat  as B
 import qualified GHC.Internal.Bignum.Natural as N
 import qualified GHC.Internal.Bignum.Integer as I
 
-{-# COMPLETE NatS#, NatJ# #-}
-
 pattern NatS# :: Word# -> Natural
 pattern NatS# w = N.NS w
 

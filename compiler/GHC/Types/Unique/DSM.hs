@@ -95,7 +95,6 @@ type DUniqResult result = (# result, DUniqSupply #)
 
 pattern DUniqResult :: a -> DUniqSupply -> (# a, DUniqSupply #)
 pattern DUniqResult x y = (# x, y #)
-{-# COMPLETE DUniqResult #-}
 
 -- | A monad which just gives the ability to obtain 'Unique's deterministically.
 -- There's no splitting.
@@ -110,7 +109,6 @@ pattern UDSM :: (DUniqSupply -> DUniqResult a) -> UniqDSM a
 pattern UDSM m <- UDSM' m
   where
     UDSM m = UDSM' (oneShot $ \s -> m s)
-{-# COMPLETE UDSM #-}
 
 getUniqueDSM :: UniqDSM Unique
 getUniqueDSM = UDSM (\(DUS us0) -> DUniqResult (mkUniqueGrimily us0) (DUS $ us0+1))
@@ -175,7 +173,6 @@ pattern UDSMT :: (DUniqSupply -> m (result, DUniqSupply)) -> UniqDSMT m result
 pattern UDSMT m <- UDSMT' m
   where
     UDSMT m = UDSMT' (oneShot $ \s -> m s)
-{-# COMPLETE UDSMT #-}
 
 instance Monad m => Applicative (UniqDSMT m) where
   pure x = UDSMT $ \s -> pure (x, s)

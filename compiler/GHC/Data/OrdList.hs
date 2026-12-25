@@ -92,7 +92,6 @@ pattern VJust :: a -> b -> VMaybe a b
 pattern VJust a b = (# (# a, b #) | #)
 pattern VNothing :: VMaybe a b
 pattern VNothing = (# | (# #) #)
-{-# COMPLETE VJust, VNothing #-}
 
 pattern ConsOL :: a -> OrdList a -> OrdList a
 pattern ConsOL x xs <- (viewCons -> VJust x xs) where

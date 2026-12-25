@@ -163,7 +163,6 @@ pattern CyclicSCC xs <- NECyclicSCC (NE.toList -> xs) where
   CyclicSCC [] = error "CyclicSCC: an argument cannot be an empty list"
   CyclicSCC (x : xs) = NECyclicSCC (x :| xs)
 
-{-# COMPLETE AcyclicSCC, CyclicSCC #-}
 #endif
 
 -- | @since 0.5.9

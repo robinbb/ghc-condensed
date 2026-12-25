@@ -15,7 +15,6 @@ pattern Single x y = [(x,y)]
 
 foo []                   = 0
 foo [(True, True)]       = 1
-foo (Single True True)   = 2
 foo (Single False False) = 3
 foo _                    = 4
 

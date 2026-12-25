@@ -69,8 +69,6 @@ pattern Flag a = Last (Just a)
 pattern NoFlag :: Last a
 pattern NoFlag = Last Nothing
 
-{-# COMPLETE Flag, NoFlag #-}
-
 -- | Wraps a value in 'Flag'.
 toFlag :: a -> Flag a
 toFlag = Flag

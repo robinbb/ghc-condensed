@@ -142,8 +142,6 @@ pattern ScalarContent style t <- ScalarLinesContent style t _
   where
     ScalarContent style t = ScalarLinesContent style t []
 
-{-# COMPLETE ScalarContent, SequenceContent, MappingContent, AliasContent #-}
-
 -- The instances of the sum types are written by hand, because GHC does not
 -- always remove the generic representation of a sum type. A strict field of
 -- a type without lazy parts, e.g. a text, is already in normal form.
@@ -446,8 +444,6 @@ pattern Comment :: T.Text -> Line
 pattern Comment t <- CommentLine _ t
   where
     Comment t = CommentLine 1 t
-
-{-# COMPLETE EmptyLine, Comment #-}
 
 -- A comment with one @#@ shows as 'Comment', as a program usually writes it.
 instance Show Line where

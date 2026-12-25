@@ -355,8 +355,6 @@ fromFlatTerm decoder ft =
     go (TkInteger n : ts) (ConsumeNegWordCanonical k)
         | n <  0                             = k (unW# (fromIntegral (-1-n))) >>= go ts
     go (TkInt     n : ts) (ConsumeIntCanonical k)     = k (unI# n) >>= go ts
-    go (TkInteger n : ts) (ConsumeInt k)
-        | n <= maxInt                        = k (unI# (fromIntegral n)) >>= go ts
     go (TkInt     n : ts) (ConsumeInt8Canonical k)
         | n >= minInt8 && n <= maxInt8       = k (unI# n) >>= go ts
     go (TkInteger n : ts) (ConsumeInt8Canonical k)

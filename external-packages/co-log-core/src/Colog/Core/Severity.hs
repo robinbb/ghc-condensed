@@ -104,7 +104,6 @@ pattern D <- Debug   where D = Debug
 pattern I <- Info    where I = Info
 pattern W <- Warning where W = Warning
 pattern E <- Error   where E = Error
-{-# COMPLETE D, I, W, E #-}
 
 -- | Filters messages by the given 'Severity'.
 filterBySeverity

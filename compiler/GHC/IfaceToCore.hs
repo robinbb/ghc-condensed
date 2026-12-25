@@ -66,6 +66,7 @@ import GHC.Core.Make
 import GHC.Core.Class
 import GHC.Core.TyCon
 import GHC.Core.ConLike
+import GHC.Core.PatSyn ( PatSynShape(..) )
 import GHC.Core.DataCon
 import GHC.Core.Opt.OccurAnal ( occurAnalyseBndrsAndExpr )
 import GHC.Core.Ppr
@@ -919,7 +920,8 @@ tc_iface_decl _ _ (IfacePatSyn{ ifName = name
                               , ifPatReqCtxt = req_ctxt
                               , ifPatArgs = args
                               , ifPatTy = pat_ty
-                              , ifFieldLabels = field_labels })
+                              , ifFieldLabels = field_labels
+                              , ifPatShape = if_shape })
   = do { traceIf (text "tc_iface_decl" <+> ppr name)
        ; matcher <- tc_pr if_matcher
        ; builder <- traverse tc_pr if_builder
@@ -930,13 +932,22 @@ tc_iface_decl _ _ (IfacePatSyn{ ifName = name
                 ; req_theta  <- tcIfaceCtxt req_ctxt
                 ; pat_ty'     <- tcIfaceType pat_ty
                 ; arg_tys    <- mapM tcIfaceType args
+                ; shape      <- traverse (forkM (text "Shape of" <+> ppr name) . tc_shape) if_shape
                 ; return $ buildPatSyn name is_infix matcher builder
                                        (univ_tvs, req_theta)
                                        (ex_tvs, prov_theta)
-                                       arg_tys pat_ty' field_labels }
+                                       arg_tys pat_ty' field_labels shape }
        ; return $ AConLike . PatSynCon $ patsyn }}}
   where
      mk_doc n = text "Pattern synonym" <+> ppr n
+     tc_shape :: IfacePatShape -> IfL PatSynShape
+     tc_shape (IfPSArg n)         = return (PSArg n)
+     tc_shape IfPSWild            = return PSWild
+     tc_shape (IfPSBang p)        = PSBang <$> tc_shape p
+     tc_shape (IfPSAs n p)        = PSAs n <$> tc_shape p
+     tc_shape (IfPSCon dc tys ps) = PSCon <$> tcIfaceDataCon dc <*> mapM tcIfaceType tys
+                                          <*> mapM tc_shape ps
+     tc_shape (IfPSView n i ty p) = PSView n i <$> tcIfaceType ty <*> tc_shape p
      tc_pr :: (IfExtName, Bool) -> IfL (Name, Type, Bool)
      tc_pr (nm, b) = do { id' <- forkM (ppr nm) (tcIfaceExtId nm)
                         ; return (nm, idType id', b) }

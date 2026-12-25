@@ -183,7 +183,6 @@ instance NFData XXActivationGhc where
   rnf !x = x `seq` ()
 
 
-{-# COMPLETE AlwaysActive, ActiveBefore, ActiveAfter, NeverActive, ActiveFinal #-}
 pattern ActiveFinal :: Activation (GhcPass p)
 pattern ActiveFinal = XActivation XActiveFinal
 

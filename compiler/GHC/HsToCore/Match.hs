@@ -272,7 +272,7 @@ matchView (var :| vars) ty eqns@(eqn1 :| _)
   = do  { -- we could pass in the expr from the PgView,
          -- but this needs to extract the pat anyway
          -- to figure out the type of the fresh variable
-         let (viewExpr, pat) = case firstPat eqn1 of { TcViewPat viewExpr'' pat' -> (viewExpr'', pat'); _ -> panic "matchView: unexpected value" }
+         let (viewExpr, pat) = case firstPat eqn1 of { TcViewPat viewExpr'' pat' -> (viewExpr'', pat') }
          -- do the rest of the compilation
         ; let pat_ty' = hsPatType pat
         ; var' <- newUniqueId (matchId var) (matchIdMult var) pat_ty'
@@ -295,7 +295,6 @@ getCoPat _                   = panic "getCoPat"
 getBangPat (BangPat _ pat  ) = unLoc pat
 getBangPat _                 = panic "getBangPat"
 getViewPat (TcViewPat _ pat) = pat
-getViewPat _                 = panic "getViewPat"
 
 -- | Use this pattern synonym to match on a 'ViewPat'.
 --

@@ -17,6 +17,7 @@ where
 import GHC.Prelude
 
 import GHC.Hs
+import GHC.Hs.Syn.Type ( hsLPatType )
 
 import GHC.Tc.Gen.Pat
 import GHC.Tc.Utils.Env
@@ -35,7 +36,8 @@ import GHC.Tc.Types.ErrCtxt( UserTypeCtxt(..) )
 import GHC.Tc.TyCl.Build
 
 import GHC.Core.Multiplicity
-import GHC.Core.Type ( typeKind, isManyTy, mkTYPEapp, definitelyLiftedType )
+import GHC.Core.Type ( typeKind, isManyTy, mkTYPEapp, definitelyLiftedType
+                     , kindRep_maybe )
 import GHC.Core.TyCo.Subst( extendTvSubstWithClone )
 import GHC.Core.Predicate
 import GHC.Core.TyCo.Tidy
@@ -67,8 +69,8 @@ import GHC.Driver.DynFlags ( getDynFlags, xopt_FieldSelectors )
 import qualified GHC.LanguageExtensions as LangExt
 
 import Data.Maybe( mapMaybe )
-import Control.Monad ( zipWithM )
-import Data.List( partition, mapAccumL )
+import Control.Monad ( zipWithM, guard )
+import Data.List( partition, mapAccumL, elemIndex, sort )
 import Data.List.NonEmpty (NonEmpty, nonEmpty)
 
 {-
@@ -730,6 +732,12 @@ tc_patsyn_finish lname dir is_infix lpat' prag_fn
                                     ex_tvs''   prov_theta''
                                     arg_tys'' pat_ty''
 
+       -- The definition, for the pattern-match checker
+       -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+       ; let shape | null ex_tvs, null prov_theta = patSynShapeOf (unLoc lname) args lpat'
+                   | otherwise                    = Nothing
+       ; traceTc "tc_patsyn_finish shape" (ppr shape)
+
        -- Make the PatSyn itself
        ; let patSyn = mkPatSyn (unLoc lname) is_infix
                         (univ_tvs'', req_theta'')
@@ -738,6 +746,7 @@ tc_patsyn_finish lname dir is_infix lpat' prag_fn
                         pat_ty''
                         matcher builder
                         field_labels
+                        shape
 
        -- Selectors
        ; has_sel <- xopt_FieldSelectors <$> getDynFlags
@@ -791,6 +800,129 @@ We instead perform the final zonk-to-type at the very end, in the call
 to 'GHC.Tc.Zonk.Type.zonkPatSyn' in 'GHC.Tc.Zonk.Type.zonkTopDecls'. In this way,
 pattern synonyms are treated the same as top-level function bindings.
 -}
+
+{-
+************************************************************************
+*                                                                      *
+         The shape of a transparent pattern synonym
+*                                                                      *
+************************************************************************
+-}
+
+-- | The shape of a pattern synonym's definition, given the expressions for
+-- its arguments, or Nothing if the definition is opaque.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+patSynShapeOf :: Name -> [LHsExpr GhcTc] -> LPat GhcTc -> Maybe PatSynShape
+patSynShapeOf name args lpat
+  = do { arg_ids <- mapM (arg_id . unLoc) args
+       ; shape <- go arg_ids (unLoc lpat)
+       ; guard (sort (shape_args shape) == [0 .. length arg_ids - 1])
+       ; return (snd (number 0 shape)) }
+  where
+    -- Number this definition's own views, which 'go' writes with -1
+    number :: Int -> PatSynShape -> (Int, PatSynShape)
+    number n = \case
+      PSView v i ty p
+        | i < 0     -> let (n', p') = number (n + 1) p in (n', PSView v n ty p')
+        | otherwise -> PSView v i ty <$> number n p
+      PSBang p        -> PSBang <$> number n p
+      PSAs a p        -> PSAs a <$> number n p
+      PSCon dc tys ps -> PSCon dc tys <$> mapAccumL number n ps
+      p               -> (n, p)
+
+    arg_id :: HsExpr GhcTc -> Maybe Id
+    arg_id (HsVar _ (L _ v))                     = Just v
+    arg_id (XExpr (WrapExpr w e)) | isIdHsWrapper w = arg_id e
+    arg_id _                                     = Nothing
+
+    -- Every argument occurs exactly once
+    shape_args :: PatSynShape -> [Int]
+    shape_args (PSArg n)       = [n]
+    shape_args PSWild          = []
+    shape_args (PSBang p)      = shape_args p
+    shape_args (PSAs n p)      = n : shape_args p
+    shape_args (PSCon _ _ ps)  = concatMap shape_args ps
+    shape_args (PSView _ _ _ p) = shape_args p
+
+    go :: [Id] -> Pat GhcTc -> Maybe PatSynShape
+    go ids pat = case pat of
+      WildPat _      -> Just PSWild
+      VarPat _ (L _ v)
+        | Just n <- elemIndex v ids -> Just (PSArg n)
+        | otherwise                 -> Just PSWild
+      ParPat _ p     -> go ids (unLoc p)
+      SigPat _ p _   -> go ids (unLoc p)
+      BangPat _ p    -> PSBang <$> go ids (unLoc p)
+      AsPat _ (L _ v) p
+        | Just n <- elemIndex v ids -> PSAs n <$> go ids (unLoc p)
+        | otherwise                 -> go ids (unLoc p)
+      XPat (CoPat w p _)
+        | isIdHsWrapper w                         -> go ids p
+        | WpCast _ <- w                           -> go ids p
+      ViewPat _ _ p
+        -> do { s <- go ids (unLoc p)
+              ; guard (patSynShapeIrrefutable s)
+              ; return (PSView name (-1) (hsLPatType p) s) }
+      TuplePat tys ps boxity
+        | Boxed <- boxity -> con (tupleDataCon Boxed (length ps)) tys (map Just ps)
+        | otherwise -> do { reps <- mapM (kindRep_maybe . typeKind) tys
+                          ; con (tupleDataCon Unboxed (length ps)) (reps ++ tys) (map Just ps) }
+      SumPat tys p alt arity
+        -> do { reps <- mapM (kindRep_maybe . typeKind) tys
+              ; con (sumDataCon alt arity) (reps ++ tys) [Just p] }
+      ListPat elt_ty ps -> foldr (\p rest -> do { rest' <- rest
+                                                 ; p' <- go ids (unLoc p)
+                                                 ; return (PSCon consDataCon [elt_ty] [p', rest']) })
+                                 (Just (PSCon nilDataCon [elt_ty] []))
+                                 ps
+      ConPat { pat_con = L _ cl, pat_args = details
+             , pat_con_ext = ConPatTc { cpt_arg_tys = tys, cpt_tvs = [], cpt_dicts = [] } }
+        -> do { fields <- con_details cl details
+              ; case cl of
+                  RealDataCon dc -> con dc tys fields
+                  PatSynCon ps
+                    | isVanillaPatSyn ps
+                    , Just shape <- patSynShape ps
+                    -> do { args' <- mapM (maybe (Just PSWild) (go ids . unLoc)) fields
+                          ; let subst = zipTvSubst (binderVars (patSynUnivTyVarBinders ps)) tys
+                          ; inline subst args' shape }
+                  _ -> Nothing }
+      _ -> Nothing
+      where
+        con dc tys mb_ps
+          = PSCon dc tys <$> mapM (maybe (Just PSWild) (go ids . unLoc)) mb_ps
+
+    -- The argument patterns of a constructor pattern, by position
+    con_details :: ConLike -> HsConPatDetails GhcTc -> Maybe [Maybe (LPat GhcTc)]
+    con_details cl details = case details of
+      PrefixCon _ ps  -> pad (map Just ps)
+      InfixCon _ p1 p2 -> pad [Just p1, Just p2]
+      RecCon _ (HsRecFields _ fs _)
+        -> do { tagged <- mapM tag fs
+              ; return [ lookup n tagged | n <- [0 .. arity - 1] ] }
+      where
+        arity = conLikeArity cl
+        lbls  = map flSelector (conLikeFieldLabels cl)
+        pad ps | length ps == arity = Just ps
+               | otherwise          = Nothing
+        tag (L _ f) = do { n <- elemIndex (getName (hsRecFieldId f)) lbls
+                         ; return (n, hfbRHS f) }
+
+    -- A nested synonym's shape, its arguments and types instantiated. An
+    -- as-pattern of the nested synonym whose argument is a pattern of its
+    -- own would need both shapes at one place: opaque.
+    inline :: Subst -> [PatSynShape] -> PatSynShape -> Maybe PatSynShape
+    inline subst args' = \case
+      PSArg n        -> Just (args' !! n)
+      PSWild         -> Just PSWild
+      PSBang p       -> PSBang <$> inline subst args' p
+      PSAs n p       -> do { p' <- inline subst args' p
+                           ; case args' !! n of
+                               PSArg m -> Just (PSAs m p')
+                               PSWild  -> Just p'
+                               _       -> Nothing }
+      PSCon dc tys ps -> PSCon dc (substTys subst tys) <$> mapM (inline subst args') ps
+      PSView v i ty p -> PSView v i (substTy subst ty) <$> inline subst args' p
 
 {-
 ************************************************************************

@@ -76,8 +76,6 @@ pattern IOEnv m <- IOEnv' m
   where
     IOEnv m = IOEnv' (oneShot m)
 
-{-# COMPLETE IOEnv #-}
-
 unIOEnv :: IOEnv env a -> (env -> IO a)
 unIOEnv (IOEnv m) = m
 

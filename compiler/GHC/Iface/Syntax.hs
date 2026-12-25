@@ -20,6 +20,7 @@ module GHC.Iface.Syntax (
         IfaceBang(..),
         IfaceSrcBang(..), SrcUnpackedness(..), SrcStrictness(..),
         IfaceAxBranch(..),
+        IfacePatShape(..),
         IfaceTyConParent(..),
         IfaceCompleteMatch(..),
         IfaceLFInfo(..), IfaceTopBndrInfo(..),
@@ -255,7 +256,19 @@ data IfaceDecl
                   ifPatReqCtxt    :: IfaceContext,
                   ifPatArgs       :: [IfaceType],
                   ifPatTy         :: IfaceType,
-                  ifFieldLabels   :: [FieldLabel] }
+                  ifFieldLabels   :: [FieldLabel],
+                  ifPatShape      :: Maybe IfacePatShape }
+                  -- The definition of a transparent pattern synonym
+                  -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+
+-- | 'GHC.Core.PatSyn.PatSynShape' in an interface file
+data IfacePatShape
+  = IfPSArg !Int
+  | IfPSWild
+  | IfPSBang IfacePatShape
+  | IfPSAs !Int IfacePatShape
+  | IfPSCon IfExtName [IfaceType] [IfacePatShape]
+  | IfPSView IfExtName Int IfaceType IfacePatShape
 
 -- See also 'ClassBody'
 data IfaceClassBody
@@ -1982,7 +1995,8 @@ freeNamesIfDecl (IfacePatSyn { ifPatMatcher = (matcher, _)
                              , ifPatReqCtxt = req_ctxt
                              , ifPatArgs = args
                              , ifPatTy = pat_ty
-                             , ifFieldLabels = lbls })
+                             , ifFieldLabels = lbls
+                             , ifPatShape = shape })
   = unitNameSet matcher &&&
     maybe emptyNameSet (unitNameSet . fst) mb_builder &&&
     freeNamesIfVarBndrs univ_bndrs &&&
@@ -1991,7 +2005,18 @@ freeNamesIfDecl (IfacePatSyn { ifPatMatcher = (matcher, _)
     freeNamesIfContext req_ctxt &&&
     fnList freeNamesIfType args &&&
     freeNamesIfType pat_ty &&&
-    mkNameSet (map flSelector lbls)
+    mkNameSet (map flSelector lbls) &&&
+    maybe emptyNameSet freeNamesIfPatShape shape
+
+freeNamesIfPatShape :: IfacePatShape -> NameSet
+freeNamesIfPatShape (IfPSArg _)          = emptyNameSet
+freeNamesIfPatShape IfPSWild             = emptyNameSet
+freeNamesIfPatShape (IfPSBang s)         = freeNamesIfPatShape s
+freeNamesIfPatShape (IfPSAs _ s)         = freeNamesIfPatShape s
+freeNamesIfPatShape (IfPSCon dc tys ss)  =
+  unitNameSet dc &&& fnList freeNamesIfType tys &&& fnList freeNamesIfPatShape ss
+freeNamesIfPatShape (IfPSView n _ ty s)  =
+  unitNameSet n &&& freeNamesIfType ty &&& freeNamesIfPatShape s
 
 freeNamesIfClassBody :: IfaceClassBody -> NameSet
 freeNamesIfClassBody IfAbstractClass
@@ -2357,7 +2382,7 @@ instance Binary IfaceDecl where
         put_ bh a3
         put_ bh a4
 
-    put_ bh (IfacePatSyn a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11) = do
+    put_ bh (IfacePatSyn a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12) = do
         putByte bh 7
         putIfaceTopBndr bh a1
         put_ bh a2
@@ -2370,6 +2395,7 @@ instance Binary IfaceDecl where
         put_ bh a9
         put_ bh a10
         put_ bh a11
+        put_ bh a12
 
     put_ bh (IfaceClass {
                 ifName    = a1,
@@ -2459,7 +2485,8 @@ instance Binary IfaceDecl where
                     a9 <- get bh
                     a10 <- get bh
                     a11 <- get bh
-                    return (IfacePatSyn a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11)
+                    a12 <- get bh
+                    return (IfacePatSyn a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12)
             8 -> do a1 <- getIfaceTopBndr bh
                     a2 <- get bh
                     a3 <- get bh
@@ -2552,6 +2579,23 @@ instance Binary IfaceAT where
         dec  <- get bh
         defs <- get bh
         return (IfaceAT dec defs)
+
+instance Binary IfacePatShape where
+    put_ bh (IfPSArg n)         = putByte bh 0 >> put_ bh n
+    put_ bh IfPSWild            = putByte bh 1
+    put_ bh (IfPSBang p)        = putByte bh 2 >> put_ bh p
+    put_ bh (IfPSCon dc tys ps) = putByte bh 3 >> put_ bh dc >> put_ bh tys >> put_ bh ps
+    put_ bh (IfPSView n i ty p) = putByte bh 4 >> put_ bh n >> put_ bh i >> put_ bh ty >> put_ bh p
+    put_ bh (IfPSAs n p)        = putByte bh 5 >> put_ bh n >> put_ bh p
+    get bh = do
+        h <- getByte bh
+        case h of
+            0 -> IfPSArg <$> get bh
+            1 -> return IfPSWild
+            2 -> IfPSBang <$> get bh
+            3 -> IfPSCon <$> get bh <*> get bh <*> get bh
+            4 -> IfPSView <$> get bh <*> get bh <*> get bh <*> get bh
+            _ -> IfPSAs <$> get bh <*> get bh
 
 instance Binary IfaceAxBranch where
     put_ bh (IfaceAxBranch a1 a2 a3 a4 a5 a6 a7) = do
@@ -3135,9 +3179,17 @@ instance NFData IfaceDecl where
       rnf role `seq`
       rnf ax
 
-    IfacePatSyn f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 ->
+    IfacePatSyn f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 ->
       rnf f1 `seq` rnf f2 `seq` rnf f3 `seq` rnf f4 `seq` rnf f5 `seq` rnf f6 `seq`
-      rnf f7 `seq` rnf f8 `seq` rnf f9 `seq` rnf f10 `seq` rnf f11 `seq` ()
+      rnf f7 `seq` rnf f8 `seq` rnf f9 `seq` rnf f10 `seq` rnf f11 `seq` rnf f12 `seq` ()
+
+instance NFData IfacePatShape where
+  rnf (IfPSArg n)         = rnf n
+  rnf IfPSWild            = ()
+  rnf (IfPSBang p)        = rnf p
+  rnf (IfPSAs n p)        = rnf n `seq` rnf p
+  rnf (IfPSCon dc tys ps) = rnf dc `seq` rnf tys `seq` rnf ps
+  rnf (IfPSView n i ty p) = rnf n `seq` rnf i `seq` rnf ty `seq` rnf p
 
 instance NFData IfaceAxBranch where
   rnf (IfaceAxBranch f1 f2 f3 f4 f5 f6 f7) =

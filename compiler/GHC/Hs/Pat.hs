@@ -743,8 +743,11 @@ The (Irref-ConLike) condition can be stated as follows:
 
   Irref-DataCon: a DataCon is irrefutable iff it is the only constructor of its
                  parent type constructor.
-  Irref-PatSyn:  a PatSyn is irrefutable iff there is a COMPLETE pragma
-                 containing this PatSyn as its sole member.
+  Irref-PatSyn:  a PatSyn is irrefutable iff it is transparent and every data
+                 constructor of its definition is irrefutable, or there
+                 is a COMPLETE pragma containing this PatSyn as its sole
+                 member. See Note [Transparent pattern synonyms] in
+                 GHC.Core.PatSyn.
 
 To understand this, let's consider some simple examples:
 

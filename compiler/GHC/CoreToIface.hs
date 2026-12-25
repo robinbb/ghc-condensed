@@ -431,6 +431,7 @@ patSynToIfaceDecl ps
                 , ifPatArgs       = map (tidyToIfaceType env2 . scaledThing) args
                 , ifPatTy         = tidyToIfaceType env2 rhs_ty
                 , ifFieldLabels   = (patSynFieldLabels ps)
+                , ifPatShape      = fmap to_if_shape (patSynShape ps)
                 }
   where
     (_univ_tvs, req_theta, _ex_tvs, prov_theta, args, rhs_ty) = patSynSig ps
@@ -439,6 +440,13 @@ patSynToIfaceDecl ps
     (env1, univ_bndrs') = tidyForAllTyBinders emptyTidyEnv univ_bndrs
     (env2, ex_bndrs')   = tidyForAllTyBinders env1 ex_bndrs
     to_if_pr (name, _type, needs_dummy) = (name, needs_dummy)
+    to_if_shape (PSArg n)         = IfPSArg n
+    to_if_shape PSWild            = IfPSWild
+    to_if_shape (PSBang p)        = IfPSBang (to_if_shape p)
+    to_if_shape (PSAs n p)        = IfPSAs n (to_if_shape p)
+    to_if_shape (PSCon dc tys subs) = IfPSCon (getName dc) (map (tidyToIfaceType env2) tys)
+                                              (map to_if_shape subs)
+    to_if_shape (PSView n i ty p)   = IfPSView n i (tidyToIfaceType env2 ty) (to_if_shape p)
 
 {-
 ************************************************************************

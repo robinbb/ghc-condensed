@@ -11,7 +11,5 @@ data Foo a where
 pattern MyFoo2 :: (a ~ Int) => Int -> Foo a
 pattern MyFoo2 i = Foo2 i
 
-{-# COMPLETE Foo1, MyFoo2 #-}
-
 f :: Foo a -> a
 f (Foo1 x) = x

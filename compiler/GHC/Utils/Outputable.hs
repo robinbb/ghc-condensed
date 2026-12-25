@@ -381,7 +381,6 @@ code (either C or assembly), or generating interface files.
 newtype SDoc = SDoc' (SDocContext -> Doc)
 
 -- See Note [The one-shot state monad trick] in GHC.Utils.Monad
-{-# COMPLETE SDoc #-}
 pattern SDoc :: (SDocContext -> Doc) -> SDoc
 pattern SDoc m <- SDoc' m
   where
@@ -1843,13 +1842,11 @@ newtype HDoc = HDoc' { runHDoc :: SDocContext -> BufHandle -> IO () }
 pattern HLine :: (SDocContext -> BufHandle -> IO ()) -> HLine
 pattern HLine f <- HLine' f
   where HLine f = HLine' (oneShot (\ctx -> oneShot (\h -> f ctx h)))
-{-# COMPLETE HLine #-}
 
 -- See Note [The one-shot state monad trick] in GHC.Utils.Monad
 pattern HDoc :: (SDocContext -> BufHandle -> IO ()) -> HDoc
 pattern HDoc f <- HDoc' f
   where HDoc f = HDoc' (oneShot (\ctx -> oneShot (\h -> f ctx h)))
-{-# COMPLETE HDoc #-}
 
 bPutHDoc :: BufHandle -> SDocContext -> HDoc -> IO ()
 bPutHDoc h ctx (HDoc f) = assert (codeStyle (sdocStyle ctx)) (f ctx h)

@@ -385,7 +385,8 @@ that can fail is an error too (see :ref:`incomplete record updates
 <incomplete-record-updates>`). A match that is complete only by an
 invariant the compiler cannot see gets a final alternative that calls
 ``error``, or a ``COMPLETE`` pragma (see :ref:`complete-pragma`) when
-pattern synonyms cover the type; a pattern binding or a lambda whose
+opaque pattern synonyms cover the type (the checker sees through a
+transparent synonym, which needs none); a pattern binding or a lambda whose
 pattern can fail is written as a ``case`` with such an alternative: ::
 
     k = case f y of { Just k -> k; _ -> error "no k" }
@@ -528,8 +529,8 @@ compile: ::
     f foo = foo { x = 6 }
 
 An update after a match that rules the other constructors out is accepted,
-as is one through a pattern synonym that a ``COMPLETE`` pragma (see
-:ref:`complete-pragma`) says covers the type: ::
+as is one through pattern synonyms that cover the type, transparent ones
+or ones a ``COMPLETE`` pragma (see :ref:`complete-pragma`) names: ::
 
     f :: Foo -> Foo
     f foo@Foo{} = foo { x = 6 }

@@ -164,8 +164,6 @@ pattern Range x y <- MkRange x y
   where
     Range x y = mkRange x y
 
-{-# COMPLETE Range #-}
-
 mkRange :: Maybe Integer -> Maybe Integer -> Range
 mkRange = \cases
 #if defined(DEBUG)

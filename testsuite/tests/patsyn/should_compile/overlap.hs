@@ -3,9 +3,7 @@
 
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
-import Prelude (error)
 
 pattern P = ()
 
 test P = ()
-test _ = error "test: unexpected argument"

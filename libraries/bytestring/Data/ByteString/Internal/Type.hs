@@ -301,7 +301,6 @@ type StrictByteString = ByteString
 pattern PS :: ForeignPtr Word8 -> Int -> Int -> ByteString
 pattern PS fp zero len <- BS fp ((0,) -> (zero, len)) where
   PS fp o len = BS (plusForeignPtr fp o) len
-{-# COMPLETE PS #-}
 
 instance Eq  ByteString where
     (==)    = eq

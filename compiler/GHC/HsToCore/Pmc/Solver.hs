@@ -25,7 +25,7 @@ module GHC.HsToCore.Pmc.Solver (
         addPhiCtNablas,
         addPhiCtsNablas,
 
-        isInhabited,
+        isInhabited, inhabitationTestAll,
         generateInhabitingPatterns, GenerateInhabitingPatternsMode(..)
 
     ) where
@@ -33,7 +33,7 @@ module GHC.HsToCore.Pmc.Solver (
 import GHC.Prelude
 
 import GHC.HsToCore.Pmc.Types
-import GHC.HsToCore.Pmc.Utils (tracePm, traceWhenFailPm, mkPmId)
+import GHC.HsToCore.Pmc.Utils (tracePm, traceWhenFailPm, mkPmId, patSynViewExpr)
 import GHC.HsToCore.Types (DsGblEnv(..))
 
 import GHC.Driver.DynFlags
@@ -59,7 +59,8 @@ import GHC.Types.Unique.Supply
 import GHC.Tc.Utils.Monad   (getGblEnv)
 
 import GHC.Core
-import GHC.Core.FVs         (exprFreeVars)
+import GHC.Core.FVs         (exprFreeVars, exprFreeVarsList)
+import GHC.Core.Subst       (substExpr, extendIdSubstList)
 import GHC.Core.TyCo.Compare( eqType )
 import GHC.Core.Map.Expr
 import GHC.Core.Predicate (typeDeterminesValue, mkNomEqPred)
@@ -89,7 +90,7 @@ import GHC.Tc.Instance.Family
 import GHC.Core.FamInstEnv
 
 import Control.Applicative ((<|>))
-import Control.Monad (foldM, forM, guard, mzero, when, filterM)
+import Control.Monad (foldM, forM, guard, mzero, when, filterM, zipWithM)
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.State.Strict
 import Data.Coerce
@@ -783,7 +784,9 @@ addConCt nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_facts=env } } x alt tvs args =
       -- We must unify existentially bound ty vars and arguments!
       let ty_cts = equateTys (map mkTyVarTy tvs) (map mkTyVarTy other_tvs)
       nabla' <- MaybeT $ addPhiCts nabla (listToBag ty_cts)
-      let add_var_ct nabla'' (a, b) = addVarCt nabla'' a b
+      -- The earlier arguments stay the representatives, which the keys of
+      -- 'representCoreExpr' may mention
+      let add_var_ct nabla'' (a, b) = addVarCt nabla'' b a
       foldlM add_var_ct nabla' $ zipEqual args other_args
     Nothing -> do
       let pos' = PACA alt tvs args : pos
@@ -967,7 +970,7 @@ modifyT f = StateT $ fmap ((,) ()) . f
 -- equivalent to @e'@) we encountered earlier, or a fresh identifier if
 -- there weren't any such constraints.
 representCoreExpr :: Nabla -> CoreExpr -> DsM (Id, Nabla)
-representCoreExpr nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_reps = reps } } e
+representCoreExpr nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_facts = env, ts_reps = reps } } e
   | Just rep <- lookupCoreMap reps key = pure (rep, nabla)
   | otherwise = do
       rep <- mkPmId (exprType e)
@@ -975,9 +978,25 @@ representCoreExpr nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_reps = reps } } e
       let nabla' = nabla{ nabla_tm_st = ts{ ts_reps = reps' } }
       pure (rep, nabla')
   where
-    key = makeDictsCoherent e
+    key = makeDictsCoherent (representVars e)
       -- Use a key in which dictionaries for the same type become equal.
       -- See Note [Unique dictionaries in the TmOracle CoreMap]
+
+    -- Each variable becomes the representative of its class, so that the
+    -- expression one clause applies to a constructor's field and the one a
+    -- later clause applies to the field of the same constructor matched
+    -- again are the same key: 'addConCt' keeps the earlier field the
+    -- representative. See Note [Transparent pattern synonyms] in
+    -- GHC.Core.PatSyn
+    representVars ex
+      | null reprs = ex
+      | otherwise  = substExpr subst ex
+      where
+        fvs   = exprFreeVarsList ex
+        reprs = [ (v, r) | v <- fvs, isId v
+                         , let r = fst (lookupReprAndEntryUSDFM env v), r /= v ]
+        subst = extendIdSubstList (mkEmptySubst (mkInScopeSetList (fvs ++ map snd reprs)))
+                                  [ (v, Var r) | (v, r) <- reprs ]
 
 -- | Change out 'Id's which are uniquely determined by their type to a
 -- common value, so that different names for dictionaries of the same type
@@ -1374,6 +1393,20 @@ varNeedsTesting old_ty_st MkNabla{nabla_ty_st=new_ty_st} vi = do
     then pure False
     else pure True
 
+-- | Tests every variable of the 'Nabla', not only the dirty ones, before an
+-- uncovered model is reported. A variable with a constructor is tested again
+-- only when it is dirty, but a COMPLETE set naming a transparent pattern
+-- synonym beside an opaque one can be covered by a later fact about one of
+-- its fields: after @y :<| ys@ and then @Empty@ (@Seq EmptyT@), the field of
+-- @Seq@ is not @EmptyT@, which refutes @Empty@ and so the set
+-- @{(:<|), Empty}@ of the value, which is no longer dirty.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+inhabitationTestAll :: Nabla -> DsM (Maybe Nabla)
+inhabitationTestAll nabla@MkNabla{ nabla_tm_st = ts } = runMaybeT $ do
+  let nabla_not_dirty = nabla{ nabla_tm_st = ts{ ts_dirty = emptyDVarSet } }
+  ts' <- traverseAll (instantiate initFuel nabla_not_dirty) ts
+  pure nabla{ nabla_tm_st = ts'{ ts_dirty = emptyDVarSet } }
+
 -- | Returns (Just vi) if at least one member of each ConLike in the COMPLETE
 -- set satisfies the oracle
 --
@@ -1552,6 +1585,21 @@ instCon fuel nabla@MkNabla{nabla_ty_st = ty_st} x con = {-# SCC "instCon" #-} Ma
   norm_match_ty <- normaliseSourceTypeWHNF ty_st match_ty
   mb_sigma_univ <- matchConLikeResTy env ty_st norm_match_ty con
   case mb_sigma_univ of
+    -- A transparent synonym: instantiate x to its shape instead.
+    -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+    Just sigma_univ
+      | PatSynCon ps <- con
+      , Just shape <- patSynShape ps
+      -> do
+        cts <- patSynShapeCts sigma_univ x shape
+        tracePm (hdr "(shape)") (ppr shape $$ ppr cts)
+        runMaybeT $ do
+          nabla1 <- traceWhenFailPm (hdr "(shape unsatisfiable) }") (ppr cts) $
+                    foldlM addPhiTmCt nabla cts
+          nabla2 <- traceWhenFailPm (hdr "(inh test failed) }") (ppr nabla1) $
+                    inhabitationTest fuel (nabla_ty_st nabla) nabla1
+          lift $ tracePm (hdr "(inh test succeeded) }") (ppr nabla2)
+          pure nabla2
     Just sigma_univ -> do
       let (_univ_tvs, ex_tvs, eq_spec, thetas, _req_theta, field_tys, _con_res_ty)
             = conLikeFullSig con
@@ -1604,6 +1652,27 @@ instCon fuel nabla@MkNabla{nabla_ty_st = ty_st} x con = {-# SCC "instCon" #-} Ma
       tracePm (hdr "(match_ty not instance of res_ty) }") empty
       pure (Just nabla) -- Matching against match_ty failed. Inhabited!
                         -- See Note [Instantiating a ConLike].
+
+-- | The constraints that instantiate a variable to the shape of a
+-- transparent pattern synonym, given the substitution for its universal
+-- type variables.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+patSynShapeCts :: Subst -> Id -> PatSynShape -> DsM [PhiCt]
+patSynShapeCts subst = go
+  where
+    go _ (PSArg _)  = pure []
+    go _ PSWild     = pure []
+    go y (PSBang p) = (PhiNotBotCt y :) <$> go y p
+    go y (PSAs _ p) = go y p
+    go y (PSCon dc tys ps) = do
+      let arg_tys = map scaledThing (dataConInstOrigArgTys dc (substTys subst tys))
+      zs <- mapM mkPmId arg_tys
+      cts <- zipWithM go zs ps
+      pure (PhiConCt y (PmAltConLike (RealDataCon dc)) [] [] zs : concat cts)
+    go y (PSView v i ty p) = do
+      let ty' = substTy subst ty
+      z <- mkPmId ty'
+      (PhiCoreCt z (patSynViewExpr v i ty' y) :) <$> go z p
 
 -- | @matchConLikeResTy _ _ ty K@ tries to match @ty@ against the result
 -- type of @K@, @res_ty@. It returns a substitution @s@ for @K@'s universal

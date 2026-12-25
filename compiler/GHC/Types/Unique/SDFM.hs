@@ -7,7 +7,7 @@ module GHC.Types.Unique.SDFM (
         UniqSDFM,
 
         emptyUSDFM,
-        lookupUSDFM,
+        lookupUSDFM, lookupReprAndEntryUSDFM,
         equateUSDFM, addToUSDFM,
         traverseUSDFM
     ) where

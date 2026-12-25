@@ -481,7 +481,6 @@ data MessageClass
 {-# WARNING in "x-InternalMCDiagnostic" InternalMCDiagnostic
     "This is an internal constructor.  Use `MCDiagnostic` or `GHC.Driver.Errors.printMessages` instead." #-}
 
-{-# COMPLETE MCOutput, MCFatal, MCInteractive, MCDump, MCInfo, MCDiagnostic #-}
 pattern MCDiagnostic :: Severity -> ResolvedDiagnosticReason -> Maybe DiagnosticCode -> MessageClass
 pattern MCDiagnostic severity reason code <- InternalMCDiagnostic severity reason code
 

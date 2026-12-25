@@ -6,7 +6,6 @@ type family T
 
 pattern P :: T
 pattern P <- _
-{-# COMPLETE P #-}
 
 data U = U
 type instance T = U

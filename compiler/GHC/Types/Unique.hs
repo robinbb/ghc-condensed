@@ -181,6 +181,7 @@ data UniqueTag
   | UniqueRenamerTag
   | VarNSTag
   | VirtualRegTag
+  | PmViewTag
   | NullTag
   deriving (Eq, Show, Enum, Bounded)
 
@@ -233,6 +234,7 @@ uniqueTag UnboxedTupleTyConTag = '5'
 uniqueTag UniqueRenamerTag     = 'Q'
 uniqueTag VarNSTag             = 'V'
 uniqueTag VirtualRegTag        = 'H'
+uniqueTag PmViewTag            = 'w'
 uniqueTag NullTag              = chr 0
 {-# INLINE uniqueTag #-}
 
@@ -259,6 +261,7 @@ charToUniqueTag 'E' = PseudoTag
 charToUniqueTag 'f' = FldNSTag
 charToUniqueTag 'g' = StgPTag
 charToUniqueTag 'H' = VirtualRegTag
+charToUniqueTag 'w' = PmViewTag
 charToUniqueTag 'i' = IfaceTag
 charToUniqueTag 'I' = BcoTag
 charToUniqueTag 'j' = CTupleSelTag

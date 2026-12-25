@@ -644,6 +644,7 @@ rnIfaceDecl = \case
     , ifPatTy        = pat_ty0
     , ifPatIsInfix   = is_infix
     , ifFieldLabels  = field_labels
+    , ifPatShape     = pat_shape0
     } -> do
     let rnPat (n, b) = (,) <$> rnIfaceGlobal n <*> pure b
     name           <- rnIfaceGlobal name0
@@ -655,6 +656,7 @@ rnIfaceDecl = \case
     pat_req_ctxt   <- mapM rnIfaceType pat_req_ctxt0
     pat_args       <- mapM rnIfaceType pat_args0
     pat_ty         <- rnIfaceType pat_ty0
+    pat_shape      <- T.traverse rnIfacePatShape pat_shape0
     return $
       IfacePatSyn  -- See Note [Prefer explicit record construction]
         { ifName         = name
@@ -668,6 +670,7 @@ rnIfaceDecl = \case
         , ifPatTy        = pat_ty
         , ifPatIsInfix   = is_infix
         , ifFieldLabels  = field_labels
+        , ifPatShape     = pat_shape
         }
 
 rnIfaceClassBody :: Rename IfaceClassBody
@@ -764,6 +767,16 @@ rnIfaceConDecl
         , ifConInfix         = con_infix
         , ifConSrcStricts    = con_src_stricts
         }
+
+rnIfacePatShape :: Rename IfacePatShape
+rnIfacePatShape (IfPSArg n)         = pure (IfPSArg n)
+rnIfacePatShape IfPSWild            = pure IfPSWild
+rnIfacePatShape (IfPSBang p)        = IfPSBang <$> rnIfacePatShape p
+rnIfacePatShape (IfPSAs n p)        = IfPSAs n <$> rnIfacePatShape p
+rnIfacePatShape (IfPSCon dc tys ps) =
+    IfPSCon <$> rnIfaceGlobal dc <*> mapM rnIfaceType tys <*> mapM rnIfacePatShape ps
+rnIfacePatShape (IfPSView n i ty p) =
+    IfPSView <$> rnIfaceGlobal n <*> pure i <*> rnIfaceType ty <*> rnIfacePatShape p
 
 rnIfaceClassOp :: Rename IfaceClassOp
 rnIfaceClassOp (IfaceClassOp n ty dm) =

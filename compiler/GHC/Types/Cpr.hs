@@ -46,7 +46,6 @@ pattern ConCpr t cs <- ConCpr_ t cs where
   ConCpr t cs
     | all (== TopCpr) cs = FlatConCpr t
     | otherwise          = ConCpr_ t cs
-{-# COMPLETE BotCpr, TopCpr, FlatConCpr, ConCpr #-}
 
 viewConTag :: Cpr -> Maybe ConTag
 viewConTag (FlatConCpr t) = Just t

@@ -415,7 +415,6 @@ pattern RunAsm :: (Bool -> LabelEnv -> RunAsmReader -> AsmState -> IO (AsmState,
 pattern RunAsm m <- RunAsm' m
   where
     RunAsm m = RunAsm' (oneShot $ \a -> oneShot $ \b -> oneShot $ \c -> oneShot $ \d -> m a b c d)
-{-# COMPLETE RunAsm #-}
 
 instance Functor RunAsm where
   fmap f (RunAsm x) = RunAsm (\a b c !s -> fmap (fmap f) (x a b c s))
@@ -566,7 +565,6 @@ pattern InspectAsm :: (InspectEnv -> InspectState -> (# InspectState, a #))
 pattern InspectAsm m <- InspectAsm' m
   where
     InspectAsm m = InspectAsm' (oneShot $ \a -> oneShot $ \b -> m a b)
-{-# COMPLETE InspectAsm #-}
 
 instance Functor InspectAsm where
   fmap f (InspectAsm k) = InspectAsm $ \a b -> case k a b of

@@ -92,7 +92,6 @@ pattern Chunk :: S.StrictByteString -> ByteString -> ByteString
 pattern Chunk c cs <- Chunk_ c cs where
   Chunk c@(S.BS _ len) cs = assert (len > 0) Chunk_ c cs
 
-{-# COMPLETE Empty, Chunk #-}
 #endif
 
 deriving instance TH.Lift ByteString

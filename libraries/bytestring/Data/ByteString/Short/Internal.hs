@@ -268,7 +268,6 @@ newtype ShortByteString =
 -- but now it is a bundled pattern synonym, provided as a compatibility shim.
 pattern SBS :: ByteArray# -> ShortByteString
 pattern SBS x = ShortByteString (ByteArray x)
-{-# COMPLETE SBS #-}
 
 -- | Lexicographic order.
 instance Ord ShortByteString where

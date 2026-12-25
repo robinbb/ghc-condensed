@@ -133,8 +133,6 @@ pattern YearQuarter y qy <-
     where
         YearQuarter y qy = MkQuarter $ (y * 4) + toInteger (pred $ fromEnum qy)
 
-{-# COMPLETE YearQuarter #-}
-
 -- | The 'QuarterOfYear' this 'MonthOfYear' is in.
 monthOfYearQuarter :: MonthOfYear -> QuarterOfYear
 monthOfYearQuarter my | my <= 3 = Q1
@@ -159,5 +157,3 @@ pattern QuarterDay q dq <-
     (periodFromDay -> (q, dq))
     where
         QuarterDay = periodToDayClip
-
-{-# COMPLETE QuarterDay #-}

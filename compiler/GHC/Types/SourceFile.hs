@@ -65,7 +65,6 @@ data HscSource
    | HsBootOrSig !HsBootOrSig
    deriving (Eq, Ord, Show)
 
-{-# COMPLETE HsSrcFile, HsBootFile, HsigFile #-}
 pattern HsBootFile, HsigFile :: HscSource
 pattern HsBootFile = HsBootOrSig HsBoot
 pattern HsigFile   = HsBootOrSig Hsig

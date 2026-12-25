@@ -17,5 +17,3 @@ foo :: Identity Char
 foo = do
   U <- return ()
   return 'c'
-
-{-# COMPLETE U #-}

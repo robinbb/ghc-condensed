@@ -206,10 +206,11 @@ buildPatSyn :: Name -> Bool
             -> Type                         -- ^ Result type
             -> [FieldLabel]                 -- ^ Field labels for
                                             --   a record pattern synonym
+            -> Maybe PatSynShape            -- ^ The definition, if transparent
             -> PatSyn
 buildPatSyn src_name declared_infix matcher@(_, matcher_ty,_) builder
             (univ_tvs, req_theta) (ex_tvs, prov_theta) arg_tys
-            pat_ty field_labels
+            pat_ty field_labels shape
   = -- The assertion checks that the matcher is
     -- compatible with the pattern synonym
     assertPpr (and [ univ_tvs `equalLength` univ_tvs1
@@ -228,7 +229,7 @@ buildPatSyn src_name declared_infix matcher@(_, matcher_ty,_) builder
     mkPatSyn src_name declared_infix
              (univ_tvs, req_theta) (ex_tvs, prov_theta)
              arg_tys pat_ty
-             matcher builder field_labels
+             matcher builder field_labels shape
   where
     (univ_tvs1, req_theta1, tau) = case tcSplitSigmaTy $ matcher_ty of { ((_:_:univ_tvs1'), req_theta1', tau') -> (univ_tvs1', req_theta1', tau'); _ -> panic "buildPatSyn: unexpected value" }
     (pat_ty1, cont_sigma) = case tcSplitFunTys tau of { ([pat_ty1', cont_sigma', _], _) -> (pat_ty1', cont_sigma'); _ -> panic "buildPatSyn: unexpected value" }

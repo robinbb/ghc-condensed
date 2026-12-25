@@ -1170,7 +1170,6 @@ However, with the pragma, the correct core is generated:
 {-# INLINE mi_decl_warn_fn #-}
 {-# INLINE mi_export_warn_fn #-}
 {-# INLINE ModIface #-}
-{-# COMPLETE ModIface #-}
 
 pattern ModIface ::
   IfaceModInfo

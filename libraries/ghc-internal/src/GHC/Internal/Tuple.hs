@@ -98,7 +98,6 @@ data Solo a = MkSolo a
 {-# DEPRECATED data Solo "The Solo constructor has been renamed to MkSolo to avoid punning." #-}
 pattern Solo :: a -> Solo a
 pattern Solo x = MkSolo x
-{-# COMPLETE Solo #-}
 
 -- | Extract the value from a 'Solo'. Very often, values should be extracted
 -- directly using pattern matching, to control just what gets evaluated when.

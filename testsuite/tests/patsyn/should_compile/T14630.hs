@@ -9,8 +9,6 @@ import Prelude (Num((+)))
 pattern Tuple :: a -> b -> (a, b)
 pattern Tuple{x, y} = (x, y)
 
-{-# COMPLETE Tuple #-}
-
 f :: (a, b) -> a
 f Tuple{x} = x
 

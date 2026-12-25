@@ -189,7 +189,6 @@ data ErrorCall = ErrorCall String
 pattern ErrorCallWithLocation :: String -> String -> ErrorCall
 pattern ErrorCallWithLocation err loc <- ErrorCall ((\err -> (err, error "ErrorCallWithLocation has been deprecated in favour of ErrorCall (which does not have a location). Backtraces are now handled by the backtrace exception mechanisms exclusively.")) -> (err, loc))
   where ErrorCallWithLocation err _ = ErrorCall err
-{-# COMPLETE ErrorCallWithLocation #-}
 
 -- | @since base-4.0.0.0
 instance Exception ErrorCall

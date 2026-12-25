@@ -9,6 +9,7 @@
 module GHC.Core.PatSyn (
         -- * Main data types
         PatSyn(..), PatSynMatcher, PatSynBuilder, mkPatSyn,
+        PatSynShape(..),
 
         -- ** Type deconstruction
         patSynName, patSynArity, patSynVisArity,
@@ -20,12 +21,15 @@ module GHC.Core.PatSyn (
         patSynSig, patSynSigBndr,
         patSynInstArgTys, patSynInstResTy, patSynFieldLabels,
         patSynFieldType,
+        patSynShape, patSynShapeIrrefutable,
 
         pprPatSynType
     ) where
 
 import GHC.Prelude
 
+import GHC.Core.DataCon ( DataCon, dataConTyCon )
+import GHC.Core.TyCon ( tyConDataCons )
 import GHC.Core.Type
 import GHC.Core.TyCo.Ppr
 import GHC.Types.Name
@@ -89,8 +93,29 @@ data PatSyn
         -- See Note [Matchers and builders for pattern synonyms]
         -- See Note [Keep Ids out of PatSyn]
         psMatcher     :: PatSynMatcher,
-        psBuilder     :: PatSynBuilder
+        psBuilder     :: PatSynBuilder,
+
+        -- The definition, for a transparent pattern synonym
+        -- See Note [Transparent pattern synonyms]
+        psShape       :: Maybe PatSynShape
   }
+
+-- | The definition of a transparent pattern synonym, in terms of data
+-- constructors. The types mention only 'psUnivTyVars'.
+-- See Note [Transparent pattern synonyms]
+data PatSynShape
+  = PSArg !Int                          -- ^ The synonym's n-th argument
+  | PSWild                              -- ^ Matches anything
+  | PSBang PatSynShape                  -- ^ A bang pattern
+  | PSAs !Int PatSynShape               -- ^ The n-th argument, an as-pattern
+                                        --   whose pattern this matches too
+  | PSCon DataCon [Type] [PatSynShape]  -- ^ A data constructor at its
+                                        --   universal type arguments
+  | PSView Name Int Type PatSynShape   -- ^ A view pattern whose pattern
+                                        --   cannot fail, matched against
+                                        --   the view's result of this
+                                        --   type; the n-th view of the
+                                        --   synonym of that name
 
 type PatSynMatcher = (Name, Type, Bool)
      -- Matcher function.
@@ -118,6 +143,80 @@ type PatSynBuilder = Maybe (Name, Type, Bool)
      --  forall univ_tvs, ex_tvs. (req_theta, prov_theta)
      --                       =>  arg_tys -> res_ty
      -- See Note [Builder for pattern synonyms with unboxed type]
+
+{- Note [Transparent pattern synonyms]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A pattern synonym is transparent when its definition is made of data
+constructors, variables, wildcards, bangs, as-patterns, tuples, lists and
+view patterns that cannot fail, the data constructors binding no
+existential type variable and no constraint, and the synonym itself has
+neither:
+
+    pattern Specified = Invisible SpecifiedSpec
+    pattern P x y    <- Just (x, !y)
+    pattern YMD y m d <- (toGregorian -> (y, m, d))
+
+Its 'psShape' records that definition, with every nested transparent
+synonym expanded, the synonym's arguments as 'PSArg', the other variables
+as 'PSWild' and an as-pattern binding an argument as 'PSAs'. A view pattern
+@(f -> p)@ is 'PSView' when the shape of @p@ is irrefutable: it matches
+every value. The checker does not know @f@: it matches @p@ against a
+variable bound to @view_k y@, where @view_k@ is a stand-in for the view,
+keyed by the synonym that wrote it and the view's position in its
+definition ('GHC.HsToCore.Pmc.Utils.patSynViewExpr'). So the results of one
+view on one value are the same variable, which the checker's CSE of
+let-bound expressions sees, and the argument patterns of several
+occurrences constrain that one variable:
+
+    pattern CyclicSCC xs <- NECyclicSCC (NE.toList -> xs)
+    f (CyclicSCC [])     = ..
+    f (CyclicSCC (_:_))  = ..   -- covers every NECyclicSCC
+
+Each occurrence matches NECyclicSCC with a field variable of its own, which
+the solver equates with the earlier one afterwards. 'addConCt' keeps the
+earlier field the representative, and 'representCoreExpr' (both in
+GHC.HsToCore.Pmc.Solver) keys an expression by the representatives of its
+variables, so the second @view_k y@ finds the first.
+
+A view pattern that can fail, a literal, a lazy pattern, an or-pattern or
+an existential anywhere in the definition makes the synonym opaque, and its
+'psShape' Nothing: a view that can fail would be instantiated as a match
+that always might succeed, and no COMPLETE set naming it could be covered.
+A cast in the definition (a constructor pattern at a type family's type)
+is dropped, the cast being a nominal equality.
+
+The pattern-match checker sees through a transparent synonym, so that a
+match on transparent synonyms needs no COMPLETE pragma:
+
+  * GHC.HsToCore.Pmc.Desugar desugars an occurrence @P p1 .. pn@ into the
+    guards of its shape, then matches each @pi@ against the variable the
+    shape binds for argument @i@. The checker then reasons about data
+    constructors, which are exhaustive or redundant by themselves.
+
+  * A COMPLETE set may still name a transparent synonym beside an opaque
+    one (@{-# COMPLETE Empty, (:<|) #-}@ in Data.Sequence). Since the
+    desugarer never produces a constraint @x ~ P@ or @x /~ P@ for a
+    transparent @P@, 'GHC.HsToCore.Pmc.Solver.instCon' instantiates @x@ to
+    the shape of @P@ instead, which the earlier clauses may refute. A later
+    fact about a field can refute it after @x@ was last tested, so every
+    variable is tested again before an uncovered model is reported
+    ('GHC.HsToCore.Pmc.Solver.inhabitationTestAll').
+
+  * A transparent synonym is irrefutable when every data constructor of its
+    shape is the only constructor of its type ('patSynShapeIrrefutable'),
+    which 'GHC.Rename.Env.irrefutableConLikeTc' uses, and the renamer's
+    'GHC.Rename.Env.irrefutableConLikeRn' through the synonym's GREInfo,
+    judged from the parsed definition for a synonym of the module being
+    renamed ('GHC.Rename.Module.irrefutablePatSynDef').
+
+A missing pattern is reported in terms of data constructors, since the
+checker never sees the synonym itself.
+
+The shape is computed from the typechecked definition in
+GHC.Tc.TyCl.PatSyn, zonked with the rest of the synonym in
+'GHC.Tc.Zonk.Type.zonkPatSyn', and stored in the interface file
+('IfacePatSyn'), a view's key as a free name of the declaration.
+-}
 
 {- Note [Pattern synonym signature contexts]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -361,6 +460,14 @@ instance OutputableBndr PatSyn where
     pprInfixOcc = pprInfixName . getName
     pprPrefixOcc = pprPrefixName . getName
 
+instance Outputable PatSynShape where
+    ppr (PSArg n)       = char '$' <> int n
+    ppr PSWild          = char '_'
+    ppr (PSBang s)      = char '!' <> ppr s
+    ppr (PSAs n s)      = char '$' <> int n <> char '@' <> ppr s
+    ppr (PSCon dc tys ss) = parens (sep (ppr dc : map pprParendType tys ++ map ppr ss))
+    ppr (PSView n i ty s) = parens (text "view" <+> ppr n <+> int i <+> arrow <+> ppr s <+> dcolon <+> ppr ty)
+
 instance Data.Data PatSyn where
     -- don't traverse?
     toConstr _   = abstractConstr "PatSyn"
@@ -388,6 +495,7 @@ mkPatSyn :: Name
          -> PatSynBuilder        -- ^ Builder
          -> [FieldLabel]         -- ^ Names of fields for
                                  --   a record pattern synonym
+         -> Maybe PatSynShape    -- ^ The definition, if transparent
          -> PatSyn
  -- NB: The univ and ex vars are both in PiTyVarBinder form and TyVar form for
  -- convenience. All the TyBinders should be Named!
@@ -396,7 +504,7 @@ mkPatSyn name declared_infix
          (ex_tvs, prov_theta)
          orig_args
          orig_res_ty
-         matcher builder field_labels
+         matcher builder field_labels shape
     = MkPatSyn {psName = name, psUnique = getUnique name,
                 psUnivTyVars = univ_tvs,
                 psExTyVars = ex_tvs,
@@ -407,7 +515,8 @@ mkPatSyn name declared_infix
                 psResultTy = orig_res_ty,
                 psMatcher = matcher,
                 psBuilder = builder,
-                psFieldLabels = field_labels
+                psFieldLabels = field_labels,
+                psShape = shape
                 }
 
 -- | The 'Name' of the 'PatSyn', giving it a unique, rooted identification
@@ -470,6 +579,22 @@ patSynMatcher = psMatcher
 
 patSynBuilder :: PatSyn -> PatSynBuilder
 patSynBuilder = psBuilder
+
+-- | The definition of a transparent pattern synonym
+-- See Note [Transparent pattern synonyms]
+patSynShape :: PatSyn -> Maybe PatSynShape
+patSynShape = psShape
+
+-- | Does a pattern synonym of this shape match every value of its type?
+-- (its arguments' patterns aside)
+patSynShapeIrrefutable :: PatSynShape -> Bool
+patSynShapeIrrefutable (PSArg _)      = True
+patSynShapeIrrefutable PSWild         = True
+patSynShapeIrrefutable (PSBang s)     = patSynShapeIrrefutable s
+patSynShapeIrrefutable (PSAs _ s)     = patSynShapeIrrefutable s
+patSynShapeIrrefutable (PSCon dc _ ss) =
+  isSingleton (tyConDataCons (dataConTyCon dc)) && all patSynShapeIrrefutable ss
+patSynShapeIrrefutable (PSView _ _ _ s) = patSynShapeIrrefutable s
 
 
 patSynInstArgTys :: PatSyn -> [Type] -> [Type]

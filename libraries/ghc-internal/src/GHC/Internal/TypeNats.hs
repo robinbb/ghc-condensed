@@ -441,7 +441,6 @@ knownNatInstance sn = withKnownNat sn KnownNatInstance
 -- The compiler will not help you verify this, hence the \'unsafe\' name.
 pattern UnsafeSNat :: forall n. Natural -> SNat n
 pattern UnsafeSNat guts = UnsafeSNat_ guts
-{-# COMPLETE UnsafeSNat #-}
 
 -- | 'unsafeWithSNatCo' allows uses of @coerce@ in its argument to see the
 -- real representation of @SNat n@, without undermining the type-safety of

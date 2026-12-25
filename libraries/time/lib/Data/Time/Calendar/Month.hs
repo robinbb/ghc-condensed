@@ -99,8 +99,6 @@ fromYearMonthValid y my = do
     my' <- clipValid 1 12 my
     return $ YearMonth y my'
 
-{-# COMPLETE YearMonth #-}
-
 -- | Bidirectional abstract constructor.
 -- Invalid days of month will be clipped to the correct range.
 pattern MonthDay :: Month -> DayOfMonth -> Day
@@ -111,5 +109,3 @@ pattern MonthDay m dm <-
 
 fromMonthDayValid :: Month -> DayOfMonth -> Maybe Day
 fromMonthDayValid = periodToDayValid
-
-{-# COMPLETE MonthDay #-}

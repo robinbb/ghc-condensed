@@ -43,8 +43,6 @@ pattern YearMonthDay y m d <-
     where
         YearMonthDay y m d = fromGregorian y m d
 
-{-# COMPLETE YearMonthDay #-}
-
 -- | Convert from proleptic Gregorian calendar.
 -- Invalid values will return Nothing
 fromGregorianValid :: Year -> MonthOfYear -> DayOfMonth -> Maybe Day

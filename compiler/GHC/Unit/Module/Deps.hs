@@ -139,7 +139,6 @@ pattern Dependencies {dep_direct_mods, dep_direct_pkgs, dep_plugin_pkgs, dep_sig
                  , dep_boot_mods_ = dep_boot_mods
                  , dep_orphs_ = dep_orphs
                  , dep_finsts_ = dep_finsts}
-{-# COMPLETE Dependencies #-}
 
 instance NFData Dependencies where
   rnf (Deps dmods dpkgs ppkgs hsigms tps bmods orphs finsts)

@@ -600,7 +600,6 @@ exportBigNatToAddr :: BigNat -> Addr# -> IO Word
 
 #if defined(HAVE_GHC_BIGNUM)
 
-{-# COMPLETE SmallInt, PosBigInt, NegBigInt #-}
 pattern SmallInt :: Int# -> Integer
 pattern SmallInt  n = GHC.Num.Integer.IS n
 
@@ -634,7 +633,6 @@ exportBigNatToAddr (GHC.Num.BigNat.BN# b) addr = IO $ \s ->
     (# s', w #) -> (# s', W# w #)
 #else /* HAVE_GHC_BIGNUM */
 
-{-# COMPLETE SmallInt, PosBigInt, NegBigInt #-}
 pattern SmallInt :: Int# -> Integer
 pattern SmallInt  n = Gmp.S# n
 

@@ -106,7 +106,6 @@ instance HasChar (Char, x) where
 
 pattern Char :: HasChar c => Char -> c
 pattern Char c <- (getChar -> c)
-{-# COMPLETE Char #-}
 
 bufferChars :: StringBuffer -> Int -> [Char]
 bufferChars = StringBuffer.lexemeToString

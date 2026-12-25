@@ -68,8 +68,6 @@ pattern YearDay y d <-
     where
         YearDay y d = fromOrdinalDate y d
 
-{-# COMPLETE YearDay #-}
-
 -- | Convert from ISO 8601 Ordinal Date format.
 -- Invalid day numbers return 'Nothing'
 fromOrdinalDateValid :: Year -> DayOfYear -> Maybe Day

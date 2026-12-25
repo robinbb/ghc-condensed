@@ -2276,8 +2276,6 @@ pattern POk s a = PR (# (# s , a #) | #)
 pattern PFailed :: PState -> ParseResult a
 pattern PFailed s = PR (# | s #)
 
-{-# COMPLETE POk, PFailed #-}
-
 -- | Parser options.
 --
 -- See 'mkParserOpts' to construct this.

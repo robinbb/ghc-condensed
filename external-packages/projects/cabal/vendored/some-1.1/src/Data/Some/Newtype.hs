@@ -87,7 +87,6 @@ newtype Some tag = UnsafeSome (tag Any)
 
 type role Some representational
 
-{-# COMPLETE Some #-}
 pattern Some :: tag a -> Some tag
 pattern Some x <- UnsafeSome x
   where Some x = UnsafeSome ((unsafeCoerce :: tag a -> tag Any) x)

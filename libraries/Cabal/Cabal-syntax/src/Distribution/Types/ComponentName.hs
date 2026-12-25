@@ -43,7 +43,6 @@ pattern CTestName n = CNotLibName (CNLTestName n)
 
 pattern CBenchName :: UnqualComponentName -> ComponentName
 pattern CBenchName n = CNotLibName (CNLBenchName n)
-{-# COMPLETE CLibName, CFLibName, CExeName, CTestName, CBenchName #-}
 
 instance Binary NotLibComponentName
 instance Structured NotLibComponentName

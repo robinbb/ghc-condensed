@@ -72,7 +72,6 @@ instance Show WindowsString where
 pattern WS :: BS.ShortByteString -> WindowsString
 pattern WS { unWS } <- WindowsString unWS where
   WS a = WindowsString a
-{-# COMPLETE WS #-}
 
 
 instance Lift WindowsString where
@@ -92,7 +91,6 @@ instance Show PosixString where
 pattern PS :: BS.ShortByteString -> PosixString
 pattern PS { unPS } <- PosixString unPS where
   PS a = PosixString a
-{-# COMPLETE PS #-}
 
 instance Lift PosixString where
   lift (PosixString bs) = TH.AppE (TH.ConE 'PosixString) <$> (lift bs)
@@ -121,13 +119,11 @@ instance Show PosixChar where
 pattern WW :: Word16 -> WindowsChar
 pattern WW { unWW } <- WindowsChar unWW where
   WW a = WindowsChar a
-{-# COMPLETE WW #-}
 
 -- | Just a short bidirectional synonym for 'PosixChar' constructor.
 pattern PW :: Word8 -> PosixChar
 pattern PW { unPW } <- PosixChar unPW where
   PW a = PosixChar a
-{-# COMPLETE PW #-}
 
 #if defined(mingw32_HOST_OS) || defined(__MINGW32__)
 type PlatformChar = WindowsChar

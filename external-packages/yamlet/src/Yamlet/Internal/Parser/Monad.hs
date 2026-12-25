@@ -114,8 +114,6 @@ pattern Fail# f = (# | f | #)
 pattern Err# :: ParseError -> Res# a
 pattern Err# e = (# | | e #)
 
-{-# COMPLETE OK#, Fail#, Err# #-}
-
 newtype P a = P (Env -> Int# -> Int# -> Int# -> Res# a)
 
 runP :: P a -> Env -> Int# -> Int# -> Int# -> Res# a

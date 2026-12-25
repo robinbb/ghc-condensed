@@ -465,12 +465,6 @@ mvPunct moveNotes locale (Cite cs ils@(_:_) : ys)
                     ++ [maybe (error "last: empty list") NE.last (NE.nonEmpty ils)]) :
          mvPunct moveNotes locale
            (B.toList (dropTextWhile isPunct (B.fromList ys)))
-mvPunct moveNotes locale (s : x@(Cite _ [il]) : ys)
-  | isSpacy s
-  , isNote il
-  = x : mvPunct moveNotes locale ys
-mvPunct moveNotes locale (s : x@(Cite _ (Superscript _ : _)) : ys)
-  | isSpacy s = x : mvPunct moveNotes locale ys
 mvPunct moveNotes locale (Cite cs ils : Str "." : ys)
   | "." `T.isSuffixOf` (stringifyInlines ils)
   = Cite cs ils : mvPunct moveNotes locale ys

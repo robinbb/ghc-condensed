@@ -8,7 +8,6 @@ import Data.Int (Int)
 data E a b = L' a | R b
 pattern L :: forall b a. a -> E a b
 pattern L a = L' a
-{-# COMPLETE L, R #-}
 
 testMono :: E (E Int Int) Int -> Int
 testMono x = case x of

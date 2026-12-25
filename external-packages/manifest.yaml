@@ -2189,6 +2189,9 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: OneTuple is a transparent pattern synonym, which this
+    compiler's checker sees through, so its COMPLETE pragma is gone; the
+    cabal, libtests and purescript copies carry the same edit.
 - name: optparse-applicative
   version: 0.19.0.0
   tier: 1
@@ -2486,6 +2489,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 8 modules rename their inner bindings; the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: Fn, Fn2 and Fn3 are pattern synonyms that match every value,
+    which this compiler's checker sees through, so their three COMPLETE
+    pragmas are gone; the cabal, libtests and purescript copies carry the same
+    edit.
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -2984,6 +2991,9 @@ packages:
     its import item.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 20 modules rename their inner bindings.
+    Later hunk: the token synonyms of ShellCheck.AST are transparent pattern
+    synonyms, which this compiler's checker sees through, so their COMPLETE
+    pragma is gone.
 
 - name: shelly
   version: 1.12.1.1
@@ -4693,6 +4703,15 @@ packages:
     (>>) deleted, its body moved into pure or (*>) where that was defined
     through it, or Applicative derived beside a derived Monad; the
     purescript copy carries the same edit.
+    Later hunk: SmallInt, PosBigInt and NegBigInt are transparent pattern
+    synonyms, which this compiler's checker sees through, so the COMPLETE
+    pragmas of both CPP branches are gone; the purescript copy carries the
+    same edit.
+    Later hunk: Codec.CBOR.FlatTerm's go had the TkInteger/ConsumeInt clause
+    twice with the same guard; this compiler's checker now identifies the
+    guards (it keys an expression by the representatives of its variables),
+    so the second, redundant copy is gone; the purescript copy carries the
+    same edit.
 - name: cereal
   version: 0.5.8.3
   tier: 2
@@ -6167,6 +6186,8 @@ packages:
     Hedgehog.Internal.Runner that are used at more than one type, or passed
     where a polymorphic argument is expected, take signatures, with a forall
     on the enclosing signature where theirs mention its type variables.
+    Later hunk: Tree and Node are transparent pattern synonyms, which this
+    compiler's checker sees through, so their two COMPLETE pragmas are gone.
 - name: hinotify
   version: 0.4.2
   tier: 2
@@ -7680,6 +7701,11 @@ packages:
     flag, so 1 file drops it.
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: Text.Pandoc.Citeproc's mvPunct had two clauses guarded by
+    isSpacy on the head of the list, which its first clause already takes;
+    this compiler's checker now identifies the guards (it keys an
+    expression by the representatives of its variables) and reports their
+    right-hand sides inaccessible, so the dead clauses are gone.
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -8103,6 +8129,9 @@ packages:
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: ReleaseException is a transparent pattern synonym, which this
+    compiler's checker sees through, so the COMPLETE pragma that names it is
+    gone; the purescript copy carries the same edit.
 - name: retry
   version: 0.9.3.1
   tier: 2
@@ -8298,6 +8327,8 @@ packages:
     this compiler, so 1 module has a wildcard for its.
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: MkHandler is a transparent pattern synonym, which this
+    compiler's checker sees through, so its COMPLETE pragma is gone.
 - name: SHA
   version: 1.6.4.4
   tier: 2
@@ -8415,6 +8446,8 @@ packages:
     declarations (and the import it alone used).
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: RE is a transparent pattern synonym, which this compiler's
+    checker sees through, so its COMPLETE pragma is gone.
 - name: skylighting-format-ansi
   version: '0.1'
   tier: 2
@@ -8504,6 +8537,10 @@ packages:
     git: https://github.com/haskellari/some.git
     tag: v1.1
   tests: false
+  patched: >-
+    Later hunk: Some (Data.Some.Newtype) is a transparent pattern synonym,
+    which this compiler's checker sees through, so its COMPLETE pragma is
+    gone; the cabal copy carries the same edit.
 - name: sop-core
   version: 0.5.0.2
   tier: 2
@@ -9589,6 +9626,9 @@ packages:
     this compiler, so 1 module has a wildcard for its.
     Later hunk: a binding that shadows another is an error in this compiler
     and -Wno-name-shadowing is gone with the flag, so 1 file drops it.
+    Later hunk: OK#, Fail#, Err#, ScalarContent and Comment are transparent
+    pattern synonyms, which this compiler's checker sees through, so the three
+    COMPLETE pragmas that name them are gone.
 - name: yamlet-aeson
   version: 1.0.0.1
   tier: 2
@@ -10811,6 +10851,9 @@ packages:
     Setup needing a lib:Cabal before 3.16, none of which builds without
     TypeSynonymInstances; fixture modules keep their unused imports as
     `import M ()`.
+    Later hunk: CabalType and StackType are transparent pattern synonyms,
+    which this compiler's checker sees through, so their two COMPLETE pragmas
+    are gone.
 - name: doctest
   version: 0.25.0.2
   tier: 1
@@ -10888,6 +10931,8 @@ packages:
     is `data`.
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: D, I, W and E are transparent pattern synonyms, which this
+    compiler's checker sees through, so their COMPLETE pragma is gone.
 - name: tasty-expected-failure
   version: 0.12.3
   tier: 1

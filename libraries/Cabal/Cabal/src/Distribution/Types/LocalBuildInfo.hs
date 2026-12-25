@@ -140,8 +140,6 @@ data LocalBuildInfo = NewLocalBuildInfo
   }
   deriving (Generic, Read, Show)
 
-{-# COMPLETE LocalBuildInfo #-}
-
 -- | This pattern synonym is for backwards compatibility, to adapt
 -- to 'LocalBuildInfo' being split into 'LocalBuildDescr' and 'LocalBuildConfig'.
 pattern LocalBuildInfo

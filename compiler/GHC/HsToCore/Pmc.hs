@@ -646,7 +646,9 @@ getNFirstUncovered mode vars n (MkNablas nablas) = go n (bagToList nablas)
     go 0 _              = pure []
     go _ []             = pure []
     go n' (nabla:nablas') = do
-      front <- generateInhabitingPatterns mode vars n' nabla
+      -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+      mb_nabla <- inhabitationTestAll nabla
+      front <- maybe (pure []) (generateInhabitingPatterns mode vars n') mb_nabla
       back <- go (n' - length front) nablas'
       pure (front ++ back)
 

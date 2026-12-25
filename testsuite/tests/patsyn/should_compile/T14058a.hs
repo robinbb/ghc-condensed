@@ -14,4 +14,3 @@ pattern SCons :: forall a (z :: [a]). ()
               => forall (x :: a) (xs :: [a]). z ~ (x:xs)
               => Sing x -> Sing xs -> Sing z
 pattern SCons x xs = (:%) x xs
-{-# COMPLETE SNil, SCons #-}

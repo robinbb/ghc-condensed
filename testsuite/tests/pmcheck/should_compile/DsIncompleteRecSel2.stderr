@@ -2,7 +2,3 @@ DsIncompleteRecSel2.hs:28:8: error: [GHC-17335]
     Selecting the record field ‘x’ may fail for the following constructors:
       T4
 
-DsIncompleteRecSel2.hs:34:19: error: [GHC-17335]
-    Selecting the record field ‘x’ may fail for the following constructors:
-      P
-

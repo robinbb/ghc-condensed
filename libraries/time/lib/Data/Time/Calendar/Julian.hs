@@ -77,8 +77,6 @@ pattern JulianYearMonthDay y m d <-
     where
         JulianYearMonthDay y m d = fromJulian y m d
 
-{-# COMPLETE JulianYearMonthDay #-}
-
 -- | Convert from proleptic Julian calendar.
 -- Invalid values will return Nothing.
 fromJulianValid :: Year -> MonthOfYear -> DayOfMonth -> Maybe Day

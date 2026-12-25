@@ -198,7 +198,6 @@ newtype NatM a = NatM' (State NatM_State a)
 pattern NatM :: (NatM_State -> (a, NatM_State)) -> NatM a
 pattern NatM f <- NatM' (runState -> f)
   where NatM f  = NatM' (state f)
-{-# COMPLETE NatM #-}
 
 unNat :: NatM a -> NatM_State -> (a, NatM_State)
 unNat (NatM a) = a

@@ -20,6 +20,7 @@ import GHC.Hs
 import GHC.Tc.Utils.TcMType (shortCutLit)
 import GHC.Types.Id
 import GHC.Core.ConLike
+import GHC.Core.PatSyn ( PatSynShape(..), patSynShape, patSynUnivTyVarBinders )
 import GHC.Types.Name
 import GHC.Builtin.WiredIn.Types
 import GHC.Builtin.KnownKeys ( toListClassOpKey )
@@ -311,11 +312,20 @@ desugarListPat x pats = do
 -- | Desugar a constructor pattern
 desugarConPatOut :: Id -> ConLike -> [Type] -> [TyVar]
                  -> [EvVar] -> HsConPatDetails GhcTc -> DsM GrdDag
-desugarConPatOut x con univ_tys ex_tvs dicts = \case
-    PrefixCon _ ps                   -> go_field_pats (zip [0..] ps)
-    InfixCon  _ p1 p2                -> go_field_pats (zip [0..] [p1,p2])
-    RecCon    _ (HsRecFields _ fs _) -> go_field_pats (rec_field_ps fs)
+desugarConPatOut x con univ_tys ex_tvs dicts details
+  -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+  | PatSynCon ps <- con
+  , Just shape <- patSynShape ps
+  = desugarPatSynShape x (zipTvSubst (binderVars (patSynUnivTyVarBinders ps)) univ_tys)
+                       shape tagged_pats
+  | otherwise
+  = go_field_pats
   where
+    tagged_pats = case details of
+      PrefixCon _ ps                   -> zip [0..] ps
+      InfixCon  _ p1 p2                -> zip [0..] [p1,p2]
+      RecCon    _ (HsRecFields _ fs _) -> rec_field_ps fs
+
     -- The actual argument types (instantiated)
     arg_tys     = map scaledThing $ conLikeInstOrigArgTys con (univ_tys ++ mkTyVarTys ex_tvs)
 
@@ -329,7 +339,7 @@ desugarConPatOut x con univ_tys ex_tvs dicts = \case
         orig_lbls        = map flSelector $ conLikeFieldLabels con
         lbl_to_index lbl = expectJust $ elemIndex lbl orig_lbls
 
-    go_field_pats tagged_pats = do
+    go_field_pats = do
       -- The fields that appear might not be in the correct order. So
       --   1. Do the PmCon match
       --   2. Then pattern match on the fields in the order given by the first
@@ -356,6 +366,37 @@ desugarConPatOut x con univ_tys ex_tvs dicts = \case
 
       -- tracePm "ConPatOut" (ppr x $$ ppr con $$ ppr arg_ids)
       pure (con_grd `consGrdDag` arg_grds)
+
+-- | Desugar an occurrence of a transparent pattern synonym: the guards of
+-- its shape, then its argument patterns, in the order given, against the
+-- variables the shape binds for them.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+desugarPatSynShape :: Id -> Subst -> PatSynShape -> [(Int, LPat GhcTc)] -> DsM GrdDag
+desugarPatSynShape x subst shape tagged_pats = do
+  (shape_grds, arg_vars) <- go x shape
+  let arg_var n = expectJust (lookup n arg_vars)
+  arg_grdss <- traverse (\(n, pat) -> desugarLPat (arg_var n) pat) tagged_pats
+  pure (shape_grds `gdSeq` sequenceGrdDags arg_grdss)
+  where
+    go :: Id -> PatSynShape -> DsM (GrdDag, [(Int, Id)])
+    go y (PSArg n)  = pure (GdEnd, [(n, y)])
+    go _ PSWild     = pure (GdEnd, [])
+    go y (PSBang p) = do
+      (grds, vars) <- go y p
+      pure (PmBang y Nothing `consGrdDag` grds, vars)
+    go y (PSAs n p) = do
+      (grds, vars) <- go y p
+      pure (grds, (n, y) : vars)
+    go y (PSCon dc tys ps) = do
+      let arg_tys = map scaledThing (dataConInstOrigArgTys dc (substTys subst tys))
+      zs <- mapM mkPmId arg_tys
+      (grdss, varss) <- unzip <$> zipWithM go zs ps
+      pure (vanillaConGrd y dc zs `consGrdDag` sequenceGrdDags grdss, concat varss)
+    go y (PSView v i ty p) = do
+      let ty' = substTy subst ty
+      z <- mkPmId ty'
+      (grds, vars) <- go z p
+      pure (PmLet z (patSynViewExpr v i ty' y) `consGrdDag` grds, vars)
 
 desugarPatBind :: SrcSpan -> Id -> Pat GhcTc -> DsM (PmPatBind Pre)
 -- See 'GrdPatBind' for how this simply repurposes GrdGRHS.

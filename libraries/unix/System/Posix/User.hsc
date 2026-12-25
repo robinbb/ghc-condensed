@@ -417,7 +417,6 @@ pattern GroupEntry :: String          -- ^ The name of this group (gr_name)
                    -> GroupEntry
 pattern GroupEntry gn gp gi gm <- User.GroupEntry (C8.unpack -> gn) (C8.unpack -> gp) gi (fmap C8.unpack -> gm) where
   GroupEntry gn gp gi gm = User.GroupEntry (C8.pack gn) (C8.pack gp) gi (C8.pack <$> gm)
-{-# COMPLETE GroupEntry #-}
 
 #if !defined(HAVE_PWD_H)
 
@@ -564,7 +563,6 @@ pattern UserEntry un up ui ugi ug hd us <- User.UserEntry (C8.unpack -> un)
                                                 (C8.pack ug)
                                                 (C8.pack hd)
                                                 (C8.pack us)
-{-# COMPLETE UserEntry #-}
 
 -- | @getUserEntryForID uid@ calls @getpwuid_r@ to obtain
 --   the @UserEntry@ information associated with @UserID@

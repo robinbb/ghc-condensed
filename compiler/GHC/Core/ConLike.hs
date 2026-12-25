@@ -139,8 +139,8 @@ conLikeConInfo con =
 conLikeConLikeInfo :: ConLike -> ConLikeInfo
 conLikeConLikeInfo (RealDataCon con)
   = ConIsData { conLikeDataCons = getName <$> tyConDataCons (dataConTyCon con) }
-conLikeConLikeInfo (PatSynCon {})
-  = ConIsPatSyn
+conLikeConLikeInfo (PatSynCon ps)
+  = ConIsPatSyn { conLikePatSynIrrefutable = maybe False patSynShapeIrrefutable (patSynShape ps) }
 
 -- | Returns just the instantiated /value/ argument types of a 'ConLike',
 -- (excluding dictionary args)

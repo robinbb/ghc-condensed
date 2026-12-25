@@ -20,5 +20,3 @@ only = getSolo
 
 pattern OneTuple :: a -> Solo a
 pattern OneTuple a = MkSolo a
-
-{-# COMPLETE OneTuple #-}

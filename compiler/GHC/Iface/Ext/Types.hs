@@ -266,7 +266,6 @@ instance Outputable a => Outputable (HieArgs a) where
 -- HiePath.
 type HiePath = LexicalFastString
 
-{-# COMPLETE HiePath #-}
 pattern HiePath :: FastString -> HiePath
 pattern HiePath fs = LexicalFastString fs
 

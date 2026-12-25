@@ -60,4 +60,3 @@ runHandler = runExceptT . runHandler'
 -- To lift 'IO' actions that don't carry a 'ServerError', use 'Control.Monad.IO.Class.liftIO' instead.
 pattern MkHandler :: IO (Either ServerError a) -> Handler a
 pattern MkHandler ioe = Handler (ExceptT ioe)
-{-# COMPLETE MkHandler #-}

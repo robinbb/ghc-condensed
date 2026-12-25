@@ -99,7 +99,6 @@ instance Monoid CabalType where
 
 pattern CabalType :: Maybe String -> Maybe FilePath -> Maybe [String] -> CabalType
 pattern CabalType { cabalComponent, cabalProjectFile, cabalComponentsToLoad } = CabalType_ (Last cabalComponent) (Last cabalProjectFile) cabalComponentsToLoad
-{-# COMPLETE CabalType #-}
 
 instance Show CabalType where
   show = show . Cabal
@@ -120,7 +119,6 @@ instance Monoid StackType where
 
 pattern StackType :: Maybe String -> Maybe FilePath -> Maybe [String] -> StackType
 pattern StackType { stackComponent, stackYaml, stackComponentsToLoad } = StackType_ (Last stackComponent) (Last stackYaml) stackComponentsToLoad
-{-# COMPLETE StackType #-}
 
 instance Show StackType where
   show = show . Stack

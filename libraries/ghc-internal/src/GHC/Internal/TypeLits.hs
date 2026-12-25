@@ -386,7 +386,6 @@ knownSymbolInstance ss = withKnownSymbol ss KnownSymbolInstance
 -- hence the \'unsafe\' name.
 pattern UnsafeSSymbol :: forall s. String -> SSymbol s
 pattern UnsafeSSymbol guts = UnsafeSSymbol_ guts
-{-# COMPLETE UnsafeSSymbol #-}
 
 -- | 'unsafeWithSSymbolCo' allows uses of @coerce@ in its argument to see the
 -- real representation of @SSymbol s@, without undermining the type-safety of
@@ -510,7 +509,6 @@ knownCharInstance sc = withKnownChar sc KnownCharInstance
 -- The compiler will not help you verify this, hence the \'unsafe\' name.
 pattern UnsafeSChar :: forall c. Char -> SChar c
 pattern UnsafeSChar guts = UnsafeSChar_ guts
-{-# COMPLETE UnsafeSChar #-}
 
 -- | 'unsafeWithSCharCo' allows uses of @coerce@ in its argument to see the
 -- real representation of @SChar c@, without undermining the type-safety of

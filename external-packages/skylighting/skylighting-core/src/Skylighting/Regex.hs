@@ -53,7 +53,6 @@ data RE = RE'{
 -- and its capturing groups, to avoid recomputing them each time we
 -- tokenize.
 
-{-# COMPLETE RE #-}
 pattern RE :: BS.ByteString -> Bool -> Bool -> RE
 pattern RE {reString, reCaseSensitive, reMinimal} <-
   RE' reString reCaseSensitive reMinimal _ where

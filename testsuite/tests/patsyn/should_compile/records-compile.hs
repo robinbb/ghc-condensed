@@ -14,7 +14,7 @@ selector = x [5]
 
 -- The update after a match on the synonym: Single does not cover [], so
 -- the update alone may fail, an error in this compiler
-update :: [String]
-update = case ["String"] of
+update :: [String] -> [String]
+update ss = case ss of
   s@Single{} -> s { x = "updated" }
   _ -> error "update: not a Single"

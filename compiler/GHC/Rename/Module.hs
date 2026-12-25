@@ -49,7 +49,9 @@ import GHC.Types.Name
 import GHC.Types.Name.Set
 import GHC.Types.Name.Env
 import GHC.Types.Basic  ( VisArity,  TyConFlavour(..), TypeOrKind(..), RuleName )
-import GHC.Types.GREInfo (ConLikeInfo (..), ConInfo, mkConInfo, conInfoFields)
+import GHC.Types.GREInfo (ConLikeInfo (..), ConInfo (conLikeInfo), mkConInfo, conInfoFields)
+import GHC.Types.TyThing ( TyThing (AConLike) )
+import GHC.Core.ConLike ( conLikeConInfo )
 import GHC.Types.Hint (SigLike(..))
 import GHC.Types.Unique.Set
 import GHC.Types.SrcLoc as SrcLoc
@@ -57,7 +59,7 @@ import GHC.Types.SrcLoc as SrcLoc
 import GHC.Driver.DynFlags
 import GHC.Driver.Env ( HscEnv(..), hsc_home_unit)
 
-import GHC.Utils.Misc   ( lengthExceeds )
+import GHC.Utils.Misc   ( lengthExceeds, isSingleton )
 import GHC.Utils.Panic
 import GHC.Utils.Outputable
 
@@ -2697,7 +2699,8 @@ rnRecHsConDeclRecFields con doc (L l fields)
 extendPatSynEnv :: FieldSelectors -> HsValBinds GhcPs -> MiniFixityEnv
                 -> ([Name] -> TcRnIf TcGblEnv TcLclEnv a) -> TcM a
 extendPatSynEnv has_sel val_decls local_fix_env thing = do {
-     names_with_fls <- new_ps val_decls
+     rdr_env <- getGlobalRdrEnv
+   ; names_with_fls <- new_ps rdr_env val_decls
    ; let pat_syn_bndrs = concat [ conLikeName_Name name : map flSelector flds
                                 | (name, con_info) <- names_with_fls
                                 , let flds = conInfoFields con_info ]
@@ -2711,29 +2714,82 @@ extendPatSynEnv has_sel val_decls local_fix_env thing = do {
    ; restoreEnvs (gbl_env, lcl_env) (thing pat_syn_bndrs) }
   where
 
-    new_ps :: HsValBinds GhcPs -> TcM [(ConLikeName, ConInfo)]
-    new_ps (ValBinds _ binds) = foldrM new_ps' [] (val_binds binds)
-    new_ps _ = panic "new_ps"
+    new_ps :: GlobalRdrEnv -> HsValBinds GhcPs -> TcM [(ConLikeName, ConInfo)]
+    new_ps rdr_env (ValBinds _ binds) = foldrM (new_ps' irref) [] (val_binds binds)
+      where
+        defs  = mkOccEnv [ (rdrNameOcc n, def)
+                         | L _ (PatSynBind _ (PSB { psb_id = L _ n, psb_def = def })) <- val_binds binds ]
+        irref = irrefutablePatSynDef rdr_env defs []
+    new_ps _ _ = panic "new_ps"
 
-    new_ps' :: LHsBindLR GhcPs GhcPs
+    new_ps' :: (LPat GhcPs -> Bool)
+            -> LHsBindLR GhcPs GhcPs
             -> [(ConLikeName, ConInfo)]
             -> TcM [(ConLikeName, ConInfo)]
-    new_ps' bind names
-      | (L bind_loc (PatSynBind _ (PSB { psb_id = L _ n
+    new_ps' irref bind names
+      | (L bind_loc (PatSynBind _ (PSB { psb_id = L _ n, psb_def = def
                                        , psb_args = RecCon _ as }))) <- bind
       = do
           bnd_name <- newTopSrcBinder (L (l2l bind_loc) n)
           let field_occs = map ((\ f -> L (noAnnSrcSpan $ getLocA (foLabel f)) f) . recordPatSynField) as
           flds <- mapM (newRecordFieldLabel has_sel [bnd_name]) field_occs
-          let con_info = mkConInfo ConIsPatSyn (conDetailsVisArity (RecCon noAnn as)) flds
+          let con_info = mkConInfo (ConIsPatSyn (irref def)) (conDetailsVisArity (RecCon noAnn as)) flds
           return ((PatSynName bnd_name, con_info) : names)
-      | L bind_loc (PatSynBind _ (PSB { psb_id = L _ n, psb_args = as })) <- bind
+      | L bind_loc (PatSynBind _ (PSB { psb_id = L _ n, psb_def = def, psb_args = as })) <- bind
       = do
         bnd_name <- newTopSrcBinder (L (l2l bind_loc) n)
-        let con_info = mkConInfo ConIsPatSyn (conDetailsVisArity as) []
+        let con_info = mkConInfo (ConIsPatSyn (irref def)) (conDetailsVisArity as) []
         return ((PatSynName bnd_name, con_info) : names)
       | otherwise
       = return names
+
+-- | Whether the definition of a pattern synonym of this module matches every
+-- value, by the rules of 'GHC.Core.PatSyn.patSynShapeIrrefutable', judged
+-- from the parsed pattern: a do-bind of the module asks before the
+-- typechecker has seen the definition. A constructor is irrefutable when
+-- it is the only one of its type, an imported synonym when its interface
+-- says so, a synonym of this module when its own definition is.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+irrefutablePatSynDef :: GlobalRdrEnv
+                     -> OccEnv (LPat GhcPs) -- ^ this module's synonyms
+                     -> [OccName]           -- ^ the synonyms being judged
+                     -> LPat GhcPs -> Bool
+irrefutablePatSynDef rdr_env defs seen (L _ pat) = case pat of
+  WildPat {}      -> True
+  VarPat {}       -> True
+  ParPat _ p      -> go p
+  BangPat _ p     -> go p
+  SigPat _ p _    -> go p
+  AsPat _ _ p     -> go p
+  ViewPat _ _ p   -> go p
+  TuplePat _ ps _ -> all go ps
+  ConPat { pat_con = L _ con, pat_args = args }
+    -> irrefutable_con con && all go (hsConPatArgs args)
+  _               -> False
+  where
+    go = irrefutablePatSynDef rdr_env defs seen
+    irrefutable_con con
+      | isUnqual con
+      , Just def <- lookupOccEnv defs occ
+      = occ `notElem` seen && irrefutablePatSynDef rdr_env defs (occ : seen) def
+      | Just info <- con_info
+      = case info of
+          ConIsData { conLikeDataCons = cons } -> isSingleton cons
+          ConIsPatSyn { conLikePatSynIrrefutable = irref } -> irref
+      | otherwise
+      = False
+      where
+        occ = rdrNameOcc con
+        con_info
+          -- A wired-in constructor, such as the unit's, has an Exact name
+          | Just n <- rdrNameExactName_maybe con
+          , Just (AConLike cl) <- wiredInNameTyThing_maybe n
+          = Just (conLikeInfo (conLikeConInfo cl))
+          | [gre] <- lookupGRE rdr_env (LookupRdrName con SameNameSpace)
+          , IAmConLike info <- greInfo gre
+          = Just (conLikeInfo info)
+          | otherwise
+          = Nothing
 
 conDetailsVisArity :: HsPatSynDetails (GhcPass p) -> VisArity
 conDetailsVisArity = \case

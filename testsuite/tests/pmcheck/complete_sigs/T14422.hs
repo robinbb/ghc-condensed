@@ -2,12 +2,12 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
 module T14422 where
-
+import Data.Bool (Bool(True))
 class C f where
-  foo :: f a -> ()
+  foo :: f a -> Bool
 
 pattern P :: C f' => f' a
-pattern P <- (foo -> ())
+pattern P <- (foo -> True)
 
 {-# COMPLETE P #-}
 
@@ -18,13 +18,13 @@ f P = () -- A complete match
 -- Hence another example:
 
 class D f where
-  bar :: f a -> ()
+  bar :: f a -> Bool
 
 pattern Q :: D f' => f' a
-pattern Q <- (bar -> ())
+pattern Q <- (bar -> True)
 
 instance D [] where
-  bar _ = ()
+  bar _ = True
 {-# COMPLETE Q :: [] #-}
 
 g :: D f' => f' a -> ()

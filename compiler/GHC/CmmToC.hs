@@ -1362,7 +1362,6 @@ newtype TE a = TE' (State TEState a)
 pattern TE :: (TEState -> (a, TEState)) -> TE a
 pattern TE f <- TE' (runState -> f)
   where TE f  = TE' (state f)
-{-# COMPLETE TE #-}
 
 te_lbl :: CLabel -> TE ()
 te_lbl lbl = TE $ \(temps,lbls) -> ((), (temps, Map.insert lbl () lbls))

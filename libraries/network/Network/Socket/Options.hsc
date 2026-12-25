@@ -538,7 +538,6 @@ getSocketType s = unpackSocketType <$> getSockOpt s Type
 
 ----------------------------------------------------------------
 
-{-# COMPLETE CustomSockOpt #-}
 #ifdef SO_LINGER
 -- | Low level @SO_LINGER@ option value, which can be used with 'setSockOpt' or
 -- @'setSockOptValue' . 'SockOptValue'@.

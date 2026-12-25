@@ -650,7 +650,6 @@ pattern n :* sd <- (viewDmdPair -> (n, sd)) where
   C_10 :* sd = BotDmd & assertPpr (sd == botSubDmd) (text "B /=" <+> ppr sd)
   C_00 :* sd = AbsDmd & assertPpr (sd == botSubDmd) (text "A /=" <+> ppr sd)
   n    :* sd = D n sd & assertPpr (isCardNonAbs n)  (ppr n $$ ppr sd)
-{-# COMPLETE (:*) #-}
 
 -- | A sub-demand describes an /evaluation context/ (in the sense of an
 -- operational semantics), e.g. how deep the denoted thing is going to be

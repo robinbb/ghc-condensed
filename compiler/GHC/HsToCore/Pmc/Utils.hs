@@ -1,7 +1,7 @@
 -- | Utility module for the pattern-match coverage checker.
 module GHC.HsToCore.Pmc.Utils (
 
-        tracePm, traceWhenFailPm, mkPmId,
+        tracePm, traceWhenFailPm, mkPmId, patSynViewExpr,
         overlapping, exhaustive, redundantBang,
         isMatchContextPmChecked, isMatchContextPmChecked_SinglePat,
         needToRunPmCheck
@@ -19,7 +19,11 @@ import GHC.Data.IOEnv
 import GHC.Data.Maybe
 import GHC.Types.Id
 import GHC.Types.Name
+import GHC.Types.Unique
 import GHC.Types.Unique.Supply
+import GHC.Types.Literal ( mkLitIntUnchecked )
+import GHC.Core ( CoreExpr, Expr(..), mkApps )
+import GHC.Builtin.WiredIn.Prim ( intPrimTy )
 import GHC.Types.SrcLoc
 import GHC.Utils.Outputable
 import GHC.Utils.Logger
@@ -43,6 +47,17 @@ traceWhenFailPm herald doc act = MaybeT $ do
 {-# INLINE traceWhenFailPm #-}  -- see Note [INLINE conditional tracing utilities]
 
 -- | Generate a fresh `Id` of a given type
+-- | The checker's stand-in for the @i@-th view of the transparent pattern
+-- synonym @syn@, applied to @y@, with result type @res_ty@. The same view
+-- gives the same expression, so the checker's CSE identifies its results
+-- on one value. See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+patSynViewExpr :: Name -> Int -> Type -> Id -> CoreExpr
+patSynViewExpr syn i res_ty y =
+  mkApps (Var view) [Lit (mkLitIntUnchecked (toInteger i)), Var y]
+  where
+    view = mkLocalId (mkSystemVarName (newTagUnique (getUnique syn) PmViewTag) (fsLit "view"))
+                     ManyTy (mkVisFunTysMany [intPrimTy, idType y] res_ty)
+
 mkPmId :: Type -> DsM Id
 mkPmId ty = getUniqueM >>= \unique ->
   let occname = mkVarOccFS $ fsLit "pm"

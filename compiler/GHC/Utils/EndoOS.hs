@@ -34,7 +34,6 @@ instance Monoid (EndoOS a) where
    mempty  = EndoOS id
 
 pattern EndoOS :: (a->a) -> EndoOS a
-{-# COMPLETE EndoOS #-}
 pattern EndoOS f <- EndoOS' f
       where
         EndoOS f = EndoOS' (oneShot f)

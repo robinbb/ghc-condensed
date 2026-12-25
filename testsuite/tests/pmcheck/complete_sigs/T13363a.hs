@@ -13,7 +13,6 @@ data Boolean = F | T
 
 pattern TooGoodToBeTrue :: Boolean
 pattern TooGoodToBeTrue = T
-{-# COMPLETE F, TooGoodToBeTrue #-}
 
 catchAll :: Boolean -> Int
 catchAll F               = 0

@@ -22,4 +22,3 @@ expr2 a = mfst a
 
 -- MyTuple covers every pair; the pragma says so, since a record update
 -- that may fail is an error in this compiler
-{-# COMPLETE MyTuple #-}

@@ -1065,20 +1065,16 @@ The ``COMPLETE`` pragma is used to inform the pattern match checker that a
 certain set of patterns is complete and that any function which matches
 on all the specified patterns is total.
 
-The most common usage of ``COMPLETE`` pragmas is with
-:ref:`pattern-synonyms`.
-On its own, the checker is very naive and assumes that any match involving
-a pattern synonym will fail. As a result, any pattern match on a
-pattern synonym is regarded as
-incomplete unless the user adds a catch-all case.
-
-For example, the data types ``2 * A`` and ``A + A`` are isomorphic but some
-computations are more naturally expressed in terms of one or the other. To
-get the best of both worlds, we can choose one as our implementation and then
-provide a set of pattern synonyms so that users can use the other representation
-if they desire. We can then specify a ``COMPLETE`` pragma in order to
-inform the pattern match checker that a function which matches on both ``LeftChoice``
-and ``RightChoice`` is total. ::
+The most common usage of ``COMPLETE`` pragmas is with opaque
+:ref:`pattern-synonyms`. The pattern match checker sees through a
+*transparent* pattern synonym, one defined only by data constructors,
+variables, wildcards, bang patterns, as-patterns, tuples, lists, view
+patterns that cannot fail (``(toGregorian -> (y, m, d))``) and other
+transparent synonyms, with no existential type variable or provided
+constraint: it checks a match on such a synonym as a match on its
+definition. Such a synonym needs no ``COMPLETE`` pragma. For example, the
+data types ``2 * A`` and ``A + A`` are isomorphic, and a set of pattern
+synonyms can present one as the other: ::
 
     data Choice a = Choice Bool a
 
@@ -1088,11 +1084,40 @@ and ``RightChoice`` is total. ::
     pattern RightChoice :: a -> Choice a
     pattern RightChoice a = Choice True a
 
-    {-# COMPLETE LeftChoice, RightChoice #-}
-
     foo :: Choice Int -> Int
     foo (LeftChoice n) = n * 2
     foo (RightChoice n) = n - 2
+
+The checker sees that ``foo`` is total; without its second equation, the
+match would be reported as missing ``Choice True _``. A missing pattern is
+always reported in terms of data constructors, and a clause that the
+definitions of earlier synonyms cover is redundant.
+
+A synonym defined with a view pattern that can fail, a literal or an
+existential is opaque: the checker assumes that any match on it can fail, and only a
+catch-all case or a ``COMPLETE`` pragma makes a match on it complete. A
+``COMPLETE`` pragma informs the checker that a function which matches on
+all the patterns it names is total: ::
+
+    newtype Parity = Parity Int
+
+    isEven :: Parity -> Bool
+    isEven (Parity n) = even n
+
+    pattern Even, Odd :: Parity
+    pattern Even <- (isEven -> True)
+    pattern Odd  <- (isEven -> False)
+
+    {-# COMPLETE Even, Odd #-}
+
+    bar :: Parity -> Int
+    bar Even = 0
+    bar Odd  = 1
+
+A ``COMPLETE`` pragma may name transparent synonyms beside opaque ones, as
+in ``{-# COMPLETE Empty, (:<|) #-}`` for a transparent ``Empty``; a match
+covers such a set when the earlier clauses rule out the definition of each
+transparent member and match each opaque one.
 
 ``COMPLETE`` pragmas are only used by the pattern match checker. If a function
 definition matches on all the constructors specified in the pragma then the
