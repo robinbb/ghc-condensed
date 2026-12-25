@@ -29,7 +29,7 @@
 --     'ldiMatch'. See Section 4.1 of the paper.
 module GHC.HsToCore.Pmc (
         -- Checking and printing
-        pmcPatBind, pmcMatches, pmcGRHSs, pmcRecSel,
+        pmcPatBind, pmcMatches, pmcGRHSs, pmcRecSel, pmcCompletePragmas,
         initNablasMatches,
         isMatchContextPmChecked, isMatchContextPmChecked_SinglePat,
 
@@ -48,6 +48,16 @@ import GHC.HsToCore.Pmc.Check
 import GHC.HsToCore.Pmc.Solver
 import GHC.HsToCore.Types
 import GHC.Types.Basic (Origin(..))
+import GHC.Types.CompleteMatch
+import GHC.Types.TyThing (TyThing (AConLike))
+import GHC.Types.Unique.DSet (mkUniqDSet, uniqDSetToList)
+import GHC.Types.Unique.Supply (getUniqueSupplyM)
+import GHC.Core.ConLike
+import GHC.Core.DataCon (eqSpecPreds)
+import GHC.Core.Multiplicity (scaledThing)
+import GHC.Core.PatSyn (patSynShape)
+import GHC.Core.TyCon (isAlgTyCon, isFamilyTyCon, tyConTyVars)
+import GHC.Core.Type
 import GHC.Core
 import GHC.Driver.DynFlags
 import GHC.Hs
@@ -63,7 +73,10 @@ import GHC.HsToCore.Monad
 import GHC.Data.Bag
 import GHC.Data.OrdList
 
+import Control.Applicative ((<|>))
 import Control.Monad (when, forM_)
+import Data.Functor ((<&>))
+import Data.Maybe (catMaybes, isJust, listToMaybe)
 import qualified Data.Semigroup as Semi
 import Data.List.NonEmpty ( NonEmpty(..) )
 import qualified Data.List.NonEmpty as NE
@@ -405,6 +418,118 @@ pmcRecSel sel_id arg
        tracePm "unc-ex" (ppr cons $$ ppr unc_examples)
        diagnosticDs $ DsIncompleteRecordSelector sel_name cons maxPatterns
 
+
+-- | Check the module's own COMPLETE pragmas. One whose members the checker
+-- sees through is unnecessary when they cover their type and false when
+-- they do not, and either is an error.
+-- See Note [Decided COMPLETE pragmas].
+pmcCompletePragmas :: [Located CompleteMatch] -> DsM ()
+pmcCompletePragmas sigs = do
+  decidable <- catMaybes <$> mapM decidable_sig sigs
+  -- No decidable pragma takes part in deciding one
+  let decided_cms = [ ds_cm | (_, ds_cm, _, _) <- decidable ]
+  updGblEnv (\env -> env { ds_complete_matches = filter (`notElem` decided_cms)
+                                                        (ds_complete_matches env) }) $
+    forM_ decidable $ \(loc, _, scrut_ty, members) ->
+      putSrcSpanDs loc (check loc scrut_ty members)
+  where
+    -- A pragma all of whose members are data constructors or transparent
+    -- synonyms whose result type instantiates the result type constructor
+    -- applied to its own type variables
+    decidable_sig (L loc cm) = do
+      mb_cons <- mapM lookup_con_like (uniqDSetToList (cmConLikes cm))
+      mb_res_tc <- traverse dsLookupTyCon (cmResultTyCon cm)
+      case sequence mb_cons of
+        Just cons
+          | all decided cons
+          , Just tc <- mb_res_tc <|> (res_tc =<< listToMaybe cons)
+          , isAlgTyCon tc, not (isFamilyTyCon tc)
+          -> do { let scrut_ty = mkTyConApp tc (mkTyVarTys (tyConTyVars tc))
+                ; mb_substs <- mapM (conLikeInstSubst scrut_ty) cons
+                ; return $ do { substs <- sequence mb_substs
+                              ; let ds_cm = CompleteMatch (mkUniqDSet cons) (cmResultTyCon cm)
+                              ; return (loc, ds_cm, scrut_ty, zip cons substs) } }
+        _ -> return Nothing
+
+    lookup_con_like name = dsLookupGlobal name <&> \case
+      AConLike con -> Just con
+      _            -> Nothing
+
+    decided (RealDataCon _) = True
+    decided (PatSynCon ps)  = isJust (patSynShape ps)
+
+    res_tc con = case conLikeFullSig con of
+      (_, _, _, _, _, _, res_ty) -> tyConAppTyCon_maybe res_ty
+
+    check loc scrut_ty members = do
+      dflags <- getDynFlags
+      let max_patterns = maxUncoveredPatterns dflags
+          cons         = map fst members
+      x <- mkPmId scrut_ty
+      grds <- mapM (uncurry (member_grds x)) members
+      let match con grd
+            = PmMatch { pm_pats = grd
+                      , pm_grhss = PmGRHSs { pgs_lcls = GdEnd
+                                           , pgs_grhss = PmGRHS GdEnd (SrcInfo (L loc (ppr con))) :| [] } }
+      result <- unCA (checkMatchGroup (PmMatchGroup (NE.fromList (zipWith match cons grds)))) initNablas
+      uncovered <- getNFirstUncovered MinimalCover [x] (max_patterns + 1) (cr_uncov result)
+      case cr_approx result of
+        Approximate -> return ()
+        Precise
+          | null uncovered -> diagnosticDs (DsUnnecessaryCompletePragma cons)
+          | otherwise      -> diagnosticDs (DsFalseCompletePragma cons max_patterns x uncovered)
+
+    -- A member matched against x with wildcard arguments: a synonym's
+    -- shape, or a data constructor instantiated as 'instCon' does
+    member_grds :: Id -> ConLike -> Subst -> DsM GrdDag
+    member_grds x (PatSynCon ps) subst
+      | Just shape <- patSynShape ps
+      = desugarPatSynShape x subst shape []
+    member_grds x con subst = do
+      let (_, ex_tvs, eq_spec, thetas, _, field_tys, _) = conLikeFullSig con
+      (sigma_ex, ex_tvs') <- cloneTyVarBndrs subst ex_tvs <$> getUniqueSupplyM
+      dicts <- mapM mkPmId (substTheta sigma_ex (eqSpecPreds eq_spec ++ thetas))
+      args <- mapM (mkPmId . substTy sigma_ex . scaledThing) field_tys
+      return $ GdOne PmCon { pm_id = x, pm_con_con = PmAltConLike con
+                           , pm_con_tvs = ex_tvs', pm_con_dicts = dicts
+                           , pm_con_args = args }
+
+{- Note [Decided COMPLETE pragmas]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A COMPLETE pragma claims that its members cover their type. The checker
+believes the claim: a variable none of the members can match is
+uninhabited. That is what the pragma is for when a member is opaque, but
+when every member is a data constructor or a transparent pattern synonym
+(Note [Transparent pattern synonyms] in GHC.Core.PatSyn) the checker can
+decide the claim itself, and the pragma is either
+
+  * unnecessary: the members cover their type, which the checker sees
+    without the pragma, so removing it changes no verdict; or
+
+  * false: they do not, and the pragma would make a match on them that
+    misses a value pass the checker, and fail at runtime:
+
+        data Choice a = Choice Bool a
+        pattern L :: a -> Choice a
+        pattern L a = Choice False a
+        {-# COMPLETE L #-}
+        f (L n) = n          -- f (Choice True 1) fails
+
+Both are errors, DsUnnecessaryCompletePragma and DsFalseCompletePragma.
+'pmcCompletePragmas' decides each of the module's own pragmas
+('tcg_complete_sigs') by checking a match group with one clause per member,
+its arguments wildcards, against a variable of the result type constructor
+applied to its own type variables, with the module's decidable pragmas
+removed from the COMPLETE sets in scope: none of them may decide another.
+A set whose result type constructor is a data family, or with a member
+whose result type does not instantiate that type (@pattern P :: T Int@) or
+whose required constraints the solver does not show satisfiable there, is
+left alone, as is a check that runs out of models; so is a set with an
+opaque member, whose claim the checker cannot decide. The solver run from
+the desugarer sees no instance of the module itself, so a required
+constraint that a local instance satisfies leaves the set alone too (th's
+T13098, @{-# COMPLETE T2 :: [] #-}@ with @LL f@ required).
+-}
 
 {- Note [pmcPatBind doesn't warn on pattern guards]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

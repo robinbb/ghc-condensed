@@ -179,6 +179,44 @@ data DsMessage
                                ![ConLike]  -- ^ The partial constructors
                                !Int        -- ^ The max number of constructors reported
 
+  {-| DsUnnecessaryCompletePragma is an error for a COMPLETE pragma whose
+      members are all data constructors or transparent pattern synonyms that
+      cover their type: the pattern-match checker decides a match on them
+      without the pragma.
+      See Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc.
+
+      Example(s):
+      data Choice a = Choice Bool a
+      pattern L, R :: a -> Choice a
+      pattern L a = Choice False a
+      pattern R a = Choice True a
+      {-# COMPLETE L, R #-}
+
+     Test cases:
+       TransparentPatSyn04
+  -}
+  | DsUnnecessaryCompletePragma ![ConLike]  -- ^ The members
+
+  {-| DsFalseCompletePragma is an error for a COMPLETE pragma whose members
+      are all data constructors or transparent pattern synonyms that do not
+      cover their type: the pragma would make a match on them that misses a
+      value pass the checker, and fail at runtime.
+      See Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc.
+
+      Example(s):
+      data Choice a = Choice Bool a
+      pattern L :: a -> Choice a
+      pattern L a = Choice False a
+      {-# COMPLETE L #-}
+
+     Test cases:
+       TransparentPatSyn05
+  -}
+  | DsFalseCompletePragma ![ConLike]            -- ^ The members
+                          !MaxUncoveredPatterns
+                          !Id                    -- ^ The variable matched
+                          [Nabla]                -- ^ The values not matched
+
   deriving Generic
 
 

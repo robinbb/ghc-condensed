@@ -148,13 +148,23 @@ type PatSynBuilder = Maybe (Name, Type, Bool)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 A pattern synonym is transparent when its definition is made of data
 constructors, variables, wildcards, bangs, as-patterns, tuples, lists and
-view patterns that cannot fail, the data constructors binding no
-existential type variable and no constraint, and the synonym itself has
-neither:
+view patterns that cannot fail, where neither the data constructors nor
+the synonym bind an existential type variable:
 
     pattern Specified = Invisible SpecifiedSpec
     pattern P x y    <- Just (x, !y)
     pattern YMD y m d <- (toGregorian -> (y, m, d))
+    pattern SNat     <- (knownNatInstance -> KnownNatInstance)
+
+A data constructor may bind constraints, a dictionary or a GADT's
+equalities (@KnownNatInstance :: KnownNat n => KnownNatInstance n@), and
+the synonym may provide constraints (@SNat :: () => KnownNat n => SNat n@).
+The shape records the constructor at its universal type arguments, which
+determine its instantiated constraints; the checker binds fresh evidence
+for them, as for a GADT constructor in a match, so an equality reaches its
+type oracle. The synonym's own provided constraints are left out: the
+typechecker solved them from the definition's, and dropping a fact only
+makes the checker less precise, never wrong.
 
 Its 'psShape' records that definition, with every nested transparent
 synonym expanded, the synonym's arguments as 'PSArg', the other variables
@@ -179,11 +189,12 @@ GHC.HsToCore.Pmc.Solver) keys an expression by the representatives of its
 variables, so the second @view_k y@ finds the first.
 
 A view pattern that can fail, a literal, a lazy pattern, an or-pattern or
-an existential anywhere in the definition makes the synonym opaque, and its
-'psShape' Nothing: a view that can fail would be instantiated as a match
-that always might succeed, and no COMPLETE set naming it could be covered.
-A cast in the definition (a constructor pattern at a type family's type)
-is dropped, the cast being a nominal equality.
+an existential type variable anywhere in the definition or the synonym's
+type makes the synonym opaque, and its 'psShape' Nothing: a view that can
+fail would be instantiated as a match that always might succeed, and no
+COMPLETE set naming it could be covered. A cast in the definition (a
+constructor pattern at a type family's type) is dropped, the cast being a
+nominal equality.
 
 The pattern-match checker sees through a transparent synonym, so that a
 match on transparent synonyms needs no COMPLETE pragma:
@@ -210,7 +221,9 @@ match on transparent synonyms needs no COMPLETE pragma:
     renamed ('GHC.Rename.Module.irrefutablePatSynDef').
 
 A missing pattern is reported in terms of data constructors, since the
-checker never sees the synonym itself.
+checker never sees the synonym itself. A COMPLETE pragma all of whose
+members are transparent is therefore unnecessary or false, and either is
+an error: Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc.
 
 The shape is computed from the typechecked definition in
 GHC.Tc.TyCl.PatSyn, zonked with the rest of the synonym in

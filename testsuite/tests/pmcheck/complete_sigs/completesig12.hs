@@ -15,7 +15,8 @@ pattern G1 = G1'
 pattern G2 :: () => (a ~ Bool) => G a
 pattern G2 = G2'
 
-{-# COMPLETE G1, G2 #-}
+-- G1 and G2 are transparent: the checker sees GADT refinement through
+-- them, and no COMPLETE pragma is needed
 
 fa :: G a -> Int   -- exhaustive function
 fa G1 = 1

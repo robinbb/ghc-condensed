@@ -35,3 +35,6 @@ test('T25115', [extra_files(['T25115a.hs'])], multimod_compile_fail, ['T25115', 
 test('TransparentPatSyn01', normal, compile, [''])
 test('TransparentPatSyn02', normal, compile_fail, [''])
 test('TransparentPatSyn03', [extra_files(['TransparentPatSyn03A.hs'])], multimod_compile, ['TransparentPatSyn03', ''])
+test('TransparentPatSyn04', normal, compile_fail, [''])
+test('TransparentPatSyn05', normal, compile_fail, [''])
+test('TransparentPatSyn06', normal, compile, [''])

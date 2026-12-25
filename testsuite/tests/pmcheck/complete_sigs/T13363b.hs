@@ -1,4 +1,4 @@
-{-# LANGUAGE PatternSynonyms #-}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 
 module Lib where
 
@@ -6,12 +6,20 @@ import Prelude (fromInteger)
 
 import Data.Eq (Eq)
 import Prelude (error)
+import Data.Bool (Bool(True, False))
 
-data T = A | B | C
+-- The COMPLETE pragmas name opaque synonyms, views that can fail, whose
+-- claims the checker trusts: a pragma over data constructors would be
+-- decided, and an error when false.
+
+data T = A' | B | C'
   deriving Eq
 
+pattern A :: T
+pattern A <- ((\case { A' -> True; _ -> False }) -> True) where A = A'
+
 pattern BC :: T
-pattern BC = C
+pattern BC <- ((\case { C' -> True; _ -> False }) -> True) where BC = C'
 
 {-# COMPLETE A, BC #-}
 

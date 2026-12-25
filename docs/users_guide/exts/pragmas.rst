@@ -1070,9 +1070,12 @@ The most common usage of ``COMPLETE`` pragmas is with opaque
 *transparent* pattern synonym, one defined only by data constructors,
 variables, wildcards, bang patterns, as-patterns, tuples, lists, view
 patterns that cannot fail (``(toGregorian -> (y, m, d))``) and other
-transparent synonyms, with no existential type variable or provided
-constraint: it checks a match on such a synonym as a match on its
-definition. Such a synonym needs no ``COMPLETE`` pragma. For example, the
+transparent synonyms, with no existential type variable: it checks a match
+on such a synonym as a match on its definition. The synonym may provide
+constraints, and a constructor of its definition may bind a dictionary or a
+GADT's equality, as in ``pattern SNat <- (knownNatInstance ->
+KnownNatInstance)``. Such a synonym needs no ``COMPLETE`` pragma. For
+example, the
 data types ``2 * A`` and ``A + A`` are isomorphic, and a set of pattern
 synonyms can present one as the other: ::
 
@@ -1092,6 +1095,16 @@ The checker sees that ``foo`` is total; without its second equation, the
 match would be reported as missing ``Choice True _``. A missing pattern is
 always reported in terms of data constructors, and a clause that the
 definitions of earlier synonyms cover is redundant.
+
+A ``COMPLETE`` pragma all of whose members are data constructors or
+transparent synonyms is an error, since the checker decides the claim
+itself. ``{-# COMPLETE LeftChoice, RightChoice #-}`` is *unnecessary*: the
+two synonyms cover ``Choice`` without it. ``{-# COMPLETE LeftChoice #-}``
+is *false*: the error names the value it misses, ``Choice True _``, which
+the pragma would otherwise let a match on ``LeftChoice`` alone miss at
+runtime. A set whose result type does not instantiate its type constructor
+at fresh type variables (a member ``pattern P :: Choice Int``) is not
+decided.
 
 A synonym defined with a view pattern that can fail, a literal or an
 existential is opaque: the checker assumes that any match on it can fail, and only a

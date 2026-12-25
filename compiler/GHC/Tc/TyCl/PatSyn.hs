@@ -734,8 +734,8 @@ tc_patsyn_finish lname dir is_infix lpat' prag_fn
 
        -- The definition, for the pattern-match checker
        -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
-       ; let shape | null ex_tvs, null prov_theta = patSynShapeOf (unLoc lname) args lpat'
-                   | otherwise                    = Nothing
+       ; let shape | null ex_tvs = patSynShapeOf (unLoc lname) args lpat'
+                   | otherwise   = Nothing
        ; traceTc "tc_patsyn_finish shape" (ppr shape)
 
        -- Make the PatSyn itself
@@ -876,13 +876,12 @@ patSynShapeOf name args lpat
                                  (Just (PSCon nilDataCon [elt_ty] []))
                                  ps
       ConPat { pat_con = L _ cl, pat_args = details
-             , pat_con_ext = ConPatTc { cpt_arg_tys = tys, cpt_tvs = [], cpt_dicts = [] } }
+             , pat_con_ext = ConPatTc { cpt_arg_tys = tys, cpt_tvs = [] } }
         -> do { fields <- con_details cl details
               ; case cl of
                   RealDataCon dc -> con dc tys fields
                   PatSynCon ps
-                    | isVanillaPatSyn ps
-                    , Just shape <- patSynShape ps
+                    | Just shape <- patSynShape ps
                     -> do { args' <- mapM (maybe (Just PSWild) (go ids . unLoc)) fields
                           ; let subst = zipTvSubst (binderVars (patSynUnivTyVarBinders ps)) tys
                           ; inline subst args' shape }

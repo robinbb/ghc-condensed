@@ -444,6 +444,7 @@ initTcGblEnv hsc_env hsc_src keep_rn_syntax mod' loc =
           , tcg_plugins             = tcm_plugins_var
           , tcg_top_loc             = loc
           , tcg_complete_matches    = []
+          , tcg_complete_sigs       = []
           , tcg_cc_st               = cc_st_var
           , tcg_next_wrapper_num    = next_wrapper_num
       } }

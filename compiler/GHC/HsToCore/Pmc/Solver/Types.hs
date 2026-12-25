@@ -15,7 +15,7 @@ module GHC.HsToCore.Pmc.Solver.Types (
 
         -- * Normalised refinement types
         BotInfo(..), PmAltConApp(..), VarInfo(..), TmState(..), TyState(..),
-        Nabla(..), Nablas(..), initNablas,
+        Nabla(..), Nablas(..), initNablas, initTyState,
         lookupRefuts, lookupSolution,
 
         -- ** Looking up 'VarInfo'

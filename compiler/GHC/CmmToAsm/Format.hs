@@ -1,6 +1,3 @@
-{-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE ViewPatterns #-}
-
 -- | Formats on this architecture
 --      A Format is a combination of width and class
 --
@@ -12,7 +9,7 @@
 --              properly. eg SPARC doesn't care about FF80.
 --
 module GHC.CmmToAsm.Format (
-    Format(.., IntegerFormat),
+    Format(..),
     ScalarFormat(..),
     intFormat,
     floatFormat,
@@ -93,18 +90,6 @@ data Format
         | VecFormat !Length       -- ^ number of elements (always at least 2)
                     !ScalarFormat -- ^ format of each element
         deriving (Show, Eq, Ord)
-
-pattern IntegerFormat :: Format
-pattern IntegerFormat <- ( isIntegerFormat -> True )
-{-# COMPLETE IntegerFormat, FF32, FF64, VecFormat #-}
-
-isIntegerFormat :: Format -> Bool
-isIntegerFormat = \case
-  II8  -> True
-  II16 -> True
-  II32 -> True
-  II64 -> True
-  _    -> False
 
 
 instance Outputable Format where

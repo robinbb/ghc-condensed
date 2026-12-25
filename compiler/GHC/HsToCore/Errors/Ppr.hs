@@ -205,6 +205,21 @@ instance Diagnostic DsMessage where
            2
            (hsep $ punctuate comma $
             map ppr (take maxCons cons) ++ [ ellipsis | lengthExceeds cons maxCons ])
+    DsUnnecessaryCompletePragma cons -> mkSimpleDecorated $
+      hang (text "This COMPLETE pragma is unnecessary:")
+           2
+           (text "the pattern-match checker sees through"
+              <+> pprQuotedList cons <> comma
+            $$ text "which" <+> cover cons <+> itsOrTheir cons <+> text "type without it")
+    DsFalseCompletePragma cons maxPatterns var nablas -> mkSimpleDecorated $
+      let us = map (\nabla -> pprUncovered nabla [var]) nablas
+      in vcat [ hang (text "This COMPLETE pragma is false:")
+                     2
+                     (pprQuotedList cons
+                        <+> doOrDoes cons <+> text "not cover type" <+> quotes (ppr (idType var)))
+              , hang (text "Values not matched:")
+                     4
+                     (vcat (take maxPatterns us) $$ dots maxPatterns us) ]
 
   diagnosticReason = \case
     DsUnknownMessage m          -> diagnosticReason m
@@ -232,6 +247,8 @@ instance Diagnostic DsMessage where
     DsRuleMightInlineFirst{}                    -> ErrorWithoutFlag
     DsAnotherRuleMightFireFirst{}               -> ErrorWithoutFlag
     DsIncompleteRecordSelector{}                -> ErrorWithoutFlag
+    DsUnnecessaryCompletePragma{}               -> ErrorWithoutFlag
+    DsFalseCompletePragma{}                     -> ErrorWithoutFlag
 
   diagnosticHints = \case
     DsUnknownMessage m          -> diagnosticHints m
@@ -266,6 +283,8 @@ instance Diagnostic DsMessage where
     DsRuleMightInlineFirst _ lhs_id rule_act    -> [SuggestAddInlineOrNoInlinePragma lhs_id rule_act]
     DsAnotherRuleMightFireFirst _ bad_rule _    -> [SuggestAddPhaseToCompetingRule bad_rule]
     DsIncompleteRecordSelector{}                -> noHints
+    DsUnnecessaryCompletePragma{}               -> noHints
+    DsFalseCompletePragma{}                     -> noHints
 
   diagnosticCode = constructorCode @GHC
 
@@ -309,6 +328,11 @@ pprContext singular' kind msg rest_of_msg_fun
              FunRhs { mc_fun = L _ fun }
                   -> (pprMatchContext kind, \ pp -> ppr fun <+> pp)
              _    -> (pprMatchContext kind, \ pp -> pp)
+
+-- | "cover" or "covers", agreeing with a list of subjects
+cover :: [a] -> SDoc
+cover [_] = text "covers"
+cover _   = text "cover"
 
 dots :: Int -> [a] -> SDoc
 dots maxPatterns qs

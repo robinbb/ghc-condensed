@@ -5,7 +5,8 @@
 -- In terms of the paper, this module is concerned with Sections 3.1, Figure 4,
 -- in particular.
 module GHC.HsToCore.Pmc.Desugar (
-      desugarPatBind, desugarGRHSs, desugarMatches, desugarEmptyCase
+      desugarPatBind, desugarGRHSs, desugarMatches, desugarEmptyCase,
+      desugarPatSynShape
     ) where
 
 import GHC.Prelude
@@ -388,10 +389,13 @@ desugarPatSynShape x subst shape tagged_pats = do
       (grds, vars) <- go y p
       pure (grds, (n, y) : vars)
     go y (PSCon dc tys ps) = do
-      let arg_tys = map scaledThing (dataConInstOrigArgTys dc (substTys subst tys))
+      let (_, theta, arg_tys) = dataConInstSig dc (substTys subst tys)
+      dicts <- mapM mkPmId theta
       zs <- mapM mkPmId arg_tys
       (grdss, varss) <- unzip <$> zipWithM go zs ps
-      pure (vanillaConGrd y dc zs `consGrdDag` sequenceGrdDags grdss, concat varss)
+      let con_grd = PmCon { pm_id = y, pm_con_con = PmAltConLike (RealDataCon dc)
+                          , pm_con_tvs = [], pm_con_dicts = dicts, pm_con_args = zs }
+      pure (con_grd `consGrdDag` sequenceGrdDags grdss, concat varss)
     go y (PSView v i ty p) = do
       let ty' = substTy subst ty
       z <- mkPmId ty'

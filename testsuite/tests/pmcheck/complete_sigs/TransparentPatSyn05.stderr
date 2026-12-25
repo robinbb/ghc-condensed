@@ -1,0 +1,13 @@
+TransparentPatSyn05.hs:13:1: error: [GHC-50841]
+    This COMPLETE pragma is false:
+      ‘LeftChoice’ does not cover type ‘Choice a’
+    Values not matched: Choice True _
+
+TransparentPatSyn05.hs:16:1: error: [GHC-50841]
+    This COMPLETE pragma is false: ‘A’, ‘B’ do not cover type ‘T’
+    Values not matched: C
+
+TransparentPatSyn05.hs:24:1: error: [GHC-50841]
+    This COMPLETE pragma is false: ‘PI’ does not cover type ‘G a’
+    Values not matched: GB
+

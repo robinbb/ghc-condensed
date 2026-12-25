@@ -1,6 +1,9 @@
 RecompCompletePragmaB.hs:10:16: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
-    In a record update: Patterns of type ‘T’ not matched: MkU _
+    In a record update:
+        Patterns of type ‘T’ not matched:
+            MkT _
+            MkU _
 
 RecompCompletePragmaB.hs:14:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature: canary :: ()

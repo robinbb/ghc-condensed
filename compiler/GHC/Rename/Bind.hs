@@ -27,7 +27,7 @@ module GHC.Rename.Bind (
    rejectBootDecls,
 
    -- Utility for COMPLETE pragmas
-   localCompletePragmas
+   addLocalCompletePragmas
    ) where
 
 import GHC.Prelude
@@ -335,9 +335,7 @@ rnValBindsRHS ctxt (ValBinds _ vbinds)
 
        -- Update the TcGblEnv with renamed COMPLETE pragmas from the current
        -- module, for pattern irrefutability checking in do notation.
-       ; let localCompletePrags = localCompletePragmas sigs'
-       ; updGblEnv (\gblEnv -> gblEnv { tcg_complete_matches = tcg_complete_matches gblEnv ++ localCompletePrags
-                                      , tcg_complete_match_env = tcg_complete_match_env gblEnv ++ localCompletePrags }) $
+       ; updGblEnv (addLocalCompletePragmas sigs') $
     do { binds_w_dus <- mapM (rnLBind (mkScopedTvFn sigs')) mbinds
        ; let !(anal_binds, anal_dus) = depAnalBinds binds_w_dus
 
@@ -973,12 +971,10 @@ rnMethodBinds is_cls_decl cls ktv_names binds sigs
        ; (spec_prags', spg_fvs) <- renameSigs sig_ctxt spec_prags
        ; (other_sigs', sig_fvs) <- bindLocalNamesFV ktv_names $
                                       renameSigs sig_ctxt other_sigs
-       ; let localCompletePrags = localCompletePragmas spec_prags'
 
        -- Update the TcGblEnv with renamed COMPLETE pragmas from the current
        -- module, for pattern irrefutability checking in do notation.
-       ; updGblEnv (\gblEnv -> gblEnv { tcg_complete_matches = tcg_complete_matches gblEnv ++ localCompletePrags
-                                      , tcg_complete_match_env = tcg_complete_match_env gblEnv ++ localCompletePrags}) $
+       ; updGblEnv (addLocalCompletePragmas spec_prags') $
     do {
        -- Rename the bindings RHSs, with the type variables from the
        -- class/instance head in scope.
@@ -1282,12 +1278,19 @@ checkDupMinimalSigs sigs
       sig1 : sig2 : otherSigs -> dupMinimalSigErr sig1 sig2 otherSigs
       _ -> return ()
 
-localCompletePragmas :: [LSig GhcRn] -> CompleteMatches
-localCompletePragmas sigs = mapMaybe (getCompleteSig . unLoc) $ reverse sigs
+-- | Add the renamed COMPLETE pragmas of the current module to the
+-- environment, with their locations for the desugarer's check of each.
+addLocalCompletePragmas :: [LSig GhcRn] -> TcGblEnv -> TcGblEnv
+addLocalCompletePragmas sigs env
+  = env { tcg_complete_matches   = tcg_complete_matches env ++ map unLoc prags
+        , tcg_complete_match_env = tcg_complete_match_env env ++ map unLoc prags
+        , tcg_complete_sigs      = tcg_complete_sigs env ++ prags }
   where
-    getCompleteSig = \case
+    prags = mapMaybe getCompleteSig $ reverse sigs
+    getCompleteSig (L loc sig) = case sig of
       CompleteMatchSig _ cons mbTyCon ->
-        Just $ CompleteMatch (mkUniqDSet $ map unLoc cons) (fmap unLoc mbTyCon)
+        Just $ L (locA loc) $
+          CompleteMatch (mkUniqDSet $ map unLoc cons) (fmap unLoc mbTyCon)
       _ -> Nothing
   -- SG: for some reason I haven't investigated further, the signatures come in
   -- backwards wrt. declaration order. So we reverse them here, because it makes

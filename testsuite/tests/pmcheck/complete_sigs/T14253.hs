@@ -1,5 +1,6 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE TypeOperators #-}
+{-# LANGUAGE ViewPatterns #-}
 
 module T14253 where
 
@@ -11,7 +12,7 @@ import Data.Kind
 
 type TypeRep :: k -> Type
 data TypeRep a where
-    Con :: TypeRep (a :: k)
+    Con' :: TypeRep (a :: k)
     TrFun   :: forall (r1 :: RuntimeRep) (r2 :: RuntimeRep)
                       (a :: TYPE r1) (b :: TYPE r2).
                TypeRep a
@@ -29,6 +30,11 @@ pattern Fun arg res <- TrFun arg res
 
 data Dynamic where
     Dynamic :: forall a. TypeRep a -> a -> Dynamic
+
+-- Opaque, a view that can fail, so that the pragma is a claim the checker
+-- trusts
+pattern Con :: TypeRep a
+pattern Con <- ((\case { Con' -> True; _ -> False }) -> True) where Con = Con'
 
 -- Adding this results in failure
 {-# COMPLETE Con #-}

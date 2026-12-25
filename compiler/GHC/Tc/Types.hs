@@ -704,6 +704,11 @@ data TcGblEnv
         tcg_complete_matches :: !CompleteMatches,
         -- ^ Complete matches defined in this module.
 
+        tcg_complete_sigs :: [Located CompleteMatch],
+        -- ^ The COMPLETE pragmas of 'tcg_complete_matches' with their
+        -- locations, which the desugarer checks.
+        -- See Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc
+
         tcg_cc_st   :: TcRef CostCentreState,
         -- ^ Tracking indices for cost centre annotations
 

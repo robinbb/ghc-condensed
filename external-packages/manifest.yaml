@@ -4562,6 +4562,9 @@ packages:
   patched: >-
     Later hunk: the private parsers-0.12.12 copy's cabal file loses
     -Wno-unused-do-bind, a flag this compiler lacks.
+    Later hunk: the private fin-0.3.2 copy (a dependency of rere, which
+    Cabal-described uses) loses its COMPLETE pragma for SZ and SS', which no
+    match in the corpus uses.
 - name: cabal-testsuite
   version: '3'
   tier: 2

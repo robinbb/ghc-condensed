@@ -14,7 +14,7 @@ module GHC.HsToCore (
     deSugar, deSugarExpr
     ) where
 
-import Control.Monad (guard)
+import Control.Monad (guard, unless)
 
 import GHC.Prelude
 
@@ -29,6 +29,7 @@ import GHC.Driver.Plugins
 import GHC.Hs
 
 import GHC.HsToCore.Monad
+import GHC.HsToCore.Pmc ( pmcCompletePragmas )
 import GHC.HsToCore.Errors.Types
 import GHC.HsToCore.Expr
 import GHC.HsToCore.Binds
@@ -192,7 +193,10 @@ deSugar hsc_env
             _ -> pure $ emptyHpcInfo
 
         ; (msgs, mb_res) <- initDs hsc_env tcg_env $
-                       do { dsEvBinds ev_binds $ \ ds_ev_binds -> do
+                       do { -- See Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc
+                            unless (isHsBootOrSig hsc_src) $
+                              pmcCompletePragmas (tcg_complete_sigs tcg_env)
+                          ; dsEvBinds ev_binds $ \ ds_ev_binds -> do
                           { core_prs <- dsTopLHsBinds binds_cvr
                           ; core_prs' <- patchMagicDefns core_prs
                           ; (spec_prs, spec_rules) <- dsImpSpecs imp_specs

@@ -13,7 +13,6 @@ pattern STooGoodToBeTrue :: forall (z :: Bool). ()
                          => z ~ True
                          => SBool z
 pattern STooGoodToBeTrue = STrue
-{-# COMPLETE SFalse, STooGoodToBeTrue #-}
 
 wibble :: SBool z -> Bool
 wibble STrue = True

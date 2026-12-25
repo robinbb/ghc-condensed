@@ -6,6 +6,7 @@ module T13098 where
 
 import Prelude (fromInteger)
 
+import Data.Bool (Bool(True))
 import Data.Maybe (Maybe(Nothing))
 import Control.Monad (sequence)
 import Data.Int (Int)
@@ -13,8 +14,13 @@ import Data.Int (Int)
 import Language.Haskell.TH
 
 $( sequence [ dataD (cxt []) (mkName "T") [PlainTV (mkName "a") BndrReq]
-                     Nothing [normalC (mkName "T") []] []
-          , pragCompleteD [mkName "T"] Nothing ] )
+                     Nothing [normalC (mkName "T") []] [] ] )
+
+-- Opaque, a view that can fail, so that the spliced pragma is not decided
+pattern U :: T a
+pattern U <- ((\T -> True) -> True)
+
+$( sequence [ pragCompleteD [mkName "U"] Nothing ] )
 
 $([d| class LL f where
         go :: f a -> ()

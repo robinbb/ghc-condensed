@@ -1,10 +1,12 @@
 {-# LANGUAGE PatternSynonyms #-}
+{-# LANGUAGE ViewPatterns #-}
 module Main where
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 
 import Data.List (all)
+import Data.Bool (Bool(True, False))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Control.Monad (Monad(return))
@@ -52,13 +54,18 @@ noMethodTest = do r <- try (evaluate (Just () `plus` Just ()))
                       Right _                  -> error "help!"
 
 -- No match may fail by its own shape in this compiler (a record update
--- included); the one way left is a COMPLETE pragma that lies: IsR1 does
--- not cover R2
+-- included); the one way left is a COMPLETE pragma that lies about an
+-- opaque synonym: IsR1 does not cover R2 (a false pragma over a
+-- transparent synonym is an error)
 data R = R1 | R2
 
 pattern IsR1 :: R
-pattern IsR1 <- R1
+pattern IsR1 <- (isR1 -> True)
 {-# COMPLETE IsR1 #-}
+
+isR1 :: R -> Bool
+isR1 R1 = True
+isR1 R2 = False
 
 patMatchTest :: IO ()
 patMatchTest = catch (case test1 R2 of { R2 -> return (); R1 -> return () })

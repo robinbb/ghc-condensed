@@ -1,11 +1,11 @@
-{-# language PatternSynonyms #-}
+{-# language PatternSynonyms, ViewPatterns #-}
 -- Taken from the Dhall library
 module T17096 where
 
 import Prelude (fromInteger)
 
 import Data.List (all, map, null)
-import Data.Maybe (Maybe)
+import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, (&&))
@@ -328,4 +328,7 @@ isNormalized = loop
     , ImportAlt
     , Embed
  #-}
-pattern Let' x mA a b = Let x mA a b
+-- Opaque, a view that can fail, so that the COMPLETE pragma is a claim the
+-- checker trusts
+pattern Let' x mA a b <- ((\case { Let x' mA' a' b' -> Just (x', mA', a', b'); _ -> Nothing }) -> Just (x, mA, a, b)) where
+  Let' x mA a b = Let x mA a b

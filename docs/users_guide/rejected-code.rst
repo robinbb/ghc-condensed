@@ -392,6 +392,25 @@ pattern can fail is written as a ``case`` with such an alternative: ::
     k = case f y of { Just k -> k; _ -> error "no k" }
     h = \case { [] -> 2; _ -> error "h: unexpected value" }
 
+.. _decided-complete-pragmas:
+
+.. index::
+   single: COMPLETE pragma, unnecessary
+   single: COMPLETE pragma, false
+
+A ``COMPLETE`` pragma all of whose members are data constructors or
+transparent pattern synonyms is an error: the checker decides its claim
+without it. When the members cover their type the pragma is unnecessary;
+when they do not, it is false, and the error names a value they miss,
+which the pragma would otherwise let a match miss at runtime: ::
+
+    data Choice a = Choice Bool a
+    pattern L, R :: a -> Choice a
+    pattern L a = Choice False a
+    pattern R a = Choice True a
+    {-# COMPLETE L, R #-}    -- unnecessary
+    {-# COMPLETE L #-}       -- false: Choice True _ is not matched
+
 .. _overlapping-patterns:
 
 .. index::

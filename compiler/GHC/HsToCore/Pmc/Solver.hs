@@ -25,7 +25,7 @@ module GHC.HsToCore.Pmc.Solver (
         addPhiCtNablas,
         addPhiCtsNablas,
 
-        isInhabited, inhabitationTestAll,
+        isInhabited, inhabitationTestAll, conLikeInstSubst,
         generateInhabitingPatterns, GenerateInhabitingPatternsMode(..)
 
     ) where
@@ -1665,14 +1665,22 @@ patSynShapeCts subst = go
     go y (PSBang p) = (PhiNotBotCt y :) <$> go y p
     go y (PSAs _ p) = go y p
     go y (PSCon dc tys ps) = do
-      let arg_tys = map scaledThing (dataConInstOrigArgTys dc (substTys subst tys))
+      let (_, theta, arg_tys) = dataConInstSig dc (substTys subst tys)
       zs <- mapM mkPmId arg_tys
       cts <- zipWithM go zs ps
-      pure (PhiConCt y (PmAltConLike (RealDataCon dc)) [] [] zs : concat cts)
+      pure (PhiConCt y (PmAltConLike (RealDataCon dc)) [] theta zs : concat cts)
     go y (PSView v i ty p) = do
       let ty' = substTy subst ty
       z <- mkPmId ty'
       (PhiCoreCt z (patSynViewExpr v i ty' y) :) <$> go z p
+
+-- | The substitution for the universal type variables of a 'ConLike' whose
+-- result type the given type instantiates, if it does.
+-- See Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc
+conLikeInstSubst :: Type -> ConLike -> DsM (Maybe Subst)
+conLikeInstSubst ty con = do
+  env <- dsGetFamInstEnvs
+  matchConLikeResTy env initTyState ty con
 
 -- | @matchConLikeResTy _ _ ty K@ tries to match @ty@ against the result
 -- type of @K@, @res_ty@. It returns a substitution @s@ for @K@'s universal
