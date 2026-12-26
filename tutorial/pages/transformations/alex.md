@@ -7,6 +7,7 @@ summary: >-
 flags:
   - RebindableSyntax
   - -Wunused-matches
+  - -Wunused-top-binds
 codes:
   - GHC-04924
   - GHC-76037
@@ -318,3 +319,151 @@ top and bottom: every chapter of this tutorial applies to it.
 
 GHC's `-Werror=unused-matches` makes its warning an error with the fork's
 code, `GHC-40910`: the fork's alex writes no pragma that turns it off.
+
+## Input functions that alex no longer calls
+
+A lexer without a `%wrapper` defines the functions through which the
+generated code reads its input. The stock alex writes predicates that call
+`alexInputPrevChar` whether the rules use them or not, and a pragma that
+turns off GHC's warning about unused bindings, so a lexer could also define
+`alexGetChar`, which nothing calls, without a warning. The fork's alex
+writes only the code that the lexer's rules need, and here, where no rule
+looks at the previous character, nothing calls either function. Defined and
+unused, each is an error, `GHC-40910` ([Names and bindings](bindings.md)),
+reported at its line of the `.x` file.
+
+```{.haskell example=alex-input-functions variant=before build=cabal tools=fork file=src/Lexer.x ghc=ok staging-options="-Werror=unused-top-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910 run=yes}
+{
+module Lexer (Token (..), lexer) where
+
+import Data.Char (ord)
+import Data.Word (Word8)
+import Prelude
+}
+
+$digit = 0-9
+
+tokens :-
+  $white+  ;
+  $digit+  { \s -> TNum (read s) }
+  \+       { \_ -> TPlus }
+
+{
+data Token = TNum Int | TPlus
+  deriving (Show)
+
+type AlexInput = (Char, String)
+
+alexGetByte :: AlexInput -> Maybe (Word8, AlexInput)
+alexGetByte (_, c : cs) = Just (fromIntegral (ord c), (c, cs))
+alexGetByte (_, []) = Nothing
+
+alexInputPrevChar :: AlexInput -> Char
+alexInputPrevChar (c, _) = c
+
+alexGetChar :: AlexInput -> Maybe (Char, AlexInput)
+alexGetChar (_, c : cs) = Just (c, (c, cs))
+alexGetChar (_, []) = Nothing
+
+lexer :: String -> [Token]
+lexer s = go ('\n', s)
+  where
+    go input@(_, rest) = case alexScan input 0 of
+      AlexEOF -> []
+      AlexError _ -> error "lexical error"
+      AlexSkip input' _ -> go input'
+      AlexToken input' len action -> action (take len rest) : go input'
+}
+```
+
+```{.cabal .hidden example=alex-input-functions variant=before file=sum.cabal}
+cabal-version: 3.0
+name:          sum
+version:       0.1
+build-type:    Simple
+
+executable sum
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+```{.haskell .hidden example=alex-input-functions variant=before file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Prelude (IO, mapM_, print)
+
+main :: IO ()
+main = mapM_ print (lexer "12 + 30")
+```
+
+The rewrite deletes the two functions.
+
+```{.haskell example=alex-input-functions variant=after file=src/Lexer.x staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok run=yes}
+{
+module Lexer (Token (..), lexer) where
+
+import Data.Char (ord)
+import Data.Word (Word8)
+import Prelude
+}
+
+$digit = 0-9
+
+tokens :-
+  $white+  ;
+  $digit+  { \s -> TNum (read s) }
+  \+       { \_ -> TPlus }
+
+{
+data Token = TNum Int | TPlus
+  deriving (Show)
+
+type AlexInput = (Char, String)
+
+alexGetByte :: AlexInput -> Maybe (Word8, AlexInput)
+alexGetByte (_, c : cs) = Just (fromIntegral (ord c), (c, cs))
+alexGetByte (_, []) = Nothing
+
+lexer :: String -> [Token]
+lexer s = go ('\n', s)
+  where
+    go input@(_, rest) = case alexScan input 0 of
+      AlexEOF -> []
+      AlexError _ -> error "lexical error"
+      AlexSkip input' _ -> go input'
+      AlexToken input' len action -> action (take len rest) : go input'
+}
+```
+
+```{.cabal .hidden example=alex-input-functions variant=after file=sum.cabal}
+cabal-version: 3.0
+name:          sum
+version:       0.1
+build-type:    Simple
+
+executable sum
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+```{.haskell .hidden example=alex-input-functions variant=after file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Prelude (IO, mapM_, print)
+
+main :: IO ()
+main = mapM_ print (lexer "12 + 30")
+```
+
+### Staging with GHC
+
+GHC's `-Werror=unused-top-binds` makes its warning about the two functions
+an error with the fork's code, `GHC-40910`.

@@ -9,29 +9,6 @@ builds do on every input compared. Each item says what the port met and
 where the fix belongs; every new claim needs an example that `check`
 passes.
 
-- **Happy grammars** (Happy grammars):
-  - Two terminals with the same token pattern (language-c's `__fp16` and
-    `_Float16`, both `CTokFloatN 16 False _`): happy's token `case` then
-    has a redundant alternative, `GHC-53633`, which `%token.complete` does
-    not cure. The second terminal can never be produced; delete it and its
-    productions. Add a section, and link it from the index entry of
-    `GHC-53633`.
-  - Tabs in a `.y` file (`GHC-94817`): the fork reports the generated
-    module's first tab, and happy moves the first line of each action to
-    another column, so the Source text chapter's column rule does not
-    apply as written. Say which tabs are safe to expand (leading
-    whitespace that happy copies whole, the space between a rule and its
-    action, `%token` patterns) and which need care.
-  - Errors in a grammar's own code are reported at lines of the generated
-    module. Say so where the chapter's last section speaks of it, and name
-    the typical findings, which happy's `-w` pragma hid from GHC: unused
-    imports in the header, and `case $1 of` matches on a token without a
-    catch-all.
-  - Alex: name the wrapper functions that a lexer defines for the stock
-    alex's template and that the fork's alex no longer calls
-    (`alexGetChar`, and `alexInputPrevChar` where the lexer defines it),
-    which are then unused, `GHC-40910`.
-
 - **Smaller gaps:**
   - Names and bindings, "Shadowing": when the inner binding repeats the
     definition that it shadows (hscolour's local

@@ -10,12 +10,17 @@ flags:
   - TypeSynonymInstances
   - -Woverlapping-patterns
   - -Wunused-matches
+  - -Wtabs
+  - -Wunused-imports
+  - -Wincomplete-patterns
 codes:
   - GHC-46537
   - GHC-76037
   - GHC-53633
   - GHC-62161
   - GHC-40910
+  - GHC-94817
+  - GHC-66111
 ---
 
 happy turns a grammar, a `.y` file, into a Haskell module: it copies the
@@ -539,6 +544,360 @@ module's own options come
 last](../porting.md#a-modules-own-options-come-last)). GHC cannot stage
 this change.
 
+## Two tokens with one pattern
+
+happy writes one alternative of its token `case` for each token of the
+`%token` list, so two tokens with the same pattern give two alternatives
+with one pattern, and the fork rejects the second as a redundant match,
+`GHC-53633`, with `%token.complete` or without it. Here the lexer makes
+the same token of `+` and of the word `plus`, and the grammar gives that
+token two names.
+
+```{.haskell example=duplicate-token variant=before build=cabal tools=fork file=src/Parser.y ghc=ok staging-options="-Werror=overlapping-patterns" ghc-staged=ok fork=fail:GHC-53633 run=yes}
+{
+module Parser (parse) where
+
+import Lexer (Token (..))
+import Prelude
+}
+
+%name parse
+%tokentype { Token }
+%error { parseError }
+
+%token.complete
+%token
+  num    { TNum $$ }
+  '+'    { TPlus }
+  'plus' { TPlus }
+  '*'    { TTimes }
+
+%left '+' 'plus'
+%left '*'
+%%
+
+Exp : Exp '+' Exp    { $1 + $3 }
+    | Exp 'plus' Exp { $1 + $3 }
+    | Exp '*' Exp    { $1 * $3 }
+    | num            { $1 }
+
+{
+parseError :: [Token] -> a
+parseError _ = error "parse error"
+}
+```
+
+The lexer:
+```{.haskell example=duplicate-token variant=before file=src/Lexer.hs}
+module Lexer (Token (..), lexer) where
+
+import Prelude (Int, Show, String, map, read, words, (.))
+
+data Token = TNum Int | TPlus | TTimes
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = map token . words
+
+token :: String -> Token
+token "+" = TPlus
+token "plus" = TPlus
+token "*" = TTimes
+token s = TNum (read s)
+```
+
+```{.haskell .hidden example=duplicate-token variant=before file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Parser (parse)
+import Prelude (IO, print)
+
+main :: IO ()
+main = print (parse (lexer "2 plus 3 * 4"))
+```
+
+```{.cabal .hidden example=duplicate-token variant=before file=calc.cabal}
+cabal-version: 3.0
+name:          calc
+version:       0.1
+build-type:    Simple
+
+executable calc
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer, Parser
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+The parser can never receive the second token: the first alternative
+takes every `TPlus`. The rewrite deletes the second token and the rules
+that use it, and the parser reads `plus` as it read it before, through the
+first.
+```{.haskell example=duplicate-token variant=after file=src/Parser.y staging-options="-Werror=overlapping-patterns" ghc-staged=ok fork=ok run=yes}
+{
+module Parser (parse) where
+
+import Lexer (Token (..))
+import Prelude
+}
+
+%name parse
+%tokentype { Token }
+%error { parseError }
+
+%token.complete
+%token
+  num { TNum $$ }
+  '+' { TPlus }
+  '*' { TTimes }
+
+%left '+'
+%left '*'
+%%
+
+Exp : Exp '+' Exp { $1 + $3 }
+    | Exp '*' Exp { $1 * $3 }
+    | num         { $1 }
+
+{
+parseError :: [Token] -> a
+parseError _ = error "parse error"
+}
+```
+
+```{.haskell .hidden example=duplicate-token variant=after file=src/Lexer.hs}
+module Lexer (Token (..), lexer) where
+
+import Prelude (Int, Show, String, map, read, words, (.))
+
+data Token = TNum Int | TPlus | TTimes
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = map token . words
+
+token :: String -> Token
+token "+" = TPlus
+token "plus" = TPlus
+token "*" = TTimes
+token s = TNum (read s)
+```
+
+```{.haskell .hidden example=duplicate-token variant=after file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Parser (parse)
+import Prelude (IO, print)
+
+main :: IO ()
+main = print (parse (lexer "2 plus 3 * 4"))
+```
+
+```{.cabal .hidden example=duplicate-token variant=after file=calc.cabal}
+cabal-version: 3.0
+name:          calc
+version:       0.1
+build-type:    Simple
+
+executable calc
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer, Parser
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+### Staging with GHC
+
+GHC accepts the *before* variant even under `-Werror=overlapping-patterns`,
+for the reason given for the wildcard above: the `-w` pragma that happy
+writes. GHC cannot stage this change.
+
+## Tabs in a grammar
+
+A tab in a grammar is an error only where happy copies it into the
+generated module, and the fork reports it there, at the module's first
+tab ([Source text: Tabs](source-text.md#tabs)). happy copies the code in
+the file's braces whole, and the lines of an action after its first, but
+not the space between a rule and its action or the lines of the `%token`
+list. Here the tabs that the fork counts are those of the second and third
+lines of the last action and of the `where` clause at the end.
+
+```{.haskell example=grammar-tabs variant=before build=cabal tools=fork file=src/Parser.y ghc=ok staging-options="-Werror=tabs" ghc-staged=ok fork=fail:GHC-94817 run=yes}
+{
+module Parser (parse) where
+
+import Lexer (Token (..))
+import Prelude
+}
+
+%name parse
+%tokentype { Token }
+%error { parseError }
+
+%token.complete
+%token
+  num { TNum $$ }
+  '+' { TPlus }
+  '*' { TTimes }
+
+%left '+'
+%left '*'
+%%
+
+Exp : Exp '+' Exp	{ $1 + $3 }
+    | Exp '*' Exp	{ $1 * $3 }
+    | num		{ case $1 of
+			    0 -> 0
+			    n -> n }
+
+{
+parseError :: [Token] -> a
+parseError _ = failure
+  where
+	failure = error "parse error"
+}
+```
+
+```{.haskell .hidden example=grammar-tabs variant=before file=src/Lexer.hs}
+module Lexer (Token (..), lexer) where
+
+import Prelude (Int, Show, String, map, read, words, (.))
+
+data Token = TNum Int | TPlus | TTimes
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = map token . words
+
+token :: String -> Token
+token "+" = TPlus
+token "*" = TTimes
+token s = TNum (read s)
+```
+
+```{.haskell .hidden example=grammar-tabs variant=before file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Parser (parse)
+import Prelude (IO, print)
+
+main :: IO ()
+main = print (parse (lexer "2 + 3 * 4"))
+```
+
+```{.cabal .hidden example=grammar-tabs variant=before file=calc.cabal}
+cabal-version: 3.0
+name:          calc
+version:       0.1
+build-type:    Simple
+
+executable calc
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer, Parser
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+A line that happy copies whole keeps its column, so the Source text
+chapter's rewrite applies to it as written: each tab becomes the spaces
+that reach the next column that is a multiple of eight, plus one, counted
+in the `.y` file. The rewrite expands every tab of the grammar that way.
+```{.haskell example=grammar-tabs variant=after file=src/Parser.y staging-options="-Werror=tabs" ghc-staged=ok fork=ok run=yes}
+{
+module Parser (parse) where
+
+import Lexer (Token (..))
+import Prelude
+}
+
+%name parse
+%tokentype { Token }
+%error { parseError }
+
+%token.complete
+%token
+  num { TNum $$ }
+  '+' { TPlus }
+  '*' { TTimes }
+
+%left '+'
+%left '*'
+%%
+
+Exp : Exp '+' Exp       { $1 + $3 }
+    | Exp '*' Exp       { $1 * $3 }
+    | num               { case $1 of
+                            0 -> 0
+                            n -> n }
+
+{
+parseError :: [Token] -> a
+parseError _ = failure
+  where
+        failure = error "parse error"
+}
+```
+
+```{.haskell .hidden example=grammar-tabs variant=after file=src/Lexer.hs}
+module Lexer (Token (..), lexer) where
+
+import Prelude (Int, Show, String, map, read, words, (.))
+
+data Token = TNum Int | TPlus | TTimes
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = map token . words
+
+token :: String -> Token
+token "+" = TPlus
+token "*" = TTimes
+token s = TNum (read s)
+```
+
+```{.haskell .hidden example=grammar-tabs variant=after file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Parser (parse)
+import Prelude (IO, print)
+
+main :: IO ()
+main = print (parse (lexer "2 + 3 * 4"))
+```
+
+```{.cabal .hidden example=grammar-tabs variant=after file=calc.cabal}
+cabal-version: 3.0
+name:          calc
+version:       0.1
+build-type:    Simple
+
+executable calc
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer, Parser
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+The first line of an action is not copied whole: happy moves it to another
+column, and writes each `$1` as a longer name. A tab after code on that
+line, or after a `$n` on any line of an action, therefore falls at another
+column in the generated module than in the grammar; replace it with a
+space, and check any alignment that it served against the generated
+module.
+
+### Staging with GHC
+
+GHC accepts the *before* variant even under `-Werror=tabs`: happy's `-w`
+pragma turns the warning off. GHC cannot stage this change.
+
 ## The grammar's own code
 
 happy copies the code of the grammar's braces into the generated module,
@@ -702,3 +1061,247 @@ executable calc
 GHC accepts the *before* variant even under `-Werror=unused-matches`, for
 the reason given for the wildcard: the `-w` pragma that happy writes turns
 the warning off. GHC cannot stage this change.
+
+## What happy's pragma hid
+
+GHC never warned about a grammar's own code, because of the `-w` pragma that
+happy writes, so a grammar that GHC built for years can have any of the
+faults of the other chapters. Two are common: an import of the header that
+nothing uses, `GHC-66111` ([Imports and exports](imports.md)), and a `case`
+on a token in an action that matches only the tokens that the rule can
+receive, `GHC-62161` ([Patterns](patterns.md)). The fork reports each at a
+line of the generated module, which differs from the line in the grammar:
+find the code there, and fix it in the grammar. The fork reports the import
+first, and the match once the import is gone.
+
+```{.haskell example=grammar-findings variant=before build=cabal tools=fork file=src/Parser.y ghc=ok staging-options="-Werror=unused-imports -Werror=incomplete-patterns" ghc-staged=ok fork=fail:GHC-66111 run=yes}
+{
+module Parser (parse) where
+
+import Data.Char (isDigit)
+import Lexer (Token (..))
+import Prelude
+}
+
+%name parse
+%tokentype { Token }
+%error { parseError }
+
+%token.complete
+%token
+  num { TNum $$ }
+  op  { TOp _ }
+
+%left op
+%%
+
+Exp : Exp op Exp { case $2 of
+                     TOp '+' -> $1 + $3
+                     TOp '*' -> $1 * $3 }
+    | num        { $1 }
+
+{
+parseError :: [Token] -> a
+parseError _ = error "parse error"
+}
+```
+
+The lexer has one token for both operators:
+```{.haskell example=grammar-findings variant=before file=src/Lexer.hs}
+module Lexer (Token (..), lexer) where
+
+import Prelude (Char, Int, Show, String, map, read, words, (.))
+
+data Token = TNum Int | TOp Char
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = map token . words
+
+token :: String -> Token
+token "+" = TOp '+'
+token "*" = TOp '*'
+token s = TNum (read s)
+```
+
+```{.haskell .hidden example=grammar-findings variant=before file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Parser (parse)
+import Prelude (IO, print)
+
+main :: IO ()
+main = print (parse (lexer "2 + 3 * 4"))
+```
+
+```{.cabal .hidden example=grammar-findings variant=before file=calc.cabal}
+cabal-version: 3.0
+name:          calc
+version:       0.1
+build-type:    Simple
+
+executable calc
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer, Parser
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+Without the import, the fork reports the match.
+```{.haskell example=grammar-findings variant=halfway file=src/Parser.y staging-options="-Werror=unused-imports -Werror=incomplete-patterns" ghc-staged=ok fork=fail:GHC-62161}
+{
+module Parser (parse) where
+
+import Lexer (Token (..))
+import Prelude
+}
+
+%name parse
+%tokentype { Token }
+%error { parseError }
+
+%token.complete
+%token
+  num { TNum $$ }
+  op  { TOp _ }
+
+%left op
+%%
+
+Exp : Exp op Exp { case $2 of
+                     TOp '+' -> $1 + $3
+                     TOp '*' -> $1 * $3 }
+    | num        { $1 }
+
+{
+parseError :: [Token] -> a
+parseError _ = error "parse error"
+}
+```
+
+```{.haskell .hidden example=grammar-findings variant=halfway file=src/Lexer.hs}
+module Lexer (Token (..), lexer) where
+
+import Prelude (Char, Int, Show, String, map, read, words, (.))
+
+data Token = TNum Int | TOp Char
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = map token . words
+
+token :: String -> Token
+token "+" = TOp '+'
+token "*" = TOp '*'
+token s = TNum (read s)
+```
+
+```{.haskell .hidden example=grammar-findings variant=halfway file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Parser (parse)
+import Prelude (IO, print)
+
+main :: IO ()
+main = print (parse (lexer "2 + 3 * 4"))
+```
+
+```{.cabal .hidden example=grammar-findings variant=halfway file=calc.cabal}
+cabal-version: 3.0
+name:          calc
+version:       0.1
+build-type:    Simple
+
+executable calc
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer, Parser
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+The rewrite gives the `case` a last alternative that calls `error`, what
+the match did at run time ([Patterns: A match that can
+fail](patterns.md#a-match-that-can-fail)).
+```{.haskell example=grammar-findings variant=after file=src/Parser.y staging-options="-Werror=unused-imports -Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+{
+module Parser (parse) where
+
+import Lexer (Token (..))
+import Prelude
+}
+
+%name parse
+%tokentype { Token }
+%error { parseError }
+
+%token.complete
+%token
+  num { TNum $$ }
+  op  { TOp _ }
+
+%left op
+%%
+
+Exp : Exp op Exp { case $2 of
+                     TOp '+' -> $1 + $3
+                     TOp '*' -> $1 * $3
+                     _ -> error "Exp: not an operator" }
+    | num        { $1 }
+
+{
+parseError :: [Token] -> a
+parseError _ = error "parse error"
+}
+```
+
+```{.haskell .hidden example=grammar-findings variant=after file=src/Lexer.hs}
+module Lexer (Token (..), lexer) where
+
+import Prelude (Char, Int, Show, String, map, read, words, (.))
+
+data Token = TNum Int | TOp Char
+  deriving (Show)
+
+lexer :: String -> [Token]
+lexer = map token . words
+
+token :: String -> Token
+token "+" = TOp '+'
+token "*" = TOp '*'
+token s = TNum (read s)
+```
+
+```{.haskell .hidden example=grammar-findings variant=after file=src/Main.hs}
+module Main (main) where
+
+import Lexer (lexer)
+import Parser (parse)
+import Prelude (IO, print)
+
+main :: IO ()
+main = print (parse (lexer "2 + 3 * 4"))
+```
+
+```{.cabal .hidden example=grammar-findings variant=after file=calc.cabal}
+cabal-version: 3.0
+name:          calc
+version:       0.1
+build-type:    Simple
+
+executable calc
+  main-is:          Main.hs
+  hs-source-dirs:   src
+  other-modules:    Lexer, Parser
+  build-depends:    base, array
+  default-language: Haskell2010
+```
+
+### Staging with GHC
+
+GHC accepts every variant under the staging options, for the reason given
+above: happy's `-w` pragma turns the warnings off. GHC cannot stage these
+changes.

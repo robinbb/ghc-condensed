@@ -251,7 +251,9 @@ GHC-53522:
 GHC-53633:
   description: >-
     A redundant pattern match: a clause or an alternative that earlier
-    ones make unreachable.
+    ones make unreachable. In a parser that happy generates, an alternative
+    of the token `case`: the wildcard after tokens that cover the token
+    type, or a second token with an earlier token's pattern.
 
 GHC-53692:
   ghc_only: true
