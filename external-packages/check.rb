@@ -48,14 +48,14 @@ BOOT_ALLOW_NEWER = Hackage::BOOT.sort.map { |b| "*:#{b}" }.join(', ')
 
 opts = { tier: 1, build_root: '_build', jobs: Etc.nprocessors, only: nil,
          tests: true, clean: false, keep_going: true, write_project: false,
-         ghc_options: nil }
+         ghc_options: nil, all: false }
 OptionParser.new do |o|
   o.banner = 'Usage: check.rb [options]'
-  o.on('--tier N', Integer, "Run tiers 1..N (default 1, max #{MAX_TIER})") { |v| opts[:tier] = v }
-  o.on('--all', 'Run every tier') { opts[:tier] = MAX_TIER }
+  o.on('--tier N', Integer, "Build tiers 1..N and test tier N (default 1, max #{MAX_TIER})") { |v| opts[:tier] = v }
+  o.on('--all', 'Build and test every tier') { opts[:tier] = MAX_TIER; opts[:all] = true }
   o.on('--build-root DIR', 'Hadrian build root (default _build)') { |v| opts[:build_root] = v }
   o.on('--jobs N', Integer, 'Parallel package builds (default nproc)') { |v| opts[:jobs] = v }
-  o.on('--only LIST', 'Comma-separated roots to restrict the run to') { |v| opts[:only] = v.split(',') }
+  o.on('--only LIST', 'Comma-separated roots to restrict the run to (tested whatever their tier)') { |v| opts[:only] = v.split(',') }
   o.on('--no-tests', 'Build only') { opts[:tests] = false }
   o.on('--clean', 'Remove dist directories for other compilers') { opts[:clean] = true }
   o.on('--no-keep-going', 'Stop at the first build failure') { opts[:keep_going] = false }
@@ -353,7 +353,12 @@ test_secs = {}
 if opts[:tests]
   # `tests: build` enables the test stanzas for the build without running
   # them (a benchmark written as a test suite).
-  roots.select { |e| e['tests'] == true || e['test_exec'] }.each do |e|
+  # The roots of tiers below N are built (tier N's project needs them, and
+  # the previous invocation left them in the dist) but tested only under
+  # --all or when --only names them, so running --tier 1, 2 and 3 in turn
+  # runs each test suite once.
+  tested = roots.select { |e| opts[:all] || opts[:only] || e['tier'] == opts[:tier] }
+  tested.select { |e| e['tests'] == true || e['test_exec'] }.each do |e|
     name = e['name']
     unless build_status[name] == 'ok'
       test_status[name] = 'skipped'

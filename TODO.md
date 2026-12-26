@@ -109,6 +109,8 @@ would decide `App`, `Con` and `Con'`) remain for consideration.
 
 ## Done
 
+- `check.rb --tier N` tests tier N's roots only (2026-12-25), so the three
+  tier invocations run each test suite once; `--all` tests every tier.
 - th-abstraction's CPP is gone (2026-12-25): its 79 conditionals, in the
   library and the test suite, tested only the template-haskell or GHC
   version and keep the branch this compiler takes, in all four copies.

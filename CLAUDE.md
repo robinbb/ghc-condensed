@@ -256,7 +256,10 @@ regenerate the parser and lexer for the same check.
 
 - Run the tiers as three invocations, `--tier 1`, `--tier 2`, `--tier 3`, on
   a fresh dist, one step at a time, nothing else running. `--all` builds the
-  tier 3 project alone, so its timings compare with nothing.
+  tier 3 project alone, so its timings compare with nothing. `--tier N`
+  builds tiers 1 to N but tests tier N's roots only (since 2026-12-25; it
+  had rerun every lower tier's suites), so a tier 2 or 3 time from before
+  then includes the lower tiers' tests.
 - Report the tier 1 to 3 build and test timings against the previous
   fresh-dist run, recorded in the clean-build item of "Building and testing"
   (2026-12-16) or in a later removal commit's message, whichever is newer. A

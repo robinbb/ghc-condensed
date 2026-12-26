@@ -12,7 +12,7 @@ compile with it.
 Inside `nix develop`, after a successful `hadrian/build`:
 
     $ ruby external-packages/check.rb                   # tier 1
-    $ ruby external-packages/check.rb --tier 2          # tiers 1 and 2
+    $ ruby external-packages/check.rb --tier 2          # build 1 and 2, test 2
     $ ruby external-packages/check.rb --all             # every tier
     $ ruby external-packages/check.rb --build-root _build-foo
 
@@ -41,12 +41,16 @@ Other options: `--jobs N`, `--only pkg,...` (restrict to some roots),
 | 2 | pandoc, hakyll, sdl2, hledger, happstack and their closures | an hour or more |
 | 3 | git-annex and purescript | tier 2 plus about 30 minutes |
 
-`--tier N` runs tiers 1 to N. Each tier has its own generated project
-file (`cabal.project` for tier 1, `cabal.project.tierN` otherwise),
-because cabal solves for every package in a project at once and the
-unsolvable packages of a higher tier must not block a lower one. A
-standalone project (see the policies) is built after the tier build,
-in its own project file and build directory.
+`--tier N` builds tiers 1 to N, whose packages tier N's project needs
+anyway, and runs the test suites of tier N's roots only, so the three
+invocations `--tier 1`, `--tier 2` and `--tier 3` run each suite once (a
+lower tier's builds come from the dist the invocation before left); `--all`
+tests every tier, and `--only` tests the roots it names whatever their tier.
+Each tier has its own generated project file (`cabal.project` for tier 1,
+`cabal.project.tierN` otherwise), because cabal solves for every package in
+a project at once and the unsolvable packages of a higher tier must not
+block a lower one. A standalone project (see the policies) is built after
+the tier build, in its own project file and build directory.
 
 ## Policies
 
