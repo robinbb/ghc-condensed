@@ -8,6 +8,7 @@ summary: >-
   variable are errors.
 flags:
   - -Wname-shadowing
+  - NamedFieldPuns
   - -Wterm-variable-capture
   - -Wunused-matches
   - -Wunused-top-binds
@@ -136,11 +137,35 @@ main :: IO ()
 main = print (countLines "a\nb" + countAll ["x"])
 ```
 
+A variable named like a record field is exempt: in `shift x p` below, the
+argument `x` does not shadow the field `x`. GHC exempts it only when
+NamedFieldPuns or RecordWildCards is on, which GHC2021 and GHC2024
+include, so in a Haskell2010 module it warns. ghc-condensed has puns
+always on and exempts such a variable always, so the module needs no
+change.
+
+```{.haskell example=field-named-binding variant=before ghc=ok staging-options="-Werror=name-shadowing" ghc-staged=fail:GHC-63397 fork=ok run=yes}
+{-# LANGUAGE Haskell2010 #-}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, (+))
+
+data Point = Point { x :: Int, y :: Int }
+
+shift :: Int -> Point -> Point
+shift x p = p { y = y p + x }
+
+main :: IO ()
+main = print (y (shift 1 (Point { x = 0, y = 2 })))
+```
+
 ### Staging with GHC
 
 GHC's `-Werror=name-shadowing` makes its warning about shadowing an error
 with the fork's code, `GHC-63397`. The *wrong* variant's unused binding
-takes `-Werror=unused-matches` (see the next section).
+takes `-Werror=unused-matches` (see the next section). In a Haskell2010
+module, add `-XNamedFieldPuns` as well: GHC then exempts a variable named
+like a record field, as the fork does, and accepts the last example.
 
 ## Type variables named like terms
 

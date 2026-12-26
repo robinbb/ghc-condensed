@@ -2,21 +2,7 @@
 
 ## Master's language changes of 2026-12-23
 
-Two commits on master change rules that the tutorial states. Take them
-in this order.
-
-- **NamedFieldPuns is removed, hard-coded on** (1ea302058d). A pun is
-  always allowed, and a binding named like a record field never counts as
-  shadowing it. Pages that now say what is false:
-  - the RecordPuns page, which says NamedFieldPuns is still an extension
-    and tells the reader to write it in place of `RecordPuns`;
-  - Pragmas and options: the examples that name `NamedFieldPuns`, the
-    "Old names" section and its rename table;
-  - the sixth worked port, which names `RecordPuns`;
-  - `-Wname-shadowing`: the field-name exemption.
-
-  Both names are now deleted like any extension that is always on; the
-  fork's codes for the old checks are Outdated (GHC-44287, GHC-57365).
+One commit on master changes rules that the tutorial states.
 
 - **ImplicitParams is removed, hard-coded off** (d3ffeb4999). `?x` is no
   longer syntax, and an `IP` constraint other than the two behind

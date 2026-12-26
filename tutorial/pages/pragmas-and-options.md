@@ -7,6 +7,7 @@ summary: >-
   flags whose default changed.
 flags:
   - RecordPuns
+  - NamedFieldPuns
   - LambdaCase
   - -Wunrecognised-warning-flags
   - -Wunrecognised-pragmas
@@ -35,12 +36,13 @@ need, and the [page of the flag](flags/index.md) links to them.
 
 ## Deleted extension names
 
-ghc-condensed deletes 62 extensions. A `LANGUAGE` pragma that names one, or
+ghc-condensed deletes 64 extensions. A `LANGUAGE` pragma that names one, or
 its `No` form, is an error, `GHC-46537`, whether the fork has its behaviour
-always on or always off. In the example, four of the five names are deleted.
-The fork has the behaviour of all four, so the code needs no change.
+always on or always off. In the example, all five names are deleted. The
+fork has the behaviour of all five, so the code needs no change, and the
+pragmas go.
 
-```{.haskell example=deleted-extension-names variant=before ghc=ok staging-options="-XGADTs -XLambdaCase -XScopedTypeVariables -XTypeFamilies" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+```{.haskell example=deleted-extension-names variant=before ghc=ok staging-options="-XGADTs -XLambdaCase -XNamedFieldPuns -XScopedTypeVariables -XTypeFamilies" ghc-staged=ok fork=fail:GHC-46537 run=yes}
 {-# LANGUAGE GADTs, LambdaCase, NamedFieldPuns #-}
 {-# LANGUAGE ScopedTypeVariables, TypeFamilies #-}
 module Main (main) where
@@ -63,8 +65,7 @@ Only the first name is reported in each compilation. To save rounds, look up
 every name of the module's pragmas in the [flags' pages](flags/index.md) at
 once, and delete all those that are there.
 
-```{.haskell example=deleted-extension-names variant=after staging-options="-XGADTs -XLambdaCase -XScopedTypeVariables -XTypeFamilies" ghc-staged=ok fork=ok run=yes}
-{-# LANGUAGE NamedFieldPuns #-}
+```{.haskell example=deleted-extension-names variant=after staging-options="-XGADTs -XLambdaCase -XNamedFieldPuns -XScopedTypeVariables -XTypeFamilies" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
 import Prelude (IO, String, putStrLn, (++))
@@ -144,11 +145,11 @@ reports the code that used it, since a pragma overrides an option such as
 ## Old names
 
 GHC keeps old names of some extensions and warning flags, and warns that
-they are deprecated. ghc-condensed has no old names of the ones below. Most
-old names of extensions are names of what the fork always has on, so they
-are deleted like any other. `RecordPuns` is the exception: its extension,
-NamedFieldPuns, is still an extension, and is off unless the module names
-it.
+they are deprecated. ghc-condensed has no old names of the ones below.
+Every old name of an extension is deleted with nothing in its place, as
+the table shows: most are names of what the fork always has on, and
+`RecordPuns`, an old name of NamedFieldPuns, is one of them since puns are
+always on.
 
 ```{.haskell example=old-extension-name variant=before ghc=ok staging-options="-Werror=deprecated-flags" ghc-staged=fail:GHC-53692 fork=fail:GHC-46537 run=yes}
 {-# LANGUAGE RecordPuns #-}
@@ -166,7 +167,6 @@ main = print (norm (Point { x = 1, y = 2 }))
 ```
 
 ```{.haskell example=old-extension-name variant=after staging-options="-Werror=deprecated-flags" ghc-staged=ok fork=ok run=yes}
-{-# LANGUAGE NamedFieldPuns #-}
 module Main (main) where
 
 import Prelude (IO, Int, fromInteger, print, (+))
@@ -205,7 +205,7 @@ main = putStrLn "done"
 
 | Old name                                                              | Write instead                     |
 | --------------------------------------------------------------------- | --------------------------------- |
-| `RecordPuns`                                                          | `NamedFieldPuns`                  |
+| `RecordPuns`                                                          | nothing: always on                |
 | `Rank2Types`, `PolymorphicComponents`, `PatternSignatures`            | nothing: always on                |
 | `TypeInType`, `NullaryTypeClasses`, `ParallelArrays`                  | nothing: always on                |
 | `AutoDeriveTypeable`                                                  | nothing: it did nothing           |

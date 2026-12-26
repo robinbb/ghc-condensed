@@ -21,8 +21,8 @@ explicit `forall` or a rule binder named like an enclosing local binding,
 a top-level definition or a name imported unqualified. In ghc-condensed
 the flag is deleted and such a binding is an error, `GHC-63397`, under
 `-w` too. A name that begins with an underscore, a variable named like a
-record field under NamedFieldPuns or RecordWildCards, and derived code are
-exempt.
+record field, and derived code are exempt. GHC exempts the field's name
+only under NamedFieldPuns or RecordWildCards; the fork has puns always on.
 
 ## What to do
 
@@ -45,7 +45,10 @@ code, `GHC-63397`; the [Names and
 bindings](../../transformations/bindings.md) chapter's section "Shadowing"
 shows GHC's verdicts under it. A module's own `OPTIONS_GHC` pragma that
 turns the warning off overrides the option, so delete such pragmas first
-([The porting loop](../../porting.md)).
+([The porting loop](../../porting.md)). In a Haskell2010 module, add
+`-XNamedFieldPuns`, which gives GHC the fork's exemption for a variable
+named like a record field
+([NamedFieldPuns](../extensions/NamedFieldPuns.md)).
 
 ## The fork's record
 
@@ -56,7 +59,7 @@ From `DELETED-WARNINGS.md` at the fork's root:
   of an explicit `forall` or a rule binder that has the name of an enclosing
   local binding, a top-level definition or an unqualified import stops the
   module. Exempt: an underscore name, a variable named like a record field
-  under NamedFieldPuns or RecordWildCards, a GHCi prompt statement's own
+  (puns always on since 2026-12-23), a GHCi prompt statement's own
   binders, derived code.
 - Codes: `TcRnShadowedName`: GHC-63397, an error.
 - Groups: `-Wall`.
