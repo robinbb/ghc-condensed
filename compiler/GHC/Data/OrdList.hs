@@ -96,7 +96,6 @@ pattern VNothing = (# | (# #) #)
 pattern ConsOL :: a -> OrdList a -> OrdList a
 pattern ConsOL x xs <- (viewCons -> VJust x xs) where
   ConsOL x xs = consOL x xs
-{-# COMPLETE NilOL, ConsOL #-}
 
 viewCons :: OrdList a -> VMaybe a (OrdList a)
 viewCons None        = VNothing

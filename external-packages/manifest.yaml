@@ -3400,6 +3400,11 @@ packages:
     has no implicit parameters), so resolveTypeSynonyms, resolveInfixT, the
     kind-signature collector, applySubstitution and freeVariables lose their
     cases for it; the cabal, libtests and purescript copies carry the same edit.
+    Later hunk: TyVarBndr loses its branch for template-haskell before 2.21
+    (BndrVis, BndrReq, BndrInvis and DefaultBndrFlag as shims, with a
+    COMPLETE pragma) and the export items for GHC before 9.7, which no
+    supported compiler compiles; the cabal, libtests and purescript copies
+    carry the same edit.
 
 - name: th-expand-syns
   version: 0.4.12.0

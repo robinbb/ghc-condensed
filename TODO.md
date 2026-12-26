@@ -70,15 +70,23 @@ equalities, literals joined the shape, and a pragma all of whose members
 the checker sees through is an error, unnecessary or false. What is left
 names an opaque synonym, one the checker cannot decide:
 
-- view patterns that can fail: OrdList's `NilOL`, `ConsOL` and `SnocOL`,
+- view patterns that can fail: OrdList's `NilOL` and `SnocOL`,
   `Data.Sequence`'s `(:<|)` and `(:|>)`, text's `Empty`, `(:<)` and `(:>)`,
   time's `CommonEra` and `BeforeCommonEra`, Typeable's `Con`, `Con'` and
-  `KindRepTypeLit`, integer-gmp's `Jp#` and `Jn#`, th-abstraction's
-  `BndrInvis` (in a CPP branch no supported compiler takes);
+  `KindRepTypeLit`, integer-gmp's `Jp#` and `Jn#`;
 - existentials: Typeable's `App` and foldl's `Fold1_` (extension B);
 - the testsuite's pragmas over opaque synonyms, the tests of the pragma
   itself, and exceptionsrun001's deliberate false claim over an opaque
   synonym.
+
+Whether each such pragma is needed was measured on 2026-12-25 by deleting
+all 14 outside the testsuite and building the tree, the testsuite and
+corpus tiers 1 to 3: eight are needed by a match (Typeable's three, by
+binary and lift-type; OrdList's `SnocOL` set, by the compiler's grammar;
+both of `Data.Sequence`'s, by megaparsec, mono-traversable, servant and
+doclayout; foldl's; strict text's `(:<)` set, by brick). Strict text's
+`(:>)` set, lazy text's two, time's and integer-gmp's are used by nothing
+built here and stay as public API; OrdList's `ConsOL` set was deleted.
 
 Extensions B (existentials) and C (views keyed by their function, which
 would decide `App`, `Con` and `Con'`) remain for consideration.
@@ -101,6 +109,10 @@ would decide `App`, `Con` and `Con'`) remain for consideration.
 
 ## Done
 
+- The remaining COMPLETE pragmas were measured for need (2026-12-25):
+  OrdList's `{NilOL, ConsOL}` was used by nothing and is gone, and
+  th-abstraction's shims for template-haskell before 2.21, with their
+  pragma, were dead CPP and are gone.
 - Synonyms of integral and character literals are transparent
   (2026-12-25): the five literal pragmas, false over their representation,
   went with their representations. Demand's `Card` is a data type of six

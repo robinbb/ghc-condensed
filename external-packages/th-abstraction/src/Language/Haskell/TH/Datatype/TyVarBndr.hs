@@ -25,13 +25,7 @@ module Language.Haskell.TH.Datatype.TyVarBndr (
   , TyVarBndrSpec
   , TyVarBndrVis
   , Specificity(..)
-#if __GLASGOW_HASKELL__ >= 907
   , BndrVis(..)
-#else
-  , BndrVis
-  , data BndrReq
-  , data BndrInvis
-#endif
   , DefaultBndrFlag(..)
 
     -- * Constructing @TyVarBndr@s
@@ -120,75 +114,6 @@ inferredSpec = InferredSpec
 
 specifiedSpec :: Specificity
 specifiedSpec = SpecifiedSpec
-#endif
-
-#if !MIN_VERSION_template_haskell(2,21,0)
--- | A 'TyVarBndr' with a 'BndrVis' flag. This is used for 'TyVarBndr's in
--- type-level declarations (e.g., the binders in @data D \@k (a :: k)@).
-type TyVarBndrVis = TyVarBndr_ BndrVis
-
--- | Because pre-9.8 GHCs do not support invisible binders in type-level
--- declarations, we simply make 'BndrVis' an alias for @()@ as a compatibility
--- shim for old GHCs. This matches how type-level 'TyVarBndr's were flagged
--- prior to GHC 9.8.
-type BndrVis = ()
-#if __GLASGOW_HASKELL__ >= 802
-{-# COMPLETE BndrReq, BndrInvis #-}
-#endif
-
--- | Because pre-9.8 GHCs do not support invisible binders in type-level
--- declarations, we simply make 'BndrReq' a pattern synonym for @()@ as a
--- compatibility shim for old GHCs. This matches how type-level 'TyVarBndr's
--- were flagged prior to GHC 9.8.
-pattern BndrReq :: BndrVis
-pattern BndrReq = ()
-
--- | Because pre-9.8 GHCs do not support invisible binders in type-level
--- declarations, this compatibility shim is defined in a somewhat unusual way:
---
--- * As a pattern, 'BndrInvis' will never match on pre-9.8 GHCs. That way, if
---   you write pattern matches like this:
---
---   @
---   case flag of
---     'BndrInvis' -> ...
---     'BndrVis' -> ...
---   @
---
---   Then the first branch will never be taken on pre-9.8 GHCs.
---
--- * 'BndrInvis' is a unidirectional pattern synonym on pre-9.8 GHCs, so it
---   cannot be used as an expression on these GHC versions. This is done in an
---   effort to avoid pitfalls that could occur if 'BndrInvis' were defined like
---   so:
---
---   @
---   pattern 'BndrInvis' = ()
---   @
---
---   If this were the definition, then a user could write code involving
---   'BndrInvis' that would construct an invisible type-level binder on GHC 9.8
---   or later, but a /visible/ type-level binder on older GHCs! This would be
---   disastrous, so we prevent the user from doing such a thing.
-pattern BndrInvis :: BndrVis
-pattern BndrInvis <- ((\() -> True) -> False)
-
-bndrReq :: BndrVis
-bndrReq = ()
-
-bndrInvis :: BndrVis
-bndrInvis = ()
-
--- | A class characterizing reasonable default values for various 'TyVarBndr'
--- @flag@ types.
-class DefaultBndrFlag flag where
-  defaultBndrFlag :: flag
-
-instance DefaultBndrFlag () where
-  defaultBndrFlag = ()
-
-instance DefaultBndrFlag Specificity where
-  defaultBndrFlag = SpecifiedSpec
 #endif
 
 -- | Construct a 'PlainTV' with the given @flag@.
