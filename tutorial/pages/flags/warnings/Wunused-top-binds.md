@@ -21,14 +21,17 @@ ghc-condensed the flag is deleted and such a definition is an error,
 `GHC-40910`, under `-w` too. Use is counted from the exports, so a
 definition that only an unused one uses is unused too. A module without
 an export list exports everything and is never affected, and a name that
-begins with an underscore is never reported. `-Wunused-binds`, of which
-this flag was the last member, is gone as well.
+begins with an underscore is never reported. Such a name keeps nothing
+alive, though: a definition that only an unused underscore definition
+mentions is unused too, where GHC counted it as used (since 2026-12-23).
+`-Wunused-binds`, of which this flag was the last member, is gone as well.
 
 ## What to do
 
 - Delete the definition, or export it where other modules are meant to use
   it, as the [Names and bindings](../../transformations/bindings.md) chapter
-  shows in its section "Unused top-level definitions".
+  shows in its section "Unused top-level definitions". An underscore
+  definition that nothing uses goes with what only it mentions.
 - Delete the flag wherever it is named, in any spelling (with `-Wno-`,
   `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
   fields and on command lines. ghc-condensed rejects a warning flag that it
@@ -42,9 +45,11 @@ this flag was the last member, is gone as well.
 GHC's `-Werror=unused-top-binds` makes its warning an error with the fork's
 code, `GHC-40910`; the [Names and
 bindings](../../transformations/bindings.md) chapter's section "Unused
-top-level definitions" shows GHC's verdicts under it. A module's own
-`OPTIONS_GHC` pragma that turns the warning off overrides the option, so
-delete such pragmas first ([The porting loop](../../porting.md)).
+top-level definitions" shows GHC's verdicts under it. GHC does not
+report a definition that only an underscore definition mentions, so no
+option stages that case. A module's own `OPTIONS_GHC` pragma that turns
+the warning off overrides the option, so delete such pragmas first ([The
+porting loop](../../porting.md)).
 
 ## The fork's record
 

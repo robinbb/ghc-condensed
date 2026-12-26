@@ -189,7 +189,8 @@ GHC-40910:
   description: >-
     A name that is defined and not used: a pattern variable, a local or
     top-level binding, a data constructor, a field or a type pattern
-    variable. A name beginning with an underscore is exempt.
+    variable. A name beginning with an underscore is exempt, but it keeps
+    alive nothing that it mentions unless it is itself used.
 
 GHC-42044:
   description: >-

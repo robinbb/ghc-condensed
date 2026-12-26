@@ -2,20 +2,8 @@
 
 ## Master's language changes of 2026-12-23
 
-Three commits on master change rules that the tutorial states. Take them
-in this order, after the tutorial's compiler is rebuilt from master, so
-that `check` sees the new rules.
-
-- **Underscore names no longer make their group used** (1b97e8d48e). A
-  name beginning with an underscore is still never reported, but what only
-  an unreferenced `_x` mentions is unused too, an error at the top level
-  and in a `let` or `where`, whether `_x` is strict or lazy; the message
-  adds "It is mentioned by '_x', which is not used either". The pages of
-  `-Wunused-top-binds` and `-Wunused-local-binds` and the Bindings chapter
-  say only that an underscore name is never reported. Add the consequence,
-  with an example of each, and the rewrite: delete the dead tree, or
-  reference the underscore binding; an effect wanted from a strict `!_x`
-  is written in the body.
+Two commits on master change rules that the tutorial states. Take them
+in this order.
 
 - **NamedFieldPuns is removed, hard-coded on** (1ea302058d). A pun is
   always allowed, and a binding named like a record field never counts as

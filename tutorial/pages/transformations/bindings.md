@@ -33,9 +33,11 @@ GHC warns, when asked, about a name that a program binds and never uses,
 and about a name that hides another of the same name. In ghc-condensed
 each of these is an error with no flag, under `-w` too. A name that
 begins with an underscore is never reported as unused, nor as shadowing
-another. The renamer reports most of these errors, so a module with one
-shows no type error yet; an unused top-level definition is found once the
-module typechecks ([The porting loop](../porting.md)).
+another, but unlike GHC the fork does not count what such a name mentions
+as used unless the name itself is used. The renamer reports most of these
+errors, so a module with one shows no type error yet; an unused top-level
+definition is found once the module typechecks ([The porting
+loop](../porting.md)).
 
 ## Shadowing
 
@@ -352,6 +354,34 @@ main :: IO ()
 main = print (double 4 + 1)
 ```
 
+A name that begins with an underscore is never reported, but it keeps
+nothing alive: a use counts only from a definition that is itself used.
+GHC counted whatever an underscore definition mentions as used, so it
+accepts this module even under `-Werror=unused-top-binds`. The fork
+reports `triple`, which only the unused `_six` mentions, and its message
+names `_six`.
+
+```{.haskell example=underscore-top-level variant=before ghc=ok staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=fail:GHC-40910 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, (*), (+))
+
+double :: Int -> Int
+double n = n * 2
+
+triple :: Int -> Int
+triple n = n * 3
+
+_six :: Int -> Int
+_six n = triple (double n)
+
+main :: IO ()
+main = print (double 4 + 1)
+```
+
+The rewrite deletes `_six` and `triple`, as in the `after` variant above,
+or exports them where they are meant for other modules.
+
 A data constructor counts as used when an expression or a pattern
 mentions it. One that nothing mentions is unused, even when a wildcard
 would match it.
@@ -431,7 +461,8 @@ main = putStrLn (run Start) >> putStrLn (run Stop)
 GHC's `-Werror=unused-top-binds` makes its warning about an unused top-level
 definition an error with the fork's code, `GHC-40910`. GHC counts uses as
 the fork does, a derived `Show` instance keeping its constructors alive
-included.
+included, except that an underscore definition keeps alive what it
+mentions: no GHC option reports `triple` in the underscore example.
 
 ## Unused local bindings
 
@@ -470,13 +501,87 @@ main :: IO ()
 main = print (scale 4)
 ```
 
-Renaming the dead binding `_scaled` also satisfies the fork, for both
-names, but keeps dead code; delete it unless it is there to be read.
+Renaming the dead binding `_scaled` stops the report of that name alone.
+An underscore name keeps nothing alive, so `factor`, which only `_scaled`
+uses, is still reported, where GHC counted it as used.
+
+```{.haskell example=underscore-local variant=before ghc=ok staging-options="-Werror=unused-local-binds" ghc-staged=ok fork=fail:GHC-40910 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, (*))
+
+scale :: Int -> Int
+scale x = result
+  where
+    result = x * 2
+    _scaled = x * factor
+    factor = 3
+
+main :: IO ()
+main = print (scale 4)
+```
+
+The rewrite deletes both bindings, as in the `after` variant above.
+
+A strict binding with an underscore name, `!_checked = e`, is evaluated
+before the body, for its effect: here, to fail on a zero divisor before a
+result is printed. It keeps nothing alive either, so `divisor` is
+reported.
+
+```{.haskell example=strict-underscore variant=before ghc=ok staging-options="-Werror=unused-local-binds" ghc-staged=ok fork=fail:GHC-40910 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, div, fromInteger, print, (*), (>>))
+
+ratio :: Int -> Int -> Int
+ratio x y = x * 2
+  where
+    !_checked = divisor
+    divisor = x `div` y
+
+main :: IO ()
+main = print (ratio 6 3) >> print (ratio 6 0)
+```
+
+The rewrite evaluates the binding in the body, with `seq`, and keeps the
+effect: both variants print the first result and then fail on the second.
+
+```{.haskell example=strict-underscore variant=after staging-options="-Werror=unused-local-binds" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, div, fromInteger, print, seq, (*), (>>))
+
+ratio :: Int -> Int -> Int
+ratio x y = divisor `seq` x * 2
+  where
+    divisor = x `div` y
+
+main :: IO ()
+main = print (ratio 6 3) >> print (ratio 6 0)
+```
+
+Deleting both bindings instead also satisfies the fork, but loses the
+effect: the second call prints a result where it failed.
+
+```{.haskell example=strict-underscore-deleted variant=changed staging-options="-Werror=unused-local-binds" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, (*), (>>))
+
+ratio :: Int -> Int -> Int
+ratio x _ = x * 2
+
+main :: IO ()
+main = print (ratio 6 3) >> print (ratio 6 0)
+```
 
 ### Staging with GHC
 
 GHC's `-Werror=unused-local-binds` makes its warning about an unused local
-binding an error with the fork's code, `GHC-40910`.
+binding an error with the fork's code, `GHC-40910`. It does not report a
+binding that only an underscore binding uses, since GHC counts what an
+underscore binding mentions as used: neither underscore example is
+staged.
 
 ## Unused `forall` binders
 
