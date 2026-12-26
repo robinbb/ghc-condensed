@@ -9,15 +9,6 @@ builds do on every input compared. Each item says what the port met and
 where the fix belongs; every new claim needs an example that `check`
 passes.
 
-- **A partial selector on an abstract type** (`GHC-17335`; Records,
-  "Selectors that may fail"). The rewrite there matches the constructor in
-  the module that uses the selector, which is impossible when the type is
-  exported without its constructors (language-c's
-  `Language.C.Data.Position` exports `Position()` and the fields
-  `posRow`, `posColumn` and `posOffset`). The port added total accessors
-  to the defining module and exported them. Add this case, with that
-  shape, and say that it grows the module's interface.
-
 - **Happy grammars** (Happy grammars):
   - Two terminals with the same token pattern (language-c's `__fp16` and
     `_Float16`, both `CTokFloatN 16 False _`): happy's token `case` then

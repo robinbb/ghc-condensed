@@ -243,6 +243,86 @@ main = print (sum (radii [Circle 2, Circle 3]) + corner (Square 4))
 Where the value has just been tested, a match in place of the test and the
 selector is shorter than a helper.
 
+### A type exported without its constructors
+
+The rewrite above needs the constructors, which a module that exports its
+type abstractly, as `Position` here, does not give its clients. Its fields
+are exported as functions, and a client can only apply them.
+
+```{.haskell example=abstract-selector variant=before ghc=ok staging-options="-Werror=incomplete-record-selectors" ghc-staged=fail:GHC-17335 fork=fail:GHC-17335 run=yes}
+module Position
+  (Position, mkPosition, noPosition, posColumn, posRow) where
+
+import Prelude (Int)
+
+data Position
+  = Position { posRow :: Int, posColumn :: Int }
+  | NoPosition
+
+mkPosition :: Int -> Int -> Position
+mkPosition row column = Position row column
+
+noPosition :: Position
+noPosition = NoPosition
+```
+
+```{.haskell example=abstract-selector variant=before}
+module Main (main) where
+
+import Position (mkPosition, posColumn, posRow)
+import Prelude (IO, fromInteger, print)
+
+main :: IO ()
+main = do
+  let p = mkPosition 3 14
+  print (posRow p, posColumn p)
+```
+
+The fix goes into the module that defines the type: a function for each
+field that covers every constructor, exported beside the fields. The
+module's interface grows by those functions, and its clients call them in
+place of the selectors. When that module belongs to another package, the
+change is an edit to that package.
+
+```{.haskell example=abstract-selector variant=after staging-options="-Werror=incomplete-record-selectors" ghc-staged=ok fork=ok run=yes}
+module Position
+  ( Position, mkPosition, noPosition, posColumn, posRow, positionColumn
+  , positionRow
+  ) where
+
+import Prelude (Int, error)
+
+data Position
+  = Position { posRow :: Int, posColumn :: Int }
+  | NoPosition
+
+mkPosition :: Int -> Int -> Position
+mkPosition row column = Position row column
+
+noPosition :: Position
+noPosition = NoPosition
+
+positionRow :: Position -> Int
+positionRow (Position { posRow = r }) = r
+positionRow NoPosition = error "posRow: no position"
+
+positionColumn :: Position -> Int
+positionColumn (Position { posColumn = c }) = c
+positionColumn NoPosition = error "posColumn: no position"
+```
+
+```{.haskell example=abstract-selector variant=after}
+module Main (main) where
+
+import Position (mkPosition, positionColumn, positionRow)
+import Prelude (IO, fromInteger, print)
+
+main :: IO ()
+main = do
+  let p = mkPosition 3 14
+  print (positionRow p, positionColumn p)
+```
+
 ### A `HasField` constraint
 
 A field reached through a `HasField` constraint, as `getField` does it, is
