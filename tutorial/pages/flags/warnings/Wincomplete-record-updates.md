@@ -7,6 +7,8 @@ summary: >-
   GHC-62161, whatever the flags.
 codes:
   - GHC-62161
+  - GHC-37316
+  - GHC-50841
   - GHC-93741
 staging:
   - "-Werror=incomplete-record-updates"
@@ -25,6 +27,11 @@ that can fail, under `-w` too.
 - Match on the constructors before the update, as the
   [Records](../../transformations/records.md) chapter shows in its section
   "Updates that may fail".
+- A match on a pattern synonym serves as well, but only when the checker
+  sees through the synonym
+  ([Patterns: Pattern synonyms](../../transformations/patterns.md#pattern-synonyms)).
+  After a match on an opaque synonym the update is reported, with a
+  `COMPLETE` pragma or without one, so match on the constructors there.
 - Delete the flag wherever it is named, in any spelling (with `-Wno-`,
   `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
   fields and on command lines. ghc-condensed rejects a warning flag that it
@@ -32,6 +39,31 @@ that can fail, under `-w` too.
 
 ::: {include=partial-update}
 :::
+
+GHC follows no synonym, so it reports an update after a match on a
+transparent synonym that the fork accepts.
+
+```{.haskell example=update-through-synonym variant=before ghc=ok staging-options="-Werror=incomplete-record-updates" ghc-staged=fail:GHC-62161 fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print)
+
+data Item = Priced {price :: Int} | Free
+
+pattern Cost :: Int -> Item
+pattern Cost n = Priced n
+
+discount :: Item -> Item
+discount i@(Cost _) = i {price = 1}
+discount Free = Free
+
+main :: IO ()
+main = case discount (Priced 5) of
+  Priced n -> print n
+  Free -> print 0
+```
 
 ## Staging with GHC
 
@@ -41,6 +73,11 @@ the fork's code, `GHC-62161`; the
 may fail" shows GHC's verdicts under it. A module's own `OPTIONS_GHC` pragma
 that turns the warning off overrides the option, so delete such pragmas
 first ([The porting loop](../../porting.md)).
+
+After a match on a transparent pattern synonym, as above, GHC reports an
+update that the fork accepts. GHC reports it with a `COMPLETE` pragma too,
+which the fork would reject as unnecessary, `GHC-37316`: accept GHC's report
+for such a module while staging.
 
 ## The fork's record
 
@@ -55,3 +92,9 @@ From `DELETED-WARNINGS.md` at the fork's root:
   the field; an update after a match that rules the others out, or through a
   pattern synonym a `COMPLETE` pragma covers, stays accepted.
 - Groups: `-Wall`.
+
+The record was written before master's commits of 2026-12-25 (e90c70e020,
+3f8169148e), which let the checker see through a transparent pattern
+synonym: a match on one now rules out the other constructors without a
+`COMPLETE` pragma, and a pragma over such synonyms is an error when it is
+unnecessary (`GHC-37316`) or false (`GHC-50841`).

@@ -608,11 +608,69 @@ main :: IO ()
 main = print (area (Round 2))
 ```
 
+A synonym for an integer or a character literal is transparent too, and a
+pragma over such synonyms is checked in the same way. A newtype over `Int`
+whose values the synonyms name has every other `Int` as well, so a pragma
+that lists only the named values is false.
+
+```{.haskell example=complete-pragma-literal variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=fail:GHC-50841 run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (main) where
+
+import Prelude (Eq, IO, Int, Num, String, fromInteger, putStrLn, (==))
+
+newtype Colour = Colour Int
+  deriving (Eq, Num)
+
+pattern Red :: Colour
+pattern Red = 0
+
+pattern Green :: Colour
+pattern Green = 1
+
+pattern Blue :: Colour
+pattern Blue = 2
+
+{-# COMPLETE Red, Green, Blue #-}
+
+name :: Colour -> String
+name Red = "red"
+name Green = "green"
+name Blue = "blue"
+
+main :: IO ()
+main = putStrLn (name Green)
+```
+
+Where nothing needs the number, the rewrite makes the type a data type with
+one constructor per value, and the match needs no pragma.
+
+```{.haskell example=complete-pragma-literal variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, String, putStrLn)
+
+data Colour = Red | Green | Blue
+
+name :: Colour -> String
+name Red = "red"
+name Green = "green"
+name Blue = "blue"
+
+main :: IO ()
+main = putStrLn (name Green)
+```
+
+Where the number is needed, keep the newtype, delete the pragma, and give
+the match a last equation for the other values.
+
 A synonym that the checker cannot follow stays opaque: one built on a view
-that can fail, as here, on a lazy pattern or an or-pattern, or one that
-binds an existential type variable. A match on opaque synonyms alone can
-fail as far as the checker knows, and a `COMPLETE` pragma says that they
-cover the type, as in GHC.
+that can fail, as here, a string or a fractional literal, an integer literal
+under a `fromInteger` that the module defines itself, a lazy pattern or an
+or-pattern, or one that binds an existential type variable. A match on
+opaque synonyms alone can fail as far as the checker knows, and a `COMPLETE`
+pragma says that they cover the type, as in GHC.
 
 ```{.haskell example=complete-pragma variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
