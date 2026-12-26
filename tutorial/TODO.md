@@ -1,17 +1,5 @@
 # Tutorial to-do
 
-## Master's language changes of 2026-12-23
-
-One commit on master changes rules that the tutorial states.
-
-- **ImplicitParams is removed, hard-coded off** (d3ffeb4999). `?x` is no
-  longer syntax, and an `IP` constraint other than the two behind
-  `HasCallStack` and `HasExceptionContext` is GHC-87224. Add a flag page
-  with the rewrite (pass the value as an argument, or through a reader),
-  index entries for GHC-87224 and the codes the commit made Outdated
-  (GHC-91416, GHC-64861, GHC-42974, GHC-51603), and check whether any
-  page mentions implicit parameters.
-
 ## Gaps from the test port
 
 Gaps found by the test port of 2026-12-23: two Hackage packages outside
