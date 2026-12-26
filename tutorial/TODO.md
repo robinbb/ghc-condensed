@@ -1,5 +1,45 @@
 # Tutorial to-do
 
+## Master's language changes of 2026-12-23
+
+Three commits on master change rules that the tutorial states. Take them
+in this order, after the tutorial's compiler is rebuilt from master, so
+that `check` sees the new rules.
+
+- **Underscore names no longer make their group used** (1b97e8d48e). A
+  name beginning with an underscore is still never reported, but what only
+  an unreferenced `_x` mentions is unused too, an error at the top level
+  and in a `let` or `where`, whether `_x` is strict or lazy; the message
+  adds "It is mentioned by '_x', which is not used either". The pages of
+  `-Wunused-top-binds` and `-Wunused-local-binds` and the Bindings chapter
+  say only that an underscore name is never reported. Add the consequence,
+  with an example of each, and the rewrite: delete the dead tree, or
+  reference the underscore binding; an effect wanted from a strict `!_x`
+  is written in the body.
+
+- **NamedFieldPuns is removed, hard-coded on** (1ea302058d). A pun is
+  always allowed, and a binding named like a record field never counts as
+  shadowing it. Pages that now say what is false:
+  - the RecordPuns page, which says NamedFieldPuns is still an extension
+    and tells the reader to write it in place of `RecordPuns`;
+  - Pragmas and options: the examples that name `NamedFieldPuns`, the
+    "Old names" section and its rename table;
+  - the sixth worked port, which names `RecordPuns`;
+  - `-Wname-shadowing`: the field-name exemption.
+
+  Both names are now deleted like any extension that is always on; the
+  fork's codes for the old checks are Outdated (GHC-44287, GHC-57365).
+
+- **ImplicitParams is removed, hard-coded off** (d3ffeb4999). `?x` is no
+  longer syntax, and an `IP` constraint other than the two behind
+  `HasCallStack` and `HasExceptionContext` is GHC-87224. Add a flag page
+  with the rewrite (pass the value as an argument, or through a reader),
+  index entries for GHC-87224 and the codes the commit made Outdated
+  (GHC-91416, GHC-64861, GHC-42974, GHC-51603), and check whether any
+  page mentions implicit parameters.
+
+## Gaps from the test port
+
 Gaps found by the test port of 2026-12-23: two Hackage packages outside
 the corpus, hscolour 1.25 and language-c 0.10.2, each ported by an agent
 that had only the built tutorial. Both ports build, and behave as the GHC

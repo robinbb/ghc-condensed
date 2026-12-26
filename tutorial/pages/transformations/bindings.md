@@ -8,6 +8,7 @@ summary: >-
   variable are errors.
 flags:
   - -Wname-shadowing
+  - -Wterm-variable-capture
   - -Wunused-matches
   - -Wunused-top-binds
   - -Wunused-local-binds
@@ -18,6 +19,7 @@ flags:
   - -Wunused-pattern-binds
 codes:
   - GHC-63397
+  - GHC-54201
   - GHC-40910
   - GHC-54180
   - GHC-83475
@@ -137,6 +139,78 @@ main = print (countLines "a\nb" + countAll ["x"])
 GHC's `-Werror=name-shadowing` makes its warning about shadowing an error
 with the fork's code, `GHC-63397`. The *wrong* variant's unused binding
 takes `-Werror=unused-matches` (see the next section).
+
+## Type variables named like terms
+
+A type signature binds its own type variables: in
+`mapAll :: Functor f => f Int -> f Int`, the signature quantifies `f`
+implicitly. When a term variable of the same name is in scope, GHC can
+warn, `GHC-54201`, since under RequiredTypeArguments a name in a type can
+mean the term. GHC puts this warning, `-Wterm-variable-capture`, in no
+group; ghc-condensed puts it in `-Wall`. It stays a warning, so it stops
+only a build that makes warnings errors, as `-Wall -Werror` does. Every
+variant of this example is compiled with `-Wall -Werror`.
+
+```{.haskell example=term-capture variant=before ghc=ok ghc-options="-Wall -Werror" staging-options="-Wterm-variable-capture" ghc-staged=fail:GHC-54201 fork=fail:GHC-54201 run=yes}
+module Main (main) where
+
+import Prelude
+  ( Functor, IO, Int, Maybe (Just), fmap, length, negate, print )
+
+f :: Int -> Int
+f = negate
+
+mapAll :: Functor f => f Int -> f Int
+mapAll = fmap f
+
+main :: IO ()
+main = print (mapAll (Just (length "abc")))
+```
+
+The rewrite renames the type variable, in that signature alone: a
+variable that a signature quantifies implicitly scopes over that
+signature only, so no other signature changes.
+
+```{.haskell example=term-capture variant=after ghc-options="-Wall -Werror" staging-options="-Wterm-variable-capture" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( Functor, IO, Int, Maybe (Just), fmap, length, negate, print )
+
+f :: Int -> Int
+f = negate
+
+mapAll :: Functor g => g Int -> g Int
+mapAll = fmap f
+
+main :: IO ()
+main = print (mapAll (Just (length "abc")))
+```
+
+An explicit `forall` also does: `forall f.` binds the name in the type
+itself, so nothing is captured, and the fork accepts it without a word.
+
+```{.haskell example=term-capture variant=explicit ghc-options="-Wall -Werror" staging-options="-Wterm-variable-capture" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( Functor, IO, Int, Maybe (Just), fmap, length, negate, print )
+
+f :: Int -> Int
+f = negate
+
+mapAll :: forall f. Functor f => f Int -> f Int
+mapAll = fmap f
+
+main :: IO ()
+main = print (mapAll (Just (length "abc")))
+```
+
+### Staging with GHC
+
+GHC's `-Wterm-variable-capture` turns the warning on, as the fork's
+`-Wall` does, and the examples' `-Werror` makes it an error with the
+fork's code, `GHC-54201`.
 
 ## Unused pattern variables
 
