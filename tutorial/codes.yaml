@@ -120,7 +120,8 @@ GHC-24180:
   description: >-
     An operator applied to too few arguments. In this tutorial, `*` used
     as the kind of types, which is an ordinary type operator in
-    ghc-condensed.
+    ghc-condensed, and the `?` of an implicit parameter, which is not
+    syntax there.
 
 GHC-25897:
   description: >-
@@ -292,8 +293,9 @@ GHC-61505:
 
 GHC-61689:
   description: >-
-    An import's `hiding` clause names something that the module does not
-    export.
+    An import item or a `hiding` clause names something that the module
+    does not export: in this tutorial, chiefly what the fork's libraries
+    no longer export.
 
 GHC-62161:
   description: >-
@@ -372,6 +374,12 @@ GHC-86894:
     A `HasField` constraint, or record dot syntax, solved for a field
     that not every constructor has, where the argument may be one without
     it.
+
+GHC-87224:
+  description: >-
+    An `IP` constraint other than the two behind `HasCallStack` and
+    `HasExceptionContext`, written through ghc-internal's
+    GHC.Internal.Classes.IP: ghc-condensed has no implicit parameters.
 
 GHC-87429:
   description: >-

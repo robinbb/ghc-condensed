@@ -4,8 +4,8 @@ summary: >-
   Fewer types are inferred, and more must be written: a local binding used
   at two types, a type variable that an instance head now binds, an
   ambiguous top-level binding, an identity conversion, a function that deep
-  subsumption converted, the kind star, a complete kind signature and a
-  kind that is now generalised each take a rewrite.
+  subsumption converted, the kind star, a complete kind signature, a kind
+  that is now generalised and an implicit parameter each take a rewrite.
 flags:
   - MonoLocalBinds
   - -Wgadt-mono-local-binds
@@ -19,6 +19,7 @@ flags:
   - StandaloneKindSignatures
   - PolyKinds
   - ImpredicativeTypes
+  - ImplicitParams
 codes:
   - GHC-83865
   - GHC-39999
@@ -27,6 +28,8 @@ codes:
   - GHC-25897
   - GHC-63397
   - GHC-46537
+  - GHC-61689
+  - GHC-87224
 ---
 
 GHC's language editions differ in how much they infer. ghc-condensed fixes
@@ -576,6 +579,114 @@ main = print (apply (Just (\x -> x)))
 
 GHC's `-XImpredicativeTypes` turns the extension on in every module, so the
 pragmas can be deleted while GHC still builds the program.
+
+## Implicit parameters
+
+ImplicitParams adds parameters that a function receives from the context
+of its call: a constraint `?name :: String` in the signature, a use
+`?name` in the body, and a binding `let ?name = e in ...` at the call.
+Every function on the way that has the constraint passes the value on
+without naming it. ghc-condensed deletes the extension with the syntax.
+
+```{.haskell example=implicit-param variant=before ghc=ok staging-options="-XNoImplicitParams" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE ImplicitParams #-}
+module Main (main) where
+
+import Prelude (IO, String, putStrLn, (++))
+
+greet :: (?name :: String) => String
+greet = "hello, " ++ ?name
+
+welcome :: (?name :: String) => String
+welcome = greet ++ "!"
+
+main :: IO ()
+main = let ?name = "world" in putStrLn welcome
+```
+
+Without the pragma, the constraint is a parse error in both compilers.
+
+```{.haskell example=implicit-param variant=halfway staging-options="-XNoImplicitParams" ghc-staged=fail:GHC-24180 fork=fail:GHC-24180}
+module Main (main) where
+
+import Prelude (IO, String, putStrLn, (++))
+
+greet :: (?name :: String) => String
+greet = "hello, " ++ ?name
+
+welcome :: (?name :: String) => String
+welcome = greet ++ "!"
+
+main :: IO ()
+main = let ?name = "world" in putStrLn welcome
+```
+
+The rewrite makes the parameter an ordinary argument. Each constraint
+`?name :: T` becomes an argument of type `T`, in every function whose
+signature has it, including those that only pass it on, and each binding
+`let ?name = e` becomes that argument at the call. Several parameters that
+travel together can become one record.
+
+```{.haskell example=implicit-param variant=after staging-options="-XNoImplicitParams" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, String, putStrLn, (++))
+
+greet :: String -> String
+greet name = "hello, " ++ name
+
+welcome :: String -> String
+welcome name = greet name ++ "!"
+
+main :: IO ()
+main = putStrLn (welcome "world")
+```
+
+`HasCallStack` is the use that stays: it is still the class
+`IP "callStack" CallStack` inside the libraries, and call stacks behave
+as in GHC. A program that reads `?callStack` itself takes `callStack`
+from GHC.Stack, which returns the same stack.
+
+```{.haskell example=call-stack-param variant=before ghc=ok staging-options="-XNoImplicitParams" ghc-staged=ok fork=fail:GHC-46537 run=yes}
+{-# LANGUAGE ImplicitParams #-}
+module Main (main) where
+
+import GHC.Stack (HasCallStack, getCallStack)
+import Prelude (IO, String, fst, map, print)
+
+callers :: HasCallStack => [String]
+callers = map fst (getCallStack ?callStack)
+
+main :: IO ()
+main = print callers
+```
+
+```{.haskell example=call-stack-param variant=after staging-options="-XNoImplicitParams" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import GHC.Stack (HasCallStack, callStack, getCallStack)
+import Prelude (IO, String, fst, map, print)
+
+callers :: HasCallStack => [String]
+callers = map fst (getCallStack callStack)
+
+main :: IO ()
+main = print callers
+```
+
+A program that writes the class out, `IP "name" String` with the `IP`
+that GHC.Base exports, fails at that import, `GHC-61689`: no exposed
+module of base exports the class any more. The rewrite is the argument
+above. Through ghc-internal's GHC.Internal.Classes.IP the class can still
+be named, but every `IP` constraint other than the two behind
+`HasCallStack` and `HasExceptionContext` is then an error, `GHC-87224`.
+
+### Staging with GHC
+
+ImplicitParams is in no edition, so deleting the pragma makes GHC reject
+the syntax, as the fork does: here at the constraint, with the fork's
+code, `GHC-24180`. `-XNoImplicitParams` serves against an `-X` option of a
+build tool; a module's own pragma overrides it.
 
 ## Putting it together
 
