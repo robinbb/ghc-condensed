@@ -252,6 +252,12 @@ GHC-54180:
     A type variable that an explicit `forall` binds and the rest of the
     type never mentions.
 
+GHC-54201:
+  description: >-
+    A type signature that quantifies a type variable implicitly under the
+    name of a term variable in scope. A warning, in `-Wall` in
+    ghc-condensed and in no group in GHC.
+
 GHC-54721:
   description: >-
     An instance defines a method that is not in scope, typically because
