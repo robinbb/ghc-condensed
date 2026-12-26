@@ -23,6 +23,8 @@ codes:
   - GHC-63397
   - GHC-46537
   - GHC-07626
+  - GHC-37316
+  - GHC-50841
 ---
 
 GHC's pattern-match checker runs after the typechecker and reports a
@@ -98,8 +100,10 @@ main = print (orZero (Just 3))
 
 A program that catches the failed match needs the old exception. In
 ghc-condensed a match raises `PatternMatchFail` only where a `COMPLETE`
-pragma claims more than its patterns cover, but `Control.Exception` still
-exports the type, and the new equation can throw it.
+pragma that the checker cannot verify, chiefly one over opaque pattern
+synonyms, claims more than its members cover ("Pattern synonyms", below),
+but `Control.Exception` still exports the type, and the new equation can
+throw it.
 
 ```{.haskell example=caught-match-failure variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
@@ -493,35 +497,16 @@ code, `GHC-62161`.
 
 ## Pattern synonyms
 
-The checker cannot see that a set of pattern synonyms covers a type, so a
-match over them alone can fail as far as it knows. When the synonyms do
-cover the type, a `COMPLETE` pragma says so, and the match needs no other
-alternative.
+The checker looks through a pattern synonym whose definition it can follow:
+one made of constructors, variables, wildcards, bangs, tuples, lists and
+view patterns whose inner pattern cannot fail, with no existential type
+variable. Such a synonym is *transparent*, and a match on it is checked as a
+match on its definition. Synonyms that cover the type between them need no
+other alternative and no `COMPLETE` pragma, and a `COMPLETE` pragma over
+transparent synonyms alone is checked: one whose members cover the type
+without it is an error, `GHC-37316`.
 
-```{.haskell example=complete-pragma variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
-{-# LANGUAGE PatternSynonyms #-}
-
-module Main (main) where
-
-import Prelude (IO, Int, fromInteger, print, (*))
-
-data Shape = Circle Int | Square Int
-
-pattern Round :: Int -> Shape
-pattern Round r = Circle r
-
-pattern Boxy :: Int -> Shape
-pattern Boxy s = Square s
-
-area :: Shape -> Int
-area (Round r) = 3 * r * r
-area (Boxy s) = s * s
-
-main :: IO ()
-main = print (area (Round 2))
-```
-
-```{.haskell example=complete-pragma variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+```{.haskell example=complete-pragma-unneeded variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=fail:GHC-37316 run=yes}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Main (main) where
@@ -546,15 +531,158 @@ main :: IO ()
 main = print (area (Round 2))
 ```
 
-A `COMPLETE` pragma is a promise that the checker does not verify. One
-that lies brings back the failure at run time that the error exists to
-prevent, so write it only for synonyms that really cover the type.
+The rewrite deletes the pragma.
+
+```{.haskell example=complete-pragma-unneeded variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, (*))
+
+data Shape = Circle Int | Square Int
+
+pattern Round :: Int -> Shape
+pattern Round r = Circle r
+
+pattern Boxy :: Int -> Shape
+pattern Boxy s = Square s
+
+area :: Shape -> Int
+area (Round r) = 3 * r * r
+area (Boxy s) = s * s
+
+main :: IO ()
+main = print (area (Round 2))
+```
+
+A pragma over transparent synonyms that do not cover the type is an error
+too, `GHC-50841`, and its message names the values that no member matches.
+GHC trusts such a pragma, and a match that relies on it fails at run time
+with `PatternMatchFail` on a value that the pragma left out: here `area` on
+any `Square`. The module exports `Shape (..)`, since the fork would
+otherwise report `Square` as an unused constructor, an error that comes
+before the pragma is checked.
+
+```{.haskell example=complete-pragma-false variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=fail:GHC-50841 run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (Shape (..), main) where
+
+import Prelude (IO, Int, fromInteger, print, (*))
+
+data Shape = Circle Int | Square Int
+
+pattern Round :: Int -> Shape
+pattern Round r = Circle r
+
+{-# COMPLETE Round #-}
+
+area :: Shape -> Int
+area (Round r) = 3 * r * r
+
+main :: IO ()
+main = print (area (Round 2))
+```
+
+The rewrite deletes the pragma and adds the case that it left out, which
+the checker then asks for.
+
+```{.haskell example=complete-pragma-false variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms #-}
+
+module Main (Shape (..), main) where
+
+import Prelude (IO, Int, fromInteger, print, (*))
+
+data Shape = Circle Int | Square Int
+
+pattern Round :: Int -> Shape
+pattern Round r = Circle r
+
+area :: Shape -> Int
+area (Round r) = 3 * r * r
+area (Square s) = s * s
+
+main :: IO ()
+main = print (area (Round 2))
+```
+
+A synonym that the checker cannot follow stays opaque: one built on a view
+that can fail, as here, on a lazy pattern or an or-pattern, or one that
+binds an existential type variable. A match on opaque synonyms alone can
+fail as far as the checker knows, and a `COMPLETE` pragma says that they
+cover the type, as in GHC.
+
+```{.haskell example=complete-pragma variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Prelude
+  (Either (Left, Right), IO, Int, fromInteger, otherwise, print, (*), (<))
+
+classify :: Int -> Either Int Int
+classify n
+  | n < 10 = Left n
+  | otherwise = Right n
+
+pattern Small :: Int -> Int
+pattern Small n <- (classify -> Left n)
+
+pattern Large :: Int -> Int
+pattern Large n <- (classify -> Right n)
+
+cost :: Int -> Int
+cost (Small n) = n
+cost (Large n) = 2 * n
+
+main :: IO ()
+main = print (cost 4)
+```
+
+```{.haskell example=complete-pragma variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Prelude
+  (Either (Left, Right), IO, Int, fromInteger, otherwise, print, (*), (<))
+
+classify :: Int -> Either Int Int
+classify n
+  | n < 10 = Left n
+  | otherwise = Right n
+
+pattern Small :: Int -> Int
+pattern Small n <- (classify -> Left n)
+
+pattern Large :: Int -> Int
+pattern Large n <- (classify -> Right n)
+
+{-# COMPLETE Small, Large #-}
+
+cost :: Int -> Int
+cost (Small n) = n
+cost (Large n) = 2 * n
+
+main :: IO ()
+main = print (cost 4)
+```
+
+The checker cannot verify a pragma over an opaque synonym. One that lies
+brings back the failure at run time that the error exists to prevent, so
+write it only for synonyms that really cover the type.
 
 ### Staging with GHC
 
-`-Werror=incomplete-patterns` covers matches on pattern synonyms, with the
-fork's code, `GHC-62161`, and GHC honours a `COMPLETE` pragma as the fork
-does.
+`-Werror=incomplete-patterns` covers matches on opaque synonyms, with the
+fork's code, `GHC-62161`, and GHC honours their `COMPLETE` pragma as the
+fork does. GHC follows no synonym's definition, so over transparent
+synonyms it needs the pragma that the fork rejects as unnecessary, and it
+accepts one that is false: no GHC option stages `GHC-37316` or
+`GHC-50841`. Keep such a pragma while staging, and delete it, adding any
+case that it left out, when the module moves to the fork.
 
 ## Redundant matches
 

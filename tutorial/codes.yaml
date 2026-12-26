@@ -153,6 +153,11 @@ GHC-35373:
     An import item names a data constructor on its own, such as `True`; a
     constructor goes under its type, `Bool (True)`.
 
+GHC-37316:
+  description: >-
+    A `COMPLETE` pragma whose members, data constructors or pattern synonyms
+    that the checker sees through, cover their type without it.
+
 GHC-38524:
   description: >-
     A `SPECIALISE` pragma for a function marked `NOINLINE`, which the
@@ -222,6 +227,12 @@ GHC-47854:
   description: >-
     An export list names an entity twice, in two items or in one item and
     another that covers it.
+
+GHC-50841:
+  description: >-
+    A `COMPLETE` pragma whose members, data constructors or pattern synonyms
+    that the checker sees through, do not cover their type; the message
+    names the values that none of them matches.
 
 GHC-50928:
   description: >-
