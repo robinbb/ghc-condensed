@@ -1,19 +1,11 @@
-{-# Language CPP, TemplateHaskell, MagicHash, ConstraintKinds #-}
+{-# Language TemplateHaskell, MagicHash, ConstraintKinds #-}
 
-#if __GLASGOW_HASKELL__ < 806
-#endif
 
-#if __GLASGOW_HASKELL__ >= 807
 {-# LANGUAGE TypeApplications #-}
-#endif
 
-#if MIN_VERSION_template_haskell(2,21,0)
 {-# Language TypeAbstractions #-}
-#endif
 
-#if MIN_VERSION_template_haskell(2,18,0)
 {-# LANGUAGE UnliftedDatatypes #-}
-#endif
 
 -- We should aim to enable -Wincomplete-uni-patterns long-term. See #121.
 
@@ -54,12 +46,8 @@ import qualified Data.Map as Map
 import           Data.Kind
 import           Data.Type.Equality ((:~:)(..))
 
-#if __GLASGOW_HASKELL__ >= 810
 import           GHC.Exts (Any, RuntimeRep(..), TYPE)
-#endif
-#if __GLASGOW_HASKELL__ >= 902
 import           GHC.Exts (UnliftedType, Levity(..))
-#endif
 
 import           GHC.Exts (Array#)
 
@@ -108,38 +96,22 @@ main =
      t66Test
      t80Test
      t79TestA
-#if MIN_VERSION_template_haskell(2,19,0)
      t79TestB
-#endif
      t37Test
      polyKindedExTyvarTest
-#if __GLASGOW_HASKELL__ >= 807
      resolveTypeSynonymsVKATest
-#endif
      regressionTest44
      t63Test
      t70Test
      t88Test
      captureAvoidanceTest
-#if MIN_VERSION_template_haskell(2,20,0)
      t100Test
-#endif
-#if MIN_VERSION_template_haskell(2,21,0)
      t103Test
-#endif
-#if __GLASGOW_HASKELL__ >= 810
      t107Test
      t108Test
-#endif
-#if __GLASGOW_HASKELL__ >= 804
      t110Test
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
      unboxedTupleTest
-#endif
-#if MIN_VERSION_template_haskell(2,18,0)
      unliftedGADTDecTest
-#endif
      primTyConTest
 
 
@@ -890,10 +862,8 @@ t61Test =
             (InfixT (ConT ''Int) ''Either (ConT ''Int))
        test (ParensT (idAppT $ ConT ''Int))
             (ConT ''Int)
-#if MIN_VERSION_template_haskell(2,19,0)
        test (PromotedInfixT (idAppT $ ConT ''Int) '(:^:) (idAppT $ ConT ''Int))
             (PromotedInfixT (ConT ''Int) '(:^:) (ConT ''Int))
-#endif
        [| return () |])
 
 t66Test :: IO ()
@@ -960,7 +930,6 @@ t79TestA =
                         ]
        [| return () |])
 
-#if MIN_VERSION_template_haskell(2,19,0)
 t79TestB :: IO ()
 t79TestB =
   $(do let (a, b, c) = case map mkName ["a","b","c"] of { [a',b',c'] -> (a', b', c'); _ -> error "t79TestB: unexpected value" }
@@ -976,7 +945,6 @@ t79TestB =
                         , "Actual:   " ++ pprint actual
                         ]
        [| return () |])
-#endif
 
 t37Test :: IO ()
 t37Test =
@@ -1101,7 +1069,6 @@ t75Test =
        [| return () |]
    )
 
-#if __GLASGOW_HASKELL__ >= 807
 resolveTypeSynonymsVKATest :: IO ()
 resolveTypeSynonymsVKATest =
   $(do t  <- [t| T37b @Bool True |]
@@ -1110,7 +1077,6 @@ resolveTypeSynonymsVKATest =
          fail $ "Type synonym expansion breaks with visible kind application: "
             ++ show [t, t']
        [| return () |])
-#endif
 
 regressionTest44 :: IO ()
 regressionTest44 =
@@ -1183,7 +1149,6 @@ captureAvoidanceTest = do
   when (substTy == wrongTy) $
     fail $ "applySubstitution captures during substitution"
 
-#if MIN_VERSION_template_haskell(2,20,0)
 t100Test :: IO ()
 t100Test =
   $(do let expectedInfo =
@@ -1211,9 +1176,7 @@ t100Test =
        mkT100Info <- reifyDatatype ''MkT100
        validateDI mkT100Info expectedInfo
    )
-#endif
 
-#if MIN_VERSION_template_haskell(2,21,0)
 t103Test :: IO ()
 t103Test =
   $(do [dec] <- [d| data T102 @k (a :: k) |]
@@ -1231,9 +1194,7 @@ t103Test =
            , datatypeCons      = []
            }
    )
-#endif
 
-#if __GLASGOW_HASKELL__ >= 810
 t107Test :: IO ()
 t107Test =
   $(do info <- reifyDatatype ''T107
@@ -1287,9 +1248,7 @@ t108Test =
                ]
            }
    )
-#endif
 
-#if __GLASGOW_HASKELL__ >= 804
 t110Test :: IO ()
 t110Test =
   $(do [dec] <- [d| data T110 :: forall k. k -> Type where
@@ -1318,9 +1277,7 @@ t110Test =
                ]
            }
    )
-#endif
 
-#if MIN_VERSION_template_haskell(2,16,0)
 unboxedTupleTest :: IO ()
 unboxedTupleTest =
   $(do k0 <- newName "k0"
@@ -1359,9 +1316,7 @@ unboxedTupleTest =
                , constructorVariant = NormalConstructor}]
           }
   )
-#endif
 
-#if MIN_VERSION_template_haskell(2,18,0)
 unliftedGADTDecTest :: IO ()
 unliftedGADTDecTest =
   $(do a <- newName "a"
@@ -1389,7 +1344,6 @@ unliftedGADTDecTest =
                ]
            }
    )
-#endif
 
 
 primTyConTest :: IO ()
@@ -1401,25 +1355,11 @@ primTyConTest =
          DatatypeInfo
            { datatypeContext = []
            , datatypeName = mkName "Array#"
-#if MIN_VERSION_template_haskell(2,19,0)
            , datatypeVars = [kindedTV l (ConT ''Levity)
                             , kindedTV a (ConT ''TYPE `AppT` (PromotedT 'BoxedRep `AppT` VarT l))
                             ]
            , datatypeInstTypes = [SigT (VarT a) (ConT ''TYPE `AppT` (PromotedT 'BoxedRep `AppT` VarT l))]
            , datatypeReturnKind = ConT ''TYPE `AppT` (PromotedT 'BoxedRep `AppT` PromotedT 'Unlifted)
-#elif MIN_VERSION_template_haskell(2,18,0)
-           , datatypeVars = [ kindedTV a StarT]
-           , datatypeInstTypes = [SigT (VarT a) StarT]
-           , datatypeReturnKind = ConT ''TYPE `AppT` (PromotedT 'BoxedRep `AppT` PromotedT 'Unlifted)
-#elif MIN_VERSION_template_haskell(2,16,0)
-           , datatypeVars = [kindedTV a starK]
-           , datatypeInstTypes = [SigT (VarT a) starK]
-           , datatypeReturnKind = ConT ''TYPE `AppT` PromotedT 'UnliftedRep
-#else
-           , datatypeVars = [kindedTV a starK]
-           , datatypeInstTypes = [SigT (VarT a) starK]
-           , datatypeReturnKind = starK
-#endif
            , datatypeVariant = Datatype
            , datatypeCons = []
            }

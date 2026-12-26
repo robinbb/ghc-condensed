@@ -1,4 +1,4 @@
-{-# Language CPP, TemplateHaskell #-}
+{-# Language TemplateHaskell #-}
 
 {-|
 Module      : Harness

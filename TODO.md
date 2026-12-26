@@ -109,6 +109,9 @@ would decide `App`, `Con` and `Con'`) remain for consideration.
 
 ## Done
 
+- th-abstraction's CPP is gone (2026-12-25): its 79 conditionals, in the
+  library and the test suite, tested only the template-haskell or GHC
+  version and keep the branch this compiler takes, in all four copies.
 - The remaining COMPLETE pragmas were measured for need (2026-12-25):
   OrdList's `{NilOL, ConsOL}` was used by nothing and is gone, and
   th-abstraction's shims for template-haskell before 2.21, with their

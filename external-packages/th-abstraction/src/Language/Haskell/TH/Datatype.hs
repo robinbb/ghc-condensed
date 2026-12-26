@@ -1,10 +1,6 @@
-{-# Language CPP, DeriveGeneric, TupleSections #-}
+{-# Language DeriveGeneric, TupleSections #-}
 
-#if MIN_VERSION_template_haskell(2,12,0)
 {-# Language Safe #-}
-#else
-{-# Language Trustworthy #-}
-#endif
 
 {-|
 Module      : Language.Haskell.TH.Datatype
@@ -421,20 +417,10 @@ normalizeInfo' :: String -> IsReifiedDec -> Info -> Q DatatypeInfo
 normalizeInfo' entry reifiedDec i =
   case i of
     (PrimTyConI name _ _) -> do
-#if MIN_VERSION_template_haskell(2,16,0)
       -- We provide a minimal @DataD@ because, since TH 2.16,
       -- we can rely on the call to @reifyType@ in
       -- @normalizeDecFor@ to fill in the missing details.
       normalizeDecFor reifiedDec $ DataD [] name [] Nothing [] []
-#else
-      -- On older versions, we are very limited in what we can deduce.
-      -- All we know is the appropriate amount of type constructors.
-      -- Note that this will default all kinds to @Type@, which is all
-      -- that is available anyway.
-      args <- replicateM arity (newName "x")
-      dec <- dataDCompat (return []) name (map plainTV args) [] []
-      normalizeDecFor reifiedDec dec
-#endif
     ClassI{}                          -> bad "Class not supported"
     FamilyI DataFamilyD{} _           -> bad "Use a value constructor to reify a data family instance"
     FamilyI _ _                       -> bad "Type families not supported"
@@ -510,7 +496,6 @@ repairDataFam ::
   Dec {- ^ instance declaration -} ->
   Q Dec {- ^ instance declaration -}
 repairDataFam famD instD
-#if MIN_VERSION_template_haskell(2,15,0)
       | DataFamilyD _ dvars dk <- famD
       , NewtypeInstD cx mbInstVars nts k c deriv <- instD
       , con :| ts <- decomposeType nts
@@ -522,17 +507,6 @@ repairDataFam famD instD
       , con :| ts <- decomposeType nts
       = do ts' <- repairVarKindsWith dvars dk ts
            return $ DataInstD cx mbInstVars (foldl' AppT con ts') k c deriv
-#else
-      | DataFamilyD _ dvars dk <- famD
-      , NewtypeInstD cx n ts k c deriv <- instD
-      = do ts' <- repairVarKindsWith dvars dk ts
-           return $ NewtypeInstD cx n ts' k c deriv
-
-      | DataFamilyD _ dvars dk <- famD
-      , DataInstD cx n ts k c deriv <- instD
-      = do ts' <- repairVarKindsWith dvars dk ts
-           return $ DataInstD cx n ts' k c deriv
-#endif
 repairDataFam _ instD = return instD
 
 -- | @'repairVarKindsWith' tvbs mbKind ts@ returns @ts@, but where each element
@@ -585,38 +559,18 @@ normalizeDec = normalizeDecFor isn'tReified
 normalizeDecFor :: IsReifiedDec -> Dec -> Q DatatypeInfo
 normalizeDecFor isReified' dec =
   case dec of
-#if MIN_VERSION_template_haskell(2,20,0)
     TypeDataD name tyvars mbKind cons ->
       normalizeDataD [] name tyvars mbKind cons TypeData
-#endif
-#if MIN_VERSION_template_haskell(2,12,0)
     NewtypeD context name tyvars mbKind con _derives ->
       normalizeDataD context name tyvars mbKind [con] Newtype
     DataD context name tyvars mbKind cons _derives ->
       normalizeDataD context name tyvars mbKind cons Datatype
-# if MIN_VERSION_template_haskell(2,15,0)
     NewtypeInstD context mbTyvars nameInstTys mbKind con _derives ->
       normalizeDataInstDPostTH2'15 "newtype" context mbTyvars nameInstTys
                                    mbKind [con] NewtypeInstance
     DataInstD context mbTyvars nameInstTys mbKind cons _derives ->
       normalizeDataInstDPostTH2'15 "data" context mbTyvars nameInstTys
                                    mbKind cons DataInstance
-# else
-    NewtypeInstD context name instTys mbKind con _derives ->
-      normalizeDataInstDPreTH2'15 context name instTys mbKind [con] NewtypeInstance
-    DataInstD context name instTys mbKind cons _derives ->
-      normalizeDataInstDPreTH2'15 context name instTys mbKind cons DataInstance
-# endif
-#else
-    NewtypeD context name tyvars mbKind con _derives ->
-      normalizeDataD context name tyvars mbKind [con] Newtype
-    DataD context name tyvars mbKind cons _derives ->
-      normalizeDataD context name tyvars mbKind cons Datatype
-    NewtypeInstD context name instTys mbKind con _derives ->
-      normalizeDataInstDPreTH2'15 context name instTys mbKind [con] NewtypeInstance
-    DataInstD context name instTys mbKind cons _derives ->
-      normalizeDataInstDPreTH2'15 context name instTys mbKind cons DataInstance
-#endif
     _ -> fail "normalizeDecFor: DataD or NewtypeD required"
   where
     -- We only need to repair reified declarations for data family instances.
@@ -632,7 +586,6 @@ normalizeDecFor isReified' dec =
     normalizeMbKind :: Name -> [Type] -> Maybe Kind -> Q (Maybe Kind)
     normalizeMbKind _name _instTys mbKind@(Just _) = return mbKind
     normalizeMbKind name instTys Nothing = do
-#if MIN_VERSION_template_haskell(2,16,0)
       mbReifiedKind <- return Nothing `recover` fmap Just (reifyType name)
       T.mapM normalizeKind mbReifiedKind
       where
@@ -656,9 +609,6 @@ normalizeDecFor isReified' dec =
           -- Step (3) in Note [Tricky result kinds]
           -- (Wrinkle: normalizeMbKind argument unification).
           pure $ applySubstitution (VarT <$> subst) res
-#else
-      return Nothing
-#endif
 
     -- Given a data type declaration's binders, as well as the arguments and
     -- result of its explicit return kind, compute the free type variables.
@@ -1237,9 +1187,7 @@ kindsOfFVsOfTypes = foldMap go
            _      -> go t `Map.union` kSigs
 
     go (ForallT {})    = forallError
-#if MIN_VERSION_template_haskell(2,16,0)
     go (ForallVisT {}) = forallError
-#endif
 
     go _ = Map.empty
 
@@ -1331,12 +1279,9 @@ resolveTypeSynonyms t =
          t1' <- resolveTypeSynonyms t1
          t2' <- resolveTypeSynonyms t2
          expandCon n (UInfixT t1' n t2')
-#if MIN_VERSION_template_haskell(2,16,0)
        ForallVisT tvbs body ->
          ForallVisT `fmap` mapM resolve_tvb_syns tvbs
                       `ap` resolveTypeSynonyms body
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
        PromotedInfixT t1 n t2 -> do
          t1' <- resolveTypeSynonyms t1
          t2' <- resolveTypeSynonyms t2
@@ -1345,7 +1290,6 @@ resolveTypeSynonyms t =
          t1' <- resolveTypeSynonyms t1
          t2' <- resolveTypeSynonyms t2
          return $ PromotedUInfixT t1' n t2'
-#endif
        _ -> defaultCase f
 
 -- | Expand all of the type synonyms in a 'TypeArg'.
@@ -1397,9 +1341,7 @@ decomposeTypeArgs = go []
     go :: [TypeArg] -> Type -> (Type, [TypeArg])
     go args (AppT f x)     = go (TANormal x:args) f
     go args (ParensT t)    = go args t
-#if MIN_VERSION_template_haskell(2,15,0)
     go args (AppKindT f x) = go (TyArg x:args) f
-#endif
     go args t              = (t, args)
 
 -- | An argument to a type, either a normal type ('TANormal') or a visible
@@ -1412,11 +1354,7 @@ data TypeArg
 appTypeArg :: Type -> TypeArg -> Type
 appTypeArg f (TANormal x) = f `AppT` x
 appTypeArg f (TyArg _k) =
-#if MIN_VERSION_template_haskell(2,15,0)
   f `AppKindT` _k
-#else
-  f -- VKA isn't supported, so conservatively drop the argument
-#endif
 
 -- | Filter out all of the normal type arguments from a list of 'TypeArg's.
 filterTANormals :: [TypeArg] -> [Type]
@@ -1501,11 +1439,9 @@ unravelType (ForallT tvbs cxt' ty) =
 unravelType (AppT (AppT ArrowT t1) t2) =
   let (args, res) = unravelType t2 in
   (FAAnon t1 args, res)
-#if __GLASGOW_HASKELL__ >= 809
 unravelType (ForallVisT tvbs ty) =
   let (args, res) = unravelType ty in
   (FAForalls (ForallVis tvbs) args, res)
-#endif
 unravelType t = (FANil, t)
 
 -- | Reconstruct an arrow 'Type' from its argument and result types.
@@ -1517,11 +1453,7 @@ ravelType (FAForalls (ForallInvis tvbs) (FACxt p args)) res =
   ForallT tvbs p (ravelType args res)
 ravelType (FAForalls (ForallInvis  tvbs)  args)  res = ForallT tvbs [] (ravelType args res)
 ravelType (FAForalls (ForallVis   _tvbs) _args) _res =
-#if __GLASGOW_HASKELL__ >= 809
       ForallVisT _tvbs (ravelType _args _res)
-#else
-      error "Visible dependent quantification supported only on GHC 8.10+"
-#endif
 ravelType (FACxt cxt' args) res = ForallT [] cxt' (ravelType args res)
 ravelType (FAAnon t args)  res = AppT (AppT ArrowT t) (ravelType args res)
 
@@ -1655,26 +1587,18 @@ resolveInfixT (ParensT t)       = resolveInfixT t
 resolveInfixT (InfixT l o r)    = conT o `appT` resolveInfixT l `appT` resolveInfixT r
 resolveInfixT (SigT t k)        = SigT <$> resolveInfixT t <*> resolveInfixT k
 resolveInfixT t@UInfixT{}       = resolveInfixT =<< resolveInfixT1 (gatherUInfixT t)
-#if MIN_VERSION_template_haskell(2,15,0)
 resolveInfixT (f `AppKindT` x)  = appKindT (resolveInfixT f) (resolveInfixT x)
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
 resolveInfixT (ForallVisT vs t) = ForallVisT <$> traverse (traverseTVKind resolveInfixT) vs
                                              <*> resolveInfixT t
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
 resolveInfixT (PromotedInfixT l o r)
                                 = promotedT o `appT` resolveInfixT l `appT` resolveInfixT r
 resolveInfixT t@PromotedUInfixT{}
                                 = resolveInfixT =<< resolveInfixT1 (gatherUInfixT t)
-#endif
 resolveInfixT t                 = return t
 
 gatherUInfixT :: Type -> InfixList
 gatherUInfixT (UInfixT l o r)         = ilAppend (gatherUInfixT l) o False (gatherUInfixT r)
-#if MIN_VERSION_template_haskell(2,19,0)
 gatherUInfixT (PromotedUInfixT l o r) = ilAppend (gatherUInfixT l) o True  (gatherUInfixT r)
-#endif
 gatherUInfixT t = ILNil t
 
 -- This can fail due to incompatible fixities
@@ -1827,13 +1751,9 @@ freeVariablesWellScoped tys =
             in case t of
                  VarT n -> Map.insert n k kSigs
                  _      -> go_ty t `mappend` kSigs
-#if MIN_VERSION_template_haskell(2,15,0)
           go_ty (AppKindT t k) = go_ty t `mappend` go_ty k
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
           go_ty (ForallVisT tvbs t) =
             foldr (\tvb -> Map.delete (tvName tvb)) (go_ty t) tvbs
-#endif
           go_ty _ = mempty
 
       -- | Do a topological sort on a list of tyvars,
@@ -1924,21 +1844,15 @@ instance TypeSubstitution Type where
       go (InfixT l c r)  = InfixT (go l) c (go r)
       go (UInfixT l c r) = UInfixT (go l) c (go r)
       go (ParensT t)     = ParensT (go t)
-#if MIN_VERSION_template_haskell(2,15,0)
       go (AppKindT t k)  = AppKindT (go t) (go k)
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
       go (ForallVisT tvs t) =
         let (subst', tvs') = substTyVarBndrs subst tvs in
         ForallVisT tvs'
                    (applySubstitution subst' t)
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
       go (PromotedInfixT l c r)
                          = PromotedInfixT (go l) c (go r)
       go (PromotedUInfixT l c r)
                          = PromotedUInfixT (go l) c (go r)
-#endif
       go t               = t
 
   freeVariables t =
@@ -1951,19 +1865,13 @@ instance TypeSubstitution Type where
       InfixT l _ r  -> freeVariables l `union` freeVariables r
       UInfixT l _ r -> freeVariables l `union` freeVariables r
       ParensT t'    -> freeVariables t'
-#if MIN_VERSION_template_haskell(2,15,0)
       AppKindT t'' k  -> freeVariables t'' `union` freeVariables k
-#endif
-#if MIN_VERSION_template_haskell(2,16,0)
       ForallVisT tvs t'
                     -> fvs_under_forall tvs (freeVariables t')
-#endif
-#if MIN_VERSION_template_haskell(2,19,0)
       PromotedInfixT l _ r
                     -> freeVariables l `union` freeVariables r
       PromotedUInfixT l _ r
                     -> freeVariables l `union` freeVariables r
-#endif
       _             -> []
     where
       fvs_under_forall :: [TyVarBndr_ flag] -> [Name] -> [Name]
@@ -2200,15 +2108,9 @@ dataDCompat ::
   [ConQ]         {- ^ constructor definitions -} ->
   [Name]         {- ^ derived class names     -} ->
   DecQ
-#if MIN_VERSION_template_haskell(2,12,0)
 dataDCompat c n ts cs ds =
   dataD c n ts Nothing cs
     (if null ds then [] else [derivClause Nothing (map conT ds)])
-#else
-dataDCompat c n ts cs ds =
-  dataD c n ts Nothing cs
-    (return (map ConT ds))
-#endif
 
 -- | Backward compatible version of 'newtypeD'
 newtypeDCompat ::
@@ -2218,15 +2120,9 @@ newtypeDCompat ::
   ConQ           {- ^ constructor definition  -} ->
   [Name]         {- ^ derived class names     -} ->
   DecQ
-#if MIN_VERSION_template_haskell(2,12,0)
 newtypeDCompat c n ts cs ds =
   newtypeD c n ts Nothing cs
     (if null ds then [] else [derivClause Nothing (map conT ds)])
-#else
-newtypeDCompat c n ts cs ds =
-  newtypeD c n ts Nothing cs
-    (return (map ConT ds))
-#endif
 
 -- | Backward compatible version of 'tySynInstD'
 tySynInstDCompat ::
@@ -2235,13 +2131,9 @@ tySynInstDCompat ::
   [TypeQ]                 {- ^ instance parameters -}   ->
   TypeQ                   {- ^ instance result     -}   ->
   DecQ
-#if MIN_VERSION_template_haskell(2,15,0)
 tySynInstDCompat n mtvbs ps r = TySynInstD <$> (TySynEqn <$> mapM sequence mtvbs
                                                          <*> foldl' appT (conT n) ps
                                                          <*> r)
-#else
-tySynInstDCompat n _ ps r     = TySynInstD n <$> (TySynEqn <$> sequence ps <*> r)
-#endif
 
 -- | Backward compatible version of 'pragLineD'. Returns
 -- 'Nothing' if line pragmas are not suported.

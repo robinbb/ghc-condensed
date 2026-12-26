@@ -3405,6 +3405,12 @@ packages:
     COMPLETE pragma) and the export items for GHC before 9.7, which no
     supported compiler compiles; the cabal, libtests and purescript copies
     carry the same edit.
+    Later hunk: every CPP conditional of the library and the test suite
+    depends only on the template-haskell or GHC version and is decided for
+    this compiler, so each keeps the branch it takes (79 groups in 4
+    modules, the dead branches for template-haskell before 2.17 among them)
+    and the 6 modules drop CPP; the cabal, libtests and purescript copies
+    carry the same edit.
 
 - name: th-expand-syns
   version: 0.4.12.0
