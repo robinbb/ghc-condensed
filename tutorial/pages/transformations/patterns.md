@@ -498,10 +498,11 @@ code, `GHC-62161`.
 ## Pattern synonyms
 
 The checker looks through a pattern synonym whose definition it can follow:
-one made of constructors, variables, wildcards, bangs, tuples, lists and
-view patterns whose inner pattern cannot fail, with no existential type
-variable. Such a synonym is *transparent*, and a match on it is checked as a
-match on its definition. Synonyms that cover the type between them need no
+one made of constructors, integer and character literals, variables,
+wildcards, bangs, tuples, lists, views through a top-level function, and
+other views whose inner pattern cannot fail. It may bind existential type
+variables. Such a synonym is *transparent*, and a match on it is checked as
+a match on its definition. Synonyms that cover the type between them need no
 other alternative and no `COMPLETE` pragma, and a `COMPLETE` pragma over
 transparent synonyms alone is checked: one whose members cover the type
 without it is an error, `GHC-37316`.
@@ -665,41 +666,16 @@ main = putStrLn (name Green)
 Where the number is needed, keep the newtype, delete the pragma, and give
 the match a last equation for the other values.
 
-A synonym that the checker cannot follow stays opaque: one built on a view
-that can fail, as here, a string or a fractional literal, an integer literal
-under a `fromInteger` that the module defines itself, a lazy pattern or an
-or-pattern, or one that binds an existential type variable. A match on
-opaque synonyms alone can fail as far as the checker knows, and a `COMPLETE`
-pragma says that they cover the type, as in GHC.
+### Synonyms that view through a function
 
-```{.haskell example=complete-pragma variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
-{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+A view through a top-level function is transparent although its inner
+pattern can fail. The checker takes the function to be pure, so that the
+same function gives the same result for the same value, and synonyms that
+match every result of one function cover its argument's type. Here `Small`
+and `Large` match both constructors of what `classify` returns, and the
+pragma is unnecessary, `GHC-37316`.
 
-module Main (main) where
-
-import Prelude
-  (Either (Left, Right), IO, Int, fromInteger, otherwise, print, (*), (<))
-
-classify :: Int -> Either Int Int
-classify n
-  | n < 10 = Left n
-  | otherwise = Right n
-
-pattern Small :: Int -> Int
-pattern Small n <- (classify -> Left n)
-
-pattern Large :: Int -> Int
-pattern Large n <- (classify -> Right n)
-
-cost :: Int -> Int
-cost (Small n) = n
-cost (Large n) = 2 * n
-
-main :: IO ()
-main = print (cost 4)
-```
-
-```{.haskell example=complete-pragma variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+```{.haskell example=complete-pragma-view variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=fail:GHC-37316 run=yes}
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 
 module Main (main) where
@@ -728,19 +704,192 @@ main :: IO ()
 main = print (cost 4)
 ```
 
-The checker cannot verify a pragma over an opaque synonym. One that lies
-brings back the failure at run time that the error exists to prevent, so
-write it only for synonyms that really cover the type.
+```{.haskell example=complete-pragma-view variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Prelude
+  (Either (Left, Right), IO, Int, fromInteger, otherwise, print, (*), (<))
+
+classify :: Int -> Either Int Int
+classify n
+  | n < 10 = Left n
+  | otherwise = Right n
+
+pattern Small :: Int -> Int
+pattern Small n <- (classify -> Left n)
+
+pattern Large :: Int -> Int
+pattern Large n <- (classify -> Right n)
+
+cost :: Int -> Int
+cost (Small n) = n
+cost (Large n) = 2 * n
+
+main :: IO ()
+main = print (cost 4)
+```
+
+A program that has no pragma often has a last alternative instead, which
+GHC asks for. Once the synonyms cover the type, that alternative can never
+match, and the fork rejects it as a [redundant match](#redundant-matches),
+`GHC-53633`.
+
+```{.haskell example=view-synonym-wildcard variant=before ghc=ok staging-options="-Werror=incomplete-patterns -Werror=overlapping-patterns" ghc-staged=ok fork=fail:GHC-53633 run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Data.Char (isUpper)
+import Prelude (Bool (False, True), Char, IO, String, putStrLn)
+
+pattern Upper :: Char
+pattern Upper <- (isUpper -> True)
+
+pattern Other :: Char
+pattern Other <- (isUpper -> False)
+
+describe :: Char -> String
+describe Upper = "upper case"
+describe Other = "something else"
+describe _ = "impossible"
+
+main :: IO ()
+main = putStrLn (describe 'A')
+```
+
+The rewrite deletes the alternative.
+
+```{.haskell example=view-synonym-wildcard variant=after staging-options="-Werror=incomplete-patterns -Werror=overlapping-patterns" ghc-staged=fail:GHC-62161 fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Data.Char (isUpper)
+import Prelude (Bool (False, True), Char, IO, String, putStrLn)
+
+pattern Upper :: Char
+pattern Upper <- (isUpper -> True)
+
+pattern Other :: Char
+pattern Other <- (isUpper -> False)
+
+describe :: Char -> String
+describe Upper = "upper case"
+describe Other = "something else"
+
+main :: IO ()
+main = putStrLn (describe 'A')
+```
+
+The checker cannot relate the results of two different functions. Synonyms
+that view through different functions, as here, therefore do not cover the
+type as far as it knows, and a match on them alone can fail.
+
+```{.haskell example=complete-pragma variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Prelude
+  ( Bool (False, True), IO, Int, Maybe (Just, Nothing), fromInteger, print
+  , (+)
+  )
+
+newtype Queue = Queue [Int]
+
+isEmpty :: Queue -> Bool
+isEmpty (Queue []) = True
+isEmpty (Queue (_ : _)) = False
+
+next :: Queue -> Maybe (Int, Queue)
+next (Queue []) = Nothing
+next (Queue (x : xs)) = Just (x, Queue xs)
+
+pattern Empty :: Queue
+pattern Empty <- (isEmpty -> True)
+
+pattern Next :: Int -> Queue -> Queue
+pattern Next x q <- (next -> Just (x, q))
+
+total :: Queue -> Int
+total Empty = 0
+total (Next x q) = x + total q
+
+main :: IO ()
+main = print (total (Queue [1, 2, 3]))
+```
+
+A `COMPLETE` pragma says that they cover it, and the fork believes such a
+pragma, as GHC does.
+
+```{.haskell example=complete-pragma variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Prelude
+  ( Bool (False, True), IO, Int, Maybe (Just, Nothing), fromInteger, print
+  , (+)
+  )
+
+newtype Queue = Queue [Int]
+
+isEmpty :: Queue -> Bool
+isEmpty (Queue []) = True
+isEmpty (Queue (_ : _)) = False
+
+next :: Queue -> Maybe (Int, Queue)
+next (Queue []) = Nothing
+next (Queue (x : xs)) = Just (x, Queue xs)
+
+pattern Empty :: Queue
+pattern Empty <- (isEmpty -> True)
+
+pattern Next :: Int -> Queue -> Queue
+pattern Next x q <- (next -> Just (x, q))
+
+{-# COMPLETE Empty, Next #-}
+
+total :: Queue -> Int
+total Empty = 0
+total (Next x q) = x + total q
+
+main :: IO ()
+main = print (total (Queue [1, 2, 3]))
+```
+
+### Opaque synonyms
+
+A synonym that the checker cannot follow is opaque: one built on a string
+or a fractional literal, an integer literal under a `fromInteger` that the
+module defines itself, a lazy pattern or an or-pattern, or on a view that
+can fail through anything but a top-level function applied to types only. A
+lambda, a partial application (`(member 3 -> True)`) and a function with a
+class constraint, such as `even`, are such views. A match on opaque synonyms
+alone can fail as far as the checker knows, and a `COMPLETE` pragma says
+that they cover the type, as in GHC: a pragma that such a program already
+has stays.
+
+The checker cannot verify a pragma over an opaque synonym, and it does not
+reject one whose members view through a function that can fail, even one
+that leaves out a result of a single function: `{-# COMPLETE Small #-}`
+alone would be believed above. A pragma that lies brings back the failure at
+run time that the error exists to prevent, so write it only for synonyms
+that really cover the type.
 
 ### Staging with GHC
 
-`-Werror=incomplete-patterns` covers matches on opaque synonyms, with the
-fork's code, `GHC-62161`, and GHC honours their `COMPLETE` pragma as the
-fork does. GHC follows no synonym's definition, so over transparent
-synonyms it needs the pragma that the fork rejects as unnecessary, and it
-accepts one that is false: no GHC option stages `GHC-37316` or
-`GHC-50841`. Keep such a pragma while staging, and delete it, adding any
-case that it left out, when the module moves to the fork.
+`-Werror=incomplete-patterns` covers matches on opaque synonyms and on views
+through different functions, with the fork's code, `GHC-62161`, and GHC
+honours their `COMPLETE` pragma as the fork does. GHC follows no synonym's
+definition, so over transparent synonyms that cover the type it needs the
+pragma that the fork rejects as unnecessary, or the last alternative that
+the fork rejects as redundant, and it accepts a pragma that is false: no GHC
+option stages `GHC-37316`, `GHC-50841` or this `GHC-53633`. Keep such a
+pragma or alternative while staging, and delete it, adding any case that a
+pragma left out, when the module moves to the fork.
 
 ## Redundant matches
 

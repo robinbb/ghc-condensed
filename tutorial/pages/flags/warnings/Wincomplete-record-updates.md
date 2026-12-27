@@ -28,9 +28,10 @@ that can fail, under `-w` too.
   [Records](../../transformations/records.md) chapter shows in its section
   "Updates that may fail".
 - A match on a pattern synonym serves as well, but only when the checker
-  sees through the synonym
+  sees through the synonym to the constructors
   ([Patterns: Pattern synonyms](../../transformations/patterns.md#pattern-synonyms)).
-  After a match on an opaque synonym the update is reported, with a
+  After a match on an opaque synonym, or on one that views through a
+  function (`(isPriced -> True)`), the update is reported, with a
   `COMPLETE` pragma or without one, so match on the constructors there.
 - Delete the flag wherever it is named, in any spelling (with `-Wno-`,
   `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`

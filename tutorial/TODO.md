@@ -49,6 +49,11 @@ about Prelude import lists come last.
      `case` keyword to the end of its last alternative, or a function's
      whole group of equations. Show this with a checked example whose run
      prints the message.
+   - A false `COMPLETE` pragma still shows the format under the fork, but
+     only where the fork believes the pragma: over an opaque synonym, or
+     over one that views through a function that can fail. Over
+     constructors and other transparent synonyms it is an error
+     (GHC-50841).
    - Warn that the span ties the message to the original file's layout.
      Keep the message only when a port must not change it, and say how to
      decide whether a failing case can be reached at all.
