@@ -1,7 +1,7 @@
 
 module Expected (sinExpected, pieceExpected) where
 
-import Prelude (fromRational, negate)
+import Prelude (fromRational)
 
 import Prelude (Float)
 

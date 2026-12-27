@@ -66,7 +66,7 @@ module Main where
 
         test_fromRational = 31.5;
 
-        test_negate a = - a;
+        test_negate a = -a;
 
         test_fromInteger_pattern a@1 = "1=" ++ (Prelude.show a);
         test_fromInteger_pattern a@(-2) = "(-2)=" ++ (Prelude.show a);
@@ -113,7 +113,7 @@ module Main where
                 )
                         Prelude.>>
                 (doTest "test_fromInteger_pattern (-2)"
-                        (tmPutStrLn (test_fromInteger_pattern (-2))) -- "-2" = 2 * 5 = 10
+                        (tmPutStrLn (test_fromInteger_pattern (-2))) -- "-2" = -2 * 5 = -10, no negate
                 )
                         Prelude.>>
                 (doTest "test_fromRational_pattern 0.5"
@@ -121,7 +121,7 @@ module Main where
                 )
                         Prelude.>>
                 (doTest "test_fromRational_pattern (-0.7)"
-                        (tmPutStrLn (test_fromRational_pattern (-0.7))) -- "-0.7" = "0.7" = 21%10
+                        (tmPutStrLn (test_fromRational_pattern (-0.7))) -- "-0.7" = -7%10 * 3 = -21%10, no negate
                 )
                         Prelude.>>
                 (doTest "test_fromRational_pattern 1.7"

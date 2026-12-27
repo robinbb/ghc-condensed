@@ -31,7 +31,7 @@ module Tests.QuickCheckUtils
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Control.Arrow ((***))
 import Control.Monad (when)

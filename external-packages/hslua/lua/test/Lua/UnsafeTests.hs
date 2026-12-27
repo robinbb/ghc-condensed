@@ -11,7 +11,7 @@ Tests for bindings to unsafe functions.
 module Lua.UnsafeTests (tests) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Function (($))
 import Control.Monad (Monad(return), MonadFail(fail))

@@ -14,7 +14,7 @@ Conversion of 'Pandoc' documents to DocBook XML.
 module Text.Pandoc.Writers.DocBook ( writeDocBook4, writeDocBook5 ) where
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate, maybe, error)
+import Prelude (fromInteger, maybe, error)
 import Data.List (all, concatMap, elem, filter, length, map, null,
                   take, zipWith)
 import Data.Maybe (Maybe(Just, Nothing))

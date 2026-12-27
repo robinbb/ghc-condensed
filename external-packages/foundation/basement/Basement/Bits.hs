@@ -13,7 +13,6 @@
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE NegativeLiterals #-}
 
 #include "MachDeps.h"
 

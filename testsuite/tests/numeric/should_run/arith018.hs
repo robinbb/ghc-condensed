@@ -2,7 +2,7 @@
 -- a power of 2 was being mis-optimised to a direct shift.
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Int (Int)
 import System.IO (print)

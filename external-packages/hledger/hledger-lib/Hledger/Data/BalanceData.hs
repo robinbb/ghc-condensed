@@ -14,7 +14,7 @@ module Hledger.Data.BalanceData
 ) where
 
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Function (($), (.))
 import Data.Ord (Ord((>)))

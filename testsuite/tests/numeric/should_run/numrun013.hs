@@ -2,7 +2,7 @@
 -- Test for trac #1042
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Bounded (Bounded(minBound))
 import System.IO (IO, print)
 import Prelude (Integral(div))

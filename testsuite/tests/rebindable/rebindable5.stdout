@@ -27,13 +27,13 @@ start test test_fromInteger_pattern 1
 1=5
 end test test_fromInteger_pattern 1
 start test test_fromInteger_pattern (-2)
-(-2)=10
+(-2)=-10
 end test test_fromInteger_pattern (-2)
 start test test_fromRational_pattern 0.5
 0.5=3 % 2
 end test test_fromRational_pattern 0.5
 start test test_fromRational_pattern (-0.7)
-(-0.7)=21 % 10
+(-0.7)=(-21) % 10
 end test test_fromRational_pattern (-0.7)
 start test test_fromRational_pattern 1.7
 _=51 % 10

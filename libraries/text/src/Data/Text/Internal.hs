@@ -188,8 +188,8 @@ infixl 7 `mul`
 mul64 :: Int64 -> Int64 -> Int64
 mul64 a b
   | a >= 0 && b >= 0 =  mul64_ a b
-  | a >= 0           = -mul64_ a (-b)
-  | b >= 0           = -mul64_ (-a) b
+  | a >= 0           = -(mul64_ a (-b))
+  | b >= 0           = -(mul64_ (-a) b)
   | otherwise        =  mul64_ (-a) (-b)
 {-# INLINE mul64 #-}
 infixl 7 `mul64`

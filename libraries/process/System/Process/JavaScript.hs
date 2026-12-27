@@ -33,7 +33,7 @@ module System.Process.JavaScript
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Control.Concurrent.MVar
 import Control.Exception (throwIO)

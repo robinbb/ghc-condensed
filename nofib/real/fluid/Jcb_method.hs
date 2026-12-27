@@ -12,7 +12,7 @@
 
 module Jcb_method ( jcb_method ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, sum, (++))
 import Data.Tuple (fst, snd)

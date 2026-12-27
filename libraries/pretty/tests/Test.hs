@@ -216,7 +216,7 @@ check_n = do
         if y non-empty
 -}    
 prop_m1 s x y = (text' s <> x) $$ y `deq` text' s <> ((text "" <> x) $$ 
-                 nest (-length (unText s)) y)
+                 nest (-(length (unText s))) y)
 prop_m2 x y z = not (isEmpty y) ==>
                 (x $$ y) <> z      `deq` x $$ (y <> z)
 check_m = do

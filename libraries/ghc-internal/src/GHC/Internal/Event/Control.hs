@@ -52,7 +52,7 @@ import GHC.Internal.Foreign.C.Types (CInt(..), CULLong(..))
 import GHC.Internal.Foreign.C.Error (eAGAIN, eWOULDBLOCK, eBADF)
 #endif
 
-import GHC.Internal.Num as Rebindable( fromInteger, negate )  -- For known-key names
+import GHC.Internal.Num as Rebindable( fromInteger )  -- For known-key names
 
 data ControlMessage = CMsgWakeup
                     | CMsgDie

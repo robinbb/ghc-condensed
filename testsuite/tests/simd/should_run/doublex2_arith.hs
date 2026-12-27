@@ -1,5 +1,5 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.Function (($))
 import System.IO (print)
 import Prelude (Double, Num((-)))

@@ -33,7 +33,7 @@ module Commonmark.Inlines
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (break, concatMap, dropWhile, foldl', foldr, length, map,
                   null, reverse, splitAt, takeWhile, (++))

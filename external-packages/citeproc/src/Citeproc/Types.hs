@@ -111,7 +111,7 @@ module Citeproc.Types
 where
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (all, any, break, elem, filter, foldr, map, span, (++))
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)

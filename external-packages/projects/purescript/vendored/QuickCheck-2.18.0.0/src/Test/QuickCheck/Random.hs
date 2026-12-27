@@ -5,7 +5,7 @@
 module Test.QuickCheck.Random where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (fst, snd)
 import Data.Bool (otherwise)

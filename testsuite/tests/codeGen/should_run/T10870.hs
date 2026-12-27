@@ -1,5 +1,5 @@
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Function (($))
 import System.IO (IO, print)

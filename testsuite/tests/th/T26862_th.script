@@ -1,4 +1,4 @@
-:set -XTemplateHaskell -XMagicHash -XNegativeLiterals -XExtendedLiterals
+:set -XTemplateHaskell -XMagicHash -XExtendedLiterals
 [t|'x'#|]
 [t|"hello"#|]
 [t|1#|]

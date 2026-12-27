@@ -1,7 +1,7 @@
 
 module Lexer (alex_table) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Int (Int)
 

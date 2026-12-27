@@ -1,6 +1,6 @@
 module Globals where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Int (Int)
 

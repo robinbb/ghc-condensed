@@ -3,7 +3,7 @@
 module AFISSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (zipWith, (++))
 import Data.Tuple (fst)

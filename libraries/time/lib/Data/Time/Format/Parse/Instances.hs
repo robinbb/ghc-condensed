@@ -6,8 +6,6 @@ module Data.Time.Format.Parse.Instances (
 
 ) where
 
-import Prelude (negate)
-
 import Data.List (foldl, length, map, null, replicate, reverse, sum, take,
                   (++))
 import Data.Tuple (fst, snd)

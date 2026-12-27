@@ -506,7 +506,7 @@ instance Show Natural where
 -- Divide and conquer implementation of string conversion
 integerToString :: Integer -> String -> String
 integerToString n0 cs0
-    | n0 < 0    = '-' : integerToString' (- n0) cs0
+    | n0 < 0    = '-' : integerToString' (-n0) cs0
     | otherwise = integerToString' n0 cs0
     where
     integerToString' :: Integer -> String -> String

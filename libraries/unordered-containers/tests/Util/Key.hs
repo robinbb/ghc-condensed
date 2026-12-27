@@ -6,7 +6,7 @@
 module Util.Key (Key(..), keyToInt, incKey, collisionAtHash) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (sum)
 import Data.Function (id, (.))

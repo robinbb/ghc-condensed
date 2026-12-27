@@ -59,15 +59,15 @@ s_mat =
                 where
                 c1 = s1 x
                 c2 = s1 y
-        f12 = \(x,y) -> - ( ff1 (s1 x) (s2 x) (s1 y) (s2 y) )
-        f13 = \(x,y) -> - ( ff1 (s1 x) (s3 x) (s1 y) (s3 y) )
+        f12 = \(x,y) -> -( ff1 (s1 x) (s2 x) (s1 y) (s2 y) )
+        f13 = \(x,y) -> -( ff1 (s1 x) (s3 x) (s1 y) (s3 y) )
         f15 = \x -> (-4) * (f13 x)
         f16 = \x -> (-4) * (f12 x)
         f22 (x,y) = 3 * ( ff1 c1 c1 c2 c2 )
                 where
                 c1 = s2 x
                 c2 = s2 y
-        f23 = \(x,y) -> - ( ff1 (s2 x) (s3 x) (s2 y) (s3 y) )
+        f23 = \(x,y) -> -( ff1 (s2 x) (s3 x) (s2 y) (s3 y) )
         f24 = \x -> (-4) * (f23 x)
         f33 (x,y) = 3 * ( ff1 c1 c1 c2 c2 )
                 where

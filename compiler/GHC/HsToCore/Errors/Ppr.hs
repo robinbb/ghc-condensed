@@ -16,7 +16,6 @@ import GHC.Types.Id (idType)
 import GHC.Types.SrcLoc
 import GHC.Utils.Misc
 import GHC.Utils.Outputable
-import qualified GHC.LanguageExtensions as LangExt
 import GHC.HsToCore.Pmc.Ppr
 
 
@@ -32,7 +31,7 @@ instance Diagnostic DsMessage where
            vcat [ text "Call of" <+> ppr conv_fn <+> dcolon <+> ppr type_of_conv
                 , nest 2 $ text "converts a type to itself: omit it"
                 ]
-    DsOverflowedLiterals i tc bounds _possiblyUsingNegativeLiterals
+    DsOverflowedLiterals i tc bounds
       -> let msg = case bounds of
                Nothing
                  -> vcat [ text "Literal" <+> integer i
@@ -260,14 +259,7 @@ instance Diagnostic DsMessage where
     DsUnknownMessage m          -> diagnosticHints m
     DsEmptyEnumeration          -> noHints
     DsIdentitiesFound{}         -> noHints
-    DsOverflowedLiterals i _tc bounds usingNegLiterals
-      -> case (bounds, usingNegLiterals) of
-          (Just (MinBound minB, MaxBound _), NotUsingNegLiterals)
-            | minB == -i -- Note [Suggest NegativeLiterals]
-            , i > 0
-            -> [ suggestExtensionWithInfo (text "If you are trying to write a large negative literal")
-                                          LangExt.NegativeLiterals ]
-          _ -> noHints
+    DsOverflowedLiterals{}                      -> noHints
     DsRedundantBangPatterns{}                   -> noHints
     DsOverlappingPatterns{}                     -> noHints
     DsInaccessibleRhs{}                         -> noHints
@@ -293,18 +285,6 @@ instance Diagnostic DsMessage where
     DsFalseCompletePragma{}                     -> noHints
 
   diagnosticCode = constructorCode @GHC
-
-{-
-Note [Suggest NegativeLiterals]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-If you write
-  x :: Int8
-  x = -128
-it'll parse as (negate 128), and overflow.  In this case, suggest NegativeLiterals.
-We get an erroneous suggestion for
-  x = 128
-but perhaps that does not matter too much.
--}
 
 --
 -- Helper functions

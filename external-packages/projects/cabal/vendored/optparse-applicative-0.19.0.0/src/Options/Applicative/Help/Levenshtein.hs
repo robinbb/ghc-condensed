@@ -2,7 +2,7 @@ module Options.Applicative.Help.Levenshtein (
     editDistance
   ) where
 
-import Prelude (fromInteger, negate, maybe, error)
+import Prelude (fromInteger, maybe, error)
 
 import Data.List (length, (!!))
 import Data.Bool ((&&))

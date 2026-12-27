@@ -4,7 +4,7 @@
 
 import Data.Eq ((==))
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Int (Int)
 import Data.String (String)
 import Text.Read (read)

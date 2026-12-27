@@ -29,7 +29,7 @@ module Toml.Syntax.Token (
     offsetDateTimePatterns,
     ) where
 
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 
 import Data.List (filter)
 import Data.Tuple (fst)

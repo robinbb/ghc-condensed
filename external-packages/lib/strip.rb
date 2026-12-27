@@ -31,9 +31,10 @@ module Strip
     HexFloatLiterals ImplicitParams ImplicitPrelude
     ImplicitStagePersistence ImpredicativeTypes IncoherentInstances
     InstanceSigs KindSignatures
-    LambdaCase ListTuplePuns MonoLocalBinds MonomorphismRestriction
+    LambdaCase LexicalNegation ListTuplePuns MonoLocalBinds MonomorphismRestriction
     MultilineStrings
-    MultiParamTypeClasses NamedFieldPuns NondecreasingIndentation NPlusKPatterns
+    MultiParamTypeClasses NamedFieldPuns NegativeLiterals
+    NondecreasingIndentation NPlusKPatterns
     NullaryTypeClasses NumDecimals NumericUnderscores OverlappingInstances
     ParallelArrays ParallelListComp PatternSignatures PolyKinds QualifiedDo
     QualifiedStrings RankNTypes RebindableSyntax RecursiveDo RelaxedPolyRec

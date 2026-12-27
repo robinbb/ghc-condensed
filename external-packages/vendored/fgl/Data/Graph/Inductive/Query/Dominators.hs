@@ -12,7 +12,7 @@ module Data.Graph.Inductive.Query.Dominators (
     iDom
 ) where
 
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 
 import Data.List (concatMap, filter, foldl1, map, repeat, zip, (++))
 import Data.Tuple (snd)

@@ -1,7 +1,7 @@
 -- !!! Testing IO.hFileSize
 module Main(main) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just))
 

@@ -188,7 +188,7 @@ module Text.Regex.Base.Context() where
 
 import Data.Eq ((==))
 import Control.Monad (fail)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 
 import Prelude

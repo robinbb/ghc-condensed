@@ -47,7 +47,7 @@ module SDL.Raw.Thread (
 ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool)
 import Data.Function (($))

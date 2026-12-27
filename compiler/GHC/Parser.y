@@ -214,8 +214,7 @@ STEP ONE
   Hence the shift/reduce conflict is caused by this parser production:
 
         exp10 :: { ECP }
-                : '-' fexp    { ... }
-                | fexp        { ... }    -- problematic rule
+                : fexp        { ... }    -- problematic rule
 
 STEP TWO
   is to mark the problematic rule with the %shift pragma. This signals to
@@ -339,18 +338,6 @@ Ambiguity:
       1) if x then y else (z -< e)
       2) if x then y else (z :: T)
       3) if x then y else (z + 1)
--}
-
-{- Note [%shift: exp10 -> '-' fexp]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Context:
-    exp10 -> '-' fexp .
-    fexp -> fexp . aexp
-    fexp -> fexp . PREFIX_AT atype
-
-Examples & Ambiguity:
-    Same as in Note [%shift: exp10 -> fexp],
-    but with a '-' in front.
 -}
 
 {- Note [%shift: exp10 -> fexp]
@@ -653,7 +640,6 @@ are the most common patterns, rewritten as regular expressions for clarity:
  '->.'          { L _ ITlolly }
  TIGHT_INFIX_AT { L _ ITat }
  '=>'           { L _ (ITdarrow _) }
- '-'            { L _ ITminus }
  PREFIX_TILDE   { L _ ITtilde }
  PREFIX_BANG    { L _ ITbang }
  PREFIX_MINUS   { L _ ITprefixminus }
@@ -798,11 +784,10 @@ litpkgname_segment :: { Located FastString }
         | CONID  { sL1 $1 $ getCONID $1 }
         | special_id { $1 }
 
--- Parse a minus sign regardless of whether -XLexicalNegation is turned on or off.
+-- Parse a minus sign, prefix or infix.
 -- See Note [Minus tokens] in GHC.Parser.Lexer
 HYPHEN :: { () }
-      : '-'          { () }
-      | PREFIX_MINUS { () }
+      : PREFIX_MINUS { () }
       | VARSYM       { () }
 
 litpkgname :: { Located FastString }
@@ -2845,13 +2830,8 @@ exp_prag(e) :: { ECP }
          amsA' $ (sLL $1 x2 $ HsPragE noExtField (unLoc $1) x2) }
 
 exp10 :: { ECP }
-        -- See Note [%shift: exp10 -> '-' fexp]
-        : '-' fexp %shift               { ECP $
-                                           unECP $2 >>= \ x2 ->
-                                           mkHsNegAppPV (comb2 $1 x2) x2
-                                                 (epTok $1) }
         -- See Note [%shift: exp10 -> fexp]
-        | fexp %shift                  { $1 }
+        : fexp %shift                  { $1 }
 
 optSemi :: { (Maybe (EpToken ";"),Bool) }
         : ';'         { (msemim $1,True) }
@@ -3773,7 +3753,6 @@ tyconsym :: { LocatedN RdrName }
         : CONSYM                { sL1n $1 $! mkUnqual tcClsName (getCONSYM $1) }
         | VARSYM                { sL1n $1 $! mkUnqual tcClsName (getVARSYM $1) }
         | ':'                   { sL1n $1 $! nameRdrName consDataConName }
-        | '-'                   { sL1n $1 $! mkUnqual tcClsName (fsLit "-") }
         | '.'                   { sL1n $1 $! mkUnqual tcClsName (fsLit ".") }
 
 -- An "ordinary" unqualified tycon. See `oqtycon` for the qualified version.
@@ -3817,7 +3796,7 @@ qvarop :: { LocatedN RdrName }
                                            (NameAnn (NameBackquotes (epTok $1) (epTok $3)) (glR $2) []) }
 
 qvaropm :: { LocatedN RdrName }
-        : qvarsym_no_minus      { $1 }
+        : qvarsym               { $1 }
         | '`' qvarid '`'        {% amsr (sLL $1 $> (unLoc $2))
                                            (NameAnn (NameBackquotes (epTok $1) (epTok $3)) (glR $2) []) }
 
@@ -3886,18 +3865,10 @@ qvarsym :: { LocatedN RdrName }
         : varsym                { $1 }
         | qvarsym1              { $1 }
 
-qvarsym_no_minus :: { LocatedN RdrName }
-        : varsym_no_minus       { $1 }
-        | qvarsym1              { $1 }
-
 qvarsym1 :: { LocatedN RdrName }
 qvarsym1 : QVARSYM              { sL1n $1 $ mkQual varName (getQVARSYM $1) }
 
 varsym :: { LocatedN RdrName }
-        : varsym_no_minus       { $1 }
-        | '-'                   { sL1n $1 $ mkUnqual varName (fsLit "-") }
-
-varsym_no_minus :: { LocatedN RdrName } -- varsym not including '-'
         : VARSYM               { sL1n $1 $ mkUnqual varName (getVARSYM $1) }
         | special_sym          { sL1n $1 $ mkUnqual varName (unLoc $1) }
 

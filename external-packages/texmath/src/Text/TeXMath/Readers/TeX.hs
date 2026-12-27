@@ -26,7 +26,7 @@ module Text.TeXMath.Readers.TeX (readTeX)
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate, error)
+import Prelude (fromInteger, error)
 
 import Data.List (concat, cycle, drop, elem, filter, foldl', foldr, 
                   length, map, maximum, null, repeat, replicate,

@@ -17,7 +17,7 @@ import Data.Eq ((==))
 import Control.Monad ((>>))
 import Control.Monad (fmap, guard)
 import Data.String (fromString)
-import Prelude (fromInteger, negate, error)
+import Prelude (fromInteger, error)
 
 import Data.List (concatMap, length, map, replicate, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

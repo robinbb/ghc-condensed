@@ -11,7 +11,7 @@ Tests for the raw Lua bindings.
 module Main (main) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Bool (Bool)
 import Data.Function (($), (.))

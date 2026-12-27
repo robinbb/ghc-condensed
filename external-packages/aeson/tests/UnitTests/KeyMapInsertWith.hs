@@ -3,7 +3,7 @@ module UnitTests.KeyMapInsertWith (keyMapInsertWithTests) where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Function (flip, ($))
 import Data.Int (Int)

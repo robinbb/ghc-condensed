@@ -121,7 +121,7 @@ module System.IO.HVIO(-- * Implementation Classes
 where
 
 import Control.Monad ((>>))
-import Prelude (negate, maybe, error)
+import Prelude (maybe, error)
 
 import Data.List (drop, length, replicate, splitAt, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))

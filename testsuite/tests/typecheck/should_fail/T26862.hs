@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE NegativeLiterals #-}
 {-# LANGUAGE ExtendedLiterals #-}
 
 module T26862 where

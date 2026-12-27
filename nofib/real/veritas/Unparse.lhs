@@ -3,7 +3,7 @@
 temorary unparser - Flagged_Itrms to strings
 
 > import Data.Eq ((==))
-> import Prelude (fromInteger, negate)
+> import Prelude (fromInteger)
 > import Prelude (($))
 > import Prelude (error)
 > import Data.List (concat, map, reverse, (++))

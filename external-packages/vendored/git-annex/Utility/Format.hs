@@ -18,7 +18,7 @@ module Utility.Format (
         prop_encode_c_decode_c_roundtrip
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, concatMap, drop, filter, length, repeat, reverse,
                   take, (++))

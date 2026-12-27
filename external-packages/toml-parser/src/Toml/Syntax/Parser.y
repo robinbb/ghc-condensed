@@ -21,7 +21,7 @@ module Toml.Syntax.Parser (
   parseRawToml,
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, reverse)
 import Data.Maybe (Maybe(Just))

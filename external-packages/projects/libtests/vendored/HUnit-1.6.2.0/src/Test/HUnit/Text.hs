@@ -13,7 +13,7 @@ module Test.HUnit.Text
 where
 
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (elem, foldl1, length, map, null, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))

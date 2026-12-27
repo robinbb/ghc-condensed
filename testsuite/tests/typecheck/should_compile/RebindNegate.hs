@@ -5,4 +5,4 @@ import Prelude ( length )
 
 negate = length
 
-y = - "foo"
+y = -"foo"

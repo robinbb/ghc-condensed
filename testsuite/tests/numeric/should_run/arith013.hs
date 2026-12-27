@@ -1,7 +1,7 @@
 -- Test gcd
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (reverse)
 import Data.Bool ((||))
 import Control.Monad (mapM_)

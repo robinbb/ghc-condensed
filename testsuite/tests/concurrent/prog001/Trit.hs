@@ -2,7 +2,7 @@ module Trit (Trit, rationalToTrit, getIntegral, getFraction, getFraction',
                 neg, addTrits, subTrits, shiftLeft, shiftRight, multiply
                 , start0, zo, start1) where
 
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
 import Data.List (take, (++))

@@ -14,7 +14,7 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 {-# OPTIONS_GHC -w #-}
 module Happy.Frontend.Parser (ourParser) where
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

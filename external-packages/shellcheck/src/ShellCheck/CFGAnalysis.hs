@@ -63,7 +63,7 @@ module ShellCheck.CFGAnalysis (
     ,ShellCheck.CFGAnalysis.runTests -- STRIP
     , getDataForNode, vmNull, readVariableProperties) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (
                   map)

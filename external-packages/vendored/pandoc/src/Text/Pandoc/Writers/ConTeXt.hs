@@ -14,7 +14,7 @@ Conversion of 'Pandoc' format into ConTeXt.
 module Text.Pandoc.Writers.ConTeXt ( writeConTeXt ) where
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (all, concat, cycle, elem, filter, lookup, map, null,
                   replicate, reverse, sum, take, zipWith, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

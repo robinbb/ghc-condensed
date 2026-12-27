@@ -384,7 +384,7 @@ foreign import capi "&timezone" timezone :: Ptr CTime
 gmtoff x = do
   dst <- (#peek struct tm,tm_isdst) x
   tz <- if dst then peek altzone else peek timezone
-  return (-fromIntegral (realToInteger tz))
+  return (-(fromIntegral (realToInteger tz)))
 # else /* ! HAVE_DECL_ALTZONE */
 
 #if !defined(mingw32_HOST_OS)
@@ -401,7 +401,7 @@ gmtoff x = do
    --
    -- This module assumes the interpretation of tm_gmtoff, i.e., offsets
    -- are > 0 East of the Prime Meridian, so flip the sign.
-  return (- (if dst then tz - 3600 else tz))
+  return (-(if dst then tz - 3600 else tz))
 # endif /* ! HAVE_DECL_ALTZONE */
 #endif  /* ! HAVE_TM_ZONE */
 

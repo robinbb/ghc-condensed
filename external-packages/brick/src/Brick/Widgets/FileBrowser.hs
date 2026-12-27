@@ -142,7 +142,7 @@ where
 
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (elem, filter, length, maximum)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

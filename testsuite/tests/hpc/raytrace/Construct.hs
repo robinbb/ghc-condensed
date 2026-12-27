@@ -102,15 +102,15 @@ sphere s =
              (-1 - epsilon) (1 + epsilon)) (Sphere s)
 cone s =
     mkBox (B (-1 - epsilon) (1 + epsilon)
-             (   - epsilon) (1 + epsilon)
+             (   -epsilon) (1 + epsilon)
              (-1 - epsilon) (1 + epsilon)) (Cone s)
 cube s =
-    mkBox (B (- epsilon) (1 + epsilon)
-             (- epsilon) (1 + epsilon)
-             (- epsilon) (1 + epsilon)) (Cube s)
+    mkBox (B (-epsilon) (1 + epsilon)
+             (-epsilon) (1 + epsilon)
+             (-epsilon) (1 + epsilon)) (Cube s)
 cylinder s =
     mkBox (B (-1 - epsilon) (1 + epsilon)
-             (   - epsilon) (1 + epsilon)
+             (   -epsilon) (1 + epsilon)
              (-1 - epsilon) (1 + epsilon)) (Cylinder s)
 
 ----------------------------
@@ -187,36 +187,36 @@ scaleM (x, y, z)
 rotxM t
   = ( matrix
       ( (      1,      0,      0, 0 ),
-        (      0,  cos t, -sin t, 0 ),
+        (      0,  cos t, -(sin t), 0 ),
         (      0,  sin t,  cos t, 0 ),
         (      0,      0,      0, 1 ) ),
       matrix
       ( (      1,      0,      0, 0 ),
         (      0,  cos t,  sin t, 0 ),
-        (      0, -sin t,  cos t, 0 ),
+        (      0, -(sin t),  cos t, 0 ),
         (      0,      0,      0, 1 ) ) )
 
 rotyM t
   = ( matrix
       ( (  cos t,      0,  sin t, 0 ),
         (      0,      1,      0, 0 ),
-        ( -sin t,      0,  cos t, 0 ),
+        ( -(sin t),      0,  cos t, 0 ),
         (      0,      0,      0, 1 ) ),
       matrix
-      ( (  cos t,      0, -sin t, 0 ),
+      ( (  cos t,      0, -(sin t), 0 ),
         (      0,      1,      0, 0 ),
         (  sin t,      0,  cos t, 0 ),
         (      0,      0,      0, 1 ) ) )
 
 rotzM t
   = ( matrix
-      ( (  cos t, -sin t,      0, 0 ),
+      ( (  cos t, -(sin t),      0, 0 ),
         (  sin t,  cos t,      0, 0 ),
         (      0,      0,      1, 0 ),
         (      0,      0,      0, 1 ) ),
       matrix
       ( (  cos t,  sin t,      0, 0 ),
-        ( -sin t,  cos t,      0, 0 ),
+        ( -(sin t),  cos t,      0, 0 ),
         (      0,      0,      1, 0 ),
         (      0,      0,      0, 1 ) ) )
 

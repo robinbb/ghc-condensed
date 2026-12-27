@@ -356,11 +356,11 @@ warnAboutOverflowedLiterals dflags lit
     checkPositive :: Integer -> Name -> DsM ()
     checkPositive i tc
       = when (i < 0) $
-        diagnosticDs (DsOverflowedLiterals i tc Nothing (negLiteralExtEnabled dflags))
+        diagnosticDs (DsOverflowedLiterals i tc Nothing)
 
     check i tc minB maxB
       = when (i < minB || i > maxB) $
-        diagnosticDs (DsOverflowedLiterals i tc bounds (negLiteralExtEnabled dflags))
+        diagnosticDs (DsOverflowedLiterals i tc bounds)
       where
         bounds = Just (MinBound minB, MaxBound maxB)
 

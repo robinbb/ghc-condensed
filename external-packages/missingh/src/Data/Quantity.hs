@@ -35,7 +35,7 @@ module Data.Quantity (
 
 where
 import Data.Eq ((==))
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 import Data.List (iterate, length, lookup, map, reverse, zip, (++),
                   (!!))
 import Data.Maybe (Maybe(Just, Nothing))

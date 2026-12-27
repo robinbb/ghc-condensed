@@ -345,7 +345,7 @@ validateUtf8More st bs = validateUtf8MoreCont st bs (,)
 validateUtf8MoreCont :: Utf8State -> ByteString -> (Int -> Maybe Utf8State -> r) -> r
 validateUtf8MoreCont st@(Utf8State s0 part) bs k
   | len > 0 = loop 0 s0
-  | otherwise = k (- partUtf8Len part) (Just st)
+  | otherwise = k (-(partUtf8Len part)) (Just st)
   where
     len = B.length bs
     -- Complete an incomplete code point (if there is one)
@@ -354,9 +354,9 @@ validateUtf8MoreCont st@(Utf8State s0 part) bs k
       | s == utf8AcceptState = validateUtf8ChunkFrom i bs k
       | i < len =
         case updateDecoderState (B.index bs i) s of
-          s' | s' == utf8RejectState -> k (- partUtf8Len part) Nothing
+          s' | s' == utf8RejectState -> k (-(partUtf8Len part)) Nothing
              | otherwise -> loop (i + 1) s'
-      | otherwise = k (- partUtf8Len part) (Just (Utf8State s (partUtf8UnsafeAppend part bs)))
+      | otherwise = k (-(partUtf8Len part)) (Just (Utf8State s (partUtf8UnsafeAppend part bs)))
 
 -- Eta-expanded to inline partUtf8Foldr
 partUtf8ToStrictBuilder :: PartialUtf8CodePoint -> StrictTextBuilder

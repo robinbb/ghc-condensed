@@ -3,7 +3,7 @@
 module PubKey.DHSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(True))
 import Data.Function (const, ($))

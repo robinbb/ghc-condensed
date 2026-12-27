@@ -13,7 +13,7 @@ module Network.Sendfile.Linux (
   , sendfileFdWithHeader
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(True), otherwise)
 import Data.Function (($))

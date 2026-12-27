@@ -262,7 +262,7 @@ instance Serialize Integer where
             _ -> do sign  <- get
                     bytes <- get
                     let v = roll bytes
-                    return $! if sign == (1 :: Word8) then v else - v
+                    return $! if sign == (1 :: Word8) then v else -v
 
 --
 -- Fold and unfold an Integer to and from a list of its bytes

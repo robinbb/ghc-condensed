@@ -1,7 +1,7 @@
 module T15646 where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Prelude (error)
 
 import Data.Int (Int)

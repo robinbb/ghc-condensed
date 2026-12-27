@@ -4,7 +4,7 @@ module Test.Calendar.DayPeriod (
 
 import Data.Eq ((==))
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, map)
 import Data.Bool ((&&))

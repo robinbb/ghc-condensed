@@ -19,7 +19,7 @@ where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 
 import Data.List (map)

@@ -159,8 +159,8 @@ triangle per v =
   let sl = realmul 2.0 (realdiv (fromPhysical v) (fromPhysical per))
       qper = realdiv (fromPhysical v) 4.0
       wins =  (Window LocalZero (TimeEvent qper) (linear sl (toPhysical 0.0))) |>
-              (Window LocalZero (TimeEvent (realmul 2.0 qper)) (linear (- sl) v)) |>
-              (Window LocalZero (TimeEvent qper) (linear sl (toPhysical (- (fromPhysical v))))) |>
+              (Window LocalZero (TimeEvent (realmul 2.0 qper)) (linear (-sl) v)) |>
+              (Window LocalZero (TimeEvent qper) (linear sl (toPhysical (-(fromPhysical v))))) |>
                nullWindow
   in PieceContRep (cycleWindows wins)
 step:: (Physical a, Physical b) => a -> b -> SignalRep a b
@@ -168,7 +168,7 @@ step tr lvl = FunctionRep (\t -> if (fromPhysical t) < (fromPhysical tr) then (t
 square:: (Physical a, Physical b) => a -> b -> SignalRep a b
 square per lvl =
   let trans = realdiv (fromPhysical per) 2.0
-      nlvl = asTypeOf (toPhysical (- (fromPhysical lvl))) lvl
+      nlvl = asTypeOf (toPhysical (-(fromPhysical lvl))) lvl
       f t = if (fromPhysical t) < trans then lvl else nlvl
       wins = Windows [Window LocalZero (TimeEvent (fromPhysical per)) (FunctionRep f)]
   in PieceContRep (cycleWindows wins)
@@ -191,7 +191,7 @@ trap st r wid f lvl =
              nullWindow
   in PieceContRep wins
 expc:: (Physical a, Physical b) => Float -> SignalRep a b
-expc damp = FunctionRep (\t -> toPhysical (exp (- (realmul (fromPhysical t) damp))))
+expc damp = FunctionRep (\t -> toPhysical (exp (-(realmul (fromPhysical t) damp))))
 data {- (Physical indep, Physical dep) => -} BasicSignal indep dep =
     Overshoot {start_delay::indep,
                pulse_width::indep,

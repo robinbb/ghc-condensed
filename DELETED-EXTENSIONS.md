@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**64 language extensions deleted.**
+**66 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -388,6 +388,18 @@ The entries below are alphabetical. For each extension it gives:
   keyword only after a backslash. Stable and in GHC2024; 113 of the 542
   corpus packages enabled it.
 
+`LexicalNegation`
+
+- Category: Syntax.
+- Hard-coded: On.
+- Editions: none.
+- Lines: +1635 −927, net +708, the token scanner in
+  `tools/neg-tokens/` (shared with NegativeLiterals).
+- Stability: Uncategorized; the user's guide gives no stability status.
+- Notes: `f -x` is `f (-x)`, `(- x)` a section, and `- x` elsewhere a parse
+  error. `-x ^ 2`, whose value would change silently, is an error, as before
+  any operator tighter than 6 but `*` and `/`.
+
 `ListTuplePuns`
 
 - Category: Syntax.
@@ -455,6 +467,18 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: A field may always be punned, `C {x}` for `C {x = x}`, in
   construction, patterns and updates, and a binding named like a field
   never counts as shadowing. In GHC2021; RecordPuns was its alias.
+
+`NegativeLiterals`
+
+- Category: Literals.
+- Hard-coded: On.
+- Editions: none.
+- Lines: +1635 −927, net +708, the token scanner in
+  `tools/neg-tokens/` (shared with LexicalNegation).
+- Stability: Uncategorized; the user's guide gives no stability status.
+- Notes: `-5` is one literal, `fromInteger (-5)`, and calls no `negate`;
+  `-0.0` still does. Part of LexicalNegation, so it went with it. A
+  `fromRational` that rounds down sees it: `-38.001 :: Centi` is -38.01.
 
 `NondecreasingIndentation`
 

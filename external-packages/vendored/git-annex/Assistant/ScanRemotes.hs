@@ -7,7 +7,7 @@
 
 module Assistant.ScanRemotes where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (snd)
 import Data.Bool (Bool, (||))

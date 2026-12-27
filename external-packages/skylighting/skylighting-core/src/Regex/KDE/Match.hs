@@ -7,7 +7,7 @@ module Regex.KDE.Match
  , extractCapturingGroups
  ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, null, reverse)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -155,7 +155,7 @@ exec cgs _ (AssertNegative dir regex) =
 exec _ _ AssertWordBoundary = Set.filter atWordBoundary
 exec _ Forward MatchAnyChar = mapMatching $ \m ->
   case U.decode (B.drop (matchOffset m) (matchBytes m)) of
-    Nothing -> m{ matchOffset = - 1}
+    Nothing -> m{ matchOffset = -1}
     Just (_,n) -> m{ matchOffset = matchOffset m + n }
 exec _ Backward MatchAnyChar = mapMatching $ \m ->
   case lastCharOffset (matchBytes m) (matchOffset m) of

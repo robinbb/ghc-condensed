@@ -6,7 +6,7 @@ module Test.Format.Format (
 
 import Data.Eq ((==))
 import Control.Monad ((>>=))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (dropWhile, elem, length, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))

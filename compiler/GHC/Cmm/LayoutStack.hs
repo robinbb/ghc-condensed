@@ -801,7 +801,7 @@ allocate platform ret_off live stackmap@StackMap{ sm_sp = sp0
        trim_sp
           | not (null push_regs) = push_sp
           | otherwise
-          = plusW platform n (- length (takeWhile isEmpty save_stack))
+          = plusW platform n (-(length (takeWhile isEmpty save_stack)))
 
        final_regs = regs1 `addListToUFM` push_regs
                           `addListToUFM` save_regs

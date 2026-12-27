@@ -339,7 +339,7 @@ replicate :: Int -> a -> DList a
 replicate n x = UnsafeDList $ \xs ->
   let go m
         | m <= 0 = xs
-        | otherwise = x : go (m -1)
+        | otherwise = x : go (m - 1)
    in go n
 
 {- ORMOLU_DISABLE -}

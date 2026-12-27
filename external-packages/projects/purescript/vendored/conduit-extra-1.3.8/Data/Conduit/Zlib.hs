@@ -12,7 +12,7 @@ module Data.Conduit.Zlib (
     WindowBits (..), defaultWindowBits
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (otherwise)

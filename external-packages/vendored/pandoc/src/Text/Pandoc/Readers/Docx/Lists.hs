@@ -17,7 +17,7 @@ module Text.Pandoc.Readers.Docx.Lists ( blocksToBullets
                                       , listParagraphStyles
                                       ) where
 
-import Prelude (fromInteger, negate, error)
+import Prelude (fromInteger, error)
 
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, (&&), (||))

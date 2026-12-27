@@ -30,7 +30,7 @@ module Statistics.Transform
     ) where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Bool (Bool, otherwise)
 import Data.Function (($), (.))

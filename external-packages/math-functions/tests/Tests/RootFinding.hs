@@ -1,7 +1,7 @@
 -- |
 module Tests.RootFinding ( tests ) where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Prelude (error)
 
 import Data.Function (($))

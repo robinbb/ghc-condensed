@@ -126,7 +126,7 @@ module Main where
         test_fromRational = 31.5;
 
         test_negate :: Integer -> Integer;
-        test_negate a = - a;
+        test_negate a = -a;
 
         test_fromInteger_pattern :: Integer -> String;
         test_fromInteger_pattern a@1 = "1=" ++ (Prelude.show a);
@@ -174,7 +174,7 @@ module Main where
                 )
                         Prelude.>>
                 (doTest "test_fromInteger_pattern (-2)"
-                        (putStrLn (test_fromInteger_pattern (-(2::Integer)::Integer)))
+                        (putStrLn (test_fromInteger_pattern (-2 :: Integer)))
                 )
                         Prelude.>>
                 (doTest "test_fromRational_pattern 0.5"
@@ -182,7 +182,7 @@ module Main where
                 )
                         Prelude.>>
                 (doTest "test_fromRational_pattern (-0.7)"
-                        (putStrLn (test_fromRational_pattern (-(0.7::Rational)::Rational)))
+                        (putStrLn (test_fromRational_pattern (-0.7 :: Rational)))
                 )
                         Prelude.>>
                 (doTest "test_fromRational_pattern 1.7"

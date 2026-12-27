@@ -5,7 +5,7 @@ module Statistics.Test.Internal (
   ) where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)

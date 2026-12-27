@@ -78,8 +78,8 @@ render (m,m') amb ls obj dep fov wid ht _
     width  = 2 * tan (fov/2)
     delta  = width / fromIntegral wid
     aspect = fromIntegral ht / fromIntegral wid
-    left   = - width / 2
-    top    = - left * aspect
+    left   = -width / 2
+    top    = -left * aspect
     pixel i j = vector (left + i*delta) (top - j*delta) 1
 
 avg cs = divN (fromIntegral (length cs)) (uncolor (sumCC cs))

@@ -39,7 +39,7 @@ module Data.Memory.MemMap.Posix
     , sysconfPageSize
     ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldl, map)
 import Data.Maybe (Maybe, maybe)

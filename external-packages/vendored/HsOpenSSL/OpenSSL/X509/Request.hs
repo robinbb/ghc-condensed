@@ -36,7 +36,7 @@ module OpenSSL.X509.Request
     )
     where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False))
 import Data.Function (($), (.))

@@ -1,4 +1,3 @@
-{-# LANGUAGE NegativeLiterals #-}
 {-# LANGUAGE RequiredTypeArguments #-}
 
 module T26861 where

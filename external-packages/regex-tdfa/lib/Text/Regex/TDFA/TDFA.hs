@@ -6,7 +6,7 @@ module Text.Regex.TDFA.TDFA(patternToRegex,DFA(..),DT(..)
                             ,examineDFA,nfaToDFA,dfaMap) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, concatMap, filter, foldl, foldr, length, map, null,
                   unlines, (++))

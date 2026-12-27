@@ -199,7 +199,7 @@ instance Show BasicNumber where
                                             else take lenBeforeDecimal
                                                       evalX
                                   fracPart = if lenBeforeDecimal < 0
-                                             then (pad (- lenBeforeDecimal)
+                                             then (pad (-lenBeforeDecimal)
                                                        '0') ++
                                                   evalX
                                              else drop lenBeforeDecimal

@@ -72,8 +72,10 @@ packageArgs = do
         -- keyword only with RankNTypes); and it must switch its
         -- monomorphism restriction off so that stage 0 infers the types
         -- stage 1 will, and its implicit Prelude import off, since stage 1
-        -- never has one and every module lists its imports. Its
-        -- unused-import warnings are off too: when a module lists a Prelude
+        -- never has one and every module lists its imports. It must also
+        -- tell a negation from a subtraction by whitespace, as this compiler
+        -- does without the LexicalNegation extension. Its unused-import
+        -- warnings are off too: when a module lists a Prelude
         -- name and also imports that name's module whole with `hiding`, the
         -- bootstrap attributes the use to the whole import where stage 1
         -- attributes it to the list, and haddock-api builds with -Werror.
@@ -102,6 +104,7 @@ packageArgs = do
         , stage0Ghc ? arg "-XNoMonomorphismRestriction"
         , stage0Ghc ? arg "-XExplicitNamespaces"
         , stage0Ghc ? arg "-XNoImplicitPrelude"
+        , stage0Ghc ? arg "-XLexicalNegation"
         , stage0Ghc ? arg "-Wno-unused-imports"
 
         --------------------------------- base ---------------------------------

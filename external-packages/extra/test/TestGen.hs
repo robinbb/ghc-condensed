@@ -3,7 +3,7 @@
 
 {-# LANGUAGE ExtendedDefaultRules, TypeApplications, ViewPatterns #-}
 module TestGen(tests) where
-import Prelude (fromInteger, fromRational, negate, error)
+import Prelude (fromInteger, fromRational, error)
 import Data.Bool (Bool(False, True), not, (&&))
 import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure))

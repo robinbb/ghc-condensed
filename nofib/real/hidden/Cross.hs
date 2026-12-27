@@ -17,7 +17,7 @@ import Data.List(nub)--1.3
 
 cross :: Edge -> Edge -> [(Vector,Vector)]
 cross l k = [(s(l) + lambda`mulv`h(l), s(k) + mu`mulv`h(k))
-            |(lambda,mu) <- solve (-h l) (h k) (s l - s k)
+            |(lambda,mu) <- solve (-(h l)) (h k) (s l - s k)
             ,0 <= lambda && lambda <= 1 && 0 <= mu && mu <= 1]
 
 -- overlap computes the important points on the border of plate ls

@@ -2,7 +2,7 @@
 module Data.ByteString.Search.DFA (strictSearcher) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool, otherwise, (&&), (||))
 import Data.Function ((.))

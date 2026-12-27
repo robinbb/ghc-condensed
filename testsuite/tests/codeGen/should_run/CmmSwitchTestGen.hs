@@ -68,7 +68,7 @@ genMain specs = unlines $ "main = do" : [ "    " ++ checkName n | (n,_,_,_) <- s
 genMod :: [Spec] -> String
 genMod specs = unlines $
     "-- This file is generated from CmmSwitchTestGen! @generated" :
-    "{-# LANGUAGE MagicHash, NegativeLiterals #-}" :
+    "{-# LANGUAGE MagicHash #-}" :
     "import Control.Monad (unless, forM_)" :
     "import GHC.Exts" :
     map genSwitch specs ++

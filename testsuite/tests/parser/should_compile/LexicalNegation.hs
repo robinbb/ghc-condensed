@@ -1,4 +1,3 @@
-{-# LANGUAGE LexicalNegation #-}
 
 module LexicalNegation where
 

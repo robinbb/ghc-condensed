@@ -13,7 +13,7 @@ Conversion of DocBook XML to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.DocBook ( readDocBook ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (any, break, drop, elem, filter, length, map, maximum,
                   minimum, null, replicate, sum, take, zip, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

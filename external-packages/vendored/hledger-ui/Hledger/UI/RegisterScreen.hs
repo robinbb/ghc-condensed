@@ -16,7 +16,7 @@ where
 
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, negate, error)
+import Prelude (fromInteger, error)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (curry, snd)

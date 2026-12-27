@@ -3,7 +3,7 @@
 module ModelSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)

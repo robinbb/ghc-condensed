@@ -2954,8 +2954,7 @@
                           (EpaComments
                            []))
                          (NPat
-                          (EpTok
-                           (EpaSpan { <no location info> }))
+                          (NoExtField)
                           (L
                            (EpAnn
                             (EpaSpan { DumpSemis.hs:50:6 })
@@ -3031,8 +3030,7 @@
                           (EpaComments
                            []))
                          (NPat
-                          (EpTok
-                           (EpaSpan { <no location info> }))
+                          (NoExtField)
                           (L
                            (EpAnn
                             (EpaSpan { DumpSemis.hs:51:6 })
@@ -3111,8 +3109,7 @@
                           (EpaComments
                            []))
                          (NPat
-                          (EpTok
-                           (EpaSpan { <no location info> }))
+                          (NoExtField)
                           (L
                            (EpAnn
                             (EpaSpan { DumpSemis.hs:52:6 })
@@ -3194,8 +3191,7 @@
                           (EpaComments
                            []))
                          (NPat
-                          (EpTok
-                           (EpaSpan { <no location info> }))
+                          (NoExtField)
                           (L
                            (EpAnn
                             (EpaSpan { DumpSemis.hs:53:6 })

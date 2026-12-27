@@ -178,7 +178,6 @@ fromExtension e = case e of
   TH.RecordWildCards                   -> Just Exts.RecordWildCards
   TH.UnliftedDatatypes -> Nothing
   TH.LinearTypes -> Nothing
-  TH.LexicalNegation -> Nothing
   TH.FieldSelectors -> Nothing
   TH.OverloadedRecordDot -> Nothing
   TH.OverloadedRecordUpdate -> Nothing
@@ -210,7 +209,6 @@ fromExtension e = case e of
   TH.PackageImports                    -> Just Exts.PackageImports
   TH.RelaxedLayout                     -> Nothing
   TH.MultiWayIf                        -> Just Exts.MultiWayIf
-  TH.NegativeLiterals                  -> Nothing
   TH.OverloadedLabels                  -> Just Exts.OverloadedLabels
   TH.EmptyCase                         -> Just Exts.EmptyCase
   TH.PatternSynonyms                   -> Just Exts.PatternSynonyms

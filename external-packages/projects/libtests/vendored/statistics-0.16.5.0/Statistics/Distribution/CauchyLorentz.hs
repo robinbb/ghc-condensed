@@ -25,7 +25,7 @@ module Statistics.Distribution.CauchyLorentz (
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

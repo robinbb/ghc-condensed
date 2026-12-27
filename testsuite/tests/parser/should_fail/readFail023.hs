@@ -4,9 +4,9 @@ import Prelude hiding ((**))  -- prelude-imports: no dump; list the names by han
 
 -- !!! Section precedences
 
--- check that we're not translating out negative literals too early:
--- the following should be an illegal section because prefix '-' has
--- precedence 6:
+-- the following is an illegal section: ** has a higher precedence than the
+-- 6 that Haskell 2010 gives the prefix '-', so it needs parentheses,
+-- although the literal is one token:
 
 k = (-3 **)
   where

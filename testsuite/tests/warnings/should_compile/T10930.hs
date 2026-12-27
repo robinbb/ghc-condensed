@@ -1,4 +1,3 @@
-{-# LANGUAGE NegativeLiterals #-}
 module T10930 where
 
 import Prelude (fromInteger)

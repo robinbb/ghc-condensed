@@ -1137,7 +1137,7 @@ arbitrarySizedBoundedIntegral =
       -- Bounds should be 2^power, but:
       --   * clamp the result to minBound/maxBound
       --   * clamp power to 'bits', in case k is a huge number
-      lo = toInteger mn `max` (-1 `shiftL` (power `min` bits))
+      lo = toInteger mn `max` (-(1 `shiftL` (power `min` bits)))
       hi = toInteger mx `min` (1 `shiftL` (power `min` bits)) in
     fmap fromInteger (chooseInteger (lo, hi))
 

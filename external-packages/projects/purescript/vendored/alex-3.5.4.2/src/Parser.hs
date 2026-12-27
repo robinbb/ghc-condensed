@@ -24,7 +24,7 @@
 
 module Parser ( parse, P ) where
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 import Data.List (foldr, map, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))

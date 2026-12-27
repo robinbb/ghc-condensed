@@ -1,8 +1,31 @@
-
-rnfail017.hs:7:10: [GHC-88747]
+rnfail017.hs:16:12: [GHC-88747]
     Precedence parsing error
-        cannot mix ‘+’ [infixl 6] and prefix `-' [infixl 6] in the same infix expression
+        cannot mix prefix `-' [infixl 6] and ‘^’ [infixr 8] in the same infix expression
 
-rnfail017.hs:8:10: [GHC-88747]
+rnfail017.hs:17:12: [GHC-88747]
     Precedence parsing error
-        cannot mix ‘*’ [infixl 7] and prefix `-' [infixl 6] in the same infix expression
+        cannot mix prefix `-' [infixl 6] and ‘div’ [infixl 7] in the same infix expression
+
+rnfail017.hs:18:12: [GHC-88747]
+    Precedence parsing error
+        cannot mix prefix `-' [infixl 6] and ‘**’ [infixr 8] in the same infix expression
+
+rnfail017.hs:19:12: [GHC-88747]
+    Precedence parsing error
+        cannot mix prefix `-' [infixl 6] and ‘mod’ [infixl 7] in the same infix expression
+
+rnfail017.hs:20:12: [GHC-88747]
+    Precedence parsing error
+        cannot mix prefix `-' [infixl 6] and ‘**’ [infixr 8] in the same infix expression
+
+rnfail017.hs:21:12: [GHC-46878]
+    The operator ‘^’ [infixr 8] of a section
+        must have lower precedence than that of the operand,
+          namely prefix `-' [infixl 6]
+        in the section: ‘-x ^’
+
+rnfail017.hs:22:12: [GHC-46878]
+    The operator ‘mod’ [infixl 7] of a section
+        must have lower precedence than that of the operand,
+          namely prefix `-' [infixl 6]
+        in the section: ‘-x * y `mod`’

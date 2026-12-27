@@ -23,7 +23,7 @@
 #define _ADD_ +
 #define _SUB_ -
 #define _MUL_ *
-#define _NEG_ -
+#define _NEG_ negate
 #define _SIN_ sin
 #define _COS_ cos
 #define _SQRT_ sqrt

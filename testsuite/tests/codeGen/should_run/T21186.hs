@@ -1,5 +1,5 @@
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 import Data.String (String)
 import System.IO (putStrLn)

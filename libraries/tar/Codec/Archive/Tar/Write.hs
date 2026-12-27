@@ -93,7 +93,7 @@ writeEntry entry = case entryContent entry of
   NormalFile       content size
     -- size field is 12 bytes long, so in octal format (see 'putOct')
     -- it can hold numbers up to 8Gb
-    | size >= 1 `shiftL` (3 * (12 -1))
+    | size >= 1 `shiftL` (3 * (12 - 1))
     , entryFormat entry == V7Format
     -> error "writeEntry: support for files over 8Gb is a Ustar extension"
     | otherwise -> LBS.concat [ header, content, padding size ]

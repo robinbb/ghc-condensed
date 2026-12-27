@@ -8,7 +8,7 @@ module Hledger.UI.Editor (
   )
 where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 
 import Data.List (elem, unwords, (++))

@@ -1,7 +1,7 @@
 -- !!! test hIsEOF in various buffering situations
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))
 import Control.Monad (Monad((>>=)))
 import System.IO

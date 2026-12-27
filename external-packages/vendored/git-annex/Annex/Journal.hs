@@ -17,7 +17,7 @@
 module Annex.Journal where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Function (const, flip, id, ($), (.))

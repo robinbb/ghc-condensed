@@ -2,7 +2,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Control.Monad (Monad((>>), (>>=)))
 

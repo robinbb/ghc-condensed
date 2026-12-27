@@ -17,7 +17,7 @@ where
 import Control.Monad ((>>=), (>>))
 import qualified Data.List.NonEmpty as NE
 import Data.String (fromString)
-import Prelude (fromInteger, negate, error)
+import Prelude (fromInteger, error)
 
 import Data.List (concatMap, drop, filter, length, map, maximum,
                   null, replicate, sum, unlines, unzip, (++))

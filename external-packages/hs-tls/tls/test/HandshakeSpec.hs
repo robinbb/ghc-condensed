@@ -4,7 +4,7 @@ module HandshakeSpec where
 
 import Data.String (fromString)
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)

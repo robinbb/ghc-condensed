@@ -122,13 +122,13 @@ prepare circuit dt = (v_map circa initial, m_map circa solve, m_map circa integr
         matrix f                                = accumArray (+) (0 % 1) ((1, 1), (size, size)) ((filter no_ground . concat . map f) circuit)
         vector f                                = accumArray (+) (0 % 1) ( 1    ,  size       ) ((                   concat . map f) circuit)
 
-        element (i, p, m, Conductor  g       )  = [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, m), -g    ), ((i, p),  g    ), ((i, i), -1 % 1)]
-        element (i, p, m, Resistor   r       )  = [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, m), -1 % 1), ((i, p),  1 % 1), ((i, i), -r    )]
-        element (i, p, m, Capacitor (c, _)   )  = [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, m), -c    ), ((i, p),  c    )]
-        element (i, p, m, Inductor  (l, _)   )  = [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, i),  l    )]
-        element (i, p, m, Vsource    _       )  = [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, m), -1 % 1), ((i, p),  1 % 1)]
-        element (i, p, m, Isource    _       )  = [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, i),  1 % 1)]
-        element (i, p, m, Junction  (c, _, _))  = [((p, i), -1 % 1), ((m, i),  1 % 1), ((i, m), -c    ), ((i, p),  c    )]
+        element (i, p, m, Conductor  g       )  = [((p, i), -(1 % 1)), ((m, i),  1 % 1), ((i, m), -g    ), ((i, p),  g    ), ((i, i), -(1 % 1))]
+        element (i, p, m, Resistor   r       )  = [((p, i), -(1 % 1)), ((m, i),  1 % 1), ((i, m), -(1 % 1)), ((i, p),  1 % 1), ((i, i), -r    )]
+        element (i, p, m, Capacitor (c, _)   )  = [((p, i), -(1 % 1)), ((m, i),  1 % 1), ((i, m), -c    ), ((i, p),  c    )]
+        element (i, p, m, Inductor  (l, _)   )  = [((p, i), -(1 % 1)), ((m, i),  1 % 1), ((i, i),  l    )]
+        element (i, p, m, Vsource    _       )  = [((p, i), -(1 % 1)), ((m, i),  1 % 1), ((i, m), -(1 % 1)), ((i, p),  1 % 1)]
+        element (i, p, m, Isource    _       )  = [((p, i), -(1 % 1)), ((m, i),  1 % 1), ((i, i),  1 % 1)]
+        element (i, p, m, Junction  (c, _, _))  = [((p, i), -(1 % 1)), ((m, i),  1 % 1), ((i, m), -c    ), ((i, p),  c    )]
 
         deriv   (_, _, _, Conductor  _       )  = []
         deriv   (_, _, _, Resistor   _       )  = []

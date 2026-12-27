@@ -13,7 +13,7 @@
 module Main where
 
 import Control.Monad ((>>))
-import Prelude (fromRational, negate)
+import Prelude (fromRational)
 
 import Data.List ((++))
 import Data.Function (($), (.))

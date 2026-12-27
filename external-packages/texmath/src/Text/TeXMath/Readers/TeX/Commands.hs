@@ -31,7 +31,7 @@ module Text.TeXMath.Readers.TeX.Commands
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Function ((.))
 import Data.Semigroup (Semigroup((<>)))

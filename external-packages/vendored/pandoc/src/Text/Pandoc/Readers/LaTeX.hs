@@ -21,7 +21,7 @@ module Text.Pandoc.Readers.LaTeX ( readLaTeX,
                                  ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (break, concatMap, drop, dropWhile, elem, filter, length,
                   lookup, map, minimum, null, reverse, span, take, (++))

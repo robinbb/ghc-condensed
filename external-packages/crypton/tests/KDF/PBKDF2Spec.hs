@@ -5,7 +5,7 @@ module KDF.PBKDF2Spec (spec) where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (zipWith)
 import Data.Function (($))

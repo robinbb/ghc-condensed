@@ -15,7 +15,7 @@ module Network.HTTP.Client.Body
 
 import Control.Monad ((>>), (>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

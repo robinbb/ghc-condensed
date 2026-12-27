@@ -1,6 +1,6 @@
 module Hledger.Interest.Rate ( Rate, perAnno, perAnnoSchedule, constant, bgb288, ingDiba, db24 ) where
 
-import Prelude (fromInteger, negate, maybe, error)
+import Prelude (fromInteger, maybe, error)
 
 import Data.List (dropWhile, takeWhile)
 import Data.Tuple (fst)

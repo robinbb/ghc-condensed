@@ -43,7 +43,7 @@ module RebindableCase1 where
 
         test_fromRational = 0.5;
 
-        test_negate a = - a;
+        test_negate a = -a;
 
         test_fromInteger_pattern 1 = undefined;
         test_fromInteger_pattern (-1) = undefined;

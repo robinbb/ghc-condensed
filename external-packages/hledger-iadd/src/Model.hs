@@ -20,7 +20,7 @@ module Model
        ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate, error)
+import Prelude (fromInteger, error)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)

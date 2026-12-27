@@ -2,7 +2,7 @@
 module Main(main) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate, maybe)
+import Prelude (fromInteger, fromRational, maybe)
 import Prelude (error)
 
 import Data.List (length, map)

@@ -3,7 +3,7 @@
 {-# LANGUAGE Trustworthy #-}
 module Text.Show.Parser (parseValue) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, reverse, (++))
 import Data.Maybe (Maybe(Nothing))

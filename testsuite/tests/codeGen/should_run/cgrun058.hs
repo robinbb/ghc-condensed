@@ -5,7 +5,7 @@
 module Main where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Bool (Bool)
@@ -26,7 +26,7 @@ tn n     = Succ (tn (n - 1))
 ti :: MInt -> Int
 ti Zero = 0
 ti (Succ x) = 1+(ti x)
-ti (Pred x) = (ti x) -1
+ti (Pred x) = (ti x) - 1
 
 testi :: (MInt -> MInt -> MInt) -> (Int -> Int -> Int) -> Int -> Int -> Bool
 testi f g x y = (ti (f (tn x) (tn y))) /= (g x y)

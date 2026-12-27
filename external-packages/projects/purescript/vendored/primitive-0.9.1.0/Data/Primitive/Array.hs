@@ -26,7 +26,7 @@ module Data.Primitive.Array (
   traverseArrayP
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Bool (otherwise, (&&))

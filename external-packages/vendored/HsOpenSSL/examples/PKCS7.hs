@@ -1,5 +1,5 @@
 import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (concatMap, (++))
 import Data.Function (($), (.))
 import Text.Show (Show(show))

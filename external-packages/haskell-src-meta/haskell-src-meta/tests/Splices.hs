@@ -8,7 +8,7 @@
 
 -- | Tests stuff mostly by just compiling correctly
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (unlines)
 import Data.Either (either)
 import Data.Bool (Bool(True))

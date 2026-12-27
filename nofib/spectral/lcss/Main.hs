@@ -13,7 +13,7 @@ optimisation here.
 
 module Main (main) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, elem, length, map, reverse, take, zip)
 import Data.Tuple (snd)

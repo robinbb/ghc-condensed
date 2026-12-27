@@ -2157,7 +2157,7 @@ backgroundImageToElement path = do
       heightRatio = pictureHeight % pageHeight
       getOffset :: Ratio Integer -> Text
       getOffset proportion = let
-          percentageOffset = (proportion - 1) * (-100 % 2)
+          percentageOffset = (proportion - 1) * (-(100 % 2))
           integerOffset = round percentageOffset * 1000 :: Integer
         in T.pack (show integerOffset)
       in case compare widthRatio heightRatio of

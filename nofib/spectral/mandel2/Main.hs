@@ -5,7 +5,7 @@
 
 module Main where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Bool (Bool(False, True), (&&))
 import Data.Function (($))

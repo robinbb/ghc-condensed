@@ -284,7 +284,7 @@ cmmMachOpFoldM _ (MO_Add _) [CmmRegOff reg off, CmmLit (CmmInt n rep)]
   = Just $! cmmRegOff reg (off + fromIntegral (narrowS rep n))
 cmmMachOpFoldM _ (MO_Sub _) [CmmReg reg, CmmLit (CmmInt n rep)]
   | validOffsetRep rep
-  = Just $! cmmRegOff reg (- fromIntegral (narrowS rep n))
+  = Just $! cmmRegOff reg (-(fromIntegral (narrowS rep n)))
 cmmMachOpFoldM _ (MO_Sub _) [CmmRegOff reg off, CmmLit (CmmInt n rep)]
   | validOffsetRep rep
   = Just $! cmmRegOff reg (off - fromIntegral (narrowS rep n))
@@ -453,7 +453,7 @@ cmmMachOpFoldM platform mop [x, (CmmLit (CmmInt n _w))]
                 -- and MO_S_Shl (multiplication by 2^p) into a single MO_And operation.
                 Just $! (cmmMachOpFold platform (MO_Sub rep)
                     [x, cmmMachOpFold platform (MO_And rep)
-                      [signedQuotRemHelper rep p, CmmLit (CmmInt (- n) rep)]])
+                      [signedQuotRemHelper rep p, CmmLit (CmmInt (-n) rep)]])
         _ -> Nothing
   where
     -- In contrast with unsigned integers, for signed ones

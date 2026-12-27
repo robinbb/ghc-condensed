@@ -30,7 +30,7 @@ module System.Posix.Signals.Exts (
   , windowChange
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Foreign.C
 import System.Posix.Signals

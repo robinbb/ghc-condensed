@@ -214,17 +214,17 @@ logDensity (WD k l) x
 
 cumulative :: WeibullDistribution -> Double -> Double
 cumulative (WD k l) x | x < 0     = 0
-                      | otherwise = -expm1 (-(x / l) ** k)
+                      | otherwise = -(expm1 (-((x / l) ** k)))
 
 complCumulative :: WeibullDistribution -> Double -> Double
 complCumulative (WD k l) x | x < 0     = 1
-                           | otherwise = exp (-(x / l) ** k)
+                           | otherwise = exp (-((x / l) ** k))
 
 quantile :: WeibullDistribution -> Double -> Double
 quantile (WD k l) p
   | p == 0         = 0
   | p == 1         = inf
-  | p > 0 && p < 1 = l * (-log1p (-p)) ** (1 / k)
+  | p > 0 && p < 1 = l * (-(log1p (-p))) ** (1 / k)
   | otherwise      =
     error $ "Statistics.Distribution.Weibull.quantile: p must be in [0,1] range. Got: " ++ show p
   where inf = 1 / 0
@@ -233,7 +233,7 @@ complQuantile :: WeibullDistribution -> Double -> Double
 complQuantile (WD k l) q
   | q == 0         = inf
   | q == 1         = 0
-  | q > 0 && q < 1 = l * (-log q) ** (1 / k)
+  | q > 0 && q < 1 = l * (-(log q)) ** (1 / k)
   | otherwise      =
     error $ "Statistics.Distribution.Weibull.complQuantile: q must be in [0,1] range. Got: " ++ show q
   where inf = 1 / 0

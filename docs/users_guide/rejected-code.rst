@@ -716,6 +716,18 @@ checked as the negated value, so ``-128 :: Int8`` is accepted. Write the
 wrapped value, or convert at run time with ``fromInteger`` or
 ``fromIntegral``.
 
+.. index::
+   single: negation, before a tighter operator
+
+A negation before a tighter operator is an error. A prefix minus binds
+tighter than any operator, where Haskell 2010 gives it the precedence of
+subtraction, so an expression whose value the difference could change stops
+the module: a negation, or a negative literal, that begins the left operand
+of an operator with a precedence above 6 (``-x ^ 2``, ``-x `div` y``, the
+section ``(-x ^)``). Write ``-(x ^ 2)`` or ``(-x) ^ 2``. ``*`` and ``/`` are
+exempt, since the value is the same, but do not hide the minus from an
+operator after them (``-x * y `mod` z``); see :ref:`lexical-negation`.
+
 .. _empty-enumerations:
 
 .. index::

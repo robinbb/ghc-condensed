@@ -9,7 +9,7 @@ module Codec.Picture.Jpg.Internal.Progressive
     ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, map, zip, (!!))
 import Data.Tuple (fst, snd)

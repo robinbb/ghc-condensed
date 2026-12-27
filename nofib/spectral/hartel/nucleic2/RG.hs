@@ -2,7 +2,7 @@
 #include "unboxery.h"
 
 module RG(rG,rG', rG02, rG03, rG04, rG05, rG06, rG07, rG08, rG09, rG10, rGs, rG01) where
-import Prelude (fromRational, negate)
+import Prelude (fromRational)
 import Types
 
 rG

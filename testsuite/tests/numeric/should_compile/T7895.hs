@@ -1,5 +1,4 @@
 
-{-# LANGUAGE NegativeLiterals #-}
 
 module T7895 where
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE NegativeLiterals #-}
 
 -- Test for underscores in numeric literals.
 -- See #14473

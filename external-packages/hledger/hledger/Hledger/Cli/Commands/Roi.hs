@@ -15,7 +15,7 @@ module Hledger.Cli.Commands.Roi (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Right), either)

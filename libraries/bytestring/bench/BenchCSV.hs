@@ -14,7 +14,7 @@
 module BenchCSV (benchCSV) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, concatMap, cycle, map, take, (++))
 import Data.Char (Char)

@@ -35,7 +35,7 @@ module Hledger.Data.Period (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))

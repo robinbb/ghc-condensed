@@ -100,7 +100,7 @@ module Network.HTTP.Base
 
        ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (break, concat, concatMap, elem, filter, foldl, foldr,
                   length, lookup, map, notElem, null, reverse, span,

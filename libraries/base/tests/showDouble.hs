@@ -43,7 +43,7 @@ pinf :: Double
 pinf = 1 / 0
 
 ninf :: Double
-ninf = - 1 / 0
+ninf = -1 / 0
 
 nan :: Double
 nan = 0 / 0

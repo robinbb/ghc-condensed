@@ -20,7 +20,7 @@ module Text.Pandoc.Writers.JATS
   , writeJatsArticleAuthoring
   ) where
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (all, break, concatMap, elem, foldr, lookup, map, null,
                   reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

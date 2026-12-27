@@ -3,7 +3,7 @@
 module BlockCipher.AESSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (lookup, map, (++))
 import Data.Either (Either(Left), either)

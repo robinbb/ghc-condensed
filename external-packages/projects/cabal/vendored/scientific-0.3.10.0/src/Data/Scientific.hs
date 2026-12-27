@@ -700,7 +700,7 @@ instance RealFrac Scientific where
 -- Note that we avoid computing the number of decimal digits in c
 -- (log10 c) if the exponent is not below the limit.
 dangerouslySmall :: Integer -> Int -> Bool
-dangerouslySmall c e = e < (-limit) && e < (-integerLog10' (abs c)) - 1
+dangerouslySmall c e = e < (-limit) && e < (-(integerLog10' (abs c))) - 1
 {-# INLINE dangerouslySmall #-}
 
 limit :: Int

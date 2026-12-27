@@ -51,13 +51,13 @@ lookAt
 lookAt eye center up =
   V4 (V4 (xa^._x)  (xa^._y)  (xa^._z)  xd)
      (V4 (ya^._x)  (ya^._y)  (ya^._z)  yd)
-     (V4 (-za^._x) (-za^._y) (-za^._z) zd)
+     (V4 (-(za^._x)) (-(za^._y)) (-(za^._z)) zd)
      (V4 0         0         0          1)
   where za = normalize $ center - eye
         xa = normalize $ cross za up
         ya = cross xa za
-        xd = -dot xa eye
-        yd = -dot ya eye
+        xd = -(dot xa eye)
+        yd = -(dot ya eye)
         zd = dot za eye
 
 -- | Build a matrix for a symmetric perspective-view frustum

@@ -26,7 +26,7 @@ module Text.Pandoc.Writers.Docx.Types
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))

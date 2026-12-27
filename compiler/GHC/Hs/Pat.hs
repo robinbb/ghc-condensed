@@ -143,8 +143,8 @@ type instance XSplicePat GhcTc = DataConCantHappen
 
 type instance XLitPat     (GhcPass _) = NoExtField
 
-type instance XNPat GhcPs = EpToken "-"
-type instance XNPat GhcRn = EpToken "-"
+type instance XNPat GhcPs = NoExtField
+type instance XNPat GhcRn = NoExtField
 type instance XNPat GhcTc = Type
 
 type instance XSigPat GhcPs = TokDcolon

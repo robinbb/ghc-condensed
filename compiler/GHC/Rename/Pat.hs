@@ -561,24 +561,21 @@ rnPatAndThen mk (LitPat x lit)
   = do { ovlStr <- liftCps (xoptM LangExt.OverloadedStrings)
        ; if ovlStr
          then rnPatAndThen mk
-                           (mkNPat (noLocA (mkHsIsString src s))
-                                      Nothing noAnn)
+                           (mkNPat (noLocA (mkHsIsString src s)))
          else normal_lit }
   | otherwise = normal_lit
   where
     normal_lit = do { liftCps (rnLit lit); return (LitPat x (convertLit lit)) }
 
-rnPatAndThen _ (NPat x (L l lit) mb_neg _eq)
+rnPatAndThen _ (NPat x (L l lit) _ _eq)
   = do { (lit', mb_neg') <- liftCpsFV $ rnOverLit lit
        ; mb_neg'' -- See Note [Negative zero]
            <- let negative = do { (neg, fvs) <- lookupSyntax negateClassOpOcc
                                 ; return (Just neg, fvs) }
                   positive = return (Nothing, emptyFNs)
-              in liftCpsFV $ case (mb_neg , mb_neg') of
-                                  (Nothing, Just _ ) -> negative
-                                  (Just _ , Nothing) -> negative
-                                  (Nothing, Nothing) -> positive
-                                  (Just _ , Just _ ) -> positive
+              in liftCpsFV $ case mb_neg' of
+                                  Just _  -> negative
+                                  Nothing -> positive
        ; eq' <- liftCpsFV $ lookupSyntax eqClassOpOcc
        ; return (NPat x (L l lit') mb_neg'' eq') }
 
@@ -1147,10 +1144,9 @@ isNegativeZeroOverLit lit
 {-
 Note [Negative zero]
 ~~~~~~~~~~~~~~~~~~~~~~~~~
-There were problems with negative zero in conjunction with Negative Literals
-extension. Numeric literal value is contained in Integer and Rational types
-inside IntegralLit and FractionalLit. These types cannot represent negative
-zero value. So we had to add explicit field 'neg' which would hold information
+A minus directly before a numeric literal is part of it. Numeric literal value
+is contained in Integer and Rational types inside IntegralLit and
+FractionalLit. These types cannot represent negative zero value. So we had to add explicit field 'neg' which would hold information
 about literal sign. Here in rnOverLit we use it to detect negative zeroes and
 in this case return not only literal itself but also negateName so that users
 can apply it explicitly. In this case it stays negative zero.  #13211

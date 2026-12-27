@@ -16,7 +16,6 @@ module Crypto.Modes (
         -- , ccm
         , decodeB, encodeB, decodeL, encodeL) where
 
-import Prelude (negate)
 import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))

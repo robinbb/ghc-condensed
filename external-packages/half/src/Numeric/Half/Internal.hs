@@ -311,7 +311,7 @@ pure_floatToHalf' x = let
                                then fromIntegral (s .|. 0x7c00)
                                else fromIntegral res
   -- subnormal
-  else if e >= -25 then let t = -n' + 1 -11 - 14
+  else if e >= -25 then let t = -n' + 1 - 11 - 14
                             m'' = m' + (2 ^ (t - 1) - 1) +
                                   (shiftR m' t .&. 1)
                             res = shiftR m'' t .|. s

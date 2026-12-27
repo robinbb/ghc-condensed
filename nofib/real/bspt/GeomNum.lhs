@@ -9,7 +9,7 @@
 > where
 > import Prelude (error)
 
-> import Prelude (fromInteger, negate)
+> import Prelude (fromInteger)
 > import Data.Bool (Bool, (&&))
 > import Data.Eq (Eq((==)))
 > import Data.Ord (Ord((<), (<=), (>)))

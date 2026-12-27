@@ -139,10 +139,10 @@ fastDctLibJpeg workData sample_block = do
                 tmp2'' = mult tmp2' fIX_2_053119869
                 tmp3'' = mult tmp3' fIX_0_298631336
 
-                tmp10'' = mult tmp10' (- fIX_0_899976223)
-                tmp11'' = mult tmp11' (- fIX_2_562915447)
-                tmp12'' = mult tmp12' (- fIX_0_390180644) + z1'
-                tmp13'' = mult tmp13' (- fIX_1_961570560) + z1'
+                tmp10'' = mult tmp10' (-fIX_0_899976223)
+                tmp11'' = mult tmp11' (-fIX_2_562915447)
+                tmp12'' = mult tmp12' (-fIX_0_390180644) + z1'
+                tmp13'' = mult tmp13' (-fIX_1_961570560) + z1'
 
             writeAtPos 1 $ tmp0'' + tmp10'' + tmp12''
             writeAtPos 3 $ tmp1'' + tmp11'' + tmp13''
@@ -208,11 +208,11 @@ fastDctLibJpeg workData sample_block = do
                 tmp1''  = mult tmp1'    fIX_3_072711026
                 tmp2''  = mult tmp2'    fIX_2_053119869
                 tmp3''  = mult tmp3'    fIX_0_298631336
-                tmp10'' = mult tmp10' (- fIX_0_899976223)
-                tmp11'' = mult tmp11' (- fIX_2_562915447)
-                tmp12'' = mult tmp12' (- fIX_0_390180644)
+                tmp10'' = mult tmp10' (-fIX_0_899976223)
+                tmp11'' = mult tmp11' (-fIX_2_562915447)
+                tmp12'' = mult tmp12' (-fIX_0_390180644)
                             + z1'
-                tmp13'' = mult tmp13' (- fIX_1_961570560)
+                tmp13'' = mult tmp13' (-fIX_1_961570560)
                             + z1'
             writeAtPos 1 $ tmp0'' + tmp10'' + tmp12''
             writeAtPos 3 $ tmp1'' + tmp11'' + tmp13''

@@ -4,7 +4,7 @@ module Test.Calendar.Duration (
 
 import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Bool ((&&))

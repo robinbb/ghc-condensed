@@ -5,7 +5,7 @@ module Data.Encoding.GB18030
   (GB18030(GB18030))
   where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Control.Monad (Monad(return, (>>=)))
 import Data.Eq (Eq)

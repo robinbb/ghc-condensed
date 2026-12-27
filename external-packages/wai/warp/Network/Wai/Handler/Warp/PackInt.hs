@@ -5,7 +5,7 @@ module Network.Wai.Handler.Warp.PackInt where
 
 import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Function (($))
 import Data.Eq (Eq((/=)))

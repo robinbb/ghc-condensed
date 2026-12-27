@@ -20,7 +20,7 @@ module Utility.Tor (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Right))
 import Data.Tuple (fst, uncurry)

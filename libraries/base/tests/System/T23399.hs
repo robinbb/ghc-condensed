@@ -1,7 +1,7 @@
 module Main where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Eq (Eq((/=)))
 import Data.Int (Int)

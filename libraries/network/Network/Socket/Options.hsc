@@ -31,7 +31,7 @@ module Network.Socket.Options (
   , SocketTimeout (..)
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool, otherwise)
 import Data.Function (($))

@@ -6,7 +6,6 @@ module OTPSpec (
 where
 
 import Data.String (fromString)
-import Prelude (negate)
 
 import Data.List (all, any, concatMap, map, zip, zip3, (++))
 import Data.Maybe (Maybe(Just, Nothing))

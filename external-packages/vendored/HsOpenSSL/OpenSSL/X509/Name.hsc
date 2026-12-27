@@ -9,7 +9,7 @@ module OpenSSL.X509.Name
     , peekX509Name
     )
     where
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Bool (Bool)
 import Data.Function (($), (.))
 import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_, (=<<))

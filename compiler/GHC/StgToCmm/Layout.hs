@@ -154,7 +154,7 @@ adjustHpBackwards
   = do  { hp_usg <- getHpUsage
         ; let rHp = realHp hp_usg
               vHp = virtHp hp_usg
-              adjust_words = vHp -rHp
+              adjust_words = vHp - rHp
         ; new_hp <- getHpRelOffset vHp
 
         ; platform <- getPlatform

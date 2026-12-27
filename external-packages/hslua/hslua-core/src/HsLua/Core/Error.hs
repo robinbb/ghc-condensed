@@ -29,7 +29,7 @@ module HsLua.Core.Error
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Either (Either)

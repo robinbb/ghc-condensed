@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, UnboxedTuples, LexicalNegation, ExtendedLiterals #-}
+{-# LANGUAGE MagicHash, UnboxedTuples, ExtendedLiterals #-}
 
 import Control.Monad ((>>))
 import Data.Function (($))

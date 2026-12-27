@@ -1,5 +1,5 @@
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 import Data.Int (Int)
 import Data.Word (Word)

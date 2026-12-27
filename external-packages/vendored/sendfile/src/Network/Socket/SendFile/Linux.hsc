@@ -3,7 +3,7 @@
 module Network.Socket.SendFile.Linux (_sendFile, sendFileIter, sendfile) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Bool (Bool(False, True), otherwise)

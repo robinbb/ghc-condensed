@@ -110,7 +110,7 @@ basicNumber2str (BasRealC x) prec =
                                             else genericTake lenBeforeDecimal
                                                       evalX
                                   fracPart = if lenBeforeDecimal < 0
-                                             then (pad (- lenBeforeDecimal)
+                                             then (pad (-lenBeforeDecimal)
                                                        '0') ++
                                                   evalX
                                              else genericDrop lenBeforeDecimal

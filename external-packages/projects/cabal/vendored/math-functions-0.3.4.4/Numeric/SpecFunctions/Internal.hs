@@ -479,7 +479,7 @@ incompleteGamma a x
                           , 1.10043920319561347525e-13
                           , 3.37176326240098513631e-13
                           ]
-          y   = - log1pmx mu
+          y   = -(log1pmx mu)
           eta = sqrt (2 * y) * signum mu
           -- Evaluate S_α (Eq. 5.9)
           loop !_  !_  u 0 = u
@@ -919,7 +919,7 @@ invIncBetaGuess beta a b p
     y   = r - ( 2.30753 + 0.27061 * r )
               / ( 1.0 + ( 0.99229 + 0.04481 * r ) * r )
       where
-        r = sqrt $ - 2 * log p
+        r = sqrt $ -2 * log p
 
 
 
@@ -954,7 +954,7 @@ log1pmx x
   | x == -1        = m_neg_inf
   | ax > 0.95      = log(1 + x) - x
   | ax < m_epsilon = -(x * x) /2
-  | otherwise      = - x * x * sumPowerSeries (-x) (recip <$> enumSequenceFrom 2)
+  | otherwise      = -x * x * sumPowerSeries (-x) (recip <$> enumSequenceFrom 2)
   where
    ax = abs x
 
@@ -1059,7 +1059,7 @@ stirlingError n
 -- > exp $ lg (n+1) - lg (k+1) - lg (n-k+1)
 -- >   where lg = logGamma . fromIntegral
 logChooseFast :: Double -> Double -> Double
-logChooseFast n k = -log (n + 1) - logBeta (n - k + 1) (k + 1)
+logChooseFast n k = -(log (n + 1)) - logBeta (n - k + 1) (k + 1)
 
 -- | Calculate binomial coefficient using exact formula
 chooseExact :: Int -> Int -> Double
@@ -1121,17 +1121,17 @@ digamma x
     | x <= 0 && fromIntegral (truncate x :: Int64) == x = m_neg_inf
     -- Jeffery's reflection formula
     | x < 0     = digamma (1 - x) + pi / tan (negate pi * x)
-    | x <= 1e-6 = - γ - 1/x + trigamma1 * x
+    | x <= 1e-6 = -γ - 1/x + trigamma1 * x
     | x' < c    = r
     -- De Moivre's expansion
     | otherwise = let s = 1/x'
                   in  evaluateEvenPolynomialL s
                         [   r + log x' - 0.5 * s
-                        , - 1/12
+                        , -1/12
                         ,   1/120
-                        , - 1/252
+                        , -1/252
                         ,   1/240
-                        , - 1/132
+                        , -1/132
                         ,  391/32760
                         ]
   where

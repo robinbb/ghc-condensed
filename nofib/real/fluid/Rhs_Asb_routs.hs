@@ -18,7 +18,7 @@
 
 module Rhs_Asb_routs ( get_rh1, get_rh2, get_rh3 ) where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (elem, map, sum)
 import Data.Tuple (fst, snd)

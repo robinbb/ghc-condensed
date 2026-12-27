@@ -143,9 +143,9 @@ instance D.ContDistr GammaDistribution where
     logDensity (GD k theta) x
       | x <= 0    = m_neg_inf
       | otherwise = Sum.sum Sum.kbn [ log x * (k - 1)
-                                    , - (x / theta)
-                                    , - logGamma k
-                                    , - log theta * k
+                                    , -(x / theta)
+                                    , -(logGamma k)
+                                    , -(log theta) * k
                                     ]
     quantile   = quantile
 

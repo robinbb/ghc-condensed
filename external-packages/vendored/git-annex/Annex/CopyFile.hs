@@ -9,7 +9,7 @@
 
 module Annex.CopyFile where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), (||))

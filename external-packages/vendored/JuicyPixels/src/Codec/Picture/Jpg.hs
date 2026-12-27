@@ -15,7 +15,7 @@ module Codec.Picture.Jpg( decodeJpeg
                         , JpgEncodable
                         ) where
 
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 
 import Data.List (concat, length, lookup, map, maximum, sum, take,
                   zip, (++), (!!))

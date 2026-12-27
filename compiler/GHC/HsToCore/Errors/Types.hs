@@ -7,7 +7,6 @@ import GHC.Core (CoreRule, CoreExpr, RuleName)
 import GHC.Core.DataCon
 import GHC.Core.ConLike
 import GHC.Core.Type
-import GHC.Driver.DynFlags (DynFlags, xopt)
 import GHC.Hs
 import GHC.HsToCore.Pmc.Solver.Types
 import GHC.Types.Error
@@ -15,7 +14,6 @@ import GHC.Data.FastString (FastString)
 import GHC.Types.Id
 import GHC.Types.InlinePragma (ActivationGhc)
 import GHC.Types.Name (Name)
-import qualified GHC.LanguageExtensions as LangExt
 
 import GHC.Generics (Generic)
 
@@ -78,7 +76,6 @@ data DsMessage
   | DsOverflowedLiterals !Integer
                          !Name
                          !(Maybe (MinBound, MaxBound))
-                         !NegLiteralExtEnabled
 
   -- FIXME(adn) Use a proper type instead of 'SDoc', but unfortunately
   -- 'SrcInfo' gives us an 'SDoc' to begin with.
@@ -259,14 +256,6 @@ data UselessSpecialisePragmaReason
   -- | Useless @SPECIALISE@ pragma for a function with NOINLINE
   | UselessSpecialiseForNoInlineFunction
   deriving Generic
-
-data NegLiteralExtEnabled
-  = YesUsingNegLiterals
-  | NotUsingNegLiterals
-
-negLiteralExtEnabled :: DynFlags -> NegLiteralExtEnabled
-negLiteralExtEnabled dflags =
- if (xopt LangExt.NegativeLiterals dflags) then YesUsingNegLiterals else NotUsingNegLiterals
 
 data BindsType
   = UnliftedTypeBinds

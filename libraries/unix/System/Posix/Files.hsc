@@ -160,7 +160,7 @@ module System.Posix.Files (
 
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True), (||))

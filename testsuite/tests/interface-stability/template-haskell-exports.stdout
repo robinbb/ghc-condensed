@@ -188,7 +188,6 @@ module Language.Haskell.TH where
     | PackageImports
     | RelaxedLayout
     | MultiWayIf
-    | NegativeLiterals
     | OverloadedLabels
     | EmptyCase
     | PatternSynonyms
@@ -201,7 +200,6 @@ module Language.Haskell.TH where
     | EmptyDataDeriving
     | QuantifiedConstraints
     | ImportQualifiedPost
-    | LexicalNegation
     | FieldSelectors
     | OverloadedRecordDot
     | OverloadedRecordUpdate
@@ -735,7 +733,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | PackageImports
     | RelaxedLayout
     | MultiWayIf
-    | NegativeLiterals
     | OverloadedLabels
     | EmptyCase
     | PatternSynonyms
@@ -748,7 +745,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | EmptyDataDeriving
     | QuantifiedConstraints
     | ImportQualifiedPost
-    | LexicalNegation
     | FieldSelectors
     | OverloadedRecordDot
     | OverloadedRecordUpdate
@@ -1414,7 +1410,6 @@ module Language.Haskell.TH.Syntax where
     | PackageImports
     | RelaxedLayout
     | MultiWayIf
-    | NegativeLiterals
     | OverloadedLabels
     | EmptyCase
     | PatternSynonyms
@@ -1427,7 +1422,6 @@ module Language.Haskell.TH.Syntax where
     | EmptyDataDeriving
     | QuantifiedConstraints
     | ImportQualifiedPost
-    | LexicalNegation
     | FieldSelectors
     | OverloadedRecordDot
     | OverloadedRecordUpdate

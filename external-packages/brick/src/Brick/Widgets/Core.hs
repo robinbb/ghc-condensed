@@ -121,7 +121,7 @@ module Brick.Widgets.Core
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, filter, foldl, length, maximum, null,
                   replicate, take, unzip, zip, zipWith, (++))

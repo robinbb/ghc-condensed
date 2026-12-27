@@ -1,4 +1,4 @@
-{-# language MagicHash, NegativeLiterals #-}
+{-# language MagicHash #-}
 module T22155 where
 
 import GHC.Types

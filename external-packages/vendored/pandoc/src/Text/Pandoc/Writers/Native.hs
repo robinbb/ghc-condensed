@@ -19,7 +19,7 @@ old implementation (with @ribbonsPerLine = 1.2@).
 module Text.Pandoc.Writers.Native ( writeNative )
 where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (foldl, map, null, repeat, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

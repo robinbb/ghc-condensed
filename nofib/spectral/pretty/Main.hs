@@ -1,6 +1,6 @@
 module Main where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (take, (++))
 import Data.Int (Int)

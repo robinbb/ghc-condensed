@@ -1,6 +1,6 @@
 module Main (main) where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Either (Either(Right))
 import Data.Function (($))

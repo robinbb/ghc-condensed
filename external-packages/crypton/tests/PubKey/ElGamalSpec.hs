@@ -3,7 +3,7 @@
 module PubKey.ElGamalSpec (spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

@@ -824,7 +824,6 @@ data Token
   | ITrarrow            IsUnicodeSyntax
   | ITdarrow            IsUnicodeSyntax
   | ITlolly       -- The (⊸) arrow (for LinearTypes)
-  | ITminus       -- See Note [Minus tokens]
   | ITprefixminus -- See Note [Minus tokens]
   | ITbang     -- Prefix (!) only, e.g. f !x = rhs
   | ITtilde    -- Prefix (~) only, e.g. f ~x = rhs
@@ -934,33 +933,18 @@ We also use this to track the space before the end-of-file marker.
 
 {- Note [Minus tokens]
 ~~~~~~~~~~~~~~~~~~~~~~
-A minus sign can be used in prefix form (-x) and infix form (a - b).
+A minus sign can be used in prefix form (-x) and infix form (a - b):
 
-When LexicalNegation is on:
   * ITprefixminus  represents the prefix form
-  * ITvarsym "-"   represents the infix form
-  * ITminus        is not used
+  * ITvarsym "-"   represents every other form, an ordinary operator
 
-When LexicalNegation is off:
-  * ITminus        represents all forms
-  * ITprefixminus  is not used
-  * ITvarsym "-"   is not used
--}
-
-{- Note [Why not LexicalNegationBit]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-One might wonder why we define NoLexicalNegationBit instead of
-LexicalNegationBit. The problem lies in the following line in reservedSymsFM:
-
-    ,("-", ITminus, NormalSyntax, xbit NoLexicalNegationBit)
-
-We want to generate ITminus only when LexicalNegation is off. How would one
-do it if we had LexicalNegationBit? I (int-index) tried to use bitwise
-complement:
-
-    ,("-", ITminus, NormalSyntax, complement (xbit LexicalNegationBit))
-
-This did not work, so I opted for NoLexicalNegationBit instead.
+A prefix minus directly before a numeric literal is part of the literal's
+token (see negLitPred). Whitespace decides the form, as it does for the other
+operators of Note [Whitespace-sensitive operator parsing], so `f -x` applies
+f to a negated argument, `(- x)` is a right section and `- x` anywhere else
+is a parse error. This was the extension LexicalNegation, and is the only
+reading here. See also Note [Negation and tighter operators] in
+GHC.Rename.HsType.
 -}
 
 
@@ -1063,7 +1047,6 @@ reservedSymsFM = listToUFM $
        ,("<-",  ITlarrow NormalSyntax,      NormalSyntax,  0 )
        ,("->",  ITrarrow NormalSyntax,      NormalSyntax,  0 )
        ,("=>",  ITdarrow NormalSyntax,      NormalSyntax,  0 )
-       ,("-",   ITminus,                    NormalSyntax,  xbit NoLexicalNegationBit)
 
        ,("∷",   ITdcolon UnicodeSyntax,     UnicodeSyntax, 0 )
        ,("⇒",   ITdarrow UnicodeSyntax,     UnicodeSyntax, 0 )
@@ -1243,18 +1226,8 @@ atEOL _ _ _ (AI _ buf) = atEnd buf || currentChar buf == '\n'
 -- Check if we should parse a negative literal (e.g. -123) as a single token.
 negLitPred :: AlexAccPred ExtsBitmap
 negLitPred =
-    prefix_minus `alexAndPred`
-    (negative_literals `alexOrPred` lexical_negation)
-  where
-    negative_literals = ifExtension NegativeLiteralsBit
-
-    lexical_negation  =
-      -- See Note [Why not LexicalNegationBit]
-      alexNotPred (ifExtension NoLexicalNegationBit)
-
-    prefix_minus =
-      -- Note [prefix_minus in negLitPred and negHashLitPred]
-      alexNotPred precededByClosingToken
+  -- Note [prefix_minus in negLitPred and negHashLitPred]
+  alexNotPred precededByClosingToken
 
 -- Check if we should parse an unboxed negative literal (e.g. -123#) as a single token.
 negHashLitPred :: ExtBits -> AlexAccPred ExtsBitmap
@@ -1285,9 +1258,6 @@ ifExtension extBits bits _ _ _ = extBits `xtest` bits
 
 alexNotPred p userState in1 len in2
   = not (p userState in1 len in2)
-
-alexOrPred p1 p2 userState in1 len in2
-  = p1 userState in1 len in2 || p2 userState in1 len in2
 
 multiline_doc_comment :: Action
 multiline_doc_comment span' buf _len _buf2 = {-# SCC "multiline_doc_comment" #-} withLexedDocType worker
@@ -1683,8 +1653,7 @@ varsym opws@OpWsPrefix = sym $ \span' exts s ->
          then return ITdollardollar
          else extConflict OperatorWhitespaceSymbol_PrefixDollarDollar
      | s == fsLit "-" ->
-         return ITprefixminus -- Only when LexicalNegation is on, otherwise we get ITminus
-                              -- and don't hit this code path. See Note [Minus tokens]
+         return ITprefixminus  -- See Note [Minus tokens]
      | s == fsLit ".", OverloadedRecordDotBit `xtest` exts ->
          return (ITproj True) -- e.g. '(.x)'
      | s == fsLit "." -> errExtConflict span' OperatorWhitespaceSymbol_PrefixDot ITdot
@@ -2518,7 +2487,6 @@ data ExtBits
   | RawTokenStreamBit -- producing a token stream with all comments included
   | RelaxedLayoutBit
   | SafeHaskellBit
-  | NegativeLiteralsBit
   | StaticPointersBit
   | BlockArgumentsBit
   | DoAndIfThenElseBit
@@ -2526,7 +2494,6 @@ data ExtBits
   | ImportQualifiedPostBit
   | ModifiersBit
   | LinearTypesBit
-  | NoLexicalNegationBit   -- See Note [Why not LexicalNegationBit]
   | OverloadedRecordDotBit
   | OverloadedRecordUpdateBit
   | OrPatternsBit
@@ -2580,7 +2547,6 @@ mkParserOpts extensionFlags diag_opts
       .|. TransformComprehensionsBit  `xoptBit` LangExt.TransformListComp
       .|. MonadComprehensionsBit      `xoptBit` LangExt.MonadComprehensions
       .|. RelaxedLayoutBit            `xoptBit` LangExt.RelaxedLayout
-      .|. NegativeLiteralsBit         `xoptBit` LangExt.NegativeLiterals
       .|. PatternSynonymsBit          `xoptBit` LangExt.PatternSynonyms
       .|. StaticPointersBit           `xoptBit` LangExt.StaticPointers
       .|. BlockArgumentsBit           `xoptBit` LangExt.BlockArguments
@@ -2589,7 +2555,6 @@ mkParserOpts extensionFlags diag_opts
       .|. ImportQualifiedPostBit      `xoptBit` LangExt.ImportQualifiedPost
       .|. ModifiersBit                `xoptBit` LangExt.Modifiers
       .|. LinearTypesBit              `xoptBit` LangExt.LinearTypes
-      .|. NoLexicalNegationBit        `xoptNotBit` LangExt.LexicalNegation -- See Note [Why not LexicalNegationBit]
       .|. OverloadedRecordDotBit      `xoptBit` LangExt.OverloadedRecordDot
       .|. OverloadedRecordUpdateBit   `xoptBit` LangExt.OverloadedRecordUpdate  -- Enable testing via 'getBit OverloadedRecordUpdateBit' in the parser (RecordDotSyntax parsing uses that information).
       .|. OrPatternsBit               `xoptBit` LangExt.OrPatterns
@@ -2602,7 +2567,6 @@ mkParserOpts extensionFlags diag_opts
       .|. UsePosPragsBit    `setBitIf` usePosPrags
 
     xoptBit bit' ext = bit' `setBitIf` EnumSet.member ext extensionFlags
-    xoptNotBit bit'' ext = bit'' `setBitIf` not (EnumSet.member ext extensionFlags)
 
     orXoptsBit bit1 exts = bit1 `setBitIf` any (`EnumSet.member` extensionFlags) exts
 

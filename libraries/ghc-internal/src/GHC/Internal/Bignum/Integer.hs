@@ -2,7 +2,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE NegativeLiterals #-}
 {-# LANGUAGE BlockArguments #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}

@@ -47,7 +47,7 @@ module System.Posix.User.ByteString (
 
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Nothing))

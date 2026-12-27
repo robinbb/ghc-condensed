@@ -2,7 +2,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE NegativeLiterals #-}
 {-# LANGUAGE MultiWayIf #-}
 
 module GHC.Internal.Bignum.Backend.Native where

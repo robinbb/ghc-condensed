@@ -1,4 +1,4 @@
--- !!! Test that 'negate' is used properly to construct negative literals
+-- !!! Test that a negative literal is one literal, built without 'negate'
 
 import Data.Eq ((==))
 import Data.Bool (Bool(False, True))

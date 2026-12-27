@@ -6,7 +6,6 @@ Literals
 .. toctree::
     :maxdepth: 1
 
-    negative_literals
     binary_literals
     hex_float_literals
     extended_literals

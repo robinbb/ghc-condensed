@@ -78,7 +78,6 @@ Library
         FunctionalDependencies
         GeneralizedNewtypeDeriving
         MagicHash
-        NegativeLiterals
         OverloadedStrings
         RecordWildCards
         RoleAnnotations

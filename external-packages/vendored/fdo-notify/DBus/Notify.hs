@@ -36,7 +36,7 @@ module DBus.Notify
 
 import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 
 import Data.List (concatMap, map, span, (++))
 import Data.Maybe (Maybe(Just, Nothing))

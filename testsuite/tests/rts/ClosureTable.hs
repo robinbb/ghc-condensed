@@ -3,7 +3,7 @@
 module Main where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, and, drop, length, map, reverse, unlines, zip,
                   zipWith, (++))

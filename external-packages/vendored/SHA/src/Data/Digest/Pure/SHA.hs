@@ -40,7 +40,7 @@ module Data.Digest.Pure.SHA
  where
  
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldl', foldr, map)
 import Data.Function (($))

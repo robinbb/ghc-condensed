@@ -223,7 +223,7 @@ module Data.Text
     ) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Prelude (Char, Bool(..), Int, Maybe(..), String,
                 Eq, (/=), Ord(..), Ordering(..), (++),

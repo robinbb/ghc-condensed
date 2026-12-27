@@ -7,7 +7,7 @@
 
 module Network.Socket.Posix.Cmsg where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (uncurry)
 import Data.Bool (otherwise)

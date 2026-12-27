@@ -40,6 +40,6 @@ main = do
 
   multiLog $ toJSInt 5
   multiLog $ toJSString "Hello"
-  putStrLn $ fromJSString $ jsToString $ toJSInt (- 5)
+  putStrLn $ fromJSString $ jsToString $ toJSInt (-5)
   multiLog $ jsToString $ toJSDouble 3.0
   print $ mycos 0 == 1 

@@ -1959,11 +1959,11 @@ rYTab, gYTab, bYTab, rCbTab, gCbTab, bCbTab, gCrTab, bCrTab :: V.Vector Int
 rYTab = V.fromListN 256 [fix 0.29900 * i | i <- [0..255] ]
 gYTab = V.fromListN 256 [fix 0.58700 * i | i <- [0..255] ]
 bYTab = V.fromListN 256 [fix 0.11400 * i + oneHalf | i <- [0..255] ]
-rCbTab = V.fromListN 256 [(- fix 0.16874) * i | i <- [0..255] ]
-gCbTab = V.fromListN 256 [(- fix 0.33126) * i | i <- [0..255] ]
+rCbTab = V.fromListN 256 [(-(fix 0.16874)) * i | i <- [0..255] ]
+gCbTab = V.fromListN 256 [(-(fix 0.33126)) * i | i <- [0..255] ]
 bCbTab = V.fromListN 256 [fix 0.5 * i + (128 `unsafeShiftL` scaleBits) + oneHalf - 1| i <- [0..255] ]
-gCrTab = V.fromListN 256 [(- fix 0.41869) * i | i <- [0..255] ]
-bCrTab = V.fromListN 256 [(- fix 0.08131) * i | i <- [0..255] ]
+gCrTab = V.fromListN 256 [(-(fix 0.41869)) * i | i <- [0..255] ]
+bCrTab = V.fromListN 256 [(-(fix 0.08131)) * i | i <- [0..255] ]
 
 
 instance ColorSpaceConvertible PixelRGB8 PixelYCbCr8 where
@@ -1983,11 +1983,11 @@ instance ColorSpaceConvertible PixelRGB8 PixelYCbCr8 where
               rY  = fix 0.29900
               gY  = fix 0.58700
               bY  = fix 0.11400
-              rCb = - fix 0.16874
-              gCb = - fix 0.33126
+              rCb = -(fix 0.16874)
+              gCb = -(fix 0.33126)
               bCb = fix 0.5
-              gCr = - fix 0.41869
-              bCr = - fix 0.08131
+              gCr = -(fix 0.41869)
+              bCr = -(fix 0.08131)
 
               newData = runST $ do
                 block <- M.new $ maxi * 3

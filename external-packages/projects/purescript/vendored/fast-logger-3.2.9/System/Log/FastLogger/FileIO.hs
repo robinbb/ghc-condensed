@@ -20,7 +20,7 @@ module System.Log.FastLogger.FileIO (
     isFDValid,
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (fst)
 import Data.Bool (Bool(False))

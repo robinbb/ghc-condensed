@@ -49,7 +49,7 @@ where
 #else
        import Data.Eq ((==))
        import Control.Monad (fail, (>>=), (>>))
-       import Prelude (fromInteger, fromRational, negate)
+       import Prelude (fromInteger, fromRational)
 
        (module System.IO.StatCompat, module System.IO.WindowsCompat)
 where

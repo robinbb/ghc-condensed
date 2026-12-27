@@ -56,7 +56,7 @@ where
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))

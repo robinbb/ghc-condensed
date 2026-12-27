@@ -34,7 +34,7 @@ module Input
               mksparse,a_easy,a_hard,x1, file6, file, readsoln, myreadmtx, myread, splitmtx, lowerband, ldiagband, mdiagband, udiagband, upperband, gvect, gvect0, x0, include_wells, include_well, include_row_well, include_col_well, include_dw, append_row) where
 
 
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 
 import Data.List (concat, drop, foldl, length, lines, map,
                   take, (++), (!!))
@@ -425,9 +425,9 @@ br rw n =
            where
              block i = if (rw == (i+offset)) then (rw,i+offset,d_block)
                        else (rw,i+offset,off_block)
-             m = (rw `mod` n) -1
+             m = (rw `mod` n) - 1
              offset = if (rw <= n) then 0
-                      else (((rw-1) `div` n) -1) * n
+                      else (((rw-1) `div` n) - 1) * n
 
 
 blm_hard  :: Int -> Matrix

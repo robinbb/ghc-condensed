@@ -135,7 +135,7 @@ exponential :: StatefulGen g m
 {-# INLINE exponential #-}
 exponential b gen = do
   x <- uniformDoublePositive01M gen
-  return $! - log x / b
+  return $! -(log x) / b
 
 
 -- | Generate truncated exponentially distributed random variate.

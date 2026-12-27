@@ -159,7 +159,6 @@ module Yamlet.Aeson
 
 import Data.String (fromString)
 import GHC.Records (getField)
-import Prelude (negate)
 
 import Data.List (drop, elem, map, reverse, (++))
 import Data.Maybe (Maybe(Just))

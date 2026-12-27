@@ -1,12 +1,12 @@
 
-T10930.hs:10:5: error: [GHC-97441]
+T10930.hs:9:5: error: [GHC-97441]
     Literal -123 is out of the Word range 0..4294967295
 
-T10930.hs:11:5: error: [GHC-97441]
+T10930.hs:10:5: error: [GHC-97441]
     Literal -123 is negative but Natural only supports positive numbers
 
-T10930.hs:13:5: error: [GHC-10190]
+T10930.hs:12:5: error: [GHC-10190]
     Enumeration is empty
 
-T10930.hs:14:5: error: [GHC-10190]
+T10930.hs:13:5: error: [GHC-10190]
     Enumeration is empty

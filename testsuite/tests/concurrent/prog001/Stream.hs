@@ -1,7 +1,7 @@
 module Stream (Stream, carry, addStream, rationalToStream,
                 streamToFloat, addFiniteStream, negate', average, test) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 
 import Data.List (foldr, length, map, take, (++))

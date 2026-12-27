@@ -3,7 +3,7 @@
 module Regress.Mmap (regressions) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Function (flip, ($))
 import Data.Functor (Functor(fmap))

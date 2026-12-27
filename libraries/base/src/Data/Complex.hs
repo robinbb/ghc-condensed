@@ -221,7 +221,7 @@ magnitude :: (RealFloat a) => Complex a -> a
 magnitude (x:+y) =  scaleFloat k
                      (sqrt (sqr (scaleFloat mk x) + sqr (scaleFloat mk y)))
                     where k  = max (exponent x) (exponent y)
-                          mk = - k
+                          mk = -k
                           sqr z = z * z
 
 -- | The 'phase' of a complex number, in the range @(-'pi', 'pi']@.
@@ -263,7 +263,7 @@ instance  (RealFloat a) => Fractional (Complex a)  where
     (x:+y) / (x':+y')   =  (x*x''+y*y'') / d :+ (y*x''-x*y'') / d
                            where x'' = scaleFloat k x'
                                  y'' = scaleFloat k y'
-                                 k   = - max (exponent x') (exponent y')
+                                 k   = -(max (exponent x') (exponent y'))
                                  d   = x'*x'' + y'*y''
 
     fromRational a      =  fromRational a :+ 0
@@ -300,7 +300,7 @@ instance  (RealFloat a) => Floating (Complex a) where
                             u'    = sqrt ((magnitude z + abs x) / 2)
 
     sin (x:+y)     =  sin x * cosh y :+ cos x * sinh y
-    cos (x:+y)     =  cos x * cosh y :+ (- sin x * sinh y)
+    cos (x:+y)     =  cos x * cosh y :+ (-(sin x) * sinh y)
     tan (x:+y)     =  (sinx*coshy:+cosx*sinhy)/(cosx*coshy:+(-sinx*sinhy))
                       where sinx  = sin x
                             cosx  = cos x

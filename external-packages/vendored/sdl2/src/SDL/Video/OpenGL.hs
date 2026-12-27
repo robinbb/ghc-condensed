@@ -29,7 +29,7 @@ module SDL.Video.OpenGL
 import Data.Eq ((==))
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Function (($))

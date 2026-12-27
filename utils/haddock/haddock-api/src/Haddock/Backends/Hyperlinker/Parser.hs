@@ -289,7 +289,6 @@ classify tok =
     ITat -> TkGlyph
     ITtilde -> TkGlyph
     ITdarrow{} -> TkGlyph
-    ITminus -> TkGlyph
     ITprefixminus -> TkGlyph
     ITbang -> TkGlyph
     ITdot -> TkOperator

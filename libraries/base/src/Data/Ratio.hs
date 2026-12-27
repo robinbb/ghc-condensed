@@ -58,7 +58,7 @@ approxRational rat eps =
       | y < x      =  simplest y x
       | x == y     =  xr
       | x > 0      =  simplest' n d n' d'
-      | y < 0      =  - simplest' (-n') d' (-n) d
+      | y < 0      =  -(simplest' (-n') d' (-n) d)
       | otherwise  =  0 :% 1
       where xr  = toRational x
             n   = numerator xr

@@ -5,7 +5,7 @@ module System.Console.Haskeline.Backend.WCWidth(
                             ) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (map)
 import Data.Bool (otherwise)

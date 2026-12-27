@@ -1,5 +1,5 @@
 module Main where
-import Prelude (fromInteger, negate, error)
+import Prelude (fromInteger, error)
 import Data.List (concat, length, map, maximum, null, splitAt, (++),
                   (!!))
 import Data.Bool (otherwise, (&&), (||))

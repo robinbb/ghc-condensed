@@ -19,7 +19,7 @@
 
 module Oct (octcsg) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (map)
 import Data.Function ((.))

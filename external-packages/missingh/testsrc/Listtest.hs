@@ -8,7 +8,7 @@ For license and copyright information, see the file LICENSE
 
 module Listtest(tests, prop_merge, prop_mergeBy) where
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

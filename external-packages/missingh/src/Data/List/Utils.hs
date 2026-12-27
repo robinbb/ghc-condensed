@@ -51,7 +51,7 @@ module Data.List.Utils(-- * Merging
                     ) where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, elem, filter, length, lines, lookup, map, reverse,
                   splitAt, unlines, (++))

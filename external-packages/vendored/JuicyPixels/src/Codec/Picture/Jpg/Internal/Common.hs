@@ -19,7 +19,7 @@ module Codec.Picture.Jpg.Internal.Common
     , toBlockSize
     ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat)
 import Data.Bool ((&&))

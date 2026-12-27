@@ -1,7 +1,6 @@
 -- | Test for binary integer literals (see GHC #9224)
 
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE NegativeLiterals #-}
 
 module Main where
 

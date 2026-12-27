@@ -229,7 +229,7 @@ encodeYear :: Integer -> Builder
 encodeYear y
     | y >= 1000 = B.integerDec y
     | y >= 0    = BP.primBounded (ascii4 (padYear y)) ()
-    | y >= -999 = BP.primBounded (ascii5 ('-',padYear (- y))) ()
+    | y >= -999 = BP.primBounded (ascii5 ('-',padYear (-y))) ()
     | otherwise = B.integerDec y
   where
     padYear y' =

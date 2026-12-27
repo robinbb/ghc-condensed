@@ -5,8 +5,6 @@
 -- | Obsolete legacy module
 module Data.Hash.MD5.Zord64_HARD (Zord64) where
 
-import Prelude (negate)
-
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<), (>)))

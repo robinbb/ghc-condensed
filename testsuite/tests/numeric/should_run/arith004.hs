@@ -1,6 +1,6 @@
 -- !!! test quot/rem/div/mod functions on Ints and Integers
 --
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))

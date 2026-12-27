@@ -19,8 +19,8 @@
     `ExplicitLevelImports`, `ImplicitStagePersistence`, `ListTuplePuns`,
     `ImplicitPrelude`, `RebindableSyntax`, `ImpredicativeTypes`,
     `MonoLocalBinds`, `TypeFamilies`, `GADTs`, `GADTSyntax`,
-    `ExistentialQuantification`, `NamedFieldPuns` and `ImplicitParams`
-    constructors of `Extension`.
+    `ExistentialQuantification`, `NamedFieldPuns`, `ImplicitParams`,
+    `LexicalNegation` and `NegativeLiterals` constructors of `Extension`.
     GHC no longer has those extensions: there is one layout rule, every type
     has a `Typeable` instance, a data type declaration never has a context
     (a `DataD` or `NewtypeD` with one is refused), class methods may always
@@ -80,7 +80,9 @@
     and a data type may always be declared in GADT syntax, with
     constructors that refine its type parameters or are existential, and a
     record field may always be punned, `C {x}` for `C {x = x}`, and there
-    are no implicit parameters: `?x` is not syntax.
+    are no implicit parameters: `?x` is not syntax, and a minus sign is a
+    negation when it has whitespace or an opening bracket before it and
+    neither after it, and a subtraction otherwise.
 
   * Remove the `MDoE` constructor of `Exp`, the `RecS` constructor of `Stmt`
     and the `mdoE` and `recS` functions of `Language.Haskell.TH.Lib`. With

@@ -2,7 +2,7 @@
 
 module Main (main) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import System.IO (print)
 import Prelude (Num((*)))

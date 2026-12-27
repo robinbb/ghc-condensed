@@ -69,7 +69,7 @@ import GHC.Internal.Prim (
     (+#), (-#), (<#), (>#), (-##), (==##), (<##) )
 
 import GHC.Internal.Num as Rebindable
-            ( fromInteger, negate ) -- For known-key names
+            ( fromInteger ) -- For known-key names
                                     -- and instance Num Integer
 
 #if WORD_SIZE_IN_BITS < 64

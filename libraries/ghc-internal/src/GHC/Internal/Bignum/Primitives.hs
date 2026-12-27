@@ -3,7 +3,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnliftedFFITypes #-}
-{-# LANGUAGE NegativeLiterals #-}
 {-# LANGUAGE BlockArguments #-}
 {-# OPTIONS_GHC -fexpose-all-unfoldings #-}
 

@@ -22,7 +22,7 @@ evenOdd :: Integral a => (a -> Bool, a -> Bool)
 evenOdd = (goEven, goOdd)
   where
     goEven n
-      | n < 0 = goEven (- n)
+      | n < 0 = goEven (-n)
       | n > 0 = goOdd (n - 1)
       | otherwise = True
 

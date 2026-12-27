@@ -1557,7 +1557,7 @@ narrowSubsumesAnd :: PrimOp -> PrimOp -> Int -> RuleM CoreExpr
 narrowSubsumesAnd and_primop narrw n = do
   [Var primop_id `App` x `App` y] <- getArgs
   matchPrimOpId and_primop primop_id
-  let mask = bit n -1
+  let mask = bit n - 1
       g v (Lit (LitNumber _ m)) = do
          guard (m .&. mask == mask)
          return (Var (primOpId narrw) `App` v)

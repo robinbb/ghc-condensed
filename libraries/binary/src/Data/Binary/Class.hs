@@ -320,7 +320,7 @@ instance Binary Integer where
             _ -> do sign  <- get
                     bytes <- get
                     let v = roll bytes
-                    return $! if sign == (1 :: Word8) then v else - v
+                    return $! if sign == (1 :: Word8) then v else -v
 
 -- | @since 0.8.0.0
 #ifdef HAS_FIXED_CONSTRUCTOR

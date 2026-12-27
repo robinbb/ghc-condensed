@@ -21,7 +21,7 @@ module Graphics.Win32.GDI.Clip where
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Control.Monad
 import Graphics.Win32.GDI.Types

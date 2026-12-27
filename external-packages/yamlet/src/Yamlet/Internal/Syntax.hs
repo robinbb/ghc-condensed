@@ -48,7 +48,7 @@ module Yamlet.Internal.Syntax
 
 import Data.String (fromString)
 import GHC.Records (getField)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), (||))

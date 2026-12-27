@@ -42,7 +42,7 @@ data IntOfLogPoly4 a = IntOfLogPoly4 { ilp4_k :: !a, ilp4_u :: !a }
 type instance Domain IntOfLogPoly4 a = Floating a
 
 instance Evaluate IntOfLogPoly4 where
-    evaluate (IntOfLogPoly4 k _) x = k + x * exp5Tail (- log x)
+    evaluate (IntOfLogPoly4 k _) x = k + x * exp5Tail (-(log x))
     {-# INLINE evaluate #-}
 
 {-# RULES "exp5Tail/Double" exp5Tail = exp5TailDouble #-}

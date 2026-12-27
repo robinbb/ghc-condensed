@@ -1850,6 +1850,46 @@ components that import it, one kept for `reexported-modules` gets
 build is the measurement: the error stops a component, so a tier run finds
 one site per component and round.
 
+## Negation
+
+LexicalNegation is hard-coded on, and NegativeLiterals went with it
+(2026-12-26, `DELETED-EXTENSIONS.md`): a minus sign with whitespace or an
+opening bracket before it and neither after it is a negation, any other is
+the operator, so `f -x` is `f (-x)`, `(- x)` a section and `x = - 5` a parse
+error. A prefix minus binds tightest, where Haskell 2010 gives it precedence
+6, so a negation or negative literal that begins the left operand of an
+operator above 6 is an error (GHC-88747, in a left section GHC-46878; Note
+[Negation and tighter operators] in GHC.Rename.HsType): write `-(x ^ 2)` or
+`(-x) ^ 2`. `*` and `/` are exempt, by name, but do not hide the minus from
+an operator after them (``-a * b `mod` c``); patterns are not checked.
+statistics' Weibull.hs had the silent change (NaN) at two expressions.
+
+A negative literal calls no `negate`, so `import Prelude (negate)` for `-5`
+alone is an unused import, about 435 files at the removal, `-0` and `-0.0`
+excepted. The value differs where `fromInteger (-n)` is not
+`negate (fromInteger n)`: `Data.Fixed` and clock's `Seconds` round down
+(`-38.001 :: Centi`; no use in the tree or corpus), and a test's own
+`negate` is not seen (dsrun009, rebindable2 to 5). Only running the tests
+found those; no typecheck does. Under the bootstrap compiler stage 0 gets
+`-XLexicalNegation`, which has no guard: a stage-0 module that needs it
+fails at stage 1 only.
+
+`tools/neg-tokens/` reads GHC's own token stream (`scan.rb`, `report.rb`;
+`rewrite.rb` applies the meaning-preserving edits), which a grep cannot
+replace. It needs a `ghc` package that still has the extension, so the
+bootstrap compiler builds it (the command is at its top). A newly fetched
+package needs the scan before its first build.
+
+It cannot see a minus the source does not hold, and the build and the
+testsuite found those: a CPP macro (nucleic2's `#define _NEG_ -`, whose
+`(_NEG_ (e))` became a section; it is `negate` now), and hsc2hs, which
+writes a negative constant as `(-1)`, so an `.hsc` file imported `negate`
+with no minus sign in it (three of unix's). A generated parser is the same
+case: happy's template has a `(-1)`, for which the grammar's header imported
+`negate` (hpc, pretty-show, language-javascript). An unused import is found
+with GHC's tokens too: a text scan took `P.negate` for a use (Data.Text) and
+lost its place at a `--` inside a string (crypton's ECCSpec).
+
 ## Removing an extension
 
 The inventory of sites, from the removals done so far:

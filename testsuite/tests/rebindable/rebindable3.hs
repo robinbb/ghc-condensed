@@ -52,7 +52,7 @@ module Main where
 
         test_fromRational = 31.5;
 
-        test_negate a = - a;
+        test_negate a = -a;
 
         test_fromInteger_pattern a@1 = "1=" ++ (Prelude.show a);
         test_fromInteger_pattern a@(-2) = "(-2)=" ++ (Prelude.show a);

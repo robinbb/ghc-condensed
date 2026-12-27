@@ -5,7 +5,7 @@
 -- ==========================================================--
 
 module FrontierGENERIC2 where
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 import Data.List (drop, length, map, take, (++))
 import Data.Maybe (Maybe(Just))

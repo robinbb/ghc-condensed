@@ -274,7 +274,7 @@ import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
 import Control.Monad (fmap, guard)
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, concat, concatMap, drop, foldl', length, map,
                   maximum, notElem, null, repeat, replicate, sum, take,

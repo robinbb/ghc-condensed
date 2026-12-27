@@ -1,8 +1,5 @@
 extendedliterals02.hs:11:15: error: [GHC-97441]
     Literal 128 is out of the GHC.Internal.Prim.Int8# range -128..127
-    Suggested fix:
-      Perhaps you intended to use the ‘NegativeLiterals’ extension
-      If you are trying to write a large negative literal
 
 extendedliterals02.hs:12:14: error: [GHC-97441]
     Literal -129 is out of the GHC.Internal.Prim.Int8# range -128..127

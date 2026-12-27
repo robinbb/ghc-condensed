@@ -1,7 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import System.IO (IO, print)
 import GHC.Exts
 

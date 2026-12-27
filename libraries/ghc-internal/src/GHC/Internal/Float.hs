@@ -407,7 +407,7 @@ class  (RealFrac a, Floating a) => RealFloat a  where
       |(x <= 0 && y < 0)            ||
        (x <  0 && isNegativeZero y) ||
        (isNegativeZero x && isNegativeZero y)
-                         = -atan2 (-y) x
+                         = -(atan2 (-y) x)
       | y == 0 && (x < 0 || isNegativeZero x)
                           =  pi    -- must be after the previous test on zero y
       | x==0 && y==0      =  y     -- must be after the other double zero tests
@@ -1371,7 +1371,7 @@ fromRat (n :% 0) | n > 0     =  1/0        -- +Infinity
                  | otherwise =  0/0        -- NaN
 
 fromRat (n :% d) | n > 0     = fromRat' (n :% d)
-                 | n < 0     = - fromRat' ((-n) :% d)
+                 | n < 0     = -(fromRat' ((-n) :% d))
                  | otherwise = encodeFloat 0 0             -- Zero
 
 -- Conversion process:

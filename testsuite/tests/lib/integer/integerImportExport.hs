@@ -2,7 +2,7 @@
 
 module Main (main, MBA(..), BA(..), indexByteArray, lengthByteArray, unpackByteArray) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (take, zip)
 import System.IO (print)

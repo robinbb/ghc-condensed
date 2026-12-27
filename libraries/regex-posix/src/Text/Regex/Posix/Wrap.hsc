@@ -99,7 +99,7 @@ module Text.Regex.Posix.Wrap(
 
 import Data.Eq ((==))
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Prelude
   ( Bool(True, False), otherwise

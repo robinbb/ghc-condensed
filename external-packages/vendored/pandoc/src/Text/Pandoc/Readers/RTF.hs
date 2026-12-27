@@ -15,7 +15,7 @@ We target version 1.5 of the RTF spec.
 module Text.Pandoc.Readers.RTF (readRTF) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, any, drop, dropWhile, elem, filter, foldr, length,
                   map, null, reverse, zip, (++))

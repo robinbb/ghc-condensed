@@ -11,7 +11,7 @@
 -- **********************************************************************
 
 module Database(idatabase,rdatabase) where
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Prelude (error)
 import Data.List (drop, dropWhile, elem, length, reverse, takeWhile, words)
 import Data.Tuple (fst, snd)
@@ -62,7 +62,7 @@ isource s =
 intint :: [Char] -> Int
 
 intint (c:x) =
-        if (c == '-') then ( - 1 ) * (stoi x)
+        if (c == '-') then ( -1 ) * (stoi x)
         else if (c=='+') then stoi x
         else stoi (c:x)
 intint _ = error "intint: unexpected argument"
@@ -96,7 +96,7 @@ rsource s =
 realreal :: [Char] -> Float
 
 realreal (c:x) =
-        if (c=='-') then ( - 1.0 ) * ( stor x )
+        if (c=='-') then ( -1.0 ) * ( stor x )
         else if (c=='+') then stor x
         else stor (c:x)
 realreal _ = error "realreal: unexpected argument"

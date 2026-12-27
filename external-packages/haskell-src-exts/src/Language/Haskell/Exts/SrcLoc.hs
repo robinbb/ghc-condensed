@@ -15,7 +15,7 @@
 -----------------------------------------------------------------------------
 module Language.Haskell.Exts.SrcLoc where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -2,7 +2,7 @@
 module Main( main , x, y, a1, aa, iftrue, iffalse) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, lookup, null, (++))
 import Data.Maybe (maybe)

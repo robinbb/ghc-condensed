@@ -3,7 +3,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GHCForeignImportPrim #-}
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Traversable (Traversable(traverse))
 import System.IO (print)

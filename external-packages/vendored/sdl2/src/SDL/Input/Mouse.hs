@@ -40,7 +40,7 @@ module SDL.Input.Mouse
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, length, map, unzip)
 import Data.Char (Char)

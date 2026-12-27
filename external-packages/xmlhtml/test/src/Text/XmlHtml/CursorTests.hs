@@ -4,7 +4,7 @@ module Text.XmlHtml.CursorTests (cursorTests) where
 
 import Control.Monad ((>>), (>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 
 import Data.List (all, map)

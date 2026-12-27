@@ -33,7 +33,7 @@ module HsLua.Marshalling.Push
   ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (length)
 import Data.Maybe (Maybe(Nothing))

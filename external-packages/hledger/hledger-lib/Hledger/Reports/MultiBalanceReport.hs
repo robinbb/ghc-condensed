@@ -424,7 +424,7 @@ generatePeriodicReport makeRow treeAmt flatAmt ropts colspans acct =
 buildReportRows :: forall b c.
                 (ReportOpts -> (BalanceData -> MixedAmount) -> DisplayName -> Account b -> PeriodicReportRow DisplayName c)
                 -> ReportOpts -> Account b -> [PeriodicReportRow DisplayName c]
-buildReportRows makeRow ropts = mkRows True (-drop_ ropts) 0
+buildReportRows makeRow ropts = mkRows True (-(drop_ ropts)) 0
   where
     -- Build the row for an account at a given depth with some number of boring parents
     mkRows :: Bool -> Int -> Int -> Account b -> [PeriodicReportRow DisplayName c]

@@ -7,7 +7,7 @@
 
 module ShouldSucceed where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Int (Int)
 import Prelude (error)

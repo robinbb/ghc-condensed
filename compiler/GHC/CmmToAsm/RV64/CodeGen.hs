@@ -1092,7 +1092,7 @@ getRegister' config plat expr =
       pprPanic "getRegister' (variadic CmmMachOp): " (pdoc plat expr)
   where
     isNbitEncodeable' :: Int -> Integer -> Bool
-    isNbitEncodeable' n i = let shift'' = n - 1 in (-1 `shiftL` shift'') <= i && i < (1 `shiftL` shift'')
+    isNbitEncodeable' n i = let shift'' = n - 1 in (-(1 `shiftL` shift'')) <= i && i < (1 `shiftL` shift'')
     -- N.B. MUL does not set the overflow flag.
     -- Return 0 when the operation cannot overflow, /= 0 otherwise
     do_mul_may_oflo :: Width -> CmmExpr -> CmmExpr -> NatM Register

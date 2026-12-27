@@ -58,7 +58,7 @@ import qualified Properties.ByteStringLazyChar8 as PropBL8
 prop_unsafeIndexBB xs =
   not (null xs) ==>
     forAll indices $ \i -> (xs !! i) == P.pack xs `P.unsafeIndex` i
-  where indices = choose (0, length xs -1)
+  where indices = choose (0, length xs - 1)
 
 prop_bijectionBB  (Char8 c) = (P.w2c . P.c2w) c == id c
 prop_bijectionBB'        w  = (P.c2w . P.w2c) w == id w

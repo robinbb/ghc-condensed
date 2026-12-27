@@ -458,7 +458,7 @@ lookupGT !x t = case t of
     go def (Tip kx bm) | prefixOf x < kx = Just $ kx + lowestBitSet bm
                        | prefixOf x == kx && maskGT /= 0 = Just $ kx + lowestBitSet maskGT
                        | otherwise = unsafeFindMin def
-                       where maskGT = (- ((bitmapOf x) `shiftLL` 1)) .&. bm
+                       where maskGT = (-((bitmapOf x) `shiftLL` 1)) .&. bm
     go def Nil = unsafeFindMin def
 
 
@@ -502,7 +502,7 @@ lookupGE !x t = case t of
     go def (Tip kx bm) | prefixOf x < kx = Just $ kx + lowestBitSet bm
                        | prefixOf x == kx && maskGE /= 0 = Just $ kx + lowestBitSet maskGE
                        | otherwise = unsafeFindMin def
-                       where maskGE = (- (bitmapOf x)) .&. bm
+                       where maskGE = (-(bitmapOf x)) .&. bm
     go def Nil = unsafeFindMin def
 
 
@@ -1476,7 +1476,7 @@ fromRange (lx,rx)
     -- Expected: p0 is lx where one 0-bit is flipped to 1 and all bits lower than that are 0.
     --           p0 can be 0 (pretend that bit WORD_SIZE is flipped to 1).
     goL :: Int -> IntSet
-    goL !p0 = go (Tip lp (- bitmapOf lx)) (lp + lbm prefixBitMask)
+    goL !p0 = go (Tip lp (-(bitmapOf lx))) (lp + lbm prefixBitMask)
       where
         go !l p | p == p0 = l
         go l p =

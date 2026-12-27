@@ -4,7 +4,7 @@
 
 module Network.Socket.Syscall where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Right))
 import Data.Bool (Bool(False, True), (&&))

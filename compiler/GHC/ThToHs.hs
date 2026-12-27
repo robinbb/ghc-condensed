@@ -1441,7 +1441,7 @@ cvtp :: TH.Pat -> CvtM (Hs.Pat GhcPs)
 cvtp (TH.LitP l)
   | overloadedLit l    = do { l' <- cvtOverLit l
                             ; l'' <- returnLA l'
-                            ; return (mkNPat l'' Nothing noAnn) }
+                            ; return (mkNPat l'') }
                                   -- Not right for negative patterns;
                                   -- need to think about that!
   | otherwise          = do { l' <- cvtLit l; return $ Hs.LitPat noExtField l' }

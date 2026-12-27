@@ -20,7 +20,7 @@ module Yamlet.Internal.Parser
 
 import Data.String (fromString)
 import GHC.Records (getField)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, any, concatMap, dropWhile, elem, filter, foldl,
                   foldr, iterate, map, null, or, replicate, reverse, sum,

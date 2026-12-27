@@ -9,7 +9,7 @@ Tests for bindings to primary API functions.
 module Lua.PrimaryTests (tests) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (uncurry)
 import Data.Bool (Bool, (&&))

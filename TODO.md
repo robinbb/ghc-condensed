@@ -56,12 +56,6 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   operator against a name (`a#b`) changes meaning. happy writes its
   pragma into every parser (`dropRemovedPragmas` and the corpus happy-lib
   copies). Measure the adjacent-`#` sites with the token stream first.
-- `LexicalNegation` and `NegativeLiterals`: under Haskell 2010 `f -1` is
-  `f - 1`, a classic silent bug; LexicalNegation on makes `-x` without a
-  space a prefix negation and `(- x)` a section, and NegativeLiterals goes
-  with it, subsumed. Every `x -1` without a space changes meaning: count
-  those with the token stream (the operator-whitespace tool of 2026-12-01)
-  before deciding.
 
 The COMPLETE pragma, step 2 (2026-12-24): step 1 made the checker see
 through transparent pattern synonyms, extension A let a transparent synonym
@@ -116,6 +110,10 @@ extensions B and C, under which no match needs them.
 
 ## Done
 
+- `LexicalNegation` and `NegativeLiterals` (2026-12-26), hard-coded on: `-x`
+  is a negation, `(- x)` a section, `-5` one literal that calls no `negate`,
+  and a negation before an operator tighter than 6 other than `*` and `/` is
+  an error, where Haskell 2010 gives another value (`-x ^ 2`).
 - A `COMPLETE` pragma whose only view of a function's results leaves some
   unmatched is a false pragma, an error (2026-12-26): master had believed
   `{-# COMPLETE Small #-}` alone, and the match failed at run time.

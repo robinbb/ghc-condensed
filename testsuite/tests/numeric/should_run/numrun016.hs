@@ -1,7 +1,7 @@
 -- test for trac #8532
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (IO, print)
 import Prelude (Double, Float, Floating(acosh))

@@ -22,7 +22,7 @@ module Data.ByteString.Base64.Internal.W16.Loop
 ) where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Either (Either(Left, Right))

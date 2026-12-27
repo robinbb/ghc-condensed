@@ -1,57 +1,68 @@
 .. _lexical-negation:
+.. _negative-literals:
 
-Lexical negation
-----------------
+Negation and subtraction
+------------------------
 
-.. extension:: LexicalNegation
-    :shortdesc: Use whitespace to determine whether the minus sign stands for
-                negation or subtraction.
+Whether a minus sign stands for negation or for subtraction is decided during
+lexical analysis, by the whitespace around it. A minus sign that is preceded
+by whitespace or an opening bracket and followed by neither is *prefix* and
+stands for negation; every other minus sign is an ordinary infix operator.
+This was the extension ``LexicalNegation``, which no longer exists, since the
+behaviour is always on, and neither does ``NegativeLiterals``, which it
+subsumes.
 
-    :since: 9.0.1
+* In ``f -x``, the ``-x`` is the negation of ``x``, for any syntactically
+  atomic expression ``x`` (a variable, a literal or a parenthesised
+  expression), so ``f -x`` means ``f (-x)``. ``f - x`` and ``f-x`` are
+  subtractions.
 
-    Detect if the minus sign stands for negation during lexical analysis by
-    checking for the surrounding whitespace.
+* ``(- x)`` is the right operator section of subtraction, as ``(% x)`` is for
+  any other operator ``(%)``, and ``(-x)`` is the negation of ``x``. The two
+  often have different types, so to mistake one for the other is likely to be
+  a type error.
 
-In Haskell 2010, the minus sign stands for negation when it has no left-hand
-side. Consider ``x = - 5`` and ``y = 2 - 5``. In ``x``, there's no expression
-between the ``=`` and ``-``, so the minus stands for negation, whereas in
-``y``, there's ``2`` to the left of the minus, therefore it stands for
-subtraction.
+* A minus sign with whitespace after it and nothing to its left, as in
+  ``x = - 5``, is a parse error.
 
-This leads to certain syntactic anomalies:
+* The prefix ``-`` binds tighter than any infix operator: ``-a % b`` is
+  ``(-a) % b`` whatever the fixity of ``%``.
 
-* ``(% x)`` is an operator section for any operator ``(%)`` except for ``(-)``.
-  ``(- x)`` is negated ``x`` rather than the right operator section of
-  subtraction. Consequently, it is impossible to write such a section, and
-  users are advised to write ``(subtract x)`` instead.
+Haskell 2010 differs in each of these: it reads ``f -x`` as ``f - x``,
+``(- x)`` as the negation of ``x``, ``- 5`` as a negation, and gives the
+prefix minus the precedence of subtraction, 6.
 
-* Negative numbers must be parenthesized when they appear in function argument
-  position. ``f (-5)`` is correct, whereas ``f -5`` is parsed as ``(-) f 5``.
+Tighter operators
+~~~~~~~~~~~~~~~~~
 
-The latter issue is partly mitigated by :extension:`NegativeLiterals`. When it
-is enabled, ``-5`` is parsed as negative 5 regardless of context, so ``f
--5`` works as expected. However, it only applies to literals, so ``f -x`` or
-``f -(a*2)`` are still parsed as subtraction.
+The last difference would change the value of an expression silently:
+``-x ^ 2`` is ``-(x ^ 2)`` in Haskell 2010 and would be ``(-x) ^ 2`` here. A
+negation that begins the left operand of an operator with a precedence above
+6 is therefore an error, unless the parentheses say which is meant: ::
 
-With :extension:`LexicalNegation`, both anomalies are resolved:
+    f x   = -x ^ 2           -- error; write -(x ^ 2) or (-x) ^ 2
+    g x y = -x `div` y       -- error; the two readings round differently
+    h x   = (-x ^)           -- error, in a section too
 
-* ``(% x)`` is an operator section for any operator ``(%)``, no exceptions, as
-  long as there's whitespace between ``%`` and ``x``.
+``*`` and ``/`` are exempt, since negating a factor negates the product:
+``-x * y`` and ``-x / y`` are accepted and mean ``(-x) * y`` and
+``(-x) / y``. They do not hide the minus from an operator after them:
+``-x * y `mod` z`` is an error, while ``-x * y ^ 2``, in which ``^`` applies
+to ``y`` alone, is not. The operators are recognised by name, and a pattern
+is not checked.
 
-* In ``f -x``, the ``-x`` is parsed as the negation of ``x`` for any
-  syntactically atomic expression ``x`` (variable, literal, or parenthesized
-  expression).
+Negative literals
+~~~~~~~~~~~~~~~~~
 
-* The prefix ``-`` binds tighter than any infix operator. ``-a % b`` is parsed
-  as ``(-a) % b`` regardless of the fixity of ``%``.
+A numeric literal with a prefix minus is a single token and is desugared
+without ``negate``: ``-123`` stands for ``fromInteger (-123)``, not for
+``negate (fromInteger 123)``. The two can differ where the positive and the
+negative range of a type do: in 8-bit arithmetic -128 is representable and
++128 is not. They also differ for a type whose ``fromRational`` rounds down:
+``-38.001 :: Centi`` is ``-38.01``, and ``-38.00`` in Haskell 2010.
 
-This means that ``(- x)`` is the right operator section of subtraction, whereas
-``(-x)`` is the negation of ``x``. Note that these expressions will often have
-different types (``(- x)`` might have type ``Int -> Int`` while ``(-x)`` will
-have type ``Int``), and so users mistaking one for the other will likely get a
-compile error.
+A module that uses :ref:`its own numeric functions <rebindable-syntax>`
+needs no ``negate`` in scope for a negative literal.
 
-Under :extension:`LexicalNegation`, negated literals are desugared without
-``negate``. That is, ``-123`` stands for ``fromInteger (-123)`` rather than
-``negate (fromInteger 123)``. This makes :extension:`LexicalNegation` a valid
-replacement for :extension:`NegativeLiterals`.
+A negative zero is the exception: ``-0.0`` is ``negate (fromRational 0.0)``,
+since a ``Rational`` has no negative zero.

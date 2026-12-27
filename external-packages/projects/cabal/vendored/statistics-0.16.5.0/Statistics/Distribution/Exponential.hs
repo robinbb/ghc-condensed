@@ -114,7 +114,7 @@ instance D.ContGen ExponentialDistribution where
 
 cumulative :: ExponentialDistribution -> Double -> Double
 cumulative (ED l) x | x <= 0    = 0
-                    | otherwise = - expm1 (-l * x)
+                    | otherwise = -(expm1 (-l * x))
 
 complCumulative :: ExponentialDistribution -> Double -> Double
 complCumulative (ED l) x | x <= 0    = 1
@@ -123,14 +123,14 @@ complCumulative (ED l) x | x <= 0    = 1
 
 quantile :: ExponentialDistribution -> Double -> Double
 quantile (ED l) p
-  | p >= 0 && p <= 1 = - log1p(-p) / l
+  | p >= 0 && p <= 1 = -(log1p(-p)) / l
   | otherwise        =
     error $ "Statistics.Distribution.Exponential.quantile: p must be in [0,1] range. Got: "++show p
 
 complQuantile :: ExponentialDistribution -> Double -> Double
 complQuantile (ED l) p
   | p == 0          = 0
-  | p >= 0 && p < 1 = -log p / l
+  | p >= 0 && p < 1 = -(log p) / l
   | otherwise       =
     error $ "Statistics.Distribution.Exponential.quantile: p must be in [0,1] range. Got: "++show p
 

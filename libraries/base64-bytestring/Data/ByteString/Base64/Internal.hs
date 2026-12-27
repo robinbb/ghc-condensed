@@ -26,7 +26,7 @@ module Data.ByteString.Base64.Internal
   ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, (++))
 import Data.Either (Either(Left, Right))

@@ -145,7 +145,7 @@ isSpacy _    = False
 backupSourcePos :: Monad m => Int -> Parser m ()
 backupSourcePos n = do
   pos <- P.getPosition
-  P.setPosition $ P.incSourceColumn pos (- n)
+  P.setPosition $ P.incSourceColumn pos (-n)
 
 pEscape :: (TemplateTarget a, Monad m) => Parser m (Template a)
 pEscape = Literal "$" <$ P.try (P.string "$$" <* backupSourcePos 1)

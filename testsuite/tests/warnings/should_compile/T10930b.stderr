@@ -1,15 +1,15 @@
 
-T10930b.hs:8:6: error: [GHC-97441]
+T10930b.hs:7:6: error: [GHC-97441]
     Literal -10 is negative but Natural only supports positive numbers
 
-T10930b.hs:8:13: error: [GHC-97441]
+T10930b.hs:7:13: error: [GHC-97441]
     Literal -3 is negative but Natural only supports positive numbers
 
-T10930b.hs:9:5: error: [GHC-10190]
+T10930b.hs:8:5: error: [GHC-10190]
     Enumeration is empty
 
-T10930b.hs:9:6: error: [GHC-97441]
+T10930b.hs:8:6: error: [GHC-97441]
     Literal -3 is negative but Natural only supports positive numbers
 
-T10930b.hs:9:12: error: [GHC-97441]
+T10930b.hs:8:12: error: [GHC-97441]
     Literal -10 is negative but Natural only supports positive numbers

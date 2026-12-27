@@ -3,7 +3,7 @@ module Test.LocalTime.Time (
 ) where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (concat, concatMap, unlines, (++))
 import Data.Function (($), (.))

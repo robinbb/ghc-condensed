@@ -81,6 +81,11 @@ packages:
     enclosing signature where theirs mention its type variables.
     Later hunk: a binding that shadows another is an error in this compiler
     and -Wno-name-shadowing is gone with the flag, so 2 files drop it.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; 1 module drops an
+    unused import of negate; the cabal, libtests, purescript copies carry
+    the same edit.
 
 - name: algebraic-graphs
   version: '0.8'
@@ -526,6 +531,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 8 modules rename their inner bindings; the cabal, libtests,
     purescript copies carry the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the cabal, libtests, purescript
+    copies carry the same edit.
 
 - name: comonad
   version: 5.0.10
@@ -695,6 +704,10 @@ packages:
     Later hunk: a redundant match is an error in this compiler, whose
     checker sees that Nil and Cons, both views through toList, cover
     DList, so the test of the synonyms loses its catch-all.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; the cabal, libtests,
+    purescript copies carry the same edit.
 - name: enclosed-exceptions
   version: 1.0.3
   tier: 1
@@ -761,6 +774,9 @@ packages:
     declarations (and the import it alone used).
     Later hunk: a binding that shadows another is an error in this compiler,
     so 7 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: fgl
   version: 5.8.3.1
   tier: 1
@@ -778,6 +794,9 @@ packages:
     compiler's base has no head, tail, init or last, so their uses are
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: file-embed
   version: 0.0.16.0
   tier: 1
@@ -888,6 +907,10 @@ packages:
     projects/*/vendored/).
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the libtests copy carries the
+    same edit.
 - name: generic-lens
   version: 2.3.0.0
   tier: 1
@@ -1177,6 +1200,10 @@ packages:
     PureScript's 2.0.2 copy carries the pruning, the directive, regenerated
     frontend parsers and the deletion, and its default %lexer error handler
     binds no unused names.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate; the cabal, libtests copies carry
+    the same edit.
 
 - name: haskeline-tests
   version: 0.8.4.1
@@ -1278,6 +1305,9 @@ packages:
     Later hunk: happy writes only what a parser uses now (see happy-lib), so
     InternalParser.ly loses its dead iS and the imports nothing uses (Asst,
     Language.Haskell.Exts.Fixity, (<=<), (<$>)).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: haskell-src-meta
   version: 0.8.16
   tier: 1
@@ -1338,6 +1368,11 @@ packages:
     mapping.
     Later hunk: ImplicitParams is no longer a template-haskell Extension
     constructor, so it maps to Nothing.
+    Later hunk: nor are `LexicalNegation` and `NegativeLiterals`, so
+    Extensions.hs drops their two mappings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate.
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -1494,6 +1529,9 @@ packages:
     flag, so 1 file drops it.
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: hslua-core
   version: 2.3.2.1
   tier: 1
@@ -1520,6 +1558,9 @@ packages:
     flag, so 1 file drops it.
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: hslua-marshalling
   version: 2.3.2
   tier: 1
@@ -1543,6 +1584,9 @@ packages:
     flag, so 1 file drops it.
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: hslua-objectorientation
   version: 2.5.0
   tier: 1
@@ -1771,6 +1815,10 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the libtests copy carries
     the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the libtests copy carries the
+    same edit.
 - name: indexed-traversable
   version: 0.1.5
   tier: 1
@@ -1961,6 +2009,9 @@ packages:
     _ImplicitParamT, _ImplicitParamVarE and _ImplicitParamBindD prisms (no
     corpus package uses them) and the typeVarsEx and substType cases; the
     purescript copy carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 
 - name: lifted-async
   version: 0.11.0
@@ -2070,6 +2121,9 @@ packages:
     flag, so 1 file drops it.
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 5
+    modules drop unused imports of negate.
 - name: megaparsec
   version: 9.8.3
   tier: 1
@@ -2171,6 +2225,9 @@ packages:
     gives its where-bound month and year adjustment the type (Month, Int): the
     pattern-bound pair generalised into ambiguity without the monomorphism restriction,
     which this compiler no longer has
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so.
 - name: OneTuple
   version: 0.4.3
   tier: 1
@@ -2238,6 +2295,10 @@ packages:
     (>>) deleted, its body moved into pure or (*>) where that was defined
     through it, or Applicative derived beside a derived Monad; the cabal,
     libtests, purescript copies carry the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the cabal, libtests, purescript
+    copies carry the same edit.
 - name: os-string-tests
   version: 2.0.8
   tier: 1
@@ -2324,6 +2385,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the cabal copy carries the same
     edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the cabal copy carries the same
+    edit.
 
 - name: pretty-tests
   version: 1.1.3.6
@@ -2407,6 +2472,10 @@ packages:
     takes an Int would otherwise convert an Int to itself, an error, and the
     module imports Num; the cabal, libtests, purescript copies carry the
     same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate; the cabal, libtests, purescript
+    copies carry the same edit.
 - name: process-tests
   version: 1.6.30.0
   tier: 1
@@ -2496,6 +2565,11 @@ packages:
     which this compiler's checker sees through, so their three COMPLETE
     pragmas are gone; the cabal, libtests and purescript copies carry the same
     edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; 1 module drops an
+    unused import of negate; the cabal, libtests, purescript copies carry
+    the same edit.
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -2621,6 +2695,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings; the cabal, purescript copies
     carry the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the cabal, purescript copies
+    carry the same edit.
 - name: safe
   version: 0.3.21
   tier: 1
@@ -2671,6 +2749,10 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
+    purescript copies carry the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; the cabal, libtests,
     purescript copies carry the same edit.
 - name: semaphore-compat-tests
   version: 2.0.1
@@ -2744,6 +2826,9 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 2
     modules lose their fromIntegral, realToFrac, toInteger or toRational
     calls at one type.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: shake
   version: 0.19.9
   tier: 1
@@ -2844,6 +2929,9 @@ packages:
     on the enclosing signature where theirs mention its type variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 76 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate.
 
 - name: shakespeare
   version: 2.2.0
@@ -2997,6 +3085,9 @@ packages:
     Later hunk: the token synonyms of ShellCheck.AST are transparent pattern
     synonyms, which this compiler's checker sees through, so their COMPLETE
     pragma is gone.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate.
 
 - name: shelly
   version: 1.12.1.1
@@ -3130,6 +3221,9 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 10 modules rename their inner bindings; the purescript copy carries
     the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 
 - name: system-filepath
   version: 0.4.14.1
@@ -3986,6 +4080,10 @@ packages:
     the function, which alex's test suite compiles with -Werror: the
     template (data/AlexWrappers.hs) names it `token'`; the purescript copy
     carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the purescript copy carries the
+    same edit.
 
 - name: ap-normalize
   version: 0.1.0.1
@@ -4207,6 +4305,10 @@ packages:
     sdist: base64-2.1
   note: no tag for 2.1 in https://github.com/emilypi/base64.git
   tests: false
+  patched: >-
+    A minus sign before an operand and after a space is a negation in this
+    compiler, and a negative literal calls no negate, so 1 module drops an
+    unused import of negate.
 - name: basement
   version: 0.0.16
   tier: 2
@@ -4268,6 +4370,10 @@ packages:
     given ever supplied, so its stack was always empty; with no implicit
     parameters it passes emptyCallStack, the same value; the purescript copy
     carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    file loses its LexicalNegation or NegativeLiterals pragma; the
+    purescript copy carries the same edit.
 
 - name: bimap
   version: 0.5.0
@@ -4314,6 +4420,10 @@ packages:
     the where-bound words of its counting loops the type Word, since they generalised
     into Bits ambiguity without the monomorphism restriction, which this compiler
     no longer has
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; the cabal, libtests,
+    purescript copies carry the same edit.
 - name: brick
   version: '3.0'
   tier: 2
@@ -4346,6 +4456,9 @@ packages:
     the enclosing signature where theirs mention its type variables.
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 3
+    modules drop unused imports of negate.
 
 - name: bsb-http-chunked
   version: 0.0.0.4
@@ -4729,6 +4842,10 @@ packages:
     guards (it keys an expression by the representatives of its variables),
     so the second, redundant copy is gone; the purescript copy carries the
     same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate; the purescript copy carries the
+    same edit.
 - name: cereal
   version: 0.5.8.3
   tier: 2
@@ -4751,6 +4868,10 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type; the libtests copy carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; the libtests copy
+    carries the same edit.
 - name: cgi
   version: 3001.5.2.0
   tier: 2
@@ -4788,6 +4909,9 @@ packages:
     are used at more than one type, or passed where a polymorphic argument
     is expected, take signatures, with a forall on the enclosing signature
     where theirs mention its type variables.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate.
 - name: clientsession
   version: 0.9.3.0
   tier: 2
@@ -4861,6 +4985,9 @@ packages:
     where theirs mention its type variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 17 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 
 - name: commonmark
   version: 0.3.1
@@ -4893,6 +5020,9 @@ packages:
     declarations (and the import it alone used).
     Later hunk: the cabal file loses -Wunused-packages, a flag this compiler
     lacks (an unused package is an error with no flag).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: commonmark-extensions
   version: 0.2.7.3
   tier: 2
@@ -5007,6 +5137,10 @@ packages:
     Later hunk: a Monoid instance's mappend other than (<>) is an error in
     this compiler, so 1 module deletes its mappend definitions, the
     Semigroup instance's (<>) being the same operation.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the purescript copy carries the
+    same edit.
 - name: conduit-extra
   version: 1.3.8
   tier: 1
@@ -5047,6 +5181,10 @@ packages:
     the same edit.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the purescript copy carries the
+    same edit.
 - name: config-ini
   version: 0.2.7.0
   tier: 2
@@ -5164,6 +5302,9 @@ packages:
     identity, an error here, is dropped.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 5 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 
 - name: crypto-pubkey-types
   version: 0.4.3
@@ -5255,6 +5396,9 @@ packages:
     Later hunk: the library's cc-options say -std=gnu11 for upstream's
     gnu99, since Cabal 3.18 passes cc-options to every GHC invocation and
     the RTS headers in the C stubs of the capi imports require C11.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 12
+    modules drop unused imports of negate.
 
 - name: crypton-asn1-encoding
   version: 0.10.0
@@ -5371,6 +5515,9 @@ packages:
     on the enclosing signature where theirs mention its type variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: crypton-x509-store
   version: 1.10.0
   tier: 2
@@ -5464,6 +5611,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 3 modules rename their inner bindings; the purescript copy carries
     the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate; the purescript copy carries the
+    same edit.
 
 - name: css-text
   version: 0.1.3.0
@@ -5627,6 +5778,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so.
 - name: easy-file
   version: 0.2.6
   tier: 2
@@ -5745,6 +5899,9 @@ packages:
     System.IO.Encoding takes the encoding as its first argument where it took
     ?enc, the module documentation shows the new form and the test suite passes
     it.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -5781,6 +5938,10 @@ packages:
     sdist: erf-2.0.0.0
   note: no source repository listed
   tests: false
+  patched: >-
+    A minus sign before an operand and after a space is a negation in this
+    compiler, and a negative literal calls no negate, so 1 module spells its
+    negations and subtractions so.
 - name: extensible-exceptions
   version: 0.1.1.4
   tier: 2
@@ -5812,6 +5973,10 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type; the purescript copy carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the purescript copy carries the
+    same edit.
 - name: fastcgi
   version: 3001.0.2.5
   tier: 2
@@ -6055,6 +6220,10 @@ packages:
     Later hunk: the `pattern` namespace specifier of an import or export
     list is a parse error in this compiler, so 22 such items in 2 modules
     say `data` instead; the purescript copy carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; the purescript copy
+    carries the same edit.
 - name: happstack-fastcgi
   version: 0.1.5
   tier: 2
@@ -6294,6 +6463,9 @@ packages:
     variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 5 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 5
+    modules drop unused imports of negate.
 
 - name: hledger-flow
   version: 0.18.0
@@ -6342,6 +6514,9 @@ packages:
     flags go with the category.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 5 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 4
+    modules drop unused imports of negate.
 - name: hledger-interest
   version: 1.6.7
   tier: 2
@@ -6359,6 +6534,9 @@ packages:
     has no head, tail, init or last, so their uses are written with
     Data.List.NonEmpty through nonEmpty, the error written out, and the
     flags go with the category.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: hledger-lib
   version: 1.52.4
   tier: 2
@@ -6411,6 +6589,10 @@ packages:
     so 5 modules rename their inner bindings.
     Later hunk: encoding's System.IO.Encoding takes the encoding as an argument
     (see encoding), so Hledger.Utils.IO passes it to hGetContents.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; 6 modules drop unused
+    imports of negate.
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -6463,6 +6645,9 @@ packages:
     -Wno-unused-do-bind, a flag this compiler lacks.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 4
+    modules drop unused imports of negate.
 - name: hledger-web
   version: 1.52.4
   tier: 2
@@ -6731,6 +6916,9 @@ packages:
     at one type.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 4
+    modules drop unused imports of negate.
 - name: html-conduit
   version: 1.3.2.2
   tier: 2
@@ -6815,6 +7003,9 @@ packages:
     variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 7 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: http-client-tls
   version: 0.4.0
   tier: 2
@@ -6958,6 +7149,9 @@ packages:
   tests: true
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the test-suite 'spec' loses appar, network, which no module of it imports
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: ipynb
   version: '0.2'
   tier: 2
@@ -7101,6 +7295,10 @@ packages:
     identity, an error here, is dropped too.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules spell their negations and subtractions so; 6 modules drop unused
+    imports of negate.
 - name: libyaml
   version: 0.1.4
   tier: 1
@@ -7162,6 +7360,9 @@ packages:
     also makes the instances safe-overlap ones, which the tier runs check).
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 8 modules have wildcards for theirs.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules spell their negations and subtractions so.
 
 - name: lpeg
   version: 1.1.0.1
@@ -7263,6 +7464,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings; the cabal, libtests copies
     carry the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules spell their negations and subtractions so; 2 modules drop unused
+    imports of negate; the cabal, libtests copies carry the same edit.
 
 - name: memory
   version: 0.18.0
@@ -7290,6 +7495,10 @@ packages:
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the purescript copy carries the
+    same edit.
 
 - name: microlens
   version: 0.5.0.0
@@ -7428,6 +7637,9 @@ packages:
     export lists.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 8 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 7
+    modules drop unused imports of negate.
 
 - name: mmorph
   version: 1.2.2
@@ -7537,6 +7749,9 @@ packages:
     it no longer needs go and its two list pattern bindings of the Replacing
     tests, which can fail, become one binding per name; the purescript copy
     carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: mtl-compat
   version: 0.2.2
   tier: 2
@@ -7575,6 +7790,10 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests copies
     carry the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; the cabal, libtests
+    copies carry the same edit.
 - name: network-byte-order
   version: 0.1.9
   tier: 2
@@ -7727,6 +7946,10 @@ packages:
     this compiler's checker now identifies the guards (it keys an
     expression by the representatives of its variables) and reports their
     right-hand sides inaccessible, so the dead clauses are gone.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; 16 modules drop unused
+    imports of negate.
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -8036,6 +8259,9 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: tests/Data/PSQ/Class.hs
     writes Type for * in the kinds of the PSQ class, since StarIsType is off
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: quote-quot
   version: 0.2.2.0
   tier: 2
@@ -8046,6 +8272,10 @@ packages:
     sdist: quote-quot-0.2.2.0
   note: no tag for 0.2.2.0 in https://github.com/Bodigrim/quote-quot.git
   tests: false
+  patched: >-
+    A minus sign before an operand and after a space is a negation in this
+    compiler, and a negative literal calls no negate, so 1 file loses its
+    LexicalNegation or NegativeLiterals pragma.
 - name: ram
   version: 0.22.1
   tier: 2
@@ -8257,6 +8487,9 @@ packages:
     since each SYS format is the LSB or MSB one of the host byte order, so
     an earlier clause always matches, and this compiler, which sees through
     a pattern synonym of a literal, rejects a redundant clause.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 5
+    modules drop unused imports of negate.
 - name: serialise
   version: 0.2.6.1
   tier: 2
@@ -8377,6 +8610,9 @@ packages:
     (MonoLocalBinds is hard-coded on), so the `fromIntegral` of
     Data.Digest.Pure.SHA that a now-monomorphic local makes an identity, an
     error here, is dropped.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: show-combinators
   version: 0.2.0.0
   tier: 2
@@ -8407,6 +8643,10 @@ packages:
     git: https://github.com/kazu-yamamoto/simple-sendfile.git
     tag: v0.2.33
   tests: false
+  patched: >-
+    A minus sign before an operand and after a space is a negation in this
+    compiler, and a negative literal calls no negate, so 1 module drops an
+    unused import of negate.
 - name: singleton-bool
   version: 0.1.8
   tier: 2
@@ -8473,6 +8713,10 @@ packages:
     lacks (an unused package is an error with no flag).
     Later hunk: RE is a transparent pattern synonym, which this compiler's
     checker sees through, so its COMPLETE pragma is gone.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module spells its negations and subtractions so; 1 module drops an
+    unused import of negate.
 - name: skylighting-format-ansi
   version: '0.1'
   tier: 2
@@ -8566,6 +8810,10 @@ packages:
     Later hunk: Some (Data.Some.Newtype) is a transparent pattern synonym,
     which this compiler's checker sees through, so its COMPLETE pragma is
     gone; the cabal copy carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the cabal copy carries the same
+    edit.
 - name: sop-core
   version: 0.5.0.2
   tier: 2
@@ -8653,6 +8901,10 @@ packages:
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
     the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate; the purescript copy carries the
+    same edit.
 
 - name: stringsearch
   version: 0.3.6.6
@@ -8675,6 +8927,10 @@ packages:
     Later hunk: a SPECIALISE pragma with several signatures is an error in
     this compiler, so Internal/KnuthMorrisPratt.hs gives matcher one pragma
     per signature; the purescript copy carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate; the purescript copy carries the
+    same edit.
 - name: tabular
   version: 0.2.2.8
   tier: 2
@@ -8776,6 +9032,9 @@ packages:
     compiler, so 38 such statements in 2 modules discard the result
     explicitly, 38 bound to a wildcard (_ <- e), the imports adjusted; the
     cabal file loses -Wno-unused-do-bind, a flag this compiler lacks.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 5
+    modules drop unused imports of negate.
 - name: text-ansi
   version: 0.3.0.1
   tier: 2
@@ -8928,6 +9187,9 @@ packages:
     where theirs mention its type variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: timeit
   version: '2.0'
   tier: 2
@@ -8980,6 +9242,9 @@ packages:
     mention its type variables.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 3 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: toml-parser
   version: 2.0.2.0
   tier: 2
@@ -9003,6 +9268,9 @@ packages:
     Later hunk: happy writes only what a parser uses now (see happy-lib), so
     Parser.y imports pure alone from Applicative and the Located constructor
     without locThing.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate.
 - name: typst
   version: 0.12.1
   tier: 2
@@ -9034,6 +9302,9 @@ packages:
     Typst.Module.Standard that are used at more than one type, or passed
     where a polymorphic argument is expected, take signatures, with a forall
     on the enclosing signature where theirs mention its type variables.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate.
 - name: typst-symbols
   version: '0.3'
   tier: 2
@@ -9088,6 +9359,9 @@ packages:
     -Wno-unrecognised-pragmas, a flag this compiler lacks; ucd2haskell no
     longer writes that flag into the modules it generates
     (exe/UCD2Haskell/Modules/Properties.hs).
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: unicode-transforms
   version: 0.4.0.1
   tier: 2
@@ -9376,6 +9650,10 @@ packages:
     sdist: wai-logger-2.5.1
   note: no tag for 2.5.1 in https://github.com/kazu-yamamoto/logger.git
   tests: true
+  patched: >-
+    A minus sign before an operand and after a space is a negation in this
+    compiler, and a negative literal calls no negate, so 1 module drops an
+    unused import of negate.
 - name: warp
   version: 3.5.0
   tier: 2
@@ -9399,6 +9677,9 @@ packages:
     (MonoLocalBinds is hard-coded on), so the `fromIntegral` of
     Network.Wai.Handler.Warp.PackInt that a now-monomorphic local makes an
     identity, an error here, is dropped.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: web-routes
   version: 0.27.16
   tier: 2
@@ -9601,6 +9882,9 @@ packages:
     compiler lacks.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: xss-sanitize
   version: 0.3.7.2
   tier: 2
@@ -9654,6 +9938,9 @@ packages:
     Later hunk: OK#, Fail#, Err#, ScalarContent and Comment are transparent
     pattern synonyms, which this compiler's checker sees through, so the three
     COMPLETE pragmas that name them are gone.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 2
+    modules drop unused imports of negate.
 - name: yamlet-aeson
   version: 1.0.0.1
   tier: 2
@@ -9667,6 +9954,9 @@ packages:
   patched: >-
     A binding that shadows another is an error in this compiler and
     -Wno-name-shadowing is gone with the flag, so 1 file drops it.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: yesod
   version: 1.6.2.3
   tier: 2
@@ -9719,6 +10009,9 @@ packages:
     test/YesodCoreTest/ParameterizedSite/PolyShow.hs goes.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 1 module has a wildcard for its.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 
 - name: yesod-form
   version: 1.7.11
@@ -9784,6 +10077,9 @@ packages:
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: aws
   version: 0.25.3
   tier: 3
@@ -9936,6 +10232,9 @@ packages:
     a polymorphic argument is expected, take signatures, with a forall on
     the enclosing signature where theirs mention its type variables; the
     libtests copy carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: crypto-token
   version: 0.2.1
   tier: 3
@@ -10089,6 +10388,9 @@ packages:
     them; tabs in comments and strings stay.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 
 - name: feed
   version: 1.3.2.1
@@ -10198,6 +10500,9 @@ packages:
     signature where theirs mention its type variables; a `fromIntegral` that
     a now-monomorphic local makes an identity, an error here, is dropped
     too.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 7
+    modules drop unused imports of negate.
 - name: git-lfs
   version: 1.2.5
   tier: 3
@@ -10312,6 +10617,9 @@ packages:
     Grammar7.y loses its imports of Data.Char and of the ParserMonad,
     SrcLocation and Token modules, which nothing in it needs; the purescript
     copy carries the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 1
+    module drops an unused import of negate.
 - name: magic
   version: '1.1'
   tier: 3
@@ -10707,6 +11015,10 @@ packages:
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings; the cabal, libtests copies
     carry the same edit.
+    Later hunk: a minus sign before an operand and after a space is a
+    negation in this compiler, and a negative literal calls no negate, so 6
+    modules spell their negations and subtractions so; 5 modules drop unused
+    imports of negate; the cabal, libtests copies carry the same edit.
 - name: tasty-rerun
   version: 1.1.20
   tier: 3

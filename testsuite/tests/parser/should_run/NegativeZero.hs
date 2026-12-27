@@ -1,6 +1,5 @@
--- | Test for @NegativeLiterals@ extension (see GHC #13211)
+-- | A negative literal is one token, -0.0 included (see GHC #13211)
 
-{-# LANGUAGE NegativeLiterals #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger, fromRational, negate)

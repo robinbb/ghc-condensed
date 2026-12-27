@@ -16,7 +16,7 @@ module Benchmarks.Programs.StripTags
     ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (snd)
 import Data.Bool (otherwise, (||))

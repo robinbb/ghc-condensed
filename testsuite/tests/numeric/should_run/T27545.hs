@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, NegativeLiterals #-}
+{-# LANGUAGE MagicHash #-}
 
 import Control.Monad ((>>))
 import Data.List ((++))

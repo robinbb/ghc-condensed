@@ -851,7 +851,7 @@ intMax12bit :: (Num a) => a
 intMax12bit = 2047
 
 fitsIn32bits :: (Num a, Ord a, Bits a) => a -> Bool
-fitsIn32bits i = (-1 `shiftL` 31) <= i && i <= (1 `shiftL` 31 - 1)
+fitsIn32bits i = (-(1 `shiftL` 31)) <= i && i <= (1 `shiftL` 31 - 1)
 
 
 isIntOp :: Operand -> Bool

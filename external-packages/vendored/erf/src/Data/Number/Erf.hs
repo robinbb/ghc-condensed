@@ -49,7 +49,7 @@ class (Floating a) => InvErf a where
     invnormcdf :: a -> a
 
     inverf p = inverfc (1 - p)
-    inverfc p = - invnormcdf (p/2) / sqrt 2
+    inverfc p = -(invnormcdf (p/2)) / sqrt 2
 
 instance InvErf Double where
     invnormcdf 0 = -1/0
@@ -111,6 +111,6 @@ inorm p =
             in  (((((a1*r+a2)*r+a3)*r+a4)*r+a5)*r+a6)*q /
                 (((((b1*r+b2)*r+b3)*r+b4)*r+b5)*r+1)
         else if p <= 1 then
-            - inorm (1 - p)
+            -(inorm (1 - p))
         else
             nan

@@ -10,7 +10,7 @@
 module Types.RepoSize where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe, maybe)

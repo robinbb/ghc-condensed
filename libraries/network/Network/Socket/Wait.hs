@@ -34,7 +34,7 @@ module Network.Socket.Wait (
     isPortUnreachableError,
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(False, True), (&&), (||))

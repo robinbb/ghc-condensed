@@ -1,5 +1,5 @@
 module Main where
-import Prelude (error, fromInteger, fromRational, negate)
+import Prelude (error, fromInteger, fromRational)
 import Data.List ((++))
 import System.IO (putStrLn)
 import Physical
@@ -15,7 +15,7 @@ pieceExample = toSig Pulse_dc
     rise_time=(Sec 0.2),
     pulse_width=(Sec 3.0),
     fall_time=(Sec 0.3),
-    dc_offset=(V (- 1.0)),
+    dc_offset=(V (-1.0)),
     period=(Sec 10.0),
     amplitude=(V 5.0),
     over=Overshoot{start_delay=error "over: start_delay",
@@ -24,7 +24,7 @@ pieceExample = toSig Pulse_dc
                    oscillation=(Hz 2.0),
                    damp_fac=1.0},
     under=Overshoot{start_delay=error "under: start_delay",
-                    ringing=(V (- 0.25)),
+                    ringing=(V (-0.25)),
                     pulse_width=(Sec 3.0),
                     oscillation=(Hz 2.10),
                     damp_fac=1.10} }

@@ -4,7 +4,7 @@
 -- runghc Test.hs
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (all, concat, filter, foldr, length, map, notElem,
                   replicate, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing))

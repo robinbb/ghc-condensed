@@ -3,7 +3,7 @@ module Test.Calendar.AddDays (
 ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (unlines, (++))
 import Data.Function (($))

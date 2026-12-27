@@ -107,7 +107,7 @@ picfun   = squ 74
 
 picgrid :: [Char]
 picgrid =
-  grid (picxorig -1) (picyorig-1) picxygap picxygap picxnum picynum picfun
+  grid (picxorig - 1) (picyorig-1) picxygap picxygap picxnum picynum picfun
 
 inpicarea :: Int -> Int -> Bool
 inpicarea = inrect 624 676 400 200

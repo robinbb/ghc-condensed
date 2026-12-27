@@ -159,7 +159,7 @@ module System.Posix.Files.ByteString (
   ) where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True), (||))

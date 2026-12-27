@@ -4643,11 +4643,8 @@ instance ExactPrint (Pat GhcPs) where
     return (SplicePat x splice')
   exact p@(LitPat _ lit) = printStringAdvance (hsLit2String lit) >> return p
   exact (NPat an ol mn z) = do
-    an0 <- if (isJust mn)
-      then markEpToken an
-      else return an
     ol' <- markAnnotated ol
-    return (NPat an0 ol' mn z)
+    return (NPat an ol' mn z)
 
   exact (SigPat an pat sig) = do
     pat' <- markAnnotated pat

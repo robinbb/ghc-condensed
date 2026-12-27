@@ -23,7 +23,6 @@ module Hledger.Data.DayPartition
 ) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (negate)
 
 import Data.List (and, concatMap, map, zip, zipWith)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

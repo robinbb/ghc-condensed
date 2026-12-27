@@ -37,7 +37,7 @@ To Improve:
 module Text.TeXMath.Readers.MathML (readMathML) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (and, any, break, concat, concatMap, drop, elem, filter,
                   foldl1, length, lookup, map, maximum, null,

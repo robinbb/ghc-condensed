@@ -4,7 +4,7 @@
 -- inverted by the corresponding inverse functions.
 
 import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.Function (($))
 import Data.Functor ((<$>))
 import Control.Monad (mapM_)

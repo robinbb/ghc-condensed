@@ -12,7 +12,7 @@
 
 module Kernel where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, filter, foldr, foldr1, length, map, reverse, zip,
                   (++), (!!))

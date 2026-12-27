@@ -6,7 +6,7 @@ module KDF.BCryptSpec (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, map, zip3)
 import Data.Either (Either(Left))

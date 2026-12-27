@@ -37,7 +37,7 @@ module Statistics.Function
     ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

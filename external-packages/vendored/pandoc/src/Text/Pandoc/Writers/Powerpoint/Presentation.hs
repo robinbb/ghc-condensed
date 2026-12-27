@@ -43,7 +43,7 @@ module Text.Pandoc.Writers.Powerpoint.Presentation ( documentToPresentation
                                                    ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, any, break, concat, concatMap, elem, filter, length,
                   lookup, map, maximum, notElem, null, repeat, reverse,

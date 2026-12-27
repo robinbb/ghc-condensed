@@ -20,7 +20,7 @@
 -----------------------------------------------------------------------------
 module Main (main) where
 
-import Prelude (fromInteger, negate, maybe, error)
+import Prelude (fromInteger, maybe, error)
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))

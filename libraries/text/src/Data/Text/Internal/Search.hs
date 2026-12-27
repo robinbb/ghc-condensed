@@ -33,7 +33,7 @@ module Data.Text.Internal.Search
       indices
     ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (otherwise)
 import Data.Function (const)

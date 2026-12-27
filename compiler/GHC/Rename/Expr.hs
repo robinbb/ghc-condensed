@@ -353,7 +353,7 @@ rnExpr (HsOverLit x lit)
        ; case mb_neg of
               Nothing -> return (HsOverLit x lit', fvs)
               Just neg ->
-                 return (HsApp noExtField (noLocA neg) (noLocA (HsOverLit x lit'))
+                 return (NegApp noExtField (noLocA (HsOverLit x lit')) (SyntaxExprRn neg)
                         , fvs ) }
 
 rnExpr (HsApp x fun arg)
@@ -379,10 +379,7 @@ rnExpr (OpApp _ e1 op e2)
         -- more, so I've removed the test.  Adding HsPars in GHC.Tc.Deriv.Generate
         -- should prevent bad things happening.
         ; fixity <- lookupExprFixityRn op'
-        ; lexical_negation <- xoptM LangExt.LexicalNegation
-        ; let negation_handling | lexical_negation = KeepNegationIntact
-                                | otherwise = ReassociateNegation
-        ; final_e <- mkOpAppRn negation_handling e1' op' fixity e2'
+        ; final_e <- mkOpAppRn e1' op' fixity e2'
         ; return (final_e, fv_e1 `plusFN` fv_op `plusFN` fv_e2) }
 
 rnExpr (NegApp _ e _)

@@ -153,7 +153,7 @@ module System.Posix.Files.Common (
 
 import Control.Monad ((>>), (>>=))
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just), maybe)
 import Data.Bool (Bool(True))

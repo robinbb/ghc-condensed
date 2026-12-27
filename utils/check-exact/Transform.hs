@@ -80,7 +80,7 @@ module Transform
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (break, filter, map, reverse, span, (++))
 import Data.Tuple (fst, snd)

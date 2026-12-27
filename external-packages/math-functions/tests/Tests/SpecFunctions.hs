@@ -331,7 +331,7 @@ invErfIsInverse a
     (e,e') = roundtrip_erf_invErf
     delta  = round
            $ e + e' * abs (y / x  *  2 / sqrt pi * exp ( -y * y ))
-    x  | a < 0     = - range01 a
+    x  | a < 0     = -(range01 a)
        | otherwise =   range01 a
     y  = invErf x
     x' = erf y
@@ -368,7 +368,7 @@ beta1p (abs -> p)
   $ d <= 24
   where
     lb = logBeta 1 p
-    d  = ulpDistance lb (- log p)
+    d  = ulpDistance lb (-(log p))
 
 {-
 -- B(p+1,q) = B(p,q) · p/(p+q)
@@ -408,7 +408,7 @@ incompleteGammaInRange (abs -> s) (abs -> x) =
 -- Since Γ(1) = 1 normalization doesn't make any difference
 incompleteGammaAt1Check :: Double -> Bool
 incompleteGammaAt1Check (abs -> x) =
-  ulpDistance (incompleteGamma 1 x) (-expm1(-x)) < 16
+  ulpDistance (incompleteGamma 1 x) (-(expm1(-x))) < 16
 
 -- invIncompleteGamma is inverse of incompleteGamma
 invIGammaIsInverse :: Double -> Double -> Property

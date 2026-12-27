@@ -16,7 +16,7 @@ Conversion of 'Pandoc' documents to docx.
 -}
 module Text.Pandoc.Writers.Docx.OpenXML ( writeOpenXML, maxListLevel ) where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (any, break, concat, drop, elem, filter, foldr, length,
                   lookup, map, notElem, null, replicate, reverse, span, zip,

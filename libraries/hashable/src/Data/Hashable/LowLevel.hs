@@ -11,7 +11,7 @@ module Data.Hashable.LowLevel (
     hashByteArrayWithSalt,
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Functor (Functor(fmap))
 import Data.Int (Int)

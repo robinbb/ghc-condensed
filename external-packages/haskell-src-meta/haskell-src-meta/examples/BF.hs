@@ -8,7 +8,7 @@ module BF (
 ) where
 
 import Control.Monad ((>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (reverse, (++))
 import Data.Maybe (maybe)

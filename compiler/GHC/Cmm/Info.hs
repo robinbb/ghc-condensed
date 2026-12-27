@@ -492,7 +492,7 @@ cmmGetClosureType profile align_check closure_ptr
 -- info table, excluding the entry-code word (if present)
 infoTable :: Profile -> CmmExpr -> CmmExpr
 infoTable profile info_ptr
-  | platformTablesNextToCode platform = cmmOffsetB platform info_ptr (- stdInfoTableSizeB profile)
+  | platformTablesNextToCode platform = cmmOffsetB platform info_ptr (-(stdInfoTableSizeB profile))
   | otherwise                         = cmmOffsetW platform info_ptr 1 -- Past the entry code pointer
   where platform = profilePlatform profile
 
@@ -530,7 +530,7 @@ infoTableNonPtrs profile info_tbl
 funInfoTable :: Profile -> CmmExpr -> CmmExpr
 funInfoTable profile info_ptr
   | platformTablesNextToCode platform
-  = cmmOffsetB platform info_ptr (- stdInfoTableSizeB profile - pc_SIZEOF_StgFunInfoExtraRev (platformConstants platform))
+  = cmmOffsetB platform info_ptr (-(stdInfoTableSizeB profile) - pc_SIZEOF_StgFunInfoExtraRev (platformConstants platform))
   | otherwise
   = cmmOffsetW platform info_ptr (1 + stdInfoTableSizeW profile)
                                   -- Past the entry code pointer

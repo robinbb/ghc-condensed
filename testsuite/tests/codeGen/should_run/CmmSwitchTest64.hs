@@ -1,5 +1,5 @@
 -- This file is generated from CmmSwitchTestGen! @generated
-{-# LANGUAGE MagicHash, NegativeLiterals #-}
+{-# LANGUAGE MagicHash #-}
 import Control.Monad ((>>))
 import Prelude (fromInteger)
 import Data.List ((++))

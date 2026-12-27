@@ -86,8 +86,8 @@ instance D.Distribution LaplaceDistribution where
     complCumulative = complCumulative
 
 instance D.ContDistr LaplaceDistribution where
-    density    (LD l s) x = exp (- abs (x - l) / s) / (2 * s)
-    logDensity (LD l s) x = - abs (x - l) / s - log 2 - log s
+    density    (LD l s) x = exp (-(abs (x - l)) / s) / (2 * s)
+    logDensity (LD l s) x = -(abs (x - l)) / s - log 2 - log s
     quantile      = quantile
     complQuantile = complQuantile
 
@@ -116,12 +116,12 @@ instance D.ContGen LaplaceDistribution where
 cumulative :: LaplaceDistribution -> Double -> Double
 cumulative (LD l s) x
   | x <= l    = 0.5 * exp ( (x - l) / s)
-  | otherwise = 1 - 0.5 * exp ( - (x - l) / s )
+  | otherwise = 1 - 0.5 * exp ( -(x - l) / s )
 
 complCumulative :: LaplaceDistribution -> Double -> Double
 complCumulative (LD l s) x
   | x <= l    = 1 - 0.5 * exp ( (x - l) / s)
-  | otherwise = 0.5 * exp ( - (x - l) / s )
+  | otherwise = 0.5 * exp ( -(x - l) / s )
 
 quantile :: LaplaceDistribution -> Double -> Double
 quantile (LD l s) p

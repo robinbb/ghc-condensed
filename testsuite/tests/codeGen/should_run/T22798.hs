@@ -4,7 +4,7 @@
 {-# LANGUAGE BangPatterns, CPP #-}
 module Main (main) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldr, map, replicate, (++))
 import Data.Function (($))

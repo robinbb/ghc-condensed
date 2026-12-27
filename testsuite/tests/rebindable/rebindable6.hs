@@ -113,7 +113,7 @@ module Main where
         test_fromRational = 31.5;
 
         test_negate :: Integer -> Integer;
-        test_negate a = - a;
+        test_negate a = -a;
 
         test_fromInteger_pattern :: Integer -> String;
         test_fromInteger_pattern a@1 = "1=" ++ (Prelude.show a);

@@ -20,7 +20,6 @@ module Data.Time.Calendar.WeekDate (
 ) where
 
 import Control.Monad ((>>=))
-import Prelude (negate)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))

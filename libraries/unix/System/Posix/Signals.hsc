@@ -96,7 +96,7 @@ module System.Posix.Signals (
   ) where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool, not, otherwise)

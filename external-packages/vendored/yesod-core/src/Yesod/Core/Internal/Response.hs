@@ -4,7 +4,7 @@ module Yesod.Core.Internal.Response where
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just), maybe)

@@ -1,6 +1,6 @@
 -- !! cg014: main = -42 -- twice: in Float and Double
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List ((++))
 import Text.Show (Show(show))
 import System.IO (print)

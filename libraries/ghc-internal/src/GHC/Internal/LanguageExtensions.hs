@@ -92,7 +92,6 @@ data Extension
    | PackageImports
    | RelaxedLayout
    | MultiWayIf
-   | NegativeLiterals
    | OverloadedLabels
    | EmptyCase
    | PatternSynonyms
@@ -105,7 +104,6 @@ data Extension
    | EmptyDataDeriving
    | QuantifiedConstraints
    | ImportQualifiedPost
-   | LexicalNegation
    | FieldSelectors
    | OverloadedRecordDot
    | OverloadedRecordUpdate

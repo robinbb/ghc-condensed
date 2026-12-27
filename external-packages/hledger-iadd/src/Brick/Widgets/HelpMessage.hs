@@ -11,7 +11,7 @@ module Brick.Widgets.HelpMessage
        ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (uncurry)
 import Data.Function (flip, ($), (.))

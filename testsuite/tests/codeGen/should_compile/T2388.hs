@@ -1,6 +1,6 @@
 module Q where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Char (Char)
 import Data.Eq (Eq((/=)))

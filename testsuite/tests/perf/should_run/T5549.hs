@@ -34,7 +34,7 @@ f acc n = g (acc + 1) (n-1)
 
 g :: Integer -> Integer -> Integer
 g acc 0 = acc
-g acc n = f (acc -1) (n-1)
+g acc n = f (acc - 1) (n-1)
 
 main = do putStrLn . show $ f 0 100000000
           putStrLn . show $ lcs3 [1..20] [10..20]

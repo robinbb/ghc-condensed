@@ -35,7 +35,7 @@ module Data.X509.Ext (
     recognizedOIDs,
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, foldl, lookup, map, minimum, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

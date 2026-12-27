@@ -4,7 +4,7 @@ module Data.Streaming.ZlibSpec (spec) where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, map, replicate, zip, (++))
 import Data.Bool (Bool(True))

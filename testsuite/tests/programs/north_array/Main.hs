@@ -1,4 +1,4 @@
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Bool ((&&))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

@@ -155,7 +155,7 @@ numberToRational (MkDecimal iPart mFPart mExp)
       (Nothing, Nothing)     -> i % 1
       (Nothing, Just exp)
        | exp >= 0            -> (i * (10 ^ exp)) % 1
-       | otherwise           -> i % (10 ^ (- exp))
+       | otherwise           -> i % (10 ^ (-exp))
       (Just fPart, Nothing)  -> fracExp 0   i fPart
       (Just fPart, Just exp) -> fracExp exp i fPart
       -- fracExp is a bit more efficient in calculating the Rational.

@@ -21,7 +21,7 @@
 {-# LANGUAGE PatternGuards #-}
 module ShellCheck.Analytics (checker, optionalChecks, ShellCheck.Analytics.runTests, checkList, lt, ltt) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 
 import Data.Tuple (fst, snd)

@@ -12,7 +12,7 @@ where
 import Control.Monad ((>>))
 import Data.String (fromString)
 import GHC.IsList (fromListN, toList)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (break, drop, filter, map, notElem, reverse, takeWhile,
                   unlines, (++))

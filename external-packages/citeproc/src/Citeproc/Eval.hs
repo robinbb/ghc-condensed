@@ -6,7 +6,7 @@ module Citeproc.Eval
 where
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (all, any, concat, concatMap, drop, dropWhile, elem,
                   filter, foldl, foldl', foldr, length, map, notElem, null,
                   repeat, reverse, span, take, takeWhile, zip, zip3,

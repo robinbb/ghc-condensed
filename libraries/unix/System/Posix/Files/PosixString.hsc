@@ -155,7 +155,7 @@ module System.Posix.Files.PosixString (
   ) where
 
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True), (||))

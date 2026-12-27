@@ -835,7 +835,8 @@ ppr_expr (OpApp _ e1 op e2)
     pp_infixly pp_op
       = hang pp_e1 2 (sep [pp_op, nest 2 pp_e2])
 
-ppr_expr (NegApp _ e _) = char '-' <+> pprDebugParendExpr appPrec e
+-- No space: `- e` is not a negation, see Note [Minus tokens] in GHC.Parser.Lexer
+ppr_expr (NegApp _ e _) = char '-' <> pprDebugParendExpr appPrec e
 
 ppr_expr (SectionL _ expr op)
   | Just pp_op <- ppr_infix_expr (unLoc op)

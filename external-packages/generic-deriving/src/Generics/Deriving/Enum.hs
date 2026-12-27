@@ -24,7 +24,7 @@ module Generics.Deriving.Enum (
 
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, drop, foldr, length, map, take, zip, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

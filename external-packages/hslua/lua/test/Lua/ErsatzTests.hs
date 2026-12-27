@@ -10,7 +10,7 @@ Tests for Lua bindings.
 module Lua.ErsatzTests (tests) where
 
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Function (($))
 import Control.Monad (Monad(return))

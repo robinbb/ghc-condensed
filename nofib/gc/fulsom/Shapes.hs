@@ -19,7 +19,7 @@
 
 module Shapes where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (foldr1)
 

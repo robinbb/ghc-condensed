@@ -6,7 +6,7 @@ module Regressions (tests) where
 
 import Control.Monad (fail, (>>=), (>>))
 import qualified Data.List.NonEmpty as NE
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 
 import Data.List (length, repeat, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

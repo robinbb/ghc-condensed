@@ -8,7 +8,7 @@ For license and copyright information, see the file LICENSE
 
 module HVIOtest(tests) where
 import Control.Monad ((>>), (>>=))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

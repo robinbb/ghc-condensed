@@ -2,7 +2,7 @@
 module Main(main) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Control.Monad (sequence_)
 import Data.Int (Int)

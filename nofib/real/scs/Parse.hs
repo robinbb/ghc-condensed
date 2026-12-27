@@ -48,7 +48,7 @@ exact   = transform (\((sign', int), (frac, fact)) -> sign' * (int + frac) * fac
   where
         sign                    = transform make_sign (option (character '-'))
         make_sign ""            =  1 % 1
-        make_sign "-"           = -1 % 1
+        make_sign "-"           = -(1 % 1)
         make_sign _ = error "make_sign: unexpected argument"
 
         integer'                 = transform make_integer (parse_while isDigit)

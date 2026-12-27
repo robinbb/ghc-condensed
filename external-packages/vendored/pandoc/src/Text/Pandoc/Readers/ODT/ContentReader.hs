@@ -23,7 +23,7 @@ module Text.Pandoc.Readers.ODT.ContentReader
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, concat, concatMap, elem, filter, foldr, length, map,
                   maximum, replicate, sum, (++))

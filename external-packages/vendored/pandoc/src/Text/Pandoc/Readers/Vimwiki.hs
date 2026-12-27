@@ -50,7 +50,7 @@ import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Control.Monad (guard)
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (all, any, elem, filter, length, lookup, null, replicate,
                   (++))
 import Data.Either (Either(Left, Right))

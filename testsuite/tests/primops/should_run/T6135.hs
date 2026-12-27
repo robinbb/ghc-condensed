@@ -4,7 +4,7 @@
 module Main where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List ((++))
 import Data.Function (($))

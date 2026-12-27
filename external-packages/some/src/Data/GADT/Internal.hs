@@ -3,7 +3,7 @@
 {-# LANGUAGE TypeOperators            #-}
 module Data.GADT.Internal where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))

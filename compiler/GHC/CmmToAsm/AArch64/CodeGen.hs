@@ -1790,7 +1790,7 @@ getRegister' config plat expr
 
   where
     isNbitEncodeable :: Int -> Integer -> Bool
-    isNbitEncodeable n_bits i = let shift' = n_bits - 1 in (-1 `shiftL` shift') <= i && i < (1 `shiftL` shift')
+    isNbitEncodeable n_bits i = let shift' = n_bits - 1 in (-(1 `shiftL` shift')) <= i && i < (1 `shiftL` shift')
 
     -- N.B. MUL does not set the overflow flag.
     -- These implementations are based on output from GCC 11.

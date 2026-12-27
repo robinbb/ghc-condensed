@@ -1,6 +1,6 @@
 module ThmTactics where
 
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 
 import Data.List (drop, filter, foldl, length, map, take, (++))

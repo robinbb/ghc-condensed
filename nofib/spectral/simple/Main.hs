@@ -70,7 +70,7 @@ main = do
   (n:_) <- map read <$> getArgs
   if n >= 0
     then reportSimple n
-    else reportSimple2 (- n)
+    else reportSimple2 (-n)
 
 reportSimple :: Int -> IO ()
 reportSimple iterations =
@@ -246,7 +246,7 @@ compute_initial_state _ =
                  let {
                      rp = fromIntegral (lmax - lmin) ;
                      z1 = fromIntegral ((10 + k) - kmin) ;
-                     zz = ((- (0.5::Double)) + (fromIntegral (l - lmin))
+                     zz = ((-(0.5::Double)) + (fromIntegral (l - lmin))
                           / rp) * (pi::Double)
                      } in ((z1::Double) * (cos (zz::Double)), z1 * (sin zz))
               } in make_position_matrix interior_position ;
@@ -310,7 +310,7 @@ make_velocity (u, w) (r, z) p q alpha rho deltat =
        velocity node =
           let {
               d = regional_mass node ;
-              n1 = - (line_integral (p :: DblArray) (z :: DblArray) (node :: (Int,Int)))
+              n1 = -(line_integral (p :: DblArray) (z :: DblArray) (node :: (Int,Int)))
                    - line_integral q z node ;
               n2 = line_integral (p :: DblArray) (r :: DblArray) (node :: (Int,Int))
                    + line_integral (q :: DblArray) r node ;

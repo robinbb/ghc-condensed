@@ -15,7 +15,7 @@ import Control.Monad.Trans.State
 solve :: Int -> StateT () [] ()
 solve carry | carry > 0 =
   do guard (0 == carry)
-     solve (carry -1)
+     solve (carry - 1)
 solve 0 = mzero
 solve _ = error "solve: unexpected argument"
 

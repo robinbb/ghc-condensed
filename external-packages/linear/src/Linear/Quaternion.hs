@@ -364,7 +364,7 @@ pow q t = exp (t *^ log q)
 
 sqrte2pqiq :: (Floating a, Ord a) => a -> a -> a
 sqrte2pqiq e qiq -- = sqrt (e*e + qiq)
-  | e < - 1.5097698010472593e153 = -(qiq/e) - e
+  | e < -1.5097698010472593e153 = -(qiq/e) - e
   | e < 5.582399551122541e57      = sqrt (e*e + qiq) -- direct definition
   | otherwise                     = (qiq/e) + e
 -- {-# SPECIALIZE sqrte2pqiq :: Double -> Double -> Double #-}
@@ -420,7 +420,7 @@ instance RealFloat a => Floating (Quaternion a) where
 
   cos q@(Quaternion e v)
     | qiq == 0 = Quaternion (cos e) v
-    | ai <- sqrt qiq = reimagine (cos e * cosh ai) (- sin e / ai / sinh ai) q -- 0.15 bits error
+    | ai <- sqrt qiq = reimagine (cos e * cosh ai) (-(sin e) / ai / sinh ai) q -- 0.15 bits error
     where qiq = qi q
   {-# INLINE cos #-}
 

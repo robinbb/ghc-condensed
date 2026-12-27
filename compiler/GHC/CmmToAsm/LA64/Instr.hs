@@ -990,11 +990,11 @@ d30 = opRegNo 62
 d31 = opRegNo 63
 
 fitsInNbits :: Int -> Int -> Bool
-fitsInNbits n i = (-1 `shiftL` (n - 1)) <= i && i <= (1 `shiftL` (n - 1) - 1)
+fitsInNbits n i = (-(1 `shiftL` (n - 1))) <= i && i <= (1 `shiftL` (n - 1) - 1)
 
 
 isNbitEncodeable :: Int -> Integer -> Bool
-isNbitEncodeable n i = let shift' = n - 1 in (-1 `shiftL` shift') <= i && i < (1 `shiftL` shift')
+isNbitEncodeable n i = let shift' = n - 1 in (-(1 `shiftL` shift')) <= i && i < (1 `shiftL` shift')
 
 
 isIntOp :: Operand -> Bool

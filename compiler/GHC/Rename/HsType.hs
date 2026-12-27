@@ -21,7 +21,6 @@ module GHC.Rename.HsType (
         rnHsConDeclField,
 
         -- Precence related stuff
-        NegationHandling(..),
         mkOpAppRn, mkNegAppRn, mkConOpPatRn,
         checkPrecMatch, checkSectionPrec,
 
@@ -68,7 +67,7 @@ import GHC.Types.Name.Set
 import GHC.Types.FieldLabel
 import GHC.Types.SourceText
 import GHC.Types.Fixity ( compareFixity, negateFixity )
-import GHC.Types.Basic  ( TypeOrKind(..) )
+import GHC.Types.Basic  ( TypeOrKind(..), opPrec )
 
 import GHC.Builtin( mkUnboundName, isUnboundName )
 import GHC.Builtin.KnownKeys
@@ -1413,57 +1412,86 @@ mk_hs_op_ty tyop1 fix1 ty1 tyop2 fix2 ty2a ty2b loc2
 
 
 ---------------------------
-mkOpAppRn :: NegationHandling
-          -> LHsExpr GhcRn             -- Left operand; already rearranged
+mkOpAppRn :: LHsExpr GhcRn             -- Left operand; already rearranged
           -> LHsExpr GhcRn -> Fixity   -- Operator and fixity
           -> LHsExpr GhcRn             -- Right operand (not an OpApp, but might
                                        -- be a NegApp)
           -> RnM (HsExpr GhcRn)
 
 -- (e1a `op1` e1b) `op2` e2
-mkOpAppRn negation_handling e1@(L _ (OpApp fix1 e1a op1 e1b)) op2 fix2 e2
+mkOpAppRn e1@(L _ (OpApp fix1 e1a op1 e1b)) op2 fix2 e2
   | nofix_error
   = do precParseErr (get_op op1,fix1) (get_op op2,fix2)
        return (OpApp fix2 e1 op2 e2)
 
   | associate_right = do
-    new_e <- mkOpAppRn negation_handling e1b op2 fix2 e2
+    new_e <- mkOpAppRn e1b op2 fix2 e2
     return (OpApp fix1 e1a op1 (L loc' new_e))
   where
     loc'= combineLocsA e1b e2
     (nofix_error, associate_right) = compareFixity fix1 fix2
 
 ---------------------------
---      (- neg_arg) `op` e2
-mkOpAppRn ReassociateNegation e1@(L _ (NegApp _ neg_arg neg_name)) op2 fix2 e2
-  | nofix_error
-  = do precParseErr (NegateOp,negateFixity) (get_op op2,fix2)
-       return (OpApp fix2 e1 op2 e2)
-
-  | associate_right
-  = do new_e <- mkOpAppRn ReassociateNegation neg_arg op2 fix2 e2
-       return (NegApp noExtField (L loc' new_e) neg_name)
-  where
-    loc' = combineLocsA neg_arg e2
-    (nofix_error, associate_right) = compareFixity negateFixity fix2
-
----------------------------
---      e1 `op` - neg_arg
-mkOpAppRn ReassociateNegation e1 op1 fix1 e2@(L _ (NegApp {})) -- NegApp can occur on the right
-  | not associate_right                        -- We *want* right association
-  = do precParseErr (get_op op1, fix1) (NegateOp, negateFixity)
-       return (OpApp fix1 e1 op1 e2)
-  where
-    (_, associate_right) = compareFixity fix1 negateFixity
-
----------------------------
 --      Default case
-mkOpAppRn _ e1 op fix e2                  -- Default case, no rearrangement
+mkOpAppRn e1 op fix e2                  -- Default case, no rearrangement
   = assertPpr (right_op_ok fix (unLoc e2))
               (ppr e1 $$ text "---" $$ ppr op $$ text "---" $$ ppr fix $$ text "---" $$ ppr e2) $
-    return (OpApp fix e1 op e2)
+    do { when (misread_negation e1 op fix) $
+           precParseErr (NegateOp, negateFixity) (get_op op, fix)
+       ; return (OpApp fix e1 op e2) }
 
-data NegationHandling = ReassociateNegation | KeepNegationIntact
+-- | Does the value of this left operand and operator depend on whether a
+-- leading minus is taken with its own operand or, as in Haskell 2010, with the
+-- whole expression? See Note [Negation and tighter operators]
+misread_negation :: LHsExpr GhcRn   -- Left operand; already rearranged
+                 -> LHsExpr GhcRn -> Fixity -> Bool
+misread_negation e1 op (Fixity prec _)
+  = prec > negate_prec && starts_negated e1 && not (keeps_value op)
+  where
+    Fixity negate_prec _ = negateFixity
+
+starts_negated :: LHsExpr GhcRn -> Bool
+starts_negated (L _ expr) = case expr of
+  NegApp {}       -> True
+  HsOverLit _ lit -> hsOverLitNeedsParens opPrec lit  -- a negative literal
+  OpApp _ e op _  -> keeps_value op && starts_negated e
+    -- An operator that does not keep the value was reported itself
+  _               -> False
+
+keeps_value :: LHsExpr GhcRn -> Bool
+keeps_value (L _ (HsVar _ n)) = occNameFS (getOccName (unLoc n)) `elem` [fsLit "*", fsLit "/"]
+keeps_value _                 = False
+
+{- Note [Negation and tighter operators]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+A prefix minus binds tighter than every operator: `-x ^ 2` is `(-x) ^ 2`.
+Haskell 2010 gives the minus the precedence of the binary one, 6, and reads
+`-(x ^ 2)`: another number, with the same type, so no other check would
+report a program written for that rule. An expression whose value depends on
+the reading is therefore an error (TcRnPrecedenceParsingError, or
+TcRnSectionPrecedenceError in a left section) and needs parentheses: one
+where a negation or a negative literal begins the left operand of an operator
+whose precedence is above 6.
+
+* `*` and `/` are exempt, by name: `(-x) * y` and `-(x * y)` are equal in
+  every ring, and `-2 * x` is too common to reject. `div`, `mod` and `%`
+  are not: (-7) `div` 2 is not -(7 `div` 2). An exempt operator does not
+  shield the negation from a later one: -x * y `mod` z is an error, since
+  Haskell 2010 reads -((x * y) `mod` z). In `-x * y ^ 2` the operand of `^`
+  is `y`, and both readings agree.
+
+* An operator of precedence 6 or less takes the negation as its operand
+  under both rules, bar one of precedence 6 that does not associate to the
+  left, which Haskell 2010 rejects.
+
+* A primitive literal (`-1#`) has always been a single token: no check.
+
+* In a pattern, `-1 :| xs` has always meant `(-1) :| xs`: no check.
+
+* The check looks at the expression as rearranged by fixity, where the
+  operand that begins with a negation is the leftmost one. Template Haskell's
+  expressions pass, since conversion parenthesises a negative operand.
+-}
 
 ----------------------------
 
@@ -1600,17 +1628,21 @@ checkSectionPrec :: FixityDirection -> HsExpr GhcPs
         -> LHsExpr GhcRn -> LHsExpr GhcRn -> RnM ()
 checkSectionPrec direction section op arg
   = case unLoc arg of
-        OpApp fix _ op' _ -> go_for_it (get_op op') fix
-        NegApp _ _ _      -> go_for_it NegateOp     negateFixity
-        _                 -> return ()
+        OpApp arg_fix@(Fixity arg_prec assoc) _ op' _ -> do
+          op_fix@(Fixity op_prec _) <- lookupFixityOp op_name
+          if op_prec < arg_prec || (op_prec == arg_prec && direction == assoc)
+            then check_negation
+            else sectionPrecErr (op_name, op_fix) (get_op op', arg_fix) section
+        _ -> check_negation
   where
     op_name = get_op op
-    go_for_it arg_op arg_fix@(Fixity arg_prec assoc) = do
-          op_fix@(Fixity op_prec _) <- lookupFixityOp op_name
-          unless (op_prec < arg_prec
-                  || (op_prec == arg_prec && direction == assoc))
-                 (sectionPrecErr (get_op op, op_fix)
-                                 (arg_op, arg_fix) section)
+    -- See Note [Negation and tighter operators]
+    check_negation = case direction of
+      InfixL | starts_negated arg
+        -> do op_fix <- lookupFixityOp op_name
+              when (misread_negation arg op op_fix) $
+                sectionPrecErr (op_name, op_fix) (NegateOp, negateFixity) section
+      _ -> return ()
 
 -- | Look up the fixity for an operator name.
 lookupFixityOp :: OpName -> RnM Fixity

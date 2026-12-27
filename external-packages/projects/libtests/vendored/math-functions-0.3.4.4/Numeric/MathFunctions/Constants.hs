@@ -31,7 +31,7 @@ module Numeric.MathFunctions.Constants
     , m_eulerMascheroni
     ) where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Int (Int)
 import Prelude (Double, Fractional((/)), Num((+), (-)),

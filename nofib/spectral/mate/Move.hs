@@ -2,7 +2,7 @@ module Move (
   Move(Move), MoveInFull(MoveInFull),
   showMoveInFull, showMoves, moveDetailsFor, kingincheck) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Prelude (error)
 
 import Data.List (any, concat, foldr, map, (++))

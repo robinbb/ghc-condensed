@@ -2,7 +2,7 @@
 module Main where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, sum)
 import Data.Function (($))

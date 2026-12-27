@@ -24,7 +24,7 @@ maxStrSize = 500
 -- convert a QC size parameter into one for generating long lists,
 -- growing inverse exponentially up to maxStrSize
 strSize :: Int -> Int
-strSize n = floor (maxStrSize * (1 - 2 ** (-fromIntegral n/100)))
+strSize n = floor (maxStrSize * (1 - 2 ** (-(fromIntegral n)/100)))
 
 instance Arbitrary BL.ByteString where
   arbitrary = sized $ \sz -> fmap BL.fromChunks $ listOf $ resize (sz `div` 2) arbitrary

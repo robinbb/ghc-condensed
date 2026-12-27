@@ -2,7 +2,7 @@
 module Overflow where
 
 import Data.Eq ((==))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import GHC.Exts
 

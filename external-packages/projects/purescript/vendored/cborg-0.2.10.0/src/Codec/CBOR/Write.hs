@@ -27,7 +27,7 @@ module Codec.CBOR.Write
   , toStrictByteString -- :: Encoding -> S.ByteString
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (snd)
 import Data.Bool (otherwise)

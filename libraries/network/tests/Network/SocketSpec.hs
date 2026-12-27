@@ -4,7 +4,7 @@
 module Network.SocketSpec (main, spec) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (null, (++))
 import Data.Maybe (Maybe(Just, Nothing))

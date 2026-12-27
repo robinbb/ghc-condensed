@@ -29,7 +29,7 @@ module Data.Colour.Ok
  )
 where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Prelude (error)
 
 import Data.List (map, zipWith)

@@ -64,7 +64,7 @@ import GHC.Internal.Show (showSignedInt)
 import GHC.Internal.IO.Unsafe (unsafePerformIO)
 import GHC.Internal.System.Posix.Types (Fd)
 import GHC.Internal.Control.Monad.Fail as Rebindable( fail )   -- For known-key names
-import GHC.Internal.Num as Rebindable( fromInteger, negate )   -- For known-key names
+import GHC.Internal.Num as Rebindable( fromInteger )   -- For known-key names
 import GHC.Internal.Enum as Rebindable( enumFromTo )           -- For known-key names
 
 -- | Suspends the current thread for a given number of microseconds

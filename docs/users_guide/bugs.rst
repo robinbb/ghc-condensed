@@ -536,15 +536,10 @@ undefined or implementation specific in Haskell 98.
 
     Negative literals, such as ``-3``, are specified by (a careful
     reading of) the Haskell Report as meaning
-    ``Prelude.negate (Prelude.fromInteger 3)``. So ``-2147483648`` means
-    ``negate (fromInteger 2147483648)``. Since ``fromInteger`` takes the
-    lower 32 bits of the representation,
-    ``fromInteger (2147483648::Integer)``, computed at type ``Int`` is
-    ``-2147483648::Int``. The ``negate`` operation then overflows, but
-    it is unchecked, so ``negate (-2147483648::Int)`` is just
-    ``-2147483648``. In short, one can write ``minBound::Int`` as a
-    literal with the expected meaning (but that is not in general
-    guaranteed).
+    ``Prelude.negate (Prelude.fromInteger 3)``. In GHC a literal with a
+    prefix minus is a single token and means ``fromInteger (-3)`` (see
+    :ref:`negative-literals`), so ``-2147483648`` is ``minBound`` of a
+    32-bit ``Int`` without any overflow.
 
     The ``fromIntegral`` function also preserves bit-patterns when
     converting between the sized integral types (``Int8``, ``Int16``,

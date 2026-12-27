@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE NegativeLiterals #-}
 
 module Main (main) where
 

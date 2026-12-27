@@ -2,11 +2,9 @@
                               -- like GHC.Internal.System.Mem.StableName
 {-# LANGUAGE MagicHash, UnboxedTuples,
              RoleAnnotations, CPP, TypeOperators,
-             NegativeLiterals,
              TypeApplications,
              UndecidableInstances, UnboxedSums,
              BangPatterns, UnliftedFFITypes #-}
--- NegativeLiterals: see Note [Fixity of (->)]
 
 {-# OPTIONS_HADDOCK print-explicit-runtime-reps #-}
 
@@ -235,8 +233,7 @@ This declaration is important for :info (->) command (issue #10145)
    so we conventionally use -1 (issue #15235).
 2) Fixities outside the 0-9 range are exceptionally allowed
    for (->) (see checkPrecP in RdrHsSyn)
-3) The negative fixity -1 must be parsed as a single token,
-   hence this module requires NegativeLiterals.
+3) The negative fixity -1 is a single token.
 -}
 
 -- | The regular function type

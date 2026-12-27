@@ -12,7 +12,7 @@ module Unicode.Internal.Char.DerivedNumericValues
 (numericValue)
 where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Char (Char)

@@ -4,7 +4,7 @@
 
 module Test.Oracle(main) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Right))
 import Data.Bool (Bool(False), not)

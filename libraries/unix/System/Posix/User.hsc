@@ -57,7 +57,7 @@ module System.Posix.User (
 
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Nothing))

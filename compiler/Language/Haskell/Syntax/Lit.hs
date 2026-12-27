@@ -154,7 +154,7 @@ data FractionalExponentBase
 -- | Integral Literal
 --
 -- Used (instead of Integer) to represent negative zegative zero which is
--- required for NegativeLiterals extension to correctly parse `-0::Double`
+-- required to parse `-0::Double` correctly
 -- as negative zero. See also #13211.
 data IntegralLit pass = IL
   { il_text :: (XIntegralLit pass)

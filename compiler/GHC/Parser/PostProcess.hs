@@ -1295,9 +1295,9 @@ checkAPat loc e0 =
    PatBuilderVar x -> return (VarPat noExtField x)
 
    -- Overloaded numeric patterns (e.g. f 0 x = x)
-   -- Negation is recorded separately, so that the literal is zero or +ve
+   -- A minus is part of the literal's token
    -- NB. Negative *primitive* literals are already handled by the lexer
-   PatBuilderOverLit pos_lit -> return (mkNPat (L (l2l loc) pos_lit) Nothing noAnn)
+   PatBuilderOverLit pos_lit -> return (mkNPat (L (l2l loc) pos_lit))
 
    -- Improve error messages for the @-operator when the user meant an @-pattern
    PatBuilderOpApp _ op _ _ | opIsAt (unLoc op) -> do
@@ -1949,12 +1949,8 @@ instance DisambECP (PatBuilder GhcPs) where
        !cs <- getCommentsFor l
        r <- mkPatRec a (mk_rec_fields anns fs ddLoc)
        return $ L (EpAnn (spanAsAnchor l) noAnn cs) r
-  mkHsNegAppPV l (L lp p) anns = do
-    lit <- case p of
-      PatBuilderOverLit pos_lit -> return (L (l2l lp) pos_lit)
-      _ -> patFail l $ PsErrInPat p PEIP_NegApp
-    !cs <- getCommentsFor l
-    return $ L (EpAnn (spanAsAnchor l) noAnn cs) (PatBuilderPat (mkNPat lit (Just noSyntaxExpr) anns))
+  -- The minus of a negative literal is part of its token
+  mkHsNegAppPV l (L _ p) _ = patFail l $ PsErrInPat p PEIP_NegApp
   mkHsSectionR_PV l op p = patFail l (PsErrParseRightOpSectionInPat (unLoc op) (unLoc p))
   mkHsArrowPV l ArrowIsViewPat a arr b = do
       p <- checkLPat b

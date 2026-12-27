@@ -132,7 +132,7 @@ instance {-# OVERLAPPING #-} Bits (Vector Bit) where
       | U.length v + n < 0 -> U.empty
       | otherwise -> runST $ do
         u <- MU.new (U.length v + n)
-        U.copy u (U.drop (- n) v)
+        U.copy u (U.drop (-n) v)
         U.unsafeFreeze u
     -- do not shift
     EQ -> v

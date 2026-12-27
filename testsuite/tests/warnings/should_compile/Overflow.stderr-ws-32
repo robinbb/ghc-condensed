@@ -11,7 +11,7 @@ Overflow.hs:21:5: error: [GHC-97441]
 Overflow.hs:25:1: error: [GHC-97441]
     Literal 100000000000000000000000000000000 is out of the Int range -2147483648..2147483647
 
-Overflow.hs:30:6: error: [GHC-97441]
+Overflow.hs:30:5: error: [GHC-97441]
     Literal -1 is out of the Word range 0..4294967295
 
 Overflow.hs:34:1: error: [GHC-97441]

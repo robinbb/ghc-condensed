@@ -2,7 +2,7 @@ module Test.Calendar.ClipDates (
     clipDates,
 ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, map, zip, (++))
 import Data.Function (($))

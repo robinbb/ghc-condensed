@@ -1,5 +1,4 @@
 {-# LANGUAGE BlockArguments   #-}
-{-# LANGUAGE LexicalNegation  #-}
 {-# LANGUAGE MagicHash        #-}
 {-# LANGUAGE TypeApplications #-}
 

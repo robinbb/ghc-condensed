@@ -5,7 +5,7 @@
 -- ==========================================================--
 
 module PrintResults where
-import Prelude (fromInteger, negate, maybe)
+import Prelude (fromInteger, maybe)
 import Prelude (error)
 import Data.List (concat, elem, length, map, maximum, minimum,
                   reverse, sum, zip, (++))

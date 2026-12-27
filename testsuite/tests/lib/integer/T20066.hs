@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -O #-}
 module Main where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Int (Int)
 import System.IO (IO, print)

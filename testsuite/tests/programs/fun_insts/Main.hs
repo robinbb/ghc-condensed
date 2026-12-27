@@ -21,7 +21,7 @@ instance Show (a->b) where
 
 instance (Num a, Num b) => Num (a->b) where
     f + g    = \x -> f x + g x
-    negate f = \x -> - (f x)
+    negate f = \x -> -(f x)
     f * g    = \x -> f x * g x
     fromInteger n = \_ -> fromInteger n
     abs = error "abs: not implemented"

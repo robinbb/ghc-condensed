@@ -1,4 +1,4 @@
-{-# LANGUAGE NegativeLiterals, MagicHash #-}
+{-# LANGUAGE MagicHash #-}
 
 module NegativeLiterals where
 

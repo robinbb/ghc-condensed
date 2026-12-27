@@ -85,7 +85,7 @@ module Network.Socket.Types (
     , MulticastGroup(..)
     ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function (id, ($), (.))

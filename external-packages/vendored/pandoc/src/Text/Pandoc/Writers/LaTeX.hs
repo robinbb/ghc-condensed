@@ -19,7 +19,7 @@ module Text.Pandoc.Writers.LaTeX (
   , writeBeamer
   ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate, error)
+import Prelude (fromInteger, fromRational, error)
 import Data.List (all, any, break, concat, elem, filter, foldr, 
                   length, lookup, map, notElem, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -74,7 +74,7 @@ instance Floating CR where
   pi = 16*atan (1/5) - 4*atan (1/239)
   sqrt x = CR_ (\p -> floorsqrt (x' (2*p))) where (CR_ x') = x
   log x | t < 0  = error "log of negative number\n"
-        | t <= 2 = - log (recip x)
+        | t <= 2 = -(log (recip x))
         | t <= 8 = log_dr x
         | otherwise = {- 8 < t -}
                       log_dr (div2n x n)
@@ -119,7 +119,7 @@ sin_rc (n,y) | n == 0    = s
              | n == 1    = sqrt1By2*(c+s)
              | n == 2    = c
              | n == 3    = sqrt1By2*(c-s)
-             | otherwise = {- n >= 4 -} -sin_rc(n-4,y)
+             | otherwise = {- n >= 4 -} -(sin_rc(n-4,y))
              where s = sin_dr y; c = cos_dr y
 cos_rc (n,y) = sin_rc ((n+2) `mod` 8,y)
 
@@ -164,7 +164,7 @@ power_series ps terms (CR_ x')
 piBy2,piBy4,log2,sqrt1By2 :: CR
 piBy2    = div2n pi 1
 piBy4    = div2n pi 2
-log2     = -log_drx (recip (fromInteger 2))
+log2     = -(log_drx (recip (fromInteger 2)))
 sqrt1By2 = sqrt (recip (fromInteger 2))
 
 instance Enum CR where
@@ -201,7 +201,7 @@ get_str d x
     (s,ds') = let s' = maybe (error "head: empty list") NE.head (NE.nonEmpty ds) == '-'
               in (s', if s' then maybe (error "tail: empty list") NE.tail (NE.nonEmpty ds) else ds)
     ds''    = take (max (d+1-length ds') 0) (repeat '0') ++ ds'
-    (zs,fs) = splitAt (length ds'' -d) ds''
+    (zs,fs) = splitAt (length ds'' - d) ds''
 
 instance Read CR where
   readsPrec _ = readSigned

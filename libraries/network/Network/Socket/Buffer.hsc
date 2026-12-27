@@ -22,7 +22,7 @@ module Network.Socket.Buffer (
   , recvBufMsgOv
   ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (otherwise, (||))
 import Data.Function (($))

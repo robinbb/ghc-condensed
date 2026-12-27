@@ -117,7 +117,7 @@ listremove1 = foldl remove1
 -- onedge can be defined without specifying onedgex and onedgey
 
 onedge :: Int -> Bool
-onedge n = n == dpxyorig || n == dpxyorig + (dpxynum -1) * dpxygap
+onedge n = n == dpxyorig || n == dpxyorig + (dpxynum - 1) * dpxygap
 
 -- similarly the method of finding the nearest x or y points
 -- on the grid are equivalent

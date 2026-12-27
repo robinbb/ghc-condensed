@@ -60,7 +60,7 @@ module System.Posix.IO.Common (
 
 import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False), otherwise)

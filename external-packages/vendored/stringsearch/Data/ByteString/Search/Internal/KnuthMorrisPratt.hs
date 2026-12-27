@@ -39,7 +39,7 @@ module Data.ByteString.Search.Internal.KnuthMorrisPratt ( -- * Overview
                                                           , matchSS
                                                           ) where
 
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Bool (Bool(False, True), otherwise)
