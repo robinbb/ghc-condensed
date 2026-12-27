@@ -137,6 +137,33 @@ main :: IO ()
 main = print (countLines "a\nb" + countAll ["x"])
 ```
 
+When the inner binding repeats the definition that it shadows, as this
+local `exitSuccess` repeats the one that `System.Exit` exports, delete it
+rather than rename it: the outer name then serves every use with the same
+meaning, and the module keeps one definition, not two.
+
+```{.haskell example=shadowing-duplicate variant=before ghc=ok staging-options="-Werror=name-shadowing" ghc-staged=fail:GHC-63397 fork=fail:GHC-63397 run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+import System.Exit
+
+main :: IO ()
+main = putStrLn "done" >> exitSuccess
+  where
+    exitSuccess = exitWith ExitSuccess
+```
+
+```{.haskell example=shadowing-duplicate variant=after staging-options="-Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+import System.Exit
+
+main :: IO ()
+main = putStrLn "done" >> exitSuccess
+```
+
 A variable named like a record field is exempt: in `shift x p` below, the
 argument `x` does not shadow the field `x`. GHC exempts it only when
 NamedFieldPuns or RecordWildCards is on, which GHC2021 and GHC2024
@@ -365,7 +392,12 @@ main = print (double 4 + 1)
 ```
 
 The rewrite deletes the dead definitions, or exports them where they are
-meant for other modules.
+meant for other modules. Delete a definition that no other module can
+have wanted: a helper in `Main`, or in a module that the package does not
+expose. Export it when the module is part of a library's interface and
+its export list already offers definitions of the same kind, as a
+companion of exported functions, since the package's users may call it.
+In `Main` here, the two are deleted.
 
 ```{.haskell example=unused-top-level variant=after staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
@@ -377,6 +409,33 @@ double n = n * 2
 
 main :: IO ()
 main = print (double 4 + 1)
+```
+
+In a module that a library exposes, a definition beside exported ones of
+its kind is exported instead.
+
+```{.haskell example=unused-top-level-export variant=before ghc=ok staging-options="-Werror=unused-top-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910}
+module Geometry (area) where
+
+import Prelude (Int, fromInteger, (*), (+))
+
+area :: Int -> Int -> Int
+area width height = width * height
+
+perimeter :: Int -> Int -> Int
+perimeter width height = 2 * (width + height)
+```
+
+```{.haskell example=unused-top-level-export variant=after staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok}
+module Geometry (area, perimeter) where
+
+import Prelude (Int, fromInteger, (*), (+))
+
+area :: Int -> Int -> Int
+area width height = width * height
+
+perimeter :: Int -> Int -> Int
+perimeter width height = 2 * (width + height)
 ```
 
 A name that begins with an underscore is never reported, but it keeps

@@ -17,14 +17,14 @@ libraries that it ships. This chapter treats those.
 ## `head`, `tail`, `init` and `last`
 
 GHC's Prelude and `Data.List` export `head`, `tail`, `init` and `last`,
-which fail at run time on an empty list; GHC warns about uses of `head`
-and `tail` under the `x-partial` warning category. ghc-condensed's
-libraries do not define the four functions at all: they are absent from
-`Prelude`, `Data.List`, `GHC.List` and `GHC.OldList`. An import item that
-names one is an error, `GHC-61689` (the module does not export it), and a
-use under a whole import is a name not in scope, `GHC-88464`. The
-functions of the same names in `Data.List.NonEmpty`, `Data.Text`,
-`Data.ByteString` and other libraries are unaffected.
+which fail at run time on an empty list; GHC warns about uses of all four
+under the `x-partial` warning category. ghc-condensed's libraries do not
+define the four functions at all: they are absent from `Prelude`,
+`Data.List`, `GHC.List` and `GHC.OldList`. An import item that names one is
+an error, `GHC-61689` (the module does not export it), and a use under a
+whole import is a name not in scope, `GHC-88464`. The functions of the same
+names in `Data.List.NonEmpty`, `Data.Text`, `Data.ByteString` and other
+libraries are unaffected.
 
 ```{.haskell example=head-of-list variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
 module Main (main) where
@@ -84,6 +84,37 @@ firstOr d xs = case xs of
 
 main :: IO ()
 main = print (firstOr 0 [7, 8])
+```
+
+A pattern reaches only the front of a list. For `last` and `init` after
+such a test, a `case` on `NE.nonEmpty` makes the test and gives the
+non-empty list to `NE.last` or `NE.init`.
+
+```{.haskell example=last-after-test variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, last, null, print)
+
+lastOr :: Int -> [Int] -> Int
+lastOr d xs = if null xs then d else last xs
+
+main :: IO ()
+main = print (lastOr 0 [7, 8])
+```
+
+```{.haskell example=last-after-test variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import qualified Data.List.NonEmpty as NE
+import Prelude (IO, Int, Maybe (Just, Nothing), fromInteger, print)
+
+lastOr :: Int -> [Int] -> Int
+lastOr d xs = case NE.nonEmpty xs of
+  Just ys -> NE.last ys
+  Nothing -> d
+
+main :: IO ()
+main = print (lastOr 0 [7, 8])
 ```
 
 ### `drop 1` for `tail`

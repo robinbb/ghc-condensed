@@ -543,8 +543,90 @@ main :: IO ()
 main = print (sort [3, 1, 2 :: Int])
 ```
 
-An import that only one branch of a CPP conditional uses goes inside that
-branch, since the other configurations of the module see it unused.
+### Imports under CPP
+
+A module under CPP is compiled in one configuration at a time, and each
+configuration must use every import that it sees. An import that only one
+branch of a conditional uses goes inside that branch. An import inside a
+branch that an unconditional import of the same module already covers is
+unused in every configuration: GHC credits each use to the whole import,
+and the fork reports the branch's import, `GHC-66111`.
+
+```{.haskell example=cpp-covered-import variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-66111 fork=fail:GHC-66111 run=yes}
+{-# LANGUAGE CPP #-}
+module Main (main) where
+
+import Data.List
+#if MIN_VERSION_base(4,8,0)
+import Data.List (foldl')
+#endif
+import Prelude (IO, Int, fromInteger, print, (+))
+
+main :: IO ()
+main = print (foldl' (+) 0 (sort [3, 1, 2 :: Int]))
+```
+
+The rewrite deletes the branch's import, and the conditional with it.
+
+```{.haskell example=cpp-covered-import variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.List
+import Prelude (IO, Int, fromInteger, print, (+))
+
+main :: IO ()
+main = print (foldl' (+) 0 (sort [3, 1, 2 :: Int]))
+```
+
+A Prelude name that only one branch uses is the same case: one item list
+that serves both branches names something that each configuration leaves
+unused, `GHC-38856`.
+
+```{.haskell example=cpp-branch-names variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-38856 fork=fail:GHC-38856 run=yes}
+{-# LANGUAGE CPP #-}
+module Main (main) where
+
+import Prelude (IO, Int, foldr, fromInteger, print, sum, (+))
+
+total :: [Int] -> Int
+#if MIN_VERSION_base(4,8,0)
+total xs = sum xs
+#else
+total xs = foldr (+) 0 xs
+#endif
+
+main :: IO ()
+main = print (total [1, 2, 3])
+```
+
+The rewrite keeps the names that every branch uses in one list, and gives
+each branch an import of its own for the rest.
+
+```{.haskell example=cpp-branch-names variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE CPP #-}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print)
+#if MIN_VERSION_base(4,8,0)
+import Prelude (sum)
+#else
+import Prelude (foldr, (+))
+#endif
+
+total :: [Int] -> Int
+#if MIN_VERSION_base(4,8,0)
+total xs = sum xs
+#else
+total xs = foldr (+) 0 xs
+#endif
+
+main :: IO ()
+main = print (total [1, 2, 3])
+```
+
+`check` compiles each example in the configuration that the compilers
+take, here the first branch; the other configurations are checked by
+building in them.
 
 ### A name imported twice
 

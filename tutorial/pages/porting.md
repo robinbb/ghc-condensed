@@ -26,6 +26,11 @@ A port has two stages, and each runs the same loop.
     code is written for the fork: the tutorial does not check whether GHC
     still accepts it.
 
+The staging stage is optional. It saves rounds with the fork, and lets the
+changes land while the code still builds with GHC, but the fork itself
+reports everything that the port must change. Without a stock GHC to stage
+with, start with the move.
+
 The loop, in either stage:
 
 1.  Compile the module with the stage's compiler.
