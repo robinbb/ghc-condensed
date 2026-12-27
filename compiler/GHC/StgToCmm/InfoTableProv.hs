@@ -1,14 +1,6 @@
-{-# LANGUAGE CPP #-}
-
 module GHC.StgToCmm.InfoTableProv (emitIpeBufferListNode) where
 
 import Foreign
-
-#if defined(HAVE_LIBZSTD)
-import Foreign.C.Types
-import qualified Data.ByteString.Internal as BSI
-import GHC.IO (unsafePerformIO)
-#endif
 
 import Data.Char
 import Data.Foldable
@@ -39,37 +31,6 @@ import qualified Data.ByteString.Lazy as BSL
 import qualified Data.Map.Strict as M
 
 {-
-Note [Compression and Decompression of IPE data]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Compiling with `-finfo-table-map` causes build results to include a map from
-info tables to source positions called the info table provenance entry (IPE)
-map. See Note [Mapping Info Tables to Source Positions]. The IPE information
-can grow the size of build results significantly. At the time of writing, a
-default build of GHC results in a total of 109M of libHSghc-*.so build results.
-A default+ipe build of GHC (see ./hadrian/doc/flavours.md) results in 262M of
-libHSghc-*.so build results without compression.
-
-We reduce the impact of IPE data on the size of build results by compressing
-the data before it is emitted using the zstd compression library. See
-Note [The Info Table Provenance Entry (IPE) Map] for information on the layout
-of IPE data on disk and in the RTS. We cannot simply compress all data held in
-the IPE entry buffer, as the pointers to info tables must be converted to
-memory addresses during linking. Therefore, we can only compress the strings
-table and the IPE entries themselves (which essentially only consist of indices
-into the strings table).
-
-With compression, a default+ipe build of GHC results in a total of 205M of
-libHSghc-*.so build results. This is over a 20% reduction from the uncompressed
-case.
-
-Decompression happens lazily, as it only occurs when the IPE map is
-constructed (which is also done lazily on first lookup or traversal). During
-construction, the 'compressed' field of each IPE buffer list node is examined.
-If the field indicates that the data has been compressed, the entry data and
-strings table are decompressed before continuing with the normal IPE map
-construction.
-
 Note [IPE Stripping and magic words]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -128,20 +89,14 @@ emitIpeBufferListNode this_mod ents dus0 = do
         tables :: [CmmStatic]
         tables = map (CmmStaticLit . CmmLabel . ipeInfoTablePtr) cg_ipes
 
-        uncompressed_strings :: BS.ByteString
-        uncompressed_strings = getStringTableStrings strtab
-
         strings_bytes :: BS.ByteString
-        strings_bytes = compress defaultCompressionLevel uncompressed_strings
+        strings_bytes = getStringTableStrings strtab
 
         strings :: [CmmStatic]
         strings = [CmmString (ipe_header `mappend` strings_bytes)]
 
-        uncompressed_entries :: BS.ByteString
-        uncompressed_entries = toIpeBufferEntries (platformByteOrder platform) cg_ipes
-
         entries_bytes :: BS.ByteString
-        entries_bytes = compress defaultCompressionLevel uncompressed_entries
+        entries_bytes = toIpeBufferEntries (platformByteOrder platform) cg_ipes
 
         entries :: [CmmStatic]
         entries = [CmmString (ipe_header `mappend` entries_bytes)]
@@ -180,9 +135,6 @@ emitIpeBufferListNode this_mod ents dus0 = do
             -- 'node_id' field
           , zeroCLit platform
 
-            -- 'compressed' field
-          , int' do_compress
-
             -- 'count' field
           , int' $ length cg_ipes
 
@@ -192,14 +144,8 @@ emitIpeBufferListNode this_mod ents dus0 = do
             -- 'entries' field
           , CmmLabel entries_lbl
 
-            -- 'entries_size' field (decompressed size)
-          , int' $ BS.length uncompressed_entries
-
             -- 'string_table' field
           , CmmLabel strings_lbl
-
-            -- 'string_table_size' field (decompressed size)
-          , int' $ BS.length uncompressed_strings
 
             -- 'module_name' field
           , CmmInt (fromIntegral module_name) W32
@@ -320,44 +266,3 @@ lookupStringTable str = state $ \st ->
                         }
               res = fromIntegral (stLength st)
           in (res, st')
-
-do_compress :: Int
-compress    :: Int -> BS.ByteString -> BS.ByteString
-#if !defined(HAVE_LIBZSTD)
-do_compress   = 0
-compress _ bs = bs
-#else
-do_compress = 1
-
-compress clvl (BSI.PS srcForeignPtr off len) = unsafePerformIO $
-    withForeignPtr srcForeignPtr $ \srcPtr -> do
-      maxCompressedSize <- zstd_compress_bound $ fromIntegral len
-      dstForeignPtr <- BSI.mallocByteString (fromIntegral maxCompressedSize)
-      withForeignPtr dstForeignPtr $ \dstPtr -> do
-        compressedSize <- fromIntegral <$>
-          zstd_compress
-            dstPtr
-            maxCompressedSize
-            (srcPtr `plusPtr` off)
-            (fromIntegral len)
-            (fromIntegral clvl)
-        BSI.create compressedSize $ \p -> copyBytes p dstPtr compressedSize
-
-foreign import ccall unsafe "ZSTD_compress"
-    zstd_compress ::
-         Ptr dst -- ^ Destination buffer
-      -> CSize   -- ^ Capacity of destination buffer
-      -> Ptr src -- ^ Source buffer
-      -> CSize   -- ^ Size of source buffer
-      -> CInt    -- ^ Compression level
-      -> IO CSize
-
--- | Compute the maximum compressed size for a given source buffer size
-foreign import ccall unsafe "ZSTD_compressBound"
-    zstd_compress_bound ::
-         CSize -- ^ Size of source buffer
-      -> IO CSize
-#endif
-
-defaultCompressionLevel :: Int
-defaultCompressionLevel = 3

@@ -142,7 +142,7 @@ hadrian/build -j --flavour=default+late_ccs --build-root=_build-lateccs \
 ruby build-warnings/warnings.rb compare build-warnings/baseline.txt \
     build.log
 hadrian/build test -j --flavour=default+late_ccs \
-    --build-root=_build-lateccs --skip-test=mostly-static \
+    --build-root=_build-lateccs \
     --summary=_build-lateccs/testsuite_summary.txt
 hadrian/build test ... --test-accept --only="T1 T2"
 ruby external-packages/check.rb --tier N --build-root _build-lateccs
@@ -198,8 +198,7 @@ ruby external-packages/check.rb --tier N --build-root _build-lateccs
   (haddock's typecheck-only pass adds about 76 selector warnings). When
   stage 0 rebuilt, pre-existing stage-0 sites appear above the baseline, 70
   in 32 entries after a clean build (2026-12-16): report them as
-  pre-existing and move on. The 54 cpp `error:` lines about `HAVE_LIBZSTD`
-  redefinition are in every log. Refresh the baseline with `warnings.rb
+  pre-existing and move on. Refresh the baseline with `warnings.rb
   extract` only when a change is meant to alter it, and say so in the
   commit.
 - The testsuite comparison collapses all whitespace before comparing, so the

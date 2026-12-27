@@ -7,7 +7,7 @@ lines.each_with_index do |l, i|
   j = i - 1
   j -= 1 while j >= 0 && lines[j] !~ /\A(\*\*\*|=====>)/
   block = lines[(j + 1)...i]
-  keep = block.grep(/error:|Error|Compile failed|Wrong exit|exit code|^[-+](?![-+])|Not in scope|not in scope|panic|Exception|expected|Actual|stat|bytes/).reject { |x| x =~ /HAVE_LIBZSTD/ }
+  keep = block.grep(/error:|Error|Compile failed|Wrong exit|exit code|^[-+](?![-+])|Not in scope|not in scope|panic|Exception|expected|Actual|stat|bytes/)
   puts "== #{name} (#{block.size} lines)"
   puts keep.first(10).map { |x| '   ' + x.rstrip[0, 140] }
 end

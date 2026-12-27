@@ -49,14 +49,9 @@ ffi-lib-dir       =
 libnuma-include-dir   =
 libnuma-lib-dir       =
 
-libzstd-include-dir   =
-libzstd-lib-dir       =
-
 # Optional Dependencies:
 #=======================
 
-use-lib-zstd      = NO
-static-lib-zstd   = NO
 use-lib-numa      = NO
 use-lib-rt        = YES
 use-lib-bfd       = NO

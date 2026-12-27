@@ -76,8 +76,6 @@ data BuildSetting =
              | IconvLibDir
              | LibnumaIncludeDir
              | LibnumaLibDir
-             | LibZstdIncludeDir
-             | LibZstdLibDir
 
 -- | Look up the value of a 'Setting' in @cfg/system.config@, tracking the
 -- result.
@@ -119,8 +117,6 @@ buildSetting key stage = tgtConfig stage $ case key of
     IconvLibDir        -> "iconv-lib-dir"
     LibnumaIncludeDir  -> "libnuma-include-dir"
     LibnumaLibDir      -> "libnuma-lib-dir"
-    LibZstdIncludeDir  -> "libzstd-include-dir"
-    LibZstdLibDir      -> "libzstd-lib-dir"
   where
     tgtConfig Stage0 {} = lookupHostBuildConfig
     tgtConfig Stage1 = lookupHostBuildConfig

@@ -83,18 +83,14 @@ invocations can omit `--flavour`.
 
 To run the full testsuite:
 
-    $ hadrian/build test -j --skip-test=mostly-static \
-          --summary=_build/testsuite_summary.txt
+    $ hadrian/build test -j --summary=_build/testsuite_summary.txt
 
 `--summary` puts the driver's summary file in the build root; without it
 hadrian writes `testsuite_summary.txt` into the repository root.
 
-`mostly-static` is skipped because it links against `libzstd.a`, and the
-zstd package that ghc.nix supplies ships only the shared library. With that
-one test skipped, the testsuite finishes with no unexpected failures in this
-environment (verified 2026-11-10: 11409 tests, about 10 minutes on 28 cores,
-after a 20-minute build). To run a single test, pass `--only=NAME`;
-`hadrian/doc/testsuite.md` lists the other options.
+The testsuite finishes with no unexpected failures in this environment, in
+about 10 minutes on 28 cores, after a 20-minute build. To run a single test,
+pass `--only=NAME`; `hadrian/doc/testsuite.md` lists the other options.
 
 The build log is worth keeping too. Hadrian prints every warning the
 compilers emit, and `build-warnings/warnings.rb` extracts them from a

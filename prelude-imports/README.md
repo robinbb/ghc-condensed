@@ -201,7 +201,7 @@ included), dropping it where nothing was.
     ruby prelude-imports/imports.rb insert --json prelude-imports/measurements/insert-testsuite.json testsuite
     TMPDIR=... EXTRA_HC_OPTS="-ddump-minimal-imports -Wno-unused-imports" \
         nix develop --command hadrian/build test -j --flavour=default+late_ccs \
-        --build-root=_build-lateccs --skip-test=mostly-static --keep-test-files
+        --build-root=_build-lateccs --keep-test-files
     ruby prelude-imports/imports.rb collect --layout hadrian --dumps _build-lateccs/stage1 --dumps _build-lateccs/stage0 \
         --missing revert --json prelude-imports/measurements/collect-tree.json libraries utils ghc linters
     ruby prelude-imports/imports.rb collect --layout testsuite --dumps "$TMPDIR" --json ... testsuite

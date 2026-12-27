@@ -59,17 +59,14 @@ HaskellObj shouldFindOneIfItHasBeenRegistered(Capability *cap) {
 
     HaskellObj fortyTwo = UNTAG_CLOSURE(rts_mkInt(cap, 42));
     node->next = NULL;
-    node->compressed = 0;
     node->count = 1;
     node->tables[0] = get_itbl(fortyTwo);
     node->entries_block->entries[0] = makeAnyProvEntry(cap, &st, 42);
-    node->entries_size = sizeof(IpeBufferEntry);
 
     IpeStringTableBlock *string_table_block = malloc(sizeof(StgWord64) + st.size);
     string_table_block->magic = IPE_MAGIC_WORD;
     memcpy(string_table_block->string_table, st.buffer, st.size);
     node->string_table_block = string_table_block;
-    node->string_table_size = st.size;
 
     registerInfoProvList(node);
 
@@ -106,16 +103,13 @@ void shouldFindTwoIfTwoHaveBeenRegistered(Capability *cap,
 
     HaskellObj twentyThree = UNTAG_CLOSURE(rts_mkInt8(cap, 23));
     node->next = NULL;
-    node->compressed = 0;
     node->count = 1;
     node->tables[0] = get_itbl(twentyThree);
     node->entries_block->entries[0] = makeAnyProvEntry(cap, &st, 23);
-    node->entries_size = sizeof(IpeBufferEntry);
     IpeStringTableBlock *string_table_block = malloc(sizeof(StgWord64) + st.size);
     string_table_block->magic = IPE_MAGIC_WORD;
     memcpy(string_table_block->string_table, st.buffer, st.size);
     node->string_table_block = string_table_block;
-    node->string_table_size = st.size;
 
     registerInfoProvList(node);
 
@@ -139,18 +133,15 @@ void shouldFindTwoFromTheSameList(Capability *cap) {
     HaskellObj one = UNTAG_CLOSURE(rts_mkInt16(cap, 1));
     HaskellObj two = UNTAG_CLOSURE(rts_mkInt32(cap, 2));
     node->next = NULL;
-    node->compressed = 0;
     node->count = 2;
     node->tables[0] = get_itbl(one);
     node->tables[1] = get_itbl(two);
     node->entries_block->entries[0] = makeAnyProvEntry(cap, &st, 1);
     node->entries_block->entries[1] = makeAnyProvEntry(cap, &st, 2);
-    node->entries_size = sizeof(IpeBufferEntry) * 2;
     IpeStringTableBlock *string_table_block = malloc(sizeof(StgWord64) + st.size);
     string_table_block->magic = IPE_MAGIC_WORD;
     memcpy(string_table_block->string_table, st.buffer, st.size);
     node->string_table_block = string_table_block;
-    node->string_table_size = st.size;
 
     registerInfoProvList(node);
 

@@ -906,14 +906,6 @@ AC_SUBST([UseLibrt])
 GHC_ADJUSTORS_METHOD([Target])
 AC_SUBST([UseLibffiForAdjustors])
 
-dnl ** IPE data compression
-dnl --------------------------------------------------------------
-FP_FIND_LIBZSTD
-AC_SUBST(UseLibZstd)
-AC_SUBST(UseStaticLibZstd)
-AC_SUBST(LibZstdLibDir)
-AC_SUBST(LibZstdIncludeDir)
-
 dnl ** Other RTS features
 dnl --------------------------------------------------------------
 FP_FIND_LIBDW
@@ -1069,8 +1061,6 @@ echo "\
 echo "\
    Using optional dependencies:
       libnuma : $UseLibNuma
-      libzstd : $UseLibZstd
-         statically linked? : ${UseStaticLibZstd:-N/A}
       libdw   : $UseLibdw
 
    Using LLVM tools

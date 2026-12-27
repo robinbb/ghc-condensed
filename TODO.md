@@ -94,22 +94,20 @@ extensions B and C, under which no match needs them.
 
 ## Build
 
-- `HAVE_LIBZSTD` is defined twice in stage-0 modules that include the
-  bootstrap's `ghcconfig.h` or `MachDeps.h` (the Cmm lexer and parser): as
-  1 by `CPP-Options: -DHAVE_LIBZSTD` in `compiler/ghc.cabal.in`, since
-  configure found zstd, and as 0 by GHC 9.14.1's own `ghcautoconf.h`,
-  built without it. cpp warns, and GHC prints each warning under an
-  `error:` header: about 54 such lines in every build log that rebuilds
-  stage 0 (recorded since 2026-11-25). Harmless today, since the later 0
-  wins only in modules that do not test the macro (InfoTableProv tests
-  `defined(HAVE_LIBZSTD)`, true either way), but a stage-0 module that
-  tests `#if HAVE_LIBZSTD` after such an include would read 0. Stage 1
-  sees 1 from both sources and warns nothing. Open: drop the cabal
-  definition in favour of the rts header, or pass it only where the
-  bootstrap agrees; and whether GHC should label a cpp warning `error:`.
+- Configure musl for a fully static build: a Nix shell whose C library is
+  musl, with static gmp, libffi, numa and libdw (or without the last two),
+  and Hadrian's `fully_static` flavour. The `fully-static` test is skipped
+  until then, since `have_fully_static_linking` asks for a musl system;
+  `mostly-static` covers what glibc allows (2026-12-27).
 
 ## Done
 
+- zstd is gone (2026-12-27): `-finfo-table-map` data is never compressed,
+  so the compiler and the rts no longer link libzstd, `configure` and
+  Hadrian have no option for it, and `HAVE_LIBZSTD`, which a stage-0 module
+  saw defined twice, is no macro of the tree's. The Nix shell's libdw is
+  built without it. `mostly-static` passes over libdw and libelf, as it did
+  over libnuma, and need not be skipped.
 - `LexicalNegation` and `NegativeLiterals` (2026-12-26), hard-coded on: `-x`
   is a negation, `(- x)` a section, `-5` one literal that calls no `negate`,
   and a negation before an operator tighter than 6 other than `*` and `/` is

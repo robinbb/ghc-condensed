@@ -39,8 +39,6 @@ packageArgs = do
     cursesLibraryDir <- staged (buildSetting CursesLibDir)
     ffiIncludeDir  <- staged (buildSetting FfiIncludeDir)
     ffiLibraryDir  <- staged (buildSetting FfiLibDir)
-    libzstdIncludeDir <- staged (buildSetting LibZstdIncludeDir)
-    libzstdLibraryDir <- staged (buildSetting LibZstdLibDir)
     stageVersion <- readVersion <$> (expr $ ghcVersionStage stage)
 
     mconcat
@@ -141,7 +139,6 @@ packageArgs = do
           , builder (Cabal Setup) ? mconcat
             [ anyTargetOs stage [OSOpenBSD] ? arg "--ld-options=-E"
             , compilerStageOption ghcProfiled ? arg "--ghc-pkg-option=--force"
-            , cabalExtraDirs libzstdIncludeDir libzstdLibraryDir
             ]
 
           , builder (Cabal Flags) ? mconcat
@@ -157,13 +154,11 @@ packageArgs = do
             --    the target and can use target's own ghci object linker
             [ andM [expr (ghcWithInterpreter stage), orM [expr (notM cross), stage2]] `cabalFlag` "internal-interpreter"
             , arg "-build-tool-depends"
-            , staged (buildFlag UseLibzstd) `cabalFlag` "with-libzstd"
             -- ROMES: While the boot compiler is not updated wrt -this-unit-id
             -- not being fixed to `ghc`, when building stage0, we must set
             -- -this-unit-id to `ghc` because the boot compiler expects that.
             -- We do it through a cabal flag in ghc.cabal
             , stageVersion < makeVersion [9,8,1] ? arg "+hadrian-stage0"
-            , staged (buildFlag StaticLibzstd) `cabalFlag` "static-libzstd"
             , stage0 `cabalFlag` "bootstrap"
             ]
 
@@ -366,8 +361,6 @@ rtsPackageArgs = package rts ? do
     libdwLibraryDir   <- staged (\s -> queryTargetTarget s (Lib.libraryPath <=< tgtRTSWithLibdw))
     libnumaIncludeDir <- staged (buildSetting LibnumaIncludeDir)
     libnumaLibraryDir <- staged (buildSetting LibnumaLibDir)
-    libzstdIncludeDir <- staged (buildSetting LibZstdIncludeDir)
-    libzstdLibraryDir <- staged (buildSetting LibZstdLibDir)
 
     cross <- expr $ crossStage stage
     let stage' = if cross then
@@ -477,8 +470,6 @@ rtsPackageArgs = package rts ? do
           , buildFlag NeedLibatomic stage     `cabalFlag` "need-atomic"
           , useLibdw stage                    `cabalFlag` "libdw"
           , buildFlag UseLibnuma stage        `cabalFlag` "libnuma"
-          , buildFlag UseLibzstd stage        `cabalFlag` "libzstd"
-          , buildFlag StaticLibzstd stage     `cabalFlag` "static-libzstd"
           , queryTargetTarget stage tgtSymbolsHaveLeadingUnderscore `cabalFlag` "leading-underscore"
           , ghcUnreg                          `cabalFlag` "unregisterised"
           , ghcEnableTNC                      `cabalFlag` "tables-next-to-code"
@@ -486,7 +477,6 @@ rtsPackageArgs = package rts ? do
         , builder (Cabal Setup) ? mconcat
               [ useLibdw stage ? cabalExtraDirs (fromMaybe "" libdwIncludeDir) (fromMaybe "" libdwLibraryDir)
               , cabalExtraDirs libnumaIncludeDir libnumaLibraryDir
-              , cabalExtraDirs libzstdIncludeDir libzstdLibraryDir
               ]
         , builder (Cc (FindCDependencies CDep)) ? cArgs
         , builder (Cc (FindCDependencies  CxxDep)) ? cArgs

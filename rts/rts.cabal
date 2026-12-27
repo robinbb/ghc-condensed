@@ -46,12 +46,6 @@ flag libdw
 flag libnuma
   default: False
   manual: True
-flag libzstd
-  default: False
-  manual: True
-flag static-libzstd
-  default: False
-  manual: True
 flag leading-underscore
   default: False
   manual: True
@@ -256,15 +250,6 @@ library
       if flag(libnuma)
          extra-libraries: numa
          extra-libraries-static: numa
-      if flag(libzstd)
-         if flag(static-libzstd)
-            if os(darwin)
-               buildable: False
-            else
-               extra-libraries: :libzstd.a
-         else
-            extra-libraries: zstd
-         extra-libraries-static: zstd
       if !flag(smp)
          cpp-options: -DNOSMP
 

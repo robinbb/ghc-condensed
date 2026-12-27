@@ -20,10 +20,6 @@
 #include <fs_rts.h>
 #include <string.h>
 
-#if HAVE_LIBZSTD == 1
-#include <zstd.h>
-#endif
-
 #if defined(TRACING)
 #include "Trace.h"
 #endif
@@ -104,7 +100,6 @@ static IpeBufferListNode *ipeBufferList = NULL;
 // A global counter which is used to give an IPE entry a unique value across runs.
 static StgWord next_module_id = 1; // Start at 1 to reserve 0 as "invalid"
 
-static void decompressIPEBufferListNodeIfCompressed(IpeBufferListNode*);
 static void updateIpeMap(void);
 
 // Check whether the IpeBufferListNode has the relevant magic words.
@@ -134,7 +129,6 @@ void exitIpe(void) { }
 static InfoProvEnt ipeBufferEntryToIpe(const IpeBufferListNode *node, uint32_t idx)
 {
     CHECK(idx < node->count);
-    CHECK(!node->compressed);
     const char *strings = node->string_table_block->string_table;
     const IpeBufferEntry *ent = &node->entries_block->entries[idx];
     return (InfoProvEnt) {
@@ -188,8 +182,6 @@ void dumpIPEToEventLog(void) {
         IpeBufferListNode *node = RELAXED_LOAD(&ipeBufferList);
         while (node != NULL) {
             if (ipe_node_valid(node)){
-              decompressIPEBufferListNodeIfCompressed(node);
-
               for (uint32_t i = 0; i < node->count; i++) {
                   const InfoProvEnt ent = ipeBufferEntryToIpe(node, i);
                   traceIPE(&ent);
@@ -300,9 +292,6 @@ void updateIpeMap(void) {
     while (pending != NULL) {
         IpeBufferListNode *node = pending;
 
-        // Decompress if compressed
-        decompressIPEBufferListNodeIfCompressed(node);
-
         // Insert entries into ipeMap
         IpeMapEntry *map_ents = stgMallocBytes(node->count * sizeof(IpeMapEntry), "updateIpeMap: ip_ents");
         for (uint32_t i = 0; i < node->count; i++) {
@@ -316,61 +305,6 @@ void updateIpeMap(void) {
     }
 
     RELEASE_LOCK(&ipeMapLock);
-}
-
-/* Decompress the IPE data and strings table referenced by an IPE buffer list
- * node if it is compressed. After returning node->compressed with be 0 and the
- * string_table and entries fields will have their uncompressed values.
- */
-void decompressIPEBufferListNodeIfCompressed(IpeBufferListNode *node) {
-    if (node->compressed == 1) {
-        node->compressed = 0;
-
-        // The IPE list buffer node indicates that the strings table and
-        // entries list has been compressed. If zstd is not available, fail.
-        // If zstd is available, decompress.
-#if HAVE_LIBZSTD == 0
-        barf("An IPE buffer list node has been compressed, but the "
-             "decompression library (zstd) is not available.");
-#else
-        // Decompress string table
-        size_t compressed_sz = ZSTD_findFrameCompressedSize(
-            node->string_table_block->string_table,
-            node->string_table_size
-        );
-        IpeStringTableBlock *decompressed_strings = stgMallocBytes(
-            sizeof(IpeStringTableBlock) + node->string_table_size,
-            "updateIpeMap: decompressed_strings"
-        );
-        decompressed_strings->magic = IPE_MAGIC_WORD;
-        ZSTD_decompress(
-            decompressed_strings->string_table,
-            node->string_table_size,
-            node->string_table_block->string_table,
-            compressed_sz
-        );
-        node->string_table_block = decompressed_strings;
-
-        // Decompress the IPE data
-        compressed_sz = ZSTD_findFrameCompressedSize(
-            node->entries_block->entries,
-            node->entries_size
-        );
-        IpeBufferEntryBlock *decompressed_entries = stgMallocBytes(
-            sizeof(IpeBufferEntryBlock) + node->entries_size,
-            "updateIpeMap: decompressed_entries"
-        );
-        decompressed_entries->magic = IPE_MAGIC_WORD;
-        ZSTD_decompress(
-            decompressed_entries->entries,
-            node->entries_size,
-            node->entries_block->entries,
-            compressed_sz
-        );
-        node->entries_block = decompressed_entries;
-#endif // HAVE_LIBZSTD == 0
-
-    }
 }
 
 #if defined(DEBUG)

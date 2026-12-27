@@ -3,7 +3,7 @@
 # Everything comes from ghc.nix <https://gitlab.haskell.org/ghc/ghc.nix>,
 # the GHC project's own Nix setup: a bootstrap GHC, cabal-install, alex,
 # happy, autotools, and the C libraries GHC links against (gmp, ncurses,
-# libffi, libdw, libnuma, zstd). See README.md, section "Nix", for usage.
+# libffi, libdw, libnuma). See README.md, section "Nix", for usage.
 #
 # ghc.nix pins its own nixpkgs and bootstrap GHC, but that nixpkgs
 # (nixos-25.11) has no GHC newer than 9.12.2, and the bootstrap compiler
@@ -27,7 +27,25 @@
         withHadrianDeps = true; # most of Hadrian's deps via Nix
         withDocs = false; # Sphinx + XeLaTeX: see the `docs` shell
         withIde = false; # haskell-language-server: see `ide`
+        withZstd = false; # nothing here uses it; ghc.nix has it on
+        withDwarf = false; # libdw comes from `elfutilsFor` below instead
       };
+
+      # libdw, for the rts's stack traces, as `withDwarf` would supply it but
+      # without zstd: nixpkgs' libdw links libzstd, to read debug sections
+      # compressed with it, and every program links the rts, hence libdw. The
+      # debuginfod client and server go too, since curl and libarchive bring
+      # zstd back.
+      elfutilsFor = system:
+        let pkgs = ghc-nix.inputs.nixpkgs.legacyPackages.${system};
+        in (pkgs.elfutils.override {
+          zstd = null;
+          enableDebuginfod = false;
+        }).overrideAttrs (old: {
+          # nixpkgs adds pkg-config with debuginfod only, but configure
+          # always needs it.
+          nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.pkg-config ];
+        });
 
       # System libraries needed by packages in external-packages/ (see
       # external-packages/README.md), taken from ghc.nix's own nixpkgs so
@@ -43,9 +61,23 @@
         };
 
       mkShell = system: extra:
+        let
+          elfutils = elfutilsFor system;
+          linux = ghc-nix.inputs.nixpkgs.legacyPackages.${system}.stdenv.isLinux;
+          optionals = cond: xs: if cond then xs else [ ];
+        in
         (ghc-nix.legacy ({ inherit system; } // common // extra)).overrideAttrs
           (old: {
+            CONFIGURE_ARGS = old.CONFIGURE_ARGS ++ optionals linux [
+              "--with-libdw-includes=${elfutils.dev}/include"
+              "--with-libdw-libraries=${elfutils.out}/lib"
+              "--enable-dwarf-unwind"
+            ];
+            shellHook = old.shellHook + (if linux then ''
+              export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${elfutils.out}/lib"
+            '' else "");
             buildInputs = (old.buildInputs or [ ])
+              ++ optionals linux [ elfutils ]
               ++ (externalLibs system).buildInputs;
             nativeBuildInputs = (old.nativeBuildInputs or [ ])
               ++ (externalLibs system).nativeBuildInputs;

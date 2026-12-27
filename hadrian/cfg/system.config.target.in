@@ -55,14 +55,9 @@ ffi-lib-dir       = @FFILibDir@
 libnuma-include-dir   = @LibNumaIncludeDir@
 libnuma-lib-dir       = @LibNumaLibDir@
 
-libzstd-include-dir   = @LibZstdIncludeDir@
-libzstd-lib-dir       = @LibZstdLibDir@
-
 # Optional Dependencies:
 #=======================
 
-use-lib-zstd      = @UseLibZstd@
-static-lib-zstd   = @UseStaticLibZstd@
 use-lib-numa      = @UseLibNuma@
 use-lib-rt        = @UseLibrt@
 use-lib-bfd       = @UseLibbfd@

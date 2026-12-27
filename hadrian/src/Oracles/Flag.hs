@@ -31,8 +31,6 @@ data BuildFlag = CcLlvmBackend
           | BootstrapThreadedRts
           | BootstrapEventLoggingRts
           | UseLibnuma
-          | UseLibzstd
-          | StaticLibzstd
           | UseLibrt
           | UseLibbfd
           | NeedLibatomic
@@ -64,8 +62,6 @@ buildFlag f st =
             BootstrapThreadedRts -> "bootstrap-threaded-rts"
             BootstrapEventLoggingRts -> "bootstrap-event-logging-rts"
             UseLibnuma           -> "use-lib-numa"
-            UseLibzstd           -> "use-lib-zstd"
-            StaticLibzstd        -> "static-lib-zstd"
             UseLibrt             -> "use-lib-rt"
             UseLibbfd            -> "use-lib-bfd"
             NeedLibatomic        -> "need-libatomic"

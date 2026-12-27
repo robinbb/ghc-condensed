@@ -89,7 +89,6 @@ IpeBufferListNode *makeAnyProvEntries(Capability *cap, int start, int end) {
 
     // Set the rest of the fields
     node->next = NULL;
-    node->compressed = 0;
     node->count = n;
 
     IpeStringTableBlock *string_table_block =
