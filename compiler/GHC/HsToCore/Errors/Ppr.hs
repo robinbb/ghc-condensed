@@ -4,6 +4,7 @@ module GHC.HsToCore.Errors.Ppr where
 
 import GHC.Core.Predicate (isEvId)
 import GHC.Core.Type
+import GHC.Data.FastString (unpackFS)
 import GHC.Driver.Flags
 import GHC.Hs
 import GHC.HsToCore.Errors.Types
@@ -211,13 +212,18 @@ instance Diagnostic DsMessage where
            (text "the pattern-match checker sees through"
               <+> pprQuotedList cons <> comma
             $$ text "which" <+> cover cons <+> itsOrTheir cons <+> text "type without it")
-    DsFalseCompletePragma cons maxPatterns var nablas -> mkSimpleDecorated $
-      let us = map (\nabla -> pprUncovered nabla [var]) nablas
+    DsFalseCompletePragma cons maxPatterns var mb_view nablas -> mkSimpleDecorated $
+      let us = map (\nabla -> pprUncovered nabla [maybe var snd mb_view]) nablas
+          missed = case mb_view of
+            Nothing     -> text "Values not matched:"
+            Just (f, _) -> text "Results of" <+> quotes (ppr_fun f) <+> text "not matched:"
+          -- The key of a view's function begins with its unit
+          ppr_fun f = text (drop 1 (dropWhile (/= ':') (unpackFS f)))
       in vcat [ hang (text "This COMPLETE pragma is false:")
                      2
                      (pprQuotedList cons
                         <+> doOrDoes cons <+> text "not cover type" <+> quotes (ppr (idType var)))
-              , hang (text "Values not matched:")
+              , hang missed
                      4
                      (vcat (take maxPatterns us) $$ dots maxPatterns us) ]
 

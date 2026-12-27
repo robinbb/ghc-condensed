@@ -60,12 +60,12 @@ noMethodTest = do r <- try (evaluate (Just () `plus` Just ()))
 data R = R1 | R2
 
 pattern IsR1 :: R
-pattern IsR1 <- (isR1 -> True)
+pattern IsR1 <-
+  ((\r -> case r of
+      R1 -> True
+      R2 -> False)
+    -> True)
 {-# COMPLETE IsR1 #-}
-
-isR1 :: R -> Bool
-isR1 R1 = True
-isR1 R2 = False
 
 patMatchTest :: IO ()
 patMatchTest = catch (case test1 R2 of { R2 -> return (); R1 -> return () })

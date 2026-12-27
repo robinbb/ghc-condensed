@@ -22,6 +22,7 @@ module GHC.Core.PatSyn (
         patSynInstArgTys, patSynInstResTy, patSynFieldLabels,
         patSynFieldType,
         patSynShape, patSynShapeIrrefutable, patSynShapeRefutableView,
+        patSynShapeSoleView,
         patSynShapeFreeTyVars,
 
         pprPatSynType
@@ -29,7 +30,7 @@ module GHC.Core.PatSyn (
 
 import GHC.Prelude
 
-import GHC.Core.DataCon ( DataCon, dataConTyCon )
+import GHC.Core.DataCon ( DataCon, dataConTyCon, isVanillaDataCon )
 import GHC.Core.TyCon ( tyConDataCons )
 import GHC.Core.Type
 import GHC.Core.TyCo.Ppr
@@ -733,6 +734,25 @@ patSynShapeRefutableView (PSCon _ _ _ ss) = any patSynShapeRefutableView ss
 patSynShapeRefutableView (PSView _ _ s)   = not (patSynShapeIrrefutable s)
                                             || patSynShapeRefutableView s
 patSynShapeRefutableView _                = False
+
+-- | The view through a function at which alone a shape can fail: the fields
+-- that lead to it, each of a data type's only constructor, the function's
+-- key, the type of its result and the shape that matches the result, which
+-- holds no further view that may fail.
+-- See Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc
+patSynShapeSoleView :: PatSynShape -> Maybe ([Int], FastString, Type, PatSynShape)
+patSynShapeSoleView (PSBang s) = patSynShapeSoleView s
+patSynShapeSoleView (PSAs _ s) = patSynShapeSoleView s
+patSynShapeSoleView (PSCon dc _ [] ss)
+  | isVanillaDataCon dc
+  , isSingleton (tyConDataCons (dataConTyCon dc))
+  , [(i, s)] <- filter (not . patSynShapeIrrefutable . snd) (zip [0..] ss)
+  , Just (path, f, ty, result) <- patSynShapeSoleView s
+  = Just (i : path, f, ty, result)
+patSynShapeSoleView (PSView (PSViewFun f) ty s)
+  | not (patSynShapeIrrefutable s), not (patSynShapeRefutableView s)
+  = Just ([], f, ty, s)
+patSynShapeSoleView _ = Nothing
 
 -- | The type variables a shape mentions that it does not bind itself. A
 -- binder's kind may mention the binders before it.

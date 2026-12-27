@@ -1152,14 +1152,20 @@ matches on ``viewFin x``, whose type ``FinView 'Z`` has no constructor: ::
     finZAbsurd :: Fin 'Z -> a
     finZAbsurd x = case viewFin x of {}
 
+A set whose members all view the same value through the same function is
+false when they miss one of the function's results, which the error names:
+``{-# COMPLETE Even #-}`` misses the result ``False`` of ``isEven``. A
+function that never returns some value of its result type needs a narrower
+result type instead of a pragma.
+
 A set over views is not false, though, when the checker cannot show that
-its members cover their type, if they view through different functions
-that can fail,
-such as ``Data.Text``'s ``{-# COMPLETE Empty, (:<) #-}`` for ``pattern
-Empty <- (null -> True)`` and ``pattern x :< xs <- (uncons -> Just (x,
-xs))``: the checker does not know that ``null t`` is ``False`` exactly
-when ``uncons t`` is a ``Just``. Such a pragma is believed, as one over an
-opaque synonym is.
+its members cover their type and they view through different functions, or
+through a function beside a data constructor. ``Data.Text``'s
+``{-# COMPLETE Empty, (:<) #-}`` is such a set, for ``pattern Empty <-
+(null -> True)`` and ``pattern x :< xs <- (uncons -> Just (x, xs))``: the
+checker does not know that ``null t`` is ``False`` exactly when ``uncons
+t`` is a ``Just``. Such a pragma is believed, as one over an opaque
+synonym is.
 
 A synonym defined with any other view pattern that can fail (through a
 lambda, a partial application or a function applied to a dictionary), a

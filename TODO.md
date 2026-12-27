@@ -116,6 +116,9 @@ extensions B and C, under which no match needs them.
 
 ## Done
 
+- A `COMPLETE` pragma whose only view of a function's results leaves some
+  unmatched is a false pragma, an error (2026-12-26): master had believed
+  `{-# COMPLETE Small #-}` alone, and the match failed at run time.
 - Extensions B and C (2026-12-26): a transparent synonym may bind
   existentials, and a view through a top-level function is keyed by the
   function and may fail; a covering pragma is unnecessary over views too, an

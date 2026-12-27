@@ -55,7 +55,8 @@ import GHC.Types.Unique.Supply (getUniqueSupplyM)
 import GHC.Core.ConLike
 import GHC.Core.DataCon (eqSpecPreds)
 import GHC.Core.Multiplicity (scaledThing)
-import GHC.Core.PatSyn (patSynShape, patSynShapeRefutableView)
+import GHC.Core.PatSyn (PatSynShape, patSynShape, patSynShapeRefutableView, patSynShapeSoleView)
+import GHC.Core.TyCo.Compare (eqType)
 import GHC.Core.TyCon (isAlgTyCon, isFamilyTyCon, tyConTyVars)
 import GHC.Core.Type
 import GHC.Core
@@ -71,10 +72,11 @@ import GHC.Types.Id.Info
 import GHC.Tc.Utils.TcType (evVarPred)
 import GHC.HsToCore.Monad
 import GHC.Data.Bag
+import GHC.Data.FastString (FastString)
 import GHC.Data.OrdList
 
 import Control.Applicative ((<|>))
-import Control.Monad (when, forM_)
+import Control.Monad (when, forM_, guard, zipWithM)
 import Data.Functor ((<&>))
 import Data.Maybe (catMaybes, isJust, listToMaybe)
 import qualified Data.Semigroup as Semi
@@ -465,23 +467,51 @@ pmcCompletePragmas sigs = do
       dflags <- getDynFlags
       let max_patterns = maxUncoveredPatterns dflags
           cons         = map fst members
-      x <- mkPmId scrut_ty
-      grds <- mapM (uncurry (member_grds x)) members
-      let match con grd
+          match con grd
             = PmMatch { pm_pats = grd
                       , pm_grhss = PmGRHSs { pgs_lcls = GdEnd
                                            , pgs_grhss = PmGRHS GdEnd (SrcInfo (L loc (ppr con))) :| [] } }
-      result <- unCA (checkMatchGroup (PmMatchGroup (NE.fromList (zipWith match cons grds)))) initNablas
-      uncovered <- getNFirstUncovered MinimalCover [x] (max_patterns + 1) (cr_uncov result)
-      case cr_approx result of
-        Approximate -> return ()
-        Precise
-          | null uncovered -> diagnosticDs (DsUnnecessaryCompletePragma cons)
-          | any refutable_view cons -> return ()
-          | otherwise      -> diagnosticDs (DsFalseCompletePragma cons max_patterns x uncovered)
+          -- The values of a variable that one clause per member, each
+          -- matching it by the given guards, does not cover; Nothing if
+          -- the check ran out of models
+          uncovered_by var grds = do
+            result <- unCA (checkMatchGroup (PmMatchGroup (NE.fromList (zipWith match cons grds)))) initNablas
+            uncovered <- getNFirstUncovered MinimalCover [var] (max_patterns + 1) (cr_uncov result)
+            return $ case cr_approx result of
+              Approximate -> Nothing
+              Precise     -> Just uncovered
+      x <- mkPmId scrut_ty
+      mb_uncovered <- uncovered_by x =<< mapM (uncurry (member_grds x)) members
+      forM_ mb_uncovered $ \uncovered ->
+        case () of
+         _ | null uncovered -> diagnosticDs (DsUnnecessaryCompletePragma cons)
+           | Just (f, res_ty, shapes) <- sole_view members -> do
+               y <- mkPmId res_ty
+               mb_results <- uncovered_by y =<<
+                 zipWithM (\(_, subst) shape -> desugarPatSynShape y subst shape []) members shapes
+               forM_ mb_results $ \results -> when (not (null results)) $
+                 diagnosticDs (DsFalseCompletePragma cons max_patterns x (Just (f, y)) results)
+           | any refutable_view cons -> return ()
+           | otherwise -> diagnosticDs (DsFalseCompletePragma cons max_patterns x Nothing uncovered)
 
-    -- A view that may fail can relate to another member's view in ways the
-    -- checker cannot see, so an uncovered value may be no value at all
+    -- The members' views, if each member can fail only at a view through the
+    -- one function, of the one part of the value: the function's key, its
+    -- result type and each member's shape for the result
+    sole_view :: [(ConLike, Subst)] -> Maybe (FastString, Type, [PatSynShape])
+    sole_view members = do
+      views <- mapM member_view members
+      (path, f, ty, _) <- listToMaybe views
+      guard (all (\(path', f', ty', _) -> path' == path && f' == f && ty' `eqType` ty) views)
+      return (f, ty, [ shape | (_, _, _, shape) <- views ])
+
+    member_view (PatSynCon ps, subst) = do
+      (path, f, ty, shape) <- patSynShapeSoleView =<< patSynShape ps
+      return (path, f, substTy subst ty, shape)
+    member_view (RealDataCon _, _) = Nothing
+
+    -- A view that may fail can relate to another member's view, or to a
+    -- constructor, in ways the checker cannot see, so an uncovered value may
+    -- be no value at all
     refutable_view (PatSynCon ps) = maybe False patSynShapeRefutableView (patSynShape ps)
     refutable_view (RealDataCon _) = False
 
@@ -535,6 +565,20 @@ function is one the checker knows nothing of beyond its purity, so a
 value it reports uncovered may be no value at all: Data.Text's @Empty@ is
 @(null -> True)@ and @(:<)@ is @(uncons -> Just (x, xs))@, and only the
 library knows that @null t@ is False exactly when @uncons t@ is a @Just@.
+
+That excuse needs a second view, or a constructor, for the function to be
+related to. When every member can fail at one place only, a view of the same
+part of the value through the same function ('patSynShapeSoleView'), the
+members' patterns for the function's result are all there is to the claim:
+
+    pattern Small <- (isSmall -> True)
+    {-# COMPLETE Small #-}
+
+covers Int only if isSmall never returns False, which its type does not say.
+So 'sole_view' members are checked again, against a variable of the result
+type, and the pragma is false when they miss a result, which the error names
+(TransparentPatSyn10). A library whose function never returns some result
+says so in the function's result type.
 
 A covering pragma over views is unnecessary although the checker uses it
 beyond a match on its members: it instantiates a variable that no clause

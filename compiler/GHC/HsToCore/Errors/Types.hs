@@ -11,6 +11,7 @@ import GHC.Driver.DynFlags (DynFlags, xopt)
 import GHC.Hs
 import GHC.HsToCore.Pmc.Solver.Types
 import GHC.Types.Error
+import GHC.Data.FastString (FastString)
 import GHC.Types.Id
 import GHC.Types.InlinePragma (ActivationGhc)
 import GHC.Types.Name (Name)
@@ -210,12 +211,16 @@ data DsMessage
       {-# COMPLETE L #-}
 
      Test cases:
-       TransparentPatSyn05
+       TransparentPatSyn05, TransparentPatSyn10
   -}
   | DsFalseCompletePragma ![ConLike]            -- ^ The members
                           !MaxUncoveredPatterns
                           !Id                    -- ^ The variable matched
-                          [Nabla]                -- ^ The values not matched
+                          !(Maybe (FastString, Id)) -- ^ The one function every member
+                                                 --   views through, by its key, and
+                                                 --   a variable for its result
+                          [Nabla]                -- ^ The values not matched, of the
+                                                 --   result if there is one
 
   deriving Generic
 
