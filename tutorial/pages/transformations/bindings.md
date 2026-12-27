@@ -391,13 +391,10 @@ main :: IO ()
 main = print (double 4 + 1)
 ```
 
-The rewrite deletes the dead definitions, or exports them where they are
-meant for other modules. Delete a definition that no other module can
-have wanted: a helper in `Main`, or in a module that the package does not
-expose. Export it when the module is part of a library's interface and
-its export list already offers definitions of the same kind, as a
-companion of exported functions, since the package's users may call it.
-In `Main` here, the two are deleted.
+The rewrite deletes the dead definitions, `triple` and `six`. Delete by
+default, in a library as in `Main`: nothing in the module uses such a
+definition and no other module can, so the program and the module's
+interface stay as they were.
 
 ```{.haskell example=unused-top-level variant=after staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
@@ -411,10 +408,50 @@ main :: IO ()
 main = print (double 4 + 1)
 ```
 
-In a module that a library exposes, a definition beside exported ones of
-its kind is exported instead.
+### Delete or export
+
+An export would silence the error too, but it adds a name to the module's
+interface. Every module that imports this one whole then has the name in
+scope, where it can clash with a name of its own, and the library has a
+function more to support. A port that must keep the package's interface
+cannot do it at all.
+
+A definition missing from an export list that offers others of its kind is
+no reason to export it, since the author may have left it out on purpose.
+Look for the signs: an export item that is commented out, a name such as
+`oldRowWidth`, a comment that calls the definition superseded, unfinished
+or internal. Here the export list holds two of them.
+
+```{.haskell example=unused-top-level-excluded variant=before ghc=ok staging-options="-Werror=unused-top-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910}
+module Rows (rowWidth {- , oldRowWidth -}) where
+
+import Prelude (Int, String, fromInteger, length, (*), (+))
+
+rowWidth :: Int -> String -> Int
+rowWidth margin row = 2 * margin + length row
+
+oldRowWidth :: String -> Int
+oldRowWidth row = length row
+```
+
+The rewrite deletes the definition, and the commented-out item with it.
+
+```{.haskell example=unused-top-level-excluded variant=after staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok}
+module Rows (rowWidth) where
+
+import Prelude (Int, String, fromInteger, length, (*), (+))
+
+rowWidth :: Int -> String -> Int
+rowWidth margin row = 2 * margin + length row
+```
+
+Export a definition only when it was clearly meant to be public and the
+export list forgot it: the package's own documentation offers it, say. The
+export is then a repair of the library, a change of its interface to be
+recorded as one. Here the module's description promises both functions.
 
 ```{.haskell example=unused-top-level-export variant=before ghc=ok staging-options="-Werror=unused-top-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910}
+-- | Rectangles: 'area' and 'perimeter' take a width and a height.
 module Geometry (area) where
 
 import Prelude (Int, fromInteger, (*), (+))
@@ -427,6 +464,7 @@ perimeter width height = 2 * (width + height)
 ```
 
 ```{.haskell example=unused-top-level-export variant=after staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok}
+-- | Rectangles: 'area' and 'perimeter' take a width and a height.
 module Geometry (area, perimeter) where
 
 import Prelude (Int, fromInteger, (*), (+))
@@ -437,6 +475,47 @@ area width height = width * height
 perimeter :: Int -> Int -> Int
 perimeter width height = 2 * (width + height)
 ```
+
+When the signs do not settle it, delete the definition and say so in the
+commit: a later export can bring it back, while a name once published is
+hard to withdraw.
+
+### Look for dead definitions first
+
+The fork reports an unused top-level definition only once the module
+typechecks, so the faults inside a dead definition come first. Here the
+fork's message names only the variable `margin`. Fixing that is wasted work,
+since the next round reports the whole of `oldRowWidth`.
+
+```{.haskell example=fault-in-dead-definition variant=before ghc=ok staging-options="-Werror=unused-top-binds" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910}
+module Rows (rowWidth) where
+
+import Prelude (Int, String, fromInteger, length, (*), (+))
+
+rowWidth :: Int -> String -> Int
+rowWidth margin row = 2 * margin + length row
+
+oldRowWidth :: Int -> String -> Int
+oldRowWidth margin row = length row
+```
+
+GHC with `-Werror=unused-top-binds` alone names the dead definition itself,
+as its message shows. Before the other staging options, build the package
+once with the plain warning, `-Wunused-top-binds`, which stops no module and
+so lists every module's dead definitions, and delete them. Without a stock
+GHC, when an error falls inside a definition that the module does not
+export, check that something uses the definition before fixing the error.
+
+```{.haskell example=fault-in-dead-definition variant=after staging-options="-Werror=unused-top-binds" ghc-staged=ok fork=ok}
+module Rows (rowWidth) where
+
+import Prelude (Int, String, fromInteger, length, (*), (+))
+
+rowWidth :: Int -> String -> Int
+rowWidth margin row = 2 * margin + length row
+```
+
+### Underscore names and constructors
 
 A name that begins with an underscore is never reported, but it keeps
 nothing alive: a use counts only from a definition that is itself used.
@@ -463,8 +542,8 @@ main :: IO ()
 main = print (double 4 + 1)
 ```
 
-The rewrite deletes `_six` and `triple`, as in the `after` variant above,
-or exports them where they are meant for other modules.
+The rewrite deletes `_six` and `triple`, as in the section's first `after`
+variant.
 
 A data constructor counts as used when an expression or a pattern
 mentions it. One that nothing mentions is unused, even when a wildcard

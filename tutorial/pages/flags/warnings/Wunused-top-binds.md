@@ -28,10 +28,14 @@ mentions is unused too, where GHC counted it as used (since 2026-12-23).
 
 ## What to do
 
-- Delete the definition, or export it where other modules are meant to use
-  it, as the [Names and bindings](../../transformations/bindings.md) chapter
-  shows in its section "Unused top-level definitions". An underscore
-  definition that nothing uses goes with what only it mentions.
+- Delete the definition, as the [Names and
+  bindings](../../transformations/bindings.md) chapter shows in its section
+  "Unused top-level definitions". Export it only when it was clearly meant
+  to be public, since an export changes the module's interface. An
+  underscore definition that nothing uses goes with what only it mentions.
+- Do this before the other rewrites: one build with GHC's plain
+  `-Wunused-top-binds` lists every module's dead definitions, whose other
+  faults then need no fix.
 - Delete the flag wherever it is named, in any spelling (with `-Wno-`,
   `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
   fields and on command lines. ghc-condensed rejects a warning flag that it

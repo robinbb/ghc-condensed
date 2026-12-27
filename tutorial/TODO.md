@@ -13,30 +13,7 @@ reports were kept only in a temporary directory, so what they met is
 recorded here. The items are in the order in which to fix them; the ones
 about Prelude import lists come last.
 
-1. **Unused top-level definitions: the rule for exporting is wrong for
-   libraries.** Names and bindings, "Unused top-level definitions", says
-   to export a definition of a module that is part of a library's
-   interface when its export list offers definitions of the same kind.
-   This led the polyparse agent to consider exporting `sat`
-   (Text.ParserCombinators.HuttonMeijerWallace) and `oldword`
-   (Text.Parse). The author had excluded both on purpose: `sat` is
-   commented out of the export list (`{-sat,-}`), and `oldword` is the
-   superseded version of `word`. Exporting changes the package's API, so
-   the agent deleted both instead.
-   - Reverse the default: delete an unused definition, and export it only
-     when it was clearly meant to be public.
-   - Name the signs of a deliberate exclusion: an export item commented
-     out, a name such as `old…`, or a comment saying so.
-   - Say that exporting changes the package's interface, which a port
-     that must keep its API cannot do.
-   - Say that the fork reports an unused top-level definition only after
-     the module typechecks. The agent fixed an unused variable inside
-     `oldword` one round before deleting the whole definition. Looking
-     for dead definitions first saves that round.
-   - Before rewriting, check how the corpus's ports chose between
-     deleting and exporting.
-
-2. **Patterns, "Keeping the exception": no help in keeping a failure's
+1. **Patterns, "Keeping the exception": no help in keeping a failure's
    exact message.** The polyparse agent had to keep two reachable failure
    paths byte for byte: `'\Q'` reaches an incomplete `mnemonic`, and
    `1e+` with the ByteString `word` reaches an incomplete `case`. It
@@ -64,7 +41,7 @@ about Prelude import lists come last.
      chapter's own examples choose new messages, such as
      `"head: empty list"`, that differ from GHC's.
 
-3. **`do` notation, "Discarded results": `_ <- e` is not always `e`.**
+2. **`do` notation, "Discarded results": `_ <- e` is not always `e`.**
    The section says that `_ <- e` and `void e` do the same as the
    original statement. That holds only when the monad's `(>>)` is its
    default: the original statement called `(>>)`, and `_ <- e` calls
@@ -73,7 +50,7 @@ about Prelude import lists come last.
    check with an example: a monad whose `(>>)` differs, and the changed
    output.
 
-4. **Classes and instances: `pure = return` when `Monad` is derived
+3. **Classes and instances: `pure = return` when `Monad` is derived
    through a newtype.** polyparse's Poly.Lazy and Poly.StateLazy derive
    `Monad` by GeneralizedNewtypeDeriving and define `pure f = return f`
    by hand. The rewrite for GHC-50928 moves the body of `return` to
@@ -81,14 +58,14 @@ about Prelude import lists come last.
    `pure f = P (pure f)`: `pure` wraps the underlying type's `pure`. Add
    this case with an example.
 
-5. **Library changes: `head`, `tail` and `init` used together.**
+4. **Library changes: `head`, `tail` and `init` used together.**
    polyparse's `parseList` did
    `if head w == '"' then return (init (tail w)) else fail …`. The chapter
    treats each function alone. The agent combined a pattern match on
    `('"':s)` with `NE.init`. Add one combined example. Check that it
    keeps the behaviour for an empty `w`.
 
-6. **The whole `import Prelude` of the method creates reports that the
+5. **The whole `import Prelude` of the method creates reports that the
    final list does not have.** Imports, "A package without Prelude
    imports", step 1. Both ports met this, and it was their most costly
    gap. While the whole import is in scope, every Prelude name is
@@ -118,7 +95,7 @@ about Prelude import lists come last.
    `shadowing-import` example is exactly the case that the method
    creates.
 
-7. **The method's practical details.** Both agents met all three.
+6. **The method's practical details.** Both agents met all three.
    - What the dump writes: one item per line, in GHC's order, in forms
      such as `Monad(..)`, `Semigroup(..)` and `Either(..)`. "The dump's
      line" is misleading: the agents reflowed the lists with scripts. Say
