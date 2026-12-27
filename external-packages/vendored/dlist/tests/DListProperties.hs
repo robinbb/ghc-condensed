@@ -118,7 +118,6 @@ prop_patterns :: [Int] -> Bool
 prop_patterns xs = case fromList xs of
   Nil -> xs == []
   Cons y ys -> xs == (y : ys)
-  _ -> False
 
 
 -- CPP: GHC >= 8 for NonEmpty, Semigroup

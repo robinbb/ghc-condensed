@@ -66,7 +66,7 @@ import GHC.Core.Make
 import GHC.Core.Class
 import GHC.Core.TyCon
 import GHC.Core.ConLike
-import GHC.Core.PatSyn ( PatSynShape(..) )
+import GHC.Core.PatSyn ( PatSynShape(..), PatSynView(..) )
 import GHC.Core.DataCon
 import GHC.Core.Opt.OccurAnal ( occurAnalyseBndrsAndExpr )
 import GHC.Core.Ppr
@@ -945,11 +945,15 @@ tc_iface_decl _ _ (IfacePatSyn{ ifName = name
      tc_shape IfPSWild            = return PSWild
      tc_shape (IfPSBang p)        = PSBang <$> tc_shape p
      tc_shape (IfPSAs n p)        = PSAs n <$> tc_shape p
-     tc_shape (IfPSCon dc tys ps) = PSCon <$> tcIfaceDataCon dc <*> mapM tcIfaceType tys
-                                          <*> mapM tc_shape ps
-     tc_shape (IfPSView n i ty p) = PSView n i <$> tcIfaceType ty <*> tc_shape p
+     tc_shape (IfPSCon dc tys bs ps) = do
+       { dc' <- tcIfaceDataCon dc
+       ; tys' <- mapM tcIfaceType tys
+       ; bindIfaceTyVars bs $ \ bs' -> PSCon dc' tys' bs' <$> mapM tc_shape ps }
+     tc_shape (IfPSView v ty p)   = PSView (tc_view v) <$> tcIfaceType ty <*> tc_shape p
      tc_shape (IfPSLitInt ty n i) = (\ty' -> PSLitInt ty' n i) <$> tcIfaceType ty
      tc_shape (IfPSLitChar c)     = return (PSLitChar c)
+     tc_view (IfPSViewPos n i) = PSViewPos n i
+     tc_view (IfPSViewFun f)   = PSViewFun f
      tc_pr :: (IfExtName, Bool) -> IfL (Name, Type, Bool)
      tc_pr (nm, b) = do { id' <- forkM (ppr nm) (tcIfaceExtId nm)
                         ; return (nm, idType id', b) }

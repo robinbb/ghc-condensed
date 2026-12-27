@@ -9,7 +9,7 @@
 module GHC.Core.PatSyn (
         -- * Main data types
         PatSyn(..), PatSynMatcher, PatSynBuilder, mkPatSyn,
-        PatSynShape(..),
+        PatSynShape(..), PatSynView(..), patSynViewFunKey,
 
         -- ** Type deconstruction
         patSynName, patSynArity, patSynVisArity,
@@ -21,7 +21,8 @@ module GHC.Core.PatSyn (
         patSynSig, patSynSigBndr,
         patSynInstArgTys, patSynInstResTy, patSynFieldLabels,
         patSynFieldType,
-        patSynShape, patSynShapeIrrefutable,
+        patSynShape, patSynShapeIrrefutable, patSynShapeRefutableView,
+        patSynShapeFreeTyVars,
 
         pprPatSynType
     ) where
@@ -37,6 +38,9 @@ import GHC.Types.Unique
 import GHC.Types.Basic
 import GHC.Types.Var
 import GHC.Types.FieldLabel
+import GHC.Types.Var.Set
+import GHC.Unit.Module ( moduleName, moduleUnit, moduleNameString, unitString )
+import GHC.Data.FastString
 
 import GHC.Utils.Misc
 import GHC.Utils.Outputable
@@ -109,16 +113,34 @@ data PatSynShape
   | PSBang PatSynShape                  -- ^ A bang pattern
   | PSAs !Int PatSynShape               -- ^ The n-th argument, an as-pattern
                                         --   whose pattern this matches too
-  | PSCon DataCon [Type] [PatSynShape]  -- ^ A data constructor at its
-                                        --   universal type arguments
-  | PSView Name Int Type PatSynShape   -- ^ A view pattern whose pattern
-                                        --   cannot fail, matched against
-                                        --   the view's result of this
-                                        --   type; the n-th view of the
-                                        --   synonym of that name
+  | PSCon DataCon [Type] [TyVar] [PatSynShape]
+                                        -- ^ A data constructor at its
+                                        --   universal type arguments,
+                                        --   binding its existential type
+                                        --   variables, which scope over
+                                        --   its fields' shapes
+  | PSView PatSynView Type PatSynShape  -- ^ A view pattern, matched
+                                        --   against the view's result of
+                                        --   this type
   | PSLitInt Type !Int Integer          -- ^ An integral literal at this
                                         --   type, negated n times
   | PSLitChar Char                      -- ^ A character literal
+
+-- | The checker's key for the view of a 'PSView'.
+-- See Note [Transparent pattern synonyms]
+data PatSynView
+  = PSViewPos Name Int     -- ^ The n-th view of the synonym of that name,
+                           --   whose pattern cannot fail
+  | PSViewFun FastString   -- ^ A top-level function applied to types
+                           --   only, by its 'patSynViewFunKey'
+
+-- | The key of a view through a top-level function: its unit, module and
+-- name, which identify it in every module.
+patSynViewFunKey :: Name -> FastString
+patSynViewFunKey f = mkFastString $
+  unitString (moduleUnit m) ++ ':' : moduleNameString (moduleName m)
+  ++ '.' : occNameString (nameOccName f)
+  where m = nameModule f
 
 type PatSynMatcher = (Name, Type, Bool)
      -- Matcher function.
@@ -151,15 +173,16 @@ type PatSynBuilder = Maybe (Name, Type, Bool)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 A pattern synonym is transparent when its definition is made of data
 constructors, integral and character literals, variables, wildcards,
-bangs, as-patterns, tuples, lists and view patterns that cannot fail,
-where neither the data constructors nor the synonym bind an existential
-type variable:
+bangs, as-patterns, tuples, lists, view patterns through a top-level
+function and other view patterns that cannot fail:
 
     pattern Specified = Invisible SpecifiedSpec
     pattern P x y    <- Just (x, !y)
     pattern YMD y m d <- (toGregorian -> (y, m, d))
     pattern SNat     <- (knownNatInstance -> KnownNatInstance)
     pattern January  = 1          -- January :: Int
+    pattern Con c    <- (splitApp -> IsCon c _)
+    pattern App f x  <- (splitApp -> IsApp f x)
 
 A data constructor may bind constraints, a dictionary or a GADT's
 equalities (@KnownNatInstance :: KnownNat n => KnownNatInstance n@), and
@@ -171,17 +194,42 @@ type oracle. The synonym's own provided constraints are left out: the
 typechecker solved them from the definition's, and dropping a fact only
 makes the checker less precise, never wrong.
 
+A data constructor may bind existential type variables too (@IsApp ::
+TypeRep f -> TypeRep x -> AppOrCon (f x)@): 'PSCon' records them as the
+definition's pattern bound them, and they scope over the shapes of the
+constructor's fields. Each instantiation of the shape clones them, as
+'GHC.HsToCore.Pmc.Solver.instCon' clones a constructor's existentials.
+The synonym may declare existential type variables of its own (@App ::
+forall k2 (t :: k2). () => forall k1 (a :: k1 -> k2) (b :: k1). (t ~ a b)
+=> ..@, or foldl's @Fold1_ :: forall a b. forall x. (a -> x) -> ..@,
+whose definition fills @x@ in with @Fold a b@): the shape does not mention
+them, since the definition's types mention the variables its patterns
+bind instead, so an argument pattern's type at an occurrence, which
+mentions the occurrence's own existentials, is not linked to the type of
+the variable the shape binds for it. That costs precision only: no
+argument of an existential type can be matched against a constructor.
+A shape whose types mention a type variable that is neither one of the
+synonym's universal ones nor bound by a 'PSCon' is dropped
+('GHC.Tc.Zonk.Type.zonkPatSyn'), so that every instantiation of a shape
+substitutes or clones each of its type variables.
+
 Its 'psShape' records that definition, with every nested transparent
 synonym expanded, the synonym's arguments as 'PSArg', the other variables
 as 'PSWild' and an as-pattern binding an argument as 'PSAs'. A view pattern
-@(f -> p)@ is 'PSView' when the shape of @p@ is irrefutable: it matches
-every value. The checker does not know @f@: it matches @p@ against a
-variable bound to @view_k y@, where @view_k@ is a stand-in for the view,
-keyed by the synonym that wrote it and the view's position in its
-definition ('GHC.HsToCore.Pmc.Utils.patSynViewExpr'). So the results of one
-view on one value are the same variable, which the checker's CSE of
-let-bound expressions sees, and the argument patterns of several
-occurrences constrain that one variable:
+@(f -> p)@ is 'PSView'. The checker does not know @f@: it matches @p@
+against a variable bound to @view y@, where @view@ is a stand-in for the
+view ('GHC.HsToCore.Pmc.Utils.patSynViewExpr'), keyed by
+
+  * the function, when the view is a top-level function applied to types
+    only ('PSViewFun', @splitApp@ above), whatever synonym wrote it; or
+
+  * the synonym that wrote it and the view's position in its definition
+    ('PSViewPos'), for any other view, which is allowed only when the
+    shape of @p@ is irrefutable: it matches every value.
+
+So the results of one view on one value are the same variable, which the
+checker's CSE of let-bound expressions sees, and the argument patterns of
+several occurrences constrain that one variable:
 
     pattern CyclicSCC xs <- NECyclicSCC (NE.toList -> xs)
     f (CyclicSCC [])     = ..
@@ -203,12 +251,40 @@ otherwise), so @January@ and a pattern @1@ constrain a variable alike. A
 character literal is 'PSLitChar'. A literal is refutable, and a literal
 over a rebindable @fromInteger@ stays opaque.
 
-A view pattern that can fail, a string or fractional literal, a lazy
-pattern, an or-pattern or an existential type variable anywhere in the
-definition or the synonym's type makes the synonym opaque, and its
-'psShape' Nothing: a view that can fail would be instantiated as a match
-that always might succeed, and no COMPLETE set naming it could be covered.
-A cast in the definition (a constructor pattern at a type family's type)
+A view through a function key is shared by every synonym and occurrence
+that views through that function, so its pattern may fail: @App@ and
+@Con@ both match @splitApp y@, whose result is an @IsApp@ or an @IsCon@,
+so the two cover every @TypeRep@ with no COMPLETE pragma. That rests on
+the function being pure, as the checker's treatment of view patterns
+written in a match does (@g (f -> True)@ and @g (f -> False)@ cover @g@),
+and on its type arguments not changing its result: the key leaves them
+out, so that two occurrences whose type arguments mention different
+existentials of their clauses still share, and a function applied to no
+dictionary cannot inspect a type argument, so its result on one value is
+the same at every instantiation. Two synonyms that view through different
+functions (Data.Text's @null@ and @uncons@) do not refute each other, nor
+does a view refute a data constructor (Data.Sequence's @Empty@ is @Seq
+EmptyT@, its @(:<|)@ a view through @viewl@), so a COMPLETE pragma over
+them is not decided.
+
+A view whose pattern may fail is taken to force the value it views, as an
+occurrence of an opaque synonym is: the checker does not know whether the
+function is strict, and without the assumption a bottom scrutinee that
+reaches no clause would be uncovered beside matches that a COMPLETE
+pragma makes total (Data.Text's @Empty@ and @(:<)@ both view, so nothing
+else forces the scrutinee). The assumption leaves out bottom alone, and
+matching is monotone, so a bottom that falls through every clause means
+that every other value does too: no failure the checker could report is
+hidden by it.
+
+Any other view pattern that can fail, a string or fractional literal, a
+lazy pattern or an or-pattern anywhere in the definition makes the
+synonym opaque, and its 'psShape' Nothing: such a view would be
+instantiated as a match that always might succeed, and no COMPLETE set
+naming it could be covered. A nested synonym whose occurrence binds
+existential type variables is opaque too, the shape having no way to
+link that occurrence's existentials to the ones its own shape binds. A
+cast in the definition (a constructor pattern at a type family's type)
 is dropped, the cast being a nominal equality.
 
 The pattern-match checker sees through a transparent synonym, so that a
@@ -226,7 +302,13 @@ match on transparent synonyms needs no COMPLETE pragma:
     the shape of @P@ instead, which the earlier clauses may refute. A later
     fact about a field can refute it after @x@ was last tested, so every
     variable is tested again before an uncovered model is reported
-    ('GHC.HsToCore.Pmc.Solver.inhabitationTestAll').
+    ('GHC.HsToCore.Pmc.Solver.inhabitationTestAll'). A clause that fails
+    to match a view refutes the view's result, not @x@, so the solver
+    records the value each view was applied to ('ts_views') and tests it
+    again with newly added constraints whenever the result is
+    ('GHC.HsToCore.Pmc.Solver.markViewScrutineesDirty'): otherwise a
+    catch-all after @Empty@ and @(:<)@, both views, under their pragma
+    would not be redundant.
 
   * A transparent synonym is irrefutable when every data constructor of its
     shape is the only constructor of its type ('patSynShapeIrrefutable'),
@@ -238,12 +320,20 @@ match on transparent synonyms needs no COMPLETE pragma:
 A missing pattern is reported in terms of data constructors, since the
 checker never sees the synonym itself. A COMPLETE pragma all of whose
 members are transparent is therefore unnecessary or false, and either is
-an error: Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc.
+an error, except that a pragma is believed when its members view through
+functions that may fail and the checker cannot show that they cover their
+type: Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc.
 
 The shape is computed from the typechecked definition in
 GHC.Tc.TyCl.PatSyn, zonked with the rest of the synonym in
-'GHC.Tc.Zonk.Type.zonkPatSyn', and stored in the interface file
-('IfacePatSyn'), a view's key as a free name of the declaration.
+'GHC.Tc.Zonk.Type.zonkPatSyn', which 'GHC.Tc.Module.tcRnSrcDecls' puts in
+the type environment in place of the unzonked synonym (whose shape still
+mentions metavariables that no substitution of the universal type
+variables reaches; the desugarer looks an occurrence's synonym up there),
+and stored in the interface file
+('IfacePatSyn'), a 'PSViewPos' key as a free name of the declaration; a
+'PSViewFun' key is a string, so that the function need not be in the
+interface.
 -}
 
 {- Note [Pattern synonym signature contexts]
@@ -493,10 +583,15 @@ instance Outputable PatSynShape where
     ppr PSWild          = char '_'
     ppr (PSBang s)      = char '!' <> ppr s
     ppr (PSAs n s)      = char '$' <> int n <> char '@' <> ppr s
-    ppr (PSCon dc tys ss) = parens (sep (ppr dc : map pprParendType tys ++ map ppr ss))
-    ppr (PSView n i ty s) = parens (text "view" <+> ppr n <+> int i <+> arrow <+> ppr s <+> dcolon <+> ppr ty)
+    ppr (PSCon dc tys bs ss) = parens (sep (ppr dc : map pprParendType tys
+                                            ++ map (\b -> char '@' <> ppr b) bs ++ map ppr ss))
+    ppr (PSView v ty s)   = parens (text "view" <+> ppr v <+> arrow <+> ppr s <+> dcolon <+> ppr ty)
     ppr (PSLitInt ty n i) = parens (hcat (replicate n (char '-')) <> integer i <+> dcolon <+> ppr ty)
     ppr (PSLitChar c)     = pprHsChar c
+
+instance Outputable PatSynView where
+    ppr (PSViewPos n i) = ppr n <+> int i
+    ppr (PSViewFun f)   = ftext f
 
 instance Data.Data PatSyn where
     -- don't traverse?
@@ -622,11 +717,36 @@ patSynShapeIrrefutable (PSArg _)      = True
 patSynShapeIrrefutable PSWild         = True
 patSynShapeIrrefutable (PSBang s)     = patSynShapeIrrefutable s
 patSynShapeIrrefutable (PSAs _ s)     = patSynShapeIrrefutable s
-patSynShapeIrrefutable (PSCon dc _ ss) =
+patSynShapeIrrefutable (PSCon dc _ _ ss) =
   isSingleton (tyConDataCons (dataConTyCon dc)) && all patSynShapeIrrefutable ss
-patSynShapeIrrefutable (PSView _ _ _ s) = patSynShapeIrrefutable s
-patSynShapeIrrefutable (PSLitInt {})    = False
-patSynShapeIrrefutable (PSLitChar _)    = False
+patSynShapeIrrefutable (PSView _ _ s) = patSynShapeIrrefutable s
+patSynShapeIrrefutable (PSLitInt {})  = False
+patSynShapeIrrefutable (PSLitChar _)  = False
+
+-- | Does a shape contain a view whose pattern may fail? A COMPLETE pragma
+-- over such shapes may be true while the checker cannot show it.
+-- See Note [Decided COMPLETE pragmas] in GHC.HsToCore.Pmc
+patSynShapeRefutableView :: PatSynShape -> Bool
+patSynShapeRefutableView (PSBang s)       = patSynShapeRefutableView s
+patSynShapeRefutableView (PSAs _ s)       = patSynShapeRefutableView s
+patSynShapeRefutableView (PSCon _ _ _ ss) = any patSynShapeRefutableView ss
+patSynShapeRefutableView (PSView _ _ s)   = not (patSynShapeIrrefutable s)
+                                            || patSynShapeRefutableView s
+patSynShapeRefutableView _                = False
+
+-- | The type variables a shape mentions that it does not bind itself. A
+-- binder's kind may mention the binders before it.
+patSynShapeFreeTyVars :: PatSynShape -> TyCoVarSet
+patSynShapeFreeTyVars (PSBang s)        = patSynShapeFreeTyVars s
+patSynShapeFreeTyVars (PSAs _ s)        = patSynShapeFreeTyVars s
+patSynShapeFreeTyVars (PSCon _ tys bs ss) =
+  tyCoVarsOfTypes tys
+  `unionVarSet` ((tyCoVarsOfTypes (map tyVarKind bs)
+                  `unionVarSet` unionVarSets (map patSynShapeFreeTyVars ss))
+                 `delVarSetList` bs)
+patSynShapeFreeTyVars (PSView _ ty s)   = tyCoVarsOfType ty `unionVarSet` patSynShapeFreeTyVars s
+patSynShapeFreeTyVars (PSLitInt ty _ _) = tyCoVarsOfType ty
+patSynShapeFreeTyVars _                 = emptyVarSet
 
 
 patSynInstArgTys :: PatSyn -> [Type] -> [Type]

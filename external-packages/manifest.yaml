@@ -692,6 +692,9 @@ packages:
     in this compiler and -Wnoncanonical-monad-instances is gone with the
     flag, so 1 file drops it; the cabal, libtests, purescript copies carry
     the same edit.
+    Later hunk: a redundant match is an error in this compiler, whose
+    checker sees that Nil and Cons, both views through toList, cover
+    DList, so the test of the synonyms loses its catch-all.
 - name: enclosed-exceptions
   version: 1.0.3
   tier: 1
@@ -5854,6 +5857,10 @@ packages:
     module of it imports Later hunk: this compiler's base has no head, tail,
     init or last, so their uses are written with Data.List.NonEmpty through
     nonEmpty, the error written out, and the flags go with the category.
+    Later hunk: this compiler's pattern-match checker sees through a
+    synonym that declares an existential its definition fills in, so
+    Control.Foldl.NonEmpty loses the COMPLETE pragma of Fold1_, whose one
+    member covers Fold1 by itself; no match needs it.
 - name: fsnotify
   version: 0.4.4.0
   tier: 2

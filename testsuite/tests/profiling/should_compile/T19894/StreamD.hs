@@ -136,8 +136,6 @@ pattern Stream :: (State K.Stream m a -> s -> m (Step s a)) -> s -> Stream m a
 pattern Stream step state <- (unShare -> UnStream step state)
     where Stream = UnStream
 
-{-# COMPLETE Stream #-}
-
 ------------------------------------------------------------------------------
 -- Primitives
 ------------------------------------------------------------------------------

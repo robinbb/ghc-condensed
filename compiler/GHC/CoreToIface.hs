@@ -431,7 +431,7 @@ patSynToIfaceDecl ps
                 , ifPatArgs       = map (tidyToIfaceType env2 . scaledThing) args
                 , ifPatTy         = tidyToIfaceType env2 rhs_ty
                 , ifFieldLabels   = (patSynFieldLabels ps)
-                , ifPatShape      = fmap to_if_shape (patSynShape ps)
+                , ifPatShape      = fmap (to_if_shape env2) (patSynShape ps)
                 }
   where
     (_univ_tvs, req_theta, _ex_tvs, prov_theta, args, rhs_ty) = patSynSig ps
@@ -440,15 +440,20 @@ patSynToIfaceDecl ps
     (env1, univ_bndrs') = tidyForAllTyBinders emptyTidyEnv univ_bndrs
     (env2, ex_bndrs')   = tidyForAllTyBinders env1 ex_bndrs
     to_if_pr (name, _type, needs_dummy) = (name, needs_dummy)
-    to_if_shape (PSArg n)         = IfPSArg n
-    to_if_shape PSWild            = IfPSWild
-    to_if_shape (PSBang p)        = IfPSBang (to_if_shape p)
-    to_if_shape (PSAs n p)        = IfPSAs n (to_if_shape p)
-    to_if_shape (PSCon dc tys subs) = IfPSCon (getName dc) (map (tidyToIfaceType env2) tys)
-                                              (map to_if_shape subs)
-    to_if_shape (PSView n i ty p)   = IfPSView n i (tidyToIfaceType env2 ty) (to_if_shape p)
-    to_if_shape (PSLitInt ty n i)   = IfPSLitInt (tidyToIfaceType env2 ty) n i
-    to_if_shape (PSLitChar c)       = IfPSLitChar c
+    to_if_shape _   (PSArg n)         = IfPSArg n
+    to_if_shape _   PSWild            = IfPSWild
+    to_if_shape env (PSBang p)        = IfPSBang (to_if_shape env p)
+    to_if_shape env (PSAs n p)        = IfPSAs n (to_if_shape env p)
+    to_if_shape env (PSCon dc tys bs subs)
+      = IfPSCon (getName dc) (map (tidyToIfaceType env) tys) (map toIfaceTvBndr bs')
+                (map (to_if_shape env') subs)
+      where (env', bs') = tidyVarBndrs env bs
+    to_if_shape env (PSView v ty p)   = IfPSView (to_if_view v) (tidyToIfaceType env ty)
+                                                 (to_if_shape env p)
+    to_if_shape env (PSLitInt ty n i) = IfPSLitInt (tidyToIfaceType env ty) n i
+    to_if_shape _   (PSLitChar c)     = IfPSLitChar c
+    to_if_view (PSViewPos n i) = IfPSViewPos n i
+    to_if_view (PSViewFun f)   = IfPSViewFun f
 
 {-
 ************************************************************************

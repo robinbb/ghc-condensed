@@ -21,7 +21,9 @@ import GHC.Hs
 import GHC.Tc.Utils.TcMType (shortCutLit)
 import GHC.Types.Id
 import GHC.Core.ConLike
-import GHC.Core.PatSyn ( PatSynShape(..), patSynShape, patSynUnivTyVarBinders )
+import GHC.Types.TyThing (TyThing (AConLike))
+import GHC.Core.PatSyn ( PatSynShape(..), patSynShape, patSynShapeIrrefutable
+                      , patSynUnivTyVarBinders )
 import GHC.Types.Name
 import GHC.Builtin.WiredIn.Types
 import GHC.Builtin.KnownKeys ( toListClassOpKey )
@@ -43,6 +45,7 @@ import GHC.Core.TyCo.Compare( eqType )
 import GHC.Core.Type
 import GHC.Data.Maybe
 import Control.Monad (zipWithM, replicateM)
+import Data.Functor ((<&>))
 import Data.List (elemIndex)
 import Data.List.NonEmpty ( NonEmpty(..) )
 
@@ -315,10 +318,17 @@ desugarConPatOut :: Id -> ConLike -> [Type] -> [TyVar]
                  -> [EvVar] -> HsConPatDetails GhcTc -> DsM GrdDag
 desugarConPatOut x con univ_tys ex_tvs dicts details
   -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
-  | PatSynCon ps <- con
-  , Just shape <- patSynShape ps
-  = desugarPatSynShape x (zipTvSubst (binderVars (patSynUnivTyVarBinders ps)) univ_tys)
-                       shape tagged_pats
+  | PatSynCon ps0 <- con
+  = do { -- The occurrence holds the synonym as the typechecker built it,
+         -- before its final zonk; the type environment holds the zonked one
+         ps <- dsLookupGlobal (getName ps0) <&> \case
+                 AConLike (PatSynCon ps) -> ps
+                 _                       -> ps0
+       ; case patSynShape ps of
+           Just shape -> desugarPatSynShape x
+                           (zipTvSubst (binderVars (patSynUnivTyVarBinders ps)) univ_tys)
+                           shape tagged_pats
+           Nothing    -> go_field_pats }
   | otherwise
   = go_field_pats
   where
@@ -373,38 +383,42 @@ desugarConPatOut x con univ_tys ex_tvs dicts details
 -- variables the shape binds for them.
 -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
 desugarPatSynShape :: Id -> Subst -> PatSynShape -> [(Int, LPat GhcTc)] -> DsM GrdDag
-desugarPatSynShape x subst shape tagged_pats = do
-  (shape_grds, arg_vars) <- go x shape
+desugarPatSynShape x subst0 shape tagged_pats = do
+  (shape_grds, arg_vars) <- go subst0 x shape
   let arg_var n = expectJust (lookup n arg_vars)
   arg_grdss <- traverse (\(n, pat) -> desugarLPat (arg_var n) pat) tagged_pats
   pure (shape_grds `gdSeq` sequenceGrdDags arg_grdss)
   where
-    go :: Id -> PatSynShape -> DsM (GrdDag, [(Int, Id)])
-    go y (PSArg n)  = pure (GdEnd, [(n, y)])
-    go _ PSWild     = pure (GdEnd, [])
-    go y (PSBang p) = do
-      (grds, vars) <- go y p
+    go :: Subst -> Id -> PatSynShape -> DsM (GrdDag, [(Int, Id)])
+    go _ y (PSArg n)  = pure (GdEnd, [(n, y)])
+    go _ _ PSWild     = pure (GdEnd, [])
+    go subst y (PSBang p) = do
+      (grds, vars) <- go subst y p
       pure (PmBang y Nothing `consGrdDag` grds, vars)
-    go y (PSAs n p) = do
-      (grds, vars) <- go y p
+    go subst y (PSAs n p) = do
+      (grds, vars) <- go subst y p
       pure (grds, (n, y) : vars)
-    go y (PSCon dc tys ps) = do
-      let (_, theta, arg_tys) = dataConInstSig dc (substTys subst tys)
+    go subst y (PSCon dc tys bs ps) = do
+      (subst', bs', theta, arg_tys) <- instPatSynCon subst dc tys bs
       dicts <- mapM mkPmId theta
       zs <- mapM mkPmId arg_tys
-      (grdss, varss) <- unzip <$> zipWithM go zs ps
+      (grdss, varss) <- unzip <$> zipWithM (go subst') zs ps
       let con_grd = PmCon { pm_id = y, pm_con_con = PmAltConLike (RealDataCon dc)
-                          , pm_con_tvs = [], pm_con_dicts = dicts, pm_con_args = zs }
+                          , pm_con_tvs = bs', pm_con_dicts = dicts, pm_con_args = zs }
       pure (con_grd `consGrdDag` sequenceGrdDags grdss, concat varss)
-    go y (PSView v i ty p) = do
+    go subst y (PSView v ty p) = do
       let ty' = substTy subst ty
+          -- A view that may fail forces its value
+          -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+          force | patSynShapeIrrefutable p = id
+                | otherwise                = consGrdDag (PmBang y Nothing)
       z <- mkPmId ty'
-      (grds, vars) <- go z p
-      pure (PmLet z (patSynViewExpr v i ty' y) `consGrdDag` grds, vars)
-    go y (PSLitInt ty n i) = do
+      (grds, vars) <- go subst z p
+      pure (force (PmLet z (patSynViewExpr v ty' y) `consGrdDag` grds), vars)
+    go subst y (PSLitInt ty n i) = do
       grds <- mkPmLitGrds y (patSynLitIntPmLit (substTy subst ty) n i)
       pure (grds, [])
-    go y (PSLitChar c) = do
+    go _ y (PSLitChar c) = do
       grds <- mkPmLitGrds y (PmLit charTy (PmLitChar c))
       pure (grds, [])
 

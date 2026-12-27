@@ -1,0 +1,24 @@
+TransparentPatSyn09.hs:14:1: error: [GHC-53633]
+    Pattern match is redundant
+    In an equation for ‘arity’: arity _ = ...
+
+TransparentPatSyn09.hs:37:1: error: [GHC-53633]
+    Pattern match is redundant
+    In an equation for ‘depth’: depth _ = ...
+
+TransparentPatSyn09.hs:51:1: error: [GHC-53633]
+    Pattern match is redundant
+    In an equation for ‘parity’: parity _ = ...
+
+TransparentPatSyn09.hs:72:1: error: [GHC-53633]
+    Pattern match is redundant
+    In an equation for ‘len’: len _ = ...
+
+TransparentPatSyn09.hs:77:1: error: [GHC-53633]
+    Pattern match is redundant
+    In an equation for ‘len'’: len' _ = ...
+
+TransparentPatSyn09.hs:82:1: error: [GHC-53633]
+    Pattern match is redundant
+    In an equation for ‘len''’: len'' _ = ...
+

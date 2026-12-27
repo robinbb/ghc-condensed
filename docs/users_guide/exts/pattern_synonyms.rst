@@ -266,7 +266,8 @@ Pattern synonyms cannot be defined recursively.
 The pattern match exhaustiveness checker sees through a transparent
 pattern synonym, one defined only by data constructors, integral and
 character literals, variables, wildcards, bang patterns, as-patterns,
-tuples, lists and view patterns that cannot fail. For a set of opaque pattern synonyms,
+tuples, lists, views through a top-level function and other view patterns
+that cannot fail. For a set of opaque pattern synonyms,
 :ref:`complete-pragma` can be specified in order to tell the checker that
 the set is complete.
 

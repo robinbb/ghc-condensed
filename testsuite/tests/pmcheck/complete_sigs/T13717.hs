@@ -32,8 +32,6 @@ pattern FS :: () => n ~ 'S m => Fin m -> Fin n
 pattern FS m <- (viewFin -> VS m) where
   FS (Fin m) = Fin (1 + m)
 
-{-# COMPLETE FZ, FS #-}
-
 finZAbsurd :: Fin 'Z -> a
-finZAbsurd x = case x of
+finZAbsurd x = case viewFin x of
 

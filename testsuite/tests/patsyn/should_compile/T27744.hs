@@ -43,5 +43,3 @@ pattern Succy n <- (check -> ResSucc n)
   where
     Succy (Nattish n) = Nattish (n + 1)
 {-# INLINE Succy #-}
-
-{-# COMPLETE Zeroy, Succy #-}

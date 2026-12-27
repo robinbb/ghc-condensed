@@ -611,6 +611,10 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
             --     TcGblEnv.  They are now in ev_binds', binds', etc.
             --   * Add the zonked Ids from the value bindings to tcg_type_env
             --     Up to now these Ids are only in tcl_env's type-envt
+            --   * Replace the pattern synonyms in tcg_type_env with the
+            --     zonked ones, whose shapes the desugarer's pattern-match
+            --     checker instantiates (Note [Transparent pattern synonyms]
+            --     in GHC.Core.PatSyn)
             init_tcg_env = tcg_env1 { tcg_binds     = []
                                    , tcg_ev_binds  = emptyBag
                                    , tcg_imp_specs = []
@@ -618,7 +622,8 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
                                    , tcg_fords     = []
                                    , tcg_patsyns   = []
                                    , tcg_type_env  = tcg_type_env tcg_env1
-                                                     `plusTypeEnv` id_env }
+                                                     `plusTypeEnv` id_env
+                                                     `plusTypeEnv` patSynTypeEnv pat_syns' }
       ; (tcg_env2, tcl_env') <- setGblEnv init_tcg_env
                               run_th_modfinalizers
       ; finishTH
@@ -653,6 +658,7 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
 
       ; let { !final_type_env = tcg_type_env tcg_env4
                                 `plusTypeEnv` id_env_mf
+                                `plusTypeEnv` patSynTypeEnv patsyns_mf
               -- Add the zonked Ids from the value bindings (they were in tcl_env)
               -- Force !final_type_env, lest we retain an old reference
               -- to the previous tcg_env
@@ -667,6 +673,10 @@ tcRnSrcDecls explicit_mod_hdr export_ies decls
                           , tcg_patsyns   = pat_syns'  ++ patsyns_mf } } ;
 
       ; return tcg_env' }
+
+-- | The type environment of zonked pattern synonyms
+patSynTypeEnv :: [PatSyn] -> TypeEnv
+patSynTypeEnv ps = typeEnvFromEntities [] [] ps []
 
 zonkTcGblEnv :: TcGblEnv
              -> TcM (TypeEnv, Bag EvBind, LHsBinds GhcTc,

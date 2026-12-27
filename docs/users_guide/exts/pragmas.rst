@@ -1069,15 +1069,17 @@ The most common usage of ``COMPLETE`` pragmas is with opaque
 :ref:`pattern-synonyms`. The pattern match checker sees through a
 *transparent* pattern synonym, one defined only by data constructors,
 integral and character literals, variables, wildcards, bang patterns,
-as-patterns, tuples, lists, view patterns that cannot fail (``(toGregorian -> (y, m, d))``) and other
-transparent synonyms, with no existential type variable: it checks a match
-on such a synonym as a match on its definition. The synonym may provide
-constraints, and a constructor of its definition may bind a dictionary or a
-GADT's equality, as in ``pattern SNat <- (knownNatInstance ->
-KnownNatInstance)``. Such a synonym needs no ``COMPLETE`` pragma. For
-example, the
-data types ``2 * A`` and ``A + A`` are isomorphic, and a set of pattern
-synonyms can present one as the other: ::
+as-patterns, tuples, lists, view patterns and other transparent synonyms:
+it checks a match on such a synonym as a match on its definition. A view
+pattern may be any view through a top-level function applied to types
+only (``(toGregorian -> (y, m, d))``, ``(splitApp -> IsCon c _)``), and
+any other view whose pattern cannot fail. The synonym may provide
+constraints and bind existential type variables, and a constructor of its
+definition may bind a dictionary, a GADT's equality or an existential type
+variable, as in ``pattern SNat <- (knownNatInstance -> KnownNatInstance)``.
+Such a synonym needs no ``COMPLETE`` pragma. For example, the data types
+``2 * A`` and ``A + A`` are isomorphic, and a set of pattern synonyms can
+present one as the other: ::
 
     data Choice a = Choice Bool a
 
@@ -1096,6 +1098,24 @@ match would be reported as missing ``Choice True _``. A missing pattern is
 always reported in terms of data constructors, and a clause that the
 definitions of earlier synonyms cover is redundant.
 
+The checker knows nothing of a view's function except that it is pure:
+the same function applied to the same value gives the same result, so
+synonyms that match the different results of one function cover its type
+together: ::
+
+    newtype Parity = Parity Int
+
+    isEven :: Parity -> Bool
+    isEven (Parity n) = even n
+
+    pattern Even, Odd :: Parity
+    pattern Even <- (isEven -> True)
+    pattern Odd  <- (isEven -> False)
+
+    bar :: Parity -> Int
+    bar Even = 0
+    bar Odd  = 1
+
 A ``COMPLETE`` pragma all of whose members are data constructors or
 transparent synonyms is an error, since the checker decides the claim
 itself. ``{-# COMPLETE LeftChoice, RightChoice #-}`` is *unnecessary*: the
@@ -1108,31 +1128,63 @@ pragma is false, and a match on them needs a final alternative. A set
 whose result type does not instantiate its type constructor at fresh type
 variables (a member ``pattern P :: Choice Int``) is not decided.
 
-A synonym defined with a view pattern that can fail, a string or
-fractional literal or an existential is opaque: the checker assumes that any match on it can fail, and only a
-catch-all case or a ``COMPLETE`` pragma makes a match on it complete. A
+A set whose members view through a function and cover their type is
+unnecessary as well, although the checker could learn from it that the
+type is empty at some instantiation, which the type's constructors do not
+show. A match that needs this scrutinises the view's result instead. Here
+``FZ`` and ``FS`` cover ``Fin`` and need no pragma, and the empty case
+matches on ``viewFin x``, whose type ``FinView 'Z`` has no constructor: ::
+
+    newtype Fin (n :: Nat) = Fin Natural
+
+    data FinView n where
+      VZ :: FinView ('S n)
+      VS :: Fin n -> FinView ('S n)
+
+    viewFin :: Fin n -> FinView n
+
+    pattern FZ :: () => n ~ 'S m => Fin n
+    pattern FZ <- (viewFin -> VZ)
+
+    pattern FS :: () => n ~ 'S m => Fin m -> Fin n
+    pattern FS m <- (viewFin -> VS m)
+
+    finZAbsurd :: Fin 'Z -> a
+    finZAbsurd x = case viewFin x of {}
+
+A set over views is not false, though, when the checker cannot show that
+its members cover their type, if they view through different functions
+that can fail,
+such as ``Data.Text``'s ``{-# COMPLETE Empty, (:<) #-}`` for ``pattern
+Empty <- (null -> True)`` and ``pattern x :< xs <- (uncons -> Just (x,
+xs))``: the checker does not know that ``null t`` is ``False`` exactly
+when ``uncons t`` is a ``Just``. Such a pragma is believed, as one over an
+opaque synonym is.
+
+A synonym defined with any other view pattern that can fail (through a
+lambda, a partial application or a function applied to a dictionary), a
+string or fractional literal, a lazy pattern or an or-pattern is opaque:
+the checker assumes that any match on it can fail, and only a catch-all
+case or a ``COMPLETE`` pragma makes a match on it complete. A
 ``COMPLETE`` pragma informs the checker that a function which matches on
 all the patterns it names is total: ::
 
-    newtype Parity = Parity Int
+    pattern Positive, NonPositive :: Int
+    pattern Positive    <- ((\n -> n > 0) -> True)
+    pattern NonPositive <- ((\n -> n > 0) -> False)
 
-    isEven :: Parity -> Bool
-    isEven (Parity n) = even n
+    {-# COMPLETE Positive, NonPositive #-}
 
-    pattern Even, Odd :: Parity
-    pattern Even <- (isEven -> True)
-    pattern Odd  <- (isEven -> False)
+    sign :: Int -> Int
+    sign Positive    = 1
+    sign NonPositive = 0
 
-    {-# COMPLETE Even, Odd #-}
+The two lambdas are different expressions to the checker, which cannot see
+that they are the same function.
 
-    bar :: Parity -> Int
-    bar Even = 0
-    bar Odd  = 1
-
-A ``COMPLETE`` pragma may name transparent synonyms beside opaque ones, as
-in ``{-# COMPLETE Empty, (:<|) #-}`` for a transparent ``Empty``; a match
-covers such a set when the earlier clauses rule out the definition of each
-transparent member and match each opaque one.
+A ``COMPLETE`` pragma may name transparent synonyms beside opaque ones; a
+match covers such a set when the earlier clauses rule out the definition
+of each transparent member and match each opaque one.
 
 ``COMPLETE`` pragmas are only used by the pattern match checker. If a function
 definition matches on all the constructors specified in the pragma then the

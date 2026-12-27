@@ -1,8 +1,11 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 -- A COMPLETE pragma whose members the checker sees through, and which
--- cover their type, is unnecessary: an error. Each set below is one: two
--- transparent synonyms, the same with a type annotation, two data
--- constructors, and a synonym whose constructor binds a dictionary.
+-- cover their type, is unnecessary: an error. Each of the four sets is
+-- one: two transparent synonyms, the same with a type annotation, two
+-- data constructors, and a synonym that views through a function, Shown,
+-- whose pragma would tell the checker that every value of the type
+-- carries a Show dictionary, which a match that needs it says by
+-- scrutinising the view instead.
 module TransparentPatSyn04 where
 
 import Prelude (Bool(..), Show, error)

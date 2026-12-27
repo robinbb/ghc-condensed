@@ -66,30 +66,37 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 The COMPLETE pragma, step 2 (2026-12-24): step 1 made the checker see
 through transparent pattern synonyms, extension A let a transparent synonym
 provide constraints and its constructors bind dictionaries and GADT
-equalities, literals joined the shape, and a pragma all of whose members
-the checker sees through is an error, unnecessary or false. What is left
-names an opaque synonym, one the checker cannot decide:
+equalities, literals joined the shape, and a pragma all of whose members the
+checker sees through is an error, unnecessary or false. Extensions B and C
+(2026-12-25) let a synonym and its constructors bind existentials and key a
+view through a top-level function by the function, so its pattern may fail;
+a pragma whose members cover their type is unnecessary even over views (a
+match that needs it to rule out an index, T13717's empty case on `Fin 'Z`,
+scrutinises the view's result instead), and one over views through functions
+that may fail is believed when the checker cannot show that they cover it.
+What is left:
 
-- view patterns that can fail: OrdList's `NilOL` and `SnocOL`,
-  `Data.Sequence`'s `(:<|)` and `(:|>)`, text's `Empty`, `(:<)` and `(:>)`,
-  time's `CommonEra` and `BeforeCommonEra`, Typeable's `Con`, `Con'` and
-  `KindRepTypeLit`, integer-gmp's `Jp#` and `Jn#`;
-- existentials: Typeable's `App` and foldl's `Fold1_` (extension B);
+- believed, a view the checker cannot relate to the other members (a
+  view through another function, or a constructor): OrdList's `NilOL` and
+  `SnocOL`, `Data.Sequence`'s `Empty` with `(:<|)` and with `(:|>)`,
+  text's `Empty` with `(:<)` and with `(:>)`, `KindRep`'s
+  `KindRepTypeLit` beside its constructors, integer-gmp's `Jp#` and `Jn#`;
+- opaque, a view through a lambda: time's `CommonEra` and
+  `BeforeCommonEra`;
 - the testsuite's pragmas over opaque synonyms, the tests of the pragma
   itself, and exceptionsrun001's deliberate false claim over an opaque
   synonym.
 
 Whether each such pragma is needed was measured on 2026-12-25 by deleting
 all 14 outside the testsuite and building the tree, the testsuite and
-corpus tiers 1 to 3: eight are needed by a match (Typeable's three, by
+corpus tiers 1 to 3: eight were needed by a match (Typeable's three, by
 binary and lift-type; OrdList's `SnocOL` set, by the compiler's grammar;
 both of `Data.Sequence`'s, by megaparsec, mono-traversable, servant and
 doclayout; foldl's; strict text's `(:<)` set, by brick). Strict text's
 `(:>)` set, lazy text's two, time's and integer-gmp's are used by nothing
-built here and stay as public API; OrdList's `ConsOL` set was deleted.
-
-Extensions B (existentials) and C (views keyed by their function, which
-would decide `App`, `Con` and `Con'`) remain for consideration.
+built here and stay as public API; OrdList's `ConsOL` set was deleted, and
+Typeable's `{App, Con}` and `{App, Con'}` and foldl's `Fold1_` went with
+extensions B and C, under which no match needs them.
 
 ## Build
 
@@ -109,6 +116,13 @@ would decide `App`, `Con` and `Con'`) remain for consideration.
 
 ## Done
 
+- Extensions B and C (2026-12-26): a transparent synonym may bind
+  existentials, and a view through a top-level function is keyed by the
+  function and may fail; a covering pragma is unnecessary over views too, an
+  uncovering one over views through functions that may fail believed, and a
+  clause after its members redundant; local synonyms reach the checker
+  zonked; Typeable's two pragmas and foldl's are gone, and T13717
+  scrutinises its view.
 - `check.rb --tier N` tests tier N's roots only (2026-12-25), so the three
   tier invocations run each test suite once; `--all` tests every tier.
 - th-abstraction's CPP is gone (2026-12-25): its 79 conditionals, in the

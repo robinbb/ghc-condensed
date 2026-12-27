@@ -55,7 +55,7 @@ import GHC.Types.Unique.Supply (getUniqueSupplyM)
 import GHC.Core.ConLike
 import GHC.Core.DataCon (eqSpecPreds)
 import GHC.Core.Multiplicity (scaledThing)
-import GHC.Core.PatSyn (patSynShape)
+import GHC.Core.PatSyn (patSynShape, patSynShapeRefutableView)
 import GHC.Core.TyCon (isAlgTyCon, isFamilyTyCon, tyConTyVars)
 import GHC.Core.Type
 import GHC.Core
@@ -477,7 +477,13 @@ pmcCompletePragmas sigs = do
         Approximate -> return ()
         Precise
           | null uncovered -> diagnosticDs (DsUnnecessaryCompletePragma cons)
+          | any refutable_view cons -> return ()
           | otherwise      -> diagnosticDs (DsFalseCompletePragma cons max_patterns x uncovered)
+
+    -- A view that may fail can relate to another member's view in ways the
+    -- checker cannot see, so an uncovered value may be no value at all
+    refutable_view (PatSynCon ps) = maybe False patSynShapeRefutableView (patSynShape ps)
+    refutable_view (RealDataCon _) = False
 
     -- A member matched against x with wildcard arguments: a synonym's
     -- shape, or a data constructor instantiated as 'instCon' does
@@ -504,7 +510,8 @@ when every member is a data constructor or a transparent pattern synonym
 decide the claim itself, and the pragma is either
 
   * unnecessary: the members cover their type, which the checker sees
-    without the pragma, so removing it changes no verdict; or
+    without the pragma, so removing it changes no verdict of a match on
+    them; or
 
   * false: they do not, and the pragma would make a match on them that
     misses a value pass the checker, and fail at runtime:
@@ -520,7 +527,25 @@ decide the claim itself, and the pragma is either
     synonyms @pattern January = 1@ to @pattern December = 12@ of type Int
     do not cover 13.
 
-Both are errors, DsUnnecessaryCompletePragma and DsFalseCompletePragma.
+Both are errors, DsUnnecessaryCompletePragma and DsFalseCompletePragma,
+except that a pragma whose members the checker cannot show to cover their
+type is believed when a member views through a function and its pattern
+can fail (Note [Transparent pattern synonyms] in GHC.Core.PatSyn). Such a
+function is one the checker knows nothing of beyond its purity, so a
+value it reports uncovered may be no value at all: Data.Text's @Empty@ is
+@(null -> True)@ and @(:<)@ is @(uncons -> Just (x, xs))@, and only the
+library knows that @null t@ is False exactly when @uncons t@ is a @Just@.
+
+A covering pragma over views is unnecessary although the checker uses it
+beyond a match on its members: it instantiates a variable that no clause
+matches to each member of a COMPLETE set, and a view's result can be empty
+where the type's constructors are not. Upstream's T13717 had @{-# COMPLETE
+FZ, FS #-}@ over @newtype Fin n = Fin Natural@, both members viewing
+through @viewFin :: Fin n -> FinView n@, whose constructors need @n ~ 'S
+m@, make the empty case of @finZAbsurd :: Fin 'Z -> a@ total, where the
+constructor @Fin@ alone leaves it inhabited. Such a match scrutinises the
+view's result instead, @case viewFin x of {}@, which says in the match
+what the pragma said for every match of the type.
 'pmcCompletePragmas' decides each of the module's own pragmas
 ('tcg_complete_sigs') by checking a match group with one clause per member,
 its arguments wildcards, against a variable of the result type constructor

@@ -182,6 +182,7 @@ data UniqueTag
   | VarNSTag
   | VirtualRegTag
   | PmViewTag
+  | PmViewFunTag
   | NullTag
   deriving (Eq, Show, Enum, Bounded)
 
@@ -235,6 +236,7 @@ uniqueTag UniqueRenamerTag     = 'Q'
 uniqueTag VarNSTag             = 'V'
 uniqueTag VirtualRegTag        = 'H'
 uniqueTag PmViewTag            = 'w'
+uniqueTag PmViewFunTag         = 'W'
 uniqueTag NullTag              = chr 0
 {-# INLINE uniqueTag #-}
 
@@ -262,6 +264,7 @@ charToUniqueTag 'f' = FldNSTag
 charToUniqueTag 'g' = StgPTag
 charToUniqueTag 'H' = VirtualRegTag
 charToUniqueTag 'w' = PmViewTag
+charToUniqueTag 'W' = PmViewFunTag
 charToUniqueTag 'i' = IfaceTag
 charToUniqueTag 'I' = BcoTag
 charToUniqueTag 'j' = CTupleSelTag

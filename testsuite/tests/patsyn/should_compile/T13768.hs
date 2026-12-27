@@ -25,8 +25,6 @@ pattern Z x <- (isNS -> IsZ x)
 pattern S :: () => (xs' ~ (x ': xs)) => NS f xs -> NS f xs'
 pattern S p <- (isNS -> IsS p)
 
-{-# COMPLETE Z, S #-}
-
 data SList :: [k] -> Type where
   SNil  :: SList '[]
   SCons :: SList (x ': xs)

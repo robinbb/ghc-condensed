@@ -33,7 +33,8 @@ module GHC.HsToCore.Pmc.Solver (
 import GHC.Prelude
 
 import GHC.HsToCore.Pmc.Types
-import GHC.HsToCore.Pmc.Utils (tracePm, traceWhenFailPm, mkPmId, patSynViewExpr)
+import GHC.HsToCore.Pmc.Utils (tracePm, traceWhenFailPm, mkPmId, patSynViewExpr,
+                               patSynViewScrutinee, instPatSynCon)
 import GHC.HsToCore.Types (DsGblEnv(..))
 
 import GHC.Driver.DynFlags
@@ -607,7 +608,7 @@ addPhiCts nabla cts = runMaybeT $ do
   let (ty_cts, tm_cts) = partitionPhiCts cts
   nabla' <- addTyCts nabla (listToBag ty_cts)
   nabla'' <- foldlM addPhiTmCt nabla' (listToBag tm_cts)
-  inhabitationTest initFuel (nabla_ty_st nabla) nabla''
+  inhabitationTest initFuel (nabla_ty_st nabla) (markViewScrutineesDirty nabla'')
 
 partitionPhiCts :: PhiCts -> ([PredType], [PhiCt])
 partitionPhiCts = partitionWith to_either . toList
@@ -970,12 +971,16 @@ modifyT f = StateT $ fmap ((,) ()) . f
 -- equivalent to @e'@) we encountered earlier, or a fresh identifier if
 -- there weren't any such constraints.
 representCoreExpr :: Nabla -> CoreExpr -> DsM (Id, Nabla)
-representCoreExpr nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_facts = env, ts_reps = reps } } e
+representCoreExpr nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_facts = env, ts_reps = reps
+                                                     , ts_views = views } } e
   | Just rep <- lookupCoreMap reps key = pure (rep, nabla)
   | otherwise = do
       rep <- mkPmId (exprType e)
       let reps'  = extendCoreMap reps key rep
-      let nabla' = nabla{ nabla_tm_st = ts{ ts_reps = reps' } }
+          views' = case patSynViewScrutinee e of
+            Just y  -> (rep, y) : views
+            Nothing -> views
+      let nabla' = nabla{ nabla_tm_st = ts{ ts_reps = reps', ts_views = views' } }
       pure (rep, nabla')
   where
     key = makeDictsCoherent (representVars e)
@@ -1327,6 +1332,33 @@ markDirty :: Id -> Nabla -> Nabla
 markDirty x nabla@MkNabla{nabla_tm_st = ts@TmSt{ts_dirty = dirty} } =
   nabla{ nabla_tm_st = ts{ ts_dirty = extendDVarSet dirty x } }
 
+-- | Marks dirty the value a dirty view was applied to, and so on outwards
+-- through nested views. A clause that fails to match a view of a
+-- transparent pattern synonym refutes the view's result, not the value,
+-- so the value would not be tested again, and a COMPLETE set of the
+-- value that the refutation leaves empty would go unnoticed: the
+-- catch-all after @Empty@ and @(:<)@, both views, would not be redundant.
+-- Only the test of newly added constraints needs this ('addPhiCts'); the
+-- nested tests of an instantiation miss at most a refutation, which only
+-- leaves more values uncovered.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+markViewScrutineesDirty :: Nabla -> Nabla
+markViewScrutineesDirty nabla@MkNabla{ nabla_tm_st = ts@TmSt{ ts_facts = env, ts_dirty = dirty
+                                                             , ts_views = views } }
+  | null views || isEmptyDVarSet dirty = nabla
+  | otherwise = nabla{ nabla_tm_st = ts{ ts_dirty = go dirty (mkVarSet (map repr (dVarSetElems dirty))) } }
+  where
+    repr v = fst (lookupReprAndEntryUSDFM env v)
+    go d reps
+      | null new  = d
+      | otherwise = go (extendDVarSetList d new) (extendVarSetList reps new)
+      where
+        new = fresh emptyVarSet [ repr s | (y, s) <- views, repr y `elemVarSet` reps ]
+        fresh _    [] = []
+        fresh seen (v:vs)
+          | v `elemVarSet` seen || v `elemVarSet` reps = fresh seen vs
+          | otherwise = v : fresh (extendVarSet seen v) vs
+
 traverseDirty :: Monad m => (VarInfo -> m VarInfo) -> TmState -> m TmState
 traverseDirty f ts@TmSt{ts_facts = env, ts_dirty = dirty} =
   go (uniqDSetToList dirty) env
@@ -1658,24 +1690,25 @@ instCon fuel nabla@MkNabla{nabla_ty_st = ty_st} x con = {-# SCC "instCon" #-} Ma
 -- type variables.
 -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
 patSynShapeCts :: Subst -> Id -> PatSynShape -> DsM [PhiCt]
-patSynShapeCts subst = go
+patSynShapeCts = go
   where
-    go _ (PSArg _)  = pure []
-    go _ PSWild     = pure []
-    go y (PSBang p) = (PhiNotBotCt y :) <$> go y p
-    go y (PSAs _ p) = go y p
-    go y (PSCon dc tys ps) = do
-      let (_, theta, arg_tys) = dataConInstSig dc (substTys subst tys)
+    go _ _ (PSArg _)  = pure []
+    go _ _ PSWild     = pure []
+    go subst y (PSBang p) = (PhiNotBotCt y :) <$> go subst y p
+    go subst y (PSAs _ p) = go subst y p
+    go subst y (PSCon dc tys bs ps) = do
+      (subst', bs', theta, arg_tys) <- instPatSynCon subst dc tys bs
       zs <- mapM mkPmId arg_tys
-      cts <- zipWithM go zs ps
-      pure (PhiConCt y (PmAltConLike (RealDataCon dc)) [] theta zs : concat cts)
-    go y (PSView v i ty p) = do
+      cts <- zipWithM (go subst') zs ps
+      pure (PhiConCt y (PmAltConLike (RealDataCon dc)) bs' theta zs : concat cts)
+    go subst y (PSView v ty p) = do
       let ty' = substTy subst ty
+          force = [ PhiNotBotCt y | not (patSynShapeIrrefutable p) ]
       z <- mkPmId ty'
-      (PhiCoreCt z (patSynViewExpr v i ty' y) :) <$> go z p
-    go y (PSLitInt ty n i) =
+      ((force ++) . (PhiCoreCt z (patSynViewExpr v ty' y) :)) <$> go subst z p
+    go subst y (PSLitInt ty n i) =
       pure [PhiConCt y (PmAltLit (patSynLitIntPmLit (substTy subst ty) n i)) [] [] []]
-    go y (PSLitChar c) =
+    go _ y (PSLitChar c) =
       pure [PhiConCt y (PmAltLit (PmLit charTy (PmLitChar c))) [] [] []]
 
 -- | The substitution for the universal type variables of a 'ConLike' whose

@@ -60,7 +60,7 @@ import GHC.Tc.Zonk.TcType
 
 import GHC.Core.Coercion
 import GHC.Core.ConLike
-import GHC.Core.PatSyn (PatSyn(..), PatSynShape(..))
+import GHC.Core.PatSyn (PatSyn(..), PatSynShape(..), patSynShapeFreeTyVars)
 import GHC.Core.TyCo.Ppr ( pprTyVar )
 import GHC.Core.Type
 import GHC.Core.TyCon
@@ -79,6 +79,7 @@ import GHC.Types.Name
 import GHC.Types.Name.Env
 import GHC.Types.Var
 import GHC.Types.Var.Env
+import GHC.Types.Var.Set
 import GHC.Types.Id
 import GHC.Types.TypeEnv
 import GHC.Types.Basic
@@ -91,6 +92,7 @@ import GHC.Tc.Types.BasicTypes
 import GHC.Data.Maybe
 import GHC.Data.Bag
 
+import Control.Monad ( mfilter )
 import Control.Monad.Trans.Class ( lift )
 import Data.List.NonEmpty ( NonEmpty )
 import Data.Foldable ( toList )
@@ -1494,7 +1496,12 @@ zonkPatSyn
      ; mbBuilder'  <- for mbBuilder $ \ (builderNm, builderTy, builderDummyArg) ->
                         do { builderTy' <- zonkTcTypeToTypeX builderTy
                            ; return (builderNm, builderTy', builderDummyArg) }
-     ; mbShape'    <- traverse zonk_shape mbShape
+     ; mbShape0    <- traverse zonk_shape mbShape
+       -- A shape may mention only the synonym's universal type variables
+       -- and its own binders.
+       -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+     ; let univ_set = mkVarSet (binderVars univ_tvs')
+           mbShape' = mfilter ((`subVarSet` univ_set) . patSynShapeFreeTyVars) mbShape0
      ; return $
         ps
           { psArgs       = arg_tys'
@@ -1508,10 +1515,13 @@ zonkPatSyn
           , psShape      = mbShape'
           } } }
   where
-    zonk_shape (PSCon dc tys subs) = PSCon dc <$> zonkTcTypesToTypesX tys <*> traverse zonk_shape subs
+    zonk_shape (PSCon dc tys bs subs) = do
+      { tys' <- zonkTcTypesToTypesX tys
+      ; runZonkBndrT (zonkTyBndrsX bs) $ \ bs' ->
+        PSCon dc tys' bs' <$> traverse zonk_shape subs }
     zonk_shape (PSBang p)          = PSBang <$> zonk_shape p
     zonk_shape (PSAs n p)          = PSAs n <$> zonk_shape p
-    zonk_shape (PSView n i ty p)   = PSView n i <$> zonkTcTypeToTypeX ty <*> zonk_shape p
+    zonk_shape (PSView v ty p)     = PSView v <$> zonkTcTypeToTypeX ty <*> zonk_shape p
     zonk_shape (PSLitInt ty n i)   = (\ty' -> PSLitInt ty' n i) <$> zonkTcTypeToTypeX ty
     zonk_shape (PSLitChar c)       = pure (PSLitChar c)
     zonk_shape p                   = return p

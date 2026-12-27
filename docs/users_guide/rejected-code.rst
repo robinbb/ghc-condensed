@@ -411,6 +411,13 @@ which the pragma would otherwise let a match miss at runtime: ::
     {-# COMPLETE L, R #-}    -- unnecessary
     {-# COMPLETE L #-}       -- false: Choice True _ is not matched
 
+A pragma whose members view through functions the checker cannot relate
+(see :ref:`complete-pragma`) is believed when the checker cannot show
+that they cover their type. One whose members cover their type is
+unnecessary even when they view through a function: a match that needs
+the pragma's information, an empty case at an index the view's result
+rules out, scrutinises the view's result instead.
+
 .. _overlapping-patterns:
 
 .. index::

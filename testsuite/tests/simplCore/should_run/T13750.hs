@@ -22,7 +22,6 @@ instance MyShow Char where
 gshowS :: (All2 MyShow xss) => NS xss -> String
 gshowS (Z xs)  = gshowP xs
 gshowS (S xss) = gshowS xss
-gshowS _ = error "gshowS: unexpected argument"
 
 gshowP :: (All MyShow xs) => NP xs -> String
 gshowP (x :* Nil) = myShow x

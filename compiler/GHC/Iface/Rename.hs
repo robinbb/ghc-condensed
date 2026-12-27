@@ -773,10 +773,13 @@ rnIfacePatShape (IfPSArg n)         = pure (IfPSArg n)
 rnIfacePatShape IfPSWild            = pure IfPSWild
 rnIfacePatShape (IfPSBang p)        = IfPSBang <$> rnIfacePatShape p
 rnIfacePatShape (IfPSAs n p)        = IfPSAs n <$> rnIfacePatShape p
-rnIfacePatShape (IfPSCon dc tys ps) =
-    IfPSCon <$> rnIfaceGlobal dc <*> mapM rnIfaceType tys <*> mapM rnIfacePatShape ps
-rnIfacePatShape (IfPSView n i ty p) =
-    IfPSView <$> rnIfaceGlobal n <*> pure i <*> rnIfaceType ty <*> rnIfacePatShape p
+rnIfacePatShape (IfPSCon dc tys bs ps) =
+    IfPSCon <$> rnIfaceGlobal dc <*> mapM rnIfaceType tys <*> mapM rnIfaceTvBndr bs
+            <*> mapM rnIfacePatShape ps
+rnIfacePatShape (IfPSView v ty p) =
+    IfPSView <$> rn_view v <*> rnIfaceType ty <*> rnIfacePatShape p
+  where rn_view (IfPSViewPos n i) = IfPSViewPos <$> rnIfaceGlobal n <*> pure i
+        rn_view (IfPSViewFun f)   = pure (IfPSViewFun f)
 rnIfacePatShape (IfPSLitInt ty n i) = IfPSLitInt <$> rnIfaceType ty <*> pure n <*> pure i
 rnIfacePatShape (IfPSLitChar c)     = pure (IfPSLitChar c)
 

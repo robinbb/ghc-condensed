@@ -151,6 +151,11 @@ data TmState
   , ts_dirty :: !DIdSet
   -- ^ Which 'VarInfo' needs to be checked for inhabitants because of new
   -- negative constraints (e.g. @x ≁ ⊥@ or @x ≁ K@).
+  , ts_views :: ![(Id, Id)]
+  -- ^ The representative of each view of a transparent pattern synonym's
+  -- shape, with the value the view was applied to: a new fact about the
+  -- view can refute a COMPLETE set of that value.
+  -- See Note [Transparent pattern synonyms] in "GHC.Core.PatSyn".
   }
 
 -- | Information about an 'Id'. Stores positive ('vi_pos') facts, like @x ~ Just 42@,
@@ -230,7 +235,7 @@ instance Outputable BotInfo where
 
 -- | Not user-facing.
 instance Outputable TmState where
-  ppr (TmSt state reps dirty) = ppr state $$ ppr reps $$ ppr dirty
+  ppr (TmSt state reps dirty views) = ppr state $$ ppr reps $$ ppr dirty $$ ppr views
 
 -- | Not user-facing.
 instance Outputable VarInfo where
@@ -251,7 +256,7 @@ instance Outputable VarInfo where
 
 -- | Initial state of the term oracle.
 initTmState :: TmState
-initTmState = TmSt emptyUSDFM emptyCoreMap emptyDVarSet
+initTmState = TmSt emptyUSDFM emptyCoreMap emptyDVarSet []
 
 -- | A data type that caches for the 'VarInfo' of @x@ the results of querying
 -- 'dsGetCompleteMatches' and then striking out all occurrences of @K@ for
@@ -305,7 +310,7 @@ emptyVarInfo x
 
 lookupVarInfo :: TmState -> Id -> VarInfo
 -- (lookupVarInfo tms x) tells what we know about 'x'
-lookupVarInfo (TmSt env _ _) x = fromMaybe (emptyVarInfo x) (lookupUSDFM env x)
+lookupVarInfo (TmSt env _ _ _) x = fromMaybe (emptyVarInfo x) (lookupUSDFM env x)
 
 -- | Like @lookupVarInfo ts x@, but @lookupVarInfo ts x = (y, vi)@ also looks
 -- through newtype constructors. We have @x ~ N1 (... (Nk y))@ such that the

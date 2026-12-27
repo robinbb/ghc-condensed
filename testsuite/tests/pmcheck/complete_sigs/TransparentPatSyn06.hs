@@ -3,7 +3,8 @@
 -- constructors of its definition may bind a dictionary or a GADT's
 -- equality. SNat, SSymbol and TypeRep carry no COMPLETE pragma: each match
 -- below is total, and each do-bind needs no MonadFail, which Identity
--- lacks. A set with an opaque member is left alone.
+-- lacks. A set whose member views through a function the checker cannot
+-- evaluate is believed.
 module TransparentPatSyn06 where
 
 import Prelude (Bool(..), Int, Integer, String, fromInteger, pure, (>>=), type (~))

@@ -20,7 +20,7 @@ module GHC.Iface.Syntax (
         IfaceBang(..),
         IfaceSrcBang(..), SrcUnpackedness(..), SrcStrictness(..),
         IfaceAxBranch(..),
-        IfacePatShape(..),
+        IfacePatShape(..), IfacePatSynView(..),
         IfaceTyConParent(..),
         IfaceCompleteMatch(..),
         IfaceLFInfo(..), IfaceTopBndrInfo(..),
@@ -267,10 +267,15 @@ data IfacePatShape
   | IfPSWild
   | IfPSBang IfacePatShape
   | IfPSAs !Int IfacePatShape
-  | IfPSCon IfExtName [IfaceType] [IfacePatShape]
-  | IfPSView IfExtName Int IfaceType IfacePatShape
+  | IfPSCon IfExtName [IfaceType] [IfaceTvBndr] [IfacePatShape]
+  | IfPSView IfacePatSynView IfaceType IfacePatShape
   | IfPSLitInt IfaceType !Int Integer
   | IfPSLitChar Char
+
+-- | 'GHC.Core.PatSyn.PatSynView' in an interface file
+data IfacePatSynView
+  = IfPSViewPos IfExtName Int
+  | IfPSViewFun FastString
 
 -- See also 'ClassBody'
 data IfaceClassBody
@@ -2015,10 +2020,13 @@ freeNamesIfPatShape (IfPSArg _)          = emptyNameSet
 freeNamesIfPatShape IfPSWild             = emptyNameSet
 freeNamesIfPatShape (IfPSBang s)         = freeNamesIfPatShape s
 freeNamesIfPatShape (IfPSAs _ s)         = freeNamesIfPatShape s
-freeNamesIfPatShape (IfPSCon dc tys ss)  =
-  unitNameSet dc &&& fnList freeNamesIfType tys &&& fnList freeNamesIfPatShape ss
-freeNamesIfPatShape (IfPSView n _ ty s)  =
-  unitNameSet n &&& freeNamesIfType ty &&& freeNamesIfPatShape s
+freeNamesIfPatShape (IfPSCon dc tys bs ss) =
+  unitNameSet dc &&& fnList freeNamesIfType tys &&& fnList freeNamesIfTvBndr bs
+  &&& fnList freeNamesIfPatShape ss
+freeNamesIfPatShape (IfPSView v ty s)    =
+  view_names v &&& freeNamesIfType ty &&& freeNamesIfPatShape s
+  where view_names (IfPSViewPos n _) = unitNameSet n
+        view_names (IfPSViewFun _)   = emptyNameSet
 freeNamesIfPatShape (IfPSLitInt ty _ _)  = freeNamesIfType ty
 freeNamesIfPatShape (IfPSLitChar _)      = emptyNameSet
 
@@ -2588,8 +2596,8 @@ instance Binary IfacePatShape where
     put_ bh (IfPSArg n)         = putByte bh 0 >> put_ bh n
     put_ bh IfPSWild            = putByte bh 1
     put_ bh (IfPSBang p)        = putByte bh 2 >> put_ bh p
-    put_ bh (IfPSCon dc tys ps) = putByte bh 3 >> put_ bh dc >> put_ bh tys >> put_ bh ps
-    put_ bh (IfPSView n i ty p) = putByte bh 4 >> put_ bh n >> put_ bh i >> put_ bh ty >> put_ bh p
+    put_ bh (IfPSCon dc tys bs ps) = putByte bh 3 >> put_ bh dc >> put_ bh tys >> put_ bh bs >> put_ bh ps
+    put_ bh (IfPSView v ty p)   = putByte bh 4 >> put_ bh v >> put_ bh ty >> put_ bh p
     put_ bh (IfPSAs n p)        = putByte bh 5 >> put_ bh n >> put_ bh p
     put_ bh (IfPSLitInt ty n i) = putByte bh 6 >> put_ bh ty >> put_ bh n >> put_ bh i
     put_ bh (IfPSLitChar c)     = putByte bh 7 >> put_ bh c
@@ -2599,11 +2607,20 @@ instance Binary IfacePatShape where
             0 -> IfPSArg <$> get bh
             1 -> return IfPSWild
             2 -> IfPSBang <$> get bh
-            3 -> IfPSCon <$> get bh <*> get bh <*> get bh
-            4 -> IfPSView <$> get bh <*> get bh <*> get bh <*> get bh
+            3 -> IfPSCon <$> get bh <*> get bh <*> get bh <*> get bh
+            4 -> IfPSView <$> get bh <*> get bh <*> get bh
             5 -> IfPSAs <$> get bh <*> get bh
             6 -> IfPSLitInt <$> get bh <*> get bh <*> get bh
             _ -> IfPSLitChar <$> get bh
+
+instance Binary IfacePatSynView where
+    put_ bh (IfPSViewPos n i) = putByte bh 0 >> put_ bh n >> put_ bh i
+    put_ bh (IfPSViewFun f)   = putByte bh 1 >> put_ bh f
+    get bh = do
+        h <- getByte bh
+        case h of
+            0 -> IfPSViewPos <$> get bh <*> get bh
+            _ -> IfPSViewFun <$> get bh
 
 instance Binary IfaceAxBranch where
     put_ bh (IfaceAxBranch a1 a2 a3 a4 a5 a6 a7) = do
@@ -3196,10 +3213,14 @@ instance NFData IfacePatShape where
   rnf IfPSWild            = ()
   rnf (IfPSBang p)        = rnf p
   rnf (IfPSAs n p)        = rnf n `seq` rnf p
-  rnf (IfPSCon dc tys ps) = rnf dc `seq` rnf tys `seq` rnf ps
-  rnf (IfPSView n i ty p) = rnf n `seq` rnf i `seq` rnf ty `seq` rnf p
+  rnf (IfPSCon dc tys bs ps) = rnf dc `seq` rnf tys `seq` rnf bs `seq` rnf ps
+  rnf (IfPSView v ty p)   = rnf v `seq` rnf ty `seq` rnf p
   rnf (IfPSLitInt ty n i) = rnf ty `seq` rnf n `seq` rnf i
   rnf (IfPSLitChar c)     = rnf c
+
+instance NFData IfacePatSynView where
+  rnf (IfPSViewPos n i) = rnf n `seq` rnf i
+  rnf (IfPSViewFun f)   = rnf f
 
 instance NFData IfaceAxBranch where
   rnf (IfaceAxBranch f1 f2 f3 f4 f5 f6 f7) =

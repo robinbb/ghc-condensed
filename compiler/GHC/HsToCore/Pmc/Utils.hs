@@ -1,7 +1,8 @@
 -- | Utility module for the pattern-match coverage checker.
 module GHC.HsToCore.Pmc.Utils (
 
-        tracePm, traceWhenFailPm, mkPmId, patSynViewExpr,
+        tracePm, traceWhenFailPm, mkPmId, patSynViewExpr, patSynViewScrutinee,
+        instPatSynCon,
         overlapping, exhaustive, redundantBang,
         isMatchContextPmChecked, isMatchContextPmChecked_SinglePat,
         needToRunPmCheck
@@ -14,6 +15,9 @@ import GHC.Types.Basic (Origin(..), requiresPMC)
 import GHC.Driver.DynFlags
 import GHC.Hs
 import GHC.Core.Type
+import GHC.Core.DataCon
+import GHC.Core.PatSyn ( PatSynView(..), patSynViewFunKey )
+import GHC.Core.Multiplicity ( scaledThing )
 import GHC.Data.FastString
 import GHC.Data.IOEnv
 import GHC.Data.Maybe
@@ -22,10 +26,11 @@ import GHC.Types.Name
 import GHC.Types.Unique
 import GHC.Types.Unique.Supply
 import GHC.Types.Literal ( mkLitIntUnchecked )
-import GHC.Core ( CoreExpr, Expr(..), mkApps )
+import GHC.Core ( CoreExpr, Expr(..), mkApps, collectArgs )
 import GHC.Builtin.WiredIn.Prim ( intPrimTy )
 import GHC.Types.SrcLoc
 import GHC.Utils.Outputable
+import GHC.Utils.Misc ( lastMaybe )
 import GHC.Utils.Logger
 import GHC.HsToCore.Monad
 
@@ -46,17 +51,51 @@ traceWhenFailPm herald doc act = MaybeT $ do
   pure mb_a
 {-# INLINE traceWhenFailPm #-}  -- see Note [INLINE conditional tracing utilities]
 
--- | Generate a fresh `Id` of a given type
--- | The checker's stand-in for the @i@-th view of the transparent pattern
--- synonym @syn@, applied to @y@, with result type @res_ty@. The same view
+-- | The checker's stand-in for a view of a transparent pattern synonym,
+-- applied to @y@, with result type @res_ty@: the @i@-th view of the
+-- synonym @syn@, or a view through a top-level function. The same view
 -- gives the same expression, so the checker's CSE identifies its results
--- on one value. See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
-patSynViewExpr :: Name -> Int -> Type -> Id -> CoreExpr
-patSynViewExpr syn i res_ty y =
+-- on one value. The stand-in's unique comes from the view's key as a
+-- string, under a tag of its own, so that no two keys share one.
+-- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+patSynViewExpr :: PatSynView -> Type -> Id -> CoreExpr
+patSynViewExpr (PSViewPos syn i) res_ty y =
   mkApps (Var view) [Lit (mkLitIntUnchecked (toInteger i)), Var y]
   where
-    view = mkLocalId (mkSystemVarName (newTagUnique (getUnique syn) PmViewTag) (fsLit "view"))
+    key  = newTagUnique (getUnique (patSynViewFunKey syn)) PmViewTag
+    view = mkLocalId (mkSystemVarName key (fsLit "view"))
                      ManyTy (mkVisFunTysMany [intPrimTy, idType y] res_ty)
+patSynViewExpr (PSViewFun f) res_ty y = App (Var view) (Var y)
+  where
+    view = mkLocalId (mkSystemVarName (newTagUnique (getUnique f) PmViewFunTag) f)
+                     ManyTy (mkVisFunTyMany (idType y) res_ty)
+
+-- | The value a stand-in of 'patSynViewExpr' is applied to, if the
+-- expression is such an application.
+patSynViewScrutinee :: CoreExpr -> Maybe Id
+patSynViewScrutinee e = case collectArgs e of
+  (Var view, args)
+    | fst (unpkUniqueGrimily (getUnique view))
+        `elem` [uniqueTag PmViewTag, uniqueTag PmViewFunTag]
+    , Just (Var y) <- lastMaybe args
+    -> Just y
+  _ -> Nothing
+
+-- | Instantiate a 'GHC.Core.PatSyn.PSCon' of a transparent synonym's shape
+-- whose universal type arguments are @tys@ under @subst@: clone its
+-- existential binders, and return the substitution for the shapes of its
+-- fields, the clones, and the constructor's constraints and field types.
+instPatSynCon :: Subst -> DataCon -> [Type] -> [TyVar]
+              -> DsM (Subst, [TyVar], ThetaType, [Type])
+instPatSynCon subst dc tys bs = do
+  us <- getUniqueSupplyM
+  let (subst', bs') = cloneTyVarBndrs subst bs us
+      dc_subst = zipTvSubst (dataConUnivTyVars dc ++ dataConExTyCoVars dc)
+                            (substTys subst tys ++ mkTyVarTys bs')
+  pure ( subst', bs', substTheta dc_subst (dataConTheta dc)
+       , map (substTy dc_subst . scaledThing) (dataConOrigArgTys dc) )
+
+-- | Generate a fresh `Id` of a given type
 
 mkPmId :: Type -> DsM Id
 mkPmId ty = getUniqueM >>= \unique ->

@@ -598,9 +598,6 @@ pattern Con' :: forall k (a :: k). ()
              => TyCon -> [SomeTypeRep] -> TypeRep a
 pattern Con' con ks <- (splitApp -> IsCon con ks)
 
-{-# COMPLETE App, Con  #-}
-{-# COMPLETE App, Con' #-}
-
 {- Note [Con evidence]
 ~~~~~~~~~~~~~~~~~~~~~~
 Matching TypeRep t on Con or Con' fakes up evidence of NotApplication t.

@@ -38,7 +38,8 @@ import GHC.Tc.TyCl.Build
 import GHC.Core.Multiplicity
 import GHC.Core.Type ( typeKind, isManyTy, mkTYPEapp, definitelyLiftedType
                      , kindRep_maybe )
-import GHC.Core.TyCo.Subst( extendTvSubstWithClone )
+import GHC.Core.TyCo.Subst( extendTvSubstWithClone, substTyVarBndrs )
+import GHC.Core.DataCon ( dataConExTyCoVars )
 import GHC.Core.Predicate
 import GHC.Core.TyCo.Tidy
 
@@ -734,8 +735,7 @@ tc_patsyn_finish lname dir is_infix lpat' prag_fn
 
        -- The definition, for the pattern-match checker
        -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
-       ; let shape | null ex_tvs = patSynShapeOf (unLoc lname) args lpat'
-                   | otherwise   = Nothing
+       ; let shape = patSynShapeOf (unLoc lname) args lpat'
        ; traceTc "tc_patsyn_finish shape" (ppr shape)
 
        -- Make the PatSyn itself
@@ -822,13 +822,13 @@ patSynShapeOf name args lpat
     -- Number this definition's own views, which 'go' writes with -1
     number :: Int -> PatSynShape -> (Int, PatSynShape)
     number n = \case
-      PSView v i ty p
-        | i < 0     -> let (n', p') = number (n + 1) p in (n', PSView v n ty p')
-        | otherwise -> PSView v i ty <$> number n p
-      PSBang p        -> PSBang <$> number n p
-      PSAs a p        -> PSAs a <$> number n p
-      PSCon dc tys ps -> PSCon dc tys <$> mapAccumL number n ps
-      p               -> (n, p)
+      PSView (PSViewPos v i) ty p
+        | i < 0 -> let (n', p') = number (n + 1) p in (n', PSView (PSViewPos v n) ty p')
+      PSView v ty p      -> PSView v ty <$> number n p
+      PSBang p           -> PSBang <$> number n p
+      PSAs a p           -> PSAs a <$> number n p
+      PSCon dc tys bs ps -> PSCon dc tys bs <$> mapAccumL number n ps
+      p                  -> (n, p)
 
     arg_id :: HsExpr GhcTc -> Maybe Id
     arg_id (HsVar _ (L _ v))                     = Just v
@@ -841,8 +841,8 @@ patSynShapeOf name args lpat
     shape_args PSWild          = []
     shape_args (PSBang p)      = shape_args p
     shape_args (PSAs n p)      = n : shape_args p
-    shape_args (PSCon _ _ ps)  = concatMap shape_args ps
-    shape_args (PSView _ _ _ p) = shape_args p
+    shape_args (PSCon _ _ _ ps) = concatMap shape_args ps
+    shape_args (PSView _ _ p)   = shape_args p
     shape_args (PSLitInt {})    = []
     shape_args (PSLitChar _)    = []
 
@@ -861,10 +861,12 @@ patSynShapeOf name args lpat
       XPat (CoPat w p _)
         | isIdHsWrapper w                         -> go ids p
         | WpCast _ <- w                           -> go ids p
-      ViewPat _ _ p
+      ViewPat _ e p
         -> do { s <- go ids (unLoc p)
-              ; guard (patSynShapeIrrefutable s)
-              ; return (PSView name (-1) (hsLPatType p) s) }
+              ; case view_fun (unLoc e) of
+                  Just f  -> return (PSView (PSViewFun (patSynViewFunKey f)) (hsLPatType p) s)
+                  Nothing -> do { guard (patSynShapeIrrefutable s)
+                                ; return (PSView (PSViewPos name (-1)) (hsLPatType p) s) } }
       TuplePat tys ps boxity
         | Boxed <- boxity -> con (tupleDataCon Boxed (length ps)) tys (map Just ps)
         | otherwise -> do { reps <- mapM (kindRep_maybe . typeKind) tys
@@ -878,16 +880,20 @@ patSynShapeOf name args lpat
       LitPat _ (HsChar _ c) -> Just (PSLitChar c)
       ListPat elt_ty ps -> foldr (\p rest -> do { rest' <- rest
                                                  ; p' <- go ids (unLoc p)
-                                                 ; return (PSCon consDataCon [elt_ty] [p', rest']) })
-                                 (Just (PSCon nilDataCon [elt_ty] []))
+                                                 ; return (PSCon consDataCon [elt_ty] [] [p', rest']) })
+                                 (Just (PSCon nilDataCon [elt_ty] [] []))
                                  ps
       ConPat { pat_con = L _ cl, pat_args = details
-             , pat_con_ext = ConPatTc { cpt_arg_tys = tys, cpt_tvs = [] } }
+             , pat_con_ext = ConPatTc { cpt_arg_tys = tys, cpt_tvs = bndrs } }
         -> do { fields <- con_details cl details
               ; case cl of
-                  RealDataCon dc -> con dc tys fields
+                  RealDataCon dc
+                    | all isTyVar bndrs
+                    , bndrs `equalLength` dataConExTyCoVars dc
+                    -> PSCon dc tys bndrs <$> mapM (maybe (Just PSWild) (go ids . unLoc)) fields
                   PatSynCon ps
-                    | Just shape <- patSynShape ps
+                    | null bndrs
+                    , Just shape <- patSynShape ps
                     -> do { args' <- mapM (maybe (Just PSWild) (go ids . unLoc)) fields
                           ; let subst = zipTvSubst (binderVars (patSynUnivTyVarBinders ps)) tys
                           ; inline subst args' shape }
@@ -895,7 +901,24 @@ patSynShapeOf name args lpat
       _ -> Nothing
       where
         con dc tys mb_ps
-          = PSCon dc tys <$> mapM (maybe (Just PSWild) (go ids . unLoc)) mb_ps
+          = PSCon dc tys [] <$> mapM (maybe (Just PSWild) (go ids . unLoc)) mb_ps
+
+    -- A view through a top-level function applied to types only, which
+    -- the checker keys by the function
+    view_fun :: HsExpr GhcTc -> Maybe Name
+    view_fun = \case
+      HsVar _ (L _ f) | isExternalName (idName f) -> Just (idName f)
+      HsPar _ e                                   -> view_fun (unLoc e)
+      HsAppType _ e _                             -> view_fun (unLoc e)
+      XExpr (WrapExpr w e) | ty_apps_only w       -> view_fun e
+      _                                           -> Nothing
+
+    ty_apps_only :: HsWrapper -> Bool
+    ty_apps_only = \case
+      WpHole          -> True
+      WpTyApp _       -> True
+      WpCompose w1 w2 -> ty_apps_only w1 && ty_apps_only w2
+      _               -> False
 
     -- The argument patterns of a constructor pattern, by position
     con_details :: ConLike -> HsConPatDetails GhcTc -> Maybe [Maybe (LPat GhcTc)]
@@ -926,8 +949,9 @@ patSynShapeOf name args lpat
                                PSArg m -> Just (PSAs m p')
                                PSWild  -> Just p'
                                _       -> Nothing }
-      PSCon dc tys ps -> PSCon dc (substTys subst tys) <$> mapM (inline subst args') ps
-      PSView v i ty p -> PSView v i (substTy subst ty) <$> inline subst args' p
+      PSCon dc tys bs ps -> let (subst', bs') = substTyVarBndrs subst bs
+                            in PSCon dc (substTys subst tys) bs' <$> mapM (inline subst' args') ps
+      PSView v ty p   -> PSView v (substTy subst ty) <$> inline subst args' p
       PSLitInt ty n i -> Just (PSLitInt (substTy subst ty) n i)
       PSLitChar c     -> Just (PSLitChar c)
 
