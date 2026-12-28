@@ -1,13 +1,16 @@
 # frozen_string_literal: true
 
-require 'digest'
+require 'openssl'
 
 # The build directory the corpus driver uses for one compiler: dist/<key>,
-# where the key is a digest over the stage 1 compiler binary, the compiler
-# library it links (libHSghc, where a typechecker change lands while the
-# binary stays byte for byte the same) and its package cache, so that a
-# rebuilt compiler never reuses another's build products. check.rb builds
-# there; add.rb --fetch reads the import dumps of its build from there.
+# where the key is a digest over the stage 1 compiler binary, its package
+# caches and every library and C header it is installed with, so that a
+# rebuilt compiler never reuses another's build products. The binary and the
+# caches are not enough: the binary links the compiler library (libHSghc) and
+# the others dynamically, and a cache records a library's ABI hash, which
+# covers neither C code (the rts is all C and Cmm) nor the body of a function
+# whose unfolding is not exposed. check.rb builds there; add.rb --fetch reads
+# the import dumps of its build from there.
 module Dist
   module_function
 
@@ -31,13 +34,23 @@ module Dist
       abort "#{f} not found; run hadrian/build first" unless File.exist?(f)
     end
     abort "expected one compiler library under #{build_root}/stage1/lib, found #{libs.size}" unless libs.size == 1
-    digest = Digest::SHA256.new
-    digest << File.binread(ghc)
-    digest << File.binread(libs.first)
-    digest << File.binread(cache)
     private_cache = File.join(cabal_install_db(build_root), 'package.cache')
-    digest << File.binread(private_cache) if File.exist?(private_cache)
+    files = [ghc, cache]
+    files << private_cache if File.exist?(private_cache)
+    digest = OpenSSL::Digest.new('SHA256')
+    (files + libraries(File.dirname(libs.first))).each do |f|
+      # the path as well, so that a library moved or renamed counts
+      digest << f.delete_prefix("#{build_root}/") << "\0" << OpenSSL::Digest::SHA256.file(f).digest
+    end
     digest.hexdigest[0, 12]
+  end
+
+  # Every archive, shared library and header under the directory Hadrian
+  # installs the libraries in (2.2 GB, 1.5 s to hash; the digest library's own
+  # SHA-256 takes four times as long). The interface files are left out: the
+  # ABI hash covers what matters in them, and they change with a comment.
+  def libraries(dir)
+    Dir.glob('**/*.{a,so,h}', base: dir).sort.map { |f| File.join(dir, f) }
   end
 
   def dir(root, build_root)

@@ -9,10 +9,11 @@
 #            [--write-project] [--ghc-options FLAGS]
 #
 # Build products go to dist/<digest>/, where the digest is taken over the
-# compiler binary and its package database, so a changed compiler always
-# builds from scratch and an unchanged one reuses everything. Standalone
-# projects (manifest entries with a `project` field) are solved and built
-# on their own, under dist/<digest>/projects/NAME/.
+# compiler binary, its package databases and its libraries (lib/dist.rb), so a
+# changed compiler or library always builds from scratch and an unchanged one
+# reuses everything. Standalone projects (manifest entries with a `project`
+# field) are solved and built on their own, under
+# dist/<digest>/projects/NAME/.
 
 require 'optparse'
 require 'fileutils'

@@ -323,9 +323,10 @@ regenerate the parser and lexer for the same check.
   names a configure-step race.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
-  recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared
-  library beside the package database, then `package.conf.d/package.cache`,
-  first 12 hex digits) and remove the rest.
+  ask for the present one's name with
+  `ruby -Iexternal-packages/lib -rdist -e 'puts Dist.key("_build-lateccs")'`
+  and remove the rest. The name covers the libraries as well as the compiler
+  since 2026-12-27, so an rts-only change gets a fresh dist too.
 - The package sources are in the tree since 2026-11-30 (a pristine commit,
   then the fork's edits; `external-packages/upstream.txt` records each
   directory's origin), so `rg` and `git grep` see them and a change to a

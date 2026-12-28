@@ -80,14 +80,62 @@ extensions B and C, under which no match needs them.
   and Hadrian's `fully_static` flavour. The `fully-static` test is skipped
   until then, since `have_fully_static_linking` asks for a musl system;
   `mostly-static` covers what glibc allows (2026-12-27).
-- Add the rts library to the corpus dist key (`Dist.key` in
-  `external-packages/lib/dist.rb`). The key covers the `ghc` binary,
-  `libHSghc` and the package databases, and an rts-only change leaves all
-  of them byte for byte the same (the linker race fix, 2026-12-27), so
-  `check.rb` reuses the old dist, whose test programs have the old rts
-  linked in, and tests nothing of the change. Until then, move the dist
-  aside by hand after such a change. A change to another boot library that
-  leaves its interface alone may hide in the same way; check that too.
+
+## Corpus
+
+- Correct the export lists that ad1d631b3b (2026-12-13, unused-top-binds)
+  lengthened. Its script put every dead name of a module with an export list
+  on that list, which silences the error, keeps the dead code and widens the
+  package's interface; nothing imported the names, which were not exported
+  before. 48 library modules and 19 test modules are affected, copies not
+  counted (2026-12-28, from the export lists before and after the commit).
+  The rule instead:
+
+  1. Delete a dead definition, with the imports only it used. This is the
+     usual case: the corpus holds only what its build and tests use.
+  2. Never open an abstract type. A field or constructor nothing reads goes,
+     or the field takes a leading underscore, which the check accepts.
+  3. Export only where the author plainly forgot: a `@since` on the name,
+     exported siblings, or a module meant for GHCi.
+
+  The modules, by what they probably need, each to be read before the edit:
+
+  - Clearly wrong: colour's Data.Colour.CIE (`cieLuv`, commented out of the
+    list by its author, and `u'v'`, under a "not for export" comment).
+  - Opened types, once abstract: text-zipper's `TextZipper(..)` (for the
+    field `lines_`), brick's `MenuBar(..)`, rere's `CharSet(..)`. To read:
+    boxes' `Para` and `ParaContent`, basement's `Winsize`, `NbBytesCont` and
+    `NbBytesCont_`, fdo-notify's `ClosedReason` and `NotificationEvent`, the
+    `BackendKey(..)` of persistent (Compatible.Types) and persistent-sqlite.
+  - Dead helpers, to delete: ChasingBottoms (Approx, ApproxShow,
+    ContinuousFunctions, TimeOut's `main`), Diff (DiffContext), crypton and
+    cryptonite (P256's foreign imports), basement (Sized.UVect, Sized.Vect,
+    Terminal.ANSI), generic-lens-core (Families.Collect), haskell-lexer
+    (Lex's `start` states, 130 names), hledger (Commands.Setup),
+    hs-crypto-pubkey-types (`private_e`), hs-memory (CompatPrim64),
+    isocline, pretty-show (Html), quickcheck-classes-base (Eq's
+    `eqNegation`, perhaps a forgotten law), rere (LaTeX), streaming-commons
+    (Data.Streaming.Text), ShellCheck (Analytics, CFG, CFGAnalysis,
+    Formatter.Diff, Parser), crypto-api (Classes, Modes), text-builder-core
+    (two `unsafeUtf16CodeUnits`), happstack-fastcgi, html-conduit
+    (TagStream), jmacro (Types), shakespeare (Text.Hamlet).
+  - To keep, probably: typed-process's `getProcessConfig` (`@since`),
+    persistent's `setRunOnException` and `modifyRunOnException` (siblings
+    exported), happstack-lite's eight response functions, ShellCheck.Debug.
+  - Case by case: the lenses Template Haskell generates in brick's Forms and
+    Widgets.Menu, which cannot be deleted one at a time.
+
+  The test modules are aeson's UnitTests, crypton's CamelliaSpec,
+  math-functions' SpecFunctions, missingh's Globtest, Listtest and Timetest,
+  persistent's CommentSpec, shakespeare's HamletSpec, nine of syb's,
+  th-abstraction's Main and vector-algorithms' Tests. There a dead name may
+  be a test its author forgot to run (`t75Test`, `caseTrailingSpaces`,
+  `prop_merge`): run it where it passes, and delete only what is no test.
+  Every copy of a package gets the same edit (`tools/sync-copies.rb`).
+  Correct the recipe in `CLAUDE.md` as well ("a module with an export list
+  exports the dead names") and the packages' `patched` notes in
+  `manifest.yaml`. Expect two or three build rounds for unused imports, then
+  tiers 1 to 3.
 
 ## Libraries
 
@@ -107,6 +155,12 @@ extensions B and C, under which no match needs them.
 
 ## Done
 
+- The corpus dist key covers every library, archive and header the compiler
+  is installed with, not only `libHSghc` (2026-12-27, `lib/dist.rb`). An
+  rts-only change had left the key alone, so the tiers reused programs with
+  the old rts linked in. The other boot libraries had the same gap: a
+  function whose unfolding is not exposed can change its body, and a package
+  its C code, with the ABI hash unchanged.
 - hie-bios's `bios-tests` has a cache directory of its own in the corpus
   run (2026-12-27): its manifest row sets `HIE_BIOS_CACHE_DIR` to a
   directory in the dist. Each run leaves new build directories there, which

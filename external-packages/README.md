@@ -17,11 +17,12 @@ Inside `nix develop`, after a successful `hadrian/build`:
     $ ruby external-packages/check.rb --build-root _build-foo
 
 The driver finds `stage1/bin/ghc` under the build root (default
-`_build`), hashes the compiler binary together with its package database,
-and builds into `dist/<hash>/`. A changed compiler therefore always
-builds from scratch and an unchanged one reuses everything; cabal cannot
-tell the two apart on its own because the in-tree version string does not
-change between local builds. `--clean` removes the dist directories of
+`_build`), hashes the compiler binary together with its package databases
+and every library it is installed with, the rts included (`lib/dist.rb`),
+and builds into `dist/<hash>/`. A changed compiler or library therefore
+always builds from scratch and an unchanged one reuses everything; cabal
+cannot tell the two apart on its own because the in-tree version string does
+not change between local builds. `--clean` removes the dist directories of
 other compilers. Logs land in `dist/<hash>/logs/`, and a machine-readable
 summary in `dist/<hash>/results-tierN.json`.
 
