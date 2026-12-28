@@ -1,4 +1,4 @@
-module Combine.Tests (combineTests, inputBaseDir) where
+module Combine.Tests (combineTests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -8,9 +8,6 @@ import qualified Data.ByteString.Lazy.UTF8 as BS
 import Test.Tasty.Golden (goldenVsString)
 import Utils (runCommands)
 
-
-inputBaseDir :: FilePath
-inputBaseDir = FP.joinPath ["test", "Combine", "input"]
 
 goldBaseDir :: FilePath
 goldBaseDir = FP.joinPath ["test", "Combine", "gold"]

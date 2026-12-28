@@ -7,7 +7,7 @@
 -- Portability : tested on GHC only
 --
 
-module Main (main, easySubstrings, randomSubstrings, hardSubstrings, pathologicalSubstrings, htmlSubstrings) where
+module Main (main) where
 
 import           Data.Monoid
 import           Data.Semigroup
@@ -219,40 +219,6 @@ partitionLazy p = nf (L.partition p) . randomLazy $ (0, mkStdGen 98423098)
           -- binding generalises over Random and is ambiguous
           | otherwise  = let (x, g') = random g :: (Word8, StdGen) in Just (x, (k + 1, g'))
         randomLazy = L.unfoldr step
-
-easySubstrings, randomSubstrings :: Int -> Int -> (S.ByteString, S.ByteString)
-hardSubstrings, pathologicalSubstrings :: Int ->
-                                          Int -> (S.ByteString, S.ByteString)
-
-{-# INLINE easySubstrings #-}
-easySubstrings n h = (S.replicate n $ w 1,
-                      S.replicate h $ w 0)
-
-{-# INLINE randomSubstrings #-}
-randomSubstrings n h = (f 48278379 n, f 98403980 h)
-  where
-    next' g = let (x, g') = next g in (w x, g')
-    f g l = fst $ S.unfoldrN l (Just . next') (mkStdGen g)
-
-{-# INLINE hardSubstrings #-}
-hardSubstrings n h = (f 48278379 n, f 98403980 h)
-  where
-    next' g = let (x, g') = next g
-              in (w $ x `mod` 4, g')
-    f g l = fst $ S.unfoldrN l (Just . next') (mkStdGen g)
-
-{-# INLINE pathologicalSubstrings #-}
-pathologicalSubstrings n h =
-  (S.replicate n (w 0),
-   S.concat . replicate (h `div` n) $ S.replicate (n - 1) (w 0) `S.snoc` w 1)
-
-htmlSubstrings :: S.ByteString -> Int -> Int -> IO (S.ByteString, S.ByteString)
-htmlSubstrings s n h =
-    do i <- randomRIO (0, l - n)
-       return (S.take n . S.drop i $ s', s')
-  where
-    s' = S.take h s
-    l  = S.length s'
 
 -- benchmarks
 -------------

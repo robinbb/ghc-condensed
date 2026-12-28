@@ -1,4 +1,4 @@
-module Markup.Tests (markupTests, rm) where
+module Markup.Tests (markupTests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
@@ -9,7 +9,6 @@ import Test.Tasty (TestTree, testGroup)
 import qualified Data.ByteString.Lazy.UTF8 as BS
 import Test.Tasty.Golden (goldenVsString, goldenVsFile)
 import Utils (runCommands)
-import Data.List (intercalate)
 
 inputBaseDir :: FilePath
 inputBaseDir = FP.joinPath ["test", "Markup", "input"]
@@ -31,9 +30,6 @@ helpTextTest = goldenVsString "Help" (goldBaseDir FP.</> "Help.stdout") go
 rmHtml :: IO ()
 rmHtml = void $ readCreateProcess ((shell "rm -r *.html") { cwd = Just(inputBaseDir FP.</> "Recip") }) ""
 
-
-rm :: [FilePath] -> IO ()
-rm files = void $ readCreateProcess ((shell (intercalate " && " . map ("rm -r " <>) $ files)) { cwd = Just (inputBaseDir FP.</> "Recip")}) ""
 
 recipTest :: TestTree
 recipTest = goldenVsString "RecipStdout" (goldBaseDir FP.</> "Recip.stdout") go

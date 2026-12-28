@@ -2,7 +2,7 @@
                 -Wno-deprecations #-} --FIXME
 {-# OPTIONS_GHC
                 -Wno-deprecations #-} --FIXME
-module UnitTests.Distribution.Version (versionTests, prop_isAnyVersion1, prop_isAnyVersion2, prop_isNoVersion, prop_isSpecificVersion1, prop_isSpecificVersion2, prop_parse_disp1, prop_parse_disp2, prop_parse_disp3, prop_parse_disp4, prop_parse_disp5, displayRaw) where
+module UnitTests.Distribution.Version (versionTests) where
 
 import Distribution.Compat.Prelude.Internal
 
@@ -17,12 +17,11 @@ import Data.Maybe                      (fromJust)
 import Data.Typeable                   (typeOf)
 import Test.QuickCheck                 (Arbitrary (..), NonEmptyList (..), NonNegative (..), Property, Testable, counterexample, property, (===), (==>), vectorOf, sized, choose, arbitrarySizedNatural)
 import Test.QuickCheck.Instances.Cabal ()
-import Test.Tasty                      (TestTree)
-import Test.Tasty.QuickCheck           (testProperty)
+import Test.Tasty                      (TestTree, localOption)
+import Test.Tasty.QuickCheck           (QuickCheckMaxRatio (..), testProperty)
 
 import qualified Distribution.Types.VersionInterval        as New
 import qualified Distribution.Types.VersionInterval.Legacy as Old
-import qualified Text.PrettyPrint                          as Disp
 
 versionTests :: [TestTree]
 versionTests =
@@ -49,6 +48,15 @@ versionTests =
     -- , tp "simplifyVersionRange caretequiv"                     prop_simplify_caret_equiv
 
     , tp "simpleParsec . prettyShow = Just" prop_parse_disp
+    , tp "prettyShow . simpleParsec . prettyShow = prettyShow" prop_parse_disp2
+    , tp "simpleParsec . prettyShow = Just, parentheses kept" prop_parse_disp4
+
+      -- few ranges meet the conditions of these
+    , rare "isAnyVersion contains every version"         prop_isAnyVersion1
+    , rare "isAnyVersion simplifies to anyVersion"       prop_isAnyVersion2
+    , rare "isNoVersion contains no version"             prop_isNoVersion
+    , rare "isSpecificVersion contains one version"      prop_isSpecificVersion1
+    , rare "isSpecificVersion simplifies to thisVersion" prop_isSpecificVersion2
     ]
 
     ++
@@ -79,6 +87,9 @@ versionTests =
   where
     tp :: Testable p => String -> p -> TestTree
     tp = testProperty
+
+    rare :: Testable p => String -> p -> TestTree
+    rare name = localOption (QuickCheckMaxRatio 1000) . testProperty name
 
     typProperty p = (typeOf p, property p)
 
@@ -273,10 +284,7 @@ prop_isAnyVersion1 range version =
 
 prop_isAnyVersion2 :: VersionRange -> Property
 prop_isAnyVersion2 range =
-  isAnyVersion range ==>
-    foldVersionRange True (\_ -> False) (\_ -> False) (\_ -> False)
-                          (\_ _ -> False) (\_ _ -> False)
-      (simplifyVersionRange range)
+  isAnyVersion range ==> simplifyVersionRange range === anyVersion
 
 prop_isNoVersion :: VersionRange -> Version -> Property
 prop_isNoVersion range version =
@@ -353,23 +361,10 @@ prop_parse_disp vr = counterexample (show (prettyShow vr')) $
     s = stripParensVersionRange
     vr' = s vr
 
-prop_parse_disp1 :: VersionRange -> Bool
-prop_parse_disp1 vr =
-    simpleParsec (prettyShow vr) == Just (normaliseVersionRange vr)
-
 prop_parse_disp2 :: VersionRange -> Property
 prop_parse_disp2 vr =
   let b = fmap (prettyShow :: VersionRange -> String) (simpleParsec (prettyShow vr))
       a = Just (prettyShow vr)
-  in
-   counterexample ("Expected: " ++ show a) $
-   counterexample ("But got: " ++ show b) $
-   b == a
-
-prop_parse_disp3 :: VersionRange -> Property
-prop_parse_disp3 vr =
-  let a = Just (prettyShow vr)
-      b = fmap displayRaw (simpleParsec (prettyShow vr))
   in
    counterexample ("Expected: " ++ show a) $
    counterexample ("But got: " ++ show b) $
@@ -385,28 +380,3 @@ prop_parse_disp4 vr =
    counterexample ("But got: " ++ show b) $
    b == a
 
-prop_parse_disp5 :: VersionRange -> Property
-prop_parse_disp5 vr =
-  let a = Just vr
-      b = simpleParsec (displayRaw vr) :: Maybe VersionRange
-  in
-   counterexample ("Expected: " ++ show a) $
-   counterexample ("But got: " ++ show b) $
-   b == a
-
-displayRaw :: VersionRange -> String
-displayRaw =
-   Disp.render
- . cataVersionRange alg . normaliseVersionRange
-  where
-
-    -- precedence:
-    -- All the same as the usual pretty printer, except for the parens
-    alg (ThisVersionF v)                = Disp.text "==" <<>> pretty v
-    alg (LaterVersionF v)               = Disp.char '>'  <<>> pretty v
-    alg (EarlierVersionF v)             = Disp.char '<'  <<>> pretty v
-    alg (OrLaterVersionF v)             = Disp.text ">=" <<>> pretty v
-    alg (OrEarlierVersionF v)           = Disp.text "<=" <<>> pretty v
-    alg (MajorBoundVersionF v)          = Disp.text "^>=" <<>> pretty v
-    alg (UnionVersionRangesF r1 r2)     = r1 <+> Disp.text "||" <+> r2
-    alg (IntersectVersionRangesF r1 r2) = r1 <+> Disp.text "&&" <+> r2

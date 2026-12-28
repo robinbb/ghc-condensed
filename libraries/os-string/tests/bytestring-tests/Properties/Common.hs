@@ -22,7 +22,7 @@
   -fno-loopification -fno-specialise -fno-strictness #-}
 
 #ifdef OSWORD
-module Properties.OsString (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
+module Properties.OsString (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.OsString.Internal.Types (OsString(..), OsChar(..))
 import qualified System.OsString as B
@@ -34,11 +34,11 @@ import Data.Type.Coercion (coerceWith, sym)
 
 #ifdef WORD16
 #ifdef WIN
-module Properties.WindowsString (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
+module Properties.WindowsString (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Windows as B
 #else
-module Properties.ShortByteString.Word16 (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
+module Properties.ShortByteString.Word16 (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.OsString.Data.ByteString.Short.Internal (_nul, isSpace)
 import qualified System.OsString.Data.ByteString.Short.Word16 as B
@@ -48,11 +48,11 @@ import Test.QuickCheck.Monadic ( monadicIO, run )
 #endif
 #else
 #ifdef POSIX
-module Properties.PosixString (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
+module Properties.PosixString (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Posix as B
 #else
-module Properties.ShortByteString (tests, isSpaceWin, numWordWin, swapWWin, isSpacePosix, numWordPosix, swapWPosix, word8ToChar) where
+module Properties.ShortByteString (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Data.ByteString.Short as B
 -- the C-string round trips below run in this configuration alone
@@ -64,7 +64,9 @@ import qualified Data.List.NonEmpty as NE
 
 import Data.ByteString.Short (ShortByteString)
 
+#if defined(OSWORD) || defined(POSIX) || !defined(WORD16)
 import qualified Data.Char as C
+#endif
 import qualified System.OsString.Data.ByteString.Short.Word16 as B16
 import qualified System.OsString.Data.ByteString.Short as B8
 
@@ -78,10 +80,12 @@ import Data.Tuple
 import Test.QuickCheck
 import Text.Show.Functions ()
 
-import System.OsString.Internal.Types (WindowsString(..), WindowsChar(..), getWindowsChar, PosixChar(..), PosixString(..), getPosixChar)
+import System.OsString.Internal.Types (WindowsString(..), WindowsChar(..), PosixChar(..), PosixString(..))
 import qualified System.OsString.Posix as PBS
 import qualified System.OsString.Windows as WBS
+#if defined(OSWORD) || defined(WIN)
 import qualified System.OsString.Data.ByteString.Short.Internal as BSI (isSpace)
+#endif
 
 
 instance Arbitrary PosixString where
@@ -130,6 +134,7 @@ deriving instance Num WindowsChar
 
 deriving instance Bounded WindowsChar
 
+#if defined(OSWORD) || defined(WIN)
 isSpaceWin :: WindowsChar -> Bool
 isSpaceWin = BSI.isSpace . getWindowsChar
 
@@ -139,7 +144,9 @@ numWordWin = B16.numWord16 . getWindowsString
 
 swapWWin :: WindowsChar -> WindowsChar
 swapWWin = WindowsChar . byteSwap16 . getWindowsChar
+#endif
 
+#if defined(OSWORD) || defined(POSIX)
 isSpacePosix :: PosixChar -> Bool
 isSpacePosix = C.isSpace . word8ToChar . getPosixChar
 
@@ -149,6 +156,7 @@ numWordPosix = B8.length . getPosixString
 
 swapWPosix :: PosixChar -> PosixChar
 swapWPosix = id
+#endif
 
 #ifdef OSWORD
 isSpace :: OsChar -> Bool
@@ -641,6 +649,8 @@ unsnoc [] = Nothing
 unsnoc (x:xs) = Just (NE.init ne, NE.last ne) where ne = x NE.:| xs
 #endif
 
+#if defined(OSWORD) || defined(POSIX) || !defined(WORD16)
 -- | Total conversion to char.
 word8ToChar :: Word8 -> Char
 word8ToChar = C.chr . fromIntegral
+#endif

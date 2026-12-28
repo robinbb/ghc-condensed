@@ -39,7 +39,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 {-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -w #-}
-module IdrisSetup (main, getVersion) where
+module IdrisSetup (main) where
 
 import Data.List (lookup, takeWhile, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -311,12 +311,6 @@ idrisPostSDist args flags desc lbi = do
 
 -- -----------------------------------------------------------------------------
 -- Build
-
-getVersion :: Args -> S.BuildFlags -> IO HookedBuildInfo
-getVersion _ _ = do
-      hash <- gitHash
-      let buildinfo = (emptyBuildInfo { cppOptions = ["-DVERSION="++hash] }) :: BuildInfo
-      return (Just buildinfo, [])
 
 idrisPreBuild _ _ = do
 #ifdef mingw32_HOST_OS

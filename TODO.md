@@ -81,15 +81,6 @@ extensions B and C, under which no match needs them.
   until then, since `have_fully_static_linking` asks for a musl system;
   `mostly-static` covers what glibc allows (2026-12-27).
 
-## Tests
-
-- Read the 28 names the unused-top-binds rewrite (ad1d631b3b) put on the
-  export lists of eight in-tree test modules: Cabal-tests'
-  Distribution.Version (eleven `prop_` properties) and IdrisSetup,
-  bytestring's BenchAll, os-string's Properties.Common and four of hpc's
-  Tests.hs. As in the corpus (Done, 2026-12-28), a test its author forgot to
-  run runs, and what is no test goes.
-
 ## Libraries
 
 - Decide whether `base` should open every file close-on-exec (2026-12-27).
@@ -108,6 +99,13 @@ extensions B and C, under which no match needs them.
 
 ## Done
 
+- The same rewrite's 28 names in eight in-tree test modules (2026-12-28).
+  Of Cabal-tests' ten unused version-range properties seven run now, one
+  with its expectation corrected (`anyVersion` is `>= 0`, no constructor of
+  its own) and five with a higher discard limit; three went, which asserted
+  that a round trip through the parser normalises a range. IdrisSetup's
+  `getVersion`, bytestring's benchmark strings and hpc's four helpers go,
+  and os-string's seven sit under the CPP condition of their uses.
 - The corpus's export lists no longer carry dead names (2026-12-28). The
   unused-top-binds rewrite (ad1d631b3b, 2026-12-13) had put every dead name
   on its module's list, in 48 library and 19 test modules, which silenced
