@@ -242,29 +242,60 @@ the lists instead:
    import that the module uses, and the module's meaning stays. In a
    module that uses none of the Prelude's names, such as one that only
    re-exports other modules, the import is unused, `GHC-66111`: delete it.
-2. Port the rest of the package. To see the errors of all its modules at
-   once, compile them with the fork's `ghc --make -fno-code -fkeep-going`
-   and the component's options: its source directories with `-i`, and
-   its extensions and CPP options. For an Alex or Happy source, add the
-   directory where cabal-install writes the generated module. The renamer
-   reports all the names that a module lacks in one pass, and a module
-   whose imports fail is skipped until they compile ([The porting
+2. Port the rest of the package. To see the errors of all the modules of a
+   component at once, build it with the fork's cabal-install and
+   `-fkeep-going`, which makes GHC continue after a module that fails:
+
+   ```
+   cabal build all --ghc-options=-fkeep-going
+   ```
+
+   The renamer reports all the names that a module lacks in one pass, and a
+   module whose imports fail is skipped until they compile ([The porting
    loop](../porting.md#why-a-fixed-module-reports-new-errors)). Some
    reports come from the whole import itself, and not all of them need a
    repair: see [Reports that the whole import
    causes](#reports-that-the-whole-import-causes).
-3. Once every module compiles, compile them once more with
-   `-ddump-minimal-imports -dumpdir DIR`. For each module `M`, GHC writes
-   `DIR/M.imports`: the module's imports as lists of the names that it
-   uses, in the forms that a list needs, a method under its class
-   (`Num(fromInteger)`) and a constructor under its type (`Bool(True)`).
-4. Replace each whole `import Prelude` with the dump's line for it,
-   leaving out `ifThenElse` ([Syntax uses the names in
-   scope](#syntax-uses-the-names-in-scope)). The list of a generated
-   module goes in the header of its `.x` or `.y` file.
+3. Once everything compiles, compile it once more, in a new build
+   directory, with the options that write the lists:
+
+   ```
+   mkdir lists
+   cabal build all --builddir=dist-lists \
+     --ghc-options="-ddump-minimal-imports -dumpdir $PWD/lists"
+   ```
+
+   For each module `M`, GHC writes `lists/M.imports`: the module's imports
+   as lists of the names that it uses, in the forms that a list needs, a
+   method under its class (`Num(fromInteger)`) and a constructor under its
+   type (`Bool(True)`).
+4. Replace each whole `import Prelude` with the Prelude's import in that
+   file, leaving out `ifThenElse` ([Syntax uses the names in
+   scope](#syntax-uses-the-names-in-scope)). The [script
+   below](#a-script-that-inserts-the-lists) does this. The list of a
+   generated module goes in the header of its `.x` or `.y` file.
+
+Three details of step 3 decide whether it writes every list:
+
+- **The directory must exist.** GHC does not create the one that
+  `-dumpdir` names, and stops at the first module without it.
+- **The build directory must be new.** GHC skips a module that is up to
+  date, and then writes no list for it. In the build directory of step 2
+  every module is.
+- **Each `Main` needs a directory of its own.** The modules `Main` of two
+  executables or test suites write the same file, `Main.imports`, and the
+  last one stays. Build such components one at a time, with
+  `cabal build exe:NAME`, each with its own `--builddir` and `-dumpdir`.
+  Test suites are built only with `--enable-tests`.
+
+cabal-install passes the component's own options to GHC: its language, its
+extensions, its CPP options, its source directories and its packages. For a
+program that you compile with `ghc --make`, give the same options there. Do
+not name a package that no module imports, since the fork rejects it,
+`GHC-42258` ([Package descriptions](packages.md)).
 
 The order in step 1 matters. Where two whole imports provide the same
-name, the dump credits it to the earlier one.
+name, the list of the earlier one gets it.
 
 ```{.haskell example=prelude-from-dump variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
 module Main (main) where
@@ -279,8 +310,8 @@ main = print (longest (sortOn length ["ab", "c", "def"]))
 ```
 
 With a whole `import Prelude` after `import Data.List`, the module
-compiles, and the dump's line for the Prelude names only what the Prelude
-alone provides.
+compiles, and the list that GHC writes for the Prelude names only what the
+Prelude alone provides.
 
 ```{.haskell example=prelude-from-dump variant=halfway ghc-staged=ok fork=ok run=yes}
 module Main (main) where
@@ -295,7 +326,7 @@ main :: IO ()
 main = print (longest (sortOn length ["ab", "c", "def"]))
 ```
 
-With the whole `import Prelude` first, the dump's line for it names
+With the whole `import Prelude` first, its list names
 `length`, `map` and `maximum` as well, which `Data.List` also exports.
 Once the Prelude import is a list, the compiler credits those names to
 the whole `import Data.List`, and the fork reports the list's items as
@@ -314,8 +345,8 @@ main :: IO ()
 main = print (longest (sortOn length ["ab", "c", "def"]))
 ```
 
-The rewrite deletes the redundant items, which leaves the line that the
-dump writes when the whole Prelude import comes last.
+The rewrite deletes the redundant items, which leaves the list that GHC
+writes when the whole Prelude import comes last.
 
 ```{.haskell example=prelude-from-dump variant=after ghc-staged=ok fork=ok run=yes}
 module Main (main) where
@@ -390,7 +421,7 @@ main :: IO ()
 main = putStrLn (select isDigit "a1b2")
 ```
 
-The dump writes a plain list for this import as for any other, and the
+GHC writes a plain list for this import as for any other, and the
 `hiding` clause goes when the list replaces it.
 
 ```{.haskell example=whole-import-shadow variant=after staging-options="-XRebindableSyntax -Werror=unused-imports -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
@@ -459,7 +490,7 @@ terms](bindings.md#type-variables-named-like-terms)).
 
 **An item of another import.** The Prelude exports `liftA2`, so the item
 that names it in another import is redundant beside the whole import, and
-the dump puts `liftA2` in the Prelude's list.
+GHC puts `liftA2` in the Prelude's list.
 
 ```{.haskell example=whole-import-item variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
 module Main (main) where
@@ -502,6 +533,255 @@ main = do
   print (liftA2 max (Just 'a') (Just 'b'))
   print (liftA3 zip3 (Just "a") (Just "b") (Just "c"))
 ```
+
+### A script that inserts the lists
+
+GHC writes each list with one item to a line and in an order of its own.
+Only the items count: their order and the layout are yours to choose. This
+script does step 4 for a whole package. Save it as `PreludeLists.hs` and
+run it with either compiler's `runghc`, naming the directory of the lists
+and the source files, those for Alex and Happy included:
+
+```
+runghc PreludeLists.hs lists src/Text/Parse.hs src/Lexer.x
+```
+
+```{.haskell example=prelude-lists-script variant=before file=PreludeLists.hs ghc=ok fork=ok run=yes}
+-- Replaces each whole import of the Prelude by the list that GHC's
+-- -ddump-minimal-imports wrote for the module:
+--
+--   runghc PreludeLists.hs LISTS FILE...
+--
+-- LISTS is the directory of the .imports files.
+module PreludeLists (main) where
+
+import Control.Exception (IOException, try)
+import Data.Char (isAlphaNum, isSpace, isUpper)
+import Data.List (intercalate, isPrefixOf, stripPrefix)
+import Prelude
+  ( Bool (False, True), Either (Left, Right), FilePath, IO, Int
+  , Maybe (Just, Nothing), String, and, any, drop, dropWhile, elem
+  , filter, fromInteger, length, lines, mapM, null, otherwise, pure
+  , putStrLn, reverse, take, takeWhile, unlines, unwords, words, (+), (++)
+  , (-), (/=), (<=), (==), (>>), (>>=), (&&), (||)
+  )
+import System.Environment (getArgs)
+import System.Exit (die, exitFailure)
+import System.IO
+  ( IOMode (ReadMode, WriteMode), hGetContents', hPutStr, hSetEncoding, utf8
+  , withFile
+  )
+
+main :: IO ()
+main = do
+  args <- getArgs
+  case args of
+    lists : files@(_ : _) -> do
+      results <- mapM (rewrite lists) files
+      if and results then pure () else exitFailure
+    _ -> die "usage: runghc PreludeLists.hs LISTS FILE..."
+
+-- Rewrites one file and says what it did. The result is False if the file
+-- has a whole import of the Prelude but there is no list for it.
+rewrite :: FilePath -> FilePath -> IO Bool
+rewrite lists file = do
+  source <- readUtf8 file
+  case splitAtWhole (lines source) of
+    Nothing -> say True "has no whole import of the Prelude"
+    Just (before, after) -> do
+      let path = lists ++ "/" ++ moduleName (lines source) ++ ".imports"
+      list <- try (readUtf8 path)
+      case list of
+        Left e -> say False ("cannot read " ++ path ++ unread e)
+        Right text -> case preludeItems (lines text) of
+          Nothing -> say False ("found no Prelude list in " ++ path)
+          Just items -> do
+            writeUtf8 file (unlines (before ++ layout items ++ after))
+            say True (if null items then "import deleted" else "list added")
+  where
+    say result message = putStrLn (file ++ ": " ++ message) >> pure result
+    unread :: IOException -> String
+    unread _ = " (does the module compile?)"
+
+-- The lines before and after the whole import, with or without `hiding`.
+-- An import that has a list already is not a whole import.
+splitAtWhole :: [String] -> Maybe ([String], [String])
+splitAtWhole [] = Nothing
+splitAtWhole (line : rest) = case words (unwords (line : continuation)) of
+  ["import", "Prelude"] -> Just ([], rest)
+  "import" : "Prelude" : next : _
+    | "--" `isPrefixOf` next -> Just ([], rest)
+    | "hiding" `isPrefixOf` next ->
+        Just ([], drop (length continuation) rest)
+  _ -> case splitAtWhole rest of
+    Just (before, after) -> Just (line : before, after)
+    Nothing -> Nothing
+  where
+    continuation = indented rest
+
+-- The indented lines that continue a declaration.
+indented :: [String] -> [String]
+indented = takeWhile (\line -> any isSpace (take 1 line))
+
+-- The name in the module header, which may be inside the braces of an Alex
+-- or Happy file; Main without a header.
+moduleName :: [String] -> String
+moduleName [] = "Main"
+moduleName (line : rest) =
+  case words (unwords (dropWhile (`elem` "{ ") line : take 1 rest)) of
+    "module" : name : _ | any isUpper (take 1 name) -> takeWhile isName name
+    _ -> moduleName rest
+  where
+    isName c = isAlphaNum c || c `elem` "._'"
+
+-- The items of the Prelude's list in a .imports file. An `if` needs no
+-- item, so `ifThenElse` is left out.
+preludeItems :: [String] -> Maybe [String]
+preludeItems [] = Nothing
+preludeItems (line : rest) =
+  case stripPrefix "import Prelude (" (unwords (words declaration)) of
+    Just list -> Just (filter wanted (splitItems 0 "" (dropLast list)))
+    Nothing -> preludeItems rest
+  where
+    declaration = unwords (line : indented rest)
+    wanted item = item /= "" && item /= "ifThenElse"
+    dropLast list = reverse (drop 1 (reverse list))
+
+-- Splits a list at the commas that are outside parentheses.
+splitItems :: Int -> String -> String -> [String]
+splitItems _ item [] = [trim (reverse item)]
+splitItems depth item (c : cs)
+  | c == ',', depth == 0 = trim (reverse item) : splitItems 0 "" cs
+  | c == '(' = splitItems (depth + 1) (c : item) cs
+  | c == ')' = splitItems (depth - 1) (c : item) cs
+  | otherwise = splitItems depth (c : item) cs
+
+trim :: String -> String
+trim text = unwords (words text)
+
+-- The import on one line if it fits, otherwise in rows.
+layout :: [String] -> [String]
+layout [] = []
+layout (item : items)
+  | length short <= width = [short]
+  | otherwise = "import Prelude" : rows ("  ( " ++ item) items
+  where
+    width = 76
+    short = "import Prelude (" ++ intercalate ", " (item : items) ++ ")"
+    rows row [] = [row, "  )"]
+    rows row (next : others)
+      | length longer <= width = rows longer others
+      | otherwise = row : rows ("  , " ++ next) others
+      where
+        longer = row ++ ", " ++ next
+
+readUtf8 :: FilePath -> IO String
+readUtf8 path =
+  withFile path ReadMode (\h -> hSetEncoding h utf8 >> hGetContents' h)
+
+writeUtf8 :: FilePath -> String -> IO ()
+writeUtf8 path text =
+  withFile path WriteMode (\h -> hSetEncoding h utf8 >> hPutStr h text)
+```
+
+```{.haskell .hidden example=prelude-lists-script variant=before file=Main.hs}
+module Main (main) where
+
+import Prelude
+  ( FilePath, IO, String, mapM_, putStr, putStrLn, readFile, writeFile, (++)
+  , (>>), (>>=)
+  )
+import qualified PreludeLists
+import System.Environment (withArgs)
+
+main :: IO ()
+main = do
+  mapM_ (\(path, text) -> writeFile path text) inputs
+  withArgs [".", "Digits.hs", "Lexer.x"] PreludeLists.main
+  show' "Digits.hs"
+  show' "Lexer.x"
+
+show' :: FilePath -> IO ()
+show' path = do
+  putStrLn ("\n" ++ path ++ " now:\n")
+  text <- readFile path
+  putStr text
+
+inputs :: [(FilePath, String)]
+inputs =
+  [ ( "Digits.hs"
+    , "module Text.Digits (select) where\n\nimport Data.Char\n\
+      \import Prelude hiding\n  ( pred\n  )\n\n\
+      \select :: (Char -> Bool) -> String -> String\n\
+      \select pred s = if null s then s else filter pred s\n" )
+  , ( "Text.Digits.imports"
+    , "import Data.Char ( Char )\nimport Prelude\n    ( Foldable(null),\n\
+      \      Bool,\n      String,\n      ifThenElse,\n      filter )\n" )
+  , ( "Lexer.x"
+    , "{\nmodule Lexer (Token, lexer) where\n\nimport Prelude\n}\n\n\
+      \%wrapper \"basic\"\n" )
+  , ( "Lexer.imports"
+    , "import Prelude\n    ( seq,\n      otherwise,\n      fromIntegral,\n\
+      \      Enum(fromEnum),\n      Num(fromInteger, (+)),\n\
+      \      Ord((>=), (<=), (<)),\n      Show,\n      Maybe(..),\n\
+      \      ifThenElse,\n      map )\n\
+      \import qualified Data.Char ( ord )\n" )
+  ]
+```
+
+The output above is that of a run on two small files, a module with a
+`hiding` clause and an Alex file.
+
+```{.haskell .hidden example=prelude-lists-script variant=expected file=Main.hs fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, String, mapM_, putStrLn)
+
+main :: IO ()
+main = mapM_ putStrLn expected
+
+expected :: [String]
+expected =
+  [ "Digits.hs: list added"
+  , "Lexer.x: list added"
+  , ""
+  , "Digits.hs now:"
+  , ""
+  , "module Text.Digits (select) where"
+  , ""
+  , "import Data.Char"
+  , "import Prelude (Foldable(null), Bool, String, filter)"
+  , ""
+  , "select :: (Char -> Bool) -> String -> String"
+  , "select pred s = if null s then s else filter pred s"
+  , ""
+  , "Lexer.x now:"
+  , ""
+  , "{"
+  , "module Lexer (Token, lexer) where"
+  , ""
+  , "import Prelude"
+  , "  ( seq, otherwise, fromIntegral, Enum(fromEnum), Num(fromInteger, (+))"
+  , "  , Ord((>=), (<=), (<)), Show, Maybe(..), map"
+  , "  )"
+  , "}"
+  , ""
+  , "%wrapper \"basic\""
+  ]
+```
+
+The script overwrites the files that it is given, so commit them first. It
+leaves an import that has a list already as it is, so a second run changes
+nothing. Three cases need a hand:
+
+- **A module with several whole imports of the Prelude**, one for each
+  branch of a CPP conditional. The script replaces the first only, and the
+  list holds only the names that the branch in use needs ([Imports under
+  CPP](#imports-under-cpp)).
+- **A file for Alex or Happy.** The generated module has imports of its
+  own after those of the header, so the fork may report an item of the
+  list as redundant, `GHC-38856`. Delete that item.
+- **A literate module.** The script does not see an import behind a `>`.
 
 ### Staging with GHC
 
