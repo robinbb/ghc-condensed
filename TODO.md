@@ -107,6 +107,10 @@ extensions B and C, under which no match needs them.
 
 ## Done
 
+- hie-bios's `bios-tests` has a cache directory of its own in the corpus
+  run (2026-12-27): its manifest row sets `HIE_BIOS_CACHE_DIR` to a
+  directory in the dist. Each run leaves new build directories there, which
+  had grown to 9,629 and 14 GB in `~/.cache/hie-bios` in nine days.
 - The two causes of hie-bios's flaky tests (2026-12-27). `initLinker_` set
   its done flag before the work and created the linker's lock itself, so a
   second thread went on with no symbol table; `hs_init` creates the lock

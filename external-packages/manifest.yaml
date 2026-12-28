@@ -11162,6 +11162,10 @@ packages:
     git: https://github.com/haskell/hie-bios.git
     tag: release-0.21.0
   tests: true
+  env:
+    # the tests leave a cabal build directory per case in this cache, which is
+    # ~/.cache/hie-bios otherwise; here it goes with the dist
+    HIE_BIOS_CACHE_DIR: "{builddir}/hie-bios-cache"
   patched: >-
     the Prelude preamble and the block of rebindable names where a module
     uses them (no implicit Prelude, RebindableSyntax on), unused imports
