@@ -648,7 +648,7 @@ withGhcPkgTool cacheDir ghcPathAbs libdir = do
                       ]
             ]
           srcHash = show (fingerprintString contents)
-      cacheFileIn cacheDir "ghc-pkg" srcHash $ \wrapperFp -> writeFile wrapperFp contents
+      cacheFileIn cacheDir "ghc-pkg" srcHash $ \wrapperFp -> writeFileCloseOnExec wrapperFp contents
 
     -- Escape the filepath and trim excess newlines added by 'escapeArgs'
     escapeFilePath fp = trimEnd $ escapeArgs [fp]
@@ -694,7 +694,7 @@ withWrapperTool l cacheDir mkGhcCall wdir baseName windowsWrapper unixWrapper = 
                     }
         l <& LogCreateProcessRun ghcProc `WithSeverity` Debug
         readCreateProcess ghcProc "" >>= putStr
-    else writeFile wrapper_fp wrapperContents
+    else writeFileCloseOnExec wrapper_fp wrapperContents
 
 -- ----------------------------------------------------------------------------
 -- 'cabal.project' options

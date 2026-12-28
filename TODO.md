@@ -10,25 +10,6 @@ first.
   without `base` cannot load the implicitly imported `GHC.Essentials`,
   upstream GHC's behaviour since before the fork point; acceptable unless
   fixed upstream.
-- hie-bios's bios-tests, `expected: flaky` since 2026-12-23 (three
-  failures in seven runs that day), fails in two ways:
-
-  - The RTS aborts with `internal error: Compiling re_invalid failed`
-    (simple-bios-shell). `initLinker_` in `rts/Linker.c` tests and sets
-    `linker_init_done`, a plain `static int`, before its `regcomp` calls,
-    so two GHC API sessions starting at once in one process can both
-    compile into the same `regex_t`, or one can go on before the other has
-    finished. The race is probable, not shown (GHC #13531 and #13607 are
-    related); a `pthread_once` or an atomic guard with the work under a
-    lock would close it, upstream code since before the fork point.
-  - cabal repl cannot start the repl-wrapper script hie-bios has just
-    written (`posix_spawnp: resource busy (Text file busy)`, custom cache
-    dir): ETXTBSY, since a child forked while the script was open for
-    writing still holds the descriptor. hie-bios's own code; a fix writes
-    the script once per content under a temporary name and renames it, or
-    retries the spawn.
-
-  When both are fixed, the manifest row goes back to `expected: ok`.
 
 ## Removals
 
@@ -99,9 +80,49 @@ extensions B and C, under which no match needs them.
   and Hadrian's `fully_static` flavour. The `fully-static` test is skipped
   until then, since `have_fully_static_linking` asks for a musl system;
   `mostly-static` covers what glibc allows (2026-12-27).
+- Add the rts library to the corpus dist key (`Dist.key` in
+  `external-packages/lib/dist.rb`). The key covers the `ghc` binary,
+  `libHSghc` and the package databases, and an rts-only change leaves all
+  of them byte for byte the same (the linker race fix, 2026-12-27), so
+  `check.rb` reuses the old dist, whose test programs have the old rts
+  linked in, and tests nothing of the change. Until then, move the dist
+  aside by hand after such a change. A change to another boot library that
+  leaves its interface alone may hide in the same way; check that too.
+
+## Libraries
+
+- Decide whether `base` should open every file close-on-exec (2026-12-27).
+  `openFile` and `openTempFile` pass no `O_CLOEXEC`, so a process started by
+  another thread while a file is open inherits the descriptor and keeps it
+  for its whole life: a script just written cannot be executed ("Text file
+  busy"; hie-bios). Python, Go and Rust set the flag by default. The sites
+  are the `std_flags` of `GHC.Internal.IO.FD` and of base's `System.IO`,
+  which `openTempFile` uses. It would change behaviour for a
+  program that passes a descriptor to a child by number, and `process` needs
+  a check: with `UseHandle` on a file whose descriptor already is the
+  child's 0, 1 or 2, it skips the `dup2` that would clear the flag. A child
+  forked at the wrong moment still holds the descriptor until its `exec`
+  (one spawn in 600 in a test that executes the file at once).
+  file-io has `openFileWithCloseOnExec` for one file at a time.
 
 ## Done
 
+- The two causes of hie-bios's flaky tests (2026-12-27). `initLinker_` set
+  its done flag before the work and created the linker's lock itself, so a
+  second thread went on with no symbol table; `hs_init` creates the lock
+  now, the work runs under it and the flag is set last (Note [Initialising
+  the linker] in `rts/Linker.c`, test initLinkerConcurrent). And hie-bios
+  wrote its wrapper scripts through a descriptor that child processes
+  inherit, so cabal met "Text file busy"; it writes them close-on-exec. The
+  remedies listed here before were wrong: hie-bios already wrote a temporary
+  file and renamed it, which does not help, since the file is busy under any
+  name, and it is cabal that starts the script, so hie-bios cannot retry.
+  bios-tests then passed 20 runs in 20. That alone shows little, since the
+  previous build failed only 1 in 20 the same day, not the 3 in 7 of
+  2026-12-23; but its six GHC-session tests crashed 5 times in 221 runs
+  before and 0 in 215 after, in simple-bios-shell. If `Compiling re_invalid
+  failed` comes back it has another cause: the race was shown to crash and
+  to hang, never to print that message.
 - zstd is gone (2026-12-27): `-finfo-table-map` data is never compressed,
   so the compiler and the rts no longer link libzstd, `configure` and
   Hadrian have no option for it, and `HAVE_LIBZSTD`, which a stage-0 module

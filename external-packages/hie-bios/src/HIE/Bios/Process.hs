@@ -11,6 +11,7 @@ module HIE.Bios.Process
   -- * File Caching
   , cacheFile
   , cacheFileIn
+  , writeFileCloseOnExec
   -- * Find file utilities
   , findFileUpwards
   , findFileUpwardsPredicate
@@ -38,7 +39,7 @@ import Prelude (
 
 import Control.Applicative (optional)
 import Control.DeepSeq
-import Control.Exception (handleJust)
+import Control.Exception (bracket, handleJust, onException)
 import System.Exit
 import System.Directory hiding (findFile)
 import Colog.Core (LogAction (..), WithSeverity (..), Severity (..), (<&))
@@ -56,9 +57,11 @@ import qualified Data.Text as T
 import System.Environment
 import System.FileLock
 import System.FilePath
-import System.IO (hClose, hGetContents, hSetBuffering, BufferMode(LineBuffering), withFile, IOMode(..))
+import System.File.OsPath.Internal (openFileWithCloseOnExec)
+import System.IO (hClose, hGetContents, hPutStr, hSetBuffering, BufferMode(LineBuffering), withFile, IOMode(..))
 import System.IO.Error (isPermissionError)
 import System.IO.Temp
+import System.OsPath (encodeFS)
 
 import HIE.Bios.Types
 import Control.Monad.Extra (unlessM)
@@ -171,7 +174,8 @@ readProcessWithOutputs outputNames l workDir cp = flip runContT return $ do
 --
 -- If the file does not exist yet, 'populate' is invoked with cached file
 -- location and it is expected that the caller persists the given filepath in
--- the File System.
+-- the File System. A file that is to be executed must be written with
+-- 'writeFileCloseOnExec'.
 cacheFile :: FilePath -> String -> (FilePath -> IO ()) -> IO FilePath
 cacheFile fpName srcHash populate = do
   cacheDir <- getCacheDir ""
@@ -185,14 +189,27 @@ cacheFileIn (CacheDir cacheDir) fpName srcHash populate = do
   let newFpName = cacheDir </> (dropExtensions fpName <> "-" <> srcHash) <.> takeExtensions fpName
   -- Concurrent loads race to create the same cache entry, so serialize them on
   -- a lock. Populate into a temp file and rename to keep it atomic as well.
+  -- The lock makes a fixed name for the temp file safe; 'withTempFile' would
+  -- open it with a descriptor that child processes inherit.
+  let tmpFile = cacheDir </> ("tmp-" <> takeFileName newFpName)
   withFileLock (newFpName <.> "lock") Exclusive $ \_ ->
     unlessM (doesFileExist newFpName) $
-      withTempFile cacheDir (takeFileName newFpName) $ \tmpFile tmpHandle -> do
-        hClose tmpHandle
-        populate tmpFile
-        setFileMode tmpFile accessModes
-        renamePath tmpFile newFpName
+      (do populate tmpFile
+          setFileMode tmpFile accessModes
+          renamePath tmpFile newFpName)
+        `onException` removePathForcibly tmpFile
   pure newFpName
+
+-- | Write a file that is to be executed.
+--
+-- 'System.IO.writeFile' opens the file without @O_CLOEXEC@, so a process that
+-- another thread starts meanwhile inherits the descriptor and keeps it until
+-- it exits. Until then executing the file fails with \"Text file busy\",
+-- under any name: renaming the file does not help.
+writeFileCloseOnExec :: FilePath -> String -> IO ()
+writeFileCloseOnExec fp contents = do
+  osPath <- encodeFS fp
+  bracket (openFileWithCloseOnExec osPath WriteMode) hClose (`hPutStr` contents)
 
 ------------------------------------------------------------------------------
 -- Utilities
