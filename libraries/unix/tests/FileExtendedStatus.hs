@@ -28,11 +28,11 @@ main = do
   testLink
   cleanup
 
-regular       = "regular"
-dir           = "dir"
-slink_regular = "link-regular-symlink"
-hlink_regular = "link-regular-hardlink"
-link_dir      = "link-dir"
+regular       = "regular3"
+dir           = "dir3"
+slink_regular = "link-regular-symlink3"
+hlink_regular = "link-regular-hardlink3"
+link_dir      = "link-dir3"
 
 testRegular = do
   _ <- createFile regular ownerReadMode
