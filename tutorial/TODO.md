@@ -13,22 +13,14 @@ reports were kept only in a temporary directory, so what they met is
 recorded here. The items are in the order in which to fix them; the ones
 about Prelude import lists come last.
 
-1. **Classes and instances: `pure = return` when `Monad` is derived
-   through a newtype.** polyparse's Poly.Lazy and Poly.StateLazy derive
-   `Monad` by GeneralizedNewtypeDeriving and define `pure f = return f`
-   by hand. The rewrite for GHC-50928 moves the body of `return` to
-   `pure`, but a derived `return` has no body. The agent wrote
-   `pure f = P (pure f)`: `pure` wraps the underlying type's `pure`. Add
-   this case with an example.
-
-2. **Library changes: `head`, `tail` and `init` used together.**
+1. **Library changes: `head`, `tail` and `init` used together.**
    polyparse's `parseList` did
    `if head w == '"' then return (init (tail w)) else fail …`. The chapter
    treats each function alone. The agent combined a pattern match on
    `('"':s)` with `NE.init`. Add one combined example. Check that it
    keeps the behaviour for an empty `w`.
 
-3. **The whole `import Prelude` of the method creates reports that the
+2. **The whole `import Prelude` of the method creates reports that the
    final list does not have.** Imports, "A package without Prelude
    imports", step 1. Both ports met this, and it was their most costly
    gap. While the whole import is in scope, every Prelude name is
@@ -58,7 +50,7 @@ about Prelude import lists come last.
    `shadowing-import` example is exactly the case that the method
    creates.
 
-4. **The method's practical details.** Both agents met all three.
+3. **The method's practical details.** Both agents met all three.
    - What the dump writes: one item per line, in GHC's order, in forms
      such as `Monad(..)`, `Semigroup(..)` and `Either(..)`. "The dump's
      line" is misleading: the agents reflowed the lists with scripts. Say

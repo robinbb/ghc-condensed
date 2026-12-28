@@ -233,6 +233,96 @@ main :: IO ()
 main = print (run (tick >> tick >> pure "two"))
 ```
 
+### A derived `Monad` instance
+
+A newtype can derive `Monad` from the type that it wraps and still have an
+`Applicative` instance written by hand, with `pure = return`. The report is
+the same, `GHC-22705`, but `return` has no body to move: deriving supplied
+it.
+
+```{.haskell example=noncanonical-derived-monad variant=before ghc=ok staging-options="-Werror=noncanonical-monad-instances" ghc-staged=fail:GHC-22705 fork=fail:GHC-22705 run=yes}
+module Main (main) where
+
+import Prelude
+  ( Applicative (pure, (<*>)), Either (Left, Right), Functor (fmap), IO, Int
+  , Monad (return, (>>=)), String, fromInteger, print, (+)
+  )
+
+newtype Parser a = P (Either String a)
+  deriving (Functor, Monad)
+
+instance Applicative Parser where
+  pure = return
+  P (Left e) <*> _ = P (Left e)
+  P (Right f) <*> p = fmap f p
+
+number :: Int -> Parser Int
+number n = P (Right n)
+
+run :: Parser a -> Either String a
+run (P r) = r
+
+main :: IO ()
+main = print (run (number 1 >>= \n -> pure (n + 1)))
+```
+
+The derived `return` is the wrapped type's `return` under the newtype's
+constructor, so `pure` is the wrapped type's `pure` under the constructor.
+The inner `pure` below is that of `Either String`. A `(*>)` defined as
+`(>>)` is rewritten in the same way: `P a *> P b = P (a *> b)`.
+
+```{.haskell example=noncanonical-derived-monad variant=after staging-options="-Werror=noncanonical-monad-instances" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( Applicative (pure, (<*>)), Either (Left, Right), Functor (fmap), IO, Int
+  , Monad ((>>=)), String, fromInteger, print, (+)
+  )
+
+newtype Parser a = P (Either String a)
+  deriving (Functor, Monad)
+
+instance Applicative Parser where
+  pure x = P (pure x)
+  P (Left e) <*> _ = P (Left e)
+  P (Right f) <*> p = fmap f p
+
+number :: Int -> Parser Int
+number n = P (Right n)
+
+run :: Parser a -> Either String a
+run (P r) = r
+
+main :: IO ()
+main = print (run (number 1 >>= \n -> pure (n + 1)))
+```
+
+When the hand-written `(<*>)` also does what the wrapped type's does, as
+here, the whole instance can go, and the newtype derives `Applicative`
+beside `Monad`. Compare the two definitions first: a `(<*>)` that differs,
+such as one that collects errors, would be replaced without a message.
+
+```{.haskell example=noncanonical-derived-monad variant=derived staging-options="-Werror=noncanonical-monad-instances" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( Applicative (pure), Either (Right), Functor, IO, Int
+  , Monad ((>>=)), String, fromInteger, print, (+)
+  )
+
+newtype Parser a = P (Either String a)
+  deriving (Functor, Applicative, Monad)
+
+number :: Int -> Parser Int
+number n = P (Right n)
+
+run :: Parser a -> Either String a
+run (P r) = r
+
+main :: IO ()
+main = print (run (number 1 >>= \n -> pure (n + 1)))
+```
+
 ### Staging with GHC
 
 GHC's `-Werror=noncanonical-monad-instances` makes its warning an error with
