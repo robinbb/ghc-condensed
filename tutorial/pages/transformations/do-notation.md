@@ -53,10 +53,11 @@ main = do
   readIORef r >>= print
 ```
 
-Two rewrites say that the result is not wanted, and do the same: `_ <- e`,
-which needs `(>>=)` in scope, and `void e`, with `void` from
-`Data.Functor`, which needs `(>>)`. Use the form that the code base uses
-already.
+Two rewrites say that the result is not wanted: `_ <- e`, which needs
+`(>>=)` in scope, and `void e`, with `void` from `Data.Functor`, which needs
+`(>>)`. In `IO`, as here, both do the same as the original statement, so use
+the form that the code base uses already. In a monad that defines its own
+`(>>)`, only `void` is sure to do so, as the next part shows.
 
 ```{.haskell example=discarded-result variant=after staging-options="-Werror=unused-do-bind -Werror=wrong-do-bind" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
@@ -75,6 +76,142 @@ main = do
   _ <- next r
   readIORef r >>= print
 ```
+
+### A monad with its own `(>>)`
+
+A statement that binds nothing is joined to the rest of its block by `(>>)`,
+and `_ <- e` is joined by `(>>=)`. The default `(>>)` calls `(>>=)`, so the
+two agree in every monad that leaves `(>>)` alone. A monad may define
+`(>>) = (*>)` instead, with a `(*>)` that does something else. `Fetch` in
+the example counts rounds of requests: two requests joined by `(*>)` share a
+round, and `(>>=)` must wait for the first before it starts the second.
+
+```{.haskell example=discarded-in-batch variant=before ghc=ok staging-options="-Werror=unused-do-bind -Werror=wrong-do-bind" ghc-staged=fail:GHC-81995 fork=fail:GHC-81995 run=yes}
+module Main (main) where
+
+import Prelude
+  ( Applicative (pure, (*>), (<*>)), Functor (fmap), IO, Int
+  , Monad ((>>), (>>=)), String, fromInteger, length, max, print, (+)
+  )
+
+-- | A result, and the number of rounds of requests that it takes.
+data Fetch a = Fetch Int a
+
+instance Functor Fetch where
+  fmap f (Fetch n x) = Fetch n (f x)
+
+-- | Requests that do not depend on each other share a round.
+instance Applicative Fetch where
+  pure = Fetch 0
+  Fetch m f <*> Fetch n x = Fetch (max m n) (f x)
+
+instance Monad Fetch where
+  Fetch m x >>= k = case k x of Fetch n y -> Fetch (m + n) y
+  (>>) = (*>)
+
+fetch :: String -> Fetch Int
+fetch key = Fetch 1 (length key)
+
+warmUp :: Fetch Int
+warmUp = do
+  fetch "users"
+  fetch "orders"
+
+rounds :: Fetch a -> Int
+rounds (Fetch n _) = n
+
+main :: IO ()
+main = print (rounds warmUp)
+```
+
+`void e` changes only the result of `e`, by the monad's `Functor` instance,
+and leaves the statement joined by `(>>)`. The program still needs one
+round.
+
+```{.haskell example=discarded-in-batch variant=after staging-options="-Werror=unused-do-bind -Werror=wrong-do-bind" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Functor (void)
+import Prelude
+  ( Applicative (pure, (*>), (<*>)), Functor (fmap), IO, Int
+  , Monad ((>>), (>>=)), String, fromInteger, length, max, print, (+)
+  )
+
+-- | A result, and the number of rounds of requests that it takes.
+data Fetch a = Fetch Int a
+
+instance Functor Fetch where
+  fmap f (Fetch n x) = Fetch n (f x)
+
+-- | Requests that do not depend on each other share a round.
+instance Applicative Fetch where
+  pure = Fetch 0
+  Fetch m f <*> Fetch n x = Fetch (max m n) (f x)
+
+instance Monad Fetch where
+  Fetch m x >>= k = case k x of Fetch n y -> Fetch (m + n) y
+  (>>) = (*>)
+
+fetch :: String -> Fetch Int
+fetch key = Fetch 1 (length key)
+
+warmUp :: Fetch Int
+warmUp = do
+  void (fetch "users")
+  fetch "orders"
+
+rounds :: Fetch a -> Int
+rounds (Fetch n _) = n
+
+main :: IO ()
+main = print (rounds warmUp)
+```
+
+With `_ <- e` the fork accepts the program too, but it needs two rounds, and
+prints `2`. No compiler reports the difference.
+
+```{.haskell example=discarded-in-batch-bound variant=changed staging-options="-Werror=unused-do-bind -Werror=wrong-do-bind" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( Applicative (pure, (*>), (<*>)), Functor (fmap), IO, Int
+  , Monad ((>>), (>>=)), String, fromInteger, length, max, print, (+)
+  )
+
+-- | A result, and the number of rounds of requests that it takes.
+data Fetch a = Fetch Int a
+
+instance Functor Fetch where
+  fmap f (Fetch n x) = Fetch n (f x)
+
+-- | Requests that do not depend on each other share a round.
+instance Applicative Fetch where
+  pure = Fetch 0
+  Fetch m f <*> Fetch n x = Fetch (max m n) (f x)
+
+instance Monad Fetch where
+  Fetch m x >>= k = case k x of Fetch n y -> Fetch (m + n) y
+  (>>) = (*>)
+
+fetch :: String -> Fetch Int
+fetch key = Fetch 1 (length key)
+
+warmUp :: Fetch Int
+warmUp = do
+  _ <- fetch "users"
+  fetch "orders"
+
+rounds :: Fetch a -> Int
+rounds (Fetch n _) = n
+
+main :: IO ()
+main = print (rounds warmUp)
+```
+
+Before you write `_ <- e`, therefore, look at the `Monad` instance of the
+block's monad. If it does not define `(>>)`, the rewrite is exact. If it
+does, or if the code is written for any monad (`Monad m =>`), write `void`.
+The fork's message suggests `_ <- e` whatever the monad.
 
 ### `mapM_` for `mapM`
 
@@ -107,6 +244,13 @@ main = do
 
 The rewrite changes the call, not only its result, so the whole statement
 must be the call: in `mapM f xs >>= g`, `g` uses the list.
+
+It can also change how the actions are joined. `mapM`, `forM` and `sequence`
+use the `Applicative` methods, and `mapM_`, `forM_` and `sequence_` use
+`(>>)`. A monad like `Fetch` above, but without its line `(>>) = (*>)`,
+fetches a list in one round with `mapM` and in one round for each element
+with `mapM_`. In such a monad write `void (mapM f xs)`, or use `traverse_`
+or `sequenceA_` from `Data.Foldable`, which use `(*>)`.
 
 ### A function without a signature
 

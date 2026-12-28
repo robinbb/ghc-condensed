@@ -24,7 +24,8 @@ In ghc-condensed the flag is deleted and such a statement is an error,
 - Say that the result is not wanted, with `void`, `_ <-` or the function
   that returns `()`, as the [`do`
   notation](../../transformations/do-notation.md) chapter shows in its
-  section "Discarded results".
+  section "Discarded results". In a monad that defines its own `(>>)`,
+  `_ <-` can change what the program does, and `void` cannot.
 - Delete the flag wherever it is named, in any spelling (with `-Wno-`,
   `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
   fields and on command lines. ghc-condensed rejects a warning flag that it

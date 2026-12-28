@@ -154,13 +154,13 @@ code, `GHC-06201`.
 ## Non-canonical `Monad` instances
 
 `pure` and `(*>)` belong to `Applicative`; `return` and `(>>)` are in
-`Monad` for older programs, and their defaults call the `Applicative`
-methods. An instance that defines them the other way round, `pure = return`
-beside a hand-written `return`, is non-canonical. GHC warns about it by
-default (`-Wnoncanonical-monad-instances`); ghc-condensed makes it an error,
-`GHC-22705`. Any `return` other than `return = pure` is reported too, and
-so, in the fork, is `pure x = return x` beside a `return` left to its
-default: there the two call each other, and the program loops.
+`Monad` for older programs, and an instance that defines them should define
+them as the `Applicative` methods. An instance that does it the other way
+round, `pure = return` beside a hand-written `return`, is non-canonical. GHC
+warns about it by default (`-Wnoncanonical-monad-instances`); ghc-condensed
+makes it an error, `GHC-22705`. Any `return` other than `return = pure` is
+reported too, and so, in the fork, is `pure x = return x` beside a `return`
+left to its default: there the two call each other, and the program loops.
 
 ```{.haskell example=noncanonical-monad variant=before ghc=ok staging-options="-Werror=noncanonical-monad-instances" ghc-staged=fail:GHC-22705 fork=fail:GHC-22705 run=yes}
 module Main (main) where
@@ -196,7 +196,10 @@ main = print (run (tick >> tick >> pure "two"))
 ```
 
 The rewrite moves the body of `return` to `pure` and deletes `return`, whose
-default is `pure`. `(>>)` moves to `(*>)` in the same way.
+default is `pure`. The body of a hand-written `(>>)` moves to `(*>)`, but
+the line `(>>) = (*>)` must take its place: the default `(>>)` calls
+`(>>=)`, not `(*>)`, and in some monads the two differ ([A monad with its
+own `(>>)`](do-notation.md)).
 
 ```{.haskell example=noncanonical-monad variant=after staging-options="-Werror=noncanonical-monad-instances" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
