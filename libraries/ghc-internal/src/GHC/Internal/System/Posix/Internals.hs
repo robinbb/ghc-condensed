@@ -807,10 +807,11 @@ c_dup _ = ioError (ioeSetLocation unsupportedOperation "dup")
 c_dup2 :: CInt -> CInt -> IO CInt
 c_dup2 _ _ = ioError (ioeSetLocation unsupportedOperation "dup2")
 #else
-foreign import ccall unsafe "HsBase.h dup"
+-- See Note [Close-on-exec] in HsBase.h
+foreign import ccall unsafe "HsBase.h __hscore_dup"
    c_dup :: CInt -> IO CInt
 
-foreign import ccall unsafe "HsBase.h dup2"
+foreign import ccall unsafe "HsBase.h __hscore_dup2"
    c_dup2 :: CInt -> CInt -> IO CInt
 #endif
 

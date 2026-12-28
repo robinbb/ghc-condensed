@@ -5,7 +5,7 @@
 
 module System.File.Platform where
 
-import Control.Monad ((>>))
+import Control.Monad (when, (>>))
 import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -16,7 +16,7 @@ import Data.Functor (Functor(fmap), (<$>))
 import Control.Monad (Monad(return, (>>=)), (=<<))
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<)))
+import Data.Ord (Ord((<), (<=)))
 import Data.Int (Int)
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
@@ -32,6 +32,8 @@ import System.Posix.IO.PosixString
     ( defaultFileFlags,
       openFd,
       closeFd,
+      setFdOption,
+      FdOption(CloseOnExec),
       OpenFileFlags(noctty, nonBlock, creat, append, trunc, cloexec, exclusive),
       OpenMode(ReadWrite, ReadOnly, WriteOnly) )
 import System.OsPath.Posix ( PosixPath, PosixString, (</>) )
@@ -76,6 +78,8 @@ openExistingFile_ df fp iomode = fdToHandle_ iomode fp =<< case iomode of
 
 fdToHandle_ :: IOMode -> PosixPath -> Fd -> IO Handle
 fdToHandle_ iomode fp (Fd fd) = (`onException` closeFd (Fd fd)) $ do
+    -- A child expects its standard streams in 0, 1 and 2, whoever opened them.
+    when (fd <= 2) $ setFdOption (Fd fd) CloseOnExec False
     fp'  <- fromRight (fmap PS.toChar . PS.unpack $ fp) <$> try @SomeException (PS.decodeFS fp)
     h' <- fdToHandle' fd Nothing False fp' iomode True
     getLocaleEncoding >>= hSetEncoding h'

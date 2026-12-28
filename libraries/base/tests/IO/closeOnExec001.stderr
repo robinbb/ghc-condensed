@@ -1,0 +1,11 @@
+flag cleared by hand: inherited
+openFile, ReadMode: closed
+openFile, AppendMode: closed
+openBinaryFile: closed
+openTempFile: closed
+hDuplicate: closed
+hDuplicateTo: closed
+openFile after hClose stdin: descriptor 0
+contents of the file
+descriptor 0 read by its owner: contents of the file
+written by a child to the new stdout

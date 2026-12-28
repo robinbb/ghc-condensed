@@ -163,6 +163,10 @@ rethrowError = rethrowIO
 -- On POSIX systems, 'openFile' is an /interruptible operation/ as
 -- described in "Control.Exception".
 --
+-- A program started while the file is open does not inherit its descriptor,
+-- unless that is 0, 1 or 2, the standard streams. On POSIX systems, use
+-- @setFdOption@ of the @unix@ package to pass it to a child on purpose.
+--
 -- Note: if you will be working with files containing binary data, you'll want to
 -- be using 'openBinaryFile'.
 openFile :: FilePath -> IOMode -> IO Handle

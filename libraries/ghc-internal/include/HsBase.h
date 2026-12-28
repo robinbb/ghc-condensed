@@ -535,9 +535,59 @@ INLINE int __hscore_open(wchar_t *file, int how, mode_t mode) {
   return result;
 }
 #else
-INLINE int __hscore_open(char *file, int how, mode_t mode) {
-    return open(file,how,mode);
+/* Note [Close-on-exec]
+ * ~~~~~~~~~~~~~~~~~~~~
+ * A descriptor that base opens or duplicates is not inherited by the
+ * programs this process starts, as on Windows (_O_NOINHERIT above). A child
+ * that another thread starts while a file is open would otherwise keep the
+ * descriptor for its whole life: a script just written cannot be executed
+ * ("Text file busy"), a lock outlives its owner, a pipe never reports its
+ * end.
+ *
+ * Descriptors 0, 1 and 2 are the exception, whoever opens them, since a child
+ * expects its standard streams there: after `hClose stdin` the next file
+ * opened gets descriptor 0, and process does not dup2 a descriptor that has
+ * the right number already, which is what would clear the flag.
+ *
+ * A program that hands a descriptor to a child by number clears the flag
+ * itself: `setFdOption fd CloseOnExec False` in unix.
+ */
+INLINE int __hscore_inherit_std_fd(int fd) {
+#if defined(F_SETFD) && defined(FD_CLOEXEC)
+    if (fd >= 0 && fd <= 2) {
+        fcntl(fd, F_SETFD, 0);
+    }
+#endif
+    return fd;
 }
+
+INLINE int __hscore_open(char *file, int how, mode_t mode) {
+#if defined(O_CLOEXEC)
+    how |= O_CLOEXEC;
+#endif
+    return __hscore_inherit_std_fd(open(file,how,mode));
+}
+
+#if defined(HAVE_DUP)
+INLINE int __hscore_dup(int fd) {
+#if defined(F_DUPFD_CLOEXEC)
+    return __hscore_inherit_std_fd(fcntl(fd, F_DUPFD_CLOEXEC, 0));
+#else
+    return dup(fd);
+#endif
+}
+
+INLINE int __hscore_dup2(int fd, int fdto) {
+    int r = dup2(fd, fdto);
+#if defined(F_SETFD) && defined(FD_CLOEXEC)
+    // not dup3, which some platforms lack and which rejects fd == fdto
+    if (r > 2) {
+        fcntl(r, F_SETFD, FD_CLOEXEC);
+    }
+#endif
+    return r;
+}
+#endif
 #endif
 
 #if defined(darwin_HOST_OS)

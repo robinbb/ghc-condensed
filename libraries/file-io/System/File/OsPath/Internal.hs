@@ -44,7 +44,7 @@ import qualified System.OsString as OSS
 -- On POSIX systems, 'openBinaryFile' is an /interruptible operation/ as
 -- described in "Control.Exception".
 openBinaryFile :: OsPath -> IOMode -> IO Handle
-openBinaryFile osfp iomode = augmentError "openBinaryFile" osfp $ withOpenFile' osfp iomode True False False pure False
+openBinaryFile osfp iomode = augmentError "openBinaryFile" osfp $ withOpenFile' osfp iomode True False True pure False
 
 
 -- | Run an action on a file.
@@ -52,12 +52,12 @@ openBinaryFile osfp iomode = augmentError "openBinaryFile" osfp $ withOpenFile' 
 -- The 'Handle' is automatically closed afther the action.
 withFile :: OsPath -> IOMode -> (Handle -> IO r) -> IO r
 withFile osfp iomode act = (augmentError "withFile" osfp
-    $ withOpenFile' osfp iomode False False False (try . act) True)
+    $ withOpenFile' osfp iomode False False True (try . act) True)
   >>= either ioError pure
 
 withBinaryFile :: OsPath -> IOMode -> (Handle -> IO r) -> IO r
 withBinaryFile osfp iomode act = (augmentError "withBinaryFile" osfp
-    $ withOpenFile' osfp iomode True False False (try . act) True)
+    $ withOpenFile' osfp iomode True False True (try . act) True)
   >>= either ioError pure
 
 -- | Run an action on a file.
@@ -67,13 +67,13 @@ withBinaryFile osfp iomode act = (augmentError "withBinaryFile" osfp
 withFile'
   :: OsPath -> IOMode -> (Handle -> IO r) -> IO r
 withFile' osfp iomode act = (augmentError "withFile'" osfp
-    $ withOpenFile' osfp iomode False False False (try . act) False)
+    $ withOpenFile' osfp iomode False False True (try . act) False)
   >>= either ioError pure
 
 withBinaryFile'
   :: OsPath -> IOMode -> (Handle -> IO r) -> IO r
 withBinaryFile' osfp iomode act = (augmentError "withBinaryFile'" osfp
-    $ withOpenFile' osfp iomode True False False (try . act) False)
+    $ withOpenFile' osfp iomode True False True (try . act) False)
   >>= either ioError pure
 
 -- | The 'readFile' function reads a file and returns the contents of the file
@@ -110,17 +110,21 @@ appendFile'
 appendFile' fp contents = withFile fp AppendMode (`BS.hPut` contents)
 
 -- | Open a file and return the 'Handle'.
+--
+-- On posix, sets @O_CLOEXEC@, as "System.IO" does: a program started while the
+-- file is open does not inherit its descriptor, unless that is 0, 1 or 2, the
+-- standard streams.
 openFile :: OsPath -> IOMode -> IO Handle
-openFile osfp iomode = augmentError "openFile" osfp $ withOpenFile' osfp iomode False False False pure False
+openFile osfp iomode = augmentError "openFile" osfp $ withOpenFile' osfp iomode False False True pure False
 
 
 -- | Open an existing file and return the 'Handle'.
 openExistingFile :: OsPath -> IOMode -> IO Handle
-openExistingFile osfp iomode = augmentError "openExistingFile" osfp $ withOpenFile' osfp iomode False True False pure False
+openExistingFile osfp iomode = augmentError "openExistingFile" osfp $ withOpenFile' osfp iomode False True True pure False
 
 -- | Open a file and return the 'Handle'.
 --
--- Sets @O_CLOEXEC@ on posix.
+-- Sets @O_CLOEXEC@ on posix, as 'openFile' does.
 --
 -- @since 0.1.2
 openFileWithCloseOnExec :: OsPath -> IOMode -> IO Handle
@@ -129,7 +133,7 @@ openFileWithCloseOnExec osfp iomode = augmentError "openFileWithCloseOnExec" osf
 
 -- | Open an existing file and return the 'Handle'.
 --
--- Sets @O_CLOEXEC@ on posix.
+-- Sets @O_CLOEXEC@ on posix, as 'openExistingFile' does.
 --
 -- @since 0.1.2
 openExistingFileWithCloseOnExec :: OsPath -> IOMode -> IO Handle
@@ -160,14 +164,14 @@ openTempFile :: OsPath     -- ^ Directory in which to create the file
                            -- be truncated to 3 chars, e.g. \"foobar.ext\" will be
                            -- \"fooXXX.ext\".
              -> IO (OsPath, Handle)
-openTempFile tmp_dir template = openTempFile' "openTempFile" tmp_dir template False 0o600 False
+openTempFile tmp_dir template = openTempFile' "openTempFile" tmp_dir template False 0o600 True
 
 -- | Like 'openTempFile', but opens the file in binary mode. See 'openBinaryFile' for more comments.
 --
 -- @since 0.1.3
 openBinaryTempFile :: OsPath -> OsString -> IO (OsPath, Handle)
 openBinaryTempFile tmp_dir template
-    = openTempFile' "openBinaryTempFile" tmp_dir template True 0o600 False
+    = openTempFile' "openBinaryTempFile" tmp_dir template True 0o600 True
 
 -- | Like 'openTempFile', but uses the default file permissions
 --
@@ -175,7 +179,7 @@ openBinaryTempFile tmp_dir template
 openTempFileWithDefaultPermissions :: OsPath -> OsString
                                    -> IO (OsPath, Handle)
 openTempFileWithDefaultPermissions tmp_dir template
-    = openTempFile' "openTempFileWithDefaultPermissions" tmp_dir template False 0o666 False
+    = openTempFile' "openTempFileWithDefaultPermissions" tmp_dir template False 0o666 True
 
 -- | Like 'openBinaryTempFile', but uses the default file permissions
 --
@@ -183,7 +187,7 @@ openTempFileWithDefaultPermissions tmp_dir template
 openBinaryTempFileWithDefaultPermissions :: OsPath -> OsString
                                          -> IO (OsPath, Handle)
 openBinaryTempFileWithDefaultPermissions tmp_dir template
-    = openTempFile' "openBinaryTempFileWithDefaultPermissions" tmp_dir template True 0o666 False
+    = openTempFile' "openBinaryTempFileWithDefaultPermissions" tmp_dir template True 0o666 True
 
 -- ---------------------------------------------------------------------------
 -- Internals

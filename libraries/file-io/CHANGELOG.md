@@ -2,6 +2,7 @@
 
 ## 0.2.0 -- 2025-01-30
 
+* On posix, open every file close-on-exec, except into descriptors 0, 1 and 2: `openFile`, `openExistingFile`, `openTempFile` and their relatives, not only the functions named for it. (ghc-condensed)
 * Add ability to use `cloexec` in `openTempFile'` wrt [#44](https://github.com/haskell/file-io/issues/44)
 
 ## 0.1.6 -- 2025-01-30

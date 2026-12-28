@@ -202,9 +202,9 @@ cacheFileIn (CacheDir cacheDir) fpName srcHash populate = do
 
 -- | Write a file that is to be executed.
 --
--- 'System.IO.writeFile' opens the file without @O_CLOEXEC@, so a process that
--- another thread starts meanwhile inherits the descriptor and keeps it until
--- it exits. Until then executing the file fails with \"Text file busy\",
+-- 'System.IO.writeFile' of a @base@ before 4.24 opens the file without
+-- @O_CLOEXEC@, so a process that another thread starts meanwhile inherits the
+-- descriptor and keeps it until it exits. Until then executing the file fails with \"Text file busy\",
 -- under any name: renaming the file does not help.
 writeFileCloseOnExec :: FilePath -> String -> IO ()
 writeFileCloseOnExec fp contents = do

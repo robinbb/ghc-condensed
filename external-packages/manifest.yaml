@@ -2931,6 +2931,8 @@ packages:
     Later hunk: a minus sign before an operand and after a space is a
     negation in this compiler, and a negative literal calls no negate, so 2
     modules drop unused imports of negate.
+    Later hunk: base opens files close-on-exec, so Test/CloseFileHandles.hs clears
+    the flag of the descriptor it passes to its helper by number.
 
 - name: shakespeare
   version: 2.2.0

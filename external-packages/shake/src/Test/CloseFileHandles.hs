@@ -5,6 +5,7 @@ import Data.List (unlines)
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((/=), (==)))
+import Data.Bool (Bool(False))
 import Data.String (String)
 import Text.Show (Show(show))
 
@@ -57,6 +58,7 @@ main = testBuild test $ do
     let callWithOpenFile cmdWithOpts = withTempFile $
             \file -> actionBracket (openFile file AppendMode) hClose $
                 \h -> do fd <- liftIO $ handleToFd h
+                         liftIO $ setFdOption fd CloseOnExec False -- base sets it
                          (Exit c, Stdout _, Stderr _) <- cmdWithOpts helper (show fd) :: Action (Exit, Stdout String, Stderr String)
                          pure c
 

@@ -81,24 +81,17 @@ extensions B and C, under which no match needs them.
   until then, since `have_fully_static_linking` asks for a musl system;
   `mostly-static` covers what glibc allows (2026-12-27).
 
-## Libraries
-
-- Decide whether `base` should open every file close-on-exec (2026-12-27).
-  `openFile` and `openTempFile` pass no `O_CLOEXEC`, so a process started by
-  another thread while a file is open inherits the descriptor and keeps it
-  for its whole life: a script just written cannot be executed ("Text file
-  busy"; hie-bios). Python, Go and Rust set the flag by default. The sites
-  are the `std_flags` of `GHC.Internal.IO.FD` and of base's `System.IO`,
-  which `openTempFile` uses. It would change behaviour for a
-  program that passes a descriptor to a child by number, and `process` needs
-  a check: with `UseHandle` on a file whose descriptor already is the
-  child's 0, 1 or 2, it skips the `dup2` that would clear the flag. A child
-  forked at the wrong moment still holds the descriptor until its `exec`
-  (one spawn in 600 in a test that executes the file at once).
-  file-io has `openFileWithCloseOnExec` for one file at a time.
-
 ## Done
 
+- `base` and file-io open files close-on-exec on POSIX systems too
+  (2026-12-28), and `base` duplicates them so, except into descriptors 0, 1
+  and 2, which a child expects to inherit (Note [Close-on-exec] in
+  `HsBase.h`; tests closeOnExec001 and file-io's CloseOnExec). The only two
+  programs of the tree and the corpus that pass a file's descriptor by
+  number are tests of that, and clear the flag. A child forked at the wrong
+  moment still holds a descriptor until its `exec`. Unchanged: unix's
+  `openFd`, whose flags are explicit, and the rts's own files (the event log
+  and profiles).
 - The same rewrite's 28 names in eight in-tree test modules (2026-12-28).
   Of Cabal-tests' ten unused version-range properties seven run now, one
   with its expectation corrected (`anyVersion` is `>= 0`, no constructor of

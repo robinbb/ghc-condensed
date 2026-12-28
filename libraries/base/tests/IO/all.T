@@ -110,6 +110,12 @@ test('hDuplicateTo001', [fragile_for(16819, concurrent_ways),
                          when(opsys('mingw32'), skip),
                          req_process], compile_and_run, [''])
 
+# Not in GHCi, which would lose its own standard input.
+test('closeOnExec001', [omit_ghci,
+                        when(opsys('mingw32'), skip),
+                        when(js_arch(), skip),
+                        req_process], compile_and_run, [''])
+
 test('countReaders001', js_broken(22261), compile_and_run, [''])
 
 test('concio001', [normal, multi_cpu_race],
