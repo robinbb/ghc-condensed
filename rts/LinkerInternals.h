@@ -429,6 +429,7 @@ typedef struct _RtsSymbolInfo {
 
 #include "BeginPrivate.h"
 
+void initLinkerLock( void );
 void exitLinker( void );
 
 void freeObjectCode (ObjectCode *oc);

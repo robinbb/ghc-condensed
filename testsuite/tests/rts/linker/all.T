@@ -189,3 +189,12 @@ test('T6107',
       extra_files(['T6107_sym1.s', 'T6107_sym2.s'])
      ],
      makefile_test, ['T6107'])
+
+# Threads that initialise the linker at once must all find it ready
+test('initLinkerConcurrent',
+     [req_rts_linker,
+      c_src,
+      omit_ghci, # has a C main
+      only_ways(threaded_ways),
+      when(opsys('mingw32') or opsys('darwin'), skip)], # pthread barriers
+     compile_and_run, ['-no-hs-main'])

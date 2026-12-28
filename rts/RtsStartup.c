@@ -440,6 +440,9 @@ hs_init_ghc(int *argc, char **argv[], RtsConfig rts_config)
     /* Initialise mmapForLinker */
     initLinkerMMap();
 
+    /* Create the linker's lock, before any thread can call initLinker */
+    initLinkerLock();
+
     /* Initialise the stats department, phase 1 */
     initStats1();
 

@@ -434,13 +434,39 @@ HsBool ghciLookupSymbolInfo(StrHashTable *table,
  */
 
 
-static int linker_init_done = 0 ;
+/* Note [Initialising the linker]
+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ * Several threads may call initLinker_ at once: each GHC API session in a
+ * process does so when it first loads code. Two rules make that safe:
+ *
+ *  - linker_mutex exists before any call. hs_init creates it, through
+ *    initLinkerLock, so the initialisation itself can run under it.
+ *
+ *  - linker_init_done is set last, with a release store, so a thread that
+ *    reads 1 with an acquire load sees the finished symbol table and
+ *    regexes. Setting it first let a second thread return at once and use a
+ *    NULL symhash (test initLinkerConcurrent).
+ *
+ * The load comes before the lock, since initLinker_ is called through an
+ * unsafe foreign import and linker_mutex may be held for the whole of
+ * another thread's loadObj.
+ */
+static int linker_init_done = 0;
 
 #if defined(OBJFORMAT_ELF) || defined(OBJFORMAT_MACHO)
 static void *dl_prog_handle;
 regex_t re_invalid;
 regex_t re_realso;
 #endif
+
+/* Create the lock of the linker's state; hs_init calls this once.
+ * See Note [Initialising the linker]. */
+void initLinkerLock (void)
+{
+#if defined(THREADED_RTS)
+    initMutex(&linker_mutex);
+#endif
+}
 
 void initLinker (void)
 {
@@ -461,19 +487,23 @@ initLinker_ (int retain_cafs)
 
     /* Make initLinker idempotent, so we can call it
        before every relevant operation; that means we
-       don't need to initialise the linker separately */
-    if (linker_init_done == 1) {
+       don't need to initialise the linker separately.
+       See Note [Initialising the linker]. */
+    if (ACQUIRE_LOAD(&linker_init_done)) {
         IF_DEBUG(linker, debugBelch("initLinker: idempotent return\n"));
         return;
-    } else {
-        linker_init_done = 1;
+    }
+
+    ACQUIRE_LOCK(&linker_mutex);
+
+    // another thread may have finished while this one waited for the lock
+    if (linker_init_done) {
+        RELEASE_LOCK(&linker_mutex);
+        IF_DEBUG(linker, debugBelch("initLinker: idempotent return\n"));
+        return;
     }
 
     initUnloadCheck();
-
-#if defined(THREADED_RTS)
-    initMutex(&linker_mutex);
-#endif
 
     symhash = allocStrHashTable();
 
@@ -532,8 +562,10 @@ initLinker_ (int retain_cafs)
     initLinker_PEi386();
 #endif
 
+    RELEASE_STORE(&linker_init_done, 1);
+    RELEASE_LOCK(&linker_mutex);
+
     IF_DEBUG(linker, debugBelch("initLinker: done\n"));
-    return;
 }
 
 void
