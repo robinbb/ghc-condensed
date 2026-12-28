@@ -51,6 +51,10 @@ end
 unless RESULTS.dig('staging_set', 'options') == T.staging_set(pages) && RESULTS.dig('staging_set', 'verdict') == 'pass'
   problems << 'staging set: not checked, or GHC does not compile under it silently'
 end
+unless RESULTS.dig('compilers', 'fork')
+  problems.unshift("no ghc-condensed verdict is from the merge base with #{T::UPSTREAM}, " \
+                   "#{T.merge_base[0, 10]}: run tutorial/compiler, tools and check")
+end
 if strict && !problems.empty?
   abort "build: --strict, and not every example is checked and passing:\n  #{problems.join("\n  ")}"
 end
@@ -455,7 +459,7 @@ dirty = !Open3.capture2('git', '-C', T::ROOT, 'status', '--porcelain', '--', '.'
 BUILD_INFO = "Built from commit #{commit}#{dirty ? ' with local changes' : ''}."
 TOOL_NAMES = { 'cabal' => 'cabal-install', 'alex' => 'alex', 'happy' => 'happy' }.freeze
 CHECKED_WITH = (RESULTS['compilers'] || {}).values.filter_map do |c|
-  "#{c['name']} #{c['version']}" if c['version']
+  "#{c['name']} #{c['version']}#{" (commit #{c['merge_base'][0, 10]})" if c['merge_base']}" if c['version']
 end
 # The build tools, named only when an example is built with cabal.
 if EXAMPLES.values.any? { |ex| ex.build == 'cabal' }

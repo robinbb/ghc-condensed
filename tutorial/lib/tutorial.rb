@@ -62,7 +62,66 @@ module Tutorial
 
   class Error < StandardError; end
 
+  # The branch that this one ports against. The fork's compiler is always
+  # built from the merge base with it, never from the branch's tip, which
+  # moves without this branch.
+  UPSTREAM = 'master'
+
+  # The build root's record of the merge base from which ./compiler built it.
+  STAMP = 'merge-base.json'
+
   module_function
+
+  def git(*args)
+    out, err, status = Open3.capture3('git', '-C', REPO, *args)
+    raise Error, "git #{args.first}: #{err.strip}" unless status.success?
+
+    out
+  end
+
+  def merge_base
+    @merge_base ||= git('merge-base', 'HEAD', UPSTREAM).strip
+  end
+
+  def stamp_path(fork) = File.join(File.expand_path('../..', File.dirname(fork)), STAMP)
+
+  def read_stamp(fork)
+    path = stamp_path(fork)
+    File.exist?(path) ? JSON.parse(File.read(path)) : nil
+  end
+
+  # A digest of what makes the compiler: its executable, the libraries of
+  # the ghc package that it loads, and its global package database. A
+  # rebuild that ./compiler did not make changes it.
+  def compiler_digest(fork)
+    lib = File.expand_path('../lib', File.dirname(fork))
+    db = Open3.capture2(fork, '--print-global-package-db').first.strip
+    files = [fork, *Dir.glob(File.join(lib, '*', 'libHSghc-[0-9]*.so')).sort, File.join(db, 'package.cache')]
+    d = Digest::SHA256.new
+    files.each { |f| d << File.basename(f) << "\0" << Digest::SHA256.file(f).hexdigest << "\0" }
+    d.hexdigest
+  end
+
+  # Why the compiler is not one that ./compiler built from this branch's
+  # merge base, or nil when it is.
+  def compiler_fault(fork)
+    stamp = read_stamp(fork)
+    if stamp.nil?
+      'nothing records the commit that it was built from'
+    elsif stamp['merge_base'] != merge_base
+      "it was built from #{stamp['merge_base'][0, 10]}"
+    elsif stamp['digest'].nil?
+      'its build did not finish'
+    elsif stamp['digest'] != compiler_digest(fork)
+      'it was rebuilt since by other means'
+    end
+  end
+
+  def require_merge_base_compiler(fork)
+    fault = compiler_fault(fork) or return
+    raise Error, "#{fork} is not known to be built from this branch's merge base with " \
+                 "#{UPSTREAM}, #{merge_base[0, 10]}: #{fault}. Run tutorial/compiler."
+  end
 
   # The directory into which ./tools builds alex and happy for the fork:
   # _work/tools/DIGEST, the digest covering the fork's ghc, its global
@@ -434,8 +493,18 @@ module Tutorial
 
   # -- Results -------------------------------------------------------------
 
+  # The results of the last check. The fork's verdicts are left out, and so
+  # count as unchecked, when its compiler was built from another commit than
+  # the present merge base: a rebase makes them stale.
   def load_results
-    File.exist?(RESULTS) ? JSON.parse(File.read(RESULTS)) : { 'examples' => {} }
+    return { 'examples' => {} } unless File.exist?(RESULTS)
+
+    results = JSON.parse(File.read(RESULTS))
+    unless results.dig('compilers', 'fork', 'merge_base') == merge_base
+      results['compilers']&.delete('fork')
+      results['examples'].each_value { |ex| ex['variants'].each_value { |v| v.delete('fork') } }
+    end
+    results
   end
 
   # The variant's recorded result, or nil when none was recorded for its

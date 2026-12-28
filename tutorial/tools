@@ -13,6 +13,9 @@
 # distributions fail, so the script copies each package's data files to
 # that directory itself.
 #
+# Refuses a ghc-condensed that ./compiler did not build from this branch's
+# merge base with master.
+#
 # Does nothing when the directory holds both programs already, unless
 # --force is given.
 
@@ -34,6 +37,7 @@ end.parse!
 
 abort "tools: ghc-condensed is not an executable: #{fork}" unless File.executable?(fork)
 fork = File.expand_path(fork)
+T.require_merge_base_compiler(fork)
 bin_dir = File.dirname(fork)
 cabal = File.join(bin_dir, 'cabal')
 ghc_pkg = File.join(bin_dir, 'ghc-pkg')

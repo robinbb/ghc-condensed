@@ -18,6 +18,7 @@ site.yaml       the title, summary, licence line and navigation
 codes.yaml      a description of each code on the index of codes
 TODO.md         gaps found by test ports, still to fix
 stubs           writes stub pages for flags from the fork's records
+compiler        builds the fork from the branch's merge base with master
 tools           builds the fork's alex and happy into _work/tools/
 check           compiles and runs the examples, writes _work/results.json
 build           builds the site into _site/
@@ -27,9 +28,11 @@ _site/          the built site (ignored by git)
 
 ## Building
 
-The tools come from a Nix shell defined in the repository's flake:
+The compiler is built first, and the tools come from a Nix shell defined in
+the repository's flake:
 
 ```
+tutorial/compiler               # after a rebase, outside the shell
 nix develop .#tutorial          # pandoc, Ruby, Pagefind, stock tools
 tutorial/stubs                  # after a removal adds a record
 tutorial/tools [--fork PATH]    # after the fork or its tools change
@@ -37,6 +40,17 @@ tutorial/check [--fork PATH] [--ghc PATH]
 tutorial/build
 pagefind --site tutorial/_site --serve
 ```
+
+The fork that judges the examples is always built from this branch's merge
+base with `master`, never from the tip of `master`, which moves without this
+branch. `compiler` builds it from this tree, whose files outside `tutorial/`
+must be the merge base's, into `_build-lateccs`, and records the commit in
+`_build-lateccs/merge-base.json`. It deletes a `stage1` that was built from
+other sources first, resumes a build that was interrupted, and does nothing
+when the compiler is up to date. `check` and `tools` refuse a compiler
+without that record, of another commit, or rebuilt since by other means,
+wherever it comes from, and `build` counts the fork's verdicts as unchecked
+once a rebase has moved the merge base.
 
 `check` takes the two compilers from `--ghc` and `--fork`, or from the
 environment variables `TUTORIAL_GHC` and `TUTORIAL_FORK`. Without either,

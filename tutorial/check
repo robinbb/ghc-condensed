@@ -13,7 +13,8 @@
 # same way, so the rewritten program behaves as the original did.
 # The reference GHC defaults to ../ghc-reference/_build/stage1/bin/ghc
 # beside the repository; a compiler that is neither given nor found is
-# skipped, and its verdicts stay unchecked.
+# skipped, and its verdicts stay unchecked. A ghc-condensed that ./compiler
+# did not build from this branch's merge base with master is refused.
 # An example with build=cabal is built instead by cabal build, offline,
 # with the build tools of its variant's set: the stock cabal-install, alex
 # and happy of the Nix shell, or the fork's (its cabal-install beside its
@@ -64,14 +65,20 @@ compilers.each do |c, path|
 end
 
 abort 'check: neither compiler is given (see --help)' if compilers.values.none?
+T.require_merge_base_compiler(compilers['fork']) if compilers['fork']
 
 # The commit that --info names is recorded when the build is configured, so
-# a compiler rebuilt since may include later changes.
+# a compiler rebuilt since may include later changes. The fork's identity
+# therefore names the merge base from which ./compiler built it.
 identities = compilers.to_h do |c, path|
   id = { 'name' => T::COMPILERS[c], 'path' => path }
   if path
     id['version'] = Open3.capture2(path, '--numeric-version').first.strip
-    id['configured_at'] = Open3.capture2(path, '--info').first[/"Project Git commit id","(\h+)"/, 1]
+    if c == 'fork'
+      id['merge_base'] = T.merge_base
+    else
+      id['configured_at'] = Open3.capture2(path, '--info').first[/"Project Git commit id","(\h+)"/, 1]
+    end
   end
   [c, id]
 end

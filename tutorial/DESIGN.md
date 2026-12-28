@@ -98,6 +98,14 @@ records the decisions taken since 2026-12-20 and their reasons.
     only. Each flag page lists its options in a `staging` field, and
     the generated page `staging.md` collects them.
 
+13. **The fork is built from the merge base** (decided 2026-12-28). The
+    examples are judged by ghc-condensed as this branch's merge base with
+    `master` has it, never by the tip of `master`, so that the pages, the
+    records that they cite and the verdicts describe one state of the
+    fork. `compiler` builds it and records the commit, and the other
+    scripts refuse any other compiler (README.md, "Building"). A change on
+    `master` reaches the tutorial by a rebase.
+
 ## Writing order
 
 The chapters come roughly in the order in which a porter meets the

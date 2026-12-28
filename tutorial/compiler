@@ -1,0 +1,76 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Builds this tree's ghc-condensed, with which check and tools judge and
+# build, from the branch's merge base with master, and records that commit in
+# _build-lateccs/merge-base.json. check, tools and build accept no other
+# ghc-condensed: master moves without this branch, and a compiler of
+# another commit gives verdicts about another language.
+#
+# The tree is the source, so outside tutorial/ it must hold the merge base's
+# files; flake.nix is exempt, since the branch adds the tutorial's shell to
+# it. A stage1 of other sources is deleted first, since Hadrian does not
+# recompile an unchanged library with a changed compiler. An interrupted
+# build is resumed. Does nothing when the compiler is up to date.
+#
+# Run it outside the .#tutorial shell: it enters the default one itself.
+
+require_relative 'lib/tutorial'
+require 'fileutils'
+
+T = Tutorial
+T.report_errors('compiler')
+abort 'Usage: compiler' unless ARGV.empty?
+
+BUILD_ROOT = '_build-lateccs'
+FORK = T::DEFAULT_COMPILERS['fork']
+STAGE1 = File.join(T::REPO, BUILD_ROOT, 'stage1')
+# What Hadrian compiles or runs to make the compiler and its libraries.
+COMPILED = %w[compiler ghc hadrian libraries rts utils].freeze
+CONFIGURE_INPUTS = %w[configure.ac hadrian/cfg/system.config.in m4/*.m4].freeze
+
+def write_stamp(digest)
+  FileUtils.mkdir_p(File.dirname(T.stamp_path(FORK)))
+  File.write(T.stamp_path(FORK), "#{JSON.pretty_generate('merge_base' => T.merge_base, 'digest' => digest)}\n")
+end
+
+def require_merge_base_sources
+  changed = T.git('diff', '--name-only', T.merge_base, '--', '.', ':!tutorial', ':!flake.nix').split("\n")
+  return if changed.empty?
+
+  abort "compiler: outside tutorial/, the tree differs from the merge base #{T.merge_base[0, 10]}:\n  " \
+        "#{changed.first(10).join("\n  ")}#{"\n  ..." if changed.size > 10}"
+end
+
+require_merge_base_sources
+if File.executable?(FORK) && T.compiler_fault(FORK).nil?
+  puts "compiler: up to date with the merge base #{T.merge_base[0, 10]}"
+  exit
+end
+
+config = File.join(T::REPO, 'hadrian/cfg/system.config')
+inputs = CONFIGURE_INPUTS.flat_map { |g| Dir.glob(File.join(T::REPO, g)) }
+unless File.exist?(config) && inputs.all? { |f| File.mtime(f) <= File.mtime(config) }
+  abort "compiler: the tree is not configured, or was before configure's inputs changed. Run, in #{T::REPO}:\n  " \
+        "nix develop --command bash -c './boot && ./configure $CONFIGURE_ARGS'"
+end
+
+old = T.read_stamp(FORK)&.fetch('merge_base')
+same = old == T.merge_base ||
+       (old && T.git('diff', '--name-only', old, T.merge_base, '--', *COMPILED).empty?)
+if !same && File.exist?(STAGE1)
+  puts "compiler: deleting #{STAGE1}, built from #{old ? old[0, 10] : 'an unrecorded commit'}"
+  FileUtils.rm_rf(STAGE1)
+end
+write_stamp(nil)
+
+FileUtils.mkdir_p(T::WORK)
+log = File.join(T::WORK, 'compiler.log')
+puts "compiler: building the merge base #{T.merge_base[0, 10]}; the log is #{log}"
+ok = system('nix', 'develop', '--command', 'hadrian/build', '-j', '--flavour=default+late_ccs',
+            "--build-root=#{BUILD_ROOT}", chdir: T::REPO, out: log, err: %i[child out])
+abort "compiler: the build failed; see #{log}" unless ok
+
+require_merge_base_sources
+write_stamp(T.compiler_digest(FORK))
+puts "compiler: built #{FORK}"

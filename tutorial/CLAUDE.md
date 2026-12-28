@@ -9,6 +9,10 @@ authoring guide, and `DESIGN.md` the decisions behind it. Rules:
   as GHC accepts it and carries both verdicts (`ghc=ok`); every other
   variant is code for ghc-condensed and carries its verdict alone
   (`README.md`, "Examples" and "Conventions").
+- The fork's compiler is built from this branch's merge base with `master`,
+  by `tutorial/compiler`, never from the tip of `master`, and never borrowed
+  from another checkout. After a rebase, run `tutorial/compiler`,
+  `tutorial/tools` and `tutorial/check` again (`README.md`, "Building").
 - Every section ends with "Staging with GHC": the GHC options that
   approximate its change, checked by a `ghc-staged` verdict on its
   examples, and where GHC still differs. Find GHC's real verdict and
