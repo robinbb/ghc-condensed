@@ -2841,12 +2841,12 @@ packages:
   env:
     CI: 'true'
   note: >-
-    core subset of its own harness, one named test per invocation; the full suite
-    spends three minutes in random testing, and its CI (the neil action, CI set)
-    skips docs, self and selfmake. The errors test is left out: shake only extracts
-    call stacks from exceptions for GHC < 9.12, so its expected 'at cmd, called
-    at' line never appears on 9.12 or later (verified on 9.12.2 too); fsatrace
-    is in the shell as on its CI
+    its own harness, one named test per invocation, all but five of its 49
+    tests. Left out are random, which spends minutes in random testing; docs,
+    self and selfmake, which its CI skips (the neil action, CI set); and
+    errors, since shake only extracts call stacks from exceptions for GHC <
+    9.12, so its expected 'at cmd, called at' line never appears on 9.12 or
+    later (verified on 9.12.2 too). fsatrace is in the shell as on its CI
   test_runs:
   - basic test
   - command test
@@ -2860,6 +2860,38 @@ packages:
   - directory test
   - util test
   - verbosity test
+  - builtin test
+  - builtinOverride test
+  - batch test
+  - benchmark test
+  - c test
+  - cleanup test
+  - closefilehandles test
+  - config test
+  - database test
+  - existence test
+  - filelock test
+  - forward test
+  - history test
+  - lint test
+  - live test
+  - manual test
+  - match test
+  - monad test
+  - ninja test
+  - orderonly test
+  - parallel test
+  - pool test
+  - progress test
+  - rebuild test
+  - reschedule test
+  - resources test
+  - tar test
+  - targets test
+  - thread test
+  - tup test
+  - unicode test
+  - version test
   patched: >-
     deliberate exception to the no-modification rule: General.Binary gives
     unsafeBinarySplit's where-bound value its result type and the (String,
@@ -2933,7 +2965,10 @@ packages:
     modules drop unused imports of negate.
     Later hunk: base opens files close-on-exec, so Test/CloseFileHandles.hs clears
     the flag of the descriptor it passes to its helper by number.
-
+    Later hunk: this compiler has no implicit Prelude and an unused import
+    is an error, so the helper program that src/Test/CloseFileHandles.hs
+    writes imports Prelude, and docs/manual/Shakefile.hs, which the manual
+    test compiles, loses its import of Development.Shake.Command.
 - name: shakespeare
   version: 2.2.0
   tier: 1
@@ -6201,6 +6236,9 @@ packages:
     Later hunk: a derived Typeable instance is an error in this compiler, so
     9 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
+    Later hunk: this compiler has no implicit Prelude and an unused import
+    is an error, so data/example/site.hs, which hakyll-init copies, imports
+    Prelude and Data.String's fromString, and not Data.Monoid's mappend.
 - name: half
   version: 0.3.3
   tier: 2

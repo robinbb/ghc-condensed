@@ -26,6 +26,7 @@ data-dir:           javascript
 data-files:
     Chart.bundle.min.js
     Chart.min.js
+    Chart.min.css
 
 source-repository head
   type:     git

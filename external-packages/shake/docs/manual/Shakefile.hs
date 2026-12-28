@@ -1,6 +1,5 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Development.Shake
-import Development.Shake.Command
 import Development.Shake.FilePath
 import Development.Shake.Util
 

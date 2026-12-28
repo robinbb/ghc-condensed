@@ -30,7 +30,8 @@ main = testBuild test $ do
                            name ~> do need ["helper/close_file_handles_helper" <.> exe]; test'
 
     let helper_source = unlines
-            ["import System.Environment"
+            ["import Prelude"
+            ,"import System.Environment"
             ,"import System.Posix.IO"
             ,"import System.IO"
             ,"import System.Exit"

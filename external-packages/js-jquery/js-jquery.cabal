@@ -21,6 +21,8 @@ extra-source-files:
     javascript/jquery-3.7.1.js
 
 data-dir: javascript
+data-files:
+    jquery-3.7.1.min.js
 
 source-repository head
     type:     git

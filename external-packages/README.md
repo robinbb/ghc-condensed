@@ -255,14 +255,18 @@ corpus's flags with the files only they use, unread code and documents
 (READMEs and changelogs too, which only a cabal file list names), the
 file-list entries left matching nothing, and the CPP and cabal
 conditions and automatic version flags no compiler or pinned version at
-or above the current ones can take. Two traps of that measurement: a
+or above the current ones can take. Three traps of that measurement: a
 desktop indexer reads document files when their attributes change, and
 under relatime a later real read then leaves no mark (exclude the copy
-from indexing; `~/repos` carries a `.trackerignore`); and a solved plan
-lists every local package, built or not. Nothing removes a dependency
-whose last dependent goes, so check the build directories after
-dropping a root. `add.rb --fetch` brings a new package whole; prune it
-the same way.
+from indexing; `~/repos` carries a `.trackerignore`); a solved plan
+lists every local package, built or not; and a file a library reads at
+run time through `getDataFileName` is unread when no test takes that
+path, so keep what a cabal file's `data-files` names and the code opens
+(jQuery, for shake's reports, criterion's templates and hakyll's example
+site went that way and are back since 2026-12-28). Nothing removes a
+dependency whose last dependent goes, so check the build directories
+after dropping a root. `add.rb --fetch` brings a new package whole;
+prune it the same way.
 
 `add.rb --fetch` still materialises what a new manifest entry lacks: it
 clones or vendors the missing directories, strips the removed extensions
