@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeOperators, TypeApplications #-}
 
-module Main (main, WrappedBoundAlgo(..)) where
+module Main (main) where
 
 import Prelude (fromInteger)
 
@@ -39,12 +39,10 @@ import qualified Data.Vector.Algorithms.Search       as SR
 
 type Algo      e r = forall s mv. MVector mv e => mv s e -> ST s r
 type SizeAlgo  e r = forall s mv. MVector mv e => mv s e -> Int -> ST s r
-type BoundAlgo e r = forall s mv. MVector mv e => mv s e -> Int -> Int -> ST s r
 type MonoAlgo  e r = forall s . BoxedMV.MVector s e -> ST s r
 
 newtype WrappedAlgo      e r = WrapAlgo      { unWrapAlgo      :: Algo      e r }
 newtype WrappedSizeAlgo  e r = WrapSizeAlgo  { unWrapSizeAlgo  :: SizeAlgo  e r }
-newtype WrappedBoundAlgo e r = WrapBoundAlgo { unWrapBoundAlgo :: BoundAlgo e r }
 newtype WrappedMonoAlgo  e r = MonoAlgo      { unWrapMonoAlgo  :: MonoAlgo  e r }
 
 args = stdArgs

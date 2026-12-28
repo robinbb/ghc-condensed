@@ -22,18 +22,17 @@ module Test.ChasingBottoms.TimeOut
   , timeOut'
   , timeOutMicro
   , timeOutMicro'
-  , main) where
+  ) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)
 
-import Data.List (reverse)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
 import Control.Monad (Monad(return, (>>=)))
 import Data.Int (Int)
 import Text.Show (Show)
-import System.IO (IO, print)
+import System.IO (IO)
 import Prelude (Num((*)), (^))
 
 import Control.Concurrent
@@ -125,22 +124,3 @@ timeOut' n = timeOut n . E.evaluate
 
 timeOutMicro' :: Int -> a -> IO (Result a)
 timeOutMicro' n = timeOutMicro n . E.evaluate
-
-------------------------------------------------------------------------
-
--- There shouldn't be any memory leaks in the code above. Profiling
--- the code below also seems to suggest that there aren't any
--- problems. However, GHCi (with :set +r) eats up more and more memory
--- if the computation below is rerun a couple of times. Hmm, that
--- seems to be the case also when running simply (reverse [1..]). It
--- probably means that GHCi never releases any memory.
-
-main = do
-  let n = 1; d = 000000
-  {-# SCC "a" #-} timeOut' n (reverse [1..]) >>= print
-  threadDelay d
-  {-# SCC "b" #-} timeOut' n (reverse [1..]) >>= print
-  threadDelay d
-  {-# SCC "c" #-} timeOut' n (reverse [1..]) >>= print
-  threadDelay d
-  {-# SCC "d" #-} timeOut' n (reverse [1..]) >>= print

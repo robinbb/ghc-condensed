@@ -15,7 +15,7 @@
 module Test.ChasingBottoms.ApproxShow
   ( Prec
   , ApproxShow(..)
-  , wrap) where
+  ) where
 
 import Prelude (fromInteger)
 import Prelude (error)
@@ -142,5 +142,4 @@ isInfix a      = if isPrimitive a then
                    False
                   else
                    constrFixity (toConstr a) == Infix
-wrap s         = \s' -> s . s' . s
 when' b s      = if b then (s .) else (id .)

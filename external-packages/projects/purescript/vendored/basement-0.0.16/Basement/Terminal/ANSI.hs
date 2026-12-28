@@ -46,7 +46,7 @@ module Basement.Terminal.ANSI
     , sgrBackgroundGray24
     , sgrForegroundColor216
     , sgrBackgroundColor216
-    , csi0) where
+    ) where
 
 import Basement.String
 import Basement.Bounded
@@ -138,9 +138,6 @@ sgrBackgroundColor216 r g b = csi3 48 5 (0x10 + 36 * unZn64 r + 6 * unZn64 g + u
 
 #ifdef SUPPORT_ANSI_ESCAPE
 
-csi0 :: String -> String
-csi0 suffix = mconcat ["\ESC[", suffix]
-
 csi1 :: Displacement -> String -> String
 csi1 p1 suffix = mconcat ["\ESC[", pshow p1, suffix]
 
@@ -153,9 +150,6 @@ csi3 p1 p2 p3 suffix = mconcat ["\ESC[", pshow p1, ";", pshow p2, ";", pshow p3,
 pshow = show
 
 #else
-
-csi0 :: String -> String
-csi0 _ = ""
 
 csi1 :: Displacement -> String -> String
 csi1 _ _ = ""

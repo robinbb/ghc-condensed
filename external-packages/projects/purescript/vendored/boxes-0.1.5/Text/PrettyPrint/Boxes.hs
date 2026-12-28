@@ -76,7 +76,7 @@ module Text.PrettyPrint.Boxes
     , render
     , printBox
 
-    , Para(..), ParaContent(..)) where
+    ) where
 
 import Prelude hiding ( (<>), Word )
 import Data.Foldable (toList)
@@ -256,11 +256,11 @@ flow n t = map (take n)
          . getLines
          $ foldl' addWordP (emptyPara n) (map mkWord . words $ t)
 
-data Para = Para { paraWidth   :: Int
-                 , paraContent :: ParaContent
+data Para = Para { _paraWidth   :: Int
+                 , _paraContent :: ParaContent
                  }
-data ParaContent = Block { fullLines :: [Line]
-                         , lastLine  :: Line
+data ParaContent = Block { _fullLines :: [Line]
+                         , _lastLine  :: Line
                          }
 
 emptyPara :: Int -> Para

@@ -14,7 +14,7 @@ module Crypto.Modes (
         -- , gmc
         -- , xts
         -- , ccm
-        , decodeB, encodeB, decodeL, encodeL) where
+        ) where
 
 import Prelude (error)
 
@@ -23,21 +23,20 @@ import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (($))
 import Data.Eq (Eq((==)))
-import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Ord (Ord((<), (<=), (>=)))
 import Data.Int (Int)
-import Prelude (Integer, Integral(div, toInteger),
+import Prelude (Integral(div),
                 Num(fromInteger, (*), (+), (-)), fromIntegral, seq)
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import Data.Serialize
-import Data.Bits (shift, (.&.), testBit, setBit, clearBit, complementBit)
+import Data.Bits (shift, testBit, setBit, clearBit, complementBit)
 import Crypto.Classes (BlockCipher(..), blockSizeBytes, zeroIV, chunkFor, chunkFor')
 import Crypto.Util
 import Crypto.CPoly
 import Crypto.Types
 import Data.Word (Word8)
-import Data.List (genericLength)
 
 
 -- |Cipher block chaining message authentication
@@ -160,44 +159,5 @@ dblL :: L.ByteString -> L.ByteString
 dblL b | L.null b = b
        | otherwise = snd $ L.mapAccumR (dblw (testBit (L.head b) 7)) (0,cpoly2revlist (L.length b * 8),False) b
  
--- |Cast a bigEndian ByteString into an Integer
-decodeB :: B.ByteString -> Integer
-decodeB = B.foldl' (\acc w -> (shift acc 8) + toInteger(w)) 0
-
--- |Cast an Integer into a bigEndian ByteString of size k.  It will
--- drop the MSBs in case the number is bigger than k and add 00s if it
--- is smaller.
-encodeB :: (Ord a,Num a) => a -> Integer -> B.ByteString
-encodeB k n = B.pack $ if lr > k then takel (lr - k) r else pad (k - lr) r
-  where
-       go 0 xs = xs 
-       go n' xs = go (shift n' (-8)) (fromInteger (n' .&. 255) : xs)
-       pad 0 xs = xs
-       pad n'' xs = 0 : pad (n''-1) xs
-       takel 0 xs = xs
-       takel n1 (_:xs) = takel (n1-1) xs
-       takel _ _ = error "takel: unexpected arguments"
-       r = go n []
-       lr = genericLength r
-
--- |Cast a bigEndian ByteString into an Integer
-decodeL :: L.ByteString -> Integer
-decodeL = L.foldl' (\acc w -> (shift acc 8) + toInteger(w)) 0
-
--- |Cast an Integer into a bigEndian ByteString of size k.  It will
--- drop the MSBs in case the number is bigger than k and add 00s if it
--- is smaller.
-encodeL :: (Ord a,Num a) => a -> Integer -> L.ByteString
-encodeL k n = L.pack $ if lr > k then takel (lr - k) r else pad (k - lr) r
-  where go 0 xs = xs 
-        go n' xs = go (shift n' (-8)) (fromInteger (n' .&. 255) : xs)
-        pad 0 xs = xs
-        pad n'' xs = 0 : pad (n''-1) xs
-        takel 0 xs = xs
-        takel n1 (_:xs) = takel (n1-1) xs
-        takel _ _ = error "takel: unexpected arguments"
-        r = go n []
-        lr = genericLength r
-
 -- TODO: GCM, GMAC
 -- Consider the AES-only modes of XTS, CCM

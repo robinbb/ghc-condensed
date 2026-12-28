@@ -4,7 +4,7 @@
 module Test.QuickCheck.Classes.Eq
   ( eqLaws
   , substitutiveEqLaws
-  , eqNegation) where
+  ) where
 
 import Data.Bool (Bool(False, True), not)
 import Data.Function (($))
@@ -37,6 +37,7 @@ eqLaws p = Laws "Eq"
   [ ("Transitive", eqTransitive p)
   , ("Symmetric", eqSymmetric p)
   , ("Reflexive", eqReflexive p)
+  , ("Negation", eqNegation p)
   ]
 
 eqTransitive :: forall a. (Show a, Eq a, Arbitrary a) => Proxy a -> Property

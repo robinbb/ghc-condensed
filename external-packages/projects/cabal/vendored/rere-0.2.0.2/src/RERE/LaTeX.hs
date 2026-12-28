@@ -18,7 +18,7 @@ module RERE.LaTeX (
 #ifndef RERE_NO_CFG
     putLatexCFG,
 #endif
-    rereintersect, beginrerecfg, endrerecfg, rerecfgproduction) where
+    ) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)
@@ -158,8 +158,10 @@ rerelitsetcomplement x = latexCS "rerelitsetcomplement" Nothing [x]
 rerealt :: Piece -> Piece -> Piece
 rerealt x y = latexCS "rerealt" Nothing [x, y]
 
+#ifdef RERE_INTERSECTION
 rereintersect :: Piece -> Piece -> Piece
 rereintersect x y = latexCS "rereintersect" Nothing [x, y]
+#endif
 
 rerestar :: Piece -> Piece
 rerestar x = preservingLatexCS "rerestar" Nothing x
@@ -224,6 +226,7 @@ endreretrace = latexEnd "reretrace"
 reretraceline :: Maybe Piece -> String -> String -> Piece
 reretraceline o x y = latexCS "reretraceline" o [fromString x, fromString y]
 
+#ifndef RERE_NO_CFG
 beginrerecfg :: Piece
 beginrerecfg = latexBegin "rerecfg"
 
@@ -232,6 +235,7 @@ endrerecfg = latexEnd "rerecfg"
 
 rerecfgproduction :: Piece -> Piece -> Piece
 rerecfgproduction x y = latexCS "rerecfgproduction" Nothing [x, y]
+#endif
 
 rerecharstar :: String
 rerecharstar = latexCS "rerecharstar" Nothing []

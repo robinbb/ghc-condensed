@@ -165,8 +165,6 @@ library
     , hashable >=1.2.4
     , haskeline >=0.6
     , hledger-lib >=1.52.4 && <1.53
-    , http-client
-    , http-types
     , lucid
     , math-functions >=0.3.3.0
     , megaparsec >=7.0.0 && <9.8 || >=9.8.1 && <9.9

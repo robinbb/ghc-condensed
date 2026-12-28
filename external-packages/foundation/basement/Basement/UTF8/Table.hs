@@ -15,7 +15,7 @@ module Basement.UTF8.Table
     , isContinuation#
     , isContinuationW#
     , getNbBytes#
-    , NbBytesCont(..), NbBytesCont_(..)) where
+    ) where
 
 import           GHC.Prim (Word#, Int#, Addr#, indexWord8OffAddr#, word2Int#)
 import           GHC.Types
@@ -42,16 +42,6 @@ isContinuation3 !w1 !w2 !w3 =
   where
     mask v = (v .&. 0xC0) == 0x80
 {-# INLINE isContinuation3 #-}
-
--- | Number of bytes associated with a specific header byte
---
--- If the header byte is invalid then NbBytesInvalid is returned,
-data NbBytesCont = NbBytesInvalid | NbBytesCont0 | NbBytesCont1 | NbBytesCont2 | NbBytesCont3
-
--- | Identical to 'NbBytesCont' but doesn't allow to represent any failure.
---
--- Only use in validated place
-data NbBytesCont_ = NbBytesCont0_ | NbBytesCont1_ | NbBytesCont2_ | NbBytesCont3_
 
 -- | Get the number of following bytes given the first byte of a UTF8 sequence.
 getNbBytes :: StepASCII -> Int

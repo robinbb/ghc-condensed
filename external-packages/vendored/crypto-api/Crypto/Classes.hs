@@ -41,7 +41,7 @@ module Crypto.Classes
         , chunkFor, chunkFor'
         , module Crypto.Util
         , module Crypto.Types
-        , toChunks, zeroIVcwc) where
+        ) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger, maybe)
@@ -669,14 +669,6 @@ modeUnCfb' k (IV v) msg =
         in (p:ps, ivF)
 {-# INLINEABLE modeUnCfb' #-}
 
-toChunks :: Int -> B.ByteString -> [B.ByteString]
-toChunks n val = go val
-  where
-  go b
-    | B.length b == 0 = []
-    | otherwise       = let (h,t) = B.splitAt n b
-                        in h : go t
-
 -- |Increase an `IV` by one.  This is way faster than decoding,
 -- increasing, encoding
 incIV :: BlockCipher k => IV k -> IV k
@@ -691,12 +683,6 @@ zeroIV = iv
   where iv :: IV k
         bytes = ivBlockSizeBytes iv
         iv  = IV $ B.replicate  bytes 0
-
-zeroIVcwc :: forall k. BlockCipher k => IV k
-zeroIVcwc = iv
-  where iv :: IV k
-        bytes = ivBlockSizeBytes iv - 5  -- a constant of cwc (4 bytes for ctr mode, 1 for a sort of header on the iv)
-        iv    = IV $ B.replicate bytes 0
 
 -- Break a bytestring into block size chunks.
 chunkFor :: (BlockCipher k) => k -> L.ByteString -> [B.ByteString]

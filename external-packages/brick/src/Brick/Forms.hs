@@ -82,7 +82,7 @@ module Brick.Forms
   , formAttr
   , invalidFormInputAttr
   , focusedFormInputAttr
-  , formConcatAllL)
+  )
 where
 
 import Control.Monad ((>>=), (>>))
@@ -122,6 +122,7 @@ import Text.Read (readMaybe)
 
 import Lens.Micro
 import Lens.Micro.Mtl
+import Lens.Micro.TH (makeLensesFor)
 import qualified Data.List.NonEmpty as NE
 
 -- | A form field. This represents an interactive input field in the
@@ -252,7 +253,10 @@ data Form s e n =
          -- ^ Concatenation function for this form's field renderings.
          }
 
-suffixLenses ''Form
+makeLensesFor [ ("formFieldStates", "formFieldStatesL")
+              , ("formFocus", "formFocusL")
+              , ("formState", "formStateL")
+              ] ''Form
 
 -- | Compose a new rendering augmentation function with the one in the
 -- form field collection. For example, we might put a label on the left

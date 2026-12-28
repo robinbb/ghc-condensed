@@ -18,7 +18,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -}
 {-# LANGUAGE TemplateHaskell #-}
-module ShellCheck.Formatter.Diff (format, ShellCheck.Formatter.Diff.runTests, yellow) where
+module ShellCheck.Formatter.Diff (format, ShellCheck.Formatter.Diff.runTests) where
 
 import Prelude (fromInteger)
 import Prelude (error)
@@ -70,7 +70,6 @@ format options = do
 contextSize = 3
 red = 31
 green = 32
-yellow = 33
 cyan = 36
 bold = 1
 

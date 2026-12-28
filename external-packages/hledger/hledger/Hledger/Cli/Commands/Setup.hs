@@ -44,20 +44,6 @@ These checks are a necessary evil/stopgap; long term, automate/replace/remove th
 module Hledger.Cli.Commands.Setup (
   setupmode
  ,setup
- ,(>=!)
- ,supportsIgnoreAssertions
- ,supportsCommodityDirective
- ,supportsPretty
- ,supportsAccountDirective
- ,supportsAccountTypes
- ,supportsCashAccountType
- ,supportsBasicColor
- ,supportsConversionAccountType
- ,supportsConfigFiles
- ,supportsColor
- ,supportsPager
- ,supportsBashCompletions
- ,getLatestHledgerVersionFromHackage
 )
 where
 
@@ -71,7 +57,7 @@ import Data.Function (const, id, ($), (.))
 import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord((<), (>), (>=)))
+import Data.Ord (Ord((>), (>=)))
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show(show))
@@ -90,8 +76,6 @@ import Data.Maybe
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as T
 import Data.Version qualified (showVersion)
-import Network.HTTP.Client
-import Network.HTTP.Types (statusCode, hLocation)
 import Network.HTTP.Req as R
 import Safe
 import System.Directory
@@ -414,14 +398,7 @@ setupJournal meconf = do
 
   pdesc "a default journal file is readable ?"
   ef <- defaultJournalPathSafely
-  -- let
-  --   args = concat [
-  --     ["print"],
-  --     ["--ignore-assertions" | supportsIgnoreAssertions version],
-  --     ["--no-conf" | supportsConfigFiles version]
-  --     ]
-  -- (exit, _, err) <- readProcessWithExitCode progname args ""
-  -- XXX can this ignore assertions and config files, like the above ?
+  -- XXX can this ignore assertions and config files ?
   ej <- defaultJournalSafely
   let trim s = either (const s) id $ regexReplace (toRegex' "^Error: ") "" s
   case (ef, ej) of
@@ -515,21 +492,6 @@ setupJournal meconf = do
 
 ------------------------------------------------------------------------------
 
--- Test a hledger version for support of various features.
-ver >=! str = ver >= (fromJust $ toVersion str)
-supportsIgnoreAssertions = (>=! "0.24") -- --ignore-assertions (2014)
-supportsCommodityDirective = (>=! "1.0") -- commodity directive (2016)
-supportsPretty = (>=! "1.2") -- --pretty, to use box-drawing characters (2017)
-supportsAccountDirective = (>=! "1.9") -- account directive (2018)
-supportsAccountTypes = (>=! "1.13") -- ALERX account types, type: tag (2019)
-supportsCashAccountType = (>=! "1.19") -- C/Cash account type (2020)
-supportsBasicColor = (>=! "1.19") -- basic color detection/control (2020)
-supportsConversionAccountType = (>=! "1.25") -- V/Conversion account type, accounts --types (2022)
-supportsConfigFiles = (>=! "1.40") -- config files (2024)
-supportsColor = (>=! "1.41") -- robust color detection/control (2024)
-supportsPager = (>=! "1.41") -- use a pager for all output (2024)
-supportsBashCompletions = (>=! "1.41") -- up to date bash shell completions (2024)
-
 -- yes, no, unknown
 data YNU = Y | N | U deriving (Eq)
 
@@ -568,37 +530,12 @@ pdesc :: String -> IO ()
 pdesc s = printf "* %-40s" s
 
 (getLatestHledgerVersion, latestHledgerVersionUrlStr) =
-  -- (getLatestHledgerVersionFromHackage, "https://hackage.haskell.org/package/hledger/docs")
   (getLatestHledgerVersionFromHledgerOrg, "https://hledger.org/install.html")
 
 httptimeout = 10000000  -- 10s
 
--- | Get the current hledger release version from the internet.
--- Currently requests the latest doc page from Hackage and inspects the redirect path.
--- Should catch all normal errors, and time out after 10 seconds.
-getLatestHledgerVersionFromHackage :: IO (Either String String)
-getLatestHledgerVersionFromHackage = do
-  let url = https "hackage.haskell.org" /: "package" /: "hledger" /: "docs" /: ""
-  result <- try $ runReq defaultHttpConfig{httpConfigRedirectCount=0} $
-    req HEAD url NoReqBody bsResponse (R.responseTimeout httptimeout)
-  case result of
-    Right _ -> return $ Left "expected a redirect"
-    Left (VanillaHttpException (HttpExceptionRequest _ (StatusCodeException rsp _))) -> do
-      let status = statusCode $ responseStatus rsp
-      if status >= 300 && status < 400
-        then do
-          let locationHeader = lookup hLocation (responseHeaders rsp)
-          case fmap T.decodeUtf8 locationHeader of
-            Nothing       -> return $ Left "no Location header"
-            Just location -> do
-              let packagename = take 1 $ drop 1 $ reverse $ T.splitOn "/" location
-              case packagename of
-                [n] -> return $ Right $ dropWhile (`notElem` ['0'..'9']) $ T.unpack n
-                _   -> return $ Left "couldn't parse Location"
-        else return $ Left $ "HTTP status " ++ show status
-    Left err -> return $ Left $ "other exception: " ++ show err
-
--- | Like the above, but get the version from the first number on the hledger.org Install page.
+-- | Get the current hledger release version from the internet,
+-- the first number on the hledger.org Install page.
 getLatestHledgerVersionFromHledgerOrg :: IO (Either String String)
 getLatestHledgerVersionFromHledgerOrg = do
   let url = https "hledger.org" /: "install.html"

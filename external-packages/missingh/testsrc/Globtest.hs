@@ -10,7 +10,7 @@ For license and copyright information, see the file LICENSE
 -}
 
 
-module Globtest(tests, mf) where
+module Globtest(tests) where
 import Control.Monad ((>>))
 import Data.Function (($))
 import Control.Monad (Monad((>>=)), mapM_)
@@ -53,7 +53,6 @@ globtest thetest =
 
 eq msg exp res =
     assertEqual msg (sort exp) (sort res)
-mf msg func = TestLabel msg $ TestCase $ globtest func
 f func = TestCase $ globtest func
 preppath x = sep (bp ++ "/" ++ x)
 

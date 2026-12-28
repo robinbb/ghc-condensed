@@ -48,7 +48,7 @@
 module Brick.Widgets.MenuBar
   (
   -- * Types
-    MenuBar(..)
+    MenuBar
   , SimpleMenuBar
   , DispatchingMenuBar
 
@@ -138,7 +138,7 @@ renderMenuBar :: (Ord n) => s -> MenuBar s n k -> Widget n
 renderMenuBar s mb =
     withDefAttr menuTitleAttr $ padForOrientation body
     where
-        padForOrientation = case mb^.menuBarOrientationL of
+        padForOrientation = case menuBarOrientation mb of
             LeftToRight -> padRight Max
             RightToLeft -> padLeft Max . padRight (Pad 1)
 

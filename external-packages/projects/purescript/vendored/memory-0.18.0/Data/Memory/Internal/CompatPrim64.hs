@@ -48,14 +48,12 @@ module Data.Memory.Internal.CompatPrim64
     , wordToWord64#
     , word64ToWord#
     , w64#
-    , OutBool) where
+    ) where
 
 
 #if WORD_SIZE_IN_BITS == 64
 
 import GHC.Prim hiding (Word64#, Int64#)
-
-type OutBool = Int#
 
 type Word64# = Word#
 type Int64# = Int#

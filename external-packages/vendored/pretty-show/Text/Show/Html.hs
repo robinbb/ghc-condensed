@@ -3,7 +3,7 @@ module Text.Show.Html
   ( HtmlOpts(..), defaultHtmlOpts
   , valToHtml, valToHtmlPage, htmlPage
   , Html(..)
-  , tallTuple) where
+  ) where
 
 import Text.Show.Value
 import Prelude hiding (span)
@@ -107,9 +107,6 @@ ratio e1 e2 = table "ratio" [ tr [ td' "numerator" e1 ], tr [td e2] ]
 
 wideTuple :: [Html] -> Html
 wideTuple els = table "wideTuple" [ tr $ map td els ]
-
-tallTuple :: [Html] -> Html
-tallTuple els = table "tallTuple" $ map (tr . return . td) els
 
 tallRecord :: Name -> [Name] -> [Html] -> Html
 tallRecord con labs els = table "tallRecord" $ topHs : zipWith row labs els

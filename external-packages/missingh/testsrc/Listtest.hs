@@ -6,7 +6,7 @@ All rights reserved.
 For license and copyright information, see the file LICENSE
 -}
 
-module Listtest(tests, prop_merge, prop_mergeBy) where
+module Listtest(tests) where
 import Control.Monad ((>>))
 import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -21,7 +21,6 @@ import Prelude (Double)
 import           Data.List
 import           Data.List.Utils
 import           Test.HUnit
--- import           Test.QuickCheck as QC
 
 test_delFromAL =
     let f :: [(String, Int)] -> [(String, Int)] -> Test
@@ -217,23 +216,29 @@ test_spanList =
            f (contains "foo") "foo" ("f", "oo")]
 
 
--- test_merge =
---     qctest "prop_merge" prop_merge
+-- lists small enough to try every pair of them
+smallLists :: [[Int]]
+smallLists = [] : [x : xs | xs <- [] : [[y] | y <- [1 .. 3]] ++ [[y, z] | y <- [1 .. 3], z <- [1 .. 3]], x <- [1 .. 3]]
+
+forPairs :: ([Int] -> [Int] -> Bool) -> [Test]
+forPairs prop =
+    [TestCase $ assertBool (show (xs, ys)) (prop xs ys) | xs <- smallLists, ys <- smallLists]
+
+test_merge = forPairs prop_merge
 
 prop_merge xs ys =
     merge (sort xs) (sort ys) == sort (xs ++ ys)
           where _types = xs :: [Int]
 
--- test_mergeBy =
---     qctest "test_mergeBy" prop_mergeBy
+test_mergeBy = forPairs prop_mergeBy
 
 prop_mergeBy xs ys =
     mergeBy cmp (sortBy cmp xs) (sortBy cmp ys) == sortBy cmp (xs ++ ys)
           where _types = xs :: [Int]
                 cmp = compare
 
-tests = TestList [-- test_merge,
-                  -- test_mergeBy,
+tests = TestList [TestLabel "merge" (TestList test_merge),
+                  TestLabel "mergeBy" (TestList test_mergeBy),
                   TestLabel "delFromAL" (TestList test_delFromAL),
                   TestLabel "uniq" (TestList test_uniq),
                   TestLabel "addToAL" (TestList test_addToAL),

@@ -23,7 +23,7 @@ module Data.Algorithm.DiffContext
     , getContextDiffNumbered
     , Numbered(Numbered), numbered, unnumber
     , unNumberContextDiff
-    , headAlike) where
+    ) where
 
 import Prelude (fromInteger)
 
@@ -64,7 +64,7 @@ splitBothBoth = go []
   where
     {-@ go
           :: g:Hunk c
-          -> {xs : [ValidListDiff c c] | noFFSS xs && not (headAlike g xs) }
+          -> {xs : [ValidListDiff c c] | noFFSS xs && not (_headAlike g xs) }
           -> [Hunk c] / [len xs]
       @-}
     go :: Hunk c -> [Diff [c]] -> [Hunk c]
@@ -86,12 +86,12 @@ type ContextSize = Int
 lemmaReverseStuttering :: Hunk c -> ()
 lemmaReverseStuttering _ = ()
 
-{-@ reflect headAlike  @-}
-headAlike :: Hunk c -> Hunk c -> Bool
-headAlike (Both{} : _) (Both{} : _) = True
-headAlike (First{} : _) (First{} : _) = True
-headAlike (Second{} : _) (Second{} : _) = True
-headAlike _ _ = False
+{-@ reflect _headAlike  @-}
+_headAlike :: Hunk c -> Hunk c -> Bool
+_headAlike (Both{} : _) (Both{} : _) = True
+_headAlike (First{} : _) (First{} : _) = True
+_headAlike (Second{} : _) (Second{} : _) = True
+_headAlike _ _ = False
 
 data Numbered a = Numbered Int a deriving Show
 instance Eq a => Eq (Numbered a) where

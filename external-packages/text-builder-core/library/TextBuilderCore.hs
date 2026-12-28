@@ -22,7 +22,7 @@ module TextBuilderCore
     unsafeChars,
     unsafeSeptets,
     unsafeReverseSeptets,
-  unsafeUtf16CodeUnits1, unsafeUtf16CodeUnits2)
+  )
 where
 
 
@@ -213,18 +213,6 @@ unsafeUtf8CodeUnits4 unit1 unit2 unit3 unit4 =
     TextArray.unsafeWrite array (offset + 2) unit3
     TextArray.unsafeWrite array (offset + 3) unit4
     return $ offset + 4
-
--- | Single code-unit UTF-16 character.
-unsafeUtf16CodeUnits1 :: Word16 -> TextBuilder
-{-# INLINE unsafeUtf16CodeUnits1 #-}
-unsafeUtf16CodeUnits1 = unsafeUnicodeCodepoint . fromIntegral
-
--- | Double code-unit UTF-16 character.
-unsafeUtf16CodeUnits2 :: Word16 -> Word16 -> TextBuilder
-{-# INLINE unsafeUtf16CodeUnits2 #-}
-unsafeUtf16CodeUnits2 unit1 unit2 = unsafeUnicodeCodepoint cp
-  where
-    cp = (((fromIntegral unit1 .&. 0x3FF) `shiftL` 10) .|. (fromIntegral unit2 .&. 0x3FF)) + 0x10000
 
 -- * Basic Unsafe Primitives
 

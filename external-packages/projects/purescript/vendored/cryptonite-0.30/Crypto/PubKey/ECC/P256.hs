@@ -43,7 +43,7 @@ module Crypto.PubKey.ECC.P256
     , scalarToBinary
     , scalarFromInteger
     , scalarToInteger
-    , ccryptonite_SECP256r1_p, ccryptonite_SECP256r1_b, ccryptonite_p256_clear, ccryptonite_p256_add_d) where
+    ) where
 
 import Prelude (fromInteger)
 
@@ -371,21 +371,13 @@ allocTempScrubbed n f = ignoreSnd <$> B.allocRet n f
 ------------------------------------------------------------------------
 foreign import ccall "&cryptonite_SECP256r1_n"
     ccryptonite_SECP256r1_n :: Ptr P256Scalar
-foreign import ccall "&cryptonite_SECP256r1_p"
-    ccryptonite_SECP256r1_p :: Ptr P256Scalar
-foreign import ccall "&cryptonite_SECP256r1_b"
-    ccryptonite_SECP256r1_b :: Ptr P256Scalar
 
 foreign import ccall "cryptonite_p256_init"
     ccryptonite_p256_init :: Ptr P256Scalar -> IO ()
 foreign import ccall "cryptonite_p256_is_zero"
     ccryptonite_p256_is_zero :: Ptr P256Scalar -> IO CInt
-foreign import ccall "cryptonite_p256_clear"
-    ccryptonite_p256_clear :: Ptr P256Scalar -> IO ()
 foreign import ccall "cryptonite_p256e_modadd"
     ccryptonite_p256e_modadd :: Ptr P256Scalar -> Ptr P256Scalar -> Ptr P256Scalar -> Ptr P256Scalar -> IO ()
-foreign import ccall "cryptonite_p256_add_d"
-    ccryptonite_p256_add_d :: Ptr P256Scalar -> P256Digit -> Ptr P256Scalar -> IO CInt
 foreign import ccall "cryptonite_p256e_modsub"
     ccryptonite_p256e_modsub :: Ptr P256Scalar -> Ptr P256Scalar -> Ptr P256Scalar -> Ptr P256Scalar -> IO ()
 foreign import ccall "cryptonite_p256_cmp"

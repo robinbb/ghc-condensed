@@ -1,6 +1,6 @@
 
 
-module Reify (tests, withType, argType, resType, paraType, constrArity, t0, t4) where
+module Reify (tests) where
 
 import Prelude (fromInteger, fromRational)
 
@@ -73,26 +73,6 @@ type2val :: TypeVal a -> a
 type2val _ = undefined
 
 
--- | Constrain a type
-withType :: a -> TypeVal a -> a
-withType x _ = x
-
-
--- | The argument type of a function
-argType :: (a -> b) -> TypeVal a
-argType _ = typeVal
-
-
--- | The result type of a function
-resType :: (a -> b) -> TypeVal b
-resType _ = typeVal
-
-
--- | The parameter type of type constructor
-paraType :: t a -> TypeVal a
-paraType _ = typeVal
-
-
 -- Type functions,
 -- i.e., functions mapping types to values
 --
@@ -162,11 +142,6 @@ gmapConstr (o::[r] -> r') f (_::TypeVal a) c
   -- Query subterm types
   query ::  [r]
   query = gmapQ (f . val2type) term
-
-
--- | Compute arity of a given constructor
-constrArity :: GTypeFun (Constr -> Int)
-constrArity t c = glength $ withType (fromConstr c) t
 
 
 -- | Query all immediate subterm types of a given type
@@ -379,11 +354,9 @@ data T4 = T4 T3 T3          deriving (Data) -- sum matters
 
 
 -- Sample type arguments
-t0 = typeVal :: TypeVal Int
 t1 = typeVal :: TypeVal T1
 t2 = typeVal :: TypeVal T2
 t3 = typeVal :: TypeVal T3
-t4 = typeVal :: TypeVal T4
 tCompany  = typeVal :: TypeVal Company
 tPerson   = typeVal :: TypeVal Person
 tEmployee = typeVal :: TypeVal Employee

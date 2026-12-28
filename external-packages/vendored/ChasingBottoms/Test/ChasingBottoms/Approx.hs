@@ -12,7 +12,7 @@
 
 module Test.ChasingBottoms.Approx
   ( Approx(..)
-  , approxGen') where
+  ) where
 
 import Prelude (fromInteger)
 
@@ -22,7 +22,6 @@ import Data.Enum (Enum(pred))
 import Prelude (error)
 
 import Test.ChasingBottoms.Nat
-import Data.Function
 import Data.Generics
 
 {-|
@@ -92,21 +91,3 @@ approxGen n | n == 0    = error "approx 0 = _|_"
 approxAllGen :: Data a => Nat -> a -> a
 approxAllGen n | n == 0    = error "approx 0 = _|_"
                | otherwise = \x -> gmapT (approxAllGen (pred n)) x
-
-------------------------------------------------------------------------
-
--- Behaves exactly like approxGen. (?)
-
-approxGen' :: Data a => Nat -> a -> a
-approxGen' n
-  | n == 0    = error "approx 0 = _|_"
-  | otherwise = \x ->
-     let d = dataTypeOf x
-         n' = pred n
-         fun :: Data p => p -> p
-         fun childTerm = if dataTypeOf childTerm === d then
-                           approxGen' n' childTerm
-                          else
-                           childTerm
-     in gmapT fun x
-    where (===) = (==) `on` dataTypeRep

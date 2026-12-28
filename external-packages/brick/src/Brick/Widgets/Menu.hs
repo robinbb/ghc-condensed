@@ -155,8 +155,7 @@ module Brick.Widgets.Menu
   , menuEntrySelectedAttr
   , menuEntrySelectedDisabledAttr
   , menuEntryKeybindingAttr
-  , menuContentWidthL, menuEntryDefaultRendererL, menuFallbackEventHandlerL
-  , menuTitleL, menuTitleNameL, menuTitleRendererL)
+  )
 where
 
 import Control.Monad ((>>), (>>=))
@@ -183,6 +182,7 @@ import Control.Monad (when)
 
 import Lens.Micro.Platform ((^.), (^?), (.~), (%~), (&), Traversal', ix, each)
 import Lens.Micro.Mtl
+import Lens.Micro.TH (makeLensesFor)
 
 import Data.Char (toLower)
 import qualified Data.Foldable as F
@@ -317,7 +317,13 @@ data MenuEntry s n k =
               -- ^ This menu entry's renderer
               }
 
-suffixLenses ''Menu
+makeLensesFor [ ("menuItems", "menuItemsL")
+              , ("menuIsOpen", "menuIsOpenL")
+              , ("menuRegionNameBuilder", "menuRegionNameBuilderL")
+              , ("menuSelectedIndex", "menuSelectedIndexL")
+              , ("menuEventHandler", "menuEventHandlerL")
+              , ("menuOrientation", "menuOrientationL")
+              ] ''Menu
 
 -- | Set the menu's content orientation, including the orientation of
 -- all of its submenus.

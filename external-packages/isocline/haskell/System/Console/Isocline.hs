@@ -91,6 +91,7 @@ module System.Console.Isocline(
 
       Completion(..),
       completion,
+      completionFull,
       isPrefix,
       completionsFor,
       wordCompleter,
@@ -155,6 +156,7 @@ module System.Console.Isocline(
       HighlightEnv,      
       setDefaultHighlighter,      
       setDefaultFmtHighlighter,
+      highlight,
       
       -- * Low-level Terminal
       termInit, 
@@ -167,11 +169,12 @@ module System.Console.Isocline(
       termBgColor,
       termColorAnsi,
       termBgColorAnsi,
+      termStyle,
       termUnderline,
       termReverse,
       termReset      
 
-    , HighlightFun, ic_malloc, CharClassFun, completionFull, ic_highlight, highlight, ic_term_style, termStyle, clong) where
+    ) where
 
 
 import Control.Monad ((>>=), (>>))
@@ -225,16 +228,12 @@ data IcHighlightEnv
 newtype HighlightEnv = HighlightEnv (Ptr IcHighlightEnv)    
 
 type CHighlightFun = Ptr IcHighlightEnv -> CString -> Ptr () -> IO ()
-type HighlightFun  = HighlightEnv -> String -> IO ()
-
-
 
 ----------------------------------------------------------------------------
 -- Basic readline
 ----------------------------------------------------------------------------
 
 foreign import ccall ic_free        :: (Ptr a) -> IO () 
-foreign import ccall ic_malloc      :: CSize -> IO (Ptr a)
 foreign import ccall ic_strdup      :: CString -> IO CString
 foreign import ccall ic_readline    :: CString -> IO CString
 foreign import ccall ic_readline_ex :: CString -> FunPtr CCompleterFun -> (Ptr ()) -> FunPtr CHighlightFun -> (Ptr ()) -> IO CString
@@ -353,7 +352,6 @@ historyAdd entry
 type CCBool = CInt
 
 type CCharClassFun = CString -> CLong -> IO CCBool
-type CharClassFun  = Char -> Bool
 
 foreign import ccall ic_set_default_completer :: FunPtr CCompleterFun -> IO ()
 foreign import ccall "wrapper" ic_make_completer :: CCompleterFun -> IO (FunPtr CCompleterFun)

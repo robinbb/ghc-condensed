@@ -6,7 +6,7 @@
 -- Using this is more efficint than 'RE.Type.Alt':ng individual characters.
 module RERE.CharSet (
     -- * Set of characters
-    CharSet(..),
+    CharSet,
     -- * Construction
     empty,
     universe,
@@ -38,7 +38,7 @@ import qualified Data.IntMap.Strict as IM
 -- | A set of 'Char's.
 --
 -- We use range set, which works great with 'Char'.
-newtype CharSet = CS { unCS :: IM.IntMap Int }
+newtype CharSet = CS { _unCS :: IM.IntMap Int }
   deriving (Eq, Ord)
 
 -- | 

@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP        #-}
 {-# LANGUAGE MagicHash  #-}
 
-module Ext1 (tests, extListQ'') where
+module Ext1 (tests) where
 
 import Prelude (fromInteger)
 
@@ -44,17 +44,6 @@ t1 = foo1 True -- should count as 0
 
 t2 :: Int
 t2 = foo1 [True,True] -- should count as 2
-
-
--- Infeasible extension of a query with a data-polymorphic list case
-extListQ'' :: Data d
-           => (d -> q)
-           -> (forall d'. Data d' => [d'] -> q)
-           -> d -> q
-extListQ'' def _ d =
-  if isList d
-    then undefined -- hard to avoid an ambiguous type
-    else def d
 
 
 -- Test extListQ from Data.Generics.Aliases

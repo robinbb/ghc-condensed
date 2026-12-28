@@ -35,7 +35,7 @@ module ShellCheck.CFG (
     Scope (..),
     buildGraph
     , ShellCheck.CFG.runTests -- STRIP
-    , findEntryNodes, findDominators)
+    )
   where
 
 import Prelude (fromInteger)
@@ -1284,21 +1284,6 @@ inlineSubshells graph = relinkedGraph
             (endIncoming, endNode, endLabel, _) = context graph' end
         in
             subshellToStart `safeUpdate` (endToNexts `safeUpdate` graph')
-
-findEntryNodes :: CFGraph -> [Node]
-findEntryNodes graph = ufold find' [] graph
-  where
-    find' (incoming, node, label, _) list =
-        case label of
-            CFEntryPoint {} | null incoming -> node:list
-            _ -> list
-
-findDominators main graph = asSetMap
-  where
-    inlined = inlineSubshells graph
-    entryNodes = main : findEntryNodes graph
-    asLists = concatMap (dom inlined) entryNodes
-    asSetMap = M.fromList $ map (\(node, list) -> (node, S.fromList list)) asLists
 
 findTerminalNodes :: CFGraph -> [Node]
 findTerminalNodes graph = ufold find' [] graph

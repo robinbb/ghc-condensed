@@ -21,7 +21,7 @@ across a wide range of datatypes. These tests are validated across
 the versions of GHC supported by this package.
 
 -}
-module Main (main, t75Test) where
+module Main (main) where
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
@@ -84,6 +84,7 @@ main =
      recordFamTest
      t46Test
      t73Test
+     t75Test
      t95Test
      fixityLookupTest
      resolvePredSynonymsTest

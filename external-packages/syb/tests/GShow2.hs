@@ -1,6 +1,7 @@
 
-module GShow2 (tests, gshow') where
+module GShow2 (tests) where
 
+import Control.Monad ((>>))
 import Data.List (concat, (++))
 import Data.Function ((.))
 import Data.String (String)
@@ -18,7 +19,9 @@ import Test.Tasty.HUnit
 import Data.Generics
 import CompanyDatatypes
 
-tests = gshow genCom @=? output
+tests = do
+  gshow genCom @=? output
+  gshow' "abc" @=? "((:) ('a') ((:) ('b') ((:) ('c') ([]))))"
 
 {-
 

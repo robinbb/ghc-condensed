@@ -32,7 +32,7 @@ module DBus.Notify
     -- * Capabilities
     , getCapabilities
     , Capability (..)
-    , ClosedReason(..), NotificationEvent(..)) where
+    ) where
 
 import Data.Eq ((==))
 import Data.String (fromString)
@@ -184,9 +184,6 @@ data Category =   Device | DeviceAdded | DeviceError | DeviceRemoved
                 | Presence | PresenceOffline | PresenceOnline
                 | Transfer | TransferComplete | TransferError
     deriving (Eq, Show)
-
-data ClosedReason = Expired | Dismissed | CloseNotificationCalled
-data NotificationEvent = ActionInvoked Action | Closed ClosedReason
 
 -- |A handle on a displayed notification
 -- The notification may not have reached the screen yet, and may already have

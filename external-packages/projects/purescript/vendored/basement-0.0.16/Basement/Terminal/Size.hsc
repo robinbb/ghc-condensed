@@ -1,7 +1,7 @@
 {-# LANGUAGE CApiFFI #-}
 module Basement.Terminal.Size 
     ( getDimensions
-    , Winsize(..)) where
+    ) where
         
 import           Foreign
 import           Foreign.C
@@ -30,8 +30,8 @@ import           Graphics.Win32.Misc (getStdHandle, sTD_OUTPUT_HANDLE, StdHandle
 data Winsize = Winsize
     { ws_row    :: !Word16
     , ws_col    :: !Word16
-    , ws_xpixel :: !Word16
-    , ws_ypixel :: !Word16
+    , _ws_xpixel :: !Word16
+    , _ws_ypixel :: !Word16
     }
 
 instance Storable Winsize where

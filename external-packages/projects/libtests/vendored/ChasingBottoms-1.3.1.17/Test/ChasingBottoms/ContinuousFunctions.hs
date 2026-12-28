@@ -141,7 +141,7 @@ module Test.ChasingBottoms.ContinuousFunctions
   , finiteListOf
   , infiniteListOf
   , listOf
-  , matchFlat, matchTree, makeResult) where
+  ) where
 
 import Test.QuickCheck
   hiding ( (><)
@@ -159,7 +159,6 @@ import Control.Monad.Reader
 import Control.Arrow
 import System.Random
 import Data.Generics
-import qualified Data.List as L
 
 ------------------------------------------------------------------------
 -- Generation of functions
@@ -213,25 +212,6 @@ type MakePM a = a -> PatternMatch
 
 ------------------------------------------------------------------------
 -- Generic MakePM
-
--- These functions provided inspiration for the generic one below.
-
-matchFlat :: CoArbitrary a => MakePM a
-matchFlat a = PatternMatch { apply = coarbitrary a, more = Seq.empty }
-
-data Tree a
-   = Branch (Tree a) (Tree a)
-   | Leaf a
-     deriving (Show, Data)
-
-matchTree :: MakePM a -> MakePM (Tree a)
-matchTree match' t = PatternMatch { apply = toVariant t, more = moreT t }
-  where
-  toVariant (Branch {}) = variant 1
-  toVariant (Leaf {})   = variant 0
-
-  moreT (Branch l r) = fromList [matchTree match' l, matchTree match' r]
-  moreT (Leaf x)     = singleton (match' x)
 
 -- | Generic implementation of 'PatternMatch' construction.
 
@@ -426,37 +406,3 @@ listOf makeResult' = transform $
    oneof' [ finiteListOf makeResult'
           , infiniteListOf makeResult'
           ]
-
-------------------------------------------------------------------------
--- Failed attempt at a generic implementation of MakeResult
-
--- Main problem: Getting the frequencies right. Lists are very short
--- right now.
-
--- Other problem: Int and Float.
-
--- Further remark: We need finite and infinite versions of this
--- function.
-
-makeResult :: forall a. Data a => MakeResult a
-makeResult = transform (frequency' $ (1, return bottom) : others)
-  where
-  others = case dataTypeRep (dataTypeOf (undefined :: a)) of
-             AlgRep constrs' ->
-               map (handle (L.genericLength constrs')) constrs'
-             IntRep         -> [(9, cast' (arbitrary' :: MakeResult Integer))]
-             FloatRep       -> [(9, cast' (arbitrary' :: MakeResult Double))]
-             CharRep        -> nonBottomError "makeResult: CharRep."
-             NoRep          -> nonBottomError "makeResult: NoRep."
-
-  handle noConstrs con =
-    (freq, fromConstrM makeResult con :: MakeResult a)
-    where
-          -- Aim for at most 10% bottoms (on average).
-          freq = 1 `max` ceiling (9 / noConstrs)
-
-  cast' gen = flip fmap gen $ \x -> case cast x of
-    Just x' -> x'
-    Nothing -> nonBottomError $
-                 "makeResult: Cannot handle Int and Float." ++
-                 " Use Integer or Double instead."

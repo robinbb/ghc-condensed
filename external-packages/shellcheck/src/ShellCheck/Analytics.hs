@@ -19,7 +19,7 @@
 -}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE PatternGuards #-}
-module ShellCheck.Analytics (checker, optionalChecks, ShellCheck.Analytics.runTests, checkList, lt, ltt) where
+module ShellCheck.Analytics (checker, optionalChecks, ShellCheck.Analytics.runTests) where
 
 import Prelude (fromInteger)
 import Prelude (error)
@@ -57,7 +57,6 @@ import Data.List
 import Data.Maybe
 import Data.Ord
 import Data.Semigroup
-import Debug.Trace -- STRIP
 import qualified Data.List.NonEmpty as NE
 import qualified Data.Map.Strict as Map
 import qualified Data.Set as S
@@ -100,8 +99,6 @@ mkChecker spec params checks =
         then map snd optionalTreeChecks
         else mapMaybe (\c -> Map.lookup c optionalCheckMap) optionalKeys
 
-
-checkList l t = concatMap (\f -> f t) l
 
 -- Checks that are run on each node in the AST
 runNodeAnalysis f p t = execWriter (doAnalysis (f p) t)
@@ -1066,10 +1063,6 @@ checkStderrRedirect params redir@(T_Redirecting _ [
         warn id' 2069 "To redirect stdout+stderr, 2>&1 must be last (or use '{ cmd > file; } 2>&1' to clarify)."
 
 checkStderrRedirect _ _ = return ()
-
-lt x = trace ("Tracing " ++ show x) x -- STRIP
-ltt t = trace ("Tracing " ++ show t)  -- STRIP
-
 
 prop_checkSingleQuotedVariables  = verify checkSingleQuotedVariables "echo '$foo'"
 prop_checkSingleQuotedVariables2 = verify checkSingleQuotedVariables "echo 'lol$1.jpg'"

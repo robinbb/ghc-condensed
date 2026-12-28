@@ -43,7 +43,8 @@ module Text.Hamlet
     , attrsToHtml
      -- * low-level
     , hamletFromString
-    , ixhamlet, varName, strToExp) where
+    , ixhamlet
+    ) where
 
 import Control.Monad (fail, (>>=))
 
@@ -68,7 +69,7 @@ import Text.Shakespeare.Base
 import Text.Hamlet.Parse
 import Language.Haskell.TH.Syntax hiding (Module)
 import Language.Haskell.TH.Quote
-import Data.Char (isUpper, isDigit)
+import Data.Char (isDigit)
 import Data.Maybe (fromMaybe)
 import Data.Text (Text, pack)
 import qualified Data.Text.Encoding as TE
@@ -500,17 +501,6 @@ xshamletFile = hamletFileWithSettings htmlRules xhtmlHamletSettings
 -- @
 ihamletFile :: FilePath -> Q Exp
 ihamletFile = hamletFileWithSettings ihamletRules defaultHamletSettings
-
-varName :: Scope -> String -> Exp
-varName _ "" = error "Illegal empty varName"
-varName scope v@(_:_) = fromMaybe (strToExp v) $ lookup (Ident v) scope
-
-strToExp :: String -> Exp
-strToExp s@(c:_)
-    | all isDigit s = LitE $ IntegerL $ read s
-    | isUpper c = ConE $ mkName s
-    | otherwise = VarE $ mkName s
-strToExp "" = error "strToExp on empty string"
 
 -- | Checks for truth in the left value in each pair in the first argument. If
 -- a true exists, then the corresponding right action is performed. Only the

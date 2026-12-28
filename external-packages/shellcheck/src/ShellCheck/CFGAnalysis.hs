@@ -61,7 +61,7 @@ module ShellCheck.CFGAnalysis (
     ,variableMayBeDeclaredInteger
     ,variableMayBeAssignedInteger
     ,ShellCheck.CFGAnalysis.runTests -- STRIP
-    , getDataForNode, vmNull, readVariableProperties) where
+    ) where
 
 import Prelude (fromInteger)
 
@@ -180,8 +180,6 @@ variableMayBeDeclaredInteger state var = variableMayHaveState state var CFVPInte
 variableMayBeAssignedInteger state var = do
     value <- M.lookup var $ variablesInScope state
     return $ (numericalStatus $ variableValue value) >= NumericalStatusMaybe
-
-getDataForNode analysis node = M.lookup node $ nodeToData analysis
 
 -- The current state of data flow at a point in the program, potentially as a diff
 data InternalState = InternalState {
@@ -657,10 +655,6 @@ vmEmpty = VersionedMap {
     mapStorage = M.empty
 }
 
--- Map.null for VersionedMaps
-vmNull :: VersionedMap k v -> Bool
-vmNull m = mapVersion m == 0 || (M.null $ mapStorage m)
-
 -- Map.lookup for VersionedMaps
 vmLookup name map' = M.lookup name $ mapStorage map'
 
@@ -757,7 +751,6 @@ undefineVariable ctx name =
     writeVariable ctx name $ unsetVariableState
 
 readVariable ctx name = fst <$> readVariableWithScope ctx name
-readVariableProperties ctx name = fst <$> readVariablePropertiesWithScope ctx name
 
 readGlobal ctx name = lookupStack get dep def ctx name
   where

@@ -12,7 +12,7 @@ There are several ways to let Apache + FastCGI handle your application.
 module Happstack.Server.FastCGI 
     ( module Network.FastCGI
     , serverPartToCGI
-    , toHeaderPair) 
+    ) 
     where
 
 import Control.Monad ((>>))
@@ -146,9 +146,6 @@ replace :: (Eq a) => a -> a -> [a] -> [a]
 replace x y = map (\v -> if v == x then y else v)
 
 httpPrefix = "HTTP_"
-
-toHeaderPair :: String -> String -> HeaderPair
-toHeaderPair k v = HeaderPair (UBS.fromString k) [UBS.fromString v]
 
 cookieWithName :: H.Cookie -> (String, H.Cookie)
 cookieWithName x = (H.cookieName x, x)

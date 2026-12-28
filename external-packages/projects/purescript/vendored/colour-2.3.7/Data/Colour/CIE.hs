@@ -33,8 +33,8 @@ module Data.Colour.CIE
  ,chromaConvert
  ,chromaColour
 
- ,lightness, cieLABView, cieLAB --cieLuv
- , cieLuv, u'v')
+ ,lightness, cieLABView, cieLAB
+ )
 where
 
 import Prelude (fromInteger)
@@ -151,24 +151,7 @@ cieLAB white_ch l a b = cieXYZ (xn*transform fx)
   transform fa | fa > delta = fa^3
                | otherwise = (fa - 16/116)*3*delta^2
 
--- |Returns the CIELUV coordinates of a colour, which is a
--- perceptually uniform colour space.
--- If you don't know what white point to use, use
--- 'Data.Colour.CIE.Illuminant.d65'.
-cieLuv :: (Ord a, Floating a) => Chromaticity a -- ^White point
-                              -> Colour a -> (a,a,a)
-cieLuv white_ch c = (l, 13*l*(u'-un'), 13*l*(v'-vn'))
- where
-  white = chromaColour white_ch 1.0
-  (u', v') = u'v' c
-  (un', vn') = u'v' white
-  l = lightness white_ch c
 --------------------------------------------------------------------------
-{- not for export -}
-u'v' :: (Ord a, Floating a) => Colour a -> (a,a)
-u'v' c = (4*x/(x+15*y+3*z), 9*y/(x+15*y+3*z))
- where
-  (x,y,z) = toCIEXYZ c
 
 rgb7092xyz = (rgb2xyz sRGBGamut)
 

@@ -780,20 +780,27 @@ appending `-Wwarn -Wunused-top-binds` with tests
 (`tools/make-wrap-root-utb.rb`, `utb-sites.rb`: 685 sites in 91 files) and
 `tools/scan-corpus-utb.rb` for the modules a pragma or `-w` hid, then the
 edited tree verified under the same harness to zero before the compiler
-changed. The fix by shape: a module with an export list exports the dead
-names on the list's closing line (a type exported abstractly becomes
-`T(..)`), a `(main)` list with many dead names goes, a headerless run test
-loses the dead declaration group, a headerless test with an expected stderr
-underscores it, and a fixture whose point is an unexported name uses it from
-an instance body (the module-system tests, T25901's helpers; an underscored
-binding would do as well, a deriving clause only for a constructor its
-generated code names); `rewrite-utb.rb` (not kept) did the mechanical
-shapes, blind to a header inside a block comment (dsrun006, nucleic2), to an
-`#include`d prelude reported through its includers (hartel's Fast2haskell.hs
-must not be edited) and to a closing line after a CPP branch whose last item
-ends in a comma, where its leading comma makes two (rere's LaTeX.hs, a parse
-error hidden behind blocked rows until 2026-12-13). Tests whose point was
-the warning are compile_fail.
+changed. The fix by shape: a dead definition is deleted, with the imports
+only it used, whether or not its module has an export list; a field nothing
+reads takes an underscore, and an abstract type is never opened for it; an
+export is the fix only where the author plainly forgot (a `@since` on the
+name, exported siblings, a module meant for GHCi), since it silences the
+error, keeps the dead code and widens the interface; and a dead name of a
+test module may be a test its author forgot to run, so it is run where it
+passes. (The rewrite of 2026-12-13 put every dead name on its module's
+export list, in 67 corpus modules; corrected 2026-12-28 with
+`tools/delete-defs.rb`.) In the test roots, a `(main)` list with many dead
+names goes, a headerless run test loses the dead declaration group, a
+headerless test with an expected stderr underscores it, and a fixture whose
+point is an unexported name uses it from an instance body (the module-system
+tests, T25901's helpers; an underscored binding would do as well, a deriving
+clause only for a constructor its generated code names); `rewrite-utb.rb`
+(not kept) did the mechanical shapes, blind to a header inside a block
+comment (dsrun006, nucleic2), to an `#include`d prelude reported through its
+includers (hartel's Fast2haskell.hs must not be edited) and to a closing
+line after a CPP branch whose last item ends in a comma, where its leading
+comma makes two (rere's LaTeX.hs, a parse error hidden behind blocked rows
+until 2026-12-13). Tests whose point was the warning are compile_fail.
 
 The build and the testsuite run then found what the measurement could not: a
 ghci script uses the unexported top-level names of the module it loads, so a

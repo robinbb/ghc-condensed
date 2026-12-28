@@ -1,6 +1,6 @@
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
-module Text.HamletSpec (spec, caseDiffBindNames, caseTrailingSpaces, caseCaseRecord) where
+module Text.HamletSpec (spec) where
 
 import HamletTestTypes (ARecord(..))
 
@@ -72,6 +72,7 @@ spec = do
     it "strings and html" caseStringsAndHtml
     it "nesting" caseNesting
     it "trailing space" caseTrailingSpace
+    it "trailing spaces after a statement" caseTrailingSpaces
     it "currency symbols" caseCurrency
     it "external" caseExternal
     it "parens" caseParens
@@ -82,6 +83,7 @@ spec = do
     it "record pattern" caseRecord
     it "record wildcard pattern #1" caseRecordWildCard
     it "record wildcard pattern #2" caseRecordWildCard1
+    it "record pattern in a case" caseCaseRecord
 
 
 
@@ -1061,12 +1063,6 @@ caseHamlet' = do
 
 instance Show Url where
     show _ = "FIXME remove this instance show Url"
-
-caseDiffBindNames :: Assertion
-caseDiffBindNames = do
-    -- FIXME helper "123123" $(hamletFileReload "test/hamlets/external-debug3.hamlet")
-    error "test has been disabled"
-
 
 caseTrailingSpaces :: Assertion
 caseTrailingSpaces = helper "" [hamlet|

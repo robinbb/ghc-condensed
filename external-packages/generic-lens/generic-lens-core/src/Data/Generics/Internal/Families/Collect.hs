@@ -18,7 +18,7 @@ module Data.Generics.Internal.Families.Collect
   , CollectFieldsOrdered
   , TypeStat (..)
   , type (\\)
-  , type (<&>)) where
+  ) where
 
 import Data.Maybe (Maybe(Just))
 import Data.Ord (Ordering(EQ, GT, LT))
@@ -98,10 +98,6 @@ type family (a :: Count) <|> (b :: Count) :: Count where
   'None <|> b     = b
   a     <|> 'None = a
   _     <|> _     = 'Multiple
-
-type family (a :: Count) <&> (b :: Count) :: Count where
-  a <&> a = a
-  _ <&> _ = 'Multiple
 
 type family CollectFieldsOrdered (r :: Type -> Type) :: [Symbol] where
   CollectFieldsOrdered (l :*: r)

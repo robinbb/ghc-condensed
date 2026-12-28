@@ -4,23 +4,23 @@
 module Text.HTML.TagStream
   ( Token (..)
   , tokenStream
-  , splitAccum, decodeEntities, decodeEntities', yieldWhileText) where
+  ) where
 
 import Control.Monad (fail)
 import Data.String (fromString)
 import Prelude (fromInteger)
 
-import Data.List (reverse, (++))
+import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
-import Data.Function (id, ($), (.))
-import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<=), (>=)))
 import Data.Int (Int)
 import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mempty))
+import Data.Monoid (Monoid(mempty))
 import Text.Show (Show(show))
 import Prelude (Num((-)), error)
 
@@ -32,7 +32,6 @@ import qualified Data.Conduit.List as CL
 import           Data.Attoparsec.Text
 import           Data.Conduit
 import qualified Data.Conduit.Attoparsec as CA
-import           Data.Maybe (fromMaybe, isJust)
 import           Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as L
@@ -235,26 +234,7 @@ tokenStream =
     go (Left e) = error $ "html-conduit: parse error that should never happen occurred! " ++ show e
     go (Right (_, tokens')) = tokens'
 
-splitAccum :: [Token] -> (Text, [Token])
-splitAccum [] = (mempty, [])
-splitAccum (reverse -> (Incomplete s : xs)) = (s, reverse xs)
-splitAccum tokens' = (mempty, tokens')
-
 -- Entities
-
--- | A conduit to decode entities from a stream of tokens into a new stream of tokens.
-decodeEntities :: Monad m => ConduitT Token Token m ()
-decodeEntities =
-    start
-  where
-    start = await >>= maybe (return ()) (\token' -> start' token' >> start)
-    start' (Text t) = (yield t >> yieldWhileText) .| decodeEntities' .| CL.mapMaybe go
-    start' (TagOpen name attrs' bool) = yield (TagOpen name (Map.map decodeString attrs') bool)
-    start' token' = yield token'
-
-    go t
-        | t == ""   = Nothing
-        | otherwise = Just (Text t)
 
 -- | Decode entities in a complete string.
 decodeString :: Text -> Text
@@ -263,28 +243,6 @@ decodeString input =
     (value', remainder)
       | value' /= mempty -> value' <> decodeString remainder
       | otherwise -> input
-
-decodeEntities' :: Monad m => ConduitT Text Text m ()
-decodeEntities' =
-    loop id
-  where
-    loop accum = do
-        mchunk <- await
-        let chunk = accum $ fromMaybe mempty mchunk
-            (newStr, remainder) = makeEntityDecoder chunk
-        yield newStr
-        if isJust mchunk
-            then loop (mappend remainder)
-            else yield remainder
-
--- | Yield contiguous text tokens as strings.
-yieldWhileText :: Monad m => ConduitT Token Text m ()
-yieldWhileText =
-    loop
-  where
-    loop = await >>= maybe (return ()) go
-    go (Text t) = yield t >> loop
-    go token' = leftover token'
 
 -- | Decode the entities in a string type with a decoder.
 makeEntityDecoder :: Text -> (Text, Text)

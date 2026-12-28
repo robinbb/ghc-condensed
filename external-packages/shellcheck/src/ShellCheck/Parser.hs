@@ -19,7 +19,7 @@
 -}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE MultiWayIf #-}
-module ShellCheck.Parser (parseScript, runTests, getLastId, getParseNotes, parseNoteAtWithEnd, readSingleQuotedLiteral, readTermOrNone, g_DLESS, g_DLESSDASH, g_OPERATOR, ifParse, debugParse, debugParseScript, compareNotes, sortNotes) where
+module ShellCheck.Parser (parseScript, runTests) where
 
 import ShellCheck.AST
 import ShellCheck.ASTLib hiding (runTests)
@@ -32,7 +32,7 @@ import Control.Monad.Identity
 import Control.Monad.Trans
 import Data.Char
 import Data.Functor
-import Data.List (isPrefixOf, isInfixOf, isSuffixOf, partition, sortBy, nub, find)
+import Data.List (isPrefixOf, isInfixOf, isSuffixOf, partition, nub, find)
 import Data.Maybe
 import Prelude hiding (readList)
 import Text.Parsec hiding (runParser, (<?>))
@@ -173,8 +173,6 @@ initialUserState = UserState {
 
 codeForParseNote (ParseNote _ _ _ code _) = code
 
-getLastId = lastId <$> getState
-
 getNextIdBetween startPos endPos = do
     state <- getState
     let newId = incId (lastId state)
@@ -247,7 +245,6 @@ popPendingHereDocs = do
     return . reverse $ pendingHereDocs state
 
 getMap = positionMap <$> getState
-getParseNotes = parseNotes <$> getState
 
 addParseNote n = do
     irrelevant <- shouldIgnoreCode (codeForParseNote n)
@@ -386,8 +383,6 @@ parseNoteAt pos c l a = addParseNote $ ParseNote pos pos c l a
 parseNoteAtId id' c l a = do
     (start, end) <- getSpanForId id'
     addParseNote $ ParseNote start end c l a
-
-parseNoteAtWithEnd start end c l a = addParseNote $ ParseNote start end c l a
 
 --------- Convenient combinators
 thenSkip main follow = main <* optional follow
@@ -1249,12 +1244,6 @@ readSingleQuoted = called "single quoted string" $ do
 
     id' <- endSpan start
     return (T_SingleQuoted id' string'')
-
-readSingleQuotedLiteral = do
-    void singleQuote
-    strs <- many1 readSingleQuotedPart
-    void singleQuote
-    return $ concat strs
 
 readSingleQuotedPart =
     readSingleEscaped
@@ -2339,12 +2328,6 @@ readAndOr = do
                 then andOr
                 else T_Annotation aid annotations andOr
 
-readTermOrNone = do
-    void allspacing
-    readTerm <|> do
-        eof
-        return []
-
 prop_readTerm = isOk readTerm "time ( foo; bar; )"
 readTerm = do
     void allspacing
@@ -3124,14 +3107,11 @@ anycaseString =
 g_AND_IF = tryToken "&&" T_AND_IF
 g_OR_IF = tryToken "||" T_OR_IF
 g_DSEMI = tryToken ";;" T_DSEMI
-g_DLESS = tryToken "<<" T_DLESS
 g_DGREAT = tryToken ">>" T_DGREAT
 g_LESSAND = tryToken "<&" T_LESSAND
 g_GREATAND = tryToken ">&" T_GREATAND
 g_LESSGREAT = tryToken "<>" T_LESSGREAT
-g_DLESSDASH = tryToken "<<-" T_DLESSDASH
 g_CLOBBER = tryToken ">|" T_CLOBBER
-g_OPERATOR = g_AND_IF <|> g_OR_IF <|> g_DSEMI <|> g_DLESSDASH <|> g_DLESS <|> g_DGREAT <|> g_LESSAND <|> g_GREATAND <|> g_LESSGREAT
 
 g_If = tryWordToken "if" T_If
 g_Then = tryWordToken "then" T_Then
@@ -3174,9 +3154,6 @@ keywordSeparator =
     eof <|> void (try allspacingOrFail) <|> void (oneOf ";()[<>&|")
 
 readKeyword = choice [ g_Then, g_Else, g_Elif, g_Fi, g_Do, g_Done, g_Esac, g_Rbrace, g_Rparen, g_DSEMI ]
-
-ifParse p t f =
-    (lookAhead (try p) >> t) <|> f
 
 prop_readShebang1 = isOk readShebang "#!/bin/sh\n"
 prop_readShebang2 = isWarning readShebang "!# /bin/sh\n"
@@ -3410,35 +3387,6 @@ readScriptFile sourced = do
 
 readScript = readScriptFile False
 
--- Interactively run a specific parser in ghci:
--- debugParse readSimpleCommand "echo 'hello world'"
-debugParse p string'' = runIdentity $ do
-    (res, _) <- runParser testEnvironment p "-" string''
-    return res
-
--- Interactively run the complete parser in ghci:
--- debugParseScript "#!/bin/bash\necho 'Hello World'\n"
-debugParseScript string'' =
-    result {
-        -- Remove the noisiest parts
-        prTokenPositions = Map.fromList [
-            (Id 0, (newPosition {
-                posFile = "removed for clarity",
-                posLine = -1,
-                posColumn = -1
-            }, newPosition {
-                posFile = "removed for clarity",
-                posLine = -1,
-                posColumn = -1
-            }))]
-    }
-  where
-    result = runIdentity $
-        parseScript (mockedSystemInterface []) $ newParseSpec {
-            psFilename = "debug",
-            psScript = string''
-        }
-
 testEnvironment =
     Environment {
         systemInterface = (mockedSystemInterface []),
@@ -3474,10 +3422,6 @@ parseWithNotes parser = do
     item <- parser
     state <- getState
     return (item, state)
-
-compareNotes (ParseNote pos1 pos1' level1 _ _) (ParseNote pos2 pos2' level2 _ _) = compare (pos1, pos1', level1) (pos2, pos2', level2)
-sortNotes = sortBy compareNotes
-
 
 makeErrorFor parsecError =
     ParseNote pos pos ErrorC 1072 $

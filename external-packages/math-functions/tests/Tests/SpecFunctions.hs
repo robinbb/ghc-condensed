@@ -3,8 +3,7 @@
 {-# LANGUAGE ViewPatterns #-}
 -- | Tests for Statistics.Math
 module Tests.SpecFunctions (
-  tests
-  , invIBetaIsInverse) where
+  tests) where
 
 import Prelude (fromRational, negate)
 import Prelude (error)
@@ -194,7 +193,7 @@ tests = testGroup "Special functions"
             x = invIncompleteBeta a b p
         assertBool "Inversion OK" $ incompleteBeta a b x `ulpDistance` p < 4
     -- XXX FIXME DISABLED due to failures
-    -- , testProperty "invIncompleteBeta  = B^-1" $ invIBetaIsInverse
+    -- , testProperty "invIncompleteBeta  = B^-1" $ _invIBetaIsInverse
     ]
   ----------------
   , testGroup "digamma"
@@ -453,8 +452,8 @@ incompleteBetaSymmetry (abs -> p) =
     ib = incompleteBeta p p 0.5
 
 -- invIncompleteBeta is inverse of incompleteBeta
-invIBetaIsInverse :: Double -> Double -> Double -> Property
-invIBetaIsInverse (abs -> p) (abs -> q) (range01 -> x) =
+_invIBetaIsInverse :: Double -> Double -> Double -> Property
+_invIBetaIsInverse (abs -> p) (abs -> q) (range01 -> x) =
   p > 0 && q > 0  ==> ( counterexample ("p   = " ++ show p )
                       $ counterexample ("q   = " ++ show q )
                       $ counterexample ("x   = " ++ show x )

@@ -11,7 +11,7 @@
 module Database.Persist.TH.CommentSpec
     ( CommentModel (..)
     , spec
-    , pass, asIO) where
+    ) where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
@@ -21,13 +21,11 @@ import Prelude (error)
 import Data.List (map)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True))
-import Data.Function (id, ($))
-import Control.Applicative (Applicative(pure))
+import Data.Function (($))
 import Data.Eq (Eq)
 import Data.String (String)
 import Data.Monoid (Monoid(mconcat))
 import Text.Show (Show)
-import System.IO (IO)
 
 import TemplateTestImports
 
@@ -47,12 +45,6 @@ CommentModel
     deriving Eq Show
 
 |]
-
-pass :: IO ()
-pass = pure ()
-
-asIO :: IO a -> IO a
-asIO = id
 
 spec :: Spec
 spec = describe "CommentSpec" $ do

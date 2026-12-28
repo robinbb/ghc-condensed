@@ -63,10 +63,10 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the -Wno-x-partial flags go with the category.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 3 dead definitions of tests/UnitTests.hs
-    join the export list; the -Wno-unused-top-binds pragma or flag of
-    tests/UnitTests.hs goes; the copies under projects/*/vendored/ carry the
-    same edit.
+    error in this compiler, so the three tests of tests/UnitTests.hs that
+    ran nowhere run now, bigNaturalKeyDecoding with the message the library
+    gives; the -Wno-unused-top-binds pragma or flag of tests/UnitTests.hs
+    goes; the copies under projects/*/vendored/ carry the same edit.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     5 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
@@ -445,11 +445,9 @@ packages:
     ContinuousFunctions writes the pattern variables nothing uses as
     wildcards; the libtests copy carries the same edit
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 6 dead definitions of
-    Test/ChasingBottoms/Approx.hs, Test/ChasingBottoms/ApproxShow.hs,
-    Test/ChasingBottoms/ContinuousFunctions.hs,
-    Test/ChasingBottoms/TimeOut.hs join the export lists; the copies under
-    projects/*/vendored/ carry the same edit.
+    error in this compiler, so the dead definitions of Approx, ApproxShow,
+    ContinuousFunctions and TimeOut go, with the comments about them; the
+    copies under projects/*/vendored/ carry the same edit.
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 2 such statements in 2 modules discard the result
     explicitly, 2 bound to a wildcard (_ <- e), the imports adjusted; the
@@ -525,8 +523,8 @@ packages:
     Data/Colour/RGBSpace.hs get an error alternative; the cabal, libtests,
     PureScript copies carry the same edit
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 2 dead definitions of Data/Colour/CIE.hs
-    join the export list; the copies under projects/*/vendored/ carry the
+    error in this compiler, so the dead cieLuv and u'v' of
+    Data/Colour/CIE.hs go; the copies under projects/*/vendored/ carry the
     same edit.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 8 modules rename their inner bindings; the cabal, libtests,
@@ -644,8 +642,9 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     Diff writes the pattern variables nothing uses as wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    src/Data/Algorithm/DiffContext.hs joins the export list.
+    error in this compiler, so headAlike of
+    src/Data/Algorithm/DiffContext.hs, which only its LiquidHaskell
+    annotations name, is _headAlike.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 2 modules rename their inner bindings; the cabal copy carries the
     same edit.
@@ -942,8 +941,8 @@ packages:
     spaces, since this compiler rejects a prefix or tight infix dot outside
     OverloadedRecordDot
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    src/Data/Generics/Internal/Families/Collect.hs joins the export list.
+    error in this compiler, so the dead type family <&> of
+    src/Data/Generics/Internal/Families/Collect.hs goes.
     Later hunk: an unused type variable of a family instance is an error in
     this compiler, so 7 modules have wildcards for theirs.
 
@@ -1238,10 +1237,10 @@ packages:
     Lex writes the pattern variables nothing uses as wildcards; the cabal
     and libtests copies carry the same edit
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 130 dead definitions of
-    Language/Haskell/Lexer/Lex.hs join the export list; the
-    -Wno-unused-top-binds pragma or flag of haskell-lexer.cabal goes; the
-    copies under projects/*/vendored/ carry the same edit.
+    error in this compiler, so the 130 dead start states of
+    Language/Haskell/Lexer/Lex.hs go; the -Wno-unused-top-binds pragma or
+    flag of haskell-lexer.cabal goes; the copies under projects/*/vendored/
+    carry the same edit.
     Later hunk: a tab character in code is an error in this compiler, so 1
     tab in 1 module is spaces up to the next tab stop, as the lexer read it;
     tabs in comments and strings stay.
@@ -2379,9 +2378,8 @@ packages:
     Parser.y writes the pattern variable its happyError never uses as a
     wildcard; the cabal copy carries the same edit.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of Text/Show/Html.hs
-    joins the export list; the copies under projects/*/vendored/ carry the
-    same edit.
+    error in this compiler, so the dead tallTuple of Text/Show/Html.hs goes;
+    the copies under projects/*/vendored/ carry the same edit.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the cabal copy carries the same
     edit.
@@ -2585,9 +2583,10 @@ packages:
     deliberate exception to the no-modification rule: kind annotations written
     with * are spelt Type, since this compiler no longer reads * as a kind
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    src/Test/QuickCheck/Classes/Eq.hs joins the export list; the copies
-    under projects/*/vendored/ carry the same edit.
+    error in this compiler, so eqNegation of
+    src/Test/QuickCheck/Classes/Eq.hs, the Negation law eqLaws documents and
+    left out, joins eqLaws; the copies under projects/*/vendored/ carry the
+    same edit.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings; the libtests copy carries the
     same edit.
@@ -2986,8 +2985,10 @@ packages:
     the field one template uses, since a hamlet {..} binds every field
     itself.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 6 dead definitions of Text/Hamlet.hs,
-    test/Text/HamletSpec.hs join the export lists.
+    error in this compiler, so the dead varName and strToExp of
+    Text/Hamlet.hs go and its ixhamlet (@since 2.0.10) is exported; in
+    test/Text/HamletSpec.hs two cases that ran nowhere run now and the
+    disabled caseDiffBindNames goes.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
@@ -3059,11 +3060,9 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     16 modules write the pattern variables nothing uses as wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 43 dead definitions of
-    src/ShellCheck/Analytics.hs, src/ShellCheck/CFG.hs,
-    src/ShellCheck/CFGAnalysis.hs, src/ShellCheck/Debug.hs,
-    src/ShellCheck/Formatter/Diff.hs, src/ShellCheck/Parser.hs join the
-    export lists; the dead definition getOptions of shellcheck.hs goes.
+    error in this compiler, so the dead definitions of Analytics, CFG,
+    CFGAnalysis, Formatter/Diff and Parser go, and Debug, a module for GHCi,
+    exports its own; the dead definition getOptions of shellcheck.hs goes.
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 278 such statements in 8 modules discard the result
     explicitly, 264 under void, 14 with the underscore form of their
@@ -3202,10 +3201,11 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     5 modules write the pattern variables nothing uses as wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 47 dead definitions of tests/Encode.hs,
-    tests/Ext.hs, tests/Ext1.hs, tests/GRead2.hs, tests/GShow2.hs,
-    tests/Labels.hs, tests/Newtype.hs, tests/Polymatch.hs, tests/Reify.hs
-    join the export lists.
+    error in this compiler, so the dead definitions of tests/Ext1.hs and
+    tests/Reify.hs go, tests/GShow2.hs tests its gshow', and
+    tests/Encode.hs, tests/Ext.hs, tests/GRead2.hs, tests/Labels.hs,
+    tests/Newtype.hs and tests/Polymatch.hs, which show that their
+    definitions typecheck, export them.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     19 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the libtests, purescript
@@ -3479,8 +3479,8 @@ packages:
     Datatype writes the pattern variables nothing uses as wildcards; the
     cabal, libtests and purescript copies carry the same edit
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of test/Main.hs joins
-    the export list.
+    error in this compiler, so t75Test of test/Main.hs, which ran nowhere,
+    runs now.
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 5 such statements in 1 module discard the result
     explicitly, 5 bound to a wildcard (_ <- e), the imports adjusted.
@@ -3714,9 +3714,9 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports; the test-suite 'typed-process-test' loses process, text, transformers, unliftio-core, which no module of it imports; the test-suite 'typed-process-test-single-threaded' loses process, text, transformers, unliftio-core, which no module of it imports; the cabal, libtests, PureScript copies carry the same edit
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    src/System/Process/Typed.hs joins the export list; the copies under
-    projects/*/vendored/ carry the same edit.
+    error in this compiler, so getProcessConfig of
+    src/System/Process/Typed.hs (@since 0.2.12.0) is exported; the copies
+    under projects/*/vendored/ carry the same edit.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests,
@@ -4345,11 +4345,11 @@ packages:
     i its type never mentions; PureScript's 0.0.16 copy carries the same
     edit.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 10 dead definitions of
-    Basement/Sized/UVect.hs, Basement/Sized/Vect.hs,
-    Basement/Terminal/ANSI.hs, Basement/Terminal/Size.hsc,
-    Basement/UTF8/Table.hs join the export lists; the copies under
-    projects/*/vendored/ carry the same edit.
+    error in this compiler, so Sized/UVect.hs and Sized/Vect.hs export the
+    create, read and write that their exported MVect needs, the dead csi0 of
+    Terminal/ANSI.hs and the two dead types of UTF8/Table.hs go, and two
+    fields of Winsize in Terminal/Size.hsc take an underscore; the copies
+    under projects/*/vendored/ carry the same edit.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     22 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
@@ -4442,9 +4442,10 @@ packages:
     uses are written with Data.List.NonEmpty through nonEmpty, the error
     written out, and the flags go with the category.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 2 dead definitions of src/Brick/Forms.hs,
-    src/Brick/Widgets/Menu.hs join the export lists;
-    src/Brick/Widgets/MenuBar.hs exports an abstract type's constructors.
+    error in this compiler, so src/Brick/Forms.hs and
+    src/Brick/Widgets/Menu.hs generate only the lenses they use
+    (makeLensesFor), and src/Brick/Widgets/MenuBar.hs reads its orientation
+    through the field.
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
@@ -4656,9 +4657,10 @@ packages:
     private rere-0.2.0.2 copy's module marked Trustworthy that it infers
     Safe is marked Safe.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 4 dead definitions of src/RERE/LaTeX.hs
-    join the export list; src/RERE/CharSet.hs exports an abstract type's
-    constructors; the copies under projects/*/vendored/ carry the same edit.
+    error in this compiler, so in the private rere-0.2.0.2 copy, the macros
+    of src/RERE/LaTeX.hs that only a CPP branch uses sit under its
+    condition, and the unread field unCS of src/RERE/CharSet.hs is _unCS;
+    the copies under projects/*/vendored/ carry the same edit.
   flags: "-git-rev"
   note: >-
     git-rev off: the fork's Cabal is not a git checkout of its own; the
@@ -5287,8 +5289,8 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     Classes, Modes write the pattern variables nothing uses as wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 6 dead definitions of Crypto/Classes.hs,
-    Crypto/Modes.hs join the export lists.
+    error in this compiler, so the dead definitions of Crypto/Classes.hs and
+    Crypto/Modes.hs go.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     3 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
@@ -5325,8 +5327,8 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    Crypto/Types/PubKey/RSA.hs joins the export list.
+    error in this compiler, so private_e of Crypto/Types/PubKey/RSA.hs,
+    documented like its exported siblings, is exported.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     5 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
@@ -5383,11 +5385,10 @@ packages:
     pattern can fail is an error in this compiler, so the matches of
     Crypto/Cipher/Twofish/Primitive.hs get an error alternative
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 4 dead definitions of
-    Crypto/PubKey/ECC/P256.hs join the export list; the
-    -Wno-unused-top-binds pragma or flag of
-    tests/BlockCipher/CamelliaSpec.hs goes and its four dead test vectors
-    join its export list.
+    error in this compiler, so the four dead foreign imports of
+    Crypto/PubKey/ECC/P256.hs go; the -Wno-unused-top-binds pragma or flag
+    of tests/BlockCipher/CamelliaSpec.hs goes with its four dead test
+    vectors.
     Later hunk: an identity conversion is an error in this compiler, so 2
     modules lose their fromIntegral, realToFrac, toInteger or toRational
     calls at one type.
@@ -5601,10 +5602,10 @@ packages:
     and the flags go with the category (also its copies under
     projects/*/vendored/).
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 4 dead definitions of
-    Crypto/PubKey/ECC/P256.hs join the export list; the
-    -Wno-unused-top-binds pragma or flag of tests/KAT_Camellia.hs goes; the
-    copies under projects/*/vendored/ carry the same edit.
+    error in this compiler, so the four dead foreign imports of
+    Crypto/PubKey/ECC/P256.hs go; the -Wno-unused-top-binds pragma or flag
+    of tests/KAT_Camellia.hs goes; the copies under projects/*/vendored/
+    carry the same edit.
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type; the purescript copy carries the same edit.
@@ -6248,8 +6249,8 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     FastCGI writes the pattern variables nothing uses as wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    src/Happstack/Server/FastCGI.hs joins the export list.
+    error in this compiler, so the dead toHeaderPair of
+    src/Happstack/Server/FastCGI.hs goes.
     Later hunk: a tab character in code is an error in this compiler, so 1
     tab in 1 module is spaces up to the next tab stop, as the lexer read it;
     tabs in comments and strings stay.
@@ -6443,8 +6444,8 @@ packages:
     written out, and the -Wno-x-partial flags go with the category.
     Later hunk: an unexported top-level definition that nothing uses is an
     error in this compiler, so the -Wno-unused-top-binds pragma or flag of
-    Hledger/Cli/Commands/Setup.hs goes and its 14 dead version helpers join
-    its export list.
+    Hledger/Cli/Commands/Setup.hs goes and its 14 dead version helpers go,
+    with the http-client and http-types dependencies one alone used.
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 8 such statements in 3 modules discard the result
     explicitly, 2 under void, 5 bound to a wildcard (_ <- e), 1 with the
@@ -6932,8 +6933,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses transformers, which no module of it imports
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 4 dead definitions of
-    src/Text/HTML/TagStream.hs join the export list.
+    error in this compiler, so the dead decoding helpers of
+    src/Text/HTML/TagStream.hs go.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
 
@@ -7180,8 +7181,9 @@ packages:
     an unused pattern variable is an error in this compiler, so Isocline
     writes the pattern variables nothing uses as wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 9 dead definitions of
-    haskell/System/Console/Isocline.hs join the export list.
+    error in this compiler, so haskell/System/Console/Isocline.hs exports
+    highlight, termStyle and completionFull, documented like their exported
+    siblings, and its dead HighlightFun, CharClassFun and ic_malloc go.
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 3 such statements in 1 module discard the result
     explicitly, 3 bound to a wildcard (_ <- e), the imports adjusted.
@@ -7238,8 +7240,9 @@ packages:
     Later hunk: an unused pattern variable is an error in this compiler, so
     Base, TypeCheck write the pattern variables nothing uses as wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    Language/Javascript/JMacro/Types.hs joins the export list.
+    error in this compiler, so parseConstrainedType of
+    Language/Javascript/JMacro/Types.hs is exported beside its sibling
+    parseType.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used).
@@ -7455,8 +7458,9 @@ packages:
     alternative; the cabal, libtests copies carry the same edit.
     Later hunk: an unused package is an error in this compiler, so the test-suite 'math-function-tests' loses deepseq, erf, primitive, vector-th-unbox, which no module of it imports
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    tests/Tests/SpecFunctions.hs joins the export list.
+    error in this compiler, so invIBetaIsInverse of
+    tests/Tests/SpecFunctions.hs, a property its author disabled as failing,
+    is _invIBetaIsInverse.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     2 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests copies
@@ -7488,9 +7492,9 @@ packages:
     through nonEmpty, the error written out, and the flags go with the
     category (also its copies under projects/*/vendored/).
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    Data/Memory/Internal/CompatPrim64.hs joins the export list; the copies
-    under projects/*/vendored/ carry the same edit.
+    error in this compiler, so the dead OutBool of
+    Data/Memory/Internal/CompatPrim64.hs goes; the copies under
+    projects/*/vendored/ carry the same edit.
     Later hunk: a derived Typeable instance is an error in this compiler, so
     4 modules lose the Typeable of their deriving clauses and standalone
     declarations (and the import it alone used); the purescript copy carries
@@ -7632,9 +7636,10 @@ packages:
     ProgressTrackertest writes the pattern variables nothing uses as
     wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 4 dead definitions of
-    testsrc/Globtest.hs, testsrc/Listtest.hs, testsrc/Timetest.hs join the
-    export lists.
+    error in this compiler, so the merge properties of testsrc/Listtest.hs,
+    commented out for want of QuickCheck, run over all pairs of short lists,
+    the dead mf of testsrc/Globtest.hs goes, and so does test_ct2e of
+    testsrc/Timetest.hs, a test bound to one time zone that ran nowhere.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 8 modules rename their inner bindings.
     Later hunk: a minus sign before an operand and after a space is a
@@ -8203,9 +8208,11 @@ packages:
     tabulateEntityApply with a wildcard for a sum entity, whose body is an
     error.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 4 dead definitions of
-    Database/Persist/SqlBackend/SqlPoolHooks.hs,
-    test/Database/Persist/TH/CommentSpec.hs join the export lists; the
+    error in this compiler, so Database/Persist/SqlBackend/SqlPoolHooks.hs
+    exports modifyRunOnException and setRunOnException, which its author
+    forgot beside their siblings, Database/Persist/Compatible/Types.hs
+    exports the constructor of its data family instance, and the dead
+    helpers of test/Database/Persist/TH/CommentSpec.hs go; the
     -Wno-unused-top-binds pragma or flag of
     Database/Persist/Compatible/Types.hs goes.
     Later hunk: a record wildcard none of whose variables is used is an
@@ -8890,9 +8897,9 @@ packages:
     PureScript copy carries the same edit.
     Later hunk: an unused package is an error in this compiler, so the library loses async, which no module of it imports; the PureScript copy carries the same edit
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    Data/Streaming/Text.hs joins the export list; the copies under
-    projects/*/vendored/ carry the same edit.
+    error in this compiler, so the dead foreign import of
+    Data/Streaming/Text.hs goes; the copies under projects/*/vendored/ carry
+    the same edit.
     Later hunk: a do statement that discards a value is an error in this
     compiler, so 4 such statements in 2 modules discard the result
     explicitly, 4 bound to a wildcard (_ <- e), the imports adjusted; the
@@ -9074,8 +9081,7 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: an unexported
     top-level definition that nothing uses is an error in this compiler, so
-    the 2 dead definitions of library/TextBuilderCore.hs join the export
-    list.
+    the 2 dead unsafeUtf16CodeUnits of library/TextBuilderCore.hs go.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 1 module renames its inner bindings.
 
@@ -9126,8 +9132,8 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so src/Data/Text/Zipper.hs exports an abstract
-    type's constructors.
+    error in this compiler, so the field lines_ of TextZipper, which nothing
+    reads, is _lines_.
 
 - name: th-lift-instances
   version: 0.1.20
@@ -9509,8 +9515,8 @@ packages:
     Intro, Optimal write the pattern variables nothing uses as wildcards;
     the cabal, libtests and purescript copies carry the same edit
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    tests/properties/Tests.hs joins the export list.
+    error in this compiler, so the dead BoundAlgo types of
+    tests/properties/Tests.hs go.
     Later hunk: a binding that shadows another is an error in this compiler,
     so 6 modules rename their inner bindings; the cabal, libtests,
     purescript copies carry the same edit.
@@ -10381,8 +10387,8 @@ packages:
     written with Data.List.NonEmpty through nonEmpty, the error written out,
     and the flags go with the category.
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 2 dead definitions of DBus/Notify.hs join
-    the export list.
+    error in this compiler, so the dead ClosedReason and NotificationEvent
+    of DBus/Notify.hs go.
     Later hunk: a tab character in code is an error in this compiler, so 3
     tabs in 1 module are spaces up to the next tab stop, as the lexer read
     them; tabs in comments and strings stay.
@@ -10694,10 +10700,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses containers, unordered-containers, which no module of it imports
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 1 dead definition of
-    Database/Persist/Sqlite.hs joins the export list; the
-    -Wno-unused-top-binds pragma or flag of
-    test/Database/Persist/Sqlite/CompositeSpec.hs, test/main.hs goes.
+    error in this compiler, so Database/Persist/Sqlite.hs exports the
+    constructor of its data family instance; the -Wno-unused-top-binds
+    pragma or flag of test/Database/Persist/Sqlite/CompositeSpec.hs,
+    test/main.hs goes.
     Later hunk: an identity conversion is an error in this compiler, so 1
     module loses its fromIntegral, realToFrac, toInteger or toRational calls
     at one type.
@@ -10825,8 +10831,8 @@ packages:
     data-ordlist-0.4.7.0 copy in Ordered write the pattern variables nothing
     uses as wildcards
     Later hunk: an unexported top-level definition that nothing uses is an
-    error in this compiler, so the 2 dead definitions of
-    Text/PrettyPrint/Boxes.hs join the export list.
+    error in this compiler, so the unread fields of Para and ParaContent in
+    Text/PrettyPrint/Boxes.hs of the boxes copy take an underscore.
     Later hunk: the cabal file loses -Wno-unused-do-bind, a flag this
     compiler lacks.
     Later hunk: the `pattern` namespace specifier of an import or export

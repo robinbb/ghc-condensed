@@ -11,7 +11,7 @@
 --
 -- Implementations using 'T.Text' and 'String' are provided.
 module Data.Text.Zipper
-    ( TextZipper(..)
+    ( TextZipper
 
     -- * Construction and extraction
     , mkZipper
@@ -93,7 +93,7 @@ data TextZipper a =
        , last_ :: a -> Char
        , init_ :: a -> a
        , null_ :: a -> Bool
-       , lines_ :: a -> [a]
+       , _lines_ :: a -> [a]
        , toList_ :: a -> [Char]
        , lineLimit :: Maybe Int
        }

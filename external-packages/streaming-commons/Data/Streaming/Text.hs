@@ -43,7 +43,7 @@ module Data.Streaming.Text
 
     -- * Type
     , DecodeResult (..)
-    , c_decode_utf8_with_state) where
+    ) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
@@ -58,7 +58,6 @@ import Data.Int (Int)
 import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
-import System.IO (IO)
 import Prelude (Integral(div), Num((*), (+)), fromIntegral, ($!))
 
 import           Control.Monad.ST                  (ST, runST)
@@ -75,10 +74,7 @@ import qualified Data.Text.Internal.Encoding.Utf8  as U8
 import           Data.Text.Internal.Unsafe.Char    (unsafeWrite, unsafeChr32,
                                                     unsafeChr8)
 import           Data.Word                         (Word32, Word8)
-import           Foreign.C.Types                   (CSize (..))
-import           Foreign.Ptr                       (Ptr)
 import           Foreign.Storable                  (Storable)
-import           GHC.Base                          (MutableByteArray#)
 
 import           Control.Exception                 (try, evaluate)
 import qualified Data.Text.Encoding                as TE
@@ -110,11 +106,6 @@ getText j marr = do
 {-# INLINE getText #-}
 
 #include "text_cbits.h"
-
-foreign import ccall unsafe "_hs_streaming_commons_decode_utf8_state" c_decode_utf8_with_state
-    :: MutableByteArray# s -> Ptr CSize
-    -> Ptr (Ptr Word8) -> Ptr Word8
-    -> Ptr CodePoint -> Ptr DecoderState -> IO (Ptr Word8)
 
 newtype CodePoint = CodePoint Word32 deriving (Eq, Show, Num, Storable)
 newtype DecoderState = DecoderState Word32 deriving (Eq, Show, Num, Storable)
