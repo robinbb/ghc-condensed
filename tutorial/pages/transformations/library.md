@@ -178,6 +178,83 @@ main :: IO ()
 main = print (lastOr 0 [7, 8])
 ```
 
+### Several of the functions on one list
+
+Code that takes a delimited text apart often tests `head`, then drops both
+ends with `init (tail w)`. A pattern does the work of `head` and `tail`
+together, and only `init`, which looks at the far end, needs `NE.init`.
+
+```{.haskell example=unquote variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
+module Main (main) where
+
+import Control.Exception (ErrorCall, displayException, handle)
+import Prelude
+  ( Either (Left, Right), IO, String, head, init, mapM_, putStr, putStrLn
+  , tail, (==), (>>)
+  )
+
+unquote :: String -> Either String String
+unquote w =
+  if head w == '"' then Right (init (tail w)) else Left "not a string"
+
+report :: String -> IO ()
+report w =
+  handle (\e -> putStrLn (displayException (e :: ErrorCall)))
+    (case unquote w of
+      Left message -> putStrLn message
+      Right text -> do
+        putStr "a string: "
+        putStrLn text)
+
+main :: IO ()
+main = mapM_ report ["\"abc\"", "abc", "", "\""]
+```
+
+```{.haskell example=unquote variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Control.Exception (ErrorCall, displayException, handle)
+import qualified Data.List.NonEmpty as NE
+import Prelude
+  ( Either (Left, Right), IO, String, error, mapM_, maybe, putStr, putStrLn
+  , (>>)
+  )
+
+unquote :: String -> Either String String
+unquote w = case w of
+  '"' : rest ->
+    Right
+      (maybe (error "Prelude.init: empty list") NE.init (NE.nonEmpty rest))
+  _ : _ -> Left "not a string"
+  [] -> error "Prelude.head: empty list"
+
+report :: String -> IO ()
+report w =
+  handle (\e -> putStrLn (displayException (e :: ErrorCall)))
+    (case unquote w of
+      Left message -> putStrLn message
+      Right text -> do
+        putStr "a string: "
+        putStrLn text)
+
+main :: IO ()
+main = mapM_ report ["\"abc\"", "abc", "", "\""]
+```
+
+Two inputs decide whether such a rewrite keeps what the program did:
+
+- **The empty list.** `head w` failed on it, so it has an alternative of
+  its own. A single `_ -> Left "not a string"` for both remaining cases
+  also compiles, but it turns that failure into an ordinary `Left`, and no
+  compiler reports the difference. Merge the two alternatives only where
+  the list cannot be empty, as when it comes from a lexer that never
+  returns an empty token.
+- **The list with one element**, here a lone quotation mark. `tail` gives
+  an empty list and `init` fails on it, but only when something uses the
+  text: `unquote` itself returns a `Right`. The rewrite keeps this,
+  because its `error` call is inside the `Right`. A `case` on
+  `NE.nonEmpty rest` outside the `Right` would fail earlier.
+
 ### `drop 1` for `tail`
 
 `drop 1` is total: on an empty list it returns the empty list, where
