@@ -5,8 +5,7 @@ module Data.Time.Calendar.Types where
 import Data.Eq ((==))
 import Prelude (fromInteger)
 
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Ord (Ord((<=), (>)))
+import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import Prelude (Integer, Num((-)))
 
@@ -15,21 +14,25 @@ type Year = Integer
 
 -- | Also known as Anno Domini.
 pattern CommonEra :: Integer -> Year
-pattern CommonEra n <-
-    ((\y -> if y > 0 then Just y else Nothing) -> Just n)
+pattern CommonEra n <- (yearInEra -> InCommonEra n)
     where
         CommonEra n = n
 
 -- | Also known as Before Christ.
 -- Note that Year 1 = 1 CE, and the previous Year 0 = 1 BCE.
--- 'CommonEra' and 'BeforeCommonEra' form a @COMPLETE@ set.
+-- 'CommonEra' and 'BeforeCommonEra' together match every year.
 pattern BeforeCommonEra :: Integer -> Year
-pattern BeforeCommonEra n <-
-    ((\y -> if y <= 0 then Just (1 - y) else Nothing) -> Just n)
+pattern BeforeCommonEra n <- (yearInEra -> InBeforeCommonEra n)
     where
         BeforeCommonEra n = 1 - n
 
-{-# COMPLETE CommonEra, BeforeCommonEra #-}
+-- | A year as numbered within its era.
+data YearInEra = InCommonEra Integer | InBeforeCommonEra Integer
+
+-- | Both era patterns view through this one function, so the pattern-match
+-- checker proves that they cover the type, without a COMPLETE pragma.
+yearInEra :: Year -> YearInEra
+yearInEra y = if y > 0 then InCommonEra y else InBeforeCommonEra (1 - y)
 
 -- | Month of year, in range 1 (January) to 12 (December). Since it is an
 -- 'Int', a match on the twelve month patterns needs a final alternative

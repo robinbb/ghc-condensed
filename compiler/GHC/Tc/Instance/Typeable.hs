@@ -549,7 +549,7 @@ data TypeableStuff
             , kindRepAppDataCon      :: DataCon
             , kindRepFunDataCon      :: DataCon
             , kindRepTypeDataCon     :: DataCon
-            , kindRepTypeLitSDataCon :: DataCon
+            , kindRepLitDataCon      :: DataCon
             , typeLitSymbolDataCon   :: DataCon
             , typeLitCharDataCon     :: DataCon
             , typeLitNatDataCon      :: DataCon
@@ -565,7 +565,7 @@ collect_stuff = do
     kindRepAppDataCon      <- tcLookupKnownOccDataCon kindRepAppDataConOcc
     kindRepFunDataCon      <- tcLookupKnownOccDataCon kindRepFunDataConOcc
     kindRepTypeDataCon     <- tcLookupKnownOccDataCon kindRepTypeDataConOcc
-    kindRepTypeLitSDataCon <- tcLookupKnownOccDataCon kindRepTypeLitSDataConOcc
+    kindRepLitDataCon      <- tcLookupKnownOccDataCon kindRepLitDataConOcc
     typeLitSymbolDataCon   <- tcLookupKnownOccDataCon typeLitSymbolDataConOcc
     typeLitNatDataCon      <- tcLookupKnownOccDataCon typeLitNatDataConOcc
     typeLitCharDataCon     <- tcLookupKnownOccDataCon typeLitCharDataConOcc
@@ -781,19 +781,19 @@ mkKindRepRhs stuff@(Stuff {..}) in_scope = new_kind_rep_shortcut
                     `nlHsApp` rep1 `nlHsApp` rep2
 
     new_kind_rep (LitTy (NumTyLit n))
-      = return $ nlHsDataCon kindRepTypeLitSDataCon
+      = return $ nlHsDataCon kindRepLitDataCon
                  `nlHsApp` nlHsDataCon typeLitNatDataCon
-                 `nlHsApp` nlHsLit (mkHsStringPrimLit $ mkFastString $ show n)
+                 `nlHsApp` trNameLit (mkFastString $ show n)
 
     new_kind_rep (LitTy (StrTyLit s))
-      = return $ nlHsDataCon kindRepTypeLitSDataCon
+      = return $ nlHsDataCon kindRepLitDataCon
                  `nlHsApp` nlHsDataCon typeLitSymbolDataCon
-                 `nlHsApp` nlHsLit (mkHsStringPrimLit $ mkFastString $ show s)
+                 `nlHsApp` trNameLit (mkFastString $ show s)
 
     new_kind_rep (LitTy (CharTyLit c))
-      = return $ nlHsDataCon kindRepTypeLitSDataCon
+      = return $ nlHsDataCon kindRepLitDataCon
                  `nlHsApp` nlHsDataCon typeLitCharDataCon
-                 `nlHsApp` nlHsLit (mkHsCharPrimLit c)
+                 `nlHsApp` trNameLit (mkFastString $ show c)
 
     -- See Note [Typeable instances for casted types]
     new_kind_rep (CastTy ty co)

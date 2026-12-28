@@ -887,8 +887,7 @@ data KindRep = KindRepTyConApp TyCon [KindRep]
              | KindRepFun KindRep KindRep   -- The kind k1->k2
              | KindRepType                  -- The kind Type
              | KindRepConstraint            -- The kind Constraint
-             | KindRepTypeLitS TypeLitSort Addr#
-             | KindRepTypeLitD TypeLitSort [Char]
+             | KindRepLit TypeLitSort TrName -- A type literal, as 'show' prints it
 
 data TypeLitSort = TypeLitSymbol
                  | TypeLitNat

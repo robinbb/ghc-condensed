@@ -1,6 +1,7 @@
 # Changelog for [`base` package](http://hackage.haskell.org/package/base)
 
 ## 4.24.0.0 *TBA*
+  * Replace the constructors `KindRepTypeLitS` and `KindRepTypeLitD` of `KindRep` by one, `KindRepLit :: TypeLitSort -> TrName -> KindRep`. The pattern `KindRepTypeLit` is unchanged, and the kind of a type whose kind mentions a character literal now shows the literal instead of garbage.
   * On POSIX systems, open and duplicate files close-on-exec, as on Windows: a program started while a `Handle` from `openFile`, `openTempFile`, `hDuplicate` and their relatives is open no longer inherits its descriptor, unless that is 0, 1 or 2. A program that passes a descriptor to a child by number clears the flag with `setFdOption fd CloseOnExec False` of `unix`. (ghc-condensed)
   * Remove `head`, `tail`, `init` and `last` from `Prelude`, `Data.List`, `GHC.List` and `GHC.OldList`, and with them the `x-partial` warning category, which nothing defines now. Use `Data.List.NonEmpty`: `nonEmpty` gives the `NonEmpty` on which its `head`, `tail`, `init` and `last` are total, and `uncons`, `unsnoc`, `listToMaybe` and `drop 1` cover the other uses. (ghc-condensed)
   * Export `ifThenElse :: Bool -> a -> a -> a` from `Prelude` and `Data.Bool`: this compiler reads every `if c then t else e` as `ifThenElse c t e` with the `ifThenElse` in scope (rebindable syntax is always on), and this is the Prelude meaning. (ghc-condensed)

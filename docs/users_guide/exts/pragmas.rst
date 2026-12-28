@@ -1160,12 +1160,21 @@ result type instead of a pragma.
 
 A set over views is not false, though, when the checker cannot show that
 its members cover their type and they view through different functions, or
-through a function beside a data constructor. ``Data.Text``'s
-``{-# COMPLETE Empty, (:<) #-}`` is such a set, for ``pattern Empty <-
-(null -> True)`` and ``pattern x :< xs <- (uncons -> Just (x, xs))``: the
-checker does not know that ``null t`` is ``False`` exactly when ``uncons
-t`` is a ``Just``. Such a pragma is believed, as one over an opaque
-synonym is.
+through a function beside a data constructor. An example is
+``{-# COMPLETE Empty, (:<) #-}``, where ``Empty`` is defined by the view
+``(null -> True)`` and ``x :< xs`` by ``(uncons -> Just (x, xs))``: the
+checker does not know that ``null t`` is ``False`` exactly when
+``uncons t`` is a ``Just``. Such a pragma is believed, as one over an
+opaque synonym is. Defining both synonyms over one function makes the
+pragma unnecessary, and lets further synonyms share the function.
+``Data.Text`` and ``Data.Sequence`` do so, in this way: ::
+
+    nonEmpty :: Text -> Maybe Text
+    nonEmpty t = if null t then Nothing else Just t
+
+    pattern Empty   <- (nonEmpty -> Nothing)
+    pattern x :< xs <- (nonEmpty -> Just (unsafeUncons -> (x, xs)))
+    pattern xs :> x <- (nonEmpty -> Just (unsafeUnsnoc -> (xs, x)))
 
 A synonym defined with any other view pattern that can fail (through a
 lambda, a partial application or a function applied to a dictionary), a

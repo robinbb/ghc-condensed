@@ -56,7 +56,6 @@ module GHC.Hs.Utils(
 
   -- * Literals
   mkHsIntegral, mkHsFractional, mkHsIsString, mkHsString, mkHsStringFS, mkHsStringPrimLit,
-  mkHsCharPrimLit,
 
   -- * Patterns
   mkNPat, nlVarPat, nlLitPat, nlConVarPat, nlConVarPatName, nlConPat,
@@ -425,9 +424,6 @@ mkHsStringFS = HsString NoSourceText . fastStringToShortText
 
 mkHsStringPrimLit :: FastString -> HsLit (GhcPass p)
 mkHsStringPrimLit fs = HsStringPrim NoSourceText (bytesFS fs)
-
-mkHsCharPrimLit :: Char -> HsLit (GhcPass p)
-mkHsCharPrimLit c = HsChar NoSourceText c
 
 mkConLikeTc :: ConLike -> HsExpr GhcTc
 mkConLikeTc con = XExpr (ConLikeTc con)

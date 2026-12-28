@@ -3429,7 +3429,7 @@ module GHC.Base where
   type KindBndr :: *
   type KindBndr = Int
   type KindRep :: *
-  data KindRep = KindRepTyConApp TyCon [KindRep] | KindRepVar {-# UNPACK #-} !KindBndr | KindRepApp KindRep KindRep | KindRepFun KindRep KindRep | KindRepType | KindRepConstraint | KindRepTypeLitS TypeLitSort Addr# | KindRepTypeLitD TypeLitSort [Char]
+  data KindRep = KindRepTyConApp TyCon [KindRep] | KindRepVar {-# UNPACK #-} !KindBndr | KindRepApp KindRep KindRep | KindRepFun KindRep KindRep | KindRepType | KindRepConstraint | KindRepLit TypeLitSort TrName
   type Levity :: *
   data Levity = Lifted | Unlifted
   type LiftedRep :: RuntimeRep
@@ -5561,10 +5561,9 @@ module GHC.Exts where
   KindRepApp :: GHC.Internal.Types.KindRep -> GHC.Internal.Types.KindRep -> GHC.Internal.Types.KindRep
   KindRepConstraint :: GHC.Internal.Types.KindRep
   KindRepFun :: GHC.Internal.Types.KindRep -> GHC.Internal.Types.KindRep -> GHC.Internal.Types.KindRep
+  KindRepLit :: GHC.Internal.Types.TypeLitSort -> GHC.Internal.Types.TrName -> GHC.Internal.Types.KindRep
   KindRepTyConApp :: GHC.Internal.Types.TyCon -> [GHC.Internal.Types.KindRep] -> GHC.Internal.Types.KindRep
   KindRepType :: GHC.Internal.Types.KindRep
-  KindRepTypeLitD :: GHC.Internal.Types.TypeLitSort -> [Char] -> GHC.Internal.Types.KindRep
-  KindRepTypeLitS :: GHC.Internal.Types.TypeLitSort -> Addr# -> GHC.Internal.Types.KindRep
   KindRepVar :: GHC.Internal.Types.KindBndr -> GHC.Internal.Types.KindRep
   type Levity :: *
   data Levity = Lifted | Unlifted
@@ -10630,7 +10629,7 @@ module Type.Reflection where
 module Type.Reflection.Unsafe where
   -- Safety: None
   type KindRep :: *
-  data KindRep = KindRepTyConApp TyCon [KindRep] | KindRepVar {-# UNPACK #-} !GHC.Internal.Types.KindBndr | KindRepApp KindRep KindRep | KindRepFun KindRep KindRep | KindRepType | KindRepConstraint | KindRepTypeLitS TypeLitSort GHC.Internal.Prim.Addr# | KindRepTypeLitD TypeLitSort [GHC.Internal.Types.Char]
+  data KindRep = KindRepTyConApp TyCon [KindRep] | KindRepVar {-# UNPACK #-} !GHC.Internal.Types.KindBndr | KindRepApp KindRep KindRep | KindRepFun KindRep KindRep | KindRepType | KindRepConstraint | KindRepLit TypeLitSort GHC.Internal.Types.TrName
   pattern KindRepTypeLit :: TypeLitSort -> GHC.Internal.Base.String -> KindRep
   type TyCon :: *
   data TyCon = ...

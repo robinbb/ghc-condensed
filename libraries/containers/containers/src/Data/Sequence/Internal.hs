@@ -9,6 +9,7 @@
 {-# LANGUAGE TypeOperators #-}
 #ifdef DEFINE_PATTERN_SYNONYMS
 {-# LANGUAGE PatternSynonyms #-}
+{-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE ViewPatterns #-}
 #endif
 
@@ -247,32 +248,51 @@ infixl 5 |>, :>
 infixr 5 :<|
 infixl 5 :|>
 
-{-# COMPLETE (:<|), Empty #-}
-{-# COMPLETE (:|>), Empty #-}
-
 -- | A bidirectional pattern synonym matching an empty sequence.
 --
 -- @since 0.5.8
 pattern Empty :: Seq a
-pattern Empty = Seq EmptyT
+pattern Empty <- (nonEmptySeq -> (# (# #) | #))
+  where
+    Empty = Seq EmptyT
+
+-- The sequence itself unless it is empty. The three patterns view through
+-- this one function, so the pattern-match checker proves that 'Empty' with
+-- either of the others covers the type, without a COMPLETE pragma.
+nonEmptySeq :: Seq a -> (# (# #) | Seq a #)
+nonEmptySeq (Seq EmptyT) = (# (# #) | #)
+nonEmptySeq xs           = (# | xs #)
+{-# INLINE nonEmptySeq #-}
 
 -- | A bidirectional pattern synonym viewing the front of a non-empty
 -- sequence.
 --
 -- @since 0.5.8
 pattern (:<|) :: a -> Seq a -> Seq a
-pattern x :<| xs <- (viewl -> x :< xs)
+pattern x :<| xs <- (nonEmptySeq -> (# | (unconsNonEmpty -> (# x, xs #)) #))
   where
     x :<| xs = x <| xs
+
+unconsNonEmpty :: Seq a -> (# a, Seq a #)
+unconsNonEmpty xs = case viewl xs of
+  x :< xs' -> (# x, xs' #)
+  EmptyL   -> error "Data.Sequence.:<|: empty sequence"
+{-# INLINE unconsNonEmpty #-}
 
 -- | A bidirectional pattern synonym viewing the rear of a non-empty
 -- sequence.
 --
 -- @since 0.5.8
 pattern (:|>) :: Seq a -> a -> Seq a
-pattern xs :|> x <- (viewr -> xs :> x)
+pattern xs :|> x <- (nonEmptySeq -> (# | (unsnocNonEmpty -> (# xs, x #)) #))
   where
     xs :|> x = xs |> x
+
+unsnocNonEmpty :: Seq a -> (# Seq a, a #)
+unsnocNonEmpty xs = case viewr xs of
+  xs' :> x -> (# xs', x #)
+  EmptyR   -> error "Data.Sequence.:|>: empty sequence"
+{-# INLINE unsnocNonEmpty #-}
 #endif
 
 class Sized a where

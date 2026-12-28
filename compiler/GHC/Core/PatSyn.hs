@@ -263,17 +263,19 @@ out, so that two occurrences whose type arguments mention different
 existentials of their clauses still share, and a function applied to no
 dictionary cannot inspect a type argument, so its result on one value is
 the same at every instantiation. Two synonyms that view through different
-functions (Data.Text's @null@ and @uncons@) do not refute each other, nor
-does a view refute a data constructor (Data.Sequence's @Empty@ is @Seq
-EmptyT@, its @(:<|)@ a view through @viewl@), so a COMPLETE pragma over
-them is not decided.
+functions (@null@ and @uncons@) do not refute each other, nor does a view
+refute a data constructor (a view through @viewl@ beside @Seq EmptyT@), so
+a COMPLETE pragma over them is not decided. A library avoids the pragma by
+viewing through one function: Data.Sequence and Data.Text define all their
+patterns over one that tests for emptiness, @Empty@ matching one of its
+results and @(:<|)@ and @(:|>)@ the other, whose own views cannot fail.
 
 A view whose pattern may fail is taken to force the value it views, as an
 occurrence of an opaque synonym is: the checker does not know whether the
 function is strict, and without the assumption a bottom scrutinee that
-reaches no clause would be uncovered beside matches that a COMPLETE
-pragma makes total (Data.Text's @Empty@ and @(:<)@ both view, so nothing
-else forces the scrutinee). The assumption leaves out bottom alone, and
+reaches no clause would be uncovered beside matches that are total
+(Data.Text's @Empty@ and @(:<)@ both view, so nothing else forces the
+scrutinee). The assumption leaves out bottom alone, and
 matching is monotone, so a bottom that falls through every clause means
 that every other value does too: no failure the checker could report is
 hidden by it.
@@ -297,7 +299,7 @@ match on transparent synonyms needs no COMPLETE pragma:
     constructors, which are exhaustive or redundant by themselves.
 
   * A COMPLETE set may still name a transparent synonym beside an opaque
-    one (@{-# COMPLETE Empty, (:<|) #-}@ in Data.Sequence). Since the
+    one, or a constructor beside a view (@Seq EmptyT@ and @viewl@). Since the
     desugarer never produces a constraint @x ~ P@ or @x /~ P@ for a
     transparent @P@, 'GHC.HsToCore.Pmc.Solver.instCon' instantiates @x@ to
     the shape of @P@ instead, which the earlier clauses may refute. A later

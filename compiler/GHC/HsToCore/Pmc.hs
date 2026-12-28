@@ -562,9 +562,9 @@ except that a pragma whose members the checker cannot show to cover their
 type is believed when a member views through a function and its pattern
 can fail (Note [Transparent pattern synonyms] in GHC.Core.PatSyn). Such a
 function is one the checker knows nothing of beyond its purity, so a
-value it reports uncovered may be no value at all: Data.Text's @Empty@ is
-@(null -> True)@ and @(:<)@ is @(uncons -> Just (x, xs))@, and only the
-library knows that @null t@ is False exactly when @uncons t@ is a @Just@.
+value it reports uncovered may be no value at all: with @Empty@ defined as
+@(null -> True)@ and @(:<)@ as @(uncons -> Just (x, xs))@, only the library
+knows that @null t@ is False exactly when @uncons t@ is a @Just@.
 
 That excuse needs a second view, or a constructor, for the function to be
 related to. When every member can fail at one place only, a view of the same

@@ -596,28 +596,45 @@ null (Text _arr _off len) =
 --
 -- @since 2.1.2
 pattern Empty :: Text
-pattern Empty <- (null -> True) where
+pattern Empty <- (nonEmptyText -> (# (# #) | #)) where
   Empty = empty
+
+-- | The text itself unless it is empty. The three patterns view through this
+-- one function, so the pattern-match checker proves that 'Empty' with either
+-- of the others covers the type, without a COMPLETE pragma.
+nonEmptyText :: Text -> (# (# #) | Text #)
+nonEmptyText t
+  | null t    = (# (# #) | #)
+  | otherwise = (# | t #)
+{-# INLINE nonEmptyText #-}
 
 -- | Bidirectional pattern synonym for 'cons' (/O(n)/) and 'uncons' (/O(1)/),
 -- to be used together with 'Empty'.
 --
 -- @since 2.1.2
 pattern (:<) :: Char -> Text -> Text
-pattern x :< xs <- (uncons -> Just (x, xs)) where
+pattern x :< xs <- (nonEmptyText -> (# | (unconsNonEmpty -> (# x, xs #)) #)) where
   (:<) = cons
 infixr 5 :<
-{-# COMPLETE Empty, (:<) #-}
+
+unconsNonEmpty :: Text -> (# Char, Text #)
+unconsNonEmpty t@(Text arr off len) =
+  let !(Iter c d) = iter t 0 in (# c, text arr (off+d) (len-d) #)
+{-# INLINE unconsNonEmpty #-}
 
 -- | Bidirectional pattern synonym for 'snoc' (/O(n)/) and 'unsnoc' (/O(1)/)
 -- to be used together with 'Empty'.
 --
 -- @since 2.1.2
 pattern (:>) :: Text -> Char -> Text
-pattern xs :> x <- (unsnoc -> Just (xs, x)) where
+pattern xs :> x <- (nonEmptyText -> (# | (unsnocNonEmpty -> (# xs, x #)) #)) where
   (:>) = snoc
 infixl 5 :>
-{-# COMPLETE Empty, (:>) #-}
+
+unsnocNonEmpty :: Text -> (# Text, Char #)
+unsnocNonEmpty t@(Text arr off len) =
+  let !(Iter c d) = reverseIter t (len - 1) in (# text arr off (len + d), c #)
+{-# INLINE unsnocNonEmpty #-}
 
 -- | /O(1)/ Tests whether a 'Text' contains exactly one character.
 isSingleton :: Text -> Bool

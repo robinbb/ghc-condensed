@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
-{-# LANGUAGE BangPatterns, MagicHash, CPP #-}
+{-# LANGUAGE BangPatterns, MagicHash, CPP, UnboxedTuples #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 {-# LANGUAGE PatternSynonyms #-}
@@ -516,10 +516,15 @@ append xs ys = foldrChunks Chunk ys xs
 -- 'Nothing' if empty.
 uncons :: Text -> Maybe (Char, Text)
 uncons Empty        = Nothing
-uncons (Chunk t ts) = Just (T.unsafeHead t, ts')
+uncons (Chunk t ts) = case unconsChunk t ts of (# c, ts' #) -> Just (c, ts')
+{-# INLINE uncons #-}
+
+-- | The first character of a text, given its first chunk, and the rest.
+unconsChunk :: T.Text -> Text -> (# Char, Text #)
+unconsChunk t ts = (# T.unsafeHead t, ts' #)
   where ts' | T.compareLength t 1 == EQ = ts
             | otherwise                 = Chunk (T.unsafeTail t) ts
-{-# INLINE uncons #-}
+{-# INLINE unconsChunk #-}
 
 -- | /O(1)/ Returns the first character of a 'Text', which must be
 -- non-empty. This is a partial function, consider using 'uncons' instead.
@@ -565,20 +570,24 @@ null _     = False
 --
 -- @since 2.1.2
 pattern (:<) :: Char -> Text -> Text
-pattern x :< xs <- (uncons -> Just (x, xs)) where
+pattern x :< xs <- Chunk t (unconsChunk t -> (# x, xs #)) where
   (:<) = cons
 infixr 5 :<
-{-# COMPLETE Empty, (:<) #-}
 
 -- | Bidirectional pattern synonym for 'snoc' (/O(n)/) and 'unsnoc' (/O(1)/)
 -- to be used together with 'Empty'.
 --
 -- @since 2.1.2
 pattern (:>) :: Text -> Char -> Text
-pattern xs :> x <- (unsnoc -> Just (xs, x)) where
+pattern xs :> x <- Chunk t (unsnocChunk t -> (# xs, x #)) where
   (:>) = snoc
 infixl 5 :>
-{-# COMPLETE Empty, (:>) #-}
+
+-- | The text without its last character, given its first chunk, and that
+-- character.
+unsnocChunk :: T.Text -> Text -> (# Text, Char #)
+unsnocChunk t ts = (# init (Chunk t ts), last (Chunk t ts) #)
+{-# INLINE unsnocChunk #-}
 
 -- | /O(1)/ Tests whether a 'Text' contains exactly one character.
 isSingleton :: Text -> Bool

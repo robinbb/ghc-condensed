@@ -138,8 +138,6 @@ import GHC.Prim
 import GHC.Exts (runRW#)
 import Control.Exception
 
-{-# COMPLETE S#, Jp#, Jn# #-}
-
 {-# DEPRECATED S# "Use IS constructor instead" #-}
 pattern S# :: Int# -> Integer
 pattern S# i = IS i
@@ -147,23 +145,18 @@ pattern S# i = IS i
 fromBN# :: BigNat -> ByteArray#
 fromBN# (BN# x) = x
 
-fromIP :: Integer -> (# () | BigNat #)
-fromIP (IP x) = (# | BN# x #)
-fromIP _      = (# () | #)
-
-fromIN :: Integer -> (# () | BigNat #)
-fromIN (IN x) = (# | BN# x #)
-fromIN _      = (# () | #)
+toBN# :: ByteArray# -> BigNat
+toBN# x = BN# x
 
 {-# DEPRECATED Jp# "Use IP constructor instead" #-}
 pattern Jp# :: BigNat -> Integer
-pattern Jp# i <- (fromIP -> (# | i #))
+pattern Jp# i <- IP (toBN# -> i)
    where
       Jp# i = IP (fromBN# i)
 
 {-# DEPRECATED Jn# "Use IN constructor instead" #-}
 pattern Jn# :: BigNat -> Integer
-pattern Jn# i <- (fromIN -> (# | i #))
+pattern Jn# i <- IN (toBN# -> i)
    where
       Jn# i = IN (fromBN# i)
 

@@ -82,8 +82,16 @@ consOL a    bs   = Cons a bs
 concatOL aas = foldr appOL None aas
 
 pattern NilOL :: OrdList a
-pattern NilOL <- (isNilOL -> True) where
+pattern NilOL <- (nonEmptyOL -> (# (# #) | #)) where
   NilOL = None
+
+-- | The list itself unless it is empty. 'NilOL' and 'SnocOL' both view
+-- through it, so the pattern-match checker proves that the two cover the
+-- type. See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
+nonEmptyOL :: OrdList a -> (# (# #) | OrdList a #)
+nonEmptyOL None = (# (# #) | #)
+nonEmptyOL xs   = (# | xs #)
+{-# INLINE nonEmptyOL #-}
 
 -- | An unboxed 'Maybe' type with two unboxed fields in the 'Just' case.
 -- Useful for defining 'viewCons' and 'viewSnoc' without overhead.
@@ -111,9 +119,13 @@ viewCons (Two as1 as2) = case viewCons as1 of
   VNothing      -> viewCons as2
 
 pattern SnocOL :: OrdList a -> a -> OrdList a
-pattern SnocOL xs x <- (viewSnoc -> VJust xs x) where
+pattern SnocOL xs x <- (nonEmptyOL -> (# | (unsnocNonEmptyOL -> (# xs, x #)) #)) where
   SnocOL xs x = snocOL xs x
-{-# COMPLETE NilOL, SnocOL #-}
+
+unsnocNonEmptyOL :: OrdList a -> (# OrdList a, a #)
+unsnocNonEmptyOL xs = case viewSnoc xs of
+  VJust xs' x -> (# xs', x #)
+  VNothing    -> case panic "unsnocNonEmptyOL" of (xs', x) -> (# xs', x #)
 
 viewSnoc :: OrdList a -> VMaybe (OrdList a) a
 viewSnoc None        = VNothing

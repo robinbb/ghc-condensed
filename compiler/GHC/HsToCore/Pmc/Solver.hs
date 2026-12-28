@@ -1431,7 +1431,8 @@ varNeedsTesting old_ty_st MkNabla{nabla_ty_st=new_ty_st} vi = do
 -- synonym beside an opaque one can be covered by a later fact about one of
 -- its fields: after @y :<| ys@ and then @Empty@ (@Seq EmptyT@), the field of
 -- @Seq@ is not @EmptyT@, which refutes @Empty@ and so the set
--- @{(:<|), Empty}@ of the value, which is no longer dirty.
+-- @{(:<|), Empty}@ of the value, which is no longer dirty (with @(:<|)@ a
+-- view through @viewl@, as Data.Sequence had it until 2026-12-28).
 -- See Note [Transparent pattern synonyms] in GHC.Core.PatSyn
 inhabitationTestAll :: Nabla -> DsM (Maybe Nabla)
 inhabitationTestAll nabla@MkNabla{ nabla_tm_st = ts } = runMaybeT $ do

@@ -603,16 +603,11 @@ instance Show KindRep where
       . showsPrec 11 q
   showsPrec d KindRepType       = showParen (d > 10) $ showString "KindRepType"
   showsPrec d KindRepConstraint = showParen (d > 10) $ showString "KindRepConstraint"
-  showsPrec d (KindRepTypeLitS p q) = showParen (d > 10) $
-    showString "KindRepTypeLitS "
+  showsPrec d (KindRepLit p q) = showParen (d > 10) $
+    showString "KindRepLit "
       . showsPrec 11 p
       . showString " "
-      . showsPrec 11 (unpackCString# q)
-  showsPrec d (KindRepTypeLitD p q) = showParen (d > 10) $
-    showString "KindRepTypeLitD "
-      . showsPrec 11 p
-      . showString " "
-      . showsPrec 11 q
+      . showsPrec 11 (showsPrec 11 q "")
 
 -- | @since base-4.15.0.0
 deriving instance Show Levity

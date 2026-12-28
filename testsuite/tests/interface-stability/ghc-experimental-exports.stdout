@@ -5991,10 +5991,9 @@ module GHC.PrimOps where
   KindRepApp :: GHC.Internal.Types.KindRep -> GHC.Internal.Types.KindRep -> GHC.Internal.Types.KindRep
   KindRepConstraint :: GHC.Internal.Types.KindRep
   KindRepFun :: GHC.Internal.Types.KindRep -> GHC.Internal.Types.KindRep -> GHC.Internal.Types.KindRep
+  KindRepLit :: GHC.Internal.Types.TypeLitSort -> GHC.Internal.Types.TrName -> GHC.Internal.Types.KindRep
   KindRepTyConApp :: GHC.Internal.Types.TyCon -> [GHC.Internal.Types.KindRep] -> GHC.Internal.Types.KindRep
   KindRepType :: GHC.Internal.Types.KindRep
-  KindRepTypeLitD :: GHC.Internal.Types.TypeLitSort -> [Char] -> GHC.Internal.Types.KindRep
-  KindRepTypeLitS :: GHC.Internal.Types.TypeLitSort -> Addr# -> GHC.Internal.Types.KindRep
   KindRepVar :: GHC.Internal.Types.KindBndr -> GHC.Internal.Types.KindRep
   type Levity :: Type
   data Levity = Lifted | Unlifted

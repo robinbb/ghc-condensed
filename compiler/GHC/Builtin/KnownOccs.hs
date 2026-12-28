@@ -213,14 +213,14 @@ trTyConDataConOcc    = mkDataOcc "TyCon"
 
 -- Typeable representation types
 kindRepTyConOcc, kindRepTyConAppDataConOcc, kindRepVarDataConOcc, kindRepAppDataConOcc
-  , kindRepFunDataConOcc, kindRepTypeDataConOcc, kindRepTypeLitSDataConOcc :: KnownOcc
+  , kindRepFunDataConOcc, kindRepTypeDataConOcc, kindRepLitDataConOcc :: KnownOcc
 kindRepTyConOcc           = mkTcOcc "KindRep"
 kindRepTyConAppDataConOcc = mkDataOcc "KindRepTyConApp"
 kindRepVarDataConOcc      = mkDataOcc "KindRepVar"
 kindRepAppDataConOcc      = mkDataOcc "KindRepApp"
 kindRepFunDataConOcc      = mkDataOcc "KindRepFun"
 kindRepTypeDataConOcc     = mkDataOcc "KindRepType"
-kindRepTypeLitSDataConOcc = mkDataOcc "KindRepTypeLitS"
+kindRepLitDataConOcc      = mkDataOcc "KindRepLit"
 
 -- Generics
 v1TyConOcc, u1TyConOcc, par1TyConOcc, rec1TyConOcc,

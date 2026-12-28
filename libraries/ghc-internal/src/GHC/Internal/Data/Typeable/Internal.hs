@@ -166,8 +166,7 @@ rnfKindRep (KindRepApp a b) = rnfKindRep a `seq` rnfKindRep b
 rnfKindRep (KindRepFun a b) = rnfKindRep a `seq` rnfKindRep b
 rnfKindRep KindRepType           = ()
 rnfKindRep KindRepConstraint     = ()
-rnfKindRep (KindRepTypeLitS _ _) = ()
-rnfKindRep (KindRepTypeLitD _ t) = rnfString t
+rnfKindRep (KindRepLit _ t) = rnfTrName t
 
 rnfList :: (a -> ()) -> [a] -> ()
 rnfList _     []     = ()
@@ -725,9 +724,7 @@ instantiateKindRep vars = go
     go (KindRepFun a b)
       = SomeTypeRep $ mkTrFun trMany (unsafeCoerceRep $ go a) (unsafeCoerceRep $ go b)
 
-    go (KindRepTypeLitS sort s)
-      = mkTypeLitFromString sort (unpackCStringUtf8# s)
-    go (KindRepTypeLitD sort s)
+    go (KindRepTypeLit sort s)
       = mkTypeLitFromString sort s
 
 
@@ -964,18 +961,11 @@ rnfSomeTypeRep (SomeTypeRep r) = rnfTypeRep r
 *                                                          *
 ********************************************************* -}
 
+-- | A type literal, its name as a 'String' however it is stored.
 pattern KindRepTypeLit :: TypeLitSort -> String -> KindRep
-pattern KindRepTypeLit sort t <- (getKindRepTypeLit -> Just (sort, t))
+pattern KindRepTypeLit sort t <- KindRepLit sort (trNameString -> t)
   where
-    KindRepTypeLit sort t = KindRepTypeLitD sort t
-
-{-# COMPLETE KindRepTyConApp, KindRepVar, KindRepApp, KindRepFun,
-             KindRepType, KindRepConstraint, KindRepTypeLit #-}
-
-getKindRepTypeLit :: KindRep -> Maybe (TypeLitSort, String)
-getKindRepTypeLit (KindRepTypeLitS sort t) = Just (sort, unpackCStringUtf8# t)
-getKindRepTypeLit (KindRepTypeLitD sort t) = Just (sort, t)
-getKindRepTypeLit _                        = Nothing
+    KindRepTypeLit sort t = KindRepLit sort (TrNameD t)
 
 -- | Exquisitely unsafe.
 mkTyCon# :: Addr#       -- ^ package name

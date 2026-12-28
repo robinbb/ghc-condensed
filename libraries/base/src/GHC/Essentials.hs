@@ -176,7 +176,7 @@ module GHC.Essentials
     -- Typeable and type representations
     , SomeTypeRep( SomeTypeRep ), TR.Module( Module )
     , TyCon( TyCon ), TrName( TrNameS )
-    , KindRep( KindRepTyConApp, KindRepVar, KindRepApp, KindRepFun, KindRepType, KindRepTypeLitS )
+    , KindRep( KindRepTyConApp, KindRepVar, KindRepApp, KindRepFun, KindRepType, KindRepLit )
     , TypeLitSort( TypeLitSymbol, TypeLitNat, TypeLitChar )
     , typeRep#
     , mkTrCon, mkTrAppChecked, mkTrFun

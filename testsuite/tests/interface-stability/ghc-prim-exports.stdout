@@ -3946,7 +3946,7 @@ module GHC.Types where
   type KindBndr :: Type
   type KindBndr = Int
   type KindRep :: Type
-  data KindRep = KindRepTyConApp TyCon [KindRep] | KindRepVar {-# UNPACK #-} !KindBndr | KindRepApp KindRep KindRep | KindRepFun KindRep KindRep | KindRepType | KindRepConstraint | KindRepTypeLitS TypeLitSort GHC.Internal.Prim.Addr# | KindRepTypeLitD TypeLitSort [Char]
+  data KindRep = KindRepTyConApp TyCon [KindRep] | KindRepVar {-# UNPACK #-} !KindBndr | KindRepApp KindRep KindRep | KindRepFun KindRep KindRep | KindRepType | KindRepConstraint | KindRepLit TypeLitSort TrName
   type Levity :: Type
   data Levity = Lifted | Unlifted
   type LiftedRep :: RuntimeRep
