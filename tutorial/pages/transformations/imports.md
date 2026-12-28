@@ -33,6 +33,8 @@ codes:
   - GHC-35373
   - GHC-83865
   - GHC-56753
+  - GHC-63397
+  - GHC-54201
 ---
 
 The renamer resolves each name in a module against what the module
@@ -247,7 +249,10 @@ the lists instead:
    directory where cabal-install writes the generated module. The renamer
    reports all the names that a module lacks in one pass, and a module
    whose imports fail is skipped until they compile ([The porting
-   loop](../porting.md#why-a-fixed-module-reports-new-errors)).
+   loop](../porting.md#why-a-fixed-module-reports-new-errors)). Some
+   reports come from the whole import itself, and not all of them need a
+   repair: see [Reports that the whole import
+   causes](#reports-that-the-whole-import-causes).
 3. Once every module compiles, compile them once more with
    `-ddump-minimal-imports -dumpdir DIR`. For each module `M`, GHC writes
    `DIR/M.imports`: the module's imports as lists of the names that it
@@ -325,14 +330,188 @@ main :: IO ()
 main = print (longest (sortOn length ["ab", "c", "def"]))
 ```
 
+### Reports that the whole import causes
+
+Between steps 1 and 4, every name of the Prelude is in scope, and the fork
+reports three kinds of clash with them. The first two concern names that
+the module may never use, and for those the final list removes the clash.
+
+| Report                                                    | Code                       | What to do                                  |
+| --------------------------------------------------------- | -------------------------- | ------------------------------------------- |
+| A local binding shadows a name of the Prelude             | `GHC-63397`                | Hide the name until the list replaces it    |
+| A type variable has the name of a Prelude function        | `GHC-54201`, a warning     | Nothing; read the report again after step 4 |
+| An item of another import repeats a name of the Prelude   | `GHC-38856` or `GHC-66111` | Delete the item                             |
+
+GHC's implicit import is a whole import too, so its `-Wall` gives the first
+and the third report on the original package. A package that GHC compiles
+under `-Wall` without a warning has few of them or none.
+
+**A local binding.** The argument `pred` below is no fault in the finished
+module, whose list does not name the Prelude's `pred`.
+
+```{.haskell example=whole-import-shadow variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports -Werror=name-shadowing" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
+module Main (main) where
+
+import Data.Char
+
+select :: (Char -> Bool) -> String -> String
+select pred s = filter pred s
+
+main :: IO ()
+main = putStrLn (select isDigit "a1b2")
+```
+
+```{.haskell example=whole-import-shadow variant=halfway staging-options="-XRebindableSyntax -Werror=unused-imports -Werror=name-shadowing" ghc-staged=fail:GHC-63397 fork=fail:GHC-63397}
+module Main (main) where
+
+import Data.Char
+import Prelude
+
+select :: (Char -> Bool) -> String -> String
+select pred s = filter pred s
+
+main :: IO ()
+main = putStrLn (select isDigit "a1b2")
+```
+
+Shadowing is an error, so the module must compile without it before step 3
+can write the list. Do not rename the argument: hide the Prelude's name.
+
+```{.haskell example=whole-import-shadow variant=hiding staging-options="-XRebindableSyntax -Werror=unused-imports -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Char
+import Prelude hiding (pred)
+
+select :: (Char -> Bool) -> String -> String
+select pred s = filter pred s
+
+main :: IO ()
+main = putStrLn (select isDigit "a1b2")
+```
+
+The dump writes a plain list for this import as for any other, and the
+`hiding` clause goes when the list replaces it.
+
+```{.haskell example=whole-import-shadow variant=after staging-options="-XRebindableSyntax -Werror=unused-imports -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Char
+import Prelude (Bool, IO, String, filter, putStrLn)
+
+select :: (Char -> Bool) -> String -> String
+select pred s = filter pred s
+
+main :: IO ()
+main = putStrLn (select isDigit "a1b2")
+```
+
+If the module also uses the Prelude's `pred` elsewhere, the `hiding` clause
+shows it: that use is now a name not in scope, `GHC-88464`. The shadowing
+is then real and would be reported with the final list too. Remove the name
+from the clause and rename the local binding
+([Shadowing](bindings.md#shadowing)).
+
+**A type variable.** The signature of `ignored` binds a type variable
+`null`, which is also a function of the Prelude. The report is a warning in
+the fork's `-Wall`, so it stops nothing unless warnings are errors, as they
+are in this example. The final list does not name `null`, and the warning
+goes.
+
+```{.haskell example=whole-import-capture variant=before ghc=ok ghc-options="-Wall -Werror" staging-options="-XRebindableSyntax -Wterm-variable-capture" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
+module Main (main) where
+
+ignored :: Applicative f => null -> s -> f s
+ignored _ s = pure s
+
+main :: IO ()
+main = ignored 'x' "s" >>= putStrLn
+```
+
+```{.haskell example=whole-import-capture variant=halfway ghc-options="-Wall -Werror" staging-options="-XRebindableSyntax -Wterm-variable-capture" ghc-staged=fail:GHC-54201 fork=fail:GHC-54201}
+module Main (main) where
+
+import Prelude
+
+ignored :: Applicative f => null -> s -> f s
+ignored _ s = pure s
+
+main :: IO ()
+main = ignored 'x' "s" >>= putStrLn
+```
+
+```{.haskell example=whole-import-capture variant=after ghc-options="-Wall -Werror" staging-options="-XRebindableSyntax -Wterm-variable-capture" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (Applicative (pure), IO, Monad ((>>=)), putStrLn)
+
+ignored :: Applicative f => null -> s -> f s
+ignored _ s = pure s
+
+main :: IO ()
+main = ignored 'x' "s" >>= putStrLn
+```
+
+Leave `-Werror` out of the options until step 4 is done, and this kind
+needs no action. A warning that is still there afterwards is real ([Type
+variables named like
+terms](bindings.md#type-variables-named-like-terms)).
+
+**An item of another import.** The Prelude exports `liftA2`, so the item
+that names it in another import is redundant beside the whole import, and
+the dump puts `liftA2` in the Prelude's list.
+
+```{.haskell example=whole-import-item variant=before ghc=ok staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-76037 fork=fail:GHC-76037 run=yes}
+module Main (main) where
+
+import Control.Applicative (liftA2, liftA3)
+
+main :: IO ()
+main = do
+  print (liftA2 max (Just 'a') (Just 'b'))
+  print (liftA3 zip3 (Just "a") (Just "b") (Just "c"))
+```
+
+```{.haskell example=whole-import-item variant=halfway staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=fail:GHC-38856 fork=fail:GHC-38856}
+module Main (main) where
+
+import Control.Applicative (liftA2, liftA3)
+import Prelude
+
+main :: IO ()
+main = do
+  print (liftA2 max (Just 'a') (Just 'b'))
+  print (liftA3 zip3 (Just "a") (Just "b") (Just "c"))
+```
+
+This report is no accident of the method. Delete the item at once, and the
+import with it if it has no other (`GHC-66111`); the final list then brings
+the name in.
+
+```{.haskell example=whole-import-item variant=after staging-options="-XRebindableSyntax -Werror=unused-imports" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Control.Applicative (liftA3)
+import Prelude
+  ( Applicative (liftA2), IO, Maybe (Just), Monad ((>>)), Ord (max), print
+  , zip3
+  )
+
+main :: IO ()
+main = do
+  print (liftA2 max (Just 'a') (Just 'b'))
+  print (liftA3 zip3 (Just "a") (Just "b") (Just "c"))
+```
+
 ### Staging with GHC
 
 GHC's `-XRebindableSyntax` turns off the implicit import of the Prelude,
 and GHC then rejects each *before* variant of this section with the
 fork's code, `GHC-76037`. The faults of a written list are GHC's errors
-as well, and GHC reports each *wrong* variant, and the *halfway* variant
-of `instance-methods`, with the fork's codes; a redundant item, under
-`-Werror=unused-imports`.
+as well, and GHC reports each *wrong* variant, and the *halfway* variants
+that the fork rejects, with the fork's codes: a redundant item under
+`-Werror=unused-imports`, shadowing under `-Werror=name-shadowing`, and the
+captured name under `-Wterm-variable-capture`.
 
 ## Syntax uses the names in scope
 

@@ -13,37 +13,7 @@ reports were kept only in a temporary directory, so what they met is
 recorded here. The items are in the order in which to fix them; the ones
 about Prelude import lists come last.
 
-1. **The whole `import Prelude` of the method creates reports that the
-   final list does not have.** Imports, "A package without Prelude
-   imports", step 1. Both ports met this, and it was their most costly
-   gap. While the whole import is in scope, every Prelude name is
-   visible, so the fork reports:
-   - local bindings named like Prelude exports as shadowing (GHC-63397):
-     `pred` (Poly.Parser, Poly.StateParser), `either` (Poly.State,
-     Poly.StateText), `exp` and `exponent` (Text.Parse,
-     Text.Parse.ByteString). The page for the code says to rename, which
-     would be needless. The polyparse agent used a temporary
-     `import Prelude hiding (…)`, which the dump then replaced like any
-     whole import.
-   - a type variable named like a Prelude function as term-variable
-     capture (GHC-54201, a warning in the fork's `-Wall`): `null` in
-     lens-family-core's `ignored :: Applicative f => null -> s -> f s`.
-     The warning went away once the list replaced the whole import.
-   - item imports of other modules made redundant (GHC-38856 or
-     GHC-66111), because GHC credits a name to the whole import:
-     `liftA2` from Control.Applicative in Lens.Family.Stock, and
-     `Applicative` and `Alternative` items in HuttonMeijer and
-     HuttonMeijerWallace. This one is real: deleting the item is the
-     final fix.
-
-   Name the three cases in the method, with the remedy for each: a
-   temporary `hiding` clause for the first, nothing for the second, and
-   deleting the item for the third. Add cross-references from the
-   "Shadowing" section and from the GHC-54201 section. The
-   `shadowing-import` example is exactly the case that the method
-   creates.
-
-2. **The method's practical details.** Both agents met all three.
+1. **The method's practical details.** Both agents met all three.
    - What the dump writes: one item per line, in GHC's order, in forms
      such as `Monad(..)`, `Semigroup(..)` and `Either(..)`. "The dump's
      line" is misleading: the agents reflowed the lists with scripts. Say

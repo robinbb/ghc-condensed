@@ -137,6 +137,12 @@ main :: IO ()
 main = print (countLines "a\nb" + countAll ["x"])
 ```
 
+Where the import is a whole `import Prelude` that the port adds only until
+the compiler has written its list, hide the name instead of renaming the
+binding: the list will not name it, unless the module uses the Prelude's
+function too ([Reports that the whole import
+causes](imports.md#reports-that-the-whole-import-causes)).
+
 When the inner binding repeats the definition that it shadows, as this
 local `exitSuccess` repeats the one that `System.Exit` exports, delete it
 rather than rename it: the outer name then serves every use with the same
@@ -259,6 +265,11 @@ mapAll = fmap f
 main :: IO ()
 main = print (mapAll (Just (length "abc")))
 ```
+
+If the term is a Prelude function that only a temporary whole
+`import Prelude` brings into scope, rename nothing: the warning goes with
+the whole import ([Reports that the whole import
+causes](imports.md#reports-that-the-whole-import-causes)).
 
 ### Staging with GHC
 

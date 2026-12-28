@@ -30,6 +30,10 @@ only under NamedFieldPuns or RecordWildCards; the fork has puns always on.
   its scope, as the [Names and bindings](../../transformations/bindings.md)
   chapter shows in its section "Shadowing". A use left with the old name
   silently refers to the outer binding.
+- Rename nothing for a clash with a temporary whole `import Prelude`: hide
+  the Prelude's name until a list replaces the import
+  ([Reports that the whole import
+  causes](../../transformations/imports.md#reports-that-the-whole-import-causes)).
 - Delete the flag wherever it is named, in any spelling (with `-Wno-`,
   `-Werror=` and the others): in `OPTIONS_GHC` pragmas, in `ghc-options`
   fields and on command lines. ghc-condensed rejects a warning flag that it

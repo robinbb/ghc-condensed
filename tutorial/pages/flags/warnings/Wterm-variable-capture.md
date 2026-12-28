@@ -21,7 +21,9 @@ term. In GHC the warning is in no group; in ghc-condensed it is in
 
 ## What to do
 
-- Nothing, for a build whose warnings are not errors.
+- Nothing, for a build whose warnings are not errors, or for a clash with
+  a temporary whole `import Prelude` ([Reports that the whole import
+  causes](../../transformations/imports.md#reports-that-the-whole-import-causes)).
 - Under `-Wall -Werror`, rename the type variable in that signature, as
   [Names and bindings: Type variables named like
   terms](../../transformations/bindings.md#type-variables-named-like-terms)
