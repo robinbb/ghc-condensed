@@ -13,35 +13,7 @@ reports were kept only in a temporary directory, so what they met is
 recorded here. The items are in the order in which to fix them; the ones
 about Prelude import lists come last.
 
-1. **Patterns, "Keeping the exception": no help in keeping a failure's
-   exact message.** The polyparse agent had to keep two reachable failure
-   paths byte for byte: `'\Q'` reaches an incomplete `mnemonic`, and
-   `1e+` with the ByteString `word` reaches an incomplete `case`. It
-   measured GHC's message format itself, by running a false `COMPLETE`
-   pragma under the fork, and threw `PatternMatchFail` with that text.
-   A test program then showed that the messages match the GHC build's.
-   - The format is `FILE:SPAN: Non-exhaustive patterns in case`, then a
-     newline. Instead of `case` it can say `lambda` or
-     `function NAME`. The span is that of the original source: from the
-     `case` keyword to the end of its last alternative, or a function's
-     whole group of equations. Show this with a checked example whose run
-     prints the message.
-   - A false `COMPLETE` pragma still shows the format under the fork, but
-     only where the fork believes the pragma: over an opaque synonym, or
-     over one that views through a function that can fail. Over
-     constructors and other transparent synonyms it is an error
-     (GHC-50841).
-   - Warn that the span ties the message to the original file's layout.
-     Keep the message only when a port must not change it, and say how to
-     decide whether a failing case can be reached at all.
-   - Library changes, too: give the exact message of each removed
-     partial function (the agent used `Prelude.init: empty list` from
-     memory, and it matched). Say that `displayException` of an
-     `ErrorCall` carries no call stack, so only the text matters. The
-     chapter's own examples choose new messages, such as
-     `"head: empty list"`, that differ from GHC's.
-
-2. **`do` notation, "Discarded results": `_ <- e` is not always `e`.**
+1. **`do` notation, "Discarded results": `_ <- e` is not always `e`.**
    The section says that `_ <- e` and `void e` do the same as the
    original statement. That holds only when the monad's `(>>)` is its
    default: the original statement called `(>>)`, and `_ <- e` calls
@@ -50,7 +22,7 @@ about Prelude import lists come last.
    check with an example: a monad whose `(>>)` differs, and the changed
    output.
 
-3. **Classes and instances: `pure = return` when `Monad` is derived
+2. **Classes and instances: `pure = return` when `Monad` is derived
    through a newtype.** polyparse's Poly.Lazy and Poly.StateLazy derive
    `Monad` by GeneralizedNewtypeDeriving and define `pure f = return f`
    by hand. The rewrite for GHC-50928 moves the body of `return` to
@@ -58,14 +30,14 @@ about Prelude import lists come last.
    `pure f = P (pure f)`: `pure` wraps the underlying type's `pure`. Add
    this case with an example.
 
-4. **Library changes: `head`, `tail` and `init` used together.**
+3. **Library changes: `head`, `tail` and `init` used together.**
    polyparse's `parseList` did
    `if head w == '"' then return (init (tail w)) else fail …`. The chapter
    treats each function alone. The agent combined a pattern match on
    `('"':s)` with `NE.init`. Add one combined example. Check that it
    keeps the behaviour for an empty `w`.
 
-5. **The whole `import Prelude` of the method creates reports that the
+4. **The whole `import Prelude` of the method creates reports that the
    final list does not have.** Imports, "A package without Prelude
    imports", step 1. Both ports met this, and it was their most costly
    gap. While the whole import is in scope, every Prelude name is
@@ -95,7 +67,7 @@ about Prelude import lists come last.
    `shadowing-import` example is exactly the case that the method
    creates.
 
-6. **The method's practical details.** Both agents met all three.
+5. **The method's practical details.** Both agents met all three.
    - What the dump writes: one item per line, in GHC's order, in forms
      such as `Monad(..)`, `Semigroup(..)` and `Either(..)`. "The dump's
      line" is misleading: the agents reflowed the lists with scripts. Say

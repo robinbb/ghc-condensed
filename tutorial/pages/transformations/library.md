@@ -49,11 +49,72 @@ import Prelude (IO, Int, error, fromInteger, maybe, print)
 main :: IO ()
 main = print (firstOf [1, 2, 3 :: Int])
   where
-    firstOf xs = maybe (error "head: empty list") NE.head (NE.nonEmpty xs)
+    firstOf xs =
+      maybe (error "Prelude.head: empty list") NE.head (NE.nonEmpty xs)
 ```
 
 The same shape serves the other three: `NE.tail`, `NE.init` and
 `NE.last`, each with its own message.
+
+### The same message on an empty list
+
+All four functions raised an `ErrorCall` whose text names the function in
+the Prelude, wherever it was imported from. A program that shows the text
+keeps its output when the rewrite's `error` call has the same one. The call
+stack is no part of that text, in `show` or in `displayException`; only the
+report of an exception that nothing catches prints it, and there it names
+the place of the new `error` call.
+
+```{.haskell example=empty-list-message variant=before ghc=ok staging-options="-Werror=x-partial" ghc-staged=fail:GHC-63394 fork=fail:GHC-61689 run=yes}
+module Main (main) where
+
+import Control.Exception (ErrorCall, displayException, handle)
+import Prelude
+  ( IO, Int, head, init, last, length, print, putStrLn, tail, (>>)
+  )
+
+attempt :: Int -> IO ()
+attempt n =
+  handle (\e -> putStrLn (displayException (e :: ErrorCall))) (print n)
+
+none :: [Int]
+none = []
+
+main :: IO ()
+main = do
+  attempt (head none)
+  attempt (length (tail none))
+  attempt (length (init none))
+  attempt (last none)
+```
+
+```{.haskell example=empty-list-message variant=after staging-options="-Werror=x-partial" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Control.Exception (ErrorCall, displayException, handle)
+import qualified Data.List.NonEmpty as NE
+import Prelude
+  ( IO, Int, String, error, length, maybe, print, putStrLn, (++), (>>)
+  )
+
+attempt :: Int -> IO ()
+attempt n =
+  handle (\e -> putStrLn (displayException (e :: ErrorCall))) (print n)
+
+none :: [Int]
+none = []
+
+partial :: String -> (NE.NonEmpty a -> b) -> [a] -> b
+partial name f xs =
+  maybe (error ("Prelude." ++ name ++ ": empty list")) f (NE.nonEmpty xs)
+
+main :: IO ()
+main = do
+  attempt (partial "head" NE.head none)
+  attempt (length (partial "tail" NE.tail none))
+  attempt (length (partial "init" NE.init none))
+  attempt (partial "last" NE.last none)
+```
 
 ### When the code already knows that the list is not empty
 

@@ -178,6 +178,101 @@ its call stack names the place of the `throw`. A failed record selector
 raised `RecSelError`, which `Control.Exception` exports too ([Records:
 Selectors that may fail](records.md#selectors-that-may-fail)).
 
+### Keeping the exact message
+
+A program can also depend on the text of the failure: a handler shows it to
+the user, or a test compares it with a recorded output. GHC builds the text
+from the place of the match in the source, `FILE:SPAN: WHAT`, and a line
+break at the end. The example fails twice and prints both messages.
+
+```{.haskell example=match-failure-message variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
+module Main (main) where
+
+import Control.Exception (PatternMatchFail (PatternMatchFail), handle)
+import Prelude (Char, IO, Int, fromInteger, print, putStr, (>>))
+
+escape :: Char -> Char
+escape 'n' = '\n'
+escape 't' = '\t'
+
+width :: Char -> Int
+width c = case c of
+  's' -> 1
+  'l' -> 2
+
+main :: IO ()
+main = do
+  handle (\(PatternMatchFail text) -> putStr text) (print (escape 'Q'))
+  handle (\(PatternMatchFail text) -> putStr text) (print (width 'x'))
+```
+
+The rewrite gives `throw` the old text whole.
+
+```{.haskell example=match-failure-message variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Control.Exception
+  (PatternMatchFail (PatternMatchFail), handle, throw)
+import Prelude
+  (Char, IO, Int, String, fromInteger, print, putStr, (++), (>>))
+
+escape :: Char -> Char
+escape 'n' = '\n'
+escape 't' = '\t'
+escape _ = noMatch "Main.hs:(7,1)-(8,17)" "function escape"
+
+width :: Char -> Int
+width c = case c of
+  's' -> 1
+  'l' -> 2
+  _ -> noMatch "Main.hs:(11,11)-(13,10)" "case"
+
+-- The spans are those of the source before the port to ghc-condensed.
+noMatch :: String -> String -> a
+noMatch place what =
+  throw (PatternMatchFail
+    (place ++ ": Non-exhaustive patterns in " ++ what ++ "\n"))
+
+main :: IO ()
+main = do
+  handle (\(PatternMatchFail text) -> putStr text) (print (escape 'Q'))
+  handle (\(PatternMatchFail text) -> putStr text) (print (width 'x'))
+```
+
+The surest way to the text is to run GHC's build of the original program on
+an input that fails, and to copy what it prints. Without such a build, put
+it together from the original source:
+
+| The match that failed    | The span covers                                  | The text after the span                       |
+| ------------------------ | ------------------------------------------------ | --------------------------------------------- |
+| Equations of `f`         | All of them, the last one's `where` included     | `Non-exhaustive patterns in function f`       |
+| `case`                   | From `case` to the end of the last alternative   | `Non-exhaustive patterns in case`             |
+| `\case`                  | From the backslash to the last alternative's end | `Non-exhaustive patterns in \case`            |
+| Lambda                   | From the backslash to the end of the body        | `Non-exhaustive patterns in lambda`           |
+| Multi-way `if`           | From `if` to the end of the last branch          | `Non-exhaustive guards in multi-way if`       |
+| `Just n = e`             | The whole binding                                | `Non-exhaustive patterns in Just n`           |
+| Lazy pattern `~(Just n)` | The pattern after the `~`                        | `Non-exhaustive patterns in Just n`           |
+| Record update            | The whole update                                 | `Non-exhaustive patterns in record update`    |
+
+A span within one line is `LINE:FIRST-LAST`, as in `12:3-20`, and one over
+several lines `(LINE,FIRST)-(LINE,LAST)`; both ends count columns from 1 and
+are included. A signature is not part of the span. The file is named as the
+command line names it, so a package's module is `src/Rows.hs`, not
+`Rows.hs`.
+
+The span ties the text to a layout that the port has already changed: it is
+true of the old source only. Keep the text only where something reads it and
+must not change. Otherwise a message that names the function and the missing
+case serves the reader better.
+
+Whether anything can read it depends first on whether the case can be
+reached. Follow the value back to where it is made. A case is out of reach
+when every caller rules it out, and then any message does. It can be reached
+when the value comes from the program's input, or when the function is
+exported and takes the value as an argument. Try the input on GHC's build of
+the original where there is one, and take a case that you cannot settle as
+one that can be reached.
+
 ### Staging with GHC
 
 GHC's `-Werror=incomplete-patterns` makes its warning about equations that
