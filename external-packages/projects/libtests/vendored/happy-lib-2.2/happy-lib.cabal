@@ -29,10 +29,6 @@ Description:
     * An LALR code generator to produce table-driven, deterministic parsing code
       in Haskell (Happy.Backend.LALR.*)
 
-    * A (less maintained) GLR code generator to produce table-driven,
-      non-deterministic parsing code in Haskell, where ambiguous parses produce
-      multiple parse trees (Happy.Backend.GLR.*)
-
 tested-with:
         GHC == 9.14.1
         GHC == 9.12.2
@@ -57,8 +53,6 @@ data-dir: data
 
 data-files:
         HappyTemplate.hs
-        GLR_Base.hs
-        GLR_Lib.hs
 
 source-repository head
   type:     git
@@ -120,6 +114,8 @@ library tabular
   -- end of workaround. Delete the workaround and use the bash script posted at
   -- https://github.com/haskell/happy/issues/328#issuecomment-2597598320
   -- to test whether the workaround is still needed.
+  -- (This fork has deleted `backend-glr`; `backend-lalr` still imports
+  -- Happy.Paths, so the module stays here.)
   build-depends:       base < 5, array, containers, grammar
 
 
@@ -130,13 +126,6 @@ library backend-lalr
                        Happy.Backend.LALR.ProduceCode,
                        Happy.Backend.LALR.Prune
   build-depends:       base < 5, array, containers, grammar, tabular
-
-library backend-glr
-  import: common-stanza
-  hs-source-dirs:      backend-glr/src
-  exposed-modules:     Happy.Backend.GLR,
-                       Happy.Backend.GLR.ProduceCode
-  build-depends:       base < 5, array, grammar, tabular
 
 library
   import: common-stanza
@@ -153,9 +142,7 @@ library
                        Happy.Tabular.NameSet,
                        Happy.Backend.LALR,
                        Happy.Backend.LALR.ProduceCode,
-                       Happy.Backend.LALR.Prune,
-                       Happy.Backend.GLR,
-                       Happy.Backend.GLR.ProduceCode
+                       Happy.Backend.LALR.Prune
   build-depends: base >= 4.9 && < 5,
                  array >= 0.5,
                  containers >= 0.4.2,
@@ -166,5 +153,4 @@ library
                  grammar,
                  tabular,
                  frontend,
-                 backend-lalr,
-                 backend-glr
+                 backend-lalr

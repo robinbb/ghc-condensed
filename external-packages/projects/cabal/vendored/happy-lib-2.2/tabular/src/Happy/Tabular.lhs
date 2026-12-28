@@ -1,13 +1,10 @@
 > module Happy.Tabular (
 >     Tables(..),
->     genTables,
->     SelectReductions,
->     select_all_reductions,
->     select_first_reduction
+>     genTables
 >   ) where
 
 > import Prelude (fromInteger)
-> import Data.List (concat, concatMap, filter, length, map, notElem, (++))
+> import Data.List (concat, filter, length, map, notElem, (++))
 > import Data.Bool (Bool(False, True))
 > import Data.Int (Int)
 > import Data.String (String)
@@ -34,10 +31,9 @@
 >   }
 
 > genTables ::
->     SelectReductions ->     -- for computing used/unused
 >     Grammar e ->
 >     Tables
-> genTables select_reductions g =
+> genTables g =
 >       let first       = {-# SCC "First" #-} (mkFirst g)
 >           closures    = {-# SCC "Closures" #-} (precalcClosure0 g)
 >           lr0items    = {-# SCC "LR0_Sets" #-} (genLR0items g closures)
@@ -48,7 +44,7 @@
 >           gotoTable   = {-# SCC "Goto" #-} (genGotoTable g lr0items)
 >           actionTable = {-# SCC "Action" #-} (genActionTable g first lr1items)
 >           conflicts   = {-# SCC "Conflict" #-} (countConflicts actionTable)
->           redundancies = find_redundancies select_reductions g actionTable
+>           redundancies = find_redundancies g actionTable
 >       in Tables { lr0items, la_spont, la_prop, lookaheads, lr1items,
 >                   gotoTable, actionTable, conflicts, redundancies }
 
@@ -56,8 +52,8 @@
 Find unused rules and tokens
 
 > find_redundancies
->        :: SelectReductions -> Grammar e -> ActionTable -> ([Int], [String])
-> find_redundancies extract_reductions g action_table =
+>        :: Grammar e -> ActionTable -> ([Int], [String])
+> find_redundancies g action_table =
 >       (unused_rules, map (env !) unused_terminals)
 >    where
 >       Grammar { terminals = terms,
@@ -69,7 +65,7 @@ Find unused rules and tokens
 >       actions          = concat (map assocs (elems action_table))
 >       start_rules      = [ 0 .. (length starts' - 1) ]
 >       used_rules       = start_rules ++
->                          nub [ r | (_,a) <- actions, r <- extract_reductions a ]
+>                          nub [ r | (_,a) <- actions, r <- first_reduction a ]
 >       used_tokens      = errorTok : catchTok : eof :
 >                              nub [ t | (t,a) <- actions, is_shift a ]
 >       n_prods          = length productions'
@@ -84,16 +80,8 @@ Find unused rules and tokens
 ---
 selects what counts as a reduction when calculating used/unused
 
-> type SelectReductions = LRAction -> [Int]
-
-> select_all_reductions :: SelectReductions
-> select_all_reductions = go
->   where go (LR'Reduce r _)    = [r]
->         go (LR'Multiple as a) = concatMap go (a : as)
->         go _                  = []
-
-> select_first_reduction :: SelectReductions
-> select_first_reduction = go
+> first_reduction :: LRAction -> [Int]
+> first_reduction = go
 >   where go (LR'Reduce r _)   = [r]
 >         go (LR'Multiple _ a) = go a   -- eg R/R conflict
 >         go _                 = []

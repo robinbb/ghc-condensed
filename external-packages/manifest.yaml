@@ -1100,6 +1100,9 @@ packages:
     instances and unused imports are fixed, the issue91, issue94 and issue95
     programs run their parsers, and %token.complete marks the grammars whose
     patterns cover the token type.
+    Later hunk: the GLR parser generator is gone, with its options --glr,
+    --decode and --filter and the grammars of examples/glr (see happy-lib);
+    the cabal, libtests and purescript copies carry the same edit.
 - name: happy-lib
   version: '2.2'
   tier: 1
@@ -1136,8 +1139,7 @@ packages:
     frontend carry that shape, and the copies of the cabal, libtests and
     PureScript projects the same edit. Later hunk: a pattern binding or a
     lambda whose pattern can fail is an error in this compiler, so the
-    matches of backend-glr/src/Happy/Backend/GLR/ProduceCode.lhs,
-    backend-lalr/src/Happy/Backend/LALR/ProduceCode.lhs,
+    matches of backend-lalr/src/Happy/Backend/LALR/ProduceCode.lhs,
     frontend/src/Happy/Frontend/Parser.hs,
     tabular/src/Happy/Tabular/LALR.lhs get an error alternative; the cabal
     file loses -Wincomplete-uni-patterns, a flag this compiler lacks; the
@@ -1203,6 +1205,11 @@ packages:
     negation in this compiler, and a negative literal calls no negate, so 2
     modules drop unused imports of negate; the cabal, libtests copies carry
     the same edit.
+    Later hunk: the GLR backend (backend-glr) is gone. The pruning of
+    2026-12-18 had deleted its two templates, so --glr could not work, and
+    nothing in the corpus uses it; the tabular library's choice of which
+    reductions count as used, whose other value only GLR took, goes with it.
+    The cabal, libtests and purescript copies carry the same edit.
 
 - name: haskeline-tests
   version: 0.8.4.1
