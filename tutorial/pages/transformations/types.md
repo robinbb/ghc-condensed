@@ -28,6 +28,7 @@ codes:
   - GHC-25897
   - GHC-63397
   - GHC-46537
+  - GHC-46956
   - GHC-61689
   - GHC-87224
 ---
@@ -89,12 +90,238 @@ that function's signature to bind it with an explicit `forall`. A binding
 that mentions no variable of the enclosing function is generalised as
 before.
 
+### A single use that needs a polymorphic type
+
+One use is enough where the use itself needs a polymorphic function. In the
+next example, the field of `Step` has the type
+`forall r. (s -> r) -> s -> r`, so what `Step` is given must work for every
+`r`. The local `f` mentions `g`, so it is not generalised and works for one
+`r` only. The error is `GHC-46956`: a type variable "would escape its
+scope". The words do not suggest a missing signature, but that is the cause.
+
+```{.haskell example=local-signature-field variant=before ghc=ok staging-options="-XMonoLocalBinds" ghc-staged=fail:GHC-46956 fork=fail:GHC-46956 run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, id, print, show, (+))
+
+newtype Step s = Step (forall r. (s -> r) -> s -> r)
+
+run :: Step Int -> (Int, String)
+run (Step f) = (f id 3, f show 3)
+
+change :: (s -> s) -> Step s
+change g = Step f
+  where
+    f k s = k (g s)
+
+main :: IO ()
+main = print (run (change (+ 1)))
+```
+
+The signature of `f` names `s`, which belongs to `change`, so the signature
+of `change` now binds it with `forall s.`. Without that, the `s` of `f` is a
+new variable, and the error is `GHC-25897`. The variable `r` belongs to `f`
+alone, and must not be bound outside it.
+
+```{.haskell example=local-signature-field variant=after staging-options="-XMonoLocalBinds" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, id, print, show, (+))
+
+newtype Step s = Step (forall r. (s -> r) -> s -> r)
+
+run :: Step Int -> (Int, String)
+run (Step f) = (f id 3, f show 3)
+
+change :: forall s. (s -> s) -> Step s
+change g = Step f
+  where
+    f :: (s -> r) -> s -> r
+    f k s = k (g s)
+
+main :: IO ()
+main = print (run (change (+ 1)))
+```
+
+```{.haskell .hidden example=local-signature-field variant=wrong staging-options="-XMonoLocalBinds" ghc-staged=fail:GHC-25897 fork=fail:GHC-25897}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, id, print, show, (+))
+
+newtype Step s = Step (forall r. (s -> r) -> s -> r)
+
+run :: Step Int -> (Int, String)
+run (Step f) = (f id 3, f show 3)
+
+change :: (s -> s) -> Step s
+change g = Step f
+  where
+    f :: (s -> r) -> s -> r
+    f k s = k (g s)
+
+main :: IO ()
+main = print (run (change (+ 1)))
+```
+
+If the function has one use, it can instead be written there as a lambda,
+which takes its type from the field and needs no signature:
+`change g = Step (\k s -> k (g s))`.
+
+```{.haskell .hidden example=local-signature-field variant=inline staging-options="-XMonoLocalBinds" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, id, print, show, (+))
+
+newtype Step s = Step (forall r. (s -> r) -> s -> r)
+
+run :: Step Int -> (Int, String)
+run (Step f) = (f id 3, f show 3)
+
+change :: (s -> s) -> Step s
+change g = Step (\k s -> k (g s))
+
+main :: IO ()
+main = print (run (change (+ 1)))
+```
+
+The same error arises at a type that a `case` opens. In the next example,
+the type of `a` exists only inside the alternative, but `tag` is defined
+outside it, so the one type of `tag` cannot be that of `a`. Since `tag`
+needs a `Show` instance, a second error follows at its definition,
+`GHC-39999`, for a type that is not known. One signature removes both.
+
+```{.haskell example=local-signature-opened variant=before ghc=ok staging-options="-XMonoLocalBinds" ghc-staged=fail:GHC-46956 fork=fail:GHC-46956 run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude
+  (Bool (True), IO, Int, Show, String, fromInteger, putStrLn, show, (++))
+
+data Shown = forall a. Show a => Shown a
+
+label :: Int -> Shown -> String
+label n shown = case shown of
+  Shown a -> tag a
+  where
+    tag x = show x ++ "#" ++ show n
+
+main :: IO ()
+main = putStrLn (label 3 (Shown True))
+```
+
+```{.haskell example=local-signature-opened variant=after staging-options="-XMonoLocalBinds" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude
+  (Bool (True), IO, Int, Show, String, fromInteger, putStrLn, show, (++))
+
+data Shown = forall a. Show a => Shown a
+
+label :: Int -> Shown -> String
+label n shown = case shown of
+  Shown a -> tag a
+  where
+    tag :: Show a => a -> String
+    tag x = show x ++ "#" ++ show n
+
+main :: IO ()
+main = putStrLn (label 3 (Shown True))
+```
+
+The code of the error thus depends on the use, while the answer is the same
+for all three:
+
+| The local function is used                                                                                               | Code        |
+| ------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| at two known types, such as `Bool` and `Char`                                                                            | `GHC-83865` |
+| at two type variables, such as the `a` and the `b` of the enclosing signature                                            | `GHC-25897` |
+| as a polymorphic field, as an argument of a type such as `forall a. a -> (Int, a)`, or at a type that a `case` opens      | `GHC-46956` |
+
+```{.haskell .hidden example=local-signature-variables variant=before ghc=ok staging-options="-XMonoLocalBinds" ghc-staged=fail:GHC-25897 fork=fail:GHC-25897 run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude (Bool (True), IO, Int, fromInteger, print)
+
+pair :: Int -> a -> b -> ((Int, a), (Int, b))
+pair n a b = (tag a, tag b)
+  where
+    tag x = (n, x)
+
+main :: IO ()
+main = print (pair 3 True 'x')
+```
+
+```{.haskell .hidden example=local-signature-variables variant=after staging-options="-XMonoLocalBinds" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude (Bool (True), IO, Int, fromInteger, print)
+
+pair :: Int -> a -> b -> ((Int, a), (Int, b))
+pair n a b = (tag a, tag b)
+  where
+    tag :: c -> (Int, c)
+    tag x = (n, x)
+
+main :: IO ()
+main = print (pair 3 True 'x')
+```
+
+```{.haskell .hidden example=local-signature-argument variant=before ghc=ok staging-options="-XMonoLocalBinds" ghc-staged=fail:GHC-46956 fork=fail:GHC-46956 run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude (Bool (True), Char, IO, Int, fromInteger, print)
+
+both :: (forall a. a -> (Int, a)) -> ((Int, Bool), (Int, Char))
+both f = (f True, f 'x')
+
+tagged :: Int -> ((Int, Bool), (Int, Char))
+tagged n = both tag
+  where
+    tag x = (n, x)
+
+main :: IO ()
+main = print (tagged 3)
+```
+
+```{.haskell .hidden example=local-signature-argument variant=after staging-options="-XMonoLocalBinds" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE GHC2021 #-}
+module Main (main) where
+
+import Prelude (Bool (True), Char, IO, Int, fromInteger, print)
+
+both :: (forall a. a -> (Int, a)) -> ((Int, Bool), (Int, Char))
+both f = (f True, f 'x')
+
+tagged :: Int -> ((Int, Bool), (Int, Char))
+tagged n = both tag
+  where
+    tag :: a -> (Int, a)
+    tag x = (n, x)
+
+main :: IO ()
+main = print (tagged 3)
+```
+
+GHC can supply the signature. Build the original module with GHC, without
+MonoLocalBinds, and with `-Wmissing-local-signatures`: the warning gives the
+type of each local function that is generalised. For the `f` above it is
+`forall {t}. (s -> t) -> s -> t`. Leave out the `forall {t}.`, and bind any
+variable that it does not list, here `s`, in the enclosing signature.
+
 ### Staging with GHC
 
 GHC's `-XMonoLocalBinds` turns the extension on in a module of an older
-edition, and GHC then gives the fork's error, `GHC-83865`. A module's own
-`NoMonoLocalBinds` pragma overrides the option: delete it first, as
-ghc-condensed rejects it (`GHC-46537`).
+edition, and GHC then gives the fork's error, with the same code, for each
+use in the table above. A module's own `NoMonoLocalBinds` pragma overrides
+the option: delete it first, as ghc-condensed rejects it (`GHC-46537`).
 
 ## Type variables that are now in scope
 

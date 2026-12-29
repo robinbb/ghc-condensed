@@ -13,17 +13,10 @@ Both build with the fork, with no errors and no warnings. A driver for each,
 run against the port and against the GHC build, printed the same: 120 lines
 and 8 data files for dsp, 212 lines for uulib. The reports were kept only in
 a temporary directory, so what they met is recorded here, in the order in
-which to fix it. Three gaps, all about negation, are fixed. Items 1 to 3
-were checked with both compilers.
+which to fix it. Four gaps, three about negation and one about local
+signatures, are fixed. Items 1 and 2 were checked with both compilers.
 
-1. **`GHC-46956` is in no page and not in the index.** With MonoLocalBinds,
-   a local function without a signature that is given to a constructor with
-   a polymorphic field, or used at an existential type, fails with "would
-   escape its scope". uulib needed four such signatures. Types and
-   signatures, "Local bindings used at two types", shows only `GHC-83865`.
-   Add the example and the code.
-
-2. **Patterns, "Keeping the exact message": a helper for several
+1. **Patterns, "Keeping the exact message": a helper for several
    failures.** One of type `String -> a` fails with `GHC-83865` where the
    function returns an unboxed tuple. It needs
    `forall r (a :: TYPE r). String -> a`, with `TYPE` from GHC.Exts; a
@@ -31,21 +24,21 @@ were checked with both compilers.
    goes in a library whose modules have no export lists: into a module of
    its own, listed in `other-modules`, or it joins the interface.
 
-3. **`otherwise ->` as a case alternative.** It binds a variable, so the
+2. **`otherwise ->` as a case alternative.** It binds a variable, so the
    fork reports it as unused, `GHC-40910`, and under a whole Prelude import
    as shadowing too. The table in "Reports that the whole import causes"
    then advises hiding the name, which breaks the module's guards. The
    rewrite is `_ ->`. Show it under unused pattern variables, and name the
    exception at that table.
 
-4. **The silent changes have no list.** They stand in the chapters on
+3. **The silent changes have no list.** They stand in the chapters on
    syntax, types, library, `do` notation and patterns, and both agents
    searched all pages for them. Give Porting a section that lists each, with
    its search and a link. For constants that are computed again at each use,
-   the search is `-Wmissing-local-signatures`, which the page on types does
-   not say.
+   the search is `-Wmissing-local-signatures`, which the page on types names
+   only as a source of signatures.
 
-5. **Imports, "A package without Prelude imports": details.**
+4. **Imports, "A package without Prelude imports": details.**
    - `-fkeep-going` does not help while a module's head has a fault: a tab
      in one export list hid the errors of dsp's 82 other modules. Say to
      expand the tabs of the whole package first.
@@ -60,6 +53,6 @@ were checked with both compilers.
    - A Prelude import that is already under CPP: a port for the fork alone
      can drop the conditional.
 
-6. **Library changes: `head` and `tail` in a pipeline or a loop.** Minor.
+5. **Library changes: `head` and `tail` in a pipeline or a loop.** Minor.
    `map head . takeWhile (not . null)` became `mapMaybe listToMaybe`, which
    needs no message. No example shows the shape.

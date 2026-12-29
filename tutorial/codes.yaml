@@ -127,8 +127,9 @@ GHC-25897:
   description: >-
     A rigid type variable that does not match a type. In this tutorial, a
     local signature's type variable that ScopedTypeVariables now binds to
-    the enclosing signature's, or a kind that a declaration fixes by its own
-    body now that CUSKs is gone.
+    the enclosing signature's, a local function used at two type variables
+    that no longer generalises (MonoLocalBinds), or a kind that a
+    declaration fixes by its own body now that CUSKs is gone.
 
 GHC-28007:
   description: >-
@@ -225,6 +226,13 @@ GHC-46878:
     A section whose operand has an operator that does not fit in it without
     brackets. In this tutorial, a negation before a tighter operator, as in
     `(-x ^)`.
+
+GHC-46956:
+  description: >-
+    A type variable that would escape its scope. In this tutorial, a local
+    function without a signature, which no longer generalises
+    (MonoLocalBinds), given where a polymorphic function is wanted or used
+    at a type that a `case` opens.
 
 GHC-47082:
   description: >-

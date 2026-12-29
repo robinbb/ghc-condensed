@@ -8,6 +8,8 @@ summary: >-
   each use.
 codes:
   - GHC-83865
+  - GHC-25897
+  - GHC-46956
   - GHC-46537
 staging:
   - "-XMonoLocalBinds"
@@ -23,9 +25,11 @@ always on.
 
 ## What to do
 
-- Give a local binding that is used at two types a signature, as the [Types
-  and signatures](../../transformations/types.md) chapter shows in its
-  section "Local bindings used at two types".
+- Give a local binding a signature if it is used at two types, or once where
+  a polymorphic function is wanted, as the [Types and
+  signatures](../../transformations/types.md) chapter shows in its section
+  "Local bindings used at two types". The code is `GHC-83865`, `GHC-25897`
+  or `GHC-46956`, depending on the use.
 - Delete the extension wherever it is named, in either form
   (`MonoLocalBinds` or `NoMonoLocalBinds`): in `LANGUAGE` pragmas, where
   ghc-condensed rejects it as an unsupported extension (`GHC-46537`), and in
