@@ -23,6 +23,12 @@
 # their own (containers-tests, process-tests, stm-testsuite, hpc-bin,
 # Cabal's packages) are linked directly.
 #
+# A `drop_depends: [PKG, ...]` in the source leaves packages out of the
+# build-depends of the wrapper's test suites: one that does not build here
+# and whose absence the sources allow for (they test its MIN_VERSION
+# macro), and those left unused then, an error in this compiler. Each must
+# have a line of its own there.
+#
 # The manifest drives this: an entry with `source: {tree: DIR}` is
 # linked at its path, one with `wrapper: true` as well is wrapped.
 #
@@ -48,7 +54,7 @@ def relative_link(from_dir, to)
 end
 
 # The cabal file of the wrapper package, from the library's.
-def wrapper_cabal(text, lib, name, source_rel)
+def wrapper_cabal(text, lib, name, source_rel, drop_depends)
   # The header is everything before the first stanza; after it, every
   # line in column 0 that is not a comment starts a stanza.
   header = +''
@@ -110,6 +116,12 @@ def wrapper_cabal(text, lib, name, source_rel)
     m = s.lines.first.match(/\Aexecutable\s+(\S+)/i)
     m && !needed_exes.include?(m[1])
   end
+  drop_depends.each do |dep|
+    line = /^[ \t]+(?:build-depends[ \t]*:[ \t]*#{Regexp.escape(dep)}[ \t]*|#{Regexp.escape(dep)}\b[^-\n]*,[ \t]*)\n/i
+    suites = kept.select { |s| s.match?(/\Atest-suite\b/i) && s.match?(line) }
+    abort "intree.rb: #{name}: no test suite has a line of its own for #{dep}" if suites.empty?
+    suites.each { |s| s.gsub!(line, '') }
+  end
   body = kept.join
   paths = "Paths_#{lib.tr('-', '_')}"
   warn "intree.rb: #{name}: a kept stanza names #{paths}, which the wrapper cannot generate" if body.include?(paths)
@@ -132,7 +144,8 @@ entries.each do |e|
     lib = cabals.first.delete_suffix('.cabal')
     abort "intree.rb: #{e['name']}: the wrapper of #{lib} must be named #{lib}-tests" unless e['name'] == "#{lib}-tests"
     source_rel = File.join(e['source']['tree'], cabals.first)
-    wanted = wrapper_cabal(File.read(File.join(tree, cabals.first)), lib, e['name'], source_rel)
+    wanted = wrapper_cabal(File.read(File.join(tree, cabals.first)), lib, e['name'], source_rel,
+                           e['source']['drop_depends'] || [])
     cabal_path = File.join(dest, "#{e['name']}.cabal")
     links = Dir.children(tree).reject do |c|
       c.start_with?('dist', '.', 'cabal.project') || c.end_with?('.cabal')

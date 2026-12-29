@@ -18,16 +18,6 @@
   failing module of a chain. Repair each, typecheck its library whole with
   the option on, and run the library's tests against it.
 
-- text's own test suite is never compiled: its wrapper is left out of the
-  corpus for `tasty-inspection-testing`, which does not build here, and its
-  imports are broken. The sources use that package only under
-  `MIN_VERSION_tasty_inspection_testing`, so the suite can run without it:
-  with the imports repaired in a scratch copy
-  (`_build-work/text-tests/tests`), 618 tests pass, in about five seconds.
-  Repair the tree's copy, have `intree.rb` leave the package out of the
-  wrapper, and run the suite in tier 1 (`tests: true` in the manifest).
-  Until then a change to text is tested only through other packages.
-
 ## Failing tests (2026-12-16)
 
 Tests that fail now and did not fail on the fork's first test run (taken as
@@ -141,6 +131,11 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      README.md.
 
 ## Done
+
+- text's own test suite runs in corpus tier 1 (2026-12-29): its imports are
+  repaired, and its wrapper leaves out `tasty-inspection-testing`, which
+  does not build here, with the inspection tests that need it
+  (`drop_depends` in `manifest.yaml`). 618 tests pass.
 
 - text compiles with its `pure-haskell` option again (2026-12-28), whose
   branches the JavaScript target takes. The import rewriting of 79c010fe1b

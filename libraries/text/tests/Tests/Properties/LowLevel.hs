@@ -16,27 +16,22 @@ module Tests.Properties.LowLevel (testLowLevel) where
 import Data.String (fromString)
 
 import Prelude
-import Control.Applicative ((<$>), pure)
 import Control.Exception as E (SomeException, catch, evaluate)
-import Data.Functor.Identity (Identity(..))
 import Data.Int (Int32, Int64)
 import Data.Text.Foreign
 import Data.Text.Internal (Text(..), mul, mul32, mul64, safe)
-import Data.Word (Word8, Word16, Word32)
 import System.IO.Unsafe (unsafePerformIO)
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, assertEqual)
 import Test.Tasty.QuickCheck (testProperty)
 import Test.QuickCheck hiding ((.&.))
 import Tests.QuickCheckUtils
-import Tests.Utils
 import qualified Data.Text as T
 import qualified Data.Text.Foreign as T
 import qualified Data.Text.IO as T
 import qualified Data.Text.Lazy as TL
 import qualified Data.Text.Lazy.IO as TL
 import qualified Data.Text.IO.Utf8 as TU
-import qualified System.IO as IO
 
 #ifdef MIN_VERSION_tasty_inspection_testing
 import Test.Tasty.Inspection (inspectObligations, hasNoTypes, doesNotUseAnyOf)
@@ -86,11 +81,11 @@ t_peek_cstring_len t = ioProperty $ do
 
 t_copy t = T.copy t === t
 
-t_literal_length1 = assertEqual xs (length xs) byteLen
+t_literal_length1 = assertEqual xs (length (xs :: String)) byteLen
   where
     xs = "\0\1\0\1\0"
     Text _ _ byteLen = T.pack xs
-t_literal_length2 = assertEqual xs (length xs) byteLen
+t_literal_length2 = assertEqual xs (length (xs :: String)) byteLen
   where
     xs = "\1\2\3\4\5"
     Text _ _ byteLen = T.pack xs

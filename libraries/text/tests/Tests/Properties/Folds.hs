@@ -14,13 +14,10 @@ module Tests.Properties.Folds
     ( testFolds
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Control.Arrow (second)
 import Control.Exception (ErrorCall, evaluate, try)
-import Data.Functor.Identity (Identity(..))
 import Control.Monad.Trans.State (runState, state)
 import Data.Word (Word8, Word16)
 import Test.Tasty (TestTree, testGroup)

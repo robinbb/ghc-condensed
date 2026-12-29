@@ -4,14 +4,7 @@ module Main
     ( main
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
-import Data.Function (($))
-import Control.Monad (Monad(return))
-import Control.Applicative (Applicative(pure))
-import System.IO (FilePath, IO)
+import Prelude
 
 import Test.Tasty (defaultMain, testGroup)
 

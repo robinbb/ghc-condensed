@@ -2,10 +2,6 @@
 
 module Tests.RebindableSyntaxTest where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import qualified Data.Text as Text
 #if __GLASGOW_HASKELL__ >= 914
 import Language.Haskell.TH.Lift (lift)

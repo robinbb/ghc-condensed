@@ -9,10 +9,7 @@ module Tests.ShareEmpty
   ( tests
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate, maybe, error)
+import Prelude
 
 import Control.Exception (evaluate)
 import Data.Text

@@ -113,6 +113,7 @@ package stm-testsuite
   tests: True
 
 package text-tests
+  tests: True
   benchmarks: True
 
 package th-compat-tests

@@ -31,7 +31,9 @@
 #               { sdist: NAME-VERSION }, or { tree: DIR } for a package of
 #               this repository (DIR relative to its root), linked at its
 #               path by intree.rb; with wrapper: true as well the entry is
-#               a wrapper package around the library at DIR (see intree.rb)
+#               a wrapper package around the library at DIR (see intree.rb),
+#               whose test suites do without the packages of a drop_depends
+#               list
 #     project:  name of the standalone project the package belongs to
 #               (optional). Such packages live under projects/NAME/ and
 #               are solved and built in their own cabal project, with the

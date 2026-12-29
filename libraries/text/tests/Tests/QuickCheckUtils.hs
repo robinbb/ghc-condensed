@@ -29,9 +29,7 @@ module Tests.QuickCheckUtils
     , write_read
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational)
+import Prelude
 
 import Control.Arrow ((***))
 import Control.Monad (when)

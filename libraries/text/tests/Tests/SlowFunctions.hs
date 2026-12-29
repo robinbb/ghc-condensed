@@ -5,9 +5,7 @@ module Tests.SlowFunctions
     , splitOn
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import qualified Data.Text as T
 import Data.Text.Internal (Text(..))

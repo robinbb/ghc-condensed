@@ -9,9 +9,7 @@ module Tests.Properties.Basics
     ( testBasics
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate, maybe, error)
+import Prelude
 import qualified Data.List.NonEmpty as NE
 
 import Control.Arrow (first, second)

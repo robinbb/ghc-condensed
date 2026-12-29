@@ -129,8 +129,6 @@ test-suite tests
     base <5,
     binary,
     bytestring,
-    deepseq,
-    ghc-prim,
     tasty,
     tasty-hunit,
     tasty-quickcheck,
@@ -141,7 +139,6 @@ test-suite tests
 
   -- Plugin infrastructure does not work properly in 8.6.1, and
   -- ghc-9.2.1 library depends on parsec, which causes a circular dependency.
-  build-depends: tasty-inspection-testing
 
   -- https://github.com/haskellari/splitmix/issues/101
   if os(openbsd)

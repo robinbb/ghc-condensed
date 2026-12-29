@@ -6,9 +6,7 @@ module Tests.Properties.Instances
     ( testInstances
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude
 
 import Data.Binary (encode, decodeOrFail)
 import Data.Semigroup

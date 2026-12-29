@@ -3492,14 +3492,18 @@ packages:
   source:
     tree: libraries/text
     wrapper: true
-  tests: false
+    drop_depends:
+    - tasty-inspection-testing
+    - ghc-prim
+    - deepseq
+  tests: true
   benchmarks: true
   note: >-
-    cabal test suites and benchmarks of the in-tree text (wrapper written by intree.rb)
-  reason: >-
-    its tests suite depends on tasty-inspection-testing, a GHC-API package that
-    breaks on development compilers (FRAGILE), and inspection-testing does not
-    build here; the benchmarks are built
+    cabal test suites and benchmarks of the in-tree text (wrapper written by
+    intree.rb). The tests suite runs without its inspection tests, which
+    need tasty-inspection-testing, a GHC-API package that does not build
+    here; the sources leave them out when the package is absent. Without
+    them ghc-prim is unused, as deepseq is in any case
 - name: th-abstraction
   version: 0.7.2.0
   tier: 1

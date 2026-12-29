@@ -151,7 +151,9 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   wrapper package `<lib>-tests` for it (`source: {tree: DIR, wrapper:
   true}`): the library's cabal file without its library stanza, renamed,
   with build type Simple, in a directory of symbolic links into the
-  library. Rerun `intree.rb` after editing one of those cabal files; its
+  library. `drop_depends: [PKG, ...]` beside `wrapper` takes packages out
+  of its test suites, which is how text's runs without its inspection
+  tests. Rerun `intree.rb` after editing one of those cabal files; its
   `--check` mode says whether a wrapper is stale. Benchmarks are built,
   never run, where the entry says `benchmarks: true`, and so is a test
   stanza that is really a benchmark where it says `tests: build`.
