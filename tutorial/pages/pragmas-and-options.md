@@ -36,7 +36,7 @@ need, and the [page of the flag](flags/index.md) links to them.
 
 ## Deleted extension names
 
-ghc-condensed deletes 64 extensions. A `LANGUAGE` pragma that names one, or
+ghc-condensed deletes 66 extensions. A `LANGUAGE` pragma that names one, or
 its `No` form, is an error, `GHC-46537`, whether the fork has its behaviour
 always on or always off. In the example, all five names are deleted. The
 fork has the behaviour of all five, so the code needs no change, and the

@@ -4,13 +4,16 @@ summary: >-
   Arrow notation, datatype contexts, integers written with a decimal point
   and qualified string literals are gone, a literal must fit its type, an
   enumeration that is always empty is an error, and an operator has no
-  one-sided space where an extension would read it as its own syntax.
+  one-sided space where an extension would read it as its own syntax. The
+  spaces around a minus sign decide whether it negates or subtracts.
 flags:
   - Arrows
   - DatatypeContexts
   - NumDecimals
   - QualifiedStrings
   - MultilineStrings
+  - LexicalNegation
+  - NegativeLiterals
   - -Woverflowed-literals
   - -Wempty-enumerations
   - -Woperator-whitespace-ext-conflict
@@ -23,6 +26,10 @@ codes:
   - GHC-47082
   - GHC-97441
   - GHC-10190
+  - GHC-83865
+  - GHC-88747
+  - GHC-46878
+  - GHC-76037
 ---
 
 Four extensions of the syntax are deleted here, and a program that uses one
@@ -444,6 +451,173 @@ checked.
 
 GHC's `-Werror=empty-enumerations` makes its warning an error with the
 fork's code, `GHC-10190`.
+
+## Negation and subtraction
+
+A minus sign is a negation in ghc-condensed when a space or an opening
+bracket comes before it and neither a space nor a closing bracket comes
+after it. Every other minus sign is the operator. GHC has the same rule
+under LexicalNegation, which is off by default; otherwise it reads a minus
+sign as a negation wherever nothing stands to its left. Four forms
+therefore mean something else in the fork:
+
+| Written so     | In GHC                  | In ghc-condensed                           |
+| -------------- | ----------------------- | ------------------------------------------ |
+| `f -1`, `f -x` | `f - 1`, a subtraction  | `f (-1)`, an application                   |
+| `(- x)`        | `x` negated             | a section: the function that subtracts `x` |
+| `y = - 5`      | the number -5           | a parse error                              |
+| `-x ^ 2`       | `-(x ^ 2)`              | an error: `-` now binds tighter            |
+
+The first form is the commonest. Most often the result is a type error,
+`GHC-83865`, since a number is not a function. Where a name or a bracket
+follows the sign, as in `length s -n`, a module that does not import
+`negate` gets `GHC-76037` instead, with the suggestion to import it. The
+repair is the same for both, and `negate` stays out of the import list.
+
+```{.haskell example=minus-argument variant=before ghc=ok staging-options="-XLexicalNegation" ghc-staged=fail:GHC-83865 fork=fail:GHC-83865 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, length, print, (-))
+
+lastIndex :: String -> Int
+lastIndex s = length s -1
+
+main :: IO ()
+main = print (lastIndex "abc")
+```
+
+The rewrite puts a space on both sides of an operator, or on neither.
+
+```{.haskell example=minus-argument variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, String, fromInteger, length, print, (-))
+
+lastIndex :: String -> Int
+lastIndex s = length s - 1
+
+main :: IO ()
+main = print (lastIndex "abc")
+```
+
+In the other direction, a negation has no space after its sign. In brackets
+the space makes a section, and the error is again one of types, or, as
+here, one of scope: the module never imported the operator.
+
+```{.haskell example=minus-section variant=before ghc=ok staging-options="-XLexicalNegation" ghc-staged=fail:GHC-88464 fork=fail:GHC-88464 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, abs, fromInteger, negate, print, (+))
+
+distance :: Int -> Int -> Int
+distance a b = abs (a + (- b))
+
+main :: IO ()
+main = print (distance 3 5)
+```
+
+```{.haskell example=minus-section variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, abs, fromInteger, negate, print, (+))
+
+distance :: Int -> Int -> Int
+distance a b = abs (a + (-b))
+
+main :: IO ()
+main = print (distance 3 5)
+```
+
+Without brackets there is nothing for the operator to subtract from, and
+the minus sign is a parse error.
+
+```{.haskell example=minus-apart variant=before ghc=ok staging-options="-XLexicalNegation" ghc-staged=fail:GHC-58481 fork=fail:GHC-58481 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, print)
+
+lowest :: Int
+lowest = - 5
+
+main :: IO ()
+main = print lowest
+```
+
+```{.haskell example=minus-apart variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print)
+
+lowest :: Int
+lowest = -5
+
+main :: IO ()
+main = print lowest
+```
+
+### A negation before a tighter operator
+
+In GHC a negation binds as loosely as a subtraction, so `-t ^ 2` negates
+the square. In the fork it binds tighter than every operator, which would
+square the negated number and change the result without a word. The fork
+therefore rejects a negation that begins the left operand of an operator
+tighter than `+` and `-`, with `GHC-88747`, or with `GHC-46878` in a
+section such as `(-x ^)`.
+
+```{.haskell example=negation-before-power variant=before ghc=ok staging-options="-XLexicalNegation" fork=fail:GHC-88747 run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, negate, print, (+), (^))
+
+height :: Int -> Int
+height t = -t ^ 2 + 100
+
+main :: IO ()
+main = print (height 3)
+```
+
+Brackets say which of the two is meant. To keep what the program did, put
+them around the whole operand.
+
+```{.haskell example=negation-before-power variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, negate, print, (+), (^))
+
+height :: Int -> Int
+height t = -(t ^ 2) + 100
+
+main :: IO ()
+main = print (height 3)
+```
+
+The same goes for ``-x `div` y`` and ``-x `mod` y``, whose two readings
+round differently. The operators `*` and `/` are exempt, since both
+readings give the same product or quotient, but in ``-x * y `mod` z`` the
+fork still sees the negation before `mod`.
+
+### Negative literals
+
+A number with its minus sign is one literal in the fork: `-5` is
+`fromInteger (-5)`, where GHC negates `fromInteger 5`. A module whose only
+negations are such literals does not use `negate`, and an import list that
+names it is reported, `GHC-38856`. A negative zero is the exception: `-0.0`
+still calls `negate`.
+
+One result changes without a report. A type whose `fromRational` rounds
+down now rounds the negative number: `-38.001 :: Centi`, from Data.Fixed,
+is -38.01 in the fork and -38.00 in GHC. Look for negative literals of
+Data.Fixed's types that have more decimals than the type holds, and write
+the rounded value.
+
+### Staging with GHC
+
+GHC's `-XLexicalNegation` gives the minus sign the fork's meaning, with the
+fork's codes for the first three forms and the same negative literals. It
+does not report the fourth: under the option GHC accepts `-t ^ 2` and
+squares the negated number. Find these before you turn the option on, by
+searching for a minus sign before `^`, `^^`, `**`, `div`, `mod`, `quot` and
+`rem`, or leave them for the fork to find.
 
 ## Operators with a space on one side
 

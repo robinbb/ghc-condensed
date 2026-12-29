@@ -806,11 +806,15 @@ reports each missing name with `GHC-76037`, at the syntax that needs it.
 | --------------------------------------------------------------- | ------------------------ |
 | An integer literal, in an expression or a pattern (`3`)         | `fromInteger`            |
 | A fractional literal in an expression (`1.5`)                   | `fromRational`           |
-| A negation or a negative literal (`-x`, `-1`, a pattern `(-1)`) | `negate`                 |
+| A negation (`-x`), but not a negative literal (`-1`, `-1.5`)    | `negate`                 |
 | A numeric literal in a pattern (`0`)                            | `(==)`, beside the above |
 | A bind statement in a `do` block (`x <- e`)                     | `(>>=)`                  |
 | A bind statement whose pattern can fail (`Just x <- e`)         | `fail`, beside `(>>=)`   |
 | Any other statement of a `do` block but the last or a `let`     | `(>>)`                   |
+
+A negative literal is one literal and needs what the number alone needs;
+only a negative zero needs `negate` as well ([Negative
+literals](syntax.md#negative-literals)).
 
 A `let` statement, a string literal or a string pattern, an arithmetic
 sequence (`[1 .. n]`) and a list comprehension need no name beyond those

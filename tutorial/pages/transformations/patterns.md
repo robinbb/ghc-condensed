@@ -330,7 +330,7 @@ do, is a match that can fail. The rewrite makes the last guard
 ```{.haskell example=incomplete-guards variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
 module Main (main) where
 
-import Prelude (IO, Int, fromInteger, negate, print, (<), (==), (>))
+import Prelude (IO, Int, fromInteger, print, (<), (==), (>))
 
 sign :: Int -> Int
 sign n
@@ -345,7 +345,7 @@ main = print (sign 3)
 ```{.haskell example=incomplete-guards variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
 
-import Prelude (IO, Int, fromInteger, negate, otherwise, print, (<), (>))
+import Prelude (IO, Int, fromInteger, otherwise, print, (<), (>))
 
 sign :: Int -> Int
 sign n
@@ -878,6 +878,65 @@ main :: IO ()
 main = putStrLn (describe 'A')
 ```
 
+A pragma can also leave out a result of the function. Where every member of
+the pragma views the same value through the same function, the checker
+compares the members with the function's result type, and rejects a pragma
+that misses a result, `GHC-50841`.
+
+```{.haskell example=complete-pragma-one-result variant=before ghc=ok staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=fail:GHC-50841 run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Prelude
+  (Either (Left, Right), IO, Int, fromInteger, otherwise, print, (<))
+
+classify :: Int -> Either Int Int
+classify n
+  | n < 10 = Left n
+  | otherwise = Right n
+
+pattern Small :: Int -> Int
+pattern Small n <- (classify -> Left n)
+
+{-# COMPLETE Small #-}
+
+cost :: Int -> Int
+cost (Small n) = n
+
+main :: IO ()
+main = print (cost 4)
+```
+
+The rewrite deletes the pragma and gives the match the alternative that it
+hid. If the program really never meets the other result, the alternative is
+a call of `error`, as in [A match that can fail](#a-match-that-can-fail).
+
+```{.haskell example=complete-pragma-one-result variant=after staging-options="-Werror=incomplete-patterns" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE PatternSynonyms, ViewPatterns #-}
+
+module Main (main) where
+
+import Prelude
+  ( Either (Left, Right), IO, Int, error, fromInteger, otherwise, print, (<)
+  )
+
+classify :: Int -> Either Int Int
+classify n
+  | n < 10 = Left n
+  | otherwise = Right n
+
+pattern Small :: Int -> Int
+pattern Small n <- (classify -> Left n)
+
+cost :: Int -> Int
+cost (Small n) = n
+cost _ = error "cost: not small"
+
+main :: IO ()
+main = print (cost 4)
+```
+
 The checker cannot relate the results of two different functions. Synonyms
 that view through different functions, as here, therefore do not cover the
 type as far as it knows, and a match on them alone can fail.
@@ -967,12 +1026,10 @@ alone can fail as far as the checker knows, and a `COMPLETE` pragma says
 that they cover the type, as in GHC: a pragma that such a program already
 has stays.
 
-The checker cannot verify a pragma over an opaque synonym, and it does not
-reject one whose members view through a function that can fail, even one
-that leaves out a result of a single function: `{-# COMPLETE Small #-}`
-alone would be believed above. A pragma that lies brings back the failure at
-run time that the error exists to prevent, so write it only for synonyms
-that really cover the type.
+The checker cannot verify a pragma over an opaque synonym, nor one whose
+members view through different functions, and it believes both. A pragma
+that lies brings back the failure at run time that the error exists to
+prevent, so write it only for synonyms that really cover the type.
 
 ### Staging with GHC
 

@@ -218,6 +218,12 @@ GHC-46537:
     A `LANGUAGE` pragma names an extension, or its `No` form, that the
     compiler does not support: one that ghc-condensed has deleted.
 
+GHC-46878:
+  description: >-
+    A section whose operand has an operator that does not fit in it without
+    brackets. In this tutorial, a negation before a tighter operator, as in
+    `(-x ^)`.
+
 GHC-47082:
   description: >-
     An operator whose spacing would mean something else were an extension
@@ -231,8 +237,9 @@ GHC-47854:
 GHC-50841:
   description: >-
     A `COMPLETE` pragma whose members, data constructors or pattern synonyms
-    that the checker sees through, do not cover their type; the message
-    names the values that none of them matches.
+    that the checker sees through, do not cover their type, or whose members
+    view through one function and miss a result of it; the message names
+    what none of them matches.
 
 GHC-50928:
   description: >-
@@ -408,6 +415,12 @@ GHC-88464:
     A variable or data constructor not in scope. In this tutorial, chiefly
     a use of `head`, `tail`, `init` or `last`, which ghc-condensed's
     libraries do not define.
+
+GHC-88747:
+  description: >-
+    Operators that cannot be mixed without brackets. In this tutorial, a
+    negation before an operator that binds tighter than a subtraction, as
+    in `-x ^ 2`.
 
 GHC-90584:
   description: >-

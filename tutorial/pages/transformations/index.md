@@ -42,7 +42,8 @@ written or begun; the others are planned.
     inaccessible code, the model limit, n+k patterns.
 10. [Syntax and literals](syntax.md): Arrows, datatype contexts,
     NumDecimals, QualifiedStrings, MultilineStrings, overflowed literals,
-    empty enumerations, operators with a space on one side.
+    empty enumerations, negation and subtraction, operators with a space on
+    one side.
 11. [Optimisation pragmas](pragmas.md): rules, SPECIALISE and UNPACK
     pragmas, strictness flags on unlifted fields.
 12. [Package descriptions](packages.md): the fork's cabal-install and the
