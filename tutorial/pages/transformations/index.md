@@ -21,7 +21,8 @@ written or begun; the others are planned.
 2.  [Imports and exports](imports.md) (begun): the names that literals,
     `do` and negation need, unused and dodgy imports, dodgy and duplicate
     exports, the `pattern` namespace, level imports.
-3.  [Library changes](library.md): `head`, `tail`, `init` and `last`.
+3.  [Library changes](library.md): `head`, `tail`, `init` and `last`, and
+    files that a child process no longer inherits.
 4.  [Names and bindings](bindings.md): shadowing, unused pattern
     variables, unused top-level definitions, unused local bindings, unused
     `forall` binders, unused type patterns, record wildcards that bind

@@ -3,7 +3,8 @@ title: Library changes
 summary: >-
   The partial list functions head, tail, init and last are gone from the
   Prelude and Data.List; a use is rewritten with Data.List.NonEmpty, with
-  a pattern match, or with drop.
+  a pattern match, or with drop. Files are opened close-on-exec, so a child
+  process no longer inherits them.
 flags:
   - -Wx-partial
 codes:
@@ -288,3 +289,152 @@ error, `GHC-63394`. GHC reports each use, where the fork reports the import
 item that names the function (`GHC-61689`), or, under a whole import of the
 Prelude, the use itself as a name not in scope (`GHC-88464`). The rewrites
 are the same, and GHC accepts each *after* variant under the option.
+
+## A file is closed in a child process
+
+On POSIX systems, when a program built by GHC starts another program, the
+child inherits the descriptors of the files that `openFile` has open. In
+ghc-condensed it does not: `openFile` and its relatives in base and file-io,
+and `hDuplicate` and `hDuplicateTo`, set the descriptor's close-on-exec
+flag, as base has long done on Windows. A child therefore no longer keeps
+open a file that it knows nothing about, which could make a script that its
+parent had just written fail to start with "Text file busy". Descriptors 0,
+1 and 2, the standard streams, are still inherited.
+
+No compiler reports this change. It breaks a program that passes a file to
+a child by the descriptor's number:
+
+```{.haskell example=descriptor-by-number variant=before ghc=ok fork=ok}
+module Main (main) where
+
+import Prelude (IO, show, writeFile, (++), (>>), (>>=))
+import System.IO (IOMode (ReadMode), openFile)
+import System.Posix.IO (closeFd, handleToFd)
+import System.Process (callProcess)
+
+main :: IO ()
+main = do
+  writeFile "greeting.txt" "hello from the parent\n"
+  fd <- openFile "greeting.txt" ReadMode >>= handleToFd
+  callProcess "cat" ["/dev/fd/" ++ show fd]
+  closeFd fd
+```
+
+Both compilers accept it. Built by GHC, it prints the file; built by
+ghc-condensed, it fails when it runs, because `cat` finds no such
+descriptor. The rewrite clears the flag with `setFdOption`, from the unix
+package, before it starts the child:
+
+```{.haskell example=descriptor-by-number variant=after fork=ok run=yes}
+module Main (main) where
+
+import Prelude (Bool (False), IO, show, writeFile, (++), (>>), (>>=))
+import System.IO (IOMode (ReadMode), openFile)
+import System.Posix.IO
+  ( FdOption (CloseOnExec), closeFd, handleToFd, setFdOption
+  )
+import System.Process (callProcess)
+
+main :: IO ()
+main = do
+  writeFile "greeting.txt" "hello from the parent\n"
+  fd <- openFile "greeting.txt" ReadMode >>= handleToFd
+  setFdOption fd CloseOnExec False
+  callProcess "cat" ["/dev/fd/" ++ show fd]
+  closeFd fd
+```
+
+```{.haskell .hidden example=descriptor-by-number variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "hello from the parent"
+```
+
+Every program that starts after the flag is cleared inherits the
+descriptor, whichever thread starts it, so clear the flag just before the
+child starts and close the descriptor soon after.
+
+The change concerns only the files that base and file-io open. The
+functions of unix that make a descriptor (`openFd`, `dup`, `createPipe`)
+and the pipes of process's `createPipe` and `createPipeFd` are as they
+were, and a child inherits their descriptors:
+
+| The descriptor comes from                      | A child of ghc-condensed's program |
+| ---------------------------------------------- | ---------------------------------- |
+| `openFile`, `openTempFile`                     | does not inherit it                |
+| `System.File.OsPath.openFile` (file-io)        | does not inherit it                |
+| `hDuplicate`                                   | does not inherit it                |
+| `openFd`, `dup`, `createPipe` (unix)           | inherits it                        |
+| `createPipe`, `createPipeFd` (process)         | inherits it                        |
+
+```{.haskell .hidden example=descriptors-inherited variant=main fork=ok run=yes}
+module Main (main) where
+
+import GHC.IO.Handle (hDuplicate)
+import Prelude
+import System.File.OsPath qualified as OsPath
+import System.IO (IOMode (ReadMode), openFile, openTempFile)
+import System.OsPath (encodeUtf)
+import System.Posix.IO
+  ( OpenMode (ReadOnly), createPipe, defaultFileFlags, dup, handleToFd
+  , openFd
+  )
+import System.Process (readProcess)
+import System.Process qualified as Process
+
+probe :: Show fd => String -> fd -> IO ()
+probe what fd = do
+  answer <- readProcess "sh" ["-c", script] ""
+  putStr (what ++ ": " ++ answer)
+  where
+    script = "test -e /dev/fd/" ++ show fd
+      ++ " && echo inherited || echo closed"
+
+main :: IO ()
+main = do
+  writeFile "f.txt" "x\n"
+  openFile "f.txt" ReadMode >>= handleToFd >>= probe "openFile"
+  openTempFile "." "t.txt" >>= handleToFd . snd >>= probe "openTempFile"
+  path <- encodeUtf "f.txt"
+  OsPath.openFile path ReadMode >>= handleToFd >>= probe "file-io"
+  openFile "f.txt" ReadMode >>= hDuplicate >>= handleToFd
+    >>= probe "hDuplicate"
+  fd <- openFd "f.txt" ReadOnly defaultFileFlags
+  probe "openFd" fd
+  dup fd >>= probe "dup"
+  createPipe >>= probe "createPipe" . fst
+  Process.createPipe >>= handleToFd . fst >>= probe "process createPipe"
+  Process.createPipeFd >>= probe "process createPipeFd" . fst
+```
+
+```{.haskell .hidden example=descriptors-inherited variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, mapM_, putStrLn)
+
+main :: IO ()
+main = mapM_ putStrLn
+  [ "openFile: closed"
+  , "openTempFile: closed"
+  , "file-io: closed"
+  , "hDuplicate: closed"
+  , "openFd: inherited"
+  , "dup: inherited"
+  , "createPipe: inherited"
+  , "process createPipe: inherited"
+  , "process createPipeFd: inherited"
+  ]
+```
+
+To find such code before a port, search for `handleToFd`, `fdFD`,
+`/dev/fd/`, `/proc/self/fd/` and options that take a descriptor's number,
+such as gpg's `--passphrase-fd`. Look also for a child that is meant to
+keep a file open, or a lock on it, after its parent has closed it.
+
+### Staging with GHC
+
+No GHC option stages this change. The rewrite does the same under GHC,
+where the flag is clear already, so it can be made before the port.
