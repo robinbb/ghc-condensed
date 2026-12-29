@@ -395,9 +395,10 @@ GHC-83865:
   description: >-
     A type mismatch. In this tutorial, chiefly a local binding that no
     longer generalises (MonoLocalBinds), a function that only deep
-    subsumption made fit the type wanted, or a type left out of an import
-    list where a data constructor of the same name is in scope, which the
-    name then means: a kind error.
+    subsumption made fit the type wanted, or one of two kind errors: a type
+    left out of an import list where a data constructor of the same name is
+    in scope, which the name then means, or a failure helper of type
+    `String -> a` used at an unboxed result.
 
 GHC-86894:
   description: >-

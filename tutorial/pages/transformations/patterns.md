@@ -15,6 +15,7 @@ flags:
   - NPlusKPatterns
 codes:
   - GHC-62161
+  - GHC-83865
   - GHC-53633
   - GHC-94210
   - GHC-40564
@@ -219,19 +220,19 @@ import Prelude
 escape :: Char -> Char
 escape 'n' = '\n'
 escape 't' = '\t'
-escape _ = noMatch "Main.hs:(7,1)-(8,17)" "function escape"
+escape _ = throw (noMatch "Main.hs:(7,1)-(8,17)" "function escape")
 
 width :: Char -> Int
 width c = case c of
   's' -> 1
   'l' -> 2
-  _ -> noMatch "Main.hs:(11,11)-(13,10)" "case"
+  _ -> throw (noMatch "Main.hs:(11,11)-(13,10)" "case")
 
 -- The spans are those of the source before the port to ghc-condensed.
-noMatch :: String -> String -> a
+noMatch :: String -> String -> PatternMatchFail
 noMatch place what =
-  throw (PatternMatchFail
-    (place ++ ": Non-exhaustive patterns in " ++ what ++ "\n"))
+  PatternMatchFail
+    (place ++ ": Non-exhaustive patterns in " ++ what ++ "\n")
 
 main :: IO ()
 main = do
@@ -273,12 +274,141 @@ exported and takes the value as an argument. Try the input on GHC's build of
 the original where there is one, and take a case that you cannot settle as
 one that can be reached.
 
+### A failure helper, and a result that is unboxed
+
+`noMatch` above returns the exception, and each match throws it. The shorter
+helper that throws by itself, with a type such as `String -> String -> a`,
+also works until a match has an unboxed result: an unboxed tuple, or a type
+such as `Int#`. Unless it says otherwise, a signature's `a` stands only for
+ordinary, lifted types, so ghc-condensed reports a kind that does not match,
+`GHC-83865`. In the example, `uncons` returns an unboxed tuple.
+
+```{.haskell example=match-failure-unboxed variant=before ghc=ok staging-options="-Werror=incomplete-patterns -XImpredicativeTypes" ghc-staged=fail:GHC-62161 fork=fail:GHC-62161 run=yes}
+{-# LANGUAGE UnboxedTuples #-}
+module Main (main) where
+
+import Control.Exception (PatternMatchFail (PatternMatchFail), handle)
+import Prelude (Bool (True), IO, drop, fromInteger, print, putStr)
+
+uncons :: [a] -> (# a, [a] #)
+uncons (x : xs) = (# x, xs #)
+
+first :: [Bool] -> IO ()
+first xs = case uncons xs of
+  (# x, _ #) -> print x
+
+main :: IO ()
+main = handle (\(PatternMatchFail text) -> putStr text)
+  (first (drop 1 [True]))
+```
+
+```{.haskell example=match-failure-unboxed variant=wrong staging-options="-Werror=incomplete-patterns -XImpredicativeTypes" ghc-staged=fail:GHC-83865 fork=fail:GHC-83865}
+{-# LANGUAGE UnboxedTuples #-}
+module Main (main) where
+
+import Control.Exception
+  (PatternMatchFail (PatternMatchFail), handle, throw)
+import Prelude
+  (Bool (True), IO, String, drop, fromInteger, print, putStr, (++))
+
+uncons :: [a] -> (# a, [a] #)
+uncons (x : xs) = (# x, xs #)
+uncons [] = noMatch "Main.hs:8:1-29" "function uncons"
+
+noMatch :: String -> String -> a
+noMatch place what =
+  throw (PatternMatchFail
+    (place ++ ": Non-exhaustive patterns in " ++ what ++ "\n"))
+
+first :: [Bool] -> IO ()
+first xs = case uncons xs of
+  (# x, _ #) -> print x
+
+main :: IO ()
+main = handle (\(PatternMatchFail text) -> putStr text)
+  (first (drop 1 [True]))
+```
+
+`throw` and `error` themselves work at every type, unboxed ones included. A
+helper that returns the exception, or the string for `error`, therefore
+needs no special type.
+
+```{.haskell example=match-failure-unboxed variant=after staging-options="-Werror=incomplete-patterns -XImpredicativeTypes" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE UnboxedTuples #-}
+module Main (main) where
+
+import Control.Exception
+  (PatternMatchFail (PatternMatchFail), handle, throw)
+import Prelude
+  (Bool (True), IO, String, drop, fromInteger, print, putStr, (++))
+
+uncons :: [a] -> (# a, [a] #)
+uncons (x : xs) = (# x, xs #)
+uncons [] = throw (noMatch "Main.hs:8:1-29" "function uncons")
+
+noMatch :: String -> String -> PatternMatchFail
+noMatch place what =
+  PatternMatchFail
+    (place ++ ": Non-exhaustive patterns in " ++ what ++ "\n")
+
+first :: [Bool] -> IO ()
+first xs = case uncons xs of
+  (# x, _ #) -> print x
+
+main :: IO ()
+main = handle (\(PatternMatchFail text) -> putStr text)
+  (first (drop 1 [True]))
+```
+
+Where a helper that throws by itself is already in use at many places, give
+it the general type instead, and leave the places alone:
+`noMatch :: forall r (a :: TYPE r). String -> String -> a`, with `TYPE` from
+`GHC.Exts`.
+
+```{.haskell .hidden example=match-failure-unboxed variant=general staging-options="-Werror=incomplete-patterns -XImpredicativeTypes" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE UnboxedTuples #-}
+module Main (main) where
+
+import Control.Exception
+  (PatternMatchFail (PatternMatchFail), handle, throw)
+import GHC.Exts (TYPE)
+import Prelude
+  (Bool (True), IO, String, drop, fromInteger, print, putStr, (++))
+
+uncons :: [a] -> (# a, [a] #)
+uncons (x : xs) = (# x, xs #)
+uncons [] = noMatch "Main.hs:8:1-29" "function uncons"
+
+noMatch :: forall r (a :: TYPE r). String -> String -> a
+noMatch place what =
+  throw (PatternMatchFail
+    (place ++ ": Non-exhaustive patterns in " ++ what ++ "\n"))
+
+first :: [Bool] -> IO ()
+first xs = case uncons xs of
+  (# x, _ #) -> print x
+
+main :: IO ()
+main = handle (\(PatternMatchFail text) -> putStr text)
+  (first (drop 1 [True]))
+```
+
+A library needs one more decision: where the helper goes. A module without
+an export list exports everything that it defines, so a helper added to it
+becomes part of the library's interface. Put the helper into a module of its
+own, list that module under `other-modules` in the Cabal file, and import it
+where it is needed: a module without an export list does not export what it
+imports. The same goes for any other function that a port adds.
+
 ### Staging with GHC
 
 GHC's `-Werror=incomplete-patterns` makes its warning about equations that
 can fail an error with the fork's code, `GHC-62161`. A redundant equation,
-like the *wrong* variant's, takes `-Werror=overlapping-patterns`, with the
-fork's code, `GHC-53633`.
+like that of the *wrong* variant of `redundant-after-wildcard`, takes
+`-Werror=overlapping-patterns`, with the fork's code, `GHC-53633`. For a
+helper at an unboxed result, GHC gives the fork's code only with
+`-XImpredicativeTypes`, which is always on in ghc-condensed; without the
+option it rejects the helper with another code.
 
 ## Case alternatives
 
