@@ -116,7 +116,7 @@ extern char **environ;
  * definitions to be declared as *strong*. A strong symbol is one which will
  * silently supersede definitions of the same name by later objects.
  *
- * This is currently only used in the case of atexit() to workaround an
+ * The rts uses this only in the case of atexit(), to workaround an
  * unfortunate interaction on musl systems (#20350). Specifically,
  * we include atexit() in RtsSymbols to ensure that it can be used by foreign
  * code loaded by the RTS linker (see #4456). However, this causes trouble on
@@ -632,6 +632,7 @@ extern char **environ;
       SymI_HasProto(defaultRtsConfig)                                   \
       SymI_HasProto(initLinker)                                         \
       SymI_HasProto(initLinker_)                                        \
+      SymI_HasDataProto(rtsLibcSyms)                                    \
       SymI_HasDataProto(stg_unpackClosurezh)                            \
       SymI_HasDataProto(stg_closureSizzezh)                                 \
       SymI_HasDataProto(stg_whereFromzh)                                 \
@@ -1366,6 +1367,11 @@ void initLinkerRtsSyms (StrHashTable *symhash) {
 // [2] https://github.com/stable-haskell/iserv-proxy/blob/2ed34002247213fc435d0062350b91bab920626e/cbits/symbols.aarch64-musl.c
 // [3] https://github.com/stable-haskell/iserv-proxy/blob/2ed34002247213fc435d0062350b91bab920626e/cbits/symbols.aarch64-musl.h
 //
+
+// The libc of a fully static program is a list of its own, rtsLibcSyms, so that
+// such a program can have extra symbols as well.
+
+RtsSymbolVal *rtsLibcSyms = NULL;
 
 static RtsSymbolVal default_extra_syms[] = {
       { 0, 0, STRENGTH_NORMAL, SYM_TYPE_CODE } /* sentinel */

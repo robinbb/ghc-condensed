@@ -143,10 +143,6 @@ build:
     $ hadrian/build -j --flavour=default+late_ccs+fully_static \
           --build-root=_build-musl
 
-In that compiler, interpreted code (GHCi, Template Haskell) that calls a C
-function with global state, such as `malloc`, crashes or gets a wrong
-answer: see `TODO.md`, "Build".
-
 With [direnv][15], `echo 'use flake' > .envrc && direnv allow` loads the
 default shell automatically on entering the directory (`.envrc` and
 `.direnv/` are git-ignored). The nixpkgs snapshot (nixos-26.05, which

@@ -7,6 +7,7 @@ module Rules.Generate (
 import Development.Shake.FilePath
 import qualified Data.ByteString.Char8 as BS
 import Data.Char (isAlphaNum, isDigit)
+import qualified Data.Map.Strict as Map
 import qualified Data.Set as Set
 import Base
 import BindistConfig
@@ -16,7 +17,7 @@ import Hadrian.Oracles.TextFile (lookupStageBuildConfig)
 import Oracles.Flag hiding (arSupportsAtFile, arSupportsDashL)
 import Oracles.ModuleFiles
 import Oracles.Setting
-import Hadrian.Haskell.Cabal.Type (PackageData(version))
+import Hadrian.Haskell.Cabal.Type (ContextData(cSrcs), PackageData(version))
 import Hadrian.Haskell.Cabal
 import Hadrian.Oracles.Cabal (readPackageData)
 import Packages
@@ -75,6 +76,14 @@ rtsDependencies = do
           | otherwise = common_headers ++ native_headers
     pure $ ((rtsPath -/- "include") -/-) <$> headers
 
+-- | The list of libc symbols, when the cabal flag static-libc-symbols adds the
+-- C file that needs it.
+ghciDependencies :: Expr [FilePath]
+ghciDependencies = do
+    path <- getBuildPath
+    srcs <- getContextData cSrcs
+    pure [ path -/- "LibcSymbols.h" | any (("LibcSymbols.c" ==) . takeFileName) srcs ]
+
 compilerDependencies :: Expr [FilePath]
 compilerDependencies = do
     let fixed = ("compiler" -/-) <$>
@@ -110,6 +119,7 @@ generatedDependencies :: Expr [FilePath]
 generatedDependencies = do
     mconcat [ package compiler    ? compilerDependencies
             , package ghcInternal ? ghcInternalDependencies
+            , package ghci        ? ghciDependencies
             , package rts         ? rtsDependencies
             ]
 
@@ -494,6 +504,9 @@ generatePackageCode context@(Context stage pkg _ _) = do
             need $ [primopsSource]
             build $ target context (HsCpp stage) [primopsSource] [file]
 
+    when (pkg == ghci) $ do
+        root -/- "**" -/- dir -/- "LibcSymbols.h" %> genLibcSymbols context
+
     when (pkg == rts) $ do
         root -/- "**" -/- dir -/- "cmm/AutoApply.cmm" %> \file -> do
             -- See Note [How genapply gets target info] for details
@@ -523,6 +536,47 @@ generatePackageCode context@(Context stage pkg _ _) = do
         root -/- "**" -/- dir -/- "include/DerivedConstants.h" %> genPlatformConstantsHeader context
         root -/- "**" -/- dir -/- "include/rts/EventLogConstants.h" %> genEventTypes "--event-types-defines"
         root -/- "**" -/- dir -/- "include/rts/EventTypes.h" %> genEventTypes "--event-types-array"
+
+-- | List the global symbols of the target's libc.a. See
+-- Note [The C library of a static interpreter] in
+-- libraries/ghci/cbits/LibcSymbols.c.
+genLibcSymbols :: Context -> FilePath -> Action ()
+genLibcSymbols context file = do
+    trackGenerate
+    cc      <- exeSpawnPath =<< builderPath (Target.Cc CompileC (Context.stage context))
+    objdump <- exeSpawnPath =<< builderPath Objdump
+    Stdout libc  <- cmdExe cc ["-print-file-name=libc.a"]
+    Stdout table <- cmdExe objdump ["-t", concat (lines libc)]
+    let mentions = mapMaybe parse (lines table)
+        -- A name can be hidden where it is used and not where it is defined.
+        hidden   = Set.fromList [ name | (name, _, True, _) <- mentions ]
+        defined  = Map.fromListWith (||)
+                     [ (name, object) | (name, True, _, object) <- mentions ]
+        line (n, (name, object)) = "SYM(" ++ intercalate ", "
+            [ show n, show name
+            , if name `Set.member` hidden then "OPTIONAL" else "REQUIRED"
+            , if object then "DATA" else "CODE" ] ++ ")"
+    when (Map.null defined) $
+        error $ "No symbols found in " ++ quote (concat (lines libc))
+    writeFileChanged file . unlines . map line $
+        zip [0 :: Int ..] (Map.toAscList defined)
+    putSuccess $ "| Successfully generated " ++ file ++ "."
+  where
+    trackGenerate = need [sourcePath -/- "Rules/Generate.hs"]
+
+    -- A line of @objdump -t@: the value, seven columns of flags, the section, a
+    -- tab, the size, the visibility if it is not the default one, the name.
+    parse :: String -> Maybe (String, Bool, Bool, Bool)
+    parse l
+      | (left, '\t' : right)     <- break (== '\t') l
+      , (_, ' ' : rest)          <- break (== ' ') left
+      , (flags, ' ' : section)   <- splitAt 7 rest
+      , (_size : visibility, name) <- fromMaybe ([], "") (unsnoc (words right))
+      , any (`elem` "guw") (take 2 flags) || section == "*UND*"
+      = Just ( name, section /= "*UND*"
+             , any (`elem` [".hidden", ".internal"]) visibility
+             , 'O' `elem` flags )
+      | otherwise = Nothing
 
 genEventTypes :: String -> FilePath -> Action ()
 genEventTypes flag file = do

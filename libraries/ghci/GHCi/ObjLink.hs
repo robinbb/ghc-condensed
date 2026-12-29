@@ -147,8 +147,15 @@ foreign import javascript safe "__ghc_wasm_jsffi_dyld.findSystemLibrary($1)"
 #else
 
 initObjLinker :: ShouldRetainCAFs -> IO ()
-initObjLinker RetainCAFs = c_initLinker_ 1
-initObjLinker _ = c_initLinker_ 0
+#if defined(STATIC_LIBC_SYMBOLS)
+-- See Note [The C library of a static interpreter] in cbits/LibcSymbols.c
+initObjLinker cafs = c_useLibcSymbols >> initLinker cafs
+#else
+initObjLinker cafs = initLinker cafs
+#endif
+  where
+    initLinker RetainCAFs = c_initLinker_ 1
+    initLinker _ = c_initLinker_ 0
 
 lookupSymbol :: BS.ShortByteString -> IO (Maybe (Ptr a))
 lookupSymbol str_in = do
@@ -272,6 +279,9 @@ loadDLLs = fmap (fmap reverse) . foldlM load_one (Right [])
 foreign import ccall unsafe "loadNativeObj"           c_loadNativeObj           :: CFilePath -> Ptr CString -> IO (Ptr LoadedDLL)
 foreign import ccall unsafe "lookupSymbolInNativeObj" c_lookupSymbolInNativeObj :: Ptr LoadedDLL -> CString -> IO (Ptr a)
 foreign import ccall unsafe "initLinker_"             c_initLinker_             :: CInt -> IO ()
+#if defined(STATIC_LIBC_SYMBOLS)
+foreign import ccall unsafe "ghciUseLibcSymbols"      c_useLibcSymbols          :: IO ()
+#endif
 foreign import ccall unsafe "lookupSymbol"            c_lookupSymbol            :: CString -> IO (Ptr a)
 foreign import ccall unsafe "loadArchive"             c_loadArchive             :: CFilePath -> IO Int
 foreign import ccall unsafe "loadObj"                 c_loadObj                 :: CFilePath -> IO Int

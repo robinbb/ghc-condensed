@@ -92,24 +92,26 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 - The fully static compiler, linked against musl (built 2026-12-28, in the
   worktree `../ghc-condensed-musl`, root `_build-musl`; README.md, "Nix").
   Stage 0 is on glibc and stage 1 on musl. `ghc`, `cabal` and `haddock` need
-  no shared library, and `-fully-static` programs, GHCi and Template Haskell
-  work, but for the first point here. The testsuite, without the performance
-  tests, gave 11,380 passes and 16 failures, nine of them in profiling tests
-  that pass once `late_ccs` is in the flavour. What is left:
+  no shared library. The testsuite, without the performance tests, gave
+  11,394 passes on 2026-12-29, once interpreted code used the C library of
+  `ghc` itself (Note [The C library of a static interpreter] in
+  `libraries/ghci/cbits/LibcSymbols.c`). What is left:
 
-  1. Interpreted code that calls a C function with global state gets a
-     second C library, which nothing initialised: `malloc` crashes and
-     `getenv` finds no variable. A static program has no `dlsym`, so the rts
-     linker takes the function from musl's `libc.a` and not from the
-     compiler itself, which holds 675 of its 1,937 symbols (Note [Extra RTS
-     symbols] in `rts/RtsSymbols.c`). Five tests: GhciCurDir, T25414, T8242,
-     TH_Depends_Dir and multipleHomeUnits_recomp_th. A possible repair is to
-     link into the static `ghc` a generated `rtsExtraSyms` table of every
-     global symbol of `libc.a`, marked strong as `atexit` is.
-  2. Two tests to skip or expect to fail: encoding004 (musl's `iconv` has no
-     CP936) and T10458 (a static program loads no shared library).
+  1. Two tests to skip or expect to fail: encoding004 (musl's `iconv` has no
+     CP936) and T10458 (a static program loads no shared library). Of the
+     tests marked fragile, ten failed here and not in the normal build: five
+     need a shared or a C++ library (ghcilink005, load_short_name,
+     plugins-external, T1407, T20010-ghci), four are GHC's #20706, a crash
+     in any static Linux compiler (`T5435_v_*`, T20494), and the tenth is
+     the next point.
+  2. Interpreted code has a `stdout` of its own, since a static `ghc` loads
+     a second `base`, and under `ghc -e` and `runghc` it is block-buffered
+     where the normal compiler's is not. Output is lost if the program
+     leaves through `exitImmediately` (T-signals-child, whose Makefile
+     ignores even a crash).
   3. libnuma and libdw are left out of the shell, so there is no NUMA
      support and no libdw stack trace.
+  4. The corpus has not been tried.
 
 - Make the static build the default (asked for 2026-12-28): the musl shell
   and `fully_static` in place of the glibc shell and `default+late_ccs`. To

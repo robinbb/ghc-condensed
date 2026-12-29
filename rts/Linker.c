@@ -529,6 +529,21 @@ initLinker_ (int retain_cafs)
     }
     IF_DEBUG(linker, debugBelch("done with extra RTS symbols\n"));
 
+    /* See Note [The C library of a static interpreter] in
+     * libraries/ghci/cbits/LibcSymbols.c */
+    RtsSymbolVal *libc_syms = RELAXED_LOAD(&rtsLibcSyms);
+    if (libc_syms != NULL) {
+        for (RtsSymbolVal *sym = libc_syms; sym->lbl != NULL; sym++) {
+            // a weak reference that the program's linker did not resolve
+            if (sym->addr == NULL) continue;
+            if (! ghciInsertSymbolTable(WSTR("(GHCi built-in symbols)"),
+                                        symhash, sym->lbl, sym->addr,
+                                        sym->strength, sym->type, 0, NULL)) {
+                barf("ghciInsertSymbolTable failed");
+            }
+        }
+    }
+
     // Redirect newCAF to newRetainedCAF if retain_cafs is true.
     if (! ghciInsertSymbolTable(WSTR("(GHCi built-in symbols)"), symhash,
                                 MAYBE_LEADING_UNDERSCORE_STR("newCAF"),

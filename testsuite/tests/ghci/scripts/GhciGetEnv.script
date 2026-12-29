@@ -1,0 +1,6 @@
+-- Interpreted code must share the C library of GHCi itself. A static GHCi on
+-- musl loaded a second one, in which getenv found no variable. See
+-- Note [The C library of a static interpreter] in
+-- libraries/ghci/cbits/LibcSymbols.c.
+import System.Environment
+fmap (fmap (not . null)) (lookupEnv "PATH")

@@ -48,6 +48,11 @@ typedef struct _RtsSymbolVal {
 
 extern RtsSymbolVal* __attribute__((weak)) rtsExtraSyms(void);
 
+/* The C library of a fully static program, or NULL. Set before initLinker. See
+ * Note [The C library of a static interpreter] in
+ * libraries/ghci/cbits/LibcSymbols.c. */
+extern RtsSymbolVal *rtsLibcSyms;
+
 /* See Note [_iob_func symbol].  */
 #if defined(mingw32_HOST_OS)
 extern const void* __rts_iob_func;

@@ -443,6 +443,17 @@ fullyStatic flavour =
          -}
         [ package compiler ? builder (Cabal Flags) ? arg "-dynamic-system-linker"
         {-
+         - Nor can the interpreter ask the dynamic linker for a C function. See
+         - Note [The C library of a static interpreter] in
+         - libraries/ghci/cbits/LibcSymbols.c. That file includes RtsSymbols.h,
+         - which only an installed rts has among its headers.
+         -}
+        , package ghci ? targetIsMusl ? mconcat
+            [ builder (Cabal Flags) ? arg "static-libc-symbols"
+            , builder (Cc (FindCDependencies CDep)) ? arg "-Irts"
+            , builder (Ghc CompileCWithGhc) ? arg "-optc-Irts"
+            ]
+        {-
          - The final executables don't work unless the libraries linked into
          - it are compiled with "-fPIC."  The PI stands for "position
          - independent" and generates libraries that work when inlined into
@@ -453,6 +464,16 @@ fullyStatic flavour =
         , builder (Ghc CompileCWithGhc) ? pure [ "-fPIC", "-optc", "-static"]
         , builder (Ghc LinkHs) ? pure [ "-optl", "-static" ]
         ]
+
+-- | Does the C compiler of this stage's target compile for musl? The triple
+-- that configure records does not say so.
+targetIsMusl :: Predicate
+targetIsMusl = do
+    cc <- getBuilderPath . Cc CompileC =<< getStage
+    Stdout machine <- expr $ do
+        prog <- exeSpawnPath cc
+        quietly $ cmdExe prog ["-dumpmachine"]
+    pure $ "musl" `isInfixOf` machine
 
 -- | Ensure stage0 executables and libraries are fully static. Useful
 -- for building cross GHC bindists that still contain shared target

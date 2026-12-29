@@ -15,7 +15,9 @@ description:
             backend.
 cabal-version:  >=1.10
 build-type:     Simple
-extra-source-files: changelog.md
+extra-source-files:
+    changelog.md
+    cbits/LibcSymbols.c
 
 Flag internal-interpreter
     Description: Build with internal interpreter support.
@@ -28,6 +30,15 @@ Flag bootstrap
           `ghc-boot-th` library, and through that the in-tree TH AST defintions from
           `ghc-internal`.
           See Note [Bootstrapping Template Haskell]
+        Default: False
+        Manual: True
+
+Flag static-libc-symbols
+        Description:
+          Make the C library of a fully static program known to the rts linker.
+          The build system must supply LibcSymbols.h.
+          See Note [The C library of a static interpreter] in
+          cbits/LibcSymbols.c
         Default: False
         Manual: True
 
@@ -65,6 +76,10 @@ library
         if !arch(javascript)
           exposed-modules:
             GHCi.InfoTable
+
+    if flag(static-libc-symbols)
+        CPP-Options: -DSTATIC_LIBC_SYMBOLS
+        c-sources: cbits/LibcSymbols.c
 
     exposed-modules:
         GHCi.BreakArray
