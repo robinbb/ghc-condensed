@@ -37,6 +37,8 @@ test('T10955dyn',
 test('T10458',
      [extra_files(['A.c']),
       unless(doing_ghci, skip),
+      # a fully static compiler cannot load a shared library
+      when(is_musl() and not ghc_dynamic(), skip),
       pre_cmd('$MAKE -s --no-print-directory compile_libT10458'),
       extra_hc_opts('-L"$PWD/T10458dir" -lAS')],
      ghci_script, ['T10458.script'])

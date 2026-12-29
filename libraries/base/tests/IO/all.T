@@ -152,6 +152,8 @@ test('encoding004',
        # https://gitlab.haskell.org/ghc/wasi-libc/-/blob/main/libc-top-half/musl/src/locale/codepages.h
        # for locales supported by wasi-libc's iconv implementation
        when(arch('wasm32'), skip),
+       # musl's own iconv, from which wasi-libc's comes, has no cp936 either
+       when(is_musl(), skip),
        # MacOS Sonoma iconv() has a regression that causes this test to fail on the
        # CP936 roundtrip. See the ticket for related issues in other projects.
        when(opsys('darwin'), fragile(24161)),
