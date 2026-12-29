@@ -111,14 +111,19 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      ignores even a crash).
   3. libnuma and libdw are left out of the shell, so there is no NUMA
      support and no libdw stack trace.
-  4. The corpus has not been tried.
+  4. The corpus was built and tested with it (2026-12-29): every package but
+     sdl2 builds, and the rows with a `static` field in `manifest.yaml` say
+     what musl cannot do. cabal-testsuite's ForeignLibs fails there too,
+     since it builds a shared library. The corpus's programs, 262 of them,
+     are linked fully static and need no shared library; linked to musl's
+     shared C library, the compiler's default, they gave the same results.
 
 - Make the static build the default (asked for 2026-12-28): the musl shell
   and `fully_static` in place of the glibc shell and `default+late_ccs`. To
   settle first:
 
-  1. The testsuite and the three corpus tiers pass with the static compiler.
-     The corpus also needs musl builds of the C libraries it links.
+  1. The testsuite's failures above, and SDL2, which nixpkgs does not build
+     for static musl.
   2. What is given up: the dynamic way, whose tests are then skipped,
      libnuma, and libdw's stack traces.
   3. New references: the warnings baseline, the performance metrics, the

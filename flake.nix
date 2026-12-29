@@ -60,6 +60,21 @@
           nativeBuildInputs = with pkgs; [ pkg-config fsatrace groff ];
         };
 
+      # The corpus's C libraries as static musl ones, without SDL2, which
+      # nixpkgs does not support there. libmagic's pkg-config file does not
+      # name zlib among the libraries to link, which a static libmagic needs.
+      staticLibs = system:
+        let pkgs = ghc-nix.inputs.nixpkgs.legacyPackages.${system}.pkgsStatic;
+        in {
+          inherit (pkgs) zlib openssl fcgi;
+          file = pkgs.file.overrideAttrs (old: {
+            postFixup = (old.postFixup or "") + ''
+              sed -i 's|^Libs:.*|& -L${pkgs.zlib}/lib -lz|' \
+                $dev/lib/pkgconfig/libmagic.pc
+            '';
+          });
+        };
+
       mkShell = system: extra:
         let
           elfutils = elfutilsFor system;
@@ -112,6 +127,20 @@
         })).overrideAttrs (old: {
           CONFIGURE_ARGS = builtins.filter
             (a: builtins.match "--target=.*" a == null) old.CONFIGURE_ARGS;
+          # pkg-config would find a build tool's glibc libmagic first.
+          buildInputs = (old.buildInputs or [ ])
+            ++ builtins.attrValues (staticLibs system);
+          shellHook = old.shellHook + ''
+            export PKG_CONFIG_PATH="${(staticLibs system).file.dev}/lib/pkgconfig:$PKG_CONFIG_PATH"
+            # for a configure script, which does not ask pkg-config
+            export NIX_CFLAGS_COMPILE_x86_64_unknown_linux_musl="-isystem ${(staticLibs system).zlib.dev}/include"
+            export NIX_LDFLAGS_x86_64_unknown_linux_musl="-L${(staticLibs system).zlib}/lib"
+          '';
+          # No fsatrace, whose library, preloaded into every process, is a
+          # glibc one: shake's tests do without it.
+          nativeBuildInputs = (old.nativeBuildInputs or [ ])
+            ++ builtins.filter (p: (p.pname or "") != "fsatrace")
+              (externalLibs system).nativeBuildInputs;
         });
       });
     };

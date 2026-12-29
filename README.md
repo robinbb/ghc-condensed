@@ -143,6 +143,8 @@ build:
     $ hadrian/build -j --flavour=default+late_ccs+fully_static \
           --build-root=_build-musl
 
+`external-packages/README.md` says how to run the corpus with it.
+
 With [direnv][15], `echo 'use flake' > .envrc && direnv allow` loads the
 default shell automatically on entering the directory (`.envrc` and
 `.direnv/` are git-ignored). The nixpkgs snapshot (nixos-26.05, which

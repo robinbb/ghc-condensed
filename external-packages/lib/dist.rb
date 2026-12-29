@@ -26,23 +26,28 @@ module Dist
   def key(build_root)
     ghc = File.join(build_root, 'stage1', 'bin', 'ghc')
     cache = File.join(build_root, 'stage1', 'lib', 'package.conf.d', 'package.cache')
-    # the compiler package is ghc-<version>-inplace; ghc-boot, ghc-internal
-    # and the other ghc-* packages have a letter after the dash
-    libs = Dir.glob(File.join(build_root, 'stage1', 'lib', '*', 'libHSghc-*.so'))
-              .select { |f| File.basename(f).match?(/\AlibHSghc-\d[^-]*-inplace-ghc[^-]*\.so\z/) }
+    # The directory Hadrian installs the libraries in, <arch>-<os>-ghc-<version>.
+    # It is found by name, as a fully static compiler has no shared library.
+    libs = Dir.glob(File.join(build_root, 'stage1', 'lib', '*-ghc-*')).select { |d| File.directory?(d) }
     [ghc, cache].each do |f|
       abort "#{f} not found; run hadrian/build first" unless File.exist?(f)
     end
-    abort "expected one compiler library under #{build_root}/stage1/lib, found #{libs.size}" unless libs.size == 1
+    abort "expected one library directory under #{build_root}/stage1/lib, found #{libs.size}" unless libs.size == 1
     private_cache = File.join(cabal_install_db(build_root), 'package.cache')
     files = [ghc, cache]
     files << private_cache if File.exist?(private_cache)
     digest = OpenSSL::Digest.new('SHA256')
-    (files + libraries(File.dirname(libs.first))).each do |f|
+    (files + libraries(libs.first)).each do |f|
       # the path as well, so that a library moved or renamed counts
       digest << f.delete_prefix("#{build_root}/") << "\0" << OpenSSL::Digest::SHA256.file(f).digest
     end
     digest.hexdigest[0, 12]
+  end
+
+  # Whether the compiler is the fully static one, which has no shared library.
+  def static?(build_root)
+    libs = Dir.glob(File.join(build_root, 'stage1', 'lib', '*-ghc-*'))
+    libs.any? && libs.none? { |d| Dir.glob('**/*.so', base: d).any? }
   end
 
   # Every archive, shared library and header under the directory Hadrian

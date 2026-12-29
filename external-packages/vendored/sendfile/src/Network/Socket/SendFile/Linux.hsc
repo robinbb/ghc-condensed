@@ -92,7 +92,7 @@ safeMinus x y
 maxBytes :: Int64
 maxBytes = (maxBound :: (#type ssize_t))
 
--- sendfile64 gives LFS support
-foreign import ccall unsafe "sendfile64" c_sendfile
+-- On a 64-bit system this is sendfile64, a name musl does not have.
+foreign import ccall unsafe "sendfile" c_sendfile
     :: Fd -> Fd -> Ptr (#type off64_t) -> (#type size_t) -> IO (#type ssize_t)
 

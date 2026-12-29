@@ -42,6 +42,9 @@
 #               does not compile; test-failure and flaky: it compiles and
 #               fails, always or nondeterministically, so neither covers a
 #               test suite that stops compiling)
+#     static:   { expected: ..., reason: ... }, which replace the two fields
+#               when the compiler is the fully static one, linked against
+#               musl (optional)
 #     reason:   free text; required when expected is not ok, or when a
 #               root's tests are not run
 
@@ -74,6 +77,11 @@ class Manifest
     end
     data = { 'index_state' => @index_state, 'packages' => @packages }
     File.write(@file, YAML.dump(data, line_width: 76))
+  end
+
+  # Take what the entries expect of a fully static compiler.
+  def expect_static!
+    @packages.each { |e| e.merge!(e['static']) if e['static'] }
   end
 
   def find(name)

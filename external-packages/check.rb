@@ -130,6 +130,9 @@ def write_projects(manifest)
   end
 end
 
+# With a fully static compiler every program is linked fully static too.
+STATIC = Dist.static?(File.expand_path(opts[:build_root], REPO))
+manifest.expect_static! if STATIC
 write_projects(manifest)
 if opts[:write_project]
   puts 'check.rb: wrote cabal.project files'
@@ -187,6 +190,7 @@ def cabal_common(project, builddir, ghc, ghc_pkg, ghc_options = nil)
          "--with-compiler=#{ghc}", "--with-hc-pkg=#{ghc_pkg}",
          "--package-db=#{CABAL_INSTALL_DB}",
          '--write-ghc-environment-files=always']
+  cmd << '--enable-executable-static' if STATIC
   cmd << "--ghc-options=#{ghc_options}" if ghc_options
   cmd
 end

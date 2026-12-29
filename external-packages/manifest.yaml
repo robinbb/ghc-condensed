@@ -1216,6 +1216,11 @@ packages:
   tier: 1
   role: root
   expected: ok
+  static:
+    expected: test-failure
+    reason: >-
+      one test needs a Latin-1 locale, and musl has none, so its invalid
+      history entry is shown in UTF-8
   path: projects/libtests/haskeline-tests
   project: libtests
   source:
@@ -2835,6 +2840,8 @@ packages:
     Later hunk: a minus sign before an operand and after a space is a
     negation in this compiler, and a negative literal calls no negate, so 1
     module drops an unused import of negate.
+    Later hunk: the Linux code calls sendfile for sendfile64, which musl
+    lacks since 1.2.4; the two are the same function on x86-64.
 - name: shake
   version: 0.19.9
   tier: 1
@@ -8514,6 +8521,11 @@ packages:
   tier: 2
   role: root
   expected: ok
+  static:
+    expected: unsolvable
+    reason: >-
+      the SDL2 of nixpkgs is sdl2-compat, which loads SDL3 as a shared library
+      at run time, and a static program cannot
   path: vendored/sdl2
   source:
     sdist: sdl2-2.5.6.1
@@ -9489,6 +9501,11 @@ packages:
   tier: 2
   role: root
   expected: ok
+  static:
+    expected: test-failure
+    reason: >-
+      five tests need glibc's strptime, which sets the time zone fields of
+      its result; musl's does not
   path: unix-time
   source:
     git: https://github.com/kazu-yamamoto/unix-time.git
