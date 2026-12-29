@@ -878,6 +878,43 @@ main :: IO ()
 main = putStrLn (describe 'A')
 ```
 
+Data.Sequence and Data.Text define their patterns for the two ends in this
+way, `Empty`, `:<|` and `:|>` for a sequence and `Empty`, `:<` and `:>` for
+strict text, all three over one function. The checker therefore knows that a
+value with a first element has a last one, and a clause for one end after a
+clause for the other is redundant, `GHC-53633`. GHC does not report it.
+
+```{.haskell example=sequence-both-ends variant=before ghc=ok staging-options="-Werror=incomplete-patterns -Werror=overlapping-patterns" ghc-staged=ok fork=fail:GHC-53633 run=yes}
+module Main (main) where
+
+import Data.Sequence (Seq (Empty, (:<|), (:|>)), fromList)
+import Prelude (IO, Int, fromInteger, print)
+
+end :: Seq Int -> Int
+end (x :<| _) = x
+end (_ :|> y) = y
+end Empty = 0
+
+main :: IO ()
+main = print (end (fromList [1, 2]))
+```
+
+The rewrite deletes the clause, which never ran.
+
+```{.haskell example=sequence-both-ends variant=after staging-options="-Werror=incomplete-patterns -Werror=overlapping-patterns" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Sequence (Seq (Empty, (:<|)), fromList)
+import Prelude (IO, Int, fromInteger, print)
+
+end :: Seq Int -> Int
+end (x :<| _) = x
+end Empty = 0
+
+main :: IO ()
+main = print (end (fromList [1, 2]))
+```
+
 A pragma can also leave out a result of the function. Where every member of
 the pragma views the same value through the same function, the checker
 compares the members with the function's result type, and rejects a pragma
