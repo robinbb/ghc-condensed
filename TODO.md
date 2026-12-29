@@ -1,5 +1,16 @@
 # To Do
 
+## First
+
+- text's `pure-haskell` option does not compile (found 2026-12-28, older
+  than that): `Data.Text.Internal.ArrayUtils` and `.Measure` use names of
+  the Prelude they do not import (`IO`, `fromInteger`), and
+  `Data.Text.Encoding` has unused imports, all in branches under
+  `PURE_HASKELL`, which no build here takes. The JavaScript target takes
+  them too, whatever the flag. Modules behind these may hide more: repair,
+  then typecheck the whole library with `-DPURE_HASKELL` and run text's
+  tests with the flag on.
+
 ## Failing tests (2026-12-16)
 
 Tests that fail now and did not fail on the fork's first test run (taken as
@@ -38,32 +49,6 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   pragma into every parser (`dropRemovedPragmas` and the corpus happy-lib
   copies). Measure the adjacent-`#` sites with the token stream first.
 
-The COMPLETE pragma, step 2 (2026-12-24): step 1 made the checker see
-through transparent pattern synonyms, extension A let a transparent synonym
-provide constraints and its constructors bind dictionaries and GADT
-equalities, literals joined the shape, and a pragma all of whose members the
-checker sees through is an error, unnecessary or false. Extensions B and C
-(2026-12-25) let a synonym and its constructors bind existentials and key a
-view through a top-level function by the function, so its pattern may fail;
-a pragma whose members cover their type is unnecessary even over views (a
-match that needs it to rule out an index, T13717's empty case on `Fin 'Z`,
-scrutinises the view's result instead), and one over views through functions
-that may fail is believed when the checker cannot show that they cover it.
-Step 3 (2026-12-28) removed the last pragmas of the libraries and the
-compiler, by defining each set of synonyms over one function or over data
-constructors, so that the checker proves the set total: OrdList,
-`Data.Sequence`, strict and lazy text, time's eras, integer-gmp's `Integer`
-and `KindRep`, whose two literal constructors became one, `KindRepLit`.
-What is left:
-
-- the testsuite's pragmas over opaque synonyms, the tests of the pragma
-  itself, and exceptionsrun001's deliberate false claim over an opaque
-  synonym;
-- a decision: nothing outside the testsuite needs the pragma now, so it
-  could be deleted. A synonym the checker cannot see through (a view
-  through a lambda, a partial application or a dictionary function that
-  can fail, a string literal) would then always need a catch-all.
-
 ## Build
 
 - Configure musl for a fully static build: a Nix shell whose C library is
@@ -74,6 +59,16 @@ What is left:
 
 ## Done
 
+- The COMPLETE pragma stays (decided 2026-12-28): a synonym the checker
+  cannot see through (a view through a lambda, a partial application or a
+  dictionary function that can fail, a string literal) has no other way to
+  make a match total without a catch-all. Between 2026-12-24 and 2026-12-28
+  the checker came to see through every other synonym, and to report a
+  pragma over such synonyms as unnecessary or false; the libraries and the
+  compiler then lost their last ones, each set of synonyms being defined
+  over one function or over data constructors. The testsuite keeps those
+  over opaque synonyms, the tests of the pragma itself, and
+  exceptionsrun001's deliberate false claim.
 - `base` and file-io open files close-on-exec on POSIX systems too
   (2026-12-28), and `base` duplicates them so, except into descriptors 0, 1
   and 2, which a child expects to inherit (Note [Close-on-exec] in

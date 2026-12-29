@@ -54,7 +54,8 @@ Read first:
   patch or an in-tree edit, never a reconsideration. The pattern-match
   checker never approximates (decided 2026-12-09): a match over
   `-fmax-pmcheck-models` is an error, not a throttled check, and the default
-  limit is 10,000, measured the same day.
+  limit is 10,000, measured the same day. The COMPLETE pragma stays (decided
+  2026-12-28), though nothing outside the testsuite uses one.
 - No commit while any test has gone from working to broken, unless the user
   explicitly permits that commit (2026-12-15). Before every commit, compare
   each test's state with the previous commit's, the corpus's included: a
