@@ -92,18 +92,22 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 - The fully static compiler, linked against musl (built 2026-12-28, in the
   worktree `../ghc-condensed-musl`, root `_build-musl`; README.md, "Nix").
   Stage 0 is on glibc and stage 1 on musl. `ghc`, `cabal` and `haddock` need
-  no shared library. The testsuite, without the performance tests, gave
-  11,394 passes on 2026-12-29, once interpreted code used the C library of
-  `ghc` itself (Note [The C library of a static interpreter] in
-  `libraries/ghci/cbits/LibcSymbols.c`). What is left:
+  no shared library. From an empty tree on 2026-12-29 it built, its
+  testsuite, without the performance tests, had no unexpected failure
+  (11,396 passes), and the three corpus tiers no unexpected result. The musl
+  shell sets `TEST_ENV`, so its performance metrics have references of their
+  own. What is left:
 
-  1. Two tests to skip or expect to fail: encoding004 (musl's `iconv` has no
-     CP936) and T10458 (a static program loads no shared library). Of the
-     tests marked fragile, ten failed here and not in the normal build: five
-     need a shared or a C++ library (ghcilink005, load_short_name,
-     plugins-external, T1407, T20010-ghci), four are GHC's #20706, a crash
-     in any static Linux compiler (`T5435_v_*`, T20494), and the tenth is
-     the next point.
+  1. GHC's #20706: `ghc` crashes with a segmentation fault in T5435_v_asm_a,
+     T5435_v_asm_b, T5435_v_gcc and T20494, whose programs load a C object
+     with initialisers through the rts linker. The tests are marked fragile
+     for a static compiler on Linux, so the testsuite does not count them.
+     Each prints its first initialiser's line and then dies. To do: find the
+     faulting address with gdb on one of them, see whether the fault is in
+     the second initialiser, the finaliser or the exit, and whether musl
+     matters or only the static linking; repair it, and drop the
+     `fragile(20706)` marks. This comes before point 2 and before static
+     becomes the default.
   2. Interpreted code has a `stdout` of its own, since a static `ghc` loads
      a second `base`, and under `ghc -e` and `runghc` it is block-buffered
      where the normal compiler's is not. Output is lost if the program
@@ -114,20 +118,27 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   4. The corpus was built and tested with it (2026-12-29): every package but
      sdl2 builds, and the rows with a `static` field in `manifest.yaml` say
      what musl cannot do. cabal-testsuite's ForeignLibs fails there too,
-     since it builds a shared library. The corpus's programs, 262 of them,
+     since it builds a shared library. The corpus's programs, 293 of them,
      are linked fully static and need no shared library; linked to musl's
      shared C library, the compiler's default, they gave the same results.
+     Cabal links the `Setup` programs of packages that have one to the
+     shared C library in either case.
+  5. Five more tests marked fragile fail with the static compiler only,
+     since they need a shared or a C++ library: ghcilink005,
+     load_short_name, plugins-external, T1407 and T20010-ghci.
 
 - Make the static build the default (asked for 2026-12-28): the musl shell
   and `fully_static` in place of the glibc shell and `default+late_ccs`. To
   settle first:
 
-  1. The testsuite's failures above, and SDL2, which nixpkgs does not build
-     for static musl.
+  1. The crashes and the lost output above, and SDL2: the one of nixpkgs
+     loads SDL3 as a shared library at run time.
   2. What is given up: the dynamic way, whose tests are then skipped,
      libnuma, and libdw's stack traces.
-  3. New references: the warnings baseline, the performance metrics, the
-     timings in CLAUDE.md, and the commands there and in README.md.
+  3. New references: the warnings baseline, the performance metrics (the
+     size metrics have theirs, the tests that `--skip-perf` leaves out do
+     not), the timings in CLAUDE.md, and the commands there and in
+     README.md.
 
 ## Done
 

@@ -143,7 +143,9 @@ build:
     $ hadrian/build -j --flavour=default+late_ccs+fully_static \
           --build-root=_build-musl
 
-`external-packages/README.md` says how to run the corpus with it.
+`external-packages/README.md` says how to run the corpus with it. The shell
+sets `TEST_ENV=musl`, under which the testsuite keeps its performance
+metrics apart from the usual build's.
 
 With [direnv][15], `echo 'use flake' > .envrc && direnv allow` loads the
 default shell automatically on entering the directory (`.envrc` and

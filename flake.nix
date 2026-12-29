@@ -127,6 +127,9 @@
         })).overrideAttrs (old: {
           CONFIGURE_ARGS = builtins.filter
             (a: builtins.match "--target=.*" a == null) old.CONFIGURE_ARGS;
+          # The testsuite's performance metrics are recorded and compared
+          # under this name, apart from the usual build's ("local").
+          TEST_ENV = "musl";
           # pkg-config would find a build tool's glibc libmagic first.
           buildInputs = (old.buildInputs or [ ])
             ++ builtins.attrValues (staticLibs system);
