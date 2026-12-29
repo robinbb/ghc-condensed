@@ -118,7 +118,10 @@ import Control.Monad.Fail (MonadFail)
 import Control.Monad(liftM)
 import Data.Array(Array,listArray)
 import Data.Bits(Bits(..))
-import Data.Int(Int32,Int64)   -- need whatever RegeOffset or #regoff_t type will be
+-- regoff_t is Int32 with glibc and Int64 with musl, so its type and
+-- RegOffset's are imported apart: with musl they are the same.
+import Data.Int (#{type regoff_t})
+import qualified Data.Int as RegOffset (Int64)
 import Foreign(Ptr, FunPtr, nullPtr, newForeignPtr,
                Storable(peekByteOff), allocaArray,
                allocaBytes, withForeignPtr,ForeignPtr,plusPtr,peekElemOff)
@@ -149,7 +152,7 @@ data CRegex   -- pointer tag for regex_t C type
 -- is before the character at that index offset, with the first
 -- character at index offset 0. So starting at 1 and ending at 2 means
 -- to take only the second character.
-type RegOffset = Int64
+type RegOffset = RegOffset.Int64
 --debugging 64-bit ubuntu
 type RegOffsetT = (#type regoff_t)
 

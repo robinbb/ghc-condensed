@@ -430,8 +430,12 @@ fullyStatic flavour =
      - so we respect that overriding of the Ways.  Any code that overrides
      - the Ways will need to include a Way that's not explicitly dynamic
      - (like "vanilla").
+     -
+     - Stage 0 is left alone: its programs only build the later stages, and
+     - the bootstrap compiler may be one on glibc, which cannot link them
+     - statically (the musl shell of flake.nix).
      -}
-    staticExec = mconcat
+    staticExec = notStage0 ? mconcat
         {-
          - Disable dynamic linking by the built ghc executable because the
          - statically-linked musl doesn't support dynamic linking, but will

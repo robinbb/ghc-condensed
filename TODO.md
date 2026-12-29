@@ -89,11 +89,38 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      delete it (`StgToJS`, `rts/js`, the `jsbits` of ghc-internal, process
      and unix, the test expectations, text's and bytestring's options).
 
-- Configure musl for a fully static build: a Nix shell whose C library is
-  musl, with static gmp, libffi, numa and libdw (or without the last two),
-  and Hadrian's `fully_static` flavour. The `fully-static` test is skipped
-  until then, since `have_fully_static_linking` asks for a musl system;
-  `mostly-static` covers what glibc allows (2026-12-27).
+- The fully static compiler, linked against musl (built 2026-12-28, in the
+  worktree `../ghc-condensed-musl`, root `_build-musl`; README.md, "Nix").
+  Stage 0 is on glibc and stage 1 on musl. `ghc`, `cabal` and `haddock` need
+  no shared library, and `-fully-static` programs, GHCi and Template Haskell
+  work, but for the first point here. The testsuite, without the performance
+  tests, gave 11,380 passes and 16 failures, nine of them in profiling tests
+  that pass once `late_ccs` is in the flavour. What is left:
+
+  1. Interpreted code that calls a C function with global state gets a
+     second C library, which nothing initialised: `malloc` crashes and
+     `getenv` finds no variable. A static program has no `dlsym`, so the rts
+     linker takes the function from musl's `libc.a` and not from the
+     compiler itself, which holds 675 of its 1,937 symbols (Note [Extra RTS
+     symbols] in `rts/RtsSymbols.c`). Five tests: GhciCurDir, T25414, T8242,
+     TH_Depends_Dir and multipleHomeUnits_recomp_th. A possible repair is to
+     link into the static `ghc` a generated `rtsExtraSyms` table of every
+     global symbol of `libc.a`, marked strong as `atexit` is.
+  2. Two tests to skip or expect to fail: encoding004 (musl's `iconv` has no
+     CP936) and T10458 (a static program loads no shared library).
+  3. libnuma and libdw are left out of the shell, so there is no NUMA
+     support and no libdw stack trace.
+
+- Make the static build the default (asked for 2026-12-28): the musl shell
+  and `fully_static` in place of the glibc shell and `default+late_ccs`. To
+  settle first:
+
+  1. The testsuite and the three corpus tiers pass with the static compiler.
+     The corpus also needs musl builds of the C libraries it links.
+  2. What is given up: the dynamic way, whose tests are then skipped,
+     libnuma, and libdw's stack traces.
+  3. New references: the warnings baseline, the performance metrics, the
+     timings in CLAUDE.md, and the commands there and in README.md.
 
 ## Done
 

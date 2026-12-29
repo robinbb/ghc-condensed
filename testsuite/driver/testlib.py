@@ -3,6 +3,7 @@
 # (c) Simon Marlow 2002
 #
 
+import ast
 import csv
 import io
 import shutil
@@ -37,8 +38,6 @@ from my_typing import *
 
 from threading import Timer
 from collections import OrderedDict
-
-from _elffile import ELFFile
 
 import asyncio
 import contextvars
@@ -1045,18 +1044,18 @@ def have_fully_static_linking( ) -> bool:
     return is_musl()
 
 def is_musl( ) -> bool:
-    ''' Whether we're on a musl system '''
+    ''' Whether the compiler under test links its programs against musl. Its C
+        compiler knows; the C library of the Python that runs the testsuite
+        need not be the same. '''
     if config.is_musl is None:
-        try:
-            with open(sys.executable, "rb") as f:
-                ld = ELFFile(f).interpreter
-        except (OSError, TypeError, ValueError):
-            config.is_musl = False
-        else:
-            if ld is None or "musl" not in ld:
-                config.is_musl = False
-            else:
-                config.is_musl = True
+        info = subprocess.run('{} --info'.format(config.compiler),
+                              shell=True, check=True,
+                              stdout=subprocess.PIPE, encoding='UTF-8').stdout
+        # The output is a list of pairs of strings, for Python as for Haskell.
+        cc = dict(ast.literal_eval(info.strip()))['C compiler command']
+        machine = subprocess.run([cc, '-dumpmachine'], check=True,
+                                 stdout=subprocess.PIPE, encoding='UTF-8').stdout
+        config.is_musl = 'musl' in machine
     return config.is_musl
 
 def have_dynamic_prof( ) -> bool:

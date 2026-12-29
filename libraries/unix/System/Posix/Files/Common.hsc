@@ -156,10 +156,13 @@ import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just), maybe)
-import Data.Bool (Bool(True))
+import Data.Bool (Bool(..))
 import Data.Function (($))
 import Control.Monad (Monad(return))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((==)))
+#ifdef STATX_ATTR_COMPRESSED
+import Data.Eq (Eq((/=)))
+#endif
 import Data.Ord (Ord((<)))
 import Data.Enum (Enum)
 import Data.Semigroup (Semigroup((<>)))
@@ -1015,7 +1018,7 @@ newtype ExtendedFileStatus = ExtendedFileStatus (ForeignPtr CStatx) -- ^ The con
 -- | The "preferred" block size for efficient filesystem I/O.
 -- (Writing to a file in smaller chunks may cause an inefficient read-modify-rewrite.)
 fileBlockSizeX             :: ExtendedFileStatus -> CBlkSize
-#if HAVE_STATX
+#ifdef STATX_ATTR_COMPRESSED
 -- | Further status information about the file.
 fileAttributesX            :: ExtendedFileStatus -> CAttributes
 #endif
@@ -1036,7 +1039,7 @@ fileSizeX                  :: ExtendedFileStatus -> Word64
 -- | The  number of blocks allocated to the file on the medium, in 512-byte units.
 -- (This may be smaller than stx_size/512 when the file has holes.)
 fileBlocksX                :: ExtendedFileStatus -> Word64
-#if HAVE_STATX
+#ifdef STATX_ATTR_COMPRESSED
 -- | A mask indicating which bits in 'fileAttributesX' are supported by the VFS and the filesystem.
 fileAttributesMaskX        :: ExtendedFileStatus -> CAttributes
 #endif
@@ -1113,11 +1116,15 @@ isSocketX statx =
   (fileModeX statx `intersectFileModes` fileTypeModes) == socketMode
 
 #if HAVE_STATX
+-- The kernel headers have defined the attributes since statx itself; musl
+-- defines none of them.
+#ifdef STATX_ATTR_COMPRESSED
 testFlag :: ExtendedFileStatus -> CAttributes -> Bool
 testFlag ex flag =
   let attributes = fileAttributesX ex
       attributes_mask = fileAttributesMaskX ex
   in (attributes .&. attributes_mask .&. flag) /= 0
+#endif
 
 #ifdef STATX_ATTR_COMPRESSED
 fileCompressedX ex = testFlag ex (#const STATX_ATTR_COMPRESSED)
@@ -1190,8 +1197,10 @@ mountIDX _ = error "mountIDX not available on this platform"
 fileBlockSizeX (ExtendedFileStatus statx) = unsafePerformIO $ do
   r <- withForeignPtr statx $ (#peek struct statx, stx_blksize) :: IO Word32
   return $ CBlkSize (fromIntegral r)
+#ifdef STATX_ATTR_COMPRESSED
 fileAttributesX (ExtendedFileStatus statx) =
   unsafePerformIO $ withForeignPtr statx $ (#peek struct statx, stx_attributes)
+#endif
 #ifdef STATX_NLINK
 linkCountX (ExtendedFileStatus statx) = unsafePerformIO $ do
   links <- withForeignPtr statx $ (#peek struct statx, stx_nlink) :: IO Word32
@@ -1243,8 +1252,10 @@ fileBlocksX (ExtendedFileStatus statx) =
 {-# WARNING fileBlocksX "fileBlocksX: not available on this platform, will throw error (CPP guard: @#if STATX_BLOCKS@)" #-}
 fileBlocksX _ = error "fileBlocksX not available on this platform"
 #endif
+#ifdef STATX_ATTR_COMPRESSED
 fileAttributesMaskX (ExtendedFileStatus statx) =
   unsafePerformIO $ withForeignPtr statx $ (#peek struct statx, stx_attributes_mask)
+#endif
 #ifdef STATX_ATIME
 accessTimeHiResX (ExtendedFileStatus statx) =
   unsafePerformIO $ withForeignPtr statx $ \statx_ptr -> do

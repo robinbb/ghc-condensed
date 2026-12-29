@@ -16,4 +16,6 @@ fully-static:
 	"$(GHC_PKG)" --no-user-package-db -f $(LOCAL_PKGCONF) register test/test.pkg -v0
 	"$(TEST_HC)" $(TEST_HC_OPTS) --make -fully-static -hide-all-packages -package-db $(LOCAL_PKGCONF)/ -package base -package-id test-1.0 Hello.hs
 	./Hello
-	ldd Hello 2>&1 | grep -q "Not a valid dynamic program"
+	# No dynamic loader and no shared library
+	readelf -ldW Hello > Hello.segments
+	! grep -E 'INTERP|NEEDED' Hello.segments

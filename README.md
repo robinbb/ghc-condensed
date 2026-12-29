@@ -133,6 +133,20 @@ The default shell is deliberately lean. Two variants add more:
     $ nix develop .#ide            # + haskell-language-server and clangd
     $ nix develop .#docs           # + Sphinx and XeLaTeX for the docs
 
+A further shell builds a compiler that is itself fully static, linked
+against musl, and whose programs are too with `-fully-static`. Use a
+worktree of its own, since configure overwrites the settings of the usual
+build:
+
+    $ nix develop .#musl
+    $ ./boot && configure_ghc
+    $ hadrian/build -j --flavour=default+late_ccs+fully_static \
+          --build-root=_build-musl
+
+In that compiler, interpreted code (GHCi, Template Haskell) that calls a C
+function with global state, such as `malloc`, crashes or gets a wrong
+answer: see `TODO.md`, "Build".
+
 With [direnv][15], `echo 'use flake' > .envrc && direnv allow` loads the
 default shell automatically on entering the directory (`.envrc` and
 `.direnv/` are git-ignored). The nixpkgs snapshot (nixos-26.05, which

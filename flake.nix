@@ -91,6 +91,28 @@
         ide = mkShell system { withIde = true; };
         # Adds the tools needed to build the user's guide and haddocks.
         docs = mkShell system { withDocs = true; };
+        # For a fully static compiler, linked against musl, whose programs
+        # can be fully static too (Hadrian's fully_static flavour). The
+        # bootstrap compiler is the usual one, on glibc, since nixpkgs caches
+        # no GHC that runs on musl: configure takes stage 0's C compiler from
+        # it, and musl's, which makes the later stages, from CC. That is no
+        # cross build, as the programs run on this machine, and Hadrian
+        # cannot tell linux from linux-musl, so --target is dropped again.
+        # The C libraries are static ones (pkgsStatic). libnuma and libdw
+        # are left out: the rts needs neither, and nixpkgs' elfutils does
+        # not evaluate for static musl.
+        musl = (ghc-nix.legacy ({ inherit system; } // common // {
+          crossTarget = "x86_64-unknown-linux-musl";
+          # clang, which only the LLVM backend uses, stays the host's: the
+          # static one is not cached, and brings a build of GCC and LLVM.
+          crossPkgsFor = pkgs: pkgs.pkgsStatic // {
+            inherit (pkgs) llvmPackages_20;
+          };
+          withNuma = false;
+        })).overrideAttrs (old: {
+          CONFIGURE_ARGS = builtins.filter
+            (a: builtins.match "--target=.*" a == null) old.CONFIGURE_ARGS;
+        });
       });
     };
 }
