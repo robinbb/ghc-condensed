@@ -4,14 +4,15 @@
 
 module Data.Text.Internal.ArrayUtils (memchr) where
 
-import Data.Function (($))
 import Data.Int (Int)
-import Prelude (fromIntegral)
 
 #if defined(PURE_HASKELL)
 import qualified Data.Text.Array as A
 import Data.List (elemIndex)
+import Prelude (Maybe(..), fromInteger)
 #else
+import Data.Function (($))
+import Prelude (fromIntegral)
 import Foreign.C.Types
 import System.Posix.Types (CSsize(..))
 #endif

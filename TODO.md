@@ -2,14 +2,31 @@
 
 ## First
 
-- text's `pure-haskell` option does not compile (found 2026-12-28, older
-  than that): `Data.Text.Internal.ArrayUtils` and `.Measure` use names of
-  the Prelude they do not import (`IO`, `fromInteger`), and
-  `Data.Text.Encoding` has unused imports, all in branches under
-  `PURE_HASKELL`, which no build here takes. The JavaScript target takes
-  them too, whatever the flag. Modules behind these may hide more: repair,
-  then typecheck the whole library with `-DPURE_HASKELL` and run text's
-  tests with the flag on.
+- Options of text and bytestring that no build here turns on, broken by the
+  fork's rewrites, which only the built code tested (found 2026-12-28 by
+  typechecking each):
+
+  - text's `simdutf`, on by default in its cabal file and off in Hadrian
+    except in the flavour `+text_simdutf`: `Internal.Validate.Simd` and
+    `Internal.Encoding` lack an import of `IO`.
+  - text's `developer`, whose assertions (`ASSERTS`) in `Data.Text.Array`
+    use variables that are gone (`i`, `ma`, `count`): 19 errors.
+  - bytestring's `pure-haskell`, which the JavaScript target takes too: an
+    identity conversion in `Short.Internal` (line 1493).
+
+  Modules behind these may hide more, as each count stops at the first
+  failing module of a chain. Repair each, typecheck its library whole with
+  the option on, and run the library's tests against it.
+
+- text's own test suite is never compiled: its wrapper is left out of the
+  corpus for `tasty-inspection-testing`, which does not build here, and its
+  imports are broken. The sources use that package only under
+  `MIN_VERSION_tasty_inspection_testing`, so the suite can run without it:
+  with the imports repaired in a scratch copy
+  (`_build-work/text-tests/tests`), 618 tests pass, in about five seconds.
+  Repair the tree's copy, have `intree.rb` leave the package out of the
+  wrapper, and run the suite in tier 1 (`tests: true` in the manifest).
+  Until then a change to text is tested only through other packages.
 
 ## Failing tests (2026-12-16)
 
@@ -51,6 +68,27 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Build
 
+- Build for JavaScript (target `javascript-unknown-ghcjs`; GHCJS was the
+  separate project whose work GHC 9.6 took in). Nothing has compiled the
+  libraries' JavaScript branches since the fork began: 50 files test
+  `javascript_HOST_ARCH`, and a missing import, an unused name or an
+  incomplete match is an error in each. `compiler/GHC/StgToJS` is compiled
+  in every build, but its output is untested. In stages (2026-12-28):
+
+  1. A fourth shell in `flake.nix` with ghc.nix's `crossTarget` set to the
+     target and `withEMSDK` on (Emscripten 5.0.6 and Node, from the pinned
+     nixpkgs; whether this GHC accepts so recent an Emscripten is not
+     known), and the repair of bytestring's `pure-haskell` branches, under
+     "First", which can be tested without the shell (text's are done).
+  2. The compiler and the libraries built for the target, in a git worktree
+     of its own, since configure overwrites the native build's settings;
+     repairs until a small program runs under Node.
+  3. The testsuite once, to see how much fails: 125 `.T` files have special
+     cases for the target.
+  4. A decision: keep the backend, and say when this build is repeated, or
+     delete it (`StgToJS`, `rts/js`, the `jsbits` of ghc-internal, process
+     and unix, the test expectations, text's and bytestring's options).
+
 - Configure musl for a fully static build: a Nix shell whose C library is
   musl, with static gmp, libffi, numa and libdw (or without the last two),
   and Hadrian's `fully_static` flavour. The `fully-static` test is skipped
@@ -59,6 +97,12 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- text compiles with its `pure-haskell` option again (2026-12-28), whose
+  branches the JavaScript target takes. The import rewriting of 79c010fe1b
+  had listed only the names the C branches use: `ArrayUtils` and `Measure`
+  lacked Prelude names, and `Data.Text.Encoding` imported three that only
+  the C branch needs. No C routine of text is linked with it, and text's 618
+  tests pass against it, in a scratch copy with their imports repaired.
 - The COMPLETE pragma stays (decided 2026-12-28): a synonym the checker
   cannot see through (a view through a lambda, a partial application or a
   dictionary function that can fail, a string literal) has no other way to

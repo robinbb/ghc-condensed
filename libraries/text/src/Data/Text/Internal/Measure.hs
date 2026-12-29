@@ -23,6 +23,7 @@ import GHC.Exts
 #if defined(PURE_HASKELL)
 import GHC.Word
 import Data.Text.Internal.Encoding.Utf8 (utf8LengthByLeader)
+import Prelude
 #endif
 
 import Foreign.C.Types (CSize(..))
