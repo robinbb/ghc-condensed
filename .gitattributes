@@ -2,6 +2,10 @@
 # don't convert anything on checkout
 * text=auto eol=lf
 testsuite/tests/parser/should_run/T25375.hs text=auto eol=crlf
-# shakespeare's tests quote CRLF text that must come from the file itself
+# shakespeare's tests quote CRLF text that must come from the file itself, and
+# file-embed's compare the embedded files
+external-packages/vendored/shakespeare/test/Text/CssSpec.hs text=auto eol=crlf
+external-packages/vendored/file-embed/test/sample/** text=auto eol=crlf
+external-packages/projects/purescript/vendored/file-embed-*/test/sample/** text=auto eol=crlf
 external-packages/vendored/shakespeare/test/Text/HamletSpec.hs text=auto eol=crlf
 external-packages/vendored/shakespeare/test/Text/Shakespeare/TextSpec.hs text=auto eol=crlf
