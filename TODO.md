@@ -118,10 +118,11 @@ What is left:
   now, the work runs under it and the flag is set last (Note [Initialising
   the linker] in `rts/Linker.c`, test initLinkerConcurrent). And hie-bios
   wrote its wrapper scripts through a descriptor that child processes
-  inherit, so cabal met "Text file busy"; it writes them close-on-exec. The
-  remedies listed here before were wrong: hie-bios already wrote a temporary
-  file and renamed it, which does not help, since the file is busy under any
-  name, and it is cabal that starts the script, so hie-bios cannot retry.
+  inherit, so cabal met "Text file busy"; it wrote them close-on-exec until
+  `base` did so itself, and its patch went on 2026-12-28. The remedies
+  listed here before were wrong: hie-bios already wrote a temporary file and
+  renamed it, which does not help, since the file is busy under any name,
+  and it is cabal that starts the script, so hie-bios cannot retry.
   bios-tests then passed 20 runs in 20. That alone shows little, since the
   previous build failed only 1 in 20 the same day, not the 3 in 7 of
   2026-12-23; but its six GHC-session tests crashed 5 times in 221 runs

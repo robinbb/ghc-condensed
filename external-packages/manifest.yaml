@@ -11238,11 +11238,6 @@ packages:
     Later hunk: CabalType and StackType are transparent pattern synonyms,
     which this compiler's checker sees through, so their two COMPLETE pragmas
     are gone.
-    Later hunk: the wrapper scripts are written close-on-exec, through
-    file-io's openFileWithCloseOnExec, and cacheFileIn names its temporary
-    file itself, since the descriptor withTempFile opens is inherited too:
-    a process started meanwhile kept the script busy, and cabal failed with
-    "Text file busy".
 - name: doctest
   version: 0.25.0.2
   tier: 1
