@@ -10,8 +10,9 @@
  * Most ABIs allow an object to define initializers and finalizers to be run
  * at load/unload time, respectively. These are represented in two ways:
  *
- *  - a `.init`/`.fini` section which contains a function of type init_t which
- *    is to be executed during initialization/finalization.
+ *  - a `.init`/`.fini` section which contains code to be executed during
+ *    initialization/finalization. See Note [.init and .fini sections are
+ *    fragments].
  *
  *  - `.ctors`/`.dtors` sections; these contain an array of pointers to
  *    `init_t`/`fini_t` functions, all of which should be executed at
@@ -49,6 +50,43 @@
  * For more about how the code generator emits initializers and finalizers see
  * Note [Initializers and finalizers in Cmm] in GHC.Cmm.InitFini.
  */
+
+/*
+ * Note [.init and .fini sections are fragments]
+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ * In an ELF object a .init or .fini section is not a function but a piece of
+ * one. The system linker joins the pieces of all objects between those of
+ * crti.o and crtn.o, which hold the prologue and the epilogue. A piece is
+ * typically one call, with no return after it. OpenSSL's libcrypto.a has such a
+ * section, `call OPENSSL_cpuid_setup`: called as a function, it runs on into
+ * whatever follows it in memory.
+ *
+ * So ocGetNames_ELF puts the instructions of crti.o and crtn.o on x86-64 before
+ * and after the copy of the section: an 8-byte adjustment, which aligns the
+ * stack for the calls in the piece, and a return. The function to call begins
+ * INITFINI_PROLOGUE_SIZE bytes before the section. On other architectures the
+ * section is still called as it is.
+ *
+ * Only a static archive shows this, since the dynamic linker runs the
+ * initializers of a shared library. Hence the C libraries of a fully static
+ * compiler, which has no dynamic linker, need it.
+ */
+#if defined(INITFINI_FRAGMENTS)
+const uint8_t initFiniPrologue[INITFINI_PROLOGUE_SIZE] =
+    { 0x48, 0x83, 0xec, 0x08 };         // sub $8,%rsp
+const uint8_t initFiniEpilogue[INITFINI_EPILOGUE_SIZE] =
+    { 0x48, 0x83, 0xc4, 0x08, 0xc3 };   // add $8,%rsp; ret
+#endif
+
+// The function a .init or .fini section stands for.
+static void *initFiniFunction(Section *section)
+{
+#if defined(INITFINI_FRAGMENTS)
+    return (uint8_t*)section->start - INITFINI_PROLOGUE_SIZE;
+#else
+    return section->start;
+#endif
+}
 
 // Priority follows the init_array definition: initializers are run
 // lowest-to-highest, finalizers run highest-to-lowest.
@@ -116,13 +154,13 @@ static bool runInitFini(struct InitFiniList **head)
         Section *section = slist->section;
         switch (slist->kind) {
         case INITFINI_INIT: {
-            init_t *init = (init_t*)section->start;
-            (*init)(argc, argv, envv);
+            init_t init = (init_t)initFiniFunction(section);
+            init(argc, argv, envv);
             break;
         }
         case INITFINI_FINI: {
-            fini_t *fini = (fini_t*)section->start;
-            (*fini)();
+            fini_t fini = (fini_t)initFiniFunction(section);
+            fini();
             break;
         }
         case INITFINI_CTORS: {

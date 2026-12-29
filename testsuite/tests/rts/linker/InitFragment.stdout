@@ -1,0 +1,2 @@
+init: 2 calls, 2 with an aligned stack
+fini: 1 call

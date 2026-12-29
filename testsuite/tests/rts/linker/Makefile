@@ -159,3 +159,9 @@ T6107:
 	"$(TEST_HC)" -c T6107_sym2.s -o T6107_sym2.o -v0
 	"$(TEST_HC)" $(TEST_HC_OPTS) T6107.hs -o T6107 -v0
 	./T6107
+
+.PHONY: InitFragment
+InitFragment:
+	'$(TEST_HC)' $(TEST_HC_OPTS) -v0 -optc-fno-omit-frame-pointer -c InitFragment_obj.c -o InitFragment_obj.o
+	'$(TEST_HC)' $(filter-out -rtsopts, $(TEST_HC_OPTS)) -v0 -no-hs-main InitFragment.c -o InitFragment
+	./InitFragment

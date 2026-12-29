@@ -730,11 +730,20 @@ ocGetNames_ELF ( ObjectCode* oc )
        *
        * See Note [Initializers and finalizers (ELF)].
        */
+#if defined(INITFINI_FRAGMENTS)
+      bool fragment = false;
+#endif
       if (kind == SECTIONKIND_CODE_OR_RODATA
             && 0 == memcmp(".init", sh_name, 5)) {
+#if defined(INITFINI_FRAGMENTS)
+          fragment = true;
+#endif
           addInitFini(&oc->info->init, &oc->sections[i], INITFINI_INIT, 0);
       } else if (kind == SECTIONKIND_CODE_OR_RODATA
             && 0 == memcmp(".fini", sh_name, 5)) {
+#if defined(INITFINI_FRAGMENTS)
+          fragment = true;
+#endif
           addInitFini(&oc->info->fini, &oc->sections[i], INITFINI_FINI, 0);
       } else if (kind == SECTIONKIND_INIT_ARRAY
             || 0 == memcmp(".init_array", sh_name, 11)) {
@@ -867,6 +876,23 @@ ocGetNames_ELF ( ObjectCode* oc )
            */
           memcpy(start, oc->image + offset, size);
 #else
+#if defined(INITFINI_FRAGMENTS)
+          if (fragment) {
+              // See Note [.init and .fini sections are fragments].
+              StgWord before = roundUpToAlign(INITFINI_PROLOGUE_SIZE, align);
+              uint8_t *mem = m32_alloc(oc->rx_m32,
+                                       before + size + INITFINI_EPILOGUE_SIZE,
+                                       align);
+              if (mem == NULL) goto fail;
+              start = mem + before;
+              memcpy(mem + before - INITFINI_PROLOGUE_SIZE, initFiniPrologue,
+                     INITFINI_PROLOGUE_SIZE);
+              memcpy(start, oc->image + offset, size);
+              memcpy((uint8_t*)start + size, initFiniEpilogue,
+                     INITFINI_EPILOGUE_SIZE);
+              alloc = SECTION_M32;
+          } else
+#endif
           if (USE_CONTIGUOUS_MMAP || RtsFlags.MiscFlags.linkerAlwaysPic) {
               // already mapped.
               start = oc->image + offset;

@@ -198,3 +198,10 @@ test('initLinkerConcurrent',
       only_ways(threaded_ways),
       when(opsys('mingw32') or opsys('darwin'), skip)], # pthread barriers
      compile_and_run, ['-no-hs-main'])
+
+# An object's .init section is a fragment, not a function
+test('InitFragment',
+     [req_rts_linker,
+      extra_files(['InitFragment.c', 'InitFragment_obj.c']),
+      unless(arch('x86_64') and opsys('linux'), skip)],
+     makefile_test, ['InitFragment'])
