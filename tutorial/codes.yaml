@@ -173,7 +173,9 @@ GHC-39999:
     deleted extension had solved or avoided: a type that the monomorphism
     restriction had fixed, a kind that PolyKinds now leaves open, a literal
     that NumDecimals read as an integer, a `do` block that ApplicativeDo
-    had desugared without `Monad`.
+    had desugared without `Monad`. Where the type is a function's and the
+    message names a syntactic negation, a negated call such as `-log x`
+    needs brackets.
 
 GHC-40091:
   description: >-

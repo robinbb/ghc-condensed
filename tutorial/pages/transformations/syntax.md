@@ -458,7 +458,7 @@ A minus sign is a negation in ghc-condensed when a space or an opening
 bracket comes before it and neither a space nor a closing bracket comes
 after it. Every other minus sign is the operator. GHC has the same rule
 under LexicalNegation, which is off by default; otherwise it reads a minus
-sign as a negation wherever nothing stands to its left. Four forms
+sign as a negation wherever nothing stands to its left. Five forms
 therefore mean something else in the fork:
 
 | Written so     | In GHC                  | In ghc-condensed                           |
@@ -466,13 +466,16 @@ therefore mean something else in the fork:
 | `f -1`, `f -x` | `f - 1`, a subtraction  | `f (-1)`, an application                   |
 | `(- x)`        | `x` negated             | a section: the function that subtracts `x` |
 | `y = - 5`      | the number -5           | a parse error                              |
+| `-f x`         | `-(f x)`                | an error: `-` negates the function `f`     |
 | `-x ^ 2`       | `-(x ^ 2)`              | an error: `-` now binds tighter            |
 
 The first form is the commonest. Most often the result is a type error,
 `GHC-83865`, since a number is not a function. Where a name or a bracket
 follows the sign, as in `length s -n`, a module that does not import
-`negate` gets `GHC-76037` instead, with the suggestion to import it. The
-repair is the same for both, and `negate` stays out of the import list.
+`negate` gets `GHC-76037` instead, with the suggestion to import it. Where
+a number stands to the left, as in `1 -(x / 2)`, the error is `GHC-39999`:
+the number would have to be a function. The repair is the same for all
+three, and `negate` stays out of the import list.
 
 ```{.haskell example=minus-argument variant=before ghc=ok staging-options="-XLexicalNegation" ghc-staged=fail:GHC-83865 fork=fail:GHC-83865 run=yes}
 module Main (main) where
@@ -555,6 +558,46 @@ main :: IO ()
 main = print lowest
 ```
 
+### A negated function call
+
+In GHC, `-log x` negates the result of the call. In the fork the sign takes
+only the name after it, so the program would negate the function `log` and
+apply the result to `x`. The error is `GHC-39999`: a function type has no
+`Num` instance. The message speaks of a "syntactic negation" and suggests a
+missing argument, but the fault is the missing brackets. This is a common
+form in numeric code.
+
+```{.haskell example=negated-call variant=before ghc=ok staging-options="-XLexicalNegation" ghc-staged=fail:GHC-39999 fork=fail:GHC-39999 run=yes}
+module Main (main) where
+
+import Prelude (Double, IO, fromInteger, log, negate, print, (/), (+))
+
+score :: Double -> Double
+score x = -log x / 2 + 1
+
+main :: IO ()
+main = print (score 4)
+```
+
+The rewrite puts the call in brackets, with whatever multiplies or divides
+it.
+
+```{.haskell example=negated-call variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude (Double, IO, fromInteger, log, negate, print, (/), (+))
+
+score :: Double -> Double
+score x = -(log x / 2) + 1
+
+main :: IO ()
+main = print (score 4)
+```
+
+A module that does not import `negate` gets `GHC-76037` first. Here the
+negation is meant, so `negate` joins the import list, and the brackets are
+needed as well.
+
 ### A negation before a tighter operator
 
 In GHC a negation binds as loosely as a subtraction, so `-t ^ 2` negates
@@ -562,7 +605,9 @@ the square. In the fork it binds tighter than every operator, which would
 square the negated number and change the result without a word. The fork
 therefore rejects a negation that begins the left operand of an operator
 tighter than `+` and `-`, with `GHC-88747`, or with `GHC-46878` in a
-section such as `(-x ^)`.
+section such as `(-x ^)`. The operators `*` and `/` are exempt; [the next
+part](#a-negated-product-or-quotient) treats them. In ``-x * y `mod` z`` the
+fork still sees the negation before `mod`.
 
 ```{.haskell example=negation-before-power variant=before ghc=ok staging-options="-XLexicalNegation" fork=fail:GHC-88747 run=yes}
 module Main (main) where
@@ -576,8 +621,9 @@ main :: IO ()
 main = print (height 3)
 ```
 
-Brackets say which of the two is meant. To keep what the program did, put
-them around the whole operand.
+Brackets say which of the two is meant. To keep what the program did, open
+them after the sign and close them before the next operator that binds no
+tighter than `+`, or at the end of the expression if there is none.
 
 ```{.haskell example=negation-before-power variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
 module Main (main) where
@@ -592,9 +638,144 @@ main = print (height 3)
 ```
 
 The same goes for ``-x `div` y`` and ``-x `mod` y``, whose two readings
-round differently. The operators `*` and `/` are exempt, since both
-readings give the same product or quotient, but in ``-x * y `mod` z`` the
-fork still sees the negation before `mod`.
+round differently, and for an operator that takes an element out of a
+structure, such as `!`. There the brackets hold more than the operand of
+`!`, since the quotient binds tighter than `+` too.
+
+```{.haskell example=negated-element variant=before ghc=ok staging-options="-XLexicalNegation" ghc-staged=fail:GHC-39999 fork=fail:GHC-88747 run=yes}
+module Main (main) where
+
+import Data.Array (Array, listArray, (!))
+import Prelude (Double, IO, Int, fromInteger, negate, print, (/), (+))
+
+offset :: Array Int Double -> Double
+offset r = -r!1 / r!0 + 1
+
+main :: IO ()
+main = print (offset (listArray (0, 1) [4, 3]))
+```
+
+```{.haskell example=negated-element variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Array (Array, listArray, (!))
+import Prelude (Double, IO, Int, fromInteger, negate, print, (/), (+))
+
+offset :: Array Int Double -> Double
+offset r = -(r!1 / r!0) + 1
+
+main :: IO ()
+main = print (offset (listArray (0, 1) [4, 3]))
+```
+
+The fork accepts `-(r!1) / r!0` as well, but that negates the element and
+not the quotient, which is a change for some types, as the next part shows.
+
+### A negated product or quotient
+
+The fork reports nothing for a negation before `*` or `/`. It negates the
+first operand, where GHC negates the result. For `Int`, `Integer`,
+`Rational`, `Float` and `Double` the two are the same. For two groups of
+types they are not, and neither compiler says so:
+
+- **The types of Data.Fixed**, and `NominalDiffTime` and `DiffTime` of the
+  time package, which are built on them. Their products and quotients are
+  rounded down, so the result differs in its last decimal.
+- **`Complex`**. A zero part of the result can have the other sign, and
+  functions such as `phase`, `sqrt` and `log` then give an answer on the
+  other side of their cut.
+
+A numeric type that a package defines can behave in either way.
+
+This program compiles with both compilers. GHC's prints -0.33 and
+-3.141592653589793, and the fork's prints -0.34 and 3.141592653589793.
+
+```{.haskell example=negated-quotient variant=before ghc=ok staging-options="-XLexicalNegation" ghc-staged=ok fork=ok}
+module Main (main) where
+
+import Data.Complex (Complex ((:+)), phase)
+import Data.Fixed (Centi)
+import Prelude (Double, IO, fromInteger, negate, print, (/), (>>))
+
+refund :: Centi -> Centi
+refund price = -price / 3
+
+direction :: Complex Double -> Double
+direction z = phase (-z / 2)
+
+main :: IO ()
+main = do
+  print (refund 1)
+  print (direction (3 :+ 0))
+```
+
+The rewrite puts the whole product or quotient in brackets.
+
+```{.haskell example=negated-quotient variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Complex (Complex ((:+)), phase)
+import Data.Fixed (Centi)
+import Prelude (Double, IO, fromInteger, negate, print, (/), (>>))
+
+refund :: Centi -> Centi
+refund price = -(price / 3)
+
+direction :: Complex Double -> Double
+direction z = phase (-(z / 2))
+
+main :: IO ()
+main = do
+  print (refund 1)
+  print (direction (3 :+ 0))
+```
+
+```{.haskell .hidden example=negated-quotient variant=expected staging-options="-XLexicalNegation" fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "-0.33"
+  putStrLn "-3.141592653589793"
+```
+
+```{.haskell .hidden example=negated-quotient-unbracketed fork=ok run=yes}
+module Main (main) where
+
+import Data.Complex (Complex ((:+)), phase)
+import Data.Fixed (Centi)
+import Prelude (Double, IO, fromInteger, negate, print, (/), (>>))
+
+refund :: Centi -> Centi
+refund price = -price / 3
+
+direction :: Complex Double -> Double
+direction z = phase (-z / 2)
+
+main :: IO ()
+main = do
+  print (refund 1)
+  print (direction (3 :+ 0))
+```
+
+```{.haskell .hidden example=negated-quotient-unbracketed variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "-0.34"
+  putStrLn "3.141592653589793"
+```
+
+No compiler finds these places, so search for them before the port. Look at
+each negation before `*` or `/` in a function whose signature names one of
+these types, and in an overloaded function, which a caller can use at one
+of them unless its constraints include `Integral` or `RealFloat`. The
+brackets are right for every type, so where the type is in doubt, add them.
 
 ### Negative literals
 
@@ -604,20 +785,89 @@ negations are such literals does not use `negate`, and an import list that
 names it is reported, `GHC-38856`. A negative zero is the exception: `-0.0`
 still calls `negate`.
 
-One result changes without a report. A type whose `fromRational` rounds
+Two results change without a report. A type whose `fromRational` rounds
 down now rounds the negative number: `-38.001 :: Centi`, from Data.Fixed,
 is -38.01 in the fork and -38.00 in GHC. Look for negative literals of
 Data.Fixed's types that have more decimals than the type holds, and write
 the rounded value.
 
+At `Complex`, the imaginary part of a negative literal is 0 in the fork and
+-0 in GHC, so `phase` of the literal is π in the fork and -π in GHC.
+
+```{.haskell example=negative-complex-literal variant=before ghc=ok staging-options="-XLexicalNegation" ghc-staged=ok fork=ok}
+module Main (main) where
+
+import Data.Complex (Complex, phase)
+import Prelude (Double, IO, fromInteger, print)
+
+start :: Complex Double
+start = -2
+
+main :: IO ()
+main = print (phase start)
+```
+
+The rewrite calls `negate`.
+
+```{.haskell example=negative-complex-literal variant=after staging-options="-XLexicalNegation" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Data.Complex (Complex, phase)
+import Prelude (Double, IO, fromInteger, negate, print)
+
+start :: Complex Double
+start = negate 2
+
+main :: IO ()
+main = print (phase start)
+```
+
+```{.haskell .hidden example=negative-complex-literal variant=expected staging-options="-XLexicalNegation" fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "-3.141592653589793"
+```
+
+```{.haskell .hidden example=negative-complex-literal-kept fork=ok run=yes}
+module Main (main) where
+
+import Data.Complex (Complex, phase)
+import Prelude (Double, IO, fromInteger, print)
+
+start :: Complex Double
+start = -2
+
+main :: IO ()
+main = print (phase start)
+```
+
+```{.haskell .hidden example=negative-complex-literal-kept variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "3.141592653589793"
+```
+
 ### Staging with GHC
 
 GHC's `-XLexicalNegation` gives the minus sign the fork's meaning, with the
-fork's codes for the first three forms and the same negative literals. It
-does not report the fourth: under the option GHC accepts `-t ^ 2` and
+fork's codes for the first four forms and the same negative literals. It
+does not report the fifth: under the option GHC accepts `-t ^ 2` and
 squares the negated number. Find these before you turn the option on, by
-searching for a minus sign before `^`, `^^`, `**`, `div`, `mod`, `quot` and
-`rem`, or leave them for the fork to find.
+searching for a minus sign before `^`, `^^`, `**`, `div`, `mod`, `quot`,
+`rem` and the operators that the package defines or imports with a
+precedence above 6, or leave them for the fork to find. Before `!` GHC does
+report it, as `GHC-39999`, since an array cannot be negated.
+
+The option also changes the products, quotients and literals of Data.Fixed's
+types and of `Complex` as the fork does, and as silently. A test of the
+program's output that passes with GHC and fails under the option points to
+one of them.
 
 ## Operators with a space on one side
 

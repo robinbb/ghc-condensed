@@ -31,6 +31,8 @@ application, and a module whose only negations are literals does not use
   explains.
 - Look at negative literals of the types of Data.Fixed: one with more
   decimals than its type holds is rounded the other way, without a report.
+- Write a negative literal of a `Complex` type as `negate 2`. The imaginary
+  part of `-2` is 0, where GHC has -0, and neither compiler reports it.
 - Delete the extension wherever it is named: in `LANGUAGE` pragmas, where
   ghc-condensed rejects it as an unsupported extension (`GHC-46537`), and in
   `-X` options, including a Cabal file's `default-extensions`, where it is
