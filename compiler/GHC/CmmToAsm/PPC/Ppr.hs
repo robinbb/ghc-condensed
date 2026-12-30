@@ -62,6 +62,7 @@ pprNatCmmDecl config proc@(CmmProc top_info lbl _ (ListGraph blocks)) =
             _ -> pprLabel platform lbl) $$ -- blocks guaranteed not null,
                                            -- so label needed
          vcat (map (pprBasicBlock config top_info) blocks) $$
+         pprBlocksProcEnd config blocks $$
          ppWhen (ncgDwarfEnabled config) (line (pprAsmLabel platform (mkAsmTempEndLabel lbl)
                                                 <> char ':') $$
                                           line (pprProcEndLabel platform lbl)) $$
@@ -73,6 +74,7 @@ pprNatCmmDecl config proc@(CmmProc top_info lbl _ (ListGraph blocks)) =
           then line (pprAsmLabel platform (mkDeadStripPreventer info_lbl) <> char ':')
           else empty) $$
       vcat (map (pprBasicBlock config top_info) blocks) $$
+      pprBlocksProcEnd config blocks $$
       -- above: Even the first block gets a label, because with branch-chain
       -- elimination, it might be the target of a goto.
       (if platformHasSubsectionsViaSymbols platform
@@ -124,6 +126,13 @@ pprFunctionPrologue platform lab =
         line (text "\t.localentry\t" <> pprAsmLabel platform lab <>
               text ",.-" <> pprAsmLabel platform lab)]
 
+-- | The end labels of a proc's blocks, seen as procs: the debug information names
+-- a proc by the label of one of its blocks, and they belong after the last one.
+-- See 'GHC.CmmToAsm.X86.Ppr.pprNatCmmDecl'.
+pprBlocksProcEnd :: IsDoc doc => NCGConfig -> [NatBasicBlock i] -> doc
+pprBlocksProcEnd config blocks = ppWhen (ncgDwarfEnabled config) $
+  vcat [ line (pprProcEndLabel (ncgPlatform config) (blockLbl blockid)) | BasicBlock blockid _ <- blocks ]
+
 pprProcEndLabel :: IsLine doc => Platform -> CLabel -- ^ Procedure name
                 -> doc
 pprProcEndLabel platform lbl =
@@ -135,10 +144,8 @@ pprBasicBlock config info_env (BasicBlock blockid instrs)
   = maybe_infotable $$
     pprLabel platform asmLbl $$
     vcat (map (pprInstr platform) instrs) $$
-    ppWhen (ncgDwarfEnabled config) (
-      line (pprAsmLabel platform (mkAsmTempEndLabel asmLbl) <> char ':'
-            <> pprProcEndLabel platform asmLbl)
-    )
+    ppWhen (ncgDwarfEnabled config)
+      (line (pprAsmLabel platform (mkAsmTempEndLabel asmLbl) <> char ':'))
   where
     asmLbl = blockLbl blockid
     platform = ncgPlatform config

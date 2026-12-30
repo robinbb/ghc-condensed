@@ -45,6 +45,12 @@ test('T14999',
         have_readelf(), skip)],
      makefile_test, [])
 
+# The unwinding information of a proc reaches the end of its last block
+test('DwarfProcEnd',
+     [when(unregisterised(), skip),
+      unless(opsys('linux') and arch('x86_64') and have_readelf(), skip)],
+     makefile_test, [])
+
 # Verify that we optimize away redundant jumps for unordered comparisons.
 test('T15196',
   [ unless(arch('x86_64'), skip),

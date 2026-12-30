@@ -125,8 +125,13 @@ pprNatCmmDecl config proc@(CmmProc top_info entry_lbl _ (ListGraph blocks)) =
       -- Note that even the first block gets a label, because with branch-chain
       -- elimination, it might be the target of a goto.
 
-      -- Print the proc end label when debugging is enabled
-    , ppWhen (ncgDwarfEnabled config) $ line (pprProcEndLabel platform proc_lbl)
+      -- Print the proc end labels when debugging is enabled: the proc's own,
+      -- and one for each block, since the debug information names a proc by the
+      -- label of one of its blocks (dblCLabel). They belong here, after the last
+      -- block: a label after the block itself ends the proc's unwinding
+      -- information, its subprogram entry and its address range too early.
+    , ppWhen (ncgDwarfEnabled config) $ vcat $ map (line . pprProcEndLabel platform) $
+        proc_lbl : [ blockLbl blockid | BasicBlock blockid _ <- blocks ]
 
       -- Subsections-via-symbols offset. See Note [Subsections Via Symbols]
     , sub_via_sym_offset
@@ -167,12 +172,7 @@ pprBasicBlock config info_env (BasicBlock blockid instrs)
   = maybe_infotable $
     pprLabel platform block_label $$
     vcat (map (pprInstr platform) instrs) $$
-    ppWhen (ncgDwarfEnabled config) (
-      -- Emit both end labels since this may end up being a standalone
-      -- top-level block
-      line (pprBlockEndLabel platform block_label) $$
-      line (pprProcEndLabel platform block_label)
-    )
+    ppWhen (ncgDwarfEnabled config) (line (pprBlockEndLabel platform block_label))
   where
     block_label = blockLbl blockid
     platform = ncgPlatform config

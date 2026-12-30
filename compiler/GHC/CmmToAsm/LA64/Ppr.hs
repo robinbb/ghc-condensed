@@ -42,6 +42,7 @@ pprNatCmmDecl config proc@(CmmProc top_info lbl _ (ListGraph blocks)) =
               -- pprProcAlignment config $$
               pprLabel platform lbl
               $$ vcat (map (pprBasicBlock config top_info) blocks) -- blocks guaranteed not null, so label needed
+              $$ pprBlocksProcEnd config blocks
               $$ ppWhen
                 (ncgDwarfEnabled config)
                 (line (pprBlockEndLabel platform lbl) $$ line (pprProcEndLabel platform lbl))
@@ -55,6 +56,7 @@ pprNatCmmDecl config proc@(CmmProc top_info lbl _ (ListGraph blocks)) =
                   else empty
               )
               $$ vcat (map (pprBasicBlock config top_info) blocks)
+              $$ pprBlocksProcEnd config blocks
               $$ ppWhen (ncgDwarfEnabled config) (line (pprProcEndLabel platform info_lbl))
               $$
               -- above: Even the first block gets a label, because with branch-chain
@@ -72,6 +74,13 @@ pprNatCmmDecl config proc@(CmmProc top_info lbl _ (ListGraph blocks)) =
               $$ pprSizeDecl platform info_lbl
 {-# SPECIALIZE pprNatCmmDecl :: NCGConfig -> NatCmmDecl RawCmmStatics Instr -> SDoc #-}
 {-# SPECIALIZE pprNatCmmDecl :: NCGConfig -> NatCmmDecl RawCmmStatics Instr -> HDoc #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
+
+-- | The end labels of a proc's blocks, seen as procs: the debug information names
+-- a proc by the label of one of its blocks, and they belong after the last one.
+-- See 'GHC.CmmToAsm.X86.Ppr.pprNatCmmDecl'.
+pprBlocksProcEnd :: IsDoc doc => NCGConfig -> [NatBasicBlock i] -> doc
+pprBlocksProcEnd config blocks = ppWhen (ncgDwarfEnabled config) $
+  vcat [ line (pprProcEndLabel (ncgPlatform config) (blockLbl blockid)) | BasicBlock blockid _ <- blocks ]
 
 pprProcEndLabel :: IsLine doc => Platform -> CLabel -- ^ Procedure
                 -> doc
@@ -131,12 +140,7 @@ pprBasicBlock config info_env (BasicBlock blockid instrs)
   = maybe_infotable $
     pprLabel platform asmLbl $$
     vcat (map (pprInstr platform) (id {-detectTrivialDeadlock-} optInstrs)) $$
-    ppWhen (ncgDwarfEnabled config) (
-      -- Emit both end labels since this may end up being a standalone
-      -- top-level block
-      line (pprBlockEndLabel platform asmLbl
-         <> pprProcEndLabel platform asmLbl)
-    )
+    ppWhen (ncgDwarfEnabled config) (line (pprBlockEndLabel platform asmLbl))
   where
     -- Filter out identity moves. E.g. mov x18, x18 will be dropped.
     optInstrs = filter f instrs

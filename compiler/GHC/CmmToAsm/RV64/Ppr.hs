@@ -39,6 +39,7 @@ pprNatCmmDecl config proc@(CmmProc top_info lbl _ (ListGraph blocks)) =
               -- pprProcAlignment config $$
               pprLabel platform lbl
               $$ vcat (map (pprBasicBlock config top_info) blocks) -- blocks guaranteed not null, so label needed
+              $$ pprBlocksProcEnd config blocks
               $$ ppWhen
                 (ncgDwarfEnabled config)
                 (line (pprBlockEndLabel platform lbl) $$ line (pprProcEndLabel platform lbl))
@@ -52,6 +53,7 @@ pprNatCmmDecl config proc@(CmmProc top_info lbl _ (ListGraph blocks)) =
                   else empty
               )
               $$ vcat (map (pprBasicBlock config top_info) blocks)
+              $$ pprBlocksProcEnd config blocks
               $$ ppWhen (ncgDwarfEnabled config) (line (pprProcEndLabel platform info_lbl))
               $$
               -- above: Even the first block gets a label, because with branch-chain
@@ -104,6 +106,13 @@ pprSectionAlign config sec@(Section seg _) =
   line (pprSectionHeader config sec)
     $$ pprAlignForSection seg
 
+-- | The end labels of a proc's blocks, seen as procs: the debug information names
+-- a proc by the label of one of its blocks, and they belong after the last one.
+-- See 'GHC.CmmToAsm.X86.Ppr.pprNatCmmDecl'.
+pprBlocksProcEnd :: IsDoc doc => NCGConfig -> [NatBasicBlock i] -> doc
+pprBlocksProcEnd config blocks = ppWhen (ncgDwarfEnabled config) $
+  vcat [ line (pprProcEndLabel (ncgPlatform config) (blockLbl blockid)) | BasicBlock blockid _ <- blocks ]
+
 pprProcEndLabel ::
   (IsLine doc) =>
   Platform ->
@@ -143,13 +152,7 @@ pprBasicBlock config info_env (BasicBlock blockid instrs) =
     $$ vcat (map (pprInstr platform) (id {-detectTrivialDeadlock-} optInstrs))
     $$ ppWhen
       (ncgDwarfEnabled config)
-      ( -- Emit both end labels since this may end up being a standalone
-        -- top-level block
-        line
-          ( pprBlockEndLabel platform asmLbl
-              <> pprProcEndLabel platform asmLbl
-          )
-      )
+      (line (pprBlockEndLabel platform asmLbl))
   where
     -- TODO: Check if we can  filter more instructions here.
     -- TODO: Shouldn't this be a more general check on a higher level?

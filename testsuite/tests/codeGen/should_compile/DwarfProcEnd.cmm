@@ -1,0 +1,27 @@
+#include "Cmm.h"
+
+// Two procs of several blocks each, one without and one with an info table.
+// Their unwinding information, and that of the compilation unit, must reach the
+// end of the last block, not only that of the first.
+
+proc_end_loop (W_ n)
+{
+    W_ acc;
+    acc = 0;
+again:
+    if (n == 0) goto done;
+    acc = acc + n;
+    n = n - 1;
+    goto again;
+done:
+    return (acc);
+}
+
+INFO_TABLE_RET (proc_end_ret, RET_SMALL, W_ info_ptr, W_ x)
+    return (W_ r)
+{
+    if (r == x) goto same;
+    return (r + 1);
+same:
+    return (x);
+}

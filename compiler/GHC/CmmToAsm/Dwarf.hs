@@ -181,7 +181,9 @@ procToDwarf config prc
                          Just s@SourceNote{} -> case sourceName s of
                             LexicalFastString s' -> unpackFS s'
                          _otherwise -> show (dblLabel prc)
+                    , dwLinkage  = dblProcCLabel prc
                     , dwLabel    = dblCLabel prc
+                    , dwHasInfo  = dblHasInfoTbl prc
                     , dwParent   = fmap mkAsmTempDieLabel
                                    $ mfilter goodParent
                                    $ fmap dblCLabel (dblParent prc)

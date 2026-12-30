@@ -83,3 +83,11 @@ T25166:
 
 T25650:
 	'$(TEST_HC)' $(TEST_HC_OPTS) -O2 -dno-typeable-binds -ddump-cmm T25650.hs | awk '/baz_foo_closure|baz_bar_closure/{flag=1}/}]/{flag=0}flag'
+
+# The start and size of each proc, then the ranges of its unwinding entry, and
+# the end of the compilation unit and the names and ranges of the subprograms
+DwarfProcEnd:
+	'$(TEST_HC)' $(TEST_HC_OPTS) -O2 -g1 -c DwarfProcEnd.cmm -o DwarfProcEnd.o
+	LANG=C readelf -sW DwarfProcEnd.o | awk '/ proc_end_/ {print $$8, $$2, $$3}'
+	LANG=C readelf --debug-dump=frames DwarfProcEnd.o | awk '/ FDE / {print $$4, $$6}'
+	LANG=C readelf --debug-dump=info DwarfProcEnd.o | awk '/DW_TAG/ {print $$NF; unit = /compile_unit/} /linkage_name|high_pc/ || (/low_pc/ && !unit) {print $$2, $$NF}'

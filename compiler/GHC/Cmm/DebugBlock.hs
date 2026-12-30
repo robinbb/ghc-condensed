@@ -59,6 +59,10 @@ import Data.Void
 data DebugBlock =
   DebugBlock
   { dblProcedure  :: !Label        -- ^ Entry label of containing proc
+  , dblProcCLabel :: !CLabel
+    -- ^ Entry label of the containing proc, for debuggers to show; 'dblCLabel'
+    -- is the label of a block, even for a proc. See Note [Names of subprograms]
+    -- in "GHC.CmmToAsm.Dwarf.Types".
   , dblLabel      :: !Label        -- ^ Hoopl label
   , dblCLabel     :: !CLabel       -- ^ Output label
   , dblHasInfoTbl :: !Bool         -- ^ Has an info table?
@@ -166,6 +170,7 @@ cmmDebugGen modLoc decls = map (blocksForScope Nothing) topScopes
               mkBlock :: Bool -> BlockContext -> DebugBlock
               mkBlock top (block, prc)
                 = DebugBlock { dblProcedure    = g_entry graph
+                             , dblProcCLabel   = entryLbl
                              , dblLabel        = label
                              , dblCLabel       = blockLbl label
                              , dblHasInfoTbl   = isJust info
@@ -176,8 +181,8 @@ cmmDebugGen modLoc decls = map (blocksForScope Nothing) topScopes
                              , dblBlocks       = blocks
                              , dblUnwind       = []
                              }
-                where (infos, graph) = case prc of
-                          CmmProc infos' _ _ graph' -> (infos', graph')
+                where (infos, entryLbl, graph) = case prc of
+                          CmmProc infos' entryLbl' _ graph' -> (infos', entryLbl', graph')
                           CmmData _ v -> case v of
                       label = entryLabel block
                       info = mapLookup label infos

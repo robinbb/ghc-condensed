@@ -60,7 +60,11 @@ data DwarfInfo
                      , dwHighLabel :: CLabel }
   | DwarfSubprogram { dwChildren :: [DwarfInfo]
                     , dwName :: String
+                    , dwLinkage :: CLabel
+                      -- ^ See Note [Names of subprograms]
                     , dwLabel :: CLabel
+                      -- ^ label of its first block
+                    , dwHasInfo :: Bool
                     , dwParent :: Maybe CLabel
                       -- ^ label of DIE belonging to the parent tick
                     }
@@ -183,14 +187,14 @@ pprDwarfInfoOpen platform haveSrc (DwarfCompileUnit _ name producer compDir lowL
   $$ if haveSrc
      then sectionOffset platform dwarfLineLabel dwarfLineLabel
      else empty
-pprDwarfInfoOpen platform _ (DwarfSubprogram _ name label parent) =
+pprDwarfInfoOpen platform _ (DwarfSubprogram _ name linkage label hasInfo parent) =
   line (pprAsmLabel platform (mkAsmTempDieLabel label) <> colon)
   $$ pprAbbrev abbrev
   $$ pprString name
-  $$ pprLabelString platform label
-  $$ pprFlag (externallyVisibleCLabel label)
+  $$ pprLabelString platform linkage
+  $$ pprFlag (externallyVisibleCLabel linkage)
      -- Offset due to Note [Info Offset]
-  $$ pprWord platform (pprAsmLabel platform label <> text "-1")
+  $$ pprWord platform (pprAsmLabel platform label <> if hasInfo then text "-1" else empty)
   $$ pprWord platform (pprAsmLabel platform $ mkAsmTempProcEndLabel label)
   $$ pprByte 1
   $$ pprByte dW_OP_call_frame_cfa
@@ -438,13 +442,29 @@ pprFrameBlock platform (DwarfFrameBlock hasInfo uws0) =
 --  * the subprogram and lexical_block DIEs in .debug_info
 --  * the ranges in .debug_aranges
 --
--- In the latter two cases we apply the offset unconditionally.
+-- In the last case we apply the offset unconditionally; elsewhere a proc without
+-- an info table goes without it, since nothing returns to its first instruction.
 --
 -- There's a GDB patch to address this at [1]. At the moment of writing
 -- it's not merged, so I recommend building GDB with the patch if you
 -- care about unwinding. The hack above doesn't cover every case.
 --
 -- [1] https://sourceware.org/ml/gdb-patches/2018-02/msg00055.html
+
+-- Note [Names of subprograms]
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- A debugger names a frame by the DW_AT_linkage_name of the subprogram DIE. We
+-- write the proc's entry label there, `Main_foo_entry`, and neither of
+--
+--  * the label of its first block, `_blk_c1Bv`, which tells the reader nothing;
+--
+--  * the label of its info table, `Main_foo_info`, which with
+--    tables-next-to-code is also the symbol of the code. The DIE starts one byte
+--    before the code (Note [Info Offset]), and GDB prefers it to the symbol, so
+--    `disassemble Main_foo_info` would start in the info table (test T14999).
+--
+-- A proc without an info table has only its entry label, which is its symbol as
+-- well. Its DIE has no offset, so that both are the same address.
 
 -- | Get DWARF register ID for a given GlobalReg
 dwarfGlobalRegNo :: Platform -> GlobalReg -> Word8
