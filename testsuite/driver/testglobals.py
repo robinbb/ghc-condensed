@@ -6,6 +6,7 @@ from my_typing import *
 from pathlib import Path
 from perf_notes import MetricChange, PerfStat, CommitMetric, GitRef
 from datetime import datetime
+import shutil
 
 # -----------------------------------------------------------------------------
 # Configuration info
@@ -179,11 +180,10 @@ class TestConfig:
         # Does the target have SMP support?
         self.target_has_smp = False
 
-        # Is gdb available?
-        self.have_gdb = False
-
-        # Is readelf available?
-        self.have_readelf = False
+        # Are gdb and readelf available? Looked for here, as Hadrian does not
+        # say; test.mk does, and overrides this.
+        self.have_gdb = shutil.which('gdb') is not None
+        self.have_readelf = shutil.which('readelf') is not None
 
         # Do we use a fast backend for bignum (e.g. GMP)
         self.have_fast_bignum = True

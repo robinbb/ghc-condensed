@@ -57,7 +57,8 @@
           # fsatrace: shake's test suite traces commands through it, as its
           # own CI does. groff: cabal-testsuite's Manpage test pipes `cabal
           # man --raw` through nroff, which the system profile need not have.
-          nativeBuildInputs = with pkgs; [ pkg-config fsatrace groff ];
+          # gdb: the testsuite's T14999 reads debug information with it.
+          nativeBuildInputs = with pkgs; [ pkg-config fsatrace groff gdb ];
         };
 
       # The corpus's C libraries as static musl ones, without SDL2, which

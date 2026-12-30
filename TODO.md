@@ -80,11 +80,12 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      gets a wrong one. Programs that use the GHC API or the ghci library are
      affected; `ghc` and other fully static programs are not.
   2. libnuma and libdw are left out, so there is no NUMA support, no
-     `showStackTrace` and no trace on SIGQUIT. Whether libdw may stay out is
-     not decided. nixpkgs marks elfutils as unavailable for a static build.
-     A libdw trace stops at the first function without debug information,
-     and our libraries have none, so `showStackTrace`, itself library code,
-     shows no Haskell function. The other traces work without libdw and
+     `showStackTrace` and no trace on SIGQUIT. That libdw stays out was
+     decided on 2026-12-30. nixpkgs marks elfutils as unavailable for a
+     static build. A libdw trace stops at the first function without debug
+     information, and our libraries have none, so `showStackTrace`, itself
+     library code, shows no Haskell function, and SIGQUIT shows only those
+     of a program compiled with `-g`, up to the first library function. The other traces work without libdw and
      give the same with both compilers: `HasCallStack`, `-finfo-table-map`
      and cost centres. Only the bootstrap compiler and the stage 0 programs
      it links use libdw.
@@ -105,8 +106,8 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   settle first:
 
   1. SDL2: the one of nixpkgs loads SDL3 as a shared library at run time.
-  2. What is given up: the dynamic way, whose tests are then skipped,
-     libnuma, and libdw's stack traces.
+  2. What is given up: the dynamic way, whose tests are then skipped, and
+     libnuma. The loss of libdw is accepted (2026-12-30).
   3. New references: the warnings baseline, the performance metrics (the
      size metrics have theirs, the tests that `--skip-perf` leaves out do
      not), the timings in CLAUDE.md, and the commands there and in
@@ -122,8 +123,9 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   the subprograms and the address ranges had ended after a procedure's
   first block, so neither GDB nor libdw could walk a Haskell stack, and
   debuggers had named a function by that block. The test T14999 covers the
-  names as well, but needs `gdb`, which the Nix shell does not have, so our
-  runs skip it.
+  names as well. It had never run here: the Nix shell had no `gdb`, and
+  Hadrian did not tell the testsuite of `gdb` or `readelf`, for which the
+  driver now looks itself.
 - The output that interpreted code loses with the static compiler is no
   fault (2026-12-30). Its `runghc` and `ghc -e` buffer `stdout` as a compiled
   program does, which T2228 asks for, so a program that leaves through
