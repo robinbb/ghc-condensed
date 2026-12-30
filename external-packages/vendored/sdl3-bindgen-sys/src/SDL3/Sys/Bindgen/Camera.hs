@@ -1,23 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Video capture for the SDL library.
 --
@@ -45,15 +38,19 @@ module SDL3.Sys.Bindgen.Camera (
   SDL3.Sys.Bindgen.Camera.SDL_Camera,
   SDL3.Sys.Bindgen.Camera.SDL_CameraSpec (..),
   SDL3.Sys.Bindgen.Camera.SDL_CameraPosition (..),
-  pattern SDL3.Sys.Bindgen.Camera.SDL_CAMERA_POSITION_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Camera.SDL_CAMERA_POSITION_FRONT_FACING,
-  pattern SDL3.Sys.Bindgen.Camera.SDL_CAMERA_POSITION_BACK_FACING,
+  data SDL3.Sys.Bindgen.Camera.SDL_CAMERA_POSITION_UNKNOWN,
+  data SDL3.Sys.Bindgen.Camera.SDL_CAMERA_POSITION_FRONT_FACING,
+  data SDL3.Sys.Bindgen.Camera.SDL_CAMERA_POSITION_BACK_FACING,
   SDL3.Sys.Bindgen.Camera.SDL_CameraPermissionState (..),
-  pattern SDL3.Sys.Bindgen.Camera.SDL_CAMERA_PERMISSION_STATE_DENIED,
-  pattern SDL3.Sys.Bindgen.Camera.SDL_CAMERA_PERMISSION_STATE_PENDING,
-  pattern SDL3.Sys.Bindgen.Camera.SDL_CAMERA_PERMISSION_STATE_APPROVED,
+  data SDL3.Sys.Bindgen.Camera.SDL_CAMERA_PERMISSION_STATE_DENIED,
+  data SDL3.Sys.Bindgen.Camera.SDL_CAMERA_PERMISSION_STATE_PENDING,
+  data SDL3.Sys.Bindgen.Camera.SDL_CAMERA_PERMISSION_STATE_APPROVED,
 )
 where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Prelude (
   Bounded,
@@ -68,9 +65,7 @@ import Prelude (
   Show,
   pure,
   (<*>),
-  (>>),
-  type (~),
- )
+  type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

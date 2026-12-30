@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL realtime clock and date\/time routines.
 --

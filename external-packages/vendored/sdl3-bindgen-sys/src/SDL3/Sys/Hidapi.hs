@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Header file for SDL HIDAPI functions.
 --

@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL API functions that don\'t fit elsewhere. Open a URL\/URI in the browser or other appropriate external application.
 --

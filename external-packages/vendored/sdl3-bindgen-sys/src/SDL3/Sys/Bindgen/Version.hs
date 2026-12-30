@@ -1,7 +1,4 @@
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Functionality to query the current SDL version, both as headers the app was compiled against, and a library the app is linked to. The current major version of SDL headers.
 --
@@ -20,6 +17,8 @@ module SDL3.Sys.Bindgen.Version (
   SDL3.Sys.Bindgen.Version.sDL_VERSION_ATLEAST,
 )
 where
+
+import Prelude (fromInteger)
 
 import C.Expr.HostPlatform qualified
 import HsBindgen.Runtime.Support qualified as BG

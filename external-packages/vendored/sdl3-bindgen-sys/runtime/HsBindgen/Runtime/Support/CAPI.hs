@@ -12,6 +12,8 @@ module HsBindgen.Runtime.Support.CAPI (
   Data.List.unlines,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List qualified
 import Foreign (Ptr, Storable, alloca, peek)
 import Language.Haskell.TH (DecsQ)

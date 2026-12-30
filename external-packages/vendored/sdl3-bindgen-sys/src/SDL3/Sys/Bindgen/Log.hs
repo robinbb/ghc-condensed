@@ -1,23 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Simple log messages with priorities and categories. A message\'s 'SDL_LogPriority' signifies how important the message is. A message\'s 'SDL_LogCategory' signifies from what domain it belongs to. Every category has a minimum priority specified: when a message belongs to that category, it will only be sent out if it has that minimum priority or higher.
 --
@@ -52,40 +45,43 @@
 --     @since 3.2.0
 module SDL3.Sys.Bindgen.Log (
   SDL3.Sys.Bindgen.Log.SDL_LogCategory (..),
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_APPLICATION,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_ERROR,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_ASSERT,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_SYSTEM,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_AUDIO,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_VIDEO,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RENDER,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_INPUT,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_TEST,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_GPU,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED2,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED3,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED4,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED5,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED6,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED7,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED8,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED9,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED10,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_CUSTOM,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_APPLICATION,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_ERROR,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_ASSERT,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_SYSTEM,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_AUDIO,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_VIDEO,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RENDER,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_INPUT,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_TEST,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_GPU,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED2,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED3,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED4,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED5,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED6,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED7,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED8,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED9,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_RESERVED10,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_CATEGORY_CUSTOM,
   SDL3.Sys.Bindgen.Log.SDL_LogPriority (..),
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_INVALID,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_TRACE,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_VERBOSE,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_DEBUG,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_INFO,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_WARN,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_ERROR,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_CRITICAL,
-  pattern SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_COUNT,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_INVALID,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_TRACE,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_VERBOSE,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_DEBUG,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_INFO,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_WARN,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_ERROR,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_CRITICAL,
+  data SDL3.Sys.Bindgen.Log.SDL_LOG_PRIORITY_COUNT,
   SDL3.Sys.Bindgen.Log.SDL_LogOutputFunction_Aux (..),
   SDL3.Sys.Bindgen.Log.SDL_LogOutputFunction (..),
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Eq, IO, Int, Ord, Read, Show, fmap, pure, (<*>), type (~))
 

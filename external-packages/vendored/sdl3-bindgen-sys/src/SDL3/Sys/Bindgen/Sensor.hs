@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL sensor management.
 --
@@ -32,17 +24,20 @@ module SDL3.Sys.Bindgen.Sensor (
   SDL3.Sys.Bindgen.Sensor.SDL_SensorID (..),
   SDL3.Sys.Bindgen.Sensor.sDL_STANDARD_GRAVITY,
   SDL3.Sys.Bindgen.Sensor.SDL_SensorType (..),
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_INVALID,
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_ACCEL,
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_GYRO,
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_ACCEL_L,
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_GYRO_L,
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_ACCEL_R,
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_GYRO_R,
-  pattern SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_COUNT,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_INVALID,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_UNKNOWN,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_ACCEL,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_GYRO,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_ACCEL_L,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_GYRO_L,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_ACCEL_R,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_GYRO_R,
+  data SDL3.Sys.Bindgen.Sensor.SDL_SENSOR_COUNT,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational)
 
 import Prelude (Bounded, Enum, Eq, Int, Integral, Num, Ord, Read, Real, Show, pure, (<*>), type (~))
 

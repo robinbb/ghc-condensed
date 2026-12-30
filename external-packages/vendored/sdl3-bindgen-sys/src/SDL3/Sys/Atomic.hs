@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Atomic operations.
 --
@@ -85,7 +84,6 @@ import HsBindgen.Runtime.CBool qualified as CBool
 import HsBindgen.Runtime.LibC qualified
 import HsBindgen.Runtime.Support qualified as BG
 import SDL3.Sys.Bindgen.Atomic
-import SDL3.Sys.Bindgen.Atomic qualified
 import SDL3.Sys.Bindgen.Atomic.Safe qualified as Safe
 import SDL3.Sys.Bindgen.Atomic.Unsafe qualified as Unsafe
 import SDL3.Sys.Bindgen.AtomicShims.Safe qualified as Safe

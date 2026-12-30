@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Blend modes decide how two colors will mix together. There are both standard modes for basic needs and a means to create custom modes, dictating what sort of math to do on what color components. A set of blend modes used in drawing operations.
 --
@@ -20,20 +19,23 @@ module SDL3.Sys.Blendmode (
   module SDL3.Sys.Bindgen.Blendmode,
 
   -- * Typed constants
-  pattern SDL3.Sys.Blendmode.SDL_BLENDMODE_NONE,
-  pattern SDL3.Sys.Blendmode.SDL_BLENDMODE_BLEND,
-  pattern SDL3.Sys.Blendmode.SDL_BLENDMODE_BLEND_PREMULTIPLIED,
-  pattern SDL3.Sys.Blendmode.SDL_BLENDMODE_ADD,
-  pattern SDL3.Sys.Blendmode.SDL_BLENDMODE_ADD_PREMULTIPLIED,
-  pattern SDL3.Sys.Blendmode.SDL_BLENDMODE_MOD,
-  pattern SDL3.Sys.Blendmode.SDL_BLENDMODE_MUL,
-  pattern SDL3.Sys.Blendmode.SDL_BLENDMODE_INVALID,
+  data SDL3.Sys.Blendmode.SDL_BLENDMODE_NONE,
+  data SDL3.Sys.Blendmode.SDL_BLENDMODE_BLEND,
+  data SDL3.Sys.Blendmode.SDL_BLENDMODE_BLEND_PREMULTIPLIED,
+  data SDL3.Sys.Blendmode.SDL_BLENDMODE_ADD,
+  data SDL3.Sys.Blendmode.SDL_BLENDMODE_ADD_PREMULTIPLIED,
+  data SDL3.Sys.Blendmode.SDL_BLENDMODE_MOD,
+  data SDL3.Sys.Blendmode.SDL_BLENDMODE_MUL,
+  data SDL3.Sys.Blendmode.SDL_BLENDMODE_INVALID,
 
   -- * Function aliases
   SDL3.Sys.Blendmode.composeCustomBlendMode,
   SDL3.Sys.Blendmode.composeCustomBlendModeSafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (IO)
 

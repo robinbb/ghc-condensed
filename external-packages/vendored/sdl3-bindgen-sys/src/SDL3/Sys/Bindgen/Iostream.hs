@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL provides an abstract interface for reading and writing data streams. It offers implementations for files, memory, etc, and the app can provide their own implementations, too.
 --
@@ -27,16 +19,16 @@
 --     @since 3.2.0
 module SDL3.Sys.Bindgen.Iostream (
   SDL3.Sys.Bindgen.Iostream.SDL_IOStatus (..),
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_READY,
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_ERROR,
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_EOF,
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_NOT_READY,
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_READONLY,
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_WRITEONLY,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_READY,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_ERROR,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_EOF,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_NOT_READY,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_READONLY,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_STATUS_WRITEONLY,
   SDL3.Sys.Bindgen.Iostream.SDL_IOWhence (..),
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_SEEK_SET,
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_SEEK_CUR,
-  pattern SDL3.Sys.Bindgen.Iostream.SDL_IO_SEEK_END,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_SEEK_SET,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_SEEK_CUR,
+  data SDL3.Sys.Bindgen.Iostream.SDL_IO_SEEK_END,
   SDL3.Sys.Bindgen.Iostream.SDL_IOStreamInterface (..),
   SDL3.Sys.Bindgen.Iostream.SDL_IOStream,
   SDL3.Sys.Bindgen.Iostream.sDL_PROP_IOSTREAM_WINDOWS_HANDLE_POINTER,
@@ -51,7 +43,11 @@ module SDL3.Sys.Bindgen.Iostream (
 )
 where
 
-import Prelude (Eq, IO, Int, Ord, Read, Show, pure, (<*>), (>>), type (~))
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Prelude (Eq, IO, Int, Ord, Read, Show, pure, (<*>), type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

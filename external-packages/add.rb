@@ -16,7 +16,7 @@
 #          [--vendor] [--replace] NAME...
 #   add.rb --refresh [--dry-run]
 #   add.rb --remove NAME...
-#   add.rb --fetch
+#   add.rb --fetch [--only ROOT,...]
 #   add.rb --freeze PROJECT [--build-root DIR]
 #   add.rb --version V [options] NAME
 #
@@ -47,7 +47,7 @@ REPO = File.expand_path('..', ROOT)
 
 opts = { tier: nil, role: nil, closure: false, dry_run: false, vendor: false,
          replace: false, refresh: false, remove: false, version: nil, fetch: false,
-         freeze: nil, build_root: '_build', rewrite: true }
+         freeze: nil, build_root: '_build', rewrite: true, only: nil }
 OptionParser.new do |o|
   o.banner = 'Usage: add.rb [options] NAME...'
   o.on('--tier N', Integer, 'Tier for the added packages (default 1, or that of the replaced entry)') { |v| opts[:tier] = v }
@@ -62,6 +62,7 @@ OptionParser.new do |o|
   o.on('--version V', 'Use this release instead of the latest (one package only)') { |v| opts[:version] = v }
   o.on('--freeze PROJECT', 'Record the exact dependency versions of a standalone project, then exit') { |v| opts[:freeze] = v }
   o.on('--build-root DIR', 'Hadrian build root whose compiler --freeze solves with and --fetch builds with (default _build)') { |v| opts[:build_root] = v }
+  o.on('--only LIST', 'Limit the build that --fetch rewrites imports from to these comma-separated roots, which must need every fetched package (default: the whole corpus)') { |v| opts[:only] = v }
   o.on('--no-rewrite', 'After --fetch, leave the fetched modules without listed Prelude imports') { opts[:rewrite] = false }
 end.parse!
 names = ARGV
@@ -335,9 +336,9 @@ def rewrite_imports(dirs, skips, rs_skips, opts)
   puts run!('ruby', tool, 'insert', '--skip', skip_file, *paths).lines.last.to_s
   puts "inserting the block of rebindable names into #{paths.size} fetched package directories"
   puts run!('ruby', tool, 'insert', '--supplement', '--homes', table, '--skip', rs_skip_file, *paths).lines.last.to_s
-  puts 'building the corpus once with -ddump-minimal-imports (expected failures leave their dumps)'
+  puts "building #{opts[:only] || 'the corpus'} once with -ddump-minimal-imports (expected failures leave their dumps)"
   ok, out, err = run('ruby', File.join(ROOT, 'check.rb'), '--all', '--no-tests', '--build-root', opts[:build_root],
-                     '--ghc-options', '-ddump-minimal-imports')
+                     '--ghc-options', '-ddump-minimal-imports', *(['--only', opts[:only]] if opts[:only]))
   puts((out + err).lines.grep(/build finished|check\.rb:/).join) unless ok && out.empty?
   puts run!('ruby', tool, 'collect', '--layout', 'cabal', '--missing', 'bare',
             '--dumps', Dist.dir(ROOT, opts[:build_root]), *paths).lines.first.to_s

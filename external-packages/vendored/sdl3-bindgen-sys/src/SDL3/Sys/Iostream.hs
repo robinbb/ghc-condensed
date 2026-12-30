@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL provides an abstract interface for reading and writing data streams. It offers implementations for files, memory, etc, and the app can provide their own implementations, too.
 --
@@ -124,7 +123,6 @@ import HsBindgen.Runtime.LibC qualified
 import HsBindgen.Runtime.PtrConst qualified as PtrConst
 import HsBindgen.Runtime.Support qualified as BG
 import SDL3.Sys.Bindgen.Iostream
-import SDL3.Sys.Bindgen.Iostream qualified
 import SDL3.Sys.Bindgen.Iostream.Safe qualified as Safe
 import SDL3.Sys.Bindgen.Iostream.Unsafe qualified as Unsafe
 import SDL3.Sys.Bindgen.IostreamShims.Safe qualified as Safe

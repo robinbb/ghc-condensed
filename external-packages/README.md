@@ -192,9 +192,10 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   NOBUILD, which only `test-build-failure` covers: `test-failure` and
   `flaky` describe a suite that compiles and then fails, and once covered a
   suite that stopped compiling, which hid three such breaks (2026-12-15).
-- **System libraries.** `flake.nix` adds zlib, SDL2, OpenSSL, fcgi and
-  libmagic to the shell for the packages that need them, and static musl
-  builds of all but SDL2 to the `musl` shell.
+- **System libraries.** `flake.nix` adds zlib, SDL2, SDL3, OpenSSL, fcgi
+  and libmagic to the shell for the packages that need them, and static
+  musl builds of all but SDL2 to the `musl` shell. The static SDL3 has only
+  its dummy and offscreen drivers.
 - **The static compiler.** `check.rb --build-root _build-musl`, in the
   `musl` shell, runs the tiers with the fully static compiler, and links
   every program fully static too (`--enable-executable-static`). An entry's
@@ -286,7 +287,8 @@ implicit import get a listed import of the Prelude names they use, found
 by building the corpus once with `-ddump-minimal-imports`
 (`prelude-imports/README.md`; the build needs `--build-root`, and
 `--no-rewrite` skips the step). A module whose dump the build did not
-produce keeps a bare `import Prelude` with a marker comment. The result
+produce keeps a bare `import Prelude` with a marker comment. `--only ROOT`
+limits that build to a root that needs every fetched package. The result
 is committed with `git add -A external-packages`.
 
 ## Adding or bumping a package

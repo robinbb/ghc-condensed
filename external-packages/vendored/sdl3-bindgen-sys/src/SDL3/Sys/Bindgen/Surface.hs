@@ -1,23 +1,15 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL surfaces are buffers of pixels in system RAM. These are useful for passing around and manipulating images that are not stored in GPU memory.
 --
@@ -35,15 +27,15 @@ module SDL3.Sys.Bindgen.Surface (
   SDL3.Sys.Bindgen.Surface.sDL_SURFACE_LOCKED,
   SDL3.Sys.Bindgen.Surface.sDL_SURFACE_SIMD_ALIGNED,
   SDL3.Sys.Bindgen.Surface.SDL_ScaleMode (..),
-  pattern SDL3.Sys.Bindgen.Surface.SDL_SCALEMODE_INVALID,
-  pattern SDL3.Sys.Bindgen.Surface.SDL_SCALEMODE_NEAREST,
-  pattern SDL3.Sys.Bindgen.Surface.SDL_SCALEMODE_LINEAR,
-  pattern SDL3.Sys.Bindgen.Surface.SDL_SCALEMODE_PIXELART,
+  data SDL3.Sys.Bindgen.Surface.SDL_SCALEMODE_INVALID,
+  data SDL3.Sys.Bindgen.Surface.SDL_SCALEMODE_NEAREST,
+  data SDL3.Sys.Bindgen.Surface.SDL_SCALEMODE_LINEAR,
+  data SDL3.Sys.Bindgen.Surface.SDL_SCALEMODE_PIXELART,
   SDL3.Sys.Bindgen.Surface.SDL_FlipMode (..),
-  pattern SDL3.Sys.Bindgen.Surface.SDL_FLIP_NONE,
-  pattern SDL3.Sys.Bindgen.Surface.SDL_FLIP_HORIZONTAL,
-  pattern SDL3.Sys.Bindgen.Surface.SDL_FLIP_VERTICAL,
-  pattern SDL3.Sys.Bindgen.Surface.SDL_FLIP_HORIZONTAL_AND_VERTICAL,
+  data SDL3.Sys.Bindgen.Surface.SDL_FLIP_NONE,
+  data SDL3.Sys.Bindgen.Surface.SDL_FLIP_HORIZONTAL,
+  data SDL3.Sys.Bindgen.Surface.SDL_FLIP_VERTICAL,
+  data SDL3.Sys.Bindgen.Surface.SDL_FLIP_HORIZONTAL_AND_VERTICAL,
   SDL3.Sys.Bindgen.Surface.SDL_Surface (..),
   SDL3.Sys.Bindgen.Surface.sDL_PROP_SURFACE_SDR_WHITE_POINT_FLOAT,
   SDL3.Sys.Bindgen.Surface.sDL_PROP_SURFACE_HDR_HEADROOM_FLOAT,
@@ -53,6 +45,10 @@ module SDL3.Sys.Bindgen.Surface (
   SDL3.Sys.Bindgen.Surface.sDL_PROP_SURFACE_ROTATION_FLOAT,
 )
 where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Prelude (
   Bounded,
@@ -67,9 +63,7 @@ import Prelude (
   Show,
   pure,
   (<*>),
-  (>>),
-  type (~),
- )
+  type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

@@ -1,14 +1,7 @@
-{-# LANGUAGE DataKinds            #-}
-{-# LANGUAGE DeriveDataTypeable   #-}
 {-# LANGUAGE EmptyCase            #-}
-{-# LANGUAGE GADTs                #-}
-{-# LANGUAGE KindSignatures       #-}
 {-# LANGUAGE PatternSynonyms      #-}
-{-# LANGUAGE RankNTypes           #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE StandaloneDeriving   #-}
 {-# LANGUAGE Trustworthy          #-}
-{-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE TypeOperators        #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE ViewPatterns         #-}
@@ -66,6 +59,8 @@ module Data.Type.Nat (
     proofMultNOne,
     )  where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq   (NFData (..))
 import Data.Boring       (Boring (..))
 import Data.EqP          (EqP (..))
@@ -76,7 +71,6 @@ import Data.GADT.Show    (GShow (..))
 import Data.OrdP         (OrdP (..))
 import Data.Proxy        (Proxy (..))
 import Data.Type.Dec     (Dec (..))
-import Data.Typeable     (Typeable)
 import Numeric.Natural   (Natural)
 
 import qualified GHC.TypeLits as GHC
@@ -103,7 +97,6 @@ import TrustworthyCompat
 data SNat (n :: Nat) where
     SZ :: SNat 'Z
     SS :: SNatI n => SNat ('S n)
-  deriving (Typeable)
 
 deriving instance Show (SNat p)
 
@@ -206,7 +199,6 @@ pattern SS' :: () => (m ~ 'S n) => SNat n -> SNat m
 pattern SS' n <- (snat_ -> SS_ n)
   where SS' n = withSNat n SS
 
-{-# COMPLETE SZ, SS' #-}
 
 -------------------------------------------------------------------------------
 -- Equality
@@ -275,7 +267,7 @@ instance TestEquality SNat where
 type family EqNat (n :: Nat) (m :: Nat) where
     EqNat 'Z     'Z     = 'True
     EqNat ('S n) ('S m) = EqNat n m
-    EqNat n      m      = 'False
+    EqNat _      _      = 'False
 
 -- | @since 0.2.1
 instance SNatI n => Boring (SNat n) where
@@ -434,7 +426,7 @@ type family Plus (n :: Nat) (m :: Nat) :: Nat where
 -- >>> reflect (snat :: SNat (Mult Nat2 Nat3))
 -- 6
 type family Mult (n :: Nat) (m :: Nat) :: Nat where
-    Mult 'Z     m = 'Z
+    Mult 'Z     _ = 'Z
     Mult ('S n) m = Plus m (Mult n m)
 
 -- | Multiplication by two. Doubling.

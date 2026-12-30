@@ -126,6 +126,8 @@ module HsBindgen.Runtime.Support (
   CPtrdiff,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Array.Byte (ByteArray)
 import Data.Bits (Bits, FiniteBits)
 import Data.ByteString qualified as BS (ByteString, pack)

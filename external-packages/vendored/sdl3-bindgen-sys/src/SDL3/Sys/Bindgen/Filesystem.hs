@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL offers an API for examining and manipulating the system\'s filesystem. This covers most things one would need to do with directories, except for actual file I\/O (which is covered by [CategoryIOStream](CategoryIOStream) and [CategoryAsyncIO](CategoryAsyncIO) instead).
 --
@@ -67,34 +59,38 @@
 --     [See also]: 'sDL_GetPrefPath'
 module SDL3.Sys.Bindgen.Filesystem (
   SDL3.Sys.Bindgen.Filesystem.SDL_Folder (..),
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_HOME,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_DESKTOP,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_DOCUMENTS,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_DOWNLOADS,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_MUSIC,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_PICTURES,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_PUBLICSHARE,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_SAVEDGAMES,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_SCREENSHOTS,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_TEMPLATES,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_VIDEOS,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_COUNT,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_HOME,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_DESKTOP,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_DOCUMENTS,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_DOWNLOADS,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_MUSIC,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_PICTURES,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_PUBLICSHARE,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_SAVEDGAMES,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_SCREENSHOTS,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_TEMPLATES,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_VIDEOS,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_FOLDER_COUNT,
   SDL3.Sys.Bindgen.Filesystem.SDL_PathType (..),
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_PATHTYPE_NONE,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_PATHTYPE_FILE,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_PATHTYPE_DIRECTORY,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_PATHTYPE_OTHER,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_PATHTYPE_NONE,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_PATHTYPE_FILE,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_PATHTYPE_DIRECTORY,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_PATHTYPE_OTHER,
   SDL3.Sys.Bindgen.Filesystem.SDL_PathInfo (..),
   SDL3.Sys.Bindgen.Filesystem.SDL_GlobFlags (..),
   SDL3.Sys.Bindgen.Filesystem.sDL_GLOB_CASEINSENSITIVE,
   SDL3.Sys.Bindgen.Filesystem.SDL_EnumerationResult (..),
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_ENUM_CONTINUE,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_ENUM_SUCCESS,
-  pattern SDL3.Sys.Bindgen.Filesystem.SDL_ENUM_FAILURE,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_ENUM_CONTINUE,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_ENUM_SUCCESS,
+  data SDL3.Sys.Bindgen.Filesystem.SDL_ENUM_FAILURE,
   SDL3.Sys.Bindgen.Filesystem.SDL_EnumerateDirectoryCallback_Aux (..),
   SDL3.Sys.Bindgen.Filesystem.SDL_EnumerateDirectoryCallback (..),
 )
 where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Prelude (
   Bounded,
@@ -111,9 +107,7 @@ import Prelude (
   fmap,
   pure,
   (<*>),
-  (>>),
-  type (~),
- )
+  type (~))
 
 import C.Expr.HostPlatform qualified
 import HsBindgen.Runtime.CEnum qualified as CEnum

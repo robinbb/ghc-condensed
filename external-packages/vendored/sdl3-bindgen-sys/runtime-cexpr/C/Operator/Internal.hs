@@ -1,6 +1,7 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module C.Operator.Internal where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Arrow (first, second, (***))
 import Control.Exception (assert)

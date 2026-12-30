@@ -1,12 +1,12 @@
-{-# LANGUAGE ExplicitForAll #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module SDL3.Sys.Bindgen.PlatformDefines (
   SDL3.Sys.Bindgen.PlatformDefines.sDL_PLATFORM_LINUX,
   SDL3.Sys.Bindgen.PlatformDefines.sDL_PLATFORM_UNIX,
 )
 where
+
+import Prelude (fromInteger)
 
 import HsBindgen.Runtime.Support qualified as BG
 

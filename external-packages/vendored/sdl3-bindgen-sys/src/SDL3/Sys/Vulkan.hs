@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Functions for creating Vulkan surfaces on SDL windows.
 --

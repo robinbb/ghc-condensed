@@ -19,9 +19,10 @@ module HsBindgen.Runtime.Overloading (
   , GHC.OverloadedLabels.fromLabel
   , GHC.Records.getField
     -- * New definitions
-  , ifThenElse
   , setField
   ) where
+
+import Prelude  -- re-exported whole
 
 import Control.Arrow qualified
 import Data.String qualified
@@ -32,9 +33,6 @@ import GHC.Records.Compat qualified
 {-------------------------------------------------------------------------------
   Other exports
 -------------------------------------------------------------------------------}
-
-ifThenElse :: Bool -> a -> a -> a
-ifThenElse b x y = if b then x else y
 
 -- | Set a field in a record.
 --

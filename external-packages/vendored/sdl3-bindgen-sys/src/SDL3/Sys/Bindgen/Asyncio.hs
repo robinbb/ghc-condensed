@@ -1,23 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL offers a way to perform I\/O asynchronously. This allows an app to read or write files without waiting for data to actually transfer; the functions that request I\/O never block while the request is fulfilled.
 --
@@ -65,19 +58,23 @@
 module SDL3.Sys.Bindgen.Asyncio (
   SDL3.Sys.Bindgen.Asyncio.SDL_AsyncIO,
   SDL3.Sys.Bindgen.Asyncio.SDL_AsyncIOTaskType (..),
-  pattern SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_TASK_READ,
-  pattern SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_TASK_WRITE,
-  pattern SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_TASK_CLOSE,
+  data SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_TASK_READ,
+  data SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_TASK_WRITE,
+  data SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_TASK_CLOSE,
   SDL3.Sys.Bindgen.Asyncio.SDL_AsyncIOResult (..),
-  pattern SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_COMPLETE,
-  pattern SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_FAILURE,
-  pattern SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_CANCELED,
+  data SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_COMPLETE,
+  data SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_FAILURE,
+  data SDL3.Sys.Bindgen.Asyncio.SDL_ASYNCIO_CANCELED,
   SDL3.Sys.Bindgen.Asyncio.SDL_AsyncIOOutcome (..),
   SDL3.Sys.Bindgen.Asyncio.SDL_AsyncIOQueue,
 )
 where
 
-import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), (>>), type (~))
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

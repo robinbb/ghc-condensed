@@ -502,18 +502,14 @@ library bindgen-runtime
   hs-source-dirs:
       runtime
   default-extensions:
-      DataKinds
       DefaultSignatures
       DeriveAnyClass
       DerivingStrategies
       DerivingVia
       FunctionalDependencies
-      LambdaCase
       PatternSynonyms
       RecordWildCards
       RoleAnnotations
-      ScopedTypeVariables
-      TypeFamilies
       UndecidableInstances
       ViewPatterns
   build-tool-depends:
@@ -552,21 +548,13 @@ library cexpr-runtime
   hs-source-dirs:
       runtime-cexpr
   default-extensions:
-      DataKinds
       DeriveGeneric
       DeriveTraversable
       DerivingStrategies
-      FlexibleInstances
-      GADTs
       ImportQualifiedPost
-      LambdaCase
       MagicHash
-      MultiParamTypeClasses
-      ParallelListComp
-      StandaloneKindSignatures
       TupleSections
       TypeApplications
-      TypeFamilies
       TypeOperators
   build-depends:
       base >=4.17 && <4.23

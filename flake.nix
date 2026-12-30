@@ -51,9 +51,20 @@
       # external-packages/README.md), taken from ghc.nix's own nixpkgs so
       # that everything in the shell comes from one snapshot.
       externalLibs = system:
-        let pkgs = ghc-nix.inputs.nixpkgs.legacyPackages.${system};
+        let
+          pkgs = ghc-nix.inputs.nixpkgs.legacyPackages.${system};
+          # Cabal asks pkg-config for the libraries of a static link too, and
+          # sdl3.pc names twenty that nixpkgs does not propagate. SDL3 is a
+          # shared library here, so its file goes without them.
+          sdl3 = pkgs.runCommand "sdl3-pkg-config" { } ''
+            mkdir -p $out/lib/pkgconfig
+            sed '/^\(Requires\|Libs\)\.private:/d' \
+              ${pkgs.sdl3.dev}/lib/pkgconfig/sdl3.pc \
+              > $out/lib/pkgconfig/sdl3.pc
+          '';
         in {
-          buildInputs = with pkgs; [ zlib SDL2 openssl fcgi file ];
+          buildInputs = [ sdl3 ]
+            ++ (with pkgs; [ zlib SDL2 openssl fcgi file ]);
           # fsatrace: shake's test suite traces commands through it, as its
           # own CI does. groff: cabal-testsuite's Manpage test pipes `cabal
           # man --raw` through nroff, which the system profile need not have.
@@ -64,10 +75,32 @@
       # The corpus's C libraries as static musl ones, without SDL2, which
       # nixpkgs does not support there. libmagic's pkg-config file does not
       # name zlib among the libraries to link, which a static libmagic needs.
+      # SDL3 has its dummy and offscreen drivers alone: the libraries of the
+      # others are shared ones, or refused by nixpkgs for static musl.
       staticLibs = system:
-        let pkgs = ghc-nix.inputs.nixpkgs.legacyPackages.${system}.pkgsStatic;
+        let
+          inherit (ghc-nix.inputs) nixpkgs;
+          pkgs = nixpkgs.legacyPackages.${system}.pkgsStatic;
+          off = builtins.listToAttrs (map
+            (n: { name = "${n}Support"; value = false; })
+            [
+              "alsa" "dbus" "drm" "ibus" "jack" "libdecor" "libudev" "libusb"
+              "opengl" "pipewire" "pulseaudio" "tray" "vulkan" "wayland" "x11"
+            ]);
         in {
           inherit (pkgs) zlib openssl fcgi;
+          sdl3 = (pkgs.callPackage
+            "${nixpkgs}/pkgs/by-name/sd/sdl3/package.nix" off).overrideAttrs
+            (old: {
+              doCheck = false;
+              outputs = [ "lib" "dev" "out" ];
+              postInstall = "";
+              cmakeFlags = old.cmakeFlags ++ [
+                "-DSDL_TESTS=OFF"
+                "-DSDL_INSTALL_TESTS=OFF"
+                "-DSDL_TEST_LIBRARY=OFF"
+              ];
+            });
           file = pkgs.file.overrideAttrs (old: {
             postFixup = (old.postFixup or "") + ''
               sed -i 's|^Libs:.*|& -L${pkgs.zlib}/lib -lz|' \

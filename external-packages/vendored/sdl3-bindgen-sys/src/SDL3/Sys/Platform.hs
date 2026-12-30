@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL provides a means to identify the app\'s platform, both at compile time and runtime. Get the name of the platform.
 --

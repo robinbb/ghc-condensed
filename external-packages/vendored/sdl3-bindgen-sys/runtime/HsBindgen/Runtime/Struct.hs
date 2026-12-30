@@ -11,6 +11,8 @@ module HsBindgen.Runtime.Struct (
   IsStructViaReadRaw (..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Primitive.ByteArray qualified as BA
 import Data.Proxy (Proxy (..))
 import Data.Word (Word8)

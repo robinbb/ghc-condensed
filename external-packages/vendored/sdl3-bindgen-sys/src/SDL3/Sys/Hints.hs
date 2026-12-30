@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | This file contains functions to set and get configuration hints, as well as listing each of them alphabetically.
 --

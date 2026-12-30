@@ -1,23 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module SDL3.Sys.Bindgen.Mutex (
   SDL3.Sys.Bindgen.Mutex.SDL_Mutex,
@@ -25,15 +18,19 @@ module SDL3.Sys.Bindgen.Mutex (
   SDL3.Sys.Bindgen.Mutex.SDL_Semaphore,
   SDL3.Sys.Bindgen.Mutex.SDL_Condition,
   SDL3.Sys.Bindgen.Mutex.SDL_InitStatus (..),
-  pattern SDL3.Sys.Bindgen.Mutex.SDL_INIT_STATUS_UNINITIALIZED,
-  pattern SDL3.Sys.Bindgen.Mutex.SDL_INIT_STATUS_INITIALIZING,
-  pattern SDL3.Sys.Bindgen.Mutex.SDL_INIT_STATUS_INITIALIZED,
-  pattern SDL3.Sys.Bindgen.Mutex.SDL_INIT_STATUS_UNINITIALIZING,
+  data SDL3.Sys.Bindgen.Mutex.SDL_INIT_STATUS_UNINITIALIZED,
+  data SDL3.Sys.Bindgen.Mutex.SDL_INIT_STATUS_INITIALIZING,
+  data SDL3.Sys.Bindgen.Mutex.SDL_INIT_STATUS_INITIALIZED,
+  data SDL3.Sys.Bindgen.Mutex.SDL_INIT_STATUS_UNINITIALIZING,
   SDL3.Sys.Bindgen.Mutex.SDL_InitState (..),
 )
 where
 
-import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), (>>), type (~))
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

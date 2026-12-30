@@ -10,6 +10,8 @@ module HsBindgen.Runtime.Support.Ptr (
   safeCastFunPtr,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Coerce (Coercible, coerce)
 import Foreign.Ptr
 import Foreign.Storable

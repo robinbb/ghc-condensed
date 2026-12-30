@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | All SDL programs need to initialize the library before starting to work with it.
 --
@@ -44,9 +36,9 @@ module SDL3.Sys.Bindgen.Init (
   SDL3.Sys.Bindgen.Init.sDL_INIT_SENSOR,
   SDL3.Sys.Bindgen.Init.sDL_INIT_CAMERA,
   SDL3.Sys.Bindgen.Init.SDL_AppResult (..),
-  pattern SDL3.Sys.Bindgen.Init.SDL_APP_CONTINUE,
-  pattern SDL3.Sys.Bindgen.Init.SDL_APP_SUCCESS,
-  pattern SDL3.Sys.Bindgen.Init.SDL_APP_FAILURE,
+  data SDL3.Sys.Bindgen.Init.SDL_APP_CONTINUE,
+  data SDL3.Sys.Bindgen.Init.SDL_APP_SUCCESS,
+  data SDL3.Sys.Bindgen.Init.SDL_APP_FAILURE,
   SDL3.Sys.Bindgen.Init.SDL_AppInit_func_Aux (..),
   SDL3.Sys.Bindgen.Init.SDL_AppInit_func (..),
   SDL3.Sys.Bindgen.Init.SDL_AppIterate_func_Aux (..),
@@ -66,6 +58,9 @@ module SDL3.Sys.Bindgen.Init (
   SDL3.Sys.Bindgen.Init.sDL_PROP_APP_METADATA_TYPE_STRING,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (
   Bounded,

@@ -8,6 +8,8 @@ module HsBindgen.Runtime.IsArray (
   IsArray (..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 import Foreign.Ptr (Ptr)
 import Foreign.Storable (Storable)

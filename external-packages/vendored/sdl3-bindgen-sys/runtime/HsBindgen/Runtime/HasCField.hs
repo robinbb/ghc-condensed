@@ -58,6 +58,8 @@ module HsBindgen.Runtime.HasCField (
   writeRaw,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 import Data.Proxy
 import Foreign.Ptr

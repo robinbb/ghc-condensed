@@ -1,6 +1,5 @@
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | System-dependent library loading routines.
 --
@@ -27,4 +26,5 @@ module SDL3.Sys.Bindgen.Loadso (
 where
 
 -- | [C declaration]: @struct SDL_SharedObject@, defined at @SDL3\/SDL_loadso.h 77:16@
+
 data SDL_SharedObject

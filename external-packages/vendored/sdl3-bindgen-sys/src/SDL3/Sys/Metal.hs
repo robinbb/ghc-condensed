@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Functions to creating Metal layers and views on SDL windows.
 --

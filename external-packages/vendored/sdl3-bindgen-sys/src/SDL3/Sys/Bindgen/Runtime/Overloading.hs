@@ -9,4 +9,6 @@ module SDL3.Sys.Bindgen.Runtime.Overloading (
   module HsBindgen.Runtime.Overloading,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import HsBindgen.Runtime.Overloading

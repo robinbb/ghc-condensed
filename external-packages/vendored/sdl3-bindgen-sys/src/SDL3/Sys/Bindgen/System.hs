@@ -1,37 +1,33 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module SDL3.Sys.Bindgen.System (
   SDL3.Sys.Bindgen.System.XEvent,
   SDL3.Sys.Bindgen.System.SDL_X11EventHook_Aux (..),
   SDL3.Sys.Bindgen.System.SDL_X11EventHook (..),
   SDL3.Sys.Bindgen.System.SDL_Sandbox (..),
-  pattern SDL3.Sys.Bindgen.System.SDL_SANDBOX_NONE,
-  pattern SDL3.Sys.Bindgen.System.SDL_SANDBOX_UNKNOWN_CONTAINER,
-  pattern SDL3.Sys.Bindgen.System.SDL_SANDBOX_FLATPAK,
-  pattern SDL3.Sys.Bindgen.System.SDL_SANDBOX_SNAP,
-  pattern SDL3.Sys.Bindgen.System.SDL_SANDBOX_MACOS,
+  data SDL3.Sys.Bindgen.System.SDL_SANDBOX_NONE,
+  data SDL3.Sys.Bindgen.System.SDL_SANDBOX_UNKNOWN_CONTAINER,
+  data SDL3.Sys.Bindgen.System.SDL_SANDBOX_FLATPAK,
+  data SDL3.Sys.Bindgen.System.SDL_SANDBOX_SNAP,
+  data SDL3.Sys.Bindgen.System.SDL_SANDBOX_MACOS,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Eq, IO, Int, Ord, Read, Show, fmap, pure, (<*>), type (~))
 

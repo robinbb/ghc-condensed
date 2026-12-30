@@ -10496,6 +10496,20 @@ packages:
     Later hunk: a tab character in code is an error in this compiler, so 302
     tabs in 3 modules are spaces up to the next tab stop, as the lexer read
     them; tabs in comments and strings stay.
+- name: fin
+  version: 0.3.2
+  tier: 3
+  role: dep
+  expected: ok
+  path: vendored/fin
+  source:
+    sdist: fin-0.3.2
+  tests: false
+  patched: >-
+    the inspection test suite is gone, since nothing here runs it; five
+    types lose their derived Typeable, two type family equations have
+    wildcards for variables they do not use, and the COMPLETE pragma of SZ
+    and SS' goes, since the checker sees that they cover the type
 - name: git-annex
   version: '10.20261026'
   tier: 3
@@ -10941,6 +10955,18 @@ packages:
     th-abstraction-0.7.2.0 copies carry their packages' edits (see basement,
     safe, lens, th-abstraction).
 
+- name: record-hasfield
+  version: 1.0.1
+  tier: 3
+  role: dep
+  expected: ok
+  path: vendored/record-hasfield
+  source:
+    sdist: record-hasfield-1.0.1
+  tests: false
+  patched: >-
+    the test suite is gone, since nothing here runs it; the two modules
+    list the names they import, unused ones being errors
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3
@@ -10977,6 +11003,23 @@ packages:
     declarations (and the import it alone used).
     Later hunk: a binding that shadows another is an error in this compiler,
     so 7 modules rename their inner bindings.
+- name: sdl3-bindgen-sys
+  version: 0.0.1.0
+  tier: 3
+  role: root
+  expected: ok
+  path: vendored/sdl3-bindgen-sys
+  source:
+    sdist: sdl3-bindgen-sys-0.0.1.0
+  tests: false
+  reason: the package has no test suite
+  patched: >-
+    the 1,340 `pattern` items of its export lists say `data`; the type
+    universe has the Eq and EqP instances that some 1.1 asks of a GEq
+    instance (the package was written for 1.0); the generator of the C
+    operators' instances writes wildcards for variables it does not use;
+    ifThenElse is the Prelude's, which is always in scope here; and one use
+    of last is an isSuffixOf
 - name: servant-client
   version: 0.20.3.0
   tier: 3
@@ -11164,6 +11207,21 @@ packages:
     1 module loses the Typeable of its deriving clauses and standalone
     declarations (and the import it alone used); the cabal, libtests copies
     carry the same edit.
+- name: universe-base
+  version: 1.1.4
+  tier: 3
+  role: dep
+  expected: ok
+  path: vendored/universe-base
+  source:
+    sdist: universe-base-1.1.4
+  tests: false
+  patched: >-
+    the test suite is gone, since nothing here runs it; four local
+    bindings of the function and map instances take signatures, since
+    local bindings are not generalised here, unfairCartesianProduct no
+    longer shadows its arguments, and diagonals drops the first element
+    with `drop 1`, this compiler's base having no tail
 - name: uuid
   version: 1.3.16.1
   tier: 3
@@ -11174,6 +11232,20 @@ packages:
     git: https://github.com/haskell-hvr/uuid.git
     tag: uuid-1.3.16.1
   tests: true
+- name: vec
+  version: 0.5.1.1
+  tier: 3
+  role: dep
+  expected: ok
+  path: vendored/vec
+  source:
+    sdist: vec-0.5.1.1
+  tests: false
+  patched: >-
+    the inspection test suite and the benchmark are gone, since nothing
+    here runs them; two types lose their derived Typeable, the Monad and
+    Monoid instances their return, (>>) and mappend, which must be the
+    superclass's, and a data instance has a wildcard for an unused variable
 - name: vector-binary-instances
   version: 0.2.5.2
   tier: 3

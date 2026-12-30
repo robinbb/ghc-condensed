@@ -1,23 +1,15 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL pen event handling.
 --
@@ -60,21 +52,24 @@ module SDL3.Sys.Bindgen.Pen (
   SDL3.Sys.Bindgen.Pen.sDL_PEN_INPUT_ERASER_TIP,
   SDL3.Sys.Bindgen.Pen.sDL_PEN_INPUT_IN_PROXIMITY,
   SDL3.Sys.Bindgen.Pen.SDL_PenAxis (..),
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_PRESSURE,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_XTILT,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_YTILT,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_DISTANCE,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_ROTATION,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_SLIDER,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_TANGENTIAL_PRESSURE,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_COUNT,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_PRESSURE,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_XTILT,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_YTILT,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_DISTANCE,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_ROTATION,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_SLIDER,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_TANGENTIAL_PRESSURE,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_AXIS_COUNT,
   SDL3.Sys.Bindgen.Pen.SDL_PenDeviceType (..),
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_DEVICE_TYPE_INVALID,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_DEVICE_TYPE_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_DEVICE_TYPE_DIRECT,
-  pattern SDL3.Sys.Bindgen.Pen.SDL_PEN_DEVICE_TYPE_INDIRECT,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_DEVICE_TYPE_INVALID,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_DEVICE_TYPE_UNKNOWN,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_DEVICE_TYPE_DIRECT,
+  data SDL3.Sys.Bindgen.Pen.SDL_PEN_DEVICE_TYPE_INDIRECT,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Bounded, Enum, Eq, Int, Integral, Num, Ord, Read, Real, Show, pure, (<*>), type (~))
 

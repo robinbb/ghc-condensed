@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL offers a simple message box API, which is useful for simple alerts, such as informing the user when something fatal happens at startup without the need to build a UI for it (or informing the user /before/ your UI is ready).
 --
@@ -20,13 +19,13 @@ module SDL3.Sys.Messagebox (
   module SDL3.Sys.Bindgen.Messagebox,
 
   -- * Typed constants
-  pattern SDL3.Sys.Messagebox.SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT,
-  pattern SDL3.Sys.Messagebox.SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT,
-  pattern SDL3.Sys.Messagebox.SDL_MESSAGEBOX_ERROR,
-  pattern SDL3.Sys.Messagebox.SDL_MESSAGEBOX_WARNING,
-  pattern SDL3.Sys.Messagebox.SDL_MESSAGEBOX_INFORMATION,
-  pattern SDL3.Sys.Messagebox.SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT,
-  pattern SDL3.Sys.Messagebox.SDL_MESSAGEBOX_BUTTONS_RIGHT_TO_LEFT,
+  data SDL3.Sys.Messagebox.SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT,
+  data SDL3.Sys.Messagebox.SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT,
+  data SDL3.Sys.Messagebox.SDL_MESSAGEBOX_ERROR,
+  data SDL3.Sys.Messagebox.SDL_MESSAGEBOX_WARNING,
+  data SDL3.Sys.Messagebox.SDL_MESSAGEBOX_INFORMATION,
+  data SDL3.Sys.Messagebox.SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT,
+  data SDL3.Sys.Messagebox.SDL_MESSAGEBOX_BUTTONS_RIGHT_TO_LEFT,
 
   -- * Function aliases
   SDL3.Sys.Messagebox.showMessageBox,
@@ -35,6 +34,9 @@ module SDL3.Sys.Messagebox (
   SDL3.Sys.Messagebox.showSimpleMessageBoxSafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Bool, IO, fmap)
 

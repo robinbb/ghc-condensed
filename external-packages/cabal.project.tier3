@@ -344,6 +344,7 @@ packages:
   vendored/fgl
   vendored/file-embed
   vendored/filepath-bytestring
+  vendored/fin
   vendored/foldl
   vendored/fsnotify
   vendored/generic-lens
@@ -405,9 +406,11 @@ packages:
   vendored/quickcheck-classes-base
   vendored/quote-quot
   vendored/ram
+  vendored/record-hasfield
   vendored/recv
   vendored/sandi
   vendored/sdl2
+  vendored/sdl3-bindgen-sys
   vendored/sendfile
   vendored/serialise
   vendored/shakespeare
@@ -437,8 +440,10 @@ packages:
   vendored/torrent
   vendored/typed-process
   vendored/uglymemo
+  vendored/universe-base
   vendored/unliftio
   vendored/unliftio-core
+  vendored/vec
   vendored/vty-crossplatform
   vendored/wai-logger
   vendored/web-routes

@@ -1,10 +1,5 @@
-{-# LANGUAGE DataKinds            #-}
-{-# LANGUAGE DeriveDataTypeable   #-}
 {-# LANGUAGE EmptyCase            #-}
-{-# LANGUAGE GADTs                #-}
-{-# LANGUAGE KindSignatures       #-}
 {-# LANGUAGE Safe                 #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE StandaloneDeriving   #-}
 {-# LANGUAGE TypeOperators        #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -51,6 +46,8 @@ module Data.Fin (
     fin0, fin1, fin2, fin3, fin4, fin5, fin6, fin7, fin8, fin9,
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq    (NFData (..))
 import Data.Bifunctor     (bimap)
 import Data.EqP           (EqP (..))
@@ -60,7 +57,6 @@ import Data.List.NonEmpty (NonEmpty (..))
 import Data.OrdP          (OrdP (..))
 import Data.Proxy         (Proxy (..))
 import Data.Type.Nat      (Nat (..))
-import Data.Typeable      (Typeable)
 import GHC.Exception      (ArithException (..), throw)
 import Numeric.Natural    (Natural)
 
@@ -91,7 +87,6 @@ import qualified Test.QuickCheck       as QC
 data Fin (n :: Nat) where
     FZ :: Fin ('S n)
     FS :: Fin n -> Fin ('S n)
-  deriving (Typeable)
 
 -------------------------------------------------------------------------------
 -- Instances

@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL offers cross-platform thread management functions. These are mostly concerned with starting threads, setting their priority, and dealing with their termination.
 --
@@ -66,7 +65,6 @@ import HsBindgen.Runtime.Support qualified as BG
 import SDL3.Sys.Bindgen.Properties qualified
 import SDL3.Sys.Bindgen.Stdinc qualified
 import SDL3.Sys.Bindgen.Thread
-import SDL3.Sys.Bindgen.Thread qualified
 import SDL3.Sys.Bindgen.Thread.Safe qualified as Safe
 import SDL3.Sys.Bindgen.Thread.Unsafe qualified as Unsafe
 import SDL3.Sys.Bindgen.ThreadShims.Safe qualified as Safe

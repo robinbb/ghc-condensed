@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 {-# LANGUAGE ViewPatterns #-}
 
@@ -24,6 +23,9 @@ module C.Operator.TH
   ) where
 
 -- base
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Foldable
   ( toList
 #if !MIN_VERSION_base(4,20,0)
@@ -172,9 +174,11 @@ mkTyFamEqs
       -- ^ function implementing the type family reduction rules
   -> [ TH.TySynEqn ]
 mkTyFamEqs fam impl =
-  [ TH.TySynEqn Nothing ( foldl' TH.AppT ( TH.ConT fam ) ( fmap mkType args ) ) ( mkType res )
+  [ TH.TySynEqn Nothing ( foldl' TH.AppT ( TH.ConT fam ) ( fmap ( mkPatType used ) args ) ) ( mkType res )
   | ( args :: Vec n ( Type a ) ) <- map mkNames $ enumerateTypeTuples @n
   , res <- maybeToList $ impl args
+  , let names = concatMap toList ( toList args )
+        used nm = nm `elem` toList res || length ( filter (== nm) names ) > 1
   ]
 
 --------------------------------------------------------------------------------
@@ -419,7 +423,7 @@ genInstance cls fam argTys resTy methImpl meths = do
               args = zip argNms ( toList argTys )
 
               proveNm = TH.mkName proveStr
-              ( provePats, mbProveGuard ) = mkSingPats ( toList argTys )
+              ( provePats, mbProveGuard ) = mkSingPats ( toList resTy ) ( toList argTys )
               proveRes = TH.TupE [ Just ( mkSingExp resTy ), Just $ TH.VarE meth ]
 
               mkConversions :: [ Conversion ] -> TH.Exp -> TH.Exp
@@ -501,12 +505,26 @@ mkType = \case
   Arithmetic a ->
     mkArithmeticType a
 
+-- | A type in a type family equation's left-hand side, with a wildcard for a
+-- variable the equation does not use.
+mkPatType :: ( TH.Name -> Bool ) -> Type TH.Name -> TH.Type
+mkPatType used = \case
+  Ptr ty | not ( used ty ) -> TH.AppT ( TH.ConT ''Ptr ) TH.WildCardT
+  ty -> mkType ty
+
 mkSingTy :: TH.Type -> TH.Type
 mkSingTy ty = ( TH.ConT ''SType ) `TH.AppT` TH.VarT ( TH.mkName "rec" ) `TH.AppT` ty
 
-mkSingPats :: [ Type TH.Name ] -> ( [ TH.Pat ], Maybe TH.Guard )
-mkSingPats tys = ( map ( mkSingPat . mkOne ) tickedTys, if null guards then Nothing else Just $ TH.PatG guards )
+-- | The patterns for the given types, with a wildcard for a variable that
+-- neither the result (whose variables come first) nor the guard mentions.
+mkSingPats :: [ TH.Name ] -> [ Type TH.Name ] -> ( [ TH.Pat ], Maybe TH.Guard )
+mkSingPats resNms tys = ( map ( mkPat . mkOne ) tickedTys, if null guards then Nothing else Just $ TH.PatG guards )
   where
+    mkPat ( Ptr nm ) | nm `notElem` resNms, nm `notElem` guardNms = TH.ConP 'SPtr [] [ TH.WildP ]
+    mkPat ty = mkSingPat ty
+    guardNms = concat
+      [ map ( uncurry mkTickedName ) ( toList grp )
+      | grp <- guardGroups, length grp > 1 ]
     tickedTys = mkTicked 0 tys
     mkTicked :: Int -> [ Type TH.Name ] -> [ Either ( TH.Name, Int ) ( Type TH.Name ) ]
     mkTicked _ [] = []
@@ -514,7 +532,8 @@ mkSingPats tys = ( map ( mkSingPat . mkOne ) tickedTys, if null guards then Noth
     mkTicked i ( ty : rest ) = Right ty : mkTicked i rest
     mkOne ( Left ( nm, i ) ) = Ptr $ mkTickedName nm i
     mkOne ( Right ty ) = ty
-    guards = concat $ mapMaybe mkGroup $ groupBy ( (==) `on` fst ) $ mapMaybe oneGuard tickedTys
+    guards = concat $ mapMaybe mkGroup guardGroups
+    guardGroups = groupBy ( (==) `on` fst ) $ mapMaybe oneGuard tickedTys
     mkGroup :: NE.NonEmpty ( TH.Name, Int ) -> Maybe [ TH.Stmt ]
     mkGroup ( _ NE.:| [] ) = Nothing
     mkGroup ( ( nm, i ) NE.:| ( fmap snd -> js ) ) =

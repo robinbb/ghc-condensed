@@ -5,6 +5,8 @@ module HsBindgen.Runtime.Support.SizedByteArray (
   zeroUnionValue,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Coerce (Coercible, coerce)
 import Data.Primitive.ByteArray (ByteArray (..))
 import Data.Primitive.ByteArray qualified as BA

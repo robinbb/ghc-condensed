@@ -1,19 +1,12 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL provides access to the system clipboard, both for reading information from other processes and publishing information of its own.
 --
@@ -53,6 +46,8 @@ module SDL3.Sys.Bindgen.Clipboard (
   SDL3.Sys.Bindgen.Clipboard.SDL_ClipboardCleanupCallback (..),
 )
 where
+
+import Prelude (fromInteger)
 
 import Prelude (Eq, IO, Ord, Show, fmap, type (~))
 

@@ -13,6 +13,8 @@ module HsBindgen.Runtime.Union (
   set,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Coerce (coerce)
 import Data.Primitive.ByteArray qualified as BA
 import Data.Proxy (Proxy (..))

@@ -1,20 +1,12 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Defines constants which identify keyboard keys and modifiers.
 --
@@ -316,6 +308,8 @@ module SDL3.Sys.Bindgen.Keycode (
   SDL3.Sys.Bindgen.Keycode.sDL_KMOD_GUI,
 )
 where
+
+import Prelude (fromInteger)
 
 import Prelude (Bounded, Enum, Eq, Integral, Num, Ord, Read, Real, Show, type (~))
 

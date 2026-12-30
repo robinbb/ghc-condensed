@@ -1,12 +1,5 @@
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE InstanceSigs          #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes            #-}
 {-# LANGUAGE Safe                  #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE UndecidableInstances  #-}
 -- | Spine-strict length-indexed list defined as data-family: 'Vec'.
 --
@@ -181,7 +174,7 @@ infixr 5 :::
 
 -- | Vector, i.e. length-indexed list.
 data family   Vec (n :: Nat) a
-data instance Vec 'Z     a = VNil
+data instance Vec 'Z     _ = VNil
 data instance Vec ('S n) a = a ::: !(Vec n a)
 
 -------------------------------------------------------------------------------
@@ -292,9 +285,7 @@ instance N.SNatI n => Applicative (Vec n) where
     liftA2 = zipWith
 
 instance N.SNatI n => Monad (Vec n) where
-    return = pure
     (>>=)  = bind
-    _ >> x = x
 
 #ifdef MIN_VERSION_distributive
 instance N.SNatI n => Distributive (Vec n) where
@@ -313,7 +304,6 @@ instance (Semigroup a, N.SNatI n) => Semigroup (Vec n a) where
 
 instance (Monoid a, N.SNatI n) => Monoid (Vec n a) where
     mempty = pure mempty
-    mappend = zipWith mappend
 
 #ifdef MIN_VERSION_semigroupoids
 instance N.SNatI n => Apply (Vec n) where

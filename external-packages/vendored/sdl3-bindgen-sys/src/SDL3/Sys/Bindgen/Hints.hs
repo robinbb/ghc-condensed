@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | This file contains functions to set and get configuration hints, as well as listing each of them alphabetically.
 --
@@ -305,13 +297,16 @@ module SDL3.Sys.Bindgen.Hints (
   SDL3.Sys.Bindgen.Hints.sDL_HINT_PEN_MOUSE_EVENTS,
   SDL3.Sys.Bindgen.Hints.sDL_HINT_PEN_TOUCH_EVENTS,
   SDL3.Sys.Bindgen.Hints.SDL_HintPriority (..),
-  pattern SDL3.Sys.Bindgen.Hints.SDL_HINT_DEFAULT,
-  pattern SDL3.Sys.Bindgen.Hints.SDL_HINT_NORMAL,
-  pattern SDL3.Sys.Bindgen.Hints.SDL_HINT_OVERRIDE,
+  data SDL3.Sys.Bindgen.Hints.SDL_HINT_DEFAULT,
+  data SDL3.Sys.Bindgen.Hints.SDL_HINT_NORMAL,
+  data SDL3.Sys.Bindgen.Hints.SDL_HINT_OVERRIDE,
   SDL3.Sys.Bindgen.Hints.SDL_HintCallback_Aux (..),
   SDL3.Sys.Bindgen.Hints.SDL_HintCallback (..),
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Eq, IO, Int, Ord, Read, Show, fmap, pure, (<*>), type (~))
 

@@ -7,6 +7,7 @@ import Data.Bits qualified as Bits
 import Foreign.C.Types
 import Language.Haskell.TH qualified as TH
 import Prelude hiding (Fractional (..), Integral (..), Num (..))
+import Prelude (fromInteger)
 import Prelude qualified
 
 import C.Operator.Classes qualified as C

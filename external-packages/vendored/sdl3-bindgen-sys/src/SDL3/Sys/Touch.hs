@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL offers touch input, on platforms that support it. It can manage multiple touch devices and track multiple fingers on those devices.
 --
@@ -22,8 +21,8 @@ module SDL3.Sys.Touch (
   module SDL3.Sys.Bindgen.Touch,
 
   -- * Typed constants
-  pattern SDL3.Sys.Touch.SDL_MOUSE_TOUCHID,
-  pattern SDL3.Sys.Touch.SDL_PEN_TOUCHID,
+  data SDL3.Sys.Touch.SDL_MOUSE_TOUCHID,
+  data SDL3.Sys.Touch.SDL_PEN_TOUCHID,
 
   -- * Function aliases
   SDL3.Sys.Touch.getTouchDevices,
@@ -36,6 +35,9 @@ module SDL3.Sys.Touch (
   SDL3.Sys.Touch.getTouchFingersSafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (IO)
 

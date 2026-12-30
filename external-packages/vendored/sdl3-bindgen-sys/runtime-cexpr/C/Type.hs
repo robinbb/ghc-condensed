@@ -1,8 +1,6 @@
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE PartialTypeSignatures #-}
 {-# LANGUAGE QuantifiedConstraints #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 
 module C.Type (
@@ -61,6 +59,10 @@ module C.Type (
   witnessIntLike,
 ) where
 
+import Data.List (isSuffixOf)
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
+import Data.EqP (EqP (..))
 import Data.GADT.Compare
 import Data.Kind qualified as Hs
 import Data.Semigroup (Arg (..))
@@ -260,7 +262,7 @@ showTypeAsCType ty s =
   x +++ "" = x
   x +++ y = x ++ " " ++ y
   addStar x@(_ : _)
-    | last x == '*' =
+    | "*" `isSuffixOf` x =
         x ++ "*"
   addStar x =
     x ++ " *"
@@ -342,6 +344,20 @@ data SIntLikeType ty where
 
 -- NB: make sure to update 'GEq SIntLikeType' when updating this datatype
 deriving stock instance Show (SIntLikeType ty)
+
+-- some 1.1 makes EqP, and so Eq, superclasses of GEq.
+instance (GEq rec) => Eq (SType rec a) where (==) = defaultEq
+instance (GEq rec) => EqP (SType rec) where eqp = defaultEq
+instance Eq (SArithmeticType a) where (==) = defaultEq
+instance EqP SArithmeticType where eqp = defaultEq
+instance Eq (SFloatingType a) where (==) = defaultEq
+instance EqP SFloatingType where eqp = defaultEq
+instance Eq (SCharLikeType a) where (==) = defaultEq
+instance EqP SCharLikeType where eqp = defaultEq
+instance Eq (SIntegralType a) where (==) = defaultEq
+instance EqP SIntegralType where eqp = defaultEq
+instance Eq (SIntLikeType a) where (==) = defaultEq
+instance EqP SIntLikeType where eqp = defaultEq
 
 instance (GEq rec) => GEq (SType rec) where
   geq SVoid SVoid = Just Refl

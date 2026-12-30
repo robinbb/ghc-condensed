@@ -1,11 +1,4 @@
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes            #-}
 {-# LANGUAGE Safe                  #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 {-# LANGUAGE UndecidableInstances  #-}
 module Data.Type.Nat.LT (
@@ -17,6 +10,8 @@ module Data.Type.Nat.LT (
     ltSymAbsurd,
     ltTrans,
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Type.Nat
 import Data.Type.Nat.LE

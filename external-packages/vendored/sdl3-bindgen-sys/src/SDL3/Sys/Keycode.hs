@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Defines constants which identify keyboard keys and modifiers.
 --
@@ -28,26 +27,29 @@ module SDL3.Sys.Keycode (
   module SDL3.Sys.Bindgen.Keycode,
 
   -- * Typed constants
-  pattern SDL3.Sys.Keycode.SDL_KMOD_NONE,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_LSHIFT,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_RSHIFT,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_LEVEL5,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_LCTRL,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_RCTRL,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_LALT,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_RALT,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_LGUI,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_RGUI,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_NUM,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_CAPS,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_MODE,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_SCROLL,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_CTRL,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_SHIFT,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_ALT,
-  pattern SDL3.Sys.Keycode.SDL_KMOD_GUI,
+  data SDL3.Sys.Keycode.SDL_KMOD_NONE,
+  data SDL3.Sys.Keycode.SDL_KMOD_LSHIFT,
+  data SDL3.Sys.Keycode.SDL_KMOD_RSHIFT,
+  data SDL3.Sys.Keycode.SDL_KMOD_LEVEL5,
+  data SDL3.Sys.Keycode.SDL_KMOD_LCTRL,
+  data SDL3.Sys.Keycode.SDL_KMOD_RCTRL,
+  data SDL3.Sys.Keycode.SDL_KMOD_LALT,
+  data SDL3.Sys.Keycode.SDL_KMOD_RALT,
+  data SDL3.Sys.Keycode.SDL_KMOD_LGUI,
+  data SDL3.Sys.Keycode.SDL_KMOD_RGUI,
+  data SDL3.Sys.Keycode.SDL_KMOD_NUM,
+  data SDL3.Sys.Keycode.SDL_KMOD_CAPS,
+  data SDL3.Sys.Keycode.SDL_KMOD_MODE,
+  data SDL3.Sys.Keycode.SDL_KMOD_SCROLL,
+  data SDL3.Sys.Keycode.SDL_KMOD_CTRL,
+  data SDL3.Sys.Keycode.SDL_KMOD_SHIFT,
+  data SDL3.Sys.Keycode.SDL_KMOD_ALT,
+  data SDL3.Sys.Keycode.SDL_KMOD_GUI,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import SDL3.Sys.Bindgen.Keycode
 

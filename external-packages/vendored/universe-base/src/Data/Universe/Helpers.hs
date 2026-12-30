@@ -33,6 +33,8 @@ module Data.Universe.Helpers (
   unfairChoices
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List
 import Data.Tagged (Tagged (..), retag)
 import Numeric.Natural (Natural)
@@ -66,7 +68,7 @@ diagonal = concat . diagonals
 -- the output will be a list whose elements are each from a distinct input
 -- list.
 diagonals :: [[a]] -> [[a]]
-diagonals = tail . go [] where
+diagonals = drop 1 . go [] where
   -- it is critical for some applications that we start producing answers
   -- before inspecting es_
   go b es_ = [h | h:_ <- b] : case es_ of
@@ -113,9 +115,9 @@ retagWith _ (Tagged n) = Tagged n
 -- exponentially more frequently.
 unfairCartesianProduct :: (a -> b -> c) -> [a] -> [b] -> [c]
 unfairCartesianProduct _ _  [] = [] -- special case: don't want to walk down xs forever hoping one of them will produce a nonempty thing
-unfairCartesianProduct f xs ys = go xs ys where
-  go (x:xs) ys = map (f x) ys +++ go xs ys
-  go []     ys = []
+unfairCartesianProduct f xs ys = go xs where
+  go (x:xs') = map (f x) ys +++ go xs'
+  go []      = []
 
 -- | Very unfair n-way Cartesian product: same guarantee as the slightly unfair
 -- one, but not as good in the same sense that the very unfair 2-way product is

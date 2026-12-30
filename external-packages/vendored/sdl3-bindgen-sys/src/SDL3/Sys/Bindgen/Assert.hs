@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | A helpful assertion macro!
 --
@@ -53,18 +45,22 @@ module SDL3.Sys.Bindgen.Assert (
   SDL3.Sys.Bindgen.Assert.sDL_ASSERT_LEVEL,
   SDL3.Sys.Bindgen.Assert.sDL_NULL_WHILE_LOOP_CONDITION,
   SDL3.Sys.Bindgen.Assert.SDL_AssertState (..),
-  pattern SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_RETRY,
-  pattern SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_BREAK,
-  pattern SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_ABORT,
-  pattern SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_IGNORE,
-  pattern SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_ALWAYS_IGNORE,
+  data SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_RETRY,
+  data SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_BREAK,
+  data SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_ABORT,
+  data SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_IGNORE,
+  data SDL3.Sys.Bindgen.Assert.SDL_ASSERTION_ALWAYS_IGNORE,
   SDL3.Sys.Bindgen.Assert.SDL_AssertData (..),
   SDL3.Sys.Bindgen.Assert.SDL_AssertionHandler_Aux (..),
   SDL3.Sys.Bindgen.Assert.SDL_AssertionHandler (..),
 )
 where
 
-import Prelude (Eq, IO, Int, Ord, Read, Show, fmap, pure, (<*>), (>>), type (~))
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Prelude (Eq, IO, Int, Ord, Read, Show, fmap, pure, (<*>), type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

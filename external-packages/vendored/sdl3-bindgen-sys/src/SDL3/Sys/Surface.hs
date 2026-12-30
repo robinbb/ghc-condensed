@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL surfaces are buffers of pixels in system RAM. These are useful for passing around and manipulating images that are not stored in GPU memory.
 --
@@ -22,10 +21,10 @@ module SDL3.Sys.Surface (
   module SDL3.Sys.Bindgen.Surface,
 
   -- * Typed constants
-  pattern SDL3.Sys.Surface.SDL_SURFACE_PREALLOCATED,
-  pattern SDL3.Sys.Surface.SDL_SURFACE_LOCK_NEEDED,
-  pattern SDL3.Sys.Surface.SDL_SURFACE_LOCKED,
-  pattern SDL3.Sys.Surface.SDL_SURFACE_SIMD_ALIGNED,
+  data SDL3.Sys.Surface.SDL_SURFACE_PREALLOCATED,
+  data SDL3.Sys.Surface.SDL_SURFACE_LOCK_NEEDED,
+  data SDL3.Sys.Surface.SDL_SURFACE_LOCKED,
+  data SDL3.Sys.Surface.SDL_SURFACE_SIMD_ALIGNED,
 
   -- * Function aliases
   SDL3.Sys.Surface.createSurface,
@@ -164,6 +163,9 @@ module SDL3.Sys.Surface (
 )
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Coerce qualified as Coerce
 import Prelude (Bool, Float, IO, fmap)
 
@@ -178,7 +180,6 @@ import SDL3.Sys.Bindgen.Properties qualified
 import SDL3.Sys.Bindgen.Rect qualified
 import SDL3.Sys.Bindgen.Stdinc qualified
 import SDL3.Sys.Bindgen.Surface
-import SDL3.Sys.Bindgen.Surface qualified
 import SDL3.Sys.Bindgen.Surface.Safe qualified as Safe
 import SDL3.Sys.Bindgen.Surface.Unsafe qualified as Unsafe
 import SDL3.Sys.Bindgen.SurfaceShims.Unsafe qualified as Unsafe

@@ -15,6 +15,8 @@ module HsBindgen.Runtime.Support.FunPtr.Class (
   withFunPtrAs,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception (bracket)
 import Data.Coerce (Coercible, coerce)
 import Foreign qualified as F

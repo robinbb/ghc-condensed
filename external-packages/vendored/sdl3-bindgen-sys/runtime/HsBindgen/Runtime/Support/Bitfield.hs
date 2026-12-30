@@ -27,6 +27,8 @@ module HsBindgen.Runtime.Support.Bitfield (
 -- >>> import Numeric
 -- >>> import Foreign.C.Types
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 import Data.Int (Int16, Int32, Int64, Int8)
 import Data.List.NonEmpty (NonEmpty)

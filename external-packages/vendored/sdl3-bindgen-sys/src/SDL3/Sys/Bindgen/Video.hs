@@ -1,25 +1,17 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL\'s video subsystem is largely interested in abstracting window management from the underlying operating system. You can create windows, manage them in various ways, set them fullscreen, and get events when interesting things happen with them, such as the mouse or keyboard interacting with a window.
 --
@@ -37,17 +29,17 @@ module SDL3.Sys.Bindgen.Video (
   SDL3.Sys.Bindgen.Video.SDL_WindowID (..),
   SDL3.Sys.Bindgen.Video.sDL_PROP_GLOBAL_VIDEO_WAYLAND_WL_DISPLAY_POINTER,
   SDL3.Sys.Bindgen.Video.SDL_SystemTheme (..),
-  pattern SDL3.Sys.Bindgen.Video.SDL_SYSTEM_THEME_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Video.SDL_SYSTEM_THEME_LIGHT,
-  pattern SDL3.Sys.Bindgen.Video.SDL_SYSTEM_THEME_DARK,
+  data SDL3.Sys.Bindgen.Video.SDL_SYSTEM_THEME_UNKNOWN,
+  data SDL3.Sys.Bindgen.Video.SDL_SYSTEM_THEME_LIGHT,
+  data SDL3.Sys.Bindgen.Video.SDL_SYSTEM_THEME_DARK,
   SDL3.Sys.Bindgen.Video.SDL_DisplayModeData,
   SDL3.Sys.Bindgen.Video.SDL_DisplayMode (..),
   SDL3.Sys.Bindgen.Video.SDL_DisplayOrientation (..),
-  pattern SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_LANDSCAPE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_LANDSCAPE_FLIPPED,
-  pattern SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_PORTRAIT,
-  pattern SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_PORTRAIT_FLIPPED,
+  data SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_UNKNOWN,
+  data SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_LANDSCAPE,
+  data SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_LANDSCAPE_FLIPPED,
+  data SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_PORTRAIT,
+  data SDL3.Sys.Bindgen.Video.SDL_ORIENTATION_PORTRAIT_FLIPPED,
   SDL3.Sys.Bindgen.Video.SDL_Window,
   SDL3.Sys.Bindgen.Video.SDL_WindowFlags (..),
   SDL3.Sys.Bindgen.Video.sDL_WINDOWPOS_UNDEFINED_MASK,
@@ -59,16 +51,16 @@ module SDL3.Sys.Bindgen.Video (
   SDL3.Sys.Bindgen.Video.sDL_WINDOWPOS_CENTERED,
   SDL3.Sys.Bindgen.Video.sDL_WINDOWPOS_ISCENTERED,
   SDL3.Sys.Bindgen.Video.SDL_FlashOperation (..),
-  pattern SDL3.Sys.Bindgen.Video.SDL_FLASH_CANCEL,
-  pattern SDL3.Sys.Bindgen.Video.SDL_FLASH_BRIEFLY,
-  pattern SDL3.Sys.Bindgen.Video.SDL_FLASH_UNTIL_FOCUSED,
+  data SDL3.Sys.Bindgen.Video.SDL_FLASH_CANCEL,
+  data SDL3.Sys.Bindgen.Video.SDL_FLASH_BRIEFLY,
+  data SDL3.Sys.Bindgen.Video.SDL_FLASH_UNTIL_FOCUSED,
   SDL3.Sys.Bindgen.Video.SDL_ProgressState (..),
-  pattern SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_INVALID,
-  pattern SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_NONE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_INDETERMINATE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_NORMAL,
-  pattern SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_PAUSED,
-  pattern SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_ERROR,
+  data SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_INVALID,
+  data SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_NONE,
+  data SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_INDETERMINATE,
+  data SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_NORMAL,
+  data SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_PAUSED,
+  data SDL3.Sys.Bindgen.Video.SDL_PROGRESS_STATE_ERROR,
   SDL3.Sys.Bindgen.Video.SDL_GLContextState,
   SDL3.Sys.Bindgen.Video.SDL_GLContext (..),
   SDL3.Sys.Bindgen.Video.SDL_EGLDisplay (..),
@@ -81,34 +73,34 @@ module SDL3.Sys.Bindgen.Video (
   SDL3.Sys.Bindgen.Video.SDL_EGLIntArrayCallback_Aux (..),
   SDL3.Sys.Bindgen.Video.SDL_EGLIntArrayCallback (..),
   SDL3.Sys.Bindgen.Video.SDL_GLAttr (..),
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_RED_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_GREEN_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_BLUE_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_ALPHA_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_BUFFER_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_DOUBLEBUFFER,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_DEPTH_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_STENCIL_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_ACCUM_RED_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_ACCUM_GREEN_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_ACCUM_BLUE_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_ACCUM_ALPHA_SIZE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_STEREO,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_MULTISAMPLEBUFFERS,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_MULTISAMPLESAMPLES,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_ACCELERATED_VISUAL,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_RETAINED_BACKING,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_MAJOR_VERSION,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_MINOR_VERSION,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_FLAGS,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_PROFILE_MASK,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_SHARE_WITH_CURRENT_CONTEXT,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_FRAMEBUFFER_SRGB_CAPABLE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_RELEASE_BEHAVIOR,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_RESET_NOTIFICATION,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_NO_ERROR,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_FLOATBUFFERS,
-  pattern SDL3.Sys.Bindgen.Video.SDL_GL_EGL_PLATFORM,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_RED_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_GREEN_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_BLUE_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_ALPHA_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_BUFFER_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_DOUBLEBUFFER,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_DEPTH_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_STENCIL_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_ACCUM_RED_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_ACCUM_GREEN_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_ACCUM_BLUE_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_ACCUM_ALPHA_SIZE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_STEREO,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_MULTISAMPLEBUFFERS,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_MULTISAMPLESAMPLES,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_ACCELERATED_VISUAL,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_RETAINED_BACKING,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_MAJOR_VERSION,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_MINOR_VERSION,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_FLAGS,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_PROFILE_MASK,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_SHARE_WITH_CURRENT_CONTEXT,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_FRAMEBUFFER_SRGB_CAPABLE,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_RELEASE_BEHAVIOR,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_RESET_NOTIFICATION,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_CONTEXT_NO_ERROR,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_FLOATBUFFERS,
+  data SDL3.Sys.Bindgen.Video.SDL_GL_EGL_PLATFORM,
   SDL3.Sys.Bindgen.Video.SDL_GLProfile (..),
   SDL3.Sys.Bindgen.Video.sDL_GL_CONTEXT_PROFILE_CORE,
   SDL3.Sys.Bindgen.Video.sDL_GL_CONTEXT_PROFILE_COMPATIBILITY,
@@ -206,20 +198,24 @@ module SDL3.Sys.Bindgen.Video (
   SDL3.Sys.Bindgen.Video.sDL_WINDOW_SURFACE_VSYNC_DISABLED,
   SDL3.Sys.Bindgen.Video.sDL_WINDOW_SURFACE_VSYNC_ADAPTIVE,
   SDL3.Sys.Bindgen.Video.SDL_HitTestResult (..),
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_NORMAL,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_DRAGGABLE,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_TOPLEFT,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_TOP,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_TOPRIGHT,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_RIGHT,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_BOTTOMRIGHT,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_BOTTOM,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_BOTTOMLEFT,
-  pattern SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_LEFT,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_NORMAL,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_DRAGGABLE,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_TOPLEFT,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_TOP,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_TOPRIGHT,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_RIGHT,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_BOTTOMRIGHT,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_BOTTOM,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_BOTTOMLEFT,
+  data SDL3.Sys.Bindgen.Video.SDL_HITTEST_RESIZE_LEFT,
   SDL3.Sys.Bindgen.Video.SDL_HitTest_Aux (..),
   SDL3.Sys.Bindgen.Video.SDL_HitTest (..),
 )
 where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Prelude (
   Bounded,
@@ -236,9 +232,7 @@ import Prelude (
   fmap,
   pure,
   (<*>),
-  (>>),
-  type (~),
- )
+  type (~))
 
 import C.Expr.HostPlatform qualified
 import HsBindgen.Runtime.CEnum qualified as CEnum

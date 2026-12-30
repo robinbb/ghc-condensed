@@ -1,22 +1,15 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL realtime clock and date\/time routines.
 --
@@ -28,16 +21,20 @@
 module SDL3.Sys.Bindgen.Time (
   SDL3.Sys.Bindgen.Time.SDL_DateTime (..),
   SDL3.Sys.Bindgen.Time.SDL_DateFormat (..),
-  pattern SDL3.Sys.Bindgen.Time.SDL_DATE_FORMAT_YYYYMMDD,
-  pattern SDL3.Sys.Bindgen.Time.SDL_DATE_FORMAT_DDMMYYYY,
-  pattern SDL3.Sys.Bindgen.Time.SDL_DATE_FORMAT_MMDDYYYY,
+  data SDL3.Sys.Bindgen.Time.SDL_DATE_FORMAT_YYYYMMDD,
+  data SDL3.Sys.Bindgen.Time.SDL_DATE_FORMAT_DDMMYYYY,
+  data SDL3.Sys.Bindgen.Time.SDL_DATE_FORMAT_MMDDYYYY,
   SDL3.Sys.Bindgen.Time.SDL_TimeFormat (..),
-  pattern SDL3.Sys.Bindgen.Time.SDL_TIME_FORMAT_24HR,
-  pattern SDL3.Sys.Bindgen.Time.SDL_TIME_FORMAT_12HR,
+  data SDL3.Sys.Bindgen.Time.SDL_TIME_FORMAT_24HR,
+  data SDL3.Sys.Bindgen.Time.SDL_TIME_FORMAT_12HR,
 )
 where
 
-import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), (>>), type (~))
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | The SDL haptic subsystem manages haptic (force feedback) devices.
 --
@@ -112,26 +111,26 @@ module SDL3.Sys.Haptic (
   module SDL3.Sys.Bindgen.Haptic,
 
   -- * Typed constants
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_POLAR,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_CARTESIAN,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_SPHERICAL,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_STEERING_AXIS,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_CONSTANT,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_SINE,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_SQUARE,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_TRIANGLE,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_SAWTOOTHUP,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_SAWTOOTHDOWN,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_RAMP,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_SPRING,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_DAMPER,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_INERTIA,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_FRICTION,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_LEFTRIGHT,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_RESERVED1,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_RESERVED2,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_RESERVED3,
-  pattern SDL3.Sys.Haptic.SDL_HAPTIC_CUSTOM,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_POLAR,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_CARTESIAN,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_SPHERICAL,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_STEERING_AXIS,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_CONSTANT,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_SINE,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_SQUARE,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_TRIANGLE,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_SAWTOOTHUP,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_SAWTOOTHDOWN,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_RAMP,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_SPRING,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_DAMPER,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_INERTIA,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_FRICTION,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_LEFTRIGHT,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_RESERVED1,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_RESERVED2,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_RESERVED3,
+  data SDL3.Sys.Haptic.SDL_HAPTIC_CUSTOM,
 
   -- * Function aliases
   SDL3.Sys.Haptic.getHaptics,
@@ -198,6 +197,9 @@ module SDL3.Sys.Haptic (
   SDL3.Sys.Haptic.stopHapticRumbleSafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Data.Coerce qualified as Coerce
 import Prelude (Bool, Float, IO, fmap)

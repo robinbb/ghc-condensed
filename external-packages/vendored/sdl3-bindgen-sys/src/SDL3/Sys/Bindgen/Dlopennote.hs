@@ -1,6 +1,4 @@
-{-# LANGUAGE ExplicitForAll #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | This header allows you to annotate your code so external tools know about dynamic shared library dependencies.
 --
@@ -39,6 +37,8 @@ module SDL3.Sys.Bindgen.Dlopennote (
   SDL3.Sys.Bindgen.Dlopennote.sDL_ELF_NOTE_DLOPEN_PRIORITY_REQUIRED,
 )
 where
+
+import Prelude (fromInteger)
 
 import HsBindgen.Runtime.Support qualified as BG
 

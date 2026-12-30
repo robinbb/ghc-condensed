@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Header file for SDL HIDAPI functions.
 --
@@ -44,17 +36,21 @@
 module SDL3.Sys.Bindgen.Hidapi (
   SDL3.Sys.Bindgen.Hidapi.SDL_hid_device,
   SDL3.Sys.Bindgen.Hidapi.SDL_hid_bus_type (..),
-  pattern SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_USB,
-  pattern SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_BLUETOOTH,
-  pattern SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_I2C,
-  pattern SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_SPI,
+  data SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_UNKNOWN,
+  data SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_USB,
+  data SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_BLUETOOTH,
+  data SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_I2C,
+  data SDL3.Sys.Bindgen.Hidapi.SDL_HID_API_BUS_SPI,
   SDL3.Sys.Bindgen.Hidapi.SDL_hid_device_info (..),
   SDL3.Sys.Bindgen.Hidapi.sDL_PROP_HIDAPI_LIBUSB_DEVICE_HANDLE_POINTER,
 )
 where
 
-import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), (>>), type (~))
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

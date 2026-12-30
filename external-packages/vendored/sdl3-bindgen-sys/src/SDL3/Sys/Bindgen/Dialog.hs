@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | File dialog support.
 --
@@ -38,9 +30,9 @@ module SDL3.Sys.Bindgen.Dialog (
   SDL3.Sys.Bindgen.Dialog.SDL_DialogFileCallback_Aux (..),
   SDL3.Sys.Bindgen.Dialog.SDL_DialogFileCallback (..),
   SDL3.Sys.Bindgen.Dialog.SDL_FileDialogType (..),
-  pattern SDL3.Sys.Bindgen.Dialog.SDL_FILEDIALOG_OPENFILE,
-  pattern SDL3.Sys.Bindgen.Dialog.SDL_FILEDIALOG_SAVEFILE,
-  pattern SDL3.Sys.Bindgen.Dialog.SDL_FILEDIALOG_OPENFOLDER,
+  data SDL3.Sys.Bindgen.Dialog.SDL_FILEDIALOG_OPENFILE,
+  data SDL3.Sys.Bindgen.Dialog.SDL_FILEDIALOG_SAVEFILE,
+  data SDL3.Sys.Bindgen.Dialog.SDL_FILEDIALOG_OPENFOLDER,
   SDL3.Sys.Bindgen.Dialog.sDL_PROP_FILE_DIALOG_FILTERS_POINTER,
   SDL3.Sys.Bindgen.Dialog.sDL_PROP_FILE_DIALOG_NFILTERS_NUMBER,
   SDL3.Sys.Bindgen.Dialog.sDL_PROP_FILE_DIALOG_WINDOW_POINTER,
@@ -52,7 +44,11 @@ module SDL3.Sys.Bindgen.Dialog (
 )
 where
 
-import Prelude (Eq, IO, Int, Ord, Read, Show, fmap, pure, (<*>), (>>), type (~))
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Prelude (Eq, IO, Int, Ord, Read, Show, fmap, pure, (<*>), type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

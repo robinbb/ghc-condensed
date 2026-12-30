@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL pen event handling.
 --
@@ -40,20 +39,23 @@ module SDL3.Sys.Pen (
   module SDL3.Sys.Bindgen.Pen,
 
   -- * Typed constants
-  pattern SDL3.Sys.Pen.SDL_PEN_INPUT_DOWN,
-  pattern SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_1,
-  pattern SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_2,
-  pattern SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_3,
-  pattern SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_4,
-  pattern SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_5,
-  pattern SDL3.Sys.Pen.SDL_PEN_INPUT_ERASER_TIP,
-  pattern SDL3.Sys.Pen.SDL_PEN_INPUT_IN_PROXIMITY,
+  data SDL3.Sys.Pen.SDL_PEN_INPUT_DOWN,
+  data SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_1,
+  data SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_2,
+  data SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_3,
+  data SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_4,
+  data SDL3.Sys.Pen.SDL_PEN_INPUT_BUTTON_5,
+  data SDL3.Sys.Pen.SDL_PEN_INPUT_ERASER_TIP,
+  data SDL3.Sys.Pen.SDL_PEN_INPUT_IN_PROXIMITY,
 
   -- * Function aliases
   SDL3.Sys.Pen.getPenDeviceType,
   SDL3.Sys.Pen.getPenDeviceTypeSafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (IO)
 

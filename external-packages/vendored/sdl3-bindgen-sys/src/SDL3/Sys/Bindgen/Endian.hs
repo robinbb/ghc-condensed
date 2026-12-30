@@ -1,6 +1,4 @@
-{-# LANGUAGE ExplicitForAll #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module SDL3.Sys.Bindgen.Endian (
   SDL3.Sys.Bindgen.Endian.sDL_LIL_ENDIAN,
@@ -11,6 +9,8 @@ module SDL3.Sys.Bindgen.Endian (
   SDL3.Sys.Bindgen.Endian.sDL_SwapFloatLE,
 )
 where
+
+import Prelude (fromInteger)
 
 import HsBindgen.Runtime.Support qualified as BG
 

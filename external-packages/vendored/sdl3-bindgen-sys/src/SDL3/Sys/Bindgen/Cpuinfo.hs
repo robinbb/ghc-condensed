@@ -1,6 +1,4 @@
-{-# LANGUAGE ExplicitForAll #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | CPU feature detection for SDL.
 --
@@ -15,6 +13,8 @@ module SDL3.Sys.Bindgen.Cpuinfo (
   SDL3.Sys.Bindgen.Cpuinfo.sDL_CACHELINE_SIZE,
 )
 where
+
+import Prelude (fromInteger)
 
 import HsBindgen.Runtime.Support qualified as BG
 

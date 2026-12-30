@@ -23,6 +23,11 @@ module HsBindgen.Runtime.Macro (
   render,
 ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List qualified as List
 
 {-------------------------------------------------------------------------------

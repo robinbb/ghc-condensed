@@ -1,12 +1,5 @@
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE DeriveDataTypeable    #-}
 {-# LANGUAGE EmptyCase             #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE Safe                  #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE StandaloneDeriving    #-}
 {-# LANGUAGE TypeOperators         #-}
 
@@ -36,9 +29,10 @@ module Data.Type.Nat.LE.ReflStep (
     proofZeroLEZero,
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Boring   (Absurd (..), Boring (..))
 import Data.Type.Dec (Dec (..), Decidable (..), Neg)
-import Data.Typeable (Typeable)
 
 import qualified Control.Category as C
 
@@ -54,7 +48,6 @@ import           TrustworthyCompat
 data LEProof n m where
     LERefl :: LEProof n n
     LEStep :: LEProof n m -> LEProof n ('S m)
-  deriving (Typeable)
 
 deriving instance Show (LEProof n m)
 

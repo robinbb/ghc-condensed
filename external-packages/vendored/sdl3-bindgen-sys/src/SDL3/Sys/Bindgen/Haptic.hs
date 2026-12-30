@@ -1,23 +1,15 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | The SDL haptic subsystem manages haptic (force feedback) devices.
 --
@@ -162,6 +154,9 @@ module SDL3.Sys.Bindgen.Haptic (
 )
 where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Prelude (
   Bounded,
   Enum,
@@ -175,9 +170,7 @@ import Prelude (
   Show,
   pure,
   (<*>),
-  (>>),
-  type (~),
- )
+  type (~))
 
 import C.Expr.HostPlatform qualified
 import HsBindgen.Runtime.ConstantArray qualified as CA

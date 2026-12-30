@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Audio functionality for the SDL library.
 --
@@ -86,8 +85,8 @@ module SDL3.Sys.Audio (
   module SDL3.Sys.Bindgen.Audio,
 
   -- * Typed constants
-  pattern SDL3.Sys.Audio.SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,
-  pattern SDL3.Sys.Audio.SDL_AUDIO_DEVICE_DEFAULT_RECORDING,
+  data SDL3.Sys.Audio.SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,
+  data SDL3.Sys.Audio.SDL_AUDIO_DEVICE_DEFAULT_RECORDING,
 
   -- * Function aliases
   SDL3.Sys.Audio.getNumAudioDrivers,
@@ -213,6 +212,9 @@ module SDL3.Sys.Audio (
 )
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Coerce qualified as Coerce
 import Prelude (Bool, Float, IO, fmap)
 
@@ -221,7 +223,6 @@ import HsBindgen.Runtime.LibC qualified
 import HsBindgen.Runtime.PtrConst qualified as PtrConst
 import HsBindgen.Runtime.Support qualified as BG
 import SDL3.Sys.Bindgen.Audio
-import SDL3.Sys.Bindgen.Audio qualified
 import SDL3.Sys.Bindgen.Audio.Safe qualified as Safe
 import SDL3.Sys.Bindgen.Audio.Unsafe qualified as Unsafe
 import SDL3.Sys.Bindgen.AudioShims.Unsafe qualified as Unsafe

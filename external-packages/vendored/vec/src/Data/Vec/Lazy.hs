@@ -1,16 +1,9 @@
 {-# LANGUAGE BangPatterns           #-}
 {-# LANGUAGE CPP                    #-}
-{-# LANGUAGE DataKinds              #-}
-{-# LANGUAGE DeriveDataTypeable     #-}
 {-# LANGUAGE EmptyCase              #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE GADTs                  #-}
-{-# LANGUAGE RankNTypes             #-}
 {-# LANGUAGE Safe                   #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
 {-# LANGUAGE StandaloneDeriving     #-}
-{-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE UndecidableInstances   #-}
 -- | Lazy (in elements and spine) length-indexed list: 'Vec'.
 module Data.Vec.Lazy (
@@ -101,7 +94,6 @@ import Data.List.NonEmpty  (NonEmpty (..))
 import Data.Monoid         (Monoid (..))
 import Data.Nat            (Nat (..))
 import Data.Semigroup      (Semigroup (..))
-import Data.Typeable       (Typeable)
 
 import SafeCompat (coerce)
 
@@ -158,7 +150,6 @@ infixr 5 :::
 data Vec (n :: Nat) a where
     VNil  :: Vec 'Z a
     (:::) :: a -> Vec n a -> Vec ('S n) a
-  deriving (Typeable)
 
 -------------------------------------------------------------------------------
 -- Instances
@@ -230,9 +221,7 @@ instance N.SNatI n => Applicative (Vec n) where
     liftA2 = zipWith
 
 instance N.SNatI n => Monad (Vec n) where
-    return = pure
     (>>=)  = bind
-    _ >> x = x
 
 #ifdef MIN_VERSION_distributive
 instance N.SNatI n => Distributive (Vec n) where
@@ -251,7 +240,6 @@ instance Semigroup a => Semigroup (Vec n a) where
 
 instance (Monoid a, N.SNatI n) => Monoid (Vec n a) where
     mempty = pure mempty
-    mappend = zipWith mappend
 
 #ifdef MIN_VERSION_semigroupoids
 instance Apply (Vec n) where

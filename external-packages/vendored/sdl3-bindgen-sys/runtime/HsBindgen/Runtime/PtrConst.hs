@@ -14,6 +14,7 @@ module HsBindgen.Runtime.PtrConst (
     -- * Relationship with t'ConstPtr'
     -- $constptr
   ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if MIN_VERSION_base(4,18,0)
 import Foreign.C.ConstPtr (ConstPtr(..))

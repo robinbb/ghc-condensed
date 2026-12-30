@@ -1,25 +1,17 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module SDL3.Sys.Bindgen.Stdinc (
   SDL3.Sys.Bindgen.Stdinc.Sint8 (..),
@@ -35,7 +27,7 @@ module SDL3.Sys.Bindgen.Stdinc (
   SDL3.Sys.Bindgen.Stdinc.sDL_PRILL_PREFIX,
   SDL3.Sys.Bindgen.Stdinc.SDL_alignment_test (..),
   SDL3.Sys.Bindgen.Stdinc.SDL_DUMMY_ENUM (..),
-  pattern SDL3.Sys.Bindgen.Stdinc.DUMMY_ENUM_VALUE,
+  data SDL3.Sys.Bindgen.Stdinc.DUMMY_ENUM_VALUE,
   SDL3.Sys.Bindgen.Stdinc.SDL_malloc_func_Aux (..),
   SDL3.Sys.Bindgen.Stdinc.SDL_malloc_func (..),
   SDL3.Sys.Bindgen.Stdinc.SDL_calloc_func_Aux (..),
@@ -59,6 +51,10 @@ module SDL3.Sys.Bindgen.Stdinc (
 )
 where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Prelude (
   Bounded,
   Enum,
@@ -74,9 +70,7 @@ import Prelude (
   fmap,
   pure,
   (<*>),
-  (>>),
-  type (~),
- )
+  type (~))
 
 import HsBindgen.Runtime.CEnum qualified as CEnum
 import HsBindgen.Runtime.HasCField qualified as HasCField

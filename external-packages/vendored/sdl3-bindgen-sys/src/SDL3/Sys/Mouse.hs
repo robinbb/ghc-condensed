@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Any GUI application has to deal with the mouse, and SDL provides functions to manage mouse input and the displayed cursor.
 --
@@ -28,13 +27,13 @@ module SDL3.Sys.Mouse (
   module SDL3.Sys.Bindgen.Mouse,
 
   -- * Typed constants
-  pattern SDL3.Sys.Mouse.SDL_BUTTON_LMASK,
-  pattern SDL3.Sys.Mouse.SDL_BUTTON_MMASK,
-  pattern SDL3.Sys.Mouse.SDL_BUTTON_RMASK,
-  pattern SDL3.Sys.Mouse.SDL_BUTTON_X1MASK,
-  pattern SDL3.Sys.Mouse.SDL_BUTTON_X2MASK,
-  pattern SDL3.Sys.Mouse.SDL_TOUCH_MOUSEID,
-  pattern SDL3.Sys.Mouse.SDL_PEN_MOUSEID,
+  data SDL3.Sys.Mouse.SDL_BUTTON_LMASK,
+  data SDL3.Sys.Mouse.SDL_BUTTON_MMASK,
+  data SDL3.Sys.Mouse.SDL_BUTTON_RMASK,
+  data SDL3.Sys.Mouse.SDL_BUTTON_X1MASK,
+  data SDL3.Sys.Mouse.SDL_BUTTON_X2MASK,
+  data SDL3.Sys.Mouse.SDL_TOUCH_MOUSEID,
+  data SDL3.Sys.Mouse.SDL_PEN_MOUSEID,
 
   -- * Function aliases
   SDL3.Sys.Mouse.hasMouse,
@@ -87,6 +86,9 @@ module SDL3.Sys.Mouse (
   SDL3.Sys.Mouse.cursorVisibleSafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Data.Coerce qualified as Coerce
 import Prelude (Bool, Float, IO, fmap)

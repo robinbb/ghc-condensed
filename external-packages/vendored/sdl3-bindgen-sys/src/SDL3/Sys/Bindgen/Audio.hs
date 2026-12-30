@@ -1,25 +1,17 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Audio functionality for the SDL library.
 --
@@ -100,18 +92,18 @@ module SDL3.Sys.Bindgen.Audio (
   SDL3.Sys.Bindgen.Audio.sDL_AUDIO_MASK_BIG_ENDIAN,
   SDL3.Sys.Bindgen.Audio.sDL_AUDIO_MASK_SIGNED,
   SDL3.Sys.Bindgen.Audio.SDL_AudioFormat (..),
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_U8,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S8,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S16LE,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S16BE,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S32LE,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S32BE,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_F32LE,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_F32BE,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S16,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S32,
-  pattern SDL3.Sys.Bindgen.Audio.SDL_AUDIO_F32,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_UNKNOWN,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_U8,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S8,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S16LE,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S16BE,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S32LE,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S32BE,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_F32LE,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_F32BE,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S16,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_S32,
+  data SDL3.Sys.Bindgen.Audio.SDL_AUDIO_F32,
   SDL3.Sys.Bindgen.Audio.sDL_AUDIO_BITSIZE,
   SDL3.Sys.Bindgen.Audio.sDL_AUDIO_BYTESIZE,
   SDL3.Sys.Bindgen.Audio.sDL_AUDIO_ISFLOAT,
@@ -133,6 +125,10 @@ module SDL3.Sys.Bindgen.Audio (
 )
 where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Prelude (
   Bounded,
   Enum,
@@ -148,9 +144,7 @@ import Prelude (
   fmap,
   pure,
   (<*>),
-  (>>),
-  type (~),
- )
+  type (~))
 
 import C.Expr.HostPlatform qualified
 import HsBindgen.Runtime.CEnum qualified as CEnum

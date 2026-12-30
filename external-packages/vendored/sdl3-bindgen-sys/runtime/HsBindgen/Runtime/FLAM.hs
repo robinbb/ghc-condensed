@@ -21,6 +21,8 @@ module HsBindgen.Runtime.FLAM (
   FlamLengthMismatch (..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception (Exception, throwIO)
 import Data.Kind (Type)
 import Data.Vector.Storable qualified as VS

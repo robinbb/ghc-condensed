@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | __Internal__ module listing out all n-tuples of types
 -- for the purposes of generating code with Template Haskell
@@ -10,6 +9,8 @@ module C.Type.Internal.Universe (
   allIntegralTypes,
   allIntLikeTypes,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Functor ((<&>))
 import Data.Type.Nat qualified as Fin

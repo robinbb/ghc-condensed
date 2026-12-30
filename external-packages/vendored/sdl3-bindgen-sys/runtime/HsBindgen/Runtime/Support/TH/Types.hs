@@ -18,6 +18,8 @@ module HsBindgen.Runtime.Support.TH.Types (
   generateInstance,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Void (Void)
 import Foreign qualified as F
 import Foreign.C.Types

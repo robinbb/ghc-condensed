@@ -1,4 +1,3 @@
-{-# LANGUAGE DuplicateRecordFields #-}
 
 -- |
 -- Curated low-level SDL3 surface: Re-exports every per-header module.

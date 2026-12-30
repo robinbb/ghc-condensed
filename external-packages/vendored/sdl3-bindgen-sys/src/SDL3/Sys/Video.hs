@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL\'s video subsystem is largely interested in abstracting window management from the underlying operating system. You can create windows, manage them in various ways, set them fullscreen, and get events when interesting things happen with them, such as the mouse or keyboard interacting with a window.
 --
@@ -22,43 +21,43 @@ module SDL3.Sys.Video (
   module SDL3.Sys.Bindgen.Video,
 
   -- * Typed constants
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_DEBUG_FLAG,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_ROBUST_ACCESS_FLAG,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_RESET_ISOLATION_FLAG,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_RELEASE_BEHAVIOR_NONE,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_RELEASE_BEHAVIOR_FLUSH,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_RESET_NO_NOTIFICATION,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_RESET_LOSE_CONTEXT,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_PROFILE_CORE,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_PROFILE_COMPATIBILITY,
-  pattern SDL3.Sys.Video.SDL_GL_CONTEXT_PROFILE_ES,
-  pattern SDL3.Sys.Video.SDL_WINDOW_FULLSCREEN,
-  pattern SDL3.Sys.Video.SDL_WINDOW_OPENGL,
-  pattern SDL3.Sys.Video.SDL_WINDOW_OCCLUDED,
-  pattern SDL3.Sys.Video.SDL_WINDOW_HIDDEN,
-  pattern SDL3.Sys.Video.SDL_WINDOW_BORDERLESS,
-  pattern SDL3.Sys.Video.SDL_WINDOW_RESIZABLE,
-  pattern SDL3.Sys.Video.SDL_WINDOW_MINIMIZED,
-  pattern SDL3.Sys.Video.SDL_WINDOW_MAXIMIZED,
-  pattern SDL3.Sys.Video.SDL_WINDOW_MOUSE_GRABBED,
-  pattern SDL3.Sys.Video.SDL_WINDOW_INPUT_FOCUS,
-  pattern SDL3.Sys.Video.SDL_WINDOW_MOUSE_FOCUS,
-  pattern SDL3.Sys.Video.SDL_WINDOW_EXTERNAL,
-  pattern SDL3.Sys.Video.SDL_WINDOW_MODAL,
-  pattern SDL3.Sys.Video.SDL_WINDOW_HIGH_PIXEL_DENSITY,
-  pattern SDL3.Sys.Video.SDL_WINDOW_MOUSE_CAPTURE,
-  pattern SDL3.Sys.Video.SDL_WINDOW_MOUSE_RELATIVE_MODE,
-  pattern SDL3.Sys.Video.SDL_WINDOW_ALWAYS_ON_TOP,
-  pattern SDL3.Sys.Video.SDL_WINDOW_UTILITY,
-  pattern SDL3.Sys.Video.SDL_WINDOW_TOOLTIP,
-  pattern SDL3.Sys.Video.SDL_WINDOW_POPUP_MENU,
-  pattern SDL3.Sys.Video.SDL_WINDOW_KEYBOARD_GRABBED,
-  pattern SDL3.Sys.Video.SDL_WINDOW_FILL_DOCUMENT,
-  pattern SDL3.Sys.Video.SDL_WINDOW_VULKAN,
-  pattern SDL3.Sys.Video.SDL_WINDOW_METAL,
-  pattern SDL3.Sys.Video.SDL_WINDOW_TRANSPARENT,
-  pattern SDL3.Sys.Video.SDL_WINDOW_NOT_FOCUSABLE,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_DEBUG_FLAG,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_ROBUST_ACCESS_FLAG,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_RESET_ISOLATION_FLAG,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_RELEASE_BEHAVIOR_NONE,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_RELEASE_BEHAVIOR_FLUSH,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_RESET_NO_NOTIFICATION,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_RESET_LOSE_CONTEXT,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_PROFILE_CORE,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_PROFILE_COMPATIBILITY,
+  data SDL3.Sys.Video.SDL_GL_CONTEXT_PROFILE_ES,
+  data SDL3.Sys.Video.SDL_WINDOW_FULLSCREEN,
+  data SDL3.Sys.Video.SDL_WINDOW_OPENGL,
+  data SDL3.Sys.Video.SDL_WINDOW_OCCLUDED,
+  data SDL3.Sys.Video.SDL_WINDOW_HIDDEN,
+  data SDL3.Sys.Video.SDL_WINDOW_BORDERLESS,
+  data SDL3.Sys.Video.SDL_WINDOW_RESIZABLE,
+  data SDL3.Sys.Video.SDL_WINDOW_MINIMIZED,
+  data SDL3.Sys.Video.SDL_WINDOW_MAXIMIZED,
+  data SDL3.Sys.Video.SDL_WINDOW_MOUSE_GRABBED,
+  data SDL3.Sys.Video.SDL_WINDOW_INPUT_FOCUS,
+  data SDL3.Sys.Video.SDL_WINDOW_MOUSE_FOCUS,
+  data SDL3.Sys.Video.SDL_WINDOW_EXTERNAL,
+  data SDL3.Sys.Video.SDL_WINDOW_MODAL,
+  data SDL3.Sys.Video.SDL_WINDOW_HIGH_PIXEL_DENSITY,
+  data SDL3.Sys.Video.SDL_WINDOW_MOUSE_CAPTURE,
+  data SDL3.Sys.Video.SDL_WINDOW_MOUSE_RELATIVE_MODE,
+  data SDL3.Sys.Video.SDL_WINDOW_ALWAYS_ON_TOP,
+  data SDL3.Sys.Video.SDL_WINDOW_UTILITY,
+  data SDL3.Sys.Video.SDL_WINDOW_TOOLTIP,
+  data SDL3.Sys.Video.SDL_WINDOW_POPUP_MENU,
+  data SDL3.Sys.Video.SDL_WINDOW_KEYBOARD_GRABBED,
+  data SDL3.Sys.Video.SDL_WINDOW_FILL_DOCUMENT,
+  data SDL3.Sys.Video.SDL_WINDOW_VULKAN,
+  data SDL3.Sys.Video.SDL_WINDOW_METAL,
+  data SDL3.Sys.Video.SDL_WINDOW_TRANSPARENT,
+  data SDL3.Sys.Video.SDL_WINDOW_NOT_FOCUSABLE,
 
   -- * Function aliases
   SDL3.Sys.Video.getNumVideoDrivers,
@@ -291,6 +290,9 @@ module SDL3.Sys.Video (
   SDL3.Sys.Video.glDestroyContextSafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Data.Coerce qualified as Coerce
 import Prelude (Bool, Float, IO, fmap)

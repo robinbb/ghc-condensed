@@ -46,6 +46,8 @@ module HsBindgen.Runtime.Marshal (
   newZero,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Complex (Complex ((:+)))
 import Data.Int (Int16, Int32, Int64, Int8)
 import Data.Proxy (Proxy (Proxy))

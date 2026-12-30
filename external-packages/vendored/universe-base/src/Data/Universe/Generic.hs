@@ -1,7 +1,8 @@
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 module Data.Universe.Generic where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Generics
 

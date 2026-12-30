@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | All SDL programs need to initialize the library before starting to work with it.
 --
@@ -24,14 +23,14 @@ module SDL3.Sys.Init (
   module SDL3.Sys.Bindgen.Init,
 
   -- * Typed constants
-  pattern SDL3.Sys.Init.SDL_INIT_AUDIO,
-  pattern SDL3.Sys.Init.SDL_INIT_VIDEO,
-  pattern SDL3.Sys.Init.SDL_INIT_JOYSTICK,
-  pattern SDL3.Sys.Init.SDL_INIT_HAPTIC,
-  pattern SDL3.Sys.Init.SDL_INIT_GAMEPAD,
-  pattern SDL3.Sys.Init.SDL_INIT_EVENTS,
-  pattern SDL3.Sys.Init.SDL_INIT_SENSOR,
-  pattern SDL3.Sys.Init.SDL_INIT_CAMERA,
+  data SDL3.Sys.Init.SDL_INIT_AUDIO,
+  data SDL3.Sys.Init.SDL_INIT_VIDEO,
+  data SDL3.Sys.Init.SDL_INIT_JOYSTICK,
+  data SDL3.Sys.Init.SDL_INIT_HAPTIC,
+  data SDL3.Sys.Init.SDL_INIT_GAMEPAD,
+  data SDL3.Sys.Init.SDL_INIT_EVENTS,
+  data SDL3.Sys.Init.SDL_INIT_SENSOR,
+  data SDL3.Sys.Init.SDL_INIT_CAMERA,
 
   -- * Function aliases
   SDL3.Sys.Init.init,
@@ -55,6 +54,9 @@ module SDL3.Sys.Init (
   SDL3.Sys.Init.getAppMetadataPropertySafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Bool, IO, fmap)
 

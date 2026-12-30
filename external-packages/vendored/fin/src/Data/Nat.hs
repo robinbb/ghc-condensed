@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE Safe               #-}
 -- | 'Nat' numbers.
 --
@@ -18,10 +17,11 @@ module Data.Nat (
     nat0, nat1, nat2, nat3, nat4, nat5, nat6, nat7, nat8, nat9,
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq (NFData (..))
 import Data.Data       (Data)
 import Data.Hashable   (Hashable (..))
-import Data.Typeable   (Typeable)
 import GHC.Exception   (ArithException (..), throw)
 import Numeric.Natural (Natural)
 
@@ -38,7 +38,7 @@ import qualified Test.QuickCheck     as QC
 --
 -- Better than GHC's built-in 'GHC.TypeLits.Nat' for some use cases.
 --
-data Nat = Z | S Nat deriving (Eq, Typeable, Data)
+data Nat = Z | S Nat deriving (Eq, Data)
 
 -- | 'Nat' is printed as 'Natural'.
 --

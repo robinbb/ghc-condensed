@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | A property is a variable that can be created and retrieved by name at runtime.
 --
@@ -42,12 +34,12 @@
 module SDL3.Sys.Bindgen.Properties (
   SDL3.Sys.Bindgen.Properties.SDL_PropertiesID (..),
   SDL3.Sys.Bindgen.Properties.SDL_PropertyType (..),
-  pattern SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_INVALID,
-  pattern SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_POINTER,
-  pattern SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_STRING,
-  pattern SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_NUMBER,
-  pattern SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_FLOAT,
-  pattern SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_BOOLEAN,
+  data SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_INVALID,
+  data SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_POINTER,
+  data SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_STRING,
+  data SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_NUMBER,
+  data SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_FLOAT,
+  data SDL3.Sys.Bindgen.Properties.SDL_PROPERTY_TYPE_BOOLEAN,
   SDL3.Sys.Bindgen.Properties.sDL_PROP_NAME_STRING,
   SDL3.Sys.Bindgen.Properties.SDL_CleanupPropertyCallback_Aux (..),
   SDL3.Sys.Bindgen.Properties.SDL_CleanupPropertyCallback (..),
@@ -55,6 +47,9 @@ module SDL3.Sys.Bindgen.Properties (
   SDL3.Sys.Bindgen.Properties.SDL_EnumeratePropertiesCallback (..),
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (
   Bounded,

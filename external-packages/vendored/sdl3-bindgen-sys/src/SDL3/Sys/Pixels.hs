@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL offers facilities for pixel management.
 --
@@ -106,7 +105,6 @@ import HsBindgen.Runtime.LibC qualified
 import HsBindgen.Runtime.PtrConst qualified as PtrConst
 import HsBindgen.Runtime.Support qualified as BG
 import SDL3.Sys.Bindgen.Pixels
-import SDL3.Sys.Bindgen.Pixels qualified
 import SDL3.Sys.Bindgen.Pixels.Safe qualified as Safe
 import SDL3.Sys.Bindgen.Pixels.Unsafe qualified as Unsafe
 import SDL3.Sys.Bindgen.PixelsShims.Unsafe qualified as Unsafe

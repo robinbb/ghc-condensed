@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL offers an API for examining and manipulating the system\'s filesystem. This covers most things one would need to do with directories, except for actual file I\/O (which is covered by [CategoryIOStream](https:\/\/wiki.libsdl.org\/SDL3\/CategoryIOStream) and [CategoryAsyncIO](https:\/\/wiki.libsdl.org\/SDL3\/CategoryAsyncIO) instead).
 --
@@ -56,7 +55,7 @@ module SDL3.Sys.Filesystem (
   module SDL3.Sys.Bindgen.Filesystem,
 
   -- * Typed constants
-  pattern SDL3.Sys.Filesystem.SDL_GLOB_CASEINSENSITIVE,
+  data SDL3.Sys.Filesystem.SDL_GLOB_CASEINSENSITIVE,
 
   -- * Function aliases
   SDL3.Sys.Filesystem.getBasePath,
@@ -82,6 +81,9 @@ module SDL3.Sys.Filesystem (
   SDL3.Sys.Filesystem.getCurrentDirectorySafe,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Bool, IO, fmap)
 

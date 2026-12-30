@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Functions for fiddling with bits and bitmasks. Get the index of the most significant (set) bit in a 32-bit number.
 --

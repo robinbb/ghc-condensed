@@ -8,6 +8,8 @@ module C.Operators (
   opResType,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vec.Lazy
 
 import C.Operator.Internal

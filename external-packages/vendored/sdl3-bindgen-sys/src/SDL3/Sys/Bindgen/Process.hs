@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Process control support.
 --
@@ -36,10 +28,10 @@
 module SDL3.Sys.Bindgen.Process (
   SDL3.Sys.Bindgen.Process.SDL_Process,
   SDL3.Sys.Bindgen.Process.SDL_ProcessIO (..),
-  pattern SDL3.Sys.Bindgen.Process.SDL_PROCESS_STDIO_INHERITED,
-  pattern SDL3.Sys.Bindgen.Process.SDL_PROCESS_STDIO_NULL,
-  pattern SDL3.Sys.Bindgen.Process.SDL_PROCESS_STDIO_APP,
-  pattern SDL3.Sys.Bindgen.Process.SDL_PROCESS_STDIO_REDIRECT,
+  data SDL3.Sys.Bindgen.Process.SDL_PROCESS_STDIO_INHERITED,
+  data SDL3.Sys.Bindgen.Process.SDL_PROCESS_STDIO_NULL,
+  data SDL3.Sys.Bindgen.Process.SDL_PROCESS_STDIO_APP,
+  data SDL3.Sys.Bindgen.Process.SDL_PROCESS_STDIO_REDIRECT,
   SDL3.Sys.Bindgen.Process.sDL_PROP_PROCESS_CREATE_ARGS_POINTER,
   SDL3.Sys.Bindgen.Process.sDL_PROP_PROCESS_CREATE_ENVIRONMENT_POINTER,
   SDL3.Sys.Bindgen.Process.sDL_PROP_PROCESS_CREATE_WORKING_DIRECTORY_STRING,
@@ -59,6 +51,9 @@ module SDL3.Sys.Bindgen.Process (
   SDL3.Sys.Bindgen.Process.sDL_PROP_PROCESS_BACKGROUND_BOOLEAN,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), type (~))
 

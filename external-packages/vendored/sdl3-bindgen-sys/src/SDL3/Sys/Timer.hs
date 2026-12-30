@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL provides time management functionality. It is useful for dealing with (usually) small durations of time.
 --

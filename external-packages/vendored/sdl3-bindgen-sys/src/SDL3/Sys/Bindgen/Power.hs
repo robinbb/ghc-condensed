@@ -1,22 +1,15 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL power management routines.
 --
@@ -29,14 +22,17 @@
 --     @since 3.2.0
 module SDL3.Sys.Bindgen.Power (
   SDL3.Sys.Bindgen.Power.SDL_PowerState (..),
-  pattern SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_ERROR,
-  pattern SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_ON_BATTERY,
-  pattern SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_NO_BATTERY,
-  pattern SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_CHARGING,
-  pattern SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_CHARGED,
+  data SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_ERROR,
+  data SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_UNKNOWN,
+  data SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_ON_BATTERY,
+  data SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_NO_BATTERY,
+  data SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_CHARGING,
+  data SDL3.Sys.Bindgen.Power.SDL_POWERSTATE_CHARGED,
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), type (~))
 

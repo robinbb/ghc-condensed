@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | App entry-point handling; SDL_main is not bound here.
 --

@@ -1,13 +1,5 @@
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE DeriveDataTypeable    #-}
 {-# LANGUAGE EmptyCase             #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes            #-}
 {-# LANGUAGE Safe                  #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE StandaloneDeriving    #-}
 {-# LANGUAGE TypeOperators         #-}
 
@@ -49,9 +41,10 @@ module Data.Type.Nat.LE (
     proofZeroLEZero,
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Boring   (Boring (..), Absurd (..))
 import Data.Type.Dec (Dec (..), Decidable (..), Neg)
-import Data.Typeable (Typeable)
 
 import Data.Type.Nat
 import TrustworthyCompat
@@ -67,7 +60,6 @@ import TrustworthyCompat
 data LEProof n m where
     LEZero :: LEProof 'Z m
     LESucc :: LEProof n m -> LEProof ('S n) ('S m)
-  deriving (Typeable)
 
 deriving instance Show (LEProof n m)
 

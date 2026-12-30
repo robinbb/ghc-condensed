@@ -1,19 +1,12 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module SDL3.Sys.Bindgen.Vulkan (
   SDL3.Sys.Bindgen.Vulkan.VkInstance (..),
@@ -25,6 +18,8 @@ module SDL3.Sys.Bindgen.Vulkan (
   SDL3.Sys.Bindgen.Vulkan.VkAllocationCallbacks,
 )
 where
+
+import Prelude (fromInteger)
 
 import Prelude (Eq, Ord, Show, type (~))
 

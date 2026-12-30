@@ -24,6 +24,8 @@ module HsBindgen.Runtime.Support.ByteArray (
   getUnionPayloadBits,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Control.Monad.Primitive (RealWorld)
 import Data.Coerce (Coercible, coerce)

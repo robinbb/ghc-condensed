@@ -5,6 +5,8 @@
 -- | Generate FFI wrappers and 'ToFunPtr' class instances for 287 types.
 module HsBindgen.Runtime.Support.TH.Instances () where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Types
 
 import HsBindgen.Runtime.Support.FunPtr.Class

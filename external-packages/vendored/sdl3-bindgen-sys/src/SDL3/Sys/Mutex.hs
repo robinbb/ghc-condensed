@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Thread synchronization primitives: mutexes, semaphores, condition variables, and read\/write locks.
 --

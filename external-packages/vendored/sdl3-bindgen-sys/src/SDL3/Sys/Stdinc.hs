@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL\'s C-library replacements: memory, strings, math, and conversions; this module aliases the allocator and SDL\'s own API.
 --
@@ -20,29 +19,29 @@ module SDL3.Sys.Stdinc (
   module SDL3.Sys.Bindgen.Stdinc,
 
   -- * Typed constants
-  pattern SDL3.Sys.Stdinc.SDL_MAX_TIME,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_TIME,
-  pattern SDL3.Sys.Stdinc.SDL_MAX_SINT16,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_SINT16,
-  pattern SDL3.Sys.Stdinc.SDL_MAX_SINT32,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_SINT32,
-  pattern SDL3.Sys.Stdinc.SDL_MAX_SINT64,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_SINT64,
-  pattern SDL3.Sys.Stdinc.SDL_MAX_SINT8,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_SINT8,
-  pattern SDL3.Sys.Stdinc.SDL_MAX_UINT16,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_UINT16,
-  pattern SDL3.Sys.Stdinc.SDL_MAX_UINT32,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_UINT32,
-  pattern SDL3.Sys.Stdinc.SDL_MAX_UINT64,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_UINT64,
-  pattern SDL3.Sys.Stdinc.SDL_MAX_UINT8,
-  pattern SDL3.Sys.Stdinc.SDL_MIN_UINT8,
-  pattern SDL3.Sys.Stdinc.SDL_SIZE_MAX,
-  pattern SDL3.Sys.Stdinc.SDL_ICONV_ERROR,
-  pattern SDL3.Sys.Stdinc.SDL_ICONV_E2BIG,
-  pattern SDL3.Sys.Stdinc.SDL_ICONV_EILSEQ,
-  pattern SDL3.Sys.Stdinc.SDL_ICONV_EINVAL,
+  data SDL3.Sys.Stdinc.SDL_MAX_TIME,
+  data SDL3.Sys.Stdinc.SDL_MIN_TIME,
+  data SDL3.Sys.Stdinc.SDL_MAX_SINT16,
+  data SDL3.Sys.Stdinc.SDL_MIN_SINT16,
+  data SDL3.Sys.Stdinc.SDL_MAX_SINT32,
+  data SDL3.Sys.Stdinc.SDL_MIN_SINT32,
+  data SDL3.Sys.Stdinc.SDL_MAX_SINT64,
+  data SDL3.Sys.Stdinc.SDL_MIN_SINT64,
+  data SDL3.Sys.Stdinc.SDL_MAX_SINT8,
+  data SDL3.Sys.Stdinc.SDL_MIN_SINT8,
+  data SDL3.Sys.Stdinc.SDL_MAX_UINT16,
+  data SDL3.Sys.Stdinc.SDL_MIN_UINT16,
+  data SDL3.Sys.Stdinc.SDL_MAX_UINT32,
+  data SDL3.Sys.Stdinc.SDL_MIN_UINT32,
+  data SDL3.Sys.Stdinc.SDL_MAX_UINT64,
+  data SDL3.Sys.Stdinc.SDL_MIN_UINT64,
+  data SDL3.Sys.Stdinc.SDL_MAX_UINT8,
+  data SDL3.Sys.Stdinc.SDL_MIN_UINT8,
+  data SDL3.Sys.Stdinc.SDL_SIZE_MAX,
+  data SDL3.Sys.Stdinc.SDL_ICONV_ERROR,
+  data SDL3.Sys.Stdinc.SDL_ICONV_E2BIG,
+  data SDL3.Sys.Stdinc.SDL_ICONV_EILSEQ,
+  data SDL3.Sys.Stdinc.SDL_ICONV_EINVAL,
 
   -- * Function aliases
   SDL3.Sys.Stdinc.malloc,
@@ -92,6 +91,9 @@ module SDL3.Sys.Stdinc (
 )
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Coerce qualified as Coerce
 import Prelude (Bool, IO, fmap)
 
@@ -100,7 +102,6 @@ import HsBindgen.Runtime.LibC qualified
 import HsBindgen.Runtime.PtrConst qualified as PtrConst
 import HsBindgen.Runtime.Support qualified as BG
 import SDL3.Sys.Bindgen.Stdinc
-import SDL3.Sys.Bindgen.Stdinc qualified
 import SDL3.Sys.Bindgen.Stdinc.Safe qualified as Safe
 import SDL3.Sys.Bindgen.Stdinc.Unsafe qualified as Unsafe
 import SDL3.Sys.Bindgen.StdincShims.Unsafe qualified as Unsafe

@@ -24,6 +24,8 @@ module HsBindgen.Runtime.Support.LibC.Auxiliary (
   , CTm(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits (Bits, FiniteBits)
 import Data.Ix (Ix)
 import Data.Primitive.Types (Prim)

@@ -16,6 +16,8 @@ module HsBindgen.Runtime.Support.CompatHasField (
   modifyField,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Records.Compat (HasField (..), getField, setField)
 
 -- | Modify a field in a record.

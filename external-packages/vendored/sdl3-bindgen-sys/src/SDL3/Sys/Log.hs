@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Simple log messages with priorities and categories. A message\'s 'SDL_LogPriority' signifies how important the message is. A message\'s 'SDL_LogCategory' signifies from what domain it belongs to. Every category has a minimum priority specified: when a message belongs to that category, it will only be sent out if it has that minimum priority or higher.
 --
@@ -90,7 +89,6 @@ import HsBindgen.Runtime.LibC qualified
 import HsBindgen.Runtime.PtrConst qualified as PtrConst
 import HsBindgen.Runtime.Support qualified as BG
 import SDL3.Sys.Bindgen.Log
-import SDL3.Sys.Bindgen.Log qualified
 import SDL3.Sys.Bindgen.Log.Safe qualified as Safe
 import SDL3.Sys.Bindgen.Log.Unsafe qualified as Unsafe
 import SDL3.Sys.Bindgen.LogShims.Safe qualified as Safe

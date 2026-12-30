@@ -1,19 +1,12 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | A GUID is a 128-bit value that represents something that is uniquely identifiable by this value: \"globally unique.\"
 --
@@ -30,6 +23,8 @@ module SDL3.Sys.Bindgen.Guid (
   SDL3.Sys.Bindgen.Guid.SDL_GUID (..),
 )
 where
+
+import Prelude (fromInteger)
 
 import Prelude (Eq, Int, Show, pure, (<*>), type (~))
 

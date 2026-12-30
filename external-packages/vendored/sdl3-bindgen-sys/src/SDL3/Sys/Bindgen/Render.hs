@@ -1,24 +1,16 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Header file for SDL 2D rendering functions.
 --
@@ -48,20 +40,20 @@ module SDL3.Sys.Bindgen.Render (
   SDL3.Sys.Bindgen.Render.sDL_GPU_RENDERER,
   SDL3.Sys.Bindgen.Render.SDL_Vertex (..),
   SDL3.Sys.Bindgen.Render.SDL_TextureAccess (..),
-  pattern SDL3.Sys.Bindgen.Render.SDL_TEXTUREACCESS_STATIC,
-  pattern SDL3.Sys.Bindgen.Render.SDL_TEXTUREACCESS_STREAMING,
-  pattern SDL3.Sys.Bindgen.Render.SDL_TEXTUREACCESS_TARGET,
+  data SDL3.Sys.Bindgen.Render.SDL_TEXTUREACCESS_STATIC,
+  data SDL3.Sys.Bindgen.Render.SDL_TEXTUREACCESS_STREAMING,
+  data SDL3.Sys.Bindgen.Render.SDL_TEXTUREACCESS_TARGET,
   SDL3.Sys.Bindgen.Render.SDL_TextureAddressMode (..),
-  pattern SDL3.Sys.Bindgen.Render.SDL_TEXTURE_ADDRESS_INVALID,
-  pattern SDL3.Sys.Bindgen.Render.SDL_TEXTURE_ADDRESS_AUTO,
-  pattern SDL3.Sys.Bindgen.Render.SDL_TEXTURE_ADDRESS_CLAMP,
-  pattern SDL3.Sys.Bindgen.Render.SDL_TEXTURE_ADDRESS_WRAP,
+  data SDL3.Sys.Bindgen.Render.SDL_TEXTURE_ADDRESS_INVALID,
+  data SDL3.Sys.Bindgen.Render.SDL_TEXTURE_ADDRESS_AUTO,
+  data SDL3.Sys.Bindgen.Render.SDL_TEXTURE_ADDRESS_CLAMP,
+  data SDL3.Sys.Bindgen.Render.SDL_TEXTURE_ADDRESS_WRAP,
   SDL3.Sys.Bindgen.Render.SDL_RendererLogicalPresentation (..),
-  pattern SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_DISABLED,
-  pattern SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_STRETCH,
-  pattern SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_LETTERBOX,
-  pattern SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_OVERSCAN,
-  pattern SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_INTEGER_SCALE,
+  data SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_DISABLED,
+  data SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_STRETCH,
+  data SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_LETTERBOX,
+  data SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_OVERSCAN,
+  data SDL3.Sys.Bindgen.Render.SDL_LOGICAL_PRESENTATION_INTEGER_SCALE,
   SDL3.Sys.Bindgen.Render.SDL_Renderer,
   SDL3.Sys.Bindgen.Render.SDL_Texture (..),
   SDL3.Sys.Bindgen.Render.sDL_PROP_RENDERER_CREATE_NAME_STRING,
@@ -171,7 +163,11 @@ module SDL3.Sys.Bindgen.Render (
 )
 where
 
-import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), (>>), type (~))
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Prelude (Eq, Int, Ord, Read, Show, pure, (<*>), type (~))
 
 import C.Expr.HostPlatform qualified
 import HsBindgen.Runtime.CEnum qualified as CEnum

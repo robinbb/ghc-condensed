@@ -1,12 +1,5 @@
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE DeriveDataTypeable    #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds             #-}
-{-# LANGUAGE RankNTypes            #-}
 {-# LANGUAGE Safe                  #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
-{-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE UndecidableInstances  #-}
 -- | Pull/representable @'Vec' n a = 'Fin' n -> a@.
 --
@@ -74,7 +67,6 @@ import Data.Monoid         (Monoid (..))
 import Data.Nat            (Nat (..))
 import Data.Proxy          (Proxy (..))
 import Data.Semigroup      (Semigroup (..))
-import Data.Typeable       (Typeable)
 
 --- Instances
 import qualified Data.Foldable as I (Foldable (..))
@@ -118,7 +110,6 @@ import qualified Data.Type.Nat as N
 -- It on purpose doesn't have /bad/ (fusion-wise) instances, like 'Traversable'.
 -- Generally, there aren't functions which would be __bad consumers__ or __bad producers__.
 newtype Vec n a = Vec { unVec :: Fin n -> a }
-  deriving (Typeable)
 
 instance (Eq a, N.SNatI n) => Eq (Vec n a) where
     Vec v == Vec u = all (\i -> u i == v i) F.universe
@@ -151,9 +142,7 @@ instance Applicative (Vec n) where
     liftA2 = zipWith
 
 instance Monad (Vec n) where
-    return = pure
     (>>=)  = bind
-    _ >> x = x
 
 #ifdef MIN_VERSION_distributive
 instance Distributive (Vec n) where
@@ -172,7 +161,6 @@ instance Semigroup a => Semigroup (Vec n a) where
 
 instance Monoid a => Monoid (Vec n a) where
     mempty = Vec mempty
-    Vec a `mappend` Vec b = Vec (mappend a b)
 
 #ifdef MIN_VERSION_semigroupoids
 instance Apply (Vec n) where

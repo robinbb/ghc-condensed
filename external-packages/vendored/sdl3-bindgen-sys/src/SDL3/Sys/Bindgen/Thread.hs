@@ -1,25 +1,17 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE NoFieldSelectors #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | SDL offers cross-platform thread management functions. These are mostly concerned with starting threads, setting their priority, and dealing with their termination.
 --
@@ -39,15 +31,15 @@ module SDL3.Sys.Bindgen.Thread (
   SDL3.Sys.Bindgen.Thread.SDL_ThreadID (..),
   SDL3.Sys.Bindgen.Thread.SDL_TLSID (..),
   SDL3.Sys.Bindgen.Thread.SDL_ThreadPriority (..),
-  pattern SDL3.Sys.Bindgen.Thread.SDL_THREAD_PRIORITY_LOW,
-  pattern SDL3.Sys.Bindgen.Thread.SDL_THREAD_PRIORITY_NORMAL,
-  pattern SDL3.Sys.Bindgen.Thread.SDL_THREAD_PRIORITY_HIGH,
-  pattern SDL3.Sys.Bindgen.Thread.SDL_THREAD_PRIORITY_TIME_CRITICAL,
+  data SDL3.Sys.Bindgen.Thread.SDL_THREAD_PRIORITY_LOW,
+  data SDL3.Sys.Bindgen.Thread.SDL_THREAD_PRIORITY_NORMAL,
+  data SDL3.Sys.Bindgen.Thread.SDL_THREAD_PRIORITY_HIGH,
+  data SDL3.Sys.Bindgen.Thread.SDL_THREAD_PRIORITY_TIME_CRITICAL,
   SDL3.Sys.Bindgen.Thread.SDL_ThreadState (..),
-  pattern SDL3.Sys.Bindgen.Thread.SDL_THREAD_UNKNOWN,
-  pattern SDL3.Sys.Bindgen.Thread.SDL_THREAD_ALIVE,
-  pattern SDL3.Sys.Bindgen.Thread.SDL_THREAD_DETACHED,
-  pattern SDL3.Sys.Bindgen.Thread.SDL_THREAD_COMPLETE,
+  data SDL3.Sys.Bindgen.Thread.SDL_THREAD_UNKNOWN,
+  data SDL3.Sys.Bindgen.Thread.SDL_THREAD_ALIVE,
+  data SDL3.Sys.Bindgen.Thread.SDL_THREAD_DETACHED,
+  data SDL3.Sys.Bindgen.Thread.SDL_THREAD_COMPLETE,
   SDL3.Sys.Bindgen.Thread.SDL_ThreadFunction_Aux (..),
   SDL3.Sys.Bindgen.Thread.SDL_ThreadFunction (..),
   SDL3.Sys.Bindgen.Thread.sDL_PROP_THREAD_CREATE_ENTRY_FUNCTION_POINTER,
@@ -58,6 +50,9 @@ module SDL3.Sys.Bindgen.Thread (
   SDL3.Sys.Bindgen.Thread.SDL_TLSDestructorCallback (..),
 )
 where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Prelude (
   Bounded,
