@@ -24,6 +24,10 @@ operands: an error, `GHC-24180`.
 - Write `Type`, imported from `Data.Kind`, as the [Types and
   signatures](../../transformations/types.md) chapter shows in its section
   "`Type` for `*`".
+- Look at each place where the program prints a type or compares its text:
+  `show` of a `TypeRep` writes `Type` where GHC writes `*`, and no compiler
+  reports it ([A type that the program
+  prints](../../transformations/types.md#a-type-that-the-program-prints)).
 - Delete the extension wherever it is named, in either form (`StarIsType` or
   `NoStarIsType`): in `LANGUAGE` pragmas, where ghc-condensed rejects it as
   an unsupported extension (`GHC-46537`), and in `-X` options, including a

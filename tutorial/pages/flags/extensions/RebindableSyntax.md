@@ -29,6 +29,10 @@ named `ifThenElse` only when the module brings one into scope.
   [Imports and exports](../../transformations/imports.md) chapter lists
   them, in its section "Syntax uses the names in scope". The fork reports
   each missing one with `GHC-76037`.
+- Look for a function of the module's own with one of those names, such as
+  `(>>=)`: the fork's syntax calls it, where GHC's did not, and no compiler
+  reports the change ([A function of the module's
+  own](../../transformations/imports.md#a-function-of-the-modules-own)).
 - Delete the extension wherever it is named: in `LANGUAGE` pragmas, where
   ghc-condensed rejects it as an unsupported extension (`GHC-46537`), and in
   `-X` options, including a Cabal file's `default-extensions`, where it is

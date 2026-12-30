@@ -239,6 +239,30 @@ main :: IO ()
 main = print limit
 ```
 
+Where nothing fixes the literal's type and `fromRational` is in scope, no
+error comes. Under NumDecimals, `print 1e6` prints 1000000. Without it, the
+literal takes the default type `Double`, and the output is 1000000.0. Look
+at every literal with a decimal point or an exponent in a module that turned
+the extension on.
+
+```{.haskell .hidden example=defaulted-decimal fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, fromRational, print)
+
+main :: IO ()
+main = print 1e6
+```
+
+```{.haskell .hidden example=defaulted-decimal variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "1000000.0"
+```
+
 ### Staging with GHC
 
 NumDecimals is in no edition, so deleting the pragma makes GHC reject the
@@ -685,7 +709,8 @@ types they are not, and neither compiler says so:
   functions such as `phase`, `sqrt` and `log` then give an answer on the
   other side of their cut.
 
-A numeric type that a package defines can behave in either way.
+A numeric type that a package defines can behave in either way. In a type of
+expressions, whose `negate` builds a node of a tree, the node moves.
 
 This program compiles with both compilers. GHC's prints -0.33 and
 -3.141592653589793, and the fork's prints -0.34 and 3.141592653589793.
@@ -785,7 +810,7 @@ negations are such literals does not use `negate`, and an import list that
 names it is reported, `GHC-38856`. A negative zero is the exception: `-0.0`
 still calls `negate`.
 
-Two results change without a report. A type whose `fromRational` rounds
+Some results change without a report. A type whose `fromRational` rounds
 down now rounds the negative number: `-38.001 :: Centi`, from Data.Fixed,
 is -38.01 in the fork and -38.00 in GHC. Look for negative literals of
 Data.Fixed's types that have more decimals than the type holds, and write
@@ -852,6 +877,51 @@ import Prelude (IO, putStrLn)
 main :: IO ()
 main = putStrLn "3.141592653589793"
 ```
+
+A type of a package's own can tell the two apart as well. Where
+`fromInteger` builds a node `Lit` and `negate` a node `Neg`, `-5` is
+`Lit (-5)` in the fork and `Neg (Lit 5)` in GHC. The same rewrite keeps the
+old tree, if the program depends on it.
+
+```{.haskell .hidden example=negative-symbolic-literal fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  ( IO, Integer, Num (abs, fromInteger, negate, signum, (*), (+)), Show
+  , error, print, (>>)
+  )
+
+data Expr = Lit Integer | Neg Expr | Expr :+: Expr | Expr :*: Expr
+  deriving Show
+
+instance Num Expr where
+  fromInteger = Lit
+  negate = Neg
+  (+) = (:+:)
+  (*) = (:*:)
+  abs _ = error "abs"
+  signum _ = error "signum"
+
+product2 :: Expr -> Expr
+product2 x = -x * 2
+
+main :: IO ()
+main = do
+  print (-5 :: Expr)
+  print (product2 (Lit 7))
+```
+
+```{.haskell .hidden example=negative-symbolic-literal variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "Lit (-5)"
+  putStrLn "Neg (Lit 7) :*: Lit 2"
+```
+
 
 ### Staging with GHC
 

@@ -943,6 +943,162 @@ main = do
   print n
 ```
 
+### A function of the module's own
+
+No compiler reports the opposite case, in which the module has a function of
+one of these names that is not the Prelude's. GHC's syntax ignores it, and
+the fork's syntax calls it. If the types fit, the program compiles with both
+compilers and does something else. In this example GHC's `do` block stops at
+`Nothing`, and the program prints `Just 1`. The fork's goes on with 0, and
+the program prints `Just 2`.
+
+```{.haskell example=own-bind-operator variant=before ghc=ok staging-options="-XRebindableSyntax" ghc-staged=ok fork=ok}
+module Main (main) where
+
+import Prelude (IO, Int, Maybe (Just, Nothing), fromInteger, print, (+))
+import qualified Prelude as P
+
+infixl 1 >>=
+
+-- | Gives 0 to the function when there is no value.
+(>>=) :: Maybe Int -> (Int -> Maybe Int) -> Maybe Int
+Nothing >>= f = f 0
+Just n >>= f = f n
+
+next :: Maybe Int -> Maybe Int
+next m = do
+  n <- m
+  P.pure (n + 1)
+
+main :: IO ()
+main = print (next Nothing >>= \n -> Just (n + 1))
+```
+
+The rewrite renames the module's function and imports the Prelude's.
+
+```{.haskell example=own-bind-operator variant=after staging-options="-XRebindableSyntax" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  (IO, Int, Maybe (Just, Nothing), fromInteger, print, pure, (+), (>>=))
+
+infixl 1 `orZero`
+
+-- | Gives 0 to the function when there is no value.
+orZero :: Maybe Int -> (Int -> Maybe Int) -> Maybe Int
+orZero Nothing f = f 0
+orZero (Just n) f = f n
+
+next :: Maybe Int -> Maybe Int
+next m = do
+  n <- m
+  pure (n + 1)
+
+main :: IO ()
+main = print (next Nothing `orZero` \n -> Just (n + 1))
+```
+
+```{.haskell .hidden example=own-bind-operator variant=expected staging-options="-XRebindableSyntax" fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "Just 1"
+```
+
+```{.haskell .hidden example=own-bind-operator-kept fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, Maybe (Just, Nothing), fromInteger, print, (+))
+import qualified Prelude as P
+
+infixl 1 >>=
+
+-- | Gives 0 to the function when there is no value.
+(>>=) :: Maybe Int -> (Int -> Maybe Int) -> Maybe Int
+Nothing >>= f = f 0
+Just n >>= f = f n
+
+next :: Maybe Int -> Maybe Int
+next m = do
+  n <- m
+  P.pure (n + 1)
+
+main :: IO ()
+main = print (next Nothing >>= \n -> Just (n + 1))
+```
+
+```{.haskell .hidden example=own-bind-operator-kept variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "Just 2"
+```
+
+A definition in another module does the same when this one imports it.
+Search the package, before the port, for modules that define or import a
+function named `(>>=)`, `(>>)`, `fail`, `negate`, `fromInteger`,
+`fromRational`, `(==)` or `ifThenElse` that is not the Prelude's. If the
+Prelude's own function is in scope beside it, the fork reports an ambiguous
+name, so the silent cases are the modules that keep the Prelude's out: look
+for the word `hiding`, for a qualified import of the Prelude and for a
+Prelude import with a list. If the syntax was meant to call the module's
+function, as where RebindableSyntax was on, nothing changes.
+
+A `(==)` of the module's own changes the numeric patterns of most types,
+such as `Integer` and `Double`, but not those of `Int` and `Word`, which the
+compiler compares by itself.
+
+```{.haskell .hidden example=own-equality-in-pattern fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  (Bool (False), Double, IO, Int, Integer, String, Word, fromInteger, putStrLn
+  , (>>))
+
+(==) :: a -> a -> Bool
+_ == _ = False
+
+atInteger :: Integer -> String
+atInteger 0 = "zero"
+atInteger _ = "other"
+
+atDouble :: Double -> String
+atDouble 0 = "zero"
+atDouble _ = "other"
+
+atInt :: Int -> String
+atInt 0 = "zero"
+atInt _ = "other"
+
+atWord :: Word -> String
+atWord 0 = "zero"
+atWord _ = "other"
+
+main :: IO ()
+main = do
+  putStrLn (atInteger 0)
+  putStrLn (atDouble 0)
+  putStrLn (atInt 0)
+  putStrLn (atWord 0)
+```
+
+```{.haskell .hidden example=own-equality-in-pattern variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "other"
+  putStrLn "other"
+  putStrLn "zero"
+  putStrLn "zero"
+```
+
 ### Names that GHC calls unused
 
 GHC does not use these names, so with `-Wunused-imports` it reports each
@@ -956,7 +1112,9 @@ fork's does, and turns off the implicit import of the Prelude with it. Under
 it, GHC rejects each *before* variant above with the fork's code,
 `GHC-76037`, and accepts each *after* variant even under
 `-Werror=unused-imports`: the names that the syntax uses then count as used,
-so GHC no longer calls their imports redundant.
+so GHC no longer calls their imports redundant. A `do` block that meets the
+module's own `(>>=)` changes under the option as it does in the fork, and as
+silently.
 
 ## Unused imports
 

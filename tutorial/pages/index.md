@@ -34,7 +34,8 @@ that the text on the page is the text that a reader will meet.
 ## How the tutorial is organised
 
 - [The porting loop](porting.md): how to work through a module's errors,
-  one diagnostic code at a time.
+  one diagnostic code at a time, and a list of the changes that no compiler
+  reports.
 - [Transformations](transformations/index.md): chapters by concept
   (source text, imports, bindings, types, classes, records, patterns,
   syntax, and the build tools), each a sequence of rewrites with their

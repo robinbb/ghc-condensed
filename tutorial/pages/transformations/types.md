@@ -476,14 +476,159 @@ Two effects raise no error, and a signature prevents both:
   shared.
 - A use whose type nothing else fixes may take a default type, `Integer` or
   `Double`, where the restriction had made it, say, `Int`. The program's
-  output can then change. `-Wtype-defaults` reports where a default was
-  taken.
+  output can then change.
+
+In this example the restriction makes `third` a `Float`, since `twice` takes
+one, and GHC's program prints 0.33333334 on its second line. In the fork the
+last line fixes no type, so `third` is a `Double` there, and the program
+prints 0.3333333333333333.
+
+```{.haskell example=changed-default variant=before ghc=ok staging-options="-XNoMonomorphismRestriction" ghc-staged=ok fork=ok}
+module Main (main) where
+
+import Prelude
+  (Float, IO, fromInteger, print, (*), (/), (>>))
+
+third = 1 / 3
+
+twice :: Float -> Float
+twice x = x * 2
+
+main :: IO ()
+main = do
+  print (twice third)
+  print third
+```
+
+```{.haskell example=changed-default variant=after staging-options="-XNoMonomorphismRestriction" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  (Float, IO, fromInteger, print, (*), (/), (>>))
+
+third :: Float
+third = 1 / 3
+
+twice :: Float -> Float
+twice x = x * 2
+
+main :: IO ()
+main = do
+  print (twice third)
+  print third
+```
+
+```{.haskell .hidden example=changed-default variant=expected staging-options="-XNoMonomorphismRestriction" fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "0.6666667"
+  putStrLn "0.33333334"
+```
+
+```{.haskell .hidden example=changed-default-kept fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  (Float, IO, fromInteger, print, (*), (/), (>>))
+
+third = 1 / 3
+
+twice :: Float -> Float
+twice x = x * 2
+
+main :: IO ()
+main = do
+  print (twice third)
+  print third
+```
+
+```{.haskell .hidden example=changed-default-kept variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "0.6666667"
+  putStrLn "0.3333333333333333"
+```
+
+```{.haskell .hidden example=shared-constant fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, putStrLn, (*), (+), (>>))
+import System.IO.Unsafe (unsafePerformIO)
+
+total :: Int
+total = unsafePerformIO (putStrLn "computed") `after` (20 * 2)
+  where
+    after () n = n
+
+main :: IO ()
+main = do
+  print (total + (1 :: Int))
+  print (total + (2 :: Int))
+```
+
+```{.haskell .hidden example=shared-constant variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "computed"
+  putStrLn "41"
+  putStrLn "42"
+```
+
+```{.haskell .hidden example=recomputed-constant fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, Int, fromInteger, print, putStrLn, (*), (+), (>>))
+import System.IO.Unsafe (unsafePerformIO)
+
+total = unsafePerformIO (putStrLn "computed") `after` (20 * 2)
+  where
+    after () n = n
+
+main :: IO ()
+main = do
+  print (total + (1 :: Int))
+  print (total + (2 :: Int))
+```
+
+```{.haskell .hidden example=recomputed-constant variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn, (>>))
+
+main :: IO ()
+main = do
+  putStrLn "computed"
+  putStrLn "41"
+  putStrLn "computed"
+  putStrLn "42"
+```
+
+Both effects reach local constants too. To find the places, compile with
+`-Wmissing-local-signatures`, which the fork still has. It prints the
+inferred type of each binding, local or top-level, that has no signature and
+a polymorphic type. Those to look at have a class constraint and no
+argument, such as `third :: Fractional a => a`. Give a signature to each one
+whose value is costly and used more than once, or whose uses do not all fix
+its type. `-Wtype-defaults` reports each use that took a default type.
 
 ### Staging with GHC
 
 GHC's `-XNoMonomorphismRestriction` turns the restriction off, and GHC then
-gives the fork's error, `GHC-39999`. Add `-Wtype-defaults` while staging, to
-see the uses that now take a default type.
+gives the fork's error, `GHC-39999`. The two silent effects appear under the
+option as well. Add `-Wmissing-local-signatures` and `-Wtype-defaults` while
+staging, to see the constants and the uses concerned.
 
 ## Identity conversions
 
@@ -629,10 +774,55 @@ main :: IO ()
 main = print (unwrap (Wrap (Just (3 :: Int))))
 ```
 
+### A type that the program prints
+
+The text of a type changes too, and no compiler reports it. `show` of what
+`typeOf` or `typeRep` returns includes the kind arguments of a type with an
+open kind, such as `Proxy`, `Const` or `Compose`, and the fork's base writes
+the kind of types as `Type`, not `*`. This program prints `Const * Char Int`
+with GHC and `Const Type Char Int` with the fork.
+
+```{.haskell example=printed-kind variant=before ghc=ok fork=ok}
+module Main (main) where
+
+import Data.Functor.Const (Const (Const))
+import Data.Typeable (typeOf)
+import Prelude (Char, IO, Int, print)
+
+main :: IO ()
+main = print (typeOf (Const 'x' :: Const Char Int))
+```
+
+```{.haskell .hidden example=printed-kind-kept fork=ok run=yes}
+module Main (main) where
+
+import Data.Functor.Const (Const (Const))
+import Data.Typeable (typeOf)
+import Prelude (Char, IO, Int, print)
+
+main :: IO ()
+main = print (typeOf (Const 'x' :: Const Char Int))
+```
+
+```{.haskell .hidden example=printed-kind-kept variant=expected fork=ok run=yes}
+module Main (main) where
+
+import Prelude (IO, putStrLn)
+
+main :: IO ()
+main = putStrLn "Const Type Char Int"
+```
+
+There is no rewrite that brings the old text back. Search for `typeOf`,
+`typeRep` and `TypeRep`, and see where the text goes: a recorded output of a
+test needs the new text, and a program that stores the text, or compares it
+with stored text, needs a name of its own for each type.
+
 ### Staging with GHC
 
 GHC's `-XNoStarIsType` makes GHC read `*` as the fork does, and reject it
-with the fork's code, `GHC-24180`.
+with the fork's code, `GHC-24180`. It does not change the text that a
+program prints.
 
 ## Kind signatures where a complete declaration served
 
