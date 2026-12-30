@@ -8,18 +8,18 @@ main :: IO ()
 main = do
   [ghc] <- getArgs
 
-  info <- readProcess ghc ["+RTS", "--info"] ""
-  let fields = read info :: [(String,String)]
-  getGhcFieldOrFail fields "HostOS" "Host OS"
-  getGhcFieldOrFail fields "RTSWay" "RTS way"
+  rtsInfo <- readProcess ghc ["+RTS", "--info"] ""
+  let rtsFields = read rtsInfo :: [(String,String)]
+  getGhcFieldOrFail rtsFields "HostOS" "Host OS"
+  getGhcFieldOrFail rtsFields "RTSWay" "RTS way"
 
   -- support for old GHCs (pre 9.13): infer target platform by querying the rts...
-  let query_rts = isJust (lookup "Target platform" fields)
+  let query_rts = isJust (lookup "Target platform" rtsFields)
   when query_rts $ do
-    getGhcFieldOrFail fields "WORDSIZE" "Word size"
-    getGhcFieldOrFail fields "TARGETPLATFORM" "Target platform"
-    getGhcFieldOrFail fields "TargetOS_CPP" "Target OS"
-    getGhcFieldOrFail fields "TargetARCH_CPP" "Target architecture"
+    getGhcFieldOrFail rtsFields "WORDSIZE" "Word size"
+    getGhcFieldOrFail rtsFields "TARGETPLATFORM" "Target platform"
+    getGhcFieldOrFail rtsFields "TargetOS_CPP" "Target OS"
+    getGhcFieldOrFail rtsFields "TargetARCH_CPP" "Target architecture"
 
   info <- readProcess ghc ["--info"] ""
   let fields = read info :: [(String,String)]
@@ -86,7 +86,7 @@ getGhcField fields mkvar key fix on_fail =
       Just val -> putStrLn (mkvar ++ '=' : fix val)
 
 fixTopdir :: String -> String -> String
-fixTopdir t "" = ""
+fixTopdir _ "" = ""
 fixTopdir t ('$':'t':'o':'p':'d':'i':'r':s) = t ++ s
 fixTopdir t (c:s) = c : fixTopdir t s
 
@@ -94,10 +94,3 @@ fixSlashes :: FilePath -> FilePath
 fixSlashes = map f
     where f '\\' = '/'
           f c    = c
-
-parseVersion :: String -> [Int]
-parseVersion v = case break (== '.') v of
-  (n, rest) -> read n : case rest of
-    [] -> []
-    ('.':v') -> parseVersion v'
-    _ -> error "bug in parseVersion"
