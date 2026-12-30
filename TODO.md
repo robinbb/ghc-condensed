@@ -85,10 +85,10 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      static build. A libdw trace stops at the first function without debug
      information, and our libraries have none, so `showStackTrace`, itself
      library code, shows no Haskell function, and SIGQUIT shows only those
-     of a program compiled with `-g`, up to the first library function. The other traces work without libdw and
-     give the same with both compilers: `HasCallStack`, `-finfo-table-map`
-     and cost centres. Only the bootstrap compiler and the stage 0 programs
-     it links use libdw.
+     of a program compiled with `-g`, up to the first library function. The
+     other traces work without libdw and give the same with both compilers:
+     `HasCallStack`, `-finfo-table-map` and cost centres. Only the bootstrap
+     compiler and the stage 0 programs it links use libdw.
   3. The corpus was built and tested with it (2026-12-29): every package but
      sdl2 builds, and the rows with a `static` field in `manifest.yaml` say
      what musl cannot do. cabal-testsuite's ForeignLibs fails there too,
@@ -105,9 +105,11 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   and `fully_static` in place of the glibc shell and `default+late_ccs`. To
   settle first:
 
-  1. SDL2: the one of nixpkgs loads SDL3 as a shared library at run time.
-  2. What is given up: the dynamic way, whose tests are then skipped, and
-     libnuma. The loss of libdw is accepted (2026-12-30).
+  1. What is given up: the dynamic way, whose tests are then skipped. The
+     loss of libdw and of SDL2 is accepted (2026-12-30); sdl3-bindgen-sys,
+     in tier 3 since then, covers SDL3 with both compilers.
+  2. NUMA (`+RTS --numa`): the static build is configured without libnuma,
+     but need not be. nixpkgs has a static one, which builds.
   3. New references: the warnings baseline, the performance metrics (the
      size metrics have theirs, the tests that `--skip-perf` leaves out do
      not), the timings in CLAUDE.md, and the commands there and in
