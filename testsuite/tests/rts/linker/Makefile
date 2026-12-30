@@ -25,7 +25,7 @@ T2615-prep:
 #--------------------------------------------------------------------
 define run_T5435_v
 $(RM) T5435_load_v_$(1) T5435_v_$(1)$(exeext)
-'$(TEST_HC)' $(TEST_HC_OPTS) -optc-D$(HostOS)_HOST_OS -optc-DLOAD_CONSTR=$(2) -v0 -c T5435_$(1).c -o T5435_load_v_$(1).o
+'$(TEST_HC)' $(TEST_HC_OPTS) -optc-D$(HostOS)_HOST_OS -optc-DLOAD_CONSTR=$(2) -v0 -fPIC -c T5435_$(1).c -o T5435_load_v_$(1).o
 '$(TEST_HC)' $(TEST_HC_OPTS) -v0 T5435.hs -osuf main_v_$(1)_o -o T5435_v_$(1)$(exeext)
 ./T5435_v_$(1) v ./T5435_load_v_$(1).o
 endef
@@ -126,7 +126,7 @@ T7072:
 
 .PHONY: T20494
 T20494:
-	"$(TEST_HC)" $(TEST_HC_OPTS) -c T20494-obj.c -o T20494-obj.o
+	"$(TEST_HC)" $(TEST_HC_OPTS) -fPIC -c T20494-obj.c -o T20494-obj.o
 	"$(TEST_HC)" -v0 T20494.hs
 	./T20494 T20494-obj.o
 

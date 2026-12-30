@@ -70,16 +70,19 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   shell sets `TEST_ENV`, so its performance metrics have references of their
   own. What is left:
 
-  1. GHC's #20706: `ghc` crashes with a segmentation fault in T5435_v_asm_a,
-     T5435_v_asm_b, T5435_v_gcc and T20494, whose programs load a C object
-     with initialisers through the rts linker. The tests are marked fragile
-     for a static compiler on Linux, so the testsuite does not count them.
-     Each prints its first initialiser's line and then dies. To do: find the
-     faulting address with gdb on one of them, see whether the fault is in
-     the second initialiser, the finaliser or the exit, and whether musl
-     matters or only the static linking; repair it, and drop the
-     `fragile(20706)` marks. This comes before point 2 and before static
-     becomes the default.
+  1. A program linked to musl's shared C library, the default, crashes if it
+     loads a C object through the rts linker, the object was compiled
+     without `-fPIC`, and it uses a variable of the C library, such as
+     `stdout`. The library may be more than 2 GB away, and the linker sends
+     a reference that cannot reach it to a jump island (`Elf.c`, the
+     relocation R_X86_64_PC32): right for a call, but a load then reads the
+     island's instructions as data. Programs that use the GHC API or the
+     ghci library are affected; `ghc` and other fully static programs are
+     not. T5435_v_asm_a, T5435_v_asm_b, T5435_v_gcc and T20494 crashed so,
+     recorded here until 2026-12-29 as crashes of `ghc`; their objects are
+     compiled with `-fPIC` now. Open: whether the linker should refuse such
+     a load with its "Recompile with -fPIC" message. It would then also
+     refuse an object whose bad load is never run.
   2. Interpreted code has a `stdout` of its own, since a static `ghc` loads
      a second `base`, and under `ghc -e` and `runghc` it is block-buffered
      where the normal compiler's is not. Output is lost if the program
@@ -103,8 +106,8 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   and `fully_static` in place of the glibc shell and `default+late_ccs`. To
   settle first:
 
-  1. The crashes and the lost output above, and SDL2: the one of nixpkgs
-     loads SDL3 as a shared library at run time.
+  1. The lost output above, and SDL2: the one of nixpkgs loads SDL3 as a
+     shared library at run time.
   2. What is given up: the dynamic way, whose tests are then skipped,
      libnuma, and libdw's stack traces.
   3. New references: the warnings baseline, the performance metrics (the

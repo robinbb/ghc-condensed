@@ -69,29 +69,32 @@ def checkDynAsm(actual_file, normaliser):
 # in a different order (but all entries within a section
 # do get loaded in a deterministic order). So we test each
 # separately now.
+#
+# The Makefile compiles the C objects of the T5435_v tests and T20494 with
+# -fPIC. They use the C library's stdout, which a shared library may put more
+# than 2 GB away from the object, out of reach of a reference that is not PIC.
+# The rts linker then sends it to a jump island, whose instructions are read as
+# data. musl shows this, with the libraries of a static compiler.
 test('T5435_v_asm_a',
      [extra_files(['T5435.hs', 'T5435_asm.c']),
       req_rts_linker,
-      fragile(22970),
-      when(arch('arm'), expect_broken(17559)),
-      when(opsys('linux') and not ghc_dynamic(), fragile(20706))],
+      unless(opsys('linux'), fragile(22970)),
+      when(arch('arm'), expect_broken(17559))],
      makefile_test, ['T5435_v_asm_a'])
 # this one just needs to run on linux, as darwin/mingw32 are covered
 # by the _a test already.
 test('T5435_v_asm_b',
      [extra_files(['T5435.hs', 'T5435_asm.c']),
       req_rts_linker,
-      fragile(22970),
+      unless(opsys('linux'), fragile(22970)),
       when(arch('arm'), expect_broken(17559)),
-      when(opsys('darwin') or opsys('mingw32'), skip),
-      when(opsys('linux') and not ghc_dynamic(), fragile(20706))],
+      when(opsys('darwin') or opsys('mingw32'), skip)],
      makefile_test, ['T5435_v_asm_b'])
 test('T5435_v_gcc',
      [extra_files(['T5435.hs', 'T5435_gcc.c']),
       req_rts_linker,
-      fragile(22970),
-      when(arch('arm'), expect_broken(17559)),
-      when(opsys('linux') and not ghc_dynamic(), fragile(20706))],
+      unless(opsys('linux'), fragile(22970)),
+      when(arch('arm'), expect_broken(17559))],
      makefile_test, ['T5435_v_gcc'])
 test('T5435_dyn_asm',
      [extra_files(['T5435.hs', 'T5435_asm.c']),
@@ -152,7 +155,7 @@ test('T7072',
 		req_rts_linker],
 	makefile_test, ['T7072'])
 
-test('T20494', [req_rts_linker, when(opsys('linux') and not ghc_dynamic(), fragile(20706))],
+test('T20494', [req_rts_linker],
      makefile_test, ['T20494'])
 
 test('T20918',
