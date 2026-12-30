@@ -1349,6 +1349,8 @@ mkOc( ObjectType type, pathchar *path, char *image, int imageSize,
 #endif
    oc->bssBegin          = NULL;
    oc->bssEnd            = NULL;
+   oc->codeBegin         = NULL;
+   oc->codeEnd           = NULL;
    oc->imageMapped       = mapped;
 
    oc->misalignment      = misalignment;

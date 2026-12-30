@@ -60,10 +60,12 @@
  * table slot for code references, or (b) moving the symbol at load
  * time (and copying its contents, if necessary) for data references.
  *
- * We unfortunately can't tell whether symbol references are to code
- * or data.  So for now we assume they are code (the vast majority
- * are), and allocate jump-table slots.  Unfortunately this will
- * SILENTLY generate crashing code for data references.  This hack is
+ * We can tell that a reference is to data only if it is the memory operand
+ * of an instruction (readsOrWritesMemory): such an object is refused, with
+ * the advice to recompile it.  Where an instruction or a datum takes the
+ * address of a symbol, we can't tell whether that is code or data.  We
+ * assume it is code (the vast majority are), and allocate a jump-table
+ * slot, so the address of a variable is SILENTLY wrong.  This hack is
  * enabled by X86_64_ELF_NONPIC_HACK.
  *
  * One workaround is to use shared Haskell libraries. This is the case
@@ -679,6 +681,26 @@ mapObjectFileSection (int fd, Elf_Word offset, Elf_Word size,
 }
 #endif
 
+#if RTS_LINKER_USE_MMAP && !defined(NEED_PLT)
+/* Memory for a section that becomes executable: in the object's own mapping,
+ * if it has a part for them (see Note [Contiguous object images]), or else from
+ * the m32 allocator. Returns NULL on failure. */
+static void *
+allocCode ( ObjectCode *oc, StgWord size, StgWord align, SectionAlloc *alloc )
+{
+    if (oc->codeBegin == NULL) {
+        *alloc = SECTION_M32;
+        return m32_alloc(oc->rx_m32, size, align);
+    }
+    char *start = (char *) roundUpToAlign((StgWord) oc->codeBegin,
+                                          align > 0 ? align : 1);
+    oc->codeBegin = start + size;
+    CHECK(oc->codeBegin <= oc->codeEnd);
+    *alloc = SECTION_NOMEM;
+    return start;
+}
+#endif
+
 int
 ocGetNames_ELF ( ObjectCode* oc )
 {
@@ -880,9 +902,9 @@ ocGetNames_ELF ( ObjectCode* oc )
           if (fragment) {
               // See Note [.init and .fini sections are fragments].
               StgWord before = roundUpToAlign(INITFINI_PROLOGUE_SIZE, align);
-              uint8_t *mem = m32_alloc(oc->rx_m32,
+              uint8_t *mem = allocCode(oc,
                                        before + size + INITFINI_EPILOGUE_SIZE,
-                                       align);
+                                       align, &alloc);
               if (mem == NULL) goto fail;
               start = mem + before;
               memcpy(mem + before - INITFINI_PROLOGUE_SIZE, initFiniPrologue,
@@ -890,10 +912,16 @@ ocGetNames_ELF ( ObjectCode* oc )
               memcpy(start, oc->image + offset, size);
               memcpy((uint8_t*)start + size, initFiniEpilogue,
                      INITFINI_EPILOGUE_SIZE);
-              alloc = SECTION_M32;
           } else
 #endif
-          if (USE_CONTIGUOUS_MMAP || RtsFlags.MiscFlags.linkerAlwaysPic) {
+          if (kind == SECTIONKIND_CODE_OR_RODATA && oc->codeBegin != NULL) {
+              // See Note [Contiguous object images].
+              start = allocCode(oc, size, align, &alloc);
+              memcpy(start, oc->image + offset, size);
+          }
+          else if (kind != SECTIONKIND_CODE_OR_RODATA
+                   && (USE_CONTIGUOUS_MMAP
+                       || RtsFlags.MiscFlags.linkerAlwaysPic)) {
               // already mapped.
               start = oc->image + offset;
               alloc = SECTION_NOMEM;
@@ -1610,6 +1638,25 @@ do_Elf_Rel_relocations ( ObjectCode* oc, char* ehdrC,
    return 1;
 }
 
+#if defined(x86_64_HOST_ARCH)
+/* Is the 32-bit field at P, `offset` bytes into its section, the displacement
+ * of a memory operand that an instruction reads or writes? If so, its symbol is
+ * data, and must not be replaced by a jump island.
+ *
+ * The byte before such a displacement is a ModRM byte with mod = 0 and
+ * r/m = 5, which means "relative to the next instruction". The opcode of a
+ * near call (e8), a jump (e9) or a conditional jump (80 to 8f) never has those
+ * bits. The one common instruction with such an operand that does not access
+ * the memory is lea (8d), which only takes the address. */
+static bool
+readsOrWritesMemory ( const Elf_Shdr *section, Elf_Addr P, Elf_Addr offset )
+{
+    if (!(section->sh_flags & SHF_EXECINSTR) || offset < 2) return false;
+    const uint8_t *field = (const uint8_t *) P;
+    return (field[-1] & 0xc7) == 0x05 && field[-2] != 0x8d;
+}
+#endif
+
 /* Do ELF relocations for which explicit addends are supplied. */
 static int
 do_Elf_Rela_relocations ( ObjectCode* oc, char* ehdrC,
@@ -1810,7 +1857,8 @@ do_Elf_Rela_relocations ( ObjectCode* oc, char* ehdrC,
       case COMPAT_R_X86_64_PC32:
       {
           StgInt64 off = value - P;
-          if (off != (Elf64_Sword)off && X86_64_ELF_NONPIC_HACK) {
+          if (off != (Elf64_Sword)off && X86_64_ELF_NONPIC_HACK
+              && !readsOrWritesMemory(&shdr[target_shndx], P, offset)) {
               StgInt64 pltAddress =
                   (StgInt64) &makeSymbolExtra(oc, ELF_R_SYM(info), S)
                                             -> jumpIsland;
@@ -2135,16 +2183,34 @@ int ocAllocateExtras_ELF( ObjectCode *oc )
   Elf_Shdr* symtab = NULL;
   Elf_Word shnum = elf_shnum(ehdr);
   int bssSize = 0;
+  int codeSize = 0;
 
   for (Elf_Word i = 0; i < shnum; ++i) {
     if(shdr[i].sh_type == SHT_SYMTAB) {
       symtab = &shdr[i];
     } else {
       int isBss = 0;
-      getSectionKind_ELF(&shdr[i], &isBss);
-      if (isBss && shdr[i].sh_size > 0) {
-        bssSize += roundUpToAlign(shdr[i].sh_size, shdr[i].sh_addralign);
+      SectionKind kind = getSectionKind_ELF(&shdr[i], &isBss);
+      if (shdr[i].sh_size == 0) continue;
+      // Each section may need padding before it, up to its alignment.
+      if (isBss) {
+        bssSize += shdr[i].sh_size + shdr[i].sh_addralign;
       }
+#if !defined(NEED_PLT)
+      else if (kind == SECTIONKIND_CODE_OR_RODATA
+               && (USE_CONTIGUOUS_MMAP
+                   || RtsFlags.MiscFlags.linkerAlwaysPic)) {
+        // See Note [Contiguous object images]
+        codeSize += shdr[i].sh_size + shdr[i].sh_addralign;
+#if defined(INITFINI_FRAGMENTS)
+        // See Note [.init and .fini sections are fragments]
+        codeSize += INITFINI_PROLOGUE_SIZE + shdr[i].sh_addralign
+                    + INITFINI_EPILOGUE_SIZE;
+#endif
+      }
+#else
+      (void) kind;
+#endif
     }
   }
 
@@ -2166,7 +2232,8 @@ int ocAllocateExtras_ELF( ObjectCode *oc )
     return 0;
   }
 
-  return ocAllocateExtras(oc, symtab->sh_size / sizeof( Elf_Sym ), 0, bssSize);
+  return ocAllocateExtras(oc, symtab->sh_size / sizeof( Elf_Sym ), 0,
+                          bssSize, codeSize);
 }
 
 #endif /* NEED_SYMBOL_EXTRAS */

@@ -49,14 +49,35 @@
   This function just allocates space for one SymbolExtra for every
   undefined symbol in the object file. The code for the jump islands is
   filled in by makeSymbolExtra below.
+
+  Note [Contiguous object images]
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Where branches reach only a few megabytes (USE_CONTIGUOUS_MMAP), and where
+  objects may be loaded anywhere in the address space (+RTS -xp), the parts of
+  an object must still be within reach of each other. So one mapping holds all
+  of them, in this order:
+
+    1. a copy of the object file, in which the writable sections stay;
+    2. the .bss sections;
+    3. the symbol extras;
+    4. the code and read-only sections, copied out of the image.
+
+  Parts 1 and 2 stay writable. Parts 3 and 4 become read-only and executable in
+  ocProtectExtras, once the object is relocated. The sections of an object file
+  are not aligned to pages, so code left in the image would share a page with
+  data, and could be made executable only if the data were too.
+
+  The architectures with NEED_PLT put these sections into memory of the m32
+  allocator instead, and have no part 4.
 */
 
-int ocAllocateExtras(ObjectCode* oc, int count, int first, int bssSize)
+int ocAllocateExtras(ObjectCode* oc, int count, int first,
+                     int bssSize, int codeSize)
 {
   void* oldImage = oc->image;
   const size_t extras_size = sizeof(SymbolExtra) * count;
 
-  if (count > 0 || bssSize > 0) {
+  if (count > 0 || bssSize > 0 || codeSize > 0) {
     if (!RTS_LINKER_USE_MMAP) {
       /* N.B. We currently can't mark symbol extras as non-executable in this
        * case. */
@@ -74,14 +95,12 @@ int ocAllocateExtras(ObjectCode* oc, int count, int first, int bssSize)
 
       oc->symbol_extras = (SymbolExtra *) (oc->image + aligned);
     } else if (USE_CONTIGUOUS_MMAP || RtsFlags.MiscFlags.linkerAlwaysPic) {
-      /* Keep image, bssExtras and symbol_extras contiguous */
-      /* N.B. We currently can't mark symbol extras as non-executable in this
-       * case. */
+      /* See Note [Contiguous object images] */
       size_t n = roundUpToPage(oc->fileSize);
       // round bssSize up to the nearest page size since we need to ensure that
       // symbol_extras is aligned to a page boundary so it can be mprotect'd.
       bssSize = roundUpToPage(bssSize);
-      size_t allocated_size = n + bssSize + extras_size;
+      size_t allocated_size = n + bssSize + extras_size + codeSize;
       void *new = mmapAnonForLinker(allocated_size);
       if (new) {
           memcpy(new, oc->image, oc->fileSize);
@@ -94,6 +113,10 @@ int ocAllocateExtras(ObjectCode* oc, int count, int first, int bssSize)
           oc->symbol_extras = (SymbolExtra *) (oc->image + n + bssSize);
           oc->bssBegin = oc->image + n;
           oc->bssEnd = oc->image + n + bssSize;
+          if (codeSize > 0) {
+              oc->codeBegin = oc->bssEnd + extras_size;
+              oc->codeEnd = oc->codeBegin + codeSize;
+          }
       }
       else {
           oc->symbol_extras = NULL;
@@ -130,7 +153,7 @@ int ocAllocateExtras(ObjectCode* oc, int count, int first, int bssSize)
 }
 
 /**
- * Mark the symbol extras as non-writable.
+ * Mark the symbol extras as non-writable, and the code after them, if any.
  */
 void ocProtectExtras(ObjectCode* oc)
 {
@@ -143,7 +166,12 @@ void ocProtectExtras(ObjectCode* oc)
      * non-executable.
      */
   } else if (USE_CONTIGUOUS_MMAP || RtsFlags.MiscFlags.linkerAlwaysPic) {
-    mprotectForLinker(oc->symbol_extras, sizeof(SymbolExtra) * oc->n_symbol_extras, MEM_READ_EXECUTE);
+    // See Note [Contiguous object images]
+    size_t size = sizeof(SymbolExtra) * oc->n_symbol_extras;
+    if (oc->codeEnd != NULL) {
+        size = oc->codeEnd - (char *) oc->symbol_extras;
+    }
+    mprotectForLinker(oc->symbol_extras, size, MEM_READ_EXECUTE);
   } else {
     /*
      * The symbol extras were allocated via m32. They will be protected when

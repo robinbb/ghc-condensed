@@ -208,3 +208,17 @@ test('InitFragment',
       extra_files(['InitFragment.c', 'InitFragment_obj.c']),
       unless(arch('x86_64') and opsys('linux'), skip)],
      makefile_test, ['InitFragment'])
+
+# A variable out of an object's reach is refused, a function is not
+test('NonPicData',
+     [req_rts_linker,
+      extra_files(['NonPicData.c', 'NonPicData_obj.c']),
+      unless(arch('x86_64') and opsys('linux'), skip)],
+     makefile_test, ['NonPicData'])
+
+# +RTS -xp: the code is executable, and no memory is writable as well
+test('AlwaysPic',
+     [req_rts_linker,
+      extra_files(['AlwaysPic.c', 'AlwaysPic_obj.c']),
+      unless(arch('x86_64') and opsys('linux'), skip)],
+     makefile_test, ['AlwaysPic'])

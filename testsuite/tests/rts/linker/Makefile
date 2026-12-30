@@ -165,3 +165,22 @@ InitFragment:
 	'$(TEST_HC)' $(TEST_HC_OPTS) -v0 -optc-fno-omit-frame-pointer -c InitFragment_obj.c -o InitFragment_obj.o
 	'$(TEST_HC)' $(filter-out -rtsopts, $(TEST_HC_OPTS)) -v0 -no-hs-main InitFragment.c -o InitFragment
 	./InitFragment
+
+.PHONY: NonPicData
+NonPicData:
+	'$(TEST_HC)' $(filter-out -rtsopts, $(TEST_HC_OPTS)) -v0 -no-hs-main NonPicData.c -o NonPicData
+	for use in READ WRITE FUNCTION; do \
+	  for mode in no-pic PIC; do \
+	    '$(TEST_HC)' $(TEST_HC_OPTS) -v0 -optc-D$$use -optc-f$$mode -c NonPicData_obj.c -o $$use-$$mode.o; \
+	    ./NonPicData $$use-$$mode.o 2>&1 | sed 's/ = [0-9a-f]*$$//'; \
+	  done; \
+	done
+
+.PHONY: AlwaysPic
+AlwaysPic:
+	'$(TEST_HC)' $(TEST_HC_OPTS) -v0 -optc-fPIC -c AlwaysPic_obj.c -o AlwaysPic_obj.o
+	$(RM) AlwaysPic_obj.a
+	'$(AR)' cr AlwaysPic_obj.a AlwaysPic_obj.o
+	'$(TEST_HC)' $(filter-out -rtsopts, $(TEST_HC_OPTS)) -v0 -no-hs-main AlwaysPic.c -o AlwaysPic
+	./AlwaysPic AlwaysPic_obj.o
+	./AlwaysPic AlwaysPic_obj.a

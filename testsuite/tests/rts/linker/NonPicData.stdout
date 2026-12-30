@@ -1,0 +1,14 @@
+NonPicData: R_X86_64_PC32 relocation out of range: optopt
+Recompile READ-no-pic.o with -fPIC -fexternal-dynamic-refs.
+NonPicData: Could not load Object Code READ-no-pic.o.
+
+READ-no-pic.o: refused
+READ-PIC.o: far, returned 42, optopt is 42
+NonPicData: R_X86_64_PC32 relocation out of range: optopt
+Recompile WRITE-no-pic.o with -fPIC -fexternal-dynamic-refs.
+NonPicData: Could not load Object Code WRITE-no-pic.o.
+
+WRITE-no-pic.o: refused
+WRITE-PIC.o: far, returned 0, optopt is 7
+FUNCTION-no-pic.o: far, returned 1, optopt is 42
+FUNCTION-PIC.o: far, returned 1, optopt is 42

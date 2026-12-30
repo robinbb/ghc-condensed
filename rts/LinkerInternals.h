@@ -339,6 +339,13 @@ struct _ObjectCode {
     char* bssBegin;
     char* bssEnd;
 
+    /* The same for the sections that become executable, which cannot stay in
+       the image, where they share pages with writable ones; codeBegin is the
+       start of what is still free, NULL if there is no such memory. See
+       Note [Contiguous object images] in SymbolExtras.c. */
+    char* codeBegin;
+    char* codeEnd;
+
     /* a list of all ForeignExportsLists owned by this object */
     struct ForeignExportsList *foreign_exports;
 

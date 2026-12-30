@@ -182,13 +182,13 @@ ocAllocateExtras_MachO(ObjectCode* oc)
             debugBelch("ocAllocateExtras_MachO: allocate %d symbols\n",
                 oc->info->symCmd->nsyms));
         IF_DEBUG(linker, debugBelch("ocAllocateExtras_MachO: done\n"));
-        return ocAllocateExtras(oc, oc->info->symCmd->nsyms, 0, 0);
+        return ocAllocateExtras(oc, oc->info->symCmd->nsyms, 0, 0, 0);
     }
 
     IF_DEBUG(linker,
         debugBelch("ocAllocateExtras_MachO: allocated no symbols\n"));
     IF_DEBUG(linker, debugBelch("ocAllocateExtras_MachO: done\n"));
-    return ocAllocateExtras(oc, 0, 0, 0);
+    return ocAllocateExtras(oc, 0, 0, 0, 0);
 }
 
 #else

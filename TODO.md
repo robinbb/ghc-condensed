@@ -70,19 +70,15 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   shell sets `TEST_ENV`, so its performance metrics have references of their
   own. What is left:
 
-  1. A program linked to musl's shared C library, the default, crashes if it
-     loads a C object through the rts linker, the object was compiled
-     without `-fPIC`, and it uses a variable of the C library, such as
-     `stdout`. The library may be more than 2 GB away, and the linker sends
-     a reference that cannot reach it to a jump island (`Elf.c`, the
-     relocation R_X86_64_PC32): right for a call, but a load then reads the
-     island's instructions as data. Programs that use the GHC API or the
-     ghci library are affected; `ghc` and other fully static programs are
-     not. T5435_v_asm_a, T5435_v_asm_b, T5435_v_gcc and T20494 crashed so,
-     recorded here until 2026-12-29 as crashes of `ghc`; their objects are
-     compiled with `-fPIC` now. Open: whether the linker should refuse such
-     a load with its "Recompile with -fPIC" message. It would then also
-     refuse an object whose bad load is never run.
+  1. A program linked to musl's shared C library, the default, cannot load a
+     C object through the rts linker if the object was compiled without
+     `-fPIC` and uses a variable of the C library, such as `stdout`: the
+     library may be more than 2 GB away. The linker refuses the object with
+     its "Recompile with -fPIC" message (2026-12-30; it crashed before). It
+     cannot tell the address of a variable, `&environ`, from that of a
+     function, so an object that only takes such an address still loads and
+     gets a wrong one. Programs that use the GHC API or the ghci library are
+     affected; `ghc` and other fully static programs are not.
   2. Interpreted code has a `stdout` of its own, since a static `ghc` loads
      a second `base`, and under `ghc -e` and `runghc` it is block-buffered
      where the normal compiler's is not. Output is lost if the program
@@ -116,6 +112,12 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      README.md.
 
 ## Done
+
+- The rts linker on x86-64 ELF (2026-12-30). An object without `-fPIC` that
+  reads or writes a variable out of its reach is refused, where the linker
+  gave it a jump island to read (test NonPicData). `+RTS -xp` works: it left
+  the code of every object in memory that was not executable, so the first
+  call crashed (test AlwaysPic).
 
 - text's `simdutf` and `developer` options and bytestring's `pure-haskell`
   work again (2026-12-29); no build here turns them on. The first two

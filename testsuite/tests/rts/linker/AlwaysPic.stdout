@@ -1,0 +1,11 @@
+AlwaysPic_obj.o:
+  code r-x, data rw-, bss rw-, alignment 0
+  after the initialisers: 2 5
+  use returned 31
+  after use: 102 105
+  1 finaliser ran
+AlwaysPic_obj.a:
+  code r-x, data rw-, bss rw-, alignment 0
+  after the initialisers: 2 5
+  use returned 31
+  after use: 102 105

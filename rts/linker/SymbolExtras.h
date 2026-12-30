@@ -7,7 +7,8 @@
 
 #if defined(NEED_SYMBOL_EXTRAS)
 
-int ocAllocateExtras(ObjectCode* oc, int count, int first, int bssSize);
+int ocAllocateExtras(ObjectCode* oc, int count, int first,
+                     int bssSize, int codeSize);
 void ocProtectExtras(ObjectCode* oc);
 
 #if defined(arm_HOST_ARCH)
