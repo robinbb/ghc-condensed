@@ -79,8 +79,15 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      function, so an object that only takes such an address still loads and
      gets a wrong one. Programs that use the GHC API or the ghci library are
      affected; `ghc` and other fully static programs are not.
-  2. libnuma and libdw are left out of the shell, so there is no NUMA
-     support and no libdw stack trace.
+  2. libnuma and libdw are left out, so there is no NUMA support, no
+     `showStackTrace` and no trace on SIGQUIT. Whether libdw may stay out is
+     not decided. nixpkgs marks elfutils as unavailable for a static build.
+     A libdw trace stops at the first function without debug information,
+     and our libraries have none, so `showStackTrace`, itself library code,
+     shows no Haskell function. The other traces work without libdw and
+     give the same with both compilers: `HasCallStack`, `-finfo-table-map`
+     and cost centres. Only the bootstrap compiler and the stage 0 programs
+     it links use libdw.
   3. The corpus was built and tested with it (2026-12-29): every package but
      sdl2 builds, and the rows with a `static` field in `manifest.yaml` say
      what musl cannot do. cabal-testsuite's ForeignLibs fails there too,
@@ -107,12 +114,21 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
 
 ## Done
 
+- `ghc -e` and `runghc` give a program the buffering that it has when it is
+  compiled (2026-12-30; GHC issue #7298). A dynamically linked `ghc` shares
+  its `stdout` with the interpreted code and had left it unbuffered.
+- The debug information that `-g` writes covers whole procedures again
+  (2026-12-30). Since GHC's eebe1658cc (2024) the entries of `.debug_frame`,
+  the subprograms and the address ranges had ended after a procedure's
+  first block, so neither GDB nor libdw could walk a Haskell stack, and
+  debuggers had named a function by that block. The test T14999 covers the
+  names as well, but needs `gdb`, which the Nix shell does not have, so our
+  runs skip it.
 - The output that interpreted code loses with the static compiler is no
   fault (2026-12-30). Its `runghc` and `ghc -e` buffer `stdout` as a compiled
   program does, which T2228 asks for, so a program that leaves through
-  `exitImmediately` must flush first. The usual compiler is the exception
-  (GHC issue #7298): being dynamic, it shares its own `stdout` with the
-  interpreted code, and has turned buffering off. T-signals-child relied on
+  `exitImmediately` must flush first. The usual compiler was the exception
+  (GHC issue #7298, repaired since; see above). T-signals-child relied on
   that; it sets line buffering itself now, no longer races with its own
   signal, and its failures count.
 
