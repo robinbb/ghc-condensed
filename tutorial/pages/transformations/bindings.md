@@ -367,6 +367,115 @@ main :: IO ()
 main = print (firstOr 0 [5])
 ```
 
+An alternative that begins with `otherwise ->` is the same fault in
+disguise. `otherwise` is an ordinary name, equal to `True`, which a guard
+tests; in a pattern, a name is never tested but bound. The alternative does
+match everything, as its author wanted, but it binds a new variable that
+nothing uses. If the module also has the real `otherwise` in scope, as
+`size` needs it here, the new variable shadows it as well, `GHC-63397`.
+
+```{.haskell example=otherwise-alternative variant=before ghc=ok staging-options="-Werror=unused-matches -Werror=name-shadowing" ghc-staged=fail:GHC-40910,GHC-63397 fork=fail:GHC-40910,GHC-63397 run=yes}
+module Main (main) where
+
+import Prelude
+  (Char, IO, Int, fromInteger, otherwise, print, (+), (>))
+
+weight :: Char -> Int
+weight c = case c of
+  'a' -> 1
+  otherwise -> 0
+
+size :: Int -> Int
+size n
+  | n > 9 = 2
+  | otherwise = 1
+
+main :: IO ()
+main = print (weight 'q' + size 3)
+```
+
+One rewrite, `_ ->`, removes both errors. Neither a new name for the
+variable nor hiding the Prelude's `otherwise` is a repair: the variable
+stays unused, and without the Prelude's name the guards of the module no
+longer compile.
+
+```{.haskell example=otherwise-alternative variant=after staging-options="-Werror=unused-matches -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
+module Main (main) where
+
+import Prelude
+  (Char, IO, Int, fromInteger, otherwise, print, (+), (>))
+
+weight :: Char -> Int
+weight c = case c of
+  'a' -> 1
+  _ -> 0
+
+size :: Int -> Int
+size n
+  | n > 9 = 2
+  | otherwise = 1
+
+main :: IO ()
+main = print (weight 'q' + size 3)
+```
+
+```{.haskell .hidden example=otherwise-alternative variant=hiding staging-options="-Werror=unused-matches -Werror=name-shadowing" ghc-staged=fail:GHC-40910 fork=fail:GHC-40910}
+module Main (main) where
+
+import Prelude hiding (otherwise)
+
+weight :: Char -> Int
+weight c = case c of
+  'a' -> 1
+  otherwise -> 0
+
+main :: IO ()
+main = print (weight 'q')
+```
+
+```{.haskell .hidden example=otherwise-alternative variant=hiding-guard staging-options="-Werror=unused-matches -Werror=name-shadowing" ghc-staged=fail:GHC-88464 fork=fail:GHC-88464}
+module Main (main) where
+
+import Prelude hiding (otherwise)
+
+weight :: Char -> Int
+weight c = case c of
+  'a' -> 1
+  _ -> 0
+
+size :: Int -> Int
+size n
+  | n > 9 = 2
+  | otherwise = 1
+
+main :: IO ()
+main = print (weight 'q' + size 3)
+```
+
+A vertical bar before the name makes the difference: `| otherwise ->`, in a
+multi-way `if` or in an alternative with guards, is a guard and stays.
+
+```{.haskell .hidden example=otherwise-guard variant=after staging-options="-Werror=unused-matches -Werror=name-shadowing" ghc-staged=ok fork=ok run=yes}
+{-# LANGUAGE MultiWayIf #-}
+module Main (main) where
+
+import Prelude
+  (Char, IO, Int, fromInteger, otherwise, print, (+), (>))
+
+weight :: Char -> Int
+weight c = case c of
+  'a' -> 1
+  _ | c > 'm' -> 5
+    | otherwise -> 0
+
+size :: Int -> Int
+size n = if | n > 9 -> 2
+            | otherwise -> 1
+
+main :: IO ()
+main = print (weight 'b' + size 3)
+```
+
 ### Staging with GHC
 
 GHC's `-Werror=unused-matches` makes its warning about an unused pattern

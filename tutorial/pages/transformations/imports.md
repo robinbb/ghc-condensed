@@ -443,6 +443,11 @@ is then real and would be reported with the final list too. Remove the name
 from the clause and rename the local binding
 ([Shadowing](bindings.md#shadowing)).
 
+There is one name never to hide: `otherwise`. A report of it comes from a
+`case` alternative that begins with `otherwise ->`, which takes `_ ->`
+instead ([Unused pattern
+variables](bindings.md#unused-pattern-variables)).
+
 **A type variable.** The signature of `ignored` binds a type variable
 `null`, which is also a function of the Prelude. The report is a warning in
 the fork's `-Wall`, so it stops nothing unless warnings are errors, as they
