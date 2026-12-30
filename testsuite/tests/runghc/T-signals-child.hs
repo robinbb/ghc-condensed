@@ -2,7 +2,8 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Concurrent.MVar  (readMVar)
 import System.Environment       (getArgs)
 import System.Exit              (ExitCode (ExitFailure), exitFailure)
-import System.IO                (hClose, hGetLine, hPutStrLn)
+import System.IO                (BufferMode (LineBuffering), hClose, hGetLine,
+                                 hSetBuffering, stdout)
 import System.Posix.Process     (exitImmediately, getProcessID)
 import System.Posix.Signals     (Handler (Catch), installHandler, sigHUP,
                                  signalProcess)
@@ -45,14 +46,11 @@ runParent runghc = do
     -- PID from the process.
     signalProcess sigHUP childPid
 
-    -- Send the child some input so that it will exit if it didn't
-    -- have a sigHUP handler installed.
-    hPutStrLn inH ""
-    hClose inH
-
-    -- Read out the rest of stdout from the child, which will be
-    -- either "NOSIGNAL\n" or "HUP\n"
+    -- Read the next line from the child: "HUP", or "No signal received"
+    -- after the child's timeout. Its stdin stays open until then, since
+    -- input or the end of it would race with the signal (#17307).
     rest <- hGetLine outH
+    hClose inH
 
     -- Get the exit code of the child
     ec <- waitForProcess ph
@@ -84,6 +82,10 @@ runParent runghc = do
 
 runChild :: IO ()
 runChild = do
+    -- stdout is a pipe, so it would be block-buffered, as in a compiled
+    -- program (T2228), and exitImmediately does not flush it.
+    hSetBuffering stdout LineBuffering
+
     -- Install our sigHUP handler: print the HUP message and exit with
     -- the HUP exit code.
     let handler = Catch $ do
@@ -95,12 +97,8 @@ runChild = do
     pid <- getProcessID
     print (fromIntegral pid :: Int)
 
-    -- Block until we receive input, giving a chance for the signal
-    -- handler to be triggered, and if the signal handler isn't
-    -- triggered, gives us an escape route from this function.
-    --
-    -- Include a reasonable timeout to prevent this from running for
-    -- too long
+    -- Block until the signal handler ends the process. The parent sends
+    -- no input, so the timeout is the way out if the signal never comes.
     _ <- timeout 10000000 getLine
 
     -- Reaching this point indicates a failure of the test. Print some

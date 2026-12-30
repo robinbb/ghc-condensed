@@ -79,14 +79,9 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      function, so an object that only takes such an address still loads and
      gets a wrong one. Programs that use the GHC API or the ghci library are
      affected; `ghc` and other fully static programs are not.
-  2. Interpreted code has a `stdout` of its own, since a static `ghc` loads
-     a second `base`, and under `ghc -e` and `runghc` it is block-buffered
-     where the normal compiler's is not. Output is lost if the program
-     leaves through `exitImmediately` (T-signals-child, whose Makefile
-     ignores even a crash).
-  3. libnuma and libdw are left out of the shell, so there is no NUMA
+  2. libnuma and libdw are left out of the shell, so there is no NUMA
      support and no libdw stack trace.
-  4. The corpus was built and tested with it (2026-12-29): every package but
+  3. The corpus was built and tested with it (2026-12-29): every package but
      sdl2 builds, and the rows with a `static` field in `manifest.yaml` say
      what musl cannot do. cabal-testsuite's ForeignLibs fails there too,
      since it builds a shared library. The corpus's programs, 293 of them,
@@ -94,7 +89,7 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      shared C library, the compiler's default, they gave the same results.
      Cabal links the `Setup` programs of packages that have one to the
      shared C library in either case.
-  5. Five more tests marked fragile fail with the static compiler only,
+  4. Five more tests marked fragile fail with the static compiler only,
      since they need a shared or a C++ library: ghcilink005,
      load_short_name, plugins-external, T1407 and T20010-ghci.
 
@@ -102,8 +97,7 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   and `fully_static` in place of the glibc shell and `default+late_ccs`. To
   settle first:
 
-  1. The lost output above, and SDL2: the one of nixpkgs loads SDL3 as a
-     shared library at run time.
+  1. SDL2: the one of nixpkgs loads SDL3 as a shared library at run time.
   2. What is given up: the dynamic way, whose tests are then skipped,
      libnuma, and libdw's stack traces.
   3. New references: the warnings baseline, the performance metrics (the
@@ -112,6 +106,15 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      README.md.
 
 ## Done
+
+- The output that interpreted code loses with the static compiler is no
+  fault (2026-12-30). Its `runghc` and `ghc -e` buffer `stdout` as a compiled
+  program does, which T2228 asks for, so a program that leaves through
+  `exitImmediately` must flush first. The usual compiler is the exception
+  (GHC issue #7298): being dynamic, it shares its own `stdout` with the
+  interpreted code, and has turned buffering off. T-signals-child relied on
+  that; it sets line buffering itself now, no longer races with its own
+  signal, and its failures count.
 
 - The rts linker on x86-64 ELF (2026-12-30). An object without `-fPIC` that
   reads or writes a variable out of its reach is refused, where the linker
