@@ -302,10 +302,11 @@ countChar = S.countCharI
 --
 -- @'mapAccumL' g z0 . 'stream' = 'Data.Text.mapAccumL' g z0@
 mapAccumL ::
+  forall a.
 #if defined(ASSERTS)
   HasCallStack =>
 #endif
-  forall a. (a -> Char -> (a,Char)) -> a -> Stream Char -> (a, Text)
+  (a -> Char -> (a,Char)) -> a -> Stream Char -> (a, Text)
 mapAccumL f z0 (Stream next0 (s0 :: s) len) = (nz, I.text na 0 nl)
   where
     (na,(nz,nl)) = A.run2 (A.new mlen >>= \arr -> outer arr mlen z0 s0 0)

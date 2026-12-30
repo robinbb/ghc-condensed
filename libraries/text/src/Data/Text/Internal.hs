@@ -66,6 +66,7 @@ import Text.Show (Show(show))
 import Prelude (Num((*), (+)), error, fromIntegral)
 
 #if defined(ASSERTS)
+import Prelude ((.))
 import Control.Exception (assert)
 import GHC.Stack (HasCallStack)
 #endif

@@ -1,23 +1,5 @@
 # To Do
 
-## First
-
-- Options of text and bytestring that no build here turns on, broken by the
-  fork's rewrites, which only the built code tested (found 2026-12-28 by
-  typechecking each):
-
-  - text's `simdutf`, on by default in its cabal file and off in Hadrian
-    except in the flavour `+text_simdutf`: `Internal.Validate.Simd` and
-    `Internal.Encoding` lack an import of `IO`.
-  - text's `developer`, whose assertions (`ASSERTS`) in `Data.Text.Array`
-    use variables that are gone (`i`, `ma`, `count`): 19 errors.
-  - bytestring's `pure-haskell`, which the JavaScript target takes too: an
-    identity conversion in `Short.Internal` (line 1493).
-
-  Modules behind these may hide more, as each count stops at the first
-  failing module of a chain. Repair each, typecheck its library whole with
-  the option on, and run the library's tests against it.
-
 ## Failing tests (2026-12-16)
 
 Tests that fail now and did not fail on the fork's first test run (taken as
@@ -68,8 +50,8 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
   1. A fourth shell in `flake.nix` with ghc.nix's `crossTarget` set to the
      target and `withEMSDK` on (Emscripten 5.0.6 and Node, from the pinned
      nixpkgs; whether this GHC accepts so recent an Emscripten is not
-     known), and the repair of bytestring's `pure-haskell` branches, under
-     "First", which can be tested without the shell (text's are done).
+     known). The `pure-haskell` branches of text and bytestring, which the
+     target takes too, are repaired and tested.
   2. The compiler and the libraries built for the target, in a git worktree
      of its own, since configure overwrites the native build's settings;
      repairs until a small program runs under Node.
@@ -131,6 +113,14 @@ Extensions, deleted the same way (`DELETED-EXTENSIONS.md`), listed
      README.md.
 
 ## Done
+
+- text's `simdutf` and `developer` options and bytestring's `pure-haskell`
+  work again (2026-12-29); no build here turns them on. The first two
+  lacked imports; `developer`'s bounds checks in `Data.Text.Array` used
+  names that the unused-matches removal had deleted, and `mapAccumL` had its
+  `forall` after the constraint, where it binds nothing in the body;
+  bytestring's pure `c_count_ba` took an `Int` for the C one's `CSize`. Each
+  library was built with its option on by hand and passed its own tests.
 
 - text's own test suite runs in corpus tier 1 (2026-12-29): its imports are
   repaired, and its wrapper leaves out `tasty-inspection-testing`, which

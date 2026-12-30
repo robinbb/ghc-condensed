@@ -38,6 +38,7 @@ import Data.ByteString (ByteString)
 import GHC.Exts (isTrue#,isByteArrayPinned#)
 
 #ifdef SIMDUTF
+import Prelude (($), (/=), (<$>), fromIntegral)
 import Data.Text.Unsafe (unsafeDupablePerformIO)
 import Data.Text.Internal.ByteStringCompat (withBS)
 import Data.Text.Internal.Unsafe (unsafeWithForeignPtr)

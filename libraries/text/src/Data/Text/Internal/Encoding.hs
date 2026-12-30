@@ -73,6 +73,7 @@ import GHC.Stack (HasCallStack)
 #endif
 
 #ifdef SIMDUTF
+import Prelude ((/=), (<$>), IO)
 import Data.Text.Internal.ByteStringCompat (withBS)
 import Data.Text.Internal.Unsafe (unsafeWithForeignPtr)
 import Data.Text.Unsafe (unsafeDupablePerformIO)

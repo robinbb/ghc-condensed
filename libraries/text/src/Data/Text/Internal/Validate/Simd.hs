@@ -18,10 +18,7 @@ module Data.Text.Internal.Validate.Simd
   , c_is_valid_utf8_bytearray_safe
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
+import System.IO (IO)
 import Data.Word (Word8)
 import Foreign.C.Types (CSize(..),CInt(..))
 import GHC.Exts (Ptr,ByteArray#)

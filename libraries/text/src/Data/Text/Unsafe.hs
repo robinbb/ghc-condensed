@@ -38,6 +38,7 @@ import Text.Show (Show)
 import Prelude (Num((+), (-)))
 
 #if defined(ASSERTS)
+import Prelude (($), (<=))
 import Control.Exception (assert)
 import GHC.Stack (HasCallStack)
 #endif

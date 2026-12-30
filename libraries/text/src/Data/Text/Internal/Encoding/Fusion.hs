@@ -51,6 +51,7 @@ import System.IO (IO)
 import Prelude (Num((+)), fromIntegral, ($!))
 
 #if defined(ASSERTS)
+import Prelude ((<=))
 import Control.Exception (assert)
 #endif
 import Data.Bits (shiftL, shiftR)

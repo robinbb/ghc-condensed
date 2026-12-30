@@ -1212,8 +1212,8 @@ c_count :: Ptr Word8 -> CSize -> Word8 -> IO CSize
 c_count ptr sz c = checkedCast <$!> Pure.countOcc ptr (checkedCast sz) c
 
 -- | count the number of occurrences of a char in a string
-c_count_ba :: ByteArray# -> Int -> Word8 -> IO CSize
-c_count_ba ba o c = checkedCast <$!> Pure.countOccBA ba o c
+c_count_ba :: ByteArray# -> CSize -> Word8 -> IO CSize
+c_count_ba ba sz c = checkedCast <$!> Pure.countOccBA ba (checkedCast sz) c
 
 -- | duplicate a string, interspersing the character through the elements of the
 -- duplicated string

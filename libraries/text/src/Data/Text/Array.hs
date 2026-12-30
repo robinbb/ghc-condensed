@@ -130,7 +130,8 @@ unsafeIndex ::
   Array -> Int -> Word8
 unsafeIndex (ByteArray arr) (I# i#) =
 #if defined(ASSERTS)
-  let word8len = I# (sizeofByteArray# arr) in
+  let i = I# i#
+      word8len = I# (sizeofByteArray# arr) in
   if i < 0 || i >= word8len
   then error ("Data.Text.Array.unsafeIndex: bounds error, offset " ++ show i ++ ", length " ++ show word8len)
   else
@@ -164,7 +165,7 @@ unsafeWrite ::
   MArray s -> Int -> Word8 -> ST s ()
 unsafeWrite (MutableByteArray marr) (I# i#) (W8# e#) =
 #if defined(ASSERTS)
-  checkBoundsM ma i 1 >>
+  checkBoundsM (MutableByteArray marr) (I# i#) 1 >>
 #endif
   (ST $ \s1# -> case writeWord8Array# marr i# e# s1# of
     s2# -> (# s2#, () #))
@@ -228,17 +229,17 @@ copyM :: MArray s               -- ^ Destination
       -> ST s ()
 copyM (MutableByteArray dst#) (I# dstOff#) (MutableByteArray src#) (I# srcOff#) (I# count#)
 #if defined(ASSERTS)
-  | count < 0 = error $
-    "copyM: count must be >= 0, but got " ++ show count
+  | I# count# < 0 = error $
+    "copyM: count must be >= 0, but got " ++ show (I# count#)
 #endif
     | otherwise = do
 #if defined(ASSERTS)
-    srcLen <- getSizeofMArray src
-    dstLen <- getSizeofMArray dst
-    if srcOff + count > srcLen
+    srcLen <- getSizeofMArray (MutableByteArray src#)
+    dstLen <- getSizeofMArray (MutableByteArray dst#)
+    if I# srcOff# + I# count# > srcLen
       then error "copyM: source is too short"
       else return ()
-    if dstOff + count > dstLen
+    if I# dstOff# + I# count# > dstLen
       then error "copyM: destination is too short"
       else return ()
 #endif
@@ -255,8 +256,8 @@ copyI :: Int                    -- ^ Count
       -> ST s ()
 copyI (I# count#) (MutableByteArray dst#) (I# dstOff#) (ByteArray src#) (I# srcOff#)
 #if defined(ASSERTS)
-  | count < 0 = error $
-    "copyI: count must be >= 0, but got " ++ show count
+  | I# count# < 0 = error $
+    "copyI: count must be >= 0, but got " ++ show (I# count#)
 #endif
   | otherwise = ST $ \s1# ->
     case copyByteArray# src# srcOff# dst# dstOff# count# s1# of
@@ -274,8 +275,8 @@ copyFromPointer
   -> ST s ()
 copyFromPointer (MutableByteArray dst#) (I# dstOff#) (Ptr src#) (I# count#)
 #if defined(ASSERTS)
-  | count < 0 = error $
-    "copyFromPointer: count must be >= 0, but got " ++ show count
+  | I# count# < 0 = error $
+    "copyFromPointer: count must be >= 0, but got " ++ show (I# count#)
 #endif
   | otherwise = ST $ \s1# ->
     case copyAddrToByteArray# src# dst# dstOff# count# s1# of
@@ -293,8 +294,8 @@ copyToPointer
   -> ST s ()
 copyToPointer (ByteArray src#) (I# srcOff#) (Ptr dst#) (I# count#)
 #if defined(ASSERTS)
-  | count < 0 = error $
-    "copyToPointer: count must be >= 0, but got " ++ show count
+  | I# count# < 0 = error $
+    "copyToPointer: count must be >= 0, but got " ++ show (I# count#)
 #endif
   | otherwise = ST $ \s1# ->
     case copyByteArrayToAddr# src# srcOff# dst# count# s1# of

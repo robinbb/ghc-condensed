@@ -69,6 +69,7 @@ import Foreign.Marshal.Utils (copyBytes)
 import Foreign.Storable (pokeByteOff)
 import Data.ByteString.Internal (mallocByteString)
 #if defined(ASSERTS)
+import Prelude ((<=))
 import Control.Exception (assert)
 #endif
 
