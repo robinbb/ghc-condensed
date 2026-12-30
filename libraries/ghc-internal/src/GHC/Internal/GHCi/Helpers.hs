@@ -20,19 +20,30 @@
 -----------------------------------------------------------------------------
 
 module GHC.Internal.GHCi.Helpers
-  ( disableBuffering, flushAll
+  ( disableBuffering, defaultBuffering, flushAll
   , evalWrapper
   ) where
 
 import GHC.Internal.Base
-import GHC.Internal.IO.Handle (BufferMode (NoBuffering), hSetBuffering, hFlush)
+import GHC.Internal.IO.Handle
+  (BufferMode (..), hFlush, hIsTerminalDevice, hSetBuffering)
 import GHC.Internal.IO.StdHandles (stdin, stdout, stderr)
+import GHC.Internal.Maybe (Maybe (..))
 import GHC.Internal.System.Environment (withProgName, withArgs)
 
 disableBuffering :: IO ()
 disableBuffering = do
   hSetBuffering stdin NoBuffering
   hSetBuffering stdout NoBuffering
+  hSetBuffering stderr NoBuffering
+
+-- | Give @stdout@ and @stderr@ the buffering with which a compiled program
+-- starts (see "GHC.Internal.IO.StdHandles"). @stdin@ is left alone.
+defaultBuffering :: IO ()
+defaultBuffering = do
+  is_terminal <- hIsTerminalDevice stdout
+  hSetBuffering stdout $
+    if is_terminal then LineBuffering else BlockBuffering Nothing
   hSetBuffering stderr NoBuffering
 
 flushAll :: IO ()

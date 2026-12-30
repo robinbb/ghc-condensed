@@ -28,7 +28,7 @@ module GHCi.UI.Monad (
 
         compileGHCiExpr,
         initInterpBuffering,
-        turnOffBuffering, turnOffBuffering_,
+        turnOffBuffering, turnOffBuffering_, resetBuffering,
         flushInterpBuffers,
         runInternal,
         mkEvalWrapper
@@ -166,6 +166,8 @@ data GHCiState = GHCiState
             -- ^ @hFlush stdout; hFlush stderr@ in the interpreter
         noBuffering :: ForeignHValue,
             -- ^ @hSetBuffering NoBuffering@ for stdin/stdout/stderr
+        defaultBuffering :: ForeignHValue,
+            -- ^ stdout/stderr as in a compiled program; see Note [Buffering under ghc -e]
         ifaceCache :: ModIfaceCache
      }
 
@@ -474,16 +476,34 @@ revertCAFs = do
 -- To flush buffers for the *interpreted* computation we need
 -- to refer to *its* stdout/stderr handles
 
--- | Compile "hFlush stdout; hFlush stderr" once, so we can use it repeatedly
-initInterpBuffering :: Ghc (ForeignHValue, ForeignHValue)
+{- Note [Buffering under ghc -e]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+At the GHCi prompt the interpreted code's stdout is unbuffered, so that its
+output appears as it is generated. Under `ghc -e`, and so under runghc, it has
+the buffering of a compiled program instead: a script should behave in the
+same way whether or not it is compiled, and writing each character on its own
+is slow (#865, #2228).
+
+If GHC is dynamically linked, the interpreted code shares GHC's own `base`, and
+with it the Handles, whose buffering GHC sets for its own messages (in Main.main
+and in doLoad). So we reset them, in the interpreter, before the first
+expression and after every load (#7298). With a static GHC, or an external
+interpreter, the interpreted code has Handles of its own, and this changes
+nothing, unless the program did.
+-}
+
+-- | Compile the actions on the interpreter's Handles once, so we can use them
+-- repeatedly: turn buffering off, give it its default, flush.
+initInterpBuffering :: Ghc (ForeignHValue, ForeignHValue, ForeignHValue)
 initInterpBuffering = do
   let mkHelperExpr :: OccName -> Ghc ForeignHValue
       mkHelperExpr occ =
         GHC.compileParsedExprRemote
         $ GHC.nlHsVar $ RdrName.mkOrig gHC_INTERNAL_GHCI_HELPERS occ
   nobuf <- mkHelperExpr $ mkVarOccFS (fsLit "disableBuffering")
+  deflt <- mkHelperExpr $ mkVarOccFS (fsLit "defaultBuffering")
   flush <- mkHelperExpr $ mkVarOccFS (fsLit "flushAll")
-  return (nobuf, flush)
+  return (nobuf, deflt, flush)
 
 -- | Invoke "hFlush stdout; hFlush stderr" in the interpreter
 flushInterpBuffers :: GhciMonad m => m ()
@@ -497,6 +517,14 @@ turnOffBuffering :: GhciMonad m => m ()
 turnOffBuffering = do
   st <- getGHCiState
   turnOffBuffering_ (noBuffering st)
+
+-- | Give the interpreter's stdout and stderr the buffering of a compiled
+-- program. See Note [Buffering under ghc -e].
+resetBuffering :: GhciMonad m => m ()
+resetBuffering = do
+  st <- getGHCiState
+  interp <- hscInterp <$> GHC.getSession
+  liftIO $ evalIO interp (defaultBuffering st)
 
 turnOffBuffering_ :: GhcMonad m => ForeignHValue -> m ()
 turnOffBuffering_ fhv = do

@@ -3740,6 +3740,10 @@ The default buffering mode is different in GHCi to GHC.
 
         main = do { hSetBuffering stdout LineBuffering; ... }
 
+    This concerns the prompt only. ``ghc -e`` and :ref:`runghc <runghc>` give
+    the program the buffering that it has when it is compiled: output to a
+    file or a pipe is written in blocks.
+
 
 .. [5]
    Note that packages only contain compiled code, so debugging a package

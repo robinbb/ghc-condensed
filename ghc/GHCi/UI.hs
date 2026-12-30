@@ -506,7 +506,7 @@ interactiveUI config baseDFlags srcs maybe_exprs = do
    _ <- liftIO $ newStablePtr stderr
 
     -- Initialise buffering for the *interpreted* I/O system
-   (nobuffering, flush) <- runInternal initInterpBuffering
+   (nobuffering, dfltbuffering, flush) <- runInternal initInterpBuffering
 
    installInteractiveHomeUnits baseDFlags
 
@@ -573,6 +573,7 @@ interactiveUI config baseDFlags srcs maybe_exprs = do
                    mod_infos          = M.empty,
                    flushStdHandles    = flush,
                    noBuffering        = nobuffering,
+                   defaultBuffering   = dfltbuffering,
                    ifaceCache = empty_cache
                  }
 
@@ -1062,6 +1063,7 @@ runGHCi paths maybe_exprs = do
             runGHCiInput $ runCommands $ nextInputLine show_prompt is_tty
         Just exprs -> do
             -- just evaluate the expression we were given
+            resetBuffering -- See Note [Buffering under ghc -e]
             enqueueCommands exprs
             let hdle e = do st <- getGHCiState
                             -- flush the interpreter's stdout/stderr on exit (#3890)
@@ -2491,7 +2493,12 @@ doLoad load_type howmuch = do
   let setBuffering t = liftIO $ do
         hSetBuffering stdout t
         hSetBuffering stderr t
-  MC.bracket_ (setBuffering LineBuffering) (setBuffering NoBuffering) $ do
+      restoreBuffering = do
+        setBuffering NoBuffering
+        -- See Note [Buffering under ghc -e]
+        is_ghc_e <- ghc_e <$> getGHCiState
+        when is_ghc_e resetBuffering
+  MC.bracket_ (setBuffering LineBuffering) restoreBuffering $ do
       hmis <- ifaceCache <$> getGHCiState
       -- If GHCi message gets its own configuration at some stage then this will need to be
       -- modified to 'embedUnknownDiagnostic'.
